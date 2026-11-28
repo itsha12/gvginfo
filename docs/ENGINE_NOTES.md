@@ -834,34 +834,61 @@ index pointing here. Read the section for a reading before changing it, and keep
   its good play (`execution.deaths`, `fails`), and with `--plays` the card of the nearest flag or boost decision with its nearest cases
   (`cases.case`: the similar cases need a full run's plays file). A report module: no reading moves. The form with no match waits for
   family 4.
-- **The rest of Fable's part of the close: the approach as set out to him on 2026-11-28 (proposed; his word on its two questions first).**
-  Nothing here changes a reading of `bundle-4` (R-322: the engine as run at 04310c3 is what lands).
-  **(a) Side by side for the one rebuild** (R-323). The rebuild is the Train batch workflow on the same 506 matches (`add_batch` no), started by
-  him after the merge. Today it runs only the old engine (`analyze.py --all`, the node rows, `learning.py part ...` and `finish`; the old
-  kinds' advice test is `advice.advice_test`, called from `learning.s_usual`). To add: one job, `families`, beside `prepare`: `moments.py
-  all` on the runner's cores, the key and the truths as gates (a failing Classic row or truth fails the job, R-460), the digest checked
-  against `plays_digest.json` (it must agree: the same engine as 04310c3), then the `cases.py` reports of this chat's script (ladder before
-  test, R-545; execution last), their JSON to `data/model/`; and one section of the learning report, "The new families beside the old kinds",
-  which prints each family's held-out advice test from those files beside the old kinds' test and the old kinds' reading before (6 of 13
-  clear at 506: `data/model/advice_test.json` as it stands on main is that reading, kept as `advice_test_before.json`). The old engine's
-  measurement modules are in the cache key and `bundle-4` changed files in that folder, so the rebuild is a full one (hours): that is the
-  comparison R-323 asks for (do the old kinds read as before on the new code). The workflow cannot be run in a chat: every command of the new
-  job is run in the chat first (as on 2026-11-28), the report section against those files, and a `trial` input lets him start the new job
-  alone from the branch, committing nothing (question 1).
-  **(b) The stand-in prices replaced.** `cases.py` prices a position with a small logistic on seven quantities (`PRICE`, `fit_prices`,
-  `chance`, fitted without each group of matches). The win model reads a match every 5 s (`features.table`, `WPModel.heldout`). To build: the
-  `prepare` job writes each trained match's held-out win chance every 5 s (`winmodel_series`, an artifact, not in the repository);
-  `cases.py --prices model` reads the chance at the decision's second and at 60, 90 and 180 s after it from that file in place of
-  `chance(beta, position(...))`; for the one rebuild both are printed, the stand-in beside the win model's, and the win model's is kept if
-  the families' held-out tests are no worse on it (REDESIGN's adoption line). Tried in the chat against main's cache of the 506 (the old
-  code's models: enough to test the plumbing). Matches counted and not trained (58 of the 564) have no held-out win model: they keep the
-  stand-in and are said so. The cards' "data favours" lines can move with the prices: written again after the rebuild, no marking round.
+- **The rest of Fable's part of the close, built 2026-11-28, night (R-857, R-858; `bundle-4` f563834).** Nothing in it changes a reading of `bundle-4`
+  (R-322: the engine as run at 04310c3 is what lands): `cases.py` and `learning.py` are report modules, `families.sh` is outside the engine folder, and the
+  measurement key is the same before and after (7cd7dbb657bc).
+  **(a) Side by side for the one rebuild** (R-323). The rebuild is the Train batch workflow on the same 506 matches (`add_batch` no), started by him after
+  the merge. `tools/golden/families.sh` holds the new job's commands in one file, so a chat runs exactly what GitHub runs:
+  `families.sh run <work dir> <out dir> <review key> [workers]` is `moments.py all`, then the gates (no match stops with an error; no Classic row of the
+  review key fails; no approved truth fails; the plays agree with `data/model/plays_digest.json`), then the seventeen `cases.py` reports (ladder before
+  test, R-545; execution last), their files under the names they have always had, and `families_run.json` (what ran, the gates, each step's seconds and
+  memory). A failing gate does not stop the reports (they are the evidence); the script then ends with an error (R-460). Each step's words are kept
+  (`<work dir>/logs/`). Switches for a chat: `FAMILIES_KEEP_PLAYS=1` (gates and reports again on a plays file already read), `FAMILIES_DEV=1` (the
+  development set), `FAMILIES_PARALLEL=1` (execution beside the other reports: each report holds 3.5 GB, so 16 GB is needed).
+  The workflow (`train-batch.yml`): the job `families` beside the shards (it reads main's review key with `git show origin/main:`, since the key is
+  written on main only); `prepare` also writes the win model's series (b) as the artifact `winmodel-series`; `families_model` (after both) runs
+  `families.sh model`; `finish` needs all three, applies the two patches of family files and writes the section. A failing gate fails `families`, so
+  `finish` does not run and nothing is committed. **The trial** (R-857): the input `trial` = yes with "Use workflow from" set to the branch runs `families`
+  alone (`fetch` is skipped, and with it every job that needs it; `families` runs on `!cancelled()`): no replay fetched, no batch added, nothing committed;
+  the logs, the files that differ from the branch's and the section go to the artifact `families` (kept 7 days) and to the run's summary. What the trial is
+  for: whether GitHub's machines read the same plays as the chat (the digest), whether the report files come out the same there, and how long it takes.
+  The section, "The new families beside the old kinds" (`learning.s_families`, after the goal test; `learning.py families` prints it alone, `--strict`
+  stops on a missing file as `finish` does): the run's gates; each family's held-out advice test from the report files (flag 16 tests, numbers 12, the
+  answer to a split 12, the main fight while a split is out 12, the opening 8), with the test on the 60 s before said where it is not level, and beside
+  each the same test on the win model's prices where `data/model/prices_model/` holds them; the tally of both; and the old kinds' goal test of this run
+  beside their reading before (`data/model/advice_test_before.json`: main's `advice_test.json` of batch 17, 6 of 13 clear), a backwards reading named as
+  one. It reads files only: no fit, no replay. The old engine's measurement modules are in the cache key and `bundle-4` changed files in that folder, so the
+  rebuild is a full one (hours): that is the comparison R-323 asks for (do the old kinds read as before on the new code).
+  **(b) The win model's prices beside the stand-in** (R-858). `cases.py` priced a decision at six places with the same four lines; they are one function
+  now (`priced`: the chance at the decision, its change at each second read, the 60 s before). `cases.py winmodel-series <out.json.gz>` writes every
+  trained match's held-out chance, both teams, every 5 s, calibrated by minute (the model fitted without the match's group, one pass a match; 506 matches
+  are 164,600 readings and 320 KB; five minutes for the ten fits). With `--prices model [--series <file>]` a decision's chance is read from that file at
+  the model's last reading at or before its second (as `usual.wp_change` reads it), in place of `chance(beta, position(...))`. The second comes from the
+  position's own records (`_second`: the record 60 s before ends on it, a record after it that the match did not cut short started on it; they must agree,
+  R-460); a boost play carries no record before, so it gives its own `t0` (the same second on all 299 boost plays of the development set where the record
+  holds it). The cases, their skips and the hard results are the same either way: only the price differs. A match with no held-out model keeps the
+  stand-in, and every run says how many positions that is (about one in six). That is 93 of the 564 counted matches, not 58: the new code fits the win
+  model on 471 of the 506 trained matches (`integrity.usable`: the 35 henchman games among them are out of training, R-477), so 564 - 471 are counted
+  and not learned from. It also means the rebuild reads the old kinds on 471 matches where "before" read them on 506: a change in an old kind's
+  reading can come from those 35 games leaving as well as from the new code (said to him when the rebuild is read). The price of one more death at a position
+  (the base res; `winchance`, the match report's line) is a position that never happened: it stays the stand-in's. On the win model's prices the workflow
+  reads the five families with a held-out test only (test, numbers, main-fight, splits, opening), to `data/model/prices_model/`.
+  **Tried in the chat (2026-11-28, night).** Without the flag, old file against new: twelve priced reports byte for byte the same on the development set.
+  The clock: the stand-in's own line fed back as a series gives the stand-in's chance at the decision (correlation 0.996, 1.1 points apart on average, the
+  line being kept every 10 s). The series from main's cache (the old code's models: the plumbing only) agrees with `WPModel.explain` on 300 readings of 12
+  matches. The script on every counted match: 564 matches, no errors, 33,106 plays, 323 Classic rows pass, 15 truths hold, the digest the same on all 564;
+  all seventeen report files byte for byte those of 130e76f; 84 minutes on 2 cores (`moments.py all` 30, the gates 1, sixteen reports 26 of which
+  pressure 10, execution 27). `families.sh model` on that plays file with main's series: all five run. On those prices (old code's models: not the
+  rebuild's reading, and nothing is kept in the repository) the sixty tests read 8 better, 33 no clear difference, 4 worse, 15 too few, against the
+  stand-in's 14, 32, 0, 14: by the adoption line the stand-in would stay. The four that read worse: their run answered at 15 s (60 s on) and at 30 s
+  (180 s on), and up at the main fight with their split in our base (90 and 180 s on). To look into only if the rebuild shows the same.
   **(c) The old kinds retired**, only after the rebuild is read with him: `decisions.py`, `usual.py`, `advice.py`, `tq.py` and their sections
   of `learning.py` (`s_usual`, `s_tqs`; `learning.py` imports `tq.py`), the workflow's `tqs` and `blind` inputs and its blind test step, and
   the data files of R-398 item 3. `decisions.py` and `usual.py` are in the measurement key: the first Train batch after the retirement
-  rebuilds the prepared data once more (it is the next batch of new matches, so nothing is run twice for it).
-  **Order**: (a) and (b) on `bundle-4` in one chat, tried there; word to him, and Opus drafts SPEC and METHODS and runs the readability test;
-  his list of R-398; the merge at his explicit word; he starts the Train batch; the report read with him; (c).
+  rebuilds the prepared data once more (it is the next batch of new matches, so nothing is run twice for it). With them goes the stand-in or the win
+  model's prices, whichever the rebuild does not keep, and the section's side-by-side form.
+  **Order from here**: he starts the trial (R-857); Opus drafts SPEC and METHODS and runs the readability test; his list of R-398; the merge at his
+  explicit word; he starts the Train batch; the report read with him; (c).
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
