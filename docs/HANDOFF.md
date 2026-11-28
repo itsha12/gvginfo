@@ -43,8 +43,7 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 
 ## Open for Denning
 0. Held at his word (R-554): the cards for a flag in hand (R-553 to build) and a double run from the sender's side.
-1. Run again shows a gain on unseen matches (+2.0 at 90 s, +3.3 at 180 s): noted as a reading (R-856); to set out
-   to him spot by spot (`cases.py test`, sections 5 and 8) when he asks or at the rebuild.
+1. Run again's gain on unseen matches (+2.0 at 90 s, +3.3 at 180 s; R-856): to set out to him spot by spot at the rebuild.
 2. Claude's readings in R-811 to R-817, R-822 to R-830, R-832, R-835, R-837, R-840, R-841, R-847, R-849: his to correct.
    No row for an even 6v6 and below. Wiki sync: his button before the retrain (R-765, R-398 item 6). R-673, R-576, R-575.
    Put only GvG questions to him (R-858: a pricing question went to him that was Claude's to settle).
@@ -54,10 +53,9 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 - The Execution view's "How to read and mark a row" (`review.js`) is out of date (three kinds, the heaviest 2 s).
 - The exporter: a death's "Enemy good play:" can now hold Shadow Shroud (`shroud_by`); a failed spike's faults can
   be of kind `let through` (`skill`, `monk`, `at`, `by`, `tried`); a flag play's clock has `before_cap`.
-- Full runs: `tools/golden/families.sh run <work dir> <out dir> <main>/data/model/review_key.json` is the whole script
-  now (`FAMILIES_KEEP_PLAYS=1` to take it up after a stop); `cases.py winchance` is still run apart for the exporter.
-- For METHODS ("Train batch on GitHub") and SPEC: the new jobs, `trial`, the report's section and `--prices model` are
-  in ENGINE_NOTES section 37 (last item).
+- Full runs: `tools/golden/families.sh run <work dir> <out dir> <main's review key>` is the whole script now
+  (`FAMILIES_KEEP_PLAYS=1` after a stop); `cases.py winchance` is still run apart. For METHODS ("Train batch on
+  GitHub") and SPEC: the new jobs, `trial`, the section and `--prices model` are in ENGINE_NOTES section 37.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays` (the files beside the
