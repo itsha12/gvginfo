@@ -74,6 +74,8 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py energy <plays file> [--json <out.json>]                         energy at the decisions (R-689): what followed each call by the fight's monk energy
         python3 cases.py excuse <plays file> [--json <out.json>]                         the energy excuse (R-689, piece 3): the monks out at a death, where the minute's energy went, the midline at a failure to kill
         python3 cases.py positions <plays file> [--json <out.json>]                      the readings from positions (stage 5): their cut-offs from the data, each kind checked once
+        python3 cases.py winmodel-series <out.json.gz>                                   the win model's held-out chance of every trained match every 5 s (the Train batch workflow's prepare job)
+        python3 cases.py <report> <plays file> ... --prices model [--series <file>]      any report priced by the win model in the stand-in's place (the close, R-855)
 A reading tool over the plays file: it writes no prepared data and is in no cache key (cache.REPORT_LAYER)."""
 import collections, json, math, os, re, sys
 import numpy as np
@@ -173,6 +175,106 @@ def fit_prices(X, y, scale=SCALE):
 chance = lambda beta, x: 1.0 / (1.0 + math.exp(-float(np.dot(beta, np.array(x) / np.array(SCALE)))))
 
 
+# ---- the win model's prices in the stand-in's place (the close, R-855; `--prices model`)
+# The stand-in above prices a position from seven quantities. The win model reads a match every 5 s (features.table) and is fitted without each group of
+# matches (WPModel.heldout). `winmodel_series` writes every trained match's held-out chance, both teams, every 5 s (the Train batch workflow's prepare job,
+# after the held-out models and the calibration: an artifact, never in the repository). With `--prices model [--series <file>]` a decision's chance of
+# winning at its second, 60 s before it and at each second read after it is taken from that file, at the model's last reading at or before that second (as
+# the old kinds read it, usual.wp_change), in place of `chance(beta, position(...))`. The cases, their skips and the hard results are the same either way:
+# only the price differs. A match with no held-out win model (counted and not trained) keeps the stand-in, and each run says how many. The price of one
+# more death at a position (the base res, the match report's line) is a position that never happened: it stays the stand-in's. Without the flag every
+# figure is the stand-in's, as before.
+SERIES = None                                    # {report id: {team: [chance % every STEP s]}} once `--prices model` is given
+SERIES_STEP = 5
+SERIES_FILE = os.environ.get("GVG_WINMODEL_SERIES", "/tmp/winmodel_series.json.gz")
+PRICED_BY = collections.Counter()                # how each case of the run was priced (said at the end of a run on the win model's prices)
+BEFORE_S = 60                                    # `jobs.FLAG_BEFORE_S`: the position read again this long before a decision
+
+
+def winmodel_series(out):
+    """`cases.py winmodel-series <out.json.gz>`: the held-out win chance of every trained match, both teams, every 5 s, calibrated by minute as the engine
+    shows it (WPModel.explain: the model fitted without the match's group, then model.calibrated). One pass a match over its whole table."""
+    import gzip, model as MD, cache
+    from integrity import usable
+    ids = usable([m for b in MD.batches() for m in b["matches"]])
+    res, rows = {}, 0
+    for rid in ids:
+        wp = MD.WPModel.heldout(ids, rid)
+        import pandas as pd
+        tab = MD.match_table(rid)
+        X = pd.DataFrame(tab)[list(dict.fromkeys(wp.use + ["strength_gap"]))].astype(float)
+        raw = 100 * MD._predict(wp.ebm, wp.use, X)
+        by = collections.defaultdict(dict)
+        for r, p in zip(tab, raw):
+            minute = r.get("minute") if r.get("minute") is not None else (r.get("t") or 0) / 60
+            by[r["team"]][r["t"]] = round(float(MD.calibrated(float(p), minute)), 2)
+        res[rid] = {}
+        for team, S in by.items():
+            if sorted(S) != list(range(0, SERIES_STEP * len(S), SERIES_STEP)): raise ValueError(f"{rid}: the win model's table is not one row every {SERIES_STEP} s (R-460)")
+            res[rid][team] = [S[t] for t in sorted(S)]; rows += len(S)
+    with gzip.open(out, "wt") as fh:
+        json.dump({"about": "The win model's held-out chance of winning (%, calibrated by minute) for every trained match, each team, every 5 s from 0:00: cases.py winmodel-series. "
+                   "Read by `cases.py <report> --prices model`. An artifact of the Train batch workflow, not kept in the repository.", "step": SERIES_STEP,
+                   "trained": len(ids), "fit_key": cache.fit_key("wp"), "calibration": MD.calib_key(), "matches": res}, fh, separators=(",", ":"))
+    print(f"the win model's held-out chance every {SERIES_STEP} s: {len(res)} matches, {rows:,} readings: {out}")
+    return res
+
+
+def use_model_prices(path=None):
+    """Turn the win model's prices on for this run (`--prices model`): a missing or empty file stops the run (R-460)."""
+    import gzip
+    global SERIES
+    path = path or SERIES_FILE
+    with (gzip.open(path, "rt") if path.endswith(".gz") else open(path)) as fh: d = json.load(fh)
+    if d.get("step") != SERIES_STEP or not d.get("matches"): raise ValueError(f"{path} holds no win model series every {SERIES_STEP} s (R-460)")
+    SERIES = d["matches"]
+    print(f"Prices: the win model's held-out chance of winning ({len(SERIES)} trained matches, read every {SERIES_STEP} s; {path}). A match with no held-out win model keeps the stand-in.")
+
+
+def _second(af, bf=None):
+    """The second a position was read at, from its own record: the record 60 s before ends on it, and a record after it that the match did not cut short
+    started on it. Where both can be read they must agree (R-460)."""
+    a = next((af[H]["to"] - int(H) for H in sorted(af, key=int) if not af[H]["ended"]), None)
+    b = bf["after"]["to"] if bf else None
+    if a is not None and b is not None and a != b: raise ValueError(f"a position's records disagree on its second ({a} and {b}): run moments.py all again on this engine (R-460)")
+    return a if a is not None else b
+
+
+def _model_at(rid, team, t):
+    """The win model's chance for `team` at second t (0 to 1): its last reading at or before t; None for a match it has no held-out reading of."""
+    S = None if SERIES is None else SERIES.get(rid)
+    if S is None: return None
+    L = S[team]
+    return L[max(0, min(int(t) // SERIES_STEP, len(L) - 1))] / 100.0
+
+
+def priced(beta, rid, team, gap, won, st, af, bf, HS, ends=None, at=None):
+    """A decision's price: the chance of winning it started from (0 to 1), the change in win points at each second read after it (a match that ends inside
+    the window ends at 100 or 0) and over the 60 s before it (None in the first minute, or where that position is not read). By the stand-in, or with
+    `--prices model` by the win model for a match it has a held-out reading of. `at`: the play's own second, for a play whose records may not hold it
+    (a boost play carries no record of the minute before, and inside the last 90 s of a match none after it that the end did not cut short); it must
+    agree with the records where they hold it (R-460)."""
+    if ends is None: ends = {H: None if af[H]["ended"] else position(st, af[H], gap, True) for H in HS}
+    has_pre = bool(bf and bf["after"]["lead"][0] is not None and "npcs_lost" in bf["state"])
+    t = None
+    if SERIES is not None and rid in SERIES:
+        t = _second(af, bf)
+        if at is not None:
+            if t is not None and t != at: raise ValueError(f"{rid}: a play at {at} s carries a position read at {t} s: run moments.py all again on this engine (R-460)")
+            t = at
+    if t is None:
+        if SERIES is not None: PRICED_BY["the stand-in (no held-out win model for the match: counted, not trained)" if rid not in SERIES else "the stand-in (its second not read)"] += 1
+        p0 = chance(beta, position(st, af["90"], gap, False))
+        v = {H: 100 * ((won if af[H]["ended"] else chance(beta, ends[H])) - p0) for H in HS}
+        pre = 100 * (p0 - chance(beta, position(bf["state"], bf["after"], gap, False))) if has_pre else None
+        return p0, v, pre, None
+    PRICED_BY["the win model"] += 1
+    p0 = _model_at(rid, team, t)
+    v = {H: 100 * ((won if af[H]["ended"] else _model_at(rid, team, t + int(H))) - p0) for H in HS}
+    pre = 100 * (p0 - _model_at(rid, team, t - BEFORE_S)) if has_pre else None
+    return p0, v, pre, t
+
+
 def prices(D, M):
     """The prices fitted without each group of matches, the prices on every match (for the report), and how well the
     held-out prices foretell who wins."""
@@ -235,12 +337,10 @@ def cases(D, M, B):
             if not p.get("hand"): skipped["a flag in hand and their flag never got in: nothing to answer"] += 1; continue
             scen, call, in_hand = f"Their {p['their']}; our flag already in hand", p["hand"], True
         beta, won = B[m["fold"]], float(m["winner"] == p["team"])
-        p0 = chance(beta, position(st, af["90"], gap, False))
-        v = {H: 100 * ((won if af[H]["ended"] else chance(beta, ends[H])) - p0) for H in HS}
+        # the chance of winning at the decision, its change at each second read, and what the 60 s before the decision did to it, in win points: the test of a
+        # call against what came before it (None in the first minute)
+        p0, v, pre, _ = priced(beta, p["rid"], p["team"], gap, won, st, af, p.get("before"), HS, ends, at=p["t0"] if p["play"] == "boost" else None)
         x = [st["flag_lead"], st["boost_in"], st["main"][0], st["main"][1], af["90"]["morale"][0][0], af["90"]["morale"][1][0], gap, m["run_s"], 100 * p0]
-        # what the 60 s before the decision did to the chance of winning, in win points: the test of a call against what came before it (None in the first minute)
-        bf, pre = p.get("before"), None
-        if bf and bf["after"]["lead"][0] is not None and "npcs_lost" in bf["state"]: pre = 100 * (p0 - chance(beta, position(bf["state"], bf["after"], gap, False)))
         more = beats = None
         if "their_runner" in p:                                 # a flag play: what else can be seen at that second
             tr, tms, stp, eta = p["their_runner"], p["teams"], p["steps"], (p.get("clock") or {}).get("their_eta_s")
@@ -1351,10 +1451,8 @@ def numbers_cases(D, M, B):
         call = _num_call(p)
         if call is None: skipped[f"no main team alive {NUM_READ} s in"] += 1; continue
         beta, won = B[m["fold"]], float(m["winner"] == p["team"])
-        p0 = chance(beta, position(st, af["90"], gap, False))
+        p0, v, pre, _ = priced(beta, p["rid"], p["team"], gap, won, st, af, p.get("before"), HORIZONS, ends)
         stp = p["track"]["steps"][0]; mor = af["90"]["morale"]
-        bf, pre = p.get("before"), None
-        if bf and bf["after"]["lead"][0] is not None and "npcs_lost" in bf["state"]: pre = 100 * (p0 - chance(beta, position(bf["state"], bf["after"], gap, False)))
         n = [int(x) for x in p["numbers"].split("v")]; k = p["clock"]; told = p["t0"]
         res = [r for r in k["hard_res"] if r[1] == ("own" if p["numbers_side"] == "down" else "theirs")]      # a res on the side that is down
         # what a like spot is matched on (as for a flag play, with what a numbers situation adds): the flag lead, the boost clock, each side's players in the fight
@@ -1365,7 +1463,7 @@ def numbers_cases(D, M, B):
                     "x": x, "more": None, "fold": m["fold"], "won": won, "held": False, "kind": "numbers", "later": _num_call(p, NUM_LATER), "their_step": stp[1], "dead": k["dead"], "res_all": k["hard_res"],
                     "scenario": f"{'Up' if p['numbers_side'] == 'up' else 'Down'} on numbers from " + ("kills" if p["source"] == "kills" else "a runner away or players on the way"),
                     "lasted": k["end"] - told, "res_in": k["res_in"], "res_first": res[0][0] if res else None, "p0": p0, "pre": pre, "step": p["track"]["steps"][0][0],
-                    "v": {H: 100 * ((won if af[H]["ended"] else chance(beta, ends[H])) - p0) for H in HORIZONS},
+                    "v": v,
                     "hard": {H: {"deaths": af[H]["deaths"], "npcs": af[H]["npcs"], "lead_change": af[H]["lead_change"]} for H in HORIZONS}})
     return out, skipped
 
@@ -1577,9 +1675,7 @@ def split_cases(D, M, B):
         ends = {H: None if af[H]["ended"] else position(st, af[H], gap, True) for H in HORIZONS}
         if st["flag_lead"] is None or af["90"]["lead"][0] is None or any(ends[H] is None and not af[H]["ended"] for H in ends): skipped["flag lead not read"] += 1; continue
         beta, won = B[m["fold"]], float(m["winner"] == p["team"])
-        p0 = chance(beta, position(st, af["90"], gap, False))
-        bf, pre = p["at_told"].get("before"), None
-        if bf and bf["after"]["lead"][0] is not None and "npcs_lost" in bf["state"]: pre = 100 * (p0 - chance(beta, position(bf["state"], bf["after"], gap, False)))
+        p0, v, pre, _ = priced(beta, rid, p["team"], gap, won, st, af, p["at_told"].get("before"), HORIZONS, ends)
         within = lambda L, h: sum(1 for x in L if 0 <= x <= h)
         i0 = s["at"].index(SPLIT_READS[0]); nm, pp, mor = s["numbers"][i0], s["props"][i0] or {}, af["90"]["morale"]
         size0, call0 = _split_answer(s, SPLIT_READS[0])
@@ -1594,7 +1690,7 @@ def split_cases(D, M, B):
                     "reached": None if s["reached"] is None else s["reached"] - s["told"], "lasted": s["end"] - s["told"], "res_in": s["res_in"], "size0": s["size"],
                     "pit": {h: sum(1 for t_, _, pit in s["npcs"] if pit and 0 <= t_ <= h) for h in (90, 180)}, "any_npc": {h: sum(1 for t_, _, _ in s["npcs"] if 0 <= t_ <= h) for h in (90, 180)},
                     "split_dies": {h: within(s["split_deaths"], h) for h in (90, 180)}, "defender_dies": {h: within(s["defender_deaths"], h) for h in (90, 180)},
-                    "v": {H: 100 * ((won if af[H]["ended"] else chance(beta, ends[H])) - p0) for H in HORIZONS},
+                    "v": v,
                     "hard": {H: {"deaths": af[H]["deaths"], "npcs": af[H]["npcs"], "lead_change": af[H]["lead_change"]} for H in HORIZONS}})
     return out, skipped
 
@@ -1854,17 +1950,15 @@ def main_cases(D, M, B):
         call = _main_call(p, NUM_READ, lost_in(p, NUM_READ))
         if call is None: skipped[f"no main team alive {NUM_READ} s in, or the match over"] += 1; continue
         beta, won = B[m["fold"]], float(m["winner"] == p["team"])
-        p0 = chance(beta, position(st, af["90"], gap, False))
+        p0, v, pre, _ = priced(beta, p["rid"], p["team"], gap, won, st, af, p.get("before"), HORIZONS, ends)
         stp = p["track"]["steps"][0]; mor = af["90"]["morale"]; sp0 = p["track"]["splits"][0]
-        bf, pre = p.get("before"), None
-        if bf and bf["after"]["lead"][0] is not None and "npcs_lost" in bf["state"]: pre = 100 * (p0 - chance(beta, position(bf["state"], bf["after"], gap, False)))
         n = [int(x) for x in p["numbers"].split("v")]; k = p["clock"]; side = p["numbers_side"]
         scen = MAIN_SCEN[{("up", "theirs"): 0, ("down", "ours"): 1, ("down", "theirs"): 2, ("up", "ours"): 3}[(side, whose)]]
         x = [st["flag_lead"], st["boost_in"], n[0], n[1], mor[0][0], mor[1][0], gap, k["res_in"], 100 * p0, stp[0], stp[1], k["dead"][0], k["dead"][1]] + list(sp0) + [_e_mean(D, p["rid"], p["id"], "own"), _e_mean(D, p["rid"], p["id"], "their")]
         out.append({"id": p["id"], "rid": p["rid"], "team": p["team"], "t": p["t0"], "side": side, "whose": whose, "call": call, "by": abs(n[0] - n[1]), "numbers": p["numbers"], "x": x, "more": None,
                     "fold": m["fold"], "won": won, "held": False, "kind": "main fight", "later": _main_call(p, NUM_LATER, lost_in(p, NUM_LATER)), "scenario": scen, "lasted": k["end"] - p["t0"], "res_in": k["res_in"], "p0": p0, "pre": pre,
                     "arriving": (sp0[2] if whose == "theirs" else sp0[0]) == 0, "split0": sp0, "split20": p["track"]["splits"][p["track"]["at"].index(NUM_READ)],
-                    "v": {H: 100 * ((won if af[H]["ended"] else chance(beta, ends[H])) - p0) for H in HORIZONS},
+                    "v": v,
                     "hard": {H: {"deaths": af[H]["deaths"], "npcs": af[H]["npcs"], "lead_change": af[H]["lead_change"], "pit": [sum(1 for z in af[H]["npc_kinds"][q] if z in PIT) for q in (0, 1)]} for H in HORIZONS}})
     return out, skipped
 
@@ -1978,12 +2072,12 @@ def _told(p, M, B):
     ends = {H: None if af[H]["ended"] else position(st, af[H], gap, True) for H in HORIZONS}
     if st["flag_lead"] is None or af["90"]["lead"][0] is None or any(ends[H] is None and not af[H]["ended"] for H in ends): return None
     beta, won = B[m["fold"]], float(m["winner"] == p["team"])
-    p0 = chance(beta, position(st, af["90"], gap, False))
-    bf, pre = p["at_told"].get("before"), None
-    if bf and bf["after"]["lead"][0] is not None and "npcs_lost" in bf["state"]: pre = 100 * (p0 - chance(beta, position(bf["state"], bf["after"], gap, False)))
-    return {"id": p["id"], "rid": p["rid"], "team": p["team"], "t": p["t0"], "p0": p0, "pre": pre, "state": st,
-            "v": {H: 100 * ((won if af[H]["ended"] else chance(beta, ends[H])) - p0) for H in HORIZONS},
-            "hard": {H: {"deaths": af[H]["deaths"], "npcs": af[H]["npcs"], "lead_change": af[H]["lead_change"]} for H in HORIZONS}}
+    p0, v, pre, at = priced(beta, p["rid"], p["team"], gap, won, st, af, p["at_told"].get("before"), HORIZONS, ends)
+    c = {"id": p["id"], "rid": p["rid"], "team": p["team"], "t": p["t0"], "p0": p0, "pre": pre, "state": st,
+         "v": v,
+         "hard": {H: {"deaths": af[H]["deaths"], "npcs": af[H]["npcs"], "lead_change": af[H]["lead_change"]} for H in HORIZONS}}
+    if at is not None: c["_at"] = at                         # priced by the win model: the second its position was read at (for a later read on the same clock, the opening's 5:00 and 8:00)
+    return c
 
 
 def _reading(pr, res, C, name, f, g, expect, y, fa, ga, unit="%"):
@@ -2267,7 +2361,7 @@ def res_cases(D, M, B):
         # the price of a death at this position, as the price of a position reads it (prices that never saw this match): one more death on our side is 15 of
         # death penalty on one player, a kill the same on theirs, a pit NPC one more of theirs lost
         x0 = position(st, p["at_told"]["after"]["90"], c["gap"], False); beta = B[m["fold"]]
-        bump = lambda i, d_: 100 * (chance(beta, [v + (d_ if j == i else 0) for j, v in enumerate(x0)]) - c["p0"])
+        bump = lambda i, d_, base=chance(beta, x0): 100 * (chance(beta, [v + (d_ if j == i else 0) for j, v in enumerate(x0)]) - base)      # a position that never happened: the stand-in's price either way
         c.update(price={"one death": bump(2, -15), "two deaths": bump(2, -30), "a kill": bump(2, 15), "a pit NPC": bump(4, 1)})
         c["x"] = [c["chance"], c["gap"], c["their_morale"], c["own_morale"], e["health"] if e["health"] is not None else 90.0, c["their_alive"], float(n), float(bool(c["outnumbered"])), float(c["stand"]), float(c["late"]), float(c["monks"]), float(e["pit_npcs"]),
                   _e_mean(D, p["rid"], p["id"], "own"), _e_mean(D, p["rid"], p["id"], "their")]      # R-689, R-690: both teams' monks, 20 s before the res
@@ -2703,7 +2797,8 @@ def opening_cases(D, M, B):
         def priced(h):
             if lt[h]["ended"]: return 100 * (won - c["p0"])
             x = position(st, lt[h], gap, True)
-            return None if x is None else 100 * (chance(beta, x) - c["p0"])
+            if x is None: return None
+            return 100 * ((_model_at(p["rid"], p["team"], c["_at"] + int(h)) if "_at" in c else chance(beta, x)) - c["p0"])
         caps = [x for x in (mine, theirs) if x is not None]; cap0 = min(caps) if caps else None
         sent = lambda n: bool(n and not n["left"] and n["off"] > o["meet"] and n["off"] <= OPEN_EARLY_BY and (cap0 is None or n["off"] < cap0))      # turned for home after the teams met and before either had capped
         capped_first = mine is not None and (theirs is None or mine < theirs)
@@ -4516,7 +4611,15 @@ def winchance(path, out_json=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) >= 2 and a[0] == "winchance": winchance(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    if "--prices" in a:                                       # `--prices model [--series <file>]`: the win model's held-out chance in the stand-in's place (the close, R-855)
+        i = a.index("--prices"); how = a[i + 1] if len(a) > i + 1 else ""
+        if how not in ("model", "stand-in"): sys.exit("--prices takes `model` or `stand-in`")
+        del a[i:i + 2]
+        series = None
+        if "--series" in a: i = a.index("--series"); series = a[i + 1]; del a[i:i + 2]
+        if how == "model": use_model_prices(series)
+    if len(a) == 2 and a[0] == "winmodel-series": winmodel_series(a[1])
+    elif len(a) >= 2 and a[0] == "winchance": winchance(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "test": report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 4 and a[0] == "case": case(a[1], a[2], a[3])
     elif len(a) >= 2 and a[0] == "cards": cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--json") + 1] if "--json" in a else None, a[a.index("--site") + 1] if "--site" in a else None)
@@ -4539,3 +4642,13 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "excuse": excuse_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers-cards": numbers_cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--site") + 1] if "--site" in a else None)
     else: print(__doc__)
+    if SERIES is not None and PRICED_BY:
+        n = sum(PRICED_BY.values())
+        print("Priced by: " + "; ".join(f"{k} {v:,} of {n:,} positions" for k, v in PRICED_BY.most_common()) + ".")
+        if "--json" in a:                                       # the report's file says how it was priced
+            f = a[a.index("--json") + 1]
+            if os.path.exists(f):
+                d = json.load(open(f))
+                if isinstance(d, dict):
+                    d["priced_by"] = dict(PRICED_BY)
+                    with open(f, "w") as fh: json.dump(d, fh, ensure_ascii=False, indent=1)

@@ -5,6 +5,7 @@ Usage:  python3 learning.py            fits on every batch in data/model/batches
         python3 learning.py part <name> [--out DIR]   one part of the report on its own machine: main, cands, or
                                        nodes:<node,node...> (the Train batch workflow runs them side by side)
         python3 learning.py finish [DIR]   join the saved parts, run values, the TQs and the snapshot, write the report
+        python3 learning.py families [--strict]   the section "The new families beside the old kinds" alone, printed
 Sections: the honest test (better than team strength alone?); what it leans on and how that changed since the last
 batch; each important curve in words, with its uncertainty; discovery (interaction candidates, untested until held-out
 matches confirm them; the moments the model got most wrong, which point to missing variables); Denning's rulings seen
@@ -65,7 +66,7 @@ def _lap(name):
 # and writes the report. The text and order are the same either way.
 from nodes import FITTED as NODE_LIST        # retired nodes (npc_loss, lord_kill) are not fitted or reported (M1)
 ORDER = ["head", "diff", "lean", "cands", "surprises", "rulings", "nodes_head"] + [f"node:{x}" for x in NODE_LIST] + \
-        ["learned", "usual", "advice", "values", "tqs", "snapshot", "questions"]
+        ["learned", "usual", "advice", "families", "values", "tqs", "snapshot", "questions"]
 # E5 (Denning, November 2026 review): the TQs and the snapshot run every other chunk unless asked (GVG_TQS=yes|no|auto),
 # candidate-variable tests only when there are candidates
 TQS = os.environ.get("GVG_TQS", "auto")
@@ -392,6 +393,117 @@ def s_usual(c):
     c["parts"]["usual"] = L
 
 
+# ---- the new families beside the old kinds (the close, R-855; R-323: the one rebuild is read side by side)
+FAMILY_FILES = (("The flag family (their boost, a flag in hand, their run and our answer, running again)", "flag_cases.json"),
+                ("A numbers advantage from kills, a runner away or players on the way", "numbers_cases.json"),
+                ("The answer to a split", "split_cases.json"),
+                ("The main fight while a split is out", "main_fight_cases.json"),
+                ("The opening", "opening_cases.json"))
+VERDICTS = ("better", "no clear difference", "worse", "too few to call")
+
+
+def family_tests(d):
+    """Every held-out advice test a family's report file holds, as (what was tested, the test): the flag family names each test with its window; the
+    numbers, split and main fight families hold one a scenario at 60, 90 and 180 s; the opening holds its tests beside its like spots."""
+    out = []
+    for name, v in (d.get("advice_test") or {}).items():
+        if "tally" in v: out.append((name, v))
+        else: out += [(f"{name}, {H} s on", v[H]) for H in sorted(v, key=int)]
+    for name, v in (d.get("like_spots") or {}).items():
+        if isinstance(v, dict): out += [(f"{name}, at {k[5:]}", t) for k, t in v.items() if k.startswith("test ") and isinstance(t, dict) and "tally" in t]
+    return out
+
+
+def _test_words(t):
+    """One held-out test in words: how far matching the advice went with a better result, its 90% range, and the reading."""
+    if t is None: return "not read"
+    if "v" not in t: return t.get("verdict", "too few to call")
+    v = t["v"]
+    return f"{v['effect']:+.1f} points (90% {v['range'][0]:+.1f} to {v['range'][1]:+.1f}): {v['verdict']}"
+
+
+def _verdict(t): return "too few to call" if t is None or "v" not in t else t["v"]["verdict"]
+
+
+def s_families(c, strict=False):
+    """The section "The new families beside the old kinds": the families job's gates, each family's held-out advice test (from the files that job wrote
+    to data/model/, on the stand-in prices and, where the run priced them both ways, on the win model's), and the old kinds' goal test of this run
+    beside their reading before the new engine landed (data/model/advice_test_before.json). It reads those files and nothing else: no fit, no replay.
+    `strict` (the workflow's finish): a missing families file stops the report (R-460)."""
+    D = M.MODEL_DIR
+    def read(*parts):
+        f = os.path.join(D, *parts)
+        return json.load(open(f)) if os.path.exists(f) else None
+    L = ["## The new families beside the old kinds", "",
+         "The decision tier is being replaced: the old kinds (the usual play and its goal test, above) by the new families, which read a decision from the "
+         "plays of every counted match and judge a call by the nearest cases of other matches. For this rebuild both are run on the same matches and set "
+         "side by side. A family's test is the same question the goal test asks: where the advice is clear, did the teams whose call matched it do better "
+         "than those whose call did not, on matches the advice never saw, in win points over the window, set against the same position, with a 90% range "
+         "from drawing whole matches again. \"better\" = the range lies wholly above 0; \"worse\" = wholly below. A reading is a reading, not advice, "
+         "until its own scenario's test shows a gain.", ""]
+    run = read("families_run.json")
+    if run is None:
+        if strict: raise SystemExit("the families job's files are missing (data/model/families_run.json): the families job did not run or its files were not carried over (R-460)")
+        c["parts"]["families"] = L + ["Not run: the families job's files are not here (data/model/families_run.json).", ""]
+        return
+    k, t = run["key"], run["truths"]
+    L += [f"**The new engine's run** (commit {run.get('commit')}): {run.get('matches')} counted matches read, {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error. "
+          f"Classic rows of the review key: {k['classic_pass']} pass, {k['classic_fail']} fail. Known truths: {t['hold']} hold, {t['fail']} fail"
+          + (f" ({', '.join(t['failing'])})" if t["failing"] else "") + f", {t['not_clear']} not clear, {t['too_few']} too few to call. "
+          f"The plays against the digest of the last full run: {'the same' if run['digest']['agrees'] else 'DIFFERENT'}"
+          + ("." if run["digest"]["agrees"] else f" ({'; '.join(run['digest']['lines'])})."), ""]
+    if run.get("gates_failed"): L += ["**A gate failed, so nothing below is to be built on until it is looked into:** " + "; ".join(run["gates_failed"]) + ".", ""]
+    both = os.path.isdir(os.path.join(D, "prices_model"))
+    L += ["### Each family's held-out test", "",
+          ("Priced both ways: by the stand-in (a small model of the position from seven quantities) and by the win model (its held-out chance of winning every 5 s; "
+           "a match counted and not trained keeps the stand-in). The win model's prices take the stand-in's place if the families' tests are no worse on them."
+           if both else "Priced by the stand-in (a small model of the position from seven quantities). The win model's prices are read beside it in a full rebuild; this run did not price them."), ""]
+    tally = {"the stand-in": collections.Counter(), "the win model": collections.Counter()}
+    moved = collections.Counter()
+    for title, fname in FAMILY_FILES:
+        a, b = read(fname), read("prices_model", fname) if both else None
+        if a is None:
+            if strict: raise SystemExit(f"the families job's file data/model/{fname} is missing (R-460)")
+            L += [f"**{title}**: not run (data/model/{fname} is not here).", ""]; continue
+        ta, tb = family_tests(a), dict(family_tests(b)) if b else {}
+        L += [f"**{title}** ({a.get('cases', sum(x.get('cases', 0) for x in (a.get('scenarios') or {}).values()) or '?')} cases; {len(ta)} tests)", ""]
+        for name, x in ta:
+            tally["the stand-in"][_verdict(x)] += 1
+            line = f"- {name}: clear advice in {x.get('rows', 0)} of {x['tally'].get('cases', 0)} cases, {x.get('matched', 0)} matched it. Matching it: {_test_words(x)}"
+            pre = x.get("pre")
+            if pre and pre["verdict"] != "no clear difference": line += f" (the minute before the decision already differed, {pre['effect']:+.1f}: the teams, not only the call)"
+            if b:
+                y = tb.get(name)
+                tally["the win model"][_verdict(y)] += 1
+                line += f". On the win model's prices: {_test_words(y)}"
+                if _verdict(x) != _verdict(y): moved[(_verdict(x), _verdict(y))] += 1
+            L.append(line + ".")
+        L.append("")
+    say = lambda cn: ", ".join(f"{cn[v]} {v}" for v in VERDICTS if cn[v]) or "none"
+    L += [f"**In all, on the stand-in: {say(tally['the stand-in'])}.**" + (f" **On the win model's prices: {say(tally['the win model'])}.**" if both else ""), ""]
+    if both:
+        L += ["Tests whose reading differs between the two prices: " + ("; ".join(f"{n} from {x} to {y}" for (x, y), n in sorted(moved.items())) if moved else "none") + ".", ""]
+    # the old kinds: this run's goal test beside the reading before
+    before, now = read("advice_test_before.json"), read("advice_test.json")
+    L += ["### The old kinds: this run beside their reading before", ""]
+    if before is None or now is None:
+        if strict: raise SystemExit("data/model/advice_test_before.json or advice_test.json is missing (R-460)")
+        L += ["Not here: data/model/advice_test_before.json or advice_test.json.", ""]
+    else:
+        clear = lambda r: [kk for kk, v in r["kinds"].items() if v.get("clear")]
+        n_of = lambda r: sum(1 for v in r["kinds"].values() if "n" in v)
+        same = before["kinds"] == now["kinds"]
+        L += [f"Before ({before.get('about_before', 'the reading kept before the new engine landed')}): {len(clear(before))} of {n_of(before)} kinds clear. "
+              + (f"This run: {len(clear(now))} of {n_of(now)} clear." if not same else "This run has not read the old kinds again (the two files are the same): the comparison is made by the full rebuild."), ""]
+        ew = lambda v: "not enough decisions" if v is None or "n" not in v else f"{v['effect_matched_vs_not']:+} ({v['interval'][0]:+} to {v['interval'][1]:+}; {'clear' if v['clear'] else 'reads backwards' if v['interval'][1] < 0 else 'not clear'}; {v['n']} decisions)" if v.get("interval") else f"{v['effect_matched_vs_not']:+} (no range)"
+        for kind in sorted(set(before["kinds"]) | set(now["kinds"])):
+            x, y = before["kinds"].get(kind), now["kinds"].get(kind)
+            flip = "" if same or x is None or y is None or bool(x.get("clear")) == bool(y.get("clear")) else "  **<- its reading changed**"
+            L.append(f"- {kind}: before {ew(x)}" + ("" if same else f"; this run {ew(y)}{flip}"))
+        L.append("")
+    c["parts"]["families"] = L
+
+
 def s_values_measure(c):
     # measured where the usual play just loaded every match's held-out win chance (reused in memory: about 2 minutes
     # saved against measuring it on another machine); written and priced after the node models (s_values)
@@ -528,7 +640,7 @@ def report():
     """The whole report on one machine, section by section."""
     _lap("start")
     c = _ctx()
-    for fn in (s_head, s_lean, s_cands, s_surprises, s_rulings, s_nodes, s_learned, s_usual, s_values_measure, s_values, s_tqs, s_snapshot, s_diff):
+    for fn in (s_head, s_lean, s_cands, s_surprises, s_rulings, s_nodes, s_learned, s_usual, s_families, s_values_measure, s_values, s_tqs, s_snapshot, s_diff):
         fn(c)
     try:
         import modelpage; modelpage.render()
@@ -570,6 +682,7 @@ def finish(src):
     if missing: raise SystemExit(f"parts missing: {missing}")
     rp = os.path.join(src, "main_recs.pkl")
     if os.path.exists(rp): c.update(pickle.load(open(rp, "rb")))
+    s_families(c, strict=True)                               # the families job's files, carried over by the workflow before this step
     for fn in (s_values, s_tqs, s_snapshot, s_diff): fn(c)
     try:
         import modelpage; modelpage.render()
@@ -581,4 +694,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["part"]: part(a[1], a[a.index("--out") + 1] if "--out" in a else "/tmp/parts")
     elif a[:1] == ["finish"]: print(finish(a[1] if len(a) > 1 else "/tmp/parts"))
+    elif a[:1] == ["families"]:                                # the section "The new families beside the old kinds" alone, from the files in data/model/ (a trial, or a chat)
+        c = {"parts": {}}; s_families(c, strict="--strict" in a); print("\n".join(c["parts"]["families"]))
     else: print(report())

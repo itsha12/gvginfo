@@ -1,0 +1,136 @@
+{
+ "about": "The families job (tools/golden/families.sh run): every counted match read by the new engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The new families beside the old kinds\".",
+ "commit": "5db24a4-dirty",
+ "branch": "bundle-4",
+ "matches": 564,
+ "moments": 26199,
+ "errors": 0,
+ "plays": 33106,
+ "key": {
+  "line": "The review key: 323 classic, pass, 8 history, does not hold (reported; blocks nothing), 130 history, holds, 376 no check (not marked, or nothing to test), 23 none, holds, 27 visible, holds, 5 weak, holds",
+  "classic_pass": 323,
+  "classic_fail": 0
+ },
+ "truths": {
+  "hold": 15,
+  "fail": 0,
+  "not_clear": 0,
+  "too_few": 0,
+  "failing": []
+ },
+ "digest": {
+  "lines": [
+   "564 matches compared (33,106 plays); 0 in this run and not in the digest, 0 in the digest and not in this run",
+   "plays differ in 0 matches; moments differ in 0"
+  ],
+  "agrees": true
+ },
+ "gates_failed": [],
+ "steps": {
+  "moments": {
+   "ended": 0,
+   "seconds": 1815,
+   "gb": 0.4
+  },
+  "key": {
+   "ended": 0,
+   "seconds": 12,
+   "gb": 3.4
+  },
+  "truths": {
+   "ended": 0,
+   "seconds": 21,
+   "gb": 3.4
+  },
+  "digest": {
+   "ended": 0,
+   "seconds": 24,
+   "gb": 3.4
+  },
+  "ladder": {
+   "ended": 0,
+   "seconds": 50,
+   "gb": 3.5
+  },
+  "test": {
+   "ended": 0,
+   "seconds": 97,
+   "gb": 3.5
+  },
+  "numbers": {
+   "ended": 0,
+   "seconds": 68,
+   "gb": 3.5
+  },
+  "main-fight": {
+   "ended": 0,
+   "seconds": 75,
+   "gb": 3.5
+  },
+  "splits": {
+   "ended": 0,
+   "seconds": 74,
+   "gb": 3.5
+  },
+  "pushes": {
+   "ended": 0,
+   "seconds": 62,
+   "gb": 3.5
+  },
+  "held": {
+   "ended": 0,
+   "seconds": 64,
+   "gb": 3.5
+  },
+  "res": {
+   "ended": 0,
+   "seconds": 64,
+   "gb": 3.5
+  },
+  "opening": {
+   "ended": 0,
+   "seconds": 75,
+   "gb": 3.5
+  },
+  "handoff": {
+   "ended": 0,
+   "seconds": 66,
+   "gb": 3.5
+  },
+  "split-at-all": {
+   "ended": 0,
+   "seconds": 66,
+   "gb": 3.5
+  },
+  "energy": {
+   "ended": 0,
+   "seconds": 62,
+   "gb": 3.5
+  },
+  "excuse": {
+   "ended": 0,
+   "seconds": 19,
+   "gb": 3.5
+  },
+  "positions": {
+   "ended": 0,
+   "seconds": 26,
+   "gb": 3.5
+  },
+  "pressure": {
+   "ended": 0,
+   "seconds": 617,
+   "gb": 3.6
+  },
+  "attempts": {
+   "ended": 0,
+   "seconds": 43,
+   "gb": 3.5
+  },
+  "execution": {
+   "ended": 0,
+   "seconds": 1648,
+   "gb": 3.5
+  }
+ }
+}
