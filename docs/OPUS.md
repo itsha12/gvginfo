@@ -8,18 +8,16 @@ Only Opus writes this file. Fable reads the "For Fable" section alone, at the st
 this file: anything Fable wants Opus to know goes in HANDOFF.md as it already does, which Opus reads.
 
 ## For Fable (at most 10 lines; Opus removes a line once it is acted on)
-- Denning's plan change (2026-11-28, to file as rulings): no blind tests (retire R-274's blind part, R-284); REDESIGN
-  step 3 is dropped as a step: the card is the Flag advice card, each family gets its own at its fourth stage, and the
-  match report is match review. The query tool (`ask.py`) is rewired to the new engine at the close (a match and a
-  moment in; it imports `tq.py` today); the situation-without-a-match form is decided after family 4. Plan: the Docs
-  "GvG Info: the road ahead".
 - Opus's drafts for R-398 items 2, 3 and 8 (rulings sorted, old files, all outstanding): `docs/opus/pre-training-drafts.md`;
   start the close's R-398 review from it.
-- The f7165b1 full run has reported (HANDOFF "Next" 1's run is done; bundle-4 c2551bb): plays and moments identical on
-  all 564; only `attempts_cases.json` changed. Read backwards, for you to put to him: the burst strip's plain test (-6.0,
-  2/10) and section I's late parts (strip at +3 to +8 s -6.2; interrupts on his monks after +1.5 s -5.1, -22.0).
-- The match report is no longer parked (Denning, 2026-11-28): wanted before or with the first Train batch, so its page
-  lands with the close's merge (amends R-800's "after step 3"; see "Scheduled" below). Opus builds it; Fable reviews once.
+- The match report's exporter is built (branch `match-report`, `tools/report/export.py`; files on branch `reports`, 562
+  matches at 04310c3): for your one review at the close. It imports `cases.card`, `execution.death_lines`,
+  `review.situations`/`_reads` and `replaylib.Match` roles from the engine checkout; a change to those names breaks it.
+- Removed on branch `close-site` (his word, waiting for his approval to merge): the Blind test and Golden moments pages,
+  `golden_stories.json`, and the knowledge pages behaviour, causal-map, discovery, learned-model, learning-report, values,
+  wp-model. The engine writes some of them again: `behaviour.py` (page and its index line), `learnednodes.py`,
+  `model.py` (wp-model.md), `discover.py`, `golden.py stories`. Stop those writes in the close, or a Train batch brings
+  the pages back. `knowledge/tactics.md` line 58 cites values.md in text.
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 (none)
@@ -29,9 +27,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   prototype, 2026-11-27). Prototype: branch `report-prototype` (`#/report/<match id>`; page
   `assets/js/pages/report.js`, data builder `tools/report/proto_build.py`, sample `data/report_proto/51683de9.json`,
   Men v Crew; since 69eee8a its death lines are the engine's own, word for word). In order:
-  1. Opus builds the exporter (outside `tools/replay_analysis/`) from the output of the latest full run: one file per
-     counted match on a `reports` branch; the page reads it in place of the prototype's file. It can start on the
-     f7165b1 run's output while 4a goes on; it is run again on the full run after the merge.
+  1. The exporter is built (`match-report` 2f68d33, `tools/report/export.py`): one file a counted match on the `reports`
+     branch (562 at 04310c3; two counted matches have no row in `recent.json` and are left out). Run it again on the
+     full run after the merge: `export.py <engine checkout> <plays file> <winchance file> <reports checkout>`.
   2. The readings it asks of the engine are built (R-810; `bundle-4` 0a8cca9 on: the set held, Shadow Shroud, their
      monks stopped, every prot, heal and interrupt ready with energy, what each would have done and the latest start
      that saves). Each death's change in win chance comes from `cases.py winchance` (run at ccd0a55, not kept): run it
@@ -199,6 +197,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-28, evening: full run at 04310c3 (plays file for the exporter only; Fable's files at 130e76f stand); the match
+  report's exporter and page (`match-report`), files on `reports`; Blind test, Golden moments and seven old knowledge
+  pages removed on `close-site` (his word). Both branches wait for his approval to merge.
 - 2026-11-28, midday: full run at f7165b1 reported; attempts report pushed (bundle-4 c2551bb); winchance sent to Denning.
 - 2026-11-28, midday: the plan changed with Denning (no blind tests; step 3 dropped; the query tool rewired at the
   close); match report prototype on the engine's own death lines; guild page phone fix on `guild-phone` (his approval
