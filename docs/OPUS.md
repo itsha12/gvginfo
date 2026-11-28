@@ -13,8 +13,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - The match report's exporter is built (branch `match-report`, `tools/report/export.py`; files on branch `reports`, 562
   matches at 04310c3): for your one review at the close. It imports `cases.card`, `execution.death_lines`,
   `review.situations`/`_reads` and `replaylib.Match` roles from the engine checkout; a change to those names breaks it.
-- Removed on branch `close-site` (his word, waiting for his approval to merge): the Blind test and Golden moments pages,
-  `golden_stories.json`, and the knowledge pages behaviour, causal-map, discovery, learned-model, learning-report, values,
+- Removed on branch `close-site` (his word, waiting for his approval to merge): the Blind test and Golden moments pages
+  (`golden_stories.json` kept: bundle-4 changed it, so it goes at the close), and the knowledge pages behaviour, causal-map, discovery, learned-model, learning-report, values,
   wp-model. The engine writes some of them again: `behaviour.py` (page and its index line), `learnednodes.py`,
   `model.py` (wp-model.md), `discover.py`, `golden.py stories`. Stop those writes in the close, or a Train batch brings
   the pages back. `knowledge/tactics.md` line 58 cites values.md in text.
