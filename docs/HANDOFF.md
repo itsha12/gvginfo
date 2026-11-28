@@ -56,8 +56,8 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
   be of kind `let through` (`skill`, `monk`, `at`, `by`, `tried`); a flag play's clock has `before_cap`.
 - Full runs: `tools/golden/families.sh run <work dir> <out dir> <main>/data/model/review_key.json` is the whole script
   now (`FAMILIES_KEEP_PLAYS=1` to take it up after a stop); `cases.py winchance` is still run apart for the exporter.
-- For METHODS ("Train batch on GitHub") and SPEC: the jobs `families` and `families_model`, the `trial` input, the win
-  model's series, the section of the learning report and `--prices model` are set out in ENGINE_NOTES section 37.
+- For METHODS ("Train batch on GitHub") and SPEC: the new jobs, `trial`, the report's section and `--prices model` are
+  in ENGINE_NOTES section 37 (last item).
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays` (the files beside the
@@ -67,15 +67,15 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
   and 7 GB: the development set about 7 minutes (`moments.py all <file> --dev`, 82 matches); a full run 30 with two
   workers and the machine to itself, then the gates 1, `cases.py execution` 27, `pressure` 10, each other report
   about a minute at 3.5 GB (`ladder` before `test`, R-545). Set `PYTHONDONTWRITEBYTECODE=1`; never edit an engine
-  file, or `families.sh`, while a run is going (workers are started afresh and read the code again). After a change: `tools/golden/review.py score <file> --key
-  <main>/data/model/review_key.json`, then `tools/golden/compare.py <before> <after>` (or `digest.py check`).
-  The view's rows: `review.py execution <file> <main>/data/model/execution_rows.json 51683de9 d06ef3c7 c19f13e3`;
-  one match's deaths in words: `execution.py deaths <the whole report id>`.
-  Site check: `python3 -m http.server`, then playwright with `/usr/bin/google-chrome`, api.github.com mocked.
+  file, or `families.sh`, while a run is going (workers are started afresh and read the code again). After a change:
+  `tools/golden/review.py score <file> --key <main>/data/model/review_key.json`, then `tools/golden/compare.py
+  <before> <after>` (or `digest.py check`). The view's rows: `review.py execution <file>
+  <main>/data/model/execution_rows.json 51683de9 d06ef3c7 c19f13e3`; one match's deaths in words: `execution.py
+  deaths <the whole report id>`. Site check: `python3 -m http.server`, then playwright with `/usr/bin/google-chrome`.
 
 ## Cautions
 - Never print or decode a sealed field in a chat. Don't merge `bundle-4` piecemeal (R-322). The branch's own
   `CLAUDE.md` and `docs/` are old copies: main's are kept up to date. `data/skills.json` is never edited by hand.
 - `data/model/interrupt_worth.json` (branch) and `docs/EXECUTION.md`'s lists are one list: change both. Another chat
-  may push to `bundle-4` (data files only): fetch before every push there. When a fault is found, say how many plays its
-  fix would move, not only how many trip the check (2026-11-28: 62 tripped, 228 moved).
+  may push to `bundle-4` (data files only) or to main: fetch before every push. When a fault is found, say how many
+  plays its fix would move, not only how many trip the check (2026-11-28: 62 tripped, 228 moved).
