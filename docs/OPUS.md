@@ -13,7 +13,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - The match report's exporter is built (branch `match-report`, `tools/report/export.py`; files on branch `reports`, 562
   matches at 04310c3): for your one review at the close. It imports `cases.card`, `execution.death_lines`,
   `review.situations`/`_reads` and `replaylib.Match` roles from the engine checkout; a change to those names breaks it.
-- Removed on branch `close-site` (his word, waiting for his approval to merge): the Blind test and Golden moments pages
+- Removed on main (merged from `close-site`, 5c27091, his approval): the Blind test and Golden moments pages
   (`golden_stories.json` kept: bundle-4 changed it, so it goes at the close), and the knowledge pages behaviour, causal-map, discovery, learned-model, learning-report, values,
   wp-model. The engine writes some of them again: `behaviour.py` (page and its index line), `learnednodes.py`,
   `model.py` (wp-model.md), `discover.py`, `golden.py stories`. Stop those writes in the close, or a Train batch brings
@@ -199,7 +199,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 ## Log (newest first)
 - 2026-11-28, evening: full run at 04310c3 (plays file for the exporter only; Fable's files at 130e76f stand); the match
   report's exporter and page (`match-report`), files on `reports`; Blind test, Golden moments and seven old knowledge
-  pages removed on `close-site` (his word). Both branches wait for his approval to merge.
+  pages removed (`close-site`, merged to main at his approval); `match-report` waits for the close's merge (his word).
 - 2026-11-28, midday: full run at f7165b1 reported; attempts report pushed (bundle-4 c2551bb); winchance sent to Denning.
 - 2026-11-28, midday: the plan changed with Denning (no blind tests; step 3 dropped; the query tool rewired at the
   close); match report prototype on the engine's own death lines; guild page phone fix on `guild-phone` (his approval
