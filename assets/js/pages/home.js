@@ -158,16 +158,3 @@ export function lineups(m) {
 </div>`;
     }).join("")}</div>`).join("")}</div>`;
 }
-
-// #/report/<match id>: the match report (parked, docs/OPUS.md). Until it is built, the button lands here.
-export async function renderReportPending(view, [id = ""]) {
-  const recent = await lazy("recent");
-  const m = recent?.matches?.find((x) => x.id === id);
-  const w = m && (m.teams.find((t) => t.won) || m.teams[0]), l = m && m.teams.find((t) => t !== w);
-  view.innerHTML = `<p><a href="#/matches">← Recent matches</a></p>
-    <h2>Match report</h2>
-    ${m ? `<p class="lede"><b>${esc(w.guild || "?")}</b> <span class="muted">[${esc(w.tag || "")}]</span> beat ${esc(l?.guild || "?")} <span class="muted">[${esc(l?.tag || "")}]</span>
-      on ${esc(m.map || "?")}, ${esc(m.occ || "")} ${esc(m.date || "")}, ${fmtDur(m.dur || 0)}.
-      <a href="https://gvg.report/report/${esc(m.id)}#map" target="_blank" rel="noopener">Open the replay on gvg.report</a>.</p>` : ""}
-    <div class="empty-state">The match report isn't built yet. This button will open it once it is.</div>`;
-}
