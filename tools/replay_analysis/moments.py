@@ -3646,7 +3646,7 @@ def dev_ids():
     import common, os
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     want = json.load(open(os.path.join(here, "data", "model", "dev_set.json")))["matches"]
-    have = set(common.replay_ids())
+    have = set(common.read_ids())                           # the counted matches and the games kept as tests only (R-866)
     return [r for r in want if r in have]
 
 
@@ -3684,8 +3684,8 @@ def run_all(path, jobs=2, ids=None, fresh=False):
     A worker is replaced every four matches (one kept for a whole run grows by about 30 MB a minute)."""
     import concurrent.futures as cf, multiprocessing, common, os, shutil
     from concurrent.futures.process import BrokenProcessPool
-    ids = ids if ids is not None else common.replay_ids()
-    idx = common.replay_index()
+    ids = ids if ids is not None else common.read_ids()     # the counted matches and the games kept as tests only (R-866)
+    idx, tests = common.replay_index(tests=True), set(common.tests_only())
     parts, key = path + ".parts", _engine_key()
     kf = os.path.join(parts, "ENGINE")
     if os.path.isdir(parts) and (fresh or not os.path.exists(kf) or open(kf).read().strip() != key): shutil.rmtree(parts)
@@ -3716,7 +3716,7 @@ def run_all(path, jobs=2, ids=None, fresh=False):
         with open(os.path.join(parts, r + ".json")) as f: return json.load(f)
     fm, fe, ep, ut, ut_m, sc, n_rec = collections.Counter(), collections.Counter(), [], collections.Counter(), 0, [], 0
     with open(path, "w") as f:                               # written a match at a time: the three lists of the file are three passes over the parts
-        f.write('{"matches": ' + json.dumps({r: {"map": idx[r]["map"], "date": idx[r]["date"][:10], "teams": idx[r]["teams"]} for r in out}) + ', "records": [')
+        f.write('{"matches": ' + json.dumps({r: {"map": idx[r]["map"], "date": idx[r]["date"][:10], "teams": idx[r]["teams"], **({"tests_only": True} if r in tests else {})} for r in out}) + ', "records": [')
         first = True
         for r in out:
             for x in part(r)["rec"]: f.write(("" if first else ", ") + json.dumps(x)); first = False; n_rec += 1
@@ -3736,6 +3736,8 @@ def run_all(path, jobs=2, ids=None, fresh=False):
             sc += [(r, c) for c in ex.get("selfcheck") or []]
         f.write('}, "errors": ' + json.dumps(bad) + "}")
     print(len(out), "matches,", n_rec, "moments,", len(bad), "errors", list(bad.items())[:3])
+    kept = [r for r in out if r in tests]
+    if kept: print(f"of them {len(kept)} kept as tests only (R-866: read against his marks, counted in no case and no figure): " + ", ".join(" v ".join(idx[r]["teams"]) for r in kept))
     print("flag runs set off for, by how the moment is read (R-461):", dict(fm))
     print("flag lives by how they ended, from gvg.report's flag objects (R-481):", dict(fe))
     print(f"the end of the match (Moments.end_play): {sum(1 for o in ep if (o.get('told') or {}).get('play') is not None)} plays for 28:00; {sum(1 for o in ep if o.get('kind') == 'push before it')} pushes before it, "

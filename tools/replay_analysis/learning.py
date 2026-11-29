@@ -454,7 +454,8 @@ def s_families(c, strict=False):
         c["parts"]["families"] = L + ["Not run: the families job's files are not here (data/model/families_run.json).", ""]
         return
     k, t = run["key"], run["truths"]
-    L += [f"**The new engine's run** (commit {run.get('commit')}): {run.get('matches')} counted matches read, {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error. "
+    L += [f"**The new engine's run** (commit {run.get('commit')}): {(run.get('matches') or 0) - (run.get('tests_only') or 0)} counted matches read" + (f" and {run['tests_only']} games kept as tests only "
+          "(read against Denning's marks, in no case and no figure below)" if run.get("tests_only") else "") + f", {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error. "
           f"The situations Denning graded Classic, which the engine must read as he did (the review key): {k['classic_pass']} pass, {k['classic_fail']} fail. "
           f"The known truths (statements about the game Denning approved, which the plays must bear out): {t['hold']} hold, {t['fail']} fail"
           + (f" ({', '.join(t['failing'])})" if t["failing"] else "") + f", {t['not_clear']} not clear, {t['too_few']} too few to call. "

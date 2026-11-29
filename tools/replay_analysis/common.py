@@ -10,8 +10,13 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # ---- which matches count (Denning, session 4u): replays played before TRAIN_FROM are left out of training and of
 # every benchmark built from replays; new picks come from PICK_FROM on. Team strength and lineup ratings still use every
 # stored result (they only rate who is good). Dates are the replay index's UTC dates.
-TRAIN_FROM = "2026-09-01"
-PICK_FROM = "2026-09-02"
+# The line is 6 September (R-864, settling R-673; it was 1 September): from there every stored match has an energy record.
+TRAIN_FROM = "2026-09-06"
+PICK_FROM = "2026-09-07"
+# Three games of 3 to 5 September hold rows he marked (xxx v NwAy, Men v NwAy, QenK v Fun): kept as tests only (R-866). A full run and the
+# development set still read them (`read_ids`), so the review key is scored on them; they are in no case, no figure and no training set
+# (`counted` takes them out of a plays file, and no other pool holds them: `replay_ids` is the counted matches alone).
+TESTS_ONLY = ("62c3fad6-2ebb-5a65-ae51-186c08822dc4", "b5760ac4-e21a-54d0-a6ea-d6b5bb0d0e5d", "7ff01864-64ea-5d6a-a396-a959c9673701")
 _INDEX = None
 
 
@@ -32,21 +37,50 @@ def henchman_games():
     return _HENCH
 
 
-def replay_index(all_dates=False):
+def replay_index(all_dates=False, tests=False):
     """{report id: index entry} of the stored replays that count: without those before TRAIN_FROM and without the
-    games in which a team fields a henchman (R-477); every stored replay with all_dates."""
+    games in which a team fields a henchman (R-477); every stored replay with all_dates; with `tests`, the games kept
+    as tests only beside the counted ones (R-866: what a full run reads)."""
     global _INDEX
     if _INDEX is None:
         import subprocess
         _INDEX = json.loads(subprocess.check_output(["git", "-C", REPO, "show", "origin/replays:index.json"]))["matches"]
     if all_dates: return dict(_INDEX)
     hench = henchman_games()
-    return {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM and k not in hench}
+    out = {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM and k not in hench}
+    if tests: out.update({k: _INDEX[k] for k in tests_only()})
+    return out
 
 
 def replay_ids():
     """Ids of the stored replays that count (from TRAIN_FROM on)."""
     return list(replay_index())
+
+
+def tests_only():
+    """Ids of the games kept as tests only (R-866): stored, played before the line, read against his marks and counted in nothing. One that is not in the
+    store stops the run (R-460: his marked rows would go unscored without a word)."""
+    replay_index(all_dates=True)
+    gone = [k for k in TESTS_ONLY if k not in _INDEX]
+    if gone: raise SystemExit(f"common: {len(gone)} of the games kept as tests only are not in the stored replays ({', '.join(k[:8] for k in gone)}): fetch the replays branch again (R-460)")
+    return [k for k in TESTS_ONLY if str(_INDEX[k].get("date", ""))[:10] < TRAIN_FROM]
+
+
+def read_ids():
+    """Ids a full run reads: the counted matches, then the games kept as tests only (R-866)."""
+    return replay_ids() + tests_only()
+
+
+def counted(D):
+    """A plays file (`moments.py all`) without the games kept as tests only (R-866), for everything that counts, compares or fits: the cases, the reports,
+    the truths. The gates that score his marks and the digest read the file whole. The same dict, changed in place and returned."""
+    t = {r for r, m in D["matches"].items() if m.get("tests_only")}
+    if t:
+        D["matches"] = {r: m for r, m in D["matches"].items() if r not in t}
+        D["records"] = [x for x in D["records"] if x["rid"] not in t]
+        D["plays"] = [p for p in D["plays"] if p["rid"] not in t]
+        D["flag_cost"] = {r: v for r, v in D["flag_cost"].items() if r not in t}
+    return D
 
 
 def period(rid):

@@ -110,7 +110,7 @@ cl = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
 # ---- the matches and the positions
 def load(path):
     import common, strength, cache
-    D, idx = json.load(open(path)), common.replay_index()
+    D, idx = common.counted(json.load(open(path))), common.replay_index()      # without the games kept as tests only (R-866)
     usual = json.load(open(os.path.join(REPO, "data", "benchmarks", "flag_arrival.json")))["usual"]
     by = collections.defaultdict(list)
     for k, v in usual.items(): by[k.split("|")[0]].append(v)
@@ -3806,7 +3806,7 @@ def excuse_report(path, out_json=None):
     dead player's fight were out of energy, where the energy of their minute before went, what the enemy took and with which skills, and how often the
     midline of a team that had the job to kill was out. It says what was so and never why a player died; nothing here is advice or a fix."""
     import energy, common
-    D = json.load(open(path)); idx = common.replay_index()
+    D = common.counted(json.load(open(path))); idx = common.replay_index()
     lines, res = [], {}
     pr = lambda x="": (lines.append(x), print(x))
     X = {}
@@ -4359,7 +4359,8 @@ def x3_thrown(D, pr, res):
 def attempts_report(path, out_json=None):
     """The kill attempts (stage X2, R-708, R-713): every spike of both teams read to its own outcome, how often it killed by how its package landed and by
     each kind of missed chance. A first look for stage X3, which tests each kind on unseen matches: nothing here is a finding, a fault or advice."""
-    D = json.load(open(path))
+    import common
+    D = common.counted(json.load(open(path)))
     A = [dict(r, rid=rid) for rid, fc in D["flag_cost"].items() for r in (fc.get("attempts") or [])]
     if not A: raise ValueError("the plays file carries no kill attempts: run moments.py all again on this engine (R-460)")
     lines, res = [], {"attempts": len(A), "matches": len({r["rid"] for r in A}), "tables": {}}
@@ -4419,7 +4420,8 @@ _PRESSURE_FC = {}
 
 
 def _pressure_init(path):
-    _PRESSURE_FC.update(json.load(open(path))["flag_cost"])
+    import common
+    _PRESSURE_FC.update(common.counted(json.load(open(path)))["flag_cost"])
 
 
 def _pressure_one(rid):
@@ -4452,7 +4454,8 @@ def pressure_report(path, out_json=None, jobs=2):
     or longer) at which a player dies within 8 s at least as often as a spike kills, the one that holds the most deaths with no spike. The plays file gives
     the spikes and the deaths (`flag_cost[rid].attempts`, `.deaths`); the danger itself is read from the replays here, so the file's own cut-offs do not bear."""
     import multiprocessing
-    rids = sorted(json.load(open(path))["flag_cost"])
+    import common
+    rids = sorted(common.counted(json.load(open(path)))["flag_cost"])
     tot, nsd, na, nk = collections.defaultdict(lambda: [0, 0, 0, 0]), 0, 0, 0
     with multiprocessing.Pool(jobs, initializer=_pressure_init, initargs=(path,)) as pool:
         for res, a, b, c in pool.imap_unordered(_pressure_one, rids, chunksize=2):
@@ -4509,9 +4512,9 @@ def positions_report(path, out_json=None):
     less the kill expected from the situation at the first big hit, fitted without the attempt's group of matches: stage X3's test). Too deep and monk
     following are whys nobody ruled a fault: told as one only if they pass (R-713). A snared frontline is a why, not a fault (R-804). Standing in area
     damage is set aside (R-807) and should have kited withdrawn (R-806): neither is read here."""
-    import execution as EX
+    import execution as EX, common
     from cache import fold_of, FOLDS
-    D = json.load(open(path))
+    D = common.counted(json.load(open(path)))
     S = [dict(r, rid=rid) for rid, fc in D["flag_cost"].items() for r in (fc.get("attempts") or [])]
     P = [dict(r, rid=rid) for rid, fc in D["flag_cost"].items() for r in (fc.get("pressure") or []) if r.get("after_spike") is None]
     A = S + P

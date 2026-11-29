@@ -97,10 +97,11 @@ tv = lambda v: sum(1 for t in truths if t["approved"] and t["verdict"] == v)
 dig = [l.strip() for l in log("digest").splitlines() if l.strip()]
 git = lambda *a: subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True).stdout.strip()
 failed = [l for l in open(os.path.join(W, "failed.txt")).read().splitlines() if l.strip()]
-out = {"about": "The families job (tools/golden/families.sh run): every counted match read by the new engine, its gates, and the cases.py reports whose files sit beside this one. "
+out = {"about": "The families job (tools/golden/families.sh run): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the new engine, its gates, and the cases.py reports whose files sit beside this one. "
                 "Read by the learning report's section \"The new families beside the old kinds\".",
        "commit": git("describe", "--always", "--dirty"), "branch": os.environ.get("GITHUB_REF_NAME") or git("rev-parse", "--abbrev-ref", "HEAD"),
        "matches": int(m.group(1)) if m else None, "moments": int(m.group(2)) if m else None, "errors": int(m.group(3)) if m else None,
+       "tests_only": int(x.group(1)) if (x := re.search(r"^of them (\d+) kept as tests only", log("moments"), re.M)) else 0,      # R-866: read and scored, counted in nothing
        "plays": int(x.group(1).replace(",", "")) if (x := re.search(r"\(([\d,]+) plays\)", log("digest"))) else None,
        "key": {"line": key_line, "classic_pass": k("classic, pass"), "classic_fail": k("FAIL")},
        "truths": {"hold": tv("HOLDS"), "fail": tv("FAILS"), "not_clear": tv("NOT CLEAR"), "too_few": tv("TOO FEW"), "failing": [t["id"] for t in truths if t["approved"] and t["verdict"] == "FAILS"]},

@@ -218,6 +218,12 @@ def measure(rows, hi, lo, rng):
 
 def run(path, out=None):
     D = json.load(open(path)); rng = random.Random(533); res, failed = [], 0
+    t_ = {r for r, m in D["matches"].items() if m.get("tests_only")}       # R-866: the games kept as tests only are in no count (as `common.counted`)
+    if t_:
+        D["matches"] = {r: m for r, m in D["matches"].items() if r not in t_}
+        D["plays"] = [p for p in D["plays"] if p["rid"] not in t_]
+        D["flag_cost"] = {r: v for r, v in D["flag_cost"].items() if r not in t_}
+        if "records" in D: D["records"] = [x for x in D["records"] if x["rid"] not in t_]
     n = len(D["matches"])
     print(f"The known truths (R-533), on {n} matches, {len(D['plays'])} plays" + ("" if n >= 300 else "  [not a run over every match: most truths will be too few to call]"))
     f = lambda v, share: (f"{100 * v:.0f}%" if share else f"{v:.2f}")
