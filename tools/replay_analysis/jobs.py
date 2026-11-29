@@ -499,6 +499,11 @@ def flag_plays(M, K, pinned_at):
         # ... and our own flag already up the field at that second, carried or lying where it was put down (his word on Men v hold 2:07): said on the card; the
         # play stays what he graded it (a stay), and whether such a spot belongs with the flag in hand is his to rule
         kw["our_flag_up"] = None if inhand else M.flag_up(A, min(anc, T))
+        # ... and whose next flag is up the field when the longest window told on the card is over (FLAG_AFTER_S, 180 s from the second the play is told from), by the
+        # same reading, own and theirs: the match report says it with the flag lead at that second ("its next flag is already up"), in place of a rule of the
+        # exporter's own (the close, 2026-11-29). None when the match is over by then. Nothing is matched on it or judged by it.
+        end_ = anc + FLAG_AFTER_S[-1]
+        kw["flags_up_after"] = None if end_ >= min(T, M.over) else {"own": M.flag_up(A, end_), "theirs": M.flag_up(B, end_)}
         # ... and the raw record on one clock, their runner's set-off, for the check of the readings themselves (his word, 2026-11-19: do the run, stay and timing
         # readings go with flag advantage; `cases.py ladder`): the flag lead (R-408) and the holder of the stand at fixed seconds from it, and the second of every cap
         # and every morale boost in the FLAG_TRACK_FOR that follow, by side. `told_after` is the seconds from it to the play's own t0 (the second the run is told by the

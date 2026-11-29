@@ -735,7 +735,12 @@ def ledger(E, tgt, t0, t1, died, first=None):
     have stopped of it (`Forensics.sets_damage`; None where he carries no shield set). Health is in points (`Forensics.health`)."""
     F, m = E.F, E.m
     ts = F._track(tgt)[0]
-    i0 = F.sample(tgt, t0)
+    # The start is his last sample before t0, never the one at t0's own tenth: what lands is counted after the start sample (`taken`), so a first hit recorded at
+    # the very tenth of a sample was left out of the sum while his health there was that of before it (Men v Crew 2:04, Men's Ranger: 84 health and 149 landed
+    # in a sum whose head says 212 landed on the 186 he had; "66 less than the parts give" was the first hit). It is also the health the burst on a hurt player
+    # is read from (`Forensics.spikes`: "the health the replay last found him at before its first hit"), so the head and the sum now give one figure.
+    i0 = F.sample(tgt, t0 - .05)
+    if i0 is None or not F.health(tgt, ts[i0]): i0 = F.sample(tgt, t0)       # no sample before it that finds him alive with his health read (he had just been brought back): the one at t0, as before
     s0 = ts[i0] if i0 is not None else t0
     i1 = None if died else F.sample(tgt, t1, after=True)
     s1 = t1 if died or i1 is None else ts[i1]
@@ -2802,7 +2807,11 @@ def death_lines(d, trig=None):
     if d.get("begun"):                                     # a cast the interrupt record gives to Shame is said as lost to Shame, not as interrupted (his mark on RACK v hdm, 6:28)
         lost = lambda n_, d_: next((w for w in shamed + ([trig[i] for i in d.get("walked") or ()] if trig is not None else []) if w["kind"] == "shame" and w["skill"] == nm(n_) and abs(d["first"] + d_ - w["began"]) <= .15), None)
         how = lambda n_, d_, o_: o_ if o_ != "interrupted" or lost(n_, d_) is None else "lost to Shame" + ("" if lost(n_, d_).get("fault", True) else f", which landed {lost(n_, d_)['seen']} s before it failed: no time to cancel")
-        L.append("Attempted, failed: " + "; ".join(f"{nm(n_)} {ba(d_)} {start} ({how(n_, d_, o_)})" for _k, n_, d_, o_ in d["begun"]) + ".")
+        # a cast already said on a "Late Prot" or "Late Heal" line (begun too late to land, R-821) is not said a second time here (the readability test of
+        # 2026-11-28: one late Blessed Light on two lines read as two casts)
+        late = [(x["kind"], nm(x.get("began") or x["skills"][0]), x["too_late"]) for x in d["faults"] if "too_late" in x]
+        B_ = [b for b in d["begun"] if not any(b[0] == k_ and nm(b[1]) == n_ and abs(b[2] - u_) <= .15 for k_, n_, u_ in late)]
+        if B_: L.append("Attempted, failed: " + "; ".join(f"{nm(n_)} {ba(d_)} {start} ({how(n_, d_, o_)})" for _k, n_, d_, o_ in B_) + ".")
     # what was no fault, and why (R-815): no monk in range before all else, then too fast, then each monk's own reason
     if not d.get("in_reach") and "in_reach" in d and not any(x.get("self") for x in d["faults"]) and not d["no_chance"]:
         L.append("No fault: no monk in range" + (f" (the nearest, {d['nearest'][0]}, at {d['nearest'][1]:,})." if d.get("nearest") else "."))

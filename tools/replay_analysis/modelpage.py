@@ -53,7 +53,7 @@ PERSPECTIVE = {
     "deaths": "the player's own team's: a high result (the player dies) is bad",
     "kill_conversion": "the attacking team's: a high result (the burst killed) is good for it",
     "flag_answer": "the answering team's: more seconds (a slower answer than possible) is bad for it",
-    "lord_damage": "the attacking team's: more Lord damage is good for it",
+    "lord_damage": "the defending team's: \"own\" is the team whose pit and Lord it is, the attackers are the enemy's; more Lord damage is bad for it",
 }
 ROW_UNIT = {"run_outcome": "a run at 5, 15 and 30 s in", "flag_swing": "a 20 s moment", "run_defence": "an enemy run at 5, 15 and 30 s in",
             "capture_speed": "an enemy capture", "power_play": "a power-play window", "fight_outcome": "a fight", "split_chance": "a 15 s moment",
@@ -196,7 +196,7 @@ GLOSSARY = [
     ("boost clock", "seconds until the stand holder's next morale boost (every 2 minutes held): + when own boost is coming, - when the enemy's is, 0 when nobody holds"),
     ("time down", "enemy minus own seconds until all dead players are back: positive means the enemy has more time down than own team, so more is good for own team"),
     ("seconds until the first defender arrived", "counted from the split entering the base; negative means a defender was already there or arrived before the split entered; 60 means nobody came within a minute"),
-    ("who carries (runner class)", "a label, not a scale: 0 warrior, 1 dervish, 2 assassin, 3 paragon, 4 ranger, 5 elementalist, 6 mesmer, 7 necromancer, 8 ritualist, 9 monk; read the curve as one reading per class"),
+    ("who carries (runner class)", "a label, not a scale: " + ", ".join(f"{i} {c}" for i, c in enumerate(__import__("common").RUNNER_CLASSES)) + "; read the curve as one reading per class, never as low to high"),
     ("escorts", "players travelling with the carrier; a run with many escorts is usually a contested run, so more escorts can read as a slower capture"),
     ("main", "the team's main group (players within 2,500 units of each other, not splitting or running)"),
     ("players within one spike", "players whose health, after death penalty, an enemy spike build could take in one spike (DP stacking)"),
@@ -227,6 +227,11 @@ def _map_names():
     return _NAMES
 
 
+# a win model input whose direction is not a cause (the readability test of 2026-11-28: "more of your footmen lost, higher chance" reads as backwards)
+WIN_NOTES = {"footmen_lost_diff": " (a reaction, never a price: on its own a footman is worth nothing to who wins, and beside the pit NPCs its price runs "
+                                  "backwards; the families' price of a position leaves footmen out)"}
+
+
 def win_model_lines():
     w = _load(os.path.join(REPO, "data", "model", "wp_model.json"))
     if not w: return ["(no win model yet)", ""]
@@ -234,8 +239,9 @@ def win_model_lines():
     L = [f"{w['rows']:,} rows (one per team per 15 s), {w['matches']} matches, {len(w['variables_in_use'])} variables in use. Held out by whole match: "
          f"log loss {gb.get('log_loss')} against {so.get('log_loss')} for strength alone; accuracy {gb.get('accuracy', 0):.0%} against {so.get('accuracy', 0):.0%}.", "",
          "Importance = the variable's average absolute contribution to the win chance across every row, in log-odds (0.8 is large, 0.1 small); "
-         "it says how much the variable moves the reading, not which way. Direction = the sign of its curve from low to high value, read on "
-         "\"Win-probability model\" (+ means more of it raises own win chance).", "",
+         "it says how much the variable moves the reading, not which way. Direction = the sign of its curve from low to high value "
+         "(+ means more of it goes with a higher win chance for own team). A direction is what goes with winning, not what wins: a line marked "
+         "\"a reaction\" reads backwards if taken as a cause.", "",
          "| Variable | Kind | Importance | Direction |", "|---|---|---|---|"]
     import features as F
     desc = getattr(F, "DESCRIPTIONS", {})
@@ -247,7 +253,7 @@ def win_model_lines():
         d = _re.split(r"\.\s+(?=[A-Z])", d)[0].rstrip(".")       # the first sentence: the definition, not the history
         cv = [c for c in (t.get("curve") or []) if c.get("from") is not None]
         direction = ("+" if cv[-1]["points"] > cv[0]["points"] + 1 else "-" if cv[-1]["points"] < cv[0]["points"] - 1 else "flat") if len(cv) >= 2 else ""
-        L.append(f"| {d} | {kind} | {t.get('importance', 0):.3f} | {direction} |")
+        L.append(f"| {d}{WIN_NOTES.get(t['term'], '')} | {kind} | {t.get('importance', 0):.3f} | {direction} |")
     L.append("")
     return L
 

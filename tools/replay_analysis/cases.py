@@ -355,7 +355,7 @@ def cases(D, M, B):
                     "their_flag": (p.get("beside") or {}).get("their_flag"), "boosts": {H: af[H]["boosts"] for H in HS},
                     "their_runner": p.get("their_runner"), "our_runner": p.get("our_runner"), "snares": (p.get("teams") or {}).get("snare"), "t1": p["t1"],
                     "our_capped": p["tests"].get("our flag is capped"), "main_deaths": (p.get("beside") or {}).get("deaths_at_the_main_fight"),
-                    "from_cap": bool((p.get("clock") or {}).get("from_cap")), "flag_up": p.get("our_flag_up"), "pre": pre, "track": p.get("track"), "lead": {H: af[H]["lead_change"] for H in HS}, "quiet": {H: af[H]["deaths"] == [0, 0] and af[H]["npcs"] == [0, 0] for H in HS},
+                    "from_cap": bool((p.get("clock") or {}).get("from_cap")), "flag_up": p.get("our_flag_up"), "up_after": p.get("flags_up_after"), "pre": pre, "track": p.get("track"), "lead": {H: af[H]["lead_change"] for H in HS}, "quiet": {H: af[H]["deaths"] == [0, 0] and af[H]["npcs"] == [0, 0] for H in HS},
                     "hard": {H: {"deaths": af[H]["deaths"], "npcs": af[H]["npcs"], "lead_change": af[H]["lead_change"], "boosts": af[H]["boosts"]} for H in HS}})
     return out, skipped
 
@@ -907,7 +907,9 @@ def card(s, i, K, M):
     # every number is said with whose it is (his word, 2026-11-19: "I need to know clearly WHO the numbers favour (7v6 in favour of Team, fight at stand)")
     place = lambda st_, own, foe: PLACE.get(int(st_), "elsewhere").format(own=own, foe=foe) if st_ is not None else "place not read"
     up = f"{us} up by {x[2] - x[3]:.0f}" if x[2] > x[3] else f"{them} up by {x[3] - x[2]:.0f}" if x[3] > x[2] else "even"
-    flags_ = f"{us} ahead on flags by {x[0]:.1f}" if x[0] >= 0.35 else f"{them} ahead on flags by {-x[0]:.1f}" if x[0] <= -0.35 else "flags level"
+    # every figure with its unit (the readability test of 2026-11-28): the flag lead is in flags (the tally of R-408), what followed is its change over the window,
+    # and the similar-spots figures are each answer's change in win chance, in points
+    flags_ = f"{us} ahead by {x[0]:.1f} flags" if x[0] >= 0.35 else f"{them} ahead by {-x[0]:.1f} flags" if x[0] <= -0.35 else "flags level"
     morale_ = lambda v: "no death penalty or boost" if v == 0 else f"{v:+.0f}"
     hold = f"{us} holds the stand" if c["stand"] == "own" else f"{them} holds the stand"
     # a cap that lands in the seconds after is said with it: who holds the stand at that second can be about to change (hold v RACK 10:49: RACK's flag has just
@@ -946,7 +948,7 @@ def card(s, i, K, M):
     theirs = f"{them}'s flag in at {at(k['their_end'])}" if tf == "captured" else f"{them}'s flag does not get in ({tf or 'not capped'}, {at(k['their_end'])})"
     ours = "" if d is None or d > 180 else (f"; {us}'s in at {at(k['our_end'])}" if k.get("our_how") == "captured" else f"; {us}'s does not get in")
     lc = h["lead_change"]
-    L.append(f"    What followed, 180 s on: {theirs}{ours}; flag lead {'not read' if lc is None else format(lc, '+.2f') + ' for ' + us}; deaths {us} {h['deaths'][0]}, {them} {h['deaths'][1]}; boosts {us} {h['boosts'][0]}, {them} {h['boosts'][1]}; "
+    L.append(f"    What followed, 180 s on: {theirs}{ours}; flag lead change {'not read' if lc is None else format(lc, '+.2f') + ' flags for ' + us}; deaths {us} {h['deaths'][0]}, {them} {h['deaths'][1]}; boosts {us} {h['boosts'][0]}, {them} {h['boosts'][1]}; "
              f"{us}'s chance of winning {100 * c['p0']:.0f}% to {100 * c['p0'] + c['v']['180']:.0f}% ({c['v']['180']:+.1f}).")
     r = s.read(i, K, False, "180"); W = r["calls"]
     if len(W) < 2: L.append("    Similar spots: too few to compare the answers.")
@@ -955,9 +957,9 @@ def card(s, i, K, M):
         if r.get("unusual"): L.append(f"    Similar spots: an unusual spot ({us} at {100 * c['p0']:.0f}% to win); the nearest cases all lie to one side of it, so no reading. {us} {DID_WORDS[c['call']]}.")
         else:
             if r["clear"]: verdict = f"the data favours {CALL_WORDS[r['advice']].format(R=R)} by {r['margin']:.1f} win points ({r['range'][0]:+.1f} to {r['range'][1]:+.1f})"
-            else: verdict = f"no clear difference ({r['margin']:.1f}, {r['range'][0]:+.1f} to {r['range'][1]:+.1f})"
+            else: verdict = f"no clear difference ({r['margin']:.1f} win points, {r['range'][0]:+.1f} to {r['range'][1]:+.1f})"
             mine = "" if "mine" not in r else f" {us} {DID_WORDS[c['call']]}: {VERDICT_WORDS.get(r['verdict'], r['verdict'])}."
-            L.append(f"    Similar spots, 180 s on, from the same position: {parts}: {verdict}.{mine}")
+            L.append(f"    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: {parts}: {verdict}.{mine}")
     if R != READS[0]: L = [f"    Second look, {R} s in, still nobody sent" + L[-1].strip()[len("Similar spots"):]]
     return "\n".join(L), {"id": c["id"], "lines": [x.strip() for x in L], "rid": c["rid"], "t": k["anchor"], "team": us, "read": R, "call": c["call"], "unusual": bool(r.get("unusual")), "compared": len(W) >= 2, "advice": r["advice"] if r["clear"] else None, "verdict": r["verdict"], "margin": r["margin"], "range": r["range"], "v180": c["v"]["180"]}
 
@@ -999,7 +1001,8 @@ def cards(path, which="f1", out_json=None, site=None):
                     head, spot, answer, followed, similar = r["lines"]
                     by[r["id"]] = {"id": r["id"], "t": r["t"], "team": r["team"], "head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "followed": followed, "similar": similar, "second": None,
                                    "reading": bool(r["compared"] and not r["unusual"]), "verdict": VERDICT_WORDS.get(r["verdict"], r["verdict"])}
-                elif r["id"] in by: by[r["id"]]["second"] = r["lines"][0]
+                elif r["id"] in by:                 # the second look with its own verdict: a card's `verdict` is the first look's only, and the two can part
+                    by[r["id"]]["second"] = r["lines"][0]; by[r["id"]]["verdict_second"] = VERDICT_WORDS.get(r["verdict"], r["verdict"])
             games.append({"rid": rid, "teams": m["teams"], "map": m["map"], "date": m["date"], "length_s": m.get("length_s"), "cards": list(by.values())})
         _keep_marks(games, site)
         eng = subprocess.check_output(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], text=True).strip()
@@ -1015,6 +1018,9 @@ def _substance(parts):
     chance of winning, and which answer the first look favours. `parts` = head, spot, answer, followed, similar."""
     import re
     head, spot, answer, followed, similar = (list(parts) + [""] * 5)[:5]
+    # the units added on 2026-11-29 are words, not substance: a card he marked in the earlier words is read in the new ones before the two are compared
+    spot = re.sub(r"ahead on flags by ([\d.]+)", r"ahead by \1 flags", spot)
+    followed = re.sub(r"flag lead ([-+][\d.]+) for ", r"flag lead change \1 flags for ", followed).replace("flag lead not read", "flag lead change not read")
     spot = re.sub(r"; [^;]*chance of winning \d+%\.?$", "", spot)
     followed = re.sub(r"; [^;]*chance of winning \d+% to \d+% \([-+][\d.]+\)\.?$", "", followed)
     fav = re.search(r"the data favours (a runner out by \d+ s|holding off|.+? over .+?) by [\d.]+ win points", similar)

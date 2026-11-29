@@ -665,8 +665,12 @@ def execution_rows(path, out, picks):
                 for sd, name in (("own", p0["team"]), ("their", foe)):
                     v = x.get(sd)
                     if not v: continue
-                    k, dm = v.get("spike_kill_share"), v.get("dmg")
-                    ctx.append(f"{name} " + ("made no spike" if k is None else f"killed with {100 * k:.0f}% of its spikes") + ("" if dm is None else f", {dm:.0f} damage a living player a 10 s"))
+                    # the spikes are counted over the situation's own seconds, the whole field, from the attempts record: the first play's own share
+                    # (`spike_kill_share`, the players of that play in its seconds) could say "0% of its spikes" over a row whose deaths were three spikes
+                    # that killed (Men v Crew 2:04; the readability test of 2026-11-28)
+                    sp = [a_ for a_ in fc.get("attempts") or () if a_["team"] == name and t0 <= a_["t"] <= t1]
+                    dm = v.get("dmg")
+                    ctx.append(f"{name} " + ("made no spike" if not sp else f"killed with {sum(1 for a_ in sp if a_.get('killed'))} of its {len(sp)} spike{'s' if len(sp) != 1 else ''}") + ("" if dm is None else f", {dm:.0f} damage a living player a 10 s"))
             groups.append({"n": n, "t0": t0, "t1": t1, "reads": reads, "context": "; ".join(ctx), "deaths": mine})
         for i, d in enumerate(DT):                              # a death no situation holds is told on its own: nothing is dropped
             if i not in home: groups.append({"n": None, "t0": int(d["t"]), "t1": int(d["t"]), "reads": "Outside any situation the engine reads.", "context": "", "deaths": [i]})

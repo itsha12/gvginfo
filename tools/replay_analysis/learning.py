@@ -440,7 +440,9 @@ def s_families(c, strict=False):
          "side by side. A family's test is the same question the goal test asks: where the advice is clear, did the teams whose call matched it do better "
          "than those whose call did not, on matches the advice never saw, in win points over the window, set against the same position, with a 90% range "
          "from drawing whole matches again. \"better\" = the range lies wholly above 0; \"worse\" = wholly below. A reading is a reading, not advice, "
-         "until its own scenario's test shows a gain.", ""]
+         "until its own scenario's test shows a gain. Each line names the situation and the seconds after the decision at which the result is read, says "
+         "in how many cases the nearest cases favoured one call clearly and which calls those were, and then how the teams that made that call fared "
+         "against those that made another.", ""]
     run = read("families_run.json")
     if run is None:
         if strict: raise SystemExit("the families job's files are missing (data/model/families_run.json): the families job did not run or its files were not carried over (R-460)")
@@ -448,9 +450,10 @@ def s_families(c, strict=False):
         return
     k, t = run["key"], run["truths"]
     L += [f"**The new engine's run** (commit {run.get('commit')}): {run.get('matches')} counted matches read, {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error. "
-          f"Classic rows of the review key: {k['classic_pass']} pass, {k['classic_fail']} fail. Known truths: {t['hold']} hold, {t['fail']} fail"
+          f"The situations he graded Classic, which the engine must read as he did (the review key): {k['classic_pass']} pass, {k['classic_fail']} fail. "
+          f"The known truths (statements about the game he approved, which the plays must bear out): {t['hold']} hold, {t['fail']} fail"
           + (f" ({', '.join(t['failing'])})" if t["failing"] else "") + f", {t['not_clear']} not clear, {t['too_few']} too few to call. "
-          f"The plays against the digest of the last full run: {'the same' if run['digest']['agrees'] else 'DIFFERENT'}"
+          f"The plays against those of the last full run, match by match (its digest): {'the same' if run['digest']['agrees'] else 'DIFFERENT'}"
           + ("." if run["digest"]["agrees"] else f" ({'; '.join(run['digest']['lines'])})."), ""]
     if run.get("gates_failed"): L += ["**A gate failed, so nothing below is to be built on until it is looked into:** " + "; ".join(run["gates_failed"]) + ".", ""]
     both = os.path.isdir(os.path.join(D, "prices_model"))
@@ -469,7 +472,10 @@ def s_families(c, strict=False):
         L += [f"**{title}** ({a.get('cases', sum(x.get('cases', 0) for x in (a.get('scenarios') or {}).values()) or '?')} cases; {len(ta)} tests)", ""]
         for name, x in ta:
             tally["the stand-in"][_verdict(x)] += 1
-            line = f"- {name}: clear advice in {x.get('rows', 0)} of {x['tally'].get('cases', 0)} cases, {x.get('matched', 0)} matched it. Matching it: {_test_words(x)}"
+            # what the advice was, by how often it was each call (the readability test of 2026-11-28: a test cannot be said as a sentence without it)
+            adv = "; ".join(f"{call} {n:,}" for call, n in sorted((x.get("advice") or {}).items(), key=lambda kv: -kv[1]))
+            line = (f"- {name}: the advice was clear in {x.get('rows', 0):,} of {x['tally'].get('cases', 0):,} cases" + (f" (the advice: {adv})" if adv else "")
+                    + f"; the team's own call matched it in {x.get('matched', 0):,}. Where it matched, against where it did not: {_test_words(x)}")
             pre = x.get("pre")
             if pre and pre["verdict"] != "no clear difference": line += f" (the minute before the decision already differed, {pre['effect']:+.1f}: the teams, not only the call)"
             if b:
