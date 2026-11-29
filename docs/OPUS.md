@@ -19,6 +19,17 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   `model.py` (wp-model.md), `discover.py`, `golden.py stories`. Stop those writes in the close, or a Train batch brings
   the pages back. `knowledge/tactics.md` line 58 cites values.md in text.
 
+- Opus's part of the close (R-855), for you to check and place: `docs/opus/spec-draft.md` (SPEC.md whole, as after the
+  merge) and `docs/opus/methods-draft.md` (METHODS.md whole); lines marked [until (c)] and [Fable: check] are yours to settle.
+- The readability test does NOT pass (`docs/opus/readability-2026-11-28.md`, 11 kinds of failure, the fixes by file):
+  most weight on stating the advice in `learning.s_families` and on the cards, the cards' verdict from both looks,
+  "own" on the Lord damage node, the runner-class code (5 and 6 swapped between glossary and tables), the 2:04 death
+  row's sum. Run it again (Opus) once fixed; settle first which old node models stay after (c).
+- HANDOFF "For Opus": the guild page's sideways scroll was the usual lineup's rows, not `.comp` (fixed on
+  `guild-comp-phone`, his word to merge); the exporter runs on f563834 unchanged (82 dev matches; Shadow Shroud lines
+  carried word for word; `let through` is on failed spikes, which the report does not show; `before_cap` breaks
+  nothing). `review.js` is yours by the ground rules below: Opus left "How to read and mark a row" alone.
+
 ## Queued for Opus (newest last; Opus clears a line when done)
 (none)
 
@@ -197,6 +208,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-28, night: the close, Opus's part: SPEC and METHODS drafted (`docs/opus/`); the readability test run (fails,
+  `docs/opus/readability-2026-11-28.md`); guild page phone fix on `guild-comp-phone`; the exporter checked on f563834.
+  The trial not yet started by him.
 - 2026-11-28, evening: full run at 04310c3 (plays file for the exporter only; Fable's files at 130e76f stand); the match
   report's exporter and page (`match-report`), files on `reports`; Blind test, Golden moments and seven old knowledge
   pages removed (`close-site`, merged to main at his approval); `match-report` waits for the close's merge (his word).
