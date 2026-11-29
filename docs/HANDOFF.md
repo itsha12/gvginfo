@@ -10,25 +10,25 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 > check out `bundle-4` in a second worktree, then carry on with "Next".
 > (If the clone leaves `bundle-4` untracked: `git fetch --depth=50 origin bundle-4:refs/remotes/origin/bundle-4`.)
 
-## State (2026-11-29, 02:15: rulings to R-861; nothing running; main as pushed; `bundle-4` 42400c7 on GitHub)
+## State (2026-11-29, 08:10: rulings to R-862; nothing running; main as pushed; `bundle-4` bb9116d)
 - Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
   564 matches count (R-477); 506 trained, the new code fits on 471. Baseline `baseline-2026-11-15`. R-570 holds.
 - The last bundled change before the merge (R-859; ENGINE_NOTES sections 20, 22, 44 and 37) HAS HAD ITS TRIAL: run
-  46230542465 at 42400c7, "new readings", 46 minutes, success; its output is on `trial-output`, Opus's to read. Until
-  Opus puts its files on, the digest, main's cards and rows and the `reports` files are still those of 04310c3. A
-  trial is the full run (section 37, last item); no chat runs the engine over every match.
-- HIS TWO READING CHANGES ARE BUILT, NOT YET PUSHED, NOT YET RUN IN FULL (R-860, R-861; section 44, last item): one
-  commit held in Fable's chat of 2026-11-29 until Opus's files of the first trial are on `bundle-4`, then pushed on
-  top. A missed Deep Wound removal listed only where it, with what its skill heals or stops, would have saved him
-  (Life Sheath read with its prot); a spike thrown at 300, read at its heaviest 3 s. Development set: no play moves
-  (the digest holds), 323 Classic rows pass, every report ran; only `thrown`, its places in `execution`, `deaths`.
+  46230542465 at 42400c7, "new readings", every gate held (Opus read it: no failures). Its report files and plays
+  digest are on `bundle-4` (bb9116d, put there by Fable); its `site/` files were NOT taken to main (41 of his 61
+  marked flag cards would ask to be marked again, 6 are no longer written: the second trial's take their place).
+  A trial is the full run (section 37, last item); no chat runs the engine over every match.
+- HIS TWO READING CHANGES ARE BUILT AND PUSHED, NOT YET RUN IN FULL (R-860 to R-862; section 44, last item; `bundle-4`
+  54c56b5): a missed Deep Wound removal listed only where it, with what its skill heals or stops, would have saved
+  him (Life Sheath read with its prot; one not told stays and says so); a spike thrown at 300, read at its heaviest
+  3 s. Development set: no play moves (it agrees with the first trial's digest on all 82 matches), 323 Classic rows
+  pass, every report ran; only `thrown`, its places in `execution`, and `deaths` differ.
 - The merge on paper: one conflict, `CLAUDE.md` (keep main's). The branch `match-over` is spent: his to delete.
 
 ## Next
-1. Opus reads the first trial ("For Opus" below) and puts its `files/` on `bundle-4`, the new plays digest among them.
-   Fable's commit goes on top. Then he starts the second trial: Actions, "Train batch", "Run workflow", "Use workflow
-   from" = `bundle-4`, "Trial" = yes (not "new readings": no play moves, so the first trial's digest must hold on
-   every match; a difference is a fault to bring to Fable). About 45 minutes.
+1. He starts the second trial: Actions, "Train batch", "Run workflow", "Use workflow from" = `bundle-4`, "Trial" =
+   yes (not "new readings": no play moves, so the first trial's digest must hold on every match; a difference is a
+   fault to bring to Fable). About 45 minutes. It writes `trial-output` over.
 2. Opus (no engine run): the second run's summary and `trial-output`; its `files/` to `bundle-4`, its `site/` to main
    (say how many marked cards ask to be marked again); the exporter's changes; the readability test again.
 3. His list of R-398 (items 1, 2, 3's remainder, 6, 7, 8, 10; from `docs/opus/pre-training-drafts.md`), his word on
@@ -40,8 +40,8 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 ## Open for Denning
 0. Held at his word (R-554): the cards for a flag in hand (R-553 to build) and a double run from the sender's side.
 1. Run again's gain on unseen matches (+2.0 at 90 s, +3.3 at 180 s; R-856): to set out to him spot by spot at the rebuild.
-2. Claude's readings in R-860 and R-861: his to correct. The Aegis figures again from the second trial. No row for an
-   even 6v6 and below. Wiki sync: his button before the retrain (R-765, R-398 item 6). R-673, R-576, R-575.
+2. The Aegis figures at 300 to give him from the second trial (section J); R-861's heaviest 3 s is Claude's to settle.
+   No row for an even 6v6 and below. Wiki sync: his button before the retrain (R-765, R-398 item 6). R-673, R-576, R-575.
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus does a full run" is now the trial's)
 - After his trial: `gh run view <id> --log --job <job>` for the gates; `git fetch --depth 1 origin

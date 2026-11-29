@@ -1807,7 +1807,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   play's own share had said 0%); the view's "How to read and mark a row" is written again to the rows as they read (main, `review.js`).
   Left as he settled them: "Success: ... blocking nothing" (his mark on Men v NwAy 9:20), and the number of missed chances beside fewer lines (a line
   holds one monk's chances, or every interrupt): the count is in the rows' file only, the page does not show it.
-- **His two reading changes (2026-11-29; R-860, R-861; `bundle-4`, the commit "His two reading changes"; the development set only, his next trial is its full run).**
+- **His two reading changes (2026-11-29; R-860 to R-862; `bundle-4` 54c56b5; the development set only, his next trial is its full run).**
   **Deep Wound left, listed only where it saves** (R-860, amending R-823; `death_rulings`): on a death a monk's missed removal is kept only where
   `removal_saves` says that removal, with what its skill heals, would have saved him; each removal alone, as the prots and heals are (R-812); one
   whose result is not told (the sum does not balance, or its prot is not read) stays and says so; what goes is kept in the death's `short`. The
