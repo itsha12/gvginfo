@@ -942,6 +942,19 @@ index pointing here. Read the section for a reading before changing it, and keep
   each step (the plays compared, the review key: 323 Classic rows pass). Not yet run in full: the digest on the branch is still that of 04310c3, so
   the digest gate fails until a full run writes it again (`families.sh run`, then `tools/golden/digest.py make <plays file> data/model/plays_digest.json`); a trial before that would fail by design.
 
+  **A trial is the full run (2026-11-29, `bundle-4` 42400c7; Opus's two proposals, reviewed and built; not yet run on GitHub).** A chat's full run
+  and a trial run the same script over the same matches (84 minutes against 42), and the first trial showed both machines read the same plays, so the
+  chat's run is dropped. (1) After the reports a trial runs `tools/golden/trial_output.sh`: `cases.py winchance`, main's Flag advice cards and
+  Execution rows written again from this run (main's files and his marks read from `origin/main`; his marks file is never written), and a line on
+  how many marked cards now ask to be marked again; the workflow keeps that, with the trial's report files, logs and section, on the branch
+  `trial-output` (one commit, written over by each trial), and the plays file in the artifact `families` (the exporter reads it). A chat then reads
+  `trial-output` with git: `files/data/model/*` to the engine branch, `site/*` to main; it runs nothing. Neither new step can fail a trial. (2) The
+  trial's third choice, "new readings" (`FAMILIES_NEW_DIGEST=1`), is the trial after an engine change that moves plays: the digest is compared, the
+  difference said, and the digest made again (`plays_digest.json` among the files); "yes" still fails on a digest that differs. (3) The two stages that
+  split by match run on sixteen machines (`cache.py shard k 16`, `shard_rows k 16`: both take any number and the later stages collect by pattern;
+  sixteen with the families job beside them is under the twenty jobs a free account runs at once): after an engine change every match is built again
+  there. Tried in the chat: `trial_output.sh` on the development set end to end, the branch commands against a local repository.
+
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
   "Before the next training run"): plan and spec, rulings, old files, the Templates and Meta tabs, skills from the
