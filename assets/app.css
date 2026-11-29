@@ -330,6 +330,9 @@ tr.selected td { background: var(--accent-soft); }
   .comp .lineup-row .pname { width: auto; flex: 1; }
   .comp .lineup-row .skillbar { display: flex; width: 100%; }
   .comp .lineup-row .slot { width: auto; height: auto; flex: 1 1 0; min-width: 0; aspect-ratio: 1; }
+  .lineup-slot > .skillbar { grid-column: 1 / -1; display: flex; width: 100%; }
+  .lineup-slot > .skillbar .slot { width: auto; height: auto; flex: 1 1 0; min-width: 0; aspect-ratio: 1; }
+  .lineup-slot > .btn { grid-column: 1 / -1; justify-self: start; }
 }
 
 /* player profile: pick characters to narrow the page */
