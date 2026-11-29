@@ -272,6 +272,56 @@ ones that have crossed it, with what the data says; he does not have to remember
 4. **The decision to split at all, stages 2 to 4** (section 27 of the notes): more trained matches.
 5. **Run again's gain on unseen matches** (R-856): set out to him spot by spot when the rebuild is read with him.
 
+### Family 4: what it is to hold (gathered 2026-11-29 from this page, the rulings, `knowledge/guild-halls.md`, `gvg-rules.md`, `guild-lord.md` and the tactics page)
+**Ruled already.** The calls of the table above (fight at main, the split game, turtle, play for 28:00, push for the
+Lord); the big advantages (three or more kills, a wipe: R-557); object control on the halls (R-312, R-315); the kinds
+of missed chance and good play which fail their check (R-848); an even main fight of 6 v 6 or fewer (R-868); the form
+of the query tool for a situation with no match (R-845); the definitions of a stand-off and a turtle ("Definitions").
+
+**The halls with an object have almost no matches.** Recorded matches since 6 September, by hall (903 in
+`data/matches/`; the counted replays are among them): Isle of Solitude 156, Corrupted Isle 144, Isle of Meditation 136,
+Druid's Isle 124, Uncharted Isle 114, Isle of Jade 108, Isle of Weeping Stone 60, Nomad's Isle 27, Imperial Isle 25,
+Isle of the Dead 9; Warrior's Isle, Isle of Wurms, Frozen Isle and Burning Isle none. Of R-312's object decisions
+only the vine seed (Druid's Isle) and the gate (Isle of Weeping Stone) can be read and tested; the trebuchet, the
+health shrine, the levers and the flame sentinels wait until the rotation brings their halls, and are not built before.
+
+**Ten decision points with no place yet, put to him 2026-11-29 (none ruled; his word on each: add, leave, or his
+correction). Claude's own knowledge of the game is the weaker source here: his word overrides it.**
+1. **The answer to a turtle, and stepping out of one.** "Turtle" is a call for the team that sits in its base; the
+   team outside has no call (hold the stand, boost and wait for 28:00; push in; send a few a second way for NPCs:
+   L11), and the team inside has no reading of when it may step out, to stop a cap or to meet a res (Q1).
+2. **The answer to a Lord push.** Family 2 answers a split; nothing answers a push on the Lord: everyone home, some
+   home (how many), or a race at their Lord (P6 to P8, L4), and whether to heal and prot the Lord himself at 50
+   points of the tiebreak for each enchantment (L7, L12).
+3. **How many go to the Lord.** Entourage is up while the pit's living NPCs outnumber the attackers in reach (five
+   with the pit whole, one fewer for each NPC killed: W4, the Guild Lord page). A push below the count is spent on a
+   Lord who takes 30 a hit; the number sent, against the count and against what is left at home, is a decision.
+4. **The res clock.** With kills in hand and their res seconds away: stay for a kill more or for NPCs, or back out
+   before they return (W8); and the team that is down: fight on short, or wait for its own res (J8). R-557 keeps one
+   or two kills as a state; this is the choice made in that state, and it sits beside R-868.
+5. **The last flag.** A boost needs the stand held for two minutes, so a cap after 26:00 completes none before
+   28:00, and a runner sent after it is a player away for nothing but denying theirs. Also a check on the flag family
+   as built: whether it still reads "no runner sent" as a fault in the last two minutes (not looked at yet).
+6. **Death penalty as a plan.** A team stacking it against a spike build (Q15): play for the boost, which takes
+   death penalty off first, and keep out of the fight until it lands; and from the other side, chasing one player to
+   60%, after which the res shrine no longer returns him.
+7. **Footmen as a target.** A team fallen to its footmen (R-307) stands on ground the enemy can take away for the
+   rest of the match by killing them (four a side on Corrupted Isle and Uncharted Isle, 258 matches): the footmen
+   first, or the players.
+8. **Resurrection Signet, now or kept.** It recharges only on a boost, so each use is one a boost: a res in the
+   fight now, or the two-minute res. It ties the flag to the fight; the execution catalogue reads a res only from the
+   killers' side (their interrupts ready).
+9. **Isle of Solitude's teleporter** (the most played hall): out from beside the Lord to the main field (R-309).
+   It makes the way back from a defence short, and lets a split caught in the base leave. The halls page lists
+   Solitude under "Halls without one"; whether its use is a route of the answer to a split is his to say.
+10. **Firing the trebuchet** (Warrior's Isle): who leaves the fight to work it and when, and what the team under it
+    does. The halls page has the three decisions about the kit and none about the shot. No match since 6 September.
+
+**A check, not a question (Claude's, offered 2026-11-29, not run).** The errands of the first minute on a hall with an
+object (the seed, the kit taken home, the sentinels, the shrine) fall in the opening, which the flag family now
+holds (R-799). Whether a player on such an errand is read as a runner, a part-run or a split: on Druid's Isle's
+matches of the development set, the one such hall with matches.
+
 ### The story so far (R-341; from Denning's notes on 14 golden moments)
 His notes tell a match as a chain, and the engine is being rebuilt to read it the same way. What the notes use:
 - **The map at any second** is a set of fights, each with its place, its numbers and who is in it: the main fight,

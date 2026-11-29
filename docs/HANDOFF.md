@@ -1,9 +1,10 @@
 # GvG Info: handoff for a new chat
 
-Rewritten each session; under 80 lines. `CLAUDE.md` is loaded already: read this, then only the section of
-`docs/ENGINE_NOTES.md` named beside the item you take up. The plan is `docs/REDESIGN.md`, the definitions
-`docs/DEFINITIONS.md`, the rulings `docs/RULINGS.md` (search it), the history `docs/CHANGELOG.md`. For execution work
-read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the order of work.
+Rewritten each session; under 80 lines. Every question that waits on his word is written under "Open for Denning"
+with the number it was put to him under and enough of its words that "3. Yes" can be matched here, with nothing
+else to read. `CLAUDE.md` is loaded already: read this, then only the section of `docs/ENGINE_NOTES.md` named beside
+the item you take up. Plan `docs/REDESIGN.md`, definitions `docs/DEFINITIONS.md`, rulings `docs/RULINGS.md` (search
+it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` first: every why, its rules, the order.
 
 ## Start a new chat in one message
 > Attach my repo itsha12/gvginfo with push access, clone it, read docs/HANDOFF.md (CLAUDE.md is loaded automatically),
@@ -14,12 +15,9 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 - Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
   521 MATCHES COUNT ON THE BRANCH (the line at 6 September, R-864; 564 on main until the merge) and three earlier
   games are read as tests only (R-866); 475 of the trained are left. Baseline `baseline-2026-11-15`. R-570 holds.
-- SINCE THE SECOND TRIAL (it held: `docs/OPUS.md`, "Run reports"), ON `bundle-4`, PUSHED, NOT YET RUN IN FULL:
-  b20a65c, the words the readability test asked for (notes sections 22, 37, 44; no record moves); 0ed4b7f, the
-  counting line with the tests-only games (notes section 38, last item). Development set: plays identical on all 82
-  matches both times, 323 Classic rows pass, the digest holds, every report ran (on 79 matches after the line).
-- His list of R-398 is gone through (R-863 to R-870; notes section 38): the register's review is in
-  `docs/DEFINITIONS.md` (last section), what waits in REDESIGN.md ("What waits, and when each is taken up").
+- SINCE THE SECOND TRIAL (it held), ON `bundle-4`, IN THE THIRD: b20a65c, the readability test's words (no record
+  moves); 0ed4b7f, the counting line (notes section 38). Development set: plays identical, 323 Classic rows pass.
+- His list of R-398 is gone through (R-863 to R-870): what waits is in REDESIGN.md ("What waits").
 
 ## Next
 1. His third trial is running: run 46294479726 at `bundle-4` 0ed4b7f, started 13:18 on 2026-11-29, about 45 minutes
@@ -32,25 +30,27 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 4. The rebuild read with him: the section side by side, the old kinds on the 475 trained matches against "before"
    on 506 (say so), which prices are kept (R-858), Run again spot by spot (R-856). Then (c), the old kinds retired
    (section 37; `pages_off.py` with them): Fable settles which old node models stay, whether Discovery resumes, the
-   rest of the model page, and the two lists (kept, retired) of the old engine's rulings in DEFINITIONS.md; the old
+   rest of the model page, the two lists (kept, retired) of the old engine's rulings in DEFINITIONS.md; the old
    engine's measurements come off the tactics page (R-873: say how many lines first). Then the archive branch and
-   the deletions (R-865), GitHub's Node 24 actions (Opus's proposal: versions checked against each action's release
-   notes, on one small run), and only then the faster runs (R-872; notes section 37, "Faster runs").
+   the deletions (R-865), GitHub's Node 24 actions (on one small run), then the faster runs (R-872; section 37).
 
 ## Open for Denning
-- Nothing waits on his word but the merge (his answers on the clean-up are filed, R-871 to R-873). At the rebuild:
-  Run again's gain (+2.0 at 90 s, +3.3 at 180 s; R-856) spot by spot. After it, at every batch's report: REDESIGN.md,
-  "What waits" (R-867).
+- Family 4 (the game plan): ten decision points with no place yet, put to him 2026-11-29, each for "add", "leave"
+  or his correction (in full: REDESIGN.md, "Family 4: what it is to hold"): 1 the answer to a turtle, and stepping
+  out of one; 2 the answer to a Lord push (all home, some, or race; healing the Lord); 3 how many go to the Lord
+  against Entourage's count; 4 the res clock (back out before their res; wait for our own); 5 the last flag (no
+  boost after 26:00); 6 death penalty as a plan (play for the boost; chase a player out at 60%); 7 footmen as a
+  target; 8 Resurrection Signet, now or kept; 9 Isle of Solitude's teleporter as a route; 10 firing the trebuchet.
+- Only the merge waits otherwise. At the rebuild: Run again's gain (+2.0 at 90 s, +3.3 at 180 s; R-856) spot by spot.
+  After it, at every batch's report: REDESIGN.md, "What waits" (R-867).
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
-- After his third trial: as for the second (`gh run view <id> --log --job <job>`; `git fetch --depth 1 origin
-  trial-output:refs/remotes/origin/trial-output`; `files/data/model/*` to `bundle-4`, `site/*` to main's
-  `data/model/`). Expect 524 matches read, 3 of them tests only, every report's counts lower (521 matches) and the
-  digest the same on every match read. The drafts of SPEC and METHODS: the line is 6 September (R-864, R-866).
+- After his third trial: as for the second (`git fetch --depth 1 origin trial-output:refs/remotes/origin/trial-output`;
+  `files/data/model/*` to `bundle-4`, `site/*` to main's `data/model/`). Expect 524 matches read, 3 tests only, every
+  count lower (521 matches), the digest the same on every match read. SPEC and METHODS drafts: the line is 6 September.
 - The exporter: the cards' flag sentences now read "X's flag still out at the end of the 180 s (it goes in later, at
-  11:36)" and the second look "Second look, 30 s in (nobody sent by 15 s)"; the rows' `faults` is the fault lines'
-  number; a situation's `context` reads "killed 3 with its 15 spikes and did 71 damage a living player of its own
-  every 10 s". Check the report page on them; run the exporter again after the third trial.
+  11:36)", the second look "Second look, 30 s in (nobody sent by 15 s)"; the rows' `faults` is the fault lines' number;
+  a situation's `context` is from the whole field. Check the report page on them; run it again after the trial.
 - The clean-up he ruled (R-871, R-873), after the trial is read. Read section 34 of `docs/ENGINE_NOTES.md` first: it
   is the specification and the checks. Drafts into `docs/opus/` for Fable's check, nothing in place: (1) the short
   `CLAUDE.md` with `docs/DATA_REFERENCE.md`; (2) the register's 35 long lines; (3) section 44 by reading. Yours on
