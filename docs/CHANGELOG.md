@@ -2,6 +2,15 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-29, afternoon (later): the pass of words before the merge, at his word (`bundle-4` de6fae0; no reading changes)
+- The third trial held (Opus's report); the readability test after it does not pass (two thirds clean). His three answers: the pass of words first; R-883 (a death's faults are every fault line, counted the same in the rows, the engine's head and the report); R-884 (a death by one's own Death Pact Signet carries no death penalty).
+- Morale against deaths was no fault of the reading: the replay's own morale record gives no penalty to 233 of 236 pact deaths on 280 stored matches (R-707). The card's morale note says it.
+- Cards: the verdict says which answers each figure compares (the two best; the team's own answer against the best where it is neither); the cards file's `about` and the page's guide say what "(120 cases)" counts, that ranges are 90%, and what the main fight's numbers are (옷옷옷옷 v RACK 2:13: no fault, each main group at that second).
+- Death rows: the head names every kind of fault line (Men v Crew 0:42: 4 to 6; deaths with a fault 10 to 11, as the report); the other team's player with his team on a trigger; "himself"; energy as one figure or "between"; the sum's second and "taken in the order they landed".
+- Families section: "90% range", no "+0.0" beside "better", "points", the opening's tests without their list number.
+- Checked on the development set against cd0fbc4: plays the same byte for byte (6,933), 323 Classic rows, the digest on 82 matches, every report file the same; 1,511 deaths through the new words; the 63 graded cards the same in substance. The three games' execution rows written again on main (words only: 40 of 44 rows); the Game review's guides brought in line (`review.js`).
+- Not done (a reading, not words): why Deep Wound left on him is no fault where no removal was a chance (Men v Crew 2:04). The model page's faults (3, 7) wait for (c).
+
 ## 2026-11-29, afternoon (a new chat): his five answers on the clean-up filed (R-871 to R-873); documents only
 - R-871: the three document changes for cheaper reads go ahead, Opus drafting and Fable checking (a short `CLAUDE.md` with `docs/DATA_REFERENCE.md`; the register's 35 long lines; section 44 by reading). R-872: the faster runs after the rebuild. R-873: the Mechanics tab off the site, the 23 small pages as one `knowledge/mechanics.md`, the old engine's measurements off the tactics page at (c), the Model tab kept.
 - The specification and the checks of each are in the notes (section 34; the faster runs in section 37). Found while writing them: the engine's comments cite six of the small pages by name (left until (c): no engine file is touched), and `knowledge/index.json` differs on the branch and is written by the engine (left alone on main until the merge).

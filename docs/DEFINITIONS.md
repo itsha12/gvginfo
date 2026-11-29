@@ -678,6 +678,12 @@ energy, degen, execution; the last section says where every ruling no other page
 - A pact kill (R-783): the caster of Death Pact Signet dies the next time the player he resurrected with it dies
   inside 120 s. His death is a why of its own, read from that player's death; no chance is read on it. A death with nothing landed on
   the player in the record lists no fault (R-783).
+- A pact death carries no death penalty (R-884). Morale is the replay's own record (`state.morale`), which holds it
+  so: a team's morale, the eight summed, is not its deaths times 15.
+- A death's faults are counted the same way everywhere, every fault line it shows: Deep Wound left, a missed or late
+  prot or heal, a missed interrupt, the shield set, a trigger fault, positioning, a cast into a ready interrupt
+  (R-883). The head keeps "Missed:" (R-821) and names each kind of fault line below it. *As built:* the head is made
+  from the death's own lines (`execution.FAULT_LINES`), and the rows' `faults` counts the same lines.
 - A job to kill with no kill attempt made is said as a fact; a fault of its own on a numbers advantage only if it
   passes the check on unseen matches (R-782).
 - What a missed prot would have stopped (R-784, R-785, R-791): each prot's own rule, as he approved it skill by

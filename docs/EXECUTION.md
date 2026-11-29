@@ -188,7 +188,8 @@ to kill and on every numbers advantage, attempt by attempt, with the enemy's cre
     player); the enchantments stripped from him, and for a prot what it would have stopped had it stayed; how long of
     the spike he held a set with no shield, and whether a shield would have saved him; the sentences in the match
     report's wording, with no ruling numbers; a cast begun too late to land reads "Late Heal:" or "Late Prot:" under
-    the same "Missed:" in the head (R-821). Built.
+    the same "Missed:" in the head (R-821), which names every kind of fault line below it, his own play and the
+    shield set with the missed chances, the count of faults being those lines everywhere (R-883). Built.
 52. **The wording of a death, further** (R-822). No ruling number and no explanation of a rule in a row he reviews.
     Each on a line of its own, under its label: "Trigger Fault:" (his own play: Bull's knockdown, Harrier's Cripple,
     Empathy, Clumsiness, Ineptitude, Backfire, Shame, Diversion, a damage-raising stance), "Positioning:" (too deep,

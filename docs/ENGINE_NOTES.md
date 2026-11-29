@@ -469,6 +469,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   new words as the old before a marked card is compared, so the words ask for no card again (the 63 cards written by the old code and the new from one plays
   file: the same substance on all 63, the same cards `changed`). The match report's exporter keeps the flag sentences as they stand (`export.py`, no "; " inside
   them). Not changed: "does not get in" for our own flag carries no time.
+- The words after the third trial's readability test (2026-11-29, afternoon; his word: the pass of words before the merge; no reading moves). **Morale against
+  deaths** was no fault of the reading: `state.morale` is the replay's own record (`mo` events), and the record gives no penalty to a death by one's own Death Pact
+  Signet (R-884; `knowledge/gvg-rules.md`). Checked against the raw record (R-707) on 280 stored matches: of 236 such deaths (the signet's cast on a player who
+  dies inside 120 s, the caster dying with him) 233 carry no `mo` event; of 4,085 other deaths away from the match's end 42 carry none. Men v Crew 4:01: five
+  deaths and "Men -60", the Derv's pact death at 3:41 among them. The spot's note is now `cases.MORALE_NOTE` (the card and the numbers family's row). **The
+  verdict beside its own figures** (Men v Crew 12:23): the first figure is the gap of the two best answers and says so ("between the two best answers", "over
+  the next best"); the team's own verdict is its answer against the best of the others (`read`: `mine`, `against`), and where its answer is neither of the two
+  best the gap is said with it ("5.3 win points under the best answer (...)"). What "(120 cases)" counts, that ranges are 90%, and that the main fight's
+  numbers are each main group at the decision's second (옷옷옷옷 v RACK 2:13, "RACK 3 v 옷옷옷옷 8": 옷옷옷옷's 8 Monk sets off from its own pit, where its
+  eight stand, and RACK's three are at the stand; `st["main"]`, no fault) are said once, in the cards file's `about` and the page's guide, not on every card.
+  `_substance` reads the new note as the old. The exporter's patterns still match (`cases\): (no clear difference \(...\)|the data favours ... win points \(...\))`).
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
@@ -1923,6 +1934,18 @@ index pointing here. Read the section for a reading before changing it, and keep
   are Draw Conditions 3, Purge Conditions 1, Purge Signet 1; one Life Sheath moves from not enough to saves (BcS v hook 25:03, hook's 7 Monk:
   "stopped 95 damage and healed for 130"). Main's three marked games: one row's words change (RACK v hdm 6:15, the Mesmer: Life Sheath "stopped 51
   damage and healed for 89" where it said "healed for 50"); no line goes.
+- The death's words after the third trial's readability test (2026-11-29, afternoon; no record moves). **One count of faults** (R-883): the head is made
+  from the death's own lines once they are written (`execution.FAULT_LINES`, `fault_lines`, `_head_faults`: the same table as the exporter's `MISSED_WORDS`,
+  a new kind of fault line goes into both), in the order the lines stand, and `review.py execution` counts the same lines (`faults`, `with_faults`). Men v
+  Crew: the 7 Monk at 0:42 4 to 6 ("Missed: shield set, trigger fault, prots, heals, interrupts."), the AoB Derv at 24:00 "Nothing missed." to "Missed: shield
+  set.", deaths with a fault 10 to 11, as the report has them; Men v NwAy 11 to 15; RACK v hdm 8. The record's own `faults` list and every report on it
+  (`cases.py execution`, `attempts`) are untouched. **Whose player**: on a death's row a trigger is said with the other team's name (`say_trigger(foe=)`:
+  "into Crew's Mesmer's Shame"), the dying team's own by role alone as before; the dying player's own interrupt is "himself". **Energy**: "sufficient energy
+  (56)" where the model's least and most are one, "(between 30 and 51)" where not. **The sum**: the second it starts at ("265 health of 540 at 0:40": the last
+  reading before the first hit, which lies before the time the head gives on a death with no spike), and what is left over is "taken in the order they
+  landed" (the walk caps a heal at his maximum and floors his health at nought, so it is not start + healed - landed: Men v Crew 27:20, 12 against "49 less").
+  NOT done, a reading and not words: a line saying why Deep Wound left on him is no fault where no removal was a chance (Men v Crew 2:04): the death's record
+  does not hold the reason (`deep_wound` has `on`, `at`, `carried`, `missing`), so the row cannot say it (R-460); it wants `F.chances`' reason kept.
 
 ## The old engine (retired at the close, R-323): the TQs and the causal map
 - **The Execution view's rows after the second trial** (2026-11-29, the readability test again; `bundle-4` b20a65c; `tools/golden/review.py execution` and
