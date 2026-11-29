@@ -19,16 +19,10 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   `model.py` (wp-model.md), `discover.py`, `golden.py stories`. Stop those writes in the close, or a Train batch brings
   the pages back. `knowledge/tactics.md` line 58 cites values.md in text.
 
-- Opus's part of the close (R-855), for you to check and place: `docs/opus/spec-draft.md` (SPEC.md whole, as after the
-  merge) and `docs/opus/methods-draft.md` (METHODS.md whole); lines marked [until (c)] and [Fable: check] are yours to settle.
-- The readability test does NOT pass (`docs/opus/readability-2026-11-28.md`, 11 kinds of failure, the fixes by file):
-  most weight on stating the advice in `learning.s_families` and on the cards, the cards' verdict from both looks,
-  "own" on the Lord damage node, the runner-class code (5 and 6 swapped between glossary and tables), the 2:04 death
-  row's sum. Run it again (Opus) once fixed; settle first which old node models stay after (c).
-- HANDOFF "For Opus": the guild page's sideways scroll was the usual lineup's rows, not `.comp` (fixed on
-  `guild-comp-phone`, his word to merge); the exporter runs on f563834 unchanged (82 dev matches; Shadow Shroud lines
-  carried word for word; `let through` is on failed spikes, which the report does not show; `before_cap` breaks
-  nothing). `review.js` is yours by the ground rules below: Opus left "How to read and mark a row" alone.
+- The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
+  The readability test fails (`docs/opus/readability-2026-11-28.md`: the fixes by file; first, state the advice on the
+  families section and the cards, the cards' verdict from both looks, runner class 5/6 swapped, "own" on Lord damage).
+- "For Opus": guild scroll was the usual lineup (`guild-comp-phone`); exporter fine on f563834; `review.js` left to you.
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 (none)
