@@ -5,6 +5,16 @@ item is a proposal for Denning to decide on, and for Fable to act on at the clos
 6, 7 and 10 of the list are not drafted here (1 and 7 wait for the engine to settle; 6 is his wiki button; 10 waits on
 more trained matches).
 
+## His answers, 2026-11-29 (00:53, to Opus; for Fable to file at the close)
+- R-283 (kiting stays whatever the data says): withdrawn by R-806; kiting is out of the model.
+- R-215 (Blind on the enemy frontline helps win the fight): kept as his stated link, tested once training resumes.
+- R-254 (Men v HC deaths 3 to 5, power plays 6 and 7): closed.
+- R-673: the counting line moves to 6 September before the rebuild (521 counted matches, all with an energy record).
+- Old engine files: one archive copy on a branch `archive-old-engine`, then deleted from main at the close.
+- Already settled before this list was asked (this file was stale): the guild page phone fix (merged 85ee2ee), the
+  finish line for execution (R-848), a prot or heal let through (R-850, built), a trial as the full run (42400c7),
+  the Men v NwAy deaths left unmarked (R-851).
+
 ## Item 2: review the rulings
 
 ### Where the register stands
