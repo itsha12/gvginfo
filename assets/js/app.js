@@ -1,7 +1,7 @@
 import { loadData, installTooltips } from "./core.js";
 import { renderHome, renderReportPending } from "./pages/home.js";
 import { renderSkills } from "./pages/skills.js";
-import { renderKnowledge, renderModel } from "./pages/knowledge.js";
+import { renderModel } from "./pages/knowledge.js";
 import { renderSettings } from "./pages/settings.js";
 import { renderBuilds } from "./pages/builds.js";
 import { renderPlayers } from "./pages/players.js";
@@ -9,7 +9,7 @@ import { renderSchedule } from "./pages/schedule.js";
 import { renderGuilds } from "./pages/guilds.js";
 import { renderPerson, renderCharacter } from "./pages/profile.js";
 
-const routes = { "": renderSchedule, schedule: renderSchedule, matches: renderHome, home: renderHome, report: renderReportPending, guilds: renderGuilds, builds: renderBuilds, players: renderPlayers, player: renderPerson, character: renderCharacter, skills: renderSkills, knowledge: renderKnowledge, model: renderModel, settings: renderSettings };
+const routes = { "": renderSchedule, schedule: renderSchedule, matches: renderHome, home: renderHome, report: renderReportPending, guilds: renderGuilds, builds: renderBuilds, players: renderPlayers, player: renderPerson, character: renderCharacter, skills: renderSkills, model: renderModel, settings: renderSettings };
 const view = document.getElementById("view");
 
 function route() {
