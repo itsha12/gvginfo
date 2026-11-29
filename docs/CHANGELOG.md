@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-29, afternoon (a new chat): his five answers on the clean-up filed (R-871 to R-873); documents only
+- R-871: the three document changes for cheaper reads go ahead, Opus drafting and Fable checking (a short `CLAUDE.md` with `docs/DATA_REFERENCE.md`; the register's 35 long lines; section 44 by reading). R-872: the faster runs after the rebuild. R-873: the Mechanics tab off the site, the 23 small pages as one `knowledge/mechanics.md`, the old engine's measurements off the tactics page at (c), the Model tab kept.
+- The specification and the checks of each are in the notes (section 34; the faster runs in section 37). Found while writing them: the engine's comments cite six of the small pages by name (left until (c): no engine file is touched), and `knowledge/index.json` differs on the branch and is written by the engine (left alone on main until the merge).
+- His third trial was started at 13:18 (run 46294479726 at `bundle-4` 0ed4b7f); not read in this session. No engine file changed.
+
 ## 2026-11-29, midday (a new chat): the words of the second readability test; his list of R-398 gone through (R-863 to R-870)
 - The second trial held (Opus read it); he ran the wiki pull (main 4e56a37: 1,235 skills, no cast time, recharge, energy or id changed; nothing for the engine).
 - `bundle-4` b20a65c, words only: the cards' "What followed" (a flag whose end is after the 180 s is "still out at the end of the 180 s", with what became of it) and second look ("nobody sent by 15 s"); `_substance` reads the new words as the old.

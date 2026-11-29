@@ -796,6 +796,50 @@ index pointing here. Read the section for a reading before changing it, and keep
 ### 34. Documents
 - Documents: SPEC.md and METHODS.md are replaced in place; the CHANGELOG gets at most ten lines per session; HANDOFF.md
   stays under 80 lines. Don't write session narrative into any other file.
+- **Cheaper reads (R-871; ruled 2026-11-29, nothing built).** Opus drafts into `docs/opus/`, Fable checks and puts in place; no document is
+  changed in place before the check. In this order (the first pays on every chat); none waits on the trial or the merge, none touches the branch:
+  1. **`CLAUDE.md` short**: at most 8,000 characters (23,753 on 2026-11-29; it is loaded once for each checkout a chat opens). Stays: the two
+     lines at its head, every line of "Working rules for the analysis engine", the writing rule of R-329, the list of the engine's documents at
+     one line each, "Rules", "Working alongside Opus", "Layout". Moves word for word to a new `docs/DATA_REFERENCE.md`, named in `CLAUDE.md` in
+     one line which says what it holds: the rest of "Answering questions" (the skill and match data fields, gvg.report, the replays and their
+     extras, the old engine's tools, schedule, builds, runes, people, tracking, the cache). The index of these notes moves to the head of this
+     file (a chat lists it: `grep -n "^### " docs/ENGINE_NOTES.md`). The lines on `knowledge/` are reworded for R-873 in the same draft. Check: a
+     script finds every line of today's file in one of the three; the draft lists each line it rewords, and why. Drafts:
+     `docs/opus/claude-md-draft.md`, `docs/opus/data-reference-draft.md`.
+  2. **The register's long lines**: the 35 rulings over 1,500 characters (70,080 characters between them): R-416, R-417, R-421, R-492, R-505,
+     R-512, R-535, R-536, R-557, R-562, R-573, R-575, R-576, R-579, R-580, R-583, R-590, R-591, R-595, R-596, R-601, R-610, R-620, R-625,
+     R-626, R-632, R-636, R-638, R-640, R-646, R-649, R-667, R-791, R-804, R-835. A line keeps what he ruled, his words and every quote, the
+     date, the figures put to him, and its marks (amended by, withdrawn by, settles); it ends "(Built: notes, section N.)". What is cut (how it
+     was built, the counts found while building, commits, tests) goes word for word to that reading's section here, unless the section says the
+     same already. No ruling is renumbered and no quote changed. Draft: `docs/opus/register-draft.md`, for each ruling the line as it would
+     stand, the words cut, and where they go or where they are said already.
+  3. **Section 44 by reading**: `#### 44.n` headings inside the section (not files of their own: a chat finds a part with
+     `grep -n "^#### 44" docs/ENGINE_NOTES.md` and reads those lines), each part at most about 16,000 characters (the section is 100,254,
+     in 25 items by session), the parts in the order of the catalogue's groups in `docs/EXECUTION.md`, and at the section's head an index: for
+     each part its readings, the functions and files it covers (a part is found from a function's name) and its rulings. Inside a part the
+     items stay word for word and in date order, newest last, so that a later statement still stands over an earlier one; an item which
+     covers several readings is cut between sentences, each piece under the item's own date and commit. Nothing is condensed or dropped in this
+     pass. Check: a script finds the same sentences in the old section and the new, the headings and the repeated date heads aside. Draft:
+     `docs/opus/notes-44-draft.md`, naming main's commit it was cut from; an item added to the section after that commit Fable places.
+- **The Mechanics tab off the site (R-873; ruled 2026-11-29, nothing built; the site is Opus's, on main).**
+  - The tab goes (`index.html`'s link, the route `#/knowledge`, `assets/js/pages/knowledge.js`, and any link to it from another page). The
+    Model tab and its structure page, `knowledge/model.md`, stay as they are.
+  - `knowledge/mechanics.md`, new, with a contents list: the 23 pages of the groups Character, Damage, Skills and timing, Creatures, Testing,
+    Reference and Misc (health, energy, attributes, armor, conditions; damage, critical-hits, weapons, weapon-mods, caps; attack-timing,
+    adrenaline, casting, defense, ranges; spirits, minions, pets; master-of-damage, test-scenarios; template-codes, skill-data-format; misc),
+    each under a heading of its title, its text word for word (nine **Tested** lines among them), and the 23 files deleted. Check: a script
+    finds every line of the 23 pages in the one document.
+  - `knowledge/README.md`, new (GitHub shows it on the folder): each document and what it holds, and for each old page name its heading now.
+  - Left as documents of their own: `tactics.md`, `match-reviews.md`, `guild-halls.md`, `gvg-rules.md`, `guild-lord.md` (the branch changes the
+    last two and `lord.py` cites `guild-lord.md`: left alone they ask nothing at the merge), `model.md` and the pages a run writes.
+  - `knowledge/index.json` is NOT changed on main before the merge: the branch's copy differs (the pages its runs write), the engine writes
+    into it (`modelpage.py`, `behaviour.py`) and `core.js` loads it. After the merge it is cut to what the Model tab and the engine use.
+  - No engine file is touched: its comments cite six old page names (`common.py` ranges.md; `execution.py` attack-timing.md and weapons.md;
+    `forensics.py` armor.md, casting.md, conditions.md). They are corrected with an engine change that moves the measurement key anyway (the
+    retirement at (c)); the README's list of old names serves until then.
+  - At (c), with the old kinds: the old engine's measurements come off `knowledge/tactics.md` (the **Claude:** lines and figures measured by
+    the old engine, such as "measured on 133 matches"); every **Denning:** line is untouched, a lesson of a match review with its match tags
+    stays, and a line id (`F1`, `S18`) which a kept module or a kept card still cites is kept. He is told how many lines go, before they go.
 
 ### 35. The readability test
 - Before an engine change ships, a fresh session that has not seen the build reads `knowledge/model.md` alone and must
@@ -919,6 +963,14 @@ index pointing here. Read the section for a reading before changing it, and keep
   the data files of R-398 item 3. `decisions.py` and `usual.py` are in the measurement key: the first Train batch after the retirement
   rebuilds the prepared data once more (it is the next batch of new matches, so nothing is run twice for it). With them goes the stand-in or the win
   model's prices, whichever the rebuild does not keep, and the section's side-by-side form.
+  **Faster runs (R-872; ruled 2026-11-29: after the rebuild's Train batch, nothing built).** From GitHub's own records: the second trial 49
+  minutes (`moments.py all` 21, the execution report 24, the pressure report 8); main's last Train batch (9 November) 65 (the main report part
+  24, the held-out models 17, the node models 16, fetching replays 9, the blind test round 6). The parts, each tried on a Trial = yes run
+  whose plays digest must be the same on every match as the run before it: `moments.py all` in shards on several machines (21 to about 5);
+  the execution report by match, in parallel (24 to perhaps 6 to 8: to be looked into first); a match's reading kept between runs when no
+  measurement module changed (a change to a report's words reads every match again today); the held-out models on ten machines, one for each
+  of `cache.FOLDS` (17 to about 3); the blind test step and the old report parts go at (c). Estimates, not measurements: a trial of 15 to 20
+  minutes, a Train batch of 25 to 30. After the Node 24 actions (one small run first), so that two workflow changes are never tried at once.
   **Order from here**: he starts the trial (R-857); Opus drafts SPEC and METHODS and runs the readability test; his list of R-398; the merge at his
   explicit word; he starts the Train batch; the report read with him; (c).
   **The trial read (2026-11-28, night; run 46221885494 at f563834, GitHub's machine, 4 cores).** 42 minutes (`moments.py all` 20, execution 19 beside
