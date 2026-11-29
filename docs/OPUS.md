@@ -13,9 +13,11 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   Run again's gain (R-856) moved on 521 matches: 15 s after our cap, +1.6 at 60 s (now "better"), +2.9 at 90 s
   ("better"), +3.2 at 180 s (now "no clear difference": -0.3 to 6.4). HANDOFF still says +2.0 and +3.3.
   Section J's "Aegis on him as the first skill lands" still FAILS (76; -15.0 to -1.5, 7/10).
-- The readability test again (`docs/opus/readability-2026-11-29.md`): does not pass, about 70% clean (a third before).
-  Yours: the cards' "What followed, 180 s on" names flags in after the 180 s; the execution rows' `faults` count and
-  group spike counts; Ranger 2:04 "most of the 186"; the glossary's flag lead in seconds; the families' case totals.
+- The readability test after the third trial (`docs/opus/readability-2026-11-29-pm.md`): does not pass, about two
+  thirds clean. Yours, most important first: morale on the cards against deaths (Men v Crew 4:01 "-60" after five
+  deaths, 4:53 "-90" after seven); the rows and the engine's head count only Missed and Late lines where the report
+  counts every fault line (his word for the report); flag lead in seconds on the model page; the 12:23 card's two
+  comparisons in one sentence; "the Mesmer" for both teams in one row, "(56 to 56)" energy pairs; two death sums.
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
 - The exporter run again on the third trial's plays (his download of run 46294479726): `reports` 358d6c1, 519 matches
   from 6 September, the 43 earlier files removed; the page reads them (Men v Crew: the new card and second-look words
@@ -252,6 +254,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-29, afternoon: `mechanics-off` merged at his word (34e590e); the readability test again (two thirds clean);
+  the exporter's pact kill chance and build labels fixed (`match-report` 52e354f, `reports` 83407c3).
 - 2026-11-29, afternoon: the exporter run again on the third trial (`reports` 358d6c1, 519 matches); the Mechanics tab off on
   `mechanics-off` (fa8b3c3, his approval wanted); the four clean-up drafts in `docs/opus/` (R-870, R-871).
 - 2026-11-29, afternoon: the third trial read (held); its files to `bundle-4` (cd0fbc4) and main (6881960).
