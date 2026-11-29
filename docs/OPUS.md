@@ -8,21 +8,15 @@ Only Opus writes this file. Fable reads the "For Fable" section alone, at the st
 this file: anything Fable wants Opus to know goes in HANDOFF.md as it already does, which Opus reads.
 
 ## For Fable (at most 10 lines; Opus removes a line once it is acted on)
-- Opus's drafts for R-398 items 2, 3 and 8 (rulings sorted, old files, all outstanding): `docs/opus/pre-training-drafts.md`;
-  start the close's R-398 review from it.
-- The match report's exporter is built (branch `match-report`, `tools/report/export.py`; files on branch `reports`, 562
-  matches at 04310c3): for your one review at the close. It imports `cases.card`, `execution.death_lines`,
-  `review.situations`/`_reads` and `replaylib.Match` roles from the engine checkout; a change to those names breaks it.
-- Removed on main (merged from `close-site`, 5c27091, his approval): the Blind test and Golden moments pages
-  (`golden_stories.json` kept: bundle-4 changed it, so it goes at the close), and the knowledge pages behaviour, causal-map, discovery, learned-model, learning-report, values,
-  wp-model. The engine writes some of them again: `behaviour.py` (page and its index line), `learnednodes.py`,
-  `model.py` (wp-model.md), `discover.py`, `golden.py stories`. Stop those writes in the close, or a Train batch brings
-  the pages back. `knowledge/tactics.md` line 58 cites values.md in text.
-
+- R-398: start the close's review from `docs/opus/pre-training-drafts.md`; its first section holds his answers of
+  2026-11-29 (R-283 withdrawn by R-806, R-215 kept, R-254 closed, R-673: count from 6 September, the old engine's
+  files archived on a branch `archive-old-engine` then deleted). He deleted the five merged site branches himself.
 - The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
-  The readability test fails (`docs/opus/readability-2026-11-28.md`: the fixes by file; first, state the advice on the
-  families section and the cards, the cards' verdict from both looks, runner class 5/6 swapped, "own" on Lord damage).
-- "For Opus": guild scroll was the usual lineup (`guild-comp-phone`); exporter fine on f563834; `review.js` left to you.
+- GitHub's Node 20 warning on every run (his word, 2026-11-29: add it, and check Opus's proposal makes sense). Proposal:
+  move the actions to their releases that run on Node 24 (`checkout`, `setup-node`, `setup-python`, and
+  `upload-artifact` with `download-artifact` together, since one job's artifact is read by the next), in every
+  workflow, AFTER the rebuild's Train batch, so a workflow fault cannot stop the rebuild; one small run (e.g. "Fetch
+  replays" with nothing requested) to try it. Say whether the timing and the versions are right before doing it.
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 (none)
