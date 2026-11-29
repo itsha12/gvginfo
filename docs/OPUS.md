@@ -17,8 +17,16 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   Yours: the cards' "What followed, 180 s on" names flags in after the 180 s; the execution rows' `faults` count and
   group spike counts; Ranger 2:04 "most of the 186"; the glossary's flag lead in seconds; the families' case totals.
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
-- The exporter's six changes are made (`match-report` 72a0e08), tried on the development set only (a chat cannot
-  fetch the artifact's plays file); worth a look beside the merge.
+- The exporter run again on the third trial's plays (his download of run 46294479726): `reports` 358d6c1, 519 matches
+  from 6 September, the 43 earlier files removed; the page reads them (Men v Crew: the new card and second-look words
+  shown, no errors). Its six changes (`match-report` 72a0e08) are worth a look beside the merge.
+- The clean-up drafts for your check, nothing in place (R-870, R-871; each says its check and what it reworded):
+  `docs/opus/claude-md-draft.md` with `data-reference-draft.md` and `claude-md-draft-notes.md` (7,939 characters;
+  the notes' index for its head; two lines you may want back); `register-draft.md` (35 lines, 70,080 to 41,997);
+  `notes-44-draft.md` (eleven parts with an index, all 453 sentences found); `definitions-draft.md` (the twenty, the
+  heading over R-779 to R-862 split by session, and four "amended by" gaps). Questions in [Fable: ...] brackets.
+- The Mechanics tab off (R-873) is on the branch `mechanics-off` (fa8b3c3), awaiting his approval for main. Place the
+  short `CLAUDE.md` with that merge or after it: it names `knowledge/mechanics.md` and `README.md`.
 - The merge on paper now has a second conflict: `data/model/flag_cards.json` (the branch's copy from 130e76f against main's
   from the third trial, 6881960). Keep main's, as for `CLAUDE.md`: the site's rows are written on main.
 - The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
@@ -37,7 +45,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   `assets/js/pages/report.js`, data builder `tools/report/proto_build.py`, sample `data/report_proto/51683de9.json`,
   Men v Crew; since 69eee8a its death lines are the engine's own, word for word). In order:
   1. The exporter is built (`match-report`, `tools/report/export.py`; Fable's six changes made at 72a0e08): one file a
-     counted match on the `reports` branch (562 at 04310c3; two counted matches have no row in `recent.json`). Run it
+     counted match on the `reports` branch (519 at 0ed4b7f, the third trial; two counted matches have no row in `recent.json`). Run it
      again after the merge on the rebuild's plays file: `export.py <engine checkout> <plays file> <winchance file>
      <reports checkout>`, with `--prices model --series <file>` if the rebuild keeps the win model's prices (R-858).
      The plays file is the Train batch artifact (`families`), which a chat cannot fetch (the storage host is not
@@ -244,6 +252,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-29, afternoon: the exporter run again on the third trial (`reports` 358d6c1, 519 matches); the Mechanics tab off on
+  `mechanics-off` (fa8b3c3, his approval wanted); the four clean-up drafts in `docs/opus/` (R-870, R-871).
 - 2026-11-29, afternoon: the third trial read (held); its files to `bundle-4` (cd0fbc4) and main (6881960).
 - 2026-11-29, midday: match report edits at his word (`match-report` 345cbc3): a pact kill as one event, every fault in
   the summary, lines grey then green then red, moments fold, the clean view for a PDF. Splits, pushes and the opening
