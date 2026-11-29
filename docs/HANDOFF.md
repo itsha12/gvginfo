@@ -10,56 +10,56 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 > check out `bundle-4` in a second worktree, then carry on with "Next".
 > (If the clone leaves `bundle-4` untracked: `git fetch --depth=50 origin bundle-4:refs/remotes/origin/bundle-4`.)
 
-## State (2026-11-29, 08:10: rulings to R-862; nothing running; main as pushed; `bundle-4` bb9116d)
+## State (2026-11-29, 13:00: rulings to R-870; nothing running; main as pushed; `bundle-4` on GitHub cf2e024)
 - Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
-  564 matches count (R-477); 506 trained, the new code fits on 471. Baseline `baseline-2026-11-15`. R-570 holds.
-- The last bundled change before the merge (R-859; ENGINE_NOTES sections 20, 22, 44 and 37) HAS HAD ITS TRIAL: run
-  46230542465 at 42400c7, "new readings", every gate held (Opus read it: no failures). Its report files and plays
-  digest are on `bundle-4` (bb9116d, put there by Fable); its `site/` files were NOT taken to main (41 of his 61
-  marked flag cards would ask to be marked again, 6 are no longer written: the second trial's take their place).
-  A trial is the full run (section 37, last item); no chat runs the engine over every match.
-- HIS TWO READING CHANGES ARE BUILT AND PUSHED, NOT YET RUN IN FULL (R-860 to R-862; section 44, last item; `bundle-4`
-  54c56b5): a missed Deep Wound removal listed only where it, with what its skill heals or stops, would have saved
-  him (Life Sheath read with its prot; one not told stays and says so); a spike thrown at 300, read at its heaviest
-  3 s. Development set: no play moves (it agrees with the first trial's digest on all 82 matches), 323 Classic rows
-  pass, every report ran; only `thrown`, its places in `execution`, and `deaths` differ.
-- The merge on paper: one conflict, `CLAUDE.md` (keep main's). The branch `match-over` is spent: his to delete.
+  564 matches count today (R-477); 506 trained, the new code fits on 471. Baseline `baseline-2026-11-15`. R-570 holds.
+- THE SECOND TRIAL HELD (run 46269439967 at bb9116d, read by Opus: `docs/OPUS.md`, "Run reports"): every gate, the
+  digest the same on all 564. Its files are on `bundle-4` (cf2e024) and its cards and rows on main (d8bf5e8).
+- THE WORDS THE READABILITY TEST ASKED FOR ARE MADE (`bundle-4` b20a65c; notes sections 22, 37, 44): the cards' "What
+  followed" and second look, the Execution rows' context, kills and `faults`, "more than the N health", the families
+  section. Development set against cf2e024: the plays file identical to the last record, 323 Classic rows pass, every
+  report file the same; no marked card or row asks to be marked again for the words. b20a65c IS COMMITTED IN FABLE'S
+  CHAT AND PUSHED ONLY AT HIS WORD: if `origin/bundle-4` does not hold it, ask him, or make it again from those notes.
+- HIS LIST OF R-398 IS GONE THROUGH (R-863 to R-870; notes section 38): the wiki pull done (nothing for the engine),
+  the register's review in `docs/DEFINITIONS.md` (last section), what waits in REDESIGN.md ("What waits, and when").
 
 ## Next
-1. He starts the second trial: Actions, "Train batch", "Run workflow", "Use workflow from" = `bundle-4`, "Trial" =
-   yes (not "new readings": no play moves, so the first trial's digest must hold on every match; a difference is a
-   fault to bring to Fable). About 45 minutes. It writes `trial-output` over.
-2. Opus (no engine run): the second run's summary and `trial-output`; its `files/` to `bundle-4`, its `site/` to main
-   (say how many marked cards ask to be marked again); the exporter's changes; the readability test again.
-3. His list of R-398 (items 1, 2, 3's remainder, 6, 7, 8, 10; from `docs/opus/pre-training-drafts.md`), his word on
-   each. The merge only at his explicit word; then one Train batch (he starts it, `add_batch` no, `trial` no): hours.
-4. The rebuild read with him: the section side by side, the old kinds on 471 matches against "before" on 506 (say so),
-   which prices are kept (R-858). Then (c), the old kinds retired (section 37; `pages_off.py` with them): Fable
-   settles which old node models stay, whether Discovery resumes, and the rest of the model page.
+1. His word to push b20a65c (words only).
+2. Fable, on `bundle-4`, before the merge: THE COUNTING LINE AT 6 SEPTEMBER (R-864) WITH THREE EARLY GAMES KEPT AS
+   TESTS ONLY (R-866; notes section 38, last item): `common.TRAIN_FROM` and `PICK_FROM`, every reader of
+   `replay_ids()`, the three games still read by `moments.py all` and the gates and kept out of every case, figure
+   and training set; `CLAUDE.md`'s line and METHODS "Which matches count". Put the approach to him first. Development
+   set, then pushed at his word. 43 of 564 go (521 left); the digest must hold on every match left.
+3. He starts the third trial (Actions, "Train batch", "Use workflow from" = `bundle-4`, "Trial" = yes; about 45
+   minutes). Opus reads it as before: `files/` to `bundle-4`, `site/` to main (say how many marked cards ask again),
+   the exporter run again, the readability test again (the model page's glossary and old node models wait for (c)).
+4. The merge only at his explicit word (two conflicts on paper, `CLAUDE.md` and `data/model/flag_cards.json`: keep
+   main's); then one Train batch (he starts it, `add_batch` no, `trial` no): hours.
+5. The rebuild read with him: the section side by side, the old kinds on the trained matches against "before" on 506
+   (say so), which prices are kept (R-858), Run again spot by spot (R-856). Then (c), the old kinds retired (section
+   37; `pages_off.py` with them): Fable settles which old node models stay, whether Discovery resumes, the rest of the
+   model page, and the two lists (kept, retired) of the old engine's rulings in DEFINITIONS.md. Then the archive
+   branch and the deletions (R-865), and GitHub's Node 24 actions (Opus's proposal: the timing is right, after the
+   rebuild's Train batch; the versions are checked against each action's release notes then, on one small run).
 
 ## Open for Denning
-0. Held at his word (R-554): the cards for a flag in hand (R-553 to build) and a double run from the sender's side.
-1. Run again's gain on unseen matches (+2.0 at 90 s, +3.3 at 180 s; R-856): to set out to him spot by spot at the rebuild.
-2. The Aegis figures at 300 to give him from the second trial (section J); R-861's heaviest 3 s is Claude's to settle.
-   No row for an even 6v6 and below. Wiki sync: his button before the retrain (R-765, R-398 item 6). R-673, R-576, R-575.
+- Now: his word to push (Next 1) and on the approach to the counting line (Next 2). At the rebuild: Run again's gain
+  (+2.0 at 90 s, +3.3 at 180 s; R-856) spot by spot. At every batch's report after it: REDESIGN.md, "What waits"
+  (R-867). Aegis at 300 was given to him (already on him as the first skill lands fails, 77 spikes, and waits).
 
-## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus does a full run" is now the trial's)
-- After his trial: `gh run view <id> --log --job <job>` for the gates; `git fetch --depth 1 origin
-  trial-output:refs/remotes/origin/trial-output`. `README.md` names the commit; `trial_output.txt` what was made;
-  `differ.txt` what moved in the report files; `files/data/model/*` (the reports, `plays_digest.json`,
-  `families_run.json`) go to `bundle-4` as data files; `site/flag_cards.json` and `site/execution_rows.json` to
-  main's `data/model/`; `winchance.json.gz` and the artifact's `plays.json.gz` (`gh run download <id> -n families`)
-  are the exporter's inputs. With "new readings" the digest's difference is expected: say how many matches moved.
-  The second trial: expect section J, the execution reports and one of his three games' rows (RACK v hdm 6:15) to differ.
-- The exporter (Fable's one review, 2f68d33: sound; no blank from the cards' sentences). To change: (1) `ending` from
-  the replay (the losing Guild Lord's `dt` is a Lord kill, else Lord damage), not the length: 32882ec3 is wrong (Lord
-  dead at 27:53). (2) `in_hand`: from the case's `up_after` (`own`, `theirs`: the engine's `flag_up` at the end of
-  the 180 s; say "its next flag is already up"), not the exporter's own rule. (3) THE CARDS' SENTENCES CHANGED
-  (units): take `lead_change`, deaths and boosts from the case (`c["hard"]["180"]`), not the sentence (the pattern
-  "flag lead -1.59 for" no longer matches and would go blank); show both looks' verdicts in the cards' words
-  (`cases.VERDICT_WORDS`); stop when a card with a reading yields no alternatives. (4) `kind()` passes unknown first
-  words as "info": keep the full table, stop on one not in it (R-460); show the lines' number, not `faults`. (5) Draw
-  a moment at its own chance; a team's deaths from the list. (6) After the rebuild, price as the cards do.
+## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
+- After his third trial: as for the second (`gh run view <id> --log --job <job>`; `git fetch --depth 1 origin
+  trial-output:refs/remotes/origin/trial-output`; `files/data/model/*` to `bundle-4`, `site/*` to main's
+  `data/model/`). Expect every report's counts to fall (521 matches) and the digest to hold on the matches left.
+- The exporter: the cards' flag sentences now read "X's flag still out at the end of the 180 s (it goes in later, at
+  11:36)" and the second look "Second look, 30 s in (nobody sent by 15 s)"; the rows' `faults` is the fault lines'
+  number; a situation's `context` reads "killed 3 with its 15 spikes and did 71 damage a living player of its own
+  every 10 s". Check the report page on them; run the exporter again after the third trial.
+- The register (R-870; no ruling renumbered, no line's words changed): (1) draft, in `docs/opus/definitions-draft.md`
+  for Fable's check, the definition lines of the twenty rulings DEFINITIONS.md lists as "not yet under their topic"
+  (R-326, R-328, R-332, R-333, R-336, R-337, R-343, R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413,
+  R-415, R-659), each with its *As built* from the notes and `common.py` on `bundle-4`; (2) split the heading over
+  R-779 to R-842 by session; (3) where a ruling carries "amended by", see that DEFINITIONS.md cites the amending one.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`. `moments.py` and the

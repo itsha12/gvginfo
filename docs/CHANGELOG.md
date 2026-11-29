@@ -2,6 +2,16 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-29, midday (a new chat): the words of the second readability test; his list of R-398 gone through (R-863 to R-870)
+- The second trial held (Opus read it); he ran the wiki pull (main 4e56a37: 1,235 skills, no cast time, recharge, energy or id changed; nothing for the engine).
+- `bundle-4` b20a65c, words only: the cards' "What followed" (a flag whose end is after the 180 s is "still out at the end of the 180 s", with what became of it) and second look ("nobody sent by 15 s"); `_substance` reads the new words as the old.
+- `review.py execution`: a situation's context from the replay over its own seconds, the whole field (the first play's record held its runners only: Men v Crew's opening "Men 82, Crew 17" was two of Men and one of Crew); kills by the death; `faults` = the fault lines. `execution.py`: "more than the N health he had".
+- `learning.py` families: the floor under "too few to call", Denning named, a family's count against its tests', a flag in hand held, the old kinds in the section's own words.
+- Checked on the development set against cf2e024: the plays file identical to the last record (6,933 plays), 323 Classic rows pass, the digest holds, every report file the same; the same cards and rows ask to be marked again as before.
+- R-863 to R-865 filed from Opus's notes (R-283 withdrawn, R-215 kept, R-254 closed; the counting line to 6 September; the archive branch). R-866 to R-870, his answers today: three early games kept as tests only; the held flag cards and the failing execution kinds wait, with a step (REDESIGN.md, "What waits, and when each is taken up"); an even 6 v 6 waits for family 4; a flag held at home stands; the register's review is Claude's to judge.
+- The register's review (R-398 item 2): every ruling no other page cites is named once in DEFINITIONS.md with where it stands (223: his GvG knowledge on the tactics page, which matches count, the old engine's rules until (c), process, closed, twenty definitions still to write under their topics).
+- Next: his word to push b20a65c; the counting line with the tests-only games on `bundle-4` (approach put to him first); his third trial; the merge at his word.
+
 ## 2026-11-29, after 01:00 (a new chat): R-860 and R-861 filed; his two reading changes built on `bundle-4` (development set)
 - His word on Claude's readings R-811 to R-849 filed: all stand but two (R-860 amends R-823, R-861 amends R-837); EXECUTION.md rules 53 and 66 replaced.
 - `execution.py` (`death_rulings`): on a death a monk's missed Deep Wound removal is listed only where it, with what its skill heals, would have saved him; each removal alone; one not told stays and says so; what goes is kept in `short`. The attempts' own records and the line on a survived spike are untouched.

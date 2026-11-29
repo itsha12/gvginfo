@@ -462,6 +462,13 @@ index pointing here. Read the section for a reading before changing it, and keep
   record also carries `flags_up_after` (`Moments.flag_up` for both teams at the end of the 180 s; None when the match is over by then; the case's
   `up_after`), for the match report's line on the flag lead in place of a rule of the exporter's own: on the development set no play moves but by
   that key. The exporter read "flag lead" and the deaths and boosts from the sentence: it must take them from the case (`c["hard"]["180"]`).
+- **The cards' words after the second trial** (2026-11-29, the readability test again; `bundle-4` b20a65c; words only). "What followed, 180 s on" said a
+  flag's end wherever it fell (Men v Crew 4:53: "Men's flag in at 11:36"): a flag whose end lies after `anchor + 180` is now "still out at the end of the 180 s
+  (it goes in later, at 11:36)" or "(it does not get in: returned, 17:14)", theirs and ours. The second look said "still nobody sent" where the runner went at
+  its own second (the look is taken where nobody was sent by the first, `read_cases`): now "Second look, 30 s in (nobody sent by 15 s)". `_substance` reads the
+  new words as the old before a marked card is compared, so the words ask for no card again (the 63 cards written by the old code and the new from one plays
+  file: the same substance on all 63, the same cards `changed`). The match report's exporter keeps the flag sentences as they stand (`export.py`, no "; " inside
+  them). Not changed: "does not get in" for our own flag carries no time.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
@@ -954,11 +961,25 @@ index pointing here. Read the section for a reading before changing it, and keep
   split by match run on sixteen machines (`cache.py shard k 16`, `shard_rows k 16`: both take any number and the later stages collect by pattern;
   sixteen with the families job beside them is under the twenty jobs a free account runs at once): after an engine change every match is built again
   there. Tried in the chat: `trial_output.sh` on the development set end to end, the branch commands against a local repository.
+- **The families section's words** (2026-11-29, the readability test again; `learning.py`, a report module, `bundle-4` b20a65c): "too few to call" is
+  said with its floor (30 cases on either side, `cases.MIN_PLAYS`); a family's count is every case it read and its tests' counts are not parts of it (said
+  once, in the opening); the flag family says that a flag in hand has no test (held, R-867); "he" is Denning; the old kinds' readings use the section's own
+  words (better, worse, no clear difference; "reads backwards" is gone). Left for (c), with the old kinds: the model page's glossary (flag lead in seconds
+  against the tally in flags) and the old node models' lines (fault 5 of `docs/opus/readability-2026-11-29.md`).
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
   "Before the next training run"): plan and spec, rulings, old files, the Templates and Meta tabs, skills from the
   wiki, the model pages, anything outstanding.
+- Gone through with him on 2026-11-29 (R-863 to R-870). Items 4, 5 and 9 were done on 2026-11-24; item 6 (the wiki) by his button that day, nothing in it
+  for the engine; item 10 (the held flag cards) put to him, held (R-867). Item 2 is done as far as it can be before the rebuild: the standing of every ruling
+  no other page cites is in `docs/DEFINITIONS.md`, last section (Opus's four groups kept as five standings: his GvG knowledge stays on the tactics page and
+  is not copied; the old engine's rules are split into kept and retired only at (c); twenty definitions of the new engine are still to be written under
+  their topics). Items 1, 3 and 7 are the close's own work (Opus's drafts in `docs/opus/`, the archive branch of R-865, the model page at (c)). Item 8:
+  everything outstanding was ruled or given its step ("What waits, and when each is taken up", REDESIGN.md).
+- **Still to build before the merge: the counting line at 6 September** (R-864) with the three early games kept as tests only (R-866). 43 of the 564
+  counted matches go; three of them are in the development set and the review key (62c3fad6, b5760ac4, 7ff01864: one marked row each), so they must still
+  be read by `moments.py all` and by the gates, and kept out of every case, figure and training set. 31 of the 43 are in `batches.json` (trained).
 
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
@@ -1832,6 +1853,16 @@ index pointing here. Read the section for a reading before changing it, and keep
   damage and healed for 89" where it said "healed for 50"); no line goes.
 
 ## The old engine (retired at the close, R-323): the TQs and the causal map
+- **The Execution view's rows after the second trial** (2026-11-29, the readability test again; `bundle-4` b20a65c; `tools/golden/review.py execution` and
+  the words of `execution.py`; no record moves). (a) A situation's `context` took its damage from the first play's record, which holds what the players of
+  that play did: a flag play's are its runners (Men v Crew's opening, 0:00 to 3:13: "Men 82, Crew 17" was two of Men and one of Crew; over the whole field
+  Crew did 10,697 on Men and Men 8,543 on Crew in hits). It is now read from the replay over the situation's own seconds, every player of a team on every
+  player of the other (`Exec.side`; "did 95 damage a living player of its own every 10 s": Men's is the higher a living player, with degen and three of
+  them dead part of the time). (b) Its kills are counted by the death: two spikes on one player who then dies were both `killed` ("4 of its 15 spikes" over
+  three deaths; 7 of the 948 attempts `killed` on the development set are such a second spike, in 7 of 82 matches: the attempts record and the reports are
+  left as they are, a fix would move no play and under 1% of the kills). (c) A death's `faults` is the number of its lines that are missed chances
+  ("Missed ...", "Late ..."), not the record's count, which holds one for every interrupt skill of every player. (d) A burst on a hurt player says "more
+  than the N health he had" where it was more (`_of_health`; nine of the 44 rows). None of his 37 marked rows reads differently for it (34 already did).
 
 ### 40. The TQs
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")

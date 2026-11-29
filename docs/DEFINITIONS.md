@@ -3,8 +3,8 @@
 The current meaning of each word the engine reads, by topic, with the rulings each line rests on. This page is a
 consolidation (R-452): `docs/RULINGS.md` stays the record of what Denning decided and when, and it prevails if the two
 disagree (this page is then corrected). Replaced in place when a ruling changes a definition; nothing is appended with
-a date. Covered so far: counting players, flags, splits, collapse, the Lord push; the other topics are consolidated at
-the review of R-398. *Draft* = Claude's, not ruled. *Open* = waiting on him. *As built* = how the branch measures it.
+a date. Covered: counting players, flags, splits, collapse, the Lord push, the similar cases, the numbers advantage,
+energy, degen, execution; the last section says where every ruling no other page cites stands (the review of R-398). *Draft* = Claude's, not ruled. *Open* = waiting on him. *As built* = how the branch measures it.
 
 ## Counting players
 - A player counts in a fight, on a split or on its defence after 12 s there; less is support, or passing by (R-350,
@@ -164,7 +164,7 @@ the review of R-398. *Draft* = Claude's, not ruled. *Open* = waiting on him. *As
   | either | a flag already in hand | answer their cap at once, or cap just before their boost (R-040) |
 
 - Their boost 30 s away: run to deny it, or concede it for kills (R-434, item 2).
-- A flag held at home is no flag run (R-576): a carrier who stays on his own ground inside his team while the enemy's
+- A flag held at home is no flag run (R-576; the reading as built stands, R-869): a carrier who stays on his own ground inside his team while the enemy's
   main team holds them in their base has sent nobody; it is a flag in hand (R-553), with no runner at a boost and
   nothing to answer. *As built* (`_held_carries`): the flag does not leave its own ground in the carry or by a
   hand-off; on more than half its seconds all his team but one at most is on that ground, three or more of it with
@@ -655,7 +655,8 @@ the review of R-398. *Draft* = Claude's, not ruled. *Open* = waiting on him. *As
   Frenzied Defense or Primal Rage up during an attempt (R-740, R-768; Healing Signet's armour penalty is context); Deep Wound not removed on a spike target or to prevent a death, Daze
   left on another monk (R-725); any condition left by a non-monk who carries removal (R-726). Standing in area damage
   (R-735, R-803) is set aside for now and not read (R-807).
-- An even 8v8 or 7v7 with no other job: both teams are read as trying to kill (R-731, R-781). Question 3 (why a team that should have
+- An even 8v8 or 7v7 with no other job: both teams are read as trying to kill (R-731, R-781); an even 6v6 or fewer keeps
+  no row until family 4 (R-868). Question 3 (why a team that should have
   killed did not) is read over the whole numbers advantage (R-732). The enemy doing well is shown as their credit,
   apart from our faults (R-733). Cut-offs (too deep, monk following, nothing in melee reach, the floor of a burst on a
   hurt player) are set from the data (R-741); the pressure line is his (R-779).
@@ -719,3 +720,48 @@ the review of R-398. *Draft* = Claude's, not ruled. *Open* = waiting on him. *As
   never read as doing nothing (R-767, R-460). Context only for kills and deaths: speed boosts (they
   bear on flag runs and on how fast defenders collapse, R-761), resurrection skills (covered by res interrupts and
   numbers, and still worth interrupting, R-762), energy skills (R-763).
+
+## The rulings no other page cites: where each stands (R-398 item 2, R-870)
+
+Every ruling in the register is either cited on a current page (this one, `docs/EXECUTION.md`, `docs/ENGINE_NOTES.md`,
+  `docs/REDESIGN.md`) or named here, once, with where it stands. The register keeps every line and is never
+  renumbered; this section is replaced in place. The standings are Claude's judgement (R-870), his to turn round.
+  Counted 2026-11-29: 223 rulings of 780; the rulings of that day are on the pages they changed.
+
+- **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
+  R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
+  R-149 to R-152, R-157 to R-174, R-180. How the game is played and won, in his words: the flag game, power plays and
+  kills, monk play, splits and collapse, pit NPCs and the Lord, builds. Each is a **Denning:** line of
+  `knowledge/tactics.md` (the id in square brackets on the ruling) and overrides everything there; two carry no id:
+  R-061 (a power play is any numbers advantage), read under "The numbers advantage" above, and R-180 (the situation
+  cards are hypotheses for the data to test), which is about that page itself. It is not copied here: this page holds
+  what the engine reads to, and where a measured reading of the new engine says the same thing its definition is under
+  its own topic above. Where a reading comes to contradict one of these, the two are put to him (R-195, R-235);
+  neither is changed without his word.
+- **Which matches count** (4): R-001 to R-003, R-005. In force: strength and line-up ratings on every stored result,
+  game facts from every replay, commentary matches trained and flagged as chosen. The line itself moves from 1 to 6
+  September (R-864, when built), with three early games kept as tests only (R-866).
+- **The old engine's measurement and model rules** (80): R-004, R-042 to R-044, R-047, R-048, R-088 to R-095,
+  R-127 to R-130, R-143, R-153 to R-156, R-175, R-176, R-178, R-179, R-194 to R-217, R-231, R-232, R-260 to R-265,
+  R-270 to R-274, R-276, R-278 to R-284, R-286 to R-291, R-330, R-331. In force on main until the old kinds are
+  retired after the rebuild (REDESIGN.md, stage E; section 37 of the notes, (c)). There each is given one of two
+  standings and this line is replaced by the two lists: *kept* (what the rebuild keeps: the win model and its
+  calibration, strength, gvg.report's Elo and player groupings) or *retired with the old engine* (the TQs, training
+  chunks' reports, discovery and learned links, the causal map and chains, the old node models and their signs, the
+  blind test). Already retired by a later ruling: the blind test (R-284 by R-843), kiting in the model (R-283 by
+  R-863).
+- **Process, carried by `CLAUDE.md` and the notes** (30): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
+  R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870. How Claude works (the
+  goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
+  model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
+  in the words of `CLAUDE.md` or of `docs/ENGINE_NOTES.md`, sections 1 to 7, 9 and 30 to 35.
+- **Closed** (21): R-007, R-008, R-250 to R-254, R-338, R-345, R-419, R-420, R-455, R-467, R-473, R-475, R-503, R-518,
+  R-525, R-529, R-531, R-582. Answers on one match or one round of marking whose rows have since been rebuilt and
+  marked again, questions dropped, and the golden moments' own rules (the page is gone, R-454). Nothing is carried;
+  his marks themselves are in the review key.
+- **Definitions of the new engine not yet under their topic** (20): R-326, R-328, R-332, R-333, R-336, R-337, R-343,
+  R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413, R-415, R-659. Footmen reach and the halls, the play
+  for 28:00 or the Lord, what a boost is worth, the flag read from where each carrier is, a pinned team, a double run
+  by a player already home, "on time", under pressure and low team health, a back cap, a lone player on the enemy's
+  ground, the stand-off's figures, the NPC damage table. To be written into their topics above, each checked against
+  how the branch measures it (*As built*); until then the ruling's own words stand.

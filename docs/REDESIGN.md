@@ -216,7 +216,8 @@ a solo split or other uneven counts (27%). The rebuild on the records takes its 
 7. **Stage E: close**: old and new decision kinds side by side, SPEC.md and METHODS.md rewritten, the readability
    test, the list below, the merge, then one rebuild.
 8. Training chunks and Discovery resume; then the sealed judgement lines as the test of verdicts (step 3 is dropped,
-   R-843, R-844) and step 4 (family 4; family 5 is dropped, R-799).
+   R-843, R-844) and step 4 (family 4; family 5 is dropped, R-799). At every batch's report: "What waits, and when
+   each is taken up", below (R-867).
 
 ### Before the next training run (R-398)
 After the engine is built and before the rebuild, Claude goes through this with Denning:
@@ -235,9 +236,11 @@ After the engine is built and before the rebuild, Claude goes through this with 
 5. Remove the Meta tab from the site (not used); and the Golden moments page (R-454), keeping
    `golden_moments.json`, `golden_key.json` and the gate. (Done 2026-11-24, PR #6: the Meta tab removed; Golden
    moments and Blind test hidden from the Model tab's list, still reached by direct link, their data untouched.)
-6. See whether the skills need updating from the wiki. (Open: the wiki cannot be reached from a session. He runs the
-   site's "Update skills from the wiki" button between sessions, since it commits straight to main; the next session
-   reads `data/wiki_changes.json`.)
+6. See whether the skills need updating from the wiki. (Done 2026-11-29: he ran the button, 1,235 skills pulled
+   (main 4e56a37). No cast time, recharge, energy or id changed: Revive Animal's wording, the progression tables of
+   Caltrops and Balthazar's Pendulum, three wiki bug notes (Diversion on Dash (PvP), Animate Flesh Golem). The engine's
+   own tags, `data/model/skill_tags.json`, are not written by the sync. The sync's missing cast times stay for later,
+   R-765.)
 7. See whether the model pages (structure, results and the rest) need amending to match the approach taken. (For the
    close: the Model pages and the Mechanics pages Structure, Results and Finding new variables describe the old
    engine.)
@@ -247,6 +250,27 @@ After the engine is built and before the rebuild, Claude goes through this with 
 10. Remind him of the held flag cards (R-554: "make sure you remember to write them as I will probably forget"): the
     flag in hand, with R-553 built (no runner while the next flag is already up is a flag-in-hand decision), and the
     double run from the side of the team that sends its second runner. Write them once more matches are trained.
+    (Done 2026-11-29: put to him; they stay held until the first new training batches, R-867, and their step is
+    "What waits, and when each is taken up", below.)
+
+### What waits, and when each is taken up (R-867; checked at every batch's report)
+Nothing here is built before its line is crossed. After the rebuild, at every Train batch's report (and in the
+Discovery run, if Discovery resumes), Claude reads the count or the check named beside each item and brings him the
+ones that have crossed it, with what the data says; he does not have to remember them.
+1. **The held flag cards** (R-554, R-867): a flag in hand (R-553 is built first: no runner sent while the next flag is
+   already up is a flag-in-hand decision) and a double run from the side of the team that sends its second runner.
+   About 220 cases on 2026-11-20, fewer with the line at 6 September (R-864). The line: the first new training
+   batches are in, and the scenario's held-out test has 30 cases on each side (`cases.MIN_PLAYS`), so that it no longer
+   reads "too few to call". Then the card is written and put to him as the other flag cards were.
+2. **The kinds of missed chance and good play that fail their check** (R-848): an interrupt ready on their monks and
+   none landed; a strip before a burst; spell immunity on the target; too deep and a monk following (R-834); Aegis
+   already on him as the first skill lands (the second trial, at R-861's 300). Each is read again on every full run
+   (`cases.py attempts`, `cases.py positions`). The line: family 4's bundle, where each one that passes on unseen
+   matches is built; one that passes on two runs before then is brought to him at once.
+3. **An even main fight of 6 v 6 or fewer** has no execution row (R-868): with family 4, which reads who is away
+   and why.
+4. **The decision to split at all, stages 2 to 4** (section 27 of the notes): more trained matches.
+5. **Run again's gain on unseen matches** (R-856): set out to him spot by spot when the rebuild is read with him.
 
 ### The story so far (R-341; from Denning's notes on 14 golden moments)
 His notes tell a match as a chain, and the engine is being rebuilt to read it the same way. What the notes use:
