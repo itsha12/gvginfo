@@ -18,6 +18,8 @@
 # Order (R-545): the timing ladder before anything is read from the advice; execution last (the longest). One report at a time by default: each
 # holds the whole plays file in memory. FAMILIES_PARALLEL=1 (a machine with 16 GB) runs execution beside the others.
 # FAMILIES_KEEP_PLAYS=1 keeps a plays file already read in <work dir> and runs the gates and the reports again on it (a chat taken up after a stop).
+# FAMILIES_NEW_DIGEST=1 (a run after a change to the readings; the workflow's trial "new readings"): the plays are compared with the digest of the last full
+# run and the difference is said, but it fails nothing, and the digest is made again from this run's plays (<out dir>/plays_digest.json).
 # FAMILIES_DEV=1 reads the development set only (a quick check of the script in a chat: most truths and tests are then too few to call).
 set -u
 MODE=${1:?run or model}; W=${2:?work dir}; OUT=${3:?out dir}
@@ -64,7 +66,12 @@ if [ "$MODE" = run ]; then
   grep -Eq '^[0-9]+ matches, [0-9]+ moments, 0 errors' "$LOGS/moments.txt" || FAILED+=("a match stopped with an error (moments.txt)")
   step key python3 "$G/review.py" score "$PLAYS" --key "$KEY" || FAILED+=("the review key: a Classic row fails (key.txt)")
   step truths python3 "$G/truths.py" "$PLAYS" --json "$W/truths.json" || FAILED+=("a known truth fails (truths.txt)")
-  step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
+  if [ "${FAMILIES_NEW_DIGEST:-0}" = 1 ]; then      # after a change to the readings: the plays are meant to differ, so the digest is compared, said, and made again
+    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" || true
+    step digest-make python3 "$G/digest.py" make "$PLAYS" "$OUT/plays_digest.json" || FAILED+=("the digest could not be made again (digest-make.txt)")
+  else
+    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
+  fi
   EXEC_PID=""
   if [ "${FAMILIES_PARALLEL:-0}" = 1 ]; then
     ( step execution python3 "$E/cases.py" execution "$PLAYS" --json "$OUT/execution_cases.json" ) & EXEC_PID=$!
@@ -97,7 +104,7 @@ out = {"about": "The families job (tools/golden/families.sh run): every counted 
        "plays": int(x.group(1).replace(",", "")) if (x := re.search(r"\(([\d,]+) plays\)", log("digest"))) else None,
        "key": {"line": key_line, "classic_pass": k("classic, pass"), "classic_fail": k("FAIL")},
        "truths": {"hold": tv("HOLDS"), "fail": tv("FAILS"), "not_clear": tv("NOT CLEAR"), "too_few": tv("TOO FEW"), "failing": [t["id"] for t in truths if t["approved"] and t["verdict"] == "FAILS"]},
-       "digest": {"lines": dig[-2:], "agrees": any(s[0] == "digest" and s[1] == "0" for s in steps)},
+       "digest": {"lines": dig[-2:], "agrees": any(s[0] == "digest" and s[1] == "0" for s in steps), "made_again": any(s[0] == "digest-make" and s[1] == "0" for s in steps)},
        "gates_failed": failed, "steps": {s[0]: {"ended": int(s[1]), "seconds": int(s[2]), "gb": float(s[3])} for s in steps}}
 json.dump(out, open(os.path.join(OUT, "families_run.json"), "w"), ensure_ascii=False, indent=1)
 print(f"written: {os.path.join(OUT, 'families_run.json')}")

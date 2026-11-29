@@ -15,6 +15,7 @@ import json, math, subprocess, sys, os
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NEAR = 1e-6                      # relative: beyond the sixth significant digit, far below any figure a report prints (one decimal of a win point)
 SKIP = {"data/model/families_run.json"}      # the run's own record (commit, seconds taken): it differs by what it is
+DIGEST = "data/model/plays_digest.json"       # the digest of the plays: when it differs the plays moved (or it was made again); said apart, the gate is families.sh's
 
 
 def leaves(x, path=""):
@@ -49,6 +50,9 @@ def main(argv):
         files = [f for f in git("diff", "--name-only", rev, "--", "data/model").stdout.split("\n") if f.endswith(".json")]
         files += [f for f in git("ls-files", "--others", "--exclude-standard", "--", "data/model").stdout.split("\n") if f.endswith(".json")]
     files = sorted(set(f for f in files if f not in SKIP))
+    if DIGEST in files:
+        files.remove(DIGEST)
+        print("The digest of the plays differs from " + rev + ": the plays themselves moved (a change to the readings), so the report files below differ in substance too.")
     if not files: print(f"The report files: none differs from {rev} (byte for byte)."); return 0
     print(f"The report files against {rev}: {len(files)} differ.")
     matter = 0

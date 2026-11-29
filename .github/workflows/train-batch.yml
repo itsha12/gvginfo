@@ -5,10 +5,10 @@ name: Train batch
 # batch, rebuilds the analysis and the held-out models (from the prepared data saved on the "cache" branch), writes
 # the learning report, saves the cache back and commits the results to main. Claude then reads
 # data/model/reports/latest.md and explains it. Started by hand (Actions tab, or Claude with gh api).
-# Split across machines for speed (free on a public repo): "fetch" picks, fetches and adds the batch; eight "shard" jobs
+# Split across machines for speed (free on a public repo): "fetch" picks, fetches and adds the batch; sixteen "shard" jobs
 # build every match's own prepared data side by side (cache.py shard: analysis, node rows, event-layer records); seven
 # "tables" jobs build the fight-state predictions by group and those matches' win-model tables (cache.py shard_tables);
-# "prepare" merges them, analyses (now cache hits) and warms the held-out models; eight "rows" jobs build the learned
+# "prepare" merges them, analyses (now cache hits) and warms the held-out models; sixteen "rows" jobs build the learned
 # nodes' rows (cache.py shard_rows); six "part" jobs then build the
 # report's heavy sections side by side (learning.py part ...);
 # "finish" joins them, runs values, the TQs and the snapshot (learning.py finish), saves the cache and commits.
@@ -17,8 +17,11 @@ name: Train batch
 # stand-in prices); "prepare" also writes the win model's held-out chance every 5 s (cases.py winmodel-series); "families_model" reads the families
 # with a held-out test again on those prices; "finish" carries both sets of files over and writes the section "The new families beside the old kinds".
 # A failing gate fails "families", so "finish" does not run and nothing is committed.
-# A trial (input `trial` = yes, with "Use workflow from" set to the branch to try): the families job alone, from that branch; no replay is fetched,
-# no batch added, nothing committed. Its words, its files and the section as it will read are kept as the artifact "families" and in the run's summary.
+# A trial (input `trial` = yes or "new readings", with "Use workflow from" set to the branch to try): the families job alone, from that branch; no replay
+# is fetched, no batch added, nothing committed to main. Its words, its files and the section as it will read are kept as the artifact "families" (with
+# the plays file), in the run's summary, and on the branch `trial-output` with the win chance and the site's cards and rows (tools/golden/trial_output.sh):
+# a trial is the full run, and a chat reads it with git. "new readings" is the trial after an engine change that moves plays: the digest is compared,
+# the difference said, and the digest made again (tools/golden/families.sh, FAMILIES_NEW_DIGEST).
 # Jobs pass their work on as artifacts: a git patch of the files they changed plus the new cache files.
 # Each job may run up to 3 hours (Denning, after batch 9: room for a full rebuild and larger batches).
 on:
@@ -54,9 +57,9 @@ on:
         options: ["no", "yes", "auto"]
         default: "no"
       trial:
-        description: "Trial: run only the new families job from the chosen branch (no replays fetched, no batch added, nothing committed)"
+        description: "Trial: only the new families job, from the chosen branch (nothing fetched, added or committed to main). new readings = after an engine change that moves plays: the digest is made again"
         type: choice
-        options: ["no", "yes"]
+        options: ["no", "yes", "new readings"]
         default: "no"
       runner:
         description: "Machine type (ubuntu-latest = the usual x64; ubuntu-24.04-arm = arm64, free for public repos)"
@@ -77,7 +80,7 @@ env:
 
 jobs:
   fetch:
-    if: ${{ github.event.inputs.trial != 'yes' }}
+    if: ${{ github.event.inputs.trial == 'no' }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
@@ -141,7 +144,7 @@ jobs:
   # in a trial, alone. The commands are tools/golden/families.sh, the same file a chat runs.
   families:
     needs: fetch
-    if: ${{ !cancelled() && (github.event.inputs.trial == 'yes' || needs.fetch.result == 'success') }}
+    if: ${{ !cancelled() && (github.event.inputs.trial != 'no' || needs.fetch.result == 'success') }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
@@ -154,7 +157,7 @@ jobs:
       - name: Install the model libraries
         run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
       - uses: actions/download-artifact@v4
-        if: ${{ github.event.inputs.trial != 'yes' }}
+        if: ${{ github.event.inputs.trial == 'no' }}
         with:
           name: fetch
           path: /tmp/fetch
@@ -171,6 +174,7 @@ jobs:
       - name: Read every counted match, check the gates, run the reports
         env:
           FAMILIES_PARALLEL: "1"
+          FAMILIES_NEW_DIGEST: ${{ github.event.inputs.trial == 'new readings' && '1' || '0' }}
         run: bash tools/golden/families.sh run /tmp/families data/model /tmp/review_key.json "$(nproc)"
       - name: The section of the learning report as it will read
         if: ${{ !cancelled() }}
@@ -186,19 +190,41 @@ jobs:
           git diff --cached --stat HEAD | tail -25
           cp -r /tmp/families/logs /tmp/fam/logs 2>/dev/null || true
           cp /tmp/families/steps.tsv /tmp/families/section.md /tmp/families/truths.json /tmp/fam/ 2>/dev/null || true
-          if [ "${{ github.event.inputs.trial }}" = "yes" ]; then mkdir -p /tmp/fam/files && git diff --cached --name-only HEAD | xargs -r -I{} cp --parents {} /tmp/fam/files/
+          if [ "${{ github.event.inputs.trial }}" != "no" ]; then mkdir -p /tmp/fam/files && git diff --cached --name-only HEAD | xargs -r -I{} cp --parents {} /tmp/fam/files/
             # how far this machine's report files differ from the branch's, said in the log and the summary (a chat cannot always fetch the artifact)
             python3 tools/golden/reports_differ.py HEAD | tee /tmp/fam/differ.txt
             { echo; echo '```'; cat /tmp/fam/differ.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          else gzip -1 -c /tmp/families/plays.json > /tmp/fam/plays.json.gz; fi
+          fi
+          gzip -1 -c /tmp/families/plays.json > /tmp/fam/plays.json.gz      # in a trial too: the match report's exporter reads the plays file (the artifact, 7 days)
           ls -la /tmp/fam
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: families
           path: /tmp/fam
-          retention-days: ${{ github.event.inputs.trial == 'yes' && 7 || 1 }}
-          compression-level: ${{ github.event.inputs.trial == 'yes' && 6 || 0 }}
+          retention-days: ${{ github.event.inputs.trial != 'no' && 7 || 1 }}
+          compression-level: 0
+      # A trial is also the full run (2026-11-29): what a chat used to make by reading every match again (the win chance, the site's cards and rows) is made
+      # here, and with the trial's report files it is kept on the branch `trial-output` (one commit, written over each time), which a chat reads with git.
+      # Neither step can fail the trial: what failed is said in the summary and in trial_output.txt.
+      - name: The rest of a full run (trial only)
+        if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
+        continue-on-error: true
+        run: |
+          bash tools/golden/trial_output.sh /tmp/families /tmp/trial || echo "trial_output.sh: a step failed (see above)"
+          { echo; echo '```'; cat /tmp/trial/trial_output.txt 2>/dev/null || echo "trial_output.sh did not finish"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the trial's files on the branch trial-output (trial only)
+        if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/push && cd /tmp/push
+          for f in files logs section.md steps.tsv truths.json differ.txt; do if [ -e "/tmp/fam/$f" ]; then cp -r "/tmp/fam/$f" . ; fi; done
+          if [ -d /tmp/trial ]; then cp -r /tmp/trial/. . ; fi
+          printf '%s\n' "# The output of the last trial" "" "Run ${{ github.run_id }} of the Train batch workflow, trial = ${{ github.event.inputs.trial }}, branch ${{ github.ref_name }}, commit ${{ github.sha }}, $(date -u +%Y-%m-%dT%H:%MZ)." \
+            "Written over by every trial (tools/golden/trial_output.sh says what each file is). \`files/\` holds the report files that differ from the commit's, the digest among them when it was made again." > README.md
+          git init -q -b trial-output . && git add -A && git commit -qm "Trial of ${{ github.sha }} (run ${{ github.run_id }}, trial = ${{ github.event.inputs.trial }})"
+          git -c "http.https://github.com/.extraheader=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" push -q -f "https://github.com/${{ github.repository }}" HEAD:refs/heads/trial-output
+          echo "Kept on the branch trial-output: $(git ls-files | wc -l) files, $(du -sh --exclude=.git . | cut -f1)." | tee -a "$GITHUB_STEP_SUMMARY"
 
   # the families with a held-out advice test read again on the win model's prices (after prepare, which writes its held-out chance every 5 s)
   families_model:
@@ -259,7 +285,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]      # sixteen since 2026-11-29 (eight before): after an engine change every match is built again here
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -286,7 +312,7 @@ jobs:
         working-directory: tools/replay_analysis
         run: |
           touch /tmp/marker && sleep 1
-          python3 cache.py shard ${{ matrix.k }} 8
+          python3 cache.py shard ${{ matrix.k }} 16
       - name: Pack this shard
         run: |
           mkdir -p /tmp/shard
@@ -434,7 +460,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]      # sixteen since 2026-11-29 (eight before): after an engine change every match is built again here
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -458,7 +484,7 @@ jobs:
           touch /tmp/marker && sleep 1
       - name: Build this shard's learned-node rows
         working-directory: tools/replay_analysis
-        run: python3 cache.py shard_rows ${{ matrix.k }} 8
+        run: python3 cache.py shard_rows ${{ matrix.k }} 16
       - name: Pack this shard
         run: |
           mkdir -p /tmp/rows

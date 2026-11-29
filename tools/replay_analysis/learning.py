@@ -453,8 +453,10 @@ def s_families(c, strict=False):
           f"The situations he graded Classic, which the engine must read as he did (the review key): {k['classic_pass']} pass, {k['classic_fail']} fail. "
           f"The known truths (statements about the game he approved, which the plays must bear out): {t['hold']} hold, {t['fail']} fail"
           + (f" ({', '.join(t['failing'])})" if t["failing"] else "") + f", {t['not_clear']} not clear, {t['too_few']} too few to call. "
-          f"The plays against those of the last full run, match by match (its digest): {'the same' if run['digest']['agrees'] else 'DIFFERENT'}"
-          + ("." if run["digest"]["agrees"] else f" ({'; '.join(run['digest']['lines'])})."), ""]
+          f"The plays against those of the last full run, match by match (its digest): "
+          + ("the same." if run["digest"]["agrees"] else
+             f"different, as a change to the readings meant them to be ({'; '.join(run['digest']['lines'])}); the digest is made again from this run." if run["digest"].get("made_again") else
+             f"DIFFERENT ({'; '.join(run['digest']['lines'])})."), ""]
     if run.get("gates_failed"): L += ["**A gate failed, so nothing below is to be built on until it is looked into:** " + "; ".join(run["gates_failed"]) + ".", ""]
     both = os.path.isdir(os.path.join(D, "prices_model"))
     L += ["### Each family's held-out test", "",
