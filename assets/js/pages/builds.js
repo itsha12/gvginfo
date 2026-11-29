@@ -1,12 +1,34 @@
-import { state, esc, skillBar, copy, lazy, pct, toast, saveToTemplates, skill, readJson } from "../core.js";
+import { state, esc, skillBar, copy, lazy, pct, toast, saveToTemplates, skill, readJson, runWorkflow, ago } from "../core.js";
 
 const PROFS = ["Warrior", "Ranger", "Monk", "Necromancer", "Mesmer", "Elementalist", "Assassin", "Ritualist", "Paragon", "Dervish"];
 const f = { prof: "", q: "", month: "", min: 3, sort: "games", open: null, theme: new Set(), vars: new Set(), allVars: new Set() };
 let gear = {};
 
+// the skill refresh from the wiki (moved here from Recent matches, his word, 2026-11-29): the button, when it last ran, and what changed
+function wikiRow(lastWiki) {
+  return `<div class="row" style="margin-bottom:14px;align-items:baseline">
+      <button class="btn" id="upd-wiki">Update skills from wiki</button>
+      <span class="muted">${lastWiki ? `Skills last pulled ${esc(ago(Date.parse(lastWiki.at)))}${lastWiki.changes.length ? `, with ${lastWiki.changes.length} changes` : ", no changes"}.` : "Skills not yet pulled from the wiki here."}</span>
+      <span class="muted" id="upd-status"></span></div>
+    ${lastWiki?.changes.length ? `<details class="detail" style="margin-bottom:14px"><summary>What changed on the wiki (${esc(lastWiki.at.slice(0, 10))})</summary>
+      <ul>${lastWiki.changes.slice(0, 200).map((c) => `<li><a href="#/skills/${c.id}">${esc(c.name)}</a>: ${c.kind === "changed" ? c.diffs.map((d) => d.field === "progression" ? "numbers changed" : `${esc(d.field)} ${esc(d.before ?? "–")} → ${esc(d.after ?? "–")}`).join("; ") : esc(c.kind)}</li>`).join("")}</ul></details>` : ""}`;
+}
+function wireWiki(view) {
+  const b = view.querySelector("#upd-wiki"); if (!b) return;
+  b.onclick = async () => {
+    if (!confirm("Pull the latest skill data from the wiki? Your own skill notes are kept.")) return;
+    const status = view.querySelector("#upd-status");
+    try {
+      const url = await runWorkflow("update-wiki.yml");
+      status.innerHTML = `Wiki update started. It runs on GitHub and the site refreshes about a minute after it finishes. <a href="${url}" target="_blank" rel="noopener">Watch progress</a>`;
+    } catch (e) { status.textContent = e.message; }
+  };
+}
+
 export async function renderBuilds(view, [openId]) {
   if (openId) f.vars.add(openId);
-  const [data, gearData] = await Promise.all([lazy("builds"), readJson("data/build_gear.json", {})]);
+  const [data, gearData, changes] = await Promise.all([lazy("builds"), readJson("data/build_gear.json", {}), lazy("wiki_changes")]);
+  const lastWiki = changes?.runs?.[0];
   gear = gearData || {};
   if (!data?.families?.length) {
     view.innerHTML = `<h2>Builds</h2><div class="empty-state">No match data yet. Press Update matches on the Recent matches page.</div>`;
@@ -38,6 +60,7 @@ export async function renderBuilds(view, [openId]) {
   view.innerHTML = `
     <h2>Builds</h2>
     <p class="lede">Every bar seen in ${data.matches} recorded matches, grouped into families: ${esc(data.rule)}.</p>
+    ${wikiRow(lastWiki)}
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="" aria-selected="${!f.prof}">All <span class="muted">${matching.length}</span></button>
       ${PROFS.map((p) => `<button role="tab" data-tab="${p}" aria-selected="${f.prof === p}"${perProf[p] ? "" : " disabled"}><span class="prof" data-p="${p}">${p}</span> <span class="muted">${perProf[p]}</span></button>`).join("")}
@@ -50,6 +73,7 @@ export async function renderBuilds(view, [openId]) {
     </div>
     ${f.prof ? `<p class="muted small">${list.length} ${esc(f.prof)} families${list.length > 80 ? ", showing the first 80" : ""}.</p>` : ""}
     ${body}`;
+  wireWiki(view);
   view.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { f.prof = b.dataset.tab; renderBuilds(view, []).then(() => scrollTo({ top: 0 })); });
 
   view.querySelector("#filters").addEventListener("change", (e) => {

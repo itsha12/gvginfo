@@ -33,22 +33,17 @@ export const charLink = (n) => `<a href="#/character/${encodeURIComponent(n)}">$
 export const personLink = (n) => `<a href="#/player/${encodeURIComponent(n)}">${esc(n)}</a>`;
 
 export async function renderHome(view) {
-  const [recent, changes, sync] = await Promise.all([lazy("recent"), lazy("wiki_changes"), lazy("sync_status")]);
+  const [recent, sync] = await Promise.all([lazy("recent"), lazy("sync_status")]);
   const matches = recent?.matches || [];
-  const lastWiki = changes?.runs?.[0];
 
   view.innerHTML = `
     <h2>Recent matches</h2>
-    <p class="lede">${recent ? `${recent.total} matches stored, last updated ${ago(Date.parse(recent.updated))}.` : "No matches stored yet. Press Update matches to pull them from gvg.report."}
-      ${lastWiki ? ` Skills last pulled from the wiki ${ago(Date.parse(lastWiki.at))}${lastWiki.changes.length ? `, with ${lastWiki.changes.length} changes` : ""}.` : ""}</p>
+    <p class="lede">${recent ? `${recent.total} matches stored, last updated ${ago(Date.parse(recent.updated))}.` : "No matches stored yet. Press Update matches to pull them from gvg.report."}</p>
     <div class="row" style="margin-bottom:18px">
       <button class="btn primary" id="upd-matches">Update matches</button>
-      <button class="btn" id="upd-wiki">Update skills from wiki</button>
-      ${lastWiki?.changes.length ? `<a class="btn" href="#/matches/changes">What changed on the wiki</a>` : ""}
       <span class="muted" id="upd-status"></span>
     </div>
     ${sync?.message ? `<p class="callout">Last update ${esc(ago(Date.parse(sync.at)))}: ${esc(sync.message)}</p>` : ""}
-    <div id="changes"></div>
     <div id="list"></div>`;
 
   matchList(view.querySelector("#list"), matches, F);
@@ -61,14 +56,6 @@ export async function renderHome(view) {
     } catch (e) { status.textContent = e.message; }
   };
   view.querySelector("#upd-matches").onclick = () => start("update-matches.yml", "Match update", { max_matches: "400" });
-  view.querySelector("#upd-wiki").onclick = () => {
-    if (confirm("Pull the latest skill data from the wiki? Your own skill notes are kept.")) start("update-wiki.yml", "Wiki update");
-  };
-
-  if (location.hash.endsWith("/changes") && lastWiki) {
-    view.querySelector("#changes").innerHTML = `<div class="detail"><b>Changes in the last wiki pull (${esc(lastWiki.at.slice(0, 10))})</b>
-      <ul>${lastWiki.changes.slice(0, 200).map((c) => `<li><a href="#/skills/${c.id}">${esc(c.name)}</a>: ${c.kind === "changed" ? c.diffs.map((d) => d.field === "progression" ? "numbers changed" : `${esc(d.field)} ${esc(d.before ?? "–")} → ${esc(d.after ?? "–")}`).join("; ") : esc(c.kind)}</li>`).join("")}</ul></div>`;
-  }
 }
 
 // The search, filters and match table, drawn into `host` for any set of matches (all of them, one guild's, one
