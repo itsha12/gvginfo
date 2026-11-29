@@ -77,12 +77,20 @@ class Moments:
         # When the match is over: the replay records the losing team dying all at once as the game is decided (its Guild Lord dies, or the 28 minutes are up), some
         # 12 s before the recording stops. Those are not deaths of the game, and nothing told from that second on is a decision (his marks: RACK v hdm 0:22, Classic,
         # "no one dies whilst they are part of split", the split's two players "dying" at 8:04 with all of RACK; Men v RACK 19:06, "the game ends at 19:05"; Men v Crew
-        # 27:40, "base res at 28 minutes doesn't matter as the match ends at 28 min"). Read as: five or more of one team dead within 2 s in the last 20 s of the replay
+        # 27:40, "base res at 28 minutes doesn't matter as the match ends at 28 min"). Read from the replay's own record of the result (`objectives.match_results`,
+        # a decoded packet): the second it falls in. Checked on the raw record (R-707): in 561 of 562 counted matches the replay holds one result, and every player of
+        # the losing team still alive is recorded dying at that very tenth of a second (1,928 deaths; one a tenth later), however few they are; the deaths in the
+        # 3 s before it are single, real ones. The rule before this (five or more of one team dead within 2 s in the last 20 s of the replay) missed every end at
+        # which four or fewer were still alive, and one whose replay runs on more than 20 s past it: 687 such deaths in 291 of 562 matches were read as deaths of
+        # the game (chic v DMG 13:22, four of chic "die with no spike on them" as DMG kills the Lord). It stays for a replay that holds no result (one counted match).
         self.over = self.T
-        for tm_ in st.teams:
-            c_ = collections.Counter(int(td) for a_ in st.players[tm_] for td in st.death_times.get(a_, []) if td >= self.T - 20)
-            hit = next((t_ for t_ in sorted(c_) if c_[t_] + c_.get(t_ + 1, 0) >= 5), None)
-            if hit is not None: self.over = min(self.over, hit)
+        res_ = [r_["t"] / 10 for r_ in (st.m.o.get("objectives") or {}).get("match_results") or [] if r_.get("t") is not None]
+        if res_: self.over = min(self.T, int(min(res_)))
+        else:
+            for tm_ in st.teams:
+                c_ = collections.Counter(int(td) for a_ in st.players[tm_] for td in st.death_times.get(a_, []) if td >= self.T - 20)
+                hit = next((t_ for t_ in sorted(c_) if c_[t_] + c_.get(t_ + 1, 0) >= 5), None)
+                if hit is not None: self.over = min(self.over, hit)
         if self.over < self.T and not getattr(st, "_end_cut", False):
             kept = collections.defaultdict(list)
             for a_, v in st.death_times.items(): kept[a_] = [td for td in v if td < self.over]
