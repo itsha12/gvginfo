@@ -11,23 +11,33 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > check out `bundle-4` in a second worktree, then carry on with "Next".
 > (If the clone leaves `bundle-4` untracked: `git fetch --depth=50 origin bundle-4:refs/remotes/origin/bundle-4`.)
 
-## State (2026-11-29, 13:50: rulings to R-882; HIS THIRD TRIAL IS RUNNING; main as pushed; `bundle-4` 0ed4b7f)
+## State (2026-11-29, 15:15: rulings to R-882; THE THIRD TRIAL HELD; main as pushed; `bundle-4` cd0fbc4)
 - Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
   521 MATCHES COUNT ON THE BRANCH (the line at 6 September, R-864; 564 on main until the merge) and three earlier
   games are read as tests only (R-866); 475 of the trained are left. Baseline `baseline-2026-11-15`. R-570 holds.
-- SINCE THE SECOND TRIAL (it held), ON `bundle-4`, IN THE THIRD: b20a65c, the readability test's words (no record
-  moves); 0ed4b7f, the counting line (notes section 38). Development set: plays identical, 323 Classic rows pass.
-- His list of R-398 is gone through (R-863 to R-870): what waits is in REDESIGN.md ("What waits").
+- The third trial held (run 46294479726 at 0ed4b7f; Opus's report in OPUS.md, "Run reports"): 524 read, the digest
+  the same, 323 Classic rows pass, 15 of 15 truths. Its files: `bundle-4` cd0fbc4, main 6881960; `reports` 83407c3
+  (519 matches). The Mechanics tab is off main (34e590e). His list of R-398 is gone through (R-863 to R-870).
+- The readability test after it does not pass, two thirds clean (`docs/opus/readability-2026-11-29-pm.md`, ten
+  faults). Its fault 1 (morale against deaths) is words, not a reading: the replay's own morale record gives no
+  death penalty to the player killed by his own Death Pact Signet (Men v Crew 3:41, Men's Derv: his next death, at
+  24:00, is recorded -15). One match looked at: count it over the set before the card's words change (R-707).
 
-## Next
-1. His third trial is running: run 46294479726 at `bundle-4` 0ed4b7f, started 13:18 on 2026-11-29, about 45 minutes
-   (the digest must hold on the 524 matches read). No second run beside it; no push to `bundle-4` until it is read.
-2. Opus reads it as before: `files/` to `bundle-4`, `site/` to main (say how many marked cards ask to be marked
-   again: the similar cases are now from 521 matches), the exporter run again, the readability test again (the model
-   page's glossary and old node models wait for (c)). Then Opus's clean-up drafts (below; R-871, R-873).
-3. The merge only at his explicit word (two conflicts on paper, `CLAUDE.md` and `data/model/flag_cards.json`: keep
+## Next (put to him 2026-11-29, afternoon; his word decides between 1 and 2)
+1. Recommended: one pass of words on `bundle-4` before the merge, Fable's (one chat), no reading to move (the
+   development set's plays identical, 323 Classic rows, or the change is taken out): the card's morale sentence
+   (fault 1); the rows and the head's count of faults against the report's (2: his word wanted, below); the 12:23
+   card's two comparisons said apart (4); the team on every other player's role, "himself", "energy 30 to 51" (5);
+   the death sums at 27:20 and 27:06 and the Deep Wound line (6); the small ones (8). Fault 9 (옷옷옷옷 v RACK 2:13,
+   "RACK 3 v 옷옷옷옷 8" with the 8 Monk already running) is looked at first: if it is a reading, it is said to him
+   with how many plays it would move, and not fixed in this pass. Faults 3 and 7 (the model page) wait for (c).
+   `cases.py` and `execution.py` are in the measurement key: words changed after the rebuild cost a full read.
+2. Or the merge as it stands, the words in the next bundled change.
+3. Beside the merge, Fable's checks: the exporter's changes (`match-report` 72a0e08, 52e354f); Opus's drafts in
+   `docs/opus/` (the short `CLAUDE.md`, the register, section 44, the definitions; SPEC and METHODS at the close).
+4. The merge only at his explicit word (two conflicts on paper, `CLAUDE.md` and `data/model/flag_cards.json`: keep
    main's); then one Train batch (he starts it, `add_batch` no, `trial` no): hours.
-4. The rebuild read with him: the section side by side, the old kinds on the 475 trained matches against "before"
+5. The rebuild read with him: the section side by side, the old kinds on the 475 trained matches against "before"
    on 506 (say so), which prices are kept (R-858), Run again spot by spot (R-856). Then (c), the old kinds retired
    (section 37; `pages_off.py` with them): Fable settles which old node models stay, whether Discovery resumes, the
    rest of the model page, the two lists (kept, retired) of the old engine's rulings in DEFINITIONS.md; the old
@@ -35,28 +45,22 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
    the deletions (R-865), GitHub's Node 24 actions (on one small run), then the faster runs (R-872; section 37).
 
 ## Open for Denning
-- Family 4 and the halls are ruled (R-874 to R-882; REDESIGN.md, "Family 4: what it is to hold"): the first-minute
-  errands are decisions; four halls with an object have no match since 6 September. The vine seed can be read from
-  the first crossing of the vine bridge (notes section 39): 21 of 75 counted Druid's Isle matches by 1:30. Not built.
-- Only the merge waits otherwise. At the rebuild: Run again's gain (+2.0 at 90 s, +3.3 at 180 s; R-856) spot by spot.
-  After it, at every batch's report: REDESIGN.md, "What waits" (R-867).
+1. Before the merge: the pass of words first (recommended), or the merge as it stands?
+2. Does a player killed by his own Death Pact Signet (his pacted player died) take no death penalty? The replay
+   says none (above). If so the card says "a death is -15, a death by one's own Death Pact none".
+3. The count of faults on a death: the report counts every fault line (his word for the report), the Game review's
+   rows and the engine's head only missed and late chances (Men's 7 Monk 0:42: 6 against 4). Recommended: every
+   fault line everywhere; or the head says "Missed chances:".
+- His marks (45 of 61 cards ask to be marked again, 34 of 37 rows read differently): no marking before the rebuild.
+- Family 4 and the halls are ruled (R-874 to R-882; REDESIGN.md, "Family 4: what it is to hold"); the vine seed can
+  be read from the first crossing of the vine bridge (notes section 39). Not built.
+- At the rebuild: Run again's gain (15 s after our cap, on 521 matches: +1.6 at 60 s and +2.9 at 90 s, "better";
+  +3.2 at 180 s, "no clear difference"; R-856) spot by spot. After it, at every batch's report: REDESIGN.md, "What
+  waits" (R-867).
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
-- After his third trial: as for the second (`git fetch --depth 1 origin trial-output:refs/remotes/origin/trial-output`;
-  `files/data/model/*` to `bundle-4`, `site/*` to main's `data/model/`). Expect 524 matches read, 3 tests only, every
-  count lower (521 matches), the digest the same on every match read. SPEC and METHODS drafts: the line is 6 September.
-- The exporter: the cards' flag sentences now read "X's flag still out at the end of the 180 s (it goes in later, at
-  11:36)", the second look "Second look, 30 s in (nobody sent by 15 s)"; the rows' `faults` is the fault lines' number;
-  a situation's `context` is from the whole field. Check the report page on them; run it again after the trial.
-- The clean-up he ruled (R-871, R-873), after the trial is read. Read section 34 of `docs/ENGINE_NOTES.md` first: it
-  is the specification and the checks. Drafts into `docs/opus/` for Fable's check, nothing in place: (1) the short
-  `CLAUDE.md` with `docs/DATA_REFERENCE.md`; (2) the register's 35 long lines; (3) section 44 by reading. Yours on
-  main: the Mechanics tab off, `knowledge/mechanics.md` (`index.json` and the engine untouched; the Model tab stays).
-- The register (R-870; no ruling renumbered, no line's words changed): (1) draft, in `docs/opus/definitions-draft.md`
-  for Fable's check, the definition lines of the twenty rulings DEFINITIONS.md lists as "not yet under their topic"
-  (R-326, R-328, R-332, R-333, R-336, R-337, R-343, R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413,
-  R-415, R-659), each with its *As built* from the notes and `common.py` on `bundle-4`; (2) split the heading over
-  R-779 to R-842 by session; (3) where a ruling carries "amended by", see that DEFINITIONS.md cites the amending one.
+- Nothing new until his word on "Next". A pass of words needs no trial: the cards, the rows, the exporter and the
+  readability test again come with the rebuild's files (the morale sentence and the count of faults may change).
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`. `moments.py` and the
