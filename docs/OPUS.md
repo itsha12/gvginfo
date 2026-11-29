@@ -17,6 +17,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
 - The exporter's six changes are made (`match-report` 72a0e08), tried on the development set only (a chat cannot
   fetch the artifact's plays file); worth a look beside the merge.
+- The merge on paper now has a second conflict: `data/model/flag_cards.json` (the branch's copy from 130e76f against main's
+  from the second trial, d8bf5e8). Keep main's, as for `CLAUDE.md`: the site's rows are written on main.
 - The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
 - GitHub's Node 20 warning (his word, 2026-11-29: add it, check Opus's proposal). GitHub already forces `checkout@v4`,
   `setup-python@v5` and `upload-artifact@v4` onto Node 24 (run 46269439967's annotation), so nothing is broken now.
@@ -225,7 +227,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 ## Log (newest first)
 - 2026-11-29, midday: match report edits at his word (`match-report` 345cbc3): a pact kill as one event, every fault in
   the summary, lines grey then green then red, moments fold, the clean view for a PDF. Splits, pushes and the opening
-  on the report wait for Fable's cards (his word). The wiki button moved to Builds (`wiki-on-builds`, awaiting approval).
+  on the report wait for Fable's cards (his word). The wiki button moved to Builds (merged to main at his word).
 - 2026-11-29, noon: the clean view's PDF laid out at his word (`match-report` 97f6fbe): page 1 everything before the
   first key moment, smaller key moments kept whole by part, no caveat line, no other moments; player names stay (his word).
 - 2026-11-29, morning: the second trial read (held); its files to `bundle-4` (cf2e024) and main (d8bf5e8); the
