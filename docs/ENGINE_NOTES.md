@@ -324,6 +324,21 @@ index pointing here. Read the section for a reading before changing it, and keep
 ### 20. When the match is over
 - The match is over at `Moments.over`: the second the losing team is recorded dying all at once, some 12 s before the
   replay stops. Those deaths are taken out of the deaths the reading counts, and no play starts from that second on.
+- **A fault found at the close (2026-11-28, night; found in the review of the match report's files; not yet on
+  `bundle-4`: the fix waits on the branch `match-over`, 7496f32, one commit on `bundle-4` 75dffe9, for his word, because it is a reading change).** As
+  built, the second is read as five or more of one team dead within 2 s in the last 20 s of the replay. An end at
+  which four or fewer of the losing team are still alive is missed (so is one whose replay runs on more than 20 s),
+  and those deaths are read as deaths of the game: 687 of the 10,179 deaths in the match report's files, in 291 of
+  562 matches (chic v DMG 13:22: four of chic "die with no spike on them" as DMG kills the Lord). The root (R-465):
+  the replay holds the result itself (`objectives.match_results`, a decoded packet) in 561 of the 562 matches, and
+  checked on the raw record (R-707) every player still alive is recorded dying at that very tenth of a second (1,928
+  deaths, one a tenth later), while the deaths in the 3 s before it are single ones with a recap of who killed them.
+  The fix reads `over` as the second the result falls in; the old rule stays for a replay with no result (one
+  counted match). On the development set (82 matches): 471 of 6,937 plays move (the deaths counted after and beside
+  a play in a match's last three minutes), 4 plays go (two splits told in the last seconds, from both sides), 108 of
+  1,619 deaths go, and 2 real deaths a second before the result come back that the old rule cut with the rest; 323
+  Classic rows pass as before. To land it: the fix onto `bundle-4`, a full run, the digest, the cards, the
+  execution rows and the report's files made again, and a second trial.
 
 ### 21. The known truths
 - The known truths (R-533), on the branch: `tools/golden/truths.py <plays file from moments.py all>` at every checkpoint
@@ -889,6 +904,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   model's prices, whichever the rebuild does not keep, and the section's side-by-side form.
   **Order from here**: he starts the trial (R-857); Opus drafts SPEC and METHODS and runs the readability test; his list of R-398; the merge at his
   explicit word; he starts the Train batch; the report read with him; (c).
+  **The trial read (2026-11-28, night; run 46221885494 at f563834, GitHub's machine, 4 cores).** 42 minutes (`moments.py all` 20, execution 19 beside
+  the other reports, pressure 8). 564 matches, no errors, 33,106 plays; 323 Classic rows pass; 15 truths hold; the plays agree with the digest in all 564
+  matches. Twelve of the seventeen report files differ from the branch's, line for line (energy, execution, flag cases, handoff, held, main fight,
+  numbers, opening, pushes, base res, split at all, splits; the ladder, excuse, positions, pressure and attempts are the same): same libraries and
+  Python as the chat, and every figure the log prints agrees with the branch's files to the printed decimal, so the reading is another machine's
+  arithmetic in the far digits of the fractions; but the files themselves (the artifact) could not be fetched from the chat (its network rule), so
+  that is not yet measured. `tools/golden/reports_differ.py` (new) measures it: for each file, words, verdicts, whole numbers and fractions that differ
+  by more than a millionth of their size apart from fractions that differ beyond it; the trial now prints it in its log and summary (75dffe9).
+  If the next trial shows far digits only, the Train batch's own files are simply GitHub's and nothing is to do.
+  **The removed pages kept off (5752832).** `.github/workflows/pages_off.py` removes the seven knowledge pages taken off main at 5c27091 (and their
+  index lines) just before the Train batch and the Discovery workflow commit: no engine file changes, `knowledge/model.md` stays, the data files behind
+  the pages are untouched. Tried on the branch's pages, on main as it is and on main after the engine writes them again: main's folder each time, byte
+  for byte. The learning report's words still name three of those pages (`learning.py`, with the old kinds: they go at (c)).
+  **The merge on paper (`git merge-tree`, main 85ee2ee with `bundle-4`).** One conflict only, `CLAUDE.md` (main's is the one to keep); `knowledge/`,
+  `docs/` and the site come out as main's.
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
