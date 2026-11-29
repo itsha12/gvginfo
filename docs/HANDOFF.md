@@ -40,9 +40,8 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
 ## Open for Denning
 0. Held at his word (R-554): the cards for a flag in hand (R-553 to build) and a double run from the sender's side.
 1. Run again's gain on unseen matches (+2.0 at 90 s, +3.3 at 180 s; R-856): to set out to him spot by spot at the rebuild.
-2. Claude's readings in R-860 and R-861 (a removal not told stays, 60 of 213 on the development set; a spike thrown at
-   its heaviest 3 s): his to correct. The Aegis figures again from the second trial. No row for an even 6v6 and
-   below. Wiki sync: his button before the retrain (R-765, R-398 item 6). R-673, R-576, R-575.
+2. Claude's readings in R-860 and R-861: his to correct. The Aegis figures again from the second trial. No row for an
+   even 6v6 and below. Wiki sync: his button before the retrain (R-765, R-398 item 6). R-673, R-576, R-575.
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus does a full run" is now the trial's)
 - After his trial: `gh run view <id> --log --job <job>` for the gates; `git fetch --depth 1 origin
