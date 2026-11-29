@@ -894,6 +894,9 @@ def factors(S, pr):
     return out
 
 
+# morale is the replay's own record, each player's summed: a death by one's own Death Pact Signet carries no penalty there (R-884: Men v Crew 4:01, "Men -60"
+# after five deaths, one of them the Derv's pact death at 3:41), so a team's figure is not its deaths times 15 (the readability test of 2026-11-29, afternoon)
+MORALE_NOTE = "the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing"
 PLACE = {0: "at the stand", 1: "at {own}'s footmen", 2: "at {own}'s door", 3: "in {own}'s base", 4: "in {own}'s pit", -1: "at {foe}'s footmen", -2: "at {foe}'s door", -3: "in {foe}'s base", -4: "in {foe}'s pit"}
 CALL_WORDS = {NONE: "holding off (no runner out at {R} s)", SENT: "a runner out by {R} s", DOUBLE: "a double run started by {R} s"}
 DID_WORDS = {NONE: "held off", SENT: "had a runner out", DOUBLE: "had started a double run"}
@@ -936,7 +939,7 @@ def card(s, i, K, M):
         else: L = [f"{at(k['anchor'])}  {goes} while {them}'s {tr} is still on his way with theirs ({way}). Run again, or not?{up_}"]
     elif wb is not None: L = [f"{at(k['anchor'])}  {them}'s {tr}, who waits back at his flag spawn from {at(wb)}, takes up a flag at {at(k['their_pick'])} ({c['their']}). {hold}{boost}.{up_}"]
     else: L = [f"{at(k['anchor'])}  {them}'s {tr} sets off for a flag ({c['their']}). {hold}{boost}.{up_}"]
-    L.append(f"    The spot: main fight {us} {x[2]:.0f} v {them} {x[3]:.0f} ({up}); {us}'s main team {place(mo[1], us, them)}, {them}'s {place(mo[2], them, us)}; morale {us} {morale_(x[4])}, {them} {morale_(x[5])} (the eight summed; a death is -15); "
+    L.append(f"    The spot: main fight {us} {x[2]:.0f} v {them} {x[3]:.0f} ({up}); {us}'s main team {place(mo[1], us, them)}, {them}'s {place(mo[2], them, us)}; morale {us} {morale_(x[4])}, {them} {morale_(x[5])} ({MORALE_NOTE}); "
              f"{flags_}; base res in {mo[0]:.0f} s; {us}'s chance of winning {100 * c['p0']:.0f}%.")
     d = _delay(c); who = (c.get("our_runner") or {}).get("role")
     if d is None or d > 180: did = f"{us} sends nobody in the next three minutes."
@@ -962,9 +965,16 @@ def card(s, i, K, M):
         parts = "; ".join(f"{CALL_WORDS[a].format(R=R)} {w['worth']:+.1f} ({w['plays']} cases)" for a, w in sorted(W.items(), key=lambda kv: -kv[1]["worth"]))
         if r.get("unusual"): L.append(f"    Similar spots: an unusual spot ({us} at {100 * c['p0']:.0f}% to win); the nearest cases all lie to one side of it, so no reading. {us} {DID_WORDS[c['call']]}.")
         else:
-            if r["clear"]: verdict = f"the data favours {CALL_WORDS[r['advice']].format(R=R)} by {r['margin']:.1f} win points ({r['range'][0]:+.1f} to {r['range'][1]:+.1f})"
-            else: verdict = f"no clear difference ({r['margin']:.1f} win points, {r['range'][0]:+.1f} to {r['range'][1]:+.1f})"
-            mine = "" if "mine" not in r else f" {us} {DID_WORDS[c['call']]}: {VERDICT_WORDS.get(r['verdict'], r['verdict'])}."
+            # the first figure is the gap of the two best answers, the team's own verdict its answer against the best of the others: where its answer is neither
+            # of the two best the two halves speak of different pairs, and each says which (the readability test of 2026-11-29, afternoon: Men v Crew 12:23, "no
+            # clear difference (0.4 ...). Crew held off: against what the data favours", holding off being 5.3 under the best). What "(120 cases)" counts and that the ranges are 90%
+            # ranges is said once, in the file's `about` (`cards`), not on every card.
+            two = "the two answers" if len(W) == 2 else "the two best answers"
+            if r["clear"]: verdict = f"the data favours {CALL_WORDS[r['advice']].format(R=R)} by {r['margin']:.1f} win points ({r['range'][0]:+.1f} to {r['range'][1]:+.1f}) over the next best"
+            else: verdict = f"no clear difference ({r['margin']:.1f} win points, {r['range'][0]:+.1f} to {r['range'][1]:+.1f}) between {two}"
+            third = "mine" in r and c["call"] not in sorted(W, key=lambda a: -W[a]["worth"])[:2]
+            own = "" if not third else f"{-r['mine'][0]:.1f} win points under the best answer ({-r['mine'][2]:+.1f} to {-r['mine'][1]:+.1f}), "
+            mine = "" if "mine" not in r else f" {us} {DID_WORDS[c['call']]}: {own}{VERDICT_WORDS.get(r['verdict'], r['verdict'])}."
             L.append(f"    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: {parts}: {verdict}.{mine}")
     # the second look is taken where nobody was sent by the first: a runner who goes at its own second is "a runner out by 30 s" there, so "still nobody sent"
     # was wrong on his card (the readability test of 2026-11-29: HC's card 2)
@@ -1015,7 +1025,11 @@ def cards(path, which="f1", out_json=None, site=None):
         _keep_marks(games, site)
         eng = subprocess.check_output(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], text=True).strip()
         json.dump({"about": "The engine's sentence for every answer to a flag run, and every \"run again, or not\", in the games of set " + which + " (tools/replay_analysis/cases.py cards, on the engine branch). The first three lines of a card "
-                            "are what happened; the similar-spots line is a reading, not advice (R-538). Shown on Model > Game review > Flag advice; his marks are in flag_card_marks.json."
+                            "are what happened; the similar-spots line is a reading, not advice (R-538). How to read a card: times are the match clock; the numbers of the main fight are "
+                            "each team's main group at the second of the decision, wherever each stands (the places follow), and a runner who is only just setting off is still standing "
+                            "in his; morale is the game's own record, a team's eight players summed (a death by one's own Death Pact Signet "
+                            "carries no death penalty, R-884); the flag lead is in flags; \"(120 cases)\" beside an answer is the number of like cases nearest this spot, in which teams gave "
+                            "that answer, that its figure is read from; every range in brackets is a 90% range. Shown on Model > Game review > Flag advice; his marks are in flag_card_marks.json."
                             " A card keeps the id it was first written with (`play` is its play now), so his marks stay on it; `changed` says what is told differently from the card he marked, and the page then asks for that card again; `gone` lists the cards he marked that are no longer written.",
                    "generated": datetime.date.today().isoformat(), "engine": eng, "set": which, "games": games}, open(site, "w"), ensure_ascii=False, indent=1, default=float)
     return res
@@ -1034,6 +1048,8 @@ def _substance(parts):
     followed = re.sub(r"flag still out at the end of the 180 s \(it goes in later, at ([\d:]+)\)", r"flag in at \1", followed)
     followed = re.sub(r"flag still out at the end of the 180 s \(it does not get in: ([^()]*), ([\d:]+)\)", r"flag does not get in (\1, \2)", followed)
     followed = re.sub(r"'s still out at the end of the 180 s \(in later, at ([\d:]+)\)", r"'s in at \1", followed)
+    # the morale note of 2026-11-29, afternoon (R-884), is words too: read as the old before the two are compared
+    spot = spot.replace(f"({MORALE_NOTE})", "(the eight summed; a death is -15)")
     spot = re.sub(r"; [^;]*chance of winning \d+%\.?$", "", spot)
     followed = re.sub(r"; [^;]*chance of winning \d+% to \d+% \([-+][\d.]+\)\.?$", "", followed)
     fav = re.search(r"the data favours (a runner out by \d+ s|holding off|.+? over .+?) by [\d.]+ win points", similar)
@@ -1609,7 +1625,7 @@ def numbers_cards(path, which="f1", site=None):
                 flags_ = f"{us} ahead on flags by {x[0]:.1f}" if x[0] >= 0.35 else f"{them} ahead on flags by {-x[0]:.1f}" if x[0] <= -0.35 else "flags level"
                 mo = lambda v: "no death penalty or boost" if v == 0 else f"{v:+.0f}"
                 spot = (f"The spot: {us}'s main team {place(x[9], us, them)}, {them}'s {place(x[10], them, us)}; dead {us} {c['dead'][0]}, {them} {c['dead'][1]}; morale {us} {mo(x[4])}, {them} {mo(x[5])} "
-                        f"(the eight summed; a death is -15); {flags_}; {us}'s chance of winning {100 * c['p0']:.0f}%.")
+                        f"({MORALE_NOTE}); {flags_}; {us}'s chance of winning {100 * c['p0']:.0f}%.")
                 answer = f"The call: 20 s in, {us} {NUM_DID[c['call']]}" + ("" if c["later"] in (None, c["call"]) else f"; 60 s in, it {NUM_DID[c['later']]}") + "."
                 res_ = "; ".join(f"{(us if w == 'own' else them)}'s {role} is resurrected {sec} s in" for sec, w, role in c["res_all"][:3])
                 followed = (f"What followed, 180 s on: deaths {us} {h['deaths'][0]}, {them} {h['deaths'][1]}; NPCs lost {us} {h['npcs'][0]}, {them} {h['npcs'][1]}; " + (f"{res_}; " if res_ else "") +

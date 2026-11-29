@@ -1705,29 +1705,32 @@ def triggers(E):
     return sorted(out, key=lambda r: r["t"])
 
 
-def say_trigger(r, objective=None, plain=False):
+def say_trigger(r, objective=None, plain=False, foe=None):
     """A trigger row in a sentence. Empathy's fault is said from the play's objective (R-736). `plain`: the wording of a death's row (R-820, and his marks
     of Men v NwAy: no ruling numbers, and no "he was moving as it hit"; the label, Trigger Fault or Context, is the death's own: `death_lines`)."""
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
     nm = lambda s_: (s_ or "").replace(" PvP", "")
     rule = lambda w: "" if plain else w
     k = r["kind"]
-    if k == "bulls": return f"{clk(r['t'])} the {r['who']} is knocked down by the {r['by']}'s Bull's Strike" + rule(": he was moving as it hit (a fault, R-720)") + "."
-    if k == "harriers": return f"{clk(r['t'])} the {r['who']} is Crippled for {r['s']} s at a hit by the {r['by']}, who had Harrier's Grasp up" + rule(": he was moving as it hit (a fault, R-721)") + "."
+    # `foe`: the other team's name, given on a death's row, where the dying team's own players are said by role alone: "the Mesmer" was Crew's in "into the
+    # Mesmer's Shame" and Men's own in "Mesmer threw Power Spike" in one row (the readability test of 2026-11-29, afternoon: Men v Crew 0:42)
+    by = f"{foe}'s {r.get('by')}" if foe else f"the {r.get('by')}"
+    if k == "bulls": return f"{clk(r['t'])} the {r['who']} is knocked down by {by}'s Bull's Strike" + rule(": he was moving as it hit (a fault, R-720)") + "."
+    if k == "harriers": return f"{clk(r['t'])} the {r['who']} is Crippled for {r['s']} s at a hit by {by}, who had Harrier's Grasp up" + rule(": he was moving as it hit (a fault, R-721)") + "."
     if k == "empathy":
         whose = ("his own fault: his team was playing defensively" if objective == "defence" else "the monks' fault, for not removing it: his team was playing offensively" if objective == "offence"
                  else "the warrior's fault when his team is defensive, the monks' for not removing it when it is offensive")
-        return f"{clk(r['t'])} the {r['who']} attacks {r['n']} time{'s' if r['n'] != 1 else ''} through the {r['by']}'s Empathy and takes {r['amount']} from it ({whose}{rule(', R-736')})."
-    if k in ("clumsiness", "ineptitude"): return f"{clk(r['t'])} the {r['who']} attacks into the {r['by']}'s {k.capitalize()}" + (f" and takes {r['amount']}" if r.get("amount") else "") + rule(" (a fault, R-739)") + "."
+        return f"{clk(r['t'])} the {r['who']} attacks {r['n']} time{'s' if r['n'] != 1 else ''} through {by}'s Empathy and takes {r['amount']} from it ({whose}{rule(', R-736')})."
+    if k in ("clumsiness", "ineptitude"): return f"{clk(r['t'])} the {r['who']} attacks into {by}'s {k.capitalize()}" + (f" and takes {r['amount']}" if r.get("amount") else "") + rule(" (a fault, R-739)") + "."
     if k == "backfire":
-        if not r["n"]: return f"{clk(r['t'])} the {r['who']} casts {r['spirit_bond']} spell{'s' if r['spirit_bond'] != 1 else ''} through the {r['by']}'s Backfire with Spirit Bond on him" + rule(": never a fault (R-737)") + "."
-        return (f"{clk(r['t'])} the {r['who']} casts {r['n']} spell{'s' if r['n'] != 1 else ''} through the {r['by']}'s Backfire ({', '.join(nm(s) for s in r['skills'])}) and takes {r['amount']} from it"
+        if not r["n"]: return f"{clk(r['t'])} the {r['who']} casts {r['spirit_bond']} spell{'s' if r['spirit_bond'] != 1 else ''} through {by}'s Backfire with Spirit Bond on him" + rule(": never a fault (R-737)") + "."
+        return (f"{clk(r['t'])} the {r['who']} casts {r['n']} spell{'s' if r['n'] != 1 else ''} through {by}'s Backfire ({', '.join(nm(s) for s in r['skills'])}) and takes {r['amount']} from it"
                 + ((": generally no fault for a backline monk, who sometimes has to cast through it" + rule(" (R-737)") + ".") if r.get("monk") else rule(": a fault for the midline (R-737)") + "."))
     if k == "shame":
         on = f" on the {r['on']}" if r.get("on") else ""
-        if r.get("fault", True): return f"{clk(r['t'])} the {r['who']} casts {nm(r['skill'])}{on} into the {r['by']}'s Shame and loses it" + rule(" (a fault, R-739)") + "."
-        return f"{clk(r['t'])} the {r['who']} loses {nm(r['skill'])}{on} to the {r['by']}'s Shame, which landed {r['seen']} s before the spell failed: no time to cancel" + rule(" (no fault, R-830)") + "."
-    if k == "diversion": return f"{clk(r['t'])} the {r['who']} uses {nm(r['skill'])} into the {r['by']}'s Diversion" + rule(" (a fault, R-739)") + "."
+        if r.get("fault", True): return f"{clk(r['t'])} the {r['who']} casts {nm(r['skill'])}{on} into {by}'s Shame and loses it" + rule(" (a fault, R-739)") + "."
+        return f"{clk(r['t'])} the {r['who']} loses {nm(r['skill'])}{on} to {by}'s Shame, which landed {r['seen']} s before the spell failed: no time to cancel" + rule(" (no fault, R-830)") + "."
+    if k == "diversion": return f"{clk(r['t'])} the {r['who']} uses {nm(r['skill'])} into {by}'s Diversion" + rule(" (a fault, R-739)") + "."
     if k == "daze_left": return f"{clk(r['t'])} the {r['who']} is Dazed for {r['s']} s with a removal ready ({'; '.join(nm(b) for b in r['by'])}: {', '.join(nm(s) for s in r['skills'])}) and none comes" + rule(" (a fault, R-725)") + "."
     return ""
 
@@ -2701,8 +2704,35 @@ def say_sum(g):
     if not g or g.get("start") is None or (not g["landed"] and g.get("end") == 0 and g.get("stopped") is None): return say_ledger(g)
     parts = [f"{g['hits']} in hits"] + [f"{g[k]} {w}" for k, w in (("npc", "from their NPCs"), ("degen", "in degen"), ("deep_wound", "from Deep Wound")) if g[k]]
     st = (g.get("stopped") or {}).get("amount")
-    return (f"Sum: {g['start']} health of {g['max']}; {g['landed']} landed ({', '.join(parts)})" + (f"; {st} stopped" if st else "") + (f"; {g['healed']} healed" if g.get("healed") else "")
-            + (f"; {abs(g['unread'])} {'more' if g['unread'] > 0 else 'less'} than the parts give" if g.get("unread") not in (None, 0) else "") + ".")
+    # the sum starts at his last sample before the first hit, which can lie a second or two before the time the head gives ("kept at or under 225 health from
+    # 27:02" beside "241 health": Men v Crew 27:06), so its second is said; and what is left over is of the parts walked in the order they landed (a heal
+    # fills him no further than his maximum, his health never falls under nought), so it need not be start + healed - landed (Men v Crew 27:20: 209 + 518 -
+    # 715 = 12 beside "49 less": the readability test of 2026-11-29, afternoon)
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    return (f"Sum: {g['start']} health of {g['max']} at {clk(g['from'])}; {g['landed']} landed ({', '.join(parts)})" + (f"; {st} stopped" if st else "") + (f"; {g['healed']} healed" if g.get("healed") else "")
+            + (f"; {abs(g['unread'])} {'more' if g['unread'] > 0 else 'less'} than the parts give, taken in the order they landed" if g.get("unread") not in (None, 0) else "") + ".")
+
+
+# The fault lines of a death, by how they begin, and the word the head gives each (R-883). The match report's exporter holds the same table
+# (`tools/report/export.py` MISSED_WORDS): a new kind of fault line is added to both.
+FAULT_LINES = (("Missed Deep Wound:", "Deep Wound removal"), ("Missed Prot:", "prots"), ("Late Prot", "prots"), ("Missed Heal:", "heals"), ("Late Heal", "heals"),
+               ("Missed Interrupt:", "interrupts"), ("Shield set:", "shield set"), ("Trigger Fault:", "trigger fault"), ("Positioning:", "positioning"),
+               ("Cast into a ready interrupt", "cast into an interrupt"))
+_TAIL = "\x00"                                           # where the head's "Missed: ..." goes, until the lines are written
+
+
+def fault_lines(lines):
+    """The fault lines among a death's lines (R-883): what the head names and what a count of the death's faults counts."""
+    return [l for l in lines[1:] if l.startswith(tuple(b for b, _ in FAULT_LINES))]
+
+
+def _head_faults(L):
+    kinds = []
+    for l in fault_lines(L):
+        w = next(w for b, w in FAULT_LINES if l.startswith(b))
+        if w not in kinds: kinds.append(w)
+    L[0] = L[0].replace(_TAIL, " Missed: " + ", ".join(kinds) + "." if kinds else " Nothing missed.")
+    return L
 
 
 def death_lines(d, trig=None):
@@ -2730,8 +2760,9 @@ def death_lines(d, trig=None):
     told = lambda v: f" and {saved}" if v else ", not enough on its own to save him" if v is False else "; whether that would have saved him is not told: the sum does not balance"
     words = {"prot": "prots", "heal": "heals", "interrupt": "interrupts", "deep wound": "Deep Wound removal"}
     shamed = [trig[i] for i in d.get("shamed") or ()] if trig is not None else []      # a monk's prot or heal on him lost to Shame (R-739)
-    missed = sorted({words[x["kind"]] for x in d["faults"]}) + (["a cast into a ready interrupt"] if d.get("caught") else []) + (["a cast into Shame"] if any(w.get("fault", True) for w in shamed) else [])
-    tail = "" if d.get("nothing_landed") else (" Missed: " + ", ".join(missed) + "." if missed else " Nothing missed.")
+    # R-883: the head names every kind of fault line that follows it, his own play and the shield set with the missed chances, so that the head, the rows'
+    # count and the match report's count are one count. It is made from the lines themselves, once they are written (`_head_faults`).
+    tail = "" if d.get("nothing_landed") else _TAIL
     head = f"{clk(d['t'])} {d['team']}'s {d['who']} dies "
     if spike: L = [head + f"to a spike: {sp['dmg']} in {sp['s']} s; {d['dmg']} inside 3 s.{tail}"]
     elif burst: L = [head + f"to a burst on a hurt player: {sp['dmg']} in {sp['s']} s, {_of_health(sp['dmg'], d['hurt'])}; {d['dmg']} inside 3 s.{tail}"]
@@ -2739,7 +2770,7 @@ def death_lines(d, trig=None):
     else: L = [head + f"with no spike on him: {d['dmg']} landed between {clk(d['first'])} and his death.{tail}"]
     if d.get("ledger"): L.append(say_sum(d["ledger"]))
     if d.get("took"): L.append(f"His death took the {' and the '.join(d['took'])} with it (a pact kill).")
-    if d.get("nothing_landed"): return L + ["No fault: the record does not show what killed him."]
+    if d.get("nothing_landed"): return _head_faults(L + ["No fault: the record does not show what killed him."])
     for hb in d.get("hurt_before") or ():
         L.append(f"Hurt before the burst: {hb['amount']} of area damage from {nm(hb['skill'])} cast on the {hb['on']} ({hb['n']} hit{'s' if hb['n'] != 1 else ''}, "
                  + (f"{hb['from']} to {hb['to']}" if hb['from'] != hb['to'] else f"{hb['from']}") + f" s before {start}).")
@@ -2779,7 +2810,7 @@ def death_lines(d, trig=None):
                  + ("." if s_["fault"] else " (against attacks it blocks more than it adds)." if "spells" in s_ else " (it cannot be dropped at will)."))
     for w in ([trig[i] for i in d.get("walked") or ()] if trig is not None else []) + shamed:
         if w["kind"] == "shame" and not w.get("fault", True): continue      # no fault: said where the cast is, under "Attempted, failed"
-        L.append(("Trigger Fault: " if w.get("fault", True) else "Context: ") + say_trigger(w, plain=True))
+        L.append(("Trigger Fault: " if w.get("fault", True) else "Context: ") + say_trigger(w, plain=True, foe=d.get("by")))
     pa, fo, cm = d.get("place"), d.get("followed"), d.get("crits_moving")
     if POSITIONS_PAUSED: pa = fo = None                   # R-834
     if pa and pa.get("too_deep"):
@@ -2787,7 +2818,11 @@ def death_lines(d, trig=None):
                  + (f", his nearest monk {pa['monk']} away." if pa.get("monk") is not None else ", no monk of his alive."))
     if fo: L.append(f"Positioning: {d['who']} had followed the {fo['who']}, who was too deep ({fo['past']} past the rest of the front line): he stood {fo['monk_past']} past it himself, {fo['dist']} from him.")
     if cm: L.append(f"Context: {cm['n']} critical melee hit{'s' if cm['n'] != 1 else ''} for {cm['amount']} landed on him while he was moving.")
-    energy = lambda x: f"sufficient energy ({x['energy'][0]} to {x['energy'][1]})" if x.get("energy") else "his energy not known"
+    # gvg.report's energy model gives the least and the most he can have had: one figure where they are one, "between" where they are not ("(56 to 56)" read
+    # as an unexplained pair: the readability test of 2026-11-29, afternoon)
+    energy = lambda x: ("his energy not known" if not x.get("energy") else f"sufficient energy ({x['energy'][0]})" if x["energy"][0] == x["energy"][1]
+                        else f"sufficient energy (between {x['energy'][0]} and {x['energy'][1]})")
+    self_ = lambda w: f"{w} himself" if w == d["who"] else w      # the dying player's own chance is said as his own
     def removal(x, k):                                     # one removal of a monk's: what taking Deep Wound off would have given back and healed, and whether and by when it would have saved him
         v = (x.get("save") or {}).get(k)
         if v is None: return f"{nm(k)} would have given back {x['gives']} health; whether that would have saved him is not told: the sum of this death is not read"
@@ -2830,8 +2865,8 @@ def death_lines(d, trig=None):
             if x.get("tried"): continue
             for who_, what in x["by"]:
                 if nm(what) not in held.setdefault(mine(who_), []): held[mine(who_)].append(nm(what))
-        I = [f"{mine(w)} threw {nm(v)} at {nm(x['skill'])} and missed" for x in X if x.get("tried") for w, v in x["by"]]
-        I += [f"{w} available to cast, {'/'.join(v)} ready, sufficient energy" for w, v in held.items()]
+        I = [f"{self_(mine(w))} threw {nm(v)} at {nm(x['skill'])} and missed" for x in X if x.get("tried") for w, v in x["by"]]
+        I += [f"{self_(w)} available to cast, {'/'.join(v)} ready, sufficient energy" for w, v in held.items()]
         best = max((x for x in X if x.get("amount")), key=lambda x: x["amount"]["damage"], default=None)
         L.append("Missed Interrupt: " + "; ".join(I) + f". {sum(went.values())} spike skill{'s' if sum(went.values()) != 1 else ''} cast ({'; '.join(f'{v}x {k}' for k, v in went.items())})."
                  + ("" if best is None else f" Interrupt on 1 {nm(best['skill'])} would have prevented {best['amount']['damage']} damage{told(best.get('saves'))}."))
@@ -2898,7 +2933,7 @@ def death_lines(d, trig=None):
         for k, v in seen.items():
             if isinstance(k, tuple): L.append(f"No fault: {k[0]}'s {', '.join(v[:3])}, in range and ready: " + (f"too fast for {'it' if len(v) == 1 else 'them'}" if k[1] == "fast" else k[1]) + ".")
             else: L.append(f"No fault: {k}.")
-    return L
+    return _head_faults(L)
 
 
 def say_faults(p, x, D, teams, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None):

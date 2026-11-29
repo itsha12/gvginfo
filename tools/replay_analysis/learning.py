@@ -13,7 +13,7 @@ through the model (win chance before and after each ruled moment, and its breakd
 values; the TQs (Denning's four questions with the different play measured, tq.py); the snapshot; questions for Denning.
 Each section's time goes to data/model/reports/timings.json. Candidate tests and node models pool their fits on every core.
 Claude reads the report, adds its own explanation in the chat, and turns confirmed lessons into tactics lines."""
-import collections, json, math, os, sys, warnings
+import collections, json, math, os, re, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
 import model as M
@@ -412,7 +412,9 @@ def family_tests(d):
         if "tally" in v: out.append((name, v))
         else: out += [(f"{name}, {H} s on", v[H]) for H in sorted(v, key=int)]
     for name, v in (d.get("like_spots") or {}).items():
-        if isinstance(v, dict): out += [(f"{name}, at {k[5:]}", t) for k, t in v.items() if k.startswith("test ") and isinstance(t, dict) and "tally" in t]
+        # the opening's like spots are named with their number in the opening's own list ("1. from the gates: ..."), which read here as tests 3, 4, 1 with no 2;
+        # the number is left off, and the time is said as the match clock's (the readability test of 2026-11-29, afternoon)
+        if isinstance(v, dict): out += [(f"{re.sub(r'^[0-9]+[.] ', '', name)}, at {k[5:]} on the match clock", t) for k, t in v.items() if k.startswith("test ") and isinstance(t, dict) and "tally" in t]
     return out
 
 
@@ -421,7 +423,10 @@ def _test_words(t):
     if t is None: return "not read"
     if "v" not in t: return t.get("verdict", "too few to call")
     v = t["v"]
-    return f"{v['effect']:+.1f} points (90% {v['range'][0]:+.1f} to {v['range'][1]:+.1f}): {v['verdict']}"
+    # a range's end that is not nought is never shown as nought: "+0.0 to +10.0: better" read as a range touching nought beside a verdict that needs it clear
+    # of nought (+0.016; the readability test of 2026-11-29, afternoon), so an end under 0.05 is given to two places
+    pt = lambda x: f"{x:+.1f}" if x == 0 or abs(x) >= 0.05 else f"{x:+.2f}"
+    return f"{v['effect']:+.1f} points (90% range {pt(v['range'][0])} to {pt(v['range'][1])}): {v['verdict']}"
 
 
 def _verdict(t): return "too few to call" if t is None or "v" not in t else t["v"]["verdict"]
@@ -487,7 +492,7 @@ def s_families(c, strict=False):
             line = (f"- {name}: the advice was clear in {x.get('rows', 0):,} of {x['tally'].get('cases', 0):,} cases" + (f" (the advice: {adv})" if adv else "")
                     + f"; the team's own call matched it in {x.get('matched', 0):,}. Where it matched, against where it did not: {_test_words(x)}")
             pre = x.get("pre")
-            if pre and pre["verdict"] != "no clear difference": line += f" (the minute before the decision already differed, {pre['effect']:+.1f}: the teams, not only the call)"
+            if pre and pre["verdict"] != "no clear difference": line += f" (the minute before the decision already differed, {pre['effect']:+.1f} points: the teams, not only the call)"
             if b:
                 y = tb.get(name)
                 tally["the win model"][_verdict(y)] += 1
