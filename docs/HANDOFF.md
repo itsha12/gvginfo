@@ -53,9 +53,8 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
   every 10 s". Check the report page on them; run the exporter again after the third trial.
 - The clean-up he ruled (R-871, R-873), after the trial is read. Read section 34 of `docs/ENGINE_NOTES.md` first: it
   is the specification and the checks. Drafts into `docs/opus/` for Fable's check, nothing in place: (1) the short
-  `CLAUDE.md` with `docs/DATA_REFERENCE.md`; (2) the register's 35 long lines; (3) section 44 by reading. Yours to do
-  on main: the Mechanics tab off the site and `knowledge/mechanics.md` (`knowledge/index.json` untouched until the
-  merge; no engine file touched; the Model tab stays).
+  `CLAUDE.md` with `docs/DATA_REFERENCE.md`; (2) the register's 35 long lines; (3) section 44 by reading. Yours on
+  main: the Mechanics tab off, `knowledge/mechanics.md` (`index.json` and the engine untouched; the Model tab stays).
 - The register (R-870; no ruling renumbered, no line's words changed): (1) draft, in `docs/opus/definitions-draft.md`
   for Fable's check, the definition lines of the twenty rulings DEFINITIONS.md lists as "not yet under their topic"
   (R-326, R-328, R-332, R-333, R-336, R-337, R-343, R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413,
