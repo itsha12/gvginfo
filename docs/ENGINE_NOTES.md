@@ -324,9 +324,8 @@ index pointing here. Read the section for a reading before changing it, and keep
 ### 20. When the match is over
 - The match is over at `Moments.over`: the second the losing team is recorded dying all at once, some 12 s before the
   replay stops. Those deaths are taken out of the deaths the reading counts, and no play starts from that second on.
-- **A fault found at the close (2026-11-28, night; found in the review of the match report's files; not yet on
-  `bundle-4`: the fix waits on the branch `match-over`, 7496f32, one commit on `bundle-4` 75dffe9, for his word, because it is a reading change).** As
-  built, the second is read as five or more of one team dead within 2 s in the last 20 s of the replay. An end at
+- **A fault found at the close (2026-11-28, night; found in the review of the match report's files) and fixed at
+  his word (2026-11-29; `bundle-4` ab67d1e; a reading change).** Until then the second was read as five or more of one team dead within 2 s in the last 20 s of the replay. An end at
   which four or fewer of the losing team are still alive is missed (so is one whose replay runs on more than 20 s),
   and those deaths are read as deaths of the game: 687 of the 10,179 deaths in the match report's files, in 291 of
   562 matches (chic v DMG 13:22: four of chic "die with no spike on them" as DMG kills the Lord). The root (R-465):
@@ -337,8 +336,8 @@ index pointing here. Read the section for a reading before changing it, and keep
   counted match). On the development set (82 matches): 471 of 6,937 plays move (the deaths counted after and beside
   a play in a match's last three minutes), 4 plays go (two splits told in the last seconds, from both sides), 108 of
   1,619 deaths go, and 2 real deaths a second before the result come back that the old rule cut with the rest; 323
-  Classic rows pass as before. To land it: the fix onto `bundle-4`, a full run, the digest, the cards, the
-  execution rows and the report's files made again, and a second trial.
+  Classic rows pass as before. It needs a full run: the digest, the cards, the execution rows and the report's files
+  made again, then a second trial.
 
 ### 21. The known truths
 - The known truths (R-533), on the branch: `tools/golden/truths.py <plays file from moments.py all>` at every checkpoint
@@ -452,6 +451,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   next runner had gone before theirs set off); hold v RACK's are written again. Against the cards he marked on 2026-11-22 (written at
   e480706, six days of engine changes before): 40 of his 55 marked cards carry `changed` (18 told differently, 12 that and the first look, 10
   the first look alone; most of the tellings a figure a second or two apart) and 6 are under `gone`. Set out to him; no marking round.
+
+- **The cards' words at the close (2026-11-29, `bundle-4` 7d91def; the readability test of 2026-11-28).** Every figure carries its unit: "ahead by
+  1.0 flags" (the tally of R-408), "flag lead change -1.59 flags for Team" (what followed is the change over the window, not the lead), and the
+  similar-spots line says what its figures are ("the change in win chance (points) with each answer"; "no clear difference (3.8 win points, ...)"). The
+  site's card carries the second look's own verdict (`verdict_second`): a card's `verdict` is the first look's only, and the two can part (the report
+  showed "no clear difference" over a second look that went against the team). The words alone do not make a card he marked read as changed:
+  `_substance` reads a card marked in the earlier words in the new ones before it compares. A card in a match's last three minutes can still read as
+  told differently after the full run: its deaths in "what followed" no longer count the deaths recorded as the match ends (section 20). The play
+  record also carries `flags_up_after` (`Moments.flag_up` for both teams at the end of the 180 s; None when the match is over by then; the case's
+  `up_after`), for the match report's line on the flag lead in place of a rule of the exporter's own: on the development set no play moves but by
+  that key. The exporter read "flag lead" and the deaths and boosts from the sentence: it must take them from the case (`c["hard"]["180"]`).
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
@@ -913,12 +923,24 @@ index pointing here. Read the section for a reading before changing it, and keep
   that is not yet measured. `tools/golden/reports_differ.py` (new) measures it: for each file, words, verdicts, whole numbers and fractions that differ
   by more than a millionth of their size apart from fractions that differ beyond it; the trial now prints it in its log and summary (75dffe9).
   If the next trial shows far digits only, the Train batch's own files are simply GitHub's and nothing is to do.
+  Measured the next day (2026-11-29: the storage host allowed, the artifact fetched): every difference is in the far digits of a fraction (964 to
+  7,665 fractions a file, the largest 1.1e-10 of its value; one of 1.3e-6 on a value near nought); no word, count or printed figure differs. Settled.
   **The removed pages kept off (5752832).** `.github/workflows/pages_off.py` removes the seven knowledge pages taken off main at 5c27091 (and their
   index lines) just before the Train batch and the Discovery workflow commit: no engine file changes, `knowledge/model.md` stays, the data files behind
   the pages are untouched. Tried on the branch's pages, on main as it is and on main after the engine writes them again: main's folder each time, byte
   for byte. The learning report's words still name three of those pages (`learning.py`, with the old kinds: they go at (c)).
   **The merge on paper (`git merge-tree`, main 85ee2ee with `bundle-4`).** One conflict only, `CLAUDE.md` (main's is the one to keep); `knowledge/`,
   `docs/` and the site come out as main's.
+
+  **The last bundled change before the merge (his word, 2026-11-29; `bundle-4` ab67d1e and 7d91def).** Three readings move: when the match is over
+  (section 20), the sum of a death (section 44, last item) and the new key `flags_up_after` (section 22, last item). Words only: the cards' units and
+  the second look's verdict (section 22), the families section (each test now says what the advice was, by call, and names its gates in plain words),
+  the model page (the runner classes taken from `common.RUNNER_CLASSES`: the glossary had 5 and 6 the other way round; the Lord damage node is read
+  from the defending team's side, as its inputs are; the win model's footmen marked "a reaction, never a price"; no pointer to a page taken off the
+  site). Left for (c), when it is settled which old node models stay: the rest of the readability test's points on the model page (the other team's
+  play on a team's act-on list, group labels that do not fit, curves with no note, the signs of fight outcome). Checked on the development set at
+  each step (the plays compared, the review key: 323 Classic rows pass). Not yet run in full: the digest on the branch is still that of 04310c3, so
+  the digest gate fails until a full run writes it again (`families.sh run`, then `tools/golden/digest.py make <plays file> data/model/plays_digest.json`); a trial before that would fail by design.
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
@@ -1757,6 +1779,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   points (+6.7 to +16.7), 9 groups of 10: it passes on its own (the scratch figure had been +6.0, 8/10, against every cast for him not
   stopped with an interrupt ready, bursts among them). Prot, heal and the interrupt on spikes as before (-26.8, -44.5, -16.1, all 10/10); the
   strip +5.6, 6/10 and pressure on their monks -1.1, 5/10 still fail (R-848); nothing reads backwards. `attempts_cases.json` is this run's.
+
+- **The sum starts before the first hit (2026-11-29, `bundle-4` 7d91def; the readability test: Men v Crew 2:04, "212 in 0.5 s, most of the 186 health
+  he had" over "Sum: 84 health of 465; 149 landed; 131 healed; 66 less than the parts give").** `ledger` took his last sample at or before the start
+  and counted what landed after it (`Forensics.taken` is open at its start), so a first hit recorded at a sample's own tenth was left out of the sum
+  while the sample's health was that of before it; the burst on a hurt player reads his health from the sample before the first hit
+  (`Forensics.spikes`), so head and sum gave two figures. The sum now starts at his last sample before the start (the one at the start only where no
+  earlier one finds him alive with his health read). Men v Crew 2:04 reads "Sum: 186 health of 565; 322 landed (212 in hits, 10 in degen, 100 from Deep
+  Wound); 131 healed", balanced. The development set: head and sum with two health figures 62 of 597 bursts to 0; the head counting 20 or more above
+  the sum 55 to 2; sums within 20 of balance 1,129 to 1,153 of 1,484 (off by more than 60: 179 to 168); 479 of 1,511 death records move (the sum, and
+  with it what each prot or heal would have done and whether it saves him); the list of faults itself in 4 deaths; no play moves. Words only, the same
+  day: a cast said on a "Late Prot" or "Late Heal" line is not said again under "Attempted, failed"; the Execution view's situation line counts the
+  spikes that killed over the situation's own seconds from the attempts record (`review.py`: "Crew killed with 4 of its 15 spikes", where the first
+  play's own share had said 0%); the view's "How to read and mark a row" is written again to the rows as they read (main, `review.js`).
+  Left as he settled them: "Success: ... blocking nothing" (his mark on Men v NwAy 9:20), and the number of missed chances beside fewer lines (a line
+  holds one monk's chances, or every interrupt): the count is in the rows' file only, the page does not show it.
 
 ## The old engine (retired at the close, R-323): the TQs and the causal map
 
