@@ -412,3 +412,25 @@ tr.selected td { background: var(--accent-soft); }
 .rp-card-d > summary header::after { content: "▾"; margin-left: .5em; color: #888; }
 .rp-card-d:not([open]) > summary header::after { content: "▸"; }
 .rp-card-d:not([open]) > summary header { margin-bottom: 0; }
+
+/* the match report's clean view (one click on the report page): the site's header, the working controls and the engine's
+   commit hidden, every part frozen open or closed as it was; saved to PDF from the browser's print dialog */
+.rp-tools { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.rp-cleanbar, .rp-cut-fixed, .rp-clean-only { display: none; }
+body.rp-clean header.top, body.rp-clean .rp-tools, body.rp-clean .rp-cut, body.rp-clean .rp-work-only { display: none; }
+body.rp-clean .rp-cleanbar { display: flex; gap: 10px; align-items: center; justify-content: flex-end; padding: 8px 0 14px; color: #666; font-size: .9em; }
+body.rp-clean .rp-cut-fixed, body.rp-clean .rp-clean-only { display: block; }
+body.rp-clean summary, body.rp-clean .rp-go { cursor: default; }
+body.rp-clean .rp-card-d > summary header::after { content: none; }
+@media print {
+  .rp-noprint { display: none !important; }
+  body.rp-clean { background: #fff; }
+  body.rp-clean main { padding: 0; max-width: none; }
+  body.rp-clean * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.rp-clean .rp-head, body.rp-clean .rp-team, body.rp-clean .rp-cols > div, body.rp-clean li, body.rp-clean .rp-card header { break-inside: avoid; }
+  body.rp-clean .rp-card { break-inside: auto; }
+  body.rp-clean .rp-teams { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  body.rp-clean .rp-teams .skillbar .slot { width: 1.55rem; height: 1.55rem; }
+  body.rp-clean .rp-teams .skillbar { gap: 2px; }
+  @page { margin: 12mm; }
+}

@@ -9,6 +9,7 @@ const SIDE = { blue: "#1f5fd1", red: "#c62828" };
 const MOMENT = "#6b4fb8"; // key moments, in the chart and on the map
 const MISSED = { prot: "prots", heal: "heals", interrupt: "interrupts" };
 const KIND = { split: "Split", numbers: "Numbers", "push flagger": "Push on the flagger", "flagger pushed": "Push on the flagger", held: "Held in base", res: "Base res", lord: "Lord push", opening: "Opening" };
+const ORDER = { info: 0, ok: 1, miss: 2 };      // a death's lines: what happened (grey), then what went right (green), then the faults (red)
 let cut = 5;
 
 const fromBranch = (path) => {
@@ -52,8 +53,8 @@ export async function renderReport(view, [rid] = []) {
       <div class="rp-break">
         <p><span class="muted">Player:</span> ${esc(d.name || "")} (${esc(d.who)})</p>
         ${(() => { const m = d.head.match(/: (\d+) in ([\d.]+) s/); return m ? `<p><span class="muted">Damage:</span> ${m[1]} in ${m[2]} s</p>` : ""; })()}
-        ${d.lines.map(([k, l]) => `<p class="${k === "miss" ? "rp-miss" : k === "ok" ? "rp-ok" : "rp-info"}">${esc(l)}</p>`).join("")}
         ${pacts.map((p) => `<p class="rp-info">${esc(p.head)}${p.name ? ` (${esc(p.name)})` : ""}</p>`).join("")}
+        ${[...d.lines].sort((a, b) => ORDER[a[0]] - ORDER[b[0]]).map(([k, l]) => `<p class="${k === "miss" ? "rp-miss" : k === "ok" ? "rp-ok" : "rp-info"}">${esc(l)}</p>`).join("")}
       </div></details></li>`;
   };
 
@@ -140,6 +141,7 @@ export async function renderReport(view, [rid] = []) {
     view.querySelector("#rp-chart").innerHTML = chart(key);
     view.querySelector("#rp-map").innerHTML = hall(key);
     view.querySelector("#rp-cutv").textContent = `${cut} WP`;
+    view.querySelector("#rp-cutv2").textContent = `${cut} WP`;
     view.querySelector("#rp-key").innerHTML = key.length ? key.map((m, i) => card(m, i + 1)).join("") : `<p class="muted">No flag decision moved the win chance by ${cut} WP or more.</p>`;
     view.querySelector("#rp-lone").innerHTML = lone.length ? `<h3 class="rp-h">Deaths outside the key moments</h3><ul class="rp-deaths">${lone.map((i) => death(r.deaths[i], i)).join("")}</ul>` : "";
     view.querySelector("#rp-rest").innerHTML = `<summary>Other moments (${rest.length + r.other_moments.length})</summary>
@@ -148,6 +150,9 @@ export async function renderReport(view, [rid] = []) {
   };
 
   view.innerHTML = `
+    <div class="rp-tools rp-noprint"><button class="btn small" id="rp-clean">Clean view for PDF</button></div>
+    <div class="rp-cleanbar rp-noprint"><span>Clean view: open and closed parts are frozen as they were.</span>
+      <button class="btn small primary" id="rp-print">Save as PDF</button><button class="btn small" id="rp-back">Back to the working view</button></div>
     <div class="rp-head"><div><h2>[${esc(A.tag)}] v [${esc(B.tag)}]</h2>
       <p class="lede">${named(A)} v ${named(B)} · ${esc(r.map)} · ${esc(r.occ || "")} · ${esc(r.date)} · ${clock(r.dur)} ·
         <a href="https://gvg.report/report/${esc(r.rid)}" target="_blank" rel="noopener">GvG Report</a></p></div>
@@ -159,14 +164,25 @@ export async function renderReport(view, [rid] = []) {
     <div class="rp-cols"><div>
       <h3 class="rp-h">${esc(A.tag)}'s Win Chance</h3>
       <div id="rp-chart"></div>
+      <p class="rp-cut-fixed muted small">Key moments: the flag decisions after which the win chance moved by <span id="rp-cutv2"></span> or more.</p>
       <div class="rp-cut"><label for="rp-cutr">Key moments: win chance moved by at least</label>
         <input type="range" id="rp-cutr" min="0" max="25" step="1" value="${cut}"><span id="rp-cutv"></span></div></div>
       <div><h3 class="rp-h">${esc(r.map)}</h3><div id="rp-map"></div></div></div>
     <div id="rp-key"></div>
     <div id="rp-lone"></div>
     <details id="rp-rest" class="rp-rest"></details>
-    <p class="muted small">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives are readings of similar spots, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
+    <p class="muted small rp-clean-only">The alternatives are readings of similar spots, not advice: spot by spot they do not yet hold on unseen matches.</p>
+    <p class="muted small rp-work-only">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives are readings of similar spots, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
   view.querySelector("#rp-cutr").addEventListener("input", (e) => { cut = +e.target.value; draw(); });
+  const body = document.body;
+  const leave = () => { body.classList.remove("rp-clean"); window.removeEventListener("hashchange", leave); };
+  view.querySelector("#rp-clean").onclick = () => { body.classList.add("rp-clean"); window.addEventListener("hashchange", leave); scrollTo({ top: 0 }); };
+  view.querySelector("#rp-back").onclick = leave;
+  view.querySelector("#rp-print").onclick = () => window.print();
+  // frozen: in the clean view nothing opens or closes, and the chart and map do not jump to a moment
+  view.addEventListener("click", (e) => {
+    if (body.classList.contains("rp-clean") && e.target.closest("summary, .rp-go")) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   view.addEventListener("click", (e) => {
     const g = e.target.closest(".rp-go"); if (!g) return;
     const el = document.getElementById(g.dataset.go); if (!el) return;
