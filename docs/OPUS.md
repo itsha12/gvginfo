@@ -9,8 +9,10 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 
 ## For Fable (at most 10 items; Opus removes a line once it is acted on)
 - R-398: start the close's review from `docs/opus/pre-training-drafts.md` (first section: his answers of 2026-11-29).
-- The second trial held (run 46269439967 at `bundle-4` bb9116d; "Run reports"). Files: `bundle-4` cf2e024, main d8bf5e8.
-  Section J's "Aegis on him as the first skill lands" now FAILS (77 spikes; -8.9, -15.2 to -2.8, 7/10; was too few).
+- The third trial held (run 46294479726 at `bundle-4` 0ed4b7f; "Run reports"). Files: `bundle-4` cd0fbc4, main 6881960.
+  Run again's gain (R-856) moved on 521 matches: 15 s after our cap, +1.6 at 60 s (now "better"), +2.9 at 90 s
+  ("better"), +3.2 at 180 s (now "no clear difference": -0.3 to 6.4). HANDOFF still says +2.0 and +3.3.
+  Section J's "Aegis on him as the first skill lands" still FAILS (76; -15.0 to -1.5, 7/10).
 - The readability test again (`docs/opus/readability-2026-11-29.md`): does not pass, about 70% clean (a third before).
   Yours: the cards' "What followed, 180 s on" names flags in after the 180 s; the execution rows' `faults` count and
   group spike counts; Ranger 2:04 "most of the 186"; the glossary's flag lead in seconds; the families' case totals.
@@ -18,7 +20,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - The exporter's six changes are made (`match-report` 72a0e08), tried on the development set only (a chat cannot
   fetch the artifact's plays file); worth a look beside the merge.
 - The merge on paper now has a second conflict: `data/model/flag_cards.json` (the branch's copy from 130e76f against main's
-  from the second trial, d8bf5e8). Keep main's, as for `CLAUDE.md`: the site's rows are written on main.
+  from the third trial, 6881960). Keep main's, as for `CLAUDE.md`: the site's rows are written on main.
 - The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
 - GitHub's Node 20 warning (his word, 2026-11-29: add it, check Opus's proposal). GitHub already forces `checkout@v4`,
   `setup-python@v5` and `upload-artifact@v4` onto Node 24 (run 46269439967's annotation), so nothing is broken now.
@@ -83,6 +85,23 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
    reported, never fixed: the decision is Fable's and Denning's.
 
 ## Run reports (newest first)
+### The third trial, run 46294479726 at `bundle-4` 0ed4b7f (2026-11-29, afternoon; Trial = yes; read by Opus)
+- Every gate held: 524 matches read (521 counted, 3 tests only), every step 0 (55 minutes on GitHub); the digest the
+  same on all 524 (30,997 plays; the 40 before 6 September not read, as R-864 means); 323 Classic rows pass; 15 of 15
+  truths hold.
+- Report files: all 17 differ, every count lower (521 matches). Verdicts that moved: attempts 2 (Shadow Shroud against
+  the same team's other spikes, and an interrupt ready with the skill going off: both fails to passes); flag 2, main
+  fight 3, split 6, opening 2 (advice tests at one horizon each, none settled across horizons); numbers and split
+  lose 2 tests to "too few to call"; execution 90 of 1,507 (24 passes to fails, 16 fails to passes, 11 now unread).
+  Run again (15 s after our cap): +1.6 at 60 s, +2.9 at 90 s, both "better"; +3.2 at 180 s "no clear difference".
+  Section J unchanged in verdict (Aegis during it 836, passes; a block 2,770, passes; Aegis as it lands 76, fails).
+  Pushed: cd0fbc4.
+- Main (6881960): Flag advice cards, 63; 45 of his 61 marked ask to be marked again (41 at the second trial), 6 he
+  marked no longer written. Execution rows, 44 deaths in 3 games: 16 rows changed, words only (b20a65c: "more than
+  the N health he had", `faults` the fault lines' number); 34 of his 37 marked rows read differently from when he
+  marked them, as before.
+- Not in the trial's output: the plays file, so the exporter waits on a plays file (run in the chat, or his download).
+
 ### The second trial, run 46269439967 at `bundle-4` bb9116d (2026-11-29, morning; Trial = yes; read by Opus)
 - Every gate held: 564 matches, 26,199 moments, 0 errors; the digest the same on all 564 (33,092 plays); 323 Classic rows
   pass; 15 of 15 truths hold; every report ran (49 minutes on GitHub).
@@ -225,6 +244,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-29, afternoon: the third trial read (held); its files to `bundle-4` (cd0fbc4) and main (6881960).
 - 2026-11-29, midday: match report edits at his word (`match-report` 345cbc3): a pact kill as one event, every fault in
   the summary, lines grey then green then red, moments fold, the clean view for a PDF. Splits, pushes and the opening
   on the report wait for Fable's cards (his word). The wiki button moved to Builds (merged to main at his word).
