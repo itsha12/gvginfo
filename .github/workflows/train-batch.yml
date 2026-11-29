@@ -187,6 +187,9 @@ jobs:
           cp -r /tmp/families/logs /tmp/fam/logs 2>/dev/null || true
           cp /tmp/families/steps.tsv /tmp/families/section.md /tmp/families/truths.json /tmp/fam/ 2>/dev/null || true
           if [ "${{ github.event.inputs.trial }}" = "yes" ]; then mkdir -p /tmp/fam/files && git diff --cached --name-only HEAD | xargs -r -I{} cp --parents {} /tmp/fam/files/
+            # how far this machine's report files differ from the branch's, said in the log and the summary (a chat cannot always fetch the artifact)
+            python3 tools/golden/reports_differ.py HEAD | tee /tmp/fam/differ.txt
+            { echo; echo '```'; cat /tmp/fam/differ.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           else gzip -1 -c /tmp/families/plays.json > /tmp/fam/plays.json.gz; fi
           ls -la /tmp/fam
       - uses: actions/upload-artifact@v4
