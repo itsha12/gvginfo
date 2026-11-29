@@ -1190,25 +1190,38 @@
   }
  },
  "thrown": {
-  "spikes": 6478,
-  "matches": 508,
-  "killed": 25.470824328496448,
-  "landed_as_an_attempt": 71.11762889780796,
+  "spikes": 16298,
+  "matches": 560,
+  "killed": 20.2540188980243,
+  "landed_as_an_attempt": 55.22763529267395,
   "rows": {
    "Aegis on him as the first skill lands": {
-    "verdict": "too few",
-    "n": 21
+    "n": 77,
+    "killed": 11.688311688311687,
+    "landed_middle": 62.0,
+    "attempt": 20.77922077922078,
+    "failed_spells": 37,
+    "difference": -8.935834422326396,
+    "range": [
+     -15.236770406823831,
+     -2.7508290814414487
+    ],
+    "groups_right": [
+     7,
+     10
+    ],
+    "verdict": "fails"
    },
    "Aegis coming during it": {
-    "n": 347,
-    "killed": 1.729106628242075,
-    "landed_middle": 301.0,
-    "attempt": 46.68587896253602,
-    "failed_spells": 303,
-    "difference": -27.10502008110105,
+    "n": 898,
+    "killed": 1.670378619153675,
+    "landed_middle": 253.0,
+    "attempt": 40.200445434298445,
+    "failed_spells": 591,
+    "difference": -22.086491964770058,
     "range": [
-     -29.31701840847904,
-     -24.661118492112347
+     -23.61573327170008,
+     -20.708917012433265
     ],
     "groups_right": [
      10,
@@ -1217,15 +1230,15 @@
     "verdict": "passes"
    },
    "a block on him at its start, no Aegis": {
-    "n": 1083,
-    "killed": 16.80517082179132,
-    "landed_middle": 338.0,
-    "attempt": 67.31301939058172,
-    "failed_spells": 122,
-    "difference": -10.286836200744776,
+    "n": 2951,
+    "killed": 13.24974584886479,
+    "landed_middle": 270.0,
+    "attempt": 47.98373432734666,
+    "failed_spells": 244,
+    "difference": -8.14488702445216,
     "range": [
-     -12.565077254547655,
-     -8.161150691613349
+     -9.583473137282501,
+     -6.8067534790240165
     ],
     "groups_right": [
      10,
@@ -1234,17 +1247,17 @@
     "verdict": "passes"
    },
    "Aegis coming during it, against targets still alive": {
-    "n": 347,
-    "killed": 1.729106628242075,
-    "at": 1.9,
+    "n": 898,
+    "killed": 1.670378619153675,
+    "at": 1.8,
     "against": [
-     4631,
-     22.910818397754266
+     11735,
+     19.16489135066042
     ],
-    "difference": -21.520989195987752,
+    "difference": -18.37515204474786,
     "range": [
-     -23.541136734447985,
-     -19.50734292621078
+     -19.754840591217015,
+     -17.19980664547217
     ],
     "groups_right": [
      10,
