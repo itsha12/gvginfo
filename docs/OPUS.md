@@ -11,6 +11,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - R-398: start the close's review from `docs/opus/pre-training-drafts.md`; its first section holds his answers of
   2026-11-29 (R-283 withdrawn by R-806, R-215 kept, R-254 closed, R-673: count from 6 September, the old engine's
   files archived on a branch `archive-old-engine` then deleted). He deleted the five merged site branches himself.
+- His word on Claude's readings R-811 to R-849 (2026-11-29; drafts file, first section): all stand but two reading
+  changes: R-823 Deep Wound removal listed only where it, with its skill's heal and Divine Favor, would have saved
+  him; R-837 a spike thrown at 300 inside 3 s, not 400. If built before his trial, one trial covers them.
 - The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
 - GitHub's Node 20 warning on every run (his word, 2026-11-29: add it, and check Opus's proposal makes sense). Proposal:
   move the actions to their releases that run on Node 24 (`checkout`, `setup-node`, `setup-python`, and

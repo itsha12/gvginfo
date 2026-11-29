@@ -11,6 +11,12 @@ more trained matches).
 - R-254 (Men v HC deaths 3 to 5, power plays 6 and 7): closed.
 - R-673: the counting line moves to 6 September before the rebuild (521 counted matches, all with an energy record).
 - Old engine files: one archive copy on a branch `archive-old-engine`, then deleted from main at the close.
+- Claude's readings in R-811 to R-849 (2026-11-29, 01:05): all stand except two. (a) R-823: a missed Deep Wound
+  removal is listed only where it would have saved him, counting with the removal what that skill would have given
+  ("it should account for the heal/prot/divine favour that would have come with the particular removal skill (e.g. if
+  draw conditions heals for 40 divine favour and removes deep wound, it should be listed if 140? damage would have
+  save the spike)"). (b) R-837: a spike thrown is usual damage of 300 or more inside 3 s, not 400 ("Let's set it at
+  300."). R-812's "each cast read alone" stands (no line for two casts that save only together).
 - Already settled before this list was asked (this file was stale): the guild page phone fix (merged 85ee2ee), the
   finish line for execution (R-848), a prot or heal let through (R-850, built), a trial as the full run (42400c7),
   the Men v NwAy deaths left unmarked (R-851).
