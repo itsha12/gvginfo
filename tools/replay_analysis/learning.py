@@ -400,6 +400,8 @@ FAMILY_FILES = (("The flag family (their boost, a flag in hand, their run and ou
                 ("The main fight while a split is out", "main_fight_cases.json"),
                 ("The opening", "opening_cases.json"))
 VERDICTS = ("better", "no clear difference", "worse", "too few to call")
+# what a family's title names and its tests do not hold (the readability test of 2026-11-29)
+FAMILY_NOTES = {"flag_cases.json": ". A flag in hand is among the cases and has no test: its card is held until more matches are trained"}
 
 
 def family_tests(d):
@@ -431,6 +433,7 @@ def s_families(c, strict=False):
     beside their reading before the new engine landed (data/model/advice_test_before.json). It reads those files and nothing else: no fit, no replay.
     `strict` (the workflow's finish): a missing families file stops the report (R-460)."""
     D = M.MODEL_DIR
+    from cases import MIN_PLAYS as MIN_TEST_SIDE          # the floor under a verdict (R-538): said with the verdicts' meaning
     def read(*parts):
         f = os.path.join(D, *parts)
         return json.load(open(f)) if os.path.exists(f) else None
@@ -439,10 +442,12 @@ def s_families(c, strict=False):
          "plays of every counted match and judge a call by the nearest cases of other matches. For this rebuild both are run on the same matches and set "
          "side by side. A family's test is the same question the goal test asks: where the advice is clear, did the teams whose call matched it do better "
          "than those whose call did not, on matches the advice never saw, in win points over the window, set against the same position, with a 90% range "
-         "from drawing whole matches again. \"better\" = the range lies wholly above 0; \"worse\" = wholly below. A reading is a reading, not advice, "
+         "from drawing whole matches again. \"better\" = the range lies wholly above 0; \"worse\" = wholly below; \"too few to call\" = fewer than "
+         f"{MIN_TEST_SIDE} cases on either side (the call matched the advice, or did not). A reading is a reading, not advice, "
          "until its own scenario's test shows a gain. Each line names the situation and the seconds after the decision at which the result is read, says "
          "in how many cases the nearest cases favoured one call clearly and which calls those were, and then how the teams that made that call fared "
-         "against those that made another.", ""]
+         "against those that made another. The count beside a family's name is every case it read; each test holds the cases of its own scenario at "
+         "its own second, so the tests' counts are not parts of that count and do not add up to it.", ""]
     run = read("families_run.json")
     if run is None:
         if strict: raise SystemExit("the families job's files are missing (data/model/families_run.json): the families job did not run or its files were not carried over (R-460)")
@@ -450,8 +455,8 @@ def s_families(c, strict=False):
         return
     k, t = run["key"], run["truths"]
     L += [f"**The new engine's run** (commit {run.get('commit')}): {run.get('matches')} counted matches read, {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error. "
-          f"The situations he graded Classic, which the engine must read as he did (the review key): {k['classic_pass']} pass, {k['classic_fail']} fail. "
-          f"The known truths (statements about the game he approved, which the plays must bear out): {t['hold']} hold, {t['fail']} fail"
+          f"The situations Denning graded Classic, which the engine must read as he did (the review key): {k['classic_pass']} pass, {k['classic_fail']} fail. "
+          f"The known truths (statements about the game Denning approved, which the plays must bear out): {t['hold']} hold, {t['fail']} fail"
           + (f" ({', '.join(t['failing'])})" if t["failing"] else "") + f", {t['not_clear']} not clear, {t['too_few']} too few to call. "
           f"The plays against those of the last full run, match by match (its digest): "
           + ("the same." if run["digest"]["agrees"] else
@@ -471,7 +476,9 @@ def s_families(c, strict=False):
             if strict: raise SystemExit(f"the families job's file data/model/{fname} is missing (R-460)")
             L += [f"**{title}**: not run (data/model/{fname} is not here).", ""]; continue
         ta, tb = family_tests(a), dict(family_tests(b)) if b else {}
-        L += [f"**{title}** ({a.get('cases', sum(x.get('cases', 0) for x in (a.get('scenarios') or {}).values()) or '?')} cases; {len(ta)} tests)", ""]
+        # a family's count is every case it read; a test holds the cases of its own scenario at its own second, so the tests' counts are not parts of it and
+        # do not add up to it (the readability test of 2026-11-29: splits 1,950 against 1,831 in its four tests)
+        L += [f"**{title}** ({a.get('cases', sum(x.get('cases', 0) for x in (a.get('scenarios') or {}).values()) or '?')} cases read in all; {len(ta)} tests)" + FAMILY_NOTES.get(fname, ""), ""]
         for name, x in ta:
             tally["the stand-in"][_verdict(x)] += 1
             # what the advice was, by how often it was each call (the readability test of 2026-11-28: a test cannot be said as a sentence without it)
@@ -501,9 +508,9 @@ def s_families(c, strict=False):
         clear = lambda r: [kk for kk, v in r["kinds"].items() if v.get("clear")]
         n_of = lambda r: sum(1 for v in r["kinds"].values() if "n" in v)
         same = before["kinds"] == now["kinds"]
-        L += [f"Before ({before.get('about_before', 'the reading kept before the new engine landed')}): {len(clear(before))} of {n_of(before)} kinds clear. "
-              + (f"This run: {len(clear(now))} of {n_of(now)} clear." if not same else "This run has not read the old kinds again (the two files are the same): the comparison is made by the full rebuild."), ""]
-        ew = lambda v: "not enough decisions" if v is None or "n" not in v else f"{v['effect_matched_vs_not']:+} ({v['interval'][0]:+} to {v['interval'][1]:+}; {'clear' if v['clear'] else 'reads backwards' if v['interval'][1] < 0 else 'not clear'}; {v['n']} decisions)" if v.get("interval") else f"{v['effect_matched_vs_not']:+} (no range)"
+        L += [f"Before ({before.get('about_before', 'the reading kept before the new engine landed')}): {len(clear(before))} of {n_of(before)} kinds better (the range wholly above 0, as above). "
+              + (f"This run: {len(clear(now))} of {n_of(now)} better." if not same else "This run has not read the old kinds again (the two files are the same): the comparison is made by the full rebuild."), ""]
+        ew = lambda v: "not enough decisions" if v is None or "n" not in v else f"{v['effect_matched_vs_not']:+} ({v['interval'][0]:+} to {v['interval'][1]:+}; {'better' if v['clear'] else 'worse' if v['interval'][1] < 0 else 'no clear difference'}; {v['n']} decisions)" if v.get("interval") else f"{v['effect_matched_vs_not']:+} (no range)"
         for kind in sorted(set(before["kinds"]) | set(now["kinds"])):
             x, y = before["kinds"].get(kind), now["kinds"].get(kind)
             flip = "" if same or x is None or y is None or bool(x.get("clear")) == bool(y.get("clear")) else "  **<- its reading changed**"

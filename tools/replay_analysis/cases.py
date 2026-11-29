@@ -945,8 +945,14 @@ def card(s, i, K, M):
     else: did = f"{us} sends {('its ' + who) if who else 'a runner'} {d} s later" + (" (a double run)" if k["our_double"] else "") + "."
     L.append(f"    The answer: {did}")
     h = c["hard"]["180"]; tf = c["their_flag"]
-    theirs = f"{them}'s flag in at {at(k['their_end'])}" if tf == "captured" else f"{them}'s flag does not get in ({tf or 'not capped'}, {at(k['their_end'])})"
-    ours = "" if d is None or d > 180 else (f"; {us}'s in at {at(k['our_end'])}" if k.get("our_how") == "captured" else f"; {us}'s does not get in")
+    # a flag that goes in, or fails, after the 180 s is said as still out at their end, with what became of it beside it: the line is what followed inside the
+    # window, and a cap seven minutes on read as part of it (the readability test of 2026-11-29: Men v Crew 4:53, "Men's flag in at 11:36")
+    end = k["anchor"] + 180
+    if k["their_end"] > end: theirs = f"{them}'s flag still out at the end of the 180 s (" + (f"it goes in later, at {at(k['their_end'])}" if tf == "captured" else f"it does not get in: {tf or 'not capped'}, {at(k['their_end'])}") + ")"
+    else: theirs = f"{them}'s flag in at {at(k['their_end'])}" if tf == "captured" else f"{them}'s flag does not get in ({tf or 'not capped'}, {at(k['their_end'])})"
+    if d is None or d > 180: ours = ""
+    elif k.get("our_how") == "captured": ours = f"; {us}'s still out at the end of the 180 s (in later, at {at(k['our_end'])})" if k["our_end"] > end else f"; {us}'s in at {at(k['our_end'])}"
+    else: ours = f"; {us}'s does not get in"
     lc = h["lead_change"]
     L.append(f"    What followed, 180 s on: {theirs}{ours}; flag lead change {'not read' if lc is None else format(lc, '+.2f') + ' flags for ' + us}; deaths {us} {h['deaths'][0]}, {them} {h['deaths'][1]}; boosts {us} {h['boosts'][0]}, {them} {h['boosts'][1]}; "
              f"{us}'s chance of winning {100 * c['p0']:.0f}% to {100 * c['p0'] + c['v']['180']:.0f}% ({c['v']['180']:+.1f}).")
@@ -960,7 +966,9 @@ def card(s, i, K, M):
             else: verdict = f"no clear difference ({r['margin']:.1f} win points, {r['range'][0]:+.1f} to {r['range'][1]:+.1f})"
             mine = "" if "mine" not in r else f" {us} {DID_WORDS[c['call']]}: {VERDICT_WORDS.get(r['verdict'], r['verdict'])}."
             L.append(f"    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: {parts}: {verdict}.{mine}")
-    if R != READS[0]: L = [f"    Second look, {R} s in, still nobody sent" + L[-1].strip()[len("Similar spots"):]]
+    # the second look is taken where nobody was sent by the first: a runner who goes at its own second is "a runner out by 30 s" there, so "still nobody sent"
+    # was wrong on his card (the readability test of 2026-11-29: HC's card 2)
+    if R != READS[0]: L = [f"    Second look, {R} s in (nobody sent by {READS[0]} s)" + L[-1].strip()[len("Similar spots"):]]
     return "\n".join(L), {"id": c["id"], "lines": [x.strip() for x in L], "rid": c["rid"], "t": k["anchor"], "team": us, "read": R, "call": c["call"], "unusual": bool(r.get("unusual")), "compared": len(W) >= 2, "advice": r["advice"] if r["clear"] else None, "verdict": r["verdict"], "margin": r["margin"], "range": r["range"], "v180": c["v"]["180"]}
 
 
@@ -1021,6 +1029,11 @@ def _substance(parts):
     # the units added on 2026-11-29 are words, not substance: a card he marked in the earlier words is read in the new ones before the two are compared
     spot = re.sub(r"ahead on flags by ([\d.]+)", r"ahead by \1 flags", spot)
     followed = re.sub(r"flag lead ([-+][\d.]+) for ", r"flag lead change \1 flags for ", followed).replace("flag lead not read", "flag lead change not read")
+    # the same for a flag whose end lies after the 180 s (2026-11-29): the card he marked said "in at 11:36", the card now "still out at the end of the 180 s (it
+    # goes in later, at 11:36)"; the same thing happened, so the new words are read as the old before the two are compared
+    followed = re.sub(r"flag still out at the end of the 180 s \(it goes in later, at ([\d:]+)\)", r"flag in at \1", followed)
+    followed = re.sub(r"flag still out at the end of the 180 s \(it does not get in: ([^()]*), ([\d:]+)\)", r"flag does not get in (\1, \2)", followed)
+    followed = re.sub(r"'s still out at the end of the 180 s \(in later, at ([\d:]+)\)", r"'s in at \1", followed)
     spot = re.sub(r"; [^;]*chance of winning \d+%\.?$", "", spot)
     followed = re.sub(r"; [^;]*chance of winning \d+% to \d+% \([-+][\d.]+\)\.?$", "", followed)
     fav = re.search(r"the data favours (a runner out by \d+ s|holding off|.+? over .+?) by [\d.]+ win points", similar)

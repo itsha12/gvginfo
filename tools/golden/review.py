@@ -638,6 +638,10 @@ def execution_rows(path, out, picks):
     import datetime, subprocess
     sys.path.insert(0, os.path.join(REPO, "tools", "replay_analysis"))
     import execution as EX
+    import moments
+    from replaylib import Match
+    from state import GameState
+    from scoreboard import Scoreboard
     D = json.load(open(path)); games = []
     for pre in picks:
         rid = next((r for r in D["matches"] if r.startswith(pre)), None)
@@ -645,6 +649,16 @@ def execution_rows(path, out, picks):
         m, fc = D["matches"][rid], D["flag_cost"][rid]
         if "deaths" not in fc: sys.exit(f"execution: the plays file carries no deaths record for {rid[:8]}: run moments.py all again on this engine (R-460)")
         DT, X = fc["deaths"], fc["execution"]
+        # a situation's damage is read from the replay over the situation's own seconds, every player of a team on every player of the other: a play's record
+        # holds what the players of that play did (a flag play's are its runners: Men v Crew's opening said "Men 82, Crew 17" of two of Men and one of Crew,
+        # where over the whole field Crew did the more; the readability test of 2026-11-29)
+        st_ = GameState(Match.from_branch(rid)); EXM = EX.Exec(moments.Moments(st_, Scoreboard(st_)), rid)
+        tm_of = {tag: tm for tm, tag in EXM.m.tag.items()}
+        def field_dmg(name, t0, t1):
+            tm = tm_of.get(name)
+            if tm is None: sys.exit(f"execution: {name} is not a team of {rid[:8]} (R-460)")
+            v = EXM.side(st_.players[tm], st_.players[3 - tm], t0, max(t1, t0 + 1))
+            return None if v is None else v.get("dmg")
         P = [p for p in D["plays"] if p["rid"] == rid]
         S, home, others = [], {}, collections.defaultdict(list)
         for n, g in enumerate(situations(P), 1):
@@ -658,29 +672,32 @@ def execution_rows(path, out, picks):
         for n, g, reads, inside, t0, t1 in S:
             mine = [i for i in inside if home[i] == n]
             if not mine: continue
-            p0 = next((p for p in g if not p.get("change") and X.get(p["id"])), None)
+            p0 = next((p for p in g if not p.get("change")), g[0])
             ctx = []
-            if p0 is not None:
-                x = X[p0["id"]]; foe = next(t for t in m["teams"] if t != p0["team"])
-                for sd, name in (("own", p0["team"]), ("their", foe)):
-                    v = x.get(sd)
-                    if not v: continue
-                    # the spikes are counted over the situation's own seconds, the whole field, from the attempts record: the first play's own share
-                    # (`spike_kill_share`, the players of that play in its seconds) could say "0% of its spikes" over a row whose deaths were three spikes
-                    # that killed (Men v Crew 2:04; the readability test of 2026-11-28)
-                    sp = [a_ for a_ in fc.get("attempts") or () if a_["team"] == name and t0 <= a_["t"] <= t1]
-                    dm = v.get("dmg")
-                    ctx.append(f"{name} " + ("made no spike" if not sp else f"killed with {sum(1 for a_ in sp if a_.get('killed'))} of its {len(sp)} spike{'s' if len(sp) != 1 else ''}") + ("" if dm is None else f", {dm:.0f} damage a living player a 10 s"))
+            for name in (p0["team"], next(t for t in m["teams"] if t != p0["team"])):
+                # both teams over the situation's own seconds, the whole field: the spikes from the attempts record (the first play's own share,
+                # `spike_kill_share`, the players of that play in its seconds, could say "0% of its spikes" over a row whose deaths were three spikes that
+                # killed: Men v Crew 2:04; the readability test of 2026-11-28), the damage from the replay (`field_dmg`)
+                sp = [a_ for a_ in fc.get("attempts") or () if a_["team"] == name and t0 <= a_["t"] <= t1]
+                # the kills are counted by the death: two spikes on one player who then dies are one kill (Men v Crew 1:57 and 2:04 on the Ranger, both
+                # `killed`, gave "4 of its 15 spikes" over a row with three deaths)
+                kills = {(a_["id"], min((d_["t"] for d_ in DT if d_["id"] == a_["id"] and d_["t"] >= a_["t"]), default=a_["t"])) for a_ in sp if a_.get("killed")}
+                dm = field_dmg(name, t0, t1)
+                ctx.append(f"{name} " + ("made no spike" if not sp else f"killed {len(kills) or 'nobody'} with its {len(sp)} spike{'s' if len(sp) != 1 else ''}")
+                           + ("" if dm is None else f" and did {dm:.0f} damage a living player of its own every 10 s"))
             groups.append({"n": n, "t0": t0, "t1": t1, "reads": reads, "context": "; ".join(ctx), "deaths": mine})
         for i, d in enumerate(DT):                              # a death no situation holds is told on its own: nothing is dropped
             if i not in home: groups.append({"n": None, "t0": int(d["t"]), "t1": int(d["t"]), "reads": "Outside any situation the engine reads.", "context": "", "deaths": [i]})
         groups.sort(key=lambda g: (min(DT[i]["t"] for i in g["deaths"]), g["t0"]))
         for g in groups:
             g["deaths"] = [{"id": f"x:{DT[i]['t']}:{DT[i]['team']}:{DT[i]['who']}", "t": DT[i]["t"], "first": DT[i]["first"], "team": DT[i]["team"], "who": DT[i]["who"], "spike": DT[i]["spike"],
-                            "faults": len(DT[i]["faults"]), "lines": EX.death_lines(DT[i], fc.get("triggers")), "also": others.get(i, []), "text": EX.say_death(DT[i], fc.get("triggers"))} for i in g["deaths"]]
+                            "lines": EX.death_lines(DT[i], fc.get("triggers")), "also": others.get(i, []), "text": EX.say_death(DT[i], fc.get("triggers"))} for i in g["deaths"]]
+            # `faults` is the number of missed chances as the row lists them (its lines "Missed ..." and "Late ..."), not the record's count, which holds one
+            # for every interrupt skill of every player (Men v Crew 2:20: four against the one line; the readability test of 2026-11-29)
+            for x_ in g["deaths"]: x_["faults"] = sum(1 for l_ in x_["lines"] if l_.startswith(("Missed ", "Late ")))
         games.append({"rid": rid, "teams": m["teams"], "map": m["map"], "date": m["date"], "deaths": len(DT), "with_faults": sum(1 for d in DT if d["faults"]), "groups": groups})
     commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    json.dump({"about": "The rows of Model > Game review > Execution (R-713 to R-715, R-805 to R-827): every death of a player in the games picked, in the wording of the match report: what killed him, what applied at the spike (no shield, Shadow Shroud, a monk stopped), his own play (Trigger Fault, Positioning, Context), then each chance his team missed (Deep Wound left on him, a prot, a heal, an interrupt on a spike skill on a spike of 400 or more) with what it would have done and whether it would have saved him if begun by when, and what was done for him, one line a player; none priced or ranked. Written by tools/golden/review.py execution on the engine branch. His marks are in execution_row_marks.json, never here.",
+    json.dump({"about": "The rows of Model > Game review > Execution (R-713 to R-715, R-805 to R-827): every death of a player in the games picked, in the wording of the match report: what killed him, what applied at the spike (no shield, Shadow Shroud, a monk stopped), his own play (Trigger Fault, Positioning, Context), then each chance his team missed (Deep Wound left on him, a prot, a heal, an interrupt on a spike skill on a spike of 400 or more) with what it would have done and whether it would have saved him if begun by when, and what was done for him, one line a player; none priced or ranked. A death's `faults` is the number of its lines that are missed chances (Missed ..., Late ...). A situation's `context` is each team over that situation's own seconds, the whole field: the kills its spikes made (two spikes on one death are one kill) and the damage its players did on the other team's, to a living player of its own every 10 s. Written by tools/golden/review.py execution on the engine branch. His marks are in execution_row_marks.json, never here.",
                "generated": datetime.date.today().isoformat(), "engine": commit, "kinds": list(EX.FAULT_KINDS), "games": games}, open(out, "w"), ensure_ascii=False, indent=1)
     print("; ".join(f"{' v '.join(g['teams'])}: {g['deaths']} deaths, {g['with_faults']} with a missed chance, under {len(g['groups'])} situations" for g in games))
 

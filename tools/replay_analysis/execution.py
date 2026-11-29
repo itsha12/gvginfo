@@ -659,12 +659,18 @@ def attempts(E):
     return sorted(out, key=lambda r: r["t"])
 
 
+def _of_health(dmg, hurt):
+    """A burst on a hurt player against the health he had, in words: "most of" only where it was less than all of it (the readability test of 2026-11-29:
+    Men v Crew 2:04, "212 in 0.5 s, most of the 186 health he had")."""
+    return f"more than the {hurt} health he had" if dmg > hurt else f"all of the {hurt} health he had" if dmg == hurt else f"most of the {hurt} health he had"
+
+
 def say_attempt(r, trig=None):
     """A kill attempt in sentences (R-329): what landed together, and every missed chance of both sides, none ranked (R-713)."""
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
     foe = "their" if r["tm"] else ""
     L = [f"{clk(r['t'])} {r['team']} spike on the {r['target']} ({', '.join(r['attackers'])}): {r['dmg']} in 3 s"
-         + (f", most of the {r['hurt']} health he had (a spike by R-780), " if r.get("hurt") else ", ")
+         + (f", {_of_health(r['dmg'], r['hurt'])} (a spike by R-780), " if r.get("hurt") else ", ")
          + ("killed him" if r["killed"] else "he lived") + f" (read over {r['s']} s)."]
     if r.get("pact"): L.append(f"He died as the {r['pact']}, whom he had resurrected with Death Pact Signet, died: a pact kill (R-783), not this spike's.")
     L.append(f"Big hits landed over {r['spread']} s ({100 * r['in_1s']:.0f}% of the damage in the first second).")
@@ -2728,7 +2734,7 @@ def death_lines(d, trig=None):
     tail = "" if d.get("nothing_landed") else (" Missed: " + ", ".join(missed) + "." if missed else " Nothing missed.")
     head = f"{clk(d['t'])} {d['team']}'s {d['who']} dies "
     if spike: L = [head + f"to a spike: {sp['dmg']} in {sp['s']} s; {d['dmg']} inside 3 s.{tail}"]
-    elif burst: L = [head + f"to a burst on a hurt player: {sp['dmg']} in {sp['s']} s, most of the {d['hurt']} health he had; {d['dmg']} inside 3 s.{tail}"]
+    elif burst: L = [head + f"to a burst on a hurt player: {sp['dmg']} in {sp['s']} s, {_of_health(sp['dmg'], d['hurt'])}; {d['dmg']} inside 3 s.{tail}"]
     elif d.get("kept"): L = [head + f"with no spike on him, kept at or under {DANGER_HP} health from {clk(d['first'])}: {d['dmg']} landed in {sp['s']} s.{tail}"]
     else: L = [head + f"with no spike on him: {d['dmg']} landed between {clk(d['first'])} and his death.{tail}"]
     if d.get("ledger"): L.append(say_sum(d["ledger"]))
