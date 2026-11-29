@@ -9,6 +9,7 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - Death rows: the head names every kind of fault line (Men v Crew 0:42: 4 to 6; deaths with a fault 10 to 11, as the report); the other team's player with his team on a trigger; "himself"; energy as one figure or "between"; the sum's second and "taken in the order they landed".
 - Families section: "90% range", no "+0.0" beside "better", "points", the opening's tests without their list number.
 - Checked on the development set against cd0fbc4: plays the same byte for byte (6,933), 323 Classic rows, the digest on 82 matches, every report file the same; 1,511 deaths through the new words; the 63 graded cards the same in substance. The three games' execution rows written again on main (words only: 40 of 44 rows); the Game review's guides brought in line (`review.js`).
+- A full read in the chat at de6fae0 in place of a fourth trial: 524 matches, 0 errors, the digest the same on all 524, 323 Classic rows, 8,913 deaths through the new words. The 63 Flag advice cards written again on main from it (every figure as the third trial's; the similar-spots words only).
 - Not done (a reading, not words): why Deep Wound left on him is no fault where no removal was a chance (Men v Crew 2:04). The model page's faults (3, 7) wait for (c).
 
 ## 2026-11-29, afternoon (a new chat): his five answers on the clean-up filed (R-871 to R-873); documents only

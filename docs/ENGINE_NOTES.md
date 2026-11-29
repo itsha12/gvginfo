@@ -479,7 +479,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   best the gap is said with it ("5.3 win points under the best answer (...)"). What "(120 cases)" counts, that ranges are 90%, and that the main fight's
   numbers are each main group at the decision's second (옷옷옷옷 v RACK 2:13, "RACK 3 v 옷옷옷옷 8": 옷옷옷옷's 8 Monk sets off from its own pit, where its
   eight stand, and RACK's three are at the stand; `st["main"]`, no fault) are said once, in the cards file's `about` and the page's guide, not on every card.
-  `_substance` reads the new note as the old. The exporter's patterns still match (`cases\): (no clear difference \(...\)|the data favours ... win points \(...\))`).
+  `_substance` reads the new note as the old. A full read in the chat at de6fae0 (524 matches, 0 errors, the digest the same on all 524, 323 Classic rows; 26
+  minutes on 2 cores) wrote the 63 cards for main: every figure, id, `changed` (45) and `gone` (6) as the third trial's, the similar-spots words alone
+  differing (62 cards; 4 with the team's answer neither of the two best, Men v Crew 12:23 among them: "Crew held off: 5.3 win points under the best answer
+  (+2.2 to +8.5), against what the data favours"); all 8,913 deaths went through `death_lines` with the head agreeing with its lines. The exporter's patterns still match (`cases\): (no clear difference \(...\)|the data favours ... win points \(...\))`).
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
