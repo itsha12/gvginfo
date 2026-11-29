@@ -55,7 +55,7 @@ export async function renderReport(view, [rid] = []) {
 
   const alt = (o) => { const x = o.replace(/ \(([^)]*)\)/, " [$1]"); return x.charAt(0).toUpperCase() + x.slice(1); };
   const verdict = (v) => {
-    let m = v.match(/^no clear difference \(([-\d.]+), ([^)]*)\)/);
+    let m = v.match(/^no clear difference \(([-\d.]+)(?: win points)?, ([^)]*)\)/);
     if (m) return `No clear difference (${m[1]} WP; ${m[2]})`;
     m = v.match(/^the data favours (.*?) by ([\d.]+) win points \(([^)]*)\)/);
     return m ? `The data favours ${alt(m[1]).charAt(0).toLowerCase() + alt(m[1]).slice(1)} by ${m[2]} WP (${m[3]})` : v;
@@ -76,17 +76,18 @@ export async function renderReport(view, [rid] = []) {
         <dt>Decision</dt><dd><b>${esc(mo.decision)}</b></dd>
         <dt>Result, 180 s on</dt><dd><ul class="rp-res">
           ${mo.result.map((x) => `<li>${esc(x)}</li>`).join("")}
-          ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.in_hand.length ? `(${mo.in_hand.map((t) => `${esc(t)}'s next flag in hand`).join("; ")})` : ""}</li>`}
+          ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
           ${mo.deaths_n ? `<li>Deaths in window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
           ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
         <dt>Win chance</dt><dd><b>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})</b></dd>
       </dl>
-      ${mo.second ? `<p class="muted small">${esc(mo.second)}</p>` : ""}
+      ${mo.second ? `<p class="muted small">${esc(mo.second)}${mo.verdict_second ? ` <b>Second look: ${esc(mo.verdict_second)}.</b>` : ""}</p>` : ""}
       ${mo.deaths.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${mo.deaths.map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
       ${mo.alts.length ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4>
         <p>${esc(mo.alt_head.replace(/^180 s on, /, "180 s on "))}:</p>
         <ul class="rp-res">${mo.alts.map(([o, v, k]) => `<li>${esc(alt(o))} ${esc(v)} WP (${k} cases)</li>`).join("")}
-          ${mo.alt_verdict ? `<li><b>${esc(verdict(mo.alt_verdict))}</b></li>` : ""}</ul></div>` : `<p class="muted small">${esc(mo.lines[4])}</p>`}
+          ${mo.alt_verdict ? `<li><b>${esc(verdict(mo.alt_verdict))}</b></li>` : ""}
+          ${mo.verdict ? `<li>${esc(mo.team)}'s answer: <b>${esc(mo.verdict)}</b>.</li>` : ""}</ul></div>` : `<p class="muted small">${esc(mo.lines[4])}</p>`}
     </article>`;
   };
 
@@ -113,7 +114,6 @@ export async function renderReport(view, [rid] = []) {
     pts.sort((a, b) => a[0] - b[0]);
     const W = 1000, H = 220, L0 = 46, X = (t) => L0 + (Math.min(t, r.dur) / r.dur) * (W - L0 - 20), Y = (v) => 12 + (1 - v / 100) * (H - 44), mid = Y(50);
     const ticks = []; for (let t = 0; t <= r.dur; t += 120) ticks.push(t);
-    const at = (t) => { let v = pts[0]?.[1] ?? 50; for (const [u, w] of pts) { if (u > t) break; v = w; } return v; };
     return `<svg viewBox="0 0 ${W} ${H}" class="rp-chart" role="img" aria-label="${esc(A.tag)}'s win chance over the match">
       <rect x="${L0}" y="${Y(100)}" width="${W - L0 - 20}" height="${mid - Y(100)}" fill="${C[A.tag]}" opacity=".07"/>
       <rect x="${L0}" y="${mid}" width="${W - L0 - 20}" height="${Y(0) - mid}" fill="${C[B.tag]}" opacity=".07"/>
@@ -124,8 +124,8 @@ export async function renderReport(view, [rid] = []) {
       <text x="${L0 - 6}" y="${Y(0)}" text-anchor="end" class="rp-ax" style="fill:${C[B.tag]}">${esc(B.tag)}</text>
       <polyline points="${pts.map(([t, v]) => `${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#111" stroke-width="2"/>
       ${r.deaths.map((d, i) => `<line class="rp-go" data-go="rp-d-${i}" x1="${X(d.t)}" x2="${X(d.t)}" y1="${Y(0) - 7}" y2="${Y(0)}" stroke="${C[d.team]}" stroke-width="2"><title>${clock(d.t)} ${esc(d.team)}'s ${esc(d.who)} dies</title></line>`).join("")}
-      ${key.map((m, i) => `<g class="rp-go" data-go="rp-m-${m.t}"><circle cx="${X(m.t)}" cy="${Y(at(m.t))}" r="10" fill="#fff" stroke="${MOMENT}" stroke-width="2"/>
-        <text x="${X(m.t)}" y="${Y(at(m.t)) + 4}" text-anchor="middle" class="rp-ax" style="fill:${MOMENT};font-weight:600">${i + 1}</text></g>`).join("")}</svg>`;
+      ${key.map((m, i) => `<g class="rp-go" data-go="rp-m-${m.t}"><circle cx="${X(m.t)}" cy="${Y(m.a_before)}" r="10" fill="#fff" stroke="${MOMENT}" stroke-width="2"/>
+        <text x="${X(m.t)}" y="${Y(m.a_before) + 4}" text-anchor="middle" class="rp-ax" style="fill:${MOMENT};font-weight:600">${i + 1}</text></g>`).join("")}</svg>`;
   };
 
   const draw = () => {
@@ -161,7 +161,7 @@ export async function renderReport(view, [rid] = []) {
     <div id="rp-key"></div>
     <div id="rp-lone"></div>
     <details id="rp-rest" class="rp-rest"></details>
-    <p class="muted small">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}). The alternatives are readings of similar spots, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
+    <p class="muted small">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives are readings of similar spots, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
   view.querySelector("#rp-cutr").addEventListener("input", (e) => { cut = +e.target.value; draw(); });
   view.addEventListener("click", (e) => {
     const g = e.target.closest(".rp-go"); if (!g) return;

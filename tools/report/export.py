@@ -4,12 +4,14 @@ Reads a full run's output and writes one compact file per counted match for the 
 plus an index. It changes nothing the engine reads, and it lives outside tools/replay_analysis/ on purpose: a file there
 is part of the measurement cache key.
 
-  python3 tools/report/export.py <engine worktree> <plays file> <winchance file> <out dir> [<report id prefix> ...]
+  python3 tools/report/export.py <engine worktree> <plays file> <winchance file> <out dir> [<report id prefix> ...] [--prices model --series <file>]
 
 <engine worktree>  a checkout of bundle-4 at the commit the run was made at (its modules are imported, never changed)
 <plays file>       the output of `moments.py all` at that commit (its flag_cost record holds each match's deaths)
 <winchance file>   the output of `cases.py winchance` at that commit (the win chance at 0:00 and after each death)
 <out dir>          the reports branch's working tree: <out dir>/<report id>.json and <out dir>/index.json
+--prices model     price the flag moments as the cards of that run are priced (after the rebuild, when the run keeps the win model's prices,
+                   R-858): `cases.py --prices model --series <file>`, the same series file. Without it, the stand-in's prices, as the cards until then.
 
 The text the engine writes (card sentences, death lines, situation readings) is kept word for word; numbers are kept
 as numbers. Every chance is given as the first team's (the first team of data/recent.json), so the page draws one line.
@@ -23,9 +25,12 @@ SITE = os.path.dirname(os.path.dirname(HERE))           # this checkout (main): 
 FORMAT = "gvginfo.report.v1"
 
 
-def main(engine, plays, wc_path, out, only=()):
+def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
     sys.path[:0] = [os.path.join(engine, "tools", "replay_analysis"), os.path.join(engine, "tools", "golden")]
     import cases as CS, execution as EX, review as RV, replaylib as RL
+    if prices == "model": CS.use_model_prices(series)       # the cards' own prices (a missing series file stops the run, R-460)
+    global VERDICT
+    VERDICT = CS.VERDICT_WORDS
     eng = subprocess.check_output(["git", "-C", engine, "rev-parse", "--short", "HEAD"], text=True).strip()
     WC = json.load(open(wc_path))["matches"]
     recent = {m["id"]: m for m in json.load(open(os.path.join(SITE, "data", "recent.json")))["matches"]}
@@ -64,7 +69,7 @@ def main(engine, plays, wc_path, out, only=()):
         ex = dict(FC.get(rid) or {}); ex["plays"] = PL.get(rid, [])
         rp = blob(idx[rid]["file"])
         rec = one(rid, recent[rid], WC[rid], cards.get(rid, []), ex, rp, EX, RV, RL, reads0)
-        rec.update({"format": FORMAT, "engine": eng, "written": datetime.date.today().isoformat()})
+        rec.update({"format": FORMAT, "engine": eng, "prices": prices, "written": datetime.date.today().isoformat()})
         path = os.path.join(out, rid + ".json")
         os.makedirs(out, exist_ok=True)
         txt = json.dumps(rec, ensure_ascii=False, separators=(",", ":"))
@@ -75,7 +80,7 @@ def main(engine, plays, wc_path, out, only=()):
     ix = os.path.join(out, "index.json")
     if only and os.path.exists(ix):                          # a partial export keeps the other matches' entries
         old = json.load(open(ix)).get("matches", {}); old.update(index); index = old
-    json.dump({"format": FORMAT, "engine": eng, "written": datetime.date.today().isoformat(), "about": "The match report's per-match files (tools/report/export.py on main), one a counted match, "
+    json.dump({"format": FORMAT, "engine": eng, "prices": prices, "written": datetime.date.today().isoformat(), "about": "The match report's per-match files (tools/report/export.py on main), one a counted match, "
                "made from a full run of the engine at the commit named. Read by the site's Match report page; nothing of a report is saved.", "matches": dict(sorted(index.items()))},
               open(ix, "w"), ensure_ascii=False, indent=0)
     if NOT_LISTED: print(f"{len(NOT_LISTED)} counted matches not in data/recent.json, not written: " + ", ".join(NOT_LISTED))
@@ -92,7 +97,12 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
     flip = lambda tag, v: v if tag == A else (None if v is None else round(100 - v, 1))
     side = {t["tag"]: t["side"] for t in rp["meta"]["teams"]}
     winner = next((t["tag"] for t in m["teams"] if t["won"]), None)
-    ending = "on Lord damage" if m["dur"] >= 28 * 60 else "by Lord kill"
+    # how it ended, from the replay itself: the losing team's Guild Lord recorded dying is a Lord kill, else it went to 28:00 on Lord damage (not from the
+    # length: 32882ec3's Lord dies at 27:53, a replay that runs past 28:00)
+    lose = next((t["tag"] for t in m["teams"] if not t["won"]), None) if winner else None
+    lords = {i for i, x in enumerate(rp["agents"]) if x.get("npc") == "guild_lord" and lose and x["team"] == {t["tag"]: t["id"] for t in rp["meta"]["teams"]}[lose]}
+    if winner and len(lords) != 1: raise SystemExit(f"{rid[:8]}: {len(lords)} Guild Lords of {lose} in the replay (R-460)")
+    ending = "by Lord kill" if any(e[1] == "dt" and e[2] in lords for e in rp["ev"]) else "on Lord damage"
     ag, tr = rp["agents"], rp["tracks"]
     tm_of = {A: 1, B: 2}
 
@@ -123,6 +133,8 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
     deaths = []
     for d in ex.get("deaths") or []:
         lines = EX.death_lines(d, trig)
+        try: kinds = [kind(l) for l in lines[1:]]
+        except ValueError as e: raise SystemExit(f"{rid[:8]} {clock(d['t'])} {d['team']}'s {d['who']}: {e} (R-460)")
         head = lines[0]
         mh = re.search(r"Missed: ([^.]+)\.", head)
         hit = min((x for x in rp["deaths"] if ag[x["who"]]["team"] == d["tm"]), key=lambda x: abs(x["t"] - d["t"] * 10), default=None)
@@ -138,10 +150,11 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
         # winchance gives each death's chance as the dying team's (w[1]); the page wants the first team's
         before = None if w is None else flip(w[1], w[3]); after = None if w is None else flip(w[1], w[4])
         deaths.append({"t": d["t"], "team": d["team"], "who": d["who"], "name": hit and ag[hit["who"]].get("n"), "spike": d["spike"], "first": d["first"], "dur": round(d["t"] - d["first"], 1),
-                       "dmg": d.get("dmg"), "missed": [x.strip() for x in mh[1].split(",")] if mh else [], "faults": len(d.get("faults") or []),
-                       "head": head, "lines": [[kind(l), l] for l in lines[1:]], "at": hit and pos(hit["who"], hit["t"]),
+                       "dmg": d.get("dmg"), "missed": [x.strip() for x in mh[1].split(",")] if mh else [], "faults": None,
+                       "head": head, "lines": [[k, l] for k, l in zip(kinds, lines[1:])], "at": hit and pos(hit["who"], hit["t"]),
                        "chance": None if before is None or after is None else [before, after, round(after - before, 1)]})
     deaths.sort(key=lambda d: d["t"])
+    for d in deaths: d["faults"] = sum(1 for k, _ in d["lines"] if k == "miss")     # the fault lines the report shows, not the record's own list
 
     # the flag decisions: the engine's card sentences (cases.py card), laid out by line as the site's flag_cards.json holds them
     first = {}
@@ -149,8 +162,7 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
         if R_ == reads0:
             head, spot, answer, followed, similar = rec["lines"]
             first[rec["id"]] = {"rec": rec, "c": c, "head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "followed": followed, "similar": similar, "second": None}
-        elif rec["id"] in first: first[rec["id"]]["second"] = rec["lines"][0]
-    caps = [(x["t"], 1 if x["party"] == "party_one" else 2) for x in (rp.get("objectives") or {}).get("flagstand_captures", [])]
+        elif rec["id"] in first: first[rec["id"]]["second"] = rec["lines"][0]; first[rec["id"]]["rec2"] = rec
     P = ex.get("plays") or []
     others = []
     for g in RV.situations([p for p in P if not ((p["play"] == "flag" and p.get("run_id")) or p["play"] == "opening")]):
@@ -161,7 +173,7 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
         return x_[1] if x_ else None
     moments = []
     for cid, f in first.items():
-        try: moments.append(flag_moment(f, A, B, m, deaths, rp, caps, centre, why_up))
+        try: moments.append(flag_moment(f, A, B, m, deaths, centre, why_up))
         except Exception as e: raise SystemExit(f"{rid[:8]} card {cid} at {clock(f['rec']['t'])}: the card's sentences could not be read ({type(e).__name__}: {e}); R-460")
     moments.sort(key=lambda x: x["t"])
     used = {i for mo in moments for i in mo["deaths"]}
@@ -173,7 +185,7 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
     series = [[t, flip(wc["team"], v)] for t, v in wc.get("series") or []]
     return {"rid": rid, "map": m["map"], "map_id": rp["meta"].get("map_id"), "occ": m.get("occ"), "date": m["date"], "dur": m["dur"],
             "result": f"{winner} won {ending}" if winner else "No result recorded",
-            "teams": [{"tag": t["tag"], "guild": t["guild"], "won": t["won"], "deaths": t["deaths"], "side": side.get(t["tag"]),
+            "teams": [{"tag": t["tag"], "guild": t["guild"], "won": t["won"], "deaths": sum(1 for d in deaths if d["team"] == t["tag"]), "side": side.get(t["tag"]),
                        "players": [{"pos": p["pos"], "name": p["n"], "build": p.get("build"), "p": p["p"], "s": p["s"], "bar": p["bar"],
                                     "deaths": sum(1 for d in deaths if d["team"] == t["tag"] and d["name"] == p["n"])}
                                    for p in sorted(t["players"], key=lambda p: p["pos"])]} for t in m["teams"]],
@@ -183,9 +195,18 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
 
 NOT_LISTED = []                                          # counted matches with no record in data/recent.json (no Recent matches row, so no button)
 UNPLACED = []                                            # deaths the replay's lists cannot place (said at the end; the death itself is kept)
-FAULT = ("Missed ", "Late ", "Trigger Fault", "Shield set", "Cast into a ready interrupt", "Positioning")
-GOOD = ("Success", "No fault")
-def kind(l): return "miss" if l.startswith(FAULT) else ("ok" if l.startswith(GOOD) else "info")
+# Every line execution.death_lines writes after its head, by how it begins: a fault of the dying team's, a good play of its own, or what applied. A line
+# that begins any other way stops the export with the line named (R-460): add it here when execution.py gains one, never let it pass as "info".
+KINDS = {"miss": ("Missed Deep Wound:", "Missed Prot:", "Missed Heal:", "Missed Interrupt:", "Late ", "Trigger Fault:", "Shield set:",
+                  "Cast into a ready interrupt", "Positioning:"),
+         "ok": ("Success", "No fault"),
+         "info": ("Attempted, failed:", "Sum:", "The sum cannot be set out", "His health is not in the replay", "Context:", "Hurt before the burst:", "His death took the", "Enchantment Prevention:", "Disables:",
+                  "Enemy good play:", "Stripped:", "Deep Wound removal")}
+VERDICT = {}                                             # cases.VERDICT_WORDS, the cards' words for a verdict (set in main)
+def kind(l):
+    k = next((k for k, W in KINDS.items() if l.startswith(W)), None)
+    if k is None: raise ValueError(f"a death line the report has no kind for (tools/report/export.py KINDS): {l[:90]!r}")
+    return k
 
 
 def morale(txt, tag):
@@ -193,7 +214,7 @@ def morale(txt, tag):
     return 0 if not x or x[1].startswith("no") else int(x[1])
 
 
-def flag_moment(f, A, B, m, deaths, rp, caps, centre, why_up):
+def flag_moment(f, A, B, m, deaths, centre, why_up):
     """One flag card as the page lays it out (the layout agreed on the prototype, 27 November). The card's own lines are
     kept as written; the numbers are taken from the engine's case record where it holds them, else from the line."""
     rec, c = f["rec"], f["c"]
@@ -206,26 +227,22 @@ def flag_moment(f, A, B, m, deaths, rp, caps, centre, why_up):
     up = f"{us} up by {x[2] - x[3]:.0f}" if x[2] > x[3] else f"{them} up by {x[3] - x[2]:.0f}" if x[3] > x[2] else "even"
     if up != "even" and why_up(rec["t"]): up += " " + why_up(rec["t"])
     lead0 = float(x[0])
-    lc = re.search(r"flag lead ([-+][\d.]+) for", fo)
+    # the figures of what followed from the case itself (its hard results at 180 s), never parsed back out of the sentence; the sentence's flag lines are kept
+    h = c["hard"]["180"]
     bits = re.search(r"180 s on: (.*?); flag lead", fo)[1].split("; ")
-    dz = re.search(r"deaths (\S+) (\d+), (\S+) (\d+)", fo); bz = re.search(r"boosts (\S+) (\d+), (\S+) (\d+)", fo)
     t0 = rec["t"]; t1 = t0 + 180
     inside = [i for i, d in enumerate(deaths) if t0 <= d["t"] <= t1]
     sim = f["similar"]
     alts = [(o[1].strip(), o[2], int(o[3])) for o in re.finditer(r"(?:: |; )([^:;]+?) ([-+][\d.]+) \((\d+) cases\)", sim)]
+    reading = bool(rec.get("compared") and not rec.get("unusual"))
+    if reading and len(alts) < 2: raise ValueError(f"the card has a reading but {len(alts)} answers were read from its similar-spots line: {sim[:120]!r}")
     vh = re.search(r"cases\): (no clear difference \([^)]*\)|the data favours .*? win points \([^)]*\))", sim)
     ah = re.match(r"Similar spots, ([^:]+):", sim)
-    hold = {}
-    tm = {A: 1, B: 2}
-    ag = rp["agents"]
-    evs = sorted([(e[0], e[1], e[2]) for e in rp.get("flags") or [] if e[1] in ("flag_picked_up", "flag_dropped")] + [(t_, "cap", tm_) for t_, tm_ in caps])
-    for t_, k_, a_ in evs:                                  # whose next flag is in hand when the window ends (said with the flag lead)
-        if t_ > t1 * 10: break
-        if k_ == "flag_picked_up": hold[a_] = t_
-        elif k_ == "flag_dropped": hold.pop(a_, None)
-        else:
-            for q in [q for q in hold if ag[q]["team"] == a_]: hold.pop(q)
-    in_hand = sorted({ag[q]["team"] for q, t_ in hold.items() if t1 * 10 - t_ <= 1200})
+    # whose next flag is already up the field when the 180 s are over: the engine's own reading (jobs.py `flags_up_after`, Moments.flag_up), own and theirs;
+    # None when the match is over by then (nothing said)
+    if "up_after" not in c: raise ValueError("the case holds no `up_after` (run the plays file at bundle-4 7d91def or later)")
+    ua = c["up_after"] or {}
+    up_after = [t_ for t_ in (A, B) if ua.get("own" if t_ == us else "theirs")]
     fa = lambda v: v if us == A else 100 - v
     return {"t": t0, "id": rec["id"], "team": us, "foe": them, "scenario": "run again, or not" if "Run again" in hd else "answer to a run",
             "event": ev.strip().rstrip(".") + ".", "stand": stand.strip(),
@@ -233,16 +250,22 @@ def flag_moment(f, A, B, m, deaths, rp, caps, centre, why_up):
             "fight": f"{us} {x[2]:.0f} v {them} {x[3]:.0f}", "fight_up": up,
             "places": [f"{places[1]}'s main team {places[2]}", f"{places[3]}'s main team {places[4]}"] if places else [],
             "morale": {us: x[4], them: x[5]}, "base_res": None if more[0] is None else round(more[0]),
-            "decision": f["answer"].removeprefix("The answer: "), "result": bits, "lead0": lead0, "lead_change": float(lc[1]) if lc else None,
-            "in_hand": [[A, B][i - 1] for i in in_hand],
+            "decision": f["answer"].removeprefix("The answer: "), "result": bits, "lead0": lead0,
+            "lead_change": None if h["lead_change"] is None else round(float(h["lead_change"]), 2), "up_after": up_after, "over_by_then": c["up_after"] is None,
             "alts": alts, "alt_verdict": vh[1] if vh else "", "alt_head": ah[1] if ah else "", "second": f["second"],
-            "deaths_n": [dz[1], int(dz[2]), dz[3], int(dz[4])] if dz else None, "boosts_n": [bz[1], int(bz[2]), bz[3], int(bz[4])] if bz else None,
+            "deaths_n": [us, int(h["deaths"][0]), them, int(h["deaths"][1])], "boosts_n": [us, int(h["boosts"][0]), them, int(h["boosts"][1])],
             "chance": [round(p0), round(p1), round(c["v"]["180"], 1)], "a_before": round(fa(p0), 1), "a_after": round(fa(p1), 1), "swing": round(c["v"]["180"], 1),
-            "verdict": rec.get("verdict"), "reading": bool(rec.get("compared") and not rec.get("unusual")), "deaths": inside, "at": centre(us, t0),
+            "verdict": VERDICT.get(rec["verdict"], rec["verdict"]) if reading else None, "verdict_second": VERDICT.get(f["rec2"]["verdict"], f["rec2"]["verdict"]) if f.get("rec2") and f["rec2"].get("compared") and not f["rec2"].get("unusual") else None,
+            "reading": reading, "deaths": inside, "at": centre(us, t0),
             "lines": [f["head"], f["spot"], f["answer"], f["followed"], f["similar"]]}
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) < 4: sys.exit(__doc__)
-    main(a[0], a[1], a[2], a[3], a[4:])
+    pr, se = "stand-in", None
+    if "--series" in a: i = a.index("--series"); se = a[i + 1]; del a[i:i + 2]
+    if "--prices" in a:
+        i = a.index("--prices"); pr = a[i + 1] if len(a) > i + 1 else ""; del a[i:i + 2]
+        if pr not in ("model", "stand-in"): sys.exit("--prices takes `model` or `stand-in`")
+    main(a[0], a[1], a[2], a[3], a[4:], pr, se)
