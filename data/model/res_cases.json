@@ -1,100 +1,100 @@
 {
- "cases": 1039,
+ "cases": 970,
  "skipped": {
-  "no winner recorded, or the flag lead not read": 33
+  "no winner recorded, or the flag lead not read": 30
  },
  "counts": {
   "stayed through the res": {
-   "cases": 965,
-   "matches": 429
+   "cases": 902,
+   "matches": 403
   },
   "left before the res": {
-   "cases": 74,
-   "matches": 63
+   "cases": 68,
+   "matches": 57
   }
  },
  "checks": {
   "B1 outnumbered after the res, a player dies more often than not outnumbered": {
-   "first": 0.09326424870466321,
-   "second": 0.06994818652849741,
-   "difference": 0.023316062176165803,
+   "first": 0.09444444444444444,
+   "second": 0.07063711911357341,
+   "difference": 0.02380732533087103,
    "range": [
-    -0.010778449030647105,
-    0.06025788462020864
+    -0.01135791736778828,
+    0.06471621663429446
    ],
    "n": [
-    193,
-    772
+    180,
+    722
    ],
    "reads": "not clear"
   },
   "B2 three or more coming back, a player dies more often than with one": {
-   "first": 0.07746478873239436,
-   "second": 0.07784431137724551,
-   "difference": -0.00037952264485115184,
+   "first": 0.07848101265822785,
+   "second": 0.07911392405063292,
+   "difference": -0.0006329113924050667,
    "range": [
-    -0.03082399881978223,
-    0.030059676044330744
+    -0.034491060676362505,
+    0.03026167611471029
    ],
    "n": [
-    426,
-    334
+    395,
+    316
    ],
    "reads": "not clear"
   },
   "B3 a team low on health as the res lands (its players in the base under 85% between them) loses a player more often": {
-   "first": 0.208955223880597,
-   "second": 0.0645879732739421,
-   "difference": 0.1443672506066549,
+   "first": 0.19696969696969696,
+   "second": 0.06578947368421052,
+   "difference": 0.13118022328548645,
    "range": [
-    0.05996675671759964,
-    0.23471860291436972
+    0.05367103051720702,
+    0.21738900471431438
    ],
    "n": [
-    67,
-    898
+    66,
+    836
    ],
    "reads": "HOLDS"
   },
   "B4 the same team loses two or more more often": {
-   "first": 0.13432835820895522,
-   "second": 0.005567928730512249,
-   "difference": 0.12876042947844296,
+   "first": 0.12121212121212122,
+   "second": 0.005980861244019139,
+   "difference": 0.11523125996810207,
    "range": [
-    0.06695241410329562,
-    0.1956427738477315
+    0.05545631171497852,
+    0.18414170669579394
    ],
    "n": [
-    67,
-    898
+    66,
+    836
    ],
    "reads": "HOLDS"
   },
   "B5 four or more right inside with four or more coming back, a player dies more often than otherwise": {
-   "first": 0.08187134502923976,
-   "second": 0.07304785894206549,
-   "difference": 0.008823486087174273,
+   "first": 0.08860759493670886,
+   "second": 0.07258064516129033,
+   "difference": 0.016026949775418534,
    "range": [
-    -0.02876092624998527,
-    0.04979877957833166
+    -0.024964356686502195,
+    0.05729470605472838
    ],
    "n": [
-    171,
-    794
+    158,
+    744
    ],
    "reads": "not clear"
   },
   "B6 with three or more pit NPCs alive a player dies more often than with two or fewer": {
-   "first": 0.06912442396313365,
-   "second": 0.08598726114649681,
-   "difference": -0.016862837183363164,
+   "first": 0.06765676567656766,
+   "second": 0.09121621621621621,
+   "difference": -0.023559450539648558,
    "range": [
-    -0.05087921285267833,
-    0.014806802721042393
+    -0.056158600120888066,
+    0.011287308963290475
    ],
    "n": [
-    651,
-    314
+    606,
+    296
    ],
    "reads": "not clear"
   }
@@ -102,143 +102,143 @@
  "as_it_fell": {
   "one coming back": {
    "stayed, not outnumbered after it": {
-    "cases": 255,
-    "matches": 186,
-    "started at": 74.24554669054342,
-    "the 60 s before": 2.6917041420751016,
-    "they lose one": 56.470588235294116,
-    "we lose one": 23.137254901960784,
-    "net NPCs": 0.6313725490196078,
-    "flags": -0.021839999999999988,
-    "win points 90": 2.67665839952931,
-    "win points 180": 3.9567725641380513,
-    "one of them dies": 7.450980392156863,
-    "job met": 92.54901960784314
+    "cases": 240,
+    "matches": 173,
+    "started at": 75.02972495719467,
+    "the 60 s before": 2.7576235335174673,
+    "they lose one": 57.91666666666667,
+    "we lose one": 22.916666666666664,
+    "net NPCs": 0.6625,
+    "flags": -0.028808510638297882,
+    "win points 90": 2.997382407922878,
+    "win points 180": 4.461882675087717,
+    "one of them dies": 7.5,
+    "job met": 92.5
    },
    "stayed, outnumbered after it": {
-    "cases": 79,
-    "matches": 72,
-    "started at": 70.38168414045603,
-    "the 60 s before": 2.8107878808846816,
-    "they lose one": 59.49367088607595,
-    "we lose one": 32.91139240506329,
-    "net NPCs": 0.3670886075949367,
-    "flags": 0.041772151898734185,
-    "win points 90": 0.8317193821683662,
-    "win points 180": 1.8579467113484824,
-    "one of them dies": 8.860759493670885,
-    "job met": 91.13924050632912
+    "cases": 76,
+    "matches": 69,
+    "started at": 70.06079933948288,
+    "the 60 s before": 2.6277319998538635,
+    "they lose one": 59.210526315789465,
+    "we lose one": 32.89473684210527,
+    "net NPCs": 0.3815789473684211,
+    "flags": 0.05223684210526316,
+    "win points 90": 0.7594096114574781,
+    "win points 180": 1.9310793829040689,
+    "one of them dies": 9.210526315789473,
+    "job met": 90.78947368421053
    },
    "left before the res": {
-    "cases": 38,
-    "matches": 33,
-    "started at": 53.93366646037726,
-    "the 60 s before": 0.7478742785622704,
-    "they lose one": 44.73684210526316,
-    "we lose one": 18.421052631578945,
-    "net NPCs": 0.5,
-    "flags": 0.12315789473684209,
-    "win points 90": 3.0901375566468596,
-    "win points 180": 3.275612705338791,
-    "one of them dies": 5.263157894736842,
-    "job met": 94.73684210526315
+    "cases": 34,
+    "matches": 29,
+    "started at": 54.53579739962569,
+    "the 60 s before": 1.2354357296018152,
+    "they lose one": 47.05882352941176,
+    "we lose one": 20.588235294117645,
+    "net NPCs": 0.5588235294117647,
+    "flags": 0.013529411764705864,
+    "win points 90": 2.5889894327024425,
+    "win points 180": 2.5113424997042517,
+    "one of them dies": 5.88235294117647,
+    "job met": 94.11764705882352
    }
   },
   "two coming back": {
    "stayed, not outnumbered after it": {
-    "cases": 160,
-    "matches": 127,
-    "started at": 79.41095484437902,
-    "the 60 s before": 4.721476851059913,
-    "they lose one": 65.0,
-    "we lose one": 21.25,
-    "net NPCs": 0.95,
-    "flags": -0.051937500000000004,
-    "win points 90": 2.0283630901364647,
-    "win points 180": 3.1828913074592586,
-    "one of them dies": 6.25,
-    "job met": 93.75
+    "cases": 151,
+    "matches": 120,
+    "started at": 79.44632232548767,
+    "the 60 s before": 4.83113984417832,
+    "they lose one": 65.56291390728477,
+    "we lose one": 20.52980132450331,
+    "net NPCs": 0.9867549668874173,
+    "flags": -0.022649006622516562,
+    "win points 90": 2.2313287336226595,
+    "win points 180": 3.35377743096751,
+    "one of them dies": 5.960264900662252,
+    "job met": 94.03973509933775
    },
    "stayed, outnumbered after it": {
-    "cases": 45,
-    "matches": 41,
-    "started at": 75.85363360242071,
-    "the 60 s before": 3.8102851123111035,
-    "they lose one": 57.77777777777777,
-    "we lose one": 15.555555555555555,
-    "net NPCs": 0.9777777777777777,
-    "flags": 0.07288888888888889,
-    "win points 90": 3.2146258399604513,
-    "win points 180": 1.3070267633496824,
-    "one of them dies": 6.666666666666667,
-    "job met": 93.33333333333333
+    "cases": 40,
+    "matches": 36,
+    "started at": 75.75817238012476,
+    "the 60 s before": 3.943807277043169,
+    "they lose one": 55.00000000000001,
+    "we lose one": 15.0,
+    "net NPCs": 1.1,
+    "flags": 0.036500000000000005,
+    "win points 90": 3.202127883861313,
+    "win points 180": 0.9847305743974459,
+    "one of them dies": 7.5,
+    "job met": 92.5
    },
    "left before the res": {
     "cases": 14,
     "matches": 13,
-    "started at": 79.75997883561934,
-    "the 60 s before": 4.319363204126076,
+    "started at": 79.53160357616308,
+    "the 60 s before": 4.129413545821235,
     "they lose one": 57.14285714285714,
     "we lose one": 21.428571428571427,
     "net NPCs": 0.21428571428571427,
     "flags": -0.285,
-    "win points 90": 0.3198976284151769,
-    "win points 180": 2.4603112663195423,
+    "win points 90": 0.36117858631795036,
+    "win points 180": 2.5567918086066013,
     "one of them dies": 0.0,
     "job met": 100.0
    }
   },
   "three or more coming back": {
    "stayed, not outnumbered after it": {
-    "cases": 357,
-    "matches": 269,
-    "started at": 88.41387172285273,
-    "the 60 s before": 6.3655192850258775,
-    "they lose one": 83.19327731092437,
-    "we lose one": 15.966386554621847,
-    "net NPCs": 1.7030812324929971,
-    "flags": -0.10968660968660969,
-    "win points 90": 2.9535505330245133,
-    "win points 180": 2.614046524206471,
-    "one of them dies": 7.002801120448179,
-    "job met": 92.99719887955182
+    "cases": 331,
+    "matches": 249,
+    "started at": 88.70610182832806,
+    "the 60 s before": 6.300012344780912,
+    "they lose one": 83.38368580060424,
+    "we lose one": 16.314199395770395,
+    "net NPCs": 1.6858006042296072,
+    "flags": -0.11455384615384617,
+    "win points 90": 2.9738444147597263,
+    "win points 180": 2.5922556645789174,
+    "one of them dies": 7.250755287009064,
+    "job met": 92.74924471299094
    },
    "stayed, outnumbered after it": {
-    "cases": 69,
-    "matches": 66,
-    "started at": 84.49018775306267,
-    "the 60 s before": 7.306934115876087,
-    "they lose one": 73.91304347826086,
-    "we lose one": 27.536231884057973,
-    "net NPCs": 1.144927536231884,
-    "flags": 0.07420289855072465,
-    "win points 90": 3.5354510874898386,
-    "win points 180": 4.611048957243886,
-    "one of them dies": 11.594202898550725,
-    "job met": 88.40579710144928
+    "cases": 64,
+    "matches": 62,
+    "started at": 83.40401210743853,
+    "the 60 s before": 7.489961542001252,
+    "they lose one": 71.875,
+    "we lose one": 26.5625,
+    "net NPCs": 1.21875,
+    "flags": 0.06078125000000001,
+    "win points 90": 3.7550387470880717,
+    "win points 180": 5.062913780886645,
+    "one of them dies": 10.9375,
+    "job met": 89.0625
    },
    "left before the res": {
-    "cases": 22,
-    "matches": 22,
-    "started at": 78.87488078575262,
-    "the 60 s before": 2.8961857528000112,
-    "they lose one": 77.27272727272727,
-    "we lose one": 18.181818181818183,
-    "net NPCs": 0.18181818181818182,
-    "flags": 0.19318181818181818,
-    "win points 90": 1.699111042172856,
-    "win points 180": 4.160028556700592,
-    "one of them dies": 4.545454545454546,
-    "job met": 95.45454545454545
+    "cases": 20,
+    "matches": 20,
+    "started at": 77.11563766532453,
+    "the 60 s before": 2.658528558471283,
+    "they lose one": 75.0,
+    "we lose one": 20.0,
+    "net NPCs": 0.2,
+    "flags": 0.2685,
+    "win points 90": 1.4706493671791208,
+    "win points 180": 4.091102865843195,
+    "one of them dies": 5.0,
+    "job met": 95.0
    }
   }
  },
  "by_health": {
   "every stay": {
-   "cases": 965,
-   "matches": 429,
-   "one dies": 7.461139896373056,
-   "two or more die": 1.450777202072539
+   "cases": 902,
+   "matches": 403,
+   "one dies": 7.5388026607538805,
+   "two or more die": 1.441241685144124
   },
   "health between them 0 to 70%": {
    "cases": 9,
@@ -247,22 +247,22 @@
    "two or more die": 22.22222222222222
   },
   "health between them 70 to 85%": {
-   "cases": 58,
-   "matches": 57,
-   "one dies": 18.96551724137931,
-   "two or more die": 12.068965517241379
+   "cases": 57,
+   "matches": 56,
+   "one dies": 17.543859649122805,
+   "two or more die": 10.526315789473683
   },
   "health between them 85 to 95%": {
-   "cases": 325,
-   "matches": 227,
-   "one dies": 8.307692307692308,
-   "two or more die": 0.6153846153846154
+   "cases": 304,
+   "matches": 213,
+   "one dies": 8.223684210526317,
+   "two or more die": 0.6578947368421052
   },
   "health between them 95 to 100%": {
-   "cases": 573,
-   "matches": 334,
-   "one dies": 5.4101221640488655,
-   "two or more die": 0.5235602094240838
+   "cases": 532,
+   "matches": 311,
+   "one dies": 5.639097744360902,
+   "two or more die": 0.5639097744360901
   },
   "low on health, four or more right inside, four or more coming back": {
    "cases": 6,
@@ -271,23 +271,13 @@
    "two or more die": 33.33333333333333
   },
   "not low, four or more right inside, four or more coming back": {
-   "cases": 165,
-   "matches": 146,
-   "one dies": 7.2727272727272725,
-   "two or more die": 0.6060606060606061
+   "cases": 152,
+   "matches": 136,
+   "one dies": 7.894736842105263,
+   "two or more die": 0.6578947368421052
   }
  },
  "two_or_more_die": [
-  {
-   "rid": "3b7bfeac-18e1-5599-af30-b175eeb2ff1e",
-   "team": "hook",
-   "t": 1440,
-   "deaths": 4,
-   "health": 74,
-   "inside": 6,
-   "back": 2,
-   "pit_npcs": 3
-  },
   {
    "rid": "512d445f-03eb-56ea-a9ed-6b8f596f7c57",
    "team": "One",
@@ -420,58 +410,42 @@
   }
  ],
  "danger": {
-  "main team in their base": 825,
-  "set aside (a res onto a split, or fewer than three)": 214,
-  "spots": 166,
-  "matches": 140,
-  "stayed": 165,
+  "main team in their base": 770,
+  "set aside (a res onto a split, or fewer than three)": 200,
+  "spots": 155,
+  "matches": 131,
+  "stayed": 154,
   "left": 1,
   "by_marks": {
    "0": {
-    "stays": 163,
-    "one dies": 4.9079754601226995,
-    "two or more within 60 s": 5.521472392638037,
-    "started at": 72.76467171241741
+    "stays": 153,
+    "one dies": 5.228758169934641,
+    "two or more within 60 s": 5.88235294117647,
+    "started at": 72.68346432972189
    },
    "1": {
-    "stays": 236,
-    "one dies": 6.3559322033898304,
-    "two or more within 60 s": 3.389830508474576,
-    "started at": 82.35971829820684
+    "stays": 219,
+    "one dies": 6.8493150684931505,
+    "two or more within 60 s": 3.65296803652968,
+    "started at": 82.98376034320955
    },
    "2": {
-    "stays": 231,
-    "one dies": 5.627705627705628,
-    "two or more within 60 s": 2.5974025974025974,
-    "started at": 86.47077620217028
+    "stays": 216,
+    "one dies": 5.555555555555555,
+    "two or more within 60 s": 2.314814814814815,
+    "started at": 86.17135830777985
    },
    "3": {
-    "stays": 165,
-    "one dies": 12.121212121212121,
-    "two or more within 60 s": 7.878787878787878,
-    "started at": 90.77163686238774
+    "stays": 154,
+    "one dies": 12.337662337662337,
+    "two or more within 60 s": 7.142857142857142,
+    "started at": 91.3279287618362
    }
   },
   "his_games": [
    {
     "game": "yM v hook 24:00",
-    "his": true,
-    "danger": true,
-    "main": true,
-    "marks": [
-     true,
-     true,
-     true
-    ],
-    "n": 8,
-    "of_main": 8,
-    "past_shrine": 8,
-    "npcs_hitting": 5,
-    "npc_dmg": 294,
-    "taken": 537,
-    "health": 78,
-    "deaths": 4,
-    "deaths_60": 7
+    "found": false
    },
    {
     "game": "Crew v One 12:00",
@@ -616,782 +590,781 @@
   ],
   "why": {
    "every stay in the danger spot": {
-    "stays": 165,
-    "one dies": 12.121212121212121,
+    "stays": 154,
+    "one dies": 12.337662337662337,
     "range": [
-     8.180076628352491,
-     16.57619047619047
+     7.926829268292683,
+     16.875405844155843
     ],
-    "two or more within 60 s": 7.878787878787878,
-    "kills": 3.0545454545454547,
-    "NPCs": 1.503030303030303,
-    "win points": 0.2646276632797496,
+    "two or more within 60 s": 7.142857142857142,
+    "kills": 3.116883116883117,
+    "NPCs": 1.5324675324675325,
+    "win points": 0.3339276439067146,
     "win range": [
-     -1.4617832274195273,
-     1.7825446176591295
+     -1.6994777521002546,
+     2.338893273987729
     ],
-    "started at": 90.77163686238774
+    "started at": 91.3279287618362
    },
    "its chance of winning at that second: the lowest third (under 95%)": {
-    "stays": 55,
-    "one dies": 20.0,
+    "stays": 51,
+    "one dies": 17.647058823529413,
     "range": [
-     10.909090909090908,
-     29.842767295597465
+     9.606313497822933,
+     26.53061224489796
     ],
-    "two or more within 60 s": 20.0,
-    "kills": 2.327272727272727,
-    "NPCs": 1.3636363636363635,
-    "win points": 0.3782930154221956,
+    "two or more within 60 s": 15.686274509803921,
+    "kills": 2.450980392156863,
+    "NPCs": 1.4313725490196079,
+    "win points": -1.113463262963728,
     "win range": [
-     -3.881029475594597,
-     4.307170247175136
+     -7.1069084584354085,
+     4.361311000539847
     ],
-    "started at": 75.65352057177915
+    "started at": 77.0555239049416
    },
    "  the middle third": {
-    "stays": 60,
-    "one dies": 11.666666666666666,
+    "stays": 55,
+    "one dies": 12.727272727272727,
     "range": [
-     5.080508474576272,
-     18.664245359160596
+     5.655136268343816,
+     19.66071428571427
     ],
-    "two or more within 60 s": 5.0,
-    "kills": 3.683333333333333,
-    "NPCs": 1.6666666666666667,
-    "win points": 2.0759864679911986,
+    "two or more within 60 s": 5.454545454545454,
+    "kills": 3.7454545454545456,
+    "NPCs": 1.6727272727272726,
+    "win points": 1.7609623845156808,
     "win range": [
-     0.6972998140879607,
-     3.704337448280482
+     0.43158715358073246,
+     3.356949052876452
     ],
-    "started at": 90.0457841657056
+    "started at": 89.99808715372254
    },
    "  the highest third (99% or more)": {
-    "stays": 55,
-    "one dies": 10.909090909090908,
+    "stays": 52,
+    "one dies": 11.538461538461538,
     "range": [
-     3.7700908455625437,
-     18.181818181818183
+     5.555555555555555,
+     18.867924528301888
     ],
-    "two or more within 60 s": 3.6363636363636362,
-    "kills": 4.036363636363636,
-    "NPCs": 1.709090909090909,
-    "win points": 0.4190812944354846,
+    "two or more within 60 s": 3.8461538461538463,
+    "kills": 4.0576923076923075,
+    "NPCs": 1.7692307692307692,
+    "win points": 0.4022297280177454,
     "win range": [
-     0.23756405862870641,
-     0.5501654786517084
+     0.226754262358981,
+     0.5420840660830746
     ],
-    "started at": 99.38415829217959
+    "started at": 99.3944308325413
    },
-   "the strength gap: the lowest third (under 177)": {
-    "stays": 55,
-    "one dies": 16.363636363636363,
+   "the strength gap: the lowest third (under 178)": {
+    "stays": 50,
+    "one dies": 16.0,
     "range": [
-     8.301282051282053,
-     25.42526964560863
+     6.645833333333334,
+     26.931089743589737
     ],
-    "two or more within 60 s": 14.545454545454545,
-    "kills": 2.2363636363636363,
-    "NPCs": 1.0545454545454545,
-    "win points": -2.025567881441566,
+    "two or more within 60 s": 14.000000000000002,
+    "kills": 2.36,
+    "NPCs": 1.14,
+    "win points": -2.3080676498655084,
     "win range": [
-     -7.065321893432976,
-     2.941328328580239
+     -8.033867470716087,
+     3.2108193608941833
     ],
-    "started at": 77.71828243648015
+    "started at": 78.6649580543883
    },
-   "  the highest third (456 or more)": {
-    "stays": 55,
-    "one dies": 9.090909090909092,
-    "range": [
-     3.4453535943892466,
-     15.399698340874798
-    ],
-    "two or more within 60 s": 3.6363636363636362,
-    "kills": 3.963636363636364,
-    "NPCs": 1.8727272727272728,
-    "win points": 1.1836475002237716,
-    "win range": [
-     0.8990570597420472,
-     1.5127520973706567
-    ],
-    "started at": 98.51760957683774
-   },
-   "their morale (summed over the eight; a death is 15 on one player): the lowest third (under -120)": {
+   "  the highest third (461 or more)": {
     "stays": 51,
     "one dies": 9.803921568627452,
     "range": [
-     3.842525399129173,
-     17.03559738134205
+     3.7700908455625437,
+     18.0
     ],
-    "two or more within 60 s": 1.9607843137254901,
-    "kills": 3.5294117647058822,
-    "NPCs": 1.7647058823529411,
-    "win points": -1.5998067569213248,
+    "two or more within 60 s": 3.9215686274509802,
+    "kills": 3.980392156862745,
+    "NPCs": 1.8431372549019607,
+    "win points": 1.1679149043904413,
     "win range": [
-     -4.585374213315474,
-     0.9617321791352538
+     0.8687772116949918,
+     1.5268354325493996
     ],
-    "started at": 98.30632323087262
+    "started at": 98.52601015874568
    },
-   "  the highest third (-70 or more)": {
-    "stays": 55,
-    "one dies": 16.363636363636363,
+   "their morale (summed over the eight; a death is 15 on one player): the lowest third (under -120)": {
+    "stays": 50,
+    "one dies": 10.0,
     "range": [
-     7.8431372549019605,
-     25.022727272727252
+     2.0812074829931975,
+     16.68439716312055
     ],
-    "two or more within 60 s": 14.545454545454545,
-    "kills": 2.3454545454545452,
-    "NPCs": 1.509090909090909,
-    "win points": 1.0979602350606932,
+    "two or more within 60 s": 2.0,
+    "kills": 3.56,
+    "NPCs": 1.78,
+    "win points": -1.6054567238147601,
     "win range": [
-     -2.70403843962592,
-     4.143467127462582
+     -4.905854395342219,
+     1.072555572957518
     ],
-    "started at": 81.10792711940064
+    "started at": 98.24084051607205
+   },
+   "  the highest third (-71 or more)": {
+    "stays": 52,
+    "one dies": 17.307692307692307,
+    "range": [
+     8.155102040816328,
+     27.450980392156865
+    ],
+    "two or more within 60 s": 13.461538461538462,
+    "kills": 2.423076923076923,
+    "NPCs": 1.5576923076923077,
+    "win points": 1.456812188942668,
+    "win range": [
+     -2.048436547575558,
+     4.835428916329372
+    ],
+    "started at": 83.1672352202231
    },
    "our morale: the lowest third (under 70)": {
-    "stays": 53,
-    "one dies": 22.641509433962266,
-    "range": [
-     14.545454545454545,
-     31.511180992313044
-    ],
-    "two or more within 60 s": 15.09433962264151,
-    "kills": 2.660377358490566,
-    "NPCs": 1.7924528301886793,
-    "win points": 1.053871464615055,
-    "win range": [
-     -3.0699710331639305,
-     4.757570248800669
-    ],
-    "started at": 83.2989172839722
-   },
-   "  the highest third (80 or more)": {
-    "stays": 90,
-    "one dies": 6.666666666666667,
-    "range": [
-     2.196607740086001,
-     11.235955056179774
-    ],
-    "two or more within 60 s": 3.3333333333333335,
-    "kills": 3.1555555555555554,
-    "NPCs": 1.3777777777777778,
-    "win points": 1.0874023116881306,
-    "win range": [
-     -0.009786709886698174,
-     2.164917328848923
-    ],
-    "started at": 94.77763520593643
-   },
-   "morale, ours less theirs: the lowest third (under 125)": {
     "stays": 48,
-    "one dies": 16.666666666666664,
+    "one dies": 22.916666666666664,
     "range": [
-     6.659420289855072,
-     28.276397515527936
-    ],
-    "two or more within 60 s": 16.666666666666664,
-    "kills": 2.4166666666666665,
-    "NPCs": 1.6041666666666667,
-    "win points": 1.6823869052376679,
-    "win range": [
-     -2.1648180997648203,
-     5.333424020876826
-    ],
-    "started at": 80.31955356994551
-   },
-   "  the highest third (196 or more)": {
-    "stays": 55,
-    "one dies": 9.090909090909092,
-    "range": [
-     3.4453535943892466,
-     16.363636363636363
-    ],
-    "two or more within 60 s": 1.8181818181818181,
-    "kills": 3.709090909090909,
-    "NPCs": 1.5454545454545454,
-    "win points": -1.3860762548528436,
-    "win range": [
-     -5.272963004184011,
-     1.0369515613616667
-    ],
-    "started at": 98.22545972261297
-   },
-   "health of our players in their base: the lowest third (under 90%)": {
-    "stays": 50,
-    "one dies": 14.000000000000002,
-    "range": [
-     6.122448979591836,
-     22.448979591836736
-    ],
-    "two or more within 60 s": 14.000000000000002,
-    "kills": 2.16,
-    "NPCs": 1.1,
-    "win points": -3.988348979738527,
-    "win range": [
-     -8.441105590100188,
-     0.2845353563335261
-    ],
-    "started at": 88.39543658753767
-   },
-   "  the highest third (94% or more)": {
-    "stays": 55,
-    "one dies": 10.909090909090908,
-    "range": [
-     3.7037037037037033,
-     18.181818181818183
-    ],
-    "two or more within 60 s": 5.454545454545454,
-    "kills": 3.1818181818181817,
-    "NPCs": 1.690909090909091,
-    "win points": 2.1549422790656934,
-    "win range": [
-     -0.2941149665471741,
-     4.502409091816235
-    ],
-    "started at": 93.72365823590465
-   },
-   "their players alive: seven or eight": {
-    "stays": 63,
-    "one dies": 14.285714285714285,
-    "range": [
-     6.344246031746032,
-     22.599153886832347
-    ],
-    "two or more within 60 s": 11.11111111111111,
-    "kills": 2.380952380952381,
-    "NPCs": 0.7936507936507936,
-    "win points": -0.7585254055137863,
-    "win range": [
-     -3.7506284954891336,
-     2.06467626490151
-    ],
-    "started at": 90.01668536225806
-   },
-   "their players alive: six or fewer": {
-    "stays": 102,
-    "one dies": 10.784313725490197,
-    "range": [
-     5.937682003494467,
-     15.893457943925227
-    ],
-    "two or more within 60 s": 5.88235294117647,
-    "kills": 3.4705882352941178,
-    "NPCs": 1.9411764705882353,
-    "win points": 0.8965751469463447,
-    "win range": [
-     -1.620784655673162,
-     2.871888655841046
-    ],
-    "started at": 91.23793043599721
-   },
-   "their dead to come back: one": {
-    "stays": 47,
-    "one dies": 6.382978723404255,
-    "range": [
-     0.0,
-     14.000000000000002
-    ],
-    "two or more within 60 s": 8.51063829787234,
-    "kills": 1.574468085106383,
-    "NPCs": 0.8936170212765957,
-    "win points": -1.5944217222514594,
-    "win range": [
-     -5.697450526681124,
-     1.9655371840103262
-    ],
-    "started at": 91.72691383656985
-   },
-   "their dead to come back: two": {
-    "stays": 40,
-    "one dies": 20.0,
-    "range": [
-     10.243589743589745,
-     30.76923076923077
-    ],
-    "two or more within 60 s": 10.0,
-    "kills": 2.725,
-    "NPCs": 1.125,
-    "win points": -1.545385879317344,
-    "win range": [
-     -7.826193874778504,
-     3.2982892382787936
-    ],
-    "started at": 85.86949216581732
-   },
-   "their dead to come back: three or more": {
-    "stays": 78,
-    "one dies": 11.538461538461538,
-    "range": [
-     5.194805194805195,
-     18.42592592592592
-    ],
-    "two or more within 60 s": 6.41025641025641,
-    "kills": 4.115384615384615,
-    "NPCs": 2.0641025641025643,
-    "win points": 2.313036161021424,
-    "win range": [
-     1.1995395360345777,
-     3.544628422279834
-    ],
-    "started at": 92.70994160695513
-   },
-   "once they res: we are outnumbered in their base": {
-    "stays": 16,
-    "one dies": 25.0,
-    "range": [
-     6.25,
-     46.666666666666664
+     12.5,
+     33.33333333333333
     ],
     "two or more within 60 s": 12.5,
-    "kills": 1.625,
-    "NPCs": 0.625,
-    "win points": -0.8895730569265135,
+    "kills": 2.6458333333333335,
+    "NPCs": 1.8333333333333333,
+    "win points": 1.5050129166550519,
     "win range": [
-     -3.3437783872684688,
-     1.0037974077812204
+     -3.2969109379215364,
+     5.626929211749369
     ],
-    "started at": 82.73193807430361
+    "started at": 84.50241347371515
+   },
+   "  the highest third (80 or more)": {
+    "stays": 86,
+    "one dies": 6.976744186046512,
+    "range": [
+     2.4390243902439024,
+     12.366573033707859
+    ],
+    "two or more within 60 s": 3.488372093023256,
+    "kills": 3.2906976744186047,
+    "NPCs": 1.4069767441860466,
+    "win points": 1.0460359920445335,
+    "win range": [
+     0.03070869265120135,
+     2.033853334950837
+    ],
+    "started at": 95.06630298882891
+   },
+   "morale, ours less theirs: the lowest third (under 125)": {
+    "stays": 43,
+    "one dies": 16.27906976744186,
+    "range": [
+     7.134551495016611,
+     27.906976744186046
+    ],
+    "two or more within 60 s": 13.953488372093023,
+    "kills": 2.372093023255814,
+    "NPCs": 1.6744186046511629,
+    "win points": 2.243618467436664,
+    "win range": [
+     -2.1205759576584033,
+     6.445102978650127
+    ],
+    "started at": 81.33777379800351
+   },
+   "  the highest third (200 or more)": {
+    "stays": 53,
+    "one dies": 9.433962264150944,
+    "range": [
+     3.571428571428571,
+     15.686274509803921
+    ],
+    "two or more within 60 s": 1.8867924528301887,
+    "kills": 3.7735849056603774,
+    "NPCs": 1.5849056603773586,
+    "win points": -1.439365715069498,
+    "win range": [
+     -5.317786524915662,
+     0.9458707869188994
+    ],
+    "started at": 98.15896894352714
+   },
+   "health of our players in their base: the lowest third (under 90%)": {
+    "stays": 46,
+    "one dies": 13.043478260869565,
+    "range": [
+     6.0,
+     22.22222222222222
+    ],
+    "two or more within 60 s": 10.869565217391305,
+    "kills": 2.3043478260869565,
+    "NPCs": 1.173913043478261,
+    "win points": -3.5466417054194483,
+    "win range": [
+     -8.115950320123682,
+     1.0493150683912242
+    ],
+    "started at": 90.14023281403142
+   },
+   "  the highest third (95% or more)": {
+    "stays": 53,
+    "one dies": 11.320754716981133,
+    "range": [
+     3.9960784313725495,
+     18.867924528301888
+    ],
+    "two or more within 60 s": 5.660377358490567,
+    "kills": 3.169811320754717,
+    "NPCs": 1.6981132075471699,
+    "win points": 2.2210838577842695,
+    "win range": [
+     -0.6635347536133938,
+     4.635653936609286
+    ],
+    "started at": 93.7387835174073
+   },
+   "their players alive: seven or eight": {
+    "stays": 58,
+    "one dies": 13.793103448275861,
+    "range": [
+     5.454545454545454,
+     22.413793103448278
+    ],
+    "two or more within 60 s": 8.620689655172415,
+    "kills": 2.4482758620689653,
+    "NPCs": 0.7758620689655172,
+    "win points": -0.2111316979639636,
+    "win range": [
+     -3.4120727480904884,
+     2.64465545315747
+    ],
+    "started at": 91.36155767011692
+   },
+   "their players alive: six or fewer": {
+    "stays": 96,
+    "one dies": 11.458333333333332,
+    "range": [
+     7.07070707070707,
+     16.849999999999994
+    ],
+    "two or more within 60 s": 6.25,
+    "kills": 3.5208333333333335,
+    "NPCs": 1.9895833333333333,
+    "win points": 0.6632343296202498,
+    "win range": [
+     -1.719344928972909,
+     2.818664566147454
+    ],
+    "started at": 91.3076112964166
+   },
+   "their dead to come back: one": {
+    "stays": 44,
+    "one dies": 6.8181818181818175,
+    "range": [
+     0.0,
+     15.234299516908198
+    ],
+    "two or more within 60 s": 6.8181818181818175,
+    "kills": 1.6818181818181819,
+    "NPCs": 0.8636363636363636,
+    "win points": -1.3218041984857776,
+    "win range": [
+     -5.336887393327,
+     2.3668057892654843
+    ],
+    "started at": 92.20941274051812
+   },
+   "their dead to come back: two": {
+    "stays": 37,
+    "one dies": 18.91891891891892,
+    "range": [
+     8.108108108108109,
+     29.72972972972973
+    ],
+    "two or more within 60 s": 8.108108108108109,
+    "kills": 2.72972972972973,
+    "NPCs": 1.1891891891891893,
+    "win points": -1.0924349373967002,
+    "win range": [
+     -6.61392441682096,
+     3.9408702389920736
+    ],
+    "started at": 87.22460366841746
+   },
+   "their dead to come back: three or more": {
+    "stays": 73,
+    "one dies": 12.32876712328767,
+    "range": [
+     6.666666666666667,
+     19.19140030441399
+    ],
+    "two or more within 60 s": 6.8493150684931505,
+    "kills": 4.178082191780822,
+    "NPCs": 2.1095890410958904,
+    "win points": 2.054853898338168,
+    "win range": [
+     0.963606552723741,
+     2.986462746264864
+    ],
+    "started at": 92.87639086313058
+   },
+   "once they res: we are outnumbered in their base": {
+    "stays": 15,
+    "one dies": 26.666666666666668,
+    "range": [
+     7.142857142857142,
+     50.0
+    ],
+    "two or more within 60 s": 13.333333333333334,
+    "kills": 1.6666666666666667,
+    "NPCs": 0.6666666666666666,
+    "win points": -1.2630228602057045,
+    "win range": [
+     -4.040438055294574,
+     0.7678335209369513
+    ],
+    "started at": 82.13490664697188
    },
    "once they res: we are not": {
-    "stays": 149,
-    "one dies": 10.738255033557047,
+    "stays": 139,
+    "one dies": 10.79136690647482,
     "range": [
-     6.576797385620916,
-     14.965986394557824
+     6.338028169014084,
+     15.217391304347828
     ],
-    "two or more within 60 s": 7.38255033557047,
-    "kills": 3.208053691275168,
-    "NPCs": 1.5973154362416107,
-    "win points": 0.3885686802146502,
+    "two or more within 60 s": 6.474820143884892,
+    "kills": 3.273381294964029,
+    "NPCs": 1.6258992805755397,
+    "win points": 0.506260432120285,
     "win range": [
-     -1.4926092500533934,
-     2.296056905363883
+     -1.7405350946111786,
+     2.2875319789409945
     ],
-    "started at": 91.634960222182
+    "started at": 92.31998150804456
    },
    "the flag: we hold the stand": {
-    "stays": 142,
-    "one dies": 9.859154929577464,
+    "stays": 132,
+    "one dies": 9.848484848484848,
     "range": [
-     5.551750380517504,
-     13.88888888888889
+     5.745403677058354,
+     14.291125541125535
     ],
-    "two or more within 60 s": 5.633802816901409,
-    "kills": 3.140845070422535,
-    "NPCs": 1.6056338028169015,
-    "win points": 1.66596554721028,
+    "two or more within 60 s": 4.545454545454546,
+    "kills": 3.2045454545454546,
+    "NPCs": 1.6363636363636365,
+    "win points": 1.891456805037729,
     "win range": [
-     0.432753205698245,
-     2.7670394743379787
+     0.5277074896725631,
+     3.1841493475281246
     ],
-    "started at": 93.0816695201075
+    "started at": 93.9248839026923
    },
    "the flag: we do not": {
-    "stays": 23,
-    "one dies": 26.08695652173913,
+    "stays": 22,
+    "one dies": 27.27272727272727,
     "range": [
-     9.502164502164504,
-     45.83333333333333
+     9.523809523809524,
+     47.82608695652174
     ],
-    "two or more within 60 s": 21.73913043478261,
-    "kills": 2.5217391304347827,
-    "NPCs": 0.8695652173913043,
-    "win points": -8.387110576639179,
+    "two or more within 60 s": 22.727272727272727,
+    "kills": 2.590909090909091,
+    "NPCs": 0.9090909090909091,
+    "win points": -9.011247322879369,
     "win range": [
-     -16.50587965928301,
-     0.622844668959937
+     -19.506989565640932,
+     0.8398752293044689
     ],
-    "started at": 76.509696106031
+    "started at": 75.74619791669951
    },
    "the clock (the Amulet of Protection, R-603): the res of 10:00 or earlier": {
+    "stays": 84,
+    "one dies": 13.095238095238097,
+    "range": [
+     7.138655462184874,
+     19.753086419753085
+    ],
+    "two or more within 60 s": 5.952380952380952,
+    "kills": 3.857142857142857,
+    "NPCs": 1.8214285714285714,
+    "win points": 0.9258127511821871,
+    "win range": [
+     -1.072078142870468,
+     2.6058677991055696
+    ],
+    "started at": 93.4294523033217
+   },
+   "the clock (the Amulet of Protection, R-603): the res of 12:00 or later": {
+    "stays": 70,
+    "one dies": 11.428571428571429,
+    "range": [
+     5.555555555555555,
+     17.142857142857142
+    ],
+    "two or more within 60 s": 8.571428571428571,
+    "kills": 2.2285714285714286,
+    "NPCs": 1.1857142857142857,
+    "win points": -0.37633448482385184,
+    "win range": [
+     -3.562714187251337,
+     2.9784425718741603
+    ],
+    "started at": 88.80610051205356
+   },
+   "our monks in their base: three": {
     "stays": 90,
     "one dies": 12.222222222222221,
     "range": [
-     6.448181194234729,
-     18.88888888888889
+     6.309278350515464,
+     18.39517741129435
     ],
-    "two or more within 60 s": 5.555555555555555,
-    "kills": 3.811111111111111,
-    "NPCs": 1.8111111111111111,
-    "win points": 0.921991669341479,
+    "two or more within 60 s": 6.666666666666667,
+    "kills": 3.4,
+    "NPCs": 1.6333333333333333,
+    "win points": 2.1117980677206756,
     "win range": [
-     -0.7424989574093709,
-     2.39565600205656
+     0.8880634295183537,
+     3.4367189342011057
     ],
-    "started at": 93.50567299301672
-   },
-   "the clock (the Amulet of Protection, R-603): the res of 12:00 or later": {
-    "stays": 75,
-    "one dies": 12.0,
-    "range": [
-     6.325158227848101,
-     19.12066881547139
-    ],
-    "two or more within 60 s": 10.666666666666668,
-    "kills": 2.1466666666666665,
-    "NPCs": 1.1333333333333333,
-    "win points": -0.5242091439943258,
-    "win range": [
-     -4.277804888449076,
-     2.4766387591538273
-    ],
-    "started at": 87.49079350563291
-   },
-   "our monks in their base: three": {
-    "stays": 99,
-    "one dies": 12.121212121212121,
-    "range": [
-     6.596165550821668,
-     18.200562324273648
-    ],
-    "two or more within 60 s": 8.080808080808081,
-    "kills": 3.323232323232323,
-    "NPCs": 1.606060606060606,
-    "win points": 1.8227218752933085,
-    "win range": [
-     0.5993470408695409,
-     3.167472198205038
-    ],
-    "started at": 90.98951796639636
+    "started at": 91.84636802968495
    },
    "our monks in their base: two or fewer": {
-    "stays": 66,
-    "one dies": 12.121212121212121,
+    "stays": 64,
+    "one dies": 12.5,
     "range": [
-     5.714285714285714,
-     18.76488095238094
+     6.056083220262325,
+     19.35724602792489
     ],
-    "two or more within 60 s": 7.575757575757576,
-    "kills": 2.6515151515151514,
-    "NPCs": 1.3484848484848484,
-    "win points": -2.0725136547405887,
+    "two or more within 60 s": 7.8125,
+    "kills": 2.71875,
+    "NPCs": 1.390625,
+    "win points": -2.166202639581668,
     "win range": [
-     -6.204681845844505,
-     1.5842672030654275
+     -6.404326315614074,
+     1.4486101987008486
     ],
-    "started at": 90.4448152063748
+    "started at": 90.59887354142388
    }
   },
   "checks": {
    "D1 a team that is not far ahead (its chance of winning in the lowest third) loses a player to the res more often": {
-    "first": 0.2,
-    "second": 0.08181818181818182,
-    "difference": 0.1181818181818182,
+    "first": 0.17647058823529413,
+    "second": 0.0970873786407767,
+    "difference": 0.07938320959451743,
     "range": [
-     0.02807359307359308,
-     0.22870352357079293
+     -0.030425999121651278,
+     0.20018518518518502
     ],
     "n": [
-     55,
-     110
+     51,
+     103
     ],
-    "reads": "HOLDS"
+    "reads": "not clear"
    },
    "D2 ... and loses two or more within 60 s more often": {
-    "first": 0.2,
-    "second": 0.01818181818181818,
-    "difference": 0.18181818181818182,
+    "first": 0.1568627450980392,
+    "second": 0.02912621359223301,
+    "difference": 0.12773653150580622,
     "range": [
-     0.09194439064454546,
-     0.28795465131049663
+     0.033420151277294134,
+     0.22982384201754658
     ],
     "n": [
-     55,
-     110
+     51,
+     103
     ],
     "reads": "HOLDS"
    },
    "D3 with their morale in the highest third (an enemy that has not died much) two or more die more often": {
-    "first": 0.14545454545454545,
-    "second": 0.045454545454545456,
-    "difference": 0.09999999999999999,
+    "first": 0.1346153846153846,
+    "second": 0.0392156862745098,
+    "difference": 0.0953996983408748,
     "range": [
-     0.009987297456393098,
-     0.20757898814677295
+     0.004719567460851624,
+     0.1964273084037113
     ],
     "n": [
-     55,
-     110
+     52,
+     102
     ],
     "reads": "HOLDS"
    },
    "D4 with morale no better than theirs by much (the difference in the lowest third) two or more die more often (R-606)": {
-    "first": 0.16666666666666666,
-    "second": 0.042735042735042736,
-    "difference": 0.12393162393162392,
+    "first": 0.13953488372093023,
+    "second": 0.04504504504504504,
+    "difference": 0.09448983867588519,
     "range": [
-     0.017956798840257488,
-     0.2214020148049201
+     0.005482191606020255,
+     0.19069564879722287
     ],
     "n": [
-     48,
-     117
+     43,
+     111
     ],
     "reads": "HOLDS"
    },
    "D5 a team that will be outnumbered in their base once they res loses a player more often": {
     "n": [
-     16,
-     149
+     15,
+     139
     ],
     "reads": "too few"
    },
    "D6 a team low on health (the lowest third) is worse off three minutes on (R-602: \"already likely to die\")": {
-    "first": -3.988348979738527,
-    "second": 2.113747942852913,
-    "difference": -6.10209692259144,
+    "first": -3.5466417054194483,
+    "second": 1.9867627371382293,
+    "difference": -5.533404442557678,
     "range": [
-     -11.036490969495786,
-     -1.988990711771874
+     -10.795442103738164,
+     -0.6296333202583466
     ],
     "n": [
-     50,
-     115
+     46,
+     108
     ],
     "reads": "HOLDS"
    },
    "D7 a team that does not hold the stand is worse off three minutes on": {
     "n": [
-     23,
-     142
+     22,
+     132
     ],
     "reads": "too few"
    },
    "D8 from the res of 12:00 on a stay is worse off three minutes on than before it (the Amulet of Protection, R-603)": {
-    "first": -0.5242091439943258,
-    "second": 0.921991669341479,
-    "difference": -1.4462008133358049,
+    "first": -0.37633448482385184,
+    "second": 0.9258127511821871,
+    "difference": -1.3021472360060389,
     "range": [
-     -5.143810576534178,
-     1.965348423465145
+     -5.210171819974878,
+     2.3568338947888274
     ],
     "n": [
-     75,
-     90
+     70,
+     84
     ],
     "reads": "not clear"
    },
    "T1 the stays read worst are worse off three minutes on": {
-    "first": -2.868184426725125,
-    "second": 1.8310337082821866,
-    "difference": -4.699218135007311,
+    "first": -3.1931866493311594,
+    "second": 2.1320643424201413,
+    "difference": -5.3252509917513,
     "range": [
-     -9.106074828759693,
-     -0.531744171201793
+     -9.814182204864423,
+     -0.9713329688268224
     ],
     "n": [
-     55,
-     110
+     52,
+     102
     ],
     "reads": "HOLDS"
    },
    "T2 ... and lose a player to the res more often": {
-    "first": 0.14545454545454545,
-    "second": 0.10909090909090909,
-    "difference": 0.03636363636363636,
+    "first": 0.15384615384615385,
+    "second": 0.10784313725490197,
+    "difference": 0.04600301659125189,
     "range": [
-     -0.05293413026841394,
-     0.13693689050831892
+     -0.05749314763422072,
+     0.14873811956426278
     ],
     "n": [
-     55,
-     110
+     52,
+     102
     ],
     "reads": "not clear"
    },
    "T3 ... and lose two or more within 60 s more often": {
-    "first": 0.09090909090909091,
-    "second": 0.07272727272727272,
-    "difference": 0.018181818181818188,
+    "first": 0.09615384615384616,
+    "second": 0.058823529411764705,
+    "difference": 0.037330316742081454,
     "range": [
-     -0.057268151177544496,
-     0.1121197538573932
+     -0.04982742304421292,
+     0.13038577362409134
     ],
     "n": [
-     55,
-     110
+     52,
+     102
     ],
     "reads": "not clear"
    }
   },
   "stays": {
-   "one dies": 12.121212121212121,
+   "one dies": 12.337662337662337,
    "range": [
-    8.180076628352491,
-    16.57619047619047
+    7.926829268292683,
+    16.875405844155843
    ],
-   "two or more within 60 s": 7.878787878787878,
-   "kills": 3.0545454545454547,
-   "NPCs": 1.503030303030303,
-   "win points": 0.2646276632797496,
+   "two or more within 60 s": 7.142857142857142,
+   "kills": 3.116883116883117,
+   "NPCs": 1.5324675324675325,
+   "win points": 0.3339276439067146,
    "win range": [
-    -1.4617832274195273,
-    1.7825446176591295
+    -1.6994777521002546,
+    2.338893273987729
    ],
-   "started at": 90.77163686238774
+   "started at": 91.3279287618362
   },
-  "agrees": 5,
-  "of": 7,
+  "agrees": 4,
+  "of": 6,
   "factors": {
    "each": {
     "every stay in the danger spot": {
-     "stays": 165,
-     "one dies": 12.121212121212121,
+     "stays": 154,
+     "one dies": 12.337662337662337,
      "range": [
-      8.180076628352491,
-      16.57619047619047
+      7.926829268292683,
+      16.875405844155843
      ],
-     "two or more within 60 s": 7.878787878787878,
-     "kills": 3.0545454545454547,
-     "NPCs": 1.503030303030303,
-     "win points 90": 1.161618487185154,
-     "win points": 0.2646276632797496,
+     "two or more within 60 s": 7.142857142857142,
+     "kills": 3.116883116883117,
+     "NPCs": 1.5324675324675325,
+     "win points 90": 1.1787958227501547,
+     "win points": 0.3339276439067146,
      "win range": [
-      -1.4617832274195273,
-      1.7825446176591295
+      -1.6994777521002546,
+      2.338893273987729
      ],
-     "started at": 90.77163686238774
+     "started at": 91.3279287618362
     },
     "morale 30 or more under theirs (the eight summed)": {
-     "stays": 5,
+     "stays": 4,
      "deaths_60": [
       1,
-      7,
       0,
       4,
       0
      ]
     },
     "  morale not behind": {
-     "stays": 160,
-     "one dies": 11.25,
-     "range": [
-      6.875000000000001,
-      15.574732887166837
-     ],
-     "two or more within 60 s": 6.875000000000001,
-     "kills": 3.0875,
-     "NPCs": 1.525,
-     "win points 90": 0.8766978146344012,
-     "win points": 0.04621474588690635,
-     "win range": [
-      -1.7246812093634085,
-      1.7353926059328806
-     ],
-     "started at": 92.54072159507014
-    },
-    "the stand not held": {
-     "stays": 23,
-     "one dies": 26.08695652173913,
-     "range": [
-      9.502164502164504,
-      45.83333333333333
-     ],
-     "two or more within 60 s": 21.73913043478261,
-     "kills": 2.5217391304347827,
-     "NPCs": 0.8695652173913043,
-     "win points 90": -2.1517391636908227,
-     "win points": -8.387110576639179,
-     "win range": [
-      -16.50587965928301,
-      0.622844668959937
-     ],
-     "started at": 76.509696106031
-    },
-    "  the stand held": {
-     "stays": 142,
-     "one dies": 9.859154929577464,
-     "range": [
-      5.551750380517504,
-      13.88888888888889
-     ],
-     "two or more within 60 s": 5.633802816901409,
-     "kills": 3.140845070422535,
-     "NPCs": 1.6056338028169015,
-     "win points 90": 1.6982890926087275,
-     "win points": 1.66596554721028,
-     "win range": [
-      0.432753205698245,
-      2.7670394743379787
-     ],
-     "started at": 93.0816695201075
-    },
-    "the res of 12:00 or later (recorded, not counted: R-616)": {
-     "stays": 75,
+     "stays": 150,
      "one dies": 12.0,
      "range": [
-      6.325158227848101,
-      19.12066881547139
+      7.480465159036588,
+      17.123287671232877
      ],
-     "two or more within 60 s": 10.666666666666668,
-     "kills": 2.1466666666666665,
-     "NPCs": 1.1333333333333333,
-     "win points 90": 1.3706273850119157,
-     "win points": -0.5242091439943258,
+     "two or more within 60 s": 6.666666666666667,
+     "kills": 3.14,
+     "NPCs": 1.5466666666666666,
+     "win points 90": 0.833116002710431,
+     "win points": -0.03097777908770638,
      "win range": [
-      -4.277804888449076,
-      2.4766387591538273
+      -1.8667860653770654,
+      1.8682850971542426
      ],
-     "started at": 87.49079350563291
+     "started at": 92.76737899380453
+    },
+    "the stand not held": {
+     "stays": 22,
+     "one dies": 27.27272727272727,
+     "range": [
+      9.523809523809524,
+      47.82608695652174
+     ],
+     "two or more within 60 s": 22.727272727272727,
+     "kills": 2.590909090909091,
+     "NPCs": 0.9090909090909091,
+     "win points 90": -2.4219016237614626,
+     "win points": -9.011247322879369,
+     "win range": [
+      -19.506989565640932,
+      0.8398752293044689
+     ],
+     "started at": 75.74619791669951
+    },
+    "  the stand held": {
+     "stays": 132,
+     "one dies": 9.848484848484848,
+     "range": [
+      5.745403677058354,
+      14.291125541125535
+     ],
+     "two or more within 60 s": 4.545454545454546,
+     "kills": 3.2045454545454546,
+     "NPCs": 1.6363636363636365,
+     "win points 90": 1.7789120638354243,
+     "win points": 1.891456805037729,
+     "win range": [
+      0.5277074896725631,
+      3.1841493475281246
+     ],
+     "started at": 93.9248839026923
+    },
+    "the res of 12:00 or later (recorded, not counted: R-616)": {
+     "stays": 70,
+     "one dies": 11.428571428571429,
+     "range": [
+      5.555555555555555,
+      17.142857142857142
+     ],
+     "two or more within 60 s": 8.571428571428571,
+     "kills": 2.2285714285714286,
+     "NPCs": 1.1857142857142857,
+     "win points 90": 1.37589910045072,
+     "win points": -0.37633448482385184,
+     "win range": [
+      -3.562714187251337,
+      2.9784425718741603
+     ],
+     "started at": 88.80610051205356
     },
     "  before 12:00": {
-     "stays": 90,
-     "one dies": 12.222222222222221,
+     "stays": 84,
+     "one dies": 13.095238095238097,
      "range": [
-      6.448181194234729,
-      18.88888888888889
+      7.138655462184874,
+      19.753086419753085
      ],
-     "two or more within 60 s": 5.555555555555555,
-     "kills": 3.811111111111111,
-     "NPCs": 1.8111111111111111,
-     "win points 90": 0.9874444056628522,
-     "win points": 0.921991669341479,
+     "two or more within 60 s": 5.952380952380952,
+     "kills": 3.857142857142857,
+     "NPCs": 1.8214285714285714,
+     "win points 90": 1.0145430913330167,
+     "win points": 0.9258127511821871,
      "win range": [
-      -0.7424989574093709,
-      2.39565600205656
+      -1.072078142870468,
+      2.6058677991055696
      ],
-     "started at": 93.50567299301672
+     "started at": 93.4294523033217
     }
    },
    "against": {
     "neither": {
-     "stays": 139,
-     "one dies": 9.352517985611511,
+     "stays": 130,
+     "one dies": 10.0,
      "range": [
-      5.517241379310345,
-      13.535714285714285
+      6.106870229007633,
+      14.285714285714285
      ],
-     "two or more within 60 s": 5.0359712230215825,
-     "kills": 3.1510791366906474,
-     "NPCs": 1.6258992805755397,
-     "win points 90": 1.4311940876754388,
-     "win points": 1.402572818735731,
+     "two or more within 60 s": 4.615384615384616,
+     "kills": 3.2,
+     "NPCs": 1.646153846153846,
+     "win points 90": 1.4391467507375673,
+     "win points": 1.4460482098197802,
      "win range": [
-      0.13510062005045637,
-      2.3889831844093474
+      -0.018346115703094117,
+      2.470428305036159
      ],
-     "started at": 94.01998110295142
+     "started at": 94.38743146539699
     },
     "one": {
-     "stays": 24,
-     "one dies": 25.0,
+     "stays": 22,
+     "one dies": 22.727272727272727,
      "range": [
-      9.090909090909092,
-      41.69871794871792
+      5.0,
+      41.66666666666667
      ],
-     "two or more within 60 s": 20.833333333333336,
-     "kills": 2.6666666666666665,
-     "NPCs": 0.8333333333333334,
-     "win points 90": -0.6851356200761843,
-     "win points": -6.081407356782019,
+     "two or more within 60 s": 18.181818181818183,
+     "kills": 2.8181818181818183,
+     "NPCs": 0.9090909090909091,
+     "win points 90": -0.6542891981330388,
+     "win points": -5.9521319614235715,
      "win range": [
-      -16.385570165422216,
-      4.764398395132248
+      -16.48950190874119,
+      4.639318967741349
      ],
-     "started at": 78.60657418524961
+     "started at": 80.56633378285673
     },
     "both": {
      "stays": 2,
@@ -1401,106 +1374,106 @@
      ]
     },
     "one or both": {
-     "stays": 26,
-     "one dies": 26.923076923076923,
+     "stays": 24,
+     "one dies": 25.0,
      "range": [
-      11.538461538461538,
-      44.44444444444444
+      9.090909090909092,
+      42.30769230769231
      ],
-     "two or more within 60 s": 23.076923076923077,
-     "kills": 2.5384615384615383,
-     "NPCs": 0.8461538461538461,
-     "win points 90": -0.27957414620521476,
-     "win points": -5.819002206273382,
+     "two or more within 60 s": 20.833333333333336,
+     "kills": 2.6666666666666665,
+     "NPCs": 0.9166666666666666,
+     "win points 90": -0.23143837051499627,
+     "win points": -5.690058754789057,
      "win range": [
-      -14.16018032500002,
-      3.334446350373176
+      -14.934477223256762,
+      3.9157849463074452
      ],
-     "started at": 73.40548880706652
+     "started at": 74.75562245088194
     }
    },
    "checks": {
     "E1 with morale 30 or more under theirs (the eight summed) a player dies of the res more often": {
      "n": [
-      5,
-      160
+      4,
+      150
      ],
      "reads": "too few"
     },
     "E2 ... and the stay is worse off three minutes on": {
      "n": [
-      5,
-      160
+      4,
+      150
      ],
      "reads": "too few"
     },
     "E3 with the stand not held a player dies of the res more often": {
      "n": [
-      23,
-      142
+      22,
+      132
      ],
      "reads": "too few"
     },
     "E4 ... and the stay is worse off three minutes on": {
      "n": [
-      23,
-      142
+      22,
+      132
      ],
      "reads": "too few"
     },
     "E5 with the res of 12:00 or later (recorded, not counted: R-616) a player dies of the res more often": {
-     "first": 0.12,
-     "second": 0.12222222222222222,
-     "difference": -0.0022222222222222227,
+     "first": 0.11428571428571428,
+     "second": 0.13095238095238096,
+     "difference": -0.016666666666666677,
      "range": [
-      -0.08341717368895328,
-      0.08140220507145751
+      -0.09754800672396013,
+      0.07766503090943852
      ],
      "n": [
-      75,
-      90
+      70,
+      84
      ],
      "reads": "not clear"
     },
     "E6 ... and the stay is worse off three minutes on": {
-     "first": -0.5242091439943258,
-     "second": 0.921991669341479,
-     "difference": -1.4462008133358049,
+     "first": -0.37633448482385184,
+     "second": 0.9258127511821871,
+     "difference": -1.3021472360060389,
      "range": [
-      -5.143810576534178,
-      1.965348423465145
+      -5.210171819974878,
+      2.3568338947888274
      ],
      "n": [
-      75,
-      90
+      70,
+      84
      ],
      "reads": "not clear"
     },
     "E7 with morale behind or the stand not held a player dies of the res more often than with neither": {
      "n": [
-      26,
-      139
+      24,
+      130
      ],
      "reads": "too few"
     },
     "E8 ... and two or more die within 60 s more often": {
      "n": [
-      26,
-      139
+      24,
+      130
      ],
      "reads": "too few"
     },
     "E9 ... and the stay is worse off three minutes on": {
      "n": [
-      26,
-      139
+      24,
+      130
      ],
      "reads": "too few"
     },
     "E10 with both against it the stay is worse off three minutes on than with one or neither": {
      "n": [
       2,
-      163
+      152
      ],
      "reads": "too few"
     }
@@ -1509,192 +1482,192 @@
   "death_cost": {
    "as_it_fell": {
     "nobody dies": {
-     "stays": 138,
-     "matches": 116,
-     "started at": 94.03452758820798,
-     "win points 90": 2.4576033555096193,
-     "win points": 1.7400014137984177,
+     "stays": 129,
+     "matches": 108,
+     "started at": 94.27871170401826,
+     "win points 90": 2.453462714081931,
+     "win points": 1.6208742207672673,
      "win range": [
-      -0.1585874252284664,
-      3.611034810185772
+      -0.5974918295730647,
+      3.629701690476448
      ],
-     "won": 92.02898550724638,
-     "kills": 3.217391304347826,
-     "NPCs": 1.5724637681159421
+     "won": 92.24806201550388,
+     "kills": 3.2635658914728682,
+     "NPCs": 1.5968992248062015
     },
     "one dies": {
      "stays": 14,
      "matches": 14,
-     "started at": 86.23537997624598,
-     "win points 90": 0.9053832439956292,
-     "win points": -0.8035901581508352,
+     "started at": 86.19432663664611,
+     "win points 90": 0.933836576562413,
+     "win points": -0.7852750621789466,
      "win range": [
-      -3.07869883566262,
-      1.2087775804397118
+      -3.084392511792772,
+      1.2350520963243534
      ],
      "won": 85.71428571428571,
      "kills": 3.142857142857143,
      "NPCs": 1.7142857142857142
     },
     "two or more die": {
-     "stays": 13,
-     "matches": 12,
-     "started at": 61.019996573371635,
-     "win points 90": -12.319813699285836,
-     "win points": -14.246643726839327,
+     "stays": 11,
+     "matches": 10,
+     "started at": 63.256967871942884,
+     "win points 90": -13.457804134992635,
+     "win points": -13.334006040621652,
      "win range": [
-      -24.366218323063293,
-      -6.073131952744556
+      -26.180692126124146,
+      -4.059697938300663
      ],
-     "won": 61.53846153846154,
-     "kills": 1.2307692307692308,
-     "NPCs": 0.5384615384615384
+     "won": 72.72727272727273,
+     "kills": 1.3636363636363635,
+     "NPCs": 0.5454545454545454
     },
     "one death against none": {
-     "difference": -2.543591571949253,
+     "difference": -2.406149282946214,
      "range": [
-      -5.219724920418177,
-      0.0803264946544469
+      -4.988690422080105,
+      0.3774856025203917
      ],
      "n": [
       14,
-      138
+      129
      ]
     },
     "two or more against none": {
-     "difference": -15.986645140637744,
+     "difference": -14.954880261388919,
      "range": [
-      -26.197456782728164,
-      -7.513583063936718
+      -26.184616934078846,
+      -4.823272951566734
      ],
      "n": [
-      13,
-      138
+      11,
+      129
      ]
     },
     "one or more against none": {
-     "difference": -9.016172919836306,
+     "difference": -7.927590913461005,
      "range": [
-      -14.530428062864837,
-      -4.189436150376877
+      -14.33838974790857,
+      -3.070417546314789
      ],
      "n": [
-      27,
-      138
+      25,
+      129
      ]
     },
     "one or more against none, 90 s on": {
-     "difference": -7.91990752864951,
+     "difference": -7.851948050603738,
      "range": [
-      -13.239336285644546,
-      -3.097434894632272
+      -14.109104506031104,
+      -2.857778544179076
      ],
      "n": [
-      27,
-      138
+      25,
+      129
      ]
     },
     "one death, level": {
-     "difference": -5.842031567651552,
+     "difference": -3.074840196957083,
      "range": [
-      -12.195130879709364,
-      0.08235049054389752
+      -6.923433480943156,
+      0.14291248117120342
      ],
      "n": 14,
-     "started at": 86.23537997624598
+     "started at": 86.19432663664611
     },
     "two or more, level": {
-     "difference": -15.856441352023044,
+     "difference": -14.326127925916687,
      "range": [
-      -25.4007252317504,
-      -7.866727672279894
+      -26.429568206049044,
+      -5.229631570316709
      ],
-     "n": 13,
-     "started at": 61.019996573371635
+     "n": 11,
+     "started at": 63.256967871942884
     },
     "one or more, level": {
-     "difference": -10.66378442679338,
+     "difference": -8.025406797699308,
      "range": [
-      -15.825231700608457,
-      -5.183141649613074
+      -13.403791018528118,
+      -3.367362049073016
      ],
-     "n": 27,
-     "started at": 74.09463981930647
+     "n": 25,
+     "started at": 76.10188878017671
     }
    },
    "price": {
     "one death": {
-     "mean": -1.3792837477580762,
-     "from": -4.2383281674405415,
-     "to": -0.09481737690975711
+     "mean": -1.2672790034827621,
+     "from": -4.071689447089499,
+     "to": -0.09166520084778805
     },
     "two deaths": {
-     "mean": -2.935259046509777,
-     "from": -9.025269357812034,
-     "to": -0.21539451906273047
+     "mean": -2.6968345480282743,
+     "from": -8.632198806192255,
+     "to": -0.20851557632947654
     },
     "a kill": {
-     "mean": 1.2161007549947602,
-     "from": 0.0743353337518804,
-     "to": 4.164703694402138
+     "mean": 1.1174322925907074,
+     "from": 0.07176217541040586,
+     "to": 3.9147142127984993
     },
     "a pit NPC": {
-     "mean": 0.9203564313379546,
-     "from": 0.05205545636981059,
-     "to": 2.9579344722983176
+     "mean": 0.9071205258354504,
+     "from": 0.051222129813960356,
+     "to": 2.9198176609695854
     },
     "by_chance": {
      "its chance of winning under 50%": {
-      "stays": 7,
-      "one death": -3.3614406276401367,
-      "two deaths": -6.361840126532007,
-      "a kill": 3.70297977241973,
-      "a pit NPC": 2.947870717457716
+      "stays": 6,
+      "one death": -3.2000534569282877,
+      "two deaths": -6.109619209812744,
+      "a kill": 3.4661522950261507,
+      "a pit NPC": 3.0304782052815944
      },
      "50 to 75%": {
-      "stays": 12,
-      "one death": -5.57476619695774,
-      "two deaths": -11.429656357490012,
-      "a kill": 5.170026355703457,
-      "a pit NPC": 3.6754080282150077
+      "stays": 10,
+      "one death": -5.372019274068419,
+      "two deaths": -10.995969495093078,
+      "a kill": 5.00679485252972,
+      "a pit NPC": 3.851890944848834
      },
      "75 to 90%": {
-      "stays": 16,
-      "one death": -3.3768445162907295,
-      "two deaths": -7.274863731134063,
-      "a kill": 2.8777903198817962,
-      "a pit NPC": 2.2679800143981392
+      "stays": 14,
+      "one death": -3.302065793293542,
+      "two deaths": -7.082966273787602,
+      "a kill": 2.839474495634723,
+      "a pit NPC": 2.370814259854805
      },
      "90% or more": {
-      "stays": 130,
-      "one death": -0.6394232874035154,
-      "two deaths": -1.4325474292335694,
-      "a kill": 0.5126984983126699,
-      "a pit NPC": 0.3910087659969862
+      "stays": 124,
+      "one death": -0.6129962253869506,
+      "two deaths": -1.3672063093025855,
+      "a kill": 0.495702159876038,
+      "a pit NPC": 0.40164018274608226
      }
     }
    },
    "weighed": {
-    "kills": 3.0545454545454547,
-    "kills worth": 2.4906593192790436,
-    "own deaths": 0.4484848484848485,
-    "deaths cost": -1.1121809192849335,
-    "npcs": 1.503030303030303,
-    "own npcs": 0.2606060606060606
+    "kills": 3.116883116883117,
+    "kills worth": 2.384178696494757,
+    "own deaths": 0.4090909090909091,
+    "deaths cost": -0.8981315902922838,
+    "npcs": 1.5324675324675325,
+    "own npcs": 0.24675324675324675
    }
   },
   "thirds": {
    "chance": [
-    95.04137176082361,
-    98.66201271505653
+    95.19966194834369,
+    98.75087563390176
    ],
    "gap": [
-    177.33333333333334,
-    456.33333333333337
+    178.0,
+    461.0000000000001
    ],
    "their_morale": [
     -120.0,
-    -70.33333333333331
+    -71.0
    ],
    "own_morale": [
     70.0,
@@ -1702,486 +1675,159 @@
    ],
    "dm": [
     125.0,
-    196.33333333333334
+    200.0
    ],
    "e_health": [
     90.0,
-    94.33333333333334
+    95.0
    ]
   },
   "reading": {
    "K": 30,
    "read": {
-    "the stay costs": 39,
-    "the stay pays": 77,
-    "no clear reading": 49
+    "the stay costs": 40,
+    "no clear reading": 36,
+    "the stay pays": 78
    },
-   "stays": 165,
+   "stays": 154,
    "the stay pays": {
-    "stays": 77,
-    "one dies": 11.688311688311687,
-    "two or more within 60 s": 7.792207792207792,
-    "win points": 1.152715407425811,
-    "started at": 95.0841920590775
+    "stays": 78,
+    "one dies": 11.538461538461538,
+    "two or more within 60 s": 6.41025641025641,
+    "win points": 1.8283272263761638,
+    "started at": 94.97994207718905
    },
    "no clear reading": {
-    "stays": 49,
-    "one dies": 8.16326530612245,
-    "two or more within 60 s": 6.122448979591836,
-    "win points": 3.2160038295178826,
-    "started at": 85.56920207261741
+    "stays": 36,
+    "one dies": 11.11111111111111,
+    "two or more within 60 s": 5.555555555555555,
+    "win points": 2.318242920386341,
+    "started at": 84.98032145780513
    },
    "the stay costs": {
-    "stays": 39,
-    "one dies": 17.94871794871795,
-    "two or more within 60 s": 10.256410256410255,
-    "win points": -5.196915630179615,
-    "started at": 88.79349723555785
+    "stays": 40,
+    "one dies": 15.0,
+    "two or more within 60 s": 10.0,
+    "win points": -4.366035290740373,
+    "started at": 89.91934937052608
    },
-   "worst_third_under": -0.37575016324971106,
+   "worst_third_under": -0.5137005237274388,
    "read_worst": [
     {
      "rid": "512d445f-03eb-56ea-a9ed-6b8f596f7c57",
      "team": "One",
      "t": 720,
-     "worth": -26.27482138176605,
+     "worth": -21.09849995316549,
      "deaths": 4,
      "deaths_60": 4,
-     "then": -5.855462571173465
+     "then": -6.120091303161762
     },
     {
      "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
      "team": "Men",
      "t": 600,
-     "worth": -18.37160881492085,
+     "worth": -19.581563646809187,
      "deaths": 2,
      "deaths_60": 2,
-     "then": -20.318497798449187
+     "then": -20.14140831847937
     },
     {
      "rid": "e7a93c30-8c9d-527f-a080-465c38c75136",
      "team": "Team",
      "t": 720,
-     "worth": -16.27510579143408,
+     "worth": -17.91732705344491,
      "deaths": 0,
      "deaths_60": 0,
-     "then": 1.0992351053423
-    },
-    {
-     "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
-     "team": "cope",
-     "t": 840,
-     "worth": -16.153980981410015,
-     "deaths": 0,
-     "deaths_60": 1,
-     "then": -0.010620428938279414
+     "then": 1.1948683789178127
     },
     {
      "rid": "17662751-a293-59b0-a656-6e1f3c2bad73",
      "team": "hold",
      "t": 720,
-     "worth": -12.30096263863663,
+     "worth": -14.529266825882676,
      "deaths": 0,
      "deaths_60": 0,
-     "then": 0.2140776644125486
+     "then": 0.21590792652563806
+    },
+    {
+     "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+     "team": "cope",
+     "t": 840,
+     "worth": -14.192280702061653,
+     "deaths": 0,
+     "deaths_60": 1,
+     "then": -0.012614090819018653
     },
     {
      "rid": "7cb3ef17-7a51-54de-aa0f-2b41f2bd6f9e",
      "team": "Fun",
      "t": 840,
-     "worth": -11.771291910671183,
+     "worth": -11.08861963429114,
      "deaths": 3,
      "deaths_60": 3,
-     "then": -75.22915273864874
+     "then": -75.17368894441438
     },
     {
-     "rid": "418cf874-f817-523d-a810-56c7498bb69e",
-     "team": "cope",
-     "t": 1080,
-     "worth": -10.717450389740533,
+     "rid": "6acf4b9e-51f6-5596-a208-d4ebaf5e2539",
+     "team": "Apes",
+     "t": 1560,
+     "worth": -10.570336359088602,
      "deaths": 0,
      "deaths_60": 0,
-     "then": 3.668829221310177
+     "then": -94.90145610631242
     },
     {
-     "rid": "19f38ea6-59d3-5264-a5a1-8ae0fea2e640",
-     "team": "hook",
-     "t": 600,
-     "worth": -10.459900600328705,
-     "deaths": 2,
-     "deaths_60": 5,
-     "then": -17.133379980825293
+     "rid": "0ab1d6cd-09aa-503b-ad34-cdfc570a52b0",
+     "team": "hold",
+     "t": 1200,
+     "worth": -10.252233771055709,
+     "deaths": 0,
+     "deaths_60": 0,
+     "then": 0.5072751308340284
     },
     {
      "rid": "6acf4b9e-51f6-5596-a208-d4ebaf5e2539",
      "team": "Apes",
      "t": 1440,
-     "worth": -10.30102672719645,
+     "worth": -10.04339577504871,
      "deaths": 0,
      "deaths_60": 0,
-     "then": 0.20994600503502214
+     "then": 0.11304966763850954
     },
     {
-     "rid": "6acf4b9e-51f6-5596-a208-d4ebaf5e2539",
-     "team": "Apes",
-     "t": 1560,
-     "worth": -10.129558357694647,
-     "deaths": 0,
-     "deaths_60": 0,
-     "then": -95.28668508367562
+     "rid": "19f38ea6-59d3-5264-a5a1-8ae0fea2e640",
+     "team": "hook",
+     "t": 600,
+     "worth": -9.940947690498131,
+     "deaths": 2,
+     "deaths_60": 5,
+     "then": -18.7628651518604
     },
     {
-     "rid": "c63abf8c-fada-5522-a0ee-60a14882b18a",
-     "team": "MBP",
-     "t": 240,
-     "worth": -9.136439606566308,
+     "rid": "e14d826d-1c32-5bea-a5fc-d8a72142447e",
+     "team": "Dz",
+     "t": 480,
+     "worth": -9.903442149436204,
      "deaths": 0,
-     "deaths_60": 0,
-     "then": 6.814048698065466
+     "deaths_60": 1,
+     "then": -15.894877100209614
     },
     {
      "rid": "8684826a-4ce8-59cb-a5f9-d7bf81307491",
      "team": "Dz",
      "t": 1560,
-     "worth": -9.046233281477901,
+     "worth": -9.00607363127806,
      "deaths": 0,
      "deaths_60": 0,
-     "then": 1.0154665636291638
+     "then": 1.1243192661177681
     }
    ],
    "at_40_s": {
-    "stayed": 98,
+    "stayed": 90,
     "fell out": 2
    }
   },
   "calls": [
-   {
-    "rid": "3b7bfeac-18e1-5599-af30-b175eeb2ff1e",
-    "date": "2026-09-02",
-    "teams": [
-     "yM",
-     "hook"
-    ],
-    "map": "Corrupted Isle",
-    "length_s": 1546,
-    "team": "hook",
-    "res": 1440,
-    "call": "stayed through the res",
-    "n": 8,
-    "past_shrine": 8,
-    "npcs_hitting": 5,
-    "taken": 537,
-    "morale": -58,
-    "stand": true,
-    "late": true,
-    "against": 1,
-    "deaths_30": 4,
-    "deaths_60": 7,
-    "kills_90": 1,
-    "npcs_90": 0,
-    "started_at": 19.53292060866344,
-    "win_points_180": -19.53292060866344,
-    "monk_energy": null,
-    "sentence": "hook had a 20% chance of winning and stayed through yM's base res of 24:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 537 damage a player in the minute before), with morale 58 under theirs against the stay; it took 7 deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on lost 20 points of its chance of winning."
-   },
-   {
-    "rid": "418cf874-f817-523d-a810-56c7498bb69e",
-    "date": "2026-09-02",
-    "teams": [
-     "cope",
-     "Crew"
-    ],
-    "map": "Corrupted Isle",
-    "length_s": 1312,
-    "team": "cope",
-    "res": 1080,
-    "call": "stayed through the res",
-    "n": 5,
-    "past_shrine": 5,
-    "npcs_hitting": 2,
-    "taken": 370,
-    "morale": 165,
-    "stand": false,
-    "late": true,
-    "against": 1,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 1,
-    "npcs_90": 0,
-    "started_at": 95.22149888416392,
-    "win_points_180": 3.668829221310177,
-    "monk_energy": null,
-    "sentence": "cope had a 95% chance of winning and stayed through Crew's base res of 18:00 in the danger zone (5 of 5 past their res shrine, 2 NPCs on them, 370 damage a player in the minute before), with the stand not held against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 4 points of its chance of winning."
-   },
-   {
-    "rid": "1569ee0e-5d88-5c1e-aa96-5f092be5ff7a",
-    "date": "2026-09-03",
-    "teams": [
-     "DMG",
-     "DUM"
-    ],
-    "map": "Corrupted Isle",
-    "length_s": 526,
-    "team": "DMG",
-    "res": 480,
-    "call": "stayed through the res",
-    "n": 8,
-    "past_shrine": 5,
-    "npcs_hitting": 2,
-    "taken": 496,
-    "morale": 120,
-    "stand": true,
-    "late": false,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 7,
-    "npcs_90": 1,
-    "started_at": 98.67559569125302,
-    "win_points_180": 1.3244043087469848,
-    "monk_energy": null,
-    "sentence": "DMG had a 99% chance of winning and stayed through DUM's base res of 8:00 in the danger zone (5 of 8 past their res shrine, 2 NPCs on them, 496 damage a player in the minute before), with nothing against the stay; it took no deaths within 60 s of the res, got 7 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
-   },
-   {
-    "rid": "62c3fad6-2ebb-5a65-ae51-186c08822dc4",
-    "date": "2026-09-03",
-    "teams": [
-     "xxx",
-     "NwAy"
-    ],
-    "map": "Corrupted Isle",
-    "length_s": 1295,
-    "team": "NwAy",
-    "res": 840,
-    "call": "stayed through the res",
-    "n": 7,
-    "past_shrine": 7,
-    "npcs_hitting": 4,
-    "taken": 524,
-    "morale": 185,
-    "stand": true,
-    "late": true,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 0,
-    "npcs_90": 0,
-    "started_at": 89.93572818916935,
-    "win_points_180": -0.8975490516690554,
-    "monk_energy": {
-     "mean": 67.5,
-     "low": 66.0,
-     "n": 2
-    },
-    "sentence": "NwAy had a 90% chance of winning and stayed through xxx's base res of 14:00 in the danger zone (7 of 7 past their res shrine, 4 NPCs on them, 524 damage a player in the minute before, its monks at 68 on average, the lowest at 66), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 1 point of its chance of winning."
-   },
-   {
-    "rid": "a0ff75fb-4523-5e2b-a8cf-77ea558c1c7a",
-    "date": "2026-09-03",
-    "teams": [
-     "Apes",
-     "Free"
-    ],
-    "map": "Isle of Solitude",
-    "length_s": 343,
-    "team": "Apes",
-    "res": 240,
-    "call": "stayed through the res",
-    "n": 7,
-    "past_shrine": 7,
-    "npcs_hitting": 3,
-    "taken": 579,
-    "morale": 169,
-    "stand": true,
-    "late": false,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 7,
-    "npcs_90": 3,
-    "started_at": 96.61865419605071,
-    "win_points_180": 3.381345803949287,
-    "monk_energy": null,
-    "sentence": "Apes had a 97% chance of winning and stayed through Free's base res of 4:00 in the danger zone (7 of 7 past their res shrine, 3 NPCs on them, 579 damage a player in the minute before), with nothing against the stay; it took no deaths within 60 s of the res, got 7 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
-   },
-   {
-    "rid": "c6832848-d4ce-5825-a8ed-1705b3e830ee",
-    "date": "2026-09-03",
-    "teams": [
-     "fM",
-     "Rudi"
-    ],
-    "map": "Isle of Solitude",
-    "length_s": 800,
-    "team": "Rudi",
-    "res": 480,
-    "call": "stayed through the res",
-    "n": 8,
-    "past_shrine": 8,
-    "npcs_hitting": 5,
-    "taken": 486,
-    "morale": 101,
-    "stand": true,
-    "late": false,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 3,
-    "npcs_90": 2,
-    "started_at": 97.4286150706095,
-    "win_points_180": 2.5301050936240688,
-    "monk_energy": null,
-    "sentence": "Rudi had a 97% chance of winning and stayed through fM's base res of 8:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 486 damage a player in the minute before), with nothing against the stay; it took no deaths within 60 s of the res, got 3 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
-   },
-   {
-    "rid": "c6832848-d4ce-5825-a8ed-1705b3e830ee",
-    "date": "2026-09-03",
-    "teams": [
-     "fM",
-     "Rudi"
-    ],
-    "map": "Isle of Solitude",
-    "length_s": 800,
-    "team": "Rudi",
-    "res": 600,
-    "call": "stayed through the res",
-    "n": 8,
-    "past_shrine": 8,
-    "npcs_hitting": 2,
-    "taken": 343,
-    "morale": 306,
-    "stand": true,
-    "late": false,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 2,
-    "npcs_90": 1,
-    "started_at": 99.89464615502294,
-    "win_points_180": 0.09490001344201193,
-    "monk_energy": null,
-    "sentence": "Rudi had a 100% chance of winning and stayed through fM's base res of 10:00 in the danger zone (8 of 8 past their res shrine, 2 NPCs on them, 343 damage a player in the minute before), with nothing against the stay; it took no deaths within 60 s of the res, got 2 kills in 90 s, and three minutes on its chance of winning did not move."
-   },
-   {
-    "rid": "fe3fd3d2-4563-5379-a08b-d24301c206a5",
-    "date": "2026-09-04",
-    "teams": [
-     "Book",
-     "Crew"
-    ],
-    "map": "Isle of Weeping Stone",
-    "length_s": 1334,
-    "team": "Book",
-    "res": 360,
-    "call": "stayed through the res",
-    "n": 6,
-    "past_shrine": 6,
-    "npcs_hitting": 2,
-    "taken": 624,
-    "morale": 125,
-    "stand": true,
-    "late": false,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 0,
-    "npcs_90": 0,
-    "started_at": 79.94877368472434,
-    "win_points_180": -1.2564989592156683,
-    "monk_energy": {
-     "mean": 58.0,
-     "low": 50.0,
-     "n": 2
-    },
-    "sentence": "Book had an 80% chance of winning and stayed through Crew's base res of 6:00 in the danger zone (6 of 6 past their res shrine, 2 NPCs on them, 624 damage a player in the minute before, its monks at 58 on average, the lowest at 50), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 1 point of its chance of winning."
-   },
-   {
-    "rid": "2b13eea5-2968-5421-a481-60215131765d",
-    "date": "2026-09-05",
-    "teams": [
-     "DRKN",
-     "yM"
-    ],
-    "map": "Isle of Solitude",
-    "length_s": 685,
-    "team": "yM",
-    "res": 480,
-    "call": "stayed through the res",
-    "n": 7,
-    "past_shrine": 7,
-    "npcs_hitting": 3,
-    "taken": 640,
-    "morale": 185,
-    "stand": true,
-    "late": false,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 0,
-    "npcs_90": 3,
-    "started_at": 98.33925132846359,
-    "win_points_180": 0.906194222786727,
-    "monk_energy": null,
-    "sentence": "yM had a 98% chance of winning and stayed through DRKN's base res of 8:00 in the danger zone (7 of 7 past their res shrine, 3 NPCs on them, 640 damage a player in the minute before), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
-   },
-   {
-    "rid": "ad3f2125-a7f7-5a8b-af13-584abfc4384c",
-    "date": "2026-09-05",
-    "teams": [
-     "yM",
-     "Book"
-    ],
-    "map": "Corrupted Isle",
-    "length_s": 1693,
-    "team": "yM",
-    "res": 720,
-    "call": "stayed through the res",
-    "n": 8,
-    "past_shrine": 4,
-    "npcs_hitting": 3,
-    "taken": 419,
-    "morale": 30,
-    "stand": true,
-    "late": true,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 2,
-    "kills_90": 0,
-    "npcs_90": 1,
-    "started_at": 81.18069559923813,
-    "win_points_180": -19.27040234772841,
-    "monk_energy": null,
-    "sentence": "yM had an 81% chance of winning and stayed through Book's base res of 12:00 in the danger zone (4 of 8 past their res shrine, 3 NPCs on them, 419 damage a player in the minute before), with nothing against the stay; it took 2 deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 19 points of its chance of winning."
-   },
-   {
-    "rid": "ad3f2125-a7f7-5a8b-af13-584abfc4384c",
-    "date": "2026-09-05",
-    "teams": [
-     "yM",
-     "Book"
-    ],
-    "map": "Corrupted Isle",
-    "length_s": 1693,
-    "team": "Book",
-    "res": 960,
-    "call": "stayed through the res",
-    "n": 8,
-    "past_shrine": 8,
-    "npcs_hitting": 2,
-    "taken": 344,
-    "morale": 23,
-    "stand": true,
-    "late": true,
-    "against": 0,
-    "deaths_30": 0,
-    "deaths_60": 0,
-    "kills_90": 3,
-    "npcs_90": 1,
-    "started_at": 59.709656436740524,
-    "win_points_180": 24.053601213579178,
-    "monk_energy": null,
-    "sentence": "Book had a 60% chance of winning and stayed through yM's base res of 16:00 in the danger zone (8 of 8 past their res shrine, 2 NPCs on them, 344 damage a player in the minute before), with nothing against the stay; it took no deaths within 60 s of the res, got 3 kills in 90 s, and three minutes on gained 24 points of its chance of winning."
-   },
    {
     "rid": "8de08cc4-4baa-58dc-a6c9-fd22e4d4f04f",
     "date": "2026-09-06",
@@ -2206,8 +1852,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 1,
-    "started_at": 98.48528507796597,
-    "win_points_180": 1.2149600057567933,
+    "started_at": 98.43081487145037,
+    "win_points_180": 1.2401294270936836,
     "monk_energy": {
      "mean": 59.0,
      "low": 59.0,
@@ -2239,8 +1885,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 6,
-    "started_at": 99.71702780168178,
-    "win_points_180": 0.28297219831822096,
+    "started_at": 99.71577515179459,
+    "win_points_180": 0.2842248482054166,
     "monk_energy": {
      "mean": 47.5,
      "low": 39.0,
@@ -2272,8 +1918,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 0,
-    "started_at": 92.9566038992912,
-    "win_points_180": 6.743657789808244,
+    "started_at": 92.54740344882475,
+    "win_points_180": 7.120773937528446,
     "monk_energy": {
      "mean": 63.0,
      "low": 58.0,
@@ -2305,8 +1951,8 @@
     "deaths_60": 0,
     "kills_90": 6,
     "npcs_90": 5,
-    "started_at": 98.27148598581749,
-    "win_points_180": 1.728514014182514,
+    "started_at": 98.12288366187627,
+    "win_points_180": 1.87711633812373,
     "monk_energy": {
      "mean": 65.0,
      "low": 58.0,
@@ -2338,8 +1984,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 2,
-    "started_at": 98.76990799928453,
-    "win_points_180": 1.230092000715477,
+    "started_at": 98.78701923437289,
+    "win_points_180": 1.212980765627114,
     "monk_energy": {
      "mean": 39.7,
      "low": 24.0,
@@ -2371,14 +2017,14 @@
     "deaths_60": 1,
     "kills_90": 3,
     "npcs_90": 2,
-    "started_at": 48.28671599483314,
-    "win_points_180": -14.958474212697642,
+    "started_at": 49.50765646366116,
+    "win_points_180": -15.894877100209614,
     "monk_energy": {
      "mean": 60.0,
      "low": 60.0,
      "n": 1
     },
-    "sentence": "Dz had a 48% chance of winning and stayed through xxx's base res of 8:00 in the danger zone (5 of 5 past their res shrine, 7 NPCs on them, 584 damage a player in the minute before, its monks at 60 on average, the lowest at 60), with the stand not held against the stay; it took one death within 60 s of the res, got 3 kills in 90 s, and three minutes on lost 15 points of its chance of winning."
+    "sentence": "Dz had a 50% chance of winning and stayed through xxx's base res of 8:00 in the danger zone (5 of 5 past their res shrine, 7 NPCs on them, 584 damage a player in the minute before, its monks at 60 on average, the lowest at 60), with the stand not held against the stay; it took one death within 60 s of the res, got 3 kills in 90 s, and three minutes on lost 16 points of its chance of winning."
    },
    {
     "rid": "e906615a-ad2c-5e55-a65a-bbe6020cce4d",
@@ -2404,14 +2050,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 4,
-    "started_at": 88.07099014054714,
-    "win_points_180": 2.3215482108362218,
+    "started_at": 87.61181746104059,
+    "win_points_180": 2.5070597187322075,
     "monk_energy": {
      "mean": 53.5,
      "low": 50.0,
      "n": 2
     },
-    "sentence": "DMG had an 88% chance of winning and stayed through chic's base res of 4:00 in the danger zone (7 of 8 past their res shrine, 4 NPCs on them, 428 damage a player in the minute before, its monks at 54 on average, the lowest at 50), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
+    "sentence": "DMG had an 88% chance of winning and stayed through chic's base res of 4:00 in the danger zone (7 of 8 past their res shrine, 4 NPCs on them, 428 damage a player in the minute before, its monks at 54 on average, the lowest at 50), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
    },
    {
     "rid": "61e3a1c4-8842-5bcf-a12c-dc4d2da41770",
@@ -2437,8 +2083,8 @@
     "deaths_60": 0,
     "kills_90": 9,
     "npcs_90": 2,
-    "started_at": 99.85648908756235,
-    "win_points_180": 0.1435109124376499,
+    "started_at": 99.86169248929632,
+    "win_points_180": 0.13830751070368352,
     "monk_energy": {
      "mean": 61.5,
      "low": 56.5,
@@ -2470,8 +2116,8 @@
     "deaths_60": 5,
     "kills_90": 3,
     "npcs_90": 0,
-    "started_at": 0.9652853252497066,
-    "win_points_180": -0.9652853252497066,
+    "started_at": 1.162544290471556,
+    "win_points_180": -1.162544290471556,
     "monk_energy": {
      "mean": 69.0,
      "low": 69.0,
@@ -2503,14 +2149,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 86.63861706607481,
-    "win_points_180": 13.361382933925182,
+    "started_at": 86.39836561525543,
+    "win_points_180": 13.601634384744566,
     "monk_energy": {
      "mean": 61.3,
      "low": 50.0,
      "n": 3
     },
-    "sentence": "hook had an 87% chance of winning and stayed through Apes's base res of 26:00 in the danger zone (7 of 7 past their res shrine, 2 NPCs on them, 488 damage a player in the minute before, its monks at 61 on average, the lowest at 50), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 13 points of its chance of winning."
+    "sentence": "hook had an 86% chance of winning and stayed through Apes's base res of 26:00 in the danger zone (7 of 7 past their res shrine, 2 NPCs on them, 488 damage a player in the minute before, its monks at 61 on average, the lowest at 50), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 14 points of its chance of winning."
    },
    {
     "rid": "82c41cb9-ad64-5e28-a069-e533f94e0d6b",
@@ -2536,8 +2182,8 @@
     "deaths_60": 0,
     "kills_90": 8,
     "npcs_90": 2,
-    "started_at": 96.2690670313995,
-    "win_points_180": 3.7309329686004977,
+    "started_at": 96.40351566820526,
+    "win_points_180": 3.596484331794747,
     "monk_energy": {
      "mean": 61.0,
      "low": 50.0,
@@ -2569,14 +2215,14 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 2,
-    "started_at": 97.4373124209898,
-    "win_points_180": 2.5626875790102033,
+    "started_at": 97.61110635522418,
+    "win_points_180": 2.3888936447758136,
     "monk_energy": {
      "mean": 61.5,
      "low": 56.0,
      "n": 2
     },
-    "sentence": "Crew had a 97% chance of winning and stayed through EDGE's base res of 4:00 in the danger zone (4 of 6 past their res shrine, 2 NPCs on them, 451 damage a player in the minute before, its monks at 62 on average, the lowest at 56), with nothing against the stay; it took no deaths within 60 s of the res, got 3 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
+    "sentence": "Crew had a 98% chance of winning and stayed through EDGE's base res of 4:00 in the danger zone (4 of 6 past their res shrine, 2 NPCs on them, 451 damage a player in the minute before, its monks at 62 on average, the lowest at 56), with nothing against the stay; it took no deaths within 60 s of the res, got 3 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
    },
    {
     "rid": "43b3f8cd-15c5-5400-ad8f-5e57b2336a01",
@@ -2602,8 +2248,8 @@
     "deaths_60": 0,
     "kills_90": 9,
     "npcs_90": 3,
-    "started_at": 99.34493568425974,
-    "win_points_180": 0.6550643157402614,
+    "started_at": 99.37749197385044,
+    "win_points_180": 0.6225080261495597,
     "monk_energy": {
      "mean": 63.0,
      "low": 62.0,
@@ -2635,14 +2281,14 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 1,
-    "started_at": 56.835433875479566,
-    "win_points_180": 3.155030408559323,
+    "started_at": 58.28670951356991,
+    "win_points_180": 2.965007802130337,
     "monk_energy": {
      "mean": 59.0,
      "low": 59.0,
      "n": 1
     },
-    "sentence": "TFS had a 57% chance of winning and stayed through Book's base res of 12:00 in the danger zone (3 of 6 past their res shrine, 2 NPCs on them, 354 damage a player in the minute before, its monks at 59 on average, the lowest at 59), with nothing against the stay; it took no deaths within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
+    "sentence": "TFS had a 58% chance of winning and stayed through Book's base res of 12:00 in the danger zone (3 of 6 past their res shrine, 2 NPCs on them, 354 damage a player in the minute before, its monks at 59 on average, the lowest at 59), with nothing against the stay; it took no deaths within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
    },
    {
     "rid": "b2611ae9-afb9-5829-a97a-a9b81a7afc56",
@@ -2668,8 +2314,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 95.38465454852518,
-    "win_points_180": -1.8110672329570532,
+    "started_at": 95.47151518559632,
+    "win_points_180": -1.8307236753930867,
     "monk_energy": {
      "mean": 44.2,
      "low": 37.0,
@@ -2701,8 +2347,8 @@
     "deaths_60": 0,
     "kills_90": 7,
     "npcs_90": 1,
-    "started_at": 99.90277438947244,
-    "win_points_180": 0.09722561052756262,
+    "started_at": 99.89751807255716,
+    "win_points_180": 0.10248192744283235,
     "monk_energy": {
      "mean": 46.5,
      "low": 37.0,
@@ -2734,8 +2380,8 @@
     "deaths_60": 0,
     "kills_90": 8,
     "npcs_90": 2,
-    "started_at": 99.17328232208207,
-    "win_points_180": 0.8267176779179319,
+    "started_at": 99.1933513357269,
+    "win_points_180": 0.8066486642730908,
     "monk_energy": {
      "mean": 62.7,
      "low": 49.0,
@@ -2767,8 +2413,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 91.61616910925265,
-    "win_points_180": 4.043441956618765,
+    "started_at": 92.07277553425985,
+    "win_points_180": 3.774287570619439,
     "monk_energy": {
      "mean": 62.7,
      "low": 53.0,
@@ -2800,14 +2446,14 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 94.50126384312782,
-    "win_points_180": 2.588542448293474,
+    "started_at": 94.78551432135697,
+    "win_points_180": 2.329338383483881,
     "monk_energy": {
      "mean": 59.7,
      "low": 57.0,
      "n": 3
     },
-    "sentence": "Dz had a 95% chance of winning and stayed through Book's base res of 12:00 in the danger zone (7 of 7 past their res shrine, 4 NPCs on them, 891 damage a player in the minute before, its monks at 60 on average, the lowest at 57), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 3 points of its chance of winning."
+    "sentence": "Dz had a 95% chance of winning and stayed through Book's base res of 12:00 in the danger zone (7 of 7 past their res shrine, 4 NPCs on them, 891 damage a player in the minute before, its monks at 60 on average, the lowest at 57), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 2 points of its chance of winning."
    },
    {
     "rid": "c0f32eca-f1c2-58f3-af33-26573c782b3d",
@@ -2833,8 +2479,8 @@
     "deaths_60": 2,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 94.90569014914206,
-    "win_points_180": 1.9563414787722833,
+    "started_at": 95.32247207861637,
+    "win_points_180": 1.7491308889611479,
     "monk_energy": {
      "mean": 61.3,
      "low": 49.0,
@@ -2866,8 +2512,8 @@
     "deaths_60": 1,
     "kills_90": 7,
     "npcs_90": 1,
-    "started_at": 99.91828912265981,
-    "win_points_180": 0.08171087734019089,
+    "started_at": 99.91018022987713,
+    "win_points_180": 0.08981977012287867,
     "monk_energy": {
      "mean": 45.2,
      "low": 37.4,
@@ -2899,8 +2545,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 6,
-    "started_at": 99.85278319129898,
-    "win_points_180": 0.14721680870102283,
+    "started_at": 99.83467753194763,
+    "win_points_180": 0.1653224680523646,
     "monk_energy": {
      "mean": 61.0,
      "low": 55.0,
@@ -2932,8 +2578,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 98.66874061685581,
-    "win_points_180": 1.1440681204978098,
+    "started_at": 98.67021156273091,
+    "win_points_180": 1.1335637773875806,
     "monk_energy": {
      "mean": 42.5,
      "low": 38.4,
@@ -2965,8 +2611,8 @@
     "deaths_60": 0,
     "kills_90": 9,
     "npcs_90": 5,
-    "started_at": 99.45089026013308,
-    "win_points_180": 0.5491097398669265,
+    "started_at": 99.43675402287626,
+    "win_points_180": 0.5632459771237386,
     "monk_energy": {
      "mean": 65.8,
      "low": 62.0,
@@ -2998,8 +2644,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 89.38865129810739,
-    "win_points_180": 10.61134870189261,
+    "started_at": 89.44769086113403,
+    "win_points_180": 10.552309138865967,
     "monk_energy": {
      "mean": 42.9,
      "low": 42.8,
@@ -3031,8 +2677,8 @@
     "deaths_60": 0,
     "kills_90": 11,
     "npcs_90": 4,
-    "started_at": 99.76161831540495,
-    "win_points_180": 0.23838168459505704,
+    "started_at": 99.76380125441437,
+    "win_points_180": 0.23619874558562515,
     "monk_energy": {
      "mean": 46.0,
      "low": 41.0,
@@ -3064,8 +2710,8 @@
     "deaths_60": 1,
     "kills_90": 2,
     "npcs_90": 3,
-    "started_at": 99.66696241915682,
-    "win_points_180": 0.33303758084317625,
+    "started_at": 99.67885694117896,
+    "win_points_180": 0.32114305882103844,
     "monk_energy": {
      "mean": 59.2,
      "low": 50.5,
@@ -3097,8 +2743,8 @@
     "deaths_60": 0,
     "kills_90": 11,
     "npcs_90": 2,
-    "started_at": 98.63364997555804,
-    "win_points_180": 1.3663500244419535,
+    "started_at": 98.57848921647813,
+    "win_points_180": 1.4215107835218732,
     "monk_energy": {
      "mean": 61.0,
      "low": 61.0,
@@ -3130,14 +2776,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 1,
-    "started_at": 73.1796891575338,
-    "win_points_180": 1.9448973852628448,
+    "started_at": 73.34046405075344,
+    "win_points_180": 2.8676364884884786,
     "monk_energy": {
      "mean": 65.5,
      "low": 61.0,
      "n": 2
     },
-    "sentence": "SKT had a 73% chance of winning and stayed through NwAy's base res of 8:00 in the danger zone (7 of 8 past their res shrine, 5 NPCs on them, 323 damage a player in the minute before, its monks at 66 on average, the lowest at 61), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
+    "sentence": "SKT had a 73% chance of winning and stayed through NwAy's base res of 8:00 in the danger zone (7 of 8 past their res shrine, 5 NPCs on them, 323 damage a player in the minute before, its monks at 66 on average, the lowest at 61), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
    },
    {
     "rid": "8bb5f247-8c7e-5677-a6cd-c838e72a6a46",
@@ -3163,8 +2809,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 0,
-    "started_at": 99.55045035100694,
-    "win_points_180": 0.375189230889883,
+    "started_at": 99.53949171520325,
+    "win_points_180": 0.3767020130456489,
     "monk_energy": {
      "mean": 71.5,
      "low": 69.0,
@@ -3196,14 +2842,14 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 2,
-    "started_at": 88.157927232401,
-    "win_points_180": 0.4729596720573048,
+    "started_at": 88.60906923154275,
+    "win_points_180": 0.5574237284948325,
     "monk_energy": {
      "mean": 56.3,
      "low": 53.0,
      "n": 3
     },
-    "sentence": "DMG had an 88% chance of winning and stayed through chic's base res of 12:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 374 damage a player in the minute before, its monks at 56 on average, the lowest at 53), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on its chance of winning did not move."
+    "sentence": "DMG had an 89% chance of winning and stayed through chic's base res of 12:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 374 damage a player in the minute before, its monks at 56 on average, the lowest at 53), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 1 point of its chance of winning."
    },
    {
     "rid": "f42e3d5b-2071-56f5-a0b2-ddfbbaa5d47e",
@@ -3229,8 +2875,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 2,
-    "started_at": 62.44074175453189,
-    "win_points_180": 37.55925824546811,
+    "started_at": 61.53657143623734,
+    "win_points_180": 38.46342856376266,
     "monk_energy": {
      "mean": 65.7,
      "low": 63.0,
@@ -3262,8 +2908,8 @@
     "deaths_60": 1,
     "kills_90": 10,
     "npcs_90": 4,
-    "started_at": 94.54680557021346,
-    "win_points_180": 5.453194429786534,
+    "started_at": 94.64090909118764,
+    "win_points_180": 5.359090908812359,
     "monk_energy": {
      "mean": 66.0,
      "low": 64.0,
@@ -3295,8 +2941,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 4,
-    "started_at": 97.61017407907195,
-    "win_points_180": 2.389825920928046,
+    "started_at": 97.58052598091587,
+    "win_points_180": 2.4194740190841335,
     "monk_energy": {
      "mean": 66.5,
      "low": 66.0,
@@ -3328,8 +2974,8 @@
     "deaths_60": 1,
     "kills_90": 4,
     "npcs_90": 3,
-    "started_at": 99.20925380933927,
-    "win_points_180": 0.7907461906607294,
+    "started_at": 99.07423777513102,
+    "win_points_180": 0.9257622248689756,
     "monk_energy": {
      "mean": 47.3,
      "low": 37.0,
@@ -3361,14 +3007,14 @@
     "deaths_60": 0,
     "kills_90": 6,
     "npcs_90": 4,
-    "started_at": 91.22553283459834,
-    "win_points_180": 8.774467165401667,
+    "started_at": 91.71450994732466,
+    "win_points_180": 8.285490052675337,
     "monk_energy": {
      "mean": 52.2,
      "low": 35.0,
      "n": 3
     },
-    "sentence": "Men had a 91% chance of winning and stayed through xxx's base res of 6:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 788 damage a player in the minute before, its monks at 52 on average, the lowest at 35), with nothing against the stay; it took no deaths within 60 s of the res, got 6 kills in 90 s, and three minutes on gained 9 points of its chance of winning."
+    "sentence": "Men had a 92% chance of winning and stayed through xxx's base res of 6:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 788 damage a player in the minute before, its monks at 52 on average, the lowest at 35), with nothing against the stay; it took no deaths within 60 s of the res, got 6 kills in 90 s, and three minutes on gained 8 points of its chance of winning."
    },
    {
     "rid": "8684826a-4ce8-59cb-a5f9-d7bf81307491",
@@ -3394,8 +3040,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 98.98453343637084,
-    "win_points_180": 1.0154665636291638,
+    "started_at": 98.87568073388223,
+    "win_points_180": 1.1243192661177681,
     "monk_energy": {
      "mean": 46.0,
      "low": 46.0,
@@ -3427,8 +3073,8 @@
     "deaths_60": 2,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 89.16837955581097,
-    "win_points_180": 1.7241991918180988,
+    "started_at": 89.22509881158064,
+    "win_points_180": 2.269361617730181,
     "monk_energy": {
      "mean": 53.9,
      "low": 43.8,
@@ -3460,14 +3106,14 @@
     "deaths_60": 2,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 72.19722418951382,
-    "win_points_180": -20.318497798449187,
+    "started_at": 72.97717284068018,
+    "win_points_180": -20.14140831847937,
     "monk_energy": {
      "mean": 47.0,
      "low": 47.0,
      "n": 1
     },
-    "sentence": "Men had a 72% chance of winning and stayed through NwAy's base res of 10:00 in the danger zone (6 of 6 past their res shrine, 5 NPCs on them, 366 damage a player in the minute before, its monks at 47 on average, the lowest at 47), with the stand not held against the stay; it took 2 deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on lost 20 points of its chance of winning."
+    "sentence": "Men had a 73% chance of winning and stayed through NwAy's base res of 10:00 in the danger zone (6 of 6 past their res shrine, 5 NPCs on them, 366 damage a player in the minute before, its monks at 47 on average, the lowest at 47), with the stand not held against the stay; it took 2 deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on lost 20 points of its chance of winning."
    },
    {
     "rid": "c63abf8c-fada-5522-a0ee-60a14882b18a",
@@ -3493,8 +3139,8 @@
     "deaths_60": 0,
     "kills_90": 9,
     "npcs_90": 1,
-    "started_at": 93.18595130193454,
-    "win_points_180": 6.814048698065466,
+    "started_at": 93.1437103741473,
+    "win_points_180": 6.856289625852696,
     "monk_energy": {
      "mean": 43.0,
      "low": 34.0,
@@ -3526,8 +3172,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 2,
-    "started_at": 99.32475517617398,
-    "win_points_180": 0.5408748160360188,
+    "started_at": 99.29276310655581,
+    "win_points_180": 0.5754913763159175,
     "monk_energy": {
      "mean": 65.0,
      "low": 65.0,
@@ -3559,8 +3205,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 1,
-    "started_at": 96.9607134825347,
-    "win_points_180": 3.0392865174653005,
+    "started_at": 96.91730241713822,
+    "win_points_180": 3.082697582861782,
     "monk_energy": {
      "mean": 61.7,
      "low": 60.0,
@@ -3592,8 +3238,8 @@
     "deaths_60": 0,
     "kills_90": 9,
     "npcs_90": 5,
-    "started_at": 99.57899448681914,
-    "win_points_180": 0.421005513180861,
+    "started_at": 99.55013389731113,
+    "win_points_180": 0.4498661026888784,
     "monk_energy": {
      "mean": 64.3,
      "low": 62.0,
@@ -3625,14 +3271,14 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 78.93426853245941,
-    "win_points_180": 4.361022296346562,
+    "started_at": 79.59767313911242,
+    "win_points_180": 4.344506035349283,
     "monk_energy": {
      "mean": 69.0,
      "low": 69.0,
      "n": 1
     },
-    "sentence": "BcS had a 79% chance of winning and stayed through Book's base res of 10:00 in the danger zone (6 of 6 past their res shrine, 2 NPCs on them, 381 damage a player in the minute before, its monks at 69 on average, the lowest at 69), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 4 points of its chance of winning."
+    "sentence": "BcS had an 80% chance of winning and stayed through Book's base res of 10:00 in the danger zone (6 of 6 past their res shrine, 2 NPCs on them, 381 damage a player in the minute before, its monks at 69 on average, the lowest at 69), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 4 points of its chance of winning."
    },
    {
     "rid": "349561f3-e4e3-5107-a161-0fdcd4f4dc55",
@@ -3658,8 +3304,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 86.94180395432096,
-    "win_points_180": -31.386173685537745,
+    "started_at": 87.38243490330612,
+    "win_points_180": -30.954397398212986,
     "monk_energy": {
      "mean": 56.5,
      "low": 40.0,
@@ -3691,8 +3337,8 @@
     "deaths_60": 0,
     "kills_90": 11,
     "npcs_90": 2,
-    "started_at": 99.89534339123719,
-    "win_points_180": 0.1046566087628098,
+    "started_at": 99.89176950575273,
+    "win_points_180": 0.10823049424726339,
     "monk_energy": {
      "mean": 57.7,
      "low": 52.0,
@@ -3724,14 +3370,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 1,
-    "started_at": 79.10382354564275,
-    "win_points_180": 4.279962087889999,
+    "started_at": 78.58201143712526,
+    "win_points_180": 4.652691435819712,
     "monk_energy": {
      "mean": 60.0,
      "low": 50.0,
      "n": 3
     },
-    "sentence": "push had a 79% chance of winning and stayed through chic's base res of 24:00 in the danger zone (5 of 8 past their res shrine, 4 NPCs on them, 491 damage a player in the minute before, its monks at 60 on average, the lowest at 50), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 4 points of its chance of winning."
+    "sentence": "push had a 79% chance of winning and stayed through chic's base res of 24:00 in the danger zone (5 of 8 past their res shrine, 4 NPCs on them, 491 damage a player in the minute before, its monks at 60 on average, the lowest at 50), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 5 points of its chance of winning."
    },
    {
     "rid": "be542964-037e-51ee-a2c4-ae67c25b5626",
@@ -3757,14 +3403,14 @@
     "deaths_60": 1,
     "kills_90": 2,
     "npcs_90": 1,
-    "started_at": 97.38528542735759,
-    "win_points_180": 0.9164141852393226,
+    "started_at": 97.50113476000539,
+    "win_points_180": 0.8641352671252878,
     "monk_energy": {
      "mean": 64.3,
      "low": 57.0,
      "n": 3
     },
-    "sentence": "Book had a 97% chance of winning and stayed through TFS's base res of 14:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 359 damage a player in the minute before, its monks at 64 on average, the lowest at 57), with nothing against the stay; it took one death within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
+    "sentence": "Book had a 98% chance of winning and stayed through TFS's base res of 14:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 359 damage a player in the minute before, its monks at 64 on average, the lowest at 57), with nothing against the stay; it took one death within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
    },
    {
     "rid": "e7a93c30-8c9d-527f-a080-465c38c75136",
@@ -3790,8 +3436,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 96.28125822501029,
-    "win_points_180": 3.509943754949796,
+    "started_at": 96.19300596045409,
+    "win_points_180": 3.56490046166853,
     "monk_energy": {
      "mean": 54.0,
      "low": 51.0,
@@ -3823,8 +3469,8 @@
     "deaths_60": 0,
     "kills_90": 7,
     "npcs_90": 2,
-    "started_at": 98.9007648946577,
-    "win_points_180": 1.0992351053423,
+    "started_at": 98.80513162108218,
+    "win_points_180": 1.1948683789178127,
     "monk_energy": {
      "mean": 43.5,
      "low": 40.0,
@@ -3856,8 +3502,8 @@
     "deaths_60": 0,
     "kills_90": 7,
     "npcs_90": 2,
-    "started_at": 99.66783125330873,
-    "win_points_180": 0.3321687466912637,
+    "started_at": 99.67794661243732,
+    "win_points_180": 0.32205338756267077,
     "monk_energy": {
      "mean": 59.7,
      "low": 53.0,
@@ -3889,8 +3535,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 4,
-    "started_at": 96.78951842973586,
-    "win_points_180": 3.2104815702641343,
+    "started_at": 96.92894346424626,
+    "win_points_180": 3.0710565357537356,
     "monk_energy": {
      "mean": 64.0,
      "low": 49.0,
@@ -3922,8 +3568,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 3,
-    "started_at": 98.91857136274062,
-    "win_points_180": 1.081428637259385,
+    "started_at": 98.90103740087312,
+    "win_points_180": 1.0989625991268737,
     "monk_energy": {
      "mean": 56.7,
      "low": 52.7,
@@ -3955,14 +3601,14 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 1,
-    "started_at": 97.40781961256725,
-    "win_points_180": 2.378792442875599,
+    "started_at": 97.60186826531081,
+    "win_points_180": 2.178641037278728,
     "monk_energy": {
      "mean": 53.5,
      "low": 51.5,
      "n": 3
     },
-    "sentence": "meow had a 97% chance of winning and stayed through chic's base res of 4:00 in the danger zone (8 of 8 past their res shrine, 2 NPCs on them, 461 damage a player in the minute before, its monks at 54 on average, the lowest at 52), with nothing against the stay; it took no deaths within 60 s of the res, got 4 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
+    "sentence": "meow had a 98% chance of winning and stayed through chic's base res of 4:00 in the danger zone (8 of 8 past their res shrine, 2 NPCs on them, 461 damage a player in the minute before, its monks at 54 on average, the lowest at 52), with nothing against the stay; it took no deaths within 60 s of the res, got 4 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
    },
    {
     "rid": "021c32e2-6d5b-5f2c-a3a1-0cea3ed2bf7b",
@@ -3988,8 +3634,8 @@
     "deaths_60": 0,
     "kills_90": 8,
     "npcs_90": 3,
-    "started_at": 99.48651453627235,
-    "win_points_180": 0.5134854637276476,
+    "started_at": 99.48007869670484,
+    "win_points_180": 0.5199213032951566,
     "monk_energy": {
      "mean": 49.8,
      "low": 49.0,
@@ -4021,14 +3667,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 1,
-    "started_at": 69.95260693307546,
-    "win_points_180": -69.95260693307546,
+    "started_at": 69.32769121261812,
+    "win_points_180": -69.32769121261812,
     "monk_energy": {
      "mean": 63.0,
      "low": 63.0,
      "n": 1
     },
-    "sentence": "Dz had a 70% chance of winning and stayed through \uc637\uc637\uc637\uc637's base res of 2:00 in the danger zone (6 of 6 past their res shrine, 4 NPCs on them, 458 damage a player in the minute before, its monks at 63 on average, the lowest at 63), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 70 points of its chance of winning."
+    "sentence": "Dz had a 69% chance of winning and stayed through \uc637\uc637\uc637\uc637's base res of 2:00 in the danger zone (6 of 6 past their res shrine, 4 NPCs on them, 458 damage a player in the minute before, its monks at 63 on average, the lowest at 63), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 69 points of its chance of winning."
    },
    {
     "rid": "7761aa5f-0ff1-5724-a537-f257af86b9a5",
@@ -4054,8 +3700,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 97.903400275551,
-    "win_points_180": 1.6868302140550906,
+    "started_at": 98.0022787451892,
+    "win_points_180": 1.5894978142327765,
     "monk_energy": {
      "mean": 69.2,
      "low": 60.5,
@@ -4087,8 +3733,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 1,
-    "started_at": 99.06013639686294,
-    "win_points_180": 0.9398636031370589,
+    "started_at": 99.0753759282821,
+    "win_points_180": 0.9246240717179055,
     "monk_energy": {
      "mean": 54.8,
      "low": 42.5,
@@ -4120,8 +3766,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 0,
-    "started_at": 93.74676811468461,
-    "win_points_180": 2.3742844226249504,
+    "started_at": 94.01803033890972,
+    "win_points_180": 2.165369043492804,
     "monk_energy": {
      "mean": 71.0,
      "low": 68.0,
@@ -4153,14 +3799,14 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 90.11430261757725,
-    "win_points_180": 8.642643373888237,
+    "started_at": 90.60503243930333,
+    "win_points_180": 8.13389271130599,
     "monk_energy": {
      "mean": 69.0,
      "low": 69.0,
      "n": 2
     },
-    "sentence": "Book had a 90% chance of winning and stayed through True's base res of 8:00 in the danger zone (6 of 6 past their res shrine, 5 NPCs on them, 368 damage a player in the minute before, its monks at 69 on average, the lowest at 69), with the stand not held against the stay; it took no deaths within 60 s of the res, got 3 kills in 90 s, and three minutes on gained 9 points of its chance of winning."
+    "sentence": "Book had a 91% chance of winning and stayed through True's base res of 8:00 in the danger zone (6 of 6 past their res shrine, 5 NPCs on them, 368 damage a player in the minute before, its monks at 69 on average, the lowest at 69), with the stand not held against the stay; it took no deaths within 60 s of the res, got 3 kills in 90 s, and three minutes on gained 8 points of its chance of winning."
    },
    {
     "rid": "ab2c7e42-bd7b-5312-a699-3ee39fb07c97",
@@ -4186,8 +3832,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 97.6133394087672,
-    "win_points_180": 2.386660591232803,
+    "started_at": 97.64628680890664,
+    "win_points_180": 2.353713191093365,
     "monk_energy": {
      "mean": 64.0,
      "low": 59.0,
@@ -4219,8 +3865,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 98.43866399098748,
-    "win_points_180": 0.8974005573832544,
+    "started_at": 98.38061789036524,
+    "win_points_180": 0.9262472497497121,
     "monk_energy": {
      "mean": 48.0,
      "low": 46.0,
@@ -4252,8 +3898,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 99.30911409935233,
-    "win_points_180": 0.25657944779515773,
+    "started_at": 99.28363620131624,
+    "win_points_180": 0.2601116157523453,
     "monk_energy": {
      "mean": 55.3,
      "low": 42.0,
@@ -4285,8 +3931,8 @@
     "deaths_60": 4,
     "kills_90": 3,
     "npcs_90": 0,
-    "started_at": 99.04746720135756,
-    "win_points_180": -0.17677303780128106,
+    "started_at": 99.00565111453419,
+    "win_points_180": -0.09947499568677687,
     "monk_energy": {
      "mean": 52.8,
      "low": 52.8,
@@ -4318,8 +3964,8 @@
     "deaths_60": 0,
     "kills_90": 7,
     "npcs_90": 2,
-    "started_at": 91.91316365374229,
-    "win_points_180": 8.086836346257709,
+    "started_at": 91.91416724424832,
+    "win_points_180": 8.085832755751676,
     "monk_energy": {
      "mean": 51.7,
      "low": 46.0,
@@ -4351,14 +3997,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 4,
-    "started_at": 98.47830881818663,
-    "win_points_180": 1.5216911818133672,
+    "started_at": 98.55843416779499,
+    "win_points_180": 1.4415658322050162,
     "monk_energy": {
      "mean": 64.3,
      "low": 55.0,
      "n": 3
     },
-    "sentence": "BcS had a 98% chance of winning and stayed through Free's base res of 8:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 323 damage a player in the minute before, its monks at 64 on average, the lowest at 55), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
+    "sentence": "BcS had a 99% chance of winning and stayed through Free's base res of 8:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 323 damage a player in the minute before, its monks at 64 on average, the lowest at 55), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
    },
    {
     "rid": "bda542c7-57d7-565c-a061-56f8ba84df74",
@@ -4384,8 +4030,8 @@
     "deaths_60": 0,
     "kills_90": 6,
     "npcs_90": 3,
-    "started_at": 99.42411333083564,
-    "win_points_180": 0.5758866691643605,
+    "started_at": 99.46140570995846,
+    "win_points_180": 0.5385942900415386,
     "monk_energy": {
      "mean": 52.3,
      "low": 46.8,
@@ -4417,8 +4063,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 96.94470500784259,
-    "win_points_180": 0.8471372006695677,
+    "started_at": 97.09261162203053,
+    "win_points_180": 0.7925608248979144,
     "monk_energy": {
      "mean": 43.0,
      "low": 28.0,
@@ -4450,8 +4096,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 98.00275328730092,
-    "win_points_180": -0.4564243541209656,
+    "started_at": 98.08593110302078,
+    "win_points_180": -0.4343270846911218,
     "monk_energy": {
      "mean": 40.3,
      "low": 15.0,
@@ -4483,8 +4129,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 4,
-    "started_at": 98.90105319879514,
-    "win_points_180": 1.0989468012048587,
+    "started_at": 98.91387616268325,
+    "win_points_180": 1.0861238373167548,
     "monk_energy": {
      "mean": 45.5,
      "low": 40.0,
@@ -4516,8 +4162,8 @@
     "deaths_60": 0,
     "kills_90": 6,
     "npcs_90": 3,
-    "started_at": 93.80197812005466,
-    "win_points_180": 6.198021879945337,
+    "started_at": 93.64024200681553,
+    "win_points_180": 6.359757993184479,
     "monk_energy": {
      "mean": 57.0,
      "low": 53.0,
@@ -4549,8 +4195,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 1,
-    "started_at": 94.03846959558953,
-    "win_points_180": 2.9536341548148326,
+    "started_at": 94.11044656909685,
+    "win_points_180": 2.8672628371308906,
     "monk_energy": {
      "mean": 55.0,
      "low": 44.0,
@@ -4582,8 +4228,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 98.4390757019359,
-    "win_points_180": 1.1920348933836533,
+    "started_at": 98.37514243009706,
+    "win_points_180": 1.2220463747827592,
     "monk_energy": {
      "mean": 56.3,
      "low": 48.0,
@@ -4615,8 +4261,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 99.22068144284066,
-    "win_points_180": 0.7793185571593475,
+    "started_at": 99.27061839276308,
+    "win_points_180": 0.729381607236923,
     "monk_energy": {
      "mean": 57.3,
      "low": 49.0,
@@ -4648,8 +4294,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 75.27793369726473,
-    "win_points_180": -27.384730589729756,
+    "started_at": 74.52146335857233,
+    "win_points_180": -27.11783067014547,
     "monk_energy": {
      "mean": 62.0,
      "low": 62.0,
@@ -4681,8 +4327,8 @@
     "deaths_60": 1,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 98.98635630434046,
-    "win_points_180": 0.9376584162922086,
+    "started_at": 98.98464047957157,
+    "win_points_180": 0.9353305008138468,
     "monk_energy": {
      "mean": 65.5,
      "low": 65.0,
@@ -4714,8 +4360,8 @@
     "deaths_60": 0,
     "kills_90": 8,
     "npcs_90": 1,
-    "started_at": 99.78562860863313,
-    "win_points_180": 0.21437139136687433,
+    "started_at": 99.79021496915243,
+    "win_points_180": 0.20978503084757572,
     "monk_energy": {
      "mean": 60.0,
      "low": 47.0,
@@ -4747,8 +4393,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 1,
-    "started_at": 95.47717438014607,
-    "win_points_180": 0.20994600503502214,
+    "started_at": 95.12977554094046,
+    "win_points_180": 0.11304966763850954,
     "monk_energy": {
      "mean": 68.5,
      "low": 68.0,
@@ -4780,8 +4426,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 95.28668508367562,
-    "win_points_180": -95.28668508367562,
+    "started_at": 94.90145610631242,
+    "win_points_180": -94.90145610631242,
     "monk_energy": {
      "mean": 60.0,
      "low": 60.0,
@@ -4813,8 +4459,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 99.54935424849242,
-    "win_points_180": 0.2922716766305289,
+    "started_at": 99.56467632779082,
+    "win_points_180": 0.2859820775709787,
     "monk_energy": {
      "mean": 55.3,
      "low": 44.0,
@@ -4846,8 +4492,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 2,
-    "started_at": 99.67492427525447,
-    "win_points_180": 0.32507572474552715,
+    "started_at": 99.66329742912127,
+    "win_points_180": 0.3367025708787219,
     "monk_energy": {
      "mean": 59.5,
      "low": 58.0,
@@ -4879,8 +4525,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 97.70868544862668,
-    "win_points_180": 0.31543265460325376,
+    "started_at": 97.58398808784091,
+    "win_points_180": 0.30365847003752666,
     "monk_energy": {
      "mean": 54.0,
      "low": 41.0,
@@ -4912,8 +4558,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 4,
-    "started_at": 97.39000354925142,
-    "win_points_180": 2.609996450748575,
+    "started_at": 97.1731679855408,
+    "win_points_180": 2.826832014459202,
     "monk_energy": {
      "mean": 62.5,
      "low": 56.0,
@@ -4945,14 +4591,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 3,
-    "started_at": 97.60579373546541,
-    "win_points_180": 1.4770312613729852,
+    "started_at": 97.4401307534143,
+    "win_points_180": 1.5941328262099375,
     "monk_energy": {
      "mean": 56.0,
      "low": 56.0,
      "n": 1
     },
-    "sentence": "hdm had a 98% chance of winning and stayed through hook's base res of 12:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 516 damage a player in the minute before, its monks at 56 on average, the lowest at 56), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
+    "sentence": "hdm had a 97% chance of winning and stayed through hook's base res of 12:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 516 damage a player in the minute before, its monks at 56 on average, the lowest at 56), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
    },
    {
     "rid": "8bf4ffae-780e-535e-aa7b-44027b0fa6cc",
@@ -4978,8 +4624,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 1,
-    "started_at": 99.26490859739737,
-    "win_points_180": 0.7350914026026278,
+    "started_at": 99.21840273960065,
+    "win_points_180": 0.7815972603993471,
     "monk_energy": {
      "mean": 55.7,
      "low": 47.0,
@@ -5011,8 +4657,8 @@
     "deaths_60": 0,
     "kills_90": 10,
     "npcs_90": 3,
-    "started_at": 93.95220626691423,
-    "win_points_180": 6.047793733085771,
+    "started_at": 93.71464189886476,
+    "win_points_180": 6.285358101135241,
     "monk_energy": {
      "mean": 54.0,
      "low": 47.0,
@@ -5044,14 +4690,14 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 6,
-    "started_at": 73.72039019187766,
-    "win_points_180": 26.279609808122352,
+    "started_at": 75.18485279574809,
+    "win_points_180": 24.815147204251918,
     "monk_energy": {
      "mean": 67.5,
      "low": 66.0,
      "n": 2
     },
-    "sentence": "RACK had a 74% chance of winning and stayed through OG's base res of 20:00 in the danger zone (7 of 8 past their res shrine, 5 NPCs on them, 330 damage a player in the minute before, its monks at 68 on average, the lowest at 66), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 26 points of its chance of winning."
+    "sentence": "RACK had a 75% chance of winning and stayed through OG's base res of 20:00 in the danger zone (7 of 8 past their res shrine, 5 NPCs on them, 330 damage a player in the minute before, its monks at 68 on average, the lowest at 66), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 25 points of its chance of winning."
    },
    {
     "rid": "516b2bd8-7333-5d2b-acd4-af6dee2be3ef",
@@ -5077,14 +4723,14 @@
     "deaths_60": 1,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 99.51566211746878,
-    "win_points_180": 0.447026162650932,
+    "started_at": 99.49302336135273,
+    "win_points_180": 0.46320961164542096,
     "monk_energy": {
      "mean": 50.7,
      "low": 36.0,
      "n": 3
     },
-    "sentence": "OG had a 100% chance of winning and stayed through \u3052\u3048\u3048\u3048's base res of 6:00 in the danger zone (8 of 8 past their res shrine, 3 NPCs on them, 364 damage a player in the minute before, its monks at 51 on average, the lowest at 36), with nothing against the stay; it took one death within 60 s of the res, got 2 kills in 90 s, and three minutes on its chance of winning did not move."
+    "sentence": "OG had a 99% chance of winning and stayed through \u3052\u3048\u3048\u3048's base res of 6:00 in the danger zone (8 of 8 past their res shrine, 3 NPCs on them, 364 damage a player in the minute before, its monks at 51 on average, the lowest at 36), with nothing against the stay; it took one death within 60 s of the res, got 2 kills in 90 s, and three minutes on its chance of winning did not move."
    },
    {
     "rid": "76afed45-e9fe-5428-a22f-4f19341d08d8",
@@ -5110,8 +4756,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 3,
-    "started_at": 99.50962630126354,
-    "win_points_180": 0.4903736987364571,
+    "started_at": 99.50360655269051,
+    "win_points_180": 0.4963934473094844,
     "monk_energy": {
      "mean": 56.0,
      "low": 44.0,
@@ -5143,8 +4789,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 2,
-    "started_at": 97.27174146507262,
-    "win_points_180": 2.7282585349273747,
+    "started_at": 97.41796737921072,
+    "win_points_180": 2.5820326207892763,
     "monk_energy": {
      "mean": 51.0,
      "low": 43.0,
@@ -5176,8 +4822,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 2,
-    "started_at": 99.53548356469803,
-    "win_points_180": 0.25056199087087894,
+    "started_at": 99.51118694960715,
+    "win_points_180": 0.26203099416604037,
     "monk_energy": {
      "mean": 50.0,
      "low": 36.0,
@@ -5209,8 +4855,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 1,
-    "started_at": 98.5835907966212,
-    "win_points_180": 1.41640920337881,
+    "started_at": 98.56378163561344,
+    "win_points_180": 1.4362183643865656,
     "monk_energy": {
      "mean": 51.3,
      "low": 38.0,
@@ -5242,8 +4888,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 90.56721788097694,
-    "win_points_180": 4.123338081440753,
+    "started_at": 90.51044378733569,
+    "win_points_180": 4.242904765253419,
     "monk_energy": {
      "mean": 64.6,
      "low": 60.0,
@@ -5275,14 +4921,14 @@
     "deaths_60": 4,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 6.239621430519611,
-    "win_points_180": -5.855462571173465,
+    "started_at": 6.540578203795917,
+    "win_points_180": -6.120091303161762,
     "monk_energy": {
      "mean": 27.0,
      "low": 27.0,
      "n": 1
     },
-    "sentence": "One had a 6% chance of winning and stayed through Crew's base res of 12:00 in the danger zone (6 of 8 past their res shrine, 6 NPCs on them, 498 damage a player in the minute before, its monks at 27 on average, the lowest at 27), with morale 114 under theirs, the stand not held against the stay; it took 4 deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on lost 6 points of its chance of winning."
+    "sentence": "One had a 7% chance of winning and stayed through Crew's base res of 12:00 in the danger zone (6 of 8 past their res shrine, 6 NPCs on them, 498 damage a player in the minute before, its monks at 27 on average, the lowest at 27), with morale 114 under theirs, the stand not held against the stay; it took 4 deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on lost 6 points of its chance of winning."
    },
    {
     "rid": "5aa871bd-42b5-56f6-a193-2c6c4dea3fee",
@@ -5308,14 +4954,14 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 1,
-    "started_at": 96.45494200864285,
-    "win_points_180": 2.43291748016895,
+    "started_at": 96.65201571534224,
+    "win_points_180": 2.258341489418725,
     "monk_energy": {
      "mean": 68.0,
      "low": 62.0,
      "n": 2
     },
-    "sentence": "\uc637\uc637\uc637\uc637 had a 96% chance of winning and stayed through cope's base res of 4:00 in the danger zone (6 of 6 past their res shrine, 2 NPCs on them, 304 damage a player in the minute before, its monks at 68 on average, the lowest at 62), with nothing against the stay; it took no deaths within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
+    "sentence": "\uc637\uc637\uc637\uc637 had a 97% chance of winning and stayed through cope's base res of 4:00 in the danger zone (6 of 6 past their res shrine, 2 NPCs on them, 304 damage a player in the minute before, its monks at 68 on average, the lowest at 62), with nothing against the stay; it took no deaths within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
    },
    {
     "rid": "78f14e00-1504-5e40-a270-c73133f78cd3",
@@ -5341,8 +4987,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 0,
-    "started_at": 97.40908495502765,
-    "win_points_180": 1.1658398448328056,
+    "started_at": 97.2393090236311,
+    "win_points_180": 1.2090957923661216,
     "monk_energy": {
      "mean": 42.2,
      "low": 37.5,
@@ -5374,8 +5020,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 93.7208488314907,
-    "win_points_180": 0.29324839163973326,
+    "started_at": 94.15806881829167,
+    "win_points_180": 0.30538597043884286,
     "monk_energy": {
      "mean": 62.0,
      "low": 62.0,
@@ -5407,8 +5053,8 @@
     "deaths_60": 3,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 75.22915273864874,
-    "win_points_180": -75.22915273864874,
+    "started_at": 75.17368894441438,
+    "win_points_180": -75.17368894441438,
     "monk_energy": {
      "mean": 44.0,
      "low": 36.0,
@@ -5440,14 +5086,14 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 96.66792292859525,
-    "win_points_180": 2.206135390445374,
+    "started_at": 96.35410090293739,
+    "win_points_180": 2.512722980668669,
     "monk_energy": {
      "mean": 58.3,
      "low": 56.0,
      "n": 3
     },
-    "sentence": "One had a 97% chance of winning and stayed through TFS's base res of 6:00 in the danger zone (6 of 8 past their res shrine, 5 NPCs on them, 376 damage a player in the minute before, its monks at 58 on average, the lowest at 56), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 2 points of its chance of winning."
+    "sentence": "One had a 96% chance of winning and stayed through TFS's base res of 6:00 in the danger zone (6 of 8 past their res shrine, 5 NPCs on them, 376 damage a player in the minute before, its monks at 58 on average, the lowest at 56), with nothing against the stay; it took no deaths within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 3 points of its chance of winning."
    },
    {
     "rid": "a7f806a4-2905-5851-a82c-b306ca3dac97",
@@ -5473,8 +5119,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 0,
-    "started_at": 99.76004308164431,
-    "win_points_180": 0.23995691835568822,
+    "started_at": 99.74856370042585,
+    "win_points_180": 0.25143629957414815,
     "monk_energy": {
      "mean": 54.2,
      "low": 50.5,
@@ -5506,8 +5152,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 89.76467290983746,
-    "win_points_180": 7.861383975241054,
+    "started_at": 89.70976034799037,
+    "win_points_180": 7.654596310862926,
     "monk_energy": {
      "mean": 69.0,
      "low": 69.0,
@@ -5539,8 +5185,8 @@
     "deaths_60": 4,
     "kills_90": 0,
     "npcs_90": 1,
-    "started_at": 99.51743019516246,
-    "win_points_180": -0.23484549442787106,
+    "started_at": 99.53105000478033,
+    "win_points_180": -0.22937434659444644,
     "monk_energy": {
      "mean": 69.7,
      "low": 66.0,
@@ -5572,14 +5218,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 87.14034705556095,
-    "win_points_180": 1.4850170712015553,
+    "started_at": 86.83408037281822,
+    "win_points_180": 2.5393308963102212,
     "monk_energy": {
      "mean": 51.0,
      "low": 36.0,
      "n": 3
     },
-    "sentence": "Team had an 87% chance of winning and stayed through Crew's base res of 4:00 in the danger zone (3 of 6 past their res shrine, 4 NPCs on them, 365 damage a player in the minute before, its monks at 51 on average, the lowest at 36), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
+    "sentence": "Team had an 87% chance of winning and stayed through Crew's base res of 4:00 in the danger zone (3 of 6 past their res shrine, 4 NPCs on them, 365 damage a player in the minute before, its monks at 51 on average, the lowest at 36), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
    },
    {
     "rid": "cd870ad3-52e8-5de9-a73a-897015fab0dc",
@@ -5605,8 +5251,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 2,
-    "started_at": 99.36001404313708,
-    "win_points_180": 0.6399859568629096,
+    "started_at": 99.33882923292722,
+    "win_points_180": 0.6611707670727718,
     "monk_energy": {
      "mean": 52.5,
      "low": 47.0,
@@ -5638,8 +5284,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 3,
-    "started_at": 92.742700830961,
-    "win_points_180": 7.257299169038999,
+    "started_at": 92.65204521531666,
+    "win_points_180": 7.347954784683342,
     "monk_energy": {
      "mean": 65.0,
      "low": 65.0,
@@ -5671,14 +5317,14 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 2,
-    "started_at": 74.05265509207536,
-    "win_points_180": 16.376529352534718,
+    "started_at": 72.77856746532262,
+    "win_points_180": 16.62604817686324,
     "monk_energy": {
      "mean": 65.1,
      "low": 61.0,
      "n": 3
     },
-    "sentence": "Crew had a 74% chance of winning and stayed through hook's base res of 10:00 in the danger zone (7 of 8 past their res shrine, 7 NPCs on them, 362 damage a player in the minute before, its monks at 65 on average, the lowest at 61), with morale 52 under theirs against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 16 points of its chance of winning."
+    "sentence": "Crew had a 73% chance of winning and stayed through hook's base res of 10:00 in the danger zone (7 of 8 past their res shrine, 7 NPCs on them, 362 damage a player in the minute before, its monks at 65 on average, the lowest at 61), with morale 52 under theirs against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 17 points of its chance of winning."
    },
    {
     "rid": "bd18e63f-1f72-5f8e-a8f2-cde995859916",
@@ -5704,8 +5350,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 98.3182896788475,
-    "win_points_180": 0.7927323053788404,
+    "started_at": 98.32225825920071,
+    "win_points_180": 0.7719275581142715,
     "monk_energy": {
      "mean": 49.0,
      "low": 43.0,
@@ -5737,8 +5383,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 99.21176508395152,
-    "win_points_180": -0.3173637846735855,
+    "started_at": 99.1968318701617,
+    "win_points_180": -0.32907314767425255,
     "monk_energy": {
      "mean": 47.7,
      "low": 42.0,
@@ -5770,14 +5416,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 2,
-    "started_at": 85.15288241464506,
-    "win_points_180": 5.812185619109855,
+    "started_at": 85.9815968180517,
+    "win_points_180": 5.504661388446341,
     "monk_energy": {
      "mean": 53.0,
      "low": 45.0,
      "n": 2
     },
-    "sentence": "BcS had an 85% chance of winning and stayed through hook's base res of 4:00 in the danger zone (7 of 7 past their res shrine, 6 NPCs on them, 418 damage a player in the minute before, its monks at 53 on average, the lowest at 45), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 6 points of its chance of winning."
+    "sentence": "BcS had an 86% chance of winning and stayed through hook's base res of 4:00 in the danger zone (7 of 7 past their res shrine, 6 NPCs on them, 418 damage a player in the minute before, its monks at 53 on average, the lowest at 45), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 6 points of its chance of winning."
    },
    {
     "rid": "f6a15931-e0ab-55cf-a72d-25ca64d8fe30",
@@ -5803,8 +5449,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 3,
-    "started_at": 98.6586487641569,
-    "win_points_180": 1.3413512358431023,
+    "started_at": 98.69574857374904,
+    "win_points_180": 1.3042514262509575,
     "monk_energy": {
      "mean": 56.5,
      "low": 45.0,
@@ -5836,8 +5482,8 @@
     "deaths_60": 0,
     "kills_90": 7,
     "npcs_90": 1,
-    "started_at": 96.80241519451674,
-    "win_points_180": 3.1975848054832556,
+    "started_at": 96.8305013738478,
+    "win_points_180": 3.1694986261522007,
     "monk_energy": {
      "mean": 42.0,
      "low": 32.0,
@@ -5869,8 +5515,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 0,
-    "started_at": 99.74130930914413,
-    "win_points_180": 0.2140776644125486,
+    "started_at": 99.73402052925563,
+    "win_points_180": 0.21590792652563806,
     "monk_energy": {
      "mean": 60.7,
      "low": 56.0,
@@ -5902,8 +5548,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 1,
-    "started_at": 97.32838533785664,
-    "win_points_180": 1.8127293660253674,
+    "started_at": 97.28780044870122,
+    "win_points_180": 1.8501469946458515,
     "monk_energy": {
      "mean": 52.3,
      "low": 42.0,
@@ -5935,8 +5581,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 98.84179338507012,
-    "win_points_180": 0.12038427386538153,
+    "started_at": 98.89933078135347,
+    "win_points_180": 0.10871942446181171,
     "monk_energy": {
      "mean": 56.3,
      "low": 47.0,
@@ -5968,8 +5614,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 5,
-    "started_at": 99.74224947941423,
-    "win_points_180": 0.2577505205857755,
+    "started_at": 99.74276354791351,
+    "win_points_180": 0.2572364520864845,
     "monk_energy": {
      "mean": 49.7,
      "low": 42.0,
@@ -6001,8 +5647,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 1,
-    "started_at": 97.1635503252742,
-    "win_points_180": 2.3823746424649794,
+    "started_at": 97.3700678825459,
+    "win_points_180": 2.170514739957463,
     "monk_energy": {
      "mean": 46.0,
      "low": 46.0,
@@ -6034,8 +5680,8 @@
     "deaths_60": 0,
     "kills_90": 3,
     "npcs_90": 0,
-    "started_at": 98.82550288281291,
-    "win_points_180": 1.17449711718709,
+    "started_at": 98.86724770931141,
+    "win_points_180": 1.1327522906885878,
     "monk_energy": {
      "mean": 73.0,
      "low": 73.0,
@@ -6067,8 +5713,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 96.73589901208142,
-    "win_points_180": 1.783265402137213,
+    "started_at": 96.79462228959211,
+    "win_points_180": 1.7182653973961903,
     "monk_energy": {
      "mean": 69.8,
      "low": 69.8,
@@ -6100,8 +5746,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 4,
-    "started_at": 96.63994772545004,
-    "win_points_180": 3.261853891396571,
+    "started_at": 96.71070049765595,
+    "win_points_180": 3.1790726173275385,
     "monk_energy": {
      "mean": 49.0,
      "low": 49.0,
@@ -6133,8 +5779,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 4,
-    "started_at": 94.82444900651724,
-    "win_points_180": 5.175550993482759,
+    "started_at": 94.95972823062755,
+    "win_points_180": 5.040271769372451,
     "monk_energy": {
      "mean": 57.0,
      "low": 57.0,
@@ -6166,8 +5812,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 98.75280877198728,
-    "win_points_180": -3.783347959530381,
+    "started_at": 98.75087563390176,
+    "win_points_180": -3.7243016546157137,
     "monk_energy": {
      "mean": 41.7,
      "low": 38.0,
@@ -6199,14 +5845,14 @@
     "deaths_60": 2,
     "kills_90": 0,
     "npcs_90": 1,
-    "started_at": 92.4177670373538,
-    "win_points_180": -9.795468293271625,
+    "started_at": 92.40219742454451,
+    "win_points_180": -9.249464301377186,
     "monk_energy": {
      "mean": 56.3,
      "low": 49.0,
      "n": 3
     },
-    "sentence": "Crew had a 92% chance of winning and stayed through Apes's base res of 24:00 in the danger zone (4 of 8 past their res shrine, 3 NPCs on them, 518 damage a player in the minute before, its monks at 56 on average, the lowest at 49), with nothing against the stay; it took 2 deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 10 points of its chance of winning."
+    "sentence": "Crew had a 92% chance of winning and stayed through Apes's base res of 24:00 in the danger zone (4 of 8 past their res shrine, 3 NPCs on them, 518 damage a player in the minute before, its monks at 56 on average, the lowest at 49), with nothing against the stay; it took 2 deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 9 points of its chance of winning."
    },
    {
     "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
@@ -6232,8 +5878,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 4,
-    "started_at": 95.03130522237215,
-    "win_points_180": 4.968694777627847,
+    "started_at": 95.04278650479282,
+    "win_points_180": 4.957213495207191,
     "monk_energy": {
      "mean": 66.0,
      "low": 66.0,
@@ -6265,8 +5911,8 @@
     "deaths_60": 0,
     "kills_90": 13,
     "npcs_90": 1,
-    "started_at": 97.409692458763,
-    "win_points_180": 2.5903075412370025,
+    "started_at": 97.40963553448042,
+    "win_points_180": 2.590364465519579,
     "monk_energy": {
      "mean": 58.0,
      "low": 46.0,
@@ -6298,8 +5944,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 99.36326074334438,
-    "win_points_180": 0.6367392566556163,
+    "started_at": 99.3260439809488,
+    "win_points_180": 0.6739560190512028,
     "monk_energy": {
      "mean": 51.0,
      "low": 47.0,
@@ -6331,8 +5977,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 93.64997851873176,
-    "win_points_180": -2.680466722066366,
+    "started_at": 93.7333596585035,
+    "win_points_180": -2.6041367577889774,
     "monk_energy": {
      "mean": 63.0,
      "low": 63.0,
@@ -6364,14 +6010,14 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 1,
-    "started_at": 98.48150852346629,
-    "win_points_180": 1.518491476533712,
+    "started_at": 98.53435281212491,
+    "win_points_180": 1.4656471878750965,
     "monk_energy": {
      "mean": 65.0,
      "low": 60.0,
      "n": 2
     },
-    "sentence": "Crew had a 98% chance of winning and stayed through hook's base res of 22:00 in the danger zone (6 of 6 past their res shrine, 2 NPCs on them, 444 damage a player in the minute before, its monks at 65 on average, the lowest at 60), with nothing against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
+    "sentence": "Crew had a 99% chance of winning and stayed through hook's base res of 22:00 in the danger zone (6 of 6 past their res shrine, 2 NPCs on them, 444 damage a player in the minute before, its monks at 65 on average, the lowest at 60), with nothing against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
    },
    {
     "rid": "366b75bc-9286-522b-a3a0-b9c199291d1a",
@@ -6397,8 +6043,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 1,
-    "started_at": 98.76183811479027,
-    "win_points_180": 1.238161885209732,
+    "started_at": 98.81555193254206,
+    "win_points_180": 1.1844480674579327,
     "monk_energy": {
      "mean": 52.3,
      "low": 40.0,
@@ -6430,8 +6076,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 98.07098446561226,
-    "win_points_180": 0.5055101894429148,
+    "started_at": 98.01443834092892,
+    "win_points_180": 0.5072751308340284,
     "monk_energy": {
      "mean": 67.0,
      "low": 66.0,
@@ -6463,8 +6109,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 55.23412284427809,
-    "win_points_180": 44.76587715572191,
+    "started_at": 54.94001718845447,
+    "win_points_180": 45.05998281154553,
     "monk_energy": {
      "mean": 52.9,
      "low": 43.8,
@@ -6496,8 +6142,8 @@
     "deaths_60": 1,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 98.18719018537145,
-    "win_points_180": 1.5740603305039236,
+    "started_at": 98.1742936737584,
+    "win_points_180": 1.5771372829252228,
     "monk_energy": {
      "mean": 55.0,
      "low": 55.0,
@@ -6529,8 +6175,8 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 4,
-    "started_at": 96.98496542421242,
-    "win_points_180": 3.0150345757875785,
+    "started_at": 96.87063967172477,
+    "win_points_180": 3.1293603282752214,
     "monk_energy": {
      "mean": 46.0,
      "low": 32.0,
@@ -6562,14 +6208,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 95.06804363046801,
-    "win_points_180": -3.5291993567927338,
+    "started_at": 95.31050656494024,
+    "win_points_180": -3.3285678952720277,
     "monk_energy": {
      "mean": 39.0,
      "low": 36.0,
      "n": 2
     },
-    "sentence": "Team had a 95% chance of winning and stayed through Crew's base res of 8:00 in the danger zone (6 of 6 past their res shrine, 5 NPCs on them, 396 damage a player in the minute before, its monks at 39 on average, the lowest at 36), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 4 points of its chance of winning."
+    "sentence": "Team had a 95% chance of winning and stayed through Crew's base res of 8:00 in the danger zone (6 of 6 past their res shrine, 5 NPCs on them, 396 damage a player in the minute before, its monks at 39 on average, the lowest at 36), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 3 points of its chance of winning."
    },
    {
     "rid": "feed4411-9c81-54af-ab77-10efe031659c",
@@ -6595,14 +6241,14 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 3,
-    "started_at": 93.01993396735003,
-    "win_points_180": 6.980066032649979,
+    "started_at": 92.49618469608534,
+    "win_points_180": 7.503815303914663,
     "monk_energy": {
      "mean": 47.3,
      "low": 47.0,
      "n": 3
     },
-    "sentence": "Team had a 93% chance of winning and stayed through Book's base res of 24:00 in the danger zone (7 of 7 past their res shrine, 8 NPCs on them, 501 damage a player in the minute before, its monks at 47 on average, the lowest at 47), with nothing against the stay; it took no deaths within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 7 points of its chance of winning."
+    "sentence": "Team had a 92% chance of winning and stayed through Book's base res of 24:00 in the danger zone (7 of 7 past their res shrine, 8 NPCs on them, 501 damage a player in the minute before, its monks at 47 on average, the lowest at 47), with nothing against the stay; it took no deaths within 60 s of the res, got 2 kills in 90 s, and three minutes on gained 8 points of its chance of winning."
    },
    {
     "rid": "5cb6a1d7-e86e-55c5-a7c5-7536d91f58aa",
@@ -6628,14 +6274,14 @@
     "deaths_60": 1,
     "kills_90": 0,
     "npcs_90": 4,
-    "started_at": 58.079837403065746,
-    "win_points_180": -9.204748917332378,
+    "started_at": 57.06977209758212,
+    "win_points_180": -8.189091663691766,
     "monk_energy": {
      "mean": 64.7,
      "low": 50.0,
      "n": 3
     },
-    "sentence": "Apes had a 58% chance of winning and stayed through BcS's base res of 4:00 in the danger zone (5 of 7 past their res shrine, 3 NPCs on them, 322 damage a player in the minute before, its monks at 65 on average, the lowest at 50), with nothing against the stay; it took one death within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 9 points of its chance of winning."
+    "sentence": "Apes had a 57% chance of winning and stayed through BcS's base res of 4:00 in the danger zone (5 of 7 past their res shrine, 3 NPCs on them, 322 damage a player in the minute before, its monks at 65 on average, the lowest at 50), with nothing against the stay; it took one death within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 8 points of its chance of winning."
    },
    {
     "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
@@ -6661,8 +6307,8 @@
     "deaths_60": 1,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 99.64220560712344,
-    "win_points_180": -0.010620428938279414,
+    "started_at": 99.61236966475397,
+    "win_points_180": -0.012614090819018653,
     "monk_energy": {
      "mean": 68.0,
      "low": 68.0,
@@ -6694,8 +6340,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 95.04640503004933,
-    "win_points_180": 4.286378940348845,
+    "started_at": 95.4361594135236,
+    "win_points_180": 3.9064383343834663,
     "monk_energy": {
      "mean": 67.0,
      "low": 63.0,
@@ -6727,14 +6373,14 @@
     "deaths_60": 1,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 15.745307107219187,
-    "win_points_180": 0.5151817708339723,
+    "started_at": 15.13501739452289,
+    "win_points_180": 0.5055843395430221,
     "monk_energy": {
      "mean": 72.0,
      "low": 72.0,
      "n": 2
     },
-    "sentence": "MBP had a 16% chance of winning and stayed through Crew's base res of 18:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 517 damage a player in the minute before, its monks at 72 on average, the lowest at 72), with morale 79 under theirs, the stand not held against the stay; it took one death within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 1 point of its chance of winning."
+    "sentence": "MBP had a 15% chance of winning and stayed through Crew's base res of 18:00 in the danger zone (8 of 8 past their res shrine, 5 NPCs on them, 517 damage a player in the minute before, its monks at 72 on average, the lowest at 72), with morale 79 under theirs, the stand not held against the stay; it took one death within 60 s of the res, got 1 kill in 90 s, and three minutes on gained 1 point of its chance of winning."
    },
    {
     "rid": "e865554f-b071-5bdb-a49f-4208891c3649",
@@ -6760,8 +6406,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 3,
-    "started_at": 98.0250505704244,
-    "win_points_180": 1.833647188821741,
+    "started_at": 97.86831279467052,
+    "win_points_180": 1.9837650762084658,
     "monk_energy": {
      "mean": 66.7,
      "low": 58.0,
@@ -6793,8 +6439,8 @@
     "deaths_60": 1,
     "kills_90": 3,
     "npcs_90": 1,
-    "started_at": 98.42107977335513,
-    "win_points_180": 1.5789202266448643,
+    "started_at": 98.22240895669613,
+    "win_points_180": 1.7775910433038722,
     "monk_energy": {
      "mean": 69.0,
      "low": 66.0,
@@ -6826,10 +6472,10 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 1,
-    "started_at": 74.36645223430288,
-    "win_points_180": 25.633547765697116,
+    "started_at": 75.40882047514648,
+    "win_points_180": 24.591179524853512,
     "monk_energy": null,
-    "sentence": "True had a 74% chance of winning and stayed through Book's base res of 22:00 in the danger zone (5 of 5 past their res shrine, 2 NPCs on them, 328 damage a player in the minute before), with the stand not held against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 26 points of its chance of winning."
+    "sentence": "True had a 75% chance of winning and stayed through Book's base res of 22:00 in the danger zone (5 of 5 past their res shrine, 2 NPCs on them, 328 damage a player in the minute before), with the stand not held against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 25 points of its chance of winning."
    },
    {
     "rid": "19f38ea6-59d3-5264-a5a1-8ae0fea2e640",
@@ -6855,14 +6501,14 @@
     "deaths_60": 5,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 40.86909687655119,
-    "win_points_180": -17.133379980825293,
+    "started_at": 43.08681153014389,
+    "win_points_180": -18.7628651518604,
     "monk_energy": {
      "mean": 36.5,
      "low": 34.0,
      "n": 3
     },
-    "sentence": "hook had a 41% chance of winning and stayed through Book's base res of 10:00 in the danger zone (7 of 7 past their res shrine, 2 NPCs on them, 597 damage a player in the minute before, its monks at 36 on average, the lowest at 34), with the stand not held against the stay; it took 5 deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 17 points of its chance of winning."
+    "sentence": "hook had a 43% chance of winning and stayed through Book's base res of 10:00 in the danger zone (7 of 7 past their res shrine, 2 NPCs on them, 597 damage a player in the minute before, its monks at 36 on average, the lowest at 34), with the stand not held against the stay; it took 5 deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 19 points of its chance of winning."
    },
    {
     "rid": "19f38ea6-59d3-5264-a5a1-8ae0fea2e640",
@@ -6888,14 +6534,14 @@
     "deaths_60": 2,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 21.989224546619702,
-    "win_points_180": -20.374720923262636,
+    "started_at": 21.39938134780985,
+    "win_points_180": -19.75364730148364,
     "monk_energy": {
      "mean": 59.0,
      "low": 59.0,
      "n": 1
     },
-    "sentence": "hook had a 22% chance of winning and stayed through Book's base res of 16:00 in the danger zone (5 of 7 past their res shrine, 4 NPCs on them, 438 damage a player in the minute before, its monks at 59 on average, the lowest at 59), with the stand not held against the stay; it took 2 deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 20 points of its chance of winning."
+    "sentence": "hook had a 21% chance of winning and stayed through Book's base res of 16:00 in the danger zone (5 of 7 past their res shrine, 4 NPCs on them, 438 damage a player in the minute before, its monks at 59 on average, the lowest at 59), with the stand not held against the stay; it took 2 deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on lost 20 points of its chance of winning."
    },
    {
     "rid": "0f5da5fc-c47d-5249-a5b9-f9a9fd6c92ca",
@@ -6921,14 +6567,14 @@
     "deaths_60": 0,
     "kills_90": 5,
     "npcs_90": 2,
-    "started_at": 98.48330927195617,
-    "win_points_180": 1.450827535472865,
+    "started_at": 98.25584434235066,
+    "win_points_180": 1.6567598211858714,
     "monk_energy": {
      "mean": 50.7,
      "low": 49.0,
      "n": 3
     },
-    "sentence": "RACK had a 98% chance of winning and stayed through push's base res of 4:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 322 damage a player in the minute before, its monks at 51 on average, the lowest at 49), with the stand not held against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 1 point of its chance of winning."
+    "sentence": "RACK had a 98% chance of winning and stayed through push's base res of 4:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 322 damage a player in the minute before, its monks at 51 on average, the lowest at 49), with the stand not held against the stay; it took no deaths within 60 s of the res, got 5 kills in 90 s, and three minutes on gained 2 points of its chance of winning."
    },
    {
     "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
@@ -6954,8 +6600,8 @@
     "deaths_60": 0,
     "kills_90": 1,
     "npcs_90": 1,
-    "started_at": 95.10528067531565,
-    "win_points_180": 2.125197779723542,
+    "started_at": 95.19966194834369,
+    "win_points_180": 2.123638605865119,
     "monk_energy": {
      "mean": 61.0,
      "low": 60.5,
@@ -6987,8 +6633,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 0,
-    "started_at": 98.01898546467305,
-    "win_points_180": -0.27983540555506226,
+    "started_at": 98.06336728373168,
+    "win_points_180": -0.357526759393445,
     "monk_energy": {
      "mean": 47.0,
      "low": 44.0,
@@ -7020,8 +6666,8 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 3,
-    "started_at": 97.825670761404,
-    "win_points_180": 1.1879386640595069,
+    "started_at": 97.74473894930162,
+    "win_points_180": 1.334986235783553,
     "monk_energy": {
      "mean": 61.8,
      "low": 51.5,
@@ -7053,8 +6699,8 @@
     "deaths_60": 0,
     "kills_90": 6,
     "npcs_90": 1,
-    "started_at": 97.65611155356362,
-    "win_points_180": 2.343888446436382,
+    "started_at": 97.65627960439657,
+    "win_points_180": 2.3437203956034325,
     "monk_energy": {
      "mean": 52.5,
      "low": 46.0,
@@ -7086,8 +6732,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 2,
-    "started_at": 99.60516609330169,
-    "win_points_180": 0.39483390669831087,
+    "started_at": 99.60596001779555,
+    "win_points_180": 0.3940399822044527,
     "monk_energy": {
      "mean": 47.3,
      "low": 47.0,
@@ -7119,14 +6765,14 @@
     "deaths_60": 0,
     "kills_90": 0,
     "npcs_90": 2,
-    "started_at": 95.61621633190936,
-    "win_points_180": 2.9607094989101967,
+    "started_at": 95.48701396315556,
+    "win_points_180": 3.0499219222754115,
     "monk_energy": {
      "mean": 49.7,
      "low": 42.1,
      "n": 3
     },
-    "sentence": "HC had a 96% chance of winning and stayed through Team's base res of 16:00 in the danger zone (7 of 8 past their res shrine, 4 NPCs on them, 401 damage a player in the minute before, its monks at 50 on average, the lowest at 42), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
+    "sentence": "HC had a 95% chance of winning and stayed through Team's base res of 16:00 in the danger zone (7 of 8 past their res shrine, 4 NPCs on them, 401 damage a player in the minute before, its monks at 50 on average, the lowest at 42), with nothing against the stay; it took no deaths within 60 s of the res, got 0 kills in 90 s, and three minutes on gained 3 points of its chance of winning."
    },
    {
     "rid": "4f3405ed-8f44-5eec-a64a-1d2e16d7a748",
@@ -7152,8 +6798,8 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 0,
-    "started_at": 98.78155012351796,
-    "win_points_180": 1.2184498764820417,
+    "started_at": 98.76857969024663,
+    "win_points_180": 1.2314203097533727,
     "monk_energy": {
      "mean": 72.0,
      "low": 72.0,
@@ -7185,8 +6831,8 @@
     "deaths_60": 1,
     "kills_90": 3,
     "npcs_90": 3,
-    "started_at": 99.70436882593926,
-    "win_points_180": 0.2956311740607509,
+    "started_at": 99.71607202376677,
+    "win_points_180": 0.2839279762332225,
     "monk_energy": {
      "mean": 52.2,
      "low": 40.5,
@@ -7218,8 +6864,8 @@
     "deaths_60": 0,
     "kills_90": 2,
     "npcs_90": 0,
-    "started_at": 99.72838567393374,
-    "win_points_180": 0.20980829467502904,
+    "started_at": 99.73504199562582,
+    "win_points_180": 0.203112108399639,
     "monk_energy": {
      "mean": 41.7,
      "low": 35.0,
@@ -7251,8 +6897,8 @@
     "deaths_60": 0,
     "kills_90": 6,
     "npcs_90": 1,
-    "started_at": 99.83354921395498,
-    "win_points_180": 0.16645078604501373,
+    "started_at": 99.8362693551875,
+    "win_points_180": 0.16373064481250976,
     "monk_energy": {
      "mean": 48.7,
      "low": 45.0,
@@ -7284,14 +6930,14 @@
     "deaths_60": 0,
     "kills_90": 4,
     "npcs_90": 2,
-    "started_at": 64.75374429088426,
-    "win_points_180": 35.24625570911575,
+    "started_at": 64.33897916476026,
+    "win_points_180": 35.66102083523974,
     "monk_energy": {
      "mean": 60.0,
      "low": 47.0,
      "n": 2
     },
-    "sentence": "chic had a 65% chance of winning and stayed through \u6226\u6226\u6226\u6226's base res of 10:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 505 damage a player in the minute before, its monks at 60 on average, the lowest at 47), with nothing against the stay; it took no deaths within 60 s of the res, got 4 kills in 90 s, and three minutes on gained 35 points of its chance of winning."
+    "sentence": "chic had a 64% chance of winning and stayed through \u6226\u6226\u6226\u6226's base res of 10:00 in the danger zone (8 of 8 past their res shrine, 4 NPCs on them, 505 damage a player in the minute before, its monks at 60 on average, the lowest at 47), with nothing against the stay; it took no deaths within 60 s of the res, got 4 kills in 90 s, and three minutes on gained 36 points of its chance of winning."
    }
   ]
  }

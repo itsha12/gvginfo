@@ -1,22 +1,22 @@
 {
- "attempts": 26900,
- "matches": 564,
+ "attempts": 25080,
+ "matches": 521,
  "cuts": {},
  "kinds": {
   "the attack's frontline snared": {
    "with": [
-    1721,
-    22.0
+    1610,
+    21.8
    ],
    "without": [
-    25179,
+    23470,
     32.9
    ],
-   "spikes_with": 947,
-   "difference": -12.267861082168306,
+   "spikes_with": 887,
+   "difference": -12.3193894252861,
    "range": [
-    -14.248909768384028,
-    -10.196010501861233
+    -14.317879133068478,
+    -10.17774489587981
    ],
    "groups_right": [
     10,

@@ -1,79 +1,79 @@
 {
- "cases": 2515,
+ "cases": 2333,
  "skipped": {
-  "from split elsewhere: left for the split family, or the wipe's own job": 3081,
-  "no clear decision (the numbers never held, or a player counted twice)": 587,
-  "flag lead not read": 59,
-  "kills at their base, the wipe's own job": 70,
-  "no main team alive 20 s in": 9,
+  "from split elsewhere: left for the split family, or the wipe's own job": 2870,
+  "no clear decision (the numbers never held, or a player counted twice)": 546,
+  "flag lead not read": 57,
+  "kills at their base, the wipe's own job": 63,
+  "no main team alive 20 s in": 8,
   "from wipe: left for the split family, or the wipe's own job": 12
  },
  "counts": {
   "kills, up": [
-   1051,
-   433
+   983,
+   406
   ],
   "kills, down": [
-   893,
-   410
+   830,
+   383
   ],
   "runner away, up": [
-   141,
-   122
+   132,
+   114
   ],
   "runner away, down": [
-   191,
-   155
+   178,
+   145
   ],
   "on the way, up": [
-   119,
-   101
+   104,
+   89
   ],
   "on the way, down": [
-   120,
-   103
+   106,
+   91
   ]
  },
  "checks": {
   "B1 up by two or more kills more often than up by one": {
-   "first": 0.8205128205128205,
-   "second": 0.6742857142857143,
-   "difference": 0.14622710622710622,
+   "first": 0.8151515151515152,
+   "second": 0.6814701378254211,
+   "difference": 0.1336813773260941,
    "range": [
-    0.10490093066262159,
-    0.18849389213328543
+    0.08467394712852579,
+    0.17834266008893276
    ],
    "n": [
-    351,
-    700
+    330,
+    653
    ],
    "reads": "HOLDS"
   },
   "B2 the base res far off kills more often than the base res near": {
-   "first": 0.7578558225508318,
-   "second": 0.6214953271028038,
-   "difference": 0.13636049544802809,
+   "first": 0.7554671968190855,
+   "second": 0.6313131313131313,
+   "difference": 0.1241540655059542,
    "range": [
-    0.06712399939624343,
-    0.20414355479369342
+    0.051214390257152125,
+    0.19172006317977064
    ],
    "n": [
-    541,
-    214
+    503,
+    198
    ],
    "reads": "HOLDS"
   },
   "B3 the base res far off, the numbers last longer": {
-   "first": 62.98336414048059,
-   "second": 43.6822429906542,
-   "difference": 19.301121149826386,
+   "first": 62.286282306163024,
+   "second": 44.36363636363637,
+   "difference": 17.922645942526657,
    "range": [
-    14.199338861443856,
-    24.152106364113028
+    13.047201765430248,
+    23.44151919323081
    ],
    "n": [
-    541,
-    214
+    503,
+    198
    ],
    "reads": "HOLDS"
   }
@@ -81,367 +81,310 @@
  "as_it_fell": {
   "Up on numbers from kills": {
    "stay and kill": {
-    "cases": 725,
-    "matches": 366,
-    "started at": 77.6185175545668,
-    "the 60 s before": 3.9558182645031894,
-    "they lose one": 76.27586206896552,
-    "we lose one": 11.172413793103448,
-    "net kills": 2.6013793103448277,
-    "net NPCs": 1.1475862068965517,
-    "flags": 0.02219236209335219,
-    "win points 90": 4.076070013114124,
-    "win points 180": 5.730898782390088
+    "cases": 681,
+    "matches": 347,
+    "started at": 77.71661257954305,
+    "the 60 s before": 3.8305129728035823,
+    "they lose one": 76.79882525697504,
+    "we lose one": 11.16005873715125,
+    "net kills": 2.643171806167401,
+    "net NPCs": 1.171806167400881,
+    "flags": 0.01796686746987952,
+    "win points 90": 4.1911928670387555,
+    "win points 180": 5.912082536309864
    },
    "push into their base for NPCs": {
-    "cases": 191,
-    "matches": 156,
-    "started at": 84.97448643461468,
-    "the 60 s before": 4.379581595695749,
-    "they lose one": 77.4869109947644,
-    "we lose one": 11.518324607329843,
-    "net kills": 2.6282722513089007,
-    "net NPCs": 1.7015706806282722,
-    "flags": 0.028196721311475405,
-    "win points 90": 4.914895491529125,
-    "win points 180": 5.826432456680832
+    "cases": 176,
+    "matches": 146,
+    "started at": 84.8770586988145,
+    "the 60 s before": 4.229957690665363,
+    "they lose one": 77.27272727272727,
+    "we lose one": 12.5,
+    "net kills": 2.5681818181818183,
+    "net NPCs": 1.7102272727272727,
+    "flags": 0.03508875739644971,
+    "win points 90": 4.89323537156111,
+    "win points 180": 6.014443041962525
    },
    "push their flagger": {
-    "cases": 8,
-    "matches": 8,
-    "started at": 71.52660430308362,
-    "the 60 s before": 5.38062077512336,
-    "they lose one": 75.0,
+    "cases": 7,
+    "matches": 7,
+    "started at": 68.01846996382373,
+    "the 60 s before": 5.423302275461659,
+    "they lose one": 71.42857142857143,
     "we lose one": 0.0,
-    "net kills": 1.125,
-    "net NPCs": 0.5,
-    "flags": 0.43375,
-    "win points 90": 4.165005288922021,
-    "win points 180": 3.9590031225417386
+    "net kills": 1.0,
+    "net NPCs": 0.14285714285714285,
+    "flags": 0.3771428571428571,
+    "win points 90": 3.7629891398171287,
+    "win points 180": 3.59453439950991
    },
    "run a flag for a backup": {
-    "cases": 74,
-    "matches": 65,
-    "started at": 58.126033316610105,
-    "the 60 s before": 3.7051474008257803,
-    "they lose one": 59.45945945945946,
-    "we lose one": 16.216216216216218,
-    "net kills": 1.3108108108108107,
-    "net NPCs": 0.5405405405405406,
-    "flags": 0.6621621621621622,
-    "win points 90": 6.716528960099172,
-    "win points 180": 9.567165070182407
+    "cases": 71,
+    "matches": 62,
+    "started at": 57.84564691684493,
+    "the 60 s before": 3.693693832454535,
+    "they lose one": 60.56338028169014,
+    "we lose one": 15.492957746478872,
+    "net kills": 1.323943661971831,
+    "net NPCs": 0.5633802816901409,
+    "flags": 0.6990140845070423,
+    "win points 90": 6.924660924208377,
+    "win points 180": 10.097814070116264
    },
    "fall back and reset": {
-    "cases": 53,
-    "matches": 52,
-    "started at": 77.32401287983112,
-    "the 60 s before": 3.7210138543382443,
-    "they lose one": 62.264150943396224,
-    "we lose one": 15.09433962264151,
-    "net kills": 1.7735849056603774,
-    "net NPCs": 1.0,
-    "flags": 0.08245283018867924,
-    "win points 90": 5.184826690146942,
-    "win points 180": 7.292827676772855
+    "cases": 48,
+    "matches": 48,
+    "started at": 78.08306782830422,
+    "the 60 s before": 3.2955707808943497,
+    "they lose one": 60.416666666666664,
+    "we lose one": 14.583333333333334,
+    "net kills": 1.75,
+    "net NPCs": 0.8958333333333334,
+    "flags": 0.04270833333333334,
+    "win points 90": 4.6477473041478,
+    "win points 180": 6.51479139655499
    }
   },
   "Down on numbers from kills": {
    "stay and fight": {
-    "cases": 555,
-    "matches": 301,
-    "started at": 29.192251153709186,
-    "the 60 s before": -4.170995097817769,
-    "they lose one": 13.153153153153152,
-    "we lose one": 69.72972972972973,
-    "net kills": -2.0702702702702704,
-    "net NPCs": -0.8576576576576577,
-    "flags": -0.09465579710144928,
-    "win points 90": -4.7788268975846195,
-    "win points 180": -6.587101289488609
+    "cases": 520,
+    "matches": 282,
+    "started at": 29.230963387897617,
+    "the 60 s before": -4.134521346520535,
+    "they lose one": 13.26923076923077,
+    "we lose one": 70.1923076923077,
+    "net kills": -2.076923076923077,
+    "net NPCs": -0.8596153846153847,
+    "flags": -0.09346228239845261,
+    "win points 90": -4.790080913099704,
+    "win points 180": -6.582510051461548
    },
    "fall to footmen": {
-    "cases": 208,
-    "matches": 161,
-    "started at": 33.5034882699131,
-    "the 60 s before": -4.136482023511415,
-    "they lose one": 14.903846153846153,
-    "we lose one": 71.63461538461539,
-    "net kills": -2.1586538461538463,
-    "net NPCs": -1.1923076923076923,
-    "flags": -0.17170731707317075,
-    "win points 90": -5.654816200885326,
-    "win points 180": -6.24321584131342
+    "cases": 193,
+    "matches": 147,
+    "started at": 34.56033158162495,
+    "the 60 s before": -3.992889017013385,
+    "they lose one": 15.025906735751295,
+    "we lose one": 70.98445595854922,
+    "net kills": -2.155440414507772,
+    "net NPCs": -1.1761658031088082,
+    "flags": -0.17626315789473682,
+    "win points 90": -5.820614233644789,
+    "win points 180": -6.326455007507917
    },
    "retreat to the pit": {
-    "cases": 116,
-    "matches": 105,
-    "started at": 12.628145904567392,
-    "the 60 s before": -5.561902070100849,
-    "they lose one": 6.896551724137931,
-    "we lose one": 78.44827586206897,
-    "net kills": -2.689655172413793,
-    "net NPCs": -2.1551724137931036,
-    "flags": -0.038571428571428576,
-    "win points 90": -5.277245039001441,
-    "win points 180": -6.723737649852431
+    "cases": 104,
+    "matches": 94,
+    "started at": 12.395782444453504,
+    "the 60 s before": -4.8519136770878415,
+    "they lose one": 6.730769230769231,
+    "we lose one": 78.84615384615384,
+    "net kills": -2.7115384615384617,
+    "net NPCs": -2.1153846153846154,
+    "flags": -0.0719,
+    "win points 90": -5.058247751858166,
+    "win points 180": -6.913880723619021
    },
    "trade with a split": {
-    "cases": 14,
-    "matches": 14,
-    "started at": 22.647304973313133,
-    "the 60 s before": -1.6108049792996504,
+    "cases": 13,
+    "matches": 13,
+    "started at": 22.35672939192948,
+    "the 60 s before": -0.7981280046003718,
     "they lose one": 0.0,
-    "we lose one": 92.85714285714286,
-    "net kills": -2.4285714285714284,
-    "net NPCs": -0.42857142857142855,
-    "flags": -0.43,
-    "win points 90": -3.697625570672581,
-    "win points 180": -2.4362827526857305
+    "we lose one": 92.3076923076923,
+    "net kills": -2.5384615384615383,
+    "net NPCs": -0.46153846153846156,
+    "flags": -0.3861538461538461,
+    "win points 90": -4.296441034978335,
+    "win points 180": -4.1972750313627065
    }
   },
   "Up on numbers, their runner away or their players on the way": {
    "stay and kill": {
-    "cases": 192,
-    "matches": 163,
-    "started at": 54.000535224375504,
-    "the 60 s before": 0.5147244430380145,
-    "they lose one": 38.02083333333333,
-    "we lose one": 25.0,
-    "net kills": 0.3854166666666667,
-    "net NPCs": 0.14583333333333334,
-    "flags": -0.07864583333333335,
-    "win points 90": 0.7348062837728798,
-    "win points 180": 0.9435989624321812
+    "cases": 175,
+    "matches": 150,
+    "started at": 53.947839924372964,
+    "the 60 s before": 0.6125431896687444,
+    "they lose one": 38.285714285714285,
+    "we lose one": 22.857142857142858,
+    "net kills": 0.38285714285714284,
+    "net NPCs": 0.10285714285714286,
+    "flags": -0.06262857142857144,
+    "win points 90": 0.768680793880613,
+    "win points 180": 1.1279793221050753
    },
    "push into their base for NPCs": {
-    "cases": 23,
-    "matches": 22,
-    "started at": 70.72994767232899,
-    "the 60 s before": 2.48627652640638,
-    "they lose one": 65.21739130434783,
-    "we lose one": 13.043478260869565,
-    "net kills": 2.217391304347826,
-    "net NPCs": 0.7391304347826086,
-    "flags": -0.4208695652173913,
-    "win points 90": 3.2568937151552513,
-    "win points 180": 10.681706087708601
+    "cases": 21,
+    "matches": 21,
+    "started at": 68.16639568007187,
+    "the 60 s before": 2.7753771599049886,
+    "they lose one": 61.904761904761905,
+    "we lose one": 14.285714285714285,
+    "net kills": 2.0,
+    "net NPCs": 0.6666666666666666,
+    "flags": -0.4576190476190476,
+    "win points 90": 3.506096064210584,
+    "win points 180": 11.463768876528594
    },
    "push their flagger": {
     "cases": 1,
     "matches": 1,
-    "started at": 94.0456215504204,
-    "the 60 s before": 14.308835769563633,
+    "started at": 93.60542905495102,
+    "the 60 s before": 14.061105380506811,
     "they lose one": 100.0,
     "we lose one": 0.0,
     "net kills": 4.0,
     "net NPCs": 0.0,
     "flags": -0.19,
-    "win points 90": 2.8506149228219813,
-    "win points 180": 5.9543784495796
+    "win points 90": 2.9490691444766126,
+    "win points 180": 6.394570945048983
    },
    "run a flag for a backup": {
-    "cases": 22,
-    "matches": 20,
-    "started at": 58.186717605439675,
-    "the 60 s before": 2.7845302777902203,
-    "they lose one": 45.45454545454545,
-    "we lose one": 9.090909090909092,
-    "net kills": 0.7727272727272727,
-    "net NPCs": 0.3181818181818182,
-    "flags": 0.3559090909090909,
-    "win points 90": 5.743006349542274,
-    "win points 180": 7.447325366311984
+    "cases": 21,
+    "matches": 19,
+    "started at": 58.94328176463334,
+    "the 60 s before": 3.492431344348265,
+    "they lose one": 42.857142857142854,
+    "we lose one": 9.523809523809524,
+    "net kills": 0.7619047619047619,
+    "net NPCs": 0.3333333333333333,
+    "flags": 0.41714285714285715,
+    "win points 90": 5.819943282721679,
+    "win points 180": 8.08766123905628
    },
    "fall back and reset": {
-    "cases": 22,
-    "matches": 21,
-    "started at": 52.57869667005978,
-    "the 60 s before": 1.3279990395796044,
-    "they lose one": 50.0,
-    "we lose one": 27.27272727272727,
-    "net kills": 0.45454545454545453,
-    "net NPCs": -0.45454545454545453,
-    "flags": -0.32136363636363635,
-    "win points 90": 0.9268986568693137,
-    "win points 180": -3.0224668889619477
+    "cases": 18,
+    "matches": 17,
+    "started at": 50.927800388255974,
+    "the 60 s before": 0.3859078603506468,
+    "they lose one": 44.44444444444444,
+    "we lose one": 27.77777777777778,
+    "net kills": 0.5,
+    "net NPCs": -0.6111111111111112,
+    "flags": -0.3094444444444444,
+    "win points 90": 1.3060763209448314,
+    "win points 180": -2.604749406127781
    }
   },
   "Down on numbers, our runner away or our players on the way": {
    "stay and fight": {
-    "cases": 255,
-    "matches": 195,
-    "started at": 48.62416025099656,
-    "the 60 s before": -0.45096896120842167,
-    "they lose one": 24.313725490196077,
-    "we lose one": 38.43137254901961,
-    "net kills": -0.3215686274509804,
-    "net NPCs": 0.07058823529411765,
-    "flags": 0.10666666666666665,
-    "win points 90": -0.15963508850003474,
-    "win points 180": -0.1507735626294664
+    "cases": 236,
+    "matches": 181,
+    "started at": 49.407176101861104,
+    "the 60 s before": -0.4611411790574066,
+    "they lose one": 23.30508474576271,
+    "we lose one": 37.71186440677966,
+    "net kills": -0.288135593220339,
+    "net NPCs": 0.1016949152542373,
+    "flags": 0.09283898305084748,
+    "win points 90": -0.2266046836566121,
+    "win points 180": -0.1316746099216605
    },
    "fall to footmen": {
-    "cases": 42,
-    "matches": 41,
-    "started at": 57.07983665114422,
-    "the 60 s before": 0.7611771219216937,
-    "they lose one": 23.809523809523807,
-    "we lose one": 40.476190476190474,
-    "net kills": -0.6904761904761905,
-    "net NPCs": -0.38095238095238093,
-    "flags": 0.3138095238095238,
-    "win points 90": -1.8331496354052317,
-    "win points 180": -3.4602395633311804
+    "cases": 36,
+    "matches": 35,
+    "started at": 56.066192539850555,
+    "the 60 s before": 0.46593025023087614,
+    "they lose one": 16.666666666666664,
+    "we lose one": 41.66666666666667,
+    "net kills": -1.0555555555555556,
+    "net NPCs": -0.3888888888888889,
+    "flags": 0.2761111111111111,
+    "win points 90": -2.7190839592600233,
+    "win points 180": -5.056500697590141
    },
    "retreat to the pit": {
-    "cases": 12,
-    "matches": 12,
-    "started at": 29.95204496456127,
-    "the 60 s before": -5.179853132082515,
-    "they lose one": 8.333333333333332,
-    "we lose one": 58.333333333333336,
-    "net kills": -1.5833333333333333,
-    "net NPCs": -0.25,
-    "flags": 0.15083333333333335,
-    "win points 90": -4.803490761402916,
-    "win points 180": -12.775294308150562
+    "cases": 10,
+    "matches": 10,
+    "started at": 33.37264611467779,
+    "the 60 s before": -3.343696619849102,
+    "they lose one": 10.0,
+    "we lose one": 60.0,
+    "net kills": -1.4,
+    "net NPCs": 0.0,
+    "flags": 0.13899999999999998,
+    "win points 90": -5.327005245643566,
+    "win points 180": -16.19249504703237
    },
    "trade with a split": {
     "cases": 2,
     "matches": 2,
-    "started at": 63.933589042574766,
-    "the 60 s before": -3.47600466309167,
+    "started at": 63.95009712328028,
+    "the 60 s before": -3.5486401795166826,
     "they lose one": 0.0,
     "we lose one": 0.0,
     "net kills": 0.0,
     "net NPCs": -0.5,
     "flags": 0.14,
-    "win points 90": -0.14057439040313646,
-    "win points 180": -0.1370135837377855
+    "win points 90": -0.18422031279750894,
+    "win points 180": -0.13697894216501694
    }
   }
  },
  "ended": {
   "up by one": {
-   "situations": 700,
-   "a res in their fight while the numbers stood": 296,
-   "then over within 6 s": 0.4189189189189189,
-   "then still up 30 s on": 0.39864864864864863,
-   "seconds more (middle)": 16.5,
-   "ended within 12 s of the base res": 250
+   "situations": 653,
+   "a res in their fight while the numbers stood": 284,
+   "then over within 6 s": 0.4225352112676056,
+   "then still up 30 s on": 0.397887323943662,
+   "seconds more (middle)": 17.0,
+   "ended within 12 s of the base res": 229
   },
   "up by two or more": {
-   "situations": 351,
-   "a res in their fight while the numbers stood": 98,
-   "then over within 6 s": 0.16326530612244897,
-   "then still up 30 s on": 0.6224489795918368,
+   "situations": 330,
+   "a res in their fight while the numbers stood": 92,
+   "then over within 6 s": 0.17391304347826086,
+   "then still up 30 s on": 0.6195652173913043,
    "seconds more (middle)": 39.5,
-   "ended within 12 s of the base res": 165
+   "ended within 12 s of the base res": 159
   }
  },
- "K": 45,
+ "K": 30,
  "advice_test": {
   "Down on numbers from a runner away or players on the way": {
    "60": {
     "tally": {
-     "cases": 311,
-     "no clear advice": 214,
-     "clear advice": 97
+     "cases": 284,
+     "no clear advice": 181,
+     "clear advice": 61,
+     "too few cases": 42
     },
-    "rows": 97,
-    "matched": 60,
+    "rows": 61,
+    "matched": 37,
     "advice": {
-     "fall to footmen": 18,
-     "stay and fight": 79
+     "fall to footmen": 14,
+     "stay and fight": 47
     },
-    "v": {
-     "effect": 0.6511270324798228,
-     "range": [
-      -3.508002368810794,
-      3.58256606109928
-     ],
-     "matched_mean": 0.042313094688588494,
-     "unmatched_mean": -1.893415799869026,
-     "verdict": "no clear difference"
-    },
-    "end": {
-     "effect": 10.615180931881367,
-     "range": [
-      -7.707213301427133,
-      27.13528181312519
-     ],
-     "matched_mean": -4.0258226537743935,
-     "unmatched_mean": -5.321877113747623,
-     "verdict": "no clear difference"
-    },
-    "pre": {
-     "effect": 1.8171470601453168,
-     "range": [
-      -0.5876471594696936,
-      4.930399740635007
-     ],
-     "matched_mean": 0.25957258451570553,
-     "unmatched_mean": -0.9438196009429587,
-     "verdict": "no clear difference"
-    },
-    "matches": 85
+    "verdict": "too few to call"
    },
    "90": {
     "tally": {
-     "cases": 311,
-     "no clear advice": 211,
-     "clear advice": 100
+     "cases": 284,
+     "no clear advice": 179,
+     "clear advice": 63,
+     "too few cases": 42
     },
-    "rows": 100,
-    "matched": 62,
+    "rows": 63,
+    "matched": 41,
     "advice": {
-     "stay and fight": 80,
-     "fall to footmen": 20
+     "stay and fight": 52,
+     "fall to footmen": 11
     },
-    "v": {
-     "effect": -0.07872978569061388,
-     "range": [
-      -4.545390453620821,
-      3.9810522948312155
-     ],
-     "matched_mean": 0.8264056597738887,
-     "unmatched_mean": -1.2033534035152786,
-     "verdict": "no clear difference"
-    },
-    "end": {
-     "effect": 7.318976694367781,
-     "range": [
-      -7.193305933588591,
-      22.78156013343497
-     ],
-     "matched_mean": 3.790622203636844,
-     "unmatched_mean": -0.997658282069203,
-     "verdict": "no clear difference"
-    },
-    "pre": {
-     "effect": 0.9013976845817571,
-     "range": [
-      -1.4575374114179778,
-      3.5721942241754046
-     ],
-     "matched_mean": 0.6418273239419985,
-     "unmatched_mean": -0.40535567010976475,
-     "verdict": "no clear difference"
-    },
-    "matches": 85
+    "verdict": "too few to call"
    },
    "180": {
     "tally": {
-     "cases": 311,
-     "no clear advice": 232,
-     "clear advice": 79
+     "cases": 284,
+     "no clear advice": 172,
+     "clear advice": 70,
+     "too few cases": 42
     },
-    "rows": 79,
-    "matched": 54,
+    "rows": 70,
+    "matched": 50,
     "advice": {
-     "stay and fight": 69,
-     "fall to footmen": 10
+     "stay and fight": 61,
+     "fall to footmen": 9
     },
     "verdict": "too few to call"
    }
@@ -449,145 +392,145 @@
   "Down on numbers from kills": {
    "60": {
     "tally": {
-     "cases": 893,
-     "no clear advice": 485,
-     "clear advice": 408
+     "cases": 830,
+     "no clear advice": 496,
+     "clear advice": 334
     },
-    "rows": 408,
-    "matched": 120,
+    "rows": 334,
+    "matched": 95,
     "advice": {
-     "stay and fight": 89,
-     "retreat to the pit": 251,
-     "fall to footmen": 68
+     "retreat to the pit": 216,
+     "stay and fight": 77,
+     "fall to footmen": 41
     },
     "v": {
-     "effect": 0.41429001117032804,
+     "effect": 1.2278815850769467,
      "range": [
-      -1.1452948705633397,
-      2.2560803769106954
+      -0.9196776197406067,
+      3.3725358996993995
      ],
-     "matched_mean": -4.561786790040328,
-     "unmatched_mean": -3.7935521391608154,
+     "matched_mean": -4.2581545404205325,
+     "unmatched_mean": -3.6848752867157684,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": -2.1950829214756524,
+     "effect": -4.27614593630621,
      "range": [
-      -8.280847055567982,
-      5.3383890275485335
+      -11.888839969735125,
+      3.8665377946993527
      ],
-     "matched_mean": -11.706461641521422,
-     "unmatched_mean": -5.316933247313079,
+     "matched_mean": -11.590611189367793,
+     "unmatched_mean": -4.428401041298382,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 0.6102881629125178,
+     "effect": 0.48385274304491166,
      "range": [
-      -0.6613425374281942,
-      2.09405890464685
+      -0.9898879248137108,
+      1.8148699712911007
      ],
-     "matched_mean": -5.590548996407958,
-     "unmatched_mean": -4.078217424676969,
+     "matched_mean": -5.344274887702031,
+     "unmatched_mean": -3.571010548200169,
      "verdict": "no clear difference"
     },
-    "matches": 277
+    "matches": 243
    },
    "90": {
     "tally": {
-     "cases": 893,
-     "no clear advice": 491,
-     "clear advice": 402
+     "cases": 830,
+     "no clear advice": 484,
+     "clear advice": 346
     },
-    "rows": 402,
-    "matched": 124,
+    "rows": 346,
+    "matched": 123,
     "advice": {
-     "retreat to the pit": 261,
-     "stay and fight": 96,
-     "fall to footmen": 45
+     "stay and fight": 98,
+     "retreat to the pit": 218,
+     "fall to footmen": 30
     },
     "v": {
-     "effect": 0.23872612516055897,
+     "effect": 1.0178217595531756,
      "range": [
-      -2.2087613895989264,
-      2.593476217275876
+      -1.1289307229130185,
+      3.3518752137388703
      ],
-     "matched_mean": -3.809315023556666,
-     "unmatched_mean": -4.166133399571694,
+     "matched_mean": -4.371226483090235,
+     "unmatched_mean": -4.470992562334671,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": 4.860427129001751,
+     "effect": 6.709426162567231,
      "range": [
-      -1.3260088040236993,
-      12.184375931199876
+      -1.4799314462747508,
+      14.535862724507743
      ],
-     "matched_mean": -7.682464171129959,
-     "unmatched_mean": -5.450327698771143,
+     "matched_mean": -10.636225281913504,
+     "unmatched_mean": -6.654073408226293,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 1.100612378413993,
+     "effect": 0.26126979467444766,
      "range": [
-      -0.09057589856124278,
-      2.2162932004888214
+      -1.0561238933658277,
+      1.3700348324706475
      ],
-     "matched_mean": -5.481069220277652,
-     "unmatched_mean": -4.121552930576279,
+     "matched_mean": -5.26084180741348,
+     "unmatched_mean": -4.149700792298359,
      "verdict": "no clear difference"
     },
-    "matches": 287
+    "matches": 258
    },
    "180": {
     "tally": {
-     "cases": 893,
-     "no clear advice": 524,
-     "clear advice": 369
+     "cases": 830,
+     "no clear advice": 554,
+     "clear advice": 276
     },
-    "rows": 369,
-    "matched": 137,
+    "rows": 276,
+    "matched": 116,
     "advice": {
-     "stay and fight": 89,
-     "retreat to the pit": 189,
-     "fall to footmen": 91
+     "stay and fight": 75,
+     "retreat to the pit": 147,
+     "fall to footmen": 54
     },
     "v": {
-     "effect": 0.8977656448905724,
+     "effect": 1.6676547937878987,
      "range": [
-      -1.9502301486247218,
-      3.6252341258149436
+      -2.086746624760153,
+      4.702479680209461
      ],
-     "matched_mean": -4.007795426321143,
-     "unmatched_mean": -4.197910396486612,
+     "matched_mean": -4.762714590338654,
+     "unmatched_mean": -4.522636400985699,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": 0.1300050128003254,
+     "effect": 4.699444475405808,
      "range": [
-      -6.411229086665429,
-      6.469710961790268
+      -2.2727652413798887,
+      11.984855084994361
      ],
-     "matched_mean": -5.333810588054468,
-     "unmatched_mean": -3.400552773989193,
+     "matched_mean": -6.942605407298896,
+     "unmatched_mean": -5.164425679849206,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 0.5220280612234984,
+     "effect": 0.06990725601997924,
      "range": [
-      -0.47144899514511346,
-      1.7345236850038486
+      -1.009710570792004,
+      1.3020601515746646
      ],
-     "matched_mean": -5.113577259188547,
-     "unmatched_mean": -4.16526503588537,
+     "matched_mean": -5.333812169074214,
+     "unmatched_mean": -3.3784021999403944,
      "verdict": "no clear difference"
     },
-    "matches": 259
+    "matches": 209
    }
   },
   "Up on numbers from a runner away or players on the way": {
    "60": {
     "tally": {
-     "cases": 260,
-     "too few cases": 260
+     "cases": 236,
+     "too few cases": 236
     },
     "rows": 0,
     "matched": 0,
@@ -596,8 +539,8 @@
    },
    "90": {
     "tally": {
-     "cases": 260,
-     "too few cases": 260
+     "cases": 236,
+     "too few cases": 236
     },
     "rows": 0,
     "matched": 0,
@@ -606,8 +549,8 @@
    },
    "180": {
     "tally": {
-     "cases": 260,
-     "too few cases": 260
+     "cases": 236,
+     "too few cases": 236
     },
     "rows": 0,
     "matched": 0,
@@ -618,141 +561,141 @@
   "Up on numbers from kills": {
    "60": {
     "tally": {
-     "cases": 1051,
-     "no clear advice": 793,
-     "clear advice": 258
+     "cases": 983,
+     "no clear advice": 770,
+     "clear advice": 213
     },
-    "rows": 258,
-    "matched": 38,
+    "rows": 213,
+    "matched": 35,
     "advice": {
-     "push into their base for NPCs": 127,
-     "run a flag for a backup": 51,
-     "fall back and reset": 63,
-     "stay and kill": 17
+     "push into their base for NPCs": 118,
+     "run a flag for a backup": 33,
+     "stay and kill": 20,
+     "fall back and reset": 42
     },
     "v": {
-     "effect": 1.8058308945462105,
+     "effect": 1.1340436149866315,
      "range": [
-      -0.2775752395679533,
-      3.908470137820661
+      -1.4459380123489283,
+      3.912061018833843
      ],
-     "matched_mean": 6.954953164593215,
-     "unmatched_mean": 3.995959763453268,
+     "matched_mean": 6.103388724932945,
+     "unmatched_mean": 4.016377522015463,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": -1.4636885745688053,
+     "effect": 2.316436960378609,
      "range": [
-      -12.225068626772092,
-      7.6759531775409675
+      -6.463099848184045,
+      11.68405289427412
      ],
-     "matched_mean": 8.971572063841421,
-     "unmatched_mean": 8.879660647344208,
+     "matched_mean": 10.209198129140521,
+     "unmatched_mean": 10.029207322670345,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 1.9340844018476733,
+     "effect": 3.4379754589122435,
      "range": [
-      0.4094350144651301,
-      3.6000631548365574
+      0.9039821275927992,
+      5.637523397896857
      ],
-     "matched_mean": 5.469801320328882,
-     "unmatched_mean": 4.502088163210752,
+     "matched_mean": 5.510648810394221,
+     "unmatched_mean": 3.8762773523445206,
      "verdict": "better"
     },
-    "matches": 186
+    "matches": 161
    },
    "90": {
     "tally": {
-     "cases": 1051,
-     "no clear advice": 764,
-     "clear advice": 287
+     "cases": 983,
+     "no clear advice": 722,
+     "clear advice": 261
     },
-    "rows": 287,
-    "matched": 59,
+    "rows": 261,
+    "matched": 45,
     "advice": {
-     "push into their base for NPCs": 145,
-     "stay and kill": 30,
-     "fall back and reset": 62,
-     "run a flag for a backup": 50
+     "push into their base for NPCs": 135,
+     "run a flag for a backup": 50,
+     "fall back and reset": 58,
+     "stay and kill": 18
     },
     "v": {
-     "effect": 0.5739874316200491,
+     "effect": 1.7153166815955863,
      "range": [
-      -1.5863838331356501,
-      2.3488388379613125
+      -1.2384213184942485,
+      4.679082528225297
      ],
-     "matched_mean": 7.293822615481411,
-     "unmatched_mean": 5.0663460921869286,
+     "matched_mean": 7.141220542212992,
+     "unmatched_mean": 4.312469007787746,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": 1.5324546674964379,
+     "effect": 0.17257933878845366,
      "range": [
-      -6.01251403435603,
-      9.179529858579045
+      -8.897902048167376,
+      7.762871350171038
      ],
-     "matched_mean": 9.7805126899488,
-     "unmatched_mean": 7.322220237299501,
+     "matched_mean": 8.025473480959194,
+     "unmatched_mean": 7.634034418405707,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 2.3301839475223955,
+     "effect": 2.124553936818595,
      "range": [
-      0.815463158639379,
-      4.174883028075135
+      0.3655108323467612,
+      3.702777808036377
      ],
-     "matched_mean": 5.904458292215244,
-     "unmatched_mean": 4.616932255241729,
+     "matched_mean": 4.987678009088807,
+     "unmatched_mean": 4.385147311233065,
      "verdict": "better"
     },
-    "matches": 209
+    "matches": 188
    },
    "180": {
     "tally": {
-     "cases": 1051,
-     "no clear advice": 797,
-     "clear advice": 254
+     "cases": 983,
+     "no clear advice": 745,
+     "clear advice": 238
     },
-    "rows": 254,
-    "matched": 40,
+    "rows": 238,
+    "matched": 38,
     "advice": {
-     "run a flag for a backup": 73,
-     "fall back and reset": 54,
-     "push into their base for NPCs": 96,
-     "stay and kill": 31
+     "run a flag for a backup": 70,
+     "fall back and reset": 35,
+     "push into their base for NPCs": 107,
+     "stay and kill": 26
     },
     "v": {
-     "effect": -1.0671987773564278,
+     "effect": 1.7782417463049551,
      "range": [
-      -5.028684282768778,
-      3.898840390922146
+      -1.6131120780306532,
+      5.241465760399391
      ],
-     "matched_mean": 7.325144884559599,
-     "unmatched_mean": 6.0337157299666115,
+     "matched_mean": 8.32486497148758,
+     "unmatched_mean": 6.841818507273729,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": -3.837291372874351,
+     "effect": -0.7538428304606994,
      "range": [
-      -14.361916167115421,
-      8.498134103937492
+      -11.226742590271872,
+      9.377876561217436
      ],
-     "matched_mean": 3.206182766001826,
-     "unmatched_mean": 6.9953390459726075,
+     "matched_mean": 2.2945566761050724,
+     "unmatched_mean": 5.641634419404684,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 0.9023162641786805,
+     "effect": 0.2930582908814857,
      "range": [
-      -0.8392211872786752,
-      2.6737430946476994
+      -2.110112085137103,
+      2.4887153959096135
      ],
-     "matched_mean": 4.073252652490153,
-     "unmatched_mean": 4.631808907172168,
+     "matched_mean": 3.9884852910589004,
+     "unmatched_mean": 4.493565827155124,
      "verdict": "no clear difference"
     },
-    "matches": 192
+    "matches": 178
    }
   }
  }
