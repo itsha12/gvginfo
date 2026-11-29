@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-29, after 01:00 (a new chat): R-860 and R-861 filed; his two reading changes built on `bundle-4` (development set)
+- His word on Claude's readings R-811 to R-849 filed: all stand but two (R-860 amends R-823, R-861 amends R-837); EXECUTION.md rules 53 and 66 replaced.
+- `execution.py` (`death_rulings`): on a death a monk's missed Deep Wound removal is listed only where it, with what its skill heals, would have saved him; each removal alone; one not told stays and says so; what goes is kept in `short`. The attempts' own records and the line on a survived spike are untouched.
+- `prot_would(dw_off=True)`, `removal_saves`: a removal that is a prot (Life Sheath, 48 of the set's 213 removals) is read with what the prot stops and heals and with its Divine Favor, the Deep Wound off as it lands.
+- `thrown`: `THROWN_DMG` 300 (a kill attempt stays 400 landed); read at its heaviest 3 s, the heaviest taken first and no two at one player inside 6 s (in the order of time the lower line cut 368 of 1,196 spikes short).
+- The development set against 42400c7: no play or moment moves (the plays digest holds), 323 Classic rows pass, every report and gate of `families.sh` ran. Thrown 1,196 to 2,825; into Aegis 64 to 168; section J's rows all pass (Aegis during a spike -19.1, 10/10; a block -6.5, 9/10). Deaths: 5 of 213 removals go, 2 deaths lose the line, 60 not told stay; BcS v hook 25:03 Life Sheath now saves.
+- The first trial as the full run finished (run 46230542465, 42400c7, success): Opus's to read. Next: Opus's files on `bundle-4`, Fable's commit on top, his second trial with "Trial" = yes.
+
 ## 2026-11-28, late night, to 2026-11-29 (one chat): the trial read; R-859; the last bundled change before the merge on `bundle-4` (42400c7); a trial made the full run
 - The trial he started (run 46221885494, f563834, 42 minutes): every gate held on GitHub's machine; twelve of seventeen report files differ from the branch's in the far digits of fractions only (largest 1.1e-10 of a value; measured once the storage host was allowed). `tools/golden/reports_differ.py` says it in a trial's own summary from now on.
 - `.github/workflows/pages_off.py`: both workflows remove the seven knowledge pages taken off main before they commit; no engine file changes. The merge tried on paper: one conflict, `CLAUDE.md` (main's is kept).

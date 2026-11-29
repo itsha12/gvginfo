@@ -194,10 +194,13 @@ to kill and on every numbers advantage, attempt by attempt, with the enemy's cre
     Empathy, Clumsiness, Ineptitude, Backfire, Shame, Diversion, a damage-raising stance), "Positioning:" (too deep,
     monk following), "Context:" (crits while moving; a trigger that is no fault). A burst's head says the damage
     inside 3 s. What was done for him is one line a player. Built.
-53. **Deep Wound left, in the form of the others** (R-823): "Missed Deep Wound: Deep Wound stayed until death, with
-    7 Monk available to cast, Draw Conditions ready, in range, sufficient energy (41 to 41)", then what the removal
-    would have given back and healed, whether that would have saved him, and by when (the sum walked again with the
-    removal landed: his health and his maximum rise by what Deep Wound took). One line a monk. Built.
+53. **Deep Wound left, in the form of the others** (R-823, amended by R-860): "Missed Deep Wound: Deep Wound stayed
+    until death, with 7 Monk available to cast, Draw Conditions ready, in range, sufficient energy (41 to 41)", then
+    what the removal would have given back and healed, and by when it would have saved him (the sum walked again with
+    the removal landed: his health and his maximum rise by what Deep Wound took, then the skill's heal with its Divine
+    Favor). Listed only where that removal would have saved him, each removal alone; one whose result is not told
+    stays and says so. A removal that is a prot (Life Sheath) is read with what the prot stops and heals. On a spike
+    he survived the line is as it was. Built.
 54. **A heal that comes later** (R-824). A heal whose own healing comes as its enchantment ends (Patient Spirit, 2 s
     after it lands) gives only its caster's Divine Favor with the cast; the rest counts only before he died. One that
     heals only as something sets it off (Vigorous Spirit) gives its Divine Favor alone. What a cast that landed gave
@@ -239,8 +242,9 @@ to kill and on every numbers advantage, attempt by attempt, with the enemy's cre
     stopped (who stopped it, with what), and a monk in reach knocked down as the spike lands, casting or not. Said on
     the death as "Enemy good play:", on a death by a spike and on one by pressure (read to the death). Built. A prot
     or heal let through with an interrupt ready is the attack's fault (Rule 69).
-66. **The spike thrown, and Aegis** (R-837): skills and attacks aimed at one player whose usual damage adds to 400 or
-    more inside 3 s, whatever landed, each skill at what a cast of it did for its caster this match. Aegis is read on
+66. **The spike thrown, and Aegis** (R-837, amended by R-861): skills and attacks aimed at one player whose usual
+    damage adds to 300 or more inside 3 s, whatever landed, each skill at what a cast of it did for its caster this
+    match; read at its heaviest 3 s, no two at one player inside 6 s. A kill attempt stays 400 landed. Aegis is read on
     these, no longer than 3.6 s from its cast: the spells that stopped on it, what landed, whether he died and when.
     A record and its sentence (`execution.thrown`, `say_thrown`), said on the play's row (R-841): how many each side
     threw, how many landed too little to be a kill attempt, and each one that met Aegis. Not on the site.
@@ -334,7 +338,7 @@ for a second or longer with 90 or more landing on him in 3 s, hits and degen; Ru
 | Enchantment prevention not used: Shadow Shroud | Partly: where it was used is kept on every attempt (Rule 44) and checked once as the attack's good play (+10.1 points killed against the same teams' other spikes, 8/10: 38 teams, too few for the bar); kept by name (R-849), to be built | As a missed chance of the attack's: carried, ready, in reach and not cast |
 | Their monks not pressured: interrupts, knockdowns, Daze | Yes (the missed chance fails the check: never a fault). Said as the attack's good play (Rule 65, R-836): a prot or heal for the target stopped +10.0 points killed (10/10); a monk in reach down as the spike lands +8.1 (+4.8 to +11.8, 7/10), kept by name (Rule 68) | Built: a prot or heal let through with an interrupt ready is the attack's fault (Rule 69, R-850, R-853): +12.2 points, 9/10 |
 | Their monks not disabled, cast-prevented or drained | Partly: each of the target's monks knocked down, Dazed, disabled or hexed at the first big hit is kept on the attempt (Rule 44) and checked once | As a missed chance of the attack's; energy drained |
-| Spiked into a block or spell immunity (Aegis, Guardian, Mirage Cloak, Spell Breaker, Obsidian Flesh) | Yes (stage 3), a why: his enchantments, stances and weapon spells at the first big hit whose text blocks attacks or bars enemy spells; a block is said only where more than a third of the spike is attacks (R-831), immunity only against a spike with spells. A block passes the check (-6.4 points killed, 10/10). Immunity is Aegis alone, read on the spikes thrown (Rule 66, R-837): 368 thrown into it, 315 spells stopped on it; where it came during the spike 1.7% died against 22.4% of the spikes with neither Aegis nor a block whose target was still alive at that moment; a block at its start -10.3 points killed (10/10). Said on the play's row (R-841); the record keeps the time of death, and section J sets Aegis coming during a spike against the targets still alive then | On the site |
+| Spiked into a block or spell immunity (Aegis, Guardian, Mirage Cloak, Spell Breaker, Obsidian Flesh) | Yes (stage 3), a why: his enchantments, stances and weapon spells at the first big hit whose text blocks attacks or bars enemy spells; a block is said only where more than a third of the spike is attacks (R-831), immunity only against a spike with spells. A block passes the check (-6.4 points killed, 10/10). Immunity is Aegis alone, read on the spikes thrown (Rule 66, R-837; at 300 since R-861, the figures here are of the reading at 400 until the next full run: on the development set 168 thrown into it at 300 against 64 at 400): 368 thrown into it, 315 spells stopped on it; where it came during the spike 1.7% died against 22.4% of the spikes with neither Aegis nor a block whose target was still alive at that moment; a block at its start -10.3 points killed (10/10). Said on the play's row (R-841); the record keeps the time of death, and section J sets Aegis coming during a spike against the targets still alive then | On the site |
 | Spiked into a ward or a spirit (Ward Against Melee, Shelter, Union, Displacement) (R-751) | No: not in the records (the limits) | A ward's place and length from its cast; a spirit has no position in the replays |
 | Wrong target: frontline over monks when trying to kill | Partly: over the play | Per attempt |
 | Frontline hampered: Empathy, Faintheartedness, Blurred Vision, Insidious Parasite; also Clumsiness, Sum of All Fears, Shadow of Fear, Ineptitude, Price of Failure, Spiteful Spirit, Blind, Weakness | No | Their hexes and conditions on our attackers during the attempt, and whether they were removed (a why; a fault only where Rules 21 and 24 say) |

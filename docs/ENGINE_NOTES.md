@@ -1807,6 +1807,29 @@ index pointing here. Read the section for a reading before changing it, and keep
   play's own share had said 0%); the view's "How to read and mark a row" is written again to the rows as they read (main, `review.js`).
   Left as he settled them: "Success: ... blocking nothing" (his mark on Men v NwAy 9:20), and the number of missed chances beside fewer lines (a line
   holds one monk's chances, or every interrupt): the count is in the rows' file only, the page does not show it.
+- **His two reading changes (2026-11-29; R-860, R-861; `bundle-4`, the commit "His two reading changes"; the development set only, his next trial is its full run).**
+  **Deep Wound left, listed only where it saves** (R-860, amending R-823; `death_rulings`): on a death a monk's missed removal is kept only where
+  `removal_saves` says that removal, with what its skill heals, would have saved him; each removal alone, as the prots and heals are (R-812); one
+  whose result is not told (the sum does not balance, or its prot is not read) stays and says so; what goes is kept in the death's `short`. The
+  kill attempts' own records and checks (`missed`, section H) and the line on a spike he survived are untouched.
+  **A removal that is a prot** (his words: "the heal/prot/divine favour that would have come with the particular removal skill"): Life Sheath has a
+  rule in `forensics.PROT_RULES` and was read by its average heal alone. `prot_would(dw_off=True)` walks the sum with the prot on and the Deep
+  Wound off as it lands (his health and maximum rise by what it took; its caster's Divine Favor counted with the cast, whether or not the prot
+  heals); `removal_saves` uses it for any removal with a prot rule and keeps `stopped` beside `healed`. Life Sheath is 48 of the set's 213 removals.
+  **The spike thrown at 300** (R-861, amending R-837; `THROWN_DMG`; a kill attempt stays `SPIKE_DMG` landed). Taken in the order of time, as it
+  was, the lower line made a spike's lead-in its start: 368 of the set's 1,196 spikes began a middle 1.3 s early and lost the skills past their 3 s
+  (360 then read under 400). So a spike thrown is read at its heaviest 3 s: of every skill or attack from which 300 or more is aimed at him inside
+  3 s the heaviest is taken first, and no other inside `THROWN_GAP_S` of one taken. All 1,196 are still found (317 at the heavier start, a middle
+  1.2 s later and 48 heavier).
+  **Run** (82 matches, against 42400c7): 6,933 plays and the moments identical (`compare.py`: no play changed, so the plays digest does not move);
+  323 Classic rows pass; beside the plays only `thrown`, the plays' `thrown` places in `execution`, and `deaths` (24 matches) differ. Thrown:
+  1,196 to 2,825 (1,633 of them under 400: 13.8% killed, 43% landed as a kill attempt); killed 27.3% to 19.7%; landed as a kill attempt 73% to
+  56%; into Aegis 64 to 168, spells stopped on it 54 to 105. Section J on the set: Aegis coming during a spike 155 at 3.2% killed against 22.2%
+  with neither (-19.1, 10/10; against targets still alive -14.8, 10/10); a block at its start 480, -6.5, 9/10: all pass as at 400. Deaths: of 213
+  removals on 160 deaths 149 save, 60 are not told and stay, 5 go, and 2 deaths lose their line: the removals gone
+  are Draw Conditions 3, Purge Conditions 1, Purge Signet 1; one Life Sheath moves from not enough to saves (BcS v hook 25:03, hook's 7 Monk:
+  "stopped 95 damage and healed for 130"). Main's three marked games: one row's words change (RACK v hdm 6:15, the Mesmer: Life Sheath "stopped 51
+  damage and healed for 89" where it said "healed for 50"); no line goes.
 
 ## The old engine (retired at the close, R-323): the TQs and the causal map
 
