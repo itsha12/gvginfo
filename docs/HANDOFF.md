@@ -11,7 +11,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > check out `bundle-4` in a second worktree, then carry on with "Next".
 > (If the clone leaves `bundle-4` untracked: `git fetch --depth=50 origin bundle-4:refs/remotes/origin/bundle-4`.)
 
-## State (2026-11-29, 13:50: rulings to R-881; HIS THIRD TRIAL IS RUNNING; main as pushed; `bundle-4` 0ed4b7f)
+## State (2026-11-29, 13:50: rulings to R-882; HIS THIRD TRIAL IS RUNNING; main as pushed; `bundle-4` 0ed4b7f)
 - Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
   521 MATCHES COUNT ON THE BRANCH (the line at 6 September, R-864; 564 on main until the merge) and three earlier
   games are read as tests only (R-866); 475 of the trained are left. Baseline `baseline-2026-11-15`. R-570 holds.
@@ -35,7 +35,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
    the deletions (R-865), GitHub's Node 24 actions (on one small run), then the faster runs (R-872; section 37).
 
 ## Open for Denning
-- Family 4 and the halls are ruled (R-874 to R-881; REDESIGN.md, "Family 4: what it is to hold"): the first-minute
+- Family 4 and the halls are ruled (R-874 to R-882; REDESIGN.md, "Family 4: what it is to hold"): the first-minute
   errands are decisions; four halls with an object have no match since 6 September. The vine seed can be read from
   the first crossing of the vine bridge (notes section 39): 21 of 75 counted Druid's Isle matches by 1:30. Not built.
 - Only the merge waits otherwise. At the rebuild: Run again's gain (+2.0 at 90 s, +3.3 at 180 s; R-856) spot by spot.

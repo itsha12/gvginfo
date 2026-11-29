@@ -72,8 +72,8 @@ offence_or_defence becomes part of the objective layer of a fight.
   NPC cover and teleporters to today's three numbers.
 - **Hall features** (R-310 to R-314; `data/maps/hall_features.json`, `knowledge/guild-halls.md`): a hall can add
   options to a scenario or a scenario of its own. Flag route choice (Druid's Isle, Isle of Jade, Imperial Isle) is
-  read from which labelled flag run the carrier followed; on Isle of Jade and Imperial Isle it is execution of the
-  flag run, not a decision (R-879); on Druid's Isle it is a decision, beside the vine seed's (R-881). Object control (vine seed, gate
+  read from which labelled flag run the carrier followed, and is execution of the flag run on all three, not a
+  decision (R-879, R-882, amending R-312); the vine seed itself is a decision (R-878). Object control (vine seed, gate
   lock and levers, repair kit and trebuchet, health shrine, flame sentinels) is a family 4 decision with its own state
   (seed capped, gate open, kit position, shrine holder, sentinels alive), read from positions since the replays carry
   no object events. The fall-back zones of a retreat are footmen, front door, pit, or front door and pit alone on the
@@ -310,12 +310,11 @@ matches (the counts above).
 | Hall | The decision | Where it sits | Matches since 6 September |
 |---|---|---|---|
 | Druid's Isle | The vine seed: cap it or not, at the start or later | The opening (R-878) | 124 recorded, 75 counted |
-| Druid's Isle | The flag the long way, or over the vine bridge once the seed is capped | A decision, beside the seed's (R-881; R-312 stands here) | the same |
 | Burning Isle | Kill the flame sentinels with the majority of the team at the start, or not | The opening (R-878) | none |
 | Warrior's Isle | The repair kits: take one's own home, take it to their trebuchet, push for theirs | The opening and after (R-878) | none |
 | Frozen Isle | Fight for the gate locks, or go back door | The split, its route (R-879: Claude's to settle; a decision, since the levers take players from the fight) | none |
 | Isle of Wurms | Fight for the health shrine or not | With the split decision (R-879) | none |
-| Isle of Jade, Imperial Isle | The flag the short way or the long | Execution of the flag run (R-879, amending R-312) | 108, 25 recorded |
+| Isle of Jade, Imperial Isle, Druid's Isle | The flag the short way or the long (on Druid's Isle: over the vine bridge once the seed is capped, or the long way) | Execution of the flag run (R-879, R-882, amending R-312) | 108, 25, 124 recorded |
 | Isle of Solitude | The teleporter as a route | The route of a split and of its answer (R-877) | 156 recorded |
 | Isle of Meditation | Cap the obelisk or not | Waits (R-880, amending R-308): no capture there in 40 replays | 136 recorded |
 | Isle of Weeping Stone | Gate control and the collapse through the gate | Object control (R-312, R-315) | 60 recorded |

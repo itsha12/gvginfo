@@ -22,6 +22,9 @@ The monthly Flux changes the rules (gvg.report shows the current one, e.g. Minio
 
 ## Halls with a decision of their own
 
+In the engine, which way the flag is run on Druid's Isle, Isle of Jade and Imperial Isle is read as execution of the
+flag run, not as a decision (R-879, R-882).
+
 ### Druid's Isle
 - Wiki: the water around the flag stand gives +1 Health regeneration (Fount Of Maguuma). A vine seed dropped on the
   glowing circle outside a base grows a vine bridge to its back entrance; dropped anywhere else it knocks down adjacent
