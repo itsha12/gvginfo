@@ -35,8 +35,7 @@ read `docs/EXECUTION.md` first: the catalogue of every why, its rules, and the o
    each. The merge only at his explicit word; then one Train batch (he starts it, `add_batch` no, `trial` no): hours.
 4. The rebuild read with him: the section side by side, the old kinds on 471 matches against "before" on 506 (say so),
    which prices are kept (R-858). Then (c), the old kinds retired (ENGINE_NOTES section 37; `pages_off.py` with them);
-   Fable settles there the drafts' two "[Fable: check]" marks (which old node models stay; whether Discovery resumes)
-   and the rest of the model page's readability points (they wait on which nodes stay).
+   Fable settles there which old node models stay, whether Discovery resumes, and the rest of the model page.
 
 ## Open for Denning
 0. Held at his word (R-554): the cards for a flag in hand (R-553 to build) and a double run from the sender's side.
