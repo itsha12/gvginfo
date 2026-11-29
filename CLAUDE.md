@@ -113,9 +113,12 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   with match moments; his corrections go in `data/model_corrections.json` with his reason. Denning: after each batch
   give a snapshot across all the learnings, not one highlighted item, and favour the detailed ones (skills cast, run
   times, runners, node-model readings, values, usual play, discovery).
-- Matches count from 1 September 2026 (Denning): replays before `common.TRAIN_FROM` are left out of training and of
-  replay benchmarks, and new picks start at `common.PICK_FROM` (2 September); strength and lineup ratings still use
-  every result (METHODS.md "Which matches count"). Games in which a team fields a henchman are out the same way
+- Matches count from 6 September 2026 (R-864; on `bundle-4`: main's engine still reads 1 September until the merge):
+  replays before `common.TRAIN_FROM` are left out of training and of replay benchmarks, and new picks start at
+  `common.PICK_FROM` (7 September); strength and lineup ratings still use every result (METHODS.md "Which matches
+  count"). Three earlier games which hold rows he marked are kept as tests only (R-866; `common.TESTS_ONLY`): a full
+  run reads them (`common.read_ids()`) and the gates score them; they are in no case, figure or training set
+  (`common.counted` takes them out of a plays file). Games in which a team fields a henchman are out the same way
   (R-476, R-477: `data/model/henchman_games.json`; run `integrity.py henchmen` on the branch after replays are
   fetched). Use `common.replay_ids()` for any new replay pool.
 - Data integrity first (`integrity.py`, inside `Match()`): match length repaired, pit NPCs never seen in a replay added

@@ -977,9 +977,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   is not copied; the old engine's rules are split into kept and retired only at (c); twenty definitions of the new engine are still to be written under
   their topics). Items 1, 3 and 7 are the close's own work (Opus's drafts in `docs/opus/`, the archive branch of R-865, the model page at (c)). Item 8:
   everything outstanding was ruled or given its step ("What waits, and when each is taken up", REDESIGN.md).
-- **Still to build before the merge: the counting line at 6 September** (R-864) with the three early games kept as tests only (R-866). 43 of the 564
-  counted matches go; three of them are in the development set and the review key (62c3fad6, b5760ac4, 7ff01864: one marked row each), so they must still
-  be read by `moments.py all` and by the gates, and kept out of every case, figure and training set. 31 of the 43 are in `batches.json` (trained).
+- **The counting line at 6 September, with three games kept as tests only** (R-864, R-866; `bundle-4` 0ed4b7f, 2026-11-29). `common.TRAIN_FROM`
+  2026-09-06 and `PICK_FROM` 2026-09-07: every pool that asks which matches count follows (`replay_ids`, `replay_index`, `counts`; the old engine's
+  `model.batches()` drops a trained match that no longer counts). 43 of the 564 go, 521 count; of the trained 475 are left (31 go, no batch is emptied).
+  The three early games which hold a row he marked (`common.TESTS_ONLY`: xxx v NwAy 62c3fad6, Men v NwAy b5760ac4, QenK v Fun 7ff01864) are read by a
+  full run and by the development set (`common.read_ids()`, 524), marked `tests_only` in the plays file's `matches`, and taken out by `common.counted`
+  wherever the file is counted, compared or fitted: every `cases.py` report (its `load` and its five other loaders), `truths.py`. The review key, the
+  digest, `compare.py` and `cases.py execution-say` read the file whole. A tests-only game missing from the store stops the run (R-460).
+  `families_run.json` carries `tests_only`; the families section says "521 counted matches read and 3 games kept as tests only". Development set
+  against b20a65c: plays, records and every record beside them identical on all 82 matches (the mark on three, nothing else), 323 Classic rows pass, the
+  digest holds on 82, every report ran on 79 matches (every report file moves, as it must). On a full run the digest on the branch still lists the 40
+  matches that left: said as "in the digest and not in this run", failing nothing. Not run here: the old engine's own stages (they need main's cache).
 
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
