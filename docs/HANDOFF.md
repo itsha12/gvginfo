@@ -54,9 +54,8 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 - His marks (45 of 61 cards ask to be marked again, 34 of 37 rows read differently): no marking before the rebuild.
 - Family 4 and the halls are ruled (R-874 to R-882; REDESIGN.md, "Family 4: what it is to hold"); the vine seed can
   be read from the first crossing of the vine bridge (notes section 39). Not built.
-- At the rebuild: Run again's gain (15 s after our cap, on 521 matches: +1.6 at 60 s and +2.9 at 90 s, "better";
-  +3.2 at 180 s, "no clear difference"; R-856) spot by spot. After it, at every batch's report: REDESIGN.md, "What
-  waits" (R-867).
+- At the rebuild: Run again's gain (on 521 matches: +1.6 at 60 s, +2.9 at 90 s, "better"; +3.2 at 180 s, "no clear
+  difference"; R-856) spot by spot. After it, at every batch's report: REDESIGN.md, "What waits" (R-867).
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
 - Nothing new until his word on "Next". A pass of words needs no trial: the cards, the rows, the exporter and the
