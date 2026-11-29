@@ -11,7 +11,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > check out `bundle-4` in a second worktree, then carry on with "Next".
 > (If the clone leaves `bundle-4` untracked: `git fetch --depth=50 origin bundle-4:refs/remotes/origin/bundle-4`.)
 
-## State (2026-11-29, 13:50: rulings to R-873; HIS THIRD TRIAL IS RUNNING; main as pushed; `bundle-4` 0ed4b7f)
+## State (2026-11-29, 13:50: rulings to R-880; HIS THIRD TRIAL IS RUNNING; main as pushed; `bundle-4` 0ed4b7f)
 - Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
   521 MATCHES COUNT ON THE BRANCH (the line at 6 September, R-864; 564 on main until the merge) and three earlier
   games are read as tests only (R-866); 475 of the trained are left. Baseline `baseline-2026-11-15`. R-570 holds.
@@ -35,12 +35,11 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
    the deletions (R-865), GitHub's Node 24 actions (on one small run), then the faster runs (R-872; section 37).
 
 ## Open for Denning
-- Family 4 (the game plan): ten decision points with no place yet, put to him 2026-11-29, each for "add", "leave"
-  or his correction (in full: REDESIGN.md, "Family 4: what it is to hold"): 1 the answer to a turtle, and stepping
-  out of one; 2 the answer to a Lord push (all home, some, or race; healing the Lord); 3 how many go to the Lord
-  against Entourage's count; 4 the res clock (back out before their res; wait for our own); 5 the last flag (no
-  boost after 26:00); 6 death penalty as a plan (play for the boost; chase a player out at 60%); 7 footmen as a
-  target; 8 Resurrection Signet, now or kept; 9 Isle of Solitude's teleporter as a route; 10 firing the trebuchet.
+- Put to him 2026-11-29: 1. On Druid's Isle, is the flag's way (the long way, or over the vine once the seed is
+  capped) execution of the flag run, as he ruled for Isle of Jade and Imperial Isle (R-879), or a decision with the seed?
+- Family 4 and the halls are ruled (R-874 to R-880; REDESIGN.md, "Family 4: what it is to hold"): the first-minute
+  errands are decisions; four halls with an object have no match since 6 September. The vine seed can be read from
+  the first crossing of the vine bridge (notes section 39): 21 of 75 counted Druid's Isle matches by 1:30. Not built.
 - Only the merge waits otherwise. At the rebuild: Run again's gain (+2.0 at 90 s, +3.3 at 180 s; R-856) spot by spot.
   After it, at every batch's report: REDESIGN.md, "What waits" (R-867).
 

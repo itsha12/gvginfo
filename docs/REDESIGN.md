@@ -71,8 +71,9 @@ offence_or_defence becomes part of the objective layer of a fight.
   reading is shown when the hall has enough cases. Labelled maps add entrances, door path lengths, the collapse path,
   NPC cover and teleporters to today's three numbers.
 - **Hall features** (R-310 to R-314; `data/maps/hall_features.json`, `knowledge/guild-halls.md`): a hall can add
-  options to a scenario or a scenario of its own. Flag route choice (Druid's Isle, Isle of Jade, Imperial Isle) is the
-  route of a family 1 call, read from which labelled flag run the carrier followed. Object control (vine seed, gate
+  options to a scenario or a scenario of its own. Flag route choice (Druid's Isle, Isle of Jade, Imperial Isle) is
+  read from which labelled flag run the carrier followed; on Isle of Jade and Imperial Isle it is execution of the
+  flag run, not a decision (R-879), and Druid's Isle's is open with him ("Family 4: what it is to hold"). Object control (vine seed, gate
   lock and levers, repair kit and trebuchet, health shrine, flame sentinels) is a family 4 decision with its own state
   (seed capped, gate open, kit position, shrine holder, sentinels alive), read from positions since the replays carry
   no object events. The fall-back zones of a retreat are footmen, front door, pit, or front door and pit alone on the
@@ -271,6 +272,10 @@ ones that have crossed it, with what the data says; he does not have to remember
    and why.
 4. **The decision to split at all, stages 2 to 4** (section 27 of the notes): more trained matches.
 5. **Run again's gain on unseen matches** (R-856): set out to him spot by spot when the rebuild is read with him.
+6. **The halls with an object and no match since 6 September** (Warrior's Isle, Isle of Wurms, Frozen Isle, Burning
+   Isle: R-878, R-879): their matches are counted at every batch's report; a hall is taken up at 30 counted matches.
+7. **The obelisk on Isle of Meditation** (R-880) and **death penalty as context or execution of a spike** (R-875):
+   with family 4, each put to him again then.
 
 ### Family 4: what it is to hold (gathered 2026-11-29 from this page, the rulings, `knowledge/guild-halls.md`, `gvg-rules.md`, `guild-lord.md` and the tactics page)
 **Ruled already.** The calls of the table above (fight at main, the split game, turtle, play for 28:00, push for the
@@ -285,42 +290,44 @@ Isle of the Dead 9; Warrior's Isle, Isle of Wurms, Frozen Isle and Burning Isle 
 only the vine seed (Druid's Isle) and the gate (Isle of Weeping Stone) can be read and tested; the trebuchet, the
 health shrine, the levers and the flame sentinels wait until the rotation brings their halls, and are not built before.
 
-**Ten decision points with no place yet, put to him 2026-11-29 (none ruled; his word on each: add, leave, or his
-correction). Claude's own knowledge of the game is the weaker source here: his word overrides it.**
-1. **The answer to a turtle, and stepping out of one.** "Turtle" is a call for the team that sits in its base; the
-   team outside has no call (hold the stand, boost and wait for 28:00; push in; send a few a second way for NPCs:
-   L11), and the team inside has no reading of when it may step out, to stop a cap or to meet a res (Q1).
-2. **The answer to a Lord push.** Family 2 answers a split; nothing answers a push on the Lord: everyone home, some
-   home (how many), or a race at their Lord (P6 to P8, L4), and whether to heal and prot the Lord himself at 50
-   points of the tiebreak for each enchantment (L7, L12).
-3. **How many go to the Lord.** Entourage is up while the pit's living NPCs outnumber the attackers in reach (five
-   with the pit whole, one fewer for each NPC killed: W4, the Guild Lord page). A push below the count is spent on a
-   Lord who takes 30 a hit; the number sent, against the count and against what is left at home, is a decision.
-4. **The res clock.** With kills in hand and their res seconds away: stay for a kill more or for NPCs, or back out
-   before they return (W8); and the team that is down: fight on short, or wait for its own res (J8). R-557 keeps one
-   or two kills as a state; this is the choice made in that state, and it sits beside R-868.
-5. **The last flag.** A boost needs the stand held for two minutes, so a cap after 26:00 completes none before
-   28:00, and a runner sent after it is a player away for nothing but denying theirs. Also a check on the flag family
-   as built: whether it still reads "no runner sent" as a fault in the last two minutes (not looked at yet).
-6. **Death penalty as a plan.** A team stacking it against a spike build (Q15): play for the boost, which takes
-   death penalty off first, and keep out of the fight until it lands; and from the other side, chasing one player to
-   60%, after which the res shrine no longer returns him.
-7. **Footmen as a target.** A team fallen to its footmen (R-307) stands on ground the enemy can take away for the
-   rest of the match by killing them (four a side on Corrupted Isle and Uncharted Isle, 258 matches): the footmen
-   first, or the players.
-8. **Resurrection Signet, now or kept.** It recharges only on a boost, so each use is one a boost: a res in the
-   fight now, or the two-minute res. It ties the flag to the fight; the execution catalogue reads a res only from the
-   killers' side (their interrupts ready).
-9. **Isle of Solitude's teleporter** (the most played hall): out from beside the Lord to the main field (R-309).
-   It makes the way back from a defence short, and lets a split caught in the base leave. The halls page lists
-   Solitude under "Halls without one"; whether its use is a route of the answer to a split is his to say.
-10. **Firing the trebuchet** (Warrior's Isle): who leaves the fight to work it and when, and what the team under it
-    does. The halls page has the three decisions about the kit and none about the shot. No match since 6 September.
+**Added by him, 2026-11-29** (of ten decision points Claude found no place for):
+- **The answer to a turtle, and stepping out of one** (R-874). The team outside: hold the stand, boost and wait for
+  28:00; push in; send a few a second way for NPCs (L11). The team inside: when it may step out, to stop a cap or to
+  meet a res (Q1). Few matches, as he said: it reads "too few to call" until there are enough.
+- **Footmen as a target** (R-876): a team fallen to its footmen (R-307) stands on ground the enemy can take away for
+  the rest of the match by killing them; teams choose it deliberately. Four a side on Corrupted Isle and Uncharted Isle.
+- **Isle of Solitude's teleporter is a route choice** (R-877): out from beside the Lord to the main field (R-309).
+- **Covered already, withdrawn by Claude** (his questions were right): the answer to a Lord push and how many go to
+  the Lord are the play for 28:00 and the push before it, with the attackers counted against the pit NPCs alive
+  (DEFINITIONS.md, "The Lord push": R-640, R-641, R-446, R-148; the Lord's own enchantments are in the aggressiveness,
+  R-634); the res clock is the base res as a decision (R-592 on) with the NPC job after kills (R-445).
+- **Not added** (R-875): the last flag; Resurrection Signet now or kept; firing the trebuchet; death penalty as a plan
+  (later, perhaps, as context or execution of a spike: a burst is most effective on a player who already carries it).
 
-**A check, not a question (Claude's, offered 2026-11-29, not run).** The errands of the first minute on a hall with an
-object (the seed, the kit taken home, the sentinels, the shrine) fall in the opening, which the flag family now
-holds (R-799). Whether a player on such an errand is read as a runner, a part-run or a split: on Druid's Isle's
-matches of the development set, the one such hall with matches.
+**The halls: the first-minute errands are decisions, and very important ones (R-878), with the rest he named (R-879,
+R-880).** Each is read from positions, the replays carrying no object events, and none is built before its hall has
+matches (the counts above).
+| Hall | The decision | Where it sits | Matches since 6 September |
+|---|---|---|---|
+| Druid's Isle | The vine seed: cap it or not, at the start or later | The opening (R-878) | 124 recorded, 75 counted |
+| Burning Isle | Kill the flame sentinels with the majority of the team at the start, or not | The opening (R-878) | none |
+| Warrior's Isle | The repair kits: take one's own home, take it to their trebuchet, push for theirs | The opening and after (R-878) | none |
+| Frozen Isle | Fight for the gate locks, or go back door | The split, its route (R-879: Claude's to settle; a decision, since the levers take players from the fight) | none |
+| Isle of Wurms | Fight for the health shrine or not | With the split decision (R-879) | none |
+| Isle of Jade, Imperial Isle | The flag the short way or the long | Execution of the flag run (R-879, amending R-312) | 108, 25 recorded |
+| Isle of Solitude | The teleporter as a route | The route of a split and of its answer (R-877) | 156 recorded |
+| Isle of Meditation | Cap the obelisk or not | Waits (R-880, amending R-308): no capture there in 40 replays | 136 recorded |
+| Isle of Weeping Stone | Gate control and the collapse through the gate | Object control (R-312, R-315) | 60 recorded |
+
+**The vine seed can be read (found 2026-11-29; notes, section 39).** The vine way does not exist until the seed is
+capped, so the first second any player stands on the middle of a base's vine bridge says its seed was capped by
+then. On the 75 counted matches of Druid's Isle (150 bases): crossed by 1:00 at 18 bases, by 1:30 at 21 (in 21
+matches, never both bases), by 5:00 at 47, in the whole match at 65; the first across is of the base's own team at
+45 and of the enemy at 20. The engine as built says nothing of the seed: the player on the errand is counted as a
+runner away or as a split (NwAy v ohno 0:20, One v Men 0:30), which in both he then was.
+
+**Open with him (put 2026-11-29):** 1. On Druid's Isle, is the flag's way (the long way, or over the vine once the
+seed is capped) execution of the flag as on Isle of Jade and Imperial Isle, or does it stay a decision with the seed?
 
 ### The story so far (R-341; from Denning's notes on 14 golden moments)
 His notes tell a match as a chain, and the engine is being rebuilt to read it the same way. What the notes use:

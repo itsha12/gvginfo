@@ -1059,6 +1059,18 @@ index pointing here. Read the section for a reading before changing it, and keep
   `data/maps/hall_features.json` and `knowledge/guild-halls.md` (R-310 to R-317). A route drawn through a teleporter
   overstates the walk: use its walked length (`audit_labels.py --routes`, R-316). Never add a `.py` file to `tools/replay_analysis/` for site or
   tooling work: every file there is part of the measurement cache key and would force a full rebuild.
+- **The vine seed on Druid's Isle, read from the bridge (2026-11-29; a check on main's labels and the stored replays, nothing built).** The
+  replays carry no object events and the seed's two points tell nothing by themselves: every player passes the spawn inside the base before
+  the gates open, and the drop point outside lies on the ordinary way from the front door to the stand. What tells the cap is the vine way
+  itself, which does not exist before it: the first second a living player stands on the middle third (by its length) of a base's `Bridge`
+  area. The whole area must not be used: its ends take in ground walked without the bridge, and read whole it gives "crossings" at 0:16 to
+  0:20 that are players passing its foot. It is a latest time for the cap, not the cap: a seed capped and a bridge nobody walked is not seen.
+  Who carried it is read from the detour: at the spawn before the gates, then first at the drop point (NwAy v ohno: NwAy's Dervish at the
+  drop point 0:30, over the bridge into the base 0:35 to 0:40, at the flag spawn 0:45; One v Men: One's Dervish past the drop point 0:27 and
+  on into Men's base as a split, One's Hammer over the bridge for the flag 0:53, and the same Dervish first over Men's bridge at 2:28).
+  Counts on the 75 counted matches (150 bases): by 1:00 at 18, by 1:30 at 21 (21 matches, never both bases), by 5:00 at 47, ever at 65;
+  first across is the base's own team at 45, the enemy at 20. As built the engine names the errand a runner away or a split and says
+  nothing of the seed (R-878 makes it a decision of the opening). The scratch script is outside the repository (no file is added to `tools/replay_analysis/`).
 
 
 ### 42. A backline monk, told by his bar (R-698)

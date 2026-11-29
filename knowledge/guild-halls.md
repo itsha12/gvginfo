@@ -16,6 +16,7 @@ The monthly Flux changes the rules (gvg.report shows the current one, e.g. Minio
 - Footmen per side, from the labels and the replays: four on Corrupted Isle and Uncharted Isle; two on Isle of
   Meditation, Isle of Solitude, Isle of Jade, Isle of Weeping Stone, Imperial Isle, Warrior's Isle, and Isle of Wurms;
   none on Druid's Isle, Isle of the Dead, Frozen Isle, Burning Isle, and Nomad's Isle.
+- **Denning:** Footmen are a target: teams kill them deliberately.
 - A route drawn through a teleporter is longer on the map than on foot: the hop cannot be drawn with no length, so it
   is taken out when the route is measured (`audit_labels.py --routes`). Walked lengths are given below where they differ.
 
@@ -95,14 +96,18 @@ The monthly Flux changes the rules (gvg.report shows the current one, e.g. Minio
 ### Burning Isle
 - Wiki: lava applies Crippled and Burning every 3 seconds. Lesser Flame Sentinels, hostile to both teams, guard the
   short lava route between the bases; they die of their own Health degeneration at about 8:00. No footmen.
-- **Denning:** Decisions: whether to kill the two flame sentinels (labelled Flame sentinel) at the start (it opens
-  splitting for the team, and for the enemy too), and when to split, which depends on whether they are dead (about
-  8 minutes if neither team damages them).
+- **Denning:** Decisions: whether to kill the two flame sentinels (labelled Flame sentinel) at the start, with the
+  majority of the team (it opens splitting for the team, and for the enemy too), and when to split, which depends on
+  whether they are dead (about 8 minutes if neither team damages them).
+
+### Isle of Solitude
+- **Denning:** The teleporters are one way: in beside the Guild Lord, out on the main field. Using the teleporter is
+  a route choice.
 
 ## Halls without one
 
 - Corrupted Isle, Uncharted Isle: four footmen a side, at the front and back doors; no map mechanics.
 - Isle of Meditation: the largest hall. Miasma on the outer path (5 pips of degeneration, cannot be removed, spreads to
   adjacent creatures). The obelisk flag stand turns the beach statues' Fireballs on the team not holding it.
-  **Denning:** the obelisk is still a feature but is almost never used.
-- Isle of Solitude: **Denning:** the teleporters are one way: in beside the Guild Lord, out on the main field.
+  **Denning:** the obelisk is still a feature but is almost never used; whether to cap it may become a decision at
+  some point.
