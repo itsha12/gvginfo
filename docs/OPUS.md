@@ -13,22 +13,24 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   Run again's gain (R-856) moved on 521 matches: 15 s after our cap, +1.6 at 60 s (now "better"), +2.9 at 90 s
   ("better"), +3.2 at 180 s (now "no clear difference": -0.3 to 6.4). HANDOFF still says +2.0 and +3.3.
   Section J's "Aegis on him as the first skill lands" still FAILS (76; -15.0 to -1.5, 7/10).
-- The readability test after the third trial (`docs/opus/readability-2026-11-29-pm.md`): does not pass, about two
-  thirds clean. Yours, most important first: morale on the cards against deaths (Men v Crew 4:01 "-60" after five
-  deaths, 4:53 "-90" after seven); the rows and the engine's head count only Missed and Late lines where the report
-  counts every fault line (his word for the report); flag lead in seconds on the model page; the 12:23 card's two
-  comparisons in one sentence; "the Mesmer" for both teams in one row, "(56 to 56)" energy pairs; two death sums.
+- The readability test again at de6fae0 (`docs/opus/readability-2026-11-29-eve.md`): does not pass, about three
+  quarters clean; the families section passes whole, and morale, fault counts and the 12:23 verdict now read right.
+  Yours, most important first: the cards' 180 s verdict where the held-out test for their run at 180 s is "no clear
+  difference", with no "a reading, not advice" on the card; the card's chance of winning without team strength (Men v
+  Crew 4:01, Crew 32% while ahead); what moves the flag lead when nobody caps (4:01, -0.58); "Enemy good play: the
+  Mesmer" without the team, "blocking nothing" as a success, a failed attempt with no caster, 27:20's "49 less";
+  Deep Wound counted as health at 186 of 565 (a mechanic question); the model page's points for (c).
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
-- The exporter run again on the third trial's plays (his download of run 46294479726): `reports` 358d6c1, 519 matches
-  from 6 September, the 43 earlier files removed; the page reads them (Men v Crew: the new card and second-look words
-  shown, no errors). Its six changes (`match-report` 72a0e08) are worth a look beside the merge.
+- The exporter run again on a plays file of de6fae0 (`moments.py all` in the chat, 524 matches, 0 errors; the third
+  trial's winchance): `reports` e7adb68, 519 files; the page reads Men v Crew with no errors and the new words are in
+  it. Its six changes (`match-report` 72a0e08, 52e354f) are worth a look beside the merge.
 - The clean-up drafts for your check, nothing in place (R-870, R-871; each says its check and what it reworded):
   `docs/opus/claude-md-draft.md` with `data-reference-draft.md` and `claude-md-draft-notes.md` (7,939 characters;
   the notes' index for its head; two lines you may want back); `register-draft.md` (35 lines, 70,080 to 41,997);
   `notes-44-draft.md` (eleven parts with an index, all 453 sentences found); `definitions-draft.md` (the twenty, the
   heading over R-779 to R-862 split by session, and four "amended by" gaps). Questions in [Fable: ...] brackets.
-- The Mechanics tab off (R-873) is on the branch `mechanics-off` (fa8b3c3), awaiting his approval for main. Place the
-  short `CLAUDE.md` with that merge or after it: it names `knowledge/mechanics.md` and `README.md`.
+- The Mechanics tab off (R-873) is on main (34e590e, his word). The short `CLAUDE.md` can be placed now: it names
+  `knowledge/mechanics.md` and `README.md`.
 - The merge on paper now has a second conflict: `data/model/flag_cards.json` (the branch's copy from 130e76f against main's
   from the third trial, 6881960). Keep main's, as for `CLAUDE.md`: the site's rows are written on main.
 - The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
@@ -254,6 +256,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-29, evening: the readability test again at de6fae0 (three quarters clean, does not pass); the exporter run
+  again on a plays file of de6fae0 (`reports` e7adb68, 519 files).
 - 2026-11-29, afternoon: `mechanics-off` merged at his word (34e590e); the readability test again (two thirds clean);
   the exporter's pact kill chance and build labels fixed (`match-report` 52e354f, `reports` 83407c3).
 - 2026-11-29, afternoon: the exporter run again on the third trial (`reports` 358d6c1, 519 matches); the Mechanics tab off on
