@@ -4292,7 +4292,7 @@ def x3_measures(C, pr, res, outcomes, shuffles=3):
 
 
 def x3_thrown(D, pr, res):
-    """Section J (R-837): the spikes thrown (`execution.thrown`: skills and attacks aimed at one player whose usual damage adds to 400 or more inside 3 s,
+    """Section J (R-837): the spikes thrown (`execution.thrown`: skills and attacks aimed at one player whose usual damage adds to 300 or more inside 3 s,
     whatever landed), and Aegis read on them, which no reading of the kill attempts can see (a spike Aegis stops lands nothing and is no attempt). Each
     row is the thrown spikes with the thing named against those with neither Aegis nor a block, like with like on unseen matches as elsewhere (killed
     less the kill expected from who the target is, his health, the damage aimed and how many aimed it, fitted without the spike's group of matches)."""

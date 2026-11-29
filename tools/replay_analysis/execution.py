@@ -837,7 +837,7 @@ def usual_rank(name, attr):
     return _USUAL.get((name, attr))
 
 
-def prot_would(E, h, skill, tgt, cast_at, died, led):
+def prot_would(E, h, skill, tgt, cast_at, died, led, dw_off=False):
     """R-784, R-785, R-791: what the prot `skill`, begun by monk h on tgt at cast_at (the moment of his missed chance), would have stopped and healed of
     what then landed on tgt, by the skill's own rule (`forensics.PROT_RULES`) at h's rank in its attribute (gvg.report's; the usual rank of those who
     carry the skill where it has none: `usual`), from the second it would have landed to the end of the attempt's sum or of the skill. The sum is walked
@@ -849,7 +849,11 @@ def prot_would(E, h, skill, tgt, cast_at, died, led):
                   explain the death (WOULD_BALANCE): not told, never guessed (R-460). `left`: the lowest it leaves him (below nought: how far short)
     An upper bound (R-785): attackers change target when they see a prot, and what would have landed on him after the second he died is in no
     record. None where the skill has no rule; `unread` where his health is not in the replay there, or (`rank` None) no rank is known for the skill:
-    said, never a nought (R-460)."""
+    said, never a nought (R-460).
+    dw_off (R-823 as he amended it, 2026-11-29: a removal is read with "the heal/prot/divine favour that would have come with the particular removal
+    skill"): the prot is one that also takes conditions off (Life Sheath), read for Deep Wound left on him: as it lands his health and his maximum rise
+    by what Deep Wound took (`gives`; nought where it would have landed before the Deep Wound did), and its caster's Divine Favor counts whether or not
+    the prot itself heals (it comes with the cast)."""
     from forensics import prot_rule, _act
     import movepower
     F, m = E.F, E.m
@@ -893,6 +897,12 @@ def prot_would(E, h, skill, tgt, cast_at, died, led):
         if s0 < a_ <= s1: ev.append((a_, 0, "dw", c_, None))
         if s0 < b_ <= s1 and not (died and b_ >= s1 - .2): ev.append((b_ + .05, 2, "back", c_, None))
     ev += [(u, 1, "heal", n, None) for u, _h, n in E.hl.get(tgt, ()) if s0 < u <= s1]
+    gives, dw_end = 0.0, None                              # dw_off: the Deep Wound on him as the prot lands comes off with it
+    if dw_off:
+        on_ = next(((a_, b_) for a_, b_ in F._dw.get(tgt, ()) if a_ <= land <= b_ + .05), None)
+        if on_ is not None:
+            v = F.max_health(tgt, on_[0] - .6)
+            gives, dw_end = (min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * v) if v else float(DEEP_WOUND_MAX)), on_[1]
     add = []                                               # what the prot heals of itself, as events of their own
     df = []                                                # R-812 (amending R-798): Divine Favor's heal counts only where the prot itself heals him (Spirit Bond, Shielding Hands), never on its own (Guardian, Shield Guardian)
     if "Spell" in ty and (sd.get("prof") or "") == "Monk" and (h == tgt or not rule.get("party")) and mine.get("Divine Favor") and land <= s1: df.append((land, 1, "prot", DIVINE_FAVOR * mine["Divine Favor"], None))      # on himself too (R-796): a Monk spell heals its target, an untargeted one its caster
@@ -905,11 +915,13 @@ def prot_would(E, h, skill, tgt, cast_at, died, led):
     n_hex = sum(1 for x in fx.get(tgt, ()) if x[4] == "h" and x[0] <= land <= x[1] and (F.sdata(x[6]).get("prof") or "") == "Necromancer") if rule.get("per_hex") else 0
     def walk(on):
         st = {"k": 0, "used": False, "blind": {}}
-        hp, lo, early, stopped, healed = float(led["start"]), None, False, 0.0, 0.0
-        for u, _o, k, n, x in sorted(ev + (add if on else []), key=lambda r: (r[0], r[1])):
-            cap = F.max_health(tgt, u) or mx or hp
+        hp, lo, early, stopped, healed, more = float(led["start"]), None, False, 0.0, 0.0, 0.0
+        for u, _o, k, n, x in sorted(ev + (add + ([(land, 1, "off", gives, None)] if gives and land <= s1 else []) if on else []), key=lambda r: (r[0], r[1])):
+            cap = (F.max_health(tgt, u) or mx or hp) + more
             up = on and land - 1e-6 <= u <= off + 1e-6 and not any(a_ <= u <= b_ for a_, b_ in same)
-            if k in ("heal", "back", "prot"):
+            if k == "off": more += n; hp += n              # Deep Wound taken off: his health and his maximum rise by what it took
+            elif k == "back" and on and gives and dw_end is not None and abs(u - .05 - dw_end) < 1e-6: pass      # ... and it gives nothing back a second time as its own end comes
+            elif k in ("heal", "back", "prot"):
                 got = max(0.0, min(n, cap - hp)); hp += got
                 if k == "prot": healed += got
                 elif k == "heal" and up and kind == "share" and rule.get("more"):
@@ -958,10 +970,10 @@ def prot_would(E, h, skill, tgt, cast_at, died, led):
             if u >= land - 1e-6: lo = hp if lo is None else min(lo, hp)
         return hp, lo, early, stopped, healed
     hp1, lo1, _e1, stopped, healed = walk(True)
-    if df and healed > 0:
+    if df and (healed > 0 or dw_off):
         add += df
         hp1, lo1, _e1, stopped, healed = walk(True)
-    out = {"rule": True, "stopped": round(stopped), "healed": round(healed), "rank": int(rank), **({"usual": True} if usual else {})}
+    out = {"rule": True, "stopped": round(stopped), "healed": round(healed), "rank": int(rank), **({"usual": True} if usual else {}), **({"gives": round(gives)} if dw_off else {})}
     if died:
         hp0, _lo0, early0, _s0, _h0 = walk(False)
         if early0 or hp0 > WOULD_BALANCE: out["lives"] = None
@@ -1043,11 +1055,14 @@ def target_set(E, tgt, t):
 AEGIS_MAX_S = 3.6           # an effect that bars hostile spells is read no longer than this from its start: Aegis (PvP) lasts 1 to 3 s, a fifth longer on an
                             # enchanting set, and the record's end for it is gvg.report's own simulation (4 s on 125 of 163, 6 s on 14: checked 2026-11-28, R-707)
 THROWN_GAP_S = 6            # two spikes thrown at one player are this far apart, as two spikes landed are (`events._spikes`)
+THROWN_DMG = 300            # a spike thrown is usual damage of this much or more inside SPIKE_S (his word, 2026-11-29, on R-837's 400: "Let's set it at 300."); a
+                            # kill attempt stays a spike of SPIKE_DMG landed, so more of the spikes thrown now land too little to be one. Read at its
+                            # heaviest SPIKE_S (`thrown`), so that the lower line does not make a spike's lead-in its start
 
 
 def thrown(E, atts):
-    """R-837, the spike thrown: every time one team aimed at one player skills and attacks whose usual damage adds to SPIKE_DMG or more inside SPIKE_S,
-    whatever landed. A kill attempt (`attempts`) is told by what landed, so a spike that Aegis, a block or a prot stops outright is no attempt and no
+    """R-837, the spike thrown: every time one team aimed at one player skills and attacks whose usual damage adds to THROWN_DMG or more inside SPIKE_S,
+    whatever landed, read at its heaviest SPIKE_S (the heaviest taken first, no two at one player inside THROWN_GAP_S). A kill attempt (`attempts`) is told by what landed, so a spike that Aegis, a block or a prot stops outright is no attempt and no
     reading of the attempts can see it (found 2026-11-28: 41 attempts with Aegis up against 7,065 casts of it). What is aimed: the other team's players'
     casts on him of skills that did damage for them this match, each at what a cast of it did for its caster on average (`Exec.per_use`, gvg.report's
     summary; a skill that hits several players is priced at all it hit: the limit), read at the cast's end whether it finished, was stopped or was
@@ -1085,13 +1100,22 @@ def thrown(E, atts):
                 if av: ev[e[3]].append((e[0] / 10, av, "attack", e[2], None, "attack"))
         mine_att = [r for r in atts if r["tm"] == tm]
         for tgt, L in ev.items():
-            L.sort(key=lambda x: x[0]); last = -99
-            for i, x in enumerate(L):
-                if x[0] - last < THROWN_GAP_S: continue
-                win = [y for y in L[i:] if y[0] <= x[0] + SPIKE_S]
-                n = sum(y[1] for y in win)
-                if n < SPIKE_DMG or not F.alive(tgt, x[0]): continue
-                last, t = x[0], x[0]
+            L.sort(key=lambda x: x[0])
+            # a spike thrown is read at its heaviest SPIKE_S: of every skill or attack from which THROWN_DMG or more is aimed at him inside SPIKE_S, the
+            # heaviest is taken first, and no other inside THROWN_GAP_S of one taken. (Taken in the order of time, as it was at 400, a spike's lead-in
+            # became its start once the line came down to 300: of the 1,196 spikes of the development set 368 began a middle 1.3 s early and lost the
+            # skills past their window, 360 of them reading under 400.)
+            T_ = [x[0] for x in L]
+            wins = [(i, bisect.bisect_right(T_, x[0] + SPIKE_S)) for i, x in enumerate(L)]
+            cand = sorted(((sum(y[1] for y in L[i:j]), i, j) for i, j in wins), key=lambda c: (-c[0], c[1]))
+            took = []
+            for n, i, j in cand:
+                if n < THROWN_DMG: break
+                if any(abs(L[i][0] - L[k][0]) < THROWN_GAP_S for _n, k, _j in took) or not F.alive(tgt, L[i][0]): continue
+                took.append((n, i, j))
+            for n, i, j in sorted(took, key=lambda c: c[1]):
+                x, win = L[i], L[i:j]
+                t = x[0]
                 up = [q for q in fx.get(tgt, ()) if q[4] != "h" and q[0] <= t + SPIKE_S and q[1] >= t]
                 ae = [(q[0], min(q[1], q[0] + AEGIS_MAX_S)) + tuple(q[2:]) for q in up if immune.search(F.sdata(q[6]).get("desc") or "")]
                 ae = [q for q in ae if q[1] >= t]
@@ -1276,7 +1300,11 @@ def removal_saves(E, row, tgt, first, end, led):
     what a cast of the skill healed him for on average this match (`Exec.per_use`; a Monk spell's Divine Favor where he never cast it and his rank is
     known; None where neither), "lives": True, False, or None where the sum of the death does not balance (WOULD_BALANCE), "by": the latest start in
     seconds from the first big hit that still saves him, "short": how far short}}. The sum is walked again with the removal landed: his health and his
-    maximum both rise by what Deep Wound took, then the heal, as far as he had the health missing. An upper bound, as R-785 says of the prots."""
+    maximum both rise by what Deep Wound took, then the heal, as far as he had the health missing. An upper bound, as R-785 says of the prots.
+    A removal that is a prot (one with a rule in `forensics.PROT_RULES`: Life Sheath) is read with its prot (his word of 2026-11-29: "it should account
+    for the heal/prot/divine favour that would have come with the particular removal skill"): `prot_would` with the Deep Wound taken off as it lands;
+    "stopped" and "healed" are then the prot's own, by its rule, and `unread` says a prot not read (no rank known, his health not in the replay)."""
+    from forensics import prot_rule
     import movepower
     F, m, h, out = E.F, E.m, row.get("id"), {}
     if h is None or not led or led.get("start") is None or row.get("at") is None: return out
@@ -1315,8 +1343,18 @@ def removal_saves(E, row, tgt, first, end, led):
             if not balanced: return (None, None, back)
             left = min(lo1 if lo1 is not None else hp1, hp1 - max(hp0, 0.0))
             return (bool(left > 0), round(left), back)
+        prot = None
+        if prot_rule(sd) is not None:                     # the removal is a prot: what it stops and heals by its own rule, with the Deep Wound off as it lands
+            prot = {}
+            def at(u, prot=prot, nm=nm, act=act):
+                if u + act(u) > end + 1e-6: return (False if balanced else None, None, 0.0)
+                w = prot_would(E, h, nm, tgt, u, True, led, dw_off=True)
+                if w.get("unread"): prot.setdefault(u, {"unread": True}); return (None, None, walk(u + act(u), 0.0)[2])
+                prot.setdefault(u, {"stopped": w["stopped"], "healed": w["healed"]})
+                return (w.get("lives"), w.get("left"), float(w["gives"]))
         a0 = at(t0)
         o = {"gives": round(a0[2]), "healed": heal, "lives": a0[0], "from": row["at"]}
+        if prot is not None: o.update({"healed": None, **(prot.get(t0) or {})})
         if a0[0]:
             by = t0
             for u in grid[1:]:
@@ -2482,12 +2520,24 @@ def death_rulings(E, d, a, tm, td, r):
     skill alone (R-812; one whose result is not told, the sum not balancing or the skill not read, stays and says so), no more than SHOWN_PER_MONK skills
     for a monk (R-817); the monks in reach, and "no monk in range" (R-815); too fast where every monk in reach had no time for the hits themselves
     (R-815); how long of the spike he held a set with no shield, and whether a shield would have saved him; the enchantments stripped from him, and
-    for a prot what it would have stopped had it stayed (R-819); on a burst, the area damage that hurt him before it (R-818)."""
+    for a prot what it would have stopped had it stayed (R-819); on a burst, the area damage that hurt him before it (R-818). Deep Wound left on him
+    (R-823 as he amended it, 2026-11-29): a monk's removal is listed only where it, with its skill's heal, would have saved him."""
     from forensics import _act
     F, m, led = E.F, E.m, d.get("ledger")
     spike = bool(r is not None and r.get("hurt") is None)
     kept, dropped = [], []
     for x in d["faults"]:
+        if x["kind"] == "deep wound":
+            # his word of 2026-11-29 on R-823 ("it should account for the heal/prot/divine favour that would have come with the particular removal
+            # skill"): a monk's missed removal is listed only where the removal, with what that skill heals, would have saved him (`removal_saves`: the
+            # health Deep Wound gives back, then the skill's heal with its Divine Favor). Each removal alone, as the prots and heals are (R-812): one
+            # that would not have saved him goes; one whose result is not told stays and says so; the two that give the most (R-817)
+            sv = x.get("save") or {}
+            lives = lambda k: (sv.get(k) or {}).get("lives")
+            sk = sorted([k for k in x["skills"] if lives(k) is not False], key=lambda k: (not lives(k), -sum((sv.get(k) or {}).get(w) or 0 for w in ("gives", "stopped", "healed"))))[:SHOWN_PER_MONK]
+            if sk: x["skills"] = sk; kept.append(x)
+            else: dropped.append({"kind": x["kind"], "by": x["by"], "skills": x["skills"]})
+            continue
         if x["kind"] not in ("prot", "heal") or x.get("save") is None: kept.append(x); continue
         gives = lambda k: sum(((x["save"].get(k) or {}).get("amount") or {}).get(w, 0) or 0 for w in ("stopped", "healed"))
         nothing = lambda k: x["kind"] == "prot" and (x["save"].get(k) or {}).get("amount") is not None and not gives(k)      # it would have done nothing: no chance, whether or not the sum balances
@@ -2734,11 +2784,12 @@ def death_lines(d, trig=None):
     energy = lambda x: f"sufficient energy ({x['energy'][0]} to {x['energy'][1]})" if x.get("energy") else "his energy not known"
     def removal(x, k):                                     # one removal of a monk's: what taking Deep Wound off would have given back and healed, and whether and by when it would have saved him
         v = (x.get("save") or {}).get(k)
-        if v is None: return f"{nm(k)} would have given back {x['gives']} health"
-        w = (f"{nm(k)} would have given back {v['gives']} health" if v["gives"] else f"{nm(k)} would have landed before the Deep Wound did") + (f" and healed for {v['healed']}" if v.get("healed") else "")
+        if v is None: return f"{nm(k)} would have given back {x['gives']} health; whether that would have saved him is not told: the sum of this death is not read"
+        w = ((f"{nm(k)} would have given back {v['gives']} health" if v["gives"] else f"{nm(k)} would have landed before the Deep Wound did")
+             + (f" and stopped {v['stopped']} damage" if v.get("stopped") else "") + (f" and healed for {v['healed']}" if v.get("healed") else ""))
         if v["lives"]: return w + f" and {saved} if cast within {v['by']} s of {start}"
         if v["lives"] is False: return w + ", not enough on its own to save him" + (f" ({v['short']} short)" if v.get("short") else "")
-        return w + "; whether that would have saved him is not told: the sum does not balance"
+        return w + "; whether that would have saved him is not told: " + ("its prot is not read here" if v.get("unread") else "the sum does not balance")
     for x in (x for x in d["faults"] if x["kind"] == "deep wound"):
         L.append(f"Missed Deep Wound: Deep Wound stayed until death, with {mine(x['by'])} available to cast, {', '.join(nm(k) for k in x['skills'])} ready, in range, {energy(x)}. "
                  + "; ".join(removal(x, k) for k in x["skills"][:SHOWN_PER_MONK]) + ".")
