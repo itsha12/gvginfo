@@ -136,7 +136,6 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
         try: kinds = [kind(l) for l in lines[1:]]
         except ValueError as e: raise SystemExit(f"{rid[:8]} {clock(d['t'])} {d['team']}'s {d['who']}: {e} (R-460)")
         head = lines[0]
-        mh = re.search(r"Missed: ([^.]+)\.", head)
         hit = min((x for x in rp["deaths"] if ag[x["who"]]["team"] == d["tm"]), key=lambda x: abs(x["t"] - d["t"] * 10), default=None)
         a_ = role_agent.get((d["tm"], d["who"]))
         if a_ is not None and (hit is None or hit["who"] != a_ or abs(hit["t"] - d["t"] * 10) > 20):      # the engine's own player for that role, at the second it gives
@@ -150,11 +149,21 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
         # winchance gives each death's chance as the dying team's (w[1]); the page wants the first team's
         before = None if w is None else flip(w[1], w[3]); after = None if w is None else flip(w[1], w[4])
         deaths.append({"t": d["t"], "team": d["team"], "who": d["who"], "name": hit and ag[hit["who"]].get("n"), "spike": d["spike"], "first": d["first"], "dur": round(d["t"] - d["first"], 1),
-                       "dmg": d.get("dmg"), "missed": [x.strip() for x in mh[1].split(",")] if mh else [], "faults": None,
+                       "dmg": d.get("dmg"), "missed": missed_of(lines[1:], kinds), "faults": None, "pact": (d.get("pact") or {}).get("by"),
                        "head": head, "lines": [[k, l] for k, l in zip(kinds, lines[1:])], "at": hit and pos(hit["who"], hit["t"]),
                        "chance": None if before is None or after is None else [before, after, round(after - before, 1)]})
     deaths.sort(key=lambda d: d["t"])
     for d in deaths: d["faults"] = sum(1 for k, _ in d["lines"] if k == "miss")     # the fault lines the report shows, not the record's own list
+    # a pact kill (a player resurrected by Death Pact Signet dies, and the caster with him): one event on the page, told on the death that caused it, with
+    # both deaths' change in win chance added (each is priced alone, from the same position); the pact death keeps its own entry, marked `with`, for the counts
+    for i, d in enumerate(deaths):
+        if not d["pact"]: continue
+        j = next((j for j, e in enumerate(deaths) if j != i and e["team"] == d["team"] and e["who"] == d["pact"] and abs(e["t"] - d["t"]) < 0.6), None)
+        if j is None: raise SystemExit(f"{rid[:8]} {clock(d['t'])} {d['team']}'s {d['who']}: a pact kill whose {d['pact']} is not among the deaths (R-460)")
+        d["with"] = j; deaths[j].setdefault("pact_deaths", []).append(i)
+        if d["chance"] and deaths[j]["chance"]:
+            b, a = deaths[j]["chance"][0], deaths[j]["chance"][1] + d["chance"][2]
+            deaths[j]["chance_all"] = [b, round(a, 1), round(a - b, 1)]
 
     # the flag decisions: the engine's card sentences (cases.py card), laid out by line as the site's flag_cards.json holds them
     first = {}
@@ -203,6 +212,18 @@ KINDS = {"miss": ("Missed Deep Wound:", "Missed Prot:", "Missed Heal:", "Missed 
          "info": ("Attempted, failed:", "Sum:", "The sum cannot be set out", "His health is not in the replay", "Context:", "Hurt before the burst:", "His death took the", "Enchantment Prevention:", "Disables:",
                   "Enemy good play:", "Stripped:", "Deep Wound removal")}
 VERDICT = {}                                             # cases.VERDICT_WORDS, the cards' words for a verdict (set in main)
+# the fault lines, by how they begin, and the word the death's summary line gives each (every fault the breakdown shows is named there)
+MISSED_WORDS = (("Missed Deep Wound:", "Deep Wound removal"), ("Missed Prot:", "prots"), ("Late Prot", "prots"), ("Missed Heal:", "heals"), ("Late Heal", "heals"),
+                ("Missed Interrupt:", "interrupts"), ("Shield set:", "shield set"), ("Trigger Fault:", "trigger fault"), ("Positioning:", "positioning"),
+                ("Cast into a ready interrupt", "cast into an interrupt"))
+def missed_of(lines, kinds):
+    out = []
+    for l, k in zip(lines, kinds):
+        if k != "miss": continue
+        w = next((w for b, w in MISSED_WORDS if l.startswith(b)), None)
+        if w is None: raise SystemExit(f"a fault line with no word for the summary (tools/report/export.py MISSED_WORDS): {l[:90]!r} (R-460)")
+        if w not in out: out.append(w)
+    return out
 def kind(l):
     k = next((k for k, W in KINDS.items() if l.startswith(W)), None)
     if k is None: raise ValueError(f"a death line the report has no kind for (tools/report/export.py KINDS): {l[:90]!r}")

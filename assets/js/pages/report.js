@@ -41,15 +41,19 @@ export async function renderReport(view, [rid] = []) {
         <td>${skillBar(p.bar, null, true)}</td><td class="muted rp-d">${p.deaths ? `${p.deaths} d` : ""}</td></tr>`).join("")}</table></section>`;
 
   // one death: a line that opens into the full breakdown, with its change in win chance for the team that lost him
+  // a pact kill is one event: the caster's death (marked `with`) is told inside the death that caused it, and the change shown is both deaths'
   const death = (d, i) => {
-    const sw = d.chance ? (d.team === A.tag ? d.chance[2] : -d.chance[2]) : null;
-    return `<li id="rp-d-${i}"><details><summary><b>${clock(d.t)}</b> ${esc(d.head.replace(/^\d+:\d\d /, "").replace(/ Missed: [^.]+\.$/, ""))}
+    const pacts = (d.pact_deaths || []).map((j) => r.deaths[j]);
+    const ch = d.chance_all || d.chance;
+    const sw = ch ? (d.team === A.tag ? ch[2] : -ch[2]) : null;
+    return `<li id="rp-d-${i}">${pacts.map((p) => `<span id="rp-d-${r.deaths.indexOf(p)}"></span>`).join("")}<details><summary><b>${clock(d.t)}</b> ${esc(d.head.replace(/^\d+:\d\d /, "").replace(/ (Missed: [^.]+|Nothing missed)\.$/, "").replace(pacts.length ? /\.$/ : /$^/, ""))}${pacts.map((p) => `, and takes the ${esc(p.who)} with him (a pact kill)`).join("")}${pacts.length ? "." : ""}
         ${d.missed.length ? `<span class="rp-fault">Missed: ${d.missed.map((k) => MISSED[k] || k).join(", ")}</span>` : `<span class="muted">No missed chance.</span>`}
-        ${sw == null ? "" : `<span class="rp-swing" title="${esc(d.team)}'s win chance">${esc(d.team)} ${wp(sw)}</span>`}</summary>
+        ${sw == null ? "" : `<span class="rp-swing" title="${esc(d.team)}'s win chance${pacts.length ? ", both deaths" : ""}">${esc(d.team)} ${wp(sw)}${pacts.length ? " (both)" : ""}</span>`}</summary>
       <div class="rp-break">
         <p><span class="muted">Player:</span> ${esc(d.name || "")} (${esc(d.who)})</p>
         ${(() => { const m = d.head.match(/: (\d+) in ([\d.]+) s/); return m ? `<p><span class="muted">Damage:</span> ${m[1]} in ${m[2]} s</p>` : ""; })()}
         ${d.lines.map(([k, l]) => `<p class="${k === "miss" ? "rp-miss" : k === "ok" ? "rp-ok" : "rp-info"}">${esc(l)}</p>`).join("")}
+        ${pacts.map((p) => `<p class="rp-info">${esc(p.head)}${p.name ? ` (${esc(p.name)})` : ""}</p>`).join("")}
       </div></details></li>`;
   };
 
@@ -82,7 +86,7 @@ export async function renderReport(view, [rid] = []) {
         <dt>Win chance</dt><dd><b>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})</b></dd>
       </dl>
       ${mo.second ? `<p class="muted small">${esc(mo.second)}${mo.verdict_second ? ` <b>Second look: ${esc(mo.verdict_second)}.</b>` : ""}</p>` : ""}
-      ${mo.deaths.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${mo.deaths.map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
+      ${mo.deaths.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${mo.deaths.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
       ${mo.alts.length ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4>
         <p>${esc(mo.alt_head.replace(/^180 s on, /, "180 s on "))}:</p>
         <ul class="rp-res">${mo.alts.map(([o, v, k]) => `<li>${esc(alt(o))} ${esc(v)} WP (${k} cases)</li>`).join("")}
@@ -132,7 +136,7 @@ export async function renderReport(view, [rid] = []) {
     const key = r.moments.filter((m) => Math.abs(m.swing) >= cut).sort((a, b) => a.t - b.t);
     const rest = r.moments.filter((m) => Math.abs(m.swing) < cut);
     const inKey = new Set(key.flatMap((m) => m.deaths));
-    const lone = r.deaths.map((_, i) => i).filter((i) => !inKey.has(i));
+    const lone = r.deaths.map((_, i) => i).filter((i) => !inKey.has(i) && r.deaths[i].with == null);
     view.querySelector("#rp-chart").innerHTML = chart(key);
     view.querySelector("#rp-map").innerHTML = hall(key);
     view.querySelector("#rp-cutv").textContent = `${cut} WP`;
