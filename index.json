@@ -1,7 +1,8 @@
 {
 "format": "gvginfo.report.v1",
-"engine": "04310c3",
-"written": "2026-11-28",
+"engine": "0ed4b7f",
+"prices": "stand-in",
+"written": "2026-11-29",
 "about": "The match report's per-match files (tools/report/export.py on main), one a counted match, made from a full run of the engine at the commit named. Read by the site's Match report page; nothing of a report is saved.",
 "matches": {
 "00331085-84e0-5a8b-ac23-4077dac58c02": {
@@ -12,15 +13,6 @@
 ],
 "moments": 2,
 "deaths": 28
-},
-"00cb0759-90c2-5d30-acf1-cae674b4cbae": {
-"date": "2026-09-03",
-"teams": [
-"xxx",
-"Apes"
-],
-"moments": 0,
-"deaths": 17
 },
 "01b3c945-db73-5ed2-ad0a-7573b855ef58": {
 "date": "2026-10-06",
@@ -38,7 +30,7 @@
 "cope"
 ],
 "moments": 0,
-"deaths": 10
+"deaths": 9
 },
 "021c32e2-6d5b-5f2c-a3a1-0cea3ed2bf7b": {
 "date": "2026-09-27",
@@ -47,7 +39,7 @@
 "Dz"
 ],
 "moments": 1,
-"deaths": 18
+"deaths": 16
 },
 "023475ba-4e0c-5ce0-a1d6-f9c660a5d16d": {
 "date": "2026-10-06",
@@ -65,7 +57,7 @@
 "Book"
 ],
 "moments": 6,
-"deaths": 21
+"deaths": 18
 },
 "037870de-1d44-5705-a260-47bdf094e967": {
 "date": "2026-09-23",
@@ -74,7 +66,7 @@
 "戦戦戦戦"
 ],
 "moments": 2,
-"deaths": 25
+"deaths": 24
 },
 "03a87923-8d19-5c72-abc9-2a035df04b81": {
 "date": "2026-09-17",
@@ -92,7 +84,7 @@
 "True"
 ],
 "moments": 7,
-"deaths": 20
+"deaths": 19
 },
 "04a72e8e-5963-5ab9-add6-8edb99163f1f": {
 "date": "2026-09-06",
@@ -110,7 +102,7 @@
 "Apes"
 ],
 "moments": 2,
-"deaths": 27
+"deaths": 25
 },
 "05302d96-c88a-5ae9-a2ca-755c7c363928": {
 "date": "2026-09-17",
@@ -128,7 +120,7 @@
 "QenK"
 ],
 "moments": 6,
-"deaths": 17
+"deaths": 15
 },
 "0625a9e9-a9d5-5d4a-a5c0-8f66d2df5dab": {
 "date": "2026-09-19",
@@ -137,7 +129,7 @@
 "MBP"
 ],
 "moments": 12,
-"deaths": 23
+"deaths": 20
 },
 "06acd6d9-af4f-5039-a106-ab545218e441": {
 "date": "2026-10-29",
@@ -182,16 +174,7 @@
 "One"
 ],
 "moments": 5,
-"deaths": 29
-},
-"08b9b22b-37a1-5356-ae47-2fa2e6036256": {
-"date": "2026-09-03",
-"teams": [
-"Crew",
-"NwAy"
-],
-"moments": 2,
-"deaths": 9
+"deaths": 28
 },
 "090b0068-ebf2-584d-a34d-3f46307aaefd": {
 "date": "2026-09-15",
@@ -200,7 +183,7 @@
 "Book"
 ],
 "moments": 6,
-"deaths": 19
+"deaths": 16
 },
 "09d2abcb-8c61-52f1-ac60-67367d988be2": {
 "date": "2026-10-05",
@@ -209,7 +192,7 @@
 "Crew"
 ],
 "moments": 2,
-"deaths": 17
+"deaths": 16
 },
 "0ab1d6cd-09aa-503b-ad34-cdfc570a52b0": {
 "date": "2026-10-20",
@@ -227,7 +210,7 @@
 "Dz"
 ],
 "moments": 4,
-"deaths": 10
+"deaths": 7
 },
 "0c702715-9b49-5c03-a286-094f4e08e93c": {
 "date": "2026-09-19",
@@ -236,7 +219,7 @@
 "BcS"
 ],
 "moments": 2,
-"deaths": 16
+"deaths": 12
 },
 "0dfb1709-db25-5df3-a48d-fd3a8117b14a": {
 "date": "2026-09-17",
@@ -245,7 +228,7 @@
 "Apes"
 ],
 "moments": 0,
-"deaths": 11
+"deaths": 9
 },
 "0e1f8299-992b-5ee2-a24b-ddbf13461a6d": {
 "date": "2026-10-27",
@@ -254,7 +237,7 @@
 "True"
 ],
 "moments": 15,
-"deaths": 18
+"deaths": 17
 },
 "0e2a7988-e373-516e-af33-d673edbcf52c": {
 "date": "2026-11-05",
@@ -263,7 +246,7 @@
 "hook"
 ],
 "moments": 12,
-"deaths": 19
+"deaths": 16
 },
 "0e72cb3c-ea94-5c03-a245-476a67b828ca": {
 "date": "2026-10-17",
@@ -272,7 +255,7 @@
 "push"
 ],
 "moments": 1,
-"deaths": 11
+"deaths": 7
 },
 "0e7eb6e1-9ccd-5927-af54-6467e42e73d1": {
 "date": "2026-09-17",
@@ -299,7 +282,7 @@
 "Team"
 ],
 "moments": 1,
-"deaths": 13
+"deaths": 12
 },
 "0f47b035-f02f-5e47-a3de-fa2f7cb0ecd0": {
 "date": "2026-10-06",
@@ -308,7 +291,7 @@
 "Crew"
 ],
 "moments": 1,
-"deaths": 25
+"deaths": 23
 },
 "0f5da5fc-c47d-5249-a5b9-f9a9fd6c92ca": {
 "date": "2026-11-01",
@@ -317,7 +300,7 @@
 "push"
 ],
 "moments": 0,
-"deaths": 20
+"deaths": 19
 },
 "0f6a7e67-37aa-5fd8-aa92-e6e91f027f85": {
 "date": "2026-09-27",
@@ -335,7 +318,7 @@
 "Team"
 ],
 "moments": 0,
-"deaths": 24
+"deaths": 22
 },
 "0fce6cf8-5626-53eb-a4d5-dcc8d9878e3f": {
 "date": "2026-11-05",
@@ -344,7 +327,7 @@
 "Fun"
 ],
 "moments": 1,
-"deaths": 24
+"deaths": 20
 },
 "0ffba2c7-b8bc-5c87-afb5-102acfd6ef1f": {
 "date": "2026-09-13",
@@ -353,7 +336,7 @@
 "hook"
 ],
 "moments": 1,
-"deaths": 25
+"deaths": 23
 },
 "1086d31d-2728-5802-aedc-3da3db383fbb": {
 "date": "2026-11-07",
@@ -362,7 +345,7 @@
 "DUM"
 ],
 "moments": 1,
-"deaths": 16
+"deaths": 12
 },
 "10bc4cdc-245a-54f2-a51b-b4312437bf06": {
 "date": "2026-11-05",
@@ -407,7 +390,7 @@
 "Crew"
 ],
 "moments": 4,
-"deaths": 32
+"deaths": 28
 },
 "137d4b45-d222-5cd3-aac5-ed8855f315d4": {
 "date": "2026-10-17",
@@ -416,7 +399,7 @@
 "Men"
 ],
 "moments": 12,
-"deaths": 22
+"deaths": 20
 },
 "13bbd90b-447d-58ff-ad9b-68f14cefa564": {
 "date": "2026-09-19",
@@ -425,7 +408,7 @@
 "push"
 ],
 "moments": 7,
-"deaths": 25
+"deaths": 23
 },
 "13eace7b-2a52-5a3d-ad37-a3481154dbb5": {
 "date": "2026-10-15",
@@ -434,7 +417,7 @@
 "chic"
 ],
 "moments": 3,
-"deaths": 17
+"deaths": 16
 },
 "142a3b2c-9394-545e-a753-1048a3ad814a": {
 "date": "2026-09-23",
@@ -463,15 +446,6 @@
 "moments": 8,
 "deaths": 53
 },
-"1569ee0e-5d88-5c1e-aa96-5f092be5ff7a": {
-"date": "2026-09-03",
-"teams": [
-"DMG",
-"DUM"
-],
-"moments": 1,
-"deaths": 15
-},
 "159e0bde-82ca-52f1-abd9-d9eb7e74f718": {
 "date": "2026-09-18",
 "teams": [
@@ -497,7 +471,7 @@
 "One"
 ],
 "moments": 2,
-"deaths": 8
+"deaths": 7
 },
 "1687d679-5a81-5e81-a352-0b066b735400": {
 "date": "2026-09-29",
@@ -506,7 +480,7 @@
 "Free"
 ],
 "moments": 0,
-"deaths": 22
+"deaths": 18
 },
 "1729daac-175f-50db-a0ee-ea543f3a22e0": {
 "date": "2026-10-22",
@@ -524,7 +498,7 @@
 "hook"
 ],
 "moments": 2,
-"deaths": 22
+"deaths": 18
 },
 "1796f9bc-b1cd-51a2-a7c2-7f3bb496a17a": {
 "date": "2026-09-07",
@@ -569,7 +543,7 @@
 "hook"
 ],
 "moments": 12,
-"deaths": 41
+"deaths": 39
 },
 "1af4f8f8-57d2-5f68-ae23-05564e57993c": {
 "date": "2026-09-10",
@@ -587,7 +561,7 @@
 "Team"
 ],
 "moments": 0,
-"deaths": 17
+"deaths": 13
 },
 "1bd4462d-9a25-58b6-adc5-26a2a2b1f179": {
 "date": "2026-10-11",
@@ -616,15 +590,6 @@
 "moments": 1,
 "deaths": 9
 },
-"1c47aaab-0627-5950-a442-152a093f2e07": {
-"date": "2026-09-04",
-"teams": [
-"spce",
-"Crew"
-],
-"moments": 10,
-"deaths": 27
-},
 "1cb73c20-1b06-5b7b-a728-25c7640f8a84": {
 "date": "2026-09-19",
 "teams": [
@@ -641,7 +606,7 @@
 "hook"
 ],
 "moments": 13,
-"deaths": 22
+"deaths": 19
 },
 "1d073205-fdec-5684-aa7a-b03a558a9471": {
 "date": "2026-10-16",
@@ -650,7 +615,7 @@
 "hdm"
 ],
 "moments": 3,
-"deaths": 18
+"deaths": 16
 },
 "1d394550-76b6-5343-a998-78cc7de9cf52": {
 "date": "2026-10-11",
@@ -659,7 +624,7 @@
 "Team"
 ],
 "moments": 9,
-"deaths": 21
+"deaths": 19
 },
 "1daf140d-efb3-5b8d-aa20-14f36371b766": {
 "date": "2026-09-27",
@@ -668,15 +633,6 @@
 "BcS"
 ],
 "moments": 8,
-"deaths": 13
-},
-"1dc23b25-7a0b-5fe0-a190-5a87e85c81e9": {
-"date": "2026-09-03",
-"teams": [
-"Rudi",
-"Men"
-],
-"moments": 0,
 "deaths": 9
 },
 "1dfb0d42-ac48-5d3e-a6b8-8c21fd74bc58": {
@@ -704,7 +660,7 @@
 "One"
 ],
 "moments": 4,
-"deaths": 18
+"deaths": 16
 },
 "1f65fd3b-9c22-5bb1-a488-86c87801b3a3": {
 "date": "2026-10-17",
@@ -722,7 +678,7 @@
 "One"
 ],
 "moments": 2,
-"deaths": 30
+"deaths": 27
 },
 "2125c1f6-8075-5960-a5f2-14695d8b8c25": {
 "date": "2026-10-09",
@@ -731,7 +687,7 @@
 "Apes"
 ],
 "moments": 19,
-"deaths": 22
+"deaths": 21
 },
 "21459385-888c-5151-aacd-349d9608b7f6": {
 "date": "2026-11-08",
@@ -749,7 +705,7 @@
 "ohno"
 ],
 "moments": 4,
-"deaths": 21
+"deaths": 20
 },
 "22415c15-10a8-50a4-af4f-3bb410464703": {
 "date": "2026-10-07",
@@ -767,7 +723,7 @@
 "kF"
 ],
 "moments": 3,
-"deaths": 21
+"deaths": 19
 },
 "231f0dd3-f5cc-56a6-a187-a3bf9c99cc9e": {
 "date": "2026-09-21",
@@ -776,7 +732,7 @@
 "Dz"
 ],
 "moments": 16,
-"deaths": 27
+"deaths": 23
 },
 "256729a8-dcab-5351-a2a1-5f446865f6e5": {
 "date": "2026-10-03",
@@ -785,7 +741,7 @@
 "hook"
 ],
 "moments": 1,
-"deaths": 18
+"deaths": 15
 },
 "25a90723-16b6-533d-a15d-570d9901c8a7": {
 "date": "2026-09-10",
@@ -794,7 +750,7 @@
 "hook"
 ],
 "moments": 15,
-"deaths": 32
+"deaths": 31
 },
 "25b008b8-486d-5f15-a310-114f6eecca05": {
 "date": "2026-11-05",
@@ -803,16 +759,7 @@
 "Id"
 ],
 "moments": 7,
-"deaths": 17
-},
-"2615ca0c-12b4-5ae6-a73d-53c0f0fc627c": {
-"date": "2026-09-03",
-"teams": [
-"Rudi",
-"yM"
-],
-"moments": 9,
-"deaths": 27
+"deaths": 14
 },
 "267e4df2-b0c5-5de7-adb3-6704e0ed49a0": {
 "date": "2026-09-17",
@@ -830,7 +777,7 @@
 "hdm"
 ],
 "moments": 3,
-"deaths": 9
+"deaths": 6
 },
 "26c11b11-3665-564e-acd3-cd17cad20529": {
 "date": "2026-10-01",
@@ -839,7 +786,7 @@
 "OG"
 ],
 "moments": 2,
-"deaths": 20
+"deaths": 19
 },
 "26fe2851-0355-5e98-a698-eed9daf582a9": {
 "date": "2026-10-15",
@@ -848,7 +795,7 @@
 "Men"
 ],
 "moments": 3,
-"deaths": 25
+"deaths": 22
 },
 "27618d5b-0360-556c-aac4-c56b314adffb": {
 "date": "2026-09-06",
@@ -866,7 +813,7 @@
 "EDGE"
 ],
 "moments": 0,
-"deaths": 11
+"deaths": 9
 },
 "27d03c34-b283-5a83-a5dd-70a02424523d": {
 "date": "2026-09-16",
@@ -893,7 +840,7 @@
 "Dz"
 ],
 "moments": 0,
-"deaths": 12
+"deaths": 8
 },
 "29652def-2992-50c0-ade9-aaddd011aaa5": {
 "date": "2026-10-18",
@@ -902,7 +849,7 @@
 "Apes"
 ],
 "moments": 0,
-"deaths": 12
+"deaths": 8
 },
 "2966a590-a5ee-5ced-a212-686c4e56aa06": {
 "date": "2026-10-17",
@@ -929,7 +876,7 @@
 "cope"
 ],
 "moments": 6,
-"deaths": 20
+"deaths": 19
 },
 "2afda98e-f6a9-5d8f-a6c4-f4a859e4946b": {
 "date": "2026-09-23",
@@ -938,16 +885,7 @@
 "DUM"
 ],
 "moments": 2,
-"deaths": 22
-},
-"2b13eea5-2968-5421-a481-60215131765d": {
-"date": "2026-09-05",
-"teams": [
-"DRKN",
-"yM"
-],
-"moments": 1,
-"deaths": 18
+"deaths": 21
 },
 "2b2f2c43-de16-5587-a9d9-c01a3d1fec69": {
 "date": "2026-10-08",
@@ -956,7 +894,7 @@
 "hook"
 ],
 "moments": 5,
-"deaths": 14
+"deaths": 13
 },
 "2bd43b13-b0d7-5fe4-ab0c-32897209152f": {
 "date": "2026-10-16",
@@ -965,7 +903,7 @@
 "One"
 ],
 "moments": 2,
-"deaths": 34
+"deaths": 32
 },
 "2c764dac-d2cb-50e3-a072-6b5b3bb9b633": {
 "date": "2026-10-17",
@@ -983,7 +921,7 @@
 "Apes"
 ],
 "moments": 1,
-"deaths": 13
+"deaths": 11
 },
 "2ce13ef6-1f29-5741-a418-c7415b0e7fea": {
 "date": "2026-09-09",
@@ -992,7 +930,7 @@
 "cope"
 ],
 "moments": 3,
-"deaths": 11
+"deaths": 7
 },
 "2df9b7fd-823e-5df7-ad4e-192612cd9249": {
 "date": "2026-10-17",
@@ -1010,7 +948,7 @@
 "mddl"
 ],
 "moments": 0,
-"deaths": 9
+"deaths": 6
 },
 "2ee3795b-7444-5189-a7f4-12cb2b6ce483": {
 "date": "2026-10-01",
@@ -1037,7 +975,7 @@
 "Apes"
 ],
 "moments": 4,
-"deaths": 22
+"deaths": 21
 },
 "31a56cfb-c75a-591f-a7f5-befe157174dd": {
 "date": "2026-10-21",
@@ -1057,15 +995,6 @@
 "moments": 2,
 "deaths": 16
 },
-"31c510c8-22a7-5a84-ae47-af94a468bbf0": {
-"date": "2026-09-05",
-"teams": [
-"Fun",
-"Men"
-],
-"moments": 1,
-"deaths": 8
-},
 "321a221c-ea4a-5799-a0cc-eea320d2822e": {
 "date": "2026-10-07",
 "teams": [
@@ -1082,7 +1011,7 @@
 "hook"
 ],
 "moments": 5,
-"deaths": 21
+"deaths": 20
 },
 "328de049-54fa-5d8e-a401-651e954b288d": {
 "date": "2026-10-04",
@@ -1145,7 +1074,7 @@
 "Apes"
 ],
 "moments": 3,
-"deaths": 9
+"deaths": 7
 },
 "35f854ca-cb61-5fcc-ad4b-b25d37d16213": {
 "date": "2026-10-03",
@@ -1172,7 +1101,7 @@
 "Men"
 ],
 "moments": 0,
-"deaths": 11
+"deaths": 12
 },
 "3690a9a1-92ad-5c6a-a96a-a806a500dcbf": {
 "date": "2026-09-25",
@@ -1181,7 +1110,7 @@
 "Apes"
 ],
 "moments": 9,
-"deaths": 21
+"deaths": 17
 },
 "36a65ac6-e25a-5d66-a8ed-2bf1032f243a": {
 "date": "2026-10-13",
@@ -1244,7 +1173,7 @@
 "옷옷옷옷"
 ],
 "moments": 0,
-"deaths": 19
+"deaths": 18
 },
 "39229b8c-24bc-5823-a4a7-9da747fe1189": {
 "date": "2026-10-07",
@@ -1253,7 +1182,7 @@
 "Men"
 ],
 "moments": 1,
-"deaths": 16
+"deaths": 14
 },
 "3953ce4a-faf6-5484-aa75-0b2ab0671b52": {
 "date": "2026-10-07",
@@ -1271,7 +1200,7 @@
 "TFS"
 ],
 "moments": 7,
-"deaths": 11
+"deaths": 8
 },
 "39e9d728-9eec-5804-a9cf-14db1ef436c2": {
 "date": "2026-09-06",
@@ -1289,7 +1218,7 @@
 "Apes"
 ],
 "moments": 1,
-"deaths": 14
+"deaths": 11
 },
 "3ab8082d-2b1e-506f-ada8-3d8edaa72a53": {
 "date": "2026-10-15",
@@ -1298,7 +1227,7 @@
 "Crew"
 ],
 "moments": 2,
-"deaths": 21
+"deaths": 19
 },
 "3b341008-8ca4-5fbb-aaab-729ca445e4df": {
 "date": "2026-11-08",
@@ -1316,16 +1245,7 @@
 "Dz"
 ],
 "moments": 1,
-"deaths": 17
-},
-"3b7bfeac-18e1-5599-af30-b175eeb2ff1e": {
-"date": "2026-09-02",
-"teams": [
-"yM",
-"hook"
-],
-"moments": 17,
-"deaths": 23
+"deaths": 16
 },
 "3b9c897a-99fb-59ed-ad6f-1c2ae0348745": {
 "date": "2026-09-25",
@@ -1361,7 +1281,7 @@
 "cope"
 ],
 "moments": 3,
-"deaths": 14
+"deaths": 10
 },
 "3d111fa9-83d9-573f-a537-e8984c72dd82": {
 "date": "2026-09-26",
@@ -1388,7 +1308,7 @@
 "BcS"
 ],
 "moments": 2,
-"deaths": 13
+"deaths": 11
 },
 "3f6372d1-cee0-5246-aa5f-c7d8584adf12": {
 "date": "2026-09-06",
@@ -1406,7 +1326,7 @@
 "OG"
 ],
 "moments": 0,
-"deaths": 21
+"deaths": 19
 },
 "4158d234-8598-59ec-a745-5f6a17686242": {
 "date": "2026-09-16",
@@ -1417,15 +1337,6 @@
 "moments": 27,
 "deaths": 8
 },
-"418cf874-f817-523d-a810-56c7498bb69e": {
-"date": "2026-09-02",
-"teams": [
-"cope",
-"Crew"
-],
-"moments": 14,
-"deaths": 25
-},
 "427c825b-7e7f-54f4-aba9-7de41c9fcbaf": {
 "date": "2026-10-22",
 "teams": [
@@ -1433,7 +1344,7 @@
 "Team"
 ],
 "moments": 2,
-"deaths": 27
+"deaths": 23
 },
 "427f6a9f-d37b-5777-a859-b00e148ab204": {
 "date": "2026-11-03",
@@ -1442,7 +1353,7 @@
 "DUM"
 ],
 "moments": 1,
-"deaths": 20
+"deaths": 18
 },
 "43b3f8cd-15c5-5400-ad8f-5e57b2336a01": {
 "date": "2026-09-13",
@@ -1451,7 +1362,7 @@
 "DRKN"
 ],
 "moments": 1,
-"deaths": 17
+"deaths": 15
 },
 "450bb88f-b9a4-537a-a453-17dd925baa65": {
 "date": "2026-11-04",
@@ -1460,7 +1371,7 @@
 "GW크"
 ],
 "moments": 2,
-"deaths": 12
+"deaths": 8
 },
 "453bd7a0-ec5b-5e03-a6a2-023431c7deaa": {
 "date": "2026-10-17",
@@ -1469,7 +1380,7 @@
 "OG"
 ],
 "moments": 0,
-"deaths": 9
+"deaths": 6
 },
 "457b3a21-b67f-5164-a70d-adfd73423fcf": {
 "date": "2026-09-17",
@@ -1507,15 +1418,6 @@
 "moments": 0,
 "deaths": 17
 },
-"461b2a66-72b0-5423-a8b3-46f4e5c40548": {
-"date": "2026-09-03",
-"teams": [
-"chic",
-"DMG"
-],
-"moments": 2,
-"deaths": 10
-},
 "4629b08c-60ca-5b1b-a349-b241e5d2305a": {
 "date": "2026-11-01",
 "teams": [
@@ -1523,7 +1425,7 @@
 "hold"
 ],
 "moments": 10,
-"deaths": 20
+"deaths": 16
 },
 "46758ff7-eaf1-5c2e-a818-3fca4b1408a1": {
 "date": "2026-09-25",
@@ -1532,7 +1434,7 @@
 "TFS"
 ],
 "moments": 5,
-"deaths": 10
+"deaths": 8
 },
 "4732d15c-e062-5794-a8e1-0ad75f3009e5": {
 "date": "2026-09-27",
@@ -1577,7 +1479,7 @@
 "Fun"
 ],
 "moments": 1,
-"deaths": 21
+"deaths": 18
 },
 "4c12fd75-1d7b-5367-ab20-4bd8c29e7949": {
 "date": "2026-09-10",
@@ -1586,7 +1488,7 @@
 "dR"
 ],
 "moments": 4,
-"deaths": 16
+"deaths": 14
 },
 "4c95e41e-356f-52ad-a296-4c9ca4f92f8b": {
 "date": "2026-10-29",
@@ -1604,7 +1506,7 @@
 "MBP"
 ],
 "moments": 7,
-"deaths": 23
+"deaths": 21
 },
 "4df00cbb-0e7b-5b07-a061-870e46528936": {
 "date": "2026-09-16",
@@ -1613,7 +1515,7 @@
 "MBP"
 ],
 "moments": 16,
-"deaths": 19
+"deaths": 15
 },
 "4e2fc3c7-5680-5b93-ad92-86133b4a5dc2": {
 "date": "2026-09-23",
@@ -1622,7 +1524,7 @@
 "One"
 ],
 "moments": 0,
-"deaths": 22
+"deaths": 19
 },
 "4f3405ed-8f44-5eec-a64a-1d2e16d7a748": {
 "date": "2026-11-08",
@@ -1640,7 +1542,7 @@
 "Crew"
 ],
 "moments": 1,
-"deaths": 29
+"deaths": 27
 },
 "4f645fbd-0559-5978-ac3b-7283366eb358": {
 "date": "2026-10-06",
@@ -1658,7 +1560,7 @@
 "push"
 ],
 "moments": 4,
-"deaths": 22
+"deaths": 19
 },
 "506102ee-ef94-5ecf-a485-c1c836193322": {
 "date": "2026-09-08",
@@ -1676,7 +1578,7 @@
 "One"
 ],
 "moments": 0,
-"deaths": 24
+"deaths": 25
 },
 "51683de9-4096-5833-ad4a-56a69c4759e4": {
 "date": "2026-10-03",
@@ -1721,7 +1623,7 @@
 "TFS"
 ],
 "moments": 5,
-"deaths": 13
+"deaths": 11
 },
 "52b456ba-27fc-58a0-af94-a6ec8b430305": {
 "date": "2026-09-15",
@@ -1739,7 +1641,7 @@
 "hdm"
 ],
 "moments": 2,
-"deaths": 37
+"deaths": 33
 },
 "541e0951-a43d-5678-ac46-a9d5ae29299a": {
 "date": "2026-10-15",
@@ -1748,7 +1650,7 @@
 "hold"
 ],
 "moments": 0,
-"deaths": 12
+"deaths": 8
 },
 "5527465c-2adf-5c1c-a22f-1dac53eebcce": {
 "date": "2026-09-29",
@@ -1757,7 +1659,7 @@
 "Men"
 ],
 "moments": 1,
-"deaths": 28
+"deaths": 27
 },
 "55631140-b61e-5c8c-a84d-9282faf5febf": {
 "date": "2026-09-15",
@@ -1784,7 +1686,7 @@
 "EDGE"
 ],
 "moments": 10,
-"deaths": 22
+"deaths": 18
 },
 "572c2f95-b108-5dea-a98d-e7f39ae64514": {
 "date": "2026-11-01",
@@ -1793,7 +1695,7 @@
 "hold"
 ],
 "moments": 6,
-"deaths": 25
+"deaths": 23
 },
 "5739e1e0-483e-58f1-a017-d0d8fee69c6e": {
 "date": "2026-10-17",
@@ -1802,7 +1704,7 @@
 "OG"
 ],
 "moments": 1,
-"deaths": 15
+"deaths": 12
 },
 "5781d01c-1806-5b96-a0e7-877214a8328b": {
 "date": "2026-10-21",
@@ -1811,7 +1713,7 @@
 "chic"
 ],
 "moments": 3,
-"deaths": 21
+"deaths": 19
 },
 "5820a562-bf0a-57a3-a346-cb33b73c18b5": {
 "date": "2026-11-08",
@@ -1820,7 +1722,7 @@
 "mddl"
 ],
 "moments": 0,
-"deaths": 11
+"deaths": 8
 },
 "58e62f93-4622-5ee6-a405-f4c123b11874": {
 "date": "2026-09-25",
@@ -1847,7 +1749,7 @@
 "push"
 ],
 "moments": 0,
-"deaths": 11
+"deaths": 10
 },
 "59504610-06b4-5c27-add9-491ebae34a19": {
 "date": "2026-09-10",
@@ -1856,7 +1758,7 @@
 "Team"
 ],
 "moments": 4,
-"deaths": 11
+"deaths": 9
 },
 "597fe160-569e-5180-ae19-0f1b1ce79e10": {
 "date": "2026-10-13",
@@ -1865,7 +1767,7 @@
 "True"
 ],
 "moments": 1,
-"deaths": 29
+"deaths": 28
 },
 "5a4db343-62b2-50be-af42-4f98516fa6f6": {
 "date": "2026-10-27",
@@ -1883,7 +1785,7 @@
 "cope"
 ],
 "moments": 0,
-"deaths": 20
+"deaths": 17
 },
 "5b64767d-74c1-5c11-a89f-381f5dffb5c3": {
 "date": "2026-10-29",
@@ -1892,7 +1794,7 @@
 "Apes"
 ],
 "moments": 4,
-"deaths": 15
+"deaths": 13
 },
 "5bd96957-db9d-5c5c-abda-12cf557644ca": {
 "date": "2026-09-23",
@@ -1903,15 +1805,6 @@
 "moments": 13,
 "deaths": 29
 },
-"5c2dbcaa-aeb5-5b7c-adc0-b06c00127253": {
-"date": "2026-09-04",
-"teams": [
-"mugu",
-"Book"
-],
-"moments": 8,
-"deaths": 0
-},
 "5cb6a1d7-e86e-55c5-a7c5-7536d91f58aa": {
 "date": "2026-10-22",
 "teams": [
@@ -1919,7 +1812,7 @@
 "Apes"
 ],
 "moments": 5,
-"deaths": 21
+"deaths": 20
 },
 "5dc1edea-3fa3-561a-a799-7ba2a9954210": {
 "date": "2026-09-19",
@@ -1928,7 +1821,7 @@
 "EDGE"
 ],
 "moments": 2,
-"deaths": 15
+"deaths": 12
 },
 "5eebef5f-5389-5323-a62a-cbf7a40f993a": {
 "date": "2026-10-17",
@@ -1937,7 +1830,7 @@
 "hold"
 ],
 "moments": 0,
-"deaths": 16
+"deaths": 15
 },
 "5eedf9cf-fb31-53ac-af54-fa87322c9b74": {
 "date": "2026-09-19",
@@ -1957,15 +1850,6 @@
 "moments": 2,
 "deaths": 11
 },
-"5f496a04-d424-5841-af3f-e73b72daf1c2": {
-"date": "2026-09-04",
-"teams": [
-"Crew",
-"QenK"
-],
-"moments": 9,
-"deaths": 28
-},
 "5f73aa34-e796-5668-a711-137a0d36d1a5": {
 "date": "2026-09-13",
 "teams": [
@@ -1973,7 +1857,7 @@
 "Apes"
 ],
 "moments": 0,
-"deaths": 12
+"deaths": 11
 },
 "5f9df5bb-014e-5494-a552-e66a2dc9794d": {
 "date": "2026-09-27",
@@ -1991,7 +1875,7 @@
 "Free"
 ],
 "moments": 0,
-"deaths": 10
+"deaths": 8
 },
 "604b7218-9477-583b-af89-d37263a2767e": {
 "date": "2026-09-07",
@@ -2000,7 +1884,7 @@
 "One"
 ],
 "moments": 1,
-"deaths": 29
+"deaths": 27
 },
 "617aa3df-f264-553b-afe2-b9f5cb7068c2": {
 "date": "2026-10-06",
@@ -2009,7 +1893,7 @@
 "BcS"
 ],
 "moments": 5,
-"deaths": 25
+"deaths": 21
 },
 "61c6de3f-aff0-5152-ae9d-280364926d08": {
 "date": "2026-10-25",
@@ -2018,7 +1902,7 @@
 "Apes"
 ],
 "moments": 0,
-"deaths": 8
+"deaths": 5
 },
 "61e3a1c4-8842-5bcf-a12c-dc4d2da41770": {
 "date": "2026-09-10",
@@ -2027,7 +1911,7 @@
 "DUM"
 ],
 "moments": 4,
-"deaths": 30
+"deaths": 29
 },
 "62a95800-b9e2-507d-afc7-d5989827ab04": {
 "date": "2026-10-11",
@@ -2047,15 +1931,6 @@
 "moments": 0,
 "deaths": 27
 },
-"62c3fad6-2ebb-5a65-ae51-186c08822dc4": {
-"date": "2026-09-03",
-"teams": [
-"xxx",
-"NwAy"
-],
-"moments": 10,
-"deaths": 17
-},
 "62ca723d-1fbb-5d8b-afb8-ec1f44fd509a": {
 "date": "2026-09-19",
 "teams": [
@@ -2063,7 +1938,7 @@
 "DMG"
 ],
 "moments": 0,
-"deaths": 16
+"deaths": 14
 },
 "63227475-cb33-502a-a39b-c255a58a061a": {
 "date": "2026-09-19",
@@ -2081,7 +1956,7 @@
 "One"
 ],
 "moments": 0,
-"deaths": 20
+"deaths": 19
 },
 "645cb6e9-ef69-5253-a1af-ab3950ab7025": {
 "date": "2026-10-04",
@@ -2117,7 +1992,7 @@
 "xxx"
 ],
 "moments": 0,
-"deaths": 15
+"deaths": 11
 },
 "65f274b6-a46b-5dcf-aae4-0a4d09448f2d": {
 "date": "2026-10-22",
@@ -2135,7 +2010,7 @@
 "Free"
 ],
 "moments": 2,
-"deaths": 25
+"deaths": 23
 },
 "681495c7-8b87-5c28-a778-602ebbde4136": {
 "date": "2026-10-21",
@@ -2146,15 +2021,6 @@
 "moments": 1,
 "deaths": 25
 },
-"689479c6-5755-5a89-a32e-3264891eeaf2": {
-"date": "2026-09-02",
-"teams": [
-"Old",
-"push"
-],
-"moments": 3,
-"deaths": 18
-},
 "6aaa0f6d-da4e-5666-a036-7527fc7bd9d4": {
 "date": "2026-10-08",
 "teams": [
@@ -2162,7 +2028,7 @@
 "Crew"
 ],
 "moments": 14,
-"deaths": 34
+"deaths": 32
 },
 "6acf4b9e-51f6-5596-a208-d4ebaf5e2539": {
 "date": "2026-10-05",
@@ -2180,7 +2046,7 @@
 "Team"
 ],
 "moments": 2,
-"deaths": 9
+"deaths": 5
 },
 "6c7dfcaa-1141-592f-a625-d5109b087b35": {
 "date": "2026-09-23",
@@ -2189,7 +2055,7 @@
 "cope"
 ],
 "moments": 2,
-"deaths": 12
+"deaths": 9
 },
 "6c8fa702-acab-5643-afde-23590009295b": {
 "date": "2026-09-09",
@@ -2198,7 +2064,7 @@
 "ohno"
 ],
 "moments": 1,
-"deaths": 28
+"deaths": 25
 },
 "6cbf1a47-6197-5827-ab7f-155ed99ecbc7": {
 "date": "2026-09-16",
@@ -2217,15 +2083,6 @@
 ],
 "moments": 12,
 "deaths": 14
-},
-"6db76f51-77f5-5e1d-a1bc-7001a0105c58": {
-"date": "2026-09-05",
-"teams": [
-"hook",
-"yM"
-],
-"moments": 0,
-"deaths": 10
 },
 "6dd8966c-f41b-5c3d-ae07-7344afb5c88c": {
 "date": "2026-10-17",
@@ -2252,7 +2109,7 @@
 "One"
 ],
 "moments": 1,
-"deaths": 13
+"deaths": 9
 },
 "6f5f7713-b39b-5642-ae11-2c597edf9cf6": {
 "date": "2026-09-10",
@@ -2288,7 +2145,7 @@
 "MBP"
 ],
 "moments": 9,
-"deaths": 13
+"deaths": 11
 },
 "70134991-57bc-5b1d-a499-e6d242bb35af": {
 "date": "2026-09-27",
@@ -2299,15 +2156,6 @@
 "moments": 15,
 "deaths": 12
 },
-"7019ebb7-53d3-5d10-a7b6-236999cdd1aa": {
-"date": "2026-09-03",
-"teams": [
-"hook",
-"Crew"
-],
-"moments": 1,
-"deaths": 27
-},
 "70416f89-e8ab-57a6-a0cd-15b2912441f2": {
 "date": "2026-09-06",
 "teams": [
@@ -2315,7 +2163,7 @@
 "xxx"
 ],
 "moments": 1,
-"deaths": 8
+"deaths": 4
 },
 "706046a3-440a-5269-af04-b521c7ce5e18": {
 "date": "2026-09-27",
@@ -2326,15 +2174,6 @@
 "moments": 3,
 "deaths": 8
 },
-"70e2336b-ec88-5b21-aedc-d46e9866c903": {
-"date": "2026-09-02",
-"teams": [
-"Book",
-"Fun"
-],
-"moments": 11,
-"deaths": 32
-},
 "713d9cd0-d843-5087-a4de-6daf8ecd79f3": {
 "date": "2026-10-14",
 "teams": [
@@ -2342,7 +2181,7 @@
 "One"
 ],
 "moments": 2,
-"deaths": 15
+"deaths": 17
 },
 "719f5189-a1dc-5955-a187-a20e09d2831c": {
 "date": "2026-10-03",
@@ -2362,15 +2201,6 @@
 "moments": 5,
 "deaths": 21
 },
-"720c8e30-3bd9-5306-ad8f-20587e6456d5": {
-"date": "2026-09-02",
-"teams": [
-"push",
-"chic"
-],
-"moments": 10,
-"deaths": 13
-},
 "7255f1cf-9de8-5fc2-aa0d-6b012cc80fee": {
 "date": "2026-10-13",
 "teams": [
@@ -2378,7 +2208,7 @@
 "Team"
 ],
 "moments": 3,
-"deaths": 15
+"deaths": 14
 },
 "725ca9c1-1c77-5c7b-a26f-d07e2af003a9": {
 "date": "2026-09-13",
@@ -2387,7 +2217,7 @@
 "Dz"
 ],
 "moments": 2,
-"deaths": 13
+"deaths": 11
 },
 "72612fb1-33a3-597d-a040-4652161e62cf": {
 "date": "2026-10-14",
@@ -2396,7 +2226,7 @@
 "hook"
 ],
 "moments": 0,
-"deaths": 17
+"deaths": 13
 },
 "73462719-af75-516a-a249-bcb95b4f2bde": {
 "date": "2026-10-03",
@@ -2441,7 +2271,7 @@
 "Team"
 ],
 "moments": 3,
-"deaths": 18
+"deaths": 16
 },
 "76afed45-e9fe-5428-a22f-4f19341d08d8": {
 "date": "2026-10-08",
@@ -2468,7 +2298,7 @@
 "Crew"
 ],
 "moments": 0,
-"deaths": 20
+"deaths": 17
 },
 "7761aa5f-0ff1-5724-a537-f257af86b9a5": {
 "date": "2026-09-27",
@@ -2486,7 +2316,7 @@
 "True"
 ],
 "moments": 3,
-"deaths": 16
+"deaths": 13
 },
 "77b64e5c-caf6-5b64-a52a-1e6b422108d5": {
 "date": "2026-10-14",
@@ -2497,15 +2327,6 @@
 "moments": 8,
 "deaths": 23
 },
-"7887be10-9e0b-5344-a0cb-311924998088": {
-"date": "2026-09-02",
-"teams": [
-"yM",
-"Crew"
-],
-"moments": 1,
-"deaths": 11
-},
 "78c5bf08-c63a-50cd-a41e-ef7311995938": {
 "date": "2026-10-17",
 "teams": [
@@ -2513,7 +2334,7 @@
 "One"
 ],
 "moments": 8,
-"deaths": 15
+"deaths": 12
 },
 "78f14e00-1504-5e40-a270-c73133f78cd3": {
 "date": "2026-10-11",
@@ -2549,7 +2370,7 @@
 "chic"
 ],
 "moments": 4,
-"deaths": 15
+"deaths": 13
 },
 "7be03dbe-529d-5cf5-adbb-fb1f0043ca33": {
 "date": "2026-10-13",
@@ -2558,7 +2379,7 @@
 "chic"
 ],
 "moments": 5,
-"deaths": 22
+"deaths": 19
 },
 "7be7e35b-73a8-5c71-a053-31ddde14b3d1": {
 "date": "2026-09-12",
@@ -2567,15 +2388,6 @@
 "げえええ"
 ],
 "moments": 10,
-"deaths": 13
-},
-"7c41f2e1-e162-5ac5-a525-d78781434414": {
-"date": "2026-09-05",
-"teams": [
-"RV",
-"ohno"
-],
-"moments": 2,
 "deaths": 10
 },
 "7cb3ef17-7a51-54de-aa0f-2b41f2bd6f9e": {
@@ -2594,7 +2406,7 @@
 "hook"
 ],
 "moments": 5,
-"deaths": 13
+"deaths": 10
 },
 "7e05bf53-770b-5a23-ab72-26babc78f1ff": {
 "date": "2026-09-11",
@@ -2612,16 +2424,7 @@
 "chic"
 ],
 "moments": 3,
-"deaths": 16
-},
-"7ff01864-64ea-5d6a-a396-a959c9673701": {
-"date": "2026-09-05",
-"teams": [
-"QenK",
-"Fun"
-],
-"moments": 7,
-"deaths": 18
+"deaths": 13
 },
 "8059092e-052c-593d-ab8d-365c5d4582c2": {
 "date": "2026-09-17",
@@ -2630,7 +2433,7 @@
 "chic"
 ],
 "moments": 2,
-"deaths": 17
+"deaths": 14
 },
 "8086734b-4092-5628-a73e-4042618ea4fa": {
 "date": "2026-11-05",
@@ -2675,7 +2478,7 @@
 "Men"
 ],
 "moments": 6,
-"deaths": 23
+"deaths": 21
 },
 "82fa12be-98d8-57e0-aa8e-c8e1e0253ea4": {
 "date": "2026-11-08",
@@ -2686,15 +2489,6 @@
 "moments": 5,
 "deaths": 7
 },
-"8311c117-5611-59ad-a094-3a157a7321c9": {
-"date": "2026-09-05",
-"teams": [
-"ohno",
-"One"
-],
-"moments": 2,
-"deaths": 23
-},
 "83265eeb-6376-5c0d-ab6d-54f0db1c6599": {
 "date": "2026-09-11",
 "teams": [
@@ -2702,7 +2496,7 @@
 "push"
 ],
 "moments": 10,
-"deaths": 18
+"deaths": 14
 },
 "838de574-f3e9-5399-ab07-fbc323bb1e3f": {
 "date": "2026-10-17",
@@ -2711,7 +2505,7 @@
 "옷옷옷옷"
 ],
 "moments": 0,
-"deaths": 22
+"deaths": 21
 },
 "83991db3-8df8-5d70-a6ee-15aef06f3a8f": {
 "date": "2026-10-17",
@@ -2720,16 +2514,7 @@
 "Crew"
 ],
 "moments": 0,
-"deaths": 26
-},
-"83d1ff5d-9fea-5e6f-ae2a-c85e245b6eb8": {
-"date": "2026-09-04",
-"teams": [
-"Free",
-"mugu"
-],
-"moments": 0,
-"deaths": 9
+"deaths": 23
 },
 "83d65585-036c-5b56-af66-017ceb0af084": {
 "date": "2026-10-11",
@@ -2738,7 +2523,7 @@
 "Team"
 ],
 "moments": 3,
-"deaths": 9
+"deaths": 7
 },
 "8410d3d9-9054-5a82-aa8c-9087dd6a7306": {
 "date": "2026-09-09",
@@ -2747,7 +2532,7 @@
 "Free"
 ],
 "moments": 6,
-"deaths": 28
+"deaths": 25
 },
 "84586253-61c8-5848-ad75-1bfda24302ba": {
 "date": "2026-10-17",
@@ -2756,7 +2541,7 @@
 "cope"
 ],
 "moments": 9,
-"deaths": 15
+"deaths": 13
 },
 "85498a8a-a558-5502-a52d-3ab7acfa7052": {
 "date": "2026-09-19",
@@ -2774,7 +2559,7 @@
 "옷옷옷옷"
 ],
 "moments": 1,
-"deaths": 11
+"deaths": 10
 },
 "85fa697c-20a1-5851-a092-9aa5077e2232": {
 "date": "2026-09-25",
@@ -2783,7 +2568,7 @@
 "Fun"
 ],
 "moments": 0,
-"deaths": 26
+"deaths": 22
 },
 "8621bcc1-3282-53ff-a11d-fd08ea4e6160": {
 "date": "2026-09-13",
@@ -2819,7 +2604,7 @@
 "True"
 ],
 "moments": 8,
-"deaths": 15
+"deaths": 12
 },
 "866f4285-113d-5c48-aceb-8792c1c71213": {
 "date": "2026-09-07",
@@ -2846,7 +2631,7 @@
 "chic"
 ],
 "moments": 5,
-"deaths": 12
+"deaths": 10
 },
 "884311d5-c914-5f72-a228-a16c01aa9a15": {
 "date": "2026-10-26",
@@ -2855,7 +2640,7 @@
 "Crew"
 ],
 "moments": 6,
-"deaths": 22
+"deaths": 20
 },
 "885d6a9e-8df5-5a7a-a5ca-1cdb0de0c1ca": {
 "date": "2026-10-04",
@@ -2864,7 +2649,7 @@
 "push"
 ],
 "moments": 6,
-"deaths": 30
+"deaths": 29
 },
 "88707370-3519-53eb-ac4d-9eccf5a8eda1": {
 "date": "2026-09-09",
@@ -2902,15 +2687,6 @@
 "moments": 0,
 "deaths": 6
 },
-"8a89886b-8c33-5c1b-a656-d7284af7b869": {
-"date": "2026-09-05",
-"teams": [
-"Free",
-"Book"
-],
-"moments": 1,
-"deaths": 14
-},
 "8aad2895-62a2-5696-a186-c71b2d325bf4": {
 "date": "2026-09-29",
 "teams": [
@@ -2927,7 +2703,7 @@
 "Men"
 ],
 "moments": 0,
-"deaths": 12
+"deaths": 10
 },
 "8b6395d7-90c9-5aa3-a368-704ee72e96d8": {
 "date": "2026-09-07",
@@ -2963,7 +2739,7 @@
 "hook"
 ],
 "moments": 5,
-"deaths": 14
+"deaths": 10
 },
 "8c126413-c7c8-5013-a905-5d440ccd4008": {
 "date": "2026-09-25",
@@ -2972,7 +2748,7 @@
 "TFS"
 ],
 "moments": 3,
-"deaths": 18
+"deaths": 16
 },
 "8c5fe04a-a7be-59f2-a7e9-b6416bab25c4": {
 "date": "2026-11-08",
@@ -2990,7 +2766,7 @@
 "옷옷옷옷"
 ],
 "moments": 0,
-"deaths": 24
+"deaths": 21
 },
 "8d983f1c-5e32-5dbc-a38c-fbdb77fc07bd": {
 "date": "2026-09-27",
@@ -2999,7 +2775,7 @@
 "hook"
 ],
 "moments": 2,
-"deaths": 20
+"deaths": 18
 },
 "8da8570a-2b81-55ee-a016-95ea78476208": {
 "date": "2026-11-03",
@@ -3017,7 +2793,7 @@
 "Book"
 ],
 "moments": 17,
-"deaths": 24
+"deaths": 23
 },
 "8e397462-5d47-5654-a8a4-d7809f9f5deb": {
 "date": "2026-09-29",
@@ -3035,7 +2811,7 @@
 "Men"
 ],
 "moments": 2,
-"deaths": 13
+"deaths": 10
 },
 "90810e04-6855-5045-a7f4-d32f47815ade": {
 "date": "2026-10-14",
@@ -3071,7 +2847,7 @@
 "One"
 ],
 "moments": 4,
-"deaths": 14
+"deaths": 15
 },
 "910546b6-f76c-5018-ad4f-35e89cc07170": {
 "date": "2026-10-06",
@@ -3080,7 +2856,7 @@
 "Men"
 ],
 "moments": 1,
-"deaths": 10
+"deaths": 8
 },
 "918fb824-4066-5ab7-a44b-c8110869e8df": {
 "date": "2026-10-09",
@@ -3089,7 +2865,7 @@
 "Men"
 ],
 "moments": 0,
-"deaths": 10
+"deaths": 8
 },
 "92977824-d166-5e37-a5c4-dc4846027086": {
 "date": "2026-09-06",
@@ -3098,7 +2874,7 @@
 "Crew"
 ],
 "moments": 2,
-"deaths": 37
+"deaths": 36
 },
 "92b0a4af-442d-51b9-ae75-6d915e16a4ce": {
 "date": "2026-09-17",
@@ -3107,7 +2883,7 @@
 "BcS"
 ],
 "moments": 7,
-"deaths": 18
+"deaths": 15
 },
 "933638bc-02b4-5e63-a2d8-76b87f611018": {
 "date": "2026-09-17",
@@ -3125,7 +2901,7 @@
 "ohno"
 ],
 "moments": 9,
-"deaths": 21
+"deaths": 18
 },
 "94d74d87-fbd0-5de2-af5b-180902fee866": {
 "date": "2026-11-01",
@@ -3134,7 +2910,7 @@
 "push"
 ],
 "moments": 10,
-"deaths": 27
+"deaths": 24
 },
 "95a5c543-e80b-5b28-ab81-2ed391a374c0": {
 "date": "2026-10-14",
@@ -3179,7 +2955,7 @@
 "OG"
 ],
 "moments": 3,
-"deaths": 12
+"deaths": 10
 },
 "996e36a3-0191-516c-ae13-2fc9651534ae": {
 "date": "2026-10-04",
@@ -3206,7 +2982,7 @@
 "Men"
 ],
 "moments": 1,
-"deaths": 8
+"deaths": 7
 },
 "9a080f4e-ff97-5cac-a8d7-47610a9a0b2a": {
 "date": "2026-09-26",
@@ -3215,7 +2991,7 @@
 "True"
 ],
 "moments": 2,
-"deaths": 31
+"deaths": 28
 },
 "9a1e7105-3f77-51fe-a869-3a895947cd17": {
 "date": "2026-10-06",
@@ -3224,16 +3000,7 @@
 "Dz"
 ],
 "moments": 3,
-"deaths": 16
-},
-"9a5c0133-32bc-5e8e-a8b2-013f7cf9bec1": {
-"date": "2026-09-03",
-"teams": [
-"Team",
-"Crew"
-],
-"moments": 8,
-"deaths": 8
+"deaths": 15
 },
 "9af59008-5583-596c-a784-34aaa3a67494": {
 "date": "2026-10-03",
@@ -3251,7 +3018,7 @@
 "cope"
 ],
 "moments": 0,
-"deaths": 35
+"deaths": 33
 },
 "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96": {
 "date": "2026-11-05",
@@ -3278,7 +3045,7 @@
 "Men"
 ],
 "moments": 1,
-"deaths": 22
+"deaths": 19
 },
 "9d84b1e6-6aef-5d0c-a417-fb87875add27": {
 "date": "2026-10-08",
@@ -3296,7 +3063,7 @@
 "meow"
 ],
 "moments": 0,
-"deaths": 13
+"deaths": 12
 },
 "9eb315c2-bb0f-54aa-ae59-20db911cdbed": {
 "date": "2026-09-13",
@@ -3323,7 +3090,7 @@
 "Crew"
 ],
 "moments": 3,
-"deaths": 14
+"deaths": 11
 },
 "a09cd678-2832-515f-a998-cf240fed8190": {
 "date": "2026-09-19",
@@ -3332,7 +3099,7 @@
 "One"
 ],
 "moments": 7,
-"deaths": 12
+"deaths": 9
 },
 "a0d60daa-0700-5a31-a1f5-495c0db986df": {
 "date": "2026-09-19",
@@ -3352,15 +3119,6 @@
 "moments": 0,
 "deaths": 23
 },
-"a0ff75fb-4523-5e2b-a8cf-77ea558c1c7a": {
-"date": "2026-09-03",
-"teams": [
-"Apes",
-"Free"
-],
-"moments": 0,
-"deaths": 22
-},
 "a10462fb-c1ca-55cc-a54a-dbfa7a4e3918": {
 "date": "2026-09-11",
 "teams": [
@@ -3368,7 +3126,7 @@
 "fM"
 ],
 "moments": 1,
-"deaths": 27
+"deaths": 24
 },
 "a25402e0-f61f-5ca3-a2d2-3983344acb8a": {
 "date": "2026-09-08",
@@ -3386,7 +3144,7 @@
 "NwAy"
 ],
 "moments": 6,
-"deaths": 22
+"deaths": 21
 },
 "a2be2d5f-43bd-5007-abb7-4bd317947c58": {
 "date": "2026-10-15",
@@ -3396,15 +3154,6 @@
 ],
 "moments": 1,
 "deaths": 24
-},
-"a40aae2a-e4b9-56d0-a098-540d14ddc6b7": {
-"date": "2026-09-04",
-"teams": [
-"spce",
-"QenK"
-],
-"moments": 5,
-"deaths": 8
 },
 "a44589cc-6a77-54f1-a3fc-4df044769e09": {
 "date": "2026-10-17",
@@ -3422,7 +3171,7 @@
 "hook"
 ],
 "moments": 1,
-"deaths": 23
+"deaths": 19
 },
 "a7d1e003-23fc-5b3f-a80d-a13403834ff2": {
 "date": "2026-10-07",
@@ -3431,7 +3180,7 @@
 "MBP"
 ],
 "moments": 6,
-"deaths": 15
+"deaths": 13
 },
 "a7f806a4-2905-5851-a82c-b306ca3dac97": {
 "date": "2026-10-12",
@@ -3449,7 +3198,7 @@
 "GW크"
 ],
 "moments": 3,
-"deaths": 12
+"deaths": 9
 },
 "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4": {
 "date": "2026-10-17",
@@ -3458,7 +3207,7 @@
 "RACK"
 ],
 "moments": 3,
-"deaths": 32
+"deaths": 31
 },
 "a921418b-c4d1-5872-aca9-18f9ad99bf40": {
 "date": "2026-10-17",
@@ -3467,7 +3216,7 @@
 "Dz"
 ],
 "moments": 0,
-"deaths": 10
+"deaths": 11
 },
 "a9241601-d45e-5924-a4e5-67d5f81bb054": {
 "date": "2026-10-31",
@@ -3476,7 +3225,7 @@
 "Apes"
 ],
 "moments": 8,
-"deaths": 10
+"deaths": 9
 },
 "a9fa1ae1-f83b-5cd0-a946-cf332aacfca6": {
 "date": "2026-10-09",
@@ -3485,7 +3234,7 @@
 "TFS"
 ],
 "moments": 4,
-"deaths": 10
+"deaths": 8
 },
 "ab2c7e42-bd7b-5312-a699-3ee39fb07c97": {
 "date": "2026-09-27",
@@ -3503,16 +3252,7 @@
 "Dz"
 ],
 "moments": 2,
-"deaths": 19
-},
-"ad3f2125-a7f7-5a8b-af13-584abfc4384c": {
-"date": "2026-09-05",
-"teams": [
-"yM",
-"Book"
-],
-"moments": 13,
-"deaths": 23
+"deaths": 15
 },
 "ad4aaeb2-5ca6-5a3d-a6bc-cd93a9c1e183": {
 "date": "2026-09-14",
@@ -3548,16 +3288,7 @@
 "hdm"
 ],
 "moments": 0,
-"deaths": 13
-},
-"af5a8ef0-770f-58b0-a208-c175cf576a15": {
-"date": "2026-09-02",
-"teams": [
-"Team",
-"fM"
-],
-"moments": 1,
-"deaths": 14
+"deaths": 11
 },
 "af831111-a724-5a33-ad1d-e01bebeaac6e": {
 "date": "2026-10-25",
@@ -3566,7 +3297,7 @@
 "hdm"
 ],
 "moments": 5,
-"deaths": 38
+"deaths": 36
 },
 "b0bc6175-1d7f-50ad-a9e4-079d885f00a6": {
 "date": "2026-09-07",
@@ -3575,7 +3306,7 @@
 "Dz"
 ],
 "moments": 0,
-"deaths": 10
+"deaths": 7
 },
 "b1d02c62-0f04-57be-ad7a-e32ccd2611c7": {
 "date": "2026-10-17",
@@ -3584,7 +3315,7 @@
 "옷옷옷옷"
 ],
 "moments": 0,
-"deaths": 22
+"deaths": 21
 },
 "b2611ae9-afb9-5829-a97a-a9b81a7afc56": {
 "date": "2026-09-13",
@@ -3620,7 +3351,7 @@
 "Dz"
 ],
 "moments": 8,
-"deaths": 12
+"deaths": 11
 },
 "b3ff0009-86da-5781-a933-e99445b8a0b8": {
 "date": "2026-09-25",
@@ -3629,7 +3360,7 @@
 "Book"
 ],
 "moments": 0,
-"deaths": 10
+"deaths": 9
 },
 "b4444258-8e63-53ea-a9a8-1285ebc3a65d": {
 "date": "2026-09-11",
@@ -3656,16 +3387,7 @@
 "Apes"
 ],
 "moments": 0,
-"deaths": 16
-},
-"b54218f3-b85a-59c5-ab27-5c85025bf1c8": {
-"date": "2026-09-05",
-"teams": [
-"Book",
-"Men"
-],
-"moments": 16,
-"deaths": 13
+"deaths": 14
 },
 "b547337a-ad89-5dfd-a180-75e4df97f78b": {
 "date": "2026-10-17",
@@ -3683,16 +3405,7 @@
 "hook"
 ],
 "moments": 3,
-"deaths": 24
-},
-"b5760ac4-e21a-54d0-a6ea-d6b5bb0d0e5d": {
-"date": "2026-09-03",
-"teams": [
-"Men",
-"NwAy"
-],
-"moments": 1,
-"deaths": 17
+"deaths": 22
 },
 "b57ab90a-ef22-530b-a461-7359224952f4": {
 "date": "2026-10-17",
@@ -3703,15 +3416,6 @@
 "moments": 4,
 "deaths": 5
 },
-"b7bf8fb0-7533-5a34-a287-3f99775be5ed": {
-"date": "2026-09-01",
-"teams": [
-"mugu",
-"BcS"
-],
-"moments": 20,
-"deaths": 20
-},
 "b870f84e-b838-5f2a-ae83-b1e25499d9ee": {
 "date": "2026-10-31",
 "teams": [
@@ -3719,7 +3423,7 @@
 "Men"
 ],
 "moments": 5,
-"deaths": 13
+"deaths": 9
 },
 "b8e25255-85c6-55da-a4f6-1a717f4f3805": {
 "date": "2026-10-01",
@@ -3728,7 +3432,7 @@
 "BcS"
 ],
 "moments": 3,
-"deaths": 38
+"deaths": 37
 },
 "ba239d4a-e392-5886-a027-df4b47f1dfbe": {
 "date": "2026-11-05",
@@ -3746,7 +3450,7 @@
 "aloo"
 ],
 "moments": 0,
-"deaths": 26
+"deaths": 25
 },
 "baf2138d-aa6b-50b9-a14c-9698e74e0a34": {
 "date": "2026-10-09",
@@ -3764,7 +3468,7 @@
 "hdm"
 ],
 "moments": 1,
-"deaths": 19
+"deaths": 17
 },
 "bb669b6f-5c52-589e-a4ed-1c621556c9a4": {
 "date": "2026-11-07",
@@ -3791,7 +3495,7 @@
 "Book"
 ],
 "moments": 5,
-"deaths": 12
+"deaths": 10
 },
 "bd18e63f-1f72-5f8e-a8f2-cde995859916": {
 "date": "2026-10-15",
@@ -3809,7 +3513,7 @@
 "One"
 ],
 "moments": 5,
-"deaths": 19
+"deaths": 18
 },
 "bd26f29a-f97b-5cf1-a4a6-41e33ad58d3b": {
 "date": "2026-10-21",
@@ -3836,7 +3540,7 @@
 "Team"
 ],
 "moments": 8,
-"deaths": 17
+"deaths": 13
 },
 "bdaa145f-1471-57b3-ab2f-a04f090b7abb": {
 "date": "2026-10-09",
@@ -3845,7 +3549,7 @@
 "옷옷옷옷"
 ],
 "moments": 9,
-"deaths": 32
+"deaths": 30
 },
 "be542964-037e-51ee-a2c4-ae67c25b5626": {
 "date": "2026-09-23",
@@ -3854,16 +3558,7 @@
 "Book"
 ],
 "moments": 9,
-"deaths": 31
-},
-"beaac0b1-38cb-5ba1-aebc-3e71ce81e9b3": {
-"date": "2026-09-04",
-"teams": [
-"spce",
-"Book"
-],
-"moments": 7,
-"deaths": 15
+"deaths": 27
 },
 "bf17b54e-b4e4-50e3-a763-0de82e844800": {
 "date": "2026-09-19",
@@ -3872,7 +3567,7 @@
 "Team"
 ],
 "moments": 16,
-"deaths": 14
+"deaths": 12
 },
 "bfef12ce-6ed9-53e9-a306-44349c368add": {
 "date": "2026-10-18",
@@ -3881,7 +3576,7 @@
 "True"
 ],
 "moments": 12,
-"deaths": 19
+"deaths": 18
 },
 "c0575e28-03b1-52b7-a3e1-f422c89817c0": {
 "date": "2026-09-10",
@@ -3890,7 +3585,7 @@
 "Free"
 ],
 "moments": 7,
-"deaths": 23
+"deaths": 21
 },
 "c06f6b5d-66e4-5023-aa03-3444f5ad5b57": {
 "date": "2026-10-11",
@@ -3899,7 +3594,7 @@
 "cope"
 ],
 "moments": 7,
-"deaths": 14
+"deaths": 11
 },
 "c0f32eca-f1c2-58f3-af33-26573c782b3d": {
 "date": "2026-09-15",
@@ -3908,7 +3603,7 @@
 "Crew"
 ],
 "moments": 9,
-"deaths": 21
+"deaths": 19
 },
 "c19f13e3-7c93-5ea8-ae4c-16f2d75104da": {
 "date": "2026-09-19",
@@ -3917,34 +3612,7 @@
 "NwAy"
 ],
 "moments": 3,
-"deaths": 21
-},
-"c1a2eda8-db43-593f-afc2-8c572f99f0d0": {
-"date": "2026-09-02",
-"teams": [
-"Fun",
-"Free"
-],
-"moments": 7,
-"deaths": 28
-},
-"c2791abf-ae24-5365-a673-efa0661fa62d": {
-"date": "2026-09-05",
-"teams": [
-"MBP",
-"Book"
-],
-"moments": 7,
-"deaths": 25
-},
-"c3248c2d-01f5-51de-a994-a1da444dd4f7": {
-"date": "2026-09-02",
-"teams": [
-"cope",
-"Fun"
-],
-"moments": 2,
-"deaths": 10
+"deaths": 19
 },
 "c3973a8c-9b5f-5186-ac9b-2bfb7eff396c": {
 "date": "2026-09-19",
@@ -3962,7 +3630,7 @@
 "One"
 ],
 "moments": 7,
-"deaths": 17
+"deaths": 14
 },
 "c56fda1e-a441-5835-aa17-1971ff3768ce": {
 "date": "2026-10-06",
@@ -3991,15 +3659,6 @@
 "moments": 0,
 "deaths": 18
 },
-"c6832848-d4ce-5825-a8ed-1705b3e830ee": {
-"date": "2026-09-03",
-"teams": [
-"fM",
-"Rudi"
-],
-"moments": 4,
-"deaths": 31
-},
 "c6e963cf-814c-5297-a81b-1f7f7b04669b": {
 "date": "2026-09-19",
 "teams": [
@@ -4016,7 +3675,7 @@
 "옷옷옷옷"
 ],
 "moments": 26,
-"deaths": 13
+"deaths": 9
 },
 "c80a8da8-02f5-5ef2-a906-7fff922d7aae": {
 "date": "2026-10-28",
@@ -4034,7 +3693,7 @@
 "Team"
 ],
 "moments": 16,
-"deaths": 15
+"deaths": 14
 },
 "c975fcf5-19e5-5bb6-aaaa-4ab27c9cb7bd": {
 "date": "2026-09-10",
@@ -4079,7 +3738,7 @@
 "Dz"
 ],
 "moments": 1,
-"deaths": 17
+"deaths": 15
 },
 "cbb9f741-7392-5556-a572-fe98934102da": {
 "date": "2026-09-27",
@@ -4088,7 +3747,7 @@
 "meow"
 ],
 "moments": 2,
-"deaths": 11
+"deaths": 10
 },
 "cbde6ce2-56e0-5130-a0e2-59f7ead0eb61": {
 "date": "2026-09-09",
@@ -4097,7 +3756,7 @@
 "Men"
 ],
 "moments": 1,
-"deaths": 24
+"deaths": 23
 },
 "cbf7d54b-9a84-54d2-afd7-6672ae762c25": {
 "date": "2026-09-23",
@@ -4106,7 +3765,7 @@
 "Book"
 ],
 "moments": 1,
-"deaths": 39
+"deaths": 37
 },
 "cc1e770d-8fbc-5a0f-ac5f-1d27864fdf37": {
 "date": "2026-09-19",
@@ -4115,7 +3774,7 @@
 "ohno"
 ],
 "moments": 6,
-"deaths": 13
+"deaths": 12
 },
 "cc5c2d75-968c-5574-a461-a9890cb25642": {
 "date": "2026-09-16",
@@ -4133,7 +3792,7 @@
 "chic"
 ],
 "moments": 25,
-"deaths": 31
+"deaths": 28
 },
 "cc9d407a-a53a-5925-ab3b-6cf51e897b69": {
 "date": "2026-09-13",
@@ -4142,7 +3801,7 @@
 "DUM"
 ],
 "moments": 3,
-"deaths": 12
+"deaths": 9
 },
 "ccd78801-c6e8-549b-add2-ca9c98926d1c": {
 "date": "2026-09-10",
@@ -4169,7 +3828,7 @@
 "cope"
 ],
 "moments": 11,
-"deaths": 27
+"deaths": 24
 },
 "ce2082b0-caf2-5e98-a926-152b64dd624d": {
 "date": "2026-09-19",
@@ -4187,7 +3846,7 @@
 "cope"
 ],
 "moments": 9,
-"deaths": 34
+"deaths": 32
 },
 "cf5bb1ff-eb7c-5ce1-aee8-e8b26f8cf03b": {
 "date": "2026-09-26",
@@ -4205,7 +3864,7 @@
 "One"
 ],
 "moments": 1,
-"deaths": 19
+"deaths": 18
 },
 "cff1862d-6e5e-5397-a048-934098febf6e": {
 "date": "2026-10-28",
@@ -4214,7 +3873,7 @@
 "chic"
 ],
 "moments": 3,
-"deaths": 14
+"deaths": 12
 },
 "d016987b-e5a0-5cd5-a23c-4c5b2d2415f8": {
 "date": "2026-10-17",
@@ -4241,7 +3900,7 @@
 "戦戦戦戦"
 ],
 "moments": 1,
-"deaths": 10
+"deaths": 7
 },
 "d18dc4a1-f212-5f07-a3be-ba44eacef71e": {
 "date": "2026-10-07",
@@ -4250,7 +3909,7 @@
 "One"
 ],
 "moments": 6,
-"deaths": 20
+"deaths": 16
 },
 "d22e2968-e061-574c-a0b5-4108c696a90d": {
 "date": "2026-09-27",
@@ -4268,7 +3927,7 @@
 "RV"
 ],
 "moments": 9,
-"deaths": 50
+"deaths": 49
 },
 "d38af3a4-3e6c-59bc-aaab-40c39ab3d2fc": {
 "date": "2026-10-17",
@@ -4277,7 +3936,7 @@
 "BcS"
 ],
 "moments": 1,
-"deaths": 22
+"deaths": 21
 },
 "d4660b7b-1e09-584e-a786-0e9f48b3f343": {
 "date": "2026-09-19",
@@ -4295,7 +3954,7 @@
 "Apes"
 ],
 "moments": 7,
-"deaths": 33
+"deaths": 30
 },
 "d492aa6c-a12b-5bce-a5ec-9ada965676f0": {
 "date": "2026-11-01",
@@ -4304,7 +3963,7 @@
 "RACK"
 ],
 "moments": 12,
-"deaths": 20
+"deaths": 16
 },
 "d566775e-f665-5107-afcc-fb7289582f95": {
 "date": "2026-10-17",
@@ -4313,16 +3972,7 @@
 "hold"
 ],
 "moments": 2,
-"deaths": 16
-},
-"d58b97e0-a184-59be-abfd-c401e3570b70": {
-"date": "2026-09-03",
-"teams": [
-"Team",
-"Free"
-],
-"moments": 1,
-"deaths": 18
+"deaths": 17
 },
 "d5d66293-7127-5238-a2dd-de58af339ca3": {
 "date": "2026-10-11",
@@ -4331,7 +3981,7 @@
 "hdm"
 ],
 "moments": 2,
-"deaths": 17
+"deaths": 14
 },
 "d667a587-dd0c-5dd1-a553-efb62c3461fb": {
 "date": "2026-09-19",
@@ -4367,7 +4017,7 @@
 "True"
 ],
 "moments": 7,
-"deaths": 19
+"deaths": 18
 },
 "d743cea3-7d2a-5335-a809-8a68fdff8cef": {
 "date": "2026-10-11",
@@ -4394,7 +4044,7 @@
 "Rudi"
 ],
 "moments": 0,
-"deaths": 24
+"deaths": 23
 },
 "d93289f2-9328-53a3-ae4a-3a7c5464b2ba": {
 "date": "2026-11-01",
@@ -4403,7 +4053,7 @@
 "hook"
 ],
 "moments": 1,
-"deaths": 31
+"deaths": 30
 },
 "d94f50d4-6e95-5d74-abe4-b4532ba504ea": {
 "date": "2026-10-21",
@@ -4412,7 +4062,7 @@
 "mddl"
 ],
 "moments": 2,
-"deaths": 12
+"deaths": 9
 },
 "d96d769c-5c4b-5bab-af1c-5557cdf5100e": {
 "date": "2026-09-07",
@@ -4421,7 +4071,7 @@
 "Free"
 ],
 "moments": 1,
-"deaths": 20
+"deaths": 16
 },
 "d9d75e55-cafe-5408-a092-7c4073de9f1a": {
 "date": "2026-10-22",
@@ -4430,7 +4080,7 @@
 "Fun"
 ],
 "moments": 6,
-"deaths": 34
+"deaths": 30
 },
 "d9e8531e-e43b-594a-acad-6737954e1230": {
 "date": "2026-09-13",
@@ -4457,7 +4107,7 @@
 "BcS"
 ],
 "moments": 8,
-"deaths": 25
+"deaths": 23
 },
 "da8868e6-09eb-5df0-a211-441a872b6434": {
 "date": "2026-10-17",
@@ -4484,7 +4134,7 @@
 "hook"
 ],
 "moments": 7,
-"deaths": 15
+"deaths": 14
 },
 "db72bb2e-5e12-58e2-a238-a311cf008f37": {
 "date": "2026-09-19",
@@ -4493,7 +4143,7 @@
 "DUM"
 ],
 "moments": 1,
-"deaths": 15
+"deaths": 12
 },
 "dc8e5146-885a-580a-a85f-dbb98df67857": {
 "date": "2026-10-21",
@@ -4502,7 +4152,7 @@
 "chic"
 ],
 "moments": 1,
-"deaths": 14
+"deaths": 13
 },
 "dca994da-671d-546a-ae29-8c6cbb1e0f17": {
 "date": "2026-09-17",
@@ -4529,7 +4179,7 @@
 "RV"
 ],
 "moments": 1,
-"deaths": 15
+"deaths": 13
 },
 "df25de4c-a631-5417-aa31-262a222beae8": {
 "date": "2026-09-26",
@@ -4538,7 +4188,7 @@
 "DRKN"
 ],
 "moments": 0,
-"deaths": 17
+"deaths": 16
 },
 "df28f03b-5b7f-54b2-a843-819b5ce27974": {
 "date": "2026-10-17",
@@ -4547,7 +4197,7 @@
 "Fun"
 ],
 "moments": 1,
-"deaths": 11
+"deaths": 10
 },
 "df4b3126-a073-5a2b-a5a7-a25b92fec2e3": {
 "date": "2026-10-03",
@@ -4556,7 +4206,7 @@
 "One"
 ],
 "moments": 12,
-"deaths": 25
+"deaths": 22
 },
 "df634bdc-5931-5685-a8ae-133e7e360244": {
 "date": "2026-09-06",
@@ -4565,7 +4215,7 @@
 "Fun"
 ],
 "moments": 6,
-"deaths": 15
+"deaths": 12
 },
 "e082fa8f-a7f9-57d4-a0d2-05e948798247": {
 "date": "2026-09-19",
@@ -4574,7 +4224,7 @@
 "Crew"
 ],
 "moments": 2,
-"deaths": 12
+"deaths": 11
 },
 "e14d826d-1c32-5bea-a5fc-d8a72142447e": {
 "date": "2026-09-09",
@@ -4585,15 +4235,6 @@
 "moments": 15,
 "deaths": 24
 },
-"e286dd7d-064b-564a-a256-6a5bf9043f71": {
-"date": "2026-09-02",
-"teams": [
-"fM",
-"Book"
-],
-"moments": 6,
-"deaths": 13
-},
 "e3bbd514-c22d-531b-a1d8-74452e2f9e8e": {
 "date": "2026-10-07",
 "teams": [
@@ -4601,7 +4242,7 @@
 "hook"
 ],
 "moments": 1,
-"deaths": 13
+"deaths": 9
 },
 "e46971fe-e5a2-5635-a03f-7ca700a96fec": {
 "date": "2026-10-07",
@@ -4610,7 +4251,7 @@
 "Team"
 ],
 "moments": 0,
-"deaths": 32
+"deaths": 30
 },
 "e4bd9c29-b8fe-54bd-a9c0-04de76ac13ac": {
 "date": "2026-09-13",
@@ -4619,7 +4260,7 @@
 "ohno"
 ],
 "moments": 8,
-"deaths": 23
+"deaths": 22
 },
 "e64afdae-ddca-5fd1-a3eb-a7747d10b405": {
 "date": "2026-10-08",
@@ -4628,7 +4269,7 @@
 "hook"
 ],
 "moments": 4,
-"deaths": 11
+"deaths": 9
 },
 "e698e80a-b589-5343-ab87-a4b0439372dc": {
 "date": "2026-10-24",
@@ -4637,7 +4278,7 @@
 "hdm"
 ],
 "moments": 0,
-"deaths": 11
+"deaths": 7
 },
 "e7a65a0d-2700-5546-aa5f-f2bd7d93299d": {
 "date": "2026-10-08",
@@ -4655,7 +4296,7 @@
 "Team"
 ],
 "moments": 1,
-"deaths": 25
+"deaths": 22
 },
 "e7d338ff-a25e-5637-acca-45a343972351": {
 "date": "2026-09-11",
@@ -4664,7 +4305,7 @@
 "Dz"
 ],
 "moments": 0,
-"deaths": 9
+"deaths": 7
 },
 "e8402a4d-e02f-59a4-a50e-8d839f72768a": {
 "date": "2026-10-22",
@@ -4673,7 +4314,7 @@
 "Team"
 ],
 "moments": 0,
-"deaths": 19
+"deaths": 17
 },
 "e865554f-b071-5bdb-a49f-4208891c3649": {
 "date": "2026-10-24",
@@ -4682,7 +4323,7 @@
 "MBP"
 ],
 "moments": 0,
-"deaths": 26
+"deaths": 25
 },
 "e905b193-051d-5ffb-ae10-118d3c46c055": {
 "date": "2026-09-14",
@@ -4691,7 +4332,7 @@
 "Free"
 ],
 "moments": 6,
-"deaths": 30
+"deaths": 28
 },
 "e906615a-ad2c-5e55-a65a-bbe6020cce4d": {
 "date": "2026-09-09",
@@ -4700,7 +4341,7 @@
 "DMG"
 ],
 "moments": 5,
-"deaths": 16
+"deaths": 13
 },
 "e96a75b6-1fe4-5fe9-acda-5baaf44a5116": {
 "date": "2026-09-28",
@@ -4745,7 +4386,7 @@
 "옷옷옷옷"
 ],
 "moments": 1,
-"deaths": 22
+"deaths": 19
 },
 "eaf05d44-9eb8-558c-a324-253f43a11041": {
 "date": "2026-09-19",
@@ -4754,7 +4395,7 @@
 "RV"
 ],
 "moments": 2,
-"deaths": 15
+"deaths": 13
 },
 "ec92867f-c951-5299-a1de-3ba47e08bd9d": {
 "date": "2026-09-13",
@@ -4763,7 +4404,7 @@
 "One"
 ],
 "moments": 2,
-"deaths": 12
+"deaths": 11
 },
 "ecf3315b-bcef-5dd1-a7e1-6afe043ac073": {
 "date": "2026-10-17",
@@ -4772,7 +4413,7 @@
 "옷옷옷옷"
 ],
 "moments": 5,
-"deaths": 14
+"deaths": 12
 },
 "ee0dc982-2d78-5c66-ae1a-c6ddebae6a78": {
 "date": "2026-11-08",
@@ -4799,7 +4440,7 @@
 "RACK"
 ],
 "moments": 7,
-"deaths": 12
+"deaths": 9
 },
 "efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6": {
 "date": "2026-10-10",
@@ -4810,15 +4451,6 @@
 "moments": 9,
 "deaths": 17
 },
-"effa2b74-a140-536a-a1fe-c9d751791236": {
-"date": "2026-09-03",
-"teams": [
-"Men",
-"Team"
-],
-"moments": 0,
-"deaths": 12
-},
 "f221e39f-faa4-5772-a498-b87e532515a6": {
 "date": "2026-09-20",
 "teams": [
@@ -4826,16 +4458,7 @@
 "戦戦戦戦"
 ],
 "moments": 2,
-"deaths": 25
-},
-"f252e06f-eca2-5232-a6a7-be82ec246cc0": {
-"date": "2026-09-03",
-"teams": [
-"Men",
-"fM"
-],
-"moments": 1,
-"deaths": 16
+"deaths": 23
 },
 "f2a214ca-997f-5303-a2a1-efff808fe24b": {
 "date": "2026-09-12",
@@ -4844,7 +4467,7 @@
 "DMG"
 ],
 "moments": 7,
-"deaths": 28
+"deaths": 24
 },
 "f2a9b858-508c-5565-ab57-ea1a6063086f": {
 "date": "2026-10-03",
@@ -4862,7 +4485,7 @@
 "One"
 ],
 "moments": 13,
-"deaths": 44
+"deaths": 40
 },
 "f34cb3a9-98c7-53d0-a980-60aa7dd5bc8d": {
 "date": "2026-10-10",
@@ -4871,7 +4494,7 @@
 "One"
 ],
 "moments": 7,
-"deaths": 15
+"deaths": 12
 },
 "f424366d-2b9d-56e3-ac7a-3c8655dc55c7": {
 "date": "2026-10-03",
@@ -4880,7 +4503,7 @@
 "True"
 ],
 "moments": 2,
-"deaths": 10
+"deaths": 8
 },
 "f42e3d5b-2071-56f5-a0b2-ddfbbaa5d47e": {
 "date": "2026-09-17",
@@ -4907,7 +4530,7 @@
 "DUM"
 ],
 "moments": 10,
-"deaths": 29
+"deaths": 27
 },
 "f5de5cea-6491-5291-ab8d-e7d5d7a0b659": {
 "date": "2026-09-08",
@@ -4916,7 +4539,7 @@
 "Dz"
 ],
 "moments": 3,
-"deaths": 9
+"deaths": 7
 },
 "f6a15931-e0ab-55cf-a72d-25ca64d8fe30": {
 "date": "2026-10-15",
@@ -4925,7 +4548,7 @@
 "OG"
 ],
 "moments": 9,
-"deaths": 15
+"deaths": 12
 },
 "f6d2cf66-22be-5a4a-ab55-3073dfa7cba9": {
 "date": "2026-10-10",
@@ -4952,7 +4575,7 @@
 "cope"
 ],
 "moments": 6,
-"deaths": 29
+"deaths": 21
 },
 "faec428a-5b92-54d1-a28c-b79c7f27cfcf": {
 "date": "2026-11-02",
@@ -4979,7 +4602,7 @@
 "Crew"
 ],
 "moments": 0,
-"deaths": 18
+"deaths": 17
 },
 "fbe7d90d-532c-5e2e-aeff-82db1c3bd509": {
 "date": "2026-10-17",
@@ -4988,7 +4611,7 @@
 "hook"
 ],
 "moments": 2,
-"deaths": 18
+"deaths": 16
 },
 "fca07aa2-6a37-577f-a277-b61243f85e42": {
 "date": "2026-10-04",
@@ -5015,16 +4638,7 @@
 "hook"
 ],
 "moments": 8,
-"deaths": 23
-},
-"fe3fd3d2-4563-5379-a08b-d24301c206a5": {
-"date": "2026-09-05",
-"teams": [
-"Book",
-"Crew"
-],
-"moments": 10,
-"deaths": 18
+"deaths": 22
 },
 "fe54af9c-2172-51cc-af0b-06c49bfbb515": {
 "date": "2026-09-23",
@@ -5033,7 +4647,7 @@
 "chic"
 ],
 "moments": 10,
-"deaths": 20
+"deaths": 19
 },
 "febccb6c-2397-5d46-abe2-e1c3bcfbeaef": {
 "date": "2026-11-08",
@@ -5051,7 +4665,7 @@
 "Team"
 ],
 "moments": 19,
-"deaths": 23
+"deaths": 20
 },
 "ffb99c54-3fbf-55e0-a55a-5969557b16b7": {
 "date": "2026-09-25",
@@ -5060,7 +4674,7 @@
 "HH"
 ],
 "moments": 0,
-"deaths": 16
+"deaths": 13
 }
 }
 }
