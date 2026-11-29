@@ -586,6 +586,9 @@ jobs:
       - name: Save prepared data
         working-directory: tools/replay_analysis
         run: python3 cache.py sync push
+      # The pages taken off the site (main 5c27091) are written again by the old kinds' files on every run: removed here, so no engine file changes.
+      - name: Keep the removed pages off the site
+        run: python3 .github/workflows/pages_off.py
       - name: Commit the results
         run: |
           git add -A data/model data/benchmarks knowledge replays/requests.txt
