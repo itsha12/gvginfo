@@ -2,14 +2,10 @@ import { state, esc, settings } from "../core.js";
 import { renderMaps } from "./maps.js";
 import { renderReview } from "./review.js";
 
-// Two tabs share this page: Mechanics (#/knowledge, pages without a tab) and Model (#/model, pages with tab "model",
-// plus the Guild hall maps and Game review pages, which are built from data rather than a markdown file).
+// The Model tab (#/model): the pages of knowledge/index.json with tab "model", plus the Guild hall maps and Game review
+// pages, which are built from data rather than a markdown file. (The Mechanics tab came off on 2026-11-29, R-873: its
+// pages are documents in knowledge/, listed in knowledge/README.md.)
 const TABS = {
-  mechanics: {
-    route: "knowledge", title: "Mechanics and rules",
-    lede: "",
-    docs: () => state.knowledge.filter((d) => d.tab !== "model"),
-  },
   model: {
     route: "model", title: "The analysis model",
     lede: "",
@@ -19,7 +15,6 @@ const TABS = {
   },
 };
 
-export const renderKnowledge = (view, args) => renderTab(view, args, "mechanics");
 export const renderModel = (view, args) => renderTab(view, args, "model");
 
 async function renderTab(view, [docId], tabName) {
