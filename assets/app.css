@@ -422,15 +422,49 @@ body.rp-clean .rp-cleanbar { display: flex; gap: 10px; align-items: center; just
 body.rp-clean .rp-cut-fixed, body.rp-clean .rp-clean-only { display: block; }
 body.rp-clean summary, body.rp-clean .rp-go { cursor: default; }
 body.rp-clean .rp-card-d > summary header::after { content: none; }
+/* "Deaths outside the key moments" folds like a key moment */
+.rp-lone-d > summary { list-style: none; cursor: pointer; }
+.rp-lone-d > summary::-webkit-details-marker { display: none; }
+.rp-lone-d > summary h3::after { content: " ▾"; color: #888; font-size: .8em; }
+.rp-lone-d:not([open]) > summary h3::after { content: " ▸"; }
+body.rp-clean .rp-lone-d > summary h3::after, body.rp-clean .rp-rest { display: none; }
 @media print {
   .rp-noprint { display: none !important; }
-  body.rp-clean { background: #fff; }
-  body.rp-clean main { padding: 0; max-width: none; }
+  html:has(body.rp-clean), body.rp-clean { background: #fff !important; }
+  body.rp-clean main { padding: 0; max-width: none; min-height: 0; }
   body.rp-clean * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body.rp-clean .rp-head, body.rp-clean .rp-team, body.rp-clean .rp-cols > div, body.rp-clean li, body.rp-clean .rp-card header { break-inside: avoid; }
-  body.rp-clean .rp-card { break-inside: auto; }
-  body.rp-clean .rp-teams { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  body.rp-clean .rp-teams .skillbar .slot { width: 1.55rem; height: 1.55rem; }
-  body.rp-clean .rp-teams .skillbar { gap: 2px; }
-  @page { margin: 12mm; }
+  @page { margin: 11mm; }
+  /* page 1: everything before the first key moment, tightened to fit; the key moments start on page 2 */
+  body.rp-clean .rp-head h2 { font-size: 18pt; margin: 0 0 2px; }
+  body.rp-clean .rp-head .lede { font-size: 9pt; margin: 0; }
+  body.rp-clean .rp-result { font-size: 8pt; padding: 3px 8px; }
+  body.rp-clean .rp-metrics { margin: 10px 0 14px; gap: 24px; }
+  body.rp-clean .rp-metrics b { font-size: 13pt; }
+  body.rp-clean .rp-metrics .muted { font-size: 7pt; }
+  body.rp-clean .rp-teams { grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  body.rp-clean .rp-team h3 { font-size: 10pt; margin: 0 0 3px; }
+  body.rp-clean .rp-lineup td { padding: 3px 3px; font-size: 7.5pt; line-height: 1.25; }
+  body.rp-clean .rp-teams .skillbar { gap: 1px; }
+  body.rp-clean .rp-teams .skillbar .slot { width: 19px; height: 19px; }
+  body.rp-clean .rp-cols { grid-template-columns: 1fr; gap: 14px; }
+  body.rp-clean .rp-h { font-size: 10.5pt; margin: 4px 0; }
+  body.rp-clean .rp-cols .rp-map { max-height: 82mm; width: 100%; }
+  body.rp-clean .rp-cut-fixed { font-size: 7pt; margin: 2px 0 0; }
+  body.rp-clean .rp-top { break-after: page; }
+  /* the key moments: smaller type; the top of a moment (heading to win chance), each death and the alternatives are
+     each kept whole, and a heading never ends a page */
+  body.rp-clean .rp-card { font-size: 7.5pt; line-height: 1.35; padding: 8px 12px; margin: 0 0 10px; break-inside: auto; }
+  body.rp-clean .rp-card :is(p, li, dd, dt, span, b, code, .rp-dl, .rp-res, .rp-break), body.rp-clean #rp-lone :is(p, li, span, b) { font-size: inherit; }
+  body.rp-clean .rp-dl { grid-template-columns: 5.6rem 1fr; gap: 1px 10px; margin: 4px 0; }
+  body.rp-clean .rp-card header, body.rp-clean .rp-card header b { font-size: 8.5pt; }
+  body.rp-clean .rp-card .rp-lead { font-size: 8pt; margin: 3px 0; }
+  body.rp-clean .rp-card h4 { font-size: 8pt; margin: 6px 0 3px; break-after: avoid; }
+  body.rp-clean .rp-card summary, body.rp-clean .rp-card .rp-lead { break-after: avoid; }
+  body.rp-clean .rp-dl, body.rp-clean .rp-alt, body.rp-clean .rp-deaths > li, body.rp-clean .rp-break p { break-inside: avoid; }
+  body.rp-clean .rp-dl dt, body.rp-clean .rp-dl dd { margin-top: 1px; margin-bottom: 1px; }
+  body.rp-clean .rp-break p { margin: 1px 0; }
+  body.rp-clean .rp-swing { font-size: 7pt; }
+  body.rp-clean #rp-lone { font-size: 7.5pt; }
+  body.rp-clean .rp-lone-d > summary { break-after: avoid; }
+}
 }
