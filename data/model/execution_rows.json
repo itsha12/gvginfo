@@ -1,7 +1,7 @@
 {
  "about": "The rows of Model > Game review > Execution (R-713 to R-715, R-805 to R-827): every death of a player in the games picked, in the wording of the match report: what killed him, what applied at the spike (no shield, Shadow Shroud, a monk stopped), his own play (Trigger Fault, Positioning, Context), then each chance his team missed (Deep Wound left on him, a prot, a heal, an interrupt on a spike skill on a spike of 400 or more) with what it would have done and whether it would have saved him if begun by when, and what was done for him, one line a player; none priced or ranked. Written by tools/golden/review.py execution on the engine branch. His marks are in execution_row_marks.json, never here.",
- "generated": "2026-11-28",
- "engine": "04310c3",
+ "generated": "2026-11-29",
+ "engine": "a57c5a3",
  "kinds": [
   "prot",
   "heal",
@@ -24,7 +24,7 @@
      "t0": 0,
      "t1": 193,
      "reads": "The opening. Men: 8 to the stand; its first flag brought up by AoB Derv, handed to 8 Monk, held at the stand for 24 s and capped at 1:47. Crew: 8 to the stand; its first flag brought up by Water Ele and capped at 3:13. Nobody caps for the first 1:47. Men caps first at 1:47; Crew caps over it at 3:13",
-     "context": "Men made no spike, 82 damage a living player a 10 s; Crew killed with 0% of its spikes, 17 damage a living player a 10 s",
+     "context": "Men killed with 0 of its 4 spikes, 82 damage a living player a 10 s; Crew killed with 4 of its 15 spikes, 17 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:42.3:Men:7 Monk",
@@ -44,11 +44,10 @@
         "Late Heal: Prot started Blessed Light 0.1 s before he died, too late to land; he had it ready 0.5 s after the first big hit, sufficient energy (56 to 56). Blessed Light would have healed 70 and saved the spike if cast within 0.8 s of the first big hit.",
         "Missed Interrupt: Mesmer threw Power Spike at Lightning Strike and missed; Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 5 spike skills cast (1x Invoke Lightning; 4x Lightning Strike). Interrupt on 1 Lightning Strike would have prevented 69 damage and saved the spike.",
         "Success: 8 Monk cast Signet of Devotion 2.4 s before the first big hit, healing for 113.",
-        "Attempted, failed: Blessed Light 1.5 s after the first big hit (cancelled).",
         "No fault: 7 Monk's Vigorous Spirit, Patient Spirit, in range and ready: he was casting Heal Other on the AoB Derv as it began and could not land a cast before the death."
        ],
        "also": [],
-       "text": "0:42 Men's 7 Monk dies to a spike: 412 in 1.6 s; 412 inside 3 s. Missed: heals, interrupts, prots. Sum: 265 health of 540; 412 landed (412 in hits); 132 healed. Shield set: wand + focus held for 1.6 s of the 1.6 s spike. A shield would have stopped 66 damage and saved the spike. Trigger Fault: 0:40 the 7 Monk casts Heal Other on the AoB Derv into the Mesmer's Shame and loses it. Missed Prot: Prot available to cast, Spirit Bond, Shielding Hands ready, sufficient energy (56 to 56). Spirit Bond would have healed 194 and saved the spike if cast within 0.7 s of the first big hit; Shielding Hands would have stopped 75 damage and saved the spike if cast within 1.2 s of the first big hit. Missed Prot: 8 Monk available to cast, Spirit Bond ready, sufficient energy (65 to 65). Spirit Bond would have healed 193 and saved the spike if cast within 0.7 s of the first big hit. Late Heal: Prot started Blessed Light 0.1 s before he died, too late to land; he had it ready 0.5 s after the first big hit, sufficient energy (56 to 56). Blessed Light would have healed 70 and saved the spike if cast within 0.8 s of the first big hit. Missed Interrupt: Mesmer threw Power Spike at Lightning Strike and missed; Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 5 spike skills cast (1x Invoke Lightning; 4x Lightning Strike). Interrupt on 1 Lightning Strike would have prevented 69 damage and saved the spike. Success: 8 Monk cast Signet of Devotion 2.4 s before the first big hit, healing for 113. Attempted, failed: Blessed Light 1.5 s after the first big hit (cancelled). No fault: 7 Monk's Vigorous Spirit, Patient Spirit, in range and ready: he was casting Heal Other on the AoB Derv as it began and could not land a cast before the death."
+       "text": "0:42 Men's 7 Monk dies to a spike: 412 in 1.6 s; 412 inside 3 s. Missed: heals, interrupts, prots. Sum: 265 health of 540; 412 landed (412 in hits); 132 healed. Shield set: wand + focus held for 1.6 s of the 1.6 s spike. A shield would have stopped 66 damage and saved the spike. Trigger Fault: 0:40 the 7 Monk casts Heal Other on the AoB Derv into the Mesmer's Shame and loses it. Missed Prot: Prot available to cast, Spirit Bond, Shielding Hands ready, sufficient energy (56 to 56). Spirit Bond would have healed 194 and saved the spike if cast within 0.7 s of the first big hit; Shielding Hands would have stopped 75 damage and saved the spike if cast within 1.2 s of the first big hit. Missed Prot: 8 Monk available to cast, Spirit Bond ready, sufficient energy (65 to 65). Spirit Bond would have healed 193 and saved the spike if cast within 0.7 s of the first big hit. Late Heal: Prot started Blessed Light 0.1 s before he died, too late to land; he had it ready 0.5 s after the first big hit, sufficient energy (56 to 56). Blessed Light would have healed 70 and saved the spike if cast within 0.8 s of the first big hit. Missed Interrupt: Mesmer threw Power Spike at Lightning Strike and missed; Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 5 spike skills cast (1x Invoke Lightning; 4x Lightning Strike). Interrupt on 1 Lightning Strike would have prevented 69 damage and saved the spike. Success: 8 Monk cast Signet of Devotion 2.4 s before the first big hit, healing for 113. No fault: 7 Monk's Vigorous Spirit, Patient Spirit, in range and ready: he was casting Heal Other on the AoB Derv as it began and could not land a cast before the death."
       },
       {
        "id": "x:124.7:Men:Ranger",
@@ -60,7 +59,7 @@
        "faults": 0,
        "lines": [
         "2:04 Men's Ranger dies to a burst on a hurt player: 212 in 0.5 s, most of the 186 health he had; 212 inside 3 s. Nothing missed.",
-        "Sum: 84 health of 465; 149 landed (149 in hits); 131 healed; 66 less than the parts give.",
+        "Sum: 186 health of 565; 322 landed (212 in hits, 10 in degen, 100 from Deep Wound); 131 healed.",
         "Hurt before the burst: 307 of area damage from Invoke Lightning cast on the Paragon (3 hits, 5.5 to 4.6 s before the first big hit).",
         "Success: Prot cast Shield Guardian 1.9 s before the first big hit, blocking nothing.",
         "Success: 7 Monk cast Infuse Health during the spike window, healing for 131.",
@@ -68,7 +67,7 @@
         "No fault: 8 Monk's Guardian, Blessed Light, in range and ready: too fast for them."
        ],
        "also": [],
-       "text": "2:04 Men's Ranger dies to a burst on a hurt player: 212 in 0.5 s, most of the 186 health he had; 212 inside 3 s. Nothing missed. Sum: 84 health of 465; 149 landed (149 in hits); 131 healed; 66 less than the parts give. Hurt before the burst: 307 of area damage from Invoke Lightning cast on the Paragon (3 hits, 5.5 to 4.6 s before the first big hit). Success: Prot cast Shield Guardian 1.9 s before the first big hit, blocking nothing. Success: 7 Monk cast Infuse Health during the spike window, healing for 131. Attempted, failed: Blessed Light 0.5 s after the first big hit (cancelled). No fault: 8 Monk's Guardian, Blessed Light, in range and ready: too fast for them."
+       "text": "2:04 Men's Ranger dies to a burst on a hurt player: 212 in 0.5 s, most of the 186 health he had; 212 inside 3 s. Nothing missed. Sum: 186 health of 565; 322 landed (212 in hits, 10 in degen, 100 from Deep Wound); 131 healed. Hurt before the burst: 307 of area damage from Invoke Lightning cast on the Paragon (3 hits, 5.5 to 4.6 s before the first big hit). Success: Prot cast Shield Guardian 1.9 s before the first big hit, blocking nothing. Success: 7 Monk cast Infuse Health during the spike window, healing for 131. Attempted, failed: Blessed Light 0.5 s after the first big hit (cancelled). No fault: 8 Monk's Guardian, Blessed Light, in range and ready: too fast for them."
       },
       {
        "id": "x:140.9:Men:Mesmer",
@@ -95,7 +94,7 @@
      "t0": 218,
      "t1": 272,
      "reads": "Men down on numbers in the main fight (5 v 8, the greater stand area; then 6 v 8 from 3:50), from players split elsewhere; Men: retreat down the ladder (fall to footmen) | Crew: stay (stay at the stand)",
-     "context": "Men made no spike, 72 damage a living player a 10 s; Crew killed with 100% of its spikes, 54 damage a living player a 10 s",
+     "context": "Men made no spike, 72 damage a living player a 10 s; Crew killed with 3 of its 3 spikes, 54 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:221.3:Men:Mesmer",
@@ -113,10 +112,10 @@
         "Enemy good play: the Mesmer put the Shadow Shroud on him.",
         "Late Heal: 7 Monk started Infuse Health 0.2 s before he died, too late to land; he had it ready 0.4 s after the first big hit, sufficient energy (30 to 51). Infuse Health would have healed 192 and saved the spike if cast within 0.8 s of the first big hit.",
         "Missed Interrupt: Mesmer available to cast, Complicate/Power Spike ready, sufficient energy; Ranger available to cast, Distracting Shot ready, sufficient energy. 4 spike skills cast (1x Shell Shock; 3x Invoke Lightning). Interrupt on 1 Invoke Lightning would have prevented 128 damage and saved the spike.",
-        "Attempted, failed: Blessed Light 0.9 s after the first big hit (cancelled); Infuse Health 0.9 s after the first big hit (cancelled)."
+        "Attempted, failed: Blessed Light 0.9 s after the first big hit (cancelled)."
        ],
        "also": [],
-       "text": "3:41 Men's Mesmer dies to a spike: 508 in 1.1 s; 547 inside 3 s. Missed: heals, interrupts. Sum: 459 health of 468; 547 landed (547 in hits). His death took the AoB Derv with it (a pact kill). Enchantment Prevention: Shadow Shroud was on him from -0.6 s to 1.1 s after the first big hit; no prot fault. Enemy good play: the Mesmer put the Shadow Shroud on him. Late Heal: 7 Monk started Infuse Health 0.2 s before he died, too late to land; he had it ready 0.4 s after the first big hit, sufficient energy (30 to 51). Infuse Health would have healed 192 and saved the spike if cast within 0.8 s of the first big hit. Missed Interrupt: Mesmer available to cast, Complicate/Power Spike ready, sufficient energy; Ranger available to cast, Distracting Shot ready, sufficient energy. 4 spike skills cast (1x Shell Shock; 3x Invoke Lightning). Interrupt on 1 Invoke Lightning would have prevented 128 damage and saved the spike. Attempted, failed: Blessed Light 0.9 s after the first big hit (cancelled); Infuse Health 0.9 s after the first big hit (cancelled)."
+       "text": "3:41 Men's Mesmer dies to a spike: 508 in 1.1 s; 547 inside 3 s. Missed: heals, interrupts. Sum: 459 health of 468; 547 landed (547 in hits). His death took the AoB Derv with it (a pact kill). Enchantment Prevention: Shadow Shroud was on him from -0.6 s to 1.1 s after the first big hit; no prot fault. Enemy good play: the Mesmer put the Shadow Shroud on him. Late Heal: 7 Monk started Infuse Health 0.2 s before he died, too late to land; he had it ready 0.4 s after the first big hit, sufficient energy (30 to 51). Infuse Health would have healed 192 and saved the spike if cast within 0.8 s of the first big hit. Missed Interrupt: Mesmer available to cast, Complicate/Power Spike ready, sufficient energy; Ranger available to cast, Distracting Shot ready, sufficient energy. 4 spike skills cast (1x Shell Shock; 3x Invoke Lightning). Interrupt on 1 Invoke Lightning would have prevented 128 damage and saved the spike. Attempted, failed: Blessed Light 0.9 s after the first big hit (cancelled)."
       },
       {
        "id": "x:221.3:Men:AoB Derv",
@@ -139,7 +138,7 @@
      "t0": 241,
      "t1": 258,
      "reads": "Men single run (AoB Derv); Crew stays",
-     "context": "Crew killed with 100% of its spikes, 94 damage a living player a 10 s; Men made no spike, 48 damage a living player a 10 s",
+     "context": "Crew killed with 2 of its 2 spikes, 94 damage a living player a 10 s; Men made no spike, 48 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:245.7:Men:Prot",
@@ -158,13 +157,12 @@
         "Late Heal: Prot himself started Blessed Light 0.3 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (63 to 63). Blessed Light would have healed 70 and saved the spike if cast within 0.5 s of the first big hit.",
         "Late Heal: 8 Monk started Blessed Light 0.3 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (55 to 55). Blessed Light would have healed 107 and saved the spike if cast within 0.5 s of the first big hit.",
         "Missed Interrupt: Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 4 spike skills cast (4x Invoke Lightning). Interrupt on 1 Invoke Lightning would have prevented 106 damage and saved the spike.",
-        "Attempted, failed: Blessed Light 1.0 s after the first big hit (cancelled); Blessed Light 1.0 s after the first big hit (cancelled).",
         "No fault: 7 Monk's Infuse Health, Dwayna's Kiss, Heal Other, in range and ready: he was casting Vigorous Spirit on the Paragon as it began and could not land a cast before the death."
        ],
        "also": [
         "3:38 to 4:32: Men down on numbers in the main fight (5 v 8, the greater stand area; then 6 v 8 from 3:50..."
        ],
-       "text": "4:05 Men's Prot dies to a spike: 455 in 1.3 s; 542 inside 3 s. Missed: heals, interrupts. Sum: 540 health of 540; 563 landed (542 in hits, 21 in degen). Shield set: staff held for 1.3 s of the 1.3 s spike. A shield would have stopped 104 damage and saved the spike. Enchantment Prevention: Shadow Shroud was on him from -0.2 s to 1.3 s after the first big hit; no prot fault. Enemy good play: the Mesmer put the Shadow Shroud on him. Late Heal: Prot himself started Blessed Light 0.3 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (63 to 63). Blessed Light would have healed 70 and saved the spike if cast within 0.5 s of the first big hit. Late Heal: 8 Monk started Blessed Light 0.3 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (55 to 55). Blessed Light would have healed 107 and saved the spike if cast within 0.5 s of the first big hit. Missed Interrupt: Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 4 spike skills cast (4x Invoke Lightning). Interrupt on 1 Invoke Lightning would have prevented 106 damage and saved the spike. Attempted, failed: Blessed Light 1.0 s after the first big hit (cancelled); Blessed Light 1.0 s after the first big hit (cancelled). No fault: 7 Monk's Infuse Health, Dwayna's Kiss, Heal Other, in range and ready: he was casting Vigorous Spirit on the Paragon as it began and could not land a cast before the death."
+       "text": "4:05 Men's Prot dies to a spike: 455 in 1.3 s; 542 inside 3 s. Missed: heals, interrupts. Sum: 540 health of 540; 563 landed (542 in hits, 21 in degen). Shield set: staff held for 1.3 s of the 1.3 s spike. A shield would have stopped 104 damage and saved the spike. Enchantment Prevention: Shadow Shroud was on him from -0.2 s to 1.3 s after the first big hit; no prot fault. Enemy good play: the Mesmer put the Shadow Shroud on him. Late Heal: Prot himself started Blessed Light 0.3 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (63 to 63). Blessed Light would have healed 70 and saved the spike if cast within 0.5 s of the first big hit. Late Heal: 8 Monk started Blessed Light 0.3 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (55 to 55). Blessed Light would have healed 107 and saved the spike if cast within 0.5 s of the first big hit. Missed Interrupt: Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 4 spike skills cast (4x Invoke Lightning). Interrupt on 1 Invoke Lightning would have prevented 106 damage and saved the spike. No fault: 7 Monk's Infuse Health, Dwayna's Kiss, Heal Other, in range and ready: he was casting Vigorous Spirit on the Paragon as it began and could not land a cast before the death."
       },
       {
        "id": "x:253.9:Men:Paragon",
@@ -192,7 +190,7 @@
      "t0": 1436,
      "t1": 1461,
      "reads": "Men single run (Warrior); Crew stays",
-     "context": "Crew killed with 100% of its spikes, 19 damage a living player a 10 s; Men made no spike, 11 damage a living player a 10 s",
+     "context": "Crew killed with 1 of its 1 spike, 19 damage a living player a 10 s; Men made no spike, 11 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:1440.2:Men:AoB Derv",
@@ -219,7 +217,7 @@
      "t0": 1488,
      "t1": 1552,
      "reads": "Men is held in its own base or pit by Crew's main team (pit NPCs alive at 24:48: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; lost while held: a knight at 24:57, a knight at 25:40; base res in 72 s)",
-     "context": "Men made no spike, 118 damage a living player a 10 s; Crew killed with 67% of its spikes, 50 damage a living player a 10 s",
+     "context": "Men made no spike, 118 damage a living player a 10 s; Crew killed with 2 of its 4 spikes, 50 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:1490.6:Men:7 Monk",
@@ -237,13 +235,12 @@
         "Late Heal: 8 Monk started Blessed Light 0.7 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (62 to 62). Blessed Light would have healed 107 and saved the spike if cast within 1.0 s of the first big hit.",
         "Missed Interrupt: Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 7 spike skills cast (4x Invoke Lightning; 1x Shell Shock; 2x Lightning Strike). Interrupt on 1 Invoke Lightning would have prevented 128 damage and saved the spike.",
         "Success: 7 Monk cast Patient Spirit during the spike window, healing for 30.",
-        "Success: Mesmer interrupted Invoke Lightning with Complicate.",
-        "Attempted, failed: Blessed Light 1.1 s after the first big hit (cancelled); Blessed Light 1.3 s after the first big hit (cancelled)."
+        "Success: Mesmer interrupted Invoke Lightning with Complicate."
        ],
        "also": [
         "24:26 to 26:00: Men down on numbers in the main fight (7 v 8, Men's back door; then 6 v 8 from 25:22), fro..."
        ],
-       "text": "24:50 Men's 7 Monk dies to a spike: 404 in 1.8 s; 472 inside 3 s. Missed: heals, interrupts, prots. Sum: 498 health of 498; 572 landed (472 in hits, 100 from Deep Wound); 30 healed. Missed Prot: Prot available to cast, Shielding Hands ready, sufficient energy (60 to 60). Shielding Hands would have stopped 45 damage and saved the spike if cast within 0.9 s of the first big hit. Late Heal: Prot started Blessed Light 0.5 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (60 to 60). Blessed Light would have healed 70 and saved the spike if cast within 1.0 s of the first big hit. Late Heal: 8 Monk started Blessed Light 0.7 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (62 to 62). Blessed Light would have healed 107 and saved the spike if cast within 1.0 s of the first big hit. Missed Interrupt: Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 7 spike skills cast (4x Invoke Lightning; 1x Shell Shock; 2x Lightning Strike). Interrupt on 1 Invoke Lightning would have prevented 128 damage and saved the spike. Success: 7 Monk cast Patient Spirit during the spike window, healing for 30. Success: Mesmer interrupted Invoke Lightning with Complicate. Attempted, failed: Blessed Light 1.1 s after the first big hit (cancelled); Blessed Light 1.3 s after the first big hit (cancelled)."
+       "text": "24:50 Men's 7 Monk dies to a spike: 404 in 1.8 s; 472 inside 3 s. Missed: heals, interrupts, prots. Sum: 498 health of 498; 572 landed (472 in hits, 100 from Deep Wound); 30 healed. Missed Prot: Prot available to cast, Shielding Hands ready, sufficient energy (60 to 60). Shielding Hands would have stopped 45 damage and saved the spike if cast within 0.9 s of the first big hit. Late Heal: Prot started Blessed Light 0.5 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (60 to 60). Blessed Light would have healed 70 and saved the spike if cast within 1.0 s of the first big hit. Late Heal: 8 Monk started Blessed Light 0.7 s before he died, too late to land; he had it ready 0.2 s after the first big hit, sufficient energy (62 to 62). Blessed Light would have healed 107 and saved the spike if cast within 1.0 s of the first big hit. Missed Interrupt: Ranger available to cast, Distracting Shot/Savage Shot ready, sufficient energy. 7 spike skills cast (4x Invoke Lightning; 1x Shell Shock; 2x Lightning Strike). Interrupt on 1 Invoke Lightning would have prevented 128 damage and saved the spike. Success: 7 Monk cast Patient Spirit during the spike window, healing for 30. Success: Mesmer interrupted Invoke Lightning with Complicate."
       },
       {
        "id": "x:1519.6:Men:Paragon",
@@ -273,7 +270,7 @@
      "t0": 1586,
      "t1": 1644,
      "reads": "Men's split by the back door: three players (8 Monk, Paragon, AoB Derv) against 2 defending (Water Ele, Air Ele 2); it crosses at 26:30 and reaches their base, their footmen or a defender at 26:42",
-     "context": "Men made no spike, 0 damage a living player a 10 s; Crew made no spike, 49 damage a living player a 10 s",
+     "context": "Men made no spike, 0 damage a living player a 10 s; Crew killed with 3 of its 7 spikes, 49 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:1608.0:Men:Prot",
@@ -323,14 +320,14 @@
        "faults": 0,
        "lines": [
         "27:06 Men's AoB Derv dies with no spike on him, kept at or under 225 health from 27:02: 151 landed in 3.9 s. Nothing missed.",
-        "Sum: 196 health of 503; 151 landed (151 in hits); 45 less than the parts give.",
+        "Sum: 241 health of 503; 199 landed (151 in hits, 48 from their NPCs); 42 less than the parts give.",
         "Attempted, failed: Spirit Bond 3.8 s after its start (cancelled)."
        ],
        "also": [
         "26:49 to 27:54: The play for 28:00: Men sends 3 and keeps 4; Crew sends 8 and keeps nobody; set at 27:11, ...",
         "26:50 to 28:02: Men down on numbers in the main fight (4 v 6, the greater stand area; then 4 v 8 from 27:4..."
        ],
-       "text": "27:06 Men's AoB Derv dies with no spike on him, kept at or under 225 health from 27:02: 151 landed in 3.9 s. Nothing missed. Sum: 196 health of 503; 151 landed (151 in hits); 45 less than the parts give. Attempted, failed: Spirit Bond 3.8 s after its start (cancelled)."
+       "text": "27:06 Men's AoB Derv dies with no spike on him, kept at or under 225 health from 27:02: 151 landed in 3.9 s. Nothing missed. Sum: 241 health of 503; 199 landed (151 in hits, 48 from their NPCs); 42 less than the parts give. Attempted, failed: Spirit Bond 3.8 s after its start (cancelled)."
       },
       {
        "id": "x:1632.4:Men:Paragon",
@@ -342,14 +339,14 @@
        "faults": 0,
        "lines": [
         "27:12 Men's Paragon dies with no spike on him, kept at or under 225 health from 27:03: 255 landed in 9.3 s. Nothing missed.",
-        "Sum: 214 health of 356; 255 landed (111 in hits, 144 from their NPCs); 24 healed.",
+        "Sum: 249 health of 356; 290 landed (111 in hits, 179 from their NPCs); 24 healed.",
         "No fault: no monk in range (the nearest, 8 Monk, at 2,250)."
        ],
        "also": [
         "26:49 to 27:54: The play for 28:00: Men sends 3 and keeps 4; Crew sends 8 and keeps nobody; set at 27:11, ...",
         "26:50 to 28:02: Men down on numbers in the main fight (4 v 6, the greater stand area; then 4 v 8 from 27:4..."
        ],
-       "text": "27:12 Men's Paragon dies with no spike on him, kept at or under 225 health from 27:03: 255 landed in 9.3 s. Nothing missed. Sum: 214 health of 356; 255 landed (111 in hits, 144 from their NPCs); 24 healed. No fault: no monk in range (the nearest, 8 Monk, at 2,250)."
+       "text": "27:12 Men's Paragon dies with no spike on him, kept at or under 225 health from 27:03: 255 landed in 9.3 s. Nothing missed. Sum: 249 health of 356; 290 landed (111 in hits, 179 from their NPCs); 24 healed. No fault: no monk in range (the nearest, 8 Monk, at 2,250)."
       },
       {
        "id": "x:1640.6:Men:8 Monk",
@@ -391,7 +388,7 @@
      "t0": 52,
      "t1": 208,
      "reads": "RACK is held in its own base or pit by hdm's main team (pit NPCs alive at 0:52: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; lost while held: a knight at 2:33, a knight at 2:59; base res in 68 s)",
-     "context": "RACK made no spike, 56 damage a living player a 10 s; hdm made no spike, 40 damage a living player a 10 s",
+     "context": "RACK killed with 0 of its 1 spike, 56 damage a living player a 10 s; hdm killed with 1 of its 2 spikes, 40 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:131.5:RACK:Hammer",
@@ -422,7 +419,7 @@
      "t0": 22,
      "t1": 488,
      "reads": "RACK's split by the back door: two players (Dervish, Ritualist) against 2 defending (8 Monk, Prot); numbers along the way: 4 v 2 from 0:38, 4 v 3 from 1:12, 4 v 2 from 3:14, 1 v 1 from 3:42, 3 v 1 from 3:54, 2 v 2 from 4:16; 2 damage against 2 monks. Who came and went, each a decision of its own: Prot (hdm) joins the defence at 1:12; Monk 4 (WoC) (hdm) leaves the defence at 3:14; AoB Derv, 8 Monk, Ritualist (RACK) leave the split at 3:42; Prot (hdm) leaves the defence at 3:42; Ritualist, AoB Derv (RACK) join the split at 3:54; AoB Derv (RACK) leaves the split at 4:16; Prot (hdm) joins the defence at 4:16",
-     "context": "RACK made no spike, 20 damage a living player a 10 s; hdm made no spike, 4 damage a living player a 10 s",
+     "context": "RACK killed with 0 of its 1 spike, 20 damage a living player a 10 s; hdm killed with 9 of its 19 spikes, 4 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:320.1:RACK:8 Monk",
@@ -453,7 +450,7 @@
      "t0": 340,
      "t1": 390,
      "reads": "hdm has 6 in RACK's base at the base res (5 defending, 1 coming back): 6 stay",
-     "context": "hdm killed with 100% of its spikes, 106 damage a living player a 10 s; RACK made no spike, 47 damage a living player a 10 s",
+     "context": "hdm killed with 2 of its 4 spikes, 106 damage a living player a 10 s; RACK made no spike, 47 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:375.7:RACK:Mesmer",
@@ -467,19 +464,19 @@
         "6:15 RACK's Mesmer dies to a spike: 404 in 1.6 s; 437 inside 3 s. Missed: Deep Wound removal, heals, interrupts, prots.",
         "Sum: 446 health of 490; 535 landed (437 in hits, 98 from Deep Wound); 51 stopped; 72 healed; 38 less than the parts give.",
         "Stripped: Shatter Enchantment took Shielding Hands off him 1.6 s after the first big hit; it would have stopped 17 damage, not enough on its own to save him.",
-        "Missed Deep Wound: Deep Wound stayed until death, with Prot available to cast, Life Sheath ready, in range, sufficient energy (62 to 62). Life Sheath would have given back 98 health and healed for 50 and saved the spike if cast within 1.3 s of the first big hit.",
+        "Missed Deep Wound: Deep Wound stayed until death, with Prot available to cast, Life Sheath ready, in range, sufficient energy (62 to 62). Life Sheath would have given back 98 health and stopped 51 damage and healed for 89 and saved the spike if cast within 1.3 s of the first big hit.",
         "Missed Deep Wound: Deep Wound stayed until death, with 7 Monk available to cast, Draw Conditions ready, in range, sufficient energy (47 to 47). Draw Conditions would have given back 98 health and healed for 41 and saved the spike if cast within 1.3 s of the first big hit.",
         "Missed Deep Wound: Deep Wound stayed until death, with 8 Monk available to cast, Draw Conditions ready, in range, sufficient energy (39 to 51). Draw Conditions would have given back 98 health and healed for 34 and saved the spike if cast within 1.3 s of the first big hit.",
         "Late Prot: Prot started Shielding Hands 0.1 s before he died, too late to land; he had Spirit Bond, Life Sheath ready 0.2 s after the first big hit, sufficient energy (62 to 62). Spirit Bond would have healed 210 and saved the spike if cast within 1.3 s of the first big hit; Life Sheath would have stopped 51 damage and healed 89 and saved the spike if cast within 0.9 s of the first big hit.",
         "Missed Heal: 7 Monk available to cast, Infuse Health, Healing Burst ready, sufficient energy (47 to 47). Infuse Health would have healed 271 and saved the spike if cast within 1.3 s of the first big hit; Healing Burst would have healed 140 and saved the spike if cast within 0.8 s of the first big hit.",
         "Missed Interrupt: Mesmer threw Complicate at Word of Censure and missed. 2 spike skills cast (1x Word of Censure; 1x Shatter Enchantment). Interrupt on 1 Word of Censure would have prevented 115 damage and saved the spike.",
         "Success: 8 Monk cast Shielding Hands during the spike window, healing for 72, stopping 51.",
-        "Attempted, failed: Shield Guardian 0.3 s after the first big hit (cancelled); Shielding Hands 1.5 s after the first big hit (cancelled)."
+        "Attempted, failed: Shield Guardian 0.3 s after the first big hit (cancelled)."
        ],
        "also": [
         "6:00 to 7:48: RACK is held in its own base or pit by hdm's main team (pit NPCs alive at 6:00: 0 of 2 kni..."
        ],
-       "text": "6:15 RACK's Mesmer dies to a spike: 404 in 1.6 s; 437 inside 3 s. Missed: Deep Wound removal, heals, interrupts, prots. Sum: 446 health of 490; 535 landed (437 in hits, 98 from Deep Wound); 51 stopped; 72 healed; 38 less than the parts give. Stripped: Shatter Enchantment took Shielding Hands off him 1.6 s after the first big hit; it would have stopped 17 damage, not enough on its own to save him. Missed Deep Wound: Deep Wound stayed until death, with Prot available to cast, Life Sheath ready, in range, sufficient energy (62 to 62). Life Sheath would have given back 98 health and healed for 50 and saved the spike if cast within 1.3 s of the first big hit. Missed Deep Wound: Deep Wound stayed until death, with 7 Monk available to cast, Draw Conditions ready, in range, sufficient energy (47 to 47). Draw Conditions would have given back 98 health and healed for 41 and saved the spike if cast within 1.3 s of the first big hit. Missed Deep Wound: Deep Wound stayed until death, with 8 Monk available to cast, Draw Conditions ready, in range, sufficient energy (39 to 51). Draw Conditions would have given back 98 health and healed for 34 and saved the spike if cast within 1.3 s of the first big hit. Late Prot: Prot started Shielding Hands 0.1 s before he died, too late to land; he had Spirit Bond, Life Sheath ready 0.2 s after the first big hit, sufficient energy (62 to 62). Spirit Bond would have healed 210 and saved the spike if cast within 1.3 s of the first big hit; Life Sheath would have stopped 51 damage and healed 89 and saved the spike if cast within 0.9 s of the first big hit. Missed Heal: 7 Monk available to cast, Infuse Health, Healing Burst ready, sufficient energy (47 to 47). Infuse Health would have healed 271 and saved the spike if cast within 1.3 s of the first big hit; Healing Burst would have healed 140 and saved the spike if cast within 0.8 s of the first big hit. Missed Interrupt: Mesmer threw Complicate at Word of Censure and missed. 2 spike skills cast (1x Word of Censure; 1x Shatter Enchantment). Interrupt on 1 Word of Censure would have prevented 115 damage and saved the spike. Success: 8 Monk cast Shielding Hands during the spike window, healing for 72, stopping 51. Attempted, failed: Shield Guardian 0.3 s after the first big hit (cancelled); Shielding Hands 1.5 s after the first big hit (cancelled)."
+       "text": "6:15 RACK's Mesmer dies to a spike: 404 in 1.6 s; 437 inside 3 s. Missed: Deep Wound removal, heals, interrupts, prots. Sum: 446 health of 490; 535 landed (437 in hits, 98 from Deep Wound); 51 stopped; 72 healed; 38 less than the parts give. Stripped: Shatter Enchantment took Shielding Hands off him 1.6 s after the first big hit; it would have stopped 17 damage, not enough on its own to save him. Missed Deep Wound: Deep Wound stayed until death, with Prot available to cast, Life Sheath ready, in range, sufficient energy (62 to 62). Life Sheath would have given back 98 health and stopped 51 damage and healed for 89 and saved the spike if cast within 1.3 s of the first big hit. Missed Deep Wound: Deep Wound stayed until death, with 7 Monk available to cast, Draw Conditions ready, in range, sufficient energy (47 to 47). Draw Conditions would have given back 98 health and healed for 41 and saved the spike if cast within 1.3 s of the first big hit. Missed Deep Wound: Deep Wound stayed until death, with 8 Monk available to cast, Draw Conditions ready, in range, sufficient energy (39 to 51). Draw Conditions would have given back 98 health and healed for 34 and saved the spike if cast within 1.3 s of the first big hit. Late Prot: Prot started Shielding Hands 0.1 s before he died, too late to land; he had Spirit Bond, Life Sheath ready 0.2 s after the first big hit, sufficient energy (62 to 62). Spirit Bond would have healed 210 and saved the spike if cast within 1.3 s of the first big hit; Life Sheath would have stopped 51 damage and healed 89 and saved the spike if cast within 0.9 s of the first big hit. Missed Heal: 7 Monk available to cast, Infuse Health, Healing Burst ready, sufficient energy (47 to 47). Infuse Health would have healed 271 and saved the spike if cast within 1.3 s of the first big hit; Healing Burst would have healed 140 and saved the spike if cast within 0.8 s of the first big hit. Missed Interrupt: Mesmer threw Complicate at Word of Censure and missed. 2 spike skills cast (1x Word of Censure; 1x Shatter Enchantment). Interrupt on 1 Word of Censure would have prevented 115 damage and saved the spike. Success: 8 Monk cast Shielding Hands during the spike window, healing for 72, stopping 51. Attempted, failed: Shield Guardian 0.3 s after the first big hit (cancelled)."
       },
       {
        "id": "x:388.6:RACK:Hammer",
@@ -506,7 +503,7 @@
      "t0": 390,
      "t1": 466,
      "reads": "hdm up on numbers in the main fight (6 v 5, RACK's pit; then 6 v 2 from 7:34), from players split elsewhere; hdm: push up (push up to their base)",
-     "context": "hdm killed with 80% of its spikes, 146 damage a living player a 10 s; RACK made no spike, 62 damage a living player a 10 s",
+     "context": "hdm killed with 5 of its 10 spikes, 146 damage a living player a 10 s; RACK made no spike, 62 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:427.4:RACK:Prot",
@@ -518,19 +515,19 @@
        "faults": 2,
        "lines": [
         "7:07 RACK's Prot dies to a spike: 568 in 3.6 s; 434 inside 3 s. Missed: heals, interrupts.",
-        "Sum: 329 health of 530; 568 landed (568 in hits); 76 stopped; 265 healed; 26 less than the parts give.",
+        "Sum: 347 health of 560; 607 landed (607 in hits); 76 stopped; 265 healed; 5 less than the parts give.",
         "Shield set: staff held for 3.6 s of the 3.6 s spike. A shield would have stopped 63 damage and saved the spike.",
         "Stripped: Shatter Storm took Shield Guardian off him 3.6 s after the first big hit; it would have stopped 25 damage and healed 24 and saved the spike.",
         "Late Heal: 7 Monk started Healing Burst 0.7 s before he died, too late to land; he had Infuse Health, Healing Burst ready 0.2 s after the first big hit, sufficient energy (53 to 63). Infuse Health would have healed 271 and saved the spike if cast within 3.3 s of the first big hit; Healing Burst would have healed 140 and saved the spike if cast within 2.8 s of the first big hit.",
         "Missed Interrupt: Mesmer threw Power Leak at Castigation Signet and missed. 3 spike skills cast (2x Word of Censure; 1x Castigation Signet). Interrupt on 1 Castigation Signet would have prevented 40 damage and saved the spike.",
         "Success: 7 Monk cast Shield Guardian during the spike window, blocking nothing.",
         "Success: 8 Monk cast Blessed Light during the spike window, healing for 147. 8 Monk cast Reversal of Fortune during the spike window, healing for 118, stopping 76.",
-        "Attempted, failed: Healing Burst 2.9 s after the first big hit (cancelled); Spirit Bond 3.6 s after the first big hit (cancelled)."
+        "Attempted, failed: Spirit Bond 3.6 s after the first big hit (cancelled)."
        ],
        "also": [
         "6:00 to 7:48: RACK is held in its own base or pit by hdm's main team (pit NPCs alive at 6:00: 0 of 2 kni..."
        ],
-       "text": "7:07 RACK's Prot dies to a spike: 568 in 3.6 s; 434 inside 3 s. Missed: heals, interrupts. Sum: 329 health of 530; 568 landed (568 in hits); 76 stopped; 265 healed; 26 less than the parts give. Shield set: staff held for 3.6 s of the 3.6 s spike. A shield would have stopped 63 damage and saved the spike. Stripped: Shatter Storm took Shield Guardian off him 3.6 s after the first big hit; it would have stopped 25 damage and healed 24 and saved the spike. Late Heal: 7 Monk started Healing Burst 0.7 s before he died, too late to land; he had Infuse Health, Healing Burst ready 0.2 s after the first big hit, sufficient energy (53 to 63). Infuse Health would have healed 271 and saved the spike if cast within 3.3 s of the first big hit; Healing Burst would have healed 140 and saved the spike if cast within 2.8 s of the first big hit. Missed Interrupt: Mesmer threw Power Leak at Castigation Signet and missed. 3 spike skills cast (2x Word of Censure; 1x Castigation Signet). Interrupt on 1 Castigation Signet would have prevented 40 damage and saved the spike. Success: 7 Monk cast Shield Guardian during the spike window, blocking nothing. Success: 8 Monk cast Blessed Light during the spike window, healing for 147. 8 Monk cast Reversal of Fortune during the spike window, healing for 118, stopping 76. Attempted, failed: Healing Burst 2.9 s after the first big hit (cancelled); Spirit Bond 3.6 s after the first big hit (cancelled)."
+       "text": "7:07 RACK's Prot dies to a spike: 568 in 3.6 s; 434 inside 3 s. Missed: heals, interrupts. Sum: 347 health of 560; 607 landed (607 in hits); 76 stopped; 265 healed; 5 less than the parts give. Shield set: staff held for 3.6 s of the 3.6 s spike. A shield would have stopped 63 damage and saved the spike. Stripped: Shatter Storm took Shield Guardian off him 3.6 s after the first big hit; it would have stopped 25 damage and healed 24 and saved the spike. Late Heal: 7 Monk started Healing Burst 0.7 s before he died, too late to land; he had Infuse Health, Healing Burst ready 0.2 s after the first big hit, sufficient energy (53 to 63). Infuse Health would have healed 271 and saved the spike if cast within 3.3 s of the first big hit; Healing Burst would have healed 140 and saved the spike if cast within 2.8 s of the first big hit. Missed Interrupt: Mesmer threw Power Leak at Castigation Signet and missed. 3 spike skills cast (2x Word of Censure; 1x Castigation Signet). Interrupt on 1 Castigation Signet would have prevented 40 damage and saved the spike. Success: 7 Monk cast Shield Guardian during the spike window, blocking nothing. Success: 8 Monk cast Blessed Light during the spike window, healing for 147. 8 Monk cast Reversal of Fortune during the spike window, healing for 118, stopping 76. Attempted, failed: Spirit Bond 3.6 s after the first big hit (cancelled)."
       },
       {
        "id": "x:446.1:RACK:Mesmer",
@@ -605,7 +602,7 @@
      "t0": 460,
      "t1": 497,
      "reads": "hdm has 6 in RACK's base at the base res (0 defending, 6 coming back): 6 stay; the danger spot: 6 of 6 past their res shrine, 2 NPCs hitting them, 318 damage a player in the minute before; nothing of his two factors against the stay (morale 185 over theirs, the stand held)",
-     "context": "hdm killed with 100% of its spikes, 46 damage a living player a 10 s; RACK made no spike, 0 damage a living player a 10 s",
+     "context": "hdm killed with 1 of its 1 spike, 46 damage a living player a 10 s; RACK made no spike, 0 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:464.8:RACK:8 Monk",
@@ -617,8 +614,8 @@
        "faults": 1,
        "lines": [
         "7:44 RACK's 8 Monk dies to a spike: 821 in 5.6 s; 694 inside 3 s. Missed: prots.",
-        "Sum: 498 health of 498; 691 landed (691 in hits); 295 healed; 102 less than the parts give.",
-        "Missed Prot: 7 Monk available to cast, Guardian, Shield Guardian ready, sufficient energy (50 to 60). Guardian would have stopped 116 damage (at the usual rank, 12); whether that would have saved him is not told: the sum does not balance; Shield Guardian would have stopped 33 damage and healed 32 (at the usual rank, 13); whether that would have saved him is not told: the sum does not balance.",
+        "Sum: 468 health of 468; 821 landed (821 in hits); 295 healed.",
+        "Missed Prot: 7 Monk available to cast, Guardian, Shield Guardian ready, sufficient energy (50 to 60). Guardian would have stopped 116 damage (at the usual rank, 12) and saved the spike if cast within 1.4 s of the first big hit; Shield Guardian would have stopped 33 damage and healed 32 (at the usual rank, 13) and saved the spike if cast within 1.8 s of the first big hit.",
         "Success: 8 Monk cast Reversal of Fortune 1.5 s before the first big hit, healing for 42. 8 Monk cast Blessed Light during the spike window, healing for 147.",
         "Success: 7 Monk cast Healing Burst during the spike window, healing for 148."
        ],
@@ -626,7 +623,7 @@
         "6:30 to 7:46: hdm up on numbers in the main fight (6 v 5, RACK's pit; then 6 v 2 from 7:34), from player...",
         "0:22 to 8:08: RACK's split by the back door: two players (Dervish, Ritualist) against 2 defending (8 Mon..."
        ],
-       "text": "7:44 RACK's 8 Monk dies to a spike: 821 in 5.6 s; 694 inside 3 s. Missed: prots. Sum: 498 health of 498; 691 landed (691 in hits); 295 healed; 102 less than the parts give. Missed Prot: 7 Monk available to cast, Guardian, Shield Guardian ready, sufficient energy (50 to 60). Guardian would have stopped 116 damage (at the usual rank, 12); whether that would have saved him is not told: the sum does not balance; Shield Guardian would have stopped 33 damage and healed 32 (at the usual rank, 13); whether that would have saved him is not told: the sum does not balance. Success: 8 Monk cast Reversal of Fortune 1.5 s before the first big hit, healing for 42. 8 Monk cast Blessed Light during the spike window, healing for 147. Success: 7 Monk cast Healing Burst during the spike window, healing for 148."
+       "text": "7:44 RACK's 8 Monk dies to a spike: 821 in 5.6 s; 694 inside 3 s. Missed: prots. Sum: 468 health of 468; 821 landed (821 in hits); 295 healed. Missed Prot: 7 Monk available to cast, Guardian, Shield Guardian ready, sufficient energy (50 to 60). Guardian would have stopped 116 damage (at the usual rank, 12) and saved the spike if cast within 1.4 s of the first big hit; Shield Guardian would have stopped 33 damage and healed 32 (at the usual rank, 13) and saved the spike if cast within 1.8 s of the first big hit. Success: 8 Monk cast Reversal of Fortune 1.5 s before the first big hit, healing for 42. 8 Monk cast Blessed Light during the spike window, healing for 147. Success: 7 Monk cast Healing Burst during the spike window, healing for 148."
       },
       {
        "id": "x:464.9:RACK:7 Monk",
@@ -661,7 +658,7 @@
    ],
    "map": "Corrupted Isle",
    "date": "2026-09-19",
-   "deaths": 21,
+   "deaths": 19,
    "with_faults": 11,
    "groups": [
     {
@@ -669,7 +666,7 @@
      "t0": 68,
      "t1": 128,
      "reads": "NwAy is held in its own base or pit by Men's main team (pit NPCs alive at 1:08: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; base res in 52 s)",
-     "context": "NwAy made no spike, 80 damage a living player a 10 s; Men killed with 0% of its spikes, 37 damage a living player a 10 s",
+     "context": "NwAy made no spike, 80 damage a living player a 10 s; Men killed with 0 of its 2 spikes, 37 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:124.5:Men:Hammer",
@@ -696,7 +693,7 @@
      "t0": 236,
      "t1": 281,
      "reads": "Men's boost is 30 s away; NwAy: no runner; the rest stay on the enemy's side",
-     "context": "NwAy made no spike, 50 damage a living player a 10 s; Men killed with 0% of its spikes, 111 damage a living player a 10 s",
+     "context": "NwAy made no spike, 50 damage a living player a 10 s; Men killed with 1 of its 2 spikes, 111 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:254.8:NwAy:7 Monk",
@@ -732,7 +729,7 @@
        "faults": 1,
        "lines": [
         "4:35 NwAy's Stand Mes dies with no spike on him, kept at or under 225 health from 4:33: 348 landed in 2.7 s. Missed: prots, a cast into a ready interrupt.",
-        "Sum: 113 health of 490; 348 landed (347 in hits, 1 in degen); 141 healed.",
+        "Sum: 225 health of 490; 459 landed (458 in hits, 1 in degen); 141 healed.",
         "Enemy good play: the Stand Mes 1 stopped 7 Monk's Healing Burst with Power Drain 2.5 s after its start.",
         "Stripped: Air of Disenchantment took Patient Spirit off him 2.2 s after its start.",
         "Missed Prot: 7 Monk available to cast, Shield Guardian ready, sufficient energy (36 to 54). Shield Guardian would have stopped 29 damage and healed 17; whether that would have saved him is not told: the sum does not balance.",
@@ -745,7 +742,7 @@
         "4:32 to 6:12: Men up on numbers in the main fight (5 v 3, the greater stand area; then 7 v 6 from 4:50; ...",
         "4:22 to 11:16: NwAy's split by the front door: one player (Dervish) against 1 defending (8 Monk); numbers..."
        ],
-       "text": "4:35 NwAy's Stand Mes dies with no spike on him, kept at or under 225 health from 4:33: 348 landed in 2.7 s. Missed: prots, a cast into a ready interrupt. Sum: 113 health of 490; 348 landed (347 in hits, 1 in degen); 141 healed. Enemy good play: the Stand Mes 1 stopped 7 Monk's Healing Burst with Power Drain 2.5 s after its start. Stripped: Air of Disenchantment took Patient Spirit off him 2.2 s after its start. Missed Prot: 7 Monk available to cast, Shield Guardian ready, sufficient energy (36 to 54). Shield Guardian would have stopped 29 damage and healed 17; whether that would have saved him is not told: the sum does not balance. Cast into a ready interrupt inside this kill attempt: 4:35 NwAy's 7 Monk cast Healing Burst on Stand Mes into a ready interrupt and was interrupted: Men Stand Mes 1 had Power Drain ready and in range when the cast began. Success: Prot cast Guardian 1.2 s before its start, healing for 35, blocking nothing. Success: 7 Monk cast Signet of Rejuvenation 0.8 s before its start, healing for 71. 7 Monk cast Patient Spirit 1.5 s after its start, healing for 35. Attempted, failed: Healing Burst 2.5 s after its start (interrupted)."
+       "text": "4:35 NwAy's Stand Mes dies with no spike on him, kept at or under 225 health from 4:33: 348 landed in 2.7 s. Missed: prots, a cast into a ready interrupt. Sum: 225 health of 490; 459 landed (458 in hits, 1 in degen); 141 healed. Enemy good play: the Stand Mes 1 stopped 7 Monk's Healing Burst with Power Drain 2.5 s after its start. Stripped: Air of Disenchantment took Patient Spirit off him 2.2 s after its start. Missed Prot: 7 Monk available to cast, Shield Guardian ready, sufficient energy (36 to 54). Shield Guardian would have stopped 29 damage and healed 17; whether that would have saved him is not told: the sum does not balance. Cast into a ready interrupt inside this kill attempt: 4:35 NwAy's 7 Monk cast Healing Burst on Stand Mes into a ready interrupt and was interrupted: Men Stand Mes 1 had Power Drain ready and in range when the cast began. Success: Prot cast Guardian 1.2 s before its start, healing for 35, blocking nothing. Success: 7 Monk cast Signet of Rejuvenation 0.8 s before its start, healing for 71. 7 Monk cast Patient Spirit 1.5 s after its start, healing for 35. Attempted, failed: Healing Burst 2.5 s after its start (interrupted)."
       }
      ]
     },
@@ -754,7 +751,7 @@
      "t0": 272,
      "t1": 372,
      "reads": "Men up on numbers in the main fight (5 v 3, the greater stand area; then 7 v 6 from 4:50; then 7 v 5 from 5:16; then 6 v 4 from 5:40), from players split elsewhere; Men: push up (push up to their front door) | NwAy: retreat down the ladder (fall back into the base)",
-     "context": "Men killed with 100% of its spikes, 59 damage a living player a 10 s; NwAy made no spike, 14 damage a living player a 10 s",
+     "context": "Men killed with 1 of its 2 spikes, 59 damage a living player a 10 s; NwAy killed with 0 of its 1 spike, 14 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:315.2:NwAy:Mes/A",
@@ -787,7 +784,7 @@
      "t0": 262,
      "t1": 676,
      "reads": "NwAy's split by the front door: one player (Dervish) against 1 defending (8 Monk); numbers along the way: 4 v 3 from 4:22, 1 v 1 from 4:54, 2 v 1 from 5:50, 4 v 3 from 6:10, 4 v 4 from 6:46, 1 v 1 from 8:00, 2 v 1 from 8:54, 2 v 2 from 9:34. Who came and went, each a decision of its own: Mes/A, Hammer, 8 Monk (NwAy) leave the split at 4:54; Prot, Hammer (Men) leave the defence at 4:54; Hammer (NwAy) joins the split at 5:50; 8 Monk, Mes/A (NwAy) join the split at 6:10; Hammer, Mes/A (Men) join the defence at 6:10; Prot (Men) joins the defence at 6:46; Hammer, Mes/A, 8 Monk (NwAy) leave the split at 8:00; Hammer, Mes/A, Prot (Men) leave the defence at 8:00; Hammer (NwAy) joins the split at 8:54; Prot (Men) joins the defence at 9:34",
-     "context": "NwAy made no spike, 21 damage a living player a 10 s; Men made no spike, 3 damage a living player a 10 s",
+     "context": "NwAy killed with 2 of its 4 spikes, 21 damage a living player a 10 s; Men killed with 5 of its 14 spikes, 3 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:480.5:NwAy:Stand Mes",
@@ -814,7 +811,7 @@
      "t0": 498,
      "t1": 522,
      "reads": "NwAy single run (Hammer); Men stays",
-     "context": "Men killed with 50% of its spikes, 120 damage a living player a 10 s; NwAy made no spike, 41 damage a living player a 10 s",
+     "context": "Men killed with 1 of its 2 spikes, 120 damage a living player a 10 s; NwAy made no spike, 41 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:518.0:NwAy:Stand Mes",
@@ -865,7 +862,7 @@
      "t0": 520,
      "t1": 600,
      "reads": "NwAy is held in its own base or pit by Men's main team (pit NPCs alive at 8:40: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; lost while held: the Bodyguard at 9:53; base res in 80 s)",
-     "context": "NwAy made no spike, 43 damage a living player a 10 s; Men killed with 100% of its spikes, 72 damage a living player a 10 s",
+     "context": "NwAy made no spike, 43 damage a living player a 10 s; Men killed with 2 of its 4 spikes, 72 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:560.0:NwAy:7 Monk",
@@ -920,7 +917,7 @@
      "t0": 580,
      "t1": 630,
      "reads": "Men has 6 in NwAy's base at the base res (1 defending, 5 coming back): 6 stay; the danger spot: 6 of 6 past their res shrine, 5 NPCs hitting them, 366 damage a player in the minute before; against the stay: the stand not held; for it: morale 185 over theirs",
-     "context": "Men made no spike, 49 damage a living player a 10 s; NwAy made no spike, 75 damage a living player a 10 s",
+     "context": "Men killed with 0 of its 1 spike, 49 damage a living player a 10 s; NwAy killed with 2 of its 3 spikes, 75 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:583.3:NwAy:8 Monk",
@@ -932,7 +929,7 @@
        "faults": 2,
        "lines": [
         "9:43 NwAy's 8 Monk dies with no spike on him, kept at or under 225 health from 9:42: 178 landed in 1.3 s. Missed: heals, prots.",
-        "Sum: 221 health of 460; 98 landed (87 in hits, 11 in degen); 40 stopped; 123 less than the parts give.",
+        "Sum: 308 health of 460; 187 landed (165 in hits, 22 in degen); 40 stopped; 121 less than the parts give.",
         "Context: 1 critical melee hit for 69 landed on him while he was moving.",
         "Missed Prot: 8 Monk himself available to cast, Reversal of Fortune ready, sufficient energy (47 to 47). Reversal of Fortune would have stopped 18 damage and healed 50; whether that would have saved him is not told: the sum does not balance.",
         "Missed Heal: 8 Monk himself available to cast, Healing Burst ready, sufficient energy (47 to 47). Healing Burst would have healed 140; whether that would have saved him is not told: the sum does not balance."
@@ -941,7 +938,7 @@
         "8:40 to 10:00: NwAy is held in its own base or pit by Men's main team (pit NPCs alive at 8:40: 2 of 2 kni...",
         "4:22 to 11:16: NwAy's split by the front door: one player (Dervish) against 1 defending (8 Monk); numbers..."
        ],
-       "text": "9:43 NwAy's 8 Monk dies with no spike on him, kept at or under 225 health from 9:42: 178 landed in 1.3 s. Missed: heals, prots. Sum: 221 health of 460; 98 landed (87 in hits, 11 in degen); 40 stopped; 123 less than the parts give. Context: 1 critical melee hit for 69 landed on him while he was moving. Missed Prot: 8 Monk himself available to cast, Reversal of Fortune ready, sufficient energy (47 to 47). Reversal of Fortune would have stopped 18 damage and healed 50; whether that would have saved him is not told: the sum does not balance. Missed Heal: 8 Monk himself available to cast, Healing Burst ready, sufficient energy (47 to 47). Healing Burst would have healed 140; whether that would have saved him is not told: the sum does not balance."
+       "text": "9:43 NwAy's 8 Monk dies with no spike on him, kept at or under 225 health from 9:42: 178 landed in 1.3 s. Missed: heals, prots. Sum: 308 health of 460; 187 landed (165 in hits, 22 in degen); 40 stopped; 121 less than the parts give. Context: 1 critical melee hit for 69 landed on him while he was moving. Missed Prot: 8 Monk himself available to cast, Reversal of Fortune ready, sufficient energy (47 to 47). Reversal of Fortune would have stopped 18 damage and healed 50; whether that would have saved him is not told: the sum does not balance. Missed Heal: 8 Monk himself available to cast, Healing Burst ready, sufficient energy (47 to 47). Healing Burst would have healed 140; whether that would have saved him is not told: the sum does not balance."
       }
      ]
     },
@@ -950,7 +947,7 @@
      "t0": 600,
      "t1": 636,
      "reads": "NwAy is held in its own base or pit by Men's main team (pit NPCs alive at 10:00: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard dead; base res in 120 s)",
-     "context": "NwAy made no spike, 75 damage a living player a 10 s; Men made no spike, 58 damage a living player a 10 s",
+     "context": "NwAy killed with 2 of its 3 spikes, 75 damage a living player a 10 s; Men killed with 0 of its 1 spike, 58 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:614.1:Men:Stand Mes 1",
@@ -1002,7 +999,7 @@
      "t0": 716,
      "t1": 750,
      "reads": "Men up on numbers in the main fight (6 v 5, Men's back door; then 6 v 4 from 12:08), from players split elsewhere; Men: push in | NwAy: retreat down the ladder (fall back into the base)",
-     "context": "Men made no spike, 60 damage a living player a 10 s; NwAy made no spike, 26 damage a living player a 10 s",
+     "context": "Men killed with 1 of its 2 spikes, 60 damage a living player a 10 s; NwAy made no spike, 26 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:726.0:NwAy:Stand Mes",
@@ -1031,7 +1028,7 @@
      "t0": 840,
      "t1": 924,
      "reads": "NwAy is held in its own base or pit by Men's main team (pit NPCs alive at 14:00: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard dead; base res in 120 s)",
-     "context": "NwAy made no spike, 4 damage a living player a 10 s; Men killed with 100% of its spikes, 108 damage a living player a 10 s",
+     "context": "NwAy made no spike, 4 damage a living player a 10 s; Men killed with 5 of its 8 spikes, 108 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:863.9:NwAy:Mes/A",
@@ -1062,7 +1059,7 @@
      "t0": 866,
      "t1": 924,
      "reads": "Men up on numbers in the main fight (6 v 5, NwAy's pit; then 5 v 3 from 14:42; then 5 v 2 from 14:56; then 6 v 1 from 15:12), from players split elsewhere; Men: stay (stay on the enemy's side); 4 damage against 3 monks",
-     "context": "Men killed with 100% of its spikes, 102 damage a living player a 10 s; NwAy made no spike, 0 damage a living player a 10 s",
+     "context": "Men killed with 4 of its 5 spikes, 102 damage a living player a 10 s; NwAy made no spike, 0 damage a living player a 10 s",
      "deaths": [
       {
        "id": "x:875.4:NwAy:Stand Mes",
@@ -1172,47 +1169,6 @@
         "14:16 to 15:50: NwAy's split by the back door: one player (Dervish) against 2 defending (Mes/A, 8 Monk); n..."
        ],
        "text": "15:23 NwAy's 8 Monk dies to a burst on a hurt player: 220 in 2.0 s, most of the 292 health he had; 236 inside 3 s. Nothing missed. Sum: 292 health of 573; 508 landed (351 in hits, 57 in degen, 100 from Deep Wound); 33 stopped; 132 healed. Shield set: double high held for 1.1 s of the 2.0 s burst. A shield would have stopped 20 damage; whether that would have saved him is not told: the sum does not balance. Success: 8 Monk cast Reversal of Fortune 2.8 s before the first big hit, healing for 32, stopping 33. No fault: 8 Monk's Healing Burst disabled by Signet of Humility."
-      }
-     ]
-    },
-    {
-     "n": 36,
-     "t0": 856,
-     "t1": 950,
-     "reads": "NwAy's split by the back door: one player (Dervish) against 2 defending (Mes/A, 8 Monk); numbers along the way: 2 v 2 from 14:16, 1 v 2 from 14:58; 2 (Mes/A, 8 Monk) against one player; numbers along the way: 2 v 2 from 14:16, 1 v 2 from 14:58: 8 Monk carries his flag for 22 s while defending. Who came and went, each a decision of its own: Hammer (NwAy) leaves the split at 14:58",
-     "context": "NwAy made no spike, 60 damage a living player a 10 s; Men made no spike, 26 damage a living player a 10 s",
-     "deaths": [
-      {
-       "id": "x:946.0:NwAy:Hammer",
-       "t": 946.0,
-       "first": 944.0,
-       "team": "NwAy",
-       "who": "Hammer",
-       "spike": false,
-       "faults": 0,
-       "lines": [
-        "15:46 NwAy's Hammer dies with no spike on him: 0 landed between 15:44 and his death.",
-        "The sum cannot be set out: he had 637 health of 637 and nothing landed on him in the replay's record, and gvg.report has no recap of the death (not seen by the observer, life stolen, his own sacrifice): the record does not say what killed him.",
-        "No fault: the record does not show what killed him."
-       ],
-       "also": [],
-       "text": "15:46 NwAy's Hammer dies with no spike on him: 0 landed between 15:44 and his death. The sum cannot be set out: he had 637 health of 637 and nothing landed on him in the replay's record, and gvg.report has no recap of the death (not seen by the observer, life stolen, his own sacrifice): the record does not say what killed him. No fault: the record does not show what killed him."
-      },
-      {
-       "id": "x:946.0:NwAy:Dervish",
-       "t": 946.0,
-       "first": 944.0,
-       "team": "NwAy",
-       "who": "Dervish",
-       "spike": false,
-       "faults": 0,
-       "lines": [
-        "15:46 NwAy's Dervish dies with no spike on him: 0 landed between 15:44 and his death.",
-        "The sum cannot be set out: he had 533 health of 533 and nothing landed on him in the replay's record, and gvg.report has no recap of the death (not seen by the observer, life stolen, his own sacrifice): the record does not say what killed him.",
-        "No fault: the record does not show what killed him."
-       ],
-       "also": [],
-       "text": "15:46 NwAy's Dervish dies with no spike on him: 0 landed between 15:44 and his death. The sum cannot be set out: he had 533 health of 533 and nothing landed on him in the replay's record, and gvg.report has no recap of the death (not seen by the observer, life stolen, his own sacrifice): the record does not say what killed him. No fault: the record does not show what killed him."
       }
      ]
     }
