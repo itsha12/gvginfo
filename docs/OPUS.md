@@ -226,6 +226,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - 2026-11-29, midday: match report edits at his word (`match-report` 345cbc3): a pact kill as one event, every fault in
   the summary, lines grey then green then red, moments fold, the clean view for a PDF. Splits, pushes and the opening
   on the report wait for Fable's cards (his word). The wiki button moved to Builds (`wiki-on-builds`, awaiting approval).
+- 2026-11-29, noon: the clean view's PDF laid out at his word (`match-report` 97f6fbe): page 1 everything before the
+  first key moment, smaller key moments kept whole by part, no caveat line, no other moments; player names stay (his word).
 - 2026-11-29, morning: the second trial read (held); its files to `bundle-4` (cf2e024) and main (d8bf5e8); the
   exporter's six changes (`match-report` 72a0e08); the readability test again (70% clean, does not pass).
 - 2026-11-29, early: the first trial read (run 46230542465, every gate held); Fable put its files on `bundle-4` (bb9116d).
