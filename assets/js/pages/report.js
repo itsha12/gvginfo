@@ -68,9 +68,9 @@ export async function renderReport(view, [rid] = []) {
     const lead1 = mo.lead_change == null ? null : +(mo.lead0 + mo.lead_change).toFixed(2);
     const leadTxt = (v) => (Math.abs(v) < 0.005 ? "level" : `${v > 0 ? mo.team : mo.foe} +${Math.abs(v).toFixed(2)}`);
     const stand = mo.stand.replace(/, boost in (\d+) s\./, ". Boost in $1 s.");
-    return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}">
-      <header><span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>
-        <b>${clock(mo.t)} · Flag: ${esc(mo.scenario)} · ${esc(mo.team)} decides</b></header>
+    return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}"><details class="rp-card-d" open>
+      <summary><header><span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>
+        <b>${clock(mo.t)} · Flag: ${esc(mo.scenario)} · ${esc(mo.team)} decides</b> <span class="muted">${esc(mo.team)} ${wp(mo.swing)}</span></header></summary>
       <p class="rp-lead">${esc(mo.event)}</p>
       <dl class="rp-dl">
         <dt>Flag situation</dt><dd>${/^Run again/.test(mo.stand) || !stand ? "" : esc(stand) + " "}${esc(mo.flags)}.</dd>
@@ -92,7 +92,7 @@ export async function renderReport(view, [rid] = []) {
         <ul class="rp-res">${mo.alts.map(([o, v, k]) => `<li>${esc(alt(o))} ${esc(v)} WP (${k} cases)</li>`).join("")}
           ${mo.alt_verdict ? `<li><b>${esc(verdict(mo.alt_verdict))}</b></li>` : ""}
           ${mo.verdict ? `<li>${esc(mo.team)}'s answer: <b>${esc(mo.verdict)}</b>.</li>` : ""}</ul></div>` : `<p class="muted small">${esc(mo.lines[4])}</p>`}
-    </article>`;
+    </details></article>`;
   };
 
   // the hall: gvg.report's walkable outline, the key moments where the deciding team stood, the deaths where they fell

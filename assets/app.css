@@ -405,3 +405,10 @@ tr.selected td { background: var(--accent-soft); }
 .rp-flash { animation: rp-flash 2s ease-out; }
 .rp-team { min-width: 0; overflow-x: auto; }
 @media (max-width: 700px) { .rp-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* a key moment folds to its heading line (open when the page opens) */
+.rp-card-d > summary { list-style: none; cursor: pointer; }
+.rp-card-d > summary::-webkit-details-marker { display: none; }
+.rp-card-d > summary header::after { content: "▾"; margin-left: .5em; color: #888; }
+.rp-card-d:not([open]) > summary header::after { content: "▸"; }
+.rp-card-d:not([open]) > summary header { margin-bottom: 0; }
