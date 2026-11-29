@@ -1,22 +1,22 @@
 {
- "attempts": 26944,
+ "attempts": 26900,
  "matches": 564,
  "cuts": {},
  "kinds": {
   "the attack's frontline snared": {
    "with": [
-    1724,
-    22.2
+    1721,
+    22.0
    ],
    "without": [
-    25220,
-    33.0
+    25179,
+    32.9
    ],
    "spikes_with": 947,
-   "difference": -12.28699038335393,
+   "difference": -12.267861082168306,
    "range": [
-    -14.280340008935834,
-    -10.20474608727355
+    -14.248909768384028,
+    -10.196010501861233
    ],
    "groups_right": [
     10,
@@ -32,9 +32,9 @@
  },
  "rows": {
   "flail": {
-   "rows": 413,
+   "rows": 410,
    "matches": 20,
-   "amount": 2242.1
+   "amount": 2160.9
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "cases": 2853,
+ "cases": 2852,
  "skipped": {
   "Shadow of Haste run (R-456)": 1455,
   "the opening (R-541)": 778,
@@ -7,11 +7,11 @@
   "nobody holds the stand": 18
  },
  "clocks": {
-  "from their set-off": 2018,
+  "from their set-off": 2017,
   "from our own cap": 835,
   "told by the hall's rule 5 s or more after the set-off": 420,
   "90 s window differs from the raw record": 0,
-  "filed under they hold the stand": 726,
+  "filed under they hold the stand": 725,
   "read as theirs, ours 3 s on": 110,
   "of them at our own cap": 20,
   "read as ours, theirs 3 s on": 26,
@@ -412,10 +412,10 @@
     "own boost": 11.76470588235294
    },
    "later than 90 s, or never": {
-    "cases": 128,
-    "their flag in": 36.71875,
+    "cases": 127,
+    "their flag in": 37.00787401574803,
     "their flag in, s": 73.0,
-    "our flag in": 44.53125,
+    "our flag in": 44.881889763779526,
     "our flag in, s": 195.0,
     "tally": {
      "60": -0.04614754098360657,

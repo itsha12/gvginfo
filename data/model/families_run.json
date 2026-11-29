@@ -1,11 +1,11 @@
 {
  "about": "The families job (tools/golden/families.sh run): every counted match read by the new engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The new families beside the old kinds\".",
- "commit": "5db24a4-dirty",
+ "commit": "d3c95b8-dirty",
  "branch": "bundle-4",
  "matches": 564,
  "moments": 26199,
  "errors": 0,
- "plays": 33106,
+ "plays": 33092,
  "key": {
   "line": "The review key: 323 classic, pass, 8 history, does not hold (reported; blocks nothing), 130 history, holds, 376 no check (not marked, or nothing to test), 23 none, holds, 27 visible, holds, 5 weak, holds",
   "classic_pass": 323,
@@ -20,116 +20,122 @@
  },
  "digest": {
   "lines": [
-   "564 matches compared (33,106 plays); 0 in this run and not in the digest, 0 in the digest and not in this run",
-   "plays differ in 0 matches; moments differ in 0"
+   "564 matches compared (33,092 plays); 0 in this run and not in the digest, 0 in the digest and not in this run",
+   "plays differ in 553 matches: 00331085 (36 to 36), 00cb0759 (20 to 20), 01b3c945 (22 to 22), 01c0b3c1 (8 to 8), 021c32e2 (35 to 35), 023475ba (85 to 85), 02380efc (111 to 111), 037870de (43 to 43), 03a87923 (27 to 27), 0426f3a7 (91 to 91), 04a72e8e (51 to 51), 04befe7e (32 to 32), 05d64802 (41 to 41), 0625a9e9 (99 to 99), 06acd6d9 (14 to 14), 075cee4a (20 to 20), 07b6b99a (138 to 138), 0881f8b3 (61 to 61), 08ae81ba (54 to 54), 08b9b22b (23 to 23); moments differ in 298: 00cb0759, 01c0b3c1, 021c32e2, 02380efc, 037870de, 0426f3a7, 04befe7e, 05d64802, 0625a9e9, 08ae81ba, 08b9b22b, 090b0068, 09d2abcb, 0ac3b55c, 0c702715, 0dfb1709, 0e1f8299, 0e2a7988, 0e72cb3c, 0f3c18b0"
   ],
-  "agrees": true
+  "agrees": false,
+  "made_again": true
  },
  "gates_failed": [],
  "steps": {
   "moments": {
    "ended": 0,
-   "seconds": 1815,
+   "seconds": 1257,
    "gb": 0.4
   },
   "key": {
    "ended": 0,
-   "seconds": 12,
+   "seconds": 11,
    "gb": 3.4
   },
   "truths": {
    "ended": 0,
-   "seconds": 21,
+   "seconds": 18,
    "gb": 3.4
   },
   "digest": {
+   "ended": 1,
+   "seconds": 20,
+   "gb": 3.4
+  },
+  "digest-make": {
    "ended": 0,
-   "seconds": 24,
+   "seconds": 20,
    "gb": 3.4
   },
   "ladder": {
    "ended": 0,
-   "seconds": 50,
+   "seconds": 46,
    "gb": 3.5
   },
   "test": {
    "ended": 0,
-   "seconds": 97,
+   "seconds": 96,
    "gb": 3.5
   },
   "numbers": {
    "ended": 0,
-   "seconds": 68,
+   "seconds": 61,
    "gb": 3.5
   },
   "main-fight": {
    "ended": 0,
-   "seconds": 75,
+   "seconds": 66,
    "gb": 3.5
   },
   "splits": {
    "ended": 0,
-   "seconds": 74,
+   "seconds": 67,
    "gb": 3.5
   },
   "pushes": {
    "ended": 0,
-   "seconds": 62,
+   "seconds": 56,
    "gb": 3.5
   },
   "held": {
    "ended": 0,
-   "seconds": 64,
+   "seconds": 56,
    "gb": 3.5
   },
   "res": {
    "ended": 0,
-   "seconds": 64,
+   "seconds": 57,
    "gb": 3.5
   },
   "opening": {
    "ended": 0,
-   "seconds": 75,
+   "seconds": 64,
    "gb": 3.5
   },
   "handoff": {
    "ended": 0,
-   "seconds": 66,
+   "seconds": 59,
    "gb": 3.5
   },
   "split-at-all": {
    "ended": 0,
-   "seconds": 66,
+   "seconds": 63,
    "gb": 3.5
   },
   "energy": {
    "ended": 0,
-   "seconds": 62,
+   "seconds": 59,
    "gb": 3.5
   },
   "excuse": {
    "ended": 0,
-   "seconds": 19,
+   "seconds": 12,
    "gb": 3.5
   },
   "positions": {
    "ended": 0,
-   "seconds": 26,
-   "gb": 3.5
-  },
-  "pressure": {
-   "ended": 0,
-   "seconds": 617,
-   "gb": 3.6
-  },
-  "attempts": {
-   "ended": 0,
-   "seconds": 43,
+   "seconds": 19,
    "gb": 3.5
   },
   "execution": {
    "ended": 0,
-   "seconds": 1648,
+   "seconds": 1208,
+   "gb": 3.5
+  },
+  "pressure": {
+   "ended": 0,
+   "seconds": 452,
+   "gb": 3.5
+  },
+  "attempts": {
+   "ended": 0,
+   "seconds": 33,
    "gb": 3.5
   }
  }

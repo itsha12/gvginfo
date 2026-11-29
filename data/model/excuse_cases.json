@@ -1,40 +1,40 @@
 {
  "deaths": {
-  "read": 9833,
-  "with a monk in the fight": 7494,
-  "no monk in the fight": 2339,
+  "read": 9180,
+  "with a monk in the fight": 7319,
+  "no monk in the fight": 1861,
   "every monk in the fight out": {
-   "deaths": 81,
-   "share": 0.010808646917534028,
-   "matches": 64
+   "deaths": 78,
+   "share": 0.010657193605683837,
+   "matches": 61
   },
   "some of them out, not all": {
-   "deaths": 288,
-   "share": 0.03843074459567654,
+   "deaths": 289,
+   "share": 0.03948626861593114,
    "matches": 141
   },
   "none out, one or more possibly out": {
    "deaths": 157,
-   "share": 0.02095009340805978,
+   "share": 0.02145101789862003,
    "matches": 87
   },
   "none out": {
-   "deaths": 6968,
-   "share": 0.9298105150787297,
+   "deaths": 6795,
+   "share": 0.9284055198797649,
    "matches": 544
   },
-  "monks read at a death": 15124,
-  "of them out": 0.025588468659084897
+  "monks read at a death": 14885,
+  "of them out": 0.02586496472959355
  },
  "accounts": {
   "out at the death": {
-   "monks": 384,
-   "from": 43.54713541666666,
-   "to": 10.620312499999999,
-   "spent": 88.26822916666667,
-   "taken": 3.5502604166666667,
-   "unsure": 1.6361979166666665,
-   "came_back": 58.89166666666667
+   "monks": 382,
+   "from": 43.5390052356021,
+   "to": 10.651832460732985,
+   "spent": 88.18062827225131,
+   "taken": 3.5479057591623033,
+   "unsure": 1.6238219895287958,
+   "came_back": 58.841361256544495
   },
   "possibly out": {
    "monks": 171,
@@ -46,39 +46,39 @@
    "came_back": 68.93625730994154
   },
   "not out": {
-   "monks": 14143,
-   "from": 55.13832991585944,
-   "to": 50.13935515802871,
-   "spent": 70.98600014141272,
-   "taken": 3.3105988828395674,
-   "unsure": 1.4338400622215937,
-   "came_back": 69.29762426642155
+   "monks": 13937,
+   "from": 55.19985649709407,
+   "to": 50.052751668221276,
+   "spent": 71.29618999784746,
+   "taken": 3.3427064648059126,
+   "unsure": 1.4485398579321231,
+   "came_back": 69.49179163378058
   },
-  "out monks with 20 or more taken in the minute": 0.044270833333333336
+  "out monks with 20 or more taken in the minute": 0.04450261780104712
  },
  "denial in those minutes": {
-  "Malaise": 0.01720939633039642,
-  "Energy Surge": 0.3223960282314151,
-  "Mind Wrack": 0.10697841021197589,
-  "Shame": 0.15034208677938174,
-  "Energy Burn": 0.20978854454532206,
-  "Power Leak": 0.19224496575130048,
-  "Guilt": 0.001040568150210016
+  "Malaise": 0.017139684404496574,
+  "Energy Surge": 0.32314340202618497,
+  "Mind Wrack": 0.10696209152430551,
+  "Shame": 0.14942907952652648,
+  "Energy Burn": 0.2093375069403655,
+  "Power Leak": 0.19294215155343505,
+  "Guilt": 0.0010460840246875845
  },
  "kill jobs": {
   "did not kill": {
-   "plays": 2358,
-   "with midline read": 2179,
-   "one or more out": 0.0009178522257916476,
-   "out a second or more": 0.009637448370812299,
-   "lowest midline player": 46.11128958237724
+   "plays": 2362,
+   "with midline read": 2183,
+   "one or more out": 0.001374255611543747,
+   "out a second or more": 0.010535959688502062,
+   "lowest midline player": 46.07008703618873
   },
   "killed": {
-   "plays": 957,
-   "with midline read": 919,
-   "one or more out": 0.004352557127312296,
-   "out a second or more": 0.042437431991294884,
-   "lowest midline player": 37.23035908596301
+   "plays": 953,
+   "with midline read": 915,
+   "one or more out": 0.003278688524590164,
+   "out a second or more": 0.040437158469945354,
+   "lowest midline player": 37.289836065573766
   }
  },
  "moments": {
@@ -141,6 +141,11 @@
     "rid": "70134991-57bc-5b1d-a499-e6d242bb35af",
     "t": 1346,
     "sentence": "22:26 to 23:11 DUM does not kill: Necromancer was out for 28 of 46 s (lowest 2; over the 60 s before he went from 49 to 2: spent 100 on casts, had 0 taken, and 53 came back); the other 2 midline were not out."
+   },
+   {
+    "rid": "90f6bf08-15cd-5e38-aa98-23e1837b79e0",
+    "t": 480,
+    "sentence": "8:00 to 8:45 Chew does not kill: Water Ele was out for 22 of 44 s (lowest 0; the minute before is not read); the other 2 midline were not out."
    },
    {
     "rid": "d26a7f5c-428f-5b34-a25c-11b4dcb407be",
