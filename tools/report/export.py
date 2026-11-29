@@ -154,14 +154,16 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
                        "chance": None if before is None or after is None else [before, after, round(after - before, 1)]})
     deaths.sort(key=lambda d: d["t"])
     for d in deaths: d["faults"] = sum(1 for k, _ in d["lines"] if k == "miss")     # the fault lines the report shows, not the record's own list
-    # a pact kill (a player resurrected by Death Pact Signet dies, and the caster with him): one event on the page, told on the death that caused it, with
-    # both deaths' change in win chance added (each is priced alone, from the same position); the pact death keeps its own entry, marked `with`, for the counts
+    # a pact kill (a player resurrected by Death Pact Signet dies, and the caster with him): one event on the page, told on the death that caused it; the pact
+    # death keeps its own entry, marked `with`, for the counts. Their change in win chance: where both carry the same reading (the win chance read after the
+    # second at which both are dead, as the series shows it) it is that one reading, not the two added; only two readings that differ are added
     for i, d in enumerate(deaths):
         if not d["pact"]: continue
         j = next((j for j, e in enumerate(deaths) if j != i and e["team"] == d["team"] and e["who"] == d["pact"] and abs(e["t"] - d["t"]) < 0.6), None)
         if j is None: raise SystemExit(f"{rid[:8]} {clock(d['t'])} {d['team']}'s {d['who']}: a pact kill whose {d['pact']} is not among the deaths (R-460)")
         d["with"] = j; deaths[j].setdefault("pact_deaths", []).append(i)
         if d["chance"] and deaths[j]["chance"]:
+            if d["chance"] == deaths[j]["chance"]: deaths[j]["chance_all"] = list(deaths[j]["chance"]); continue
             b, a = deaths[j]["chance"][0], deaths[j]["chance"][1] + d["chance"][2]
             deaths[j]["chance_all"] = [b, round(a, 1), round(a - b, 1)]
 
@@ -195,7 +197,7 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
     return {"rid": rid, "map": m["map"], "map_id": rp["meta"].get("map_id"), "occ": m.get("occ"), "date": m["date"], "dur": m["dur"],
             "result": f"{winner} won {ending}" if winner else "No result recorded",
             "teams": [{"tag": t["tag"], "guild": t["guild"], "won": t["won"], "deaths": sum(1 for d in deaths if d["team"] == t["tag"]), "side": side.get(t["tag"]),
-                       "players": [{"pos": p["pos"], "name": p["n"], "build": p.get("build"), "p": p["p"], "s": p["s"], "bar": p["bar"],
+                       "players": [{"pos": p["pos"], "name": p["n"], "build": own_build(p), "p": p["p"], "s": p["s"], "bar": p["bar"],
                                     "deaths": sum(1 for d in deaths if d["team"] == t["tag"] and d["name"] == p["n"])}
                                    for p in sorted(t["players"], key=lambda p: p["pos"])]} for t in m["teams"]],
             "start_chance": flip(wc["team"], wc.get("start")), "series": series, "moments": moments, "deaths": deaths,
@@ -216,6 +218,16 @@ VERDICT = {}                                             # cases.VERDICT_WORDS, 
 MISSED_WORDS = (("Missed Deep Wound:", "Deep Wound removal"), ("Missed Prot:", "prots"), ("Late Prot", "prots"), ("Missed Heal:", "heals"), ("Late Heal", "heals"),
                 ("Missed Interrupt:", "interrupts"), ("Shield set:", "shield set"), ("Trigger Fault:", "trigger fault"), ("Positioning:", "positioning"),
                 ("Cast into a ready interrupt", "cast into an interrupt"))
+ABBR = {"Warrior": "W", "Ranger": "R", "Monk": "Mo", "Necromancer": "N", "Mesmer": "Me", "Elementalist": "E", "Assassin": "A",
+        "Ritualist": "Rt", "Paragon": "P", "Dervish": "D"}
+def own_build(p):
+    """The site's build label is the build family's ("Blessed Light Mo/A"); the professions at its end are put to the player's own, as the record
+    has them (a Mo/W playing the family's bar is "Blessed Light Mo/W"). No label: none, as before."""
+    b = p.get("build")
+    if not b: return b
+    own = f"{ABBR.get(p.get('p'), p.get('p') or '?')}/{ABBR.get(p.get('s'), p.get('s') or '?')}" if p.get("s") else ABBR.get(p.get("p"), p.get("p"))
+    return re.sub(r" [A-Z][a-z]?(/[A-Z][a-z]?)?$", " " + own, b) if re.search(r" [A-Z][a-z]?(/[A-Z][a-z]?)?$", b) else b
+
 def missed_of(lines, kinds):
     out = []
     for l, k in zip(lines, kinds):
