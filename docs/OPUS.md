@@ -22,7 +22,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
 - The exporter run again on a plays file of fd84362 (`moments.py all` in the chat, 524 matches, 0 errors; the third
   trial's winchance): `reports` 0951ca1, 519 files; it now calls `CS.card` with `B, CS.runners(C, M), D` and carries
-  the chance at 0:00 and `no_second` (`match-report` fd3135e). Its changes since 72a0e08 are worth a look beside the merge.
+  the chance at 0:00 and `no_second` (`match-report` fd3135e, now 1773a85 after the rebase). Its changes since 72a0e08 (now 53102bd) are worth a look beside the merge.
 - The clean-up drafts for your check, nothing in place (R-870, R-871; each says its check and what it reworded):
   `docs/opus/claude-md-draft.md` with `data-reference-draft.md` and `claude-md-draft-notes.md` (7,939 characters;
   the notes' index for its head; two lines you may want back); `register-draft.md` (35 lines, 70,080 to 41,997);
@@ -57,9 +57,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
      monks stopped, every prot, heal and interrupt ready with energy, what each would have done and the latest start
      that saves). Each death's change in win chance comes from `cases.py winchance` (run at ccd0a55, not kept): run it
      with every full run from now on (see "Queued"). Fable reviews the exporter once, at the close.
-  3. The page onto main with the close's merge, before or alongside the first Train batch. The Match report buttons
-     are already on every match row and open `#/report/<match id>`, for now a "not built yet" page (`home.js`
-     `renderReportPending`); the real page takes that route over.
+  3. The page onto main with the close's merge, before or alongside the first Train batch (R-846). `match-report`
+     (5d9771f, rebased on main 1cfe245) merges cleanly; on it the real page has the route and `renderReportPending`
+     is gone. Rebase again if main changes `app.js`, `home.js` or `app.css` before the merge.
 
 ## Ground rules for Opus
 - Never edit: engine files on `bundle-4`, HANDOFF.md, RULINGS.md, DEFINITIONS.md, CHANGELOG.md, ENGINE_NOTES.md,
@@ -255,6 +255,12 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-29, before midnight: `match-report` rebased on main 1cfe245 (fae6b19 is now 5d9771f; 9 commits, the same
+  changes under new ids: 72a0e08 is 53102bd, fd3135e 1773a85). The one conflict, the routes line of `app.js`: main's,
+  with `report: renderReport`, no `knowledge:` route; nothing imports `renderKnowledge` or `renderReportPending`.
+  Checked in Chrome: Men v Crew's report, both buttons (Recent matches, a guild's results), the clean view and its PDF,
+  every tab, no Mechanics tab, no script error. `merge-tree` of origin/main and origin/match-report: no conflict. Not
+  merged (R-846). HANDOFF's "For Opus" read at 1cfe245: Fable's sixth pass not in yet, the exporter not run.
 - 2026-11-29, late night: the readability test again, narrow, no engine run (main 6066c42): passes on the fifth pass's
   words, four small faults for Fable; the report's opening `t1` fixed (`match-report` fae6b19, effective at its next run).
 - 2026-11-29, night: the exporter run again on a plays file of fd84362 (`reports` 0951ca1; `match-report` fd3135e); the
