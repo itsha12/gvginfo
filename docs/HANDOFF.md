@@ -51,7 +51,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 - Ruled (R-894): Discovery is built again on the families once new training batches are in, its design put to him
   first (REDESIGN.md, "What waits", 8); what the new engine lacks of the old map waits there too (9 to 11).
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
-  `wiki-on-builds`, `retire-old-kinds`, `baseline-2026-11-15` ((c) is done). `trial-output` stays (the workflow
+  `wiki-on-builds`, `baseline-2026-11-15` ((c) is done; its own branch was never pushed). `trial-output` stays (the workflow
   writes it); `archive-old-engine` stays (the one copy).
 - Held for family 4 (R-889), not built: the tally fix; the missed heal at later starts; the cards' times; the four
   readings for want of a record (REDESIGN.md, "Family 4"; R-874 to R-882). At every batch's report: "What waits".
