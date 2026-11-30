@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-30, late morning, a new chat (Fable): the Node 24 actions on the five small workflows (no engine change)
+- The versions checked at each tag's `action.yml`: Node 24 from `checkout@v5`, `setup-node@v5`, `setup-python@v6`, `upload-artifact@v6`, `download-artifact@v7`. Taken: the newest majors (`checkout@v7`, `setup-node@v7`; for the Train batch later `setup-python@v7`, `upload-artifact@v7`, `download-artifact@v8`). Notes 37, "The Node 24 actions": what each major changed and why it does not touch us.
+- In place (main 5473043): "Fetch replays", "Sync", "Update matches", "Probe", "Update skills". The one small run: "Fetch replays" with nothing requested, run 46454032929, 24 s, nothing stored, no Node 20 warning.
+- `train-batch.yml` left alone: a trial tries the families job only and the retirement's change to `shard` to `finish` has not run. Put to him: one full run with "add batch" = no first, or both changes at once (HANDOFF, "Open", 2).
+
 ## 2026-11-30, a new chat: (c), the old decision kinds retired (branch `retire-old-kinds`, merged into main; R-894; no reading changes)
 - His word (R-894): proceed as recommended, but both prices of the families stay (amends R-858); Claude merges once the gates hold. Discovery retires and is built again on the families later (REDESIGN.md, "What waits", 8).
 - Removed, with one copy on the branch `archive-old-engine` (bf9d490, R-865): fifteen modules (`decisions`, `usual`, `advice`, `tq`, `causalchain`, `why`, `causal_map`, `discover`, `catalogue`, `behaviour`, `learnednodes`, `lnrows`, `values`, `snapshot`, `library`), three node models of `nodes.py`, the Discovery workflow, `pages_off.py`, the Train batch's `rows` jobs, `tqs` and `blind`, the old data files, `meta.js`, `templates.js`.

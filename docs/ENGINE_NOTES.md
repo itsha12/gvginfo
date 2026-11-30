@@ -1162,6 +1162,19 @@ index pointing here. Read the section for a reading before changing it, and keep
   by where it lands (R-288). Each is an item of REDESIGN.md, "What waits" (9 to 11).
   **Left for after it:** the Node 24 actions (one small run), then the faster runs (R-872), never two workflow
   changes tried at once; the opening's "hand it on or keep it"; the drafts in `docs/opus/`.
+  **The Node 24 actions (2026-11-30, main 5473043).** Checked at each tag's `action.yml` (`using: node24`): `checkout` from v5,
+  `setup-node` from v5, `setup-python` from v6, `upload-artifact` from v6, `download-artifact` from v7. Taken: the newest major of each, all
+  four months old or more (`checkout@v7` June 2026, `setup-node@v7` and `setup-python@v7` July, `upload-artifact@v7` and `download-artifact@v8`
+  February). What changed on the way and why none of it touches these workflows: `setup-node` v5 and v6 cache by themselves only when
+  `package.json` names a package manager (ours does not) and v7 drops a dummy token used only with `registry-url` (not set); `checkout` v6 keeps
+  the credentials in a file of their own (a later `git push` works as before; tried by nothing yet, since the trial run had nothing to push from
+  the checkout) and v7 refuses a fork's pull request under two triggers we do not use; `upload-artifact` v7 adds `archive` (default as before);
+  `download-artifact` v5 changed the path only for a download by id (ours are by name or pattern) and v8 FAILS on a digest mismatch where v4
+  warned (wanted: fail loudly, R-460) and leaves a file that is not a zip as it is. In place on the five small workflows (`checkout`,
+  `setup-node`); "Fetch replays" with nothing requested passed (run 46454032929: 24 s, "Stored 0 new replays", runner 2.338.2, no warning).
+  NOT in place on `train-batch.yml`: a trial runs the families job only, so its `shard` to `finish` jobs (where the artifacts are joined by
+  pattern) are tried by a full run alone, and the retirement's change to those jobs has not run yet. The first push from a `checkout@v7`
+  checkout will be the next "Update matches", "Sync" or "Update skills" run that has something to commit: look at it.
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md

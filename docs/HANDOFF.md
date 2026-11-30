@@ -10,7 +10,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > Attach my repo itsha12/gvginfo with push access, clone it, read docs/HANDOFF.md (CLAUDE.md is loaded automatically),
 > then carry on with "Next".
 
-## State (2026-11-30, midday: rulings to R-894; (c) IS DONE, THE OLD ENGINE IS RETIRED)
+## State (2026-11-30, late morning: rulings to R-894; (c) IS DONE; NODE 24 ON THE FIVE SMALL WORKFLOWS)
 - The old decision kinds, node models, causal map, chains, Discovery, behaviour clusters, values, TQs and snapshot are
   off main (R-893, R-894; notes 37, its last item "(c) done"): fifteen modules, their data files, the Discovery
   workflow, the Train batch's `rows`, TQ and blind stages. One copy: the branch `archive-old-engine` (bf9d490, R-865).
@@ -26,16 +26,17 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
   rows, 15 of 15 truths. Of sixty held-out tests: the stand-in 14 better, 25 no clear difference, 1 worse, 20 too few;
   the win model's prices 11, 28, 1, 20. Worse on both: the opening's "hand it on or keep it" at 8:00 (-10.2; 92 cases).
 - Off the tactics page (R-873): fifteen figures of the modules that are gone; his lines and all 240 ids untouched.
-- Found, NOT in place, for family 4's change (R-889): the flag tally counts one runner twice (R-408; notes 22); a
-  missed heal is judged at the monk's first chance only (notes 44, last item). R-890: a card's times, from a check.
+- Node 24 actions (main 5473043; notes 37, "The Node 24 actions"): `checkout@v7` and `setup-node@v7` on the five
+  small workflows; "Fetch replays" with nothing requested passed (run 46454032929, 24 s, nothing stored, no Node 20
+  warning). `train-batch.yml` NOT changed (still `checkout@v4`, `setup-python@v5`, the artifact pair `@v4`).
 
 ## Next
 1. His marks, on the site (Model, Game review): the Flag advice cards (45 of 61 ask to be marked again; 13 of the 63
    are Run again, R-856: his spot by spot) and the Execution rows of the three games (in new words). In his own time.
-2. Fable: the Node 24 actions (`docs/OPUS.md`, "For Fable", its last item: check the versions first, then one small
-   run, "Fetch replays" with nothing requested), then the faster runs (R-872; notes 37, "Faster runs"), each tried on a
-   Trial = yes run whose digest must agree. Never two workflow changes tried at once: the retirement's own change to
-   the Train batch is not yet run on GitHub.
+2. Fable: the Train batch's own move to Node 24 (`checkout@v7`, `setup-python@v7`, `upload-artifact@v7`,
+   `download-artifact@v8`: checked, notes 37), in the order he rules under "Open", 2; then the faster runs (R-872;
+   notes 37, "Faster runs"), each tried on a Trial = yes run whose digest must agree. Never two workflow changes
+   tried at once: a trial runs the families job only, so `shard` to `finish` are tried by a full run alone.
 3. The opening's "hand it on or keep it" looked at on a few games before any card is built on it (the one test that
    reads worse). The other drafts in `docs/opus/` (short `CLAUDE.md`, register, notes 44, definitions): a session of
    their own; the short `CLAUDE.md` first, it makes every later chat cheaper (this session corrected in `CLAUDE.md`
@@ -48,18 +49,23 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 - 1. The tactics page: thirteen figures measured by the commentary tool (`comms_vars.py`) on the old 144 matches, each
   beside a match lesson (`S33`, `S38`, `P12` to `P14`, `F36`, `K17`, `K6`, `L11`, `X8` to `X10`, `M19`), and Claude's
   `K11` and `L10` (24 matches) were LEFT IN PLACE: the tool is not retired. Take them off as well, or leave them?
+- 2. The Train batch's move to Node 24 (put to him 2026-11-30): (a) first one full Train batch from main with "add
+  batch" = no (the retirement's change alone; no match added), then the versions, then a second such run; or (b) both
+  changes in one run. Recommended (a). And: does he start these runs, or Claude at his word?
 - Ruled (R-894): Discovery is built again on the families once new training batches are in, its design put to him
   first (REDESIGN.md, "What waits", 8); what the new engine lacks of the old map waits there too (9 to 11).
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
   `wiki-on-builds`, `baseline-2026-11-15` ((c) is done; its own branch was never pushed). `trial-output` stays (the workflow
   writes it); `archive-old-engine` stays (the one copy).
-- Held for family 4 (R-889), not built: the tally fix; the missed heal at later starts; the cards' times; the four
-  readings for want of a record (REDESIGN.md, "Family 4"; R-874 to R-882). At every batch's report: "What waits".
+- Held for family 4 (R-889), found, not built: the flag tally counts one runner twice (R-408; notes 22); a missed
+  heal is judged at the monk's first chance only (notes 44, last item); a card's times (R-890); the four readings
+  for want of a record (REDESIGN.md, "Family 4"; R-874 to R-882). At every batch's report: "What waits".
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
 - The readability test on the new `knowledge/model.md` (main, after (c)): a fresh session reads the page alone and
   explains each part in GvG terms. "For Fable": the rebuild's items are acted on or carried here; clear them. The
-  Train batch has no `tqs` or `blind` input and no `rows` job now, where `docs/OPUS.md` names them.
+  Train batch has no `tqs` or `blind` input and no `rows` job now, where `docs/OPUS.md` names them. "For Fable",
+  the Node 20 line: done for the five small workflows (State); the Train batch's waits on "Open", 2.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`. `moments.py` and the
