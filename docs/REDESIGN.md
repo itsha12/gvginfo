@@ -3,10 +3,11 @@
 A plan, not the current state: `docs/SPEC.md` still describes the engine as built. This file is replaced as steps land
 and removed once SPEC.md describes the new structure. Its rulings are R-292 to R-309 in `docs/RULINGS.md`.
 
-Status (2026-11-13): step 1 built. Step 2 under way on the branch `bundle-4`: the map foundation is built, and a reading
-stage was added before the decision moments (the records, the story and the line-up; see "Step 2: where it stands" and
-"Build plan from here"). Reading steps 1 and 2 are built and step 2 is ruled on (R-399 to R-412: the flag tally, the
-stand-off, the held flag); the reading gate and the decision gate are passed, and stage D (depth) is under way. Steps 3 and 4 not started.
+Status (2026-11-30): steps 1 and 2 are built and on main. `bundle-4` was merged (R-892), the one rebuild ran and was read
+(521 counted matches, 30,997 plays, 323 Classic rows, 15 of 15 truths), and the old decision kinds, the old node models,
+the causal map and Discovery are retired (R-893, R-894: one copy on the branch `archive-old-engine`). Step 3 is dropped
+(R-843 to R-845). Step 4, family 4, is ruled and not built ("Family 4"). What is held for more matches is under "What
+waits".
 The method changed on 2026-11-13 (R-450 to R-454, after his review of the first 35 cases found 7 of 24 read correctly):
 his marks are kept as a test (the review key), the reading is checked on a development set after every change, reviews
 are by whole games, the golden moments page is retired, and one family, the flag decision, is taken to the end goal's
@@ -157,7 +158,7 @@ exporter once, at the close.
 | B Decision moments | 2.3 to 2.7 | rebuilt on the records (R-351, R-362): family 1 from `run_starts` (when a runner goes to run, when the flag is under way, the boost), family 2 from `attempts` (a split sets out or grows; the call from its answer), family 3 from the numbers in the fight each main team stands in (R-351); the call read from the records in the window (runners, a split, a push in, pushing the flagger, `way_out`, `ground`), with every verb the team used kept beside it (`verbs`) |
 | C The decision gate | test | passed 2026-11-12 after R-421 (`golden.py gate`): part one on his notes (`data/model/golden_key.json`, Claude's reading of them, two moments not scored, one accepted miss and one accepted call, Crew v One 8:02, R-422): 12 of 12 found, every part of the scenario and the call passes; part two, comms: 65 of 105 read the same call (61%; his mark 60%) |
 | D Depth | 2.8 to 2.13 | under way. Built: the shape of the call (2.8: `shape()`); the consequence record (2.9: `consequence()` at 90 and 180 s, R-412); the plays and their jobs (2.11: `jobs.py`, R-423 to R-449: the call as an allocation, each play with its job, its test and its own clock; a split read phase by phase from when it reaches; Shadow of Haste runs set aside); the review key and its scorer (R-450: `data/model/review_key.json`, `tools/golden/review.py`; set 1 = his 35 rows, 28 checked, all passing, three checks open) and the development set (R-453: 37 matches, under a minute). Next: the whole-game review (R-454), then the flag family to the end (R-451: similar cases 2.10 for the flag plays, with strength R-432 and the hall R-436, then the advice test). After that, as each kind passes the key: similar cases for the other plays, enemy execution (2.12), the interaction rule (2.13), NPC damage by class of bar (R-433), win points in the record, the four proposals left of R-324, the radius checks |
-| E Close | 2.14 | under way, in the order agreed 2026-11-23: the new trim part (done, on main: the file beside each replay); the engine on it (begun 2026-11-24: the reader, flag returns R-481, the Lord record R-632 to R-635; then degen, attempts, prots and recaps, strips, the hold, energy on his word); then the close (side by side for one rebuild R-323, retire, causal map, SPEC and METHODS, readability, the list of R-398, merge, rebuild on the same matches) |
+| E Close | 2.14 | under way, in the order agreed 2026-11-23: the new trim part (done, on main: the file beside each replay); the engine on it (begun 2026-11-24: the reader, flag returns R-481, the Lord record R-632 to R-635; then degen, attempts, prots and recaps, strips, the hold, energy on his word); then the close (side by side for one rebuild R-323, retire, causal map, SPEC and METHODS, readability, the list of R-398, merge, rebuild on the same matches): done 2026-11-30 (merge R-892, the rebuild, the old kinds retired R-894) |
 
 Scenarios as first drafted (the key the cases are grouped by; the rest of the state rides along for similar cases):
 family 1 = what set it off (an enemy player leaves to run, the enemy's boost is 30 s away, an own player picks up a
@@ -222,8 +223,8 @@ a solo split or other uneven counts (27%). The rebuild on the records takes its 
 
 ### Before the next training run (R-398)
 After the engine is built and before the rebuild, Claude goes through this with Denning:
-1. Check that this file and SPEC.md are accurate or need updating. (For the close: this file's status line at the
-   top is still that of 2026-11-13.)
+1. Check that this file and SPEC.md are accurate or need updating. (Done at the close: SPEC replaced before the merge,
+   R-891, and brought to the retired state with this file's status line, R-894.)
 2. Review the rulings: condense what can be, move "rules" that belong elsewhere, drop those no longer needed, add or
    amend. (Begun, R-452: `docs/DEFINITIONS.md` holds the current definitions for counting players, flags, splits,
    collapse and the Lord push; the other topics remain.)
@@ -255,8 +256,7 @@ After the engine is built and before the rebuild, Claude goes through this with 
     "What waits, and when each is taken up", below.)
 
 ### What waits, and when each is taken up (R-867; checked at every batch's report)
-Nothing here is built before its line is crossed. After the rebuild, at every Train batch's report (and in the
-Discovery run, if Discovery resumes), Claude reads the count or the check named beside each item and brings him the
+Nothing here is built before its line is crossed. After the rebuild, at every Train batch's report, Claude reads the count or the check named beside each item and brings him the
 ones that have crossed it, with what the data says; he does not have to remember them.
 1. **The held flag cards** (R-554, R-867): a flag in hand (R-553 is built first: no runner sent while the next flag is
    already up is a flag-in-hand decision) and a double run from the side of the team that sends its second runner.
@@ -276,6 +276,23 @@ ones that have crossed it, with what the data says; he does not have to remember
    Isle: R-878, R-879): their matches are counted at every batch's report; a hall is taken up at 30 counted matches.
 7. **The obelisk on Isle of Meditation** (R-880) and **death penalty as context or execution of a spike** (R-875):
    with family 4, each put to him again then.
+8. **Discovery on the families** (R-894). The old Discovery tested every variable of a catalogue against the old node
+   models and went with them. It is built again on what the engine is now: a catalogue of variables from the replay
+   and the file beside it, each tried as one more thing the nearest cases are matched on (does a family's held-out test
+   read better with it) and as one more execution measure (does it go with kills or deaths on matches drawn again),
+   only decision and execution variables offered, each after passing on two runs, and held for his approval. The line:
+   the first new training batches are in; the design is put to him before anything is built.
+9. **Healing on the pit NPCs, by which NPC and what kind of heal** (R-291: under area damage on balled NPCs common
+   wisdom heals an archer over a knight, and the Bodyguard over the Lord while both are up; whether an enchantment on
+   the Lord costs more than it gives, R-634). The old engine never built it and the new one reads healing on a team's
+   own NPCs as one figure (`execution.py`, `npc_heal`). With family 4, whose turtle and Lord push are where it matters.
+10. **Three figures of the old Lord damage and pit nodes that left the tactics page** (R-873): a pit with four or more
+   archers alive loses an NPC more readily (`P9`), two healers in the pit go with more Lord damage (`P10`), Lord damage
+   is highest 20 to 60 s before the defenders' res and low in its last 10 s (`P11`). His lines stand; the figures are
+   measured again from the Lord push record with family 4, and put back beside them if they hold.
+11. **Control on a flag runner by where it lands** (R-288: far from the stand against near it). The execution readings
+   carry the time a runner spent Crippled and the push on a flagger as one figure a play, not by distance; with the
+   flag tally fix, in family 4's bundled change.
 
 ### Family 4: what it is to hold (gathered 2026-11-29 from this page, the rulings, `knowledge/guild-halls.md`, `gvg-rules.md`, `guild-lord.md` and the tactics page)
 **Ruled already.** The calls of the table above (fight at main, the split game, turtle, play for 28:00, push for the

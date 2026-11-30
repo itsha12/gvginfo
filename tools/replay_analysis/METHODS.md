@@ -1,8 +1,8 @@
 # How concepts are measured in replay data
 
 Reference for Claude: how each concept is detected in gvg.report replays, and the standard an answer must meet. Current
-state only (the engine built on `bundle-4`, merged into main; lines marked **[until (c)]** go when the old decision kinds are retired after
-the one rebuild, ENGINE_NOTES section 37); history is in docs/CHANGELOG.md, the design in docs/SPEC.md, how each reading was built and tested in
+state only (the engine built on `bundle-4`, merged into main, with the old decision kinds, node models and causal map retired
+after the one rebuild, R-894); history is in docs/CHANGELOG.md, the design in docs/SPEC.md, how each reading was built and tested in
 docs/ENGINE_NOTES.md, every why of a kill or a death in docs/EXECUTION.md, Denning's definitions in docs/DEFINITIONS.md
 and docs/RULINGS.md. The goal is not counting deaths: it is knowing what game state caused each fight, what the fight
 caused, and what the best play was in that situation for those builds (tactics `W6`, `W7`).
@@ -30,7 +30,8 @@ caused, and what the best play was in that situation for those builds (tactics `
 9. **Execution** (`execution.py`, with `energy.py`, `degen.py`, `casting.py`, `npcpower.py`): see "Execution".
 10. **Similar cases and the advice test** (`cases.py`): see "Judging a call".
 11. **Win probability** (`model.py`; structure in docs/SPEC.md): a glass-box model trained a few matches at a time. It
-   prices results and decisions in win points.
+   prices results and decisions in win points. One of its inputs, who is winning the fight now, is read from the deaths
+   model (`nodes.py`, through `fightstate.py`), the one node model still fitted.
 The older layers (`episodes.py`, `fights.py`, `eventlayer.py`, `pressure.py`, `movepower.py`, `buildfeat.py`,
 `forensics.py`) stay as sources the layers above read: runs, deaths with forensics, strips, Blind, hexes, kiting,
 knockdowns, snare and speed power, build features.
@@ -44,7 +45,9 @@ knockdowns, snare and speed power, build features.
 - **Built structure first, trained slowly.** The model's structure is built and tested before any large pull. Training
   then proceeds a few matches at a time; after each batch Claude reports what was learned and what changed, in words.
 - **Discovery matters most.** There will be many variables and interactions nobody is aware of; the engine must
-  surface them, not only test what we already believe.
+  surface them, not only test what we already believe. (The old Discovery tested variables against the old node models
+  and went with them, R-894; it is built again on the families once new training batches are in: REDESIGN.md, "What
+  waits".)
 - **Read before judged.** The engine must first read a game as he does (who is where, who runs, who splits, the
   numbers at each fight); only a reading he has said is ready is judged (R-496).
 
@@ -97,10 +100,12 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
 - `python3 jobs.py <report id>` lists a match's plays; `jobs.py summary <plays file>` how often each job was met.
 
 ## Judging a call (`cases.py`)
-- **Prices** (R-538, R-858): each hard result (flags, deaths as the death penalty they leave, morale boosts, NPCs, Lord
+- **Prices** (R-538, R-858, R-894): each hard result (flags, deaths as the death penalty they leave, morale boosts, NPCs, Lord
   health and aggressiveness) is priced by how much it moves the chance of winning: the stand-in (a mirrored logistic
   model of a position, fitted without the match's group) or the win model's own held-out chance every 5 s (`--prices
-  model`). A call's priced result is the change in win chance over the window, in win points.
+  model`). Both are kept: the cards and reports use the stand-in's, and the win model's are read beside them at every
+  Train batch, to take their place only if the families' tests come to be no worse on them (R-894). A call's priced
+  result is the change in win chance over the window, in win points.
 - **Similar cases** (R-538 to R-544): the same scenario first, then the nearest cases of other matches on the variables
   he agreed, in equal weight; builds as properties, never labels (R-539). Floor: 30 plays from 15 matches (R-538).
 - **Verdict**: right, wrong or no clear difference, against the best other call with enough cases, never by this
@@ -171,16 +176,15 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
 ## Train batch on GitHub
 - The workflow `.github/workflows/train-batch.yml`, started by Denning (never two at once): `fetch` (new replays when
   `add_batch` is yes), `shard`, `tables`, `prepare` (also the win model's series, the artifact `winmodel-series`),
-  `rows`, `part`; beside them `families` (`tools/golden/families.sh run`: `moments.py all`, the gates, the seventeen
+  `part` (main, cands, nodes:deaths); beside them `families` (`tools/golden/families.sh run`: `moments.py all`, the gates, the seventeen
   `cases.py` reports, `families_run.json`) and `families_model` (the families' tests on the win model's prices); then
   `finish` (needs all three: applies the families' files, writes the learning report). A failing gate fails `families`,
   so nothing is committed.
 - Inputs: `pick`, `months`, `add_batch` (its default is yes: no for a rebuild on the same matches), `note`,
   `rebuild_forensics`, `trial` (yes: the `families` job alone from the chosen branch, nothing fetched or committed; its
   words, files, win chance and the site's cards and rows in the artifact `families`, kept 7 days, and on the branch
-  `trial-output`; "new readings": the same after a change that moves plays, the digest made again), `runner`. The two
-  per-match stages run on sixteen machines.
-  **[until (c)]** `tqs` and `blind`, which go with the old kinds.
+  `trial-output`; "new readings": the same after a change that moves plays, the digest made again), `runner`. The
+  per-match stage (`shard`) runs on sixteen machines.
 - The same run in a chat: `tools/golden/families.sh run <work dir> <out dir> <main's review key> [workers]`
   (`FAMILIES_KEEP_PLAYS=1`, `FAMILIES_DEV=1`, `FAMILIES_PARALLEL=1` with 16 GB); `cases.py winchance` apart, for the
   match report. About 85 minutes on 2 cores, with the machine to itself.
@@ -189,10 +193,9 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
 - One bundled engine change, then one rebuild compared with the reading before it (R-322); no engine change between
   training chunks. No more matches are trained until the engine is ready (R-570); before the first training run after
   the engine is built, his list of R-398.
-- After a batch: the learning report explained to him in words, with match moments; a snapshot across all the learnings,
-  favouring the detailed ones. His corrections go in `data/model_corrections.json` with his reason.
-- **[until (c)]** Discovery (`catalogue.py`, `discover.py`) offers only decision and execution variables, after
-  passing twice (ENGINE_NOTES section 5). Whether it resumes on the new families, and on what, is settled at (c).
+- After a batch: the learning report explained to him in words, with match moments: the honest test of the win model,
+  every family's held-out test on both prices, and the execution reading's checks, across all of them and favouring the
+  detailed ones. His corrections go in `data/model_corrections.json` with his reason.
 - At every batch's report: what waits, and whether its line is crossed (R-867; REDESIGN.md, "What waits").
 
 ## Answer exemplars
@@ -281,8 +284,6 @@ Kept as a description beside the forensics; the micro answer is the execution le
 - **The match report**: one file a counted match on the `reports` branch (`tools/report/export.py`).
 - **Principles**: `knowledge/tactics.md`, ids cited by findings and cards. **Commentary**: `data/lineup/` (paraphrased
   statements only).
-- **[until (c)]** The old engine's files (`usual_play.json`, `advice_test.json`, `discovery*.json`, `behaviour.json`,
-  `link_log.json`, `blind_tests.json`, `golden_stories.json`, `lord_gvg.json`) go with their modules (R-398 item 3).
 
 ## Known limits
 - Fits from the model library (interpret) can differ in the last digits between processor types: read differences of

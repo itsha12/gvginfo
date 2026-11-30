@@ -15,7 +15,6 @@ against general principles rather than past games. Match-by-match evidence lives
   cards cite. A revised line keeps its id; a removed id is not reused.
 - **Claude, confirmed by Denning:** lines are Claude's reasoning that Denning has confirmed; how much each matters
   still comes from data.
-- The causal map page links these lines into the model's structure (what can cause what).
 - Principles are stated generally; the evidence shows where they were seen. A principle with one match behind it is a
   hypothesis; one seen across several matches with different teams is a pattern.
 
@@ -54,8 +53,7 @@ against general principles rather than past games. Match-by-match evidence lives
 - `W9` **Claude:** An empty enemy pit is converted when it is safe: a team that is behind, or racing the clock, takes
   the Lord in the next wipe window; a team that is ahead uses the empty pit as leverage and keeps its lead.
   [hdm v HC I2] [Men v HC C]
-- `W12` **Denning:** A pit knight is worth about as much as a death. (Measured on 133 matches against matched moments
-  without the event: a knight lost -9.0 win points, a death -8.9, the Bodyguard -8.3, an archer -3.2, knowledge/values.md.)
+- `W12` **Denning:** A pit knight is worth about as much as a death.
 - `W13` **Denning:** In mid-game (about 6 to 12 minutes), teams that look beaten still come back about one time in five,
   as he sees in his games. (The win model's held-out calibration: teams given about 3.5% then won 21%.)
 
@@ -161,13 +159,10 @@ against general principles rather than past games. Match-by-match evidence lives
 ## 3. Splits
 
 ### Forms
-- `B23` **Denning:** Builds means individual bars too: one skill can change the right play. A Mes/A defending 1v1 with
-  a snare should play differently from the same Mes/A without one. And team builds change what results are worth: a
-  2-monk spike build is behind on Lord damage late, so pit NPCs matter less to it and DP matters a lot. After killing
-  the enemy team, most teams prefer to push for NPCs rather than build DP; for that spike build the weighing is often
-  reversed. **Claude (data, `values.py`, 133 matches):** a pit NPC taken by a spike build cost the defenders 4.8
-  win points against 6.2 when taken by other builds; a death against a spike build 8.2 against 9.7 (all clear; the
-  gaps between them are small).
+- `B23` **Denning:** Builds means individual bars too: one skill can change the right play. A Mes/A defending 1v1 with a
+  snare should play differently from the same Mes/A without one. And team builds change what results are worth: a 2-monk
+  spike build is behind on Lord damage late, so pit NPCs matter less to it and DP matters a lot. After killing the enemy
+  team, most teams prefer to push for NPCs rather than build DP; for that spike build the weighing is often reversed.
 - `S1` **Denning:** Solo splits: one player goes through the back or an unconventional route to hit the enemy pit or
   NPCs. Defended by the 8 monk or 1 damage, or collapsed on.
 - `S2` **Denning:** 3 or 4 man splits push the enemy's backdoor to take NPCs; a 4 man split is a **4-4**.
@@ -237,15 +232,10 @@ against general principles rather than past games. Match-by-match evidence lives
 - `S32` **Denning:** Whether to collapse on a split (the frontline leaving a main fight for the base) has no fixed line:
   it depends on the team's plan (whether it values NPCs or DP more), whether the defender can hold the attacker without
   losing NPCs, the flag position (is the frontline needed at main to keep a numbers edge for pushing a flag?) and how
-  the main fight is going (is the frontline winning it?). The line is wherever the data says it is. (Measured: split
-  decisions carry the defender's skills, split size, main numbers and health, flag lead and build axes.)
-  **Denning:** A quick collapse that fails to kill costs, because it fails twice: no kill, and the split isn't pushed out
-  of the base. (Measured, 133 matches: collapses away under 30 s -2.4 win points, collapses with no kill -4.2, those
-  that killed a split member +2.9.)
+  the main fight is going (is the frontline winning it?). The line is wherever the data says it is. **Denning:** A quick
+  collapse that fails to kill costs, because it fails twice: no kill, and the split isn't pushed out of the base.
   **Denning:** Collapsing on a split (batch 10's usual play: collapsing -4.0 win points, clear) makes sense or not
   depending on what the split can get NPC-wise, the death penalty on the split character, and whether it can be killed.
-  (Measured from batch 11: the collapse node and the split-in-base decisions carry the split's NPC damage, the
-  defending NPCs alive, the split's worst morale, its healers and self-defence, and the defenders' damage.)
 - `S40` **Bounty:** When a split changes (e.g. made beefier), the defence must change too; defending the same way loses
   the pit.
 - `S41` **Denning:** An 8v8 build answers a 3 man split by ignoring it with the main team and having a snare character
@@ -289,18 +279,14 @@ against general principles rather than past games. Match-by-match evidence lives
 - `P5` **Claude:** Going back to the pit has to happen before the outer NPCs fall; once they are gone, the pit can't be
   held against a stronger main team. [OG v hdm]
 
-- `P9` **Denning:** In non-split situations teams usually take the knights first. A full pit is harder to defend for
-  the monks: 5+ extra targets to watch, and against area damage (a dervish, an elementalist) the knights ball up and
-  eat it, so the healing needed rises sharply. **Claude (data):** with 4+ pit archers alive, some pit NPC is up to 29
-  points more likely to die within 15 s. **Claude (data, `values.py`, 133 matches):** an archer lost costs the defending
-  team 3.6 win points, a knight 9.2, the Bodyguard 8.4 (all clear; `W12`).
+- `P9` **Denning:** In non-split situations teams usually take the knights first. A full pit is harder to defend for the
+  monks: 5+ extra targets to watch, and against area damage (a dervish, an elementalist) the knights ball up and eat it,
+  so the healing needed rises sharply.
 - `P10` **Denning:** Two monks on the push side is the norm against a full or mostly full pit; against an empty pit a
   team sometimes pushes with one. The pit deals a lot of damage, so two monks are often needed to live long enough for
-  significant Lord damage. **Claude (data):** attackers with two healers in the pit dealt about 66 more Lord damage per
-  10 s than with none or one.
+  significant Lord damage.
 - `P11` **Denning:** In the last seconds before the defenders' base res, attacking teams often leave the pit so they
-  aren't caught in a bad position 8v8 when the team resses. **Claude (data):** Lord damage is highest 20 to 60 s
-  before the defenders' res and low in the last 10 s.
+  aren't caught in a bad position 8v8 when the team resses.
 - `P16` **Denning:** A team in the enemy's base at their base res is already very heavily favoured to win. "The real
   danger is just dying to base res": getting greedy and staying in range, in a dangerous position, while the enemy
   team bases, so that its players are low on energy and health with NPCs on them when the enemy resses at nearly full
@@ -346,8 +332,7 @@ against general principles rather than past games. Match-by-match evidence lives
   often. [ohno v Crew]
 - `P14` **OG comms:** Footmen (base NPCs, not pit NPCs) are worth protecting, and killing the enemy's when they split
   oddly. **Claude (data, 144 matches):** teams that lost a footman won 41% of the time against 65% for teams that lost
-  none (descriptive: losing teams also get pushed). Win-model candidate `footmen_diff`; values.py prices a footman lost.
-  [OG v Dz] [ohno v NwAy]
+  none (descriptive: losing teams also get pushed). Win-model candidate `footmen_diff`. [OG v Dz] [ohno v NwAy]
 - `P15` **Bounty (Crew's rule):** If a team pushes your pit with only one monk, kill it. BcS's six-damage, one-monk
   push lost five players in 37 s (16:39 to 17:16); it is a last resort that only works by killing fast. [BcS v Crew]
 
@@ -495,9 +480,7 @@ against general principles rather than past games. Match-by-match evidence lives
 - `F18` **Denning:** Not running the flag can be deliberate: a team on death penalty and under pressure may not be able
   to run without being wiped.
 - `F19` **Denning:** Running on the 8 monk is a bad move, normally only when 2 enemy damage are dead or when desperate.
-  **Denning:** An 8 Monk sometimes holds the flag for a while without trying to capture. (Measured: a carry of 10 s+
-  that never closes a quarter of the way to the stand is a hold, kept out of the run models, the runner choice and the
-  runners' capture rates; in a 12-match check, 6 of 29 monk carries were holds, against about 1 in 10 for other classes.)
+  **Denning:** An 8 Monk sometimes holds the flag for a while without trying to capture.
 
 ### Pushing the flagger
 - `F20` **Denning:** When one enemy solo pushes the flagger, the flagging team should likely send help: a monk to heal,
@@ -564,23 +547,19 @@ against general principles rather than past games. Match-by-match evidence lives
   time. The other way round, when a death is very likely or inevitable, the dying team tries to die before time (death
   sets, or not healing on purpose). A team losing and fighting in its base may have monks die before time on purpose,
   even when the death isn't inevitable, to reset their energy. Monks die on purpose only for a base res (every 2
-  minutes, on the minute), never for a Pact or a res signet: a monk dying in its own base at 17:55 is likely deliberate. So a death can be positive rather than negative,
-  depending on the situation; look in the data for where dying before time raises the win rate.
-  **Denning:** Such a death can be deliberate, but whether it is depends on the monk's energy, which the engine doesn't
-  track (the replays don't record it), so the data can't tell a deliberate death from a mistake. (Measured, 133 matches:
-  healer deaths in their own base or pit within 15 s of the base res cost -7.2 win points, clear, 54 cases; read as
-  "possibly deliberate", not as a mistake.)
+  minutes, on the minute), never for a Pact or a res signet: a monk dying in its own base at 17:55 is likely deliberate.
+  So a death can be positive rather than negative, depending on the situation; look in the data for where dying before
+  time raises the win rate. **Denning:** Such a death can be deliberate, but whether it is depends on the monk's energy,
+  which the engine doesn't track (the replays don't record it), so the data can't tell a deliberate death from a
+  mistake.
 - `K17` **OG comms:** Fight the player carrying a big death penalty. **Claude (data, 144 matches):** players in a fight
   with 15%+ death penalty died within 10 s 4.9% of the time against 1.3% with none, at the same local numbers (partly
   because the same players keep being reachable). [ohno v One]
 - `K18` **Denning:** A death while boosted means nothing different from a death not boosted; if anything it should cost
-  less, since the boost offsets the death penalty. Boosting is a proxy for a late, winning position: boosts take a
-  while to come, so those deaths come later, and a team already winning has more win chance to lose. Fights while
-  boosted get no variable of their own. **Claude (data, 133 matches):** boosted deaths came at a median 13.1 min with
-  the team at 64% to win, against 7.8 min and 13% for the rest, which explains the gap (about 20 win points against 3).
-  Compared at the same minute and win chance there is no consistent difference (some cells favour boosted deaths, some
-  the others, each with few cases). The split is gone from `values.py`. OG's "we are boosting, so we can die for NPCs"
-  stays untested as a trade. [ohno v One]
+  less, since the boost offsets the death penalty. Boosting is a proxy for a late, winning position: boosts take a while
+  to come, so those deaths come later, and a team already winning has more win chance to lose. Fights while boosted get
+  no variable of their own. **Claude:** OG's "we are boosting, so we can die for NPCs" stays untested as a trade. [ohno
+  v One]
 - `K5` **Bounty:** A team that always has someone timed or stuck has no moment to play tactics and gets overwhelmed.
   Resurrecting too late wastes time; teams under pressure are often scared to go for the res.
 - `K6` **Bounty:** Target choice costs time: 30 to 40 s failing to kill a monk is fine at 2 minutes, not at 22. A build
@@ -794,34 +773,24 @@ situation, with a range from resampling whole matches. Cards without one aren't 
   fight is being won. Default: answer within 15 s (`S18`): a lone ranger with the Mes/A plus a frontline collapse
   (`S19`), a 3rd enemy damage with the prot (`S23`); an 8v8 build shadows it with a snare and collapses when it
   commits (`S41`); a team winning main can ignore a solo split (`S28`). Confidence: high on timing, medium on who.
-- `D3` **You have more players in the fight (power play).** Options: push, or hold. Deciding factors: why the enemy
-  is short (running, split, dead), how long it lasts, flag position, who is ahead. Default: commit and kill
-  (`F23`, `F24`); a team already winning needn't force it (`W8`). Confidence: medium. **Data (133 matches,
-  1,160 power plays):** no choice is clearly better than pushing and advancing (the usual): holding and fighting -0.3,
-  holding and falling back -0.8 (neither clear).
+- `D3` **You have more players in the fight (power play).** Options: push, or hold. Deciding factors: why the enemy is
+  short (running, split, dead), how long it lasts, flag position, who is ahead. Default: commit and kill (`F23`, `F24`);
+  a team already winning needn't force it (`W8`). Confidence: medium.
 - `D4` **The enemy's boost is coming.** Options: run now, or give up the boost. Deciding factors: your flag ETA against
-  the boost clock, numbers, death penalty. Default: run in time to cap before the boost unless it costs a wipe
-  (`F18`, `F26`, `F29`). Confidence: medium. **Denning:** falling back there is likely a mistake: a team that isn't
-  going to run may gain by staying and fighting, possibly on a power play; but a team losing the fight and not running
-  has no reason to hold ground and may as well fall back for safety. It depends on the situation. **Data (133 matches, 504
-  decisions):** not running and falling back -2.1 against not running and fighting (not clear); by fight state, falling
-  back costs most when the team is ahead in the fight (-4.5) and little when behind (-1.9): still Denning's pattern,
-  but weaker than the 40-match reading (-14). Running and advancing +3.0 (clear, but partly who chooses it). Energy
-  isn't recorded.
-  **Denning:** what decides staying to fight against falling back: own monks' energy, enemy health (live in the score
-  share), the enemy's estimated energy, and any numbers advantage. (Replays have health and numbers; energy is not
-  recorded and would have to be estimated from casts.)
+  the boost clock, numbers, death penalty. Default: run in time to cap before the boost unless it costs a wipe (`F18`,
+  `F26`, `F29`). Confidence: medium. **Denning:** falling back there is likely a mistake: a team that isn't going to run
+  may gain by staying and fighting, possibly on a power play; but a team losing the fight and not running has no reason
+  to hold ground and may as well fall back for safety. It depends on the situation. **Denning:** what decides staying to
+  fight against falling back: own monks' energy, enemy health (live in the score share), the enemy's estimated energy,
+  and any numbers advantage. (Replays have health and numbers; energy is not recorded and would have to be estimated
+  from casts.)
 - `D5` **You just won a wipe.** Options: push the pit, take the flag and the stand, or reset. Deciding factors: enemy
   pit NPCs, the res timer, the clock, whether you are already winning. Default: convert straight into pit NPCs before
   the res (`K8`); a team already winning backs out rather than risk a close Lord window (`W8`, `W9`). Confidence:
   medium. **Denning:** what a wipe can be turned into depends on where it happened: from a wipe at the stand a team is
-  unlikely to reach the enemy base and take NPCs in the 30 s before the res. **Data (133 matches,
-  292 wipes):** taking the flag after a wipe cost 4.5 points against pushing the pit (clear; the 30-match reading of
-  +12 came mostly from wipes too far from the enemy pit to reach it before the res).
-  **Denning:** for a 2-monk spike build the weighing is often the reverse: after a wipe, DP on the enemy is worth more
-  than NPCs (`B23`).
-  **Denning:** a team very rarely rushes into the enemy base to spike players as they resurrect; it doesn't make sense in
-  the context of games.
+  unlikely to reach the enemy base and take NPCs in the 30 s before the res. **Denning:** for a 2-monk spike build the
+  weighing is often the reverse: after a wipe, DP on the enemy is worth more than NPCs (`B23`). **Denning:** a team very
+  rarely rushes into the enemy base to spike players as they resurrect; it doesn't make sense in the context of games.
 - `D6` **You are stacking death penalty against a spike build.** Options: keep fighting at main, play in the pit, take
   boosts to clear it. Variables: how many players are now within one enemy spike, boosts available, flag position.
   Default: none yet (`K4` says it is a big disadvantage; what to do about it is for the data).

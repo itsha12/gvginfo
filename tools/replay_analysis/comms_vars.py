@@ -454,7 +454,7 @@ def measure(ids=None):
                       "teams": len(FM), "had_mean": round(statistics.mean(r["had"] for r in FM), 2) if FM else None,
                       "teams_losing_any": len(lost_more), "won_when_losing_any": _rate([dict(r, y=r["won"]) for r in lost_more]),
                       "won_when_losing_none": _rate([dict(r, y=r["won"]) for r in FM if r["lost"] == 0]),
-                      "verdict": "descriptive (the win-model candidate footmen_diff and values.py test it)", "source": "OG comms [ohno v NwAy], [ohno v Fun]"}
+                      "verdict": "descriptive (the win-model candidate footmen_diff tests it)", "source": "OG comms [ohno v NwAy], [ohno v Fun]"}
     J = R["jumps"]
     res["portal"] = {"measure": "Isle of Solitude: a player moving 2,500+ units in one recorded second (a portal jump)",
                      "n": len(J), "by_team": dict(collections.Counter(f"{j['m'][:8]} {j['team']}" for j in J)),

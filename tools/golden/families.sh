@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The new families beside the old kinds (the close, R-855; ENGINE_NOTES section 37): the commands of the Train batch workflow's `families` job, in one
+# The families (R-855; ENGINE_NOTES section 37; the old kinds that ran beside them are retired, R-894): the commands of the Train batch workflow's `families` job, in one
 # file so that a chat runs exactly what GitHub runs.
 #
 #   tools/golden/families.sh run   <work dir> <out dir> <review key> [workers]
@@ -97,9 +97,11 @@ tv = lambda v: sum(1 for t in truths if t["approved"] and t["verdict"] == v)
 dig = [l.strip() for l in log("digest").splitlines() if l.strip()]
 git = lambda *a: subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True).stdout.strip()
 failed = [l for l in open(os.path.join(W, "failed.txt")).read().splitlines() if l.strip()]
-out = {"about": "The families job (tools/golden/families.sh run): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the new engine, its gates, and the cases.py reports whose files sit beside this one. "
-                "Read by the learning report's section \"The new families beside the old kinds\".",
-       "commit": git("describe", "--always", "--dirty"), "branch": os.environ.get("GITHUB_REF_NAME") or git("rev-parse", "--abbrev-ref", "HEAD"),
+out = {"about": "The families job (tools/golden/families.sh run): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the engine, its gates, and the cases.py reports whose files sit beside this one. "
+                "Read by the learning report's section \"The families: each held-out test\" and by the model page.",
+       # the commit the run was started from: GitHub's own word for it in the workflow (a job there commits the batch locally before this step, so
+       # `git describe` named a commit nobody else has, with "-dirty": e9f875c-dirty on the one rebuild); in a chat, the checkout's, "-dirty" if it differs
+       "commit": (os.environ.get("GITHUB_SHA") or "")[:7] or git("describe", "--always", "--dirty"), "branch": os.environ.get("GITHUB_REF_NAME") or git("rev-parse", "--abbrev-ref", "HEAD"),
        "matches": int(m.group(1)) if m else None, "moments": int(m.group(2)) if m else None, "errors": int(m.group(3)) if m else None,
        "tests_only": int(x.group(1)) if (x := re.search(r"^of them (\d+) kept as tests only", log("moments"), re.M)) else 0,      # R-866: read and scored, counted in nothing
        "plays": int(x.group(1).replace(",", "")) if (x := re.search(r"\(([\d,]+) plays\)", log("digest"))) else None,

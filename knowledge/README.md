@@ -14,9 +14,9 @@ everything else.
 - `guild-halls.md`: each guild hall and Flux, with the labels from the site's Guild hall maps.
 - `tactics.md`: the working model of how GvG is won, by situation (line ids such as `F1`, `S18` are cited elsewhere).
 - `match-reviews.md`: one entry for each reviewed match; its match tags link it to the tactics page.
-- `model.md`: written by each engine run: the structure of the analysis model (shown on the site's Model tab).
-- `index.json`: the list the site and the engine read (the Model tab's pages); left as it is until the engine
-  branch is merged.
+- `model.md`: written by each engine run: the structure of the analysis model (shown on the site's Model tab): the
+  families and their tests, the execution reading's checks, the deaths model, the win model.
+- `index.json`: the list the site reads for the Model tab's pages (the model page alone).
 
 ## Where each old page is now
 
