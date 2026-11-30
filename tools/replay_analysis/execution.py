@@ -2513,6 +2513,41 @@ def deaths(E, atts, prs=None, trig=None):
     return sorted(out, key=lambda d: d["t"])
 
 
+def _back(E, a, td):
+    """The second the replay next finds a alive after his death at td: the first sample that finds him alive after one that finds him dead. None where
+    he stays dead to the end, or no sample finds him dead."""
+    F = E.F
+    ts = F._track(a)[0]
+    dead = next((u for u in ts if u >= td - 1.05 and not F.alive(a, u)), None)
+    return None if dead is None else next((u for u in ts if u > dead and F.alive(a, u)), None)
+
+
+RES_CLOCK_OFF_S = 3         # the base res is counted as off the stored clock's two-minute mark from this far (a return is found by a sample up to a second or so after it, so 1 to 2 s before the mark is on it); a count for his eye, nothing reads it
+
+
+def res_clock(E):
+    """R-907: where the base res falls on the match's stored clock. The dead who come back with no resurrection skill cast on them (`raised` None) come
+    back at the base res, every two minutes; on the stored clock that is the two-minute mark in most matches and 10 to 13 s before it in some (found
+    2026-11-30 on the development set: 3 of 82; his word: the clock diverges like this in matches he has reviewed, an offset for those matches may be
+    all it needs). {n: such returns, phase: the middle of their seconds against the nearest mark (under nought: before it), away: those more than
+    RES_CLOCK_OFF_S from that middle (something else brought him back, which the record does not show)}. A record for the count on every match
+    (`moments.py all` says it at the end of a run); nothing reads it and no reading is moved by it."""
+    import statistics
+    from common import RES_EVERY
+    F, m, ph = E.F, E.m, []
+    pl = set(m.PL)
+    for e in F.ev:
+        if e[1] != "dt" or e[0] is None or e[2] not in pl: continue
+        a, td = e[2], e[0] / 10
+        back = _back(E, a, td)
+        if back is None or raised(E, a, td) is not None: continue
+        v = back % RES_EVERY
+        ph.append(round(v if v < RES_EVERY / 2 else v - RES_EVERY, 1))
+    if not ph: return {"n": 0, "phase": None, "away": 0}
+    md = statistics.median(ph)
+    return {"n": len(ph), "phase": round(md, 1), "away": sum(1 for v in ph if abs(v - md) > RES_CLOCK_OFF_S)}
+
+
 RAISED_LAG_S = 2            # a player brought back by a resurrection skill is found alive by his next sample, up to this long after the cast finished (his samples are about a second apart: 0 to 1.2 s on the development set)
 
 
@@ -2524,9 +2559,7 @@ def raised(E, a, td):
     development set 402 of 1,832 deaths: Death Pact Signet 177, Flesh of My Flesh 150, Resurrection Signet 52, Resurrect 15, Signet of Return 8)."""
     F, m = E.F, E.m
     F.casts()
-    ts = F._track(a)[0]
-    dead = next((u for u in ts if u >= td - 1.05 and not F.alive(a, u)), None)
-    back = None if dead is None else next((u for u in ts if u > dead and F.alive(a, u)), None)
+    back = _back(E, a, td)
     if back is None: return None
     c = max((c for h in F.players(m.team(a)) if h != a for c in F._by_agent.get(h, ()) if c[5] == a and c[4] == "finished" and c[3] is not None and c[1] is not None
              and back - RAISED_LAG_S <= c[3] <= back + .3 and c[3] > td and ((tag_of(F, c[1]) or {}).get("what") or "").startswith("resurrect")), key=lambda c: c[3], default=None)

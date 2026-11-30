@@ -3621,6 +3621,7 @@ def match_records(rid):
     EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
                   "energy": energy.record(M, P, ticks, spots), "excuse": energy.excuse(M, P), "split_holds": jobs.split_holds(M, P),
                   "flag_moments": dict(collections.Counter(r["moment_rule"] for r in M.run_starts() if r["set_off"] is not None))}
+    EXTRA[rid]["res_clock"] = execution.res_clock(EX_)       # R-907: where the base res falls on the stored clock (a count for his eye; nothing reads it)
     EXTRA[rid]["series"] = M.position_series()               # the position every 10 s and at every death, for the win chance over the match (`cases.py winchance`)
     return recs
 
@@ -3738,6 +3739,7 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     def part(r):
         with open(os.path.join(parts, r + ".json")) as f: return json.load(f)
     fm, fe, ep, ut, ut_m, sc, n_rec = collections.Counter(), collections.Counter(), [], collections.Counter(), 0, [], 0
+    rc = []                                                 # R-907: each match's base res against the stored clock's two-minute mark
     with open(path, "w") as f:                               # written a match at a time: the three lists of the file are three passes over the parts
         f.write('{"matches": ' + json.dumps({r: {"map": idx[r]["map"], "date": idx[r]["date"][:10], "teams": idx[r]["teams"], **({"tests_only": True} if r in tests else {})} for r in out}) + ', "records": [')
         first = True
@@ -3757,6 +3759,7 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
             for n_ in ex.get("untagged") or []: ut[n_] += 1
             ut_m += bool(ex.get("untagged"))
             sc += [(r, c) for c in ex.get("selfcheck") or []]
+            if (ex.get("res_clock") or {}).get("n"): rc.append((r, ex["res_clock"]))
         f.write('}, "errors": ' + json.dumps(bad) + "}")
     print(len(out), "matches,", n_rec, "moments,", len(bad), "errors", list(bad.items())[:3])
     kept = [r for r in out if r in tests]
@@ -3767,6 +3770,11 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
           f"{sum(1 for o in ep if o.get('kind') == 'push before it' and not (o.get('told') or {}).get('lines'))} of them with no row to be told on (R-460); "
           f"{sum(1 for o in ep if o.get('kind') != 'push before it' and (o.get('told') or {}).get('lines'))} matches with a Lord line before their play for 28:00; {sum(1 for o in ep if o.get('kind') is None)} in which nobody is sent")
     print(f"untagged skills on a bar (R-767: counted and listed, never read as doing nothing): {len(ut)} skills in {ut_m} matches" + (": " + ", ".join(f"{n} {k}" for n, k in ut.most_common(40)) if ut else ""))
+    import execution as _ex
+    off = sorted(((r, c) for r, c in rc if abs(c["phase"]) >= _ex.RES_CLOCK_OFF_S), key=lambda x: x[1]["phase"])
+    print(f"the base res on the stored clock (R-907): {len(rc)} matches in which the dead come back at a base res; in {len(off)} of them it is {_ex.RES_CLOCK_OFF_S} s or more from the two-minute mark"
+          + (": " + ", ".join(f"{' v '.join(idx[r]['teams'])} {r[:8]} ({c['phase']:+g} s, {c['n']} returns)" for r, c in off[:60]) if off else "")
+          + f"; {sum(c['away'] for _r, c in rc)} returns in {sum(1 for _r, c in rc if c['away'])} matches lie away from their match's own res")
     print(f"self-check (R-488): {len(sc)} times a player is counted in two fights at once for {JOIN_S} s or longer, in {len({r for r, _ in sc})} matches")
     if blanks((x for r in out for x in part(r)["rec"]), (p for r in out for p in (part(r)["ex"] or {}).get("plays", []))): sys.exit(1)
     shutil.rmtree(parts)                                     # the run is whole: the parts have served
