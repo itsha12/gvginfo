@@ -1,13 +1,13 @@
 {
  "node": "capture_speed",
  "target": "R.3",
- "matches": 486,
- "rows": 4103,
+ "matches": 423,
+ "rows": 3760,
  "rate": null,
- "mean": 39.3,
+ "mean": 39.9,
  "validation": {
-  "glass box": 12.984,
-  "simple baseline": 15.6242,
+  "glass box": 13.4784,
+  "simple baseline": 16.0074,
   "metric": "mean absolute error (s)",
   "verdict": "adds to the simple baseline"
  },
@@ -19,7 +19,7 @@
     "defenders_free",
     "escort"
    ],
-   "strength": 0.41,
+   "strength": 0.47,
    "plus_minus": 0.1,
    "status": "supported",
    "kinds": [
@@ -36,8 +36,8 @@
     "damage_10s",
     "def_snare_near"
    ],
-   "strength": 0.0,
-   "plus_minus": 0.01,
+   "strength": -0.04,
+   "plus_minus": 0.02,
    "status": "not clear yet",
    "kinds": [
     "execution"
@@ -49,8 +49,8 @@
    "features": [
     "min_capture_s"
    ],
-   "strength": 2.31,
-   "plus_minus": 0.11,
+   "strength": 2.27,
+   "plus_minus": 0.19,
    "status": "supported",
    "kinds": [
     "state"
@@ -62,8 +62,8 @@
    "features": [
     "runner_class"
    ],
-   "strength": 0.19,
-   "plus_minus": 0.07,
+   "strength": 0.2,
+   "plus_minus": 0.05,
    "status": "supported",
    "kinds": [
     "state"
@@ -75,8 +75,8 @@
    "features": [
     "run_dist"
    ],
-   "strength": 0.41,
-   "plus_minus": 0.04,
+   "strength": 0.42,
+   "plus_minus": 0.05,
    "status": "supported",
    "kinds": [
     "context"
@@ -88,8 +88,8 @@
    "features": [
     "strength_gap"
    ],
-   "strength": 0.04,
-   "plus_minus": 0.03,
+   "strength": 0.03,
+   "plus_minus": 0.02,
    "status": "not clear yet",
    "kinds": [
     "context"
@@ -100,91 +100,91 @@
   {
    "term": "min_capture_s",
    "description": "seconds the carrier needed at least, at its fastest expected carry speed (its speed skills)",
-   "importance": 8.47,
+   "importance": 8.456,
    "curve": [
     {
-     "from": 0.9,
+     "from": 0.3,
      "to": 9.55,
-     "points": -15.8,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 9.55,
-     "to": 12.95,
-     "points": -14.0,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 12.95,
-     "to": 15.55,
-     "points": -11.4,
+     "points": -16.1,
      "plus_minus": 0.5
     },
     {
-     "from": 15.55,
-     "to": 17.35,
-     "points": -8.1,
+     "from": 9.55,
+     "to": 13.05,
+     "points": -14.0,
      "plus_minus": 0.3
+    },
+    {
+     "from": 13.05,
+     "to": 15.65,
+     "points": -11.1,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 15.65,
+     "to": 17.35,
+     "points": -8.2,
+     "plus_minus": 0.2
     },
     {
      "from": 17.35,
-     "to": 18.65,
-     "points": -5.4,
+     "to": 18.55,
+     "points": -5.5,
      "plus_minus": 0.3
     },
     {
-     "from": 18.65,
-     "to": 19.85,
-     "points": -3.2,
+     "from": 18.55,
+     "to": 19.65,
+     "points": -3.5,
+     "plus_minus": 0.5
+    },
+    {
+     "from": 19.65,
+     "to": 21.65,
+     "points": -1.7,
      "plus_minus": 0.2
     },
     {
-     "from": 19.85,
-     "to": 21.95,
-     "points": -0.8,
+     "from": 21.65,
+     "to": 24.55,
+     "points": 0.7,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 24.55,
+     "to": 26.45,
+     "points": 3.6,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 26.45,
+     "to": 27.85,
+     "points": 6.8,
      "plus_minus": 0.1
     },
     {
-     "from": 21.95,
-     "to": 24.95,
-     "points": 1.5,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 24.95,
-     "to": 26.65,
-     "points": 4.0,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 26.65,
-     "to": 27.95,
-     "points": 7.0,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 27.95,
+     "from": 27.85,
      "to": 29.95,
-     "points": 8.9,
+     "points": 8.8,
      "plus_minus": 0.4
     },
     {
      "from": 29.95,
-     "to": 33.45,
-     "points": 10.6,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 33.45,
-     "to": 36.15,
-     "points": 12.7,
+     "to": 33.55,
+     "points": 10.5,
      "plus_minus": 0.3
     },
     {
-     "from": 36.15,
+     "from": 33.55,
+     "to": 36.35,
+     "points": 12.5,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 36.35,
      "to": 45.4,
-     "points": 14.8,
-     "plus_minus": 0.1
+     "points": 15.0,
+     "plus_minus": 0.4
     }
    ],
    "kind": "state"
@@ -192,55 +192,55 @@
   {
    "term": "escort",
    "description": "the runner's escorts",
-   "importance": 3.842,
+   "importance": 4.021,
    "curve": [
     {
      "from": 0.0,
      "to": 0.5,
-     "points": -3.8,
-     "plus_minus": 0.1
+     "points": -3.9,
+     "plus_minus": 0.2
     },
     {
      "from": 0.5,
      "to": 1.5,
-     "points": -0.4,
+     "points": -0.6,
      "plus_minus": 0.2
     },
     {
      "from": 1.5,
      "to": 2.5,
-     "points": 1.6,
-     "plus_minus": 0.2
+     "points": 1.8,
+     "plus_minus": 0.1
     },
     {
      "from": 2.5,
      "to": 3.5,
-     "points": 3.1,
+     "points": 3.6,
      "plus_minus": 0.3
     },
     {
      "from": 3.5,
      "to": 4.5,
-     "points": 4.3,
+     "points": 5.1,
      "plus_minus": 0.2
     },
     {
      "from": 4.5,
      "to": 5.5,
-     "points": 4.1,
-     "plus_minus": 0.2
+     "points": 4.6,
+     "plus_minus": 0.4
     },
     {
      "from": 5.5,
      "to": 6.5,
-     "points": 5.7,
-     "plus_minus": 0.4
+     "points": 6.2,
+     "plus_minus": 0.5
     },
     {
      "from": 6.5,
      "to": 7.0,
-     "points": 12.2,
-     "plus_minus": 0.9
+     "points": 11.1,
+     "plus_minus": 1.0
     }
    ],
    "kind": "state"
@@ -248,91 +248,91 @@
   {
    "term": "run_dist",
    "description": "distance from the runner's spawn to the stand",
-   "importance": 3.221,
+   "importance": 3.26,
    "curve": [
     {
      "from": 4133.0,
-     "to": 4432.5,
-     "points": 5.7,
-     "plus_minus": 0.2
+     "to": 4423.5,
+     "points": 6.2,
+     "plus_minus": 0.5
     },
     {
-     "from": 4432.5,
-     "to": 4821.5,
+     "from": 4423.5,
+     "to": 4803.5,
      "points": 5.9,
-     "plus_minus": 0.2
+     "plus_minus": 0.3
     },
     {
-     "from": 4821.5,
-     "to": 6179.0,
-     "points": 3.9,
-     "plus_minus": 0.2
+     "from": 4803.5,
+     "to": 6173.0,
+     "points": 4.3,
+     "plus_minus": 0.1
     },
     {
-     "from": 6179.0,
-     "to": 6374.0,
+     "from": 6173.0,
+     "to": 6367.5,
      "points": 2.6,
      "plus_minus": 0.3
     },
     {
-     "from": 6374.0,
-     "to": 6556.5,
+     "from": 6367.5,
+     "to": 6541.5,
      "points": 2.0,
      "plus_minus": 0.2
     },
     {
-     "from": 6556.5,
-     "to": 6698.5,
-     "points": 1.0,
+     "from": 6541.5,
+     "to": 6690.5,
+     "points": 1.1,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 6690.5,
+     "to": 6839.5,
+     "points": 0.6,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 6839.5,
+     "to": 7235.5,
+     "points": 0.2,
      "plus_minus": 0.1
     },
     {
-     "from": 6698.5,
-     "to": 6841.0,
-     "points": 1.0,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 6841.0,
-     "to": 7231.0,
-     "points": 0.4,
+     "from": 7235.5,
+     "to": 8250.5,
+     "points": -1.2,
      "plus_minus": 0.1
     },
     {
-     "from": 7231.0,
-     "to": 8246.5,
-     "points": -0.9,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 8246.5,
-     "to": 8415.5,
-     "points": -2.3,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 8415.5,
-     "to": 8496.0,
-     "points": -3.7,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 8496.0,
-     "to": 8769.5,
-     "points": -4.8,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 8769.5,
-     "to": 9244.5,
-     "points": -5.4,
+     "from": 8250.5,
+     "to": 8428.5,
+     "points": -2.8,
      "plus_minus": 0.1
     },
     {
-     "from": 9244.5,
+     "from": 8428.5,
+     "to": 8510.5,
+     "points": -3.8,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 8510.5,
+     "to": 9163.0,
+     "points": -5.0,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 9163.0,
+     "to": 9246.5,
+     "points": -5.2,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 9246.5,
      "to": 9974.0,
-     "points": -5.1,
-     "plus_minus": 0.0
+     "points": -4.7,
+     "plus_minus": 0.2
     }
    ],
    "kind": "context"
@@ -340,60 +340,60 @@
   {
    "term": "runner_class",
    "description": "who carries: 0 warrior, 1 dervish, 2 assassin, 3 paragon, 4 ranger, 5 mesmer, 6 elementalist, 7 necromancer, 8 ritualist, 9 monk",
-   "importance": 2.218,
+   "importance": 2.432,
    "curve": [
     {
      "from": 0.0,
      "to": 0.5,
-     "points": -4.1,
-     "plus_minus": 0.0
+     "points": -4.5,
+     "plus_minus": 0.1
     },
     {
      "from": 0.5,
      "to": 1.5,
-     "points": -2.3,
+     "points": -2.5,
      "plus_minus": 0.1
     },
     {
      "from": 1.5,
      "to": 3.5,
-     "points": -1.1,
-     "plus_minus": 0.1
+     "points": -1.0,
+     "plus_minus": 0.3
     },
     {
      "from": 3.5,
      "to": 4.5,
-     "points": 0.2,
+     "points": 0.8,
      "plus_minus": 0.3
     },
     {
      "from": 4.5,
      "to": 5.5,
-     "points": 1.8,
+     "points": 2.2,
      "plus_minus": 0.1
     },
     {
      "from": 5.5,
      "to": 6.5,
-     "points": 2.1,
-     "plus_minus": 0.2
+     "points": 2.5,
+     "plus_minus": 0.3
     },
     {
      "from": 6.5,
      "to": 7.5,
-     "points": 2.0,
+     "points": 2.2,
      "plus_minus": 0.2
     },
     {
      "from": 7.5,
      "to": 8.5,
-     "points": 2.3,
-     "plus_minus": 0.2
+     "points": 2.5,
+     "plus_minus": 0.0
     },
     {
      "from": 8.5,
      "to": 9.0,
-     "points": 1.4,
+     "points": 1.2,
      "plus_minus": 0.1
     }
    ],
@@ -402,91 +402,91 @@
   {
    "term": "strength_gap",
    "description": "defending team's strength gap",
-   "importance": 0.994,
+   "importance": 0.887,
    "curve": [
     {
      "from": -1183.0,
      "to": -566.5,
-     "points": -2.6,
+     "points": -2.4,
      "plus_minus": 0.2
     },
     {
      "from": -566.5,
      "to": -424.0,
-     "points": -1.9,
+     "points": -1.8,
      "plus_minus": 0.2
     },
     {
      "from": -424.0,
-     "to": -340.5,
+     "to": -335.5,
      "points": -1.1,
-     "plus_minus": 0.2
+     "plus_minus": 0.1
     },
     {
-     "from": -340.5,
+     "from": -335.5,
      "to": -243.0,
-     "points": -0.5,
-     "plus_minus": 0.1
-    },
-    {
-     "from": -243.0,
-     "to": -165.0,
-     "points": -0.3,
-     "plus_minus": 0.1
-    },
-    {
-     "from": -165.0,
-     "to": -79.5,
      "points": -0.4,
      "plus_minus": 0.1
     },
     {
-     "from": -79.5,
-     "to": -5.5,
+     "from": -243.0,
+     "to": -159.0,
      "points": -0.2,
+     "plus_minus": 0.2
+    },
+    {
+     "from": -159.0,
+     "to": -78.5,
+     "points": -0.1,
+     "plus_minus": 0.1
+    },
+    {
+     "from": -78.5,
+     "to": -4.5,
+     "points": 0.2,
      "plus_minus": 0.0
     },
     {
-     "from": -5.5,
-     "to": 56.5,
-     "points": 0.4,
+     "from": -4.5,
+     "to": 48.5,
+     "points": 0.7,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 48.5,
+     "to": 146.0,
+     "points": 1.1,
      "plus_minus": 0.1
     },
     {
-     "from": 56.5,
-     "to": 145.0,
-     "points": 0.8,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 145.0,
-     "to": 230.5,
+     "from": 146.0,
+     "to": 241.0,
      "points": 1.5,
      "plus_minus": 0.1
     },
     {
-     "from": 230.5,
-     "to": 318.0,
-     "points": 1.3,
-     "plus_minus": 0.1
+     "from": 241.0,
+     "to": 321.5,
+     "points": 1.0,
+     "plus_minus": 0.2
     },
     {
-     "from": 318.0,
-     "to": 406.5,
-     "points": 1.2,
-     "plus_minus": 0.1
+     "from": 321.5,
+     "to": 419.5,
+     "points": 0.9,
+     "plus_minus": 0.2
     },
     {
-     "from": 406.5,
+     "from": 419.5,
      "to": 547.0,
-     "points": 0.8,
+     "points": 0.3,
      "plus_minus": 0.1
     },
     {
      "from": 547.0,
      "to": 1183.0,
-     "points": 1.0,
-     "plus_minus": 0.1
+     "points": 0.5,
+     "plus_minus": 0.2
     }
    ],
    "kind": "context"
@@ -494,241 +494,167 @@
   {
    "term": "defenders_free",
    "description": "defenders alive and not on flag duty",
-   "importance": 0.485,
+   "importance": 0.641,
    "curve": [
     {
      "from": 0.0,
      "to": 3.5,
-     "points": -3.6,
-     "plus_minus": 0.6
+     "points": -3.1,
+     "plus_minus": 0.7
     },
     {
      "from": 3.5,
      "to": 4.5,
-     "points": -3.5,
-     "plus_minus": 0.6
+     "points": -4.5,
+     "plus_minus": 0.3
     },
     {
      "from": 4.5,
      "to": 5.5,
      "points": -3.3,
-     "plus_minus": 0.4
+     "plus_minus": 0.2
     },
     {
      "from": 5.5,
      "to": 6.5,
-     "points": -0.6,
+     "points": -0.8,
      "plus_minus": 0.1
     },
     {
      "from": 6.5,
      "to": 7.5,
-     "points": -0.1,
+     "points": -0.2,
      "plus_minus": 0.1
     },
     {
      "from": 7.5,
      "to": 8.0,
-     "points": 0.5,
-     "plus_minus": 0.0
+     "points": 0.7,
+     "plus_minus": 0.1
     }
    ],
    "kind": "decision"
   },
   {
-   "term": "control_10s",
-   "description": "conditions and knockdowns on the runner in the first 10 s",
-   "importance": 0.351,
-   "curve": [
-    {
-     "from": 0.0,
-     "to": 0.5,
-     "points": -0.2,
-     "plus_minus": 0.0
-    },
-    {
-     "from": 0.5,
-     "to": 1.5,
-     "points": 1.8,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 1.5,
-     "to": 2.5,
-     "points": 3.3,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 2.5,
-     "to": 7.0,
-     "points": 0.5,
-     "plus_minus": 0.5
-    }
-   ],
-   "kind": "execution"
-  },
-  {
-   "term": "def_snare_near",
-   "description": "snare power of live defenders within 1,300 of the runner 10 s in (movepower.py)",
-   "importance": 0.316,
-   "curve": [
-    {
-     "from": 0.0,
-     "to": 1.8,
-     "points": -0.1,
-     "plus_minus": 0.0
-    },
-    {
-     "from": 1.8,
-     "to": 10.0,
-     "points": -0.0,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 10.0,
-     "to": 11.95,
-     "points": 0.3,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 11.95,
-     "to": 19.05,
-     "points": 0.4,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 19.05,
-     "to": 20.4,
-     "points": 0.9,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 20.4,
-     "to": 29.7,
-     "points": 1.2,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 29.7,
-     "to": 30.35,
-     "points": 2.1,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 30.35,
-     "to": 31.85,
-     "points": 2.4,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 31.85,
-     "to": 49.5,
-     "points": 0.7,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 49.5,
-     "to": 49.85,
-     "points": -0.7,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 49.85,
-     "to": 144.6,
-     "points": -2.2,
-     "plus_minus": 0.4
-    }
-   ],
-   "kind": "execution"
-  },
-  {
    "term": "damage_10s",
    "description": "damage on the runner in the first 10 s",
-   "importance": 0.297,
+   "importance": 0.273,
    "curve": [
     {
      "from": 0.0,
      "to": 0.5,
-     "points": -0.2,
+     "points": -0.1,
      "plus_minus": 0.0
     },
     {
      "from": 0.5,
      "to": 18.5,
      "points": -0.4,
-     "plus_minus": 0.1
+     "plus_minus": 0.2
     },
     {
      "from": 18.5,
      "to": 27.5,
      "points": -0.4,
-     "plus_minus": 0.0
+     "plus_minus": 0.2
     },
     {
      "from": 27.5,
      "to": 39.5,
-     "points": -0.3,
+     "points": -0.2,
      "plus_minus": 0.1
     },
     {
      "from": 39.5,
      "to": 51.5,
-     "points": -0.1,
-     "plus_minus": 0.1
+     "points": 0.1,
+     "plus_minus": 0.2
     },
     {
      "from": 51.5,
      "to": 64.0,
-     "points": 0.5,
-     "plus_minus": 0.3
+     "points": 0.8,
+     "plus_minus": 0.1
     },
     {
      "from": 64.0,
      "to": 77.5,
-     "points": 0.7,
-     "plus_minus": 0.4
+     "points": 1.0,
+     "plus_minus": 0.3
     },
     {
      "from": 77.5,
      "to": 97.5,
-     "points": 0.9,
+     "points": 1.3,
      "plus_minus": 0.3
     },
     {
      "from": 97.5,
      "to": 117.5,
-     "points": 1.6,
-     "plus_minus": 0.3
+     "points": 1.9,
+     "plus_minus": 0.4
     },
     {
      "from": 117.5,
-     "to": 141.5,
-     "points": 1.9,
+     "to": 138.5,
+     "points": 2.2,
      "plus_minus": 0.5
     },
     {
-     "from": 141.5,
-     "to": 178.5,
-     "points": 2.1,
+     "from": 138.5,
+     "to": 176.5,
+     "points": 2.0,
      "plus_minus": 0.5
     },
     {
-     "from": 178.5,
-     "to": 225.0,
-     "points": 1.8,
-     "plus_minus": 0.6
+     "from": 176.5,
+     "to": 223.5,
+     "points": 1.3,
+     "plus_minus": 0.3
     },
     {
-     "from": 225.0,
-     "to": 309.0,
-     "points": 2.5,
-     "plus_minus": 0.7
+     "from": 223.5,
+     "to": 307.5,
+     "points": 1.6,
+     "plus_minus": 0.5
     },
     {
-     "from": 309.0,
+     "from": 307.5,
      "to": 841.0,
-     "points": 2.8,
-     "plus_minus": 0.5
+     "points": 1.2,
+     "plus_minus": 0.6
+    }
+   ],
+   "kind": "execution"
+  },
+  {
+   "term": "control_10s",
+   "description": "conditions and knockdowns on the runner in the first 10 s",
+   "importance": 0.268,
+   "curve": [
+    {
+     "from": 0.0,
+     "to": 0.5,
+     "points": -0.1,
+     "plus_minus": 0.0
+    },
+    {
+     "from": 0.5,
+     "to": 1.5,
+     "points": 1.9,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 1.5,
+     "to": 2.5,
+     "points": 1.5,
+     "plus_minus": 0.4
+    },
+    {
+     "from": 2.5,
+     "to": 7.0,
+     "points": 0.3,
+     "plus_minus": 0.8
     }
    ],
    "kind": "execution"
@@ -736,40 +662,109 @@
   {
    "term": "pushers_10s",
    "description": "defenders who pushed the runner in the first 10 s",
-   "importance": 0.178,
+   "importance": 0.197,
    "curve": [
     {
      "from": 0.0,
      "to": 0.5,
      "points": 0.1,
-     "plus_minus": 0.1
+     "plus_minus": 0.0
     },
     {
      "from": 0.5,
      "to": 1.5,
-     "points": -0.3,
-     "plus_minus": 0.3
+     "points": -0.4,
+     "plus_minus": 0.2
     },
     {
      "from": 1.5,
      "to": 2.5,
-     "points": -0.6,
-     "plus_minus": 0.5
+     "points": -0.9,
+     "plus_minus": 0.3
     },
     {
      "from": 2.5,
      "to": 3.5,
-     "points": -2.8,
-     "plus_minus": 0.8
+     "points": -2.4,
+     "plus_minus": 0.3
     },
     {
      "from": 3.5,
      "to": 7.0,
-     "points": 1.9,
-     "plus_minus": 0.6
+     "points": 1.0,
+     "plus_minus": 1.2
     }
    ],
    "kind": "execution"
+  },
+  {
+   "term": "def_snare_near",
+   "description": "snare power of live defenders within 1,300 of the runner 10 s in (movepower.py)",
+   "importance": 0.177,
+   "curve": [
+    {
+     "from": 0.0,
+     "to": 1.8,
+     "points": -0.0,
+     "plus_minus": 0.0
+    },
+    {
+     "from": 1.8,
+     "to": 11.95,
+     "points": 0.0,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 11.95,
+     "to": 19.05,
+     "points": 0.1,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 19.05,
+     "to": 20.4,
+     "points": 0.3,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 20.4,
+     "to": 29.7,
+     "points": 0.5,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 29.7,
+     "to": 30.1,
+     "points": 1.6,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 30.1,
+     "to": 31.85,
+     "points": 1.9,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 31.85,
+     "to": 49.5,
+     "points": -0.2,
+     "plus_minus": 0.6
+    },
+    {
+     "from": 49.5,
+     "to": 49.85,
+     "points": -1.1,
+     "plus_minus": 0.7
+    },
+    {
+     "from": 49.85,
+     "to": 89.3,
+     "points": -3.0,
+     "plus_minus": 0.8
+    }
+   ],
+   "kind": "execution",
+   "reads_backwards": true
   }
  ],
  "kinds": {
@@ -784,47 +779,47 @@
   "run_dist": "context",
   "strength_gap": "context"
  },
- "input_cap": 102,
+ "input_cap": 94,
  "inputs": 10,
  "pruned": [],
  "concurrent": {},
  "selection": {
   "defenders_free": {
-   "next": 0.04,
-   "previous": 0.029,
-   "previous_low": 0.014,
+   "next": 0.048,
+   "previous": 0.03,
+   "previous_low": 0.007,
    "marks_situation": false,
    "allocation": true,
    "fix_allowed": true
   },
   "pushers_10s": {
-   "next": 0.116,
+   "next": 0.119,
    "previous": 0.001,
-   "previous_low": 0.002,
+   "previous_low": 0.0,
    "marks_situation": false,
    "allocation": false,
    "fix_allowed": true
   },
   "control_10s": {
-   "next": 0.085,
-   "previous": 0.034,
-   "previous_low": 0.007,
+   "next": 0.076,
+   "previous": 0.037,
+   "previous_low": 0.018,
    "marks_situation": false,
    "allocation": false,
    "fix_allowed": true
   },
   "damage_10s": {
-   "next": 0.1,
-   "previous": 0.005,
+   "next": 0.103,
+   "previous": 0.004,
    "previous_low": 0.001,
    "marks_situation": false,
    "allocation": false,
    "fix_allowed": true
   },
   "def_snare_near": {
-   "next": 0.082,
-   "previous": 0.035,
-   "previous_low": 0.013,
+   "next": 0.081,
+   "previous": 0.041,
+   "previous_low": 0.016,
    "marks_situation": false,
    "allocation": false,
    "fix_allowed": true
@@ -833,22 +828,16 @@
  "marks_situation": [],
  "marks_allocation": [],
  "directions": {
-  "control_10s": {
-   "expected": 1,
-   "fitted_toward_good": 1,
-   "rho": 0.4,
-   "reads_backwards": false
-  },
-  "def_snare_near": {
-   "expected": 1,
-   "fitted_toward_good": 0,
-   "rho": 0.0,
-   "reads_backwards": false
-  },
   "damage_10s": {
    "expected": 1,
    "fitted_toward_good": 1,
-   "rho": 0.96,
+   "rho": 0.8,
+   "reads_backwards": false
+  },
+  "control_10s": {
+   "expected": 1,
+   "fitted_toward_good": 0,
+   "rho": 0.2,
    "reads_backwards": false
   },
   "pushers_10s": {
@@ -856,8 +845,16 @@
    "fitted_toward_good": 0,
    "rho": 0.0,
    "reads_backwards": false
+  },
+  "def_snare_near": {
+   "expected": 1,
+   "fitted_toward_good": -1,
+   "rho": -0.33,
+   "reads_backwards": true
   }
  },
- "reads_backwards": [],
+ "reads_backwards": [
+  "def_snare_near"
+ ],
  "note": "seconds added to (or taken off) the result, against the average"
 }

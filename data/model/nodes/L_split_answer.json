@@ -1,13 +1,13 @@
 {
  "node": "split_answer",
  "target": "P.11",
- "matches": 357,
- "rows": 1362,
+ "matches": 312,
+ "rows": 1205,
  "rate": null,
- "mean": -5.2,
+ "mean": -5.5,
  "validation": {
-  "glass box": 16.0378,
-  "simple baseline": 18.3818,
+  "glass box": 15.7652,
+  "simple baseline": 18.1071,
   "metric": "mean absolute error (s)",
   "verdict": "adds to the simple baseline"
  },
@@ -21,7 +21,7 @@
     "att_main",
     "split_diff"
    ],
-   "strength": 0.47,
+   "strength": 0.54,
    "plus_minus": 0.13,
    "status": "supported",
    "kinds": [
@@ -35,8 +35,8 @@
     "def_free",
     "nearest_to_base"
    ],
-   "strength": 0.59,
-   "plus_minus": 0.15,
+   "strength": 0.6,
+   "plus_minus": 0.1,
    "status": "supported",
    "kinds": [
     "state"
@@ -48,8 +48,8 @@
    "features": [
     "own_area_damage"
    ],
-   "strength": 0.12,
-   "plus_minus": 0.09,
+   "strength": -0.02,
+   "plus_minus": 0.04,
    "status": "not clear yet",
    "kinds": [
     "context"
@@ -61,8 +61,8 @@
    "features": [
     "size"
    ],
-   "strength": 1.04,
-   "plus_minus": 0.16,
+   "strength": 0.82,
+   "plus_minus": 0.26,
    "status": "supported",
    "kinds": [
     "state"
@@ -74,8 +74,8 @@
    "features": [
     "minute"
    ],
-   "strength": 0.06,
-   "plus_minus": 0.08,
+   "strength": -0.01,
+   "plus_minus": 0.03,
    "status": "not clear yet",
    "kinds": [
     "state"
@@ -87,8 +87,8 @@
    "features": [
     "strength_gap"
    ],
-   "strength": 0.05,
-   "plus_minus": 0.09,
+   "strength": -0.0,
+   "plus_minus": 0.05,
    "status": "not clear yet",
    "kinds": [
     "context"
@@ -99,43 +99,43 @@
   {
    "term": "size",
    "description": "split size",
-   "importance": 7.426,
+   "importance": 7.004,
    "curve": [
     {
      "from": 1.0,
      "to": 1.5,
-     "points": 15.4,
-     "plus_minus": 0.8
+     "points": 14.9,
+     "plus_minus": 0.6
     },
     {
      "from": 1.5,
      "to": 2.5,
-     "points": -2.2,
-     "plus_minus": 0.5
+     "points": -2.0,
+     "plus_minus": 0.3
     },
     {
      "from": 2.5,
      "to": 3.5,
-     "points": -5.8,
-     "plus_minus": 0.4
+     "points": -5.7,
+     "plus_minus": 0.5
     },
     {
      "from": 3.5,
      "to": 4.5,
-     "points": -5.7,
-     "plus_minus": 0.3
+     "points": -4.9,
+     "plus_minus": 0.1
     },
     {
      "from": 4.5,
      "to": 5.5,
-     "points": -6.9,
-     "plus_minus": 0.8
+     "points": -7.1,
+     "plus_minus": 0.4
     },
     {
      "from": 5.5,
      "to": 8.0,
-     "points": -11.8,
-     "plus_minus": 1.4
+     "points": -11.3,
+     "plus_minus": 0.7
     }
    ],
    "kind": "state"
@@ -143,91 +143,91 @@
   {
    "term": "nearest_to_base",
    "description": "nearest defender to its base at the split's entry",
-   "importance": 4.513,
+   "importance": 4.37,
    "curve": [
     {
-     "from": 17.0,
-     "to": 386.5,
-     "points": 9.1,
+     "from": 31.0,
+     "to": 420.0,
+     "points": 9.4,
      "plus_minus": 1.2
     },
     {
-     "from": 386.5,
-     "to": 636.5,
-     "points": 5.2,
+     "from": 420.0,
+     "to": 645.5,
+     "points": 5.3,
      "plus_minus": 0.5
     },
     {
-     "from": 636.5,
-     "to": 956.5,
+     "from": 645.5,
+     "to": 976.0,
      "points": 3.0,
-     "plus_minus": 0.4
+     "plus_minus": 0.5
     },
     {
-     "from": 956.5,
-     "to": 1277.0,
-     "points": 1.4,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 1277.0,
-     "to": 1554.5,
-     "points": -0.5,
+     "from": 976.0,
+     "to": 1270.0,
+     "points": 1.6,
      "plus_minus": 0.3
     },
     {
-     "from": 1554.5,
-     "to": 1739.5,
-     "points": -2.3,
+     "from": 1270.0,
+     "to": 1543.0,
+     "points": -0.3,
+     "plus_minus": 0.4
+    },
+    {
+     "from": 1543.0,
+     "to": 1759.0,
+     "points": -2.4,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 1759.0,
+     "to": 2003.0,
+     "points": -3.9,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 2003.0,
+     "to": 2318.5,
+     "points": -5.3,
      "plus_minus": 0.2
     },
     {
-     "from": 1739.5,
-     "to": 1995.5,
-     "points": -3.8,
-     "plus_minus": 0.3
+     "from": 2318.5,
+     "to": 3052.0,
+     "points": -5.9,
+     "plus_minus": 0.2
     },
     {
-     "from": 1995.5,
-     "to": 2304.0,
-     "points": -5.1,
-     "plus_minus": 0.5
-    },
-    {
-     "from": 2304.0,
-     "to": 3032.0,
-     "points": -5.8,
-     "plus_minus": 0.5
-    },
-    {
-     "from": 3032.0,
-     "to": 3803.5,
+     "from": 3052.0,
+     "to": 3798.0,
      "points": -6.1,
-     "plus_minus": 0.5
+     "plus_minus": 0.6
     },
     {
-     "from": 3803.5,
-     "to": 4515.0,
-     "points": -5.0,
+     "from": 3798.0,
+     "to": 4469.0,
+     "points": -4.7,
+     "plus_minus": 0.6
+    },
+    {
+     "from": 4469.0,
+     "to": 5534.5,
+     "points": -2.3,
      "plus_minus": 0.8
     },
     {
-     "from": 4515.0,
-     "to": 5573.0,
-     "points": -3.2,
-     "plus_minus": 0.9
+     "from": 5534.5,
+     "to": 6858.5,
+     "points": 1.3,
+     "plus_minus": 0.7
     },
     {
-     "from": 5573.0,
-     "to": 7068.5,
-     "points": 1.7,
-     "plus_minus": 0.9
-    },
-    {
-     "from": 7068.5,
+     "from": 6858.5,
      "to": 16553.0,
-     "points": 10.9,
-     "plus_minus": 1.3
+     "points": 9.7,
+     "plus_minus": 1.5
     }
    ],
    "kind": "state"
@@ -235,25 +235,25 @@
   {
    "term": "split_diff",
    "description": "players splitting, own minus enemy (discovery, approved)",
-   "importance": 2.816,
+   "importance": 2.866,
    "curve": [
     {
      "from": -6.0,
      "to": -5.5,
-     "points": 5.0,
-     "plus_minus": 6.3
+     "points": -5.5,
+     "plus_minus": 2.3
     },
     {
      "from": -5.5,
      "to": -4.5,
-     "points": -4.8,
-     "plus_minus": 0.9
+     "points": -6.3,
+     "plus_minus": 1.3
     },
     {
      "from": -4.5,
      "to": -3.5,
      "points": -4.2,
-     "plus_minus": 0.3
+     "plus_minus": 0.5
     },
     {
      "from": -3.5,
@@ -265,37 +265,37 @@
      "from": -2.5,
      "to": -1.5,
      "points": -2.0,
-     "plus_minus": 0.6
+     "plus_minus": 0.4
     },
     {
      "from": -1.5,
      "to": -0.5,
-     "points": -0.3,
-     "plus_minus": 0.6
+     "points": -0.4,
+     "plus_minus": 0.2
     },
     {
      "from": -0.5,
      "to": 0.5,
-     "points": 4.2,
-     "plus_minus": 0.7
+     "points": 4.4,
+     "plus_minus": 0.3
     },
     {
      "from": 0.5,
      "to": 1.5,
-     "points": 3.9,
-     "plus_minus": 0.7
+     "points": 3.8,
+     "plus_minus": 0.4
     },
     {
      "from": 1.5,
      "to": 2.5,
-     "points": 6.6,
-     "plus_minus": 1.0
+     "points": 5.8,
+     "plus_minus": 0.5
     },
     {
      "from": 2.5,
      "to": 4.0,
-     "points": 9.6,
-     "plus_minus": 1.3
+     "points": 9.2,
+     "plus_minus": 0.6
     }
    ],
    "kind": "state"
@@ -303,42 +303,42 @@
   {
    "term": "att_main",
    "description": "attackers' main",
-   "importance": 1.205,
+   "importance": 1.335,
    "curve": [
     {
      "from": 1.0,
      "to": 1.5,
-     "points": 13.9,
-     "plus_minus": 4.2
+     "points": 5.9,
+     "plus_minus": 1.4
     },
     {
      "from": 1.5,
      "to": 2.5,
-     "points": -3.2,
-     "plus_minus": 1.3
+     "points": -3.9,
+     "plus_minus": 0.8
     },
     {
      "from": 2.5,
      "to": 3.5,
-     "points": -0.9,
-     "plus_minus": 0.3
+     "points": -1.6,
+     "plus_minus": 0.2
     },
     {
      "from": 3.5,
      "to": 4.5,
-     "points": 0.2,
-     "plus_minus": 0.3
+     "points": 0.6,
+     "plus_minus": 0.4
     },
     {
      "from": 4.5,
      "to": 5.5,
-     "points": -1.2,
-     "plus_minus": 0.1
+     "points": -1.0,
+     "plus_minus": 0.2
     },
     {
      "from": 5.5,
      "to": 6.5,
-     "points": -0.5,
+     "points": -0.3,
      "plus_minus": 0.4
     },
     {
@@ -350,8 +350,8 @@
     {
      "from": 7.5,
      "to": 8.0,
-     "points": 4.6,
-     "plus_minus": 2.2
+     "points": 4.4,
+     "plus_minus": 1.4
     }
    ],
    "kind": "state"
@@ -359,91 +359,165 @@
   {
    "term": "strength_gap",
    "description": "defending team's strength gap",
-   "importance": 0.958,
+   "importance": 1.296,
    "curve": [
     {
      "from": -1096.0,
-     "to": -622.0,
+     "to": -667.5,
      "points": -0.7,
      "plus_minus": 0.9
     },
     {
-     "from": -622.0,
-     "to": -516.0,
-     "points": 0.7,
-     "plus_minus": 0.6
+     "from": -667.5,
+     "to": -522.5,
+     "points": 1.1,
+     "plus_minus": 0.1
     },
     {
-     "from": -516.0,
-     "to": -390.5,
-     "points": 1.6,
+     "from": -522.5,
+     "to": -414.0,
+     "points": 2.5,
+     "plus_minus": 0.2
+    },
+    {
+     "from": -414.0,
+     "to": -332.5,
+     "points": 1.9,
+     "plus_minus": 0.2
+    },
+    {
+     "from": -332.5,
+     "to": -253.0,
+     "points": 1.9,
+     "plus_minus": 0.2
+    },
+    {
+     "from": -253.0,
+     "to": -157.0,
+     "points": 1.0,
      "plus_minus": 0.3
     },
     {
-     "from": -390.5,
-     "to": -318.0,
-     "points": 1.7,
+     "from": -157.0,
+     "to": -66.0,
+     "points": -0.2,
+     "plus_minus": 0.2
+    },
+    {
+     "from": -66.0,
+     "to": 6.5,
+     "points": -0.9,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 6.5,
+     "to": 64.0,
+     "points": -1.6,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 64.0,
+     "to": 171.5,
+     "points": -2.2,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 171.5,
+     "to": 296.0,
+     "points": -2.0,
+     "plus_minus": 0.1
+    },
+    {
+     "from": 296.0,
+     "to": 401.5,
+     "points": -1.4,
+     "plus_minus": 0.1
+    },
+    {
+     "from": 401.5,
+     "to": 522.5,
+     "points": 0.6,
+     "plus_minus": 0.6
+    },
+    {
+     "from": 522.5,
+     "to": 1055.0,
+     "points": -0.1,
+     "plus_minus": 0.7
+    }
+   ],
+   "kind": "context"
+  },
+  {
+   "term": "own_area_damage",
+   "description": "area-damage skills on the defenders' bars (discovery, approved)",
+   "importance": 1.062,
+   "curve": [
+    {
+     "from": 0.0,
+     "to": 0.5,
+     "points": -0.8,
+     "plus_minus": 0.1
+    },
+    {
+     "from": 0.5,
+     "to": 1.5,
+     "points": -0.5,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 1.5,
+     "to": 2.5,
+     "points": 0.7,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 2.5,
+     "to": 3.5,
+     "points": 1.2,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 3.5,
+     "to": 4.5,
+     "points": 2.6,
      "plus_minus": 0.5
     },
     {
-     "from": -318.0,
-     "to": -234.0,
-     "points": 1.6,
+     "from": 4.5,
+     "to": 5.5,
+     "points": 3.9,
+     "plus_minus": 0.8
+    },
+    {
+     "from": 5.5,
+     "to": 6.5,
+     "points": 5.4,
      "plus_minus": 0.7
     },
     {
-     "from": -234.0,
-     "to": -108.0,
-     "points": 0.5,
-     "plus_minus": 0.5
-    },
-    {
-     "from": -108.0,
-     "to": -36.5,
-     "points": -0.6,
-     "plus_minus": 0.5
-    },
-    {
-     "from": -36.5,
-     "to": 22.5,
-     "points": -1.2,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 22.5,
-     "to": 108.0,
-     "points": -1.0,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 108.0,
-     "to": 212.5,
-     "points": -1.5,
-     "plus_minus": 0.5
-    },
-    {
-     "from": 212.5,
-     "to": 320.5,
-     "points": -0.9,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 320.5,
-     "to": 421.5,
-     "points": -0.9,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 421.5,
-     "to": 541.5,
-     "points": 0.1,
-     "plus_minus": 0.5
-    },
-    {
-     "from": 541.5,
-     "to": 1108.0,
-     "points": 0.4,
+     "from": 6.5,
+     "to": 9.5,
+     "points": 6.0,
      "plus_minus": 0.6
+    },
+    {
+     "from": 9.5,
+     "to": 11.5,
+     "points": 6.8,
+     "plus_minus": 0.6
+    },
+    {
+     "from": 11.5,
+     "to": 12.5,
+     "points": 5.0,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 12.5,
+     "to": 13.0,
+     "points": 10.2,
+     "plus_minus": 1.1
     }
    ],
    "kind": "context"
@@ -451,300 +525,182 @@
   {
    "term": "flag_lead",
    "description": "defenders' flag lead (s)",
-   "importance": 0.843,
+   "importance": 0.717,
    "curve": [
     {
      "from": -80.0,
      "to": -63.5,
-     "points": -1.1,
-     "plus_minus": 0.7
+     "points": 0.3,
+     "plus_minus": 0.5
     },
     {
      "from": -63.5,
      "to": -55.5,
-     "points": -1.1,
-     "plus_minus": 0.5
+     "points": -0.5,
+     "plus_minus": 0.3
     },
     {
      "from": -55.5,
      "to": -41.5,
-     "points": -0.6,
-     "plus_minus": 0.3
+     "points": 0.1,
+     "plus_minus": 0.6
     },
     {
      "from": -41.5,
      "to": -32.5,
-     "points": -1.1,
+     "points": -0.9,
      "plus_minus": 0.4
     },
     {
      "from": -32.5,
      "to": -17.5,
-     "points": -0.7,
-     "plus_minus": 0.1
+     "points": -0.9,
+     "plus_minus": 0.3
     },
     {
      "from": -17.5,
      "to": -5.5,
-     "points": -0.6,
-     "plus_minus": 0.1
+     "points": -0.7,
+     "plus_minus": 0.2
     },
     {
      "from": -5.5,
      "to": 5.5,
-     "points": -0.4,
-     "plus_minus": 0.1
+     "points": -0.9,
+     "plus_minus": 0.2
     },
     {
      "from": 5.5,
-     "to": 15.5,
-     "points": 0.5,
-     "plus_minus": 0.3
+     "to": 16.5,
+     "points": -0.2,
+     "plus_minus": 0.4
     },
     {
-     "from": 15.5,
+     "from": 16.5,
      "to": 26.5,
-     "points": 0.3,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 26.5,
-     "to": 37.5,
-     "points": -0.1,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 37.5,
-     "to": 50.5,
-     "points": 0.3,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 50.5,
-     "to": 57.5,
-     "points": 0.7,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 57.5,
-     "to": 70.5,
-     "points": 1.2,
-     "plus_minus": 0.5
-    },
-    {
-     "from": 70.5,
-     "to": 80.0,
-     "points": 2.9,
-     "plus_minus": 0.6
-    }
-   ],
-   "kind": "state"
-  },
-  {
-   "term": "own_area_damage",
-   "description": "area-damage skills on the defenders' bars (discovery, approved)",
-   "importance": 0.672,
-   "curve": [
-    {
-     "from": 0.0,
-     "to": 0.5,
-     "points": -0.5,
-     "plus_minus": 0.0
-    },
-    {
-     "from": 0.5,
-     "to": 1.5,
      "points": -0.2,
      "plus_minus": 0.2
     },
     {
-     "from": 1.5,
-     "to": 2.5,
-     "points": -0.1,
-     "plus_minus": 0.0
-    },
-    {
-     "from": 2.5,
-     "to": 3.5,
-     "points": 0.3,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 3.5,
-     "to": 4.5,
-     "points": 1.2,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 4.5,
-     "to": 5.5,
-     "points": 1.9,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 5.5,
-     "to": 6.5,
-     "points": 3.9,
-     "plus_minus": 0.9
-    },
-    {
-     "from": 6.5,
-     "to": 9.5,
-     "points": 5.5,
-     "plus_minus": 0.6
-    },
-    {
-     "from": 9.5,
-     "to": 11.5,
-     "points": 6.1,
-     "plus_minus": 0.6
-    },
-    {
-     "from": 11.5,
-     "to": 12.5,
-     "points": 5.0,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 12.5,
-     "to": 13.0,
-     "points": 8.4,
-     "plus_minus": 2.7
-    }
-   ],
-   "kind": "context"
-  },
-  {
-   "term": "minute",
-   "description": "minute",
-   "importance": 0.553,
-   "curve": [
-    {
-     "from": 0.5,
-     "to": 1.45,
-     "points": 2.0,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 1.45,
-     "to": 2.85,
-     "points": -0.1,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 2.85,
-     "to": 4.05,
-     "points": 0.4,
+     "from": 26.5,
+     "to": 35.5,
+     "points": -0.7,
      "plus_minus": 0.1
     },
     {
-     "from": 4.05,
-     "to": 5.55,
-     "points": -0.1,
-     "plus_minus": 0.4
-    },
-    {
-     "from": 5.55,
-     "to": 7.15,
-     "points": -0.1,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 7.15,
-     "to": 8.85,
-     "points": 0.5,
-     "plus_minus": 0.3
-    },
-    {
-     "from": 8.85,
-     "to": 10.45,
-     "points": 0.8,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 10.45,
-     "to": 12.35,
+     "from": 35.5,
+     "to": 48.5,
      "points": 0.1,
-     "plus_minus": 0.2
+     "plus_minus": 0.4
     },
     {
-     "from": 12.35,
-     "to": 14.15,
-     "points": -0.4,
-     "plus_minus": 0.3
+     "from": 48.5,
+     "to": 56.5,
+     "points": 0.4,
+     "plus_minus": 0.7
     },
     {
-     "from": 14.15,
-     "to": 16.75,
-     "points": -0.7,
-     "plus_minus": 0.2
+     "from": 56.5,
+     "to": 68.0,
+     "points": 0.7,
+     "plus_minus": 0.8
     },
     {
-     "from": 16.75,
-     "to": 19.0,
-     "points": -0.7,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 19.0,
-     "to": 21.75,
-     "points": -0.8,
-     "plus_minus": 0.1
-    },
-    {
-     "from": 21.75,
-     "to": 24.95,
-     "points": -1.0,
-     "plus_minus": 0.2
-    },
-    {
-     "from": 24.95,
-     "to": 27.9,
-     "points": -0.0,
-     "plus_minus": 0.2
+     "from": 68.0,
+     "to": 80.0,
+     "points": 3.3,
+     "plus_minus": 0.4
     }
    ],
    "kind": "state"
   },
   {
-   "term": "def_free",
-   "description": "defenders alive and not on flag duty",
-   "importance": 0.526,
+   "term": "minute",
+   "description": "minute",
+   "importance": 0.7,
    "curve": [
     {
-     "from": 0.0,
-     "to": 3.5,
-     "points": 6.2,
-     "plus_minus": 1.2
-    },
-    {
-     "from": 3.5,
-     "to": 4.5,
-     "points": 5.0,
-     "plus_minus": 0.7
-    },
-    {
-     "from": 4.5,
-     "to": 5.5,
-     "points": -0.1,
+     "from": 0.5,
+     "to": 1.45,
+     "points": 1.6,
      "plus_minus": 0.4
     },
     {
-     "from": 5.5,
-     "to": 6.5,
-     "points": -0.8,
-     "plus_minus": 0.2
+     "from": 1.45,
+     "to": 2.95,
+     "points": -1.2,
+     "plus_minus": 0.6
     },
     {
-     "from": 6.5,
-     "to": 7.5,
-     "points": -0.5,
+     "from": 2.95,
+     "to": 4.15,
+     "points": -0.8,
+     "plus_minus": 0.4
+    },
+    {
+     "from": 4.15,
+     "to": 5.65,
+     "points": -1.0,
      "plus_minus": 0.3
     },
     {
-     "from": 7.5,
-     "to": 8.0,
+     "from": 5.65,
+     "to": 7.15,
+     "points": -0.6,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 7.15,
+     "to": 8.75,
+     "points": 0.2,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 8.75,
+     "to": 10.35,
+     "points": 1.2,
+     "plus_minus": 0.5
+    },
+    {
+     "from": 10.35,
+     "to": 12.25,
+     "points": 0.8,
+     "plus_minus": 0.4
+    },
+    {
+     "from": 12.25,
+     "to": 13.95,
+     "points": 0.5,
+     "plus_minus": 0.2
+    },
+    {
+     "from": 13.95,
+     "to": 16.55,
      "points": -0.0,
+     "plus_minus": 0.1
+    },
+    {
+     "from": 16.55,
+     "to": 18.85,
+     "points": -0.3,
+     "plus_minus": 0.3
+    },
+    {
+     "from": 18.85,
+     "to": 21.65,
+     "points": -0.5,
+     "plus_minus": 0.4
+    },
+    {
+     "from": 21.65,
+     "to": 24.75,
+     "points": -0.5,
+     "plus_minus": 0.5
+    },
+    {
+     "from": 24.75,
+     "to": 27.9,
+     "points": 0.6,
      "plus_minus": 0.2
     }
    ],
@@ -753,49 +709,87 @@
   {
    "term": "def_alive",
    "description": "defenders alive",
-   "importance": 0.467,
+   "importance": 0.504,
    "curve": [
     {
      "from": 0.0,
-     "to": 2.5,
-     "points": 1.3,
-     "plus_minus": 2.4
-    },
-    {
-     "from": 2.5,
      "to": 3.5,
-     "points": 6.0,
-     "plus_minus": 3.9
+     "points": 8.9,
+     "plus_minus": 3.0
     },
     {
      "from": 3.5,
      "to": 4.5,
-     "points": 5.0,
-     "plus_minus": 1.6
+     "points": 7.1,
+     "plus_minus": 2.8
     },
     {
      "from": 4.5,
      "to": 5.5,
-     "points": 0.8,
-     "plus_minus": 0.7
+     "points": 0.6,
+     "plus_minus": 0.9
     },
     {
      "from": 5.5,
      "to": 6.5,
-     "points": -1.4,
-     "plus_minus": 0.9
+     "points": -2.5,
+     "plus_minus": 0.6
     },
     {
      "from": 6.5,
      "to": 7.5,
-     "points": -1.8,
+     "points": -1.7,
      "plus_minus": 0.5
     },
     {
      "from": 7.5,
      "to": 8.0,
+     "points": -0.0,
+     "plus_minus": 0.1
+    }
+   ],
+   "kind": "state"
+  },
+  {
+   "term": "def_free",
+   "description": "defenders alive and not on flag duty",
+   "importance": 0.381,
+   "curve": [
+    {
+     "from": 0.0,
+     "to": 3.5,
+     "points": 5.3,
+     "plus_minus": 2.0
+    },
+    {
+     "from": 3.5,
+     "to": 4.5,
+     "points": 3.8,
+     "plus_minus": 1.2
+    },
+    {
+     "from": 4.5,
+     "to": 5.5,
+     "points": -0.4,
+     "plus_minus": 1.1
+    },
+    {
+     "from": 5.5,
+     "to": 6.5,
+     "points": -0.9,
+     "plus_minus": 0.6
+    },
+    {
+     "from": 6.5,
+     "to": 7.5,
      "points": 0.1,
      "plus_minus": 0.2
+    },
+    {
+     "from": 7.5,
+     "to": 8.0,
+     "points": -0.2,
+     "plus_minus": 0.3
     }
    ],
    "kind": "state"
@@ -813,7 +807,7 @@
   "minute": "state",
   "strength_gap": "context"
  },
- "input_cap": 34,
+ "input_cap": 30,
  "inputs": 10,
  "pruned": [],
  "concurrent": {},

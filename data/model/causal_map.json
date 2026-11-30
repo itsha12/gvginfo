@@ -591,15 +591,15 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0211,
+     "strength": 0.0223,
      "plus_minus": 0.002,
      "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "dps_v_usual"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -610,26 +610,25 @@
    "why": "a 5v3 fails to convert when its heads hide few damage dealers against healers, its damage is shut down, its bursts don't line up, the 3 kite to their pit or NPCs, or it doesn't commit",
    "source": "Claude",
    "confirmed_by_denning": true,
-   "status": "supported",
+   "status": "hypothesis",
    "tactics": [
     "J3"
    ],
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0075,
-     "plus_minus": 0.0021,
-     "status": "supported",
+     "strength": 0.0046,
+     "plus_minus": 0.0031,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "spikes_10s",
       "spike_spread"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   },
-   "status_by": "data"
+   }
   },
   {
    "from": "P.8",
@@ -655,15 +654,15 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0,
-     "plus_minus": 0.0008,
+     "strength": 0.0009,
+     "plus_minus": 0.0009,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "pushed"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -688,22 +687,7 @@
    "tactics": [
     "J4"
    ],
-   "measured": {
-    "collapse": {
-     "node": "collapse",
-     "strength": 0.0003,
-     "plus_minus": 0.0005,
-     "status": "not clear yet",
-     "metric": "log loss",
-     "matches": 457,
-     "features": [
-      "escape_ready",
-      "split_speed_power",
-      "split_escapes"
-     ],
-     "date": "2026-11-09"
-    }
-   }
+   "measured": {}
   },
   {
    "from": "P.8",
@@ -729,15 +713,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.001,
-     "plus_minus": 0.0006,
+     "strength": 0.0012,
+     "plus_minus": 0.0008,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "latency"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -755,14 +739,14 @@
     "power_play": {
      "node": "power_play",
      "strength": -0.0001,
-     "plus_minus": 0.0002,
+     "plus_minus": 0.0004,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "flag_lead"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -823,15 +807,15 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": -0.0003,
+     "strength": -0.0004,
      "plus_minus": 0.0004,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "blind_secs_on_own_10s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -854,26 +838,25 @@
    "why": "a team can't kill because of the enemy's defence (prots, blocks), shutdown of its spikers (interrupts, knockdowns, Blind, strips) or spread damage",
    "source": "Claude",
    "confirmed_by_denning": true,
-   "status": "supported",
+   "status": "hypothesis",
    "tactics": [
     "K12"
    ],
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0075,
-     "plus_minus": 0.0021,
-     "status": "supported",
+     "strength": 0.0046,
+     "plus_minus": 0.0031,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "spikes_10s",
       "spike_spread"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   },
-   "status_by": "data"
+   }
   },
   {
    "from": "P.1",
@@ -888,16 +871,16 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0071,
-     "plus_minus": 0.0011,
+     "strength": 0.0065,
+     "plus_minus": 0.0022,
      "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "spikes_on_healers",
       "healer_damage_share"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1037,15 +1020,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0056,
-     "plus_minus": 0.0019,
+     "strength": 0.0052,
+     "plus_minus": 0.0018,
      "status": "supported",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "split_dp"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1096,15 +1079,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0056,
-     "plus_minus": 0.0019,
+     "strength": 0.0052,
+     "plus_minus": 0.0018,
      "status": "supported",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "split_dp"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1214,11 +1197,11 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": 0.0025,
-     "plus_minus": 0.0012,
-     "status": "supported",
+     "strength": 0.0038,
+     "plus_minus": 0.002,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "stand_own",
       "stand_enemy",
@@ -1227,15 +1210,15 @@
       "runner_line",
       "runner_class"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "flag_swing": {
      "node": "flag_swing",
-     "strength": 0.78,
-     "plus_minus": 0.07,
+     "strength": 0.81,
+     "plus_minus": 0.09,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "waiting_runner",
       "backup_flag",
@@ -1250,31 +1233,31 @@
       "own_cap_before_boost",
       "enemy_cap_before_boost"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0011,
-     "plus_minus": 0.0004,
-     "status": "supported",
+     "strength": 0.0008,
+     "plus_minus": 0.0005,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "runner_class"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.19,
-     "plus_minus": 0.07,
+     "strength": 0.2,
+     "plus_minus": 0.05,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "runner_class"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1295,26 +1278,26 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": -0.0001,
-     "plus_minus": 0.0009,
+     "strength": 0.002,
+     "plus_minus": 0.0012,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "escort",
       "own_main",
       "enemy_main",
       "enemy_power_play"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "flag_swing": {
      "node": "flag_swing",
-     "strength": -0.01,
+     "strength": 0.0,
      "plus_minus": 0.02,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "own_alive",
       "enemy_alive",
@@ -1325,34 +1308,34 @@
       "own_in_enemy_base",
       "enemy_in_own_base"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.41,
+     "strength": 0.47,
      "plus_minus": 0.1,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "defenders_free",
       "escort"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": -0.0002,
-     "plus_minus": 0.0005,
+     "strength": 0.0007,
+     "plus_minus": 0.0006,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "escort",
       "att_main",
       "def_main"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1373,51 +1356,51 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": 0.0031,
-     "plus_minus": 0.0008,
-     "status": "supported",
+     "strength": 0.0036,
+     "plus_minus": 0.0027,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "flag_swing": {
      "node": "flag_swing",
-     "strength": -0.01,
+     "strength": 0.0,
      "plus_minus": 0.01,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.41,
-     "plus_minus": 0.04,
+     "strength": 0.42,
+     "plus_minus": 0.05,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0036,
-     "plus_minus": 0.0009,
-     "status": "supported",
+     "strength": 0.0044,
+     "plus_minus": 0.0026,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1435,26 +1418,26 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": -0.0001,
-     "plus_minus": 0.0009,
+     "strength": 0.002,
+     "plus_minus": 0.0012,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "escort",
       "own_main",
       "enemy_main",
       "enemy_power_play"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "flag_swing": {
      "node": "flag_swing",
-     "strength": -0.01,
+     "strength": 0.0,
      "plus_minus": 0.02,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "own_alive",
       "enemy_alive",
@@ -1465,34 +1448,34 @@
       "own_in_enemy_base",
       "enemy_in_own_base"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.41,
+     "strength": 0.47,
      "plus_minus": 0.1,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "defenders_free",
       "escort"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": -0.0002,
-     "plus_minus": 0.0005,
+     "strength": 0.0007,
+     "plus_minus": 0.0006,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "escort",
       "att_main",
       "def_main"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1532,30 +1515,30 @@
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": 0.0029,
-     "plus_minus": 0.001,
-     "status": "supported",
+     "strength": 0.0014,
+     "plus_minus": 0.0009,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "latency",
       "defenders"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "pit_npc_loss": {
      "node": "pit_npc_loss",
-     "strength": 0.0737,
-     "plus_minus": 0.0031,
+     "strength": 0.0652,
+     "plus_minus": 0.0033,
      "status": "supported",
      "metric": "log loss",
-     "matches": 504,
+     "matches": 439,
      "features": [
       "defenders",
       "defender_healers",
       "defenders_elsewhere"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1573,31 +1556,31 @@
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": 0.0028,
-     "plus_minus": 0.0007,
-     "status": "supported",
+     "strength": 0.0004,
+     "plus_minus": 0.001,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "size",
       "main_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "pit_npc_loss": {
      "node": "pit_npc_loss",
-     "strength": 0.003,
-     "plus_minus": 0.0008,
+     "strength": 0.002,
+     "plus_minus": 0.0003,
      "status": "supported",
      "metric": "log loss",
-     "matches": 504,
+     "matches": 439,
      "features": [
       "attackers",
       "attacker_healers",
       "attackers_share",
       "attackers_outside"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1651,11 +1634,11 @@
    "measured": {
     "split_chance": {
      "node": "split_chance",
-     "strength": 0.029,
-     "plus_minus": 0.0018,
+     "strength": 0.0281,
+     "plus_minus": 0.0021,
      "status": "supported",
      "metric": "log loss",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "flag_lead",
       "own_alive",
@@ -1668,7 +1651,7 @@
       "turtle_diff",
       "pit_pressure_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -1866,15 +1849,15 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0074,
-     "plus_minus": 0.001,
+     "strength": 0.0071,
+     "plus_minus": 0.003,
      "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -2340,18 +2323,18 @@
    "measured": {
     "split_answer": {
      "node": "split_answer",
-     "strength": 0.47,
+     "strength": 0.54,
      "plus_minus": 0.13,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "flag_lead",
       "def_alive",
       "att_main",
       "split_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -2376,15 +2359,15 @@
    "measured": {
     "split_answer": {
      "node": "split_answer",
-     "strength": 0.06,
-     "plus_minus": 0.08,
+     "strength": -0.01,
+     "plus_minus": 0.03,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "minute"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -2399,15 +2382,15 @@
    "measured": {
     "split_answer": {
      "node": "split_answer",
-     "strength": 0.12,
-     "plus_minus": 0.09,
+     "strength": -0.02,
+     "plus_minus": 0.04,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "own_area_damage"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -2422,15 +2405,15 @@
    "measured": {
     "split_answer": {
      "node": "split_answer",
-     "strength": 0.05,
-     "plus_minus": 0.09,
+     "strength": -0.0,
+     "plus_minus": 0.05,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -2946,11 +2929,11 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": 0.0025,
-     "plus_minus": 0.0012,
-     "status": "supported",
+     "strength": 0.0038,
+     "plus_minus": 0.002,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "stand_own",
       "stand_enemy",
@@ -2959,15 +2942,15 @@
       "runner_line",
       "runner_class"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "flag_swing": {
      "node": "flag_swing",
-     "strength": 0.78,
-     "plus_minus": 0.07,
+     "strength": 0.81,
+     "plus_minus": 0.09,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "waiting_runner",
       "backup_flag",
@@ -2982,31 +2965,31 @@
       "own_cap_before_boost",
       "enemy_cap_before_boost"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0011,
-     "plus_minus": 0.0004,
-     "status": "supported",
+     "strength": 0.0008,
+     "plus_minus": 0.0005,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "runner_class"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.19,
-     "plus_minus": 0.07,
+     "strength": 0.2,
+     "plus_minus": 0.05,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "runner_class"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3035,39 +3018,39 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": 0.0333,
-     "plus_minus": 0.0028,
+     "strength": 0.0324,
+     "plus_minus": 0.0037,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "min_capture_s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0327,
-     "plus_minus": 0.0027,
+     "strength": 0.0335,
+     "plus_minus": 0.0037,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "min_capture_s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 2.31,
-     "plus_minus": 0.11,
+     "strength": 2.27,
+     "plus_minus": 0.19,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "min_capture_s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3084,15 +3067,15 @@
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": -0.002,
-     "plus_minus": 0.0011,
+     "strength": -0.0009,
+     "plus_minus": 0.0016,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "split_healers"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3186,15 +3169,15 @@
    "measured": {
     "split_answer": {
      "node": "split_answer",
-     "strength": 0.12,
-     "plus_minus": 0.09,
+     "strength": -0.02,
+     "plus_minus": 0.04,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "own_area_damage"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3235,15 +3218,15 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": -0.0007,
+     "strength": -0.0008,
      "plus_minus": 0.0005,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "enemy_strips_v_own_prots"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3371,51 +3354,51 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": 0.0031,
-     "plus_minus": 0.0008,
-     "status": "supported",
+     "strength": 0.0036,
+     "plus_minus": 0.0027,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "flag_swing": {
      "node": "flag_swing",
-     "strength": -0.01,
+     "strength": 0.0,
      "plus_minus": 0.01,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.41,
-     "plus_minus": 0.04,
+     "strength": 0.42,
+     "plus_minus": 0.05,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0036,
-     "plus_minus": 0.0009,
-     "status": "supported",
+     "strength": 0.0044,
+     "plus_minus": 0.0026,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "run_dist"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3467,11 +3450,11 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": -0.001,
-     "plus_minus": 0.0005,
-     "status": "rejected",
+     "strength": -0.0005,
+     "plus_minus": 0.0007,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "crippled_so_far",
       "knocked_down_so_far",
@@ -3480,34 +3463,34 @@
       "pushers_so_far",
       "enemy_snare_near"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.0,
-     "plus_minus": 0.01,
+     "strength": -0.04,
+     "plus_minus": 0.02,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "pushers_10s",
       "control_10s",
       "damage_10s",
       "def_snare_near"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0,
-     "plus_minus": 0.0003,
+     "strength": 0.0001,
+     "plus_minus": 0.0002,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "def_snare_near"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3517,58 +3500,59 @@
    "why": "stronger teams play better at everything; kept in every model so play isn't confused with strength",
    "source": "Claude",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": 0.0005,
-     "plus_minus": 0.0007,
-     "status": "not clear yet",
+     "strength": 0.0009,
+     "plus_minus": 0.0003,
+     "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "flag_swing": {
      "node": "flag_swing",
-     "strength": 0.06,
-     "plus_minus": 0.04,
-     "status": "not clear yet",
+     "strength": 0.07,
+     "plus_minus": 0.03,
+     "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "capture_speed": {
      "node": "capture_speed",
-     "strength": 0.04,
-     "plus_minus": 0.03,
+     "strength": 0.03,
+     "plus_minus": 0.02,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 486,
+     "matches": 423,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0008,
-     "plus_minus": 0.0006,
+     "strength": 0.0006,
+     "plus_minus": 0.0005,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "S.scoreboard",
@@ -3581,37 +3565,37 @@
    "measured": {
     "flag_swing": {
      "node": "flag_swing",
-     "strength": 0.66,
-     "plus_minus": 0.07,
+     "strength": 0.54,
+     "plus_minus": 0.09,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "flag_lead",
       "morale_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_outcome": {
      "node": "run_outcome",
-     "strength": 0.0106,
-     "plus_minus": 0.002,
+     "strength": 0.01,
+     "plus_minus": 0.0016,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "morale_diff",
       "boost_clock"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0403,
-     "plus_minus": 0.0031,
+     "strength": 0.0385,
+     "plus_minus": 0.0022,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "boost_clock",
       "stand",
@@ -3619,7 +3603,7 @@
       "morale_diff",
       "down_diff_s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3635,16 +3619,16 @@
    "measured": {
     "flag_swing": {
      "node": "flag_swing",
-     "strength": -0.0,
+     "strength": 0.01,
      "plus_minus": 0.01,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "own_deaths_30s",
       "enemy_deaths_30s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3663,12 +3647,12 @@
      "plus_minus": 0.01,
      "status": "not clear yet",
      "metric": "mean absolute error (s)",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "minute",
       "res_in"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3683,18 +3667,18 @@
    "measured": {
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0002,
+     "strength": -0.0002,
      "plus_minus": 0.0006,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "def_free",
       "pushers_so_far",
       "control_so_far",
       "damage_so_far"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3709,11 +3693,11 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0398,
-     "plus_minus": 0.0063,
+     "strength": 0.034,
+     "plus_minus": 0.004,
      "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "size",
       "own_main",
@@ -3723,7 +3707,7 @@
       "short_backside",
       "short_base"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3739,16 +3723,16 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0191,
-     "plus_minus": 0.0024,
+     "strength": 0.0195,
+     "plus_minus": 0.0051,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "own_local",
       "enemy_local"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3759,22 +3743,23 @@
    "why": "frontline defensive peel (hitting or snaring enemies on its own backline) protects the healers",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0,
+     "strength": 0.0012,
      "plus_minus": 0.0003,
-     "status": "not clear yet",
+     "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "peel_defensive_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "P.17",
@@ -3787,17 +3772,17 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0121,
-     "plus_minus": 0.0024,
+     "strength": 0.0162,
+     "plus_minus": 0.002,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "ready_interrupt_diff",
       "dazed_casts_diff",
       "blind_attacks_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3813,16 +3798,16 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0003,
-     "plus_minus": 0.0012,
+     "strength": -0.0017,
+     "plus_minus": 0.0014,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "strip_right_diff",
       "strip_value_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3837,16 +3822,16 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.001,
-     "plus_minus": 0.0008,
+     "strength": -0.0006,
+     "plus_minus": 0.0006,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "blind_front_secs_diff",
       "blind_defensive_secs_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "override_approved": true
@@ -3862,16 +3847,16 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0199,
-     "plus_minus": 0.0044,
+     "strength": 0.0242,
+     "plus_minus": 0.0036,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "spike_spread_diff",
       "spikes_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3887,15 +3872,15 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0234,
-     "plus_minus": 0.004,
+     "strength": 0.0193,
+     "plus_minus": 0.0023,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "dps_v_usual_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3911,16 +3896,16 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0013,
-     "plus_minus": 0.0011,
+     "strength": 0.0008,
+     "plus_minus": 0.0009,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "hex_secs_diff",
       "hex_right_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3935,15 +3920,15 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0001,
-     "plus_minus": 0.0013,
+     "strength": 0.0005,
+     "plus_minus": 0.0009,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -3958,16 +3943,16 @@
    "measured": {
     "split_chance": {
      "node": "split_chance",
-     "strength": 0.0025,
-     "plus_minus": 0.0006,
+     "strength": 0.0024,
+     "plus_minus": 0.0003,
      "status": "supported",
      "metric": "log loss",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "minute",
       "res_in"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -3983,11 +3968,11 @@
    "measured": {
     "split_chance": {
      "node": "split_chance",
-     "strength": 0.01,
-     "plus_minus": 0.0033,
+     "strength": 0.0106,
+     "plus_minus": 0.0026,
      "status": "supported",
      "metric": "log loss",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "own_speed_power",
       "own_escapes",
@@ -3996,7 +3981,7 @@
       "spike_build_own",
       "own_knockdowns"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4012,15 +3997,15 @@
    "measured": {
     "split_chance": {
      "node": "split_chance",
-     "strength": -0.0001,
-     "plus_minus": 0.0003,
+     "strength": 0.0,
+     "plus_minus": 0.0004,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 506,
+     "matches": 440,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4035,16 +4020,16 @@
    "measured": {
     "split_answer": {
      "node": "split_answer",
-     "strength": 0.59,
-     "plus_minus": 0.15,
+     "strength": 0.6,
+     "plus_minus": 0.1,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "def_free",
       "nearest_to_base"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4060,15 +4045,15 @@
    "measured": {
     "split_answer": {
      "node": "split_answer",
-     "strength": 1.04,
-     "plus_minus": 0.16,
+     "strength": 0.82,
+     "plus_minus": 0.26,
      "status": "supported",
      "metric": "mean absolute error (s)",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "size"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4084,27 +4069,27 @@
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": -0.0016,
-     "plus_minus": 0.001,
+     "strength": 0.001,
+     "plus_minus": 0.0009,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "pit_npc_loss": {
      "node": "pit_npc_loss",
-     "strength": 0.0026,
+     "strength": 0.0022,
      "plus_minus": 0.001,
      "status": "supported",
      "metric": "log loss",
-     "matches": 504,
+     "matches": 439,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4120,20 +4105,21 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": -0.0016,
-     "plus_minus": 0.0017,
-     "status": "not clear yet",
+     "strength": -0.0028,
+     "plus_minus": 0.001,
+     "status": "rejected",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "defenders_10s",
       "contact_diff",
       "npc_hit_to_arrival",
       "res_in_at_arrival"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "pending_rejection": true
   },
   {
    "from": "C.builds",
@@ -4146,15 +4132,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": -0.0002,
-     "plus_minus": 0.0005,
+     "strength": -0.0003,
+     "plus_minus": 0.0004,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "split_npc_dps"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4169,16 +4155,16 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0028,
-     "plus_minus": 0.0007,
+     "strength": 0.0029,
+     "plus_minus": 0.0009,
      "status": "supported",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "size",
       "main_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4194,15 +4180,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0111,
-     "plus_minus": 0.0033,
+     "strength": 0.0117,
+     "plus_minus": 0.0027,
      "status": "supported",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "strength_gap"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4218,11 +4204,11 @@
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": 0.0271,
-     "plus_minus": 0.0078,
+     "strength": 0.0191,
+     "plus_minus": 0.0044,
      "status": "supported",
      "metric": "log loss",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "def_npc_value",
       "def_free",
@@ -4230,22 +4216,22 @@
       "flag_lead",
       "lord_damage_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "pit_npc_loss": {
      "node": "pit_npc_loss",
-     "strength": 0.0054,
-     "plus_minus": 0.0007,
+     "strength": 0.0098,
+     "plus_minus": 0.001,
      "status": "supported",
      "metric": "log loss",
-     "matches": 504,
+     "matches": 439,
      "features": [
       "knights",
       "archers",
       "bodyguard",
       "full_pit_targets"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4256,24 +4242,23 @@
    "why": "the deeper the splitters are in the base (nearer the pit), the more likely they die to a collapse",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "supported",
+   "status": "hypothesis",
    "tactics": [],
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0023,
-     "plus_minus": 0.0009,
-     "status": "supported",
+     "strength": 0.0022,
+     "plus_minus": 0.0011,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "depth_at_arrival",
       "depth_median"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   },
-   "status_by": "data"
+   }
   },
   {
    "from": "P.1",
@@ -4286,15 +4271,15 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0006,
-     "plus_minus": 0.0006,
+     "strength": -0.0001,
+     "plus_minus": 0.0005,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "healer_focus_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4309,15 +4294,15 @@
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": -0.0014,
-     "plus_minus": 0.0009,
+     "strength": 0.0003,
+     "plus_minus": 0.001,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "def_snare_present"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4327,23 +4312,24 @@
    "why": "a fast split gets in and out of the base",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": 0.0001,
-     "plus_minus": 0.0018,
-     "status": "not clear yet",
+     "strength": 0.004,
+     "plus_minus": 0.0006,
+     "status": "supported",
      "metric": "log loss",
-     "matches": 357,
+     "matches": 312,
      "features": [
       "split_speed_power",
       "own_escapes_power"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "K.11",
@@ -4356,15 +4342,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0001,
-     "plus_minus": 0.0013,
+     "strength": -0.0003,
+     "plus_minus": 0.0017,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "def_snare_present"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4379,29 +4365,29 @@
    "measured": {
     "run_outcome": {
      "node": "run_outcome",
-     "strength": -0.0001,
-     "plus_minus": 0.0007,
+     "strength": 0.0004,
+     "plus_minus": 0.0006,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "enemy_snares"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     },
     "run_defence": {
      "node": "run_defence",
-     "strength": 0.0001,
-     "plus_minus": 0.0005,
+     "strength": -0.0002,
+     "plus_minus": 0.0007,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "own_snares",
       "own_area_damage",
       "enemy_snares_v_own_speed"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4416,16 +4402,16 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0051,
-     "plus_minus": 0.0009,
+     "strength": 0.0048,
+     "plus_minus": 0.0013,
      "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "down_diff_s",
       "carrying_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4441,11 +4427,11 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0914,
-     "plus_minus": 0.0045,
+     "strength": 0.0946,
+     "plus_minus": 0.0142,
      "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "morale_diff",
       "fight_state",
@@ -4454,7 +4440,7 @@
       "stand",
       "spike_killable_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4470,28 +4456,28 @@
    "measured": {
     "split_effect": {
      "node": "split_effect",
-     "strength": 0.0034,
-     "plus_minus": 0.0028,
-     "status": "not clear yet",
-     "metric": "log loss",
-     "matches": 357,
-     "features": [
-      "enemy_prots"
-     ],
-     "date": "2026-11-09"
-    },
-    "pit_npc_loss": {
-     "node": "pit_npc_loss",
-     "strength": 0.0029,
+     "strength": 0.0055,
      "plus_minus": 0.0008,
      "status": "supported",
      "metric": "log loss",
-     "matches": 504,
+     "matches": 312,
+     "features": [
+      "enemy_prots"
+     ],
+     "date": "2026-11-30"
+    },
+    "pit_npc_loss": {
+     "node": "pit_npc_loss",
+     "strength": 0.0033,
+     "plus_minus": 0.0015,
+     "status": "supported",
+     "metric": "log loss",
+     "matches": 439,
      "features": [
       "attackers_lord_dps",
       "attackers_area_damage"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4518,15 +4504,15 @@
    "measured": {
     "pit_npc_loss": {
      "node": "pit_npc_loss",
-     "strength": 0.0006,
+     "strength": 0.0004,
      "plus_minus": 0.0002,
      "status": "supported",
      "metric": "log loss",
-     "matches": 504,
+     "matches": 439,
      "features": [
       "npc_healing_10s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4542,17 +4528,17 @@
    "measured": {
     "pit_npc_loss": {
      "node": "pit_npc_loss",
-     "strength": 0.0021,
-     "plus_minus": 0.0006,
+     "strength": 0.0019,
+     "plus_minus": 0.0007,
      "status": "supported",
      "metric": "log loss",
-     "matches": 504,
+     "matches": 439,
      "features": [
       "seconds_in_pit",
       "res_in",
       "minute"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4563,25 +4549,24 @@
    "why": "a split that can heal or defend itself may not be killable, so collapsing on it wastes players (Denning, batch 10)",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "supported",
+   "status": "hypothesis",
    "tactics": [],
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.002,
-     "plus_minus": 0.0007,
-     "status": "supported",
+     "strength": 0.0017,
+     "plus_minus": 0.001,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "split_healers",
       "split_self_defence",
       "healing_monks_enemy"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   },
-   "status_by": "data"
+   }
   },
   {
    "from": "K.1",
@@ -4594,15 +4579,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0112,
-     "plus_minus": 0.0027,
+     "strength": 0.0095,
+     "plus_minus": 0.0015,
      "status": "supported",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "def_dps"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4618,15 +4603,15 @@
    "measured": {
     "collapse": {
      "node": "collapse",
-     "strength": 0.0001,
-     "plus_minus": 0.0006,
+     "strength": -0.0008,
+     "plus_minus": 0.0012,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 457,
+     "matches": 397,
      "features": [
       "def_npc_value"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4641,15 +4626,15 @@
    "measured": {
     "run_defence": {
      "node": "run_defence",
-     "strength": -0.0,
-     "plus_minus": 0.0004,
+     "strength": 0.0002,
+     "plus_minus": 0.0002,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "healing_monks_own"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4659,23 +4644,24 @@
    "why": "offensive knockdowns convert a power play (Denning, session 4u)",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0069,
-     "plus_minus": 0.0047,
-     "status": "not clear yet",
+     "strength": 0.0098,
+     "plus_minus": 0.0025,
+     "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "knockdowns_10s",
       "knockdowns_on_casting_10s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "P.25",
@@ -4688,15 +4674,15 @@
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0063,
-     "plus_minus": 0.0008,
+     "strength": 0.0048,
+     "plus_minus": 0.0016,
      "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "disable_10s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    },
    "status_by": "data"
@@ -4707,22 +4693,23 @@
    "why": "cast prevention on the enemy healers converts a power play (Denning, session 4u)",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0,
-     "plus_minus": 0.0004,
-     "status": "not clear yet",
+     "strength": 0.002,
+     "plus_minus": 0.0007,
+     "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "castprev_10s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "P.22",
@@ -4730,22 +4717,23 @@
    "why": "degen pressure helps a power play wear the enemy down (Denning, session 4u)",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "power_play": {
      "node": "power_play",
-     "strength": 0.0019,
-     "plus_minus": 0.001,
-     "status": "not clear yet",
+     "strength": 0.0026,
+     "plus_minus": 0.0009,
+     "status": "supported",
      "metric": "log loss",
-     "matches": 503,
+     "matches": 437,
      "features": [
       "degen_10s"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "P.21",
@@ -4781,15 +4769,15 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0,
-     "plus_minus": 0.0003,
+     "strength": 0.0,
+     "plus_minus": 0.0007,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "kite_secs_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4804,15 +4792,15 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0003,
-     "plus_minus": 0.0004,
+     "strength": 0.0002,
+     "plus_minus": 0.0002,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "degen_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4822,22 +4810,23 @@
    "why": "a player who fakes out an interrupt wastes it (Denning, session 4u)",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0001,
+     "strength": 0.0008,
      "plus_minus": 0.0004,
-     "status": "not clear yet",
+     "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "baits_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "P.24",
@@ -4850,16 +4839,16 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0,
-     "plus_minus": 0.0024,
+     "strength": 0.0003,
+     "plus_minus": 0.0013,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "knockdowns_diff",
       "knockdowns_on_casting_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4874,15 +4863,15 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0002,
-     "plus_minus": 0.0007,
+     "strength": -0.0008,
+     "plus_minus": 0.0011,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "disable_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   },
@@ -4897,18 +4886,17 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0009,
-     "plus_minus": 0.0004,
-     "status": "rejected",
+     "strength": 0.0002,
+     "plus_minus": 0.0005,
+     "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "castprev_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   },
-   "pending_rejection": true
+   }
   },
   {
    "from": "C.builds",
@@ -4916,23 +4904,24 @@
    "why": "hex and heal skills on the bars change fights: found by discovery, approved by Denning",
    "source": "Denning",
    "confirmed_by_denning": false,
-   "status": "hypothesis",
+   "status": "supported",
    "tactics": [],
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": 0.0021,
-     "plus_minus": 0.0012,
-     "status": "not clear yet",
+     "strength": 0.0037,
+     "plus_minus": 0.0009,
+     "status": "supported",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "own_hexes",
       "own_heals"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
-   }
+   },
+   "status_by": "data"
   },
   {
    "from": "P.27",
@@ -4946,15 +4935,15 @@
    "measured": {
     "fight_outcome": {
      "node": "fight_outcome",
-     "strength": -0.0003,
-     "plus_minus": 0.0006,
+     "strength": -0.0001,
+     "plus_minus": 0.0008,
      "status": "not clear yet",
      "metric": "log loss",
-     "matches": 505,
+     "matches": 440,
      "features": [
       "prekite_secs_diff"
      ],
-     "date": "2026-11-09"
+     "date": "2026-11-30"
     }
    }
   }
@@ -6399,6 +6388,76 @@
    "date": "2026-11-10",
    "change": "waiting: path distance with teleporters as hops of no length (R-316), for the step 2 rebuild",
    "by": "Denning"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link K.13 -> R.1: the collapse node no longer uses it; its measurement there removed",
+   "by": "Claude"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.2 -> K.4: supported -> hypothesis by data (power_play not clear yet +0.0046)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.2 -> K.4: supported -> hypothesis by data (power_play not clear yet +0.0046)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link C.strength -> R.3: hypothesis -> supported by data (run_outcome supported +0.0009, flag_swing supported +0.07, capture_speed not clear yet +0.03, run_defence not clear yet +0.0006)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.13 -> R.2: hypothesis -> supported by data (fight_outcome supported +0.0012)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.9 -> R.1: the data says rejected; held for Denning's ruling",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.20 -> R.1: supported -> hypothesis by data (collapse not clear yet +0.0022)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link K.13 -> R.5: hypothesis -> supported by data (split_effect supported +0.004)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link K.5 -> R.1: supported -> hypothesis by data (collapse not clear yet +0.0017)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.24 -> K.4: hypothesis -> supported by data (power_play supported +0.0098)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.26 -> K.4: hypothesis -> supported by data (power_play supported +0.002)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.22 -> K.4: hypothesis -> supported by data (power_play supported +0.0026)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link P.23 -> R.2: hypothesis -> supported by data (fight_outcome supported +0.0008)",
+   "by": "data"
+  },
+  {
+   "date": "2026-11-30",
+   "change": "link C.builds -> R.2: hypothesis -> supported by data (fight_outcome supported +0.0037)",
+   "by": "data"
   }
  ],
  "waiting": [
@@ -6441,6 +6500,33 @@
    "why": "R-316: today's three map numbers are straight lines and know no teleporters; a route drawn through a teleporter shows the full drawn distance because a hop of no length cannot be drawn (Isle of Jade coral flag runs 11,500 to 12,000 drawn, 6,700 to 7,300 walked; back doors on Isle of Jade and Nomad's Isle). Replace with path distance over the labelled outline, teleporters as edges of no length (one way on Isle of Solitude and Imperial Isle, two way on Isle of Jade and Nomad's Isle); a labelled route's length is its walked length (tools/maps/audit_labels.py walked). Needs the rebuild: step 2 item 2.2",
    "source": "Denning",
    "date": "2026-11-10"
+  },
+  {
+   "kind": "pruned input",
+   "node": "collapse",
+   "feature": "split_escapes",
+   "group": "K.13",
+   "why": "Claude's link, not clear yet",
+   "cap": 18,
+   "date": "2026-11-30"
+  },
+  {
+   "kind": "pruned input",
+   "node": "collapse",
+   "feature": "split_speed_power",
+   "group": "K.13",
+   "why": "Claude's link, not clear yet",
+   "cap": 18,
+   "date": "2026-11-30"
+  },
+  {
+   "kind": "pruned input",
+   "node": "collapse",
+   "feature": "escape_ready",
+   "group": "K.13",
+   "why": "Claude's link, not clear yet",
+   "cap": 18,
+   "date": "2026-11-30"
   }
  ]
 }

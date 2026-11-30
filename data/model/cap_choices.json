@@ -1,30 +1,113 @@
 {
- "about": "Choices made by the data for Denning's cap_test and pair_test corrections (model.py cap_test): held-out log loss with no cap and with each option, and with the tested pairs allowed or blocked; a change is kept only if it beats the alternative by 0.0005.",
+ "about": "Choices made by the data for Denning's cap_test and pair_test corrections (model.py cap_test): held-out log loss with no cap and with each option, and with the tested pairs allowed or blocked; a change is kept only if it beats the alternative by 0.0005. steady_pairs: the pairs that passed on both halves of the matches (2.13).",
  "choices": {
   "spike_killable_diff": {
    "max_points": null,
    "log_loss": {
-    "none": 0.3816,
-    "10": 0.3832,
-    "15": 0.3821,
-    "20": 0.3817,
-    "25": 0.3816
+    "none": 0.3957,
+    "10": 0.3983,
+    "15": 0.3977,
+    "20": 0.3966,
+    "25": 0.3955
    },
-   "matches": 506,
+   "matches": 440,
    "verdict": "no cap (no option beat it on unseen matches)"
   }
  },
  "pairs": {
-  "block": false,
+  "block": true,
   "log_loss": {
-   "allowed": 0.3816,
-   "blocked": 0.3853
+   "allowed": 0.3957,
+   "blocked": 0.3933
   },
-  "matches": 506,
+  "matches": 440,
   "pairs": [
    "morale_diff with map_flag_run, map_pit_to_stand, map_bases_apart",
    "morale_total with map_flag_run, map_pit_to_stand, map_bases_apart"
   ],
-  "verdict": "allowed (blocking didn't predict unseen matches better)"
+  "verdict": "blocked (it predicts unseen matches better)"
+ },
+ "steady_pairs": {
+  "pairs": [
+   [
+    "map_bases_apart",
+    "morale_diff"
+   ]
+  ],
+  "halves": [
+   [
+    [
+     "map_bases_apart",
+     "morale_diff"
+    ],
+    [
+     "archers_diff",
+     "spike_killable_diff"
+    ],
+    [
+     "flux_minion_apocalypse",
+     "morale_diff"
+    ],
+    [
+     "lord_dps_enemy",
+     "spike_killable_diff"
+    ],
+    [
+     "lord_dps_own",
+     "lord_exposed_diff"
+    ],
+    [
+     "lord_dps_enemy",
+     "lord_exposed_diff"
+    ],
+    [
+     "archers_diff",
+     "lord_dps_enemy"
+    ],
+    [
+     "archers_diff",
+     "lord_dps_own"
+    ]
+   ],
+   [
+    [
+     "footmen_lost_diff",
+     "map_pit_to_stand"
+    ],
+    [
+     "footmen_lost_diff",
+     "map_bases_apart"
+    ],
+    [
+     "knights_diff",
+     "map_flag_run"
+    ],
+    [
+     "map_bases_apart",
+     "morale_diff"
+    ],
+    [
+     "lord_damage_diff",
+     "morale_diff"
+    ],
+    [
+     "lord_health_diff",
+     "morale_diff"
+    ],
+    [
+     "map_pit_to_stand",
+     "morale_diff"
+    ],
+    [
+     "footmen_lost_diff",
+     "map_flag_run"
+    ]
+   ]
+  ],
+  "matches": [
+   221,
+   219
+  ],
+  "screened": 8
  }
 }
