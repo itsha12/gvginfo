@@ -55,13 +55,13 @@ export function marking(r, redraw) {
       <input type="text" data-k="why" placeholder="${kind === "death" ? "your words: what was there to be done, and was it" : "your words: what you see here"}" value="${esc(m.why || "")}">`;
   };
 
-  // done as on the old views: a decision once graded and, when it is one, its reading marked; a death once marked
+  // done as on the old views (a death is optional: never counted as not marked, never shown in red): a decision once graded and, when it is one, its reading marked; a death once marked
   const done = (kind, m) => kind === "death" ? !!m.mark : !!m.grade && (["none", "repeat"].includes(m.grade) || !!m.mark);
   // a row: the moment's id, its kind and the words he sees
   const row = (id, kind, text) => {
     texts[id] = text;
     const m = markOf(id);
-    return `<div class="rp-mk rp-work-only rp-noprint ${done(kind, m) && !reworded(id) ? "rp-mk-done" : "rp-mk-todo"}" data-mid="${esc(id)}" data-mkind="${kind}">
+    return `<div class="rp-mk rp-work-only rp-noprint ${done(kind, m) && !reworded(id) ? "rp-mk-done" : kind === "death" ? "" : "rp-mk-todo"}" data-mid="${esc(id)}" data-mkind="${kind}">
       ${reworded(id) ? `<p class="rp-mk-warn small">Reworded since you marked it: your mark stays as it was until you mark it again. You saw: <i>${esc(saved().marks[id].text)}</i></p>` : ""}
       ${controls(id, kind, m)}</div>`;
   };
@@ -84,7 +84,7 @@ export function marking(r, redraw) {
       <li><b>A decision</b> (a flag moment, and each line under Other moments): grade it as on the Game review (<b>Classic</b>, <b>Visible</b>, <b>Weak</b>, <b>No decision</b>, or <b>Repeat</b> when another moment already tells it), then whether the engine read it <b>Correct</b>, <b>Partly</b> or <b>Incorrect</b>, tick what is off and say what you see.</li>
       <li><b>A death</b>: open it, then <b>Correct</b> (what is listed was there to be done, and nothing is missing), <b>Partly</b> or <b>Incorrect</b>, as on the Execution view. Its line shows your mark once made.</li>
       <li>Mark what you want; a moment left alone carries no mark. At the foot of the page, add a moment the report left out and a note on the whole match.</li>
-      <li><b>Show the rows not marked yet</b> puts every moment you still have to mark in red, with a count (a folded death or Other moments in red holds one); press it again to hide the red. <b>Go to the next one</b> opens and scrolls to the next one below.</li>
+      <li><b>Show the rows not marked yet</b> puts every decision you still have to mark in red, with a count (Other moments in red holds one); deaths are optional and are left out; press it again to hide the red. <b>Go to the next one</b> opens and scrolls to the next one below.</li>
       <li>Marks are kept in this browser as you go and reach the engine when you press Save. Moments below the key-moment slider are under Other moments, with their marks.</li></ul></details>
     <div class="rp-mk-bar rp-work-only rp-noprint">${bar()}</div>`;
   const foot = () => `<section class="rp-mk-foot rp-work-only rp-noprint"><h3 class="rp-h">Moments the report left out</h3>
