@@ -1,7 +1,7 @@
 {
  "about": "The engine's sentence for every answer to a flag run, and every \"run again, or not\", in the games of set f1 (tools/replay_analysis/cases.py cards, on the engine branch). The first three lines of a card are what happened; the similar-spots line is a reading, not advice (R-538). How to read a card: times are the match clock; the numbers of the main fight are each team's main group at the second of the decision, wherever each stands (the places follow), and a runner who is only just setting off is still standing in his; a player is said by his role, his profession or build in a word (Air Ele an air elementalist, AoB Derv an Avatar of Balthazar dervish, Mes/A the mesmer who runs flags), with a number where two of a team share it, and a monk by his party slot (Prot is the monk in slot 6, then 7 Monk and 8 Monk; Monk 5 a monk in another slot), with (WoC) where his bar holds Word of Censure; morale is the game's own record, a team's eight players summed (a death by one's own Death Pact Signet carries no death penalty, R-884); the flag lead is a tally in flags (R-408): holding the stand counts as one flag, a team's next flag counts for as much of its run as it has behind it (a flag carried half the way up is half a flag; one dropped or returned counts for less, or nothing), and up to half a flag more while the player for the flag after it is already going back, so the lead moves as flags are carried, dropped and returned, not only at a cap; the chance of winning in brackets is the team's chance at 0:00, as the match report gives it: the two teams' strength and next to nothing else, so a team ahead in the spot can still stand under 50%; a second look is the same question 30 s in, for a team that had still sent nobody, and where there is none for such a team the card says why; \"(120 cases)\" beside an answer is the number of like cases nearest this spot, in which teams gave that answer, that its figure is read from; every range in brackets is a 90% range. Shown on Model > Game review > Flag advice; his marks are in flag_card_marks.json. A card keeps the id it was first written with (`play` is its play now), so his marks stay on it; `changed` says what is told differently from the card he marked, and the page then asks for that card again; `gone` lists the cards he marked that are no longer written.",
  "generated": "2026-11-29",
- "engine": "fd84362",
+ "engine": "6de1048",
  "set": "f1",
  "games": [
   {
@@ -95,7 +95,7 @@
      "id": "9b5cdf62-flag-1-400-32",
      "t": 394,
      "team": "HC",
-     "head": "Team's Monk 5 (WoC) sets off for a flag (single run). Team holds the stand (HC caps 2 s later), boost in 84 s.",
+     "head": "Team's Monk 5 (WoC) sets off for a flag (single run). Team holds the stand (HC caps 2 s later), boost in 84 s (lost to that cap).",
      "spot": "The spot: main fight HC 7 v Team 7 (even); HC's main team at the stand, Team's at the stand; morale HC -54, Team -15 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 86 s; HC's chance of winning 62% (76% at 0:00).",
      "answer": "The answer: HC sends its Mes/A 32 s later.",
      "followed": "What followed, 180 s on: Team's flag in at 7:33; HC's does not get in; flag lead change +1.01 flags for HC; deaths HC 2, Team 1; boosts HC 0, Team 0; HC's chance of winning 62% to 63% (+0.5).",
@@ -126,7 +126,7 @@
      "id": "9b5cdf62-flag-2-543-40",
      "t": 533,
      "team": "Team",
-     "head": "HC's Mes/A sets off for a flag (double run). Team holds the stand (HC caps 9 s later), boost in 40 s.",
+     "head": "HC's Mes/A sets off for a flag (double run). Team holds the stand (HC caps 9 s later), boost in 40 s (lost to that cap).",
      "spot": "The spot: main fight Team 6 v HC 8 (HC up by 2); Team's main team at the stand, HC's at the stand; morale Team -26, HC -76 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 67 s; Team's chance of winning 43% (24% at 0:00).",
      "answer": "The answer: Team sends its Monk 5 (WoC) 14 s later.",
      "followed": "What followed, 180 s on: HC's flag in at 10:27; Team's in at 10:24; flag lead change +0.63 flags for Team; deaths Team 0, HC 0; boosts Team 0, HC 0; Team's chance of winning 43% to 38% (-4.4).",
@@ -135,13 +135,13 @@
      "reading": true,
      "verdict": "against what the data favours",
      "play": "9b5cdf62-flag-2-543-38",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours a runner out by 15 s\" and is now \"no reading\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours a runner out by 15 s\" and is now \"the data favours holding off\"."
     },
     {
      "id": "9b5cdf62-flag-1-641-55",
      "t": 623,
      "team": "HC",
-     "head": "Team's Warrior sets off for a flag (double run). HC holds the stand (Team caps 1 s later, HC caps 4 s later), boost in 39 s.",
+     "head": "Team's Warrior sets off for a flag (double run). HC holds the stand (Team caps 1 s later, HC caps 4 s later), boost in 39 s (lost to that cap).",
      "spot": "The spot: main fight HC 4 v Team 4 (even); HC's main team at the stand, Team's at the stand; morale HC -76, Team -26 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.0 flags; base res in 97 s; HC's chance of winning 66% (76% at 0:00).",
      "answer": "The answer: HC sends its Mes/A 56 s later.",
      "followed": "What followed, 180 s on: Team's flag in at 11:35; HC's in at 12:02; flag lead change -1.80 flags for HC; deaths HC 0, Team 2; boosts HC 0, Team 0; HC's chance of winning 66% to 78% (+12.0).",
@@ -180,7 +180,7 @@
      "reading": true,
      "verdict": "against what the data favours",
      "play": "9b5cdf62-flag-1-769-71",
-     "changed": "Since you marked it: the reading at the first look was \"no clear difference\" and is now \"no reading\"."
+     "changed": "Since you marked it: the reading at the first look was \"no clear difference\" and is now \"the data favours holding off\"."
     },
     {
      "id": "9b5cdf62-flag-2-866-86",
@@ -196,7 +196,7 @@
      "verdict": "no clear difference either way",
      "verdict_second": "no clear difference either way",
      "play": "9b5cdf62-flag-2-866-79",
-     "changed": "Since you marked it: the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     }
    ],
    "gone": [
@@ -248,13 +248,13 @@
      "verdict": "no clear difference either way",
      "verdict_second": "against what the data favours",
      "play": "51683de9-flag-2-293-10",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     },
     {
      "id": "51683de9-flag-1-692-23",
      "t": 692,
      "team": "Men",
-     "head": "Crew's Water Ele sets off for a flag (single run). Crew holds the stand (Men caps 4 s later), boost in 102 s.",
+     "head": "Crew's Water Ele sets off for a flag (single run). Crew holds the stand (Men caps 4 s later), boost in 102 s (lost to that cap).",
      "spot": "The spot: main fight Men 4 v Crew 5 (Crew up by 1); Men's main team at the stand, Crew's at the stand; morale Men -90, Crew +80 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 28 s; Men's chance of winning 49% (84% at 0:00).",
      "answer": "The answer: Men sends its Ranger 11 s later.",
      "followed": "What followed, 180 s on: Crew's flag in at 12:23; Men's does not get in; flag lead change -0.74 flags for Men; deaths Men 0, Crew 0; boosts Men 0, Crew 1; Men's chance of winning 49% to 45% (-4.5).",
@@ -357,7 +357,7 @@
      "id": "a8ba43a8-flag-2-133-12",
      "t": 133,
      "team": "RACK",
-     "head": "옷옷옷옷's 8 Monk sets off for a flag (single run). 옷옷옷옷 holds the stand (RACK caps 2 s later), boost in 32 s.",
+     "head": "옷옷옷옷's 8 Monk sets off for a flag (single run). 옷옷옷옷 holds the stand (RACK caps 2 s later), boost in 32 s (lost to that cap).",
      "spot": "The spot: main fight RACK 3 v 옷옷옷옷 8 (옷옷옷옷 up by 5); RACK's main team at the stand, 옷옷옷옷's in 옷옷옷옷's pit; morale RACK -15, 옷옷옷옷 no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 107 s; RACK's chance of winning 34% (44% at 0:00).",
      "answer": "The answer: RACK sends nobody in the next three minutes.",
      "followed": "What followed, 180 s on: 옷옷옷옷's flag in at 3:03; flag lead change -1.09 flags for RACK; deaths RACK 2, 옷옷옷옷 0; boosts RACK 0, 옷옷옷옷 1; RACK's chance of winning 34% to 11% (-23.0).",
@@ -367,7 +367,7 @@
      "verdict": "the answer the data favours",
      "verdict_second": "against what the data favours",
      "play": "a8ba43a8-flag-2-133-11",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"no reading\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"the data favours holding off\"."
     },
     {
      "id": "a8ba43a8-flag-1-375-31",
@@ -383,7 +383,7 @@
      "verdict": "the answer the data favours",
      "verdict_second": "against what the data favours",
      "play": "a8ba43a8-flag-1-374-30",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"no reading\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"the data favours holding off\"."
     }
    ]
   },
@@ -410,7 +410,7 @@
      "reading": true,
      "verdict": "against what the data favours",
      "play": "45cf6756-flag-2-51-6",
-     "changed": "Since you marked it: the reading at the first look was \"no clear difference\" and is now \"no reading\"."
+     "changed": "Since you marked it: the reading at the first look was \"no clear difference\" and is now \"the data favours a double run started by 15 s\"."
     },
     {
      "id": "45cf6756-flag-1-87-9",
@@ -425,7 +425,7 @@
      "reading": true,
      "verdict": "no clear difference either way",
      "play": "45cf6756-flag-1-68-7",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     }
    ]
   },
@@ -453,7 +453,7 @@
      "verdict": "no clear difference either way",
      "verdict_second": "no clear difference either way",
      "play": "572c2f95-flag-1-127-14",
-     "changed": "Since you marked it: the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     },
     {
      "id": "572c2f95-flag-1-234-31",
@@ -485,7 +485,7 @@
      "verdict": "the answer the data favours",
      "verdict_second": "no clear difference either way",
      "play": "572c2f95-flag-2-378-38",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"no reading\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"the data favours holding off\"."
     },
     {
      "id": "572c2f95-flag-1-612-70",
@@ -572,13 +572,13 @@
      "reading": true,
      "verdict": "against what the data favours",
      "play": "b870f84e-flag-1-140-15",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours a runner out by 15 s\" and is now \"no reading\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours a runner out by 15 s\" and is now \"the data favours a double run started by 15 s\"."
     },
     {
      "id": "b870f84e-flag-2-154-20",
      "t": 146,
      "team": "Men",
-     "head": "hold's Hammer sets off for a flag (single run). hold holds the stand (Men caps 10 s later), boost in 115 s.",
+     "head": "hold's Hammer sets off for a flag (single run). hold holds the stand (Men caps 10 s later), boost in 115 s (lost to that cap).",
      "spot": "The spot: main fight Men 4 v hold 5 (hold up by 1); Men's main team at the stand, hold's at the stand; morale Men no death penalty or boost, hold no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 94 s; Men's chance of winning 76% (78% at 0:00).",
      "answer": "The answer: Men sends nobody in the next three minutes.",
      "followed": "What followed, 180 s on: hold's flag does not get in (returned, 3:11); flag lead change +0.92 flags for Men; deaths Men 1, hold 2; boosts Men 1, hold 0; Men's chance of winning 76% to 88% (+12.4).",
@@ -662,7 +662,7 @@
      "verdict": "no clear difference either way",
      "verdict_second": "against what the data favours",
      "play": "af831111-flag-2-604-21",
-     "changed": "Since you marked it: the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     },
     {
      "id": "af831111-flag-1-706-23",
@@ -678,7 +678,7 @@
      "verdict": "the answer the data favours",
      "verdict_second": "the answer the data favours",
      "play": "af831111-flag-1-706-23",
-     "changed": "Since you marked it: the reading at the first look was \"no clear difference\" and is now \"no reading\"."
+     "changed": "Since you marked it: the reading at the first look was \"no clear difference\" and is now \"the data favours holding off\"."
     },
     {
      "id": "af831111-flag-1-777-24",
@@ -709,7 +709,7 @@
      "reading": true,
      "verdict": "no clear difference either way",
      "play": "af831111-flag-2-965-34",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     }
    ]
   },
@@ -796,7 +796,7 @@
      "id": "d492aa6c-flag-2-339-32",
      "t": 321,
      "team": "RACK",
-     "head": "hold's Earth Ele sets off for a flag (single run). hold holds the stand (RACK caps 9 s later), boost in 103 s.",
+     "head": "hold's Earth Ele sets off for a flag (single run). hold holds the stand (RACK caps 9 s later), boost in 103 s (lost to that cap).",
      "spot": "The spot: main fight RACK 7 v hold 5 (RACK up by 2); RACK's main team at the stand, hold's at the stand; morale RACK no death penalty or boost, hold -15 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 39 s; RACK's chance of winning 71% (72% at 0:00).",
      "answer": "The answer: RACK sends a runner 85 s later.",
      "followed": "What followed, 180 s on: hold's flag in at 6:24; RACK's in at 7:43; flag lead change +0.12 flags for RACK; deaths RACK 0, hold 1; boosts RACK 0, hold 0; RACK's chance of winning 71% to 72% (+0.8).",
@@ -827,7 +827,7 @@
      "id": "d492aa6c-flag-2-506-43",
      "t": 500,
      "team": "RACK",
-     "head": "hold's Earth Ele sets off for a flag (single run). hold holds the stand (RACK caps 3 s later), boost in 99 s.",
+     "head": "hold's Earth Ele sets off for a flag (single run). hold holds the stand (RACK caps 3 s later), boost in 99 s (lost to that cap).",
      "spot": "The spot: main fight RACK 8 v hold 6 (RACK up by 2); RACK's main team at the stand, hold's at the stand; morale RACK no death penalty or boost, hold -30 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 100 s; RACK's chance of winning 72% (72% at 0:00).",
      "answer": "The answer: RACK sends a runner 89 s later.",
      "followed": "What followed, 180 s on: hold's flag in at 9:27; RACK's in at 10:48; flag lead change -0.86 flags for RACK; deaths RACK 0, hold 1; boosts RACK 0, hold 0; RACK's chance of winning 72% to 63% (-9.3).",
@@ -895,7 +895,7 @@
      "reading": true,
      "verdict": "no clear difference either way",
      "play": "d492aa6c-flag-2-925-76",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     },
     {
      "id": "d492aa6c-flag-1-1003-82",
@@ -955,7 +955,7 @@
      "verdict": "no clear difference either way",
      "verdict_second": "too few cases",
      "play": "3d0f3fc5-flag-1-30-8",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     },
     {
      "id": "3d0f3fc5-flag-1-153-34",
@@ -986,7 +986,7 @@
      "reading": true,
      "verdict": "the answer the data favours",
      "play": "3d0f3fc5-flag-1-203-35",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"no reading\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no clear difference\" and is now \"the data favours holding off\"."
     }
    ]
   },
@@ -1014,7 +1014,7 @@
      "verdict": "no clear difference either way",
      "verdict_second": "against what the data favours",
      "play": "53175808-flag-1-444-17",
-     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"no reading\" and is now \"no clear difference\"."
+     "changed": "Since you marked it: what happened is told differently; the reading at the first look was \"the data favours holding off\" and is now \"no clear difference\"."
     },
     {
      "id": "53175808-flag-2-692-24",
@@ -1102,7 +1102,7 @@
      "id": "15a20f7a-flag-1-277-19",
      "t": 277,
      "team": "Dz",
-     "head": "Team's Ritualist sets off for a flag (double run). Dz holds the stand (Team caps 4 s later), boost in 84 s.",
+     "head": "Team's Ritualist sets off for a flag (double run). Dz holds the stand (Team caps 4 s later), boost in 84 s (lost to that cap).",
      "spot": "The spot: main fight Dz 8 v Team 4 (Dz up by 4); Dz's main team at the stand, Team's at the stand; morale Dz no death penalty or boost, Team -135 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 83 s; Dz's chance of winning 92% (57% at 0:00).",
      "answer": "The answer: Dz sends its 8 Monk 18 s later.",
      "followed": "What followed, 180 s on: Team's flag in at 6:19; Dz's does not get in; flag lead change -0.48 flags for Dz; deaths Dz 1, Team 5; boosts Dz 0, Team 0; Dz's chance of winning 92% to 96% (+4.0).",

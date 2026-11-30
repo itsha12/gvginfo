@@ -505,9 +505,11 @@ index pointing here. Read the section for a reading before changing it, and keep
   now, whatever the words round it. Tried on main's cards against his marks: the same 45 ask to be marked again, 18 of the notes in other words.
   **After any change to a card's words, run `_substance` over main's cards and his marks: no "no reading" where the similar-spots line favours an
   answer.** (c) "Flags level" at 2:13 is the tally as ruled (RACK's flag 0.95 of its run against 옷옷옷옷's held stand; RACK ahead by 0.6 once it is in).
-  The cards on main are not written again yet: they wait for the full read, which waits on his word on the fault below.
-- **The following runner counted twice (found 2026-11-29, night, on the test's "flags level" at 옷옷옷옷 v RACK 1:41; measured; NOT in place: his call
-  whether it lands before the merge).** `Moments._lead_values` gives up to half a flag for "the following runner already back at the spawn" (R-408) and
+  The full read at 6de1048 (524 matches, 0 errors, the digest the same on all 524: 30,997 plays; 323 Classic rows) and the 63 cards on main from it:
+  every figure and id as before, 9 heads with "(lost to that cap)", `changed` on 45 (18 in corrected words, none saying "no reading" of a card with a
+  reading), `gone` 6. Both views opened in a browser.
+- **The following runner counted twice (found 2026-11-29, night, on the test's "flags level" at 옷옷옷옷 v RACK 1:41; measured; NOT in place: it
+  waits for family 4's bundled change, R-889).** `Moments._lead_values` gives up to half a flag for "the following runner already back at the spawn" (R-408) and
   leaves out the player who carries the flag now (`x[4] != x[2]`), but a flag lying on the ground has no carrier, so the player who is about to take
   that same flag up counts as the following runner when he stands near his flag spawn: RACK's flag lay by its spawn from 0:24 with the Hammer beside
   it, and RACK's tally read 0.51 + 0.46 against 옷옷옷옷's held stand ("flags level"; with him counted once, "옷옷옷옷 ahead by 0.5 flags"). The fix at the
@@ -2026,8 +2028,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   the split). Checked, no fault: "keeps 4" at 27:11 counts the Prot, dead at 26:48 and alive again from 26:54. His word: "blocking nothing" stays under
   Success (R-888). Checked on the development set: the plays file the same byte for byte; 323 Classic rows; all 1,511 deaths through the new words,
   every one of 1,431 sums adding up within 2 (804 say overkill, 167 that the parts reach nought early, 450 something not recorded); the three games'
-  rows on main: 44 rows, the same deaths, situations and fault counts, 39 with new words. Not run: the report files of the development set and the full
-  read (it follows his word on the flag tally: section 22, its last item).
+  rows on main: 44 rows, the same deaths, situations and fault counts, 39 with new words. Then the full read (section 22, its last item but one): all
+  8,913 deaths through the new words, every head agreeing with its lines, every one of 8,294 sums adding up within 2 (4,622 say overkill, 1,083 that
+  the parts reach nought early, 2,526 something not recorded); the three games' rows from it the same as from the development set. The report files
+  were not made again: no play differs and no report's code changed.
 
 ### 40. The TQs
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")
