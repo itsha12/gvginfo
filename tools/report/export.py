@@ -40,11 +40,12 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
     K, _ = CS.choose_k(S)
     rids = sorted(r for r in M if not only or r.startswith(tuple(only)))
     cards = collections.defaultdict(list)                  # rid -> the flag cards, as the site's flag_cards.json holds them
+    RUN = CS.runners(C, M)                                 # a late runner named from the other team's card, as the site's cards (bundle-4 fd84362)
     for name, s in S.items():
         if " after their runner set off" not in name and " after our cap" not in name: continue
         for i, c in enumerate(s.C):
             if c["rid"] not in M or (only and not c["rid"].startswith(tuple(only))): continue
-            _, rec = CS.card(s, i, K, M)
+            _, rec = CS.card(s, i, K, M, B, RUN, D)
             cards[c["rid"]].append((c["clock"]["anchor"], rec["read"], rec, c))
     FC = D["flag_cost"]
     PL = collections.defaultdict(list)
@@ -289,6 +290,7 @@ def flag_moment(f, A, B, m, deaths, centre, why_up):
             "deaths_n": [us, int(h["deaths"][0]), them, int(h["deaths"][1])], "boosts_n": [us, int(h["boosts"][0]), them, int(h["boosts"][1])],
             "chance": [round(p0), round(p1), round(c["v"]["180"], 1)], "a_before": round(fa(p0), 1), "a_after": round(fa(p1), 1), "swing": round(c["v"]["180"], 1),
             "verdict": VERDICT.get(rec["verdict"], rec["verdict"]) if reading else None, "verdict_second": VERDICT.get(f["rec2"]["verdict"], f["rec2"]["verdict"]) if f.get("rec2") and f["rec2"].get("compared") and not f["rec2"].get("unusual") else None,
+            "began": (lambda g: g and int(g[1]))(re.search(r"\((\d+)% at 0:00\)", f["spot"])), "no_second": rec.get("no_second"),
             "reading": reading, "deaths": inside, "at": centre(us, t0),
             "lines": [f["head"], f["spot"], f["answer"], f["followed"], f["similar"]]}
 
