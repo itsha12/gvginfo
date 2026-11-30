@@ -24,13 +24,13 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
   rows, 15 of 15 truths. Of sixty held-out tests: the stand-in 14 better, 25 no clear difference, 1 worse, 20 too few;
   the win model's prices 11, 28, 1, 20. Worse on both: the opening's "hand it on or keep it" at 8:00 (-10.2; 92 cases).
 - Node 24 actions on every workflow (notes 37, "The Node 24 actions"): the five small ones tried ("Fetch replays",
-  run 46454032929); `train-batch.yml` changed too (R-895) and NOT RUN: its next full run tries that and the retirement.
+  run 46454032929); `train-batch.yml` changed too (R-895) and its first run is going (Next, 2).
 
 ## Next
 1. His marks, on the site (Model, Game review): the Flag advice cards (45 of 61 ask to be marked again; 13 of the 63
    are Run again, R-856: his spot by spot) and the Execution rows of the three games (in new words). In his own time.
-2. One full Train batch from main, "add batch" = no (R-895: it tries the retirement's change and the Node 24 actions
-   together; no match added; it builds the prepared data again). Read it: every job, the digest, the gates, no Node 20
+2. The full Train batch IS STARTED: run 46456134219 on main c225144, "add batch" = no, 10:56 Eastern (R-895: it tries
+   the retirement's change and the Node 24 actions together; it builds the prepared data again). Read it: every job, the digest, the gates, no Node 20
    warning; a failing `uses:` step is the versions, a failing script the retirement. Then, Fable: the faster runs
    (R-872; notes 37, "Faster runs"), each on a Trial = yes run whose digest must agree, one change at a time.
 3. The opening's "hand it on or keep it" looked at on a few games before any card is built on it (the one test that

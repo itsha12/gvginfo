@@ -6,8 +6,8 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - The versions checked at each tag's `action.yml`: Node 24 from `checkout@v5`, `setup-node@v5`, `setup-python@v6`, `upload-artifact@v6`, `download-artifact@v7`. Taken: the newest majors (`checkout@v7`, `setup-node@v7`; for the Train batch later `setup-python@v7`, `upload-artifact@v7`, `download-artifact@v8`). Notes 37, "The Node 24 actions": what each major changed and why it does not touch us.
 - In place (main 5473043): "Fetch replays", "Sync", "Update matches", "Probe", "Update skills". The one small run: "Fetch replays" with nothing requested, run 46454032929, 24 s, nothing stored, no Node 20 warning.
 - `train-batch.yml`: put to him, one full run for each change or one for both; his word (R-895): both in one run. Changed the same way (with `setup-python@v7`, `upload-artifact@v7`, `download-artifact@v8`), NOT RUN: the next full Train batch ("add batch" = no) tries it and the retirement's change together.
-
 - The tactics page (R-896, extending R-873): the commentary tool's thirteen figures on the old 144 matches and Claude's two on 24 came off; every lesson, tag and all 142 **Denning:** passages kept (script); `K11` keeps its lesson and id (cited by `rules.py`), `L10` is gone (239 ids), `X10` keeps its one match observation. Listed to be measured again: REDESIGN.md, "What waits" (12).
+- The full Train batch started by Claude at his word (R-896): run 46456134219 on main c225144, "add batch" = no, 10:56 Eastern. Its reading is the next step.
 
 ## 2026-11-30, a new chat: (c), the old decision kinds retired (branch `retire-old-kinds`, merged into main; R-894; no reading changes)
 - His word (R-894): proceed as recommended, but both prices of the families stay (amends R-858); Claude merges once the gates hold. Discovery retires and is built again on the families later (REDESIGN.md, "What waits", 8).
