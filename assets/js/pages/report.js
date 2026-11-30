@@ -3,6 +3,7 @@
 // tools/report/export.py (one a counted match, plus index.json); the layout is the one agreed on the prototype
 // (the Docs spec "GvG Info: match report spec").
 import { esc, skillBar, settings } from "../core.js";
+import { loadMarks, marking } from "./report-marks.js";
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const SIDE = { blue: "#1f5fd1", red: "#c62828" };
@@ -28,6 +29,9 @@ export async function renderReport(view, [rid] = []) {
       <p><a href="https://gvg.report/report/${esc(rid)}#map" target="_blank" rel="noopener">Open the replay on gvg.report</a>.</p>`;
     return;
   }
+  await loadMarks();
+  const mk = marking(r, () => draw());
+  const fid = (m) => `f-${m.t}-${m.team}`, did = (d) => `d-${d.t}-${d.team}-${d.who}`, oid = (m) => `o-${m.kind}-${m.t}`;
   const outline = r.map_id != null ? await fetch(`data/maps/outline/${r.map_id}.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
   const [A, B] = r.teams;
   const C = { [A.tag]: SIDE[A.side] || "#1f5fd1", [B.tag]: SIDE[B.side] || "#c62828" };
@@ -50,12 +54,14 @@ export async function renderReport(view, [rid] = []) {
     const sw = ch ? (d.team === A.tag ? ch[2] : -ch[2]) : null;
     return `<li id="rp-d-${i}">${pacts.map((p) => `<span id="rp-d-${r.deaths.indexOf(p)}"></span>`).join("")}<details><summary><b>${clock(d.t)}</b> ${esc(d.head.replace(/^\d+:\d\d /, "").replace(/ (Missed: [^.]+|Nothing missed)\.$/, "").replace(pacts.length ? /\.$/ : /$^/, ""))}${pacts.map((p) => `, and takes the ${esc(p.who)} with him (a pact kill)`).join("")}${pacts.length ? "." : ""}
         ${d.missed.length ? `<span class="rp-fault">Missed: ${d.missed.map((k) => MISSED[k] || k).join(", ")}</span>` : `<span class="muted">No missed chance.</span>`}
+        <span data-badge="${esc(did(d))}">${mk.badge(did(d))}</span>
         ${sw == null ? "" : `<span class="rp-swing" title="${esc(d.team)}'s win chance${pacts.length ? ", both deaths" : ""}">${esc(d.team)} ${wp(sw)}${pacts.length ? " (both)" : ""}</span>`}</summary>
       <div class="rp-break">
         <p><span class="muted">Player:</span> ${esc(d.name || "")} (${esc(d.who)})</p>
         ${(() => { const m = d.head.match(/: (\d+) in ([\d.]+) s/); return m ? `<p><span class="muted">Damage:</span> ${m[1]} in ${m[2]} s</p>` : ""; })()}
         ${pacts.map((p) => `<p class="rp-info">${esc(p.head)}${p.name ? ` (${esc(p.name)})` : ""}</p>`).join("")}
         ${[...d.lines].sort((a, b) => ORDER[a[0]] - ORDER[b[0]]).map(([k, l]) => `<p class="${k === "miss" ? "rp-miss" : k === "ok" ? "rp-ok" : "rp-info"}">${esc(l)}</p>`).join("")}
+        ${mk.row(did(d), "death", d.head)}
       </div></details></li>`;
   };
 
@@ -95,6 +101,7 @@ export async function renderReport(view, [rid] = []) {
         <ul class="rp-res">${mo.alts.map(([o, v, k]) => `<li>${esc(alt(o))} ${esc(v)} WP (${k} cases)</li>`).join("")}
           ${mo.alt_verdict ? `<li><b>${esc(verdict(mo.alt_verdict))}</b></li>` : ""}
           ${mo.verdict ? `<li>${esc(mo.team)}'s answer: <b>${esc(mo.verdict)}</b>.</li>` : ""}</ul></div>` : `<p class="muted small">${esc(mo.lines[4])}</p>`}
+      ${mk.row(fid(mo), "decision", mo.event)}
     </details></article>`;
   };
 
@@ -147,8 +154,11 @@ export async function renderReport(view, [rid] = []) {
     view.querySelector("#rp-key").innerHTML = key.length ? key.map((m, i) => card(m, i + 1)).join("") : `<p class="muted">No flag decision moved the win chance by ${cut} WP or more.</p>`;
     view.querySelector("#rp-lone").innerHTML = lone.length ? `<details class="rp-lone-d"${loneOpen ? " open" : ""}><summary><h3 class="rp-h">Deaths outside the key moments <span class="muted">(${lone.length})</span></h3></summary><ul class="rp-deaths">${lone.map((i) => death(r.deaths[i], i)).join("")}</ul></details>` : "";
     view.querySelector("#rp-rest").innerHTML = `<summary>Other moments (${rest.length + r.other_moments.length})</summary>
-      ${rest.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">Flag:</span> ${esc(m.event)} <span class="muted">${esc(m.team)} ${m.chance[0]}% to ${m.chance[1]}%</span></p>`).join("")}
-      ${r.other_moments.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">${esc(KIND[m.kind] || m.kind)}:</span> ${esc(m.reads)}</p>`).join("")}`;
+      ${rest.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">Flag:</span> ${esc(m.event)} <span class="muted">${esc(m.team)} ${m.chance[0]}% to ${m.chance[1]}%</span></p>${mk.row(fid(m), "decision", m.event)}`).join("")}
+      ${r.other_moments.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">${esc(KIND[m.kind] || m.kind)}:</span> ${esc(m.reads)}</p>${mk.row(oid(m), "decision", m.reads)}`).join("")}`;
+    view.querySelector("#rp-mk-head").innerHTML = mk.head();
+    view.querySelector("#rp-mk-foot").innerHTML = mk.foot();
+    mk.refresh(view);
   };
 
   view.innerHTML = `
@@ -159,6 +169,7 @@ export async function renderReport(view, [rid] = []) {
       <p class="lede">${named(A)} v ${named(B)} · ${esc(r.map)} · ${esc(r.occ || "")} · ${esc(r.date)} · ${clock(r.dur)} ·
         <a href="https://gvg.report/report/${esc(r.rid)}" target="_blank" rel="noopener">GvG Report</a></p></div>
       <span class="rp-result">${esc(r.result)}</span></div>
+    <div id="rp-mk-head"></div>
     <div class="rp-top">
     <div class="rp-metrics">
       <div><span class="muted">Initial Win Chance</span><b>${r.start_chance != null ? `${esc(A.tag)} ${Math.round(r.start_chance)}% · ${esc(B.tag)} ${Math.round(chanceOf(B.tag, r.start_chance))}%` : "not read"}</b></div>
@@ -175,6 +186,7 @@ export async function renderReport(view, [rid] = []) {
     <div id="rp-key"></div>
     <div id="rp-lone"></div>
     <details id="rp-rest" class="rp-rest"></details>
+    <div id="rp-mk-foot"></div>
     <p class="muted small rp-work-only">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives are readings of similar spots, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
   view.querySelector("#rp-cutr").addEventListener("input", (e) => { cut = +e.target.value; draw(); });
   const body = document.body;
@@ -194,5 +206,6 @@ export async function renderReport(view, [rid] = []) {
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("rp-flash"); void el.offsetWidth; el.classList.add("rp-flash");
   });
+  mk.wire(view);
   draw();
 }
