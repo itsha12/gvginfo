@@ -10,7 +10,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > Attach my repo itsha12/gvginfo with push access, clone it, read docs/HANDOFF.md (CLAUDE.md is loaded automatically),
 > then carry on with "Next".
 
-## State (2026-11-30, 08:20: rulings to R-892; THE ONE REBUILD IS DONE AND HELD (run 46361709889, main 00dab94))
+## State (2026-11-30, 08:20: rulings to R-893; THE ONE REBUILD IS DONE AND HELD (run 46361709889, main 00dab94))
 - `bundle-4` is merged (R-892; main 82b4fad) and the rebuild ran on it at his start: every job passed in 1 h 22 min,
   the old engine's stages too, on sixteen machines (their first run on this code). Opus read it (`docs/OPUS.md`, "Run
   reports") and ran the exporter on its plays (`reports` 5829bcf, 519 files, words only moved).
@@ -34,7 +34,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 ## Next
 1. His marks, on the site (Model, Game review): the Flag advice cards (45 of 61 ask to be marked again; 13 of the 63
    are Run again, R-856: his spot by spot) and the Execution rows of the three games (in new words). In his own time.
-2. Fable, a new chat: (c), the old kinds retired (notes 37; `pages_off.py`): which old node models and the causal map
+2. Fable, a new chat, at his word (R-893): (c), the old kinds retired (notes 37; `pages_off.py`): which old node models and the causal map
    stay, whether Discovery resumes, the model page, DEFINITIONS' two lists, the old engine's measurements off the
    tactics page (R-873: say how many lines first), SPEC's and METHODS' "[until (c)]" lines, the stand-in kept and the
    win model's pricing of families taken out (R-858), `families.sh`'s commit word; with it the leftovers
@@ -48,10 +48,10 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
    held over, the cards' times once checked (R-890). On a small set (count its games of each plan on each hall
    first); a readability test of its own after it. Training new matches waits for his word (R-570).
 
-## Open for Denning (put to him 2026-11-30, morning)
-- 1. Go on to (c), retiring the old decision kinds, in a new Fable chat? Claude: yes.
-- 2. The old map's items (collapse timing to deaths, the 8 waiting, the 28 clusters): let them go with the old kinds
-  at (c), unless Fable finds one the new engine lacks? Claude: yes.
+## Open for Denning
+- Nothing waits on his word. Ruled (R-893): (c) goes ahead in a new Fable chat, not waiting for his marks; the old
+  map's items (collapse timing to deaths, the 8 waiting, the 28 clusters) go with the old kinds at (c), and one is
+  brought to him only where the new engine lacks what it holds.
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
   `wiki-on-builds`; `baseline-2026-11-15` once (c) is done. `trial-output` stays (the workflow writes it).
 - Held for family 4 (R-889), not built: the tally fix; the missed heal at later starts; the cards' times; the four
