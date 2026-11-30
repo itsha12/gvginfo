@@ -1,6 +1,6 @@
 # GvG Info: the plan from here
 
-**Approved by Denning on 2026-11-30 (R-897 to R-905; round 2 reordered and the coverage grid, R-908 to R-914).** This is the plan: it takes the place of "Steps" and "Build
+**Approved by Denning on 2026-11-30 (R-897 to R-905; round 2 reordered and the coverage grid, R-908 to R-920).** This is the plan: it takes the place of "Steps" and "Build
 plan from here" in `docs/REDESIGN.md`, whose "Family 4" and "What waits" stand. It was drawn up after a review of the
 whole project with him, from the handoff, the run reports, the learning report of the rebuild and the commit history.
 Replaced in place as rounds finish: the state of each round is in `docs/HANDOFF.md`, never here.
@@ -147,22 +147,29 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
   every 30 s, so that the times a card is read at (R-890) can be chosen from a record instead of argued.
 - Checkpoint: trial, merge, Train batch (with the fetched matches, at his word), five reports for him to mark.
 
-**Round 2: execution on the split and on flag runs, and the team report** (R-908 to R-912, R-914).
+**Round 2: execution on the split and on flag runs, and the team report** (R-908 to R-912, R-914 to R-918).
 - Phase A (Opus, at once): the specification and the lists, `docs/opus/execution-round2-draft.md` (checked and
-  corrected by Fable, 2026-11-30); his approval of the lists is round 2's one list, with the grid's questions (R-913).
+  corrected by Fable, 2026-11-30); his approval of the lists is round 2's one list, with the grid's questions (R-919).
 - Reading, from round 1's trial (not waiting for his marks), on the branch `round2-reading` cut from round 1's merge,
   in the order of the specification's section 6: saving the flag run; the execution row of a main fight of 6 v 6 or
   fewer while a split is out (R-914); the runner's defence when pushed and his speed skills; escapes from a split;
   target choice by attempt and NPC damage against the job; NPCs balled for a Dervish or warrior; the figures of a
   play (tier 3) and the setups of a failed spike (tier 1); the way the flag was run; healing NPCs (What waits 9);
   the base res offset (R-907). Its first step is each new record's shape, so the other lanes do not wait for it.
-- Sentences: each reading in words, by team and by play; the Lord push and the play for 28:00, the base res, and the
-  main fight while a split is out.
+  Built last, and moved to round 3 if not done by the checkpoint (R-916): the pusher's and the collapse's snare
+  ready and unused; the split's speed and escape skills kept for its escape; what became of each death; how fast
+  NPCs fell against what those bars usually take; when a split left and defenders chasing it once it has.
+- Sentences: each reading in words, by team and by play; the Lord push and the play for 28:00 (with the
+  aggressiveness a team gave away on its own Lord, and Blind or Blurred Vision on a Lord's attackers, R-917), the
+  base res, and the main fight while a split is out; from records the engine keeps already (R-916): the measures of
+  each play as the team report's figures, and spikes saved, each team.
 - Report: the team report (R-912) for the whole game, each team apart, with his marking on it.
 - Checkpoint: trial, merge, Train batch, five team reports for him to mark.
 
 **Round 3: the reading of the game plan.** Which plan each team is on (fight at main, the split game, a turtle, the
 play for 28:00) and when it changes, built on the small set after counting that set's games of each plan on each hall.
+With it (R-916): energy as an input to decisions, the pusher's time away from his team, a flag dropped, left lying
+or returned, the team that bases coming out together or one at a time, and what round 2 did not finish of its last items.
 
 **Round 4: the game plan in the report.** Advice on a plan only where the matches allow it. The held flag cards and
 Discovery's design are taken up if their lines under "What waits" have been crossed.
@@ -201,7 +208,7 @@ and reads "too few to call" today). Its hall decisions and the rest of "Family 4
 - Two Fable lanes at once spend the allowance twice as fast.
 
 ## 11. Where the plan's rules stand in the other documents
-- `docs/RULINGS.md`: R-897 to R-905; R-908 to R-914 (round 2 reordered, the coverage grid).
+- `docs/RULINGS.md`: R-897 to R-905; R-908 to R-920 (round 2 reordered and what it holds, the coverage grid and its questions).
 - `CLAUDE.md`, "Working rules for the analysis engine": the rounds, the lanes, who decides what, his marks at a
   checkpoint, fetching apart from training. The short `CLAUDE.md` of round 0 carries them over.
 - `docs/REDESIGN.md`: "Steps" and "Build plan from here" are history; "Family 4" and "What waits" stand.
@@ -211,8 +218,8 @@ and reads "too few to call" today). Its hall decisions and the rest of "Family 4
 Every part of a report, for each team: what is read of its decisions and of its execution, what is read of the other
 team's side of the same play (the mirror: each team's own entry in the team report, R-912), and the unit it costs in.
 A part is on the grid whether or not anything reads it: "not read" is an answer, a missing row is not. Checked at
-every round's start. Rows marked "put to him" came from Fable's review of 2026-11-30 and have no round until he gives
-them one (HANDOFF.md, "Open for Denning", 2).
+every round's start (below). The rows that cite R-916 came from Fable's review of 2026-11-30 and were given their
+rounds by him the same day.
 
 | Part | Decision | Execution | The other team's side | Costs in | Where it stands |
 |---|---|---|---|---|---|
@@ -222,41 +229,42 @@ them one (HANDOFF.md, "Open for Denning", 2).
 | Flag runs: their run, run again | read; cards | deaths only | the answer is their decision | flag seconds, flags | in the report |
 | Flag runs: in hand, double run | read; held (R-554) | as above | as above | flags | What waits 1 |
 | Saving a flag run: snare interrupted, snare or Cripple removed, knockdown prevented | n/a | not read | the snare or knockdown landed: their good play | flag seconds | round 2 (R-910) |
-| The runner pushed: his own and his team's defence, his speed skills | n/a | not read | the pusher: a snare ready and unused while the runner got away | flag seconds, deaths | round 2 (R-910); the pusher's side put to him |
+| The runner pushed: his own and his team's defence, his speed skills | n/a | not read | the pusher: a snare ready and unused while the runner got away; his time away from his team | flag seconds, deaths | round 2 (R-910); the pusher's snare round 2, last (R-916); his time away round 3 |
 | The way the flag is run | n/a (R-879, R-882) | route recorded, not judged | n/a | deaths, flag seconds | round 2 (R-910) |
-| A flag handed on, dropped or left lying; a flag returned | read (notes 17 to 19) | not read: whose drop, the seconds it lay, the flag lost | who came for it | flag seconds, a flag | put to him: later |
+| A flag handed on, dropped or left lying; a flag returned | read (notes 17 to 19) | not read: whose drop, the seconds it lay, the flag lost | who came for it | flag seconds, a flag | round 3 (R-916) |
 | A push on a flagger | read; account (round 1) | deaths only | the two rows above | flag seconds, deaths | round 1, then round 2 |
 | Splits and their answer | read; account and trade line (round 1) | deaths; target choice over the play | the answer and the collapse: read as decisions | NPCs, kills, flags | round 1 |
 | Split: target choice by attempt, NPCs among them | n/a | over the play only | the defenders' targets on it, the same way | NPCs, kills | round 2 (R-909) |
-| Split: how fast its NPCs fell against what its bars usually take (`npcpower`, R-433) | n/a | not read | the defender keeping them up | NPCs | put to him: round 2, last |
+| A split or a push: how fast NPCs fell against what its bars usually take (`npcpower`, R-433) | n/a | not read | the defender keeping them up | NPCs | round 2, last (R-916) |
 | Split: NPC damage taken against the job | n/a | not read | n/a | deaths, the job | round 2 (R-909) |
 | Split: NPCs balled for a Dervish or warrior | n/a | not read | n/a | NPCs | round 2 (R-909) |
-| Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | not read | the collapse: its snares landed (good play); a snare ready and unused while he got away | deaths | round 2 (R-909); the collapse's missed snare, and the split's speed skills kept for the escape, put to him |
+| Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | not read | the collapse: its snares landed (good play); a snare ready and unused while he got away | deaths | round 2 (R-909); the collapse's missed snare, and the split's speed and escape skills kept for the escape, round 2, last (R-916) |
+| Split: when it left (the seconds from the defenders turning for it to its leaving) | n/a | not read | defenders chasing a split that has left: their seconds away from their main fight | deaths, player-seconds | round 2, last (R-916) |
 | Split: the escape's path; half-running back | n/a | not read | n/a | | not for now (R-909) |
 | Healing NPCs and the team | n/a | one figure a team | their heals on an NPC stopped | NPCs, Lord health | round 2 (What waits 9) |
 | The main fight while a split is out | read | no row at 6 v 6 or fewer (R-868) | the one row reads both teams | kills | round 2 (R-914) |
 | Kill attempts: timing, strips, Deep Wound, pressure on monks | n/a | read | the defence's side is the death's | kills, deaths | in the report |
-| Kill attempts: the setups of the spike's skills (tier 1) | n/a | not read | n/a | kills | round 2 (R-911) |
+| Kill attempts: the setups of the spike's skills (tier 1), on the target or on the caster himself | n/a | not read | n/a | kills | round 2 (R-911, R-915, R-918) |
 | A play's figures: setups, Spell Breaker, interrupts (tier 3) | n/a | not read | each team's own | energy, kills | round 2 (R-911) |
-| A play's figures the engine keeps already (some fifty measures a side, `execution.MEASURES`, worded in `cases.py`) | n/a | read; in no report | each team's own | by measure | put to him: round 2 (Sentences, Report) |
-| Spikes saved: caught of thrown, how soon the prot landed (tactics `X4`, `X5`) | n/a | read on every attempt; told only at a death | their spikes that did not kill | deaths not taken | put to him: round 2 (Sentences, Report) |
+| A play's figures the engine keeps already (some fifty measures a side, `execution.MEASURES`, worded in `cases.py`) | n/a | read; in no report | each team's own | by measure | round 2 (R-916: Sentences, Report) |
+| Spikes saved: caught of thrown, how soon the prot landed (tactics `X4`, `X5`) | n/a | read on every attempt; told only at a death | their spikes that did not kill | deaths not taken | round 2 (R-916: Sentences, Report) |
 | Deaths: why, missed prot, heal, interrupt | n/a | read | the attack's good play | deaths | in the report |
-| What became of a death: ressed when and by whom, the res stopped, or the seconds dead to the base res | n/a | measures over a play only | their interrupt on the res | player-seconds dead | put to him: round 2, last (after R-907's offset) |
-| Energy over a fight: taken, the monks' lowest | an input (R-666, 3): not read | an excuse at a death only (R-666, 2) | the energy they took | energy | put to him: figures in round 2, the input in round 3 |
+| What became of a death: ressed when and by whom, the res stopped, or the seconds dead to the base res | n/a | measures over a play only | their interrupt on the res | player-seconds dead | round 2, last (R-916; after R-907's offset) |
+| Energy over a fight: taken, the monks' lowest | an input (R-666, 3): not read | an excuse at a death only (R-666, 2) | the energy they took | energy | figures in round 2 (among the measures), the input in round 3 (R-916) |
 | A numbers advantage from kills (no family, R-557) | n/a | read (question 3, R-732) | holding a player down | kills, NPCs, ground | one line in the report |
 | A team held in its base (R-621; tactics `P20`) | no decision | read (the hold and its first 20 s) | the team holding it in | players, NPCs | one line in the report, no account |
-| Base res in the danger zone | read | n/a | the team that bases: its kill attempts | deaths, flags | round 2 (sentences) |
+| Base res in the danger zone | read | n/a | the team that bases: its kill attempts; whether it comes out together or one at a time (tactics `P2`) | deaths, flags | round 2 (sentences); how the basing team comes out, round 3 (R-916) |
 | The Lord push, the play for 28:00 | read | Lord damage, NPC healing one figure | the defence, in the same units | aggressiveness at 28:00 (R-632, R-635); Lord health for a Lord kill | round 2 (sentences) |
-| Aggressiveness given away: enchantments and weapon spells on a team's own Lord (50 each, 300 under Entourage, R-634), Blind on a Lord (30) | n/a | in the score; said nowhere | n/a | aggressiveness | put to him: round 2 (Sentences) |
+| Aggressiveness: enchantments and weapon spells on a team's own Lord (50 each, 300 under Entourage, R-634); Blind or Blurred Vision on the players attacking a Lord (a miss counts 30; R-917) | n/a | in the score; said nowhere | the defence that Blinds a Lord's attackers; the team that leaves it on them | aggressiveness | round 2 (R-916: Sentences) |
 | The game plan | round 3 | n/a | each team's own plan | win points | rounds 3 and 4 |
 | Each team's decisions and execution together | n/a | n/a | n/a | | round 2: the team report (R-912) |
 
-**How the grid is checked** (put to him 2026-11-30 in place of R-913's one question, which he found too vague; not
-ruled). At a round's start, four questions, each with its material in the chat: (1) the moments he added on the last
-round's reports as left out, each with the row it falls under or "no row": a new row, or a one-off? (2) the five
-largest moves of the chance of winning in those reports that no moment of the report covers, each with its link and
-time: what happened there? (3) one play of the kind the round works on, told as the report tells it for each team:
-what did a player on either side do well or badly that is not in it? (4) the rows marked "not for now", "waits" or
-"put to him": for each, a round, or still no. And at each checkpoint a count printed with the run: the seconds each
-team spends in each kind of play and in none, and how many plays of each kind carry an execution entry other than a
-death.
+**How the grid is checked** (R-919, amending R-913's one question, which he found too vague). At a round's start,
+four questions, each with its material in the chat: (1) the moments he added on the last round's reports as left
+out, each with the row it falls under or "no row": a new row, or a one-off? (2) the five largest moves of the chance
+of winning in those reports that no moment of the report covers, each with its link and time: what happened there?
+(3) one play of the kind the round works on, told as the report tells it for each team: what did a player on either
+side do well or badly that is not in it? (4) the rows marked "not for now" or "waits": for each, a round, or still
+no. And at each checkpoint a count printed with the run's report: the seconds each team spends in each kind of play
+and in none (a stand-off, a stretch nothing was called in: seconds no part of a report speaks of), and how many plays
+of each kind carry an execution entry other than a death.

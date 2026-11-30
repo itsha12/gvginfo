@@ -1,6 +1,6 @@
 # Round 2, Phase A: execution on the split and on flag runs, the attack's setups, the team report (Opus, 2026-11-30)
 
-The specification of round 2's new readings (R-908 to R-914, in `docs/RULINGS.md`). Written by Opus so the Reading
+The specification of round 2's new readings (R-908 to R-918, in `docs/RULINGS.md`). Written by Opus so the Reading
 lane builds without designing. When it is built, its rows go into `docs/EXECUTION.md` (sections A to D, by who is at
 fault) and its build notes into `docs/ENGINE_NOTES.md` section 44, as for every execution why. Section 5's lists wait
 for his approval; everything else is Claude's to settle and list (R-899).
@@ -10,7 +10,8 @@ counted matches in place of one, the lists against `data/skills.json`, `data/ski
 What was wrong is put right in place and marked "Corrected:"; the largest: not every condition names its skill; a
 condition on an NPC is not in the record the engine reads conditions from; a setup is checked against the skill's own
 outcome before it is read; the lists of section 5 follow from the skill tags he has reviewed (the speed list lacked
-Dash, on 6,921 bars); the order of work. Four points wait for his word (HANDOFF.md, "Open for Denning", 1 to 4).
+Dash, on 6,921 bars); the order of work. The four points put to him with the check were answered the same evening
+(R-915 to R-919) and are worked in: the Mind skills (3.5), what else round 2 holds (3.7), a setup on the caster (3.5).
 
 ## 1. What changes in kind
 Until now execution was read around kill attempts and deaths: every why answers questions 1 to 3 of
@@ -166,12 +167,17 @@ For the players of a split and the defenders who answer it, over the split's pha
   on a team with no Cracked Armor). Said on the attempt beside the strip and Deep Wound whys, with what it lost: the
   skill's extra damage at the caster's rank from its text (`prog`), the Deep Wound, knockdown or interrupt not given.
   A skill that goes in without its setup in most of its casts over the counted matches (2) is a figure only (tier 3).
-- **A Mind skill** (R-911): the bonus is missed where no Burning, knockdown or slow came of the finished cast and
-  the target was not burning or down already; "for want of energy" is said where the model has the caster at or
-  under the target. The high set as he ruled it: where the caster held another set than his high set and his energy
-  plus 30 would have been more than the target's. Three points on it are put to him (HANDOFF, "Open for Denning", 1):
-  the 30 off sets other than a wand and focus, a caster who showed no high set in the match, and the target's energy
-  where he is frontline, a Ranger or a Paragon. Until his word: as ruled, and only for a caster who showed a high set.
+- **A setup on the caster himself** (R-918): Wearying Strike and Wounding Strike give their Deep Wound only where
+  they take a Dervish enchantment off their user, Golden Fang Strike only with an enchantment on its user. The same
+  test: no such enchantment on him by the effects record as the attack landed, and no Deep Wound came.
+- **A Mind skill** (R-911, R-915): the bonus is missed where no Burning, knockdown or slow came of the finished cast
+  and the target was not burning or down already; "for want of energy" is said where the model has the caster at or
+  under the target. The fault: his energy, with what a double high set would have added to the set he held (the
+  engine's scale, `Energy.at`: 30 off a wand and focus, 32 off a staff, 42 off a shield set, 10 off a single high,
+  nothing on double high), would have been more than the target's. The target's energy is the model's whoever he is
+  (read from the file for this comparison alone: `Energy.at` answers only for monks and the midline). The fault is
+  said whether or not the caster showed a high set in the match: one who runs a Mind skill is held to a double high
+  set, and where he showed none that is said with it.
 - **Tier 3, figures over a play, each team** (no verdict, R-911): for each skill of lists L1 and L2 cast in the play,
   casts with the setup out of all casts ("Glowing Gaze 30 times, twice on a Burning target"), on players by the
   effects record and on NPCs by the condition rows (2); spells cast at a target under Spell Breaker out of all
@@ -182,13 +188,44 @@ For the players of a split and the defenders who answer it, over the split's pha
 - **Figures the engine keeps already.** Every play's execution record holds some fifty measures for each side
   (`execution.MEASURES`: damage against the usual, interrupts, strips, energy taken, damage on NPCs and healing of
   its own, seconds Crippled, speed skills ready, the res), with their words and the spread of the same kind of play
-  (`cases.py`, `EXEC_SAY`). They are figures of this kind and no report shows them. Whether the team report carries
-  them in round 2 is put to him (HANDOFF, "Open for Denning", 2): no reading is needed for it.
+  (`cases.py`, `EXEC_SAY`). They are figures of this kind and no report shows them: the team report carries them
+  in round 2 (R-916), the ones that bear on the kind of play, chosen by the Sentences lane. No reading is needed.
 - **Tier 2, a wasted cast as a fault**: not built (R-911).
 
 ### 3.6 Not built in round 2
-The path of an escape and half-running (R-909); too deep and a monk following (R-834, paused). Rows the coverage grid
-(`docs/PLAN.md`, 12) marks "put to him" are not built until he gives them a round.
+The path of an escape and half-running (R-909); too deep and a monk following (R-834, paused); what the coverage
+grid (`docs/PLAN.md`, 12) gives to round 3.
+
+### 3.7 Added at his word (R-916, R-917)
+**Words only, from records the engine keeps (Sentences and Report lanes):**
+- The measures of each play as the team report's figures (3.5, last item).
+- **In the Lord push account**, from gvg.report's Lord record (`Extras.lord_record`): each enchantment or weapon spell
+  a team cast on its own Lord, by caster and skill, with what it cost (50, or 300 under Entourage, R-634), and the
+  attacks on a Lord missed through Blind (30 each): which defender Blinded the attacker, and whether the attackers'
+  team had a removal ready and left it on him. It is Blind or Blurred Vision on the attacker that counts, not Blind on
+  a Lord (R-917). To check first (R-707): whether the record's "missed through Blind" holds a miss through Blurred
+  Vision; if not, Blurred Vision on an attacker is said from the hex on him and his attacks, as a figure.
+- **Spikes saved, each team**: of the spikes thrown and the kill attempts landed on it (`thrown`, the attempts read to
+  their outcome), how many it survived, and how soon after the first big hit the prot or heal that saved him landed
+  (the middle of them). A figure a team for the game, and under the play each fell in.
+
+**Small readings, built last (Reading lane); any not done by the checkpoint moves to round 3:**
+- **A snare ready and unused**, the mirror of 3.1 and of an escape: a skill tagged as slowing a foe (Rule 23's eight
+  left out) ready on a pusher in reach of the runner, or on a defender of a collapse in reach of a split player, with
+  time to react, none cast, and the runner got his flag in or the split player got away. That team's missed chance; a
+  snare it landed is its good play, said with the seconds it cost him.
+- **The split's speed and escape skills kept for its escape**: 3.2's reading on a split player: one of list L4 or an
+  escape (a shadow step back, a stance) recharging as the collapse reached him, used in the seconds before with no
+  enemy on him. A figure; a fault only where he was caught.
+- **What became of each death**: one line on the death: resurrected by a skill (who, how many seconds after), a res
+  begun on him and stopped (by whom), or the seconds he lay dead to the base res (with R-907's offset in place).
+- **How fast NPCs fell**: on a split or a push whose job takes NPCs, the seconds from the first hit on each NPC to its
+  death against what those bars usually take for that kind of NPC (`npcpower`, `data/benchmarks/npc_damage.json`,
+  R-433). A figure, with the healing that NPC got beside it.
+- **When a split left, and the chase**: the seconds from the first defender turning for it (the collapse's own
+  reading, R-508: `common.TURN_CLOSE`, `TURN_S`) to the split's players making for their way out, read the same way turned round;
+  and, once it has left, the seconds each defender who follows it stays away from his main fight. Figures; a fault
+  of either kind is said only if it passes the check on unseen matches (R-713). Cut-offs from the data (R-741).
 
 ## 4. The team report (R-912; Sentences and Report lanes)
 One part a team, for the whole game, in the order of the match:
@@ -218,7 +255,7 @@ below stay as Opus drew them, for the rebuild. What Fable's check found in them:
   enchantment on the target, the other two a condition.
 - L1 holds only setups on the target. A setup on the caster himself is missing: Wearying Strike (1,982 bars) gives
   its Deep Wound only where it takes a Dervish enchantment off its user, Wounding Strike (62) and Golden Fang Strike
-  (279) likewise; an enchantment on a player is in the effects record. Put to him (HANDOFF, "Open for Denning", 3).
+  (279) likewise; an enchantment on a player is in the effects record. Ruled in (R-918): 3.5.
   Not readable: Spirit Burn, Essence Strike, Gaze from Beyond and Lamentation (a spirit in earshot: a spirit has no
   position), Lightning Strike and Smoldering Embers (Overcast is not in the record as such).
 - The skill texts and the bar counts of L1 and L2 agree with `data/skills.json` and `data/skill_stats.json`.
@@ -292,10 +329,13 @@ pusher who is chasing.
 5. 3.4 Target choice by attempt, NPCs among the targets; NPC damage against the job.
 6. 3.4 NPCs balled.
 7. 3.5 Tier 3 figures, with each skill's table of setup against outcome. *Before tier 1, which rests on it.*
-8. 3.5 Tier 1 setups on a failed spike (needs L1, and his word on the Mind skills).
+8. 3.5 Tier 1 setups on a failed spike, the caster's own among them (needs L1; the Mind skills as R-915 has them).
 9. 3.3 The way the flag is run.
 10. 3.4 Healing NPCs and the team.
 11. The base res offset (R-907), from round 1's count at its trial. *It was on the plan's list and not in the order.*
+12. 3.7's small readings, in this order (R-916: built last, to round 3 if not done): a snare ready and unused; the
+    split's speed and escape skills; what became of each death (after 11); how fast NPCs fell; when a split left and
+    the chase.
 Each on the small set, `review.py score`, `compare.py` (no play may move: these are execution records); the unseen-
 match check at round 2's trial.
 
@@ -307,4 +347,7 @@ team gives the setup, where the effect was on him already, or where Weakness and
 a skill mostly used without its setup is a figure only; a condition on an NPC is read from the condition rows and
 said as a figure; "near the short way" is read from the data, cast range until then; an archer's Pin Down is told
 by a caster who is no player; a knockdown on the runner is a chance from when a knockdown carrier is on him; the
-runner's own removal counts; lists L3 to L5 follow the skill tags; the order of section 6.
+runner's own removal counts; lists L3 to L5 follow the skill tags; the order of section 6. With R-915 to R-917: a
+Mind caster who showed no high set has that said with the fault; whether a Mind skill's bonus came is read from the
+record; when a split left and the chase are figures until they pass the check; Blurred Vision on a Lord's attacker
+is checked against the Lord record before it is said.

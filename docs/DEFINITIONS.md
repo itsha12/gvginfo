@@ -446,7 +446,8 @@ energy, degen, execution; the last section says where every ruling no other page
   (R-435, R-141).
 - Lord damage is gvg.report's to say, everywhere (R-632): what decides 28:00 is aggressiveness, and raw damage
   matters only for the kill. Aggressiveness (R-634): each point of damage to the enemy Lord, 30 for each attack on
-  him missed through Blind, less 50 for each enchantment or weapon spell a team casts on its own Lord, or 300 while
+  him missed through Blind (it is Blind or Blurred Vision on a Lord's attacker that matters, not Blind on a Lord:
+  R-917), less 50 for each enchantment or weapon spell a team casts on its own Lord, or 300 while
   he has Entourage up; life steal, and what the month's flux does to a Lord, are no team's Lord damage. At the
   rebuild the price of a position reads gvg.report's Lord health for the kill and the aggressiveness lead for 28:00
   (R-635). *As built* on `bundle-4` (`Moments.lord_record`): every Lord damage figure is gvg.report's, each position
@@ -596,9 +597,14 @@ energy, degen, execution; the last section says where every ruling no other page
 - Execution is read for each team on every kind of play, in the unit the play costs: a death or a kill on a kill
   attempt, seconds of flag time on a flag run, NPCs on a split that is there to take them (R-909, R-910); at 28:00
   the unit is aggressiveness (R-632, R-634). The attack's setups are a why on a spike that failed, and a figure over a play
-  (R-911). Each team's decisions and execution are told together, each team apart, the mirror of a play as each
-  team's own entry (R-912). Every part of a report, read or not, is a row of the coverage grid (`docs/PLAN.md`, 12;
-  R-913). The readings of round 2 are specified in `docs/opus/execution-round2-draft.md`.
+  (R-911); a setup may be on the caster himself (Wearying Strike, Wounding Strike, Golden Fang Strike: R-918). A
+  Mind skill that missed its bonus is a fault where the caster's energy with what a double high set would have added
+  to the set he held (30 off a wand and focus, 32 off a staff, 42 off a shield set, 10 off a single high: R-667's
+  scale) would have been more than the target's, whoever the target is and whether or not the caster showed a high
+  set (R-915, amending R-911). Each team's decisions and execution are told together, each team apart, the mirror of
+  a play as each team's own entry (R-912). Every part of a report, read or not, is a row of the coverage grid
+  (`docs/PLAN.md`, 12; R-913), checked at a round's start by four questions and at a checkpoint by a count (R-919).
+  The readings of round 2, with what R-916 added, are specified in `docs/opus/execution-round2-draft.md`.
 - Execution is read for both teams over the whole play (R-710); each kill attempt only up to its own outcome, the
   death or the save, so it is read before the result (R-299). The enemy's execution is scored, never a fix.
 - A spike is one package: its damage, the strip on its target and the pressure on the target's monks (interrupts,

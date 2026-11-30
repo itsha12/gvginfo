@@ -172,6 +172,14 @@ index pointing here. Read the section for a reading before changing it, and keep
   Weak and No decision rows, the gate (`golden.py gate`) and the line-up (`lineup.py score`). Run every match
   (`moments.py all <file>`, about 10 minutes) only at a checkpoint: a benchmark rebuild, or counts a question needs. A
   full run applies the engine; it teaches it nothing.
+- Running it locally (moved here from the handoff, R-920). `git fetch --depth 1 --no-filter origin
+  +replays:refs/remotes/origin/replays`; `pip install interpret-core==0.7.8`. On 2 cores the development set and
+  every report and gate take about 15 minutes (`FAMILIES_DEV=1 FAMILIES_NEW_DIGEST=1 tools/golden/families.sh run
+  <work dir> <out dir> <main's review key>`; the reading alone: `moments.py all <file> --dev --jobs 2`).
+  `PYTHONDONTWRITEBYTECODE=1`; never edit an engine file while a run is going: run from a second worktree, the
+  "before" from a third at main. After a change: `tools/golden/review.py score <file> --key
+  <main>/data/model/review_key.json`, then `tools/golden/compare.py <before> <after>` (`--skip
+  lead,lead_change,flag_lead,lead_band,followed` shows what else moved).
 
 ### 10. The fresh start of 2026-11-15 and his grades
 - A fresh start from 2026-11-15 (R-491 to R-497). The engine of that day is the starting point (`bundle-4` at fd2b30b, kept as

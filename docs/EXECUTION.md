@@ -474,7 +474,9 @@ of Shadow, and movement skills. Ethereal Burden and Kitah's Burden have no cast 
 
 Execution is read on every kind of play in the unit it costs: seconds of flag time on a flag run (R-910), NPCs and
 deaths on a split (R-909), the setups of a spike's skills as a why and the figures of a play (R-911), each team's
-entries in one team report (R-912), and a row for a main fight of 6 v 6 or fewer while a split is out (R-914). The
+entries in one team report (R-912), and a row for a main fight of 6 v 6 or fewer while a split is out (R-914). A
+Mind skill's fault is by the engine's energy scale (R-915); a setup may be on the caster himself (R-918); the mirror
+readings, what became of a death, how fast NPCs fell and when a split left are round 2's last items (R-916). The
 specification, with the data checked and the order of work, is `docs/opus/execution-round2-draft.md`; its rows come
 into sections A to D here as they are built. Every part, read or not, is on the coverage grid (`docs/PLAN.md`, 12).
 

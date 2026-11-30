@@ -88,7 +88,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
     only; edits replace text, nothing is appended with a date. (The old decision kinds, node models and
     causal map are retired, R-894: one copy on the branch `archive-old-engine`.)
   - `docs/PLAN.md`: the plan (R-897 to R-905): the match report is the output, work goes in rounds and in lanes.
-    Read it before proposing what to build next.
+    Its section 12 is the coverage grid (R-913). Read it before proposing what to build next.
   - `docs/REDESIGN.md`: the decision tier's design (families, scenarios, calls, the gates), with "Family 4" and "What
     waits"; its "Steps" and "Build plan from here" are history since `docs/PLAN.md`.
   - `docs/RULINGS.md`: Denning's definitions and decisions, numbered R-nnn, never renumbered; new rulings are appended
@@ -174,6 +174,10 @@ The full rules, with how each reading is built and the games it is tested agains
   names none is not built. Work goes in rounds (R-898; `docs/PLAN.md`, 2): one bundle of changes, one checkpoint (one
   trial, then one Train batch), one marking by him on the report. No engine change on main piecemeal: a round's
   changes are built on branches and land in one piece.
+- The coverage grid (R-913, R-919; `docs/PLAN.md`, 12): every part of a report is a row, read or not, with each
+  team's decisions and execution, the other team's side of the play and the unit it costs in. A new reading names its
+  row. At a round's start the grid is checked and its four questions go to him with the round's list; at a
+  checkpoint the run's report counts the seconds in each kind of play and in none.
 - Lanes (R-900; `docs/PLAN.md`, 3): a chat changes only its lane's files. Reading: the measurement modules
   (`moments.py`, `jobs.py`, `execution.py` and the rest), one chat, the only lane that can move a play. Sentences:
   `cases.py`, a second Fable chat. Report: `tools/report/` and `assets/`, Opus. What a lane needs from another is
