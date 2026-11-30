@@ -87,7 +87,10 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   - `docs/SPEC.md`: the engine as it is now (tiers, nodes, decisions, the rules every node follows). Current state
     only; edits replace text, nothing is appended with a date. (The old decision kinds, node models and
     causal map are retired, R-894: one copy on the branch `archive-old-engine`.)
-  - `docs/REDESIGN.md`: the plan for the decision tier (families, scenarios, calls, steps and gates).
+  - `docs/PLAN.md`: the plan (R-897 to R-904): the match report is the output, work goes in rounds and in lanes.
+    Read it before proposing what to build next.
+  - `docs/REDESIGN.md`: the decision tier's design (families, scenarios, calls, the gates), with "Family 4" and "What
+    waits"; its "Steps" and "Build plan from here" are history since `docs/PLAN.md`.
   - `docs/RULINGS.md`: Denning's definitions and decisions, numbered R-nnn, never renumbered; new rulings are appended
     with the next number. A ruling overrides Claude's reasoning. Cite the number, don't re-litigate. Search it; never
     read it whole.
@@ -166,12 +169,23 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
 The full rules, with how each reading is built and the games it is tested against, are in `docs/ENGINE_NOTES.md`
 (moved there word for word on 2026-11-24). These are the ones no session may miss:
 - `bundle-4` is merged into main (2026-11-30, R-892), its one rebuild is done, and the old decision kinds, node models,
-  causal map and Discovery are retired (R-894; the next Train batch builds the prepared data once more). The
-  next bundled engine change (family 4) is built on a branch of its own, never on main piecemeal. No engine change
-  between chunks: one bundled change, one rebuild, compared with the reading before it.
+  causal map and Discovery are retired (R-894).
+- The match report is the output (R-897): every job names the part of a report it adds to or corrects, and one that
+  names none is not built. Work goes in rounds (R-898; `docs/PLAN.md`, 2): one bundle of changes, one checkpoint (one
+  trial, then one Train batch), one marking by him on the report. No engine change on main piecemeal: a round's
+  changes are built on branches and land in one piece.
+- Lanes (R-900; `docs/PLAN.md`, 3): a chat changes only its lane's files. Reading: the measurement modules
+  (`moments.py`, `jobs.py`, `execution.py` and the rest), one chat, the only lane that can move a play. Sentences:
+  `cases.py`, a second Fable chat. Report: `tools/report/` and `assets/`, Opus. What a lane needs from another is
+  written on that lane's list in the handoff, never built across the line.
+- Who decides (R-899): Claude decides the small items (cut-offs, wording, technical choices, the order inside a
+  round) and lists them in the handoff under "Decided by Claude this round" for him to overrule. Put to him before it
+  is built, once, on the round's list: what the round holds, a new kind of play or a change to a definition he has
+  ruled on, anything that cannot be undone, anything that spends much. He marks, and words are polished, only at a
+  checkpoint; the old Flag advice cards and Execution rows are not put to him to mark again (R-903).
 - Check the reading after every change (R-453): the development set, then `review.py score` with main's review key.
-  A failing Classic row is fixed before anything else (R-494). Full runs only at a checkpoint, and a full run needs
-  the machine to itself (a second run beside it hangs without a word). After a change to a record, compare the plays
+  A failing Classic row is fixed before anything else (R-494). Full runs only at a round's checkpoint, on GitHub,
+  never in a chat (R-899). After a change to a record, compare the plays
   with the run before (`tools/golden/compare.py`): nothing may differ but the keys the notes name.
 - No new rule or threshold to answer a wrong row (R-465): rebuild the reading at its root, with his marked rows as the
   test. A reading which fails must fail loudly, never become a blank (R-460).
@@ -181,8 +195,10 @@ The full rules, with how each reading is built and the games it is tested agains
 - Every match moment put to him carries its replay link and the time of the thing he is to look at.
 - A verdict is a reading, not advice, until the held-out test shows a gain for its scenario: say so whenever one is
   shown to him. Settle the technical choices yourself; bring him GvG questions only.
-- No more matches are trained until the engine is ready (R-570): never propose it as the next step. Before the first
-  training run after the engine is built, go through his list (R-398).
+- Fetching a match is not training on it (R-901, amending R-570): replays are fetched in the background; no match is
+  trained between checkpoints; the fetched matches are trained at round 1's checkpoint, at his word. One price of a
+  position is used and reported, the stand-in's (R-904, to be confirmed by him); the win model's pricing of the
+  families stays in the code for a big batch later.
 - Never decode or print a sealed field (blind picks, golden moments). Transcripts never go in the repo: paraphrased
   statements only.
 - Documents: SPEC.md and METHODS.md are replaced in place; the CHANGELOG gets at most ten lines per session; HANDOFF.md

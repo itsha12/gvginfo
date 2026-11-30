@@ -3,6 +3,9 @@
 A plan, not the current state: `docs/SPEC.md` still describes the engine as built. This file is replaced as steps land
 and removed once SPEC.md describes the new structure. Its rulings are R-292 to R-309 in `docs/RULINGS.md`.
 
+**Since 2026-11-30 the plan is `docs/PLAN.md` (R-897 to R-904): "Steps" and "Build plan from here" below are history.
+"Family 4" and "What waits" stand, family 4 now in three parts (R-903, amending R-889).**
+
 Status (2026-11-30): steps 1 and 2 are built and on main. `bundle-4` was merged (R-892), the one rebuild ran and was read
 (521 counted matches, 30,997 plays, 323 Classic rows, 15 of 15 truths), and the old decision kinds, the old node models,
 the causal map and Discovery are retired (R-893, R-894: one copy on the branch `archive-old-engine`). Step 3 is dropped
@@ -311,7 +314,9 @@ Lord); the big advantages (three or more kills, a wipe: R-557); object control o
 of missed chance and good play which fail their check (R-848); an even main fight of 6 v 6 or fewer (R-868); the form
 of the query tool for a situation with no match (R-845); the definitions of a stand-off and a turtle ("Definitions").
 
-**Its bundled change carries the readings held over (R-889).** With family 4, in one change and one rebuild: the fix
+**The readings held over (R-889) are no longer held for one bundled change (R-903; `docs/PLAN.md`, 8):** the fixes go
+in round 1, the reading of the game plan in round 2, advice on game plans when the matches allow. As first ruled:
+with family 4, in one change and one rebuild: the fix
 to the flag tally (the following runner counted twice where his flag lies on the ground: notes section 22, its last
 item, with the two lines and what they move); the cards at 60 s and 120 s in place of 180 s (R-887); who began a cast
 under "Attempted, failed", a line for a player brought back by a resurrection skill, a flag on the record for a sum

@@ -3,62 +3,63 @@
 Rewritten each session; under 80 lines. Every question that waits on his word is written under "Open for Denning"
 with the number it was put to him under and enough of its words that "3. Yes" can be matched here, with nothing
 else to read. `CLAUDE.md` is loaded already: read this, then only the section of `docs/ENGINE_NOTES.md` named beside
-the item you take up. Plan `docs/REDESIGN.md`, definitions `docs/DEFINITIONS.md`, rulings `docs/RULINGS.md` (search
+the item you take up. Plan `docs/PLAN.md` (family 4 and "What waits": `docs/REDESIGN.md`), definitions `docs/DEFINITIONS.md`, rulings `docs/RULINGS.md` (search
 it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` first: every why, its rules, the order.
 
 ## Start a new chat in one message
 > Attach my repo itsha12/gvginfo with push access, clone it, read docs/HANDOFF.md (CLAUDE.md is loaded automatically),
-> then carry on with "Next".
+> then carry on with "Next", in the lane I name (Reading, Sentences, Report or Background).
 
-## State (2026-11-30, late morning: rulings to R-896; (c) IS DONE; NODE 24 ON EVERY WORKFLOW, EACH RUN ONCE)
-- The old decision kinds, node models, causal map, chains, Discovery, behaviour clusters, values, TQs and snapshot are
-  off main (R-893, R-894; notes 37, "(c) done"): one copy, the branch `archive-old-engine` (bf9d490, R-865). The
-  deaths model alone stays (the win model reads it as who is winning the fight). BOTH PRICES OF THE FAMILIES STAY
-  (R-894, amending R-858): the cards use the stand-in's; the win model's are read beside them at every Train batch.
-- Checked: on the development set, before and after, the plays byte for byte and all seventeen report files the same;
-  on every counted match (524 read in the chat) the plays differ in 0 matches from the rebuild's digest.
-- THE CHANGED WORKFLOW HAS RUN (R-895; run 46456134219 on main c225144, "add batch" = no, 66 min, 31 jobs, all
-  passed, commit 0cbc700): the retirement's `shard` to `finish` and the Node 24 actions together. 524 matches, 30,997
-  plays, plays differ in 0 matches, 323 Classic rows, 15 truths, the sixty tests' tally the same on both prices.
-- The learning report: integrity, the honest test, the win model's terms and curves, the deaths model, the families
-  on both prices, what changed. `knowledge/model.md` is a new page (`modelpage.py`), with no readability test yet.
-- The one rebuild (run 46361709889; Opus's reading in `docs/OPUS.md`): 521 counted matches, 30,997 plays, 323 Classic
-  rows, 15 of 15 truths. Of sixty held-out tests: the stand-in 14 better, 25 no clear difference, 1 worse, 20 too few;
-  the win model's prices 11, 28, 1, 20. Worse on both: the opening's "hand it on or keep it" at 8:00 (-10.2; 92 cases).
-- Node 24 actions on every workflow (notes 37, "The Node 24 actions"): no Node 20 warning in either run; the finish
-  job's push from a `checkout@v7` checkout worked. `knowledge/model.md` is now the run's own (first on GitHub).
+## State (2026-11-30, midday: rulings to R-904; THE PLAN IS `docs/PLAN.md`; ROUND 0, SETTING UP, IS OPEN)
+- His review of the whole project (R-897 to R-904): the match report is the output; work goes in rounds (one bundle,
+  one checkpoint, one marking by him on the report); two or three lanes at once, by the files a chat may change;
+  Claude decides the small items and lists them; matches are fetched in the background and trained at a checkpoint.
+- The engine: the old decision kinds, node models, causal map, Discovery and TQs are off main (R-893, R-894: one copy,
+  the branch `archive-old-engine`); the deaths model stays. The changed workflow has run (R-895; run 46456134219 on
+  main c225144, 66 min, 31 jobs, commit 0cbc700): 524 matches read, 521 counted, 30,997 plays, the plays the same on
+  every match, 323 Classic rows, 15 truths, no Node 20 warning. Of sixty held-out tests on the stand-in: 14 better,
+  25 no clear difference, 1 worse (the opening's "hand it on or keep it" at 8:00), 20 too few.
+- The report today: deaths and the flag cards (their run and our answer, running again). Splits, pushes, the base
+  res, the Lord push and the opening are read by the engine and stand as one line each (`docs/PLAN.md`, 1).
 
-## Next
-1. His marks, on the site (Model, Game review): the Flag advice cards (45 of 61 ask to be marked again; 13 of the 63
-   are Run again, R-856: his spot by spot) and the Execution rows of the three games (in new words). In his own time.
-2. Fable: the faster runs (R-872; notes 37, "Faster runs", with the timings of run 46456134219: the families job is
-   the long one, 54 of 66 min), each on a Trial = yes run whose digest must agree, one change at a time. First the
-   families job: `moments.py all` in shards (26 min now), then the execution report by match (27 min now).
-3. The opening's "hand it on or keep it" looked at on a few games before any card is built on it (the one test that
-   reads worse). The other drafts in `docs/opus/` (short `CLAUDE.md`, register, notes 44, definitions): a session of
-   their own; the short `CLAUDE.md` first, it makes every later chat cheaper.
-4. Family 4, one bundled change on a branch of its own and one rebuild (R-889; REDESIGN.md, "Family 4"): the readings
-   held over, the cards' times once checked (R-890). On a small set (count its games of each plan on each hall
-   first); a readability test of its own after it. Training new matches waits for his word (R-570).
+## Next: round 0, setting up (no reading changes; `docs/PLAN.md`, 7)
+1. Reading lane (Fable): the faster runs, all four in one change and ONE trial (R-902; notes 37, "Faster runs", with
+   the timings of run 46456134219: the families job is 54 of 66 min, `moments.py all` 26, the execution report 27).
+   The plays must be the same on every match as the run before; only if not are the parts taken apart. In the same
+   change, once he has confirmed R-904: the second price (`families_model`) out of the Train batch, kept in the code.
+2. The short `CLAUDE.md` placed (drafts in `docs/opus/`; Fable checks it), carrying the working rules as they now
+   stand in `CLAUDE.md` (rounds, lanes, who decides, fetching). Then the other drafts there, in a session of their own.
+3. Background: "Update matches" (the list is of 9 November), then "Fetch replays" for every listed match since
+   6 September with no stored replay (343 on that list), up to 500 a run; the henchman check after. No training (R-901).
+4. Report lane (Opus): his marking on the report page: each moment right, wrong or missing, with his words, and a
+   way to add a moment the report left out; saved as the review marks are.
+
+## Then: round 1 (R-903; `docs/PLAN.md`, 8). Its list is ruled; Claude proposes its five games (question 6)
+- Sentences (second Fable chat): the account of a split and its answer, of the opening, and of a push on a flagger,
+  each with the chance of winning before and after; and how far the stand-in moved on them (R-904).
+- Report (Opus): those parts on the page.
+- Reading (Fable): the fixes held for family 4 (the flag tally that counts a following runner twice, R-408, notes 22;
+  the four faults in a death's lines and a missed heal judged at later starts, notes 44, last item); what followed
+  each play recorded every 30 s (R-890). Before a card is built on it: the opening's "hand it on or keep it".
+- Checkpoint: one trial, the merge, one Train batch that adds the fetched matches, five reports for him to mark.
+- Rounds 2 and 3: `docs/PLAN.md`, 8. At every batch's report: "What waits" (REDESIGN.md).
+
+## Decided by Claude this round (his to overrule)
+- Nothing yet.
 
 ## Open for Denning
-- Nothing waits on his word today. Ruled (R-896): the commentary tool's thirteen old figures and Claude's two came
-  off the tactics page, every lesson kept (`K11` keeps its lesson and id; `L10` is gone: 239 ids); measured again
-  later (REDESIGN.md, "What waits", 12). Ruled (R-895, R-896): both workflow changes in one run, started by Claude.
-- Ruled (R-894): Discovery is built again on the families once new training batches are in, its design put to him
-  first (REDESIGN.md, "What waits", 8); what the new engine lacks of the old map waits there too (9 to 11).
+- **R-904, to confirm.** He asked for one price of a position now, the other saved for a big batch. Read as: the
+  stand-in (the small model: strength gap, flag lead, death penalty, morale boost, pit NPCs lost, Lord health,
+  aggressiveness lead) is the one used now; the win model's pricing is kept in the code and run again on the first
+  big batch. If he meant the other way round, the cards and reports move to the win model's prices instead.
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
-  `wiki-on-builds`, `baseline-2026-11-15` ((c) is done; its own branch was never pushed). `trial-output` stays (the workflow
-  writes it); `archive-old-engine` stays (the one copy).
-- Held for family 4 (R-889), found, not built: the flag tally counts one runner twice (R-408; notes 22); a missed
-  heal is judged at the monk's first chance only (notes 44, last item); a card's times (R-890); the four readings
-  for want of a record (REDESIGN.md, "Family 4"; R-874 to R-882). At every batch's report: "What waits".
+  `wiki-on-builds`, `baseline-2026-11-15`, `plan-report-first`. `trial-output` and `archive-old-engine` stay.
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
-- The readability test on the new `knowledge/model.md` (main, after (c)): a fresh session reads the page alone and
-  explains each part in GvG terms. "For Fable": every item is acted on or carried here (the Node 20 line: State, and
-  "Next", 2); clear them. The Train batch has no `tqs` or `blind` input and no `rows` job now, where OPUS.md names them.
-- Run 46456134219 (State) was read by Fable as a test of the workflow; its report repeats the rebuild's figures.
+- Read `docs/PLAN.md` first: Opus has the Report lane and the Background jobs ("Next", 3 and 4). `docs/OPUS.md` still
+  describes the work as it was before the plan: bring it into line.
+- The readability test on `knowledge/model.md` moves to round 1's checkpoint (one a round). The Train batch has no
+  `tqs` or `blind` input and no `rows` job now, where OPUS.md names them; from R-904 it reports one price.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`. `moments.py` and the
@@ -72,7 +73,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
   playwright with `/usr/bin/google-chrome`. A run on GitHub: `gh run view <id> --log --job <job>`.
 
 ## Cautions
-- Never print or decode a sealed field in a chat. No engine change on main piecemeal: a bundled change is built on a
-  branch and lands in one piece (R-322). `data/skills.json` is never edited by hand. `data/model/interrupt_worth.json`
+- Never print or decode a sealed field in a chat. No engine change on main piecemeal: a round's changes are built
+  on its lanes' branches and land in one piece (R-322, R-898). A chat changes only its lane's files (R-900). `data/skills.json` is never edited by hand. `data/model/interrupt_worth.json`
   and `docs/EXECUTION.md`'s lists are one list: change both. Another chat may push to main: fetch before every push.
   Say how many plays a fault's fix would move.

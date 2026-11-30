@@ -1,9 +1,9 @@
 # GvG Info: the plan from here
 
-**A draft for Denning's approval (2026-11-30), on the branch `plan-report-first`.** Nothing on main changes until he
-approves it. Once approved it is the plan: it takes the place of "Steps" and "Build plan from here" in
-`docs/REDESIGN.md`, and the edits listed in the last section are made. It was drawn up after a review of the whole
-project with him, from the handoff, the run reports, the learning report of the rebuild and the commit history.
+**Approved by Denning on 2026-11-30 (R-897 to R-904).** This is the plan: it takes the place of "Steps" and "Build
+plan from here" in `docs/REDESIGN.md`, whose "Family 4" and "What waits" stand. It was drawn up after a review of the
+whole project with him, from the handoff, the run reports, the learning report of the rebuild and the commit history.
+Replaced in place as rounds finish: the state of each round is in `docs/HANDOFF.md`, never here.
 
 ## 1. The output is the match report
 The match report is what GvG Info is for. Everything else (the families, the tests on unseen matches, the cards, the
@@ -76,9 +76,8 @@ The rules that make this safe:
   It is the Reading lane's alone, and is named on the round's list.
 - Only the Reading lane can move the plays, so the checkpoint's comparison of plays tests that lane alone.
 
-The limit is usage, not the engine: two Fable chats at once spend the allowance twice as fast. Proposed: Reading on
-Fable, Report on Opus, Sentences on Fable when the allowance allows and otherwise on Opus with Fable's review at the
-checkpoint (section 9, question 4).
+The limit is usage, not the engine: two Fable chats at once spend the allowance twice as fast. His choice (R-900):
+Reading on Fable, Sentences on a second Fable chat, Report on Opus.
 
 ## 4. Who decides what
 - **Claude decides the small items and lists them:** cut-offs and thresholds, wording, technical choices, the order of
@@ -112,14 +111,14 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
   played since 9 November come on top: perhaps 250, an estimate from the first week of November.
 - "Fetch replays" runs on GitHub, up to 500 a run, about 35 minutes; a chat only starts it and checks it. It shares a
   queue with the Train batch and waits its turn. The henchman check follows each fetch.
-- No fetched match is counted until Denning gives the word (R-570 stands until then; section 9, question 7).
+- No fetched match is counted between checkpoints. His word is given for round 1's checkpoint (R-901, amending R-570).
 - The trial of a round reads the matches already counted, so it shows the round's changes alone; the Train batch then
   adds the new matches, so what they move is seen apart.
 - More matches make the two full passes of a round longer on GitHub's machines. They cost no chat time, and with
   every check on the small set they slow no building.
 
 ## 7. Round 0: setting up (no reading changes)
-1. Read this morning's Train batch (run 46456134219, still going when this was drafted).
+1. This morning's Train batch read (done: run 46456134219, every job passed, the plays the same on every match).
 2. **The faster runs, all four in one change and one trial** (amending R-872, which tried them one at a time). The
    check is exact: every match's plays must be the same as in the run before. If they are, all four are in; only if
    they are not are they taken apart. Estimates: a trial from 42 to 55 minutes down to 15 to 20, a Train batch from
@@ -128,7 +127,7 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
    starts cheaper.
 4. Fetching started (section 6).
 5. Marking on the report page built (Report lane).
-6. This plan's edits to the other documents (last section).
+6. This plan's edits to the other documents (done with its approval: last section).
 
 ## 8. The rounds after it (proposed; each round's list is put to him at its start)
 **Round 1: splits, the opening and pushes into the report** (the three he named on 2026-11-29).
@@ -155,21 +154,24 @@ unrelated things: fixes to known wrong readings (round 1, since they show in rep
 plan (round 2, since the report needs it), and advice on game plans (when there are matches enough: a turtle is rare
 and reads "too few to call" today). Its hall decisions and the rest of "Family 4: what it is to hold" stand as written.
 
-## 9. For Denning's word
-1. **The plan as a whole** (sections 1 to 7 are his six points of 2026-11-30).
-2. **Family 4 in three parts** (section 8). Recommended: yes.
-3. **No marking again of the old pages.** The 45 Flag advice cards and the Execution rows that ask to be marked again
-   are left; the same moments come to him in round 1's reports. His earlier marks stay in the review key as tests.
-   Recommended: yes.
-4. **The lanes' chats.** Reading on Fable and Report on Opus; Sentences on Fable (two Fable chats at once at times),
-   or on Opus with Fable's review. Recommended: Opus with Fable's review, to hold to his first aim, the least Fable
-   usage; moved to Fable if the sentences come out poorly.
-5. **Round 1's list** (section 8). Recommended as written.
-6. **The five games of a round.** His own choice, or Claude proposes five (different halls, a split build among them,
-   one decided at 28:00) and he swaps any. Recommended: Claude proposes.
-7. **His word to train the fetched matches at round 1's checkpoint** (R-570).
-8. **One price or two.** Both prices of the families are kept (R-894). Recommended: choose one from round 1's Train
-   batch, since every test and every report figure is made twice until then.
+## 9. His answers (2026-11-30; R-903, R-904)
+1. **The plan as a whole:** yes.
+2. **Family 4 in three parts** (section 8): yes. Amends R-889.
+3. **No marking again of the old pages:** yes. The 45 Flag advice cards and the Execution rows that ask to be marked
+   again are left; the same moments come to him in round 1's reports. His earlier marks stay in the review key as tests.
+4. **The lanes' chats:** Reading on Fable, Sentences on a second Fable chat, Report on Opus (R-900).
+5. **Round 1's list** (section 8): as written.
+6. **The five games of a round:** Claude proposes them (different halls, a split build among them, one decided at
+   28:00) and he swaps any.
+7. **The fetched matches are trained at round 1's checkpoint:** yes (R-901).
+8. **One price now, the other saved for a big batch** (R-904, amending R-894). As Claude reads it: the cards and
+   reports go on with the stand-in's prices alone (the small model of a position: strength gap, flag lead, death
+   penalty, morale boost, pit NPCs lost, Lord health, aggressiveness lead); the win model's pricing stays in the code,
+   is no longer run or reported at every Train batch, and is run again on the first big batch of new matches, the two
+   set side by side then. His concern stands as a check: the stand-in knows nothing of who is where, so a split that
+   ties up defenders, or a turtle, may move it little until an NPC or a player dies. Round 1's Sentences lane says,
+   for the split and push moments it writes, how far the stand-in moved on them. **Which price is used now is put back
+   to him to confirm.**
 
 ## 10. Risks
 - A bundle that fails takes longer to take apart than a single change.
@@ -178,13 +180,9 @@ and reads "too few to call" today). Its hall decisions and the rest of "Family 4
 - New matches move figures he has already seen, cards among them.
 - Two Fable lanes at once spend the allowance twice as fast.
 
-## 11. On approval: the edits to the other documents
-- `docs/RULINGS.md`, the next free numbers: the match report is the output and the test of a job; work in rounds, a
-  full pass only at a checkpoint; small items decided by Claude and listed; his marks at a checkpoint, on the report;
-  the lanes; fetching apart from training; the faster runs in one change with one trial (amending R-872); and his
-  answers to section 9.
-- `CLAUDE.md`, "Working rules for the analysis engine": the line that the next bundled change is family 4 on one
-  branch; the lines on his marks, cards and rows; the line on training (fetching is not training); the rounds and the
-  lanes added. Placed with the short `CLAUDE.md` of round 0.
-- `docs/REDESIGN.md`: "Steps" and "Build plan from here" give way to this page; "Family 4" and "What waits" stay.
-- `docs/HANDOFF.md`: "Next" rewritten by lane. `docs/OPUS.md` is Opus's to change.
+## 11. Where the plan's rules stand in the other documents
+- `docs/RULINGS.md`: R-897 to R-904.
+- `CLAUDE.md`, "Working rules for the analysis engine": the rounds, the lanes, who decides what, his marks at a
+  checkpoint, fetching apart from training. The short `CLAUDE.md` of round 0 carries them over.
+- `docs/REDESIGN.md`: "Steps" and "Build plan from here" are history; "Family 4" and "What waits" stand.
+- `docs/HANDOFF.md`: "Next" by lane, each round's state. `docs/OPUS.md` is Opus's to change.
