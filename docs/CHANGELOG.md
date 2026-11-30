@@ -2,14 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
-## 2026-11-30, afternoon, a new chat (Fable, Reading lane): round 0, the faster runs built on `round0-reading` (R-905; R-904 confirmed)
+## 2026-11-30, afternoon, a new chat (Fable, Reading lane): round 0, the faster runs built, tried and merged (R-905; R-904 confirmed)
 - His word: two of the four parts (R-905: a kept reading and the held-out models on ten machines left out); the stand-in is the price used now (R-904 confirmed).
 - The reading on sixteen machines: `moments.py all --shard K N` leaves its parts, the plain command joins them. Three shards of the development set joined: the plays file byte for byte main's.
 - The reports on six machines: `families.sh` as `read`, `plays`, `reports <group>`, `finish` (`run` unchanged for a chat); the workflow's jobs `read`, `plays`, `reports`, `families`. `finish` fails for a gate or report with no row (R-460).
 - The execution report: `cases._num_range` draws the same matches and takes the same numbers in the same order from one array (116 ms to 16 ms a call at a full run's size; `tools/golden/num_range_check.py`); `cache.fold_of` kept once worked out; `pressure --jobs`. Development set: 248 s to 103 s, all seventeen report files byte for byte main's.
 - The second price out of the Train batch (`families_model`, the series step), kept in the code; `data/model/prices_model/` removed; the report's and the model page's words for one price.
 - A stored replay counts only once a Train batch has taken it in (`data/model/counted.json`, `common.taken_in`, `batch.py add`; R-901): 521 counted and 3 tests, as before. Opus had held the fetching for exactly this.
-- Not yet tried on GitHub: the one trial waits for his word; nothing is merged.
+- The one trial, at his word (run 46480866559, `round0-reading` 0ff9cb2): 17 min 6 s against 42 to 55; 524 matches, 30,997 plays, plays differ in 0 matches, 323 Classic rows, 15 truths; eight report files differ in far digits of fractions only. Merged into main at his word; nothing copied from the trial.
 
 ## 2026-11-30, midday, a new chat (Fable): his review of the whole project; the plan `docs/PLAN.md` (R-897 to R-904; documents only)
 - At his word a step back from the build: what is built, whether the time was well used, why the work is sequential. Found: the reading is sound (323 Classic rows, 15 truths) and is what he liked in the match reports; of sixty held-out tests 14 read better and 45 are not clear or too few; splits, pushes, the base res, the Lord push and the opening are read and stand in a report as one line each; since 27 November every match was read at least nine times, five on one day; 45 of his 61 marked cards ask to be marked again; 343 listed matches since 6 September have no stored replay.

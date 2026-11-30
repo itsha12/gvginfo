@@ -125,8 +125,9 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
    four parts are built (R-905): every match read on sixteen machines, and the reports on six with a faster execution
    report. A reading kept between runs and the held-out models on ten machines are left out: the first would now save
    2 to 3 minutes and could make a run wrong unseen, the second is no longer what a run waits for. The check is exact:
-   every match's plays must be the same as in the run before. Estimates: a trial from 42 to 55 minutes down to about
-   15, a Train batch from 66 down to about 30.
+   every match's plays must be the same as in the run before. Done: the one trial (run 46480866559) took 17 minutes
+   against 42 to 55, with the plays the same on every match, and the branch is merged. A Train batch should take
+   about 30 minutes against 66 (first seen at round 1's checkpoint).
 3. The short `CLAUDE.md` placed (drafted in `docs/opus/`), carrying the rules of sections 2 to 5: every chat after it
    starts cheaper.
 4. Fetching started (section 6).

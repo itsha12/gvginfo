@@ -1232,6 +1232,18 @@ index pointing here. Read the section for a reading before changing it, and keep
   failure there is told by its step (`finish`'s "Join the prepared state and the parts", or `fetch`'s "Add the batch"). In a Train batch the sixteen
   `read` and sixteen `shard` machines start together; GitHub runs twenty of an account's jobs at once, so a few wait a minute or two, with room to spare:
   the families' chain is about half the length of the models' chain.
+  **The one trial read (2026-11-30; run 46480866559 at `round0-reading` 0ff9cb2, started by Claude at his word): it held, and the branch is merged.**
+  17 minutes 6 seconds from start to end, against 42 to 55 for the trials before it. 524 matches read, 30,997 plays; the plays differ in 0 matches
+  and the moments in 0; 323 Classic rows pass; 15 truths hold. The report files against the branch's (those of run 46456134219): nine the same byte
+  for byte, eight with fractions that differ beyond the sixth digit only (the largest 4.8e-07 of its value, in `attempts_cases.json`; the others 2.7e-11
+  or less), no word, count or printed figure: another processor's sums, as measured on 2026-11-29. Nothing was copied from the trial: no reading moved, so
+  the report files, the cards and the rows on main stand as the Train batch wrote them.
+  Where the time went: the sixteen `read` machines 65 to 134 s of reading each (2 min 48 s for the slowest job, against 1,536 s on one machine); `plays`
+  2 min 39 s (the join 62 s, the three gates 54 s); the `reports` machines 3 min 19 s to 5 min 20 s for groups a to d, execution 7 min 16 s (the report
+  itself 405 s, from 1,643), pressure 9 min 26 s (527 s, from 611: its second pair of workers gained little, so GitHub's four cores are not four
+  for this work); `families` 2 min (the rest of a full run 87 s). What a run waits for now is the pressure report, then execution: if a round wants a
+  shorter trial, the pressure report is read match by match from the replays and could be cut into shards as the reading is.
+  Still to be run for the first time, by round 1's Train batch: `finish` without the second price's files, `fetch` writing `counted.json` with a batch.
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
@@ -2225,6 +2237,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   "not enough on its own", though a later cast would have saved him: hook's Ranger (9d84b1e6, 21:07), Signet of Rejuvenation's 63 beside a Patient
   Spirit that saves "if cast within 10.7 s". How many such lines there are is not counted.
 
+- **The usual rank moves when the list of matches is brought up to date (found 2026-11-30, at the merge of the faster runs; not fixed: a reading change,
+  for round 1's list).** `execution.usual_rank` (R-785: the rank read for a prot where gvg.report has none for its caster, a third of the monks) is the
+  middle rank among the players who carry the skill in every match LISTED from September on (`data/matches/`), not in the matches counted. "Update
+  matches" added 208 results that day and three prots moved by one: Guardian 12 to 13, Shield Guardian 13 to 14, Reversal of Fortune 12 to 13. On the
+  development set, main as merged against the run before: plays and moments the same in all 82 matches; in 56 of them the records of attempts, pressure
+  and deaths differ in 1,797 values, the rank itself 1,375 times and what the prot would have healed, stopped or left him with 422 times, none by 10
+  health or more, no word and no verdict. So a death's line that says "at the usual rank" will read one rank higher at the next full run, with no
+  Train batch between (against R-901's sense: nothing moves between checkpoints). The fix to put on round 1's list: the usual rank over the matches
+  taken in (`common.taken_in`), so that it moves only when a batch is added. With it: `tools/golden/digest.py` hashes a match's plays and moments only,
+  so this movement passes the digest gate unseen; the digest is to hold a third hash, of the match's attempt, pressure and death records, made at
+  round 1's "new readings" trial, which makes the digest again anyway.
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. What follows is how they worked, kept for the record.
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")
