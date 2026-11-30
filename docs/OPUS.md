@@ -13,17 +13,16 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   Run again's gain (R-856) moved on 521 matches: 15 s after our cap, +1.6 at 60 s (now "better"), +2.9 at 90 s
   ("better"), +3.2 at 180 s (now "no clear difference": -0.3 to 6.4). HANDOFF still says +2.0 and +3.3.
   Section J's "Aegis on him as the first skill lands" still FAILS (76; -15.0 to -1.5, 7/10).
-- The readability test again at de6fae0 (`docs/opus/readability-2026-11-29-eve.md`): does not pass, about three
-  quarters clean; the families section passes whole, and morale, fault counts and the 12:23 verdict now read right.
-  Yours, most important first: the cards' 180 s verdict where the held-out test for their run at 180 s is "no clear
-  difference", with no "a reading, not advice" on the card; the card's chance of winning without team strength (Men v
-  Crew 4:01, Crew 32% while ahead); what moves the flag lead when nobody caps (4:01, -0.58); "Enemy good play: the
-  Mesmer" without the team, "blocking nothing" as a success, a failed attempt with no caster, 27:20's "49 less";
-  Deep Wound counted as health at 186 of 565 (a mechanic question); the model page's points for (c).
+- The readability test again at fd84362, limited (`docs/opus/readability-2026-11-29-night.md`): does not pass, about
+  three quarters clean (85% with fault 1 fixed); words only, no fix moves a play. Yours, most important first: the
+  rows' sums go under nought by the last hit's overkill (12 of 14 in Men v Crew) and neither the sum nor the `about`
+  says so; 27:20 "the sum does not balance" where it does with the unrecorded parts (209 + 518 + 37 - 715 - 49 = 0);
+  옷옷옷옷 v RACK 2:13's `changed` says "now 'no reading'" against a card with a reading; "flags level" at both 1:41
+  and 2:13 (not checked); "Crew's Mesmer had Shadow Shroud on him" (2:20, 24:00); failed attempts with no caster.
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
-- The exporter run again on a plays file of de6fae0 (`moments.py all` in the chat, 524 matches, 0 errors; the third
-  trial's winchance): `reports` e7adb68, 519 files; the page reads Men v Crew with no errors and the new words are in
-  it. Its six changes (`match-report` 72a0e08, 52e354f) are worth a look beside the merge.
+- The exporter run again on a plays file of fd84362 (`moments.py all` in the chat, 524 matches, 0 errors; the third
+  trial's winchance): `reports` 0951ca1, 519 files; it now calls `CS.card` with `B, CS.runners(C, M), D` and carries
+  the chance at 0:00 and `no_second` (`match-report` fd3135e). Its changes since 72a0e08 are worth a look beside the merge.
 - The clean-up drafts for your check, nothing in place (R-870, R-871; each says its check and what it reworded):
   `docs/opus/claude-md-draft.md` with `data-reference-draft.md` and `claude-md-draft-notes.md` (7,939 characters;
   the notes' index for its head; two lines you may want back); `register-draft.md` (35 lines, 70,080 to 41,997);
@@ -256,6 +255,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-29, night: the exporter run again on a plays file of fd84362 (`reports` 0951ca1; `match-report` fd3135e); the
+  readability test again, limited (three quarters clean, does not pass; words only).
 - 2026-11-29, evening: the readability test again at de6fae0 (three quarters clean, does not pass); the exporter run
   again on a plays file of de6fae0 (`reports` e7adb68, 519 files).
 - 2026-11-29, afternoon: `mechanics-off` merged at his word (34e590e); the readability test again (two thirds clean);
