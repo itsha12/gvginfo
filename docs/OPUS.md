@@ -32,11 +32,19 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   on the page (his word, 2026-11-30).
 - The readability test's four small word faults of 2026-11-29 (`docs/opus/readability-2026-11-29-late.md`) wait for
   round 1's one pass of words (R-903), with the test itself at its checkpoint.
+- **Round 2 reordered, approved by him 2026-11-30, 15:49 (R-908 to R-913 to file):** execution on the split and on flag
+  runs, the attack's setups and a team report come first in round 2; the game plan reading moves to round 3. Put
+  `docs/opus/round2-plan-draft.md` in place word for word (RULINGS R-908 to R-913, PLAN.md sections 1, 8 and the new
+  12, the coverage grid, HANDOFF, DEFINITIONS): no reasoning needed. The Reading lane's specification is
+  `docs/opus/execution-round2-draft.md` (Phase B starts when round 1's trial passes; its section 5 lists wait for his
+  approval, put to him by Opus).
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 - Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
   (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
   readability test on `knowledge/model.md`.
+- Round 2, Phase A: his approval of the lists (`docs/opus/execution-round2-draft.md` section 5) with the grid's
+  question (R-913), and a prototype of the team report's layout (R-912) on a branch.
 
 ## The match report (the output, R-897)
 - The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
@@ -257,6 +265,11 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, 15:50: round 2 reordered at his word (R-908 to R-913): execution on the split and on flag runs, the attack's
+  setups (tiers 1 and 3), a team report for the whole game, and a coverage grid for the plan. Drafted for Fable to put
+  in place (`docs/opus/round2-plan-draft.md`); Phase A's specification and lists in `docs/opus/execution-round2-draft.md`.
+  Data checked on one stored replay: NPCs carry no positions, knights' targets and every condition's causing skill are
+  recorded, archers cast Pin Down.
 - 2026-11-30, late afternoon: round 1's report parts built on `round1-report` (33cbf3d; tried on a development set read at `round1-sentences`
   30fcaa0, 79 matches, checked in a headless Chrome, no script error): every account as a card in time order with the flag cards (the opening
   always; a split or a push when its 180 s change reaches the slider's cut, else folded under Other moments, opening into the whole account);
