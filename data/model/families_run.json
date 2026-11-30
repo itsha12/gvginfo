@@ -1,6 +1,6 @@
 {
- "about": "The families job (tools/golden/families.sh run): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the new engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The new families beside the old kinds\".",
- "commit": "e9f875c-dirty",
+ "about": "The families job (tools/golden/families.sh run): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The families: each held-out test\" and by the model page.",
+ "commit": "c225144",
  "branch": "main",
  "matches": 524,
  "moments": 24570,
@@ -31,12 +31,12 @@
  "steps": {
   "moments": {
    "ended": 0,
-   "seconds": 2081,
+   "seconds": 1536,
    "gb": 0.4
   },
   "key": {
    "ended": 0,
-   "seconds": 13,
+   "seconds": 11,
    "gb": 3.2
   },
   "truths": {
@@ -46,92 +46,92 @@
   },
   "digest": {
    "ended": 0,
-   "seconds": 22,
+   "seconds": 21,
    "gb": 3.2
   },
   "ladder": {
    "ended": 0,
-   "seconds": 68,
+   "seconds": 59,
    "gb": 3.3
   },
   "test": {
    "ended": 0,
-   "seconds": 144,
+   "seconds": 120,
    "gb": 3.3
   },
   "numbers": {
    "ended": 0,
-   "seconds": 93,
+   "seconds": 77,
    "gb": 3.3
   },
   "main-fight": {
    "ended": 0,
-   "seconds": 98,
+   "seconds": 80,
    "gb": 3.3
   },
   "splits": {
    "ended": 0,
-   "seconds": 104,
+   "seconds": 86,
    "gb": 3.3
   },
   "pushes": {
    "ended": 0,
-   "seconds": 83,
+   "seconds": 72,
    "gb": 3.3
   },
   "held": {
    "ended": 0,
-   "seconds": 81,
+   "seconds": 71,
    "gb": 3.3
   },
   "res": {
    "ended": 0,
-   "seconds": 83,
+   "seconds": 72,
    "gb": 3.3
   },
   "opening": {
    "ended": 0,
-   "seconds": 96,
+   "seconds": 80,
    "gb": 3.3
   },
   "handoff": {
    "ended": 0,
-   "seconds": 84,
+   "seconds": 73,
    "gb": 3.3
   },
   "split-at-all": {
    "ended": 0,
-   "seconds": 90,
+   "seconds": 77,
    "gb": 3.3
   },
   "energy": {
    "ended": 0,
-   "seconds": 82,
+   "seconds": 72,
    "gb": 3.3
   },
   "excuse": {
    "ended": 0,
-   "seconds": 13,
+   "seconds": 12,
    "gb": 3.3
   },
   "positions": {
    "ended": 0,
-   "seconds": 22,
+   "seconds": 21,
    "gb": 3.3
   },
   "pressure": {
    "ended": 0,
-   "seconds": 757,
+   "seconds": 611,
    "gb": 3.3
   },
   "attempts": {
    "ended": 0,
-   "seconds": 47,
+   "seconds": 48,
    "gb": 3.3
   },
   "execution": {
    "ended": 0,
-   "seconds": 2250,
+   "seconds": 1643,
    "gb": 3.3
   }
  }

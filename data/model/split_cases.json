@@ -184,8 +184,8 @@
     "nobody coming": {
      "cases": 152,
      "matches": 114,
-     "started at": 54.855413826414164,
-     "the 60 s before": 0.9944837595605353,
+     "started at": 54.85541382641419,
+     "the 60 s before": 0.9944837595605321,
      "pit NPCs 90": 0.7171052631578947,
      "pit NPCs 180": 0.9013157894736842,
      "Lord damage 180": 129.16447368421052,
@@ -193,14 +193,14 @@
      "defence loses one": 4.605263157894736,
      "net kills": 0.756578947368421,
      "flags": 0.11406666666666664,
-     "win points 90": 1.701446209653649,
-     "win points 180": 2.0970519793267184
+     "win points 90": 1.7014462096536436,
+     "win points 180": 2.097051979326708
     },
     "a defender on his way": {
      "cases": 173,
      "matches": 133,
-     "started at": 60.333533120751724,
-     "the 60 s before": 1.1218412767205046,
+     "started at": 60.3335331207517,
+     "the 60 s before": 1.1218412767205026,
      "pit NPCs 90": 0.3236994219653179,
      "pit NPCs 180": 0.4277456647398844,
      "Lord damage 180": 133.45664739884393,
@@ -208,14 +208,14 @@
      "defence loses one": 8.092485549132949,
      "net kills": 0.838150289017341,
      "flags": 0.015497076023391804,
-     "win points 90": 1.3282886429162928,
+     "win points 90": 1.3282886429162832,
      "win points 180": 3.2841383190945446
     },
     "one defender, a monk": {
      "cases": 101,
      "matches": 83,
      "started at": 55.999062914519584,
-     "the 60 s before": 1.4492742615311756,
+     "the 60 s before": 1.4492742615311696,
      "pit NPCs 90": 0.12871287128712872,
      "pit NPCs 180": 0.22772277227722773,
      "Lord damage 180": 220.30693069306932,
@@ -223,14 +223,14 @@
      "defence loses one": 4.9504950495049505,
      "net kills": 0.5247524752475248,
      "flags": 0.0766,
-     "win points 90": -0.4203534335490179,
-     "win points 180": -0.20853294254041452
+     "win points 90": -0.4203534335490106,
+     "win points 180": -0.2085329425404053
     },
     "one defender, not a monk": {
      "cases": 191,
      "matches": 122,
      "started at": 55.04799677686735,
-     "the 60 s before": 1.6829427622980444,
+     "the 60 s before": 1.6829427622980355,
      "pit NPCs 90": 0.06282722513089005,
      "pit NPCs 180": 0.18324607329842932,
      "Lord damage 180": 31.958115183246072,
@@ -238,14 +238,14 @@
      "defence loses one": 5.2356020942408374,
      "net kills": 0.3089005235602094,
      "flags": 0.062275132275132275,
-     "win points 90": 0.8488270136454943,
-     "win points 180": 1.0989752583475896
+     "win points 90": 0.8488270136454882,
+     "win points 180": 1.0989752583475887
     },
     "add one": {
      "cases": 57,
      "matches": 49,
      "started at": 43.28848123957263,
-     "the 60 s before": -0.5819883142702978,
+     "the 60 s before": -0.5819883142703036,
      "pit NPCs 90": 0.12280701754385964,
      "pit NPCs 180": 0.14035087719298245,
      "Lord damage 180": 100.43859649122807,
@@ -253,14 +253,14 @@
      "defence loses one": 7.017543859649122,
      "net kills": -0.2631578947368421,
      "flags": 0.2073214285714286,
-     "win points 90": -0.4350607221993088,
-     "win points 180": -0.28098583451008363
+     "win points 90": -0.43506072219931297,
+     "win points 180": -0.28098583451007814
     },
     "two or more extra": {
      "cases": 18,
      "matches": 18,
-     "started at": 35.04829061297235,
-     "the 60 s before": 0.7156855306874375,
+     "started at": 35.04829061297242,
+     "the 60 s before": 0.7156855306874453,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 23.5,
@@ -268,14 +268,14 @@
      "defence loses one": 0.0,
      "net kills": -0.05555555555555555,
      "flags": 0.49470588235294116,
-     "win points 90": 2.7105128730596273,
-     "win points 180": -0.609519488812976
+     "win points 90": 2.7105128730596215,
+     "win points 180": -0.60951948881298
     },
     "a collapse": {
      "cases": 18,
      "matches": 17,
-     "started at": 53.25624792522006,
-     "the 60 s before": -0.31739490315028324,
+     "started at": 53.25624792522008,
+     "the 60 s before": -0.3173949031502714,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 80.38888888888889,
@@ -283,14 +283,14 @@
      "defence loses one": 0.0,
      "net kills": 0.5555555555555556,
      "flags": 0.2777777777777778,
-     "win points 90": 4.9115159409880755,
-     "win points 180": 3.101445587336611
+     "win points 90": 4.91151594098807,
+     "win points 180": 3.1014455873365967
     },
     "the whole team": {
      "cases": 16,
      "matches": 16,
-     "started at": 54.69358396366937,
-     "the 60 s before": 2.448199845721646,
+     "started at": 54.69358396366939,
+     "the 60 s before": 2.4481998457216605,
      "pit NPCs 90": 0.1875,
      "pit NPCs 180": 0.3125,
      "Lord damage 180": 315.1875,
@@ -298,16 +298,16 @@
      "defence loses one": 0.0,
      "net kills": 0.3125,
      "flags": 0.11066666666666668,
-     "win points 90": 3.1920364864964093,
-     "win points 180": 0.34824805761754685
+     "win points 90": 3.1920364864964106,
+     "win points 180": 0.3482480576176159
     }
    },
    "two players": {
     "nobody coming": {
      "cases": 16,
      "matches": 16,
-     "started at": 70.88682234984596,
-     "the 60 s before": 1.9835269306401322,
+     "started at": 70.88682234984599,
+     "the 60 s before": 1.9835269306401617,
      "pit NPCs 90": 0.4375,
      "pit NPCs 180": 0.4375,
      "Lord damage 180": 287.5,
@@ -315,14 +315,14 @@
      "defence loses one": 6.25,
      "net kills": 1.3125,
      "flags": 0.275625,
-     "win points 90": 2.9372484055054078,
-     "win points 180": -5.008534552403842
+     "win points 90": 2.9372484055054056,
+     "win points 180": -5.008534552403847
     },
     "a defender on his way": {
      "cases": 50,
      "matches": 49,
-     "started at": 59.68919220717216,
-     "the 60 s before": 0.6011611466689251,
+     "started at": 59.68919220717215,
+     "the 60 s before": 0.6011611466689353,
      "pit NPCs 90": 0.32,
      "pit NPCs 180": 0.64,
      "Lord damage 180": 400.9,
@@ -330,14 +330,14 @@
      "defence loses one": 18.0,
      "net kills": 0.94,
      "flags": 0.11439999999999995,
-     "win points 90": 0.3355295679649199,
-     "win points 180": 1.7166298513020133
+     "win points 90": 0.3355295679649091,
+     "win points 180": 1.7166298513019802
     },
     "one defender": {
      "cases": 115,
      "matches": 91,
      "started at": 56.362700336852214,
-     "the 60 s before": 0.5488681394188104,
+     "the 60 s before": 0.548868139418819,
      "pit NPCs 90": 0.26956521739130435,
      "pit NPCs 180": 0.4782608695652174,
      "Lord damage 180": 268.55652173913046,
@@ -345,14 +345,14 @@
      "defence loses one": 13.91304347826087,
      "net kills": 0.3130434782608696,
      "flags": -0.03175438596491228,
-     "win points 90": 0.7033396623720819,
-     "win points 180": 3.0646228127243758
+     "win points 90": 0.7033396623720792,
+     "win points 180": 3.064622812724378
     },
     "mirror": {
      "cases": 92,
      "matches": 73,
-     "started at": 49.71270773332457,
-     "the 60 s before": 0.5805864327316186,
+     "started at": 49.7127077333246,
+     "the 60 s before": 0.5805864327316244,
      "pit NPCs 90": 0.18478260869565216,
      "pit NPCs 180": 0.25,
      "Lord damage 180": 446.60869565217394,
@@ -360,14 +360,14 @@
      "defence loses one": 8.695652173913043,
      "net kills": 0.21739130434782608,
      "flags": 0.03989130434782608,
-     "win points 90": 1.5929555306955896,
-     "win points 180": 1.938491872552425
+     "win points 90": 1.5929555306955872,
+     "win points 180": 1.9384918725524158
     },
     "add one": {
      "cases": 33,
      "matches": 30,
-     "started at": 52.16096079793782,
-     "the 60 s before": 0.8574092178564756,
+     "started at": 52.160960797937804,
+     "the 60 s before": 0.8574092178564731,
      "pit NPCs 90": 0.06060606060606061,
      "pit NPCs 180": 0.06060606060606061,
      "Lord damage 180": 136.6060606060606,
@@ -375,14 +375,14 @@
      "defence loses one": 15.151515151515152,
      "net kills": 0.0,
      "flags": -0.14393939393939395,
-     "win points 90": 1.2275477009264504,
-     "win points 180": 1.2152171977450534
+     "win points 90": 1.2275477009264621,
+     "win points 180": 1.215217197745053
     },
     "two or more extra": {
      "cases": 14,
      "matches": 14,
-     "started at": 39.32300301578349,
-     "the 60 s before": -2.3478246042476445,
+     "started at": 39.323003015783534,
+     "the 60 s before": -2.347824604247579,
      "pit NPCs 90": 0.07142857142857142,
      "pit NPCs 180": 0.07142857142857142,
      "Lord damage 180": 226.57142857142858,
@@ -390,14 +390,14 @@
      "defence loses one": 7.142857142857142,
      "net kills": -0.07142857142857142,
      "flags": -0.02214285714285717,
-     "win points 90": -0.6287351093659277,
-     "win points 180": -4.3331340496943636
+     "win points 90": -0.6287351093658933,
+     "win points 180": -4.333134049694353
     },
     "a collapse": {
      "cases": 15,
      "matches": 13,
-     "started at": 59.24243601530682,
-     "the 60 s before": 1.1281125221716544,
+     "started at": 59.24243601530671,
+     "the 60 s before": 1.1281125221716155,
      "pit NPCs 90": 0.06666666666666667,
      "pit NPCs 180": 0.3333333333333333,
      "Lord damage 180": 18.133333333333333,
@@ -405,14 +405,14 @@
      "defence loses one": 20.0,
      "net kills": 0.26666666666666666,
      "flags": 0.20266666666666672,
-     "win points 90": 1.9057768427631663,
-     "win points 180": 5.142123543454657
+     "win points 90": 1.9057768427631054,
+     "win points 180": 5.142123543454715
     },
     "the whole team": {
      "cases": 19,
      "matches": 17,
-     "started at": 37.54375749852711,
-     "the 60 s before": -5.604810486887484,
+     "started at": 37.5437574985272,
+     "the 60 s before": -5.60481048688748,
      "pit NPCs 90": 0.15789473684210525,
      "pit NPCs 180": 0.42105263157894735,
      "Lord damage 180": 327.4736842105263,
@@ -420,8 +420,8 @@
      "defence loses one": 5.263157894736842,
      "net kills": 0.3684210526315789,
      "flags": -0.05894736842105262,
-     "win points 90": 0.015066599560154104,
-     "win points 180": -3.1117050412965876
+     "win points 90": 0.015066599560145782,
+     "win points 180": -3.1117050412966036
     }
    },
    "three players": {
@@ -429,7 +429,7 @@
      "cases": 9,
      "matches": 9,
      "started at": 77.78496485291242,
-     "the 60 s before": 2.5291785293512574,
+     "the 60 s before": 2.5291785293512525,
      "pit NPCs 90": 0.2222222222222222,
      "pit NPCs 180": 0.2222222222222222,
      "Lord damage 180": 0.0,
@@ -437,14 +437,14 @@
      "defence loses one": 0.0,
      "net kills": 1.1111111111111112,
      "flags": 0.32666666666666666,
-     "win points 90": 0.729366894664043,
-     "win points 180": 3.3369978286659863
+     "win points 90": 0.729366894664042,
+     "win points 180": 3.336997828665987
     },
     "a defender on his way": {
      "cases": 19,
      "matches": 18,
-     "started at": 48.01053857988139,
-     "the 60 s before": 0.9608586936577346,
+     "started at": 48.01053857988143,
+     "the 60 s before": 0.960858693657732,
      "pit NPCs 90": 0.9473684210526315,
      "pit NPCs 180": 1.0,
      "Lord damage 180": 196.78947368421052,
@@ -452,14 +452,14 @@
      "defence loses one": 10.526315789473683,
      "net kills": 0.3157894736842105,
      "flags": -0.2378947368421053,
-     "win points 90": 0.1478253858518801,
-     "win points 180": 4.680069913739925
+     "win points 90": 0.14782538585187374,
+     "win points 180": 4.680069913739859
     },
     "one defender": {
      "cases": 50,
      "matches": 49,
-     "started at": 55.09571748306228,
-     "the 60 s before": 0.8043275385152014,
+     "started at": 55.09571748306226,
+     "the 60 s before": 0.8043275385151929,
      "pit NPCs 90": 0.16,
      "pit NPCs 180": 0.46,
      "Lord damage 180": 312.82,
@@ -467,14 +467,14 @@
      "defence loses one": 20.0,
      "net kills": 0.34,
      "flags": -0.05285714285714285,
-     "win points 90": 2.4143402173555026,
-     "win points 180": 1.8245257519344582
+     "win points 90": 2.4143402173554995,
+     "win points 180": 1.8245257519344513
     },
     "two monks": {
      "cases": 15,
      "matches": 14,
-     "started at": 52.179536623871115,
-     "the 60 s before": 1.5709275962435938,
+     "started at": 52.1795366238711,
+     "the 60 s before": 1.570927596243589,
      "pit NPCs 90": 0.4,
      "pit NPCs 180": 0.4666666666666667,
      "Lord damage 180": 684.8,
@@ -482,14 +482,14 @@
      "defence loses one": 6.666666666666667,
      "net kills": 1.0,
      "flags": -0.05866666666666667,
-     "win points 90": 2.271283151926625,
+     "win points 90": 2.271283151926626,
      "win points 180": 6.284557986928631
     },
     "fewer than the split": {
      "cases": 91,
      "matches": 68,
-     "started at": 54.02359696916961,
-     "the 60 s before": -0.5646711086274534,
+     "started at": 54.023596969169596,
+     "the 60 s before": -0.5646711086274563,
      "pit NPCs 90": 0.17582417582417584,
      "pit NPCs 180": 0.25274725274725274,
      "Lord damage 180": 177.37362637362637,
@@ -497,14 +497,14 @@
      "defence loses one": 14.285714285714285,
      "net kills": 0.31868131868131866,
      "flags": 0.014382022471910118,
-     "win points 90": -0.10070735845936805,
-     "win points 180": 0.5702675054892211
+     "win points 90": -0.10070735845935294,
+     "win points 180": 0.5702675054892435
     },
     "mirror": {
      "cases": 87,
      "matches": 65,
-     "started at": 47.26580696543114,
-     "the 60 s before": 0.5280800636038981,
+     "started at": 47.265806965431146,
+     "the 60 s before": 0.5280800636039058,
      "pit NPCs 90": 0.12643678160919541,
      "pit NPCs 180": 0.19540229885057472,
      "Lord damage 180": 37.298850574712645,
@@ -512,14 +512,14 @@
      "defence loses one": 12.643678160919542,
      "net kills": 0.14942528735632185,
      "flags": 0.2003448275862069,
-     "win points 90": 0.4300473049216271,
-     "win points 180": 0.9650236428882893
+     "win points 90": 0.4300473049216193,
+     "win points 180": 0.9650236428882852
     },
     "add one": {
      "cases": 31,
      "matches": 27,
-     "started at": 56.04741985005,
-     "the 60 s before": 2.417051131779427,
+     "started at": 56.04741985005002,
+     "the 60 s before": 2.417051131779459,
      "pit NPCs 90": 0.06451612903225806,
      "pit NPCs 180": 0.12903225806451613,
      "Lord damage 180": 0.0,
@@ -527,14 +527,14 @@
      "defence loses one": 12.903225806451612,
      "net kills": 0.5483870967741935,
      "flags": -0.07733333333333332,
-     "win points 90": 0.4989613690030486,
-     "win points 180": 0.2855074020051368
+     "win points 90": 0.49896136900304355,
+     "win points 180": 0.2855074020051417
     },
     "two or more extra": {
      "cases": 3,
      "matches": 3,
-     "started at": 17.414973984219174,
-     "the 60 s before": 1.9071323416502144,
+     "started at": 17.414973984219255,
+     "the 60 s before": 1.9071323416501513,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 0.0,
@@ -542,14 +542,14 @@
      "defence loses one": 0.0,
      "net kills": 0.3333333333333333,
      "flags": 0.5333333333333333,
-     "win points 90": 3.15885957105381,
-     "win points 180": -2.142004565728152
+     "win points 90": 3.1588595710536764,
+     "win points 180": -2.1420045657282523
     },
     "a collapse": {
      "cases": 15,
      "matches": 15,
-     "started at": 52.70511787300921,
-     "the 60 s before": -0.8982767194102002,
+     "started at": 52.705117873009264,
+     "the 60 s before": -0.8982767194101989,
      "pit NPCs 90": 0.13333333333333333,
      "pit NPCs 180": 0.4,
      "Lord damage 180": 18.466666666666665,
@@ -557,14 +557,14 @@
      "defence loses one": 6.666666666666667,
      "net kills": 0.7333333333333333,
      "flags": 0.20666666666666664,
-     "win points 90": 2.831755328628179,
-     "win points 180": 1.5150584586663376
+     "win points 90": 2.8317553286281747,
+     "win points 180": 1.5150584586662743
     },
     "the whole team": {
      "cases": 12,
      "matches": 12,
-     "started at": 43.19567296362517,
-     "the 60 s before": -1.4255100867413157,
+     "started at": 43.19567296362523,
+     "the 60 s before": -1.4255100867413013,
      "pit NPCs 90": 0.4166666666666667,
      "pit NPCs 180": 0.5833333333333334,
      "Lord damage 180": 0.0,
@@ -572,16 +572,16 @@
      "defence loses one": 8.333333333333332,
      "net kills": 1.1666666666666667,
      "flags": 0.11083333333333328,
-     "win points 90": -2.647215954486715,
-     "win points 180": 3.9970359672703992
+     "win points 90": -2.6472159544867306,
+     "win points 180": 3.997035967270378
     }
    },
    "four or more": {
     "nobody coming": {
      "cases": 9,
      "matches": 8,
-     "started at": 39.244837869948384,
-     "the 60 s before": 2.4118985360186054,
+     "started at": 39.244837869948455,
+     "the 60 s before": 2.411898536018568,
      "pit NPCs 90": 1.4444444444444444,
      "pit NPCs 180": 1.4444444444444444,
      "Lord damage 180": 560.1111111111111,
@@ -589,14 +589,14 @@
      "defence loses one": 33.33333333333333,
      "net kills": 0.0,
      "flags": 0.01333333333333332,
-     "win points 90": -6.009598977321641,
-     "win points 180": -2.7475911285365098
+     "win points 90": -6.009598977321649,
+     "win points 180": -2.7475911285364734
     },
     "a defender on his way": {
      "cases": 16,
      "matches": 15,
-     "started at": 52.33719909936805,
-     "the 60 s before": 0.7497579505812955,
+     "started at": 52.33719909936807,
+     "the 60 s before": 0.7497579505812972,
      "pit NPCs 90": 0.5625,
      "pit NPCs 180": 1.1875,
      "Lord damage 180": 600.125,
@@ -604,14 +604,14 @@
      "defence loses one": 12.5,
      "net kills": 0.0,
      "flags": -0.11562500000000003,
-     "win points 90": -3.431920708726625,
-     "win points 180": -4.588266973124916
+     "win points 90": -3.4319207087265946,
+     "win points 180": -4.588266973124901
     },
     "one defender": {
      "cases": 24,
      "matches": 21,
-     "started at": 47.5879374908577,
-     "the 60 s before": -0.0424234575670905,
+     "started at": 47.58793749085768,
+     "the 60 s before": -0.042423457567067044,
      "pit NPCs 90": 0.6666666666666666,
      "pit NPCs 180": 0.9166666666666666,
      "Lord damage 180": 238.25,
@@ -619,14 +619,14 @@
      "defence loses one": 33.33333333333333,
      "net kills": 0.25,
      "flags": 0.07913043478260871,
-     "win points 90": 4.355073121506793,
-     "win points 180": 11.460332418656188
+     "win points 90": 4.355073121506776,
+     "win points 180": 11.460332418656114
     },
     "two monks": {
      "cases": 10,
      "matches": 10,
-     "started at": 30.756084355381912,
-     "the 60 s before": -1.2504076281400134,
+     "started at": 30.75608435538205,
+     "the 60 s before": -1.250407628139926,
      "pit NPCs 90": 1.1,
      "pit NPCs 180": 1.3,
      "Lord damage 180": 2529.8,
@@ -634,14 +634,14 @@
      "defence loses one": 30.0,
      "net kills": -1.2,
      "flags": -0.24300000000000002,
-     "win points 90": 0.287850246056595,
-     "win points 180": -4.969453718223419
+     "win points 90": 0.28785024605643106,
+     "win points 180": -4.969453718223552
     },
     "fewer than the split": {
      "cases": 115,
      "matches": 78,
-     "started at": 48.60318125998913,
-     "the 60 s before": -0.07483695779753523,
+     "started at": 48.603181259989135,
+     "the 60 s before": -0.07483695779754605,
      "pit NPCs 90": 0.3739130434782609,
      "pit NPCs 180": 0.4782608695652174,
      "Lord damage 180": 375.54782608695655,
@@ -649,14 +649,14 @@
      "defence loses one": 23.47826086956522,
      "net kills": -0.06086956521739131,
      "flags": -0.14657894736842103,
-     "win points 90": -0.7643777544652837,
-     "win points 180": 0.358576553215367
+     "win points 90": -0.764377754465284,
+     "win points 180": 0.3585765532153709
     },
     "mirror": {
      "cases": 70,
      "matches": 43,
-     "started at": 48.01574113207475,
-     "the 60 s before": 0.5226875297770694,
+     "started at": 48.015741132074766,
+     "the 60 s before": 0.5226875297770925,
      "pit NPCs 90": 0.17142857142857143,
      "pit NPCs 180": 0.17142857142857143,
      "Lord damage 180": 87.9,
@@ -664,14 +664,14 @@
      "defence loses one": 11.428571428571429,
      "net kills": 0.17142857142857143,
      "flags": -0.17585714285714285,
-     "win points 90": -1.3008664774033907,
-     "win points 180": -1.3711864179282962
+     "win points 90": -1.3008664774033718,
+     "win points 180": -1.371186417928292
     },
     "add one": {
      "cases": 10,
      "matches": 10,
-     "started at": 44.422736891271086,
-     "the 60 s before": -0.25792260974103026,
+     "started at": 44.42273689127111,
+     "the 60 s before": -0.2579226097410756,
      "pit NPCs 90": 0.2,
      "pit NPCs 180": 0.3,
      "Lord damage 180": 0.0,
@@ -679,14 +679,14 @@
      "defence loses one": 20.0,
      "net kills": 0.1,
      "flags": 0.3629999999999999,
-     "win points 90": 0.04059081788275587,
-     "win points 180": -0.20035168540720463
+     "win points 90": 0.04059081788272072,
+     "win points 180": -0.20035168540722442
     },
     "two or more extra": {
      "cases": 2,
      "matches": 2,
      "started at": 48.725715053005,
-     "the 60 s before": -1.0060861450552498,
+     "the 60 s before": -1.0060861450552503,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 0.0,
@@ -695,13 +695,13 @@
      "net kills": 0.5,
      "flags": 1.1949999999999998,
      "win points 90": 1.4335931469964938,
-     "win points 180": 1.8908146729822826
+     "win points 180": 1.890814672982281
     },
     "a collapse": {
      "cases": 8,
      "matches": 8,
      "started at": 47.97474589449808,
-     "the 60 s before": 1.2377972982926595,
+     "the 60 s before": 1.2377972982926635,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 40.75,
@@ -709,14 +709,14 @@
      "defence loses one": 12.5,
      "net kills": -0.125,
      "flags": -0.04749999999999999,
-     "win points 90": -1.6200170934368994,
-     "win points 180": -1.4575140388870718
+     "win points 90": -1.6200170934368991,
+     "win points 180": -1.4575140388870702
     },
     "the whole team": {
      "cases": 10,
      "matches": 10,
-     "started at": 53.266777601275194,
-     "the 60 s before": 0.20193328006900782,
+     "started at": 53.26677760127525,
+     "the 60 s before": 0.20193328006901315,
      "pit NPCs 90": 0.1,
      "pit NPCs 180": 0.4,
      "Lord damage 180": 12.7,
@@ -724,8 +724,8 @@
      "defence loses one": 20.0,
      "net kills": 0.5,
      "flags": 0.22299999999999995,
-     "win points 90": 1.9285609713099283,
-     "win points 180": 2.028752774457222
+     "win points 90": 1.928560971309912,
+     "win points 180": 2.0287527744572253
     }
    }
   },
@@ -734,8 +734,8 @@
     "nobody coming": {
      "cases": 71,
      "matches": 66,
-     "started at": 45.19834285141071,
-     "the 60 s before": 0.13377594668142637,
+     "started at": 45.19834285141072,
+     "the 60 s before": 0.13377594668142084,
      "pit NPCs 90": 0.8873239436619719,
      "pit NPCs 180": 1.2112676056338028,
      "Lord damage 180": 154.4788732394366,
@@ -743,14 +743,14 @@
      "defence loses one": 7.042253521126761,
      "net kills": 0.7464788732394366,
      "flags": 0.06299999999999997,
-     "win points 90": 1.9582319741628273,
+     "win points 90": 1.9582319741628222,
      "win points 180": 4.002287523941256
     },
     "a defender on his way": {
      "cases": 57,
      "matches": 51,
      "started at": 64.28898023330247,
-     "the 60 s before": 2.3070014128892646,
+     "the 60 s before": 2.3070014128892575,
      "pit NPCs 90": 0.49122807017543857,
      "pit NPCs 180": 0.631578947368421,
      "Lord damage 180": 168.3684210526316,
@@ -758,14 +758,14 @@
      "defence loses one": 7.017543859649122,
      "net kills": 0.43859649122807015,
      "flags": 0.09578947368421052,
-     "win points 90": -0.2605613770484778,
-     "win points 180": 0.8513743260496733
+     "win points 90": -0.26056137704849336,
+     "win points 180": 0.8513743260496633
     },
     "one defender, a monk": {
      "cases": 103,
      "matches": 79,
-     "started at": 59.16629235622787,
-     "the 60 s before": 1.3956720029609377,
+     "started at": 59.166292356227835,
+     "the 60 s before": 1.3956720029609406,
      "pit NPCs 90": 0.18446601941747573,
      "pit NPCs 180": 0.27184466019417475,
      "Lord damage 180": 195.64077669902912,
@@ -773,14 +773,14 @@
      "defence loses one": 5.825242718446602,
      "net kills": 0.9320388349514563,
      "flags": 0.164368932038835,
-     "win points 90": 2.2673533770567347,
-     "win points 180": 3.4637262723645494
+     "win points 90": 2.267353377056738,
+     "win points 180": 3.4637262723645637
     },
     "one defender, not a monk": {
      "cases": 168,
      "matches": 100,
      "started at": 58.838560313594165,
-     "the 60 s before": 1.2865462200387088,
+     "the 60 s before": 1.286546220038703,
      "pit NPCs 90": 0.10714285714285714,
      "pit NPCs 180": 0.17857142857142858,
      "Lord damage 180": 68.02380952380952,
@@ -788,14 +788,14 @@
      "defence loses one": 3.571428571428571,
      "net kills": 0.6190476190476191,
      "flags": -0.024939759036144583,
-     "win points 90": 0.27886782491522344,
-     "win points 180": 0.8898863598290523
+     "win points 90": 0.27886782491521567,
+     "win points 180": 0.8898863598290554
     },
     "add one": {
      "cases": 23,
      "matches": 20,
-     "started at": 56.50855267898059,
-     "the 60 s before": -0.08635015588201587,
+     "started at": 56.508552678980585,
+     "the 60 s before": -0.08635015588201804,
      "pit NPCs 90": 0.13043478260869565,
      "pit NPCs 180": 0.13043478260869565,
      "Lord damage 180": 8.73913043478261,
@@ -803,14 +803,14 @@
      "defence loses one": 8.695652173913043,
      "net kills": 0.43478260869565216,
      "flags": -0.2623809523809524,
-     "win points 90": -1.4934519876045764,
-     "win points 180": -0.309111044714574
+     "win points 90": -1.493451987604578,
+     "win points 180": -0.3091110447145717
     },
     "two or more extra": {
      "cases": 4,
      "matches": 4,
      "started at": 61.41067177356854,
-     "the 60 s before": 0.5027298307535298,
+     "the 60 s before": 0.5027298307535247,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 0.0,
@@ -818,14 +818,14 @@
      "defence loses one": 0.0,
      "net kills": 0.25,
      "flags": 0.5425,
-     "win points 90": 3.1909918039581595,
+     "win points 90": 3.190991803958163,
      "win points 180": -4.475972533664178
     },
     "a collapse": {
      "cases": 62,
      "matches": 57,
      "started at": 52.607793335193406,
-     "the 60 s before": 0.6120546884586289,
+     "the 60 s before": 0.6120546884586346,
      "pit NPCs 90": 0.20967741935483872,
      "pit NPCs 180": 0.3225806451612903,
      "Lord damage 180": 10.129032258064516,
@@ -833,14 +833,14 @@
      "defence loses one": 8.064516129032258,
      "net kills": 0.3548387096774194,
      "flags": -0.03290322580645163,
-     "win points 90": 1.4333208843813166,
-     "win points 180": 3.7873291258038395
+     "win points 90": 1.4333208843812975,
+     "win points 180": 3.78732912580382
     },
     "the whole team": {
      "cases": 17,
      "matches": 16,
-     "started at": 60.61440527560791,
-     "the 60 s before": 0.5876756869740362,
+     "started at": 60.61440527560793,
+     "the 60 s before": 0.5876756869740449,
      "pit NPCs 90": 0.23529411764705882,
      "pit NPCs 180": 0.47058823529411764,
      "Lord damage 180": 55.529411764705884,
@@ -848,8 +848,8 @@
      "defence loses one": 11.76470588235294,
      "net kills": 0.8235294117647058,
      "flags": 0.11687499999999998,
-     "win points 90": 2.317926213742036,
-     "win points 180": 3.2907322406622517
+     "win points 90": 2.317926213742038,
+     "win points 180": 3.2907322406622512
     }
    },
    "two players": {
@@ -857,7 +857,7 @@
      "cases": 15,
      "matches": 14,
      "started at": 57.06990529583005,
-     "the 60 s before": -2.1509064588488958,
+     "the 60 s before": -2.150906458848896,
      "pit NPCs 90": 0.9333333333333333,
      "pit NPCs 180": 1.0,
      "Lord damage 180": 402.6,
@@ -865,14 +865,14 @@
      "defence loses one": 20.0,
      "net kills": 0.2,
      "flags": 0.2733333333333333,
-     "win points 90": -2.3238627849955518,
-     "win points 180": -3.866073305936425
+     "win points 90": -2.3238627849955558,
+     "win points 180": -3.866073305936428
     },
     "a defender on his way": {
      "cases": 24,
      "matches": 23,
-     "started at": 64.01619519201448,
-     "the 60 s before": 2.203751242849649,
+     "started at": 64.01619519201446,
+     "the 60 s before": 2.2037512428496506,
      "pit NPCs 90": 0.5416666666666666,
      "pit NPCs 180": 0.75,
      "Lord damage 180": 149.625,
@@ -880,14 +880,14 @@
      "defence loses one": 16.666666666666664,
      "net kills": 0.8333333333333334,
      "flags": 0.017083333333333336,
-     "win points 90": 1.3742162820028991,
-     "win points 180": -0.39874563913645683
+     "win points 90": 1.3742162820028962,
+     "win points 180": -0.39874563913645594
     },
     "one defender": {
      "cases": 88,
      "matches": 73,
-     "started at": 51.53451716126012,
-     "the 60 s before": 1.4721176810222132,
+     "started at": 51.534517161260105,
+     "the 60 s before": 1.4721176810222112,
      "pit NPCs 90": 0.26136363636363635,
      "pit NPCs 180": 0.5795454545454546,
      "Lord damage 180": 301.85227272727275,
@@ -895,14 +895,14 @@
      "defence loses one": 14.772727272727273,
      "net kills": 0.19318181818181818,
      "flags": 0.10160919540229885,
-     "win points 90": -0.24760268010471506,
-     "win points 180": 0.8489479501408923
+     "win points 90": -0.24760268010472694,
+     "win points 180": 0.8489479501408883
     },
     "mirror": {
      "cases": 115,
      "matches": 86,
-     "started at": 53.586684569924095,
-     "the 60 s before": -0.25025063995124136,
+     "started at": 53.58668456992412,
+     "the 60 s before": -0.250250639951233,
      "pit NPCs 90": 0.12173913043478261,
      "pit NPCs 180": 0.25217391304347825,
      "Lord damage 180": 395.0695652173913,
@@ -910,14 +910,14 @@
      "defence loses one": 9.565217391304348,
      "net kills": 0.40869565217391307,
      "flags": 0.17252173913043478,
-     "win points 90": 1.1609486764636103,
-     "win points 180": 2.124573695374514
+     "win points 90": 1.160948676463602,
+     "win points 180": 2.124573695374499
     },
     "add one": {
      "cases": 13,
      "matches": 13,
      "started at": 36.93362753367438,
-     "the 60 s before": 0.26113127390213553,
+     "the 60 s before": 0.2611312739021282,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 64.23076923076923,
@@ -925,14 +925,14 @@
      "defence loses one": 23.076923076923077,
      "net kills": -0.6153846153846154,
      "flags": -0.03999999999999999,
-     "win points 90": 4.467044100040251,
-     "win points 180": 3.220795686278656
+     "win points 90": 4.46704410004028,
+     "win points 180": 3.2207956862786444
     },
     "two or more extra": {
      "cases": 4,
      "matches": 4,
-     "started at": 29.861434555761075,
-     "the 60 s before": 0.8554247213651008,
+     "started at": 29.86143455576107,
+     "the 60 s before": 0.8554247213651015,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 417.75,
@@ -940,14 +940,14 @@
      "defence loses one": 50.0,
      "net kills": 0.0,
      "flags": -0.3125,
-     "win points 90": 0.027702902442673705,
+     "win points 90": 0.02770290244267215,
      "win points 180": -1.3114840382558806
     },
     "a collapse": {
      "cases": 37,
      "matches": 31,
-     "started at": 68.78795551444873,
-     "the 60 s before": -0.43546257907387015,
+     "started at": 68.78795551444871,
+     "the 60 s before": -0.43546257907388697,
      "pit NPCs 90": 0.10810810810810811,
      "pit NPCs 180": 0.16216216216216217,
      "Lord damage 180": 97.48648648648648,
@@ -955,14 +955,14 @@
      "defence loses one": 0.0,
      "net kills": 0.5945945945945946,
      "flags": 0.22297297297297292,
-     "win points 90": 2.7938318864363407,
-     "win points 180": 4.781581988122174
+     "win points 90": 2.793831886436325,
+     "win points 180": 4.781581988122207
     },
     "the whole team": {
      "cases": 15,
      "matches": 15,
-     "started at": 53.78886981269402,
-     "the 60 s before": -0.828864475299752,
+     "started at": 53.78886981269401,
+     "the 60 s before": -0.8288644752997633,
      "pit NPCs 90": 0.2,
      "pit NPCs 180": 0.4,
      "Lord damage 180": 142.33333333333334,
@@ -970,15 +970,15 @@
      "defence loses one": 13.333333333333334,
      "net kills": 0.6666666666666666,
      "flags": -0.184,
-     "win points 90": 1.4253127990565275,
-     "win points 180": -1.5604461554841356
+     "win points 90": 1.4253127990565146,
+     "win points 180": -1.5604461554841498
     }
    },
    "three players": {
     "nobody coming": {
      "cases": 2,
      "matches": 2,
-     "started at": 32.79703086901108,
+     "started at": 32.79703086901123,
      "the 60 s before": -0.7910406490199251,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
@@ -987,14 +987,14 @@
      "defence loses one": 0.0,
      "net kills": 0.0,
      "flags": -0.08000000000000002,
-     "win points 90": -1.2457487606935083,
-     "win points 180": 0.6942896780932085
+     "win points 90": -1.2457487606935047,
+     "win points 180": 0.6942896780931558
     },
     "a defender on his way": {
      "cases": 10,
      "matches": 10,
-     "started at": 61.48001396546976,
-     "the 60 s before": -0.042041390009304624,
+     "started at": 61.480013965469816,
+     "the 60 s before": -0.042041390009328425,
      "pit NPCs 90": 1.5,
      "pit NPCs 180": 1.5,
      "Lord damage 180": 461.8,
@@ -1002,14 +1002,14 @@
      "defence loses one": 10.0,
      "net kills": 2.6,
      "flags": 0.6839999999999999,
-     "win points 90": 3.7867696863038143,
-     "win points 180": 6.530980424743918
+     "win points 90": 3.7867696863038196,
+     "win points 180": 6.530980424743964
     },
     "one defender": {
      "cases": 49,
      "matches": 46,
      "started at": 48.84497115514045,
-     "the 60 s before": 0.20930397071237064,
+     "the 60 s before": 0.20930397071237042,
      "pit NPCs 90": 0.5510204081632653,
      "pit NPCs 180": 0.7551020408163265,
      "Lord damage 180": 641.0612244897959,
@@ -1017,14 +1017,14 @@
      "defence loses one": 32.6530612244898,
      "net kills": 0.40816326530612246,
      "flags": -0.07208333333333333,
-     "win points 90": 1.2106216683406463,
-     "win points 180": 3.861702026587903
+     "win points 90": 1.210621668340649,
+     "win points 180": 3.861702026587907
     },
     "two monks": {
      "cases": 22,
      "matches": 20,
-     "started at": 55.73423283158675,
-     "the 60 s before": -0.34597673447957034,
+     "started at": 55.73423283158677,
+     "the 60 s before": -0.34597673447957483,
      "pit NPCs 90": 0.3181818181818182,
      "pit NPCs 180": 0.5454545454545454,
      "Lord damage 180": 458.95454545454544,
@@ -1032,14 +1032,14 @@
      "defence loses one": 9.090909090909092,
      "net kills": 0.5909090909090909,
      "flags": -0.03409090909090909,
-     "win points 90": -1.2817600163294711,
-     "win points 180": 3.916218740320461
+     "win points 90": -1.2817600163294658,
+     "win points 180": 3.9162187403204167
     },
     "fewer than the split": {
      "cases": 83,
      "matches": 70,
      "started at": 52.03103208386975,
-     "the 60 s before": 0.2089288842656608,
+     "the 60 s before": 0.20892888426566752,
      "pit NPCs 90": 0.14457831325301204,
      "pit NPCs 180": 0.18072289156626506,
      "Lord damage 180": 302.26506024096386,
@@ -1047,14 +1047,14 @@
      "defence loses one": 16.867469879518072,
      "net kills": 0.060240963855421686,
      "flags": -0.01807228915662651,
-     "win points 90": -0.07654107697853677,
-     "win points 180": 2.3981870290678176
+     "win points 90": -0.07654107697853499,
+     "win points 180": 2.398187029067812
     },
     "mirror": {
      "cases": 104,
      "matches": 81,
-     "started at": 51.010618207221285,
-     "the 60 s before": 0.8851614866615076,
+     "started at": 51.01061820722129,
+     "the 60 s before": 0.8851614866614955,
      "pit NPCs 90": 0.125,
      "pit NPCs 180": 0.25,
      "Lord damage 180": 131.4903846153846,
@@ -1062,14 +1062,14 @@
      "defence loses one": 8.653846153846153,
      "net kills": 0.009615384615384616,
      "flags": 0.07563106796116505,
-     "win points 90": 0.4175882060323354,
-     "win points 180": -0.0518557335171514
+     "win points 90": 0.4175882060323427,
+     "win points 180": -0.0518557335171503
     },
     "add one": {
      "cases": 9,
      "matches": 9,
-     "started at": 54.61075936940718,
-     "the 60 s before": 0.15381193035142182,
+     "started at": 54.610759369407134,
+     "the 60 s before": 0.15381193035143292,
      "pit NPCs 90": 0.1111111111111111,
      "pit NPCs 180": 0.1111111111111111,
      "Lord damage 180": 0.0,
@@ -1077,14 +1077,14 @@
      "defence loses one": 0.0,
      "net kills": 1.1111111111111112,
      "flags": 0.5733333333333334,
-     "win points 90": 2.5860210324160002,
-     "win points 180": -2.7562459637027494
+     "win points 90": 2.5860210324159727,
+     "win points 180": -2.7562459637027508
     },
     "two or more extra": {
      "cases": 1,
      "matches": 1,
-     "started at": 4.534497027644131,
-     "the 60 s before": 0.18826691655204897,
+     "started at": 4.534497027644128,
+     "the 60 s before": 0.18826691655204758,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 1.0,
      "Lord damage 180": 0.0,
@@ -1092,14 +1092,14 @@
      "defence loses one": 100.0,
      "net kills": -1.0,
      "flags": -1.42,
-     "win points 90": -1.8460557453489082,
-     "win points 180": -1.8440791756586867
+     "win points 90": -1.8460557453489075,
+     "win points 180": -1.8440791756586854
     },
     "a collapse": {
      "cases": 29,
      "matches": 27,
-     "started at": 45.806540349437704,
-     "the 60 s before": 3.00965121325537,
+     "started at": 45.80654034943768,
+     "the 60 s before": 3.0096512132553843,
      "pit NPCs 90": 0.13793103448275862,
      "pit NPCs 180": 0.27586206896551724,
      "Lord damage 180": 42.41379310344828,
@@ -1107,14 +1107,14 @@
      "defence loses one": 6.896551724137931,
      "net kills": 0.5172413793103449,
      "flags": 0.18035714285714288,
-     "win points 90": 2.7218543917560956,
-     "win points 180": -0.344538889994394
+     "win points 90": 2.721854391756108,
+     "win points 180": -0.3445388899943815
     },
     "the whole team": {
      "cases": 14,
      "matches": 12,
-     "started at": 50.64256413050647,
-     "the 60 s before": 2.9987152869621867,
+     "started at": 50.642564130506486,
+     "the 60 s before": 2.998715286962194,
      "pit NPCs 90": 0.35714285714285715,
      "pit NPCs 180": 0.6428571428571429,
      "Lord damage 180": 0.0,
@@ -1122,16 +1122,16 @@
      "defence loses one": 0.0,
      "net kills": 1.3571428571428572,
      "flags": -0.3507142857142857,
-     "win points 90": 0.10830996286209414,
-     "win points 180": 4.573431962589056
+     "win points 90": 0.1083099628620942,
+     "win points 180": 4.573431962589052
     }
    },
    "four or more": {
     "nobody coming": {
      "cases": 9,
      "matches": 9,
-     "started at": 27.382070712484385,
-     "the 60 s before": -2.144659042399021,
+     "started at": 27.382070712484403,
+     "the 60 s before": -2.14465904239903,
      "pit NPCs 90": 1.1111111111111112,
      "pit NPCs 180": 1.1111111111111112,
      "Lord damage 180": 784.0,
@@ -1139,14 +1139,14 @@
      "defence loses one": 66.66666666666666,
      "net kills": -1.5555555555555556,
      "flags": -0.14250000000000002,
-     "win points 90": -9.208138221897169,
-     "win points 180": -1.7941116865388977
+     "win points 90": -9.208138221897187,
+     "win points 180": -1.7941116865389166
     },
     "a defender on his way": {
      "cases": 4,
      "matches": 4,
-     "started at": 57.42316411662942,
-     "the 60 s before": 9.424534853094553,
+     "started at": 57.42316411662946,
+     "the 60 s before": 9.424534853094558,
      "pit NPCs 90": 1.0,
      "pit NPCs 180": 1.0,
      "Lord damage 180": 0.0,
@@ -1154,14 +1154,14 @@
      "defence loses one": 50.0,
      "net kills": 0.5,
      "flags": 0.45499999999999996,
-     "win points 90": 10.229131426527582,
-     "win points 180": 10.57090779417772
+     "win points 90": 10.229131426527548,
+     "win points 180": 10.570907794177673
     },
     "one defender": {
      "cases": 22,
      "matches": 22,
-     "started at": 40.98200086748809,
-     "the 60 s before": 2.3866319646161887,
+     "started at": 40.982000867488075,
+     "the 60 s before": 2.386631964616188,
      "pit NPCs 90": 1.0,
      "pit NPCs 180": 1.7727272727272727,
      "Lord damage 180": 642.0,
@@ -1169,14 +1169,14 @@
      "defence loses one": 36.36363636363637,
      "net kills": 0.36363636363636365,
      "flags": 0.020454545454545434,
-     "win points 90": 5.059504870751085,
-     "win points 180": 3.98747060489836
+     "win points 90": 5.059504870751063,
+     "win points 180": 3.9874706048983275
     },
     "two monks": {
      "cases": 9,
      "matches": 9,
-     "started at": 49.47784313494037,
-     "the 60 s before": -0.9796594310134635,
+     "started at": 49.47784313494055,
+     "the 60 s before": -0.9796594310132921,
      "pit NPCs 90": 1.0,
      "pit NPCs 180": 1.7777777777777777,
      "Lord damage 180": 2254.3333333333335,
@@ -1184,14 +1184,14 @@
      "defence loses one": 22.22222222222222,
      "net kills": -0.3333333333333333,
      "flags": 0.09555555555555555,
-     "win points 90": 4.599907586347275,
-     "win points 180": -4.32469820463192
+     "win points 90": 4.599907586347104,
+     "win points 180": -4.324698204632093
     },
     "fewer than the split": {
      "cases": 124,
      "matches": 87,
-     "started at": 47.139508760678645,
-     "the 60 s before": -0.3261632041614295,
+     "started at": 47.13950876067866,
+     "the 60 s before": -0.32616320416142086,
      "pit NPCs 90": 0.4274193548387097,
      "pit NPCs 180": 0.6370967741935484,
      "Lord damage 180": 411.7983870967742,
@@ -1199,14 +1199,14 @@
      "defence loses one": 23.387096774193548,
      "net kills": -0.08870967741935484,
      "flags": 0.08870967741935486,
-     "win points 90": 0.21492557401821868,
-     "win points 180": 1.400022524692313
+     "win points 90": 0.21492557401821585,
+     "win points 180": 1.4000225246923128
     },
     "mirror": {
      "cases": 97,
      "matches": 66,
-     "started at": 52.05290299982346,
-     "the 60 s before": 0.11512997151416808,
+     "started at": 52.05290299982348,
+     "the 60 s before": 0.11512997151417574,
      "pit NPCs 90": 0.10309278350515463,
      "pit NPCs 180": 0.15463917525773196,
      "Lord damage 180": 97.02061855670104,
@@ -1214,14 +1214,14 @@
      "defence loses one": 12.371134020618557,
      "net kills": 0.23711340206185566,
      "flags": -0.13531250000000003,
-     "win points 90": -1.2624600487242115,
-     "win points 180": -1.2188273396546407
+     "win points 90": -1.2624600487241908,
+     "win points 180": -1.2188273396546372
     },
     "add one": {
      "cases": 2,
      "matches": 2,
-     "started at": 53.644170988003935,
-     "the 60 s before": 0.8580782993031026,
+     "started at": 53.64417098800395,
+     "the 60 s before": 0.8580782993031137,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
      "Lord damage 180": 0.0,
@@ -1229,13 +1229,13 @@
      "defence loses one": 0.0,
      "net kills": 0.5,
      "flags": 0.2499999999999999,
-     "win points 90": 4.304164146358941,
-     "win points 180": 4.600135568109604
+     "win points 90": 4.3041641463589295,
+     "win points 180": 4.600135568109592
     },
     "two or more extra": {
      "cases": 1,
      "matches": 1,
-     "started at": 76.67974977502996,
+     "started at": 76.67974977502998,
      "the 60 s before": null,
      "pit NPCs 90": 0.0,
      "pit NPCs 180": 0.0,
@@ -1244,14 +1244,14 @@
      "defence loses one": 0.0,
      "net kills": 2.0,
      "flags": 0.36,
-     "win points 90": 8.608283485819456,
-     "win points 180": 12.047349621271197
+     "win points 90": 8.608283485819445,
+     "win points 180": 12.047349621271186
     },
     "a collapse": {
      "cases": 13,
      "matches": 11,
-     "started at": 45.78130539180511,
-     "the 60 s before": -0.45387080069537944,
+     "started at": 45.78130539180514,
+     "the 60 s before": -0.45387080069541735,
      "pit NPCs 90": 0.3076923076923077,
      "pit NPCs 180": 0.38461538461538464,
      "Lord damage 180": 180.84615384615384,
@@ -1260,13 +1260,13 @@
      "net kills": -0.07692307692307693,
      "flags": -0.19692307692307692,
      "win points 90": -0.8209184497141985,
-     "win points 180": -0.6982597601145119
+     "win points 180": -0.6982597601144896
     },
     "the whole team": {
      "cases": 25,
      "matches": 18,
-     "started at": 47.094689497963,
-     "the 60 s before": -0.20941995514046377,
+     "started at": 47.09468949796306,
+     "the 60 s before": -0.2094199551404364,
      "pit NPCs 90": 0.24,
      "pit NPCs 180": 0.32,
      "Lord damage 180": 11.48,
@@ -1274,8 +1274,8 @@
      "defence loses one": 12.0,
      "net kills": 0.52,
      "flags": -0.23119999999999996,
-     "win points 90": -0.8484707568713755,
-     "win points 180": 0.8535246501180371
+     "win points 90": -0.8484707568713731,
+     "win points 180": 0.8535246501180257
     }
    }
   }
@@ -1360,37 +1360,37 @@
    "answers": {
     "a defender on his way": {
      "cases": 173,
-     "worth": 3.2838615831168214,
+     "worth": 3.2838615831168263,
      "range": [
-      -1.8325093778647652,
+      -1.8325093778647559,
       8.400232544098408
      ],
      "reads": "no clear difference"
     },
     "nobody coming": {
      "cases": 152,
-     "worth": -0.020775579381398474,
+     "worth": -0.020775579381398946,
      "range": [
-      -5.21828564981639,
-      5.176734491053593
+      -5.218285649816385,
+      5.176734491053587
      ],
      "reads": "no clear difference"
     },
     "one defender, a monk": {
      "cases": 101,
-     "worth": -0.7275375958606188,
+     "worth": -0.7275375958606016,
      "range": [
-      -5.278976308961212,
-      3.823901117239975
+      -5.278976308961192,
+      3.8239011172399886
      ],
      "reads": "no clear difference"
     },
     "add one": {
      "cases": 57,
-     "worth": -1.5520452585814446,
+     "worth": -1.5520452585814308,
      "range": [
-      -7.9772895444691265,
-      4.873199027306237
+      -7.977289544469108,
+      4.873199027306247
      ],
      "reads": "no clear difference"
     },
@@ -1414,28 +1414,28 @@
    "answers": {
     "mirror": {
      "cases": 92,
-     "worth": -2.3749572495242695,
+     "worth": -2.3749572495242726,
      "range": [
-      -7.400617276755176,
-      2.650702777706637
+      -7.400617276755179,
+      2.650702777706634
      ],
      "reads": "no clear difference"
     },
     "a defender on his way": {
      "cases": 50,
-     "worth": -1.129340066818609,
+     "worth": -1.1293400668186702,
      "range": [
-      -7.431923171266371,
-      5.1732430376291525
+      -7.431923171266384,
+      5.173243037629042
      ],
      "reads": "no clear difference"
     },
     "add one": {
      "cases": 33,
-     "worth": -2.7873728595218283,
+     "worth": -2.787372859521829,
      "range": [
-      -10.76150539352627,
-      5.186759674482614
+      -10.761505393526269,
+      5.186759674482612
      ],
      "reads": "no clear difference"
     },
@@ -1463,28 +1463,28 @@
    "answers": {
     "mirror": {
      "cases": 87,
-     "worth": 0.5563447462014615,
+     "worth": 0.5563447462014347,
      "range": [
-      -3.3450825561054947,
-      4.457772048508418
+      -3.3450825561055195,
+      4.457772048508389
      ],
      "reads": "no clear difference"
     },
     "one defender": {
      "cases": 50,
-     "worth": 2.759596795529287,
+     "worth": 2.7595967955292573,
      "range": [
-      -3.9600099036748153,
-      9.47920349473339
+      -3.9600099036748397,
+      9.479203494733355
      ],
      "reads": "no clear difference"
     },
     "add one": {
      "cases": 31,
-     "worth": -0.37161550219693756,
+     "worth": -0.3716155021969534,
      "range": [
-      -3.8006359557082807,
-      3.0574049513144055
+      -3.8006359557082954,
+      3.057404951314389
      ],
      "reads": "no clear difference"
     },
@@ -1520,10 +1520,10 @@
    "answers": {
     "mirror": {
      "cases": 70,
-     "worth": -0.5092442606675245,
+     "worth": -0.5092442606675572,
      "range": [
-      -6.072077749966681,
-      5.0535892286316315
+      -6.072077749966705,
+      5.05358922863159
      ],
      "reads": "no clear difference"
     },
@@ -1579,33 +1579,33 @@
      "one defender, a monk": 20
     },
     "v": {
-     "effect": 0.6321022845264179,
+     "effect": 0.6321022845263883,
      "range": [
-      -1.9644269844254068,
-      4.283140924182517
+      -1.9644269844254214,
+      4.283140924182479
      ],
-     "matched_mean": 1.9846047756668153,
-     "unmatched_mean": 1.511129635733901,
+     "matched_mean": 1.9846047756668213,
+     "unmatched_mean": 1.5111296357339152,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": -5.505651310043055,
+     "effect": -5.5056513100430875,
      "range": [
-      -17.26957151372174,
-      7.946375991077032
+      -17.26957151372172,
+      7.946375991077092
      ],
-     "matched_mean": -3.3403839731119045,
-     "unmatched_mean": 1.1437784882012068,
+     "matched_mean": -3.340383973111898,
+     "unmatched_mean": 1.1437784882012239,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": -2.2878816728738705,
+     "effect": -2.2878816728738594,
      "range": [
-      -4.483329434567296,
-      -0.5082026527131713
+      -4.483329434567291,
+      -0.5082026527131696
      ],
-     "matched_mean": 1.3484624887041248,
-     "unmatched_mean": 2.2422147402028103,
+     "matched_mean": 1.348462488704129,
+     "unmatched_mean": 2.2422147402027965,
      "verdict": "worse"
     },
     "matches": 115
@@ -1625,33 +1625,33 @@
      "a defender on his way": 58
     },
     "v": {
-     "effect": 4.87295366674915,
+     "effect": 4.872953666749147,
      "range": [
-      0.9592541070950933,
-      9.032219013009858
+      0.9592541070950998,
+      9.032219013009835
      ],
-     "matched_mean": 5.733132925143813,
-     "unmatched_mean": 0.35665142018647233,
+     "matched_mean": 5.733132925143815,
+     "unmatched_mean": 0.35665142018646895,
      "verdict": "better"
     },
     "end": {
      "effect": 13.598503215439845,
      "range": [
-      4.003457984664927,
-      23.632794901957222
+      4.003457984664898,
+      23.632794901957258
      ],
-     "matched_mean": 10.704675072679338,
-     "unmatched_mean": 2.2642540142906356,
+     "matched_mean": 10.704675072679356,
+     "unmatched_mean": 2.2642540142906347,
      "verdict": "better"
     },
     "pre": {
-     "effect": -1.7977568096594712,
+     "effect": -1.7977568096594596,
      "range": [
-      -3.2673677393430083,
-      -0.21728247897049702
+      -3.2673677393429785,
+      -0.21728247897050107
      ],
-     "matched_mean": 1.6678345979803249,
-     "unmatched_mean": 2.0657570245672052,
+     "matched_mean": 1.667834597980325,
+     "unmatched_mean": 2.0657570245671963,
      "verdict": "worse"
     },
     "matches": 149
@@ -1672,33 +1672,33 @@
      "add one": 1
     },
     "v": {
-     "effect": 8.720510798551716,
+     "effect": 8.72051079855169,
      "range": [
-      3.4826132781762906,
-      13.893813037702095
+      3.482613278176264,
+      13.893813037702042
      ],
-     "matched_mean": 9.667354504346543,
-     "unmatched_mean": 1.3004784065839536,
+     "matched_mean": 9.667354504346537,
+     "unmatched_mean": 1.3004784065839625,
      "verdict": "better"
     },
     "end": {
-     "effect": 6.584481543413011,
+     "effect": 6.584481543412991,
      "range": [
-      -2.7025590315995567,
-      15.385707898064556
+      -2.7025590315995665,
+      15.385707898064506
      ],
-     "matched_mean": 7.740762503139623,
-     "unmatched_mean": 2.7961632380160992,
+     "matched_mean": 7.740762503139646,
+     "unmatched_mean": 2.7961632380161014,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": -1.4774083702210872,
+     "effect": -1.4774083702210747,
      "range": [
-      -3.3503025217879276,
-      0.5364003679650695
+      -3.350302521787902,
+      0.5364003679651064
      ],
-     "matched_mean": 1.6846896324756635,
-     "unmatched_mean": 2.7402271256910438,
+     "matched_mean": 1.6846896324756664,
+     "unmatched_mean": 2.740227125691034,
      "verdict": "no clear difference"
     },
     "matches": 139
@@ -1812,33 +1812,33 @@
      "fewer than the split": 37
     },
     "v": {
-     "effect": 5.132047008870859,
+     "effect": 5.132047008870826,
      "range": [
-      2.0141954311131745,
-      8.443380799179161
+      2.0141954311131505,
+      8.443380799179137
      ],
-     "matched_mean": 0.8534024795238981,
-     "unmatched_mean": -3.095463023271586,
+     "matched_mean": 0.8534024795239064,
+     "unmatched_mean": -3.0954630232715585,
      "verdict": "better"
     },
     "end": {
-     "effect": 2.252023126169105,
+     "effect": 2.252023126169127,
      "range": [
-      -12.992368389534878,
-      19.75729793652353
+      -12.992368389534803,
+      19.757297936523564
      ],
-     "matched_mean": 7.5193066902982215,
-     "unmatched_mean": 6.084778009040982,
+     "matched_mean": 7.519306690298219,
+     "unmatched_mean": 6.084778009040963,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 2.709676207297222,
+     "effect": 2.7096762072972385,
      "range": [
-      0.8228295447534668,
-      5.00087730352656
+      0.8228295447534879,
+      5.000877303526567
      ],
-     "matched_mean": 0.7667950221122393,
-     "unmatched_mean": -0.07894817611926469,
+     "matched_mean": 0.766795022112242,
+     "unmatched_mean": -0.07894817611928219,
      "verdict": "better"
     },
     "matches": 80
@@ -1856,33 +1856,33 @@
      "mirror": 84
     },
     "v": {
-     "effect": 5.045340464436584,
+     "effect": 5.045340464436612,
      "range": [
-      0.016302904818093822,
-      10.010920824419443
+      0.016302904818091286,
+      10.010920824419502
      ],
-     "matched_mean": 2.117481605597615,
-     "unmatched_mean": -1.4756844621684244,
+     "matched_mean": 2.1174816055976335,
+     "unmatched_mean": -1.4756844621684369,
      "verdict": "better"
     },
     "end": {
-     "effect": 10.44448749851292,
+     "effect": 10.444487498512983,
      "range": [
       -3.5442340968966266,
-      23.84085929495463
+      23.840859294954683
      ],
-     "matched_mean": 16.807404316700413,
-     "unmatched_mean": 6.893667840523477,
+     "matched_mean": 16.80740431670044,
+     "unmatched_mean": 6.893667840523455,
      "verdict": "no clear difference"
     },
     "pre": {
-     "effect": 2.4494780842846677,
+     "effect": 2.4494780842847,
      "range": [
-      -0.11454791851699281,
-      5.4419399103328026
+      -0.11454791851694521,
+      5.441939910332811
      ],
-     "matched_mean": 2.1203839456026565,
-     "unmatched_mean": -0.014485455470758028,
+     "matched_mean": 2.120383945602659,
+     "unmatched_mean": -0.014485455470770998,
      "verdict": "no clear difference"
     },
     "matches": 88
@@ -1900,23 +1900,23 @@
      "fewer than the split": 54
     },
     "v": {
-     "effect": 0.6838841773459937,
+     "effect": 0.6838841773460952,
      "range": [
-      -9.229809433631525,
-      8.449959074765246
+      -9.229809433631491,
+      8.449959074765385
      ],
-     "matched_mean": 3.280128837433379,
-     "unmatched_mean": -0.6180923354920179,
+     "matched_mean": 3.2801288374334234,
+     "unmatched_mean": -0.6180923354920568,
      "verdict": "no clear difference"
     },
     "end": {
-     "effect": -4.796907039288419,
+     "effect": -4.7969070392883975,
      "range": [
-      -19.76961820980536,
-      13.41902211241002
+      -19.769618209805262,
+      13.419022112409987
      ],
      "matched_mean": 10.614099515178234,
-     "unmatched_mean": 7.373805726343119,
+     "unmatched_mean": 7.3738057263430585,
      "verdict": "no clear difference"
     },
     "matches": 71
@@ -1927,9 +1927,9 @@
   "A split of one player": {
    "all": {
     "worth": [
-     -2.724918274856311,
-     -4.48885251834267,
-     -1.073305401377478
+     -2.7249182748562935,
+     -4.488852518342661,
+     -1.0733054013774679
     ],
     "matched": 401,
     "fewer": 325
@@ -1937,27 +1937,27 @@
    "The game clock": {
     "matters": null,
     "gap": [
-     1.661787961205147,
-     -1.8696949679656159,
-     5.503044520007272
+     1.661787961205143,
+     -1.869694967965605,
+     5.503044520007219
     ],
     "groups": {
      "before 12:00": {
       "matched": 272,
       "fewer": 224,
       "worth": [
-       -2.2043278150874714,
-       -4.183684770855085,
-       -0.20390197570192103
+       -2.204327815087465,
+       -4.183684770855059,
+       -0.20390197570192414
       ]
      },
      "12:00 on": {
       "matched": 129,
       "fewer": 101,
       "worth": [
-       -3.8661157762926184,
-       -6.907134094852,
-       -0.812363484730987
+       -3.8661157762926077,
+       -6.907134094851983,
+       -0.8123634847310008
       ]
      }
     }
@@ -1965,36 +1965,36 @@
    "The base res": {
     "matters": null,
     "gap": [
-     4.183759566626699,
-     -0.4927773037851081,
-     8.015878591422743
+     4.183759566626714,
+     -0.49277730378510654,
+     8.015878591422785
     ],
     "groups": {
      "80 s or more away": {
       "matched": 162,
       "fewer": 136,
       "worth": [
-       -5.088258380484358,
-       -7.707457837731476,
-       -1.9593247110004561
+       -5.08825838048435,
+       -7.707457837731481,
+       -1.9593247110004586
       ]
      },
      "40 to 80 s away": {
       "matched": 131,
       "fewer": 109,
       "worth": [
-       -0.9044988138576595,
-       -3.4234796163356798,
-       1.9404181010563595
+       -0.9044988138576365,
+       -3.423479616335681,
+       1.940418101056431
       ]
      },
      "within 40 s": {
       "matched": 108,
       "fewer": 80,
       "worth": [
-       -0.9597816438017288,
-       -4.164914188711041,
-       2.0903274085376458
+       -0.9597816438017197,
+       -4.164914188711022,
+       2.090327408537663
       ]
      }
     }
@@ -2002,36 +2002,36 @@
    "Our players already at home": {
     "matters": null,
     "gap": [
-     5.622343972000162,
-     -0.013458239055895462,
-     12.037532259595087
+     5.622343972000144,
+     -0.0134582390559441,
+     12.037532259595059
     ],
     "groups": {
      "none": {
       "matched": 146,
       "fewer": 221,
       "worth": [
-       -2.3015847843234143,
-       -4.656131342353199,
-       -0.2551330244332651
+       -2.3015847843233996,
+       -4.656131342353171,
+       -0.255133024433252
       ]
      },
      "one or two": {
       "matched": 132,
       "fewer": 49,
       "worth": [
-       -4.885499179563541,
-       -10.355745924562859,
-       -0.0770010113689081
+       -4.885499179563522,
+       -10.355745924562816,
+       -0.07700101136889638
       ]
      },
      "three or more": {
       "matched": 123,
       "fewer": 55,
       "worth": [
-       0.7368447924366208,
-       -2.7613099762422677,
-       3.8858317434136223
+       0.7368447924366224,
+       -2.7613099762422504,
+       3.8858317434135876
       ]
      }
     }
@@ -2039,27 +2039,27 @@
    "A flag run of ours under way": {
     "matters": null,
     "gap": [
-     2.921140559128739,
-     -0.9579857805496568,
-     7.090212509106162
+     2.9211405591287036,
+     -0.9579857805496789,
+     7.090212509106125
     ],
     "groups": {
      "yes": {
       "matched": 241,
       "fewer": 170,
       "worth": [
-       -1.3873911456751102,
-       -3.3388670516097783,
-       0.8838392566409663
+       -1.3873911456751162,
+       -3.33886705160979,
+       0.8838392566409575
       ]
      },
      "no": {
       "matched": 160,
       "fewer": 155,
       "worth": [
-       -4.308531704803849,
-       -7.008827197665735,
-       -1.4225900231314752
+       -4.30853170480382,
+       -7.008827197665704,
+       -1.4225900231314281
       ]
      }
     }
@@ -2067,27 +2067,27 @@
    "A split of our own out": {
     "matters": null,
     "gap": [
-     0.7681563246825571,
-     -4.7927647532378925,
-     6.529010186542686
+     0.7681563246825767,
+     -4.79276475323788,
+     6.529010186542715
     ],
     "groups": {
      "no": {
       "matched": 339,
       "fewer": 290,
       "worth": [
-       -2.5629837180981747,
-       -4.243037739226125,
-       -0.5774149679970408
+       -2.5629837180981587,
+       -4.243037739226105,
+       -0.5774149679970358
       ]
      },
      "yes": {
       "matched": 62,
       "fewer": 35,
       "worth": [
-       -3.331140042780732,
-       -8.035804973946197,
-       2.0562333946631823
+       -3.3311400427807354,
+       -8.035804973946224,
+       2.056233394663208
       ]
      }
     }
@@ -2095,36 +2095,36 @@
    "Our pit NPCs left": {
     "matters": null,
     "gap": [
-     4.180285513680607,
-     -3.497312677385558,
-     13.42220398123041
+     4.180285513680629,
+     -3.497312677385551,
+     13.422203981230437
     ],
     "groups": {
      "all of them": {
       "matched": 186,
       "fewer": 164,
       "worth": [
-       -4.028597940954035,
-       -5.825285194192626,
-       -2.187245628223069
+       -4.02859794095403,
+       -5.825285194192643,
+       -2.1872456282230526
       ]
      },
      "two or more, not all": {
       "matched": 170,
       "fewer": 135,
       "worth": [
-       -1.7737023459196484,
-       -4.459832362279268,
-       0.8887930399343628
+       -1.7737023459196413,
+       -4.4598323622792595,
+       0.8887930399343587
       ]
      },
      "one or none": {
       "matched": 45,
       "fewer": 26,
       "worth": [
-       0.15168757272657207,
-       -7.054764687176881,
-       9.125473862664029
+       0.1516875727265993,
+       -7.054764687176885,
+       9.125473862664014
       ]
      }
     }
@@ -2132,27 +2132,27 @@
    "Our pit archers": {
     "matters": null,
     "gap": [
-     2.1886725965812817,
-     -5.431387233424134,
-     9.221144453334976
+     2.1886725965812803,
+     -5.431387233424126,
+     9.221144453334963
     ],
     "groups": {
      "one or more left": {
       "matched": 370,
       "fewer": 305,
       "worth": [
-       -2.8177630208373574,
-       -4.560786358429,
-       -1.1115675776346925
+       -2.817763020837345,
+       -4.56078635842898,
+       -1.1115675776346747
       ]
      },
      "none left": {
       "matched": 31,
       "fewer": 20,
       "worth": [
-       -0.629090424256076,
-       -7.448995239580121,
-       6.5779875777586385
+       -0.6290904242560645,
+       -7.448995239580092,
+       6.577987577758672
       ]
      }
     }
@@ -2160,27 +2160,27 @@
    "Our knights": {
     "matters": null,
     "gap": [
-     1.5102507436702859,
-     -3.70264504664442,
-     6.461432792287387
+     1.5102507436702872,
+     -3.702645046644417,
+     6.461432792287413
     ],
     "groups": {
      "one or more left": {
       "matched": 310,
       "fewer": 277,
       "worth": [
-       -2.8297560099367516,
-       -4.35464758116724,
-       -1.0715370669264843
+       -2.8297560099367445,
+       -4.354647581167234,
+       -1.0715370669264659
       ]
      },
      "none left": {
       "matched": 91,
       "fewer": 48,
       "worth": [
-       -1.3195052662664657,
-       -6.519556325173945,
-       3.3585950718092845
+       -1.3195052662664573,
+       -6.519556325173924,
+       3.3585950718093347
       ]
      }
     }
@@ -2188,27 +2188,27 @@
    "Our dead": {
     "matters": null,
     "gap": [
-     2.3018500342701635,
-     -4.0891874020046295,
-     9.643658087667498
+     2.301850034270163,
+     -4.089187402004575,
+     9.643658087667461
     ],
     "groups": {
      "none": {
       "matched": 376,
       "fewer": 298,
       "worth": [
-       -2.8603272433416955,
-       -4.5572542316998765,
-       -1.1102412222476614
+       -2.8603272433416844,
+       -4.557254231699858,
+       -1.1102412222476628
       ]
      },
      "one or more": {
       "matched": 25,
       "fewer": 27,
       "worth": [
-       -0.5584772090715322,
-       -7.097663238215878,
-       6.761284478506059
+       -0.5584772090715214,
+       -7.097663238215892,
+       6.761284478506012
       ]
      }
     }
@@ -2216,27 +2216,27 @@
    "Their dead": {
     "matters": null,
     "gap": [
-     4.388567625756542,
-     -0.17385682705230335,
-     9.06775443596143
+     4.3885676257565125,
+     -0.1738568270523581,
+     9.06775443596133
     ],
     "groups": {
      "none": {
       "matched": 314,
       "fewer": 247,
       "worth": [
-       -3.612238033697535,
-       -5.783890540721896,
-       -1.261802880270396
+       -3.6122380336975155,
+       -5.7838905407218615,
+       -1.2618028802703805
       ]
      },
      "one or more": {
       "matched": 87,
       "fewer": 78,
       "worth": [
-       0.7763295920590068,
-       -2.189662253818842,
-       4.193740089437497
+       0.7763295920589967,
+       -2.1896622538188435,
+       4.193740089437484
       ]
      }
     }
@@ -2244,8 +2244,8 @@
    "Where our main team stands": {
     "matters": "matters",
     "gap": [
-     8.65701038693888,
-     2.9251164701421053,
+     8.657010386938865,
+     2.9251164701420818,
      15.202267305500564
     ],
     "groups": {
@@ -2253,27 +2253,27 @@
       "matched": 196,
       "fewer": 155,
       "worth": [
-       -1.700446631390694,
-       -4.261471321120216,
-       0.5434166908284451
+       -1.7004466313906799,
+       -4.26147132112021,
+       0.5434166908284584
       ]
      },
      "on their side of the stand": {
       "matched": 102,
       "fewer": 116,
       "worth": [
-       -7.193381797438789,
-       -11.374174421300294,
-       -3.269257637029495
+       -7.193381797438772,
+       -11.374174421300284,
+       -3.2692576370294657
       ]
      },
      "on our own side": {
       "matched": 102,
       "fewer": 53,
       "worth": [
-       1.4636285895000913,
-       -2.112219944862283,
-       4.9356789604116145
+       1.4636285895000931,
+       -2.1122199448622623,
+       4.935678960411617
       ]
      }
     }
@@ -2281,36 +2281,36 @@
    "Flag lead": {
     "matters": "matters",
     "gap": [
-     7.691719067060951,
-     2.323560129304368,
-     12.744141276272671
+     7.69171906706092,
+     2.3235601293043184,
+     12.744141276272636
     ],
     "groups": {
      "we are ahead (half a flag or more)": {
       "matched": 150,
       "fewer": 135,
       "worth": [
-       -5.415384664972942,
-       -8.174284523407675,
-       -2.4239031417705195
+       -5.415384664972917,
+       -8.174284523407598,
+       -2.423903141770485
       ]
      },
      "we are behind (half a flag or more)": {
       "matched": 148,
       "fewer": 94,
       "worth": [
-       2.276334402088009,
-       -1.4386309994995592,
-       5.640965937373885
+       2.276334402088003,
+       -1.438630999499555,
+       5.640965937373888
       ]
      },
      "level": {
       "matched": 103,
       "fewer": 96,
       "worth": [
-       -4.753042148330547,
-       -7.796143614324692,
-       -1.8773679906834781
+       -4.753042148330534,
+       -7.796143614324685,
+       -1.8773679906834744
       ]
      }
     }
@@ -2318,36 +2318,36 @@
    "Strength": {
     "matters": null,
     "gap": [
-     3.0028463375158236,
-     -2.57463033830814,
-     8.037697415290275
+     3.0028463375158303,
+     -2.574630338308138,
+     8.037697415290282
     ],
     "groups": {
      "we are the stronger team": {
       "matched": 166,
       "fewer": 150,
       "worth": [
-       -2.2401502246720955,
-       -4.925135277129373,
-       0.49551839298374994
+       -2.240150224672091,
+       -4.925135277129378,
+       0.49551839298375766
       ]
      },
      "we are the weaker team": {
       "matched": 166,
       "fewer": 115,
       "worth": [
-       -2.0286197020088435,
-       -4.59738834077343,
-       0.2710456130971839
+       -2.028619702008821,
+       -4.59738834077341,
+       0.2710456130972275
       ]
      },
      "close": {
       "matched": 69,
       "fewer": 60,
       "worth": [
-       -5.031466039524667,
-       -9.726193434220434,
-       0.062489905326196915
+       -5.031466039524651,
+       -9.726193434220418,
+       0.06248990532624752
       ]
      }
     }
@@ -2355,27 +2355,27 @@
    "Self-defence on the split": {
     "matters": null,
     "gap": [
-     4.55751583317996,
-     -0.3594836181801336,
-     9.895520941237773
+     4.5575158331799495,
+     -0.35948361818018143,
+     9.895520941237782
     ],
     "groups": {
      "none": {
       "matched": 294,
       "fewer": 261,
       "worth": [
-       -1.7362533223430467,
-       -3.267515510619976,
-       -0.20377552129785317
+       -1.7362533223430372,
+       -3.2675155106199494,
+       -0.2037755212978343
       ]
      },
      "some": {
       "matched": 107,
       "fewer": 64,
       "worth": [
-       -6.293769155523007,
-       -11.102218972920344,
-       -1.565624990574008
+       -6.293769155522987,
+       -11.102218972920301,
+       -1.5656249905739872
       ]
      }
     }
@@ -2384,9 +2384,9 @@
   "A split of two players": {
    "all": {
     "worth": [
-     -0.6223817356648782,
-     -3.3641265378032146,
-     1.5928244798754532
+     -0.6223817356648738,
+     -3.36412653780321,
+     1.5928244798754694
     ],
     "matched": 173,
     "fewer": 181
@@ -2394,27 +2394,27 @@
    "The game clock": {
     "matters": null,
     "gap": [
-     3.2168633337044246,
-     -3.4467334834886243,
-     10.241519696278337
+     3.2168633337043744,
+     -3.4467334834886625,
+     10.24151969627834
     ],
     "groups": {
      "before 12:00": {
       "matched": 107,
       "fewer": 124,
       "worth": [
-       -1.6075290078194702,
-       -4.589711438725165,
-       0.9428475117163905
+       -1.6075290078194537,
+       -4.589711438725141,
+       0.9428475117164004
       ]
      },
      "12:00 on": {
       "matched": 66,
       "fewer": 57,
       "worth": [
-       1.6093343258849544,
-       -4.6454654670447315,
-       6.813534490923014
+       1.6093343258849206,
+       -4.645465467044825,
+       6.8135344909229545
       ]
      }
     }
@@ -2422,36 +2422,36 @@
    "The base res": {
     "matters": null,
     "gap": [
-     6.804609485201048,
-     -1.4456535044641936,
-     14.958107157179564
+     6.804609485201027,
+     -1.4456535044642744,
+     14.958107157179528
     ],
     "groups": {
      "80 s or more away": {
       "matched": 80,
       "fewer": 83,
       "worth": [
-       -0.27424797153274527,
-       -3.896674812751952,
-       3.2319464041556176
+       -0.2742479715327503,
+       -3.896674812751966,
+       3.2319464041556216
       ]
      },
      "40 to 80 s away": {
       "matched": 58,
       "fewer": 54,
       "worth": [
-       -3.6886518082579443,
-       -8.749406269763409,
-       0.3091879652055179
+       -3.688651808257926,
+       -8.749406269763389,
+       0.30918796520548614
       ]
      },
      "within 40 s": {
       "matched": 35,
       "fewer": 44,
       "worth": [
-       3.115957676943104,
-       -3.9678412019961495,
-       9.455826014210372
+       3.1159576769431014,
+       -3.967841201996142,
+       9.45582601421038
       ]
      }
     }
@@ -2459,36 +2459,36 @@
    "Our players already at home": {
     "matters": null,
     "gap": [
-     5.050851592071816,
-     -1.6400168329671787,
-     12.657300283081387
+     5.050851592071873,
+     -1.6400168329671019,
+     12.657300283081453
     ],
     "groups": {
      "three or more": {
       "matched": 86,
       "fewer": 57,
       "worth": [
-       1.7374315206614979,
-       -2.4486563726885042,
-       4.953416565589454
+       1.737431520661512,
+       -2.4486563726885175,
+       4.953416565589426
       ]
      },
      "one or two": {
       "matched": 52,
       "fewer": 62,
       "worth": [
-       -3.3134200714103184,
-       -9.864885811489017,
-       1.9921345363334124
+       -3.313420071410361,
+       -9.864885811489094,
+       1.9921345363333758
       ]
      },
      "none": {
       "matched": 35,
       "fewer": 62,
       "worth": [
-       -1.2772072080889705,
-       -5.357810605893781,
-       2.9565872374105666
+       -1.2772072080889303,
+       -5.357810605893642,
+       2.956587237410559
       ]
      }
     }
@@ -2496,27 +2496,27 @@
    "A flag run of ours under way": {
     "matters": null,
     "gap": [
-     1.6744072209130065,
-     -3.685302946712943,
-     7.4158548025565665
+     1.6744072209130092,
+     -3.6853029467129166,
+     7.415854802556635
     ],
     "groups": {
      "yes": {
       "matched": 106,
       "fewer": 87,
       "worth": [
-       -1.3277799414678728,
-       -4.9740709506952605,
-       1.840725832617122
+       -1.3277799414678746,
+       -4.974070950695235,
+       1.8407258326171112
       ]
      },
      "no": {
       "matched": 67,
       "fewer": 94,
       "worth": [
-       0.34662727944513383,
-       -4.010565418867372,
-       4.16881323602546
+       0.3466272794451347,
+       -4.010565418867384,
+       4.168813236025434
       ]
      }
     }
@@ -2524,27 +2524,27 @@
    "A split of our own out": {
     "matters": "may matter",
     "gap": [
-     7.763647664491099,
-     0.2513922285498288,
-     15.272558633934175
+     7.763647664491208,
+     0.2513922285498772,
+     15.27255863393436
     ],
     "groups": {
      "no": {
       "matched": 148,
       "fewer": 161,
       "worth": [
-       -1.7552826847324692,
-       -4.545477016309929,
-       0.9022864157024897
+       -1.755282684732476,
+       -4.545477016309957,
+       0.9022864157024563
       ]
      },
      "yes": {
       "matched": 25,
       "fewer": 20,
       "worth": [
-       6.00836497975863,
-       -0.44944535287459997,
-       12.410737548221555
+       6.008364979758731,
+       -0.4494453528745304,
+       12.410737548221595
       ]
      }
     }
@@ -2552,36 +2552,36 @@
    "Our pit NPCs left": {
     "matters": "matters",
     "gap": [
-     8.448831263163612,
-     3.6525913445464133,
-     13.533781230168945
+     8.448831263163644,
+     3.652591344546505,
+     13.533781230168989
     ],
     "groups": {
      "two or more, not all": {
       "matched": 93,
       "fewer": 78,
       "worth": [
-       -4.642672998820139,
+       -4.6426729988201565,
        -9.173221412250776,
-       -1.1421440231998419
+       -1.1421440231998206
       ]
      },
      "all of them": {
       "matched": 64,
       "fewer": 78,
       "worth": [
-       3.806158264343473,
-       0.4534252353196999,
-       7.071645619266097
+       3.8061582643434884,
+       0.4534252353197683,
+       7.0716456192660955
       ]
      },
      "one or none": {
       "matched": 16,
       "fewer": 25,
       "worth": [
-       0.5535400999956637,
-       -12.117132642429794,
-       13.781831511737286
+       0.5535400999956974,
+       -12.11713264242973,
+       13.781831511737293
       ]
      }
     }
@@ -2589,8 +2589,8 @@
    "Our pit archers": {
     "matters": null,
     "gap": [
-     1.3571178413006972,
-     -16.135053859861415,
+     1.3571178413007332,
+     -16.13505385986134,
      19.581962749185884
     ],
     "groups": {
@@ -2598,18 +2598,18 @@
       "matched": 161,
       "fewer": 161,
       "worth": [
-       -0.6156883132427686,
-       -3.3313414584497156,
-       1.4411512695541773
+       -0.6156883132427697,
+       -3.331341458449693,
+       1.4411512695541935
       ]
      },
      "none left": {
       "matched": 12,
       "fewer": 20,
       "worth": [
-       0.7414295280579285,
-       -17.334024662703953,
-       17.891253866767016
+       0.7414295280579635,
+       -17.334024662703882,
+       17.891253866767066
       ]
      }
     }
@@ -2617,27 +2617,27 @@
    "Our knights": {
     "matters": null,
     "gap": [
-     3.5754996464889794,
-     -3.9228413973626823,
-     10.389336487839577
+     3.5754996464889572,
+     -3.9228413973627525,
+     10.389336487839575
     ],
     "groups": {
      "one or more left": {
       "matched": 132,
       "fewer": 135,
       "worth": [
-       -1.4034898072952227,
-       -4.390627513496152,
-       1.3093247692648644
+       -1.4034898072952118,
+       -4.390627513496159,
+       1.3093247692648842
       ]
      },
      "none left": {
       "matched": 41,
       "fewer": 46,
       "worth": [
-       2.172009839193757,
-       -4.4770553168637734,
-       9.057528537506707
+       2.1720098391937452,
+       -4.4770553168638925,
+       9.057528537506686
       ]
      }
     }
@@ -2645,27 +2645,27 @@
    "Their dead": {
     "matters": null,
     "gap": [
-     7.8202295413633705,
-     -0.9115452363790661,
-     18.04868082057896
+     7.8202295413633065,
+     -0.9115452363791335,
+     18.04868082057885
     ],
     "groups": {
      "none": {
       "matched": 144,
       "fewer": 151,
       "worth": [
-       -2.0048060188036825,
-       -5.021541615834425,
-       0.4213287967089109
+       -2.004806018803672,
+       -5.021541615834412,
+       0.4213287967089523
       ]
      },
      "one or more": {
       "matched": 29,
       "fewer": 30,
       "worth": [
-       5.815423522559688,
-       -1.8462339965109025,
-       14.651014935339198
+       5.815423522559635,
+       -1.8462339965109296,
+       14.651014935339186
       ]
      }
     }
@@ -2673,36 +2673,36 @@
    "Where our main team stands": {
     "matters": "matters",
     "gap": [
-     9.698760720980857,
-     4.063913135103328,
-     15.173364407615848
+     9.698760720980863,
+     4.063913135103295,
+     15.173364407615885
     ],
     "groups": {
      "at the stand": {
       "matched": 63,
       "fewer": 75,
       "worth": [
-       -5.51633343450304,
-       -10.415648810781432,
-       -2.2322779315746266
+       -5.516333434503018,
+       -10.415648810781416,
+       -2.2322779315745724
       ]
      },
      "on our own side": {
       "matched": 75,
       "fewer": 50,
       "worth": [
-       4.182427286477817,
-       -0.22510994819702934,
-       7.6671495125789155
+       4.182427286477845,
+       -0.22510994819704624,
+       7.66714951257889
       ]
      },
      "on their side of the stand": {
       "matched": 35,
       "fewer": 56,
       "worth": [
-       0.2999423079506687,
-       -5.672262568176207,
-       6.481932540837809
+       0.29994230795063137,
+       -5.672262568176244,
+       6.4819325408378115
       ]
      }
     }
@@ -2710,36 +2710,36 @@
    "Flag lead": {
     "matters": null,
     "gap": [
-     3.6064013282431966,
-     -4.303861119539108,
-     10.619923657265115
+     3.606401328243277,
+     -4.303861119539114,
+     10.619923657265211
     ],
     "groups": {
      "we are ahead (half a flag or more)": {
       "matched": 59,
       "fewer": 71,
       "worth": [
-       -1.8813171246468658,
-       -6.746242202450738,
-       2.3659732367623323
+       -1.881317124646893,
+       -6.746242202450771,
+       2.3659732367622985
       ]
      },
      "we are behind (half a flag or more)": {
       "matched": 66,
       "fewer": 54,
       "worth": [
-       1.7250842035963307,
-       -4.513811587821451,
-       7.001791334755195
+       1.7250842035963843,
+       -4.513811587821382,
+       7.001791334755226
       ]
      },
      "level": {
       "matched": 48,
       "fewer": 56,
       "worth": [
-       -1.2979113096683241,
-       -5.743109423515854,
-       3.0688998395086626
+       -1.2979113096683232,
+       -5.7431094235158096,
+       3.0688998395086857
       ]
      }
     }
@@ -2747,36 +2747,36 @@
    "Strength": {
     "matters": null,
     "gap": [
-     5.616488611903941,
-     -2.856799645104501,
-     16.668099338245145
+     5.616488611903876,
+     -2.8567996451044064,
+     16.668099338244968
     ],
     "groups": {
      "we are the stronger team": {
       "matched": 73,
       "fewer": 98,
       "worth": [
-       2.1668006303169296,
-       -0.6965847622182252,
-       5.020736913674925
+       2.1668006303169283,
+       -0.6965847622182177,
+       5.020736913674908
       ]
      },
      "we are the weaker team": {
       "matched": 71,
       "fewer": 53,
       "worth": [
-       -3.1976028938463843,
-       -7.561887338472892,
-       1.2818893176433026
+       -3.197602893846404,
+       -7.561887338472958,
+       1.281889317643283
       ]
      },
      "close": {
       "matched": 29,
       "fewer": 30,
       "worth": [
-       -3.449687981587012,
-       -14.172034681501323,
-       4.148560089182285
+       -3.449687981586948,
+       -14.172034681501145,
+       4.148560089182384
       ]
      }
     }
@@ -2784,27 +2784,27 @@
    "A monk on the split": {
     "matters": null,
     "gap": [
-     2.598058592675394,
-     -5.746522605848446,
-     11.51627206463928
+     2.59805859267531,
+     -5.746522605848528,
+     11.516272064639171
     ],
     "groups": {
      "no": {
       "matched": 130,
       "fewer": 156,
       "worth": [
-       -0.1808454150454466,
-       -3.0405909092542465,
-       2.2559837364642688
+       -0.1808454150454626,
+       -3.0405909092542815,
+       2.2559837364642625
       ]
      },
      "yes": {
       "matched": 43,
       "fewer": 25,
       "worth": [
-       -2.7789040077208407,
-       -11.838501211229115,
-       4.724827466264499
+       -2.7789040077207727,
+       -11.838501211229067,
+       4.72482746626457
       ]
      }
     }
@@ -2812,27 +2812,27 @@
    "Self-defence on the split": {
     "matters": null,
     "gap": [
-     5.605229537296998,
-     -0.9152147368510536,
-     11.162076354598042
+     5.605229537296942,
+     -0.9152147368510379,
+     11.162076354597973
     ],
     "groups": {
      "none": {
       "matched": 115,
       "fewer": 137,
       "worth": [
-       0.9500645490480686,
-       -1.8541340337218424,
-       3.5292802062792457
+       0.9500645490480586,
+       -1.8541340337218564,
+       3.5292802062792106
       ]
      },
      "some": {
       "matched": 58,
       "fewer": 44,
       "worth": [
-       -4.655164988248929,
-       -9.896282418602839,
-       0.5143023636419131
+       -4.655164988248883,
+       -9.8962824186028,
+       0.5143023636419984
       ]
      }
     }
@@ -2841,9 +2841,9 @@
   "A split of three players": {
    "all": {
     "worth": [
-     -1.1395900817106726,
-     -3.7295098370642,
-     1.5219438714578284
+     -1.1395900817106865,
+     -3.729509837064192,
+     1.521943871457782
     ],
     "matched": 148,
     "fewer": 184
@@ -2851,27 +2851,27 @@
    "The game clock": {
     "matters": null,
     "gap": [
-     2.4029568289325334,
-     -4.259891355543332,
-     9.199296323334487
+     2.4029568289325227,
+     -4.25989135554336,
+     9.199296323334462
     ],
     "groups": {
      "before 12:00": {
       "matched": 104,
       "fewer": 130,
       "worth": [
-       -1.6329257201003122,
-       -4.728561214286176,
-       1.2255593670625637
+       -1.6329257201003247,
+       -4.728561214286184,
+       1.2255593670625642
       ]
      },
      "12:00 on": {
       "matched": 44,
       "fewer": 54,
       "worth": [
-       0.7700311088322211,
-       -5.076493719116125,
-       7.148538818291738
+       0.7700311088321979,
+       -5.07649371911614,
+       7.148538818291689
       ]
      }
     }
@@ -2879,36 +2879,36 @@
    "The base res": {
     "matters": null,
     "gap": [
-     4.966686991393347,
-     -4.782144943647802,
-     14.625162165316913
+     4.96668699139334,
+     -4.782144943647866,
+     14.625162165316922
     ],
     "groups": {
      "80 s or more away": {
       "matched": 79,
       "fewer": 90,
       "worth": [
-       -0.84795306562411,
-       -4.586577488524271,
-       2.6969448636086675
+       -0.8479530656240948,
+       -4.586577488524226,
+       2.6969448636086786
       ]
      },
      "40 to 80 s away": {
       "matched": 36,
       "fewer": 56,
       "worth": [
-       1.0505983179447282,
-       -3.9530065163161163,
-       5.802063529945837
+       1.0505983179446898,
+       -3.9530065163161208,
+       5.8020635299457854
       ]
      },
      "within 40 s": {
       "matched": 33,
       "fewer": 38,
       "worth": [
-       -3.916088673448619,
-       -12.143050923374107,
-       4.128107775894721
+       -3.91608867344865,
+       -12.143050923374147,
+       4.128107775894722
       ]
      }
     }
@@ -2916,36 +2916,36 @@
    "Our players already at home": {
     "matters": "matters",
     "gap": [
-     8.052593458928817,
-     2.3043780403731207,
-     14.887991654469321
+     8.052593458928797,
+     2.304378040373061,
+     14.887991654469307
     ],
     "groups": {
      "three or more": {
       "matched": 92,
       "fewer": 63,
       "worth": [
-       1.779045764738806,
-       -1.805629110607054,
-       5.470303936185535
+       1.7790457647387872,
+       -1.8056291106070708,
+       5.470303936185532
       ]
      },
      "one or two": {
       "matched": 33,
       "fewer": 56,
       "worth": [
-       -6.273547694190011,
-       -11.62768293446041,
-       -1.2771919420480486
+       -6.273547694190009,
+       -11.627682934460413,
+       -1.2771919420480915
       ]
      },
      "none": {
       "matched": 23,
       "fewer": 65,
       "worth": [
-       -0.04779828898577487,
-       -7.730859040046449,
-       6.410026522515291
+       -0.04779828898578583,
+       -7.73085904004645,
+       6.410026522515314
       ]
      }
     }
@@ -2953,27 +2953,27 @@
    "A flag run of ours under way": {
     "matters": null,
     "gap": [
-     4.9912990988876675,
-     -0.9898138385367471,
-     11.0193435346139
+     4.991299098887648,
+     -0.9898138385367563,
+     11.019343534613906
     ],
     "groups": {
      "yes": {
       "matched": 103,
       "fewer": 103,
       "worth": [
-       -2.828767923621408,
-       -6.275741287638578,
-       0.7021525347774845
+       -2.828767923621413,
+       -6.27574128763856,
+       0.7021525347774701
       ]
      },
      "no": {
       "matched": 45,
       "fewer": 81,
       "worth": [
-       2.1625311752662597,
-       -2.3942930728266583,
-       7.043770129144456
+       2.162531175266235,
+       -2.3942930728267062,
+       7.043770129144404
       ]
      }
     }
@@ -2981,27 +2981,27 @@
    "A split of our own out": {
     "matters": null,
     "gap": [
-     3.582473058622779,
-     -6.697823524456708,
-     15.259914409715378
+     3.582473058622817,
+     -6.69782352445663,
+     15.259914409715373
     ],
     "groups": {
      "no": {
       "matched": 119,
       "fewer": 172,
       "worth": [
-       -0.5254914561458833,
-       -3.5411160121614977,
-       2.2090884138577063
+       -0.5254914561458922,
+       -3.541116012161487,
+       2.209088413857713
       ]
      },
      "yes": {
       "matched": 29,
       "fewer": 12,
       "worth": [
-       -4.107964514768662,
-       -14.856000427972498,
-       5.488316346108729
+       -4.107964514768709,
+       -14.85600042797255,
+       5.4883163461087054
       ]
      }
     }
@@ -3009,27 +3009,27 @@
    "Our pit NPCs left": {
     "matters": "matters",
     "gap": [
-     9.120926281970425,
-     4.172881120578968,
-     15.260876588474844
+     9.120926281970371,
+     4.172881120578909,
+     15.260876588474808
     ],
     "groups": {
      "all of them": {
       "matched": 66,
       "fewer": 95,
       "worth": [
-       -4.664547322252562,
-       -8.130270214261177,
-       -1.73219834053773
+       -4.664547322252542,
+       -8.130270214261133,
+       -1.7321983405377002
       ]
      },
      "two or more, not all": {
       "matched": 75,
       "fewer": 71,
       "worth": [
-       4.4563789597178625,
-       0.1753243419370896,
-       8.86754397096747
+       4.45637895971783,
+       0.17532434193706048,
+       8.86754397096737
       ]
      }
     }
@@ -3037,27 +3037,27 @@
    "Our knights": {
     "matters": null,
     "gap": [
-     1.285286183378444,
-     -6.001539300295837,
-     9.93259172234381
+     1.285286183378405,
+     -6.001539300295893,
+     9.932591722343782
     ],
     "groups": {
      "one or more left": {
       "matched": 126,
       "fewer": 141,
       "worth": [
-       -1.4185612600184947,
-       -4.651693658208962,
-       1.219583637770706
+       -1.4185612600184974,
+       -4.651693658208979,
+       1.2195836377707023
       ]
      },
      "none left": {
       "matched": 22,
       "fewer": 43,
       "worth": [
-       -0.13327507664005084,
-       -6.540945368037072,
-       7.091608797654237
+       -0.13327507664009225,
+       -6.54094536803712,
+       7.0916087976541995
       ]
      }
     }
@@ -3065,27 +3065,27 @@
    "Their dead": {
     "matters": null,
     "gap": [
-     6.4758612599505305,
-     -1.3010163607283756,
-     15.476987946317164
+     6.475861259950511,
+     -1.3010163607283494,
+     15.476987946317147
     ],
     "groups": {
      "none": {
       "matched": 129,
       "fewer": 156,
       "worth": [
-       -1.9399202284763104,
-       -4.863941747085585,
-       0.8221541206919114
+       -1.9399202284763193,
+       -4.863941747085607,
+       0.822154120691883
       ]
      },
      "one or more": {
       "matched": 19,
       "fewer": 28,
       "worth": [
-       4.53594103147422,
-       -2.24832921530394,
-       13.395649745645848
+       4.5359410314741915,
+       -2.248329215303941,
+       13.395649745645809
       ]
      }
     }
@@ -3093,36 +3093,36 @@
    "Where our main team stands": {
     "matters": null,
     "gap": [
-     4.076906281021201,
-     -1.3935018630175122,
-     10.210907905038514
+     4.076906281021182,
+     -1.3935018630175233,
+     10.210907905038463
     ],
     "groups": {
      "at the stand": {
       "matched": 56,
       "fewer": 71,
       "worth": [
-       -3.404428215026921,
-       -8.261884684629896,
-       0.5379644811783827
+       -3.404428215026923,
+       -8.261884684629873,
+       0.5379644811783669
       ]
      },
      "on our own side": {
       "matched": 71,
       "fewer": 53,
       "worth": [
-       0.6724780659942805,
-       -2.9658821035424925,
-       4.941722997210418
+       0.6724780659942584,
+       -2.9658821035424747,
+       4.9417229972104035
       ]
      },
      "on their side of the stand": {
       "matched": 21,
       "fewer": 60,
       "worth": [
-       -0.3623194727166291,
-       -5.708294515207514,
-       5.120379371850876
+       -0.3623194727166219,
+       -5.708294515207535,
+       5.120379371850893
       ]
      }
     }
@@ -3130,36 +3130,36 @@
    "Flag lead": {
     "matters": null,
     "gap": [
-     2.988791011798978,
-     -2.4759051729229293,
-     9.113261488051505
+     2.988791011798961,
+     -2.475905172922974,
+     9.113261488051453
     ],
     "groups": {
      "level": {
       "matched": 47,
       "fewer": 73,
       "worth": [
-       -3.0903123781148634,
-       -7.059505579560803,
-       0.22001198491656476
+       -3.0903123781148656,
+       -7.059505579560825,
+       0.22001198491655183
       ]
      },
      "we are ahead (half a flag or more)": {
       "matched": 42,
       "fewer": 66,
       "worth": [
-       -0.10152136631588507,
-       -4.50621575444427,
-       4.546274254734758
+       -0.10152136631590486,
+       -4.50621575444429,
+       4.546274254734743
       ]
      },
      "we are behind (half a flag or more)": {
       "matched": 59,
       "fewer": 45,
       "worth": [
-       -0.11254916041070717,
-       -7.228914921462102,
-       6.932276521279942
+       -0.11254916041073815,
+       -7.228914921462112,
+       6.932276521279918
       ]
      }
     }
@@ -3167,36 +3167,36 @@
    "Strength": {
     "matters": "may matter",
     "gap": [
-     11.1370427762701,
-     1.9546028094485675,
-     21.349696454269466
+     11.137042776270139,
+     1.9546028094485821,
+     21.34969645426953
     ],
     "groups": {
      "we are the stronger team": {
       "matched": 53,
       "fewer": 82,
       "worth": [
-       -2.626614538867846,
-       -5.782624814675052,
-       0.8003889041825435
+       -2.6266145388678668,
+       -5.782624814675081,
+       0.8003889041825005
       ]
      },
      "we are the weaker team": {
       "matched": 62,
       "fewer": 72,
       "worth": [
-       3.3039272996109013,
-       -1.2090549491522926,
-       8.26282607995992
+       3.303927299610911,
+       -1.2090549491523128,
+       8.262826079959893
       ]
      },
      "close": {
       "matched": 33,
       "fewer": 30,
       "worth": [
-       -7.833115476659198,
-       -16.41155584717826,
-       0.052740285122308626
+       -7.833115476659228,
+       -16.411555847178256,
+       0.05274028512222137
       ]
      }
     }
@@ -3204,27 +3204,27 @@
    "A monk on the split": {
     "matters": null,
     "gap": [
-     3.0461077006247708,
-     -3.2211410267522003,
-     8.553517994706004
+     3.046107700624744,
+     -3.22114102675222,
+     8.553517994705903
     ],
     "groups": {
      "yes": {
       "matched": 115,
       "fewer": 120,
       "worth": [
-       -1.9023136300913825,
-       -5.327271978413344,
-       1.6045637711520109
+       -1.9023136300913877,
+       -5.3272719784133615,
+       1.6045637711520115
       ]
      },
      "no": {
       "matched": 33,
       "fewer": 64,
       "worth": [
-       1.1437940705333882,
-       -3.7397638223920455,
-       5.583436481865367
+       1.1437940705333567,
+       -3.7397638223920664,
+       5.583436481865326
       ]
      }
     }
@@ -3232,27 +3232,27 @@
    "Self-defence on the split": {
     "matters": null,
     "gap": [
-     0.6131429219263618,
-     -7.188179823620037,
-     7.417582599366545
+     0.6131429219263516,
+     -7.18817982362009,
+     7.417582599366501
     ],
     "groups": {
      "none": {
       "matched": 89,
       "fewer": 110,
       "worth": [
-       -0.9025603147343171,
-       -5.056190184088636,
-       2.6417753559775523
+       -0.9025603147343326,
+       -5.0561901840886545,
+       2.6417753559775115
       ]
      },
      "some": {
       "matched": 59,
       "fewer": 74,
       "worth": [
-       -1.5157032366606789,
-       -6.752844739281602,
-       3.7244131474566404
+       -1.5157032366606842,
+       -6.752844739281584,
+       3.724413147456656
       ]
      }
     }
@@ -3261,9 +3261,9 @@
   "A split of four or more": {
    "all": {
     "worth": [
-     -0.36286940155872693,
-     -3.6761505660407674,
-     2.8274621314432777
+     -0.362869401558719,
+     -3.676150566040762,
+     2.8274621314433155
     ],
     "matched": 100,
     "fewer": 174
@@ -3271,27 +3271,27 @@
    "The game clock": {
     "matters": "may matter",
     "gap": [
-     7.545235396611357,
-     0.8368431753070358,
-     16.448380193085217
+     7.545235396611309,
+     0.8368431753070671,
+     16.44838019308517
     ],
     "groups": {
      "before 12:00": {
       "matched": 77,
       "fewer": 101,
       "worth": [
-       2.281055222556304,
-       -1.1576462744600136,
-       5.93658738241646
+       2.2810552225562994,
+       -1.1576462744600193,
+       5.9365873824163975
       ]
      },
      "12:00 on": {
       "matched": 23,
       "fewer": 73,
       "worth": [
-       -5.264180174055054,
-       -12.843467065558317,
-       0.2946986847839357
+       -5.26418017405501,
+       -12.843467065558203,
+       0.2946986847839961
       ]
      }
     }
@@ -3299,36 +3299,36 @@
    "The base res": {
     "matters": null,
     "gap": [
-     9.035194091721365,
-     -1.4901295154588143,
-     20.913905462956507
+     9.035194091721378,
+     -1.4901295154588114,
+     20.913905462956556
     ],
     "groups": {
      "80 s or more away": {
       "matched": 46,
       "fewer": 87,
       "worth": [
-       -4.69678195948965,
-       -9.096591302447194,
-       0.18940096345454696
+       -4.696781959489636,
+       -9.096591302447138,
+       0.18940096345455365
       ]
      },
      "40 to 80 s away": {
       "matched": 28,
       "fewer": 53,
       "worth": [
-       1.4737339164917564,
-       -4.79659483282178,
-       8.212659512643983
+       1.4737339164917747,
+       -4.796594832821753,
+       8.212659512643942
       ]
      },
      "within 40 s": {
       "matched": 26,
       "fewer": 34,
       "worth": [
-       4.338412132231715,
-       -3.6477782933986425,
-       14.129768715853995
+       4.338412132231742,
+       -3.6477782933986442,
+       14.129768715853997
       ]
      }
     }
@@ -3336,36 +3336,36 @@
    "Our players already at home": {
     "matters": null,
     "gap": [
-     7.939964938128833,
-     -1.4091412818694735,
-     17.58188549277009
+     7.939964938128835,
+     -1.4091412818694597,
+     17.58188549277014
     ],
     "groups": {
      "three or more": {
       "matched": 63,
       "fewer": 96,
       "worth": [
-       -3.3003464264474642,
-       -7.678887657198169,
-       0.8485817195925092
+       -3.3003464264474602,
+       -7.678887657198184,
+       0.8485817195925042
       ]
      },
      "one or two": {
       "matched": 21,
       "fewer": 39,
       "worth": [
-       3.3567768202124064,
-       -3.9637249204129357,
-       11.15620108328779
+       3.356776820212475,
+       -3.9637249204128695,
+       11.156201083287867
       ]
      },
      "none": {
       "matched": 16,
       "fewer": 39,
       "worth": [
-       4.639618511681369,
-       -2.2433424980405596,
-       13.39570486789832
+       4.639618511681375,
+       -2.2433424980404775,
+       13.395704867898392
       ]
      }
     }
@@ -3373,27 +3373,27 @@
    "A flag run of ours under way": {
     "matters": null,
     "gap": [
-     2.2611475052358605,
-     -4.255098576484717,
-     9.812592287051158
+     2.2611475052357877,
+     -4.255098576484837,
+     9.81259228705111
     ],
     "groups": {
      "yes": {
       "matched": 68,
       "fewer": 96,
       "worth": [
-       0.5942090031087048,
-       -3.250103422884881,
-       5.077754662849525
+       0.5942090031086817,
+       -3.250103422884897,
+       5.077754662849526
       ]
      },
      "no": {
       "matched": 32,
       "fewer": 78,
       "worth": [
-       -1.6669385021271559,
-       -7.018313450231383,
-       3.8273783183462893
+       -1.6669385021271057,
+       -7.01831345023136,
+       3.8273783183462933
       ]
      }
     }
@@ -3401,27 +3401,27 @@
    "A split of our own out": {
     "matters": null,
     "gap": [
-     2.152553892527688,
-     -10.256237426953419,
-     14.155585950333927
+     2.1525538925277963,
+     -10.256237426953312,
+     14.155585950333972
     ],
     "groups": {
      "no": {
       "matched": 83,
       "fewer": 141,
       "worth": [
-       -0.06657848223975327,
-       -3.7985033249425095,
-       3.5440151852589583
+       -0.06657848223973067,
+       -3.79850332494246,
+       3.5440151852590365
       ]
      },
      "yes": {
       "matched": 17,
       "fewer": 33,
       "worth": [
-       -2.219132374767441,
-       -12.497742769670317,
-       9.002981529717204
+       -2.219132374767527,
+       -12.497742769670365,
+       9.002981529717125
       ]
      }
     }
@@ -3429,27 +3429,27 @@
    "Our pit NPCs left": {
     "matters": null,
     "gap": [
-     6.091668189130114,
-     -1.1008338736004408,
-     13.525842166880599
+     6.091668189130163,
+     -1.1008338736003995,
+     13.525842166880606
     ],
     "groups": {
      "two or more, not all": {
       "matched": 44,
       "fewer": 82,
       "worth": [
-       -3.431779465016027,
-       -9.635970506535068,
-       2.588448904702053
+       -3.431779465016045,
+       -9.63597050653509,
+       2.5884489047020702
       ]
      },
      "all of them": {
       "matched": 51,
       "fewer": 73,
       "worth": [
-       2.6598887241140865,
-       -1.0369254055956512,
-       6.952596741917361
+       2.6598887241141185,
+       -1.03692540559558,
+       6.952596741917393
       ]
      }
     }
@@ -3457,27 +3457,27 @@
    "Our knights": {
     "matters": null,
     "gap": [
-     2.9153680173439294,
-     -6.674133618774576,
-     12.504713924309048
+     2.9153680173439165,
+     -6.674133618774581,
+     12.504713924308936
     ],
     "groups": {
      "one or more left": {
       "matched": 89,
       "fewer": 136,
       "worth": [
-       0.028305779988434074,
-       -3.7224168218281166,
-       3.974670051554463
+       0.02830577998844259,
+       -3.722416821828121,
+       3.974670051554464
       ]
      },
      "none left": {
       "matched": 11,
       "fewer": 38,
       "worth": [
-       -2.8870622373554955,
-       -11.557805146402151,
-       5.550011777997083
+       -2.8870622373554737,
+       -11.55780514640215,
+       5.550011777997164
       ]
      }
     }
@@ -3485,27 +3485,27 @@
    "Our dead": {
     "matters": null,
     "gap": [
-     4.1951817526519255,
-     -6.779486431752168,
-     16.852822787820713
+     4.195181752652017,
+     -6.779486431752113,
+     16.852822787820795
     ],
     "groups": {
      "none": {
       "matched": 90,
       "fewer": 148,
       "worth": [
-       -0.7935711521680036,
-       -4.0484241108650805,
-       2.6206499283406215
+       -0.7935711521680033,
+       -4.048424110865058,
+       2.6206499283406184
       ]
      },
      "one or more": {
       "matched": 10,
       "fewer": 26,
       "worth": [
-       3.401610600483922,
-       -7.157027509879928,
-       14.931453068523423
+       3.401610600484014,
+       -7.157027509879769,
+       14.93145306852348
       ]
      }
     }
@@ -3513,36 +3513,36 @@
    "Where our main team stands": {
     "matters": null,
     "gap": [
-     5.6275143102744805,
-     -3.924997738910845,
-     13.954301779182543
+     5.627514310274509,
+     -3.924997738910856,
+     13.95430177918257
     ],
     "groups": {
      "on our own side": {
       "matched": 47,
       "fewer": 78,
       "worth": [
-       -1.87193513727581,
-       -6.615167893623094,
-       2.87330792753487
+       -1.871935137275791,
+       -6.615167893623096,
+       2.873307927534897
       ]
      },
      "at the stand": {
       "matched": 40,
       "fewer": 49,
       "worth": [
-       3.060269117551832,
-       -3.2171579014792315,
-       10.310424850785134
+       3.060269117551836,
+       -3.217157901479247,
+       10.310424850785129
       ]
      },
      "on their side of the stand": {
       "matched": 13,
       "fewer": 46,
       "worth": [
-       -2.5672451927226483,
-       -8.375173371927755,
-       4.353878985575769
+       -2.5672451927226727,
+       -8.375173371927776,
+       4.353878985575727
       ]
      }
     }
@@ -3550,36 +3550,36 @@
    "Flag lead": {
     "matters": null,
     "gap": [
-     7.52713551102366,
-     -4.120559207744396,
-     20.086025016590412
+     7.527135511023675,
+     -4.120559207744406,
+     20.086025016590458
     ],
     "groups": {
      "level": {
       "matched": 34,
       "fewer": 70,
       "worth": [
-       1.3403981103517115,
-       -3.216800231245037,
-       6.061137718559738
+       1.3403981103517084,
+       -3.2168002312450183,
+       6.061137718559779
       ]
      },
      "we are ahead (half a flag or more)": {
       "matched": 34,
       "fewer": 59,
       "worth": [
-       2.3013942016804023,
-       -4.0835817753849115,
-       9.529830170056917
+       2.3013942016804325,
+       -4.0835817753849195,
+       9.529830170056949
       ]
      },
      "we are behind (half a flag or more)": {
       "matched": 32,
       "fewer": 45,
       "worth": [
-       -5.225741309343258,
-       -12.627991939994313,
-       2.145292793883712
+       -5.225741309343243,
+       -12.627991939994292,
+       2.1452927938838044
       ]
      }
     }
@@ -3587,36 +3587,36 @@
    "Strength": {
     "matters": "may matter",
     "gap": [
-     11.68946101037789,
-     0.9129808630213281,
-     19.188697301837344
+     11.689461010377954,
+     0.9129808630213496,
+     19.188697301837347
     ],
     "groups": {
      "we are the weaker team": {
       "matched": 45,
       "fewer": 78,
       "worth": [
-       -2.8537401366815263,
-       -7.778100305708374,
-       2.0785559906827555
+       -2.8537401366815054,
+       -7.778100305708324,
+       2.0785559906828057
       ]
      },
      "we are the stronger team": {
       "matched": 34,
       "fewer": 67,
       "worth": [
-       6.045563233273209,
-       -0.6281685904314638,
-       11.963857565452725
+       6.045563233273221,
+       -0.6281685904314465,
+       11.96385756545273
       ]
      },
      "close": {
       "matched": 21,
       "fewer": 29,
       "worth": [
-       -5.64389777710468,
-       -11.022150786929656,
-       2.8922131717201727
+       -5.643897777104734,
+       -11.02215078692979,
+       2.8922131717202273
       ]
      }
     }
@@ -3624,27 +3624,27 @@
    "Self-defence on the split": {
     "matters": null,
     "gap": [
-     3.857766051571695,
-     -2.708925622188923,
-     9.449829649255694
+     3.8577660515717014,
+     -2.708925622188927,
+     9.449829649255635
     ],
     "groups": {
      "none": {
       "matched": 51,
       "fewer": 93,
       "worth": [
-       -2.182039766031003,
-       -6.246824178694118,
-       2.8659772999906084
+       -2.182039766030999,
+       -6.246824178694104,
+       2.8659772999906163
       ]
      },
      "some": {
       "matched": 49,
       "fewer": 81,
       "worth": [
-       1.6757262855406923,
-       -3.00416872102369,
-       6.444587043044395
+       1.6757262855407025,
+       -3.004168721023686,
+       6.444587043044409
       ]
      }
     }

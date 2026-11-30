@@ -47,19 +47,19 @@ One row a test. **Advice** = the call the nearest cases favoured, by how often i
 
 | The situation and the second the result is read at | Advice | Matched | On the stand-in | On the win model's prices |
 |---|---|---|---|---|
-| their boost 30 s away, every case, 90 s on | run a flag 764; send no flag 75 | 578 of 839 | +5.7 points (90% range +4.2 to +7.3): better | +2.7 points (90% range +1.0 to +4.6): better |
-| their boost 30 s away, without the flag only held at home, 90 s on | run a flag 654; send no flag 64 | 468 of 718 | +7.0 points (90% range +5.4 to +8.8): better | +3.6 points (90% range +1.5 to +5.6): better |
-| their boost 30 s away, every case, 180 s on | run a flag 515; send no flag 104 | 455 of 619 | +6.6 points (90% range +3.2 to +10.6): better | +4.7 points (90% range +0.7 to +7.7): better |
-| their boost 30 s away, without the flag only held at home, 180 s on | run a flag 449; send no flag 97 | 389 of 546 | +8.4 points (90% range +5.1 to +12.0): better | +6.2 points (90% range +2.1 to +9.9): better |
-| their run, our answer read at 15 s, 60 s on | a runner sent by now 800; no runner yet 178 | 307 of 978 | +1.3 points (90% range +0.5 to +2.2): better | +0.5 points (90% range -0.5 to +1.7): no clear difference |
-| their run, our answer read at 15 s, 90 s on | a runner sent by now 691; no runner yet 228 | 326 of 919 | +1.1 points (90% range -0.1 to +2.2): no clear difference | -1.3 points (90% range -2.7 to +0.1): no clear difference |
-| their run, our answer read at 15 s, 180 s on | a runner sent by now 488; no runner yet 345 | 375 of 833 | +0.5 points (90% range -1.5 to +2.3): no clear difference | -1.4 points (90% range -3.5 to +0.8): no clear difference |
-| their run, our answer read at 30 s, 60 s on | a runner sent by now 366; no runner yet 188 | 219 of 554 | +0.6 points (90% range -0.7 to +2.1): no clear difference | +0.0 points (90% range -2.0 to +1.5): no clear difference |
-| their run, our answer read at 30 s, 90 s on | a runner sent by now 356; no runner yet 194 | 217 of 550 | +1.7 points (90% range -0.3 to +3.5): no clear difference | +0.3 points (90% range -1.8 to +2.2): no clear difference |
-| their run, our answer read at 30 s, 180 s on | a runner sent by now 291; no runner yet 243 | 249 of 534 | +0.8 points (90% range -1.6 to +3.3): no clear difference | -1.5 points (90% range -4.2 to +1.3): no clear difference |
-| our flag just in, theirs still coming: run again, read 15 s after our cap, 60 s on | a double run started by now 318; a runner sent by now 42; no runner yet 24 | 99 of 384 | +1.6 points (90% range +0.1 to +3.1): better | +0.1 points (90% range -1.9 to +1.8): no clear difference |
-| our flag just in, theirs still coming: run again, read 15 s after our cap, 90 s on | a double run started by now 236; a runner sent by now 84; no runner yet 45 | 129 of 365 | +2.9 points (90% range +1.4 to +4.4): better | +1.5 points (90% range -0.6 to +3.6): no clear difference |
-| our flag just in, theirs still coming: run again, read 15 s after our cap, 180 s on | a double run started by now 154; a runner sent by now 110; no runner yet 71 | 105 of 335 | +3.2 points (90% range -0.3 to +6.4): no clear difference | +1.6 points (90% range -1.9 to +4.9): no clear difference |
+| their boost 30 s away, every case, 90 s on | run a flag 764; send no flag 75 | 578 of 839 | +5.7 points (90% range +4.2 to +7.3): better | +2.8 points (90% range +1.1 to +4.7): better |
+| their boost 30 s away, without the flag only held at home, 90 s on | run a flag 654; send no flag 64 | 468 of 718 | +7.0 points (90% range +5.4 to +8.8): better | +3.7 points (90% range +1.6 to +5.8): better |
+| their boost 30 s away, every case, 180 s on | run a flag 515; send no flag 104 | 455 of 619 | +6.6 points (90% range +3.2 to +10.6): better | +5.0 points (90% range +1.8 to +8.7): better |
+| their boost 30 s away, without the flag only held at home, 180 s on | run a flag 449; send no flag 97 | 389 of 546 | +8.4 points (90% range +5.1 to +12.0): better | +6.6 points (90% range +2.3 to +10.3): better |
+| their run, our answer read at 15 s, 60 s on | a runner sent by now 800; no runner yet 178 | 307 of 978 | +1.3 points (90% range +0.5 to +2.2): better | +0.5 points (90% range -0.7 to +1.7): no clear difference |
+| their run, our answer read at 15 s, 90 s on | a runner sent by now 691; no runner yet 228 | 326 of 919 | +1.1 points (90% range -0.1 to +2.2): no clear difference | -1.4 points (90% range -2.8 to +0.01): no clear difference |
+| their run, our answer read at 15 s, 180 s on | a runner sent by now 488; no runner yet 345 | 375 of 833 | +0.5 points (90% range -1.5 to +2.3): no clear difference | -1.6 points (90% range -3.4 to +0.3): no clear difference |
+| their run, our answer read at 30 s, 60 s on | a runner sent by now 366; no runner yet 188 | 219 of 554 | +0.6 points (90% range -0.7 to +2.1): no clear difference | +0.1 points (90% range -1.8 to +1.6): no clear difference |
+| their run, our answer read at 30 s, 90 s on | a runner sent by now 356; no runner yet 194 | 217 of 550 | +1.7 points (90% range -0.3 to +3.5): no clear difference | +0.6 points (90% range -1.5 to +2.5): no clear difference |
+| their run, our answer read at 30 s, 180 s on | a runner sent by now 291; no runner yet 243 | 249 of 534 | +0.8 points (90% range -1.6 to +3.3): no clear difference | -1.5 points (90% range -4.2 to +1.1): no clear difference |
+| our flag just in, theirs still coming: run again, read 15 s after our cap, 60 s on | a double run started by now 318; a runner sent by now 42; no runner yet 24 | 99 of 384 | +1.6 points (90% range +0.1 to +3.1): better | +0.2 points (90% range -1.6 to +2.1): no clear difference |
+| our flag just in, theirs still coming: run again, read 15 s after our cap, 90 s on | a double run started by now 236; a runner sent by now 84; no runner yet 45 | 129 of 365 | +2.9 points (90% range +1.4 to +4.4): better | +1.6 points (90% range -0.7 to +3.5): no clear difference |
+| our flag just in, theirs still coming: run again, read 15 s after our cap, 180 s on | a double run started by now 154; a runner sent by now 110; no runner yet 71 | 105 of 335 | +3.2 points (90% range -0.3 to +6.4): no clear difference | +1.6 points (90% range -1.6 to +4.9): no clear difference |
 | our flag just in, theirs still coming: run again, read 30 s after our cap, 60 s on | a runner sent by now 7; no runner yet 4 | 3 of 11 | too few to call | too few to call |
 | our flag just in, theirs still coming: run again, read 30 s after our cap, 90 s on | a runner sent by now 12 | 0 of 12 | too few to call | too few to call |
 | our flag just in, theirs still coming: run again, read 30 s after our cap, 180 s on | a runner sent by now 11 | 0 of 11 | too few to call | too few to call |
@@ -73,9 +73,9 @@ One row a test. **Advice** = the call the nearest cases favoured, by how often i
 | Down on numbers from a runner away or players on the way, 60 s on | stay and fight 47; fall to footmen 14 | 37 of 61 | too few to call | too few to call |
 | Down on numbers from a runner away or players on the way, 90 s on | stay and fight 52; fall to footmen 11 | 41 of 63 | too few to call | too few to call |
 | Down on numbers from a runner away or players on the way, 180 s on | stay and fight 61; fall to footmen 9 | 50 of 70 | too few to call | too few to call |
-| Down on numbers from kills, 60 s on | retreat to the pit 216; stay and fight 77; fall to footmen 41 | 95 of 334 | +1.2 points (90% range -0.9 to +3.4): no clear difference | -0.2 points (90% range -3.3 to +2.8): no clear difference |
-| Down on numbers from kills, 90 s on | retreat to the pit 218; stay and fight 98; fall to footmen 30 | 123 of 346 | +1.0 points (90% range -1.1 to +3.4): no clear difference | -2.4 points (90% range -5.9 to +0.8): no clear difference |
-| Down on numbers from kills, 180 s on | retreat to the pit 147; stay and fight 75; fall to footmen 54 | 116 of 276 | +1.7 points (90% range -2.1 to +4.7): no clear difference | +0.1 points (90% range -2.7 to +3.2): no clear difference |
+| Down on numbers from kills, 60 s on | retreat to the pit 216; stay and fight 77; fall to footmen 41 | 95 of 334 | +1.2 points (90% range -0.9 to +3.4): no clear difference | -0.6 points (90% range -3.9 to +2.6): no clear difference |
+| Down on numbers from kills, 90 s on | retreat to the pit 218; stay and fight 98; fall to footmen 30 | 123 of 346 | +1.0 points (90% range -1.1 to +3.4): no clear difference | -2.7 points (90% range -5.3 to +0.02): no clear difference |
+| Down on numbers from kills, 180 s on | retreat to the pit 147; stay and fight 75; fall to footmen 54 | 116 of 276 | +1.7 points (90% range -2.1 to +4.7): no clear difference | +0.3 points (90% range -2.9 to +3.6): no clear difference |
 | Up on numbers from a runner away or players on the way, 60 s on | none clear | 0 of 0 | too few to call | too few to call |
 | Up on numbers from a runner away or players on the way, 90 s on | none clear | 0 of 0 | too few to call | too few to call |
 | Up on numbers from a runner away or players on the way, 180 s on | none clear | 0 of 0 | too few to call | too few to call |
@@ -89,18 +89,18 @@ One row a test. **Advice** = the call the nearest cases favoured, by how often i
 
 | The situation and the second the result is read at | Advice | Matched | On the stand-in | On the win model's prices |
 |---|---|---|---|---|
-| A split of one player, 60 s on | nobody coming 86; one defender, not a monk 32; one defender, a monk 20; a defender on his way 12 | 38 of 150 | +0.6 points (90% range -2.0 to +4.3): no clear difference | +0.4 points (90% range -3.4 to +3.5): no clear difference |
-| A split of one player, 90 s on | nobody coming 71; a defender on his way 58; one defender, a monk 46; one defender, not a monk 39 | 50 of 214 | +4.9 points (90% range +1.0 to +9.0): better | +5.0 points (90% range +1.8 to +8.0): better |
-| A split of one player, 180 s on | a defender on his way 76; nobody coming 59; one defender, not a monk 29; one defender, a monk 22; add one 1 | 47 of 187 | +8.7 points (90% range +3.5 to +13.9): better | +6.4 points (90% range +2.3 to +10.4): better |
-| A split of two players, 60 s on | one defender 56; mirror 42; a defender on his way 3 | 29 of 101 | too few to call | +1.5 points (90% range -1.1 to +4.7): no clear difference |
-| A split of two players, 90 s on | mirror 59; one defender 30; a defender on his way 13 | 27 of 102 | too few to call | -0.6 points (90% range -5.2 to +4.8): no clear difference |
+| A split of one player, 60 s on | nobody coming 86; one defender, not a monk 32; one defender, a monk 20; a defender on his way 12 | 38 of 150 | +0.6 points (90% range -2.0 to +4.3): no clear difference | +0.4 points (90% range -2.6 to +3.6): no clear difference |
+| A split of one player, 90 s on | nobody coming 71; a defender on his way 58; one defender, a monk 46; one defender, not a monk 39 | 50 of 214 | +4.9 points (90% range +1.0 to +9.0): better | +5.0 points (90% range +1.9 to +8.4): better |
+| A split of one player, 180 s on | a defender on his way 76; nobody coming 59; one defender, not a monk 29; one defender, a monk 22; add one 1 | 47 of 187 | +8.7 points (90% range +3.5 to +13.9): better | +6.7 points (90% range +3.0 to +10.4): better |
+| A split of two players, 60 s on | one defender 56; mirror 42; a defender on his way 3 | 29 of 101 | too few to call | +1.3 points (90% range -1.3 to +4.5): no clear difference |
+| A split of two players, 90 s on | mirror 59; one defender 30; a defender on his way 13 | 27 of 102 | too few to call | -0.7 points (90% range -5.2 to +4.9): no clear difference |
 | A split of two players, 180 s on | one defender 67; mirror 22; a defender on his way 15 | 27 of 104 | too few to call | +6.3 points (90% range +1.6 to +12.4): better |
 | A split of three players, 60 s on | one defender 30; mirror 19; fewer than the split 6 | 10 of 55 | too few to call | too few to call |
 | A split of three players, 90 s on | one defender 42; mirror 12; fewer than the split 8 | 10 of 62 | too few to call | too few to call |
 | A split of three players, 180 s on | mirror 20; one defender 18; fewer than the split 12 | 11 of 50 | too few to call | too few to call |
-| A split of four or more, 60 s on | mirror 98; fewer than the split 37 | 47 of 135 | +5.1 points (90% range +2.0 to +8.4): better | +2.5 points (90% range -0.2 to +5.7): no clear difference |
-| A split of four or more, 90 s on | mirror 84; fewer than the split 60 | 48 of 144 | +5.0 points (90% range +0.02 to +10.0): better | +0.6 points (90% range -3.1 to +4.4): no clear difference |
-| A split of four or more, 180 s on | mirror 58; fewer than the split 54 | 31 of 112 | +0.7 points (90% range -9.2 to +8.4): no clear difference | -1.2 points (90% range -10.5 to +6.8): no clear difference |
+| A split of four or more, 60 s on | mirror 98; fewer than the split 37 | 47 of 135 | +5.1 points (90% range +2.0 to +8.4): better | +2.3 points (90% range -0.3 to +5.9): no clear difference |
+| A split of four or more, 90 s on | mirror 84; fewer than the split 60 | 48 of 144 | +5.0 points (90% range +0.02 to +10.0): better | +0.3 points (90% range -5.4 to +4.8): no clear difference |
+| A split of four or more, 180 s on | mirror 58; fewer than the split 54 | 31 of 112 | +0.7 points (90% range -9.2 to +8.4): no clear difference | -1.3 points (90% range -10.5 to +5.9): no clear difference |
 
 ### The main fight while a split is out
 
@@ -109,17 +109,17 @@ One row a test. **Advice** = the call the nearest cases favoured, by how often i
 | The situation and the second the result is read at | Advice | Matched | On the stand-in | On the win model's prices |
 |---|---|---|---|---|
 | Up at the main fight, their split in our base, 60 s on | push into their base for NPCs 64; stay and kill 32; run a flag for a backup 20; pull a defender back to the main fight 14; collapse on the split 6 | 34 of 136 | -1.4 points (90% range -5.5 to +2.2): no clear difference | too few to call |
-| Up at the main fight, their split in our base, 90 s on | collapse on the split 127; stay and kill 42; run a flag for a backup 19; push into their base for NPCs 17; pull a defender back to the main fight 11 | 41 of 216 | +2.2 points (90% range -1.8 to +6.7): no clear difference | -2.0 points (90% range -6.8 to +3.0): no clear difference |
+| Up at the main fight, their split in our base, 90 s on | collapse on the split 127; stay and kill 42; run a flag for a backup 19; push into their base for NPCs 17; pull a defender back to the main fight 11 | 41 of 216 | +2.2 points (90% range -1.8 to +6.7): no clear difference | -1.9 points (90% range -6.3 to +3.2): no clear difference |
 | Up at the main fight, their split in our base, 180 s on | collapse on the split 100; pull a defender back to the main fight 86; run a flag for a backup 21; push into their base for NPCs 19; stay and kill 14 | 28 of 240 | too few to call | too few to call |
-| Down at the main fight, our split out, 60 s on | send more on the split 155; fall to footmen 62; bring players back from the split 57; stay and fight 26 | 48 of 300 | +1.4 points (90% range -0.8 to +3.2): no clear difference | +0.0 points (90% range -2.7 to +2.7): no clear difference |
+| Down at the main fight, our split out, 60 s on | send more on the split 155; fall to footmen 62; bring players back from the split 57; stay and fight 26 | 48 of 300 | +1.4 points (90% range -0.8 to +3.2): no clear difference | -0.0 points (90% range -2.8 to +2.6): no clear difference |
 | Down at the main fight, our split out, 90 s on | send more on the split 150; fall to footmen 96; stay and fight 44; bring players back from the split 31 | 62 of 321 | +1.0 points (90% range -1.3 to +3.3): no clear difference | +0.3 points (90% range -2.5 to +3.1): no clear difference |
-| Down at the main fight, our split out, 180 s on | send more on the split 136; fall to footmen 80; stay and fight 43; bring players back from the split 26 | 62 of 285 | +5.4 points (90% range +0.1 to +10.2): better | +5.2 points (90% range +1.2 to +9.3): better |
+| Down at the main fight, our split out, 180 s on | send more on the split 136; fall to footmen 80; stay and fight 43; bring players back from the split 26 | 62 of 285 | +5.4 points (90% range +0.1 to +10.2): better | +5.4 points (90% range +0.9 to +9.6): better |
 | Down at the main fight, their split in our base, 60 s on | collapse on the split 39; stay and fight 33 | 26 of 72 | too few to call | too few to call |
 | Down at the main fight, their split in our base, 90 s on | collapse on the split 45; stay and fight 25; pull a defender back to the main fight 8 | 24 of 78 | too few to call | too few to call |
-| Down at the main fight, their split in our base, 180 s on | collapse on the split 55; stay and fight 47; pull a defender back to the main fight 12 | 37 of 114 | -1.1 points (90% range -7.9 to +5.7): no clear difference | -2.4 points (90% range -8.1 to +4.0): no clear difference |
+| Down at the main fight, their split in our base, 180 s on | collapse on the split 55; stay and fight 47; pull a defender back to the main fight 12 | 37 of 114 | -1.1 points (90% range -7.9 to +5.7): no clear difference | -2.7 points (90% range -7.4 to +2.4): no clear difference |
 | Up at the main fight, our split out, 60 s on | bring players back from the split 48; stay and kill 36; run a flag for a backup 32 | 25 of 116 | too few to call | +1.8 points (90% range -0.6 to +4.4): no clear difference |
-| Up at the main fight, our split out, 90 s on | bring players back from the split 50; stay and kill 36; run a flag for a backup 24 | 24 of 110 | too few to call | -0.5 points (90% range -2.6 to +2.6): no clear difference |
-| Up at the main fight, our split out, 180 s on | bring players back from the split 64; stay and kill 53; run a flag for a backup 15 | 31 of 132 | +1.7 points (90% range -2.5 to +7.1): no clear difference | +1.1 points (90% range -3.2 to +5.9): no clear difference |
+| Up at the main fight, our split out, 90 s on | bring players back from the split 50; stay and kill 36; run a flag for a backup 24 | 24 of 110 | too few to call | -0.3 points (90% range -2.7 to +2.8): no clear difference |
+| Up at the main fight, our split out, 180 s on | bring players back from the split 64; stay and kill 53; run a flag for a backup 15 | 31 of 132 | +1.7 points (90% range -2.5 to +7.1): no clear difference | +1.2 points (90% range -2.9 to +6.0): no clear difference |
 
 ### The opening
 
@@ -127,14 +127,14 @@ One row a test. **Advice** = the call the nearest cases favoured, by how often i
 
 | The situation and the second the result is read at | Advice | Matched | On the stand-in | On the win model's prices |
 |---|---|---|---|---|
-| at the stand with a flag, no split: hold it 15 s or more, or cap without holding, at 5:00 on the match clock | holds 217; does not hold 6 | 64 of 223 | +5.7 points (90% range +0.8 to +10.6): better | +6.2 points (90% range +0.6 to +11.7): better |
-| at the stand with a flag, no split: hold it 15 s or more, or cap without holding, at 8:00 on the match clock | holds 175; does not hold 2 | 39 of 177 | +0.5 points (90% range -7.3 to +9.3): no clear difference | +6.6 points (90% range +0.6 to +12.5): better |
+| at the stand with a flag, no split: hold it 15 s or more, or cap without holding, at 5:00 on the match clock | holds 217; does not hold 6 | 64 of 223 | +5.7 points (90% range +0.8 to +10.6): better | +6.3 points (90% range +0.6 to +11.7): better |
+| at the stand with a flag, no split: hold it 15 s or more, or cap without holding, at 8:00 on the match clock | holds 175; does not hold 2 | 39 of 177 | +0.5 points (90% range -7.3 to +9.3): no clear difference | +6.2 points (90% range +0.5 to +11.9): better |
 | eight at the stand with a flag: hold, or cap without holding, at 5:00 on the match clock | holds 197; does not hold 4 | 65 of 201 | +8.3 points (90% range +3.6 to +14.9): better | +5.1 points (90% range +0.6 to +9.8): better |
-| eight at the stand with a flag: hold, or cap without holding, at 8:00 on the match clock | holds 132; does not hold 3 | 37 of 135 | +2.3 points (90% range -5.4 to +10.3): no clear difference | +4.2 points (90% range -0.8 to +9.6): no clear difference |
+| eight at the stand with a flag: hold, or cap without holding, at 8:00 on the match clock | holds 132; does not hold 3 | 37 of 135 | +2.3 points (90% range -5.4 to +10.3): no clear difference | +4.3 points (90% range -0.8 to +9.6): no clear difference |
 | a first flag brought up, no split: hand it on or keep it, at 5:00 on the match clock | keeps it 67; hands it on 31 | 64 of 98 | +1.3 points (90% range -7.3 to +11.8): no clear difference | too few to call |
-| a first flag brought up, no split: hand it on or keep it, at 8:00 on the match clock | keeps it 63; hands it on 29 | 61 of 92 | -10.2 points (90% range -19.5 to -1.3): worse | -10.1 points (90% range -19.1 to -1.2): worse |
-| from the gates: a split, or all eight to the stand, at 5:00 on the match clock | eight to the stand 149; a split 27 | 113 of 176 | -0.6 points (90% range -4.7 to +3.4): no clear difference | +0.6 points (90% range -3.3 to +4.5): no clear difference |
-| from the gates: a split, or all eight to the stand, at 8:00 on the match clock | eight to the stand 124; a split 50 | 87 of 174 | -0.5 points (90% range -6.1 to +4.7): no clear difference | -0.8 points (90% range -6.2 to +4.8): no clear difference |
+| a first flag brought up, no split: hand it on or keep it, at 8:00 on the match clock | keeps it 63; hands it on 29 | 61 of 92 | -10.2 points (90% range -19.5 to -1.3): worse | -10.1 points (90% range -19.1 to -1.1): worse |
+| from the gates: a split, or all eight to the stand, at 5:00 on the match clock | eight to the stand 149; a split 27 | 113 of 176 | -0.6 points (90% range -4.7 to +3.4): no clear difference | -0.3 points (90% range -3.7 to +3.8): no clear difference |
+| from the gates: a split, or all eight to the stand, at 8:00 on the match clock | eight to the stand 124; a split 50 | 87 of 174 | -0.5 points (90% range -6.1 to +4.7): no clear difference | -0.9 points (90% range -6.7 to +4.7): no clear difference |
 
 **In all, on the stand-in: 14 better, 25 no clear difference, 1 worse, 20 too few to call. On the win model's prices: 11 better, 28 no clear difference, 1 worse, 20 too few to call.**
 
@@ -197,10 +197,10 @@ Read from the player's own team's side. The win model takes one number from it: 
 | enemy interrupt skills | context (fixed for the match) | +3.4 points at 0..0.5; -4.9 at 7.5..9; peaks in the middle (+16.2 around 1) |
 | distance from its own pit | the moment | -3 points at 4..1365.5; +10.3 at 13110.5..18468 |
 | own healers alive within cast range (other than the player) | the moment | +6.8 points at 0..0.5; -0.5 at 2.5..3 |
-| maximum health after death penalty, as a share of normal | the moment | +17.5 points at 0.4..0.69; -4.9 at 1.06..1.1 |
-| own prot skills | context (fixed for the match) | +6.7 points at 1..5.5; -1.3 at 17.5..20 |
+| maximum health after death penalty, as a share of normal | the moment | +17.6 points at 0.4..0.69; -4.8 at 1.06..1.1 |
+| own prot skills | context (fixed for the match) | +6.8 points at 1..5.5; -1.3 at 17.5..20 |
 | a prot (Guardian, Spirit Bond, Life Sheath, Protective Spirit...) on the player now | the moment | +1.9 points at 0..0.5; -7.4 at 0.5..1 |
-| the player's own morale: negative = death penalty, positive = boost | the moment | +17.1 points at -60..-30.5; -5.1 at 5.5..10 |
+| the player's own morale: negative = death penalty, positive = boost | the moment | +17.1 points at -60..-30.5; -5.2 at 5.5..10 |
 | own healers dead | the moment | -1.2 points at 0..0.5; +31.7 at 1.5..3 |
 | match minute | the moment | -3 points at 0.1..1.15; +13.1 at 21.25..28 |
 

@@ -1,63 +1,41 @@
 {
  "cores": 4,
- "cpu": "AMD EPYC 9V45 96-Core Processor",
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
  "seconds": {
-  "candidate variables": 146.1,
-  "event layer and values": 3.3,
-  "learned nodes": 172.3,
-  "fit and honest test": 99.2,
-  "integrity and honest test text": 22.0,
+  "candidate variables": 72.8,
+  "fit and honest test": 98.7,
+  "integrity and honest test text": 20.0,
   "curves": 0.0,
   "interaction screen": 0.2,
   "surprises": 0.1,
   "rulings": 0.1,
-  "advice test": 637.6,
-  "usual play": 66.0,
-  "values (measure)": 493.6,
-  "node models": 493.3,
-  "values": 0.7,
-  "TQs": 0.0,
-  "snapshot": 0.0,
-  "questions": 0.0
+  "event layer and values": 22.8,
+  "deaths model": 776.6,
+  "questions": 0.1
  },
  "split": {
   "cands": {
-   "seconds": 146.1,
+   "seconds": 72.8,
    "laps": {
-    "candidate variables": 146.1
-   }
-  },
-  "learned": {
-   "seconds": 175.6,
-   "laps": {
-    "event layer and values": 3.3,
-    "learned nodes": 172.3
+    "candidate variables": 72.8
    }
   },
   "main": {
-   "seconds": 1318.8,
+   "seconds": 141.9,
    "laps": {
-    "fit and honest test": 99.2,
-    "integrity and honest test text": 22.0,
+    "fit and honest test": 98.7,
+    "integrity and honest test text": 20.0,
     "curves": 0.0,
     "interaction screen": 0.2,
     "surprises": 0.1,
     "rulings": 0.1,
-    "advice test": 637.6,
-    "usual play": 66.0,
-    "values (measure)": 493.6
+    "event layer and values": 22.8
    }
   },
   "nodes:deaths": {
-   "seconds": 444.1,
+   "seconds": 776.7,
    "laps": {
-    "node models": 444.0
-   }
-  },
-  "nodes:kill_conversion,lord_damage,flag_answer": {
-   "seconds": 49.3,
-   "laps": {
-    "node models": 49.3
+    "deaths model": 776.6
    }
   }
  }

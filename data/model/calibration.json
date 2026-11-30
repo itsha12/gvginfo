@@ -23,27 +23,27 @@
     ],
     [
      14.45,
-     18.26
+     18.25
     ],
     [
      27.03,
-     29.06
+     29.1
     ],
     [
      42.56,
-     41.32
+     41.34
     ],
     [
-     57.41,
-     59.06
+     57.42,
+     58.95
     ],
     [
-     72.94,
-     70.59
+     72.95,
+     70.75
     ],
     [
-     85.54,
-     81.55
+     85.55,
+     81.5
     ],
     [
      92.51,
@@ -55,7 +55,7 @@
     ],
     [
      99.39,
-     98.98
+     98.97
     ]
    ],
    "cells": [
@@ -89,16 +89,16 @@
     {
      "from": 10,
      "to": 20,
-     "rows": 1915,
+     "rows": 1916,
      "matches": 273,
-     "predicted": 14.4,
+     "predicted": 14.5,
      "won": 18.3,
      "calibrated": 18.3
     },
     {
      "from": 20,
      "to": 35,
-     "rows": 1656,
+     "rows": 1654,
      "matches": 227,
      "predicted": 27.0,
      "won": 29.1,
@@ -107,7 +107,7 @@
     {
      "from": 35,
      "to": 50,
-     "rows": 1417,
+     "rows": 1419,
      "matches": 159,
      "predicted": 42.6,
      "won": 41.3,
@@ -116,20 +116,20 @@
     {
      "from": 50,
      "to": 65,
-     "rows": 1421,
+     "rows": 1422,
      "matches": 152,
      "predicted": 57.4,
-     "won": 59.1,
-     "calibrated": 59.1
+     "won": 59.0,
+     "calibrated": 59.0
     },
     {
      "from": 65,
      "to": 80,
-     "rows": 1646,
+     "rows": 1645,
      "matches": 225,
-     "predicted": 72.9,
-     "won": 70.5,
-     "calibrated": 70.6
+     "predicted": 73.0,
+     "won": 70.7,
+     "calibrated": 70.8
     },
     {
      "from": 80,
@@ -137,8 +137,8 @@
      "rows": 1890,
      "matches": 276,
      "predicted": 85.5,
-     "won": 81.5,
-     "calibrated": 81.6
+     "won": 81.4,
+     "calibrated": 81.5
     },
     {
      "from": 90,
@@ -152,7 +152,7 @@
     {
      "from": 95,
      "to": 98,
-     "rows": 1474,
+     "rows": 1476,
      "matches": 256,
      "predicted": 96.7,
      "won": 95.9,
@@ -161,7 +161,7 @@
     {
      "from": 98,
      "to": 100,
-     "rows": 3197,
+     "rows": 3194,
      "matches": 262,
      "predicted": 99.4,
      "won": 99.0,
@@ -182,10 +182,10 @@
     ],
     [
      3.31,
-     6.08
+     6.1
     ],
     [
-     7.29,
+     7.3,
      7.48
     ],
     [
@@ -197,28 +197,28 @@
      32.75
     ],
     [
-     42.96,
-     44.93
+     42.97,
+     44.99
     ],
     [
-     57.11,
-     53.91
+     57.12,
+     53.86
     ],
     [
-     73.26,
-     68.75
+     73.27,
+     68.82
     ],
     [
-     85.36,
-     73.77
+     85.37,
+     73.71
     ],
     [
      92.64,
-     91.21
+     91.11
     ],
     [
-     96.69,
-     94.34
+     96.7,
+     94.44
     ],
     [
      99.4,
@@ -229,7 +229,7 @@
     {
      "from": 0,
      "to": 2,
-     "rows": 2546,
+     "rows": 2548,
      "matches": 256,
      "predicted": 0.6,
      "won": 1.4,
@@ -238,8 +238,8 @@
     {
      "from": 2,
      "to": 5,
-     "rows": 1006,
-     "matches": 173,
+     "rows": 1004,
+     "matches": 174,
      "predicted": 3.3,
      "won": 6.2,
      "calibrated": 6.1
@@ -274,16 +274,16 @@
     {
      "from": 35,
      "to": 50,
-     "rows": 835,
+     "rows": 836,
      "matches": 94,
      "predicted": 43.0,
-     "won": 45.0,
-     "calibrated": 44.9
+     "won": 45.1,
+     "calibrated": 45.0
     },
     {
      "from": 50,
      "to": 65,
-     "rows": 856,
+     "rows": 855,
      "matches": 92,
      "predicted": 57.1,
      "won": 53.7,
@@ -292,29 +292,29 @@
     {
      "from": 65,
      "to": 80,
-     "rows": 872,
+     "rows": 874,
      "matches": 131,
      "predicted": 73.3,
      "won": 68.6,
-     "calibrated": 68.7
+     "calibrated": 68.8
     },
     {
      "from": 80,
      "to": 90,
-     "rows": 992,
+     "rows": 990,
      "matches": 153,
      "predicted": 85.4,
-     "won": 73.4,
-     "calibrated": 73.8
+     "won": 73.3,
+     "calibrated": 73.7
     },
     {
      "from": 90,
      "to": 95,
-     "rows": 849,
+     "rows": 850,
      "matches": 162,
      "predicted": 92.6,
-     "won": 91.2,
-     "calibrated": 91.2
+     "won": 91.1,
+     "calibrated": 91.1
     },
     {
      "from": 95,
@@ -322,13 +322,13 @@
      "rows": 1013,
      "matches": 176,
      "predicted": 96.7,
-     "won": 94.3,
-     "calibrated": 94.3
+     "won": 94.4,
+     "calibrated": 94.4
     },
     {
      "from": 98,
      "to": 100,
-     "rows": 2545,
+     "rows": 2544,
      "matches": 258,
      "predicted": 99.4,
      "won": 98.4,
@@ -349,47 +349,47 @@
     ],
     [
      3.27,
-     7.71
+     7.59
     ],
     [
-     7.35,
-     11.33
+     7.34,
+     11.44
     ],
     [
-     14.53,
+     14.54,
      26.22
     ],
     [
-     26.56,
-     29.62
+     26.58,
+     29.57
     ],
     [
-     42.83,
-     40.93
+     42.88,
+     41.04
     ],
     [
-     56.79,
-     59.25
+     56.85,
+     59.44
     ],
     [
-     73.33,
-     70.4
+     73.37,
+     70.52
     ],
     [
-     85.38,
-     74.28
+     85.39,
+     74.08
     ],
     [
      92.6,
      90.34
     ],
     [
-     96.71,
-     94.86
+     96.72,
+     94.7
     ],
     [
      99.29,
-     96.36
+     96.42
     ]
    ],
    "cells": [
@@ -405,20 +405,20 @@
     {
      "from": 2,
      "to": 5,
-     "rows": 631,
+     "rows": 628,
      "matches": 104,
      "predicted": 3.3,
-     "won": 7.9,
-     "calibrated": 7.7
+     "won": 7.8,
+     "calibrated": 7.6
     },
     {
      "from": 5,
      "to": 10,
-     "rows": 572,
+     "rows": 575,
      "matches": 96,
      "predicted": 7.3,
-     "won": 11.5,
-     "calibrated": 11.3
+     "won": 11.7,
+     "calibrated": 11.4
     },
     {
      "from": 10,
@@ -432,47 +432,47 @@
     {
      "from": 20,
      "to": 35,
-     "rows": 547,
+     "rows": 548,
      "matches": 85,
      "predicted": 26.6,
-     "won": 29.8,
+     "won": 29.7,
      "calibrated": 29.6
     },
     {
      "from": 35,
      "to": 50,
-     "rows": 498,
+     "rows": 499,
      "matches": 58,
-     "predicted": 42.8,
-     "won": 40.8,
-     "calibrated": 40.9
+     "predicted": 42.9,
+     "won": 40.9,
+     "calibrated": 41.0
     },
     {
      "from": 50,
      "to": 65,
      "rows": 518,
      "matches": 60,
-     "predicted": 56.8,
-     "won": 59.5,
-     "calibrated": 59.3
+     "predicted": 56.9,
+     "won": 59.7,
+     "calibrated": 59.4
     },
     {
      "from": 65,
      "to": 80,
-     "rows": 534,
+     "rows": 533,
      "matches": 85,
-     "predicted": 73.3,
-     "won": 70.2,
-     "calibrated": 70.4
+     "predicted": 73.4,
+     "won": 70.4,
+     "calibrated": 70.5
     },
     {
      "from": 80,
      "to": 90,
-     "rows": 619,
+     "rows": 618,
      "matches": 91,
      "predicted": 85.4,
-     "won": 73.7,
-     "calibrated": 74.3
+     "won": 73.5,
+     "calibrated": 74.1
     },
     {
      "from": 90,
@@ -486,19 +486,19 @@
     {
      "from": 95,
      "to": 98,
-     "rows": 592,
+     "rows": 593,
      "matches": 100,
      "predicted": 96.7,
-     "won": 94.8,
-     "calibrated": 94.9
+     "won": 94.6,
+     "calibrated": 94.7
     },
     {
      "from": 98,
      "to": 100,
-     "rows": 1440,
+     "rows": 1439,
      "matches": 139,
      "predicted": 99.3,
-     "won": 96.2,
+     "won": 96.3,
      "calibrated": 96.4
     }
    ]
@@ -516,35 +516,35 @@
     ],
     [
      3.24,
-     10.14
+     10.18
     ],
     [
-     7.59,
-     19.96
+     7.6,
+     20.18
     ],
     [
-     14.35,
-     30.7
+     14.34,
+     30.58
     ],
     [
-     26.95,
-     31.24
+     26.94,
+     31.17
     ],
     [
-     50.16,
-     48.82
+     50.21,
+     48.94
     ],
     [
-     79.93,
-     70.67
+     79.92,
+     70.37
     ],
     [
-     92.51,
-     79.79
+     92.54,
+     80.02
     ],
     [
      96.75,
-     88.14
+     88.27
     ],
     [
      99.41,
@@ -555,7 +555,7 @@
     {
      "from": 0,
      "to": 2,
-     "rows": 1429,
+     "rows": 1431,
      "matches": 114,
      "predicted": 0.6,
      "won": 2.9,
@@ -564,11 +564,11 @@
     {
      "from": 2,
      "to": 5,
-     "rows": 483,
+     "rows": 481,
      "matches": 82,
      "predicted": 3.2,
      "won": 10.6,
-     "calibrated": 10.1
+     "calibrated": 10.2
     },
     {
      "from": 5,
@@ -576,62 +576,62 @@
      "rows": 418,
      "matches": 72,
      "predicted": 7.6,
-     "won": 20.8,
-     "calibrated": 20.0
+     "won": 21.1,
+     "calibrated": 20.2
     },
     {
      "from": 10,
      "to": 20,
-     "rows": 520,
+     "rows": 519,
      "matches": 67,
      "predicted": 14.3,
-     "won": 31.9,
-     "calibrated": 30.7
+     "won": 31.8,
+     "calibrated": 30.6
     },
     {
      "from": 20,
      "to": 35,
-     "rows": 427,
+     "rows": 428,
      "matches": 57,
-     "predicted": 27.0,
-     "won": 31.6,
+     "predicted": 26.9,
+     "won": 31.5,
      "calibrated": 31.2
     },
     {
      "from": 35,
      "to": 50,
-     "rows": 374,
+     "rows": 373,
      "matches": 38,
      "predicted": 43.1,
-     "won": 50.8,
+     "won": 50.4,
      "calibrated": 43.5
     },
     {
      "from": 50,
      "to": 65,
-     "rows": 334,
-     "matches": 37,
-     "predicted": 57.4,
-     "won": 46.4,
+     "rows": 333,
+     "matches": 38,
+     "predicted": 57.3,
+     "won": 47.1,
      "calibrated": 54.1
     },
     {
      "from": 65,
      "to": 80,
-     "rows": 410,
+     "rows": 412,
      "matches": 53,
-     "predicted": 73.2,
-     "won": 71.2,
-     "calibrated": 65.7
+     "predicted": 73.1,
+     "won": 70.9,
+     "calibrated": 65.5
     },
     {
      "from": 80,
      "to": 90,
-     "rows": 475,
+     "rows": 477,
      "matches": 64,
      "predicted": 85.6,
-     "won": 68.8,
-     "calibrated": 74.8
+     "won": 68.6,
+     "calibrated": 74.7
     },
     {
      "from": 90,
@@ -639,17 +639,17 @@
      "rows": 409,
      "matches": 78,
      "predicted": 92.5,
-     "won": 79.0,
-     "calibrated": 79.8
+     "won": 79.2,
+     "calibrated": 80.0
     },
     {
      "from": 95,
      "to": 98,
-     "rows": 523,
+     "rows": 521,
      "matches": 76,
-     "predicted": 96.7,
-     "won": 87.6,
-     "calibrated": 88.1
+     "predicted": 96.8,
+     "won": 87.7,
+     "calibrated": 88.3
     },
     {
      "from": 98,

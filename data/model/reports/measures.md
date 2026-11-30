@@ -1,6 +1,6 @@
 # Event-layer measures (step 1), 141 matches
 
-Descriptive only: each measure split by who won the fight (or how a run, split or power play turned out). Step 2's node models test these as causes on unseen matches.
+Descriptive only: each measure split by who won the fight (or how a run or a split turned out). Step 2's node models test these as causes on unseen matches.
 
 ## Wrong casts (per player per fight)
 - healer, interrupted after casting into a ready interrupt (no cancel): winners 0.11 (2812), losers 0.33 (2642)
@@ -66,9 +66,3 @@ Values from data (eventlayer_values.json): enchantments by recorded output per s
 - size 1: 335; enemies drawn 2.0, own main minus enemy main +0.1, pit kills 0.34
 - size 2: 230; enemies drawn 2.4, own main minus enemy main +0.0, pit kills 0.40
 - size 3+: 319; enemies drawn 2.5, own main minus enemy main -0.4, pit kills 0.38
-
-## Power plays (all sizes)
-- 1 up: 902; killed in 382 (42%); lost a player in 96
-- 2 up: 179; killed in 89 (50%); lost a player in 18
-- 3+ up: 113; killed in 68 (60%); lost a player in 12
-- why the enemy was short (player-seconds): dead 15889, push side 4830, backside 4133, enemy base 4000, own base 3564, running flag 2032
