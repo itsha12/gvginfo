@@ -13,12 +13,12 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   Run again's gain (R-856) moved on 521 matches: 15 s after our cap, +1.6 at 60 s (now "better"), +2.9 at 90 s
   ("better"), +3.2 at 180 s (now "no clear difference": -0.3 to 6.4). HANDOFF still says +2.0 and +3.3.
   Section J's "Aegis on him as the first skill lands" still FAILS (76; -15.0 to -1.5, 7/10).
-- The readability test again at fd84362, limited (`docs/opus/readability-2026-11-29-night.md`): does not pass, about
-  three quarters clean (85% with fault 1 fixed); words only, no fix moves a play. Yours, most important first: the
-  rows' sums go under nought by the last hit's overkill (12 of 14 in Men v Crew) and neither the sum nor the `about`
-  says so; 27:20 "the sum does not balance" where it does with the unrecorded parts (209 + 518 + 37 - 715 - 49 = 0);
-  옷옷옷옷 v RACK 2:13's `changed` says "now 'no reading'" against a card with a reading; "flags level" at both 1:41
-  and 2:13 (not checked); "Crew's Mesmer had Shadow Shroud on him" (2:20, 24:00); failed attempts with no caster.
+- The readability test again, narrow, on main 6066c42 (engine 6de1048; `docs/opus/readability-2026-11-29-late.md`):
+  passes on what the fifth pass changed; the night's faults 1, 3, 5, 6 (boost) fixed, 7 (Opus's) done on `match-report`
+  fae6b19. Four small, words only, yours: a Sum with parts "not recorded" carries no figure its verdicts are counted
+  against (RACK v hdm 5:20, 6:15, 7:07, 7:44); 27:20 the 8 Monk's Guardian line says "at nought before the second he
+  died" where its Sum gives "did not record 37 ... and 49"; 12:06 NwAy's Stand Mes 42 against "41" (rounding); HC v
+  Team 10:23 "(lost to that cap)" after two caps names neither.
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
 - The exporter run again on a plays file of fd84362 (`moments.py all` in the chat, 524 matches, 0 errors; the third
   trial's winchance): `reports` 0951ca1, 519 files; it now calls `CS.card` with `B, CS.runners(C, M), D` and carries
@@ -255,6 +255,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-29, late night: the readability test again, narrow, no engine run (main 6066c42): passes on the fifth pass's
+  words, four small faults for Fable; the report's opening `t1` fixed (`match-report` fae6b19, effective at its next run).
 - 2026-11-29, night: the exporter run again on a plays file of fd84362 (`reports` 0951ca1; `match-report` fd3135e); the
   readability test again, limited (three quarters clean, does not pass; words only).
 - 2026-11-29, evening: the readability test again at de6fae0 (three quarters clean, does not pass); the exporter run
