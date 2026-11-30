@@ -2732,15 +2732,21 @@ EARLY_NOUGHT = "by the replay's record he was at nought before the second he die
 UNSEEN_SLACK = 2                                         # health: the parts are rounded one by one, so a point or two between them is rounding, not a gap
 
 
-def _unseen_parts(g):
-    """(health he got back, damage he took) that the replay did not record, as `_unseen` says them; (0, 0) where the sum is not read."""
+def _unseen_parts(g, raw=False):
+    """(health he got back, damage he took) that the replay did not record, as `_unseen` says them; (0, 0) where the sum is not read. `raw`: the damage as
+    the walk gives it, before it is said so that the line adds up (what is set against WOULD_BALANCE)."""
     ur = g.get("unread")
     if ur is None or g.get("start") is None or g.get("end") is None: return 0, 0
     h = g["end"] - ur                                    # where the walk ended
     plain = g["start"] + (g.get("healed") or 0) + (g.get("deep_wound_back") or 0) - g["landed"]
     lived = 0 if (g["end"] == 0 and h == 0) else max(0, h - plain)      # damage that landed on health the record did not give him, before the end
     if lived <= UNSEEN_SLACK: lived = 0
-    return lived + max(ur, 0), max(-ur, 0)
+    got, took = lived + max(ur, 0), max(-ur, 0)
+    # the damage not recorded is said so that the line adds up from the parts as they are said: each part is rounded on its own, and the walk's own
+    # figure can lie a point from them (Men v NwAy 12:06: 227 + 99 - 284 = 42 beside "41 of the damage he took": the readability test of 2026-11-29, late night)
+    said = plain + got - g["end"]
+    if not raw and took and abs(said - took) <= UNSEEN_SLACK: took = max(said, 0)      # nought: the parts as said add up, and nothing is said
+    return got, took
 
 
 def _unseen(g):
@@ -2805,8 +2811,11 @@ def death_lines(d, trig=None):
     # Men v Crew 27:20, the readability test of 2026-11-29, night). It is one of two things (`saves`: the walk ends more than WOULD_BALANCE above nought, or
     # reaches nought well before the death): the replay missed that much of the damage he took, which the Sum says, or by its record he was at nought
     # before he died, so it missed health he still had
-    tk_ = _unseen_parts(d.get("ledger") or {})[1]
-    why_not = f"the replay did not record {tk_} of the damage he took" if tk_ > WOULD_BALANCE else EARLY_NOUGHT
+    # Where the Sum itself names health the replay did not record and no overkill, the line names that health too, so that the two read as one thing (Men v
+    # Crew 27:20: "at nought before the second he died" beside a Sum of "did not record 37 of the health he got back": the test of 2026-11-29, late night)
+    gt_, tk_ = _unseen_parts(d.get("ledger") or {})
+    why_not = (f"the replay did not record {tk_} of the damage he took" if _unseen_parts(d.get("ledger") or {}, raw=True)[1] >= WOULD_BALANCE      # rounded: a walk that ends at 60.4 is not told (BcS's 7 Monk, 2c764dac 11:16)
+               else f"the replay did not record {gt_} of the health he got back, so {EARLY_NOUGHT}" if gt_ and not _overkill(d.get("ledger") or {}) else EARLY_NOUGHT)
     told = lambda v: f" and {saved}" if v else ", not enough on its own to save him" if v is False else f"; whether that would have saved him is not told: {why_not}"
     words = {"prot": "prots", "heal": "heals", "interrupt": "interrupts", "deep wound": "Deep Wound removal"}
     shamed = [trig[i] for i in d.get("shamed") or ()] if trig is not None else []      # a monk's prot or heal on him lost to Shame (R-739)
@@ -2995,6 +3004,27 @@ def death_lines(d, trig=None):
     if any(EARLY_NOUGHT in l for l in L):
         import re
         L = [re.sub(r"; the last damage went (\d+) past nought \(overkill\)", r"; these parts come to \1 under nought and reach it before the second he died: the replay missed health he still had", l) if l.startswith("Sum:") else l for l in L]
+        # ... and a Sum that names neither that nor health not recorded (the walk stood at nought, not under it: Fun's 8 Monk, 94d74d87 7:28) says it too
+        L = [l + " By these parts he is at nought before the second he died: the replay missed health he still had."
+             if l.startswith("Sum:") and "reach it before the second he died" not in l and "of the health he got back" not in l else l for l in L]
+    # a Sum with parts the replay did not record carries no overkill, so a reader had no figure to check its "saved" and "not enough" against (RACK v hdm
+    # 5:20, 6:15, 7:07: the readability test of 2026-11-29, late night). The Sum says where the parts in the record leave him, which is what `saves`,
+    # `prot_would` and `interrupt_saves` count against: under nought, a save had to make up more than that; at or above nought (the damage that killed
+    # him is not all in the record), it has to leave him with more at the end; and either way keep him above nought from the second it lands (a walk can
+    # go under nought in its last third of a second and come back: hook's Warrior, d93289f2 9:43, where 17 stopped is not enough beside "9 above
+    # nought"; a prot's gain can be lost to a later heal that no longer fits: Apes's 8 Monk, ce2082b0 16:36). Only where a verdict is told on the death.
+    g = d.get("ledger") or {}
+    if g.get("start") is not None and g.get("end") == 0 and _unseen(g) and not _overkill(g):
+        import re
+        if any(re.search(r"and saved (the spike|him)|not enough on its own to save him", l) for l in L[2:]):
+            p_ = g["start"] + (g.get("healed") or 0) + (g.get("deep_wound_back") or 0) - g["landed"]
+            way = "and above nought from the second it lands"
+            say = (f" On the parts it did record he ends {-p_} under nought: a save had to make up more than {-p_}, and keep him above nought from the second it lands." if p_ < 0
+                   else f" On the parts it did record he ends at nought with nothing to spare: a save is counted where it leaves him with more at the end, {way}."
+                   if p_ <= UNSEEN_SLACK                # a point or two is rounding (the parts are rounded one by one)
+                   else f" On the parts it did record he ends {p_} above nought, so what killed him is not all in the record: a save is counted where it "
+                        f"leaves him with more than that at the end, {way}.")
+            L = [l + say if l.startswith("Sum:") else l for l in L]
     return _head_faults(L)
 
 
