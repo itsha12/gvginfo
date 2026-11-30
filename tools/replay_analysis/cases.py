@@ -947,9 +947,13 @@ def card(s, i, K, M, B=None, RUN=None, D=None):
     # a cap that lands in the seconds after is said with it: who holds the stand at that second can be about to change (hold v RACK 10:49: RACK's flag has just
     # gone in and hold caps over it 3 s later)
     soon = [(u - (k["anchor"] - k["their_off"]), us if h == "own" else them) for u, h in ((c.get("track") or {}).get("caps") or [])]
+    # a boost that a cap about to land takes away is said so ("옷옷옷옷 holds the stand (RACK caps 2 s later), boost in 32 s" read as a boost on its way: the
+    # readability test of 2026-11-29, night). The figure stays: it is the stand as it is held at that second (R-547), which the card is matched on
+    holder = us if c["stand"] == "own" else them
+    lost = x[1] is not None and any(0 < rel <= min(15, x[1]) and who != holder for rel, who in soon)
     soon = [f"{who} caps {rel} s later" for rel, who in soon if 0 < rel <= 15]
     if soon: hold += " (" + ", ".join(soon) + ")"
-    boost = "" if x[1] is None else f", boost in {x[1]:.0f} s"
+    boost = "" if x[1] is None else f", boost in {x[1]:.0f} s" + (" (lost to that cap)" if lost else "")
     # a runner who waited back at his flag spawn from the gates did not set off: he takes the flag up (his words on Men v RACK 0:51, 2026-11-20: "Warrior was
     # waiting back, he didn't go back at 0:04"); a first flag that goes in over theirs is said so ("Men held the stand and RACK capped over (i.e. RACK didn't cap the first flag)"); and our own next
     # flag already up the field is said with the spot (Men v hold 2:07: "men already has flag in hand at stand")
@@ -1096,8 +1100,13 @@ def _substance(parts):
     spot = spot.replace(f"({MORALE_NOTE})", "(the eight summed; a death is -15)")
     spot = re.sub(r"; [^;]*chance of winning \d+%( \([^();]*\))?\.?$", "", spot)
     followed = re.sub(r"; [^;]*chance of winning \d+% to \d+% \([-+][\d.]+\)\.?$", "", followed)
-    fav = re.search(r"the data favours (a runner out by \d+ s|holding off|.+? over .+?) by [\d.]+ win points", similar)
-    look = "the data favours " + fav.group(1) if fav else "no clear difference" if "no clear difference" in similar else "no reading"
+    # which answer the first look favours, whatever the words round it: "holding off (no runner out at 15 s) by 5.6 win points" and "a double run started by
+    # 15 s by ..." were read as "no reading" (the pattern knew "holding off by" only), so a card with a reading was said to have none (옷옷옷옷 v RACK 2:13;
+    # 19 of the 63 cards: the readability test of 2026-11-29, night). The answer alone is kept: its seconds in brackets and "over <the next best>" are words
+    head = head.replace(" (lost to that cap)", "")           # words of the same night: the boost a cap about to land takes away
+    fav = re.search(r"the data favours (.+?) by [\d.]+ win points", similar)
+    ans = re.sub(r" \([^()]*\)", "", fav.group(1).split(" over ")[0]).strip() if fav else None
+    look = "the data favours " + ans if fav else "no clear difference" if "no clear difference" in similar else "no reading"
     return {"what happened": (head, spot, answer, followed), "the reading": look}
 
 

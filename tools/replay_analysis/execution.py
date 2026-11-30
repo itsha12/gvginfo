@@ -660,9 +660,10 @@ def attempts(E):
 
 
 def _of_health(dmg, hurt):
-    """A burst on a hurt player against the health he had, in words: "most of" only where it was less than all of it (the readability test of 2026-11-29:
-    Men v Crew 2:04, "212 in 0.5 s, most of the 186 health he had")."""
-    return f"more than the {hurt} health he had" if dmg > hurt else f"all of the {hurt} health he had" if dmg == hurt else f"most of the {hurt} health he had"
+    """A burst on a hurt player beside the health he had as it began, with no word on which is the greater: "more than the 186 health he had" read as the
+    burst alone killing him where 131 was healed inside it and Deep Wound and degen did the rest (the readability test of 2026-11-29, night: Men v Crew 2:04,
+    27:20). The Sum on the next line says what else landed and what he got back."""
+    return f"against the {hurt} health he had as it began"
 
 
 def say_attempt(r, trig=None):
@@ -1025,7 +1026,7 @@ def say_amounts(x):
                 w = f"{nm(k)} about {v['stopped']} stopped" + (f" and {v['healed']} healed" if v["healed"] else "")
                 if v.get("usual"): w += f" (at the usual rank, {v['rank']}: his is not in gvg.report's record)"
                 if "lives" in v:
-                    w += (": the sum of this death does not balance, so whether he would have lived is not told" if v["lives"] is None
+                    w += (": the replay's record of this death does not hold all his health or all the damage, so whether he would have lived is not told" if v["lives"] is None
                           else f": enough to outlast what landed before he died, about {v['left']} health left" if v["lives"] else f": not enough to outlast what landed, {abs(v['left'])} short")
                 P.append(w)
         return ("; what each would have stopped and healed of what landed, by the skill's own rule (R-784, an upper bound): " + "; ".join(P)) if P else ""
@@ -2711,13 +2712,35 @@ def say_sum(g):
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
     back = g.get("deep_wound_back") or 0
     return (f"Sum: {g['start']} health of {g['max']} at {clk(g['from'])}; {g['landed']} landed ({', '.join(parts)})" + (f"; {st} stopped" if st else "") + (f"; {g['healed']} healed" if g.get("healed") else "")
-            + (f"; {back} given back as Deep Wound ended" if back else "") + _unseen(g) + ".")
+            + (f"; {back} given back as Deep Wound ended" if back else "") + _unseen(g) + _overkill(g) + ".")
+
+
+def _overkill(g):
+    """What the last damage of a death did beyond his health, said so that the Sum adds up to nought by plain arithmetic: the last hit is counted whole in
+    what landed, so on a death whose parts are all in the record start + healed + given back - landed comes to less than nought by that much (Men v Crew
+    0:42: 265 + 132 - 412 = -15; twelve of that game's fourteen sums, and a reader had to work it out: the readability test of 2026-11-29, night). Only where
+    the walk ended at nought (`_unseen` has nothing left over on the damage side): a death with damage the replay did not record has no overkill to tell."""
+    if g.get("unread") != 0 or g.get("start") is None or g.get("end") != 0: return ""
+    over = g["landed"] - g["start"] - (g.get("healed") or 0) - (g.get("deep_wound_back") or 0) - _unseen_parts(g)[0]
+    return f"; the last damage went {over} past nought (overkill)" if over > 0 else ""
 
 
 _over = lambda s_: f"over {s_} s" if s_ >= .1 else "at once"      # "the damage landed over 0.0 s" is "at once"
 
 
+EARLY_NOUGHT = "by the replay's record he was at nought before the second he died"      # why a save is not told, beside a Sum whose parts run out early (`death_lines`)
 UNSEEN_SLACK = 2                                         # health: the parts are rounded one by one, so a point or two between them is rounding, not a gap
+
+
+def _unseen_parts(g):
+    """(health he got back, damage he took) that the replay did not record, as `_unseen` says them; (0, 0) where the sum is not read."""
+    ur = g.get("unread")
+    if ur is None or g.get("start") is None or g.get("end") is None: return 0, 0
+    h = g["end"] - ur                                    # where the walk ended
+    plain = g["start"] + (g.get("healed") or 0) + (g.get("deep_wound_back") or 0) - g["landed"]
+    lived = 0 if (g["end"] == 0 and h == 0) else max(0, h - plain)      # damage that landed on health the record did not give him, before the end
+    if lived <= UNSEEN_SLACK: lived = 0
+    return lived + max(ur, 0), max(-ur, 0)
 
 
 def _unseen(g):
@@ -2728,13 +2751,7 @@ def _unseen(g):
     at nought and went on), or the walk ends under his health at the end, it did not record that much of the health he got back. With both said:
     start + healed + given back + health unseen - landed - damage unseen = his health at the end. A death whose walk ends at nought has nothing left over:
     what the last hit did beyond his health is overkill, not a gap."""
-    ur = g.get("unread")
-    if ur is None or g.get("start") is None or g.get("end") is None: return ""
-    h = g["end"] - ur                                    # where the walk ended
-    plain = g["start"] + (g.get("healed") or 0) + (g.get("deep_wound_back") or 0) - g["landed"]
-    lived = 0 if (g["end"] == 0 and h == 0) else max(0, h - plain)      # damage that landed on health the record did not give him, before the end
-    if lived <= UNSEEN_SLACK: lived = 0
-    got, took = lived + max(ur, 0), max(-ur, 0)
+    got, took = _unseen_parts(g)
     if not got and not took: return ""
     return ("; the replay did not record " + " and ".join(([f"{got} of the health he got back (regeneration, a weapon set changed or healing it did not see)"] if got else [])
                                                           + ([f"{took} of the damage he took"] if took else [])))
@@ -2782,9 +2799,15 @@ def death_lines(d, trig=None):
     sp = d.get("span") or {"dmg": d["dmg"], "s": round(d["t"] - d["first"], 1)}
     burst = bool(d["spike"] and d.get("hurt"))
     spike = bool(d["spike"] and not burst)
-    start = "the first big hit" if d["spike"] else "its start"
+    start = "the first big hit" if d["spike"] else "the start of the damage"
     saved = "saved the spike" if spike else "saved him"
-    told = lambda v: f" and {saved}" if v else ", not enough on its own to save him" if v is False else "; whether that would have saved him is not told: the sum does not balance"
+    # why a save is not told, in the line's own terms ("the sum does not balance" stood beside a Sum that does, once what the replay did not record is said:
+    # Men v Crew 27:20, the readability test of 2026-11-29, night). It is one of two things (`saves`: the walk ends more than WOULD_BALANCE above nought, or
+    # reaches nought well before the death): the replay missed that much of the damage he took, which the Sum says, or by its record he was at nought
+    # before he died, so it missed health he still had
+    tk_ = _unseen_parts(d.get("ledger") or {})[1]
+    why_not = f"the replay did not record {tk_} of the damage he took" if tk_ > WOULD_BALANCE else EARLY_NOUGHT
+    told = lambda v: f" and {saved}" if v else ", not enough on its own to save him" if v is False else f"; whether that would have saved him is not told: {why_not}"
     words = {"prot": "prots", "heal": "heals", "interrupt": "interrupts", "deep wound": "Deep Wound removal"}
     shamed = [trig[i] for i in d.get("shamed") or ()] if trig is not None else []      # a monk's prot or heal on him lost to Shame (R-739)
     # R-883: the head names every kind of fault line that follows it, his own play and the shield set with the missed chances, so that the head, the rows'
@@ -2793,7 +2816,7 @@ def death_lines(d, trig=None):
     head = f"{clk(d['t'])} {d['team']}'s {d['who']} dies "
     if spike: L = [head + f"to a spike: {sp['dmg']} in {sp['s']} s; {d['dmg']} inside 3 s.{tail}"]
     elif burst: L = [head + f"to a burst on a hurt player: {sp['dmg']} in {sp['s']} s, {_of_health(sp['dmg'], d['hurt'])}; {d['dmg']} inside 3 s.{tail}"]
-    elif d.get("kept"): L = [head + f"with no spike on him, kept at or under {DANGER_HP} health from {clk(d['first'])}: {d['dmg']} landed in {sp['s']} s.{tail}"]
+    elif d.get("kept"): L = [head + f"with no spike on him, kept at or under {DANGER_HP} health from {clk(d['first'])}: {d['dmg']} landed in those {sp['s']} s.{tail}"]
     else: L = [head + f"with no spike on him: {d['dmg']} landed between {clk(d['first'])} and his death.{tail}"]
     if d.get("ledger"): L.append(say_sum(d["ledger"]))
     if d.get("took"): L.append(f"His death took the {' and the '.join(d['took'])} with it (a pact kill).")
@@ -2826,7 +2849,7 @@ def death_lines(d, trig=None):
     if d.get("shroud"):                                  # R-849: kept by name, the attack's good play (no enchantment could be cast on him while it was on)
         who_ = foe_(d["shroud_by"]) if d.get("shroud_by") else "an enemy"
         gp.append(f"{who_} put the Shadow Shroud on him" if any("Shadow Shroud" in (x.get("barred") or ()) for x in d["no_chance"])      # its seconds are on the line above
-                  else f"{who_} had Shadow Shroud on him from {d['shroud'][0]} s to {d['shroud'][1]} s after {start}: no enchantment could be cast on him")
+                  else f"{who_}'s Shadow Shroud was on him from {d['shroud'][0]} s to {d['shroud'][1]} s after {start}: no enchantment could be cast on him")
     if gp: L.append("Enemy good play: " + "; ".join(gp) + ".")      # R-836: the attack's credit, apart from our faults (Rule 18)
     for q in d.get("stripped") or ():
         w = q.get("would")
@@ -2860,7 +2883,7 @@ def death_lines(d, trig=None):
              + (f" and stopped {v['stopped']} damage" if v.get("stopped") else "") + (f" and healed for {v['healed']}" if v.get("healed") else ""))
         if v["lives"]: return w + f" and {saved} if cast within {v['by']} s of {start}"
         if v["lives"] is False: return w + ", not enough on its own to save him" + (f" ({v['short']} short)" if v.get("short") else "")
-        return w + "; whether that would have saved him is not told: " + ("its prot is not read here" if v.get("unread") else "the sum does not balance")
+        return w + "; whether that would have saved him is not told: " + ("its prot is not read here" if v.get("unread") else why_not)
     for x in (x for x in d["faults"] if x["kind"] == "deep wound"):
         L.append(f"Missed Deep Wound: Deep Wound stayed until death, with {mine(x['by'])} available to cast, {', '.join(nm(k) for k in x['skills'])} ready, in range, {energy(x)}. "
                  + "; ".join(removal(x, k) for k in x["skills"][:SHOWN_PER_MONK]) + ".")
@@ -2877,7 +2900,7 @@ def death_lines(d, trig=None):
         if x["kind"] == "prot" and am and am.get("usual"): w += f" (at the usual rank, {am['rank']})"
         if v["lives"]: return w + f" and {saved} if cast within {v['by']} s of {start}"
         if v["lives"] is False: return w + ", not enough on its own to save him" + (f" ({v['short']} short)" if v.get("short") else "")
-        return w + "; whether that would have saved him is not told: the sum does not balance"
+        return w + f"; whether that would have saved him is not told: {why_not}"
     for kind in ("prot", "heal"):
         for x in (x for x in d["faults"] if x["kind"] == kind):
             me, e_ = mine(x["by"]) + (" himself" if x.get("self") else ""), energy(x)
@@ -2933,7 +2956,7 @@ def death_lines(d, trig=None):
         # 2026-11-28: one late Blessed Light on two lines read as two casts)
         late = [(x["kind"], nm(x.get("began") or x["skills"][0]), x["too_late"]) for x in d["faults"] if "too_late" in x]
         B_ = [b for b in d["begun"] if not any(b[0] == k_ and nm(b[1]) == n_ and abs(b[2] - u_) <= .15 for k_, n_, u_ in late)]
-        if B_: L.append("Attempted, failed: " + "; ".join(f"{nm(n_)} {ba(d_)} {start} ({how(n_, d_, o_)})" for _k, n_, d_, o_ in B_) + ".")
+        if B_: L.append("Attempted, failed: " + "; ".join(f"{'an' if nm(n_)[:1] in 'AEIOU' else 'a'} {nm(n_)} begun {ba(d_)} {start} ({how(n_, d_, o_)})" for _k, n_, d_, o_ in B_) + ".")
     # what was no fault, and why (R-815): no monk in range before all else, then too fast, then each monk's own reason
     if not d.get("in_reach") and "in_reach" in d and not any(x.get("self") for x in d["faults"]) and not d["no_chance"]:
         L.append("No fault: no monk in range" + (f" (the nearest, {d['nearest'][0]}, at {d['nearest'][1]:,})." if d.get("nearest") else "."))
@@ -2967,6 +2990,11 @@ def death_lines(d, trig=None):
             secs = f" (the damage landed {_over(fast[k[0]][0])}; his fastest save needed {fast[k[0]][1]} s to see the hit and cast)" if k[1] == "fast" and k[0] in fast else ""
             if isinstance(k, tuple): L.append(f"No fault: {k[0]}'s {', '.join(v[:3])}, in range and ready: " + (f"too fast for {'it' if len(v) == 1 else 'them'}{secs}" if k[1] == "fast" else k[1]) + ".")
             else: L.append(f"No fault: {k}.")
+    # a Sum that ends in overkill beside a line that says he was at nought before he died: the Sum says the same thing (the parts run out early, so what
+    # went past nought is not the last hit's excess alone)
+    if any(EARLY_NOUGHT in l for l in L):
+        import re
+        L = [re.sub(r"; the last damage went (\d+) past nought \(overkill\)", r"; these parts come to \1 under nought and reach it before the second he died: the replay missed health he still had", l) if l.startswith("Sum:") else l for l in L]
     return _head_faults(L)
 
 
