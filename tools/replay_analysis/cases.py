@@ -4691,6 +4691,26 @@ MOVE_PARTS = ("flags", "death penalty", "morale boosts", "pit NPCs", "Lord healt
 MOVE_MIN = 0.05                                  # a part under a twentieth of a point is not said (Claude's draft)
 QUIET = 1.0                                      # "the stand-in hardly moved": under one point of win chance over the window (Claude's draft, for the check of R-904)
 ALONG_MAX = 6                                    # the stretches of a split said one by one; a longer split says how many more there were (Claude's draft)
+TRADE_FLAGS = 0.35                               # a split "lost flags elsewhere" where its team's flag lead is down half a flag or more over the window (`common.LEAD_HALF`; Claude's draft)
+TRADE_SIDES = ("nobody on it", "up on its defenders", "even", "outnumbered")      # the numbers on a split 20 s in, from the split's side: his reading of 2026-11-30 judges a split by them
+
+
+def _trade(c, af, H=ACCT_H):
+    """A split as a trade, from the side of the team that sends it (his reading, 2026-11-30: whether a split was worth it cannot be said in general, "it
+    depends who splits, for how long, who defends"; a split a player up on its defenders, 3 v 2, is expected to take NPCs or kills at the cost of flags or
+    deaths elsewhere; an even split, 3 v 3, is at its best where it takes NPCs or kills and loses nothing elsewhere, flags, boosts or deaths). Inside the
+    window the chance is read over: the numbers on it 20 s in, what it took (any NPC, those of the pit, defenders killed) and lost on the split, and what
+    each team lost away from it (deaths that are not the split's or its defenders', the flag lead, boosts). `clean`: it took an NPC or a kill and its team
+    lost nothing away from it (no death, the flag lead not down TRADE_FLAGS or more, no more boosts to the other team than to its own); None where the
+    match ends inside the window. `c`: the split's case, kept from the side of the team it is sent against, so every pair here is turned round."""
+    W, r = int(H), af[H]; by = c["by"].get(SPLIT_READS[0])
+    side = None if not by or by[0] == 0 else TRADE_SIDES[0] if by[1] == 0 else TRADE_SIDES[1] if by[0] > by[1] else TRADE_SIDES[2] if by[0] == by[1] else TRADE_SIDES[3]
+    away = [max(r["deaths"][1] - c["split_dies"][W], 0), max(r["deaths"][0] - c["defender_dies"][W], 0)]      # the splitting team's, then the other team's
+    lc = None if r["ended"] or r["lead_change"] is None else -r["lead_change"]
+    took = c["any_npc"][W] > 0 or c["defender_dies"][W] > 0
+    cost = away[0] > 0 or (lc is not None and lc <= -TRADE_FLAGS) or r["boosts"][0] > r["boosts"][1]
+    return {"numbers": by, "side": side, "npcs": c["any_npc"][W], "pit_npcs": c["pit"][W], "kills": c["defender_dies"][W], "lost": c["split_dies"][W], "away_deaths": away, "flags": lc,
+            "boosts": [r["boosts"][1], r["boosts"][0]], "took": bool(took), "clean": None if r["ended"] else bool(took and not cost)}
 _COUNT = ("no players", "one player", "two players", "three players")
 _n_players = lambda n: _COUNT[n] if n < len(_COUNT) else f"{n} players"
 _flag_words = lambda lead, us, them: "flag lead not read" if lead is None else f"{us} ahead by {lead:.1f} flags" if lead >= 0.35 else f"{them} ahead by {-lead:.1f} flags" if lead <= -0.35 else "flags level"
@@ -4829,6 +4849,15 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
              + ("It never has a defender on it." if not held else f"At most {held} of {us}'s players {'is' if held == 1 else 'are'} on it at once, and it has a defender on it for {held_s} s.")
              + (f" {us}'s whole team turns on it for {whole_s} s." if whole_s else ""))
     followed = _followed_words(us, them, dict(af[ACCT_H]), ch, moved[ACCT_H])
+    tr = _trade(c, af)
+    if tr["side"] is None: nums = f"not on {us}'s ground 20 s in"
+    else: nums = f"{tr['numbers'][0]} v {tr['numbers'][1]} 20 s in, " + {TRADE_SIDES[0]: "nobody on it", TRADE_SIDES[1]: f"{tr['numbers'][0] - tr['numbers'][1]} up on its defenders", TRADE_SIDES[2]: "even",
+                                                                        TRADE_SIDES[3]: f"outnumbered by {tr['numbers'][1] - tr['numbers'][0]}"}[tr["side"]]
+    got = ("takes no NPC" if not tr["npcs"] else f"takes {tr['npcs']} NPC{'s' if tr['npcs'] != 1 else ''} ({tr['pit_npcs'] or 'none'} of the pit)") + (", kills no defender" if not tr["kills"] else f", kills {_n_players(tr['kills'])} of the defence")
+    flags = "the match ends inside them" if af[ACCT_H]["ended"] else "flag lead not read" if tr["flags"] is None else "the flag lead does not move" if abs(tr["flags"]) < 0.005 else f"the flag lead moves {abs(tr['flags']):.2f} flags to {them if tr['flags'] > 0 else us}"
+    trade = (f"The trade, in the {ACCT_H} s from the telling ({them}'s split {nums}): on the split {them} {got} and loses {'nobody' if not tr['lost'] else _n_players(tr['lost'])}; "
+             f"away from it {them} loses {'nobody' if not tr['away_deaths'][0] else _n_players(tr['away_deaths'][0])} and {us} {'nobody' if not tr['away_deaths'][1] else _n_players(tr['away_deaths'][1])}, "
+             f"{flags}, boosts {them} {tr['boosts'][0]}, {us} {tr['boosts'][1]}.")
     price = _price_words(us, moved[ACCT_H], ch["before"], "this split")
     if moved[ACCT_H]["still"] and held: price = price[:-1] + f", though it kept up to {held} of {us}'s players on it for {held_s} s."
     # like spots: each answer 20 s in, at the same position, as the flag cards read theirs (`Scenario.read`): a reading, not advice
@@ -4857,12 +4886,12 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
             test_line = (f"On unseen matches, for {c['scenario'][0].lower() + c['scenario'][1:]}: teams whose answer matched clear advice against those whose answer did not, {t_['v']['effect']:+.1f} win points "
                          f"({t_['v']['range'][0]:+.1f} to {t_['v']['range'][1]:+.1f}); " + ("the similar spots hold as advice." if t_["holds"] else "no gain shown, so the similar spots are a reading, not advice."))
     return {"id": c["id"], "kind": "split", "rid": c["rid"], "t": told, "t1": s["end"], "team": us, "by": them, "sid": c["sid"],
-           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "followed": followed, "price": price or None, "similar": similar, "tested": test_line},
+           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "trade": trade, "followed": followed, "price": price or None, "similar": similar, "tested": test_line},
            "chance": ch, "moved": moved, "hard": {H: {k: af[H][k] for k in ("deaths", "npcs", "boosts", "lead_change", "ended")} for H in HORIZONS},
            "size": len(who) or s["size"], "players": who, "answer": {str(r_): list(_split_answer(s, r_)) for r_ in SPLIT_READS}, "defenders": list(names),
            "took": {"pit_npcs": pitn, "npcs": dict(npcs), "lord_damage": round(lord)}, "split_deaths": len(sd), "defender_deaths": len(dd), "lasted": s["end"] - told,
            "in_window": {"pit_npcs": c["pit"][int(ACCT_H)], "npcs": c["any_npc"][int(ACCT_H)], "lord_damage": round(c["lord"][int(ACCT_H)]), "split_deaths": c["split_dies"][int(ACCT_H)], "defender_deaths": c["defender_dies"][int(ACCT_H)]},      # the same, inside the 180 s the chance is read over
-           "held": {"players": held, "s": held_s}, "similar": sim, "tested": None if t_ is None else {"verdict": (t_.get("v") or {}).get("verdict", "too few to call"), "holds": bool(t_.get("holds"))}}
+           "held": {"players": held, "s": held_s}, "trade": tr, "similar": sim, "tested": None if t_ is None else {"verdict": (t_.get("v") or {}).get("verdict", "too few to call"), "holds": bool(t_.get("holds"))}}
 
 
 def split_accounts(D, M, B, test=True):
@@ -4996,7 +5025,7 @@ def accounts(D, M, B, test=True):
     split is sent against, the team that pushes) and `by` (the team that split or pushed), `lines` (its sentences by name, in the order they are
     printed; `price`, `similar` and `tested` can be None), `chance` ({team, at_0, before, pre, after: {seconds on: %}}), `moved` ({seconds on:
     {points, ended, parts, quiet, still}}: the stand-in's change and what it was made of), `hard` (the hard results at each second read), and the
-    facts of its kind as numbers and names (a split: size, players, answer at each read, defenders, took, split_deaths, defender_deaths, lasted, in_window, held,
+    facts of its kind as numbers and names (a split: size, players, answer at each read, defenders, took, split_deaths, defender_deaths, lasted, in_window, held, trade,
     similar, tested; a push: who, pushers, flagger, flagger_was, helped, stopped, flag_in, late, carrier_died, lasted; an opening: teams, matchup,
     meet). Every sentence is the engine's own: the exporter keeps it word for word."""
     SA, sk_s, like = split_accounts(D, M, B, test)
@@ -5129,6 +5158,29 @@ def accounts_report(path, which="f1", out_json=None):
                                                         "change": float(np.mean([x["v"] for x in V])), "range": [lo, hi]}
         word = "up" if lo > 0 else "down" if hi < 0 else "not clear"
         pr(f"     {label:74} {len(V):5}  {o['started at']:9.0f}%  {fm(o['the 60 s before'], '{:+.1f}'):>11}  {o['change']:+10.1f} ({lo:+.1f} to {hi:+.1f})  {word}" + ("   (under the floor)" if len(V) < MIN_PLAYS or o["matches"] < MIN_MATCHES else ""))
+    # 3. a split as a trade, by the numbers on it (his reading of 2026-11-30, `_trade`): from the side of the team that sends it
+    pr(f"\n\n3. A split as a trade, by the numbers on it {SPLIT_READS[0]} s in, for the team that sends it, over the {ACCT_H} s from its telling (his reading, 2026-11-30: it depends who splits, for how long and who")
+    pr("   defends; a split a player up on its defenders should take NPCs or kills at a cost in flags or deaths elsewhere; an even split is at its best where it takes them and loses nothing elsewhere).")
+    pr("   Took = an NPC of any kind or a defender killed; away = everywhere but the split: deaths that are neither the split's nor its defenders', the flag lead, boosts; took and lost nothing away =")
+    pr(f"   it took an NPC or a kill and its team lost no player away from it, not {TRADE_FLAGS} of a flag or more of lead, and no more boosts than it got. A description: who splits, and into what, follows the spot.")
+    pr(f"     {'':44} {'cases':>5} {'matches':>7}  {'took':>5}  {'pit NPC':>7}  {'lost one on it':>14}  {'own deaths away':>15}  {'their deaths away':>17}  {'flags':>6}  {'boosts':>6}  {'took, lost nothing away':>23}  {'win points, ' + ACCT_H + ' s on':>30}")
+    res["trade"] = {}
+    for size, pick in (("One player on their ground", lambda r: r["trade"]["side"] and r["trade"]["numbers"][0] == 1), ("Two or more on their ground", lambda r: r["trade"]["side"] and r["trade"]["numbers"][0] >= 2)):
+        pr(f"     {size}")
+        for side in TRADE_SIDES:
+            X = [r for r in SP if pick(r) and r["trade"]["side"] == side]
+            if not X: continue
+            if len(X) < 5: pr(f"       {side:42} {len(X):5}  too few"); continue
+            T = [r["trade"] for r in X]; L = [t for t in T if t["clean"] is not None]
+            V = [{"rid": r["rid"], "v": -r["moved"][ACCT_H]["points"]} for r in X if ACCT_H in r["moved"]]
+            lo, hi = _one_range(V, "v") if len(V) >= 5 else (None, None)
+            fl = [t["flags"] for t in T if t["flags"] is not None]
+            o = res["trade"][f"{size}, {side}"] = {"splits": len(X), "matches": len({r["rid"] for r in X}), "took": 100 * float(np.mean([t["took"] for t in T])), "took a pit NPC": 100 * float(np.mean([t["pit_npcs"] > 0 for t in T])),
+                                                  "lost one on it": 100 * float(np.mean([t["lost"] > 0 for t in T])), "own deaths away": float(np.mean([t["away_deaths"][0] for t in T])),
+                                                  "their deaths away": float(np.mean([t["away_deaths"][1] for t in T])), "flags": float(np.mean(fl)) if fl else None, "boosts": float(np.mean([t["boosts"][0] - t["boosts"][1] for t in T])),
+                                                  "took and lost nothing away": 100 * float(np.mean([t["clean"] for t in L])) if L else None, "win points": float(np.mean([x["v"] for x in V])) if V else None, "range": [lo, hi]}
+            pr(f"       {side:42} {len(X):5} {o['matches']:7}  {o['took']:4.0f}%  {o['took a pit NPC']:6.0f}%  {o['lost one on it']:13.0f}%  {o['own deaths away']:15.2f}  {o['their deaths away']:17.2f}  {fm(o['flags'], '{:+.2f}'):>6}  {o['boosts']:+6.2f}  "
+               f"{fm(o['took and lost nothing away'], '{:.0f}%'):>23}  " + ("" if lo is None else f"{o['win points']:+10.1f} ({lo:+.1f} to {hi:+.1f})") + ("   (under the floor)" if len(X) < MIN_PLAYS or o["matches"] < MIN_MATCHES else ""))
     if out_json: json.dump(res, open(out_json, "w"), ensure_ascii=False, indent=1, default=float)
     return res
 

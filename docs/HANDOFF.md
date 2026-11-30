@@ -48,7 +48,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 - The counted list is its own file, not `batches.json` (the win model's list: 81 counted matches are in no batch).
 - `data/model/prices_model/` (the last run's second-price files) is removed: the report would print them as current.
 - Sixteen machines read, six run the reports. Nothing was copied from the trial to main: no reading moved.
-- Sentences: an account reads 180 s on, as a card; a price part under 0.05 points is unsaid; "hardly moved" is under 1 point.
+- Sentences: an account reads 180 s on, as a card; a price part under 0.05 points is unsaid; "hardly moved" is under 1 point; a split "lost flags elsewhere" from 0.35 of a flag.
 
 ## Open for Denning
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,

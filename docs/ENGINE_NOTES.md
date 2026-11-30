@@ -682,6 +682,24 @@ index pointing here. Read the section for a reading before changing it, and keep
   a split or a push as such (their windows move it no more than any window does); it prices what happened over the
   whole map in those seconds, registers a split's deaths and a stopped flag, and does not show a pit NPC taken as a
   loss to the team that lost it. The full set is read at round 1's checkpoint; none of it is advice.
+  A split as a trade (his reading of 2026-11-30, 14:29, to the question whether a team that loses a pit NPC to a
+  split is on average no worse off: "It does not match my sense of the game in the aspect that it is very
+  generalized. It depends who splits, for how long, who defends"; a split 3 v 2 he expects to take NPCs or kills "at
+  the cost of flags/deaths elsewhere"; for 3 v 3 "a truly optimal split would be one that takes NPCs/kills whilst
+  losing nothing (e.g. flags, boosts, deaths) elsewhere"; his words are tactics line `S42`; no ruling number was
+  taken on this lane's branch, the register being open on other branches). Built as `_trade`, the account's trade
+  line and section 3 of the report, from the side of the team that sends the split, inside the 180 s the chance is
+  read over: the numbers on it 20 s in (nobody on it, up on its defenders, even, outnumbered), what it took and
+  lost on the split, and what each team lost away from it (deaths that are neither the split's nor its
+  defenders', the flag lead, boosts); "took and lost nothing away" is an NPC or a kill with no death away, the flag
+  lead not down `TRADE_FLAGS` (0.35) or more and no more boosts to the other team. On the development set, two or
+  more on their ground: up on its defenders (107 splits, 46 matches) took an NPC or a kill in 57% (a pit NPC in
+  28%), lost one on it in 31%, deaths away 0.83 of its own to 0.93 of theirs, flags +0.05, took and lost nothing
+  away 22%, win points -1.3 (-4.6 to +1.6); even (75, 34): 45% (13%), 16%, 0.55 to 0.79, flags -0.28, 17%, -2.7
+  (-6.0 to +0.2); outnumbered (35, 26): 31%, 40% lost one, +1.5 (-1.7 to +5.7). As it reads there: a split a
+  player up does take more than an even one, as he expects; the cost elsewhere he expects of it does not show on
+  average, and it is the even split that is behind on flags. A description on 79 matches, set level on nothing
+  (who splits, and into what, follows the spot): the full set at the checkpoint, and no verdict is built on it.
   Claude's drafts, his to overrule: `ACCT_H` 180 s, as the flag cards (60 and 90 s ride along on the record);
   `MOVE_MIN` 0.05 (a smaller share is not said); `QUIET` one point; `ALONG_MAX` six stretches said one by one; the
   morale note said short on every account. Not built here (other lanes' files): `accounts` is not yet a report of
