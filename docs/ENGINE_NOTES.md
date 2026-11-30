@@ -518,6 +518,11 @@ index pointing here. Read the section for a reading before changing it, and keep
   decisions with a state (43 of 1,028 flag plays, 33 numbers, 10 boost) in 34 of 82 matches, by 0.31 at the middle and 0.49 at most; 636 of 6,933
   plays hold some flag-lead figure that moves; beside those, 5 plays change a test on the flag lead (4 of them `met`); 323 Classic rows pass. It moves
   the cards' matching, so it needs a trial and the cards written again.
+- The card's head, the sixth pass of words (2026-11-29, toward midnight; `bundle-4` 13e7c21; R-891). A boost a cap about to land takes away names the team
+  whose cap it is, "(lost to Team's cap)": with two caps about to land "that cap" read as the last named, the holder's own (HC v Team 10:23, "Team caps
+  1 s later, HC caps 4 s later": Opus's late test). `_substance` reads both forms as the words before, so no card asks to be marked again for it. On
+  main: the nine heads that carried the clause, taken from `cases.py cards` on the development set's read (a head holds nothing of the similar spots);
+  every figure, id, `changed` and `gone` of the file as the full read at 6de1048 wrote them.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
@@ -889,6 +894,15 @@ index pointing here. Read the section for a reading before changing it, and keep
   - At (c), with the old kinds: the old engine's measurements come off `knowledge/tactics.md` (the **Claude:** lines and figures measured by
     the old engine, such as "measured on 133 matches"); every **Denning:** line is untouched, a lesson of a match review with its match tags
     stays, and a line id (`F1`, `S18`) which a kept module or a kept card still cites is kept. He is told how many lines go, before they go.
+- **SPEC.md and METHODS.md replaced before the merge (R-891, 2026-11-29; Opus's drafts of 2026-11-28, checked by Fable).** They describe the engine of
+  `bundle-4`; "[until (c)]" marks what goes when the old kinds are retired. The check: every file and command named exists on the branch; every ruling
+  cited is in the register and says what it is cited for (two moved: the call's 20 to 30 s is R-294, the confidence R-497); the counts against the
+  third trial's files (sixty held-out tests, seventeen reports, 82 development matches). Brought up to date, the drafts being older than R-859 to R-890:
+  the counting line at 6 September with three games as tests only (they said 1 September, 564 counted and 471 fitted), when the match is over, a spike
+  thrown at 300, Deep Wound in the sum and its removal, one count of faults, the Sum's words, the trial as the full run, `add_batch`'s default, family
+  4 as ruled, the cards' times (R-886, R-890). The two "[Fable: check]" points are settled as "at (c)": which old models stay, whether Discovery
+  resumes. METHODS keeps "Answer exemplars", "Roles and positions", "Kills and timing" and "Monks, mesmers and comms" word for word (compared).
+  Neither file is changed on the branch, so the merge takes main's; a `.md` is in no cache key.
 
 ### 35. The readability test
 - Before an engine change ships, a fresh session that has not seen the build reads `knowledge/model.md` alone and must
@@ -2032,6 +2046,36 @@ index pointing here. Read the section for a reading before changing it, and keep
   8,913 deaths through the new words, every head agreeing with its lines, every one of 8,294 sums adding up within 2 (4,622 say overkill, 1,083 that
   the parts reach nought early, 2,526 something not recorded); the three games' rows from it the same as from the development set. The report files
   were not made again: no play differs and no report's code changed.
+- The words of Opus's late readability test of 2026-11-29, the sixth pass, at his word (R-891; `bundle-4` 13e7c21; no reading moved). (a) **Where the
+  parts in the record leave him.** A Sum with parts the replay did not record carries no overkill, so its "saved" and "not enough" had no figure to be
+  checked against (RACK v hdm 5:20, 6:15, 7:07). `saves`, `prot_would` and `interrupt_saves` walk the sum without stopping at nought and count a save
+  against where that walk ends: under nought, a save had to make up more than that; at or above it (as far as WOULD_BALANCE: what killed him is not
+  all in the record), it has to leave him with more at the end; and either way keep him above nought from the second it lands. The Sum says which,
+  only on a death with a verdict told (`death_lines`, its last step): "On the parts it did record he ends 17 under nought: a save had to make up
+  more than 17, and keep him above nought from the second it lands." (6:15, where Shielding Hands' 17 is not enough and 34 saves), "... ends 20
+  above nought, so what killed him is not all in the record: a save is counted where it leaves him with more than that at the end, and above nought
+  from the second it lands." (5:20), and within UNSEEN_SLACK of nought "at nought with nothing to spare". The first wording tried ("whatever is
+  stopped, or healed while he had health missing, is counted as a save") was wrong on five deaths of the full set: a walk can go under nought in
+  its last third of a second and come back (hook's Warrior, d93289f2 9:43: 17 stopped is not enough beside "9 above nought"), and a prot's gain
+  can be lost to a later heal that no longer fits (Apes's 8 Monk, ce2082b0 16:36). (b) **A line's reason
+  names what its Sum names** (Men v Crew 27:20): where the Sum names health the replay did not record and no overkill, "the replay did not record 37
+  of the health he got back, so by the replay's record he was at nought before the second he died". (c) **The damage not recorded is said so that the
+  line adds up** (`_unseen_parts`): from the parts as they are said, where the walk's own figure lies within UNSEEN_SLACK of them (Men v NwAy 12:06:
+  42, not 41); where that is nought nothing is said. What is set against WOULD_BALANCE stays the walk's own figure (`raw`), and a walk that ends at 60
+  when rounded is given the damage reason: BcS's 7 Monk (2c764dac, 11:16) said "at nought before the second he died" beside a Sum of 60 not
+  recorded, a fault of the words found here. And a Sum whose walk stood at nought, not under it, before the death said nothing of it beside the
+  lines' "at nought before the second he died" (Fun's 8 Monk, 94d74d87 7:28): it says "By these parts he is at nought before the second he died:
+  the replay missed health he still had." (4 Sums of the full set). The rows' `about` and the Game review's guide say (a). Development set against 6de1048: the plays file
+  byte for byte, 323 Classic rows; of its 1,511 deaths 281 change in words: 212 Sums say where the parts leave him (181 above nought, 15 at it, 16
+  under), 83 say the damage not recorded a point or two differently, 34 lines follow their Sum's figure, 30 name the health not recorded, 2 are the
+  line above; every one of the 711 "not told" reasons agrees with its Sum. The plays and the Classic rows were checked again on the last wording.
+  Every death of all 524 matches read, through the new words in the chat (no plays file made): 8,913 deaths, no error; 1,303 Sums say where the
+  parts leave him (1,127 above nought, 92 at it, 84 under); every one of the 4,939 "not told" reasons agrees with its Sum; 8,276 Sums add up
+  exactly and 8 are a point out with nothing said (rounding). The exporter's table of line kinds is untouched: no new kind of line.
+  **Found, a reading, not changed (for family 4's bundled change, R-889):** a missed heal is judged at the monk's first chance only (`saves`: later
+  starts are tried only where the first one saves). Where the player had no health missing at that second the heal takes nothing and the line reads
+  "not enough on its own", though a later cast would have saved him: hook's Ranger (9d84b1e6, 21:07), Signet of Rejuvenation's 63 beside a Patient
+  Spirit that saves "if cast within 10.7 s". How many such lines there are is not counted.
 
 ### 40. The TQs
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")

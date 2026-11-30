@@ -11,55 +11,55 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > check out `bundle-4` in a second worktree, then carry on with "Next".
 > (If the clone leaves `bundle-4` untracked: `git fetch --depth=50 origin bundle-4:refs/remotes/origin/bundle-4`.)
 
-## State (2026-11-29, midnight: rulings to R-890; THE READABILITY TEST PASSES (Opus, late night); `bundle-4` 6de1048)
-- Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
-  521 MATCHES COUNT ON THE BRANCH (R-864; 564 on main until the merge), three earlier games are tests only (R-866);
-  475 of the trained are left. Baseline `baseline-2026-11-15`. R-570 holds. The third trial held (0ed4b7f); since it,
-  words only (to 6de1048), checked on a full read: 524 matches, 0 errors, the digest the same on all 524 (30,997
-  plays), 323 Classic rows pass. Main holds that read's 63 Flag advice cards and the three games' rows.
-- Opus's late test (`docs/opus/readability-2026-11-29-late.md`) passes. Four small faults in the words, NOT fixed:
-  a Sum with parts "not recorded" gives no figure for its verdicts (RACK v hdm 5:20, 6:15, 7:07, 7:44); Men v Crew
-  27:20, a line's reason against its Sum; Men v NwAy 12:06, 42 as 41; HC v Team 10:23, "that cap" after two caps.
-- Fable's review of what the merge needs (no engine file touched; CHANGELOG, midnight). Holds: the merge on paper
-  (main 7cd5096) gives the two known conflicts only and leaves `docs/`, `knowledge/` and the site as main's; main's
-  `data/skills.json` (the pull of 29 November) moves no play; the exporter to fae6b19, no fault; his list (R-398)
-  done as far as it can be before the rebuild (notes 38). Not done: "Next" 1 and 2.
-- Not in place, at his word (R-889): the flag tally fix (R-408; notes 22, its last item). R-890: he is not sure 60 s
-  and 120 s are the right times for a card (R-887): chosen from a check first (REDESIGN.md, "Family 4").
+## State (2026-11-30, 00:10: rulings to R-891; SIXTH PASS OF WORDS DONE, `bundle-4` 13e7c21; SPEC AND METHODS IN PLACE)
+- Main's engine is unchanged. Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322). 521 MATCHES
+  COUNT ON THE BRANCH (R-864; 564 on main until the merge), three earlier games are tests only (R-866); 475 of the
+  trained are left. Baseline `baseline-2026-11-15`. R-570 holds. The third trial held (0ed4b7f); since it, words only.
+  The last full read is at 6de1048 (524 matches, the digest the same on all, 30,997 plays).
+- The sixth pass (R-891; notes 44 and 22, their last items): the four faults of Opus's late test. A Sum with parts the
+  replay did not record says where the parts in the record leave him and what a save is counted against; a line's
+  reason names the health its Sum names; the damage not recorded is said so the line adds up; a boost lost to a cap
+  names the cap's team. Checked: the development set's plays byte for byte against 6de1048, 323 Classic rows; every
+  death of all 524 matches through the new words (8,913, no error). On main: the three games' rows (6 of 44 in new
+  words, engine 13e7c21), nine card heads (the file's figures are the full read's at 6de1048), the guide; both views
+  opened in a browser. The exporter needs no change (no new kind of line, no pattern on a card's head).
+- `docs/SPEC.md` and `METHODS.md` are Opus's drafts, checked and brought up to R-890 (notes 34): the engine of
+  `bundle-4`; "[until (c)]" lines go at (c). Neither is changed on the branch: the merge takes main's.
+- The merge on paper gives the two known conflicts only; his list (R-398) is done as far as it can be before the
+  rebuild (notes 38). Found, readings, NOT in place, for family 4's change (R-889): the flag tally counts one runner
+  twice (R-408; notes 22); a missed heal is judged at the monk's first chance only (notes 44, its last item).
+  R-890: the times a card is read at (60, 90 or 120 s) are chosen from a check first (REDESIGN.md, "Family 4").
 
 ## Next
-1. Opus: `match-report` (fae6b19) no longer merges into main cleanly (the Mechanics tab came off): one conflict, the
-   routes line of `assets/js/app.js` (keep `report: renderReport`, no `knowledge:` route). Rebase it on main; it goes
-   to main with the merge (R-846). `reports` (0951ca1) is of fd84362: the exporter again on the rebuild's plays file.
-2. Fable, a session of its own: Opus's `spec-draft.md` and `methods-draft.md`, NOT checked and older than R-859 to
-   R-866 (both say 1 September). Before the merge by the plan (REDESIGN step 7) unless he moves it ("Open" 1).
-   The four small faults above: now, or at family 4's test ("Open" 2).
+1. Done by Opus (2026-11-29, 23:10): `match-report` rebased on main (5d9771f), no conflict left (tried again here
+   on paper against this main). It goes to main with the merge (R-846); rebased again only if main changes `app.js`,
+   `home.js` or `app.css` first. `reports` (0951ca1) is of fd84362: the exporter again on the rebuild's plays file.
+2. He says whether the merge is ready (R-886), and whether Opus reads the sixth pass's words first ("Open" 1).
 3. The merge only at his explicit word (two conflicts, `CLAUDE.md` and `data/model/flag_cards.json`: keep main's);
    then one Train batch (he starts it: `add_batch` SET TO NO, its default is yes; `trial` no; hours).
 4. The rebuild read with him (side by side; the old kinds on 475 trained matches against "before" on 506: say so;
    which prices are kept, R-858; Run again spot by spot, R-856). Then (c), the old kinds retired (section 37;
    `pages_off.py`): which old node models stay, whether Discovery resumes, the model page, DEFINITIONS' two lists,
-   the old engine's measurements off the tactics page (R-873: say how many lines first); with it the leftovers
-   (`assets/js/pages/meta.js`, `templates.js`, `data/model/lord_gvg.json`, README's pull date, REDESIGN's status
-   line). Then the archive branch (R-865), Node 24 actions (one small run), the faster runs (R-872). The other
-   drafts in `docs/opus/` gate nothing. His to delete: branches `mechanics-off`, `wiki-on-builds` (both merged).
-5. Family 4, one bundled change and one rebuild (R-889; REDESIGN.md, "Family 4"): the tally fix, the cards' times
-   once checked (R-890: what followed recorded every 30 s first), the readings held over. On a small set (count its
-   games of each plan on each hall first); full reads at checkpoints; a readability test of its own after it.
+   the old engine's measurements off the tactics page (R-873: say how many lines first), SPEC's and METHODS'
+   "[until (c)]" lines; with it the leftovers (`assets/js/pages/meta.js`, `templates.js`, `data/model/lord_gvg.json`,
+   README's pull date, REDESIGN's status line). Then the archive branch (R-865), Node 24 actions (one small run), the
+   faster runs (R-872). The other drafts in `docs/opus/` (short `CLAUDE.md`, register, notes 44, definitions) gate
+   nothing. His to delete: branches `mechanics-off`, `wiki-on-builds` (both merged).
+5. Family 4, one bundled change and one rebuild (R-889; REDESIGN.md, "Family 4"): the readings held over, the cards'
+   times once checked (R-890). On a small set (count its games of each plan on each hall first); its own test after.
 
-## Open for Denning (put to him 2026-11-29, midnight)
-- 1. SPEC and METHODS: checked and placed before the merge, as the plan has it, or once, at (c), when the old kinds
-  go? Claude: once, at (c) (one check, not two; `CLAUDE.md` already says SPEC describes the old engine until then).
-- 2. The four small word faults: a sixth pass now, or left to the test after family 4 (R-889)? Claude: left.
-- 3. Whether the merge is ready (R-886): his to say, once Opus has rebased `match-report`. No marking before the
-  rebuild (45 of 61 cards ask to be marked again; the execution rows read in new words).
-- Held for family 4 (R-889), not built: the tally fix; the cards' times; the four readings for want of a record
-  (REDESIGN.md, "Family 4"). Family 4 and the halls are ruled (R-874 to R-882), not built. After the rebuild, at
-  every batch's report: REDESIGN.md, "What waits" (R-867).
+## Open for Denning (put to him 2026-11-30, 00:10)
+- 1. A narrow read by Opus of the sixth pass's words (6 rows, 9 card heads, two sentences of the guides; no run of
+  the engine) before the merge, or none? Claude: none is needed; if wanted, a short Opus chat.
+- 2. Whether the merge is ready (R-886): his to say; nothing else stands before it. No marking
+  before the rebuild (45 of 61 cards ask to be marked again; the execution rows read in new words).
+- Held for family 4 (R-889), not built: the tally fix; the missed heal at later starts; the cards' times; the four
+  readings for want of a record (REDESIGN.md, "Family 4"; ruled R-874 to R-882). After the rebuild, at every batch's
+  report: REDESIGN.md, "What waits" (R-867).
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
-- "Next" 1 is yours. No further readability test is asked. No longer faults, his word: R-885, R-886, R-888; "flags
-  level" at 옷옷옷옷 v RACK 1:41 (R-889). The exporter: `KINDS` stands; run it again only on the rebuild's plays file.
+- The sixth pass changed no kind of line and no pattern you match: `KINDS` stands. No longer
+  faults: R-885, R-886, R-888, R-889's "flags level". Your SPEC and METHODS drafts are in place; the other four wait.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`. `moments.py` and the

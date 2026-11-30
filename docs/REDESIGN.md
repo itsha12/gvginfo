@@ -287,7 +287,9 @@ of the query tool for a situation with no match (R-845); the definitions of a st
 to the flag tally (the following runner counted twice where his flag lies on the ground: notes section 22, its last
 item, with the two lines and what they move); the cards at 60 s and 120 s in place of 180 s (R-887); who began a cast
 under "Attempted, failed", a line for a player brought back by a resurrection skill, a flag on the record for a sum
-whose parts reach nought before the death, and Deep Wound left on him where no removal was a chance. It is built and
+whose parts reach nought before the death, Deep Wound left on him where no removal was a chance, and a missed heal judged
+at later starts too where the first chance finds him with no health missing (found 2026-11-29: notes section 44, its last
+item). It is built and
 checked on a small set of games (the development set, 82 matches in 7 minutes; first count that set's games of each
 plan on each hall and add games where a plan is thin), full reads only at its checkpoints, and it has a readability
 test of its own, which takes up what the tests of 2026-11-29 left.

@@ -85,8 +85,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   - `docs/ENGINE_NOTES.md`: how each engine reading is built and what it is tested against (index below). Read the
     section for a reading before changing it, and update it in the same session.
   - `docs/SPEC.md`: the engine as it is now (tiers, nodes, decisions, the rules every node follows). Current state
-    only; edits replace text, nothing is appended with a date. (Until the close it describes the engine on main,
-    which `bundle-4` replaces.)
+    only; edits replace text, nothing is appended with a date. (It describes the engine of `bundle-4`, which
+    lands with the merge; its lines marked "[until (c)]" go when the old kinds are retired.)
   - `docs/REDESIGN.md`: the plan for the decision tier (families, scenarios, calls, steps and gates).
   - `docs/RULINGS.md`: Denning's definitions and decisions, numbered R-nnn, never renumbered; new rulings are appended
     with the next number. A ruling overrides Claude's reasoning. Cite the number, don't re-litigate. Search it; never
