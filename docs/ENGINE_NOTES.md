@@ -1176,8 +1176,16 @@ index pointing here. Read the section for a reading before changing it, and keep
   `setup-node`); "Fetch replays" with nothing requested passed (run 46454032929: 24 s, "Stored 0 new replays", runner 2.338.2, no warning).
   On `train-batch.yml` too, the same day (R-895: his word, both changes in one run to save a run), NOT RUN: a trial runs the families job
   only, so its `shard` to `finish` jobs (where the artifacts are joined by pattern) are tried by a full run alone, and that run is also the
-  first of the retirement's change to those jobs. Told apart by the failing step: a `uses:` step is the versions, a script the retirement. The first push from a `checkout@v7`
-  checkout will be the next "Update matches", "Sync" or "Update skills" run that has something to commit: look at it.
+  first of the retirement's change to those jobs. Told apart by the failing step: a `uses:` step is the versions, a script the retirement.
+  **That run (46456134219 on main c225144, 2026-11-30, 10:56 to 12:02 Eastern, started by Claude at his word, R-896): every one of 31 jobs
+  passed**, 66 min against the rebuild's 82 (the old stages gone), no annotation, no Node 20 warning (one note inside `download-artifact@v8`
+  itself, Node's `Buffer()` deprecation: its own, nothing of ours). The gates: 524 matches compared, 30,997 plays, plays differ in 0 matches
+  and moments in 0; 323 Classic rows pass; 15 truths hold; the sixty held-out tests' tally as at the rebuild on both prices (14, 25, 1, 20 and
+  11, 28, 1, 20). Committed by the run: 0cbc700 (33 files: the report, the cases on both prices, the deaths model, `knowledge/model.md`), which
+  is also the first push from a `checkout@v7` checkout, and it worked. **Timings, for the faster runs:** `fetch` 1 min; sixteen `shard` jobs 1
+  to 2 min each; seven `tables` 3 to 4; `prepare` 9.5; the three `part` jobs 2, 3 and 14 (the deaths model); `families` 54 (`moments.py all`
+  1,536 s on 4 cores, the execution report 1,643 s, pressure 611 s, each other report 1 to 2 min); `families_model` 9; `finish` 1. The whole
+  run is as long as `families`, then `families_model`, then `finish`: only the families job's parts are worth making faster.
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
