@@ -292,6 +292,47 @@ checked on a small set of games (the development set, 82 matches in 7 minutes; f
 plan on each hall and add games where a plan is thin), full reads only at its checkpoints, and it has a readability
 test of its own, which takes up what the tests of 2026-11-29 left.
 
+**The times a card is read at are not settled (R-890, amending R-887).** He asked for 60 s and 120 s in place of 180 s,
+then said he is not sure those are the right times and that another, 90 s for one, may be needed. So the times are
+chosen from a check and put to him before any card is written at them. What the third trial's files already show
+(`flag_cases.json` at `bundle-4` cd0fbc4, 521 matches: the gain on unseen matches from following the advice, in win
+points, with its 90% range; 120 s has no figure, its window having been dropped by R-544):
+| The decision | 60 s on | 90 s on | 180 s on |
+|---|---|---|---|
+| Their run, our answer read 15 s after their runner set off | +1.3 (0.5 to 2.2), better | +1.1 (-0.1 to 2.2), no clear difference | +0.5 (-1.5 to 2.3), no clear difference |
+| The same, read at 30 s | +0.6 (-0.7 to 2.1), no clear difference | +1.7 (-0.3 to 3.5), no clear difference | +0.8 (-1.6 to 3.3), no clear difference |
+| Run again, read 15 s after our cap | +1.6 (0.1 to 3.1), better | +2.9 (1.4 to 4.4), better | +3.2 (-0.3 to 6.4), no clear difference |
+| Their boost 30 s away | not read | +5.7 (4.2 to 7.3), better | +6.6 (3.2 to 10.6), better |
+
+Three things show already. The range about doubles from 90 s to 180 s (more of the match has happened that the
+decision did not cause), so 180 s is the weak one, as he felt. 90 s is no worse than 60 s, and for Run again it is the
+clearest of the three. And the better answer itself moves with the time (their run read at 15 s: "a runner sent by
+now" in 800 of 978 clear cases at 60 s, in 488 of 833 at 180 s), so the time chosen changes what a card says, not
+only how sure it is. The check, in family 4's bundled change, on the small set first (Claude's, his to correct):
+1. **Record, do not choose.** What followed is recorded every 30 s from 30 s to 180 s, a record beside the play with no
+   card changed, so that 60, 90, 120 and 150 s can all be set side by side.
+2. **Has the result played out?** For each decision, the priced result over those times: the time after which it
+   stops moving is the earliest settled reading; a time before it shows only the start (the kill a stay was for has
+   not come, their flag is not in yet).
+3. **Is it still the decision's own result?** The held-out test at each time, the gain and its range: a time whose
+   range is so wide that no answer reads better or worse is too late for that decision.
+4. **Does the time change the advice?** The cards whose better answer differs between one time and the next are
+   counted. Where two times agree on nearly every card one of them is spare; where they differ both tell something
+   (the quick gain against the settled one).
+5. **The game's own clocks.** The base res and the boost both run on two minutes (`knowledge/gvg-rules.md`): a window
+   of 120 s holds exactly one base res wherever it starts, and one boost where the stand is held throughout; a window
+   of 60 s or 90 s holds one or none by the second it starts on. Each time is read apart for windows with a base res in
+   them and without: where the answer turns on that, the card says so or the time gives way to 120 s. The flag run's
+   length on the hall (R-436) is read the same way: a time shorter than the run cannot show whether their flag got in.
+6. **His eye.** Six to ten cards he has marked, each with what followed at every time side by side: he says which
+   times tell the play as he saw it.
+
+The rule, set before the figures are seen (a draft, his to correct): a card keeps two times at most, a quick one (the
+earliest at which the held-out test tells the answers apart) and a settled one (the earliest after which the better
+answer no longer changes on nearly every card). 60 s and 120 s stand if they pass; 90 s takes a place if it does
+better. Each family is checked on its own: a plan of family 4 (a turtle, the play for 28:00) is a slower decision than
+the answer to a run, and its times may well be longer.
+
 **The halls with an object have almost no matches.** Recorded matches since 6 September, by hall (903 in
 `data/matches/`; the counted replays are among them): Isle of Solitude 156, Corrupted Isle 144, Isle of Meditation 136,
 Druid's Isle 124, Uncharted Isle 114, Isle of Jade 108, Isle of Weeping Stone 60, Nomad's Isle 27, Imperial Isle 25,

@@ -482,8 +482,8 @@ energy, degen, execution; the last section says where every ruling no other page
   main team stands (R-540).
 - The answer to their run is read at fixed seconds after their runner set off, 15 and 30 s, with their run still
   under way and nobody of ours sent by the read before: a runner sent by now, a double run started, or none yet;
-  what followed is read 60, 90 and 180 s on (R-543, R-544); the cards are to give 60 and 120 s in place of 180 s at some
-  point, not built (R-887); a card's verdict stays as written, at 180 s, for now (R-886). It is never read to the end of their run: a "stay" so
+  what followed is read 60, 90 and 180 s on (R-543, R-544); the cards are to give other times in place of 180 s at some
+  point, 60 and 120 s his wish, the times chosen from a check on the data first, not built (R-887, R-890); a card's verdict stays as written, at 180 s, for now (R-886). It is never read to the end of their run: a "stay" so
   read takes in every run of theirs that came to nothing (R-542). The opening is a different decision (R-541).
 - One clock (R-546): the reads, the windows and the position matched on are all counted from their runner's
   set-off, the second he turned for home (R-498). The page tells a run by the hall's rule (R-461), which can be

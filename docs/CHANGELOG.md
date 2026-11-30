@@ -2,6 +2,15 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-29, midnight (a new chat): Fable's review of what the merge needs; R-890 (the times a card is read at); documents only
+- Opus's late readability test passes on the fifth pass's words (main 7cd5096); four small faults in the words, not fixed (HANDOFF, "State").
+- The merge tried on paper again (main 7cd5096 with `bundle-4` 6de1048): the two known conflicts only (`CLAUDE.md`, `data/model/flag_cards.json`); `docs/`, `knowledge/` and the site come out as main's; the review key, the development set and the hall labels are the same on both.
+- Found: `match-report` (fae6b19) no longer merges into main cleanly, one conflict in the routes line of `assets/js/app.js` since the Mechanics tab came off (Opus's to rebase). Opus's SPEC and METHODS drafts are unchecked and older than R-859 to R-866 (both say 1 September). The Train batch's `add_batch` defaults to yes: the rebuild needs no.
+- Checked, no fault: main's `data/skills.json` (the pull of 29 November) against the branch's: Caltrops' table renamed with the same values, Balthazar's Pendulum's duration put right, neither read into a play; the exporter's changes since 52e354f.
+- Small leftovers named for (c): `assets/js/pages/meta.js` and `templates.js`, `data/model/lord_gvg.json`, README's pull date, REDESIGN's status line; the merged branches `mechanics-off` and `wiki-on-builds` are his to delete.
+- R-890 (amends R-887): he is not sure 60 s and 120 s are the right times for a card; the times are chosen from a check, set out in REDESIGN.md ("Family 4"), with what the third trial's files already show (the range about doubles from 90 s to 180 s; 90 s no worse than 60 s). DEFINITIONS' line replaced.
+- Put to him: SPEC and METHODS before the merge or once at (c); the four word faults now or at family 4's test; whether the merge is ready (R-886).
+
 ## 2026-11-29, night (a new chat): the fifth pass of words, after Opus's night readability test, and a fault in the flag tally found (`bundle-4` 6de1048; no reading changes)
 - The night test does not pass (three quarters clean, words only). His answers: a fifth pass; another Opus test after it; R-888 (a prot that landed and blocked nothing stays under "Success").
 - The two faults the test had not checked, checked first. **A reading fault found: the following runner counted twice in the flag tally** (R-408): a flag lying on the ground has no carrier, so the player about to take it up counted as the following runner too (옷옷옷옷 v RACK 1:41: "flags level" where 옷옷옷옷 is half a flag ahead). Measured with the two-line fix on the development set: the flag lead moves on 86 of 2,628 decisions in 34 of 82 matches, no play gone or new, 5 plays change a test, 323 Classic rows pass. NOT in place (R-889, below).
