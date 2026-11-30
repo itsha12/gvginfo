@@ -2709,8 +2709,35 @@ def say_sum(g):
     # fills him no further than his maximum, his health never falls under nought), so it need not be start + healed - landed (Men v Crew 27:20: 209 + 518 -
     # 715 = 12 beside "49 less": the readability test of 2026-11-29, afternoon)
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    back = g.get("deep_wound_back") or 0
     return (f"Sum: {g['start']} health of {g['max']} at {clk(g['from'])}; {g['landed']} landed ({', '.join(parts)})" + (f"; {st} stopped" if st else "") + (f"; {g['healed']} healed" if g.get("healed") else "")
-            + (f"; {abs(g['unread'])} {'more' if g['unread'] > 0 else 'less'} than the parts give, taken in the order they landed" if g.get("unread") not in (None, 0) else "") + ".")
+            + (f"; {back} given back as Deep Wound ended" if back else "") + _unseen(g) + ".")
+
+
+_over = lambda s_: f"over {s_} s" if s_ >= .1 else "at once"      # "the damage landed over 0.0 s" is "at once"
+
+
+UNSEEN_SLACK = 2                                         # health: the parts are rounded one by one, so a point or two between them is rounding, not a gap
+
+
+def _unseen(g):
+    """What the parts of a sum leave over, in a player's words and so that the line adds up by plain arithmetic (the readability test of 2026-11-29, evening:
+    "49 less than the parts give, taken in the order they landed" beside 209 + 518 - 715 = 12 could not be read). The parts are walked in the order they landed
+    (`ledger`): his health never falls under nought and a heal fills him no further than his maximum. Where the walk ends above his health at the end, the
+    replay did not record that much of the damage he took; where damage landed on health the record did not give him and he lived through it (the walk stood
+    at nought and went on), or the walk ends under his health at the end, it did not record that much of the health he got back. With both said:
+    start + healed + given back + health unseen - landed - damage unseen = his health at the end. A death whose walk ends at nought has nothing left over:
+    what the last hit did beyond his health is overkill, not a gap."""
+    ur = g.get("unread")
+    if ur is None or g.get("start") is None or g.get("end") is None: return ""
+    h = g["end"] - ur                                    # where the walk ended
+    plain = g["start"] + (g.get("healed") or 0) + (g.get("deep_wound_back") or 0) - g["landed"]
+    lived = 0 if (g["end"] == 0 and h == 0) else max(0, h - plain)      # damage that landed on health the record did not give him, before the end
+    if lived <= UNSEEN_SLACK: lived = 0
+    got, took = lived + max(ur, 0), max(-ur, 0)
+    if not got and not took: return ""
+    return ("; the replay did not record " + " and ".join(([f"{got} of the health he got back (regeneration, a weapon set changed or healing it did not see)"] if got else [])
+                                                          + ([f"{took} of the damage he took"] if took else [])))
 
 
 # The fault lines of a death, by how they begin, and the word the head gives each (R-883). The match report's exporter holds the same table
@@ -2791,10 +2818,13 @@ def death_lines(d, trig=None):
             + ([f"had an unknown spell disabled by {q['thief'][0]} at {q['thief'][1]} s; returns at {q['thief'][2]} s"] if q.get("thief") else [])
         said |= {(q["who"], k) for k in list(q.get("hexed") or ()) + [by for by, _ in q.get("disabled") or ()]}
         L.append(f"Disables: {q['who']} " + "; ".join(P) + ". No fault.")
-    gp = [f"{'the ' + by if by else 'an enemy'} stopped {mk}'s {sk}" + (f" with {w}" if w else "") + f" {ba(at)} {start}" for by, w, mk, sk, at in d.get("good") or ()] \
-         + [f"the {q['down_by']} knocked down {q['who']} ({nm(q['down'][1])}) {ba(q['down'][0])} {start}" for q in d.get("monks") or () if q.get("down") and q.get("down_by")]
+    # the other team's player is said with his team, as on the trigger line ("Enemy good play: the Mesmer put the Shadow Shroud on him" on the death of Men's
+    # Mesmer read as the dying player: the readability test of 2026-11-29, evening)
+    foe_ = lambda r: f"{d['by']}'s {r}" if d.get("by") else f"the enemy's {r}"
+    gp = [f"{foe_(by) if by else 'an enemy'} stopped {mk}'s {sk}" + (f" with {w}" if w else "") + f" {ba(at)} {start}" for by, w, mk, sk, at in d.get("good") or ()] \
+         + [f"{foe_(q['down_by'])} knocked down {q['who']} ({nm(q['down'][1])}) {ba(q['down'][0])} {start}" for q in d.get("monks") or () if q.get("down") and q.get("down_by")]
     if d.get("shroud"):                                  # R-849: kept by name, the attack's good play (no enchantment could be cast on him while it was on)
-        who_ = "the " + d["shroud_by"] if d.get("shroud_by") else "an enemy"
+        who_ = foe_(d["shroud_by"]) if d.get("shroud_by") else "an enemy"
         gp.append(f"{who_} put the Shadow Shroud on him" if any("Shadow Shroud" in (x.get("barred") or ()) for x in d["no_chance"])      # its seconds are on the line above
                   else f"{who_} had Shadow Shroud on him from {d['shroud'][0]} s to {d['shroud'][1]} s after {start}: no enchantment could be cast on him")
     if gp: L.append("Enemy good play: " + "; ".join(gp) + ".")      # R-836: the attack's credit, apart from our faults (Rule 18)
@@ -2909,9 +2939,9 @@ def death_lines(d, trig=None):
         L.append("No fault: no monk in range" + (f" (the nearest, {d['nearest'][0]}, at {d['nearest'][1]:,})." if d.get("nearest") else "."))
     elif d.get("too_fast"):
         nt = [x["no_time"] for x in d["no_chance"]]
-        L.append(f"No fault: too fast. The damage landed over {nt[0]['had']} s; the fastest save needed {min(v['need'] for v in nt)} s to see the hit and cast.")
+        L.append(f"No fault: too fast. The damage landed {_over(nt[0]['had'])}; the fastest save needed {min(v['need'] for v in nt)} s to see the hit and cast.")
     else:
-        seen = collections.OrderedDict()
+        seen, fast = collections.OrderedDict(), {}       # fast: {monk: (the seconds the damage landed over, the least his fastest save needed)}
         for x in d["no_chance"]:
             by = mine(x["by"])
             if x.get("busy_on"): k = f"{by} was busy on {mine(x['busy_on'])}, who was under pressure"
@@ -2927,11 +2957,15 @@ def death_lines(d, trig=None):
                 v = x["no_time"]
                 k = (by, "fast" if v["why"] == "fast" else f"he was casting {nm(v['casting'])}" + (f" on the {mine(v['on'])}" if v.get("on") and mine(v["on"]) != by else "") + " as it began and could not land a cast before the death", v)
                 seen.setdefault(k[:2], []).extend(nm(n_) for n_ in x["skills"] if nm(n_) not in seen.get(k[:2], []))
+                if v["why"] == "fast" and v.get("had") is not None and v.get("need") is not None: fast[by] = (v["had"], min(v["need"], fast.get(by, (0, v["need"]))[1]))
                 continue
             else: k = f"{by} was out of energy"
             seen.setdefault(k, None)
         for k, v in seen.items():
-            if isinstance(k, tuple): L.append(f"No fault: {k[0]}'s {', '.join(v[:3])}, in range and ready: " + (f"too fast for {'it' if len(v) == 1 else 'them'}" if k[1] == "fast" else k[1]) + ".")
+            # "too fast" with its seconds, as the line for the whole death gives them (Men v Crew 2:04: a burst of 0.5 s "too fast for them" beside other rows'
+            # "the fastest save needed 0.45 s": the monk's own fastest save needed more than the 0.5 s; the readability test of 2026-11-29, evening)
+            secs = f" (the damage landed {_over(fast[k[0]][0])}; his fastest save needed {fast[k[0]][1]} s to see the hit and cast)" if k[1] == "fast" and k[0] in fast else ""
+            if isinstance(k, tuple): L.append(f"No fault: {k[0]}'s {', '.join(v[:3])}, in range and ready: " + (f"too fast for {'it' if len(v) == 1 else 'them'}{secs}" if k[1] == "fast" else k[1]) + ".")
             else: L.append(f"No fault: {k}.")
     return _head_faults(L)
 

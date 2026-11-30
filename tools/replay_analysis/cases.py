@@ -900,8 +900,37 @@ MORALE_NOTE = "the eight summed, as the game records it: a death is -15, a boost
 PLACE = {0: "at the stand", 1: "at {own}'s footmen", 2: "at {own}'s door", 3: "in {own}'s base", 4: "in {own}'s pit", -1: "at {foe}'s footmen", -2: "at {foe}'s door", -3: "in {foe}'s base", -4: "in {foe}'s pit"}
 CALL_WORDS = {NONE: "holding off (no runner out at {R} s)", SENT: "a runner out by {R} s", DOUBLE: "a double run started by {R} s"}
 DID_WORDS = {NONE: "held off", SENT: "had a runner out", DOUBLE: "had started a double run"}
+def _began(B, m, rid, team, D=None):
+    """A team's chance of winning at 0:00 (0 to 1), by the same prices as the card's own chance and the same figure as the match report's start
+    (`winchance`: the position at the first second of the match's series, which is the two teams' strength and next to nothing else), or the win model's
+    reading at 0:00 for a match it prices. Said beside the chance at the decision, which without it reads as wrong (the readability test of 2026-11-29,
+    evening: Men v Crew 4:01, Crew 8 v 6 with the stand, ahead on flags, Men at -60, and "Crew's chance of winning 32%": Men began the match at 84%).
+    Without the match's series (`D` not given), the position level in everything but strength. None where the prices are not at hand."""
+    if SERIES is not None and rid in SERIES: return _model_at(rid, team, 0)
+    if B is None: return None
+    beta = B[m["fold"]]
+    S = ((D or {}).get("flag_cost") or {}).get(rid, {}).get("series")
+    r = S["rows"][0] if S and S.get("rows") else None
+    if r is None or r[1] is None: return chance(beta, [m["gap"][team]] + [0.0] * (len(SCALE) - 1))
+    lord = (r[8] - r[9]) if r[8] is not None and r[9] is not None else 0.0
+    aggr = (r[10] - r[11]) if r[10] is not None and r[11] is not None else 0.0
+    p = chance(beta, [m["gap"][S["team"]], r[1], r[2] - r[3], r[4] - r[5], r[7] - r[6], lord, aggr])      # as `winchance` reads a row of the series
+    return p if team == S["team"] else 1.0 - p
+
+
+def _began_words(p):
+    return "" if p is None else f" ({100 * p:.0f}% at 0:00)"
+
+
+def runners(C, M):
+    """{(match, team, second): role}: the runner of every flag run a card is written for, by the team that ran and the second he set off (for a card whose
+    own play names no runner of its team: `card`). The match report's exporter builds the same and passes it to `card`."""
+    return {(c["rid"], next(t for t in M[c["rid"]]["teams"] if t != c["team"]), c["clock"]["their_off"]): c["their_runner"]["role"]
+            for c in C if c.get("clock") and (c.get("their_runner") or {}).get("role") and c["clock"].get("their_off") is not None}
+
+
 VERDICT_WORDS = {"right": "the answer the data favours", "wrong": "against what the data favours", "no clear difference": "no clear difference either way", "an unusual spot: no like cases round it": "an unusual spot, no reading"}
-def card(s, i, K, M):
+def card(s, i, K, M, B=None, RUN=None, D=None):
     """One flag decision as sentences a player would use (stage 4; SPEC section 7, the query): the spot, what the
     team did, what followed, and what teams in similar spots got from each answer. The last line is a reading, not
     advice (the held-out test does not yet show a gain spot by spot)."""
@@ -940,8 +969,11 @@ def card(s, i, K, M):
     elif wb is not None: L = [f"{at(k['anchor'])}  {them}'s {tr}, who waits back at his flag spawn from {at(wb)}, takes up a flag at {at(k['their_pick'])} ({c['their']}). {hold}{boost}.{up_}"]
     else: L = [f"{at(k['anchor'])}  {them}'s {tr} sets off for a flag ({c['their']}). {hold}{boost}.{up_}"]
     L.append(f"    The spot: main fight {us} {x[2]:.0f} v {them} {x[3]:.0f} ({up}); {us}'s main team {place(mo[1], us, them)}, {them}'s {place(mo[2], them, us)}; morale {us} {morale_(x[4])}, {them} {morale_(x[5])} ({MORALE_NOTE}); "
-             f"{flags_}; base res in {mo[0]:.0f} s; {us}'s chance of winning {100 * c['p0']:.0f}%.")
+             f"{flags_}; base res in {mo[0]:.0f} s; {us}'s chance of winning {100 * c['p0']:.0f}%{_began_words(_began(B, m, c['rid'], us, D))}.")
     d = _delay(c); who = (c.get("our_runner") or {}).get("role")
+    # a runner who set off after their run was over is no answer to it, so the play names none ("Team sends a runner 47 s later": the readability test of
+    # 2026-11-29, evening); his run is the other team's card, which names him, and the name is taken from there (`RUN`: {(match, team, second): role})
+    if who is None and RUN and k.get("our_off") is not None: who = RUN.get((c["rid"], us, k["our_off"]))
     if d is None or d > 180: did = f"{us} sends nobody in the next three minutes."
     elif d < 0: raise ValueError(f"card {c['id']}: {us}'s runner set off {-d} s before the run he is told to answer (R-460: whoever set off first is sending; jobs.flag_plays)")
     elif k.get("before_cap") is not None: did = f"{us} runs again, its {'second runner' if k['our_double'] else 'runner'} gone before its flag was in" + (" (a double run)" if k["our_double"] else "") + "."
@@ -979,7 +1011,12 @@ def card(s, i, K, M):
     # the second look is taken where nobody was sent by the first: a runner who goes at its own second is "a runner out by 30 s" there, so "still nobody sent"
     # was wrong on his card (the readability test of 2026-11-29: HC's card 2)
     if R != READS[0]: L = [f"    Second look, {R} s in (nobody sent by {READS[0]} s)" + L[-1].strip()[len("Similar spots"):]]
-    return "\n".join(L), {"id": c["id"], "lines": [x.strip() for x in L], "rid": c["rid"], "t": k["anchor"], "team": us, "read": R, "call": c["call"], "unusual": bool(r.get("unusual")), "compared": len(W) >= 2, "advice": r["advice"] if r["clear"] else None, "verdict": r["verdict"], "margin": r["margin"], "range": r["range"], "v180": c["v"]["180"]}
+    # a card with no second look says why where the team had still sent nobody (`read_cases`: their run was over by then; Men v Crew 4:01, the readability
+    # test of 2026-11-29, evening). Where it had sent a runner by the first look there is nothing more to ask, and nothing is said
+    none2 = None
+    if R == READS[0] and (d is None or d > READS[0]) and k["their_end"] <= k["anchor"] + READS[1]:
+        none2 = f"No second look at {READS[1]} s: {them}'s run was over by then (" + (f"its flag in at {at(k['their_end'])}" if tf == "captured" else f"{tf or 'not capped'}, {at(k['their_end'])}") + ")."
+    return "\n".join(L), {"no_second": none2, "id": c["id"], "lines": [x.strip() for x in L], "rid": c["rid"], "t": k["anchor"], "team": us, "read": R, "call": c["call"], "unusual": bool(r.get("unusual")), "compared": len(W) >= 2, "advice": r["advice"] if r["clear"] else None, "verdict": r["verdict"], "margin": r["margin"], "range": r["range"], "v180": c["v"]["180"]}
 
 
 def cards(path, which="f1", out_json=None, site=None):
@@ -994,13 +1031,14 @@ def cards(path, which="f1", out_json=None, site=None):
     if not rids: sys.exit("no such set or match")
     print("Flag decisions as the engine reads them. \"Similar spots\" is a reading, not advice: spot by spot it does not yet hold on unseen matches. Times are match time; the first is the second to go to.")
     res = []
+    RUN = runners(C, M)
     for rid in rids:
         m = M[rid]; L = m.get("length_s")
         rows = sorted(((s.C[i]["clock"]["anchor"], s.C[i]["read"], s.C[i]["team"], name, i) for name, s in S.items() if " after their runner set off" in name or " after our cap" in name
                        for i in range(len(s.C)) if s.C[i]["rid"] == rid))
         print(f"\n\n=== {' v '.join(m['teams'])}, {m['map']}, {m['date']}" + (f", {L // 60}:{L % 60:02d} long" if L else "") + f": https://gvg.report/report/{rid}#map")
         for _, R_, _, name, i in rows:
-            text, rec = card(S[name], i, K, M); print(("\n" if R_ == READS[0] else "") + text); res.append(rec)
+            text, rec = card(S[name], i, K, M, B, RUN, D); print(("\n" if R_ == READS[0] else "") + text + (f"\n    {rec['no_second']}" if rec.get("no_second") else "")); res.append(rec)
         first = [r for r in res if r["rid"] == rid and r["read"] == READS[0]]
         tally = collections.Counter(VERDICT_WORDS.get(r["verdict"], r["verdict"]) for r in first)
         if first: print(f"\n  In this game, at the first look: " + "; ".join(f"{k} {v}" for k, v in tally.most_common()))
@@ -1017,7 +1055,7 @@ def cards(path, which="f1", out_json=None, site=None):
                 if r["rid"] != rid: continue
                 if r["read"] == READS[0]:
                     head, spot, answer, followed, similar = r["lines"]
-                    by[r["id"]] = {"id": r["id"], "t": r["t"], "team": r["team"], "head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "followed": followed, "similar": similar, "second": None,
+                    by[r["id"]] = {"id": r["id"], "t": r["t"], "team": r["team"], "head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "followed": followed, "similar": similar, "second": r.get("no_second"),
                                    "reading": bool(r["compared"] and not r["unusual"]), "verdict": VERDICT_WORDS.get(r["verdict"], r["verdict"])}
                 elif r["id"] in by:                 # the second look with its own verdict: a card's `verdict` is the first look's only, and the two can part
                     by[r["id"]]["second"] = r["lines"][0]; by[r["id"]]["verdict_second"] = VERDICT_WORDS.get(r["verdict"], r["verdict"])
@@ -1027,8 +1065,14 @@ def cards(path, which="f1", out_json=None, site=None):
         json.dump({"about": "The engine's sentence for every answer to a flag run, and every \"run again, or not\", in the games of set " + which + " (tools/replay_analysis/cases.py cards, on the engine branch). The first three lines of a card "
                             "are what happened; the similar-spots line is a reading, not advice (R-538). How to read a card: times are the match clock; the numbers of the main fight are "
                             "each team's main group at the second of the decision, wherever each stands (the places follow), and a runner who is only just setting off is still standing "
-                            "in his; morale is the game's own record, a team's eight players summed (a death by one's own Death Pact Signet "
-                            "carries no death penalty, R-884); the flag lead is in flags; \"(120 cases)\" beside an answer is the number of like cases nearest this spot, in which teams gave "
+                            "in his; a player is said by his role, his profession or build in a word (Air Ele an air elementalist, AoB Derv an Avatar of Balthazar dervish, Mes/A the mesmer who "
+                            "runs flags), with a number where two of a team share it, and a monk by his party slot (Prot is the monk in slot 6, then 7 Monk and 8 Monk; Monk 5 a monk in "
+                            "another slot), with (WoC) where his bar holds Word of Censure; morale is the game's own record, a team's eight players summed (a death by one's own Death Pact Signet "
+                            "carries no death penalty, R-884); the flag lead is a tally in flags (R-408): holding the stand counts as one flag, a team's next flag counts for as much of its run as it has "
+                            "behind it (a flag carried half the way up is half a flag; one dropped or returned counts for less, or nothing), and up to half a flag more while the player "
+                            "for the flag after it is already going back, so the lead moves as flags are carried, dropped and returned, not only at a cap; the chance of winning in brackets "
+                            "is the team's chance at 0:00, as the match report gives it: the two teams' strength and next to nothing else, so a team ahead in the spot can still stand under 50%; a second look "
+                            "is the same question 30 s in, for a team that had still sent nobody, and where there is none for such a team the card says why; \"(120 cases)\" beside an answer is the number of like cases nearest this spot, in which teams gave "
                             "that answer, that its figure is read from; every range in brackets is a 90% range. Shown on Model > Game review > Flag advice; his marks are in flag_card_marks.json."
                             " A card keeps the id it was first written with (`play` is its play now), so his marks stay on it; `changed` says what is told differently from the card he marked, and the page then asks for that card again; `gone` lists the cards he marked that are no longer written.",
                    "generated": datetime.date.today().isoformat(), "engine": eng, "set": which, "games": games}, open(site, "w"), ensure_ascii=False, indent=1, default=float)
@@ -1050,7 +1094,7 @@ def _substance(parts):
     followed = re.sub(r"'s still out at the end of the 180 s \(in later, at ([\d:]+)\)", r"'s in at \1", followed)
     # the morale note of 2026-11-29, afternoon (R-884), is words too: read as the old before the two are compared
     spot = spot.replace(f"({MORALE_NOTE})", "(the eight summed; a death is -15)")
-    spot = re.sub(r"; [^;]*chance of winning \d+%\.?$", "", spot)
+    spot = re.sub(r"; [^;]*chance of winning \d+%( \([^();]*\))?\.?$", "", spot)
     followed = re.sub(r"; [^;]*chance of winning \d+% to \d+% \([-+][\d.]+\)\.?$", "", followed)
     fav = re.search(r"the data favours (a runner out by \d+ s|holding off|.+? over .+?) by [\d.]+ win points", similar)
     look = "the data favours " + fav.group(1) if fav else "no clear difference" if "no clear difference" in similar else "no reading"
@@ -1081,7 +1125,12 @@ def _keep_marks(games, site, marks_file="flag_card_marks.json"):
         for c in g["cards"]:
             m = mk.get(c["id"])
             if not m or not m.get("text"): continue
-            was, now = _substance(m["text"].split(" | ")), _substance([c["head"], c["spot"], c["answer"], c["followed"], c["similar"]])
+            # a card he marked with "sends a runner 47 s later" and the same card now naming that runner ("sends its Monk 5 (WoC) 47 s later") tell one thing:
+            # the name is words, and the card is not asked for again on its account
+            mt = m["text"].split(" | ")
+            x_ = re.match(r"(The answer: .+? sends) a runner (\d+ s later.*)$", mt[2]) if len(mt) > 2 else None
+            if x_ and re.match(re.escape(x_[1]) + r" its .+? " + re.escape(x_[2]) + "$", c["answer"]): mt[2] = c["answer"]
+            was, now = _substance(mt), _substance([c["head"], c["spot"], c["answer"], c["followed"], c["similar"]])
             diff = []
             if was["what happened"] != now["what happened"]: diff.append("what happened is told differently")
             if was["the reading"] != now["the reading"]: diff.append(f"the reading at the first look was \"{was['the reading']}\" and is now \"{now['the reading']}\"")
@@ -1625,7 +1674,7 @@ def numbers_cards(path, which="f1", site=None):
                 flags_ = f"{us} ahead on flags by {x[0]:.1f}" if x[0] >= 0.35 else f"{them} ahead on flags by {-x[0]:.1f}" if x[0] <= -0.35 else "flags level"
                 mo = lambda v: "no death penalty or boost" if v == 0 else f"{v:+.0f}"
                 spot = (f"The spot: {us}'s main team {place(x[9], us, them)}, {them}'s {place(x[10], them, us)}; dead {us} {c['dead'][0]}, {them} {c['dead'][1]}; morale {us} {mo(x[4])}, {them} {mo(x[5])} "
-                        f"({MORALE_NOTE}); {flags_}; {us}'s chance of winning {100 * c['p0']:.0f}%.")
+                        f"({MORALE_NOTE}); {flags_}; {us}'s chance of winning {100 * c['p0']:.0f}%{_began_words(_began(B, m, rid, us, D))}.")
                 answer = f"The call: 20 s in, {us} {NUM_DID[c['call']]}" + ("" if c["later"] in (None, c["call"]) else f"; 60 s in, it {NUM_DID[c['later']]}") + "."
                 res_ = "; ".join(f"{(us if w == 'own' else them)}'s {role} is resurrected {sec} s in" for sec, w, role in c["res_all"][:3])
                 followed = (f"What followed, 180 s on: deaths {us} {h['deaths'][0]}, {them} {h['deaths'][1]}; NPCs lost {us} {h['npcs'][0]}, {them} {h['npcs'][1]}; " + (f"{res_}; " if res_ else "") +
