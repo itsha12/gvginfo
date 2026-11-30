@@ -473,9 +473,18 @@ body.rp-clean .rp-lone-d > summary h3::after, body.rp-clean .rp-rest { display: 
 .rp-mk { border-top: 1px dashed var(--line); margin: .6rem 0 .2rem; padding: .5rem 0 .2rem; max-width: 95ch; }
 .rp-rest .rp-mk { margin: .1rem 0 .8rem 1.2rem; }
 .rp-mk-opts { display: flex; flex-wrap: wrap; gap: .3rem; margin: .2rem 0 .35rem; }
-.rp-mk-o { border: 1px solid var(--line); padding: .1rem .55rem; font-size: .84rem; cursor: pointer; user-select: none; }
-.rp-mk-o input { display: none; }
-.rp-mk-o.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+/* the grade and read buttons, as on the Game review (review.js): green Classic, amber Visible, red Weak, blue No decision */
+.rp-mk .rv-g { --c: #666; display: inline-block; border: 2px solid var(--c); color: var(--c); background: #fff; font-weight: 600; font-size: .82rem; padding: .2rem .55rem; cursor: pointer; white-space: nowrap; user-select: none; }
+.rp-mk .rv-g.on { background: var(--c); color: #fff; }
+.rp-mk .rv-g-classic { --c: #1c7c3c; } .rp-mk .rv-g-visible { --c: #c26a00; } .rp-mk .rv-g-weak { --c: #b3261e; } .rp-mk .rv-g-none { --c: #1f5fbf; }
+.rp-mk .rv-g-repeat { --c: #777; font-weight: 500; font-size: .76rem; margin-left: .6rem; border-width: 1px; }
+.rp-mk .rv-r { display: inline-block; border: 1px solid var(--ink); background: #fff; color: var(--ink); font-size: .82rem; padding: .2rem .6rem; cursor: pointer; user-select: none; }
+.rp-mk .rv-r.on { background: var(--ink); color: #fff; }
+.rp-mk .rv-g input, .rp-mk .rv-r input { position: absolute; opacity: 0; width: 0; height: 0; }
+.rp-mk .rv-g:focus-within, .rp-mk .rv-r:focus-within { outline: 2px solid var(--ink); outline-offset: 1px; }
+/* the moments not marked yet, in red while asked for; a folded death or Other moments holding one is red on its line */
+.rp-showtodo .rp-mk-todo { background: #fdecea; box-shadow: inset 5px 0 0 #b3261e; padding-left: .7rem; outline: 2px solid #b3261e; outline-offset: -2px; }
+.rp-showtodo .rp-rest:not([open]):has(.rp-mk-todo) > summary, .rp-showtodo .rp-deaths li:has(> details:not([open]) .rp-mk-todo) { background: #fdecea; box-shadow: inset 4px 0 0 #b3261e; padding-left: .5rem; }
 .rp-mk-ticks { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .84rem; margin: .1rem 0 .3rem; }
 .rp-mk input[type=text] { display: block; width: 100%; height: 1.9rem; font-size: .84rem; }
 .rp-mk-warn { color: #8a5a00; background: #fff6e0; padding: .3rem .5rem; margin: 0 0 .4rem; }

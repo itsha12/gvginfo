@@ -158,6 +158,7 @@ export async function renderReport(view, [rid] = []) {
       ${r.other_moments.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">${esc(KIND[m.kind] || m.kind)}:</span> ${esc(m.reads)}</p>${mk.row(oid(m), "decision", m.reads)}`).join("")}`;
     view.querySelector("#rp-mk-head").innerHTML = mk.head();
     view.querySelector("#rp-mk-foot").innerHTML = mk.foot();
+    mk.refresh(view);
   };
 
   view.innerHTML = `

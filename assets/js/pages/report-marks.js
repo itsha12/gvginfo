@@ -21,6 +21,8 @@ const REASONS = [["brief", "Too brief"], ["small", "Impact too small to make a d
 const KINDS = ["flag", "split", "push on a flagger", "held in base", "base res", "Lord push", "opening", "numbers", "death", "other"];
 const LABEL = Object.fromEntries([...GRADE, ...READ]);
 
+let showTodo = false;     // the rows not marked yet in red: one setting with the Game review's (R-492)
+try { showTodo = localStorage.getItem("gvginfo.review.todo") === "1"; } catch { /* off */ }
 let file = null;          // the saved file, read once a page load
 let draft = {};           // {rid: {marks: {id: mark}, added: [...]?, notes: "..."?}}
 try { draft = JSON.parse(localStorage.getItem(DRAFT) || "{}"); } catch { draft = {}; }
@@ -39,7 +41,7 @@ export function marking(r, redraw) {
   const unsaved = () => Object.keys(draft[rid]?.marks || {}).length + (draft[rid]?.added !== undefined ? 1 : 0) + (draft[rid]?.notes !== undefined ? 1 : 0);
   const reworded = (id) => { const s = saved().marks?.[id]; return !!(s && s.text != null && texts[id] != null && s.text !== texts[id] && !draft[rid]?.marks?.[id]); };
 
-  const radios = (id, list, key, m) => `<div class="rp-mk-opts">${list.map(([v, t]) => `<label class="rp-mk-o${m[key] === v ? " on" : ""}"><input type="radio" name="${key}-${esc(id)}" data-k="${key}" value="${v}"${m[key] === v ? " checked" : ""}>${t}</label>`).join("")}</div>`;
+  const radios = (id, list, key, m) => `<div class="rp-mk-opts">${list.map(([v, t]) => `<label class="${key === "grade" ? `rv-g rv-g-${v}` : "rv-r"}${m[key] === v ? " on" : ""}"><input type="radio" name="${key}-${esc(id)}" data-k="${key}" value="${v}"${m[key] === v ? " checked" : ""}>${t}</label>`).join("")}</div>`;
   const ticks = (list, key, m, head) => `<div class="rp-mk-ticks"><span class="muted small">${head}</span> ${list.map(([v, t]) => `<label><input type="checkbox" data-k="${key}" value="${v}"${(m[key] || []).includes(v) ? " checked" : ""}> ${t}</label>`).join("")}</div>`;
 
   // the controls of one moment: kind "decision" or "death"
@@ -53,11 +55,13 @@ export function marking(r, redraw) {
       <input type="text" data-k="why" placeholder="${kind === "death" ? "your words: what was there to be done, and was it" : "your words: what you see here"}" value="${esc(m.why || "")}">`;
   };
 
+  // done as on the old views: a decision once graded and, when it is one, its reading marked; a death once marked
+  const done = (kind, m) => kind === "death" ? !!m.mark : !!m.grade && (["none", "repeat"].includes(m.grade) || !!m.mark);
   // a row: the moment's id, its kind and the words he sees
   const row = (id, kind, text) => {
     texts[id] = text;
     const m = markOf(id);
-    return `<div class="rp-mk rp-work-only rp-noprint" data-mid="${esc(id)}" data-mkind="${kind}">
+    return `<div class="rp-mk rp-work-only rp-noprint ${done(kind, m) && !reworded(id) ? "rp-mk-done" : "rp-mk-todo"}" data-mid="${esc(id)}" data-mkind="${kind}">
       ${reworded(id) ? `<p class="rp-mk-warn small">Reworded since you marked it: your mark stays as it was until you mark it again. You saw: <i>${esc(saved().marks[id].text)}</i></p>` : ""}
       ${controls(id, kind, m)}</div>`;
   };
@@ -66,17 +70,21 @@ export function marking(r, redraw) {
 
   const added = () => draft[rid]?.added ?? saved().added ?? [];
   const notes = () => draft[rid]?.notes ?? saved().notes ?? "";
-  const bar = () => {
+  const left = (view) => view.querySelectorAll(".rp-mk-todo").length;
+  const bar = (view) => {
     const ids = new Set([...Object.keys(saved().marks || {}), ...Object.keys(draft[rid]?.marks || {})]);
     const n = [...ids].filter((id) => has(markOf(id))).length, u = unsaved();
     return `<span><b>${n} marked</b>${added().length ? `, ${added().length} added` : ""}${u ? `, <b class="rp-mk-not">${u} not saved yet</b>` : ""}</span>
       <button class="btn small primary" data-mk-save${u ? "" : " disabled"}>Save this match's marks</button>
+      <button class="btn small ${showTodo ? "primary" : "ghost"}" data-mk-todo title="Moments you have not marked yet are shown in red. Press again to hide the red.">${showTodo ? "Hide" : "Show"} the rows not marked yet${view ? ` (${left(view)})` : ""}</button>
+      ${showTodo && (!view || left(view)) ? `<button class="btn small ghost" data-mk-next>Go to the next one</button>` : ""}
       ${canSave() ? "" : `<b>Add your GitHub key in Settings to save.</b>`}`;
   };
   const head = () => `<details class="rp-mk-help rp-work-only rp-noprint"><summary>Marking this report</summary><ul class="small">
       <li><b>A decision</b> (a flag moment, and each line under Other moments): grade it as on the Game review (<b>Classic</b>, <b>Visible</b>, <b>Weak</b>, <b>No decision</b>, or <b>Repeat</b> when another moment already tells it), then whether the engine read it <b>Correct</b>, <b>Partly</b> or <b>Incorrect</b>, tick what is off and say what you see.</li>
       <li><b>A death</b>: open it, then <b>Correct</b> (what is listed was there to be done, and nothing is missing), <b>Partly</b> or <b>Incorrect</b>, as on the Execution view. Its line shows your mark once made.</li>
       <li>Mark what you want; a moment left alone carries no mark. At the foot of the page, add a moment the report left out and a note on the whole match.</li>
+      <li><b>Show the rows not marked yet</b> puts every moment you still have to mark in red, with a count (a folded death or Other moments in red holds one); press it again to hide the red. <b>Go to the next one</b> opens and scrolls to the next one below.</li>
       <li>Marks are kept in this browser as you go and reach the engine when you press Save. Moments below the key-moment slider are under Other moments, with their marks.</li></ul></details>
     <div class="rp-mk-bar rp-work-only rp-noprint">${bar()}</div>`;
   const foot = () => `<section class="rp-mk-foot rp-work-only rp-noprint"><h3 class="rp-h">Moments the report left out</h3>
@@ -89,7 +97,7 @@ export function marking(r, redraw) {
       <textarea data-mk-notes placeholder="Anything about this match the report does not read at all, or reads wrongly throughout.">${esc(notes())}</textarea>
       <div class="rp-mk-bar">${bar()}</div></section>`;
 
-  const refreshBars = (view) => view.querySelectorAll(".rp-mk-bar").forEach((b) => { b.innerHTML = bar(); });
+  const refreshBars = (view) => { view.classList.toggle("rp-showtodo", showTodo); view.querySelectorAll(".rp-mk-bar").forEach((b) => { b.innerHTML = bar(view); }); };
   const put = (id, patch) => {
     const was = saved().marks?.[id];
     const base = draft[rid]?.marks?.[id] || (reworded(id) ? { was: [...(was.was || []), { ...was, was: undefined }] } : {});
@@ -97,6 +105,7 @@ export function marking(r, redraw) {
     keep();
   };
 
+  let lastGo = null;
   const wire = (view) => {
     view.addEventListener("change", (e) => {
       const box = e.target.closest(".rp-mk"); if (!box) return;
@@ -106,7 +115,7 @@ export function marking(r, redraw) {
       else if (k === "grade") put(id, { ...cur, grade: e.target.value, ...(["none", "repeat"].includes(e.target.value) ? { mark: undefined, off: [] } : {}), ...(e.target.value === "classic" || e.target.value === "repeat" ? { reason: [] } : {}) });
       else if (k === "mark") put(id, { ...cur, mark: e.target.value, ...(e.target.value === "correct" ? { off: [] } : {}) });
       else put(id, { ...cur, [k]: e.target.value.trim() });
-      if (k !== "why") { box.outerHTML = row(id, box.dataset.mkind, texts[id]); const s = view.querySelector(`[data-badge="${CSS.escape(id)}"]`); if (s) s.innerHTML = badge(id); }
+      if (k !== "why") { const was = lastGo === box; box.outerHTML = row(id, box.dataset.mkind, texts[id]); if (was) lastGo = view.querySelector(`.rp-mk[data-mid="${CSS.escape(id)}"]`); const s = view.querySelector(`[data-badge="${CSS.escape(id)}"]`); if (s) s.innerHTML = badge(id); }
       refreshBars(view);
     });
     view.addEventListener("input", (e) => {
@@ -115,6 +124,16 @@ export function marking(r, redraw) {
       const a = added().map((x) => ({ ...x })); a[+tr.dataset.ai][e.target.dataset.a] = e.target.value; d().added = a; keep(); refreshBars(view);
     });
     view.addEventListener("click", async (e) => {
+      if (e.target.matches("[data-mk-todo]")) { showTodo = !showTodo; try { localStorage.setItem("gvginfo.review.todo", showTodo ? "1" : "0"); } catch { /* this visit only */ } refreshBars(view); return; }
+      if (e.target.matches("[data-mk-next]")) {        // the first not marked below the top of the window (a folded one by its folded line), else the first of all
+        const top = (el) => { let c = null; for (let x = el.parentElement; x && x !== view; x = x.parentElement) if (x.tagName === "DETAILS" && !x.open) c = x; return (c ? c.querySelector("summary") : el).getBoundingClientRect().top; };
+        const T = [...view.querySelectorAll(".rp-mk-todo")];
+        const last = lastGo && view.contains(lastGo) ? lastGo : null;     // after the one it last went to, in page order; else below the top of the window
+        const el = (last ? T.find((x) => last.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING) : T.find((x) => top(x) > 90)) || T[0]; if (!el) return;
+        lastGo = el;
+        for (let x = el.parentElement; x && x !== view; x = x.parentElement) if (x.tagName === "DETAILS") x.open = true;
+        el.scrollIntoView({ block: "center" }); return;
+      }
       if (e.target.matches("[data-a-new]")) { d().added = [...added(), { t: "", kind: "flag", why: "" }]; keep(); redraw(); return; }
       if (e.target.matches("[data-a-del]")) { const a = [...added()]; a.splice(+e.target.closest("[data-ai]").dataset.ai, 1); d().added = a; keep(); redraw(); return; }
       if (!e.target.matches("[data-mk-save]")) return;
@@ -140,5 +159,5 @@ export function marking(r, redraw) {
     });
   };
 
-  return { row, badge, head, foot, wire };
+  return { row, badge, head, foot, wire, refresh: refreshBars };
 }
