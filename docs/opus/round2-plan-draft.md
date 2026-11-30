@@ -1,5 +1,18 @@
 # Round 2 reordered, and the coverage grid: the text to put in place (Opus, 2026-11-30)
 
+**Put in place by Fable on 2026-11-30 (evening), with these changes; the documents themselves now stand, not this
+draft.** RULINGS.md: R-908 to R-914 as drafted, with a note of Fable's check on R-911 (the 30 of a high set) and of
+his remark on R-913's question; R-903 and R-868 marked as amended. PLAN.md section 8: the Reading list gained the
+execution row of a main fight of 6 v 6 or fewer (R-914), which the draft's list lacked, and follows the corrected
+order of the specification. PLAN.md section 12, the grid: a column for the other team's side of each play; the play
+for 28:00 costs in aggressiveness (R-632, R-635), not Lord health; rows added for parts nothing reads or no report shows
+(a flag dropped or returned, how fast NPCs fell, the measures the engine keeps on every play, spikes saved, what
+became of a death, energy over a fight, a numbers advantage from kills, a team held in its base, aggressiveness given
+away on a team's own Lord), each marked "put to him"; and the grid's question rewritten as four, put to him.
+DEFINITIONS.md: the line as drafted, with R-912, R-913 and the unit at 28:00; the 6 v 6 line amended (R-914).
+Also brought into line: EXECUTION.md (Rule 16, the limit on conditions, a pointer to round 2), REDESIGN.md ("What
+waits" 3, 9 and 11, family 4's round).
+
 Approved by Denning on 2026-11-30, 15:49 ("Approved. Please use push access to do what is necessary"), after the
 exchange of 15:19 to 15:44 set out in the rulings below. Opus may not edit `PLAN.md`, `RULINGS.md`, `HANDOFF.md`,
 `DEFINITIONS.md` or `EXECUTION.md` (OPUS.md, ground rules), so this file holds the text, ready to paste: a Fable chat

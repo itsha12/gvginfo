@@ -593,6 +593,12 @@ energy, degen, execution; the last section says where every ruling no other page
 - The danger zone of a base res: 300 damage a player in the minute before, hits and degen (R-676, amending R-615).
 
 ## Execution (R-701 to R-784; the plan is in REDESIGN.md, "Execution"; every why, the rules and the lists of skills in `docs/EXECUTION.md`)
+- Execution is read for each team on every kind of play, in the unit the play costs: a death or a kill on a kill
+  attempt, seconds of flag time on a flag run, NPCs on a split that is there to take them (R-909, R-910); at 28:00
+  the unit is aggressiveness (R-632, R-634). The attack's setups are a why on a spike that failed, and a figure over a play
+  (R-911). Each team's decisions and execution are told together, each team apart, the mirror of a play as each
+  team's own entry (R-912). Every part of a report, read or not, is a row of the coverage grid (`docs/PLAN.md`, 12;
+  R-913). The readings of round 2 are specified in `docs/opus/execution-round2-draft.md`.
 - Execution is read for both teams over the whole play (R-710); each kill attempt only up to its own outcome, the
   death or the save, so it is read before the result (R-299). The enemy's execution is scored, never a fix.
 - A spike is one package: its damage, the strip on its target and the pressure on the target's monks (interrupts,
@@ -656,8 +662,9 @@ energy, degen, execution; the last section says where every ruling no other page
   Frenzied Defense or Primal Rage up during an attempt (R-740, R-768; Healing Signet's armour penalty is context); Deep Wound not removed on a spike target or to prevent a death, Daze
   left on another monk (R-725); any condition left by a non-monk who carries removal (R-726). Standing in area damage
   (R-735, R-803) is set aside for now and not read (R-807).
-- An even 8v8 or 7v7 with no other job: both teams are read as trying to kill (R-731, R-781); an even 6v6 or fewer keeps
-  no row until family 4 (R-868). Question 3 (why a team that should have
+- An even 8v8 or 7v7 with no other job: both teams are read as trying to kill (R-731, R-781); an even 6v6 or fewer
+  while a split is out gets its row in round 2, read the same way unless the play's job says otherwise (R-914,
+  amending R-868). Question 3 (why a team that should have
   killed did not) is read over the whole numbers advantage (R-732). The enemy doing well is shown as their credit,
   apart from our faults (R-733). Cut-offs (too deep, monk following, nothing in melee reach, the floor of a burst on a
   hurt player) are set from the data (R-741); the pressure line is his (R-779).

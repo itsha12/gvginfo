@@ -92,7 +92,8 @@ to kill and on every numbers advantage, attempt by attempt, with the enemy's cre
     not used on a protted target is a fault on a spike that failed, by his ruling; the check's result is shown beside
     it (it read backwards in stage X3).
 15. **Well of the Profane** is not needed (R-730).
-16. **An even 8v8 or 7v7**: both teams are read as trying to kill (R-731, R-781). An even 6v6 or fewer keeps no row until family 4 (R-868).
+16. **An even 8v8 or 7v7**: both teams are read as trying to kill (R-731, R-781). An even 6v6 or fewer while a split
+    is out gets its row in round 2, read the same way unless the play's job says otherwise (R-914, amending R-868).
 17. **Question 3's window** is the whole numbers advantage (R-732).
 18. **The enemy's credit** is shown apart from our faults (R-733).
 19. **Amounts shown** (R-734): each missed chance with what it would have stopped or added, measured, not ranked.
@@ -448,7 +449,10 @@ of Shadow, and movement skills. Ethereal Burden and Kitah's Burden have no cast 
   missed prot is not gvg.report's (it read 20 to 60) but each prot's own rule over what landed (R-784, below).
 - 7% of deaths have nothing landed on the player in the record and mostly no recap: a third of them are pact kills
   (R-783, read from the signet's cast and the two deaths); for the rest the sum says so, and no fault is listed.
-- A condition names no skill (a Cripple is told as Harrier's from the hit that brought it). A ward has no record but
+- Who caused a condition is in gvg.report's effects record for some kinds only (checked 2026-11-30 on 60 counted
+  matches): the skill and the caster of every Cripple, Disease, Cracked Armor and Weakness, of 86% of Deep Wounds,
+  60% of Burning, 42% of Blind; Weakness and Cracked Armor are not always told apart; the condition rows name no
+  caster, and a condition on an NPC is in the rows alone. A ward has no record but
   its cast, and a spirit no position: neither is read. Adrenaline is not in the replays: an attack skill is "ready" by
   its recharge alone. The replays spell eleven skills without their punctuation ("Harriers Grasp"): read by id.
 - What a missed prot would have stopped is built (R-784, R-785, R-791): each prot's own rule over the hits that
@@ -465,6 +469,14 @@ of Shadow, and movement skills. Ethereal Burden and Kitah's Burden have no cast 
   spells under the area skill (18 recap rows on the development set, none agreeing). Checked against the raw rows.
 - Armour and insignias are left out: a player cannot change them in a match. Out of reach: ping, line of sight around
   obstacles, calls and intent (R-371).
+
+## Round 2: execution beyond kills and deaths (R-908 to R-914)
+
+Execution is read on every kind of play in the unit it costs: seconds of flag time on a flag run (R-910), NPCs and
+deaths on a split (R-909), the setups of a spike's skills as a why and the figures of a play (R-911), each team's
+entries in one team report (R-912), and a row for a main fight of 6 v 6 or fewer while a split is out (R-914). The
+specification, with the data checked and the order of work, is `docs/opus/execution-round2-draft.md`; its rows come
+into sections A to D here as they are built. Every part, read or not, is on the coverage grid (`docs/PLAN.md`, 12).
 
 ## Order of work (all on `bundle-4`, before the close; his marks after it, R-752)
 

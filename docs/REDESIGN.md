@@ -271,8 +271,7 @@ ones that have crossed it, with what the data says; he does not have to remember
    already on him as the first skill lands (the second trial, at R-861's 300). Each is read again on every full run
    (`cases.py attempts`, `cases.py positions`). The line: family 4's bundle, where each one that passes on unseen
    matches is built; one that passes on two runs before then is brought to him at once.
-3. **An even main fight of 6 v 6 or fewer** has no execution row (R-868): with family 4, which reads who is away
-   and why.
+3. **An even main fight of 6 v 6 or fewer** had no execution row (R-868): taken up, round 2 (R-914).
 4. **The decision to split at all, stages 2 to 4** (section 27 of the notes): more trained matches.
 5. **Run again's gain on unseen matches** (R-856): set out to him spot by spot when the rebuild is read with him.
 6. **The halls with an object and no match since 6 September** (Warrior's Isle, Isle of Wurms, Frozen Isle, Burning
@@ -288,14 +287,14 @@ ones that have crossed it, with what the data says; he does not have to remember
 9. **Healing on the pit NPCs, by which NPC and what kind of heal** (R-291: under area damage on balled NPCs common
    wisdom heals an archer over a knight, and the Bodyguard over the Lord while both are up; whether an enchantment on
    the Lord costs more than it gives, R-634). The old engine never built it and the new one reads healing on a team's
-   own NPCs as one figure (`execution.py`, `npc_heal`). With family 4, whose turtle and Lord push are where it matters.
+   own NPCs as one figure (`execution.py`, `npc_heal`). Taken up as a figure, round 2 (R-909); what is wrong in it is still his to rule.
 10. **Three figures of the old Lord damage and pit nodes that left the tactics page** (R-873): a pit with four or more
    archers alive loses an NPC more readily (`P9`), two healers in the pit go with more Lord damage (`P10`), Lord damage
    is highest 20 to 60 s before the defenders' res and low in its last 10 s (`P11`). His lines stand; the figures are
    measured again from the Lord push record with family 4, and put back beside them if they hold.
 11. **Control on a flag runner by where it lands** (R-288: far from the stand against near it). The execution readings
-   carry the time a runner spent Crippled and the push on a flagger as one figure a play, not by distance; with the
-   flag tally fix, in family 4's bundled change.
+   carry the time a runner spent Crippled and the push on a flagger as one figure a play, not by distance. Round 2
+   reads each snare on a runner with the seconds it cost (R-910); where it landed is kept on that record.
 12. **Fifteen figures of the old matches that left the tactics page** (R-896): the commentary tool's thirteen on the
    old 144 matches (`comms_vars.py`), each beside a lesson which stands: a snare carrier among the defenders who
    collapse on a split (`S33`), a 3-player against a 4-player split (`S38`), a group with no healer (`P12`), the whole
@@ -315,7 +314,7 @@ of missed chance and good play which fail their check (R-848); an even main figh
 of the query tool for a situation with no match (R-845); the definitions of a stand-off and a turtle ("Definitions").
 
 **The readings held over (R-889) are no longer held for one bundled change (R-903; `docs/PLAN.md`, 8):** the fixes go
-in round 1, the reading of the game plan in round 2, advice on game plans when the matches allow. As first ruled:
+in round 1, the reading of the game plan in round 3 (R-908), advice on game plans when the matches allow. As first ruled:
 with family 4, in one change and one rebuild: the fix
 to the flag tally (the following runner counted twice where his flag lies on the ground: notes section 22, its last
 item, with the two lines and what they move); the cards at 60 s and 120 s in place of 180 s (R-887); who began a cast
