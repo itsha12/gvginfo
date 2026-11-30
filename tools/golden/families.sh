@@ -66,7 +66,7 @@ sys.exit(rc)' "$name" "$STEPS" "$LOGS/$name.txt" "$@"
 
 # report name, cases.py command, file name
 REPORTS="ladder:ladder:flag_ladder test:test:flag_cases numbers:numbers:numbers_cases main-fight:main-fight:main_fight_cases splits:splits:split_cases
-pushes:pushes:push_cases held:held:held_cases res:res:res_cases opening:opening:opening_cases handoff:handoff:handoff_cases
+pushes:pushes:push_cases held:held:held_cases res:res:res_cases opening:opening:opening_cases handoff:handoff:handoff_cases accounts:accounts:account_cases
 split-at-all:split-at-all:split_at_all_cases energy:energy:energy_cases excuse:excuse:excuse_cases positions:positions:positions_cases
 pressure:pressure:pressure_cases attempts:attempts:attempts_cases execution:execution:execution_cases"
 MODEL_REPORTS="test:test:flag_cases numbers:numbers:numbers_cases main-fight:main-fight:main_fight_cases splits:splits:split_cases opening:opening:opening_cases"
@@ -77,7 +77,7 @@ report_group() {     # the reports of a group, by the seconds each took on the f
   case "$1" in
     a) echo "ladder test numbers" ;;
     b) echo "main-fight splits pushes" ;;
-    c) echo "held res opening handoff" ;;
+    c) echo "held res opening handoff accounts" ;;
     d) echo "split-at-all energy excuse positions attempts" ;;
     pressure) echo "pressure" ;;
     execution) echo "execution" ;;
