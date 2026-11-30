@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-09T12:39:31.426Z",
+ "updated": "2026-11-30T17:26:40.301Z",
  "source": "https://gvg.report/api/tournament-rankings?period=all",
  "rating_model": {
   "version": "tournament-elo.v2",
@@ -19,19 +19,43 @@
   {
    "tag": "Men",
    "guild": "Handsome",
-   "elo": 1937,
-   "observed_rating": 1615,
-   "matches": 198,
-   "wins": 165,
-   "losses": 32,
+   "elo": 1929,
+   "observed_rating": 1636,
+   "matches": 227,
+   "wins": 189,
+   "losses": 37,
    "provisional": false,
    "inactive": false,
-   "last_at": 1794165006465
+   "last_at": 1795289406107
+  },
+  {
+   "tag": "hdm",
+   "guild": "Bad Drauf",
+   "elo": 1858,
+   "observed_rating": 1578,
+   "matches": 82,
+   "wins": 68,
+   "losses": 14,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795294878800
+  },
+  {
+   "tag": "HC",
+   "guild": "The Very High Council",
+   "elo": 1856,
+   "observed_rating": 1474,
+   "matches": 45,
+   "wins": 37,
+   "losses": 8,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795294878800
   },
   {
    "tag": "옷옷옷옷",
    "guild": "The High Council 옷",
-   "elo": 1893,
+   "elo": 1743,
    "observed_rating": 1509,
    "matches": 51,
    "wins": 46,
@@ -41,69 +65,249 @@
    "last_at": 1792270815931
   },
   {
-   "tag": "hdm",
-   "guild": "Bad Drauf",
-   "elo": 1749,
-   "observed_rating": 1552,
-   "matches": 63,
-   "wins": 51,
-   "losses": 12,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1793736606383
-  },
-  {
-   "tag": "HC",
-   "guild": "The Very High Council",
-   "elo": 1723,
-   "observed_rating": 1250,
-   "matches": 22,
-   "wins": 17,
-   "losses": 5,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794165006465
-  },
-  {
    "tag": "RACK",
    "guild": "Sydney Sweeney",
-   "elo": 1712,
-   "observed_rating": 1297,
-   "matches": 34,
-   "wins": 29,
-   "losses": 5,
+   "elo": 1701,
+   "observed_rating": 1356,
+   "matches": 50,
+   "wins": 41,
+   "losses": 9,
    "provisional": false,
    "inactive": false,
-   "last_at": 1794050988917
-  },
-  {
-   "tag": "meow",
-   "guild": "Kitten Pounce",
-   "elo": 1696,
-   "observed_rating": 1561,
-   "matches": 31,
-   "wins": 30,
-   "losses": 1,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794109505776
+   "last_at": 1795291270867
   },
   {
    "tag": "Team",
    "guild": "Now And Always",
-   "elo": 1665,
-   "observed_rating": 1335,
-   "matches": 190,
-   "wins": 121,
-   "losses": 68,
+   "elo": 1686,
+   "observed_rating": 1388,
+   "matches": 213,
+   "wins": 136,
+   "losses": 76,
    "provisional": false,
    "inactive": false,
-   "last_at": 1794165006465
+   "last_at": 1795290635611
+  },
+  {
+   "tag": "meow",
+   "guild": "Kitten Pounce",
+   "elo": 1671,
+   "observed_rating": 1534,
+   "matches": 41,
+   "wins": 37,
+   "losses": 4,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795493406575
+  },
+  {
+   "tag": "cope",
+   "guild": "Radical Optimism",
+   "elo": 1656,
+   "observed_rating": 1323,
+   "matches": 101,
+   "wins": 62,
+   "losses": 39,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795921806054
+  },
+  {
+   "tag": "MBP",
+   "guild": "Half Man Half Bear Half Pig",
+   "elo": 1627,
+   "observed_rating": 1324,
+   "matches": 93,
+   "wins": 54,
+   "losses": 39,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795577530860
+  },
+  {
+   "tag": "hold",
+   "guild": "Bodyblock Brigade",
+   "elo": 1611,
+   "observed_rating": 1312,
+   "matches": 71,
+   "wins": 39,
+   "losses": 32,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795292718973
+  },
+  {
+   "tag": "chic",
+   "guild": "Fashion Police",
+   "elo": 1580,
+   "observed_rating": 1277,
+   "matches": 192,
+   "wins": 112,
+   "losses": 80,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795666206147
+  },
+  {
+   "tag": "RJT",
+   "guild": "Knights Of The Round Jaw Theory",
+   "elo": 1562,
+   "observed_rating": 1357,
+   "matches": 19,
+   "wins": 12,
+   "losses": 7,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795666206147
+  },
+  {
+   "tag": "묘BB묘",
+   "guild": "B2 Wagyu 묘",
+   "elo": 1555,
+   "observed_rating": null,
+   "matches": 6,
+   "wins": 5,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
+  },
+  {
+   "tag": "MaRy",
+   "guild": "Bloody Blobloblo Bloody",
+   "elo": 1552,
+   "observed_rating": 1089,
+   "matches": 5,
+   "wins": 4,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795956306629
+  },
+  {
+   "tag": "OG",
+   "guild": "Shu Ha Ri",
+   "elo": 1546,
+   "observed_rating": 1042,
+   "matches": 3,
+   "wins": 3,
+   "losses": 0,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795061406541
+  },
+  {
+   "tag": "Crew",
+   "guild": "Savant",
+   "elo": 1542,
+   "observed_rating": 1218,
+   "matches": 166,
+   "wins": 81,
+   "losses": 84,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795288999406
+  },
+  {
+   "tag": "SuX",
+   "guild": "Bad Boyz Return To Pwnz",
+   "elo": 1538,
+   "observed_rating": 1073,
+   "matches": 17,
+   "wins": 10,
+   "losses": 7,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795287306079
+  },
+  {
+   "tag": "BcS",
+   "guild": "The Bouncers",
+   "elo": 1535,
+   "observed_rating": 1224,
+   "matches": 169,
+   "wins": 78,
+   "losses": 91,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795289093964
+  },
+  {
+   "tag": "vD",
+   "guild": "Viirtual Dragons",
+   "elo": 1525,
+   "observed_rating": null,
+   "matches": 4,
+   "wins": 3,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795956306629
+  },
+  {
+   "tag": "rawr",
+   "guild": "Rebel Rising Director Cut",
+   "elo": 1516,
+   "observed_rating": null,
+   "matches": 3,
+   "wins": 2,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795956306629
+  },
+  {
+   "tag": "のィィ",
+   "guild": "You Need Help So Pls Call",
+   "elo": 1515,
+   "observed_rating": null,
+   "matches": 2,
+   "wins": 1,
+   "losses": 1,
+   "provisional": true,
+   "inactive": true,
+   "last_at": 1793736606383
+  },
+  {
+   "tag": "묘II묘",
+   "guild": "I9 Wagyu 묘",
+   "elo": 1514,
+   "observed_rating": null,
+   "matches": 1,
+   "wins": 1,
+   "losses": 0,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
+  },
+  {
+   "tag": "Dz",
+   "guild": "Les Mechants Arbres",
+   "elo": 1514,
+   "observed_rating": 1311,
+   "matches": 80,
+   "wins": 51,
+   "losses": 28,
+   "provisional": false,
+   "inactive": true,
+   "last_at": 1792701905869
+  },
+  {
+   "tag": "묘EE묘",
+   "guild": "E5 Wagyu 묘",
+   "elo": 1513,
+   "observed_rating": null,
+   "matches": 5,
+   "wins": 3,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
   },
   {
    "tag": "NwAy",
    "guild": "Twenty Five Wins",
-   "elo": 1661,
+   "elo": 1511,
    "observed_rating": 1576,
    "matches": 125,
    "wins": 98,
@@ -115,7 +319,7 @@
   {
    "tag": "HH",
    "guild": "Headhunter Enjoyers",
-   "elo": 1659,
+   "elo": 1509,
    "observed_rating": 1691,
    "matches": 79,
    "wins": 69,
@@ -127,7 +331,7 @@
   {
    "tag": "OG",
    "guild": "Vive Le Serpiente",
-   "elo": 1656,
+   "elo": 1506,
    "observed_rating": 1475,
    "matches": 78,
    "wins": 59,
@@ -137,45 +341,9 @@
    "last_at": 1792267049763
   },
   {
-   "tag": "cope",
-   "guild": "Radical Optimism",
-   "elo": 1649,
-   "observed_rating": 1334,
-   "matches": 82,
-   "wins": 50,
-   "losses": 32,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1793736601007
-  },
-  {
-   "tag": "Dz",
-   "guild": "Les Mechants Arbres",
-   "elo": 1614,
-   "observed_rating": 1311,
-   "matches": 80,
-   "wins": 51,
-   "losses": 28,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1792701905869
-  },
-  {
-   "tag": "hold",
-   "guild": "Bodyblock Brigade",
-   "elo": 1606,
-   "observed_rating": 1271,
-   "matches": 44,
-   "wins": 26,
-   "losses": 18,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794165006465
-  },
-  {
    "tag": "xxx",
    "guild": "Gamble Problems",
-   "elo": 1595,
+   "elo": 1500,
    "observed_rating": 1750,
    "matches": 58,
    "wins": 50,
@@ -183,114 +351,6 @@
    "provisional": false,
    "inactive": true,
    "last_at": 1789844101005
-  },
-  {
-   "tag": "SKT",
-   "guild": "티원 T1 Superstars",
-   "elo": 1569,
-   "observed_rating": 1581,
-   "matches": 39,
-   "wins": 33,
-   "losses": 6,
-   "provisional": false,
-   "inactive": true,
-   "last_at": 1789678620990
-  },
-  {
-   "tag": "Crew",
-   "guild": "Savant",
-   "elo": 1547,
-   "observed_rating": 1229,
-   "matches": 143,
-   "wins": 70,
-   "losses": 72,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1793653805794
-  },
-  {
-   "tag": "MBP",
-   "guild": "Half Man Half Bear Half Pig",
-   "elo": 1532,
-   "observed_rating": 1234,
-   "matches": 75,
-   "wins": 41,
-   "losses": 34,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1793765184805
-  },
-  {
-   "tag": "RJT",
-   "guild": "Knights Of The Round Jaw Theory",
-   "elo": 1522,
-   "observed_rating": 1468,
-   "matches": 3,
-   "wins": 2,
-   "losses": 1,
-   "provisional": true,
-   "inactive": false,
-   "last_at": 1793764688131
-  },
-  {
-   "tag": "BcS",
-   "guild": "The Bouncers",
-   "elo": 1522,
-   "observed_rating": 1169,
-   "matches": 152,
-   "wins": 71,
-   "losses": 81,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1793999406412
-  },
-  {
-   "tag": "のィィ",
-   "guild": "You Need Help So Pls Call",
-   "elo": 1515,
-   "observed_rating": null,
-   "matches": 2,
-   "wins": 1,
-   "losses": 1,
-   "provisional": true,
-   "inactive": false,
-   "last_at": 1793736606383
-  },
-  {
-   "tag": "True",
-   "guild": "One Time Too Many",
-   "elo": 1506,
-   "observed_rating": 1243,
-   "matches": 52,
-   "wins": 28,
-   "losses": 24,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1793730338258
-  },
-  {
-   "tag": "aloo",
-   "guild": "Ralphs Pug Guild",
-   "elo": 1503,
-   "observed_rating": 1029,
-   "matches": 2,
-   "wins": 1,
-   "losses": 1,
-   "provisional": true,
-   "inactive": false,
-   "last_at": 1792815805906
-  },
-  {
-   "tag": "One",
-   "guild": "One Minute To Midnight",
-   "elo": 1501,
-   "observed_rating": 1179,
-   "matches": 123,
-   "wins": 73,
-   "losses": 50,
-   "provisional": false,
-   "inactive": true,
-   "last_at": 1792264965743
   },
   {
    "tag": "GiP",
@@ -365,6 +425,18 @@
    "last_at": 1788818280402
   },
   {
+   "tag": "aloo",
+   "guild": "Ralphs Pug Guild",
+   "elo": 1500,
+   "observed_rating": 1029,
+   "matches": 2,
+   "wins": 1,
+   "losses": 1,
+   "provisional": true,
+   "inactive": true,
+   "last_at": 1792815805906
+  },
+  {
    "tag": "spce",
    "guild": "Space",
    "elo": 1500,
@@ -401,18 +473,6 @@
    "last_at": 1785014033696
   },
   {
-   "tag": "GWSC",
-   "guild": "The Gvg Balance Shadow Council",
-   "elo": 1500,
-   "observed_rating": 1189,
-   "matches": 19,
-   "wins": 10,
-   "losses": 9,
-   "provisional": false,
-   "inactive": true,
-   "last_at": 1786820106268
-  },
-  {
    "tag": "DMG",
    "guild": "The Path To Good",
    "elo": 1500,
@@ -423,6 +483,30 @@
    "provisional": false,
    "inactive": true,
    "last_at": 1789848019275
+  },
+  {
+   "tag": "Team",
+   "guild": "Uncle Sync Whirling Axe Actions",
+   "elo": 1500,
+   "observed_rating": null,
+   "matches": 4,
+   "wins": 2,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795956306629
+  },
+  {
+   "tag": "SKT",
+   "guild": "티원 T1 Superstars",
+   "elo": 1500,
+   "observed_rating": 1581,
+   "matches": 39,
+   "wins": 33,
+   "losses": 6,
+   "provisional": false,
+   "inactive": true,
+   "last_at": 1789678620990
   },
   {
    "tag": "LaG",
@@ -437,16 +521,16 @@
    "last_at": 1781972966672
   },
   {
-   "tag": "MaRy",
-   "guild": "Bloody Blobloblo Bloody",
-   "elo": 1498,
+   "tag": "KMD",
+   "guild": "Straights Outta Kamadan",
+   "elo": 1499,
    "observed_rating": null,
-   "matches": 1,
-   "wins": 0,
-   "losses": 1,
+   "matches": 4,
+   "wins": 2,
+   "losses": 2,
    "provisional": true,
    "inactive": false,
-   "last_at": 1793905206085
+   "last_at": 1795956306629
   },
   {
    "tag": "mugu",
@@ -459,6 +543,30 @@
    "provisional": false,
    "inactive": true,
    "last_at": 1788559606905
+  },
+  {
+   "tag": "力oom",
+   "guild": "力oom",
+   "elo": 1497,
+   "observed_rating": null,
+   "matches": 1,
+   "wins": 0,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1794859205933
+  },
+  {
+   "tag": "묘CC묘",
+   "guild": "C3 Wagyu 묘",
+   "elo": 1494,
+   "observed_rating": null,
+   "matches": 6,
+   "wins": 3,
+   "losses": 3,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
   },
   {
    "tag": "Crew",
@@ -497,18 +605,6 @@
    "last_at": 1790882042954
   },
   {
-   "tag": "十十",
-   "guild": "十十十",
-   "elo": 1491,
-   "observed_rating": null,
-   "matches": 1,
-   "wins": 0,
-   "losses": 1,
-   "provisional": true,
-   "inactive": false,
-   "last_at": 1793905206085
-  },
-  {
    "tag": "Noイ",
    "guild": "The Honor Knights",
    "elo": 1490,
@@ -521,6 +617,18 @@
    "last_at": 1790973306480
   },
   {
+   "tag": "Bloc",
+   "guild": "Block Them All",
+   "elo": 1489,
+   "observed_rating": null,
+   "matches": 1,
+   "wins": 0,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1794337205944
+  },
+  {
    "tag": "og",
    "guild": "Cant Stop The Love",
    "elo": 1488,
@@ -531,6 +639,18 @@
    "provisional": true,
    "inactive": true,
    "last_at": 1781990378319
+  },
+  {
+   "tag": "BOTS",
+   "guild": "Enemy Hench Guild",
+   "elo": 1488,
+   "observed_rating": null,
+   "matches": 1,
+   "wins": 0,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795572006034
   },
   {
    "tag": "fist",
@@ -557,6 +677,54 @@
    "last_at": 1790656326457
   },
   {
+   "tag": "pull",
+   "guild": "No Energy",
+   "elo": 1486,
+   "observed_rating": null,
+   "matches": 1,
+   "wins": 0,
+   "losses": 1,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795149305609
+  },
+  {
+   "tag": "One",
+   "guild": "One Minute To Midnight",
+   "elo": 1486,
+   "observed_rating": 1179,
+   "matches": 124,
+   "wins": 73,
+   "losses": 51,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795179606518
+  },
+  {
+   "tag": "묘JJ묘",
+   "guild": "J10 Wagyu 묘",
+   "elo": 1485,
+   "observed_rating": null,
+   "matches": 5,
+   "wins": 2,
+   "losses": 3,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
+  },
+  {
+   "tag": "GWSC",
+   "guild": "The Gvg Balance Shadow Council",
+   "elo": 1485,
+   "observed_rating": 1189,
+   "matches": 20,
+   "wins": 10,
+   "losses": 10,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795147205900
+  },
+  {
    "tag": "Fun",
    "guild": "Girls Just Wanna Have",
    "elo": 1484,
@@ -565,8 +733,20 @@
    "wins": 37,
    "losses": 48,
    "provisional": false,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793914188832
+  },
+  {
+   "tag": "Book",
+   "guild": "Let Me Write It Down In My Care",
+   "elo": 1483,
+   "observed_rating": 1151,
+   "matches": 210,
+   "wins": 102,
+   "losses": 107,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795290137160
   },
   {
    "tag": "tyro",
@@ -577,7 +757,7 @@
    "wins": 0,
    "losses": 1,
    "provisional": true,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793300406186
   },
   {
@@ -593,16 +773,16 @@
    "last_at": 1787024844842
   },
   {
-   "tag": "口口口",
-   "guild": "口口口",
-   "elo": 1479,
+   "tag": "묘AA묘",
+   "guild": "A1 Wagyu 묘",
+   "elo": 1477,
    "observed_rating": null,
-   "matches": 1,
-   "wins": 0,
-   "losses": 1,
+   "matches": 5,
+   "wins": 2,
+   "losses": 3,
    "provisional": true,
    "inactive": false,
-   "last_at": 1793905206085
+   "last_at": 1795438805597
   },
   {
    "tag": "cccc",
@@ -625,7 +805,7 @@
    "wins": 0,
    "losses": 1,
    "provisional": true,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1794160806496
   },
   {
@@ -637,8 +817,44 @@
    "wins": 0,
    "losses": 1,
    "provisional": true,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793498406292
+  },
+  {
+   "tag": "kF",
+   "guild": "Kinetic Fusion Reforged",
+   "elo": 1475,
+   "observed_rating": 957,
+   "matches": 15,
+   "wins": 7,
+   "losses": 8,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795438805597
+  },
+  {
+   "tag": "十十",
+   "guild": "十十十",
+   "elo": 1475,
+   "observed_rating": null,
+   "matches": 2,
+   "wins": 0,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1794834000680
+  },
+  {
+   "tag": "PEW",
+   "guild": "Mario Roggero Did Nothing Wrong",
+   "elo": 1474,
+   "observed_rating": 1000,
+   "matches": 2,
+   "wins": 0,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1794256506481
   },
   {
    "tag": "AUNZ",
@@ -653,6 +869,66 @@
    "last_at": 1786745331855
   },
   {
+   "tag": "DE",
+   "guild": "Dangerous Endurance Il",
+   "elo": 1469,
+   "observed_rating": null,
+   "matches": 3,
+   "wins": 1,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795525806038
+  },
+  {
+   "tag": "묘GG묘",
+   "guild": "G7 Wagyu 묘",
+   "elo": 1468,
+   "observed_rating": null,
+   "matches": 2,
+   "wins": 0,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
+  },
+  {
+   "tag": "ToYs",
+   "guild": "Dhuum And Mallyx Are Waits Play",
+   "elo": 1467,
+   "observed_rating": null,
+   "matches": 2,
+   "wins": 0,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795179601200
+  },
+  {
+   "tag": "묘HH묘",
+   "guild": "H8 Wagyu 묘",
+   "elo": 1467,
+   "observed_rating": null,
+   "matches": 2,
+   "wins": 0,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
+  },
+  {
+   "tag": "iQ",
+   "guild": "Idiots Savants",
+   "elo": 1466,
+   "observed_rating": null,
+   "matches": 2,
+   "wins": 0,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795662006107
+  },
+  {
    "tag": "激戦",
    "guild": "激烈な戦",
    "elo": 1465,
@@ -665,6 +941,18 @@
    "last_at": 1791261906618
   },
   {
+   "tag": "DE",
+   "guild": "Dangerous Endurance",
+   "elo": 1464,
+   "observed_rating": null,
+   "matches": 2,
+   "wins": 0,
+   "losses": 2,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795525806038
+  },
+  {
    "tag": "入入入",
    "guild": "入入入入",
    "elo": 1464,
@@ -673,8 +961,20 @@
    "wins": 0,
    "losses": 2,
    "provisional": true,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1794103205839
+  },
+  {
+   "tag": "GW크",
+   "guild": "Coming To A Console Near You",
+   "elo": 1463,
+   "observed_rating": 1129,
+   "matches": 36,
+   "wins": 18,
+   "losses": 18,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795666206147
   },
   {
    "tag": "EST",
@@ -685,20 +985,20 @@
    "wins": 0,
    "losses": 2,
    "provisional": true,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793558105827
   },
   {
-   "tag": "日v日",
-   "guild": "日vs日",
-   "elo": 1463,
+   "tag": "Gang",
+   "guild": "Gang Gang Gang Gang",
+   "elo": 1462,
    "observed_rating": null,
-   "matches": 2,
-   "wins": 0,
-   "losses": 2,
+   "matches": 4,
+   "wins": 1,
+   "losses": 3,
    "provisional": true,
    "inactive": false,
-   "last_at": 1794103205839
+   "last_at": 1795956306629
   },
   {
    "tag": "전사",
@@ -749,40 +1049,28 @@
    "last_at": 1791261906618
   },
   {
-   "tag": "只只只",
-   "guild": "只只只",
+   "tag": "口口口",
+   "guild": "口口口",
    "elo": 1455,
    "observed_rating": null,
-   "matches": 2,
+   "matches": 3,
    "wins": 0,
-   "losses": 2,
+   "losses": 3,
    "provisional": true,
    "inactive": false,
-   "last_at": 1794103205839
+   "last_at": 1794859205933
   },
   {
-   "tag": "Book",
-   "guild": "Let Me Write It Down In My Care",
-   "elo": 1451,
-   "observed_rating": 1136,
-   "matches": 190,
-   "wins": 93,
-   "losses": 96,
-   "provisional": false,
+   "tag": "묘FF묘",
+   "guild": "F6 Wagyu 묘",
+   "elo": 1453,
+   "observed_rating": null,
+   "matches": 5,
+   "wins": 1,
+   "losses": 4,
+   "provisional": true,
    "inactive": false,
-   "last_at": 1793999388653
-  },
-  {
-   "tag": "chic",
-   "guild": "Fashion Police",
-   "elo": 1448,
-   "observed_rating": 1153,
-   "matches": 159,
-   "wins": 89,
-   "losses": 70,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794051290675
+   "last_at": 1795438805597
   },
   {
    "tag": "Jwz",
@@ -833,6 +1121,18 @@
    "last_at": 1788897485332
   },
   {
+   "tag": "日v日",
+   "guild": "日vs日",
+   "elo": 1444,
+   "observed_rating": null,
+   "matches": 3,
+   "wins": 0,
+   "losses": 3,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1794859205933
+  },
+  {
    "tag": "Engi",
    "guild": "Moon Descendants",
    "elo": 1442,
@@ -843,6 +1143,18 @@
    "provisional": true,
    "inactive": true,
    "last_at": 1791261906618
+  },
+  {
+   "tag": "只只只",
+   "guild": "只只只",
+   "elo": 1442,
+   "observed_rating": null,
+   "matches": 3,
+   "wins": 0,
+   "losses": 3,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1794859205933
   },
   {
    "tag": "oo",
@@ -857,16 +1169,16 @@
    "last_at": 1786832567779
   },
   {
-   "tag": "GW크",
-   "guild": "Coming To A Console Near You",
-   "elo": 1440,
-   "observed_rating": 1039,
-   "matches": 12,
-   "wins": 4,
-   "losses": 8,
-   "provisional": false,
+   "tag": "zQ",
+   "guild": "Zero Quallity",
+   "elo": 1438,
+   "observed_rating": null,
+   "matches": 4,
+   "wins": 0,
+   "losses": 4,
+   "provisional": true,
    "inactive": false,
-   "last_at": 1794109505776
+   "last_at": 1795956306629
   },
   {
    "tag": "ML",
@@ -877,7 +1189,7 @@
    "wins": 2,
    "losses": 6,
    "provisional": true,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793498406292
   },
   {
@@ -893,52 +1205,64 @@
    "last_at": 1788319795952
   },
   {
-   "tag": "Id",
-   "guild": "Lethal Dosis",
-   "elo": 1427,
-   "observed_rating": 1136,
+   "tag": "묘DD묘",
+   "guild": "D4 Wagyu 묘",
+   "elo": 1429,
+   "observed_rating": null,
    "matches": 5,
-   "wins": 1,
-   "losses": 4,
-   "provisional": true,
-   "inactive": false,
-   "last_at": 1793914882435
-  },
-  {
-   "tag": "kF",
-   "guild": "Kinetic Fusion Reforged",
-   "elo": 1423,
-   "observed_rating": 877,
-   "matches": 5,
-   "wins": 1,
-   "losses": 4,
-   "provisional": true,
-   "inactive": true,
-   "last_at": 1792156742864
-  },
-  {
-   "tag": "hook",
-   "guild": "The Uppercut Providers",
-   "elo": 1407,
-   "observed_rating": 1047,
-   "matches": 202,
-   "wins": 54,
-   "losses": 147,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794162906606
-  },
-  {
-   "tag": "DKKL",
-   "guild": "Awesome Dragon King Knight Lord",
-   "elo": 1394,
-   "observed_rating": 160,
-   "matches": 7,
    "wins": 0,
+   "losses": 5,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1795438805597
+  },
+  {
+   "tag": "EDGE",
+   "guild": "Edge",
+   "elo": 1423,
+   "observed_rating": 1156,
+   "matches": 9,
+   "wins": 2,
    "losses": 7,
    "provisional": true,
-   "inactive": true,
-   "last_at": 1787973696715
+   "inactive": false,
+   "last_at": 1795952105800
+  },
+  {
+   "tag": "Apes",
+   "guild": "Animal Planet",
+   "elo": 1414,
+   "observed_rating": 1059,
+   "matches": 199,
+   "wins": 63,
+   "losses": 135,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795288585287
+  },
+  {
+   "tag": "True",
+   "guild": "One Time Too Many",
+   "elo": 1414,
+   "observed_rating": 1170,
+   "matches": 69,
+   "wins": 34,
+   "losses": 35,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795921806054
+  },
+  {
+   "tag": "mddl",
+   "guild": "Meddl Loide",
+   "elo": 1412,
+   "observed_rating": 1009,
+   "matches": 46,
+   "wins": 15,
+   "losses": 31,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795956306629
   },
   {
    "tag": "cell",
@@ -961,20 +1285,32 @@
    "wins": 1,
    "losses": 10,
    "provisional": false,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793210405894
   },
   {
-   "tag": "mddl",
-   "guild": "Meddl Loide",
-   "elo": 1370,
-   "observed_rating": 990,
-   "matches": 26,
-   "wins": 7,
-   "losses": 19,
-   "provisional": false,
+   "tag": "DKKL",
+   "guild": "Awesome Dragon King Knight Lord",
+   "elo": 1385,
+   "observed_rating": 160,
+   "matches": 8,
+   "wins": 0,
+   "losses": 8,
+   "provisional": true,
    "inactive": false,
-   "last_at": 1794165006465
+   "last_at": 1794600005795
+  },
+  {
+   "tag": "Id",
+   "guild": "Lethal Dosis",
+   "elo": 1369,
+   "observed_rating": 1103,
+   "matches": 9,
+   "wins": 1,
+   "losses": 8,
+   "provisional": true,
+   "inactive": false,
+   "last_at": 1794946206446
   },
   {
    "tag": "fM",
@@ -987,6 +1323,18 @@
    "provisional": false,
    "inactive": true,
    "last_at": 1789261812830
+  },
+  {
+   "tag": "hook",
+   "guild": "The Uppercut Providers",
+   "elo": 1363,
+   "observed_rating": 1043,
+   "matches": 227,
+   "wins": 61,
+   "losses": 165,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795287306079
   },
   {
    "tag": "TFS",
@@ -1011,30 +1359,6 @@
    "provisional": false,
    "inactive": true,
    "last_at": 1786818006503
-  },
-  {
-   "tag": "Apes",
-   "guild": "Animal Planet",
-   "elo": 1335,
-   "observed_rating": 981,
-   "matches": 172,
-   "wins": 53,
-   "losses": 118,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794165006465
-  },
-  {
-   "tag": "戦戦戦戦",
-   "guild": "Mortalツkumbat",
-   "elo": 1323,
-   "observed_rating": 1025,
-   "matches": 50,
-   "wins": 13,
-   "losses": 37,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794109505776
   },
   {
    "tag": "dR",
@@ -1069,8 +1393,20 @@
    "wins": 35,
    "losses": 103,
    "provisional": false,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793763124661
+  },
+  {
+   "tag": "戦戦戦戦",
+   "guild": "Mortalツkumbat",
+   "elo": 1286,
+   "observed_rating": 1103,
+   "matches": 69,
+   "wins": 18,
+   "losses": 51,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795921806054
   },
   {
    "tag": "DRKN",
@@ -1081,68 +1417,68 @@
    "wins": 0,
    "losses": 22,
    "provisional": false,
-   "inactive": false,
+   "inactive": true,
    "last_at": 1793477401309
   },
   {
    "tag": "Free",
    "guild": "Virtual Refuge",
-   "elo": 1231,
+   "elo": 1279,
    "observed_rating": 933,
-   "matches": 102,
-   "wins": 22,
+   "matches": 104,
+   "wins": 24,
    "losses": 80,
    "provisional": false,
-   "inactive": true,
-   "last_at": 1791143106626
+   "inactive": false,
+   "last_at": 1795525806038
   },
   {
    "tag": "げえええ",
    "guild": "度asiantaste",
-   "elo": 1217,
+   "elo": 1228,
    "observed_rating": 720,
-   "matches": 64,
-   "wins": 10,
-   "losses": 54,
+   "matches": 67,
+   "wins": 11,
+   "losses": 56,
    "provisional": false,
    "inactive": false,
-   "last_at": 1793677660671
-  },
-  {
-   "tag": "RV",
-   "guild": "I Royal Vanguard I",
-   "elo": 1161,
-   "observed_rating": 907,
-   "matches": 47,
-   "wins": 6,
-   "losses": 41,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794107405848
-  },
-  {
-   "tag": "DUM",
-   "guild": "Sumthing Stoopid Returns",
-   "elo": 1158,
-   "observed_rating": 1118,
-   "matches": 122,
-   "wins": 18,
-   "losses": 104,
-   "provisional": false,
-   "inactive": false,
-   "last_at": 1794109505776
+   "last_at": 1794456606035
   },
   {
    "tag": "EDGE",
    "guild": "Endless Doom Greatest Endeavour",
-   "elo": 1109,
-   "observed_rating": 1127,
-   "matches": 100,
-   "wins": 9,
-   "losses": 91,
+   "elo": 1139,
+   "observed_rating": 1181,
+   "matches": 108,
+   "wins": 12,
+   "losses": 96,
    "provisional": false,
    "inactive": false,
-   "last_at": 1793999406412
+   "last_at": 1795921806054
+  },
+  {
+   "tag": "DUM",
+   "guild": "Sumthing Stoopid Returns",
+   "elo": 1126,
+   "observed_rating": 1048,
+   "matches": 149,
+   "wins": 24,
+   "losses": 125,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795921806054
+  },
+  {
+   "tag": "RV",
+   "guild": "I Royal Vanguard I",
+   "elo": 1053,
+   "observed_rating": 823,
+   "matches": 65,
+   "wins": 7,
+   "losses": 58,
+   "provisional": false,
+   "inactive": false,
+   "last_at": 1795921806054
   }
  ]
 }
