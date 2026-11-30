@@ -1084,6 +1084,20 @@ index pointing here. Read the section for a reading before changing it, and keep
   once, in the opening); the flag family says that a flag in hand has no test (held, R-867); "he" is Denning; the old kinds' readings use the section's own
   words (better, worse, no clear difference; "reads backwards" is gone). Left for (c), with the old kinds: the model page's glossary (flag lead in seconds
   against the tally in flags) and the old node models' lines (fault 5 of `docs/opus/readability-2026-11-29.md`).
+- **The merge (2026-11-30, at his word, R-892; main 82b4fad, then `match-report` at 35d1837).** `git merge --no-ff bundle-4` at 13e7c21: the two
+  conflicts known from the merge on paper, both main's (`CLAUDE.md`; `data/model/flag_cards.json`, the site's rows, written on main). Before the push,
+  on the merged tree: every `.py` of `tools/replay_analysis/` and `tools/golden/` is the branch's file; `docs/`, `knowledge/` and the site are main's;
+  all 72 Python files compile and the seven workflows parse. The development set read there, with main's data (the branch had never been read with
+  it: main's `data/skills.json` is the pull of 29 November, and `template_id_map.json` differs in its `source` line only): the plays file byte for
+  byte the branch's (6,933 plays, 82 matches, 0 errors), 323 Classic rows, `digest.py check` against `plays_digest.json` 0 matches differing (the 482
+  the digest holds beyond the set are not compared). The site's pages and `#/report/<match id>` opened in a browser, no script error.
+  **The rebuild's settings** (Claude's, technical): the Train batch from main, `add_batch` no (the same matches; `replays/requests.txt` asks for no
+  replay that is not stored, so none is fetched), `tqs` no (the TQs leave the report, R-843 to R-845; one old stage fewer to run), `rebuild_forensics`
+  no: `forensics.py` changed on the branch (`casts`, the interrupt record) and the counting line moved, so `data/benchmarks/forensics.json` is of the
+  old matches and the old code, but it is read only by `events.py`, `tq.py` and `forensics.py`'s own answers, the old engine's reports that go at
+  (c), and `forensics.py bench` has never run on the new code: not risked inside the one rebuild. **Not tested anywhere:** the workflow's old stages
+  (`shard`, `tables`, `prepare`, `rows`, `part`, `finish`) on the merged code and on sixteen machines; the trials ran `families` alone. A failing
+  job commits nothing (`finish` does not run); its log is read with `gh run view <id> --log --job <job>`.
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md

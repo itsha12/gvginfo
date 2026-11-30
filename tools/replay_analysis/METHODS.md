@@ -1,7 +1,7 @@
 # How concepts are measured in replay data
 
 Reference for Claude: how each concept is detected in gvg.report replays, and the standard an answer must meet. Current
-state only (the engine of `bundle-4`; lines marked **[until (c)]** go when the old decision kinds are retired after
+state only (the engine built on `bundle-4`, merged into main; lines marked **[until (c)]** go when the old decision kinds are retired after
 the one rebuild, ENGINE_NOTES section 37); history is in docs/CHANGELOG.md, the design in docs/SPEC.md, how each reading was built and tested in
 docs/ENGINE_NOTES.md, every why of a kill or a death in docs/EXECUTION.md, Denning's definitions in docs/DEFINITIONS.md
 and docs/RULINGS.md. The goal is not counting deaths: it is knowing what game state caused each fight, what the fight

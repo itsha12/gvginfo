@@ -1,7 +1,7 @@
 # GvG Info analysis engine: specification
 
-This is the current state of the engine, not its history: the engine of `bundle-4`, which lands on main in one piece
-(R-322). Lines marked **[until (c)]** describe what stays only until the old decision kinds are retired, after the one
+This is the current state of the engine, not its history: the engine built on `bundle-4` and merged into main in one
+piece (R-322, R-892). Lines marked **[until (c)]** describe what stays only until the old decision kinds are retired, after the one
 rebuild has been read with Denning (ENGINE_NOTES section 37 (c)); they are deleted then. Edits replace text; nothing is
 appended with a date. History is in `docs/CHANGELOG.md`; Denning's definitions and decisions are in `docs/RULINGS.md` (cited here as R-nnn) and, by
 topic, in `docs/DEFINITIONS.md`; how each reading is built and what it was tested against is in `docs/ENGINE_NOTES.md`;

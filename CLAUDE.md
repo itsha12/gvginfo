@@ -85,8 +85,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   - `docs/ENGINE_NOTES.md`: how each engine reading is built and what it is tested against (index below). Read the
     section for a reading before changing it, and update it in the same session.
   - `docs/SPEC.md`: the engine as it is now (tiers, nodes, decisions, the rules every node follows). Current state
-    only; edits replace text, nothing is appended with a date. (It describes the engine of `bundle-4`, which
-    lands with the merge; its lines marked "[until (c)]" go when the old kinds are retired.)
+    only; edits replace text, nothing is appended with a date. (Its lines marked "[until (c)]" go when the
+    old decision kinds are retired, after the one rebuild.)
   - `docs/REDESIGN.md`: the plan for the decision tier (families, scenarios, calls, steps and gates).
   - `docs/RULINGS.md`: Denning's definitions and decisions, numbered R-nnn, never renumbered; new rulings are appended
     with the next number. A ruling overrides Claude's reasoning. Cite the number, don't re-litigate. Search it; never
@@ -113,7 +113,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   with match moments; his corrections go in `data/model_corrections.json` with his reason. Denning: after each batch
   give a snapshot across all the learnings, not one highlighted item, and favour the detailed ones (skills cast, run
   times, runners, node-model readings, values, usual play, discovery).
-- Matches count from 6 September 2026 (R-864; on `bundle-4`: main's engine still reads 1 September until the merge):
+- Matches count from 6 September 2026 (R-864):
   replays before `common.TRAIN_FROM` are left out of training and of replay benchmarks, and new picks start at
   `common.PICK_FROM` (7 September); strength and lineup ratings still use every result (METHODS.md "Which matches
   count"). Three earlier games which hold rows he marked are kept as tests only (R-866; `common.TESTS_ONLY`): a full
@@ -162,9 +162,9 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
 ## Working rules for the analysis engine (every session)
 The full rules, with how each reading is built and the games it is tested against, are in `docs/ENGINE_NOTES.md`
 (moved there word for word on 2026-11-24). These are the ones no session may miss:
-- `bundle-4` lands in one piece, then one rebuild (R-322); never merge it piecemeal. The branch's own `CLAUDE.md` and
-  `docs/` are old copies: main's are the ones kept up to date. No engine change between chunks: one bundled change,
-  one rebuild, compared with the reading before it.
+- `bundle-4` is merged into main (2026-11-30, R-892) and the branch is spent: one rebuild follows it (R-322), and the
+  next bundled engine change (family 4) is built on a branch of its own, never on main piecemeal. No engine change
+  between chunks: one bundled change, one rebuild, compared with the reading before it.
 - Check the reading after every change (R-453): the development set, then `review.py score` with main's review key.
   A failing Classic row is fixed before anything else (R-494). Full runs only at a checkpoint, and a full run needs
   the machine to itself (a second run beside it hangs without a word). After a change to a record, compare the plays
