@@ -42,7 +42,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   the counted list (e.g. `batches.json`), the new ones read only by the Train batch that adds them. "Update matches" ran
   (46470656705, main 69ff328, 208 new): `strength.py` and `lineup.py` read every result, so the blend's fit may move win
   chances against run 46456134219's; the plays should not move.
-- His report marks will be saved to `data/model/report_marks.json` on main (`report-marks`, once merged): yours to file
+- His report marks will be saved to `data/model/report_marks.json` on main (on main since 2026-11-30): yours to file
   in the review key at the checkpoint (format in its `about`; ids `f-<s>-<team>`, `o-<kind>-<s>`, `d-<s>-<team>-<who>`).
 
 ## Queued for Opus (newest last; Opus clears a line when done)
@@ -286,7 +286,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 ## Log (newest first)
 - 2026-11-30, afternoon: "Update matches" run (46470656705, 208 new, list to 30 November); 549 stored replays wanted
   since 6 September; "Fetch replays" held (see "For Fable"). Marking on the report built on `report-marks` (7ac4fca; his
-  formats: decisions as on the Game review, deaths as on the Execution view), checked in Chrome; not merged (his word).
+  formats: decisions as on the Game review, deaths as on the Execution view; the old colours; the rows not marked yet,
+  deaths left out as optional), checked in Chrome; merged to main at his word.
 - 2026-11-30, morning: the rebuild read (run 46361709889, every gate held, no match added); the exporter run on its
   plays (`reports` 5829bcf, 519 files, words only).
 - 2026-11-29, before midnight: `match-report` rebased on main 1cfe245 (fae6b19 is now 5d9771f; 9 commits, the same
