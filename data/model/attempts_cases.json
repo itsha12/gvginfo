@@ -1,0 +1,1268 @@
+{
+ "attempts": 15893,
+ "matches": 520,
+ "tables": {
+  "A": {
+   "within 0.6 s": [
+    2115,
+    5636
+   ],
+   "0.6 to 1.8 s": [
+    1671,
+    4959
+   ],
+   "over 1.8 s": [
+    1516,
+    5298
+   ]
+  },
+  "B": {
+   "no strip": [
+    3732,
+    9940
+   ],
+   "a strip before the first big hit": [
+    293,
+    877
+   ],
+   "a strip at or after it": [
+    1277,
+    5076
+   ],
+   "prots up at the first hit, no strip": [
+    435,
+    2116
+   ],
+   "prots up at the first hit, a prot stripped": [
+    393,
+    1783
+   ]
+  },
+  "C": {
+   "none": [
+    3622,
+    10310
+   ],
+   "some, before the first big hit": [
+    847,
+    2196
+   ],
+   "some, at or after it": [
+    833,
+    3387
+   ]
+  },
+  "D-prot": {
+   "missed (and not taken by anyone else)": [
+    1910,
+    3917
+   ],
+   "missed by one, taken by another": [
+    499,
+    3653
+   ],
+   "taken, nobody missed it": [
+    785,
+    4461
+   ],
+   "no chance either way": [
+    2108,
+    3862
+   ]
+  },
+  "D-heal": {
+   "missed (and not taken by anyone else)": [
+    1657,
+    2640
+   ],
+   "missed by one, taken by another": [
+    209,
+    1367
+   ],
+   "taken, nobody missed it": [
+    849,
+    6164
+   ],
+   "no chance either way": [
+    2587,
+    5722
+   ]
+  },
+  "D-interrupt": {
+   "missed (and not taken by anyone else)": [
+    1882,
+    6802
+   ],
+   "missed by one, taken by another": [
+    51,
+    373
+   ],
+   "taken, nobody missed it": [
+    92,
+    479
+   ],
+   "no chance either way": [
+    3277,
+    8239
+   ]
+  },
+  "D-strip": {
+   "missed (and not taken by anyone else)": [
+    142,
+    608
+   ],
+   "taken, nobody missed it": [
+    393,
+    1783
+   ],
+   "no chance either way": [
+    4767,
+    13502
+   ]
+  },
+  "D-pressure": {
+   "missed (and not taken by anyone else)": [
+    1612,
+    4865
+   ],
+   "taken, nobody missed it": [
+    952,
+    3473
+   ],
+   "no chance either way": [
+    2738,
+    7555
+   ]
+  },
+  "D-let through": {
+   "missed (and not taken by anyone else)": [
+    204,
+    1700
+   ],
+   "missed by one, taken by another": [
+    19,
+    81
+   ],
+   "taken, nobody missed it": [
+    381,
+    1094
+   ],
+   "no chance either way": [
+    4698,
+    13018
+   ]
+  },
+  "E": {
+   "0": [
+    1686,
+    4073
+   ],
+   "1": [
+    984,
+    3586
+   ],
+   "2": [
+    854,
+    3121
+   ],
+   "3+": [
+    1778,
+    5113
+   ]
+  },
+  "F": {
+   "0": [
+    3512,
+    9995
+   ],
+   "1": [
+    1603,
+    4548
+   ],
+   "2+": [
+    187,
+    1350
+   ]
+  }
+ },
+ "busy": 37,
+ "out_of_energy": 244,
+ "x3": {
+  "prot": {
+   "side": "defence",
+   "words": "a prot ready on a monk in reach who was not busy, not cast on the target",
+   "verdict": "passes",
+   "taken": [
+    8114,
+    15.824500862706433
+   ],
+   "missed": [
+    3917,
+    48.761807505744194
+   ],
+   "difference": -27.585731610127095,
+   "range": [
+    -29.094808763156383,
+    -26.028902382670264
+   ],
+   "groups_right": [
+    10,
+    10
+   ],
+   "late": [
+    0,
+    NaN
+   ]
+  },
+  "heal": {
+   "side": "defence",
+   "words": "a heal ready on a monk in reach with energy, who was not busy, not cast on the target before the outcome",
+   "verdict": "passes",
+   "taken": [
+    7531,
+    14.04859912362236
+   ],
+   "missed": [
+    2640,
+    62.765151515151516
+   ],
+   "difference": -45.15054642480211,
+   "range": [
+    -47.08122243233611,
+    -43.18260984381935
+   ],
+   "groups_right": [
+    10,
+    10
+   ],
+   "late": [
+    0,
+    NaN
+   ]
+  },
+  "interrupt": {
+   "side": "defence",
+   "words": "a spike skill cast with an interrupt of ours ready and in range, and it went off (on a spike of 400 or more only, R-805)",
+   "verdict": "passes",
+   "taken": [
+    159,
+    18.867924528301888
+   ],
+   "missed": [
+    2689,
+    29.9739680178505
+   ],
+   "difference": -15.546681277415905,
+   "range": [
+    -20.904259273106398,
+    -9.311470282943137
+   ],
+   "groups_right": [
+    10,
+    10
+   ],
+   "late": [
+    0,
+    NaN
+   ]
+  },
+  "strip": {
+   "side": "attack",
+   "words": "a prot on the target with a strip of ours ready and in range, and none came (taken: the strip before the first big hit; a strip during it is read in section H against its own like)",
+   "verdict": "fails",
+   "taken": [
+    671,
+    32.93591654247392
+   ],
+   "missed": [
+    608,
+    23.355263157894736
+   ],
+   "difference": 6.588881856049192,
+   "range": [
+    2.9988404262958133,
+    10.563988645636812
+   ],
+   "groups_right": [
+    8,
+    10
+   ],
+   "late": [
+    1728,
+    28.47222222222222
+   ]
+  },
+  "pressure": {
+   "side": "attack",
+   "words": "an interrupt of ours ready on one of their monks in reach of the target, and none landed on their monks",
+   "verdict": "fails",
+   "taken": [
+    1961,
+    35.90005099439061
+   ],
+   "missed": [
+    4865,
+    33.13463514902364
+   ],
+   "difference": -1.5250283013788617,
+   "range": [
+    -3.500310060450059,
+    0.4493944069367013
+   ],
+   "groups_right": [
+    5,
+    10
+   ],
+   "late": [
+    1512,
+    16.402116402116402
+   ]
+  },
+  "let through": {
+   "side": "attack",
+   "words": "a prot or heal for the target on the list of skills worth interrupting that landed, with an interrupt of ours ready, in reach and with time to react (on a spike of 400 or more only, R-850)",
+   "verdict": "passes",
+   "taken": [
+    279,
+    37.992831541218635
+   ],
+   "missed": [
+    514,
+    16.536964980544745
+   ],
+   "difference": 12.755706110317771,
+   "range": [
+    7.3750538148818645,
+    17.450169014663725
+   ],
+   "groups_right": [
+    9,
+    10
+   ],
+   "late": [
+    0,
+    NaN
+   ]
+  }
+ },
+ "faults_told": [
+  "prot",
+  "heal",
+  "interrupt"
+ ],
+ "faults_ruled": [
+  "strip",
+  "let through"
+ ],
+ "faults_by_ruling": [
+  "interrupt"
+ ],
+ "parts": {
+  "H1. On the spikes and bursts | a damage-raising stance up on him (R-740)": {
+   "status": "a fault by his ruling",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    259,
+    24.71042471042471
+   ],
+   "without": [
+    328,
+    17.98780487804878
+   ],
+   "difference": 13.41383066503689,
+   "range": [
+    8.528866511143354,
+    19.053708231535406
+   ],
+   "groups_right": [
+    10,
+    10
+   ],
+   "against": "against the same players in the same matches, out of a stance",
+   "against_all": {
+    "without": [
+     15622,
+     33.452822942004865
+    ],
+    "difference": 2.594092076200648,
+    "range": [
+     -2.6433980001939634,
+     7.758275967597224
+    ],
+    "groups_right": [
+     6,
+     10
+    ],
+    "verdict": "fails"
+   }
+  },
+  "H1. On the spikes and bursts | a block up on him, over a third of the spike attacks": {
+   "status": "a why of the attack's (R-831)",
+   "should": "kill less",
+   "verdict": "passes",
+   "with": [
+    1716,
+    21.153846153846153
+   ],
+   "without": [
+    8303,
+    33.819101529567625
+   ],
+   "difference": -6.933611385254112,
+   "range": [
+    -8.90496362181044,
+    -5.167267828219263
+   ],
+   "groups_right": [
+    10,
+    10
+   ],
+   "against": "the block itself left out of the prots held level; the other prots on him still are",
+   "against_all": {
+    "without": [
+     8303,
+     33.819101529567625
+    ],
+    "difference": 1.230536431427265,
+    "range": [
+     -0.743117290049802,
+     3.0028914192948557
+    ],
+    "groups_right": [
+     4,
+     10
+    ],
+    "verdict": "fails"
+   }
+  },
+  "H1. On the spikes and bursts | spell immunity up on him, the spike with spells in it": {
+   "status": "a why of the attack's",
+   "should": "kill less",
+   "verdict": "fails",
+   "with": [
+    37,
+    35.13513513513514
+   ],
+   "without": [
+    14414,
+    32.39211877341474
+   ],
+   "difference": 1.5665551365332129,
+   "range": [
+    -12.025535721564044,
+    14.116354318038892
+   ],
+   "groups_right": [
+    5,
+    10
+   ],
+   "against": "the immunity itself left out of the prots held level",
+   "against_all": {
+    "without": [
+     14414,
+     32.39211877341474
+    ],
+    "difference": 10.26827586648021,
+    "range": [
+     -3.2469714183263987,
+     23.050637793559194
+    ],
+    "groups_right": [
+     5,
+     10
+    ],
+    "verdict": "fails"
+   }
+  },
+  "H1. On the spikes and bursts | Deep Wound carried and not on him in time (R-751)": {
+   "status": "a why of the attack's",
+   "should": "kill less",
+   "verdict": "passes",
+   "with": [
+    7183,
+    31.63023806209105
+   ],
+   "without": [
+    6093,
+    35.220745117347775
+   ],
+   "difference": -5.707504454584601,
+   "range": [
+    -7.016127526209365,
+    -4.415040546854523
+   ],
+   "groups_right": [
+    10,
+    10
+   ]
+  },
+  "H1. On the spikes and bursts | Deep Wound left on him, a removal ready (R-725)": {
+   "status": "a fault by his ruling",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    1401,
+    54.31834403997144
+   ],
+   "without": [
+    6360,
+    30.58176100628931
+   ],
+   "difference": 26.278221076562758,
+   "range": [
+    23.42948643512221,
+    29.011237662255184
+   ],
+   "groups_right": [
+    10,
+    10
+   ]
+  },
+  "H1. On the spikes and bursts | Shadow Shroud on him at the spike": {
+   "status": "context: the attack's good play",
+   "should": "kill more",
+   "verdict": "fails",
+   "with": [
+    290,
+    40.3448275862069
+   ],
+   "without": [
+    15591,
+    33.179398370854976
+   ],
+   "difference": 3.8742601464097235,
+   "range": [
+    -1.5295804984046775,
+    10.60941111877583
+   ],
+   "groups_right": [
+    5,
+    10
+   ]
+  },
+  "H1. On the spikes and bursts | a monk of his stopped at the spike": {
+   "status": "context: the attack's good play",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    2011,
+    31.079065141720534
+   ],
+   "without": [
+    13870,
+    33.633741888969
+   ],
+   "difference": 5.442567351770965,
+   "range": [
+    3.4828372773494296,
+    7.241991353717092
+   ],
+   "groups_right": [
+    9,
+    10
+   ]
+  },
+  "H1. On the spikes and bursts | Shadow Shroud, against the same team's other spikes": {
+   "status": "the attack's good play (R-849)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    290,
+    40.3448275862069
+   ],
+   "without": [
+    615,
+    36.09756097560975
+   ],
+   "difference": 11.41931601335051,
+   "range": [
+    5.273787784815965,
+    17.372550980495273
+   ],
+   "groups_right": [
+    9,
+    10
+   ],
+   "against": "no prots held level (none can be cast on him); the same teams in the same matches",
+   "by_name": "R-849",
+   "against_all": {
+    "without": [
+     15591,
+     33.179398370854976
+    ],
+    "difference": 3.8742601464097235,
+    "range": [
+     -1.5295804984046775,
+     10.60941111877583
+    ],
+    "groups_right": [
+     5,
+     10
+    ],
+    "verdict": "fails"
+   }
+  },
+  "H1. On the spikes and bursts | a spike: a prot stripped before the first big hit": {
+   "status": "the strip that matters (R-835)",
+   "should": "kill more",
+   "verdict": "fails",
+   "with": [
+    256,
+    39.84375
+   ],
+   "without": [
+    166,
+    27.710843373493976
+   ],
+   "difference": 10.688194406338475,
+   "range": [
+    3.2159246115263094,
+    18.304573889152607
+   ],
+   "groups_right": [
+    8,
+    10
+   ],
+   "against": "against prots on him before, a strip ready and none that matters; the prots before the strip held level",
+   "by_name": "R-842",
+   "against_all": {
+    "without": [
+     166,
+     27.710843373493976
+    ],
+    "difference": -0.49966407650670963,
+    "range": [
+     -8.223680599363458,
+     7.051905610277496
+    ],
+    "groups_right": [
+     4,
+     10
+    ],
+    "verdict": "fails"
+   }
+  },
+  "H1. On the spikes and bursts | a burst: a prot or heal stripped before it": {
+   "status": "the strip that matters (R-835)",
+   "should": "kill more",
+   "verdict": "fails",
+   "with": [
+    412,
+    28.640776699029125
+   ],
+   "without": [
+    442,
+    21.71945701357466
+   ],
+   "difference": 2.9113504490484834,
+   "range": [
+    -1.0177947769761382,
+    7.106289303697
+   ],
+   "groups_right": [
+    6,
+    10
+   ],
+   "against": "against the same, on bursts",
+   "against_all": {
+    "without": [
+     442,
+     21.71945701357466
+    ],
+    "difference": -5.507904663565926,
+    "range": [
+     -9.440736196388539,
+     -1.5231819933871538
+    ],
+    "groups_right": [
+     2,
+     10
+    ],
+    "verdict": "reads backwards"
+   }
+  },
+  "H1. On the spikes and bursts | a spike: a strip took a prot or heal that landed during it": {
+   "status": "the strip that matters (R-835)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    1130,
+    18.849557522123895
+   ],
+   "without": [
+    2118,
+    13.975448536355051
+   ],
+   "difference": 8.132896047680443,
+   "range": [
+    5.643488887254094,
+    10.609350206994112
+   ],
+   "groups_right": [
+    9,
+    10
+   ],
+   "against": "against an enchantment prot or heal that landed on him during it and no strip took: a strip can only take what the monks put on",
+   "against_all": {
+    "without": [
+     2118,
+     13.975448536355051
+    ],
+    "difference": 8.495378876873566,
+    "range": [
+     6.018472753026006,
+     10.959899944670305
+    ],
+    "groups_right": [
+     9,
+     10
+    ],
+    "verdict": "passes"
+   }
+  },
+  "H1. On the spikes and bursts | a spike:   ... the strip dealing damage (Shatter)": {
+   "status": "the strip that matters (R-835)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    1021,
+    18.02154750244858
+   ],
+   "without": [
+    2118,
+    13.975448536355051
+   ],
+   "difference": 7.473326111691985,
+   "range": [
+    4.581267316829394,
+    10.150516794112002
+   ],
+   "groups_right": [
+    9,
+    10
+   ],
+   "against_all": {
+    "without": [
+     2118,
+     13.975448536355051
+    ],
+    "difference": 7.815240569587589,
+    "range": [
+     4.929415117525686,
+     10.456436523622768
+    ],
+    "groups_right": [
+     9,
+     10
+    ],
+    "verdict": "passes"
+   }
+  },
+  "H1. On the spikes and bursts | a spike:   ... the strip dealing none": {
+   "status": "the strip that matters (R-839)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    109,
+    26.605504587155966
+   ],
+   "without": [
+    2118,
+    13.975448536355051
+   ],
+   "difference": 14.311069484783342,
+   "range": [
+    7.8417592435599754,
+    21.093091431700525
+   ],
+   "groups_right": [
+    9,
+    10
+   ],
+   "against_all": {
+    "without": [
+     2118,
+     13.975448536355051
+    ],
+    "difference": 14.866215681818352,
+    "range": [
+     8.32378685249277,
+     21.749052475368433
+    ],
+    "groups_right": [
+     9,
+     10
+    ],
+    "verdict": "passes"
+   }
+  },
+  "H1. On the spikes and bursts | a spike: a damaging strip during it that took neither": {
+   "status": "damage like any other, no strip (R-840)",
+   "should": "kill more",
+   "verdict": "fails",
+   "with": [
+    266,
+    36.46616541353384
+   ],
+   "without": [
+    2941,
+    38.014280856851414
+   ],
+   "difference": -0.5027949583792282,
+   "range": [
+    -5.143614734233779,
+    3.3660526726734004
+   ],
+   "groups_right": [
+    5,
+    10
+   ],
+   "against": "against the spikes with no strip at all; evidence only: its damage is in the spike's own sum"
+  },
+  "H1. On the spikes and bursts | a burst: a strip took a prot or heal that landed during it": {
+   "status": "the strip that matters (R-835)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    1843,
+    13.944655453065655
+   ],
+   "without": [
+    4550,
+    12.703296703296704
+   ],
+   "difference": 4.055777943313696,
+   "range": [
+    2.608060647718477,
+    5.581104173756226
+   ],
+   "groups_right": [
+    10,
+    10
+   ],
+   "against": "against the same, on bursts",
+   "against_all": {
+    "without": [
+     4550,
+     12.703296703296704
+    ],
+    "difference": 4.5573689950547,
+    "range": [
+     3.0950702674131914,
+     6.0446770479257275
+    ],
+    "groups_right": [
+     10,
+     10
+    ],
+    "verdict": "passes"
+   }
+  },
+  "H1. On the spikes and bursts | a prot or heal of his monks' for him interrupted": {
+   "status": "the attack's good play (R-836)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    1174,
+    33.98637137989778
+   ],
+   "without": [
+    10442,
+    20.934686841601227
+   ],
+   "difference": 9.576092589743547,
+   "range": [
+    7.56940059838382,
+    11.38733634019592
+   ],
+   "groups_right": [
+    10,
+    10
+   ]
+  },
+  "H1. On the spikes and bursts | one of his monks knocked down at the spike": {
+   "status": "the attack's good play (R-836)",
+   "should": "kill more",
+   "verdict": "fails",
+   "with": [
+    568,
+    32.3943661971831
+   ],
+   "without": [
+    15313,
+    33.34421733167897
+   ],
+   "difference": 7.528729285178491,
+   "range": [
+    4.119910474735612,
+    10.643624434246544
+   ],
+   "groups_right": [
+    7,
+    10
+   ],
+   "by_name": "R-842"
+  },
+  "H2. The interrupt on a burst on a hurt player | an interrupt ready and the skill went off": {
+   "status": "not a fault (R-805)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    3761,
+    26.508907205530445
+   ],
+   "without": [
+    197,
+    23.3502538071066
+   ],
+   "difference": 7.642381968175601,
+   "range": [
+    2.93718020792586,
+    11.80932157673622
+   ],
+   "groups_right": [
+    9,
+    10
+   ]
+  },
+  "H3. On the 9,174 times a player was kept in danger | a prot ready and not cast on him": {
+   "status": "a fault (checked)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    3126,
+    35.82853486884197
+   ],
+   "without": [
+    3252,
+    13.191881918819186
+   ],
+   "difference": 19.350514000004605,
+   "range": [
+    17.553290947227875,
+    21.113999697957503
+   ],
+   "groups_right": [
+    10,
+    10
+   ]
+  },
+  "H3. On the 9,174 times a player was kept in danger | a heal ready and not cast on him": {
+   "status": "a fault (checked)",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    1856,
+    43.42672413793103
+   ],
+   "without": [
+    2654,
+    10.92690278824416
+   ],
+   "difference": 30.820688082819835,
+   "range": [
+    28.572641930905366,
+    32.9118978517761
+   ],
+   "groups_right": [
+    10,
+    10
+   ]
+  },
+  "H3. On the 9,174 times a player was kept in danger | Deep Wound left on him, a removal ready (R-725)": {
+   "status": "a fault by his ruling",
+   "should": "kill more",
+   "verdict": "passes",
+   "with": [
+    759,
+    52.17391304347826
+   ],
+   "without": [
+    2828,
+    32.95615275813296
+   ],
+   "difference": 19.821755520226176,
+   "range": [
+    16.22113892755521,
+    23.393144041875324
+   ],
+   "groups_right": [
+    10,
+    10
+   ]
+  }
+ },
+ "together": {
+  "strip": {
+   "against": 608,
+   "rows": [
+    [
+     -3.0,
+     -1.5,
+     67,
+     -2.7127404306168756,
+     -11.759813939954697,
+     5.277667597005877
+    ],
+    [
+     -1.5,
+     -0.5,
+     38,
+     -5.844869878783181,
+     -13.940188042326664,
+     2.3411490684893757
+    ],
+    [
+     -0.5,
+     0.0,
+     29,
+     null
+    ],
+    [
+     0.0,
+     0.5,
+     972,
+     1.416881238087884,
+     -1.6638983407310637,
+     4.763837026401393
+    ],
+    [
+     0.5,
+     1.0,
+     136,
+     3.724545372120697,
+     -1.39370023025635,
+     9.536956094008156,
+     {
+      "plain": [
+       -0.17999002983326226,
+       -5.074767947324248,
+       5.545817741579903
+      ]
+     }
+    ],
+    [
+     1.0,
+     1.5,
+     201,
+     5.017205952470297,
+     -0.010235528162528025,
+     9.900120170069348,
+     {
+      "plain": [
+       -1.5267664594080068,
+       -6.996564863311039,
+       3.363917947595872
+      ]
+     }
+    ],
+    [
+     1.5,
+     3.0,
+     213,
+     7.379471096522241,
+     2.525393746306265,
+     11.73309596971095,
+     {
+      "plain": [
+       -1.7975155623770591,
+       -6.672868939085297,
+       2.7098064555098893
+      ]
+     }
+    ],
+    [
+     3.0,
+     8.1,
+     127,
+     8.610421050314878,
+     3.834550609855847,
+     13.422309550014228,
+     {
+      "plain": [
+       -6.8227043641084615,
+       -12.135811868389515,
+       -1.8139566520020074
+      ]
+     }
+    ]
+   ]
+  },
+  "pressure": {
+   "against": 4865,
+   "rows": [
+    [
+     -3.0,
+     -1.5,
+     584,
+     0.7547560498788339,
+     -2.1035092229320127,
+     3.5979563214783665
+    ],
+    [
+     -1.5,
+     -0.5,
+     337,
+     -0.11712042271516468,
+     -3.7871059965340628,
+     3.7815657009125023
+    ],
+    [
+     -0.5,
+     0.0,
+     154,
+     -1.5048658894136122,
+     -8.101910423209151,
+     4.669808063730634
+    ],
+    [
+     0.0,
+     0.5,
+     462,
+     -3.7057494984627506,
+     -7.441380124487793,
+     0.23150106003796264
+    ],
+    [
+     0.5,
+     1.0,
+     188,
+     2.057889789166697,
+     -2.996784085121087,
+     6.782101441762509,
+     {
+      "plain": [
+       -1.9089661160079752,
+       -6.717342639081946,
+       3.0018189247928118
+      ]
+     }
+    ],
+    [
+     1.0,
+     1.5,
+     202,
+     2.8850683181290417,
+     -2.1657548607930273,
+     8.348125823651548,
+     {
+      "plain": [
+       -4.3531019713140795,
+       -9.471378226891215,
+       1.241272060673509
+      ]
+     }
+    ],
+    [
+     1.5,
+     3.0,
+     552,
+     7.345898507940822,
+     4.336847021601743,
+     10.448170323150748,
+     {
+      "plain": [
+       -6.131940382334681,
+       -9.241950494544982,
+       -3.0857158668936844
+      ]
+     }
+    ],
+    [
+     3.0,
+     8.1,
+     994,
+     1.4289101446658115,
+     -0.07642160812886159,
+     3.158951392994165,
+     {
+      "plain": [
+       -22.481697804650068,
+       -24.37711880461881,
+       -20.388014806090677
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ "thrown": {
+  "spikes": 15275,
+  "matches": 517,
+  "killed": 20.170212765957444,
+  "landed_as_an_attempt": 55.21440261865794,
+  "rows": {
+   "Aegis on him as the first skill lands": {
+    "n": 76,
+    "killed": 11.842105263157894,
+    "landed_middle": 61.0,
+    "attempt": 21.052631578947366,
+    "failed_spells": 37,
+    "difference": -8.785345295712963,
+    "range": [
+     -14.966969436124971,
+     -1.486358967278067
+    ],
+    "groups_right": [
+     7,
+     10
+    ],
+    "verdict": "fails"
+   },
+   "Aegis coming during it": {
+    "n": 836,
+    "killed": 1.674641148325359,
+    "landed_middle": 253.0,
+    "attempt": 39.952153110047846,
+    "failed_spells": 540,
+    "difference": -21.85006779369197,
+    "range": [
+     -23.413686750867182,
+     -20.31680904684511
+    ],
+    "groups_right": [
+     10,
+     10
+    ],
+    "verdict": "passes"
+   },
+   "a block on him at its start, no Aegis": {
+    "n": 2770,
+    "killed": 12.996389891696749,
+    "landed_middle": 271.0,
+    "attempt": 48.014440433213,
+    "failed_spells": 235,
+    "difference": -8.302502266187892,
+    "range": [
+     -9.670914939751887,
+     -7.017846477700129
+    ],
+    "groups_right": [
+     10,
+     10
+    ],
+    "verdict": "passes"
+   },
+   "Aegis coming during it, against targets still alive": {
+    "n": 836,
+    "killed": 1.674641148325359,
+    "at": 1.8,
+    "against": [
+     10968,
+     18.900437636761488
+    ],
+    "difference": -17.938970361498434,
+    "range": [
+     -19.264600251543655,
+     -16.49301667455079
+    ],
+    "groups_right": [
+     10,
+     10
+    ],
+    "verdict": "passes"
+   }
+  }
+ }
+}

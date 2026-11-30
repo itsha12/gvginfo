@@ -27,12 +27,12 @@ def _blind_secs(blinds, t0, t1):
 
 def _ctx(rid):
     """What every node's rows need from one match."""
-    import tq, eventlayer as EL
+    import events, eventlayer as EL      # events.analysis, not tq's wrapper of it: tq.py retires at the close
     from replaylib import Match
     from state import GameState, d
     from strength import strength_gap
     from buildfeat import matchup
-    a = tq._analysis(rid); R = EL.records(rid)
+    a = events.analysis(rid); R = EL.records(rid)
     st = GameState(Match.from_branch(rid)); m = st.m
     tags = [t["tag"] for t in a["meta"]["teams"]]
     tm_of = {m.tag[k]: k for k in (1, 2)}
@@ -127,7 +127,7 @@ def _pressure_fight(o, e, w):
     df = lambda k: round((o[k] - e[k]) / w, 2)
     return {"kite_secs_diff": df("kite_secs"), "prekite_secs_diff": df("prekite_secs"), "degen_diff": df("degen_pip_secs"),
             "baits_diff": df("baits"), "knockdowns_diff": df("knockdowns"), "knockdowns_on_casting_diff": df("knockdowns_on_casting"),
-            "disable_diff": df("disable_skill_secs"), "castprev_diff": df("castprev_secs")}
+            "disable_diff": df("disable_skill_secs"), "castprev_diff": df("castprev_triggered")}     # casts punished, not seconds up (R-330)
 
 
 def _pressure_pp(o, e, w):
@@ -135,7 +135,7 @@ def _pressure_pp(o, e, w):
     the enemy's kiting and baits against it."""
     r = lambda v: round(v / w, 2)
     return {"knockdowns_10s": r(o["knockdowns"]), "knockdowns_on_casting_10s": r(o["knockdowns_on_casting"]),
-            "disable_10s": r(o["disable_skill_secs"]), "castprev_10s": r(o["castprev_secs"]), "degen_10s": r(o["degen_pip_secs"]),
+            "disable_10s": r(o["disable_skill_secs"]), "castprev_10s": r(o["castprev_triggered"]), "degen_10s": r(o["degen_pip_secs"]),
             "enemy_kite_10s": r(e["kite_secs"] + e["prekite_secs"]), "enemy_baits_10s": r(e["baits"])}
 
 
@@ -386,8 +386,8 @@ def _build(node, rid, V):
                     size=r["size"], minute=round(te / 60, 1), strength_gap=gaps[fg])
             elif node == "split_effect":
                 if s_.get("entered_base") is None: continue
-                from common import line as LINE
-                heal = sum(1 for x in s_["members"] if "Monk" in x or x in ("Prot",))
+                from common import line as LINE, backline_roles
+                heal = sum(1 for x in s_["members"] if x in backline_roles(st.m, tm_of[tg]))        # backline monks on the split, by their bars (R-698)
                 se = _row(sb, s_["entered_base"])
                 add(tg, s_["start"], int(r["pit_kills"] > 0), latency=latency, defenders=r["defenders"], size=r["size"],
                     main_diff=r["main_diff"], split_healers=heal, def_npc_value=se[fg].get("npc_value"),

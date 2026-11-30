@@ -1,0 +1,3284 @@
+"""Execution of a play, read the same way for both teams (REDESIGN 2.12; R-299, R-572, R-621).
+
+How a play was carried out over the whole play (R-710), for the team that makes the play ("own") and for the players it meets
+("their"), each side by the same measures, so that the enemy's execution is scored as ours is (R-299) and is never
+offered as a fix. A record kept beside the plays (`flag_cost[rid].execution`, one entry a play id): it tells no play
+and changes none.
+
+The window is the whole play, from its start to its end (R-710; before it, the first 20 s); nothing under EXEC_MIN_S. A
+team held in its base is read on the first HOLD_FIRST_S of the hold as well (`first`, R-621). Each kill attempt is to
+be read to its own outcome (stage X2), so execution stays read before the result (R-299). Who is read: the players the play names (`who`, a split
+or its defence), else the team's main team at the second the play is told; against them, every enemy player in the
+same fight as one of them in the window (`Moments.linked`, the one reading of who is in which fight, R-464). A play
+whose players meet nobody has `n[1]` 0 and its measures say only what it did on its own (a run, a stand-off).
+
+Measures (MEASURES: key, the direction a higher value should go for the team doing it, what it is in a player's words).
+Amounts by players are a living player a 10 s; counts are the group's a 10 s; shares are 0 to 1, blank where there is
+nothing to take a share of (a blank that means "no damage dealt", not a fault, R-460).
+
+Sources: the replay's damage, heal and interrupt events; degen, which the replay records as no damage, from gvg.report
+(`degen.py`, R-638, R-649: in the damage on their players, the shares and the damage on their NPCs, and shown apart);
+`pressure.py` (kiting, baits, knockdowns, disables, cast prevention); the event layer (`eventlayer.py`: strips and wasted strips, time spent Blind, hexes kept up, hex
+removal); the usual damage of each role (`eventlayer.usual_dps`, the role's measured middle).
+The team's own care, read with `forensics.py` on the play's window (the measurements of a death, asked of a play):
+casts into a ready interrupt (`Forensics.casting`), attacks made while Blind, and damage taken off a shield set while
+not casting (`Forensics.sets_damage`).
+Energy taken from their players (R-685, R-692: whom a Mesmer drains, their monks or their midline, is execution and no
+decision): `energy.denial`, the points taken by Energy Surge, Energy Burn, Mind Wrack, Power Leak, Shame, Guilt and
+Malaise, and the share of them taken from their backline monks.
+Carried from the old engine's execution nodes (stage X1, REDESIGN.md "Execution"): spike spread and spikes on healers
+(the event layer's spikes), casts while Dazed (`Forensics.casting`), Blind on their frontline and defensive Blind, the
+right strip and the worth stripped, the right hex removed (the event layer, valued against what was in range,
+`eventlayer.valued`), time their players spent Crippled (control on a runner), and the share of our speed and escape
+skills off recharge as the play starts (a split's escapes at a collapse).
+Not read here yet (stage X2): what a prot did (R-636); how well a monk spends his energy (R-704); the spike package (R-708).
+
+The faults (stage X4; R-713 to R-715): `deaths` keeps every death of a player with the checked chances his team missed (`flag_cost[rid].deaths`), each
+play's record names the deaths that fell inside it for its own players and for the enemy it met (`deaths`), and `say_death` and `say_faults` say them.
+
+The sum (the catalogue's stage 4; R-734): every kill attempt carries its `ledger`, each part of "a death is a sum" a measured amount (health at the start,
+what landed by kind, what was healed, health at the end, what the parts leave over; what was stopped before it landed from gvg.report's recap), and every
+missed chance what it would have stopped or added. `pressure` keeps the pressure attempts beside the spikes (R-741, R-749: a player kept in danger for a
+while; it reads every death with no spike, in place of the heaviest 2 s). Each play's record names the attempts made inside it, so question 3 is read
+attempt by attempt (R-732, `say_q3`), with the enemy's credit apart (R-733). `even_rows` keeps the even 8v8's execution-only rows (R-731).
+
+The readings from positions (the catalogue's stage 5; R-724, R-735, R-741, R-746, R-803, R-804): `positions` keeps the faults tied to no kill attempt
+(Flail lock, standing in area damage from the third hit, should have kited), listed on the play's row (R-745); `position_parts` adds to every kill attempt
+the target's place against his own front line (too deep), the monk who followed a too-deep player, the attack's snared frontline (a why) and the crits
+that landed on him while moving (context). The cut-offs come from the data (`cases.py positions`).
+
+Usage:  python3 execution.py <report id> [m:ss]            the execution record of a match's plays (from the second given)
+        python3 execution.py attempts <report id> [m:ss]   every kill attempt in sentences
+        python3 execution.py pressure <report id> [m:ss]   every pressure attempt in sentences
+        python3 execution.py even <report id> [m:ss]       the even 8v8s' rows: both teams read as trying to kill (question 3)
+        python3 execution.py deaths <report id> [m:ss]     every death with the checked chances his team missed
+        python3 execution.py positions <report id> [m:ss]  the readings from positions (stage 5): Flail lock, area damage, should have kited, each attempt's place"""
+import bisect, collections, sys
+from common import SPIKE_BURST, backline_monk
+
+EXEC_MIN_S = 6              # a play shorter than this has no execution read
+HOLD_FIRST_S = 20           # a team held in its base is also read on the first seconds of the hold, against what it then loses (R-621), kept as "first"
+# The stretch a play's execution is read on is the whole play, from its start to its end (R-710: "Read it over the whole play"), not its first 20 s.
+# Each kill attempt is read to its own outcome in the attempt record (REDESIGN.md "Execution", stage X2), which keeps execution read before the result (R-299).
+EXEC_STEP = 2               # who meets whom is read every other second, as the fights are
+
+MEASURES = (
+    ("dmg", +1, "damage on their players, hits and degen, a living player a 10 s"),
+    ("dmg_v_usual", +1, "the hits in that damage against the usual of the players alive (1.0 is the usual; the usual is of hits)"),
+    ("healer_share", 0, "share of that damage on their backline monks (offence or defence: no direction, R-304)"),
+    ("focus", 0, "share of that damage on the one player hit most"),
+    ("spikes", +1, f"bursts of {SPIKE_BURST[0]} or more on one player inside {SPIKE_BURST[1]:.0f} s, a 10 s"),
+    ("interrupts", +1, "interrupts landed, a 10 s"),
+    ("interrupts_on_healers", +1, "interrupts landed on their backline monks, a 10 s"),
+    ("knockdowns", +1, "knockdowns landed, a 10 s"),
+    ("knockdowns_on_casting", +1, "knockdowns landed on a player who was casting, a 10 s"),
+    ("disable", +1, "skill-seconds disabled on them (Complicate, Power Lock, Power Block, Blackout), a 10 s"),
+    ("castprev", +1, "casts of theirs punished by Shame, Guilt or Diversion, a 10 s"),
+    ("degen", +1, "degen landed on their players, health a living player a 10 s (gvg.report's, in the damage above too)"),
+    ("kite", +1, "seconds their melee chased without hitting (kiting and pre-kiting), a 10 s"),
+    ("baits", +1, "their interrupts thrown at a cancelled cast, a 10 s"),
+    ("strips", +1, "useful strips (a prot off a player under attack, or an enchantment off their midline or frontline), a 10 s"),
+    ("strips_wasted", -1, "strips that removed nothing, a 10 s"),
+    ("blind_secs", +1, "seconds their physical attackers spent Blind, a 10 s"),
+    ("hex_secs", +1, "hex-seconds kept on them, a 10 s"),
+    ("hex_removed", +1, "hexes removed from our own players, a 10 s"),
+    ("npc_dmg", 0, "damage on their NPCs, a living player a 10 s"),
+    ("npc_heal", 0, "healing on our own NPCs, a 10 s"),
+    ("into_ready", -1, "casts of a skill worth interrupting by a backline monk, started with an enemy interrupt ready and in range, and interrupted, a 10 s (R-743)"),
+    ("blind_attacks", -1, "attacks made while Blind, a 10 s"),
+    ("off_shield", -1, "share of the damage taken that landed on a player off his shield set and not casting (players who carry a shield set)"),
+    ("drain", +1, "energy taken from their players (Energy Surge, Energy Burn, Mind Wrack, Power Leak, Shame, Guilt, Malaise), points a 10 s"),
+    ("drain_on_monks", 0, "share of that energy taken from their backline monks (offence or defence: no direction, R-692)"),
+    # carried from the old engine's execution nodes (REDESIGN.md "Execution", stage X1; learnednodes.EXPECTED, R-290), so nothing it measured is lost
+    ("spike_spread", -1, "how far apart the big hits of a spike landed, seconds, the middle spike (off-timed spikes, R-701)"),
+    ("spikes_on_healers", 0, "share of the spikes on their healers (offence or defence: read against the play's job, R-709)"),
+    ("dazed_casts", -1, "casts started while Dazed, a 10 s"),
+    ("blind_front_secs", +1, "seconds their frontline spent Blind, a 10 s"),
+    ("blind_def_secs", +1, "seconds Blind on players who had just hit our healers (defensive Blind), a 10 s"),
+    ("strip_right", +1, "share of the strips that took the most valuable enchantment in range"),
+    ("strip_value", +1, "worth of the enchantments stripped (their measured output a second), a 10 s"),
+    ("hex_right", +1, "share of the hex removals that took the most costly hex in range off our players"),
+    ("cripple_secs", +1, "seconds their players spent Crippled, a 10 s (on a flag runner, the control the old run node read)"),
+    ("escapes_ready", +1, "share of the speed and escape skills on our bars off recharge as the play starts"),
+    # gvg.report's interrupt attempts (R-639; checked against the replays, R-707: 2,006 of 2,011 of its hits are interrupts the replays record)
+    ("intr_tried", +1, "targeted interrupts thrown at them, landed or missed, a 10 s (gvg.report's attempts)"),
+    ("intr_missed_share", -1, "share of those that missed"),
+    ("intr_slow_share", -1, "share of those that missed because the cast finished first (thrown late)"),
+    # converting an advantage, the res and giving ground (R-712, R-557), and environment areas (R-314)
+    ("spike_kill_share", +1, "share of our spikes on them that killed (the conversion of an advantage into kills)"),
+    ("res_tried", 0, "resurrection casts started on our dead, a 10 s"),
+    ("res_first_s", -1, "seconds from the start of the play to our first res cast, where a player of ours lay dead at its start"),
+    ("res_stopped_share", -1, "share of our res casts interrupted or cancelled"),
+    ("ground_back", 0, "how far our group fell back towards our own pit over the first 20 s, game units (negative: it advanced)"),
+    ("water_share", +1, "share of our time in the flag stand area spent in its healing water (halls with water labelled: Druid's Isle, R-314)"),
+    # target choice against the play's objective (R-702, R-709): blank where the job is neither to kill nor to hold
+    ("disrupt_right", +1, "share of our knockdowns and interrupts on the right players for the job (to kill: their backline monks; to hold: their damage dealers)"),
+    ("dmg_on_front", -1, "share of our damage on their frontline when the job is to kill (warriors take less and stop only offence, R-702)"),
+)
+
+
+def objective(p):
+    """The objective a play's target choice is read against (R-709): "offence" where its job is to kill, "defence" where it is to hold, survive, defend a
+    split or be held in base, else None (a flag to get in, NPCs to take, ground: no target is right or wrong by the job alone). Read from the job's words."""
+    import re
+    j = (p.get("job") or "").strip()
+    if p.get("play") == "pinned": return "defence"
+    if re.match(r"(Kill|Turn the extra player into a kill|Take NPCs or kills|Concede the boost for kills)", j): return "offence"
+    if re.match(r"(Hold|Survive|Delay|No deaths|Lose no player|Reach cover|Keep them busy)", j): return "defence"
+    return None
+KEYS = tuple(k for k, _, _ in MEASURES)
+SIGN = {k: s for k, s, _ in MEASURES}
+WORDS = {k: w for k, _, w in MEASURES}
+
+
+class Exec:
+    """One match's events laid out for windows. `side(X, Y, t0, t1)`: what the players X did to the players Y."""
+
+    def __init__(self, M, rid):
+        import pressure as PR, eventlayer as EL
+        from phases import healer, line
+        self.line = line
+        self.M, self.m, self.rid = M, M.m, rid
+        m = self.m
+        self.PR, self.prr = PR, PR.record(rid)
+        self.R = EL.records(rid)
+        self.V = EL.load_values()
+        self.usual = {}
+        for a in m.PL:
+            cl = "healer" if healer(m, a) else ("frontline" if line(m, a) == "frontline" else "midline")
+            self.usual[a] = EL.usual_dps(self.V, m.roles.get(a), cl) or 0.0
+        self.healer = {a for a in m.PL if healer(m, a)}
+        self.monk = {a for a in m.PL if backline_monk(m, a)}       # the backline monks alone, by their bars (R-698): a healing Ritualist is no monk for energy (R-699)
+        self.agent = {(m.tag[m.team(a)], m.roles[a]): a for a in m.PL}
+        pl = set(m.PL)
+        self.dm, self.dm_npc, self.hl_npc = [], [], []
+        for r in m.o["ev"]:
+            if r[0] is None or r[1] not in ("dm", "hl") or not isinstance(r[2], int) or not isinstance(r[3], int) or max(r[2], r[3]) >= len(m.A): continue
+            n = r[5] if len(r) > 5 and isinstance(r[5], (int, float)) else 0
+            if n <= 0 or r[2] not in pl: continue
+            if r[1] == "dm":
+                if r[3] in pl and m.team(r[3]) != m.team(r[2]): self.dm.append((r[0] / 10, r[2], r[3], n))
+                elif m.A[r[3]].get("npc") and m.A[r[3]].get("team") not in (None, m.team(r[2])): self.dm_npc.append((r[0] / 10, r[2], r[3], n))
+            elif m.A[r[3]].get("npc") and m.A[r[3]].get("team") == m.team(r[2]): self.hl_npc.append((r[0] / 10, r[2], r[3], n))
+        # Degen is damage too (R-638, R-649): gvg.report's, by the player it credits (degen.py). It counts in the amounts and the shares; a spike is still read
+        # from the hits, and so is the damage against the roles' usual until the usual itself takes degen in (eventlayer.py, at the rebuild).
+        self.dg, self.dg_npc = [], []
+        for tg, v in m.degen().rows.items():
+            for u, n, src, _ in v:
+                if src not in pl or tg >= len(m.A): continue
+                if tg in pl and m.team(tg) != m.team(src): self.dg.append((u, src, tg, n))
+                elif m.A[tg].get("npc") and m.A[tg].get("team") not in (None, m.team(src)): self.dg_npc.append((u, src, tg, n))
+        for L in (self.dm, self.dm_npc, self.hl_npc, self.dg, self.dg_npc): L.sort(key=lambda x: x[0])
+        self._t = {id(L): [x[0] for x in L] for L in (self.dm, self.dm_npc, self.hl_npc, self.dg, self.dg_npc)}
+        self.intr = sorted((i[0] / 10, i[1], i[3]) for i in (m.o.get("interrupts") or []) if i[0] is not None and i[1] in pl and i[3] in pl)
+        import forensics, energy
+        self.F = forensics.Forensics(rid, m)
+        self.F._prr = self.prr                                 # the pressure record, for the skills the enemy disabled (`Forensics._disables`)
+        self.den = [(t, a, b, e) for t, a, b, _, e, _ in energy.denial(m) if e]      # energy taken by an enemy skill (R-685): (second, by, on, points)
+        self.blind = collections.defaultdict(list)             # player -> [(from, to)] Blind on him
+        for e in m.o.get("effects") or []:
+            if e[2] == "c" and e[7] == "blind" and e[0] is not None and e[5] in pl: self.blind[e[5]].append((e[0] / 10, e[1] / 10 if e[1] is not None else 1e9))
+        self.ia = sorted((r[0] / 10, r[2], r[4], r[5], r[6], r[3]) for r in (m.extras().o.get("attempts") or []) if r[0] is not None)   # (second, by, on, hit, read, skill)
+        self.crip = collections.defaultdict(list)              # player -> [(from, to)] Crippled
+        for e in m.o.get("effects") or []:
+            if e[2] == "c" and e[7] == "crippled" and e[0] is not None and e[5] in pl: self.crip[e[5]].append((e[0] / 10, e[1] / 10 if e[1] is not None else 1e9))
+        from common import skill_row
+        self.speed = {}                                        # player -> [(skill id, recharge)] his speed and escape skills (Increased Movement Speed)
+        for a in m.PL:
+            L = []
+            for sid in m.A[a].get("bar") or []:
+                r = skill_row(sid, m.sk(sid)) if sid else None
+                if r and "Increased Movement Speed" in (r.get("causes") or []): L.append((sid, float(r.get("recharge") or 0)))
+            self.speed[a] = L
+        self.cf = collections.defaultdict(list)                # (player, skill) -> the seconds a cast of it finished
+        for r in m.o["ev"]:
+            if r[0] is not None and r[1] == "cf" and r[2] in pl and len(r) > 4: self.cf[(r[2], r[4])].append(r[0] / 10)
+        EL.valued(self.R, self.V)                              # each strip and hex removal against the best it had in range (step 2a)
+        self.att = collections.defaultdict(list)               # player -> the seconds he attacked
+        for r in m.o["ev"]:
+            if r[0] is not None and r[1] == "at" and r[2] in pl: self.att[r[2]].append(r[0] / 10)
+        for a in self.att: self.att[a].sort()
+        self.hl = collections.defaultdict(list)                # player -> [(second, healer, amount)] healing that landed on him
+        for r in m.o["ev"]:
+            if r[0] is not None and r[1] == "hl" and r[3] in pl and len(r) > 5 and isinstance(r[5], (int, float)) and r[5] > 0: self.hl[r[3]].append((r[0] / 10, r[2], r[5]))
+        for a in self.hl: self.hl[a].sort(key=lambda x: x[0])
+        self.recaps = [r for r in (m.extras().o.get("recaps") or []) if r.get("who") in pl and r.get("t") is not None]      # gvg.report's recaps of deaths and survived spikes (R-636)
+        self._per = None
+
+    def per_use(self, a, sid):
+        """What a cast of skill sid gave player a on average this match, by gvg.report's summary (R-734: the amount beside a missed chance, measured, not
+        priced): {"casts", "healing", "stopped", "damage"} a cast, or None where he never cast it. A monk's healing and prevention from the file beside
+        the replay as `casting.py` reads it (Divine Favor in, overhealing out); a skill's damage from the match summary (`data/matches`: checked against the
+        replays' own hits, R-707, on 14 matches: a player's total is the replay's, median ratio 1.00, and the skills hold a median 55% of it, the rest
+        plain attacks). Aegis, Protective Spirit and Aura of Stability stop nothing in gvg.report's figures (R-704 c): `unmeasured`, never a nought."""
+        if self._per is None:
+            import casting, eventlayer as EL
+            self._per = {}
+            for h, row in casting.record(self.m, self.rid)["monks"].items():
+                for nm, n, _e, healed, _o, prevented, _b in row["skills"]:
+                    if n: self._per[(int(h), nm)] = {"casts": n, "healing": round(healed / n), "stopped": round(prevented / n), **({"unmeasured": True} if nm in casting.APART else {})}
+            by_name = {p.get("n"): p for p in EL._match_players(self.rid)}
+            for a_ in self.m.PL:
+                for k, v in ((by_name.get(self.m.A[a_].get("n")) or {}).get("sk") or {}).items():
+                    if v and v[0] and v[1]: self._per.setdefault((a_, self.F.sname(int(k))), {"casts": v[0]})["damage"] = round(v[1] / v[0])
+        return self._per.get((a, self.F.sname(sid) if isinstance(sid, int) else sid))
+
+    def caught(self):
+        """The match's casts into a ready interrupt as R-743 counts them (`caught`), read once."""
+        if getattr(self, "_caught", None) is None: self._caught = caught(self)
+        return self._caught
+
+    def _cut(self, L, t0, t1):
+        T = self._t[id(L)]
+        return L[bisect.bisect_left(T, t0):bisect.bisect_left(T, t1)]
+
+    def side(self, X, Y, t0, t1, obj=None):
+        """What the players X did to the players Y in [t0, t1): one dict of MEASURES, or None where no player of X is alive in it. obj: the objective of X's
+        play (`objective`), for target choice."""
+        M, m = self.M, self.m
+        X, Y, secs = set(X), set(Y), t1 - t0
+        if not X or secs <= 0: return None
+        tm = m.team(next(iter(X)))
+        ps = sum(1 for u in range(int(t0), int(t1)) for a in X if M.AL[a][min(u, M.T)])
+        if not ps: return None
+        g10, p10 = (lambda v: round(10.0 * v / secs, 2)), (lambda v: round(10.0 * v / ps, 1))
+        by_t = collections.defaultdict(list)
+        for t, a, b, n in self._cut(self.dm, t0, t1):
+            if a in X and b in Y: by_t[b].append((t, n))
+        hit_tot = sum(n for v in by_t.values() for _, n in v)
+        on = collections.Counter({b: sum(n for _, n in v) for b, v in by_t.items()})      # target -> damage on him, hits and degen
+        dg_tot = 0.0
+        for t, a, b, n in self._cut(self.dg, t0, t1):
+            if a in X and b in Y: on[b] += n; dg_tot += n
+        tot = hit_tot + dg_tot
+        usual = sum(self.usual[a] for u in range(int(t0), int(t1)) for a in X if M.AL[a][min(u, M.T)])
+        spikes = 0
+        for v in by_t.values():
+            i = 0
+            while i < len(v):
+                j, s = i, 0.0
+                while j < len(v) and v[j][0] <= v[i][0] + SPIKE_BURST[1]: s += v[j][1]; j += 1
+                if s >= SPIKE_BURST[0]: spikes += 1; i = j
+                else: i += 1
+        intr = [(a, b) for t, a, b in self.intr if t0 <= t < t1 and a in X and b in Y]
+        tw = self.PR.team_window(self.prr, X, Y, t0, t1)
+        tag, ftag = m.tag[tm], m.tag[3 - tm]
+        xr, yr = {m.roles[a] for a in X}, {m.roles[a] for a in Y}
+        ov = lambda s0, s1: max(0.0, min(s1, t1) - max(s0, t0))
+        R = self.R
+        F = self.F
+        sd = F.sets_damage(tm, t0, t1, who=sorted(X))["measures"]
+        blind_att = sum(1 for a in X for t in self.att[a][bisect.bisect_left(self.att[a], t0):bisect.bisect_left(self.att[a], t1)] if any(s0 <= t <= s1 for s0, s1 in self.blind.get(a, ())))
+        dn = [(b, e) for t, a, b, e in self.den if t0 <= t < t1 and a in X and b in Y]
+        dn_tot = sum(e for _, e in dn)
+        import statistics
+        sp = [r for r in R.get("spikes", ()) if t0 <= r["t"] < t1 and r["team"] == tag and r["target"] in yr]
+        cs = [F.casting(a, t0, t1)["measures"] for a in X]
+        st_ = [r for r in R.get("strips", ()) if t0 <= r["t"] < t1 and r["team"] == tag and r["by"] in xr]
+        st_a = [r for r in st_ if r.get("available")]
+        hr = [r for r in R.get("hex_removals", ()) if t0 <= r["t"] < t1 and r["team"] == tag and r["by"] in xr and r.get("available")]
+        bl = [b for b in R.get("blinds", ()) if b["team"] == tag and b["target"] in yr]
+        esc = [(a, sid, rc) for a in X for sid, rc in self.speed.get(a, ())]
+        ready = sum(1 for a, sid, rc in esc if not any(t0 - rc < u <= t0 for u in self.cf.get((a, sid), ())))
+        ia = [r for r in self.ia if t0 <= r[0] < t1 and r[1] in X and r[2] in Y]
+        ia_miss = [r for r in ia if not r[3]]
+        rs = [c for a in X for c in F._by_agent.get(a, ()) if t0 <= c[2] < t1 and c[5] is not None and c[5] in m.PL and c[5] != a
+              and m.team(c[5]) == tm and not F.alive(c[5], c[2])]
+        dead0 = any(not M.AL[a][min(int(t0), M.T)] for a in M.st.players[tm])
+        g0, g1 = [a for a in X if M.AL[a][min(int(t0), M.T)]], [a for a in X if M.AL[a][min(int(t0) + 20, int(t1), M.T)]]
+        pit = M.st.geo.pit.get(tm) if hasattr(M.st, "geo") else None
+        from state import d as _d
+        c0, c1 = (M.st.centroid(g0, int(t0)) if g0 else None), (M.st.centroid(g1, min(int(t0) + 20, int(t1))) if g1 else None)
+        wa = self.water_share(X, t0, t1)
+        kd_on = [k[2] for k in (m.o.get("knockdowns") or []) if k[0] is not None and t0 * 10 <= k[0] < t1 * 10 and k[1] in X and k[2] in Y]
+        dis = kd_on + [b for _, b in intr]
+        right = (lambda b: b in self.monk) if obj == "offence" else (lambda b: b not in self.healer) if obj == "defence" else None
+        front = {b for b in Y if self.line(m, b) == "frontline"}
+        out = {
+            "dmg": p10(tot),
+            "dmg_v_usual": round(hit_tot / usual, 2) if usual > 0 else None,
+            "healer_share": round(sum(n for b, n in on.items() if b in self.healer) / tot, 2) if tot else None,
+            "focus": round(max(on.values()) / tot, 2) if tot else None,
+            "spikes": g10(spikes),
+            "interrupts": g10(len(intr)),
+            "interrupts_on_healers": g10(sum(1 for _, b in intr if b in self.healer)),
+            "knockdowns": g10(tw["knockdowns"]),
+            "knockdowns_on_casting": g10(tw["knockdowns_on_casting"]),
+            "disable": g10(tw["disable_skill_secs"]),
+            "castprev": g10(tw["castprev_triggered"]),
+            "degen": p10(dg_tot),
+            "kite": g10(tw["kite_secs"] + tw["prekite_secs"]),
+            "baits": g10(tw["baits"]),
+            "strips": g10(sum(1 for s in R.get("strips", ()) if t0 <= s["t"] < t1 and s["team"] == tag and s["by"] in xr and s.get("useful"))),
+            "strips_wasted": g10(sum(1 for s in R.get("strips_wasted", ()) if t0 <= s["t"] < t1 and s["team"] == tag and s["by"] in xr)),
+            "blind_secs": g10(sum(ov(b["t"], b["end"]) for b in R.get("blinds", ()) if b["team"] == tag and b.get("attacker") and b["target"] in yr)),
+            "hex_secs": g10(sum(ov(h["t"], h["t"] + (h.get("secs") or 0)) for h in R.get("hexes", ()) if h["team"] == ftag and h["target"] in yr)),
+            "hex_removed": g10(sum(1 for h in R.get("hex_removals", ()) if t0 <= h["t"] < t1 and h["team"] == tag and h["by"] in xr and h.get("removed"))),
+            "npc_dmg": p10(sum(n for t, a, b, n in self._cut(self.dm_npc, t0, t1) if a in X) + sum(n for t, a, b, n in self._cut(self.dg_npc, t0, t1) if a in X)),
+            "npc_heal": g10(sum(n for t, a, b, n in self._cut(self.hl_npc, t0, t1) if a in X)),
+            "into_ready": g10(sum(1 for c in self.caught() if c["monk"] and c["id"] in X and t0 <= c["t"] < t1)),       # R-743: only an interrupted cast of a listed skill by a backline monk (`caught`)
+            "blind_attacks": g10(blind_att),
+            "off_shield": sd["off_shield_share"] if sd["taken"] > 1 else None,
+            "drain": g10(dn_tot),
+            "drain_on_monks": round(sum(e for b, e in dn if b in self.monk) / dn_tot, 2) if dn_tot else None,
+            "spike_spread": round(statistics.median(r["spread_s"] for r in sp), 2) if sp else None,
+            "spikes_on_healers": round(sum(1 for r in sp if r["target_class"] == "healer") / len(sp), 2) if sp else None,
+            "dazed_casts": g10(sum(c.get("while_dazed", 0) for c in cs)),
+            "blind_front_secs": g10(sum(ov(b["t"], b["end"]) for b in bl if b["target_class"] == "frontline")),
+            "blind_def_secs": g10(sum(ov(b["t"], b["end"]) for b in bl if b.get("defensive"))),
+            "strip_right": round(sum(1 for r in st_a if r.get("right_target")) / len(st_a), 2) if st_a else None,
+            "strip_value": g10(sum(r.get("value") or 0 for r in st_)),
+            "hex_right": round(sum(1 for r in hr if r.get("right_hex")) / len(hr), 2) if hr else None,
+            "cripple_secs": g10(sum(ov(s0, s1) for b in Y for s0, s1 in self.crip.get(b, ()))),
+            "escapes_ready": round(ready / len(esc), 2) if esc else None,
+            "spike_kill_share": round(sum(1 for r in sp if r.get("killed")) / len(sp), 2) if sp else None,
+            "res_tried": g10(len(rs)),
+            "res_first_s": round(min(c[2] for c in rs) - t0, 1) if rs and dead0 else None,
+            "res_stopped_share": round(sum(1 for c in rs if c[4] in ("interrupted", "cancelled")) / len(rs), 2) if rs else None,
+            "ground_back": round(_d(c1, pit) - _d(c0, pit), 0) * -1 if pit and c0 and c1 else None,
+            "water_share": wa,
+            "intr_tried": g10(len(ia)),
+            "intr_missed_share": round(len(ia_miss) / len(ia), 2) if ia else None,
+            "intr_slow_share": round(sum(1 for r in ia_miss if r[4] == "finished") / len(ia), 2) if ia else None,
+            "disrupt_right": round(sum(1 for b in dis if right(b)) / len(dis), 2) if right and dis else None,
+            "dmg_on_front": round(sum(n for b, n in on.items() if b in front) / tot, 2) if obj == "offence" and tot else None,
+        }
+        return out
+
+    def water_share(self, X, t0, t1):
+        """R-314: of X's player-seconds inside the hall's labelled flag stand area, the share inside a labelled Water area; None where the hall has none."""
+        H = self.M.hall
+        if H is None or not getattr(H, "labels", None): return None
+        water = [l["pts"] for l in H.labels if l.get("kind") == "area" and l.get("type") == "Water"]
+        stand = [l["pts"] for l in H.labels if l.get("kind") == "area" and l.get("type") == "Flag stand area"]
+        if not water or not stand: return None
+        def inside(pt, poly):
+            x, y, c = pt[0], pt[1], False
+            for i in range(len(poly)):
+                (x1, y1), (x2, y2) = poly[i], poly[i - 1]
+                if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+            return c
+        n = w = 0
+        for u in range(int(t0), int(t1), 2):
+            for a in X:
+                if not self.M.AL[a][min(u, self.M.T)]: continue
+                pt = self.M.st.pos(a, u)[0]
+                if not pt or not any(inside(pt, s) for s in stand): continue
+                n += 1; w += any(inside(pt, s) for s in water)
+        return round(w / n, 2) if n else None
+
+    def players(self, p):
+        """The players a play's execution is read for, and the enemy players they meet in its window: (X, Y, t0, t1), or None where the play is too short."""
+        M, m = self.M, self.m
+        tm, t0 = p["tm"], int(p["t0"])
+        t1 = min(int(p["t1"]), M.T)                              # the whole play (R-710)
+        if t1 - t0 < EXEC_MIN_S: return None
+        X = [self.agent[(m.tag[tm], r)] for r in (p.get("who") or ()) if (m.tag[tm], r) in self.agent]
+        if not X: X = [a for a in M.main_team(tm, t0) if M.AL[a][t0]] or [a for a in M.st.players[tm] if M.AL[a][t0]]
+        Y = set()
+        for u in range(t0 - t0 % EXEC_STEP, t1 + 1, EXEC_STEP):
+            if u > M.T: break
+            live = [a for a in X if M.AL[a][u]]
+            for b in M.st.players[3 - tm]:
+                if b not in Y and M.AL[b][u] and any(M.linked(a, b, u) for a in live): Y.add(b)
+        return X, sorted(Y), t0, t1
+
+    def play(self, p):
+        w = self.players(p)
+        if w is None: return None
+        X, Y, t0, t1 = w
+        obj = objective(p)
+        own = self.side(X, Y, t0, t1, obj)
+        if own is None: return None
+        out = {"s": t1 - t0, "n": [len(X), len(Y)], "objective": obj, "own": own, "their": self.side(Y, X, t0, t1) if Y else None}
+        if p.get("play") == "pinned" and t1 - t0 > HOLD_FIRST_S:          # R-621: the first seconds of a hold read against what the team then loses
+            f1 = t0 + HOLD_FIRST_S
+            out["first"] = {"s": HOLD_FIRST_S, "own": self.side(X, Y, t0, f1, obj), "their": self.side(Y, X, t0, f1) if Y else None}
+        return out
+
+
+# ------------------------------------------------------------------ the kill attempt (stage X2; R-701, R-703, R-708, R-710, R-711, R-713)
+ATT_BEFORE_S = 3            # a strip, pressure on his monks or a prot this long before the spike's first big hit belongs to the attempt (Claude's draft: the window
+                            # in which each part counts as "together" is measured in stage X3 from these records, R-708; this only bounds what is kept)
+ATT_AFTER_S = 8             # an attempt is read to the target's death, or this long after its first hit where he lives (the old spike reading's 8 s)
+from forensics import CHANCE_S, PRESSED, REACT_S, DEEP_WOUND_SHARE, DEEP_WOUND_MAX, DANGER_HP, SPIKE_DMG, SPIKE_S, _act, cast_s, outcome   # a monk's chance to prot or heal, when he is busy (R-711) and the time to react (R-716): one reading, in forensics.py
+MISSED_KINDS = (            # each kind of missed chance (R-713), the side that missed it, and its words; stage X3 checks each on unseen matches
+    ("prot", "defence", "a prot ready on a monk in reach who was not busy, not cast on the target"),
+    ("heal", "defence", "a heal ready on a monk in reach with energy, who was not busy, not cast on the target before the outcome"),
+    ("interrupt", "defence", "a spike skill cast with an interrupt of ours ready and in range, and it went off (on a spike of 400 or more only, R-805)"),
+    ("strip", "attack", "a prot on the target with a strip of ours ready and in range, and none came"),
+    ("pressure", "attack", "an interrupt of ours ready on one of their monks in reach of the target, and none landed on their monks"),
+    ("let through", "attack", "a prot or heal for the target on the list of skills worth interrupting that landed, with an interrupt of ours ready, in reach and with time to react (on a spike of 400 or more only, R-850)"),
+)
+
+
+# Interrupts that can be thrown on demand at a cast, by what they can stop (from each skill's own text, read once): "spell" (a spell or chant), "attack" or
+# "any". Skills that interrupt only on a condition the thrower does not choose at the moment (a critical hit, Burning, a Deep Wound, a condition on the
+# target, a hex or stance already up, an area or spirit) are not a chance to interrupt a given cast and are left out.
+CONDITIONAL = {"Clumsiness", "Panic", "Keystone Signet", "Spinal Shivers", "Rust", "Maelstrom", "Thunderclap", "Dwarven Battle Stance", "Choking Gas",
+               "Wailing Weapon", "Shivers of Dread", "Teinai's Wind", "Critical Chop", "Agonizing Chop", "Disrupting Throw", "Disrupting Accuracy",
+               "Warmonger's Weapon", "Dissonance", "Anthem of Disruption", "Lyssa's Haste", "Wandering Eye", "Disrupting Lunge"}
+MELEE_R = 250               # an interrupting melee attack reaches this far (adjacent, with a step)
+
+
+def intr_kind(sd):
+    """What an interrupt skill can stop when thrown at a cast: "spell", "attack", "any", or None where it is not thrown on demand. A tagged skill is read
+    from the tags (they catch Disrupting Chop, whose skill data lacks "Interrupt", and leave out Exhausting Assault, R-774); an untagged one from its own
+    text as before (CONDITIONAL)."""
+    import re
+    name = (sd.get("name") or "").replace(" (PvP)", "")
+    t = tags().get(name)
+    if t is not None:                                      # a tagged skill is read from the reviewed tags (stage 3): its reach, and whether it is thrown on demand (R-774, R-757, R-759)
+        if not t.get("interrupt") or t.get("not_interrupt") or t.get("interrupt_on_demand") is False: return None
+        return {"spell only": "spell", "attack only": "attack", "any action": "any"}[t["interrupt"]]
+    if "Interrupt" not in (sd.get("causes") or []) or name in CONDITIONAL: return None
+    d = " ".join(x for x in re.split(r"(?<=\.)\s", sd.get("desc") or "") if "nterrupt" in x or "disrupt" in x)
+    if re.search(r"casting a spell|spell-casting|cast spells", d): return "spell"
+    if re.search(r"is attacking|attacking foe", d): return "attack"
+    return "any"
+
+
+def can_stop(sd_i, sd_c):
+    """Can interrupt skill sd_i stop a cast of sd_c?"""
+    k = intr_kind(sd_i)
+    if k is None: return False
+    ty = sd_c.get("type") or ""
+    if k == "spell": return "Spell" in ty or "Chant" in ty
+    if k == "attack": return "Attack" in ty
+    return True
+
+
+# How long an interrupt takes to land once thrown (R-750): a spell or signet its cast time; an attack skill half its stated activation, or half its weapon's
+# swing where it states none (knowledge/attack-timing.md: the hit lands halfway; knowledge/weapons.md for the swings). So Distracting Shot and Savage Shot a
+# quarter second: arrow flight is left out for now (his word).
+SWING = {"Hammer": 1.75, "Scythe": 1.5, "Spear": 1.5, "Bow": 2.025}       # every other attack 1.33 (axe, sword, daggers)
+
+
+ARROW_FLIGHT_S = 0.2        # R-814: an arrow's flight, added to a bow interrupt's own time ("Let's set a 0.2s flight time to start"): Distracting Shot and Savage Shot 0.45 s
+
+
+def intr_time(sd):
+    ty, a = sd.get("type") or "", cast_s(sd)
+    if "Attack" in ty: return (a or next((v for k, v in SWING.items() if k in ty), 1.33)) / 2 + (ARROW_FLIGHT_S if "Bow" in ty else 0)
+    return a
+
+
+_WORTH = {}
+
+
+def worth(side):
+    """The skills worth interrupting (R-727; `data/model/interrupt_worth.json`, approved by Denning, the words in main's docs/EXECUTION.md): the names on one
+    side of the list ("defensive": interrupts that help us live; "offensive": that help us kill; "flag": snares on our runner). A missing file stops the reading (R-460)."""
+    if not _WORTH:
+        import json, os
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        d = json.load(open(os.path.join(here, "data", "model", "interrupt_worth.json"), encoding="utf-8"))
+        for k in ("offensive", "flag", "defensive"): _WORTH[k] = frozenset(n for L in d[k].values() for n in L)
+    return _WORTH[side]
+
+
+_TAGS = {}
+
+
+def tags():
+    """The skill tags (`data/model/skill_tags.json`: what each skill in use does to the sum of a death, reviewed by Denning, R-753 to R-765), by the skill's
+    name without " (PvP)". A missing file stops the reading (R-460). A skill not in it is untagged: never read as doing nothing (R-767)."""
+    if not _TAGS:
+        import json, os
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        for v in json.load(open(os.path.join(here, "data", "model", "skill_tags.json"), encoding="utf-8"))["skills"].values(): _TAGS[v["name"]] = v
+    return _TAGS
+
+
+def is_strip(sd):
+    """Can this skill take an enchantment off a foe? The skill data lists what a skill removes without saying from whom, so a Dervish skill that spends one
+    of its user's own enchantments (Wearying Strike, Pious Assault, Signet of Pious Restraint) read as a strip; the reviewed tags say which removals are
+    strips, and a tagged skill is read from them: only one that strips as it is cast is a strip thrown on demand (`strip_at_once`, R-773: Mark of Insecurity,
+    Order of Apostasy, Rending Aura and Well of the Profane are not). An untagged skill is read from the skill data as before."""
+    t = tags().get((sd.get("name") or "").replace(" (PvP)", ""))
+    if t is not None: return t.get("strip_at_once") is True          # a strip that takes an enchantment off as it is cast (R-773): not a spirit, a well, or a hex that strips later
+    return "Enchantment" in (sd.get("removes") or [])
+
+
+def intr_range(F, f, sd, t):
+    from common import CAST_R
+    ty = sd.get("type") or ""
+    if "Bow" in ty: return F.bow_range(f, t)
+    if "Attack" in ty and "Spear" not in ty: return MELEE_R
+    return CAST_R
+
+
+def _role_skills(F, a, test):
+    return [(sid, F.sdata(sid)) for sid in (F.m.A[a].get("bar") or []) if sid and test(F.sdata(sid))]
+
+
+def _ready(F, a, sid, sd, t, hands=True): return F.ready(a, sid, sd, t, hands)       # the one reading: forensics.Forensics.ready
+
+
+def attempts(E):
+    """Every spike of both teams (`Forensics.spikes`: 400 or more on one player inside 3 s, or a burst that takes most of a hurt player's health, R-780: two
+    thirds of it and 200 or more, `hurt` his health as it began) as a kill attempt, read to its own outcome (R-710): the package
+    (R-708: how its big hits landed, the strip on the target, pressure on the target's monks) and the chances each side missed (R-713). A record: no play reads it."""
+    import events as EV
+    from common import CAST_R
+    F, m = E.F, E.m
+    F.casts()
+    En = m.energy()
+    kill_w, deaths = {}, collections.defaultdict(list)
+    for e in F.ev:
+        if e[1] == "dt" and e[0] / 10 < E.M.over: deaths[e[2]].append(e[0] / 10)      # the losing team recorded dying all at once as the match ends is no kill (Moments.over)
+    from forensics import is_prot, is_heal
+    is_intr = lambda sd: intr_kind(sd) is not None
+    out = []
+    for tm in (1, 2):
+        mine, theirs = F.players(tm), F.players(3 - tm)
+        for t, tgt, dmg, win, died, hurt in F.spikes(tm):
+            end = next((d for d in deaths[tgt] if t <= d <= t + ATT_AFTER_S), t + ATT_AFTER_S)
+            pk = F.pact_kill(tgt, end) if died and end < t + ATT_AFTER_S else None
+            ld = EV._landing(win)
+            first = ([x for x in win if x[3] >= 60] or win)[0][0]
+            att = sorted({x[1] for x in win})
+            near = lambda a, u: (F.dist(a, tgt, u) or 1e9) <= CAST_R
+            # the package (R-708)
+            strips = [r for r in E.R.get("strips", ()) if r["team"] == m.tag[tm] and r["target"] == m.roles[tgt] and first - ATT_BEFORE_S <= r["t"] <= end]
+            srows = sorted([round(r["t"] - first, 1), tname(F, off[0]) if off else r["enchantment"], (r["skill"] or "").replace(" PvP", ""), bool(off and is_prot(F.sdata(off[0]))),
+                            bool(off and is_heal(F.sdata(off[0]))), (r["skill"] or "").replace(" PvP", "") in STRIP_HITS]
+                           for r in strips for off in [ench_off(E).get((tgt, round(r["t"] * 10), r["enchantment"]))])
+            monks = [h for h in theirs if h in E.monk]
+            pr_i = [(i[0] / 10) for i in (m.o.get("interrupts") or []) if i[0] is not None and i[3] in monks and i[1] in mine and first - ATT_BEFORE_S <= i[0] / 10 <= end]
+            pr_k = [k[0] for h in monks for k in F.kds_on(h, first - ATT_BEFORE_S, end)]
+            pr_d = [h for h in monks if F.has(h, "c", "dazed", first)]
+            prots_up = [F.sname(e[3]) for e in m.o.get("effects") or [] if e[2] == "e" and e[5] == tgt and e[0] is not None and e[0] <= first * 10
+                        and (e[1] is None or e[1] >= first * 10) and is_prot(F.sdata(e[3]))]
+            on_tgt = [c for h in theirs for c in F._by_agent.get(h, ()) if F.cast_on(c, tgt) and first - ATT_BEFORE_S <= c[2] <= end]
+            prot_cast = [c for c in on_tgt if is_prot(F.sdata(c[1]))]
+            heal_cast = [c for c in on_tgt if is_heal(F.sdata(c[1]))]
+            missed = []
+            # defence: prots and heals (R-703, R-711), read at the first big hit; the monk's energy from gvg.report (out under 20, R-681: no chance)
+            # A chance needs time to act (forensics.Forensics.chances, the one reading for attempts and deaths): "not healed" is never true merely because
+            # he died at once; busy on a player under pressure (R-711) and out of energy (R-681) are no chance.
+            missed += F.chances(tgt, first, end, {"prot": is_prot, "heal": is_heal}, monks=monks, died=bool(died and end < t + ATT_AFTER_S))
+            # defence: interrupts on the spike's skills. Only a skill worth interrupting (R-727), by an interrupt that can stop that kind of skill, where the
+            # cast took at least the time to react and the interrupt's own time to land (R-742, R-750: how long it took is the replay's own record of the
+            # cast, so a half-cast spell, a Mesmer's fast cast and an attack skill's hit halfway through a quickened swing are read as they were), and the
+            # interrupter could act once he had seen it (off recharge, hands free, his own aftercast over: R-716, the clock from the cast's start, R-748).
+            sp_casts = [c for a in att for c in F._by_agent.get(a, ()) if c[5] == tgt and first - ATT_BEFORE_S <= c[2] <= end and c[1] is not None]
+            went = collections.Counter()                  # every spike skill that went off or was stopped (the match report: "5 spike skills cast")
+            for c in sp_casts:
+                sd_c = F.sdata(c[1])
+                if (sd_c.get("name") or "").replace(" (PvP)", "") not in worth("defensive"): continue
+                if c[4] in ("finished", "interrupted"): went[F.sname(c[1])] += 1
+                took, u = (c[3] - c[2] if c[3] is not None else None), c[2] + REACT_S
+                ready = [f"{F.name(f)} {F.sname(sid)}" for f in theirs for sid, sd in _role_skills(F, f, is_intr)
+                         if can_stop(sd, sd_c) and took is not None and took + 1e-6 >= REACT_S + intr_time(sd)
+                         and (F.dist(f, c[0], u) or 1e9) <= intr_range(F, f, sd, u) and _ready(F, f, sid, sd, u) and not F.in_aftercast(f, u)
+                         and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]      # out of energy by gvg.report's model: no chance (the match report: "sufficient energy")
+                tried = [r for r in E.ia if r[2] == c[0] and r[1] in theirs and c[2] - 0.5 <= r[0] <= (c[3] or c[2] + 1)]
+                at = round(c[2] - first, 1)          # when the spike skill's cast started, from the first big hit (X3 compares taken and missed over the same seconds)
+                if c[4] == "interrupted":
+                    got = next((F.name(i[1]) + " " + F.sname(i[2]) for i in (m.o.get("interrupts") or []) if i[0] is not None and i[3] == c[0] and i[1] in theirs
+                                and abs(i[0] / 10 - (c[3] if c[3] is not None else c[2])) <= .35), None)
+                    missed.append({"kind": "interrupt", "side": "defence", "taken": True, "skill": F.sname(c[1]), "caster": c[0], "at": at, "done": round((c[3] if c[3] is not None else c[2]) - first, 1), "chance": False, **({"by": [got]} if got else {})})
+                elif tried: missed.append({"kind": "interrupt", "side": "defence", "skill": F.sname(c[1]), "caster": c[0], "by": [F.name(r[1]) + " " + F.sname(r[5]) for r in tried][:3],
+                                           "tried": [r[4] for r in tried], "at": at, "chance": True})        # thrown and missed: a chance not taken all the same, with gvg.report's read of why
+                elif ready and c[4] == "finished": missed.append({"kind": "interrupt", "side": "defence", "skill": F.sname(c[1]), "caster": c[0], "by": ready[:3], "at": at, "chance": True})
+            # R-816: a player who landed an interrupt on a spike skill, or threw one and missed, is asked for no other interrupt on that spike: his name comes
+            # off the other casts' chances, and a cast left with nobody is no chance
+            acted = {n_ for x in missed if x["kind"] == "interrupt" and (x.get("taken") or x.get("tried")) for b_ in x.get("by") or () for n_ in (F.name(f) for f in theirs) if b_.startswith(n_ + " ")}
+            for x in [x for x in missed if x["kind"] == "interrupt" and x.get("chance") and not x.get("tried")]:
+                x["by"] = [b_ for b_ in x["by"] if not any(b_.startswith(n_ + " ") for n_ in acted)]
+                if not x["by"]: missed.remove(x)
+            # attack: a strip on a prot, pressure on their monks
+            if prots_up and not strips:
+                ready = [f"{F.name(a)} {F.sname(sid)}" for a in mine for sid, sd in _role_skills(F, a, is_strip) if near(a, first) and _ready(F, a, sid, sd, first)]
+                if ready: missed.append({"kind": "strip", "side": "attack", "by": ready[:3], "prots": prots_up, "chance": True})
+            if not pr_i:
+                ready = [f"{F.name(a)} {F.sname(sid)} on {F.name(h)}" for a in mine for sid, sd in _role_skills(F, a, lambda x: intr_kind(x) in ("spell", "any")) for h in monks
+                         if near(h, first) and (F.dist(a, h, first) or 1e9) <= intr_range(F, a, sd, first) and _ready(F, a, sid, sd, first)]
+                if ready: missed.append({"kind": "pressure", "side": "attack", "by": ready[:3], "chance": True})
+            # attack: a prot or heal for the target let through with an interrupt ready (R-850, the attack's fault by name; his four points, 2026-11-28: "Yes, I
+            # agree with your four conditions"). The mirror of the defence's interrupt on a spike skill, read the same way: (1) a fault on a spike only (R-805
+            # for the defence's; kept on a burst as evidence, `chance_tests`); (2) only a prot or heal for the target that landed (R-797: it finished, and
+            # before he died), begun in the seconds a chance is looked for; (3) the interrupter with the skill ready, in reach and with time to react (Rule 1,
+            # R-716, R-742, R-750: an interrupt that can stop that kind of skill, the cast as long as the reaction and the interrupt's own time to land, off
+            # recharge, hands free, his own aftercast over, not out of energy by gvg.report's model); (4) only a skill on the list of skills worth
+            # interrupting, its offensive side (R-727: the heals, prots and removal on our target). One interrupt is asked of a player on one spike (R-816):
+            # a player who stopped a prot or heal for the target, or threw at one and missed, is asked for no other
+            died_at = end if died and end < t + ATT_AFTER_S else None
+            for c in sorted(prot_cast + heal_cast, key=lambda c: c[2]):
+                sd_c = F.sdata(c[1])
+                if (sd_c.get("name") or "").replace(" (PvP)", "") not in worth("offensive") or outcome(c, died_at) != "finished" or c[2] - first > CHANCE_S: continue
+                took, u = (c[3] - c[2] if c[3] is not None else None), c[2] + REACT_S
+                ready = [f"{F.name(a)} {F.sname(sid)}" for a in mine for sid, sd in _role_skills(F, a, is_intr)
+                         if can_stop(sd, sd_c) and took is not None and took + 1e-6 >= REACT_S + intr_time(sd)
+                         and (F.dist(a, c[0], u) or 1e9) <= intr_range(F, a, sd, u) and _ready(F, a, sid, sd, u) and not F.in_aftercast(a, u)
+                         and not (En.ok and (En.at(a, u) or {}).get("out") == "yes")]
+                tried = [r for r in E.ia if r[2] == c[0] and r[1] in mine and c[2] - 0.5 <= r[0] <= (c[3] or c[2] + 1)]
+                row = {"kind": "let through", "side": "attack", "skill": F.sname(c[1]), "monk": m.roles[c[0]], "caster": c[0], "at": round(c[2] - first, 1), "prot": bool(is_prot(sd_c)), "chance": True}
+                if tried: missed.append(dict(row, by=[F.name(r[1]) + " " + F.sname(r[5]) for r in tried][:3], tried=[r[4] for r in tried]))      # thrown and missed: a chance not taken all the same
+                elif ready: missed.append(dict(row, by=ready[:3]))
+            stoppers = {by[0] for c in prot_cast + heal_cast if c[4] == "interrupted" for by in [F.stopped_by(c)] if by is not None and by[0] in mine}
+            acted = {F.name(a) for a in stoppers} | {n_ for x in missed if x["kind"] == "let through" and x.get("tried") for b_ in x["by"] for n_ in (F.name(a) for a in mine) if b_.startswith(n_ + " ")}
+            for x in [x for x in missed if x["kind"] == "let through" and not x.get("tried")]:
+                x["by"] = [b_ for b_ in x["by"] if not any(b_.startswith(n_ + " ") for n_ in acted)]
+                if not x["by"]: missed.remove(x)
+            # what the old kill conversion node read (knowledge/model.md, "kill conversion"), at the first big hit: state of the target, never a fault
+            from state import d as _d
+            S_ = E.M.st
+            pos = S_.pos(tgt, int(first))[0]
+            mg = S_.main_group(3 - tm, int(first)); cen = S_.centroid(mg, int(first)) if mg else None
+            hp = (m.snap(tgt, round(first * 10)) or {}).get("hp")
+            target_state = {"health_pct": hp, "ceiling": round(1 + S_.morale(tgt, first) / 100, 2),
+                            "healers_in_range": sum(1 for h in theirs if h != tgt and h in E.healer and F.alive(h, first) and near(h, first)),
+                            "hexes": sum(1 for e in m.o.get("effects") or [] if e[2] == "h" and e[5] == tgt and e[0] is not None and e[0] <= first * 10 and (e[1] is None or e[1] >= first * 10)),
+                            "from_group": round(_d(pos, cen)) if pos and cen and tgt not in mg else 0}
+            # the sum (R-734): each part a measured amount, from the spike's first hit to its outcome; and beside each missed chance what it would have stopped or added
+            led = ledger(E, tgt, t, end, bool(died and end < t + ATT_AFTER_S), first)
+            for x in missed:
+                _amounts(E, x, (tgt, first, bool(died and end < t + ATT_AFTER_S), led))
+                if x["kind"] == "strip" and led.get("stopped") is not None:
+                    up = {k.replace(" PvP", "") for k in prots_up}
+                    x["amount"] = sum(b[2] for b in led["stopped"]["by"] if b[1] and b[1].replace(" PvP", "") in up)
+            out.append({"t": round(first, 1), "tm": tm, "team": m.tag[tm], "target": m.roles[tgt], "id": tgt, "kind": "spike", "hurt": None if hurt is None else round(hurt),
+                        "pact": None if pk is None else m.roles[pk[0]], "state": target_state, "target_class": "healer" if tgt in E.healer else "other",
+                        "dmg": round(dmg), "killed": bool(died and end < t + ATT_AFTER_S), "s": round(end - first, 1), "attackers": [m.roles[a] for a in att],
+                        "spread": ld["spread_s"], "in_1s": ld["in_1s"],
+                        "strip": {"n": len(strips), "lead": round(min(r["t"] for r in strips) - first, 1) if strips else None, "prot_off": any(r.get("prot") for r in strips),
+                                  "at": sorted([round(r["t"] - first, 1), bool(r.get("prot"))] for r in strips),
+                                  "rows": srows},          # R-835: each strip as [s against the first big hit, the enchantment it took, the strip, a prot, a heal, a strip that deals damage]
+                        "pressure": {"interrupts": len(pr_i), "knockdowns": len(pr_k), "dazed": len(pr_d),
+                                     "lead": round(min(pr_i + pr_k) - first, 1) if pr_i or pr_k else None,
+                                     "interrupts_at": sorted(round(x - first, 1) for x in pr_i), "knockdowns_at": sorted(round(x - first, 1) for x in pr_k)},
+                        "prots_up": prots_up, "prots_cast": [[F.sname(c[1]), round(c[2] - first, 1), outcome(c, end if died and end < t + ATT_AFTER_S else None)] for c in prot_cast],
+                        "heals_cast": [[F.sname(c[1]), round(c[2] - first, 1), outcome(c, end if died and end < t + ATT_AFTER_S else None)] for c in heal_cast],
+                        "missed": missed, "ledger": led, "spike_casts": dict(went),
+                        # the match report's readings (R-810): the set he held at the first big hit, Shadow Shroud on him, what stopped his monks at the spike itself, what landed for him
+                        "good": monks_stopped(E, mine, prot_cast + heal_cast, first),      # R-836: his monks' prots and heals for him that the attack stopped
+                        "set": target_set(E, tgt, first), "shroud": shroud_on(E, tgt, first, min(end, first + CHANCE_S)), "shroud_by": shroud_by(E, tgt, first, min(end, first + CHANCE_S)), "monks": monks_at(E, monks, tgt, first, end),
+                        "landed": landed_casts(E, prot_cast + heal_cast, tgt, first, end, bool(died and end < t + ATT_AFTER_S))})
+    return sorted(out, key=lambda r: r["t"])
+
+
+def _of_health(dmg, hurt):
+    """A burst on a hurt player beside the health he had as it began, with no word on which is the greater: "more than the 186 health he had" read as the
+    burst alone killing him where 131 was healed inside it and Deep Wound and degen did the rest (the readability test of 2026-11-29, night: Men v Crew 2:04,
+    27:20). The Sum on the next line says what else landed and what he got back."""
+    return f"against the {hurt} health he had as it began"
+
+
+def say_attempt(r, trig=None):
+    """A kill attempt in sentences (R-329): what landed together, and every missed chance of both sides, none ranked (R-713)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    foe = "their" if r["tm"] else ""
+    L = [f"{clk(r['t'])} {r['team']} spike on the {r['target']} ({', '.join(r['attackers'])}): {r['dmg']} in 3 s"
+         + (f", {_of_health(r['dmg'], r['hurt'])} (a spike by R-780), " if r.get("hurt") else ", ")
+         + ("killed him" if r["killed"] else "he lived") + f" (read over {r['s']} s)."]
+    if r.get("pact"): L.append(f"He died as the {r['pact']}, whom he had resurrected with Death Pact Signet, died: a pact kill (R-783), not this spike's.")
+    L.append(f"Big hits landed over {r['spread']} s ({100 * r['in_1s']:.0f}% of the damage in the first second).")
+    st = r["strip"]
+    L.append("No strip on him." if not st["n"] else f"{st['n']} strip(s) on him, the first {abs(st['lead'])} s {'before' if st['lead'] < 0 else 'after'} the first big hit"
+             + (", a prot taken off." if st["prot_off"] else "."))
+    p_ = r["pressure"]
+    L.append("No pressure on his monks." if not (p_["interrupts"] or p_["knockdowns"] or p_["dazed"]) else
+             f"Pressure on his monks: {p_['interrupts']} interrupt(s), {p_['knockdowns']} knockdown(s), {p_['dazed']} Dazed at the first hit"
+             + (f", the first {abs(p_['lead'])} s {'before' if p_['lead'] < 0 else 'after'} it." if p_["lead"] is not None else "."))
+    z = r.get("state") or {}
+    if z: L.append(f"He stood at {z['health_pct']}% health, his maximum {100 * z['ceiling']:.0f}% of normal, {z['healers_in_range']} healer(s) of his in range, "
+                   f"{z['hexes']} hex(es) on him" + (f", {z['from_group']} from his main group." if z["from_group"] else ", with his main group."))
+    if r["prots_up"]: L.append(f"Prots on him at the first hit: {', '.join(r['prots_up'])}.")
+    if r["prots_cast"] or r["heals_cast"]:
+        L.append("Cast on him: " + "; ".join(f"{n} {abs(d)} s {'before' if d < 0 else 'after'} ({o})" for n, d, o in r["prots_cast"] + r["heals_cast"]) + ".")
+    if r.get("ledger"): L.append(say_ledger(r["ledger"]))
+    L.append(say_parts(r, trig))
+    ch = [x for x in r["missed"] if x.get("chance")]
+    for x in ch:
+        if x["kind"] == "deep wound": continue             # said with the parts (`say_parts`)
+        who = x["by"] if isinstance(x["by"], str) else "; ".join(x["by"])
+        if x["kind"] == "interrupt" and r.get("hurt") is not None: continue      # R-805: no interrupt is asked on a burst on a hurt player
+        if x["kind"] == "interrupt" and x.get("tried"):
+            L.append(f"Missed by the defence: {x['skill']} went off; an interrupt was thrown at it and missed ({who}; gvg.report's read: {', '.join(str(r) for r in x['tried'])}).")
+        elif x["kind"] == "interrupt": L.append(f"Missed by the defence: {x['skill']} went off with an interrupt ready ({who}){say_amounts(x)}.")
+        elif x["kind"] in ("prot", "heal"): L.append(f"Missed by the defence: {who} had {', '.join(x['skills'])} ready, not cast on him{say_amounts(x)}.")
+        elif x["kind"] == "strip": L.append(f"Missed by the attack: prot(s) up ({', '.join(x['prots'])}) and a strip ready ({who}), none came{say_amounts(x)}.")
+        elif x["kind"] == "pressure": L.append(f"Missed by the attack: an interrupt ready on his monks ({who}), none landed.")
+        elif x["kind"] == "let through" and r.get("hurt") is not None: continue      # R-850: asked on a spike only, as the defence's interrupt is
+        elif x["kind"] == "let through" and x.get("tried"):
+            L.append(f"Missed by the attack: the {x['monk']}'s {x['skill']} landed for him; an interrupt was thrown at it and missed ({who}; gvg.report's read: {', '.join(str(v) for v in x['tried'])}).")
+        elif x["kind"] == "let through": L.append(f"Missed by the attack: the {x['monk']}'s {x['skill']} landed for him with an interrupt ready ({who}).")
+    for x in r["missed"]:
+        if x["kind"] == "deep wound": continue
+        if x.get("busy_on"): L.append(f"Not a chance: {x['by']} was busy on {x['busy_on']} (R-711).")
+        elif x.get("out_of_energy"): L.append(f"Not a chance: {x['by']} was out of energy (R-681).")
+        elif x.get("spiked"): L.append(f"Not a chance: {x['by']} was himself under a spike (R-747).")
+        elif x.get("pressed"): L.append(f"Not a chance: {x['by']} was himself under pressure (R-790).")
+        elif x.get("barred"): L.append(f"Not a chance: {x['by']}'s {', '.join(x['skills'])} could not be cast ({', '.join(x['barred'])}).")
+        elif x.get("disabled"): L.append(f"Not a chance: {x['by']}'s {', '.join(x['skills'])} disabled by {', '.join(x['disabled'])}.")
+    return " ".join(x for x in L if x)
+
+
+# ------------------------------------------------------------------ the ledger (the catalogue's stage 4; R-734: "a death is a sum")
+RECAP_NEAR_S = (1, 4)       # gvg.report's recap of a survived spike is this attempt's where its second lies from this long before our first big hit to this long after
+                            # our reading of it ends (on the development set its second is a median 2.7 s after our first big hit, 0.5 to 5 s for all but three of 131)
+
+
+def _recap(E, tgt, t0, t1, died, first=None):
+    """gvg.report's recap of this attempt, or None: of his death (within 2 s of it, as the death account reads it), or of the survived spike nearest our first
+    big hit. Its figures are its own estimates, shown beside ours (R-717), checked against the replays (R-707: ENGINE_NOTES section 44)."""
+    if died: R = [r for r in E.recaps if r["who"] == tgt and r.get("kind") == "death" and abs(r["t"] / 10 - t1) <= 2]
+    else: R = [r for r in E.recaps if r["who"] == tgt and r.get("kind") == "save" and (first if first is not None else t0) - RECAP_NEAR_S[0] <= r["t"] / 10 <= t1 + RECAP_NEAR_S[1]]
+    return min(R, key=lambda r: abs(r["t"] / 10 - (t1 if died else first if first is not None else t0)), default=None)
+
+
+def ledger(E, tgt, t0, t1, died, first=None):
+    """The sum of a kill attempt on tgt, each part a measured amount (R-734; docs/EXECUTION.md "The logical core"):
+
+        health at the start + healing  against  what landed (hits by their players, hits by their NPCs, degen, Deep Wound)  ->  health at the end
+
+    read between two of his samples, the last at or before t0 and the first at or after t1 (his death, where he died), so that the two ends are health the
+    replay itself recorded. `unread` is what the parts leave over (start + healed + deep_wound_back - landed - end): regen, life stolen or given, a weapon
+    set changed, the second between two samples; it is kept and shown, never spread over the parts (R-460). What never landed is not in the replays: damage
+    stopped by prots and attacks blocked are gvg.report's, from its recap of the death or the survived spike where it has one (`stopped`; None where it has
+    none: not known, never nought). `off_shield`: of the hits, what landed while he held a set with no shield and was not casting, and what a shield would
+    have stopped of it (`Forensics.sets_damage`; None where he carries no shield set). Health is in points (`Forensics.health`)."""
+    F, m = E.F, E.m
+    ts = F._track(tgt)[0]
+    # The start is his last sample before t0, never the one at t0's own tenth: what lands is counted after the start sample (`taken`), so a first hit recorded at
+    # the very tenth of a sample was left out of the sum while his health there was that of before it (Men v Crew 2:04, Men's Ranger: 84 health and 149 landed
+    # in a sum whose head says 212 landed on the 186 he had; "66 less than the parts give" was the first hit). It is also the health the burst on a hurt player
+    # is read from (`Forensics.spikes`: "the health the replay last found him at before its first hit"), so the head and the sum now give one figure.
+    i0 = F.sample(tgt, t0 - .05)
+    if i0 is None or not F.health(tgt, ts[i0]): i0 = F.sample(tgt, t0)       # no sample before it that finds him alive with his health read (he had just been brought back): the one at t0, as before
+    s0 = ts[i0] if i0 is not None else t0
+    i1 = None if died else F.sample(tgt, t1, after=True)
+    s1 = t1 if died or i1 is None else ts[i1]
+    start, mx = F.health(tgt, s0), F.max_health(tgt, s0)
+    end = 0.0 if died else (F.health(tgt, s1) if i1 is not None else None)
+    tk, rows = F.taken(tgt, s0, s1)
+    ev = [(u, 0, n) for u, n, k, _src in rows if k != "degen"]                 # (second, 0 damage or 1 healing, amount): what lands before what heals inside one tenth
+    dg = m.degen().cut(tgt, s0, s1)                                            # every source: the enemy's, nobody's, the hall's
+    degen = sum(r[1] for r in dg)
+    ev += [(float(r[0]), 0, r[1]) for r in dg]
+    F.deep_wound_at(tgt, s0)
+    dw = 0.0
+    dw_back = 0.0
+    for a_, b_ in F._dw.get(tgt, ()):                                          # Deep Wound as it lands takes its cut of his health with his maximum, and gives it back as it ends
+        v = F.max_health(tgt, a_ - .6)
+        cut = min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * v) if v else float(DEEP_WOUND_MAX)
+        if s0 < a_ <= s1: dw += cut; ev.append((a_, 0, cut))
+        if s0 < b_ <= s1 and not (died and b_ >= s1 - .2): dw_back += cut; ev.append((b_ + .05, 2, cut))
+    ev += [(u, 1, n) for u, _h, n in E.hl.get(tgt, ()) if s0 < u <= s1]
+    ev.sort()
+    # Healing is recorded as cast, whether or not he had the health missing to take it: what landed is read by walking the parts in order from his health at
+    # the start, a heal filling him no further than his maximum at that second; the rest of it is overhealing, kept apart
+    h, healed, over, by_monk = start, 0.0, 0.0, 0.0
+    raw = sum(n for _, k, n in ev if k == 1)
+    if start is not None:
+        for u, k, n in ev:
+            if not k: h = max(0.0, h - n); continue
+            cap = F.max_health(tgt, u) or mx
+            got = max(0.0, min(n, cap - h))
+            h += got
+            if k == 1: healed += got; over += n - got
+    landed = tk["hit"] + tk["npc"] + degen + dw
+    out = {"from": round(s0, 1), "to": round(s1, 1), "max": None if mx is None else round(mx), "start": None if start is None else round(start),
+           "hits": round(tk["hit"]), "npc": round(tk["npc"]), "degen": round(degen), "deep_wound": round(dw), "landed": round(landed),
+           "healed": round(healed) if start is not None else None, "overhealed": round(over) if start is not None else None, "heals_cast": round(raw),
+           "deep_wound_back": round(dw_back), "end": None if end is None else round(end)}
+    out["unread"] = None if start is None or end is None else round(end - h)   # his health at the end less what the parts give: more is healing or regen unseen, less is damage unseen
+    rc = _recap(E, tgt, t0, t1, died, first)
+    if rc is None: out["stopped"] = None
+    else:
+        pv = [[F.name(p[0]) if p[0] in m.PL else None, F.sname(p[1]) if p[1] is not None else None, round(p[4] or 0), p[3] or 0] for p in rc.get("prev") or []]
+        out["stopped"] = {"amount": round(sum(p[2] for p in pv)), "blocked": sum(p[3] for p in pv), "by": pv, "recap_t": round(rc["t"] / 10, 1),
+                          "their_damage": round((rc.get("totals") or {}).get("damage_taken_estimate") or 0), "their_healing": round((rc.get("totals") or {}).get("healing_received_estimate") or 0)}
+    sd = F.sets_damage(m.team(tgt), s0, s1, who=[tgt])["players"].get(F.name(tgt))
+    out["off_shield"] = {"landed": sd["off_shield_not_casting"], "shield_would_stop": sd["shield_would_stop"]} if sd and sd["has_shield_set"] else None
+    return out
+
+
+def say_ledger(g, who="He"):
+    """The sum in a sentence: what he had, what landed by kind, what was stopped and healed, what he was left with."""
+    if not g or g.get("start") is None: return "His health is not in the replay here, so the sum cannot be set out."
+    if not g["landed"] and g.get("end") == 0 and g.get("stopped") is None:      # R-460: said, never a blank
+        return (f"The sum cannot be set out: {who.lower()} had {g['start']} health of {g['max']} and nothing landed on him in the replay's record, and gvg.report has no recap of the death "
+                "(not seen by the observer, life stolen, his own sacrifice): the record does not say what killed him.")
+    parts = [f"{g['hits']} in hits"] + [f"{g[k]} {w}" for k, w in (("npc", "from their NPCs"), ("degen", "in degen"), ("deep_wound", "from Deep Wound")) if g[k]]
+    st = g.get("stopped")
+    L = [f"The sum: {who} had {g['start']} health of {g['max']}; {g['landed']} landed ({', '.join(parts)}); "
+         + ("what was stopped before it landed is not in gvg.report's record of this attempt; " if st is None else
+            f"{st['amount']} stopped before it landed" + (" (" + ", ".join(f"{b[1] or 'unnamed'} {b[2]}" for b in st["by"][:4] if b[2]) + ")" if any(b[2] for b in st["by"]) else "")
+            + (f", {st['blocked']} attack{'s' if st['blocked'] != 1 else ''} blocked" if st["blocked"] else "") + " by gvg.report's estimate; ")
+         + f"{g['healed']} healed" + (f" ({g['overhealed']} more cast on him was overhealing)" if g.get("overhealed") else "")
+         + (f", {g['deep_wound_back']} back as Deep Wound came off" if g.get("deep_wound_back") else "")
+         + (f"; he ended at {g['end']}" if g.get("end") is not None else "; his health at the end is not in the replay")
+         + (f" ({abs(g['unread'])} {'more' if g['unread'] > 0 else 'less'} than the parts give)." if g.get("unread") not in (None, 0) else ".")]
+    o = g.get("off_shield")
+    if o and o["shield_would_stop"]: L.append(f"{o['landed']} of the hits landed while he held a set with no shield and was not casting: a shield would have stopped about {o['shield_would_stop']}.")
+    return " ".join(L)
+
+
+WOULD_BALANCE = 60          # "would he have lived" is told only where the parts of the sum explain the death to within this (the sum balances within 60 on 88% of spikes)
+ENCH_LONGER = 1.2           # a weapon set that lengthens enchantments adds a fifth (the sets' `ench`, gvg.report's)
+DIVINE_FAVOR = 3.2          # a Monk spell cast on an ally heals him this much for each rank of its caster's Divine Favor
+_USUAL = {}
+
+
+def usual_rank(name, attr):
+    """The middle rank among the players who carry this skill in the matches that count and whose rank in its attribute gvg.report has: read where it has
+    none for this caster (a third of the monks have no Protection Prayers rank; R-785: a limit he accepted), and said as such. None where nobody's is known."""
+    if not _USUAL:
+        import glob, json, os, statistics
+        from common import REPO, TRAIN_FROM, skill_row
+        by = collections.defaultdict(list)
+        for f in sorted(glob.glob(os.path.join(REPO, "data", "matches", "20*.json"))):
+            if os.path.basename(f)[:7] < TRAIN_FROM[:7]: continue
+            d = json.load(open(f, encoding="utf-8"))
+            for mt in (d["matches"] if isinstance(d, dict) else d):
+                for p_ in mt.get("players") or []:
+                    at = p_.get("attrs") or {}
+                    for sid in p_.get("bar") or []:
+                        r = skill_row(sid) if sid else None
+                        if r and r.get("attr") in at: by[((r.get("name") or "").replace(" (PvP)", ""), r["attr"])].append(at[r["attr"]])
+        _USUAL.update({k: int(statistics.median_low(v)) for k, v in by.items()})
+        _USUAL[None] = None
+    return _USUAL.get((name, attr))
+
+
+def prot_would(E, h, skill, tgt, cast_at, died, led, dw_off=False):
+    """R-784, R-785, R-791: what the prot `skill`, begun by monk h on tgt at cast_at (the moment of his missed chance), would have stopped and healed of
+    what then landed on tgt, by the skill's own rule (`forensics.PROT_RULES`) at h's rank in its attribute (gvg.report's; the usual rank of those who
+    carry the skill where it has none: `usual`), from the second it would have landed to the end of the attempt's sum or of the skill. The sum is walked
+    again, event by event as `ledger` lays it out (hits, degen, Deep Wound, the heals that landed), once as it was and once with the prot on him:
+        stopped   what the prot takes off the hits (a block: its chance times what an attack of that attacker did on average this match, R-791)
+        healed    what the prot heals of itself and adds to the heals that landed, as far as he had the health missing to take it; with a Monk spell
+                  its caster's Divine Favor on the cast
+        lives     where he died: would he have been above nought at every moment to the end, on what landed? None where the parts of the sum do not
+                  explain the death (WOULD_BALANCE): not told, never guessed (R-460). `left`: the lowest it leaves him (below nought: how far short)
+    An upper bound (R-785): attackers change target when they see a prot, and what would have landed on him after the second he died is in no
+    record. None where the skill has no rule; `unread` where his health is not in the replay there, or (`rank` None) no rank is known for the skill:
+    said, never a nought (R-460).
+    dw_off (R-823 as he amended it, 2026-11-29: a removal is read with "the heal/prot/divine favour that would have come with the particular removal
+    skill"): the prot is one that also takes conditions off (Life Sheath), read for Deep Wound left on him: as it lands his health and his maximum rise
+    by what Deep Wound took (`gives`; nought where it would have landed before the Deep Wound did), and its caster's Divine Favor counts whether or not
+    the prot itself heals (it comes with the cast)."""
+    from forensics import prot_rule, _act
+    import movepower
+    F, m = E.F, E.m
+    sid = next((x for x in (m.A[h].get("bar") or []) if x and F.sname(x) == skill), None)
+    sd = F.sdata(sid) if sid is not None else {}
+    rule = prot_rule(sd)
+    if rule is None: return None
+    if not led or led.get("start") is None: return {"rule": True, "unread": True}
+    name, ty = tname(F, sid), sd.get("type") or ""
+    mine = movepower._ranks().get((E.rid, m.nm(h))) or {}
+    rank, usual = mine.get(sd.get("attr")), False
+    if rank is None: rank, usual = usual_rank(name, sd.get("attr")), True
+    if rank is None: return {"rule": True, "unread": True, "rank": None}
+    def val(k):
+        if isinstance(k, (int, float)): return float(k)
+        v = next((p_["values"] for p_ in sd.get("prog") or [] if p_.get("name") == k), None)
+        if v is None: raise KeyError(f"prot_would: {name} has no figure named {k!r} in the skill data")       # R-460
+        return float(v[min(int(rank), len(v) - 1)])
+    land = cast_at + cast_s(sd) * (2 if "Spell" in ty and F.dazed_at(h, cast_at) else 1)
+    dur = val(rule["dur"])
+    i_ = F.sample(h, cast_at)
+    w_ = F._track(h)[3][i_] if i_ is not None else -1
+    if "Enchantment" in ty and w_ is not None and 0 <= w_ < len(F.sets.get(h) or ()) and F.sets[h][w_].get("ench"): dur *= ENCH_LONGER
+    s0, s1 = led["from"], led["to"]
+    off = land + dur
+    if rule.get("ends_on_attack"): off = min(off, next((u for u in E.att.get(tgt, ()) if u > land), off))
+    fx = _fx(E)
+    # an enchantment does not stack with itself: while the same skill is already on him (a team mate's cast of it, by the effects record) this cast adds
+    # nothing (it matters since R-828: a monk is read for his own chance beside a team mate's prot that landed)
+    same = [(x[0], x[1]) for x in fx.get(tgt, ()) if x[2] == name and x[0] < s1 and x[1] > land]
+    hexed = any(x[4] == "h" and x[0] <= land <= x[1] for x in fx.get(tgt, ()))
+    if rule.get("needs") == "hex" and not hexed: off = land - 1
+    if rule.get("needs") == "hex or condition" and not hexed and not any(e[2] == "c" and e[5] == tgt and e[0] is not None and e[0] <= land * 10 and (e[1] is None or e[1] >= land * 10) for e in m.o.get("effects") or ()): off = land - 1
+    # the events of the sum, as `ledger` lays them out: (second, order, kind, amount, the hit)
+    ev = [(x[0], 0, "hit", x[1], x) for x in F.hits_on(tgt) if s0 < x[0] <= s1]
+    ev += [(float(r[0]), 0, "degen", r[1], None) for r in m.degen().cut(tgt, s0, s1)]
+    F.deep_wound_at(tgt, s0)
+    for a_, b_ in F._dw.get(tgt, ()):
+        v = F.max_health(tgt, a_ - .6)
+        c_ = min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * v) if v else float(DEEP_WOUND_MAX)
+        if s0 < a_ <= s1: ev.append((a_, 0, "dw", c_, None))
+        if s0 < b_ <= s1 and not (died and b_ >= s1 - .2): ev.append((b_ + .05, 2, "back", c_, None))
+    ev += [(u, 1, "heal", n, None) for u, _h, n in E.hl.get(tgt, ()) if s0 < u <= s1]
+    gives, dw_end = 0.0, None                              # dw_off: the Deep Wound on him as the prot lands comes off with it
+    if dw_off:
+        on_ = next(((a_, b_) for a_, b_ in F._dw.get(tgt, ()) if a_ <= land <= b_ + .05), None)
+        if on_ is not None:
+            v = F.max_health(tgt, on_[0] - .6)
+            gives, dw_end = (min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * v) if v else float(DEEP_WOUND_MAX)), on_[1]
+    add = []                                               # what the prot heals of itself, as events of their own
+    df = []                                                # R-812 (amending R-798): Divine Favor's heal counts only where the prot itself heals him (Spirit Bond, Shielding Hands), never on its own (Guardian, Shield Guardian)
+    if "Spell" in ty and (sd.get("prof") or "") == "Monk" and (h == tgt or not rule.get("party")) and mine.get("Divine Favor") and land <= s1: df.append((land, 1, "prot", DIVINE_FAVOR * mine["Divine Favor"], None))      # on himself too (R-796): a Monk spell heals its target, an untargeted one its caster
+    if rule.get("regen"):
+        u = land + 1
+        while u <= min(off, s1) + 1e-6: add.append((u, 1, "prot", 2 * val(rule["regen"]), None)); u += 1
+    if rule.get("end_heal") and land <= off <= s1: add.append((off, 1, "prot", val(rule["end_heal"]), None))
+    mx = led.get("max")
+    kind = rule["kind"]
+    n_hex = sum(1 for x in fx.get(tgt, ()) if x[4] == "h" and x[0] <= land <= x[1] and (F.sdata(x[6]).get("prof") or "") == "Necromancer") if rule.get("per_hex") else 0
+    def walk(on):
+        st = {"k": 0, "used": False, "blind": {}}
+        hp, lo, early, stopped, healed, more = float(led["start"]), None, False, 0.0, 0.0, 0.0
+        for u, _o, k, n, x in sorted(ev + (add + ([(land, 1, "off", gives, None)] if gives and land <= s1 else []) if on else []), key=lambda r: (r[0], r[1])):
+            cap = (F.max_health(tgt, u) or mx or hp) + more
+            up = on and land - 1e-6 <= u <= off + 1e-6 and not any(a_ <= u <= b_ for a_, b_ in same)
+            if k == "off": more += n; hp += n              # Deep Wound taken off: his health and his maximum rise by what it took
+            elif k == "back" and on and gives and dw_end is not None and abs(u - .05 - dw_end) < 1e-6: pass      # ... and it gives nothing back a second time as its own end comes
+            elif k in ("heal", "back", "prot"):
+                got = max(0.0, min(n, cap - hp)); hp += got
+                if k == "prot": healed += got
+                elif k == "heal" and up and kind == "share" and rule.get("more"):
+                    g2 = max(0.0, min(n * val(rule["more"]) / 100, cap - hp)); hp += g2; healed += g2
+            else:
+                s_ = h_ = 0.0
+                if up and k == "hit":
+                    _t, _n, src, cls, direct, cast_t, resp, crit = x
+                    if kind == "block":
+                        if cls == "attack" and not (rule.get("first") and st["used"]) and (rule.get("only") != "enchanted" or any(y[4] == "e" and y[0] <= u <= y[1] for y in fx.get(src, ()))):
+                            p_ = rule["p"] * ((1 - rule["p"]) ** st["k"] if rule.get("first") else 1)
+                            s_ = min(n, p_ * (F.attack_avg(src) or n))
+                            if rule.get("first") and rule.get("heal"): h_ = p_ * val(rule["heal"])
+                            st["k"] += 1
+                        if rule.get("armor") and resp: s_ += resp * (1 - s_ / n) * (1 - 2 ** (-val(rule["armor"]) / 40))
+                    elif kind == "full":
+                        if (cls == "attack" and rule.get("attacks")) or (cls == "spell" and direct and cast_t is not None and cast_t >= land - 1e-6 and rule.get("spells")): s_ = n      # a spell already cast on him as the prot lands is not stopped
+                    elif kind in ("next", "each"):
+                        if not st["used"]:
+                            s_ = min(n, val(rule["cap"])); h_ = s_ if rule.get("heal") else 0.0
+                            st["used"] = kind == "next"
+                    elif kind == "fatal":
+                        if not st["used"] and hp - n <= 0: s_, h_, st["used"] = n, (val(rule["heal"]) if rule.get("heal") else 0.0), True
+                    elif kind == "share": s_ = n * val(rule["less"]) / 100
+                    elif kind == "cap": s_ = max(0.0, n - rule["share"] * cap)
+                    elif kind == "ramp": st["k"] += 1; s_ = min(n, rule["step"] * st["k"])
+                    elif kind == "armor":
+                        if resp:
+                            arm = rule["per_hex"] * n_hex if rule.get("per_hex") else val(rule["armor"])
+                            s_ = resp - (resp / 1.41 if rule.get("no_crit") and crit else resp) * 2 ** (-arm / 40)
+                    elif kind == "flat": s_ = min(n, val(rule["cut"]))
+                    elif kind == "bond":
+                        if cls in ("attack", "spell", "skill") and st["k"] < rule["hits"]:
+                            st["k"] += 1
+                            if n > rule["over"]: h_ = val(rule["heal"])
+                    elif kind == "onhit":
+                        if not st["used"]: h_, st["used"] = val(rule["heal"]), True
+                    elif kind == "blind":
+                        if cls == "attack":
+                            if st["blind"].get(src, -1) >= u: s_ = rule["miss"] * n
+                            st["blind"][src] = u + rule["blind_s"]
+                hp -= n - s_; stopped += s_
+                if h_:
+                    got = max(0.0, min(h_, cap - hp)); hp += got; healed += got
+            if hp <= 0 and u < s1 - .3: early = True
+            if u >= land - 1e-6: lo = hp if lo is None else min(lo, hp)
+        return hp, lo, early, stopped, healed
+    hp1, lo1, _e1, stopped, healed = walk(True)
+    if df and (healed > 0 or dw_off):
+        add += df
+        hp1, lo1, _e1, stopped, healed = walk(True)
+    out = {"rule": True, "stopped": round(stopped), "healed": round(healed), "rank": int(rank), **({"usual": True} if usual else {}), **({"gives": round(gives)} if dw_off else {})}
+    if died:
+        hp0, _lo0, early0, _s0, _h0 = walk(False)
+        if early0 or hp0 > WOULD_BALANCE: out["lives"] = None
+        else:
+            left = min(lo1 if lo1 is not None else hp1, hp1 - max(hp0, 0.0))
+            out["lives"], out["left"] = bool(left > 0), round(left)
+    return out
+
+
+def _amounts(E, row, ctx=None):
+    """R-734: beside a missed chance, what it would have stopped or added, measured and not ranked. On a heal: what a cast of that skill gave that player
+    on average this match (`Exec.per_use`: its healing and prevention a cast). On a prot (R-784: gvg.report credits prots with little, so that figure
+    read 20 to 60): what the skill's own rule would have stopped and healed of what landed on him, and where he died whether he would have lived
+    (`prot_would`; ctx = (the target, the second the chance is read from, did he die, the attempt's sum); the old figure is kept as `gave`). On an
+    interrupt: the damage a cast of the skill that went off did for its caster. Added to the row as `amounts`; a skill gvg.report cannot measure
+    (R-704 c), one he never cast this match, or a prot with no rule is None, never nought."""
+    if row["kind"] in ("prot", "heal") and row.get("id") is not None:
+        out = {}
+        for nm in row.get("skills") or ():
+            u = E.per_use(row["id"], nm)
+            gave = None if u is None or u.get("unmeasured") or "healing" not in u else {"healed": u["healing"], "stopped": u["stopped"], "casts": u["casts"]}
+            if row["kind"] == "prot":
+                w = prot_would(E, row["id"], nm, ctx[0], ctx[1] + row["at"], ctx[2], ctx[3]) if ctx is not None and row.get("chance") and row.get("at") is not None else None
+                out[nm] = None if w is None else dict(w, gave=gave)
+            else: out[nm] = gave
+        row["amounts"] = out
+    elif row["kind"] == "interrupt" and row.get("caster") is not None:
+        u = E.per_use(row["caster"], row["skill"])
+        row["amount"] = None if u is None or "damage" not in u else {"damage": u["damage"], "casts": u["casts"]}
+    return row
+
+
+def say_amounts(x):
+    """The amount beside a missed chance, in words (R-734)."""
+    nm = lambda s_: s_.replace(" PvP", "")
+    if x["kind"] == "prot" and any((v or {}).get("rule") for v in (x.get("amounts") or {}).values()):
+        P = []
+        for k in x.get("skills") or ():
+            v = (x.get("amounts") or {}).get(k)
+            if v is None: P.append(f"{nm(k)}: no rule for it, not read")
+            elif v.get("unread"): P.append(f"{nm(k)}: not read, " + ("no rank is known for it" if "rank" in v else "his health is not in the replay here"))
+            else:
+                w = f"{nm(k)} about {v['stopped']} stopped" + (f" and {v['healed']} healed" if v["healed"] else "")
+                if v.get("usual"): w += f" (at the usual rank, {v['rank']}: his is not in gvg.report's record)"
+                if "lives" in v:
+                    w += (": the replay's record of this death does not hold all his health or all the damage, so whether he would have lived is not told" if v["lives"] is None
+                          else f": enough to outlast what landed before he died, about {v['left']} health left" if v["lives"] else f": not enough to outlast what landed, {abs(v['left'])} short")
+                P.append(w)
+        return ("; what each would have stopped and healed of what landed, by the skill's own rule (R-784, an upper bound): " + "; ".join(P)) if P else ""
+    if x["kind"] in ("prot", "heal"):
+        A = x.get("amounts") or {}
+        P = []
+        for k in x.get("skills") or ():
+            v = A.get(k)
+            if v is None: P.append(f"{nm(k)}: not measured by gvg.report")
+            else: P.append(f"{nm(k)} about " + " and ".join(p_ for p_ in ((f"{v['stopped']} stopped" if v["stopped"] else ""), (f"{v['healed']} healed" if v["healed"] or not v["stopped"] else "")) if p_) + " a cast")
+        return ("; what a cast gave him on average this match: " + ", ".join(P)) if P else ""
+    if x["kind"] == "interrupt":
+        v = x.get("amount")
+        return f" (about {v['damage']} damage a cast for its caster this match)" if v else ""
+    if x["kind"] == "strip":
+        v = x.get("amount")
+        return f"; the prots on him stopped {v} in this attempt by gvg.report's estimate" if v is not None else ""
+    return ""
+
+
+# ------------------------------------------------------------------ the readings the match report asks for (R-804, R-810; built on the attempt and the death)
+SAVE_STEP_S = 0.1           # the latest start that still saves him is looked for on this grid, from the monk's chance to the death
+
+
+def target_set(E, tgt, t):
+    """The weapon set the target held at t (the replay's own record of his set): its label, whether it has a shield, and whether he carries a set with
+    one at all (`has_shield`: where he carries none, holding no shield is no choice of his). None where the replay does not say."""
+    w = E.F.weapon_set(tgt, t)
+    if w is None: return None
+    return {"label": w["label"], "shield": "Shield" in w["label"], "has_shield": any("Shield" in s_["label"] for s_ in E.F.sets.get(tgt, []))}
+
+
+AEGIS_MAX_S = 3.6           # an effect that bars hostile spells is read no longer than this from its start: Aegis (PvP) lasts 1 to 3 s, a fifth longer on an
+                            # enchanting set, and the record's end for it is gvg.report's own simulation (4 s on 125 of 163, 6 s on 14: checked 2026-11-28, R-707)
+THROWN_GAP_S = 6            # two spikes thrown at one player are this far apart, as two spikes landed are (`events._spikes`)
+THROWN_DMG = 300            # a spike thrown is usual damage of this much or more inside SPIKE_S (his word, 2026-11-29, on R-837's 400: "Let's set it at 300."); a
+                            # kill attempt stays a spike of SPIKE_DMG landed, so more of the spikes thrown now land too little to be one. Read at its
+                            # heaviest SPIKE_S (`thrown`), so that the lower line does not make a spike's lead-in its start
+
+
+def thrown(E, atts):
+    """R-837, the spike thrown: every time one team aimed at one player skills and attacks whose usual damage adds to THROWN_DMG or more inside SPIKE_S,
+    whatever landed, read at its heaviest SPIKE_S (the heaviest taken first, no two at one player inside THROWN_GAP_S). A kill attempt (`attempts`) is told by what landed, so a spike that Aegis, a block or a prot stops outright is no attempt and no
+    reading of the attempts can see it (found 2026-11-28: 41 attempts with Aegis up against 7,065 casts of it). What is aimed: the other team's players'
+    casts on him of skills that did damage for them this match, each at what a cast of it did for its caster on average (`Exec.per_use`, gvg.report's
+    summary; a skill that hits several players is priced at all it hit: the limit), read at the cast's end whether it finished, was stopped or was
+    interrupted; and their attacks begun on him, each at that attacker's average attack (`Forensics.attack_avg`). Checked against the raw record (R-707,
+    16 matches, 303 Aegis): of the spells and hexes aimed at a player that end while Aegis is on him 46 of 56 stop with no interrupt recorded, against
+    13 of 320 in the 3 s either side of it: a spell on a player who cannot be its target is a cast that stops.
+    A row: `usual` (the damage aimed), `by`, `n`, `spells` and `attacks` (how many of each; a signet or a touch skill with the spells), `failed` (spells
+    that stopped with no interrupt), `interrupted`, `landed` (what that team's players did land on him from the first to SPIKE_S after it), `killed`
+    (dead inside ATT_AFTER_S, as an attempt reads it) and `died` (when, in s against its first skill), `attempt` (a kill attempt of that team on him inside SPIKE_S of it: the spike did land),
+    `aegis` (an effect on him whose text bars hostile spells, overlapping it: [from, to] in s against its first skill, and who cast it), `blocks` (his
+    effects that block attacks, up at its start), `health` and `healer` for setting like with like. A record: no play reads it."""
+    import re
+    F, m = E.F, E.m
+    F.casts()
+    fx = _fx(E)
+    immune = re.compile(r"cannot be the target of (enemy|hostile) spells", re.I)
+    block = re.compile(r"block|attacks against .{0,40}fail", re.I)
+    deaths, landed = collections.defaultdict(list), collections.defaultdict(list)
+    for e in F.ev:
+        if e[1] == "dt" and e[0] / 10 < E.M.over: deaths[e[2]].append(e[0] / 10)
+        elif e[1] == "dm" and e[2] in m.PL and e[3] in m.PL and (e[5] or 0) > 0: landed[(m.team(e[2]), e[3])].append((e[0] / 10, e[5]))
+    out = []
+    for tm in (1, 2):
+        mine = set(F.players(tm))
+        ev = collections.defaultdict(list)                # target -> [(second it lands, usual damage, attack / spell, who, skill, how it ended)]
+        for a in mine:
+            for c in F._by_agent.get(a, ()):
+                if c[5] not in m.PL or m.team(c[5]) == tm or c[3] is None: continue
+                u = E.per_use(a, c[1])
+                if not u or not u.get("damage"): continue
+                ev[c[5]].append((c[3], u["damage"], "attack" if F.is_attack(c[1]) else "spell", a, tname(F, c[1]), c[4]))
+        for e in F.ev:
+            if e[1] == "at" and e[2] in mine and e[3] in m.PL and m.team(e[3]) != tm:
+                av = F.attack_avg(e[2])
+                if av: ev[e[3]].append((e[0] / 10, av, "attack", e[2], None, "attack"))
+        mine_att = [r for r in atts if r["tm"] == tm]
+        for tgt, L in ev.items():
+            L.sort(key=lambda x: x[0])
+            # a spike thrown is read at its heaviest SPIKE_S: of every skill or attack from which THROWN_DMG or more is aimed at him inside SPIKE_S, the
+            # heaviest is taken first, and no other inside THROWN_GAP_S of one taken. (Taken in the order of time, as it was at 400, a spike's lead-in
+            # became its start once the line came down to 300: of the 1,196 spikes of the development set 368 began a middle 1.3 s early and lost the
+            # skills past their window, 360 of them reading under 400.)
+            T_ = [x[0] for x in L]
+            wins = [(i, bisect.bisect_right(T_, x[0] + SPIKE_S)) for i, x in enumerate(L)]
+            cand = sorted(((sum(y[1] for y in L[i:j]), i, j) for i, j in wins), key=lambda c: (-c[0], c[1]))
+            took = []
+            for n, i, j in cand:
+                if n < THROWN_DMG: break
+                if any(abs(L[i][0] - L[k][0]) < THROWN_GAP_S for _n, k, _j in took) or not F.alive(tgt, L[i][0]): continue
+                took.append((n, i, j))
+            for n, i, j in sorted(took, key=lambda c: c[1]):
+                x, win = L[i], L[i:j]
+                t = x[0]
+                up = [q for q in fx.get(tgt, ()) if q[4] != "h" and q[0] <= t + SPIKE_S and q[1] >= t]
+                ae = [(q[0], min(q[1], q[0] + AEGIS_MAX_S)) + tuple(q[2:]) for q in up if immune.search(F.sdata(q[6]).get("desc") or "")]
+                ae = [q for q in ae if q[1] >= t]
+                hp = (m.snap(tgt, round(t * 10)) or {}).get("hp")
+                out.append({"t": round(t, 1), "tm": tm, "team": m.tag[tm], "target": m.roles[tgt], "id": tgt, "usual": round(n), "n": len(win),
+                            "by": sorted({m.roles[y[3]] for y in win}), "spells": sum(1 for y in win if y[2] == "spell"), "attacks": sum(1 for y in win if y[2] == "attack"),
+                            "failed": [y[4] for y in win if y[2] == "spell" and y[5] == "cancelled"], "interrupted": sum(1 for y in win if y[5] == "interrupted"),
+                            "landed": round(sum(v for u_, v in landed.get((tm, tgt), ()) if t - .05 <= u_ <= t + SPIKE_S)),
+                            "killed": any(t <= d <= t + ATT_AFTER_S for d in deaths[tgt]),
+                            "died": next((round(d - t, 1) for d in deaths[tgt] if t <= d <= t + ATT_AFTER_S), None),      # s against its first skill: Aegis coming during it is set against the targets still alive then
+                            "attempt": any(r["id"] == tgt and abs(r["t"] - t) <= SPIKE_S for r in mine_att),
+                            "aegis": None if not ae else [round(min(q[0] for q in ae) - t, 1), round(max(q[1] for q in ae) - t, 1), m.roles.get(ae[0][3])],
+                            "blocks": sorted({q[2] for q in up if q[0] <= t and block.search(F.sdata(q[6]).get("desc") or "")}),
+                            "health": hp, "healer": tgt in E.healer})
+    return sorted(out, key=lambda r: r["t"])
+
+
+def say_thrown(r):
+    """A spike thrown, in a sentence (R-837)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    w = (f"{clk(r['t'])} {r['team']} threw a spike at the {r['target']} ({', '.join(r['by'])}): {r['n']} skills and attacks worth about {r['usual']} inside {SPIKE_S} s "
+         f"({r['spells']} spell{'s' if r['spells'] != 1 else ''}, {r['attacks']} attack{'s' if r['attacks'] != 1 else ''}); {r['landed']} landed and he {'died' if r['killed'] else 'lived'}.")
+    if r.get("aegis"):
+        w += (f" Into Aegis" + (f" from the {r['aegis'][2]}" if r['aegis'][2] else "") + f" ({r['aegis'][0]} s to {r['aegis'][1]} s against the first skill)"
+              + (f": {len(r['failed'])} spell{'s' if len(r['failed']) != 1 else ''} could not land ({', '.join(r['failed'])})." if r["failed"] else ": no spell is recorded stopping on it."))
+    elif r.get("blocks"): w += f" A block was up on him ({', '.join(r['blocks'])})."
+    return w
+
+
+def ench_off(E):
+    """Every enchantment a strip took off a player, by (player, tenth of a second, its name as the strip record spells it): [its skill id] (the replay's
+    effects whose end is `enchantment_removed_lifo`). The strip record (`eventlayer`) names the enchantment; this gives its skill data, so a strip can be
+    read by what it took (R-835)."""
+    if getattr(E, "_off", None) is None:
+        E._off = {}
+        for e in E.m.o.get("effects") or []:
+            if e[2] == "e" and e[6] == "enchantment_removed_lifo" and e[1] is not None: E._off.setdefault((e[5], e[1], E.F.sname(e[3])), [e[3]])
+    return E._off
+
+
+def monks_stopped(E, mine, casts, first, until=CHANCE_S):
+    """R-836, the attack's good play on the target's monks: each prot or heal a monk began for the target, by CHANCE_S after the first big hit, that the
+    attack stopped: [the player who stopped it and with what (None where the record names none), the monk, his skill, s against the first big hit].
+    A knockdown is on the monk's own row (`monks_at`'s `down`, with `down_by`): he need not have been casting (his words). `until`: on a player kept in
+    danger, who has no first big hit, the casts are read to the end of it (his death, or his escape)."""
+    F, m, out = E.F, E.m, []
+    for c in casts:
+        if c[4] != "interrupted" or c[2] - first > until: continue
+        by = F.stopped_by(c)
+        if by is not None and by[0] not in mine: continue
+        out.append([m.roles[by[0]] if by else None, (by[1] or "").replace(" PvP", "") if by else None, m.roles[c[0]], tname(F, c[1]), round(c[2] - first, 1)])
+    return out
+
+
+def shroud_on(E, tgt, t0, t1):
+    """Shadow Shroud on the target between t0 and t1 (he cannot be the target of enchantments: no enchantment prot can be cast on him, and a prot not
+    cast under it is no fault, `Forensics.chances`): [from, to] in seconds from t0, or None."""
+    E.F.barred(tgt, "enchant", t0)
+    R = [(a, b) for a, b, _n in E.F._bar.get((tgt, "enchant"), ()) if a <= t1 and b >= t0]
+    return [round(min(a for a, _ in R) - t0, 1), round(max(b for _, b in R) - t0, 1)] if R else None
+
+
+def shroud_by(E, tgt, t0, t1):
+    """Who put the Shadow Shroud of `shroud_on` on the target (R-849: said as the attack's good play, with the player who did it as the other parts of the
+    attack's good play are): the enemy player whose cast of it on him finished nearest the hex's start, inside a second of it; None where the record has no
+    such cast."""
+    import pressure as PR
+    F, m = E.F, E.m
+    F.barred(tgt, "enchant", t0); F.casts()
+    R = [a for a, b, _n in F._bar.get((tgt, "enchant"), ()) if a <= t1 and b >= t0]
+    if not R: return None
+    C = [(abs((c[3] if c[3] is not None else c[2]) - min(R)), c[0]) for h in m.PL if m.team(h) != m.team(tgt) for c in F._by_agent.get(h, ())
+         if c[5] == tgt and c[4] == "finished" and c[1] is not None and PR._base(F.sname(c[1])) == "Shadow Shroud"]
+    return m.roles[min(C)[1]] if C and min(C)[0] <= 1.0 else None
+
+
+def monks_at(E, monks, tgt, first, end=None):
+    """What stopped each of the target's backline monks at the spike itself (the catalogue's section B; the match report: "their monks disabled or
+    cast-prevented at the spike itself"), read at the first big hit and the time to react after it: `down` (knocked down inside the seconds his chance is
+    looked for: when, from the first big hit, and by which skill), `dazed`, `disabled` (his prots and heals the enemy has disabled, by the disabling skill:
+    `Forensics.disabled`), `hexed` (Shame: his next spell on an ally fails; Diversion: he does not cast through it, R-813), `spans` (for each hex and
+    disabling skill the seconds it was on him, from the first big hit) and `thief` (Arcane Thievery or Arcane Larceny on him: one spell disabled, which one
+    is not in the record; when it landed and when the spell returns, from the first big hit). Only the monks with something on them, and only those in
+    reach of the target between the first big hit and the end of his chance (R-815: a monk out of range is no part of the reading); the interrupts that
+    landed on them are the attempt's `pressure`."""
+    from forensics import is_prot, is_heal
+    F, m, out, u = E.F, E.m, [], first + REACT_S
+    t1 = first + CHANCE_S if end is None else min(end, first + CHANCE_S)
+    rel = lambda a_, b_: [round(a_ - first, 1), round(b_ - first, 1)]
+    for h in monks:
+        if h == tgt or not F.alive(h, first) or not F.in_reach(h, tgt, first, t1): continue
+        row, spans = {}, {}
+        kd = [k for k in F.kds_on(h, first - 2, first + CHANCE_S) if k[0] + 2 >= first]
+        if kd:
+            row["down"] = [round(kd[0][0] - first, 1), kd[0][2]]
+            if kd[0][1] in m.PL: row["down_by"] = m.roles[kd[0][1]]
+        if F.dazed_at(h, u): row["dazed"] = True
+        dis = collections.OrderedDict()
+        for sid in (m.A[h].get("bar") or []):
+            by = F.disabled(h, sid, u) if sid else None
+            if by and (is_prot(F.sdata(sid)) or is_heal(F.sdata(sid))):
+                dis.setdefault(by, []).append(tname(F, sid))
+                w = next(((a_, b_) for a_, b_, ids, nm_ in F._disables().get(h, ()) if nm_ == by and a_ <= u <= b_ and (ids is None or sid in ids)), None)
+                if w: spans[by] = rel(*w)
+        if dis: row["disabled"] = [[by, sk] for by, sk in dis.items()]
+        hx = [n for n in (F.barred(h, "ally spell", u), F.barred(h, "skill", u)) if n]
+        for key in ("ally spell", "skill"):
+            for a_, b_, nm_ in F._bar.get((h, key), ()):
+                if a_ <= u <= b_: spans[nm_] = rel(a_, b_)
+        if hx: row["hexed"] = hx
+        th = F.thieved(h, u)
+        if th: row["thief"] = [th[0]] + rel(th[1], th[2])
+        if spans: row["spans"] = spans
+        if row: out.append({"who": m.roles[h], "id": h, **row})
+    return out
+
+
+END_HEAL_S = 0.2            # a heal that comes as an enchantment ends is its caster's heal row on him inside this long of the end the effects record gives it
+
+
+def _effect_of(E, c, tgt):
+    """The effect a finished cast (a row of `Forensics.casts`) put on tgt, by the effects record: (from, to, how it ended), or None where it holds none."""
+    return next(((t0, t1, how) for t0, t1, _n, by, _fam, how, sid in _fx(E).get(tgt, ()) if by == c[0] and sid == c[1] and c[3] is not None and abs(t0 - c[3]) <= .35), None)
+
+
+def _rule_val(sd, key, rank):
+    """A figure of a skill at a rank, by its name in the skill data's progression (as `prot_would` reads it); a plain number is itself."""
+    if isinstance(key, (int, float)): return float(key)
+    v = next((p_["values"] for p_ in sd.get("prog") or [] if p_.get("name") == key), None)
+    if v is None: raise KeyError(f"{sd.get('name')} has no figure named {key!r} in the skill data")       # R-460
+    return float(v[min(int(rank), len(v) - 1)])
+
+
+def landed_casts(E, casts, tgt, first, end, died):
+    """The prots and heals of his team that landed on the target in the attempt (R-797: finished, and before he died), each with what it gave: a heal's
+    healing as the replay records it, a prot's stopping from gvg.report's recap where it has one (the sum's `stopped`); None where neither is in the record.
+    The healing is the healer's heal rows on him inside 0.3 s of the cast finishing (the heal itself, or its caster's Divine Favor) and, for a skill whose
+    own heal comes as its enchantment ends (Patient Spirit by its text, `forensics.heal_after`; Shielding Hands by its rule's `end_heal`), his heal row on
+    the target inside END_HEAL_S of the end the effects record gives that enchantment (`end_heal`; his mark on Men v NwAy, 4:14: "Doesn't patient heal
+    for 114 here?": until 2026-11-28 only the Divine Favor was counted). A heal row no skill is named on is tied to a cast by time alone: a row that
+    falls at the finish of another of his casts on the target is left to that cast. Checked against gvg.report's recaps (R-707: ENGINE_NOTES section 44).
+    `did`: for a prot that takes a share off every hit (Aura of Faith), which gvg.report's recaps credit with nothing, what its own rule took off the
+    hits that landed while it was up (what landed is what was left: landed x share / (1 - share)), at its caster's rank (the usual rank where
+    gvg.report has none: `usual`). [{who, skill, at (seconds from the first big hit), healed, end_heal, did, kind}]."""
+    from forensics import is_prot, is_heal, landed, heal_after, prot_rule
+    import movepower
+    F, m, out = E.F, E.m, []
+    for c in casts:
+        sd = F.sdata(c[1])
+        k = "prot" if is_prot(sd) else "heal" if is_heal(sd) else None
+        if k is None or not landed(c, end if died else None): continue
+        got = sum(n for u, h, n in E.hl.get(tgt, ()) if h == c[0] and c[3] - .05 <= u <= c[3] + .3)
+        row = {"who": m.roles[c[0]], "skill": tname(F, c[1]), "at": round(c[2] - first, 1), "kind": k}
+        rule, ef = prot_rule(sd), None
+        if rule and rule["kind"] in ("block", "full"): row["blocks"] = True       # a prot that blocks: gvg.report's recap counts the attacks it blocked
+        if heal_after(sd) or (rule and rule.get("end_heal")):
+            ef = _effect_of(E, c, tgt)
+            if ef is not None and ef[1] <= end + END_HEAL_S:
+                others = [x[3] for x in F._by_agent.get(c[0], ()) if x is not c and x[4] == "finished" and x[3] is not None and F.cast_on(x, tgt)]
+                late = next((n for u, h, n in E.hl.get(tgt, ()) if h == c[0] and u > c[3] + .3 and abs(u - ef[1]) <= END_HEAL_S and not any(o - .05 <= u <= o + .3 for o in others)), None)
+                if late: row["end_heal"] = round(late); got += late
+        if rule and rule["kind"] == "share" and rule.get("less"):
+            ef = ef or _effect_of(E, c, tgt)
+            mine = movepower._ranks().get((E.rid, m.nm(c[0]))) or {}
+            rank, usual = mine.get(sd.get("attr")), False
+            if rank is None: rank, usual = usual_rank(tname(F, c[1]), sd.get("attr")), True
+            if ef is not None and rank is not None:
+                v = _rule_val(sd, rule["less"], rank) / 100
+                hit = sum(x[1] for x in F.hits_on(tgt) if ef[0] - 1e-6 <= x[0] <= min(ef[1], end) + 1e-6)
+                if v < 1: row["did"] = {"stopped": round(hit * v / (1 - v)), "share": round(100 * v), **({"usual": True} if usual else {})}
+        row["healed"] = round(got) if got else None
+        out.append(row)
+    return sorted(out, key=lambda r_: (r_["at"], r_["who"], r_["skill"]))      # in the order they were cast, whoever asks (a kill attempt gives the prots before the heals, a death read on
+                                                                               # its own gives them player by player: until 2026-11-28 the "Success:" line's order moved with which of the two read it)
+
+
+def removal_saves(E, row, tgt, first, end, led):
+    """On the death of tgt with Deep Wound left on him, for a monk's missed removal `row` (a chance of `Forensics.chances`, kind "deep wound"): for each
+    removal he had ready, what taking it off would have done and whether it would have saved him (his mark on RACK v hdm, 2:11 and 6:15: "Draw would
+    have given back 99 health and healed for X and saved the spike"; "say if the Deep Wound removal + healing/divine favour would have saved him").
+    {skill: {"gives": the health Deep Wound gives back as it goes (nought where the removal would have landed before the Deep Wound did), "healed":
+    what a cast of the skill healed him for on average this match (`Exec.per_use`; a Monk spell's Divine Favor where he never cast it and his rank is
+    known; None where neither), "lives": True, False, or None where the sum of the death does not balance (WOULD_BALANCE), "by": the latest start in
+    seconds from the first big hit that still saves him, "short": how far short}}. The sum is walked again with the removal landed: his health and his
+    maximum both rise by what Deep Wound took, then the heal, as far as he had the health missing. An upper bound, as R-785 says of the prots.
+    A removal that is a prot (one with a rule in `forensics.PROT_RULES`: Life Sheath) is read with its prot (his word of 2026-11-29: "it should account
+    for the heal/prot/divine favour that would have come with the particular removal skill"): `prot_would` with the Deep Wound taken off as it lands;
+    "stopped" and "healed" are then the prot's own, by its rule, and `unread` says a prot not read (no rank known, his health not in the replay)."""
+    from forensics import prot_rule
+    import movepower
+    F, m, h, out = E.F, E.m, row.get("id"), {}
+    if h is None or not led or led.get("start") is None or row.get("at") is None: return out
+    ev = _sum_events(E, tgt, led, True)
+    hp0, _lo, early0 = _sum_walk(E, tgt, led, ev)
+    balanced = not early0 and hp0 <= WOULD_BALANCE
+    F.deep_wound_at(tgt, led["from"])
+    dw = list(F._dw.get(tgt, ()))
+    s1, mx = led["to"], led.get("max")
+    def walk(w, heal):
+        on = next((a_ for a_, b_ in dw if a_ <= w <= b_ + .05), None)
+        v = F.max_health(tgt, on - .6) if on is not None else None
+        back = 0.0 if on is None else min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * v) if v else float(DEEP_WOUND_MAX)
+        hp, lo, off = float(led["start"]), None, 0.0
+        for u, o_, k, n in sorted(ev + [(w, 1, "off", 0.0)], key=lambda r: (r[0], r[1])):
+            cap = (F.max_health(tgt, u) or mx or hp) + off
+            if k == "off": off += back; cap += back; hp += back + max(0.0, min(heal, cap - hp - back))
+            elif k in ("heal", "back"): hp += max(0.0, min(n, cap - hp))
+            else: hp -= n
+            if u >= w - 1e-6: lo = hp if lo is None else min(lo, hp)
+        return hp, lo, back
+    t0 = first + row["at"]
+    grid = [round(t0 + i * SAVE_STEP_S, 2) for i in range(int(max(0.0, end - t0) / SAVE_STEP_S) + 1)]
+    for nm in row.get("skills") or ():
+        sid = next((x for x in (m.A[h].get("bar") or []) if x and F.sname(x) == nm), None)
+        sd = F.sdata(sid) if sid is not None else {}
+        act = lambda u, sd=sd: cast_s(sd) * (2 if "Spell" in (sd.get("type") or "") and F.dazed_at(h, u) else 1)
+        pu = E.per_use(h, nm)
+        heal = pu["healing"] if pu and not pu.get("unmeasured") and pu.get("healing") else None
+        if heal is None and (sd.get("prof") or "") == "Monk" and "Spell" in (sd.get("type") or ""):
+            rk = (movepower._ranks().get((E.rid, m.nm(h))) or {}).get("Divine Favor")
+            heal = round(DIVINE_FAVOR * rk) if rk else None
+        def at(u):
+            if u + act(u) > end + 1e-6: return (False if balanced else None, None, 0.0)
+            hp1, lo1, back = walk(u + act(u), float(heal or 0))
+            if not balanced: return (None, None, back)
+            left = min(lo1 if lo1 is not None else hp1, hp1 - max(hp0, 0.0))
+            return (bool(left > 0), round(left), back)
+        prot = None
+        if prot_rule(sd) is not None:                     # the removal is a prot: what it stops and heals by its own rule, with the Deep Wound off as it lands
+            prot = {}
+            def at(u, prot=prot, nm=nm, act=act):
+                if u + act(u) > end + 1e-6: return (False if balanced else None, None, 0.0)
+                w = prot_would(E, h, nm, tgt, u, True, led, dw_off=True)
+                if w.get("unread"): prot.setdefault(u, {"unread": True}); return (None, None, walk(u + act(u), 0.0)[2])
+                prot.setdefault(u, {"stopped": w["stopped"], "healed": w["healed"]})
+                return (w.get("lives"), w.get("left"), float(w["gives"]))
+        a0 = at(t0)
+        o = {"gives": round(a0[2]), "healed": heal, "lives": a0[0], "from": row["at"]}
+        if prot is not None: o.update({"healed": None, **(prot.get(t0) or {})})
+        if a0[0]:
+            by = t0
+            for u in grid[1:]:
+                a1 = at(u)
+                if not a1[0]: break
+                by = u
+            o["by"] = round(by - first, 2)
+        elif a0[0] is False and a0[1] is not None: o["short"] = abs(a0[1])
+        out[nm] = o
+    return out
+
+
+def _sum_events(E, tgt, led, died):
+    """The events of an attempt's sum as `ledger` lays them out, for walking it again with a thing added: [(second, order, kind, amount)], what lands
+    (hit, degen, dw) before what heals (heal, back) inside one tenth."""
+    F, m = E.F, E.m
+    s0, s1 = led["from"], led["to"]
+    ev = [(x[0], 0, "hit", x[1]) for x in F.hits_on(tgt) if s0 < x[0] <= s1]
+    ev += [(float(r[0]), 0, "degen", r[1]) for r in m.degen().cut(tgt, s0, s1)]
+    F.deep_wound_at(tgt, s0)
+    for a_, b_ in F._dw.get(tgt, ()):
+        v = F.max_health(tgt, a_ - .6)
+        c_ = min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * v) if v else float(DEEP_WOUND_MAX)
+        if s0 < a_ <= s1: ev.append((a_, 0, "dw", c_))
+        if s0 < b_ <= s1 and not (died and b_ >= s1 - .2): ev.append((b_ + .05, 2, "back", c_))
+    ev += [(u, 1, "heal", n) for u, _h, n in E.hl.get(tgt, ()) if s0 < u <= s1]
+    return sorted(ev, key=lambda r: (r[0], r[1]))
+
+
+def _sum_walk(E, tgt, led, ev, heal=None):
+    """Walk the sum from his health at its start: (his health at the end, the lowest it came from the added heal on, did it reach nought well before the
+    end). `heal`: (second, amount) of one heal added, or a list of them (a heal that comes in two parts: Divine Favor with the cast, the skill's own
+    healing when its enchantment ends, `forensics.heal_after`), each taken as far as he had the health missing for it."""
+    F, s1, mx = E.F, led["to"], led.get("max")
+    hp, lo, early = float(led["start"]), None, False
+    heals = [] if not heal else sorted([heal] if isinstance(heal[0], (int, float)) else heal)
+    for u, _o, k, n in (sorted(ev + [(h_[0], 1, "heal", h_[1]) for h_ in heals], key=lambda r: (r[0], r[1])) if heals else ev):
+        if k in ("heal", "back"): hp += max(0.0, min(n, (F.max_health(tgt, u) or mx or hp) - hp))
+        else: hp -= n
+        if hp <= 0 and u < s1 - .3: early = True
+        if heals and u >= heals[0][0] - 1e-6: lo = hp if lo is None else min(lo, hp)
+    return hp, lo, early
+
+
+def saves(E, row, tgt, first, end, led):
+    """On the death of tgt (first big hit `first`, death `end`, the sum `led`), for a missed prot or heal `row` (a chance of `Forensics.chances`): for each
+    skill the monk had ready, would it have saved him, and the latest second he could have begun it and still have saved him (the match report: "saved
+    the spike if cast within Y s of the first big hit"). {skill: {"amount": what it stops and heals (a prot, `prot_would`) or heals (a heal: what a cast
+    of it gave him on average this match, `Exec.per_use`), "lives": True, False, or None where the sum of this death does not balance (WOULD_BALANCE)
+    or the skill is not read, "by": the latest start in seconds from the first big hit, "from": his first chance, "short": how far short where it
+    would not have saved him}}. A heal is walked through the sum as the prots are: added as it would have landed (its cast time, doubled under Daze),
+    taken as far as he had the health missing. The latest start is looked for on a grid of SAVE_STEP_S. An upper bound, as R-785 says of the prots."""
+    from forensics import heal_after
+    import movepower
+    F, m, h, out = E.F, E.m, row["id"], {}
+    if not led or led.get("start") is None or row.get("at") is None: return out
+    ev = _sum_events(E, tgt, led, True)
+    hp0, _lo, early0 = _sum_walk(E, tgt, led, ev)
+    balanced = not early0 and hp0 <= WOULD_BALANCE
+    t0 = first + row["at"]
+    grid = [round(t0 + i * SAVE_STEP_S, 2) for i in range(int(max(0.0, end - t0) / SAVE_STEP_S) + 1)]
+    for nm in row.get("skills") or ():
+        sid = next((x for x in (m.A[h].get("bar") or []) if x and F.sname(x) == nm), None)
+        sd = F.sdata(sid) if sid is not None else {}
+        act = lambda u: cast_s(sd) * (2 if "Spell" in (sd.get("type") or "") and F.dazed_at(h, u) else 1)
+        if row["kind"] == "prot":
+            def at(u):
+                w = prot_would(E, h, nm, tgt, u, True, led)
+                return None if w is None or w.get("unread") else (w.get("lives"), w.get("left"), {"stopped": w["stopped"], "healed": w["healed"]})
+        else:
+            pu = E.per_use(h, nm)
+            amt = None if pu is None or pu.get("unmeasured") or not pu.get("healing") else pu["healing"]
+            # a heal whose own healing comes when its enchantment ends (Patient Spirit, 2 s after it lands: `heal_after`) gives him only its caster's Divine
+            # Favor with the cast; the rest counts only where it comes before he died (`later`: what comes after his death, `after` how long after the cast);
+            # one that heals only as something sets it off (Vigorous Spirit) the same, its own healing never counted (`after` None)
+            later = heal_after(sd)
+            rk = (movepower._ranks().get((E.rid, m.nm(h))) or {}).get("Divine Favor") if later else None
+            dfv = min(float(amt or 0), DIVINE_FAVOR * rk) if rk and (sd.get("prof") or "") == "Monk" and "Spell" in (sd.get("type") or "") else 0.0
+            def at(u, amt=amt, later=later, dfv=dfv):
+                if amt is None: return None
+                w = u + act(u)
+                parts = [(w, amt)] if not later else [p_ for p_ in ((w, dfv), (w + later if later > 0 else float("inf"), amt - dfv)) if p_[1] > 0]
+                inside = [p_ for p_ in parts if p_[0] <= end + 1e-6]
+                got = round(sum(p_[1] for p_ in inside))
+                am = {"healed": amt} if not later else {"healed": got, **({"later": round(amt - got), "after": later if later > 0 else None} if got < amt else {})}
+                if not balanced: return (None, None, am)
+                hp1, lo1, _e = _sum_walk(E, tgt, led, ev, inside) if inside else (hp0, None, False)
+                left = min(lo1 if lo1 is not None else hp1, hp1 - max(hp0, 0.0))
+                return (bool(left > 0), round(left), am)
+        a0 = at(t0)
+        if a0 is None: out[nm] = None; continue
+        o = {"amount": a0[2], "lives": a0[0], "from": row["at"]}
+        if a0[0]:
+            by = t0
+            for u in grid[1:]:
+                if u + act(u) > end + 1e-6: break
+                a1 = at(u)
+                if a1 is None or not a1[0]: break
+                by = u
+            o["by"] = round(by - first, 2)
+        elif a0[0] is False and a0[1] is not None: o["short"] = abs(a0[1])
+        out[nm] = o
+    return out
+
+
+def interrupt_saves(E, tgt, led, damage):
+    """Would an interrupt on one cast of a spike skill have saved him: the damage that cast did for its caster on average this match (`damage`) against
+    what the sum of his death leaves him short. True, False, or None where the sum does not balance."""
+    if not led or led.get("start") is None or damage is None: return None
+    hp0, _lo, early0 = _sum_walk(E, tgt, led, _sum_events(E, tgt, led, True))
+    return None if early0 or hp0 > WOULD_BALANCE else bool(damage + min(hp0, 0.0) > 0)
+
+
+# ------------------------------------------------------------------ the pressure attempt (the catalogue's stage 4; R-741, R-749)
+def pressure(E, atts):
+    """Every pressure attempt of both teams, beside the spikes (`attempts`): a player kept in danger by the enemy for a while (`Forensics.danger`: his health at
+    or under DANGER_HP for DANGER_KEPT_S or longer with DANGER_FIRE landing on him, hits and degen; the cut-offs set from the data, R-741), read to its own
+    outcome (R-710): his death, his health back above the line, or the enemy leaving him alone. The record is shaped as a spike's so the same readings serve:
+    the sum (`ledger`), the prots and heals cast on him with their seconds from its start, the chances his monks missed (`Forensics.chances`: a prot or a
+    heal ready as the danger began, in reach, never cast on him before the outcome; the clock starts when the replay first finds him at or under the line,
+    as it starts at the first big hit of a spike, R-748), and who landed what. `spikes`: the seconds of that team's spikes on him inside it (a spike that
+    took him under the line, or one that tried to finish him: both records stand, the spike read as a spike). `after_spike`: it began inside a spike's
+    own reading, so it is that attempt going on and is no second attempt in any count. A record: no play reads it."""
+    from forensics import is_prot, is_heal, DANGER_FIRE
+    F, m = E.F, E.m
+    F.casts()
+    out = []
+    for tgt in m.PL:
+        tm_d = m.team(tgt); tm = 3 - tm_d
+        if tm_d not in (1, 2): continue
+        theirs = F.players(tm_d)
+        monks = [h for h in theirs if h in E.monk]
+        for ep in F.danger(tgt):
+            t0, t1 = ep["t0"], ep["t1"]
+            if t0 >= E.M.over or (ep["died"] and t1 >= E.M.over): continue          # the losing team recorded dying all at once as the match ends is no attempt (Moments.over)
+            tk, rows = F.taken(tgt, t0 - DANGER_FIRE[1], t1)
+            by = collections.Counter()
+            for _, n, _k, src in rows:
+                if isinstance(src, int) and src in m.PL: by[src] += n
+            sp = [r for r in atts if r["tm"] == tm and r.get("id") == tgt and r["t"] - ATT_BEFORE_S <= t1 and t0 <= r["t"] + r["s"]]
+            on_tgt = [c for h in theirs for c in F._by_agent.get(h, ()) if F.cast_on(c, tgt) and t0 - ATT_BEFORE_S <= c[2] <= t1]
+            prots_up = [F.sname(e[3]) for e in m.o.get("effects") or [] if e[2] == "e" and e[5] == tgt and e[0] is not None and e[0] <= t0 * 10
+                        and (e[1] is None or e[1] >= t0 * 10) and is_prot(F.sdata(e[3]))]
+            led = ledger(E, tgt, t0, t1, ep["died"])
+            missed = [_amounts(E, x, (tgt, t0, bool(ep["died"]), led)) for x in F.chances(tgt, t0, t1, {"prot": is_prot, "heal": is_heal}, monks=monks, died=bool(ep["died"]))]
+            out.append({"t": round(t0, 1), "told": round(ep["told"], 1), "tm": tm, "team": m.tag[tm], "target": m.roles[tgt], "id": tgt, "kind": "pressure",
+                        "target_class": "healer" if tgt in E.healer else "other", "killed": bool(ep["died"]), "how": ep["how"], "s": round(t1 - t0, 1),
+                        "pact": (lambda pk: None if pk is None else m.roles[pk[0]])(F.pact_kill(tgt, t1) if ep["died"] else None),
+                        "attackers": [m.roles[a] for a, _ in by.most_common()], "dmg": round(sum(tk.values())),
+                        "spikes": [r["t"] for r in sp], "after_spike": next((r["t"] for r in sp if r["t"] <= ep["told"] <= r["t"] + r["s"]), None),
+                        "prots_up": prots_up, "prots_cast": [[F.sname(c[1]), round(c[2] - t0, 1), outcome(c, t1 if ep["died"] else None)] for c in on_tgt if is_prot(F.sdata(c[1]))],
+                        "heals_cast": [[F.sname(c[1]), round(c[2] - t0, 1), outcome(c, t1 if ep["died"] else None)] for c in on_tgt if is_heal(F.sdata(c[1]))],
+                        "missed": missed, "ledger": led,
+                        "good": monks_stopped(E, F.players(tm), [c for c in on_tgt if is_prot(F.sdata(c[1])) or is_heal(F.sdata(c[1]))], t0, t1 - t0),      # R-836, as on a spike: read to its end
+                        "set": target_set(E, tgt, t0), "shroud": shroud_on(E, tgt, t0, min(t1, t0 + CHANCE_S)), "shroud_by": shroud_by(E, tgt, t0, min(t1, t0 + CHANCE_S)), "monks": monks_at(E, monks, tgt, t0),
+                        "landed": landed_casts(E, on_tgt, tgt, t0, t1, bool(ep["died"]))})
+    return sorted(out, key=lambda r: r["t"])
+
+
+def say_pressure(r, trig=None):
+    """A pressure attempt in sentences (R-329): what it was, the sum, the chances his monks missed with the amount beside each (R-734), nothing ranked."""
+    from forensics import DANGER_HP, DANGER_KEPT_S
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    nm = lambda s_: s_.replace(" PvP", "")
+    how = {"died": "he died", "escaped": f"his health came back above {DANGER_HP}", "left alone": "they left him alone", "the match ended": "the match ended"}[r["how"]]
+    L = [f"{clk(r['t'])} {r['team']} keep the {r['target']} in danger (at or under {DANGER_HP} health for {DANGER_KEPT_S} s or longer, with damage landing on him) for {r['s']} s: {how}"
+         + (f" ({', '.join(r['attackers'][:5])})." if r["attackers"] else " (degen and NPCs only).")]
+    if r.get("pact"): L.append(f"He died as the {r['pact']}, whom he had resurrected with Death Pact Signet, died: a pact kill (R-783).")
+    if r.get("after_spike") is not None: L.append(f"It follows their spike on him at {clk(r['after_spike'])}: one attempt going on, not a second.")
+    elif r["spikes"]: L.append("Their spike" + ("s" if len(r["spikes"]) > 1 else "") + " on him inside it: " + ", ".join(clk(t) for t in r["spikes"]) + ".")
+    L.append(say_ledger(r["ledger"]))
+    L.append(say_parts(r, trig))
+    if r["prots_up"]: L.append(f"Prots on him as it began: {', '.join(nm(k) for k in r['prots_up'])}.")
+    if r["prots_cast"] or r["heals_cast"]:
+        L.append("Cast on him: " + "; ".join(f"{nm(n)} {abs(d)} s {'before' if d < 0 else 'after'} it began ({o})" for n, d, o in (r["prots_cast"] + r["heals_cast"])[:8]) + ".")
+    for x in r["missed"]:
+        if x["kind"] == "deep wound": continue             # said with the parts (`say_parts`)
+        if x.get("chance"): L.append(f"Missed by the defence: {x['by']} had {', '.join(nm(k) for k in x['skills'])} ready, not cast on him before the outcome" + say_amounts(x) + ".")
+        elif x.get("busy_on"): L.append(f"Not a chance: {x['by']} was busy on {x['busy_on']} (R-711).")
+        elif x.get("out_of_energy"): L.append(f"Not a chance: {x['by']} was out of energy (R-681).")
+        elif x.get("spiked"): L.append(f"Not a chance: {x['by']} was himself under a spike (R-747).")
+        elif x.get("pressed"): L.append(f"Not a chance: {x['by']} was himself under pressure (R-790).")
+        elif x.get("barred"): L.append(f"Not a chance: {x['by']}'s {', '.join(nm(k) for k in x['skills'])} could not be cast ({', '.join(x['barred'])}).")
+        elif x.get("disabled"): L.append(f"Not a chance: {x['by']}'s {', '.join(nm(k) for k in x['skills'])} disabled by {', '.join(x['disabled'])}.")
+    return " ".join(L)
+
+
+# ------------------------------------------------------------------ what the records already show, read with the skill tags (the catalogue's stage 3)
+# Each join of a hit to a cast was first checked against the raw record (R-707; 44 matches of the development set, 2026-11-27; ENGINE_NOTES section 44):
+# a knockdown names its skill; a Cripple names none, so Harrier's is told from the hit; 91% of plain attacks finished under Empathy have a hit from the
+# hex's caster on the attacker inside TRIGGER_JOIN_S (attack skills set it off too, so its hits are counted, not the attacks: `Forensics.trigger_rows`);
+# 85% of spells finished under Backfire; the hits of one cast land in the tenth its cast finishes.
+STANCE_FAULT = ("Frenzy", "Frenzied Defense", "Primal Rage")     # R-740, R-768: by name. Aggressive Refrain raises damage taken too (R-775): context until he says
+STANCE_BLOCKS = ("Frenzied Defense",)    # R-832: a block and double damage at once: a fault only where spells landed while it was up (against attacks it stops more than it
+                            # adds), and its own doing is then half of what those spells landed. A signet or a touch skill counts with the spells (no block stops them)
+STRIP_HITS = ("Shatter Enchantment", "Chilblains", "Pain of Disenchantment", "Test of Faith", "Hex Eater Vortex")      # R-835: the strips that deal damage as they
+                            # land (the tags' strips that add damage; Rip Enchantment and Corrupt Enchantment, which leave Bleeding or degen, are not: Claude's list).
+                            # Kept on each strip's row as evidence; since R-840 it decides nothing: a strip counts by what it took (`strip_effective`)
+BY_NAME = {"a spike: a prot stripped before the first big hit": "R-842", "one of his monks knocked down at the spike": "R-842",
+           "Shadow Shroud, against the same team's other spikes": "R-849"}
+                            # R-842: the readings he keeps by name though they fall short of the groups bar (range clear; 8 and 7 groups of 10 on the full run at
+                            # 59c47b0), by the names of their rows in `cases.py attempts` section H. The bar stays as it is for everything else (`cases.X3_BUT`);
+                            # the check is read again on every full run and said beside them, and one that reads backwards is brought to him (R-744). A strip
+                            # before a burst is not among them (6 groups of 10: "I don't want to over rule on strip before burst so leave that one for now").
+                            # R-849 (2026-11-28): Shadow Shroud is kept the same way, on its row against the same teams' other spikes (+10.1 points, 8 groups
+                            # of 10; no enchantment can be cast under it, so no prots are held level), and is said on a death as the attack's good play
+BLOCK_SHARE = 1 / 3         # R-831: a block is said, and tested, only where more than a third of the spike is attacks (his cut-off: no difference in kills at a third or less)
+STANCE_EXTRA = {"Frenzy": (1 / 3, 1 / 2), "Primal Rage": (1 / 3, 1 / 2), "Frenzied Defense": (1 / 2, 1 / 2), "Aggressive Refrain": (0.29, 0.29)}
+                            # the share of what landed that the skill added, from its text: "take 200..150% damage" (a third to a half of what landed, by his
+                            # rank, which the replay does not hold), "take double damage" (half), -20 armour (hits 1.41 times as hard: 29% of what landed)
+SHAME_LAG_S = 0.15          # the record writes the end of Shame's cast and the stop of the cast it fails up to a tenth apart either way
+TRIGGER_JOIN_S = 0.3        # a trigger's own damage lands inside this long of the attack or cast that set it off
+BALL_S = 0.15               # the hits of one cast on several players land inside this long of one another (the same tenth)
+BALL_LAND_S = 1.0           # ... the first of them no later than this after the cast finished (4,860 of 4,968 in the tenth it finished; a projectile's flight the rest)
+CHAIN_STEP_S = 0.5          # a cast that strikes "up to N other foes" (Invoke Lightning, Chain Lightning) strikes them one after another: the record sets each
+                            # next foe this long after the one before (the development set, 1,326 casts that hit their target: of the caster's hits on other
+                            # players in the 1.3 s after, 314 at 0.4 to 0.6 s and 111 at 0.9 to 1.1 s, 18 elsewhere, 3 in the target's own tenth; each
+                            # of a spell's size, the median the same as the target's hit). Read inside BALL_S of each step.
+CHAIN_N = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+CRIPPLE_CAST_S = 1.5        # a Cripple with another Cripple skill cast on him inside this long before it is that skill's, not Harrier's Grasp's
+DW_LOOK_S = 20              # Deep Wound on the target is looked for from this long before the first big hit (it lasts up to 20 s)
+HG = "Harrier's Grasp"
+TRIGGER_SAY = {"bulls": "knocked down by Bull's Strike (it knocks down a moving foe, R-720)", "harriers": "Crippled by Harrier's Grasp (it Cripples a moving foe, R-721)",
+               "empathy": "attacked through Empathy (R-736)", "backfire": "cast through Backfire (R-737)", "shame": "cast into Shame and lost the spell (R-739)",
+               "diversion": "used a skill into Diversion (R-739)", "clumsiness": "attacked into Clumsiness (R-739)", "ineptitude": "attacked into Ineptitude (R-739)",
+               "daze_left": "Daze left on a backline monk with a removal ready on another (R-725)"}
+
+
+def tname(F, sid):
+    """A replay skill's name as the tag file and the approved list spell it: the skill data's, without " (PvP)"."""
+    if sid is None: return None
+    return (F.sdata(sid).get("name") or F.sname(sid) or "").replace(" (PvP)", "")
+
+
+def tag_of(F, sid): return tags().get(tname(F, sid))
+
+
+def untagged(E):
+    """The skills on this match's bars that the tag file lacks (R-767): counted and listed by each run, never read as doing nothing (R-460)."""
+    F, m = E.F, E.m
+    return sorted({tname(F, sid) or str(sid) for a in m.PL for sid in (m.A[a].get("bar") or []) if sid and tag_of(F, sid) is None})
+
+
+def _fx(E):
+    """Every effect that is not a condition, by the player it is on: [(from, to, skill name, caster, family, how it ended, skill id)]; family e enchantment, h hex,
+    s stance, w weapon spell. One with no end recorded is read no longer than 30 s."""
+    if getattr(E, "_fxi", None) is None:
+        F, fx = E.F, collections.defaultdict(list)
+        for e in E.m.o.get("effects") or []:
+            if e[0] is None or e[2] == "c" or not e[3]: continue
+            fx[e[5]].append((e[0] / 10, e[1] / 10 if e[1] is not None else e[0] / 10 + 30, tname(F, e[3]), e[4], e[2], e[6], e[3]))
+        E._fxi = fx
+    return E._fxi
+
+
+def fx_up(E, a, name, t):
+    return next((x for x in _fx(E).get(a, ()) if x[2] == name and x[0] <= t <= x[1]), None)
+
+
+def removes_cond(sd):
+    """Can this skill take a condition off another ally? From the reviewed tags (who each part lands on, R-772)."""
+    t = tags().get((sd.get("name") or "").replace(" (PvP)", ""))
+    return bool(t and "conditions" in t["removes"] and "ally" in str(t["on"].get("removes")))
+
+
+def triggers(E):
+    """The triggers a player walked into and the conditions left on a monk (sections A to C of the catalogue; stage 3), each one a row tied to no kill
+    attempt and always listed on the play's row by kind, with its count and amount (R-745). A row is the player's own (`tm` his team):
+      bulls       knocked down by Bull's Strike (the knockdown record names the skill; R-720 as amended by R-746: the hit proves he was moving)
+      harriers    Crippled at a melee hit by an attacker with Harrier's Grasp up, no other Cripple skill cast on him then (R-721); `s` the seconds
+      empathy     the hits Empathy did to him, one for every attack he made through it (`Forensics.trigger_rows`; R-736: the warrior's fault when his team
+                  is defensive, the monk's for not removing it when it is offensive: said from the play's objective, `say_trigger`)
+      clumsiness, ineptitude   an attack started with the hex on him (R-739)
+      backfire    spells finished with Backfire on him and no Spirit Bond (R-737: a fault for the midline, not for a backline monk; `spirit_bond` counts
+                  the casts made with Spirit Bond on him, never a fault)
+      shame       a spell on an ally that failed to Shame, by the interrupt record's own skill (R-739; `seen`: how long the hex had been on him when
+                  his cast stopped; `fault` only where he could have cancelled, R-830: the time to react or longer); diversion: a skill used as Diversion went (R-739)
+      daze_left   a backline monk Dazed with a condition removal ready on another backline monk in reach, and no removal came (R-725)
+    Spiteful Spirit and Visions of Regret are left out (R-739). `fault`: is it one by his rulings; `n` how many times, `amount` what it cost in damage."""
+    import re
+    from forensics import is_heal
+    F, m = E.F, E.m
+    F.casts()
+    pl, fx, role, out = set(m.PL), _fx(E), m.roles, []
+    dm = collections.defaultdict(list)
+    for t, s, g, n in E.dm: dm[(s, g)].append((t, n))
+    trg = F.trigger_rows()
+    def row(t, a, kind, **kw): out.append({"t": round(t, 1), "tm": m.team(a), "team": m.tag[m.team(a)], "id": a, "who": role[a], "kind": kind, **kw})
+    joined = lambda by, a, u, s=TRIGGER_JOIN_S: sum(n for x, n in dm.get((by, a), ()) if abs(x - u) <= s)
+    for k in m.o.get("knockdowns") or []:
+        if k[0] is not None and k[2] in pl and k[0] / 10 < E.M.over and tname(F, k[3]) == "Bull's Strike": row(k[0] / 10, k[2], "bulls", by=role.get(k[1]), n=1, fault=True)
+    for e in m.o.get("effects") or []:
+        if e[2] != "c" or e[7] != "crippled" or e[5] not in pl or e[0] is None or e[0] / 10 >= E.M.over: continue
+        t, a = e[0] / 10, e[5]
+        who = [b for b in pl if m.team(b) != m.team(a) and fx_up(E, b, HG, t) and any(abs(u - t) <= TRIGGER_JOIN_S for u, _ in dm.get((b, a), ()))]
+        if not who: continue
+        if any(c[5] == a and c[3] is not None and t - CRIPPLE_CAST_S <= c[3] <= t + TRIGGER_JOIN_S and tname(F, c[1]) != HG and "Crippled" in (F.sdata(c[1]).get("causes") or [])
+               for b in pl if m.team(b) != m.team(a) for c in F._by_agent.get(b, ())): continue
+        row(t, a, "harriers", by=role[who[0]], n=1, s=round(max(0.0, min((e[1] / 10 if e[1] is not None else t) - t, 20)), 1), fault=True)
+    for a in pl:
+        for t0, t1, name, by, fam, how, _sid in fx.get(a, ()):
+            if fam != "h" or t0 >= E.M.over: continue
+            if name == "Empathy":                           # each hit the hex did to him (`Forensics.trigger_rows`): one for every attack he made through it
+                hit = [x for x in trg.get(a, ()) if x[3] == name and x[1] == by and t0 <= x[0] <= t1 + TRIGGER_JOIN_S]
+                if hit: row(hit[0][0], a, "empathy", by=role.get(by), n=len(hit), amount=round(sum(x[2] for x in hit)), t1=round(hit[-1][0], 1), fault=True)
+            elif name in ("Clumsiness", "Ineptitude"):
+                u = next((u for u in E.att.get(a, ()) if t0 <= u <= t1), None)
+                if u is not None: row(u, a, name.lower(), by=role.get(by), n=1, amount=round(joined(by, a, u, 1.0)), fault=True)
+            elif name == "Backfire":
+                sp = [c for c in F._by_agent.get(a, ()) if c[4] == "finished" and c[3] is not None and t0 <= c[3] <= t1 + TRIGGER_JOIN_S and "Spell" in (F.sdata(c[1]).get("type") or "")]
+                sb = [c for c in sp if fx_up(E, a, "Spirit Bond", c[3])]
+                bare = [c for c in sp if c not in sb]
+                if sp: row(sp[0][3], a, "backfire", by=role.get(by), n=len(bare), amount=round(sum(x[2] for c in bare for x in trg.get(a, ()) if x[3] == name and x[1] == by and abs(x[0] - c[3]) <= TRIGGER_JOIN_S)), spirit_bond=len(sb),
+                           skills=sorted({tname(F, c[1]) for c in bare}), monk=a in E.monk, fault=bool(bare) and a not in E.monk)
+            elif name == "Diversion":
+                c = next((c for c in F._by_agent.get(a, ()) if c[4] == "finished" and c[3] is not None and t0 <= c[2] and abs(c[3] - t1) <= 0.5), None)
+                if c is not None: row(c[3], a, "diversion", by=role.get(by), n=1, skill=tname(F, c[1]), fault=True)
+    # R-739: a spell lost to Shame, told by gvg.report's interrupt record, which names the hex as the skill that stopped the cast (`Forensics.stopped_by`).
+    # Until 2026-11-28 it was told from the hex in the effects record, which holds none where the hex landed and went inside one tenth: on the development
+    # set the record names Shame on all 126 casts the hex told and on 47 more. R-830 ("Fault only if monk could have cancelled with 0.2s reaction time"):
+    # `seen` is how long the hex had been on him (from its caster's cast finishing) when his own cast stopped; a fault at REACT_S or longer. A spell begun
+    # under the hex stops in the tenth it begins (128 of the 173), so there it is the time he had not to begin it; one under way as the hex landed
+    # fails as it would have finished (45), and he could have cancelled it where the hex landed REACT_S or more before that
+    for a in pl:
+        for c in F._by_agent.get(a, ()):
+            if c[4] != "interrupted" or c[3] is None or c[3] >= E.M.over: continue
+            w = F.stopped_by(c)
+            if not w or w[1] != "Shame" or w[0] not in pl: continue
+            cf = max((x[3] for x in F._by_agent.get(w[0], ()) if x[4] == "finished" and x[3] is not None and x[5] == a and tname(F, x[1]) == "Shame" and x[3] <= c[3] + SHAME_LAG_S), default=None)
+            seen = None if cf is None else max(0.0, round(c[3] - cf, 1))
+            row(c[3], a, "shame", by=role.get(w[0]), n=1, skill=tname(F, c[1]), fault=bool(seen is None or seen >= REACT_S), seen=seen, began=round(c[2], 1),
+                **({"on": role[c[5]], "on_id": c[5]} if c[5] in pl and c[5] != a and m.team(c[5]) == m.team(a) else {}))
+    # R-725: Daze left on another monk (the one condition fault for monks beside Deep Wound on a spike target)
+    for e in m.o.get("effects") or []:
+        if e[2] != "c" or e[7] != "dazed" or e[5] not in E.monk or e[0] is None or e[0] / 10 >= E.M.over: continue
+        a, t0 = e[5], e[0] / 10
+        t1 = min(e[1] / 10 if e[1] is not None else t0 + 20, t0 + 20)
+        if "removed" in str(e[6] or ""): continue
+        others = [h for h in F.players(m.team(a)) if h in E.monk and h != a]
+        ch = [x for x in F.chances(a, t0, t1, {"daze": removes_cond}, monks=others) if x.get("chance")] if others else []
+        if ch: row(t0, a, "daze_left", n=1, s=round(t1 - t0, 1), by=[x["by"] for x in ch], skills=sorted({k for x in ch for k in x["skills"]}), fault=True)
+    return sorted(out, key=lambda r: r["t"])
+
+
+def say_trigger(r, objective=None, plain=False, foe=None):
+    """A trigger row in a sentence. Empathy's fault is said from the play's objective (R-736). `plain`: the wording of a death's row (R-820, and his marks
+    of Men v NwAy: no ruling numbers, and no "he was moving as it hit"; the label, Trigger Fault or Context, is the death's own: `death_lines`)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    nm = lambda s_: (s_ or "").replace(" PvP", "")
+    rule = lambda w: "" if plain else w
+    k = r["kind"]
+    # `foe`: the other team's name, given on a death's row, where the dying team's own players are said by role alone: "the Mesmer" was Crew's in "into the
+    # Mesmer's Shame" and Men's own in "Mesmer threw Power Spike" in one row (the readability test of 2026-11-29, afternoon: Men v Crew 0:42)
+    by = f"{foe}'s {r.get('by')}" if foe else f"the {r.get('by')}"
+    if k == "bulls": return f"{clk(r['t'])} the {r['who']} is knocked down by {by}'s Bull's Strike" + rule(": he was moving as it hit (a fault, R-720)") + "."
+    if k == "harriers": return f"{clk(r['t'])} the {r['who']} is Crippled for {r['s']} s at a hit by {by}, who had Harrier's Grasp up" + rule(": he was moving as it hit (a fault, R-721)") + "."
+    if k == "empathy":
+        whose = ("his own fault: his team was playing defensively" if objective == "defence" else "the monks' fault, for not removing it: his team was playing offensively" if objective == "offence"
+                 else "the warrior's fault when his team is defensive, the monks' for not removing it when it is offensive")
+        return f"{clk(r['t'])} the {r['who']} attacks {r['n']} time{'s' if r['n'] != 1 else ''} through {by}'s Empathy and takes {r['amount']} from it ({whose}{rule(', R-736')})."
+    if k in ("clumsiness", "ineptitude"): return f"{clk(r['t'])} the {r['who']} attacks into {by}'s {k.capitalize()}" + (f" and takes {r['amount']}" if r.get("amount") else "") + rule(" (a fault, R-739)") + "."
+    if k == "backfire":
+        if not r["n"]: return f"{clk(r['t'])} the {r['who']} casts {r['spirit_bond']} spell{'s' if r['spirit_bond'] != 1 else ''} through {by}'s Backfire with Spirit Bond on him" + rule(": never a fault (R-737)") + "."
+        return (f"{clk(r['t'])} the {r['who']} casts {r['n']} spell{'s' if r['n'] != 1 else ''} through {by}'s Backfire ({', '.join(nm(s) for s in r['skills'])}) and takes {r['amount']} from it"
+                + ((": generally no fault for a backline monk, who sometimes has to cast through it" + rule(" (R-737)") + ".") if r.get("monk") else rule(": a fault for the midline (R-737)") + "."))
+    if k == "shame":
+        on = f" on the {r['on']}" if r.get("on") else ""
+        if r.get("fault", True): return f"{clk(r['t'])} the {r['who']} casts {nm(r['skill'])}{on} into {by}'s Shame and loses it" + rule(" (a fault, R-739)") + "."
+        return f"{clk(r['t'])} the {r['who']} loses {nm(r['skill'])}{on} to {by}'s Shame, which landed {r['seen']} s before the spell failed: no time to cancel" + rule(" (no fault, R-830)") + "."
+    if k == "diversion": return f"{clk(r['t'])} the {r['who']} uses {nm(r['skill'])} into {by}'s Diversion" + rule(" (a fault, R-739)") + "."
+    if k == "daze_left": return f"{clk(r['t'])} the {r['who']} is Dazed for {r['s']} s with a removal ready ({'; '.join(nm(b) for b in r['by'])}: {', '.join(nm(s) for s in r['skills'])}) and none comes" + rule(" (a fault, R-725)") + "."
+    return ""
+
+
+def balling(E):
+    """Rule 7 (R-722, R-787): a team should almost never have more than 1 player hit by one cast that reaches adjacent foes, nearby foes or foes in the
+    area. Every cast of a skill that damages its target and the foes adjacent to him, near him or in the area (the tags: adds damage on a foe, area
+    target and adjacent, nearby or in the area, no trigger but Mind Burn's), finished on an enemy player, whose hits landed on two or more players in
+    one tenth; and every scythe attack that did (a player who carries a scythe attack: his hits on two or more players in one tenth, outside those
+    casts). An effect that stays on the ground (a storm, Ray of Judgment) is standing in area damage (R-735) and never balling too (R-793). A row is
+    the team that was hit (`tm`): the players, the skill, `reach` (adjacent, nearby or in the area), `amount` what landed on the players beyond the
+    cast's own target. Every reach is the fault (R-787; until then the adjacent reach alone, his rule naming adjacent damage).
+    A cast whose text strikes "up to N other foes" lands on them one after another (`CHAIN_STEP_S`): its hits on other players are read at each step
+    after the target's, as many steps as its text gives (`chain` on the row: the steps that landed on a player; a step on an NPC or a spirit has no
+    row here, so a later step is read without the one before it)."""
+    import re
+    F, m = E.F, E.m
+    F.casts()
+    pl, role, out = set(m.PL), m.roles, []
+    by_src = collections.defaultdict(list)
+    for t, s, g, n in E.dm: by_src[s].append((t, g, n))
+    def add(t, a, target, hit, skill, reach, chain=None):
+        tm = m.team(target)
+        out.append({"t": round(t, 1), "tm": tm, "team": m.tag[tm], "ids": sorted(hit), "who": sorted(role[x] for x in hit), "n": len(hit), "kind": "balled", "skill": skill, "by": role[a],
+                    "target": role[target], "reach": reach, "amount": round(sum(v for k, v in hit.items() if k != target)), "fault": True, **({"chain": chain} if chain else {})})
+    def steps(sid):
+        x = re.search(r"up to (\w+) other foes", F.sdata(sid).get("desc") or "")
+        return CHAIN_N.get(x.group(1), 0) if x else 0
+    for a in pl:
+        rows = by_src.get(a) or []
+        ts, used = [r[0] for r in rows], set()
+        for c in F._by_agent.get(a, ()):
+            if c[4] != "finished" or c[3] is None or c[5] not in pl or m.team(c[5]) == m.team(a) or c[3] >= E.M.over: continue
+            tg = tag_of(F, c[1])
+            if (not tg or tg["reads"] != "read" or "adds damage" not in tg["parts"] or tg["on"].get("adds damage") != "foe" or tg["lasting"] or "target" not in tg["area"]
+                    or (tg["trigger"] and tg["trigger"] != ["more energy"])): continue
+            reach = "adjacent" if "adjacent" in tg["area"] else "nearby" if "nearby" in tg["area"] else "in the area" if "in the area" in tg["area"] else None
+            if reach is None: continue
+            win = rows[bisect.bisect_left(ts, c[3] - BALL_S):bisect.bisect_right(ts, c[3] + BALL_LAND_S)]
+            first = next((r[0] for r in win if r[1] == c[5]), None)
+            if first is None: continue
+            hit = collections.defaultdict(float)
+            for r in win:
+                if abs(r[0] - first) <= BALL_S: hit[r[1]] += r[2]; used.add(round(r[0] * 10))
+            chain = []
+            for k in range(1, steps(c[1]) + 1):                # the foes struck after the target, a step apart: other players only (the target's own later hits are another skill's)
+                at = first + k * CHAIN_STEP_S
+                for r in rows[bisect.bisect_left(ts, at - BALL_S):bisect.bisect_right(ts, at + BALL_S)]:
+                    if r[1] != c[5] and r[1] not in hit: hit[r[1]] += r[2]; used.add(round(r[0] * 10)); chain.append(k)
+            if len(hit) >= 2: add(first, a, c[5], hit, tname(F, c[1]), reach, sorted(set(chain)))
+        if any("Scythe" in (F.sdata(sid).get("type") or "") for sid in (m.A[a].get("bar") or []) if sid):
+            tenth = collections.defaultdict(lambda: collections.defaultdict(float))
+            for t, g, n in rows:
+                if round(t * 10) not in used and t < E.M.over: tenth[round(t * 10)][g] += n
+            for k in sorted(tenth):
+                if len(tenth[k]) >= 2: add(k / 10, a, max(tenth[k], key=tenth[k].get), tenth[k], "a scythe attack", "adjacent")
+    return sorted(out, key=lambda r: r["t"])
+
+
+def say_balled(r):
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    return (f"{clk(r['t'])} the {r['by']}'s {r['skill']} on the {r['target']} hits {r['n']} of {r['team']} ({', '.join(r['who'])}): {r['amount']} landed on the "
+            + ("other" if r["n"] == 2 else "others") + {"adjacent": " (a fault: they stood adjacent, R-722).", "nearby": " (a fault: they stood within its reach, nearby, R-787).",
+                                                          "in the area": " (a fault: they stood within its reach, in the area, R-787)."}[r["reach"]])
+
+
+def tagged_parts(E, atts, prs, trig):
+    """Stage 3 on every kill attempt, added to its record in place (the spikes `atts`, the pressure attempts `prs`; `trig` the match's trigger rows):
+      stance      the target's own skills that raised the damage he took while hits landed (the tags' `takes_more`): what landed while each was up and
+                  the share of it the skill added, from its text; a fault for Frenzy, Frenzied Defense and Primal Rage (R-740, R-768)
+      walked      the trigger rows on the target from ATT_BEFORE_S before it to its outcome (places in `trig`)
+      dw          Deep Wound on him in the attempt: "none", "left" (still on him at the outcome) or "off" (taken off, or run out, before it)
+      missed      gains the kind "deep wound" (R-725): Deep Wound still on him at the outcome and a backline monk with a condition removal ready, in
+                  reach, who cast none on him (the one reading of a monk's chance, `Forensics.chances`); a fault by his ruling (R-744)
+    and on a spike:
+      into        what the target had up at the first big hit that an attack or a spell cannot go through: `blocks` (his effects whose text blocks
+                  attacks: Aegis, Guardian, Mirage Cloak, a stance of his own) and `immune` (he cannot be the target of enemy spells: Spell Breaker,
+                  Obsidian Flesh, Aegis); wards and spirits are not read (a ward has no record but its cast, a spirit no position: the limits).
+                  `attacks` and `spells`: how many attacks and spells the spike threw at him (landed, aimed, or blocked by gvg.report's count): a
+                  block is said, and tested, only against a spike with attacks in it, spell immunity only against one with spells
+      deep_wound  R-751: was Deep Wound on him at the first big hit, when it came against that hit (`at`), and who of the spiking team in reach carried a
+                  skill that gives it (`carried`); `missing` where it was carried and none was on him by CHANCE_S after the first big hit
+    An attacker on another target (R-751) is not read: dropped for now (R-809)."""
+    import re
+    from common import CAST_R
+    F, m = E.F, E.m
+    F.casts()
+    fx, role = _fx(E), m.roles
+    block = re.compile(r"block|attacks against .{0,40}fail", re.I)
+    immune = re.compile(r"cannot be the target of (enemy|hostile) spells", re.I)
+    F.deep_wound_at(m.PL[0], 0)
+    dw_fx = collections.defaultdict(list)
+    for e in m.o.get("effects") or []:
+        if e[2] == "c" and e[7] == "deep_wound" and e[0] is not None: dw_fx[e[5]].append((e[0] / 10, e[1] / 10 if e[1] is not None else e[0] / 10 + 20))
+    for r in list(atts) + list(prs):
+        tgt, t0, t1, tm = r["id"], r["t"], r["t"] + r["s"], r["tm"]
+        rows = F.taken(tgt, t0 - .05, t1)[1]
+        st, sp = collections.OrderedDict(), {}
+        for x0, x1, name, _by, _fam, _how, _sid in fx.get(tgt, ()):
+            tg = tags().get(name)
+            if not tg or not tg.get("takes_more") or x1 < t0 or x0 > t1: continue
+            n = sum(q[1] for q in rows if q[2] != "degen" and x0 <= q[0] <= x1)
+            if n: st[name] = st.get(name, 0) + n
+            if n and name in STANCE_BLOCKS:               # R-832: what spells landed while it was up (`Forensics.hits_on` tells a hit as an attack, a spell or neither)
+                sp[name] = sp.get(name, 0) + sum(x[1] for x in F.hits_on(tgt) if max(x0, t0 - .05) <= x[0] <= min(x1, t1) and x[3] in ("spell", "skill"))
+        r["stance"] = [{"skill": k, "landed": round(v), "spells": round(sp.get(k, 0)), "extra": [round(sp.get(k, 0) / 2)] * 2, "fault": sp.get(k, 0) > 0} if k in STANCE_BLOCKS else
+                       {"skill": k, "landed": round(v), "extra": [round(v * STANCE_EXTRA.get(k, (0, 0))[0]), round(v * STANCE_EXTRA.get(k, (0, 0))[1])], "fault": k in STANCE_FAULT} for k, v in st.items()]
+        r["walked"] = [i for i, x in enumerate(trig) if x["id"] == tgt and t0 - ATT_BEFORE_S <= x["t"] <= t1]
+        on = [(s_, e_) for s_, e_ in dw_fx.get(tgt, ()) if s_ <= t1 and e_ >= t0]
+        r["dw"] = "none" if not on else "left" if any(e_ >= t1 - .05 for _s, e_ in on) else "off"      # Deep Wound on him in the attempt: still on him at its outcome, or off before it
+        if on and any(e_ >= t1 - .05 for _s, e_ in on):          # still on him at the outcome: nobody took it off
+            first = max(t0, min(s_ for s_, _e in on))
+            monks = [h for h in F.players(3 - tm) if h in E.monk]
+            mx = F.max_health(tgt, first - .6)
+            for x in F.chances(tgt, first, t1, {"deep wound": removes_cond}, monks=monks):
+                x["gives"] = round(min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * mx)) if mx else DEEP_WOUND_MAX
+                r["missed"].append(x)
+        if r.get("kind") != "spike": continue
+        up = [(x[2], F.sdata(x[6])) for x in fx.get(tgt, ()) if x[0] <= t0 <= x[1] and x[4] != "h"]         # his enchantments, stances and weapon spells: a hex on him is the enemy's (Defile Defenses speaks of blocking too)
+        # what the spike was made of, so that a block is told only against attacks and spell immunity only against spells: the attacks that landed on him,
+        # the attack skills aimed at him and the attacks gvg.report counts as blocked; the spells aimed at him and the spell hits that landed
+        hx = [x for x in F.hits_on(tgt) if t0 - .05 <= x[0] <= t1 and x[2] in m.PL and m.team(x[2]) == tm]
+        aimed = [c for a in F.players(tm) for c in F._by_agent.get(a, ()) if c[5] == tgt and c[1] is not None and t0 - ATT_BEFORE_S <= c[2] <= t1]
+        n_att = sum(1 for x in hx if x[3] == "attack") + sum(1 for c in aimed if F.is_attack(c[1])) + int(((r.get("ledger") or {}).get("stopped") or {}).get("blocked") or 0)
+        n_sp = sum(1 for x in hx if x[3] == "spell") + sum(1 for c in aimed if "Spell" in (F.sdata(c[1]).get("type") or ""))
+        r["into"] = {"blocks": sorted({n_ for n_, sd in up if block.search(sd.get("desc") or "")}), "immune": sorted({n_ for n_, sd in up if immune.search(sd.get("desc") or "")}),
+                     "attacks": n_att, "spells": n_sp}
+        mine = F.players(tm)
+        near = [a for a in mine if F.alive(a, t0) and (F.dist(a, tgt, t0) or 1e9) <= CAST_R]
+        carried = [f"{role[a]} {tname(F, sid)}" for a in near for sid in (m.A[a].get("bar") or []) if sid and "Deep Wound" in (F.sdata(sid).get("causes") or [])]
+        app = [s_ for s_, e_ in dw_fx.get(tgt, ()) if t0 - DW_LOOK_S <= s_ <= t1 and e_ >= t0 - .05]
+        had = any(s_ <= t0 + CHANCE_S and e_ >= t0 for s_, e_ in dw_fx.get(tgt, ()))
+        r["deep_wound"] = {"on": any(s_ <= t0 <= e_ for s_, e_ in dw_fx.get(tgt, ())), "at": round(min(app, key=lambda s_: abs(s_ - t0)) - t0, 1) if app else None,
+                           "carried": carried[:4], "missing": bool(carried) and not had}
+    return atts, prs
+
+
+def into_block(it):
+    """R-831: the blocks a spike went into, said and tested only where more than BLOCK_SHARE of the spike is attacks (`into`'s `attacks` and `spells`: what it
+    threw at him); a record older than those counts says them as before."""
+    if not it or not it.get("blocks"): return None
+    if "attacks" not in it: return it["blocks"]
+    a, n = it["attacks"], it["attacks"] + (it.get("spells") or 0)
+    return it["blocks"] if n and a > BLOCK_SHARE * n else None
+
+
+def stance_words(s_):
+    """A damage-raising stance in words, without its head or its status: what landed while it was up and the skill's own share (R-832 for a stance that blocks)."""
+    lo, hi = s_["extra"]
+    if "spells" in s_:
+        return (f"{s_['skill']} up while {s_['spells']} from spells landed; about {lo} of that is the skill's own doing" if s_["fault"]
+                else f"{s_['skill']} up while {s_['landed']} landed, none of it from spells")
+    return f"{s_['skill']} up while {s_['landed']} of it landed; about {lo if lo == hi else f'{lo} to {hi}'} of that is the skill's own doing"
+
+
+def say_parts(r, trig=None):
+    """Stage 3's parts of a kill attempt in sentences: said in the sum, after the amounts (`say_attempt`, `say_pressure`, `say_fail`, a death)."""
+    nm = lambda s_: (s_ or "").replace(" PvP", "")
+    L = []
+    for s_ in r.get("stance") or ():
+        L.append("He had " + stance_words(s_)
+                 + (" (a fault: a skill that raises the damage he takes, up during a kill attempt on him, R-740)." if s_["fault"]
+                    else " (context: against attacks it blocks more than it adds, R-832)." if "spells" in s_ else " (context: it cannot be dropped at will, R-775)."))
+    if trig is not None:
+        for i in r.get("walked") or (): L.append("His own play in it: " + say_trigger(trig[i]))
+    for x in r.get("missed") or ():
+        if x["kind"] != "deep wound": continue
+        if x.get("chance"): L.append(f"Missed by the defence: Deep Wound stayed on him to the end with {nm(x['by'])} holding {', '.join(nm(k) for k in x['skills'])} ready, in reach: taking it off gives back {x['gives']} health (a fault, R-725).")
+    it = r.get("into") or {}
+    bl, im = into_block(it), (it.get("immune") if it.get("spells", 1) else None)      # a block only where more than a third of the spike is attacks (R-831); immunity only against spells
+    if bl or im:
+        L.append("The spike went into " + " and ".join(p for p in ((f"{', '.join(bl)} (attacks blocked; {it['attacks']} attack{'s' if it['attacks'] != 1 else ''} in the spike)" if bl and "attacks" in it else f"{', '.join(bl)} (attacks blocked)" if bl else ""),
+                                                                  (f"{', '.join(im)} (no enemy spell can target him)" if im else "")) if p)
+                 + ", up on him at the first big hit.")
+    dw = r.get("deep_wound")
+    if dw:
+        if dw["missing"]: L.append(f"No Deep Wound on him by the first big hits though the attack carried it in reach ({', '.join(dw['carried'])})" + (f"; it came {dw['at']} s after the first big hit." if dw["at"] is not None and dw["at"] > 0 else "."))
+        elif dw["on"] or (dw["at"] is not None and dw["at"] <= CHANCE_S): L.append("Deep Wound was on him " + ("at the first big hit." if dw["on"] else f"{dw['at']} s after the first big hit."))
+    pl_ = say_place(r)                                     # stage 5: his place, the monk who followed, standing in area damage, should have kited, the attack's snared frontline
+    if pl_: L.append(pl_)
+    return " ".join(L)
+
+
+# ------------------------------------------------------------------ readings from positions (the catalogue's stage 5; R-724, R-735, R-741, R-746, R-803, R-804)
+FLAIL_LOCK_S = 2            # R-724: a warrior in Flail for more than this long with nothing in melee reach (MELEE_R, measured: ENGINE_NOTES section 44)
+POS_STEP_S = 0.5            # a position comes about once a second: reach is read every half second, from the sample nearest to it
+AREA_BEAT_S = 0.25          # a hit of an effect that stays on the ground lands a whole number of its beats after its cast finished, to within this
+DEEP_PAST = 1000            # too deep (R-741, R-804): a player this far past his own team's front line at the first big hit. From the data (`cases.py positions`): the
+                            # one cut-off that best tells who dies from who survives; on the 564 counted matches (the full run at f2b8796) 46.5% of the attempts at or
+                            # past it kill, 25.9% short of it, and the rule gives 1,000 or 950 without each group of matches in turn
+FOLLOW_PAST = 450           # monk following (R-741, R-804, R-808): a backline monk this far past his own front line, behind a player who is too deep. The same rule on
+                            # the attempts on backline monks, by the monk's own distance past the front line: 48.5% of those at or past it kill, 29.3% short of it. Not
+                            # steady: without each group of matches in turn the rule gives 450 or 400 in five and nought in five (any monk level with his front line)
+SNARED_MIN_S = 1.0          # a frontline attacker snared and out of melee reach of the target for less than this is not said
+POSITIONS_PAUSED = True     # R-834 (2026-11-28): too deep and monk following are read and kept on every record as before, and said nowhere and shown in no report
+                            # until he takes them up again ("too messy for now"); set False to bring both back as they were
+POSITION_FAULTS = ()        # too deep and monk following are whys nobody ruled a fault: named a fault only once they pass the check on unseen matches (R-713;
+                            # `cases.py positions`, section B). On the 564 counted matches neither passes (too deep +3.1 points like with like, +0.5 to +5.5, the
+                            # right sign in 6 groups of 10; monk following +5.6, -0.1 to +11.8, 7 of 10). Flail lock is a fault by his ruling (R-744). Standing in
+                            # area damage is set aside (R-807: `area_hits` is kept, nothing reads it) and should have kited is withdrawn (R-806)
+
+
+_AREA = {}
+
+
+def area_skill(F, sid):
+    """(how long it lasts, the seconds between its hits) for a skill whose damage stays at a spot on the ground (the tags' `lasting`, adds damage on a foe; a
+    trap goes off once and is none), else None. Both from the skill's own text; a text with no length stops the reading (R-460)."""
+    import re
+    name = tname(F, sid)
+    if name not in _AREA:
+        tg, sd, v = tags().get(name), F.sdata(sid), None
+        if tg and tg["reads"] == "read" and tg["lasting"] and tg["on"].get("adds damage") == "foe" and "Trap" not in (sd.get("type") or ""):
+            d = sd.get("desc") or ""
+            secs, beat = re.search(r"(\d+) seconds", d), re.search(r"every (\d+) seconds", d)
+            if not secs: raise ValueError(f"{name}: an effect that stays on the ground with no length in its text (R-460)")
+            v = (int(secs.group(1)), int(beat.group(1)) if beat else 1)
+        _AREA[name] = v
+    return _AREA[name]
+
+
+def _slows(name):
+    """Is this a hex that slows the foe it is on (the tags; R-738's skills are left out, `not_snare`)?"""
+    tg = tags().get(name)
+    return bool(tg and tg["reads"] == "read" and "slows" in tg["parts"] and tg["on"].get("slows") == "foe" and not tg["not_snare"])
+
+
+def _snare_at(E, a, t):
+    """What slows player a at t: "Crippled" and the slowing hexes on him, by name."""
+    out = ["Crippled"] if any(s0 <= t <= s1 for s0, s1 in E.crip.get(a, ())) else []
+    return out + sorted({x[2] for x in _fx(E).get(a, ()) if x[4] == "h" and x[0] <= t <= x[1] and _slows(x[2])})
+
+
+def _down_at(E, a, t):
+    """Is player a knocked down at t (a knockdown holds him 2 s, as `Forensics.ready` reads it)?"""
+    if getattr(E, "_kd", None) is None:
+        E._kd = collections.defaultdict(list)
+        for k in E.m.o.get("knockdowns") or []:
+            if k[0] is not None: E._kd[k[2]].append(k[0] / 10)
+    return any(k <= t <= k + 2 for k in E._kd.get(a, ()))
+
+
+def area_hits(E, single=False):
+    """The hits of every cast that stays on the ground, by the player they landed on: [(caster, player, skill, [(second, amount)])], a cast's hits in time
+    order. The replay names no skill on a hit, so the hits of such a cast are its caster's damage rows on an enemy player a whole number of the skill's
+    beats after the cast finished (to within AREA_BEAT_S), for as long as it lasts (`area_skill`), of the one amount most of those rows share (the effect
+    does the same to him at every beat; a spell of the caster's own among them has another amount), and the rows for less on the very tenth those fall
+    on (a prot on him cut the hit). One row at a whole second is as likely another
+    spell of his, so a cast is read on a player from two such hits (`single`: from one, for the check against gvg.report's recaps, R-707). A row is one
+    cast's only: an earlier cast takes it first."""
+    F, m, M = E.F, E.m, E.M
+    F.casts()
+    by_src, out = collections.defaultdict(list), []
+    for t, s_, g, n in E.dm: by_src[s_].append((t, g, n))
+    for a in m.PL:
+        rows = by_src.get(a) or []
+        if not rows: continue
+        ts, used = [r[0] for r in rows], set()
+        for c in sorted((c for c in F._by_agent.get(a, ()) if c[4] == "finished" and c[3] is not None and c[1] is not None and c[3] < M.over), key=lambda c: c[3]):
+            sk = area_skill(F, c[1])
+            if not sk: continue
+            secs, beat = sk
+            per = collections.defaultdict(list)
+            for i in range(bisect.bisect_left(ts, c[3] + beat - AREA_BEAT_S), bisect.bisect_right(ts, c[3] + secs + AREA_BEAT_S)):
+                t, g, n = rows[i]
+                k = round((t - c[3]) / beat)
+                if i not in used and 1 <= k <= secs // beat and abs(t - c[3] - k * beat) <= AREA_BEAT_S: per[g].append((k, t, n, i))
+            for g, L in per.items():
+                amt = collections.Counter(x[2] for x in L).most_common(1)[0][0]
+                beats = {}
+                for k, t, n, i in L:
+                    if n == amt and k not in beats: beats[k] = (t, n, i)
+                if len(beats) < (1 if single else 2): continue
+                at = {round((t - c[3] - k * beat) * 10) for k, (t, _n, _i) in beats.items()}          # the tenth of the beat its hits fall on
+                for k, t, n, i in L:                       # a hit on that same tenth for less: a prot on him cut it
+                    if n < amt and k not in beats and round((t - c[3] - k * beat) * 10) in at: beats[k] = (t, n, i)
+                used.update(h[2] for h in beats.values())
+                out.append((a, g, tname(F, c[1]), [beats[k][:2] for k in sorted(beats)]))
+    return out
+
+
+def _states(m, a, t):
+    """The states of player a at the position samples either side of second t (i idle, m moving, a attacking, c casting, k knocked down, d dead), or None
+    where there is none within 3 s on a side."""
+    T = m.TR.get(str(a))
+    if not T: return None
+    i = bisect.bisect_right(T["t"], round(t * 10))
+    if i == 0 or i >= len(T["t"]) or T["t"][i] - T["t"][i - 1] > 30: return None
+    return T["st"][i - 1], T["st"][i]
+
+
+def positions(E):
+    """The faults read from positions that belong to no kill attempt (the catalogue's stage 5), each a row always listed on the play's row by kind, with its
+    count and amount (R-745). A row is the player's own (`tm` his team):
+      flail   Flail lock (R-724): a warrior in Flail for more than FLAIL_LOCK_S with nothing of the enemy, player or NPC, in melee reach (MELEE_R); `s` the
+              seconds it lasted, `nearest` how near the nearest enemy came in them
+    Standing in area damage is not read (set aside, R-807: `area_hits` is kept for when it comes back) and should have kited is withdrawn (R-806).
+    The row is a fault by his ruling (`fault`)."""
+    from pressure import MELEE
+    F, m, M = E.F, E.m, E.M
+    F.casts()
+    pl, role, fx, out = set(m.PL), m.roles, _fx(E), []
+    def row(t, a, kind, **kw): out.append({"t": round(t, 1), "tm": m.team(a), "team": m.tag[m.team(a)], "id": a, "who": role[a], "kind": kind, **kw, "fault": True})
+    # Flail lock
+    for a in pl:
+        st = [x for x in fx.get(a, ()) if x[2] == "Flail" and x[4] == "s" and x[0] < M.over]
+        if not st: continue
+        foes = [b for b in range(len(m.A)) if (b in pl and m.team(b) != m.team(a)) or (b not in pl and m.A[b].get("npc") and m.A[b].get("team") not in (None, m.team(a)))]
+        for x in st:
+            t0, t1, run = x[0], min(x[1], M.over), None
+            def close(u, run):
+                if run is not None and u - run[0] > FLAIL_LOCK_S: row(run[0], a, "flail", n=1, s=round(u - run[0], 1), nearest=None if run[1] is None else round(run[1]))
+            u = t0
+            while u <= t1 + 1e-6:
+                if not F.alive(a, u): break
+                near = min((d_ for d_ in (F.dist(a, b, u) for b in foes if F.alive(b, u)) if d_ is not None), default=None)
+                if near is None or near > MELEE_R: run = [u, near] if run is None else [run[0], near if run[1] is None else run[1] if near is None else min(run[1], near)]
+                else: close(u, run); run = None
+                u += POS_STEP_S
+            close(min(u, t1), run)
+    return sorted(out, key=lambda r: (r["t"], r["id"], r["kind"]))
+
+
+POSITION_SAY = {"flail": "Flail lock: in Flail with nothing in melee reach (R-724)"}
+
+
+def say_position(r):
+    """A row of `positions` in a sentence."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    k = r["kind"]
+    if k == "flail":
+        return (f"{clk(r['t'])} the {r['who']} is in Flail for {r['s']} s with nothing in melee reach"
+                + ("" if r.get("nearest") is None else f" (the nearest enemy {r['nearest']} away at its nearest)") + ": Flail lock (a fault, R-724).")
+    return ""
+
+
+def place_at(E, a, t):
+    """Where player a stands against his own team's front line at t (too deep, R-741, R-804). His team in the fight: he and the team mates in a fight with an
+    enemy player he is in a fight with (`Moments.linked`, the one reading of who is in which fight). The line runs from the middle of those team mates to
+    the middle of those enemies; the front line is the most forward of the team mates who is no backline monk (a monk stands behind it: he does not make
+    it). `past`: how far a stands beyond that player along the line (negative: behind him), `front` that player, `monk` a's distance to his nearest other
+    backline monk alive, `backline` whether a is one himself, `too_deep`: at or past DEEP_PAST. None where he is in no fight or his position is not
+    recorded; `alone` where no team mate but backline monks is in the fight with him (no front line to be past: a decision, not execution).
+    `_line`: the projections, for `followed`."""
+    import math, statistics
+    M, m = E.M, E.m
+    u, tm = max(0, min(int(round(t)), M.T)), m.team(a)
+    P, AL = M.P, M.AL
+    if not AL[a][u] or not P[a][u]: return None
+    foes = [b for b in M.st.players[3 - tm] if AL[b][u] and P[b][u] and M.linked(a, b, u)]
+    if not foes: return None
+    mates = [b for b in M.st.players[tm] if b != a and AL[b][u] and P[b][u] and any(M.linked(b, f, u) for f in foes)]
+    line = [b for b in mates if b not in E.monk]
+    if not line: return {"alone": True}
+    cx = (statistics.fmean(P[b][u][0] for b in mates), statistics.fmean(P[b][u][1] for b in mates))
+    cf = (statistics.fmean(P[b][u][0] for b in foes), statistics.fmean(P[b][u][1] for b in foes))
+    n = math.dist(cx, cf)
+    if n < 1: return None
+    ax = ((cf[0] - cx[0]) / n, (cf[1] - cx[1]) / n)
+    pr = {b: (P[b][u][0] - cx[0]) * ax[0] + (P[b][u][1] - cx[1]) * ax[1] for b in mates + [a]}
+    lead = max(line, key=pr.get)
+    past = pr[a] - pr[lead]
+    dm = [math.dist(P[a][u], P[b][u]) for b in M.st.players[tm] if b != a and b in E.monk and AL[b][u] and P[b][u]]
+    return {"past": round(past), "front": m.roles[lead], "monk": round(min(dm)) if dm else None, "backline": a in E.monk, "too_deep": bool(past >= DEEP_PAST),
+            "_line": (pr, line, u)}
+
+
+def followed(E, a, pa):
+    """Monk following (R-804): backline monk a, with his place `pa` (`place_at`), stands behind a team mate who is too deep (DEEP_PAST or more past the
+    front line the rest of the team makes, told without that player and without monks), himself FOLLOW_PAST or more past that same front line, with
+    that player in reach (CAST_R). {"who": the player he followed, "past": how far that player is past the rest, "monk_past": how far the monk is,
+    "dist": between them}, or None."""
+    import math
+    from common import CAST_R
+    if a not in E.monk or not pa or "_line" not in pa: return None
+    pr, line, u = pa["_line"]
+    best = None
+    for p in line:
+        rest = [pr[b] for b in line if b != p]
+        if not rest: continue
+        v = pr[p] - max(rest)
+        if v >= DEEP_PAST and pr[a] < pr[p] and pr[a] - max(rest) >= FOLLOW_PAST and (best is None or v > best[0]): best = (v, p, max(rest))
+    if best is None: return None
+    d_ = math.dist(E.M.P[a][u], E.M.P[best[1]][u])
+    if d_ > CAST_R: return None
+    return {"who": E.m.roles[best[1]], "past": round(best[0]), "monk_past": round(pr[a] - best[2]), "dist": round(d_)}
+
+
+def position_parts(E, atts, prs, pos):
+    """Stage 5 on every kill attempt, added to its record in place (the spikes `atts`, the pressure attempts `prs`; `pos` the match's rows of `positions`):
+      place     the target's place against his own front line at the first big hit (`place_at`): `past`, `front`, `monk`, `too_deep`; `alone`; or None
+      followed  on a backline monk: the too-deep team mate he stood behind, past his own front line (`followed`), or None
+      snared    a why, not a fault (R-804): the attacking team's frontline in the fight with the target, each one slowed (Crippled, or a slowing hex on
+                him: `_snare_at`) and out of melee reach of the target for SNARED_MIN_S or longer of the attempt: `s` those seconds, `of` the attempt's
+                length, `by` what slowed him, `dist` his middle distance to the target in them
+      crits_moving  context, never a fault (R-746, R-792): the critical hits of melee attackers that landed on the target while he was moving (the
+                position samples either side of the hit both moving): `n`, `amount`; None where none. A moving foe hit from behind always takes a
+                critical hit, but the hit names no direction, and tried on 87 matches about 4 in 10 of these would have been critical anyway"""
+    import statistics
+    from pressure import MELEE
+    F, m, M = E.F, E.m, E.M
+    role, pl = m.roles, set(m.PL)
+    for r in list(atts) + list(prs):
+        tgt, t0, t1, tm = r["id"], r["t"], r["t"] + r["s"], r["tm"]
+        pa = place_at(E, tgt, t0)
+        r["followed"] = followed(E, tgt, pa)
+        r["place"] = None if pa is None else {k: v for k, v in pa.items() if not k.startswith("_")}
+        sn, u0 = [], max(0, min(int(t0), M.T))
+        for a in F.players(tm):
+            if E.line(m, a) != "frontline" or not M.AL[a][u0] or not M.linked(a, tgt, u0): continue
+            secs, ds, by, u = 0.0, [], set(), t0
+            while u <= t1 + 1e-6:
+                if not F.alive(a, u): break
+                w, d_ = _snare_at(E, a, u), F.dist(a, tgt, u)
+                if w and d_ is not None and d_ > MELEE_R: secs += POS_STEP_S; ds.append(d_); by.update(w)
+                u += POS_STEP_S
+            if secs >= SNARED_MIN_S: sn.append({"who": role[a], "s": round(secs, 1), "of": round(t1 - t0, 1), "by": sorted(by), "dist": round(statistics.median(ds))})
+        r["snared"] = sn
+        cm = [h for h in F.hits_on(tgt) if t0 - .05 <= h[0] <= t1 and h[7] and h[3] == "attack" and h[2] in pl and m.A[h[2]].get("p") in MELEE and _states(m, tgt, h[0]) == ("m", "m")]
+        r["crits_moving"] = {"n": len(cm), "amount": round(sum(h[1] for h in cm))} if cm else None
+    return atts, prs
+
+
+def say_place(r, who="He"):
+    """Stage 5's parts of a kill attempt (or of a death) in sentences: his place, the monk who followed, his own rows, the attack's snared frontline."""
+    L = []
+    pa = r.get("place")
+    status = lambda k: "a fault" if k in POSITION_FAULTS else "a why: named a fault only once it passes on unseen matches, R-713"
+    if pa and pa.get("too_deep") and not POSITIONS_PAUSED:
+        L.append(f"{who} was too deep: {pa['past']} past his own front line (the {pa['front']}) at the first big hit"
+                 + (f", his nearest monk {pa['monk']} away" if pa.get("monk") is not None else ", no monk of his alive") + f" (R-741, R-804; {status('too deep')}).")
+    fo = None if POSITIONS_PAUSED else r.get("followed")
+    if fo: L.append(f"{who} had followed the {fo['who']}, who was too deep ({fo['past']} past the rest of the front line): the monk stood {fo['monk_past']} past it himself, {fo['dist']} from him "
+                    f"(monk following, R-804; {status('monk following')}).")
+    for x in r.get("snared") or ():
+        L.append(f"The attack's {x['who']} was slowed ({', '.join(x['by'])}) and out of melee reach for {x['s']} s of the {x['of']} ({x['dist']} from the target): a why, not a fault (R-804).")
+    cm = r.get("crits_moving")
+    if cm: L.append(f"Context, never a fault (R-746): {cm['n']} critical melee hit{'s' if cm['n'] != 1 else ''} for {cm['amount']} landed on him while he was moving (about 4 in 10 of such hits are critical anyway).")
+    return " ".join(L)
+
+
+# ------------------------------------------------------------------ the even 8v8's row (the catalogue's stage 4; R-731)
+EVEN_GAP_S = 4              # one reading missed (the fights are read every other second) does not end an even 8v8
+EVEN_N = (8, 7)             # the even fights that get a row: 8v8 (R-731) and 7v7 (R-781)
+
+
+def even_rows(E, plays, ATT=None, PRS=None, D=None, FL=None, CT=None):
+    """R-731: an even 8v8 with no flag, split or numbers difference has no play and no job, and both teams are read as trying to kill. One execution-only
+    row for each such stretch of a fight (never a decision: R-557; kept beside the plays as `flag_cost[rid].even`, no play reads it): every one of the sixteen
+    players alive and in one fight (`Moments.fights`), not a stand-off (`Moments.standoff_at`: main teams standing off are not a fight, R-405), for JOIN_S or
+    longer (the time after which a player counts in a fight, R-350), one missed reading allowed. "No other job": the seconds inside a play of either team
+    are that play's and are left to it (a fight is told once), so a row is the part of the stretch no play covers, where that part is itself JOIN_S or
+    longer; `under` names the plays that took the rest. Each row: both teams' measures over it with the objective to kill (`Exec.side`, as on a play), and
+    the kill attempts, deaths, failed spikes and casts caught of each team inside it, as places in the match's lists."""
+    from common import JOIN_S
+    M, m = E.M, E.m
+    step = EXEC_STEP
+    P1, P2 = set(M.st.players[1]), set(M.st.players[2])
+    if len(P1) != 8 or len(P2) != 8: return []
+    # R-781: an even 7v7 is covered as the even 8v8 is ("if both teams leave a player waiting back for several minutes, the 7v7 objective is the same as the
+    # 8v8 objective"): the largest fight on the map with seven or eight a side, the same number on both. A stretch is read at one number: an 8v8 that
+    # becomes a 7v7 is two stretches, each JOIN_S or longer by itself.
+    ok = collections.defaultdict(list)
+    for t in range(0, int(min(M.T, M.over)) + 1, step):
+        g = next((g for g in M.fights(t) if g["n"][1] == g["n"][2] and g["n"][1] in EVEN_N), None)
+        if g is not None and M.standoff_at((P1 | P2) if g["n"][1] == 8 else (g["ids"][1] | g["ids"][2]), t) is None: ok[g["n"][1]].append(t)
+    runs = []
+    for k in sorted(ok, reverse=True):
+        cur = None
+        for t in ok[k]:
+            if cur is not None and t - cur[1] <= EVEN_GAP_S: cur[1] = t
+            else:
+                if cur is not None: runs.append(cur)
+                cur = [t, t, k]
+        if cur is not None: runs.append(cur)
+    covered = sorted((int(p["t0"]), int(p["t1"]), p["play"]) for p in plays)
+    out = []
+    for a, b, k in runs:
+        b += step
+        if b - a < JOIN_S: continue
+        free, u, under = [], a, set()
+        for c0, c1, kind in covered:
+            if c1 <= a or c0 >= b: continue
+            under.add(kind)
+            if c0 > u: free.append((u, min(c0, b)))
+            u = max(u, c1)
+        if u < b: free.append((u, b))
+        for t0, t1 in free:
+            if t1 - t0 < JOIN_S: continue
+            rid = m.o["meta"]["id"]
+            row = {"id": f"{rid[:8]}-even_{k}v{k}-{t0}", "rid": rid, "play": f"even {k}v{k}", "n": k, "t0": t0, "t1": t1, "s": t1 - t0, "fight": [a, b], "under": sorted(under),
+                   "objective": "offence", "teams": [m.tag[1], m.tag[2]], "sides": {}}
+            for tm, X, Y in ((1, P1, P2), (2, P2, P1)):
+                sd = {"measures": E.side(X, Y, t0, t1, "offence")}
+                if ATT is not None: sd["attempts"] = [i for i, r in enumerate(ATT) if r["tm"] == tm and t0 <= r["t"] <= t1]
+                if PRS is not None: sd["pressure"] = [i for i, r in enumerate(PRS) if r["tm"] == tm and t0 <= r["t"] <= t1]
+                if D is not None: sd["deaths"] = [i for i, d in enumerate(D) if d["tm"] == tm and t0 <= d["t"] <= t1]
+                if FL is not None: sd["fails"] = [i for i, d in enumerate(FL) if d["tm"] == tm and t0 <= d["t"] <= t1]
+                if CT is not None: sd["caught"] = [i for i, c in enumerate(CT) if c["fault"] and c["tm"] == tm and t0 <= c["t"] <= t1]
+                row["sides"][m.tag[tm]] = sd
+            out.append(row)
+    return out
+
+
+# ------------------------------------------------------------------ casting into a ready interrupt (the catalogue's stage 1; R-743)
+def caught(E):
+    """Every cast into a ready interrupt, of every player (R-743 as amended by R-789): the cast was interrupted, the skill is one worth interrupting (either
+    side of the approved list, `worth`), and the interrupt that stopped it was ready when the cast began: off recharge, in range, its thrower free to
+    act, and able to stop that kind of skill (the reading of an interrupt chance on a spike skill: `can_stop`, `intr_range`, `Forensics.ready`). The
+    interrupter and his skill are the replay's own interrupt record for that cast. A cast stopped by something he could not see ready as he began (a
+    knockdown, Shame already on him, an interrupt that came off recharge during the cast, a skill that is no interrupt thrown on demand) is not one.
+    Each row is context, kept for the report (how often a player, a non-monk too, casts into interrupts over the match: `caught_by_player`). `monk`:
+    the caster is a backline monk (told by his bar, R-698; R-743: "generally only for the backline"). `fault`: a backline monk's, caught inside the
+    kill attempt that killed a player of his team, himself or the player he was casting for (R-789, R-793): set by `deaths`, which lists it on that
+    death; False until then. A record: no play reads it."""
+    F, m = E.F, E.m
+    F.casts()
+    listed = worth("offensive") | worth("defensive") | worth("flag")
+    is_intr = lambda sd: intr_kind(sd) is not None
+    irs = collections.defaultdict(list)                    # caster -> [(second, interrupter, interrupt skill)]
+    for i in m.o.get("interrupts") or []:
+        if i[0] is not None: irs[i[3]].append((i[0] / 10, i[1], i[2]))
+    out = []
+    for a in sorted(m.PL):
+        if m.team(a) not in (1, 2): continue
+        foes = {f: _role_skills(F, f, is_intr) for f in F.enemies(a)}
+        for c in F._by_agent.get(a, ()):
+            if c[4] != "interrupted" or c[1] is None or c[3] is None: continue
+            sd_c = F.sdata(c[1])
+            if (sd_c.get("name") or "").replace(" (PvP)", "") not in listed: continue
+            t = c[2]
+            row = next(((by, sk) for u, by, sk in irs.get(a, ()) if abs(u - c[3]) <= .3 and by in foes), None)
+            if row is None: continue
+            by, sk = row
+            ready = [sid for sid, sd in foes[by] if (sk is None or sid == sk) and can_stop(sd, sd_c) and (F.dist(by, a, t) or 1e9) <= intr_range(F, by, sd, t) and _ready(F, by, sid, sd, t)]
+            if not ready: continue
+            tm = m.team(a)
+            out.append({"t": round(t, 1), "id": a, "tm": tm, "team": m.tag[tm], "who": m.roles[a], "skill": F.sname(c[1]), "monk": a in E.monk, "fault": False,
+                        "on": m.roles[c[5]] if c[5] in m.PL and c[5] != a else None, "on_id": c[5] if c[5] in m.PL and c[5] != a else None, "by": [F.name(by), F.sname(ready[0])]})
+    return sorted(out, key=lambda r: r["t"])
+
+
+def caught_by_player(CT):
+    """R-789: the casts caught by a ready interrupt over the whole match, by player (non-monks too): context for the report, never a fault of its own.
+    [{team, who, monk, n, at_deaths, skills: {skill: count}}], the most caught first."""
+    by = collections.OrderedDict()
+    for c in CT:
+        r = by.setdefault(c["id"], {"team": c["team"], "who": c["who"], "monk": c["monk"], "n": 0, "at_deaths": 0, "skills": collections.Counter()})
+        r["n"] += 1; r["at_deaths"] += bool(c["fault"]); r["skills"][c["skill"].replace(" PvP", "")] += 1
+    return sorted(({**r, "skills": dict(r["skills"].most_common())} for r in by.values()), key=lambda r: (-r["n"], r["team"], r["who"]))
+
+
+def say_caught(c, plain=False):
+    """A cast into a ready interrupt in a sentence; `plain`: the wording of a death's row, with no ruling numbers (R-820; his mark of Men v NwAy, 4:35)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    nm = lambda s_: s_.replace(" PvP", "")
+    return (f"{clk(c['t'])} {c['team']}'s {c['who']} cast {nm(c['skill'])}" + (f" on {c['on']}" if c.get("on") else "") + f" into a ready interrupt and was interrupted: {c['by'][0]} had "
+            + f"{nm(c['by'][1])} ready and in range when the cast began" + ("." if plain else " (R-743" + ("; inside the kill attempt of a death, so a fault, R-789)." if c.get("fault") else "; context, no fault away from a death, R-789).")))
+
+
+# ------------------------------------------------------------------ the faults said on a death and on a play (stage X4; R-713, R-714, R-715)
+FAULT_KINDS = ("prot", "heal", "interrupt")      # the kinds of missed chance stage X3 passed on unseen matches (`cases.py attempts` section G, which stops with an error
+                                                 # when its verdicts and this line differ): a strip missed by the attack reads backwards and pressure on the target's
+                                                 # monks shows no difference, so neither is ever told as a fault (R-285). All three are the defence's, so by R-714 a
+                                                 # fault is listed only where a player died: on a spike that killed, and in the death accounts.
+
+
+FAULT_BY_RULING = ("interrupt",)   # R-805: the interrupt on a spike skill is a fault on a spike (400 or more inside 3 s), never on a burst on a hurt player, by his ruling:
+                                   # the check on unseen matches is read on the spikes alone and stands beside it (`cases.py attempts`, section G), and where it
+                                   # fails there it is brought to him (R-744) without stopping the report
+
+
+RULED_KINDS = ("strip", "let through")
+                            # the kinds of missed chance he rules by name (R-744): told as faults whatever the check on unseen matches shows, the check's result said beside
+                            # them (`ruled_check`), and brought to him where they read backwards. A strip ready and not used on a protted target is the attack's, so by
+                            # R-714 it is listed on a spike that failed (R-729). A prot or heal let through with an interrupt ready is the attack's too (R-850,
+                            # "built now and kept by name"; on a spike only). Pressure on the target's monks is ruled by nobody and fails the check: never told.
+
+
+def strip_effective(r):
+    """His definition of a strip that matters (R-835, amended by R-839 and R-840): a strip counts by what it took, whether or not it deals damage.
+    On a spike: it takes a prot off the target before the first big hit, or a prot or a heal off him during the spike (R-839: "a non-damaging strip
+    should definitely be counted"; it read strongest, +14.5 points killed in 9 groups of 10). On a burst on a hurt player, which runs a little longer:
+    it takes a prot or a heal (Patient Spirit) off him before or during it. A strip that deals damage (STRIP_HITS: Shatter Enchantment and its like)
+    and takes neither a prot nor a heal is no strip in this measure (R-840: "still good for damage, but it should just be counted like any other
+    damage spell"): its damage is in the spike's own sum. Claude's readings, his to correct: before = in the ATT_BEFORE_S before the first big hit;
+    during = from the first big hit to SPIKE_S after it; a prot or a heal = `forensics.is_prot`, `is_heal` on the enchantment taken. A record older
+    than the strip's rows reads as it did."""
+    rows = r["strip"].get("rows")
+    if rows is None: return bool(r["prots_up"]) and any(prot and a <= CHANCE_S for a, prot in r["strip"].get("at", []))
+    if r.get("hurt") is not None: return any(lead <= SPIKE_S and (prot or heal) for lead, _e, _s, prot, heal, _hits in rows)
+    return any((prot and lead < 0) or ((prot or heal) and 0 <= lead <= SPIKE_S) for lead, _e, _s, prot, heal, _hits in rows)
+
+
+def chance_tests():
+    """Each kind of missed chance as (taken, missed, late), each a test on a kill attempt, all read over the same seconds (from 3 s before the first big hit to
+    CHANCE_S after it, the seconds a monk's chance is looked for): a spike that kills ends at the death and one that fails is read for 8 s, so anything counted
+    to the end of the attempt piles up on the spikes that failed. Taken by anyone in time is taken (R-715), where the cast landed (R-797: it finished, and
+    before he died; the record's `prots_cast` and `heals_cast` say how each ended). Late: done, but only after those seconds (out of
+    time, R-713). The one reading of taken and missed: stage X3's test (`cases.py`) and the faults listed (`deaths`) both use it."""
+    CH = CHANCE_S
+    ints = lambda r: [x for x in r["missed"] if x["kind"] == "interrupt" and x.get("at", 0) <= CH] if r.get("hurt") is None else []      # R-805: on a spike only; a burst on a hurt player has no spike skill to interrupt
+    out = {}
+    for kind, key in (("prot", "prots_cast"), ("heal", "heals_cast")):
+        tk = (lambda key: lambda r: any(d <= CH and o == "finished" for _, d, o in r[key]))(key)      # R-797: taken only where it landed
+        has = (lambda kind: lambda r: any(x["kind"] == kind and x.get("chance") for x in r["missed"]))(kind)
+        out[kind] = (tk, (lambda tk, has: lambda r: has(r) and not tk(r))(tk, has), lambda r: False)
+    mi = lambda r: any(x.get("chance") for x in ints(r))
+    out["interrupt"] = (lambda r: any(x.get("taken") for x in ints(r)) and not mi(r), mi, lambda r: False)
+    st = strip_effective                                  # R-835: by what the strip took and when (replaces a prot stripped by CHANCE_S with a prot still on him at the first big hit)
+    out["strip"] = (st, lambda r: not st(r) and any(x["kind"] == "strip" and x.get("chance") for x in r["missed"]),
+                    lambda r: r["strip"]["n"] > 0 and not st(r))
+    pt = lambda r: any(a <= CH for a in r["pressure"].get("interrupts_at", []))
+    out["pressure"] = (pt, lambda r: not pt(r) and any(x["kind"] == "pressure" and x.get("chance") for x in r["missed"]),
+                       lambda r: r["pressure"]["interrupts"] > 0 and not pt(r))
+    # R-850: a prot or heal for the target let through with an interrupt ready, on a spike only. Taken is the attack's good play of R-836, a prot or heal
+    # for him that the attack stopped in those seconds (`good`), with none let through; missed, one that landed with an interrupt ready (or thrown and
+    # missed). Both have a monk casting for him: an interrupt can only land on a monk who casts
+    lets = lambda r: [x for x in r["missed"] if x["kind"] == "let through" and x.get("chance") and x.get("at", 0) <= CH] if r.get("hurt") is None else []
+    out["let through"] = (lambda r: r.get("hurt") is None and any(g[4] <= CH for g in r.get("good") or ()) and not lets(r), lambda r: bool(lets(r)), lambda r: False)
+    return out
+
+
+def deaths(E, atts, prs=None, trig=None):
+    """Every death of a player with the checked chances his team missed (stage X4; kept beside the plays as `flag_cost[rid].deaths`, no play reads it). A fault
+    is a missed chance of a kind stage X3 passed (FAULT_KINDS), none priced or ranked (R-713), and all are the defence's, so they are listed where a player
+    died (R-714): on the spike that killed him, read from its kill attempt (a prot, a heal, an interrupt on a spike skill), and on a death with no spike
+    (under 400 on him inside 3 s) from the pressure attempt that killed him (R-749: `pressure`, in place of the heaviest 2 s on him; a prot, a heal; the
+    interrupt chance is defined on a spike's skills). Where he died without having been kept in danger (`kept` False: he fell from above the line and died
+    inside a second, or with too little landing on him) the reading starts at the first thing the enemy landed on him after the replay last found him above
+    the line (`Forensics.death_start`). Each death carries the sum (`ledger`, R-734) and each fault what it would have stopped or added (`_amounts`).
+    R-828 (amending R-715, on the Mesmer of RACK v hdm at 6:15: "could prot not have saved him here? He had SB and LS and no shame or knockdown"; "Go with B"):
+    a prot or heal a team mate landed did not save a player who died, so it excuses no other monk: every monk who landed none of that kind on him is read
+    for his own chance, and listed where his cast alone would have saved him (R-812, `death_rulings`); `taken` still records what landed. A monk whose
+    cast came too late (R-802) is listed with what else of that kind he had ready at his earlier moment (`began`: the one he began; `also_ready`). R-715
+    stands where the player lived (the kill attempts' own records and their checks are untouched). Deep Wound left on him: each monk's removal with what it would have done (`removal_saves`). A monk's prot or
+    heal on him lost to Shame inside the kill attempt (`shamed`: places in `trig`, the match's trigger rows). The record holds what was there; its words are `say_death`. Beside the faults, what was no chance: a monk busy on a player under pressure (R-711) or out of energy (R-681). The deaths recorded as
+    the match ends are none (`Moments.over`)."""
+    from forensics import is_prot, is_heal
+    F, m, T = E.F, E.m, chance_tests()
+    F.casts()
+    pl, out = set(m.PL), []
+    names = sorted((F.name(a) for a in pl), key=len, reverse=True)
+    who_what = lambda s_: next(([n, s_[len(n) + 1:]] for n in names if s_.startswith(n + " ")), [s_, ""])      # "tag role skill" as [player, skill]: the attempt record keeps one string
+    for e in F.ev:
+        if e[1] != "dt" or e[0] is None or e[2] not in pl: continue
+        a, td = e[2], e[0] / 10
+        tm = m.team(a)
+        if tm not in (1, 2) or td >= E.M.over: continue           # the losing team recorded dying all at once as the match ends is no death to account for (Moments.over)
+        r = max((r for r in atts if r["killed"] and r["tm"] == 3 - tm and r["target"] == m.roles[a] and abs(r["t"] + r["s"] - td) <= 0.3), key=lambda r: r["t"], default=None)
+        d = {"t": round(td, 1), "id": a, "tm": tm, "team": m.tag[tm], "who": m.roles[a], "by": m.tag[3 - tm], "spike": r is not None}
+        faults, taken, begun, q = [], [], [], None
+        if r is not None:
+            d.update(first=r["t"], dmg=r["dmg"], attackers=r["attackers"], spread=r["spread"])
+            d["ledger"] = r.get("ledger")
+            for kind in ("prot", "heal"):
+                if kind not in FAULT_KINDS: continue
+                tk, mi, _ = T[kind]
+                if tk(r): taken.append(kind)
+                # R-828 (amending R-715): he died, so a cast of this kind a team mate landed excuses no other monk: each is read for his own chance
+                faults += [{"kind": kind, "by": x["by"], "id": x.get("id"), "skills": list(x["skills"]), "at": x["at"], "energy": x.get("energy"), "amounts": dict(x.get("amounts") or {}), **{k_: x[k_] for k_ in ("self", "too_late") if k_ in x}} for x in r["missed"] if x["kind"] == kind and x.get("chance")]
+                begun += [[kind, n_, d_, o_] for n_, d_, o_ in r[{"prot": "prots_cast", "heal": "heals_cast"}[kind]] if o_ != "finished"]
+            if "interrupt" in FAULT_KINDS and r.get("hurt") is None:       # R-805: a fault on a spike only, never on a burst on a hurt player
+                for x in r["missed"]:
+                    if x["kind"] != "interrupt" or x.get("at", 0) > CHANCE_S: continue
+                    if x.get("taken"): taken.append("interrupt")
+                    elif x.get("chance"): faults.append({"kind": "interrupt", "skill": x["skill"], "by": [who_what(b_) for b_ in x["by"]], "at": x["at"], "amount": x.get("amount"), **({"tried": x["tried"]} if x.get("tried") else {})})
+            other = [x for x in r["missed"] if x.get("busy_on") or x.get("out_of_energy") or x.get("spiked") or x.get("pressed") or x.get("barred") or x.get("disabled") or x.get("no_time")]
+            d["interrupted"] = [who_what(x["by"][0]) + [x["skill"]] for x in r["missed"] if x["kind"] == "interrupt" and x.get("taken") and x.get("by") and x.get("at", 0) <= CHANCE_S and r["t"] + x.get("done", 0) <= td + .05] if r.get("hurt") is None else []
+            d["spike_casts"] = r.get("spike_casts") or {}
+        else:
+            # R-749: the pressure attempt that ended in this death, in place of the heaviest 2 s on him; where he was not kept in danger, from the first
+            # thing landed on him after he was last found above the line (`Forensics.death_start`). One reading of where it starts for both.
+            q = next((q for q in (prs or ()) if q["killed"] and q["id"] == a and abs(q["t"] + q["s"] - td) <= 0.3), None)
+            bt, kept = (q["t"], True) if q is not None else F.death_start(a, td)
+            tk_, rows_ = F.taken(a, bt - .05, td)
+            d.update(first=round(bt, 1), kept=bool(kept), dmg=round(sum(tk_.values())), attackers=sorted({m.roles[x[3]] for x in rows_ if x[3] in pl}),
+                     ledger=q["ledger"] if q is not None else ledger(E, a, bt, td, True))
+            kinds = {k: f for k, f in (("prot", is_prot), ("heal", is_heal)) if k in FAULT_KINDS}
+            ch = [_amounts(E, c, (a, bt, True, d["ledger"])) for c in F.chances(a, bt, td, kinds, died=True)]
+            taken = F.taken_in_time(a, bt, kinds, td)
+            begun = F.begun(a, bt, kinds, td)
+            faults = [{"kind": c["kind"], "by": c["by"], "id": c.get("id"), "skills": list(c["skills"]), "at": c["at"], "energy": c.get("energy"), "amounts": dict(c.get("amounts") or {}), **{k_: c[k_] for k_ in ("self", "too_late") if k_ in c}} for c in ch if c["chance"]]      # R-828, as on a spike
+            other = [c for c in ch if c.get("busy_on") or c.get("out_of_energy") or c.get("spiked") or c.get("pressed") or c.get("barred") or c.get("disabled") or c.get("no_time")]
+        # R-783: a death with nothing landed on him in the record lists no fault (the record does not show what killed him); and a pact kill (he died as
+        # the player he had resurrected with Death Pact Signet died: the signet kills its caster) is a why of its own: no chance of his team's is read on it
+        pk = F.pact_kill(a, td)
+        if pk is not None: d["pact"] = {"by": m.roles[pk[0]], "id": pk[0], "cast": round(pk[1], 1)}
+        if r is None and not d["dmg"] and not (d.get("ledger") or {}).get("landed"): d["nothing_landed"] = True
+        if d.get("pact") or d.get("nothing_landed"): faults, taken, other, begun = [], [], [], []; d.pop("interrupted", None)
+        if r is not None: d["hurt"] = r.get("hurt")
+        src = r if r is not None else q                      # stage 3: what the attempt that killed him shows of his own play, and Deep Wound left on him (R-725)
+        if src is not None and not d.get("pact"):
+            d["stance"], d["walked"] = src.get("stance") or [], src.get("walked") or []
+            faults += [{"kind": "deep wound", "by": x["by"], "id": x.get("id"), "skills": list(x["skills"]), "at": x["at"], "energy": x.get("energy"), "gives": x.get("gives")} for x in src["missed"] if x["kind"] == "deep wound" and x.get("chance")]
+            if r is not None: d["into"], d["deep_wound"] = r.get("into"), r.get("deep_wound")
+            d["place"], d["followed"], d["crits_moving"] = src.get("place"), src.get("followed"), src.get("crits_moving")      # stage 5: where he stood, whom he followed, his own play (the attack's snared frontline is no why of a death)
+        elif not d.get("pact") and not d.get("nothing_landed"):      # no attempt of its own (not kept in danger first): his place at the start of what killed him
+            pa = place_at(E, a, d["first"])
+            d["place"], d["followed"] = (None if pa is None else {k_: v_ for k_, v_ in pa.items() if not k_.startswith("_")}), followed(E, a, pa)
+        # R-789, R-793: a backline monk's cast caught inside the kill attempt that killed this player (from ATT_BEFORE_S before its start to the death),
+        # his own or one for him, is a fault, listed on the death; every other cast caught is context
+        d["caught"] = []
+        if not d.get("pact") and not d.get("nothing_landed"):
+            for i, c in enumerate(E.caught()):
+                if c["monk"] and c["tm"] == tm and (c["id"] == a or c.get("on_id") == a) and d["first"] - ATT_BEFORE_S <= c["t"] <= td: c["fault"] = True; d["caught"].append(dict(c, place=i))
+        d["faults"] = faults
+        d["taken"] = sorted(set(taken))
+        d["begun"] = sorted(begun, key=lambda b_: (b_[2], b_[1]))        # R-797: a prot or heal begun on him in time that never landed: not taken, said as context
+        why_ = lambda x: ({"busy_on": x["busy_on"]} if x.get("busy_on") else {"spiked": True} if x.get("spiked") else {"pressed": True} if x.get("pressed")
+                          else {"barred": x["barred"], "skills": x["skills"]} if x.get("barred") else {"disabled": x["disabled"], "skills": x["skills"]} if x.get("disabled")
+                          else {"no_time": x["no_time"], "skills": x["skills"]} if x.get("no_time") else {"out_of_energy": True})
+        d["no_chance"] = [{"kind": x["kind"], "by": x["by"], **why_(x)} for x in other if x["kind"] in FAULT_KINDS]
+        # the match report's readings (R-810): the damage from the first big hit to the death, the set he held, Shadow Shroud on him, what stopped his monks at
+        # the spike itself, what did land for him; and beside each missed prot, heal and interrupt whether it would have saved him and by when (`saves`)
+        if not d.get("pact") and not d.get("nothing_landed"):
+            d["span"] = {"dmg": round(sum(F.taken(a, d["first"] - .05, td)[0].values())), "s": round(td - d["first"], 1)}
+            if src is not None:
+                d["set"], d["shroud"], d["monks"], d["landed"] = (dict(src["set"]) if src.get("set") else None), src.get("shroud"), src.get("monks") or [], src.get("landed") or []
+                d["shroud_by"] = src.get("shroud_by")
+                if src.get("good"): d["good"] = src["good"]      # R-836: from the spike that killed him, or from the pressure attempt
+            else:                                              # no attempt of its own (he was not kept in danger first): read here, the same way
+                on_a = [c for h in F.players(tm) for c in F._by_agent.get(h, ()) if F.cast_on(c, a) and d["first"] - ATT_BEFORE_S <= c[2] <= td]
+                d["set"], d["shroud"] = target_set(E, a, d["first"]), shroud_on(E, a, d["first"], min(td, d["first"] + CHANCE_S))
+                d["shroud_by"] = shroud_by(E, a, d["first"], min(td, d["first"] + CHANCE_S))
+                d["monks"], d["landed"] = monks_at(E, [h for h in F.players(tm) if h in E.monk], a, d["first"], td), landed_casts(E, on_a, a, d["first"], td, True)
+                g_ = monks_stopped(E, F.players(3 - tm), [c for c in on_a if is_prot(F.sdata(c[1])) or is_heal(F.sdata(c[1]))], d["first"], td - d["first"])
+                if g_: d["good"] = g_
+            for x in faults:
+                if x["kind"] in ("prot", "heal") and x.get("id") is not None:
+                    if "too_late" in x:                    # the cast he began too late, and what else of that kind he had ready at his earlier moment (R-828)
+                        x["began"] = x["skills"][0]
+                        for nm_ in also_ready(E, x["id"], a, {"prot": is_prot, "heal": is_heal}[x["kind"]], d["first"] + x["at"], td, x["skills"]):
+                            x["skills"].append(nm_)
+                            if x["kind"] == "prot":
+                                w_ = prot_would(E, x["id"], nm_, a, d["first"] + x["at"], True, d.get("ledger"))
+                                x["amounts"][nm_] = None if w_ is None else w_
+                    x["save"] = saves(E, x, a, d["first"], td, d.get("ledger"))
+                elif x["kind"] == "interrupt": x["saves"] = interrupt_saves(E, a, d.get("ledger"), (x.get("amount") or {}).get("damage"))
+                elif x["kind"] == "deep wound": x["save"] = removal_saves(E, x, a, d["first"], td, d.get("ledger"))
+            # a monk's prot or heal on him lost to Shame inside the kill attempt (R-739; the trigger rows): said on this death
+            d["shamed"] = [i for i, x in enumerate(trig or ()) if x["kind"] == "shame" and x["tm"] == tm and x.get("on_id") == a and d["first"] - ATT_BEFORE_S <= x["t"] <= td + .05]
+            death_rulings(E, d, a, tm, td, r)
+        out.append(d)
+    for d in out:                                          # on the death of the player a pact was made on: whose death his own brought
+        if d.get("pact"):
+            c = next((x for x in out if x["id"] == d["pact"]["id"] and abs(x["t"] - d["t"]) <= .2), None)
+            if c is not None: c.setdefault("took", []).append(d["who"])
+    return sorted(out, key=lambda d: d["t"])
+
+
+def also_ready(E, h, tgt, test, u, end, skip=()):
+    """The other skills of a kind (`test` on the skill data) monk h could have cast on tgt at second u and landed before `end`: off recharge, not disabled, in
+    reach, in time (Daze doubling a spell), no enchantment on a target under Shadow Shroud, no spell through Shame, nothing through Diversion; his hands
+    are taken as free, as at the moment of the chance this is asked beside (`Forensics.chances`). Names, in bar order, without those in `skip`."""
+    from forensics import can_self
+    from common import CAST_R
+    F, out = E.F, []
+    if h != tgt and (F.dist(h, tgt, u) or 1e9) > CAST_R: return out
+    dz = 2 if F.dazed_at(h, u) else 1
+    for sid in (E.m.A[h].get("bar") or []):
+        sd = F.sdata(sid) if sid else {}
+        ty = sd.get("type") or ""
+        if not sid or not test(sd) or F.sname(sid) in skip or (h == tgt and not can_self(sd)): continue
+        if u + cast_s(sd) * (dz if "Spell" in ty else 1) > end + 1e-6 or not F.ready(h, sid, sd, u, hands=False): continue
+        if ("Enchantment" in ty and F.barred(tgt, "enchant", u)) or F.barred(h, "skill", u) or ("Spell" in ty and F.barred(h, "ally spell", u)): continue
+        out.append(F.sname(sid))
+    return out
+
+
+SHOWN_PER_MONK = 2          # R-817: no more than two skills of one kind are listed for one monk ("no more than the first 2 from the same monk"): the two that give the most
+HURT_LOOK_S = 10            # how a hurt player came to be hurt is looked for this long before the burst's first big hit (Claude's draft)
+AREA_LAG_S = 1.2            # a cast aimed at another player reaches him this long after it finished at most: the record sets the hits of one cast on its
+                            # other targets half a second apart (Invoke Lightning on the Paragon at 1:57.7, the Warrior at 1:58.2, the Ranger at 1:58.7 in 51683de9)
+
+
+def hurt_before(E, a, first):
+    """R-818: how a hurt player came to be hurt before the burst that killed him: the hits on him in the HURT_LOOK_S before its first big hit that came from
+    a cast aimed at another player of his team (the cast's skill reaches adjacent or nearby foes or foes in the area, by its tags; the hit lands inside
+    AREA_LAG_S of the cast finishing; not an attack, not a cast on him). [{skill, on (the player it was cast on), n, amount, from, to (seconds before)}]."""
+    F, m, out = E.F, E.m, collections.OrderedDict()
+    wide = lambda sid: any(k in ("adjacent", "nearby", "in the area") for k in ((tag_of(F, sid) or {}).get("area") or ()))
+    for x in F.hits_on(a):
+        if not (first - HURT_LOOK_S <= x[0] < first - 1e-6) or x[2] not in m.PL or x[3] == "attack" or x[4]: continue
+        c = max((c for c in F._by_agent.get(x[2], ()) if c[4] == "finished" and c[3] is not None and c[1] is not None and c[5] != a and c[5] in m.PL and m.team(c[5]) == m.team(a)
+                 and x[0] - AREA_LAG_S <= c[3] <= x[0] + .05 and wide(c[1])), key=lambda c: c[3], default=None)
+        if c is None: continue
+        o = out.setdefault((tname(F, c[1]), c[5]), {"skill": tname(F, c[1]), "on": m.roles[c[5]], "n": 0, "amount": 0.0, "at": []})
+        o["n"] += 1; o["amount"] += x[1]; o["at"].append(round(first - x[0], 1))
+    return [{"skill": o["skill"], "on": o["on"], "n": o["n"], "amount": round(o["amount"]), "from": max(o["at"]), "to": min(o["at"])} for o in out.values()]
+
+
+def death_rulings(E, d, a, tm, td, r):
+    """His rulings of 2026-11-27 (night) on a death's account, R-811 to R-819, read on the record `deaths` has built:
+    a missed prot is listed only where it would have saved him, a missed heal on a spike the same (a burst and a death with no spike keep theirs), each
+    skill alone (R-812; one whose result is not told, the sum not balancing or the skill not read, stays and says so), no more than SHOWN_PER_MONK skills
+    for a monk (R-817); the monks in reach, and "no monk in range" (R-815); too fast where every monk in reach had no time for the hits themselves
+    (R-815); how long of the spike he held a set with no shield, and whether a shield would have saved him; the enchantments stripped from him, and
+    for a prot what it would have stopped had it stayed (R-819); on a burst, the area damage that hurt him before it (R-818). Deep Wound left on him
+    (R-823 as he amended it, 2026-11-29): a monk's removal is listed only where it, with its skill's heal, would have saved him."""
+    from forensics import _act
+    F, m, led = E.F, E.m, d.get("ledger")
+    spike = bool(r is not None and r.get("hurt") is None)
+    kept, dropped = [], []
+    for x in d["faults"]:
+        if x["kind"] == "deep wound":
+            # his word of 2026-11-29 on R-823 ("it should account for the heal/prot/divine favour that would have come with the particular removal
+            # skill"): a monk's missed removal is listed only where the removal, with what that skill heals, would have saved him (`removal_saves`: the
+            # health Deep Wound gives back, then the skill's heal with its Divine Favor). Each removal alone, as the prots and heals are (R-812): one
+            # that would not have saved him goes; one whose result is not told stays and says so; the two that give the most (R-817)
+            sv = x.get("save") or {}
+            lives = lambda k: (sv.get(k) or {}).get("lives")
+            sk = sorted([k for k in x["skills"] if lives(k) is not False], key=lambda k: (not lives(k), -sum((sv.get(k) or {}).get(w) or 0 for w in ("gives", "stopped", "healed"))))[:SHOWN_PER_MONK]
+            if sk: x["skills"] = sk; kept.append(x)
+            else: dropped.append({"kind": x["kind"], "by": x["by"], "skills": x["skills"]})
+            continue
+        if x["kind"] not in ("prot", "heal") or x.get("save") is None: kept.append(x); continue
+        gives = lambda k: sum(((x["save"].get(k) or {}).get("amount") or {}).get(w, 0) or 0 for w in ("stopped", "healed"))
+        nothing = lambda k: x["kind"] == "prot" and (x["save"].get(k) or {}).get("amount") is not None and not gives(k)      # it would have done nothing: no chance, whether or not the sum balances
+        short = lambda k: nothing(k) or ((x["save"].get(k) or {}).get("lives") is False and (x["kind"] == "prot" or spike))
+        sk = sorted([k for k in x["skills"] if not short(k)], key=lambda k: (not (x["save"].get(k) or {}).get("lives"), -gives(k)))[:SHOWN_PER_MONK]
+        if sk: x["skills"] = sk; kept.append(x)
+        else: dropped.append({"kind": x["kind"], "by": x["by"], "skills": x["skills"]})
+    d["faults"], d["short"] = kept, dropped
+    mk = [h for h in F.players(tm) if h in E.monk and h != a and F.alive(h, d["first"])]
+    d["in_reach"] = [m.roles[h] for h in mk if F.in_reach(h, a, d["first"], td)]
+    near = min(((F.dist(h, a, d["first"]) or 1e9, m.roles[h]) for h in mk), default=None)
+    d["nearest"] = None if near is None or near[0] >= 1e9 else [near[1], int(round(near[0], -1))]
+    nt = [x for x in d["no_chance"] if x.get("no_time")]
+    d["too_fast"] = bool(d["spike"] and nt and all(x["no_time"]["why"] == "fast" for x in nt) and len(nt) == len(d["no_chance"])
+                         and not any(x["kind"] in ("prot", "heal") for x in d["faults"]) and not d.get("landed") and not d.get("begun"))
+    if d.get("set"):
+        n = held = 0
+        u = d["first"]
+        while u <= td + 1e-6:
+            w = F.weapon_set(a, u); n += 1; held += bool(w is not None and "Shield" not in w["label"]); u += .1
+        d["set"].update(held_s=round(max(0.0, td - d["first"]) * held / n, 1) if n else None, of_s=round(td - d["first"], 1))
+    stop = ((led or {}).get("off_shield") or {}).get("shield_would_stop")
+    d["shield_saves"] = interrupt_saves(E, a, led, stop) if stop else None
+    d["stripped"] = []
+    for q in E.R.get("strips", ()):
+        if q["team"] != m.tag[3 - tm] or q["target"] != m.roles[a] or not (d["first"] - ATT_BEFORE_S <= q["t"] <= td): continue
+        row = {"skill": q["skill"], "by": q["by"], "enchantment": q["enchantment"], "at": round(q["t"] - d["first"], 1), "prot": bool(q.get("prot"))}
+        if row["prot"]:
+            e = next((e for e in m.o.get("effects") or [] if e[2] == "e" and e[5] == a and e[0] is not None and e[1] is not None and abs(e[1] / 10 - q["t"]) <= .35 and tname(F, e[3]) == q["enchantment"].replace(" PvP", "")), None)
+            w = None
+            if e is not None and e[4] in m.PL:
+                try: w = prot_would(E, e[4], F.sname(e[3]), a, q["t"] - cast_s(F.sdata(e[3])), True, led)
+                except Exception: w = None
+            if w and not w.get("unread"): row["would"] = {"stopped": w["stopped"], "healed": w["healed"], "lives": w.get("lives")}
+        d["stripped"].append(row)
+    d["hurt_before"] = hurt_before(E, a, d["first"]) if d["spike"] and d.get("hurt") else []
+
+
+def credit(r):
+    """R-733: what the defence did well on an attempt that did not kill, shown apart from the attack's faults and never as one: the prots and heals it cast
+    on him that finished inside the seconds a chance is looked for (to CHANCE_S after the start), the spike skills it interrupted, and from the sum what was
+    stopped before it landed (gvg.report's estimate, where it has a recap) and what was healed. What was there, no judgement."""
+    g = r.get("ledger") or {}
+    return {"prots": sorted({n for n, d_, o in r.get("prots_cast") or () if o == "finished" and d_ <= CHANCE_S}),
+            "heals": sorted({n for n, d_, o in r.get("heals_cast") or () if o == "finished" and d_ <= CHANCE_S}),
+            "interrupted": sorted({x["skill"] for x in r.get("missed") or () if x["kind"] == "interrupt" and x.get("taken")}),
+            "stopped": (g.get("stopped") or {}).get("amount"), "healed": g.get("healed")}
+
+
+def say_credit(c, name):
+    nm = lambda s_: s_.replace(" PvP", "")
+    P = ([f"prots in time ({', '.join(nm(k) for k in c['prots'])})"] if c["prots"] else []) + ([f"heals in time ({', '.join(nm(k) for k in c['heals'])})"] if c["heals"] else []) \
+        + ([f"interrupted {', '.join(nm(k) for k in c['interrupted'])}"] if c["interrupted"] else [])
+    amt = ([f"{c['stopped']} stopped before it landed"] if c.get("stopped") else []) + ([f"{c['healed']} healed"] if c.get("healed") else [])
+    if not P and not amt: return ""
+    return f"{name}'s credit, apart (R-733): " + ("; ".join(P) if P else "nothing cast in time") + (" (" + ", ".join(amt) + ")" if amt else "") + "."
+
+
+def fails(E, atts):
+    """Every spike that did not kill, with the attack's missed chances of the kinds he rules by name (RULED_KINDS; R-729, R-744), listed where the attack
+    failed (R-714): a strip ready and in range at the first big hit with a prot on the target, and none came from 3 s before the first big hit to CHANCE_S
+    after it (`chance_tests`, the one reading of taken and missed). A strip that took a prot off in those seconds is the strip taken (good play, R-729); one
+    that came only later is kept apart as late (done out of time, R-713: not listed as a fault, since the record does not say it was ready at the first
+    hit). The record holds what was there; its words are `say_fail`. Kept beside the plays as `flag_cost[rid].fails`; no play reads it."""
+    F, m, T = E.F, E.m, chance_tests()
+    names = sorted((F.name(a) for a in m.PL), key=len, reverse=True)
+    who_what = lambda s_: next(([n, s_[len(n) + 1:]] for n in names if s_.startswith(n + " ")), [s_, ""])
+    out = []
+    for r in atts:
+        if r["killed"]: continue
+        tm = r["tm"]
+        d = {"t": r["t"], "tm": tm, "team": r["team"], "on": m.tag[3 - tm], "target": r["target"], "id": E.agent.get((m.tag[3 - tm], r["target"])), "dmg": r["dmg"],
+             "attackers": r["attackers"], "spread": r["spread"], "prots_up": r["prots_up"], "ledger": r.get("ledger"), "credit": credit(r)}
+        faults, taken, late = [], [], []
+        for kind in RULED_KINDS:
+            tk, mi, lt = T[kind]
+            if tk(r): taken.append(kind)
+            elif mi(r) and kind == "let through":                # R-850: each prot or heal that landed for him with an interrupt ready, in the seconds a chance is looked for
+                faults += [{"kind": kind, "by": [who_what(b_) for b_ in x["by"]], "skill": x["skill"], "monk": x["monk"], "at": x["at"], **({"tried": x["tried"]} if x.get("tried") else {})}
+                           for x in r["missed"] if x["kind"] == kind and x.get("chance") and x.get("at", 0) <= CHANCE_S]
+            elif mi(r): faults += [{"kind": kind, "by": [who_what(b_) for b_ in x["by"]], "prots": x.get("prots") or [], "amount": x.get("amount")} for x in r["missed"] if x["kind"] == kind and x.get("chance")]
+            elif lt(r): late.append({"kind": kind, "at": min((a_ for a_, _p in r[kind].get("at", [])), default=None), "prot_off": bool(r[kind].get("prot_off"))})
+        d.update(faults=faults, taken=taken, late=late)
+        # stage 3: why it failed, from the attempt's own record: what it went into and Deep Wound (R-751); the target's own play beside it
+        d["parts"] = {k: r.get(k) for k in ("stance", "walked", "into", "deep_wound")}
+        out.append(d)
+    return out
+
+
+_CHECK = {}
+
+
+def ruled_check(kind):
+    """What the check on unseen matches says of a ruled kind (R-744: shown beside the fault as evidence): (verdict, difference in points of spikes that killed,
+    taken against missed, like with like) from the last `cases.py attempts` kept in data/model/attempts_cases.json, or None where no report is kept."""
+    if not _CHECK:
+        import json, os
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "model", "attempts_cases.json")
+        _CHECK.update((json.load(open(p, encoding="utf-8")).get("x3") or {}) if os.path.exists(p) else {}); _CHECK.setdefault("", None)
+    v = _CHECK.get(kind)
+    return (v["verdict"], round(v["difference"], 1)) if v else None
+
+
+RULED_SAY = {"strip": "a strip on a protted target", "let through": "a prot or heal let through with an interrupt ready"}
+RULED_BY = {"strip": "R-729, R-744", "let through": "R-850"}
+
+
+def say_fail(d, trig=None):
+    """A spike that did not kill, in sentences: what it was, then the attack's ruled misses with what was there and the check's result beside them (R-744)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    nm = lambda s_: s_.replace(" PvP", "")
+    L = [f"{clk(d['t'])} {d['team']}'s spike on {d['on']}'s {d['target']} does not kill ({', '.join(d['attackers']) or 'nobody recorded'}): {d['dmg']} in 3 s, the big hits over {d['spread']} s"
+         + (f"; on him at the first big hit: {', '.join(nm(k) for k in d['prots_up'])}." if d["prots_up"] else "; no prot on him at the first big hit.")]
+    for kind in RULED_KINDS:
+        X = [x for x in d["faults"] if x["kind"] == kind]
+        own = lambda w: w[len(d['team']) + 1:] if w.startswith(d['team'] + ' ') else w
+        if X and kind == "let through":                    # R-850: one sentence a prot or heal that landed, with who could have stopped it and with what
+            ck = ruled_check(kind)
+            ba = lambda v: f"{abs(v)} s {'before' if v < 0 else 'after'} the first big hit"
+            L.append(f"Missed by {d['team']}, {RULED_SAY[kind]} (a fault by his ruling, {RULED_BY[kind]}): "
+                     + "; ".join(f"the {x['monk']}'s {nm(x['skill'])} landed for him, begun {ba(x['at'])}, " + ("and " + " and ".join(f"the {own(w)}'s {nm(v)}" for w, v in x["by"]) + " was thrown at it and missed" if x.get("tried")
+                                 else "with " + " and ".join(f"the {own(w)}'s {nm(v)}" for w, v in x["by"]) + " ready, in reach and with time to react") for x in X) + "."
+                     + (f" The check on unseen matches: {ck[0]} (stopped against let through, {ck[1]:+.1f} points of spikes that killed)." if ck else " The check on unseen matches: not yet run on this reading."))
+        elif X:
+            ck = ruled_check(kind)
+            L.append(f"Missed by {d['team']}, {RULED_SAY[kind]} (a fault by his ruling, {RULED_BY[kind]}): " + "; ".join(f"{own(w)} had {nm(v)}" for x in X for w, v in x["by"])
+                     + " ready and in range, and none came from 3 s before the first big hit to 1.5 s after it"
+                     + "".join(say_amounts({"kind": kind, "amount": x.get("amount")}) for x in X[:1]) + "."
+                     + (f" The check on unseen matches: {ck[0]} (the strip taken against missed, {ck[1]:+.1f} points of spikes that killed)." if ck else " The check on unseen matches: not yet run on this reading."))
+        elif kind in d["taken"] and kind == "strip": L.append(f"Done in time by {d['team']} (good play, R-729): {RULED_SAY[kind]}.")
+        elif kind in d["taken"]: L.append(f"Done in time by {d['team']} (good play, R-836): a prot or heal of his monks' for him stopped, none let through with an interrupt ready.")
+        for x in d["late"]:
+            if x["kind"] != kind or x.get("at") is None: continue
+            L.append(f"{d['team']}'s strip came in time ({x['at']:+.1f} s from the first big hit) but took off no prot or heal that counts (R-835, R-840)." if x["at"] <= CHANCE_S
+                     else f"Out of time (R-713): {d['team']}'s strip came only {x['at']:+.1f} s from the first big hit.")
+    if d.get("ledger"): L.append(say_ledger(d["ledger"]))
+    if d.get("parts"):
+        p_ = say_parts(d["parts"], trig)
+        if p_: L.append(p_)
+    if d.get("credit"):
+        c_ = say_credit(d["credit"], d["on"])
+        if c_: L.append(c_)
+    return " ".join(L)
+
+
+FAULT_SAY = {"prot": "a prot", "heal": "a heal", "interrupt": "an interrupt on a spike skill"}
+
+
+def say_death(d, trig=None): return " ".join(death_lines(d, trig))
+
+
+def say_sum(g):
+    """The sum of a death in one short line, in the wording he settled (2026-11-27, night): what he had, what landed by kind, then only what is not nought
+    (stopped, healed) and what the parts leave over. Where his health is not in the replay, or nothing landed in the record, `say_ledger` says so (R-460)."""
+    if not g or g.get("start") is None or (not g["landed"] and g.get("end") == 0 and g.get("stopped") is None): return say_ledger(g)
+    parts = [f"{g['hits']} in hits"] + [f"{g[k]} {w}" for k, w in (("npc", "from their NPCs"), ("degen", "in degen"), ("deep_wound", "from Deep Wound")) if g[k]]
+    st = (g.get("stopped") or {}).get("amount")
+    # the sum starts at his last sample before the first hit, which can lie a second or two before the time the head gives ("kept at or under 225 health from
+    # 27:02" beside "241 health": Men v Crew 27:06), so its second is said; and what is left over is of the parts walked in the order they landed (a heal
+    # fills him no further than his maximum, his health never falls under nought), so it need not be start + healed - landed (Men v Crew 27:20: 209 + 518 -
+    # 715 = 12 beside "49 less": the readability test of 2026-11-29, afternoon)
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    back = g.get("deep_wound_back") or 0
+    return (f"Sum: {g['start']} health of {g['max']} at {clk(g['from'])}; {g['landed']} landed ({', '.join(parts)})" + (f"; {st} stopped" if st else "") + (f"; {g['healed']} healed" if g.get("healed") else "")
+            + (f"; {back} given back as Deep Wound ended" if back else "") + _unseen(g) + _overkill(g) + ".")
+
+
+def _overkill(g):
+    """What the last damage of a death did beyond his health, said so that the Sum adds up to nought by plain arithmetic: the last hit is counted whole in
+    what landed, so on a death whose parts are all in the record start + healed + given back - landed comes to less than nought by that much (Men v Crew
+    0:42: 265 + 132 - 412 = -15; twelve of that game's fourteen sums, and a reader had to work it out: the readability test of 2026-11-29, night). Only where
+    the walk ended at nought (`_unseen` has nothing left over on the damage side): a death with damage the replay did not record has no overkill to tell."""
+    if g.get("unread") != 0 or g.get("start") is None or g.get("end") != 0: return ""
+    over = g["landed"] - g["start"] - (g.get("healed") or 0) - (g.get("deep_wound_back") or 0) - _unseen_parts(g)[0]
+    return f"; the last damage went {over} past nought (overkill)" if over > 0 else ""
+
+
+_over = lambda s_: f"over {s_} s" if s_ >= .1 else "at once"      # "the damage landed over 0.0 s" is "at once"
+
+
+EARLY_NOUGHT = "by the replay's record he was at nought before the second he died"      # why a save is not told, beside a Sum whose parts run out early (`death_lines`)
+UNSEEN_SLACK = 2                                         # health: the parts are rounded one by one, so a point or two between them is rounding, not a gap
+
+
+def _unseen_parts(g, raw=False):
+    """(health he got back, damage he took) that the replay did not record, as `_unseen` says them; (0, 0) where the sum is not read. `raw`: the damage as
+    the walk gives it, before it is said so that the line adds up (what is set against WOULD_BALANCE)."""
+    ur = g.get("unread")
+    if ur is None or g.get("start") is None or g.get("end") is None: return 0, 0
+    h = g["end"] - ur                                    # where the walk ended
+    plain = g["start"] + (g.get("healed") or 0) + (g.get("deep_wound_back") or 0) - g["landed"]
+    lived = 0 if (g["end"] == 0 and h == 0) else max(0, h - plain)      # damage that landed on health the record did not give him, before the end
+    if lived <= UNSEEN_SLACK: lived = 0
+    got, took = lived + max(ur, 0), max(-ur, 0)
+    # the damage not recorded is said so that the line adds up from the parts as they are said: each part is rounded on its own, and the walk's own
+    # figure can lie a point from them (Men v NwAy 12:06: 227 + 99 - 284 = 42 beside "41 of the damage he took": the readability test of 2026-11-29, late night)
+    said = plain + got - g["end"]
+    if not raw and took and abs(said - took) <= UNSEEN_SLACK: took = max(said, 0)      # nought: the parts as said add up, and nothing is said
+    return got, took
+
+
+def _unseen(g):
+    """What the parts of a sum leave over, in a player's words and so that the line adds up by plain arithmetic (the readability test of 2026-11-29, evening:
+    "49 less than the parts give, taken in the order they landed" beside 209 + 518 - 715 = 12 could not be read). The parts are walked in the order they landed
+    (`ledger`): his health never falls under nought and a heal fills him no further than his maximum. Where the walk ends above his health at the end, the
+    replay did not record that much of the damage he took; where damage landed on health the record did not give him and he lived through it (the walk stood
+    at nought and went on), or the walk ends under his health at the end, it did not record that much of the health he got back. With both said:
+    start + healed + given back + health unseen - landed - damage unseen = his health at the end. A death whose walk ends at nought has nothing left over:
+    what the last hit did beyond his health is overkill, not a gap."""
+    got, took = _unseen_parts(g)
+    if not got and not took: return ""
+    return ("; the replay did not record " + " and ".join(([f"{got} of the health he got back (regeneration, a weapon set changed or healing it did not see)"] if got else [])
+                                                          + ([f"{took} of the damage he took"] if took else [])))
+
+
+# The fault lines of a death, by how they begin, and the word the head gives each (R-883). The match report's exporter holds the same table
+# (`tools/report/export.py` MISSED_WORDS): a new kind of fault line is added to both.
+FAULT_LINES = (("Missed Deep Wound:", "Deep Wound removal"), ("Missed Prot:", "prots"), ("Late Prot", "prots"), ("Missed Heal:", "heals"), ("Late Heal", "heals"),
+               ("Missed Interrupt:", "interrupts"), ("Shield set:", "shield set"), ("Trigger Fault:", "trigger fault"), ("Positioning:", "positioning"),
+               ("Cast into a ready interrupt", "cast into an interrupt"))
+_TAIL = "\x00"                                           # where the head's "Missed: ..." goes, until the lines are written
+
+
+def fault_lines(lines):
+    """The fault lines among a death's lines (R-883): what the head names and what a count of the death's faults counts."""
+    return [l for l in lines[1:] if l.startswith(tuple(b for b, _ in FAULT_LINES))]
+
+
+def _head_faults(L):
+    kinds = []
+    for l in fault_lines(L):
+        w = next(w for b, w in FAULT_LINES if l.startswith(b))
+        if w not in kinds: kinds.append(w)
+    L[0] = L[0].replace(_TAIL, " Missed: " + ", ".join(kinds) + "." if kinds else " Nothing missed.")
+    return L
+
+
+def death_lines(d, trig=None):
+    """A death in sentences (R-329), one a line, in the wording of the match report as he settled it on his marks of Men v Crew (2026-11-27, night; R-820)
+    and of RACK v hdm and Men v NwAy (2026-11-28; R-822 to R-827: his own play under "Trigger Fault:", his place under "Positioning:", "Context:", Deep Wound
+    left in the form of the other missed chances with whether its removal would have saved him, what was done for him one line a player with what each
+    prot stopped or blocked, a spell lost to Shame said as that):
+    the head (what killed him, the damage from the first big hit to the death, the damage inside 3 s, what was missed by kind); the sum; on a burst what
+    hurt him before it (R-818); what applied to him at the spike, each only where it applies (the set he held and for how long, and whether a shield would
+    have saved him; enchantment prevention; his monks' disables, R-813; enchantments stripped, R-819); his own play; one line for each missed chance (Missed
+    Prot, Missed Heal, Missed Interrupt, and Late Prot or Late Heal for a cast begun too late to land, R-821: who was available, what was ready, his energy, what it would have done and by when), none ranked (R-713); what was
+    done for him (Success) and what was tried and failed; then what was no fault and why (no monk in range, too fast, a monk's hands full, R-815). No ruling
+    numbers in the words. Times are match times, and seconds are counted from the first big hit."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    nm = lambda s_: s_.replace(" PvP", "")
+    mine = lambda s_: nm(s_[len(d["team"]) + 1:] if s_.startswith(d["team"] + " ") else s_)      # a team mate is said by his role alone
+    ba = lambda v: f"{abs(v)} s {'before' if v < 0 else 'after'}"
+    if d.get("pact"):                                    # R-783: a pact kill is a why of its own; nothing else is read on it
+        return [f"{clk(d['t'])} {d['team']}'s {d['who']} dies as the {d['pact']['by']} dies: he had resurrected the {d['pact']['by']} {round(d['t'] - d['pact']['cast'])} s before (a pact kill)."]
+    sp = d.get("span") or {"dmg": d["dmg"], "s": round(d["t"] - d["first"], 1)}
+    burst = bool(d["spike"] and d.get("hurt"))
+    spike = bool(d["spike"] and not burst)
+    start = "the first big hit" if d["spike"] else "the start of the damage"
+    saved = "saved the spike" if spike else "saved him"
+    # why a save is not told, in the line's own terms ("the sum does not balance" stood beside a Sum that does, once what the replay did not record is said:
+    # Men v Crew 27:20, the readability test of 2026-11-29, night). It is one of two things (`saves`: the walk ends more than WOULD_BALANCE above nought, or
+    # reaches nought well before the death): the replay missed that much of the damage he took, which the Sum says, or by its record he was at nought
+    # before he died, so it missed health he still had
+    # Where the Sum itself names health the replay did not record and no overkill, the line names that health too, so that the two read as one thing (Men v
+    # Crew 27:20: "at nought before the second he died" beside a Sum of "did not record 37 of the health he got back": the test of 2026-11-29, late night)
+    gt_, tk_ = _unseen_parts(d.get("ledger") or {})
+    why_not = (f"the replay did not record {tk_} of the damage he took" if _unseen_parts(d.get("ledger") or {}, raw=True)[1] >= WOULD_BALANCE      # rounded: a walk that ends at 60.4 is not told (BcS's 7 Monk, 2c764dac 11:16)
+               else f"the replay did not record {gt_} of the health he got back, so {EARLY_NOUGHT}" if gt_ and not _overkill(d.get("ledger") or {}) else EARLY_NOUGHT)
+    told = lambda v: f" and {saved}" if v else ", not enough on its own to save him" if v is False else f"; whether that would have saved him is not told: {why_not}"
+    words = {"prot": "prots", "heal": "heals", "interrupt": "interrupts", "deep wound": "Deep Wound removal"}
+    shamed = [trig[i] for i in d.get("shamed") or ()] if trig is not None else []      # a monk's prot or heal on him lost to Shame (R-739)
+    # R-883: the head names every kind of fault line that follows it, his own play and the shield set with the missed chances, so that the head, the rows'
+    # count and the match report's count are one count. It is made from the lines themselves, once they are written (`_head_faults`).
+    tail = "" if d.get("nothing_landed") else _TAIL
+    head = f"{clk(d['t'])} {d['team']}'s {d['who']} dies "
+    if spike: L = [head + f"to a spike: {sp['dmg']} in {sp['s']} s; {d['dmg']} inside 3 s.{tail}"]
+    elif burst: L = [head + f"to a burst on a hurt player: {sp['dmg']} in {sp['s']} s, {_of_health(sp['dmg'], d['hurt'])}; {d['dmg']} inside 3 s.{tail}"]
+    elif d.get("kept"): L = [head + f"with no spike on him, kept at or under {DANGER_HP} health from {clk(d['first'])}: {d['dmg']} landed in those {sp['s']} s.{tail}"]
+    else: L = [head + f"with no spike on him: {d['dmg']} landed between {clk(d['first'])} and his death.{tail}"]
+    if d.get("ledger"): L.append(say_sum(d["ledger"]))
+    if d.get("took"): L.append(f"His death took the {' and the '.join(d['took'])} with it (a pact kill).")
+    if d.get("nothing_landed"): return _head_faults(L + ["No fault: the record does not show what killed him."])
+    for hb in d.get("hurt_before") or ():
+        L.append(f"Hurt before the burst: {hb['amount']} of area damage from {nm(hb['skill'])} cast on the {hb['on']} ({hb['n']} hit{'s' if hb['n'] != 1 else ''}, "
+                 + (f"{hb['from']} to {hb['to']}" if hb['from'] != hb['to'] else f"{hb['from']}") + f" s before {start}).")
+    # what applied to him at the spike: said only where it applies
+    st, stop = d.get("set"), ((d.get("ledger") or {}).get("off_shield") or {}).get("shield_would_stop")
+    if st and not st["shield"] and st.get("has_shield") and stop:      # only where a shield would have stopped something
+        import re
+        lab = re.sub(r" #\d+", "", st["label"]).lower()
+        L.append(f"Shield set: {lab} held for {st.get('held_s')} s of the {st.get('of_s')} s {'spike' if spike else 'burst' if burst else 'it took'}. A shield would have stopped {stop} damage{told(d.get('shield_saves'))}.")
+    if d.get("shroud") and any("Shadow Shroud" in (x.get("barred") or ()) for x in d["no_chance"]):
+        L.append(f"Enchantment Prevention: Shadow Shroud was on him from {d['shroud'][0]} s to {d['shroud'][1]} s after {start}; no prot fault.")
+    said = set()                                         # (monk, hex or disabling skill) said on the Disables line: not said again as "No fault"
+    for q in d.get("monks") or ():
+        sp_ = q.get("spans") or {}
+        span = lambda k: f" from {sp_[k][0]} s to {sp_[k][1]} s" if k in sp_ else ""
+        P = ([f"was knocked down ({nm(q['down'][1])}) {ba(q['down'][0])} {start}"] if q.get("down") else []) + (["was Dazed"] if q.get("dazed") else []) \
+            + [f"had {h_}{span(h_)}" for h_ in q.get("hexed") or ()] + [f"had {', '.join(nm(k) for k in sk)} disabled by {by}{span(by)}" for by, sk in q.get("disabled") or ()] \
+            + ([f"had an unknown spell disabled by {q['thief'][0]} at {q['thief'][1]} s; returns at {q['thief'][2]} s"] if q.get("thief") else [])
+        said |= {(q["who"], k) for k in list(q.get("hexed") or ()) + [by for by, _ in q.get("disabled") or ()]}
+        L.append(f"Disables: {q['who']} " + "; ".join(P) + ". No fault.")
+    # the other team's player is said with his team, as on the trigger line ("Enemy good play: the Mesmer put the Shadow Shroud on him" on the death of Men's
+    # Mesmer read as the dying player: the readability test of 2026-11-29, evening)
+    foe_ = lambda r: f"{d['by']}'s {r}" if d.get("by") else f"the enemy's {r}"
+    gp = [f"{foe_(by) if by else 'an enemy'} stopped {mk}'s {sk}" + (f" with {w}" if w else "") + f" {ba(at)} {start}" for by, w, mk, sk, at in d.get("good") or ()] \
+         + [f"{foe_(q['down_by'])} knocked down {q['who']} ({nm(q['down'][1])}) {ba(q['down'][0])} {start}" for q in d.get("monks") or () if q.get("down") and q.get("down_by")]
+    if d.get("shroud"):                                  # R-849: kept by name, the attack's good play (no enchantment could be cast on him while it was on)
+        who_ = foe_(d["shroud_by"]) if d.get("shroud_by") else "an enemy"
+        gp.append(f"{who_} put the Shadow Shroud on him" if any("Shadow Shroud" in (x.get("barred") or ()) for x in d["no_chance"])      # its seconds are on the line above
+                  else f"{who_}'s Shadow Shroud was on him from {d['shroud'][0]} s to {d['shroud'][1]} s after {start}: no enchantment could be cast on him")
+    if gp: L.append("Enemy good play: " + "; ".join(gp) + ".")      # R-836: the attack's credit, apart from our faults (Rule 18)
+    for q in d.get("stripped") or ():
+        w = q.get("would")
+        L.append(f"Stripped: {nm(q['skill'])} took {nm(q['enchantment'])} off him {ba(q['at'])} {start}"
+                 + ("" if not q.get("prot") else "; what it would have stopped is not read" if not w else f"; it would have stopped {w['stopped']} damage" + (f" and healed {w['healed']}" if w.get("healed") else "") + told(w.get("lives"))) + ".")
+    # his own play, each on a line of its own and under its own label (his marks of Men v NwAy): a trigger he walked into is a Trigger Fault (or Context
+    # where it is none: a monk casting through Backfire, a spell lost to a Shame that landed as he began it), where he stood is Positioning, crits while
+    # moving are Context
+    for s_ in d.get("stance") or ():
+        L.append(("Trigger Fault: " if s_["fault"] else "Context: ") + "he had " + stance_words(s_)
+                 + ("." if s_["fault"] else " (against attacks it blocks more than it adds)." if "spells" in s_ else " (it cannot be dropped at will)."))
+    for w in ([trig[i] for i in d.get("walked") or ()] if trig is not None else []) + shamed:
+        if w["kind"] == "shame" and not w.get("fault", True): continue      # no fault: said where the cast is, under "Attempted, failed"
+        L.append(("Trigger Fault: " if w.get("fault", True) else "Context: ") + say_trigger(w, plain=True, foe=d.get("by")))
+    pa, fo, cm = d.get("place"), d.get("followed"), d.get("crits_moving")
+    if POSITIONS_PAUSED: pa = fo = None                   # R-834
+    if pa and pa.get("too_deep"):
+        L.append(f"Positioning: {d['who']} is {pa['past']} past his own front line (the {pa['front']}, his most forward team mate)"
+                 + (f", his nearest monk {pa['monk']} away." if pa.get("monk") is not None else ", no monk of his alive."))
+    if fo: L.append(f"Positioning: {d['who']} had followed the {fo['who']}, who was too deep ({fo['past']} past the rest of the front line): he stood {fo['monk_past']} past it himself, {fo['dist']} from him.")
+    if cm: L.append(f"Context: {cm['n']} critical melee hit{'s' if cm['n'] != 1 else ''} for {cm['amount']} landed on him while he was moving.")
+    # gvg.report's energy model gives the least and the most he can have had: one figure where they are one, "between" where they are not ("(56 to 56)" read
+    # as an unexplained pair: the readability test of 2026-11-29, afternoon)
+    energy = lambda x: ("his energy not known" if not x.get("energy") else f"sufficient energy ({x['energy'][0]})" if x["energy"][0] == x["energy"][1]
+                        else f"sufficient energy (between {x['energy'][0]} and {x['energy'][1]})")
+    self_ = lambda w: f"{w} himself" if w == d["who"] else w      # the dying player's own chance is said as his own
+    def removal(x, k):                                     # one removal of a monk's: what taking Deep Wound off would have given back and healed, and whether and by when it would have saved him
+        v = (x.get("save") or {}).get(k)
+        if v is None: return f"{nm(k)} would have given back {x['gives']} health; whether that would have saved him is not told: the sum of this death is not read"
+        w = ((f"{nm(k)} would have given back {v['gives']} health" if v["gives"] else f"{nm(k)} would have landed before the Deep Wound did")
+             + (f" and stopped {v['stopped']} damage" if v.get("stopped") else "") + (f" and healed for {v['healed']}" if v.get("healed") else ""))
+        if v["lives"]: return w + f" and {saved} if cast within {v['by']} s of {start}"
+        if v["lives"] is False: return w + ", not enough on its own to save him" + (f" ({v['short']} short)" if v.get("short") else "")
+        return w + "; whether that would have saved him is not told: " + ("its prot is not read here" if v.get("unread") else why_not)
+    for x in (x for x in d["faults"] if x["kind"] == "deep wound"):
+        L.append(f"Missed Deep Wound: Deep Wound stayed until death, with {mine(x['by'])} available to cast, {', '.join(nm(k) for k in x['skills'])} ready, in range, {energy(x)}. "
+                 + "; ".join(removal(x, k) for k in x["skills"][:SHOWN_PER_MONK]) + ".")
+    def would(x, k):                                       # one skill of a missed prot or heal: what it would have done, and whether and by when it would have saved him
+        v, am = (x.get("save") or {}).get(k), (x.get("amounts") or {}).get(k)
+        if v is None:
+            if x["kind"] == "prot": return f"{nm(k)}: " + ("no rule for it, not read" if am is None else "not read, " + ("no rank is known for it" if "rank" in am else "his health is not in the replay here"))
+            return f"{nm(k)}: what it would have healed is not measured"
+        a_ = v["amount"]
+        does = " and ".join(([f"stopped {a_['stopped']} damage"] if a_.get("stopped") or (not a_.get("healed") and "after" not in a_) else []) + ([f"healed {a_['healed']}"] if a_.get("healed") else []))
+        w = f"{nm(k)} would have {does or 'healed nothing before he died'}"
+        if a_.get("later"):                                # a heal that comes as its enchantment ends counts only inside the window; one that something must set off, never
+            w += f" (its own heal of {a_['later']} comes {a_['after']:g} s after the cast, after his death)" if a_.get("after") else f" with the cast (its own healing, {a_['later']} a cast on average, comes only as he attacks or casts)"
+        if x["kind"] == "prot" and am and am.get("usual"): w += f" (at the usual rank, {am['rank']})"
+        if v["lives"]: return w + f" and {saved} if cast within {v['by']} s of {start}"
+        if v["lives"] is False: return w + ", not enough on its own to save him" + (f" ({v['short']} short)" if v.get("short") else "")
+        return w + f"; whether that would have saved him is not told: {why_not}"
+    for kind in ("prot", "heal"):
+        for x in (x for x in d["faults"] if x["kind"] == kind):
+            me, e_ = mine(x["by"]) + (" himself" if x.get("self") else ""), energy(x)
+            sk = ", ".join(nm(k) for k in x["skills"])
+            if "too_late" in x:                            # the cast he began too late; ready then: that skill, and what else of the kind he had (his mark on RACK v hdm, 6:15)
+                bg = nm(x.get("began") or x["skills"][0])
+                h_ = (f"Late {kind.capitalize()}: {me} started {bg} {round(d['t'] - d['first'] - x['too_late'], 1)} s before he died, too late to land; he had "
+                      + ("it" if [nm(k) for k in x["skills"]] == [bg] else sk) + f" ready {x['at']} s after {start}, {e_}.")
+            else: h_ = f"Missed {kind.capitalize()}: {me} available to cast, {sk} ready, {e_}."
+            L.append(h_ + " " + "; ".join(would(x, k) for k in x["skills"]) + ".")
+    X = [x for x in d["faults"] if x["kind"] == "interrupt"]
+    if X:                                                  # the interrupts thrown and missed, each said once; then those ready and not thrown; one interrupt stops one skill
+        went, held = collections.Counter({nm(k): v for k, v in (d.get("spike_casts") or {}).items()}) or collections.Counter(nm(x["skill"]) for x in X), collections.OrderedDict()
+        for x in X:
+            if x.get("tried"): continue
+            for who_, what in x["by"]:
+                if nm(what) not in held.setdefault(mine(who_), []): held[mine(who_)].append(nm(what))
+        I = [f"{self_(mine(w))} threw {nm(v)} at {nm(x['skill'])} and missed" for x in X if x.get("tried") for w, v in x["by"]]
+        I += [f"{self_(w)} available to cast, {'/'.join(v)} ready, sufficient energy" for w, v in held.items()]
+        best = max((x for x in X if x.get("amount")), key=lambda x: x["amount"]["damage"], default=None)
+        L.append("Missed Interrupt: " + "; ".join(I) + f". {sum(went.values())} spike skill{'s' if sum(went.values()) != 1 else ''} cast ({'; '.join(f'{v}x {k}' for k, v in went.items())})."
+                 + ("" if best is None else f" Interrupt on 1 {nm(best['skill'])} would have prevented {best['amount']['damage']} damage{told(best.get('saves'))}."))
+    if d.get("caught"): L.append("Cast into a ready interrupt inside this kill attempt: " + " ".join(say_caught(c, plain=True) for c in d["caught"]))
+    # what was done for him, one line a player (his mark on Men v NwAy, 9:20). A heal with what the replay records for that cast, the heal that comes as its
+    # enchantment ends counted in; a prot with what gvg.report's recap of the death credits that player's skill: what it stopped and the attacks it
+    # blocked, said once, after his last cast of it (the recap gives one figure a skill, not one a cast). Where the recap credits a prot that blocks with
+    # nothing, it blocked nothing; a prot that takes a share off every hit (Aura of Faith), which the recaps never credit, is said by its own rule
+    rec = (d.get("ledger") or {}).get("stopped")
+    stop = {(mine(b_[0]), nm(b_[1])): (b_[2], b_[3] if len(b_) > 3 else 0) for b_ in ((rec or {}).get("by") or ()) if b_[1]}
+    by_p, last = collections.OrderedDict(), {}
+    for i, c in enumerate(d.get("landed") or ()):
+        by_p.setdefault(c["who"], []).append((i, c)); last[(c["who"], nm(c["skill"]))] = i
+    count = collections.Counter((c["who"], nm(c["skill"])) for c in d.get("landed") or ())
+    for who_, C in by_p.items():
+        P_ = []
+        for i, c in C:
+            key = (who_, nm(c["skill"]))
+            w = f"{who_} cast {nm(c['skill'])} " + ("during the spike window" if c["at"] >= 0 and d["spike"] else f"{ba(c['at'])} {start}") + (f", healing for {c['healed']}" if c.get("healed") else "")
+            if c["kind"] == "prot" and last[key] == i:
+                amt, blk = stop.get(key, (0, 0))
+                both = f" (his {count[key]} casts of it together)" if count[key] > 1 else ""
+                if amt or blk: w += ", " + " and ".join(([f"stopping {amt}"] if amt else []) + ([f"blocking {blk} attack{'s' if blk != 1 else ''}"] if blk else [])) + both
+                elif (c.get("did") or {}).get("stopped"): w += f", stopping about {c['did']['stopped']} by its own rule ({c['did']['share']}% off what landed while it was up" + (", at the usual rank" if c["did"].get("usual") else "") + ")"
+                elif c.get("did"): w += ", stopping nothing: nothing landed on him while it was up"
+                elif c.get("blocks") and rec is not None and "by" in rec: w += ", blocking nothing" + both
+            P_.append(w + ".")
+        L.append("Success: " + " ".join(P_))
+    for who_, what, skill in d.get("interrupted") or (): L.append(f"Success: {mine(who_)} interrupted {nm(skill)} with {nm(what)}.")
+    if d.get("begun"):                                     # a cast the interrupt record gives to Shame is said as lost to Shame, not as interrupted (his mark on RACK v hdm, 6:28)
+        lost = lambda n_, d_: next((w for w in shamed + ([trig[i] for i in d.get("walked") or ()] if trig is not None else []) if w["kind"] == "shame" and w["skill"] == nm(n_) and abs(d["first"] + d_ - w["began"]) <= .15), None)
+        how = lambda n_, d_, o_: o_ if o_ != "interrupted" or lost(n_, d_) is None else "lost to Shame" + ("" if lost(n_, d_).get("fault", True) else f", which landed {lost(n_, d_)['seen']} s before it failed: no time to cancel")
+        # a cast already said on a "Late Prot" or "Late Heal" line (begun too late to land, R-821) is not said a second time here (the readability test of
+        # 2026-11-28: one late Blessed Light on two lines read as two casts)
+        late = [(x["kind"], nm(x.get("began") or x["skills"][0]), x["too_late"]) for x in d["faults"] if "too_late" in x]
+        B_ = [b for b in d["begun"] if not any(b[0] == k_ and nm(b[1]) == n_ and abs(b[2] - u_) <= .15 for k_, n_, u_ in late)]
+        if B_: L.append("Attempted, failed: " + "; ".join(f"{'an' if nm(n_)[:1] in 'AEIOU' else 'a'} {nm(n_)} begun {ba(d_)} {start} ({how(n_, d_, o_)})" for _k, n_, d_, o_ in B_) + ".")
+    # what was no fault, and why (R-815): no monk in range before all else, then too fast, then each monk's own reason
+    if not d.get("in_reach") and "in_reach" in d and not any(x.get("self") for x in d["faults"]) and not d["no_chance"]:
+        L.append("No fault: no monk in range" + (f" (the nearest, {d['nearest'][0]}, at {d['nearest'][1]:,})." if d.get("nearest") else "."))
+    elif d.get("too_fast"):
+        nt = [x["no_time"] for x in d["no_chance"]]
+        L.append(f"No fault: too fast. The damage landed {_over(nt[0]['had'])}; the fastest save needed {min(v['need'] for v in nt)} s to see the hit and cast.")
+    else:
+        seen, fast = collections.OrderedDict(), {}       # fast: {monk: (the seconds the damage landed over, the least his fastest save needed)}
+        for x in d["no_chance"]:
+            by = mine(x["by"])
+            if x.get("busy_on"): k = f"{by} was busy on {mine(x['busy_on'])}, who was under pressure"
+            elif x.get("spiked"): k = f"{by} was himself under a spike"
+            elif x.get("pressed"): k = f"{by} was himself under pressure"
+            elif x.get("barred"):
+                if "Shadow Shroud" in x["barred"] or all((by, h_) in said for h_ in x["barred"]): continue      # said on the lines above
+                k = f"{by} could not cast through {', '.join(x['barred'])}"
+            elif x.get("disabled"):
+                if all((by, h_) in said for h_ in x["disabled"]): continue
+                k = f"{by}'s {', '.join(nm(v) for v in x['skills'])} disabled by {', '.join(x['disabled'])}"
+            elif x.get("no_time"):
+                v = x["no_time"]
+                k = (by, "fast" if v["why"] == "fast" else f"he was casting {nm(v['casting'])}" + (f" on the {mine(v['on'])}" if v.get("on") and mine(v["on"]) != by else "") + " as it began and could not land a cast before the death", v)
+                seen.setdefault(k[:2], []).extend(nm(n_) for n_ in x["skills"] if nm(n_) not in seen.get(k[:2], []))
+                if v["why"] == "fast" and v.get("had") is not None and v.get("need") is not None: fast[by] = (v["had"], min(v["need"], fast.get(by, (0, v["need"]))[1]))
+                continue
+            else: k = f"{by} was out of energy"
+            seen.setdefault(k, None)
+        for k, v in seen.items():
+            # "too fast" with its seconds, as the line for the whole death gives them (Men v Crew 2:04: a burst of 0.5 s "too fast for them" beside other rows'
+            # "the fastest save needed 0.45 s": the monk's own fastest save needed more than the 0.5 s; the readability test of 2026-11-29, evening)
+            secs = f" (the damage landed {_over(fast[k[0]][0])}; his fastest save needed {fast[k[0]][1]} s to see the hit and cast)" if k[1] == "fast" and k[0] in fast else ""
+            if isinstance(k, tuple): L.append(f"No fault: {k[0]}'s {', '.join(v[:3])}, in range and ready: " + (f"too fast for {'it' if len(v) == 1 else 'them'}{secs}" if k[1] == "fast" else k[1]) + ".")
+            else: L.append(f"No fault: {k}.")
+    # a Sum that ends in overkill beside a line that says he was at nought before he died: the Sum says the same thing (the parts run out early, so what
+    # went past nought is not the last hit's excess alone)
+    if any(EARLY_NOUGHT in l for l in L):
+        import re
+        L = [re.sub(r"; the last damage went (\d+) past nought \(overkill\)", r"; these parts come to \1 under nought and reach it before the second he died: the replay missed health he still had", l) if l.startswith("Sum:") else l for l in L]
+        # ... and a Sum that names neither that nor health not recorded (the walk stood at nought, not under it: Fun's 8 Monk, 94d74d87 7:28) says it too
+        L = [l + " By these parts he is at nought before the second he died: the replay missed health he still had."
+             if l.startswith("Sum:") and "reach it before the second he died" not in l and "of the health he got back" not in l else l for l in L]
+    # a Sum with parts the replay did not record carries no overkill, so a reader had no figure to check its "saved" and "not enough" against (RACK v hdm
+    # 5:20, 6:15, 7:07: the readability test of 2026-11-29, late night). The Sum says where the parts in the record leave him, which is what `saves`,
+    # `prot_would` and `interrupt_saves` count against: under nought, a save had to make up more than that; at or above nought (the damage that killed
+    # him is not all in the record), it has to leave him with more at the end; and either way keep him above nought from the second it lands (a walk can
+    # go under nought in its last third of a second and come back: hook's Warrior, d93289f2 9:43, where 17 stopped is not enough beside "9 above
+    # nought"; a prot's gain can be lost to a later heal that no longer fits: Apes's 8 Monk, ce2082b0 16:36). Only where a verdict is told on the death.
+    g = d.get("ledger") or {}
+    if g.get("start") is not None and g.get("end") == 0 and _unseen(g) and not _overkill(g):
+        import re
+        if any(re.search(r"and saved (the spike|him)|not enough on its own to save him", l) for l in L[2:]):
+            p_ = g["start"] + (g.get("healed") or 0) + (g.get("deep_wound_back") or 0) - g["landed"]
+            way = "and above nought from the second it lands"
+            say = (f" On the parts it did record he ends {-p_} under nought: a save had to make up more than {-p_}, and keep him above nought from the second it lands." if p_ < 0
+                   else f" On the parts it did record he ends at nought with nothing to spare: a save is counted where it leaves him with more at the end, {way}."
+                   if p_ <= UNSEEN_SLACK                # a point or two is rounding (the parts are rounded one by one)
+                   else f" On the parts it did record he ends {p_} above nought, so what killed him is not all in the record: a save is counted where it "
+                        f"leaves him with more than that at the end, {way}.")
+            L = [l + say if l.startswith("Sum:") else l for l in L]
+    return _head_faults(L)
+
+
+def say_faults(p, x, D, teams, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None):
+    """The faults of a play in sentences (stage X4): the deaths of the team making the play with the checked chances it missed, then the enemy's apart (scored
+    the same way, never a fix, R-299), each with its replay time; then the two measures that come close to the outcome itself, said as context and never as a
+    fault (`spike_kill_share`, `dmg`). x is the play's execution record, D the match's deaths (`deaths`). None where the play has no record."""
+    if x is None or "deaths" not in x: return None
+    foe = next((t for t in teams if t != p["team"]), "the enemy")
+    def side(sd, name):
+        L = [D[i] for i in x["deaths"][sd]]
+        if not L: return f"{name}: nobody of its players in this play died, so no fault is listed (R-714)."
+        n = sum(len(d["faults"]) for d in L)
+        return f"{name}: {len(L)} death{'s' if len(L) != 1 else ''}, {n} missed chance{'s' if n != 1 else ''}. " + " ".join(say_death(d, TRG) for d in L)
+    ctx = []
+    for sd, name in (("own", p["team"]), ("their", foe)):
+        v = x.get(sd)
+        if not v: continue
+        k, dm = v.get("spike_kill_share"), v.get("dmg")
+        ctx.append(f"{name} " + ("made no spike" if k is None else f"killed with {100 * k:.0f}% of its spikes") + ("" if dm is None else f" and did {dm:.0f} damage a living player a 10 s"))
+    def attack(sd, name):                                  # the spikes that did not kill, with the strip missed (R-729, R-744, R-714)
+        L = [FL[i] for i in (x.get("fails") or {}).get(sd, ())] if FL is not None else []
+        if not L: return ""
+        W = [d for d in L if d["faults"] or d["late"]]
+        has = lambda d, k: any(x["kind"] == k for x in d["faults"])
+        return (f" {name}'s spikes that did not kill: {len(L)}, {sum(1 for d in L if has(d, 'strip'))} with a strip missed (a fault by his ruling, R-744)"
+                + f", {sum(1 for d in L if 'strip' in d['taken'])} with the strip in time, {sum(1 for d in L if has(d, 'let through'))} with a prot or heal let through, an interrupt ready (R-850)."
+                + (" " + " ".join(say_fail(d) for d in W) if W else ""))
+    def threw(sd, name):                                   # R-841: the spikes thrown, said on the play's row: how many, how many landed too little to be a kill
+        L = [THR[i] for i in (x.get("thrown") or {}).get(sd, ())] if THR is not None else []      # attempt (no other line of the row holds those), and each one that met Aegis
+        if not L: return ""
+        A = [r for r in L if r.get("aegis")]
+        return (f" {name}'s spikes thrown (R-837): {len(L)}, {sum(1 for r in L if not r['attempt'])} of them landing too little to be a kill attempt"
+                + f", {len(A)} into Aegis." + (" " + " ".join(say_thrown(r) for r in A[:6]) + (f" And {len(A) - 6} more." if len(A) > 6 else "") if A else ""))
+    def play_level(sd, name):                              # faults tied to no kill attempt, always listed on the play's row by kind, with their count (R-745)
+        out = ""                                           # a cast caught is a fault only at a death (R-789) and is said on that death (`death_lines`); the rest is context (`caught_by_player`)
+        obj = x.get("objective") if sd == "own" else {"offence": "defence", "defence": "offence"}.get(x.get("objective"))
+        W = [TRG[i] for i in (x.get("walked") or {}).get(sd, ())] if TRG is not None else []
+        for k in TRIGGER_SAY:                              # stage 3: by kind, each with its count and amount (R-745)
+            K = [w for w in W if w["kind"] == k]
+            if not K: continue
+            n, amt = sum(w.get("n", 1) for w in K), sum(w.get("amount") or 0 for w in K)
+            out += f" {name}, {TRIGGER_SAY[k]}: {n}" + (f", {amt} damage" if amt else "") + ". " + " ".join(say_trigger(w, obj) for w in K)
+        Bl = [BAL[i] for i in (x.get("balled") or {}).get(sd, ())] if BAL is not None else []
+        for reach, words in (("adjacent", "more than one player hit by one adjacent-damage cast (R-722)"), ("nearby", "more than one player hit by one cast that reaches nearby foes (R-787)"),
+                             ("in the area", "more than one player hit by one cast that reaches foes in the area (R-787)")):
+            K = [b for b in Bl if b["reach"] == reach]
+            if K: out += f" {name}, {words}: {len(K)}, {sum(b['amount'] for b in K)} damage on the players beyond the target. " + " ".join(say_balled(b) for b in K[:6]) + (f" And {len(K) - 6} more." if len(K) > 6 else "")
+        Ps = [POS[i] for i in (x.get("positions") or {}).get(sd, ())] if POS is not None else []
+        for k in POSITION_SAY:                             # stage 5: by kind, each with its count and amount (R-745): seconds for Flail lock, damage for the others
+            K = [w for w in Ps if w["kind"] == k]
+            if not K: continue
+            amt = f"{round(sum(w['s'] for w in K), 1)} s" if k == "flail" else f"{sum(w['n'] for w in K)} hit{'s' if sum(w['n'] for w in K) != 1 else ''}, {sum(w['amount'] for w in K)} damage"
+            out += f" {name}, {POSITION_SAY[k]}: {len(K)}, {amt}. " + " ".join(say_position(w) for w in K[:6]) + (f" And {len(K) - 6} more." if len(K) > 6 else "")
+        return out
+    # question 3 (R-732): where the play's job is to kill, every kill attempt it made over the whole play, each with its sum and the enemy's credit apart (R-733)
+    q3 = ""
+    if asks_q3(p, x) and ATT is not None and PRS is not None and "attempts" in x:
+        q3 = " " + say_q3(p["team"], foe, [ATT[i] for i in x["attempts"]["own"]], [PRS[i] for i in x["pressure"]["own"]], p["t0"], p["t0"] + x["s"], FL, brief=True)
+    return (side("own", p["team"]) + attack("own", p["team"]) + threw("own", p["team"]) + play_level("own", p["team"]) + q3
+            + " Apart, the enemy it met (never a fix, R-299): " + side("their", foe) + attack("their", foe) + threw("their", foe) + play_level("their", foe)
+            + (" Context, not a fault: " + "; ".join(ctx) + "." if ctx else ""))
+
+
+def asks_q3(p, x):
+    """Is question 3 asked of this play (why a team that should have killed did not)? Where its job is to kill (`objective`, R-709), and on every numbers
+    advantage from the side that has it, whatever the call it made there (R-732: the window is the whole numbers advantage; R-557: a team up on numbers
+    keeps trying to kill)."""
+    return x.get("objective") == "offence" or (p.get("play") == "numbers" and p.get("numbers_side") in ("up", "strong side", "after a wipe"))
+
+
+def say_q3(team, foe, A, P, t0, t1, FL=None, brief=False):
+    """Question 3 in sentences (R-732: why a team that should have killed did not, read over the whole numbers advantage, attempt by attempt): every kill
+    attempt of `team` in [t0, t1], spikes (A) and pressure attempts (P), then each one that did not kill with its sum (R-734), the attack's ruled misses and
+    the enemy's credit apart (R-733). A pressure attempt that only carries a spike on (`after_spike`) is that spike's and is not counted again. FL: the
+    match's failed spikes (`fails`), whose sentences carry the strip missed."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    P = [q for q in P if q.get("after_spike") is None]
+    n, k = len(A) + len(P), sum(1 for r in A + P if r["killed"])
+    tg = len({r["id"] for r in A + P})
+    if not n: return f"Question 3 (R-732), {clk(t0)} to {clk(t1)}: {team} made no kill attempt: no spike (400 on one player inside 3 s, or most of a hurt player's health) and nobody of {foe} kept in danger."
+    L = [f"Question 3 (R-732), {clk(t0)} to {clk(t1)}: {team} made {n} kill attempt{'s' if n != 1 else ''} on {tg} player{'s' if tg != 1 else ''} ({len(A)} spike{'s' if len(A) != 1 else ''}, "
+         f"{len(P)} time{'s' if len(P) != 1 else ''} a player kept in danger), {k} killed."]
+    by_t = {(d["t"], d["id"]): d for d in FL or ()}
+    for r in sorted(A + P, key=lambda r: r["t"]):
+        if brief and r.get("kind") != "pressure" and not r["killed"]:        # said in full beside it already: the time, the target and the sum only
+            L.append(f"{clk(r['t'])} spike on the {r['target']}, he lived. " + say_ledger(r.get("ledger")) + " " + say_credit(credit(r), foe))
+        elif r["killed"]: L.append(f"{clk(r['t'])} the {r['target']} dies ({'spike' if r.get('kind') != 'pressure' else 'kept in danger'}). " + say_ledger(r.get("ledger")))
+        elif r.get("kind") == "pressure": L.append(say_pressure(r) + " " + say_credit(credit(r), foe))
+        else: L.append(say_fail(by_t[(r["t"], r["id"])]) if (r["t"], r["id"]) in by_t else say_attempt(r))
+    return " ".join(x.strip() for x in L if x)
+
+
+def say_even(row, ATT, PRS, FL=None):
+    """An even 8v8's row in sentences (R-731): both teams read as trying to kill, each by question 3."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    a, b = row["teams"]
+    k = row.get("n", 8)
+    L = [f"{clk(row['t0'])} to {clk(row['t1'])}, an even {k}v{k} with no other job ({row['s']} s; execution only, no decision, R-731" + (", R-781" if k != 8 else "") + "): both teams are read as trying to kill."]
+    for team, foe in ((a, b), (b, a)):
+        sd = row["sides"][team]
+        L.append(say_q3(team, foe, [ATT[i] for i in sd.get("attempts", ())], [PRS[i] for i in sd.get("pressure", ())], row["t0"], row["t1"], FL))
+    return "\n".join(L)
+
+
+def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None):
+    """{play id: its execution record} for the plays of one match (kept beside the plays; no play reads it). With the match's deaths (`deaths`), each record
+    carries `deaths`: for the play's own players and for the enemy players it met, which deaths fell inside the play (their places in the deaths record), so
+    the faults are said on the play (stage X4). With the kill attempts (`attempts`, `pressure`), each carries `attempts` and `pressure` the same way: the
+    attempts its own players made on the enemy it met and those made on them, over the whole play, so that question 3 is read attempt by attempt (R-732).
+    With the spikes thrown (`thrown`, R-837), `thrown` the same way (R-841: said on the play's row)."""
+    E, out = E or Exec(M, rid), {}
+    for p in plays:
+        r = E.play(p)
+        if r is None: continue
+        if D is not None:
+            X, Y, t0, t1 = E.players(p)
+            r["deaths"] = {"own": [i for i, d in enumerate(D) if d["id"] in X and t0 <= d["t"] <= t1], "their": [i for i, d in enumerate(D) if d["id"] in Y and t0 <= d["t"] <= t1]}
+        if FL is not None or CT is not None:               # the spikes that did not kill and the casts caught inside the play, as places in `fails` and `caught` (stage 1 of the catalogue)
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys, tm = set(X), set(Y), p["tm"]
+            if FL is not None: r["fails"] = {"own": [i for i, d in enumerate(FL) if d["tm"] == tm and d["id"] in Ys and t0 <= d["t"] <= t1],
+                                             "their": [i for i, d in enumerate(FL) if d["tm"] == 3 - tm and d["id"] in Xs and t0 <= d["t"] <= t1]}
+            if CT is not None: r["caught"] = {"own": [i for i, c in enumerate(CT) if c["fault"] and c["id"] in Xs and t0 <= c["t"] <= t1],       # the faults alone (R-789): `deaths` has set them
+                                              "their": [i for i, c in enumerate(CT) if c["fault"] and c["id"] in Ys and t0 <= c["t"] <= t1]}
+        for key, L_ in (("attempts", ATT), ("pressure", PRS), ("thrown", THR)):      # `thrown` (R-841): the spikes thrown inside the play, said on its row
+            if L_ is None: continue
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys, tm = set(X), set(Y), p["tm"]
+            r[key] = {"own": [i for i, a_ in enumerate(L_) if a_["tm"] == tm and a_["id"] in Ys and t0 <= a_["t"] <= t1],
+                      "their": [i for i, a_ in enumerate(L_) if a_["tm"] == 3 - tm and a_["id"] in Xs and t0 <= a_["t"] <= t1]}
+        if TRG is not None or BAL is not None:             # stage 3: the triggers walked into and the balling inside the play, as places in `triggers` and `balled` (R-745)
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            if TRG is not None: r["walked"] = {"own": [i for i, x in enumerate(TRG) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(TRG) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+            if BAL is not None: r["balled"] = {"own": [i for i, x in enumerate(BAL) if set(x["ids"]) <= Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(BAL) if set(x["ids"]) <= Ys and t0 <= x["t"] <= t1]}
+        if POS is not None:                                # stage 5: Flail lock, standing in area damage and should have kited inside the play, as places in `positions` (R-745)
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            r["positions"] = {"own": [i for i, x in enumerate(POS) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(POS) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        out[p["id"]] = r
+    return out
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a: print(__doc__); sys.exit()
+    from replaylib import Match
+    from state import GameState
+    if a[0] == "deaths":                                  # python3 execution.py deaths <report id> [m:ss]: every death with the checked chances missed (stage X4)
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 else 0
+        E_ = Exec(M, a[1])
+        A_ = attempts(E_); P_ = pressure(E_, A_); T_ = triggers(E_)
+        tagged_parts(E_, A_, P_, T_); position_parts(E_, A_, P_, positions(E_))
+        for d in deaths(E_, A_, P_, T_):
+            if d["t"] >= frm: print(say_death(d, T_) + "\n")
+        sys.exit()
+    if a[0] in ("fails", "caught"):                       # python3 execution.py fails|caught <report id> [m:ss]: the spikes that did not kill with the strip missed; the casts into a ready interrupt (R-743)
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 else 0
+        E_ = Exec(M, a[1])
+        A_ = attempts(E_); T_ = triggers(E_)
+        P_ = pressure(E_, A_)
+        tagged_parts(E_, A_, P_, T_); position_parts(E_, A_, P_, positions(E_))
+        if a[0] == "caught":                               # the faults at a death are set by `deaths` (R-789); then every player's count, the context for the report
+            deaths(E_, A_, P_, T_)
+            for r in caught_by_player(E_.caught()): print(f"{r['team']} {r['who']}{' (backline monk)' if r['monk'] else ''}: {r['n']} caught, {r['at_deaths']} at a death; " + ", ".join(f"{k} {v}" for k, v in r["skills"].items()))
+            print()
+        for d in (fails(E_, A_) if a[0] == "fails" else E_.caught()):
+            if d["t"] >= frm: print((say_fail(d, T_) if a[0] == "fails" else say_caught(d)) + "\n")
+        sys.exit()
+    if a[0] in ("pressure", "even"):                     # python3 execution.py pressure|even <report id> [m:ss]: the pressure attempts (R-741, R-749); the even 8v8s' rows (R-731)
+        import moments, jobs
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 else 0
+        E_ = Exec(M, a[1])
+        A_ = attempts(E_); P_ = pressure(E_, A_); T_ = triggers(E_)
+        tagged_parts(E_, A_, P_, T_); position_parts(E_, A_, P_, positions(E_))
+        if a[0] == "pressure":
+            for r in P_:
+                if r["t"] >= frm: print(say_pressure(r, T_) + "\n")
+        else:
+            FL_ = fails(E_, A_)
+            for row in even_rows(E_, jobs.plays(M, M.records()), A_, P_, deaths(E_, A_, P_, T_), FL_, E_.caught()):
+                if row["t1"] >= frm: print(say_even(row, A_, P_, FL_) + "\n")
+        sys.exit()
+    if a[0] == "attempts":                                # python3 execution.py attempts <report id> [m:ss]
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 else 0
+        E_ = Exec(M, a[1])
+        A_ = attempts(E_); T_ = triggers(E_)
+        P_ = pressure(E_, A_)
+        tagged_parts(E_, A_, P_, T_); position_parts(E_, A_, P_, positions(E_))
+        for r in A_:
+            if r["t"] < frm: continue
+            print(say_attempt(r, T_) + "\n")
+        sys.exit()
+    if a[0] == "positions":                              # python3 execution.py positions <report id> [m:ss]: Flail lock, standing in area damage, should have kited; then each attempt's place (stage 5)
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 else 0
+        E_ = Exec(M, a[1])
+        A_ = attempts(E_); P_ = pressure(E_, A_); Q_ = positions(E_)
+        position_parts(E_, A_, P_, Q_)
+        for r in Q_:
+            if r["t"] >= frm: print(r["team"], say_position(r))
+        print()
+        for r in sorted(A_ + P_, key=lambda r: r["t"]):
+            w = say_place(r)
+            if r["t"] >= frm and w: print(f"{int(r['t'] // 60)}:{int(r['t'] % 60):02d} {r['team']} on the {r['target']} ({'spike' if r.get('kind') != 'pressure' else 'kept in danger'}, {'killed' if r['killed'] else 'he lived'}): {w}")
+        sys.exit()
+    if a[0] == "thrown":                                  # python3 execution.py thrown <report id> [m:ss] [aegis]: the spikes thrown (R-837); with "aegis", only those into Aegis
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 and ":" in a[2] else 0
+        E_ = Exec(M, a[1])
+        T_ = thrown(E_, attempts(E_))
+        print(f"{len(T_)} spikes thrown; {sum(1 for r in T_ if r['attempt'])} landed as a spike; {sum(1 for r in T_ if r['aegis'])} into Aegis; {sum(1 for r in T_ if r['killed'])} killed")
+        for r in T_:
+            if r["t"] >= frm and ("aegis" not in a or r["aegis"]): print(say_thrown(r))
+        sys.exit()
+    if a[0] in ("triggers", "balled"):                   # python3 execution.py triggers|balled <report id> [m:ss]: the triggers walked into; more than one player hit by one cast (stage 3)
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 else 0
+        E_ = Exec(M, a[1])
+        print("untagged on a bar:", ", ".join(untagged(E_)) or "none")
+        for r in (triggers(E_) if a[0] == "triggers" else balling(E_)):
+            if r["t"] >= frm: print(r["team"], say_trigger(r) if a[0] == "triggers" else say_balled(r))
+        sys.exit()
+    from scoreboard import Scoreboard
+    import jobs, moments
+    st = GameState(Match.from_branch(a[0]))
+    M = moments.Moments(st, Scoreboard(st))
+    P = jobs.plays(M, M.records())
+    for p in P: p.setdefault("id", f"{p['play']}-{p['tm']}-{p['t0']}")
+    frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[1]) if len(a) > 1 else 0
+    E = Exec(M, a[0])
+    for p in sorted(P, key=lambda p: p["t0"]):
+        if p["t0"] < frm: continue
+        r = E.play(p)
+        if r is None: continue
+        print(f"\n{p['t0'] // 60}:{p['t0'] % 60:02d} {p['play']} ({p['team']}), {r['n'][0]} against {r['n'][1]}, over {r['s']} s: {p['scenario'][:110]}")
+        for k in KEYS:
+            o, t = r["own"].get(k), (r["their"] or {}).get(k)
+            if o or t: print(f"    {k:22} own {'' if o is None else o:>7}   their {'' if t is None else t:>7}   {WORDS[k]}")

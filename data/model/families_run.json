@@ -1,0 +1,138 @@
+{
+ "about": "The families job (tools/golden/families.sh run): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the new engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The new families beside the old kinds\".",
+ "commit": "bc3bc6e-dirty",
+ "branch": "bundle-4",
+ "matches": 524,
+ "moments": 24570,
+ "errors": 0,
+ "tests_only": 3,
+ "plays": 30997,
+ "key": {
+  "line": "The review key: 323 classic, pass, 8 history, does not hold (reported; blocks nothing), 130 history, holds, 376 no check (not marked, or nothing to test), 23 none, holds, 27 visible, holds, 5 weak, holds",
+  "classic_pass": 323,
+  "classic_fail": 0
+ },
+ "truths": {
+  "hold": 15,
+  "fail": 0,
+  "not_clear": 0,
+  "too_few": 0,
+  "failing": []
+ },
+ "digest": {
+  "lines": [
+   "524 matches compared (30,997 plays); 0 in this run and not in the digest, 40 in the digest and not in this run",
+   "plays differ in 0 matches; moments differ in 0"
+  ],
+  "agrees": true,
+  "made_again": false
+ },
+ "gates_failed": [],
+ "steps": {
+  "moments": {
+   "ended": 0,
+   "seconds": 1479,
+   "gb": 0.4
+  },
+  "key": {
+   "ended": 0,
+   "seconds": 11,
+   "gb": 3.2
+  },
+  "truths": {
+   "ended": 0,
+   "seconds": 18,
+   "gb": 3.2
+  },
+  "digest": {
+   "ended": 0,
+   "seconds": 20,
+   "gb": 3.2
+  },
+  "ladder": {
+   "ended": 0,
+   "seconds": 53,
+   "gb": 3.3
+  },
+  "test": {
+   "ended": 0,
+   "seconds": 111,
+   "gb": 3.3
+  },
+  "numbers": {
+   "ended": 0,
+   "seconds": 73,
+   "gb": 3.3
+  },
+  "main-fight": {
+   "ended": 0,
+   "seconds": 77,
+   "gb": 3.3
+  },
+  "splits": {
+   "ended": 0,
+   "seconds": 81,
+   "gb": 3.3
+  },
+  "pushes": {
+   "ended": 0,
+   "seconds": 68,
+   "gb": 3.3
+  },
+  "held": {
+   "ended": 0,
+   "seconds": 66,
+   "gb": 3.3
+  },
+  "res": {
+   "ended": 0,
+   "seconds": 68,
+   "gb": 3.3
+  },
+  "opening": {
+   "ended": 0,
+   "seconds": 75,
+   "gb": 3.3
+  },
+  "handoff": {
+   "ended": 0,
+   "seconds": 70,
+   "gb": 3.3
+  },
+  "split-at-all": {
+   "ended": 0,
+   "seconds": 72,
+   "gb": 3.3
+  },
+  "energy": {
+   "ended": 0,
+   "seconds": 68,
+   "gb": 3.3
+  },
+  "excuse": {
+   "ended": 0,
+   "seconds": 11,
+   "gb": 3.3
+  },
+  "positions": {
+   "ended": 0,
+   "seconds": 20,
+   "gb": 3.3
+  },
+  "pressure": {
+   "ended": 0,
+   "seconds": 584,
+   "gb": 3.3
+  },
+  "attempts": {
+   "ended": 0,
+   "seconds": 42,
+   "gb": 3.3
+  },
+  "execution": {
+   "ended": 0,
+   "seconds": 1603,
+   "gb": 3.3
+  }
+ }
+}

@@ -6,6 +6,7 @@ Usage:
     m.f(t)            # tenths of a second -> "m:ss"
     m.snap(a, t)      # position, hp, state, weapon set of agent a at time t
     m.role(a)         # "RACK Prot", "MBP Hammer A", ... (build-based role name, see role_names)
+    m.extras()        # what the trim leaves out, from the file beside the replay (extras.py): gvg.report's flag objects, Lord record, energy ...
 Run report.py for the standard review tables. Terms follow knowledge/tactics.md (base, backside, push side, pit, ...).
 """
 import bisect, collections, gzip, json, math, os, statistics, subprocess
@@ -30,19 +31,46 @@ class Match:
             tab = (_spawn_table().get(self.o["meta"].get("map")) or {}).get("stand")
             if tab: self.stand = (float(tab[0]), float(tab[1]))
         self.roles = self._role_names()
+        self._src, self._x = None, None                       # where the replay was read from, for the file beside it (extras.py)
 
     @classmethod
     def load(cls, path):
         op = gzip.open if path.endswith(".gz") else open
         with op(path, "rt") as fh:
-            return cls(json.load(fh))
+            m = cls(json.load(fh))
+        m._src = ("path", path)
+        return m
+
+    def extras(self):
+        """What the trim leaves out (extras.py), read once. A match with no file beside it stops here (R-460)."""
+        if self._x is None:
+            from extras import Extras, ExtrasMissing
+            if self._src is None: raise ExtrasMissing("extras: this match was not read from a stored replay, so the file beside it is not known")
+            self._x = Extras.load(self._src[1]) if self._src[0] == "path" else Extras.from_branch(self._src[1], self._src[2], self._src[3])
+        return self._x
+
+    def energy(self):
+        """Energy (energy.py; R-664 to R-689): gvg.report's estimate on the double high scale, read once. `ok` False where the match has none."""
+        if getattr(self, "_en", None) is None:
+            from energy import Energy
+            self._en = Energy(self)
+        return self._en
+
+    def degen(self):
+        """Degen as damage (degen.py; R-638, R-649): gvg.report's totals laid over the seconds the replay shows them, read once."""
+        if getattr(self, "_dg", None) is None:
+            from degen import Degen
+            self._dg = Degen(self)
+        return self._dg
 
     @classmethod
     def from_branch(cls, report_id, repo=None):
         repo = repo or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         idx = json.loads(subprocess.check_output(["git", "-C", repo, "show", "origin/replays:index.json"]))
         raw = subprocess.check_output(["git", "-C", repo, "show", "origin/replays:" + idx["matches"][report_id]["file"]])
-        return cls(json.loads(gzip.decompress(raw)))
+        m = cls(json.loads(gzip.decompress(raw)))
+        m._src = ("branch", report_id, repo, idx["matches"][report_id])
+        return m
 
     # ---- basics
     def team(self, a): return self.A[a].get("team") if isinstance(a, int) and a < len(self.A) else None
@@ -79,12 +107,15 @@ class Match:
             elif typ == "flag_dropped": open_c.pop(a, None)
             elif typ == "flagstand_captured":
                 if not self.team(a) and holder:
+                    def gap(b):
+                        s = self.snap(b, t)
+                        return math.dist((s["x"], s["y"]), self._stand_guess()) if s else 1e9
                     cand = [b for b in open_c if self.team(b) == 3 - holder]
-                    if cand:
-                        def gap(b):
-                            s = self.snap(b, t)
-                            return math.dist((s["x"], s["y"]), self._stand_guess()) if s else 1e9
-                        a = min(cand, key=gap); ev = [t, typ, a] + list(ev[3:]); fixed.append(t)
+                    if cand: a = min(cand, key=gap); ev = [t, typ, a] + list(ev[3:]); fixed.append(t)
+                    else:      # no carry open: a player of that team whose flag was recorded dropped in the last 15 s, standing on the stand, capped it (the drop was the capture)
+                        i = next((i for i in range(len(out) - 1, -1, -1) if out[i][1] == "flag_dropped" and self.team(out[i][2]) == 3 - holder), None)
+                        if i is not None and t - out[i][0] <= 150 and gap(out[i][2]) < 600 and not any(e[1] == "flag_picked_up" and self.team(e[2]) == 3 - holder for e in out[i + 1:]):
+                            a = out[i][2]; ev = [t, typ, a] + list(ev[3:]); fixed.append(t); del out[i]
                 if self.team(a):
                     holder = self.team(a); open_c.pop(a, None)
             out.append(ev)
@@ -97,9 +128,12 @@ class Match:
         return (statistics.median(c["x"] for c in caps), statistics.median(c["y"] for c in caps)) if caps else (0, 0)
 
     def _carries(self):
-        out, op = [], {}
+        out, op, lastp = [], {}, {}
         for t, typ, a in self.o.get("flags", []):
-            if typ == "flag_picked_up": op[a] = t
+            if typ == "flag_picked_up":
+                # a second pickup on a player with no drop between, he alive throughout, is the same carry (he put it down and took it again, or the observer said it twice)
+                if a in op and lastp.get(self.team(a)) == a and all(self.alive(self.snap(a, u)) for u in range(int(op[a]), int(t) + 1, 10)): continue      # (nobody of his team took it in between)
+                op[a] = t; lastp[self.team(a)] = a
             elif typ in ("flag_dropped", "flagstand_captured") and a in op:
                 out.append(dict(s=op.pop(a), e=t, a=a, how=typ))
         return out

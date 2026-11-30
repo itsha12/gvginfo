@@ -10,23 +10,77 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # ---- which matches count (Denning, session 4u): replays played before TRAIN_FROM are left out of training and of
 # every benchmark built from replays; new picks come from PICK_FROM on. Team strength and lineup ratings still use every
 # stored result (they only rate who is good). Dates are the replay index's UTC dates.
-TRAIN_FROM = "2026-09-01"
-PICK_FROM = "2026-09-02"
+# The line is 6 September (R-864, settling R-673; it was 1 September): from there every stored match has an energy record.
+TRAIN_FROM = "2026-09-06"
+PICK_FROM = "2026-09-07"
+# Three games of 3 to 5 September hold rows he marked (xxx v NwAy, Men v NwAy, QenK v Fun): kept as tests only (R-866). A full run and the
+# development set still read them (`read_ids`), so the review key is scored on them; they are in no case, no figure and no training set
+# (`counted` takes them out of a plays file, and no other pool holds them: `replay_ids` is the counted matches alone).
+TESTS_ONLY = ("62c3fad6-2ebb-5a65-ae51-186c08822dc4", "b5760ac4-e21a-54d0-a6ea-d6b5bb0d0e5d", "7ff01864-64ea-5d6a-a396-a959c9673701")
 _INDEX = None
 
 
-def replay_index(all_dates=False):
-    """{report id: index entry} of the stored replays, without those before TRAIN_FROM unless all_dates."""
+_HENCH = None
+
+
+def henchman_games():
+    """Ids of the stored replays in which a team fields a henchman (R-476, R-477: not reviewed, not learned from),
+    from data/model/henchman_games.json (written by `integrity.py henchmen`). A stored replay that the scan has not
+    read is counted aloud, once (R-460): it would otherwise slip into the pools unchecked."""
+    global _HENCH
+    if _HENCH is None:
+        try: h = json.load(open(os.path.join(REPO, "data", "model", "henchman_games.json"), encoding="utf-8"))
+        except (OSError, ValueError): h = {"games": {}, "read": []}
+        _HENCH = set(h["games"])
+        unread = [k for k in (_INDEX or {}) if k not in set(h["read"])]
+        if unread: import sys; print(f"common: {len(unread)} stored replays have not been read for henchmen (run `python3 integrity.py henchmen`)", file=sys.stderr)
+    return _HENCH
+
+
+def replay_index(all_dates=False, tests=False):
+    """{report id: index entry} of the stored replays that count: without those before TRAIN_FROM and without the
+    games in which a team fields a henchman (R-477); every stored replay with all_dates; with `tests`, the games kept
+    as tests only beside the counted ones (R-866: what a full run reads)."""
     global _INDEX
     if _INDEX is None:
         import subprocess
         _INDEX = json.loads(subprocess.check_output(["git", "-C", REPO, "show", "origin/replays:index.json"]))["matches"]
-    return dict(_INDEX) if all_dates else {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM}
+    if all_dates: return dict(_INDEX)
+    hench = henchman_games()
+    out = {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM and k not in hench}
+    if tests: out.update({k: _INDEX[k] for k in tests_only()})
+    return out
 
 
 def replay_ids():
     """Ids of the stored replays that count (from TRAIN_FROM on)."""
     return list(replay_index())
+
+
+def tests_only():
+    """Ids of the games kept as tests only (R-866): stored, played before the line, read against his marks and counted in nothing. One that is not in the
+    store stops the run (R-460: his marked rows would go unscored without a word)."""
+    replay_index(all_dates=True)
+    gone = [k for k in TESTS_ONLY if k not in _INDEX]
+    if gone: raise SystemExit(f"common: {len(gone)} of the games kept as tests only are not in the stored replays ({', '.join(k[:8] for k in gone)}): fetch the replays branch again (R-460)")
+    return [k for k in TESTS_ONLY if str(_INDEX[k].get("date", ""))[:10] < TRAIN_FROM]
+
+
+def read_ids():
+    """Ids a full run reads: the counted matches, then the games kept as tests only (R-866)."""
+    return replay_ids() + tests_only()
+
+
+def counted(D):
+    """A plays file (`moments.py all`) without the games kept as tests only (R-866), for everything that counts, compares or fits: the cases, the reports,
+    the truths. The gates that score his marks and the digest read the file whole. The same dict, changed in place and returned."""
+    t = {r for r, m in D["matches"].items() if m.get("tests_only")}
+    if t:
+        D["matches"] = {r: m for r, m in D["matches"].items() if r not in t}
+        D["records"] = [x for x in D["records"] if x["rid"] not in t]
+        D["plays"] = [p for p in D["plays"] if p["rid"] not in t]
+        D["flag_cost"] = {r: v for r, v in D["flag_cost"].items() if r not in t}
+    return D
 
 
 def period(rid):
@@ -176,6 +230,76 @@ def split_context(st, members, t, def_npc_value=None):
             "split_self_defence": sum(f.get("self_defence", 0) + f.get("self_heal", 0) for f in fl)}
 
 
+# ---- decision moments (moments.py; docs/REDESIGN.md step 2). Definitions: Denning's where a ruling is cited, otherwise
+# Claude's draft to confirm (tested against the golden moments, R-303).
+READ_FROM, READ_TO = 20, 30     # a call is read from where players stand 20 to 30 s after the trigger (R-294)
+CONSEQ_S = (90, 180)            # what followed is read at 90 s and at about 3 minutes after the trigger, over the whole map (R-294)
+# ---- the jobs (jobs.py; Denning's rulings of 2026-11-13). Each job runs on its own clock, to the event that ends it (R-424)
+FLAG_GAIN = 0.35                # flag advantage gained: the flag lead better by this much, his half-a-flag band; "less negative" counts (R-426)
+PART_RUN_GAIN = 0.15            # a lone defender part-running his flag: the slight flag advantage that counts (R-430)
+LATE_FLAG = 1.3                 # a pushed flag is delayed when it arrives this many times later than the hall's usual run (R-427)
+ANSWER_CAP_S = 15               # a cap is answered "at once" when the flag in hand is capped this soon after it (Claude's draft)
+COLLAPSE_VISIT_S = 45           # a collapse: a player from the main team on a split for no longer than this, then back (R-429; the length is Claude's draft)
+TURN_S = 4                      # a full collapse is told this long after the team turns for the split: "when I (in a game) would be able to recognize they are going to collapse so likely a few seconds after the turn" (R-508; the length is Claude's draft)
+TURN_CLOSE = 400                # a defender is making for a split when he is this much nearer, over 4 s, to where it stood 4 s before: 100 a second, a good third of a free run (R-508; Claude's draft)
+KILL_NEED = {0: 1, 1: 2, 2: 4, 3: 5}      # damage against monks, from good play (R-457, his ratios): two or more damage can kill against one backline monk, four or more against two, five or more against three; any damage against none
+def can_kill(damage, monks):
+    """Is this much damage expected to kill against this many backline monks (R-457)? More than three monks: not expected."""
+    return monks in KILL_NEED and damage >= KILL_NEED[monks]
+DOUBLE_NEXT_S = 30              # a double run: the player back toward the spawn at the capture takes the next flag within this long (a player who is merely at home, and runs a flag minutes later, was not double running: TFS v 옷옷옷옷 4:02, Men v Apes 1:17; Claude's draft)
+FLAG_TAKEN_OUT_S = 20           # no longer read (R-488, 2026-11-15): a flag picked up at home by a player who did not go back for it is a run from the second it leaves the base, however long it was kept
+SOH_REMOVED = "2026-10-22"       # the Shadow of Haste flag mechanic left the game on this day (R-456): a run before it is set aside, from it on a bar with the skill is an ordinary runner
+# when a flag run's moment is (R-461): a runner who sets off from inside the greater stand area goes to run when he leaves the greater stand area on these halls ...
+FLAG_MOMENT_GREATER = ("Corrupted Isle", "Isle of Meditation", "Isle of Weeping Stone", "Nomad's Isle", "Frozen Isle")
+# ... and when he leaves the flag stand area itself on these; anywhere else, and on a hall in neither list, it is when he sets off
+FLAG_MOMENT_STAND = ("Druid's Isle", "Isle of Jade", "Isle of Solitude", "Imperial Isle", "Warrior's Isle", "Isle of the Dead", "Isle of Wurms", "Burning Isle", "Uncharted Isle")
+FLAG_MOMENT_OPEN = ()                    # a hall in neither list is read as setting off and counted in the output of `moments.py all` (Uncharted, first named in both, is by the stand area: R-463)
+PINNED_S = 20                   # pinned: a main team in its own base or pit with the enemy's main team on its ground this long (Claude's draft)
+LORD_PUSH_FROM = 23 * 60 + 30   # a push on the Guild Lord is its own moment from about 23:30 (R-435)
+LORD_BASE_R = 2600              # a Lord push counts the players on the enemy's ground within this of the Lord: the base, not only next to him (R-446; the distance is Claude's draft)
+END_LOOK_FROM = 20 * 60         # the end of the match (the play for 28:00, R-640): how far back a player's last stay is followed (Claude's draft)
+END_BACK_S = 6                  # ... read this long before the match is over: the base res of 28:00 is recorded a few seconds early
+END_ALREADY_S = 120             # ... "already in the enemy's base" (R-646): a team's first sent player there this long before the arrangement is set (Claude's draft)
+PLAY28_FROM = 25 * 60           # ... a Lord kill by a team that sent its players before this is a push before the play for 28:00 (R-646, his "Maybe we should even make the cut off at 25"; R-653, his line: "4. Yes.")
+AFTER_WIPE_MIN_S = 20           # after a wipe there is time for NPCs when the res is further off than the walk to their pit plus this (R-445; Claude's draft)
+NUMBERS_TAIL_S = 10             # a numbers job runs until the numbers are level, and this much longer (R-424: a short tail; Claude's draft)
+FLAG_JOB_MAX_S = 180            # a flag job runs to the cap or the return of the flag, and no longer than this
+FLAG_LEFT_S = 120               # a first flag put down and left lying longer than this has been left on the field: the player who takes it up is sent for it (R-581; his length, R-586: "2 minutes for now")
+AREA_SHARE = 0.5                # a group is "at" a place when more than this share of its living players stand in it (R-319)
+PURPOSE_S = 60                  # a leave's purpose is fixed this long after it, earlier on a pickup or on entering the enemy base (R-325)
+LEAVE_MIN_S = 8                 # a player out of the main group for less than this never left (a flank, a kite)
+HOME_WAIT_S = 5                 # this long in the own base (or at the own flag spawn) before leaving it: a leave from the base or res shrine
+SPAWN_R = 800                   # at the flag spawn: waiting for the flag, or picking a fresh one up
+GROUP_LEAVE_S = 15              # leaves of one purpose within this many seconds are one group (a three-player split)
+MEET_R = 2500                   # the mains meet when their middles are this close (fights.windows, Denning's power play)
+NUMBERS_MIN_S = 10              # a numbers difference shorter than this is not a moment (fights.windows)
+MERGE_S = 20                    # triggers of one family for one team within this many seconds are one moment
+BOOST_WARN_S = 30               # "a boost is coming": the enemy's boost is this far away (Denning, boost clock)
+DOOR_R = 700                    # at a door: this close to a labelled Front door or Back door route (its whole drawn length; Claude's draft)
+RETURN_R = 250                  # a returned flag: the enemy who came closest to where it lay, within this distance (returns are not recorded)
+RETURN_CAP_S = 2                # a flag object at a team's spawn within this many seconds of that team's capture is the flag coming back from the capture, not a return (measured over a quarter of the stored matches: 1,408 objects within 0.5 s of a capture, none between 0.5 and 1 s; R-481)
+DOOR_OUT = 1500                 # a door reaches this far along its route outside the base ("in front of their front door"); Claude's draft
+DOOR_CLEAR = 300                # a door is named only where its drawn route is this much nearer than the side's other door; where they run together it is the front door (Claude's draft)
+FOOT_ENGAGED_S = 10             # footmen are engaged when they dealt or took damage this recently (R-307)
+PRESSURE_MIN = 3                # falling back under pressure is said of a group of at least this many
+GREATER_STAND_WALK = 3500       # the greater stand area until Denning's drawn areas exist (R-334, R-342): this far from the stand, walked
+JOIN_S = 12                     # a player counts in a fight after this long in it; shorter is support, not a player more (R-350)
+ON_TIME_S = round(1.5 * CAST_R / RUN_SPEED)   # "on time": the answer arrives within the time to run 1 to 1.5 cast ranges unboosted, about 5 to 7 s (R-348)
+LATE_S = 30                     # an answer this far behind is late (R-348); between the two the seconds are stated
+PRESSURE_HP = 85                # low team health: under 85% (R-352; about the lowest fifth of team health in fights of 3+ a side), to adjust if needed
+PRESSURE_DEATH_S = 30           # or a death in this many seconds. Under pressure is health, energy and deaths (R-349); energy is not in the replays
+                                # and is left out for now: a monk energy estimate is to be added only if needed (R-353)
+OVERCAP_S = 45                  # a capture this soon after the enemy's is an overcap (Claude's draft)
+FIGHT_LINK = 1600               # players of either team this close are in the same fight (Claude's draft: about a cast range and a bit)
+FIGHT_HOLD = 2100               # ... and stay in it out to this far while they were that close within FIGHT_HOLD_S either side: a player at the edge of reach does not flicker in and out (Claude's draft, from his marks on the whole-game review)
+FIGHT_HOLD_S = 6
+FIGHT_ACT = 2600                # players of the two teams this close, one hitting or casting on the other within FIGHT_HOLD_S, are in the same fight, though out of reach (Men v Apes 2:10: his 5 v 3; Claude's draft)
+FIGHT_CLOSE = 1000              # a player has joined a fight once he stands this close to someone in it (an aggro bubble) or acts in it, and has left once he no longer does (R-464: joining and leaving are read from movement, not reach)
+FOUGHT = 0.7                    # a numbers difference is a moment only where that fight is being fought: its players start more than this many casts or attacks each in 10 s (players running past one another through mid start about 0.25, a fight 1 to 3.5; casts, not hits: some replays record little damage; Claude's draft, from his marks on hdm v hook 6:10)
+SERIOUS_CARRY_S = 5              # a pickup dropped sooner than this, without capping, is not an attempt to run (Denning: "like 3 s")
+HANDOFF_GAP_S = 3                # a flag is handed on when a team mate takes it up within this long of its being put down; longer, it lay on the ground (the story's own line between "hands the flag to" and "drops the flag"; Claude's draft)
+FLAGGER_R = 2500                # the main group is on the enemy flagger when its middle is this close to that player
+
 HOLD_MIN_S = 10          # a carry this long that closed under HOLD_PROGRESS of the way to the stand is a hold
 HOLD_PROGRESS = 0.25
 
@@ -202,13 +326,164 @@ def is_hold(st, c):
     return pr is not None and pr < HOLD_PROGRESS
 
 
+_ROW = None
+def skill_row(sid, name=""):
+    """The skill data's row for a skill on a bar, by its in-game id first, else by its name as the replay spells it (the replays write "Shield Guardian PvP" and
+    "Protectors Defense PvP" where the skill data has "Shield Guardian (PvP)" and "Protector's Defense (PvP)"); None where the skill data has neither."""
+    global _ROW
+    if _ROW is None:
+        plain = lambda n: "".join(ch for ch in n.replace(" (PvP)", " PvP") if ch.isalnum() or ch == " ").lower()
+        _ROW = {"plain": plain}
+        for x in _skills():
+            _ROW[x["id"]] = x
+            for n in {plain(x["name"]), plain(x["name"].replace(" (PvP)", ""))}:
+                if n not in _ROW or "(PvP)" in x["name"]: _ROW[n] = x
+    return _ROW.get(sid) or (_ROW.get(_ROW["plain"](name)) if name else None)
+
+
+MONK_LINES = ("Healing Prayers", "Protection Prayers", "Divine Favor")       # the attributes of a monk who heals and protects
+SMITE_LINE = "Smiting Prayers"
+def monk_kind(m, a):
+    """What a Monk is, told by his bar (R-698): "backline" (he heals and protects) or "smite" (a smiter is damage, R-457, and midline for energy, R-670); None for
+    any other profession. The one reading every count of monks asks: never tell a backline monk by his party slot or by his role name (until 2026-11-24 a heal or
+    prot monk in slot 1 to 5 was read as a smiter in a dozen places, and a Word of Censure monk in slot 6 to 8 as a backline monk in half of them).
+    His elite tells: a Smiting Prayers elite (Word of Censure, Ray of Judgment) makes a smite monk whatever else he carries, any other Monk elite a backline monk.
+    Where the observer saw no Monk elite on his bar, the skills it saw tell: more Smiting Prayers skills than Healing Prayers, Protection Prayers and Divine
+    Favor ones is a smite monk, more of those a backline monk. A bar that tells neither stops the reading (R-460): no slot stands in for it."""
+    K = m.__dict__.setdefault("_monk_kind", {})
+    if a not in K:
+        if m.A[a].get("p") != "Monk": K[a] = None
+        else:
+            rows = [r for r in (skill_row(b, m.sk(b)) for b in m.A[a].get("bar") or [] if b) if r]
+            el = [r for r in rows if r.get("elite") and r.get("prof") == "Monk"]
+            hp, sm = sum(1 for r in rows if r.get("attr") in MONK_LINES), sum(1 for r in rows if r.get("attr") == SMITE_LINE)
+            if el: K[a] = "smite" if el[0].get("attr") == SMITE_LINE else "backline"
+            elif hp != sm: K[a] = "smite" if sm > hp else "backline"
+            else: raise ValueError(f"common.monk_kind: the bar of {m.nm(a)} ({m.tag.get(m.team(a))}, a Monk) tells neither a backline monk nor a smite monk "
+                                   f"({[m.sk(b) for b in m.A[a].get('bar') or [] if b]}): no Monk elite seen, {hp} heal and prot skills, {sm} smiting (R-460, R-698)")
+    return K[a]
+
+
+def backline_monk(m, a):
+    """A backline monk (R-457, R-698): a Monk whose bar heals and protects. `monk_kind` is the reading."""
+    return monk_kind(m, a) == "backline"
+
+
+def backline_roles(m, tm):
+    """The role names of a team's backline monks, for a record that holds role names and no agent numbers (a role name is one player of his team)."""
+    return {m.roles[a] for a in m.PL if m.team(a) == tm and backline_monk(m, a)}
+
+
 def line(m, a):
     """Denning: frontline = dervishes, warriors, melee assassins; midline = elementalists, rangers, paragons, mesmers,
     caster assassins (and ritualists, to confirm); backline = monks. Decided by build, not profession alone."""
     p = m.A[a].get("p")
-    if p == "Monk": return "backline"
+    if p == "Monk": return "backline" if monk_kind(m, a) == "backline" else "midline"       # a smite monk is midline (R-670), told by his bar (R-698)
     if p in ("Warrior", "Dervish"): return "frontline"
     if p == "Assassin":
         bar = " ".join(m.sk(b) for b in m.A[a].get("bar", []) if b)
         return "frontline" if any(w in bar for w in ("Strike", "Blossom", "Fang", "Jagged", "Wild Blow", "Twisting")) else "midline"
     return "midline"
+
+# ---- split attempts and main team pushes (moments.py; R-355, R-357 to R-364)
+SPLIT_STEP = 2            # the records are read every 2 s
+SPLIT_MIN_S = 15          # a player is on a split after this long on the enemy's ground away from his team
+SPLIT_GAP_S = 20          # back on the own side of the stand this long ends the attempt (R-363)
+FORCED_OUT_S = 15         # a defender arrives and the attackers leave the base within this: one linked move (R-358)
+AHEAD_LOOK_S = 60         # after a split ends: how long to look for it and its defenders rejoining the main fight
+CAUGHT_S = 20             # in the enemy's base this close to the defenders' base res, outnumbered or about to be (R-359)
+NPC_NEAR = 2500           # an NPC's death belongs to a split or push with a player this near
+FLUX = ["Odran's Razor", "Amateur Hour", "Hidden Talent", "There Can Be Only One", "Meek Shall Inherit", "Jack of All Trades",
+        "Chain Combo", "Xinrae's Revenge", "Like a Boss", "Minion Apocalypse", "All In", "Parting Gift"]
+
+
+def flux_at(ms):
+    """The flux in effect at a time (unix ms): by month, changing at 07:00 UTC on the 1st (Guild Wars Wiki, Flux; R-356)."""
+    import datetime
+    t = datetime.datetime.fromtimestamp(ms / 1000, datetime.timezone.utc) - datetime.timedelta(hours=7)
+    return FLUX[t.month - 1]
+
+# ---- reading step 2: the words of R-371, R-373 and R-375 to R-378 (moments.py). Confirmed by Denning as they stand
+# (R-404), with the delayed pickup at 10 s (R-406); the thresholds his later rulings added (R-400 to R-407: STANDOFF_S,
+# STANDOFF_HITS, STANDOFF_MIN, STANDOFF_R, HOLD_BACK_S, LEFT_AT_SPAWN_S) are Claude's, left to its judgement; the bands of the flag lead are his (R-408). Their counts over
+# every counted match: tools/golden/thresholds.py show; what a looser or tighter value would do: thresholds.py sweep.
+PUSHFLAG_R = 1400         # an enemy player is on the flagger when he stands this close to him (a cast range and a little: a ranger pushes from range)
+PUSHFLAG_S = 6            # ... for this long, and has hit him or landed a skill on him at least once
+PUSHFLAG_SHORT_S = 4      # ... or for this long when he reaches his team with them still on him (R-418)
+PUSHFLAG_LATE_S = 4       # ... the hit or skill then landing up to this long after he reaches it (R-418; Claude's draft)
+PUSHFLAG_GAP_S = 10       # a push broken for no longer than this is still the same push
+PUSHFLAG_MATES = 3        # the flagger is on his own with fewer than this many team mates around him (with more, it is the fight he stands in)
+PUSHFLAG_AHEAD_S = 45     # a player is his team's flagger from this long before his pickup, once he is on his way back or at the spawn
+ROUTE_ENDS = 1000         # a flag route is read away from the spawn and the stand, where the drawn flag runs lie apart
+ROUTE_OFF = 800           # the carrier followed a drawn flag run when he stayed this close to it on average ...
+ROUTE_CLEAR = 400         # ... and this much closer to it than to the other one
+ROUTE_MIN_S = 6           # ... over at least this many seconds of walking
+LEAD_S = 6                # a flag lead counts once it has lasted this long
+LEAD_HALF = 0.35          # the flag lead (R-408): a team's tally (1 for the stand, plus the share of its next flag run done, plus up to half a run
+LEAD_ONE = 0.8            # for the following runner already back at the spawn) less the enemy's. The bands are Denning's: about half a flag up
+LEAD_ONE_HALF = 1.3       # from 0.35, a flag up from 0.8, a flag and a half from 1.3, two flags from 1.7; under 0.35 the teams are level
+LEAD_TWO = 1.7
+STANDOFF_S = 35           # a stand-off (R-405, framed on OG v hdm, R-411; 35 s and 0.4 hits by R-413): the two main teams standing off this long (the classic example: about 60 s, 42 of them without a hit) ...
+STANDOFF_HITS = 0.4       # ... trading no more than this many hits for each of their players in any 10 s (the example's tail: 0.2 to 0.6; the fight before and after it: 1.3 to 2.5)
+STANDOFF_MIN = 5          # ... with at least this many alive in each main team (the example: 8 and 7)
+STANDOFF_R = 4000         # ... and their middles no further apart than this (the example: 1,900 to 3,400; they need not be near enough to be one fight)
+STANDOFF_SPLIT_MIN = 2    # a stand-off on a split (R-415): two groups, at least one not its team's main team, this many or more in each ...
+STANDOFF_SPLIT_S = 25     # ... for this long (shorter than the main teams' 35 s: his example, NwAy v SKT, has two of 26 to 35 s) ...
+STANDOFF_STILL = 1000     # ... each staying this close to where it stood when the stand-off began (a split running to collapse covers this in 4 s; the example's groups moved 400 to 800)
+STANDOFF_NEAR = 1200      # ... and their middles at least this far apart (about a cast range: not on top of each other), and no more than STANDOFF_R
+PICKUP_DELAY_S = 10       # a pickup is delayed while pushed when the flagger stands at his spawn this long with an enemy on him (R-377; 12 s by R-404, 10 s by R-406 after the sweep)
+HOLD_S = 15               # a flag is held when it stands in hand at the stand this long before it is capped ...
+BOOST_LATE_S = 20         # ... and held until just before the boost when the cap lands this close to the enemy's boost (R-377)
+HOLD_BACK_S = 45          # a flag is held back, clear and deliberate (R-407): in hand around the stand (the stand or the greater stand area) while the enemy holds the stand, this long without capping
+LEFT_AT_SPAWN_S = 45      # a flag is left at the spawn, not run yet, when it is picked up this much later than the walk back for it needed (R-400, R-407)
+HELP_IN_S = 8             # a player stays to help a flag in when he hands it off and is still with it this long later, at the cap (R-377)
+HELP_BACK_S = 45          # ... and picks the next flag up himself within this long of that cap (later than that he had not stayed for the flag)
+LEAVE_RES_S = 20          # leaving a base just before the base res: out of it within this long before the defenders' dead come back (R-377; as CAUGHT_S, R-359)
+MONK_S = 12               # a monk count in a fight is told once it has lasted this long (as JOIN_S, R-350)
+MONK_MIN = 4              # ... in the main team's fight, with at least this many of the team in it (a two or three player fight has its monks in its numbers)
+LORD_GAP_S = 30           # damage on the Guild Lord broken for no longer than this is one stretch on him (as on_pit)
+
+# ---- joins, leaves, swaps and the split fight record (moments.py; R-365, R-374). Confirmed by Denning as they stand (R-390),
+# from JOIN_LOOK_S to SPLIT_FIGHT_MIN, with their counts over 606 matches beside them (tools/golden/thresholds.py).
+JOIN_LOOK_S = 16          # a join or a leave is read over this long before or after it
+JOIN_MOVE = 800           # the player moved at least this far in that time ...
+JOIN_LEAD = 1.3           # ... and this many times further than the players he joined or left: otherwise the fight came to him
+JOIN_ENGAGE = 1000        # a join or a leave is at a fight only where the two sides stand this close (an aggro bubble) or trade damage within JOIN_ENGAGE_S: a team regrouping within linking range of one enemy is not joining a fight (golden game 1, 7:50; Claude's)
+MAIN_BIG = 5              # an uneven divide: a part this big, two more than any other and not round the back, is the main team (R-421; Claude's. Tried on 2026-11-15 and not kept: four as the size, and without "not round the back": his four-player splits of xxx v Men 2:36, hdm v hook 7:12 to 10:30 and RJT v RACK 6:10 were then read as main teams)
+OPEN_FROM_S, OPEN_BY_S = 20, 46      # the opening is read when the two main teams first stand within MEET_R of one another, no sooner and no later than this (R-520: who went where from the gates; Claude's draft: on a small hall players stand in the stand area 12 s in, before anybody has chosen a way)
+OPEN_S = 10               # ... and each player is placed by where he stands for most of this long from then
+SIDE_MOVE = 300           # a player who trades with nobody is moving to a fight when he closes on it by this much over the stretch (R-519: "if neither, the one he is moving to"; Claude's draft)
+HOME_GUIDE = os.environ.get("GVG_HOME_GUIDE", "1") != "0"      # the parts of a divided team are read against their own base (Denning, 2026-11-17, a guide and not a ruling: a split is almost never in its own base, and a small group at home with its main team elsewhere is most likely a defence; `Moments.main_team`). A switch and not a number of the reading, so it is not in TRY_NAMES: GVG_HOME_GUIDE=0 reads without it, to see what it does (reading tools only, never a training run)
+JOIN_ENGAGE_S = 30        # ... damage or a skill between the two sides this close in time, either side (Claude's)
+SWAP_S = 40               # a leave and a join by one team at the same fight within this long is a swap
+SWAP_STAY_S = 30          # ... when the one going out had been in it this long, the one coming in stays this long, and the first does not come straight back
+GROUND_MOVE = 2000              # the main team has moved up or back when it covers this much walked distance toward a base (about a fifth of the walk from the stand to the pit)
+GROUND_S = 60                   # ... within this long (a fighting retreat is slow; a drift over minutes is not a move)
+GROUND_BACK = 1000              # ... and the move ends once the team has come this far back the other way
+GROUND_SPLIT_MOVE = 1000        # a split group's move is told from this much (a split fights over shorter ground: back to its footies is a move, R-374)
+PIT_S = 10                      # at the enemy's pit: trading damage with its knight, bodyguard or Guild Lord this recently (R-387)
+WAY_OUT_GAP_S = 10              # going out by a door: players passing out along the same door this close together are one group, and it is still out this long after (Claude's draft)
+SIDE_FIGHT_MAX = 4              # a fight hanging off a bigger one is its own fight when its players trade damage only with each other: at most this many players
+SIDE_FIGHT_S = 10               # ... read over this many seconds either side
+UNDEFENDED_S = 15               # a split is left undefended when no defender is near it for this long
+GROUND_MIN = 3                  # a move of the main team is told when it is at least this many players
+GROUND_JUMP = 1200              # more than this in one 2 s step is not walking (a wipe and a base res, the main team redefined): the reading starts again
+SPLIT_FIGHT_GAP_S = 60    # the same two groups out of contact no longer than this are still one split fight (R-365)
+SPLIT_FIGHT_MIN = 2       # a split fight opens with at least this many players a side
+
+
+
+# ---- trying a threshold (tools/golden/thresholds.py sweep): GVG_TRY="NAME=value,NAME=value" replaces thresholds of the
+# reading for one run, so their effect on the records and on the line-up can be seen without editing this file.
+# For the reading tools only (moments.py, story.py, the line-up, the thresholds table): never set it in a training run.
+TRY_NAMES = ("JOIN_S", "JOIN_LOOK_S", "JOIN_MOVE", "JOIN_LEAD", "SWAP_S", "SWAP_STAY_S", "GROUND_MOVE", "GROUND_S", "GROUND_BACK", "GROUND_SPLIT_MOVE", "PIT_S",
+             "SIDE_FIGHT_MAX", "SIDE_FIGHT_S", "UNDEFENDED_S", "GROUND_MIN", "GROUND_JUMP", "SPLIT_FIGHT_GAP_S", "SPLIT_FIGHT_MIN", "SPLIT_MIN_S", "SPLIT_GAP_S", "FIGHT_LINK",
+             "PUSHFLAG_R", "PUSHFLAG_S", "PUSHFLAG_SHORT_S", "PUSHFLAG_LATE_S", "PUSHFLAG_GAP_S", "PUSHFLAG_MATES", "PUSHFLAG_AHEAD_S", "ROUTE_ENDS", "ROUTE_OFF", "ROUTE_CLEAR", "ROUTE_MIN_S", "LEAD_S", "LEAD_HALF",
+             "LEAD_ONE", "LEAD_ONE_HALF", "LEAD_TWO", "STANDOFF_S", "STANDOFF_HITS", "STANDOFF_MIN", "STANDOFF_R", "STANDOFF_SPLIT_MIN", "STANDOFF_SPLIT_S", "STANDOFF_STILL", "STANDOFF_NEAR", "PICKUP_DELAY_S", "HOLD_S", "BOOST_LATE_S",
+             "HOLD_BACK_S", "LEFT_AT_SPAWN_S", "HELP_IN_S", "HELP_BACK_S", "LEAVE_RES_S", "MONK_S", "MONK_MIN", "LORD_GAP_S",
+             "FIGHT_HOLD", "FIGHT_HOLD_S", "FIGHT_ACT", "FIGHT_CLOSE", "FOUGHT", "DOUBLE_NEXT_S", "FLAG_TAKEN_OUT_S", "TURN_S", "TURN_CLOSE")
+for _kv in filter(None, (os.environ.get("GVG_TRY") or "").split(",")):
+    _k, _v = _kv.split("=")
+    if _k not in TRY_NAMES: raise SystemExit(f"GVG_TRY: {_k} is not a threshold of the reading")
+    globals()[_k] = int(float(_v)) if isinstance(globals()[_k], int) else float(_v)
+SENT_MIN = 600                 # R-706: a taker who walked less than this to a flag lying on the ground stood by it, and set off at the take-up (Claude's draft)

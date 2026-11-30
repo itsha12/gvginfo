@@ -28,6 +28,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("GVG_CACHE", os.path.expanduser("~/.cache/gvginfo"))
 DATA_DEPS = ["data/model/strength.json", "data/model/lineup.json", "data/model/context.json",
              "data/model/integrity.json", "data/review_labels.json", "data/benchmarks/snare_measured.json"]
+# the labelled halls are measurement inputs since bundle 4 (hallmap.py): a saved label changes zones and distances
+DATA_DEPS += ["data/maps/hall_features.json", "data/benchmarks/footmen_reach.json"] + sorted(
+    f"data/maps/{sub}/{f}" for sub in ("labels", "outline") if os.path.isdir(os.path.join(REPO, "data", "maps", sub))
+    for f in os.listdir(os.path.join(REPO, "data", "maps", sub)) if f.endswith(".json"))
 FIT_DEPS = ["data/model_corrections.json", "data/model/cap_choices.json"]
 # the entry modules each kind of prepared data is built from; their local imports are followed automatically
 PREPARED_FROM = {"table": ["features.py", "model.py"], "rows": ["nodes.py"], "events": ["values.py"],
@@ -51,7 +55,7 @@ NOT_ENGINE = {"cache.py", "status.py"}      # bookkeeping only: changing them ne
 #                       are in no key. A module that starts writing prepared data must be taken off this list.
 REPORT_LAYER = {"learning.py", "snapshot.py", "why.py", "report.py", "causalchain.py", "discover.py",
                 "discovery.py", "behaviour.py", "batch.py", "library.py", "timeline.py", "parallel.py", "modelpage.py",
-                "ask.py", "advice.py", "tq.py"}
+                "ask.py", "advice.py", "tq.py", "story.py", "cases.py"}
 # modules that key only their own kind (fitting from prepared rows, or a prepared kind nothing else reads)
 FIT_ONLY = {"learnednodes.py", "catalogue.py"}
 # tq.py is report layer for every kind but the two benchmarks it builds itself (power_bench, run_bench), which name it
@@ -202,6 +206,8 @@ def warm(jobs=None, kinds=("wp",)):
     print(f"prepared data: {len(ids)} matches in {time.time() - t:.0f} s")
     if "wp" in kinds:       # the data picks Denning's cap_test caps before the held-out models are fitted with them
         import model as M
+        t = time.time(); sp = M.steady_pairs(ids); _KEYS.pop("fit_wp", None)       # 2.13: the pairs that pass on both halves of the matches, before anything is fitted with them
+        if sp is not None: print(f"pairs that passed twice in {time.time() - t:.0f} s: {len(sp['pairs'])} of {sp['screened']} screened on each half:", [" & ".join(p) for p in sp["pairs"]])
         t = time.time(); ch = M.cap_test(ids); _KEYS.pop("fit_wp", None)
         if ch: print(f"cap and pair tests in {time.time() - t:.0f} s:", {k: v["verdict"] for k, v in ch.items()})
     t = time.time()

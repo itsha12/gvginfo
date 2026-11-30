@@ -40,7 +40,36 @@ class MapGeo:
         for v in self.npcs.values():    # archers far from their Lord are outside archers
             v["pit"] = v["kind"] in ("guild_lord", "bodyguard", "knight") or (
                 v["pos"] is not None and d(v["pos"], self.pit.get(v["team"])) < 3000)
+        self._by_labels()
         self._fill_roster()
+
+    def _by_labels(self):
+        """Which archers are pit archers, from Denning's hall labels where the hall has them: every archer he has placed
+        is a point, and the pit is an area he drew, so an archer seen in the replay is the nearest archer he placed on
+        its side (each label taken once, nearest pairs first), and it is a pit archer when that label lies in the pit.
+        A position estimated from where its attackers stood can be a bow shot out, which put base archers inside the
+        3,000 of the Lord (his marks, cope v Team 7:56 and hook v hold 16:28: K2 A2 B1 where this read A1 and A0)."""
+        from hallmap import Hall, in_poly
+        hall = Hall.get(self.map_id)
+        sides = hall.team_sides(self.base) if hall else {}
+        for tm, side in sides.items():
+            pits = [a["pts"] for a in hall.areas if a["type"] == "Pit" and a["side"] == side]
+            labs = [(p, any(in_poly(p[0], p[1], q) for q in pits)) for p in hall.npc[side]["Archer"]]
+            if not pits or not any(pit for _, pit in labs): continue           # no pit drawn, or no archer placed in it: the estimate stands
+            seen = [a for a, v in self.npcs.items() if v["team"] == tm and v["kind"] == "archer" and v["pos"] is not None]
+            # how far an archer is from a label is read from where its attackers stood at each hit (the middle of those distances), not from the one estimated position:
+            # that position is pulled a quarter of the way to the base, which put an archer killed at RACK's front door on Nomad's Isle nearer a label it was never hit
+            # from, left its own label to another archer, and so made it a pit archer 2,700 from anyone who hit it (his marks, Men v RACK 6:00 to 8:24: "both archers
+            # are alive")
+            far = lambda a, p: statistics.median(d(q, p) for q in self.npcs[a]["hits"]) if self.npcs[a].get("hits") else d(self.npcs[a]["pos"], p)
+            pairs = sorted((far(a, p), a, i) for a in seen for i, (p, _) in enumerate(labs))
+            took_a, took_i = set(), set()
+            for dist, a, i in pairs:
+                if a in took_a or i in took_i: continue
+                took_a.add(a); took_i.add(i)
+                self.npcs[a]["pit"] = labs[i][1]; self.npcs[a]["label"] = labs[i][0]
+            for a in seen:
+                if a not in took_a: self.npcs[a]["pit"] = False               # more archers seen than he placed: not one of the pit's
 
     def _fill_roster(self):
         """Pit NPCs only appear in a replay once something touches them, so an untouched pit looked empty. Every pit
@@ -113,7 +142,7 @@ class MapGeo:
             pos = (statistics.median(p[0] for p in use), statistics.median(p[1] for p in use)) if use else None
             if conf == "ranged" and pos and ag.get("team") in self.base:   # ranged attackers stand off: pull toward own base
                 b = self.base[ag["team"]]; pos = (pos[0] + (b[0] - pos[0]) * 0.25, pos[1] + (b[1] - pos[1]) * 0.25)
-            out[a] = dict(kind=ag["npc"], team=ag.get("team"), pos=pos, n=len(use), conf=conf if use else "none")
+            out[a] = dict(kind=ag["npc"], team=ag.get("team"), pos=pos, n=len(use), conf=conf if use else "none", hits=use)      # hits: where its attackers stood at each hit, before the pull
         return out
 
     def _merge_store(self, save=False):
@@ -170,6 +199,10 @@ def _spawn_table_min():
 class GameState:
     def __init__(self, m, save_maps=False):
         self.m, self.geo = m, MapGeo(m, save_maps)
+        # the labelled hall (hallmap.py): named zones and walked distances; None on a hall Denning has not labelled
+        from hallmap import Hall
+        self.hall = Hall.get(self.geo.map_id)
+        self.side = self.hall.team_sides(self.geo.base) if self.hall else {}
         self.end = int(m.o["meta"]["match_length_s"])
         self.teams = (1, 2)
         self.players = {tm: [a for a in m.PL if m.team(a) == tm] for tm in self.teams}
@@ -223,6 +256,7 @@ class GameState:
         if not p: return "?"
         if not self.m.alive(s): return "dead"
         tm, geo = self.m.team(a), self.geo
+        if self.hall and tm in self.side: return self.hall.zone(p, self.side[tm])      # Denning's labelled areas (R-306)
         if d(p, geo.pit.get(tm)) < PIT_R: return "own pit"
         if d(p, geo.pit.get(3 - tm)) < PIT_R: return "enemy pit"
         if d(p, geo.stand) < STAND_R: return "stand"

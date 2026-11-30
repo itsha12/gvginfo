@@ -77,15 +77,18 @@ jobs:
       - name: Join the nodes
         working-directory: tools/replay_analysis
         run: python3 discover.py join
+      # The discovery page was taken off the site (main 5c27091): its words go to this run's summary only; the data files are kept as before.
+      - name: Keep the removed pages off the site
+        run: python3 .github/workflows/pages_off.py --keep /tmp/pages
       - name: Commit the results
         run: |
           git config --global user.name "gvginfo-bot"
           git config --global user.email "gvginfo-bot@users.noreply.github.com"
-          git add -A data/model/discovery data/model/discovery.json data/model/discovery_history.json knowledge/discovery.md
+          git add -A data/model/discovery data/model/discovery.json data/model/discovery_history.json knowledge
           git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
           git commit -qm "Discovery: every variable against every learned node (Discovery workflow)"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
       - name: Summary
         if: always()
         run: |
-          [ -f knowledge/discovery.md ] && sed -n '1,40p' knowledge/discovery.md >> "$GITHUB_STEP_SUMMARY" || echo "No results." >> "$GITHUB_STEP_SUMMARY"
+          [ -f /tmp/pages/discovery.md ] && sed -n '1,40p' /tmp/pages/discovery.md >> "$GITHUB_STEP_SUMMARY" || echo "No results." >> "$GITHUB_STEP_SUMMARY"
