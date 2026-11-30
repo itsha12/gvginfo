@@ -441,7 +441,7 @@ of Shadow, and movement skills. Ethereal Burden and Kitah's Burden have no cast 
   heal's chance does: it reads the tag file's cast time where the skill data has none (Rule 55).
 - Health is in points: the weapon set in hand, 4.8 a point of morale or death penalty, less Deep Wound (within a point
   of gvg.report's recaps at 84%). Healing rows are heals as cast, overhealing in: what landed is read by walking the
-  hits and heals in order. Deep Wound gives its health back as it ends (the sum balances only so).
+  hits and heals in order. Deep Wound gives its health back as it ends (the sum balances only so; confirmed by him, R-885).
 - What never landed is not in the replays. Damage stopped and attacks blocked are gvg.report's, only in its recap of a
   death or a survived spike (97% of spikes, 44% of pressure attempts have one), and its credit for prots is small
   (nought on 72% of spike recaps; nothing for Aegis, Protective Spirit and Aura of Stability). So the amount beside a

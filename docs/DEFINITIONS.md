@@ -482,7 +482,8 @@ energy, degen, execution; the last section says where every ruling no other page
   main team stands (R-540).
 - The answer to their run is read at fixed seconds after their runner set off, 15 and 30 s, with their run still
   under way and nobody of ours sent by the read before: a runner sent by now, a double run started, or none yet;
-  what followed is read 60, 90 and 180 s on (R-543, R-544). It is never read to the end of their run: a "stay" so
+  what followed is read 60, 90 and 180 s on (R-543, R-544); the cards are to give 60 and 120 s in place of 180 s at some
+  point, not built (R-887); a card's verdict stays as written, at 180 s, for now (R-886). It is never read to the end of their run: a "stay" so
   read takes in every run of theirs that came to nothing (R-542). The opening is a different decision (R-541).
 - One clock (R-546): the reads, the windows and the position matched on are all counted from their runner's
   set-off, the second he turned for home (R-498). The page tells a run by the hall's rule (R-461), which can be
@@ -692,8 +693,9 @@ energy, degen, execution; the last section says where every ruling no other page
   upper bound. A prot is a skill with such a rule: Spirit Bond is one (it only heals), wards and spirits are not, and
   Protector's Defense, the shouts and chants are never a missed chance.
 - The sum of a kill attempt, as read (R-734): his health at the start, in points; what landed (hits by their players,
-  hits by their NPCs, degen, Deep Wound's cut); what was healed (as it landed: overhealing apart); his health at the
-  end; and what the parts leave over, shown. What was stopped before it landed is gvg.report's estimate, where it has
+  hits by their NPCs, degen, Deep Wound's cut: it takes up to 100 of his health as it lands and gives it back as it
+  ends, R-885); what was healed (as it landed: overhealing apart); his health at the end; and what the parts leave
+  over, shown as what the replay did not record (health he got back, damage he took), so that the line adds up. What was stopped before it landed is gvg.report's estimate, where it has
   a recap. Beside a missed chance: what a cast of that skill gave that player on average this match.
 - A pressure attempt, as read (R-741, R-749; the line is his, R-779): a player at or under 225 health for a second
   or longer with 90 or more landed on him by the

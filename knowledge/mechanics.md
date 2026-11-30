@@ -206,6 +206,8 @@ Conditions have fixed effects; they don't scale with attributes.
   capped at 100, taken from both max and current Health at once; direct healing is reduced by 20% (not regeneration);
   removing it restores the same amount. It is why a spike with Deep Wound (for example from the Rit/Para in invoke
   spike) kills about 100 Health sooner.
+  Confirmed by Denning (2026-11-29, R-885): it gives back up to 100 Health when it ends; the engine's sum of a death
+  counts it so.
 
 ## Damage formula
 

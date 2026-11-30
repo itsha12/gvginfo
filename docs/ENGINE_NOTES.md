@@ -483,6 +483,20 @@ index pointing here. Read the section for a reading before changing it, and keep
   minutes on 2 cores) wrote the 63 cards for main: every figure, id, `changed` (45) and `gone` (6) as the third trial's, the similar-spots words alone
   differing (62 cards; 4 with the team's answer neither of the two best, Men v Crew 12:23 among them: "Crew held off: 5.3 win points under the best answer
   (+2.2 to +8.5), against what the data favours"); all 8,913 deaths went through `death_lines` with the head agreeing with its lines. The exporter's patterns still match (`cases\): (no clear difference \(...\)|the data favours ... win points \(...\))`).
+- The words of the readability test of 2026-11-29, evening (`bundle-4` fd84362; no reading moved): (a) the spot's chance of winning carries the team's chance
+  at 0:00 in brackets (`cases._began`: the first row of the match's position series by the card's own prices, the figure the match report starts from;
+  Men v Crew 4:01, "Crew's chance of winning 32% (16% at 0:00)": team strength, which the card did not say). The series' first row holds the flag tally at
+  0:00 as well as the strength (Men v Crew: -0.55 flags for Men before the gates, 84.3% where strength alone gives 86.0%): one figure with the report was
+  preferred to strength alone. (b) A card with no second look says why where the team had still sent nobody: their run was over by 30 s (`no_second` on the
+  card's record, the site card's `second`; 6 of the 63). (c) "sends a runner 47 s later": a runner who set off after their run was over is no answer to
+  it, so the play names none; his name is taken from the other team's card of his run (`cases.runners`; 6 of 11 named, the other five have no such card
+  and the record does not name them). `_keep_marks` reads a marked "a runner" and the same card naming him as one thing. (d) The flag lead that moves
+  with no cap (4:01, -0.58 for Crew) was checked and is the tally of R-408 as ruled: Crew holds the stand throughout (1), Men's next flag is 0.48 of its
+  run at 4:01 and 0.81 at 7:01 with the runner for the flag after it already back (0.25): +0.52 to -0.06. The `about` and the page's guide say what the
+  tally counts; the card's own line is as it was. (e) The `about` says the role labels. Not changed, at his word (R-886): the verdict at 180 s with no "a
+  reading, not advice" on the card. His wish for 60 s and 120 s in place of 180 s is R-887, a reading change, not built. Checked: the development set's
+  plays byte for byte and every report file against de6fae0; the full read (524 matches, 0 errors, the digest the same on all 524, 323 Classic rows);
+  the 63 cards on main: every figure, id, `changed` (45) and `gone` (6) as before; 63 spots with the bracket, 6 answers naming the runner, 6 notes.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
@@ -1961,6 +1975,19 @@ index pointing here. Read the section for a reading before changing it, and keep
   left as they are, a fix would move no play and under 1% of the kills). (c) A death's `faults` is the number of its lines that are missed chances
   ("Missed ...", "Late ..."), not the record's count, which holds one for every interrupt skill of every player. (d) A burst on a hurt player says "more
   than the N health he had" where it was more (`_of_health`; nine of the 44 rows). None of his 37 marked rows reads differently for it (34 already did).
+- The words of the readability test of 2026-11-29, evening (`bundle-4` fd84362; no reading moved): (a) "Enemy good play" names the other team's player
+  with his team, as the trigger line does (1,258 of 8,913 deaths carry the line). (b) The sum's leftover is said as what the replay did not record, so
+  that the line adds up by plain arithmetic (`execution._unseen`): where the walk ends above his health at the end, that much of the damage he took;
+  where damage landed on health the record did not give him and he lived through it, that much of the health he got back; a death whose walk ends at
+  nought says nothing (the last hit's excess is overkill). Men v Crew 27:20: "the replay did not record 37 of the health he got back ... and 49 of the
+  damage he took" (209 + 518 + 37 - 715 - 49 = 0). What Deep Wound gave back inside the sum is now said ("63 given back as Deep Wound ended"): it was in
+  the walk and not on the line. 2,900 of the 8,913 sums say something not recorded; every one adds up within 2. (c) "too fast" on a monk's own line gives
+  its seconds ("the damage landed over 0.5 s; his fastest save needed 0.95 s to see the hit and cast"); "over 0.0 s" is "at once". (d) The rows'
+  context reads "per living player of its own, per 10 s". (e) The rows' `about` says: Deep Wound in the sum (R-885, his word: it gives back up to 100
+  as it ends), the role labels, the order of the sum, that situations overlap, that a resurrection is not said, what "blocking nothing" under Success is.
+  Not built, because the record does not hold it (a record change, for a bundled change): who began a cast under "Attempted, failed"; a line for a
+  player brought back by a resurrection skill. Left as it is, his wording: a prot that "blocked nothing" under "Success". Checked as the cards (section
+  22, its last item); the three games' rows on main: 44 rows, the same deaths and fault counts, 23 with new words.
 
 ### 40. The TQs
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")
