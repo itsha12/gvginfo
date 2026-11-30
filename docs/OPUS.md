@@ -29,11 +29,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   round 1's one pass of words (R-903), with the test itself at its checkpoint.
 
 ## Queued for Opus (newest last; Opus clears a line when done)
-- Round 0, Background: "Fetch replays" for the 549 wanted (requested at main e7135d2; runs 46486616049 and
-  46486686828), then `integrity.py henchmen` committed to main. No training (R-901).
 - Round 1, Report: the account of a split and its answer, of the opening, and of a push on a flagger on the page, each
-  with the chance of winning before and after, once the Sentences lane writes them (its fields named on Opus's list
-  in HANDOFF); their marking rows as decisions.
+  with the chance of winning before and after, from `cases.accounts(D, M, B)` on `round1-sentences` (its docstring
+  names every field), on a branch, tried on a development set's plays; their marking rows as decisions.
 - Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
   (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
   readability test on `knowledge/model.md`.
@@ -257,6 +255,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, afternoon: round 0's fetching done: 549 replays stored (runs 46486616049, 499; 46486686828, 50; none
+  still wanted); the henchman check (main d5dfbf6): 58 of the new field a henchman, 491 usable, all uncounted until
+  round 1's Train batch.
 - 2026-11-30, afternoon: this file brought into line with the plan (lanes, the report, the trial's four jobs, one
   price); marking on the report merged at his word; the 549 replays requested (main e7135d2) once the counted list was in.
 - 2026-11-30, afternoon: "Update matches" run (46470656705, 208 new, list to 30 November); 549 stored replays wanted
