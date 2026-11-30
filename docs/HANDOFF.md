@@ -12,23 +12,19 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 
 ## State (2026-11-30, late morning: rulings to R-894; (c) IS DONE; NODE 24 ON THE FIVE SMALL WORKFLOWS)
 - The old decision kinds, node models, causal map, chains, Discovery, behaviour clusters, values, TQs and snapshot are
-  off main (R-893, R-894; notes 37, its last item "(c) done"): fifteen modules, their data files, the Discovery
-  workflow, the Train batch's `rows`, TQ and blind stages. One copy: the branch `archive-old-engine` (bf9d490, R-865).
-  The deaths model alone stays (the win model reads it as who is winning the fight). BOTH PRICES OF THE FAMILIES STAY
+  off main (R-893, R-894; notes 37, "(c) done"): one copy, the branch `archive-old-engine` (bf9d490, R-865). The
+  deaths model alone stays (the win model reads it as who is winning the fight). BOTH PRICES OF THE FAMILIES STAY
   (R-894, amending R-858): the cards use the stand-in's; the win model's are read beside them at every Train batch.
 - Checked: on the development set, before and after, the plays byte for byte and all seventeen report files the same;
-  on every counted match (524 read in the chat, 30,997 plays, 0 errors) the plays differ in 0 matches from the rebuild's
-  digest, 323 Classic rows, 15 of 15 truths; the deaths rows the same; the Train batch's stages run on 18 matches. NOT TESTED: the changed workflow on GitHub (`shard` to `finish` first run at the next Train batch,
-  which also builds the prepared data once more: every cache key moved).
+  on every counted match (524 read in the chat) the plays differ in 0 matches from the rebuild's digest. NOT TESTED:
+  the changed workflow on GitHub (`shard` to `finish`; its first run also builds the prepared data once more).
 - The learning report: integrity, the honest test, the win model's terms and curves, the deaths model, the families
   on both prices, what changed. `knowledge/model.md` is a new page (`modelpage.py`), with no readability test yet.
 - The one rebuild (run 46361709889; Opus's reading in `docs/OPUS.md`): 521 counted matches, 30,997 plays, 323 Classic
   rows, 15 of 15 truths. Of sixty held-out tests: the stand-in 14 better, 25 no clear difference, 1 worse, 20 too few;
   the win model's prices 11, 28, 1, 20. Worse on both: the opening's "hand it on or keep it" at 8:00 (-10.2; 92 cases).
-- Off the tactics page (R-873): fifteen figures of the modules that are gone; his lines and all 240 ids untouched.
-- Node 24 actions (main 5473043; notes 37, "The Node 24 actions"): `checkout@v7` and `setup-node@v7` on the five
-  small workflows; "Fetch replays" with nothing requested passed (run 46454032929, 24 s, nothing stored, no Node 20
-  warning). `train-batch.yml` NOT changed (still `checkout@v4`, `setup-python@v5`, the artifact pair `@v4`).
+- Node 24 actions (main 5473043; notes 37, "The Node 24 actions"): `checkout@v7`, `setup-node@v7` on the five small
+  workflows; "Fetch replays" with nothing requested passed (run 46454032929). `train-batch.yml` NOT changed.
 
 ## Next
 1. His marks, on the site (Model, Game review): the Flag advice cards (45 of 61 ask to be marked again; 13 of the 63
@@ -39,8 +35,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
    tried at once: a trial runs the families job only, so `shard` to `finish` are tried by a full run alone.
 3. The opening's "hand it on or keep it" looked at on a few games before any card is built on it (the one test that
    reads worse). The other drafts in `docs/opus/` (short `CLAUDE.md`, register, notes 44, definitions): a session of
-   their own; the short `CLAUDE.md` first, it makes every later chat cheaper (this session corrected in `CLAUDE.md`
-   only the lines the retirement made untrue).
+   their own; the short `CLAUDE.md` first, it makes every later chat cheaper.
 4. Family 4, one bundled change on a branch of its own and one rebuild (R-889; REDESIGN.md, "Family 4"): the readings
    held over, the cards' times once checked (R-890). On a small set (count its games of each plan on each hall
    first); a readability test of its own after it. Training new matches waits for his word (R-570).
@@ -63,9 +58,8 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
 - The readability test on the new `knowledge/model.md` (main, after (c)): a fresh session reads the page alone and
-  explains each part in GvG terms. "For Fable": the rebuild's items are acted on or carried here; clear them. The
-  Train batch has no `tqs` or `blind` input and no `rows` job now, where `docs/OPUS.md` names them. "For Fable",
-  the Node 20 line: done for the five small workflows (State); the Train batch's waits on "Open", 2.
+  explains each part in GvG terms. "For Fable": every item is acted on or carried here (the Node 20 line: State, and
+  "Open", 2); clear them. The Train batch has no `tqs` or `blind` input and no `rows` job now, where OPUS.md names them.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`. `moments.py` and the
