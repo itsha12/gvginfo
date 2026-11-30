@@ -32,7 +32,7 @@ Usage:  python3 jobs.py <report id>                     the plays of one match
         python3 jobs.py bench <file from moments.py all>     rebuild data/benchmarks/flag_arrival.json
 In code: plays(M, recs) -> list of plays; allocation(recs, plays) adds each moment's plays to it."""
 import collections, json, os, statistics, sys
-from common import (MEET_R, OPEN_FROM_S, OPEN_BY_S, OPEN_S, STAND_R, MERGE_S, FIGHT_ACT, FIGHT_CLOSE, FIGHT_HOLD_S, HOLD_S, HANDOFF_GAP_S, REPO, READ_TO, SPLIT_STEP, SPLIT_GAP_S, FIGHT_LINK, JOIN_S, JOIN_LOOK_S, NPC_NEAR, can_kill, SOH_REMOVED, RUN_SPEED, GROUND_JUMP, RES_EVERY, BOOST_EVERY, BOOST_WARN_S, BOOST_LATE_S, LEAD_HALF, LEAD_ONE, CARRY_SPEED, PIT_R,
+from common import (CONSEQ_S, MEET_R, OPEN_FROM_S, OPEN_BY_S, OPEN_S, STAND_R, MERGE_S, FIGHT_ACT, FIGHT_CLOSE, FIGHT_HOLD_S, HOLD_S, HANDOFF_GAP_S, REPO, READ_TO, SPLIT_STEP, SPLIT_GAP_S, FIGHT_LINK, JOIN_S, JOIN_LOOK_S, NPC_NEAR, can_kill, SOH_REMOVED, RUN_SPEED, GROUND_JUMP, RES_EVERY, BOOST_EVERY, BOOST_WARN_S, BOOST_LATE_S, LEAD_HALF, LEAD_ONE, CARRY_SPEED, PIT_R,
                     FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE)
 from state import d
 from common import line as _line, RETURN_R, backline_monk
@@ -113,6 +113,8 @@ RES_MORALE_BEHIND = 30                 # morale significantly lower than the ene
 RES_LATE_S = 720                       # the res of 12:00 and every res after it (R-603: "12 minutes is the breakpoint", the Amulet of Protection)
 RES_TAKEN_S = 60                       # ... and all damage on them over this long (his "it took a lot of monk energy (i.e. they took a lot of dmg)": energy is not in the replay, damage taken is)
 FLAG_AFTER_S = (60, 90, 180)           # what followed a flag decision, read at three seconds so that the effect can be followed as it grows and fades (R-543; 90 and 180 s are R-294's; 120 s was read too and dropped, R-544: it sat between the two and changed no verdict)
+FOLLOWED_S = (30, 60, 90, 120, 150, 180)   # R-890: what followed a play is recorded every 30 s, so that the times a card is read at can be chosen from a record. `after` holds its own times as it did
+                                       # (60, 90 and 180 s; a boost 90 and 180 s) and every reading of it is left; `followed`, beside it, holds the others. No card reads `followed`.
 FLAG_BEFORE_S = 60                     # how long before a flag decision the position is read again, for the test of a call against what came before it
 FLAG_TRACK_S = tuple(range(0, 241, 15))  # the seconds from their runner's set-off at which the flag lead and the holder of the stand are kept on a flag play (`track`)
 FLAG_TRACK_FOR = 300                   # ... and for how long after it every cap and morale boost is kept, by its second
@@ -120,6 +122,11 @@ SPLIT_TRACK_S = (0, 15, 20, 30, 40, 45, 60, 90)  # the seconds from when a split
 
 
 # ---- the flag: their run against ours (R-426)
+
+def _followed(M, tm, u, have=FLAG_AFTER_S):
+    """What followed the second u for team tm at the times of FOLLOWED_S that the play's `after` does not hold (`Moments.consequence`, the same reading)."""
+    return M.consequence(tm, u, tuple(h for h in FOLLOWED_S if h not in have))
+
 def _flag_rows(M):
     """The flags that were run, each with when its runner went for it: the second he set off for his spawn
     (run_starts: his walk there, not the last time he stood with his team, which can be a minute earlier), else the
@@ -466,7 +473,7 @@ def flag_plays(M, K, pinned_at):
         from_cap = int(w0) > int(f["s0"]) + 2
         anc = int(w0) if from_cap else min(o_, int(w0))
         cap_t = int(w0) if our_cap is None else our_cap               # our own cap, where the decision is ours from it; the play is told before it where our next runner had gone back by then (`before_cap`)
-        kw["state"], kw["after"] = M._state(A, anc), M.consequence(A, anc, FLAG_AFTER_S)
+        kw["state"], kw["after"], kw["followed"] = M._state(A, anc), M.consequence(A, anc, FLAG_AFTER_S), _followed(M, A, anc)
         # ... and the position FLAG_BEFORE_S before that second, read the same way, so that a call can be tested against what came before it (SPEC 5, rule 4: a call
         # that goes with the team's fortunes before it was made marks the situation and is no advice; 2026-11-19, the teams that sent nobody were already winning)
         b_ = anc - FLAG_BEFORE_S
@@ -1028,7 +1035,7 @@ def split_plays(M, K):
                     "lord_damage": [[int(u) - told0, round(v)] for u, a, v in M.lord_record().hits(foe) if a in frm and frm[a] <= u <= ext[a] + 4 and v],      # gvg.report's own (R-632)
                     "split_deaths": [int(td) - told0 for td, _ in dA], "defender_deaths": [int(td) - told0 for td, _ in dD], "npcs": [[int(td) - told0, kind, bool(pit)] for td, kind, pit in sorted(npc_ev)]}
             def _at_told(k_, u=min(told0, T)):
-                o = {"state": M._state(k_, u), "after": M.consequence(k_, u, FLAG_AFTER_S)}
+                o = {"state": M._state(k_, u), "after": M.consequence(k_, u, FLAG_AFTER_S), "followed": _followed(M, k_, u)}
                 b_ = u - FLAG_BEFORE_S
                 o["before"] = None if b_ < 0 else {"state": M._state(k_, b_), "after": M.consequence(k_, b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}
                 return o
@@ -1254,7 +1261,7 @@ def _numbers_at(M, tm, t, e):
     Nothing here changes what the play is, its job or its test."""
     T, st, foe = M.T, M.st, 3 - tm
     u = min(t, T)
-    kw = {"state": M._state(tm, u), "after": M.consequence(tm, u, FLAG_AFTER_S)}
+    kw = {"state": M._state(tm, u), "after": M.consequence(tm, u, FLAG_AFTER_S), "followed": _followed(M, tm, u)}
     b_ = u - FLAG_BEFORE_S
     kw["before"] = None if b_ < 0 else {"state": M._state(tm, b_), "after": M.consequence(tm, b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}
     dead = lambda k: sum(1 for a in st.players[k] if not M.AL[a][u])
@@ -1397,7 +1404,7 @@ def boost_plays(M, K, recs, pinned_at):
         # the position and the fixed 90 and 180 s record at the second the boost decision is read, and where the rest of the team went, for the similar cases (cases.py)
         # (`runner_soh`: the flag is on a Shadow of Haste runner while the mechanic was in the game, R-456; kept apart from `soh` so that the row told on the page does not change)
         ids_ = list(x["call"]["shape"].get("ids") or []) + carr
-        at = dict(state=M._state(tm, min(t, T)), after=M.consequence(tm, min(t, T)), rest=x["call"].get("rest"),
+        at = dict(state=M._state(tm, min(t, T)), after=M.consequence(tm, min(t, T)), followed=_followed(M, tm, min(t, T), CONSEQ_S), rest=x["call"].get("rest"),
                   runner_soh=bool(M.day < SOH_REMOVED and any(M.m.sk(b) == "Shadow of Haste" for a in ids_ for b in M.m.A[a].get("bar", []) if b)))
         if ran: out.append(_play(M, "boost", "own", tm, t, t1, x["call"]["shape"]["who"], scen, "Deny their boost", {"their boost does not land": denied}, beside=bes, call="run", **at))
         else: out.append(_play(M, "boost", "own", tm, t, min(t1 + 10, T), [], scen, "Concede the boost for kills", {"more of theirs die than of ours": bes["deaths"][1] > bes["deaths"][0]}, beside=bes, call="concede", **at))
@@ -1580,7 +1587,7 @@ def split_ticks(M, plays):
             nxt = next((s for s in mine if t < s["left"] <= t + SPLIT_TICK_S), None)
             b_ = t - FLAG_BEFORE_S
             out.append({"play": "split tick", "id": f"{rid[:8]}-tick-{tm}-{t}", "rid": rid, "tm": tm, "team": M.m.tag[tm], "t0": t,
-                        "at_told": {"state": M._state(tm, t), "after": M.consequence(tm, t, FLAG_AFTER_S),
+                        "at_told": {"state": M._state(tm, t), "after": M.consequence(tm, t, FLAG_AFTER_S), "followed": _followed(M, tm, t),
                                     "before": None if b_ < 0 else {"state": M._state(tm, b_), "after": M.consequence(tm, b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}},
                         "held_in": any(k == tm and a <= t <= b for k, a, b in P), "holding_them_in": any(k != tm and a <= t <= b for k, a, b in P),
                         "their_split_out": any(s["left"] <= t <= s["end"] for s in theirs),
@@ -1621,7 +1628,7 @@ def split_holds(M, plays):
         out.append({"id": p["id"], "rid": p["rid"], "tm": p["tm"], "team": p["team"], "t0": u, "kind": st_[4], "numbers": [st_[2], st_[3]], "size": len(ids), "monks": s.get("monks"),
                     "call": call, "dead": len(dead), "off": len(off), "split_deaths_90": within(s["split_deaths"]), "defender_deaths_90": within(s["defender_deaths"]),
                     "npcs_90": sum(1 for t_, _, _ in s["npcs"] if rel < t_ <= rel + 90), "pit_90": sum(1 for t_, _, pit in s["npcs"] if pit and rel < t_ <= rel + 90),
-                    "at_told": {"state": M._state(p["tm"], u), "after": M.consequence(p["tm"], u, FLAG_AFTER_S),
+                    "at_told": {"state": M._state(p["tm"], u), "after": M.consequence(p["tm"], u, FLAG_AFTER_S), "followed": _followed(M, p["tm"], u),
                                 "before": None if b_ < 0 else {"state": M._state(p["tm"], b_), "after": M.consequence(p["tm"], b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}}})
     return out
 
@@ -1684,7 +1691,7 @@ def flag_hands(M):
     sec = lambda t: min(max(int(t), 0), T)
     def told(tm, u):
         b_ = u - FLAG_BEFORE_S
-        return {"state": M._state(tm, u), "after": M.consequence(tm, u, FLAG_AFTER_S),
+        return {"state": M._state(tm, u), "after": M.consequence(tm, u, FLAG_AFTER_S), "followed": _followed(M, tm, u),
                 "before": None if b_ < 0 else {"state": M._state(tm, b_), "after": M.consequence(tm, b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}}
     lives, puts, seen = [], [], collections.Counter()
     for L in M.flag_lives():
@@ -1924,7 +1931,7 @@ def plays(M, recs=None):
     for p in out:
         if p["play"] in AT_TOLD_KINDS and "at_told" not in p:
             u = min(int(p["t0"]), M.T); b_ = u - FLAG_BEFORE_S
-            p["at_told"] = {"state": M._state(p["tm"], u), "after": M.consequence(p["tm"], u, FLAG_AFTER_S),
+            p["at_told"] = {"state": M._state(p["tm"], u), "after": M.consequence(p["tm"], u, FLAG_AFTER_S), "followed": _followed(M, p["tm"], u),
                             "before": None if b_ < 0 else {"state": M._state(p["tm"], b_), "after": M.consequence(p["tm"], b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}}
             if p["play"] == "base res" and p.get("clear") is not False:        # the danger spot: his three factors beside the call (R-613)
                 p["res"]["factors"] = f_ = res_factors(M, p); p["scenario"] += _factor_words(f_)

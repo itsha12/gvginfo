@@ -131,7 +131,9 @@ something was being gained elsewhere, and execution otherwise, R-321).
 
 **The consequence record** (R-412): what followed over the whole map at fixed seconds after the decision (60, 90 and
 180 s for the flag answer, R-543, R-544), hard results only: flags, deaths, morale boosts, NPCs, Lord damage. A card
-gives its verdict at 180 s (R-886); the times a card is to give in its place are chosen from a check first (R-890).
+gives its verdict at 180 s (R-886); the times a card is to give in its place are chosen from a check first (R-890):
+for that check a play also holds `followed`, the same record at the other times of every 30 s from 30 s to 180 s, which
+no card, verdict or price reads.
 
 **The engine's confidence that a situation is a decision** (`tools/golden/confidence.py`, R-497): each game read again
 with every reading number moved a quarter, a half and double; a situation that never disappears and whose details hold
