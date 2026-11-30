@@ -192,7 +192,11 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
 
     # the other families' situations are in `others`, in the engine's own reading (tools/golden/review.py: the Game review's rows)
     op = next((p for p in P if p["play"] == "opening"), None)
-    if op: others.insert(0, {"kind": "opening", "t": op["t0"], "t1": op["t1"], "reads": op["scenario"]})
+    if op:      # the opening runs to the last of both teams' first flags, as the Game review's row does (review.py flag_rows, R-520): Men v Crew 3:13, not Men's own 1:47
+        o_ = [p for p in P if p.get("opening")]
+        o_ = [p for p in o_ if p["play"] == "opening" or p.get("job") != "Get the first flag in"] or o_
+        op_t1 = max([p["t1"] for p in o_] + [op["t1"]])
+        others.insert(0, {"kind": "opening", "t": op["t0"], "t1": op_t1, "reads": op["scenario"]})
 
     series = [[t, flip(wc["team"], v)] for t, v in wc.get("series") or []]
     return {"rid": rid, "map": m["map"], "map_id": rp["meta"].get("map_id"), "occ": m.get("occ"), "date": m["date"], "dur": m["dur"],
