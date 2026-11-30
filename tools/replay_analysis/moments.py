@@ -1792,7 +1792,9 @@ class Moments:
         next flag has behind it, 0 to 1: carried, by how far its carrier still is from the stand; lying on the
         ground, by the nearest living player's walk to it and on to the stand; at the spawn, by the walk of the
         player going back for it (0 while nobody is). runner = up to half a run more while that flag is still out and
-        the player who takes the following one is already on his way back to the spawn or waiting there. A team's
+        the player who takes the following one is already on his way back to the spawn or waiting there; not where
+        that player is the one who takes this same flag up from the ground next (a flag lying by its spawn has no
+        carrier, and the player beside it was counted twice: once as its walk, once as the following runner). A team's
         lead is its tally less the enemy's: a cap turns a flag in hand (1) into the stand (1) and takes the stand
         from the enemy, so a backup that answers an enemy cap leaves the lead where it was. None without a labelled
         hall."""
@@ -1800,7 +1802,7 @@ class Moments:
         st, hall, T, S = self.st, self.hall, self.T, SPLIT_STEP
         out = {tm: {} for tm in st.teams}
         ok = hall is not None and all(self.spawn.get(tm) for tm in st.teams)
-        span = {tm: [] for tm in st.teams}                     # (from, to, carrier or None while it lies on the ground, where it lies, who takes the next flag)
+        span = {tm: [] for tm in st.teams}                     # (from, to, carrier or None while it lies on the ground, where it lies, who takes the next flag, who takes this one up next while it lies)
         lives = self.flag_lives()
         for i, L in enumerate(lives):
             ser = [c for c in L["carries"] if c[0] in L["serious"]]
@@ -1810,9 +1812,9 @@ class Moments:
             n = next((c[0] for c in nxt["carries"] if c[0] in nxt["serious"]), None) if nxt else None
             for k, c in enumerate(ser):
                 e = c[2] if c[2] is not None else end
-                span[L["team"]].append((c[1], e, c[0], None, n))
+                span[L["team"]].append((c[1], e, c[0], None, n, None))
                 after = ser[k + 1][1] if k + 1 < len(ser) else end
-                if e < after: span[L["team"]].append((e, after, None, self.P[c[0]][min(max(int(e), 0), T)], n))
+                if e < after: span[L["team"]].append((e, after, None, self.P[c[0]][min(max(int(e), 0), T)], n, ser[k + 1][0] if k + 1 < len(ser) else None))
         self._lead_on = span
         w = lambda p, q: hall.walk(p, q) if p and q else None
         home = {tm: w(self.spawn[tm], hall.stand) for tm in st.teams} if ok else {}
@@ -1835,7 +1837,7 @@ class Moments:
                 else:                                          # at the spawn: the player going back for it, if anyone is
                     ds = [v for v in (w(self.P[a][t], self.spawn[tm]) for a in st.players[tm] if self._flagger(a, tm, t) in ("going back", "at the spawn")) if v is not None]
                     go = (min(ds) + home[tm]) if ds else trip[tm]
-            if x and x[4] is not None and x[4] != x[2] and self.AL[x[4]][t] and not self.carrying(x[4], t):      # the flag is out and the next runner is already going back
+            if x and x[4] is not None and x[4] != x[2] and x[4] != x[5] and self.AL[x[4]][t] and not self.carrying(x[4], t):      # the flag is out and the next runner is already going back (never the player who takes this flag up from the ground next)
                 v = w(self.P[x[4]][t], self.spawn[tm])
                 if v is not None and v < 0.8 * back[tm]: runner = round(0.5 * (1 - v / back[tm]), 2)
             if go is None: return None

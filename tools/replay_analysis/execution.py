@@ -651,6 +651,7 @@ def attempts(E):
                                      "interrupts_at": sorted(round(x - first, 1) for x in pr_i), "knockdowns_at": sorted(round(x - first, 1) for x in pr_k)},
                         "prots_up": prots_up, "prots_cast": [[F.sname(c[1]), round(c[2] - first, 1), outcome(c, end if died and end < t + ATT_AFTER_S else None)] for c in prot_cast],
                         "heals_cast": [[F.sname(c[1]), round(c[2] - first, 1), outcome(c, end if died and end < t + ATT_AFTER_S else None)] for c in heal_cast],
+                        "prots_by": [F.name(c[0]) for c in prot_cast], "heals_by": [F.name(c[0]) for c in heal_cast],      # who began each, in the order of prots_cast and heals_cast (a death's "Attempted, failed")
                         "missed": missed, "ledger": led, "spike_casts": dict(went),
                         # the match report's readings (R-810): the set he held at the first big hit, Shadow Shroud on him, what stopped his monks at the spike itself, what landed for him
                         "good": monks_stopped(E, mine, prot_cast + heal_cast, first),      # R-836: his monks' prots and heals for him that the attack stopped
@@ -825,15 +826,18 @@ _USUAL = {}
 
 def usual_rank(name, attr):
     """The middle rank among the players who carry this skill in the matches that count and whose rank in its attribute gvg.report has: read where it has
-    none for this caster (a third of the monks have no Protection Prayers rank; R-785: a limit he accepted), and said as such. None where nobody's is known."""
+    none for this caster (a third of the monks have no Protection Prayers rank; R-785: a limit he accepted), and said as such. None where nobody's is known.
+    The matches that count are `common.replay_ids()` (R-906: taken in by a Train batch, from the line on, no henchman game), so it moves only when a
+    batch is added; it was every match listed from September on, and "Update matches" moved three prots by one with no training (R-901)."""
     if not _USUAL:
         import glob, json, os, statistics
-        from common import REPO, TRAIN_FROM, skill_row
-        by = collections.defaultdict(list)
+        from common import REPO, TRAIN_FROM, replay_ids, skill_row
+        by = collections.defaultdict(list); count = set(replay_ids())
         for f in sorted(glob.glob(os.path.join(REPO, "data", "matches", "20*.json"))):
             if os.path.basename(f)[:7] < TRAIN_FROM[:7]: continue
             d = json.load(open(f, encoding="utf-8"))
             for mt in (d["matches"] if isinstance(d, dict) else d):
+                if mt.get("id") not in count: continue
                 for p_ in mt.get("players") or []:
                     at = p_.get("attrs") or {}
                     for sid in p_.get("bar") or []:
@@ -1411,8 +1415,8 @@ def saves(E, row, tgt, first, end, led):
     skill the monk had ready, would it have saved him, and the latest second he could have begun it and still have saved him (the match report: "saved
     the spike if cast within Y s of the first big hit"). {skill: {"amount": what it stops and heals (a prot, `prot_would`) or heals (a heal: what a cast
     of it gave him on average this match, `Exec.per_use`), "lives": True, False, or None where the sum of this death does not balance (WOULD_BALANCE)
-    or the skill is not read, "by": the latest start in seconds from the first big hit, "from": his first chance, "short": how far short where it
-    would not have saved him}}. A heal is walked through the sum as the prots are: added as it would have landed (its cast time, doubled under Daze),
+    or the skill is not read, "by": the latest start in seconds from the first big hit, "from": his first chance, "first": for a heal that does not
+    save him at his first chance and does later, the first start that does, "short": how far short where it would not have saved him}}. A heal is walked through the sum as the prots are: added as it would have landed (its cast time, doubled under Daze),
     taken as far as he had the health missing. The latest start is looked for on a grid of SAVE_STEP_S. An upper bound, as R-785 says of the prots."""
     from forensics import heal_after
     import movepower
@@ -1454,9 +1458,19 @@ def saves(E, row, tgt, first, end, led):
         a0 = at(t0)
         if a0 is None: out[nm] = None; continue
         o = {"amount": a0[2], "lives": a0[0], "from": row["at"]}
+        g0 = 0
+        if a0[0] is False and row["kind"] == "heal":
+            # a heal is taken only as far as he has the health missing for it, so one cast at the monk's first chance can find him with nothing to take
+            # and read "not enough on its own" where the same cast a moment later would have saved him (hook's Ranger, 9d84b1e6 21:07: Signet of
+            # Rejuvenation at his first chance, beside a Patient Spirit that saves). The later starts are tried too: the first that saves him is kept
+            # (`first`, seconds from the first big hit), with what the heal gives him there. A prot is not: begun later it only stops less.
+            for i, u in enumerate(grid[1:], 1):
+                if u + act(u) > end + 1e-6: break
+                a1 = at(u)
+                if a1 is not None and a1[0]: g0, a0 = i, a1; o.update(amount=a1[2], lives=True, first=round(u - first, 2)); break
         if a0[0]:
-            by = t0
-            for u in grid[1:]:
+            by = grid[g0] if g0 else t0
+            for u in grid[g0 + 1:]:
                 if u + act(u) > end + 1e-6: break
                 a1 = at(u)
                 if a1 is None or not a1[0]: break
@@ -1846,7 +1860,13 @@ def tagged_parts(E, atts, prs, trig):
             first = max(t0, min(s_ for s_, _e in on))
             monks = [h for h in F.players(3 - tm) if h in E.monk]
             mx = F.max_health(tgt, first - .6)
-            for x in F.chances(tgt, first, t1, {"deep wound": removes_cond}, monks=monks):
+            # `dw_why`: for every monk with no chance to take it off, why (the reasons `Forensics.chances` gives, and with `why` the monks it gives no
+            # row: nothing carried, dead, out of reach, not ready, or a removal he did cast). A death says from it why Deep Wound left on him is no fault
+            # (Men v Crew 2:04: the record held no reason, so the row could not say it). The `missed` rows are what they were.
+            r["dw_why"] = []
+            for x in F.chances(tgt, first, t1, {"deep wound": removes_cond}, monks=monks, why=True):
+                if not x.get("chance"): r["dw_why"].append({k_: x[k_] for k_ in ("by", "skills", "none", "busy_on", "spiked", "pressed", "out_of_energy", "barred", "disabled", "no_time") if k_ in x})
+                if "none" in x: continue
                 x["gives"] = round(min(DEEP_WOUND_MAX, DEEP_WOUND_SHARE * mx)) if mx else DEEP_WOUND_MAX
                 r["missed"].append(x)
         if r.get("kind") != "spike": continue
@@ -2393,7 +2413,8 @@ def deaths(E, atts, prs=None, trig=None):
                 if tk(r): taken.append(kind)
                 # R-828 (amending R-715): he died, so a cast of this kind a team mate landed excuses no other monk: each is read for his own chance
                 faults += [{"kind": kind, "by": x["by"], "id": x.get("id"), "skills": list(x["skills"]), "at": x["at"], "energy": x.get("energy"), "amounts": dict(x.get("amounts") or {}), **{k_: x[k_] for k_ in ("self", "too_late") if k_ in x}} for x in r["missed"] if x["kind"] == kind and x.get("chance")]
-                begun += [[kind, n_, d_, o_] for n_, d_, o_ in r[{"prot": "prots_cast", "heal": "heals_cast"}[kind]] if o_ != "finished"]
+                key_ = {"prot": "prots", "heal": "heals"}[kind]
+                begun += [[kind, n_, d_, o_, by_] for (n_, d_, o_), by_ in zip(r[key_ + "_cast"], r[key_ + "_by"]) if o_ != "finished"]
             if "interrupt" in FAULT_KINDS and r.get("hurt") is None:       # R-805: a fault on a spike only, never on a burst on a hurt player
                 for x in r["missed"]:
                     if x["kind"] != "interrupt" or x.get("at", 0) > CHANCE_S: continue
@@ -2420,6 +2441,14 @@ def deaths(E, atts, prs=None, trig=None):
         # the player he had resurrected with Death Pact Signet died: the signet kills its caster) is a why of its own: no chance of his team's is read on it
         pk = F.pact_kill(a, td)
         if pk is not None: d["pact"] = {"by": m.roles[pk[0]], "id": pk[0], "cast": round(pk[1], 1)}
+        rs_ = raised(E, a, td)
+        if rs_ is not None: d["raised"] = rs_
+        # the walk of the sum, as `saves`, `prot_would` and `interrupt_saves` read it (not floored at nought): where it ends, and whether its parts reach
+        # nought well before the second he died. Kept on the record so that a line says why a save is not told from the record itself; it was told from
+        # the other reason being absent (the readability test of 2026-11-29, night)
+        if (d.get("ledger") or {}).get("start") is not None:
+            hp_, _lo, early_ = _sum_walk(E, a, d["ledger"], _sum_events(E, a, d["ledger"], True))
+            d["walk"] = {"ends": round(hp_), "early": bool(early_), "over": bool(hp_ > WOULD_BALANCE)}      # `over`: before rounding (a walk that ends at 60.4 is not told: BcS's 7 Monk, 2c764dac 11:16)
         if r is None and not d["dmg"] and not (d.get("ledger") or {}).get("landed"): d["nothing_landed"] = True
         if d.get("pact") or d.get("nothing_landed"): faults, taken, other, begun = [], [], [], []; d.pop("interrupted", None)
         if r is not None: d["hurt"] = r.get("hurt")
@@ -2428,6 +2457,7 @@ def deaths(E, atts, prs=None, trig=None):
             d["stance"], d["walked"] = src.get("stance") or [], src.get("walked") or []
             faults += [{"kind": "deep wound", "by": x["by"], "id": x.get("id"), "skills": list(x["skills"]), "at": x["at"], "energy": x.get("energy"), "gives": x.get("gives")} for x in src["missed"] if x["kind"] == "deep wound" and x.get("chance")]
             if r is not None: d["into"], d["deep_wound"] = r.get("into"), r.get("deep_wound")
+            if src.get("dw") == "left": d["dw_left"] = [dict(x) for x in src.get("dw_why") or ()]      # Deep Wound still on him as he died: why each monk with no chance had none
             d["place"], d["followed"], d["crits_moving"] = src.get("place"), src.get("followed"), src.get("crits_moving")      # stage 5: where he stood, whom he followed, his own play (the attack's snared frontline is no why of a death)
         elif not d.get("pact") and not d.get("nothing_landed"):      # no attempt of its own (not kept in danger first): his place at the start of what killed him
             pa = place_at(E, a, d["first"])
@@ -2481,6 +2511,26 @@ def deaths(E, atts, prs=None, trig=None):
             c = next((x for x in out if x["id"] == d["pact"]["id"] and abs(x["t"] - d["t"]) <= .2), None)
             if c is not None: c.setdefault("took", []).append(d["who"])
     return sorted(out, key=lambda d: d["t"])
+
+
+RAISED_LAG_S = 2            # a player brought back by a resurrection skill is found alive by his next sample, up to this long after the cast finished (his samples are about a second apart: 0 to 1.2 s on the development set)
+
+
+def raised(E, a, td):
+    """Was a, who died at td, brought back by a resurrection skill before the base res? The replays record no resurrection, so it is read from his own
+    samples and the casts: the first sample that finds him alive after one that finds him dead, and a team mate's finished cast on him of a skill
+    tagged as one that resurrects (`skill_tags.json`, `what`) which ended inside RAISED_LAG_S before that sample. {by, skill, at: the second the cast
+    finished, after: seconds from his death}; None where he came back at the base res, stayed dead, or no such cast is in the record (on the
+    development set 402 of 1,832 deaths: Death Pact Signet 177, Flesh of My Flesh 150, Resurrection Signet 52, Resurrect 15, Signet of Return 8)."""
+    F, m = E.F, E.m
+    F.casts()
+    ts = F._track(a)[0]
+    dead = next((u for u in ts if u >= td - 1.05 and not F.alive(a, u)), None)
+    back = None if dead is None else next((u for u in ts if u > dead and F.alive(a, u)), None)
+    if back is None: return None
+    c = max((c for h in F.players(m.team(a)) if h != a for c in F._by_agent.get(h, ()) if c[5] == a and c[4] == "finished" and c[3] is not None and c[1] is not None
+             and back - RAISED_LAG_S <= c[3] <= back + .3 and c[3] > td and ((tag_of(F, c[1]) or {}).get("what") or "").startswith("resurrect")), key=lambda c: c[3], default=None)
+    return None if c is None else {"by": F.name(c[0]), "skill": F.sname(c[1]), "at": round(c[3], 1), "after": round(c[3] - td, 1)}
 
 
 def also_ready(E, h, tgt, test, u, end, skip=()):
@@ -2728,6 +2778,7 @@ def _overkill(g):
 _over = lambda s_: f"over {s_} s" if s_ >= .1 else "at once"      # "the damage landed over 0.0 s" is "at once"
 
 
+NOT_TOLD = "the record of this death does not tell it"      # a save not told on a death whose walk balances: none is expected (counted at every check of the reading)
 EARLY_NOUGHT = "by the replay's record he was at nought before the second he died"      # why a save is not told, beside a Sum whose parts run out early (`death_lines`)
 UNSEEN_SLACK = 2                                         # health: the parts are rounded one by one, so a point or two between them is rounding, not a gap
 
@@ -2814,8 +2865,13 @@ def death_lines(d, trig=None):
     # Where the Sum itself names health the replay did not record and no overkill, the line names that health too, so that the two read as one thing (Men v
     # Crew 27:20: "at nought before the second he died" beside a Sum of "did not record 37 of the health he got back": the test of 2026-11-29, late night)
     gt_, tk_ = _unseen_parts(d.get("ledger") or {})
-    why_not = (f"the replay did not record {tk_} of the damage he took" if _unseen_parts(d.get("ledger") or {}, raw=True)[1] >= WOULD_BALANCE      # rounded: a walk that ends at 60.4 is not told (BcS's 7 Monk, 2c764dac 11:16)
-               else f"the replay did not record {gt_} of the health he got back, so {EARLY_NOUGHT}" if gt_ and not _overkill(d.get("ledger") or {}) else EARLY_NOUGHT)
+    early_why = f"the replay did not record {gt_} of the health he got back, so {EARLY_NOUGHT}" if gt_ and not _overkill(d.get("ledger") or {}) else EARLY_NOUGHT
+    wk = d.get("walk")
+    if wk is None:                                       # a record written before the walk was kept on it: told from the damage reason being absent, as it was
+        why_not = (f"the replay did not record {tk_} of the damage he took" if _unseen_parts(d.get("ledger") or {}, raw=True)[1] >= WOULD_BALANCE      # rounded: a walk that ends at 60.4 is not told (BcS's 7 Monk, 2c764dac 11:16)
+                   else early_why) if (d.get("ledger") or {}).get("start") is not None else "his health is not in the replay here"
+    else:                                                # from the record itself (`deaths`, `walk`): the walk ends more than WOULD_BALANCE above nought, or it reaches nought well before the death
+        why_not = f"the replay did not record {tk_ or wk['ends']} of the damage he took" if wk["over"] else early_why if wk["early"] else NOT_TOLD
     told = lambda v: f" and {saved}" if v else ", not enough on its own to save him" if v is False else f"; whether that would have saved him is not told: {why_not}"
     words = {"prot": "prots", "heal": "heals", "interrupt": "interrupts", "deep wound": "Deep Wound removal"}
     shamed = [trig[i] for i in d.get("shamed") or ()] if trig is not None else []      # a monk's prot or heal on him lost to Shame (R-739)
@@ -2896,6 +2952,30 @@ def death_lines(d, trig=None):
     for x in (x for x in d["faults"] if x["kind"] == "deep wound"):
         L.append(f"Missed Deep Wound: Deep Wound stayed until death, with {mine(x['by'])} available to cast, {', '.join(nm(k) for k in x['skills'])} ready, in range, {energy(x)}. "
                  + "; ".join(removal(x, k) for k in x["skills"][:SHOWN_PER_MONK]) + ".")
+    if "dw_left" in d and not any(x["kind"] == "deep wound" for x in d["faults"]):
+        # Deep Wound stayed on him and no removal is listed as missed: why, monk by monk, from the record (the readability test of 2026-11-29: Men v Crew
+        # 2:04 could not say it). A removal that was a chance and would not have saved him (`short`, R-860), then every monk with no chance.
+        def dw_no(x):
+            by, sk = mine(x["by"]), ", ".join(nm(k) for k in x.get("skills") or ())
+            if x.get("none"): return {"not carried": f"{by} carries no condition removal", "cast": f"{by} did cast {sk} on him", "dead": f"{by} was dead",
+                                      "out of reach": f"{by} was out of range with {sk}", "not ready": f"{by} had no moment to cast {sk} (on recharge, or his hands full)"}[x["none"]]
+            if x.get("busy_on"): return f"{by} was busy on {mine(x['busy_on'])}, who was under pressure"
+            if x.get("spiked"): return f"{by} was himself under a spike"
+            if x.get("pressed"): return f"{by} was himself under pressure"
+            if x.get("barred"): return f"{by} could not cast {sk} through {', '.join(x['barred'])}"
+            if x.get("disabled"): return f"{by}'s {sk} disabled by {', '.join(x['disabled'])}"
+            if x.get("no_time"):
+                v = x["no_time"]
+                if v["why"] == "fast": return f"{by}'s {sk}: too fast (it was on him {v['had']} s before he died; his fastest removal needed {v['need']} s to see it and cast)"
+                return f"{by} was casting {nm(v['casting'])}" + (f" on the {mine(v['on'])}" if v.get("on") and mine(v["on"]) != by else "") + " as it landed and could not take it off before the death"
+            return f"{by} was out of energy"
+        # the monks with nothing to cast or dead are said together ("Prot and 7 Monk carry no condition removal"), the others one by one
+        some = lambda w: [mine(x["by"]) for x in d["dw_left"] if x.get("none") == w]
+        both_ = lambda v, one, more: [f"{' and '.join(v)} {one if len(v) == 1 else more}"] if v else []
+        P_ = ([f"{mine(x['by'])}'s {', '.join(nm(k) for k in x['skills'])} would not have saved him" for x in d.get("short") or () if x["kind"] == "deep wound"]
+              + [dw_no(x) for x in d["dw_left"] if x.get("none") not in ("not carried", "dead")]
+              + both_(some("dead"), "was dead", "were dead") + both_(some("not carried"), "carries no condition removal", "carry no condition removal"))
+        L.append("No fault: Deep Wound stayed on him until death" + (": " + "; ".join(P_) if P_ else ": his team has no backline monk to take it off") + ".")
     def would(x, k):                                       # one skill of a missed prot or heal: what it would have done, and whether and by when it would have saved him
         v, am = (x.get("save") or {}).get(k), (x.get("amounts") or {}).get(k)
         if v is None:
@@ -2907,6 +2987,8 @@ def death_lines(d, trig=None):
         if a_.get("later"):                                # a heal that comes as its enchantment ends counts only inside the window; one that something must set off, never
             w += f" (its own heal of {a_['later']} comes {a_['after']:g} s after the cast, after his death)" if a_.get("after") else f" with the cast (its own healing, {a_['later']} a cast on average, comes only as he attacks or casts)"
         if x["kind"] == "prot" and am and am.get("usual"): w += f" (at the usual rank, {am['rank']})"
+        if v["lives"] and v.get("first") is not None:      # a heal that saves him only from a later start: at the monk's first chance he had not the health missing to take it
+            return w + (f" and {saved} if cast between {v['first']} s and {v['by']} s after {start}" if v["by"] > v["first"] else f" and {saved} if cast {v['first']} s after {start}") + f" (at {v['from']} s, his first chance, it was not enough)"
         if v["lives"]: return w + f" and {saved} if cast within {v['by']} s of {start}"
         if v["lives"] is False: return w + ", not enough on its own to save him" + (f" ({v['short']} short)" if v.get("short") else "")
         return w + f"; whether that would have saved him is not told: {why_not}"
@@ -2965,7 +3047,10 @@ def death_lines(d, trig=None):
         # 2026-11-28: one late Blessed Light on two lines read as two casts)
         late = [(x["kind"], nm(x.get("began") or x["skills"][0]), x["too_late"]) for x in d["faults"] if "too_late" in x]
         B_ = [b for b in d["begun"] if not any(b[0] == k_ and nm(b[1]) == n_ and abs(b[2] - u_) <= .15 for k_, n_, u_ in late)]
-        if B_: L.append("Attempted, failed: " + "; ".join(f"{'an' if nm(n_)[:1] in 'AEIOU' else 'a'} {nm(n_)} begun {ba(d_)} {start} ({how(n_, d_, o_)})" for _k, n_, d_, o_ in B_) + ".")
+        # who began it (the fifth item; a record written before it was kept has four, and names nobody as before)
+        art = lambda n_: f"{'an' if nm(n_)[:1] in 'AEIOU' else 'a'} {nm(n_)}"
+        if B_: L.append("Attempted, failed: " + "; ".join((f"{self_(mine(b[4]))} began {art(b[1])} {ba(b[2])} {start}" if len(b) > 4 and b[4] else f"{art(b[1])} begun {ba(b[2])} {start}")
+                                                          + f" ({how(b[1], b[2], b[3])})" for b in B_) + ".")
     # what was no fault, and why (R-815): no monk in range before all else, then too fast, then each monk's own reason
     if not d.get("in_reach") and "in_reach" in d and not any(x.get("self") for x in d["faults"]) and not d["no_chance"]:
         L.append("No fault: no monk in range" + (f" (the nearest, {d['nearest'][0]}, at {d['nearest'][1]:,})." if d.get("nearest") else "."))
@@ -3013,6 +3098,9 @@ def death_lines(d, trig=None):
     # him is not all in the record), it has to leave him with more at the end; and either way keep him above nought from the second it lands (a walk can
     # go under nought in its last third of a second and come back: hook's Warrior, d93289f2 9:43, where 17 stopped is not enough beside "9 above
     # nought"; a prot's gain can be lost to a later heal that no longer fits: Apes's 8 Monk, ce2082b0 16:36). Only where a verdict is told on the death.
+    if d.get("raised"):                                  # brought back by a resurrection skill before the base res: said, so that a count of his team's living a few seconds on is read right
+        rs_ = d["raised"]
+        L.append(f"Context: he was brought back {rs_['after']} s later, at {clk(rs_['at'])}, by {mine(rs_['by'])}'s {nm(rs_['skill'])}.")
     g = d.get("ledger") or {}
     if g.get("start") is not None and g.get("end") == 0 and _unseen(g) and not _overkill(g):
         import re
