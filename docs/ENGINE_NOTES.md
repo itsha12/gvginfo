@@ -1187,6 +1187,64 @@ index pointing here. Read the section for a reading before changing it, and keep
   1,536 s on 4 cores, the execution report 1,643 s, pressure 611 s, each other report 1 to 2 min); `families_model` 9; `finish` 1. The whole
   run is as long as `families`, then `families_model`, then `finish`: only the families job's parts are worth making faster.
 
+  **The faster runs, built (2026-11-30, branch `round0-reading`; R-902, R-905; R-904 confirmed).** Two of the four parts, at his word: with the reading on
+  sixteen machines a kept reading would save 2 to 3 minutes a run and is the one part that could make a run wrong unseen (and a first run has nothing
+  kept for the one trial to test); the held-out models are no longer what a run waits for (`prepare` 9.5 min, the deaths model 13: the Train batch's own
+  chain ends about 31 minutes in, and only a second full Train batch could try a change to it).
+  *The reading on sixteen machines.* `moments.py all <file> --shard K N` reads every N-th match of the sorted ids from the K-th into the parts folder a
+  run has always written (one file a match, the engine's key beside them) and stops there, with its own lists of stopped matches and of matches with no
+  hall (`errors.<K>.json`, `none.<K>.json`). The folders of all machines copied into one are what a run "taken up where it stopped" finds: the plain
+  command reads nothing and writes the plays file in the sorted order of the ids, so the file does not depend on which machine read which match. A match
+  no machine delivered is read at the join and the log says how many ("taken up where it stopped: X of Y"); parts of another engine are thrown away and
+  read again, as before. On the development set in three shards: the plays file byte for byte that of a plain run of main's engine (122,457,489 bytes).
+  A match's part is about 110 KB packed, so a shard's artifact is 3 to 4 MB; the join took 10 s for 82 matches.
+  *The reports on six machines.* `tools/golden/families.sh` has the same work as four steps (`read`, `plays`, `reports <group>`, `finish`; `run` is the
+  whole on one machine, for a chat, unchanged in what it writes). The groups, by the seconds of run 46456134219: a (ladder, test, numbers), b (main fight,
+  splits, pushes), c (held, res, opening, handoff), d (split at all, energy, excuse, positions, attempts), each about four minutes; pressure alone, now on
+  every core (`cases.py pressure --jobs`: counts summed over matches, the same on any number of workers); execution alone. No report reads another's file
+  of the same run (checked: `cases.py` opens `execution_cases.json` only in `exec_say`, which the trial's rows call after `finish` has put the run's own
+  file in place). A gate that fails does not stop the reports and `plays` does not end with an error: `finish` does, so the job `families` fails and
+  nothing is committed, as before. `finish` also fails for any gate or report with no row in the steps table (a machine that never started, a file not
+  carried over: R-460).
+  *The execution report.* Its 27 minutes were one calculation asked for about 12,000 times (10,198 on the development set): the 90% range of a difference
+  over whole matches (`cases._num_range`), which built a list match by match for each of 400 draws. Now the same matches are drawn (`choice` of a count
+  draws what `choice` of that many names draws) and each group's values are taken in the same order from one array by position: every mean is of the same
+  numbers in the same order, so the range is the same to the last digit (`tools/golden/num_range_check.py`: made-up cases of every kind against the
+  function as first written; run it after any change to `_num_range`). 116 ms to 16 ms a call at a full run's size. `cache.fold_of` (a match's group, a
+  hash worked out 37.7 million times in that report on the development set alone) is kept once worked out. On the development set the execution report
+  went from 248 s to 103 s (its calls there are small; the gain grows with the matches), and all seventeen report files and the execution report's own
+  words are byte for byte those of main's engine. The change is in `cases.py` (the Sentences lane's file, which has no round 0 work) and serves every
+  report that prints a range.
+  *The second price out of the Train batch (R-904, confirmed 12:23).* The job `families_model` and `prepare`'s step for the win model's series are gone
+  from the workflow (9 and 3.7 minutes); `families.sh model`, `cases.py winmodel-series` and `--prices model` stay in the code for the big batch. The last
+  run's files `data/model/prices_model/` are removed (the learning report and the model page read that folder to decide whether to print two prices: left
+  there, the last run's figures would stand beside every new run's as if read with it); the report's words and the model page's table say one price.
+  *A stored replay counts only once a Train batch has taken it in (R-901; Opus's note of the same day, who held the fetching for it).*
+  `common.replay_index` counted every stored replay from the counting line, so the 549 replays the Background lane is to fetch would have entered the next
+  trial and every run after it, against `docs/PLAN.md`, 6. Now `data/model/counted.json` lists the stored replays taken in (the 658 stored on
+  2026-11-30), `common.taken_in` reads it (a missing file stops the run), and `batch.py add` alone adds to it (the Train batch with `add_batch` = yes).
+  Not `batches.json`: that is the win model's training list, and 81 of the 521 counted matches are in no batch. Nothing moves: 521 counted and 3 kept as
+  tests, as before. `replay_index(all_dates=True)` still gives every stored replay (the henchman scan reads them all, taken in or not).
+  *What the one trial tries and what it does not.* A trial runs `read`, `plays`, `reports` and `families`: the whole of the faster runs. The gates:
+  the plays the same on every match (the digest), 323 Classic rows, 15 truths; `differ.txt` says how far the report files are from the branch's (those of
+  run 46456134219: expected none, or far digits of fractions from another processor, as measured on 2026-11-29). Not tried by a trial: `finish` no longer
+  needing or downloading the second price's files, and `fetch` writing `counted.json` with a batch; both are first run by round 1's Train batch, and a
+  failure there is told by its step (`finish`'s "Join the prepared state and the parts", or `fetch`'s "Add the batch"). In a Train batch the sixteen
+  `read` and sixteen `shard` machines start together; GitHub runs twenty of an account's jobs at once, so a few wait a minute or two, with room to spare:
+  the families' chain is about half the length of the models' chain.
+  **The one trial read (2026-11-30; run 46480866559 at `round0-reading` 0ff9cb2, started by Claude at his word): it held, and the branch is merged.**
+  17 minutes 6 seconds from start to end, against 42 to 55 for the trials before it. 524 matches read, 30,997 plays; the plays differ in 0 matches
+  and the moments in 0; 323 Classic rows pass; 15 truths hold. The report files against the branch's (those of run 46456134219): nine the same byte
+  for byte, eight with fractions that differ beyond the sixth digit only (the largest 4.8e-07 of its value, in `attempts_cases.json`; the others 2.7e-11
+  or less), no word, count or printed figure: another processor's sums, as measured on 2026-11-29. Nothing was copied from the trial: no reading moved, so
+  the report files, the cards and the rows on main stand as the Train batch wrote them.
+  Where the time went: the sixteen `read` machines 65 to 134 s of reading each (2 min 48 s for the slowest job, against 1,536 s on one machine); `plays`
+  2 min 39 s (the join 62 s, the three gates 54 s); the `reports` machines 3 min 19 s to 5 min 20 s for groups a to d, execution 7 min 16 s (the report
+  itself 405 s, from 1,643), pressure 9 min 26 s (527 s, from 611: its second pair of workers gained little, so GitHub's four cores are not four
+  for this work); `families` 2 min (the rest of a full run 87 s). What a run waits for now is the pressure report, then execution: if a round wants a
+  shorter trial, the pressure report is read match by match from the replays and could be cut into shards as the reading is.
+  Still to be run for the first time, by round 1's Train batch: `finish` without the second price's files, `fetch` writing `counted.json` with a batch.
+
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
   "Before the next training run"): plan and spec, rulings, old files, the Templates and Meta tabs, skills from the
@@ -2179,6 +2237,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   "not enough on its own", though a later cast would have saved him: hook's Ranger (9d84b1e6, 21:07), Signet of Rejuvenation's 63 beside a Patient
   Spirit that saves "if cast within 10.7 s". How many such lines there are is not counted.
 
+- **The usual rank moves when the list of matches is brought up to date (found 2026-11-30, at the merge of the faster runs; not fixed: a reading change,
+  for round 1's list).** `execution.usual_rank` (R-785: the rank read for a prot where gvg.report has none for its caster, a third of the monks) is the
+  middle rank among the players who carry the skill in every match LISTED from September on (`data/matches/`), not in the matches counted. "Update
+  matches" added 208 results that day and three prots moved by one: Guardian 12 to 13, Shield Guardian 13 to 14, Reversal of Fortune 12 to 13. On the
+  development set, main as merged against the run before: plays and moments the same in all 82 matches; in 56 of them the records of attempts, pressure
+  and deaths differ in 1,797 values, the rank itself 1,375 times and what the prot would have healed, stopped or left him with 422 times, none by 10
+  health or more, no word and no verdict. So a death's line that says "at the usual rank" will read one rank higher at the next full run, with no
+  Train batch between (against R-901's sense: nothing moves between checkpoints). The fix to put on round 1's list: the usual rank over the matches
+  taken in (`common.taken_in`), so that it moves only when a batch is added. With it: `tools/golden/digest.py` hashes a match's plays and moments only,
+  so this movement passes the digest gate unseen; the digest is to hold a third hash, of the match's attempt, pressure and death records, made at
+  round 1's "new readings" trial, which makes the digest again anyway.
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. What follows is how they worked, kept for the record.
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")

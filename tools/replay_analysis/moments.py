@@ -38,6 +38,9 @@ The records (R-362: the record is the work; story.py only prints them): attempts
 Usage:  python3 moments.py <report id> [family]      the match's moments in order
         python3 moments.py all <out.json> [--jobs N] [--fresh]  every counted match, compact (for counts and golden picks); a run that
                                                       stopped goes on where it stopped, unless --fresh
+        python3 moments.py all <out.json> --shard K N [--jobs N]  one machine's share of that run (every N-th match from the K-th): its matches are
+                                                      read into <out.json>.parts/ and left there. The parts of all N machines, put into
+                                                      one folder, are joined by the plain command, which then reads nothing
         python3 moments.py counts <out.json>          cases by family, scenario and call
         python3 moments.py after <out.json>           what followed each call at 90 s, on average (stage D: the consequence record)
         python3 moments.py runner <out.json>          what running a flag costs in players at the main fight (R-412)
@@ -3674,8 +3677,19 @@ def _one_part(arg):
     return rid, True
 
 
-def run_all(path, jobs=2, ids=None, fresh=False):
+def _own_file(f):
+    """A file of a parts folder that is a match's own (not the engine's key, nor the lists of matches that stopped or have no hall, a shard's included)."""
+    return f.endswith(".json") and not f.startswith(("errors.", "none."))
+
+
+def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     """Every counted match (or `ids`) read, the plays file written to `path`.
+    `shard` = (k, n) (the faster runs, R-902: a full run's reading on n machines side by side): this machine reads every n-th match from the k-th of the
+    sorted ids, each to its file in the parts folder as always, with its own lists of the matches that stopped (`errors.<k>.json`) and of those with no
+    hall (`none.<k>.json`), and stops there: no plays file is written and the parts stay. The parts folders of the n machines, copied into one, are
+    what a run "taken up where it stopped" finds: the plain command then reads nothing (or reads here any match no machine delivered, and says so),
+    and writes the plays file in the sorted order of the ids, so the file is the same whichever machine read which match. The engine's key is checked
+    as for any taken-up run: parts written by another engine are thrown away and read again.
     Each match's result goes to a file of its own as it is read (`<path>.parts/`), and the plays file is put together from those files one match at a
     time: the run never holds more than the matches being read. (Until 2026-11-27 the parent held every result at once: the development set's 82 matches
     are 117 MB as written and a full run's 564 several GB in memory, so a second worker was killed for memory half an hour in and the pool waited for
@@ -3691,10 +3705,14 @@ def run_all(path, jobs=2, ids=None, fresh=False):
     if os.path.isdir(parts) and (fresh or not os.path.exists(kf) or open(kf).read().strip() != key): shutil.rmtree(parts)
     os.makedirs(parts, exist_ok=True)
     with open(kf, "w") as f: f.write(key)
-    bf, nf = os.path.join(parts, "errors.json"), os.path.join(parts, "none.json")
-    bad = {} if not os.path.exists(bf) else {r: e for r, e in json.load(open(bf)).items() if r in ids}
-    none = set(json.load(open(nf))) if os.path.exists(nf) else set()
-    have = {f[:-5] for f in os.listdir(parts) if f.endswith(".json") and f not in ("errors.json", "none.json")}
+    tag = "" if shard is None else f"{shard[0]}."
+    bf, nf = os.path.join(parts, f"errors.{tag}json"), os.path.join(parts, f"none.{tag}json")
+    bad, none = {}, set()
+    for f in sorted(os.listdir(parts)):                     # this run's own lists and, at the join, every shard's
+        if f.startswith("errors.") and f.endswith(".json"): bad.update({r: e for r, e in json.load(open(os.path.join(parts, f))).items() if r in ids})
+        if f.startswith("none.") and f.endswith(".json"): none |= set(json.load(open(os.path.join(parts, f))))
+    have = {f[:-5] for f in os.listdir(parts) if _own_file(f)}
+    if shard is not None: ids = [r for i, r in enumerate(sorted(ids)) if i % shard[1] == shard[0]]
     todo = [r for r in ids if r not in have and r not in none and r not in bad]
     if len(todo) < len(ids): print(f"taken up where it stopped: {len(ids) - len(todo)} of {len(ids)} matches already read by this engine, {len(todo)} to read", flush=True)
     try:
@@ -3708,10 +3726,13 @@ def run_all(path, jobs=2, ids=None, fresh=False):
                     with open(bf, "w") as f: json.dump(bad, f)
                 if n % 50 == 0: print(f"  {n} of {len(todo)} read", flush=True)
     except BrokenProcessPool:
-        done = len([f for f in os.listdir(parts) if f.endswith(".json") and f not in ("errors.json", "none.json")])
+        done = len([f for f in os.listdir(parts) if _own_file(f)])
         sys.exit(f"STOPPED (R-460): a worker died while reading a match, most likely killed for memory. {done} matches are kept in {parts}: run the same command again "
                  f"to go on from there, with --jobs 1 if it stops again.")
     out = sorted(r for r in ids if os.path.exists(os.path.join(parts, r + ".json")))
+    if shard is not None:                                    # one machine's share: the parts stay for the join, which writes the plays file
+        print(f"shard {shard[0]} of {shard[1]}: {len(out)} matches read, {len([r for r in ids if r in none])} with no hall, {len([r for r in ids if r in bad])} errors", list(bad.items())[:3])
+        return
     def part(r):
         with open(os.path.join(parts, r + ".json")) as f: return json.load(f)
     fm, fe, ep, ut, ut_m, sc, n_rec = collections.Counter(), collections.Counter(), [], collections.Counter(), 0, [], 0
@@ -3835,7 +3856,8 @@ def runner(path):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a and a[0] == "all": run_all(a[1], int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2, dev_ids() if "--dev" in a else None, fresh="--fresh" in a)
+    if a and a[0] == "all": run_all(a[1], int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2, dev_ids() if "--dev" in a else None, fresh="--fresh" in a,
+                                    shard=(int(a[a.index("--shard") + 1]), int(a[a.index("--shard") + 2])) if "--shard" in a else None)
     elif a and a[0] == "counts": counts(a[1])
     elif a and a[0] == "after": after(a[1])
     elif a and a[0] == "runner": runner(a[1])

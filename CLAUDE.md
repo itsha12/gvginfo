@@ -87,7 +87,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   - `docs/SPEC.md`: the engine as it is now (tiers, nodes, decisions, the rules every node follows). Current state
     only; edits replace text, nothing is appended with a date. (The old decision kinds, node models and
     causal map are retired, R-894: one copy on the branch `archive-old-engine`.)
-  - `docs/PLAN.md`: the plan (R-897 to R-904): the match report is the output, work goes in rounds and in lanes.
+  - `docs/PLAN.md`: the plan (R-897 to R-905): the match report is the output, work goes in rounds and in lanes.
     Read it before proposing what to build next.
   - `docs/REDESIGN.md`: the decision tier's design (families, scenarios, calls, the gates), with "Family 4" and "What
     waits"; its "Steps" and "Build plan from here" are history since `docs/PLAN.md`.
@@ -103,7 +103,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
     execution work; replaced in place, its "Read" column kept current.
   - `docs/CHANGELOG.md`: dated session log, newest first, at most ten lines per session. Never read it whole.
   - `knowledge/model.md`: generated each run (`modelpage.py`), the structural reference: the families with every
-    held-out test on both prices, the execution reading's kinds with their checks, the deaths model, the win model. If
+    held-out test (on the stand-in's prices, R-904), the execution reading's kinds with their checks, the deaths model, the win model. If
     a part can't be explained in GvG terms from that page, it isn't explainable yet.
   - `tools/replay_analysis/METHODS.md`: how each concept is measured (reference, not history).
   Deep reviews start from `analyze.py <id>` (scoreboard, fights, findings), then `fights.py <id>
@@ -116,7 +116,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   batch (METHODS.md "From rulings to data", "A training round"). Explain the learning report to Denning in words,
   with match moments; his corrections go in `data/model_corrections.json` with his reason. Denning: after each batch
   give a snapshot across all the learnings, not one highlighted item, and favour the detailed ones (the win
-  model's honest test and curves, every family's held-out test on both prices, the execution reading's checks, what
+  model's honest test and curves, every family's held-out test, the execution reading's checks, what
   has crossed its line in REDESIGN.md's "What waits").
 - Matches count from 6 September 2026 (R-864):
   replays before `common.TRAIN_FROM` are left out of training and of replay benchmarks, and new picks start at
@@ -196,8 +196,10 @@ The full rules, with how each reading is built and the games it is tested agains
 - A verdict is a reading, not advice, until the held-out test shows a gain for its scenario: say so whenever one is
   shown to him. Settle the technical choices yourself; bring him GvG questions only.
 - Fetching a match is not training on it (R-901, amending R-570): replays are fetched in the background; no match is
-  trained between checkpoints; the fetched matches are trained at round 1's checkpoint, at his word. One price of a
-  position is used and reported, the stand-in's (R-904, to be confirmed by him); the win model's pricing of the
+  trained between checkpoints; the fetched matches are trained at round 1's checkpoint, at his word. A stored replay
+  counts only once a Train batch with `add_batch` = yes has taken it in (`data/model/counted.json`, written by
+  `batch.py add` alone, read by `common.taken_in`): until then no run reads it, a trial included. One price of a
+  position is used and reported, the stand-in's (R-904, confirmed by him); the win model's pricing of the
   families stays in the code for a big batch later.
 - Never decode or print a sealed field (blind picks, golden moments). Transcripts never go in the repo: paraphrased
   statements only.

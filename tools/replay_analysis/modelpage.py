@@ -1,7 +1,7 @@
 """knowledge/model.md: the generated structural reference (Denning, November 2026 review, E1).
 
 Rebuilt by every Train batch run (learning.finish) and by `python3 modelpage.py`, from the files a run writes to
-data/model/: the families of the decision tier with every held-out advice test on both prices (the macro answer), the
+data/model/: the families of the decision tier with every held-out advice test on the stand-in's prices (the macro answer; on the win model's too when a run has read them, R-904), the
 execution reading's kinds of missed chance and good play with their checks (the micro answer), the deaths model, which
 the win model reads as "who is winning the fight", and the win model. This page is what a reader uses to understand
 the structure; if a part can't be explained in GvG terms from it, it isn't explainable yet (the readability test).
@@ -56,10 +56,10 @@ GLOSSARY = [
                           "fight, morale, the strength gap, a hall with a flag run of like length) and the factors each family adds; the advice is what did best among them"),
     ("win points", "points of the chance of winning the match (0 to 100): a call is priced by the change in that chance from the decision to the second "
                    "the result is read at"),
-    ("the stand-in", "the first of the two prices: a small model of a position from seven quantities (strength gap, flag tally, death penalty, morale boost, "
-                     "pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it"),
-    ("the win model's prices", "the second price: the win model's own chance of winning every 5 s, from a model that never saw the match. Read beside the "
-                               "stand-in at every run; it takes the stand-in's place only if the families' tests come to be no worse on it"),
+    ("the stand-in", "the price of a position in use (R-904): a small model of a position from seven quantities (strength gap, flag tally, death penalty, "
+                     "morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it"),
+    ("the win model's prices", "the other way of pricing a position: the win model's own chance of winning every 5 s, from a model that never saw the match. "
+                               "Kept in the code and not read at a run (R-904); it is to be read again on a big training batch"),
     ("flag tally (the families)", "how far a team is ahead in flags, the held stand counting as one flag: about half a flag from 0.35, a flag from 0.8, a "
                                   "flag and a half from 1.3, two flags from 1.7. The families and the cards count in flags"),
     ("flag lead in seconds (the win model)", "seconds the team is ahead (+) or behind (-) in the flag exchange: how much sooner than the enemy it could "
@@ -92,8 +92,8 @@ def family_lines():
               f"{k['classic_pass']} of the situations Denning graded Classic read as he read them ({k['classic_fail']} fail); "
               f"{t['hold']} known truths hold ({t['fail']} fail, {t['not_clear']} not clear, {t['too_few']} too few to call).", ""]
     L += ["One row a test. **Advice** = the call the nearest cases favoured, by how often it was each call. **Matched** = cases where the team's own call was "
-          "that call, of the cases where the advice was clear. The two last columns say how the teams that matched the advice fared against those that did "
-          "not, in win points, with the 90% range from drawing whole matches again, on each price.", ""]
+          "that call, of the cases where the advice was clear. " + ("The two last columns say" if both else "The last column says") + " how the teams that matched the advice fared against those that did "
+          "not, in win points, with the 90% range from drawing whole matches again" + (", on each price." if both else "."), ""]
     tally = {"the stand-in": {v: 0 for v in LR.VERDICTS}, "the win model": {v: 0 for v in LR.VERDICTS}}
     for title, fname in LR.FAMILY_FILES:
         a = _load(os.path.join(MODEL_DIR, fname)); b = _load(os.path.join(MODEL_DIR, "prices_model", fname)) if both else None
@@ -101,13 +101,13 @@ def family_lines():
         ta, tb = LR.family_tests(a), dict(LR.family_tests(b)) if b else {}
         cases = a.get("cases", sum(x.get("cases", 0) for x in (a.get("scenarios") or {}).values()) or "?")
         L += [f"### {title}", "", (f"{cases:,}" if isinstance(cases, int) else str(cases)) + " cases read in all" + LR.FAMILY_NOTES.get(fname, "") + ".", "",
-              "| The situation and the second the result is read at | Advice | Matched | On the stand-in | On the win model's prices |", "|---|---|---|---|---|"]
+              "| The situation and the second the result is read at | Advice | Matched | On the stand-in |" + (" On the win model's prices |" if both else ""), "|---|---|---|---|" + ("---|" if both else "")]
         for name, x in ta:
             adv = "; ".join(f"{call} {n:,}" for call, n in sorted((x.get("advice") or {}).items(), key=lambda kv: -kv[1])) or "none clear"
             y = tb.get(name)
             tally["the stand-in"][LR._verdict(x)] += 1
             if b: tally["the win model"][LR._verdict(y)] += 1
-            L.append(f"| {name} | {adv} | {x.get('matched', 0):,} of {x.get('rows', 0):,} | {LR._test_words(x)} | {LR._test_words(y) if b else 'not read in this run'} |")
+            L.append(f"| {name} | {adv} | {x.get('matched', 0):,} of {x.get('rows', 0):,} | {LR._test_words(x)} |" + (f" {LR._test_words(y) if b else 'not read in this run'} |" if both else ""))
         L.append("")
     say = lambda cn: ", ".join(f"{cn[v]} {v}" for v in LR.VERDICTS if cn[v]) or "none"
     L += [f"**In all, on the stand-in: {say(tally['the stand-in'])}." + (f" On the win model's prices: {say(tally['the win model'])}.**" if both else "**"), ""]

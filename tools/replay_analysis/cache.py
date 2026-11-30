@@ -118,9 +118,15 @@ FOLDS = 10     # held-out models: matches split into 10 fixed groups; 0 = leave 
 # still explained by a model that never saw it; 10 fits per batch instead of one per match.
 
 
+_FOLD = {}
+
+
 def fold_of(rid, k=FOLDS):
-    """A match's fixed group (from its id, so it never changes as batches are added)."""
-    return int(hashlib.sha1(rid.encode()).hexdigest(), 16) % k
+    """A match's fixed group (from its id, so it never changes as batches are added). Kept once worked out: the reports ask for it tens of millions
+    of times in a full run (the execution report's tests on unseen matches)."""
+    f = _FOLD.get((rid, k))
+    if f is None: f = _FOLD[(rid, k)] = int(hashlib.sha1(rid.encode()).hexdigest(), 16) % k
+    return f
 
 
 def heldout_train(rid, ids, k=FOLDS):

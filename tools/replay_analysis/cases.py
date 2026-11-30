@@ -1573,7 +1573,25 @@ def _num_range(C, f, g, n=400):
     def diff(R):
         a = [y for r in R for y in by[r][0]]; b = [y for r in R for y in by[r][1]]
         return (np.mean(a) - np.mean(b)) if a and b else None
-    d0 = diff(rids); bs = [x for x in (diff(list(rng.choice(rids, len(rids)))) for _ in range(n)) if x is not None]
+    d0 = diff(rids)
+    # The draws (the faster runs, R-902: the execution report alone asks for some 12,000 of these ranges, 27 minutes of a full run as it was written,
+    # `diff` on a list built match by match for each of the n draws). The same matches are drawn (`choice` of a count draws what `choice` of that many
+    # names draws) and each group's values are taken in the same order from one array by position, so every mean is of the same numbers in the same
+    # order as `diff`'s and the range is the same to the last digit: `tools/golden/num_range_check.py` holds the two against each other.
+    N = len(rids)
+    def flat(i):
+        v = [y for r in rids for y in by[r][i]]; ln = np.array([len(by[r][i]) for r in rids], dtype=np.int64)
+        return np.asarray(v) if v else np.zeros(0), ln, np.cumsum(ln) - ln
+    (va, la, sa), (vb, lb, sb) = flat(0), flat(1)
+    def take(v, ln, st, R):
+        L = ln[R]; c = L.cumsum(); tot = int(c[-1]) if len(c) else 0
+        if not tot: return None
+        return v[(st[R] - (c - L)).repeat(L) + np.arange(tot)]
+    bs = []
+    for _ in range(n):
+        R = rng.choice(N, N)
+        a, b = take(va, la, sa, R), take(vb, lb, sb, R)
+        if a is not None and b is not None: bs.append(np.mean(a) - np.mean(b))
     lo, hi = (np.percentile(bs, 5), np.percentile(bs, 95)) if bs else (None, None)
     return d0, lo, hi, sum(len(by[r][0]) for r in rids), sum(len(by[r][1]) for r in rids)
 
@@ -4729,7 +4747,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "split-at-all": send_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "execution": exec_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "attempts": attempts_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
-    elif len(a) >= 2 and a[0] == "pressure": pressure_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "pressure": pressure_report(a[1], a[a.index("--json") + 1] if "--json" in a else None, int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2)      # counts summed over matches: the same on any number of workers
     elif len(a) >= 2 and a[0] == "positions": positions_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 3 and a[0] == "execution-say": exec_say(a[1], a[2], next((x for x in a[3:] if ":" in x and not x.startswith("-")), None), a[a.index("--bench") + 1] if "--bench" in a else None)
     elif len(a) >= 2 and a[0] == "held": held(a[1], a[a.index("--json") + 1] if "--json" in a else None)

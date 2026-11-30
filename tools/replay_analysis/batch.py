@@ -7,13 +7,18 @@
                                        that file starts the "Fetch replays" workflow; --months limits the pool to
                                        those monthly match files
   python3 batch.py add                 once fetched: add every stored replay not yet trained on as the next batch in
-                                       data/model/batches.json; then run learning.py for the report
+                                       data/model/batches.json, and take every stored replay in (data/model/counted.json,
+                                       R-901: until then a fetched replay is read by no run); then run learning.py
 Picks come only from matches played on or after common.PICK_FROM; replays before common.TRAIN_FROM are never added.
 Matches from the last day or so may not have replays on gvg.report yet; the workflow skips what it can't fetch."""
 import datetime, glob, json, os, random, subprocess, sys
 from common import REPO, PICK_FROM, counts
 
 BATCHES = os.path.join(REPO, "data", "model", "batches.json")
+COUNTED = os.path.join(REPO, "data", "model", "counted.json")
+ABOUT = ("The stored replays a Train batch has taken in (R-901: fetching a match is not training on it). `common.replay_index` counts a stored replay only "
+         "if it is listed here (and was played from the counting line on, with no henchman): one fetched since the last batch is read by no run, and is in "
+         "no case, figure or benchmark, until `batch.py add` (the Train batch with \"add batch\" = yes) lists it. Written by nothing else.")
 REQ = os.path.join(REPO, "replays", "requests.txt")
 
 
@@ -43,7 +48,18 @@ def add():
     if new:
         b["batches"].append({"batch": len(b["batches"]), "added": str(datetime.date.today()), "matches": new})
         json.dump(b, open(BATCHES, "w"), indent=1)
+    take_in()
     return new
+
+
+def take_in():
+    """Every stored replay listed as taken in (R-901): the one place a fetched match starts to count. Returns how many were added."""
+    have = stored()
+    if not have: return 0                                     # the replays branch could not be read: the list stays as it is
+    old = set(json.load(open(COUNTED))["matches"]) if os.path.exists(COUNTED) else set()
+    if have - old or not os.path.exists(COUNTED):
+        json.dump({"about": ABOUT, "matches": sorted(old | have)}, open(COUNTED, "w"), indent=0)
+    return len(have - old)
 
 
 if __name__ == "__main__":
