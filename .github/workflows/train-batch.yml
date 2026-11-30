@@ -73,11 +73,11 @@ jobs:
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -123,7 +123,7 @@ jobs:
           mkdir -p /tmp/fetch
           git add -A && git diff --cached --binary > /tmp/fetch/fetch.patch
           ls -la /tmp/fetch
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fetch
           path: /tmp/fetch
@@ -137,15 +137,15 @@ jobs:
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
         run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
           name: fetch
@@ -186,7 +186,7 @@ jobs:
           fi
           gzip -1 -c /tmp/families/plays.json > /tmp/fam/plays.json.gz      # in a trial too: the match report's exporter reads the plays file (the artifact, 7 days)
           ls -la /tmp/fam
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: families
@@ -221,23 +221,23 @@ jobs:
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
         run: nproc && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fetch
           path: /tmp/fetch
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: families
           path: /tmp/fam
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: winmodel-series
           path: /tmp/series
@@ -258,7 +258,7 @@ jobs:
           git add -A data/model && git diff --cached --binary HEAD > /tmp/fammodel/families_model.patch
           cp -r /tmp/families/logs /tmp/fammodel/logs
           ls -la /tmp/fammodel
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: families-model
@@ -276,15 +276,15 @@ jobs:
       matrix:
         k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]      # sixteen since 2026-11-29 (eight before): after an engine change every match is built again here
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
         run: nproc && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fetch
           path: /tmp/fetch
@@ -308,7 +308,7 @@ jobs:
           cd / && find "${HOME#/}/.cache/gvginfo" -type f -newer /tmp/marker > /tmp/newfiles.txt
           wc -l /tmp/newfiles.txt
           tar -czf /tmp/shard/shard-${{ matrix.k }}.tgz -C / -T /tmp/newfiles.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shard-${{ matrix.k }}
           path: /tmp/shard
@@ -326,19 +326,19 @@ jobs:
       matrix:
         k: ["0", "1", "2", "3", "4", "5", "extra"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
         run: nproc && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fetch
           path: /tmp/fetch
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: shard-*
           path: /tmp/shards
@@ -361,7 +361,7 @@ jobs:
           cd / && find "${HOME#/}/.cache/gvginfo" -type f -newer /tmp/marker > /tmp/newfiles.txt
           wc -l /tmp/newfiles.txt
           tar -czf /tmp/tables/tables-${{ matrix.k }}.tgz -C / -T /tmp/newfiles.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: tables-${{ matrix.k }}
           path: /tmp/tables
@@ -373,24 +373,24 @@ jobs:
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries (same versions as the chat workspace)
         run: nproc && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fetch
           path: /tmp/fetch
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: shard-*
           path: /tmp/shards
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: tables-*
           path: /tmp/tables
@@ -422,7 +422,7 @@ jobs:
       - name: The win model's held-out chance every 5 s (for the families' prices; an artifact, never committed)
         working-directory: tools/replay_analysis
         run: mkdir -p /tmp/series && python3 cases.py winmodel-series /tmp/series/winmodel_series.json.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: winmodel-series
           path: /tmp/series
@@ -433,7 +433,7 @@ jobs:
           git add -A && git diff --cached --binary > /tmp/state/prep.patch
           tar -czf /tmp/state/prep.tgz -C / "${HOME#/}/.cache/gvginfo" tmp/ga
           ls -la /tmp/state
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: prep
           path: /tmp/state
@@ -455,15 +455,15 @@ jobs:
           - id: nodes-deaths
             arg: "nodes:deaths"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
         run: nproc && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: prep
           path: /tmp/state
@@ -485,7 +485,7 @@ jobs:
           cd / && find "${HOME#/}/.cache/gvginfo" -type f -newer /tmp/marker > /tmp/newfiles.txt
           tar -czf /tmp/out/${{ matrix.id }}-cache.tgz -C / -T /tmp/newfiles.txt
           ls -la /tmp/out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: part-${{ matrix.id }}
           path: /tmp/out
@@ -497,28 +497,28 @@ jobs:
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
         run: nproc && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: prep
           path: /tmp/state
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: part-*
           path: /tmp/parts
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: families
           path: /tmp/fam
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: families-model
           path: /tmp/fammodel

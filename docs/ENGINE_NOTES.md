@@ -1172,8 +1172,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   `download-artifact` v5 changed the path only for a download by id (ours are by name or pattern) and v8 FAILS on a digest mismatch where v4
   warned (wanted: fail loudly, R-460) and leaves a file that is not a zip as it is. In place on the five small workflows (`checkout`,
   `setup-node`); "Fetch replays" with nothing requested passed (run 46454032929: 24 s, "Stored 0 new replays", runner 2.338.2, no warning).
-  NOT in place on `train-batch.yml`: a trial runs the families job only, so its `shard` to `finish` jobs (where the artifacts are joined by
-  pattern) are tried by a full run alone, and the retirement's change to those jobs has not run yet. The first push from a `checkout@v7`
+  On `train-batch.yml` too, the same day (R-895: his word, both changes in one run to save a run), NOT RUN: a trial runs the families job
+  only, so its `shard` to `finish` jobs (where the artifacts are joined by pattern) are tried by a full run alone, and that run is also the
+  first of the retirement's change to those jobs. Told apart by the failing step: a `uses:` step is the versions, a script the retirement. The first push from a `checkout@v7`
   checkout will be the next "Update matches", "Sync" or "Update skills" run that has something to commit: look at it.
 
 ### 38. Before the next training run (R-398)
