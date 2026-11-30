@@ -32,6 +32,8 @@ export async function renderReport(view, [rid] = []) {
   await loadMarks();
   const mk = marking(r, () => draw());
   const fid = (m) => `f-${m.t}-${m.team}`, did = (d) => `d-${d.t}-${d.team}-${d.who}`, oid = (m) => `o-${m.kind}-${m.t}`;
+  const aid = (a) => `o-${a.kind}-${a.t}-${a.by || a.team}`;      // an account (split, push on a flagger, opening): a decision, as the Other moments line it replaces
+  const accts = r.accounts || [];
   const outline = r.map_id != null ? await fetch(`data/maps/outline/${r.map_id}.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
   const [A, B] = r.teams;
   const C = { [A.tag]: SIDE[A.side] || "#1f5fd1", [B.tag]: SIDE[B.side] || "#c62828" };
@@ -105,6 +107,31 @@ export async function renderReport(view, [rid] = []) {
     </details></article>`;
   };
 
+  // an account (cases.accounts, round 1): its sentences word for word, the first as its lead; the chance of winning of the team it is told for
+  const ALINE = { spot: "rp-info", price: "muted small", similar: "muted small", tested: "muted small" };
+  const acctHead = (a) => a.kind === "split" ? `${esc(a.by)} splits (${a.size}) · ${esc(a.team)} answers`
+    : a.kind === "push flagger" ? `${esc(a.team)} pushes ${esc(a.foe)}'s flagger` : `${esc(A.tag)} v ${esc(B.tag)}`;
+  const acctChance = (a) => {
+    const ch = a.chance, ks = Object.keys(ch.after).sort((x, y) => x - y);
+    if (!ks.length) return "";
+    const at = a.kind === "opening" ? (k) => clock(+k) : (k) => `${k} s on`;
+    return `<b>${esc(a.team)} ${Math.round(ch.before)}%</b> → ${ks.map((k) => `${at(k)} ${Math.round(ch.after[k])}%`).join(", ")}${a.swing == null ? "" : ` <b>(${wp(a.swing)}${a.kind === "opening" ? ` by ${clock(+ch.read)}` : ", 180 s on"})</b>`}${ch.at_0 != null && a.kind !== "opening" ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`;
+  };
+  const acctCard = (a, n) => {
+    const [first, ...more] = a.lines;
+    const col = a.kind === "opening" ? MOMENT : C[a.by || a.team];
+    return `<article class="rp-card" id="rp-a-${a.t}-${esc(a.by || a.team)}" style="border-left-color:${col}"><details class="rp-card-d" open>
+      <summary><header><span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>
+        <b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b> ${a.swing == null ? "" : `<span class="muted">${esc(a.team)} ${wp(a.swing)}</span>`}</header></summary>
+      <p class="rp-lead">${esc(first[1])}</p>
+      ${more.map(([k, l]) => `<p class="${ALINE[k] || ""}">${esc(l)}</p>`).join("")}
+      ${a.kind === "opening" ? "" : `<dl class="rp-dl"><dt>Win chance</dt><dd>${acctChance(a)}</dd></dl>`}
+      ${a.deaths.filter((i) => r.deaths[i].with == null).length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${a.deaths.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
+      ${mk.row(aid(a), "decision", first[1])}
+    </details></article>`;
+  };
+  const elId = (x) => (x.lines && !x.event ? `rp-a-${x.t}-${x.by || x.team}` : `rp-m-${x.t}`);
+
   // the hall: gvg.report's walkable outline, the key moments where the deciding team stood, the deaths where they fell
   const hall = (key) => {
     if (!outline) return `<p class="muted">No outline for this hall.</p>`;
@@ -114,7 +141,7 @@ export async function renderReport(view, [rid] = []) {
     const d = traps.map(([a, b, yt, c, e, yb]) => `M${a} ${Y(yt)}L${b} ${Y(yt)}L${e} ${Y(yb)}L${c} ${Y(yb)}Z`).join("");
     const dot = (dd, i) => { if (!dd.at) return ""; const [x, y] = dd.at, col = C[dd.team]; return `<g class="rp-go" data-go="rp-d-${i}"><circle cx="${x}" cy="${Y(y)}" r="${R * 1.4}" fill="transparent"/><title>${clock(dd.t)} ${esc(dd.team)}'s ${esc(dd.who)} dies</title>
       <path d="M${x - R} ${Y(y) - R}L${x + R} ${Y(y) + R}M${x + R} ${Y(y) - R}L${x - R} ${Y(y) + R}" stroke="${col}" stroke-width="${R * 0.45}"/></g>`; };
-    const mk = (mo, i) => mo.at ? `<g class="rp-go" data-go="rp-m-${mo.t}"><title>${clock(mo.t)}: ${esc(mo.event)}</title><circle cx="${mo.at[0]}" cy="${Y(mo.at[1])}" r="${R * 1.7}" fill="#fff" stroke="${MOMENT}" stroke-width="${R * 0.4}"/>
+    const mk = (mo, i) => mo.at ? `<g class="rp-go" data-go="${esc(elId(mo))}"><title>${clock(mo.t)}: ${esc(mo.event || mo.lines[0][1])}</title><circle cx="${mo.at[0]}" cy="${Y(mo.at[1])}" r="${R * 1.7}" fill="#fff" stroke="${MOMENT}" stroke-width="${R * 0.4}"/>
       <text x="${mo.at[0]}" y="${Y(mo.at[1]) + R * 0.75}" text-anchor="middle" font-size="${R * 2.1}" fill="${MOMENT}" font-weight="600">${i + 1}</text></g>` : "";
     return `<svg viewBox="${x0 - pad} ${Y(y1) - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}" class="rp-map" role="img" aria-label="${esc(r.map)}: where the key moments and deaths happened">
       <path d="${d}" fill="#e6e6e1" stroke="#e6e6e1" stroke-width="${R * 0.5}" stroke-linejoin="round"/>
@@ -138,23 +165,28 @@ export async function renderReport(view, [rid] = []) {
       <text x="${L0 - 6}" y="${Y(0)}" text-anchor="end" class="rp-ax" style="fill:${C[B.tag]}">${esc(B.tag)}</text>
       <polyline points="${pts.map(([t, v]) => `${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#111" stroke-width="2"/>
       ${r.deaths.map((d, i) => `<line class="rp-go" data-go="rp-d-${i}" x1="${X(d.t)}" x2="${X(d.t)}" y1="${Y(0) - 7}" y2="${Y(0)}" stroke="${C[d.team]}" stroke-width="2"><title>${clock(d.t)} ${esc(d.team)}'s ${esc(d.who)} dies</title></line>`).join("")}
-      ${key.map((m, i) => `<g class="rp-go" data-go="rp-m-${m.t}"><circle cx="${X(m.t)}" cy="${Y(m.a_before)}" r="10" fill="#fff" stroke="${MOMENT}" stroke-width="2"/>
-        <text x="${X(m.t)}" y="${Y(m.a_before) + 4}" text-anchor="middle" class="rp-ax" style="fill:${MOMENT};font-weight:600">${i + 1}</text></g>`).join("")}</svg>`;
+      ${key.filter((m) => m.a_before != null).map((m) => `<g class="rp-go" data-go="${esc(elId(m))}"><circle cx="${X(m.t)}" cy="${Y(m.a_before)}" r="10" fill="#fff" stroke="${MOMENT}" stroke-width="2"/>
+        <text x="${X(m.t)}" y="${Y(m.a_before) + 4}" text-anchor="middle" class="rp-ax" style="fill:${MOMENT};font-weight:600">${key.indexOf(m) + 1}</text></g>`).join("")}</svg>`;
   };
 
   const draw = () => {
-    const key = r.moments.filter((m) => Math.abs(m.swing) >= cut).sort((a, b) => a.t - b.t);
-    const rest = r.moments.filter((m) => Math.abs(m.swing) < cut);
-    const inKey = new Set(key.flatMap((m) => m.deaths));
+    const isKey = (x) => (x.kind === "opening" && x.lines) || (x.swing != null && Math.abs(x.swing) >= cut);   // the opening always, one a match
+    const key = [...r.moments, ...accts].filter(isKey).sort((a, b) => a.t - b.t || (a.event ? 1 : 0) - (b.event ? 1 : 0));
+    const rest = r.moments.filter((m) => !isKey(m));
+    const restA = accts.filter((a) => !isKey(a));
+    const inKey = new Set(key.flatMap((m) => m.deaths));      // a flag card's or an account's window
     const lone = r.deaths.map((_, i) => i).filter((i) => !inKey.has(i) && r.deaths[i].with == null);
     view.querySelector("#rp-chart").innerHTML = chart(key);
     view.querySelector("#rp-map").innerHTML = hall(key);
     view.querySelector("#rp-cutv").textContent = `${cut} WP`;
     view.querySelector("#rp-cutv2").textContent = `${cut} WP`;
-    view.querySelector("#rp-key").innerHTML = key.length ? key.map((m, i) => card(m, i + 1)).join("") : `<p class="muted">No flag decision moved the win chance by ${cut} WP or more.</p>`;
+    view.querySelector("#rp-key").innerHTML = key.length ? key.map((m, i) => (m.event ? card(m, i + 1) : acctCard(m, i + 1))).join("") : `<p class="muted">No flag decision, split or push on a flagger moved the win chance by ${cut} WP or more.</p>`;
     view.querySelector("#rp-lone").innerHTML = lone.length ? `<details class="rp-lone-d"${loneOpen ? " open" : ""}><summary><h3 class="rp-h">Deaths outside the key moments <span class="muted">(${lone.length})</span></h3></summary><ul class="rp-deaths">${lone.map((i) => death(r.deaths[i], i)).join("")}</ul></details>` : "";
-    view.querySelector("#rp-rest").innerHTML = `<summary>Other moments (${rest.length + r.other_moments.length})</summary>
-      ${rest.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">Flag:</span> ${esc(m.event)} <span class="muted">${esc(m.team)} ${m.chance[0]}% to ${m.chance[1]}%</span></p>${mk.row(fid(m), "decision", m.event)}`).join("")}
+    const restAll = [...rest.map((m) => ({ t: m.t, html: `<p><b>${clock(m.t)}</b> <span class="muted">Flag:</span> ${esc(m.event)} <span class="muted">${esc(m.team)} ${m.chance[0]}% to ${m.chance[1]}%</span></p>${mk.row(fid(m), "decision", m.event)}` })),
+      ...restA.map((a) => ({ t: a.t, html: `<details class="rp-acct-d"><summary><b>${clock(a.t)}</b> <span class="muted">${esc(KIND[a.kind] || a.kind)}:</span> ${esc(a.lines[0][1])} <span class="muted">${a.swing == null ? "" : `${esc(a.team)} ${Math.round(a.chance.before)}% to ${Math.round(a.chance.before + a.swing)}%`}</span></summary>
+        <div class="rp-break">${a.lines.slice(1).map(([k, l]) => `<p class="${ALINE[k] || ""}">${esc(l)}</p>`).join("")}<p><span class="muted">Win chance:</span> ${acctChance(a)}</p></div></details>${mk.row(aid(a), "decision", a.lines[0][1])}` }))].sort((x, y) => x.t - y.t);
+    view.querySelector("#rp-rest").innerHTML = `<summary>Other moments (${restAll.length + r.other_moments.length})</summary>
+      ${restAll.map((x) => x.html).join("")}
       ${r.other_moments.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">${esc(KIND[m.kind] || m.kind)}:</span> ${esc(m.reads)}</p>${mk.row(oid(m), "decision", m.reads)}`).join("")}`;
     view.querySelector("#rp-mk-head").innerHTML = mk.head();
     view.querySelector("#rp-mk-foot").innerHTML = mk.foot();
@@ -178,7 +210,7 @@ export async function renderReport(view, [rid] = []) {
     <div class="rp-cols"><div>
       <h3 class="rp-h">${esc(A.tag)}'s Win Chance</h3>
       <div id="rp-chart"></div>
-      <p class="rp-cut-fixed muted small">Key moments: the flag decisions after which the win chance moved by <span id="rp-cutv2"></span> or more.</p>
+      <p class="rp-cut-fixed muted small">Key moments: the opening, and the flag decisions, splits and pushes on a flagger after which the win chance moved by <span id="rp-cutv2"></span> or more.</p>
       <div class="rp-cut"><label for="rp-cutr">Key moments: win chance moved by at least</label>
         <input type="range" id="rp-cutr" min="0" max="25" step="1" value="${cut}"><span id="rp-cutv"></span></div></div>
       <div><h3 class="rp-h">${esc(r.map)}</h3><div id="rp-map"></div></div></div>
@@ -187,7 +219,7 @@ export async function renderReport(view, [rid] = []) {
     <div id="rp-lone"></div>
     <details id="rp-rest" class="rp-rest"></details>
     <div id="rp-mk-foot"></div>
-    <p class="muted small rp-work-only">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives are readings of similar spots, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
+    <p class="muted small rp-work-only">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives and a split's similar spots are readings, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
   view.querySelector("#rp-cutr").addEventListener("input", (e) => { cut = +e.target.value; draw(); });
   const body = document.body;
   const leave = () => { body.classList.remove("rp-clean"); window.removeEventListener("hashchange", leave); };
