@@ -2,6 +2,10 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-30, morning (the same chat): the rebuild read; documents only
+- The one rebuild (run 46361709889 on main 4c43b69, his start, 1 h 22 min): every job passed, the old stages on the new code for the first time; Opus read it and ran the exporter (`reports` 5829bcf). Families' sixty held-out tests: stand-in 14 better, 25 no clear difference, 1 worse, 20 too few; win model's prices 11, 28, 1, 20: the stand-in stays (R-858). The one worse: the opening's "hand it on or keep it" at 8:00. Old kinds 3 of 13 better against 6, on 440 trained matches against 506.
+- Put to him in the chat with the next steps (his marks on the site; (c) in a new chat). The handoff rewritten for it.
+
 ## 2026-11-29, midnight, to 2026-11-30 (one chat): Fable's review of what the merge needs; R-890 to R-892; the sixth pass of words (`bundle-4` 13e7c21; no reading changes); SPEC and METHODS in place; BUNDLE 4 MERGED INTO MAIN (82b4fad)
 - Opus's late readability test passes on the fifth pass's words. The merge tried on paper (main 7cd5096 with `bundle-4` 6de1048): the two known conflicts only; `docs/`, `knowledge/` and the site come out as main's; the review key, the development set and the hall labels are the same on both; main's `data/skills.json` (the pull of 29 November) moves no play.
 - Found by the review: `match-report` (fae6b19) no longer merges into main cleanly (the routes line of `assets/js/app.js`, since the Mechanics tab came off): a note for Opus given to him in the chat. The Train batch's `add_batch` defaults to yes: the rebuild needs no. Leftovers named for (c) (HANDOFF "Next" 4).
