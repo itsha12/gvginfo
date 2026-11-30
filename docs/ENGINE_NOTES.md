@@ -743,9 +743,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   (who splits, and into what, follows the spot): the full set at the checkpoint, and no verdict is built on it.
   Claude's drafts, his to overrule: `ACCT_H` 180 s, as the flag cards (60 and 90 s ride along on the record);
   `MOVE_MIN` 0.05 (a smaller share is not said); `QUIET` one point; `ALONG_MAX` six stretches said one by one; the
-  morale note said short on every account. Not built here (other lanes' files): `accounts` is not yet a report of
-  `tools/golden/families.sh` (to add at the checkpoint: `accounts:accounts:account_cases`, in a group), and the
-  page is the Report lane's. Their words get the round's one pass, and the readability test, at the checkpoint.
+  morale note said short on every account. Not built here (other lanes' files): the page is the Report lane's. Since round 1's
+  checkpoint (2026-11-30, `round1`) `accounts` is a report of `tools/golden/families.sh` (`accounts:accounts:account_cases`,
+  after `handoff`; group c of the workflow's reports; 15 s on the development set): a run that cannot tell them fails (R-460). Their words get the round's one pass, and the readability test, at the checkpoint.
 
 ### 25. The Lord push and Lord damage
 - The Lord push and Lord damage (R-632, R-633). Lord damage is gvg.report's to say, everywhere: what decides 28:00 is
