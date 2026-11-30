@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-30, afternoon, a new chat (Fable, Sentences lane): round 1, the accounts (branch `round1-sentences`; `cases.py` only, no reading changes)
+- Round 1's Sentences item as ruled (R-903): a split and its answer, the opening and a push on a flagger as sentences, each with the chance of winning before and after: `cases.py accounts`, and `cases.accounts(D, M, B)` for the exporter (notes 24, last item).
+- Built on `split_cases`, `push_cases` and `opening_cases` as they are; one account a split (the chance of the team it is sent against, its similar spots a reading), one a push (the pushers' chance, no verdict, R-597), one a match for the opening (no verdict, R-608; nothing on "hand it on or keep it").
+- The price line (R-904): what the stand-in's change was made of, by priced quantity (`_move_parts`: the shares add up to the change, checked on every account, R-460); a price that is all but 0 or 100 is told apart from one where nothing priced changed.
+- How far the stand-in moved (the report's section 2), development set, 79 counted matches, 411 splits and 183 pushes: 180 s on a split's window moves it 5.0 points in the middle and a push's 4.9, against 5.4 for any window of a match; a split that took and lost nothing 4.8. It does not see a split or a push as such; it registers a split's deaths (+6.1, +4.1 to +8.4, for the defending team) and a stopped flag (+4.6 for the pushers), and a pit NPC taken does not show as a loss (+3.2, -0.2 to +6.7).
+- Checked on the development set (read here at main 4af4af9: 82 matches, 6,933 plays, 323 Classic rows pass): `splits`, `pushes`, `opening` and `cards` print the same to the byte before and after; the accounts run on every counted match of it, and on a made-up win model series for `--prices model`.
+- Not run: a full pass (the checkpoint's). Not touched: any measurement module, the exporter, the site, `families.sh`, main. Nothing started on GitHub.
+
 ## 2026-11-30, afternoon, a new chat (Fable, Reading lane): round 0, the faster runs built, tried and merged (R-905; R-904 confirmed)
 - His word: two of the four parts (R-905: a kept reading and the held-out models on ten machines left out); the stand-in is the price used now (R-904 confirmed).
 - The reading on sixteen machines: `moments.py all --shard K N` leaves its parts, the plain command joins them. Three shards of the development set joined: the plays file byte for byte main's.

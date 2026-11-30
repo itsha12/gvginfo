@@ -115,6 +115,11 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
   minute before the decision is read as well, so a gain already there before the call is named.
 - **Reading checks**: the timing ladder (`cases.py ladder`, R-545) and his given (R-542), both before anything is read
   from the advice.
+- **The accounts** (R-903; `cases.py accounts`): a split and its answer, the opening and a push on a flagger as
+  sentences, with the chance of winning before and 180 s after (the opening: at 3:00, 5:00 and 8:00). What the
+  stand-in's change was made of (`_move_parts`, R-904): each priced quantity's step on the model's scale times the one
+  slope that takes the whole step to the whole change, so the shares add up to the change; "any window"
+  (`_series_moves`) is every stretch of that length of the same matches, to set a moment's move beside.
 - **The card** (R-844): each family's own at its fourth stage, one sentence a match moment (`cases.py cards`: the Flag
   advice card). A verdict on a card is a reading, not advice, until its scenario's test shows a gain: say so whenever
   one is shown to him. The card gives its verdict at 180 s (R-886); the times it is to give in its place are chosen

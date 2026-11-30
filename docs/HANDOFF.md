@@ -33,9 +33,8 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
    now), up to 500 a run; the henchman check after (`integrity.py henchmen`, committed to main). No training (R-901).
 
 ## Then: round 1 (R-903; `docs/PLAN.md`, 8). Its list is ruled; Claude proposes its five games (question 6)
-- Sentences (second Fable chat): the account of a split and its answer, of the opening, and of a push on a flagger,
-  each with the chance of winning before and after; and how far the stand-in moved on them (R-904).
-- Report (Opus): those parts on the page.
+- Sentences (second Fable chat): BUILT on `round1-sentences` (`cases.py accounts`; notes 24, last item); not yet in `families.sh`.
+- Report (Opus): those parts on the page, from `cases.accounts(D, M, B)`: its docstring names every field of a record.
 - Reading (Fable): the fixes held for family 4 (the flag tally that counts a following runner twice, R-408, notes 22;
   the four faults in a death's lines and a missed heal judged at later starts, notes 44, last item); what followed
   each play recorded every 30 s (R-890); the usual rank over the matches taken in, and the digest's third hash
@@ -49,6 +48,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 - The counted list is its own file, not `batches.json` (the win model's list: 81 counted matches are in no batch).
 - `data/model/prices_model/` (the last run's second-price files) is removed: the report would print them as current.
 - Sixteen machines read, six run the reports. Nothing was copied from the trial to main: no reading moved.
+- Sentences: an account reads 180 s on, as a card; a price part under 0.05 points is unsaid; "hardly moved" is under 1 point.
 
 ## Open for Denning
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,

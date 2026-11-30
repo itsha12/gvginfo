@@ -74,6 +74,7 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py energy <plays file> [--json <out.json>]                         energy at the decisions (R-689): what followed each call by the fight's monk energy
         python3 cases.py excuse <plays file> [--json <out.json>]                         the energy excuse (R-689, piece 3): the monks out at a death, where the minute's energy went, the midline at a failure to kill
         python3 cases.py positions <plays file> [--json <out.json>]                      the readings from positions (stage 5): their cut-offs from the data, each kind checked once
+        python3 cases.py accounts <plays file> [f1 | <report id>] [--json <out.json>]    the accounts of a split and its answer, the opening and a push on a flagger (the match report, round 1), and how far the stand-in moved on them (R-904)
         python3 cases.py winmodel-series <out.json.gz>                                   the win model's held-out chance of every trained match every 5 s (the Train batch workflow's prepare job)
         python3 cases.py <report> <plays file> ... --prices model [--series <file>]      any report priced by the win model in the stand-in's place (the close, R-855)
 A reading tool over the plays file: it writes no prepared data and is in no cache key (cache.REPORT_LAYER)."""
@@ -4676,6 +4677,462 @@ def positions_report(path, out_json=None):
     return res
 
 
+# ---- the accounts (docs/PLAN.md round 1; R-897, R-903, R-904): a split and its answer, the opening, a push on a flagger, each as sentences
+# What the engine already reads of these three is put into words for the match report: what happened, what followed on the fixed record, and the team's
+# chance of winning before and after, by the same price as the flag cards (the stand-in, R-904). One account a split (both teams' plays of it, told once,
+# with the chance of the team it is sent against), one a match for the opening (both teams, the chance of the first team named), one a push on a flagger
+# (the chance of the team that pushes). Only a split carries like spots, and they are a reading, not advice, until the test on unseen matches shows a
+# gain for its size of split; a push takes none (R-597) and the opening none yet (its "hand it on or keep it" waits on the Reading lane). Each account
+# says what the stand-in's change was made of, since it prices seven quantities and knows nothing of who stands where (his concern, R-904): `moved`
+# on the record, the price line in the words, and `cases.py accounts`, section 2, over every split and push of the run. Nothing here changes a play,
+# a case or a price: the cases are `split_cases`, `push_cases` and `opening_cases` as the reports read them.
+ACCT_H = "180"                                   # an account's "after" is the fixed record 180 s on, as a flag card's (R-294, R-543); 60 and 90 s ride along on its record
+MOVE_PARTS = ("flags", "death penalty", "morale boosts", "pit NPCs", "Lord health", "the aggressiveness lead (Lord damage, for 28:00)")      # what the stand-in prices beside the strength gap, which no moment moves
+MOVE_MIN = 0.05                                  # a part under a twentieth of a point is not said (Claude's draft)
+QUIET = 1.0                                      # "the stand-in hardly moved": under one point of win chance over the window (Claude's draft, for the check of R-904)
+ALONG_MAX = 6                                    # the stretches of a split said one by one; a longer split says how many more there were (Claude's draft)
+_COUNT = ("no players", "one player", "two players", "three players")
+_n_players = lambda n: _COUNT[n] if n < len(_COUNT) else f"{n} players"
+_flag_words = lambda lead, us, them: "flag lead not read" if lead is None else f"{us} ahead by {lead:.1f} flags" if lead >= 0.35 else f"{them} ahead by {-lead:.1f} flags" if lead <= -0.35 else "flags level"
+_morale_words = lambda v: "no death penalty or boost" if v == 0 else f"{v:+.0f}"
+_hold_words = lambda stand, us, them: f"{us} holds the stand" if stand == "own" else f"{them} holds the stand" if stand == "enemy" else "nobody holds the stand"
+_up_words = lambda a, b, us, them: f"{us} up by {a - b:.0f}" if a > b else f"{them} up by {b - a:.0f}" if b > a else "even"
+_place_words = lambda step, own, foe: PLACE.get(int(step), "elsewhere").format(own=own, foe=foe) if step is not None else "place not read"
+
+
+def _move_parts(beta, x0, x1):
+    """What a change in the stand-in's chance of winning is made of, in win points: the price of a position is a logistic of seven quantities, so between
+    two positions each quantity's share of the change is its own step on the model's scale times the one slope that takes the whole step to the whole
+    change (the shares add up to the change exactly). Two shares can be larger than the change and of opposite sign: a death won and half a flag lost.
+    Returns ({part: points}, the change in points); the strength gap is the same at both ends and has no share."""
+    z = [float(b) * (v1 - v0) / s for b, v0, v1, s in zip(beta, x0, x1, SCALE)]
+    p0, p1 = chance(beta, x0), chance(beta, x1)
+    k = 100 * (p1 - p0) / sum(z) if abs(sum(z)) > 1e-9 else 100 * p0 * (1 - p0)
+    return {name: k * zi for name, zi in zip(MOVE_PARTS, z[1:])}, 100 * (p1 - p0)
+
+
+def _acct_price(D, M, B, rid, team, st, af0, recs, p0, v, pre):
+    """An account's chance of winning and what moved it. `recs`: {seconds on: the fixed record then}; `af0`: the record the chance at the start was read
+    from (`priced`). Returns (`chance`: the team's chance at 0:00, before, what the 60 s before did to it, and after at each second read, in %;
+    `moved`: at each second read the change in points, whether the match ended inside the window, the stand-in's parts of the change (None where the
+    win model priced it, `--prices model`, or the match ended; no part where each was under MOVE_MIN), `quiet` under QUIET points, and `still` where
+    none of the quantities the stand-in prices changed).
+    A stand-in change that its parts do not add up to stops the run (R-460)."""
+    m = M[rid]; beta, gap = B[m["fold"]], m["gap"][team]
+    stand_in = SERIES is None or rid not in SERIES
+    began = _began(B, m, rid, team, D)
+    ch = {"team": team, "at_0": None if began is None else round(100 * began, 1), "before": round(100 * p0, 1), "pre": None if pre is None else round(pre, 1),
+          "after": {H: round(100 * p0 + v[H], 1) for H in recs if v.get(H) is not None}}
+    x0 = position(st, af0, gap, False); moved = {}
+    for H, r in recs.items():
+        if v.get(H) is None: continue
+        if r["ended"]: moved[H] = {"points": round(v[H], 1), "ended": True, "parts": None, "quiet": False, "still": False}; continue
+        parts = still = None
+        if stand_in:
+            x1 = position(st, r, gap, True)
+            raw, d = _move_parts(beta, x0, x1)
+            if abs(d - v[H]) > 0.01 or abs(sum(raw.values()) - d) > 0.01: raise ValueError(f"{rid}: the stand-in's change {H} s on ({v[H]:+.2f}) is not what its parts add up to ({sum(raw.values()):+.2f}) (R-460)")
+            parts = {k: round(x, 2) for k, x in raw.items() if abs(x) >= MOVE_MIN}
+            still = all(a_ == b_ for a_, b_ in zip(x0, x1))      # none of its quantities changed (a price that is all but 0 or 100 can move by nothing though they did: that is not `still`)
+        moved[H] = {"points": round(v[H], 1), "ended": False, "parts": parts, "quiet": abs(v[H]) < QUIET, "still": bool(still)}
+    return ch, moved
+
+
+def _price_words(team, mv, before, what="it"):
+    """The price line of an account: what the stand-in's change over the window was made of, in its own terms. `before`: the chance it started from, %."""
+    if mv["ended"]: return "The price of a position: the match ends inside the window, so the change is the result itself."
+    if mv["parts"] is None: return ""                        # priced by the win model: its change has no parts to say
+    if mv["still"]: return f"The price of a position (it knows flags, deaths, boosts, pit NPCs and the Lord, never who stands where) did not move: nothing it prices changed, so it reads {what} as costing {team} nothing."
+    if not mv["parts"]: return f"The price of a position hardly moved ({mv['points']:+.1f} points): at {before:.0f}% for {team} it reads the match as all but decided, and what followed could not move it."
+    parts = "; ".join(f"{k} {x:+.1f}" for k, x in sorted(mv["parts"].items(), key=lambda kv: -abs(kv[1])))
+    return f"The price of a position moved {mv['points']:+.1f} points for {team}, made of: {parts}."
+
+
+def _followed_words(us, them, r, ch, mv, H=ACCT_H, since="the telling"):
+    """What followed over the whole map on the fixed record, with the chance of winning before and after."""
+    lc = r["lead_change"]
+    lead = f"the match ends inside the {H} s, {us} {'winning' if ch['after'][H] > 50 else 'losing'} it" if r["ended"] else f"flag lead change {'not read' if lc is None else format(lc, '+.2f') + ' flags for ' + us}"
+    return (f"What followed over the whole map, {H} s from {since}: deaths {us} {r['deaths'][0]}, {them} {r['deaths'][1]}; NPCs lost {us} {r['npcs'][0]}, {them} {r['npcs'][1]}; "
+            f"boosts {us} {r['boosts'][0]}, {them} {r['boosts'][1]}; {lead}; {us}'s chance of winning {ch['before']:.0f}% to {ch['after'][H]:.0f}% ({mv['points']:+.1f}).")
+
+
+# -- a split and its answer
+_STRETCH = {"defended": "{k} against {n} defending", "nobody": "{k} with nobody on it", "collapse": "a collapse on it, {n} on {k}", "whole team": "{B}'s whole team turns on it"}
+
+
+def _held_on(s):
+    """How many of the defending team's players a split held at most, and for how many seconds it had a defender on it (its stretches laid over one another)."""
+    on = sorted((a, b) for a, b, _, n, _ in s["stretches"] if n > 0)
+    secs, end = 0, None
+    for a, b in on:
+        a = a if end is None else max(a, end)
+        if b > a: secs += b - a
+        end = b if end is None else max(end, b)
+    return max((n for _, _, _, n, _ in s["stretches"]), default=0), secs
+
+
+def _answer_words(s, read, B, names=()):
+    """The answer a split has met `read` s after it is told, in his names (R-566, R-569), with the numbers it is read from."""
+    size, ans = _split_answer(s, read)
+    if ans is None: return f"{read} s in, the split is not on {B}'s ground (over by then, or not there yet)"
+    k, n, mk = s["numbers"][s["at"].index(read)][:3]
+    on = f"{k} of the split {'is' if k == 1 else 'are'} on {B}'s ground"
+    if ans == "nobody coming": return f"{read} s in, {on} with nobody on {'him' if k == 1 else 'them'} and nobody coming (no defender within 20 s more)"
+    if ans == "a defender on his way": return f"{read} s in, {on} with nobody on {'him' if k == 1 else 'them'} yet and a defender on his way (there within 20 s more)"
+    if ans == "the whole team": return f"{read} s in, {on} and {B}'s whole team is turning on {'him' if k == 1 else 'them'} ({n} there so far): \"{ans}\""
+    if ans == "a collapse": return f"{read} s in, {on} with {n} on {'him' if k == 1 else 'them'}, players come over from the main fight among them: \"{ans}\""
+    who = f" ({', '.join(names)})" if names and len(names) == n else ""
+    monks = "" if n == 1 or not mk else f", {'all' if mk == n else mk} of them monks" if mk > 1 else ", one of them a monk"
+    return f"{read} s in, {on} with {n} defending{who}{monks}: \"{ans}\""
+
+
+def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
+    """One split and its answer as sentences. `c`: its case (`split_cases`); `p`: the defending team's play of its first told stretch; `a`: the
+    splitting team's first play of it; `s_`, `i`: its scenario among the like spots and its place there (None where its size has too few cases, or
+    it was not on their ground 20 s in). Returns its record (`accounts`); `account_text` prints it."""
+    s, m = p["split"], M[c["rid"]]; us = p["team"]; them = next(t for t in m["teams"] if t != us)
+    st, af = p["at_told"]["state"], p["at_told"]["after"]; told = s["told"]
+    who = list(a["who"]) if a else []
+    name = a["scenario"].split(":")[0] if a else f"{them}'s split"             # the engine's own name for it: "ohno's split by the back door"
+    mk = s["monks"]; monks = "" if not mk or not who else ", a monk" if len(who) == 1 else ", one of them a monk" if mk == 1 else f", {mk} of them monks"
+    on = f"{name}: {_n_players(len(who))} ({', '.join(who)}){monks}, sent against {us}" if who else f"{name}: {_n_players(s['size'])}, sent against {us}"
+    left = f"Its first player leaves at {cl(s['left'])}; it" if s["left"] < told else "It"
+    way = (f"{left} crosses to {us}'s side at {cl(s['crossed'])} and reaches {us}'s base, {us}'s footmen or a defender at {cl(s['reached'])}." if s["reached"] is not None
+           else f"{left} crosses to {us}'s side at {cl(s['crossed'])} and does not reach {us}'s base, {us}'s footmen or a defender.")
+    head = f"{cl(told)}  {on}. {way}"
+    # the spot, from the side of the team it is sent against (the answer is theirs): what the like spots are matched on (SPLIT_VARS) that a player would say
+    mor = af["90"]["morale"]; pa = s["pit_alive"]
+    pit = [f"{pa[k]} {k}{'s' if pa[k] != 1 else ''}" for k in ("knight", "archer") if pa.get(k)] + (["the Bodyguard"] if pa.get("bodyguard") else [])
+    more = ([f"{s['home']} of {us}'s players already in their base"] if s["home"] else []) + ([f"a flag run of {us}'s under way"] if s["runner_out"][1] else []) \
+        + ([f"a flag run of {them}'s under way"] if s["runner_out"][0] else []) + ([f"{us} has a split of its own out"] if s["own_split"] else []) \
+        + ([f"dead {us} {s['dead'][1]}, {them} {s['dead'][0]}"] if any(s["dead"]) else [])
+    ch, moved = _acct_price(D, M, B, c["rid"], us, st, af["90"], {H: af[H] for H in HORIZONS}, c["p0"], c["v"], c["pre"])
+    spot = (f"The spot, for {us} (the team it is sent against): {_hold_words(st['stand'], us, them)}" + ("" if st["boost_in"] is None else f", boost in {st['boost_in']:.0f} s")
+            + f"; main fight {us} {st['main'][0]} v {them} {st['main'][1]} ({_up_words(st['main'][0], st['main'][1], us, them)}); {us}'s main team {_place_words(s['steps'][1], us, them)}, {them}'s {_place_words(s['steps'][0], them, us)}; "
+            f"morale (the eight summed) {us} {_morale_words(mor[0][0])}, {them} {_morale_words(mor[1][0])}; {_flag_words(st['flag_lead'], us, them)}; base res in {s['res_in']:.0f} s; "
+            f"{us}'s pit: {', '.join(pit) if pit else 'no pit NPC left'}" + "".join(f"; {x}" for x in more) + f"; {us}'s chance of winning {ch['before']:.0f}%{_began_words(None if ch['at_0'] is None else ch['at_0'] / 100)}.")
+    names = p["who"] if p["side"] == "defender" else ()
+    answer = f"The answer: {_answer_words(s, SPLIT_READS[0], us, names)}. " + _answer_words(s, SPLIT_READS[1], us) + "."
+    # how the split went on, from its own record: every stretch it is told in, what it took and lost, how many of their players it held
+    ST = sorted(s["stretches"], key=lambda x: (x[0], x[1]))
+    along = [f"{cl(told + a_)} to {cl(told + b_)} " + _STRETCH.get(kd, kd + ", {n} on {k}").format(k=k, n=n, B=us) for a_, b_, k, n, kd in ST[:ALONG_MAX]]
+    if len(ST) > ALONG_MAX: along.append(f"and {len(ST) - ALONG_MAX} more stretches")
+    npcs = collections.Counter(kd for t_, kd, _ in s["npcs"] if t_ >= 0); pitn = sum(1 for t_, _, pt in s["npcs"] if pt and t_ >= 0)
+    said = lambda pt: " and ".join(("the Bodyguard" if kd == "bodyguard" else "the Guild Lord" if kd == "guild_lord" else f"{n} {kd if n == 1 else 'footmen' if kd == 'footman' else kd + 's'}") for kd, n in collections.Counter(kd for t_, kd, x in s["npcs"] if t_ >= 0 and bool(x) == pt).most_common())
+    lord = sum(x for t_, x in s["lord_damage"] if t_ >= 0)
+    held, held_s = _held_on(s)
+    whole_s = sum(b_ - a_ for a_, b_, _, _, kd in ST if kd == "whole team")
+    took = ("takes no NPC" if not npcs else "takes " + ", and ".join(x for x in ((f"{said(True)} of the pit" if said(True) else ""), (f"{said(False)} outside the pit" if said(False) else "")) if x)) + (f", does {lord:.0f} damage to {us}'s Lord" if lord else "")
+    sd, dd = [x for x in s["split_deaths"] if x >= 0], [x for x in s["defender_deaths"] if x >= 0]
+    lost = ("loses nobody" if not sd else f"loses {_n_players(len(sd))} ({', '.join(cl(told + x) for x in sd)})") + (", kills no defender" if not dd else f", kills {_n_players(len(dd))} of the defence ({', '.join(cl(told + x) for x in dd)})")
+    split = (f"The split itself, to its end at {cl(s['end'])} ({s['end'] - told} s), by the numbers each stretch had for longest: " + "; ".join(along) + f". It {took}; it {lost}. "
+             + ("It never has a defender on it." if not held else f"At most {held} of {us}'s players {'is' if held == 1 else 'are'} on it at once, and it has a defender on it for {held_s} s.")
+             + (f" {us}'s whole team turns on it for {whole_s} s." if whole_s else ""))
+    followed = _followed_words(us, them, dict(af[ACCT_H]), ch, moved[ACCT_H])
+    price = _price_words(us, moved[ACCT_H], ch["before"], "this split")
+    if moved[ACCT_H]["still"] and held: price = price[:-1] + f", though it kept up to {held} of {us}'s players on it for {held_s} s."
+    # like spots: each answer 20 s in, at the same position, as the flag cards read theirs (`Scenario.read`): a reading, not advice
+    similar, sim = None, {"compared": False, "unusual": False, "advice": None, "verdict": None, "margin": None, "range": None, "calls": {}}
+    if s_ is None: similar = "Similar spots: " + ("too few splits of this size to compare the answers." if c["scenario"] else f"none: the split was not on {us}'s ground 20 s in, so no answer is read.")
+    else:
+        r = s_.read(i, K, False, ACCT_H); W = r["calls"]
+        sim.update(compared=len(W) >= 2, unusual=bool(r.get("unusual")), advice=r["advice"] if r["clear"] else None, verdict=r["verdict"], margin=r["margin"], range=r["range"],
+                   calls={a_: [round(w["worth"], 1), w["plays"]] for a_, w in W.items()})
+        if len(W) < 2: similar = "Similar spots: too few to compare the answers."
+        elif r.get("unusual"): similar = f"Similar spots: an unusual spot ({us} at {ch['before']:.0f}% to win); the nearest cases all lie to one side of it, so no reading. {us} answered with \"{c['call']}\"."
+        else:
+            parts = "; ".join(f"{a_} {w['worth']:+.1f} ({w['plays']} cases)" for a_, w in sorted(W.items(), key=lambda kv: -kv[1]["worth"]))
+            two = "the two answers" if len(W) == 2 else "the two best answers"
+            if r["clear"]: verdict = f"the data favours \"{r['advice']}\" by {r['margin']:.1f} win points ({r['range'][0]:+.1f} to {r['range'][1]:+.1f}) over the next best"
+            else: verdict = f"no clear difference ({r['margin']:.1f} win points, {r['range'][0]:+.1f} to {r['range'][1]:+.1f}) between {two}"
+            third = "mine" in r and c["call"] not in sorted(W, key=lambda a_: -W[a_]["worth"])[:2]
+            own = "" if not third else f"{-r['mine'][0]:.1f} win points under the best answer ({-r['mine'][2]:+.1f} to {-r['mine'][1]:+.1f}), "
+            mine = f" {us} answered with \"{c['call']}\": " + (f"{own}{VERDICT_WORDS.get(r['verdict'], r['verdict'])}." if "mine" in r else "too few like cases of that answer to place it.")
+            similar = (f"Similar spots ({c['scenario'][0].lower() + c['scenario'][1:]}), {ACCT_H} s on, from the same position, the change in {us}'s win chance (points) with each answer {SPLIT_READS[0]} s in: {parts}: {verdict}.{mine}")
+    t_ = (tested or {}).get(c["scenario"]) if sim["compared"] and not sim["unusual"] else None
+    test_line = None
+    if t_ is not None:
+        if "v" not in t_: test_line = f"On unseen matches: too few cases with clear advice for {c['scenario'][0].lower() + c['scenario'][1:]} to test it, so the similar spots are a reading, not advice."
+        else:
+            test_line = (f"On unseen matches, for {c['scenario'][0].lower() + c['scenario'][1:]}: teams whose answer matched clear advice against those whose answer did not, {t_['v']['effect']:+.1f} win points "
+                         f"({t_['v']['range'][0]:+.1f} to {t_['v']['range'][1]:+.1f}); " + ("the similar spots hold as advice." if t_["holds"] else "no gain shown, so the similar spots are a reading, not advice."))
+    return {"id": c["id"], "kind": "split", "rid": c["rid"], "t": told, "t1": s["end"], "team": us, "by": them, "sid": c["sid"],
+           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "followed": followed, "price": price or None, "similar": similar, "tested": test_line},
+           "chance": ch, "moved": moved, "hard": {H: {k: af[H][k] for k in ("deaths", "npcs", "boosts", "lead_change", "ended")} for H in HORIZONS},
+           "size": len(who) or s["size"], "players": who, "answer": {str(r_): list(_split_answer(s, r_)) for r_ in SPLIT_READS}, "defenders": list(names),
+           "took": {"pit_npcs": pitn, "npcs": dict(npcs), "lord_damage": round(lord)}, "split_deaths": len(sd), "defender_deaths": len(dd), "lasted": s["end"] - told,
+           "in_window": {"pit_npcs": c["pit"][int(ACCT_H)], "npcs": c["any_npc"][int(ACCT_H)], "lord_damage": round(c["lord"][int(ACCT_H)]), "split_deaths": c["split_dies"][int(ACCT_H)], "defender_deaths": c["defender_dies"][int(ACCT_H)]},      # the same, inside the 180 s the chance is read over
+           "held": {"players": held, "s": held_s}, "similar": sim, "tested": None if t_ is None else {"verdict": (t_.get("v") or {}).get("verdict", "too few to call"), "holds": bool(t_.get("holds"))}}
+
+
+def split_accounts(D, M, B, test=True):
+    """Every split of the run as its account: {report id: [record]} in match order, with what was set aside and, per size of split, the test on
+    unseen matches (`test`: the advice test at 180 s, as section E2 of `cases.py splits`; a gain counts only where the same test on the 60 s before,
+    which no answer can change, is level)."""
+    C, skipped = split_cases(D, M, B)
+    play = {p["id"]: p for p in D["plays"] if p["play"] == "split"}
+    first = {}
+    for p in D["plays"]:                                       # the splitting team's own play of its first stretch: who is on it and by which door
+        if p["play"] != "split" or p.get("change") or p["side"] != "attacker": continue
+        k = (p["rid"], p["split"]["id"])
+        if k not in first or (p["t0"], "at_told" not in p) < (first[k]["t0"], "at_told" not in first[k]): first[k] = p
+    by_s = collections.defaultdict(list)
+    for c in C:
+        if c["scenario"]: by_s[c["scenario"]].append(c)
+    S = {k: Scenario(v) for k, v in by_s.items() if len(v) >= MIN_PLAYS}
+    K = choose_k(S)[0] if S else K_TRY[0]
+    tested = {}
+    if test:
+        for name, s_ in S.items():
+            t_ = advice_test({name: s_}, K, ACCT_H)
+            t_["holds"] = "v" in t_ and t_["v"]["verdict"] == "better" and ("pre" not in t_ or t_["pre"]["verdict"] == "no clear difference")
+            tested[name] = t_
+    at = {(name, c["id"]): i for name, s_ in S.items() for i, c in enumerate(s_.C)}
+    out = collections.defaultdict(list)
+    for c in sorted(C, key=lambda c: (c["rid"], c["t"], c["sid"])):
+        s_ = S.get(c["scenario"])
+        out[c["rid"]].append(split_account(c, play[c["id"]], first.get((c["rid"], c["sid"])), s_, at.get((c["scenario"], c["id"])) if s_ is not None else None, K, M, B, D, tested if test else None))
+    return out, skipped, {"K": K, "scenarios": {k: len(v) for k, v in by_s.items()}, "tested": {k: {x: t_[x] for x in ("rows", "matched", "advice", "v", "pre", "holds", "verdict") if x in t_} for k, t_ in tested.items()}}
+
+
+# -- a push on a flagger
+def push_account(c, p, q, M, B, D):
+    """One push on a flagger as sentences, from the side of the team that pushes (R-573, R-591): who pushed whom, whether his team sent help, what became
+    of the flag, what followed, and the pushers' chance of winning before and after. No verdict and no like spots: it is no family (R-597)."""
+    m = M[c["rid"]]; us = p["team"]; them = next(t for t in m["teams"] if t != us)
+    st, af, b = p["at_told"]["state"], p["at_told"]["after"], p["beside"]
+    ch, moved = _acct_price(D, M, B, c["rid"], us, st, af["90"], {H: af[H] for H in HORIZONS}, c["p0"], c["v"], c["pre"])
+    helped = list(b.get("helped") or [])
+    theirs = f"{them} sends help ({', '.join(helped)})" if helped else f"{them} flags through it"
+    head = f"{cl(p['t0'])}  {p['scenario']}" + (f" ({', '.join(p['who'])})" if p["who"] and not p["main"] else "") + f". {theirs}. Told to {cl(p['t1'])}, the end of that flag's run ({p['t1'] - p['t0']} s)."
+    mor = af["90"]["morale"]
+    spot = (f"The spot, for {us} (the team that pushes): {_hold_words(st['stand'], us, them)}" + ("" if st["boost_in"] is None else f", boost in {st['boost_in']:.0f} s")
+            + f"; main fight {us} {st['main'][0]} v {them} {st['main'][1]} ({_up_words(st['main'][0], st['main'][1], us, them)}); morale (the eight summed) {us} {_morale_words(mor[0][0])}, {them} {_morale_words(mor[1][0])}; "
+            f"{_flag_words(st['flag_lead'], us, them)}; base res in {st['res_in']:.0f} s; {us}'s chance of winning {ch['before']:.0f}%{_began_words(None if ch['at_0'] is None else ch['at_0'] / 100)}.")
+    if c["flag_in"]:
+        late = "" if b.get("arrival_s") is None or not b.get("usual_s") else f", {b['arrival_s']} s from when it was taken out against the hall's usual {b['usual_s']} s ({b['against_usual']:.2f} times the usual run)"
+        flag = f"The flag: {them}'s flag gets in at {cl(p['t1'])}{late}"
+    else: flag = f"The flag: {them}'s flag does not get in on that run ({b.get('flag') or 'not capped'})"
+    lead = b.get("flag_lead") or [None, None]
+    flag += ("; the flagger dies under the push" if c["carrier_died"] else "; the flagger lives") + ("" if None in lead else f"; {us}'s flag lead {lead[0]:+.2f} flags when the push begins, {lead[1]:+.2f} at {cl(p['t1'])}") + "."
+    followed = _followed_words(us, them, dict(af[ACCT_H]), ch, moved[ACCT_H], since="the start of the push")
+    price = _price_words(us, moved[ACCT_H], ch["before"], "this push")
+    return {"id": p["id"], "kind": "push flagger", "rid": c["rid"], "t": p["t0"], "t1": p["t1"], "team": us, "by": us, "on": them,
+           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "flag": flag, "followed": followed, "price": price or None},
+           "chance": ch, "moved": moved, "hard": {H: {k: af[H][k] for k in ("deaths", "npcs", "boosts", "lead_change", "ended")} for H in HORIZONS},
+           "who": c["who"], "pushers": list(p["who"]), "flagger": (q or {}).get("who", [None])[0], "flagger_was": c["on"], "helped": helped, "stopped": c["stopped"], "flag_in": c["flag_in"],
+           "late": c["late"], "carrier_died": c["carrier_died"], "lasted": c["lasted"]}
+
+
+def push_accounts(D, M, B):
+    """Every push on a flagger of the run as its account: {report id: [record]}, and what was set aside (Shadow of Haste runs, R-456)."""
+    C, skipped = push_cases(D, M, B)
+    play = {p["id"]: p for p in D["plays"] if p["play"] == "push flagger"}
+    other = {(p["rid"], p["t0"], p["t1"]): p for p in D["plays"] if p["play"] == "flagger pushed"}
+    out = collections.defaultdict(list)
+    for c in sorted(C, key=lambda c: (c["rid"], c["t"])):
+        p = play[c["id"]]
+        out[c["rid"]].append(push_account(c, p, other.get((p["rid"], p["t0"], p["t1"])), M, B, D))
+    return out, skipped
+
+
+# -- the opening
+OPEN_AT = (("180", "3:00"), ("300", "5:00"), ("480", "8:00"))      # the seconds an opening is read at: 3:00 on the fixed record, 5:00 and 8:00 from `open.later` (R-599)
+
+
+def opening_account(c, c2, p, p2, M, B, D):
+    """A match's opening as sentences: the engine's one description of it (R-520), what stood at 3:00, 5:00 and 8:00, and the chance of winning from
+    0:00, for the first team named (the other team's is the rest of 100). No verdict: who caps first is what two teams' choices come to (R-608), and
+    no card is built on a call of the opening until its readings hold. `c`, `p`: the first team's case and play; `c2`, `p2`: the other's."""
+    us, them = p["team"], p2["team"]
+    st, af, lt = p["at_told"]["state"], p["at_told"]["after"], p["open"]["later"]
+    recs = {"180": af["180"], "300": lt["300"], "480": lt["480"]}
+    ch, moved = _acct_price(D, M, B, c["rid"], us, st, af["90"], recs, c["p0"], c["v"], None)
+    head = f"{cl(p['t0'])}  {p['opening']}."
+    def stood(H, word):
+        r = recs[H]
+        if r["ended"]: return f"By {word} the match is over."
+        hold = _hold_words(r.get("stand"), us, them) if r.get("stand") in ("own", "enemy") else "nobody holds the stand"
+        return (f"At {word}: {hold}; {_flag_words(r['lead'][1], us, them)}; deaths {us} {r['deaths'][0]}, {them} {r['deaths'][1]}; NPCs lost {us} {r['npcs'][0]}, {them} {r['npcs'][1]}; "
+                f"boosts {us} {r['boosts'][0]}, {them} {r['boosts'][1]}.")
+    then = "What stood after it. " + " ".join(stood(H, w) for H, w in OPEN_AT)
+    steps = ", ".join(f"{ch['after'][H]:.0f}% at {w} ({moved[H]['points']:+.1f})" for H, w in OPEN_AT if H in ch["after"])
+    odds = f"{us}'s chance of winning: {ch['before']:.0f}% at 0:00 (the two teams' strength and the flag lead the hall gives at the gates), {steps}; each change is from 0:00. {them}'s chance is the rest of 100."
+    price = _price_words(us, moved["300"], ch["before"], "the first five minutes") if "300" in moved else ""
+    if price and not moved["300"]["ended"]: price = price.replace("The price of a position moved", "From 0:00 to 5:00 the price of a position moved", 1).replace("The price of a position (", "From 0:00 to 5:00 the price of a position (", 1).replace("The price of a position hardly", "From 0:00 to 5:00 the price of a position hardly", 1)
+    side = lambda x: {"gates": x["gates"], "flag": x["flag"], "on": x["line"], "by": list(x["by"] or []), "held": x["held"], "handed": x["handed"], "sent_back": x["sent_back"], "first_cap": x["first_cap"],
+                      "capped_first": x["capped_first"], "split_by_3": x["we_split"]}
+    return {"id": p["id"], "kind": "opening", "rid": c["rid"], "t": p["t0"], "t1": max(p["t1"], p2["t1"]), "team": us, "by": None,
+           "lines": {"head": head.split("  ", 1)[-1], "stood": then, "chance": odds, "price": price or None},
+           "chance": ch, "moved": moved, "hard": {H: {k: recs[H].get(k) for k in ("deaths", "npcs", "boosts", "lead_change", "ended")} for H in recs},
+           "teams": {us: side(c), them: side(c2)}, "matchup": c["matchup"], "meet": c["meet"]}
+
+
+def opening_accounts(D, M, B):
+    """Every match's opening as its account: {report id: [record]}, and what was set aside."""
+    C, skipped = opening_cases(D, M, B)
+    play = {p["id"]: p for p in D["plays"] if p["play"] == "opening"}
+    by = collections.defaultdict(list)
+    for c in C: by[c["rid"]].append(c)
+    out = collections.defaultdict(list)
+    for rid, cs in sorted(by.items()):
+        cs.sort(key=lambda c: play[c["id"]]["tm"])
+        if len(cs) != 2: skipped["an opening read for one team only"] += 1; continue
+        out[rid].append(opening_account(cs[0], cs[1], play[cs[0]["id"]], play[cs[1]["id"]], M, B, D))
+    return out, skipped
+
+
+def account_text(rec):
+    """An account as it is printed: the second to go to and its first sentence, then its other sentences in order, each on its own line."""
+    L = [x for x in rec["lines"].values() if x]
+    return "\n".join([f"{cl(rec['t'])}  {L[0]}"] + ["    " + x for x in L[1:]])
+
+
+def accounts(D, M, B, test=True):
+    """The accounts of every counted match of the run, for the match report's exporter (tools/report/export.py, the Report lane): from what `build` or
+    `load` and `prices` return, {report id: [record]} in match order (an opening, then every split and push by its second), with `about`: what was set
+    aside, the like spots of the splits and the test on unseen matches for each size. A record: `id` (its play's id), `kind` (opening, split, push
+    flagger), `rid`, `t` (the second to go to) and `t1`, `team` (whose chance of winning it gives: the first team named for an opening, the team a
+    split is sent against, the team that pushes) and `by` (the team that split or pushed), `lines` (its sentences by name, in the order they are
+    printed; `price`, `similar` and `tested` can be None), `chance` ({team, at_0, before, pre, after: {seconds on: %}}), `moved` ({seconds on:
+    {points, ended, parts, quiet, still}}: the stand-in's change and what it was made of), `hard` (the hard results at each second read), and the
+    facts of its kind as numbers and names (a split: size, players, answer at each read, defenders, took, split_deaths, defender_deaths, lasted, in_window, held,
+    similar, tested; a push: who, pushers, flagger, flagger_was, helped, stopped, flag_in, late, carrier_died, lasted; an opening: teams, matchup,
+    meet). Every sentence is the engine's own: the exporter keeps it word for word."""
+    SA, sk_s, like = split_accounts(D, M, B, test)
+    PA, sk_p = push_accounts(D, M, B)
+    OA, sk_o = opening_accounts(D, M, B)
+    out = {}
+    for rid in M:
+        rows = [x for G in (OA, SA, PA) for x in G.get(rid, [])]
+        out[rid] = sorted(rows, key=lambda x: (x["t"], {"opening": 0, "split": 1, "push flagger": 2}[x["kind"]], x["id"]))
+    return out, {"set aside": {"splits": {k: v for k, v in sk_s.items() if v}, "pushes": {k: v for k, v in sk_p.items() if v}, "openings": {k: v for k, v in sk_o.items() if v}}, "like spots": like}
+
+
+def _series_moves(D, M, B, H):
+    """The stand-in's change over every window of H seconds of every match of the run, from the position kept every 10 s (`winchance`'s series), in
+    points for the team the series is kept for: what any stretch of a match moves it, to set a split's or a push's window beside."""
+    import bisect
+    out = []
+    for rid, fc in D["flag_cost"].items():
+        S = fc.get("series")
+        if S is None: raise ValueError("the plays file carries no position series: run moments.py all again on this engine (R-460)")
+        if rid not in M: continue
+        beta, gap = B[M[rid]["fold"]], M[rid]["gap"][S["team"]]
+        rows = [r for r in S["rows"] if r[1] is not None]
+        secs = [r[0] for r in rows]
+        def p_of(r):
+            lord = (r[8] - r[9]) if r[8] is not None and r[9] is not None else 0.0
+            aggr = (r[10] - r[11]) if r[10] is not None and r[11] is not None else 0.0
+            return 100 * chance(beta, [gap, r[1], r[2] - r[3], r[4] - r[5], r[7] - r[6], lord, aggr])
+        P = [p_of(r) for r in rows]
+        last = secs[-1] if secs else 0
+        for t0 in range(0, int(last) - H + 1, 10):
+            i, j = bisect.bisect_right(secs, t0) - 1, bisect.bisect_right(secs, t0 + H) - 1
+            if i >= 0 and j > i: out.append(P[j] - P[i])
+    return out
+
+
+def accounts_report(path, which="f1", out_json=None):
+    """`cases.py accounts <plays file> [f1 | <report id>] [--json out]`: (1) the accounts of a set of whole games of the development set (default f1,
+    the games he graded), or of one match; (2) how far the stand-in moved on every split and push of the run (R-904: his concern that a price which
+    knows seven quantities and nothing of who is where reads a split, or a push, as nothing until an NPC or a player dies): the size of its change
+    60, 90 and 180 s on beside any window of a match of that length, how often it did not move at all, what its moves were made of, and for the
+    splits the same by whether the split itself took or lost anything. A report: nothing in it is advice."""
+    D, M = load(path); B, P = prices(D, M)
+    A, about = accounts(D, M, B)
+    res = {"about": "The accounts of a split and its answer, of the opening and of a push on a flagger (cases.py accounts; docs/PLAN.md round 1), and how far the stand-in moved on them (R-904). "
+                    "`games`: the accounts of the games printed. A reading of what happened, priced by the stand-in; the similar spots of a split are a reading, not advice.",
+           "set": which, "accounts": {k: sum(1 for v in A.values() for r in v if r["kind"] == k) for k in ("opening", "split", "push flagger")}, **about, "moved": {}, "games": {}}
+    lines = []
+    pr = lambda x="": (lines.append(x), print(x))
+    dv = json.load(open(os.path.join(REPO, "data", "model", "dev_set.json")))
+    rids = [w["rid"] for w in sorted(dv["whole_game"], key=lambda w: w.get("part", 0)) if w.get("set") == which and w["rid"] in M] or [r for r in M if r.startswith(which)]
+    if not rids: sys.exit("no such set or match")
+    n = res["accounts"]
+    pr(f"1. The accounts, on {len(M)} matches: {n['opening']} openings, {n['split']} splits and {n['push flagger']} pushes on a flagger"
+       + "".join(f"; {kind} set aside, {k}: {v}" for kind, sk in about["set aside"].items() for k, v in sk.items()))
+    pr("   What happened and what followed, with the chance of winning before and after by the price of a position (the stand-in). A split's similar spots are a reading, not advice, until the test on")
+    pr("   unseen matches shows a gain for its size of split. Times are match time; the first is the second to go to.")
+    for name, t_ in about["like spots"]["tested"].items():
+        pr(f"   {name} ({about['like spots']['scenarios'][name]} cases), on unseen matches: " + (f"{t_['v']['effect']:+.1f} win points ({t_['v']['range'][0]:+.1f} to {t_['v']['range'][1]:+.1f}), {t_['v']['verdict']}"
+           + ("" if "pre" not in t_ else f"; in the 60 s before {t_['pre']['effect']:+.1f} ({t_['pre']['range'][0]:+.1f} to {t_['pre']['range'][1]:+.1f})") + ("; HOLDS as advice" if t_["holds"] else "; a reading") if "v" in t_ else "too few to call"))
+    for rid in rids:
+        m = M[rid]; L = m.get("length_s")
+        pr(f"\n\n=== {' v '.join(m['teams'])}, {m['map']}, {m['date']}" + (f", {L // 60}:{L % 60:02d} long" if L else "") + f": https://gvg.report/report/{rid}#map")
+        for rec in A[rid]: pr("\n" + account_text(rec))
+        res["games"][rid] = A[rid]
+    # 2. how far the stand-in moved (R-904)
+    R = [r for v in A.values() for r in v]
+    med = lambda L: float(np.median(L)) if L else None
+    fm = lambda v, f="{:.1f}": "" if v is None else f.format(v)
+    def row(label, X, H):
+        V = [r["moved"][H] for r in X if H in r["moved"] and not r["moved"][H]["ended"]]
+        if not V: return None
+        a = [abs(v["points"]) for v in V]
+        o = {"moments": len(V), "matches": len({r["rid"] for r in X}), "middle move": med(a), "under one point": 100 * float(np.mean([v["quiet"] for v in V])),
+             "nothing priced changed": None if any(v["parts"] is None for v in V) else 100 * float(np.mean([v["still"] for v in V])), "nine in ten under": float(np.percentile(a, 90))}
+        pr(f"     {label:74} {len(V):5}  {o['middle move']:11.1f}  {o['under one point']:14.0f}%  {fm(o['nothing priced changed'], '{:.0f}%'):>22}  {o['nine in ten under']:17.1f}")
+        return o
+    head = f"     {'':74} {'cases':>5}  {'middle move':>11}  {'under one point':>15}  {'nothing priced changed':>22}  {'nine in ten under':>17}"
+    pr("\n\n2. How far the stand-in moved on these moments (R-904). The stand-in prices a position from the strength gap, the flag lead, death penalty, morale boosts, pit NPCs lost, Lord health and the")
+    pr("   aggressiveness lead; it knows nothing of who stands where. Middle move: the middle size of its change in win points over the window, whichever way; under one point: the share of moments")
+    pr("   it hardly moved on; nothing priced changed: the share on which none of its quantities changed at all. Moments in which the match ends inside the window are left out. \"Any window\": every")
+    pr("   stretch of that length of the same matches, every 10 s, whether or not anything was told in it: a moment that moves the stand-in no more than any window is one it does not see.")
+    pr("   What a split took or lost: an NPC, damage to the Lord, a death on it or among its defenders, inside the 180 s from its telling.")
+    SP, PU = [r for r in R if r["kind"] == "split"], [r for r in R if r["kind"] == "push flagger"]
+    own = lambda r: any(r["in_window"].values())             # what the split itself took or lost inside the 180 s from its telling (a long split can take an NPC after them)
+    groups = [("Every split", SP), ("  the split took or lost something in its first 180 s", [r for r in SP if own(r)]), ("  the split took and lost nothing in its first 180 s", [r for r in SP if not own(r)]),
+              ("    of those, it held a defender for 30 s or more", [r for r in SP if not own(r) and r["held"]["s"] >= 30]),
+              ("  by size: one player", [r for r in SP if r["size"] == 1]), ("  by size: two or three", [r for r in SP if r["size"] in (2, 3)]), ("  by size: four or more", [r for r in SP if r["size"] >= 4]),
+              ("Every push on a flagger", PU)] + [(f"  {w}", [r for r in PU if r["who"] == w]) for w in PUSH_WHO] + [("  the flag stopped", [r for r in PU if r["stopped"]]), ("  the flag got in", [r for r in PU if not r["stopped"]])]
+    for H in HORIZONS:
+        base = [abs(x) for x in _series_moves(D, M, B, int(H))]
+        o = res["moved"][H] = {"any window": {"windows": len(base), "middle move": med(base), "under one point": 100 * float(np.mean([x < QUIET for x in base])) if base else None,
+                                              "nothing priced changed": 100 * float(np.mean([x == 0 for x in base])) if base else None, "nine in ten under": float(np.percentile(base, 90)) if base else None}}
+        pr(f"\n   {H} s on"); pr(head)
+        b = o["any window"]
+        if base: pr(f"     {'Any window of ' + H + ' s of these matches':74} {len(base):5}  {b['middle move']:11.1f}  {b['under one point']:14.0f}%  {b['nothing priced changed']:21.0f}%  {b['nine in ten under']:17.1f}")
+        for label, X in groups:
+            r_ = row(label, X, H)
+            if r_: o[label.strip()] = r_
+    # what the moves were made of, 180 s on: each priced quantity's mean share of the change, whichever way, and how often it moved at all
+    pr(f"\n   What the moves were made of, {ACCT_H} s on: for each quantity the stand-in prices, the share of moments it moved on and the mean size of its part of the change, in win points")
+    pr(f"     {'':26}" + "".join(f"  {k.split(' (')[0]:>24}" for k in MOVE_PARTS))
+    res["moved"]["made of"] = {}
+    for label, X in (("Splits", SP), ("Pushes on a flagger", PU)):
+        V = [r["moved"][ACCT_H] for r in X if ACCT_H in r["moved"] and r["moved"][ACCT_H]["parts"] is not None]
+        if not V: continue
+        o = res["moved"]["made of"][label] = {k: {"moved on": 100 * float(np.mean([k in v["parts"] for v in V])), "mean size": float(np.mean([abs(v["parts"].get(k, 0.0)) for v in V]))} for k in MOVE_PARTS}
+        pr(f"     {label:26}" + "".join(f"  {format(o[k]['moved on'], '.0f') + '%, ' + format(o[k]['mean size'], '.1f') + ' pts':>24}" for k in MOVE_PARTS))
+    pr("   Read with care: the window is the whole map's, so a flag capped or a death at the main fight in those seconds is in the move whether or not the split or the push had a hand in it.")
+    # which way it moved, by what the moment itself did: where the stand-in sees a split or a push at all it should fall for the team a split takes pit NPCs from and rise for the team whose
+    # push stops a flag. The 60 s before is beside it: no moment changes its own minute before, so a difference there marks the spot, not the moment
+    pr(f"\n   Which way it moved, {ACCT_H} s on, by what the moment itself did: the mean change in win points for the team named, with its 90% range over whole matches, and beside it the 60 s before,")
+    pr("   which the moment cannot have changed (a difference there marks the spot the moment came in, not what it did).")
+    pr(f"     {'':74} {'cases':>5}  {'started at':>10}  {'60 s before':>11}  {'change, ' + ACCT_H + ' s on':>34}")
+    res["moved"]["which way"] = {}
+    took_pit, W_ = (lambda r: r["in_window"]["pit_npcs"] > 0), (lambda r, k: r["in_window"][k])
+    signed = [(f"Splits, for the team the split is sent against, by what the split did in those {ACCT_H} s", None),
+              ("  the split took a pit NPC", [r for r in SP if took_pit(r)]), ("  it took no pit NPC and lost a player", [r for r in SP if not took_pit(r) and W_(r, "split_deaths")]),
+              ("  it took no pit NPC, lost nobody and killed a defender", [r for r in SP if not took_pit(r) and not W_(r, "split_deaths") and W_(r, "defender_deaths")]),
+              ("  it took no pit NPC and nobody died on it", [r for r in SP if not took_pit(r) and not W_(r, "split_deaths") and not W_(r, "defender_deaths")]),
+              ("Pushes on a flagger, for the team that pushes", None),
+              ("  the flag stopped", [r for r in PU if r["stopped"]]), ("  the flag got in, 30% late or more", [r for r in PU if not r["stopped"] and r["late"] is not None and r["late"] >= 1.3]),
+              ("  the flag got in, less than 30% late", [r for r in PU if not r["stopped"] and r["late"] is not None and r["late"] < 1.3])]
+    for label, X in signed:
+        if X is None: pr(f"     {label}"); continue
+        V = [{"rid": r["rid"], "v": r["moved"][ACCT_H]["points"], "p0": r["chance"]["before"], "pre": r["chance"]["pre"]} for r in X if ACCT_H in r["moved"]]
+        if len(V) < 5: pr(f"     {label:74} {len(V):5}  too few"); continue
+        lo, hi = _one_range(V, "v"); pre = [x["pre"] for x in V if x["pre"] is not None]
+        o = res["moved"]["which way"][label.strip()] = {"moments": len(V), "matches": len({x["rid"] for x in V}), "started at": float(np.mean([x["p0"] for x in V])), "the 60 s before": float(np.mean(pre)) if pre else None,
+                                                        "change": float(np.mean([x["v"] for x in V])), "range": [lo, hi]}
+        word = "up" if lo > 0 else "down" if hi < 0 else "not clear"
+        pr(f"     {label:74} {len(V):5}  {o['started at']:9.0f}%  {fm(o['the 60 s before'], '{:+.1f}'):>11}  {o['change']:+10.1f} ({lo:+.1f} to {hi:+.1f})  {word}" + ("   (under the floor)" if len(V) < MIN_PLAYS or o["matches"] < MIN_MATCHES else ""))
+    if out_json: json.dump(res, open(out_json, "w"), ensure_ascii=False, indent=1, default=float)
+    return res
+
+
 def winchance(path, out_json=None):
     """`cases.py winchance <plays file> [--json out]`: the win chance over each match, from the position kept every 10 s and at every death
     (`Moments.position_series`) and the price of a result (section 1 above: one small model of a position, fitted without the match's group of matches;
@@ -4756,6 +5213,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "opening": opening_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "energy": energy_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "excuse": excuse_report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "accounts": accounts_report(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers-cards": numbers_cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--site") + 1] if "--site" in a else None)
     else: print(__doc__)
     if SERIES is not None and PRICED_BY:
