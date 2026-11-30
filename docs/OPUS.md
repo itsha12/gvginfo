@@ -1,105 +1,79 @@
 # Opus's work alongside Fable
 
-Denning runs two kinds of chat on this repo: Fable builds the engine; Opus does the work that needs no engine
-judgement (full runs and their reports, documentation drafts, site pages, the readability test, training chunk
-reports). The aims, in his order: 1) as little Fable usage as possible; 2) as much as possible done in parallel.
+The plan is `docs/PLAN.md` (R-897 to R-905): the match report is the output; work goes in rounds (one bundle, one
+checkpoint, one marking by him on the report) and in lanes, by the files a chat may change (R-900). Opus has two:
+- **Report:** `tools/report/` (the exporter) and the site (`index.html`, `assets/`), except `assets/js/pages/review.js`
+  and `golden.js` (the Game review and Execution views, Fable's). It moves no play.
+- **Background:** fetching matches ("Update matches", "Fetch replays", the henchman check), reading a checkpoint's
+  trial and Train batch, the five reports a round, the readability test (one a round, at the checkpoint), and
+  documentation drafts in `docs/opus/`.
+Reading (the measurement modules) and Sentences (`cases.py`) are Fable's. What Opus needs from them goes under
+"For Fable" here; what they need from Opus is on Opus's list in HANDOFF.md. Never built across the line.
 
 Only Opus writes this file. Fable reads the "For Fable" section alone, at the start of a session, and never edits
-this file: anything Fable wants Opus to know goes in HANDOFF.md as it already does, which Opus reads.
+this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), which Opus reads.
 
 ## For Fable (at most 10 items; Opus removes a line once it is acted on)
-- The rebuild is read ("Run reports"): every gate held. Yours: the opening's "hand it on or keep it" at 8:00 reads
-  worse on both prices; the families record names `e9f875c-dirty`, not the run's commit; the stand-in's prices stay (R-858).
-- R-398: start the close's review from `docs/opus/pre-training-drafts.md` (first section: his answers of 2026-11-29).
-- The third trial held (run 46294479726 at `bundle-4` 0ed4b7f; "Run reports"). Files: `bundle-4` cd0fbc4, main 6881960.
-  Run again's gain (R-856) moved on 521 matches: 15 s after our cap, +1.6 at 60 s (now "better"), +2.9 at 90 s
-  ("better"), +3.2 at 180 s (now "no clear difference": -0.3 to 6.4). HANDOFF still says +2.0 and +3.3.
-  Section J's "Aegis on him as the first skill lands" still FAILS (76; -15.0 to -1.5, 7/10).
-- The readability test again, narrow, on main 6066c42 (engine 6de1048; `docs/opus/readability-2026-11-29-late.md`):
-  passes on what the fifth pass changed; the night's faults 1, 3, 5, 6 (boost) fixed, 7 (Opus's) done on `match-report`
-  fae6b19. Four small, words only, yours: a Sum with parts "not recorded" carries no figure its verdicts are counted
-  against (RACK v hdm 5:20, 6:15, 7:07, 7:44); 27:20 the 8 Monk's Guardian line says "at nought before the second he
-  died" where its Sum gives "did not record 37 ... and 49"; 12:06 NwAy's Stand Mes 42 against "41" (rounding); HC v
-  Team 10:23 "(lost to that cap)" after two caps names neither.
-- `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
-- The clean-up drafts for your check, nothing in place (R-870, R-871; each says its check and what it reworded):
-  `docs/opus/claude-md-draft.md` with `data-reference-draft.md` and `claude-md-draft-notes.md` (7,939 characters;
-  the notes' index for its head; two lines you may want back); `register-draft.md` (35 lines, 70,080 to 41,997);
-  `notes-44-draft.md` (eleven parts with an index, all 453 sentences found); `definitions-draft.md` (the twenty, the
-  heading over R-779 to R-862 split by session, and four "amended by" gaps). Questions in [Fable: ...] brackets.
-- The Mechanics tab off (R-873) is on main (34e590e, his word). The short `CLAUDE.md` can be placed now: it names
-  `knowledge/mechanics.md` and `README.md`.
-- The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
-- GitHub's Node 20 warning (his word, 2026-11-29: add it, check Opus's proposal). GitHub already forces `checkout@v4`,
-  `setup-python@v5` and `upload-artifact@v4` onto Node 24 (run 46269439967's annotation), so nothing is broken now.
-  Proposal: move `checkout`, `setup-node`, `setup-python`, and `upload-artifact` with `download-artifact` together, to
-  their Node 24 releases in every workflow, AFTER the rebuild's Train batch; try it on one small run ("Fetch replays"
-  with nothing requested). Say whether the timing and versions are right before doing it.
-
-- Fetching (round 0, Background) is HELD, Opus's call (R-899): `common.replay_index()` counts every stored replay from
-  TRAIN_FROM, so the 549 replays wanted (343 + 206 played since 9 November) would enter your faster-runs trial and every
-  run after it, against PLAN.md 6 (a trial reads the matches already counted). Yours, before round 1: limit a run to
-  the counted list (e.g. `batches.json`), the new ones read only by the Train batch that adds them. "Update matches" ran
-  (46470656705, main 69ff328, 208 new): `strength.py` and `lineup.py` read every result, so the blend's fit may move win
-  chances against run 46456134219's; the plays should not move.
-- His report marks will be saved to `data/model/report_marks.json` on main (on main since 2026-11-30): yours to file
-  in the review key at the checkpoint (format in its `about`; ids `f-<s>-<team>`, `o-<kind>-<s>`, `d-<s>-<team>-<who>`).
+- His report marks are saved to `data/model/report_marks.json` on main (marking on the report, merged 2026-11-30):
+  yours to file in the review key at round 1's checkpoint (format in its `about`; ids `f-<s>-<team>` a flag moment,
+  `o-<kind>-<s>` an Other moments line, `d-<s>-<team>-<who>` a death; each mark keeps the words he saw and the engine
+  commit). Decisions carry the Game review's grade and read; deaths the Execution view's read; `added` are moments
+  the report left out.
+- The clean-up drafts for your check, nothing in place (R-870, R-871; HANDOFF "Next" 1): `docs/opus/claude-md-draft.md`
+  with `data-reference-draft.md` and `claude-md-draft-notes.md`; `register-draft.md`; `notes-44-draft.md`;
+  `definitions-draft.md`. Questions in [Fable: ...] brackets. The short `CLAUDE.md` must now also carry the plan's rules
+  (rounds, lanes, who decides, fetching apart from training, the counted list): the draft predates them.
+- `docs/opus/spec-draft.md` and `methods-draft.md` (the close, R-855) predate the plan; take them up only if SPEC or
+  METHODS is rewritten.
+- The readability test's four small word faults of 2026-11-29 (`docs/opus/readability-2026-11-29-late.md`) wait for
+  round 1's one pass of words (R-903), with the test itself at its checkpoint.
 
 ## Queued for Opus (newest last; Opus clears a line when done)
-(none)
+- Round 0, Background: "Fetch replays" for the 549 wanted (requested at main e7135d2; runs 46486616049 and
+  46486686828), then `integrity.py henchmen` committed to main. No training (R-901).
+- Round 1, Report: the account of a split and its answer, of the opening, and of a push on a flagger on the page, each
+  with the chance of winning before and after, once the Sentences lane writes them (its fields named on Opus's list
+  in HANDOFF); their marking rows as decisions.
+- Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
+  (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
+  readability test on `knowledge/model.md`.
 
-## Scheduled: the match report (Denning, 2026-11-28: wanted before training, or at the same time as it)
-- His one-click report on a match. Spec: the Docs artifact "GvG Info: match report spec" (layout agreed on the
-  prototype, 2026-11-27). Prototype: branch `report-prototype` (`#/report/<match id>`; page
-  `assets/js/pages/report.js`, data builder `tools/report/proto_build.py`, sample `data/report_proto/51683de9.json`,
-  Men v Crew; since 69eee8a its death lines are the engine's own, word for word). In order:
-  1. The exporter is built (`match-report`, `tools/report/export.py`; Fable's six changes made at 72a0e08): one file a
-     counted match on the `reports` branch (519 at 0ed4b7f, the third trial; two counted matches have no row in `recent.json`). Run it
-     again after the merge on the rebuild's plays file: `export.py <engine checkout> <plays file> <winchance file>
-     <reports checkout>`, with `--prices model --series <file>` if the rebuild keeps the win model's prices (R-858).
-     The plays file is the Train batch artifact (`families`), which a chat cannot fetch (the storage host is not
-     allowed): either `moments.py all` at that commit in the chat (about 25 min on 2 cores) or Denning downloads it.
-  2. The readings it asks of the engine are built (R-810; `bundle-4` 0a8cca9 on: the set held, Shadow Shroud, their
-     monks stopped, every prot, heal and interrupt ready with energy, what each would have done and the latest start
-     that saves). Each death's change in win chance comes from `cases.py winchance` (run at ccd0a55, not kept): run it
-     with every full run from now on (see "Queued"). Fable reviews the exporter once, at the close.
-  3. The page onto main with the close's merge, before or alongside the first Train batch (R-846). `match-report`
-     (5d9771f, rebased on main 1cfe245) merges cleanly; on it the real page has the route and `renderReportPending`
-     is gone. Rebase again if main changes `app.js`, `home.js` or `app.css` before the merge.
+## The match report (the output, R-897)
+- The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
+  one file a counted match on the `reports` branch, made by `tools/report/export.py` after a full run. The clean view
+  prints the PDF. The spec: the Docs artifact "GvG Info: match report spec".
+- Marking (`assets/js/pages/report-marks.js`, his formats, 2026-11-30): a decision (a flag moment, each Other moments
+  line) is graded as on the Game review (Classic, Visible, Weak, No decision, Repeat; then Correct, Partly, Incorrect
+  with what is off); a death as on the Execution view (Correct, Partly, Incorrect with what is off), optional and left
+  out of the rows not marked yet (his word). Moments left out and a note on the match at the foot. Saved to
+  `data/model/report_marks.json`; a moment reworded since his mark is flagged and starts clean, the old mark kept.
+- The exporter: `export.py <engine checkout> <plays file> <winchance file> <reports checkout>` (one price, the
+  stand-in's, R-904: no `--prices model`). The win chance file is on `trial-output` (`winchance.json.gz`). The plays
+  file is the Train batch artifact (`families`), which a chat cannot fetch (the storage host is not allowed): either
+  `moments.py all` at that commit in the chat (now on 2 cores about 25 min) or Denning downloads it.
 
 ## Ground rules for Opus
-- Never edit: engine files on `bundle-4`, HANDOFF.md, RULINGS.md, DEFINITIONS.md, CHANGELOG.md, ENGINE_NOTES.md,
-  EXECUTION.md, SPEC.md, REDESIGN.md. Those are Fable's; a change Opus thinks they need goes under "For Fable".
-- Opus's own output: this file, drafts in `docs/opus/`, a full run's output files (below), and the site's styling and
-  pages: `index.html`, `assets/app.css` and `assets/js/`, except `assets/js/pages/review.js` and `golden.js` (the
-  Game review and Execution views, Fable's). Site work is done on a branch and goes to main only once Denning approves.
-- At the start of every Opus session: fetch main and `bundle-4`, read HANDOFF.md and the CHANGELOG entries and
-  commit messages since the last log entry below, then this file.
-- Before every push: fetch and rebase on the branch's newest commit. Push to main only the files above.
+- Never edit: the engine (`tools/replay_analysis/`, `tools/golden/`), HANDOFF.md, RULINGS.md, DEFINITIONS.md,
+  CHANGELOG.md, ENGINE_NOTES.md, EXECUTION.md, SPEC.md, REDESIGN.md, PLAN.md. Those are Fable's; a change Opus thinks
+  they need goes under "For Fable".
+- Site work is done on a branch and goes to main only once Denning approves.
+- Claude decides the small items (R-899) and lists them; what goes to him goes once, on the round's list.
+- At the start of every Opus session: fetch main, read HANDOFF.md (its "For Opus"), then this file.
+- Before every push: fetch and rebase on the branch's newest commit. Push to main only Opus's files.
+- No full pass in a chat (R-899): full runs are a checkpoint's trial and Train batch, on GitHub.
 - Denning's preferences and CLAUDE.md's rules apply in full (explain in GvG terms; never print a sealed field).
 
-## How Opus reads a trial (his "Trial" = yes run of the Train batch; no chat runs the engine over every match)
-- `gh run view <id> --log --job <families job>`; `git fetch --depth 1 origin trial-output:refs/remotes/origin/trial-output`
-  and `git archive` it to a scratch folder. `steps.tsv` (every step 0), `logs/key.txt` (Classic rows), `logs/truths.txt`,
-  `logs/digest.txt` (no match differs, unless the trial was "new readings"), `differ.txt` (what moved in the reports).
-- `files/data/model/*` to `bundle-4` (data only); `site/flag_cards.json` and `site/execution_rows.json` to main's
-  `data/model/` (say how many of his marked cards ask to be marked again); `winchance.json.gz` is the exporter's input.
-- Report under "Run reports". The older way, below, is kept for a run in the chat.
-
-## How Opus does a full run (in the chat; now rare)
-1. Take the commit named under "Queued for Opus" or in HANDOFF ("Full run wanted at ..."), in a worktree of its own: the run reads that commit,
-   never a branch that moves under it. Fetch the replays branch as HANDOFF's "Running it" says.
-2. Run what HANDOFF names, one at a time (each needs the machine to itself): `moments.py all`, then the `cases.py`
-   reports, `cases.py winchance` (its file kept with the run for the match report's exporter, outside the repository:
-   sent to Denning in the chat), the key (`review.py score` with main's key), the truths, and the rows for main's views. Compare with the
-   last full run (`compare.py`). About 1.5 h in all on 2 cores. A chat's background job stops a few minutes after
-   its reply ends, so the run stays inside one turn: started in the background, waited on in the foreground.
-3. The output files go back where Fable would have put them: the `data/model/*_cases.json` reports to `bundle-4`
-   (fetch and rebase first; those data files only, never an engine file), the views' rows to main. The run report
-   names the commit they were made at, so Fable can tell whether they are stale.
-4. Report under "Run reports": the commit, plays identical or not, Classic rows passing, each kind checked once on
-   unseen matches (passes, fails, reads backwards) with its numbers, anything that stopped the run. A failed kind is
-   reported, never fixed: the decision is Fable's and Denning's.
+## How Opus reads a trial (his "Trial" = yes or "new readings" run of the Train batch)
+- The families are four jobs (R-902, R-905): `read` (sixteen machines), `plays` (the gates' words), `reports` (six),
+  `families` (the record, the artifact). `gh run view <id> --log --job <job>`; `git fetch --depth 1 origin
+  trial-output:refs/remotes/origin/trial-output` and `git archive` it to a scratch folder. `steps.tsv` (every step 0),
+  `logs/key.txt` (Classic rows), `logs/truths.txt`, `logs/digest.txt` (no match differs, unless "new readings"),
+  `differ.txt` (what moved in the reports). One price is reported, the stand-in's (R-904).
+- `site/flag_cards.json` and `site/execution_rows.json` to main's `data/model/` only when a round's merge lands (say
+  how many of his marked cards ask to be marked again); `winchance.json.gz` is the exporter's input.
+- Report under "Run reports".
+- A stored replay counts only once a Train batch has taken it in (`data/model/counted.json`, R-901): a trial reads the
+  counted matches alone; the Train batch with "add batch" = yes adds the fetched ones.
 
 ## Run reports (newest first)
 ### The rebuild, run 46361709889 on main 4c43b69 (2026-11-30, 00:45 to 02:07 Eastern; add_batch no; read by Opus)
@@ -279,11 +253,12 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   11,598 plays (`asks_q3`); 6,139 of them made no kill attempt, neither spike nor pressure (in 519 matches).
 
 ## Starting a chat
-- Opus: "Attach my repo itsha12/gvginfo with push access, clone it, check out `bundle-4` in a second worktree. You are
-  the Opus chat: read docs/OPUS.md and follow its rules, then do what is queued for Opus."
+- Opus: HANDOFF's own starter message, naming the Report and Background lanes; then this file.
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, afternoon: this file brought into line with the plan (lanes, the report, the trial's four jobs, one
+  price); marking on the report merged at his word; the 549 replays requested (main e7135d2) once the counted list was in.
 - 2026-11-30, afternoon: "Update matches" run (46470656705, 208 new, list to 30 November); 549 stored replays wanted
   since 6 September; "Fetch replays" held (see "For Fable"). Marking on the report built on `report-marks` (7ac4fca; his
   formats: decisions as on the Game review, deaths as on the Execution view; the old colours; the rows not marked yet,
