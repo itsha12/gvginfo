@@ -16,9 +16,9 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
   workflow, the Train batch's `rows`, TQ and blind stages. One copy: the branch `archive-old-engine` (bf9d490, R-865).
   The deaths model alone stays (the win model reads it as who is winning the fight). BOTH PRICES OF THE FAMILIES STAY
   (R-894, amending R-858): the cards use the stand-in's; the win model's are read beside them at every Train batch.
-- Checked on the development set, before and after: the plays byte for byte (6,933 plays), 323 Classic rows, the digest,
-  every gate and all seventeen report files the same; the deaths rows the same; the Train batch's own stages run in the
-  chat on 18 matches. NOT TESTED: the changed workflow on GitHub (`shard` to `finish` first run at the next Train batch,
+- Checked: on the development set, before and after, the plays byte for byte and all seventeen report files the same;
+  on every counted match (524 read in the chat, 30,997 plays, 0 errors) the plays differ in 0 matches from the rebuild's
+  digest, 323 Classic rows, 15 of 15 truths; the deaths rows the same; the Train batch's stages run on 18 matches. NOT TESTED: the changed workflow on GitHub (`shard` to `finish` first run at the next Train batch,
   which also builds the prepared data once more: every cache key moved).
 - The learning report: integrity, the honest test, the win model's terms and curves, the deaths model, the families
   on both prices, what changed. `knowledge/model.md` is a new page (`modelpage.py`), with no readability test yet.

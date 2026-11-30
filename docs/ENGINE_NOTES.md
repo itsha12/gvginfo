@@ -1139,7 +1139,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   byte the same (6,933 plays, 0 errors), 323 Classic rows pass, the digest agrees on all 82; every gate and all
   seventeen reports of `families.sh run` hold and every report file is byte for byte the same before and after; on
   four matches the rows of `deaths` and `deaths_all`, the analysis (but its decision points) and the event-layer
-  records (but the power plays) are the same before and after. The Train batch's own stages, in the chat on 18
+  records (but the power plays) are the same before and after. Then every counted match read once on the new code in
+  the chat (524 matches, 24,570 moments, 30,997 plays, 0 errors; 27 minutes on 2 cores): the plays differ in 0 matches
+  from the digest of the rebuild, 323 Classic rows pass, 15 of 15 truths hold. The Train batch's own stages, in the chat on 18
   development matches in two batches (a scratch worktree and cache; the figures of so few matches mean nothing): the
   shard's pieces, `cache.py warm` (fight state, tables, pairs and caps, the held-out win models, calibration),
   `learning.py` whole and by parts (`main`, `cands`, `nodes:deaths`) with `finish`, and the model page: all run, and a
