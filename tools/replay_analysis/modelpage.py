@@ -149,13 +149,13 @@ def deaths_lines():
          f"{b['auc']} for current health and damage taken in the last 3 s alone ({v['verdict']}).", "",
          "Read from the player's own team's side. The win model takes one number from it: enemy minus own expected deaths in the next 10 s. It gives no "
          "advice and names no fault: why a player died, and what would have saved him, is the execution reading's answer, death by death.", "",
-         "| Input | Kind | Reading |", "|---|---|---|"]
+         "| Input | Read from | Reading |", "|---|---|---|"]
     ctx = set(N.MATCH_FIXED["deaths"]); seen = set()
     for t in sorted(s.get("terms", []), key=lambda t: -(t.get("importance") or 0)):
         if "&" in t["term"] or t["term"] in seen: continue
         seen.add(t["term"])
         if len(seen) > 14: break
-        kind = "context" if t["term"] in ctx or t["term"] == "strength_gap" else ("state" if any(k in t["term"] for k in ("flag_lead", "minute", "res_", "morale", "health", "alive", "numbers", "local", "distance")) else "execution")
+        kind = "context (fixed for the match)" if t["term"] in ctx or t["term"] == "strength_gap" else "the moment"
         cv = [c for c in t.get("curve") or [] if c.get("from") is not None]
         rd = f"{cv[0]['points']:+g} points at {cv[0]['from']:g}..{cv[0]['to']:g}; {cv[-1]['points']:+g} at {cv[-1]['from']:g}..{cv[-1]['to']:g}{shape(cv)}" if len(cv) >= 2 else ""
         L.append(f"| {clean(t.get('description')) or t['term']} | {kind} | {rd} |")

@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-30, a new chat: (c), the old decision kinds retired (branch `retire-old-kinds`, merged into main; R-894; no reading changes)
+- His word (R-894): proceed as recommended, but both prices of the families stay (amends R-858); Claude merges once the gates hold. Discovery retires and is built again on the families later (REDESIGN.md, "What waits", 8).
+- Removed, with one copy on the branch `archive-old-engine` (bf9d490, R-865): fifteen modules (`decisions`, `usual`, `advice`, `tq`, `causalchain`, `why`, `causal_map`, `discover`, `catalogue`, `behaviour`, `learnednodes`, `lnrows`, `values`, `snapshot`, `library`), three node models of `nodes.py`, the Discovery workflow, `pages_off.py`, the Train batch's `rows` jobs, `tqs` and `blind`, the old data files, `meta.js`, `templates.js`.
+- Kept: the deaths model (the win model reads it), `families_model` and the win model's series. The analysis lost its decision points and the event layer its power play record; the event-layer values are measured in the report's main part.
+- `learning.py` cut to what is fitted now; `modelpage.py` rewritten (families and tests on both prices, execution checks, deaths model, win model); `families.sh` names the run's own commit.
+- Checked on the development set before and after: plays byte for byte (6,933), 323 Classic rows, the digest, every gate, all seventeen report files the same; deaths rows the same on four matches; the Train batch's stages run in the chat on 18 matches. Not tested: the workflow on GitHub.
+- Documents: SPEC and METHODS without "[until (c)]"; DEFINITIONS' two lists (33 kept, 47 retired); REDESIGN's status and "What waits" 8 to 11; CLAUDE.md's untrue lines; notes 5, 37, 40, 41; fifteen old figures off the tactics page (R-873), his lines and ids untouched.
+
 ## 2026-11-30, morning (the same chat): the rebuild read; documents only
 - The one rebuild (run 46361709889 on main 4c43b69, his start, 1 h 22 min): every job passed, the old stages on the new code for the first time; Opus read it and ran the exporter (`reports` 5829bcf). Families' sixty held-out tests: stand-in 14 better, 25 no clear difference, 1 worse, 20 too few; win model's prices 11, 28, 1, 20: the stand-in stays (R-858). The one worse: the opening's "hand it on or keep it" at 8:00. Old kinds 3 of 13 better against 6, on 440 trained matches against 506.
 - Put to him in the chat with the next steps; his answers filed (R-893): (c) in a new chat, not waiting for his marks; the old map's items go with the old kinds. The handoff rewritten for it.

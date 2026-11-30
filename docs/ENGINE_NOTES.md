@@ -29,6 +29,9 @@ index pointing here. Read the section for a reading before changing it, and keep
 ### 5. Discovery
 - Discovery offers Denning only decision and execution variables, and only after a candidate passes in two runs.
   State and build variables are never offered (they are already adjustment).
+- The old Discovery (`catalogue.py`, `discover.py`, the Discovery workflow) tested every variable against the old node
+  models and was retired with them (R-894). It is built again on the families once new training batches are in, under
+  the two rules above: REDESIGN.md, "What waits", item 8. The design is put to him before anything is built.
 
 ### 6. Macro and micro answers
 - Answers are macro ("was it the right call": the decision tier) and micro ("what went wrong in carrying it out":
@@ -1099,6 +1102,65 @@ index pointing here. Read the section for a reading before changing it, and keep
   (`shard`, `tables`, `prepare`, `rows`, `part`, `finish`) on the merged code and on sixteen machines; the trials ran `families` alone. A failing
   job commits nothing (`finish` does not run); its log is read with `gh run view <id> --log --job <job>`.
 
+- **(c) done: the old decision kinds, the old node models, the causal map and Discovery retired** (2026-11-30, at his
+  word, R-893 and R-894; branch `retire-old-kinds`, merged into main in one piece; one copy of everything removed on
+  the branch `archive-old-engine`, which is main at bf9d490, R-865).
+  **Removed.** Fifteen modules: `decisions.py`, `usual.py`, `advice.py`, `tq.py`, `causalchain.py`, `why.py`,
+  `causal_map.py`, `discover.py`, `catalogue.py`, `behaviour.py`, `learnednodes.py`, `lnrows.py`, `values.py`,
+  `snapshot.py`, `library.py`. In `nodes.py` the kill conversion, flag answer and Lord damage models with their rows
+  (and the rows of `npc_loss` and `lord_kill`, which fed the learned pit node). The Discovery workflow and
+  `pages_off.py` (nothing writes a page that is off the site any more: `learning.py` and `model.py` no longer copy
+  theirs into `knowledge/`). In the Train batch workflow: the `rows` jobs, the parts `learned` and `nodes-c`, the
+  inputs `tqs` and `blind`, the blind test step, `library.py build`. Data: `usual_play.json`, `advice_test.json` and
+  `advice_test_before.json`, `discovery*.json` and `discovery/`, `behaviour.json`, `link_log.json`, `causal_map.json`,
+  `values.json`, `blind_tests.json`, `golden_stories.json`, `lord_gvg.json`, the node files but `deaths.json`, the
+  history and the reports before batch 17 (the rebuild's, which the next report compares itself with). The site's
+  orphaned `meta.js` and `templates.js`; `knowledge/index.json` cut to the model page.
+  **What stays, and why.** The deaths model (`nodes.py`: `deaths` and `deaths_all`), because `fightstate.py` sums it
+  into the win model's "who is winning the fight now": taking it out would change the win model, an engine change.
+  Both prices of the families (his word, R-894): `families_model` and `cases.py winmodel-series` are untouched.
+  `analyze.py`, `episodes.py`, `fights.py`, `rules.py`, `report.py`, `events.py`, `forensics.py`, `eventlayer.py`,
+  `pressure.py`, `comms_vars.py`, `timeline.py`: the review tools and the sources the new engine reads.
+  **What the kept code lost with them.** The analysis has no decision points (`analyze.ENGINE` 18); the event layer
+  has no power play record (it was built from them; nothing kept read it); `events.py power` reads from the time
+  asked for 40 s, and `events.py find` has no power kind (a numbers advantage is the numbers record of `moments.py`).
+  The event-layer values (`data/benchmarks/eventlayer_values.json`, which `execution.py` reads) were measured again by
+  the learned part: they are now measured by the report's main part (`learning.s_eventlayer`).
+  **The learning report** is: data integrity, the honest test, what the win model leans on, its curves, what it may be
+  missing (candidates, surprises), his rulings seen through it, the deaths model, the families' section (both prices),
+  what changed since the last batch (the win model's terms and its test, read from the history at `finish`, where it
+  was never said before), for Denning. **The model page** (`modelpage.py`, rewritten) is generated from the files a
+  run writes: the families with every held-out test on both prices, the execution kinds with their checks
+  (`attempts_cases.json`, `parts`), the deaths model, the win model, a pointer to "What waits". Its glossary says the
+  flag tally in flags beside the flag lead in seconds (fault 5 of `docs/opus/readability-2026-11-29.md`). It has not
+  had a readability test.
+  **`families.sh`** names the commit the run was started from (`GITHUB_SHA`), not a commit made inside the job.
+  **Checked.** The development set before and after (82 matches, each from its own worktree): the plays file byte for
+  byte the same (6,933 plays, 0 errors), 323 Classic rows pass, the digest agrees on all 82; every gate and all
+  seventeen reports of `families.sh run` hold and every report file is byte for byte the same before and after; on
+  four matches the rows of `deaths` and `deaths_all`, the analysis (but its decision points) and the event-layer
+  records (but the power plays) are the same before and after. The Train batch's own stages, in the chat on 18
+  development matches in two batches (a scratch worktree and cache; the figures of so few matches mean nothing): the
+  shard's pieces, `cache.py warm` (fight state, tables, pairs and caps, the held-out win models, calibration),
+  `learning.py` whole and by parts (`main`, `cands`, `nodes:deaths`) with `finish`, and the model page: all run, and a
+  run writes no file but those it should. All six workflows parse and the Train batch's jobs and inputs agree.
+  **Not tested:** the changed workflow on GitHub (a trial runs `families` alone, so `shard` to `finish` are first run
+  by the next Train batch; a failing job commits nothing). Every cache key moved, so that batch builds the prepared
+  data once more, as planned.
+  **Off the tactics page** (R-873; fewer than the 27 first counted for him): the fifteen figures measured by the
+  modules that are gone (`values.py`: `W12`, `B23`, `S32`, `P9`, `K14`, `K18`; the usual play: `D3`, `D4`, `D5`; the old
+  nodes and decisions: `S32` twice, `P9`, `P10`, `P11`, `F19`), the pointer to the causal map page and a phrase
+  naming `values.py` (`P14`). Every **Denning:** passage and all 240 line ids are there as before (checked by script). Left in
+  place, for his word: the thirteen figures of `comms_vars.py` on the old 144 matches (a kept tool, each beside a match
+  lesson with its tags) and Claude's `K11` and `L10` (24 matches).
+  **What the old map held and the new engine lacks** (R-894; the rest of his links have homes: Blind on the enemy
+  frontline and defensive Blind, the right strip and hex, the time a runner spent Crippled and spike spread are
+  execution measures read at every run, R-215 and R-290; path distance with teleporters is `hallmap.py`, R-316):
+  healing on the pit NPCs by which NPC and what kind (R-291), the three figures of `P9` to `P11`, control on a runner
+  by where it lands (R-288). Each is an item of REDESIGN.md, "What waits" (9 to 11).
+  **Left for after it:** the Node 24 actions (one small run), then the faster runs (R-872), never two workflow
+  changes tried at once; the opening's "hand it on or keep it"; the drafts in `docs/opus/`.
+
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
   "Before the next training run"): plan and spec, rulings, old files, the Templates and Meta tabs, skills from the
@@ -2016,7 +2078,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   NOT done, a reading and not words: a line saying why Deep Wound left on him is no fault where no removal was a chance (Men v Crew 2:04): the death's record
   does not hold the reason (`deep_wound` has `on`, `at`, `carried`, `missing`), so the row cannot say it (R-460); it wants `F.chances`' reason kept.
 
-## The old engine (retired at the close, R-323): the TQs and the causal map
+## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 - **The Execution view's rows after the second trial** (2026-11-29, the readability test again; `bundle-4` b20a65c; `tools/golden/review.py execution` and
   the words of `execution.py`; no record moves). (a) A situation's `context` took its damage from the first play's record, which holds what the players of
   that play did: a flag play's are its runners (Men v Crew's opening, 0:00 to 3:13: "Men 82, Crew 17" was two of Men and one of Crew; over the whole field
@@ -2092,6 +2154,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   Spirit that saves "if cast within 10.7 s". How many such lines there are is not counted.
 
 ### 40. The TQs
+- Retired (R-843 to R-845, R-894): `tq.py` is gone. What follows is how they worked, kept for the record.
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")
   are a demonstration of the model after a batch, not part of it; they run every other chunk unless asked. Each is
   answered with data at the depth of METHODS.md "Answer exemplars", in two parts kept apart: macro (was the decision
@@ -2106,6 +2169,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   4. NPCs: one instance where a team lost NPCs, and why; then how it could have been prevented.
 
 ### 41. The causal map and the old node models
+- Retired (R-893, R-894): the map, its chains, the learned nodes, the usual play, values, Discovery and the old goal
+  test are gone; of the node models the deaths model alone stays (`nodes.py`, read by `fightstate.py` for the win
+  model). What follows is how they worked, kept for the record.
 - Explaining why comes from the causal map (`data/model/causal_map.json`, METHODS.md "The causal model"): Denning's
   and Claude's reasoning about what causes what, as links whose strength the data measures. Add his answers as links
   (with reason, source and tactics ids) and log every change; keep `knowledge/causal-map.md` rendered. Built so far:

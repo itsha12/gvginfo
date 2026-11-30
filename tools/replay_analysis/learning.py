@@ -178,7 +178,7 @@ def s_lean(c):
     from interpret.utils import measure_interactions
     use = model["variables_in_use"]
     cand = measure_interactions(X[use], y, init_score=M.strength_score(X), max_interaction_bins=8)[:8]
-    L += ["## 4. Discovery", "", "**Interaction candidates** (a screen: pairs whose combination seems to matter beyond each "
+    L += ["## 4. What the win model may be missing", "", "**Interaction candidates** (a screen: pairs whose combination seems to matter beyond each "
           "alone; untested until held-out matches confirm them; switched on in the model from "
           f"{M.STAGES['interactions']} matches):", ""]
     for (i, j), s in cand:

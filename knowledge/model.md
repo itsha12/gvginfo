@@ -187,22 +187,22 @@ Each row is one kind of missed chance or good play, checked against the result i
 
 Read from the player's own team's side. The win model takes one number from it: enemy minus own expected deaths in the next 10 s. It gives no advice and names no fault: why a player died, and what would have saved him, is the execution reading's answer, death by death.
 
-| Input | Kind | Reading |
+| Input | Read from | Reading |
 |---|---|---|
-| enemies within 1,500 | execution | -23 points at 0..0.5; +26.1 at 7.5..8 |
-| own minus enemy team strength | context | +12.6 points at -1183..-577.5; -13.4 at 577.5..1183 |
-| allies within 1,500 | execution | +20.8 points at 0..0.5; -7.6 at 6.5..7 |
-| allies minus enemies within 2,000 | state | +24.2 points at -8..-3.5; -10.7 at 5.5..7 |
-| current health % | state | +39.1 points at 1..47.5; -4.7 at 99.5..100 |
-| enemy interrupt skills | context | +3.4 points at 0..0.5; -4.9 at 7.5..9; peaks in the middle (+16.2 around 1) |
-| distance from its own pit | execution | -3 points at 4..1365.5; +10.3 at 13110.5..18468 |
-| own healers alive within cast range (other than the player) | execution | +6.8 points at 0..0.5; -0.5 at 2.5..3 |
-| maximum health after death penalty, as a share of normal | state | +17.5 points at 0.4..0.69; -4.9 at 1.06..1.1 |
-| own prot skills | context | +6.7 points at 1..5.5; -1.3 at 17.5..20 |
-| a prot (Guardian, Spirit Bond, Life Sheath, Protective Spirit...) on the player now | execution | +1.9 points at 0..0.5; -7.4 at 0.5..1 |
-| the player's own morale: negative = death penalty, positive = boost | state | +17.1 points at -60..-30.5; -5.1 at 5.5..10 |
-| own healers dead | execution | -1.2 points at 0..0.5; +31.7 at 1.5..3 |
-| match minute | state | -3 points at 0.1..1.15; +13.1 at 21.25..28 |
+| enemies within 1,500 | the moment | -23 points at 0..0.5; +26.1 at 7.5..8 |
+| own minus enemy team strength | context (fixed for the match) | +12.6 points at -1183..-577.5; -13.4 at 577.5..1183 |
+| allies within 1,500 | the moment | +20.8 points at 0..0.5; -7.6 at 6.5..7 |
+| allies minus enemies within 2,000 | the moment | +24.2 points at -8..-3.5; -10.7 at 5.5..7 |
+| current health % | the moment | +39.1 points at 1..47.5; -4.7 at 99.5..100 |
+| enemy interrupt skills | context (fixed for the match) | +3.4 points at 0..0.5; -4.9 at 7.5..9; peaks in the middle (+16.2 around 1) |
+| distance from its own pit | the moment | -3 points at 4..1365.5; +10.3 at 13110.5..18468 |
+| own healers alive within cast range (other than the player) | the moment | +6.8 points at 0..0.5; -0.5 at 2.5..3 |
+| maximum health after death penalty, as a share of normal | the moment | +17.5 points at 0.4..0.69; -4.9 at 1.06..1.1 |
+| own prot skills | context (fixed for the match) | +6.7 points at 1..5.5; -1.3 at 17.5..20 |
+| a prot (Guardian, Spirit Bond, Life Sheath, Protective Spirit...) on the player now | the moment | +1.9 points at 0..0.5; -7.4 at 0.5..1 |
+| the player's own morale: negative = death penalty, positive = boost | the moment | +17.1 points at -60..-30.5; -5.1 at 5.5..10 |
+| own healers dead | the moment | -1.2 points at 0..0.5; +31.7 at 1.5..3 |
+| match minute | the moment | -3 points at 0.1..1.15; +13.1 at 21.25..28 |
 
 Reading: the curve in points of the chance of dying for an otherwise even case, at the input's low end and at its high end.
 
