@@ -107,8 +107,7 @@ For the players of a split and the defenders who answer it, over the split's pha
 - **Tier 2, a wasted cast as a fault**: not built (R-911).
 
 ### 3.6 Not built in round 2
-The path of an escape and half-running (R-909); the main fight of 6 v 6 or fewer while a split is out (R-868, with
-family 4 unless he moves it); too deep and a monk following (R-834, paused).
+The path of an escape and half-running (R-909); too deep and a monk following (R-834, paused).
 
 ## 4. The team report (R-912; Sentences and Report lanes)
 One part a team, for the whole game, in the order of the match:
@@ -190,10 +189,11 @@ pusher who is chasing.
 7. 3.5 Tier 3 figures.
 8. 3.3 The way the flag is run.
 9. 3.4 Healing NPCs and the team.
+10. The main fight of 6 v 6 or fewer while a split is out (R-914): an execution row as R-731 reads an even 8 v 8.
 Each on the small set, `review.py score`, `compare.py` (no play may move: these are execution records); the unseen-
 match check at round 2's trial.
 
 ## 7. Decided by Claude (his to overrule)
 The 1,000 distance for an enemy near the short way; "balled" at half the area attacks into the pit hitting two NPCs;
 a death "fed" by a chance within 10 s; a speed skill's fault only where the runner was caught; NPC targets listed in
-order with no verdict on the order; Mind skills judged with energy plus 30 off the high set.
+order with no verdict on the order; Mind skills judged with energy plus 30 off the high set (confirmed by him, R-911).

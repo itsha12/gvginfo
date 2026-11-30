@@ -38,7 +38,9 @@ puts it in place word for word, with no new reasoning needed. The specification 
   without its extra damage and knockdown when a high set would have given the energy), said as a why on the attempt
   with what it lost. Tier 3: figures, not faults, grouped over a play (his example: "casted into SB on split 80% of the
   time; missed 40 interrupts, cast glowing gaze 30 times but only twice with burning"). Tier 2, a wasted cast as a
-  fault, is not built for now. A high set always gives +30 Energy.
+  fault, is not built for now. A high set always gives +30 Energy; a Mind skill that missed its bonus while the caster
+  held another set than his high set counts as missed where his energy plus 30 would have been more than the
+  target's (confirmed by him, 2026-11-30, 15:59: "you read correctly").
 - R-912. The team report (2026-11-30, 15:35 and 15:44): for the game as a whole, each team apart, its decisions,
   whether each was right, and that team's execution, good play and faults alike, whether it was on offence or defence
   ("it makes more sense to list per team what the decision were, whether they were correct, and whether the execution
@@ -51,6 +53,13 @@ puts it in place word for word, with no new reasoning needed. The specification 
   carries one question: what does good play look like here that the grid does not list? (Execution on splits and flag
   runs was missed for weeks: execution had been built only around deaths and kill attempts, and the plan's table of
   the report had no column for execution.)
+
+- R-914. The main fight while a split is out moves to round 2 (2026-11-30, 15:59: "The main fight while a split is
+  out move to round 2."). Amends R-868: an even main fight of 6 v 6 or fewer gets an execution row in round 2, read
+  as R-731 reads an even 8 v 8 (both teams trying to kill) unless the play's job says otherwise; it no longer waits
+  for family 4.
+- Pending (his remark, 15:59): the coverage grid's question to him each round (R-913) is "too vague"; the Fable chat
+  that files these rulings rewrites it as concrete questions and puts them to him.
 
 ## 2. `docs/PLAN.md`
 
@@ -107,7 +116,7 @@ Checked at every round's start; each round's list asks him what good play looks 
 | Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | not read | deaths | round 2 (R-909) |
 | Split: the escape's path; half-running back | n/a | not read | | not for now (R-909) |
 | Healing NPCs and the team | n/a | one figure a team | NPCs, Lord health | round 2 (What waits 9) |
-| The main fight while a split is out | read | no row at 6 v 6 or fewer (R-868) | kills | with family 4 |
+| The main fight while a split is out | read | no row at 6 v 6 or fewer (R-868) | kills | round 2 (R-914) |
 | Kill attempts: timing, strips, Deep Wound, pressure on monks | n/a | read | kills, deaths | in the report |
 | Kill attempts: the setups of the spike's skills (tier 1) | n/a | not read | kills | round 2 (R-911) |
 | A play's figures: setups, Spell Breaker, interrupts (tier 3) | n/a | not read | energy, kills | round 2 (R-911) |
