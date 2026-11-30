@@ -243,10 +243,7 @@ against general principles rather than past games. Match-by-match evidence lives
   kill.
 - `S33` **Bounty:** A monk spike defends against splits with the snare character and the 8 (the 6 snares, the 8 heals,
   the collapse kills). Collapsing before the snare lands is wasted time; the 8 following the main team leaves the pit
-  open. **Claude (data, `comms_vars.py` collapse_snare, 144 matches):** splits answered by 2+ defenders killed a
-  splitter 20% of the time with a snare carrier among them against 11% without, at the same numbers (+6.5 points,
-  interval +1 to +13, supported; Return isn't counted as a snare). The order (snare first, then collapse) isn't
-  measured yet. [Team v push] [BcS v Crew]
+  open. [Team v push] [BcS v Crew]
 - `S34` **Bounty:** A fast ranger left at the back door can warn the team, take free footmen and lead the answer to
   splits.
 - `S35` **OG comms:** Name the split's make-up the moment it is seen, ask the defenders whether they can hold it, and
@@ -258,9 +255,8 @@ against general principles rather than past games. Match-by-match evidence lives
   adding the WoC monk only while the split is dangerous. [OG v chic] [Men v Team] [RACK v hdm M]
 - `S38` **Nick:** With a spirit light weapon ritualist in the build, a 3-player split (the ritualist kept at main to
   support the 7 monk) beats a 4-player one: a 3v3 is bad for a team defending with two monks. In [NwAy v Men] NwAy's
-  4-player splits took nothing and its 3-player splits took two knights, three archers and the Bodyguard. **Claude
-  (data, `comms_vars.py` split_size, 144 matches):** in general 3-player and 4-player splits into the enemy base took a
-  pit NPC equally often (36% against 35%, 122 splits, unclear). [NwAy v Men] [cope v Book]
+  4-player splits took nothing and its 3-player splits took two knights, three archers and the Bodyguard. [NwAy v Men]
+  [cope v Book]
 - `S39` **Nick:** On Isle of Weeping Stone a split depends on winning its matchups, not surviving collapses (the map is
   hard to collapse on); the team holding the gate locks can reinforce through them, and a split team that gives up
   gate control loses the centre of the map and its boosts. Gates aren't in the replay data. [NwAy v Men]
@@ -325,14 +321,10 @@ against general principles rather than past games. Match-by-match evidence lives
   is try to kill and keep its NPCs up. What matters there is execution: for a team already losing, what it does in
   that spot that gains or loses win points.
 - `P12` **OG comms:** Keep a healer with every group at all times (a prot and a monk on one side, the ritualist and a
-  monk on the other). **Claude (data, `comms_vars.py`, 144 matches):** groups of 2+ with no healer lost a player in 25% of
-  phases against 12% with one, at the same local numbers (+10 points, interval +7 to +13). [ohno v One]
-- `P13` **OG comms:** Merge the whole team before pushing the enemy pit or base. **Claude (data, 144 matches):** groups of
-  7+ in the enemy pit or base killed a player in 49% of phases against 18% for 3 to 6, and lost players slightly less
-  often. [ohno v Crew]
+  monk on the other). [ohno v One]
+- `P13` **OG comms:** Merge the whole team before pushing the enemy pit or base. [ohno v Crew]
 - `P14` **OG comms:** Footmen (base NPCs, not pit NPCs) are worth protecting, and killing the enemy's when they split
-  oddly. **Claude (data, 144 matches):** teams that lost a footman won 41% of the time against 65% for teams that lost
-  none (descriptive: losing teams also get pushed). Win-model candidate `footmen_diff`. [OG v Dz] [ohno v NwAy]
+  oddly. [OG v Dz] [ohno v NwAy]
 - `P15` **Bounty (Crew's rule):** If a team pushes your pit with only one monk, kill it. BcS's six-damage, one-monk
   push lost five players in 37 s (16:39 to 17:16); it is a last resort that only works by killing fast. [BcS v Crew]
 
@@ -516,10 +508,7 @@ against general principles rather than past games. Match-by-match evidence lives
   better runner is fine.
 - `F36` **Bounty:** If a capture will be overcapped at once, don't take it: the runner's time is a wasted cycle (BcS
   capped at 8:14 and was overcapped at 8:17). Capping can still pay off when it baits the enemy into a fight the team
-  wins (BcS at 15:33, killing Crew's carrier). **Claude (data, `comms_vars.py` instant_overcap, 144 matches):** 16% of
-  captures are overcapped within 10 s; those runs took longer (45 s against 37 s), and from the start of the run to 30 s
-  after the capture the capturing team lost more players than it killed 22% of the time against 16% (+8.6 points,
-  interval +3 to +16). Partly the situation: an instant overcap means the enemy was ready at the stand. [BcS v Crew]
+  wins (BcS at 15:33, killing Crew's carrier). [BcS v Crew]
 - `F37` **Nick:** Shadow of Haste on a main-team runner when the enemy has none keeps a team permanently ahead on flags.
   In [NwAy v Men] Men's ritualist answered NwAy's captures in 4 to 31 s while NwAy needed 52 to 97 s. [NwAy v Men]
 - `F28` **Nick:** Holding the flag to tie up an enemy prot only helps if the advantage is used somewhere else;
@@ -552,9 +541,7 @@ against general principles rather than past games. Match-by-match evidence lives
   time raises the win rate. **Denning:** Such a death can be deliberate, but whether it is depends on the monk's energy,
   which the engine doesn't track (the replays don't record it), so the data can't tell a deliberate death from a
   mistake.
-- `K17` **OG comms:** Fight the player carrying a big death penalty. **Claude (data, 144 matches):** players in a fight
-  with 15%+ death penalty died within 10 s 4.9% of the time against 1.3% with none, at the same local numbers (partly
-  because the same players keep being reachable). [ohno v One]
+- `K17` **OG comms:** Fight the player carrying a big death penalty. [ohno v One]
 - `K18` **Denning:** A death while boosted means nothing different from a death not boosted; if anything it should cost
   less, since the boost offsets the death penalty. Boosting is a proxy for a late, winning position: boosts take a while
   to come, so those deaths come later, and a team already winning has more win chance to lose. Fights while boosted get
@@ -563,11 +550,7 @@ against general principles rather than past games. Match-by-match evidence lives
 - `K5` **Bounty:** A team that always has someone timed or stuck has no moment to play tactics and gets overwhelmed.
   Resurrecting too late wastes time; teams under pressure are often scared to go for the res.
 - `K6` **Bounty:** Target choice costs time: 30 to 40 s failing to kill a monk is fine at 2 minutes, not at 22. A build
-  that needs time must use every 2 minutes. **Claude (data, `comms_vars.py` monk_focus, 144 matches):** in general
-  the opposite holds: groups putting most of their player damage on the enemy healers killed in 19% of phases against
-  13% for groups hitting other players, at the same local numbers and phase length (+2 points, interval +1 to +4).
-  Partly selection (groups that can reach the healers are usually winning the fight); the late-match cost of a
-  failed monk kill isn't tested. [Team v push]
+  that needs time must use every 2 minutes. [Team v push]
 
 - `K7` **Bounty:** The first 30 seconds shape the match. A team that double runs out front still has to survive the
   opening fight.
@@ -587,9 +570,8 @@ against general principles rather than past games. Match-by-match evidence lives
   AoE range. **Claude:** those are missing because the Mes/A is running or defending, the mesmer interrupts offensively,
   the mesmer is itself shut down, the monks are overloaded, the bars lack removal, or the enemy reapplies faster than
   removal recharges (to test).
-- `K11` **Claude:** Most deaths come in chains: about 7 in 10 deaths in 24 matches came within 20 s of a teammate's.
-  The first death of a chain, and what put that player there, is what to judge; the rest are mostly its consequence,
-  especially once a monk is down.
+- `K11` **Claude:** When deaths come in a chain, the first, and what put that player there, is what to judge; the rest
+  are mostly its consequence, especially once a monk is down.
 
 ## 7. Late game and 28:00
 - `L1` **Denning:** Builds differ in how easily they get Lord damage late. A balanced build (2 frontline, a ranger, 2
@@ -611,13 +593,8 @@ against general principles rather than past games. Match-by-match evidence lives
   aggressiveness.
 - `L8` **Claude:** The late push decides even games, and it is only good if the enemy pit has been worn down; a split
   that took no knights over 15 minutes leaves no late win condition. [OG v cope U]
-- `L10` **Claude:** Measured Lord damage per second while at the enemy Lord (24 matches): ranger 37, elementalist 33,
-  warrior 27, paragon 24, dervish 23, necromancer 10, ritualist 10, mesmer 7, monk 5. Midline casters and rangers hit
-  the Lord as hard as the frontline or harder; the ranger figure leans on solo splits into empty pits.
-- `L11` **OG comms:** A team that turtles (sits in its base and pit) gives up Lord damage, so the other side must
-  make a play to break it, and doesn't need to chase it out late. **Claude (data, 144 matches):** 25 turtles (75%+ of
-  live players at home for a minute, not just resurrected); the turtling team won 7 (28%). The win model tests `turtle_diff`
-  as a candidate from batch 6. [ohno v One]
+- `L11` **OG comms:** A team that turtles (sits in its base and pit) gives up Lord damage, so the other side must make a
+  play to break it, and doesn't need to chase it out late. [ohno v One]
 - `L12` **OG comms:** In a base race, heal your own Lord ("heal the Lord, heal the Lord"). **Claude (data):** OG won the
   race against hold by seconds (hold's Lord died at 5:17, OG's at 5:20) after healing its own Lord for 1,390; hold's got
   no healing. [OG v hold]
@@ -643,19 +620,12 @@ against general principles rather than past games. Match-by-match evidence lives
 - `X7` **Claude:** Not every death is a spike: deaths that take 2 to 8 s from the first big hit come from pressure,
   knockdown lock or degeneration, and the failure is support or positioning, not prot timing. [Men v Team] [OG v hdm]
 - `X8` **OG comms:** Spike timing micro: land Shell Shock between "two" and "one" of the countdown; call for removal of
-  Migraine on the spikers. **Claude (data, 144 matches, 1,347 spikes):** Cracked Armor on the target at the first
-  hit went with fewer kills, not more (30% against 36%, interval -13 to -4 points): the Shell Shock timing isn't
-  supported; why it reads backwards (e.g. teams landing it on monks with prots up) is still to check. [OG v cope J]
-- `X9` **OG comms:** A spiker carrying a hex (Migraine uncovered) can't land its part; call for removal. **Claude (data,
-  1,347 spikes in 144 matches):** spikes with a hexed spiker killed 28% of the time against 37% without (interval 4 to 16
-  points). An enchantment strip as the spike lands showed no clear effect (interval crosses zero); for Shell Shock see
-  `X8`. [OG v cope J] [ohno v Crew]
+  Migraine on the spikers. [OG v cope J]
+- `X9` **OG comms:** A spiker carrying a hex (Migraine uncovered) can't land its part; call for removal. [OG v cope J]
+  [ohno v Crew]
 - `X10` **OG comms:** Interrupts on the spikers just before the spike stop the kill ("they keep Complicating my Deep
-  Wound"). **Claude (data, 1,347 spikes):** when the spiking team was interrupted in the 5 s before the first hit, spikes
-  killed 24% of the time against 38% (interval 8 to 20 points). Against hdm, OG's 15 spikes killed none: about one
-  interrupt per spike and 466 healing on the target in 3 s, against 0.4 and 328 for cope, which lost 10 of 24 to the same
-  spike. Weapon sets showed no clear effect yet (spikers on 40/40 sets or targets on shields: intervals cross zero).
-  [OG v hdm] [OG v cope J]
+  Wound"). **Claude:** Against hdm, OG's 15 spikes killed none: about one interrupt per spike and 466 healing on the
+  target in 3 s, against 0.4 and 328 for cope, which lost 10 of 24 to the same spike. [OG v hdm] [OG v cope J]
 
 ## 9. Monk play under pressure (micro)
 - `M1` **Denning:** Judge a death first by its cause: a great enemy play, or a failure. In an even 8v8 with the monks in
@@ -701,9 +671,7 @@ against general principles rather than past games. Match-by-match evidence lives
   might be a mistake when it is the only healer facing a ranger and a hammer (its health ceiling drops by a fifth). The
   data will tell. [Men v HC C]
 - `M19` **Denning:** A monk alone is vulnerable because it has no other monk to support it (OG comms: "solo monk, go on
-  the monk"). **Claude (data, 144 matches):** a healer in a fight with no other own healer within casting range died within
-  10 s 3.3% of the time against 1.1% with one, at the same local numbers (interval 2.8 to 4.8 points). Deaths-node
-  variable `solo_healer`, win-model candidate `solo_healers_diff`. [ohno v One] [OG v Dz]
+  the monk"). [ohno v One] [OG v Dz]
 
 ## 10. Interrupts and shutdown (micro)
 - `I1` **Denning:** An interrupt can be critical, e.g. an interrupt on Healing Burst that leads to a wipe.

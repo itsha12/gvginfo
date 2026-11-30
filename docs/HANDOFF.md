@@ -10,7 +10,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > Attach my repo itsha12/gvginfo with push access, clone it, read docs/HANDOFF.md (CLAUDE.md is loaded automatically),
 > then carry on with "Next".
 
-## State (2026-11-30, late morning: rulings to R-895; (c) IS DONE; NODE 24 ON EVERY WORKFLOW, THE TRAIN BATCH'S NOT RUN)
+## State (2026-11-30, late morning: rulings to R-896; (c) IS DONE; NODE 24 ON EVERY WORKFLOW, THE TRAIN BATCH'S NOT RUN)
 - The old decision kinds, node models, causal map, chains, Discovery, behaviour clusters, values, TQs and snapshot are
   off main (R-893, R-894; notes 37, "(c) done"): one copy, the branch `archive-old-engine` (bf9d490, R-865). The
   deaths model alone stays (the win model reads it as who is winning the fight). BOTH PRICES OF THE FAMILIES STAY
@@ -41,11 +41,9 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
    first); a readability test of its own after it. Training new matches waits for his word (R-570).
 
 ## Open for Denning
-- 1. The tactics page: thirteen figures measured by the commentary tool (`comms_vars.py`) on the old 144 matches, each
-  beside a match lesson (`S33`, `S38`, `P12` to `P14`, `F36`, `K17`, `K6`, `L11`, `X8` to `X10`, `M19`), and Claude's
-  `K11` and `L10` (24 matches) were LEFT IN PLACE: the tool is not retired. Take them off as well, or leave them?
-- 2. Ruled (R-895): both changes in one run. STILL OPEN: who starts that run, he (Actions tab, "Train batch", "Run
-  workflow" on main, "Add the stored replays" = no, the rest as it stands) or Claude at his word?
+- Nothing waits on his word today. Ruled (R-896): the commentary tool's thirteen old figures and Claude's two came
+  off the tactics page, every lesson kept (`K11` keeps its lesson and id; `L10` is gone: 239 ids); measured again
+  later (REDESIGN.md, "What waits", 12). Ruled (R-895, R-896): both workflow changes in one run, started by Claude.
 - Ruled (R-894): Discovery is built again on the families once new training batches are in, its design put to him
   first (REDESIGN.md, "What waits", 8); what the new engine lacks of the old map waits there too (9 to 11).
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,

@@ -293,6 +293,17 @@ ones that have crossed it, with what the data says; he does not have to remember
 11. **Control on a flag runner by where it lands** (R-288: far from the stand against near it). The execution readings
    carry the time a runner spent Crippled and the push on a flagger as one figure a play, not by distance; with the
    flag tally fix, in family 4's bundled change.
+12. **Fifteen figures of the old matches that left the tactics page** (R-896): the commentary tool's thirteen on the
+   old 144 matches (`comms_vars.py`), each beside a lesson which stands: a snare carrier among the defenders who
+   collapse on a split (`S33`), a 3-player against a 4-player split (`S38`), a group with no healer (`P12`), the whole
+   team merged before a push on the pit or base (`P13`), footmen lost (`P14`), a capture overcapped at once (`F36`), the
+   player with a big death penalty (`K17`), damage put on the healers (`K6`, which read against its lesson), a turtle's
+   record (`L11`), Cracked Armor on a spike's target (`X8`, which read against its lesson), a hexed spiker (`X9`), an
+   interrupt before the spike (`X10`), a healer with no other healer in range (`M19`, his line); and Claude's two on
+   24 matches: deaths in chains (`K11`, about 7 in 10 within 20 s of a teammate's) and Lord damage a second by
+   profession (`L10`, the line itself gone). The line: with Discovery on the families (8), each measured again on the
+   counted matches with the readings as they are now, and put back beside its lesson if it holds; `X8` to `X10` and
+   `M19` first.
 
 ### Family 4: what it is to hold (gathered 2026-11-29 from this page, the rulings, `knowledge/guild-halls.md`, `gvg-rules.md`, `guild-lord.md` and the tactics page)
 **Ruled already.** The calls of the table above (fight at main, the split game, turtle, play for 28:00, push for the

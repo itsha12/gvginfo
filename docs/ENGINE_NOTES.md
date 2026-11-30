@@ -1153,8 +1153,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   modules that are gone (`values.py`: `W12`, `B23`, `S32`, `P9`, `K14`, `K18`; the usual play: `D3`, `D4`, `D5`; the old
   nodes and decisions: `S32` twice, `P9`, `P10`, `P11`, `F19`), the pointer to the causal map page and a phrase
   naming `values.py` (`P14`). Every **Denning:** passage and all 240 line ids are there as before (checked by script). Left in
-  place, for his word: the thirteen figures of `comms_vars.py` on the old 144 matches (a kept tool, each beside a match
-  lesson with its tags) and Claude's `K11` and `L10` (24 matches).
+  place then, and taken off the same day at his word (R-896): the thirteen figures of `comms_vars.py` on the old 144 matches (each lesson
+  and its tags kept; at `X10` the one match observation, OG against hdm, kept as a **Claude:** sentence) and Claude's two on 24 matches
+  (`K11` keeps its lesson and its id, which `rules.py` cites for "backline down"; `L10` was figures only and is gone: 239 line ids). All 142
+  **Denning:** passages word for word as before (checked by script). The fifteen: REDESIGN.md, "What waits" (12).
   **What the old map held and the new engine lacks** (R-894; the rest of his links have homes: Blind on the enemy
   frontline and defensive Blind, the right strip and hex, the time a runner spent Crippled and spike spread are
   execution measures read at every run, R-215 and R-290; path distance with teleporters is `hallmap.py`, R-316):
