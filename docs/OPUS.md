@@ -25,26 +25,16 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   (rounds, lanes, who decides, fetching apart from training, the counted list): the draft predates them.
 - `docs/opus/spec-draft.md` and `methods-draft.md` (the close, R-855) predate the plan; take them up only if SPEC or
   METHODS is rewritten.
-- Round 1's checkpoint, the report (`round1-report` 33cbf3d, Opus): the exporter now needs an engine with `cases.accounts`, so it runs on the merged
-  `round1` (on main's engine it stops and says so). Merge `round1-report` into `round1` with the lanes: it touches only `tools/report/export.py`
-  and `assets/js/pages/report.js`, no conflict with either lane. A mark on an account is saved as `o-<kind>-<s>-<team that split or pushed>`
-  (`o-opening-<s>-<first team>` for the opening), a decision like any Other moments line; the one-line situations an account tells are no longer
-  on the page (his word, 2026-11-30).
 - The readability test's four small word faults of 2026-11-29 (`docs/opus/readability-2026-11-29-late.md`) wait for
   round 1's one pass of words (R-903), with the test itself at its checkpoint.
-- **Round 2 reordered, approved by him 2026-11-30, 15:49 (R-908 to R-913 to file):** execution on the split and on flag
-  runs, the attack's setups and a team report come first in round 2; the game plan reading moves to round 3. Put
-  `docs/opus/round2-plan-draft.md` in place word for word (RULINGS R-908 to R-913, PLAN.md sections 1, 8 and the new
-  12, the coverage grid, HANDOFF, DEFINITIONS): no reasoning needed. The Reading lane's specification is
-  `docs/opus/execution-round2-draft.md` (Phase B starts when round 1's trial passes; its section 5 lists wait for his
-  approval, put to him by Opus).
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 - Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
   (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
   readability test on `knowledge/model.md`.
-- Round 2, Phase A: his approval of the lists (`docs/opus/execution-round2-draft.md` section 5) with the grid's
-  question (R-913), and a prototype of the team report's layout (R-912) on a branch.
+- Round 2, Phase A, after his answers: his answers on the six groups (`docs/opus/round2-lists.md`) and on the grid's
+  questions (3) and (4) passed to Fable under "For Fable"; the team report prototype (`team-report-proto` 19231e2) changed
+  at his word. At round 1's Train batch: the grid's questions (1) and (2), with the five reports.
 
 ## The match report (the output, R-897)
 - The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
@@ -265,6 +255,11 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, evening: round 2's Phase A. "For Fable" cleared of the round 2 item (filed) and `round1-report`'s merge (now
+  HANDOFF "Next" 1). The six groups rebuilt from the skill tags (`docs/opus/round2-lists.md`, one moment each) and put to
+  him with the grid's questions (3) and (4). The team report's layout prototyped on `team-report-proto` (19231e2;
+  `#/team-report/45cf6756-afc8-51fa-ade0-162d7450be1c`, Men v RACK; tallies by a scratch script, round 2's kinds as samples
+  by hand; checked in a headless Chrome, no script error). Not merged.
 - 2026-11-30, 15:50: round 2 reordered at his word (R-908 to R-913): execution on the split and on flag runs, the attack's
   setups (tiers 1 and 3), a team report for the whole game, and a coverage grid for the plan. Drafted for Fable to put
   in place (`docs/opus/round2-plan-draft.md`); Phase A's specification and lists in `docs/opus/execution-round2-draft.md`.
