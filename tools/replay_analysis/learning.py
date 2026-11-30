@@ -1,17 +1,20 @@
-"""Learning report: what the win-probability model learned from the latest batch of matches, in words.
+"""Learning report: what the win-probability model learned from the latest batch of matches, and how the families' advice
+tested on matches it never saw, in words.
 
 Usage:  python3 learning.py            fits on every batch in data/model/batches.json, writes
                                        data/model/reports/batch_NN.md and keeps data/model/history/batch_NN.json
         python3 learning.py part <name> [--out DIR]   one part of the report on its own machine: main, cands, or
-                                       nodes:<node,node...> (the Train batch workflow runs them side by side)
-        python3 learning.py finish [DIR]   join the saved parts, run values, the TQs and the snapshot, write the report
-        python3 learning.py families [--strict]   the section "The new families beside the old kinds" alone, printed
-Sections: the honest test (better than team strength alone?); what it leans on and how that changed since the last
-batch; each important curve in words, with its uncertainty; discovery (interaction candidates, untested until held-out
-matches confirm them; the moments the model got most wrong, which point to missing variables); Denning's rulings seen
-through the model (win chance before and after each ruled moment, and its breakdown); the node models; the usual play;
-values; the TQs (Denning's four questions with the different play measured, tq.py); the snapshot; questions for Denning.
-Each section's time goes to data/model/reports/timings.json. Candidate tests and node models pool their fits on every core.
+                                       nodes:deaths (the Train batch workflow runs them side by side)
+        python3 learning.py finish [DIR]   join the saved parts, add the families' section and what changed, write the report
+        python3 learning.py families [--strict]   the section "The families: each held-out test" alone, printed
+Sections: data integrity; the honest test (better than team strength alone?); what the win model leans on and how that
+changed since the last batch; each important curve in words, with its uncertainty; candidate variables (untested until
+held-out matches confirm them) and the moments the model got most wrong, which point to missing variables; Denning's
+rulings seen through the model (win chance before and after each ruled moment, and its breakdown); the deaths model,
+which the win model reads as "who is winning the fight"; the families (the run's gates and every held-out advice test,
+on both prices); for Denning. The old kinds' sections (the usual play and its goal test, the learned nodes, values,
+the TQs, the snapshot) were retired with them (R-894).
+Each section's time goes to data/model/reports/timings.json. Candidate tests and the deaths model pool their fits on every core.
 Claude reads the report, adds its own explanation in the chat, and turns confirmed lessons into tactics lines."""
 import collections, json, math, os, re, sys, warnings
 import numpy as np
@@ -62,14 +65,10 @@ def _lap(name):
 
 # ---- the report in sections. Each section adds its lines to ctx["parts"][name] and may leave values in ctx for later
 # sections. Run serially (report()) or split across machines (the Train batch workflow): part("main"), part("cands"),
-# part("nodes:deaths") ... each save their lines to a folder, and finish() runs the last sections on the saved parts
+# part("nodes:deaths") each save their lines to a folder, and finish() runs the last sections on the saved parts
 # and writes the report. The text and order are the same either way.
-from nodes import FITTED as NODE_LIST        # retired nodes (npc_loss, lord_kill) are not fitted or reported (M1)
-ORDER = ["head", "diff", "lean", "cands", "surprises", "rulings", "nodes_head"] + [f"node:{x}" for x in NODE_LIST] + \
-        ["learned", "usual", "advice", "families", "values", "tqs", "snapshot", "questions"]
-# E5 (Denning, November 2026 review): the TQs and the snapshot run every other chunk unless asked (GVG_TQS=yes|no|auto),
-# candidate-variable tests only when there are candidates
-TQS = os.environ.get("GVG_TQS", "auto")
+from nodes import FITTED as NODE_LIST        # the deaths model alone (R-894)
+ORDER = ["head", "diff", "lean", "cands", "surprises", "rulings", "nodes_head"] + [f"node:{x}" for x in NODE_LIST] + ["families", "questions"]
 
 
 def _ctx():
@@ -148,7 +147,7 @@ def s_head(c):
     try:
         cal = json.load(open(M.CALIB))
         L.append(f"- Calibration by minute (held-out predictions on {cal['matches']} matches; pooled cells joined by straight "
-                 "lines, blended by minute; every win chance below and in values, usual play and the TQs goes through it). "
+                 "lines, blended by minute; every win chance below and in the families' prices on the win model goes through it). "
                  "Predicted -> how often those teams won -> calibrated:")
         for b in cal["bands"]:
             lo, hi = b["minutes"]
@@ -247,153 +246,39 @@ def s_rulings(c):
 
 
 def s_nodes(c, which=None):
-    """The node models (section 6). which = the nodes to fit here (all by default); each node's lines are kept apart
-    so nodes fitted on different machines join in the usual order."""
+    """The deaths model (section 6): the one node model still fitted (R-894), because the win model reads it. which is
+    kept for the workflow's part name (nodes:deaths)."""
     import nodes as NODES
-    c["parts"]["nodes_head"] = ["", "## 6. Why: the node models", "",
-        "Each explains one result from what happened before it (time order enforced), tested on matches it never saw. "
-        "AUC = how often a moment that led to the result scores above one that didn't (0.5 = guessing, 1 = perfect).", ""]
+    c["parts"]["nodes_head"] = ["", "## 6. The deaths model (what the win model reads as \"who is winning the fight\")", "",
+        "Each player's chance of dying in the next 10 s, from what happened before the moment (time order enforced), tested on matches it never saw. "
+        "The win model takes enemy minus own expected deaths from it. It explains no decision and gives no advice: why a player died is the execution "
+        "reading's answer. AUC = how often a moment that led to a death scores above one that didn't (0.5 = guessing, 1 = perfect).", ""]
     node_fits = NODES.fit_nodes([x for x in NODE_LIST if which is None or x in which], c["ids"])
     for node, (s_, e_, df_, held_) in node_fits.items():
-        L = []
         v_ = s_["validation"]
-        if node in NODES.REGRESSION:
-            what = {"flag_answer": "seconds an answer to an enemy capture was slower than possible",
-                    "lord_damage": "Lord damage dealt in the next 10 s while players are in the enemy pit"}[node]
-            unit = "s" if node == "flag_answer" else ""
-            L.append(f"**{node.replace('_', ' ')}** ({what}; "
-                     f"{s_['matches']} matches, {s_['rows']} rows): {v_['verdict']} (typical error {v_['glass box']['mae_s']}{unit} "
-                     f"against {v_['simple baseline']['mae_s']}{unit} for the median; explains {v_['glass box']['r2']:.0%} of the spread).")
-            if node in getattr(NODES, "TWO_PART", ()): L.append(f"  ({s_['note']}.)")
-            for t in [t for t in s_["terms"] if t.get("curve")][:10]:      # two-variable tables (chance part) are in the node file
-                cv = [x for x in t["curve"] if x["from"] is not None]
-                u = "" if node in getattr(NODES, "TWO_PART", ()) else ((" " + unit) if unit else "")
-                if "(amount" in t["term"]: u = "%"
-                elif "(chance" in t["term"]: u = " points"
-                L.append(f"- **{t['term']}** ({NODES.DESC[node].get(t.get('base_term', t['term']), '')}): " +
-                         "; ".join(f"{x['from']}..{x['to']}: {x['points']:+}{u}" for x in cv[::max(1, len(cv) // 5)]))
-        else:
-            L.append(f"**{node.replace('_', ' ')}** ({s_['matches']} matches, {s_['rows']} moments, {s_['events']} results): "
-                     f"{v_['verdict']} (AUC {v_['glass box']['auc']} against {v_['simple baseline']['auc']} for "
-                     f"{' and '.join(v_['baseline uses'])} alone).")
-            for t in s_["terms"][:10]:
-                if "curve" in t: L.append(f"- **{t['term']}** ({t['description']}) {curve_words(t)}")
+        L = [f"**{node.replace('_', ' ')}** ({s_['matches']} matches, {s_['rows']} moments, {s_['events']} results): "
+             f"{v_['verdict']} (AUC {v_['glass box']['auc']} against {v_['simple baseline']['auc']} for "
+             f"{' and '.join(v_['baseline uses'])} alone)."]
+        for t in s_["terms"][:10]:
+            if "curve" in t: L.append(f"- **{t['term']}** ({t['description']}) {curve_words(t)}")
         L.append("")
         c["parts"][f"node:{node}"] = L
-    _lap("node models")
+    _lap("deaths model")
 
 
-def s_learned(c):
-    # step 2 of the learned causal map: event-layer values (2a) and the learned nodes with every link's measured strength
-    import eventlayer as EL, learnednodes as LN, causal_map as CM
+def s_eventlayer(c):
+    """The event-layer values (what an enchantment and a hex are worth, the usual damage of each role), measured again on
+    this batch's matches and saved to data/benchmarks/eventlayer_values.json: the execution reading takes them from that
+    file at the next read of the plays. No report lines of its own (the measures go to data/model/reports/measures.md)."""
+    import eventlayer as EL
     ids = c["ids"]
-    EL.warm(ids); V_ = EL.values(ids)
+    EL.warm(ids); EL.values(ids)
     bs_ = M.batches(); last2 = [m for b in bs_[-2:] for m in b["matches"]]
-    open(os.path.join(REPO, "data", "model", "reports", "measures.md"), "w").write("\n".join(EL.report(last2)) + "\n")
+    os.makedirs(REPORTS, exist_ok=True)
+    open(os.path.join(REPORTS, "measures.md"), "w").write("\n".join(EL.report(last2)) + "\n")
     _lap("event layer and values")
-    ln_fits = LN.fit_all(ids, V=V_)
-    L = LN.report_lines(ln_fits)
-    LN.write_map(ln_fits)
-    LN.render_overview(ln_fits)
-    CM.render()
-    _lap("learned nodes")
-    c["parts"]["learned"] = L
 
 
-def s_usual(c):
-    # the usual play (usual.py): needs the analysis files (analyze.py --all --out /tmp/ga)
-    import usual as U, copy
-    L = []
-    c["tq_recs"] = c["tq_res"] = None
-    if os.path.isdir("/tmp/ga"):
-        # the decision records are built once (win chance from held-out models) and copied for each use; the TQs reuse the
-        # copy the usual play was measured on (it carries each decision's refined choice and its usual play)
-        base_recs = U.wp_change(U.load("/tmp/ga"))
-        tq_recs = copy.deepcopy(base_recs)
-        res = tq_res = U.analyse(tq_recs)
-        c["tq_recs"], c["tq_res"] = tq_recs, tq_res
-        # data/model/usual_play.json kept current (it held old readings before; the report was the only current copy)
-        json.dump({"about": U.__doc__.split("\n\n")[1].strip(), "decisions": len(tq_recs), "kinds": res}, open(U.OUT, "w"), indent=1, default=str)
-        # the goal test (advice.py): does matching the advice built from unseen-to-the-match groups do better
-        try:
-            import advice as ADV
-            c["parts"]["advice"] = ADV.lines(ADV.advice_test(copy.deepcopy(base_recs)))
-        except Exception as ex:
-            c["parts"]["advice"] = ["## Does the advice work? (the goal test)", "", f"Not run: {ex}", ""]
-        _lap("advice test")
-        L += ["## 7. The usual play", "", "Each choice against the most common one in that kind of decision, in win-chance points over the "
-              "decision's window, adjusted for the situation, with a 90% range from resampling whole matches. CLEAR = the "
-              "range excludes 0. Win chance comes from a model that never saw the match. The same comparison over the "
-              f"{U.PRE_S} s BEFORE the decision is a placebo test: a choice can't cause what came before it, so a clear "
-              "difference there means the effect is partly who makes that choice.", ""]
-        for kind, x in res.items():
-            if "choices" not in x: L.append(f"- **{kind}**: {x.get('note')} ({x.get('n')})"); continue
-            L.append(f"**{kind.replace('_', ' ')}** ({x['n']} decisions, {x['matches']} matches; usual: {x['reference']})")
-            for ch in x["choices"][1:]:
-                L.append(f"- {ch['choice']} (n {ch['n']}): {ch['effect_vs_usual']:+} [{ch['interval'][0]:+}, {ch['interval'][1]:+}]"
-                         + (" CLEAR" if ch.get("clear") else "")
-                         + (f"; in the {U.PRE_S} s before: {ch['pre_trend_vs_usual']:+} [{ch['pre_interval'][0]:+}, {ch['pre_interval'][1]:+}]"
-                            + (" ALREADY DIFFERENT BEFORE: partly who chooses it" if ch.get("selection_warning") else "")
-                            if "pre_trend_vs_usual" in ch else ""))
-            fc = [b for b in x.get("by_build", []) if "fight" in b]
-            if fc:
-                L.append("  By fight state (fightstate.py: enemy minus own expected deaths in the next 10 s; decisions split into "
-                         "thirds; raw win-chance change, against the usual choice in the same third):")
-                for b in fc:
-                    if "raw_difference" in b:
-                        L.append(f"  - {b['choice']}, {b['fight']}: {b['raw_difference']:+} (n {b['n']} against {b['n_usual']})")
-                    elif b.get("n"):
-                        L.append(f"  - {b['choice']}, {b['fight']}: too few yet (n {b['n']} against {b['n_usual']}; "
-                                 f"means {b.get('raw_mean')} against {b.get('raw_mean_usual')})")
-            sc = [b for b in x.get("by_build", []) if "snare" in b]
-            if sc:
-                L.append("  By snare matchup (movepower.py: enemy snare power of the live players minus own speed power; decisions "
-                         "split into thirds; raw win-chance change, against the usual choice in the same third):")
-                for b in sc:
-                    if "raw_difference" in b:
-                        L.append(f"  - {b['choice']}, {b['snare']}: {b['raw_difference']:+} (n {b['n']} against {b['n_usual']})")
-                    elif b.get("n"):
-                        L.append(f"  - {b['choice']}, {b['snare']}: too few yet (n {b['n']} against {b['n_usual']}; "
-                                 f"means {b.get('raw_mean')} against {b.get('raw_mean_usual')})")
-            mc = [b for b in x.get("by_build", []) if "map" in b and "raw_difference" in b]
-            if mc:
-                L.append("  By map (raw win-chance change against the usual choice on the same map; maps with 10+ cases of both):")
-                for b in mc: L.append(f"  - {b['choice']}, {b['map']}: {b['raw_difference']:+} (n {b['n']} against {b['n_usual']})")
-            L.append("")
-        cc = U.collapse_cost(copy.deepcopy(base_recs))
-        if cc:
-            L += ["**Collapses on a split: time away and its cost** (`S32`; per collapse, averages; main = what the main "
-                  "fight lost while the collapsers were away)", "",
-                  "| Group | Cases | Away (median s) | Split killed | Collapser died | Own deaths at main | Enemy deaths at main | Flag lead change | DP change | Win change |",
-                  "|---|---|---|---|---|---|---|---|---|---|"]
-            for k, x in cc.items():
-                L.append(f"| {k} | {x['n']} | {x['away_s_median']:g} | {x['killed_split']} | {x['collapser_died']} | "
-                         f"{x['own_deaths_at_main']} | {x['enemy_deaths_at_main']} | {x['flag_lead_change']:+} | "
-                         f"{x['dp_change']:+} | {x['win_change']:+} |")
-            L.append("")
-        # discovery at decision points (discovery.py): where the choice matters most, and responses nobody named
-        import behaviour as DSC
-        recs_d = copy.deepcopy(base_recs)
-        try: DSC.write(copy.deepcopy(base_recs))          # data/model/behaviour.json, knowledge/behaviour.md
-        except Exception as ex: L.append(f"- behaviour page not written: {ex}")
-        lev = DSC.leverage(recs_d)
-        if lev:
-            L += ["**Leverage: where the choice matters most** (share of the spread in win-chance change explained by the "
-                  "choice beyond the situation; range = best minus worst choice, in points)", ""]
-            for x in lev:
-                L.append(f"- {x['kind'].replace('_', ' ')} ({x['n']}): choice explains {x['explained_by_choice']:.1%} "
-                         f"(situation {x['explained_by_situation']:.1%}); range {x['range']} points, best {x['best']}, worst {x['worst']}")
-            L.append("")
-        cl = DSC.clusters(recs_d)
-        if cl:
-            un = sum(1 for x in cl.values() for g in x["clusters"] if g["unnamed"])
-            L += [f"**Behaviour clusters: what teams actually did** ({un} UNNAMED responses for Denning to name or reject; the full "
-                  "list with example moments is on the page \"What teams actually do\", knowledge/behaviour.md)", ""]
-    _lap("usual play")
-    c["parts"]["usual"] = L
-
-
-# ---- the new families beside the old kinds (the close, R-855; R-323: the one rebuild is read side by side)
 FAMILY_FILES = (("The flag family (their boost, a flag in hand, their run and our answer, running again)", "flag_cases.json"),
                 ("A numbers advantage from kills, a runner away or players on the way", "numbers_cases.json"),
                 ("The answer to a split", "split_cases.json"),
@@ -433,19 +318,17 @@ def _verdict(t): return "too few to call" if t is None or "v" not in t else t["v
 
 
 def s_families(c, strict=False):
-    """The section "The new families beside the old kinds": the families job's gates, each family's held-out advice test (from the files that job wrote
-    to data/model/, on the stand-in prices and, where the run priced them both ways, on the win model's), and the old kinds' goal test of this run
-    beside their reading before the new engine landed (data/model/advice_test_before.json). It reads those files and nothing else: no fit, no replay.
-    `strict` (the workflow's finish): a missing families file stops the report (R-460)."""
+    """The section "The families: each held-out test": the families job's gates and each family's held-out advice test (from the files that job wrote
+    to data/model/, on the stand-in prices and, where the run priced them both ways, on the win model's: both are kept, R-894). It reads those files
+    and nothing else: no fit, no replay. `strict` (the workflow's finish): a missing families file stops the report (R-460)."""
     D = M.MODEL_DIR
     from cases import MIN_PLAYS as MIN_TEST_SIDE          # the floor under a verdict (R-538): said with the verdicts' meaning
     def read(*parts):
         f = os.path.join(D, *parts)
         return json.load(open(f)) if os.path.exists(f) else None
-    L = ["## The new families beside the old kinds", "",
-         "The decision tier is being replaced: the old kinds (the usual play and its goal test, above) by the new families, which read a decision from the "
-         "plays of every counted match and judge a call by the nearest cases of other matches. For this rebuild both are run on the same matches and set "
-         "side by side. A family's test is the same question the goal test asks: where the advice is clear, did the teams whose call matched it do better "
+    L = ["## The families: each held-out test", "",
+         "The decision tier reads a decision from the plays of every counted match and judges a call by the nearest cases of other matches. "
+         "A family's test asks: where the advice is clear, did the teams whose call matched it do better "
          "than those whose call did not, on matches the advice never saw, in win points over the window, set against the same position, with a 90% range "
          "from drawing whole matches again. \"better\" = the range lies wholly above 0; \"worse\" = wholly below; \"too few to call\" = fewer than "
          f"{MIN_TEST_SIDE} cases on either side (the call matched the advice, or did not). A reading is a reading, not advice, "
@@ -459,7 +342,7 @@ def s_families(c, strict=False):
         c["parts"]["families"] = L + ["Not run: the families job's files are not here (data/model/families_run.json).", ""]
         return
     k, t = run["key"], run["truths"]
-    L += [f"**The new engine's run** (commit {run.get('commit')}): {(run.get('matches') or 0) - (run.get('tests_only') or 0)} counted matches read" + (f" and {run['tests_only']} games kept as tests only "
+    L += [f"**The run** (commit {run.get('commit')}): {(run.get('matches') or 0) - (run.get('tests_only') or 0)} counted matches read" + (f" and {run['tests_only']} games kept as tests only "
           "(read against Denning's marks, in no case and no figure below)" if run.get("tests_only") else "") + f", {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error. "
           f"The situations Denning graded Classic, which the engine must read as he did (the review key): {k['classic_pass']} pass, {k['classic_fail']} fail. "
           f"The known truths (statements about the game Denning approved, which the plays must bear out): {t['hold']} hold, {t['fail']} fail"
@@ -472,8 +355,9 @@ def s_families(c, strict=False):
     both = os.path.isdir(os.path.join(D, "prices_model"))
     L += ["### Each family's held-out test", "",
           ("Priced both ways: by the stand-in (a small model of the position from seven quantities) and by the win model (its held-out chance of winning every 5 s; "
-           "a match counted and not trained keeps the stand-in). The win model's prices take the stand-in's place if the families' tests are no worse on them."
-           if both else "Priced by the stand-in (a small model of the position from seven quantities). The win model's prices are read beside it in a full rebuild; this run did not price them."), ""]
+           "a match counted and not trained keeps the stand-in). The stand-in's prices are the ones the cards and reports use (R-858); the win model's are read beside "
+           "them at every run, and take their place only if the families' tests come to be no worse on them (R-894)."
+           if both else "Priced by the stand-in (a small model of the position from seven quantities). The win model's prices are read beside it in a Train batch; this run did not price them."), ""]
     tally = {"the stand-in": collections.Counter(), "the win model": collections.Counter()}
     moved = collections.Counter()
     for title, fname in FAMILY_FILES:
@@ -504,96 +388,17 @@ def s_families(c, strict=False):
     L += [f"**In all, on the stand-in: {say(tally['the stand-in'])}.**" + (f" **On the win model's prices: {say(tally['the win model'])}.**" if both else ""), ""]
     if both:
         L += ["Tests whose reading differs between the two prices: " + ("; ".join(f"{n} from {x} to {y}" for (x, y), n in sorted(moved.items())) if moved else "none") + ".", ""]
-    # the old kinds: this run's goal test beside the reading before
-    before, now = read("advice_test_before.json"), read("advice_test.json")
-    L += ["### The old kinds: this run beside their reading before", ""]
-    if before is None or now is None:
-        if strict: raise SystemExit("data/model/advice_test_before.json or advice_test.json is missing (R-460)")
-        L += ["Not here: data/model/advice_test_before.json or advice_test.json.", ""]
-    else:
-        clear = lambda r: [kk for kk, v in r["kinds"].items() if v.get("clear")]
-        n_of = lambda r: sum(1 for v in r["kinds"].values() if "n" in v)
-        same = before["kinds"] == now["kinds"]
-        L += [f"Before ({before.get('about_before', 'the reading kept before the new engine landed')}): {len(clear(before))} of {n_of(before)} kinds better (the range wholly above 0, as above). "
-              + (f"This run: {len(clear(now))} of {n_of(now)} better." if not same else "This run has not read the old kinds again (the two files are the same): the comparison is made by the full rebuild."), ""]
-        ew = lambda v: "not enough decisions" if v is None or "n" not in v else f"{v['effect_matched_vs_not']:+} ({v['interval'][0]:+} to {v['interval'][1]:+}; {'better' if v['clear'] else 'worse' if v['interval'][1] < 0 else 'no clear difference'}; {v['n']} decisions)" if v.get("interval") else f"{v['effect_matched_vs_not']:+} (no range)"
-        for kind in sorted(set(before["kinds"]) | set(now["kinds"])):
-            x, y = before["kinds"].get(kind), now["kinds"].get(kind)
-            flip = "" if same or x is None or y is None or bool(x.get("clear")) == bool(y.get("clear")) else "  **<- its reading changed**"
-            L.append(f"- {kind}: before {ew(x)}" + ("" if same else f"; this run {ew(y)}{flip}"))
-        L.append("")
     c["parts"]["families"] = L
 
 
-def s_values_measure(c):
-    # measured where the usual play just loaded every match's held-out win chance (reused in memory: about 2 minutes
-    # saved against measuring it on another machine); written and priced after the node models (s_values)
-    import values as VAL
-    c["values_v"] = VAL.measure(c["ids"])
-    _lap("values (measure)")
-
-
-def s_values(c):
-    # after the node models: the causes are priced from data/model/nodes/*.json
-    import values as VAL
-    v = c.get("values_v") or VAL.measure(c["ids"]); VAL.write(v)
-    c["parts"]["values"] = ["## 8. What results and causes are worth", ""] + VAL.report_lines(v)
-    _lap("values")
-
-
-def s_tqs(c):
-    # the TQs (Denning's four questions, replacing the five random whys): a flag swing, a monk death, a power play without
-    # a kill and a pit NPC loss from the new matches, each with the different play measured (tq.py)
-    import tq as TQ
-    if not _run_tqs(c): L = ["## The TQs", "", f"Not run this chunk (batch {c['n']}; the TQs run every other chunk, or with GVG_TQS=yes).", ""]
-    elif c.get("tq_recs") is not None: L = TQ.lines(c["new_ids"], c["ids"], c["tq_recs"], c["tq_res"])
-    else: L = ["## The TQs", "", "Not answered: the analysis files are missing (analyze.py --all --out /tmp/ga).", ""]
-    _lap("TQs")
-    c["parts"]["tqs"] = L
-
-
-def _run_tqs(c):
-    if TQS == "yes": return True
-    if TQS == "no": return False
-    return c["n"] % 2 == 0
-
-
-def s_snapshot(c):
-    import snapshot as SNAP
-    c["parts"]["snapshot"] = (SNAP.snapshot(c["ids"], c["new_ids"], "/tmp/gl") if os.path.isdir("/tmp/gl") and _run_tqs(c)
-                              else ["## 9. Detailed learnings snapshot", "", "Not run this chunk (every other chunk, or with GVG_TQS=yes).", ""])
-    _lap("snapshot")
-    c["parts"]["questions"] = questions_lines()
-    _lap("questions")
-
-
 def s_diff(c):
-    """E6 (Denning, November 2026 review): what changed since the last batch, as a diff: link status changes (from
-    link_log.json's last two runs), inputs pruned or restored (the map's waiting list), win-model terms that moved most,
-    and the honest test's movement. Everything else in the report is the full state; this is what to read first."""
+    """E6 (Denning, November 2026 review): what changed since the last batch, as a diff: the win-model terms that moved
+    most and the honest test's movement. Everything else in the report is the full state; this is what to read first."""
     L = ["## What changed since the last batch", ""]
     n, prev, model = c["n"], c.get("prev"), c.get("model")
-    try:
-        log = json.load(open(os.path.join(M.MODEL_DIR, "link_log.json")))
-        dates = sorted({e["date"] for e in log})
-        if len(dates) >= 2:
-            last, before = dates[-1], dates[-2]
-            cur = {(e["node"], e["from"], e["to"]): e for e in log if e["date"] == last}
-            old = {(e["node"], e["from"], e["to"]): e for e in log if e["date"] == before}
-            ch = [(k, old[k]["status"], v["status"], v["strength"]) for k, v in cur.items() if k in old and old[k]["status"] != v["status"]]
-            new = [k for k in cur if k not in old]; gone = [k for k in old if k not in cur]
-            L.append(f"- Learned-node links: {len(ch)} status changes since {before}"
-                     + (": " + "; ".join(f"{k[0]} {k[1]} -> {k[2]}: {a} -> {b} ({s:+})" for k, a, b, s in ch) if ch else "") + ".")
-            if new: L.append(f"- Links measured for the first time: {', '.join(f'{k[0]} {k[1]} -> {k[2]}' for k in new[:12])}{'...' if len(new) > 12 else ''}.")
-            if gone: L.append(f"- Links no longer fitted: {', '.join(f'{k[0]} {k[1]} -> {k[2]}' for k in gone[:12])}.")
-    except (OSError, ValueError, KeyError) as ex: L.append(f"- Link changes: not read ({ex}).")
-    try:
-        cmap = json.load(open(os.path.join(M.MODEL_DIR, "causal_map.json")))
-        W = [w for w in cmap.get("waiting", []) if w.get("kind") == "pruned input"]
-        if W: L.append(f"- Inputs left out so the nodes fit the data: {len(W)} (" + "; ".join(f"{w['node']} {w['feature']}" for w in W[:10]) + ("..." if len(W) > 10 else "") + ").")
-        conc = [l for l in cmap.get("links", []) if l.get("status") == "concurrent"]
-        if conc: L.append("- Links held as the enemy's concurrent response (measured, not fitted): " + "; ".join(l["from"] + " -> " + l["to"] for l in conc) + ".")
-    except (OSError, ValueError): pass
+    if model is None:                                    # the workflow's finish: the main part fitted it on another machine and kept it in the history
+        try: model = json.load(open(os.path.join(HISTORY, f"batch_{n:02d}.json")))
+        except (OSError, ValueError): model = None
     if model and prev:
         pimp = {t["term"]: t["importance"] for t in prev["terms"]}
         moved = sorted(((t["term"], t["importance"] - pimp.get(t["term"], 0)) for t in model["terms"]), key=lambda x: -abs(x[1]))[:6]
@@ -601,41 +406,27 @@ def s_diff(c):
         pv, v = prev["validation"], model["validation"]
         L.append(f"- Honest test: glass box {pv['glass box']['all']['log_loss']} -> {v['glass box']['all']['log_loss']}, strength alone "
                  f"{pv['strength only']['all']['log_loss']} -> {v['strength only']['all']['log_loss']} (batch {n - 1} -> {n}).")
-    marks = []
-    for f in sorted(__import__("glob").glob(os.path.join(M.MODEL_DIR, "nodes", "L_*.json"))):
-        try:
-            s_ = json.load(open(f))
-            for m in s_.get("marks_situation") or []: marks.append(f"{s_['node']} {m}")
-        except (OSError, ValueError): pass
-    if marks: L.append(f"- Inputs that mark the situation (never a fix): {', '.join(marks)}.")
+    else: L.append("- No batch before this one to compare with.")
     L.append("")
     c["parts"]["diff"] = L
 
 
 def questions_lines():
-    """Questions for Denning come from the mechanisms (Denning, November 2026 review): clusters to name, candidates to
-    approve, pruned inputs to confirm, links the data wants to reject. No list of Claude's ideas."""
-    L = ["## 10. For Denning", ""]
-    try:
-        cmap = json.load(open(os.path.join(M.MODEL_DIR, "causal_map.json")))
-        pend = [l for l in cmap.get("links", []) if l.get("pending_rejection")]
-        if pend: L.append("- Links of yours the data says to reject (rule: override yes, or not yet): " + "; ".join(f"{l['from']} -> {l['to']}" for l in pend) + ".")
-        W = cmap.get("waiting", [])
-        if W: L.append(f"- Waiting list: {len(W)} items (data/model/causal_map.json, waiting); nothing moves in until the next bundled engine change.")
-    except (OSError, ValueError): pass
-    try:
-        d = json.load(open(os.path.join(M.MODEL_DIR, "discovery.json")))
-        held = d.get("held") or d.get("discoveries") or []
-        if held: L.append(f"- Discovery candidates held for approval: {len(held)} (knowledge/discovery.md; only decision and execution variables that passed twice are offered).")
-    except (OSError, ValueError): pass
-    try:
-        b = json.load(open(os.path.join(M.MODEL_DIR, "behaviour.json")))
-        un = [x for k in b.get("kinds", {}).values() for x in k.get("clusters", []) if x.get("unnamed")]
-        if un: L.append(f"- Behaviour clusters no named choice covers: {len(un)} to name or reject (knowledge/behaviour.md).")
-    except (OSError, ValueError): pass
-    if len(L) == 2: L.append("- Nothing to rule on this batch.")
+    """For Denning: what the report's own mechanisms hold for him. The list of what waits for more matches is kept in
+    docs/REDESIGN.md ("What waits, and when each is taken up", R-867): Claude reads each item's count against this run
+    and sets out in the chat the ones that have crossed their line. No list of Claude's ideas."""
+    L = ["## For Denning", ""]
+    from features import CANDIDATES
+    if CANDIDATES: L.append(f"- Candidate variables for the win model waiting on his word: {len(CANDIDATES)} (section 4).")
+    L.append("- What waits for more matches (R-867): Claude checks each item's line against this run and brings him the ones that have crossed it, "
+             "with what the data says.")
     L.append("")
     return L
+
+
+def s_questions(c):
+    c["parts"]["questions"] = questions_lines()
+    _lap("questions")
 
 
 def _write(c, part_seconds=None):
@@ -651,9 +442,6 @@ def _write(c, part_seconds=None):
     path = os.path.join(REPORTS, f"batch_{n:02d}.md")
     open(path, "w").write("\n".join(L) + "\n")
     open(os.path.join(REPORTS, "latest.md"), "w").write("\n".join(L) + "\n")
-    note = ("*Generated by tools/replay_analysis/learning.py after each training batch (earlier reports: "
-            "data/model/reports/). Don't edit this page.*\n\n")
-    open(os.path.join(REPO, "knowledge", "learning-report.md"), "w").write(note + "\n".join(L) + "\n")
     return path
 
 
@@ -661,7 +449,7 @@ def report():
     """The whole report on one machine, section by section."""
     _lap("start")
     c = _ctx()
-    for fn in (s_head, s_lean, s_cands, s_surprises, s_rulings, s_nodes, s_learned, s_usual, s_families, s_values_measure, s_values, s_tqs, s_snapshot, s_diff):
+    for fn in (s_head, s_lean, s_cands, s_surprises, s_rulings, s_nodes, s_eventlayer, s_families, s_diff, s_questions):
         fn(c)
     try:
         import modelpage; modelpage.render()
@@ -670,13 +458,12 @@ def report():
 
 
 # ---- split across machines (the Train batch workflow): parts in parallel, then finish
-PART_SECTIONS = {"main": (s_head, s_lean, s_surprises, s_rulings, s_usual, s_values_measure), "learned": (s_learned,),
-                 "cands": (s_cands,)}
+PART_SECTIONS = {"main": (s_head, s_lean, s_surprises, s_rulings, s_eventlayer), "cands": (s_cands,)}
 
 
 def part(name, out):
-    """Run one part's sections and save its lines (and, for main, the decision records the TQs reuse) to out/."""
-    import pickle, time
+    """Run one part's sections and save its lines to out/."""
+    import time
     t0 = time.time(); _lap("start")
     c = _ctx()
     if name.startswith("nodes:"): s_nodes(c, name.split(":", 1)[1].split(","))
@@ -686,25 +473,21 @@ def part(name, out):
     safe = name.replace(":", "_").replace(",", "+")
     json.dump({"part": name, "lines": c["parts"], "laps": _T["laps"], "seconds": round(time.time() - t0, 1)},
               open(os.path.join(out, f"part_{safe}.json"), "w"))
-    if name == "main":
-        pickle.dump({"tq_recs": c.get("tq_recs"), "tq_res": c.get("tq_res"), "values_v": c.get("values_v")}, open(os.path.join(out, "main_recs.pkl"), "wb"))
 
 
 def finish(src):
-    """Join the saved parts and run the last sections (values and the TQs read the node models' files; snapshot)."""
-    import glob, pickle
+    """Join the saved parts and run the last sections (the families' files, what changed, for Denning)."""
+    import glob
     _lap("start")
     c = _ctx(); split = {}
     for f in sorted(glob.glob(os.path.join(src, "part_*.json"))):
         p = json.load(open(f)); c["parts"].update(p["lines"]); split[p["part"]] = {"seconds": p["seconds"], "laps": p["laps"]}
         for k, s in p["laps"].items(): _T["laps"][k] = round(_T["laps"].get(k, 0) + s, 1)
-    missing = [k for k in ["head", "lean", "cands", "surprises", "rulings", "learned", "usual"] + [f"node:{x}" for x in NODE_LIST]
+    missing = [k for k in ["head", "lean", "cands", "surprises", "rulings"] + [f"node:{x}" for x in NODE_LIST]
                if k not in c["parts"]]
     if missing: raise SystemExit(f"parts missing: {missing}")
-    rp = os.path.join(src, "main_recs.pkl")
-    if os.path.exists(rp): c.update(pickle.load(open(rp, "rb")))
     s_families(c, strict=True)                               # the families job's files, carried over by the workflow before this step
-    for fn in (s_values, s_tqs, s_snapshot, s_diff): fn(c)
+    for fn in (s_diff, s_questions): fn(c)
     try:
         import modelpage; modelpage.render()
     except Exception as ex: print("model page not rendered:", ex)
@@ -715,6 +498,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["part"]: part(a[1], a[a.index("--out") + 1] if "--out" in a else "/tmp/parts")
     elif a[:1] == ["finish"]: print(finish(a[1] if len(a) > 1 else "/tmp/parts"))
-    elif a[:1] == ["families"]:                                # the section "The new families beside the old kinds" alone, from the files in data/model/ (a trial, or a chat)
+    elif a[:1] == ["families"]:                                # the section "The families: each held-out test" alone, from the files in data/model/ (a trial, or a chat)
         c = {"parts": {}}; s_families(c, strict="--strict" in a); print("\n".join(c["parts"]["families"]))
     else: print(report())

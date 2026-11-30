@@ -5,8 +5,7 @@ Expected deaths per team in the next 10 s = the sum of every live player's death
 (nodes.py), always from a death model that never saw the match (6 groups of matches; each match is predicted by the
 model fitted on the other groups). It is measured every 5 s.
 
-Used as: the win model's variable fight_state (enemy minus own expected deaths), and as a situation control when
-choices are compared (usual.py), so "fell back" is compared with teams that were losing their fight about as badly.
+Used as: the win model's variable fight_state (enemy minus own expected deaths).
 A match not among the trained ones is predicted by the model fitted on all of them.
 
 Usage:  python3 fightstate.py build            predictions for every trained match (and the newest replays)

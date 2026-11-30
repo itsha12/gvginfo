@@ -1,8 +1,8 @@
 # GvG Info analysis engine: specification
 
 This is the current state of the engine, not its history: the engine built on `bundle-4` and merged into main in one
-piece (R-322, R-892). Lines marked **[until (c)]** describe what stays only until the old decision kinds are retired, after the one
-rebuild has been read with Denning (ENGINE_NOTES section 37 (c)); they are deleted then. Edits replace text; nothing is
+piece (R-322, R-892), with the old decision kinds, the old node models and the causal map retired after the one rebuild
+(R-893, R-894; one copy of their files on the branch `archive-old-engine`, R-865). Edits replace text; nothing is
 appended with a date. History is in `docs/CHANGELOG.md`; Denning's definitions and decisions are in `docs/RULINGS.md` (cited here as R-nnn) and, by
 topic, in `docs/DEFINITIONS.md`; how each reading is built and what it was tested against is in `docs/ENGINE_NOTES.md`;
 every why of a kill or a death is in `docs/EXECUTION.md`; what to do next is in `docs/HANDOFF.md`. The generated
@@ -121,9 +121,8 @@ Family 4 (the game plan: fight at main, the split game, turtle, play for 28:00, 
 turtle, footmen as a target and the halls' first-minute errands, R-874 to R-882) is ruled and not built. It is one
 bundled change, built and checked on a small set of games, and it carries the readings held over (the flag tally fix,
 the cards' times, R-887 to R-890: REDESIGN.md, "Family 4"). Family 5 (engage or wait) is dropped (R-799).
-**[until (c)]** The thirteen old decision kinds (`decisions.py`, `usual.py`: enemy pickup, split in base, power play, boost clock and the rest, R-279 to R-281) still run beside the
-families for the one rebuild, read against their reading before it (6 of 13 clear at 506 matches, R-323); they are
-retired once the rebuild has been read with Denning.
+The thirteen old decision kinds (enemy pickup, split in base, power play, boost clock and the rest, R-279 to R-281) ran
+beside the families for the one rebuild and are retired (R-894).
 
 **Shape** (R-297): who, as properties (monks, heals, prots, self-defence, snare and speed power, escapes); which way
 (the
@@ -162,14 +161,16 @@ cost elsewhere is kept beside it, never in its test (R-427).
 
 - **The price of a result** (R-538). A call is judged by the hard results on the fixed record after it, each priced by
   how much it moves the chance of winning the match: the change in win chance from the decision to the end of the
-  window, in win points (a match that ends inside the window ends at 100 or 0). Two pricers exist; the rebuild reads
-  both and keeps the win model's if its tests are no worse (R-858, a technical choice, not put to Denning):
+  window, in win points (a match that ends inside the window ends at 100 or 0). Two pricers exist (R-858, R-894):
   - the stand-in: a small mirrored logistic model of a position (strength gap, flag lead, death penalty, morale boost,
     pit NPCs lost, Lord health, aggressiveness lead; R-634, R-635), fitted without the match's group;
   - the win model's own held-out chance every 5 s (`cases.py winmodel-series`, `--prices model`), read at the
     decision's own second.
   The price of one more death at a position that never happened (the match report's line) stays the stand-in's.
-  **[until (c)]** Whichever pricer the rebuild does not keep is removed with the old kinds.
+  Both are kept (R-894, amending R-858): the stand-in's prices are the ones the cards and reports use; the win model's
+  are read beside them at every Train batch (`families.sh model`) and take their place only if the families' held-out
+  tests come to be no worse on them. On the one rebuild: 14 better, 25 no clear difference, 1 worse, 20 too few on the
+  stand-in; 11, 28, 1, 20 on the win model's.
 - **Similar cases** (2.10). Inside one scenario only, then by nearness on what he agreed: flag lead, seconds to the next
   boost, players at the main fight on each side, morale, strength gap, the hall as the usual length of its flag run;
   for the answer to their run also the res clock, where each main team stands, their runner as what he can do, each
@@ -234,11 +235,13 @@ cost elsewhere is kept beside it, never in its test (R-427).
   as the baseline, calibration by minute, corrections (`data/model_corrections.json`) each tested with and without. It
   says who is winning, not why; it prices the families' decisions (section 6). A pair of variables enters it only if
   it passes on two halves of the matches (`model.steady_pairs`, 2.13).
-- **[until (c)]** The old tier 2 and tier 3 models (`decisions.py`, `usual.py`; the node models of `learnednodes.py`
-  and `nodes.py`, the causal map and `causalchain.py`) are still fitted by the Train batch (its `rows` and `part` jobs)
-  for the side-by-side rebuild. Their execution inputs have homes in `execution.py`. Which of the node models and the
-  causal map stay, whether Discovery resumes, and so what `knowledge/model.md` reports, is settled at (c); this section
-  then lists only what is fitted.
+- **The deaths model** (`nodes.py`): each player's chance of dying in the next 10 s, a glass box fitted without the
+  match's group; `fightstate.py` sums it into "who is winning the fight now" (enemy minus own expected deaths), an input
+  of the win model. It is the one node model left: it explains no decision and names no fault.
+- Nothing else is fitted. The old decision kinds, the other node models (kill conversion, the flag answer, Lord damage,
+  the eleven learned nodes), the causal map and its chains, Discovery, the behaviour clusters, the values page, the TQs
+  and the snapshot are retired (R-870, R-893, R-894); their execution inputs have homes in `execution.py`. Discovery of
+  new variables is built again on the families once new training batches are in (REDESIGN.md, "What waits").
 
 ## 9. Outputs
 
@@ -257,9 +260,10 @@ view,
 - **The query tool** (`ask.py`, R-845): a match and a moment in; the position, the plays around it with their jobs,
   the deaths and failed spikes with their missed chances, and with a plays file the nearest flag card.
 - **The learning report** (`learning.py`): after each Train batch, data integrity, the honest test of the win model,
-  and the section "The new families beside the old kinds" (the run's gates and the sixty held-out tests, both prices
-  where both were read). **[until (c)]** The old kinds' goal test beside its reading before.
-- `knowledge/model.md` (generated): the structural reference of what is fitted.
+  what it leans on, its curves, Denning's rulings seen through it, the deaths model, and the section "The families: each
+  held-out test" (the run's gates and the sixty held-out tests, on both prices).
+- `knowledge/model.md` (generated, `modelpage.py`): the structural reference: the families and their tests, the
+  execution reading's kinds with their checks, the deaths model, the win model.
 
 ## 10. The gates every change passes
 
@@ -279,15 +283,14 @@ view,
 
 ## 11. Running it
 
-- **Train batch on GitHub** (`.github/workflows/train-batch.yml`): jobs `fetch`, `shard`, `tables`, `prepare`, `rows`,
-  `part`, and beside them `families` (the new engine's run on every counted match, with its gates, from
+- **Train batch on GitHub** (`.github/workflows/train-batch.yml`): jobs `fetch`, `shard`, `tables`, `prepare`,
+  `part` (main, cands, nodes:deaths), and beside them `families` (the engine's run on every counted match, with its gates, from
   `tools/golden/families.sh`) and `families_model` (the families' tests on the win model's prices); `finish` needs all,
   and writes the report. A failing gate fails `families`, so nothing is committed. Inputs: `pick`, `months`,
   `add_batch` (its default is yes: no for a rebuild on the same matches), `note`, `rebuild_forensics`, `trial` (yes:
   the `families` job alone from a chosen branch, nothing fetched, nothing committed, its words, files, win chance and
   the site's cards and rows kept as the artifact `families` and on the branch `trial-output`; "new readings": the same
-  after a change that moves plays, the digest made again), `runner`. **[until (c)]** `tqs` and `blind` go with the old
-  kinds. The two per-match stages run on sixteen machines. Never queue two runs.
+  after a change that moves plays, the digest made again), `runner`. The per-match stage (`shard`) runs on sixteen machines. Never queue two runs.
 - **In a chat**: `families.sh run <work dir> <out dir> <main's review key> [workers]` is the whole full run
   (`FAMILIES_KEEP_PLAYS=1` to redo the gates and reports on a plays file already read, `FAMILIES_DEV=1` for the
   development set); `cases.py winchance` is run apart for the match report. A full run needs the machine to itself.

@@ -89,7 +89,7 @@ MEASURES = (
     ("off_shield", -1, "share of the damage taken that landed on a player off his shield set and not casting (players who carry a shield set)"),
     ("drain", +1, "energy taken from their players (Energy Surge, Energy Burn, Mind Wrack, Power Leak, Shame, Guilt, Malaise), points a 10 s"),
     ("drain_on_monks", 0, "share of that energy taken from their backline monks (offence or defence: no direction, R-692)"),
-    # carried from the old engine's execution nodes (REDESIGN.md "Execution", stage X1; learnednodes.EXPECTED, R-290), so nothing it measured is lost
+    # carried from the old engine's execution nodes (REDESIGN.md "Execution", stage X1; R-290; those nodes were retired, R-894), so nothing it measured is lost
     ("spike_spread", -1, "how far apart the big hits of a spike landed, seconds, the middle spike (off-timed spikes, R-701)"),
     ("spikes_on_healers", 0, "share of the spikes on their healers (offence or defence: read against the play's job, R-709)"),
     ("dazed_casts", -1, "casts started while Dazed, a 10 s"),
@@ -449,7 +449,7 @@ def can_stop(sd_i, sd_c):
 
 
 # How long an interrupt takes to land once thrown (R-750): a spell or signet its cast time; an attack skill half its stated activation, or half its weapon's
-# swing where it states none (knowledge/attack-timing.md: the hit lands halfway; knowledge/weapons.md for the swings). So Distracting Shot and Savage Shot a
+# swing where it states none (knowledge/mechanics.md, Attack speed and timing: the hit lands halfway; Weapons for the swings). So Distracting Shot and Savage Shot a
 # quarter second: arrow flight is left out for now (his word).
 SWING = {"Hammer": 1.75, "Scythe": 1.5, "Spear": 1.5, "Bow": 2.025}       # every other attack 1.33 (axe, sword, daggers)
 

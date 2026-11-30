@@ -5,7 +5,7 @@ Usage:  python3 analyze.py <report id> [...] [--out DIR] [--save-maps]   (defaul
 --save-maps adds each match's NPC position estimates to data/maps/ (once per match; commit the files if they change).
 Output: <DIR>/<report id>.json with format gvginfo.analysis.v1: meta, ENGINE version, build archetypes, state and
 scoreboard samples every 5 s, episodes (splits, flag runs and cycles, stand ledger, deaths, fights, monk profiles,
-numbers windows, posture), decision points, findings and the edge ledger. Files are regenerated from the replays and
+numbers windows, posture), findings and the edge ledger. Files are regenerated from the replays and
 this code, so bump ENGINE when the logic changes."""
 import json, os, subprocess, sys
 from replaylib import Match
@@ -14,10 +14,9 @@ from scoreboard import Scoreboard
 import episodes as E
 import fights as F
 import rules as R
-import decisions as D
 import phases as PH
 
-ENGINE = 17
+ENGINE = 18
 
 
 def analyze(rid, save_maps=False):
@@ -38,7 +37,6 @@ def analyze(rid, save_maps=False):
         "posture": F.posture(st), "phases": PH.phases(st, sb),
     }
     ep = {k: out[k] for k in ("splits", "flag_runs", "stand", "deaths", "windows", "fights")}
-    out["decisions"] = D.decision_points(st, sb, ep)
     out["findings"] = R.findings(st, ep)
     out["ledger"] = R.ledger(st, ep)
     return out

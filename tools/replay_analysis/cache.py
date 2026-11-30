@@ -1,8 +1,8 @@
 """Shared cache for the analysis engine: each match's prepared data and every "without this match" model, built once and
-reused by every layer (learning report, values, usual play, why chains, event explanations).
+reused by every layer (the learning report, the win model, the event layer, the execution reading).
 
 Two kinds of entry, both keyed so a stale entry can never be read:
-- Prepared data (per match): match tables, node rows, fight state, value events. Keyed by the match id and a hash of
+- Prepared data (per match): match tables, the deaths model's rows, fight state, event-layer and pressure records. Keyed by the match id and a hash of
   the engine code they are built from (the analysis modules they import, found automatically) plus the data files
   they read (strength, lineup, context). Change the engine and the old entries are simply not found.
 - Held-out models ("without this match"): the win model and node models fitted on every training match except one.
@@ -14,8 +14,7 @@ between sessions on the repo's `cache` branch (`sync pull` at the start of a ses
 new session (or a rerun of the Train batch workflow on the same matches) does not rebuild them.
 
 Usage:  python3 cache.py warm [--jobs N]     build prepared data and the held-out win models (one per group of matches,
-                                             FOLDS) for the current batches, in parallel (once per batch); deaths
-                                             models are fitted when a why chain first needs them
+                                             FOLDS) for the current batches, in parallel (once per batch)
         python3 cache.py sync pull|push      fetch or store prepared data on the `cache` branch
         python3 cache.py info                what is cached and the current keys
         python3 cache.py clear [fits|prepared|all]
@@ -34,32 +33,23 @@ DATA_DEPS += ["data/maps/hall_features.json", "data/benchmarks/footmen_reach.jso
     for f in os.listdir(os.path.join(REPO, "data", "maps", sub)) if f.endswith(".json"))
 FIT_DEPS = ["data/model_corrections.json", "data/model/cap_choices.json"]
 # the entry modules each kind of prepared data is built from; their local imports are followed automatically
-PREPARED_FROM = {"table": ["features.py", "model.py"], "rows": ["nodes.py"], "events": ["values.py"],
-                 "analysis": ["analyze.py"], "power_bench": ["tq.py"], "run_bench": ["tq.py"], "eventlayer": ["eventlayer.py"],
-                 "lrows": ["lnrows.py"], "pressure": ["pressure.py"], "catalogue": ["catalogue.py"]}
+PREPARED_FROM = {"table": ["features.py", "model.py"], "rows": ["nodes.py"], "analysis": ["analyze.py"],
+                 "eventlayer": ["eventlayer.py"], "pressure": ["pressure.py"]}
 FIT_FROM = {"wp": ["model.py"], "node": ["nodes.py"]}
 _KEYS = {}
 
 
 NOT_ENGINE = {"cache.py", "status.py"}      # bookkeeping only: changing them never changes a result
 
-# ---- cache keys by layer (Denning, November 2026 review, E4). Before this, every kind's key followed the import graph,
-# and because the row builders import the report modules (lnrows -> tq for a loader), every kind shared one key and
-# any edit anywhere rebuilt everything (a text fix in tq.py cost a 45-minute rebuild). Now:
-#   measurement layer = every analysis module except the report layer and the fitting-only modules; it is the key of
-#                       every kind of prepared data, so a change to how anything is measured rebuilds what reads it
-#                       (the row builders read each other's output, so one shared key is the safe choice);
-#   fitting-only      = modules that fit models from prepared rows and never build rows (learnednodes.py); they key
-#                       only their own fits, so a change to the fitting refits without rebuilding rows;
-#   report layer      = modules that only read prepared data and fitted models to write text, chains or screens; they
-#                       are in no key. A module that starts writing prepared data must be taken off this list.
-REPORT_LAYER = {"learning.py", "snapshot.py", "why.py", "report.py", "causalchain.py", "discover.py",
-                "discovery.py", "behaviour.py", "batch.py", "library.py", "timeline.py", "parallel.py", "modelpage.py",
-                "ask.py", "advice.py", "tq.py", "story.py", "cases.py"}
-# modules that key only their own kind (fitting from prepared rows, or a prepared kind nothing else reads)
-FIT_ONLY = {"learnednodes.py", "catalogue.py"}
-# tq.py is report layer for every kind but the two benchmarks it builds itself (power_bench, run_bench), which name it
-# as their entry module below, so those two rebuild when it changes and nothing else does.
+# ---- cache keys by layer (Denning, November 2026 review, E4):
+#   measurement layer = every analysis module except the report layer; it is the key of every kind of prepared data, so
+#                       a change to how anything is measured rebuilds what reads it (the row builders read each
+#                       other's output, so one shared key is the safe choice);
+#   report layer      = modules that only read prepared data, plays files and fitted models to write text or screens;
+#                       they are in no key. A module that starts writing prepared data must be taken off this list.
+REPORT_LAYER = {"learning.py", "report.py", "batch.py", "timeline.py", "parallel.py", "modelpage.py", "ask.py", "story.py",
+                "cases.py"}
+FIT_ONLY = set()      # modules that key only their own fits (none since the learned nodes were retired, R-894)
 
 
 def _measurement_files():
@@ -174,13 +164,13 @@ def _ids():
 
 def _rows_one(rid):
     import nodes as N
-    for node in N.FITTED + ["npc_loss", "deaths_all"]: N.node_rows(node, rid)       # npc_loss rows feed pit_npc_loss
+    for node in N.FITTED + ["deaths_all"]: N.node_rows(node, rid)       # deaths_all: the rows fightstate.py predicts on
     return rid
 
 
 def _table_one(rid):
-    import model as M, values as V
-    M.match_table(rid); V._events(rid)
+    import model as M
+    M.match_table(rid)
     return rid
 
 
@@ -240,7 +230,7 @@ def _shard_one(rid):
 
 
 def shard(k, n, jobs=None):
-    """The speed-up (Denning's order, step 3): the per-match prepared data (analysis, node rows, event-layer records)
+    """The speed-up (Denning's order, step 3): the per-match prepared data (analysis, the deaths rows, event-layer records)
     split across n GitHub machines; this machine builds every n-th match from k. The prepare job then merges the shards'
     cache files and finds everything built."""
     from multiprocessing import Pool
@@ -253,30 +243,9 @@ def shard(k, n, jobs=None):
     print(f"shard {k} of {n}: {len(mine)} matches in {time.time() - t:.0f} s ({bad} with a failure)")
 
 
-def _rows_shard_one(job):
-    node, rid, V = job
-    import lnrows
-    try: lnrows.node_rows(node, rid, V); return None
-    except Exception as ex: return f"{node} {rid}: {ex}"
-
-
-def shard_rows(k, n, jobs=None):
-    """The learned nodes' rows for every n-th trained match from k (after prepare: the event-layer values need every
-    match's records, which the first shards built). The learned part then finds its rows built."""
-    from multiprocessing import Pool
-    import eventlayer as EL, learnednodes as LN
-    ids = sorted(_ids()); V = EL.values(_ids(), save=False)       # same order as the learned part, so the same values
-    mine = [r for i, r in enumerate(ids) if i % n == k]
-    t = time.time(); bad = 0
-    with Pool(jobs or os.cpu_count() or 2) as p:
-        for e in p.imap_unordered(_rows_shard_one, [(node, rid, V) for node in LN.SPEC for rid in mine]):
-            if e: bad += 1; print(e)
-    print(f"rows shard {k} of {n}: {len(mine)} matches x {len(LN.SPEC)} nodes in {time.time() - t:.0f} s ({bad} failures)")
-
-
 def shard_tables(k, jobs=None):
     """The speed-up's third round: the fight-state predictions for one group of trained matches (k = 0 to
-    fightstate.FOLDS - 1) and those matches' win-model tables and value events, which read them; k = "extra" builds the
+    fightstate.FOLDS - 1) and those matches' win-model tables, which read them; k = "extra" builds the
     predictions for the stored replays outside the training set. prepare then finds them built."""
     from multiprocessing import Pool
     import fightstate
@@ -366,7 +335,6 @@ if __name__ == "__main__":
     elif a[:1] == ["sync"]: sync(a[1])
     elif a[:1] == ["info"]: info()
     elif a[:1] == ["shard"]: shard(int(a[1]), int(a[2]))
-    elif a[:1] == ["shard_rows"]: shard_rows(int(a[1]), int(a[2]))
     elif a[:1] == ["shard_tables"]: shard_tables(a[1])
     elif a[:1] == ["clear"]:
         what = a[1] if len(a) > 1 else "all"

@@ -305,7 +305,7 @@ def _by_target(r):
 
 
 def players(rid):
-    """Per-player totals over the whole match (snapshot tables)."""
+    """Per-player totals over the whole match."""
     from replaylib import Match
     m = Match.from_branch(rid); r = record(rid)
     end = max([x[0] for x in m.o.get("ev") or [] if x[0] is not None] or [0]) / 10

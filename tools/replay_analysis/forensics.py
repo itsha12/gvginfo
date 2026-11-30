@@ -11,7 +11,7 @@ Death questions (why a player died), each over the 20 s before the death unless 
   monk_pressure were the healers under interrupt pressure? interrupts, knockdowns, Daze and hexes on the team's healers,
                casts started against casts finished
   sets         was the team taking unnecessary damage off its shield sets? damage taken while holding a set without a
-               shield and not casting, and an estimate of what a shield would have stopped (armor 16, knowledge/armor.md:
+               shield and not casting, and an estimate of what a shield would have stopped (armor 16, knowledge/mechanics.md, Armor:
                armor-respecting damage x (1 - 2^(-16/40)), about 24%); also the HP the shield set adds
   output       was the other team's damage performing? its damage per second on players, how concentrated, the share
                that ignores armor, spikes it landed, against its own matches and the benchmark
@@ -37,7 +37,7 @@ BENCH = os.path.join(REPO, "data", "benchmarks", "forensics.json")
 SKILLS = os.path.join(REPO, "data", "skills.json")
 BOW_RANGE = {"longbow": 1498, "flatbow": 1498, "recurve": 1273, "hornbow": 1273, "shortbow": 1004}
 DEFAULT_BOW = 1498
-SHIELD_ARMOR = 16                      # knowledge/armor.md: base shield armor when the requirement is met
+SHIELD_ARMOR = 16                      # knowledge/mechanics.md, Armor: base shield armor when the requirement is met
 SHIELD_CUT = 1 - 2 ** (-SHIELD_ARMOR / 40)
 WINDOW = 20                            # seconds before a death that the questions look at
 BENCH_CUT = (20, 80)                   # percentiles: below / above = clearly low / high for that role
@@ -52,7 +52,7 @@ HIT_JOIN_S = 0.15           # a hit is a cast's own where it lands inside this l
 SWING_LOOK_S = 3.0          # a hit is an attack's where its attacker began an attack inside this long before it (the slowest swing 2.03 s, and an arrow's flight)
 REACT_S = 0.2               # R-716: the time to see a thing and act on it, before the cast itself; ping left out. The clock starts at the first big hit for a prot or
                             # a heal and at the cast's start for an interrupt (R-748)
-AFTERCAST_S = 0.75          # knowledge/casting.md: a finished spell, signet or ritual holds its caster this long (no aftercast on an attack skill, stance, shout or flash)
+AFTERCAST_S = 0.75          # knowledge/mechanics.md, Casting: a finished spell, signet or ritual holds its caster this long (no aftercast on an attack skill, stance, shout or flash)
 SPIKE_DMG, SPIKE_S = 400, 3 # a spike as `events._spikes` reads it: a monk with one on himself (from its first hit) is not available to another player (R-747)
 # R-780: a burst that takes most of a hurt player's health is a spike too, above a floor ("if a player is at 50hp, a skill cast on him that does 50 damage is
 # not really a spike"). The share and the floor are the engine's, from the data (R-741; development set, 2026-11-27, 82 matches): at two thirds of his health
@@ -62,7 +62,7 @@ HURT_SHARE, HURT_FLOOR = 2 / 3, 200
 TRIGGER_AFTER_S = 0.3       # a hex's own damage lands inside this long of the attack or cast that set it off (and so of the hex's end)
 PACT_S = 120                # Death Pact Signet: its caster dies the next time the player it resurrected dies within this long (the skill's text)
 BASE_HEALTH = 480           # a level 20 character's health before runes and weapons: morale and death penalty are a share of this (10% morale is 48 in every recap)
-DEEP_WOUND_SHARE, DEEP_WOUND_MAX, DEEP_WOUND_LONGEST = 0.2, 100, 20    # knowledge/conditions.md: a fifth of his maximum, at most 100; an interval with no end recorded is read no longer than 20 s
+DEEP_WOUND_SHARE, DEEP_WOUND_MAX, DEEP_WOUND_LONGEST = 0.2, 100, 20    # knowledge/mechanics.md, Conditions: a fifth of his maximum, at most 100; an interval with no end recorded is read no longer than 20 s
 # The pressure attempt (R-741: "a player kept in danger for a while"; R-749). The line is Denning's (R-779: 225 health, "slightly less than half health";
 # Claude's rule had read 175 from the data: as dangerous as a spike). The second and the 90 in 3 s stand as set on the development set, 2026-11-27.
 # `cases.py pressure <plays file>` prints the table: what every line on the grid gives, his among them (ENGINE_NOTES section 44).

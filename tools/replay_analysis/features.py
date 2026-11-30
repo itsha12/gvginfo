@@ -2,7 +2,7 @@
 
 Every variable has a plain-language description; nothing else reaches the model. Rows are one per 5 s per team, from
 that team's side ("own" and "enemy"), with whether that team won. Add a variable by adding one line to VARIABLES
-(name, description, function of the scoreboard row); Denning can propose them, and discovery suggests them.
+(name, description, function of the scoreboard row); Denning can propose them.
 
 Usage:  python3 features.py <report id> [t]      prints the variables for one match (every 60 s, or at second t)
 In code: table(st, sb, strength) -> list of rows (dicts); VARIABLES for names and descriptions."""

@@ -749,15 +749,33 @@ Every ruling in the register is either cited on a current page (this one, `docs/
 - **Which matches count** (4): R-001 to R-003, R-005. In force: strength and line-up ratings on every stored result,
   game facts from every replay, commentary matches trained and flagged as chosen. The line itself moves from 1 to 6
   September (R-864, when built), with three early games kept as tests only (R-866).
-- **The old engine's measurement and model rules** (80): R-004, R-042 to R-044, R-047, R-048, R-088 to R-095,
-  R-127 to R-130, R-143, R-153 to R-156, R-175, R-176, R-178, R-179, R-194 to R-217, R-231, R-232, R-260 to R-265,
-  R-270 to R-274, R-276, R-278 to R-284, R-286 to R-291, R-330, R-331. In force on main until the old kinds are
-  retired after the rebuild (REDESIGN.md, stage E; section 37 of the notes, (c)). There each is given one of two
-  standings and this line is replaced by the two lists: *kept* (what the rebuild keeps: the win model and its
-  calibration, strength, gvg.report's Elo and player groupings) or *retired with the old engine* (the TQs, training
-  chunks' reports, discovery and learned links, the causal map and chains, the old node models and their signs, the
-  blind test). Already retired by a later ruling: the blind test (R-284 by R-843), kiting in the model (R-283 by
-  R-863).
+- **The old engine's measurement and model rules** (80), each given its standing when the old kinds were retired
+  (R-893, R-894; Claude's judgement, his to turn round, R-870):
+  - *Kept, in force in what stays* (33). The win model and its calibration: R-143, R-176, R-199 to R-202, R-211, R-153
+    (footmen read as footmen lost), R-178 (the hall as a variable; the families match halls by flag-run length), R-273
+    (the period as context; readings checked by month and by strength band). Strength, gvg.report's Elo and its player
+    groupings: R-175. The deaths model, which the win model reads as who is winning the fight: R-212 (its solo healer,
+    group with no healer, own morale and allies in area; the pit inputs went with the NPC nodes). Measurement rules
+    that live on in the layers the new engine reads: R-043 and R-044 (the runner's measured speed and the capture chance
+    at a numbers difference, in the scoreboard's flag model), R-088 (Blind as time spent Blind), R-091 and R-092
+    (pressure beyond damage, a player a play), R-128 and R-129 (snare strength), R-179 (the right strip and the right
+    hex valued from what was in range), R-207 (the forensics position window), R-330 (cast prevention by the casts it
+    punished), R-290 and R-331 (the directions of the execution measures, carried into `execution.py`'s list), R-264
+    (an input that marks the situation is said so, in the execution readings), R-194 and R-262 (context and state are
+    adjustment, never a fix). Kept as tests and outputs: R-215 (his link, Blind on the enemy frontline: read at every
+    run as the execution readings' time their frontline spent Blind and defensive Blind), R-232 (the answer exemplars,
+    in METHODS.md), R-272 (the end product is a query: `ask.py`), R-274 (the goal test, as each family's held-out advice
+    test; its blind test went by R-843), R-047 and R-213 (commentary variables, `comms_vars.py`).
+  - *Retired with the old engine* (47). The TQs, the chunk reports and the snapshot: R-004, R-156, R-203 to R-206, R-231.
+    The old decision kinds and the usual play: R-042, R-090, R-130, R-270, R-271, R-279 to R-281 (their questions are
+    the families' now, R-292 on, and family 4's: the play for 28:00 or the Lord). The old node models, their inputs and
+    signs: R-048, R-089, R-093 to R-095, R-127, R-154, R-155, R-208, R-214, R-260, R-261, R-263, R-278, R-282, R-288,
+    R-289. Discovery, the learned links, the causal map and its chains: R-195 to R-197, R-209, R-210, R-216, R-217, R-265,
+    R-276, R-286 (Discovery is built again on the families once new training batches are in: REDESIGN.md, "What
+    waits"). Values against matched moments: R-198 (a result is priced by the stand-in or the win model now, R-538).
+    The engine's old pages on the Model tab: R-287 (the model page stays, R-873). Retired earlier by a later ruling:
+    the blind test (R-284 by R-843), kiting in the model (R-283 by R-863). Not built and waiting: R-291 (healing on
+    the pit NPCs by which NPC and what kind of heal: REDESIGN.md, "What waits").
 - **Process, carried by `CLAUDE.md` and the notes** (30): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
   R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870. How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the

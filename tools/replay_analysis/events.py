@@ -24,7 +24,7 @@ Usage:  python3 events.py flag  <report id> <team> <m:ss> [<m:ss end>]
         python3 events.py spike <report id> <attacking team> <m:ss>
         python3 events.py npc   <report id> <team that lost it> <m:ss>
         python3 events.py split <report id> <splitting team> <m:ss>
-        python3 events.py find <kind> [--matches id ...]       the biggest events of that kind (default: every trained match)
+        python3 events.py find flag|spike|npc|split [--matches id ...]   the biggest events of that kind (default: every trained match)
         python3 events.py bench                                spike-landing benchmarks (kills against saves)
 In code: explain(kind, rid, team, t) -> markdown lines; find(kind, ids) -> [(score, rid, team, t, text)].
 <report id> may be its first 8 characters."""
@@ -202,14 +202,9 @@ def key_causes(ans):
 def power(rid, tag, t, F=None, window=None):
     a = analysis(rid); F = F or Forensics(rid)
     foe = [x["tag"] for x in a["meta"]["teams"] if x["tag"] != tag][0]
-    dp = min([d for d in a["decisions"] if d["kind"] == "power_play" and d["team"] == tag], key=lambda d: abs(d["t"] - t), default=None)
-    t0 = dp["t"] if dp else t; w = window or (dp["outcome"]["window_s"] if dp else 40); t1 = t0 + w
+    t0 = t; w = window or 40; t1 = t0 + w        # from the time asked, 40 s unless a window is given (the numbers record of moments.py says when one starts)
     tm, fm = F.team_of(tag), F.team_of(foe)
     L = [f"### Power play without a kill: {tag} v {foe} ({rid[:8]}), {clock(t0)} to {clock(t1)}"]
-    if dp:
-        L.append(f"**Situation**: main {dp['state']['main']}, alive {dp['state']['alive']}, flags {dp['state']['flag']} ({dp['state']['flag_lead']:+} s), "
-                 f"DP {dp['state']['dp']}, boost in {dp['state']['boost_in']}; choice {dp['choice']} ({dp['actions']['key']}); "
-                 f"deaths {dp['outcome']['deaths']} in {w} s")
     # where the enemy's main group went: distance from own main group, every 5 s
     track = []
     for tt in range(int(t0), int(t1) + 1, 5):
@@ -424,15 +419,6 @@ def find(kind, ids):
                     drop = r[tag]["flag_lead"] - w[tag]["flag_lead"]
                     if r[tag]["flag_lead"] > 15 and w[tag]["flag_lead"] < -15 and drop > 60:
                         out.append((drop, rid, tag, r["t"], f"{tag} {r[tag]['flag_lead']:+} -> {w[tag]['flag_lead']:+} by {clock(w['t'])}"))
-        elif kind == "power":
-            for d in a["decisions"]:
-                if d["kind"] != "power_play": continue
-                foe = [x for x in tags if x != d["team"]][0]
-                try: own, en = map(int, d["state"]["main"].split("v"))
-                except ValueError: continue
-                # every size counts (Denning: an 8v7 while the enemy runs a flag is a power play); until 2026-11-07 only 3+ up
-                if d["outcome"]["deaths"].get(foe, 0) == 0 and own - en >= 1:
-                    out.append((own - en + d["outcome"]["window_s"] / 60, rid, d["team"], d["t"], f"main {d['state']['main']}, {d['choice']}, no kill in {d['outcome']['window_s']} s"))
         elif kind == "spike":
             F = Forensics(rid)
             for tm, tag in F.tag.items():

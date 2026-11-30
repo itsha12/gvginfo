@@ -1,5 +1,6 @@
-"""The event layer (step 1 of the learned causal map, Denning 2026-11-07): every play the causal chains need, measured
-in every match as time-stamped records, so node models can learn from them and chains can be built from data.
+"""The event layer (Denning 2026-11-07): plays measured in every match as time-stamped records. The execution reading
+(execution.py) takes the strips, the time spent Blind, the hexes and their removal, the spikes and the values from it.
+The power play record went with the old decision kinds (R-894): a numbers advantage is the numbers record of moments.py.
 
 Per match (cached: cache.prepared("eventlayer", rid)), lists of records:
   strips     every enchantment stripped: who stripped, from whom (healer, midline, frontline), the enchantment, whether it
@@ -19,8 +20,6 @@ Per match (cached: cache.prepared("eventlayer", rid)), lists of records:
              play), escort, control on the runner, pushers, outcome
   splits     every split: size, entered base, defenders and the first's latency, NPC damage and kills, enemies drawn
              (enemy players in their base), own main against the enemy main meanwhile, deaths of split members and at main
-  power      every power play (any numbers advantage at main for 10 s+ away from home, decisions.py; 8v7 included): size,
-             why the enemy was short (decisions.py), flag lead, whether it killed
   caps       every capture from the defending side: the capturing run's pushers, escort, the runner's lowest health, how
              many defenders were alive and not on flag duty, the nearest defender's distance at mid-run
 Step 2a (Denning: what counts as right comes from data, not a list):
@@ -399,16 +398,6 @@ def build(rid):
                               "enemies_drawn": round(drawn, 1) if drawn is not None else None, "main_diff": round(main_diff, 1) if main_diff is not None else None,
                               "split_deaths": sum(1 for d in a["deaths"] if d["team"] == sp["team"] and d["victim"] in sp["members"] and sp["start"] <= d["t"] <= sp["end"]),
                               "main_deaths": {t_: sum(1 for d in a["deaths"] if d["team"] == t_ and d["victim"] not in sp["members"] and sp["start"] <= d["t"] <= sp["end"]) for t_ in (sp["team"], foe)}})
-    # ---- power plays (all sizes)
-    for d in a["decisions"]:
-        if d["kind"] != "power_play": continue
-        foe = [x for x in tag.values() if x != d["team"]][0]
-        try: own, en = map(int, d["state"]["main"].split("v"))
-        except ValueError: continue
-        out["power"].append({"t": d["t"], "team": d["team"], "size": own - en, "main": d["state"]["main"], "flag_lead": d["state"]["flag_lead"],
-                             "enemy_short_because": d.get("enemy_short"), "choice": d["choice"],
-                             "kills": d["outcome"]["deaths"].get(foe, 0), "losses": d["outcome"]["deaths"].get(d["team"], 0), "window_s": d["outcome"]["window_s"],
-                             "first_kill": d.get("first_kill")})
     # ---- enemy captures, from the defending side
     for r in a["flag_runs"]:
         if r["outcome"] != "captured": continue
@@ -443,7 +432,7 @@ def report(ids):
         for i, f in enumerate(events.analysis(rid).get("fights") or []):
             fw[(rid, i)] = f.get("opponent_won_fight")
     L = [f"# Event-layer measures (step 1), {len(ids)} matches", "",
-         "Descriptive only: each measure split by who won the fight (or how a run, split or power play turned out). "
+         "Descriptive only: each measure split by who won the fight (or how a run or a split turned out). "
          "Step 2's node models test these as causes on unseen matches.", ""]
     def by_fight(kind, key, cond=lambda r: True):
         g = {"fight winners": [], "fight losers": []}
@@ -540,16 +529,6 @@ def report(ids):
     for n in (1, 2, 3):
         g = [r for r in sps if (r["size"] == n if n < 3 else r["size"] >= 3)]
         if g: L.append(f"- size {n}{'+' if n == 3 else ''}: {len(g)}; enemies drawn {statistics.mean(r['enemies_drawn'] or 0 for r in g):.1f}, own main minus enemy main {statistics.mean(r['main_diff'] or 0 for r in g):+.1f}, pit kills {statistics.mean(r['pit_kills'] for r in g):.2f}")
-    # power plays
-    L += ["", "## Power plays (all sizes)"]
-    pp = [r for rid in ids for r in R[rid].get("power", [])]
-    for n in (1, 2, 3):
-        g = [r for r in pp if (r["size"] == n if n < 3 else r["size"] >= 3)]
-        if g: L.append(f"- {n}{'+' if n == 3 else ''} up: {len(g)}; killed in {sum(1 for r in g if r['kills'])} ({sum(1 for r in g if r['kills']) / len(g):.0%}); lost a player in {sum(1 for r in g if r['losses'])}")
-    why = collections.Counter()
-    for r in pp:
-        for k, v in (r["enemy_short_because"] or {}).items(): why[k] += v
-    if why: L.append("- why the enemy was short (player-seconds): " + ", ".join(f"{k} {v}" for k, v in why.most_common(6)))
     return L
 
 

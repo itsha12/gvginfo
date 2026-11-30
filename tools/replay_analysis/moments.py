@@ -1,6 +1,6 @@
 """Decision moments for families 1 to 3 (docs/REDESIGN.md step 2, items 2.3 to 2.7): departures, event triggers, the
 scenario at the trigger, the call read as an allocation, and forced reads. A draft until the golden moments agree
-(R-303); the old decision kinds (decisions.py) keep running beside it.
+(R-303). The old decision kinds that ran beside it were retired after the one rebuild (R-894).
 
 Departure (R-296): a player leaves the main group, the res shrine or the base. Read from the moment of leaving and
   labelled afterwards by what it became within PURPOSE_S, or earlier on a pickup or on entering the enemy base:

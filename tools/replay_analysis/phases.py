@@ -1,6 +1,6 @@
 """Phases, theatres, plans, jobs and capacities: the global view of a match (Denning: fights are global; a group is judged
-by its job in its team's plan). Causal map nodes: A.phase, A.plan, A.jobs, A.roles_ratio, A.mesa_free and the
-capacities K.1 to K.13 (data/model/causal_map.json).
+by its job in its team's plan), and each team's capacities (pressure, damage uptime, mitigation, healing and the rest).
+The causal map that named them was retired with the old decision kinds (R-894).
 
 - Theatre: every place on the map where players are, at one second: all alive players of both teams clustered by
   distance (THEATRE_R), giving local numbers such as "backside 3v4", "push side 5v3", "Mes/A 1v0 carrying".

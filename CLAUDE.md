@@ -9,10 +9,10 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   sacrifice, upkeep, overcast, activation, recharge, desc (ranges written a..b = rank 0..15), prog (values at ranks 0-21),
   causes, removes, prevents, requires, target, range, aoe, flags, notes (wiki bug/anomaly notes), icon.
 - Denning's own tested notes live in `data/skill_notes.json` ({skill id: [notes]}). They override the wiki.
-- Mechanics and formulas: `knowledge/`, one page per topic (`index.json` lists them with titles and groups, e.g.
-  `conditions.md`, `damage.md`, `weapon-mods.md`, `master-of-damage.md`, `gvg-rules.md`). Lines starting
-  **Tested (date):** are Denning's own in-game results and override everything else; `misc.md` holds tested findings
-  that don't fit another page.
+- Mechanics and formulas: `knowledge/mechanics.md` (one document, a heading per topic; `knowledge/README.md` says where
+  each old page went), with `gvg-rules.md`, `guild-lord.md` and `guild-halls.md` beside it. Lines starting
+  **Tested (date):** are Denning's own in-game results and override everything else; the Misc heading holds tested
+  findings that fit no other.
 - Damage/DPS math: `tools/gw_calc.py`. Show assumptions (ranks, armor, weapon, crit chance, modifiers).
 - Template codes: `tools/gwtemplate.py` (encode/decode; maps PvP ids to template ids automatically).
 - His saved bars: `data/templates.json` (folders → templates → variations, each with a template code).
@@ -85,8 +85,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   - `docs/ENGINE_NOTES.md`: how each engine reading is built and what it is tested against (index below). Read the
     section for a reading before changing it, and update it in the same session.
   - `docs/SPEC.md`: the engine as it is now (tiers, nodes, decisions, the rules every node follows). Current state
-    only; edits replace text, nothing is appended with a date. (Its lines marked "[until (c)]" go when the
-    old decision kinds are retired, after the one rebuild.)
+    only; edits replace text, nothing is appended with a date. (The old decision kinds, node models and
+    causal map are retired, R-894: one copy on the branch `archive-old-engine`.)
   - `docs/REDESIGN.md`: the plan for the decision tier (families, scenarios, calls, steps and gates).
   - `docs/RULINGS.md`: Denning's definitions and decisions, numbered R-nnn, never renumbered; new rulings are appended
     with the next number. A ruling overrides Claude's reasoning. Cite the number, don't re-litigate. Search it; never
@@ -99,10 +99,11 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
     (R-716 to R-856), the skill tags, the skills worth interrupting, the limits of the data and the order of work. Read it before any
     execution work; replaced in place, its "Read" column kept current.
   - `docs/CHANGELOG.md`: dated session log, newest first, at most ten lines per session. Never read it whole.
-  - `knowledge/model.md`: generated each run, the structural reference (every fitted node, rows, inputs by kind,
-    held-out score). If a node can't be explained in GvG terms from that page, it isn't explainable yet.
+  - `knowledge/model.md`: generated each run (`modelpage.py`), the structural reference: the families with every
+    held-out test on both prices, the execution reading's kinds with their checks, the deaths model, the win model. If
+    a part can't be explained in GvG terms from that page, it isn't explainable yet.
   - `tools/replay_analysis/METHODS.md`: how each concept is measured (reference, not history).
-  Deep reviews start from `analyze.py <id>` (scoreboard, fights, decision points, findings), then `fights.py <id>
+  Deep reviews start from `analyze.py <id>` (scoreboard, fights, findings), then `fights.py <id>
   fights`, `scoreboard.py`, `report.py` and `episodes.py` for detail. Judge flag position with the scoreboard's flag
   lead, never from who holds the stand. Thresholds live in `common.py`. Findings and situation cards cite tactics
   line ids (`F1`, `S18`...); keep ids stable.
@@ -111,8 +112,9 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   breakdowns, Denning's logged corrections) and is trained a few matches at a time with a learning report after each
   batch (METHODS.md "From rulings to data", "A training round"). Explain the learning report to Denning in words,
   with match moments; his corrections go in `data/model_corrections.json` with his reason. Denning: after each batch
-  give a snapshot across all the learnings, not one highlighted item, and favour the detailed ones (skills cast, run
-  times, runners, node-model readings, values, usual play, discovery).
+  give a snapshot across all the learnings, not one highlighted item, and favour the detailed ones (the win
+  model's honest test and curves, every family's held-out test on both prices, the execution reading's checks, what
+  has crossed its line in REDESIGN.md's "What waits").
 - Matches count from 6 September 2026 (R-864):
   replays before `common.TRAIN_FROM` are left out of training and of replay benchmarks, and new picks start at
   `common.PICK_FROM` (7 September); strength and lineup ratings still use every result (METHODS.md "Which matches
@@ -124,8 +126,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
 - Data integrity first (`integrity.py`, inside `Match()`): match length repaired, pit NPCs never seen in a replay added
   from the standard roster (2 knights, 2 archers, Bodyguard, Lord; 3 archers on Isle of Solitude), unobserved Lord damage
   left blank. Strength is the measured blend of the guild's fitted rating and the lineup who played (`strength.py`,
-  `lineup.py`); `lord.py` rebuilds Lord health; `fightstate.py` gives who is winning the fight; `behaviour.py` gives
-  leverage and behaviour clusters (responses nobody named, for Denning to name). gvg.report's player directory and guild Elo are synced to `data/gvgreport/`
+  `lineup.py`); `lord.py` rebuilds Lord health; `fightstate.py` gives who is winning the fight, from the
+  deaths model of `nodes.py` (the one node model left, R-894). gvg.report's player directory and guild Elo are synced to `data/gvgreport/`
   (`tools/gvgreport/directory.mjs`); its player groupings are merged into aliases.json with Denning's assignments
   winning (`merge_players.py`, additions under `gvgreport_added`). Today's Elo table must not train the model (it
   includes later results): `strength.py` rebuilds that Elo in time order.
@@ -133,7 +135,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   whether they were the right kind, interrupt pressure on the healers, damage off shield sets, both teams' damage
   output, peel, casting into ready interrupts and cancelling, conditions and their removal), each placed against the
   same role in every stored match (`data/benchmarks/forensics.json`); `events.py` explains the smaller events (flag
-  swings, power plays without a kill, survived spikes, pit NPC losses, splits); `why.py` uses both. METHODS.md
+  swings, survived spikes, pit NPC losses, splits); `execution.py` tells every kill attempt and every death by its
+  whys (`docs/EXECUTION.md`). METHODS.md
   "Answer exemplars" shows the depth expected. When a question can't be answered from the data, say so and add the
   measurement to forensics.py rather than guessing.
 - Commentary and comms: claims (paraphrased, never transcripts) in `data/commentary/<source>.json`, lined up with
@@ -143,7 +146,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   run `cache.py sync pull` then `cache.py warm` at the start of a session and `cache.py sync push` after building.
   Never refit a held-out model directly: use `WPModel.heldout` and `nodes.heldout_node` (10 fixed groups of matches,
   `cache.FOLDS`). Cache keys are by layer (`cache.py info`): an edit to a measurement module invalidates prepared data,
-  an edit to a report module (tq, learning, causalchain, snapshot, modelpage, advice, ask, behaviour, discover) nothing. Run training
+  an edit to a report module (learning, modelpage, ask, cases, story) nothing. Run training
   batches on GitHub with the "Train batch" workflow (METHODS.md "Train batch on GitHub"), not in the chat.
 - Tracking: `data/model/match_status.json` (`status.py`) records, per match, its batch, review, commentary state, the
   events whose why was walked through with Denning, and notes. Run `status.py sync` after each batch and `status.py
@@ -162,7 +165,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
 ## Working rules for the analysis engine (every session)
 The full rules, with how each reading is built and the games it is tested against, are in `docs/ENGINE_NOTES.md`
 (moved there word for word on 2026-11-24). These are the ones no session may miss:
-- `bundle-4` is merged into main (2026-11-30, R-892) and the branch is spent: one rebuild follows it (R-322), and the
+- `bundle-4` is merged into main (2026-11-30, R-892), its one rebuild is done, and the old decision kinds, node models,
+  causal map and Discovery are retired (R-894; the next Train batch builds the prepared data once more). The
   next bundled engine change (family 4) is built on a branch of its own, never on main piecemeal. No engine change
   between chunks: one bundled change, one rebuild, compared with the reading before it.
 - Check the reading after every change (R-453): the development set, then `review.py score` with main's review key.
@@ -244,21 +248,22 @@ The full rules, with how each reading is built and the games it is tested agains
 - 42. A backline monk, told by his bar (R-698)
 - 43. Monk casting efficiency (R-689, piece 4)
 - 44. Execution, the build (R-701 to R-856; the catalogue is `docs/EXECUTION.md`)
-- 40. The TQs
-- 41. The causal map and the old node models
+- 40. The TQs (retired, R-894)
+- 41. The causal map and the old node models (retired, R-894; the deaths model stays)
 
 ## Rules
 - Do not edit `data/skills.json` by hand; it is regenerated from the wiki. Put corrections in `data/skill_notes.json`
   or the matching `knowledge/` page as a **Tested (date):** line.
-- When Denning reports a tested mechanic, add a **Tested (date):** line to the page it belongs to (or `misc.md` if none
-  fits), and mark the matching row in `test-scenarios.md`. When he asks to change a page, edit only that page.
+- When Denning reports a tested mechanic, add a **Tested (date):** line to the page it belongs to (in `knowledge/mechanics.md`: its topic's heading, or Misc
+  if none fits), and mark the matching row under "Test scenarios and open questions". When he asks to change a page, edit only that page.
 - Never abbreviate Master of Damage. Don't use "My" in page names or text.
 - Victory or Death is no longer in the game; ignore wiki text that describes it.
 
 ## Layout
 - `index.html`, `assets/` — the portal (static site, GitHub Pages, no build step).
 - `data/` — skills, template id map, templates, skill notes.
-- `knowledge/` — markdown pages shown on the portal's "Mechanics and rules" page (`index.json` lists them; Misc last).
+- `knowledge/` — documents (mechanics, tactics, match reviews, guild halls) and the generated model page; `index.json`
+  lists what the portal's Model tab shows.
 - `tools/` — calculator (`gw_calc.py`), template codec (`gwtemplate.py`), `gvgreport/` (sync + aggregate, Node),
   `wiki/sync.mjs` (skill refresh, Node), `replay_analysis/` (the
   engine), `maps/` (map data for the site).
