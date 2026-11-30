@@ -1,6 +1,6 @@
 {
  "format": "gvginfo.replay.v1",
- "updated": "2026-11-30T20:05:22.950Z",
+ "updated": "2026-11-30T20:14:17.933Z",
  "matches": {
   "eea5ba87-ac20-5ba3-a6c9-965f11ca8a65": {
    "file": "2026-11/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65.json.gz",
@@ -18515,6 +18515,806 @@
    "trim": 3,
    "x": 2,
    "x_kb": 36
+  },
+  "4c1cbc3d-f85d-53a7-afe0-5a099394d8ab": {
+   "file": "2026-11/4c1cbc3d-f85d-53a7-afe0-5a099394d8ab.json.gz",
+   "date": "2026-11-10T19:56:52.369Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "Men",
+    "Team"
+   ],
+   "winner": "Men",
+   "length_s": 1621,
+   "kb": 375,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 38
+  },
+  "6f7cea8f-7551-58b4-aca2-ac792c97ed65": {
+   "file": "2026-11/6f7cea8f-7551-58b4-aca2-ac792c97ed65.json.gz",
+   "date": "2026-11-21T19:09:06.092Z",
+   "map": "Isle of Jade",
+   "teams": [
+    "RJT",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 884,
+   "kb": 156,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 28
+  },
+  "70f530d5-f9c0-5344-a585-4ddbe7318c9b": {
+   "file": "2026-11/70f530d5-f9c0-5344-a585-4ddbe7318c9b.json.gz",
+   "date": "2026-11-21T16:52:37.821Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "SuX",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 211,
+   "kb": 50,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 9
+  },
+  "72120a82-266c-59c4-a9cf-a28c51394d6b": {
+   "file": "2026-11/72120a82-266c-59c4-a9cf-a28c51394d6b.json.gz",
+   "date": "2026-11-21T17:59:56.523Z",
+   "map": "Isle of Meditation",
+   "teams": [
+    "HC",
+    "hook"
+   ],
+   "winner": "HC",
+   "length_s": 433,
+   "kb": 106,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "753564d5-e9ef-5401-a2ac-f7406390e73d": {
+   "file": "2026-11/753564d5-e9ef-5401-a2ac-f7406390e73d.json.gz",
+   "date": "2026-11-21T16:27:04.089Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "Apes",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 850,
+   "kb": 212,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "7e9785af-01bc-5864-ab11-a6730f9c8880": {
+   "file": "2026-11/7e9785af-01bc-5864-ab11-a6730f9c8880.json.gz",
+   "date": "2026-11-21T17:02:00.095Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "hdm",
+    "Book"
+   ],
+   "winner": "hdm",
+   "length_s": 1330,
+   "kb": 316,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 32
+  },
+  "875fcdcf-c9c2-5dc9-aca7-b50b27c17974": {
+   "file": "2026-11/875fcdcf-c9c2-5dc9-aca7-b50b27c17974.json.gz",
+   "date": "2026-11-21T19:50:35.611Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "chic",
+    "Team"
+   ],
+   "winner": "chic",
+   "length_s": 572,
+   "kb": 140,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "8cf10244-9bc2-51a1-a550-173cd254ef7c": {
+   "file": "2026-11/8cf10244-9bc2-51a1-a550-173cd254ef7c.json.gz",
+   "date": "2026-11-21T17:51:52.419Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "HC",
+    "hdm"
+   ],
+   "winner": "hdm",
+   "length_s": 1693,
+   "kb": 430,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 50
+  },
+  "9188edcc-98eb-549a-aaa7-981ec5114e28": {
+   "file": "2026-11/9188edcc-98eb-549a-aaa7-981ec5114e28.json.gz",
+   "date": "2026-11-21T16:16:30.621Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "chic",
+    "mddl"
+   ],
+   "winner": "chic",
+   "length_s": 568,
+   "kb": 148,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "962e8c40-51c8-560f-a6f0-5b0b00511451": {
+   "file": "2026-11/962e8c40-51c8-560f-a6f0-5b0b00511451.json.gz",
+   "date": "2026-11-21T16:16:18.154Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "MBP",
+    "hook"
+   ],
+   "winner": "MBP",
+   "length_s": 583,
+   "kb": 145,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 20
+  },
+  "963fac6f-70e7-55ed-a490-2ce9df493d49": {
+   "file": "2026-11/963fac6f-70e7-55ed-a490-2ce9df493d49.json.gz",
+   "date": "2026-11-21T19:20:31.658Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "HC",
+    "GW크"
+   ],
+   "winner": "HC",
+   "length_s": 536,
+   "kb": 131,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "a2d86b10-e3b5-5c05-a88b-bbcf21fc0ffe": {
+   "file": "2026-11/a2d86b10-e3b5-5c05-a88b-bbcf21fc0ffe.json.gz",
+   "date": "2026-11-21T19:30:31.661Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "cope",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 799,
+   "kb": 136,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "a69674df-e7e1-56fd-afb9-60e800f716ed": {
+   "file": "2026-11/a69674df-e7e1-56fd-afb9-60e800f716ed.json.gz",
+   "date": "2026-11-21T18:23:18.202Z",
+   "map": "Isle of Meditation",
+   "teams": [
+    "hdm",
+    "Men"
+   ],
+   "winner": "Men",
+   "length_s": 1034,
+   "kb": 169,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 20
+  },
+  "ae29d6af-6f6d-58dc-a826-30e54c21bb77": {
+   "file": "2026-11/ae29d6af-6f6d-58dc-a826-30e54c21bb77.json.gz",
+   "date": "2026-11-21T17:48:08.904Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "MBP",
+    "GW크"
+   ],
+   "winner": "MBP",
+   "length_s": 635,
+   "kb": 162,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "ba1bb77d-8b3e-5c60-a9c7-9768b54fa3d0": {
+   "file": "2026-11/ba1bb77d-8b3e-5c60-a9c7-9768b54fa3d0.json.gz",
+   "date": "2026-11-21T19:51:16.160Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "MBP",
+    "hdm"
+   ],
+   "winner": "hdm",
+   "length_s": 1693,
+   "kb": 449,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 45
+  },
+  "bca7f248-b0a7-5c15-a018-914233c74a70": {
+   "file": "2026-11/bca7f248-b0a7-5c15-a018-914233c74a70.json.gz",
+   "date": "2026-11-21T17:38:19.154Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "cope",
+    "True"
+   ],
+   "winner": "cope",
+   "length_s": 749,
+   "kb": 162,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 21
+  },
+  "c17ac69f-a671-5d32-af51-cc364843900d": {
+   "file": "2026-11/c17ac69f-a671-5d32-af51-cc364843900d.json.gz",
+   "date": "2026-11-21T17:39:50.255Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "Book",
+    "BcS"
+   ],
+   "winner": "BcS",
+   "length_s": 1141,
+   "kb": 242,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 35
+  },
+  "c846ea68-8a2c-54c4-a3d7-c653880ae5ea": {
+   "file": "2026-11/c846ea68-8a2c-54c4-a3d7-c653880ae5ea.json.gz",
+   "date": "2026-11-21T18:00:15.541Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "Men",
+    "Team"
+   ],
+   "winner": "Men",
+   "length_s": 1400,
+   "kb": 364,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 33
+  },
+  "ca4ab710-a158-5152-a43c-a92ff2644cf2": {
+   "file": "2026-11/ca4ab710-a158-5152-a43c-a92ff2644cf2.json.gz",
+   "date": "2026-11-21T18:39:10.796Z",
+   "map": "Isle of Jade",
+   "teams": [
+    "戦戦戦戦",
+    "BcS"
+   ],
+   "winner": "BcS",
+   "length_s": 248,
+   "kb": 57,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "cd1bd099-fea6-54d6-aae9-d3d76505e4e7": {
+   "file": "2026-11/cd1bd099-fea6-54d6-aae9-d3d76505e4e7.json.gz",
+   "date": "2026-11-21T18:08:14.687Z",
+   "map": "Isle of Meditation",
+   "teams": [
+    "True",
+    "RJT"
+   ],
+   "winner": "RJT",
+   "length_s": 838,
+   "kb": 178,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "d981d37e-b034-5279-a7d5-911ce5b93042": {
+   "file": "2026-11/d981d37e-b034-5279-a7d5-911ce5b93042.json.gz",
+   "date": "2026-11-21T18:44:22.384Z",
+   "map": "Isle of Jade",
+   "teams": [
+    "hold",
+    "hdm"
+   ],
+   "winner": "hdm",
+   "length_s": 529,
+   "kb": 138,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 26
+  },
+  "dc54df8d-3a41-540c-aa1d-f5ac271293ee": {
+   "file": "2026-11/dc54df8d-3a41-540c-aa1d-f5ac271293ee.json.gz",
+   "date": "2026-11-21T19:00:25.731Z",
+   "map": "Isle of Meditation",
+   "teams": [
+    "chic",
+    "cope"
+   ],
+   "winner": "cope",
+   "length_s": 1405,
+   "kb": 393,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 39
+  },
+  "e13c2198-c0f1-5b0d-a527-d4cccf82d086": {
+   "file": "2026-11/e13c2198-c0f1-5b0d-a527-d4cccf82d086.json.gz",
+   "date": "2026-11-21T20:01:10.867Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "RACK",
+    "hold"
+   ],
+   "winner": "hold",
+   "length_s": 577,
+   "kb": 150,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "e2459843-4703-5cff-ae32-8a22436370c1": {
+   "file": "2026-11/e2459843-4703-5cff-ae32-8a22436370c1.json.gz",
+   "date": "2026-11-21T18:41:36.543Z",
+   "map": "Isle of Jade",
+   "teams": [
+    "Men",
+    "cope"
+   ],
+   "winner": "Men",
+   "length_s": 353,
+   "kb": 89,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "e2ee084e-06d5-5e45-a0ac-8d7e02a8eec2": {
+   "file": "2026-11/e2ee084e-06d5-5e45-a0ac-8d7e02a8eec2.json.gz",
+   "date": "2026-11-21T19:42:17.160Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "Book",
+    "MBP"
+   ],
+   "winner": "MBP",
+   "length_s": 965,
+   "kb": 212,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 23
+  },
+  "ee6bde54-8b0e-5250-aa16-2afdd4e0563f": {
+   "file": "2026-11/ee6bde54-8b0e-5250-aa16-2afdd4e0563f.json.gz",
+   "date": "2026-11-21T20:25:18.973Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "HC",
+    "hold"
+   ],
+   "winner": "HC",
+   "length_s": 794,
+   "kb": 193,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 27
+  },
+  "f73f66ef-3b62-5857-a032-a0db4c574d97": {
+   "file": "2026-11/f73f66ef-3b62-5857-a032-a0db4c574d97.json.gz",
+   "date": "2026-11-21T18:47:23.104Z",
+   "map": "Isle of Jade",
+   "teams": [
+    "Apes",
+    "hook"
+   ],
+   "winner": "hook",
+   "length_s": 718,
+   "kb": 164,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "fab6db23-d17f-5f25-a3ad-21d104f56939": {
+   "file": "2026-11/fab6db23-d17f-5f25-a3ad-21d104f56939.json.gz",
+   "date": "2026-11-21T19:59:26.644Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "Men",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 1694,
+   "kb": 363,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 44
+  },
+  "fde73a11-3451-527b-a389-c4b07a8070f4": {
+   "file": "2026-11/fde73a11-3451-527b-a389-c4b07a8070f4.json.gz",
+   "date": "2026-11-21T16:42:18.885Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "SuX",
+    "Crew"
+   ],
+   "winner": "Crew",
+   "length_s": 710,
+   "kb": 113,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "0e935804-81b8-5698-aff8-cc830e25fa77": {
+   "file": "2026-11/0e935804-81b8-5698-aff8-cc830e25fa77.json.gz",
+   "date": "2026-11-24T03:12:31.354Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "chic",
+    "DUM"
+   ],
+   "winner": "chic",
+   "length_s": 367,
+   "kb": 88,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 12
+  },
+  "d337174b-ad35-5942-a119-7d0eea38398c": {
+   "file": "2026-11/d337174b-ad35-5942-a119-7d0eea38398c.json.gz",
+   "date": "2026-11-24T05:04:15.815Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "chic",
+    "meow"
+   ],
+   "winner": "chic",
+   "length_s": 1694,
+   "kb": 371,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 47
+  },
+  "26a8118f-a35f-53dd-a638-6b0b9642b670": {
+   "file": "2026-11/26a8118f-a35f-53dd-a638-6b0b9642b670.json.gz",
+   "date": "2026-11-25T02:10:37.015Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "MBP",
+    "DUM"
+   ],
+   "winner": "MBP",
+   "length_s": 254,
+   "kb": 67,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 12
+  },
+  "2ae30354-9985-5352-a1d5-44dcdffb2fb8": {
+   "file": "2026-11/2ae30354-9985-5352-a1d5-44dcdffb2fb8.json.gz",
+   "date": "2026-11-25T02:49:39.884Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "GW크",
+    "DUM"
+   ],
+   "winner": "GW크",
+   "length_s": 496,
+   "kb": 110,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "301cf599-22b0-5cee-a098-9bedc7bdcff3": {
+   "file": "2026-11/301cf599-22b0-5cee-a098-9bedc7bdcff3.json.gz",
+   "date": "2026-11-25T03:32:10.860Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "MBP",
+    "GW크"
+   ],
+   "winner": "MBP",
+   "length_s": 1280,
+   "kb": 285,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 29
+  },
+  "38adce2c-3241-5afa-a692-ce34fc3e608e": {
+   "file": "2026-11/38adce2c-3241-5afa-a692-ce34fc3e608e.json.gz",
+   "date": "2026-11-25T02:21:38.288Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "GW크",
+    "True"
+   ],
+   "winner": "GW크",
+   "length_s": 1333,
+   "kb": 341,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 31
+  },
+  "b8618e3f-eccf-55ed-a38b-a261217584ba": {
+   "file": "2026-11/b8618e3f-eccf-55ed-a38b-a261217584ba.json.gz",
+   "date": "2026-11-25T03:31:31.710Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "True",
+    "chic"
+   ],
+   "winner": "chic",
+   "length_s": 1537,
+   "kb": 374,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 36
+  },
+  "cfb210c6-5d21-583b-af16-60549f24c666": {
+   "file": "2026-11/cfb210c6-5d21-583b-af16-60549f24c666.json.gz",
+   "date": "2026-11-25T02:57:07.583Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "chic",
+    "MBP"
+   ],
+   "winner": "MBP",
+   "length_s": 1693,
+   "kb": 434,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 43
+  },
+  "17554ff1-84fb-5d87-a38c-be51aafbb8bc": {
+   "file": "2026-11/17554ff1-84fb-5d87-a38c-be51aafbb8bc.json.gz",
+   "date": "2026-11-26T03:54:13.217Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "chic",
+    "RJT"
+   ],
+   "winner": "RJT",
+   "length_s": 772,
+   "kb": 199,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 27
+  },
+  "1b95fa8a-dac2-5a29-a79d-09406f1c6ecd": {
+   "file": "2026-11/1b95fa8a-dac2-5a29-a79d-09406f1c6ecd.json.gz",
+   "date": "2026-11-26T03:14:33.481Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "chic",
+    "RV"
+   ],
+   "winner": "chic",
+   "length_s": 493,
+   "kb": 119,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba": {
+   "file": "2026-11/1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba.json.gz",
+   "date": "2026-11-26T04:31:11.587Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "GW크",
+    "RJT"
+   ],
+   "winner": "RJT",
+   "length_s": 1183,
+   "kb": 272,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 34
+  },
+  "51166266-4d31-51fd-a312-efd2b985fa24": {
+   "file": "2026-11/51166266-4d31-51fd-a312-efd2b985fa24.json.gz",
+   "date": "2026-11-26T03:17:09.203Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "RJT",
+    "DUM"
+   ],
+   "winner": "RJT",
+   "length_s": 643,
+   "kb": 185,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 21
+  },
+  "a0df2caa-e35d-5585-aa47-451b5642c5ee": {
+   "file": "2026-11/a0df2caa-e35d-5585-aa47-451b5642c5ee.json.gz",
+   "date": "2026-11-26T04:26:22.868Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "chic",
+    "RV"
+   ],
+   "winner": "chic",
+   "length_s": 569,
+   "kb": 135,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "ddab7741-7ade-5cdf-a218-a0f990c81843": {
+   "file": "2026-11/ddab7741-7ade-5cdf-a218-a0f990c81843.json.gz",
+   "date": "2026-11-26T03:56:13.269Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "GW크",
+    "DUM"
+   ],
+   "winner": "GW크",
+   "length_s": 964,
+   "kb": 204,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 22
+  },
+  "368ebe45-38e1-5484-a52b-033f0071d340": {
+   "file": "2026-11/368ebe45-38e1-5484-a52b-033f0071d340.json.gz",
+   "date": "2026-11-29T02:46:49.420Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "cope",
+    "戦戦戦戦"
+   ],
+   "winner": "cope",
+   "length_s": 320,
+   "kb": 77,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "4216915d-c218-5f95-a751-bee25870d8fd": {
+   "file": "2026-11/4216915d-c218-5f95-a751-bee25870d8fd.json.gz",
+   "date": "2026-11-29T02:12:28.600Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "cope",
+    "True"
+   ],
+   "winner": "cope",
+   "length_s": 325,
+   "kb": 80,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "605e127a-c90d-528a-aa4a-8529f554ecdf": {
+   "file": "2026-11/605e127a-c90d-528a-aa4a-8529f554ecdf.json.gz",
+   "date": "2026-11-29T03:22:13.723Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "cope",
+    "EDGE"
+   ],
+   "winner": "cope",
+   "length_s": 340,
+   "kb": 93,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "82376d10-f3a6-5981-ab31-cca5c7b984dc": {
+   "file": "2026-11/82376d10-f3a6-5981-ab31-cca5c7b984dc.json.gz",
+   "date": "2026-11-29T03:31:20.764Z",
+   "map": "Nomad's Isle",
+   "teams": [
+    "戦戦戦戦",
+    "True"
+   ],
+   "winner": "True",
+   "length_s": 1058,
+   "kb": 204,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 36
+  },
+  "859a110c-5e2a-5ea7-ad64-ef021c8c4dec": {
+   "file": "2026-11/859a110c-5e2a-5ea7-ad64-ef021c8c4dec.json.gz",
+   "date": "2026-11-29T02:15:49.327Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "EDGE",
+    "戦戦戦戦"
+   ],
+   "winner": "戦戦戦戦",
+   "length_s": 476,
+   "kb": 112,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "9deed29a-3c7e-514a-aea4-5c8ea14343e5": {
+   "file": "2026-11/9deed29a-3c7e-514a-aea4-5c8ea14343e5.json.gz",
+   "date": "2026-11-29T02:50:34.709Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "DUM",
+    "EDGE"
+   ],
+   "winner": "EDGE",
+   "length_s": 557,
+   "kb": 90,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "fa5834f7-c082-5449-a4dd-788c6d0ca842": {
+   "file": "2026-11/fa5834f7-c082-5449-a4dd-788c6d0ca842.json.gz",
+   "date": "2026-11-29T13:06:22.414Z",
+   "map": "Isle of Meditation",
+   "teams": [
+    "mddl",
+    "MaRy"
+   ],
+   "winner": "MaRy",
+   "length_s": 898,
+   "kb": 173,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 23
   }
  }
 }
