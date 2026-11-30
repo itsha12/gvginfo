@@ -10,68 +10,68 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > Attach my repo itsha12/gvginfo with push access, clone it, read docs/HANDOFF.md (CLAUDE.md is loaded automatically),
 > then carry on with "Next", in the lane I name (Reading, Sentences, Report or Background).
 
-## State (2026-11-30, later afternoon: rulings to R-906; THE PLAN IS `docs/PLAN.md`; ROUND 1'S READING LIST IS BUILT ON `round1-reading`, NOT ON MAIN)
-- **This file is the Reading lane's, on `round1-reading`** (cut from main 4af4af9); main's handoff is as the chat
-  before left it (question 2). A Reading chat checks the branch out before anything else.
-- The engine on main: the last Train batch (46456134219, main c225144) read 524 matches, 521 counted, 30,997 plays,
-  323 Classic rows, 15 truths. The faster runs are on main (R-902, R-905: a trial 17 minutes). One price, the
-  stand-in's (R-904). A stored replay counts only once a Train batch has taken it in (`counted.json`, R-901).
-- Round 0 is open in two items, neither the Reading lane's: the short `CLAUDE.md` (drafts in `docs/opus/`, a Fable
-  chat checks it) and Opus's "Fetch replays" for the 549 wanted, then the henchman check. The Reading lane and the
-  fetch do not touch each other (checked: CHANGELOG, this session).
+## State (2026-11-30, 15:00: rulings to R-907; THE PLAN IS `docs/PLAN.md`; ROUND 1'S READING AND SENTENCES LANES ARE BUILT ON THEIR BRANCHES, NOTHING OF ROUND 1 IS ON MAIN)
+- Main is as round 0 left it: the last Train batch (46456134219) read 524 matches, 521 counted, 30,997 plays, 323
+  Classic rows; one price, the stand-in's (R-904); a replay counts only once a Train batch has taken it in (R-901).
+- **Round 0, two items open.** The short `CLAUDE.md` (drafts in `docs/opus/`; a Fable chat checks it; no lane owns
+  it). "Fetch replays" for the 549 wanted (Opus; run 46486616049 going at 15:00, 46486686828 waiting behind it), then
+  the henchman check (`integrity.py henchmen`, committed to main). No lane's work touches the fetch (checked).
+- **Round 1, Reading lane: built on `round1-reading`** (notes 22 last two items, 24 last two, 44 last item, there).
+  The usual rank of a prot over the counted matches (R-906a); the flag tally (R-408: a flag-lead figure moves on 636
+  of the development set's 6,933 plays, 5 change a test); a death's record (who began a failed cast, a player brought
+  back by a resurrection skill, why a save is not told, why Deep Wound left on him was no fault, a missed heal at later
+  starts); what followed each play every 30 s (`followed` beside `after`, R-890: no card reads it); the digest's third
+  hash (R-906b); the base res against the stored clock, a record (R-907). No play gone or new, 323 Classic rows.
+- **Round 1, Sentences lane: built on `round1-sentences`** (`cases.py` only; notes 24 last item, there). `cases.py
+  accounts`, and `cases.accounts(D, M, B)` for the exporter: a split and its answer, the opening and a push on a
+  flagger as sentences, with the chance of winning before and after and what the stand-in's change was made of (R-903,
+  R-904); a trade line on every split (his reading of 14:29: tactics `S42`). The older reports print the same to the byte.
+- **Round 1, Report lane (Opus): no branch yet.** Those parts on the page, from `cases.accounts`, with their marking rows.
+- **The two lanes together (tried locally, nothing pushed):** the code merges with no conflict and `cases.py accounts`
+  runs on the Reading lane's plays. Three documents conflict, both lanes having added at the same place: the
+  CHANGELOG and ENGINE_NOTES (section 24's end) keep both sides; HANDOFF.md is this file, main's.
 
-## Next, Reading lane: what is left of round 1's list (built so far: notes 22 last two items, 24 last two, 44 last item)
-Built on `round1-reading`, checked on the development set against main 4af4af9 (6,933 plays, none gone or new, 323
-Classic rows, every gate and report of `families.sh`): the usual rank over the matches that count (R-906a); the flag
-tally (R-408: 636 plays hold a flag-lead figure that moves, 5 change a test); a death's record (who began a cast, a
-player brought back by a resurrection skill, the walk of the sum, why Deep Wound left on him was no fault, a missed
-heal at later starts); what followed each play every 30 s (`followed`, R-890); the digest's third hash (R-906b).
-1. Nothing more is to be built before the checkpoint unless he adds to the list. The checkpoint (his word): the lanes
-   merged, one trial ("new readings": it makes the digest again), the merge, one Train batch with the fetched matches.
-2. At the checkpoint, the Reading lane's own: his report marks (`data/model/report_marks.json`) into the review key;
-   the Execution view's rows on main written again with their `about` (it says "a resurrection is not said": now it
-   is), said to him first, since his marks are on them; the count on every match of the base res clock (question 1).
-
-## For the Sentences lane (second Fable chat; `cases.py` is not touched by the Reading lane)
-- `followed` (beside each play's `after`): the same record at 30, 120 and 150 s (a boost: 30, 60, 120, 150 s); with
-  `after`, every 30 s to 180 s. It is for REDESIGN.md's check of the times a card is read at (steps 2 to 5), once
-  round 1's trial has written it for every match. The flag lead moved on 636 of the set's plays, so the cards'
-  matching moves: cards are written again at the checkpoint.
-- The opening's "hand it on or keep it" (worse at 8:00 on the last batch): the reading holds on the set (48 handed on,
-  42 of them hand-offs as R-580 reads one, 2 doubtful: Men v Crew 0:22 to 1:23, Team v BcS 0:13 to 0:41). The doubt is
-  the question (a choice 17 s in, priced 8 minutes on, by builds that differ with the choice): no card on it as it is.
-- New fields: a death's `walk`, `raised`, `dw_left`, a fifth item in `begun`; an attempt's `prots_by`, `heals_by`, `dw_why`.
+## Next
+1. **Report (Opus):** round 1's parts on the report page from `cases.accounts(D, M, B)` (its docstring names every
+   field), on a branch. It can be built on the Sentences lane's branch and a development set read; it needs no trial.
+2. **Background (Opus):** when the fetch ends, the henchman check, committed to main. Then round 0's fetching is done.
+3. **The checkpoint, at his word (a Fable chat, Reading lane):** the lanes merged on one branch `round1`; `cases.py
+   accounts` made a step of `tools/golden/families.sh`; the development set once more; one trial on GitHub ("new
+   readings": the plays differ from main's digest in every match, as they must with `followed`); the merge into main;
+   one Train batch with `add_batch` = yes (the fetched matches, R-901); the exporter; five reports for him to mark.
+4. **At the checkpoint, the Reading lane's own:** his report marks (`report_marks.json`) into the review key; the
+   Execution view's rows and the cards written again, said to him first; the trial's line on the base res (R-907).
+5. **Sentences, after the trial:** REDESIGN.md's check of the times a card is read at (steps 2 to 5), on `followed`.
 
 ## Decided by Claude this round (his to overrule)
-- The usual rank is read over `common.replay_ids()` (taken in, from 6 September, no henchman game); a thin one is
-  left as measured (Pensive Guardian reads 2 on five carriers, 12 on the listed matches).
-- `followed` is a key of its own holding only the times `after` lacks, so no card can read it by accident; the new
-  lines begin "Context:" and "No fault", kinds the report's exporter knows, so the Report lane changes nothing.
-- A missed heal is tried at later starts, a prot is not; a resurrection is told from a finished cast of a skill tagged
-  as one, up to 2 s before he is found alive; the digest's third hash fails nothing against a digest made before it.
+- Reading: the usual rank is over `common.replay_ids()`, a thin one left as measured (Pensive Guardian reads 2 on five
+  carriers); `followed` holds only the times `after` lacks; a death's new lines begin "Context:" and "No fault", kinds
+  the exporter knows; a missed heal is tried at later starts, a prot is not; a resurrection is told from a finished
+  cast of a skill tagged as one; the base res is "off the mark" from 3 s; the opening's hand-on reading is left.
+- Sentences: an account reads 180 s on, as a card; a price part under 0.05 points is unsaid; "hardly moved" is under 1
+  point; a split "lost flags elsewhere" from 0.35 of a flag. Round 0: the counted list is its own file.
 
 ## Open for Denning
-1. **The base res is early on the stored clock in some matches.** In 3 of the 82 development matches (Men v Apes,
-   옷옷옷옷 v Men, QenK v Fun) the dead come back 10 to 13 s before the two-minute mark; in 78 others on it or up to 2 s
-   before. Every base res reading is that far out in those three. (a) Count it on every match at round 1's trial and
-   put the fix on round 2's list (recommended: the base res goes into the report then); (b) leave it. Not fixed.
-2. **Main's handoff:** put the Reading lane's part of this file on main now (documents only), or at the checkpoint?
+- Nothing waits on his word but the checkpoint itself ("Next", 3). Answered today: the base res clock (R-907: count
+  it at round 1's trial, the fix, an offset for those matches, on round 2's list); the handoff on main (this file).
 - His to delete (a chat cannot), all merged or done: the branches `bundle-4`, `match-report`, `report-prototype`,
   `mechanics-off`, `wiki-on-builds`, `baseline-2026-11-15`, `plan-report-first`, `round0-reading`, `report-marks`.
 
-## For Opus (Fable never edits `docs/OPUS.md`)
-- Until the henchman check is committed a run prints "N stored replays have not been read for henchmen": harmless.
-  `benchmarks.py` reads every stored replay by design: no rebuild of its tables before the checkpoint. At round 1's
-  trial the plays differ from main's digest in every match, as they must (`followed`), and a third line is "not compared".
+## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
+- After the fetch, the henchman check; until it is committed a run prints "N stored replays have not been read for
+  henchmen" (harmless). `benchmarks.py` reads every stored replay by design: no rebuild of its tables before the checkpoint.
+- Round 1's page parts: `cases.accounts(D, M, B)` on `round1-sentences`. A death's new lines need nothing of the exporter.
+- At round 1's trial: the plays differ from the digest in every match (expected), a third digest line reads "not
+  compared", and the read's log ends with a line on the base res clock (R-907): pass that line on to him as it stands.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`; `pip install
-  interpret-core==0.7.8`. On 2 cores the development set 5 to 7 minutes (`moments.py all <file> --dev --jobs 2`), then
-  every report and gate 9 (`FAMILIES_DEV=1 FAMILIES_NEW_DIGEST=1 tools/golden/families.sh run <work dir> <out dir> <main's
-  review key>`; `FAMILIES_KEEP_PLAYS=1` keeps a plays file only where `families.sh` itself read it). `PYTHONDONTWRITEBYTECODE=1`;
-  never edit an engine file while a run is going: run from a second worktree, the "before" from a third at main. After
-  a change: `tools/golden/review.py score <file> --key <main>/data/model/review_key.json`, then `tools/golden/compare.py
-  <before> <after>` (`--skip lead,lead_change,flag_lead,lead_band,followed` shows what else moved).
+  interpret-core==0.7.8`. On 2 cores the development set and every report and gate take about 15 minutes
+  (`FAMILIES_DEV=1 FAMILIES_NEW_DIGEST=1 tools/golden/families.sh run <work dir> <out dir> <main's review key>`; the
+  reading alone: `moments.py all <file> --dev --jobs 2`). `PYTHONDONTWRITEBYTECODE=1`; never edit an engine file while
+  a run is going: run from a second worktree, the "before" from a third at main. After a change: `tools/golden/review.py
+  score <file> --key <main>/data/model/review_key.json`, then `tools/golden/compare.py <before> <after>` (`--skip
+  lead,lead_change,flag_lead,lead_band,followed` shows what else moved).
 
 ## Cautions
 - Never print or decode a sealed field in a chat. No engine change on main piecemeal: a round's changes are built

@@ -664,13 +664,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   BcS's put down by the Mesmer at 0:13 and taken up by the Water Ele at 0:41. So the reading holds (2 of 48 doubtful) and is not what makes the test
   read worse. What is left is the question itself: a choice made 17 s in, priced 8 minutes on, by teams whose builds differ with the choice (a
   frontliner bringing it up means to cap first with a player back). A reading, not advice; for the Sentences lane before any card.
-- **The base res is not on the two-minute mark of the stored clock in every match (found 2026-11-30 while reading resurrections; not fixed, not on
-  round 1's list).** The dead who come back with no resurrection skill cast on them do so at the same point of the two minutes within a match: 1 s
-  or 2 s before the mark, or on it, in 78 of the development set's 81 matches with such a return, and 13, 12 and 10 s before it in three (Men v Apes
-  149fbdc6, 옷옷옷옷 v Men 36a65ac6, QenK v Fun 7ff01864, a game kept as a test only): the stored match clock of those three runs late by that much, or
-  their res does. Every reading on `RES_EVERY` (the base res
-  plays, `res_spots`, `LEAVE_RES_S`, a state's `res_in`) is that far out in them. A change to the foundation: to be named on a round's list, with the
-  count on every match, before anything is built.
+- **The base res is not on the two-minute mark of the stored clock in every match (found 2026-11-30 while reading resurrections; R-907: counted on
+  every match at round 1's trial, the fix on round 2's list).** The dead who come back with no resurrection skill cast on them do so at the same point
+  of the two minutes within a match: 1 or 2 s before the mark, or on it, in 78 of the development set's 81 matches with such a return, and 13, 12 and
+  10 s before it in three (Men v Apes 149fbdc6, 옷옷옷옷 v Men 36a65ac6, QenK v Fun 7ff01864, a game kept as a test only). His word: no fault of the
+  engine, the clock diverges like this in matches he has reviewed, and an offset for those matches may be all it needs. Until then every reading on
+  `RES_EVERY` (the base res plays, `res_spots`, `LEAVE_RES_S`, a state's `res_in`) is that far out in them. **Built for the count**
+  (`execution.res_clock`, `_back`; each match's `res_clock` beside its plays): `n` the returns at a base res (no resurrection skill: `raised` None),
+  `phase` the middle of their seconds against the nearest mark, `away` those more than RES_CLOCK_OFF_S (3 s) from that middle; `moments.py all` ends
+  with one line naming every match 3 s or more off the mark. On the set: 81 matches, 3 off as above, 6 returns in 6 matches away from their own
+  match's res (something the record does not show brought him back). Nothing reads it: against the read before, the plays and the moments are the
+  same and `res_clock` is the one key beside them that differs. The offset itself is round 2's, named on its list.
 
 ### 25. The Lord push and Lord damage
 - The Lord push and Lord damage (R-632, R-633). Lord damage is gvg.report's to say, everywhere: what decides 28:00 is

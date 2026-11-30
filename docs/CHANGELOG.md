@@ -2,7 +2,7 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
-## 2026-11-30, afternoon, a new chat (Fable, Reading lane): round 1's Reading list built on `round1-reading` (R-903, R-906); nothing on main
+## 2026-11-30, afternoon, a new chat (Fable, Reading lane): round 1's Reading list built on `round1-reading` (R-903, R-906, R-907); on main the handoff and R-907 alone
 - Checked first, at his word: the Reading lane and Opus's fetch do not touch each other (the fetch writes the `replays` branch alone; every pool of matches is the counted list; the henchman check writes one file on main; no run was started on GitHub).
 - The usual rank of a prot over the matches that count (`common.replay_ids()`, R-906a): Guardian and Reversal of Fortune 13 to 12; no save verdict moves.
 - The flag tally no longer counts the player about to take a lying flag up as the following runner too (R-408; notes 22): 636 of 6,933 plays hold a flag-lead figure that moves, five change a test, none gone or new.
@@ -10,7 +10,7 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - What followed each play at every 30 s from 30 s to 180 s (`followed`, beside `after`; R-890): a record, no card reads it.
 - The digest holds a third hash, of a match's kill attempts, pressure attempts and deaths (R-906b).
 - Checked and left: the opening's "hand it on or keep it" (42 of 48 are hand-offs as R-580 reads them, 2 doubtful): the reading is not what makes its test read worse at 8:00.
-- Found, not fixed: in 3 of the set's 82 matches the dead come back at the base res 10 to 13 s before the two-minute mark of the stored clock (notes 24).
+- Found: in 3 of the set's 82 matches the dead come back at the base res 10 to 13 s before the two-minute mark of the stored clock. His word (R-907): not the engine, count it on every match at round 1's trial, the fix (an offset) on round 2's list. Built for the count: each match's `res_clock`, and a line at the end of every run (notes 24).
 - Development set against main 4af4af9: 323 Classic rows; every gate and report of `families.sh` run on it; notes 22, 24 and 44 (whose last items sat under the old engine's heading: the heading moved down).
 
 ## 2026-11-30, afternoon, a new chat (Fable, Reading lane): round 0, the faster runs built, tried and merged (R-905; R-904 confirmed)
