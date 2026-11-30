@@ -37,23 +37,37 @@ def henchman_games():
     return _HENCH
 
 
+_TAKEN = None
+
+
+def taken_in():
+    """Ids of the stored replays a Train batch has taken in (R-901: fetching a match is not training on it), from data/model/counted.json, which only
+    `batch.py add` writes (the Train batch with "add batch" = yes). A replay fetched since is stored and read by nothing: no run reads it, no case,
+    figure or benchmark holds it, until the next batch takes it in. Without the file nothing could be told apart, so its absence stops the run (R-460)."""
+    global _TAKEN
+    if _TAKEN is None:
+        try: _TAKEN = set(json.load(open(os.path.join(REPO, "data", "model", "counted.json"), encoding="utf-8"))["matches"])
+        except (OSError, ValueError, KeyError) as e: raise SystemExit(f"common: data/model/counted.json, the list of the stored replays a Train batch has taken in, cannot be read ({type(e).__name__}): R-901, R-460")
+    return _TAKEN
+
+
 def replay_index(all_dates=False, tests=False):
-    """{report id: index entry} of the stored replays that count: without those before TRAIN_FROM and without the
-    games in which a team fields a henchman (R-477); every stored replay with all_dates; with `tests`, the games kept
-    as tests only beside the counted ones (R-866: what a full run reads)."""
+    """{report id: index entry} of the stored replays that count: taken in by a Train batch (R-901, `taken_in`), without those before TRAIN_FROM and
+    without the games in which a team fields a henchman (R-477); every stored replay with all_dates, the ones fetched and not yet taken in among
+    them; with `tests`, the games kept as tests only beside the counted ones (R-866: what a full run reads)."""
     global _INDEX
     if _INDEX is None:
         import subprocess
         _INDEX = json.loads(subprocess.check_output(["git", "-C", REPO, "show", "origin/replays:index.json"]))["matches"]
     if all_dates: return dict(_INDEX)
-    hench = henchman_games()
-    out = {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM and k not in hench}
+    hench, taken = henchman_games(), taken_in()
+    out = {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM and k not in hench and k in taken}
     if tests: out.update({k: _INDEX[k] for k in tests_only()})
     return out
 
 
 def replay_ids():
-    """Ids of the stored replays that count (from TRAIN_FROM on)."""
+    """Ids of the stored replays that count (taken in by a Train batch, from TRAIN_FROM on, no henchman)."""
     return list(replay_index())
 
 

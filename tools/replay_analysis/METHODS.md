@@ -170,31 +170,39 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
 - From 6 September 2026 (`common.TRAIN_FROM`, R-864: every stored match from that day has an energy record); new picks
   from 7 September (`common.PICK_FROM`). Three earlier games which hold rows he marked are tests only (R-866,
   `common.TESTS_ONLY`): a full run reads them (`common.read_ids()`) and the gates score them; they are in no case,
-  figure or training set (`common.counted` takes them out of a plays file). Henchman games are out (R-476, R-477). Strength and lineup ratings still use every stored result; today's Elo table never trains the model
+  figure or training set (`common.counted` takes them out of a plays file). Henchman games are out (R-476, R-477).
+  A stored replay counts only once a Train batch has taken it in (R-901: fetching a match is not training on it):
+  `data/model/counted.json`, written by `batch.py add` alone (the Train batch with `add_batch` = yes) and read by
+  `common.taken_in`; a replay fetched since is read by no run, a trial included, and is in no case, figure or benchmark. Strength and lineup ratings still use every stored result; today's Elo table never trains the model
   (`strength.py` rebuilds it in time order). Use `common.replay_ids()` for any new replay pool.
 
 ## Train batch on GitHub
 - The workflow `.github/workflows/train-batch.yml`, started by Denning (never two at once): `fetch` (new replays when
-  `add_batch` is yes), `shard`, `tables`, `prepare` (also the win model's series, the artifact `winmodel-series`),
-  `part` (main, cands, nodes:deaths); beside them `families` (`tools/golden/families.sh run`: `moments.py all`, the gates, the seventeen
-  `cases.py` reports, `families_run.json`) and `families_model` (the families' tests on the win model's prices); then
-  `finish` (needs all three: applies the families' files, writes the learning report). A failing gate fails `families`,
-  so nothing is committed.
+  `add_batch` is yes), `shard`, `tables`, `prepare`, `part` (main, cands, nodes:deaths); beside them the families on
+  several machines (`tools/golden/families.sh`; R-902, R-905): `read` (sixteen machines, `moments.py all --shard`),
+  `plays` (the plays file joined, the gates), `reports` (six machines: the seventeen `cases.py` reports by group, the
+  execution and the pressure report each alone), `families` (the files together, `families_run.json`; a report or a
+  gate with no row there did not run and fails it); then `finish` (needs `part` and `families`: applies the families'
+  files, writes the learning report). A failing gate fails `families`, so nothing is committed. One price is read, the
+  stand-in's (R-904): `families.sh model` and `cases.py winmodel-series` stay in the code for a big batch.
 - Inputs: `pick`, `months`, `add_batch` (its default is yes: no for a rebuild on the same matches), `note`,
-  `rebuild_forensics`, `trial` (yes: the `families` job alone from the chosen branch, nothing fetched or committed; its
+  `rebuild_forensics`, `trial` (yes: the families' jobs alone, `read` to `families`, from the chosen branch, nothing fetched or committed; its
   words, files, win chance and the site's cards and rows in the artifact `families`, kept 7 days, and on the branch
   `trial-output`; "new readings": the same after a change that moves plays, the digest made again), `runner`. The
   per-match stage (`shard`) runs on sixteen machines.
 - The same run in a chat: `tools/golden/families.sh run <work dir> <out dir> <main's review key> [workers]`
   (`FAMILIES_KEEP_PLAYS=1`, `FAMILIES_DEV=1`, `FAMILIES_PARALLEL=1` with 16 GB); `cases.py winchance` apart, for the
-  match report. About 85 minutes on 2 cores, with the machine to itself.
+  match report. About 85 minutes on 2 cores as it was measured, with the machine to itself (less now: the range of a
+  difference, which the execution report asks for some 12,000 times, is seven times faster to the same digits;
+  `tools/golden/num_range_check.py` holds it against the way it was first written). The steps GitHub's machines run,
+  for a chat that wants one of them: `families.sh read | plays | reports | finish` (the script's own head).
 
 ## A training round (from rulings to data)
 - One bundled engine change, then one rebuild compared with the reading before it (R-322); no engine change between
   training chunks. No more matches are trained until the engine is ready (R-570); before the first training run after
   the engine is built, his list of R-398.
 - After a batch: the learning report explained to him in words, with match moments: the honest test of the win model,
-  every family's held-out test on both prices, and the execution reading's checks, across all of them and favouring the
+  every family's held-out test (on the stand-in's prices, R-904), and the execution reading's checks, across all of them and favouring the
   detailed ones. His corrections go in `data/model_corrections.json` with his reason.
 - At every batch's report: what waits, and whether its line is crossed (R-867; REDESIGN.md, "What waits").
 

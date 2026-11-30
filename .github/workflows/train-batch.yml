@@ -11,13 +11,15 @@ name: Train batch
 # "prepare" merges them and warms the held-out win models; three "part" jobs then build the report's sections side by side
 # (learning.py part main | cands | nodes:deaths); "finish" joins them, adds the families' section and the model page
 # (learning.py finish), saves the cache and commits.
-# The families: "families" reads every counted match beside the shards (tools/golden/families.sh run: moments.py all, the review key, the known
-# truths and the plays digest as gates, then the cases.py reports on the stand-in prices); "prepare" also writes the win model's held-out chance
-# every 5 s (cases.py winmodel-series); "families_model" reads the families with a held-out test again on those prices (both prices are kept,
-# R-894); "finish" carries both sets of files over and writes the section "The families: each held-out test".
+# The families, on several machines side by side (the faster runs, R-902, R-905; the commands are tools/golden/families.sh, the same file a chat runs):
+# sixteen "read" jobs each read their share of the counted matches (moments.py all --shard); "plays" joins them into the plays file and checks the gates
+# (the review key, the known truths, the plays digest); six "reports" jobs run the cases.py reports on that file by group (the execution and the pressure
+# report each alone); "families" puts their files together and writes the run's record (families_run.json). "finish" carries the files over and writes the
+# section "The families: each held-out test". One price of a position is read, the stand-in's (R-904): the win model's pricing of the families is kept in
+# the code (cases.py --prices model, families.sh model) and is not run here.
 # The old decision kinds, the learned nodes' "rows" jobs, the TQs and the blind test round were retired after the one rebuild (R-894).
-# A failing gate fails "families", so "finish" does not run and nothing is committed.
-# A trial (input `trial` = yes or "new readings", with "Use workflow from" set to the branch to try): the families job alone, from that branch; no replay
+# A failing gate does not stop the reports (they are the evidence); it fails "families", so "finish" does not run and nothing is committed.
+# A trial (input `trial` = yes or "new readings", with "Use workflow from" set to the branch to try): the families' jobs alone, from that branch; no replay
 # is fetched, no batch added, nothing committed to main. Its words, its files and the section as it will read are kept as the artifact "families" (with
 # the plays file), in the run's summary, and on the branch `trial-output` with the win chance and the site's cards and rows (tools/golden/trial_output.sh):
 # a trial is the full run, and a chat reads it with git. "new readings" is the trial after an engine change that moves plays: the digest is compared,
@@ -129,11 +131,50 @@ jobs:
           path: /tmp/fetch
           retention-days: 1
 
-  # the families (R-855): every counted match read by the engine, the gates, the reports on the stand-in prices. Beside the shards;
-  # in a trial, alone. The commands are tools/golden/families.sh, the same file a chat runs.
-  families:
+  # the families (R-855), on several machines (the faster runs, R-902, R-905). The commands are tools/golden/families.sh, the same file a chat runs:
+  # read (sixteen machines, each its share of the counted matches) -> plays (the plays file joined, the gates) -> reports (six machines, the cases.py
+  # reports by group) -> families (their files together, the run's record; in a trial, the rest of a full run). Beside the shards; in a trial, alone.
+  read:
     needs: fetch
     if: ${{ !cancelled() && (github.event.inputs.trial != 'no' || needs.fetch.result == 'success') }}
+    runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]      # the same number is the step's second argument below
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        if: ${{ github.event.inputs.trial == 'no' }}
+        with:
+          name: fetch
+          path: /tmp/fetch
+      - name: Restore the batch and the replays
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
+      - name: Read this machine's share of the counted matches
+        run: bash tools/golden/families.sh read /tmp/families ${{ matrix.k }} 16 "$(nproc)"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: read-${{ matrix.k }}
+          path: /tmp/families/shard
+          retention-days: 1
+          compression-level: 0
+
+  plays:
+    needs: [fetch, read]
+    if: ${{ !cancelled() && needs.read.result == 'success' }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
@@ -150,21 +191,130 @@ jobs:
         with:
           name: fetch
           path: /tmp/fetch
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: read-*
+          path: /tmp/families/shards
+          merge-multiple: true
       - name: Restore the batch, the replays and main's review key
         run: |
           git config --global user.name "gvginfo-bot"
           git config --global user.email "gvginfo-bot@users.noreply.github.com"
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
-          git fetch --depth 1 origin +main:refs/remotes/origin/main
           [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
-          git add -A && git commit -qm "the batch (local only)" --allow-empty
+          git fetch --depth 1 origin +main:refs/remotes/origin/main
           # the review key is written on main only: the branch's copy may be an older one
           git show origin/main:data/model/review_key.json > /tmp/review_key.json
-      - name: Read every counted match, check the gates, run the reports
+      - name: Join the plays file and check the gates
         env:
-          FAMILIES_PARALLEL: "1"
           FAMILIES_NEW_DIGEST: ${{ github.event.inputs.trial == 'new readings' && '1' || '0' }}
-        run: bash tools/golden/families.sh run /tmp/families data/model /tmp/review_key.json "$(nproc)"
+        run: bash tools/golden/families.sh plays /tmp/families /tmp/families/out /tmp/review_key.json "$(nproc)"
+      - name: Pack the plays file and this step's words
+        run: |
+          mkdir -p /tmp/plays /tmp/pack
+          gzip -1 -c /tmp/families/plays.json > /tmp/plays/plays.json.gz
+          cd /tmp/families && for f in logs out truths.json steps.*.tsv failed.*.txt; do if [ -e "$f" ]; then cp -r --parents "$f" /tmp/pack/; fi; done
+          ls -la /tmp/plays /tmp/pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plays
+          path: /tmp/plays
+          retention-days: 1
+          compression-level: 0
+      - uses: actions/upload-artifact@v7
+        with:
+          name: famparts-plays
+          path: /tmp/pack
+          retention-days: 1
+
+  reports:
+    needs: [fetch, plays]
+    if: ${{ !cancelled() && needs.plays.result == 'success' }}
+    runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false          # a report that stops is evidence too: the others still run, and "families" says which did not
+      matrix:
+        group: [a, b, c, d, pressure, execution]      # tools/golden/families.sh, report_group
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        if: ${{ github.event.inputs.trial == 'no' }}
+        with:
+          name: fetch
+          path: /tmp/fetch
+      - uses: actions/download-artifact@v8
+        with:
+          name: plays
+          path: /tmp/plays
+      - name: Restore the batch, the replays and the plays
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
+          mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
+      - name: This group's reports
+        run: bash tools/golden/families.sh reports /tmp/families /tmp/families/out ${{ matrix.group }} "$(nproc)"
+      - name: Pack this group's files and words
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p /tmp/pack
+          cd /tmp/families && for f in logs out steps.*.tsv failed.*.txt; do if [ -e "$f" ]; then cp -r --parents "$f" /tmp/pack/; fi; done
+          ls -laR /tmp/pack | head -40
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: famparts-${{ matrix.group }}
+          path: /tmp/pack
+          retention-days: 1
+
+  families:
+    needs: [fetch, plays, reports]
+    if: ${{ !cancelled() && needs.plays.result == 'success' }}
+    runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        if: ${{ github.event.inputs.trial == 'no' }}
+        with:
+          name: fetch
+          path: /tmp/fetch
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: famparts-*
+          path: /tmp/families
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: plays
+          path: /tmp/plays
+      - name: Restore the batch, the replays and main
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
+          git fetch --depth 1 origin +main:refs/remotes/origin/main
+          git add -A && git commit -qm "the batch (local only)" --allow-empty
+          ls -la /tmp/families /tmp/families/out || true
+      - name: The reports' files together, the run's record, the gates' verdict
+        run: bash tools/golden/families.sh finish /tmp/families data/model
       - name: The section of the learning report as it will read
         if: ${{ !cancelled() }}
         run: |
@@ -184,7 +334,7 @@ jobs:
             python3 tools/golden/reports_differ.py HEAD | tee /tmp/fam/differ.txt
             { echo; echo '```'; cat /tmp/fam/differ.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           fi
-          gzip -1 -c /tmp/families/plays.json > /tmp/fam/plays.json.gz      # in a trial too: the match report's exporter reads the plays file (the artifact, 7 days)
+          cp /tmp/plays/plays.json.gz /tmp/fam/plays.json.gz      # in a trial too: the match report's exporter reads the plays file (the artifact, 7 days)
           ls -la /tmp/fam
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
@@ -200,6 +350,7 @@ jobs:
         if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
         continue-on-error: true
         run: |
+          gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
           bash tools/golden/trial_output.sh /tmp/families /tmp/trial || echo "trial_output.sh: a step failed (see above)"
           { echo; echo '```'; cat /tmp/trial/trial_output.txt 2>/dev/null || echo "trial_output.sh did not finish"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the trial's files on the branch trial-output (trial only)
@@ -214,56 +365,6 @@ jobs:
           git init -q -b trial-output . && git add -A && git commit -qm "Trial of ${{ github.sha }} (run ${{ github.run_id }}, trial = ${{ github.event.inputs.trial }})"
           git -c "http.https://github.com/.extraheader=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" push -q -f "https://github.com/${{ github.repository }}" HEAD:refs/heads/trial-output
           echo "Kept on the branch trial-output: $(git ls-files | wc -l) files, $(du -sh --exclude=.git . | cut -f1)." | tee -a "$GITHUB_STEP_SUMMARY"
-
-  # the families with a held-out advice test read again on the win model's prices (after prepare, which writes its held-out chance every 5 s)
-  families_model:
-    needs: [families, prepare]
-    runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: .github/workflows/train-requirements.txt
-      - name: Install the model libraries
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
-      - uses: actions/download-artifact@v8
-        with:
-          name: fetch
-          path: /tmp/fetch
-      - uses: actions/download-artifact@v8
-        with:
-          name: families
-          path: /tmp/fam
-      - uses: actions/download-artifact@v8
-        with:
-          name: winmodel-series
-          path: /tmp/series
-      - name: Restore the batch, the replays and the plays
-        run: |
-          git config --global user.name "gvginfo-bot"
-          git config --global user.email "gvginfo-bot@users.noreply.github.com"
-          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
-          [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
-          git add -A && git commit -qm "the batch (local only)" --allow-empty
-          mkdir -p /tmp/families && gunzip -c /tmp/fam/plays.json.gz > /tmp/families/plays.json
-      - name: The families' tests on the win model's prices
-        run: bash tools/golden/families.sh model /tmp/families data/model /tmp/series/winmodel_series.json.gz
-      - name: Pack
-        if: ${{ !cancelled() }}
-        run: |
-          mkdir -p /tmp/fammodel
-          git add -A data/model && git diff --cached --binary HEAD > /tmp/fammodel/families_model.patch
-          cp -r /tmp/families/logs /tmp/fammodel/logs
-          ls -la /tmp/fammodel
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: families-model
-          path: /tmp/fammodel
-          retention-days: 1
 
   # the speed-up (Denning's order, step 3): every match's own prepared data (analysis, the deaths model's rows, event-layer records)
   # built on four machines side by side; prepare then merges their cache files and finds everything built
@@ -419,14 +520,6 @@ jobs:
         run: |
           python3 cache.py warm
           python3 -c "import learning as L, model as M; L.fightstate_extra([m for b in M.batches() for m in b['matches']])"
-      - name: The win model's held-out chance every 5 s (for the families' prices; an artifact, never committed)
-        working-directory: tools/replay_analysis
-        run: mkdir -p /tmp/series && python3 cases.py winmodel-series /tmp/series/winmodel_series.json.gz
-      - uses: actions/upload-artifact@v7
-        with:
-          name: winmodel-series
-          path: /tmp/series
-          retention-days: 1
       - name: Pack the prepared state
         run: |
           mkdir -p /tmp/state
@@ -493,7 +586,7 @@ jobs:
           compression-level: 0
 
   finish:
-    needs: [part, families, families_model]
+    needs: [part, families]
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
@@ -518,10 +611,6 @@ jobs:
         with:
           name: families
           path: /tmp/fam
-      - uses: actions/download-artifact@v8
-        with:
-          name: families-model
-          path: /tmp/fammodel
       - name: Join the prepared state and the parts
         run: |
           git config --global user.name "gvginfo-bot"
@@ -532,9 +621,9 @@ jobs:
           for p in /tmp/parts/*.patch; do [ -s "$p" ] && git apply --binary "$p"; done
           for t in /tmp/parts/*-cache.tgz; do tar -xzf "$t" -C /; done
           ls -la /tmp/parts
-          # the families' files (stand-in prices, then the win model's), for the section "The families: each held-out test"
-          for p in /tmp/fam/families.patch /tmp/fammodel/families_model.patch; do [ -s "$p" ] && git apply --binary "$p"; done
-          ls data/model/families_run.json data/model/prices_model
+          # the families' files (on the stand-in's prices, R-904), for the section "The families: each held-out test"
+          [ -s /tmp/fam/families.patch ] && git apply --binary /tmp/fam/families.patch
+          ls data/model/families_run.json
       - name: Learning report (join the parts, the families' section, the model page)
         working-directory: tools/replay_analysis
         run: |

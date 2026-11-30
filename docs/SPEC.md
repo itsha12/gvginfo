@@ -161,16 +161,17 @@ cost elsewhere is kept beside it, never in its test (R-427).
 
 - **The price of a result** (R-538). A call is judged by the hard results on the fixed record after it, each priced by
   how much it moves the chance of winning the match: the change in win chance from the decision to the end of the
-  window, in win points (a match that ends inside the window ends at 100 or 0). Two pricers exist (R-858, R-894):
+  window, in win points (a match that ends inside the window ends at 100 or 0). Two pricers exist (R-858, R-894), one in use (R-904):
   - the stand-in: a small mirrored logistic model of a position (strength gap, flag lead, death penalty, morale boost,
     pit NPCs lost, Lord health, aggressiveness lead; R-634, R-635), fitted without the match's group;
   - the win model's own held-out chance every 5 s (`cases.py winmodel-series`, `--prices model`), read at the
     decision's own second.
   The price of one more death at a position that never happened (the match report's line) stays the stand-in's.
-  Both are kept (R-894, amending R-858): the stand-in's prices are the ones the cards and reports use; the win model's
-  are read beside them at every Train batch (`families.sh model`) and take their place only if the families' held-out
-  tests come to be no worse on them. On the one rebuild: 14 better, 25 no clear difference, 1 worse, 20 too few on the
-  stand-in; 11, 28, 1, 20 on the win model's.
+  One price is used and reported, the stand-in's (R-904, amending R-894): the cards, the reports and every held-out
+  test read it. The win model's pricing of the families is kept in the code (`cases.py --prices model`,
+  `families.sh model`) and no Train batch runs it; it is to be read again, beside the stand-in's, on the first big
+  batch of new matches. At the last run that read both (2026-11-30, 521 matches): 14 better, 25 no clear difference,
+  1 worse, 20 too few on the stand-in; 11, 28, 1, 20 on the win model's prices.
 - **Similar cases** (2.10). Inside one scenario only, then by nearness on what he agreed: flag lead, seconds to the next
   boost, players at the main fight on each side, morale, strength gap, the hall as the usual length of its flag run;
   for the answer to their run also the res clock, where each main team stands, their runner as what he can do, each
@@ -261,7 +262,7 @@ view,
   the deaths and failed spikes with their missed chances, and with a plays file the nearest flag card.
 - **The learning report** (`learning.py`): after each Train batch, data integrity, the honest test of the win model,
   what it leans on, its curves, Denning's rulings seen through it, the deaths model, and the section "The families: each
-  held-out test" (the run's gates and the sixty held-out tests, on both prices).
+  held-out test" (the run's gates and the sixty held-out tests, on the stand-in's prices, R-904).
 - `knowledge/model.md` (generated, `modelpage.py`): the structural reference: the families and their tests, the
   execution reading's kinds with their checks, the deaths model, the win model.
 
@@ -284,11 +285,13 @@ view,
 ## 11. Running it
 
 - **Train batch on GitHub** (`.github/workflows/train-batch.yml`): jobs `fetch`, `shard`, `tables`, `prepare`,
-  `part` (main, cands, nodes:deaths), and beside them `families` (the engine's run on every counted match, with its gates, from
-  `tools/golden/families.sh`) and `families_model` (the families' tests on the win model's prices); `finish` needs all,
-  and writes the report. A failing gate fails `families`, so nothing is committed. Inputs: `pick`, `months`,
+  `part` (main, cands, nodes:deaths), and beside them the engine's run on every counted match, on several machines
+  (`tools/golden/families.sh`; R-902, R-905): `read` (sixteen machines, each its share of the matches), `plays` (the
+  plays file joined, the gates), `reports` (six machines, the reports by group), `families` (their files together, the
+  run's record); `finish` needs `part` and `families`, and writes the report. A failing gate fails `families`, so
+  nothing is committed. Inputs: `pick`, `months`,
   `add_batch` (its default is yes: no for a rebuild on the same matches), `note`, `rebuild_forensics`, `trial` (yes:
-  the `families` job alone from a chosen branch, nothing fetched, nothing committed, its words, files, win chance and
+  the families' jobs alone (`read` to `families`) from a chosen branch, nothing fetched, nothing committed, its words, files, win chance and
   the site's cards and rows kept as the artifact `families` and on the branch `trial-output`; "new readings": the same
   after a change that moves plays, the digest made again), `runner`. The per-match stage (`shard`) runs on sixteen machines. Never queue two runs.
 - **In a chat**: `families.sh run <work dir> <out dir> <main's review key> [workers]` is the whole full run

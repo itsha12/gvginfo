@@ -1,6 +1,6 @@
 # GvG Info: the plan from here
 
-**Approved by Denning on 2026-11-30 (R-897 to R-904).** This is the plan: it takes the place of "Steps" and "Build
+**Approved by Denning on 2026-11-30 (R-897 to R-905).** This is the plan: it takes the place of "Steps" and "Build
 plan from here" in `docs/REDESIGN.md`, whose "Family 4" and "What waits" stand. It was drawn up after a review of the
 whole project with him, from the handoff, the run reports, the learning report of the rebuild and the commit history.
 Replaced in place as rounds finish: the state of each round is in `docs/HANDOFF.md`, never here.
@@ -112,6 +112,8 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
 - "Fetch replays" runs on GitHub, up to 500 a run, about 35 minutes; a chat only starts it and checks it. It shares a
   queue with the Train batch and waits its turn. The henchman check follows each fetch.
 - No fetched match is counted between checkpoints. His word is given for round 1's checkpoint (R-901, amending R-570).
+  What holds this in the engine: a stored replay counts only once a Train batch with "add batch" = yes has taken it in
+  (`data/model/counted.json`, `common.taken_in`); until then no run reads it, a trial included.
 - The trial of a round reads the matches already counted, so it shows the round's changes alone; the Train batch then
   adds the new matches, so what they move is seen apart.
 - More matches make the two full passes of a round longer on GitHub's machines. They cost no chat time, and with
@@ -119,10 +121,12 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
 
 ## 7. Round 0: setting up (no reading changes)
 1. This morning's Train batch read (done: run 46456134219, every job passed, the plays the same on every match).
-2. **The faster runs, all four in one change and one trial** (amending R-872, which tried them one at a time). The
-   check is exact: every match's plays must be the same as in the run before. If they are, all four are in; only if
-   they are not are they taken apart. Estimates: a trial from 42 to 55 minutes down to 15 to 20, a Train batch from
-   65 to 82 down to 25 to 30.
+2. **The faster runs, in one change and one trial** (amending R-872, which tried them one at a time). Two of the
+   four parts are built (R-905): every match read on sixteen machines, and the reports on six with a faster execution
+   report. A reading kept between runs and the held-out models on ten machines are left out: the first would now save
+   2 to 3 minutes and could make a run wrong unseen, the second is no longer what a run waits for. The check is exact:
+   every match's plays must be the same as in the run before. Estimates: a trial from 42 to 55 minutes down to about
+   15, a Train batch from 66 down to about 30.
 3. The short `CLAUDE.md` placed (drafted in `docs/opus/`), carrying the rules of sections 2 to 5: every chat after it
    starts cheaper.
 4. Fetching started (section 6).
@@ -170,8 +174,8 @@ and reads "too few to call" today). Its hall decisions and the rest of "Family 4
    is no longer run or reported at every Train batch, and is run again on the first big batch of new matches, the two
    set side by side then. His concern stands as a check: the stand-in knows nothing of who is where, so a split that
    ties up defenders, or a turtle, may move it little until an NPC or a player dies. Round 1's Sentences lane says,
-   for the split and push moments it writes, how far the stand-in moved on them. **Which price is used now is put back
-   to him to confirm.**
+   for the split and push moments it writes, how far the stand-in moved on them. **Confirmed by him (12:23): the
+   stand-in is the price used now.**
 
 ## 10. Risks
 - A bundle that fails takes longer to take apart than a single change.
@@ -181,7 +185,7 @@ and reads "too few to call" today). Its hall decisions and the rest of "Family 4
 - Two Fable lanes at once spend the allowance twice as fast.
 
 ## 11. Where the plan's rules stand in the other documents
-- `docs/RULINGS.md`: R-897 to R-904.
+- `docs/RULINGS.md`: R-897 to R-905.
 - `CLAUDE.md`, "Working rules for the analysis engine": the rounds, the lanes, who decides what, his marks at a
   checkpoint, fetching apart from training. The short `CLAUDE.md` of round 0 carries them over.
 - `docs/REDESIGN.md`: "Steps" and "Build plan from here" are history; "Family 4" and "What waits" stand.

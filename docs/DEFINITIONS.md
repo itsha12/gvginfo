@@ -748,7 +748,9 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   neither is changed without his word.
 - **Which matches count** (4): R-001 to R-003, R-005. In force: strength and line-up ratings on every stored result,
   game facts from every replay, commentary matches trained and flagged as chosen. The line itself moves from 1 to 6
-  September (R-864, when built), with three early games kept as tests only (R-866).
+  September (R-864, when built), with three early games kept as tests only (R-866). A stored replay counts only
+  once a Train batch has taken it in (R-901: `data/model/counted.json`, written by `batch.py add` alone); one fetched
+  since is read by no run.
 - **The old engine's measurement and model rules** (80), each given its standing when the old kinds were retired
   (R-893, R-894; Claude's judgement, his to turn round, R-870):
   - *Kept, in force in what stays* (33). The win model and its calibration: R-143, R-176, R-199 to R-202, R-211, R-153

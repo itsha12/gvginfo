@@ -12,7 +12,7 @@ changed since the last batch; each important curve in words, with its uncertaint
 held-out matches confirm them) and the moments the model got most wrong, which point to missing variables; Denning's
 rulings seen through the model (win chance before and after each ruled moment, and its breakdown); the deaths model,
 which the win model reads as "who is winning the fight"; the families (the run's gates and every held-out advice test,
-on both prices); for Denning. The old kinds' sections (the usual play and its goal test, the learned nodes, values,
+on the stand-in's prices, R-904); for Denning. The old kinds' sections (the usual play and its goal test, the learned nodes, values,
 the TQs, the snapshot) were retired with them (R-894).
 Each section's time goes to data/model/reports/timings.json. Candidate tests and the deaths model pool their fits on every core.
 Claude reads the report, adds its own explanation in the chat, and turns confirmed lessons into tactics lines."""
@@ -357,7 +357,8 @@ def s_families(c, strict=False):
           ("Priced both ways: by the stand-in (a small model of the position from seven quantities) and by the win model (its held-out chance of winning every 5 s; "
            "a match counted and not trained keeps the stand-in). The stand-in's prices are the ones the cards and reports use (R-858); the win model's are read beside "
            "them at every run, and take their place only if the families' tests come to be no worse on them (R-894)."
-           if both else "Priced by the stand-in (a small model of the position from seven quantities). The win model's prices are read beside it in a Train batch; this run did not price them."), ""]
+           if both else "Priced by the stand-in (a small model of the position from seven quantities), the one price in use (R-904). The win model's pricing of the families is kept "
+                        "in the code and is to be read again on a big training batch; no run prices them that way until then."), ""]
     tally = {"the stand-in": collections.Counter(), "the win model": collections.Counter()}
     moved = collections.Counter()
     for title, fname in FAMILY_FILES:

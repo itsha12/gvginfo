@@ -22,9 +22,9 @@ mkdir -p "$O/site" "$O/logs"
 FAILED=()
 [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (run families.sh run first)"; exit 1; }
 
-echo "== winchance"
-python3 "$E/cases.py" winchance "$PLAYS" --json "$O/winchance.json" > "$O/logs/winchance.txt" 2>&1 && gzip -9 -f "$O/winchance.json" || FAILED+=("winchance (logs/winchance.txt)")
-tail -n 3 "$O/logs/winchance.txt" | cut -c1-300
+echo "== winchance (beside the cards and the rows: each holds the plays file, three fit a machine of 16 GB; TRIAL_OUTPUT_SERIAL=1, a chat, runs it first and alone)"
+( python3 "$E/cases.py" winchance "$PLAYS" --json "$O/winchance.json" > "$O/logs/winchance.txt" 2>&1 && gzip -9 -f "$O/winchance.json" ) & WIN_PID=$!
+if [ "${TRIAL_OUTPUT_SERIAL:-0}" = 1 ]; then wait "$WIN_PID" || FAILED+=("winchance (logs/winchance.txt)"); WIN_PID=""; fi
 
 echo "== main's files for the site, as they stand now"
 for f in flag_cards.json flag_card_marks.json execution_rows.json; do
@@ -41,6 +41,9 @@ if [ -n "$PICKS" ]; then
   python3 "$G/review.py" execution "$PLAYS" "$O/site/execution_rows.json" $PICKS > "$O/logs/execution_rows.txt" 2>&1 || FAILED+=("the execution rows (logs/execution_rows.txt)")
   tail -n 1 "$O/logs/execution_rows.txt" | cut -c1-300
 else FAILED+=("the execution rows: main's file names no game"); fi
+
+if [ -n "$WIN_PID" ]; then wait "$WIN_PID" || FAILED+=("winchance (logs/winchance.txt)"); fi
+tail -n 3 "$O/logs/winchance.txt" | cut -c1-300
 
 # what a chat is to tell him with the cards: how many of the cards he marked now say something else (R: never written over his marks without saying so)
 python3 - "$O" > "$O/trial_output.txt" <<'PY'
