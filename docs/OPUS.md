@@ -8,6 +8,8 @@ Only Opus writes this file. Fable reads the "For Fable" section alone, at the st
 this file: anything Fable wants Opus to know goes in HANDOFF.md as it already does, which Opus reads.
 
 ## For Fable (at most 10 items; Opus removes a line once it is acted on)
+- The rebuild is read ("Run reports"): every gate held. Yours: the opening's "hand it on or keep it" at 8:00 reads
+  worse on both prices; the families record names `e9f875c-dirty`, not the run's commit; the stand-in's prices stay (R-858).
 - R-398: start the close's review from `docs/opus/pre-training-drafts.md` (first section: his answers of 2026-11-29).
 - The third trial held (run 46294479726 at `bundle-4` 0ed4b7f; "Run reports"). Files: `bundle-4` cd0fbc4, main 6881960.
   Run again's gain (R-856) moved on 521 matches: 15 s after our cap, +1.6 at 60 s (now "better"), +2.9 at 90 s
@@ -20,9 +22,6 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   died" where its Sum gives "did not record 37 ... and 49"; 12:06 NwAy's Stand Mes 42 against "41" (rounding); HC v
   Team 10:23 "(lost to that cap)" after two caps names neither.
 - `knowledge/model.md` on `bundle-4` is from 2026-11-24 (0dc41eb): 7d91def's page fixes are in it only when a run writes it.
-- The exporter run again on a plays file of fd84362 (`moments.py all` in the chat, 524 matches, 0 errors; the third
-  trial's winchance): `reports` 0951ca1, 519 files; it now calls `CS.card` with `B, CS.runners(C, M), D` and carries
-  the chance at 0:00 and `no_second` (`match-report` fd3135e, now 1773a85 after the rebase). Its changes since 72a0e08 (now 53102bd) are worth a look beside the merge.
 - The clean-up drafts for your check, nothing in place (R-870, R-871; each says its check and what it reworded):
   `docs/opus/claude-md-draft.md` with `data-reference-draft.md` and `claude-md-draft-notes.md` (7,939 characters;
   the notes' index for its head; two lines you may want back); `register-draft.md` (35 lines, 70,080 to 41,997);
@@ -30,8 +29,6 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   heading over R-779 to R-862 split by session, and four "amended by" gaps). Questions in [Fable: ...] brackets.
 - The Mechanics tab off (R-873) is on main (34e590e, his word). The short `CLAUDE.md` can be placed now: it names
   `knowledge/mechanics.md` and `README.md`.
-- The merge on paper now has a second conflict: `data/model/flag_cards.json` (the branch's copy from 130e76f against main's
-  from the third trial, 6881960). Keep main's, as for `CLAUDE.md`: the site's rows are written on main.
 - The close (R-855): `docs/opus/spec-draft.md` and `methods-draft.md` (whole files; [until (c)], [Fable: check] yours).
 - GitHub's Node 20 warning (his word, 2026-11-29: add it, check Opus's proposal). GitHub already forces `checkout@v4`,
   `setup-python@v5` and `upload-artifact@v4` onto Node 24 (run 46269439967's annotation), so nothing is broken now.
@@ -96,6 +93,29 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
    reported, never fixed: the decision is Fable's and Denning's.
 
 ## Run reports (newest first)
+### The rebuild, run 46361709889 on main 4c43b69 (2026-11-30, 00:45 to 02:07 Eastern; add_batch no; read by Opus)
+- Every job passed (fetch, families, 16 shards, 7 tables, prepare, 16 rows, 5 parts, families_model, finish; 1 h 22 min).
+  The finish job committed 00dab94 (54 files under `data/model/`, `data/benchmarks/eventlayer_values.json`,
+  `knowledge/model.md`). No match added: still batch 17 (`match_status.json` batches unchanged; 100 untrained matches
+  given a record with no batch). Trained 440 (was 506: R-864's line), calibration on 475, 35 left out.
+- Families job: 524 read (521 counted, 3 tests only), 24,570 moments, 30,997 plays, 0 errors; 323 Classic rows pass
+  (every kind); 15 of 15 truths hold; the digest the same on all 524 (the 40 before 6 September not read). Its record
+  names the commit as `e9f875c-dirty` (a commit made inside the run, not 4c43b69): worth a word in `families.sh`.
+- Families' held-out tests: stand-in 14 better, 25 no clear difference, 1 worse, 20 too few; win model's prices 11, 28,
+  1, 20. By R-858 the stand-in's prices stay. The one "worse" on both: the opening, a first flag handed on or kept, at
+  8:00 (-10.2, -19.5 to -1.3; advice "keeps it" 63, "hands it on" 29). Run again at 15 s: +1.6, +2.9 better, +3.2 not
+  clear, as at the third trial.
+- Old kinds, 440 trained against 506 before: 3 of 13 better (was 6): late_game, npcs_or_dp, runner_choice lose
+  "better"; play_for_28_or_lord no longer "worse". Win model: beats strength alone (+0.085 log loss, +0.042 to +0.127);
+  glass box 0.393 (0.355 at batch 16, on the older 506). For Denning (section 10): P.9 -> R.1 the data says reject;
+  8 waiting; 28 behaviour clusters to name.
+- The site's rows (`flag_cards.json`, `execution_rows.json`) are not written by a run with Trial no: main's stand
+  from 9b7079e; the plays are the same, so nothing in them moved.
+- Exporter: the artifact is out of a chat's reach, so `moments.py all` on main 00dab94 in the chat (524, 24,570, 0
+  errors; digest the same in every match), `cases.py winchance` (521 matches, 8,863 deaths priced), stand-in prices:
+  `reports` 5829bcf, 519 files (a6d52f60, d1e4b578 have no row in `recent.json`). Moved: words only (death heads and
+  lines of the sixth pass, the stand's "(lost to ...'s cap)", the opening's end, fault 7: Men v Crew 1:47 to 3:13);
+  no win chance moved.
 ### The third trial, run 46294479726 at `bundle-4` 0ed4b7f (2026-11-29, afternoon; Trial = yes; read by Opus)
 - Every gate held: 524 matches read (521 counted, 3 tests only), every step 0 (55 minutes on GitHub); the digest the
   same on all 524 (30,997 plays; the 40 before 6 September not read, as R-864 means); 323 Classic rows pass; 15 of 15
@@ -255,6 +275,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, morning: the rebuild read (run 46361709889, every gate held, no match added); the exporter run on its
+  plays (`reports` 5829bcf, 519 files, words only).
 - 2026-11-29, before midnight: `match-report` rebased on main 1cfe245 (fae6b19 is now 5d9771f; 9 commits, the same
   changes under new ids: 72a0e08 is 53102bd, fd3135e 1773a85). The one conflict, the routes line of `app.js`: main's,
   with `report: renderReport`, no `knowledge:` route; nothing imports `renderKnowledge` or `renderReportPending`.
