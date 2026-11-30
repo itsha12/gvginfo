@@ -497,6 +497,25 @@ index pointing here. Read the section for a reading before changing it, and keep
   reading, not advice" on the card. His wish for 60 s and 120 s in place of 180 s is R-887, a reading change, not built. Checked: the development set's
   plays byte for byte and every report file against de6fae0; the full read (524 matches, 0 errors, the digest the same on all 524, 323 Classic rows);
   the 63 cards on main: every figure, id, `changed` (45) and `gone` (6) as before; 63 spots with the bracket, 6 answers naming the runner, 6 notes.
+- The words of the readability test of 2026-11-29, night (`bundle-4` 6de1048; no reading moved). (a) A boost that a cap about to land takes away is said
+  so: "옷옷옷옷 holds the stand (RACK caps 2 s later), boost in 32 s (lost to that cap)" (옷옷옷옷 v RACK 2:13; the figure stays, R-547: it is what the card is
+  matched on). (b) **The comparison with the card he marked** (`cases._substance`) read which answer the first look favours with a pattern that knew
+  "holding off by" only, so "holding off (no runner out at 15 s) by 5.6 win points" and "a double run started by 15 s by ..." were "no reading": 19 of
+  the 63 cards were read so, and 18 `changed` notes said "is now 'no reading'" or "was 'no reading'" of a card with a reading. The answer alone is kept
+  now, whatever the words round it. Tried on main's cards against his marks: the same 45 ask to be marked again, 18 of the notes in other words.
+  **After any change to a card's words, run `_substance` over main's cards and his marks: no "no reading" where the similar-spots line favours an
+  answer.** (c) "Flags level" at 2:13 is the tally as ruled (RACK's flag 0.95 of its run against 옷옷옷옷's held stand; RACK ahead by 0.6 once it is in).
+  The cards on main are not written again yet: they wait for the full read, which waits on his word on the fault below.
+- **The following runner counted twice (found 2026-11-29, night, on the test's "flags level" at 옷옷옷옷 v RACK 1:41; measured; NOT in place: his call
+  whether it lands before the merge).** `Moments._lead_values` gives up to half a flag for "the following runner already back at the spawn" (R-408) and
+  leaves out the player who carries the flag now (`x[4] != x[2]`), but a flag lying on the ground has no carrier, so the player who is about to take
+  that same flag up counts as the following runner when he stands near his flag spawn: RACK's flag lay by its spawn from 0:24 with the Hammer beside
+  it, and RACK's tally read 0.51 + 0.46 against 옷옷옷옷's held stand ("flags level"; with him counted once, "옷옷옷옷 ahead by 0.5 flags"). The fix at the
+  root, two lines: a lying stretch keeps who takes that flag up next (`ser[k + 1][0]`, a sixth field of its span) and the bonus is not given where the
+  following runner is that player. On the development set against fd84362: no play gone or new; the flag lead at the decision moves on 86 of 2,628
+  decisions with a state (43 of 1,028 flag plays, 33 numbers, 10 boost) in 34 of 82 matches, by 0.31 at the middle and 0.49 at most; 636 of 6,933
+  plays hold some flag-lead figure that moves; beside those, 5 plays change a test on the flag lead (4 of them `met`); 323 Classic rows pass. It moves
+  the cards' matching, so it needs a trial and the cards written again.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
@@ -874,6 +893,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   be able to explain each node in GvG terms (the readability test). The same test covers anything Denning answers or
   reads a verdict on (the blind test page, a decision card): the fresh session must be able to say each option and
   each verdict as a sentence a player would use.
+- After a pass of words only (the plays byte for byte), the test reads what Fable wrote to main, the rows and the cards, and no chat runs the engine
+  for it: the report's file is read again only where the exporter itself changed (its death lines are the rows word for word, its cards main's cards).
+  The night test of 2026-11-29 cost Opus a read of all 524 matches for a file whose words were already on main (his question, the same night).
 
 ### 36. The decision tier rebuild (REDESIGN.md)
 - The decision tier is being rebuilt: `docs/REDESIGN.md` is the plan (families, scenarios, calls, the decision card,
@@ -1988,6 +2010,24 @@ index pointing here. Read the section for a reading before changing it, and keep
   Not built, because the record does not hold it (a record change, for a bundled change): who began a cast under "Attempted, failed"; a line for a
   player brought back by a resurrection skill. Left as it is, his wording: a prot that "blocked nothing" under "Success". Checked as the cards (section
   22, its last item); the three games' rows on main: 44 rows, the same deaths and fault counts, 23 with new words.
+- The words of the readability test of 2026-11-29, night (`bundle-4` 6de1048; no reading moved). (a) **Overkill is said.** The last damage of a death is
+  counted whole in what landed, so a Sum whose parts are all in the record came to less than nought and said nothing of it (Men v Crew 0:42: 265 + 132
+  - 412 = -15; twelve of that game's fourteen): "; the last damage went 15 past nought (overkill)" (`execution._overkill`, only where the walk ends at
+  nought). (b) **Why a save is not told, in the line's own terms.** "The sum does not balance" stood beside a Sum that does (27:20). `saves` leaves
+  `lives` untold for one of two reasons and the line now says which (`death_lines`, `why_not`): the walk ends more than WOULD_BALANCE above nought ("the
+  replay did not record 89 of the damage he took", the Sum's own figure), or it reaches nought well before the death ("by the replay's record he was
+  at nought before the second he died"), and the Sum beside the second then says "these parts come to 35 under nought and reach it before the second
+  he died: the replay missed health he still had" in place of overkill. The record holds no flag for the second: it is told from the first being
+  absent, which agrees with the record on the development set (every death with more than 60 unrecorded damage is untold but 2 of 59). (c) A burst on
+  a hurt player is set "against the 186 health he had as it began", with no "more than" (2:04: 131 was healed inside it). (d) "Crew's Mesmer's Shadow
+  Shroud was on him". (e) "Attempted, failed: a Blessed Light begun 0.5 s after ..." (no caster in the record: the `about` says so). (f) On a death with
+  no spike "its start" is "the start of the damage", and the head's damage is "in those 3.9 s" (the Sum starts earlier and can hold more: the `about`).
+  (g) The `about` and the guide: a death is put under a situation by its second, whether or not the player took part in its play (26:48, the Prot under
+  the split). Checked, no fault: "keeps 4" at 27:11 counts the Prot, dead at 26:48 and alive again from 26:54. His word: "blocking nothing" stays under
+  Success (R-888). Checked on the development set: the plays file the same byte for byte; 323 Classic rows; all 1,511 deaths through the new words,
+  every one of 1,431 sums adding up within 2 (804 say overkill, 167 that the parts reach nought early, 450 something not recorded); the three games'
+  rows on main: 44 rows, the same deaths, situations and fault counts, 39 with new words. Not run: the report files of the development set and the full
+  read (it follows his word on the flag tally: section 22, its last item).
 
 ### 40. The TQs
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")

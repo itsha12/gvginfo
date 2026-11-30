@@ -215,7 +215,7 @@ to kill and on every numbers advantage, attempt by attempt, with the enemy's cre
     the dying player lost to it inside the kill attempt is then a Trigger Fault on that death; otherwise it is no
     fault, said under "Attempted, failed". Built.
 57. **What a prot that landed did** (R-827): gvg.report's recap of the death gives what a player's skill stopped and
-    the attacks it blocked; a prot that blocks and is credited with nothing reads "blocking nothing"; Aura of Faith
+    the attacks it blocked; a prot that blocks and is credited with nothing reads "blocking nothing", and stays under "Success" (R-888); Aura of Faith
     is said by its own rule. Built.
 58. **Every monk on his own at a death** (R-828, amending R-715). A prot or heal a team
     mate landed did not save a player who died, so it excuses no other monk: each monk who landed none of that kind

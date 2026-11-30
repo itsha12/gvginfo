@@ -695,7 +695,7 @@ energy, degen, execution; the last section says where every ruling no other page
 - The sum of a kill attempt, as read (R-734): his health at the start, in points; what landed (hits by their players,
   hits by their NPCs, degen, Deep Wound's cut: it takes up to 100 of his health as it lands and gives it back as it
   ends, R-885); what was healed (as it landed: overhealing apart); his health at the end; and what the parts leave
-  over, shown as what the replay did not record (health he got back, damage he took), so that the line adds up. What was stopped before it landed is gvg.report's estimate, where it has
+  over, shown as what the replay did not record (health he got back, damage he took), so that the line adds up; the last damage of a death is counted whole, and what it did past nought is said (overkill). A prot that landed and blocked nothing is said under "Success" (R-827, R-888). What was stopped before it landed is gvg.report's estimate, where it has
   a recap. Beside a missed chance: what a cast of that skill gave that player on average this match.
 - A pressure attempt, as read (R-741, R-749; the line is his, R-779): a player at or under 225 health for a second
   or longer with 90 or more landed on him by the

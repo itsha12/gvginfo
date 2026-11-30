@@ -11,55 +11,55 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > check out `bundle-4` in a second worktree, then carry on with "Next".
 > (If the clone leaves `bundle-4` untracked: `git fetch --depth=50 origin bundle-4:refs/remotes/origin/bundle-4`.)
 
-## State (2026-11-29, night: rulings to R-887; THE FOURTH PASS OF WORDS IS DONE; main as pushed; `bundle-4` fd84362)
+## State (2026-11-29, late night: rulings to R-888; THE FIFTH PASS OF WORDS IS DONE ON THE DEVELOPMENT SET; `bundle-4` 6de1048)
 - Main's engine is unchanged (SPEC.md). Bundle 4 is on `bundle-4` and lands in one piece, then one rebuild (R-322).
-  521 MATCHES COUNT ON THE BRANCH (the line at 6 September, R-864; 564 on main until the merge) and three earlier
-  games are read as tests only (R-866); 475 of the trained are left. Baseline `baseline-2026-11-15`. R-570 holds.
-- The third trial held (run 46294479726 at 0ed4b7f). Since it, words only: de6fae0, then fd84362 (the evening
-  test's words: notes sections 22 and 44, their last items), checked on the development set (plays byte for byte)
-  and on a full read: 524 matches, 0 errors, THE DIGEST THE SAME ON ALL 524 (30,997 plays), 323 Classic rows pass.
-- On main at fd84362: the 63 Flag advice cards (every figure, id, `changed` (45), `gone` (6) as before), the three
-  games' execution rows (23 of 44 in new words), the Game review's guides. The exporter's changes checked: no fault.
-- His answers: R-885 (Deep Wound gives back up to 100 health as it ends: the sum is right), R-886 (the cards' verdict
-  at 180 s stays as written, no "a reading, not advice" on the card, for now), R-887 (cards at 60 s and 120 s in place
-  of 180 s at some point, possibly after the merge: a reading change, not built).
+  521 MATCHES COUNT ON THE BRANCH (R-864; 564 on main until the merge), three earlier games are tests only (R-866);
+  475 of the trained are left. Baseline `baseline-2026-11-15`. R-570 holds. The third trial held (0ed4b7f).
+- Since the trial, words only: de6fae0, fd84362, 6de1048 (the night test's words: notes sections 22 and 44, their last
+  items), checked on the development set only (the plays file byte for byte, 323 Classic rows). NOT YET: the full
+  read. On main at 6de1048: the three games' execution rows (39 of 44 in new words) and the guide; the 63 Flag advice
+  cards are still fd84362's (no "(lost to that cap)", and 18 `changed` notes not yet corrected).
+- A READING FAULT FOUND, NOT IN PLACE: the flag tally (R-408) counts one runner twice where his flag lies on the
+  ground and he stands by his spawn (notes section 22, its last item: the two-line fix and what it moves). His
+  answers this session: a fifth pass; another Opus test after it; R-888 ("blocking nothing" stays under Success).
 
 ## Next
-1. Opus, now, no trial needed: the readability test again, on the cards and rows from main and the report's file
-   after the exporter is run again (the families section passed whole: not read again); see "For Opus".
-2. He reads its result and says whether the merge is ready (R-886).
+1. His word on the flag tally ("Open for Denning"), then Fable in one session. "Before the merge": the fix as a commit
+   of its own (the development set against 6de1048: only the flag-lead keys and 5 plays' tests may differ), he starts
+   a Trial (55 minutes), Opus reads it and writes the cards and rows to main. "After the merge": a full read at
+   6de1048 in the chat (33 minutes, the digest the same on all 524) and the cards on main from it.
+2. Opus: the readability test again, narrow ("For Opus"). He reads its result and says whether the merge is ready.
 3. Fable, in a session of its own: Opus's drafts in `docs/opus/` (300 KB; SPEC and METHODS at the close). Not checked.
-4. The merge only at his explicit word (two conflicts on paper, `CLAUDE.md` and `data/model/flag_cards.json`: keep
-   main's); then one Train batch (he starts it, `add_batch` no, `trial` no): hours.
-5. The rebuild read with him: the section side by side, the old kinds on the 475 trained matches against "before"
-   on 506 (say so), which prices are kept (R-858), Run again spot by spot (R-856). Then (c), the old kinds retired
-   (section 37; `pages_off.py` with them): Fable settles which old node models stay, whether Discovery resumes, the
-   rest of the model page (the test's fault 6), the two lists (kept, retired) of the old engine's rulings in
-   DEFINITIONS.md; the old engine's measurements come off the tactics page (R-873: say how many lines first). Then
-   the archive branch and the deletions (R-865), GitHub's Node 24 actions (one small run), the faster runs (R-872).
+4. The merge only at his explicit word (two conflicts, `CLAUDE.md` and `data/model/flag_cards.json`: keep main's);
+   then one Train batch (he starts it, `add_batch` no, `trial` no; hours). The exporter again on its plays file.
+5. The rebuild read with him (side by side; the old kinds on 475 trained matches against "before" on 506: say so;
+   which prices are kept, R-858; Run again spot by spot, R-856). Then (c), the old kinds retired (section 37;
+   `pages_off.py`): Fable settles which old node models stay, whether Discovery resumes, the rest of the model page,
+   DEFINITIONS' two lists (kept, retired); the old engine's measurements off the tactics page (R-873: say how many
+   lines first). Then the archive branch (R-865), GitHub's Node 24 actions (one small run), the faster runs (R-872).
 
 ## Open for Denning
-- Only the merge waits on his word, after the next readability test. His marks (45 of 61 cards ask to be marked
-  again, the execution rows read in new words): no marking before the rebuild.
-- Asked 2026-11-29, night, not answered: "1. A prot that landed and blocked nothing is listed under Success
-  ('Success: Prot cast Shield Guardian 1.9 s before the first big hit, blocking nothing', Men v Crew 2:04): keep it
-  there, or give such a cast a line of its own?" (a new line's beginning goes into the exporter's table too).
-- Not built, readings and not words, for a later bundled change if he wants them: cards at 60 s and 120 s (R-887);
-  who began a cast under "Attempted, failed" and a line for a player brought back by a resurrection skill (the
-  record holds neither); why Deep Wound left on him was no fault where no removal was a chance (Men v Crew 2:04).
-- Family 4 and the halls are ruled (R-874 to R-882; REDESIGN.md, "Family 4"; the vine seed: notes 39). Not built.
-- At the rebuild: Run again's gain (on 521 matches: +1.6 at 60 s, +2.9 at 90 s, "better"; +3.2 at 180 s, "no clear
-  difference"; R-856) spot by spot. After it, at every batch's report: REDESIGN.md, "What waits" (R-867).
+- Put to him 2026-11-29, late night, not answered: "Your call: fix it before the merge, or after?" (the following
+  runner counted twice in the flag tally; 옷옷옷옷 v RACK 1:12 to 1:41). Before (recommended): one more Trial he starts,
+  the cards written again. After: with R-887's change; the rebuild miscounts about 4% of flag decisions until then.
+- The merge waits on his word, after the next readability test. No marking before the rebuild (45 of 61 cards ask
+  to be marked again; the execution rows read in new words).
+- Not built, readings, for a later bundled change if he wants them: cards at 60 s and 120 s (R-887); who began a
+  cast under "Attempted, failed", a line for a player brought back by a resurrection skill, a flag for a sum whose
+  parts reach nought early (the record holds none); Deep Wound left on him where no removal was a chance (2:04).
+- Family 4 and the halls are ruled (R-874 to R-882; REDESIGN.md; notes 39). Not built. At the rebuild: Run again's
+  gain (+1.6 at 60 s, +2.9 at 90 s, "better"; +3.2 at 180 s, "no clear difference"; R-856) spot by spot. After it,
+  at every batch's report: REDESIGN.md, "What waits" (R-867).
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
-- The test again at fd84362. No longer faults, his word: the verdict at 180 s with no caveat on the card (R-886);
-  Deep Wound counted in the sum (R-885; the rows' `about` says it). Checked, no fault: the flag lead moving with no
-  cap (the tally of R-408; the cards' `about` says what it counts). Fault 6 (the model page) waits for (c).
-- The exporter against fd84362: no line begins in a new way (`KINDS` stands); the cards' patterns still match. For
-  the cards' new words call `CS.card(s, i, K, M, B, CS.runners(C, M), D)` (all from `CS.build`): the spot then ends
-  "chance of winning 32% (16% at 0:00)." and a late runner is named; `rec["no_second"]` is the "No second look"
-  note. "Sum:" may end "; the replay did not record N of the health he got back (...) and N of the damage he took"
-  or "; N given back as Deep Wound ended". Run it again on a plays file of fd84362 (33 minutes on 2 cores).
+- The test again, NARROW, with no run of the engine (notes section 35; the night test's read of all 524 matches was
+  HANDOFF's asking, for the report's file). Read from main the three games' rows (engine 6de1048) and, once written,
+  the cards; only what this pass changed: every "Sum:" (overkill; "these parts come to N under nought ..."), "... is
+  not told: ...", the heads of bursts, "Attempted, failed: a ... begun", "...'s Shadow Shroud was on him", "the start
+  of the damage", the cards' "(lost to that cap)" and `changed` notes. Fault 7 is yours.
+- No longer faults, his word: "blocking nothing" under Success (R-888); R-886; R-885. Checked, no fault: "flags
+  level" at 옷옷옷옷 v RACK 2:13; "keeps 4" at Men v Crew 27:11 (the Prot is alive again from 26:54); a death under
+  a situation it took no part in. The exporter: `KINDS` stands; check its patterns against the words above.
 
 ## Running it
 - Local engine: `git fetch --depth 1 --no-filter origin +replays:refs/remotes/origin/replays`. `moments.py` and the
