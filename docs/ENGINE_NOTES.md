@@ -2238,7 +2238,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   Spirit that saves "if cast within 10.7 s". How many such lines there are is not counted.
 
 - **The usual rank moves when the list of matches is brought up to date (found 2026-11-30, at the merge of the faster runs; not fixed: a reading change,
-  for round 1's list).** `execution.usual_rank` (R-785: the rank read for a prot where gvg.report has none for its caster, a third of the monks) is the
+  on round 1's list at his word, R-906, with the digest's third hash).** `execution.usual_rank` (R-785: the rank read for a prot where gvg.report has none for its caster, a third of the monks) is the
   middle rank among the players who carry the skill in every match LISTED from September on (`data/matches/`), not in the matches counted. "Update
   matches" added 208 results that day and three prots moved by one: Guardian 12 to 13, Shield Guardian 13 to 14, Reversal of Fortune 12 to 13. On the
   development set, main as merged against the run before: plays and moments the same in all 82 matches; in 56 of them the records of attempts, pressure

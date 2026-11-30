@@ -455,7 +455,8 @@ of Shadow, and movement skills. Ethereal Burden and Kitah's Burden have no cast 
   landed, the sum walked again with the prot on him: what it stops, what it heals, and on a death whether he would
   have outlasted what landed. Limits: a hit names no skill, so attack or spell is told from what its source was
   doing (within 10 points of gvg.report's recaps on 77% of them); a third of the monks have no Protection Prayers
-  rank in gvg.report's record (the usual rank of those who carry the skill is read, and said); a block is an
+  rank in gvg.report's record (the usual rank of those who carry the skill is read, and said; from round 1 over the
+  matches taken in, R-906); a block is an
   average; the reading ends at the death, and attackers change target when they see a prot: an upper bound. Wards
   and spirits are left out; Protector's Defense, the shouts and chants are never a missed chance.
 - A hit of an effect that stays on the ground names no skill either: it is its caster's row on a player a whole

@@ -10,7 +10,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 > Attach my repo itsha12/gvginfo with push access, clone it, read docs/HANDOFF.md (CLAUDE.md is loaded automatically),
 > then carry on with "Next", in the lane I name (Reading, Sentences, Report or Background).
 
-## State (2026-11-30, afternoon: rulings to R-905; THE PLAN IS `docs/PLAN.md`; OF ROUND 0 THE SHORT `CLAUDE.md` AND THE FETCHING ARE LEFT)
+## State (2026-11-30, afternoon: rulings to R-906; THE PLAN IS `docs/PLAN.md`; OF ROUND 0 THE SHORT `CLAUDE.md` AND THE FETCHING ARE LEFT)
 - The plan (R-897 to R-905): the match report is the output; rounds (one bundle, one checkpoint, one marking by him
   on the report); lanes by the files a chat may change; Claude decides the small items; fetching apart from training.
 - The engine on main: the old kinds are off (R-893, R-894: the branch `archive-old-engine`); the deaths model stays.
@@ -39,7 +39,7 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 - Reading (Fable): the fixes held for family 4 (the flag tally that counts a following runner twice, R-408, notes 22;
   the four faults in a death's lines and a missed heal judged at later starts, notes 44, last item); what followed
   each play recorded every 30 s (R-890); the usual rank over the matches taken in, and the digest's third hash
-  (notes 44, last item). Before a card is built on it: the opening's "hand it on or keep it". His report marks
+  (R-906, his yes; notes 44, last item). Before a card is built on it: the opening's "hand it on or keep it". His report marks
   (`data/model/report_marks.json`) go into the review key at the checkpoint.
 - Checkpoint: one trial ("new readings"), the merge, one Train batch that adds the fetched matches (its `finish` and
   `fetch` run two lines no trial reaches: notes 37, last line), five reports for him to mark.
