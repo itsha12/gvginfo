@@ -36,6 +36,13 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
   their Node 24 releases in every workflow, AFTER the rebuild's Train batch; try it on one small run ("Fetch replays"
   with nothing requested). Say whether the timing and versions are right before doing it.
 
+- Fetching (round 0, Background) is HELD, Opus's call (R-899): `common.replay_index()` counts every stored replay from
+  TRAIN_FROM, so the 549 replays wanted (343 + 206 played since 9 November) would enter your faster-runs trial and every
+  run after it, against PLAN.md 6 (a trial reads the matches already counted). Yours, before round 1: limit a run to
+  the counted list (e.g. `batches.json`), the new ones read only by the Train batch that adds them. "Update matches" ran
+  (46470656705, main 69ff328, 208 new): `strength.py` and `lineup.py` read every result, so the blend's fit may move win
+  chances against run 46456134219's; the plays should not move.
+
 ## Queued for Opus (newest last; Opus clears a line when done)
 (none)
 
@@ -275,6 +282,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md as it already do
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, afternoon: "Update matches" run (46470656705, 208 new, list to 30 November); 549 stored replays wanted
+  since 6 September; "Fetch replays" held (see "For Fable"). Report lane: marking on the report page proposed to him.
 - 2026-11-30, morning: the rebuild read (run 46361709889, every gate held, no match added); the exporter run on its
   plays (`reports` 5829bcf, 519 files, words only).
 - 2026-11-29, before midnight: `match-report` rebased on main 1cfe245 (fae6b19 is now 5d9771f; 9 commits, the same
