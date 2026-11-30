@@ -253,6 +253,10 @@ cost elsewhere is kept beside it, never in its test (R-427).
   team gave up or gained against the alternatives on average. Other families' cards follow at their fourth stage
   (R-844). **Held at his word (R-554, R-867):** the cards for a flag in hand and for a double run from the sender's
   side, until the first new training batches are in (REDESIGN.md, "What waits, and when each is taken up").
+- **The accounts** (`cases.py accounts`; `cases.accounts` for the exporter; R-903): a split and its answer, the
+  opening and a push on a flagger as sentences, each with the chance of winning before and after and what the
+  stand-in's change was made of (R-904). Only a split carries similar spots, a reading until its size's test on unseen
+  matches shows a gain; a push and the opening carry no verdict (R-597, R-608). ENGINE_NOTES, section 24, last item.
 - **The Game review** (site, Fable's pages): his grades of whole games (R-492), the Flag advice view, the Execution
 view,
   the Lord push rows.

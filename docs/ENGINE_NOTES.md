@@ -572,7 +572,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   rows with no told split on the ground are set aside): the readings M1 to M6, the trade (the side up at the main fight against the side down, with
   the same comparison on the 60 s before), what followed each call as it fell, like spots and the test on unseen matches. The call is read 20 s in
   (`_main_call`): a change to a split already there first (collapse on it, a defender pulled back, more sent, players brought back; a player who died
-  there is no call, R-571), else his calls of R-551 (`_num_call`). No more matches are trained for either half until the engine is ready (R-570): never propose it again as the next step.
+  there is no call, R-571), else his calls of R-551 (`_num_call`). No more matches are trained for either half until the engine is ready (R-570): never propose it again as the next step. The split's account for the match report (its sentences, round 1): section 24, last item.
 
 ### 24. The kinds that follow: pushes, holds, base res, opening, hand-offs
 - The kinds that follow (R-572), on the branch. The push flagger, flagger pushed, pinned, base res and opening plays carry
@@ -683,6 +683,69 @@ index pointing here. Read the section for a reading before changing it, and keep
   with one line naming every match 3 s or more off the mark. On the set: 81 matches, 3 off as above, 6 returns in 6 matches away from their own
   match's res (something the record does not show brought him back). Nothing reads it: against the read before, the plays and the moments are the
   same and `res_clock` is the one key beside them that differs. The offset itself is round 2's, named on its list.
+- The accounts (round 1 of `docs/PLAN.md`, R-903; the Sentences lane, branch `round1-sentences`, 2026-11-30): a split
+  and its answer, the opening and a push on a flagger put into sentences for the match report, each with the chance of
+  winning before and after. `cases.py accounts <plays file> [f1 | <report id>] [--json <out>]` prints them for the
+  graded games or one match; the exporter calls `cases.accounts(D, M, B)` (its docstring names every field of a
+  record). They read `split_cases`, `push_cases` and `opening_cases` as the reports do and change no play, case or
+  price: after any change here, `cases.py splits`, `pushes`, `opening` and `cards` must print what they printed before
+  (checked on the development set: the same to the byte).
+  A split is one account, told once for both teams, with the chance of the team it is sent against (the answer is
+  theirs): its name, players and clock from the splitting team's first play and the split record; the spot (what
+  `SPLIT_VARS` holds that a player would say); the answer 20 and 40 s in, in his names (R-566, R-569), with the numbers
+  it is read from; the split itself from its record (each stretch by the numbers it had for longest, NPCs of the pit
+  and outside it, Lord damage, deaths on it and among its defenders, how many players it held and for how long,
+  `_held_on`); what followed over the whole map 180 s on; the price line; and its similar spots, each answer at the
+  same position as the flag cards read theirs (`Scenario.read`, by the size on their ground 20 s in). The test on
+  unseen matches (`advice_test` at 180 s, a size at a time) is said only beside a reading, and a gain counts only where
+  the same test on the 60 s before is level. A push team and its defence team (R-487) is no split and has no account.
+  A push on a flagger is told from the pushers' side: who pushed whom, the help sent, what became of the flag against
+  the hall's usual run, what followed. No verdict and no like spots (R-591, R-597); Shadow of Haste runs are set aside
+  (R-456). Its end is the end of that flag's run, as the play has it.
+  The opening is one account a match: the engine's one description (R-520), what stood at 3:00, 5:00 and 8:00, and
+  the first team's chance from 0:00. No verdict (R-608), and nothing is built on "hand it on or keep it" until the
+  Reading lane has read it again.
+  The price line (`_move_parts`, his concern of R-904): the stand-in is a logistic of seven quantities, so between two
+  positions each quantity's share of the change is its step on the model's scale times the one slope that takes the
+  whole step to the whole change; the shares add up to the change exactly, and a run stops if they do not (R-460).
+  `still` is none of its quantities changing; a price near 0 or 100 can hardly move though they did, and that is said
+  apart. On the win model's prices (`--prices model`) there are no parts and no price line.
+  Section 2 of the report, how far the stand-in moved on every split and push of the run: the size of its change 60,
+  90 and 180 s on beside any window of that length of the same matches (`_series_moves`, from the position kept
+  every 10 s); what its moves were made of; and which way it moved by what the moment itself did, with the 60 s
+  before beside it. On the development set (79 counted matches, 411 splits, 183 pushes): 180 s on the middle move is
+  5.4 points over any window, 5.0 on a split and 4.9 on a push, and a split that took and lost nothing moves it 4.8;
+  under one point 17%, 16% and 17%. Flags are in 93% of a split's moves (4.1 points on average), death penalty in
+  78% (4.0), boosts in 35% (2.1), pit NPCs in 54% (1.1). For the team a split is sent against: +3.2 (-0.2 to +6.7,
+  not clear) where the split took a pit NPC in those 180 s, +6.1 (+4.1 to +8.4) where it took none and lost a
+  player, +1.6 (-0.3 to +3.9) where nobody died on it. For the team that pushes: +4.6 (+0.4 to +8.4) where the flag
+  was stopped, -4.0 (-6.8 to -1.7) where it got in less than 30% late. As it reads there: the stand-in does not see
+  a split or a push as such (their windows move it no more than any window does); it prices what happened over the
+  whole map in those seconds, registers a split's deaths and a stopped flag, and does not show a pit NPC taken as a
+  loss to the team that lost it. The full set is read at round 1's checkpoint; none of it is advice.
+  A split as a trade (his reading of 2026-11-30, 14:29, to the question whether a team that loses a pit NPC to a
+  split is on average no worse off: "It does not match my sense of the game in the aspect that it is very
+  generalized. It depends who splits, for how long, who defends"; a split 3 v 2 he expects to take NPCs or kills "at
+  the cost of flags/deaths elsewhere"; for 3 v 3 "a truly optimal split would be one that takes NPCs/kills whilst
+  losing nothing (e.g. flags, boosts, deaths) elsewhere"; his words are tactics line `S42`; no ruling number was
+  taken on this lane's branch, the register being open on other branches). Built as `_trade`, the account's trade
+  line and section 3 of the report, from the side of the team that sends the split, inside the 180 s the chance is
+  read over: the numbers on it 20 s in (nobody on it, up on its defenders, even, outnumbered), what it took and
+  lost on the split, and what each team lost away from it (deaths that are neither the split's nor its
+  defenders', the flag lead, boosts); "took and lost nothing away" is an NPC or a kill with no death away, the flag
+  lead not down `TRADE_FLAGS` (0.35) or more and no more boosts to the other team. On the development set, two or
+  more on their ground: up on its defenders (107 splits, 46 matches) took an NPC or a kill in 57% (a pit NPC in
+  28%), lost one on it in 31%, deaths away 0.83 of its own to 0.93 of theirs, flags +0.05, took and lost nothing
+  away 22%, win points -1.3 (-4.6 to +1.6); even (75, 34): 45% (13%), 16%, 0.55 to 0.79, flags -0.28, 17%, -2.7
+  (-6.0 to +0.2); outnumbered (35, 26): 31%, 40% lost one, +1.5 (-1.7 to +5.7). As it reads there: a split a
+  player up does take more than an even one, as he expects; the cost elsewhere he expects of it does not show on
+  average, and it is the even split that is behind on flags. A description on 79 matches, set level on nothing
+  (who splits, and into what, follows the spot): the full set at the checkpoint, and no verdict is built on it.
+  Claude's drafts, his to overrule: `ACCT_H` 180 s, as the flag cards (60 and 90 s ride along on the record);
+  `MOVE_MIN` 0.05 (a smaller share is not said); `QUIET` one point; `ALONG_MAX` six stretches said one by one; the
+  morale note said short on every account. Not built here (other lanes' files): `accounts` is not yet a report of
+  `tools/golden/families.sh` (to add at the checkpoint: `accounts:accounts:account_cases`, in a group), and the
+  page is the Report lane's. Their words get the round's one pass, and the readability test, at the checkpoint.
 
 ### 25. The Lord push and Lord damage
 - The Lord push and Lord damage (R-632, R-633). Lord damage is gvg.report's to say, everywhere: what decides 28:00 is
