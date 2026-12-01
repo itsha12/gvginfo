@@ -393,14 +393,14 @@ R-880).** Each is read from positions, the replays carrying no object events, an
 matches (the counts above).
 | Hall | The decision | Where it sits | Matches since 6 September |
 |---|---|---|---|
-| Druid's Isle | The vine seed: cap it or not, at the start or later | The opening (R-878); taken up in round 2 (R-924), its specification Opus's (3.8 of `docs/opus/execution-round2-draft.md`) | 124 recorded, 75 counted |
+| Druid's Isle | The vine seed, one decision with four answers: kept home, put on its own circle, put on their circle, capped later (R-928); either team can take either seed, a vine stays up all match (R-930); both costs said as figures (R-929) | The opening (R-878); taken up in round 2 (R-924), specified by Opus (3.8 of `docs/opus/execution-round2-draft.md`), to be checked against the data before it is built | 124 recorded, 75 counted |
 | Burning Isle | Kill the flame sentinels with the majority of the team at the start, or not | The opening (R-878) | none |
 | Warrior's Isle | The repair kits: take one's own home, take it to their trebuchet, push for theirs | The opening and after (R-878) | none |
 | Frozen Isle | Fight for the gate locks, or go back door | The split, its route (R-879: Claude's to settle; a decision, since the levers take players from the fight) | none |
 | Isle of Wurms | Fight for the health shrine or not | With the split decision (R-879) | none |
 | Isle of Jade, Imperial Isle, Druid's Isle | The flag the short way or the long (on Druid's Isle: over the vine bridge once the seed is capped, or the long way) | Execution of the flag run (R-879, R-882, amending R-312) | 108, 25, 124 recorded |
 | Isle of Solitude | The teleporter as a route | The route of a split and of its answer (R-877) | 156 recorded |
-| Isle of Meditation | Cap the top obelisk or not | Taken up in round 2 with the vine seed (R-924, amending R-880; counted with it by Opus, his to overrule); no capture was found there in 40 replays, so whether it can be read is the specification's first check (R-707) | 136 recorded |
+| Isle of Meditation | Cap the top obelisk or not | Taken up in round 2 with the vine seed (R-924, amending R-880). A cap is one line with no price or verdict; a flag dropped there and picked up again is no cap (R-931): two caps in 80 counted matches by his reading (MBP v Dz 0:40, True v Apes 1:27), where "no capture in 40 replays" stood here before. The reading's first check is `other_stand`, which likely takes a put-down there for a cap (R-452) | 136 recorded, 80 counted |
 | Isle of Weeping Stone | Gate control and the collapse through the gate | Object control (R-312, R-315) | 60 recorded |
 
 **The vine seed can be read (found 2026-11-29; notes, section 39).** The vine way does not exist until the seed is

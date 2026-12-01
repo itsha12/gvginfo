@@ -1427,6 +1427,14 @@ index pointing here. Read the section for a reading before changing it, and keep
   Counts on the 75 counted matches (150 bases): by 1:00 at 18, by 1:30 at 21 (21 matches, never both bases), by 5:00 at 47, ever at 65;
   first across is the base's own team at 45, the enemy at 20. As built the engine names the errand a runner away or a split and says
   nothing of the seed (R-878 makes it a decision of the opening). The scratch script is outside the repository (no file is added to `tools/replay_analysis/`).
+- **The vine seed, what Opus's draft of 3.8 found and his answers of 2026-11-30, 22:25 (R-928 to R-931; not yet checked by Fable, R-707; nothing
+  built).** Opus's counts on the 75 counted matches of Druid's Isle, for the Reading lane to check before 3.8 is built: the two seeds are objects in
+  gvg.report's carrier inferences, which the engine does not read; the item above reads a player on the middle third of a Bridge area, and base B's
+  Bridge has its middle 155 from its capping circle, so a player standing on base B's circle reads as on its bridge (the draft reads the third at
+  the base's end instead); of 41 seeds at a circle by 1:30, 12 were a team's own seed taken to the enemy's circle. His answers: a vine stays up all
+  match, either team can take either seed, a dropped seed is no weapon. On Isle of Meditation `Moments.other_stand` ends a flag's life "back from
+  the hall's other flag stand" on a put-down near the obelisk, which likely reads Fun v hook's three drops (0:58, 2:30, 3:45) as caps where he
+  reads none (R-931): to be counted, with how many plays it moves, at step 0 of 3.8.
 
 
 ### 42. A backline monk, told by his bar (R-698)
