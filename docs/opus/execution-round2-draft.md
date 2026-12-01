@@ -255,8 +255,8 @@ to round 3.
   and, once it has left, the seconds each defender who follows it stays away from his main fight. Figures; a fault
   of either kind is said only if it passes the check on unseen matches (R-713). Cut-offs from the data (R-741).
 
-### 3.8 The first-minute errands: Druid's Isle's vine seed, Isle of Meditation's obelisk (R-878, R-880; Opus, 2026-11-30, night)
-Taken up at his answer of 21:46 to grid question (4) for the two halls with an object that have counted matches. They
+### 3.8 The first-minute errands: Druid's Isle's vine seed, Isle of Meditation's obelisk (R-878, R-880, R-924; Opus, 2026-11-30, night)
+Taken up at his answer of 21:46 to grid question (4) (R-924) for the two halls with an object that have counted matches. They
 are decisions of the opening (R-878), read for each team, with the other team's answer as its mirror. Warrior's Isle,
 Frozen Isle, Isle of Wurms and Burning Isle wait for their matches (REDESIGN.md, What waits 6). The flag's way on
 Druid's Isle stays execution (3.3; R-879, R-882), and rests on this section's seed state.
