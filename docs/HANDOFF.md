@@ -18,6 +18,10 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
 - **Waits on him:** his marks on the five; the grid's question (2), which he answers later: what happened at five
   moves of the chance of winning that no moment covers (One v Crew 1:00, 10:30, 11:20; One v ohno 5:30 to 6:10 and
   10:00 to 10:40; detail in `docs/opus/round1-checkpoint.md`).
+- **Asked 1 December (Opus): the two prices side by side now?** The families are priced by the stand-in alone (R-904);
+  the win model's prices were last set beside them at the rebuild (521 matches: stand-in 14 better, 1 worse; win
+  model 11 better, 1 worse). R-904 runs them again "on the first big batch": this batch took in 636. Opus recommends
+  one run now (GitHub, no play moves), the two shown side by side.
 - Filed at his word of 1 December: R-937 (each cap of the top obelisk is one line for now, a decision later).
   Python 3.12.10 is on this computer for his account (winget), the batch's packages in the Reading worktree's `.venv`.
 - Branches: 13 deleted at his word (1 December); none of the old list is left.
