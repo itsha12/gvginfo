@@ -3,7 +3,7 @@
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
 ## 2026-12-01 (Fable, Reading lane, the same Claude Code session): three failed Train batches, their fixes, the batch landed
-- The Train batch failed four times and committed nothing each time (46577496690; 46644371210, `prepare`, memory; 46665843331, `part`, a henchman game; and the one between). Each stop and its fix: ENGINE_NOTES.md 38, last items.
+- The Train batch failed three times here and committed nothing each time (46577496690 and 46644371210 in `prepare`, memory; 46665843331 in `part`, a henchman game). Each stop and its fix: ENGINE_NOTES.md 38, last items.
 - Memory fixes, no play moved: the win model's tables read one at a time (625d890); the fight-state predictions no longer built twice, the deaths model's jobs made one at a time (26cf98c); a memory watch beside `prepare`, `part` and `finish` (`tools/golden/memwatch.sh`).
 - `batch-henchman-values` (d92859c, at Denning's word): the event-layer values leave out the games with a henchman (R-477); the read of fetched matches reads what a batch takes in, henchman games through their two steps, with the win model's table as a step (549 matches clean, 46672972828).
 - Denning's standing yes (in `docs/WORKFLOW.md`): a fix of memory or time alone which moves no play may be merged and the batch run again without asking him.
