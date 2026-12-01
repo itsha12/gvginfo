@@ -507,6 +507,8 @@ body.rp-clean .rp-lone-d > summary h3::after, body.rp-clean .rp-rest { display: 
 /* Team report, prototype (R-912): the base res cycle as its skeleton */
 .tr-tag { font: 500 .7rem/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--muted); color: var(--muted); padding: .15rem .35rem; vertical-align: middle; }
 .tr-note { max-width: 110ch; }
+.rp-okb { color: var(--good); }
+.tr-r3 { color: var(--muted); font-style: italic; }   /* round 3's places in a decision: the result at Time X, the usual result of the same call, Time X */
 .tr-wrap { overflow-x: auto; max-width: 1700px; }
 .tr-glance { border-collapse: collapse; font-size: .85rem; }
 .tr-glance th, .tr-glance td { border-top: 1px solid var(--line); padding: .3rem .6rem; text-align: center; white-space: nowrap; }
