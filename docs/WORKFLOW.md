@@ -42,6 +42,24 @@ anything is built on it (round 2's draft was built on one replay).
   is archived; the next job gets a fresh session. The repository is already checked out: no session clones it.
 - HANDOFF.md holds one "Next" line per lane, so a new session needs no other brief.
 
+## Tokens and time (his word, 1 December)
+- Parallel by default: whenever a step does not need an earlier step's result, it starts now, in its own lane
+  session or as a GitHub run beside the one already going (the read of fetched matches ran beside round 1's trial).
+  A session that has started a run ends its turn instead of waiting; the coordinator lines up the next job while
+  the run goes.
+- Short sessions: the coordinator tells him, unasked, when a session (itself included) passes about 100k tokens or
+  has finished its one job, and restarts or archives it once its state is on GitHub. Finished lane sessions are
+  archived, not kept open.
+- The cheapest model that fits the job: Fable only for engine judgement; mechanical runs, reads and pages on Opus or
+  cheaper. A session's model is set when it starts, not switched after its first turn.
+
+## Keeping him oriented
+- Every coordinator reply ends with the same four lines: **On GitHub** (what is saved), **Running** (sessions and
+  runs, with what each waits for), **Waiting on you** (numbered, each with a recommendation, or "nothing"), **Next**
+  (what happens next and who starts it). He should never have to ask where things stand.
+- Sessions are named after their lane and job, so the sidebar reads as the state; only the coordinator talks with
+  him about the plan, and the lane sessions report to the coordinator.
+
 ## Saved, and what waits on Denning
 - Saved means on GitHub, confirmed with `git ls-remote` (CLAUDE.md). A session ends every turn with what is on
   GitHub, what is running, and every question for him set out in full (R-329), also written under HANDOFF's "Open
