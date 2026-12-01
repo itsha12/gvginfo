@@ -265,20 +265,23 @@ ones that have crossed it, with what the data says; he does not have to remember
    already up is a flag-in-hand decision) and a double run from the side of the team that sends its second runner.
    About 220 cases on 2026-11-20, fewer with the line at 6 September (R-864). The line: the first new training
    batches are in, and the scenario's held-out test has 30 cases on each side (`cases.MIN_PLAYS`), so that it no longer
-   reads "too few to call". Then the card is written and put to him as the other flag cards were.
+   reads "too few to call". Then the card is written and put to him as the other flag cards were. (R-957: the
+   line becomes R-945's limit on how far a like spot may be; the cards are written once, in round 3.)
 2. **The kinds of missed chance and good play that fail their check** (R-848): an interrupt ready on their monks and
    none landed; a strip before a burst; spell immunity on the target; too deep and a monk following (R-834); Aegis
    already on him as the first skill lands (the second trial, at R-861's 300). Each is read again on every full run
    (`cases.py attempts`, `cases.py positions`). The line: family 4's bundle, where each one that passes on unseen
    matches is built; one that passes on two runs before then is brought to him at once.
 3. **An even main fight of 6 v 6 or fewer** had no execution row (R-868): taken up, round 2 (R-914).
-4. **The decision to split at all, stages 2 to 4** (section 27 of the notes): more trained matches.
-5. **Run again's gain on unseen matches** (R-856): set out to him spot by spot when the rebuild is read with him.
+4. **The decision to split at all, stages 2 to 4** (section 27 of the notes): round 4, with the game plan (R-955).
+5. **Run again's gain on unseen matches** (R-856): overtaken by its worked example (R-957, R-950).
 6. **The halls with an object and no match since 6 September** (Warrior's Isle, Isle of Wurms, Frozen Isle, Burning
    Isle: R-878, R-879): their matches are counted at every batch's report; a hall is taken up at 30 counted matches.
-7. **Death penalty as context or execution of a spike** (R-875): with family 4, put to him again then. (The obelisk
+7. **Death penalty as context or execution of a spike** (R-875): taken up with the checks of the price (R-957, R-946). (The obelisk
    on Isle of Meditation, R-880, no longer waits: round 2, R-924.)
-8. **Discovery on the families** (R-894). The old Discovery tested every variable of a catalogue against the old node
+8. **Discovery on the families** (R-894): folded into his model of the report (R-957), no longer built apart: a
+   variable tried as one more thing matched on is R-945's measured weights, and as one more execution measure
+   R-947's check; item 12 follows it there. As it stood: The old Discovery tested every variable of a catalogue against the old node
    models and went with them. It is built again on what the engine is now: a catalogue of variables from the replay
    and the file beside it, each tried as one more thing the nearest cases are matched on (does a family's held-out test
    read better with it) and as one more execution measure (does it go with kills or deaths on matches drawn again),

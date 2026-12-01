@@ -33,11 +33,11 @@ shortest road to a fuller report, and it comes before any new reading.
 The table shows what is read of each part's decisions. Execution, for each team and each part, is in the coverage
 grid (section 12), checked at every round's start (R-913).
 
-**What "advice" is in a report.** Two things, kept apart:
-- *What happened:* the chance of winning before and after each key moment. Always shown; it needs no more matches.
-- *The alternative:* in like spots across every counted match, the call that did better on average. Shown only where
-  the test on unseen matches shows a gain for that kind of spot (the rule as it stands). Where it does not, the report
-  says what the team did and what it cost, and gives no verdict.
+**What a report says of a decision** (R-944, R-956; replaced on 2026-12-01). *What happened:* the chance of winning
+before and after each key moment, always shown. *From round 3:* the team's result at that kind's measured time set
+against the usual result of the same call in like spots, then either team's faults; the usual result is printed
+only where the gate holds for that kind (does the usual result of a call hold on unseen matches: how far off, which
+way) and like spots lie within the limit (R-945). Until round 3 a report says what the team did and what it cost.
 
 ## 2. Work goes in rounds
 A round is one bundle of changes, one checkpoint and one marking. It replaces the loop of a question, a ruling, a
@@ -165,7 +165,10 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
   aggressiveness a team gave away on its own Lord, and Blind or Blurred Vision on a Lord's attackers, R-917), the
   base res, and the main fight while a split is out; from records the engine keeps already (R-916): the measures of
   each play as the team report's figures, and spikes saved, each team.
-- Report: the team report (R-912) for the whole game, each team apart, with his marking on it.
+- Report: the team report (R-912) for the whole game, each team apart, with his marking on it. The form of a
+  decision and the overall layout stay as they are now; the content may change (R-954): Execution and Figures in
+  full; a decision says what the team did and the chance before and after, with the time read at printed, no new
+  words of right or wrong, room left for round 3's result, usual result and time; decision lines not for marking.
 - Three checks added on 2026-12-01 (R-952), each reading stored data and moving no play: Time X, the measured time
   each kind of decision takes to show on the chance of winning, first (R-943; Sentences, `cases.py times`); the
   checks of the price (calibration by stage and strength gap, lag, missing inputs: R-946; Reading); whether the
@@ -174,20 +177,22 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
 - Checkpoint: trial, merge, Train batch, five team reports for him to mark; with them the three checks' figures
   and a few of the largest moments with no fault found (R-947).
 
-**Round 3: his model of the match report, and the reading of the game plan.** The headline (R-952), put to him once
-the worked examples are approved (R-950): the join of a decision with its faults, so that a report says the team's
-result against the usual result of its own call and lists either team's faults (R-944); the ledger that gives every
-win point once (R-948); Time Y for each kind of execution event (R-943); measured weights and a distance limit for
-like spots (R-945); the switch of the price to the win model if round 2's checks support it and he says so (R-946).
-Then the game plan: which plan each team is on (fight at main, the split game, a turtle, the
-play for 28:00) and when it changes, built on the small set after counting that set's games of each plan on each hall.
-With it (R-916): energy as an input to decisions, the pusher's time away from his team, a flag dropped, left lying
-or returned, the team that bases coming out together or one at a time, and what round 2 did not finish of its last items.
-And (R-923): positioning to play defensively (a runner or monk who could have stood in range and did not), and a
-runner dropping the flag to answer a split.
+**Round 3: his model of the match report, alone** (R-955), put to him once the worked examples are approved
+(R-950), in this order: the price decided at round 2's checkpoint (R-946); Time X and Time Y read again on it
+(R-943); like spots' measured weights and distance limit (R-945); the gate (R-956); the join of a decision with its
+faults (R-944); the ledger (R-948); the cards and the advice list written once, from those (R-959); the split spots
+read again (R-953). Folded in (R-957): Discovery (the weights and R-947's check), the held flag cards' line (the
+limit), death penalty (the price checks), and the numbers moments, a team held in its base and the boost as
+execution events with a Time Y.
 
-**Round 4: the game plan in the report.** Advice on a plan only where the matches allow it. The held flag cards and
-Discovery's design are taken up if their lines under "What waits" have been crossed.
+**Round 4: the reading of the game plan, and the decision to split at all** (R-955). Which plan each team is on
+(fight at main, the split game, a turtle, the play for 28:00) and when it changes, built on the small set after
+counting that set's games of each plan on each hall. Listed with it before, and not placed by him since (Claude's
+reading: they go with it unless the model needs one sooner): the pusher's time away from his team, a flag dropped,
+left lying or returned, the team that bases coming out together or one at a time, what round 2 did not finish of
+its last items (R-916); positioning to play defensively and a runner dropping the flag to answer a split (R-923).
+
+**Round 5: the game plan in the report.** Advice on a plan only where the matches allow it.
 
 After the report holds every part: the query tool (`ask.py`) is rewired to the engine (R-845).
 
@@ -279,6 +284,12 @@ the two halls with matches stored.
 | Aggressiveness: enchantments and weapon spells on a team's own Lord (50 each, 300 under Entourage, R-634); Blind or Blurred Vision on the players attacking a Lord (a miss counts 30; R-917) | n/a | in the score; said nowhere | the defence that Blinds a Lord's attackers; the team that leaves it on them | aggressiveness | round 2 (R-916: Sentences) |
 | The game plan | round 3 | n/a | each team's own plan | win points | rounds 3 and 4 |
 | Each team's decisions and execution together | n/a | n/a | n/a | | round 2: the team report (R-912) |
+
+**Amended on 2026-12-01 (R-958):** the grid stays the list of kinds, each row with four states (its time measured, X
+or Y; its worked example approved; its usual result printable; its faults joined), a row done when it has all four.
+Its count at a checkpoint becomes the ledger, in win points (a first one at round 2's checkpoint, counted from the
+run: the movement of the chance of winning inside one moment's window, inside more than one, inside none), and
+question (2) below is replaced by the ledger's largest "not explained" items. The table's rounds are as R-955 has them.
 
 **How the grid is checked** (R-919, amending R-913's one question, which he found too vague). At a round's start,
 four questions, each with its material in the chat: (1) the moments he added on the last round's reports as left

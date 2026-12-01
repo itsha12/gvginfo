@@ -533,7 +533,7 @@ energy, degen, execution; the last section says where every ruling no other page
   plays or more out of 15 matches or more; under that, and where the range includes no difference, the verdict is
   "no clear difference" (R-538; REDESIGN.md "Verdict rules").
 
-### The match report's model (R-943 to R-952; his words of 2026-12-01)
+### The match report's model (R-943 to R-959; his words of 2026-12-01)
 - A match starts at a chance of winning set by the builds, the line-up and the hall. Each kind of decision has its
   own Time X, the measured time that kind takes to show on the chance of winning; each kind of execution event (a
   death, a failed spike and the rest) has its own Time Y, measured the same way. Both are read from the chance of
@@ -544,8 +544,13 @@ energy, degen, execution; the last section says where every ruling no other page
   making decision Y usually resulted in +10% WR", then the faults of either team in the window up to Time X. The
   same call usually gains and this team lost: the right call badly executed. It usually loses: the wrong call. It
   usually loses and this team gained: the wrong call and the other team's poor execution. No label of these is
-  needed. Worse than usual with no fault found is said plainly. The test on unseen matches is a gate behind the
-  sentence, not what the report says (R-944). *Not built:* round 3 (R-952).
+  needed. Worse than usual with no fault found is said plainly (R-944). The gate behind the sentence asks whether
+  the usual result of a call holds on unseen matches, how far off and which way (R-956). *Not built:* round 3,
+  which is the model alone, in order: the price, the times read again on it, the weights and limit, the gate, the
+  join, the ledger, the cards and advice list written once, the split spots read again (R-955, R-953, R-959).
+- The numbers moments, a team held in its base and the boost are execution events with a Time Y, not decision
+  cards; Discovery is folded into the weights and the faults-against-gap check (R-957).
+- Round 2's team report keeps the form of a decision and the overall layout it has; its content may change (R-954).
 - Like spots: weights measured for each kind of decision (snares matter for the answer to a run, little for push or
   backup flag after a wipe) and a limit on how far a like case may be, "no like spots" said beyond it; both checked
   on his marked cards before use (R-945, amending R-544's equal weights). *Not built:* round 3.
@@ -558,7 +563,8 @@ energy, degen, execution; the last section says where every ruling no other page
 - Whether the faults found explain the gap between a result and the usual one is tested for each kind of moment;
   a few of the largest moments with no fault found are shown to him at each checkpoint (R-947).
 - A ledger gives every win point from the starting chance to the end once, to a decision, to execution or to "not
-  explained"; overlapping windows are not counted twice (R-948). *Not built:* round 3.
+  explained"; overlapping windows are not counted twice (R-948). *Not built:* round 3. The coverage grid's count
+  at a checkpoint becomes the ledger, and each of its rows has four states (R-958; `docs/PLAN.md`, 12).
 - One worked example for each kind of moment is approved by him before more of the model is built (R-950).
 
 ## The numbers advantage (not a decision family of its own: R-557)
