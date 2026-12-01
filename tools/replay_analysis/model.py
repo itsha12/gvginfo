@@ -34,12 +34,18 @@ and with a black-box model (gradient boosting) on the same data, so the cost of 
 Usage:  python3 model.py fit [--matches FILE]        fit on the matches in data/model/batches.json (or a list file)
         python3 model.py explain <report id> <m:ss>  breakdown of both teams' win chance at that moment, from a model
                                                      fitted without that match (it never saw the result)
+        python3 model.py checks --price "<name>=<series file>" [--price ...] [--tables <folder>] [--exact] [--json <out>]
+                                                     the price review's checks of every price given, one table (notes 45)
+        python3 model.py standin-series <plays file> <out.json.gz>     the stand-in's chance every 5 s, for the checks
+        python3 model.py candidates <out folder> [--price "the stand-in=<file>"] [--only "<name>,<name>"] [--tables <folder>] [--first N]
+                                                     the price review's candidates fitted held out, written as prices and
+                                                     put through the checks (on GitHub at a checkpoint, never in a chat)
 In code: WPModel.load_or_fit(); wp.explain(row) -> (win chance, [(term, points), ...])."""
 import collections, itertools, json, math, os, subprocess, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
 from common import REPO
-from features import VARIABLES, CANDIDATES, DESCRIPTIONS
+from features import VARIABLES, CANDIDATES, PRICE_CANDIDATES, DESCRIPTIONS
 
 MODEL_DIR = os.path.join(REPO, "data", "model")
 CORR = os.path.join(REPO, "data", "model_corrections.json")
@@ -61,7 +67,7 @@ def strength_score(X):
 
 def terms_for(n_matches, names=NAMES):
     """The variables the model may use at this many matches (strength is the baseline, not a term)."""
-    out = [n for n in names if n != "strength_gap" and (n in NAMES or n in {c for c, _, _ in CANDIDATES})]
+    out = [n for n in names if n != "strength_gap" and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES})]
     if n_matches < STAGES["build_variables"]: out = [n for n in out if n not in STATIC]
     return out
 
@@ -189,8 +195,10 @@ def _say_once(msg):
     if msg not in _SAID: _SAID.add(msg); print(msg, file=sys.stderr)
 
 
+_JOB_PAIRS = None            # the pairs of the fit in hand, where a job names them (a candidate of the price review: `_variant_fold`)
 def steady_choice():
     """The pairs that passed on both halves of the matches ([[a, b], ...]), or None where no choice has been made yet."""
+    if _JOB_PAIRS is not None: return [tuple(p) for p in _JOB_PAIRS]
     try: ch = json.load(open(CAPS)).get("steady_pairs")
     except (OSError, ValueError): return None
     return None if ch is None else [tuple(p) for p in ch["pairs"]]
@@ -428,6 +436,18 @@ def calibrate(ids):
             band = next(i for i, (lo, hi) in enumerate(CAL_BANDS) if lo <= mi < hi)
             b = min(max(i for i, e in enumerate(CAL_EDGES[:-1]) if p >= e), len(CAL_EDGES) - 2)
             c = cells[(band, b)]; c["n"] += 1; c["raw"] += p; c["won"] += int(r["won"]) * 100; c["matches"].add(rid)
+    out = _cal_bands(cells)
+    json.dump({"about": "Win-chance calibration by minute (model.py calibrate): held-out predictions on every training match "
+               "against how often those teams won; per band, pooled cells joined by straight lines between their middles "
+               "('knots': model's chance -> calibrated), blended by minute between band middles. 'cells' is the check table.",
+               "matches": len(ids), "bands": out}, open(CALIB, "w"), indent=1)
+    global _CAL
+    _CAL = None
+    return out
+
+
+def _cal_bands(cells):
+    """The calibration's bands from its cells ({(minute band, chance cell): n, raw, won, matches}): see `calibrate`."""
     out = []
     for band, (lo, hi) in enumerate(CAL_BANDS):
         rows = []
@@ -448,12 +468,6 @@ def calibrate(ids):
             r["calibrated"] = round(_interp(knots, r["_x"]), 1)
             for k in ("_w", "_v", "_x"): r.pop(k)
         out.append({"minutes": [lo, hi if hi < 99 else None], "middle": (lo + min(hi, 26)) / 2, "knots": knots, "cells": rows})
-    json.dump({"about": "Win-chance calibration by minute (model.py calibrate): held-out predictions on every training match "
-               "against how often those teams won; per band, pooled cells joined by straight lines between their middles "
-               "('knots': model's chance -> calibrated), blended by minute between band middles. 'cells' is the check table.",
-               "matches": len(ids), "bands": out}, open(CALIB, "w"), indent=1)
-    global _CAL
-    _CAL = None
     return out
 
 
@@ -485,9 +499,10 @@ def calib_key():
     return hashlib.sha1(json.dumps(_cal_table(), sort_keys=True).encode()).hexdigest()[:8]
 
 
-def calibrated(p, minute):
-    """A raw win chance (0..100) through the calibration: each neighbouring band's line, blended by minute."""
-    bands = _cal_table()
+def calibrated(p, minute, bands=None):
+    """A raw win chance (0..100) through the calibration: each neighbouring band's line, blended by minute. `bands`: a calibration other than the one
+    in force (a candidate's own, `candidates`)."""
+    if bands is None: bands = _cal_table()
     if not bands: return p
     mids = [b["middle"] for b in bands]
     if minute <= mids[0]: return round(_interp(bands[0]["knots"], p), 2)
@@ -690,9 +705,433 @@ def fit_and_save(ids, batch):
     return model, WPModel(ebm, use), df, held, X, y
 
 
+# ---- the price review: the checks of a price, as one command (R-946, R-963, R-964; docs/engine_notes/45-price-review.md)
+# A price is a chance of winning for each team every 5 s of every match: the win model's held-out series (`cases.py winmodel-series`), the stand-in's
+# (`model.py standin-series`), a candidate's (`model.py candidates`). `model.py checks` puts every price it is given through the same checks on the same
+# matches and prints one table, the calibration by stage and strength gap, and the held-out test against the stand-in. Nothing here fits the win model.
+REVIEW_COLS = ("t", "won", "strength_gap", "alive_diff", "res_in", "morale_diff", "stand", "boost_clock", "fight_state", "knights_diff", "archers_diff")
+END_S = 1680                 # 28:00: a match is over by then; rows after it (all eight of one team read as dead) are not a position
+STEP_S = 5                   # a table row, and a reading of a price, every 5 s
+STAGES_MIN = ((0, 5), (5, 10), (10, 18), (18, 24), (24, 28))
+GAP_BANDS = ((0, 100, "under 100"), (100, 250, "100 to 250"), (250, 1e9, "250 or more"))
+REVIEW_DRAWS = 300           # matches drawn again this many times for a 90% range
+STAND_IN = "the stand-in"
+
+
+def load_series(path):
+    """A price from its file: {report id: {team: [chance % every 5 s, None where it has no reading]}}."""
+    import gzip
+    with (gzip.open(path, "rt") if path.endswith(".gz") else open(path)) as fh: d = json.load(fh)
+    if d.get("step") != STEP_S or not d.get("matches"): raise ValueError(f"{path} holds no chance of winning every {STEP_S} s (R-460)")
+    return d["matches"]
+
+
+def standin_series(plays, out):
+    """`model.py standin-series <plays file> <out.json.gz>`: the stand-in's chance of winning for every match of a plays file, each team, on the win
+    model's 5 s grid, so both prices go through the same checks. The stand-in's own fit and position (cases.prices, the position kept every 10 s and
+    at each death: `cases.py winchance`), fitted without the match's group; a reading holds until the next; the other team's chance is 100 less it
+    (the stand-in is mirrored by its build). No flag lead read: no reading (None), never a nought."""
+    import bisect, gzip, cases
+    D, M = cases.load(plays); B, _ = cases.prices(D, M)
+    res = {}
+    for rid, fc in D["flag_cost"].items():
+        S = fc.get("series")
+        if S is None: raise ValueError("the plays file carries no position series: run moments.py all again on this engine (R-460)")
+        if rid not in M: continue
+        m = M[rid]; beta, gap = B[m["fold"]], m["gap"][S["team"]]
+        other = next(t for t in m["teams"] if t != S["team"])
+        secs = [r[0] for r in S["rows"]]
+        def p_of(r):
+            if r[1] is None: return None
+            lord = (r[8] - r[9]) if r[8] is not None and r[9] is not None else 0.0
+            aggr = (r[10] - r[11]) if r[10] is not None and r[11] is not None else 0.0
+            return 100 * cases.chance(beta, [gap, r[1], r[2] - r[3], r[4] - r[5], r[7] - r[6], lord, aggr])      # as `cases.winchance` reads a row
+        own = [p_of(S["rows"][max(0, bisect.bisect_right(secs, t) - 1)]) for t in range(0, int(secs[-1]) + 1, STEP_S)] if secs else []
+        res[rid] = {S["team"]: [None if p is None else round(p, 2) for p in own], other: [None if p is None else round(100 - p, 2) for p in own]}
+    with gzip.open(out, "wt") as fh:
+        json.dump({"about": "The stand-in's chance of winning (%; the price of a position, cases.py section 1, fitted without the match's group) for every match of a "
+                   "plays file, each team, every 5 s from 0:00: model.py standin-series. Read by `model.py checks`.", "step": STEP_S, "matches": res}, fh, separators=(",", ":"))
+    print(f"the stand-in's chance every {STEP_S} s: {len(res)} matches: {out}")
+    return res
+
+
+def review_tables(ids, tables=None):
+    """Each match's table as arrays, to 28:00: {report id: [(team, {column: array})]}, and the matches left out with why. `tables`: a folder of
+    stored tables (`<key>_<report id>.json.gz`, as a Train batch's prepared state holds them) read in the cache's place."""
+    import gzip, glob
+    files = {}
+    if tables:
+        for f in glob.glob(os.path.join(tables, "**", "*.json.gz"), recursive=True): files[os.path.basename(f)[:-8].split("_", 1)[-1]] = f
+    out, left = {}, collections.Counter()
+    for rid in ids:
+        if tables:
+            if rid not in files: left["no stored table"] += 1; continue
+            with gzip.open(files[rid], "rt") as fh: tab = json.load(fh)
+        else: tab = match_table(rid, keep=False)
+        by = collections.defaultdict(list)
+        for r in tab:
+            if r["t"] < END_S: by[r["team"]].append(r)
+        if len(by) != 2: left["not two teams"] += 1; continue
+        if any(rows[0]["won"] is None for rows in by.values()): left["no winner recorded"] += 1; continue
+        out[rid] = []
+        for tm, rows in by.items():
+            rows.sort(key=lambda r: r["t"])
+            if [r["t"] for r in rows] != list(range(0, STEP_S * len(rows), STEP_S)): raise ValueError(f"{rid}: the table is not one row every {STEP_S} s (R-460)")
+            out[rid].append((tm, {c: np.array([np.nan if r.get(c) is None else float(r[c]) for r in rows]) for c in REVIEW_COLS}))
+    return out, left
+
+
+def mirrored(a, b):
+    """Two teams' chances made to add to 100: each side's log odds less the other's, halved (the two readings of one position, averaged)."""
+    la, lb = (np.log(np.clip(x, 0.01, 99.99) / (100 - np.clip(x, 0.01, 99.99))) for x in (a, b))
+    p = 100 / (1 + np.exp(-(la - lb) / 2))
+    return p, 100 - p
+
+
+def _range(k, said, won):
+    """Said, won and the gap (won less said, points) over readings (match index, chance %, won), with a 90% range from drawing matches again."""
+    k, said, won = np.asarray(k), np.asarray(said, float), np.asarray(won, float)
+    ok = np.isfinite(said); k, said, won = k[ok], said[ok], won[ok]
+    if not len(k): return None
+    ids, inv = np.unique(k, return_inverse=True)
+    n = np.bincount(inv).astype(float); sp = np.bincount(inv, said); sw = np.bincount(inv, won)
+    pick = np.random.default_rng(7).integers(0, len(ids), (REVIEW_DRAWS, len(ids)))
+    d = 100 * sw[pick].sum(1) / n[pick].sum(1) - sp[pick].sum(1) / n[pick].sum(1)
+    return {"readings": int(len(k)), "matches": int(len(ids)), "said": float(said.mean()), "won": float(100 * won.mean()),
+            "gap": float(100 * won.mean() - said.mean()), "lo": float(np.percentile(d, 5)), "hi": float(np.percentile(d, 95))}
+
+
+def _gap(r, short=False):
+    if r is None: return "none"
+    s = f"{r['gap']:+.1f} ({r['lo']:+.1f} to {r['hi']:+.1f})"
+    return s if short else f"said {r['said']:.1f}, won {r['won']:.1f}: gap {s}; {r['matches']} matches"
+
+
+def review_events(T):
+    """What the checks read off the tables alone, once for every price: `T` = [(match index, 0 or 1 for the team's place, report id, team, columns)]."""
+    E = {"tick": [], "land": [0, 0], "death": [], "up10": [], "down": [], "flicker": [], "jump60": [0, 0, 0]}
+    for q, (k, j, rid, tm, x) in enumerate(T):
+        st, bc, mo, al, ri, fs = x["stand"], x["boost_clock"], x["morale_diff"], x["alive_diff"], x["res_in"], x["fight_state"]
+        n = len(st)
+        for i in range(13, n - 13):
+            if st[i-1] == 1 and 0 < bc[i-1] <= 10 and st[i] == 1 and bc[i] >= 100: E["tick"].append((q, i, mo[i] - mo[i-1], mo[i-1]))      # own boost landed, the stand held through
+            if st[i] == 1 and 25 < bc[i] <= 30:
+                E["land"][1] += 1; E["land"][0] += any(st[u-1] == 1 and st[u] == 1 and bc[u] >= 100 and bc[u-1] <= 10 for u in range(i + 1, min(i + 9, n)))
+        for i in range(1, n - 13):
+            s = al[i] - al[i-1]
+            if abs(s) != 1 or ri[i] > ri[i-1] or ri[i] < 20: continue           # one more or one fewer alive, 20 s+ before the base res
+            if j == 0:
+                back = next((u - i for u in range(i + 1, i + 13) if ri[u] < ri[i] and (al[u] - al[i-1]) * s <= 0 and not ri[u] > ri[u-1]), None)
+                wrap = next((u - i for u in range(i + 1, i + 13) if ri[u] > ri[u-1]), 99)
+                if back is not None and back >= wrap: back = None
+                E["death"].append((q, i, -s, back))                             # -s: +1 where the team that lost the player is this one
+            if s == -1:
+                up = next((u for u in range(i + 1, i + 3) if ri[u] < ri[i] and al[u] >= al[i-1]), None)
+                if up: E["up10"] += [(q, u) for u in range(up, min(up + 12, n)) if ri[u] <= ri[up]]
+                elif all(al[u] < al[i-1] for u in range(i, i + 5)): E["down"] += [(q, u) for u in range(i, i + 5)]
+        if j == 0:
+            same = lambda i: all(x[c][i-1] == x[c][i] == x[c][i+1] for c in ("alive_diff", "morale_diff", "stand", "knights_diff", "archers_diff"))
+            E["flicker"] += [(q, i) for i in range(1, n - 1) if abs(fs[i] - fs[i-1]) >= 0.3 and abs(fs[i+1] - fs[i-1]) <= 0.1 and same(i)]
+    return E
+
+
+def review_checks(T, P, E, exact=False):
+    """The checks of one price, in the order of the table: {check: what the data says}. `P`: the price's chance for each entry of T. `exact`: every
+    move read over one reading (5 s), as the first pass read the win model; otherwise over two (10 s), since the stand-in is kept every 10 s and
+    shows a death, a res or a boost up to one reading late."""
+    L = 0 if exact else 1; S = 1 + L
+    won = [x["won"][0] for _, _, _, _, x in T]
+    out = {}
+    # symmetry
+    off = np.concatenate([np.abs(P[q] + P[q + 1] - 100) for q in range(0, len(T), 2)]); off = off[np.isfinite(off)]
+    out["Symmetry"] = f"off 100 by 3+ in {100 * np.mean(off >= 3):.1f}% of readings, by 5+ in {100 * np.mean(off >= 5):.1f}%"
+    # jumps and lag (the first team of each match: the second is its mirror or near it)
+    big = und = steps = 0; d1, d2, after = [], [], []
+    for q in range(0, len(T), 2):
+        p = P[q]
+        for i in range(0, len(p) - S, S):
+            d = p[i + S] - p[i]
+            if not np.isfinite(d): continue
+            steps += 1
+            if abs(d) >= 8:
+                big += 1; w = p[i + S + 1:i + S + 4] - p[i + S]
+                und += bool(len(w)) and np.nanmin(w * np.sign(d), initial=0) <= -0.7 * abs(d)
+        for i in range(6, len(p) - 6, 6):
+            a, b = p[i] - p[i-6], p[i+6] - p[i]
+            if np.isfinite(a) and np.isfinite(b):
+                d1.append(a); d2.append(b)
+                if abs(a) >= 15: after.append((abs(a), np.sign(a) * b))
+    out["Jumps"] = f"{big:,} steps of 8+ points in {STEP_S * S} s ({100 * big / max(steps, 1):.1f}% of steps); {100 * und / max(big, 1):.0f}% undone by 70%+ within 15 s"
+    A = np.array(after) if after else np.zeros((0, 2))
+    out["Lag"] = (f"a 30 s move against the next 30 s: correlation {np.corrcoef(d1, d2)[0, 1]:+.3f}; after a move of 15+ in 30 s ({len(A):,}) the next 30 s "
+                  f"goes on by {A[:, 1].mean():+.1f} of {A[:, 0].mean():.1f}" if len(A) else "no move of 15+")
+    # a boost coming
+    def cal(mask_of, late=None):
+        k, s, w = [], [], []
+        for q, (kk, j, rid, tm, x) in enumerate(T):
+            m = mask_of(x)
+            if m.any(): k.append(np.full(int(m.sum()), kk)); s.append(P[q][m]); w.append(np.full(int(m.sum()), won[q]))
+        return _range(np.concatenate(k), np.concatenate(s), np.concatenate(w)) if k else None
+    bc = lambda a, b: (lambda x: (x["stand"] == 1) & (x["boost_clock"] > a) & (x["boost_clock"] <= b))
+    out["A boost coming"] = "; ".join(f"own boost {a} to {b} s away: gap {_gap(cal(bc(a, b)), True)}" for a, b in ((60, 120), (30, 60), (0, 30))) + \
+                            f". With 25 to 30 s left the boost lands in {100 * E['land'][0] / max(E['land'][1], 1):.0f}%"
+    # a boost landing
+    tk = [(q, i, dm, m0) for q, i, dm, m0 in E["tick"] if np.isfinite(P[q][i-1]) and np.isfinite(P[q][i + L])]
+    stp = np.array([P[q][i + L] - P[q][i-1] for q, i, _, _ in tk]); dm = np.array([t[2] for t in tk]); m0 = np.array([t[3] for t in tk])
+    pre = np.array([P[q][i-1] - P[q][i-7] for q, i, _, _ in tk]); post = np.array([P[q][i + 12] - P[q][i + 1 + L] for q, i, _, _ in tk])
+    f = lambda m: f"{np.nanmean(stp[m]):+.1f} ({int(m.sum())})" if m.any() else "none"
+    out["A boost landing"] = (f"step at the tick: {f(dm >= 60)} where no boost was held before; {f((dm >= 60) & (np.abs(m0) <= 15))} of those about even on morale, "
+                              f"{f((dm >= 60) & (m0 < -15))} behind, {f((dm >= 60) & (m0 > 15))} ahead; {f(dm < 60)} where the team was boosted already. The 30 s before "
+                              f"{np.nanmean(pre[dm >= 60]) if (dm >= 60).any() else 0:+.1f}, the 55 s after {np.nanmean(post[dm >= 60]) if (dm >= 60).any() else 0:+.1f}")
+    # a death, then a res
+    dv = [(q, i, sg, back) for q, i, sg, back in E["death"] if np.isfinite(P[q][i-1]) and np.isfinite(P[q][i + L])]
+    back = np.array([np.nan if b is None else b for _, _, _, b in dv]); at = np.array([sg * (P[q][i + L] - P[q][i-1]) for q, i, sg, _ in dv])
+    up = np.array([sg * (P[q][i + int(b) + L] - P[q][i-1]) if b is not None and b <= 2 else np.nan for q, i, sg, b in dv])
+    q10 = back <= 2
+    r_up = _range([T[q][0] for q, _ in E["up10"]], [P[q][u] for q, u in E["up10"]], [won[q] for q, _ in E["up10"]]) if E["up10"] else None
+    out["A death, then a res"] = (f"{len(dv):,} deaths read 20 s+ before the base res: up within 10 s {100 * np.mean(q10):.0f}%, 20 s {100 * np.mean(back <= 4):.0f}%, 60 s "
+                                  f"{100 * np.mean(np.isfinite(back)):.0f}%. Up within 10 s: {-np.nanmean(at[q10]):+.1f} at the death for the team that lost him, "
+                                  f"{-np.nanmean(up[q10]):+.1f} once he is up. The 60 s after: gap {_gap(r_up, True)}")
+    r_dn = _range([T[q][0] for q, _ in E["down"]], [P[q][u] for q, u in E["down"]], [won[q] for q, _ in E["down"]]) if E["down"] else None
+    out["A death, he stays down"] = f"the 20 s after: gap {_gap(r_dn, True)}; at the death {-np.nanmean(at[~np.isfinite(back)]):+.1f} for the team that lost him"
+    # the fight state
+    fl = np.array([abs(P[q][i] - P[q][i-1]) for q, i in E["flicker"]]); fl = fl[np.isfinite(fl)]
+    out["The fight state flicker"] = (f"{len(E['flicker']):,} one-reading swings of 0.3+ and back with nothing else changed, in {len({T[q][0] for q, _ in E['flicker']})} "
+                                      f"matches; the chance moves {fl.mean():.1f} on average, {np.percentile(fl, 90):.1f} at the 90th percentile") if len(fl) else "none read"
+    out["A fight being lost"] = (f"fight state -0.5 or lower: gap {_gap(cal(lambda x: x['fight_state'] <= -0.5), True)}; from minute 20: "
+                                 f"{_gap(cal(lambda x: (x['fight_state'] <= -0.5) & (x['t'] >= 1200)), True)}; +0.5 or higher: {_gap(cal(lambda x: x['fight_state'] >= 0.5), True)}")
+    late = lambda x: x["t"] >= 24 * 60
+    r1, r2 = cal(lambda x: (x["knights_diff"] == -1) & (x["archers_diff"] == 0) & late(x)), cal(lambda x: (x["archers_diff"] < 0) & (x["knights_diff"] == 0) & late(x))
+    r3 = cal(lambda x: (x["knights_diff"] < 0) & (x["archers_diff"] < 0) & (x["t"] < 600))
+    out["NPC worth by minute"] = (f"one knight down, minute 24 on: gap {_gap(r1, True)} ({r1['matches'] if r1 else 0} matches); archers down, minute 24 on: {_gap(r2, True)}; "
+                                  f"knights and archers down, minute 0 to 10: {_gap(r3, True)}")
+    # the start level: the team the price favours at 0:00
+    st0 = [(P[q][0], won[q], abs(T[q][4]["strength_gap"][0])) for q in range(len(T)) if np.isfinite(P[q][0]) and (P[q][0] > 50 or (P[q][0] == 50 and T[q][1] == 0))]
+    A = np.array(st0)
+    band = lambda a, b: (lambda m: f"{a} to {b}%: won {100 * A[m, 1].mean():.1f}% ({int(m.sum())})" if m.any() else f"{a} to {b}%: none")((A[:, 0] >= a) & (A[:, 0] < b))
+    m = (A[:, 2] < 100) & (A[:, 0] >= 55)
+    out["The start level"] = "favoured at " + "; ".join(band(a, b) for a, b in ((50, 55), (55, 60), (60, 70), (70, 85), (85, 101))) + \
+                             (f". Strength gap under 100 and a start of 55%+: said {A[m, 0].mean():.1f}%, won {100 * A[m, 1].mean():.1f}% ({int(m.sum())})" if m.any() else
+                              ". Strength gap under 100 and a start of 55%+: none")
+    return out
+
+
+def review_calibration(T, P):
+    """Calibration by stage of the match and by strength gap, from the stronger team's side (the first team where the gap is nought or not known):
+    [(stage, gap band, the reading)], with every stage and every band whole."""
+    rows = []
+    def cell(lo, hi, g0, g1):
+        k, s, w = [], [], []
+        for q, (kk, j, rid, tm, x) in enumerate(T):
+            g = x["strength_gap"][0]; g = 0.0 if not np.isfinite(g) else g
+            if not (g > 0 or (g == 0 and j == 0)) or not g0 <= abs(g) < g1: continue
+            m = (x["t"] >= lo * 60) & (x["t"] < hi * 60) & (x["t"] % TRAIN_STEP == 0)
+            if m.any(): k.append(np.full(int(m.sum()), kk)); s.append(P[q][m]); w.append(np.full(int(m.sum()), x["won"][0]))
+        return _range(np.concatenate(k), np.concatenate(s), np.concatenate(w)) if k else None
+    for lo, hi in STAGES_MIN + ((0, 28),):
+        for g0, g1, lab in GAP_BANDS + ((0, 1e9, "any"),):
+            rows.append((f"{lo} to {hi} min" if (lo, hi) != (0, 28) else "the whole match", lab, cell(lo, hi, g0, g1)))
+    return rows
+
+
+def review_heldout(T, prices):
+    """The held-out test on the same readings for every price (every 15 s, both teams, where every price has a reading): log loss, Brier score and how
+    often the favoured team won, whole and by stage, and each price's log loss gain over the stand-in with a 90% range from drawing matches again."""
+    k, t, w = (np.concatenate([np.full(len(x["t"]), v) if c is None else x[c] for q, (kk, j, rid, tm, x) in enumerate(T) for v in [kk]]) for c in (None, "t", "won"))
+    P = {n: np.concatenate(p) for n, p in prices.items()}
+    ok = (t % TRAIN_STEP == 0) & np.all([np.isfinite(p) for p in P.values()], axis=0)
+    k, t, w = k[ok], t[ok], w[ok]
+    loss = {n: (lambda p: -(w * np.log(p) + (1 - w) * np.log(1 - p)))(np.clip(p[ok] / 100, 0.02, 0.98)) for n, p in P.items()}
+    out = {"readings": int(ok.sum()), "matches": int(len(np.unique(k))), "prices": {}}
+    ids, inv = np.unique(k, return_inverse=True); n_m = np.bincount(inv).astype(float)
+    pick = np.random.default_rng(7).integers(0, len(ids), (REVIEW_DRAWS, len(ids)))
+    for n, p in P.items():
+        q = np.clip(p[ok] / 100, 0.02, 0.98)
+        r = {"log_loss": float(loss[n].mean()), "brier": float(np.mean((q - w) ** 2)), "favoured_won": float(np.mean((q > 0.5) == (w == 1))), "by_stage": {}}
+        for lo, hi in STAGES_MIN:
+            m = (t >= lo * 60) & (t < hi * 60)
+            if m.any(): r["by_stage"][f"{lo} to {hi}"] = float(loss[n][m].mean())
+        if STAND_IN in loss and n != STAND_IN:
+            d = np.bincount(inv, loss[STAND_IN] - loss[n])
+            draws = d[pick].sum(1) / n_m[pick].sum(1)
+            r["gain_over_stand_in"] = [float((loss[STAND_IN] - loss[n]).mean()), float(np.percentile(draws, 5)), float(np.percentile(draws, 95))]
+        out["prices"][n] = r
+    return out
+
+
+def checks(series, tables=None, exact=False, out_json=None, ids=None):
+    """`model.py checks`: every price through the same checks. `series`: {name: file}; the stand-in's is named "the stand-in". A price whose two
+    chances do not add to 100 is also read mirrored (`mirrored`). Prints the table of the checks, the calibration by stage and strength gap and the
+    held-out test; returns it all."""
+    S = {n: load_series(p) for n, p in series.items()}
+    if ids is None:
+        from integrity import usable
+        ids = usable([m for b in batches() for m in b["matches"]])
+    ids = [r for r in ids if all(r in s for s in S.values())]
+    tabs, left = review_tables(ids, tables)
+    T, P = [], {n: [] for n in S}
+    for k, (rid, teams) in enumerate(tabs.items()):
+        for j, (tm, x) in enumerate(teams):
+            T.append((k, j, rid, tm, x))
+            for n, s in S.items():
+                p = np.array([np.nan if v is None else v for v in s[rid][tm]], float)[:len(x["t"])]
+                if len(p) < len(x["t"]) - 2: raise ValueError(f"{rid}: {n} holds {len(p)} readings of {tm} and the table {len(x['t'])} (R-460)")
+                P[n].append(np.concatenate([p, np.full(len(x["t"]) - len(p), np.nan)]))
+    for n in list(S):                                     # a price that does not mirror: read again mirrored
+        off = np.concatenate([np.abs(P[n][q] + P[n][q + 1] - 100) for q in range(0, len(T), 2)])
+        if np.nanmean(off >= 1) > 0.01:
+            P[n + ", mirrored"] = [None] * len(T)
+            for q in range(0, len(T), 2): P[n + ", mirrored"][q], P[n + ", mirrored"][q + 1] = mirrored(P[n][q], P[n][q + 1])
+    E = review_events(T)
+    res = {"matches": len(tabs), "left_out": dict(left), "readings_a_team": int(sum(len(p) for p in next(iter(P.values()))) / 2),
+           "checks": {n: review_checks(T, p, E, exact) for n, p in P.items()},
+           "calibration": {n: review_calibration(T, p) for n, p in P.items()}, "heldout": review_heldout(T, P)}
+    names = list(P)
+    pr = print
+    pr(f"The checks of a price (model.py checks): {res['matches']:,} matches, {res['readings_a_team']:,} readings a team, to 28:00" + (f"; left out: {dict(left)}" if left else "") + ".")
+    pr(f"Moves are read over {'one reading (5 s)' if exact else 'two readings (10 s: the stand-in is kept every 10 s)'}. Gap = the share that won less what the price said, "
+       "with a 90% range from drawing matches again.\n")
+    for c in next(iter(res["checks"].values())):
+        pr(f"### {c}")
+        for n in names: pr(f"- {n}: {res['checks'][n][c]}")
+        pr("")
+    pr("### Calibration by stage and strength gap (the stronger team's side; said, won, gap with its range; matches)")
+    pr("| Stage | Strength gap | " + " | ".join(names) + " |"); pr("|---|---|" + "---|" * len(names))
+    for i, (stage, lab, _) in enumerate(res["calibration"][names[0]]):
+        cells = [res["calibration"][n][i][2] for n in names]
+        pr(f"| {stage} | {lab} | " + " | ".join("none" if c is None else f"{c['said']:.1f}, {c['won']:.1f}, {c['gap']:+.1f} ({c['lo']:+.1f} to {c['hi']:+.1f}); {c['matches']}" for c in cells) + " |")
+    h = res["heldout"]
+    pr(f"\n### The held-out test ({h['readings']:,} readings every {TRAIN_STEP} s in {h['matches']:,} matches, the same for every price; log loss, lower is better)")
+    pr("| Price | Log loss | Brier | Favoured team won | " + " | ".join(f"{lo} to {hi} min" for lo, hi in STAGES_MIN) + " | Gain over the stand-in (90% range) |"); pr("|---|---|---|---|" + "---|" * (len(STAGES_MIN) + 1))
+    for n in names:
+        r = h["prices"][n]; g = r.get("gain_over_stand_in")
+        pr(f"| {n} | {r['log_loss']:.4f} | {r['brier']:.4f} | {100 * r['favoured_won']:.1f}% | " + " | ".join(f"{r['by_stage'].get(f'{lo} to {hi}', float('nan')):.4f}" for lo, hi in STAGES_MIN) +
+           " | " + ("" if g is None else f"{g[0]:+.4f} ({g[1]:+.4f} to {g[2]:+.4f}): " + ("beats it" if g[1] > 0 else "loses to it" if g[2] < 0 else "not told apart")) + " |")
+    if out_json:
+        json.dump(res, open(out_json, "w"), indent=1, default=lambda o: None)
+    return res
+
+
+# ---- the price review: the candidates, each fitted as the win model is and written as a price (notes 45, "What follows")
+# A candidate is the win model with inputs put in the place of others (`as`: the input replaced -> what stands for it, in the corrections and the pairs
+# too), inputs added, pairs offered, or its rows after 28:00 cut. Each is fitted without each of the 10 fixed groups of matches (cache.fold_of, as
+# WPModel.heldout), calibrated by minute from its own held-out chances (as `calibrate`) and written every 5 s as a price, so `checks` reads it beside
+# the stand-in. "as it is" is the win model fitted the same way, the line every other is set against. Fits: on GitHub at a checkpoint, never in a chat.
+_NEW = {"morale_diff": ["dp_diff", "boost_diff"], "down_diff_s": ["down_usual_diff_s"], "fight_state": ["fight_state_smooth"]}
+VARIANTS = (
+    ("as it is", {}),
+    ("rows after 28:00 cut", {"cut": True}),
+    ("morale in two", {"as": {"morale_diff": _NEW["morale_diff"]}}),
+    ("usual time down", {"as": {"down_diff_s": _NEW["down_diff_s"]}}),
+    ("fight state smoothed", {"as": {"fight_state": _NEW["fight_state"]}}),
+    ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
+    ("all together", {"cut": True, "as": _NEW, "add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state_smooth"]]}),
+)
+
+
+def _variant_setup(spec, corr, steady):
+    """A candidate's columns, corrections and pairs: every correction and chosen pair that names a replaced input is carried to what stands for it."""
+    as_ = spec.get("as") or {}
+    cols = [n for n in NAMES if n not in as_] + [x for v in as_.values() for x in v] + list(spec.get("add") or [])
+    cc = []
+    for c in corr:
+        for combo in itertools.product(*[as_.get(t, [t]) for t in c["term"].split(" & ")]):
+            d = dict(c, term=" & ".join(combo))
+            if "with" in d: d["with"] = [x for w in d["with"] for x in as_.get(w, [w])]
+            cc.append(d)
+    pairs = None
+    if steady is not None or spec.get("pairs"):
+        pairs = [list(q) for p in (steady or []) for q in itertools.product(*[as_.get(t, [t]) for t in p])] + [list(p) for p in spec.get("pairs") or []]
+    return cols, cc, pairs
+
+
+def _variant_fold(job):
+    """One held-out fit of one candidate, and its chance for every row of the group left out. Top level for parallel.py."""
+    import pandas as pd
+    global _JOB_PAIRS
+    cols, Xtr, ytr, Xte, corr, n_tr, pairs = job
+    _JOB_PAIRS = pairs
+    try:
+        m, use = _fit(pd.DataFrame(Xtr, columns=cols), pd.Series(ytr), corr, n_tr)
+        return 100 * _predict(m, use, pd.DataFrame(Xte, columns=cols))
+    finally: _JOB_PAIRS = None
+
+
+def candidates(out, tables=None, only=None, first=None, prices=None):
+    """`model.py candidates <out folder>`: every candidate of VARIANTS fitted held out and written as a price (`<out>/<name>.json.gz`), then all of
+    them through `checks` with the prices given beside them (the stand-in). `tables`: stored tables in the cache's place; a candidate whose inputs
+    the tables do not hold is left out and said. `first`: only the first N matches (a test of the code, never a result)."""
+    import cache, gzip, glob, parallel
+    from integrity import usable
+    ids = usable([m for b in batches() for m in b["matches"]])
+    files = {}
+    if tables:
+        for f in glob.glob(os.path.join(tables, "**", "*.json.gz"), recursive=True): files[os.path.basename(f)[:-8].split("_", 1)[-1]] = f
+        ids = [r for r in ids if r in files]
+    if first: ids = ids[:int(first)]
+    allc = list(dict.fromkeys(NAMES + [n for n, _, _ in PRICE_CANDIDATES]))
+    X, meta, have = [], [], None                     # one row every 5 s for each team: the columns, then (match index, team, t, won or -1)
+    for k, rid in enumerate(ids):
+        if tables:
+            with gzip.open(files[rid], "rt") as fh: tab = json.load(fh)
+        else: tab = match_table(rid, keep=False)
+        if have is None: have = [c for c in allc if c in tab[0]]
+        X.append(np.array([[np.nan if r.get(c) is None else float(r[c]) for c in have] for r in tab]))
+        meta += [(k, r["team"], r["t"], -1 if r["won"] is None else int(r["won"])) for r in tab]
+    X = np.vstack(X); mk = np.array([m[0] for m in meta]); mt = np.array([m[2] for m in meta]); mw = np.array([m[3] for m in meta])
+    fold = np.array([cache.fold_of(r) for r in ids])[mk]
+    corr, steady = corrections(), steady_choice()
+    todo = []
+    for name, spec in VARIANTS:
+        if only and name not in only: continue
+        cols, cc, pairs = _variant_setup(spec, corr, steady)
+        miss = [c for c in cols if c not in have]
+        if miss: print(f"left out: {name} (the tables do not hold {', '.join(miss)})"); continue
+        todo.append((name, spec, cols, cc, pairs))
+    folds = sorted(set(fold.tolist()))
+    def make(i):
+        name, spec, cols, cc, pairs = todo[i // len(folds)]; f = folds[i % len(folds)]
+        ix = [have.index(c) for c in cols]
+        tr = (fold != f) & (mw >= 0) & (mt % TRAIN_STEP == 0) & ((mt < END_S) if spec.get("cut") else True)
+        te = fold == f
+        return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs)
+    res = parallel.run_lazy(_variant_fold, make, len(todo) * len(folds))
+    os.makedirs(out, exist_ok=True)
+    series = dict(prices or {})
+    for v, (name, spec, cols, cc, pairs) in enumerate(todo):
+        raw = np.full(len(mk), np.nan)
+        for j, f in enumerate(folds): raw[fold == f] = res[v * len(folds) + j]
+        cells = collections.defaultdict(lambda: {"n": 0, "raw": 0.0, "won": 0, "matches": set()})          # as `calibrate`: every 15 s, by minute band and chance
+        for i in np.nonzero((mw >= 0) & (mt % TRAIN_STEP == 0))[0]:
+            band = next(b for b, (lo, hi) in enumerate(CAL_BANDS) if lo <= mt[i] / 60 < hi)
+            b = min(max(e for e, edge in enumerate(CAL_EDGES[:-1]) if raw[i] >= edge), len(CAL_EDGES) - 2)
+            c = cells[(band, b)]; c["n"] += 1; c["raw"] += raw[i]; c["won"] += int(mw[i]) * 100; c["matches"].add(int(mk[i]))
+        bands = _cal_bands(cells)
+        ms = collections.defaultdict(lambda: collections.defaultdict(dict))
+        for i in range(len(mk)): ms[ids[mk[i]]][meta[i][1]][int(mt[i])] = round(float(calibrated(float(raw[i]), mt[i] / 60, bands)), 2)
+        path = os.path.join(out, name.replace(" ", "_").replace(":", "") + ".json.gz")
+        with gzip.open(path, "wt") as fh:
+            json.dump({"about": f"The win model's candidate '{name}' (model.py candidates): its held-out chance of winning (%, calibrated by minute from its own held-out "
+                       "chances), each team, every 5 s from 0:00.", "step": STEP_S, "variant": spec, "inputs": cols, "pairs": pairs, "trained": len(ids),
+                       "matches": {r: {tm: [S[t] for t in sorted(S)] for tm, S in d.items()} for r, d in ms.items()}}, fh, separators=(",", ":"))
+        series[("the win model, " if name != "as it is" else "the win model ") + name] = path
+        print(f"written: {path}")
+    if series: return checks(series, tables, ids=ids)
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args and args[0] == "explain":
+    if args and args[0] == "standin-series": standin_series(args[1], args[2])
+    elif args and args[0] == "checks":
+        opt = lambda k: args[args.index(k) + 1] if k in args else None
+        ser = dict(a.split("=", 1) for i, a in enumerate(args) if i and args[i - 1] == "--price")
+        if not ser: sys.exit('model.py checks --price "<name>=<series file>" [--price ...] [--tables <folder>] [--exact] [--json <out>]')
+        checks(ser, opt("--tables"), "--exact" in args, opt("--json"))
+    elif args and args[0] == "candidates":
+        opt = lambda k: args[args.index(k) + 1] if k in args else None
+        candidates(args[1], opt("--tables"), (opt("--only") or "").split(",") if opt("--only") else None, opt("--first"),
+                   dict(a.split("=", 1) for i, a in enumerate(args) if i and args[i - 1] == "--price"))
+    elif args and args[0] == "explain":
         rid, clock = args[1], args[2]
         t = int(clock.split(":")[0]) * 60 + int(clock.split(":")[1]); t -= t % 5
         wp = WPModel.fit_on([m for b in batches() for m in b["matches"] if m != rid])

@@ -5,6 +5,7 @@ that team's side ("own" and "enemy"), with whether that team won. Add a variable
 (name, description, function of the scoreboard row); Denning can propose them.
 
 Usage:  python3 features.py <report id> [t]      prints the variables for one match (every 60 s, or at second t)
+        python3 features.py time-down            measures how long a dead player stays down (data/benchmarks/time_down.json, R-965)
 In code: table(st, sb, strength) -> list of rows (dicts); VARIABLES for names and descriptions."""
 import sys
 from replaylib import Match
@@ -113,6 +114,112 @@ def _flux(sb, name):
     return int(bool(f.get(f"{name}_active")))
 
 
+# ---- the price review's candidate inputs (R-946, R-963 to R-966; docs/engine_notes/45-price-review.md, "What follows")
+TIME_DOWN = None
+TIME_DOWN_FILE = "data/benchmarks/time_down.json"
+DOWN_BAND_S = 10              # the seconds to the base res are read in bands this wide
+DOWN_END_S = 1680             # 28:00: no reading of a dead player after it (a replay runs on a few seconds with a whole team read as dead)
+SMOOTH_READINGS = 3           # the fight state smoothed: the middle of this many readings, so a swing of one reading and back cannot pass
+
+
+def _morale_part(sb, tm, t, part):
+    """Death penalty (the part of each player's morale below nought) or morale boosts (the part above), summed over tm's players: one number for
+    morale is two things (R-966: a boost on a team with no death penalty is not a death undone)."""
+    st = sb.st
+    return sum((min if part == "dp" else max)(st.morale(a, t), 0) for a in st.players[tm])
+
+
+def _in_reach(st, tm, a, t):
+    """Whether a living player of tm stands within casting range of the dead player a (a res can reach him where he lies)."""
+    from common import CAST_R
+    p = st.pos(a, t)[0]
+    return bool(p) and any(b != a and st.alive(b, t) and (q := st.pos(b, t)[0]) and d(p, q) <= CAST_R for b in st.players[tm])
+
+
+def _down_cell(st, tm, a, t):
+    """The cell a dead player is read in: the seconds to the base res (bands of DOWN_BAND_S) and whether a living teammate is within reach of him."""
+    return f"{int((st.next_res(t) - t) // DOWN_BAND_S) * DOWN_BAND_S}|{int(_in_reach(st, tm, a, t))}"
+
+
+def time_down_table():
+    global TIME_DOWN
+    if TIME_DOWN is None:
+        import json, os
+        from common import REPO
+        TIME_DOWN = json.load(open(os.path.join(REPO, TIME_DOWN_FILE)))["cells"]
+    return TIME_DOWN
+
+
+def _down_usual(sb, tm, t):
+    """The seconds tm's dead players are usually still down from here (R-965): each dead player read by the seconds to the base res and by whether a
+    living teammate is within reach of him, and given the measured mean of the time such players stayed down (`time_down`, every stored match). A
+    cell the measurement does not hold stops the run (R-460): it is never the seconds to the base res by default."""
+    st, tab, n = sb.st, time_down_table(), 0.0
+    for a in st.players[tm]:
+        if st.alive(a, t): continue
+        c = _down_cell(st, tm, a, t)
+        if c not in tab: raise ValueError(f"time down: no measured cell {c} ({TIME_DOWN_FILE}): run `features.py time-down` again (R-460)")
+        n += tab[c]["mean_s"]
+    return round(n, 1)
+
+
+def time_down(ids, out=None):
+    """`features.py time-down`: how long a dead player stays down, measured (R-965). Every dead player at every 5 s reading of every match in `ids`,
+    by the seconds to the base res and whether a living teammate is within reach of him: the mean seconds until he is next read alive (the base res,
+    or a res skill; for a player still dead when the match ends, the base res he did not reach), to 28:00. Written to data/benchmarks/time_down.json; read by `down_usual_diff_s`."""
+    import collections, json, os
+    from common import REPO
+    cells = collections.defaultdict(lambda: [0, 0.0, set()])
+    for rid in ids:
+        st = GameState(Match.from_branch(rid))
+        for tm in st.teams:
+            for a in st.players[tm]:
+                up = None                                   # walked back from the end: the next second he is read alive
+                for t in range(st.end - 1 - (st.end - 1) % STEP, -1, -STEP):
+                    if st.alive(a, t): up = t; continue
+                    if t >= DOWN_END_S: continue
+                    c = cells[_down_cell(st, tm, a, t)]         # a player still dead when the match ends would have risen at the base res: read to it
+                    c[0] += 1; c[1] += (up if up is not None else st.next_res(t)) - t; c[2].add(rid)
+    res = {k: {"readings": v[0], "matches": len(v[2]), "mean_s": round(v[1] / v[0], 1)} for k, v in sorted(cells.items(), key=lambda kv: (int(kv[0].split("|")[0]), kv[0]))}
+    for band in range(0, 120 + DOWN_BAND_S, DOWN_BAND_S):                 # every cell a reading can ask for must be there
+        for r in (0, 1):
+            if f"{band}|{r}" not in res: raise ValueError(f"time down: no dead player was read in cell {band}|{r} (R-460)")
+    json.dump({"about": "How long a dead player stays down (features.py time-down; R-965): for each dead player at each 5 s reading, by the seconds to the base res "
+               f"(bands of {DOWN_BAND_S} s: the key's first part is the band's lower edge) and whether a living teammate stands within casting range of him (the "
+               "second part, 1 or 0), the mean seconds until he is next read alive. Read by the win model's candidate input down_usual_diff_s.",
+               "matches": len(ids), "cells": res}, open(out or os.path.join(REPO, TIME_DOWN_FILE), "w"), indent=1)
+    return res
+
+
+def _fight_smooth(sb, tm, t):
+    """The fight state as the middle of its last SMOOTH_READINGS readings (this one and those before it): the deaths model swings for one reading and
+    back with nothing else changed (735 times in 450 of 1,011 matches, notes 45), and a middle of three lets no such swing through."""
+    import fightstate
+    rid, tag = sb.m.o["meta"]["id"], sb.m.tag[tm]
+    v = [x for x in (fightstate.diff(rid, u, tag) for u in range(t, t - STEP * SMOOTH_READINGS, -STEP) if u >= 0) if x is not None]
+    return sorted(v)[len(v) // 2] if v else None
+
+
+def _in_home(sb, group, t, whose):
+    """The share of a group's living players standing in team `whose`'s home: within the base radius of its res shrine or near its pit."""
+    from common import BASE_R
+    st = sb.st; base, pit = st.geo.base.get(whose), st.geo.pit.get(whose)
+    live = [a for a in group if st.alive(a, t)]
+    if not live: return 0.0
+    return sum(1 for a in live if (p := st.pos(a, t)[0]) and ((base and d(p, base) < BASE_R) or (pit and d(p, pit) < PIT_R + 500))) / len(live)
+
+
+def _fight_base(sb, tm, t):
+    """Whose base the main teams stand in (R-946's list): +1 where more than half of tm's main group stands in the enemy's home, -1 where more than half
+    of the enemy's main group stands in tm's home, 0 for neither or both. Beside the base res clock it tells a fight in a base with the res near: the
+    home team's dead come back where the fight is, the visitors' dead a hall away."""
+    from common import AREA_SHARE
+    st = sb.st
+    away = _in_home(sb, st.main_group(tm, t), t, 3 - tm) > AREA_SHARE
+    home = _in_home(sb, st.main_group(3 - tm, t), t, tm) > AREA_SHARE
+    return int(away) - int(home)
+
+
 # name, description, function(scoreboard row s, Scoreboard sb, team tm, second t, extra)
 # Matching own and enemy quantities are single differences (own minus enemy): with "own" and "enemy" as separate
 # variables they partly cancel and split the data. Build variables are separate (they describe each side's build).
@@ -198,7 +305,28 @@ CANDIDATES = [
      "OG comms ('solo monk, go on the monk'); Denning: a monk alone has no other monk to support it",
      lambda s, sb, tm, t, x: _solo_healers(sb, tm, t) - _solo_healers(sb, 3 - tm, t)),
 ]
-DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES}
+# The price review's candidates (R-946, R-963; notes 45 "What follows"): in every table, and tested as variants of the win model by `model.py candidates`,
+# each in the place of the input it would replace. Kept apart from CANDIDATES, which the learning report fits one at a time at every Train batch.
+PRICE_CANDIDATES = [
+    ("dp_diff", "own minus enemy death penalty summed over players (a negative number is more death penalty on the own team). Proposed 2026-12-01 "
+     "in the price review (R-966): morale as one number holds two things, death penalty and boosts, and the same +10 read 28 points at one "
+     "place of its curve and 3 at another (Men v HC 3:00)",
+     lambda s, sb, tm, t, x: _morale_part(sb, tm, t, "dp") - _morale_part(sb, 3 - tm, t, "dp")),
+    ("boost_diff", "own minus enemy morale boosts summed over players (the part of morale above nought). Proposed 2026-12-01 with dp_diff (R-966)",
+     lambda s, sb, tm, t, x: _morale_part(sb, tm, t, "boost") - _morale_part(sb, 3 - tm, t, "boost")),
+    ("down_usual_diff_s", "enemy minus own seconds the dead players are usually still down (measured: by the seconds to the base res and whether "
+     "a living teammate is within reach of the dead player; data/benchmarks/time_down.json). Proposed 2026-12-01 in the price review (R-965): "
+     "the model priced every death as down until the base res, and 24% are up within 10 s",
+     lambda s, sb, tm, t, x: round(_down_usual(sb, 3 - tm, t) - _down_usual(sb, tm, t), 1)),
+    ("fight_state_smooth", "who is winning the fight now, smoothed: the middle of the fight state's last three readings. Proposed 2026-12-01 in "
+     "the price review: the fight state swings for one reading and back with nothing else changed, and the chance with it",
+     lambda s, sb, tm, t, x: _fight_smooth(sb, tm, t)),
+    ("fight_base", "whose base the main teams stand in: +1 own main group in the enemy's home, -1 the enemy's main group in the own home, 0 "
+     "neither or both. Proposed 2026-12-01 in the price review (R-946's list; the collapse of Men v HC at 26:10): with the base res clock it "
+     "tells a fight in a base with the res near",
+     lambda s, sb, tm, t, x: _fight_base(sb, tm, t)),
+]
+DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES + PRICE_CANDIDATES}
 
 
 def table(st, sb, strength=None, step=STEP):
@@ -217,12 +345,18 @@ def table(st, sb, strength=None, step=STEP):
         for t in range(0, st.end - 1, step):
             s = sb.at(t)
             r = {"match": m.o["meta"]["id"], "team": m.tag[tm], "t": t, "won": int(win == tm) if win in (1, 2) else None}
-            for n, _, fn in VARIABLES + CANDIDATES: r[n] = fn(s, sb, tm, t, x)
+            for n, _, fn in VARIABLES + CANDIDATES + PRICE_CANDIDATES: r[n] = fn(s, sb, tm, t, x)
             rows.append(r)
     return rows
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["time-down"]:
+    import common
+    ids = common.replay_ids()
+    res = time_down(ids)
+    print(f"time down, {len(ids)} matches (seconds to the base res | a living teammate within reach: mean seconds still down, readings):")
+    for k, v in res.items(): print(f"  {k}: {v['mean_s']} s ({v['readings']:,} readings, {v['matches']} matches)")
+elif __name__ == "__main__":
     from strength import strength_gap
     st = GameState(Match.from_branch(sys.argv[1])); sb = Scoreboard(st)
     rows = table(st, sb, strength_gap, 60 if len(sys.argv) < 3 else 1)
