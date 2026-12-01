@@ -56,7 +56,9 @@ anything is built on it (round 2's draft was built on one replay).
 - The documents sessions read are reviewed for size at the start of each round and whenever one grows past its
   limit (his word, 1 December): what every session reads at start (CLAUDE.md, HANDOFF.md, WORKFLOW.md, OPUS.md's
   top) is kept short; history moves out to an archive page; long pages are read by section through an index, never
-  whole. The coordinator measures them and puts the trims to him with the saving in tokens.
+  whole. The coordinator measures them and puts the trims to him with the saving in tokens. Limits (his yes, 1
+  December): HANDOFF.md about 1,500 tokens (6,000 characters) as well as under 80 lines; OPUS.md keeps only its
+  newest run report (older ones and the log are in `docs/opus/archive.md`); CLAUDE.md is left as it is.
 
 ## Keeping him oriented
 - Every coordinator reply ends with the same four lines: **On GitHub** (what is saved), **Running** (sessions and
