@@ -59,9 +59,12 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 3. **Reading, on his answer to Open 2:** (a) amend the row in main's review key, retire f1-45cf-4's auto check,
    land `round2-second-runner` on `round2-reading`; (b) rebuild again with his difference as the test.
 4. **Sentences (`round2-sentences`):** Time X and Time Y, on both prices (`cases.py times`), to him before any card; the worked examples
-   (R-950); round 2's words. For Sentences and Report: `flag_saves` rows have `side` "count", `late`, `slower_pct`.
+   (R-950); round 2's words, among them the words of the team report's execution entries (the page lays out the
+   engine's fields until then: `exLine` in `assets/js/pages/report.js` on `round2-team-report`).
 5. **Opus:** at the checkpoint the grid's count and a first ledger from the run (R-958); 3.8's specification (the
-   obelisk part waits, R-937); the team report (R-954).
+   obelisk part waits, R-937). The team report (R-954) is built on `round2-team-report` 5d7630c (site and exporter;
+   four of round 1's reports carry round 2's rows from `round2-reading` fa3aca7): his look, then merged at the
+   checkpoint, where the exporter writes the tallies and the entries for every match.
 6. **After his marks:** `data/model/report_marks.json` into the review key. The cards and rows are not written again
    until round 3. Round 3's list (R-955) is put to him once the examples are approved.
 
@@ -73,9 +76,12 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
   (which still go into the review key) but once, in round 3; Time Y is measured with Time X now, both on the two
   prices; a first ledger at round 2's checkpoint, counted from the run (inside one moment's window, more than one,
   none), no build; Reading's order as in Next 1; no work on the advice list until round 3 (R-959).
+- Opus, the team report: one execution entry for each flag run and each team, marked as a death is; counts and each
+  run's numbers under Figures; the decisions carry no mark in the team view (the key moments view keeps round 1's);
+  Lord damage from the replay's own hits, blank when it holds none; monks' energy and the 28:00 score left blank.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
-- R-954 (the team report's form and layout stay), R-958 (a first ledger beside the checkpoint's count).
+- R-958 (a first ledger beside the checkpoint's count). R-954 is built (Next 5).
 
 ## Cautions
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's

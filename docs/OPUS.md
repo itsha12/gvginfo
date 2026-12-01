@@ -14,6 +14,9 @@ Only Opus writes this file. Fable reads the "For Fable" section alone, at the st
 this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), which Opus reads.
 
 ## For Fable (at most 10 items; Opus removes a line once it is acted on)
+- Round 2's team report adds marks on execution entries to `report_marks.json` (ids `e-<s>-<column team>-<runner's
+  team>-<run>`, marked correct, partly or incorrect as a death; the run is `flag_saves`' `id`): to the review key
+  with the rest at round 2's checkpoint.
 - His report marks are saved to `data/model/report_marks.json` on main (marking on the report, merged 2026-11-30):
   yours to file in the review key at round 1's checkpoint (format in its `about`; ids `f-<s>-<team>` a flag moment,
   `o-<kind>-<s>` an Other moments line, `d-<s>-<team>-<who>` a death; each mark keeps the words he saw and the engine
@@ -39,7 +42,15 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   figures: `docs/opus/round1-checkpoint.md`, last section.
 
 ## Queued for Opus (newest last; Opus clears a line when done)
-- Round 2: the match report's team and view toggles (`report-by-team` 0e487ef, rebuilt on round 1's report at his word of 22:16: line-ups always shown, both teams side by side in key moments too, cycles in time order, accounts laid out as the flag cards are; his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete).
+- Round 2: the team report (R-954), `round2-team-report` 5d7630c (holds `report-by-team`, which it supersedes with
+  `team-report-proto`: both his to delete). The 2-minute cycles view is the team report: the tallies; Decisions in
+  round 1's form with the time the chance was read and round 3's three places, no marks this round; Execution from
+  `execution.flag_saves` (one entry a flag run and a team, marked as a death is, ids `e-<s>-<team>-<runner's
+  team>-<run>`); Figures (the counts of R-942 and each run's numbers). `export.py` writes `cycles` and `execution`
+  (functions `cycles`, `round2`); until a full run the page reads `assets/proto/team-report/<id>.json`, made by
+  those functions from `round2-reading` fa3aca7 for Men v RACK, One v Crew, One v ohno, chic v cope. Waits: his
+  look, then the merge at round 2's checkpoint with the export; the words of the entries are Sentences'.
+  Python is on this computer now (`%LOCALAPPDATA%\Programs\Python\Python312`; a worktree's `.venv`).
 - Round 1: the checkpoint count of PLAN 12 (seconds each team spends in each kind of play and in none; plays with an
   execution entry other than a death), from the report files, a script outside `tools/replay_analysis/`.
 
