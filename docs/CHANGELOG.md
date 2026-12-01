@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02 (Fable, Reading lane): the price review: both prices through one checks command; the candidates built
+- `model.py checks`: every price through the same checks, the calibration by stage and strength gap and the held-out test, one command (it gives the first pass's figures back with `--exact`). `model.py standin-series` puts the stand-in on the same 5 s grid; its series of run 46674645824 is on `winmodel-series` beside the win model's.
+- Found, 1,009 matches: the win model as it stands beats the stand-in on the held-out test (log loss 0.3487 against 0.3604; gain +0.0117, 90% range +0.0011 to +0.0217), at every stage; mirrored 0.3483. The stand-in does not price a player being down (gap -3.7 in the 20 s after a death) nor a fight being lost (-4.0). Both say 2 to 4 points too much for the stronger team from minute 10.
+- The missed opening cap, at its root: 141 of 8,787 caps are recorded with no player (76 matches, 122 in the first five minutes) and `state._flag` drops them. The fix is set out in notes 45 and not built: it moves plays.
+- The candidates, built and not fitted: five new columns of the win model's table (`dp_diff`, `boost_diff`, `down_usual_diff_s`, `fight_state_smooth`, `fight_base`), seven variants (`model.py candidates`), `data/benchmarks/time_down.json` (`features.py time-down`). The run is a checkpoint's, on GitHub.
+- Engine files changed on `reading-price`: `model.py`, `features.py`, `cache.py`: nothing a play is built from. Notes 45 rewritten.
+
 ## 2026-12-01, late night (Fable, Reading lane): the price review's logic pass; R-962 to R-968 filed
 - R-962 (a sentence names the guild and carries the why), R-963 (the price review first: a win model that beats the stand-in), R-964 (the logic pass), R-965 (a death and a quick res), R-966 (a flag lead's worth, a boost), R-967 (a flag call judged at the end of its exchange), R-968 (NPCs late: a check).
 - Notes 45 (`docs/engine_notes/45-price-review.md`): the first worked example in parts (the runners are not down flags; the 60 s read is mid-exchange), the walks of Men v HC and hdm v Men, twelve checks of the win model on 1,011 matches.
