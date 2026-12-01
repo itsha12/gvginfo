@@ -1106,6 +1106,22 @@ index pointing here. Read the section for a reading before changing it, and keep
   lists are one data file. The fixes of `round1-fix`: an NPC's team from the players it fought, nine tenths with one team or the match stops,
   one that fought nobody left as it was; Hammer C onward by party slot; "no healing" is no heal row of his in the replay.
 
+- **Round 1's second Train batch (46577496690, 2026-12-01; failed in `prepare`, nothing committed; the fix on `batch-prepare-memory`, not
+  merged, not run).** Every job that reads a match passed on 1,015 matches (no match stopped; plays and moments of the 524 old matches the same;
+  323 Classic rows; 15 truths; every report). `prepare`'s step "Held-out models and fight-state predictions" (`cache.py warm`) ran 58 minutes,
+  against 5 at 475 trained matches, and GitHub's machine then stopped answering; its log went with it, so the cause is read from the code and
+  is not proven. The batch took the trained matches from 475 to about 1,113 (its `tables` jobs: 186 matches a sixth). `model.match_table`
+  held every table it read for the life of the process (`_TABLES`): a row every 5 s for each team with every variable, as Python dicts, by
+  estimate 3 MB a match, so 1.4 GB a process at 475 matches and over 3 GB at 1,113. `model._frame` reads every trained match's table to keep one
+  row in three, and `warm` fits the ten held-out models in four processes, each building its own frame, beside a parent that has built one too:
+  some 7 GB before, 16 GB or more now, on a machine of 16 GB. The same fault as the pressure report's in the first batch (every worker holding
+  everything). The fix: `match_table(rid, keep=False)` hands a table over without holding it; `_frame`, `calibrate` and the tables' own build
+  (`cache._table_one`) read one table at a time and keep only the rows they use. The same rows in the same order, so the same frame, fits and
+  figures; no play, moment or record can move (no reading imports `model.py`). And so that such a stop is never silent again (R-460):
+  `tools/golden/memwatch.sh`, beside `prepare`, `part` and `finish`, says the free memory each minute and, under 700 MB, names the largest
+  processes and ends the step with its log kept. Not checked by a run (none may be started until his word; no Python on his machine): read only.
+  Still unknown at this size: `part` and `finish`.
+
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
   (`data/maps/index.json`, `outline/<map id>.json`, `auto/<map id>.json`); Denning's labels (points, areas, routes) are

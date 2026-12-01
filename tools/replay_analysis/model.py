@@ -70,22 +70,27 @@ def sig(x): return 1 / (1 + math.exp(-x))
 
 
 _TABLES = {}
-def match_table(rid):
+def match_table(rid, keep=True):
     """The match table for one replay (shared cache, cache.py: keyed by the engine code and by the fight-state
-    predictions it reads, so it is rebuilt only when either changes)."""
+    predictions it reads, so it is rebuilt only when either changes).
+    `keep` = False: the table is handed over and not held in this process (a walk over every trained match: `_frame`, `calibrate`, the tables' own
+    build). A table is a row every 5 s for each team, some 3 MB a match once read; held for every match that is about 1.4 GB a process at 475 trained
+    matches and over 3 GB at 1,113, and the held-out fits run four processes beside their parent: round 1's second Train batch (46577496690) lost
+    its machine in that step. The same rows either way."""
     import cache, fightstate
     key = fightstate.version(rid)
-    if (rid, key) not in _TABLES:
-        def build():
-            from replaylib import Match
-            from state import GameState
-            from scoreboard import Scoreboard
-            from features import table
-            from strength import strength_gap
-            st = GameState(Match.from_branch(rid)); sb = Scoreboard(st)
-            return table(st, sb, strength_gap)
-        _TABLES[(rid, key)] = cache.prepared("table", rid, build, sub=key)
-    return _TABLES[(rid, key)]
+    if (rid, key) in _TABLES: return _TABLES[(rid, key)]
+    def build():
+        from replaylib import Match
+        from state import GameState
+        from scoreboard import Scoreboard
+        from features import table
+        from strength import strength_gap
+        st = GameState(Match.from_branch(rid)); sb = Scoreboard(st)
+        return table(st, sb, strength_gap)
+    tab = cache.prepared("table", rid, build, sub=key)
+    if keep: _TABLES[(rid, key)] = tab
+    return tab
 
 
 def batches():
@@ -135,8 +140,10 @@ def _frame(ids, step=TRAIN_STEP, extra=()):
     import pandas as pd
     from integrity import usable
     ids = usable(list(ids))
-    rows = [r for rid in ids for r in match_table(rid) if r["won"] is not None and r["t"] % step == 0]
-    df = pd.DataFrame(rows)
+    rows = []
+    for rid in ids:              # one table at a time and only the rows that train: the same rows, in the same order, as every table read whole
+        rows += [r for r in match_table(rid, keep=False) if r["won"] is not None and r["t"] % step == 0]
+    df = pd.DataFrame(rows); del rows
     return df, df[NAMES + list(extra)].astype(float), df["won"].astype(int), df["match"]
 
 
@@ -415,7 +422,7 @@ def calibrate(ids):
     cells = C.defaultdict(lambda: {"n": 0, "raw": 0.0, "won": 0, "matches": set()})
     for rid in ids:
         wp = WPModel.heldout(ids, rid)
-        for r in match_table(rid):
+        for r in match_table(rid, keep=False):
             if r["won"] is None or r["t"] % TRAIN_STEP: continue
             p = wp.raw_chance(r); mi = (r.get("minute") or r["t"] / 60)
             band = next(i for i, (lo, hi) in enumerate(CAL_BANDS) if lo <= mi < hi)

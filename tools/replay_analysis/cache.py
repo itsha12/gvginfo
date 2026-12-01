@@ -176,7 +176,7 @@ def _rows_one(rid):
 
 def _table_one(rid):
     import model as M
-    M.match_table(rid)
+    M.match_table(rid, keep=False)       # built and saved, not held: a pool's worker would hold its share of every table
     return rid
 
 
