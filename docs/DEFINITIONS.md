@@ -493,8 +493,8 @@ energy, degen, execution; the last section says where every ruling no other page
   main team stands (R-540).
 - The answer to their run is read at fixed seconds after their runner set off, 15 and 30 s, with their run still
   under way and nobody of ours sent by the read before: a runner sent by now, a double run started, or none yet;
-  what followed is read 60, 90 and 180 s on (R-543, R-544); the cards are to give other times in place of 180 s at some
-  point, 60 and 120 s his wish, the times chosen from a check on the data first, not built (R-887, R-890); a card's verdict stays as written, at 180 s, for now (R-886). It is never read to the end of their run: a "stay" so
+  what followed is read 60, 90 and 180 s on (R-543, R-544); a card's verdict stays as written, at 180 s (R-886), only until
+  the kind's own measured time is shown to him (R-943, below, amending R-886 and R-887; the check R-890 asked for). It is never read to the end of their run: a "stay" so
   read takes in every run of theirs that came to nothing (R-542). The opening is a different decision (R-541).
 - One clock (R-546): the reads, the windows and the position matched on are all counted from their runner's
   set-off, the second he turned for home (R-498). The page tells a run by the hall's rule (R-461), which can be
@@ -532,6 +532,34 @@ energy, degen, execution; the last section says where every ruling no other page
   the match, come out ahead among the nearest cases of other matches (R-538, R-294). A call is read only from 30
   plays or more out of 15 matches or more; under that, and where the range includes no difference, the verdict is
   "no clear difference" (R-538; REDESIGN.md "Verdict rules").
+
+### The match report's model (R-943 to R-952; his words of 2026-12-01)
+- A match starts at a chance of winning set by the builds, the line-up and the hall. Each kind of decision has its
+  own Time X, the measured time that kind takes to show on the chance of winning; each kind of execution event (a
+  death, a failed spike and the rest) has its own Time Y, measured the same way. Both are read from the chance of
+  winning and never set by hand: one time for each kind for now, whether it also depends on the situation a later
+  check (R-943). Time X is measured first (the Sentences lane, `cases.py times`); *as built* the reads are still
+  at 60, 90 and 180 s and the verdict at 180 s.
+- What a decision says in a report: "You made decision Y; it resulted in -15% WR; teams in similar situations
+  making decision Y usually resulted in +10% WR", then the faults of either team in the window up to Time X. The
+  same call usually gains and this team lost: the right call badly executed. It usually loses: the wrong call. It
+  usually loses and this team gained: the wrong call and the other team's poor execution. No label of these is
+  needed. Worse than usual with no fault found is said plainly. The test on unseen matches is a gate behind the
+  sentence, not what the report says (R-944). *Not built:* round 3 (R-952).
+- Like spots: weights measured for each kind of decision (snares matter for the answer to a run, little for push or
+  backup flag after a wipe) and a limit on how far a like case may be, "no like spots" said beyond it; both checked
+  on his marked cards before use (R-945, amending R-544's equal weights). *Not built:* round 3.
+- No guild is filtered out of the like spots; teams are compared by strength gap, with no note in a report; the
+  guilds behind each call are background for the model page only (R-949).
+- The price of a position: the stand-in's is the one used and reported (R-904) until the review of it, with the win
+  model as the candidate, has been shown to him; nothing is switched before (R-946). The strength gap sets the
+  starting level and is never a reason the chance moved. The checks (calibration by stage and gap, lag, missing
+  inputs) are Reading's, round 2's.
+- Whether the faults found explain the gap between a result and the usual one is tested for each kind of moment;
+  a few of the largest moments with no fault found are shown to him at each checkpoint (R-947).
+- A ledger gives every win point from the starting chance to the end once, to a decision, to execution or to "not
+  explained"; overlapping windows are not counted twice (R-948). *Not built:* round 3.
+- One worked example for each kind of moment is approved by him before more of the model is built (R-950).
 
 ## The numbers advantage (not a decision family of its own: R-557)
 - A numbers advantage from kills is a state and a matter of execution, not a decision: the team up keeps trying to
@@ -617,8 +645,8 @@ energy, degen, execution; the last section says where every ruling no other page
   The readings of round 2, with what R-916 added, are specified in `docs/opus/execution-round2-draft.md`.
 - A flag run is saved by interrupts, removals and preventions, the runner's own among them (R-910, R-922): a snare or a
   knockdown cast at the runner that a ready interrupt could have stopped is a fault, and any other listed spell at
-  him not interrupted is a count, not a fault (R-942; whether the fault is the runner's own alone or his team's is
-  put back to him: built as the team's, his own interrupt marked); a player's Pin Down can be interrupted (R-727),
+  him not interrupted is a count, not a fault (R-942); the fault is the runner's team's whoever had the interrupt ready, the row naming
+  who had it (R-951); a player's Pin Down can be interrupted (R-727),
   an archer's is read from the outcome (R-909). A removal that was ready and came late is a fault: late is more
   than 50% slower than the usual wait from the first chance to the removal landing (2.1 s, so 3.15 s), and the
   record says how much slower in per cent (R-941); where the record shows the removal took another condition, the

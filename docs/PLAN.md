@@ -166,9 +166,20 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
   base res, and the main fight while a split is out; from records the engine keeps already (R-916): the measures of
   each play as the team report's figures, and spikes saved, each team.
 - Report: the team report (R-912) for the whole game, each team apart, with his marking on it.
-- Checkpoint: trial, merge, Train batch, five team reports for him to mark.
+- Three checks added on 2026-12-01 (R-952), each reading stored data and moving no play: Time X, the measured time
+  each kind of decision takes to show on the chance of winning, first (R-943; Sentences, `cases.py times`); the
+  checks of the price (calibration by stage and strength gap, lag, missing inputs: R-946; Reading); whether the
+  faults found explain the gap between a result and the usual one for each kind of moment (R-947; Reading). The
+  worked examples, one for each kind of moment, are proposed to him now (R-950; Sentences).
+- Checkpoint: trial, merge, Train batch, five team reports for him to mark; with them the three checks' figures
+  and a few of the largest moments with no fault found (R-947).
 
-**Round 3: the reading of the game plan.** Which plan each team is on (fight at main, the split game, a turtle, the
+**Round 3: his model of the match report, and the reading of the game plan.** The headline (R-952), put to him once
+the worked examples are approved (R-950): the join of a decision with its faults, so that a report says the team's
+result against the usual result of its own call and lists either team's faults (R-944); the ledger that gives every
+win point once (R-948); Time Y for each kind of execution event (R-943); measured weights and a distance limit for
+like spots (R-945); the switch of the price to the win model if round 2's checks support it and he says so (R-946).
+Then the game plan: which plan each team is on (fight at main, the split game, a turtle, the
 play for 28:00) and when it changes, built on the small set after counting that set's games of each plan on each hall.
 With it (R-916): energy as an input to decisions, the pusher's time away from his team, a flag dropped, left lying
 or returned, the team that bases coming out together or one at a time, and what round 2 did not finish of its last items.
@@ -202,7 +213,8 @@ and reads "too few to call" today). Its hall decisions and the rest of "Family 4
    set side by side then. His concern stands as a check: the stand-in knows nothing of who is where, so a split that
    ties up defenders, or a turtle, may move it little until an NPC or a player dies. Round 1's Sentences lane says,
    for the split and push moments it writes, how far the stand-in moved on them. **Confirmed by him (12:23): the
-   stand-in is the price used now.**
+   stand-in is the price used now.** Amended on 2026-12-01 (R-946): the price is reviewed in round 2 with the win
+   model as the candidate; the stand-in stays until the checks are shown to him.
 
 ## 10. Risks
 - A bundle that fails takes longer to take apart than a single change.

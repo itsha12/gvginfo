@@ -42,19 +42,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   stays (the win model's tests are not "no worse"). Waits on him: whether the round reads the split spots again.
 - Python 3.12.10 is on this computer (his yes), the packages in the Reading worktree's `.venv`. A fix of memory or
   time alone that moves no play may be merged and a batch run again without asking (`docs/WORKFLOW.md`).
-- **His model of the match report (discussion with Fable, 1 December): `docs/pending/advice-times-2026-12-01.md`,
-  his words, for Reading to file as rulings (from R-943), then delete that file.** It overtakes the advice-times
-  question. Each kind of decision has its own "Time X" (and a death a "Time Y"); the report says "You made decision
-  Y; it resulted in -15% WR; teams in similar situations making decision Y usually resulted in +10% WR", then lists
-  either team's faults; a ledger gives every win point once; like spots get measured weights and a distance limit;
-  the price is reviewed with the win model as candidate (amends R-904, nothing switched before the checks are shown
-  to him). Which round each part goes to waits on him (coordinator asked). Branches: 13 deleted (1 December).
+- **His model of the match report is filed (R-943 to R-952); the pending note is deleted.** Waiting on him from it:
+  the worked examples, one for each kind of moment (Sentences proposes them, R-950), and Time X's figures.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Read this, then `docs/WORKFLOW.md` if unsure whose a
 job is, then only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-01, afternoon; rulings to R-942, SO THE NEXT RULING IS R-943)
+## State (2026-12-01, afternoon; rulings to R-952, SO THE NEXT RULING IS R-953)
 - **`round2-reading` (engine fa3aca7; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 and 1 (the checks
   of the data, the lists file, saving a flag run, `execution.flag_saves`) with R-941 and R-942 (33 of 111 removals
   late, 613 spells a count), and the flag lead beside a position read with the cap of its own second (291 of 6,933
