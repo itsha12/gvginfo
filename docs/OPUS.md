@@ -33,8 +33,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   said as figures beside the decision's price: the enemy's entries over a team's own vine, and the carrier's time away
   from the stand at the start. (3) A vine stays up for the whole match; either team can pick up (steal) either seed;
   a dropped seed knocks down as the wiki says but is not used as a weapon in GvG (no reading built). (4) The obelisk:
-  Fun v hook's 0:58, 2:30 and 3:45 are drops and pickups, not caps (hook caps the tower at 4:05); MBP caps at 0:40 and
-  True at 1:27, not 0:32 and 1:18; holding the obelisk does the wiki's extra damage. So 2 caps in 80 counted matches,
+  Fun v hook's 0:58, 2:30 and 3:45 are drops and pickups, not caps (hook caps the tower at 4:05); in MBP v Dz the cap
+  is Dz's at 0:40 (his correction of 22:31), and True's at 1:27, not 0:32 and 1:18; holding the obelisk does the wiki's extra damage. So 2 caps in 80 counted matches,
   a line with no price or verdict. **A check for you (R-452):** `moments.py`'s `other_stand` ends a flag's life "back
   from the hall's other flag stand" on a put-down near the obelisk, which likely reads Fun's three drops as caps; the
   cap is a put-down there followed by a flag at a spawn with no pickup between (3.8, step 0). Say how many plays it
