@@ -355,6 +355,8 @@ jobs:
       - name: The rest of a full run (trial only)
         if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
         continue-on-error: true
+        env:
+          TRIAL_OUTPUT_SERIAL: "1"      # one at a time: each of the three holds the plays file, 7.4 GB at the 1,009 matches of round 1's Train batch, and the machine has 16
         run: |
           gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
           bash tools/golden/trial_output.sh /tmp/families /tmp/trial || echo "trial_output.sh: a step failed (see above)"

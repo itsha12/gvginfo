@@ -11,6 +11,12 @@ Checks (each recorded in m.o["integrity"]):
   "lost" their Bodyguard in 19 of 30 matches). Every pit starts with the standard roster (ROSTER; Denning) and the
   NPCs never seen are added as alive all match (state.MapGeo, counted in integrity.roster_added).
 - window: gvg.report's observed match clock window and joined-mid-match flag, for reference.
+- npc_team: gvg.report gives some hall NPCs no team (15 of them in 12 of the 1,012 matches that count on 2026-11-30: footmen, archers, knights; all
+  but two in matches from 24 October on). Such an NPC was nobody's: left out of its team's pit, a roster stand-in that never dies put in its place,
+  and its death stopped the old analysis (four matches at round 1's Train batch). Its team is the one the players it fought are not on: the players
+  who hit it and the players it hit. Checked against the record on 139 matches (R-707): of 1,976 hall NPCs with a team and a fight the reading agrees
+  on 1,975, and every one of the 15 with no team fought players of one team only. An NPC that fought nobody stays as it was (untouched all match: the
+  roster stand-in reads the same); one that fought both teams about evenly stops the match (R-460).
 - henchmen: a team that fields a henchman (an agent named "... Henchman]" that is not a player) is read as a team of
   seven, so every count of players in such a game is wrong. Denning does not want these games reviewed, accounted for
   or learned from (R-476, R-477): they are left out of every replay pool (`common.replay_index`, from
@@ -23,6 +29,34 @@ Usage:  python3 integrity.py            every replay: what was found and repaire
                                         has not been read."""
 import json, os, subprocess, sys
 from common import REPO
+
+HALL_NPCS = ("guild_lord", "bodyguard", "knight", "archer", "footman")       # the NPCs of a hall that belong to a team (a spirit is its caster's)
+NPC_TEAM_SHARE = 0.9                    # of an NPC's fights with players, the share with one team for its own to be told (the one archer of 1,976 that disagrees with its record is at 0.67)
+
+
+def npc_teams(o):
+    """Gives every hall NPC that the record leaves without a team the team it fought against's opposite, in place; returns what was told and what was not."""
+    import collections
+    agents = o.get("agents", [])
+    lost = [i for i, a in enumerate(agents) if not a.get("player") and a.get("npc") in HALL_NPCS and a.get("team") is None]
+    if not lost: return {"told": [], "untold": []}
+    votes = {i: collections.Counter() for i in lost}
+    pl = {i: a.get("team") for i, a in enumerate(agents) if a.get("player") and a.get("team") in (1, 2)}
+    for e in o.get("ev", []):
+        if e[1] not in ("dm", "af"): continue
+        if e[3] in votes and e[2] in pl: votes[e[3]][pl[e[2]]] += 1          # a player hit it
+        elif e[2] in votes and e[3] in pl: votes[e[2]][pl[e[3]]] += 1        # it hit a player
+    told, untold = [], []
+    for i in lost:
+        v = votes[i]
+        if not v: untold.append(i); continue
+        foe, n = v.most_common(1)[0]
+        if n / sum(v.values()) < NPC_TEAM_SHARE:
+            raise ValueError(f"integrity.npc_teams: the {agents[i].get('npc')} with no team (agent {i}) fought players of both teams ({dict(v)}): its side cannot be told (R-460)")
+        agents[i]["team"] = 3 - foe
+        told.append({"agent": i, "kind": agents[i].get("npc"), "team": 3 - foe, "fights": n})
+    return {"told": told, "untold": untold}
+
 
 # Standard pit roster (Denning): 2 knights, 2 archers, 1 Bodyguard, 1 Guild Lord; Isle of Solitude has a third archer.
 ROSTER = {"knight": 2, "archer": 2, "bodyguard": 1, "guild_lord": 1}
@@ -39,6 +73,7 @@ def roster(map_id):
 def repair(o):
     """Repairs o in place and records what it found in o["integrity"]."""
     meta, ev, agents = o["meta"], o.get("ev", []), o.get("agents", [])
+    npc_team = npc_teams(o)             # first: everything below, and every layer after, reads an NPC's team
     rec = meta.get("match_length_s") or 0
     lords = {i: a.get("team") for i, a in enumerate(agents) if a.get("npc") == "guild_lord"}
     lord_death = min((e[0] / 10 for e in ev if e[1] == "dt" and e[2] in lords), default=None)
@@ -55,6 +90,7 @@ def repair(o):
     out["lord_damage_unobserved"] = sorted({3 - lords[i] for i in dead if hit[i] == 0 and lords[i] in (1, 2)})
     q = o.get("quality") or {}
     out["window"] = {"observed": q.get("match_clock_window_observed"), "joined_mid_match": meta.get("joined_mid_match")}
+    out["npc_team"] = npc_team
     out["roster_added"] = {}            # filled by state.MapGeo
     out["henchmen"] = henchmen(agents)
     out["exclude"] = EXCLUDE_IF(out)
