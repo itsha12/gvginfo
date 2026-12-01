@@ -5,22 +5,21 @@ Rewritten each session; under 80 lines and about 6,000 characters. `CLAUDE.md` i
 you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.md` (search it), definitions
 `docs/DEFINITIONS.md`, history `docs/CHANGELOG.md`, execution `docs/EXECUTION.md`.
 
-## State (2026-12-01, 08:30; rulings to R-934, SO THE NEXT RULING IS R-935)
+## State (2026-12-01, 09:20; rulings to R-934, SO THE NEXT RULING IS R-935)
 - **Round 1 and its fixes are on main.** `round1-fix` is merged (e0482c8) with its trial's digest and report files
   (0b7471b). The trial (46575105957, "new readings"): 524 matches, 30,997 plays; plays and moments moved in Crew v BcS
   3ee18c0c and chic v aloo bad498e0 and in no other match (their footman's death is now its team's); 323 Classic
   rows, 15 truths. What the first batch died on and how each was fixed: notes 38, 42 and 44, last items.
-- **THE THIRD TRAIN BATCH, 46644371210, FAILED IN `prepare` AND COMMITTED NOTHING** (`counted.json` is as it was,
-  524); so did the second (46577496690). Nothing is running. Everything that reads matches has passed twice on
-  1,015 matches: plays and moments of the 524 old matches differ in 0; execution records moved in 386 (R-926).
-- **What stopped it, read from the log the memory watch kept:** the second batch's fix held (the win model's ten
-  held-out models and the calibration ran with 12 GB free). The next command built the fight-state predictions a
-  second time, all six groups in one process (12.7 GB): the folder they are kept in was named by a key holding a
-  win-model file that the step before writes again, so the ones the `tables` jobs had built were not found.
-- **The fix is on `batch-fightstate-memory` (c0789f4), NOT MERGED, NOT RUN** (notes 38, last item): the folder's key
-  without the win model's files; the build one group at a time; the deaths model's table read a match at a time;
-  its seven fits in `part` handed over one by one (by the same arithmetic `part` would have stopped next). No
-  row, fit or play changes. Unchecked by any run: no Python on his machine.
+- **THE FOURTH TRAIN BATCH, 46665843331, IS RUNNING** (started 09:18 on main 26cf98c, `add_batch` = yes, at his
+  word; 80 minutes or more). Never queue a second. The coordinator watches it; its result is read from GitHub.
+- **The second and third (46577496690, 46644371210) failed in `prepare` and committed nothing** (`counted.json` is
+  as it was, 524). Everything that reads matches passed both times on 1,015 matches: plays and moments of the 524
+  old matches differ in 0; execution records moved in 386 (R-926).
+- **Both fixes are merged** (notes 38, last two items): the win model's tables read one at a time (625d890), which
+  held in the third run; and `batch-fightstate-memory` (26cf98c): `prepare` no longer builds the fight-state
+  predictions a second time (their folder's key held a win-model file the step before writes again), and the
+  deaths model's table and its seven fits in `part` are read piece by piece. No row, fit or play changes. The
+  second fix is unchecked until this run (no Python on his machine); a memory watch names what starves.
 - **The read of fetched matches (R-934) is on main** (fd5ade6; workflow "Read fetched matches",
   `tools/golden/readcheck.py`; notes 38): all 491 new matches read clean on the merged engine (46575386468). Run
   it before any batch that takes matches in: `gh workflow run "Read fetched matches" --ref main -R itsha12/gvginfo`.
@@ -29,9 +28,10 @@ you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.
 - **Round 2 (R-908 to R-924, R-928 to R-932):** specification `docs/opus/execution-round2-draft.md`; grid PLAN 12.
 
 ## Next
-1. **At his word only (Open for Denning, 1): merge `batch-fightstate-memory`, then one Train batch** with
-   `add_batch` = yes; never queue a second. Passed: `counted.json` at 1,015 and the gate's lines, then the
-   checkpoint work below. Failed: say it as failed; the memory watch's lines say what starved.
+1. **Read the batch 46665843331 from GitHub when it ends** (one session only, at the coordinator's word). Passed:
+   `counted.json` at 1,015 and the gate's lines, then the checkpoint work below. Failed: say it as failed. A fix
+   that changes only memory or time, moves no play and passes its checks is merged and the batch run again without
+   asking him (his standing yes, `docs/WORKFLOW.md`); anything that moves a play goes to him first.
 2. **Reading: round 2's Phase B on `round2-reading`**, cut from main after the batch lands, in the specification's
    order (section 6): 0, the checks of section 2 as steps of the run and each new record's shape; 1, saving a flag
    run (3.1; first test Men v RACK 45cf6756, 0:57 to 3:53, each moment as he read it); then 2 to 12. With it the two
@@ -52,10 +52,8 @@ you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.
 - Earlier items of round 1 and round 2's Phase A: notes 38, last item; the specification's section 7.
 
 ## Open for Denning
-- **1. The third Train batch failed too, one command further on (State). Run it a fourth time?** The cause is
-  found this time, not guessed, and the fix is built and unrun. (a) Recommended: merge it and run one more batch
-  (80 minutes or more). (b) Take the batch in with the families alone and leave the win model's report for
-  later: the match report needs only the families' plays, but that changes how the run works.
+- Answered (2026-12-01): run the batch again, and a standing yes for memory-only fixes that move no plays (Next,
+  1). Nothing waits on him while the batch runs.
 - To come to him after a batch lands: its snapshot; round 1's five reports to mark, with the grid's questions (1)
   and (2) (Opus); Opus's team report.
 - R-932 put three kinds on round 3's list (the numbers moments, a team held in its base, the boost, each told as a
@@ -63,13 +61,13 @@ you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.
 - His to overrule (R-924): the top obelisk of Isle of Meditation counted with the errands taken up now.
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
   `wiki-on-builds`, `baseline-2026-11-15`, `plan-report-first`, `round0-reading`, `report-marks`, `round1-reading`,
-  `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory` (all merged); `batch-pressure-memory` (not merged,
+  `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory`, `batch-fightstate-memory` (all merged); `batch-pressure-memory` (not merged,
   R-933); `read-check`, `read-check-main` (the read's test branches); `team-report-proto` (superseded).
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
 - Acted on, to clear from "For Fable": his word of 22:32 (R-932; PLAN 12's rows) and of 22:25 (R-928 to R-931).
   Not yet: the `other_stand` check and 3.8 against the data (Next, 2); `report_marks.json` (Next, 4).
-- The batches 46577496690 and 46644371210 failed in `prepare` (State): the run report waits for one that lands.
+- The batch 46665843331 is running (State): its run report is yours when it lands.
 - The base res clock's line (R-907) goes to him with the batch's report. The grid's count at the checkpoint is
   still to be written (a script outside `tools/replay_analysis/`).
 
