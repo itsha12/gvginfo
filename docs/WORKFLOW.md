@@ -52,6 +52,9 @@ anything is built on it (round 2's draft was built on one replay).
   archived, not kept open.
 - The cheapest model that fits the job: Fable only for engine judgement; mechanical runs, reads and pages on Opus or
   cheaper. A session's model is set when it starts, not switched after its first turn.
+- Standing yes (his word, 1 December): a fix that only changes how a run uses memory or time, moves no plays and
+  passes its checks is merged and the run started again without asking him; anything that moves a play goes to him
+  first.
 
 - The documents sessions read are reviewed for size at the start of each round and whenever one grows past its
   limit (his word, 1 December): what every session reads at start (CLAUDE.md, HANDOFF.md, WORKFLOW.md, OPUS.md's
