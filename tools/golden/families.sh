@@ -37,6 +37,9 @@
 # FAMILIES_KEEP_PLAYS=1 keeps a plays file already read in <work dir> and runs the gates and the reports again on it (a chat taken up after a stop).
 # FAMILIES_NEW_DIGEST=1 (a run after a change to the readings; the workflow's trial "new readings"): the plays are compared with the digest of the last full
 # run and the difference is said, but it fails nothing, and the digest is made again from this run's plays (<out dir>/plays_digest.json).
+# FAMILIES_BATCH_ADDED=1 (a run that takes a batch in; the workflow sets it when `batch.py add` changed the counted list): the plays and the moments of
+# the matches read before must agree with the digest as always; their execution records may differ (the usual rank of a prot moves with the matches
+# that count, R-906), which is said and fails nothing; and the digest is made again from this run's plays, the new matches in it.
 # FAMILIES_DEV=1 reads the development set only (a quick check of the script in a chat: most truths and tests are then too few to call).
 set -u
 MODE=${1:?run, read, plays, reports, finish or model}; W=${2:?work dir}
@@ -105,6 +108,9 @@ gates() {            # gates <out dir> <review key>: the plays file against the 
   if [ "${FAMILIES_NEW_DIGEST:-0}" = 1 ]; then      # after a change to the readings: the plays are meant to differ, so the digest is compared, said, and made again
     step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" || true
     step digest-make python3 "$G/digest.py" make "$PLAYS" "$out/plays_digest.json" || FAILED+=("the digest could not be made again (digest-make.txt)")
+  elif [ "${FAMILIES_BATCH_ADDED:-0}" = 1 ]; then  # a batch is taken in: plays and moments held as always, the execution records' move said (R-906), the digest made again
+    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" --batch || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
+    step digest-make python3 "$G/digest.py" make "$PLAYS" "$out/plays_digest.json" || FAILED+=("the digest could not be made again (digest-make.txt)")
   else
     step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
   fi
@@ -145,10 +151,13 @@ out = {"about": "The families job (tools/golden/families.sh): every counted matc
        "commit": (os.environ.get("GITHUB_SHA") or "")[:7] or git("describe", "--always", "--dirty"), "branch": os.environ.get("GITHUB_REF_NAME") or git("rev-parse", "--abbrev-ref", "HEAD"),
        "matches": int(m.group(1)) if m else None, "moments": int(m.group(2)) if m else None, "errors": int(m.group(3)) if m else None,
        "tests_only": int(x.group(1)) if (x := re.search(r"^of them (\d+) kept as tests only", log("moments"), re.M)) else 0,      # R-866: read and scored, counted in nothing
-       "plays": int(x.group(1).replace(",", "")) if (x := re.search(r"\(([\d,]+) plays\)", log("digest"))) else None,
+       # the plays of every match read: the made digest's count where the digest was made again (the check's own count is of the matches it compared, so
+       # of the matches read before alone when a batch is taken in)
+       "plays": int(x.group(1).replace(",", "")) if (x := re.search(r"^digest of \d+ matches, ([\d,]+) plays", log("digest-make"), re.M) or re.search(r"\(([\d,]+) plays\)", log("digest"))) else None,
        "key": {"line": key_line, "classic_pass": k("classic, pass"), "classic_fail": k("FAIL")},
        "truths": {"hold": tv("HOLDS"), "fail": tv("FAILS"), "not_clear": tv("NOT CLEAR"), "too_few": tv("TOO FEW"), "failing": [t["id"] for t in truths if t["approved"] and t["verdict"] == "FAILS"]},
-       "digest": {"lines": dig[-2:], "agrees": any(s[0] == "digest" and s[1] == "0" for s in steps), "made_again": any(s[0] == "digest-make" and s[1] == "0" for s in steps)},
+       "digest": {"lines": dig[-2:], "agrees": any(s[0] == "digest" and s[1] == "0" for s in steps), "made_again": any(s[0] == "digest-make" and s[1] == "0" for s in steps),
+                  "records_moved": any("this run takes a batch in" in l for l in dig)},      # a batch taken in moved the execution records of the matches read before (R-906): said, failing nothing
        "gates_failed": failed, "steps": {s[0]: {"ended": int(s[1]), "seconds": int(s[2]), "gb": float(s[3])} for s in steps}}
 json.dump(out, open(os.path.join(OUT, "families_run.json"), "w"), ensure_ascii=False, indent=1)
 print(f"written: {os.path.join(OUT, 'families_run.json')}")

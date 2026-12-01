@@ -24,6 +24,8 @@ name: Train batch
 # the plays file), in the run's summary, and on the branch `trial-output` with the win chance and the site's cards and rows (tools/golden/trial_output.sh):
 # a trial is the full run, and a chat reads it with git. "new readings" is the trial after an engine change that moves plays: the digest is compared,
 # the difference said, and the digest made again (tools/golden/families.sh, FAMILIES_NEW_DIGEST).
+# A run that takes a batch in (`add_batch` = yes and a stored replay not yet counted): the plays and moments of the matches read before must agree with the
+# digest as always; their execution records may move with the usual rank of a prot (R-906), which is said and fails nothing; the digest is made again.
 # Jobs pass their work on as artifacts: a git patch of the files they changed plus the new cache files.
 # Each job may run up to 3 hours (Denning, after batch 9: room for a full rebuild and larger batches).
 on:
@@ -208,7 +210,11 @@ jobs:
       - name: Join the plays file and check the gates
         env:
           FAMILIES_NEW_DIGEST: ${{ github.event.inputs.trial == 'new readings' && '1' || '0' }}
-        run: bash tools/golden/families.sh plays /tmp/families /tmp/families/out /tmp/review_key.json "$(nproc)"
+        # a run that takes a batch in (the fetch job's patch changed the counted list): the usual rank of a prot moves with the matches that count
+        # (R-906), so the execution records of the matches read before may differ, which is said; plays and moments are held; the digest is made again
+        run: |
+          if ! git diff --quiet HEAD -- data/model/counted.json; then export FAMILIES_BATCH_ADDED=1; echo "A batch is taken in: FAMILIES_BATCH_ADDED=1"; fi
+          bash tools/golden/families.sh plays /tmp/families /tmp/families/out /tmp/review_key.json "$(nproc)"
       - name: Pack the plays file and this step's words
         run: |
           mkdir -p /tmp/plays /tmp/pack

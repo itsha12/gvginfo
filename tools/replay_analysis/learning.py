@@ -348,7 +348,8 @@ def s_families(c, strict=False):
           f"The known truths (statements about the game Denning approved, which the plays must bear out): {t['hold']} hold, {t['fail']} fail"
           + (f" ({', '.join(t['failing'])})" if t["failing"] else "") + f", {t['not_clear']} not clear, {t['too_few']} too few to call. "
           f"The plays against those of the last full run, match by match (its digest): "
-          + ("the same." if run["digest"]["agrees"] else
+          + ("the same." if run["digest"]["agrees"] and not run["digest"].get("records_moved") else
+             f"the same in every play and moment of the matches read before; their death, kill-attempt and pressure records moved with the batch taken in ({run['digest']['lines'][-1]}); the digest is made again from this run." if run["digest"]["agrees"] else
              f"different, as a change to the readings meant them to be ({'; '.join(run['digest']['lines'])}); the digest is made again from this run." if run["digest"].get("made_again") else
              f"DIFFERENT ({'; '.join(run['digest']['lines'])})."), ""]
     if run.get("gates_failed"): L += ["**A gate failed, so nothing below is to be built on until it is looked into:** " + "; ".join(run["gates_failed"]) + ".", ""]

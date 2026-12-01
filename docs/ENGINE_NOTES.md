@@ -2397,6 +2397,19 @@ index pointing here. Read the section for a reading before changing it, and keep
   some line; one head changes. Every line is of a kind the exporter knows (`tools/report/export.py` KINDS: "Context:", "No fault"), so the report
   lane changes nothing for them. The Execution view's rows on main and their `about` ("a resurrection is not said") are written again at the
   checkpoint, not before (his marks are on them). The plays file grows from 122 to 144 MB on the set (`followed`, 21 of them).
+- **A batch taken in moves the usual rank, so the digest's third hash is said and not failed on such a run (2026-11-30, at round 1's Train batch; his
+  word in the chat: fix the gate, then start).** Found before the batch was started, by counting it: the 1,207 stored replays leave 1,012 counted
+  matches once the batch is in (521 now; 491 new, the rest before the line or henchman games), and over them `execution.usual_rank` moves, or is read for the first time, for 191 of 532
+  skills with a rank, Guardian among them (12 to 14, 1,568 carriers to 2,901). R-906a rules that it moves when a batch is added; R-906b's hash of a
+  match's kill attempts, pressure attempts and deaths then differs in most of the 524 matches read before (the rank is in the record), and the Train
+  batch's gate, strict when no trial, would have failed `families` and committed nothing, the batch with it. Rebuilt at the gate, no reading touched:
+  `digest.py check ... --batch` holds the plays and the moments as always and says the execution records that differ without failing;
+  `families.sh` runs it under `FAMILIES_BATCH_ADDED=1` and makes the digest again from the run (the new matches are in it, and the record's `plays` is
+  the made digest's count, not that of the matches compared); the workflow's `plays` job sets it when the fetch job's patch changed
+  `data/model/counted.json`; the record keeps `records_moved` and the learning report's sentence says it. A call `digest.py` cannot read now ends with
+  an error (it printed its help and passed). Tried on made-up runs: the same plays pass; a moved rank fails without `--batch` and passes with it;
+  moved plays fail with it. Not tried: the workflow's own step (only a run that adds a batch reaches it). What it gives up: on a run that adds a
+  batch a move in those records from any other cause is not told from the rank's (when Guardian's rank moved by one on 2026-11-30 no play and no moment moved, notes above).
 
 ## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 ### 40. The TQs
