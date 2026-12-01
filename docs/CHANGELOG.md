@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, evening (Fable, Reading lane): his model of the match report filed; the second-runner fix rebuilt
+- R-943 to R-952 filed from his discussion with Fable and his answers to the coordinator: Time X and Time Y measured for each kind (amends R-886, R-887); the sentence a decision says and the faults after it; measured weights and a distance limit for like spots (amends R-544); the price reviewed with the win model as candidate (amends R-904); the faults-against-gap check; the ledger; no guild filtered; worked examples first; the round plan. R-951 settles R-942: the runner's team's fault whoever had the interrupt.
+- R-953 to R-959 filed from his answers to Fable's review of the plan: the split spots read again in round 3; the team report keeps its form and layout; round 3 the model alone, the game plan round 4 and 5; the gate asks whether a call's usual result holds; Discovery folded in; the grid's count becomes the ledger; the advice list waits for Time X. PLAN 1, 8 and 12, REDESIGN "What waits" and DEFINITIONS follow; the review's note is deleted.
+- DEFINITIONS gains "The match report's model"; PLAN's rounds 2 and 3 carry the three checks and the model; the pending note is deleted.
+- The second runner rebuilt at its root on `round2-second-runner` (a0dad23): a stop is passed over only where the walk before it left the field. Men v hold 10:12 passes; hold v RACK 3:04 fails and waits on him; 140 plays move in 20 of 82 matches (177 as first built). Not landed (R-494).
+
 ## 2026-12-01, afternoon (Fable, Sentences lane): Time X, kind of decision by kind
 - `cases.py timex` (a report; no play, card or price moves): when the gap between two answers has reached 90% of the largest it gets, with the share of redrawn matches at each time. `data/model/timex_cases.json`.
 - On round 1's plays (1,012 matches): flag answers show by 60 to 90 s and fade by 180 s; numbers calls 60 to 120 s; the main fight while a split is out 120 to 180 s or later; 17 of 47 pairs show no effect to time.

@@ -93,23 +93,26 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   move, in `flag_lead` and `lead_band` of a position alone (220 at the play's own second, 138 of them to another band, 200 holding the stand they
   have just taken; the rest in the position 60 s before or at the second a play is told); none gone, none new; 323 Classic rows pass. Men v RACK
   0:51: RACK holds the stand it has just taken and is half a flag up (0.69), where the card said flags level (-0.33).
-- **Fault (i), a second runner who stops short of his spawn, built and NOT landed: branch `round2-second-runner` (5786a28), waiting on his word.**
-  What was built: `run_starts` reads a runner whom the last leg leaves with neither a set-off nor a wait through a stop he made alone on his way
+- **Fault (i), a second runner who stops short of his spawn: rebuilt, NOT landed. Branch `round2-second-runner` (a0dad23), waiting on his word.**
+  What is built: `run_starts` reads a runner whom the last leg leaves with neither a set-off nor a wait through a stop he made alone on his way
   home (apart from his team's main group, giving up less than an aggro bubble of the ground made), and `_flag_rows` reads a second player sent at
   the opening once the other team's flag is in as a decision of its own second, not as part of a double run from the gates. With both, his amended
-  row f1-45cf-4 holds (RACK double run told from 0:29, leaving the stand area at 0:35, the 0:51 cap said beside it) and HC v cope 0:30 ("HC
-  stays": HC's Mes/A goes back at 0:18, before cope's first cap at 0:26) holds. Why it is not landed (R-494): two rows he graded Classic and
-  marked correct start elsewhere by the same reading. hold v RACK 3:04 (f1-d492-9): RACK's Air Ele 2 leaves the stand at 2:28, stands 40 outside
-  the spawn's 800 from 2:42, RACK caps at 2:50, he takes the flag at 2:54: the same shape as Men v RACK, a second runner gone before his team's
-  cap, where his row says "RACK single run (Air Ele 2)" (put to him). Men v hold 10:12 (f1-572c-35): hold's Earth Ele, at home with his team
-  while Men fights in hold's pit, walks about inside his own pit before the new flag is there at 9:58; the reading takes that for going back from
-  9:44, which is wrong: the stop reading over-reaches on a player moving about in his own base, and is to be rebuilt so that it does not (the
-  walk it reads back to must be a leaving of the team on the field, not a move inside the base). Read through every stop, whether or not the last
-  leg is a set-off by itself, twelve Classic flag rows fail: tried and taken out. Measured on the development set against `round2-reading`
-  fa3aca7: 179 of 6,933 plays in 27 of 82 matches (flag plays 29 gone, 26 new, 28 changed; the rest are plays that take a runner's absence or a
-  play's place from them: 39 split, 27 numbers, 19 opening). The count of 18 flag plays in 13 matches given before was of runs the flag's own
-  record already called a double run; the reading at its root reaches further. The old auto check of f1-45cf-4 (a start in [45, 57]) fails with
-  the fix and is retired when it lands.
+  row f1-45cf-4 holds (RACK double run told from 0:29, the 0:51 cap said beside it) and HC v cope 0:30 ("HC stays") holds.
+- **The rebuild (2026-12-01, evening).** As first built (5786a28) the stop reading over-reached on Men v hold 10:12 (f1-572c-35, Classic): hold's
+  Earth Ele, at home while Men fights in hold's pit, walks from one side of his own pit to the spawn at 9:44 (2,500 to 340 from it), steps away
+  to 1,050 and takes the new flag at 10:02; his step away was read as a stop on his way home and the walk across the pit as a runner sent at 9:44,
+  so Men's run of 10:12 became the answer to it. The root: going back for a flag is a leaving of the field, and that walk never left his base.
+  A stop is now passed over only where the walk read back to (`for_good`) starts outside his own base and pit (`home`, the test `waited_back`
+  already used; `place_at`); otherwise the last leg stands as it was read. No figure is added. Men v RACK 0:29 is unchanged (the Mes/A turns at
+  the stand); Men v hold 10:12 passes.
+- **Where it stands (R-494).** Against `round2-reading` fa3aca7 on the development set: 140 of 6,933 plays move in 20 of 82 matches, the play's
+  `moment` aside (86 changed: 35 split, 21 flag, 12 opening, 11 numbers, 3 boost, 4 pushes; 31 gone: 22 flag, 9 numbers; 23 new: 22 flag, 1
+  numbers); the first build moved 177 by the same count (109, 41, 27). The review key: 321 Classic rows pass and two fail. hold v RACK 3:04
+  (f1-d492-9): RACK's Air Ele 2 leaves the stand at 2:28, stands 40 outside the spawn's 800 from 2:42, RACK caps at 2:50, he takes the flag at
+  2:54: the same shape as Men v RACK, where his row says "RACK single run (Air Ele 2)"; put to him, and left failing until he answers. The old
+  auto check of f1-45cf-4 (a start in [45, 57]) fails because his amended reading now holds; it is retired in main's review key when the fix
+  lands. History row c1-2 (Men v RACK 0:51, marked "partly" before 2026-11-15) no longer holds: reported, blocks nothing. Read through every
+  stop, whether or not the last leg is a set-off by itself, twelve Classic flag rows fail: tried and taken out.
 
 ## The obelisk of Isle of Meditation: the check of `other_stand` (R-931; 2026-12-01)
 - `Moments.flag_lives` sets `other_stand` on a flag put down within 400 of the Obelisk flag stand, with no enemy player on it, that gvg.report's flag
