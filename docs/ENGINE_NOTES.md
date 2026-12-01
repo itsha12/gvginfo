@@ -956,7 +956,7 @@ index pointing here. Read the section for a reading before changing it, and keep
 
 ### 34. Documents
 - Documents: SPEC.md and METHODS.md are replaced in place; the CHANGELOG gets at most ten lines per session; HANDOFF.md
-  stays under 80 lines. Don't write session narrative into any other file.
+  stays under 80 lines below its "Start a new chat" block, which every rewrite keeps at the top. Don't write session narrative into any other file.
 - **Cheaper reads (R-871; ruled 2026-11-29, nothing built).** Opus drafts into `docs/opus/`, Fable checks and puts in place; no document is
   changed in place before the check. In this order (the first pays on every chat); none waits on the trial or the merge, none touches the branch:
   1. **`CLAUDE.md` short**: at most 8,000 characters (23,753 on 2026-11-29; it is loaded once for each checkout a chat opens). Stays: the two

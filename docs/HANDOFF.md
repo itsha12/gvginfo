@@ -1,6 +1,18 @@
 # GvG Info: handoff
 
-Rewritten each session; under 80 lines and about 6,000 characters. `CLAUDE.md` is loaded already: read this, then
+## Start a new chat (paste one; this block stays at the top of every rewrite, outside the size limit)
+New Claude Code session in the desktop app, from the local clone (already checked out; never clone it again).
+- **Coordinator** (Opus, one, pinned):
+  `Coordinator: read docs/WORKFLOW.md and docs/HANDOFF.md, check GitHub and the linked sessions, then tell me where things stand.`
+- **Reading** (Fable):
+  `Reading lane: fetch main, read docs/HANDOFF.md and the "For Fable" section of docs/OPUS.md, then take the Reading item of "Next" in your own worktree. One job; end with HANDOFF rewritten and the work pushed.`
+- **Sentences** (Fable, only when its "Next" item does not wait on Reading):
+  `Sentences lane: fetch main, read docs/HANDOFF.md and the "For Fable" section of docs/OPUS.md, then take the Sentences item of "Next" in your own worktree. One job; end with HANDOFF rewritten and the work pushed.`
+- **Report** or **Background** (Opus):
+  `Report lane (or: Background lane): fetch main, read docs/HANDOFF.md (its "For Opus") and docs/OPUS.md, then take that lane's item of "Next" in your own worktree. One job; end with the work pushed and anything for Fable or Denning written where OPUS.md says.`
+
+## How to read this
+Rewritten each session; under 80 lines and about 6,000 characters below the starter block. `CLAUDE.md` is loaded already: read this, then
 `docs/WORKFLOW.md` if unsure whose a job is, then only the section of `docs/ENGINE_NOTES.md` named beside the item
 you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.md` (search it), definitions
 `docs/DEFINITIONS.md`, history `docs/CHANGELOG.md`, execution `docs/EXECUTION.md`.

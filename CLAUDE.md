@@ -81,7 +81,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   page a model, not a log: merge duplicates and keep match detail on the reviews page.
 - The engine's documents, and what each is for. At the start of a chat read only `docs/HANDOFF.md` (this file is
   already loaded); open the others when the task needs them:
-  - `docs/HANDOFF.md`: under 80 lines: state, next step, open rulings. Rewritten, not appended.
+  - `docs/HANDOFF.md`: a "Start a new chat" block of paste-ready prompts at the top (always kept, kept current),
+    then under 80 lines: state, next step, open rulings. Rewritten, not appended.
   - `docs/ENGINE_NOTES.md`: how each engine reading is built and what it is tested against (index below). Read the
     section for a reading before changing it, and update it in the same session.
   - `docs/SPEC.md`: the engine as it is now (tiers, nodes, decisions, the rules every node follows). Current state
@@ -208,7 +209,7 @@ The full rules, with how each reading is built and the games it is tested agains
 - Never decode or print a sealed field (blind picks, golden moments). Transcripts never go in the repo: paraphrased
   statements only.
 - Documents: SPEC.md and METHODS.md are replaced in place; the CHANGELOG gets at most ten lines per session; HANDOFF.md
-  stays under 80 lines. Don't write session narrative into any other file.
+  stays under 80 lines below its "Start a new chat" block, which every rewrite keeps at the top. Don't write session narrative into any other file.
 - Before an engine change ships, a fresh session reads `knowledge/model.md` alone and must be able to explain each
   node in GvG terms (the readability test).
 - Never add a `.py` file to `tools/replay_analysis/` for site or tooling work: every file there is part of the
