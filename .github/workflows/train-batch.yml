@@ -526,6 +526,7 @@ jobs:
       - name: Held-out models and fight-state predictions
         working-directory: tools/replay_analysis
         run: |
+          source ../golden/memwatch.sh      # says the free memory each minute; out of memory, the step fails with its log kept
           python3 cache.py warm
           python3 -c "import learning as L, model as M; L.fightstate_extra([m for b in M.batches() for m in b['matches']])"
       - name: Pack the prepared state
@@ -579,7 +580,9 @@ jobs:
           touch /tmp/marker && sleep 1
       - name: Build this part of the report
         working-directory: tools/replay_analysis
-        run: python3 learning.py part "${{ matrix.arg }}" --out /tmp/out
+        run: |
+          source ../golden/memwatch.sh
+          python3 learning.py part "${{ matrix.arg }}" --out /tmp/out
       - name: Pack this part
         run: |
           git add -A && git diff --cached --binary HEAD > /tmp/out/${{ matrix.id }}.patch
@@ -635,6 +638,7 @@ jobs:
       - name: Learning report (join the parts, the families' section, the model page)
         working-directory: tools/replay_analysis
         run: |
+          source ../golden/memwatch.sh
           python3 learning.py finish /tmp/parts
           python3 status.py sync > /dev/null
       - name: Save prepared data
