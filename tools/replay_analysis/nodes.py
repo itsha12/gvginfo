@@ -217,13 +217,16 @@ def _model(node, n_matches):
 
 
 _ROWS = {}
-def node_rows(node, rid):
-    """A node's rows for one match (shared cache, cache.py: keyed by the engine code they are built from)."""
+def node_rows(node, rid, keep=True):
+    """A node's rows for one match (shared cache, cache.py: keyed by the engine code they are built from). keep=False
+    reads them without holding them in this process: a caller going through every match (the frame of a fit, the
+    fight-state predictions) would otherwise hold every match's rows as dicts, about 6 MB a match."""
     import cache
     key = (node, rid)
-    if key not in _ROWS:
-        _ROWS[key] = cache.prepared("rows", rid, lambda: _build_rows(node, rid), sub=node)
-    return _ROWS[key]
+    if key in _ROWS: return _ROWS[key]
+    rows = cache.prepared("rows", rid, lambda: _build_rows(node, rid), sub=node)
+    if keep: _ROWS[key] = rows
+    return rows
 
 
 def heldout_node(node, ids, rid):
@@ -248,7 +251,16 @@ def _frame(node, ids):
     import pandas as pd
     from integrity import usable
     ids = usable(list(ids))
-    df = pd.DataFrame([r for rid in ids for r in node_rows(node, rid)])
+    # one match at a time, and only what a fit reads (the match, the result, the weight, the variables as numbers): the
+    # same rows in the same order with the same values as one table of every row, without holding every row as a dict
+    parts = []
+    for rid in ids:
+        rows = node_rows(node, rid, keep=False)
+        if not rows: continue
+        d = pd.DataFrame(rows); fc = [c for c in DESC[node] if c in d.columns]
+        d = d[["match", "y", "w"] + fc].copy(); d[fc] = d[fc].astype(float)
+        parts.append(d)
+    df = pd.concat(parts, ignore_index=True); del parts
     feats = features_for(node, df["match"].nunique())
     return df, df[feats].astype(float), df["y"].astype(int), df["match"], df["w"].astype(float)
 
@@ -284,9 +296,11 @@ def _jobs(node, X, y, g, w):
     from sklearn.model_selection import GroupKFold
     folds = list(GroupKFold(n_splits=min(6, g.nunique())).split(X, y, g))
     bc = BASE_COLS[node]
-    jobs = [("fold", g.iloc[tr].nunique(), X.iloc[tr], y.iloc[tr], w.iloc[tr], X.iloc[te], bc) for tr, te in folds]
-    jobs.append(("full", g.nunique(), X, y, w, None, bc))
-    return folds, jobs
+    def make(i):          # job i, made when a worker is about to take it (parallel.run_lazy): each fold is most of the data
+        if i == len(folds): return ("full", g.nunique(), X, y, w, None, bc)
+        tr, te = folds[i]
+        return ("fold", g.iloc[tr].nunique(), X.iloc[tr], y.iloc[tr], w.iloc[tr], X.iloc[te], bc)
+    return folds, make, len(folds) + 1
 
 
 def validate(node, df, X, y, g, w, done):
@@ -307,8 +321,8 @@ def fit_nodes(nodes, ids):
     out = {}
     for node in nodes:
         df, X, y, g, w = _frame(node, ids)
-        folds, jobs = _jobs(node, X, y, g, w)
-        res = parallel.run(_node_job, jobs)
+        folds, make, n = _jobs(node, X, y, g, w)
+        res = parallel.run_lazy(_node_job, make, n)
         val, held = validate(node, df, X, y, g, w, (folds, res[:-1], res[-1])); e = res[-1]
         terms = M.readable(e, list(X.columns), X)
         for t in terms:

@@ -56,27 +56,12 @@ def _fit_job(job):
 def build(ids, extra=()):
     """Out-of-match predictions for ids (by groups) and for extra (from a model on all ids). Only the groups with a
     match still to predict are fitted (the learning report calls this again with the newest replays as extra, after
-    cache.py warm has built the trained ones), and the fits run side by side (parallel.py). Same models, same
-    predictions."""
-    import nodes as N, parallel
+    cache.py warm has built the trained ones). One group at a time, its table and model let go before the next: six
+    tables of most of the trained matches held at once ran a 16 GB machine out of memory at 1,111 matches (the third
+    Train batch, 46644371210). Same models, same predictions."""
     ids = list(ids)
-    os.makedirs(_dir(), exist_ok=True)
-    have = lambda r: os.path.exists(os.path.join(_dir(), r + ".json"))
-    groups = [g for g in (ids[i::FOLDS] for i in range(FOLDS)) if g and not all(have(r) for r in g)]
-    extra = [r for r in extra if not have(r)]
-    if not groups and not extra: return      # already built for this training set and engine
-    jobs, cols = [], []           # each fit's own variables (they depend on how many matches it is trained on)
-    for g in groups:
-        df, X, y, gg, w = N._frame("deaths", [x for x in ids if x not in g])
-        jobs.append((X, y, w, gg.nunique())); cols.append(list(X.columns))
-    if extra:
-        df, X, y, gg, w = N._frame("deaths", ids)
-        jobs.append((X, y, w, gg.nunique())); cols.append(list(X.columns))
-    models = parallel.run(_fit_job, jobs)
-    for g, e, c in zip(groups, models, cols):
-        for rid in g: rows = N.node_rows("deaths_all", rid); _save(rid, rows, _predict(e, rows, c))
-    if extra:
-        for rid in extra: rows = N.node_rows("deaths_all", rid); _save(rid, rows, _predict(models[-1], rows, cols[-1]))
+    for k in range(FOLDS): build_group(ids, k)
+    build_extra(ids, extra)
 
 
 def build_group(ids, k):
@@ -86,8 +71,8 @@ def build_group(ids, k):
     g = ids[k::FOLDS]
     if not g or all(os.path.exists(os.path.join(_dir(), r + ".json")) for r in g): return g
     df, X, y, gg, w = N._frame("deaths", [x for x in ids if x not in g])
-    e = _fit_job((X, y, w, gg.nunique())); c = list(X.columns)
-    for rid in g: rows = N.node_rows("deaths_all", rid); _save(rid, rows, _predict(e, rows, c))
+    e = _fit_job((X, y, w, gg.nunique())); c = list(X.columns); del df, X, y, gg, w
+    for rid in g: rows = N.node_rows("deaths_all", rid, keep=False); _save(rid, rows, _predict(e, rows, c))
     return g
 
 
@@ -98,8 +83,8 @@ def build_extra(ids, extra):
     extra = [r for r in extra if not os.path.exists(os.path.join(_dir(), r + ".json"))]
     if not extra: return
     df, X, y, gg, w = N._frame("deaths", ids)
-    e = _fit_job((X, y, w, gg.nunique())); c = list(X.columns)
-    for rid in extra: rows = N.node_rows("deaths_all", rid); _save(rid, rows, _predict(e, rows, c))
+    e = _fit_job((X, y, w, gg.nunique())); c = list(X.columns); del df, X, y, gg, w
+    for rid in extra: rows = N.node_rows("deaths_all", rid, keep=False); _save(rid, rows, _predict(e, rows, c))
 
 
 _C = {}
