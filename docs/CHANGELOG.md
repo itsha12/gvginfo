@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01 (Fable, Reading lane, the same Claude Code session): three failed Train batches, their fixes, the batch landed
+- The Train batch failed four times and committed nothing each time (46577496690; 46644371210, `prepare`, memory; 46665843331, `part`, a henchman game; and the one between). Each stop and its fix: ENGINE_NOTES.md 38, last items.
+- Memory fixes, no play moved: the win model's tables read one at a time (625d890); the fight-state predictions no longer built twice, the deaths model's jobs made one at a time (26cf98c); a memory watch beside `prepare`, `part` and `finish` (`tools/golden/memwatch.sh`).
+- `batch-henchman-values` (d92859c, at Denning's word): the event-layer values leave out the games with a henchman (R-477); the read of fetched matches reads what a batch takes in, henchman games through their two steps, with the win model's table as a step (549 matches clean, 46672972828).
+- Denning's standing yes (in `docs/WORKFLOW.md`): a fix of memory or time alone which moves no play may be merged and the batch run again without asking him.
+- The fifth batch landed (46674645824, main 520e408, batch 18): 636 matches added, 1,015 read, 58,719 plays; the 524 matches read before differ in 0 plays and 0 moments, execution records in 386 (the usual rank and the values move, R-926); 323 Classic rows, 15 truths; the win model 85% on unseen matches against 77% for strength alone (log loss 0.361 v 0.482).
+
 ## 2026-11-30, late night (Fable, Reading lane, a Claude Code session): the checkpoint resumed, the read of fetched matches
 - Documents only (1 December, Denning's yes on document sizes): ENGINE_NOTES.md section 44 split word for word into six files in `docs/engine_notes/` (index under its heading) and section 37 moved to `docs/engine_notes/archive.md`.
 - Rulings R-932 (the one-line moments become accounts as decision cards; a push on a flagger keeps no alternatives), R-933 (the resumption: trial, merge, one batch; `round1-fix`'s pressure fix kept), R-934 (the fetched matches are read for errors before any batch).
