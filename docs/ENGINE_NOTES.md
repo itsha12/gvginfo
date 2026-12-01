@@ -600,6 +600,26 @@ index pointing here. Read the section for a reading before changing it, and keep
   the flag lead it prices by rule. Down after kills, falling to footmen shows at 30 s on the win model (90 s on the stand-in) and is gone by 180 s.
   A failed spike is in no stored record by the second (the reports hold deaths, the attempts file counts): the measurement lane's to write.
 
+- **The worked examples (R-950): what he has said so far (1 December 2026, evening; nothing built).** Eight were proposed (a flag run, run again, their
+  boost, down and up on numbers after kills, the main fight while a split is out, the answer to a split, a death). His word on the first, the flag run:
+  it "generally reads the way", with two corrections, and he will review again later. (1) Never "you": the guild is named ("MBP held off: no runner out
+  15 s later"). (2) The why is missing, and a decision's sentence must carry it: "we need to be looking for the why always, and we need to make sure we
+  are building toward the correct output." A reader must come away knowing why the call is usually the better one and why this team's result differed:
+  his own summary of what the sentence should let him say, "MBP was up on flags, the data says they should stay and kill. They failed to kill so they
+  lost flag advantage and on top of that, they took deaths whilst down on players. Looks like a decent call but terrible execution." So the form is:
+  the spot (flags, players at the fight, who holds the stand); the call; the result at the kind's time; what teams in like spots who made the same
+  call usually got for it, in its parts (kills, deaths, flag lead, NPCs, boost: `hard` on the like cases, read at the same time), and what this team
+  got in the same parts; the usual result of the call and of the other answer; then the faults. The first example as it stands with the parts read from
+  the data (MBP v Crew 18:46, https://gvg.report/report/b2611ae9-afb9-5829-a97a-a9b81a7afc56#map; stand-in price, 60 nearest like spots, a scratch
+  pass): "Crew's Air Ele 1 set off for a flag at 18:46. MBP held the stand, was 0.3 flags ahead and had 5 at the stand against Crew's 3. MBP held off:
+  no runner out 15 s later. 60 s on it had cost MBP 14.5% WR (82% to 67%). Teams in like spots who held off usually gave up 0.7 flags of lead and got
+  kills for it: 0.47 kills against 0.25 deaths of their own, a kill with no death in one case in four. MBP gave up 0.8 flags and got no kill: it lost
+  three players and was the side down at the stand for 34 of the 60 s. Teams who held off usually lost 0.8% WR; those who sent a runner at once lost
+  4.1%. The call was the usual better one; the 13.7 points beyond the usual are execution. MBP's faults in that minute: the Hammer dies to a spike at
+  19:13 (no prot, cast into an interrupt); the 8 Monk dies at 19:39 (no shield set, no heal); the Stand Mes dies at 19:44 (no shield set, Deep Wound
+  left on, no prot, no heal)." Not approved: he reviews it again. The times are held: he rules on no Time X or Time Y until the price has been reviewed
+  (R-946), since both move with the price (the item above); the examples' figures are redone then.
+
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
   split on the clock of the second it is told (R-562): when it left, crossed, could first do something and was first defended; at `SPLIT_TRACK_S` from
