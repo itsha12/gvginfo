@@ -39,7 +39,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
   (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
   readability test on `knowledge/model.md`.
-- Round 2: his answers on 3.8 (put to him 2026-11-30, night); the match report's team and view toggles (`report-by-team` d462e18, his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete). At round 1's Train
+- Round 2: his answers on 3.8 (put to him 2026-11-30, night); the match report's team and view toggles (`report-by-team` 0e487ef, rebuilt on round 1's report at his word of 22:16: line-ups always shown, both teams side by side in key moments too, cycles in time order, accounts laid out as the flag cards are; his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete). At round 1's Train
   batch: the grid's questions (1) and (2), with the five reports.
 
 ## The match report (the output, R-897)
@@ -264,6 +264,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - 2026-11-30, night: the first-minute errands' specification drafted (3.8 of the round 2 draft) from the 75 and 80
   counted matches (scratch script outside the repository): the seed objects in gvg.report's carrier inferences, a
   seed taken to the enemy's circle, the obelisk capped in 3 matches, its effect not in the record; questions put to him.
+- 2026-11-30, night: `report-by-team` rebuilt on main after round 1's merge (0e487ef; his changes of 22:16; tried on Men v RACK with round 1's accounts from the trial's `account_cases.json`, no script error).
 - 2026-11-30, night: at his word the team report folded into the match report as two toggles (`report-by-team` d462e18; checked in a headless Chrome on two matches, no script error; a viewing copy as an artifact).
 - 2026-11-30, night: his answers of 21:46 filed for Fable (the six groups approved with changes; his account of Men v
   RACK's flag run as grid question (3); the errands taken up for the halls with matches as grid question (4)).
