@@ -42,9 +42,13 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   stays (the win model's tests are not "no worse"). Waits on him: whether the round reads the split spots again.
 - Python 3.12.10 is on this computer (his yes), the packages in the Reading worktree's `.venv`. A fix of memory or
   time alone that moves no play may be merged and a batch run again without asking (`docs/WORKFLOW.md`).
-- **Asked 1 December (Opus): which reading time chooses the advice?** It is picked by what did best H s later, so the 60, 90
-  and 180 s rows of `knowledge/advice.md` are three advices. (a) Choose on 180 s, read it at 60/90/180 (recommended; Reading, a round's
-  list); (b) a time per kind of situation; (c) keep, the page saying so. Branches: 13 deleted at his word (1 December).
+- **His model of the match report (discussion with Fable, 1 December): `docs/pending/advice-times-2026-12-01.md`,
+  his words, for Reading to file as rulings (from R-943), then delete that file.** It overtakes the advice-times
+  question. Each kind of decision has its own "Time X" (and a death a "Time Y"); the report says "You made decision
+  Y; it resulted in -15% WR; teams in similar situations making decision Y usually resulted in +10% WR", then lists
+  either team's faults; a ledger gives every win point once; like spots get measured weights and a distance limit;
+  the price is reviewed with the win model as candidate (amends R-904, nothing switched before the checks are shown
+  to him). Which round each part goes to waits on him (coordinator asked). Branches: 13 deleted (1 December).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Read this, then `docs/WORKFLOW.md` if unsure whose a
