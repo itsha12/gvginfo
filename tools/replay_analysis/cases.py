@@ -67,6 +67,7 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py ladder <plays file> [--json <out.json>]                         the timing ladder: a check of the flag readings (no prices, no advice)
         python3 cases.py main-fight <plays file> [--json <out.json>]                     the split family's other half: the main fight while a split is out
         python3 cases.py times <plays file> [--json <out.json>]                          the times a card is read at (R-890): what followed every 30 s, the check's steps 2 to 5 (a report; no card reads it)
+        python3 cases.py exchange <plays file> [--json <out.json>]                       a flag call read at the end of its exchange (R-967) and like spots level at the start; no price in it
         python3 cases.py splits <plays file> [--json <out.json>]                         the split family, stage 1: the answer to a split, its readings checked and what followed each answer
         python3 cases.py pushes <plays file> [--json <out.json>]                         pushing the flagger, stage 1: its readings checked and what followed each push
         python3 cases.py held <plays file> [--json <out.json>]                           a team held in its base, stage 1: its readings checked and what followed each hold
@@ -1479,6 +1480,298 @@ def timex(path, out_json=None):
     pr("\nNot read here: the opening (its own times, 5:00 and 8:00 from the gates, R-590); a push on a flagger and a team held in its base (their plays record what happened, not a choice between two answers).")
     pr("Time Y (how long a death, or another execution event, takes to show) is not measured here: no play is told at a death, so no position is recorded at its second. It could be read the same way from a")
     pr("record of the position at each death and every 30 s after it (the measurement lane's to add, as `followed` was), each death set against seconds of other matches in a like position with no death.")
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+# ---- a flag call read at the end of its exchange (R-967), and like spots whose two groups are level at the start (notes 45). No price in any of it
+EXCH_ENDS = ("both flags in", "their flag in, our runner stopped", "their flag in, no answer sent", "their runner stopped, our flag in", "their runner stopped, our runner stopped",
+             "their runner stopped, no answer sent")
+EXCH_K = 60                                      # the like spots a call (the first worked example's; not chosen by a price here, since `choose_k` scores a K on the priced result)
+EXCH_BOTH = "a runner sent"                      # the two answers of a spot: a runner out by the read (a single runner or a double run), or none yet
+LEVEL_SHARE = 0.95                               # two groups are level where no part of the start differs between them by more than random halves of the same like spots differ in this share of draws: the cut is measured in each run, not set (the share is Claude's, R-899: his to overrule)
+LEVEL_CUTS = (0.25, 0.35, 0.5)                   # ... and the count of level spots is given at these three fixed cuts beside it, so the choice can be seen
+LEVEL_PARTS = (("flag lead at the call", lambda p: p["state"]["flag_lead"]), ("own players at the main fight", lambda p: p["state"]["main"][0]), ("their players at the main fight", lambda p: p["state"]["main"][1]),
+               ("own players alive", lambda p: p["state"]["alive"][0]), ("their players alive", lambda p: p["state"]["alive"][1]),
+               ("own morale", lambda p: p["after"]["90"]["morale"][0][0]), ("their morale", lambda p: p["after"]["90"]["morale"][1][0]),
+               ("pit NPCs lost, own less theirs", lambda p: p["state"]["npcs_lost"][0][0] - p["state"]["npcs_lost"][1][0]), ("strength gap", None),
+               ("60 s before: change in the flag lead", lambda p: _b60(p, lambda b: b["lead_change"])), ("60 s before: own deaths", lambda p: _b60(p, lambda b: b["deaths"][0])),
+               ("60 s before: their deaths", lambda p: _b60(p, lambda b: b["deaths"][1])),
+               ("60 s before: seconds up at the main fight less seconds down", lambda p: _b60(p, lambda b: b["numbers"]["main_up_s"] - b["numbers"]["main_down_s"])))
+LEVEL_BEFORE = tuple(n for n, (name, _) in enumerate(LEVEL_PARTS) if name.startswith("60 s before"))
+EXCH_PARTS = (("kills", "{:5.2f}"), ("deaths", "{:6.2f}"), ("net kills", "{:+9.2f}"), ("flag lead change", "{:+16.2f}"), ("own boosts", "{:10.2f}"), ("their boosts", "{:12.2f}"), ("own NPCs lost", "{:13.2f}"),
+              ("their NPCs lost", "{:15.2f}"), ("share of the time up at the main fight", "{:38.0%}"), ("share down", "{:10.0%}"), ("seconds read", "{:12.0f}"))
+EXCH_NETS = ("net kills", "flag lead change")     # the parts two answers can be set side by side on: a count of one side's (kills, deaths, boosts, NPCs) grows with the seconds read, and the two answers' exchanges are not the same length
+
+
+def _b60(p, f):
+    b = (p.get("before") or {}).get("after")
+    return None if not b else f(b)
+
+
+def exchange_end(p):
+    """When the exchange a flag play belongs to is over (R-967), in seconds from the play's clock (their runner's set-off; our cap where our own runner was
+    already out), from the run records on the play. A flag is in where its run ends captured; a run that ends any other way (returned, put down, or with no way recorded) is a
+    runner stopped. Both flags get in: the later of the two arrivals. One runner is stopped, or no answer is sent: the boost
+    that follows, which is the first boost of either team after the clock, and never before a flag of the exchange that did get in. Then the second of the
+    stored record it is read at: the first of the every-30-s record at or after the end (so the end itself is inside the read), with the seconds between
+    the two and what else fell in them (a cap, a boost). An end the record does not reach is said with its reason, never read at another time (R-460)."""
+    k, tr = p["clock"], p["track"]
+    a, shift = k["anchor"], k["anchor"] - k["their_off"]      # the track's caps and boosts are on their runner's set-off; the record of what followed is on the play's clock
+    caps, boosts = [t - shift for t, _ in tr["caps"]], [t - shift for t, _ in tr["boosts"]]
+    theirs = k["their_end"] - a if (p.get("beside") or {}).get("their_flag") == "captured" else None
+    ours = k["our_end"] - a if k["our_how"] == "captured" else None
+    if theirs is not None and ours is not None: kind, end = EXCH_ENDS[0], max(theirs, ours)
+    else:
+        kind = ("their flag in" if theirs is not None else "their runner stopped") + ", " + ("our flag in" if ours is not None else "no answer sent" if k["our_off"] is None else "our runner stopped")
+        boost = min((t for t in boosts if t > 0), default=None)
+        end = None if boost is None else max([boost] + [x for x in (theirs, ours) if x is not None])
+    out = {"kind": kind, "end": end, "read": None, "why": None, "their_in": theirs, "our_in": ours}
+    if end is None: out["why"] = "no boost in the record after the call"; return out
+    read = next((int(H) for H in TIMES if int(H) >= end), None)
+    if read is None: out["why"] = f"the exchange ends after the {TIMES[-1]} s the record holds"; return out
+    out.update(read=read, slack=read - end, in_slack=[w for w, ts in (("cap", caps), ("boost", boosts)) if any(end < t <= read for t in ts)])
+    return out
+
+
+def _exch_parts(af, H):
+    """The plain results of a window, in its parts (own first): no price in them."""
+    nm = af["numbers"]
+    return [af["deaths"][1], af["deaths"][0], af["deaths"][1] - af["deaths"][0], np.nan if af["lead_change"] is None else af["lead_change"], af["boosts"][0], af["boosts"][1], af["npcs"][0], af["npcs"][1], nm["main_up_s"] / H, nm["main_down_s"] / H, H]
+
+
+def exchange_cases(D, M):
+    """One case a flag play that answers their run, as `cases` takes them (Shadow of Haste runs, the opening, a flag already in hand and a stand nobody holds
+    set aside), with no price on it: the end of its exchange, the plain results in their parts at the read of that end and at 60 s, the variables like spots
+    are found on (those of `cases` without the chance of winning: the price plugs in there once it is decided, R-946) and the parts of its start."""
+    out, skipped = [], collections.Counter()
+    for p in D["plays"]:
+        if p["play"] != "flag" or "state" not in p: continue
+        if p.get("soh") or p.get("runner_soh"): skipped["Shadow of Haste run (R-456)"] += 1; continue
+        if p.get("opening"): skipped["the opening: a different decision (R-541)"] += 1; continue
+        if p["ours"] == "a flag already in hand": skipped["a flag already in hand: no run to answer with"] += 1; continue
+        m, st = M[p["rid"]], p["state"]
+        if "followed" not in p: raise ValueError(f"the plays file carries no `followed` for {p['id']}: run moments.py all again on this engine (R-460)")
+        af = dict(p["after"], **p["followed"])
+        if any(H not in af for H in TIMES): raise ValueError(f"{p['id']}: what followed is not recorded at {[H for H in TIMES if H not in af]} s (R-460)")
+        if not p.get("clock") or st["stand"] not in ("own", "enemy"): skipped["nobody holds the stand, or no clock on the play"] += 1; continue
+        if st["flag_lead"] is None or af["90"]["lead"][0] is None: skipped["flag lead not read"] += 1; continue
+        gap, tr, tms, stp, eta = m["gap"][p["team"]], p["their_runner"], p["teams"], p["steps"], p["clock"].get("their_eta_s")
+        beats = None
+        if st["boost_in"] is not None:
+            if st["stand"] == "own": beats = None if eta is None else eta < st["boost_in"]
+            else: beats = BACK_AND_RUN * m["run_s"] < st["boost_in"]
+        x = [st["flag_lead"], st["boost_in"], st["main"][0], st["main"][1], af["90"]["morale"][0][0], af["90"]["morale"][1][0], gap, m["run_s"],
+             st["res_in"], stp[0], stp[1], float(tr["monks"] > 0), tr["speed"], tms["snare"][1], tms["snare"][0], eta, None if beats is None else float(beats), _e_mean(D, p["rid"], p["id"], "their")]
+        e = exchange_end(p)
+        ended = e["read"] is not None and af[str(e["read"])]["ended"]
+        if ended: e = dict(e, read=None, why="the match ends before the read")
+        out.append({"id": p["id"], "rid": p["rid"], "fold": m["fold"], "team": p["team"], "t": p["t0"], "kind": "flag", "in_hand": False, "clock": p["clock"], "stand": st["stand"], "their": p["their"],
+                    "from_cap": bool(p["clock"].get("from_cap")), "x": x, "start": [gap if f is None else f(p) for _, f in LEVEL_PARTS], "end": e,
+                    "parts": None if e["read"] is None else _exch_parts(af[str(e["read"])], e["read"]), "parts60": None if af["60"]["ended"] else _exch_parts(af["60"], 60),
+                    "last_step_deaths": None if e["read"] is None else sum(af[str(e["read"])]["deaths"]) - (sum(af[str(e["read"] - 30)]["deaths"]) if e["read"] > 30 else 0)})
+    return out, skipped
+
+
+class LikeSpots:
+    """The cases of one scenario laid out for choosing like spots without a price: the nearest on the matching variables (standard units of the scenario,
+    equal weight, as `Scenario`), and whether the two groups so chosen are level on the parts of the start. `price`: one more column to find the nearest
+    on and one more part to be level on, the chance of winning at the call, once the price is decided (R-946): the place it plugs in."""
+    def __init__(self, C, with_before=False, price=None):
+        self.C = C
+        def units(rows):
+            X = np.array([[np.nan if v is None else v for v in r] for r in rows], float)
+            mu = np.array([np.nan if np.isnan(X[:, j]).all() else np.nanmean(X[:, j]) for j in range(X.shape[1])])
+            sd = np.array([np.nan if np.isnan(X[:, j]).all() else np.nanstd(X[:, j]) for j in range(X.shape[1])])
+            sd[~(sd > 0)] = 1.0
+            return (X - np.where(np.isnan(mu), 0.0, mu)) / sd
+        extra = [[price(c)] for c in C] if price else [[] for _ in C]
+        self.P = units([c["start"] + e for c, e in zip(C, extra)])       # the parts of the start; a part not read for a case (the first minute has no 60 s before) stays blank
+        Zx = np.nan_to_num(units([c["x"] + e for c, e in zip(C, extra)]))     # a variable not read for a case: the scenario's mean, so it leans nowhere
+        self.Z = np.column_stack([Zx, np.nan_to_num(self.P[:, list(LEVEL_BEFORE)])]) if with_before else Zx
+        self.rid = np.array([c["rid"] for c in C])
+        self.sent = np.array([c["call"] != NONE for c in C])
+        self.read = np.array([c["parts"] is not None for c in C])
+        self.Y = np.array([c["parts"] if c["parts"] is not None else [np.nan] * len(EXCH_PARTS) for c in C], float)
+
+    def groups(self, i, K=EXCH_K):
+        """The K nearest spots of other matches that held off and the K nearest that sent a runner, among the spots whose exchange is read; None under the
+        floor of R-538 for either."""
+        out = []
+        for sent in (False, True):
+            j = np.flatnonzero((self.sent == sent) & (self.rid != self.rid[i]) & self.read)
+            j = j[np.argsort(((self.Z[j] - self.Z[i]) ** 2).sum(axis=1), kind="stable")[:K]]
+            if len(j) < MIN_PLAYS or len(set(self.rid[j].tolist())) < MIN_MATCHES: return None
+            out.append(j)
+        return out
+
+    def apart(self, g):
+        """How far apart the two groups stand on each part of the start, held off less sent, in the part's spread over the scenario."""
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return np.nan_to_num(np.nanmean(self.P[g[0]], axis=0) - np.nanmean(self.P[g[1]], axis=0))
+
+    def round_it(self, i, g):
+        """Do the like spots stand round the spot: on every part of its start, its own value inside nine in ten of each group's (the rule `Scenario.read` keeps
+        for the chance of winning, part by part)."""
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for j in g:
+                lo, hi = np.nanpercentile(self.P[j], [5, 95], axis=0)
+                if not np.all(np.isnan(self.P[i]) | np.isnan(lo) | ((lo <= self.P[i]) & (self.P[i] <= hi))): return False
+        return True
+
+
+def exchange(path, out_json=None):
+    """`cases.py exchange <plays file>`: a flag call read at the end of its exchange (R-967) and like spots whose two groups are level at the start (notes 45),
+    with no price in any of it (the price review comes first, R-963: no figure here is adjusted by a price, and the 60 s figures stand beside the new read only
+    to show what the read changes).
+      1  when the exchange ends, by how it ends, and how much of it the stored every-30-s record reaches;
+      2  whether that record is too coarse: the seconds between the end and the read, and what falls in them;
+      3  the plain results of each answer in their parts at that read (kills, deaths, flag lead, boosts, NPCs, the time up and down in players at the main
+         fight), as they fell, beside the same plays at 60 s;
+      4  like spots: for every spot the `EXCH_K` nearest that held off and the nearest that sent a runner, and whether the two groups are level on the parts
+         of the start (the position at the call and the 60 s before it), against how far apart random halves of the same like spots stand; whether the like
+         spots stand round the spot; how many spots that leaves, and the plain results of the two groups over them.
+    A report: no card, verdict or price reads it."""
+    import random, warnings
+    D, M = load(path)
+    C, skipped = exchange_cases(D, M)
+    pr = print
+    res = {"about": "cases.py exchange: a flag call read at the end of its exchange (R-967), and like spots level at the start (notes 45). No price in any figure.",
+           "matches": len(M), "plays": len(C), "skipped": dict(skipped), "K": EXCH_K}
+    pr(f"A flag call read at the end of its exchange (R-967), on {len(M)} matches: {len(C)} flag plays that answer their run" + "".join(f"; set aside, {k}: {v}" for k, v in skipped.items()))
+    pr("No price in any figure. The clock of a play is their runner's set-off (our own cap where our runner was already out). The end: the later of the two flags' arrival; where a runner is stopped or no "
+       "answer is sent, the first boost of either team after the clock (never before a flag that did get in). Read at the first of the every-30-s record at or after the end.")
+    # 1. when it ends
+    q = lambda v, f: sorted(v)[min(len(v) - 1, int(f * len(v)))]
+    pr(f"\n1. When the exchange ends, and what the stored record (to {TIMES[-1]} s) reaches")
+    pr(f"   {'how it ends':42} {'plays':>6}  {'ends, s: quarter / middle / three quarters':>42}  {'read':>6}  {'ends after ' + TIMES[-1] + ' s':>16}  {'no boost in the record':>22}")
+    res["ends"] = {}
+    for k in [k for k in EXCH_ENDS if any(c["end"]["kind"] == k for c in C)] + ["all"]:
+        v = [c["end"] for c in C if k == "all" or c["end"]["kind"] == k]
+        e = [x["end"] for x in v if x["end"] is not None]
+        n, rd = len(v), sum(x["read"] is not None for x in v)
+        late, none = sum(1 for x in v if (x["why"] or "").startswith("the exchange ends after")), sum(1 for x in v if x["why"] == "no boost in the record after the call")
+        qs = [q(e, f) for f in (0.25, 0.5, 0.75)] if e else None
+        pr(f"   {k:42} {n:>6}  {('%d / %d / %d' % tuple(qs)) if qs else 'not known':>42}  {rd / n:>6.0%}  {late / n:>16.0%}  {none / n:>22.0%}")
+        res["ends"][k] = {"plays": n, "ends_s": qs, "read": rd, "after_record": late, "no_boost": none}
+    why = collections.Counter(c["end"]["why"] for c in C if c["end"]["read"] is None)
+    pr("   Not read: " + "; ".join(f"{k}: {v}" for k, v in why.most_common()) + ". (The quarters are of the ends the record of caps and boosts holds, about 290 s from their runner's set-off.)")
+    res["not_read"] = dict(why)
+    R = read_cases(C)
+    pr(f"\n   By the answer as it stood at the read ({len(R)} reads of {len({c['id'] for c in R})} plays): how many of each answer's exchanges the record reaches, and how many end with both flags in")
+    res["by_answer"] = {}
+    for rd_at in READS:
+        for frm in (False, True):
+            for sent in (False, True):
+                v = [c for c in R if c["read"] == rd_at and c["from_cap"] == frm and (c["call"] != NONE) == sent]
+                if not v: continue
+                label = (f"our flag just in, {rd_at} s after our cap" if frm else f"{rd_at} s after their runner set off") + ": " + (EXCH_BOTH if sent else NONE)
+                kk = collections.Counter(c["end"]["kind"] for c in v)
+                got = sum(c["parts"] is not None for c in v)
+                pr(f"   {label:62} {len(v):>5}  read {got / len(v):>4.0%}  both flags in {kk[EXCH_ENDS[0]] / len(v):>4.0%}")
+                res["by_answer"][label] = {"reads": len(v), "read": got, "both_in": kk[EXCH_ENDS[0]]}
+    # 2. is the record too coarse
+    rd = [c for c in C if c["end"]["read"] is not None]
+    sl = [c["end"]["slack"] for c in rd]
+    cap, boost = sum("cap" in c["end"]["in_slack"] for c in rd), sum("boost" in c["end"]["in_slack"] for c in rd)
+    dth, alld = [c["last_step_deaths"] * c["end"]["slack"] / 30 for c in rd], [c["parts"][0] + c["parts"][1] for c in rd]
+    pr(f"\n2. Is the every-30-s record too coarse? Over the {len(rd)} plays read")
+    pr(f"   The read falls {sum(sl) / len(sl):.1f} s after the end on average (the middle play {q(sl, 0.5)} s; one in four {q(sl, 0.75)} s or more).")
+    pr(f"   In those seconds another cap falls in {cap / len(rd):.1%} of plays and a boost in {boost / len(rd):.1%}; deaths of either team in them, about {sum(dth) / len(dth):.2f} a play of the "
+       f"{sum(alld) / len(alld):.2f} the read counts ({sum(dth) / sum(alld):.0%}: the deaths of the last 30 s step, by the share of that step past the end).")
+    res["coarse"] = {"read": len(rd), "slack_mean": sum(sl) / len(sl), "slack_mid": q(sl, 0.5), "cap_in_slack": cap, "boost_in_slack": boost, "deaths_in_slack": sum(dth) / len(dth), "deaths_read": sum(alld) / len(alld)}
+    # 3. the plain results of each answer, as they fell
+    pr("\n3. The plain results of each answer in their parts, as they fell (no like spots yet, no price): at the end of the exchange, and the same plays at 60 s. "
+       f"A count of one side's grows with the seconds read, so two answers are set side by side on {' and '.join(EXCH_NETS)} only.")
+    head = f"   {'':64} {'reads':>5}  " + "  ".join(f"{n:>{len(f.format(0))}}" for n, f in EXCH_PARTS)
+    res["as_it_fell"] = {}
+    for rd_at in READS:
+        for frm in (False, True):
+            v = [c for c in R if c["read"] == rd_at and c["from_cap"] == frm and c["parts"] is not None and c["parts60"] is not None]
+            if not v: continue
+            title = f"our flag just in, their flag still on its way: {rd_at} s after our cap" if frm else f"their run, our answer {rd_at} s after their runner set off"
+            pr(f"   {title}\n{head}")
+            for sent in (False, True):
+                g = [c for c in v if (c["call"] != NONE) == sent]
+                if not g: continue
+                for key, when in (("parts", "at the end of the exchange"), ("parts60", "at 60 s")):
+                    mu = np.nanmean(np.array([c[key] for c in g], float), axis=0)
+                    pr(f"   {'  ' + (EXCH_BOTH if sent else NONE) + ', ' + when:64} {len(g):>5}  " + "  ".join(f.format(x) for (_, f), x in zip(EXCH_PARTS, mu)))
+                    res["as_it_fell"][f"{title}: {EXCH_BOTH if sent else NONE}, {when}"] = {"reads": len(g), **{n: float(x) for (n, _), x in zip(EXCH_PARTS, mu)}}
+    # 4. like spots, level at the start
+    by = collections.defaultdict(list)
+    for c in R: by[c["scenario"]].append(c)
+    pr(f"\n4. Like spots whose two groups are level at the start. For every spot: the {EXCH_K} nearest spots of other matches that held off and the {EXCH_K} nearest that sent a runner, among the spots "
+       f"whose exchange is read (floor {MIN_PLAYS} plays of {MIN_MATCHES} matches a group, R-538). How far apart the two groups stand is the largest difference between them on any part of the start (the "
+       f"position at the call, the 60 s before it), in that part's spread over the scenario. The cut is measured: the same like spots dealt into two halves at random stand no further apart than it in "
+       f"{LEVEL_SHARE:.0%} of spots. A spot is stood round where its own start lies inside nine in ten of each group's on every part.")
+    res["like"] = {}
+    # found on the matching variables alone: finding them on the four parts of the 60 s before as well (`LikeSpots(with_before=True)`) was tried and left fewer spots level (notes 22)
+    for with_before, words in ((False, "found on the matching variables of the flag family, without the chance of winning"),):
+        S = {k: LikeSpots(by[k], with_before) for k in sorted(by)}
+        rows, nofloor, rnd = [], 0, np.random.default_rng(7)
+        for name, s in S.items():
+            for i in range(len(s.C)):
+                g = s.groups(i)
+                if g is None: nofloor += 1; continue
+                d = s.apart(g)
+                pool = rnd.permutation(np.concatenate(g))
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    ya, yb = np.nanmean(s.Y[g[0]], axis=0), np.nanmean(s.Y[g[1]], axis=0)
+                rows.append({"scenario": name, "rid": s.C[i]["rid"], "d": d, "max": float(np.abs(d).max()), "a": ya, "b": yb, "round": s.round_it(i, g),
+                             "chance": float(np.abs(s.apart([pool[:len(g[0])], pool[len(g[0]):]])).max())})
+        n = len(rows) + nofloor
+        key = "with the 60 s before" if with_before else "matching variables only"
+        pr(f"\n   Like spots {words}: {n} spots, {nofloor} of them under the floor for one answer or the other, {len(rows)} with two groups")
+        res["like"][key] = {"spots": n, "under_floor": nofloor, "two_groups": len(rows)}
+        if not rows: continue
+        cut = float(np.percentile([r["chance"] for r in rows], 100 * LEVEL_SHARE))
+        level = [r for r in rows if r["max"] <= cut]
+        pr(f"   The cut, measured: {cut:.2f}. Level: {len(level)} spots ({len(level) / n:.0%} of all; random halves {LEVEL_SHARE:.0%}); level and stood round: {sum(r['round'] for r in level)} "
+           f"({sum(r['round'] for r in level) / n:.0%}); stood round at all: {sum(r['round'] for r in rows)}. The middle spot's groups stand {q([r['max'] for r in rows], 0.5):.2f} apart, random halves {q([r['chance'] for r in rows], 0.5):.2f}.")
+        pr("   At fixed cuts: " + "; ".join(f"{c_}: {sum(r['max'] <= c_ for r in rows)} spots level ({sum(r['max'] <= c_ for r in rows) / n:.0%}; random halves {sum(r['chance'] <= c_ for r in rows) / len(rows):.0%})" for c_ in LEVEL_CUTS) + ".")
+        res["like"][key].update(cut=cut, level=len(level), level_round=sum(r["round"] for r in level), round=sum(r["round"] for r in rows),
+                                fixed={str(c_): [sum(r["max"] <= c_ for r in rows), sum(r["chance"] <= c_ for r in rows)] for c_ in LEVEL_CUTS}, parts={}, scenarios={}, results={})
+        Dm = np.array([r["d"] for r in rows])
+        pr(f"   {'part of the start (held off less sent, in spreads)':62} {'mean':>6}  {'apart by more than the cut':>26}")
+        for j, (nm, _) in enumerate(LEVEL_PARTS):
+            pr(f"   {nm:62} {Dm[:, j].mean():>+6.2f}  {(np.abs(Dm[:, j]) > cut).mean():>26.0%}")
+            res["like"][key]["parts"][nm] = {"mean": float(Dm[:, j].mean()), "apart": float((np.abs(Dm[:, j]) > cut).mean())}
+        pr(f"   {'by scenario':110} {'spots':>5}  {'two groups':>10}  {'level':>5}  {'and stood round':>15}")
+        for name, s in S.items():
+            rr = [r for r in rows if r["scenario"] == name]
+            lv, lr = sum(r["max"] <= cut for r in rr), sum(r["max"] <= cut and r["round"] for r in rr)
+            pr(f"   {name[:110]:110} {len(s.C):>5}  {len(rr):>10}  {lv:>5}  {lr:>15}")
+            res["like"][key]["scenarios"][name] = {"spots": len(s.C), "two_groups": len(rr), "level": lv, "level_round": lr}
+        # the plain results of the two groups: over every spot with two groups, and over the level ones (ranges from drawing the spots' matches again)
+        for label, keep in (("every spot with two groups", rows), ("the level spots", level), ("the level spots that are stood round", [r for r in level if r["round"]])):
+            if len(keep) < MIN_PLAYS: pr(f"   {label}: {len(keep)} spots, too few to read"); continue
+            A, Bm = np.array([r["a"] for r in keep]), np.array([r["b"] for r in keep])
+            bym = collections.defaultdict(list)
+            for n_, r in enumerate(keep): bym[r["rid"]].append(n_)
+            ids, rn, draws = sorted(bym), random.Random(7), []
+            for _ in range(DRAWS):
+                pick = np.array([n_ for k_ in (rn.choice(ids) for _ in ids) for n_ in bym[k_]])
+                draws.append((A[pick] - Bm[pick]).mean(axis=0))
+            draws = np.sort(np.array(draws), axis=0)
+            lo, hi = draws[int(0.05 * DRAWS)], draws[int(0.95 * DRAWS) - 1]
+            pr(f"   The plain results at the end of the exchange over {label}: {len(keep)} spots of {len(ids)} matches")
+            pr(f"   {'':46} {'like spots that held off':>24}  {'like spots that sent':>20}  {'held off less sent (90% range)':>32}")
+            out = {}
+            for j, (nm, _) in enumerate(EXCH_PARTS):
+                pct = 100 if "share" in nm else 1
+                pr(f"   {nm + ('' if nm in EXCH_NETS or nm == 'seconds read' else ' (grows with the seconds read)' if 'share' not in nm else ''):46} {A[:, j].mean() * pct:>24.2f}  {Bm[:, j].mean() * pct:>20.2f}  "
+                   f"{(A[:, j] - Bm[:, j]).mean() * pct:>+12.2f} ({lo[j] * pct:+.2f} to {hi[j] * pct:+.2f})")
+                out[nm] = {"held_off": float(A[:, j].mean()), "sent": float(Bm[:, j].mean()), "diff": float((A[:, j] - Bm[:, j]).mean()), "range": [float(lo[j]), float(hi[j])]}
+            res["like"][key]["results"][label] = {"spots": len(keep), "matches": len(ids), "parts": out}
+    pr("\nShares are in points of 100 in the last tables. The ranges come from drawing the spots' matches again; neighbouring spots share like spots, so they are narrower than the truth. The price plugs in at "
+       "`LikeSpots(price=...)` (one more variable to be near on, one more part to be level on) once it is decided (R-946, R-963).")
     if out_json:
         with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
     return res
@@ -5573,6 +5866,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "cards": cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--json") + 1] if "--json" in a else None, a[a.index("--site") + 1] if "--site" in a else None)
     elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timey": timey(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "exchange": exchange(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timex": timex(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "ladder": ladder(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers": numbers(a[1], a[a.index("--json") + 1] if "--json" in a else None)

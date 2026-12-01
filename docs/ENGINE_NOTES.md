@@ -620,6 +620,45 @@ index pointing here. Read the section for a reading before changing it, and keep
   left on, no prot, no heal)." Not approved: he reviews it again. The times are held: he rules on no Time X or Time Y until the price has been reviewed
   (R-946), since both move with the price (the item above); the examples' figures are redone then.
 
+- **A flag call read at the end of its exchange, and like spots level at the start (R-967, notes 45; 1 December 2026, late night; `cases.py exchange
+  <plays file>`; nothing rests on a price).** Built on the stored plays of round 1's Train batch (1,012 matches, 5,097 flag plays that answer their
+  run, 7,690 reads at 15 and 30 s); a report, no card or verdict reads it, and the worked examples, Time X and Time Y stay held (R-946, R-963).
+  - *The end* (`exchange_end`). A flag is in where its run ends captured; any other end (returned, put down, no way recorded) is a runner stopped.
+    Both in: the later arrival. Otherwise: the first boost of either team after the play's clock, never before a flag that did get in. Read at the
+    first second of the every-30-s record at or after the end. An end the record does not reach is counted with its reason, never read elsewhere.
+    The play's `track` (caps, boosts) is on their runner's set-off and `after`/`followed` on the play's clock (`anchor`): they differ on the 1,493
+    plays read from our own cap, and the track is shifted (as `runners` does). Checked: 7,289 of 7,420 captured runs have a cap of their side on
+    the track within 3 s of the run's end (101 end past the track's 290 s, 30 are off by more than 15 s: not looked into).
+  - *What the record reaches.* Both flags in 3,023 plays (ends at 73 / 96 / 126 s, quarter / middle / three quarters; 93% read). Their flag in and
+    our runner stopped 558 (48% read) or no answer 291 (46%); their runner stopped and our flag in 504 (22%), both stopped 327 (90%), no answer
+    394 (78%). In all 77% read: 627 end after 180 s, 494 have no boost in the track, 42 matches end first. By answer at 15 s: held off 73% read,
+    a runner sent 83%. So what is left out leans to the held-off exchanges that run to a late boost.
+  - *Is the 30 s record too coarse? Yes, and too short.* The read falls 13.8 s after the end on average; another cap falls in those seconds in
+    8.3% of plays; about 0.22 of the 1.64 deaths a read counts (13%) fall after the end. And a quarter of the exchanges are not reached at all.
+    Asked of the Reading lane, at a checkpoint (HANDOFF "Next 1" already holds it): the result at the exact second of the end on the play
+    (`moments.py`), out to the 290 s the track covers, with the run's end and how it ended for both runs.
+  - *The parts* (`_exch_parts`): kills, deaths, net kills, flag lead change, boosts and pit NPCs lost of each team, the share of the time up and down
+    in players at the main fight (`numbers` on the record; the count at the stand at one second is not stored), the seconds read. A count of one
+    side's grows with the seconds read and the two answers' exchanges are not the same length (held off 129 s, sent 103 s among like spots), so two
+    answers are set side by side on net kills and flag lead change only. As it fell, their run answered at 15 s: held off, flag lead -0.61 at 60 s
+    and -0.22 at the end of the exchange; a runner sent, -0.02 and +0.01 (his expectation of R-967: two teams who run at the same time keep the
+    same flag advantage).
+  - *Like spots level at the start* (`LikeSpots`). For every spot the 60 nearest of other matches that held off and the 60 nearest that sent a
+    runner, among the read spots, on the flag family's matching variables without the chance of winning. How far apart the two groups stand: the
+    largest difference on any of thirteen parts of the start (flag lead, players at the main fight and alive, morale, pit NPCs lost, strength gap;
+    and the 60 s before: flag lead change, each team's deaths, seconds up less down at the main fight), in the part's spread over the scenario. The
+    cut is measured, not set: the same 120 spots dealt into two halves at random stand no further apart than 0.48 in 95% of spots (`LEVEL_SHARE`,
+    Claude's, R-899). Level: 4,653 of 7,690 spots (61%; random halves 95%, so the selection fault of notes 45 is real: the middle spot's groups
+    stand 0.43 apart, random halves 0.29). Level and "stood round" (the spot's own start inside nine in ten of each group's on every part): 1,583
+    (21%). 147 spots are under the floor of R-538. Finding like spots on the 60 s before as well was tried: 56% level, so it is left out. Thinnest:
+    our flag just in, 30 s after our cap (98 of 395 level); their double run with us holding the stand, 15 s (108 of 304).
+  - *The plain results over the level spots* (held off less sent, at the end of the exchange): net kills +0.24, flag lead change -0.12; up in
+    players at the main fight 4 points more of the time. The ranges printed are too narrow (neighbouring spots share like spots). No price in it.
+  - *Where the price plugs in:* `LikeSpots(price=...)`, one more variable to be near on and one more part to be level on (the chance of winning
+    at the call); the priced result beside the parts in `exchange_cases`. First check then: whether the level spots are level on that chance too.
+  - *Not built:* their boost 30 s away (the boost play carries no run record: the arrival of a flag run in answer is not on it; asked of Reading);
+    sentences in R-962's form (they wait on the price for the usual result).
+
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
   split on the clock of the second it is told (R-562): when it left, crossed, could first do something and was first defended; at `SPLIT_TRACK_S` from

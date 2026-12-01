@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, late night (Fable, Sentences lane): a flag call read at the end of its exchange; like spots level at the start
+- `cases.py exchange <plays file>` (R-967, notes 45): the end of a flag exchange (the later flag in; the boost that follows where a runner is stopped or no answer is sent), the plain results in their parts at that read, and like spots whose two groups are level on thirteen parts of the start. No price in any figure; `cases.py` only, no play moved.
+- On round 1's plays (1,012 matches, 5,097 plays, 7,690 reads): 77% of exchanges are reached by the stored record; the 30 s record is too coarse (the read is 13.8 s late, 13% of the deaths counted fall after the end) and too short (a quarter not reached, mostly held-off exchanges): the exact-second read is asked of Reading at a checkpoint.
+- Level spots: 4,653 of 7,690 (61%) at a cut measured from random halves (0.48); 1,583 also stood round. Held off less sent over them: net kills +0.24, flag lead -0.12.
+- Notes: section 22 of `docs/ENGINE_NOTES.md`. Held: worked examples, Time X, Time Y (R-946, R-963).
+
 ## 2026-12-01, late night (Fable, Reading lane): the price review's logic pass; R-962 to R-968 filed
 - R-962 (a sentence names the guild and carries the why), R-963 (the price review first: a win model that beats the stand-in), R-964 (the logic pass), R-965 (a death and a quick res), R-966 (a flag lead's worth, a boost), R-967 (a flag call judged at the end of its exchange), R-968 (NPCs late: a check).
 - Notes 45 (`docs/engine_notes/45-price-review.md`): the first worked example in parts (the runners are not down flags; the 60 s read is mid-exchange), the walks of Men v HC and hdm v Men, twelve checks of the win model on 1,011 matches.
