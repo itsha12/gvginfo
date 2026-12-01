@@ -76,7 +76,7 @@ job is, then only the notes named beside the item you take up. Plan `docs/PLAN.m
    rows (`docs/engine_notes/44-round-2-flag-saves-sample.json`): a new `side`, "count"; `late`, `slower_pct`.
 3. **Opus:** the grid's count at the checkpoint; 3.8's specification (the obelisk part waits, R-937); the team report.
 4. **After his marks:** `data/model/report_marks.json` into the review key; the cards and rows written again.
-5. **Sentences:** `cases.py times` on `round2-sentences` (d4b2dba): its figures to him before any card; round 2's words.
+5. **Sentences:** `cases.py timex` on `round2-sentences` (Time X by kind, notes 22 last item): figures put to him; the worked examples, one a kind of moment, wait on his corrections; round 2's words.
 
 ## Decided by Claude this round (his to overrule)
 - Reading (in full: notes 44 round 2): four of the checks stop a run; a snare or knockdown not interrupted is a

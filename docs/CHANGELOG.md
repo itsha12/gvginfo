@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, afternoon (Fable, Sentences lane): Time X, kind of decision by kind
+- `cases.py timex` (a report; no play, card or price moves): when the gap between two answers has reached 90% of the largest it gets, with the share of redrawn matches at each time. `data/model/timex_cases.json`.
+- On round 1's plays (1,012 matches): flag answers show by 60 to 90 s and fade by 180 s; numbers calls 60 to 120 s; the main fight while a split is out 120 to 180 s or later; 17 of 47 pairs show no effect to time.
+- Main merged into `round2-sentences`. Notes: ENGINE_NOTES 22, last item.
+
 ## 2026-12-01, afternoon (Fable, Reading lane, a second session): his two answers on the flag run, and the two faults from Men v RACK 0:51
 - R-941 filed and built: a removal on a slowed runner is late, and a fault, more than 50% slower than the usual wait (2.1 s; 33 of 111 on the development set); the row says how much slower.
 - R-942 filed and built: a snare or knockdown not interrupted is a fault, any other listed spell a count (613 rows). Whose fault it is ("runner's fault") is put back to him.

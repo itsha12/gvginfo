@@ -561,6 +561,28 @@ index pointing here. Read the section for a reading before changing it, and keep
   both. Their boost: better at every time, tightest at 60 s (+8.7, +6.3 to +11.3). The set is too small for the other held-out tests: the full figures
   come from the next run on GitHub, where the report is to be a step of `tools/golden/families.sh` (the handoff, for the checkpoint).
 
+- **Time X, kind of decision by kind (his model of the match report, 1 December 2026; `cases.py timex <plays file>`, report `data/model/timex_cases.json`;
+  `round2-sentences`).** His model: each kind of decision has a Time X, the time before its effect has shown on the chance of winning, and the report reads
+  the team's result and the usual result of its call at that time. Built as a report beside `cases.py times` (no card, verdict or price reads it; it
+  chooses no time). The effect of a decision is the gap between two answers to the same spot (the mean change in the chance of winning after one, less the
+  mean after the other, as it fell, the stand-in's price); "fully shown" (Claude's, R-899) is the earliest time the gap has reached 90% of the largest it
+  gets in the record (`TIMEX_SHOWN`; 75% beside it): not the largest itself, which on a flat curve falls on whichever late time the noise favours, and not
+  the last time, since a flag gap closes again when the late flag gets in. How sure: the matches drawn again 300 times, the share of draws at each time;
+  a gap whose range at its largest holds zero has "no effect to time". The same gap over the 60 s before the decision stands beside it (a gap already
+  there is not the decision's). Flag, boost and numbers plays (the main fight while a split is out among them) hold the every-30-s record; a split's
+  answer and a base res hold 60, 90 and 180 s only; the opening, a push on a flagger and a hold at home are not read (no two answers, or its own times).
+  On round 1's plays (run 46674645824, 1,012 counted matches, read on his computer): of 47 pairs of answers 19 have a clear effect, 17 none, 11 too few.
+  Flag decisions show fast and then fade: our answer to their run read at 15 s, 60 s (96% of draws; +2.2 win points at 60 s, +1.6 at 180 s, 73% left);
+  run again after our cap, 90 s (82%; 39% left at 180 s); a flag in hand overcapped at once, 90 s (97%). Their boost 30 s away: three quarters shown at
+  60 s, then creeping up to 180 s (150 s by the rule, the draws split between 60 and 150 s). Numbers: down after kills, falling to footmen against
+  staying, 90 s (84%); up after kills, pushing their base for NPCs, 60 s (weak, draws spread), running a backup flag 120 s and not fading (+4.7 at 180 s).
+  The main fight while a split is out is the slow kind: 120 to 180 s, and two pairs still growing at 180 s (down with their split in our base, falling to
+  footmen; up with our split out, falling back), so 180 s may be too short there. The answer to a split shows no clear gap at any of its three times
+  for a split of one, two or three; leaving before their base res shows at 60 s and is gone by 180 s. Against today's fixed 180 s (R-886): for the flag
+  decisions 180 s reads a third to three fifths less effect than was there, inside twice the range. Time Y (a death, a failed spike) is not measured: no
+  play is told at a death, so no position is recorded at its second; it could be read the same way from a record of the position at each such event
+  and every 30 s after (the measurement lane's to add, as `followed` was), each event set against like seconds with none.
+
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
   split on the clock of the second it is told (R-562): when it left, crossed, could first do something and was first defended; at `SPLIT_TRACK_S` from

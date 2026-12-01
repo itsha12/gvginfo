@@ -1376,6 +1376,114 @@ def times(path, out_json=None):
     return res
 
 
+TIMEX_SHOWN = 0.9                                # Time X (R-890, his model of 1 December): an effect has "fully shown" at the earliest time the gap between two answers has reached this share of the largest it gets in the record (Claude's, R-899: his to overrule)
+TIMEX_ROUGH = 0.75                               # ... and the same at a looser share, beside it: where the two differ the curve has no sharp shoulder
+TIMEX_COARSE = ("60", "90", "180")               # the kinds whose plays carry no every-30-s record (a split, a base res) are read at the three times they hold
+
+
+def _timex(rows, a, b, TS, n=DRAWS):
+    """How the gap between two answers grows after a decision: at each time of TS, the mean change in the chance of winning among the calls `a` less the mean
+    among the calls `b` (win points, as it fell), with a 90% range over whole matches (a match is one draw), the same gap over the 60 s before the decision
+    (a gap already there is not the decision's), and Time X: the earliest time the gap has reached `TIMEX_SHOWN` of the largest it gets, with the share of
+    the draws that put it at each time. None under the floor (R-538)."""
+    by = collections.defaultdict(lambda: ([], []))
+    for c in rows:
+        k = 0 if c["call"] in a else 1 if c["call"] in b else None
+        if k is None or any(c["v"].get(H) is None for H in TS): continue
+        by[c["rid"]][k].append([c["v"][H] for H in TS] + [c["pre"] if c.get("pre") is not None else np.nan])
+    rids = sorted(by); W = len(TS) + 1
+    N = [np.array([len(by[r][k]) for r in rids], float) for k in (0, 1)]
+    if min(N[0].sum(), N[1].sum()) < MIN_PLAYS or min((N[0] > 0).sum(), (N[1] > 0).sum()) < MIN_MATCHES: return None
+    tot = lambda L: np.nansum(np.array(L, float).reshape(-1, W), 0)
+    cnt = lambda L: np.sum(~np.isnan(np.array(L, float).reshape(-1, W)), 0)
+    S = [np.array([tot(by[r][k]) for r in rids]) for k in (0, 1)]; Q = [np.array([cnt(by[r][k]) for r in rids], float) for k in (0, 1)]
+    gap = lambda w: (w @ S[0]) / np.maximum(w @ Q[0], 1) - (w @ S[1]) / np.maximum(w @ Q[1], 1)
+    def shown(g, share):
+        g = g[:-1]; i = int(np.argmax(np.abs(g))); s = 1.0 if g[i] >= 0 else -1.0
+        return next(j for j in range(len(g)) if s * g[j] >= share * abs(g[i]))
+    g0 = gap(np.ones(len(rids))); rng = np.random.default_rng(7)
+    dr = np.array([gap(rng.multinomial(len(rids), np.ones(len(rids)) / len(rids)).astype(float)) for _ in range(n)])
+    dr = dr[((dr[:, :-1] != 0).any(1))]
+    lo, hi = np.percentile(dr, [5, 95], 0); i = int(np.argmax(np.abs(g0[:-1]))); at = np.array([shown(d, TIMEX_SHOWN) for d in dr])
+    return {"cases": [int(N[0].sum()), int(N[1].sum())], "matches": [int((N[0] > 0).sum()), int((N[1] > 0).sum())], "times": [int(H) for H in TS],
+            "apart": [[round(float(g0[j]), 2), round(float(lo[j]), 2), round(float(hi[j]), 2)] for j in range(len(TS))],
+            "first": [round(float(x), 2) for x in (S[0].sum(0) / np.maximum(Q[0].sum(0), 1))[:-1]], "second": [round(float(x), 2) for x in (S[1].sum(0) / np.maximum(Q[1].sum(0), 1))[:-1]],
+            "before": [round(float(g0[-1]), 2), round(float(lo[-1]), 2), round(float(hi[-1]), 2)] if min(Q[0][:, -1].sum(), Q[1][:, -1].sum()) else None, "largest_at": int(TS[i]), "clear": bool(lo[i] > 0 or hi[i] < 0),
+            "time_x": int(TS[shown(g0, TIMEX_SHOWN)]), "time_x_rough": int(TS[shown(g0, TIMEX_ROUGH)]), "draws": {H: round(float(np.mean(at == j)), 2) for j, H in enumerate(TS)},
+            "left_at_last": round(float(g0[len(TS) - 1] / g0[i]), 2) if g0[i] else None}
+
+
+def timex(path, out_json=None):
+    """`cases.py timex <plays file>`: Time X, kind of decision by kind (his model of the match report, 1 December 2026; R-890's check carried on from
+    `cases.py times`): how long after a decision its effect on the chance of winning has fully shown. The effect of a decision is read as the gap between two
+    answers to the same spot (the mean change in the chance of winning after one, less the mean after the other, as it fell); it has fully shown at the
+    earliest time that gap has reached `TIMEX_SHOWN` of the largest it gets in the record. Not the latest time and not the largest gap itself: on a curve
+    that has gone flat the largest value falls on whichever late time the noise favours, and a gap that grows and then closes again (a flag answered late
+    still gets in) has shown at its top, not at its end. How sure: the matches are drawn again `DRAWS` times and the share of the draws that put Time X at
+    each time is given; a gap whose range at its largest holds zero has no effect to time, and says so. The flag, boost and numbers plays hold the
+    every-30-s record (`followed`); a split and a base res hold 60, 90 and 180 s only. A report: the cases and prices are those of the families' own
+    reports (the stand-in's price, R-904), no card, verdict or price reads it, and it chooses no time."""
+    global HORIZONS
+    D, M = load(path)
+    for q in D["plays"]:
+        if q["play"] in ("flag", "boost", "numbers") and "state" in q:
+            if "followed" not in q: raise ValueError(f"the plays file carries no `followed` for {q['id']}: run moments.py all again on this engine (R-460)")
+            q["after"] = dict(q["after"], **q["followed"])
+    keep = HORIZONS
+    HORIZONS = TIMES
+    try:
+        B, _ = prices(D, M)
+        C, _ = cases(D, M, B); RC = read_cases(C); NC, _ = numbers_cases(D, M, B); MC, _ = main_cases(D, M, B)
+    finally: HORIZONS = keep
+    SC, _ = split_cases(D, M, B); XC, _ = res_cases(D, M, B)
+    after = lambda R: [H for H in TIMES if int(H) > R]
+    G = []                                                   # (the kind, the clock its times are counted from, the first answers, the second, the cases, the times)
+    for R in READS:
+        G.append((f"Their flag run, our answer read {R} s after their runner set off: a runner of ours out, against none yet", "their runner setting off", (SENT, DOUBLE), (NONE,), [c for c in RC if f"; {R} s after their runner set off" in c["scenario"]], after(R)))
+    for R in READS:
+        G.append((f"Our flag just in, theirs still on its way, read {R} s after our cap: run again, against none yet", "our cap", (SENT, DOUBLE), (NONE,), [c for c in RC if f"; {R} s after our cap" in c["scenario"]], after(R)))
+    G.append(("Their boost is 30 s away: run a flag, against send none", "30 s before their boost", ("run a flag",), ("send no flag",), [c for c in C if c["kind"] == "boost"], list(TIMES)))
+    G.append(("Our flag already in hand as theirs comes: overcap at once, against capped before theirs got in", "their runner setting off", ("overcap at once",), ("capped before theirs got in",), [c for c in C if c["in_hand"]], list(TIMES)))
+    for rows, clock in ((NC, "the numbers being told (the call is read 20 s on)"), (MC, "the numbers being told (the call is read 20 s on)")):
+        by = collections.defaultdict(list)
+        for c in rows: by[c["scenario"]].append(c)
+        for s in sorted(by):
+            cnt = collections.Counter(c["call"] for c in by[s]); base = cnt.most_common(1)[0][0]
+            for call, _ in cnt.most_common()[1:]: G.append((f"{s}: {call}, against {base}", clock, (call,), (base,), by[s], after(NUM_READ)))
+    by = collections.defaultdict(list)
+    for c in SC:
+        if c["scenario"]: by[c["scenario"]].append(c)
+    for s in sorted(by): G.append((f"{s}, the defending team's first answer (read 20 s after the split is told): as many defenders as the split or more, against fewer", "the split being told", SPLIT_MATCHED, SPLIT_FEWER, by[s], list(TIMEX_COARSE)))
+    G.append(("In their base at their base res: left before the res, against stayed through it", f"{RES_READ} s before the res", (RES_CALLS[1],), (RES_CALLS[0],), XC, list(TIMEX_COARSE)))
+    pr = print
+    pr(f"Time X: when a decision's effect on the chance of winning has fully shown (his model of 1 December 2026; R-890), on {len(M)} matches.")
+    pr(f"The effect is the gap between two answers to the same spot, in win points (points of the chance of winning, the stand-in's price, R-904), as it fell. Fully shown: the earliest time the gap has reached")
+    pr(f"{100 * TIMEX_SHOWN:.0f}% of the largest it gets in the record (beside it, {100 * TIMEX_ROUGH:.0f}%). The range is 90%, a match one draw; \"draws\" is the share of {DRAWS} redrawn sets of matches that put Time X at each time.")
+    pr("\"Before\" is the same gap over the 60 s before the decision: a gap already there is not the decision's. A report: no card, verdict or price reads it.")
+    res = {"about": "cases.py timex: Time X by kind of decision (his model of 1 December 2026; R-890). The gap between two answers in win points (the stand-in's price, R-904) at each time after the decision, and the earliest time it has "
+                    f"reached {TIMEX_SHOWN} of the largest it gets. A report; no card reads it.", "matches": len(M), "shown": TIMEX_SHOWN, "rough": TIMEX_ROUGH, "draws": DRAWS, "decisions": {}}
+    for label, clock, a, b, rows, TS in G:
+        r = _timex(rows, a, b, TS)
+        if r is None:
+            res["decisions"][label] = {"too_few": True, "calls": dict(collections.Counter(c["call"] for c in rows if c["call"] in a + b))}
+            pr(f"\n{label}: too few to read (under {MIN_PLAYS} cases or {MIN_MATCHES} matches an answer)"); continue
+        r["clock"] = clock; res["decisions"][label] = r
+        pr(f"\n{label}\n   {r['cases'][0]} cases in {r['matches'][0]} matches against {r['cases'][1]} in {r['matches'][1]}; times counted from {clock}" + ("; this kind's plays hold three times only" if TS == list(TIMEX_COARSE) else ""))
+        pr("   s on           " + "".join(f"{H:>22}" for H in TS) + "   | before")
+        pr("   apart          " + "".join(f"{f'{g:+.1f} ({lo:+.1f} to {hi:+.1f})':>22}" for g, lo, hi in r["apart"]) + ("   | not recorded" if not r["before"] else f"   | {r['before'][0]:+.1f} ({r['before'][1]:+.1f} to {r['before'][2]:+.1f})"))
+        pr("   the first      " + "".join(f"{x:>+22.1f}" for x in r["first"]) + "\n   the second     " + "".join(f"{x:>+22.1f}" for x in r["second"]))
+        if not r["clear"]: pr(f"   No effect to time: the gap at its largest ({r['largest_at']} s) has a range that holds zero. (Draws: " + ", ".join(f"{H} s {100 * v:.0f}%" for H, v in r["draws"].items()) + ")")
+        else:
+            pr(f"   Time X {r['time_x']} s" + (f" ({r['time_x_rough']} s at the looser share)" if r["time_x_rough"] != r["time_x"] else "") + f"; largest at {r['largest_at']} s; at the last time {100 * r['left_at_last']:.0f}% of the largest is left"
+               + ("; STILL GROWING at the record's end: it may not have fully shown" if r["time_x"] == int(TS[-1]) else "") + ". Draws: " + ", ".join(f"{H} s {100 * v:.0f}%" for H, v in r["draws"].items()))
+    pr("\nNot read here: the opening (its own times, 5:00 and 8:00 from the gates, R-590); a push on a flagger and a team held in its base (their plays record what happened, not a choice between two answers).")
+    pr("Time Y (how long a death, or another execution event, takes to show) is not measured here: no play is told at a death, so no position is recorded at its second. It could be read the same way from a")
+    pr("record of the position at each death and every 30 s after it (the measurement lane's to add, as `followed` was), each death set against seconds of other matches in a like position with no death.")
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
 def case(path, rid, at):
     """One decision as its card: the situation, each call's worth among the nearest cases, the verdict, and three of
     the nearest cases of each call with their replay links and the second to look at. Their run and our answer is
@@ -5375,6 +5483,7 @@ if __name__ == "__main__":
     elif len(a) >= 4 and a[0] == "case": case(a[1], a[2], a[3])
     elif len(a) >= 2 and a[0] == "cards": cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--json") + 1] if "--json" in a else None, a[a.index("--site") + 1] if "--site" in a else None)
     elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "timex": timex(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "ladder": ladder(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers": numbers(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "main-fight": main_fight(a[1], a[a.index("--json") + 1] if "--json" in a else None)
