@@ -66,6 +66,7 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py cards <plays file> [f1 | <report id>] [--site <main>/data/model/flag_cards.json]     every flag decision of the graded games, or of one match, as sentences
         python3 cases.py ladder <plays file> [--json <out.json>]                         the timing ladder: a check of the flag readings (no prices, no advice)
         python3 cases.py main-fight <plays file> [--json <out.json>]                     the split family's other half: the main fight while a split is out
+        python3 cases.py times <plays file> [--json <out.json>]                          the times a card is read at (R-890): what followed every 30 s, the check's steps 2 to 5 (a report; no card reads it)
         python3 cases.py splits <plays file> [--json <out.json>]                         the split family, stage 1: the answer to a split, its readings checked and what followed each answer
         python3 cases.py pushes <plays file> [--json <out.json>]                         pushing the flagger, stage 1: its readings checked and what followed each push
         python3 cases.py held <plays file> [--json <out.json>]                           a team held in its base, stage 1: its readings checked and what followed each hold
@@ -1248,6 +1249,130 @@ def report(path, out_json=None):
     held = sum(1 for c in C if c["held"])
     pr(f"\n   The flag only held at home at a boost (a boost run that denies nothing while the rest fall back): {held} of {sum(1 for c in C if c['kind'] == 'boost')} boost cases.")
     if out_json: json.dump(res, open(out_json, "w"), ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+TIMES = ("30", "60", "90", "120", "150", "180")   # R-890: the seconds after a decision at which what followed is recorded (`after` and `followed` on the plays), so that the times a card is read at can be chosen from a record
+TIMES_PAIRS = 400                                # ... and how many decisions of a kind the count of a changed better answer is taken over at most, spread evenly over them (a sample said in the report)
+
+
+def times(path, out_json=None):
+    """`cases.py times <plays file>`: the check of the times a flag card is read at (R-890; REDESIGN.md, "The times a card is read at are not settled", steps 2
+    to 5; step 1, the record, is `followed` on the plays). For each of the decisions a card is written for (our answer to their run, read 15 and 30 s after
+    their runner set off; running again, read 15 and 30 s after our own cap; their boost 30 s away) and each time from 30 to 180 s:
+      step 2  has the result played out: how far the chance of winning has moved by then (either way), how far apart the two answers stand as they fell (win
+              points and flags), and in how many cases the run the answer was given to is over by then;
+      step 3  is it still the decision's own result: the held-out advice test read at that time (`advice_test`: the gain from matching the advice, its 90% range);
+      step 4  does the time change the advice: of the decisions with a clear better answer at both of two times, how many have a different one;
+      step 5  the game's own clocks: the two answers apart, read apart for windows that hold a base res and those that do not, and the same for a boost due
+              inside the window (both clocks are known at the decision, so neither split reads a consequence); and the hall's flag run beside each time.
+    A report: the cases, prices, scenarios and tests are those of `cases.py test`, read at six times in place of three. No card, verdict or price reads it,
+    and it chooses no time: the times are put to him (step 6) before any card is written at them. A plays file with no `followed` stops (R-460)."""
+    global HORIZONS
+    D, M = load(path)
+    ST = {}
+    for q in D["plays"]:
+        if q["play"] not in ("flag", "boost") or "state" not in q: continue
+        if "followed" not in q: raise ValueError(f"the plays file carries no `followed` for {q['id']}: run moments.py all again on this engine (R-460)")
+        q["after"] = dict(q["after"], **q["followed"])        # one record of what followed, at every time
+        if any(H not in q["after"] for H in TIMES): raise ValueError(f"{q['id']}: what followed is not recorded at {[H for H in TIMES if H not in q['after']]} s (R-460)")
+        ST[q["id"]] = q["state"]
+    keep = HORIZONS
+    HORIZONS = TIMES
+    try:
+        B, P = prices(D, M)
+        C, skipped = cases(D, M, B)
+        by = collections.defaultdict(list)
+        for c in [c for c in C if c["scenario"]] + read_cases(C): by[c["scenario"]].append(c)
+        S = {k: Scenario(by[k]) for k in sorted(by)}
+        K, _ = choose_k(S)
+    finally: HORIZONS = keep
+    pr = print
+    pr(f"The times a card is read at (R-890; REDESIGN.md, the check's steps 2 to 5), on {len(M)} matches: {len(C)} flag and boost cases" + "".join(f"; set aside, {k}: {v}" for k, v in skipped.items()))
+    pr(f"A report: no card, verdict or price reads it, and it chooses no time. The price is the stand-in's (R-904), fitted without the match's group; K {K}. \"Win points\" are points of the chance of winning.")
+    run_ab, boost_ab = ((SENT, DOUBLE), (NONE,)), (("run a flag",), ("send no flag",))
+    groups = [(f"Their run, our answer read {R} s after their runner set off", f"; {R} s after their runner set off", run_ab, "a runner sent less none yet", R) for R in READS]
+    groups += [(f"Our flag just in, theirs still on its way: run again or not, read {R} s after our cap", f"; {R} s after our cap", run_ab, "a runner sent less none yet", R) for R in READS]
+    groups += [("Their boost is 30 s away: run a flag, or send none", "boost", boost_ab, "a flag run less none sent", 0)]
+    res = {"about": "cases.py times: the check of the times a flag card is read at (R-890; REDESIGN.md steps 2 to 5). A report; no card reads it. Win points are points of the chance of winning, by the stand-in's price (R-904).",
+           "matches": len(M), "cases": len(C), "skipped": dict(skipped), "K": K, "times": [int(H) for H in TIMES], "decisions": {}}
+    span = lambda g: None if not g else [round(g[0], 2), round(g[1], 2), round(g[2], 2), g[3], g[4]]
+    for label, key, (a, b), words, read_at in groups:
+        Sx = {k: sc for k, sc in S.items() if key in k}
+        rows = [c for sc in Sx.values() for c in sc.C]
+        if not rows: continue
+        cnt = collections.Counter(c["call"] for c in rows)
+        out = res["decisions"][label] = {"cases": len(rows), "matches": len({c["rid"] for c in rows}), "calls": dict(cnt), "read_at": read_at, "by_time": {}}
+        # the times are counted from the decision's clock (their runner's set-off, or our cap), and the answer is read `read_at` s after it: a time at or before
+        # the read holds nothing that followed the answer, and is left out
+        TS = [H for H in TIMES if int(H) > read_at]
+        pr(f"\n{label}: {len(rows)} cases in {out['matches']} matches (" + ", ".join(f"{k} {v}" for k, v in cnt.most_common()) + ")")
+        is_run = key != "boost"
+        if len(TS) < len(TIMES): pr(f"   (Every time is counted from the decision's clock, {read_at} s before the answer is read: {' and '.join(H for H in TIMES if int(H) <= read_at)} s on is the read itself, or before it, and is left out.)")
+        if is_run:                                               # the hall's run beside the times (step 5): a time shorter than it cannot show whether a flag sent now got in
+            full = sorted(BACK_AND_RUN * M[c["rid"]]["run_s"] for c in rows)
+            out["full_run_s"] = [round(full[len(full) // 2]), round(full[0]), round(full[-1])]
+            pr(f"   The hall's full flag run from the stand (back to the spawn, then the carry): middle {out['full_run_s'][0]} s, from {out['full_run_s'][1]} to {out['full_run_s'][2]} s.")
+        # steps 2 and 3, time by time
+        pr("   Steps 2 and 3. s on | moved (win points, either way) | " + words + ": win points | flags | " + ("their run over | our run over | " if is_run else "") + "held-out gain from matching the advice (clear advice in)")
+        for H in TS:
+            T = int(H)
+            moved = float(np.mean([abs(c["v"][H]) for c in rows]))
+            gw, gf = _two(rows, lambda c: c["v"][H], a, b), _two(rows, lambda c: c["lead"][H], a, b)
+            t = advice_test(Sx, K, H)
+            o = out["by_time"][H] = {"moved": round(moved, 2), "apart_win_points": span(gw), "apart_flags": span(gf),
+                                     "advice_test": {"cases": t["tally"].get("cases", 0), "clear": t["rows"], "matched": t["matched"], "advice": t["advice"],
+                                                     **({"gain": round(t["v"]["effect"], 2), "range": [round(x, 2) for x in t["v"]["range"]], "verdict": t["v"]["verdict"]} if "v" in t else {"verdict": "too few to call"})}}
+            over = ""
+            if is_run:
+                th = sum(1 for c in rows if c["clock"]["their_end"] <= c["clock"]["anchor"] + T) / len(rows)
+                sent = [c for c in rows if c["clock"]["our_off"] is not None and c["clock"]["our_end"] is not None and c["call"] != NONE]
+                ou = (sum(1 for c in sent if c["clock"]["our_end"] <= c["clock"]["anchor"] + T) / len(sent)) if sent else None
+                o["their_run_over"], o["our_run_over"] = round(th, 3), None if ou is None else round(ou, 3)
+                over = f"{100 * th:>4.0f}% | " + ("   - | " if ou is None else f"{100 * ou:>4.0f}% | ")
+            at = o["advice_test"]
+            held = (f"{at['gain']:+.1f} ({at['range'][0]:+.1f} to {at['range'][1]:+.1f}) {at['verdict']}" if "gain" in at else "too few to call") + f" ({at['clear']} of {at['cases']})"
+            pr(f"   {T:>4} | {moved:>5.1f} | {_fmt(gw):>22} | {_fmt(gf, True):>24} | {over}{held}")
+        # step 4: the better answer at one time and at another (as a card reads it: the nearest cases of other matches)
+        idx = [(sc, i) for sc in Sx.values() for i in range(len(sc.C))]
+        step = max(1, -(-len(idx) // TIMES_PAIRS))
+        take = idx[::step]
+        adv = {H: [] for H in TS}
+        for sc, i in take:
+            for H in TS:
+                r = sc.read(i, K, False, H)
+                adv[H].append(r["advice"] if r["clear"] else None)
+        out["better_answer"] = {"decisions_read": len(take), "of": len(idx), "clear": {H: sum(1 for x in adv[H] if x) for H in TS}, "differs": {}}
+        pr(f"   Step 4. The better answer by the time it is read at, over {len(take)} of the {len(idx)} decisions" + (" (every one)" if step == 1 else f" (one in {step}, spread evenly)") + ": clear at "
+           + ", ".join(f"{int(H)} s in {out['better_answer']['clear'][H]}" for H in TS) + "." + ("" if any(out["better_answer"]["clear"].values()) else " No clear better answer at any time: nothing to count."))
+        out["better_answer"]["which"] = {H: dict(collections.Counter(x for x in adv[H] if x)) for H in TS}
+        if any(out["better_answer"]["clear"].values()):
+            pr("      which answer it is: " + "; ".join(f"{int(H)} s: " + (", ".join(f"{k} {v}" for k, v in sorted(out["better_answer"]["which"][H].items(), key=lambda kv: -kv[1])) or "none clear") for H in TS))
+        for n, H1 in enumerate(TS[:-1]):
+            if not any(out["better_answer"]["clear"].values()): break
+            cell = []
+            for H2 in TS[n + 1:]:
+                both = [(x, y) for x, y in zip(adv[H1], adv[H2]) if x and y]
+                diff = sum(1 for x, y in both if x != y)
+                out["better_answer"]["differs"][f"{H1}-{H2}"] = [diff, len(both)]
+                cell.append(f"{int(H2)} s: {diff} of {len(both)}")
+            pr(f"      a different better answer at {int(H1):>3} s and at " + "; ".join(cell) + "   (of the decisions clear at both)")
+        # step 5: the game's own clocks, known at the decision
+        pr("   Step 5. " + words + ", win points, read apart by the clocks known at the decision:")
+        out["clocks"] = {}
+        for H in TS:
+            T = int(H); o = out["clocks"][H] = {}
+            parts = []
+            for name, clock in (("a base res", "res_in"), ("a boost due", "boost_in")):
+                if clock == "boost_in" and not is_run: continue   # at their boost every window holds that boost
+                ins = [c for c in rows if ST[c["id"]].get(clock) is not None and ST[c["id"]][clock] <= T]
+                outs = [c for c in rows if not (ST[c["id"]].get(clock) is not None and ST[c["id"]][clock] <= T)]
+                gi, go = _two(ins, lambda c: c["v"][H], a, b), _two(outs, lambda c: c["v"][H], a, b)
+                o[name] = {"inside": len(ins), "outside": len(outs), "apart_inside": span(gi), "apart_outside": span(go)}
+                parts.append(f"{name} inside the window ({len(ins)}): {_fmt(gi)}; none ({len(outs)}): {_fmt(go)}" if outs else f"{name} inside every window")
+            pr(f"   {T:>4} | " + " | ".join(parts))
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
     return res
 
 
@@ -5248,6 +5373,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "test": report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 4 and a[0] == "case": case(a[1], a[2], a[3])
     elif len(a) >= 2 and a[0] == "cards": cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--json") + 1] if "--json" in a else None, a[a.index("--site") + 1] if "--site" in a else None)
+    elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "ladder": ladder(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers": numbers(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "main-fight": main_fight(a[1], a[a.index("--json") + 1] if "--json" in a else None)

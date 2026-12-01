@@ -546,6 +546,20 @@ index pointing here. Read the section for a reading before changing it, and keep
   plays that hold an `after` hold all six times (the Lord line's 36 rows and the 2,119 split rows with no position told hold none, as before); no
   later time holds fewer deaths or caps than an earlier one. The check of REDESIGN.md, "The times a card is read at are not settled", is the Sentences
   lane's to run on it (steps 2 to 5), after round 1's trial has written it for every match.
+- **The times a card is read at: the check's report (R-890; REDESIGN.md's steps 2 to 5; 2026-11-30, `round2-sentences`; `cases.py times <plays file>`,
+  `TIMES`).** A report on `followed` (step 1, the record): the cases, prices, scenarios and held-out test of `cases.py test`, read at 30, 60, 90, 120, 150
+  and 180 s by joining a play's `after` and `followed` (a plays file without `followed` stops, R-460). For each decision a card is written for (our answer
+  to their run read at 15 and 30 s; running again from our cap at 15 and 30 s; their boost 30 s away), time by time: how far the chance of winning has
+  moved, the two answers apart as they fell (win points, flags), the share of their runs and of ours that are over (step 2); the held-out gain with its
+  range (step 3); how often the better answer differs between two times among the decisions clear at both, and which answer it is (step 4, read as a
+  card reads it, over at most `TIMES_PAIRS` decisions of a kind, said when it is a sample); the answers apart for windows with a base res inside and
+  without, and with a boost due inside and without, both clocks known at the decision (step 5), with the hall's full run beside it. A time at or before
+  the read (30 s on for an answer read at 30 s) is left out: nothing has followed the answer yet. It chooses no time and no card, verdict or price reads
+  it; `cases.py test` is the same byte for byte with it in place. On the development set (79 counted matches): their run answered at 15 s, the runs are
+  over in 56% (theirs) and 40% (ours) of cases at 60 s, 87% and 80% at 90 s, 95% and 93% at 120 s; the held-out range grows from about 3 points either
+  side at 60 s to 4.5 at 90 s, 7.6 at 120 s and 11 at 180 s; the better answer differs between two times in 0 to 4 of the 40 to 89 decisions clear at
+  both. Their boost: better at every time, tightest at 60 s (+8.7, +6.3 to +11.3). The set is too small for the other held-out tests: the full figures
+  come from the next run on GitHub, where the report is to be a step of `tools/golden/families.sh` (the handoff, for the checkpoint).
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
