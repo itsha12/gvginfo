@@ -1312,6 +1312,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   - `docs/engine_notes/44-catalogue-stage-3-and-chances.md`: His answers on stage 4, the catalogue's stage 3, what a missed prot would have stopped, a monk's own chance, too late (R-767 to R-802).
   - `docs/engine_notes/44-stage-5-and-report-readings.md`: Stage 5, the readings from positions; the bundled change after the full run and the match report's readings (R-803 to R-810).
   - `docs/engine_notes/44-marks-actioned.md`: His marks actioned: Men v Crew, RACK v hdm and Men v NwAy, R-839 to R-842, balling, Shadow Shroud, the sum, his two reading changes (R-811 to R-862).
+  - `docs/engine_notes/44-round-2.md`: Round 2 on `round2-reading`: running the engine on his computer, the checks of the data, the lists file, saving a flag run, the obelisk's check (R-908 to R-937).
   - `docs/engine_notes/44-readability-tests-and-usual-rank.md`: The words of the readability tests of 2026-11-29, the Execution view's rows, and the usual rank with the digest, round 1 (R-860 to R-906).
 
 ## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map

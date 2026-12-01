@@ -7,14 +7,31 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- Nothing from Reading waits on him. A fix of memory or time alone that moves no play may be merged and a batch
-  run again without asking (his standing yes, `docs/WORKFLOW.md`).
-- **His answers of 1 December to round 1's checkpoint (Opus's questions), for Reading to file:** (1) he marks the
-  five reports as proposed, no swap: MBP v Crew b2611ae9, BcS v Book 773967ee, chic v cope dc54df8d, One v ohno
-  1036f735, One v Crew cd45824c (`#/report/<id>`; times in `docs/opus/round1-checkpoint.md`); the grid's question (1)
-  is answered from his marks. (4) The decision to split at all, stages 2 to 4, and Discovery on the families (both
-  crossed their REDESIGN "What waits" lines with this batch) go on round 3's list, Discovery's design put to him
-  before it is built. (5) The 47 matches with the base res off the clock stay in the reports until round 2's fix.
+- **Reading, 1: the top obelisk of Isle of Meditation is capped far more often than the count he was given.** He
+  was told 2 caps in 80 matches. By his own definition (a flag put down at the obelisk and a new flag at the spawn,
+  no pickup between) the engine reads 84 in 61 of the 130 counted matches there, 46 of them in the first minute
+  (most at 0:27 to 0:40). In 82 the flag is back at its spawn the second it is put down; only his two took 4 to 6 s.
+  To look at: chic v True, chic's Warrior at 0:28, https://gvg.report/report/041fd700-c4ee-5bee-a248-27631dfc2c04#map;
+  mddl v hold, hold at 0:31, https://gvg.report/report/10bc4cdc-245a-54f2-a51b-b4312437bf06#map. Are these caps?
+  (a) Yes: the obelisk is capped in nearly half the games, mostly at the start, and "one line a cap, a decision
+  later" (R-937) may deserve a second look (recommended to check: the data says so). (b) No: he says what they are,
+  and the engine's reading of a cap there is rebuilt. Nothing is built for the obelisk until he says.
+- **Reading, 2: when is a Cripple on the runner taken off "late"?** He called the removal at 2:11 in Men v RACK
+  (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map) quick: the 8 Monk could first have cast
+  Dismiss Condition at 2:11.5, protted the Dervish twice, and it landed 4.9 s after that. He called 2:43 late: the
+  Prot had Life Sheath ready from 2:45.4 and it landed 6.2 s after that. Over 111 such removals in the development
+  set the usual wait is 2.1 s, and nine in ten come inside 6.2 s. Options: (a) late is slower than nine removals in
+  ten, about 6 s after the first chance (recommended: it reads both of his moments as he did, the figure read again
+  from all counted matches); (b) late is slower than the usual 2.1 s (his 2:11 becomes a fault); (c) his own figure.
+  Until he answers the record holds the seconds and calls no removal late.
+- **Reading, 3: is every listed spell cast at a runner a missed interrupt, or only some?** He faulted Energy Surge
+  not interrupted with Power Spike up (2:45, 3:01). By the list he approved, Mind Wrack, Shatter Enchantment and
+  Energy Burn at the runner are read the same way: on the development set 613 of the 733 missed interrupts on a
+  runner are such spells (Mind Wrack 157), none costing flag time; 83 are snares and 37 knockdowns. Options: (a) keep
+  all as faults, shown apart from the ones that cost flag time (recommended); (b) only snares and knockdowns are
+  faults on a run, the spells a figure; (c) he names the spells that count.
+- Filed (R-938 to R-940): he marks round 1's five reports as proposed (MBP v Crew b2611ae9, BcS v Book 773967ee,
+  chic v cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c); split at all and Discovery to round 3's list.
 - **Waits on him:** his marks on the five; the grid's question (2), which he answers later: what happened at five
   moves of the chance of winning that no moment covers (One v Crew 1:00, 10:30, 11:20; One v ohno 5:30 to 6:10 and
   10:00 to 10:40; detail in `docs/opus/round1-checkpoint.md`).
@@ -22,63 +39,50 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
   the win model's prices were last set beside them at the rebuild (521 matches: stand-in 14 better, 1 worse; win
   model 11 better, 1 worse). R-904 runs them again "on the first big batch": this batch took in 636. Opus recommends
   one run now (GitHub, no play moves), the two shown side by side.
-- Filed at his word of 1 December: R-937 (each cap of the top obelisk is one line for now, a decision later).
-  Python 3.12.10 is on this computer for his account (winget), the batch's packages in the Reading worktree's `.venv`.
+- Python 3.12.10 is on this computer for his account (winget, his yes); the batch's packages are in the Reading
+  worktree's `.venv`. A fix of memory or time alone that moves no play may be merged and a batch run again without
+  asking (his standing yes, `docs/WORKFLOW.md`).
 - Branches: 13 deleted at his word (1 December); none of the old list is left.
 
 ## How to read this
-Rewritten each session; under 80 lines and about 6,000 characters below the starter block. `CLAUDE.md` is loaded already: read this, then
-`docs/WORKFLOW.md` if unsure whose a job is, then only the section of `docs/ENGINE_NOTES.md` named beside the item
-you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.md` (search it), definitions
-`docs/DEFINITIONS.md`, history `docs/CHANGELOG.md`, execution `docs/EXECUTION.md`.
+Rewritten each session; under 80 lines below the starter block. Read this, then `docs/WORKFLOW.md` if unsure whose a
+job is, then only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-01, 11:30; rulings to R-937, SO THE NEXT RULING IS R-938)
-- **Round 1 and its fixes are on main** (`round1-fix` e0482c8; its trial 46575105957; notes 38, 42 and 44, last items).
-- **THE TRAIN BATCH LANDED: run 46674645824, main 520e408** (batch 18, `add_batch` = yes; one hour). Nothing is
-  running. `counted.json` holds all 1,207 stored replays; the batches list 1,111 from the counting line (636 new,
-  64 of them henchman games); 1,015 matches are read (1,012 and the three tests-only), 58,719 plays, 46,144
-  moments, 77,934 execution records; the win model is trained on 1,009.
-- **Its gate:** the 524 matches read before differ in 0 plays and 0 moments; 491 are new. Execution records differ
-  in 386 of the 524, as expected and not failing (the usual rank of a prot and the event-layer values move with
-  the matches, R-926). Classic rows 323 of 323 (every kind); truths 15 hold, 0 fail.
-- **The win model's honest test** (`data/model/reports/latest.md`): 85% on unseen matches against 77% for strength
-  alone (log loss 0.361 v 0.482; before the batch 0.393); even games 77% v 61%.
-- **Four runs failed before it** (memory); the fixes are proven by this run (notes 38, last three items).
-- **The read of fetched matches (R-934)**, workflow "Read fetched matches" (notes 38), runs before any batch that
-  takes matches in: `gh workflow run "Read fetched matches" --ref main -R itsha12/gvginfo`.
-- **Not written again: main's Flag advice cards and Execution rows** (45 of his 61 marked cards would ask to be
-  marked again). They are written from the Train batch's plays, said to him first (Next, 4).
-- **Round 2 (R-908 to R-924, R-928 to R-932):** specification `docs/opus/execution-round2-draft.md`; grid PLAN 12.
+## State (2026-12-01, afternoon; rulings to R-940, SO THE NEXT RULING IS R-941)
+- **Round 2's steps 0 and 1 are built on `round2-reading`** (notes `docs/engine_notes/44-round-2.md`): the checks of
+  the data counted by every run, the lists file (groups 2 and 3), saving a flag run (`execution.flag_saves`). No
+  play moves: 6,933 plays the same on the development set, 323 Classic rows pass. The execution records gain a key,
+  so round 2's trial is a "new readings" one. Men v RACK 0:57 to 3:53 reads as he read it but for what waits on
+  him (Open, Reading 2) and his good Aura of Faith of 3:47 (step 3).
+- **Round 1's Train batch landed** (run 46674645824, main 520e408): 1,015 matches read, 58,719 plays, gate passed;
+  the win model 85% on unseen matches against 77% for strength alone. Nothing is running.
+- The workflow "Read fetched matches" (R-934) runs before any batch that takes matches in. Main's Flag advice cards
+  and Execution rows are not written again until he is told how many of his 61 marked cards change (Next, 4).
 
 ## Next
-1. **The checkpoint (round 1's): Opus's part is done** (For Opus); his marks on the five reports and his answers wait.
-2. **Reading: round 2's Phase B on `round2-reading`**, cut from main now the batch has landed (a fresh session), in the specification's
-   order (section 6): 0, the checks of section 2 as steps of the run and each new record's shape; 1, saving a flag
-   run (3.1; first test Men v RACK 45cf6756, 0:57 to 3:53, each moment as he read it); then 2 to 12. With it the two
-   Reading faults from Men v RACK 0:51 (notes 38, last items: a second runner who stops short; `_state`'s stand).
-   Also Reading's: the check of `other_stand` at the obelisk (R-931, end) and of 3.8 against the data (R-924).
+1. **Round 1's checkpoint:** Opus's part is done; his marks on the five reports and his answers wait.
+2. **Reading: round 2's Phase B goes on, `round2-reading`** (a fresh session; the engine runs on this computer,
+   notes 44 round 2, first part): step 2, the main fight of 6 v 6 or fewer while a split is out (R-914); step 3,
+   the runner pushed (3.2, groups 1 and 4, and a prot ahead of a burst no kill attempt holds); then 4 to 12.
+   Not done and still Reading's: the two faults from Men v RACK 0:51 (notes 38, last items: a second runner who
+   stops short, 18 flag plays in 13 development matches; `_state`'s stand against the flag lead, 224 plays), each
+   moving plays; step 0's setup tables, weapon sets and Mind skills (with steps 7 and 8); 3.8 against the data.
+   For Sentences and Report: `flag_saves`' shape and one run's rows, `docs/engine_notes/44-round-2-flag-saves-sample.json`.
 3. **Opus:** the grid's count at the checkpoint; 3.8's specification (the obelisk part waits, R-937); the team report.
-4. **After his marks:** `data/model/report_marks.json` into the review key; the cards and rows written again from
-   the batch's plays, the number of his marked cards that change said to him first.
-5. **Sentences:** `cases.py times` is built on `round2-sentences` (d4b2dba; notes 22, last item). At the checkpoint:
-   `times:times:times_cases` as a report of `tools/golden/families.sh`; the full figures and candidate times go to
-   him before any card is written at them. Then round 2's words. Round 3's list: the accounts of R-932.
+4. **After his marks:** `data/model/report_marks.json` into the review key; the cards and rows written again.
+5. **Sentences:** `cases.py times` on `round2-sentences` (d4b2dba): its figures to him before any card; round 2's words.
 
 ## Decided by Claude this round (his to overrule)
-- The read of fetched matches was not run again before the third batch: the fix changes no step of it (the
-  read of 46575386468 stands). It went to main before the merge (tooling outside the engine; no play moves). The
-  trial's seven report files with moved figures were merged unread: every one a count of hall NPCs.
-- Opus: the workflow "Export match reports" is on main (tooling, started by hand, no play moves), run with
-  the engine at the batch's finish commit 520e408 (d92859c's code; the run's own commit lacks the batch's counted list).
-- Earlier items of round 1 and round 2's Phase A: notes 38, last item; the specification's section 7.
+- Round 2, steps 0 and 1 (in full: notes 44 round 2): four of the checks stop a run; a snare or knockdown not
+  interrupted is a fault only where it landed; each skill at the runner is its own chance; a monk whose removal
+  took another condition is no chance; a slow begun before the pickup is not the run's; a bow attack lands inside
+  2.5 s; the two Reading faults were left for a session of their own (each moves plays).
+- Opus: the workflow "Export match reports" is on main. Earlier items: notes 38, last item; the specification, 7.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
-- Done (Opus, 1 December): the batch's run report (`docs/OPUS.md`), the exporter on its plays (`reports` 2ac68aa,
-  1,012 files, workflow "Export match reports"), the five reports and the grid's questions, the base res clock
-  (`docs/opus/round1-checkpoint.md`), the readability test (`docs/opus/readability-2026-12-01.md`: passes with
-  faults, for Reading's word pass; listed under "For Fable"). Cleared from "For Fable": his words of 22:25 and 22:32.
+- Your count of "2 caps in 80" at the obelisk does not hold (Open, Reading 1; notes 44 round 2, last part).
+- Done by Opus, 1 December: the run report, the exporter (`reports` 2ac68aa), `docs/opus/round1-checkpoint.md`, the readability test.
 
 ## Cautions
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's
   files (R-900). Fetch before every push. Say how many plays a fault's fix would move.
-- A batch moves the usual rank: after one, a death's line "at the usual rank" reads at the new rank in every match.

@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, afternoon (Fable, Reading lane, the same session): round 2's steps 0 and 1 on `round2-reading`
+- Python 3.12.10 on his computer (his yes); the engine runs there (the development set in two minutes; a Windows fault of the worker pool worked round, notes 44, round 2).
+- R-937 filed (each cap of the top obelisk one line for now).
+- Step 0: round 2's checks of the data counted by every run (`execution.round2_checks`), four of them faults that stop it; the lists file `data/model/round2_lists.json` (groups 2 and 3).
+- Step 1: saving a flag run (`execution.flag_saves`), tested on Men v RACK 45cf6756, 0:57 to 3:53, against his account. No play moves (6,933 the same on 82 matches; 323 Classic rows pass).
+- The obelisk: `other_stand` reads his two caps and not Fun's drops; on 130 counted matches it reads 84 caps in 61 matches, not 2 in 80 (put to him).
+- Not done: the two Reading faults from Men v RACK 0:51 (notes 38); what counts as a late removal (put to him).
+
 ## 2026-12-01, midday (Fable, Reading lane, a new session): his word of 1 December filed
 - R-935 (the numbers moments, a team held in its base and the boost stay on round 3's list) and R-936 (the top obelisk of Isle of Meditation is not a first-minute errand; amends R-924). DEFINITIONS.md gains the errands' line; 3.8 of the round 2 specification is marked: the vine seed alone.
 
