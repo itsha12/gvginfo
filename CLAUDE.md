@@ -294,3 +294,16 @@ The full rules, with how each reading is built and the games it is tested agains
 ## Working alongside Opus
 - Denning runs Opus chats beside Fable's (full runs, reports, documentation drafts, site pages). Fable: at the start
   of a session read only the "For Fable" section of `docs/OPUS.md`; never edit that file. Opus: follow its rules.
+
+## Working in Claude Code (lane sessions and the coordinator)
+- Denning runs the lanes as Claude Code sessions in the desktop app, from the local clone of this repository. One
+  coordinator session starts the lane sessions, sends them his words and tracks what waits on him; each lane session
+  works in its own git worktree. The repository is already checked out: skip "attach my repo ... clone it".
+- Saved means on GitHub. Before a commit or branch is named in HANDOFF.md, OPUS.md or to Denning, push it and confirm
+  with `git ls-remote origin <branch>` that GitHub holds that commit. Work only in a session's workspace is not saved.
+- A workflow's result (a Train batch, a trial) is read from GitHub, never assumed; a failed run is said as failed.
+- End every turn with: what is now on GitHub, what is still running, and every question that waits on Denning, set
+  out in full (R-329). The same questions go under HANDOFF.md "Open for Denning" in that session, so no question
+  lives only in a chat.
+- A queued item (such as the checkpoint work after a Train batch) belongs to one session only: the coordinator gives
+  the go-ahead to one.
