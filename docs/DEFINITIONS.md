@@ -605,6 +605,17 @@ energy, degen, execution; the last section says where every ruling no other page
   a play as each team's own entry (R-912). Every part of a report, read or not, is a row of the coverage grid
   (`docs/PLAN.md`, 12; R-913), checked at a round's start by four questions and at a checkpoint by a count (R-919).
   The readings of round 2, with what R-916 added, are specified in `docs/opus/execution-round2-draft.md`.
+- A flag run is saved by interrupts, removals and preventions, the runner's own among them (R-910, R-922): a snare, a
+  knockdown or a spell cast at the runner that a ready interrupt could have stopped is a fault, his own where the
+  interrupt was his; a player's Pin Down can be interrupted (R-727), an archer's is read from the outcome (R-909). A
+  removal that was ready and came late is a fault; where the record shows the removal took another condition, the
+  monk is not at fault; a monk out of range is not at fault for the cast (whether he could have stood in range is
+  positioning, round 3: R-923). The runner's defence on a pusher is a chance each time it is ready over the push.
+  Good play is said for the team that made it: the runner's hex on the pusher, a team mate attacking the pusher,
+  Energy Surge on pushers balled together, a quick removal, a prot ahead of a burst.
+- The skills these readings go by are six groups, each a rule over the skill tags with named exceptions (R-921;
+  `docs/opus/round2-lists.md`): speed on a run; a Cripple or slowing hex taken off; a knockdown stopped; defence on a
+  pusher; the setups that change a spike (tier 1, Chest Thumper among them at his word); setups as figures (tier 3).
 - Execution is read for both teams over the whole play (R-710); each kill attempt only up to its own outcome, the
   death or the save, so it is read before the result (R-299). The enemy's execution is scored, never a fix.
 - A spike is one package: its damage, the strip on its target and the pressure on the target's monks (interrupts,

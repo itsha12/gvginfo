@@ -470,7 +470,7 @@ of Shadow, and movement skills. Ethereal Burden and Kitah's Burden have no cast 
 - Armour and insignias are left out: a player cannot change them in a match. Out of reach: ping, line of sight around
   obstacles, calls and intent (R-371).
 
-## Round 2: execution beyond kills and deaths (R-908 to R-914)
+## Round 2: execution beyond kills and deaths (R-908 to R-924)
 
 Execution is read on every kind of play in the unit it costs: seconds of flag time on a flag run (R-910), NPCs and
 deaths on a split (R-909), the setups of a spike's skills as a why and the figures of a play (R-911), each team's
@@ -478,7 +478,12 @@ entries in one team report (R-912), and a row for a main fight of 6 v 6 or fewer
 Mind skill's fault is by the engine's energy scale (R-915); a setup may be on the caster himself (R-918); the mirror
 readings, what became of a death, how fast NPCs fell and when a split left are round 2's last items (R-916). The
 specification, with the data checked and the order of work, is `docs/opus/execution-round2-draft.md`; its rows come
-into sections A to D here as they are built. Every part, read or not, is on the coverage grid (`docs/PLAN.md`, 12).
+into sections A to D here as they are built. Its lists are six groups of skills, each a rule over the skill tags with
+his exceptions (R-921; `docs/opus/round2-lists.md`), built as one data file. On a flag run the runner's own
+interrupts count, on a snare, a knockdown or a spell cast at him; a player's Pin Down can be caught, as the list of
+snares on our runner has it; which condition a removal took is read where the record shows it; the defence on a
+pusher is read over the whole push (R-922). Positioning to play defensively and a flag dropped to answer a split
+are round 3's (R-923); the first-minute errands of Druid's Isle and Isle of Meditation are round 2's (R-924). Every part, read or not, is on the coverage grid (`docs/PLAN.md`, 12).
 
 ## Order of work (all on `bundle-4`, before the close; his marks after it, R-752)
 

@@ -2,8 +2,13 @@
 
 The specification of round 2's new readings (R-908 to R-918, in `docs/RULINGS.md`). Written by Opus so the Reading
 lane builds without designing. When it is built, its rows go into `docs/EXECUTION.md` (sections A to D, by who is at
-fault) and its build notes into `docs/ENGINE_NOTES.md` section 44, as for every execution why. Section 5's lists wait
-for his approval; everything else is Claude's to settle and list (R-899).
+fault) and its build notes into `docs/ENGINE_NOTES.md` section 44, as for every execution why. Section 5's lists are
+approved (R-921); everything else is Claude's to settle and list (R-899).
+
+**His answers of 2026-11-30, 21:46, filed by Fable the same night (R-921 to R-924):** the lists as six groups with his
+changes (section 5); his account of one flag run worked into 3.1 and 3.2 (R-922); positioning and a flag dropped for a
+split to round 3 (3.6, R-923); the first-minute errands of Druid's Isle and Isle of Meditation taken up, their
+specification to come as 3.8 (R-924).
 
 **Checked by Fable on 2026-11-30 (a review and documents chat, no engine change).** The data was checked on 30 to 141
 counted matches in place of one, the lists against `data/skills.json`, `data/skill_stats.json` and the skill tags.
@@ -98,32 +103,52 @@ with the flag arriving sooner, the split player living, the NPC falling), 9 of 1
 
 ## 3. The readings (Phase B, Reading lane)
 
-### 3.1 Saving a flag run (R-910)
+### 3.1 Saving a flag run (R-910, R-922)
 On every flag play of a team, for its runner, from pickup to capture or drop:
 - **A snare not interrupted**: a cast on the runner of a skill in `interrupt_worth.json`'s "flag" list, with an
-  interrupt of his team ready, in range and with time to react (Rule 1). Pin Down, Caltrops, "You're All Alone!" and
-  Harrier's Grasp cannot be caught (the catalogue's note).
+  interrupt ready, in range and with time to react (Rule 1), on a team mate or on the runner himself: his own
+  interrupts are defence, and a miss with one ready is his fault (R-922). A player's Pin Down is on that list and can
+  be caught, as a bow attack (R-727, R-922: he faults the runner for not interrupting it with Complicate up).
+  Caltrops, "You're All Alone!" and Harrier's Grasp cannot be caught (the catalogue's note); an archer's Pin Down is
+  no interrupt chance and is read from the outcome (R-909). *Corrected: the draft had Pin Down among the skills that
+  cannot be caught.*
+- **A knockdown or a spell at the runner not interrupted** (R-922): the same chance test on a knockdown skill cast at
+  him (Hammer Bash) and on a spell cast at him that is on the lists of skills worth interrupting (Energy Surge, which
+  "could have been Power Spiked"), with an interrupt ready on him or on a team mate. An interrupt he lands on a skill
+  aimed at himself is his good play (Rapid Fire).
 - **A snare or Cripple not removed**: Crippled or under a slowing hex for longer than the time to react, a removal
-  that takes it off (list L3) ready on a team mate in range, or on the runner himself, with the energy for it, and
-  none cast. Said with the seconds he stayed slowed after the chance. A removal that takes one condition is read as
-  taking the Cripple (which condition goes is not in the record): an upper bound, said so, as for Deep Wound (Rule 53).
-- **A knockdown not prevented**: a knockdown on the runner while a knockdown prevention (list L3) was ready on a
-  team mate in range with the energy. The chance begins when a pusher who carries a knockdown is on him (the push
-  record, notes 16), or at the knockdown skill's cast if that is earlier: Aura of Stability is cast ahead of a hammer
-  (tactics `M6`), not at the swing. An instant knockdown with no pusher on him before it ("Coward!") is no fault.
+  that takes it off (group 2) ready on a team mate in range, or on the runner himself, with the energy for it, and
+  none cast, or one cast late (Life Sheath ready and the Cripple left on him: a fault, R-922). Said with the seconds
+  he stayed slowed after the chance. Where a removal of one condition was cast and the record shows which condition
+  ended with it (the effects record: another condition's end at the cast, the Cripple still on him), the monk is not
+  at fault: nothing he could do (R-922). Only where the record does not show it is the removal read as taking the
+  Cripple: an upper bound, said so, as for Deep Wound (Rule 53).
+- **A knockdown not prevented**: a knockdown on the runner while a knockdown prevention (group 3) was ready on a
+  team mate in range with the energy. A monk out of range is no fault for the cast (R-922; whether he could have
+  stood in range is positioning, round 3, R-923). The chance begins when a pusher who carries a knockdown is on him
+  (the push record, notes 16), or at the knockdown skill's cast if that is earlier: Aura of Stability is cast ahead
+  of a hammer (tactics `M6`), not at the swing. An instant knockdown with no pusher on him before it ("Coward!") is
+  no fault.
+- **Good play, each team's own entry** (R-912, R-922): a Cripple or snare taken off quickly, a prevention or a prot
+  landing ahead of the knockdown or the burst (Guardian, Aura of Faith), an interrupt landed on a snare; and for the
+  other team the snare, knockdown or interrupt that landed.
 - **Cost**: seconds of flag time, from the slowed time at the runner's normal speed (50% slower for a Cripple, the hex's
   own figure for a hex) plus the knockdown's length; and a death if he died within 10 s of the chance. The run's own
   measure stays its arrival against the hall's usual (R-427).
 
-### 3.2 The runner pushed, and his speed (R-910)
-- **His speed skills** (list L4: the skills tagged as a speed boost): one ready and unused for the whole of a run
-  longer than its recharge, or not used while snared or pushed. A figure on the run (seconds he could have saved), a
-  fault only where he was caught: pushed, knocked down or killed after the chance. A boost a team mate casts on him
-  ("Fall Back!", Windborne Speed) is the team's, read the same way.
+### 3.2 The runner pushed, and his speed (R-910, R-922)
+- **His speed skills** (group 1: the skills tagged as a speed boost, with R-921's exceptions): one ready and unused
+  for the whole of a run longer than its recharge, or not used while snared or pushed. A figure on the run (seconds he
+  could have saved), a fault only where he was caught: pushed, knocked down or killed after the chance. A boost a
+  team mate casts on him ("Fall Back!", Windborne Speed) is the team's, read the same way.
 - **His defence when pushed** (a push on a flagger, ENGINE_NOTES 16): his own stance, self-heal or escape ready and
-  unused (catalogue A, "His own stance, escape or self-heal unused when ready", built here), and a skill of list L5
-  ready and not cast on the pusher (Weakness on a warrior, Blind on an attacker); his team's help on the pusher (the
-  catalogue's "No peel" row, built as a missed chance for the run).
+  unused (catalogue A, "His own stance, escape or self-heal unused when ready", built here), and a skill of group 4
+  ready and not cast on the pusher (Weakness on a warrior, Blind on an attacker, Empathy). Read over the whole push,
+  each time the skill is ready again, not once (R-922: Empathy up and not cast for a while is a fault; each cast of
+  it on the pusher is good play).
+- **His team's help on the pusher** (the catalogue's "No peel" row, built as a missed chance for the run): none
+  while he was pushed is the row's fault. The help he named is good play, said for the team (R-922): a team mate
+  attacking the pusher, a hex of group 4 on him, Energy Surge on pushers balled together.
 
 ### 3.3 The way the flag is run (R-910)
 On Isle of Jade, Imperial Isle and Druid's Isle, the route already recorded on each run (`flags_record`):
@@ -160,13 +185,14 @@ For the players of a split and the defenders who answer it, over the split's pha
   its base and during the Lord push. A figure only, as R-291 asked, until he rules on what is wrong.
 
 ### 3.5 The attack's setups (R-911)
-- **Tier 1, a why on a spike that did not kill**: a skill of list L1 that finished on the spike's target, whose
+- **Tier 1, a why on a spike that did not kill**: a skill of group 5 that finished on the spike's target, whose
   setup was off by the record as it landed and whose effect did not come (2: both, never the setup alone). Not said
   where the effect was on him already (a Deep Wound he had), where Weakness and Cracked Armor are not told apart, or
   where no bar of the team carries a skill that gives the setup (that is the build, R-539, not execution: Body Blow
   on a team with no Cracked Armor). Said on the attempt beside the strip and Deep Wound whys, with what it lost: the
   skill's extra damage at the caster's rank from its text (`prog`), the Deep Wound, knockdown or interrupt not given.
-  A skill that goes in without its setup in most of its casts over the counted matches (2) is a figure only (tier 3).
+  A skill that goes in without its setup in most of its casts over the counted matches (2) is a figure only (tier 3);
+  Chest Thumper stays in tier 1 at his word, a team that runs it being held to having Cracked Armor ready (R-921).
 - **A setup on the caster himself** (R-918): Wearying Strike and Wounding Strike give their Deep Wound only where
   they take a Dervish enchantment off their user, Golden Fang Strike only with an enchantment on its user. The same
   test: no such enchantment on him by the effects record as the attack landed, and no Deep Wound came.
@@ -178,7 +204,7 @@ For the players of a split and the defenders who answer it, over the split's pha
   (read from the file for this comparison alone: `Energy.at` answers only for monks and the midline). The fault is
   said whether or not the caster showed a high set in the match: one who runs a Mind skill is held to a double high
   set, and where he showed none that is said with it.
-- **Tier 3, figures over a play, each team** (no verdict, R-911): for each skill of lists L1 and L2 cast in the play,
+- **Tier 3, figures over a play, each team** (no verdict, R-911): for each skill of groups 5 and 6 cast in the play,
   casts with the setup out of all casts ("Glowing Gaze 30 times, twice on a Burning target"), on players by the
   effects record and on NPCs by the condition rows (2); spells cast at a target under Spell Breaker out of all
   spells at him (the spell immunity reading, `execution`, counted by caster); interrupts missed out of chances, the
@@ -193,8 +219,10 @@ For the players of a split and the defenders who answer it, over the split's pha
 - **Tier 2, a wasted cast as a fault**: not built (R-911).
 
 ### 3.6 Not built in round 2
-The path of an escape and half-running (R-909); too deep and a monk following (R-834, paused); what the coverage
-grid (`docs/PLAN.md`, 12) gives to round 3.
+The path of an escape and half-running (R-909; asked again and given no round, R-924); too deep and a monk following
+(R-834, paused); positioning to play defensively, a runner or monk who could have stood in range and did not, and a
+runner dropping the flag to answer a split (both round 3, R-923); what the coverage grid (`docs/PLAN.md`, 12) gives
+to round 3.
 
 ### 3.7 Added at his word (R-916, R-917)
 **Words only, from records the engine keeps (Sentences and Report lanes):**
@@ -214,7 +242,7 @@ grid (`docs/PLAN.md`, 12) gives to round 3.
   left out) ready on a pusher in reach of the runner, or on a defender of a collapse in reach of a split player, with
   time to react, none cast, and the runner got his flag in or the split player got away. That team's missed chance; a
   snare it landed is its good play, said with the seconds it cost him.
-- **The split's speed and escape skills kept for its escape**: 3.2's reading on a split player: one of list L4 or an
+- **The split's speed and escape skills kept for its escape**: 3.2's reading on a split player: one of group 1 or an
   escape (a shadow step back, a stance) recharging as the collapse reached him, used in the seconds before with no
   enemy on him. A figure; a fault only where he was caught.
 - **What became of each death**: one line on the death: resurrected by a skill (who, how many seconds after), a res
@@ -241,28 +269,30 @@ parts (blue and red as in the match) and the marking. A prototype of the layout 
 So that neither lane waits for the readings (PLAN.md 3), the Reading lane's first step is each new record's shape
 (its fields, with one match's rows by hand): the Sentences lane writes against it and the Report lane lays it out.
 
-## 5. Lists (approved 2026-11-30, 21:46)
+## 5. Lists (approved 2026-11-30, 21:46; R-921)
 The lists are the six groups of `docs/opus/round2-lists.md`, each a rule drawn from the skill tags, with his answers
 at its foot. They replace L1 to L5: group 1 is L4 (speed), group 2 and group 3 are L3 (a snare taken off, a knockdown
-stopped), group 4 is L5 (defence on a pusher), group 5 is L1 (tier 1), group 6 is L2 (tier 3). Where this
-specification says "list Ln", read the group.
+stopped), group 4 is L5 (defence on a pusher), group 5 is L1 (tier 1), group 6 is L2 (tier 3). As he left them:
 
-**From his account of Men v RACK, 0:57 to 3:53 (grid question 3; `docs/opus/grid-q3-men-v-rack.md`), corrections to
-3.1 and 3.2, to be filed with his rulings:**
-- A player's Pin Down can be interrupted: he faults the runner for not interrupting Pin Down at 2:45 and 3:19 with
-  Complicate ready. The catalogue's note in 3.1 ("Pin Down ... cannot be caught") holds for an archer's Pin Down only.
-  Check the note's source against his word before building 3.1.
-- The runner's own interrupts are defence too: on a snare or knockdown cast at him (Hammer Bash), and on a spell cast
-  at him (Energy Surge at 2:45 and 3:01; he interrupted Rapid Fire, good play). 3.1's snare chance takes in the runner
-  himself, and 3.2 reads spells cast at the runner the same way.
-- Which condition a one-condition removal took is sometimes in the record (at 3:21 Dismiss Condition took Burning, not
-  the Cripple). Where the record shows another condition ending at the removal, the monk is not at fault ("nothing 8
-  could do"); the upper bound of 3.1 holds only where it does not.
-- The runner keeping his defence up on the pusher is a chance each time it is ready (Empathy up at 2:32, not cast for a
-  while): 3.2's "ready and not cast" is read over the push, not once.
-- Good play he named, which the mirror must say: a team mate attacking the pusher (the Dervish on the Ranger), the
-  runner's Empathy on the pusher, Energy Surge on the balled pushers to hinder the push, a Cripple removed quickly, a
-  Guardian and Aura of Faith landing ahead of a burst.
+| Group | Rule | His changes to the defaults put to him |
+|---|---|---|
+| 1. Speed on a run | tagged as a speed boost; Shadow of Haste, Siphon Speed, Primal Rage out; Godspeed only while enchanted; "Lead the Way!" only with an ally in earshot | none |
+| 2. A Cripple or slowing hex taken off | tagged as removing conditions or hexes from an ally or the caster; Mend Body and Soul, Recovery out | Spotless Soul and Spotless Mind out; Holy Veil in |
+| 3. A knockdown stopped | tagged as stopping disables | Ward of Stability out: Aura of Stability, Fleeting Stability, Balanced Stance, "Brace Yourself!" |
+| 4. Defence on a pusher | tagged as stopping damage on a foe, and the snares of the snare reading on a pusher who chases; Backfire, Decapitate, Gaze from Beyond out | Oppressive Gaze in with no condition asked; Steam only where the pusher is Burning |
+| 5. Setups that change a spike (tier 1) | the skill's damage, Deep Wound, knockdown, interrupt or Daze hangs on the target's state or the caster's own (R-918) | Chest Thumper stays; Body Blow, Stoning, Augury of Death to group 6 |
+| 6. Setups as figures (tier 3) | the setup gives energy, a pressure condition, splash or a snare | Angorodon's Gaze, Melandru's Shot, Mystic Twister in; Bull's Strike, "Coward!", Enraged Smash in, as casts on a moving target out of all casts |
+
+Built as one data file read by the engine, each group its rule over `data/model/skill_tags.json` and its named
+exceptions (as `data/model/interrupt_worth.json` holds the skills worth interrupting), so that a skill tagged later
+falls into its group without a new list.
+
+His account of Men v RACK, 0:57 to 3:53 (the grid's question 3; `docs/opus/grid-q3-men-v-rack.md`) is filed as R-922
+and worked into 3.1 and 3.2 above: a player's Pin Down can be interrupted; the runner's own interrupts, on a snare, a
+knockdown or a spell cast at him; which condition a removal took, where the record shows it; the defence on the
+pusher read over the whole push; the team's help on the pusher and the good play to say. The moments of that run are
+the first test of 3.1 and 3.2 on the development set (the match is counted): each fault and each "no fault" he named,
+at its time, read as he read it.
 
 ## 6. The order of Phase B (cheapest and surest first; Claude's, R-899)
 0. The checks of section 2 as steps of the run (`casting.py cover` is the pattern, R-707), and each new record's
@@ -275,7 +305,7 @@ specification says "list Ln", read the group.
 5. 3.4 Target choice by attempt, NPCs among the targets; NPC damage against the job.
 6. 3.4 NPCs balled.
 7. 3.5 Tier 3 figures, with each skill's table of setup against outcome. *Before tier 1, which rests on it.*
-8. 3.5 Tier 1 setups on a failed spike, the caster's own among them (needs L1; the Mind skills as R-915 has them).
+8. 3.5 Tier 1 setups on a failed spike, the caster's own among them (group 5; the Mind skills as R-915 has them).
 9. 3.3 The way the flag is run.
 10. 3.4 Healing NPCs and the team.
 11. The base res offset (R-907), from round 1's count at its trial. *It was on the plan's list and not in the order.*
@@ -283,7 +313,8 @@ specification says "list Ln", read the group.
     split's speed and escape skills; what became of each death (after 11); how fast NPCs fell; when a split left and
     the chase.
 Each on the small set, `review.py score`, `compare.py` (no play may move: these are execution records); the unseen-
-match check at round 2's trial.
+match check at round 2's trial. The first-minute errands of Druid's Isle and Isle of Meditation (R-924) take their
+place in this order once Opus's 3.8 is drafted and checked against the data.
 
 ## 7. Decided by Claude (his to overrule)
 Opus's: "balled" at half the area attacks into the pit hitting two NPCs; a death "fed" by a chance within 10 s; a
@@ -296,4 +327,7 @@ by a caster who is no player; a knockdown on the runner is a chance from when a 
 runner's own removal counts; lists L3 to L5 follow the skill tags; the order of section 6. With R-915 to R-917: a
 Mind caster who showed no high set has that said with the fault; whether a Mind skill's bonus came is read from the
 record; when a split left and the chase are figures until they pass the check; Blurred Vision on a Lord's attacker
-is checked against the Lord record before it is said.
+is checked against the Lord record before it is said. With R-921 and R-922: Chest Thumper is the one exception to
+"mostly used without its setup is a figure only", and stays no fault where no bar of the team gives Cracked Armor; an
+archer's Pin Down is no interrupt chance; a spell at the runner is a chance only if it is on the lists of skills
+worth interrupting; the lists are one data file of rules over the skill tags.

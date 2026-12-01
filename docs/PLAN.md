@@ -147,9 +147,11 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
   every 30 s, so that the times a card is read at (R-890) can be chosen from a record instead of argued.
 - Checkpoint: trial, merge, Train batch (with the fetched matches, at his word), five reports for him to mark.
 
-**Round 2: execution on the split and on flag runs, and the team report** (R-908 to R-912, R-914 to R-918).
-- Phase A (Opus, at once): the specification and the lists, `docs/opus/execution-round2-draft.md` (checked and
-  corrected by Fable, 2026-11-30); his approval of the lists is round 2's one list, with the grid's questions (R-919).
+**Round 2: execution on the split and on flag runs, and the team report** (R-908 to R-912, R-914 to R-918, R-921 to R-924).
+- Phase A (Opus): the specification and the lists, `docs/opus/execution-round2-draft.md` (checked and
+  corrected by Fable, 2026-11-30). The lists are approved as six groups with his changes (R-921); the grid's question
+  (3) gave his account of one flag run, worked into the specification (R-922), and question (4) took up the
+  first-minute errands of Druid's Isle and Isle of Meditation (R-924), which Opus specifies next (3.8).
 - Reading, from round 1's trial (not waiting for his marks), on the branch `round2-reading` cut from round 1's merge,
   in the order of the specification's section 6: saving the flag run; the execution row of a main fight of 6 v 6 or
   fewer while a split is out (R-914); the runner's defence when pushed and his speed skills; escapes from a split;
@@ -170,6 +172,8 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
 play for 28:00) and when it changes, built on the small set after counting that set's games of each plan on each hall.
 With it (R-916): energy as an input to decisions, the pusher's time away from his team, a flag dropped, left lying
 or returned, the team that bases coming out together or one at a time, and what round 2 did not finish of its last items.
+And (R-923): positioning to play defensively (a runner or monk who could have stood in range and did not), and a
+runner dropping the flag to answer a split.
 
 **Round 4: the game plan in the report.** Advice on a plan only where the matches allow it. The held flag cards and
 Discovery's design are taken up if their lines under "What waits" have been crossed.
@@ -219,19 +223,23 @@ Every part of a report, for each team: what is read of its decisions and of its 
 team's side of the same play (the mirror: each team's own entry in the team report, R-912), and the unit it costs in.
 A part is on the grid whether or not anything reads it: "not read" is an answer, a missing row is not. Checked at
 every round's start (below). The rows that cite R-916 came from Fable's review of 2026-11-30 and were given their
-rounds by him the same day.
+rounds by him the same day. Round 2's questions (3) and (4) were answered on 2026-11-30, 21:46 (R-922 to R-924): his
+account of one flag run widened two rows and added two for round 3, and the first-minute errands were taken up for
+the two halls with matches stored.
 
 | Part | Decision | Execution | The other team's side | Costs in | Where it stands |
 |---|---|---|---|---|---|
 | Start: builds, line-up, chance | n/a | n/a | n/a | win points | in the report |
 | The opening | read; account (round 1) | deaths only; its first flag as any run | read for each team | win points, flags | round 1 |
-| The opening: the halls' first-minute errands (R-878) | not read | n/a | the same errand | flags, NPCs | waits for each hall's matches (What waits 6) |
+| The opening: the halls' first-minute errands (R-878): Druid's Isle's vine seed, Isle of Meditation's top obelisk (R-880) | not read | n/a | the same errand | flags, NPCs | round 2 (R-924; specified by Opus as 3.8, checked before it is built) |
+| The opening: the errands of Warrior's Isle, Frozen Isle, Isle of Wurms and Burning Isle (R-878, R-879) | not read | n/a | the same errand | flags, NPCs | waits for each hall's matches: none stored since 6 September (What waits 6; R-924) |
 | Flag runs: their run, run again | read; cards | deaths only | the answer is their decision | flag seconds, flags | in the report |
-| Flag runs: in hand, double run | read; held (R-554) | as above | as above | flags | What waits 1 |
-| Saving a flag run: snare interrupted, snare or Cripple removed, knockdown prevented | n/a | not read | the snare or knockdown landed: their good play | flag seconds | round 2 (R-910) |
-| The runner pushed: his own and his team's defence, his speed skills | n/a | not read | the pusher: a snare ready and unused while the runner got away; his time away from his team | flag seconds, deaths | round 2 (R-910); the pusher's snare round 2, last (R-916); his time away round 3 |
+| Flag runs: in hand, double run | read; held (R-554) | as above | as above | flags | What waits 1 (asked 2026-11-30 and given no round, R-924) |
+| Saving a flag run: a snare, a knockdown or a spell at the runner interrupted, by a team mate or by the runner himself (a player's Pin Down among them); snare or Cripple removed, and which condition the removal took; knockdown prevented | n/a | not read | the snare or knockdown landed: their good play | flag seconds | round 2 (R-910, R-922) |
+| The runner pushed: his own defence on the pusher, each time it is ready over the push; his team's help (a team mate on the pusher, a hex or Energy Surge on the pushers: good play; none: a fault); his speed skills | n/a | not read | the pusher: a snare ready and unused while the runner got away; his time away from his team | flag seconds, deaths | round 2 (R-910, R-922); the pusher's snare round 2, last (R-916); his time away round 3 |
+| Positioning to play defensively: a runner or a monk who could have stood in range and did not | n/a | not read | n/a | flag seconds, deaths | round 3 (R-923: needs a reading of where he could have been) |
 | The way the flag is run | n/a (R-879, R-882) | route recorded, not judged | n/a | deaths, flag seconds | round 2 (R-910) |
-| A flag handed on, dropped or left lying; a flag returned | read (notes 17 to 19) | not read: whose drop, the seconds it lay, the flag lost | who came for it | flag seconds, a flag | round 3 (R-916) |
+| A flag handed on, dropped or left lying; a flag returned; a runner dropping it to answer a split (R-923) | read (notes 17 to 19); the drop to answer a split not read | not read: whose drop, the seconds it lay, the flag lost | who came for it | flag seconds, a flag | round 3 (R-916, R-923) |
 | A push on a flagger | read; account (round 1) | deaths only | the two rows above | flag seconds, deaths | round 1, then round 2 |
 | Splits and their answer | read; account and trade line (round 1) | deaths; target choice over the play | the answer and the collapse: read as decisions | NPCs, kills, flags | round 1 |
 | Split: target choice by attempt, NPCs among them | n/a | over the play only | the defenders' targets on it, the same way | NPCs, kills | round 2 (R-909) |
@@ -240,7 +248,7 @@ rounds by him the same day.
 | Split: NPCs balled for a Dervish or warrior | n/a | not read | n/a | NPCs | round 2 (R-909) |
 | Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | not read | the collapse: its snares landed (good play); a snare ready and unused while he got away | deaths | round 2 (R-909); the collapse's missed snare, and the split's speed and escape skills kept for the escape, round 2, last (R-916) |
 | Split: when it left (the seconds from the defenders turning for it to its leaving) | n/a | not read | defenders chasing a split that has left: their seconds away from their main fight | deaths, player-seconds | round 2, last (R-916) |
-| Split: the escape's path; half-running back | n/a | not read | n/a | | not for now (R-909) |
+| Split: the escape's path; half-running back | n/a | not read | n/a | | not for now (R-909; asked 2026-11-30 and given no round, R-924) |
 | Healing NPCs and the team | n/a | one figure a team | their heals on an NPC stopped | NPCs, Lord health | round 2 (What waits 9) |
 | The main fight while a split is out | read | no row at 6 v 6 or fewer (R-868) | the one row reads both teams | kills | round 2 (R-914) |
 | Kill attempts: timing, strips, Deep Wound, pressure on monks | n/a | read | the defence's side is the death's | kills, deaths | in the report |
