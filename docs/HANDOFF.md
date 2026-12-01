@@ -11,13 +11,8 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
   run again without asking (his standing yes, `docs/WORKFLOW.md`).
 - To come to him now the batch has landed: its snapshot; round 1's five reports to mark, with the grid's questions (1)
   and (2) (Opus); Opus's team report.
-- **For Reading to file (his word to the coordinator, 1 December, answering how the obelisk is handled, R-936):**
-  option (b) of three: for now each cap of the top obelisk is only the one line of R-931 (team, runner, time, no
-  price or verdict); it is built as a decision later, not now. (The others were (a) a decision at any time of the
-  match, priced against the flag's use at the stand, and (c) something else.)
-- **Python on this computer for the Reading lane:** none is installed, so the engine and its checks (R-453) cannot
-  run locally. Options: (1) Reading installs Python 3.12 by winget with numpy, pandas, scikit-learn, scipy and
-  interpret-core in its worktree (recommended); (2) Reading runs as a cloud session; (3) he installs it himself.
+- Filed at his word of 1 December: R-937 (each cap of the top obelisk is one line for now, a decision later).
+  Python 3.12.10 is on this computer for his account (winget), the batch's packages in the Reading worktree's `.venv`.
 - Branches: 13 deleted at his word (1 December); none of the old list is left.
 
 ## How to read this
@@ -26,7 +21,7 @@ Rewritten each session; under 80 lines and about 6,000 characters below the star
 you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.md` (search it), definitions
 `docs/DEFINITIONS.md`, history `docs/CHANGELOG.md`, execution `docs/EXECUTION.md`.
 
-## State (2026-12-01, 11:30; rulings to R-936, SO THE NEXT RULING IS R-937)
+## State (2026-12-01, 11:30; rulings to R-937, SO THE NEXT RULING IS R-938)
 - **Round 1 and its fixes are on main.** `round1-fix` is merged (e0482c8) with its trial's digest and report files
   (0b7471b). The trial (46575105957, "new readings"): 524 matches, 30,997 plays; plays and moments moved in Crew v BcS
   3ee18c0c and chic v aloo bad498e0 and in no other match (their footman's death is now its team's); 323 Classic
