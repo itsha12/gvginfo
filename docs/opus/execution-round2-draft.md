@@ -241,82 +241,28 @@ parts (blue and red as in the match) and the marking. A prototype of the layout 
 So that neither lane waits for the readings (PLAN.md 3), the Reading lane's first step is each new record's shape
 (its fields, with one match's rows by hand): the Sentences lane writes against it and the Report lane lays it out.
 
-## 5. Lists for his approval (round 2's one list)
-**To be rebuilt by Opus in the form HANDOFF.md directs ("For Opus"): six groups in the order of a play, each a rule
-drawn from the skill tags he has reviewed (R-753 to R-778), with only its exceptions for him to mark.** The tables
-below stay as Opus drew them, for the rebuild. What Fable's check found in them:
-- L4 lacked Dash (6,921 bars, the most carried speed skill), Natural Stride (864), Windborne Speed (733), "Lead the
-  Way!" (338), Hasty Refrain (235) and nine more: the tag `speeds_up` gives 32. Out of it: Shadow of Haste (R-438),
-  Primal Rage (it raises the damage he takes, Rule 25), Siphon Speed (it needs a foe).
-- L3 lacked Enchanted Haste (667), Spotless Soul (154) and Spotless Mind (134), Holy Veil (126), Antidote Signet
-  (65), Remove Hex (60), Divert Hexes, Pure Was Li Ming, and "Brace Yourself!" (246) against a knockdown: the tags
-  give 23 skills that take a condition off an ally or the caster, 17 a hex, 5 that stop a knockdown.
-- L2's row for Toxic Chill, Vile Miasma and Oppressive Gaze gave one setup for three: Toxic Chill wants a hex or an
-  enchantment on the target, the other two a condition.
-- L1 holds only setups on the target. A setup on the caster himself is missing: Wearying Strike (1,982 bars) gives
-  its Deep Wound only where it takes a Dervish enchantment off its user, Wounding Strike (62) and Golden Fang Strike
-  (279) likewise; an enchantment on a player is in the effects record. Ruled in (R-918): 3.5.
-  Not readable: Spirit Burn, Essence Strike, Gaze from Beyond and Lamentation (a spirit in earshot: a spirit has no
-  position), Lightning Strike and Smoldering Embers (Overcast is not in the record as such).
-- The skill texts and the bar counts of L1 and L2 agree with `data/skills.json` and `data/skill_stats.json`.
+## 5. Lists (approved 2026-11-30, 21:46)
+The lists are the six groups of `docs/opus/round2-lists.md`, each a rule drawn from the skill tags, with his answers
+at its foot. They replace L1 to L5: group 1 is L4 (speed), group 2 and group 3 are L3 (a snare taken off, a knockdown
+stopped), group 4 is L5 (defence on a pusher), group 5 is L1 (tier 1), group 6 is L2 (tier 3). Where this
+specification says "list Ln", read the group.
 
-Bars: the number of gvg.report bars carrying the skill (`data/skill_stats.json`, 2,123 matches). Each skill's text is
-read from `data/skills.json` (the setup is in the text: its `requires` field is empty for all of them).
-
-**L1, the attack's setups for tier 1 (and tier 3).** Proposed: the skills whose setup changes a spike.
-| Skill | Bars | Its setup (from its text) | What is lost without it |
-|---|---|---|---|
-| Crushing Blow | 2,207 | target knocked down | the Deep Wound |
-| Teinai's Wind | 737 | target Burning | 40..80 damage and the interrupt |
-| Mind Burn | 658 | more Energy than the target | 15..60 damage and Burning, on adjacent foes too |
-| Gash | 474 | target Bleeding | 5..20 damage and the Deep Wound |
-| Cruel Spear | 441 | target not moving | the Deep Wound |
-| Agonizing Chop | 359 | target has a Deep Wound | the interrupt |
-| Mind Shock | 284 | more Energy than the target | 10..50 damage and the knockdown |
-| Body Blow | 223 | target has Cracked Armor | the Deep Wound |
-| Merciless Spear | 175 | target under 50% Health | the Deep Wound |
-| Mind Freeze | 171 | more Energy than the target | 10..60 damage and the snare |
-| Chest Thumper | 162 | target has Cracked Armor (Sundering Weapon, Lightning Surge and the like) | the Deep Wound |
-| Steam | 133 | target Burning | 20..60 damage and Blind |
-| Fierce Blow | 65 | target Weakened | the Deep Wound |
-| Stoning | 80 | target Weakened | the knockdown |
-| Axe Rake | 92 | target has a Deep Wound | 4..16 damage and the Cripple |
-| Accumulated Pain | 91 | two hexes or more on the target | the Deep Wound |
-| Pulverizing Smash | 33 | target knocked down | Weakness and the Deep Wound |
-Left out, Claude's reasons: the interrupt skills (Power Spike, Complicate and the like: their setup is the target
-casting, read already as interrupts), the knockdowns on a moving foe (Bull's Strike, "Coward!", Enraged Smash: the
-victim's side is read; his word to add them), Auspicious Blow and Magehunter's Smash (only unblockable: the block why
-covers it).
-
-**L2, setups for tier 3 only (energy and pressure).**
-| Skill | Bars | Its setup | What it gives |
-|---|---|---|---|
-| Castigation Signet | 1,138 | target attacking | 4..14 Energy |
-| Glowing Gaze | 772 | target Burning | 5 Energy and more |
-| Shock Arrow | 376 | target has Cracked Armor | 5 Energy and more |
-| Glowing Ice | 209 | target under a Water Magic hex | 5 Energy and more |
-| Toxic Chill | 144 | a hex or an enchantment on the target | Poison |
-| Vile Miasma, Oppressive Gaze | 113, 97 | a condition on the target | the degeneration hex; Poison and Weakness |
-| Freezing Gust, Icy Prism | 237, 50 | a Water Magic hex on the target | the damage in place of the snare; damage to all nearby |
-
-**L3, removing a snare and preventing a knockdown (flag runs, escapes).**
-- Cripple and other conditions: Dismiss Condition (1,264), Blessed Light (2,177), Purge Signet (893), Purge
-  Conditions (775), Restore Condition (255), Mend Condition (174), Mend Ailment (96), Mending Touch (97), Smite
-  Condition (67), Peace and Harmony (153), Mend Body and Soul (239, with spirits), Draw Conditions and Foul Feast
-  (4,836 and 246: they take it on the caster), Life Sheath (1,782).
-- Slowing hexes: Cure Hex (4,644), Blessed Light, Purge Signet, Reverse Hex (429), Deny Hexes (339), Smite Hex (198),
-  Convert Hexes (146), Peace and Harmony.
-- Knockdown: Aura of Stability (4,079) on another; the runner's own Balanced Stance (720) and Fleeting Stability (834).
-
-**L4, a runner's speed skills.** Sprint (3,603), Dark Escape (2,978), Harrier's Haste (1,696), Fleeting Stability
-(834), Rush (829), Storm's Embrace (823), Enchanted Haste (667), "Fall Back!" (545, the team's), Flame Djinn's Haste
-(541), Whirling Charge (352), Armor of Mist (291), Enraging Charge (145), Godspeed (107, the team's, with an
-enchantment), Gust (81), Featherfoot Grace (81). Shadow of Haste is left out (R-438, R-456: its flag mechanic is gone from the game).
-
-**L5, defensive casting on a pusher** (the catalogue's "frontline hampered" list, read from the runner's side and
-his team's): Weakness and Blind (any skill that causes them), Empathy, Faintheartedness, Clumsiness, Ineptitude,
-Blurred Vision, Spirit Shackles, Shadow of Fear, Price of Failure, and the snares of "Snares on our attackers" on a
-pusher who is chasing.
+**From his account of Men v RACK, 0:57 to 3:53 (grid question 3; `docs/opus/grid-q3-men-v-rack.md`), corrections to
+3.1 and 3.2, to be filed with his rulings:**
+- A player's Pin Down can be interrupted: he faults the runner for not interrupting Pin Down at 2:45 and 3:19 with
+  Complicate ready. The catalogue's note in 3.1 ("Pin Down ... cannot be caught") holds for an archer's Pin Down only.
+  Check the note's source against his word before building 3.1.
+- The runner's own interrupts are defence too: on a snare or knockdown cast at him (Hammer Bash), and on a spell cast
+  at him (Energy Surge at 2:45 and 3:01; he interrupted Rapid Fire, good play). 3.1's snare chance takes in the runner
+  himself, and 3.2 reads spells cast at the runner the same way.
+- Which condition a one-condition removal took is sometimes in the record (at 3:21 Dismiss Condition took Burning, not
+  the Cripple). Where the record shows another condition ending at the removal, the monk is not at fault ("nothing 8
+  could do"); the upper bound of 3.1 holds only where it does not.
+- The runner keeping his defence up on the pusher is a chance each time it is ready (Empathy up at 2:32, not cast for a
+  while): 3.2's "ready and not cast" is read over the push, not once.
+- Good play he named, which the mirror must say: a team mate attacking the pusher (the Dervish on the Ranger), the
+  runner's Empathy on the pusher, Energy Surge on the balled pushers to hinder the push, a Cripple removed quickly, a
+  Guardian and Aura of Faith landing ahead of a burst.
 
 ## 6. The order of Phase B (cheapest and surest first; Claude's, R-899)
 0. The checks of section 2 as steps of the run (`casting.py cover` is the pattern, R-707), and each new record's

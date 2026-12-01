@@ -27,14 +27,27 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   METHODS is rewritten.
 - The readability test's four small word faults of 2026-11-29 (`docs/opus/readability-2026-11-29-late.md`) wait for
   round 1's one pass of words (R-903), with the test itself at its checkpoint.
+- **His answers of 2026-11-30, 21:46, to file as the next rulings (R-921 on):** (1) round 2's lists approved as six
+  groups, with his changes (`docs/opus/round2-lists.md`, foot; the specification's section 5 now points there). (2) Grid
+  question (3), his account of Men v RACK's flag run 0:57 to 3:53 (`docs/opus/grid-q3-men-v-rack.md`): corrections to
+  3.1 and 3.2 (a player's Pin Down can be interrupted; the runner's own defensive interrupts, on spells cast at him
+  too; which condition a removal took where the record shows it; defence kept up over the push; his team's support on
+  the pusher), in the specification's section 5; new grid rows as proposed there (positioning to play defensively,
+  round 3; a runner dropping the flag for a split, round 3); and a check for the Sentences lane: he reads RACK's 0:57
+  run as a double run, the card says RACK's flag went in at 0:51. (3) Grid question (4): the first-minute errands are
+  taken up now for the halls with an object that have matches stored (Druid's Isle's vine seed; Isle of Meditation's
+  top obelisk, R-880, counted with it by Opus, his to overrule); Warrior's, Frozen, Wurms and Burning Isle still wait
+  (none stored since 6 September). The flag in hand and double run row (What waits 1) and the escape's path (R-909)
+  stay as they are (he gave them no round). Opus drafts the errand reading's specification (3.8).
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 - Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
   (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
   readability test on `knowledge/model.md`.
-- Round 2, Phase A, after his answers: his answers on the six groups (`docs/opus/round2-lists.md`) and on the grid's
-  questions (3) and (4) passed to Fable under "For Fable"; the team report prototype (`team-report-proto` 19231e2) changed
-  at his word. At round 1's Train batch: the grid's questions (1) and (2), with the five reports.
+- Round 2: the first-minute errands' specification for Druid's Isle (the vine seed) and Isle of Meditation (the top
+  obelisk), as section 3.8 of `docs/opus/execution-round2-draft.md`, from his rulings R-878 to R-882 and the stored
+  matches; his word on the team report prototype (`team-report-proto` 19231e2), then its changes. At round 1's Train
+  batch: the grid's questions (1) and (2), with the five reports.
 
 ## The match report (the output, R-897)
 - The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
@@ -255,6 +268,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, night: his answers of 21:46 filed for Fable (the six groups approved with changes; his account of Men v
+  RACK's flag run as grid question (3); the errands taken up for the halls with matches as grid question (4)).
 - 2026-11-30, evening: round 2's Phase A. "For Fable" cleared of the round 2 item (filed) and `round1-report`'s merge (now
   HANDOFF "Next" 1). The six groups rebuilt from the skill tags (`docs/opus/round2-lists.md`, one moment each) and put to
   him with the grid's questions (3) and (4). The team report's layout prototyped on `team-report-proto` (19231e2;

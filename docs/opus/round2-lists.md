@@ -88,3 +88,15 @@ Exceptions: Castigation Signet (in: its setup, the target attacking, is a trigge
 (out: energy if the caster has a condition, no setup anyone plays for); "Fear Me!" 194 (out).
 Moment: HC v hdm, Isle of Jade, 25 Oct, https://gvg.report/report/af831111-a724-5a33-ad1d-e01bebeaac6e#map, 2:21 to
 3:55: hdm's Elementalist (The Art Of Flaming) finishes 9 Glowing Gazes on players, 3 on a Burning target.
+
+## His answers (2026-11-30, 21:46): the lists are approved with these changes
+Every default above stands except:
+- Group 1: as proposed.
+- Group 2: Spotless Soul and Spotless Mind out; Holy Veil in.
+- Group 3: Ward of Stability out (4 skills).
+- Group 4: Oppressive Gaze in without condition ("necros should be able to generate their own conditions"); Steam stays
+  in only where the pusher is Burning.
+- Group 5: Chest Thumper stays in tier 1 ("they should have triggers ready like the weapon spell": Cracked Armor from
+  Sundering Weapon and the like). Body Blow, Stoning and Augury of Death go to group 6 as proposed.
+- Group 6: Angorodon's Gaze in; Melandru's Shot in (as proposed); Bull's Strike, "Coward!" and Enraged Smash in, as
+  figures (a knockdown on a moving foe: casts on a moving target out of all casts). Mystic Twister in (as proposed).
