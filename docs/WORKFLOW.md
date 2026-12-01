@@ -80,6 +80,10 @@ anything is built on it (round 2's draft was built on one replay).
   (what happens next and who starts it). He should never have to ask where things stand.
 - Sessions are named after their lane and job, so the sidebar reads as the state; only the coordinator talks with
   him about the plan, and the lane sessions report to the coordinator.
+- The coordinator renames itself "GvGInfo CO-ORDINATOR" in its first turn (his word, 1 December), so he always
+  knows which session to talk to; the one it replaces is archived once its state is on GitHub.
+- At the start of every coordinator session, its first reply reminds him of everything under HANDOFF's "Open for
+  Denning" that he has put off (his word, 1 December: "remind me when I start new chats"), not only what is new.
 
 ## Saved, and what waits on Denning
 - Saved means on GitHub, confirmed with `git ls-remote` (CLAUDE.md). A session ends every turn with what is on

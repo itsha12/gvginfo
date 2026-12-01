@@ -3,7 +3,8 @@
 ## Start a new chat (this block stays at the top of every rewrite, outside the size limit)
 Start one coordinator session (Opus, in the desktop app, from the local clone) and paste:
 `Coordinator: read docs/WORKFLOW.md and docs/HANDOFF.md, check GitHub and the linked sessions, then tell me where things stand.`
-The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session himself.
+The coordinator renames itself "GvGInfo CO-ORDINATOR", reminds him of every item below he has put off, and starts
+and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session himself.
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
