@@ -180,6 +180,10 @@ against general principles rather than past games. Match-by-match evidence lives
   kill 2 monks more easily than 5 damage kill 3. In that scenario it is up to the main team to win the game.
 - `S9` **Denning:** Whether a solo split is worth it depends on how effective it is and what it accomplishes; it may
   cost a team one game and win it others.
+- `S42` **Denning:** Whether a split paid cannot be said in general: it depends who splits, for how long and who
+  defends. A split that is a player up on its defenders (3 v 2) is expected to take NPCs or kills, at the cost of flags
+  or deaths elsewhere, because of the player advantage there and the disadvantage it leaves. For an even split (3 v 3),
+  a truly optimal split is one that takes NPCs or kills whilst losing nothing elsewhere (flags, boosts, deaths).
 - `S10` **Claude:** A split is judged by what it forces and what it takes. It must either draw more value than it costs
   (more defenders, or monks for damage) or take NPCs. A split that is answered like for like (damage for damage, monk
   for monk) only trades time. [OG v cope U]

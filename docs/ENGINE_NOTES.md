@@ -519,8 +519,8 @@ index pointing here. Read the section for a reading before changing it, and keep
   The full read at 6de1048 (524 matches, 0 errors, the digest the same on all 524: 30,997 plays; 323 Classic rows) and the 63 cards on main from it:
   every figure and id as before, 9 heads with "(lost to that cap)", `changed` on 45 (18 in corrected words, none saying "no reading" of a card with a
   reading), `gone` 6. Both views opened in a browser.
-- **The following runner counted twice (found 2026-11-29, night, on the test's "flags level" at 옷옷옷옷 v RACK 1:41; measured; NOT in place: it
-  waits for family 4's bundled change, R-889).** `Moments._lead_values` gives up to half a flag for "the following runner already back at the spawn" (R-408) and
+- **The following runner counted twice (found 2026-11-29, night, on the test's "flags level" at 옷옷옷옷 v RACK 1:41; measured; in place on
+  `round1-reading` since 2026-11-30, round 1's list, R-903: it had waited for family 4's bundled change, R-889).** `Moments._lead_values` gives up to half a flag for "the following runner already back at the spawn" (R-408) and
   leaves out the player who carries the flag now (`x[4] != x[2]`), but a flag lying on the ground has no carrier, so the player who is about to take
   that same flag up counts as the following runner when he stands near his flag spawn: RACK's flag lay by its spawn from 0:24 with the Hammer beside
   it, and RACK's tally read 0.51 + 0.46 against 옷옷옷옷's held stand ("flags level"; with him counted once, "옷옷옷옷 ahead by 0.5 flags"). The fix at the
@@ -534,6 +534,18 @@ index pointing here. Read the section for a reading before changing it, and keep
   1 s later, HC caps 4 s later": Opus's late test). `_substance` reads both forms as the words before, so no card asks to be marked again for it. On
   main: the nine heads that carried the clause, taken from `cases.py cards` on the development set's read (a head holds nothing of the similar spots);
   every figure, id, `changed` and `gone` of the file as the full read at 6de1048 wrote them.
+- **The flag tally's fix built (2026-11-30, `round1-reading`; `Moments._lead_values`).** As measured above: a lying stretch keeps who takes that flag up
+  next (the sixth field of its span) and the half flag for the following runner is not given where he is that player. Development set against main
+  4af4af9: no play gone or new; 636 of 6,933 plays hold a flag-lead figure that moves (flag 218, split 179, numbers 121, opening 26, boost 23, pinned
+  19, base res 18, push flagger and flagger pushed 16 each); five change a test on the flag lead, four of them `met` (옷옷옷옷 v Team 8:24, 10:58, 11:16
+  and meow v One 1:40, splits; NwAy v Men 9:39, a flag play); 323 Classic rows pass. The cards' matching moves with it: the cards are written again
+  at round 1's checkpoint, not before.
+- **What followed each play, every 30 s (R-890; 2026-11-30, `round1-reading`; `jobs.FOLLOWED_S`, `jobs._followed`).** Beside a play's `after` (60, 90
+  and 180 s; a boost 90 and 180 s), which every reading of it finds as it was, `followed` holds `Moments.consequence` at the other times of 30 to 180 s
+  (30, 120 and 150 s; a boost 30, 60, 120 and 150 s), read from the same second. A record: no card, verdict or price reads it. On the set all 4,778
+  plays that hold an `after` hold all six times (the Lord line's 36 rows and the 2,119 split rows with no position told hold none, as before); no
+  later time holds fewer deaths or caps than an earlier one. The check of REDESIGN.md, "The times a card is read at are not settled", is the Sentences
+  lane's to run on it (steps 2 to 5), after round 1's trial has written it for every match.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
@@ -560,7 +572,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   rows with no told split on the ground are set aside): the readings M1 to M6, the trade (the side up at the main fight against the side down, with
   the same comparison on the 60 s before), what followed each call as it fell, like spots and the test on unseen matches. The call is read 20 s in
   (`_main_call`): a change to a split already there first (collapse on it, a defender pulled back, more sent, players brought back; a player who died
-  there is no call, R-571), else his calls of R-551 (`_num_call`). No more matches are trained for either half until the engine is ready (R-570): never propose it again as the next step.
+  there is no call, R-571), else his calls of R-551 (`_num_call`). No more matches are trained for either half until the engine is ready (R-570): never propose it again as the next step. The split's account for the match report (its sentences, round 1): section 24, last item.
 
 ### 24. The kinds that follow: pushes, holds, base res, opening, hand-offs
 - The kinds that follow (R-572), on the branch. The push flagger, flagger pushed, pinned, base res and opening plays carry
@@ -650,6 +662,90 @@ index pointing here. Read the section for a reading before changing it, and keep
   monks=False)`). Pushing the flagger is a decision of its own and no answer to their run (R-591), and no family (R-597):
   its readings (`cases.py pushes`, section E, his five questions on `their_runs`) stay a report. No verdict of any of
   these is advice.
+- **The opening's "hand it on or keep it", the reading checked (2026-11-30, `round1-reading`; nothing changed).** It is the one held-out test that read
+  worse on the last Train batch (at 8:00: -10.2 points, 90% range -19.5 to -1.3, 92 openings), so the reading was checked before a card is built on
+  it. A first flag is "handed on" where more than one player carried it once the gates were open (`jobs.py`, the opening's `flag.by`; `cases.py`
+  `handed`). Development set: 132 first flags came up with the team in 72 matches; 48 are handed on, 84 kept. Of the 48, 42 are a hand-off as R-580
+  reads one (`Moments.handed_on`: taken up within HANDOFF_GAP_S, or never left); none is a carrier dying with it; every one is before the team's own
+  first cap, the middle one 17 s in. Six are a flag put down and taken up later: four within 11 s (OG v cope, cope's Hammer to the AoB Derv, 10.7 s),
+  and two that are no decision to hand it on: Men v Crew, Men's flag put down by the AoB Derv at 0:22 and taken up by the 8 Monk at 1:23; Team v BcS,
+  BcS's put down by the Mesmer at 0:13 and taken up by the Water Ele at 0:41. So the reading holds (2 of 48 doubtful) and is not what makes the test
+  read worse. What is left is the question itself: a choice made 17 s in, priced 8 minutes on, by teams whose builds differ with the choice (a
+  frontliner bringing it up means to cap first with a player back). A reading, not advice; for the Sentences lane before any card.
+- **The base res is not on the two-minute mark of the stored clock in every match (found 2026-11-30 while reading resurrections; R-907: counted on
+  every match at round 1's trial, the fix on round 2's list).** The dead who come back with no resurrection skill cast on them do so at the same point
+  of the two minutes within a match: 1 or 2 s before the mark, or on it, in 78 of the development set's 81 matches with such a return, and 13, 12 and
+  10 s before it in three (Men v Apes 149fbdc6, 옷옷옷옷 v Men 36a65ac6, QenK v Fun 7ff01864, a game kept as a test only). His word: no fault of the
+  engine, the clock diverges like this in matches he has reviewed, and an offset for those matches may be all it needs. Until then every reading on
+  `RES_EVERY` (the base res plays, `res_spots`, `LEAVE_RES_S`, a state's `res_in`) is that far out in them. **Built for the count**
+  (`execution.res_clock`, `_back`; each match's `res_clock` beside its plays): `n` the returns at a base res (no resurrection skill: `raised` None),
+  `phase` the middle of their seconds against the nearest mark, `away` those more than RES_CLOCK_OFF_S (3 s) from that middle; `moments.py all` ends
+  with one line naming every match 3 s or more off the mark. On the set: 81 matches, 3 off as above, 6 returns in 6 matches away from their own
+  match's res (something the record does not show brought him back). Nothing reads it: against the read before, the plays and the moments are the
+  same and `res_clock` is the one key beside them that differs. The offset itself is round 2's, named on its list.
+- The accounts (round 1 of `docs/PLAN.md`, R-903; the Sentences lane, branch `round1-sentences`, 2026-11-30): a split
+  and its answer, the opening and a push on a flagger put into sentences for the match report, each with the chance of
+  winning before and after. `cases.py accounts <plays file> [f1 | <report id>] [--json <out>]` prints them for the
+  graded games or one match; the exporter calls `cases.accounts(D, M, B)` (its docstring names every field of a
+  record). They read `split_cases`, `push_cases` and `opening_cases` as the reports do and change no play, case or
+  price: after any change here, `cases.py splits`, `pushes`, `opening` and `cards` must print what they printed before
+  (checked on the development set: the same to the byte).
+  A split is one account, told once for both teams, with the chance of the team it is sent against (the answer is
+  theirs): its name, players and clock from the splitting team's first play and the split record; the spot (what
+  `SPLIT_VARS` holds that a player would say); the answer 20 and 40 s in, in his names (R-566, R-569), with the numbers
+  it is read from; the split itself from its record (each stretch by the numbers it had for longest, NPCs of the pit
+  and outside it, Lord damage, deaths on it and among its defenders, how many players it held and for how long,
+  `_held_on`); what followed over the whole map 180 s on; the price line; and its similar spots, each answer at the
+  same position as the flag cards read theirs (`Scenario.read`, by the size on their ground 20 s in). The test on
+  unseen matches (`advice_test` at 180 s, a size at a time) is said only beside a reading, and a gain counts only where
+  the same test on the 60 s before is level. A push team and its defence team (R-487) is no split and has no account.
+  A push on a flagger is told from the pushers' side: who pushed whom, the help sent, what became of the flag against
+  the hall's usual run, what followed. No verdict and no like spots (R-591, R-597); Shadow of Haste runs are set aside
+  (R-456). Its end is the end of that flag's run, as the play has it.
+  The opening is one account a match: the engine's one description (R-520), what stood at 3:00, 5:00 and 8:00, and
+  the first team's chance from 0:00. No verdict (R-608), and nothing is built on "hand it on or keep it" until the
+  Reading lane has read it again.
+  The price line (`_move_parts`, his concern of R-904): the stand-in is a logistic of seven quantities, so between two
+  positions each quantity's share of the change is its step on the model's scale times the one slope that takes the
+  whole step to the whole change; the shares add up to the change exactly, and a run stops if they do not (R-460).
+  `still` is none of its quantities changing; a price near 0 or 100 can hardly move though they did, and that is said
+  apart. On the win model's prices (`--prices model`) there are no parts and no price line.
+  Section 2 of the report, how far the stand-in moved on every split and push of the run: the size of its change 60,
+  90 and 180 s on beside any window of that length of the same matches (`_series_moves`, from the position kept
+  every 10 s); what its moves were made of; and which way it moved by what the moment itself did, with the 60 s
+  before beside it. On the development set (79 counted matches, 411 splits, 183 pushes): 180 s on the middle move is
+  5.4 points over any window, 5.0 on a split and 4.9 on a push, and a split that took and lost nothing moves it 4.8;
+  under one point 17%, 16% and 17%. Flags are in 93% of a split's moves (4.1 points on average), death penalty in
+  78% (4.0), boosts in 35% (2.1), pit NPCs in 54% (1.1). For the team a split is sent against: +3.2 (-0.2 to +6.7,
+  not clear) where the split took a pit NPC in those 180 s, +6.1 (+4.1 to +8.4) where it took none and lost a
+  player, +1.6 (-0.3 to +3.9) where nobody died on it. For the team that pushes: +4.6 (+0.4 to +8.4) where the flag
+  was stopped, -4.0 (-6.8 to -1.7) where it got in less than 30% late. As it reads there: the stand-in does not see
+  a split or a push as such (their windows move it no more than any window does); it prices what happened over the
+  whole map in those seconds, registers a split's deaths and a stopped flag, and does not show a pit NPC taken as a
+  loss to the team that lost it. The full set is read at round 1's checkpoint; none of it is advice.
+  A split as a trade (his reading of 2026-11-30, 14:29, to the question whether a team that loses a pit NPC to a
+  split is on average no worse off: "It does not match my sense of the game in the aspect that it is very
+  generalized. It depends who splits, for how long, who defends"; a split 3 v 2 he expects to take NPCs or kills "at
+  the cost of flags/deaths elsewhere"; for 3 v 3 "a truly optimal split would be one that takes NPCs/kills whilst
+  losing nothing (e.g. flags, boosts, deaths) elsewhere"; his words are tactics line `S42`; no ruling number was
+  taken on this lane's branch, the register being open on other branches). Built as `_trade`, the account's trade
+  line and section 3 of the report, from the side of the team that sends the split, inside the 180 s the chance is
+  read over: the numbers on it 20 s in (nobody on it, up on its defenders, even, outnumbered), what it took and
+  lost on the split, and what each team lost away from it (deaths that are neither the split's nor its
+  defenders', the flag lead, boosts); "took and lost nothing away" is an NPC or a kill with no death away, the flag
+  lead not down `TRADE_FLAGS` (0.35) or more and no more boosts to the other team. On the development set, two or
+  more on their ground: up on its defenders (107 splits, 46 matches) took an NPC or a kill in 57% (a pit NPC in
+  28%), lost one on it in 31%, deaths away 0.83 of its own to 0.93 of theirs, flags +0.05, took and lost nothing
+  away 22%, win points -1.3 (-4.6 to +1.6); even (75, 34): 45% (13%), 16%, 0.55 to 0.79, flags -0.28, 17%, -2.7
+  (-6.0 to +0.2); outnumbered (35, 26): 31%, 40% lost one, +1.5 (-1.7 to +5.7). As it reads there: a split a
+  player up does take more than an even one, as he expects; the cost elsewhere he expects of it does not show on
+  average, and it is the even split that is behind on flags. A description on 79 matches, set level on nothing
+  (who splits, and into what, follows the spot): the full set at the checkpoint, and no verdict is built on it.
+  Claude's drafts, his to overrule: `ACCT_H` 180 s, as the flag cards (60 and 90 s ride along on the record);
+  `MOVE_MIN` 0.05 (a smaller share is not said); `QUIET` one point; `ALONG_MAX` six stretches said one by one; the
+  morale note said short on every account. Not built here (other lanes' files): the page is the Report lane's. Since round 1's
+  checkpoint (2026-11-30, `round1`) `accounts` is a report of `tools/golden/families.sh` (`accounts:accounts:account_cases`,
+  after `handoff`; group c of the workflow's reports; 15 s on the development set): a run that cannot tell them fails (R-460). Their words get the round's one pass, and the readability test, at the checkpoint.
 
 ### 25. The Lord push and Lord damage
 - The Lord push and Lord damage (R-632, R-633). Lord damage is gvg.report's to say, everywhere: what decides 28:00 is
@@ -2169,8 +2265,8 @@ index pointing here. Read the section for a reading before changing it, and keep
   landed" (the walk caps a heal at his maximum and floors his health at nought, so it is not start + healed - landed: Men v Crew 27:20, 12 against "49 less").
   NOT done, a reading and not words: a line saying why Deep Wound left on him is no fault where no removal was a chance (Men v Crew 2:04): the death's record
   does not hold the reason (`deep_wound` has `on`, `at`, `carried`, `missing`), so the row cannot say it (R-460); it wants `F.chances`' reason kept.
+  (Built in round 1: this section's last item.)
 
-## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 - **The Execution view's rows after the second trial** (2026-11-29, the readability test again; `bundle-4` b20a65c; `tools/golden/review.py execution` and
   the words of `execution.py`; no record moves). (a) A situation's `context` took its damage from the first play's record, which holds what the players of
   that play did: a flag play's are its runners (Men v Crew's opening, 0:00 to 3:13: "Men 82, Crew 17" was two of Men and one of Crew; over the whole field
@@ -2246,7 +2342,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   Spirit that saves "if cast within 10.7 s". How many such lines there are is not counted.
 
 - **The usual rank moves when the list of matches is brought up to date (found 2026-11-30, at the merge of the faster runs; not fixed: a reading change,
-  on round 1's list at his word, R-906, with the digest's third hash).** `execution.usual_rank` (R-785: the rank read for a prot where gvg.report has none for its caster, a third of the monks) is the
+  on round 1's list at his word, R-906, with the digest's third hash; fixed on `round1-reading`: the next item).** `execution.usual_rank` (R-785: the rank read for a prot where gvg.report has none for its caster, a third of the monks) is the
   middle rank among the players who carry the skill in every match LISTED from September on (`data/matches/`), not in the matches counted. "Update
   matches" added 208 results that day and three prots moved by one: Guardian 12 to 13, Shield Guardian 13 to 14, Reversal of Fortune 12 to 13. On the
   development set, main as merged against the run before: plays and moments the same in all 82 matches; in 56 of them the records of attempts, pressure
@@ -2256,6 +2352,53 @@ index pointing here. Read the section for a reading before changing it, and keep
   taken in (`common.taken_in`), so that it moves only when a batch is added. With it: `tools/golden/digest.py` hashes a match's plays and moments only,
   so this movement passes the digest gate unseen; the digest is to hold a third hash, of the match's attempt, pressure and death records, made at
   round 1's "new readings" trial, which makes the digest again anyway.
+- **Round 1's Reading list on a death's record, the usual rank and the digest (2026-11-30, afternoon; `round1-reading`; R-903, R-906; the development set
+  only, its full read is round 1's "new readings" trial).** Each item was a fault found and held; none is a new rule.
+  **The usual rank over the matches that count** (R-906a; `execution.usual_rank`): the middle rank among those who carry the skill in
+  `common.replay_ids()` (taken in by a Train batch, from the line on, no henchman game), where it was every match listed from September on. It now moves
+  only when a batch is added. Against the listed matches of today: Guardian 13 to 12, Reversal of Fortune 13 to 12, Protective Spirit and Shield Guardian
+  as they were (13, 14). A thin skill rests on few players and reads oddly (Pensive Guardian: five carriers counted, three of them a Mo/A at rank 2, so
+  2 where the listed matches gave 12; Weapon of Shadow: nobody, so not read and said, R-460): left as measured, no floor added (R-465).
+  **Who began a cast under "Attempted, failed"**: a kill attempt keeps `prots_by` and `heals_by` beside `prots_cast` and `heals_cast` (their three items
+  are read elsewhere and are left), `Forensics.begun` a fifth item, and a death's `begun` holds the caster: "7 Monk began a Signet of Rejuvenation 0.7 s
+  after the first big hit (cancelled)", the dying player's own "himself". 561 casts on 437 of the set's 1,511 deaths, 369 lines.
+  **Brought back by a resurrection skill** (`execution.raised`, a death's `raised`: by, skill, at, after): the replays record no resurrection, so it is
+  the first sample that finds him alive after one that finds him dead, with a team mate's finished cast on him of a skill tagged as one that resurrects
+  ending up to RAISED_LAG_S (2 s; 0 to 1.2 s on the set) before it. 402 of the set's deaths (Death Pact Signet 177, Flesh of My Flesh 150, Resurrection
+  Signet 52, Resurrect 15, Signet of Return 8; the middle one 9 s after the death). Said as "Context: he was brought back 11.3 s later, at 2:36, by
+  Mesmer's Death Pact Signet." (not on a pact kill's one line, nor where nothing landed).
+  **The walk of the sum on the record** (a death's `walk`: `ends`, `early`, `over`): what `saves`, `prot_would` and `interrupt_saves` walk, kept, so that
+  "whether that would have saved him is not told" gives its reason from the record and not from the other reason being absent. 1,484 deaths hold it: 261
+  reach nought well before the death, 152 end more than WOULD_BALANCE above it, none both. Nine deaths change their reason, on 17 lines: on 14, where the floored
+  walk of the Sum ends over 60 and the walk that is judged does not, the line now says he was at nought before he died (cope v hold, cope's 8 Monk,
+  13:35); on 3, where his health is not in the replay, it says that (they said "at nought before the second he died"). `NOT_TOLD` is the wording for a save not told
+  on a walk that balances: none on the set, counted at every check.
+  **Deep Wound left on him and no removal missed** (`Forensics.chances(why=True)`, an attempt's `dw_why`, a death's `dw_left`): `chances` gives a row to
+  every monk it gave none, with why (`none`: not carried, cast, dead, out of reach, not ready), asked for here alone; the `missed` rows are what they
+  were. Deep Wound was still on him at 625 of the set's deaths; 158 list a missed removal; the other 467 now say why none was: "No fault: Deep Wound
+  stayed on him until death: 8 Monk had no moment to cast Blessed Light (on recharge, or his hands full); Prot and 7 Monk carry no condition removal."
+  The reasons, a monk each: out of reach 451, too fast 287, dead 166, nothing carried 140, a removal he did cast 115, not ready 96, his hands full 40,
+  out of energy 6, barred 4, disabled 4, busy 1, under pressure 1; a removal that was a chance and would not have saved him 3 (`short`, R-860).
+  **A missed heal at later starts** (`saves`): where a heal at the monk's first chance does not save him, the later starts on the grid are tried and
+  the first that does is kept (`first`), with the latest (`by`) as before: "saved him if cast between 1.0 s and 10.0 s after the start of the damage (at
+  0.2 s, his first chance, it was not enough)" (hook's Ranger, 9d84b1e6 21:07, the example it was found on). A prot is not tried later: begun later it
+  only stops less. Seven skills on seven of the set's 436 missed heals; six go from "not enough" to saves, and one death gains a fault line (Crew's 7
+  Monk, 26ba6a2d 8:13: his own Healing Burst; its head now names heals).
+  **The digest's third hash** (R-906b; `tools/golden/digest.py`): `execution_hash`, of a match's kill attempts, pressure attempts and deaths, beside
+  the plays' and the moments'. Against a digest made before it the matches are counted as not compared and fail nothing; main's digest is made again
+  at round 1's trial. Checked: the "before" read of the set agrees with main's digest on every play (the chat's reading is the Train batch's).
+  **Run** (82 matches, against main 4af4af9): 6,933 plays, none gone or new; 323 Classic rows; of the approved truths 13 hold, none fails, 1 is not
+  clear and 1 has too few (the set is small); every gate and report of `families.sh` ran, and a second read of the set gave the same death lines.
+  Against main's digest the plays differ in all 82 matches, as they must: `followed` is on every play that holds an `after`. Beside the flag tally's figures (section 22, last item
+  but one) and `followed` (section 22, last item) no play differs. `attempts` differ in `prots_by`, `heals_by`, `dw_why` and the rank of Guardian and
+  Reversal of Fortune with what they would have stopped, healed and left; `pressure` in `dw_why` and the same ranks; `deaths` in `walk`, `dw_left`,
+  `begun`, `raised`, the same ranks and the seven heals; `thrown`, `fails`, `even`, `triggers`, `caught` and the plays' execution records not at all.
+  Of 2,764 save verdicts read in both, 6 differ, all of them the later starts: the rank moves no verdict. 926 of the 1,511 deaths read differently in
+  some line; one head changes. Every line is of a kind the exporter knows (`tools/report/export.py` KINDS: "Context:", "No fault"), so the report
+  lane changes nothing for them. The Execution view's rows on main and their `about` ("a resurrection is not said") are written again at the
+  checkpoint, not before (his marks are on them). The plays file grows from 122 to 144 MB on the set (`followed`, 21 of them).
+
+## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. What follows is how they worked, kept for the record.
 - The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")

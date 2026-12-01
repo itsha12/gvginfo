@@ -507,7 +507,7 @@ class Forensics:
                 if sum(d[3] for d in self.damage_on(c[5], t - 2, t)) >= PRESSED: return self.name(c[5])
         return None
 
-    def chances(self, tgt, first, end, kinds, monks=None, died=False):
+    def chances(self, tgt, first, end, kinds, monks=None, died=False, why=False):
         """R-703, R-711, R-713: for each backline monk of tgt's team, each kind in kinds ({kind: test on skill data}) he did not cast on tgt between
         first - 3 s and end: a chance (a moment from REACT_S after first, the time to see the hit and act, R-716 and R-748, to CHANCE_S after it, at which a
         ready skill of that kind, in reach, could still be cast before end, Daze doubling a spell's cast time, with his hands free, his own aftercast over,
@@ -522,7 +522,11 @@ class Forensics:
         did begin it, from first), else nothing (the cast is context, `begun`). A cast of his that landed, or one interrupted (R-789's matter), is none.
         The catalogue's section B (built 2026-11-27, R-810): a skill the enemy has disabled is not ready (`disabled`); an enchantment cannot be cast on a target
         under Shadow Shroud, nor a spell by a monk under Shame (`barred`). Where that leaves a monk no chance the row says so (`barred`, `disabled`). A
-        chance carries the monk's energy at that moment (`energy`: least and most by gvg.report's model, None where it has none)."""
+        chance carries the monk's energy at that moment (`energy`: least and most by gvg.report's model, None where it has none).
+        `why`: a monk and kind that would get no row gets one too, with the reason no chance is read (`none`: "not carried", no skill of the kind on
+        his bar; "cast", he did cast one on tgt; "dead"; "out of reach" at every moment; "not ready", carried and in reach but at no moment
+        castable). Asked for where a row must say why nothing was missed (Deep Wound left on a player who died: `execution.tagged_parts`); such a
+        row is no chance and carries none of the reasons above."""
         from common import backline_monk
         En = self.m.energy()
         tm = self.m.team(tgt)
@@ -536,11 +540,15 @@ class Forensics:
                 his, late = [c for c in cast if c[0] == h and test(self.sdata(c[1]))], None
                 if his:                                    # he acted: no chance of this kind, unless he died and the cast came too late to land (R-802)
                     cut = [c for c in his if outcome(c, end) == LATE or (c[4] == "cancelled" and (c[3] is None or c[3] >= end - CUT_S))]
-                    if not died or not cut or any(landed(c, end) for c in his): continue
+                    if not died or not cut or any(landed(c, end) for c in his):
+                        if why: out.append({"kind": kind, "side": "defence", "by": self.name(h), "id": h, "skills": sorted({self.sname(c[1]) for c in his}), "chance": False, "none": "cast"})
+                        continue
                     late = min(cut, key=lambda c: c[2])
                 sk = [(sid, self.sdata(sid)) for sid in (self.m.A[h].get("bar") or []) if sid and test(self.sdata(sid)) and (h != tgt or can_self(self.sdata(sid)))
                       and (late is None or sid == late[1])]
-                if not sk: continue
+                if not sk:
+                    if why: out.append({"kind": kind, "side": "defence", "by": self.name(h), "id": h, "skills": [], "chance": False, "none": "not carried"})
+                    continue
                 me = {"self": True} if h == tgt else {}
                 if late is not None: me["too_late"] = round(late[2] - first, 1)
                 chance = busy = out_e = spk = prs = dsb = bar = en = None
@@ -602,6 +610,8 @@ class Forensics:
                 elif bar: out.append({"kind": kind, "side": "defence", "by": self.name(h), "id": h, "skills": sorted({n_ for n_, _ in bar}), "barred": sorted({b_ for _, b_ in bar}), "chance": False})
                 elif dsb: out.append({"kind": kind, "side": "defence", "by": self.name(h), "id": h, "skills": sorted({n_ for n_, _ in dsb}), "disabled": sorted({b_ for _, b_ in dsb}), "chance": False})
                 elif nt: out.append({"kind": kind, "side": "defence", "by": self.name(h), "id": h, "skills": nt.pop("skills"), "no_time": nt, "chance": False, **me})
+                elif why: out.append({"kind": kind, "side": "defence", "by": self.name(h), "id": h, "skills": [self.sname(sid) for sid, _sd in sk], "chance": False,
+                                      "none": "dead" if not self.alive(h, first + REACT_S) else "out of reach" if not near else "not ready"})
         return out
 
     def taken_in_time(self, a, first, kinds, end=None):
@@ -615,10 +625,11 @@ class Forensics:
 
     def begun(self, a, first, kinds, end=None):
         """R-797: the casts of the kinds in kinds begun on a from 3 s before first to his death at end (to CHANCE_S after first where no end is given) that
-        never landed (interrupted, cancelled, or finished after he died): context beside a death, [kind, skill, seconds after first, how it ended]."""
+        never landed (interrupted, cancelled, or finished after he died): context beside a death, [kind, skill, seconds after first, how it ended, who
+        began it]."""
         self.casts()
         tm = self.m.team(a)
-        return sorted(([k, self.sname(c[1]), round(c[2] - first, 1), outcome(c, end)] for k, test in kinds.items() for h in self.players(tm) for c in self._by_agent.get(h, ())
+        return sorted(([k, self.sname(c[1]), round(c[2] - first, 1), outcome(c, end), self.name(c[0])] for k, test in kinds.items() for h in self.players(tm) for c in self._by_agent.get(h, ())
                        if self.cast_on(c, a) and first - 3 <= c[2] <= (first + CHANCE_S if end is None else end) and test(self.sdata(c[1])) and not landed(c, end)), key=lambda r: (r[2], r[1]))
 
     def cast_on(self, c, tgt):

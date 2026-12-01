@@ -6,7 +6,8 @@ is part of the measurement cache key.
 
   python3 tools/report/export.py <engine worktree> <plays file> <winchance file> <out dir> [<report id prefix> ...] [--prices model --series <file>]
 
-<engine worktree>  a checkout of bundle-4 at the commit the run was made at (its modules are imported, never changed)
+<engine worktree>  a checkout of the engine at the commit the run was made at (its modules are imported, never changed); from round 1 it
+                   must hold cases.accounts (the accounts of a split, a push on a flagger and the opening, told as cards on the page)
 <plays file>       the output of `moments.py all` at that commit (its flag_cost record holds each match's deaths)
 <winchance file>   the output of `cases.py winchance` at that commit (the win chance at 0:00 and after each death)
 <out dir>          the reports branch's working tree: <out dir>/<report id>.json and <out dir>/index.json
@@ -38,6 +39,9 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
     print("reading the plays file and the similar cases (cases.py build)...", flush=True)
     D, M, B, P, C, skipped, S = CS.build(plays)
     K, _ = CS.choose_k(S)
+    if not hasattr(CS, "accounts"): raise SystemExit("the engine checkout has no cases.accounts: use an engine at round 1 or later (round1-sentences 678eff1 on); R-460")
+    print("the accounts of the splits, pushes on a flagger and openings (cases.py accounts)...", flush=True)
+    ACC, _ = CS.accounts(D, M, B)
     rids = sorted(r for r in M if not only or r.startswith(tuple(only)))
     cards = collections.defaultdict(list)                  # rid -> the flag cards, as the site's flag_cards.json holds them
     RUN = CS.runners(C, M)                                 # a late runner named from the other team's card, as the site's cards (bundle-4 fd84362)
@@ -69,13 +73,13 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
         if rid not in WC: raise SystemExit(f"{rid}: no win chance in {wc_path} (run cases.py winchance on the same plays file)")
         ex = dict(FC.get(rid) or {}); ex["plays"] = PL.get(rid, [])
         rp = blob(idx[rid]["file"])
-        rec = one(rid, recent[rid], WC[rid], cards.get(rid, []), ex, rp, EX, RV, RL, reads0)
+        rec = one(rid, recent[rid], WC[rid], cards.get(rid, []), ex, rp, EX, RV, RL, reads0, ACC.get(rid, []))
         rec.update({"format": FORMAT, "engine": eng, "prices": prices, "written": datetime.date.today().isoformat()})
         path = os.path.join(out, rid + ".json")
         os.makedirs(out, exist_ok=True)
         txt = json.dumps(rec, ensure_ascii=False, separators=(",", ":"))
         open(path, "w").write(txt); sizes.append(len(txt))
-        index[rid] = {"date": rec["date"], "teams": [t["tag"] for t in rec["teams"]], "moments": len(rec["moments"]), "deaths": len(rec["deaths"])}
+        index[rid] = {"date": rec["date"], "teams": [t["tag"] for t in rec["teams"]], "moments": len(rec["moments"]), "accounts": len(rec["accounts"]), "deaths": len(rec["deaths"])}
         if n % 50 == 0: print(f"  {n} of {len(rids)}", flush=True)
     cat.stdin.close(); cat.wait()
     ix = os.path.join(out, "index.json")
@@ -85,6 +89,7 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
                "made from a full run of the engine at the commit named. Read by the site's Match report page; nothing of a report is saved.", "matches": dict(sorted(index.items()))},
               open(ix, "w"), ensure_ascii=False, indent=0)
     if NOT_LISTED: print(f"{len(NOT_LISTED)} counted matches not in data/recent.json, not written: " + ", ".join(NOT_LISTED))
+    if UNTOLD: print(f"{len(UNTOLD)} split or push lines with no account, kept as one line under Other moments: " + "; ".join(UNTOLD[:20]))
     if UNPLACED: print(f"{len(UNPLACED)} deaths not placed on the hall (the replay names no player for them): " + "; ".join(UNPLACED[:20]))
     sizes.sort()
     print(f"{len(rids) - len(NOT_LISTED)} matches written to {out} at engine {eng}; file size median {sizes[len(sizes) // 2] // 1024} KB, largest {sizes[-1] // 1024} KB, all {sum(sizes) // 1024 // 1024} MB")
@@ -93,7 +98,7 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
 def clock(s): return f"{int(s) // 60}:{int(s) % 60:02d}"
 
 
-def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
+def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0, acc=()):
     A, B = m["teams"][0]["tag"], m["teams"][1]["tag"]
     flip = lambda tag, v: v if tag == A else (None if v is None else round(100 - v, 1))
     side = {t["tag"]: t["side"] for t in rp["meta"]["teams"]}
@@ -178,7 +183,22 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
     P = ex.get("plays") or []
     others = []
     for g in RV.situations([p for p in P if not ((p["play"] == "flag" and p.get("run_id")) or p["play"] == "opening")]):
-        others.append({"kind": g[0]["play"], "t": g[0]["t0"], "t1": max(p["t1"] for p in g), "reads": RV._reads(g)})
+        others.append({"kind": g[0]["play"], "t": g[0]["t0"], "t1": max(p["t1"] for p in g), "reads": RV._reads(g), "ids": {p["id"] for p in g}})
+    # the accounts (cases.accounts, round 1): a split and its answer, a push on a flagger and the opening, each told once as a card; the one-line
+    # situation an account tells is taken out of Other moments, so nothing is told twice (his word, 2026-11-30). A line no account tells stays.
+    accounts = [account(a, A, B, deaths, centre, MR, rp, tm_of) for a in acc]
+    told = {a["id"] for a in acc}
+    def covered(o):
+        if o["ids"] & told: return True
+        # a split's later stretches are situations of their own: an account tells them all, to its end (its t1). The splitting team is the line's first
+        # word ("Men's split by the back door"); a push team with its defence team at home (R-487) is no split and has no account, so its line stays
+        fam = ("split",) if o["kind"] == "split" else ("push flagger",) if o["kind"] in ("push flagger", "flagger pushed") else ()
+        if not fam or (o["kind"] == "split" and "'s push team" in o["reads"].split(":")[0]): return False
+        return any(a["kind"] in fam and a["t"] - 5 <= o["t1"] and o["t"] <= a["t1"] + 5 and (o["kind"] != "split" or o["reads"].startswith(f"{a['by']}'s ")) for a in acc)
+    for o in others:
+        if o["kind"] in ("split", "push flagger", "flagger pushed") and not covered(o): UNTOLD.append(f"{rid[:8]} {clock(o['t'])} {o['kind']}")
+    others = [o for o in others if not (o["kind"] in ("split", "push flagger", "flagger pushed") and covered(o))]
+    for o in others: del o["ids"]
     def why_up(t):                                          # why one side is up in the main fight: the numbers situation that holds that second, in its own words
         s_ = next((o for o in others if o["kind"] == "numbers" and o["t"] - 5 <= t <= o["t1"] + 5), None)
         x_ = s_ and re.search(r"\), (from [^;|]+?);", s_["reads"])
@@ -192,7 +212,7 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
 
     # the other families' situations are in `others`, in the engine's own reading (tools/golden/review.py: the Game review's rows)
     op = next((p for p in P if p["play"] == "opening"), None)
-    if op:      # the opening runs to the last of both teams' first flags, as the Game review's row does (review.py flag_rows, R-520): Men v Crew 3:13, not Men's own 1:47
+    if op and not any(a["kind"] == "opening" for a in acc):      # the opening runs to the last of both teams' first flags, as the Game review's row does (review.py flag_rows, R-520): Men v Crew 3:13, not Men's own 1:47
         o_ = [p for p in P if p.get("opening")]
         o_ = [p for p in o_ if p["play"] == "opening" or p.get("job") != "Get the first flag in"] or o_
         op_t1 = max([p["t1"] for p in o_] + [op["t1"]])
@@ -206,9 +226,10 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0):
                                     "deaths": sum(1 for d in deaths if d["team"] == t["tag"] and d["name"] == p["n"])}
                                    for p in sorted(t["players"], key=lambda p: p["pos"])]} for t in m["teams"]],
             "start_chance": flip(wc["team"], wc.get("start")), "series": series, "moments": moments, "deaths": deaths,
-            "lone_deaths": [i for i in range(len(deaths)) if i not in used], "other_moments": others}
+            "lone_deaths": [i for i in range(len(deaths)) if i not in used], "accounts": accounts, "other_moments": others}
 
 
+UNTOLD = []                                              # split and push situations no account tells (kept under Other moments; said at the end)
 NOT_LISTED = []                                          # counted matches with no record in data/recent.json (no Recent matches row, so no button)
 UNPLACED = []                                            # deaths the replay's lists cannot place (said at the end; the death itself is kept)
 # Every line execution.death_lines writes after its head, by how it begins: a fault of the dying team's, a good play of its own, or what applied. A line
@@ -250,6 +271,52 @@ def kind(l):
 def morale(txt, tag):
     x = re.search(rf"{re.escape(tag)} (no death penalty or boost|[-+]\d+)", txt)
     return 0 if not x or x[1].startswith("no") else int(x[1])
+
+
+def account(a, A, B, deaths, centre, MR, rp, tm_of):
+    """One account (cases.accounts) as the page lays it out: its sentences word for word, by name and in order; the chance of winning of the team it
+    is told for (`team`) before and after, and the first team's beside it for the chart; the facts of its kind the card's header names; the deaths
+    inside its window (180 s from the telling, the opening to its end); where it was on the hall. Nothing is reworded here."""
+    us = a["team"]; them = B if us == A else A
+    ch, mv = a["chance"], a["moved"]
+    H = "180" if a["kind"] != "opening" else max(ch["after"], key=int, default=None)
+    fa = lambda v: None if v is None else round(v if us == A else 100 - v, 1)
+    after = ch["after"].get(H) if H else None
+    swing = None if after is None else round(after - ch["before"], 1)
+    t0 = a["t"]; t1 = a["t1"] if a["kind"] == "opening" else t0 + 180
+    out = {"id": a["id"], "kind": a["kind"], "t": t0, "t1": a["t1"], "team": us, "foe": them, "by": a.get("by"),
+           "lines": [[k, v] for k, v in a["lines"].items() if v],
+           "chance": {"before": ch["before"], "at_0": ch["at_0"], "pre": ch["pre"], "after": ch["after"], "read": H},
+           "swing": swing, "a_before": fa(ch["before"]), "a_after": fa(after),
+           "moved": {k: {"points": v["points"], "ended": v["ended"], "quiet": v["quiet"], "still": v["still"]} for k, v in mv.items()},
+           "deaths": [i for i, d in enumerate(deaths) if t0 <= d["t"] <= t1], "at": None}
+    if a["kind"] == "split":
+        sim = a["similar"]
+        out.update(size=a["size"], players=a["players"], defenders=a["defenders"], lasted=a["lasted"], held=a["held"],
+                   answer={k: v[1] for k, v in a["answer"].items()}, took=a["took"], split_deaths=a["split_deaths"], defender_deaths=a["defender_deaths"],
+                   reading=bool(sim["compared"] and not sim["unusual"]), verdict=VERDICT.get(sim["verdict"], sim["verdict"]) if sim["compared"] and not sim["unusual"] and sim["verdict"] else None,
+                   tested=a["tested"])
+        out["at"] = where(MR, rp, tm_of[a["by"]], a["players"], t0 + 20) or centre(a["by"], t0)
+    elif a["kind"] == "push flagger":
+        out.update(pushers=a["pushers"], flagger=a["flagger"], helped=a["helped"], stopped=a["stopped"], flag_in=a["flag_in"], carrier_died=a["carrier_died"], lasted=a["lasted"])
+        out["at"] = where(MR, rp, tm_of[us], a["pushers"], t0) or centre(us, t0)
+    else:
+        out.update(matchup=a.get("matchup"), meet=a.get("meet"))
+    return out
+
+
+def where(MR, rp, tm, names, t):
+    """The middle of the named players (the engine's role names) at second t, from the replay's tracks: where a split or a push was on the hall."""
+    ps = []
+    for a, w in MR.roles.items():
+        if w in names and rp["agents"][a]["team"] == tm:
+            k = rp["tracks"].get(str(a))
+            if not k: continue
+            i = max((j for j, x in enumerate(k["t"]) if x <= t * 10), default=0)
+            ps.append((k["x"][i], k["y"][i]))
+    if not ps: return None
+    xs, ys = sorted(p[0] for p in ps), sorted(p[1] for p in ps)
+    return [xs[len(xs) // 2], ys[len(ys) // 2]]
 
 
 def flag_moment(f, A, B, m, deaths, centre, why_up):
