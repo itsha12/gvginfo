@@ -559,7 +559,19 @@ energy, degen, execution; the last section says where every ruling no other page
 - The price of a position: the stand-in's is the one used and reported (R-904) until the review of it, with the win
   model as the candidate, has been shown to him; nothing is switched before (R-946). The strength gap sets the
   starting level and is never a reason the chance moved. The checks (calibration by stage and gap, lag, missing
-  inputs) are Reading's, round 2's.
+  inputs) are Reading's, round 2's, and go ahead of its Phase B: the aim is a win model that beats the stand-in
+  (R-963). A logic pass is part of it (R-964): symmetry, strength, timing, direction and selection tested without
+  him, then a match walked with him (notes 45).
+- What the price is to carry, from his answers on the walks: a death ressed quickly is taken back but not all the
+  way (the death penalty, the res used, his energy, the time down: R-965); a flag lead is worth a little (the player
+  given up for the run) until a boost, which is worth much more and counts when it lands; no rule for a "safe"
+  boost, the rise before it is read from the data (R-966); whether an NPC is worth more late is a check, not a
+  correction (R-968).
+- A flag call is judged at the end of its exchange (the later of the two flags' arrival; the boost that follows
+  where a runner is stopped or no answer is sent), never at a fixed time after it; until built, the 60 s figures of
+  the flag kinds are not used (R-967). *Not built.*
+- A decision's sentence names the guild, never "you", and carries the why: what teams in like spots usually got for
+  the call in its parts and what this team got, before the faults (R-962).
 - Whether the faults found explain the gap between a result and the usual one is tested for each kind of moment;
   a few of the largest moments with no fault found are shown to him at each checkpoint (R-947).
 - A ledger gives every win point from the starting chance to the end once, to a decision, to execution or to "not
