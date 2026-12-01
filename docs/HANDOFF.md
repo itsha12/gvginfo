@@ -9,23 +9,15 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
 ## Open for Denning
 - Nothing from Reading waits on him. A fix of memory or time alone that moves no play may be merged and a batch
   run again without asking (his standing yes, `docs/WORKFLOW.md`).
-- **Round 1's five reports, for him to mark on the site** (`#/report/<id>`; detail and the times to look at:
-  `docs/opus/round1-checkpoint.md`): MBP v Crew, Weeping Stone (b2611ae9; Crew's two-Assassin, two-Gust split build);
-  BcS v Book, Imperial Isle (773967ee; decided at 28:00 on Lord damage); chic v cope, Meditation (dc54df8d); One v
-  ohno, Druid's Isle (1036f735; thin, no flag card: Opus proposes a swap if he wants a fuller game there); One v Crew,
-  Isle of Jade (cd45824c). He swaps any. His marks then answer the grid's question (1) (moments he adds as left out:
-  new row or one-off?), which has no material until then.
-- **The grid's question (2): five moves of the chance of winning no moment covers; what happened there?** All in two
-  games: One v Crew 10:30 (+13 for One, after -22 from 10:00 as Crew's lone monk split lands), 1:00 (-8, Crew's
-  three-man split out before its account starts) and 11:20 (-8); One v ohno 5:30 to 6:10 (+14) and 10:00 to 10:40 (+12),
-  steady climbs with no play called (Lord damage or pit attrition?). Replays at gvg.report/report/<id>#map.
-- **What waits (REDESIGN): two lines crossed by this batch** (1,009 matches trained, from 440): the decision to split
-  at all, its stages 2 to 4 (like spots, a test on unseen matches, what the split's players can do), and Discovery on
-  the families (new variables tried as one more thing the nearest cases match on, his approval for each). Opus
-  recommends both on round 3's list, Discovery's design put to him before it is built. "Aegis already on him as the
-  first skill lands" passes its check for the first time (157 spikes); a second pass brings it to him.
-- **The base res clock:** in 47 of 970 matches the dead come back 3 s or more off the two-minute mark (up to 59 s);
-  round 2 fixes it from each match's own base res. Keep those matches out of reports until then? (Opus: no.)
+- **His answers of 1 December to round 1's checkpoint (Opus's questions), for Reading to file:** (1) he marks the
+  five reports as proposed, no swap: MBP v Crew b2611ae9, BcS v Book 773967ee, chic v cope dc54df8d, One v ohno
+  1036f735, One v Crew cd45824c (`#/report/<id>`; times in `docs/opus/round1-checkpoint.md`); the grid's question (1)
+  is answered from his marks. (4) The decision to split at all, stages 2 to 4, and Discovery on the families (both
+  crossed their REDESIGN "What waits" lines with this batch) go on round 3's list, Discovery's design put to him
+  before it is built. (5) The 47 matches with the base res off the clock stay in the reports until round 2's fix.
+- **Waits on him:** his marks on the five; the grid's question (2), which he answers later: what happened at five
+  moves of the chance of winning that no moment covers (One v Crew 1:00, 10:30, 11:20; One v ohno 5:30 to 6:10 and
+  10:00 to 10:40; detail in `docs/opus/round1-checkpoint.md`).
 - Filed at his word of 1 December: R-937 (each cap of the top obelisk is one line for now, a decision later).
   Python 3.12.10 is on this computer for his account (winget), the batch's packages in the Reading worktree's `.venv`.
 - Branches: 13 deleted at his word (1 December); none of the old list is left.
