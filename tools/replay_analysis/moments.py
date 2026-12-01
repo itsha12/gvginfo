@@ -2413,6 +2413,22 @@ class Moments:
                     if dist(u0) is not None and dist(u0) - min(ds) >= FIGHT_CLOSE and peak - min(ds) > 0.5 * (dist(u0) - min(ds)): return u
                     u -= 2
             u = for_good(u)
+            # ... and a runner who stopped short of his spawn on his way home, alone, was still on his way: the walk before the stop is the same going back (his
+            # amended Classic row, Men v RACK 0:51, 2026-11-30: RACK's Mes/A turns for home at 0:32 as Men's flag goes in, is met by Men's Ranger 2,000 from his
+            # spawn at 0:42, fights him there for 8 s and takes the flag up at 0:57; read from the last leg alone he had walked under 1,500 and had not waited,
+            # so he had "neither set off nor waited", and the run was told from its pickup as a single run sent after RACK's own cap, a double run by his word
+            # and by the flag's own record). Asked only of a runner whom the last leg leaves with neither: a walk that is a set-off by itself is told as it
+            # was (read through every stop, twelve of his Classic flag rows start elsewhere: tried and taken out, 2026-12-01). The stop is passed over while
+            # he stands apart from his team's main group (a player who stood with his team, or fell back with it, before he went has not set off yet: that
+            # reading stays) and gives up less than an aggro bubble of the ground he had made (FIGHT_CLOSE, the leaving of R-464 as above); the walk that
+            # brought him there is then read as every walk is (`for_good`)
+            stop = lambda v, u0: v >= 4 and dist(v) is not None and dist(u0) is not None and a not in self.st.main_group(tm, v) and dist(v) < dist(u0) + FIGHT_CLOSE
+            short = lambda v: c[1] >= 2 and tp - waited < 10 and dist(v) is not None and dist(v) - SPAWN_R <= 1500      # neither a set-off nor a wait, as both are read below
+            while short(u) and stop(u, u):
+                v = u - 2
+                while stop(v, u) and not nearer(v): v -= 2
+                if not (stop(v, u) and nearer(v)): break
+                u = for_good(v)
             # ... and no earlier than he let go of the flag before: a runner who caps and goes straight back has not set off while he still carried it (hold v RACK
             # 10:49, 2026-11-19: the Earth Ele was read turning for home 2 s before his own cap at 10:51, which made one player's two single runs, R-485, look like a
             # second player gone back before the cap)
