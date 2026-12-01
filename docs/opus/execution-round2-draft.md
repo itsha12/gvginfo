@@ -8,7 +8,7 @@ approved (R-921); everything else is Claude's to settle and list (R-899).
 **His answers of 2026-11-30, 21:46, filed by Fable the same night (R-921 to R-924):** the lists as six groups with his
 changes (section 5); his account of one flag run worked into 3.1 and 3.2 (R-922); positioning and a flag dropped for a
 split to round 3 (3.6, R-923); the first-minute errands of Druid's Isle and Isle of Meditation taken up, their
-specification to come as 3.8 (R-924).
+specification is 3.8 (R-924; drafted by Opus the same night, his questions on it outstanding).
 
 **Checked by Fable on 2026-11-30 (a review and documents chat, no engine change).** The data was checked on 30 to 141
 counted matches in place of one, the lists against `data/skills.json`, `data/skill_stats.json` and the skill tags.
