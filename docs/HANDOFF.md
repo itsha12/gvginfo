@@ -53,11 +53,12 @@ it), history `docs/CHANGELOG.md`. For execution work read `docs/EXECUTION.md` fi
 ## Open for Denning
 - Nothing waits on his word but his marks on round 1's five reports (Opus puts them to him with the grid's questions
   (1) and (2)) and Opus's prototype of the team report. Answered 2026-11-30, 21:46 (R-921 to R-924).
-- **1. The trial, the merge and the second batch (Next, 1).** At about 22:35 he chose "Fix, check, merge, rerun" for the six matches and the memory fault (R-927) and "Read him as a smite monk" (R-925); at 22:50 he said stop, with the fixes built and checked and nothing merged. Does his word of 22:35 stand: yes (trial of `round1-fix`, merge, batch), or something else? And which pressure fix is merged, `round1-fix`'s or `batch-pressure-memory`? **2. A set-up item:** a read of the fetched matches for errors before a batch is started (a trial cannot read them, R-901, so the batch was the first thing to read them): build it, yes or no? Also put to him the same night by the Sentences chat, from the development set: the first look at the times a card is read at (nothing to rule before the full set's figures).
+- Answered 2026-11-30, after 22:50 (his word to resume, given to the coordinator; the Reading lane session files them from R-932): **1.** His word of 22:35 stands: the "new readings" trial of `round1-fix`, the merge with the trial's files, then one Train batch with `add_batch` = yes (Next, 1). The pressure fix merged is `round1-fix`'s; `batch-pressure-memory` is not merged and goes on his list to delete. **2.** Yes: a read of the fetched matches for errors is built before any batch is started. Still open, nothing to rule yet: the Sentences chat's first look at the times a card is read at (waits for the full set's figures).
 - His to overrule (R-924): the top obelisk of Isle of Meditation counted with the errands taken up now.
 - His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
   `wiki-on-builds`, `baseline-2026-11-15`, `plan-report-first`, `round0-reading`, `report-marks`; and now
-  `round1-reading`, `round1-sentences`, `round1-report`, `round1` (all merged).
+  `round1-reading`, `round1-sentences`, `round1-report`, `round1` (all merged); and `batch-pressure-memory` (not
+  merged: `round1-fix`'s pressure fix is the one kept).
 
 ## For Opus (Fable never edits `docs/OPUS.md`; its "How Opus reads a trial" stands)
 - Acted on, to clear from "For Fable": his answers of 21:46 (R-921 to R-924 filed; PLAN.md 8 and 12, the
