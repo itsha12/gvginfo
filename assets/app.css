@@ -504,3 +504,48 @@ body.rp-clean .rp-lone-d > summary h3::after, body.rp-clean .rp-rest { display: 
 .rp-mk-add { width: 100%; border-collapse: collapse; margin: .4rem 0; } .rp-mk-add td, .rp-mk-add th { padding: .25rem .4rem; text-align: left; font-size: .86rem; }
 .rp-mk-add td:nth-child(3) { width: 65%; } .rp-mk-add input[type=text] { width: 100%; }
 .rp-mk-foot textarea { width: 100%; min-height: 90px; }
+/* Team report, prototype (R-912): the base res cycle as its skeleton */
+.tr-tag { font: 500 .7rem/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--muted); color: var(--muted); padding: .15rem .35rem; vertical-align: middle; }
+.tr-note { max-width: 110ch; }
+.rp-okb { color: var(--good); }
+.tr-r3 { color: var(--muted); font-style: italic; }   /* round 3's places in a decision: the result at Time X, the usual result of the same call, Time X */
+.tr-wrap { overflow-x: auto; max-width: 1700px; }
+.tr-glance { border-collapse: collapse; font-size: .85rem; }
+.tr-glance th, .tr-glance td { border-top: 1px solid var(--line); padding: .3rem .6rem; text-align: center; white-space: nowrap; }
+.tr-glance tbody th { text-align: left; font-weight: 500; }
+.tr-bar { display: flex; width: 4.5rem; height: .7rem; background: var(--bg-2); margin: auto; }
+.tr-bar i { display: block; height: 100%; }
+.tr-tools { display: flex; gap: .5rem; align-items: center; margin: 1.5rem 0 1rem; flex-wrap: wrap; }
+.tr-cycle { border-top: 1px solid var(--line-strong); padding: .8rem 0 1.4rem; max-width: 1700px; }
+.tr-cycle header { display: flex; gap: 1rem; align-items: baseline; }
+.tr-cycle h3 { font: 500 1.15rem/1.2 var(--display); margin: 0 0 .6rem; }
+.tr-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+.tr-tally { border-collapse: collapse; font-size: .85rem; width: 100%; }
+.tr-tally th, .tr-tally td { padding: .2rem .4rem; border-top: 1px solid var(--line); text-align: right; }
+.tr-tally td:first-child { text-align: left; color: var(--muted); }
+.tr-tally .tr-lead { font-weight: 600; }
+.tr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.tr-cols.tr-one { grid-template-columns: 1fr; }
+.tr-col { border-top: 3px solid; padding-top: .3rem; min-width: 0; }
+.tr-col h4 { margin: 0 0 .3rem; font-size: .95rem; }
+.tr-col h5 { margin: .6rem 0 .2rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+.tr-list { list-style: none; padding: 0; margin: 0; }
+.tr-e { font-size: .88rem; padding: .35rem 0 .35rem .6rem; border-left: 3px solid var(--line); margin: .2rem 0; }
+.tr-e.tr-ok { border-left-color: #2e7d32; }
+.tr-e.tr-miss { border-left-color: #c62828; }
+.tr-e.tr-sample { background: var(--bg-2); }
+.tr-t { font-family: var(--mono); font-size: .8rem; }
+.tr-k { font-weight: 600; }
+.tr-mark { font-size: .75rem; }
+@media (max-width: 900px) { .tr-body, .tr-cols { grid-template-columns: 1fr; } }
+@media print { .tr-tools, .tr-mark { display: none; } }
+/* Match report toggles: team (one, the other, both) and view (two-minute cycles, key moments) */
+.rp-toggles { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+.rp-seg { display: inline-flex; }
+.rp-seg .btn { border-radius: 0; margin-left: -1px; }
+.tr-col .rp-card { padding: .7rem .9rem; }
+.tr-col .rp-dl { grid-template-columns: 7.5rem 1fr; font-size: .88rem; }
+.tr-col > p { font-size: .88rem; margin: .3rem 0; }
+.rp-ptr { font-size: .85rem; margin: .4rem 0; }
+.tr-col .rp-rest { margin: 1rem 0; }
+.tr-col .rp-h { font-size: 1rem; margin: 1rem 0 .4rem; }

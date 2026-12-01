@@ -3,7 +3,8 @@
 // - a decision (a flag moment, a split, a push, the opening, the base res, a Lord push, any other moment line): the
 //   Game review's grade (classic, visible, weak, no decision, repeat), then whether the engine read it correctly
 //   (correct, partly, incorrect) with what is off, then his words;
-// - a death: the Execution view's correct, partly or incorrect, with what is off, then his words.
+// - a death: the Execution view's correct, partly or incorrect, with what is off, then his words;
+// - an execution entry of round 2 (a team's faults, good play and counts on one flag run; id e-<s>-<team>-<runner's team>-<run>): as a death.
 // Each mark keeps the text he saw and the engine commit; a moment reworded since is flagged, never marked over (R-903).
 // He can add a moment the report left out (time, kind, words) and a note on the whole game. Marks are kept in this
 // browser until Save. Nothing here shows in the clean view or the PDF.
@@ -11,7 +12,7 @@ import { esc, readJson, writeJson, canSave, toast } from "../core.js";
 
 const FILE = "data/model/report_marks.json";
 const DRAFT = "gvginfo.reportMarks.draft";
-const ABOUT = "Denning's marks on the match report (R-897; docs/PLAN.md 2, step 5), by match. For a decision (a flag moment, a split, a push, the opening, the base res, a Lord push, any other moment line): his grade (classic, visible, weak, none = no decision, repeat), why for a visible, weak or no decision grade (brief, small, nofight, unclear), whether the engine read it correct, partly or incorrect, what he ticked as off (numbers, who, when, where, kind = kind of play), his words. For a death: correct, partly or incorrect, what he ticked as off (extra = a chance listed was not there, missing = a missed chance is not listed, who, when, death = how he died), his words. Each mark keeps `text`, the words he saw, and `engine`, the commit of the report; `was` holds earlier marks on words since changed. `added` holds the moments he says the report left out (time, kind, words); `notes` his note on the game. Only what he marked. Saved by the page; Claude files them in the review key.";
+const ABOUT = "Denning's marks on the match report (R-897; docs/PLAN.md 2, step 5), by match. For a decision (a flag moment, a split, a push, the opening, the base res, a Lord push, any other moment line): his grade (classic, visible, weak, none = no decision, repeat), why for a visible, weak or no decision grade (brief, small, nofight, unclear), whether the engine read it correct, partly or incorrect, what he ticked as off (numbers, who, when, where, kind = kind of play), his words. For a death, and for an execution entry of round 2 (ids e-<s>-<column team>-<runner's team>-<run>: one team's faults, good play and counts on one flag run): correct, partly or incorrect, what he ticked as off (extra = a chance listed was not there, missing = a missed chance is not listed, who, when, death = how he died), his words. Each mark keeps `text`, the words he saw, and `engine`, the commit of the report; `was` holds earlier marks on words since changed. `added` holds the moments he says the report left out (time, kind, words); `notes` his note on the game. Only what he marked. Saved by the page; Claude files them in the review key.";
 
 const GRADE = [["classic", "Classic"], ["visible", "Visible"], ["weak", "Weak"], ["none", "No decision"], ["repeat", "Repeat"]];
 const READ = [["correct", "Correct"], ["partly", "Partly"], ["incorrect", "Incorrect"]];
@@ -44,24 +45,25 @@ export function marking(r, redraw) {
   const radios = (id, list, key, m) => `<div class="rp-mk-opts">${list.map(([v, t]) => `<label class="${key === "grade" ? `rv-g rv-g-${v}` : "rv-r"}${m[key] === v ? " on" : ""}"><input type="radio" name="${key}-${esc(id)}" data-k="${key}" value="${v}"${m[key] === v ? " checked" : ""}>${t}</label>`).join("")}</div>`;
   const ticks = (list, key, m, head) => `<div class="rp-mk-ticks"><span class="muted small">${head}</span> ${list.map(([v, t]) => `<label><input type="checkbox" data-k="${key}" value="${v}"${(m[key] || []).includes(v) ? " checked" : ""}> ${t}</label>`).join("")}</div>`;
 
-  // the controls of one moment: kind "decision" or "death"
+  // the controls of one moment: kind "decision", "death" or "execution" (round 2's entries, marked as a death is)
   const controls = (id, kind, m) => {
-    const read = kind === "death" || ["classic", "visible", "weak"].includes(m.grade);
-    return `<div class="muted small"><b>Your mark.</b> ${kind === "death" ? "Is this death read correctly?" : "Is it a decision, and how clear a one?"}</div>
-      ${kind === "death" ? "" : radios(id, GRADE, "grade", m)}
-      ${kind !== "death" && ["visible", "weak", "none"].includes(m.grade) ? ticks(REASONS, "reason", m, m.grade === "visible" ? "What keeps it from Classic (optional):" : "Why:") : ""}
-      ${read ? `${kind === "death" ? "" : `<div class="muted small">Did the engine read it correctly?</div>`}${radios(id, READ, "mark", m)}` : ""}
-      ${read && ["partly", "incorrect"].includes(m.mark) ? ticks(kind === "death" ? XOFFS : OFFS, "off", m, "What is off:") : ""}
-      <input type="text" data-k="why" placeholder="${kind === "death" ? "your words: what was there to be done, and was it" : "your words: what you see here"}" value="${esc(m.why || "")}">`;
+    const ex = kind !== "decision";
+    const read = ex || ["classic", "visible", "weak"].includes(m.grade);
+    return `<div class="muted small"><b>Your mark.</b> ${kind === "death" ? "Is this death read correctly?" : ex ? "Are these faults and good play read correctly?" : "Is it a decision, and how clear a one?"}</div>
+      ${ex ? "" : radios(id, GRADE, "grade", m)}
+      ${!ex && ["visible", "weak", "none"].includes(m.grade) ? ticks(REASONS, "reason", m, m.grade === "visible" ? "What keeps it from Classic (optional):" : "Why:") : ""}
+      ${read ? `${ex ? "" : `<div class="muted small">Did the engine read it correctly?</div>`}${radios(id, READ, "mark", m)}` : ""}
+      ${read && ["partly", "incorrect"].includes(m.mark) ? ticks(kind === "death" ? XOFFS : ex ? XOFFS.slice(0, 4) : OFFS, "off", m, "What is off:") : ""}
+      <input type="text" data-k="why" placeholder="${ex ? "your words: what was there to be done, and was it" : "your words: what you see here"}" value="${esc(m.why || "")}">`;
   };
 
   // done as on the old views (a death is optional: never counted as not marked, never shown in red): a decision once graded and, when it is one, its reading marked; a death once marked
-  const done = (kind, m) => kind === "death" ? !!m.mark : !!m.grade && (["none", "repeat"].includes(m.grade) || !!m.mark);
+  const done = (kind, m) => kind !== "decision" ? !!m.mark : !!m.grade && (["none", "repeat"].includes(m.grade) || !!m.mark);
   // a row: the moment's id, its kind and the words he sees
   const row = (id, kind, text) => {
     texts[id] = text;
     const m = markOf(id);
-    return `<div class="rp-mk rp-work-only rp-noprint ${done(kind, m) && !reworded(id) ? "rp-mk-done" : kind === "death" ? "" : "rp-mk-todo"}" data-mid="${esc(id)}" data-mkind="${kind}">
+    return `<div class="rp-mk rp-work-only rp-noprint ${done(kind, m) && !reworded(id) ? "rp-mk-done" : kind !== "decision" ? "" : "rp-mk-todo"}" data-mid="${esc(id)}" data-mkind="${kind}">
       ${reworded(id) ? `<p class="rp-mk-warn small">Reworded since you marked it: your mark stays as it was until you mark it again. You saw: <i>${esc(saved().marks[id].text)}</i></p>` : ""}
       ${controls(id, kind, m)}</div>`;
   };
