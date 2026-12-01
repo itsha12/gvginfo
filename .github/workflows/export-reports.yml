@@ -3,7 +3,7 @@ name: Export match reports
 # The match report's exporter on a Train batch's plays (docs/OPUS.md "The match report"): downloads the batch's `families` artifact (its
 # plays file), runs `cases.py winchance` and `tools/report/export.py` with the engine at the run's commit (the stand-in's prices, R-904),
 # and commits the report files to the `reports` branch. Opus's Background lane; it moves no play and writes nothing on main.
-# Pushed on the branch `round1-export` it runs from there (round 1's checkpoint, Train batch 46674645824 on d92859c).
+# Pushed on the branch `round1-export` it runs from there (round 1's checkpoint, Train batch 46674645824; engine 520e408, the batch's finish commit: d92859c's code with the batch's counted.json).
 on:
   push:
     branches: [round1-export]
@@ -14,7 +14,7 @@ on:
         default: "46674645824"
       engine:
         description: "The engine commit the run was made at"
-        default: "d92859c"
+        default: "520e408"
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ concurrency:
 env:
   PYTHONDONTWRITEBYTECODE: "1"
   RUN_ID: ${{ github.event.inputs.run_id || '46674645824' }}
-  ENGINE: ${{ github.event.inputs.engine || 'd92859c' }}
+  ENGINE: ${{ github.event.inputs.engine || '520e408' }}
 
 jobs:
   export:
