@@ -19,8 +19,17 @@ removal are filed (R-960, R-961) and built.
   cap" (R-937) may deserve a second look (recommended to check); (b) no: he says what they are and the reading of a
   cap there is rebuilt. Nothing is built for the obelisk until he says.
 - **2. Still with him:** his marks on round 1's five reports (R-938: MBP v Crew b2611ae9, BcS v Book 773967ee, chic
-  v cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c); the worked examples, one for each kind of moment, and
-  the figures of Time X and Time Y, which the Sentences session puts to him (R-950, R-943).
+  v cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c). The worked examples and the Time X and Time Y figures
+  are HELD until the price review (R-946) is done and shown to him: both times move with the price (Time Y of a
+  death: win model four fifths by 20 s, stand-in about 120 s). Figures on `round2-sentences` (notes 22).
+- **For Reading to file (his words to Sentences, 1 December):** on the first worked example, never "you", name the
+  guild; and "we need to be looking for the why always, and we need to make sure we are building toward the correct
+  output. This should be in our files." A decision sentence says what teams in like spots usually got for the call
+  in its parts (kills, deaths, flag lead) and what this team got, before the faults (notes 22 has the redone example).
+- **His remark:** "I feel like the co-ordination in Code since our change has been lacking" (the times were put to
+  him before the price they rest on). WORKFLOW now orders the price review ahead of anything read off the win chance.
+- The win model's chance series of run 46674645824 (its prep artifact expires after a day) is saved on the branch
+  `winmodel-series`.
 - **3. A look at round 2's team report** (branch `round2-team-report` 5d7630c, not on the site yet; the "2-minute
   cycles" view, decision lines in round 1's form and not for marking): Men v RACK, RACK's run 0:57 to 3:53, and One
   v Crew 4:21; detail in OPUS.md. Also his to delete: `report-by-team`, superseded by it.
