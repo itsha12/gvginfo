@@ -8,7 +8,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Items 1 to 3 and his marks (4) he has put off (1 December); the second-runner fix stays on its branch meanwhile.
+Item 1 and his marks (4) he has put off (1 December). Answered 1 December, for Reading to file (R-960, R-961): hold
+v RACK 3:04 is a RACK double run (amend the row; the second-runner fix lands); his removal at 2:11 in Men v RACK is
+late, as built (R-941 stands).
 - **1. Isle of Meditation's top obelisk is capped far more often than the 2 in 80 he was given.** By his definition
   (a flag put down at the obelisk, a new flag at the spawn, no pickup between) the engine reads 84 caps in 61 of 130
   counted matches, 46 in the first minute; in 82 the flag is back at its spawn the second it is put down (his two
