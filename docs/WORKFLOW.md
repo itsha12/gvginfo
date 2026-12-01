@@ -8,6 +8,11 @@ whose a job is. The plan itself is `docs/PLAN.md`; the state is `docs/HANDOFF.md
   the coverage grid (`docs/PLAN.md` 12) it fills; a job that names neither is not started (PLAN 1, R-899).
 - A job is on the round's list that Denning approved, or it is put to him first. Nothing is built because it is
   "in front of" a session: that is how weeks went into the flag cards while execution was never asked about.
+- Every job looks for the why and builds toward the report's sentence (his words, 1 December: "we need to be looking
+  for the why always, and we need to make sure we are building toward the correct output").
+- Before anything is put to him, the coordinator checks what it rests on: nothing read off the win chance (Time X,
+  Time Y, worked examples with figures, verdicts) goes to him before the price it rests on is settled (R-946). On
+  1 December the times were put to him before the price review, and he said the co-ordination was lacking.
 
 ## Who does what
 | Session | Model | Lane and files | What it does |

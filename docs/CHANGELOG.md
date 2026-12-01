@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, late night (Fable, Reading lane): the price review's logic pass; R-962 to R-968 filed
+- R-962 (a sentence names the guild and carries the why), R-963 (the price review first: a win model that beats the stand-in), R-964 (the logic pass), R-965 (a death and a quick res), R-966 (a flag lead's worth, a boost), R-967 (a flag call judged at the end of its exchange), R-968 (NPCs late: a check).
+- Notes 45 (`docs/engine_notes/45-price-review.md`): the first worked example in parts (the runners are not down flags; the 60 s read is mid-exchange), the walks of Men v HC and hdm v Men, twelve checks of the win model on 1,011 matches.
+- Found: the win model over-reacts and does not lag; its chances do not mirror; a quick res is taken back a point too much; the chance should rise about 2.5 points in the last minute before a boost; a cap missed in the opening in some 22 matches (not root-caused).
+- Stored data only: no play moved, no engine file changed. The checks ran from scratch scripts, to be made a `model.py` command when the price is rebuilt.
+
 ## 2026-12-01, night (Fable, Reading lane): R-960 and R-961 filed; the second-runner fix landed on `round2-reading`
 - R-960: hold v RACK 3:04 is a RACK double run told from 2:28, as Men v RACK 0:51. R-961: his removal at 2:11 in Men v RACK is late, as built (R-941 stands; a monk busy protting is no excuse).
 - Main's review key: f1-d492-9 amended in his words (first check retired, a new one on the double run); f1-45cf-4's old auto check retired, its open check closed.

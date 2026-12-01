@@ -1428,3 +1428,6 @@ index pointing here. Read the section for a reading before changing it, and keep
   `advice.py` (does matching the advice do better on unseen matches; the sealed blind test). The query tool: `ask.py`
   (a match and a moment in; state, macro, micro and the enemy's response out). The generated structure page:
   `modelpage.py` -> `knowledge/model.md`.
+
+### 45. The price review (R-946, R-963, R-964)
+- In `docs/engine_notes/45-price-review.md`: the logic pass on the price, the two walks (Men v HC, hdm v Men), the checks of the win model across all matches and what follows for the price.
