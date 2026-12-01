@@ -32,6 +32,11 @@ DATA_DEPS += ["data/maps/hall_features.json", "data/benchmarks/footmen_reach.jso
     f"data/maps/{sub}/{f}" for sub in ("labels", "outline") if os.path.isdir(os.path.join(REPO, "data", "maps", sub))
     for f in os.listdir(os.path.join(REPO, "data", "maps", sub)) if f.endswith(".json"))
 FIT_DEPS = ["data/model_corrections.json", "data/model/cap_choices.json"]
+# The deaths model reads neither file (nodes.py), so they are in the win model's key only. With them in the deaths model's key,
+# `cache.py warm` (which writes cap_choices.json at a new set of matches) moved the folder of the fight-state predictions
+# (fightstate._dir) in the middle of the prepare job, and the next step fitted all six groups again in one process: the third
+# Train batch's stop (46644371210, 12.7 GB at 1,111 matches).
+FIT_DEPS_OF = {"wp": FIT_DEPS, "node": []}
 # the entry modules each kind of prepared data is built from; their local imports are followed automatically
 PREPARED_FROM = {"table": ["features.py", "model.py"], "rows": ["nodes.py"], "analysis": ["analyze.py"],
                  "eventlayer": ["eventlayer.py"], "pressure": ["pressure.py"]}
@@ -86,7 +91,7 @@ def code_key(kind):
 
 def fit_key(kind):
     k = "fit_" + kind
-    if k not in _KEYS: _KEYS[k] = _hash_files(_local_deps(FIT_FROM[kind]) + DATA_DEPS + FIT_DEPS)
+    if k not in _KEYS: _KEYS[k] = _hash_files(_local_deps(FIT_FROM[kind]) + DATA_DEPS + FIT_DEPS_OF[kind])
     return _KEYS[k]
 
 

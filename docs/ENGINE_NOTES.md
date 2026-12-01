@@ -1122,6 +1122,26 @@ index pointing here. Read the section for a reading before changing it, and keep
   processes and ends the step with its log kept. Not checked by a run (none may be started until his word; no Python on his machine): read only.
   Still unknown at this size: `part` and `finish`.
 
+- **The third Train batch's stop in `prepare` (46644371210; 2026-12-01) and its fix (branch `batch-fightstate-memory`).** The memory watch
+  kept the log this time: the held-out models (10 in 381 s) and the calibration passed with 12 GB or more free, so the second batch's fix held;
+  then `learning.fightstate_extra` took 12.7 GB in 346 s and was stopped. The cause, read from the code and the log: the folder of the
+  fight-state predictions (`fightstate._dir`) is named by `cache.fit_key("node")`, and that key held `data/model/cap_choices.json`, which the
+  deaths model never reads and which `cache.py warm` writes again at every new set of matches. So the folder the seven `tables` jobs had
+  filled was no longer the one looked in, and `fightstate.build` fitted all six groups again in one process: every trained match's deaths rows
+  held as dicts (measured on the run's own shard: 1,950 rows of 53 values a match, about 6 MB each in memory, 7 GB at 1,111) and six tables of
+  five sixths of them at once. Every batch that took matches in has done this work twice; at 475 matches it fitted in memory (the step's 5 to 23
+  minutes). Fixed four ways, none of which changes a row or a fit: (1) `cache.FIT_DEPS_OF`: the two win-model files are in the win model's key
+  only, so the folder holds still and `prepare` finds the predictions built; (2) `fightstate.build` goes one group at a time (`build_group`,
+  `build_extra`), should it ever have to fit; (3) `nodes._frame` reads one match at a time and keeps the match, the result, the weight and the
+  variables as numbers (the callers read nothing else of it), and `node_rows(keep=False)` holds no match's rows; (4) the deaths model's seven
+  fits in the `part` job (`nodes.fit_nodes`) are handed to the workers one as each is taken (`parallel.run_lazy`) instead of seven copies of
+  most of the table made first: by the same arithmetic that job would have been the next to stop (7 GB of dicts, the table, seven copies,
+  four workers). Looked over for the same pattern at 1,111 matches and left as they are: the win model's fits in `part` (the same tables and
+  folds `prepare` ran with 12 GB free), the integrity text (one match at a time, 20 s at 475), the event-layer values (one match's records at a
+  time, 0.13 MB each), `finish` (the families' files, already written at 1,015 matches by the families job). Plays moved: none (the rows, the
+  fits and the predictions are the same; no reading reads the frame). NOT RUN: no Python on his machine; `nodes.py` is a measurement module, so
+  the prepared data is built again by the batch's own shard jobs, as it was for the second fix.
+
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
   (`data/maps/index.json`, `outline/<map id>.json`, `auto/<map id>.json`); Denning's labels (points, areas, routes) are
