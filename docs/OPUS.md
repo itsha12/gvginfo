@@ -42,6 +42,15 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   of the Bridge area reads a player on base B's circle as on its bridge (its middle 155 from the circle); a team can
   take its own seed to the enemy's circle (12 of 41 early caps), and either team can steal either seed. PLAN.md 12's
   errand row: round 2 for Druid's Isle and Isle of Meditation. Then your check of 3.8 against the data (R-924).
+- **His word of 2026-11-30, 22:32, to file as the next ruling:** every moment the report still tells as one line becomes
+  an account laid out as a decision card (flag situation, main fight, morale, base res, decision, the other team's
+  answer, result 180 s on, win chance; alternatives where a family reads similar spots), on a round's list: the
+  numbers moments (R-557: no family, so no alternatives), a team held in its base (R-621: the same; amends its "one
+  line, no account" row of PLAN.md 12), the boost (no grid row yet: add one) and the base res (already round 2,
+  Sentences). Opus's proposal: base res stays in round 2; numbers, held in base and the boost on round 3's list
+  (Sentences lane, `cases.accounts` extended), his to move into round 2. And at his word: a push on a flagger keeps no
+  alternatives for now (no similar spots read for it). The Report lane lays each new account out as `report-by-team`
+  does for splits and pushes (`acctCard`).
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 - Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
@@ -269,6 +278,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, night: his word of 22:32 for Fable (the one-line moments to become accounts on a round's list; pushes keep no alternatives).
 - 2026-11-30, 22:25: his answers on 3.8 worked into the draft and set out for Fable (four answers to the seed; both costs;
   vines stay, seeds can be stolen, no knockdown reading; the obelisk's two caps, Fun's drops not caps, a check of `other_stand`).
 - 2026-11-30, night: the first-minute errands' specification drafted (3.8 of the round 2 draft) from the 75 and 80
