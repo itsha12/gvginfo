@@ -11,16 +11,14 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
   run again without asking (his standing yes, `docs/WORKFLOW.md`).
 - To come to him now the batch has landed: its snapshot; round 1's five reports to mark, with the grid's questions (1)
   and (2) (Opus); Opus's team report.
-- **The top obelisk of Isle of Meditation: how is it to be handled?** His word of 1 December is filed (R-935: the
-  numbers moments, a team held in its base and the boost stay on round 3's list; R-936: the obelisk "is not a
-  first-minute errand. It should be handled differently."). So the first-minute errand reading is built for Druid's
-  Isle's vine seed alone, and nothing is built for the obelisk until he says how he wants it read (asked by the
-  coordinator). What stands meanwhile (R-931): a cap there is a flag put down at the obelisk and a new flag at a
-  spawn with no pickup between, two in 80 counted matches; a flag only dropped there is no cap.
-- Branches: the coordinator can delete them from the local clone. Merged and still on GitHub: `round0-reading`,
-  `round1-reading`, `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory`,
-  `batch-fightstate-memory`, `batch-henchman-values`, `read-check-main`. Not merged: `batch-pressure-memory`
-  (R-933), `read-check`, `team-report-proto`. Deleted at his word only.
+- **For Reading to file (his word to the coordinator, 1 December, answering how the obelisk is handled, R-936):**
+  option (b) of three: for now each cap of the top obelisk is only the one line of R-931 (team, runner, time, no
+  price or verdict); it is built as a decision later, not now. (The others were (a) a decision at any time of the
+  match, priced against the flag's use at the stand, and (c) something else.)
+- **Python on this computer for the Reading lane:** none is installed, so the engine and its checks (R-453) cannot
+  run locally. Options: (1) Reading installs Python 3.12 by winget with numpy, pandas, scikit-learn, scipy and
+  interpret-core in its worktree (recommended); (2) Reading runs as a cloud session; (3) he installs it himself.
+- Branches: 13 deleted at his word (1 December); none of the old list is left.
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. `CLAUDE.md` is loaded already: read this, then
