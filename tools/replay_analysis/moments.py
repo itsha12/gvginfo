@@ -2421,14 +2421,20 @@ class Moments:
             # was (read through every stop, twelve of his Classic flag rows start elsewhere: tried and taken out, 2026-12-01). The stop is passed over while
             # he stands apart from his team's main group (a player who stood with his team, or fell back with it, before he went has not set off yet: that
             # reading stays) and gives up less than an aggro bubble of the ground he had made (FIGHT_CLOSE, the leaving of R-464 as above); the walk that
-            # brought him there is then read as every walk is (`for_good`)
+            # brought him there is then read as every walk is (`for_good`). That walk has to be a leaving of the field: he turned for home from outside his
+            # own base and pit. A player at home with his team who moves about in his own pit before the new flag is there has gone back for nothing (Men v
+            # hold 10:12, a Classic row: hold's Earth Ele, in his pit while Men fights there, walks across it to the spawn at 9:44, steps away and takes
+            # the flag at 10:02; read through his stop that was a runner sent at 9:44, and Men's run of 10:12 the answer to it)
+            home = lambda v: self.place_at(a, v)[1] == self.st.side.get(tm) and self.place_at(a, v)[0] in ("pit", "base")
             stop = lambda v, u0: v >= 4 and dist(v) is not None and dist(u0) is not None and a not in self.st.main_group(tm, v) and dist(v) < dist(u0) + FIGHT_CLOSE
             short = lambda v: c[1] >= 2 and tp - waited < 10 and dist(v) is not None and dist(v) - SPAWN_R <= 1500      # neither a set-off nor a wait, as both are read below
             while short(u) and stop(u, u):
                 v = u - 2
                 while stop(v, u) and not nearer(v): v -= 2
                 if not (stop(v, u) and nearer(v)): break
-                u = for_good(v)
+                w = for_good(v)
+                if home(w): break
+                u = w
             # ... and no earlier than he let go of the flag before: a runner who caps and goes straight back has not set off while he still carried it (hold v RACK
             # 10:49, 2026-11-19: the Earth Ele was read turning for home 2 s before his own cap at 10:51, which made one player's two single runs, R-485, look like a
             # second player gone back before the cap)
@@ -2453,7 +2459,6 @@ class Moments:
             # a player who has not been out of his own base since the gates opened did not turn for home: he waited back for the flag (his words on Men v RACK 0:51,
             # 2026-11-20: "Warrior was waiting back, he didn't go back at 0:04"; the Hammer A walks from the gate to his spawn at 0:04 and waits there from 0:12).
             # `waited_back` says so wherever his run is told; the run record itself is left as it was (the plays read from it are his Classic rows: Men v RACK 0:51)
-            home = lambda v: self.place_at(a, v)[1] == self.st.side.get(tm) and self.place_at(a, v)[0] in ("pit", "base")
             waited_back = set_off is not None and tp - waited >= 10 and all(self.AL[a][v] and self.P[a][v] and home(v) for v in range(0, set_off + 1, 2))      # he waited there: a player sent back for a flag nobody brought turned for home (Men v hold 0:15, a Classic row)
             part = self._part_carries(L)                     # R-535: a defender's part-run is on its way nowhere
             pr |= part
