@@ -1397,6 +1397,35 @@ index pointing here. Read the section for a reading before changing it, and keep
   **Still to build (put to him as a set-up item):** a read of the fetched matches for errors before a batch is started, so that a batch is not the
   first thing to read them.
 
+- **The read of the fetched matches for errors (R-934; 2026-11-30, late night; `tools/golden/readcheck.py`, the workflow "Read fetched matches").**
+  Run before any Train batch that takes matches in, from the branch the batch will run from. It reads every stored replay the batch would take in
+  (not in `counted.json`, from the counting line on, no henchman), each through every step of a batch that reads one match by itself, every step
+  tried even when an earlier one stopped: `read` (`moments.match_records`: the replay, the plays, the execution records, energy, casting),
+  `analysis` (`analyze.analyze`), `rows` (the deaths model's rows), `eventlayer`, `pressure` (the forensics the pressure report reads from the
+  replay). Sixteen machines, six minutes for 491 matches; `result` names every match that stopped, by fault, with its teams and address, and
+  fails if there is one. It takes nothing in and commits nothing (R-901). It lives in `tools/golden/`, outside the cache key.
+  Checked: at main's engine before the merge, on the six matches round 1's batch died on (run 46575383376), it named all six with the faults
+  found by hand (four `KeyError: None` in `rules.ledger`, the third Hammer warrior in `_role_names`, the Monk `monk_kind` stops on); its
+  `pressure` step also stopped on all six there, a fault of the check and not of the matches (it calls `_pressure_one` as `round1-fix` has it).
+  At `round1-fix`'s engine (run 46575386468, branch `read-check`) all 491 fetched matches read to the end of every step, none with a hall the
+  engine does not read. What it cannot see: the steps that are not one match's own (`tables`' fight state and win-model tables, `prepare`,
+  `part`, `finish`, the reports on the whole plays file), whose memory and time grow with the number of matches.
+- **Reading faults that wait for round 2 (from the check on Men v RACK 0:51, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map;
+  moved here from the handoff).** He amended his Classic row f1-45cf-4 to a RACK double run told from 0:32 (an open check in the review key).
+  (i) A second runner who stops short of his spawn has neither a set-off nor a wait in `run_starts` (RACK's Mes/A turns back at 0:32 and fights
+  Men's Ranger 2,000 from his spawn from 0:42), so `_flag_rows` takes his pickup, 0:57, which can never be before the cap, and the play says a
+  single run sent 6 s after it, though the flag's own record says "double run, full" and the tally counts him as going back from 0:34.
+  Development set: 15 such runs in 13 matches, named by 18 flag plays. The fix moves that play's start, so the row's auto check on a start in
+  [45, 57] is retired with it. (ii) `_state` reads the stand with the cap of its own second and the flag lead without it (notes 22): "flags
+  level" on a card that announces a cap; 224 of the set's 2,628 plays with a position (216 flag plays, 179 at a team's own cap).
+- **Decided by Claude in round 1 and in round 2's Phase A (moved here from the handoff; his to overrule).** The gate: on a batch run the
+  execution records' move is said, not failed, whatever its cause; a call `digest.py` cannot read ends with an error; benchmarks are not
+  rebuilt at the batch. Filing his answers: Chest Thumper is the one exception to "mostly used without its setup is a figure only", and is no
+  fault where no bar of the team gives Cracked Armor (R-539); an archer's Pin Down is no interrupt chance; a spell at the runner is a chance only
+  if it is on the lists of skills worth interrupting; "none" of the team's help on a pushed runner stays the catalogue's "No peel" fault; the
+  lists are one data file. The fixes of `round1-fix`: an NPC's team from the players it fought, nine tenths with one team or the match stops,
+  one that fought nobody left as it was; Hammer C onward by party slot; "no healing" is no heal row of his in the replay.
+
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
   (`data/maps/index.json`, `outline/<map id>.json`, `auto/<map id>.json`); Denning's labels (points, areas, routes) are

@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-11-30, late night (Fable, Reading lane, a Claude Code session): the checkpoint resumed, the read of fetched matches
+- Rulings R-932 (the one-line moments become accounts as decision cards; a push on a flagger keeps no alternatives), R-933 (the resumption: trial, merge, one batch; `round1-fix`'s pressure fix kept), R-934 (the fetched matches are read for errors before any batch).
+- The read of the fetched matches built (`tools/golden/readcheck.py`, the workflow "Read fetched matches"; main fd5ade6): on main's engine it names the six matches of the failed batch with their faults (46575383376); on `round1-fix`'s engine all 491 fetched matches read clean (46575386468). Notes 38, last items.
+- The "new readings" trial of `round1-fix` (46575105957): 524 matches, 30,997 plays; plays and moments differ in 3ee18c0c and bad498e0 and no other match, execution records in none; 323 Classic rows, 15 truths. Seven report files move a few figures, all counts of hall NPCs (the two footmen now their team's).
+- `round1-fix` merged into main (e0482c8) with the trial's files (0b7471b); the Train batch with `add_batch` = yes started on it (46577496690).
+- PLAN.md 12: the rows of the numbers moments and a team held in its base amended, a row for the boost added (R-932). The handoff cut to its new size; what left it is in notes 38.
+
 ## 2026-11-30, late night, a new chat (Fable, Sentences lane): his check on Men v RACK 0:51, the failed Train batch read, the times report
 - His check (R-922, end; Men v RACK 45cf6756, 0:51): the flag tally is right (it counts RACK's Mes/A as going back from 0:34) and the card's words repeat the play; the play is wrong. `run_starts` reads no set-off and no wait for a second runner who stops short of his spawn, `_flag_rows` then takes his pickup (0:57, after the cap at 0:51), and RACK's double run is told as a single run sent 6 s later. Development set: 15 such runs, 18 flag plays. Reading's (the handoff, Next 2).
 - Beside it: the card's "flags level" is the tally of the second before the cap it announces (`_state` reads the stand with the cap and the flag lead without it; notes 22, R-398): 224 of the set's 2,628 plays with a position.
