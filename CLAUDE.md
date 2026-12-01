@@ -81,7 +81,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   page a model, not a log: merge duplicates and keep match detail on the reviews page.
 - The engine's documents, and what each is for. At the start of a chat read only `docs/HANDOFF.md` (this file is
   already loaded); open the others when the task needs them:
-  - `docs/HANDOFF.md`: a "Start a new chat" block at the top with the coordinator's starter prompt (always kept),
+  - `docs/HANDOFF.md`: a "Start a new chat" block at the top with the coordinator's starter prompt (always kept), then "Open for Denning",
     then under 80 lines: state, next step, open rulings. Rewritten, not appended.
   - `docs/ENGINE_NOTES.md`: how each engine reading is built and what it is tested against (index below). Read the
     section for a reading before changing it, and update it in the same session.

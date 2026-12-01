@@ -4,6 +4,20 @@
 Start one coordinator session (Opus, in the desktop app, from the local clone) and paste:
 `Coordinator: read docs/WORKFLOW.md and docs/HANDOFF.md, check GitHub and the linked sessions, then tell me where things stand.`
 The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session himself.
+"Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
+
+## Open for Denning
+- Nothing from Reading waits on him. A fix of memory or time alone that moves no play may be merged and a batch
+  run again without asking (his standing yes, `docs/WORKFLOW.md`).
+- To come to him now the batch has landed: its snapshot; round 1's five reports to mark, with the grid's questions (1)
+  and (2) (Opus); Opus's team report.
+- R-932 put three kinds on round 3's list (the numbers moments, a team held in its base, the boost, each told as a
+  decision card): his to move into round 2.
+- His to overrule (R-924): the top obelisk of Isle of Meditation counted with the errands taken up now.
+- His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
+  `wiki-on-builds`, `baseline-2026-11-15`, `plan-report-first`, `round0-reading`, `report-marks`, `round1-reading`,
+  `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory`, `batch-fightstate-memory`, `batch-henchman-values` (all merged); `batch-pressure-memory` (not merged,
+  R-933); `read-check`, `read-check-main` (the read's test branches); `team-report-proto` (superseded).
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. `CLAUDE.md` is loaded already: read this, then
@@ -54,19 +68,6 @@ you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.
   read of 46575386468 stands). It went to main before the merge (tooling outside the engine; no play moves). The
   trial's seven report files with moved figures were merged unread: every one a count of hall NPCs.
 - Earlier items of round 1 and round 2's Phase A: notes 38, last item; the specification's section 7.
-
-## Open for Denning
-- Nothing from Reading waits on him. A fix of memory or time alone that moves no play may be merged and a batch
-  run again without asking (his standing yes, `docs/WORKFLOW.md`).
-- To come to him now the batch has landed: its snapshot; round 1's five reports to mark, with the grid's questions (1)
-  and (2) (Opus); Opus's team report.
-- R-932 put three kinds on round 3's list (the numbers moments, a team held in its base, the boost, each told as a
-  decision card): his to move into round 2.
-- His to overrule (R-924): the top obelisk of Isle of Meditation counted with the errands taken up now.
-- His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
-  `wiki-on-builds`, `baseline-2026-11-15`, `plan-report-first`, `round0-reading`, `report-marks`, `round1-reading`,
-  `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory`, `batch-fightstate-memory`, `batch-henchman-values` (all merged); `batch-pressure-memory` (not merged,
-  R-933); `read-check`, `read-check-main` (the read's test branches); `team-report-proto` (superseded).
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
 - Acted on, to clear from "For Fable": his word of 22:32 (R-932; PLAN 12's rows) and of 22:25 (R-928 to R-931).
