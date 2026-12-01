@@ -93,7 +93,7 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   move, in `flag_lead` and `lead_band` of a position alone (220 at the play's own second, 138 of them to another band, 200 holding the stand they
   have just taken; the rest in the position 60 s before or at the second a play is told); none gone, none new; 323 Classic rows pass. Men v RACK
   0:51: RACK holds the stand it has just taken and is half a flag up (0.69), where the card said flags level (-0.33).
-- **Fault (i), a second runner who stops short of his spawn: rebuilt, NOT landed. Branch `round2-second-runner` (a0dad23), waiting on his word.**
+- **Fault (i), a second runner who stops short of his spawn: rebuilt, and landed on `round2-reading` on his word (R-960; 2026-12-01, night).**
   What is built: `run_starts` reads a runner whom the last leg leaves with neither a set-off nor a wait through a stop he made alone on his way
   home (apart from his team's main group, giving up less than an aggro bubble of the ground made), and `_flag_rows` reads a second player sent at
   the opening once the other team's flag is in as a decision of its own second, not as part of a double run from the gates. With both, his amended
@@ -105,7 +105,18 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   A stop is now passed over only where the walk read back to (`for_good`) starts outside his own base and pit (`home`, the test `waited_back`
   already used; `place_at`); otherwise the last leg stands as it was read. No figure is added. Men v RACK 0:29 is unchanged (the Mes/A turns at
   the stand); Men v hold 10:12 passes.
-- **Where it stands (R-494).** Against `round2-reading` fa3aca7 on the development set: 140 of 6,933 plays move in 20 of 82 matches, the play's
+- **Landed (R-960).** He answered that hold v RACK 3:04 is a RACK double run told from 2:28, as Men v RACK 0:51 is. `round2-second-runner` (a0dad23)
+  is merged into `round2-reading`; in main's review key f1-d492-9 is amended in his words (its first check, a hold play starting between 2:58 and
+  3:10, retired; the new one asks for a hold flag play over 2:28 to 2:54 that reads RACK's run as a double run with the Air Ele 2 its second
+  runner) and f1-45cf-4's old auto check is retired, its open check closed. The development set and `review.py score` after the merge: 323
+  Classic rows pass, none fails; `compare.py` against `round2-reading` 6cd2300 shows the same 140 plays in 20 of 82 matches as measured before
+  (86 changed, 31 gone, 23 new, the play's `moment` aside; 69 more differ in `moment` alone, their place in the match). hold v RACK as it reads
+  now: hold's play of 2:14 to 3:04, "RACK double run (first runner Rit/Para, capping the flag before; second runner Air Ele 2, back for this
+  one); hold single run (Earth Ele)"; the play of 3:04 is gone. The play starts at 2:14, not at 2:28: `run_starts` reads the set-off from the
+  first second of the walk home (the Air Ele 2 stands at the stand until 2:16, as hold's flag goes in, walks from 2:16 and is clear of his
+  team's main group between 2:28 and 2:30), as it does in Men v RACK (0:29, clear of the stand area at 0:35). Decided by Claude, his to
+  overrule: a double run is told from the first second of the second runner's walk home, not from the second he is clear of his team.
+- **As measured before it landed (R-494).** Against `round2-reading` fa3aca7 on the development set: 140 of 6,933 plays move in 20 of 82 matches, the play's
   `moment` aside (86 changed: 35 split, 21 flag, 12 opening, 11 numbers, 3 boost, 4 pushes; 31 gone: 22 flag, 9 numbers; 23 new: 22 flag, 1
   numbers); the first build moved 177 by the same count (109, 41, 27). The review key: 321 Classic rows pass and two fail. hold v RACK 3:04
   (f1-d492-9): RACK's Air Ele 2 leaves the stand at 2:28, stands 40 outside the spawn's 800 from 2:42, RACK caps at 2:50, he takes the flag at

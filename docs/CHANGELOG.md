@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, night (Fable, Reading lane): R-960 and R-961 filed; the second-runner fix landed on `round2-reading`
+- R-960: hold v RACK 3:04 is a RACK double run told from 2:28, as Men v RACK 0:51. R-961: his removal at 2:11 in Men v RACK is late, as built (R-941 stands; a monk busy protting is no excuse).
+- Main's review key: f1-d492-9 amended in his words (first check retired, a new one on the double run); f1-45cf-4's old auto check retired, its open check closed.
+- `round2-second-runner` (a0dad23) merged into `round2-reading`. Development set: 323 Classic rows pass, none fails; 140 plays move in 20 of 82 matches (86 changed, 31 gone, 23 new), as measured before.
+- The engine tells hold v RACK's double run from 2:14 (the first second of the Air Ele 2's walk home), where his word is 2:28 (clear of his team): Decided by Claude, his to overrule.
+
 ## 2026-12-01, evening (Fable, Reading lane): his model of the match report filed; the second-runner fix rebuilt
 - R-943 to R-952 filed from his discussion with Fable and his answers to the coordinator: Time X and Time Y measured for each kind (amends R-886, R-887); the sentence a decision says and the faults after it; measured weights and a distance limit for like spots (amends R-544); the price reviewed with the win model as candidate (amends R-904); the faults-against-gap check; the ledger; no guild filtered; worked examples first; the round plan. R-951 settles R-942: the runner's team's fault whoever had the interrupt.
 - R-953 to R-959 filed from his answers to Fable's review of the plan: the split spots read again in round 3; the team report keeps its form and layout; round 3 the model alone, the game plan round 4 and 5; the gate asks whether a call's usual result holds; Discovery folded in; the grid's count becomes the ledger; the advice list waits for Time X. PLAN 1, 8 and 12, REDESIGN "What waits" and DEFINITIONS follow; the review's note is deleted.
