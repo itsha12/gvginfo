@@ -255,6 +255,73 @@ to round 3.
   and, once it has left, the seconds each defender who follows it stays away from his main fight. Figures; a fault
   of either kind is said only if it passes the check on unseen matches (R-713). Cut-offs from the data (R-741).
 
+### 3.8 The first-minute errands: Druid's Isle's vine seed, Isle of Meditation's obelisk (R-878, R-880; Opus, 2026-11-30, night)
+Taken up at his answer of 21:46 to grid question (4) for the two halls with an object that have counted matches. They
+are decisions of the opening (R-878), read for each team, with the other team's answer as its mirror. Warrior's Isle,
+Frozen Isle, Isle of Wurms and Burning Isle wait for their matches (REDESIGN.md, What waits 6). The flag's way on
+Druid's Isle stays execution (3.3; R-879, R-882), and rests on this section's seed state.
+
+**What the data shows** (Opus, a scratch script outside the repository, on the counted matches only: 75 of Druid's
+Isle, 80 of Isle of Meditation; the 41 and 50 fetched since are read once round 1's Train batch takes them in, R-901).
+- **The seed is in gvg.report's record.** The objectives' carrier inferences hold the two seeds as objects with a
+  position every few seconds, and at times the player carrying them (the object's type number differs by match: 47
+  and 48 most often). The engine reads none of it; notes 39 read the cap from the bridge alone. *To check first
+  (R-707), step 0 of 3.8:* that the type is told from the flags' by where it first lies (a seed spawns in a base, beside
+  its Guild Lord or its seed point), on every counted match.
+- **Two signs of a cap, which disagree.** A seed object within 350 of a capping circle (the labels' outer "Vine seed"
+  points, R-317) by 1:30: 41 seeds in 38 of 75 matches. A living player on the middle third of a Bridge area by 1:30
+  (notes 39): 21. The bridge misses a vine nobody walked; the object over-counts a seed carried past the circle (base
+  B's circle lies on the ordinary way to the stand) or put down beside it. The cap is to be read as the seed object's
+  last record at the circle (it stays there or goes), checked against the first crossing on every match where both
+  exist; a seed read as capped with no crossing in the whole match is said as such.
+- **The labels make notes 39's crossing unequal.** Base A's Bridge area has its middle 1,400 from its circle; base B's
+  has its middle 155 from it, so a player standing on base B's circle reads as on its bridge. The crossing is read on
+  the third of the bridge at the base's end instead (decided by Claude, section 7).
+- **A team can grow a vine into the enemy's base.** Of the 41 early seeds at a circle, 12 were brought by the team
+  whose base the circle is not, its own seed taken to their circle: Dz v ohno (https://gvg.report/report/0ac3b55c-5222-5954-acdb-c264654a916e#map):
+  Dz's Warrior put Dz's seed on ohno's circle at 0:29, and five of Dz crossed the new vine into ohno's base by 0:39;
+  Men v fM 0:28, EDGE v cope 0:33, Dz v xxx 1:18 the same. So the seed is two plays: on one's own circle a short way
+  home for one's flag that is also a back way in for the enemy; on theirs, a way into their base for a split. Over
+  the whole of the matches, on the bases that had a vine, its own team crossed it 705 times and the enemy 442.
+- **Who goes and when.** The seed reaches the circle at 0:23 to 0:53 in the opening's cluster (half by 0:30), then the
+  caps thin out (1:32 to 24:22, the bridge's reading). Carriers of the 41: Dervish 17, Warrior 7, Monk 5,
+  Elementalist 5, Ranger 4, Ritualist 2, Paragon 1. From the circle to the first crossing, 4 to 11 s on most.
+- **The obelisk is capped, rarely.** A flag put down at the Obelisk flag stand (the engine tells it already: "back
+  from the hall's other flag stand", `other_stand`) in 3 of 80 counted matches, 5 times: MBP v Dz (https://gvg.report/report/ad347cfb-1179-5a06-a484-37aa63bfebd4#map)
+  by Dz at 0:32; True v Apes (https://gvg.report/report/366b75bc-9286-522b-a3a0-b9c199291d1a#map) by True at 1:18; Fun v
+  hook (https://gvg.report/report/0e2a7988-e373-516e-af33-d673edbcf52c#map) by the same Fun player at 0:58, 2:30 and 3:45,
+  Fun's first flag at the tower at 4:05. *Corrected: REDESIGN.md has "no capture there in 40 replays"; for Fable.*
+- **The obelisk's effect leaves no trace.** No fire damage from an unlabelled NPC lands on a player in the 80 matches:
+  the beach statues' Fireballs are not in the record. Who holds the obelisk is a state read from the last cap; what
+  it did is not measurable. Standing near the obelisk says nothing: it is 2,472 from the tower stand, on the way, and
+  players of 60 of the 80 matches pass within 400 of it.
+
+**The reading (Reading lane; a new kind of play, put to him before it is built, R-899).**
+- **The seed, each team, each match**: its seed kept home, put on its own circle, put on theirs, or put down elsewhere
+  (a seed dropped off the circle knocks adjacent foes down for 4 s by the wiki: *step 0 checks whether the knockdown
+  record shows it*; if not, it is said from the object and no knockdown is claimed). With the time, the carrier, and
+  who went with him (players within cast range of him, 1,250, `common.CAST_R`, as the seed reached the circle). "At the
+  start" is by 1:30 (the end of the opening's cluster, from the data, R-741); a later cap is said with its time and the
+  play it fell in (a split, a run).
+- **The vine state through the match**, kept on the match like the flag lives: each base's vine up from its cap. 3.3
+  reads the flag's way from it (before its own vine is up the long way is no fault), and every crossing is said with
+  the vine it used: a team's runs home over its own vine; a team's players into their base over a vine (a split or a
+  collapse by that way); the enemy into one's own base over one's own vine.
+- **What it costs, in the play's units** (section 1): flag seconds (each run home over the vine against the long way's
+  usual, the two routes' usual times of 3.3); the opening's player-seconds (the carrier and those with him away from
+  the stand until they reach it or a fight); kills, NPCs and deaths of the plays that went through a vine (the split's
+  own account, 3.4). Priced as the opening is, by the stand-in (R-904), and said as what was done and its cost; "right"
+  or "wrong" only where the scenario's held-out test shows a gain (75 matches: "too few to call" until more are taken in).
+- **The other team's side**: its answer to the seed (its players on the carrier or at the circle within the time to
+  react; its use of the other's vine; its defence at its own back once a vine into its base is up). Execution on the
+  errand itself is what is read already: the carrier's death, a knockdown on him, a snare (3.1's form, on the carrier).
+- **The obelisk, each match**: a cap is one line, team, runner and time, with the flag it spent (the run's own cost, as
+  any run to the Obelisk flag stand is told now, `jobs.py`) and who held the obelisk from then. No family, no price of
+  its own, no verdict: 3 caps in 80 matches cannot be tested; counted at every batch, as the halls with no matches are.
+- **Where it is said**: the opening's account (round 1's) gains one line a team for its errand; the team report's
+  opening carries it with its costs; the coverage grid's row "The opening: the halls' first-minute errands" moves to
+  round 2 for these two halls (PLAN.md 12, for Fable).
+
 ## 4. The team report (R-912; Sentences and Report lanes)
 One part a team, for the whole game, in the order of the match:
 - **Decisions**: each play the team called (a run, run again, a split, its answer, a push, the opening, the base res,
@@ -306,15 +373,16 @@ at its time, read as he read it.
 6. 3.4 NPCs balled.
 7. 3.5 Tier 3 figures, with each skill's table of setup against outcome. *Before tier 1, which rests on it.*
 8. 3.5 Tier 1 setups on a failed spike, the caster's own among them (group 5; the Mind skills as R-915 has them).
-9. 3.3 The way the flag is run.
-10. 3.4 Healing NPCs and the team.
-11. The base res offset (R-907), from round 1's count at its trial. *It was on the plan's list and not in the order.*
-12. 3.7's small readings, in this order (R-916: built last, to round 3 if not done): a snare ready and unused; the
-    split's speed and escape skills; what became of each death (after 11); how fast NPCs fell; when a split left and
+9. 3.8 The vine seed and its state through the match (step 0's checks first: the seed objects, the knockdown of a
+   dropped seed, the cap against the crossing), then 3.3 on it; the obelisk's line with them.
+10. 3.3 The way the flag is run.
+11. 3.4 Healing NPCs and the team.
+12. The base res offset (R-907), from round 1's count at its trial. *It was on the plan's list and not in the order.*
+13. 3.7's small readings, in this order (R-916: built last, to round 3 if not done): a snare ready and unused; the
+    split's speed and escape skills; what became of each death (after 12); how fast NPCs fell; when a split left and
     the chase.
 Each on the small set, `review.py score`, `compare.py` (no play may move: these are execution records); the unseen-
-match check at round 2's trial. The first-minute errands of Druid's Isle and Isle of Meditation (R-924) take their
-place in this order once Opus's 3.8 is drafted and checked against the data.
+match check at round 2's trial.
 
 ## 7. Decided by Claude (his to overrule)
 Opus's: "balled" at half the area attacks into the pit hitting two NPCs; a death "fed" by a chance within 10 s; a
@@ -330,4 +398,7 @@ record; when a split left and the chase are figures until they pass the check; B
 is checked against the Lord record before it is said. With R-921 and R-922: Chest Thumper is the one exception to
 "mostly used without its setup is a figure only", and stays no fault where no bar of the team gives Cracked Armor; an
 archer's Pin Down is no interrupt chance; a spell at the runner is a chance only if it is on the lists of skills
-worth interrupting; the lists are one data file of rules over the skill tags.
+worth interrupting; the lists are one data file of rules over the skill tags. With 3.8 (Opus): a seed is capped at its last record at the circle, checked against
+the first crossing; the crossing is read on the bridge's third at the base's end (the labels put base B's middle
+third on its circle); "at the start" is by 1:30, the end of the opening's cluster; who went with the carrier is who
+stood within cast range of him as the seed reached the circle; the obelisk is a line with no family or price of its own.
