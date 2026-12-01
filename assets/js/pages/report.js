@@ -13,6 +13,17 @@ const KIND = { split: "Split", numbers: "Numbers", "push flagger": "Push on the 
 const ORDER = { info: 0, ok: 1, miss: 2 };      // a death's lines: what happened (grey), then what went right (green), then the faults (red)
 let cut = 5;
 let loneOpen = true;       // "Deaths outside the key moments": open or folded, kept when the slider redraws the page
+let team = "";             // the team toggle: "" both teams side by side, or one team's tag
+let mode = "key";          // the view toggle: "key" (key moments) or "cycles" (the two-minute cycles of the base res)
+const CYCLE = 120;
+const UNITS = [            // a cycle's tally, each team, in every unit (R-912)
+  ["flag_s", "Flag seconds", "seconds its flag stood on the stand", (v) => `${v} s`],
+  ["kills", "Kills", "players of the other team killed", (v) => v],
+  ["npcs", "NPCs", "the other team's NPCs killed", (v) => v],
+  ["lord", "Lord damage", "damage on the other team's Lord (gvg.report's record)", (v) => v],
+  ["aggr", "Aggressiveness", "the 28:00 score (R-634)", (v) => v],
+  ["monk_energy", "Monks' energy", "the team's monks, average over the two minutes (gvg.report's model)", (v) => v],
+];
 
 const fromBranch = (path) => {
   const s = { owner: "itsha12", repo: "gvginfo", ...settings() };
@@ -29,9 +40,18 @@ export async function renderReport(view, [rid] = []) {
       <p><a href="https://gvg.report/report/${esc(rid)}#map" target="_blank" rel="noopener">Open the replay on gvg.report</a>.</p>`;
     return;
   }
+  // the two-minute tallies and round 2's execution entries: in the report file once the exporter writes them (export.py cycles, round2); until then a
+  // file beside the site for the matches it covers (assets/proto/team-report/<id>.json, made by the same functions from the Reading lane's branch)
+  const tr = r.cycles ? { cycles: r.cycles, execution: r.execution, from: null }
+    : await fetch(`assets/proto/team-report/${encodeURIComponent(rid)}.json`).then((x) => (x.ok ? x.json() : null)).then((p) => p && { cycles: p.cycles, execution: p.execution, from: p.engine }).catch(() => null);
   await loadMarks();
   const mk = marking(r, () => draw());
   const fid = (m) => `f-${m.t}-${m.team}`, did = (d) => `d-${d.t}-${d.team}-${d.who}`, oid = (m) => `o-${m.kind}-${m.t}`;
+  let tv = false;            // drawing the team report (the 2-minute cycles): the decisions carry round 3's places and no mark this round
+  const dmk = (id, text) => (tv ? "" : mk.row(id, "decision", text));
+  const R3 = `<dt class="tr-r3">Result at Time X</dt><dd class="tr-r3">round 3</dd>
+        <dt class="tr-r3">Usual result of the same call</dt><dd class="tr-r3">round 3: what teams in like spots making this call usually got</dd>
+        <dt class="tr-r3">Time X</dt><dd class="tr-r3">round 3: the time this kind of call takes to show on the chance of winning, measured</dd>`;
   const aid = (a) => `o-${a.kind}-${a.t}-${a.by || a.team}`;      // an account (split, push on a flagger, opening): a decision, as the Other moments line it replaces
   const accts = r.accounts || [];
   const outline = r.map_id != null ? await fetch(`data/maps/outline/${r.map_id}.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
@@ -40,6 +60,11 @@ export async function renderReport(view, [rid] = []) {
   const named = (t) => `${esc(t.guild)} [${esc(t.tag)}]`;
   const pc = (v) => `${v > 0 ? "+" : ""}${v}%`;
   const wp = (v) => `${v > 0 ? "+" : ""}${v} WP`;
+  const foe = (t) => (t === A.tag ? B.tag : A.tag);
+  // whose column a moment goes in: a flag card the team that decides; an account the team it is told for (a split: the team that answers it; a push:
+  // the team that pushes), the other team getting a one-line pointer; the opening both teams'; an Other moments line the team its words begin with
+  const ownerLine = (m) => [A.tag, B.tag].find((t) => m.reads.startsWith(`${t} `) || m.reads.startsWith(`${t}'s`)) || [A.tag, B.tag].find((t) => m.reads.includes(t)) || A.tag;
+  const mine = (t) => !team || t === team;
   const chanceOf = (tag, a) => (tag === A.tag ? a : Math.round((100 - a) * 10) / 10);
 
   const lineup = (t) => `<section class="rp-team">
@@ -74,12 +99,12 @@ export async function renderReport(view, [rid] = []) {
     m = v.match(/^the data favours (.*?) by ([\d.]+) win points \(([^)]*)\)/);
     return m ? `The data favours ${alt(m[1]).charAt(0).toLowerCase() + alt(m[1]).slice(1)} by ${m[2]} WP (${m[3]})` : v;
   };
-  const card = (mo, n) => {
+  const card = (mo, n, open = true, withDeaths = true) => {
     const lead1 = mo.lead_change == null ? null : +(mo.lead0 + mo.lead_change).toFixed(2);
     const leadTxt = (v) => (Math.abs(v) < 0.005 ? "level" : `${v > 0 ? mo.team : mo.foe} +${Math.abs(v).toFixed(2)}`);
     const stand = mo.stand.replace(/, boost in (\d+) s\./, ". Boost in $1 s.");
-    return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}"><details class="rp-card-d" open>
-      <summary><header><span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>
+    return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}"><details class="rp-card-d"${open ? " open" : ""}>
+      <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
         <b>${clock(mo.t)} · Flag: ${esc(mo.scenario)} · ${esc(mo.team)} decides</b> <span class="muted">${esc(mo.team)} ${wp(mo.swing)}</span></header></summary>
       <p class="rp-lead">${esc(mo.event)}</p>
       <dl class="rp-dl">
@@ -93,43 +118,95 @@ export async function renderReport(view, [rid] = []) {
           ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
           ${mo.deaths_n ? `<li>Deaths in window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
           ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
-        <dt>Win chance</dt><dd><b>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})</b>${mo.began != null ? ` <span class="muted">(${mo.began}% at 0:00)</span>` : ""}</dd>
+        <dt>Win chance</dt><dd><b>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})</b>${tv ? ` <span class="muted">at ${clock(mo.t)}, then 180 s on</span>` : ""}${mo.began != null ? ` <span class="muted">(${mo.began}% at 0:00)</span>` : ""}</dd>
+        ${tv ? R3 : ""}
       </dl>
       ${mo.no_second ? `<p class="muted small">${esc(mo.no_second)}</p>` : ""}
       ${mo.second ? `<p class="muted small">${esc(mo.second)}${mo.verdict_second ? ` <b>Second look: ${esc(mo.verdict_second)}.</b>` : ""}</p>` : ""}
-      ${mo.deaths.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${mo.deaths.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
+      ${withDeaths && mo.deaths.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${mo.deaths.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
       ${mo.alts.length ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4>
         <p>${esc(mo.alt_head.replace(/^180 s on, /, "180 s on "))}:</p>
         <ul class="rp-res">${mo.alts.map(([o, v, k]) => `<li>${esc(alt(o))} ${esc(v)} WP (${k} cases)</li>`).join("")}
           ${mo.alt_verdict ? `<li><b>${esc(verdict(mo.alt_verdict))}</b></li>` : ""}
           ${mo.verdict ? `<li>${esc(mo.team)}'s answer: <b>${esc(mo.verdict)}</b>.</li>` : ""}</ul></div>` : `<p class="muted small">${esc(mo.lines[4])}</p>`}
-      ${mk.row(fid(mo), "decision", mo.event)}
+      ${dmk(fid(mo), mo.event)}
     </details></article>`;
   };
 
-  // an account (cases.accounts, round 1): its sentences word for word, the first as its lead; the chance of winning of the team it is told for
-  const ALINE = { spot: "rp-info", price: "muted small", similar: "muted small", tested: "muted small" };
-  const acctHead = (a) => a.kind === "split" ? `${esc(a.by)} splits (${a.size}) · ${esc(a.team)} answers`
-    : a.kind === "push flagger" ? `${esc(a.team)} pushes ${esc(a.foe)}'s flagger` : `${esc(A.tag)} v ${esc(B.tag)}`;
-  const acctChance = (a) => {
-    const ch = a.chance, ks = Object.keys(ch.after).sort((x, y) => x - y);
-    if (!ks.length) return "";
-    const at = a.kind === "opening" ? (k) => clock(+k) : (k) => `${k} s on`;
-    return `<b>${esc(a.team)} ${Math.round(ch.before)}%</b> → ${ks.map((k) => `${at(k)} ${Math.round(ch.after[k])}%`).join(", ")}${a.swing == null ? "" : ` <b>(${wp(a.swing)}${a.kind === "opening" ? ` by ${clock(+ch.read)}` : ", 180 s on"})</b>`}${ch.at_0 != null && a.kind !== "opening" ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`;
+  // an account (cases.accounts, round 1) laid out as a flag card is (his word, 2026-11-30): the spot taken apart into the card's rows, the answer as
+  // the decision, what followed as the result 180 s on, the similar spots as the alternatives. The engine's words are kept; only their order moves.
+  const L = (a, k) => (a.lines.find(([x]) => x === k) || [])[1] || "";
+  const after = (txt) => txt.replace(/^[^:]*?: /, "");                 // a line without its lead-in ("The answer: ...")
+  const morale = (txt) => txt.replace(/^morale \(the eight summed\) /, "").replace(/no death penalty or boost/g, "0%").replace(/ ([-+]\d+)(?=,|$)/g, " $1%").replace(", ", "; ");
+  const spot = (a) => {
+    const parts = after(L(a, "spot")).replace(/\.$/, "").split("; ");
+    const o = { flag: [], fight: "", places: [], morale: "", res: null, pit: "", other: [] };
+    for (const p of parts) {
+      if (/^main fight /.test(p)) o.fight = p.replace(/^main fight /, "");
+      else if (/main team at|'s at /.test(p)) o.places = p.split(/, (?=\w+'s at )/).map((x) => x.replace(/^(\w+)'s at /, "$1's main team at "));
+      else if (/^morale /.test(p)) o.morale = morale(p);
+      else if (/^base res in (\d+) s/.test(p)) o.res = +p.match(/^base res in (\d+) s/)[1];
+      else if (/'s pit: /.test(p)) o.pit = p;
+      else if (/chance of winning/.test(p)) continue;
+      else if (/holds the stand|flags|flag run|stand is empty|level/.test(p)) o.flag.push(p.charAt(0).toUpperCase() + p.slice(1));
+      else o.other.push(p);
+    }
+    return o;
   };
-  const acctCard = (a, n) => {
-    const [first, ...more] = a.lines;
-    const col = a.kind === "opening" ? MOMENT : C[a.by || a.team];
-    return `<article class="rp-card" id="rp-a-${a.t}-${esc(a.by || a.team)}" style="border-left-color:${col}"><details class="rp-card-d" open>
-      <summary><header><span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>
+  const results = (a) => after(L(a, "followed")).replace(/\.$/, "").split("; ").filter((x) => !/chance of winning/.test(x)).map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+  const similar = (a) => {
+    const t = L(a, "similar"); if (!t) return null;
+    const m = t.match(/^Similar spots \(([^)]*)\), (.*?): (.*?): (the data favours .*?|no clear difference.*?)(?: over the next best)?\. (\w+) answered with "([^"]+)": (.*?)\.?$/);
+    if (!m) return { raw: t };
+    return { what: m[1], head: m[2], alts: m[3].split("; ").map((x) => x.match(/^(.*) ([-+][\d.]+) \((\d+) cases\)$/)).filter(Boolean).map((x) => [x[1], x[2], x[3]]),
+      verdict: m[4], who: m[5], answer: m[6], word: m[7] };
+  };
+  const acctHead = (a) => a.kind === "split" ? `${esc(a.by)} splits (${a.size}) · ${esc(a.team)} answers`
+    : a.kind === "push flagger" ? `${esc(a.team)} decides` : `${esc(A.tag)} v ${esc(B.tag)}`;
+  const acctCard = (a, n, open = true, withDeaths = true) => {
+    const col = a.kind === "opening" ? MOMENT : C[a.team];
+    const o = a.kind === "opening" ? null : spot(a);
+    const ch = a.chance, aft = a.swing == null ? null : Math.round((ch.before + a.swing) * 10) / 10;
+    const sim = a.kind === "split" ? similar(a) : null;
+    const dl = [];
+    if (o) {
+      dl.push(["Flag situation", `${[...o.flag, ...o.other].map(esc).join("; ")}.`]);
+      dl.push(["Main fight", `${esc(o.fight)}${o.places.length ? "<br>" + o.places.map(esc).join("<br>") : ""}`]);
+      if (o.morale) dl.push(["Morale", esc(o.morale)]);
+      if (o.res != null) dl.push(["Base res", `in ${o.res} s`]);
+      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
+    }
+    if (a.kind === "split") {
+      dl.push(["Decision", `<b>${esc(after(L(a, "answer")))}</b>`]);
+      dl.push(["The split", esc(after(L(a, "split")))]);
+      if (L(a, "trade")) dl.push(["Trade, 180 s on", esc(after(L(a, "trade")))]);
+    } else if (a.kind === "push flagger") {
+      dl.push(["Decision", `<b>${esc(a.by)} pushes ${esc(foe(a.by))}'s flagger (${esc(a.flagger)}, ${esc(a.flagger_was || "carrying")}) with ${a.pushers.length} (${a.pushers.map(esc).join(", ")})</b>`]);
+      dl.push([`${esc(foe(a.by))}'s answer`, a.helped && a.helped.length ? `sends help (${a.helped.map(esc).join(", ")})` : "no help sent"]);
+      dl.push(["The flag", esc(after(L(a, "flag")))]);
+    } else {
+      dl.push(["What stood after", `<ul class="rp-res">${L(a, "stood").replace(/^What stood after it\. /, "").replace(/\.$/, "").split(/\. (?=At \d)/).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
+    }
+    if (o) dl.push(["Result, 180 s on", `<ul class="rp-res">${results(a).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
+    dl.push(["Win chance", a.kind === "opening" ? esc(L(a, "chance")) : aft == null ? "not read" : `<b>${esc(a.team)} ${Math.round(ch.before)}% to ${Math.round(aft)}% (${wp(a.swing)})</b>${tv ? ` <span class="muted">at ${clock(a.t)}, then 180 s on</span>` : ""}${ch.at_0 != null ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`]);
+    const dz = a.deaths.filter((i) => r.deaths[i].with == null);
+    const alts = sim && sim.alts ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4><p>${esc(sim.head)} (${esc(sim.what)}):</p>
+        <ul class="rp-res">${sim.alts.map(([x, v, k]) => `<li>${esc(alt(x))} ${esc(v)} WP (${k} cases)</li>`).join("")}<li><b>${esc(verdict(sim.verdict))}</b></li>
+        <li>${esc(sim.who)}'s answer, "${esc(sim.answer)}": <b>${esc(sim.word)}</b>.</li></ul>${L(a, "tested") ? `<p class="muted small">${esc(L(a, "tested"))}</p>` : ""}</div>`
+      : sim ? `<p class="muted small">${esc(sim.raw)}</p>`
+      : a.kind === "push flagger" ? `<p class="muted small">No similar spots are read for a push on a flagger yet.</p>` : "";
+    return `<article class="rp-card" id="rp-a-${a.t}-${esc(a.by || a.team)}" style="border-left-color:${col}"><details class="rp-card-d"${open ? " open" : ""}>
+      <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
         <b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b> ${a.swing == null ? "" : `<span class="muted">${esc(a.team)} ${wp(a.swing)}</span>`}</header></summary>
-      <p class="rp-lead">${esc(first[1])}</p>
-      ${more.map(([k, l]) => `<p class="${ALINE[k] || ""}">${esc(l)}</p>`).join("")}
-      ${a.kind === "opening" ? "" : `<dl class="rp-dl"><dt>Win chance</dt><dd>${acctChance(a)}</dd></dl>`}
-      ${a.deaths.filter((i) => r.deaths[i].with == null).length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${a.deaths.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
-      ${mk.row(aid(a), "decision", first[1])}
+      <p class="rp-lead">${esc(L(a, "head"))}</p>
+      <dl class="rp-dl">${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${tv && a.kind !== "opening" ? R3 : ""}</dl>
+      ${withDeaths && dz.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${dz.map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
+      ${alts}
+      ${dmk(aid(a), a.lines[0][1])}
     </details></article>`;
   };
+  // in the other team's column: one line pointing to the account (the split sent against them, the push on their flagger)
+  const pointer = (a) => `<p class="muted rp-ptr"><b>${clock(a.t)}</b> ${esc(KIND[a.kind])}: ${esc(L(a, "head").split(". ")[0])}. <a href="#" data-go-to="rp-a-${a.t}-${esc(a.by || a.team)}">The account is under ${esc(a.team)}'s</a>.</p>`;
   const elId = (x) => (x.lines && !x.event ? `rp-a-${x.t}-${x.by || x.team}` : `rp-m-${x.t}`);
 
   // the hall: gvg.report's walkable outline, the key moments where the deciding team stood, the deaths where they fell
@@ -139,7 +216,7 @@ export async function renderReport(view, [rid] = []) {
     const traps = typeof outline.traps === "string" ? JSON.parse(outline.traps) : outline.traps;
     const pad = 300, Y = (y) => -y, R = (x1 - x0) / 90;
     const d = traps.map(([a, b, yt, c, e, yb]) => `M${a} ${Y(yt)}L${b} ${Y(yt)}L${e} ${Y(yb)}L${c} ${Y(yb)}Z`).join("");
-    const dot = (dd, i) => { if (!dd.at) return ""; const [x, y] = dd.at, col = C[dd.team]; return `<g class="rp-go" data-go="rp-d-${i}"><circle cx="${x}" cy="${Y(y)}" r="${R * 1.4}" fill="transparent"/><title>${clock(dd.t)} ${esc(dd.team)}'s ${esc(dd.who)} dies</title>
+    const dot = (dd, i) => { if (!dd.at || !mine(dd.team)) return ""; const [x, y] = dd.at, col = C[dd.team]; return `<g class="rp-go" data-go="rp-d-${i}"><circle cx="${x}" cy="${Y(y)}" r="${R * 1.4}" fill="transparent"/><title>${clock(dd.t)} ${esc(dd.team)}'s ${esc(dd.who)} dies</title>
       <path d="M${x - R} ${Y(y) - R}L${x + R} ${Y(y) + R}M${x + R} ${Y(y) - R}L${x - R} ${Y(y) + R}" stroke="${col}" stroke-width="${R * 0.45}"/></g>`; };
     const mk = (mo, i) => mo.at ? `<g class="rp-go" data-go="${esc(elId(mo))}"><title>${clock(mo.t)}: ${esc(mo.event || mo.lines[0][1])}</title><circle cx="${mo.at[0]}" cy="${Y(mo.at[1])}" r="${R * 1.7}" fill="#fff" stroke="${MOMENT}" stroke-width="${R * 0.4}"/>
       <text x="${mo.at[0]}" y="${Y(mo.at[1]) + R * 0.75}" text-anchor="middle" font-size="${R * 2.1}" fill="${MOMENT}" font-weight="600">${i + 1}</text></g>` : "";
@@ -164,30 +241,154 @@ export async function renderReport(view, [rid] = []) {
       <text x="${L0 - 6}" y="${Y(100) + 10}" text-anchor="end" class="rp-ax" style="fill:${C[A.tag]}">${esc(A.tag)}</text>
       <text x="${L0 - 6}" y="${Y(0)}" text-anchor="end" class="rp-ax" style="fill:${C[B.tag]}">${esc(B.tag)}</text>
       <polyline points="${pts.map(([t, v]) => `${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#111" stroke-width="2"/>
-      ${r.deaths.map((d, i) => `<line class="rp-go" data-go="rp-d-${i}" x1="${X(d.t)}" x2="${X(d.t)}" y1="${Y(0) - 7}" y2="${Y(0)}" stroke="${C[d.team]}" stroke-width="2"><title>${clock(d.t)} ${esc(d.team)}'s ${esc(d.who)} dies</title></line>`).join("")}
+      ${r.deaths.map((d, i) => !mine(d.team) ? "" : `<line class="rp-go" data-go="rp-d-${i}" x1="${X(d.t)}" x2="${X(d.t)}" y1="${Y(0) - 7}" y2="${Y(0)}" stroke="${C[d.team]}" stroke-width="2"><title>${clock(d.t)} ${esc(d.team)}'s ${esc(d.who)} dies</title></line>`).join("")}
       ${key.filter((m) => m.a_before != null).map((m) => `<g class="rp-go" data-go="${esc(elId(m))}"><circle cx="${X(m.t)}" cy="${Y(m.a_before)}" r="10" fill="#fff" stroke="${MOMENT}" stroke-width="2"/>
         <text x="${X(m.t)}" y="${Y(m.a_before) + 4}" text-anchor="middle" class="rp-ax" style="fill:${MOMENT};font-weight:600">${key.indexOf(m) + 1}</text></g>`).join("")}</svg>`;
   };
 
+  // round 2's execution entries (export.py round2, from execution.flag_saves; R-910, R-922, R-941, R-942): one entry for each flag run and each team,
+  // the fields laid out in plain words until the Sentences lane writes the entries' words (cases.py). A fault red, good play green, what applied grey;
+  // a count (R-942: a spell at the runner that was not interrupted, not a fault) goes to Figures.
+  const by1 = (b) => (b || []).join(" or ");
+  const sec = (v) => `${(+v).toFixed(1).replace(/\.0$/, "")} s`;
+  const cost = (x) => (x.cost_s ? ` Cost: ${sec(x.cost_s)} of flag time.` : "");
+  const chances = (x) => (x.chances || []).length ? ` Ready to stop it: ${x.chances.map((c) => `${c.by} (${c.skills.join(", ")}${c.at != null ? `, from ${c.at < 0 ? "before" : `+${sec(c.at)}`}` : ""})`).join("; ")}.` : "";
+  const exLine = (x, runner) => {
+    const who = x.who === runner ? "the runner" : `${x.who}`;
+    const of = `${foe(x.team)} ${x.of}`;                // `of` is a player of the other team than the runner's, named by his role
+    switch (x.kind) {
+      case "not interrupted": return `${of}'s ${x.skill} (${x.what === "spell" ? "a spell" : `a ${x.what}`}) at ${who} was not interrupted; ready: ${by1(x.by)}${x.self ? " (his own among them)" : ""}.${cost(x)}`;
+      case "slowed": {
+        const off = x.removed ? `taken off by ${x.removed.by}'s ${x.removed.skill} after ${sec(x.removed.at)}` : x.ran_out ? "ran out, not taken off" : "not taken off";
+        const late = x.slower_pct != null ? ` The wait from the first chance was ${sec(x.wait_s)}, ${x.slower_pct > 0 ? `${x.slower_pct}% slower` : `${-x.slower_pct}% quicker`} than usual${x.late ? ": late (R-941)" : ""}.` : "";
+        return `${who.charAt(0).toUpperCase() + who.slice(1)} was ${x.what} by ${by1(x.by)}'s ${x.skill}${x.archer ? " (an archer)" : ""}, ${sec(x.s)}: ${off}.${late}${chances(x)}${cost(x)}`;
+      }
+      case "knocked down": return `${who.charAt(0).toUpperCase() + who.slice(1)} was knocked down by ${by1(x.by)}'s ${x.skill}${x.instant ? " (no cast to answer)" : ""}.${chances(x)}${(x.out_of_reach || []).length ? ` Out of reach: ${x.out_of_reach.join(", ")}.` : ""}${cost(x)}`;
+      case "interrupted": return `${by1(x.by)} interrupted ${of}'s ${x.skill}${x.what ? ` (${x.what === "pusher" ? "on the pusher" : `a ${x.what}`})` : ""}${x.self ? ", the runner himself" : ""}.`;
+      case "prevented": return `${by1(x.by)} stopped ${of}'s ${x.skill}.`;
+      case "prot ahead": return `Prots ahead of the damage on ${who}: ${(x.skills || []).join(", ")} (${by1(x.by)}), ${x.dmg} damage taken.`;
+      case "removed": return `${x.what} taken off ${who} by ${by1(x.by)} in ${sec(x.s)}.`;
+      case "snare landed": return `${by1(x.by)}'s ${x.skill} landed on ${who}.${cost(x)}`;
+      case "knockdown landed": return `${by1(x.by)}'s ${x.skill} knocked ${who} down.${cost(x)}`;
+      case "interrupt landed": return `${by1(x.by)} interrupted ${who}'s ${x.skill}.`;
+      default: throw new Error(`a round 2 row of kind "${x.kind}" the page does not know`);      // fail loudly (R-460)
+    }
+  };
+  const SIDECLS = { fault: "rp-miss", good: "rp-ok", "their good": "rp-ok", context: "rp-info" };
+  const exHead = (e) => e.kind === "flag run" ? `${e.team}'s flag run (${e.runner})` : `On ${e.runner_team}'s flag run (${e.runner})`;
+  const exEntry = (e) => {
+    const rows = e.rows.filter((x) => x.side !== "count");
+    const nf = rows.filter((x) => x.side === "fault").length, ng = rows.filter((x) => x.side === "good" || x.side === "their good").length;
+    const lines = rows.map((x) => [x, exLine(x, e.runner)]);
+    const text = `${exHead(e)}: ${lines.map(([x, l]) => `${clock(x.t)} ${l}`).join(" ")}`;
+    return `<li id="tr-${esc(e.id)}"><details><summary><b>${clock(e.t)}–${clock(e.t1)}</b> ${esc(exHead(e))}
+        ${nf ? `<span class="rp-fault">${nf} fault${nf > 1 ? "s" : ""}</span>` : ""} ${ng ? `<span class="rp-okb">${ng} good</span>` : ""}${!nf && !ng ? `<span class="muted">nothing to say</span>` : ""}
+        <span data-badge="${esc(e.id)}">${mk.badge(e.id)}</span></summary>
+      <div class="rp-break">${lines.map(([x, l]) => `<p class="${SIDECLS[x.side]}"><b>${clock(x.t)}</b> ${esc(l)}${x.died ? ` <span class="muted">(${esc(x.who)} died on this run)</span>` : ""}</p>`).join("")}
+        ${mk.row(e.id, "execution", text)}</div></details></li>`;
+  };
+  // an entry's figures: what was counted (no verdict), for the team whose entry it is
+  const exFigs = (e) => {
+    const f = [], R_ = e.rows;
+    const n = (k, side) => R_.filter((x) => x.kind === k && (!side || x.side === side));
+    const cnt = R_.filter((x) => x.side === "count");
+    if (e.kind === "flag run") {
+      const sl = R_.filter((x) => x.kind === "slowed"), kd = n("knocked down");
+      if (sl.length) f.push(`Slowed ${sl.length} time${sl.length > 1 ? "s" : ""}, ${sec(sl.reduce((a, x) => a + (x.s || 0), 0))} in all; ${sl.filter((x) => x.removed).length || "none"} taken off${sl.some((x) => x.late) ? `, ${sl.filter((x) => x.late).length} of them late (R-941)` : ""}`);
+      if (kd.length) f.push(`Knocked down ${kd.length} time${kd.length > 1 ? "s" : ""}`);
+      if (cnt.length) f.push(`Spells at the runner not interrupted (counted, not faults; R-942): ${cnt.length} (${[...new Set(cnt.map((x) => x.skill))].join(", ")})`);
+      const lost = R_.filter((x) => x.side !== "their good").reduce((a, x) => a + (x.side === "fault" ? x.cost_s || 0 : 0), 0);
+      if (lost) f.push(`Flag time lost to the faults: ${sec(lost)}`);
+    } else {
+      const sn = n("snare landed"), kn = n("knockdown landed"), it = n("interrupt landed");
+      const parts = [sn.length && `${sn.length} snare${sn.length > 1 ? "s" : ""}`, kn.length && `${kn.length} knockdown${kn.length > 1 ? "s" : ""}`, it.length && `${it.length} interrupt${it.length > 1 ? "s" : ""}`].filter(Boolean);
+      if (parts.length) f.push(`Landed on the runner: ${parts.join(", ")}; ${sec(R_.reduce((a, x) => a + (x.cost_s || 0), 0))} of his flag time`);
+    }
+    return f.length ? `<li><b>${clock(e.t)}–${clock(e.t1)}</b> ${esc(exHead(e))}: ${f.map(esc).join(". ")}.</li>` : "";
+  };
+  const otherLine = (m) => `<p><b>${clock(m.t)}</b> <span class="muted">${esc(KIND[m.kind] || m.kind)}:</span> ${esc(m.reads)}</p>${dmk(oid(m), m.reads)}`;
+  const restFlag = (m) => `<p><b>${clock(m.t)}</b> <span class="muted">Flag:</span> ${esc(m.event)} <span class="muted">${esc(m.team)} ${m.chance[0]}% to ${m.chance[1]}%</span></p>${dmk(fid(m), m.event)}`;
+  const restAcct = (a) => `<p><b>${clock(a.t)}</b> <span class="muted">${esc(KIND[a.kind] || a.kind)}:</span> ${esc(L(a, "head"))} <span class="muted">${a.swing == null ? "" : `${esc(a.team)} ${Math.round(a.chance.before)}% to ${Math.round(a.chance.before + a.swing)}%`}</span></p>${dmk(aid(a), a.lines[0][1])}`;
+  const owner = (x) => (x.event ? x.team : x.kind === "opening" ? "both" : x.team);
+  const pointsTo = (x) => !x.event && x.kind !== "opening" ? foe(x.team) : null;      // the column that gets a pointer line to an account
+  const byTime = (xs) => xs.sort((x, y) => x[0] - y[0]).map((x) => x[1]).join("");
+  const part = (name, html) => (html ? `<h5>${name}</h5>${html}` : "");
+  const head = (t) => `<h4 style="color:${C[t]}">${named(t === A.tag ? A : B)}</h4>`;
+
+  // key moments: the key cards of each team in its own column (both teams side by side), then its deaths outside them and its other moments
+  const keyView = (key, keyNo) => {
+    const opening = key.find((x) => owner(x) === "both");
+    const col = (t) => {
+      const cards = key.filter((x) => owner(x) === t).map((x) => [x.t, x.event ? card(x, keyNo.get(x)) : acctCard(x, keyNo.get(x))]);
+      const ptrs = key.filter((x) => pointsTo(x) === t).map((x) => [x.t, pointer(x)]);
+      const inKey = new Set(key.flatMap((m) => m.deaths));
+      const lone = r.deaths.map((_, i) => i).filter((i) => !inKey.has(i) && r.deaths[i].with == null && r.deaths[i].team === t);
+      const rest = [...r.moments.filter((m) => m.team === t && !keyNo.has(m)).map((m) => [m.t, restFlag(m)]),
+        ...accts.filter((a) => owner(a) === t && !keyNo.has(a)).map((a) => [a.t, restAcct(a)]),
+        ...r.other_moments.filter((m) => ownerLine(m) === t).map((m) => [m.t, otherLine(m)])];
+      return `<div class="tr-col" style="border-top-color:${C[t]}">${head(t)}
+        ${team && opening ? acctCard(opening, keyNo.get(opening)) : ""}
+        ${cards.length + ptrs.length ? byTime([...cards, ...ptrs]) : `<p class="muted small">No decision of ${esc(t)}'s moved the win chance by ${cut} WP or more.</p>`}
+        ${lone.length ? `<details class="rp-lone-d"${loneOpen ? " open" : ""}><summary><h3 class="rp-h">Deaths outside the key moments <span class="muted">(${lone.length})</span></h3></summary><ul class="rp-deaths">${lone.map((i) => death(r.deaths[i], i)).join("")}</ul></details>` : ""}
+        ${rest.length ? `<details class="rp-rest"><summary>Other moments (${rest.length})</summary>${byTime(rest)}</details>` : ""}</div>`;
+    };
+    return `${opening && !team ? acctCard(opening, keyNo.get(opening)) : ""}
+      <div class="tr-cols${team ? " tr-one" : ""}">${(team ? [team] : [A.tag, B.tag]).map(col).join("")}</div>`;
+  };
+
+  // the two-minute cycles: each cycle's tally, then each team's decisions, execution and figures, in time order, in the report's own form
+  const cycleView = (keyNo) => { tv = true; try { return cycleHtml(keyNo); } finally { tv = false; } };
+  const cycleHtml = (keyNo) => {
+    const cyc = tr?.cycles || Array.from({ length: Math.ceil(r.dur / CYCLE) }, (_, i) => ({ from: i * CYCLE, to: Math.min((i + 1) * CYCLE, r.dur), res: (i + 1) * CYCLE < r.dur ? (i + 1) * CYCLE : null, tally: null }));
+    const last = cyc[cyc.length - 1];
+    const inC = (c, t) => t >= c.from && (t < c.to || c === last);
+    const tags = team ? [team] : [A.tag, B.tag];
+    const val = (c, u, t) => { const v = c.tally?.[t]?.[u[0]]; return v == null ? `<span class="muted" title="not in this match's record">–</span>` : u[3](v); };
+    const lead = (c, u) => { const a = c.tally?.[A.tag]?.[u[0]], b = c.tally?.[B.tag]?.[u[0]]; return a == null || b == null || a === b ? "" : a > b ? A.tag : B.tag; };
+    const glance = cyc[0].tally ? `<div class="tr-wrap"><table class="tr-glance"><thead><tr><th></th>${cyc.map((c, i) => `<th><a href="#" data-cy="${i}">${clock(c.from)}</a></th>`).join("")}</tr></thead>
+      <tbody>${UNITS.map((u) => `<tr><th title="${esc(u[2])}">${esc(u[1])}</th>${cyc.map((c) => {
+        if (u[0] === "flag_s" && !team) { const a = c.tally[A.tag].flag_s, b = c.tally[B.tag].flag_s, w = c.to - c.from;
+          return `<td><div class="tr-bar" title="${esc(A.tag)} ${a} s, ${esc(B.tag)} ${b} s"><i style="width:${(100 * a) / w}%;background:${C[A.tag]}"></i><i style="width:${(100 * b) / w}%;background:${C[B.tag]}"></i></div></td>`; }
+        return `<td>${tags.map((t) => `<span style="color:${C[t]}">${val(c, u, t)}</span>`).join(` <span class="muted">·</span> `)}</td>`;
+      }).join("")}</tr>`).join("")}</tbody></table></div>`
+      : `<p class="muted small">The two-minute tallies are not in this match's report yet (the exporter writes them from round 2 on); the moments below are grouped by cycle.</p>`;
+    const cardOf = (x) => (x.event ? card(x, keyNo.get(x), keyNo.has(x), false) : acctCard(x, keyNo.get(x), keyNo.has(x), false));
+    const column = (c, t) => {
+      const dec = [...r.moments.filter((m) => m.team === t && inC(c, m.t)).map((m) => [m.t, cardOf(m)]),
+        ...accts.filter((a) => (owner(a) === t || (team && owner(a) === "both")) && inC(c, a.t)).map((a) => [a.t, cardOf(a)]),
+        ...accts.filter((a) => pointsTo(a) === t && inC(c, a.t)).map((a) => [a.t, pointer(a)]),
+        ...r.other_moments.filter((m) => ownerLine(m) === t && inC(c, m.t)).map((m) => [m.t, otherLine(m)])];
+      const ent = (tr?.execution || []).filter((e) => e.team === t && inC(c, e.t));
+      const exe = [...r.deaths.map((d, i) => [d, i]).filter(([d]) => d.team === t && d.with == null && inC(c, d.t)).map(([d, i]) => [d.t, death(d, i)]),
+        ...ent.filter((e) => e.rows.some((x) => x.side !== "count")).map((e) => [e.t, exEntry(e)])];
+      const figs = ent.map((e) => [e.t, exFigs(e)]).filter((x) => x[1]);
+      return `<div class="tr-col" style="border-top-color:${C[t]}">${head(t)}
+        ${part("Decisions", byTime(dec))}${part("Execution", exe.length ? `<ul class="rp-deaths">${byTime(exe)}</ul>` : "")}${part("Figures", figs.length ? `<ul class="rp-deaths">${byTime(figs)}</ul>` : "")}
+        ${dec.length + exe.length + figs.length ? "" : `<p class="muted small">Nothing called or read for ${esc(t)} in these two minutes.</p>`}</div>`;
+    };
+    const note = `<p class="muted small tr-note rp-work-only">The team report, round 2. The decisions are in round 1's form and are not for marking this round: round 3 rewrites them (the result at the call's measured time, against the usual result of the same call). Mark the Execution entries and what is missing.
+      ${tr?.execution == null ? " Round 2's execution entries are not in this report (made before round 2's reading)." : tr.from ? ` Round 2's entries here come from the Reading lane's branch (${esc(tr.from)}), not from a full run; the words are laid out from the engine's fields until the Sentences lane writes them.` : ""}</p>`;
+    return `${note}${glance}${cyc.map((c, i) => {
+      const opening = team ? null : accts.find((a) => owner(a) === "both" && inC(c, a.t));
+      return `<section class="tr-cycle" id="tr-cy-${i}">
+      <header><h3>${clock(c.from)}–${clock(c.to)}</h3><span class="muted">${c.res ? `base res at ${clock(c.res)}` : "to the end"}</span></header>
+      <div class="tr-body">${c.tally ? `<table class="tr-tally"><tr><th></th>${tags.map((t) => `<th style="color:${C[t]}">${esc(t)}</th>`).join("")}</tr>
+        ${UNITS.map((u) => `<tr><td title="${esc(u[2])}">${esc(u[1])}</td>${tags.map((t) => `<td${!team && lead(c, u) === t ? ' class="tr-lead"' : ""}>${val(c, u, t)}</td>`).join("")}</tr>`).join("")}</table>` : "<div></div>"}
+        <div>${opening ? cardOf(opening) : ""}<div class="tr-cols${team ? " tr-one" : ""}">${tags.map((t) => column(c, t)).join("")}</div></div></div></section>`;
+    }).join("")}`;
+  };
+
   const draw = () => {
     const isKey = (x) => (x.kind === "opening" && x.lines) || (x.swing != null && Math.abs(x.swing) >= cut);   // the opening always, one a match
-    const key = [...r.moments, ...accts].filter(isKey).sort((a, b) => a.t - b.t || (a.event ? 1 : 0) - (b.event ? 1 : 0));
-    const rest = r.moments.filter((m) => !isKey(m));
-    const restA = accts.filter((a) => !isKey(a));
-    const inKey = new Set(key.flatMap((m) => m.deaths));      // a flag card's or an account's window
-    const lone = r.deaths.map((_, i) => i).filter((i) => !inKey.has(i) && r.deaths[i].with == null);
+    const key = [...r.moments, ...accts].filter((x) => isKey(x) && (owner(x) === "both" || mine(owner(x)))).sort((a, b) => a.t - b.t || (a.event ? 1 : 0) - (b.event ? 1 : 0));
+    const keyNo = new Map(key.map((m, i) => [m, i + 1]));
     view.querySelector("#rp-chart").innerHTML = chart(key);
     view.querySelector("#rp-map").innerHTML = hall(key);
     view.querySelector("#rp-cutv").textContent = `${cut} WP`;
     view.querySelector("#rp-cutv2").textContent = `${cut} WP`;
-    view.querySelector("#rp-key").innerHTML = key.length ? key.map((m, i) => (m.event ? card(m, i + 1) : acctCard(m, i + 1))).join("") : `<p class="muted">No flag decision, split or push on a flagger moved the win chance by ${cut} WP or more.</p>`;
-    view.querySelector("#rp-lone").innerHTML = lone.length ? `<details class="rp-lone-d"${loneOpen ? " open" : ""}><summary><h3 class="rp-h">Deaths outside the key moments <span class="muted">(${lone.length})</span></h3></summary><ul class="rp-deaths">${lone.map((i) => death(r.deaths[i], i)).join("")}</ul></details>` : "";
-    const restAll = [...rest.map((m) => ({ t: m.t, html: `<p><b>${clock(m.t)}</b> <span class="muted">Flag:</span> ${esc(m.event)} <span class="muted">${esc(m.team)} ${m.chance[0]}% to ${m.chance[1]}%</span></p>${mk.row(fid(m), "decision", m.event)}` })),
-      ...restA.map((a) => ({ t: a.t, html: `<details class="rp-acct-d"><summary><b>${clock(a.t)}</b> <span class="muted">${esc(KIND[a.kind] || a.kind)}:</span> ${esc(a.lines[0][1])} <span class="muted">${a.swing == null ? "" : `${esc(a.team)} ${Math.round(a.chance.before)}% to ${Math.round(a.chance.before + a.swing)}%`}</span></summary>
-        <div class="rp-break">${a.lines.slice(1).map(([k, l]) => `<p class="${ALINE[k] || ""}">${esc(l)}</p>`).join("")}<p><span class="muted">Win chance:</span> ${acctChance(a)}</p></div></details>${mk.row(aid(a), "decision", a.lines[0][1])}` }))].sort((x, y) => x.t - y.t);
-    view.querySelector("#rp-rest").innerHTML = `<summary>Other moments (${restAll.length + r.other_moments.length})</summary>
-      ${restAll.map((x) => x.html).join("")}
-      ${r.other_moments.map((m) => `<p><b>${clock(m.t)}</b> <span class="muted">${esc(KIND[m.kind] || m.kind)}:</span> ${esc(m.reads)}</p>${mk.row(oid(m), "decision", m.reads)}`).join("")}`;
+    view.querySelectorAll("[data-team]").forEach((b) => b.classList.toggle("primary", b.dataset.team === team));
+    view.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("primary", b.dataset.mode === mode));
+    view.querySelector("#rp-key").innerHTML = mode === "key" ? keyView(key, keyNo) : cycleView(keyNo);
     view.querySelector("#rp-mk-head").innerHTML = mk.head();
     view.querySelector("#rp-mk-foot").innerHTML = mk.foot();
     mk.refresh(view);
@@ -201,6 +402,9 @@ export async function renderReport(view, [rid] = []) {
       <p class="lede">${named(A)} v ${named(B)} · ${esc(r.map)} · ${esc(r.occ || "")} · ${esc(r.date)} · ${clock(r.dur)} ·
         <a href="https://gvg.report/report/${esc(r.rid)}" target="_blank" rel="noopener">GvG Report</a></p></div>
       <span class="rp-result">${esc(r.result)}</span></div>
+    <div class="rp-toggles rp-noprint">
+      <div class="rp-seg" role="group" aria-label="Team">${[A.tag, B.tag].map((t) => `<button class="btn small" data-team="${esc(t)}">${esc(t)}</button>`).join("")}<button class="btn small" data-team="">Both</button></div>
+      <div class="rp-seg" role="group" aria-label="View"><button class="btn small" data-mode="cycles">2-minute cycles</button><button class="btn small" data-mode="key">Key moments</button></div></div>
     <div id="rp-mk-head"></div>
     <div class="rp-top">
     <div class="rp-metrics">
@@ -216,8 +420,6 @@ export async function renderReport(view, [rid] = []) {
       <div><h3 class="rp-h">${esc(r.map)}</h3><div id="rp-map"></div></div></div>
     </div>
     <div id="rp-key"></div>
-    <div id="rp-lone"></div>
-    <details id="rp-rest" class="rp-rest"></details>
     <div id="rp-mk-foot"></div>
     <p class="muted small rp-work-only">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives and a split's similar spots are readings, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
   view.querySelector("#rp-cutr").addEventListener("input", (e) => { cut = +e.target.value; draw(); });
@@ -225,7 +427,14 @@ export async function renderReport(view, [rid] = []) {
   const leave = () => { body.classList.remove("rp-clean"); window.removeEventListener("hashchange", leave); };
   view.querySelector("#rp-clean").onclick = () => { body.classList.add("rp-clean"); window.addEventListener("hashchange", leave); scrollTo({ top: 0 }); };
   view.querySelector("#rp-back").onclick = leave;
-  view.querySelector("#rp-lone").addEventListener("toggle", (e) => { if (e.target.classList?.contains("rp-lone-d")) loneOpen = e.target.open; }, true);
+  view.querySelector("#rp-key").addEventListener("toggle", (e) => { if (e.target.classList?.contains("rp-lone-d")) loneOpen = e.target.open; }, true);
+  view.querySelectorAll("[data-team]").forEach((b) => b.addEventListener("click", () => { team = b.dataset.team; draw(); }));
+  view.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; draw(); }));
+  view.querySelector("#rp-key").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-cy]"), g = e.target.closest("[data-go-to]");
+    if (a) { e.preventDefault(); document.getElementById(`tr-cy-${a.dataset.cy}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (g) { e.preventDefault(); const el = document.getElementById(g.dataset.goTo); if (el) { el.querySelector("details")?.setAttribute("open", ""); el.scrollIntoView({ behavior: "smooth", block: "center" }); } }
+  });
   view.querySelector("#rp-print").onclick = () => window.print();
   // frozen: in the clean view nothing opens or closes, and the chart and map do not jump to a moment
   view.addEventListener("click", (e) => {
