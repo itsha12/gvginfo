@@ -8,7 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Item 1 and his marks (2) he has put off (1 December). His answers of 1 December on hold v RACK 3:04 and the 2:11
+Items 1, 2 and 3 he has put off (1 December, late). His answers of 1 December on hold v RACK 3:04 and the 2:11
 removal are filed (R-960, R-961) and built.
 - **1. Isle of Meditation's top obelisk is capped far more often than the 2 in 80 he was given.** By his definition
   (a flag put down at the obelisk, a new flag at the spawn, no pickup between) the engine reads 84 caps in 61 of 130
@@ -32,7 +32,10 @@ removal are filed (R-960, R-961) and built.
   `winmodel-series`.
 - **3. A look at round 2's team report**, on the site since 1 December (main 4a183e9; the match report's
   "2-minute cycles" view, decision lines in round 1's form and not for marking): Men v RACK, RACK's run 0:57 to
-  3:53, and One v Crew 4:21; detail in OPUS.md. Also his to delete: `report-by-team`, superseded by it.
+  3:53, and One v Crew 4:21; detail in OPUS.md. `report-by-team` deleted at his word (1 December, late).
+- **His word to Reading (1 December, late), with his go for the price review first:** "We are trying to improve the
+  win model price so that it beats the stand in." The price review (Next 2) goes ahead of Phase B (Next 1); its
+  session is started from the desktop app (not over Remote Control).
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. Then `docs/WORKFLOW.md`,
