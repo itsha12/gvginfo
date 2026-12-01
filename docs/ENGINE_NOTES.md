@@ -1090,6 +1090,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   At `round1-fix`'s engine (run 46575386468, branch `read-check`) all 491 fetched matches read to the end of every step, none with a hall the
   engine does not read. What it cannot see: the steps that are not one match's own (`tables`' fight state and win-model tables, `prepare`,
   `part`, `finish`, the reports on the whole plays file), whose memory and time grow with the number of matches.
+- **The two faults below, 2026-12-01 (notes 44, round 2, "His answers on step 1 ... and the two faults"):** (ii) is fixed on `round2-reading`
+  (fa3aca7; 291 plays move, in the lead beside a position alone). (i) is built on `round2-second-runner` and not landed: it meets two rows he
+  graded Classic (hold v RACK 3:04, Men v hold 10:12) and waits on his word and a rebuild; it moves 179 plays as built, not 18.
 - **Reading faults that wait for round 2 (from the check on Men v RACK 0:51, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map;
   moved here from the handoff).** He amended his Classic row f1-45cf-4 to a RACK double run told from 0:32 (an open check in the review key).
   (i) A second runner who stops short of his spawn has neither a set-off nor a wait in `run_starts` (RACK's Mes/A turns back at 0:32 and fights

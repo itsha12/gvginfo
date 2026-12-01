@@ -1,5 +1,5 @@
 {
- "about": "Round 2, step 1: the rows of `flag_saves` for one run, as the engine wrote them (Men v RACK 45cf6756, RACK's Mes/A from 0:57 to 3:53). In the plays file they are flag_cost[<report id>].flag_saves, and each execution record names the rows inside its play as places in that list: execution[<play id>].saves = {own, their}. Times are seconds of match time. A sample for the Sentences and Report lanes; nothing reads this file.",
+ "about": "Round 2, step 1: the rows of `flag_saves` for one run, as the engine wrote them (Men v RACK 45cf6756, RACK's Mes/A from 0:57 to 3:53). In the plays file they are flag_cost[<report id>].flag_saves, and each execution record names the rows inside its play as places in that list: execution[<play id>].saves = {own, their}. Times are seconds of match time. Written again 2026-12-01 with R-941 (a removal late against the usual wait: `late`, `slower_pct`) and R-942 (a spell not interrupted is a `count`, not a fault). A sample for the Sentences and Report lanes; nothing reads this file.",
  "match": "45cf6756-afc8-51fa-ade0-162d7450be1c",
  "rows": [
   {
@@ -67,7 +67,9 @@
    ],
    "cost_s": 1.4,
    "after_s": 1.4,
-   "wait_s": 1.4
+   "wait_s": 1.4,
+   "slower_pct": -33,
+   "late": false
   },
   {
    "t": 72.0,
@@ -141,7 +143,7 @@
     57.7,
     233.2
    ],
-   "side": "context",
+   "side": "fault",
    "kind": "slowed",
    "died": false,
    "what": "Crippled",
@@ -186,7 +188,9 @@
    ],
    "cost_s": 2.5,
    "after_s": 4.9,
-   "wait_s": 4.9
+   "wait_s": 4.9,
+   "slower_pct": 133,
+   "late": true
   },
   {
    "t": 131.3,
@@ -287,7 +291,7 @@
     57.7,
     233.2
    ],
-   "side": "fault",
+   "side": "count",
    "kind": "not interrupted",
    "died": false,
    "what": "spell",
@@ -311,7 +315,7 @@
     57.7,
     233.2
    ],
-   "side": "fault",
+   "side": "count",
    "kind": "not interrupted",
    "died": false,
    "what": "spell",
@@ -335,7 +339,7 @@
     57.7,
     233.2
    ],
-   "side": "fault",
+   "side": "count",
    "kind": "not interrupted",
    "died": false,
    "what": "spell",
@@ -386,7 +390,7 @@
     57.7,
     233.2
    ],
-   "side": "context",
+   "side": "fault",
    "kind": "slowed",
    "died": false,
    "what": "Crippled",
@@ -440,7 +444,9 @@
    ],
    "cost_s": 3.9,
    "after_s": 6.2,
-   "wait_s": 6.2
+   "wait_s": 6.2,
+   "slower_pct": 195,
+   "late": true
   },
   {
    "t": 163.8,
@@ -473,7 +479,7 @@
     57.7,
     233.2
    ],
-   "side": "fault",
+   "side": "count",
    "kind": "not interrupted",
    "died": false,
    "what": "spell",
@@ -499,7 +505,7 @@
     57.7,
     233.2
    ],
-   "side": "fault",
+   "side": "count",
    "kind": "not interrupted",
    "died": false,
    "what": "spell",
@@ -525,7 +531,7 @@
     57.7,
     233.2
    ],
-   "side": "fault",
+   "side": "count",
    "kind": "not interrupted",
    "died": false,
    "what": "spell",
@@ -628,7 +634,9 @@
    ],
    "cost_s": 5.0,
    "after_s": 6.1,
-   "wait_s": null
+   "wait_s": null,
+   "slower_pct": null,
+   "late": false
   },
   {
    "t": 196.7,
@@ -761,7 +769,9 @@
    ],
    "cost_s": 5.0,
    "after_s": 9.8,
-   "wait_s": null
+   "wait_s": null,
+   "slower_pct": null,
+   "late": false
   },
   {
    "t": 210.7,

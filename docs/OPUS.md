@@ -109,6 +109,10 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   split, the advice "one defender" (60 and 90 s: -2.2, -2.8); up at the main fight with our split out, "bring players
   back" (90 s -3.6; 180 s -6.3, the minute before already differed). The opening's "hand on or keep" (worse at the
   rebuild) is now no clear difference at both times.
+- **The two prices side by side** (his yes; workflow "Compare the two prices", run 46704346309, 31 min, nothing
+  committed; `docs/opus/prices-compared-2026-12-01.md`): win model 10 better, 41 no clear difference, 4 worse, 5 too
+  few. 21 tests read differently: 8 better to no clear difference, 1 better to worse, 1 no clear difference to better,
+  2 to worse, 5 too few to no clear difference, 3 worse to no clear difference. The stand-in stays (R-858).
 - **REDESIGN "What waits" against this run:** (1) the held flag cards: still no test of their own (not crossed). (2)
   The kinds of missed chance failing their check: "Aegis already on him as the first skill lands" now passes (157
   spikes, -12.5, 10 of 10 groups; failed 7 of 10 at 77 before): its first pass, the line is two; strip before a

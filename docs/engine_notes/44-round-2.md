@@ -53,9 +53,9 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   from 2:45.4 and the 8 Monk's Dismiss Condition taking Burning (no fault of his); Energy Surge at 2:59; Pin Down at 3:15; the Dismiss Condition of
   3:21 taking Burning; Rapid Fire interrupted by the runner at 1:54 and 3:21; no interrupt chance on the Pin Downs of 2:10 and 3:29 for the runner
   (Complicate recharging); "Coward!" at 3:43 instant, no chance.
-- **Not read as he read them, and why.** (a) "Removed quickly" at 1:12 and 2:11 and "late" at 2:43: the record holds the wait from the first chance
-  to the removal (1.4 s, 4.9 s, 6.2 s) and calls none of them late or quick: where the line lies is put to him (the usual wait on the development
-  set is 2.1 s; nine removals in ten come inside 6.2 s). (b) The good Aura of Faith of 3:47: a prot ahead of a burst is read only on a kill attempt
+- **Not read as he read them, and why.** (a) "Removed quickly" at 1:12 and 2:11 and "late" at 2:43: the waits from the first chance to the removal
+  are 1.4 s, 4.9 s and 6.2 s; by his rule since (R-941, below) 1:12 is no fault, 2:43 is late and so is 2:11, which he had called quick (said to
+  him). (b) The good Aura of Faith of 3:47: a prot ahead of a burst is read only on a kill attempt
   he lived through, and the burst it stopped never reached the size of one; to be read with step 3 (the runner pushed). (c) Empathy at 2:32, the
   Dervish on the pushers, Energy Surge on the pushers: step 3's (3.2). (d) Positioning at 3:37 and the flag dropped at 3:53: round 3 (R-923).
 - **Rows the reading adds that he did not name**, for his mark at the checkpoint: Pin Down at 1:11 not interrupted with Complicate up (the Ranger
@@ -65,12 +65,51 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   Enchantment 90; 83 a snare, 37 a knockdown; the runner's own interrupt among those ready in 328), 59 slowed with a chance and no removal, 61
   knocked down with a prevention ready. Of 261 slowed stretches 142 were taken off by a removal, half inside 2.4 s. Of 214 knockdowns on a runner 99
   are "Coward!". The check on unseen matches (does a chance taken go with the flag arriving sooner) is the trial's.
-- Decided by Claude (his to overrule): a snare or a knockdown not interrupted is a fault only where the Cripple, the hex or the knockdown came of it;
+- Decided by Claude (his to overrule): the usual wait is one figure kept in the lists file, not each run's own; a `count` is a value of `side`; a snare or a knockdown not interrupted is a fault only where the Cripple, the hex or the knockdown came of it;
   each skill is its own chance, whatever else the same interrupt could have stopped that second (he faults Pin Down and Energy Surge of 2:42 both);
   a spell at the runner is a chance only if it is a spell on the list of skills worth interrupting (Burning Arrow, an attack, is not asked); a monk
   whose removal took another condition by the record is no chance on that stretch; a slow that began before the pickup is not this run's; a bow
   attack lands inside 2.5 s; who is "on" the runner for his own interrupts is the push record's players without their backline monks, or anyone who
   landed something on him in the 10 s before.
+
+## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
+- **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
+  (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual
+  wait. A late removal is a fault, as one that never came is. The usual wait is one figure for every match, `execution.usual_wait()`, kept in
+  `data/model/round2_lists.json` (`figures.usual_removal_wait_s`: 2.1 s, the middle one of the development set's 111 such removals); a missing figure
+  stops the reading (R-460). `moments.py all` prints the run's own beside it, so that it is read again from all counted matches at the checkpoint and
+  changed in that file alone. Development set: 33 of the 111 are late (3.15 s or more); slowed rows: 92 faults (59 never taken off, 33 late), 169
+  context. Men v RACK: 1:12 no fault (1.4 s, 33% quicker), 2:11 late (4.9 s, 133% slower: the 8 Monk free from 2:11.5 protted the Dervish twice
+  first), 2:43 late (6.2 s, 195% slower).
+- **Spells a count (R-942).** A `not interrupted` row is `side` "fault" for a snare or a knockdown (120 on the development set: 83 and 37) and
+  "count" for a listed spell (613): a new value of `side`, the runner's team's entry, no fault. Whose fault a snare or knockdown is has not moved:
+  the row is the runner's team's, `by` names every interrupt that was ready and `self` marks the runner's own (56 of the 120; in 64 only a team
+  mate's was ready). Whether "runner's fault" means his own alone is put back to him; either answer is one test on `self`.
+- No play moves by either; the sample rows (`44-round-2-flag-saves-sample.json`) are written again.
+- **Fault (ii), the flag lead beside a position, fixed** (`Moments.lead_value(..., cap=True)`, `lead_at(..., cap=True)`, read by `_state` alone).
+  The tally is kept every 2 s on the whole second and a cap to the tenth: a cap recorded after that reading and before the position's second is
+  out was in the position's stand and not in its lead. Where there is one, both tallies are read at the position's own second with the cap landed
+  (the stand its new holder's, the capped flag no longer in hand); every other reader of the lead is as it was. Development set: 291 of 6,933 plays
+  move, in `flag_lead` and `lead_band` of a position alone (220 at the play's own second, 138 of them to another band, 200 holding the stand they
+  have just taken; the rest in the position 60 s before or at the second a play is told); none gone, none new; 323 Classic rows pass. Men v RACK
+  0:51: RACK holds the stand it has just taken and is half a flag up (0.69), where the card said flags level (-0.33).
+- **Fault (i), a second runner who stops short of his spawn, built and NOT landed: branch `round2-second-runner` (5786a28), waiting on his word.**
+  What was built: `run_starts` reads a runner whom the last leg leaves with neither a set-off nor a wait through a stop he made alone on his way
+  home (apart from his team's main group, giving up less than an aggro bubble of the ground made), and `_flag_rows` reads a second player sent at
+  the opening once the other team's flag is in as a decision of its own second, not as part of a double run from the gates. With both, his amended
+  row f1-45cf-4 holds (RACK double run told from 0:29, leaving the stand area at 0:35, the 0:51 cap said beside it) and HC v cope 0:30 ("HC
+  stays": HC's Mes/A goes back at 0:18, before cope's first cap at 0:26) holds. Why it is not landed (R-494): two rows he graded Classic and
+  marked correct start elsewhere by the same reading. hold v RACK 3:04 (f1-d492-9): RACK's Air Ele 2 leaves the stand at 2:28, stands 40 outside
+  the spawn's 800 from 2:42, RACK caps at 2:50, he takes the flag at 2:54: the same shape as Men v RACK, a second runner gone before his team's
+  cap, where his row says "RACK single run (Air Ele 2)" (put to him). Men v hold 10:12 (f1-572c-35): hold's Earth Ele, at home with his team
+  while Men fights in hold's pit, walks about inside his own pit before the new flag is there at 9:58; the reading takes that for going back from
+  9:44, which is wrong: the stop reading over-reaches on a player moving about in his own base, and is to be rebuilt so that it does not (the
+  walk it reads back to must be a leaving of the team on the field, not a move inside the base). Read through every stop, whether or not the last
+  leg is a set-off by itself, twelve Classic flag rows fail: tried and taken out. Measured on the development set against `round2-reading`
+  fa3aca7: 179 of 6,933 plays in 27 of 82 matches (flag plays 29 gone, 26 new, 28 changed; the rest are plays that take a runner's absence or a
+  play's place from them: 39 split, 27 numbers, 19 opening). The count of 18 flag plays in 13 matches given before was of runs the flag's own
+  record already called a double run; the reading at its root reaches further. The old auto check of f1-45cf-4 (a start in [45, 57]) fails with
+  the fix and is retired when it lands.
 
 ## The obelisk of Isle of Meditation: the check of `other_stand` (R-931; 2026-12-01)
 - `Moments.flag_lives` sets `other_stand` on a flag put down within 400 of the Obelisk flag stand, with no enemy player on it, that gvg.report's flag

@@ -5,5 +5,13 @@
   "file": "model.md",
   "group": "Structure",
   "tab": "model"
+ },
+ {
+  "id": "advice",
+  "title": "The advice list",
+  "file": "advice.md",
+  "group": "Structure",
+  "tab": "model",
+  "wrap": true
  }
 ]

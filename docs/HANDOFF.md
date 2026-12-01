@@ -3,7 +3,8 @@
 ## Start a new chat (this block stays at the top of every rewrite, outside the size limit)
 Start one coordinator session (Opus, in the desktop app, from the local clone) and paste:
 `Coordinator: read docs/WORKFLOW.md and docs/HANDOFF.md, check GitHub and the linked sessions, then tell me where things stand.`
-The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session himself.
+The coordinator renames itself "GvGInfo CO-ORDINATOR", reminds him of every item below he has put off, and starts
+and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session himself.
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
@@ -16,44 +17,47 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
   (a) Yes: the obelisk is capped in nearly half the games, mostly at the start, and "one line a cap, a decision
   later" (R-937) may deserve a second look (recommended to check: the data says so). (b) No: he says what they are,
   and the engine's reading of a cap there is rebuilt. Nothing is built for the obelisk until he says.
-- **Reading, 2: when is a Cripple on the runner taken off "late"?** He called the removal at 2:11 in Men v RACK
-  (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map) quick: the 8 Monk could first have cast
-  Dismiss Condition at 2:11.5, protted the Dervish twice, and it landed 4.9 s after that. He called 2:43 late: the
-  Prot had Life Sheath ready from 2:45.4 and it landed 6.2 s after that. Over 111 such removals in the development
-  set the usual wait is 2.1 s, and nine in ten come inside 6.2 s. Options: (a) late is slower than nine removals in
-  ten, about 6 s after the first chance (recommended: it reads both of his moments as he did, the figure read again
-  from all counted matches); (b) late is slower than the usual 2.1 s (his 2:11 becomes a fault); (c) his own figure.
-  Until he answers the record holds the seconds and calls no removal late.
-- **Reading, 3: is every listed spell cast at a runner a missed interrupt, or only some?** He faulted Energy Surge
-  not interrupted with Power Spike up (2:45, 3:01). By the list he approved, Mind Wrack, Shatter Enchantment and
-  Energy Burn at the runner are read the same way: on the development set 613 of the 733 missed interrupts on a
-  runner are such spells (Mind Wrack 157), none costing flag time; 83 are snares and 37 knockdowns. Options: (a) keep
-  all as faults, shown apart from the ones that cost flag time (recommended); (b) only snares and knockdowns are
-  faults on a run, the spells a figure; (c) he names the spells that count.
-- Filed (R-938 to R-940): he marks round 1's five reports as proposed (MBP v Crew b2611ae9, BcS v Book 773967ee,
-  chic v cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c); split at all and Discovery to round 3's list.
-- **Waits on him:** his marks on the five; the grid's question (2), which he answers later: what happened at five
-  moves of the chance of winning that no moment covers (One v Crew 1:00, 10:30, 11:20; One v ohno 5:30 to 6:10 and
-  10:00 to 10:40; detail in `docs/opus/round1-checkpoint.md`).
-- **Asked 1 December (Opus): the two prices side by side now?** The families are priced by the stand-in alone (R-904);
-  the win model's prices were last set beside them at the rebuild (521 matches: stand-in 14 better, 1 worse; win
-  model 11 better, 1 worse). R-904 runs them again "on the first big batch": this batch took in 636. Opus recommends
-  one run now (GitHub, no play moves), the two shown side by side.
-- Python 3.12.10 is on this computer for his account (winget, his yes); the batch's packages are in the Reading
-  worktree's `.venv`. A fix of memory or time alone that moves no play may be merged and a batch run again without
-  asking (his standing yes, `docs/WORKFLOW.md`).
-- Branches: 13 deleted at his word (1 December); none of the old list is left.
+- **Reading, 2: on a flag run, whose fault is a snare or a knockdown that was not interrupted?** Filed as R-942
+  ("the snares/kds are runner's fault, but the other should be a count"); the spells are a count now. Of the 120
+  snares and knockdowns that landed on a runner with an interrupt ready (development set), the runner's own was
+  ready in 56; in 64 only a team mate's was (Men v RACK 3:29, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map:
+  Pin Down on RACK's Mes/A, his Complicate recharging, the Stand Mes's Complicate in range). (a) The runner's
+  team's fault either way, the row naming who had the interrupt (as built; recommended); (b) a fault only where the
+  runner's own was ready, a team mate's a count; (c) each player's own fault, said apart. For him to know: by R-941
+  (late is over 3.15 s) the removal he called quick at 2:11 is late (4.9 s, 133% slower); his word if it should not be.
+- **Reading, 3: is hold v RACK 3:04 a RACK double run, as he amended Men v RACK 0:51 to be?**
+  https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map: hold caps at 2:16; RACK's Air Ele 2 leaves
+  the stand at 2:28 and waits just outside his flag spawn from 2:42; RACK caps at 2:50; he takes the next flag at
+  2:54. He graded the row Classic, correct as "RACK single run (Air Ele 2)", told from hold's cap at 3:04: the shape
+  of Men v RACK 0:51, a second player back before his team's cap. (a) Amend it: a RACK double run told from 2:28
+  (recommended: R-472, R-485); (b) a single run, and he says what differs. The second-runner fix waits on this.
+- **Waits on him:** his marks on round 1's five reports (R-938: MBP v Crew b2611ae9, BcS v Book 773967ee, chic v
+  cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c); the grid's question (2), which he answers later: what
+  happened at five moves of the chance of winning that no moment covers (One v Crew 1:00, 10:30, 11:20; One v ohno
+  5:30 to 6:10 and 10:00 to 10:40; detail in `docs/opus/round1-checkpoint.md`).
+- **The two prices side by side (his yes, 1 December; run 46704346309; `docs/opus/prices-compared-2026-12-01.md`):**
+  stand-in 18 better, 28 no clear difference, 4 worse, 10 too few; win model 10, 41, 4, 5. Of the stand-in's four
+  "worse" (all split spots) three are no clear difference on the win model; a three-player split answered by one
+  defender at 90 s is worse on both. New "worse" on the win model only: collapsing on their split while down (60 s),
+  run again read 30 s after our cap (60 s), the opening's split from the gates (8:00). By R-858/R-894 the stand-in
+  stays (the win model's tests are not "no worse"). Waits on him: whether the round reads the split spots again.
+- Python 3.12.10 is on this computer (his yes), the packages in the Reading worktree's `.venv`. A fix of memory or
+  time alone that moves no play may be merged and a batch run again without asking (`docs/WORKFLOW.md`).
+- **Asked 1 December (Opus): which reading time chooses the advice?** It is picked by what did best H s later, so the 60, 90
+  and 180 s rows of `knowledge/advice.md` are three advices. (a) Choose on 180 s, read it at 60/90/180 (recommended; Reading, a round's
+  list); (b) a time per kind of situation; (c) keep, the page saying so. Branches: 13 deleted at his word (1 December).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Read this, then `docs/WORKFLOW.md` if unsure whose a
 job is, then only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-01, afternoon; rulings to R-940, SO THE NEXT RULING IS R-941)
-- **Round 2's steps 0 and 1 are built on `round2-reading`** (notes `docs/engine_notes/44-round-2.md`): the checks of
-  the data counted by every run, the lists file (groups 2 and 3), saving a flag run (`execution.flag_saves`). No
-  play moves: 6,933 plays the same on the development set, 323 Classic rows pass. The execution records gain a key,
-  so round 2's trial is a "new readings" one. Men v RACK 0:57 to 3:53 reads as he read it but for what waits on
-  him (Open, Reading 2) and his good Aura of Faith of 3:47 (step 3).
+## State (2026-12-01, afternoon; rulings to R-942, SO THE NEXT RULING IS R-943)
+- **`round2-reading` fa3aca7** (notes `docs/engine_notes/44-round-2.md`): round 2's steps 0 and 1 (the checks of the
+  data in every run, the lists file, saving a flag run, `execution.flag_saves`), R-941 and R-942 applied to it (33
+  of 111 removals late, 613 spells a count), and the flag lead beside a position read with the cap of its own
+  second (291 of 6,933 development plays move, in the lead alone). 323 Classic rows pass. The execution records
+  gain a key: round 2's trial is a "new readings" one. **Not landed:** the second runner who stops short,
+  `round2-second-runner` 5786a28 (his amended Men v RACK row holds; two Classic rows fail; 179 plays as built).
 - **Round 1's Train batch landed** (run 46674645824, main 520e408): 1,015 matches read, 58,719 plays, gate passed;
   the win model 85% on unseen matches against 77% for strength alone. Nothing is running.
 - The workflow "Read fetched matches" (R-934) runs before any batch that takes matches in. Main's Flag advice cards
@@ -64,24 +68,23 @@ job is, then only the notes named beside the item you take up. Plan `docs/PLAN.m
 2. **Reading: round 2's Phase B goes on, `round2-reading`** (a fresh session; the engine runs on this computer,
    notes 44 round 2, first part): step 2, the main fight of 6 v 6 or fewer while a split is out (R-914); step 3,
    the runner pushed (3.2, groups 1 and 4, and a prot ahead of a burst no kill attempt holds); then 4 to 12.
-   Not done and still Reading's: the two faults from Men v RACK 0:51 (notes 38, last items: a second runner who
-   stops short, 18 flag plays in 13 development matches; `_state`'s stand against the flag lead, 224 plays), each
-   moving plays; step 0's setup tables, weapon sets and Mind skills (with steps 7 and 8); 3.8 against the data.
+   Still Reading's: the second runner (`round2-second-runner`, never merged as it is: rebuild it so that a player
+   moving about in his own base is no runner going back, Men v hold 10:12; then Open, Reading 3); step 0's setup
+   tables, weapon sets and Mind skills (steps 7, 8); 3.8 against the data.
    For Sentences and Report: `flag_saves`' shape and one run's rows, `docs/engine_notes/44-round-2-flag-saves-sample.json`.
 3. **Opus:** the grid's count at the checkpoint; 3.8's specification (the obelisk part waits, R-937); the team report.
 4. **After his marks:** `data/model/report_marks.json` into the review key; the cards and rows written again.
 5. **Sentences:** `cases.py times` on `round2-sentences` (d4b2dba): its figures to him before any card; round 2's words.
 
 ## Decided by Claude this round (his to overrule)
-- Round 2, steps 0 and 1 (in full: notes 44 round 2): four of the checks stop a run; a snare or knockdown not
-  interrupted is a fault only where it landed; each skill at the runner is its own chance; a monk whose removal
-  took another condition is no chance; a slow begun before the pickup is not the run's; a bow attack lands inside
-  2.5 s; the two Reading faults were left for a session of their own (each moves plays).
-- Opus: the workflow "Export match reports" is on main. Earlier items: notes 38, last item; the specification, 7.
+- Reading (in full: notes 44 round 2): four of the checks stop a run; a snare or knockdown not interrupted is a
+  fault only where it landed; each skill at the runner is its own chance; a bow attack lands inside 2.5 s; the
+  usual wait of R-941 is one figure for every match, read again at the checkpoint; the second-runner fix is held.
+- Opus: the advice list (`knowledge/advice.md`, Model tab): "not enough matches" = under 30 cases a side, or a range over 8 points
+  needing 3x today's matches to call; rewritten by Train batch's finish job. Earlier: export workflow on main; notes 38; spec, 7.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
-- Your count of "2 caps in 80" at the obelisk does not hold (Open, Reading 1; notes 44 round 2, last part).
-- Done by Opus, 1 December: the run report, the exporter (`reports` 2ac68aa), `docs/opus/round1-checkpoint.md`, the readability test.
+- Nothing waiting (Opus's work of 1 December is in the commits and CHANGELOG).
 
 ## Cautions
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's
