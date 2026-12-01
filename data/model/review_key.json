@@ -16948,8 +16948,29 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "has": {
+      "play": "flag",
+      "team": "RACK",
+      "at": [
+       30,
+       57
+      ]
+     },
+     "want": {
+      "ours": "double run"
+     },
+     "open": true,
+     "why": "Men v RACK 0:51 (Classic, amended by him 2026-11-30): RACK's Mes/A went back at 0:32, after Men's flag went in at 0:30 and before RACK's own at 0:51: a double run, where the engine reads a single run sent at 0:57"
     }
-   ]
+   ],
+   "answered": {
+    "on": "2026-11-30",
+    "asked": "He had graded this row Classic and marked it correct as shown, \"RACK single run (Mes/A)\". In his account of the flag run of 0:57 to 3:53 (R-922, end; https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map) he reads RACK's run as a double run: RACK sent its Mes/A after Men's flag went in. The replay agrees: Men caps at 0:30, RACK's Mes/A turns for home at 0:30 to 0:32 and stands in his base from 0:42, RACK's Stand Mes caps at 0:51, the Mes/A takes the next flag up at 0:57. Asked in the chat: does he amend this row to a RACK double run, told from 0:32 with the 0:51 cap said beside it?",
+    "said": "Yes.",
+    "reading": "The row is amended: RACK's answer is a double run (R-472, R-485), its second player gone back at 0:32, before its own flag was in at 0:51. The play is still read as a single run sent at the pickup (`run_starts` reads no set-off: he paused short of his spawn; `_flag_rows` then takes the pickup, which cannot come before the cap), so the check is open until the Reading lane rebuilds it at the root; the check on the play's start at 0:51 is retired with that fix, when the play is told from 0:32. The flag tally (R-408) already counts him as going back from 0:34."
+   }
   },
   {
    "id": "f1-45cf-5",
@@ -33757,6 +33778,12 @@
      "asked": "The replay has Men capping at 0:30 and RACK's first flag going in over it at 0:51: did he mean Men held the stand until then?",
      "said": "It just meant Men held the stand and RACK capped over (i.e. RACK didn't cap the first flag). The important point was that Warrior was waiting back, he didn't go back at 0:04.",
      "reading": "The card says the cap went in over Men's flag, and that Men's Hammer A waited back at his flag spawn (from 0:12) and took the flag up at 0:32; he did not set off at 0:04."
+    },
+    {
+     "at": "2026-11-30",
+     "asked": "The card says \"RACK sends its Mes/A 6 s later\"; he reads RACK's run as a double run, sent after Men's flag went in (R-922, end). Asked in the chat with the replay's times (see row f1-45cf-4): is the play a RACK double run, told from 0:32?",
+     "said": "Yes.",
+     "reading": "The card's words repeat the play (`clock.our_off` 57, `our_double` false); they are right once the play is (the open check of f1-45cf-4). The card's \"flags level\" is the tally of the second before the cap (0:50; RACK ahead by 0.7 at 0:52): `Moments._state` reads the stand with the cap of its own second and the flag lead without it, a fault of the reading listed in notes 22 for the clean-up (R-398)."
     }
    ],
    "checks": [
