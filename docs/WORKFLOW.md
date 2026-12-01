@@ -32,11 +32,14 @@ anything is built on it (round 2's draft was built on one replay).
   not wait inside the run. Never two Train batches queued. Its result is read from GitHub.
 - Serial by nature: the checkpoint (trial, merge, batch), then Opus's read and the five reports, then his marks.
 
-## Sessions, not chats
-- A lane session lasts a round: it is not replaced at every handoff (that cost 10 to 25 minutes of setup each
-  time). It compacts by itself when long. At a round's end the coordinator archives the lane sessions and starts
-  fresh ones from HANDOFF.md.
-- The repository is already checked out: no session attaches or clones it.
+## Fresh sessions, state in the repository
+- Every session's whole history is re-read on each message, so sessions are kept short: nothing lives only in a
+  session. The state is HANDOFF.md, OPUS.md and GitHub; a fresh session costs one read of them, not a re-clone.
+- The coordinator is started fresh for each sitting (or when it passes about 100k tokens), with the message:
+  "Coordinator: read docs/WORKFLOW.md and docs/HANDOFF.md, check GitHub and the linked sessions, then tell me
+  where things stand." Before it is archived it writes anything new under HANDOFF's "Open for Denning".
+- A lane session takes one job (one item of its "Next"), ends it with HANDOFF rewritten and its work pushed, and
+  is archived; the next job gets a fresh session. The repository is already checked out: no session clones it.
 - HANDOFF.md holds one "Next" line per lane, so a new session needs no other brief.
 
 ## Saved, and what waits on Denning
