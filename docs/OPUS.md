@@ -27,19 +27,27 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   METHODS is rewritten.
 - The readability test's four small word faults of 2026-11-29 (`docs/opus/readability-2026-11-29-late.md`) wait for
   round 1's one pass of words (R-903), with the test itself at its checkpoint.
-- **The errands' specification is drafted** (`docs/opus/execution-round2-draft.md` 3.8, with its place in sections 6
-  and 7; its questions put to him 2026-11-30, night; his answers to file, then your check against the data, R-924). Three corrections for your pages
-  when you file them: REDESIGN.md's "no capture there in 40 replays" (Meditation) is now 5 caps in 3 of 80 counted
-  matches; notes 39's middle third of the Bridge area reads a player on base B's circle as on its bridge (its middle is
-  155 from the circle), so the crossing is read on the base's end; a team can take its own seed to the enemy's circle
-  (12 of 41 early caps), which notes 39 and REDESIGN's vine paragraph do not say. PLAN.md 12's errand row: round 2 for
-  Druid's Isle and Isle of Meditation, the other four halls as they are.
+- **His answers of 2026-11-30, 22:25, on 3.8 (the first-minute errands), to file as the next rulings, worked into
+  `docs/opus/execution-round2-draft.md` 3.8:** (1) the vine seed is one decision of the opening with four answers
+  (kept home, own circle, their circle, later); a split through a vine is read as the split it is. (2) Both costs are
+  said as figures beside the decision's price: the enemy's entries over a team's own vine, and the carrier's time away
+  from the stand at the start. (3) A vine stays up for the whole match; either team can pick up (steal) either seed;
+  a dropped seed knocks down as the wiki says but is not used as a weapon in GvG (no reading built). (4) The obelisk:
+  Fun v hook's 0:58, 2:30 and 3:45 are drops and pickups, not caps (hook caps the tower at 4:05); MBP caps at 0:40 and
+  True at 1:27, not 0:32 and 1:18; holding the obelisk does the wiki's extra damage. So 2 caps in 80 counted matches,
+  a line with no price or verdict. **A check for you (R-452):** `moments.py`'s `other_stand` ends a flag's life "back
+  from the hall's other flag stand" on a put-down near the obelisk, which likely reads Fun's three drops as caps; the
+  cap is a put-down there followed by a flag at a spawn with no pickup between (3.8, step 0). Say how many plays it
+  moves. For your pages: REDESIGN.md's "no capture there in 40 replays" is now 2 caps in 80; notes 39's middle third
+  of the Bridge area reads a player on base B's circle as on its bridge (its middle 155 from the circle); a team can
+  take its own seed to the enemy's circle (12 of 41 early caps), and either team can steal either seed. PLAN.md 12's
+  errand row: round 2 for Druid's Isle and Isle of Meditation. Then your check of 3.8 against the data (R-924).
 
 ## Queued for Opus (newest last; Opus clears a line when done)
 - Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
   (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
   readability test on `knowledge/model.md`.
-- Round 2: his answers on 3.8 (put to him 2026-11-30, night); the match report's team and view toggles (`report-by-team` 0e487ef, rebuilt on round 1's report at his word of 22:16: line-ups always shown, both teams side by side in key moments too, cycles in time order, accounts laid out as the flag cards are; his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete). At round 1's Train
+- Round 2: the match report's team and view toggles (`report-by-team` 0e487ef, rebuilt on round 1's report at his word of 22:16: line-ups always shown, both teams side by side in key moments too, cycles in time order, accounts laid out as the flag cards are; his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete). At round 1's Train
   batch: the grid's questions (1) and (2), with the five reports.
 
 ## The match report (the output, R-897)
@@ -261,6 +269,8 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, 22:25: his answers on 3.8 worked into the draft and set out for Fable (four answers to the seed; both costs;
+  vines stay, seeds can be stolen, no knockdown reading; the obelisk's two caps, Fun's drops not caps, a check of `other_stand`).
 - 2026-11-30, night: the first-minute errands' specification drafted (3.8 of the round 2 draft) from the 75 and 80
   counted matches (scratch script outside the repository): the seed objects in gvg.report's carrier inferences, a
   seed taken to the enemy's circle, the obelisk capped in 3 matches, its effect not in the record; questions put to him.

@@ -283,41 +283,59 @@ Isle, 80 of Isle of Meditation; the 41 and 50 fetched since are read once round 
   Men v fM 0:28, EDGE v cope 0:33, Dz v xxx 1:18 the same. So the seed is two plays: on one's own circle a short way
   home for one's flag that is also a back way in for the enemy; on theirs, a way into their base for a split. Over
   the whole of the matches, on the bases that had a vine, its own team crossed it 705 times and the enemy 442.
+  **His answers (2026-11-30, 22:25):** a vine stays up for the whole match; either team can pick up, and so steal,
+  either seed; a seed dropped off its circle does knock down as the wiki says, but is not used as a weapon in GvG.
 - **Who goes and when.** The seed reaches the circle at 0:23 to 0:53 in the opening's cluster (half by 0:30), then the
   caps thin out (1:32 to 24:22, the bridge's reading). Carriers of the 41: Dervish 17, Warrior 7, Monk 5,
   Elementalist 5, Ranger 4, Ritualist 2, Paragon 1. From the circle to the first crossing, 4 to 11 s on most.
-- **The obelisk is capped, rarely.** A flag put down at the Obelisk flag stand (the engine tells it already: "back
-  from the hall's other flag stand", `other_stand`) in 3 of 80 counted matches, 5 times: MBP v Dz (https://gvg.report/report/ad347cfb-1179-5a06-a484-37aa63bfebd4#map)
-  by Dz at 0:32; True v Apes (https://gvg.report/report/366b75bc-9286-522b-a3a0-b9c199291d1a#map) by True at 1:18; Fun v
-  hook (https://gvg.report/report/0e2a7988-e373-516e-af33-d673edbcf52c#map) by the same Fun player at 0:58, 2:30 and 3:45,
-  Fun's first flag at the tower at 4:05. *Corrected: REDESIGN.md has "no capture there in 40 replays"; for Fable.*
+- **The obelisk is capped, rarely, and a put-down there is not a cap.** A flag was put down within 400 of the
+  Obelisk flag stand 5 times in 3 of 80 counted matches. *Corrected by him (22:25):* in Fun v hook
+  (https://gvg.report/report/0e2a7988-e373-516e-af33-d673edbcf52c#map) Fun's Elementalist only dropped the flag there and
+  took it up again at 0:58, 2:30 and 3:45 (the 4:05 capture at the tower is hook's); the caps are MBP v Dz
+  (https://gvg.report/report/ad347cfb-1179-5a06-a484-37aa63bfebd4#map) at 0:40 (the drop the draft took for it is at 0:32)
+  and True v Apes (https://gvg.report/report/366b75bc-9286-522b-a3a0-b9c199291d1a#map) at 1:27 (not 1:18): 2 caps in 80.
+  What tells them apart in the record: in both caps the flag object put down at the obelisk is followed by a new
+  flag object at a spawn, with no pickup between (0:38 and 1:22 on gvg.report's clock, a few seconds before his
+  times); in Fun v hook no flag appears at a spawn until 4:05. Who capped is not plain: the flag object at the
+  obelisk in MBP v Dz was put down by a Dz player at 0:32 and taken up by another at 0:37 (gvg.report's inferred
+  carriers). *Step 0 of 3.8 for the obelisk:* the cap read as a put-down at the obelisk stand followed by a flag at a
+  spawn with no pickup between, checked on his two caps and Fun's three drops; the capping team from the players
+  standing at the obelisk at that second, never from the inferred carrier alone. *For Fable, a check (R-452):* the
+  engine's `other_stand` (`moments.py`) ends a flag's life "back from the hall's other flag stand" on a put-down near
+  the obelisk with no enemy near, so it likely reads Fun's three drops as caps: how many plays that moves is to be
+  said. REDESIGN.md's "no capture there in 40 replays" is now 2 caps in 80 counted matches.
 - **The obelisk's effect leaves no trace.** No fire damage from an unlabelled NPC lands on a player in the 80 matches:
-  the beach statues' Fireballs are not in the record. Who holds the obelisk is a state read from the last cap; what
-  it did is not measurable. Standing near the obelisk says nothing: it is 2,472 from the tower stand, on the way, and
+  the beach statues' Fireballs are not in the record. Holding the obelisk does the extra damage the wiki gives (his
+  answer, 22:25), but who holds it is a state read from the last cap, and what it did is not measurable. Standing near the obelisk says nothing: it is 2,472 from the tower stand, on the way, and
   players of 60 of the 80 matches pass within 400 of it.
 
 **The reading (Reading lane; a new kind of play, put to him before it is built, R-899).**
-- **The seed, each team, each match**: its seed kept home, put on its own circle, put on theirs, or put down elsewhere
-  (a seed dropped off the circle knocks adjacent foes down for 4 s by the wiki: *step 0 checks whether the knockdown
-  record shows it*; if not, it is said from the object and no knockdown is claimed). With the time, the carrier, and
+- **The seed, each team, each match: one decision with four answers** (his answer (a), 22:25): its seed kept home,
+  put on its own circle, put on theirs, or capped later; a split through the vine is read as the split it is (3.4).
+  Either seed can be taken up by either team (his answer), so each cap is said with whose seed it was and who
+  carried it (a stolen seed said as stolen). A seed dropped off a circle is no play of its own (not used as a weapon in
+  GvG, his answer): it is part of its carry, and no knockdown reading is built. With the time, the carrier, and
   who went with him (players within cast range of him, 1,250, `common.CAST_R`, as the seed reached the circle). "At the
   start" is by 1:30 (the end of the opening's cluster, from the data, R-741); a later cap is said with its time and the
   play it fell in (a split, a run).
-- **The vine state through the match**, kept on the match like the flag lives: each base's vine up from its cap. 3.3
+- **The vine state through the match**, kept on the match like the flag lives: each base's vine up from its cap to
+  the match's end (a vine stays up, his answer). 3.3
   reads the flag's way from it (before its own vine is up the long way is no fault), and every crossing is said with
   the vine it used: a team's runs home over its own vine; a team's players into their base over a vine (a split or a
   collapse by that way); the enemy into one's own base over one's own vine.
 - **What it costs, in the play's units** (section 1): flag seconds (each run home over the vine against the long way's
   usual, the two routes' usual times of 3.3); the opening's player-seconds (the carrier and those with him away from
   the stand until they reach it or a fight); kills, NPCs and deaths of the plays that went through a vine (the split's
-  own account, 3.4). Priced as the opening is, by the stand-in (R-904), and said as what was done and its cost; "right"
+  own account, 3.4); and, for a team that capped its own circle, the enemy's entries into its base over that vine
+  with what they took (his answer, yes to both, 22:25), said as figures beside the decision's price. Priced as the opening is, by the stand-in (R-904), and said as what was done and its cost; "right"
   or "wrong" only where the scenario's held-out test shows a gain (75 matches: "too few to call" until more are taken in).
 - **The other team's side**: its answer to the seed (its players on the carrier or at the circle within the time to
   react; its use of the other's vine; its defence at its own back once a vine into its base is up). Execution on the
   errand itself is what is read already: the carrier's death, a knockdown on him, a snare (3.1's form, on the carrier).
 - **The obelisk, each match**: a cap is one line, team, runner and time, with the flag it spent (the run's own cost, as
-  any run to the Obelisk flag stand is told now, `jobs.py`) and who held the obelisk from then. No family, no price of
-  its own, no verdict: 3 caps in 80 matches cannot be tested; counted at every batch, as the halls with no matches are.
+  any run to the Obelisk flag stand is told now, `jobs.py`) and who held the obelisk from then; a flag only dropped
+  there and taken up again is no cap and no line. No family, no price of its own, no verdict: 2 caps in 80 matches
+  cannot be tested; counted at every batch, as the halls with no matches are.
 - **Where it is said**: the opening's account (round 1's) gains one line a team for its errand; the team report's
   opening carries it with its costs; the coverage grid's row "The opening: the halls' first-minute errands" moves to
   round 2 for these two halls (PLAN.md 12, for Fable).
@@ -373,8 +391,8 @@ at its time, read as he read it.
 6. 3.4 NPCs balled.
 7. 3.5 Tier 3 figures, with each skill's table of setup against outcome. *Before tier 1, which rests on it.*
 8. 3.5 Tier 1 setups on a failed spike, the caster's own among them (group 5; the Mind skills as R-915 has them).
-9. 3.8 The vine seed and its state through the match (step 0's checks first: the seed objects, the knockdown of a
-   dropped seed, the cap against the crossing), then 3.3 on it; the obelisk's line with them.
+9. 3.8 The vine seed and its state through the match (step 0's checks first: the seed objects, the cap against the
+   crossing, the obelisk's cap against his two and Fun's three drops), then 3.3 on it; the obelisk's line with them.
 10. 3.3 The way the flag is run.
 11. 3.4 Healing NPCs and the team.
 12. The base res offset (R-907), from round 1's count at its trial. *It was on the plan's list and not in the order.*
