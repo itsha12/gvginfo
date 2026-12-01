@@ -30,9 +30,9 @@ removal are filed (R-960, R-961) and built.
   him before the price they rest on). WORKFLOW now orders the price review ahead of anything read off the win chance.
 - The win model's chance series of run 46674645824 (its prep artifact expires after a day) is saved on the branch
   `winmodel-series`.
-- **3. A look at round 2's team report** (branch `round2-team-report` 5d7630c, not on the site yet; the "2-minute
-  cycles" view, decision lines in round 1's form and not for marking): Men v RACK, RACK's run 0:57 to 3:53, and One
-  v Crew 4:21; detail in OPUS.md. Also his to delete: `report-by-team`, superseded by it.
+- **3. A look at round 2's team report**, on the site since 1 December (main 4a183e9; the match report's
+  "2-minute cycles" view, decision lines in round 1's form and not for marking): Men v RACK, RACK's run 0:57 to
+  3:53, and One v Crew 4:21; detail in OPUS.md. Also his to delete: `report-by-team`, superseded by it.
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. Then `docs/WORKFLOW.md`,
