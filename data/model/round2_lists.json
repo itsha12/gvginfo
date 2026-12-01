@@ -13,5 +13,8 @@
    "out": {"Ward of Stability": "his answer, 2026-11-30"},
    "in": {}
   }
+ },
+ "figures": {
+  "usual_removal_wait_s": {"s": 2.1, "about": "The usual wait for a Cripple or a slowing hex on a runner to be taken off, from the first chance (a removal ready, energy, in reach, free to cast) to the removal landing: the middle one of the 111 such removals of the development set's 82 matches (2026-12-01). A removal more than 50% slower than this is late (R-941; execution.LATE_REMOVAL). Every run prints its own figure beside this one; it is read again from all counted matches at round 2's checkpoint and changed here, nowhere else."}
  }
 }

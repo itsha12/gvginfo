@@ -3254,6 +3254,7 @@ def say_even(row, ATT, PRS, FL=None):
 # ------------------------------------------------------------------ round 2 (R-908 to R-924): the lists, saving a flag run (3.1), the checks of the data
 # The specification is docs/opus/execution-round2-draft.md; the build notes are in docs/engine_notes/44-round-2.md.
 _LISTS = {}
+_FIGURES = {}
 GROUP_RULES = {             # each group's rule over the skill tags (R-921); the named exceptions are in data/model/round2_lists.json
     2: lambda t: bool(set(t.get("removes") or ()) & {"conditions", "hexes"}) and bool(set(str((t.get("on") or {}).get("removes") or "").split(",")) & {"ally", "self"}),
     3: lambda t: "stops disables" in (t.get("parts") or ()),
@@ -3273,6 +3274,20 @@ def group(n):
                 if nm not in tags(): raise KeyError(f"round2_lists.json, group {k}: {nm!r} is not in the tag file")
             _LISTS[int(k)] = frozenset((n_ for n_, t in tags().items() if rule(t) and n_ not in (g.get("out") or ()))) | frozenset(g.get("in") or ())
     return _LISTS[n]
+
+
+def usual_wait():
+    """The usual wait for a Cripple or a slowing hex on a runner to be taken off, in seconds from the first chance to the removal landing (R-941: a
+    removal is late against it): the middle one of the removals that came after a chance, measured by a run (`moments.py all` prints the run's own beside
+    it) and kept in data/model/round2_lists.json (`figures`), so that every match is read against the same figure. A missing figure stops the reading
+    (R-460)."""
+    if "wait" not in _FIGURES:
+        import json, os
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        v = json.load(open(os.path.join(here, "data", "model", "round2_lists.json"), encoding="utf-8"))["figures"]["usual_removal_wait_s"]["s"]
+        if not (isinstance(v, (int, float)) and v > 0): raise ValueError(f"round2_lists.json, figures.usual_removal_wait_s: {v!r} is no length of time")
+        _FIGURES["wait"] = float(v)
+    return _FIGURES["wait"]
 
 
 def _takes(F, sid, what):
@@ -3310,6 +3325,7 @@ def aimed(E):
 BOW_LAND_S = 2.5            # a bow attack skill lands inside this long of its start (a longbow's 2.025 s swing halved and its flight at full range, with room; Claude's)
 KD_S = 2                    # a knockdown holds a player this long (as `Forensics.ready` and `_down_at` read it)
 CRIPPLE_SLOW = 0.5          # a Crippled player moves 50% slower (knowledge/mechanics.md)
+LATE_REMOVAL = 1.5          # a removal is late where it lands more than this many times the usual wait after the first chance (R-941, his figure: "50% slower than the usual removal is late")
 SAVE_DEATH_S = 10           # a chance fed a death where the runner died within this long of it (the specification's 3.1; Opus's, his to overrule)
 
 
@@ -3362,14 +3378,15 @@ def flag_saves(E, ATT=None):
     longer, from the pickup to the capture or the put-down), what was done to slow its runner and what his team and he did about it, each a row at its
     second. The unit is seconds of flag time (`cost_s`), never a kill. A record beside the plays: no play reads it.
 
-    `side` says whose entry a row is: "fault" and "good" are the runner's team's; "their good" is the other team's (R-912: each team's own entry);
-    "context" is neither. The kinds:
+    `side` says whose entry a row is: "fault", "count" and "good" are the runner's team's; "their good" is the other team's (R-912: each team's own
+    entry); "context" is neither. A "count" is a thing the runner's team had ready and did not do that is counted and is no fault (R-942). The kinds:
       not interrupted   a skill begun on the runner that landed, with an interrupt of his team ready, in range and with time to react (Rule 1; the test
                         of a spike skill's chance, `attempts`): `what` is "snare" (the list of snares on our runner, R-727; a player's Pin Down is on it,
                         R-922), "knockdown" (a skill that knocks down), or "spell" (a spell on the lists of skills worth interrupting: Energy Surge).
                         `by` names every interrupt that could have stopped it; `self` where the runner's own is among them (R-922: his fault);
-                        `tried` where one was thrown and missed. For a snare or a knockdown the row is a fault only where the Cripple, the hex or the
-                        knockdown came of it; `cost_s` is the whole of what it let through.
+                        `tried` where one was thrown and missed. A snare or a knockdown not interrupted is a fault (R-942), and only where the Cripple, the
+                        hex or the knockdown came of it; `cost_s` is the whole of what it let through. A spell is a count, not a fault (R-942: "the
+                        snares/kds are runner's fault, but the other should be a count").
       interrupted       good: a skill aimed at the runner was interrupted, or the runner himself stopped a skill of a player who is on him (Rapid Fire:
                         one the push record has on him, `Moments.flag_pushes`, its backline monks left out, or who landed something on him in the
                         PUSHFLAG_GAP_S before).
@@ -3380,10 +3397,12 @@ def flag_saves(E, ATT=None):
                         removal for it ready and was free to cast it (`_free_to`), with the first moment (`at`, seconds from the start), what he
                         cast for somebody else between that moment and the removal (`then`), and how long the runner stayed slowed after it
                         (`after_s`). A fault where a chance was there and no removal took it (it ran its length, or the run ended with it on him).
-                        Where a removal did take it after a chance, the row is context and holds `wait_s`, the seconds from the first chance to the
-                        removal landing: whether that is late (R-922: "a removal that was ready and came late is a fault") waits on where he draws
-                        the line (put to him 2026-12-01: on the development set the usual wait is 2.1 s, his "quickly" at 2:11 is 4.9 s and his
-                        "late" at 2:43 is 6.2 s). `cost_s`: the flag time the stretch cost at his speed.
+                        Where a removal did take it after a chance, the row holds `wait_s`, the seconds from the first chance to the removal
+                        landing, and `slower_pct`, how much slower that is than the usual wait in per cent (`usual_wait()`: 2.1 s; under nought,
+                        quicker). It is late, and a fault (`late`; R-922: "a removal that was ready and came late is a fault"), where it is more
+                        than 50% slower than usual (R-941: "50% slower than the usual removal is late (e.g. in this case it would be 3.15s and we can
+                        say fault that removal is 50%, 86%, etc. slower than usual removal)"); else context. `cost_s`: the flag time the stretch cost
+                        at his speed.
       removed           good: a Cripple or slowing hex taken off with nobody free to do it sooner.
       knocked down      every knockdown on him: `chances`, each team mate (and he himself) with a prevention of group 3 ready, in reach and free to
                         cast it so that it would still have been on him at the knockdown, from when a pusher who carries a knockdown is on him
@@ -3400,6 +3419,7 @@ def flag_saves(E, ATT=None):
     F, m, M = E.F, E.m, E.M
     F.casts()
     En, A_, out = m.energy(), aimed(E), []
+    usual = usual_wait()
     is_intr = lambda sd: intr_kind(sd) is not None
     kd_skill = lambda sd: "Knockdown" in (sd.get("causes") or [])
     deaths = collections.defaultdict(list)
@@ -3470,7 +3490,7 @@ def flag_saves(E, ATT=None):
                 tried = [r for r in E.ia if r[2] == by and r[1] in mates and cs - .5 <= r[0] <= ce and not r[3]]
                 if not came or not (ready or tried): continue
                 who_ = [(r[1], F.name(r[1]) + " " + F.sname(r[5])) for r in tried] or ready
-                row(cs, "fault", "not interrupted", what=what, skill=name, of=m.roles[by], by=[n_ for _f, n_ in who_][:4], self=any(f == a for f, _n in who_),
+                row(cs, "count" if what == "spell" else "fault", "not interrupted", what=what, skill=name, of=m.roles[by], by=[n_ for _f, n_ in who_][:4], self=any(f == a for f, _n in who_),
                     cost_s=cost, **({"tried": [r[4] for r in tried]} if tried else {}))
             for i in m.o.get("interrupts") or []:           # the mirror: interrupts landed on him; and his own on a player pushing him (R-922: Rapid Fire)
                 if i[0] is None or not (t0 <= i[0] / 10 <= t1): continue
@@ -3507,11 +3527,13 @@ def flag_saves(E, ATT=None):
                                **({"self": True} if h == a else {})})
                 cost = None if frac is None else round((e_ - s_) * frac, 1)
                 wait = round(took_it[1] - s_ - min(c_["at"] for c_ in ch), 1) if took_it is not None and ch else None
-                row(s_, "fault" if ch and took_it is None else "context", "slowed", what=what, skill=skill, by=[F.name(src)] if src in m.PL else ["an archer"] if what == "Crippled" and skill == "Pin Down" else [],
+                slower = None if wait is None else round((wait / usual - 1) * 100)             # R-941: how much slower than the usual removal, in per cent
+                late = slower is not None and wait > LATE_REMOVAL * usual
+                row(s_, "fault" if ch and (took_it is None or late) else "context", "slowed", what=what, skill=skill, by=[F.name(src)] if src in m.PL else ["an archer"] if what == "Crippled" and skill == "Pin Down" else [],
                     archer=bool(what == "Crippled" and skill == "Pin Down" and src not in m.PL), s=round(e_ - s_, 1), ran_out=took_it is None,
                     removed=None if took_it is None else {"by": F.name(took_it[2]), "skill": F.sname(took_it[3]), "at": round(took_it[1] - s_, 1)},
                     others=[{"by": F.name(r[2]), "skill": F.sname(r[3]), "at": round(r[1] - s_, 1), "took": r[5]} for r in rem if not r[4]],
-                    chances=ch, cost_s=cost, after_s=max((c_["after_s"] for c_ in ch), default=0), wait_s=wait)
+                    chances=ch, cost_s=cost, after_s=max((c_["after_s"] for c_ in ch), default=0), wait_s=wait, slower_pct=slower, late=late)
                 if took_it is not None and not ch: row(took_it[1], "good", "removed", what=what, by=[F.name(took_it[2]) + " " + F.sname(took_it[3])], s=round(took_it[1] - s_, 1))
             # 3. every knockdown on him: could a prevention have been on him?
             for k, src, kname in F.kds_on(a, t0, t1):
@@ -3572,7 +3594,8 @@ def say_save(r):
             s += f" {c['by']}{' (the runner)' if c.get('self') else ''} had {', '.join(nm(x) for x in c['skills'])} ready and was free from {c['at']:g} s"
             s += (f"; cast {', '.join(nm(x[0]) + (' on ' + x[1] if x[1] else '') for x in c['then'])} first" if c["then"] else "")
             s += (f"; his {nm(c['own_removal'][0])} at {c['own_removal'][1]:g} s {c['own_removal'][2]}" if c.get("own_removal") else "") + f"; slowed {c['after_s']:g} s after that."
-        if r.get("wait_s") is not None: s += f" From the first chance to the removal: {r['wait_s']:g} s (late or not is not ruled yet)."
+        if r.get("wait_s") is not None:
+            s += f" From the first chance to the removal: {r['wait_s']:g} s, " + (f"{r['slower_pct']}% slower than the usual removal" if r["slower_pct"] > 0 else "no slower than the usual removal" if r["slower_pct"] == 0 else f"{-r['slower_pct']}% quicker than the usual removal") + (": late." if r["late"] else ".")
         return s + cost + died
     if k == "knocked down":
         s = head + f"knocked down by {', '.join(r['by']) or 'an NPC'} ({nm(r['skill'])})" + (", instant and nobody with a knockdown on him: no chance read." if r["instant"] else ".")
