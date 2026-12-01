@@ -53,6 +53,11 @@ anything is built on it (round 2's draft was built on one replay).
 - The cheapest model that fits the job: Fable only for engine judgement; mechanical runs, reads and pages on Opus or
   cheaper. A session's model is set when it starts, not switched after its first turn.
 
+- The documents sessions read are reviewed for size at the start of each round and whenever one grows past its
+  limit (his word, 1 December): what every session reads at start (CLAUDE.md, HANDOFF.md, WORKFLOW.md, OPUS.md's
+  top) is kept short; history moves out to an archive page; long pages are read by section through an index, never
+  whole. The coordinator measures them and puts the trims to him with the saving in tokens.
+
 ## Keeping him oriented
 - Every coordinator reply ends with the same four lines: **On GitHub** (what is saved), **Running** (sessions and
   runs, with what each waits for), **Waiting on you** (numbered, each with a recommendation, or "nothing"), **Next**
