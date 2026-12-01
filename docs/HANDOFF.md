@@ -8,15 +8,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Reading, 1: the top obelisk of Isle of Meditation is capped far more often than the count he was given.** He
-  was told 2 caps in 80 matches. By his own definition (a flag put down at the obelisk and a new flag at the spawn,
-  no pickup between) the engine reads 84 in 61 of the 130 counted matches there, 46 of them in the first minute
-  (most at 0:27 to 0:40). In 82 the flag is back at its spawn the second it is put down; only his two took 4 to 6 s.
-  To look at: chic v True, chic's Warrior at 0:28, https://gvg.report/report/041fd700-c4ee-5bee-a248-27631dfc2c04#map;
-  mddl v hold, hold at 0:31, https://gvg.report/report/10bc4cdc-245a-54f2-a51b-b4312437bf06#map. Are these caps?
-  (a) Yes: the obelisk is capped in nearly half the games, mostly at the start, and "one line a cap, a decision
-  later" (R-937) may deserve a second look (recommended to check: the data says so). (b) No: he says what they are,
-  and the engine's reading of a cap there is rebuilt. Nothing is built for the obelisk until he says.
+- **Reading, 1: the top obelisk of Isle of Meditation is capped far more often than the 2 in 80 he was given.** By
+  his own definition (a flag put down at the obelisk and a new flag at the spawn, no pickup between) the engine
+  reads 84 caps in 61 of the 130 counted matches there, 46 in the first minute (most at 0:27 to 0:40); in 82 the
+  flag is back at its spawn the second it is put down (his two took 4 to 6 s). To look at: chic v True, chic's
+  Warrior at 0:28, https://gvg.report/report/041fd700-c4ee-5bee-a248-27631dfc2c04#map; mddl v hold, hold at 0:31,
+  https://gvg.report/report/10bc4cdc-245a-54f2-a51b-b4312437bf06#map. Are these caps? (a) Yes: capped in nearly half
+  the games, and "one line a cap" (R-937) may deserve a second look (recommended to check); (b) no: he says what
+  they are, and the reading of a cap there is rebuilt. Nothing is built for the obelisk until he says.
 - **Reading, 2: on a flag run, whose fault is a snare or a knockdown that was not interrupted?** Filed as R-942
   ("the snares/kds are runner's fault, but the other should be a count"); the spells are a count now. Of the 120
   snares and knockdowns that landed on a runner with an interrupt ready (development set), the runner's own was
@@ -52,12 +51,11 @@ Rewritten each session; under 80 lines below the starter block. Read this, then 
 job is, then only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
 ## State (2026-12-01, afternoon; rulings to R-942, SO THE NEXT RULING IS R-943)
-- **`round2-reading` fa3aca7** (notes `docs/engine_notes/44-round-2.md`): round 2's steps 0 and 1 (the checks of the
-  data in every run, the lists file, saving a flag run, `execution.flag_saves`), R-941 and R-942 applied to it (33
-  of 111 removals late, 613 spells a count), and the flag lead beside a position read with the cap of its own
-  second (291 of 6,933 development plays move, in the lead alone). 323 Classic rows pass. The execution records
-  gain a key: round 2's trial is a "new readings" one. **Not landed:** the second runner who stops short,
-  `round2-second-runner` 5786a28 (his amended Men v RACK row holds; two Classic rows fail; 179 plays as built).
+- **`round2-reading` (engine fa3aca7; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 and 1 (the checks
+  of the data, the lists file, saving a flag run, `execution.flag_saves`) with R-941 and R-942 (33 of 111 removals
+  late, 613 spells a count), and the flag lead beside a position read with the cap of its own second (291 of 6,933
+  development plays move, in the lead alone). 323 Classic rows pass; round 2's trial is a "new readings" one. **Not
+  landed:** the second runner, `round2-second-runner` 5786a28 (two Classic rows fail; 179 plays as built).
 - **Round 1's Train batch landed** (run 46674645824, main 520e408): 1,015 matches read, 58,719 plays, gate passed;
   the win model 85% on unseen matches against 77% for strength alone. Nothing is running.
 - The workflow "Read fetched matches" (R-934) runs before any batch that takes matches in. Main's Flag advice cards
@@ -70,8 +68,8 @@ job is, then only the notes named beside the item you take up. Plan `docs/PLAN.m
    the runner pushed (3.2, groups 1 and 4, and a prot ahead of a burst no kill attempt holds); then 4 to 12.
    Still Reading's: the second runner (`round2-second-runner`, never merged as it is: rebuild it so that a player
    moving about in his own base is no runner going back, Men v hold 10:12; then Open, Reading 3); step 0's setup
-   tables, weapon sets and Mind skills (steps 7, 8); 3.8 against the data.
-   For Sentences and Report: `flag_saves`' shape and one run's rows, `docs/engine_notes/44-round-2-flag-saves-sample.json`.
+   tables, weapon sets and Mind skills (steps 7, 8); 3.8 against the data. For Sentences and Report: `flag_saves`'
+   rows (`docs/engine_notes/44-round-2-flag-saves-sample.json`): a new `side`, "count"; `late`, `slower_pct`.
 3. **Opus:** the grid's count at the checkpoint; 3.8's specification (the obelisk part waits, R-937); the team report.
 4. **After his marks:** `data/model/report_marks.json` into the review key; the cards and rows written again.
 5. **Sentences:** `cases.py times` on `round2-sentences` (d4b2dba): its figures to him before any card; round 2's words.
