@@ -45,7 +45,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - Python 3.12.10 is on this computer for his account (winget, his yes); the batch's packages are in the Reading
   worktree's `.venv`. A fix of memory or time alone that moves no play may be merged and a batch run again without
   asking (his standing yes, `docs/WORKFLOW.md`).
-- Branches: 13 deleted at his word (1 December); none of the old list is left.
+- **Asked 1 December (Opus): which reading time chooses the advice?** It is picked by what did best H s later, so the 60, 90
+  and 180 s rows of `knowledge/advice.md` are three advices. (a) Choose on 180 s, read it at 60/90/180 (recommended; Reading, a round's
+  list); (b) a time per kind of situation; (c) keep, the page saying so. Branches: 13 deleted at his word (1 December).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Read this, then `docs/WORKFLOW.md` if unsure whose a
@@ -84,7 +86,7 @@ job is, then only the notes named beside the item you take up. Plan `docs/PLAN.m
   needing 3x today's matches to call; rewritten by Train batch's finish job. Earlier: export workflow on main; notes 38; spec, 7.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
-- Done by Opus, 1 December: run report, exporter (`reports` 2ac68aa), `docs/opus/round1-checkpoint.md`, readability test, advice list.
+- Nothing waiting (Opus's work of 1 December is in the commits and CHANGELOG).
 
 ## Cautions
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's
