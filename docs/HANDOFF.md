@@ -36,10 +36,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Waits on him:** his marks on the five; the grid's question (2), which he answers later: what happened at five
   moves of the chance of winning that no moment covers (One v Crew 1:00, 10:30, 11:20; One v ohno 5:30 to 6:10 and
   10:00 to 10:40; detail in `docs/opus/round1-checkpoint.md`).
-- **Asked 1 December (Opus): the two prices side by side now?** The families are priced by the stand-in alone (R-904);
-  the win model's prices were last set beside them at the rebuild (521 matches: stand-in 14 better, 1 worse; win
-  model 11 better, 1 worse). R-904 runs them again "on the first big batch": this batch took in 636. Opus recommends
-  one run now (GitHub, no play moves), the two shown side by side.
+- **The two prices side by side (his yes, 1 December; run 46704346309; `docs/opus/prices-compared-2026-12-01.md`):**
+  stand-in 18 better, 28 no clear difference, 4 worse, 10 too few; win model 10, 41, 4, 5. Of the stand-in's four
+  "worse" (all split spots) three are no clear difference on the win model; a three-player split answered by one
+  defender at 90 s is worse on both. New "worse" on the win model only: collapsing on their split while down (60 s),
+  run again read 30 s after our cap (60 s), the opening's split from the gates (8:00). By R-858/R-894 the stand-in
+  stays (the win model's tests are not "no worse"). Waits on him: whether the round reads the split spots again.
 - Python 3.12.10 is on this computer for his account (winget, his yes); the batch's packages are in the Reading
   worktree's `.venv`. A fix of memory or time alone that moves no play may be merged and a batch run again without
   asking (his standing yes, `docs/WORKFLOW.md`).
