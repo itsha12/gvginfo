@@ -17,20 +17,25 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   (a) Yes: the obelisk is capped in nearly half the games, mostly at the start, and "one line a cap, a decision
   later" (R-937) may deserve a second look (recommended to check: the data says so). (b) No: he says what they are,
   and the engine's reading of a cap there is rebuilt. Nothing is built for the obelisk until he says.
-- **Reading, 2: when is a Cripple on the runner taken off "late"?** He called the removal at 2:11 in Men v RACK
-  (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map) quick: the 8 Monk could first have cast
-  Dismiss Condition at 2:11.5, protted the Dervish twice, and it landed 4.9 s after that. He called 2:43 late: the
-  Prot had Life Sheath ready from 2:45.4 and it landed 6.2 s after that. Over 111 such removals in the development
-  set the usual wait is 2.1 s, and nine in ten come inside 6.2 s. Options: (a) late is slower than nine removals in
-  ten, about 6 s after the first chance (recommended: it reads both of his moments as he did, the figure read again
-  from all counted matches); (b) late is slower than the usual 2.1 s (his 2:11 becomes a fault); (c) his own figure.
-  Until he answers the record holds the seconds and calls no removal late.
-- **Reading, 3: is every listed spell cast at a runner a missed interrupt, or only some?** He faulted Energy Surge
-  not interrupted with Power Spike up (2:45, 3:01). By the list he approved, Mind Wrack, Shatter Enchantment and
-  Energy Burn at the runner are read the same way: on the development set 613 of the 733 missed interrupts on a
-  runner are such spells (Mind Wrack 157), none costing flag time; 83 are snares and 37 knockdowns. Options: (a) keep
-  all as faults, shown apart from the ones that cost flag time (recommended); (b) only snares and knockdowns are
-  faults on a run, the spells a figure; (c) he names the spells that count.
+- **Reading, 2: on a flag run, whose fault is a snare or a knockdown that was not interrupted?** His answer is
+  filed (R-942: "the snares/kds are runner's fault, but the other should be a count"); the spells are a count now.
+  Of the 120 snares and knockdowns that landed on a runner with an interrupt ready (development set), the runner's
+  own interrupt was ready in 56; in 64 only a team mate's was (Men v RACK 3:29,
+  https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map: Pin Down on RACK's Mes/A, his own Complicate
+  recharging, RACK's Stand Mes's Complicate in range). Options: (a) a fault of the runner's team either way, the
+  row naming who had the interrupt and marking the runner's own (as built; recommended); (b) a fault only where the
+  runner's own interrupt was ready, a team mate's missed one a count; (c) the runner's own his fault, a team
+  mate's that player's, said apart. Also for him to know: by R-941 (late is 50% slower than the usual 2.1 s, so
+  3.15 s) the removal he called quick at 2:11 reads late (4.9 s after the 8 Monk's first chance, 133% slower);
+  2:43 is late (195% slower), 1:12 is not. His word if 2:11 should be no fault.
+- **Reading, 3: is hold v RACK 3:04 a RACK double run, as he amended Men v RACK 0:51 to be?**
+  https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map: hold caps at 2:16; RACK's Air Ele 2 leaves
+  the stand at 2:28 and waits just outside his flag spawn from 2:42; RACK's Rit/Para caps at 2:50; the Air Ele
+  takes the next flag at 2:54 and caps at 3:47. He graded the row Classic and correct as "RACK single run (Air Ele
+  2); hold single run (Earth Ele)", told from hold's cap at 3:04. It is the shape of Men v RACK 0:51: a second
+  player gone back before his team's cap. Options: (a) amend it: a RACK double run, told from 2:28 (recommended:
+  R-472, R-485); (b) it stays a single run, and he says what differs. The fix for a second runner who stops short
+  of his spawn waits on this.
 - Filed (R-938 to R-940): he marks round 1's five reports as proposed (MBP v Crew b2611ae9, BcS v Book 773967ee,
   chic v cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c); split at all and Discovery to round 3's list.
 - **Waits on him:** his marks on the five; the grid's question (2), which he answers later: what happened at five
@@ -53,12 +58,17 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Read this, then `docs/WORKFLOW.md` if unsure whose a
 job is, then only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-01, afternoon; rulings to R-940, SO THE NEXT RULING IS R-941)
+## State (2026-12-01, afternoon; rulings to R-942, SO THE NEXT RULING IS R-943)
 - **Round 2's steps 0 and 1 are built on `round2-reading`** (notes `docs/engine_notes/44-round-2.md`): the checks of
   the data counted by every run, the lists file (groups 2 and 3), saving a flag run (`execution.flag_saves`). No
   play moves: 6,933 plays the same on the development set, 323 Classic rows pass. The execution records gain a key,
-  so round 2's trial is a "new readings" one. Men v RACK 0:57 to 3:53 reads as he read it but for what waits on
-  him (Open, Reading 2) and his good Aura of Faith of 3:47 (step 3).
+  so round 2's trial is a "new readings" one. Men v RACK 0:57 to 3:53 reads as he read it but for his good Aura of
+  Faith of 3:47 (step 3) and the removal of 2:11, late by R-941.
+- **Since, on `round2-reading` fa3aca7:** R-941 and R-942 applied to the flag run (33 of 111 removals late; 613
+  spells a count; no play moves); the flag lead beside a position read with the cap of its own second (291 of 6,933
+  plays move, in the lead alone; 323 Classic rows pass). **Not landed:** the second runner who stops short, on
+  `round2-second-runner` 5786a28: it makes his amended Men v RACK row hold, meets two Classic rows (Open, Reading 3;
+  and Men v hold 10:12, a misreading to rebuild), and moves 179 plays as built (notes 44 round 2).
 - **Round 1's Train batch landed** (run 46674645824, main 520e408): 1,015 matches read, 58,719 plays, gate passed;
   the win model 85% on unseen matches against 77% for strength alone. Nothing is running.
 - The workflow "Read fetched matches" (R-934) runs before any batch that takes matches in. Main's Flag advice cards
@@ -69,9 +79,9 @@ job is, then only the notes named beside the item you take up. Plan `docs/PLAN.m
 2. **Reading: round 2's Phase B goes on, `round2-reading`** (a fresh session; the engine runs on this computer,
    notes 44 round 2, first part): step 2, the main fight of 6 v 6 or fewer while a split is out (R-914); step 3,
    the runner pushed (3.2, groups 1 and 4, and a prot ahead of a burst no kill attempt holds); then 4 to 12.
-   Not done and still Reading's: the two faults from Men v RACK 0:51 (notes 38, last items: a second runner who
-   stops short, 18 flag plays in 13 development matches; `_state`'s stand against the flag lead, 224 plays), each
-   moving plays; step 0's setup tables, weapon sets and Mind skills (with steps 7 and 8); 3.8 against the data.
+   Not done and still Reading's: the second runner who stops short (`round2-second-runner`: rebuild it so that a
+   player moving about in his own base is no runner going back, then his answer to Open, Reading 3; never merge it
+   as it is); step 0's setup tables, weapon sets and Mind skills (with steps 7 and 8); 3.8 against the data.
    For Sentences and Report: `flag_saves`' shape and one run's rows, `docs/engine_notes/44-round-2-flag-saves-sample.json`.
 3. **Opus:** the grid's count at the checkpoint; 3.8's specification (the obelisk part waits, R-937); the team report.
 4. **After his marks:** `data/model/report_marks.json` into the review key; the cards and rows written again.
@@ -81,7 +91,8 @@ job is, then only the notes named beside the item you take up. Plan `docs/PLAN.m
 - Round 2, steps 0 and 1 (in full: notes 44 round 2): four of the checks stop a run; a snare or knockdown not
   interrupted is a fault only where it landed; each skill at the runner is its own chance; a monk whose removal
   took another condition is no chance; a slow begun before the pickup is not the run's; a bow attack lands inside
-  2.5 s; the two Reading faults were left for a session of their own (each moves plays).
+  2.5 s. Since: the usual wait of R-941 is one figure for every match, kept in `round2_lists.json` and read again
+  at the checkpoint; a count is its own kind of entry beside fault and good; the second-runner fix is held back.
 - Opus: the advice list (`knowledge/advice.md`, Model tab): "not enough matches" = under 30 cases a side, or a range over 8 points
   needing 3x today's matches to call; rewritten by Train batch's finish job. Earlier: export workflow on main; notes 38; spec, 7.
 

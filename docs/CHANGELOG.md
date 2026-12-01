@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, afternoon (Fable, Reading lane, a second session): his two answers on the flag run, and the two faults from Men v RACK 0:51
+- R-941 filed and built: a removal on a slowed runner is late, and a fault, more than 50% slower than the usual wait (2.1 s; 33 of 111 on the development set); the row says how much slower.
+- R-942 filed and built: a snare or knockdown not interrupted is a fault, any other listed spell a count (613 rows). Whose fault it is ("runner's fault") is put back to him.
+- The flag lead beside a position is read with the cap of its own second (`_state`): 291 of 6,933 plays move, in the lead alone; 323 Classic rows pass. `round2-reading` fa3aca7.
+- The second runner who stops short: built on `round2-second-runner` (5786a28), not landed. It makes his amended row hold, meets two Classic rows (hold v RACK 3:04, put to him; Men v hold 10:12, a misreading to rebuild) and moves 179 plays, not 18.
+
 ## 2026-12-01, afternoon (Fable, Reading lane, the same session): round 2's steps 0 and 1 on `round2-reading`
 - Python 3.12.10 on his computer (his yes); the engine runs there (the development set in two minutes; a Windows fault of the worker pool worked round, notes 44, round 2).
 - R-937 filed (each cap of the top obelisk one line for now).

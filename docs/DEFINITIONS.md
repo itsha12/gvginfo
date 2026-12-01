@@ -615,10 +615,13 @@ energy, degen, execution; the last section says where every ruling no other page
   a play as each team's own entry (R-912). Every part of a report, read or not, is a row of the coverage grid
   (`docs/PLAN.md`, 12; R-913), checked at a round's start by four questions and at a checkpoint by a count (R-919).
   The readings of round 2, with what R-916 added, are specified in `docs/opus/execution-round2-draft.md`.
-- A flag run is saved by interrupts, removals and preventions, the runner's own among them (R-910, R-922): a snare, a
-  knockdown or a spell cast at the runner that a ready interrupt could have stopped is a fault, his own where the
-  interrupt was his; a player's Pin Down can be interrupted (R-727), an archer's is read from the outcome (R-909). A
-  removal that was ready and came late is a fault; where the record shows the removal took another condition, the
+- A flag run is saved by interrupts, removals and preventions, the runner's own among them (R-910, R-922): a snare or a
+  knockdown cast at the runner that a ready interrupt could have stopped is a fault, and any other listed spell at
+  him not interrupted is a count, not a fault (R-942; whether the fault is the runner's own alone or his team's is
+  put back to him: built as the team's, his own interrupt marked); a player's Pin Down can be interrupted (R-727),
+  an archer's is read from the outcome (R-909). A removal that was ready and came late is a fault: late is more
+  than 50% slower than the usual wait from the first chance to the removal landing (2.1 s, so 3.15 s), and the
+  record says how much slower in per cent (R-941); where the record shows the removal took another condition, the
   monk is not at fault; a monk out of range is not at fault for the cast (whether he could have stood in range is
   positioning, round 3: R-923). The runner's defence on a pusher is a chance each time it is ready over the push.
   Good play is said for the team that made it: the runner's hex on the pusher, a team mate attacking the pusher,
