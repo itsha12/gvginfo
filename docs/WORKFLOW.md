@@ -52,6 +52,12 @@ anything is built on it (round 2's draft was built on one replay).
   archived, not kept open.
 - The cheapest model that fits the job: Fable only for engine judgement; mechanical runs, reads and pages on Opus or
   cheaper. A session's model is set when it starts, not switched after its first turn.
+- The cloud-session tools (`claude-code-remote`, about 30k tokens a session) are off for this project (his yes, 1
+  December; checked with `/context`). The setting is per folder, so the coordinator makes each lane's worktree
+  itself (`git worktree add .claude/worktrees/<lane-job> -b <branch> origin/main`), runs
+  `node tools/claude_noremote.mjs <that folder>`, then starts the lane session in that folder. If a session can
+  only be started in a new worktree of the app's own, the script is run on that folder at once (the next session
+  there starts without the tools).
 - Standing yes (his word, 1 December): a fix that only changes how a run uses memory or time, moves no plays and
   passes its checks is merged and the run started again without asking him; anything that moves a play goes to him
   first.
