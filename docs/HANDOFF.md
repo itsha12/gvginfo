@@ -59,9 +59,16 @@ removal are filed (R-960, R-961) and built.
   the tick though 30 s away with the enemy runner stopped, a one-reading fight flicker moving the chance 14 and back
   (2:25), two deaths 64 to 39 to 57 in 10 s (12:45). Still for Reading: the rule checks across all matches (boost
   jump, deaths undone by a res, lag at a collapse) and the stand read as nobody's at Men v HC 0:00 to 4:50.
-- **8. Read a flag decision at the end of its exchange** (both runs home), not at a fixed 60 s. Recommended: yes.
-- **9. His boost-clock rule as a test on the data:** the chance a boost lands, by seconds left against the enemy's
-  run time, to see whether the price should rise as the clock passes the run time. Recommended: yes.
+- **For Reading to file, settled (1 December):** a flag call judged at the end of its exchange: "Yes, that would be
+  ideal but I don't know how to implement." Claude's choice: read at the later of the two flags' arrival (each run's
+  record holds it); where one runner is stopped or no answer is sent, at the boost that follows. Until built, the
+  60 s flag figures are not used (bears on Time X for the flag kinds, R-943). A boost before it lands: "the boost
+  doesn't influence that much until it actually lands ... if it is 'certain', before those players actually get the
+  benefit from the morale boost, they are still at the same risk of dying to the number advantage caused by not
+  running." No "safe boost" rule; a test instead: with a boost under 30 s away and no enemy flag able to arrive in
+  time, how often that team won against what the win model said (flat until the tick if the model is right there).
+  Reading's order in the price review: the counts across all 1,011 matches (that boost test, a death then a quick
+  res, the fight state flicker, NPC worth by minute, the builds' start level), then the end-of-exchange reading.
 - **For Reading, part of the price review (his "Sounds good", 1 December, to a Fable chat):** a logic pass on the
   price. Part 1, without him: both prices (`winmodel-series` and the stand-in) tested against symmetry (an equal
   trade, such as both teams running at once, nets to about zero), strength never moving the chance inside a game,
