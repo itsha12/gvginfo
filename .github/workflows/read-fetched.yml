@@ -1,0 +1,74 @@
+name: Read fetched matches
+
+# The read of the fetched matches for errors (R-934): run before any Train batch is started, so that a batch is never the first thing to read a new
+# match (round 1's batch, 46565425221, died on six of the 491 it was the first to read). Sixteen machines each read their share of the stored
+# replays the next batch would take in, every match through every step of a batch that reads one match by itself (tools/golden/readcheck.py);
+# "result" names every match that stopped, by fault, and fails if there is one. Nothing is taken in, nothing is committed.
+# Run it from the branch a batch will run from ("Use workflow from"): the engine that reads is that branch's.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Only these matches (ids or their first characters, comma-separated; blank = every stored replay not yet taken in)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: read-fetched-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]      # the same number is the step's shard count below
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - name: The replays
+        run: git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+      - name: Read this machine's share of the fetched matches
+        env:
+          IDS: ${{ github.event.inputs.ids }}
+        run: python3 tools/golden/readcheck.py read /tmp/readcheck --shard ${{ matrix.k }} 16 --jobs "$(nproc)" --ids "$IDS"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: readcheck-${{ matrix.k }}
+          path: /tmp/readcheck
+          retention-days: 7
+
+  result:
+    needs: read
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: readcheck-*
+          path: /tmp/readcheck
+      - name: Every match that stopped
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          python3 tools/golden/readcheck.py result /tmp/readcheck | tee /tmp/result.txt
+          s=${PIPESTATUS[0]}
+          { echo '```'; cat /tmp/result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $s
