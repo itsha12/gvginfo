@@ -11,13 +11,15 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
   run again without asking (his standing yes, `docs/WORKFLOW.md`).
 - To come to him now the batch has landed: its snapshot; round 1's five reports to mark, with the grid's questions (1)
   and (2) (Opus); Opus's team report.
-- R-932 put three kinds on round 3's list (the numbers moments, a team held in its base, the boost, each told as a
-  decision card): his to move into round 2.
-- His to overrule (R-924): the top obelisk of Isle of Meditation counted with the errands taken up now.
-- His to delete (a chat cannot): the branches `bundle-4`, `match-report`, `report-prototype`, `mechanics-off`,
-  `wiki-on-builds`, `baseline-2026-11-15`, `plan-report-first`, `round0-reading`, `report-marks`, `round1-reading`,
-  `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory`, `batch-fightstate-memory`, `batch-henchman-values` (all merged); `batch-pressure-memory` (not merged,
-  R-933); `read-check`, `read-check-main` (the read's test branches); `team-report-proto` (superseded).
+- **His word to the coordinator, 1 December, for Reading to file as rulings:** (a) R-932's three kinds (the numbers
+  moments, a team held in its base, the boost) stay on round 3's list, not round 2. (b) Overruling R-924's last part:
+  "top obelisk of Isle of Meditation is not a first-minute errand. It should be handled differently." 3.8 is built
+  for Druid's Isle's vine seed only; the obelisk waits on how he wants it handled (asked; R-931's one line per cap
+  and the `other_stand` check stand).
+- Branches: the coordinator can delete them from the local clone. Merged and still on GitHub: `round0-reading`,
+  `round1-reading`, `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory`,
+  `batch-fightstate-memory`, `batch-henchman-values`, `read-check-main`. Not merged: `batch-pressure-memory`
+  (R-933), `read-check`, `team-report-proto`. Deleted at his word only.
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. `CLAUDE.md` is loaded already: read this, then
