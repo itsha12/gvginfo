@@ -46,7 +46,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   readability test on `knowledge/model.md`.
 - Round 2: the first-minute errands' specification for Druid's Isle (the vine seed) and Isle of Meditation (the top
   obelisk), as section 3.8 of `docs/opus/execution-round2-draft.md`, from his rulings R-878 to R-882 and the stored
-  matches; his word on the team report prototype (`team-report-proto` 19231e2), then its changes. At round 1's Train
+  matches; the match report's team and view toggles (`report-by-team` d462e18, his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete). At round 1's Train
   batch: the grid's questions (1) and (2), with the five reports.
 
 ## The match report (the output, R-897)
@@ -268,6 +268,7 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).
 
 ## Log (newest first)
+- 2026-11-30, night: at his word the team report folded into the match report as two toggles (`report-by-team` d462e18; checked in a headless Chrome on two matches, no script error; a viewing copy as an artifact).
 - 2026-11-30, night: his answers of 21:46 filed for Fable (the six groups approved with changes; his account of Men v
   RACK's flag run as grid question (3); the errands taken up for the halls with matches as grid question (4)).
 - 2026-11-30, evening: round 2's Phase A. "For Fable" cleared of the round 2 item (filed) and `round1-report`'s merge (now
