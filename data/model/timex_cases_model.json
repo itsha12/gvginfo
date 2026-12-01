@@ -1,0 +1,2994 @@
+{
+ "about": "cases.py timex: Time X by kind of decision (his model of 1 December 2026; R-890). The gap between two answers in win points (the stand-in's price, R-904) at each time after the decision, and the earliest time it has reached 0.9 of the largest it gets. A report; no card reads it.",
+ "matches": 1012,
+ "price": "win model",
+ "shown": 0.9,
+ "rough": 0.75,
+ "draws": 300,
+ "decisions": {
+  "Their flag run, our answer read 15 s after their runner set off: a runner of ours out, against none yet": {
+   "cases": [
+    759,
+    2689
+   ],
+   "matches": [
+    345,
+    729
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.28,
+     -0.11,
+     0.67
+    ],
+    [
+     0.22,
+     -0.26,
+     0.68
+    ],
+    [
+     0.04,
+     -0.57,
+     0.56
+    ],
+    [
+     0.23,
+     -0.46,
+     0.86
+    ],
+    [
+     0.34,
+     -0.47,
+     1.03
+    ],
+    [
+     0.37,
+     -0.57,
+     1.16
+    ]
+   ],
+   "first": [
+    0.19,
+    -0.09,
+    -0.39,
+    -0.12,
+    0.14,
+    0.09
+   ],
+   "second": [
+    -0.1,
+    -0.31,
+    -0.42,
+    -0.35,
+    -0.2,
+    -0.29
+   ],
+   "before": [
+    -0.04,
+    -0.59,
+    0.5
+   ],
+   "largest_at": 180,
+   "clear": false,
+   "time_x": 150,
+   "time_x_rough": 30,
+   "draws": {
+    "30": 0.19,
+    "60": 0.1,
+    "90": 0.1,
+    "120": 0.1,
+    "150": 0.25,
+    "180": 0.26
+   },
+   "left_at_last": 1.0,
+   "clock": "their runner setting off"
+  },
+  "Their flag run, our answer read 30 s after their runner set off: a runner of ours out, against none yet": {
+   "cases": [
+    408,
+    1888
+   ],
+   "matches": [
+    271,
+    675
+   ],
+   "times": [
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.87,
+     -1.57,
+     -0.21
+    ],
+    [
+     -0.8,
+     -1.58,
+     0.04
+    ],
+    [
+     -0.25,
+     -1.14,
+     0.72
+    ],
+    [
+     -0.07,
+     -0.91,
+     0.83
+    ],
+    [
+     -0.12,
+     -1.16,
+     0.83
+    ]
+   ],
+   "first": [
+    -0.89,
+    -0.98,
+    -0.41,
+    -0.07,
+    -0.18
+   ],
+   "second": [
+    -0.01,
+    -0.18,
+    -0.16,
+    0.0,
+    -0.06
+   ],
+   "before": [
+    0.23,
+    -0.5,
+    1.02
+   ],
+   "largest_at": 60,
+   "clear": true,
+   "time_x": 60,
+   "time_x_rough": 60,
+   "draws": {
+    "60": 0.53,
+    "90": 0.26,
+    "120": 0.05,
+    "150": 0.07,
+    "180": 0.1
+   },
+   "left_at_last": 0.14,
+   "clock": "their runner setting off"
+  },
+  "Our flag just in, theirs still on its way, read 15 s after our cap: run again, against none yet": {
+   "cases": [
+    568,
+    748
+   ],
+   "matches": [
+    253,
+    395
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.32,
+     -0.21,
+     0.82
+    ],
+    [
+     0.71,
+     0.06,
+     1.36
+    ],
+    [
+     1.32,
+     0.54,
+     2.11
+    ],
+    [
+     0.92,
+     -0.13,
+     1.92
+    ],
+    [
+     0.23,
+     -1.02,
+     1.41
+    ],
+    [
+     0.52,
+     -0.75,
+     1.87
+    ]
+   ],
+   "first": [
+    2.1,
+    1.24,
+    1.41,
+    1.49,
+    1.0,
+    0.96
+   ],
+   "second": [
+    1.79,
+    0.53,
+    0.09,
+    0.57,
+    0.77,
+    0.45
+   ],
+   "before": [
+    0.32,
+    -0.24,
+    0.89
+   ],
+   "largest_at": 90,
+   "clear": true,
+   "time_x": 90,
+   "time_x_rough": 90,
+   "draws": {
+    "30": 0.0,
+    "60": 0.06,
+    "90": 0.69,
+    "120": 0.09,
+    "150": 0.07,
+    "180": 0.09
+   },
+   "left_at_last": 0.39,
+   "clock": "our cap"
+  },
+  "Our flag just in, theirs still on its way, read 30 s after our cap: run again, against none yet": {
+   "cases": [
+    84,
+    405
+   ],
+   "matches": [
+    65,
+    284
+   ],
+   "times": [
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.32,
+     -1.81,
+     1.02
+    ],
+    [
+     0.1,
+     -1.73,
+     1.83
+    ],
+    [
+     1.34,
+     -1.06,
+     3.62
+    ],
+    [
+     1.26,
+     -1.17,
+     3.57
+    ],
+    [
+     0.92,
+     -1.64,
+     3.36
+    ]
+   ],
+   "first": [
+    0.01,
+    -0.22,
+    1.2,
+    1.79,
+    1.37
+   ],
+   "second": [
+    0.33,
+    -0.33,
+    -0.13,
+    0.53,
+    0.46
+   ],
+   "before": [
+    0.1,
+    -1.39,
+    1.87
+   ],
+   "largest_at": 120,
+   "clear": false,
+   "time_x": 120,
+   "time_x_rough": 120,
+   "draws": {
+    "60": 0.16,
+    "90": 0.1,
+    "120": 0.36,
+    "150": 0.18,
+    "180": 0.19
+   },
+   "left_at_last": 0.69,
+   "clock": "our cap"
+  },
+  "Their boost is 30 s away: run a flag, against send none": {
+   "cases": [
+    1434,
+    1038
+   ],
+   "matches": [
+    590,
+    544
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     1.52,
+     1.06,
+     1.95
+    ],
+    [
+     1.76,
+     1.09,
+     2.46
+    ],
+    [
+     2.0,
+     1.19,
+     2.8
+    ],
+    [
+     2.41,
+     1.45,
+     3.44
+    ],
+    [
+     2.43,
+     1.43,
+     3.55
+    ],
+    [
+     2.39,
+     1.31,
+     3.54
+    ]
+   ],
+   "first": [
+    1.42,
+    -0.19,
+    -0.61,
+    -0.19,
+    -0.19,
+    -0.26
+   ],
+   "second": [
+    -0.1,
+    -1.96,
+    -2.62,
+    -2.6,
+    -2.62,
+    -2.65
+   ],
+   "before": null,
+   "largest_at": 150,
+   "clear": true,
+   "time_x": 120,
+   "time_x_rough": 90,
+   "draws": {
+    "30": 0.05,
+    "60": 0.07,
+    "90": 0.08,
+    "120": 0.56,
+    "150": 0.17,
+    "180": 0.08
+   },
+   "left_at_last": 0.98,
+   "clock": "30 s before their boost"
+  },
+  "Our flag already in hand as theirs comes: overcap at once, against capped before theirs got in": {
+   "cases": [
+    72,
+    137
+   ],
+   "matches": [
+    58,
+    101
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.26,
+     -0.86,
+     1.69
+    ],
+    [
+     2.33,
+     0.7,
+     4.24
+    ],
+    [
+     4.38,
+     2.56,
+     6.63
+    ],
+    [
+     3.02,
+     1.34,
+     5.19
+    ],
+    [
+     2.85,
+     0.62,
+     5.26
+    ],
+    [
+     2.7,
+     0.16,
+     5.44
+    ]
+   ],
+   "first": [
+    -0.09,
+    1.08,
+    1.4,
+    1.71,
+    1.29,
+    0.92
+   ],
+   "second": [
+    -0.35,
+    -1.24,
+    -2.98,
+    -1.31,
+    -1.57,
+    -1.78
+   ],
+   "before": [
+    2.41,
+    0.73,
+    4.15
+   ],
+   "largest_at": 90,
+   "clear": true,
+   "time_x": 90,
+   "time_x_rough": 90,
+   "draws": {
+    "30": 0.0,
+    "60": 0.01,
+    "90": 0.95,
+    "120": 0.0,
+    "150": 0.02,
+    "180": 0.02
+   },
+   "left_at_last": 0.62,
+   "clock": "their runner setting off"
+  },
+  "Down on numbers from a runner away or players on the way: fall to footmen, against stay and fight": {
+   "cases": [
+    66,
+    459
+   ],
+   "matches": [
+    65,
+    353
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -1.86,
+     -3.41,
+     -0.36
+    ],
+    [
+     -1.55,
+     -3.63,
+     0.47
+    ],
+    [
+     -1.32,
+     -3.71,
+     1.11
+    ],
+    [
+     -0.68,
+     -3.36,
+     1.71
+    ],
+    [
+     -0.5,
+     -3.83,
+     1.98
+    ],
+    [
+     0.13,
+     -3.64,
+     3.51
+    ]
+   ],
+   "first": [
+    -2.56,
+    -2.3,
+    -1.57,
+    -1.34,
+    -1.33,
+    -0.51
+   ],
+   "second": [
+    -0.7,
+    -0.75,
+    -0.25,
+    -0.66,
+    -0.82,
+    -0.64
+   ],
+   "before": [
+    -1.03,
+    -2.38,
+    0.28
+   ],
+   "largest_at": 30,
+   "clear": true,
+   "time_x": 30,
+   "time_x_rough": 30,
+   "draws": {
+    "30": 0.39,
+    "60": 0.15,
+    "90": 0.09,
+    "120": 0.05,
+    "150": 0.12,
+    "180": 0.19
+   },
+   "left_at_last": -0.07,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down on numbers from a runner away or players on the way: retreat to the pit, against stay and fight": {
+   "too_few": true,
+   "calls": {
+    "stay and fight": 459,
+    "retreat to the pit": 17
+   }
+  },
+  "Down on numbers from a runner away or players on the way: trade with a split, against stay and fight": {
+   "too_few": true,
+   "calls": {
+    "stay and fight": 459,
+    "trade with a split": 7
+   }
+  },
+  "Down on numbers from kills: fall to footmen, against stay and fight": {
+   "cases": [
+    352,
+    1001
+   ],
+   "matches": [
+    279,
+    544
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -1.48,
+     -2.46,
+     -0.56
+    ],
+    [
+     -0.8,
+     -1.92,
+     0.28
+    ],
+    [
+     -0.6,
+     -1.76,
+     0.59
+    ],
+    [
+     0.19,
+     -1.21,
+     1.47
+    ],
+    [
+     0.09,
+     -1.47,
+     1.48
+    ],
+    [
+     0.35,
+     -1.18,
+     1.93
+    ]
+   ],
+   "first": [
+    -3.88,
+    -2.86,
+    -2.54,
+    -2.05,
+    -2.63,
+    -2.81
+   ],
+   "second": [
+    -2.4,
+    -2.06,
+    -1.93,
+    -2.25,
+    -2.73,
+    -3.16
+   ],
+   "before": [
+    -0.84,
+    -1.73,
+    0.06
+   ],
+   "largest_at": 30,
+   "clear": true,
+   "time_x": 30,
+   "time_x_rough": 30,
+   "draws": {
+    "30": 0.69,
+    "60": 0.02,
+    "90": 0.02,
+    "120": 0.08,
+    "150": 0.04,
+    "180": 0.15
+   },
+   "left_at_last": -0.23,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down on numbers from kills: retreat to the pit, against stay and fight": {
+   "cases": [
+    202,
+    1001
+   ],
+   "matches": [
+    184,
+    544
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.34,
+     -1.65,
+     1.0
+    ],
+    [
+     -0.73,
+     -2.38,
+     0.95
+    ],
+    [
+     -0.59,
+     -2.26,
+     1.14
+    ],
+    [
+     -1.08,
+     -2.65,
+     0.7
+    ],
+    [
+     -2.05,
+     -3.73,
+     -0.16
+    ],
+    [
+     -1.84,
+     -3.6,
+     0.1
+    ]
+   ],
+   "first": [
+    -2.73,
+    -2.79,
+    -2.52,
+    -3.33,
+    -4.78,
+    -5.0
+   ],
+   "second": [
+    -2.4,
+    -2.06,
+    -1.93,
+    -2.25,
+    -2.73,
+    -3.16
+   ],
+   "before": [
+    0.82,
+    -0.31,
+    1.87
+   ],
+   "largest_at": 150,
+   "clear": true,
+   "time_x": 150,
+   "time_x_rough": 150,
+   "draws": {
+    "30": 0.05,
+    "60": 0.05,
+    "90": 0.05,
+    "120": 0.01,
+    "150": 0.77,
+    "180": 0.08
+   },
+   "left_at_last": 0.9,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down on numbers from kills: trade with a split, against stay and fight": {
+   "too_few": true,
+   "calls": {
+    "stay and fight": 1001,
+    "trade with a split": 22
+   }
+  },
+  "Up on numbers from a runner away or players on the way: push into their base for NPCs, against stay and kill": {
+   "cases": [
+    41,
+    330
+   ],
+   "matches": [
+    40,
+    277
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     2.29,
+     0.36,
+     4.05
+    ],
+    [
+     3.95,
+     1.16,
+     6.62
+    ],
+    [
+     3.35,
+     -0.63,
+     7.4
+    ],
+    [
+     0.59,
+     -6.05,
+     7.3
+    ],
+    [
+     1.77,
+     -4.89,
+     8.68
+    ],
+    [
+     1.28,
+     -6.35,
+     8.34
+    ]
+   ],
+   "first": [
+    3.07,
+    4.88,
+    3.67,
+    1.49,
+    2.56,
+    2.29
+   ],
+   "second": [
+    0.78,
+    0.94,
+    0.32,
+    0.9,
+    0.79,
+    1.01
+   ],
+   "before": [
+    1.35,
+    0.26,
+    2.52
+   ],
+   "largest_at": 60,
+   "clear": true,
+   "time_x": 60,
+   "time_x_rough": 60,
+   "draws": {
+    "30": 0.07,
+    "60": 0.34,
+    "90": 0.13,
+    "120": 0.19,
+    "150": 0.15,
+    "180": 0.12
+   },
+   "left_at_last": 0.33,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up on numbers from a runner away or players on the way: run a flag for a backup, against stay and kill": {
+   "cases": [
+    34,
+    330
+   ],
+   "matches": [
+    32,
+    277
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     2.01,
+     0.35,
+     3.82
+    ],
+    [
+     1.07,
+     -0.92,
+     3.16
+    ],
+    [
+     3.4,
+     1.06,
+     5.77
+    ],
+    [
+     2.54,
+     -0.05,
+     5.37
+    ],
+    [
+     3.79,
+     0.92,
+     6.89
+    ],
+    [
+     2.1,
+     -0.64,
+     4.99
+    ]
+   ],
+   "first": [
+    2.78,
+    2.0,
+    3.73,
+    3.43,
+    4.58,
+    3.11
+   ],
+   "second": [
+    0.78,
+    0.94,
+    0.32,
+    0.9,
+    0.79,
+    1.01
+   ],
+   "before": [
+    3.93,
+    1.09,
+    7.42
+   ],
+   "largest_at": 150,
+   "clear": true,
+   "time_x": 150,
+   "time_x_rough": 90,
+   "draws": {
+    "30": 0.07,
+    "60": 0.02,
+    "90": 0.41,
+    "120": 0.09,
+    "150": 0.41,
+    "180": 0.01
+   },
+   "left_at_last": 0.55,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up on numbers from a runner away or players on the way: fall back and reset, against stay and kill": {
+   "cases": [
+    34,
+    330
+   ],
+   "matches": [
+    33,
+    277
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.05,
+     -1.42,
+     1.45
+    ],
+    [
+     -0.26,
+     -1.96,
+     1.41
+    ],
+    [
+     0.31,
+     -1.36,
+     2.34
+    ],
+    [
+     -0.94,
+     -3.89,
+     1.92
+    ],
+    [
+     -2.19,
+     -6.3,
+     1.6
+    ],
+    [
+     -4.55,
+     -8.51,
+     -0.9
+    ]
+   ],
+   "first": [
+    0.72,
+    0.68,
+    0.64,
+    -0.04,
+    -1.39,
+    -3.54
+   ],
+   "second": [
+    0.78,
+    0.94,
+    0.32,
+    0.9,
+    0.79,
+    1.01
+   ],
+   "before": [
+    1.0,
+    -1.8,
+    3.6
+   ],
+   "largest_at": 180,
+   "clear": true,
+   "time_x": 180,
+   "time_x_rough": 180,
+   "draws": {
+    "30": 0.01,
+    "60": 0.01,
+    "90": 0.03,
+    "120": 0.04,
+    "150": 0.07,
+    "180": 0.85
+   },
+   "left_at_last": 1.0,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up on numbers from a runner away or players on the way: push their flagger, against stay and kill": {
+   "too_few": true,
+   "calls": {
+    "stay and kill": 330,
+    "push their flagger": 2
+   }
+  },
+  "Up on numbers from kills: push into their base for NPCs, against stay and kill": {
+   "cases": [
+    352,
+    1344
+   ],
+   "matches": [
+    285,
+    659
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.1,
+     -0.94,
+     0.62
+    ],
+    [
+     0.17,
+     -0.9,
+     1.15
+    ],
+    [
+     0.39,
+     -0.58,
+     1.43
+    ],
+    [
+     0.9,
+     -0.16,
+     2.0
+    ],
+    [
+     0.85,
+     -0.35,
+     2.09
+    ],
+    [
+     0.66,
+     -0.63,
+     1.94
+    ]
+   ],
+   "first": [
+    2.5,
+    2.42,
+    2.55,
+    3.2,
+    3.81,
+    4.07
+   ],
+   "second": [
+    2.6,
+    2.25,
+    2.16,
+    2.31,
+    2.96,
+    3.41
+   ],
+   "before": [
+    0.81,
+    0.11,
+    1.57
+   ],
+   "largest_at": 120,
+   "clear": false,
+   "time_x": 120,
+   "time_x_rough": 120,
+   "draws": {
+    "30": 0.15,
+    "60": 0.07,
+    "90": 0.06,
+    "120": 0.42,
+    "150": 0.22,
+    "180": 0.08
+   },
+   "left_at_last": 0.73,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up on numbers from kills: run a flag for a backup, against stay and kill": {
+   "cases": [
+    130,
+    1344
+   ],
+   "matches": [
+    117,
+    659
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.86,
+     -0.65,
+     2.28
+    ],
+    [
+     0.98,
+     -0.64,
+     2.53
+    ],
+    [
+     1.52,
+     -0.29,
+     3.14
+    ],
+    [
+     2.41,
+     0.36,
+     4.23
+    ],
+    [
+     1.67,
+     -0.56,
+     3.71
+    ],
+    [
+     1.72,
+     -0.74,
+     3.98
+    ]
+   ],
+   "first": [
+    3.46,
+    3.23,
+    3.68,
+    4.71,
+    4.63,
+    5.13
+   ],
+   "second": [
+    2.6,
+    2.25,
+    2.16,
+    2.31,
+    2.96,
+    3.41
+   ],
+   "before": [
+    0.71,
+    -0.63,
+    2.03
+   ],
+   "largest_at": 120,
+   "clear": true,
+   "time_x": 120,
+   "time_x_rough": 120,
+   "draws": {
+    "30": 0.03,
+    "60": 0.05,
+    "90": 0.12,
+    "120": 0.68,
+    "150": 0.05,
+    "180": 0.07
+   },
+   "left_at_last": 0.71,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up on numbers from kills: fall back and reset, against stay and kill": {
+   "cases": [
+    99,
+    1344
+   ],
+   "matches": [
+    95,
+    659
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -1.45,
+     -2.8,
+     -0.02
+    ],
+    [
+     -1.17,
+     -2.89,
+     0.36
+    ],
+    [
+     -1.2,
+     -2.89,
+     0.29
+    ],
+    [
+     -0.22,
+     -1.85,
+     1.24
+    ],
+    [
+     -0.64,
+     -2.52,
+     1.08
+    ],
+    [
+     -1.43,
+     -3.49,
+     0.68
+    ]
+   ],
+   "first": [
+    1.15,
+    1.08,
+    0.96,
+    2.09,
+    2.31,
+    1.98
+   ],
+   "second": [
+    2.6,
+    2.25,
+    2.16,
+    2.31,
+    2.96,
+    3.41
+   ],
+   "before": [
+    0.75,
+    -0.52,
+    2.09
+   ],
+   "largest_at": 30,
+   "clear": true,
+   "time_x": 30,
+   "time_x_rough": 30,
+   "draws": {
+    "30": 0.37,
+    "60": 0.1,
+    "90": 0.09,
+    "120": 0.08,
+    "150": 0.03,
+    "180": 0.34
+   },
+   "left_at_last": 0.99,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up on numbers from kills: push their flagger, against stay and kill": {
+   "too_few": true,
+   "calls": {
+    "stay and kill": 1344,
+    "push their flagger": 11
+   }
+  },
+  "Down at the main fight, our split out: send more on the split, against stay and fight": {
+   "cases": [
+    218,
+    669
+   ],
+   "matches": [
+    173,
+    390
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.33,
+     -0.5,
+     1.2
+    ],
+    [
+     0.49,
+     -0.77,
+     1.77
+    ],
+    [
+     -0.01,
+     -1.77,
+     1.65
+    ],
+    [
+     0.82,
+     -1.14,
+     2.65
+    ],
+    [
+     0.77,
+     -1.32,
+     2.7
+    ],
+    [
+     1.18,
+     -1.05,
+     3.28
+    ]
+   ],
+   "first": [
+    -0.51,
+    -0.5,
+    -0.1,
+    0.43,
+    0.49,
+    0.94
+   ],
+   "second": [
+    -0.84,
+    -0.99,
+    -0.09,
+    -0.39,
+    -0.28,
+    -0.24
+   ],
+   "before": [
+    -0.57,
+    -1.64,
+    0.57
+   ],
+   "largest_at": 180,
+   "clear": false,
+   "time_x": 180,
+   "time_x_rough": 180,
+   "draws": {
+    "30": 0.04,
+    "60": 0.09,
+    "90": 0.19,
+    "120": 0.2,
+    "150": 0.14,
+    "180": 0.34
+   },
+   "left_at_last": 1.0,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down at the main fight, our split out: fall to footmen, against stay and fight": {
+   "cases": [
+    165,
+    669
+   ],
+   "matches": [
+    134,
+    390
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.38,
+     -1.29,
+     0.51
+    ],
+    [
+     -0.19,
+     -1.47,
+     1.07
+    ],
+    [
+     0.51,
+     -1.01,
+     1.94
+    ],
+    [
+     1.68,
+     0.02,
+     3.27
+    ],
+    [
+     1.47,
+     -0.48,
+     3.43
+    ],
+    [
+     1.7,
+     -0.46,
+     3.78
+    ]
+   ],
+   "first": [
+    -1.22,
+    -1.18,
+    0.42,
+    1.29,
+    1.19,
+    1.46
+   ],
+   "second": [
+    -0.84,
+    -0.99,
+    -0.09,
+    -0.39,
+    -0.28,
+    -0.24
+   ],
+   "before": [
+    -0.45,
+    -1.38,
+    0.6
+   ],
+   "largest_at": 180,
+   "clear": false,
+   "time_x": 120,
+   "time_x_rough": 120,
+   "draws": {
+    "30": 0.04,
+    "60": 0.07,
+    "90": 0.03,
+    "120": 0.47,
+    "150": 0.1,
+    "180": 0.28
+   },
+   "left_at_last": 1.0,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down at the main fight, our split out: bring players back from the split, against stay and fight": {
+   "cases": [
+    130,
+    669
+   ],
+   "matches": [
+    108,
+    390
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.44,
+     -0.67,
+     1.52
+    ],
+    [
+     1.03,
+     -0.53,
+     2.4
+    ],
+    [
+     0.11,
+     -1.64,
+     1.75
+    ],
+    [
+     0.11,
+     -1.67,
+     2.04
+    ],
+    [
+     -0.55,
+     -2.68,
+     1.74
+    ],
+    [
+     -0.81,
+     -3.13,
+     1.78
+    ]
+   ],
+   "first": [
+    -0.4,
+    0.04,
+    0.02,
+    -0.28,
+    -0.83,
+    -1.05
+   ],
+   "second": [
+    -0.84,
+    -0.99,
+    -0.09,
+    -0.39,
+    -0.28,
+    -0.24
+   ],
+   "before": [
+    -1.23,
+    -2.39,
+    -0.2
+   ],
+   "largest_at": 60,
+   "clear": false,
+   "time_x": 60,
+   "time_x_rough": 60,
+   "draws": {
+    "30": 0.06,
+    "60": 0.33,
+    "90": 0.05,
+    "120": 0.08,
+    "150": 0.17,
+    "180": 0.31
+   },
+   "left_at_last": -0.79,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down at the main fight, our split out: retreat to the pit, against stay and fight": {
+   "cases": [
+    43,
+    669
+   ],
+   "matches": [
+    39,
+    390
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.57,
+     -2.95,
+     1.78
+    ],
+    [
+     -2.4,
+     -4.94,
+     0.55
+    ],
+    [
+     -0.19,
+     -3.29,
+     3.64
+    ],
+    [
+     0.73,
+     -3.71,
+     6.17
+    ],
+    [
+     -0.42,
+     -6.03,
+     5.41
+    ],
+    [
+     0.07,
+     -6.35,
+     6.8
+    ]
+   ],
+   "first": [
+    -1.42,
+    -3.39,
+    -0.28,
+    0.34,
+    -0.7,
+    -0.17
+   ],
+   "second": [
+    -0.84,
+    -0.99,
+    -0.09,
+    -0.39,
+    -0.28,
+    -0.24
+   ],
+   "before": [
+    -1.39,
+    -4.27,
+    1.38
+   ],
+   "largest_at": 60,
+   "clear": false,
+   "time_x": 60,
+   "time_x_rough": 60,
+   "draws": {
+    "30": 0.05,
+    "60": 0.34,
+    "90": 0.04,
+    "120": 0.21,
+    "150": 0.17,
+    "180": 0.19
+   },
+   "left_at_last": -0.03,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down at the main fight, our split out: trade with a split, against stay and fight": {
+   "too_few": true,
+   "calls": {
+    "stay and fight": 669,
+    "trade with a split": 7
+   }
+  },
+  "Down at the main fight, their split in our base: collapse on the split, against stay and fight": {
+   "cases": [
+    176,
+    268
+   ],
+   "matches": [
+    146,
+    201
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.04,
+     -1.16,
+     1.02
+    ],
+    [
+     -0.07,
+     -1.85,
+     1.53
+    ],
+    [
+     -0.32,
+     -2.2,
+     1.31
+    ],
+    [
+     0.08,
+     -1.79,
+     1.87
+    ],
+    [
+     -0.36,
+     -2.12,
+     1.52
+    ],
+    [
+     0.99,
+     -1.05,
+     2.87
+    ]
+   ],
+   "first": [
+    -0.0,
+    -0.18,
+    0.1,
+    0.11,
+    -0.51,
+    -0.22
+   ],
+   "second": [
+    -0.04,
+    -0.11,
+    0.42,
+    0.03,
+    -0.15,
+    -1.21
+   ],
+   "before": [
+    -0.19,
+    -1.37,
+    0.99
+   ],
+   "largest_at": 180,
+   "clear": false,
+   "time_x": 180,
+   "time_x_rough": 180,
+   "draws": {
+    "30": 0.08,
+    "60": 0.08,
+    "90": 0.17,
+    "120": 0.07,
+    "150": 0.19,
+    "180": 0.42
+   },
+   "left_at_last": 1.0,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down at the main fight, their split in our base: pull a defender back to the main fight, against stay and fight": {
+   "cases": [
+    98,
+    268
+   ],
+   "matches": [
+    80,
+    201
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -1.25,
+     -2.61,
+     -0.1
+    ],
+    [
+     -0.74,
+     -2.49,
+     0.59
+    ],
+    [
+     -1.43,
+     -3.83,
+     0.63
+    ],
+    [
+     -0.8,
+     -3.17,
+     1.33
+    ],
+    [
+     -2.07,
+     -4.36,
+     -0.01
+    ],
+    [
+     -0.38,
+     -3.11,
+     2.04
+    ]
+   ],
+   "first": [
+    -1.28,
+    -0.85,
+    -1.01,
+    -0.77,
+    -2.23,
+    -1.58
+   ],
+   "second": [
+    -0.04,
+    -0.11,
+    0.42,
+    0.03,
+    -0.15,
+    -1.21
+   ],
+   "before": [
+    -0.38,
+    -1.75,
+    1.03
+   ],
+   "largest_at": 150,
+   "clear": true,
+   "time_x": 150,
+   "time_x_rough": 150,
+   "draws": {
+    "30": 0.1,
+    "60": 0.01,
+    "90": 0.19,
+    "120": 0.06,
+    "150": 0.5,
+    "180": 0.13
+   },
+   "left_at_last": 0.18,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down at the main fight, their split in our base: fall to footmen, against stay and fight": {
+   "cases": [
+    81,
+    268
+   ],
+   "matches": [
+    68,
+    201
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.13,
+     -1.91,
+     1.67
+    ],
+    [
+     -0.44,
+     -2.67,
+     1.85
+    ],
+    [
+     -1.42,
+     -3.69,
+     1.1
+    ],
+    [
+     -1.85,
+     -4.48,
+     0.85
+    ],
+    [
+     -3.77,
+     -6.6,
+     -0.58
+    ],
+    [
+     -3.89,
+     -7.08,
+     -0.74
+    ]
+   ],
+   "first": [
+    -0.17,
+    -0.55,
+    -1.0,
+    -1.82,
+    -3.92,
+    -5.1
+   ],
+   "second": [
+    -0.04,
+    -0.11,
+    0.42,
+    0.03,
+    -0.15,
+    -1.21
+   ],
+   "before": [
+    -3.83,
+    -5.69,
+    -2.15
+   ],
+   "largest_at": 180,
+   "clear": true,
+   "time_x": 150,
+   "time_x_rough": 150,
+   "draws": {
+    "30": 0.03,
+    "60": 0.03,
+    "90": 0.04,
+    "120": 0.03,
+    "150": 0.55,
+    "180": 0.32
+   },
+   "left_at_last": 1.0,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Down at the main fight, their split in our base: retreat to the pit, against stay and fight": {
+   "too_few": true,
+   "calls": {
+    "stay and fight": 268,
+    "retreat to the pit": 9
+   }
+  },
+  "Down at the main fight, their split in our base: trade with a split, against stay and fight": {
+   "too_few": true,
+   "calls": {
+    "trade with a split": 6,
+    "stay and fight": 268
+   }
+  },
+  "Up at the main fight, our split out: bring players back from the split, against stay and kill": {
+   "cases": [
+    139,
+    289
+   ],
+   "matches": [
+    125,
+    212
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     1.33,
+     0.3,
+     2.38
+    ],
+    [
+     1.83,
+     0.61,
+     3.16
+    ],
+    [
+     2.25,
+     0.78,
+     3.8
+    ],
+    [
+     2.7,
+     1.12,
+     4.42
+    ],
+    [
+     2.67,
+     0.86,
+     4.51
+    ],
+    [
+     2.97,
+     0.76,
+     5.19
+    ]
+   ],
+   "first": [
+    1.18,
+    1.37,
+    1.42,
+    1.79,
+    2.88,
+    3.55
+   ],
+   "second": [
+    -0.15,
+    -0.46,
+    -0.82,
+    -0.91,
+    0.21,
+    0.58
+   ],
+   "before": [
+    -0.33,
+    -1.86,
+    0.97
+   ],
+   "largest_at": 180,
+   "clear": true,
+   "time_x": 120,
+   "time_x_rough": 90,
+   "draws": {
+    "30": 0.01,
+    "60": 0.08,
+    "90": 0.13,
+    "120": 0.26,
+    "150": 0.17,
+    "180": 0.34
+   },
+   "left_at_last": 1.0,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, our split out: run a flag for a backup, against stay and kill": {
+   "cases": [
+    58,
+    289
+   ],
+   "matches": [
+    54,
+    212
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     1.11,
+     -0.13,
+     2.5
+    ],
+    [
+     1.42,
+     -0.37,
+     3.11
+    ],
+    [
+     1.28,
+     -0.65,
+     3.14
+    ],
+    [
+     2.08,
+     0.26,
+     3.68
+    ],
+    [
+     -0.84,
+     -2.84,
+     0.7
+    ],
+    [
+     -0.39,
+     -2.74,
+     1.52
+    ]
+   ],
+   "first": [
+    0.96,
+    0.96,
+    0.46,
+    1.17,
+    -0.62,
+    0.19
+   ],
+   "second": [
+    -0.15,
+    -0.46,
+    -0.82,
+    -0.91,
+    0.21,
+    0.58
+   ],
+   "before": [
+    -0.67,
+    -2.06,
+    0.64
+   ],
+   "largest_at": 120,
+   "clear": true,
+   "time_x": 120,
+   "time_x_rough": 120,
+   "draws": {
+    "30": 0.06,
+    "60": 0.12,
+    "90": 0.11,
+    "120": 0.43,
+    "150": 0.22,
+    "180": 0.06
+   },
+   "left_at_last": -0.19,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, our split out: send more on the split, against stay and kill": {
+   "cases": [
+    42,
+    289
+   ],
+   "matches": [
+    39,
+    212
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.19,
+     -2.06,
+     1.55
+    ],
+    [
+     0.18,
+     -1.62,
+     2.18
+    ],
+    [
+     -0.24,
+     -2.35,
+     2.48
+    ],
+    [
+     -1.63,
+     -4.12,
+     0.96
+    ],
+    [
+     -1.37,
+     -3.66,
+     0.85
+    ],
+    [
+     -1.17,
+     -4.16,
+     2.15
+    ]
+   ],
+   "first": [
+    -0.34,
+    -0.28,
+    -1.06,
+    -2.54,
+    -1.16,
+    -0.6
+   ],
+   "second": [
+    -0.15,
+    -0.46,
+    -0.82,
+    -0.91,
+    0.21,
+    0.58
+   ],
+   "before": [
+    0.31,
+    -0.92,
+    1.84
+   ],
+   "largest_at": 120,
+   "clear": false,
+   "time_x": 120,
+   "time_x_rough": 120,
+   "draws": {
+    "30": 0.06,
+    "60": 0.1,
+    "90": 0.1,
+    "120": 0.4,
+    "150": 0.12,
+    "180": 0.23
+   },
+   "left_at_last": 0.72,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, our split out: fall back and reset, against stay and kill": {
+   "cases": [
+    34,
+    289
+   ],
+   "matches": [
+    31,
+    212
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -1.38,
+     -2.96,
+     0.3
+    ],
+    [
+     -1.2,
+     -3.09,
+     0.55
+    ],
+    [
+     -1.05,
+     -3.52,
+     1.9
+    ],
+    [
+     -0.08,
+     -2.62,
+     2.45
+    ],
+    [
+     -2.09,
+     -6.31,
+     1.95
+    ],
+    [
+     -2.8,
+     -7.15,
+     0.86
+    ]
+   ],
+   "first": [
+    -1.53,
+    -1.66,
+    -1.88,
+    -0.99,
+    -1.88,
+    -2.22
+   ],
+   "second": [
+    -0.15,
+    -0.46,
+    -0.82,
+    -0.91,
+    0.21,
+    0.58
+   ],
+   "before": [
+    -2.39,
+    -4.85,
+    -0.12
+   ],
+   "largest_at": 180,
+   "clear": false,
+   "time_x": 180,
+   "time_x_rough": 180,
+   "draws": {
+    "30": 0.15,
+    "60": 0.05,
+    "90": 0.07,
+    "120": 0.09,
+    "150": 0.27,
+    "180": 0.37
+   },
+   "left_at_last": 1.0,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, our split out: push into their base for NPCs, against stay and kill": {
+   "too_few": true,
+   "calls": {
+    "stay and kill": 289,
+    "push into their base for NPCs": 19
+   }
+  },
+  "Up at the main fight, our split out: push their flagger, against stay and kill": {
+   "too_few": true,
+   "calls": {
+    "stay and kill": 289,
+    "push their flagger": 9
+   }
+  },
+  "Up at the main fight, their split in our base: collapse on the split, against stay and kill": {
+   "cases": [
+    266,
+    657
+   ],
+   "matches": [
+    203,
+    393
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -1.25,
+     -1.98,
+     -0.43
+    ],
+    [
+     -0.29,
+     -1.48,
+     1.12
+    ],
+    [
+     0.1,
+     -1.54,
+     1.61
+    ],
+    [
+     -0.1,
+     -1.84,
+     1.72
+    ],
+    [
+     -0.79,
+     -2.69,
+     1.13
+    ],
+    [
+     -1.0,
+     -3.26,
+     1.07
+    ]
+   ],
+   "first": [
+    0.3,
+    1.03,
+    0.97,
+    0.73,
+    0.2,
+    -0.2
+   ],
+   "second": [
+    1.55,
+    1.32,
+    0.87,
+    0.83,
+    0.98,
+    0.8
+   ],
+   "before": [
+    1.15,
+    0.14,
+    2.23
+   ],
+   "largest_at": 30,
+   "clear": true,
+   "time_x": 30,
+   "time_x_rough": 30,
+   "draws": {
+    "30": 0.35,
+    "60": 0.03,
+    "90": 0.07,
+    "120": 0.09,
+    "150": 0.15,
+    "180": 0.31
+   },
+   "left_at_last": 0.8,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, their split in our base: push into their base for NPCs, against stay and kill": {
+   "cases": [
+    127,
+    657
+   ],
+   "matches": [
+    108,
+    393
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -0.24,
+     -1.44,
+     1.08
+    ],
+    [
+     0.33,
+     -1.25,
+     2.44
+    ],
+    [
+     -1.05,
+     -3.42,
+     1.01
+    ],
+    [
+     -1.24,
+     -4.47,
+     1.43
+    ],
+    [
+     -0.85,
+     -4.22,
+     1.84
+    ],
+    [
+     -0.8,
+     -4.34,
+     2.3
+    ]
+   ],
+   "first": [
+    1.31,
+    1.65,
+    -0.18,
+    -0.42,
+    0.13,
+    0.01
+   ],
+   "second": [
+    1.55,
+    1.32,
+    0.87,
+    0.83,
+    0.98,
+    0.8
+   ],
+   "before": [
+    2.02,
+    0.88,
+    3.16
+   ],
+   "largest_at": 120,
+   "clear": false,
+   "time_x": 120,
+   "time_x_rough": 90,
+   "draws": {
+    "30": 0.04,
+    "60": 0.13,
+    "90": 0.21,
+    "120": 0.27,
+    "150": 0.13,
+    "180": 0.21
+   },
+   "left_at_last": 0.64,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, their split in our base: run a flag for a backup, against stay and kill": {
+   "cases": [
+    126,
+    657
+   ],
+   "matches": [
+    107,
+    393
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -2.23,
+     -2.99,
+     -1.44
+    ],
+    [
+     -1.86,
+     -2.9,
+     -0.7
+    ],
+    [
+     -2.0,
+     -3.28,
+     -0.6
+    ],
+    [
+     -1.89,
+     -3.46,
+     -0.31
+    ],
+    [
+     -3.03,
+     -4.88,
+     -0.71
+    ],
+    [
+     -2.45,
+     -4.36,
+     -0.08
+    ]
+   ],
+   "first": [
+    -0.68,
+    -0.54,
+    -1.12,
+    -1.06,
+    -2.05,
+    -1.65
+   ],
+   "second": [
+    1.55,
+    1.32,
+    0.87,
+    0.83,
+    0.98,
+    0.8
+   ],
+   "before": [
+    0.71,
+    -0.34,
+    1.69
+   ],
+   "largest_at": 150,
+   "clear": true,
+   "time_x": 150,
+   "time_x_rough": 150,
+   "draws": {
+    "30": 0.27,
+    "60": 0.07,
+    "90": 0.05,
+    "120": 0.03,
+    "150": 0.56,
+    "180": 0.03
+   },
+   "left_at_last": 0.81,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, their split in our base: pull a defender back to the main fight, against stay and kill": {
+   "cases": [
+    122,
+    657
+   ],
+   "matches": [
+    102,
+    393
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     0.07,
+     -1.0,
+     1.11
+    ],
+    [
+     -0.64,
+     -2.24,
+     1.07
+    ],
+    [
+     -1.29,
+     -3.58,
+     0.76
+    ],
+    [
+     -0.74,
+     -3.57,
+     1.75
+    ],
+    [
+     -0.43,
+     -3.56,
+     2.48
+    ],
+    [
+     0.24,
+     -2.84,
+     3.34
+    ]
+   ],
+   "first": [
+    1.61,
+    0.68,
+    -0.42,
+    0.09,
+    0.55,
+    1.04
+   ],
+   "second": [
+    1.55,
+    1.32,
+    0.87,
+    0.83,
+    0.98,
+    0.8
+   ],
+   "before": [
+    1.0,
+    -0.22,
+    2.05
+   ],
+   "largest_at": 90,
+   "clear": false,
+   "time_x": 90,
+   "time_x_rough": 90,
+   "draws": {
+    "30": 0.02,
+    "60": 0.1,
+    "90": 0.38,
+    "120": 0.12,
+    "150": 0.12,
+    "180": 0.26
+   },
+   "left_at_last": -0.18,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, their split in our base: fall back and reset, against stay and kill": {
+   "cases": [
+    101,
+    657
+   ],
+   "matches": [
+    90,
+    393
+   ],
+   "times": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+   ],
+   "apart": [
+    [
+     -2.5,
+     -3.82,
+     -1.23
+    ],
+    [
+     -2.77,
+     -4.51,
+     -1.2
+    ],
+    [
+     -2.94,
+     -5.27,
+     -0.38
+    ],
+    [
+     -2.49,
+     -5.26,
+     0.59
+    ],
+    [
+     -2.26,
+     -5.51,
+     0.79
+    ],
+    [
+     -1.65,
+     -4.66,
+     1.96
+    ]
+   ],
+   "first": [
+    -0.95,
+    -1.45,
+    -2.07,
+    -1.66,
+    -1.28,
+    -0.85
+   ],
+   "second": [
+    1.55,
+    1.32,
+    0.87,
+    0.83,
+    0.98,
+    0.8
+   ],
+   "before": [
+    0.97,
+    -0.83,
+    3.05
+   ],
+   "largest_at": 90,
+   "clear": true,
+   "time_x": 60,
+   "time_x_rough": 30,
+   "draws": {
+    "30": 0.28,
+    "60": 0.24,
+    "90": 0.3,
+    "120": 0.07,
+    "150": 0.07,
+    "180": 0.04
+   },
+   "left_at_last": 0.56,
+   "clock": "the numbers being told (the call is read 20 s on)"
+  },
+  "Up at the main fight, their split in our base: push their flagger, against stay and kill": {
+   "too_few": true,
+   "calls": {
+    "stay and kill": 657,
+    "push their flagger": 5
+   }
+  },
+  "A split of four or more, the defending team's first answer (read 20 s after the split is told): as many defenders as the split or more, against fewer": {
+   "cases": [
+    171,
+    315
+   ],
+   "matches": [
+    115,
+    199
+   ],
+   "times": [
+    60,
+    90,
+    180
+   ],
+   "apart": [
+    [
+     0.25,
+     -1.04,
+     1.48
+    ],
+    [
+     0.8,
+     -0.63,
+     2.39
+    ],
+    [
+     0.21,
+     -2.37,
+     2.51
+    ]
+   ],
+   "first": [
+    0.79,
+    0.83,
+    0.18
+   ],
+   "second": [
+    0.54,
+    0.03,
+    -0.04
+   ],
+   "before": [
+    1.0,
+    -0.04,
+    2.28
+   ],
+   "largest_at": 90,
+   "clear": false,
+   "time_x": 90,
+   "time_x_rough": 90,
+   "draws": {
+    "60": 0.17,
+    "90": 0.39,
+    "180": 0.44
+   },
+   "left_at_last": 0.26,
+   "clock": "the split being told"
+  },
+  "A split of one player, the defending team's first answer (read 20 s after the split is told): as many defenders as the split or more, against fewer": {
+   "cases": [
+    843,
+    703
+   ],
+   "matches": [
+    444,
+    413
+   ],
+   "times": [
+    60,
+    90,
+    180
+   ],
+   "apart": [
+    [
+     -0.51,
+     -1.29,
+     0.16
+    ],
+    [
+     -0.21,
+     -1.19,
+     0.67
+    ],
+    [
+     -0.02,
+     -1.47,
+     1.18
+    ]
+   ],
+   "first": [
+    0.29,
+    0.28,
+    0.52
+   ],
+   "second": [
+    0.8,
+    0.49,
+    0.53
+   ],
+   "before": [
+    0.56,
+    -0.21,
+    1.28
+   ],
+   "largest_at": 60,
+   "clear": false,
+   "time_x": 60,
+   "time_x_rough": 60,
+   "draws": {
+    "60": 0.4,
+    "90": 0.16,
+    "180": 0.44
+   },
+   "left_at_last": 0.04,
+   "clock": "the split being told"
+  },
+  "A split of three players, the defending team's first answer (read 20 s after the split is told): as many defenders as the split or more, against fewer": {
+   "cases": [
+    274,
+    338
+   ],
+   "matches": [
+    180,
+    250
+   ],
+   "times": [
+    60,
+    90,
+    180
+   ],
+   "apart": [
+    [
+     -1.36,
+     -2.49,
+     -0.1
+    ],
+    [
+     -1.17,
+     -2.63,
+     0.33
+    ],
+    [
+     -2.69,
+     -4.72,
+     -0.66
+    ]
+   ],
+   "first": [
+    0.15,
+    0.07,
+    -0.98
+   ],
+   "second": [
+    1.51,
+    1.24,
+    1.71
+   ],
+   "before": [
+    -0.11,
+    -0.98,
+    0.84
+   ],
+   "largest_at": 180,
+   "clear": true,
+   "time_x": 180,
+   "time_x_rough": 180,
+   "draws": {
+    "60": 0.13,
+    "90": 0.04,
+    "180": 0.83
+   },
+   "left_at_last": 1.0,
+   "clock": "the split being told"
+  },
+  "A split of two players, the defending team's first answer (read 20 s after the split is told): as many defenders as the split or more, against fewer": {
+   "cases": [
+    312,
+    325
+   ],
+   "matches": [
+    226,
+    241
+   ],
+   "times": [
+    60,
+    90,
+    180
+   ],
+   "apart": [
+    [
+     0.27,
+     -0.81,
+     1.54
+    ],
+    [
+     0.01,
+     -1.49,
+     1.51
+    ],
+    [
+     -0.82,
+     -2.78,
+     1.42
+    ]
+   ],
+   "first": [
+    0.5,
+    0.76,
+    0.6
+   ],
+   "second": [
+    0.23,
+    0.75,
+    1.42
+   ],
+   "before": [
+    -0.22,
+    -1.61,
+    0.99
+   ],
+   "largest_at": 180,
+   "clear": false,
+   "time_x": 180,
+   "time_x_rough": 180,
+   "draws": {
+    "60": 0.25,
+    "90": 0.19,
+    "180": 0.56
+   },
+   "left_at_last": 1.0,
+   "clock": "the split being told"
+  },
+  "In their base at their base res: left before the res, against stayed through it": {
+   "cases": [
+    120,
+    1772
+   ],
+   "matches": [
+    100,
+    792
+   ],
+   "times": [
+    60,
+    90,
+    180
+   ],
+   "apart": [
+    [
+     0.5,
+     -0.73,
+     1.97
+    ],
+    [
+     0.79,
+     -0.79,
+     2.63
+    ],
+    [
+     -0.86,
+     -2.68,
+     1.29
+    ]
+   ],
+   "first": [
+    -0.48,
+    0.29,
+    -0.1
+   ],
+   "second": [
+    -0.98,
+    -0.51,
+    0.75
+   ],
+   "before": [
+    -1.3,
+    -2.58,
+    0.05
+   ],
+   "largest_at": 180,
+   "clear": false,
+   "time_x": 180,
+   "time_x_rough": 180,
+   "draws": {
+    "60": 0.13,
+    "90": 0.36,
+    "180": 0.51
+   },
+   "left_at_last": 1.0,
+   "clock": "20 s before the res"
+  }
+ },
+ "priced_by": {
+  "the win model": 21538,
+  "the stand-in (no held-out win model for the match: counted, not trained)": 29
+ }
+}

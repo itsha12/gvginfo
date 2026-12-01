@@ -1457,11 +1457,11 @@ def timex(path, out_json=None):
     G.append(("In their base at their base res: left before the res, against stayed through it", f"{RES_READ} s before the res", (RES_CALLS[1],), (RES_CALLS[0],), XC, list(TIMEX_COARSE)))
     pr = print
     pr(f"Time X: when a decision's effect on the chance of winning has fully shown (his model of 1 December 2026; R-890), on {len(M)} matches.")
-    pr(f"The effect is the gap between two answers to the same spot, in win points (points of the chance of winning, the stand-in's price, R-904), as it fell. Fully shown: the earliest time the gap has reached")
+    pr(f"The effect is the gap between two answers to the same spot, in win points (points of the chance of winning; {'the win model, held out, where it has the match' if SERIES is not None else 'the stand-in price, R-904'}), as it fell. Fully shown: the earliest time the gap has reached")
     pr(f"{100 * TIMEX_SHOWN:.0f}% of the largest it gets in the record (beside it, {100 * TIMEX_ROUGH:.0f}%). The range is 90%, a match one draw; \"draws\" is the share of {DRAWS} redrawn sets of matches that put Time X at each time.")
     pr("\"Before\" is the same gap over the 60 s before the decision: a gap already there is not the decision's. A report: no card, verdict or price reads it.")
     res = {"about": "cases.py timex: Time X by kind of decision (his model of 1 December 2026; R-890). The gap between two answers in win points (the stand-in's price, R-904) at each time after the decision, and the earliest time it has "
-                    f"reached {TIMEX_SHOWN} of the largest it gets. A report; no card reads it.", "matches": len(M), "shown": TIMEX_SHOWN, "rough": TIMEX_ROUGH, "draws": DRAWS, "decisions": {}}
+                    f"reached {TIMEX_SHOWN} of the largest it gets. A report; no card reads it.", "matches": len(M), "price": "win model" if SERIES is not None else "stand-in", "shown": TIMEX_SHOWN, "rough": TIMEX_ROUGH, "draws": DRAWS, "decisions": {}}
     for label, clock, a, b, rows, TS in G:
         r = _timex(rows, a, b, TS)
         if r is None:
@@ -1479,6 +1479,95 @@ def timex(path, out_json=None):
     pr("\nNot read here: the opening (its own times, 5:00 and 8:00 from the gates, R-590); a push on a flagger and a team held in its base (their plays record what happened, not a choice between two answers).")
     pr("Time Y (how long a death, or another execution event, takes to show) is not measured here: no play is told at a death, so no position is recorded at its second. It could be read the same way from a")
     pr("record of the position at each death and every 30 s after it (the measurement lane's to add, as `followed` was), each death set against seconds of other matches in a like position with no death.")
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+TIMEY_STEP, TIMEY_TO = 10, 180                   # Time Y (R-943): the chance of winning is followed every 10 s to 180 s from the grid second just before an execution event
+TIMEY_CLEAR = 20                                 # ... and a like second with no such event is one with no death of the team in the 20 s after it
+TIMEY_KINDS = ("any death", "a death to a spike", "a death to a burst on a hurt player", "a death with no spike on him", "the first death of a fight (no death of either team in the 30 s before)")
+
+
+def timey(reports, out_json=None):
+    """`cases.py timey <folder of the stored match reports>` (a checkout of the branch `reports`): Time Y, how long an execution event takes to show on the
+    chance of winning (R-943), for the events the stored record holds by the second: a death, by its kind. Read as Time X is (`timex`): the effect is a gap,
+    here between the dying team's chance from just before the death on, and the chance over the same seconds from like seconds of other play with no death
+    of the team in the next `TIMEY_CLEAR` s (like: the same tenth of the chance of winning, the same five minutes of the match, the same drift over the 30 s
+    before: falling, flat or rising by 2 points). Time Y is the earliest time the gap has reached `TIMEX_SHOWN` of the largest it gets; the matches are drawn
+    again `DRAWS` times for how sure. The chance is the stand-in's as the reports hold it (every 10 s), or with `--prices model` the win model's held-out
+    chance (`winmodel-series`), for the matches it has. Deaths that follow in the window are part of what a death usually leads to and stay in. A pact
+    death (a Death Pact Signet's) is no event of its own. A failed spike is not told by the second in any stored record, and is not read (said)."""
+    files = sorted(f for f in os.listdir(reports) if f.endswith(".json"))
+    if not files: raise ValueError(f"{reports} holds no match report (R-460)")
+    counted, NH = set(__import__("common").replay_index()), TIMEY_TO // TIMEY_STEP
+    NB = 10 * 5 * 3
+    kinds = {k: [] for k in TIMEY_KINDS}; ctrl_s, ctrl_n, used, no_model = [], [], 0, 0
+    for f in files:
+        r = json.load(open(os.path.join(reports, f), encoding="utf-8")); rid = r.get("rid") if isinstance(r, dict) else None      # the folder's index is no report
+        if rid not in counted: continue
+        if SERIES is not None and rid not in SERIES: no_model += 1; continue
+        used += 1; tags = [t["tag"] for t in r["teams"]]; won = [t.get("won") for t in r["teams"]]
+        n = int(r["dur"]) // TIMEY_STEP + 1
+        if SERIES is not None: ch = [np.array(SERIES[rid][tg][::TIMEY_STEP // SERIES_STEP][:n], float) for tg in tags]
+        else:
+            s0 = np.array([c for _, c in r["series"]][:n], float); ch = [s0, 100 - s0]
+        for c in ch:                                             # a second with no reading keeps the reading before it (the first, the one after)
+            if np.isnan(c).all(): c[:] = 50.0
+            for k in range(len(c)):
+                if np.isnan(c[k]): c[k] = c[k - 1] if k and not np.isnan(c[k - 1]) else c[~np.isnan(c)][0]
+        deaths = sorted(((d["t"], tags.index(d["team"]), d) for d in r["deaths"]), key=lambda x: x[:2])
+        Cs, Cn, Dk = np.zeros((NB, NH)), np.zeros(NB), {k: [np.zeros((NB, NH)), np.zeros(NB)] for k in TIMEY_KINDS}
+        for tm in (0, 1):
+            c = ch[tm]; end = 100.0 if won[tm] else 0.0 if won[1 - tm] else float(c[-1])
+            full = np.concatenate([c, np.full(NH + 1, end)])
+            def spot(k):
+                drift = full[k] - full[max(k - 3, 0)]
+                return (min(int(full[k] // 10), 9) * 5 + min(k * TIMEY_STEP // 300, 4)) * 3 + (0 if drift < -2 else 2 if drift > 2 else 1), full[k + 1:k + 1 + NH] - full[k]
+            own = [t for t, w, _ in deaths if w == tm]
+            for k in range(len(c)):
+                if any(k * TIMEY_STEP < t <= k * TIMEY_STEP + TIMEY_CLEAR for t in own): continue
+                b, v = spot(k); Cs[b] += v; Cn[b] += 1
+            for t, w, d in deaths:
+                if w != tm or d.get("pact"): continue
+                k = min(max(int((t - TIMEY_STEP / 2) // TIMEY_STEP), 0), len(c) - 1); b, v = spot(k)
+                head = d.get("head", "")
+                which = ["any death", "a death to a spike" if " dies to a spike" in head else "a death to a burst on a hurt player" if "burst on a hurt player" in head else "a death with no spike on him" if "no spike on him" in head else None]
+                if not any(t - 30 <= t2 < t for t2, _, _ in deaths): which.append(TIMEY_KINDS[4])
+                for kd in which:
+                    if kd: Dk[kd][0][b] += v; Dk[kd][1][b] += 1
+        ctrl_s.append(Cs); ctrl_n.append(Cn)
+        for kd in TIMEY_KINDS: kinds[kd].append(Dk[kd])
+    CS, CN = np.array(ctrl_s), np.array(ctrl_n); G = len(CS); H = [TIMEY_STEP * (j + 1) for j in range(NH)]
+    price = "the win model's held-out chance" if SERIES is not None else "the stand-in's price (R-904), as the stored reports hold it"
+    pr = print
+    pr(f"Time Y: when an execution event's effect on the chance of winning has fully shown (R-943), on {used} counted matches with a stored report" + (f" ({no_model} left out: no held-out win model)" if no_model else "") + f". The chance: {price}.")
+    pr(f"The effect: the dying team's chance from the grid second just before the death, less the same from like seconds with no death of the team in the next {TIMEY_CLEAR} s (win points; negative: the death cost). Fully shown: the earliest")
+    pr(f"time the gap has reached {100 * TIMEX_SHOWN:.0f}% of the largest it gets. The range is 90%, a match one draw; the draws are {DRAWS} redrawn sets of matches. A report: nothing reads it.")
+    res = {"about": f"cases.py timey: Time Y by kind of death (R-943). The dying team's chance of winning ({price}) every {TIMEY_STEP} s after the death, less like seconds with no death; the earliest time the gap has reached {TIMEX_SHOWN} of its largest. A report.",
+           "matches": used, "price": "win model" if SERIES is not None else "stand-in", "times": H, "kinds": {}}
+    show = [j for j, h in enumerate(H) if h in (10, 20, 30, 60, 90, 120, 150, 180)]
+    def shown(g):
+        i = int(np.argmax(np.abs(g))); s = 1.0 if g[i] >= 0 else -1.0
+        return next(j for j in range(len(g)) if s * g[j] >= TIMEX_SHOWN * abs(g[i]))
+    for kd in TIMEY_KINDS:
+        DS, DN = np.array([x[0] for x in kinds[kd]]), np.array([x[1] for x in kinds[kd]])
+        def gap(w):
+            cn = w @ CN; cm = np.einsum("m,mbh->bh", w, CS) / np.maximum(cn, 1)[:, None]; dn = (w @ DN) * (cn > 0)
+            return (np.einsum("m,mbh->bh", w, DS) * (cn > 0)[:, None] - dn[:, None] * cm).sum(0) / max(dn.sum(), 1)
+        n_ev, n_m = int(DN.sum()), int((DN.sum(1) > 0).sum())
+        if n_ev < MIN_PLAYS or n_m < MIN_MATCHES: pr(f"\n{kd}: too few to read"); res["kinds"][kd] = {"too_few": True, "events": n_ev}; continue
+        g0 = gap(np.ones(G)); rng = np.random.default_rng(7)
+        dr = np.array([gap(rng.multinomial(G, np.ones(G) / G).astype(float)) for _ in range(DRAWS)])
+        lo, hi = np.percentile(dr, [5, 95], 0); i = int(np.argmax(np.abs(g0))); at = np.array([H[shown(d)] for d in dr]); ty = H[shown(g0)]
+        bands = {"10 to 30 s": float(np.mean(at <= 30)), "40 to 60 s": float(np.mean((at > 30) & (at <= 60))), "70 to 120 s": float(np.mean((at > 60) & (at <= 120))), "130 to 180 s": float(np.mean(at > 120))}
+        res["kinds"][kd] = {"events": n_ev, "matches": n_m, "apart": [[round(float(g0[j]), 2), round(float(lo[j]), 2), round(float(hi[j]), 2)] for j in range(NH)], "largest_at": H[i], "clear": bool(lo[i] > 0 or hi[i] < 0),
+                            "time_y": ty, "draws": {k: round(v, 2) for k, v in bands.items()}, "draws_middle": float(np.median(at)), "at_10_s_share_of_largest": round(float(g0[0] / g0[i]), 2) if g0[i] else None}
+        pr(f"\n{kd}: {n_ev} deaths in {n_m} matches")
+        pr("   s on    " + "".join(f"{H[j]:>22}" for j in show))
+        pr("   apart   " + "".join(f"{f'{g0[j]:+.1f} ({lo[j]:+.1f} to {hi[j]:+.1f})':>22}" for j in show))
+        pr(f"   Time Y {ty} s; largest at {H[i]} s; {100 * g0[0] / g0[i]:.0f}% of it there by 10 s" + ("; STILL GROWING at the record's end" if ty == H[-1] else "") + ". Draws: " + ", ".join(f"{k} {100 * v:.0f}%" for k, v in bands.items()) + f" (middle {np.median(at):.0f} s)")
+    pr("\nNot read: a failed spike (a kill attempt survived). No stored record tells one by the second: the reports hold the deaths, and the attempts file holds counts. It is the measurement lane's to write beside the deaths, and can then be read here the same way.")
     if out_json:
         with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
     return res
@@ -5483,6 +5572,7 @@ if __name__ == "__main__":
     elif len(a) >= 4 and a[0] == "case": case(a[1], a[2], a[3])
     elif len(a) >= 2 and a[0] == "cards": cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--json") + 1] if "--json" in a else None, a[a.index("--site") + 1] if "--site" in a else None)
     elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "timey": timey(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timex": timex(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "ladder": ladder(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers": numbers(a[1], a[a.index("--json") + 1] if "--json" in a else None)

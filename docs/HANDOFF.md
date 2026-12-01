@@ -58,7 +58,8 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    with a few of the largest moments with no fault found for him at each checkpoint (R-947).
 3. **Reading, on his answer to Open 2:** (a) amend the row in main's review key, retire f1-45cf-4's auto check,
    land `round2-second-runner` on `round2-reading`; (b) rebuild again with his difference as the test.
-4. **Sentences (`round2-sentences`):** Time X and Time Y, on both prices (`cases.py times`), to him before any card; the worked examples
+4. **Sentences (`round2-sentences`):** Time X and Time Y measured on both prices (`cases.py timex`, `timey`; notes 22, last two items; a failed
+   spike is in no stored record: Reading's), figures put to him; eight worked examples proposed, his corrections wait; the worked examples
    (R-950); round 2's words, among them the words of the team report's execution entries (the page lays out the
    engine's fields until then: `exLine` in `assets/js/pages/report.js` on `round2-team-report`).
 5. **Opus:** at the checkpoint the grid's count and a first ledger from the run (R-958); 3.8's specification (the

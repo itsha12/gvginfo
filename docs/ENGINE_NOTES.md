@@ -583,6 +583,23 @@ index pointing here. Read the section for a reading before changing it, and keep
   play is told at a death, so no position is recorded at its second; it could be read the same way from a record of the position at each such event
   and every 30 s after (the measurement lane's to add, as `followed` was), each event set against like seconds with none.
 
+- **Time Y, and both times on the two prices (R-943; the coordinator's addition, R-899; `cases.py timey <folder of the stored reports>`; `--prices model
+  --series <file>` on either report; `data/model/timey_cases.json`, `timex_cases_model.json`, `timey_cases_model.json`).** Time Y is read for the one
+  execution event the stored record tells by the second, a death (the `reports` branch: every death with its kind, and the stand-in's chance every 10 s).
+  The effect is the dying team's chance from the grid second just before the death, less the same from like seconds with no death of the team in the next
+  20 s (like: the same tenth of the chance, the same five minutes of the match, the same drift over the 30 s before); deaths that follow in the window
+  stay in (what a death usually leads to); a pact death is no event. Like seconds are matched on those three things only: a death marks a fight being
+  lost, so part of the later growth is the fight's. The win model's series (every 5 s, held out) was built on his computer from the batch's `prep`
+  artifact (kept one day) at d92859c with Unix line endings (the cache keys are of the files' bytes); a copy is in the sessions' shared notes folder.
+  **Deaths (16,268 in 1,011 matches).** Stand-in: -2.8 win points at 20 s, -4.9 at 60 s, -6.7 at 180 s; Time Y 120 s (93% of draws 70 to 120 s), by
+  kind 110 to 130 s. Win model: -4.1 at 20 s, -4.2 at 60 s, -5.0 at 180 s: four fifths there by 20 s; a death to a spike 20 s (93% of draws), the first
+  death of a fight 20 s (65%); "any death" 120 s by the rule only because the last fifth creeps in. The win model sees a death about 100 s sooner.
+  **Decisions on the win model's price** (20 clear, 16 none, of the same 47): it agrees on run again (90 s), a flag in hand overcapped (90 s), a backup
+  flag when up after kills (120 s), their boost (120 s against 150 s), and the main fight while a split is out (120 to 150 s). It disagrees on the
+  answer to their run read at 15 s: +2.2 at 60 s on the stand-in, no clear gap at any time on the win model (largest +0.4): the stand-in's gap there is
+  the flag lead it prices by rule. Down after kills, falling to footmen shows at 30 s on the win model (90 s on the stand-in) and is gone by 180 s.
+  A failed spike is in no stored record by the second (the reports hold deaths, the attempts file counts): the measurement lane's to write.
+
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
   split on the clock of the second it is told (R-562): when it left, crossed, could first do something and was first defended; at `SPLIT_TRACK_S` from
