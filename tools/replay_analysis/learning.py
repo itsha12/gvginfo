@@ -271,9 +271,13 @@ def s_eventlayer(c):
     this batch's matches and saved to data/benchmarks/eventlayer_values.json: the execution reading takes them from that
     file at the next read of the plays. No report lines of its own (the measures go to data/model/reports/measures.md)."""
     import eventlayer as EL
-    ids = c["ids"]
+    # Without the games in which a team fields a henchman (R-477: out of every benchmark built from replays). The batches list
+    # them (the fits leave them out, integrity.usable), and nothing else of a run analyses one: the fourth Train batch of round 1
+    # (46665843331) stopped here on the analysis of one of them.
+    hench = __import__("common").henchman_games()
+    ids = [r for r in c["ids"] if r not in hench]
     EL.warm(ids); EL.values(ids)
-    bs_ = M.batches(); last2 = [m for b in bs_[-2:] for m in b["matches"]]
+    bs_ = M.batches(); last2 = [m for b in bs_[-2:] for m in b["matches"] if m not in hench]
     os.makedirs(REPORTS, exist_ok=True)
     open(os.path.join(REPORTS, "measures.md"), "w").write("\n".join(EL.report(last2)) + "\n")
     _lap("event layer and values")

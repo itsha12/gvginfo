@@ -1,0 +1,862 @@
+{
+ "about": "Round 2, step 1: the rows of `flag_saves` for one run, as the engine wrote them (Men v RACK 45cf6756, RACK's Mes/A from 0:57 to 3:53). In the plays file they are flag_cost[<report id>].flag_saves, and each execution record names the rows inside its play as places in that list: execution[<play id>].saves = {own, their}. Times are seconds of match time. Written again 2026-12-01 with R-941 (a removal late against the usual wait: `late`, `slower_pct`) and R-942 (a spell not interrupted is a `count`, not a fault). A sample for the Sentences and Report lanes; nothing reads this file.",
+ "match": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+ "rows": [
+  {
+   "t": 71.0,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "snare",
+   "skill": "Pin Down",
+   "of": "Ranger",
+   "by": [
+    "RACK Mes/A Complicate"
+   ],
+   "self": true,
+   "cost_s": 1.4
+  },
+  {
+   "t": 72.0,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "context",
+   "kind": "slowed",
+   "died": false,
+   "what": "Crippled",
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "archer": false,
+   "s": 2.7,
+   "ran_out": false,
+   "removed": {
+    "by": "RACK Prot",
+    "skill": "Life Sheath",
+    "at": 2.7
+   },
+   "others": [],
+   "chances": [
+    {
+     "by": "RACK 8 Monk",
+     "id": 14,
+     "skills": [
+      "Dismiss Condition"
+     ],
+     "at": 1.3,
+     "then": [],
+     "after_s": 1.4
+    }
+   ],
+   "cost_s": 1.4,
+   "after_s": 1.4,
+   "wait_s": 1.4,
+   "slower_pct": -33,
+   "late": false
+  },
+  {
+   "t": 72.0,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "snare landed",
+   "died": false,
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "cost_s": 1.4
+  },
+  {
+   "t": 98.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "interrupt landed",
+   "died": false,
+   "skill": "Energy Surge",
+   "by": [
+    "Men Ranger Concussion Shot"
+   ]
+  },
+  {
+   "t": 114.3,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "good",
+   "kind": "interrupted",
+   "died": false,
+   "skill": "Rapid Fire",
+   "of": "Ranger",
+   "by": [
+    "RACK Mes/A Complicate"
+   ],
+   "self": true,
+   "what": "pusher"
+  },
+  {
+   "t": 131.3,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "slowed",
+   "died": false,
+   "what": "Crippled",
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "archer": false,
+   "s": 5.1,
+   "ran_out": false,
+   "removed": {
+    "by": "RACK 8 Monk",
+    "skill": "Dismiss Condition",
+    "at": 5.1
+   },
+   "others": [],
+   "chances": [
+    {
+     "by": "RACK 8 Monk",
+     "id": 14,
+     "skills": [
+      "Dismiss Condition"
+     ],
+     "at": 0.2,
+     "then": [
+      [
+       "Shielding Hands",
+       "RACK AoB Derv"
+      ],
+      [
+       "Guardian",
+       "RACK AoB Derv"
+      ]
+     ],
+     "after_s": 4.9,
+     "own_removal": [
+      "Dismiss Condition",
+      4.4,
+      "took it"
+     ]
+    }
+   ],
+   "cost_s": 2.5,
+   "after_s": 4.9,
+   "wait_s": 4.9,
+   "slower_pct": 133,
+   "late": true
+  },
+  {
+   "t": 131.3,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "snare landed",
+   "died": false,
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "cost_s": 2.5
+  },
+  {
+   "t": 144.4,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "knockdown",
+   "skill": "Hammer Bash",
+   "of": "Hammer B",
+   "by": [
+    "RACK Mes/A Complicate"
+   ],
+   "self": true,
+   "cost_s": 2
+  },
+  {
+   "t": 144.9,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "knockdown landed",
+   "died": false,
+   "skill": "Hammer Bash",
+   "by": [
+    "Men Hammer B"
+   ],
+   "cost_s": 2
+  },
+  {
+   "t": 144.9,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "context",
+   "kind": "knocked down",
+   "died": false,
+   "skill": "Hammer Bash",
+   "by": [
+    "Men Hammer B"
+   ],
+   "instant": false,
+   "chances": [],
+   "out_of_reach": [
+    "RACK Prot"
+   ],
+   "cost_s": 2
+  },
+  {
+   "t": 146.0,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "count",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "spell",
+   "skill": "Energy Surge",
+   "of": "Stand Mes",
+   "by": [
+    "RACK Stand Mes Power Spike",
+    "RACK Stand Mes Power Leak"
+   ],
+   "self": false,
+   "cost_s": 0
+  },
+  {
+   "t": 148.6,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "count",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "spell",
+   "skill": "Mind Wrack",
+   "of": "Stand Mes",
+   "by": [
+    "RACK Mes/A Complicate",
+    "RACK Mes/A Power Spike"
+   ],
+   "self": true,
+   "cost_s": 0
+  },
+  {
+   "t": 162.6,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "count",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "spell",
+   "skill": "Energy Surge",
+   "of": "Stand Mes",
+   "by": [
+    "RACK Ranger Savage Shot",
+    "RACK Ranger Concussion Shot",
+    "RACK Mes/A Complicate",
+    "RACK Mes/A Power Spike"
+   ],
+   "self": true,
+   "cost_s": 0
+  },
+  {
+   "t": 162.6,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "snare",
+   "skill": "Pin Down",
+   "of": "Ranger",
+   "by": [
+    "RACK Ranger Savage Shot",
+    "RACK Mes/A Complicate",
+    "RACK Stand Mes Complicate"
+   ],
+   "self": true,
+   "cost_s": 3.9
+  },
+  {
+   "t": 163.8,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "slowed",
+   "died": false,
+   "what": "Crippled",
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "archer": false,
+   "s": 7.8,
+   "ran_out": false,
+   "removed": {
+    "by": "RACK Prot",
+    "skill": "Life Sheath",
+    "at": 7.8
+   },
+   "others": [
+    {
+     "by": "RACK 8 Monk",
+     "skill": "Dismiss Condition",
+     "at": 5.7,
+     "took": [
+      "burning"
+     ]
+    }
+   ],
+   "chances": [
+    {
+     "by": "RACK Prot",
+     "id": 10,
+     "skills": [
+      "Life Sheath"
+     ],
+     "at": 1.6,
+     "then": [
+      [
+       "Aura of Stability",
+       "RACK 8 Monk"
+      ],
+      [
+       "Guardian",
+       "RACK Hammer"
+      ]
+     ],
+     "after_s": 6.2,
+     "own_removal": [
+      "Life Sheath",
+      7.6,
+      "took it"
+     ]
+    }
+   ],
+   "cost_s": 3.9,
+   "after_s": 6.2,
+   "wait_s": 6.2,
+   "slower_pct": 195,
+   "late": true
+  },
+  {
+   "t": 163.8,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "snare landed",
+   "died": false,
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "cost_s": 3.9
+  },
+  {
+   "t": 168.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "count",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "spell",
+   "skill": "Mind Wrack",
+   "of": "Stand Mes",
+   "by": [
+    "RACK Mes/A Complicate",
+    "RACK Mes/A Power Spike",
+    "RACK Stand Mes Power Leak",
+    "RACK Stand Mes Complicate"
+   ],
+   "self": true,
+   "cost_s": 0
+  },
+  {
+   "t": 177.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "count",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "spell",
+   "skill": "Mind Wrack",
+   "of": "Stand Mes",
+   "by": [
+    "RACK Mes/A Complicate",
+    "RACK Mes/A Power Spike",
+    "RACK Stand Mes Power Spike",
+    "RACK Stand Mes Power Leak"
+   ],
+   "self": true,
+   "cost_s": 0
+  },
+  {
+   "t": 179.0,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "count",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "spell",
+   "skill": "Energy Surge",
+   "of": "Stand Mes",
+   "by": [
+    "RACK Mes/A Complicate",
+    "RACK Mes/A Power Spike"
+   ],
+   "self": true,
+   "cost_s": 0
+  },
+  {
+   "t": 190.4,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "interrupt landed",
+   "died": false,
+   "skill": "Energy Surge",
+   "by": [
+    "Men Stand Mes Power Leak"
+   ]
+  },
+  {
+   "t": 195.4,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "snare",
+   "skill": "Pin Down",
+   "of": "Ranger",
+   "by": [
+    "RACK Mes/A Complicate",
+    "RACK Stand Mes Complicate"
+   ],
+   "self": true,
+   "cost_s": 5.0
+  },
+  {
+   "t": 196.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "slowed",
+   "died": false,
+   "what": "Crippled",
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "archer": false,
+   "s": 10.0,
+   "ran_out": true,
+   "removed": null,
+   "others": [
+    {
+     "by": "RACK 8 Monk",
+     "skill": "Dismiss Condition",
+     "at": 4.8,
+     "took": [
+      "burning"
+     ]
+    }
+   ],
+   "chances": [
+    {
+     "by": "RACK Prot",
+     "id": 10,
+     "skills": [
+      "Life Sheath"
+     ],
+     "at": 3.9,
+     "then": [],
+     "after_s": 6.1
+    }
+   ],
+   "cost_s": 5.0,
+   "after_s": 6.1,
+   "wait_s": null,
+   "slower_pct": null,
+   "late": false
+  },
+  {
+   "t": 196.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "snare landed",
+   "died": false,
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "cost_s": 5.0
+  },
+  {
+   "t": 201.2,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "good",
+   "kind": "interrupted",
+   "died": false,
+   "skill": "Rapid Fire",
+   "of": "Ranger",
+   "by": [
+    "RACK Mes/A Complicate"
+   ],
+   "self": true,
+   "what": "pusher"
+  },
+  {
+   "t": 209.4,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "not interrupted",
+   "died": false,
+   "what": "snare",
+   "skill": "Pin Down",
+   "of": "Ranger",
+   "by": [
+    "RACK Stand Mes Complicate"
+   ],
+   "self": false,
+   "cost_s": 5.0
+  },
+  {
+   "t": 210.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "fault",
+   "kind": "slowed",
+   "died": false,
+   "what": "Crippled",
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "archer": false,
+   "s": 10.0,
+   "ran_out": true,
+   "removed": null,
+   "others": [],
+   "chances": [
+    {
+     "by": "RACK Prot",
+     "id": 10,
+     "skills": [
+      "Life Sheath"
+     ],
+     "at": 2.3,
+     "then": [
+      [
+       "Aura of Stability",
+       "RACK AoB Derv"
+      ],
+      [
+       "Guardian",
+       "RACK AoB Derv"
+      ]
+     ],
+     "after_s": 7.7
+    },
+    {
+     "by": "RACK 8 Monk",
+     "id": 14,
+     "skills": [
+      "Dismiss Condition"
+     ],
+     "at": 0.2,
+     "then": [
+      [
+       "Dismiss Condition",
+       "RACK AoB Derv"
+      ],
+      [
+       "Shielding Hands",
+       "RACK AoB Derv"
+      ]
+     ],
+     "after_s": 9.8
+    }
+   ],
+   "cost_s": 5.0,
+   "after_s": 9.8,
+   "wait_s": null,
+   "slower_pct": null,
+   "late": false
+  },
+  {
+   "t": 210.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "snare landed",
+   "died": false,
+   "skill": "Pin Down",
+   "by": [
+    "Men Ranger"
+   ],
+   "cost_s": 5.0
+  },
+  {
+   "t": 223.6,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "their good",
+   "kind": "knockdown landed",
+   "died": false,
+   "skill": "Coward",
+   "by": [
+    "Men Hammer A"
+   ],
+   "cost_s": 2
+  },
+  {
+   "t": 223.6,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "context",
+   "kind": "knocked down",
+   "died": false,
+   "skill": "Coward",
+   "by": [
+    "Men Hammer A"
+   ],
+   "instant": true,
+   "chances": [],
+   "out_of_reach": [],
+   "cost_s": 2
+  },
+  {
+   "t": 228.7,
+   "tm": 2,
+   "team": "RACK",
+   "foe": "Men",
+   "id": 6,
+   "who": "Mes/A",
+   "run": [
+    57.7,
+    233.2
+   ],
+   "side": "good",
+   "kind": "interrupted",
+   "died": false,
+   "skill": "Energy Surge",
+   "of": "Stand Mes",
+   "by": [
+    "RACK Stand Mes Power Leak"
+   ],
+   "self": false,
+   "what": "spell"
+  }
+ ]
+}

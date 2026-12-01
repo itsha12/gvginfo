@@ -256,6 +256,7 @@ to round 3.
   of either kind is said only if it passes the check on unseen matches (R-713). Cut-offs from the data (R-741).
 
 ### 3.8 The first-minute errands: Druid's Isle's vine seed, Isle of Meditation's obelisk (R-878, R-880, R-924; Opus, 2026-11-30, night)
+**Amended by him, 2026-12-01 (R-936): the obelisk is not a first-minute errand and is to be handled differently; this section is built for the vine seed alone, and of the obelisk's parts below only the one line a cap is built for now (R-937; the `other_stand` check stands, R-931).**
 Taken up at his answer of 21:46 to grid question (4) (R-924) for the two halls with an object that have counted matches. They
 are decisions of the opening (R-878), read for each team, with the other team's answer as its mirror. Warrior's Isle,
 Frozen Isle, Isle of Wurms and Burning Isle wait for their matches (REDESIGN.md, What waits 6). The flag's way on
@@ -292,15 +293,15 @@ Isle, 80 of Isle of Meditation; the 41 and 50 fetched since are read once round 
   Obelisk flag stand 5 times in 3 of 80 counted matches. *Corrected by him (22:25):* in Fun v hook
   (https://gvg.report/report/0e2a7988-e373-516e-af33-d673edbcf52c#map) Fun's Elementalist only dropped the flag there and
   took it up again at 0:58, 2:30 and 3:45 (the 4:05 capture at the tower is hook's); the caps are MBP v Dz
-  (https://gvg.report/report/ad347cfb-1179-5a06-a484-37aa63bfebd4#map) at 0:40 (the drop the draft took for it is at 0:32)
+  (https://gvg.report/report/ad347cfb-1179-5a06-a484-37aa63bfebd4#map), Dz's, at 0:40 (the drop the draft took for it is at 0:32)
   and True v Apes (https://gvg.report/report/366b75bc-9286-522b-a3a0-b9c199291d1a#map) at 1:27 (not 1:18): 2 caps in 80.
   What tells them apart in the record: in both caps the flag object put down at the obelisk is followed by a new
   flag object at a spawn, with no pickup between (0:38 and 1:22 on gvg.report's clock, a few seconds before his
-  times); in Fun v hook no flag appears at a spawn until 4:05. Who capped is not plain: the flag object at the
-  obelisk in MBP v Dz was put down by a Dz player at 0:32 and taken up by another at 0:37 (gvg.report's inferred
-  carriers). *Step 0 of 3.8 for the obelisk:* the cap read as a put-down at the obelisk stand followed by a flag at a
-  spawn with no pickup between, checked on his two caps and Fun's three drops; the capping team from the players
-  standing at the obelisk at that second, never from the inferred carrier alone. *For Fable, a check (R-452):* the
+  times); in Fun v hook no flag appears at a spawn until 4:05. In MBP v Dz the cap is Dz's (his correction of 22:31:
+  "it is Dz who caps"), as gvg.report's inferred carriers have it (a Dz player puts the flag down at the obelisk at
+  0:32, another takes it up at 0:37). *Step 0 of 3.8 for the obelisk:* the cap read as a put-down at the obelisk stand
+  followed by a flag at a spawn with no pickup between, checked on his two caps and Fun's three drops; the capping
+  team from the inferred carrier, checked against the players standing at the obelisk at that second. *For Fable, a check (R-452):* the
   engine's `other_stand` (`moments.py`) ends a flag's life "back from the hall's other flag stand" on a put-down near
   the obelisk with no enemy near, so it likely reads Fun's three drops as caps: how many plays that moves is to be
   said. REDESIGN.md's "no capture there in 40 replays" is now 2 caps in 80 counted matches.

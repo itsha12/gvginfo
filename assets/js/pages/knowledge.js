@@ -41,6 +41,7 @@ async function renderTab(view, [docId], tabName) {
   if (!doc) { out.innerHTML = `<div class="empty-state">No pages found.</div>`; return; }
   if (doc.custom) { await doc.custom(out); scrollTo({ top: 0 }); return; }
   const md = await fetch(`knowledge/${doc.file}`, { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  out.classList.toggle("wrap", !!doc.wrap);   // a page whose tables wrap their cells (index.json "wrap": the advice list)
   out.innerHTML = md && window.marked ? window.marked.parse(md) : `<pre>${esc(md || "This page is missing.")}</pre>`;
   // tables scroll sideways on narrow screens instead of squashing cells onto several lines
   out.querySelectorAll("table").forEach((t) => { const w = document.createElement("div"); w.className = "tablewrap"; t.replaceWith(w); w.append(t); });

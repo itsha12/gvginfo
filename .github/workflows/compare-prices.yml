@@ -1,0 +1,82 @@
+name: Compare the two prices
+
+# The families' held-out tests priced both ways on a Train batch (R-904: the win model's pricing "read again on the first big batch"; his yes,
+# 1 December, on round 1's batch). Restores the batch's prepared state (its `prep` artifact: the held-out win models, kept one day), writes the win
+# model's held-out chance every 5 s (cases.py winmodel-series), runs the families on those prices (tools/golden/families.sh model) on the batch's
+# own plays file, and writes the section "Each family's held-out test" with both prices side by side (learning.s_families), to the log, the run's
+# summary and the artifact `prices-compared`. Commits nothing; moves no play. Opus's Background lane; started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The Train batch run (its prep and families artifacts must still exist)"
+        default: "46674645824"
+      run_commit:
+        description: "The commit that run was made at (its prep patch applies there)"
+        default: "d92859c"
+      finish_commit:
+        description: "The batch's finish commit (the stand-in's files and the run record)"
+        default: "520e408"
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  RUN_ID: ${{ github.event.inputs.run_id }}
+  RUN_COMMIT: ${{ github.event.inputs.run_commit }}
+  FINISH: ${{ github.event.inputs.finish_commit }}
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - name: The batch's prepared state and plays file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git checkout -q "$RUN_COMMIT"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n prep -D /tmp/state
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n families -D /tmp/fam
+          [ -s /tmp/state/prep.patch ] && git apply --binary /tmp/state/prep.patch
+          tar -xzf /tmp/state/prep.tgz -C /
+          git add -A && git commit -qm "prepared state (local only)" --allow-empty
+          mkdir -p /tmp/families && gunzip -c /tmp/fam/plays.json.gz > /tmp/families/plays.json
+          ls -la /tmp/families
+      - name: The win model's held-out chance every 5 s
+        working-directory: tools/replay_analysis
+        run: |
+          source ../golden/memwatch.sh
+          mkdir -p /tmp/series && python3 cases.py winmodel-series /tmp/series/winmodel_series.json.gz
+      - name: The families' tests on the win model's prices
+        run: bash tools/golden/families.sh model /tmp/families /tmp/cmp /tmp/series/winmodel_series.json.gz
+      - name: Both prices side by side
+        if: ${{ !cancelled() }}
+        run: |
+          git checkout -q "$FINISH" -- data/model
+          rm -rf data/model/prices_model && cp -r /tmp/cmp/prices_model data/model/
+          cd tools/replay_analysis
+          python3 -c "import learning as L; c={'parts':{}}; L.s_families(c); print('\n'.join(c['parts']['families']))" | tee /tmp/cmp/section.md
+          { echo '```'; grep -E "In all|differs between" /tmp/cmp/section.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cp -r /tmp/families/logs /tmp/cmp/logs 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: prices-compared
+          path: /tmp/cmp
+          retention-days: 14

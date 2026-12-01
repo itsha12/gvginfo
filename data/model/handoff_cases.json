@@ -1,355 +1,355 @@
 {
- "lives": 6080,
- "put_downs": 4192,
- "holds": 70,
+ "lives": 11144,
+ "put_downs": 7481,
+ "holds": 140,
  "skipped": {
-  "a put-down: no winner recorded, or the flag lead not read": 85,
-  "a flag life: no winner recorded, or the flag lead not read": 66
+  "a put-down: no winner recorded, or the flag lead not read": 139,
+  "a flag life: no winner recorded, or the flag lead not read": 103
  },
  "checks": {
   "X1 a flag put down with an enemy player in range is returned more often than one put down out of range": {
-   "first": 0.37271853986551395,
-   "second": 0.12483221476510067,
-   "difference": 0.24788632510041328,
+   "first": 0.3515392254220457,
+   "second": 0.13001356326293353,
+   "difference": 0.22152566215911215,
    "range": [
-    0.22358403180920353,
-    0.273931280979005
+    0.20348938482970455,
+    0.23785853566177234
    ],
    "n": [
-    1041,
-    2980
+    2014,
+    5161
    ],
    "reads": "HOLDS"
   },
   "X2 ... and more often with two or more in range than with one": {
-   "first": 0.45714285714285713,
-   "second": 0.24330900243309003,
-   "difference": 0.2138338547097671,
+   "first": 0.422275641025641,
+   "second": 0.2362924281984334,
+   "difference": 0.18598321282720762,
    "range": [
-    0.16674540370871982,
-    0.2553444793470726
+    0.15153549908873512,
+    0.2181271029261545
    ],
    "n": [
-    630,
-    411
+    1248,
+    766
    ],
    "reads": "HOLDS"
   },
   "X3 in range, a flag put down by a frontliner is returned more often than one put down by a midline player": {
-   "first": 0.37433155080213903,
-   "second": 0.3871559633027523,
-   "difference": -0.01282441250061328,
+   "first": 0.36376210235131395,
+   "second": 0.3620689655172414,
+   "difference": 0.0016931368340725728,
    "range": [
-    -0.0632698086956944,
-    0.04306713808642941
+    -0.04197950213621381,
+    0.03831129159639476
    ],
    "n": [
-    374,
-    545
+    723,
+    1044
    ],
    "reads": "not clear"
   },
   "X4 a hand-off with an enemy player within an aggro bubble is returned within 15 s more often than one 1.5 bubbles or more from the enemy": {
-   "first": 0.2688984881209503,
-   "second": 0.033440514469453377,
-   "difference": 0.23545797365149693,
+   "first": 0.2621412803532009,
+   "second": 0.03172205438066465,
+   "difference": 0.23041922597253622,
    "range": [
-    0.2080455880959466,
-    0.2606848912444007
+    0.21218243285622276,
+    0.24927934302730398
    ],
    "n": [
-    926,
-    1555
+    1812,
+    2648
    ],
    "reads": "HOLDS"
   },
   "X5 ... and than one 2 bubbles or more from the enemy": {
-   "first": 0.2688984881209503,
-   "second": 0.032,
-   "difference": 0.2368984881209503,
+   "first": 0.2621412803532009,
+   "second": 0.029509757258448358,
+   "difference": 0.23263152309475255,
    "range": [
-    0.20772199612246903,
-    0.2640958779891349
+    0.2144133370007763,
+    0.2520956399834706
    ],
    "n": [
-    926,
-    1250
+    1812,
+    2101
    ],
    "reads": "HOLDS"
   },
   "C1 with the stand ours, a flag run to the stand on the frontliner is returned more often than one handed on before it": {
-   "first": 0.04884318766066838,
-   "second": 0.06097560975609756,
-   "difference": -0.012132422095429182,
+   "first": 0.05263157894736842,
+   "second": 0.06521739130434782,
+   "difference": -0.012585812356979406,
    "range": [
-    -0.046182880781831304,
-    0.018334397389515474
+    -0.0448349026624041,
+    0.01656567410956642
    ],
    "n": [
-    389,
-    164
+    703,
+    276
    ],
    "reads": "not clear"
   },
   "C2 ... the team loses a player in the 90 s more often": {
-   "first": 0.2467866323907455,
-   "second": 0.21341463414634146,
-   "difference": 0.03337199824440404,
+   "first": 0.2574679943100996,
+   "second": 0.19927536231884058,
+   "difference": 0.058192631991259014,
    "range": [
-    -0.02667829855329857,
-    0.09224813789816017
+    0.007346396136066537,
+    0.10348598364640003
    ],
    "n": [
-    389,
-    164
+    703,
+    276
    ],
-   "reads": "not clear"
+   "reads": "HOLDS"
   },
   "C3 ... is worse off in flags 90 s on": {
-   "first": -0.4003856041131105,
-   "second": -0.47286585365853656,
-   "difference": 0.07248024954542603,
+   "first": -0.40974395448079654,
+   "second": -0.4425,
+   "difference": 0.03275604551920347,
    "range": [
-    -0.06255830848364781,
-    0.2149279693493404
+    -0.07462914089195234,
+    0.1431345567488296
    ],
    "n": [
-    389,
-    164
+    703,
+    276
    ],
    "reads": "not clear"
   },
   "C4 ... and in the chance of winning three minutes on": {
-   "first": -2.083663752567511,
-   "second": -2.735719304223666,
-   "difference": 0.6520555516561548,
+   "first": -2.585281229557397,
+   "second": -1.8878167917424455,
+   "difference": -0.6974644378149513,
    "range": [
-    -0.8072661219575119,
-    2.1384155443597033
+    -2.1826745750766747,
+    0.69318428556223
    ],
    "n": [
-    389,
-    164
+    703,
+    276
    ],
    "reads": "not clear"
   },
   "D1 a first flag kept on the frontliner is returned more often than one handed on": {
-   "first": 0.08710801393728224,
-   "second": 0.07738095238095238,
-   "difference": 0.009727061556329852,
+   "first": 0.11819887429643527,
+   "second": 0.16339869281045752,
+   "difference": -0.045199818514022244,
    "range": [
-    -0.032023445155396624,
-    0.04919360542950741
+    -0.08232026030904063,
+    -0.005730719952678004
    ],
    "n": [
-    287,
-    168
+    533,
+    306
    ],
-   "reads": "not clear"
+   "reads": "AGAINST"
   },
   "D2 eight against seven, a first flag kept on the frontliner leaves the team worse off in flags at 5:00": {
    "n": [
-    7,
-    13
+    11,
+    21
    ],
    "reads": "too few"
   },
   "D3 a frontliner's first flag put down in range is returned more often than one put down out of range": {
-   "first": 0.2,
-   "second": 0.109375,
-   "difference": 0.09062500000000001,
+   "first": 0.2711864406779661,
+   "second": 0.10029498525073746,
+   "difference": 0.17089145542722864,
    "range": [
-    -0.03405046423411443,
-    0.2088937062121028
+    0.06935624257952647,
+    0.27063284864507603
    ],
    "n": [
-    30,
-    192
+    59,
+    339
    ],
-   "reads": "not clear"
+   "reads": "HOLDS"
   },
   "E1 a flag held on the Mes/A costs more NPCs in the three minutes from the hold than one held on the stand mesmer": {
    "n": [
-    6,
-    2
+    23,
+    5
    ],
    "reads": "too few"
   },
   "E2 a flag held on a frontliner leaves the team worse off three minutes on than one held on a midline player": {
    "n": [
-    9,
-    56
+    18,
+    109
    ],
    "reads": "too few"
   }
  },
  "record": {
   "a team mate took it up": {
-   "all": 2504,
-   "out of range": 1987,
-   "one in range": 250,
-   "two or more": 267
+   "all": 4356,
+   "out of range": 3320,
+   "one in range": 464,
+   "two or more": 572
   },
   "its carrier took it up again": {
-   "all": 508,
-   "out of range": 422,
-   "one in range": 41,
-   "two or more": 45
+   "all": 973,
+   "out of range": 796,
+   "one in range": 87,
+   "two or more": 90
   },
   "returned": {
-   "all": 760,
-   "out of range": 372,
-   "one in range": 100,
-   "two or more": 288
+   "all": 1379,
+   "out of range": 671,
+   "one in range": 181,
+   "two or more": 527
   },
   "left lying": {
-   "all": 249,
-   "out of range": 199,
-   "one in range": 20,
-   "two or more": 30
+   "all": 467,
+   "out of range": 374,
+   "one in range": 34,
+   "two or more": 59
   },
   "returned, out of range": {
-   "put-downs": 2980,
-   "returned": 12.483221476510067
+   "put-downs": 5161,
+   "returned": 13.001356326293353
   },
   "returned, one enemy player in range": {
-   "put-downs": 411,
-   "returned": 24.330900243309003
+   "put-downs": 766,
+   "returned": 23.62924281984334
   },
   "returned, two or more in range": {
-   "put-downs": 630,
-   "returned": 45.714285714285715
+   "put-downs": 1248,
+   "returned": 42.2275641025641
   },
   "hand-offs by what became of them": {
-   "a team mate took it up": 1985,
-   "returned later": 170,
-   "its carrier took it up again": 247,
-   "left lying": 116,
-   "returned within 15 s": 332
+   "a team mate took it up": 3540,
+   "returned later": 309,
+   "returned within 15 s": 606,
+   "left lying": 205,
+   "its carrier took it up again": 473
   }
  },
  "price": {
   "by_lay": {
    "a hand-off, returned within 15 s": {
-    "returns": 332,
-    "started at": 29.46830684722076,
-    "flags 60": -0.46174698795180724,
-    "flags 90": -0.29060240963855416,
-    "flags 180": -0.17018348623853213,
-    "win points 180": -4.911799199033753
+    "returns": 606,
+    "started at": 31.596411472929265,
+    "flags 60": -0.4738613861386139,
+    "flags 90": -0.3098013245033112,
+    "flags 180": -0.19194957983193278,
+    "win points 180": -4.712238119742307
    },
    "no team mate by it, returned within 15 s": {
-    "returns": 129,
-    "started at": 32.34771857838995,
-    "flags 60": -0.40488372093023256,
-    "flags 90": -0.3243410852713178,
-    "flags 180": -0.32555555555555554,
-    "win points 180": -3.1846134941360287
+    "returns": 227,
+    "started at": 33.183009430140366,
+    "flags 60": -0.42229074889867846,
+    "flags 90": -0.3001762114537445,
+    "flags 180": -0.29121076233183857,
+    "win points 180": -3.5501377688679208
    },
    "it lay 15 s to 2 minutes first": {
-    "returns": 235,
-    "started at": 40.48802756069147,
-    "flags 60": -0.6132340425531916,
-    "flags 90": -0.6338461538461538,
-    "flags 180": -0.46559829059829055,
-    "win points 180": -5.460945019454784
+    "returns": 433,
+    "started at": 39.55139983346957,
+    "flags 60": -0.61375,
+    "flags 90": -0.6174477958236659,
+    "flags 180": -0.4914685314685315,
+    "win points 180": -5.384481775192978
    },
    "it lay 2 minutes or longer first": {
-    "returns": 64,
-    "started at": 53.723804582359634,
-    "flags 60": -0.20484375,
-    "flags 90": -0.17453125,
-    "flags 180": -0.5528125,
-    "win points 180": -0.017225972580266258
+    "returns": 113,
+    "started at": 56.48061193124483,
+    "flags 60": -0.16796460176991151,
+    "flags 90": -0.16106194690265485,
+    "flags 180": -0.5246902654867257,
+    "win points 180": 0.007808503725380318
    }
   },
   "every hand-off": {
-   "hand-offs": 2850,
-   "returned within 15 s": 332,
-   "a team mate took it up": 1985,
+   "hand-offs": 5133,
+   "returned within 15 s": 606,
+   "a team mate took it up": 3540,
    "flags 60": {
-    "difference": -0.5900291038208249,
+    "difference": -0.5931495217318342,
     "range": [
-     -0.6637402099865234,
-     -0.5217234710187801
+     -0.6443317036277902,
+     -0.5417651195414481
     ],
     "n": [
-     332,
-     1985
+     606,
+     3540
     ]
    },
    "flags 90": {
-    "difference": -0.40334800157810075,
+    "difference": -0.41123932986518996,
     "range": [
-     -0.47812551216163685,
-     -0.3325086704143918
+     -0.46771043758186226,
+     -0.36059709372302334
     ],
     "n": [
-     332,
-     1985
+     606,
+     3540
     ]
    },
    "flags 180": {
-    "difference": -0.24639630056750936,
+    "difference": -0.26612918834256305,
     "range": [
-     -0.3375693583483865,
-     -0.14870839021060056
+     -0.32716807291005,
+     -0.20564107135285742
     ],
     "n": [
-     332,
-     1985
+     606,
+     3540
     ]
    },
    "win points 180": {
-    "difference": -4.0071105920064065,
+    "difference": -4.324162000131514,
     "range": [
-     -5.488217472875449,
-     -2.659750630070483
+     -5.21098047511038,
+     -3.2604401310768103
     ]
    }
   },
   "hand-offs with an enemy player in range": {
-   "hand-offs": 926,
-   "returned within 15 s": 249,
-   "a team mate took it up": 501,
+   "hand-offs": 1812,
+   "returned within 15 s": 475,
+   "a team mate took it up": 1004,
    "flags 60": {
-    "difference": -0.6752800423249886,
+    "difference": -0.6361095827217446,
     "range": [
-     -0.7607085451072967,
-     -0.5877915671776855
+     -0.6977082813086405,
+     -0.5699061425796916
     ],
     "n": [
-     249,
-     501
+     475,
+     1004
     ]
    },
    "flags 90": {
-    "difference": -0.4783096457687035,
+    "difference": -0.4795495701404906,
     "range": [
-     -0.572132736707633,
-     -0.35741142315502283
+     -0.5488922731772813,
+     -0.4057384634284177
     ],
     "n": [
-     249,
-     501
+     475,
+     1004
     ]
    },
    "flags 180": {
-    "difference": -0.3010198879349734,
+    "difference": -0.2963749423359195,
     "range": [
-     -0.41743161637409376,
-     -0.1764242477618928
+     -0.374476831033757,
+     -0.21195521142857543
     ],
     "n": [
-     249,
-     501
+     475,
+     1004
     ]
    },
    "win points 180": {
-    "difference": -4.565094963855345,
+    "difference": -5.014563052365357,
     "range": [
-     -6.139372386264464,
-     -2.9798689158044147
+     -6.247694134436682,
+     -3.6005855929013313
     ]
    }
   }
@@ -357,457 +357,475 @@
  "frontliner": {
   "we hold the stand at the pickup": {
    "run to the stand on the frontliner": {
-    "cases": 389,
-    "matches": 190,
-    "started at": 57.9670201668779,
-    "the 60 s before": 1.9332565633250782,
-    "they lose one": 22.36503856041131,
-    "we lose one": 24.67866323907455,
-    "net NPCs": 0.033419023136246784,
-    "flags": -0.4003856041131105,
-    "win points 90": -2.1296980202853297,
-    "win points 180": -2.083663752567511,
-    "capped": 93.31619537275064,
-    "returned": 4.884318766066838,
-    "capped in": 43.5,
-    "on him": 6.5,
-    "handed there": 14.910025706940875
+    "cases": 703,
+    "matches": 338,
+    "started at": 57.92405487510488,
+    "the 60 s before": 2.441467826564327,
+    "they lose one": 22.759601706970127,
+    "we lose one": 25.746799431009958,
+    "net NPCs": 0.07539118065433854,
+    "flags": -0.40974395448079654,
+    "win points 90": -2.1828713996030165,
+    "win points 180": -2.585281229557397,
+    "capped": 93.02987197724039,
+    "returned": 5.263157894736842,
+    "capped in": 42.94999999999999,
+    "on him": 6.849999999999994,
+    "handed there": 19.630156472261735
    },
    "handed on before the stand": {
-    "cases": 164,
-    "matches": 112,
-    "started at": 58.34667993764556,
-    "the 60 s before": 1.3844425008375985,
-    "they lose one": 26.21951219512195,
-    "we lose one": 21.341463414634145,
-    "net NPCs": -0.09146341463414634,
-    "flags": -0.47286585365853656,
-    "win points 90": -1.8504776631873694,
-    "win points 180": -2.735719304223666,
-    "capped": 92.07317073170732,
-    "returned": 6.097560975609756,
-    "capped in": 65.79999999999995,
-    "on him": 10.299999999999955,
-    "handed there": 4.2682926829268295
+    "cases": 276,
+    "matches": 185,
+    "started at": 60.41953153550856,
+    "the 60 s before": 2.297027039045038,
+    "they lose one": 27.173913043478258,
+    "we lose one": 19.92753623188406,
+    "net NPCs": -0.03985507246376811,
+    "flags": -0.4425,
+    "win points 90": -1.508222331982908,
+    "win points 180": -1.8878167917424455,
+    "capped": 91.30434782608695,
+    "returned": 6.521739130434782,
+    "capped in": 65.5,
+    "on him": 10.600000000000023,
+    "handed there": 3.6231884057971016
    },
    "never stood at the stand": {
-    "cases": 97,
-    "matches": 81,
-    "started at": 51.372137902925,
-    "the 60 s before": 1.438401500207222,
-    "they lose one": 26.804123711340207,
-    "we lose one": 45.36082474226804,
-    "net NPCs": -0.010309278350515464,
-    "flags": -0.8596875,
-    "win points 90": -3.643069651584105,
-    "win points 180": -4.359335801713401,
-    "capped": 6.185567010309279,
-    "returned": 62.88659793814433,
-    "capped in": 0.29999999999999716,
+    "cases": 175,
+    "matches": 149,
+    "started at": 53.000421521480725,
+    "the 60 s before": 1.876166045903031,
+    "they lose one": 25.142857142857146,
+    "we lose one": 42.285714285714285,
+    "net NPCs": 0.04,
+    "flags": -0.9622413793103448,
+    "win points 90": -5.060098555479894,
+    "win points 180": -6.0220409841316815,
+    "capped": 5.714285714285714,
+    "returned": 66.85714285714286,
+    "capped in": 0.15000000000000568,
     "on him": 0.0,
     "handed there": 0.0
    }
   },
   "we do not hold the stand": {
    "run to the stand on the frontliner": {
-    "cases": 657,
-    "matches": 238,
-    "started at": 38.40291648671067,
-    "the 60 s before": -2.200356881930945,
-    "they lose one": 19.17808219178082,
-    "we lose one": 34.70319634703196,
-    "net NPCs": -0.1461187214611872,
-    "flags": 0.6059724349157734,
-    "win points 90": 0.8272946470071821,
-    "win points 180": 0.6443627094843638,
-    "capped": 96.9558599695586,
-    "returned": 2.5875190258751903,
-    "capped in": 38.60000000000002,
-    "on him": 6.300000000000004,
-    "handed there": 1.82648401826484
+    "cases": 1184,
+    "matches": 446,
+    "started at": 39.075934133241475,
+    "the 60 s before": -2.3927472220922286,
+    "they lose one": 18.83445945945946,
+    "we lose one": 33.9527027027027,
+    "net NPCs": -0.12753378378378377,
+    "flags": 0.6403989813242784,
+    "win points 90": 1.6947854469754597,
+    "win points 180": 1.465029808581463,
+    "capped": 95.94594594594594,
+    "returned": 3.2939189189189184,
+    "capped in": 37.849999999999994,
+    "on him": 6.7000000000000455,
+    "handed there": 3.125
    },
    "handed on before the stand": {
-    "cases": 72,
-    "matches": 58,
-    "started at": 42.17718285095578,
-    "the 60 s before": -2.2397756428242346,
-    "they lose one": 31.944444444444443,
-    "we lose one": 25.0,
-    "net NPCs": -0.05555555555555555,
-    "flags": 0.7519444444444444,
-    "win points 90": 1.7550215001865428,
-    "win points 180": 0.3403352559094961,
-    "capped": 98.61111111111111,
-    "returned": 1.3888888888888888,
-    "capped in": 58.400000000000006,
-    "on him": 8.5,
-    "handed there": 1.3888888888888888
+    "cases": 133,
+    "matches": 108,
+    "started at": 38.62290405855755,
+    "the 60 s before": -2.7132888405856974,
+    "they lose one": 29.32330827067669,
+    "we lose one": 24.06015037593985,
+    "net NPCs": -0.14285714285714285,
+    "flags": 0.7110526315789473,
+    "win points 90": 2.462778826082337,
+    "win points 180": 2.6329869599747924,
+    "capped": 96.2406015037594,
+    "returned": 3.007518796992481,
+    "capped in": 58.45,
+    "on him": 9.199999999999989,
+    "handed there": 2.2556390977443606
    },
    "never stood at the stand": {
-    "cases": 181,
-    "matches": 137,
-    "started at": 18.973434899724644,
-    "the 60 s before": -3.461084457967492,
-    "they lose one": 9.392265193370166,
-    "we lose one": 66.85082872928176,
-    "net NPCs": -0.9613259668508287,
-    "flags": -0.13426966292134832,
-    "win points 90": -4.897653266047125,
-    "win points 180": -6.79343639580003,
-    "capped": 0.5524861878453038,
-    "returned": 76.79558011049724,
-    "capped in": 39.0,
+    "cases": 326,
+    "matches": 250,
+    "started at": 19.027747538043847,
+    "the 60 s before": -3.588177713154245,
+    "they lose one": 10.122699386503067,
+    "we lose one": 68.71165644171779,
+    "net NPCs": -0.941717791411043,
+    "flags": -0.14781249999999999,
+    "win points 90": -4.6466192822875945,
+    "win points 180": -5.923171570657861,
+    "capped": 0.6134969325153374,
+    "returned": 79.75460122699386,
+    "capped in": 30.4,
     "on him": 0.0,
     "handed there": 0.0
    }
   },
   "hand-offs": {
-   "put-downs": 724,
+   "put-downs": 1296,
    "before the stand, out of range": [
-    388,
-    22.422680412371136
+    628,
+    21.019108280254777
    ],
    "before the stand, in range": [
-    217,
-    52.07373271889401
+    397,
+    52.39294710327456
    ],
    "at the stand, in range": [
-    64,
-    32.8125
+    152,
+    25.657894736842106
    ]
   }
  },
  "opening": {
   "eight against seven": {
    "kept on the frontliner": {
-    "openings": 7,
-    "matches": 7,
-    "capped": 71.42857142857143,
-    "returned": 28.57142857142857,
-    "flags 5:00": -0.26142857142857145,
-    "net kills 5:00": 1.4285714285714286,
-    "win points 180": 0.195464048903931
+    "openings": 11,
+    "matches": 11,
+    "capped": 63.63636363636363,
+    "returned": 36.36363636363637,
+    "flags 5:00": -0.13545454545454547,
+    "net kills 5:00": 0.45454545454545453,
+    "win points 180": 0.2647691113331906
    },
    "handed to a midline player or a monk": {
-    "openings": 13,
-    "matches": 13,
-    "capped": 92.3076923076923,
-    "returned": 7.6923076923076925,
-    "flags 5:00": -0.09538461538461539,
-    "net kills 5:00": 0.7692307692307693,
-    "win points 180": 1.7338345516030529
+    "openings": 21,
+    "matches": 21,
+    "capped": 85.71428571428571,
+    "returned": 14.285714285714285,
+    "flags 5:00": -0.08055555555555556,
+    "net kills 5:00": 2.5714285714285716,
+    "win points 180": 3.2991702751623198
    }
   },
   "every other opening": {
    "kept on the frontliner": {
-    "openings": 280,
-    "matches": 245,
-    "capped": 91.42857142857143,
-    "returned": 8.214285714285714,
-    "flags 5:00": 0.08011406844106464,
-    "net kills 5:00": -0.5357142857142857,
-    "win points 180": -0.5304362477365934
+    "openings": 522,
+    "matches": 467,
+    "capped": 87.93103448275862,
+    "returned": 11.302681992337165,
+    "flags 5:00": 0.09093750000000002,
+    "net kills 5:00": -0.578544061302682,
+    "win points 180": -0.9303880139985984
    },
    "handed to a midline player or a monk": {
-    "openings": 155,
-    "matches": 134,
-    "capped": 89.6774193548387,
-    "returned": 7.741935483870968,
-    "flags 5:00": 0.01787671232876712,
-    "net kills 5:00": 0.5612903225806452,
-    "win points 180": 0.40340789370313856
+    "openings": 285,
+    "matches": 253,
+    "capped": 81.75438596491227,
+    "returned": 16.49122807017544,
+    "flags 5:00": 0.00114814814814815,
+    "net kills 5:00": 0.45964912280701753,
+    "win points 180": 0.3810230071910286
    }
   },
   "hand-offs": {
    "out of range": [
-    192,
-    10.9375
+    339,
+    10.029498525073747
    ],
    "in range": [
-    30,
-    20.0
+    59,
+    27.11864406779661
    ]
   }
  },
  "holding": {
   "by group": {
    "held on the stand mesmer": {
-    "cases": 2,
-    "matches": 2,
-    "started at": 69.23742727021049,
-    "the 60 s before": 5.224849691531688,
-    "they lose one": 0.0,
+    "cases": 5,
+    "matches": 5,
+    "started at": 79.61456899049546,
+    "the 60 s before": 4.1864492244386895,
+    "they lose one": 20.0,
     "we lose one": 0.0,
-    "net NPCs": 2.5,
-    "flags": -0.02999999999999997,
-    "win points 90": 5.842214100309457,
-    "win points 180": -0.3748251055763596,
-    "held s": 25.5,
-    "next flag": 25.799999999999997,
-    "NPCs lost": 0.0,
+    "net NPCs": 2.0,
+    "flags": -0.6220000000000001,
+    "win points 90": 1.3140763069466033,
+    "win points 180": -3.616813364883798,
+    "held s": 25.0,
+    "next flag": 25.400000000000006,
+    "NPCs lost": 0.4,
     "holder runs next": 0.0
    },
    "held on the Mes/A": {
-    "cases": 6,
-    "matches": 6,
-    "started at": 47.16269923813287,
-    "the 60 s before": -0.059718692760256355,
-    "they lose one": 33.33333333333333,
-    "we lose one": 16.666666666666664,
-    "net NPCs": -0.8333333333333334,
-    "flags": 0.35833333333333334,
-    "win points 90": 1.5303628271017606,
-    "win points 180": 2.3776119199531114,
-    "held s": 19.5,
-    "next flag": 6.0,
-    "NPCs lost": 1.0,
-    "holder runs next": 33.33333333333333
+    "cases": 23,
+    "matches": 19,
+    "started at": 49.778650100757005,
+    "the 60 s before": -0.1705986548842797,
+    "they lose one": 30.434782608695656,
+    "we lose one": 21.73913043478261,
+    "net NPCs": -0.08695652173913043,
+    "flags": 0.23956521739130437,
+    "win points 90": 1.6155833941001567,
+    "win points 180": 2.8524135883030386,
+    "held s": 21.0,
+    "next flag": 40.2,
+    "NPCs lost": 0.6086956521739131,
+    "holder runs next": 43.47826086956522
    },
    "held on another midline player": {
-    "cases": 48,
-    "matches": 41,
-    "started at": 53.38231642849722,
-    "the 60 s before": 0.39004350643625346,
-    "they lose one": 31.25,
-    "we lose one": 20.833333333333336,
-    "net NPCs": 0.20833333333333334,
-    "flags": -0.20020833333333335,
-    "win points 90": 0.16124143801516708,
-    "win points 180": -0.18764381696268342,
+    "cases": 81,
+    "matches": 70,
+    "started at": 55.46413811396871,
+    "the 60 s before": 0.14780045585113644,
+    "they lose one": 34.5679012345679,
+    "we lose one": 24.691358024691358,
+    "net NPCs": 0.2222222222222222,
+    "flags": -0.027901234567901247,
+    "win points 90": 0.4870132411664768,
+    "win points 180": 1.359298175406101,
     "held s": 22.0,
-    "next flag": 36.799999999999955,
-    "NPCs lost": 0.9166666666666666,
-    "holder runs next": 54.166666666666664
+    "next flag": 41.74999999999999,
+    "NPCs lost": 0.654320987654321,
+    "holder runs next": 54.32098765432099
    },
    "held on a frontliner": {
-    "cases": 9,
-    "matches": 8,
-    "started at": 33.939833539954414,
-    "the 60 s before": 0.7030667555638845,
-    "they lose one": 22.22222222222222,
-    "we lose one": 22.22222222222222,
-    "net NPCs": 0.1111111111111111,
-    "flags": 0.23666666666666666,
-    "win points 90": 0.584680318843271,
-    "win points 180": 1.584469792836026,
-    "held s": 17.0,
-    "next flag": 34.700000000000045,
-    "NPCs lost": 0.4444444444444444,
+    "cases": 18,
+    "matches": 17,
+    "started at": 41.91444175451349,
+    "the 60 s before": -1.1221206803694461,
+    "they lose one": 16.666666666666664,
+    "we lose one": 27.77777777777778,
+    "net NPCs": -0.16666666666666666,
+    "flags": 0.5683333333333334,
+    "win points 90": 1.0383543888601754,
+    "win points 180": 1.8651677299543696,
+    "held s": 17.5,
+    "next flag": 42.30000000000001,
+    "NPCs lost": 0.8888888888888888,
     "holder runs next": 22.22222222222222
    },
    "held on a monk": {
-    "cases": 5,
-    "matches": 5,
-    "started at": 55.55511259498609,
-    "the 60 s before": -2.3972534154957237,
-    "they lose one": 40.0,
-    "we lose one": 40.0,
-    "net NPCs": 0.8,
-    "flags": -0.1620000000000001,
-    "win points 90": -4.6950026957328985,
-    "win points 180": -7.130974410705258,
-    "held s": 17.0,
-    "next flag": 71.60000000000002,
-    "NPCs lost": 0.4,
-    "holder runs next": 20.0
+    "cases": 13,
+    "matches": 13,
+    "started at": 59.19307417723291,
+    "the 60 s before": -0.42639755765497844,
+    "they lose one": 30.76923076923077,
+    "we lose one": 46.15384615384615,
+    "net NPCs": 0.6153846153846154,
+    "flags": -0.09307692307692308,
+    "win points 90": -2.3482505576699357,
+    "win points 180": -4.14656092096916,
+    "held s": 18.0,
+    "next flag": 36.89999999999998,
+    "NPCs lost": 1.0769230769230769,
+    "holder runs next": 23.076923076923077
    }
   },
   "by build": {
-   "Mesmer": {
-    "cases": 17,
-    "matches": 14,
-    "started at": 55.82588099799286,
-    "the 60 s before": 1.1431188175959812,
-    "they lose one": 29.411764705882355,
-    "we lose one": 23.52941176470588,
-    "net NPCs": 0.5882352941176471,
-    "flags": 0.0035294117647058855,
-    "win points 90": 0.12333167985225583,
-    "win points 180": -1.490136798933985,
+   "Mes/A": {
+    "cases": 23,
+    "matches": 19,
+    "started at": 49.778650100757005,
+    "the 60 s before": -0.1705986548842797,
+    "they lose one": 30.434782608695656,
+    "we lose one": 21.73913043478261,
+    "net NPCs": -0.08695652173913043,
+    "flags": 0.23956521739130437,
+    "win points 90": 1.6155833941001567,
+    "win points 180": 2.8524135883030386,
     "held s": 21.0,
-    "next flag": 24.69999999999999,
-    "NPCs lost": 0.9411764705882353,
-    "holder runs next": 52.94117647058824
+    "next flag": 40.2,
+    "NPCs lost": 0.6086956521739131,
+    "holder runs next": 43.47826086956522
+   },
+   "Mesmer": {
+    "cases": 20,
+    "matches": 17,
+    "started at": 55.87319929758448,
+    "the 60 s before": 0.6508296606914129,
+    "they lose one": 25.0,
+    "we lose one": 20.0,
+    "net NPCs": 0.4,
+    "flags": 0.03650000000000001,
+    "win points 90": -0.12143842872890127,
+    "win points 180": -1.3087798836192288,
+    "held s": 19.5,
+    "next flag": 25.899999999999977,
+    "NPCs lost": 0.9,
+    "holder runs next": 45.0
    },
    "Ritualist": {
-    "cases": 13,
-    "matches": 12,
-    "started at": 57.95954159673513,
-    "the 60 s before": 0.4931643644198571,
-    "they lose one": 30.76923076923077,
-    "we lose one": 30.76923076923077,
-    "net NPCs": 0.07692307692307693,
-    "flags": -0.2561538461538462,
-    "win points 90": -1.765700924381841,
-    "win points 180": -3.3760432597258254,
-    "held s": 24.0,
-    "next flag": 50.85000000000001,
-    "NPCs lost": 1.0769230769230769,
-    "holder runs next": 61.53846153846154
+    "cases": 19,
+    "matches": 17,
+    "started at": 54.79770215482883,
+    "the 60 s before": -0.07483828594178263,
+    "they lose one": 26.31578947368421,
+    "we lose one": 36.84210526315789,
+    "net NPCs": 0.21052631578947367,
+    "flags": -0.08631578947368422,
+    "win points 90": -0.40115347981767896,
+    "win points 180": -0.9132093598141493,
+    "held s": 20.0,
+    "next flag": 52.900000000000006,
+    "NPCs lost": 0.7894736842105263,
+    "holder runs next": 68.42105263157895
    },
    "Monk 4 (WoC)": {
-    "cases": 11,
-    "matches": 10,
-    "started at": 54.75135651501456,
-    "the 60 s before": -0.121662672912003,
-    "they lose one": 27.27272727272727,
-    "we lose one": 18.181818181818183,
-    "net NPCs": -0.09090909090909091,
-    "flags": -0.2700000000000001,
-    "win points 90": -0.7668245363312342,
-    "win points 180": -1.0011126340905285,
-    "held s": 22.0,
-    "next flag": 81.30000000000001,
-    "NPCs lost": 1.0,
-    "holder runs next": 54.54545454545454
-   },
-   "Mes/A": {
-    "cases": 6,
-    "matches": 6,
-    "started at": 47.16269923813287,
-    "the 60 s before": -0.059718692760256355,
-    "they lose one": 33.33333333333333,
-    "we lose one": 16.666666666666664,
-    "net NPCs": -0.8333333333333334,
-    "flags": 0.35833333333333334,
-    "win points 90": 1.5303628271017606,
-    "win points 180": 2.3776119199531114,
-    "held s": 19.5,
-    "next flag": 6.0,
-    "NPCs lost": 1.0,
-    "holder runs next": 33.33333333333333
-   },
-   "Hammer": {
-    "cases": 4,
-    "matches": 3,
-    "started at": 40.22578049349076,
-    "the 60 s before": 3.791908057622261,
-    "they lose one": 25.0,
-    "we lose one": 25.0,
+    "cases": 13,
+    "matches": 12,
+    "started at": 56.64988099028172,
+    "the 60 s before": -0.589265408270463,
+    "they lose one": 38.46153846153847,
+    "we lose one": 15.384615384615385,
     "net NPCs": 0.0,
-    "flags": 0.18,
-    "win points 90": 0.77751174136561,
-    "win points 180": 1.383215358391078,
-    "held s": 16.0,
-    "next flag": 31.00000000000003,
-    "NPCs lost": 0.25,
-    "holder runs next": 50.0
+    "flags": -0.2692307692307693,
+    "win points 90": 0.20465230334412207,
+    "win points 180": 0.4003014249067397,
+    "held s": 22.0,
+    "next flag": 72.04999999999998,
+    "NPCs lost": 0.9230769230769231,
+    "holder runs next": 53.84615384615385
    },
    "8 Monk": {
-    "cases": 4,
-    "matches": 4,
-    "started at": 48.189461623689226,
-    "the 60 s before": -2.829838028208573,
-    "they lose one": 25.0,
-    "we lose one": 50.0,
-    "net NPCs": 0.75,
-    "flags": -0.52,
-    "win points 90": -8.492109155078866,
-    "win points 180": -11.87214679966027,
+    "cases": 10,
+    "matches": 10,
+    "started at": 51.86102645340971,
+    "the 60 s before": -0.7713247768314525,
+    "they lose one": 30.0,
+    "we lose one": 60.0,
+    "net NPCs": 0.7,
+    "flags": -0.32399999999999995,
+    "win points 90": -4.48365521676689,
+    "win points 180": -7.625975919079673,
     "held s": 19.5,
-    "next flag": 94.44999999999999,
-    "NPCs lost": 0.5,
-    "holder runs next": 25.0
+    "next flag": 56.55000000000001,
+    "NPCs lost": 1.4,
+    "holder runs next": 30.0
    },
    "Monk 5 (WoC)": {
-    "cases": 4,
-    "matches": 4,
-    "started at": 46.72622681455796,
-    "the 60 s before": -0.8495158284656272,
-    "they lose one": 25.0,
-    "we lose one": 0.0,
-    "net NPCs": 0.0,
-    "flags": -0.48250000000000004,
-    "win points 90": 1.2664106192674147,
-    "win points 180": 11.361948397029025,
-    "held s": 17.5,
-    "next flag": 75.35000000000002,
-    "NPCs lost": 0.0,
-    "holder runs next": 75.0
+    "cases": 10,
+    "matches": 9,
+    "started at": 46.29015393855119,
+    "the 60 s before": 0.135591214828552,
+    "they lose one": 30.0,
+    "we lose one": 20.0,
+    "net NPCs": 0.3,
+    "flags": -0.20600000000000002,
+    "win points 90": 0.2362751431170734,
+    "win points 180": 8.546286953110862,
+    "held s": 26.0,
+    "next flag": 44.349999999999994,
+    "NPCs lost": 0.2,
+    "holder runs next": 80.0
    },
-   "Dervish": {
-    "cases": 3,
-    "matches": 3,
-    "started at": 12.924875183473983,
-    "the 60 s before": -4.693651615242829,
-    "they lose one": 0.0,
-    "we lose one": 33.33333333333333,
-    "net NPCs": 0.0,
-    "flags": 0.77,
-    "win points 90": 0.49977344940938856,
-    "win points 180": -3.0383287613480703,
-    "held s": 18.0,
-    "next flag": 46.299999999999955,
-    "NPCs lost": 1.0,
-    "holder runs next": 0.0
-   },
-   "Stand Mes": {
-    "cases": 2,
-    "matches": 2,
-    "started at": 69.23742727021049,
-    "the 60 s before": 5.224849691531688,
-    "they lose one": 0.0,
-    "we lose one": 0.0,
-    "net NPCs": 2.5,
-    "flags": -0.02999999999999997,
-    "win points 90": 5.842214100309457,
-    "win points 180": -0.3748251055763596,
-    "held s": 25.5,
-    "next flag": 25.799999999999997,
-    "NPCs lost": 0.0,
-    "holder runs next": 0.0
+   "Hammer": {
+    "cases": 7,
+    "matches": 6,
+    "started at": 49.95494852143757,
+    "the 60 s before": 2.0921792854182875,
+    "they lose one": 14.285714285714285,
+    "we lose one": 14.285714285714285,
+    "net NPCs": 0.42857142857142855,
+    "flags": 0.6571428571428571,
+    "win points 90": 4.224523729241541,
+    "win points 180": 3.8509152479779183,
+    "held s": 17.0,
+    "next flag": 27.399999999999977,
+    "NPCs lost": 0.2857142857142857,
+    "holder runs next": 42.857142857142854
    },
    "Air Ele": {
-    "cases": 2,
-    "matches": 2,
-    "started at": 18.992644318374424,
-    "the 60 s before": -0.8221815991345238,
+    "cases": 6,
+    "matches": 5,
+    "started at": 56.42730722328876,
+    "the 60 s before": 0.9789738462172547,
     "they lose one": 50.0,
+    "we lose one": 16.666666666666664,
+    "net NPCs": 0.3333333333333333,
+    "flags": -0.15166666666666664,
+    "win points 90": 1.6186342065049188,
+    "win points 180": 3.2740546060845883,
+    "held s": 18.5,
+    "next flag": 41.849999999999994,
+    "NPCs lost": 0.6666666666666666,
+    "holder runs next": 33.33333333333333
+   },
+   "Stand Mes": {
+    "cases": 5,
+    "matches": 5,
+    "started at": 79.61456899049546,
+    "the 60 s before": 4.1864492244386895,
+    "they lose one": 20.0,
     "we lose one": 0.0,
+    "net NPCs": 2.0,
+    "flags": -0.6220000000000001,
+    "win points 90": 1.3140763069466033,
+    "win points 180": -3.616813364883798,
+    "held s": 25.0,
+    "next flag": 25.400000000000006,
+    "NPCs lost": 0.4,
+    "holder runs next": 0.0
+   },
+   "Dervish": {
+    "cases": 4,
+    "matches": 4,
+    "started at": 16.163066534220217,
+    "the 60 s before": -6.499273425859259,
+    "they lose one": 0.0,
+    "we lose one": 50.0,
     "net NPCs": 0.0,
-    "flags": -0.63,
-    "win points 90": 5.678664391475689,
-    "win points 180": 1.1937179628012036,
-    "held s": 34.0,
-    "next flag": 26.64999999999999,
-    "NPCs lost": 1.5,
+    "flags": 0.5850000000000001,
+    "win points 90": -0.2855140854834508,
+    "win points 180": -1.986414700983332,
+    "held s": 18.0,
+    "next flag": 65.69999999999999,
+    "NPCs lost": 0.75,
     "holder runs next": 0.0
    },
-   "Prot": {
-    "cases": 1,
-    "matches": 1,
-    "started at": 85.01771648017348,
-    "the 60 s before": -0.6669149646443273,
-    "they lose one": 100.0,
+   "Necromancer": {
+    "cases": 4,
+    "matches": 4,
+    "started at": 58.12668004347632,
+    "the 60 s before": 7.639549650522169,
+    "they lose one": 75.0,
     "we lose one": 0.0,
-    "net NPCs": 1.0,
-    "flags": 1.27,
-    "win points 90": 10.49342314165097,
-    "win points 180": 11.833715145114788,
+    "net NPCs": -0.25,
+    "flags": 0.7324999999999999,
+    "win points 90": 5.91206348292194,
+    "win points 180": 8.050068834088464,
+    "held s": 33.0,
+    "next flag": 16.64999999999999,
+    "NPCs lost": 0.5,
+    "holder runs next": 50.0
+   },
+   "AoB Derv": {
+    "cases": 4,
+    "matches": 4,
+    "started at": 46.13307865611624,
+    "the 60 s before": -0.6994777214521107,
+    "they lose one": 25.0,
+    "we lose one": 25.0,
+    "net NPCs": -0.5,
+    "flags": 0.585,
+    "win points 90": 0.13847051913316166,
+    "win points 180": 7.139571320180057,
     "held s": 15.0,
-    "next flag": 14.100000000000023,
-    "NPCs lost": 0.0,
-    "holder runs next": 0.0
-   },
-   "Warrior": {
-    "cases": 1,
-    "matches": 1,
-    "started at": 57.90110372122474,
-    "the 60 s before": 3.67361228952533,
-    "they lose one": 100.0,
-    "we lose one": 0.0,
-    "net NPCs": 1.0,
-    "flags": -0.07,
-    "win points 90": 5.444230208997913,
-    "win points 180": 4.938855581508972,
-    "held s": 34.0,
-    "next flag": 34.700000000000045,
-    "NPCs lost": 0.0,
+    "next flag": 43.0,
+    "NPCs lost": 1.0,
     "holder runs next": 0.0
    }
   }
  },
  "look": [
+  {
+   "rid": "36324033-17d1-5c4f-aec6-529c6826c51a",
+   "team": "chic",
+   "t": 231,
+   "by": "Warrior",
+   "place": "chic's back door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "36324033-17d1-5c4f-aec6-529c6826c51a",
+   "team": "chic",
+   "t": 382,
+   "by": "Hammer",
+   "place": "chic's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
   {
    "rid": "8de08cc4-4baa-58dc-a6c9-fd22e4d4f04f",
    "team": "cope",
@@ -815,6 +833,24 @@
    "by": "Hammer",
    "place": "the greater stand area",
    "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "0921f305-e65f-554d-ac96-98aa5c0d7162",
+   "team": "DMG",
+   "t": 724,
+   "by": "AoB Derv",
+   "place": "DMG's pit",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "0921f305-e65f-554d-ac96-98aa5c0d7162",
+   "team": "DMG",
+   "t": 777,
+   "by": "AoB Derv",
+   "place": "DMG's pit",
+   "enemy_near": 5,
    "first_flag": false
   },
   {
@@ -854,6 +890,33 @@
    "first_flag": false
   },
   {
+   "rid": "a18eb73b-5ca7-5cf9-a34d-f5a163c090d5",
+   "team": "Free",
+   "t": 1093,
+   "by": "Hammer",
+   "place": "Free's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "a18eb73b-5ca7-5cf9-a34d-f5a163c090d5",
+   "team": "Free",
+   "t": 1318,
+   "by": "Hammer",
+   "place": "Free's base",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "5f669829-a4ef-5231-a224-3ad1fdc73f99",
+   "team": "Crew",
+   "t": 86,
+   "by": "Hammer",
+   "place": "the field on Crew's side",
+   "enemy_near": 6,
+   "first_flag": true
+  },
+  {
    "rid": "21ee7fe1-1753-58e3-a31a-c32fa53f533d",
    "team": "One",
    "t": 222,
@@ -872,12 +935,66 @@
    "first_flag": false
   },
   {
+   "rid": "5f669829-a4ef-5231-a224-3ad1fdc73f99",
+   "team": "Crew",
+   "t": 511,
+   "by": "Hammer",
+   "place": "Crew's pit",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
    "rid": "2ce13ef6-1f29-5741-a418-c7415b0e7fea",
    "team": "cope",
    "t": 671,
    "by": "Hammer",
    "place": "cope's front door",
    "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "3c5d08ae-0ff1-5ce8-adfa-f9235217a675",
+   "team": "fM",
+   "t": 764,
+   "by": "Hammer",
+   "place": "fM's base",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "1ca620b1-08a4-5abf-aa03-47465cf97a3d",
+   "team": "BcS",
+   "t": 179,
+   "by": "Dervish",
+   "place": "the field on BcS's side",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "59c8737c-61a7-5976-a030-37cf5cb00362",
+   "team": "\u3052\u3048\u3048\u3048",
+   "t": 480,
+   "by": "Hammer",
+   "place": "\u3052\u3048\u3048\u3048's front door",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "59c8737c-61a7-5976-a030-37cf5cb00362",
+   "team": "push",
+   "t": 752,
+   "by": "Dervish 1",
+   "place": "the greater stand area",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "59c8737c-61a7-5976-a030-37cf5cb00362",
+   "team": "push",
+   "t": 1120,
+   "by": "Dervish 1",
+   "place": "push's front door",
+   "enemy_near": 3,
    "first_flag": false
   },
   {
@@ -899,11 +1016,65 @@
    "first_flag": false
   },
   {
+   "rid": "365bffbf-d72b-56fd-ae1a-6fdf2724a4d4",
+   "team": "Apes",
+   "t": 213,
+   "by": "Dervish",
+   "place": "Apes's front footies",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "365bffbf-d72b-56fd-ae1a-6fdf2724a4d4",
+   "team": "Apes",
+   "t": 654,
+   "by": "Hammer",
+   "place": "Apes's front door",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "8fcb537c-fd22-5b3d-ae2f-cbe6b51ff512",
+   "team": "Crew",
+   "t": 898,
+   "by": "Dervish",
+   "place": "Crew's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "9ba895b1-4225-5a12-aafc-c410f84c94ec",
+   "team": "RV",
+   "t": 145,
+   "by": "AoB Derv",
+   "place": "RV's front door",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
    "rid": "371cfc1d-56cf-5102-aff6-1f4e5d548b21",
    "team": "One",
    "t": 193,
    "by": "Dervish",
    "place": "One's front door",
+   "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "1aeeabf4-528a-5afa-a99c-da459ecf69f4",
+   "team": "RV",
+   "t": 43,
+   "by": "Warrior 4",
+   "place": "RV's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "e8a6cb33-d879-58af-ada1-2bd6d64195b0",
+   "team": "cope",
+   "t": 133,
+   "by": "Hammer",
+   "place": "cope's front footies",
    "enemy_near": 6,
    "first_flag": false
   },
@@ -971,6 +1142,51 @@
    "first_flag": false
   },
   {
+   "rid": "7d695e10-b498-5067-a215-a8a123f7f47a",
+   "team": "MBP",
+   "t": 994,
+   "by": "AoB Derv",
+   "place": "MBP's front footies",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "27939b34-4cdc-5e97-ab00-e7b274331935",
+   "team": "Team",
+   "t": 1060,
+   "by": "Hammer",
+   "place": "Team's front door",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "218041a6-2aca-57d8-a199-fd043fdc4b4b",
+   "team": "Apes",
+   "t": 383,
+   "by": "Hammer",
+   "place": "Apes's front door",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "218993a3-823a-5fdb-abb3-027acf7d264a",
+   "team": "Crew",
+   "t": 392,
+   "by": "Dervish",
+   "place": "the field on Crew's side",
+   "enemy_near": 8,
+   "first_flag": false
+  },
+  {
+   "rid": "218041a6-2aca-57d8-a199-fd043fdc4b4b",
+   "team": "Apes",
+   "t": 548,
+   "by": "Hammer",
+   "place": "Apes's front door",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
    "rid": "18b0e3e7-f4e4-5464-a9d6-47e1ee2013dc",
    "team": "One",
    "t": 591,
@@ -1025,6 +1241,33 @@
    "first_flag": false
   },
   {
+   "rid": "8bf3fe57-0618-5a9f-a428-aa4eda92c18b",
+   "team": "EDGE",
+   "t": 29,
+   "by": "Warrior",
+   "place": "the flag stand",
+   "enemy_near": 5,
+   "first_flag": true
+  },
+  {
+   "rid": "de6b6ab5-367d-5c79-a03b-d15125e486c7",
+   "team": "Team",
+   "t": 30,
+   "by": "Warrior",
+   "place": "the greater stand area",
+   "enemy_near": 3,
+   "first_flag": true
+  },
+  {
+   "rid": "8bf3fe57-0618-5a9f-a428-aa4eda92c18b",
+   "team": "EDGE",
+   "t": 88,
+   "by": "Hammer",
+   "place": "the greater stand area",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
    "rid": "8bb5f247-8c7e-5677-a6cd-c838e72a6a46",
    "team": "EDGE",
    "t": 179,
@@ -1034,12 +1277,39 @@
    "first_flag": false
   },
   {
+   "rid": "94144db3-7724-502e-a004-f4fbd8b95c64",
+   "team": "Crew",
+   "t": 271,
+   "by": "Warrior 1",
+   "place": "the greater stand area",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "be26222b-29e4-54f7-af6e-f37b6a277c34",
+   "team": "Apes",
+   "t": 462,
+   "by": "Dervish",
+   "place": "Apes's front door",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
    "rid": "457b3a21-b67f-5164-a70d-adfd73423fcf",
    "team": "NwAy",
    "t": 548,
    "by": "Dervish",
    "place": "the greater stand area",
    "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "1036f735-ead5-51d8-a1d5-51011f898559",
+   "team": "ohno",
+   "t": 674,
+   "by": "Warrior 1",
+   "place": "the flag stand",
+   "enemy_near": 6,
    "first_flag": false
   },
   {
@@ -1106,6 +1376,24 @@
    "first_flag": false
   },
   {
+   "rid": "37db5973-df49-51d5-a4b5-11db23691b5c",
+   "team": "QenK",
+   "t": 265,
+   "by": "AoB Derv",
+   "place": "QenK's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "06d2fc28-9c14-54ed-a966-f2b914e3c347",
+   "team": "\u6226\u6226\u6226\u6226",
+   "t": 323,
+   "by": "Dervish",
+   "place": "\u6226\u6226\u6226\u6226's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
    "rid": "52274ce2-0bfb-5a6d-a594-64b8cf3830f5",
    "team": "cope",
    "t": 451,
@@ -1124,11 +1412,38 @@
    "first_flag": false
   },
   {
+   "rid": "9f9be2e5-5c55-534b-af20-6dda82d6338b",
+   "team": "QenK",
+   "t": 665,
+   "by": "AoB Derv",
+   "place": "QenK's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "b4aff9c2-4332-552b-a325-cb5bb60f86a7",
+   "team": "One",
+   "t": 704,
+   "by": "Hammer",
+   "place": "the greater stand area",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
    "rid": "0625a9e9-a9d5-5d4a-a5c0-8f66d2df5dab",
    "team": "Book",
    "t": 718,
    "by": "Hammer",
    "place": "the flag stand",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "22f1796e-b583-5b05-a92c-717224213e39",
+   "team": "TFS",
+   "t": 777,
+   "by": "Warrior",
+   "place": "TFS's front door",
    "enemy_near": 1,
    "first_flag": false
   },
@@ -1140,6 +1455,33 @@
    "place": "the field on TFS's side",
    "enemy_near": 2,
    "first_flag": false
+  },
+  {
+   "rid": "7ed2ef4f-dcb8-5652-ac78-9b8807c0be9b",
+   "team": "Dz",
+   "t": 764,
+   "by": "AoB Derv",
+   "place": "Dz's front door",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "7ed2ef4f-dcb8-5652-ac78-9b8807c0be9b",
+   "team": "Dz",
+   "t": 970,
+   "by": "AoB Derv",
+   "place": "Dz's front door",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "f46d7644-6af2-5959-a380-666eae828f8e",
+   "team": "Men",
+   "t": 154,
+   "by": "AoB Derv",
+   "place": "Men's front door",
+   "enemy_near": 5,
+   "first_flag": true
   },
   {
    "rid": "354d49dc-0138-5578-a1ac-7bf4282fc96f",
@@ -1160,6 +1502,15 @@
    "first_flag": true
   },
   {
+   "rid": "0408be72-d8e9-570b-a194-6690f709c11a",
+   "team": "Apes",
+   "t": 504,
+   "by": "Warrior",
+   "place": "Apes's front footies",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
    "rid": "5bd96957-db9d-5c5c-abda-12cf557644ca",
    "team": "push",
    "t": 926,
@@ -1167,6 +1518,15 @@
    "place": "push's front door",
    "enemy_near": 1,
    "first_flag": false
+  },
+  {
+   "rid": "d0964b86-7360-5a3a-a88b-037b4d2006d9",
+   "team": "Team",
+   "t": 17,
+   "by": "Hammer",
+   "place": "the flag stand",
+   "enemy_near": 1,
+   "first_flag": true
   },
   {
    "rid": "3690a9a1-92ad-5c6a-a96a-a806a500dcbf",
@@ -1223,6 +1583,15 @@
    "first_flag": true
   },
   {
+   "rid": "00410f95-20a4-5dfe-a0f4-76e9df4b138f",
+   "team": "True",
+   "t": 96,
+   "by": "Dervish",
+   "place": "the flag stand",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
    "rid": "8f1fa3af-ede9-5a2a-af1e-cdc3123b62b1",
    "team": "Book",
    "t": 541,
@@ -1250,12 +1619,39 @@
    "first_flag": false
   },
   {
+   "rid": "08527658-b701-5050-a15d-4f8f6798835f",
+   "team": "Crew",
+   "t": 633,
+   "by": "Warrior",
+   "place": "Crew's front door",
+   "enemy_near": 6,
+   "first_flag": false
+  },
+  {
    "rid": "9a080f4e-ff97-5cac-a8d7-47610a9a0b2a",
    "team": "True",
    "t": 813,
    "by": "Dervish",
    "place": "the flag stand",
    "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "1e6a4d0a-90e6-5967-a6d5-5e341e3ef3c2",
+   "team": "DRKN",
+   "t": 1093,
+   "by": "AoB Derv",
+   "place": "the field on DRKN's side",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "08527658-b701-5050-a15d-4f8f6798835f",
+   "team": "Book",
+   "t": 1385,
+   "by": "Dervish",
+   "place": "Book's front footies",
+   "enemy_near": 6,
    "first_flag": false
   },
   {
@@ -1283,6 +1679,15 @@
    "by": "Dervish",
    "place": "the flag stand",
    "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "95340aa2-3f83-508f-a4c7-3d21ae54524a",
+   "team": "True",
+   "t": 522,
+   "by": "Dervish 1",
+   "place": "True's front door",
+   "enemy_near": 5,
    "first_flag": false
   },
   {
@@ -1331,6 +1736,42 @@
    "first_flag": false
   },
   {
+   "rid": "9d05e92f-7d23-5f95-a230-a8c116f76bc7",
+   "team": "One",
+   "t": 364,
+   "by": "AoB Derv",
+   "place": "One's front door",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "9d05e92f-7d23-5f95-a230-a8c116f76bc7",
+   "team": "One",
+   "t": 418,
+   "by": "AoB Derv",
+   "place": "the flag stand",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "9d05e92f-7d23-5f95-a230-a8c116f76bc7",
+   "team": "One",
+   "t": 756,
+   "by": "Hammer",
+   "place": "One's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "86547229-11d4-5511-ae8b-8ebf09cc6577",
+   "team": "Crew",
+   "t": 366,
+   "by": "Hammer",
+   "place": "the flag stand",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
    "rid": "65be200c-cb5c-59e5-ab98-915440357362",
    "team": "push",
    "t": 743,
@@ -1364,6 +1805,24 @@
    "by": "AoB Derv",
    "place": "hook's front door",
    "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "fa0d5fa6-d101-5375-ad7e-fc1080d0ab0b",
+   "team": "Free",
+   "t": 475,
+   "by": "Hammer",
+   "place": "Free's back door",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "fa0d5fa6-d101-5375-ad7e-fc1080d0ab0b",
+   "team": "Free",
+   "t": 520,
+   "by": "Hammer",
+   "place": "Free's front door",
+   "enemy_near": 2,
    "first_flag": false
   },
   {
@@ -1457,12 +1916,30 @@
    "first_flag": false
   },
   {
+   "rid": "0b6d6241-6bf7-5ff8-a863-d460d4b165f6",
+   "team": "True",
+   "t": 657,
+   "by": "AoB Derv",
+   "place": "the greater stand area",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
    "rid": "37ccbc87-b760-5bd4-adaa-f841953ea14f",
    "team": "Book",
    "t": 732,
    "by": "Warrior",
    "place": "Book's front door",
    "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "0b6d6241-6bf7-5ff8-a863-d460d4b165f6",
+   "team": "True",
+   "t": 887,
+   "by": "AoB Derv",
+   "place": "True's front door",
+   "enemy_near": 4,
    "first_flag": false
   },
   {
@@ -1502,6 +1979,33 @@
    "first_flag": false
   },
   {
+   "rid": "7c9015db-a9a7-582e-ab60-1230dba884cc",
+   "team": "Book",
+   "t": 989,
+   "by": "Hammer",
+   "place": "Book's front footies",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "2a0f0d94-9ca9-578c-a262-41260cd3c827",
+   "team": "Apes",
+   "t": 139,
+   "by": "Warrior",
+   "place": "Apes's pit",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "3c3b8d0e-134a-5580-a75d-a2d6a3666371",
+   "team": "RACK",
+   "t": 154,
+   "by": "Hammer",
+   "place": "RACK's front door",
+   "enemy_near": 2,
+   "first_flag": true
+  },
+  {
    "rid": "86640677-2c61-5061-a1d5-f9d48bfc0526",
    "team": "True",
    "t": 187,
@@ -1526,6 +2030,15 @@
    "by": "Warrior",
    "place": "the greater stand area",
    "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "85f46f0e-7514-58b0-adf4-4ce18d8b8bfc",
+   "team": "True",
+   "t": 880,
+   "by": "Hammer",
+   "place": "True's front door",
+   "enemy_near": 5,
    "first_flag": false
   },
   {
@@ -1619,6 +2132,15 @@
    "first_flag": false
   },
   {
+   "rid": "fa155f1f-ab6e-5ba3-a84e-ee5634c8bc4e",
+   "team": "Book",
+   "t": 268,
+   "by": "Hammer",
+   "place": "Book's pit",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
    "rid": "1d394550-76b6-5343-a998-78cc7de9cf52",
    "team": "Book",
    "t": 281,
@@ -1655,11 +2177,29 @@
    "first_flag": false
   },
   {
+   "rid": "c55c6f84-a4e8-5d50-a34e-ada6a396356d",
+   "team": "Book",
+   "t": 508,
+   "by": "Dervish",
+   "place": "Book's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
    "rid": "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d",
    "team": "Team",
    "t": 542,
    "by": "Hammer",
    "place": "the flag stand",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "fa155f1f-ab6e-5ba3-a84e-ee5634c8bc4e",
+   "team": "Book",
+   "t": 572,
+   "by": "Hammer",
+   "place": "the field on Book's side",
    "enemy_near": 1,
    "first_flag": false
   },
@@ -1705,6 +2245,15 @@
    "t": 155,
    "by": "Hammer",
    "place": "Crew's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "bc8558a4-89ea-5934-a461-980b0bc815f4",
+   "team": "True",
+   "t": 235,
+   "by": "Dervish 1",
+   "place": "True's front door",
    "enemy_near": 1,
    "first_flag": false
   },
@@ -1844,6 +2393,15 @@
    "first_flag": false
   },
   {
+   "rid": "821b7e2f-f5d5-5568-a4ae-70c855341640",
+   "team": "Book",
+   "t": 196,
+   "by": "AoB Derv",
+   "place": "Book's front door",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
    "rid": "90ad5f3b-3457-5258-a098-0cd177e841cc",
    "team": "hook",
    "t": 222,
@@ -1868,6 +2426,15 @@
    "by": "Warrior",
    "place": "chic's front door",
    "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "1df16013-06f0-593f-affe-a7ca1c1381bd",
+   "team": "cope",
+   "t": 510,
+   "by": "Warrior",
+   "place": "cope's front door",
+   "enemy_near": 1,
    "first_flag": false
   },
   {
@@ -1943,11 +2510,65 @@
    "first_flag": false
   },
   {
+   "rid": "b438482d-9613-545f-a7f2-d81accff0eb7",
+   "team": "BcS",
+   "t": 407,
+   "by": "AoB Derv",
+   "place": "BcS's front footies",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
    "rid": "336d3897-3c0b-5213-a44b-4a84419cc9e1",
    "team": "Crew",
    "t": 180,
    "by": "Hammer",
    "place": "Crew's front footies",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "42e5914e-060c-561c-acae-3e51c34b003a",
+   "team": "Crew",
+   "t": 633,
+   "by": "Warrior",
+   "place": "Crew's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "42e5914e-060c-561c-acae-3e51c34b003a",
+   "team": "Crew",
+   "t": 1098,
+   "by": "Warrior",
+   "place": "Crew's pit",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "42e5914e-060c-561c-acae-3e51c34b003a",
+   "team": "Crew",
+   "t": 1168,
+   "by": "Warrior",
+   "place": "Crew's pit",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "620722cf-c11c-5899-ae10-cd8af9f086d3",
+   "team": "RACK",
+   "t": 74,
+   "by": "Dervish",
+   "place": "the greater stand area",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "620722cf-c11c-5899-ae10-cd8af9f086d3",
+   "team": "MBP",
+   "t": 570,
+   "by": "AoB Derv",
+   "place": "the greater stand area",
    "enemy_near": 1,
    "first_flag": false
   },
@@ -1967,6 +2588,15 @@
    "by": "Hammer A",
    "place": "Men's front door",
    "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "61d1642d-42cb-5339-a598-b6001d30c17e",
+   "team": "cope",
+   "t": 949,
+   "by": "Hammer B",
+   "place": "the flag stand",
+   "enemy_near": 3,
    "first_flag": false
   },
   {
@@ -2033,11 +2663,38 @@
    "first_flag": true
   },
   {
+   "rid": "1babf0a8-5703-5e0b-a35b-21c0a612549c",
+   "team": "push",
+   "t": 261,
+   "by": "AoB Derv",
+   "place": "push's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
    "rid": "eea5ba87-ac20-5ba3-a6c9-965f11ca8a65",
    "team": "RACK",
    "t": 294,
    "by": "AoB Derv",
    "place": "RACK's front door",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "213c9384-7ab6-5b6a-a2fc-8b96aed5c7b0",
+   "team": "DUM",
+   "t": 309,
+   "by": "Assassin 1",
+   "place": "the flag stand",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "1babf0a8-5703-5e0b-a35b-21c0a612549c",
+   "team": "MBP",
+   "t": 386,
+   "by": "Hammer B",
+   "place": "MBP's front door",
    "enemy_near": 3,
    "first_flag": false
   },
@@ -2049,6 +2706,15 @@
    "place": "RJT's front door",
    "enemy_near": 4,
    "first_flag": false
+  },
+  {
+   "rid": "773967ee-0700-53f9-a9eb-b80aa0e8ae05",
+   "team": "Book",
+   "t": 45,
+   "by": "AoB Derv",
+   "place": "the flag stand",
+   "enemy_near": 4,
+   "first_flag": true
   },
   {
    "rid": "04befe7e-4050-51d4-ac06-3560dcb02611",
@@ -2066,6 +2732,447 @@
    "by": "Hammer B",
    "place": "GW\ud06c's front door",
    "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "c821b4dd-4e50-5a44-af5f-8f47e3da1cc9",
+   "team": "HC",
+   "t": 1006,
+   "by": "AoB Derv",
+   "place": "the flag stand",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "c821b4dd-4e50-5a44-af5f-8f47e3da1cc9",
+   "team": "HC",
+   "t": 1083,
+   "by": "AoB Derv",
+   "place": "the flag stand",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "49da9996-748e-53d4-aa2b-6791a9e1bc25",
+   "team": "Men",
+   "t": 241,
+   "by": "AoB Derv",
+   "place": "Men's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "c34974cb-a64b-5911-aafe-6371991b204d",
+   "team": "hold",
+   "t": 153,
+   "by": "AoB Derv",
+   "place": "the flag stand",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "74ce118c-f6a4-5f9e-a416-14c9bdb96c52",
+   "team": "True",
+   "t": 786,
+   "by": "Hammer",
+   "place": "the flag stand",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "835a576d-2100-585e-ae93-219966560c35",
+   "team": "True",
+   "t": 899,
+   "by": "Hammer",
+   "place": "True's back door",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "dc5359e0-f6f7-5562-a872-e472932f8970",
+   "team": "chic",
+   "t": 150,
+   "by": "AoB Derv",
+   "place": "chic's front footies",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "c778418a-3163-5ef9-a423-dbbe9d1421e2",
+   "team": "MBP",
+   "t": 444,
+   "by": "AoB Derv",
+   "place": "MBP's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "89be584a-157f-52b6-a42c-0c8a6633f245",
+   "team": "hold",
+   "t": 663,
+   "by": "AoB Derv",
+   "place": "the greater stand area",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "c778418a-3163-5ef9-a423-dbbe9d1421e2",
+   "team": "chic",
+   "t": 764,
+   "by": "AoB Derv",
+   "place": "chic's front door",
+   "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "89be584a-157f-52b6-a42c-0c8a6633f245",
+   "team": "hold",
+   "t": 778,
+   "by": "AoB Derv",
+   "place": "hold's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "c778418a-3163-5ef9-a423-dbbe9d1421e2",
+   "team": "MBP",
+   "t": 1281,
+   "by": "Hammer",
+   "place": "MBP's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "04801f27-be08-5698-a6f6-7bedaabba2ab",
+   "team": "Men",
+   "t": 21,
+   "by": "AoB Derv",
+   "place": "the greater stand area",
+   "enemy_near": 1,
+   "first_flag": true
+  },
+  {
+   "rid": "cc3caf66-432d-5c8e-ab0d-188d9961914d",
+   "team": "hdm",
+   "t": 21,
+   "by": "Hammer",
+   "place": "hdm's front door",
+   "enemy_near": 3,
+   "first_flag": true
+  },
+  {
+   "rid": "e17839ee-79f1-5840-acc6-a7e77b60aa1d",
+   "team": "Crew",
+   "t": 86,
+   "by": "Warrior",
+   "place": "the greater stand area",
+   "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "e17839ee-79f1-5840-acc6-a7e77b60aa1d",
+   "team": "Crew",
+   "t": 232,
+   "by": "Warrior",
+   "place": "Crew's front door",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "7646be77-6ca2-5ef3-a39c-2613a3906cf8",
+   "team": "Book",
+   "t": 347,
+   "by": "Hammer",
+   "place": "the field on Book's side",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "eafab982-95ef-528a-ada9-c5012b5c100b",
+   "team": "Crew",
+   "t": 432,
+   "by": "Dervish 2",
+   "place": "Crew's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "7646be77-6ca2-5ef3-a39c-2613a3906cf8",
+   "team": "Book",
+   "t": 628,
+   "by": "Hammer",
+   "place": "Book's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "eafab982-95ef-528a-ada9-c5012b5c100b",
+   "team": "Crew",
+   "t": 676,
+   "by": "Dervish 1",
+   "place": "Crew's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "0de214b5-0692-58f6-a9c2-38b5c2048e81",
+   "team": "hook",
+   "t": 1162,
+   "by": "AoB Derv",
+   "place": "the flag stand",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "20e64c1a-7033-5cdd-a8f6-7979a96f61b4",
+   "team": "GW\ud06c",
+   "t": 201,
+   "by": "Hammer B",
+   "place": "the flag stand",
+   "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "8c335636-553d-5e0d-aac2-818e6af9cd77",
+   "team": "MBP",
+   "t": 275,
+   "by": "Hammer",
+   "place": "the flag stand",
+   "enemy_near": 8,
+   "first_flag": false
+  },
+  {
+   "rid": "abaa507d-cee1-59b0-aa30-4130b8db9c71",
+   "team": "hold",
+   "t": 414,
+   "by": "Hammer",
+   "place": "hold's front footies",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "c9013ac1-4d43-568f-a0d1-e8379e2be6d7",
+   "team": "Book",
+   "t": 628,
+   "by": "Hammer",
+   "place": "the flag stand",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "c9013ac1-4d43-568f-a0d1-e8379e2be6d7",
+   "team": "Book",
+   "t": 975,
+   "by": "AoB Derv",
+   "place": "the field on Book's side",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "26fc55ad-3036-5e2e-ab07-272810dac765",
+   "team": "Apes",
+   "t": 1017,
+   "by": "Warrior",
+   "place": "Apes's front door",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "6fed7766-9048-5103-af68-5169fbbcff2b",
+   "team": "hook",
+   "t": 155,
+   "by": "AoB Derv",
+   "place": "the field on hook's side",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "e2026656-7597-5ac9-a204-f6833b79b9f6",
+   "team": "hold",
+   "t": 169,
+   "by": "AoB Derv",
+   "place": "the field on hold's side",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "6e122b16-23f8-52d1-aee1-4e52ae9e6d03",
+   "team": "Book",
+   "t": 225,
+   "by": "Hammer",
+   "place": "Book's front door",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "ddf077e9-1884-5628-af9c-0a1aad6e3781",
+   "team": "GW\ud06c",
+   "t": 286,
+   "by": "Hammer",
+   "place": "the greater stand area",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "40156864-1d11-573f-a0c6-50b25712a149",
+   "team": "Men",
+   "t": 603,
+   "by": "Hammer",
+   "place": "Men's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "21e6fea5-a7d3-514e-ad9b-d5227f29db62",
+   "team": "Book",
+   "t": 529,
+   "by": "Warrior",
+   "place": "Book's front door",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "51bd654c-ac93-5d8d-ac8b-047fba53b23b",
+   "team": "Apes",
+   "t": 43,
+   "by": "Hammer",
+   "place": "the field on Apes's side",
+   "enemy_near": 1,
+   "first_flag": true
+  },
+  {
+   "rid": "0f3510eb-c197-5156-a470-dbc2fc94da39",
+   "team": "MBP",
+   "t": 307,
+   "by": "Warrior",
+   "place": "MBP's front door",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "7e9785af-01bc-5864-ab11-a6730f9c8880",
+   "team": "Book",
+   "t": 333,
+   "by": "AoB Derv",
+   "place": "the flag stand",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "294aedb4-c279-5fd0-aeee-683f5efff3a0",
+   "team": "RACK",
+   "t": 438,
+   "by": "AoB Derv",
+   "place": "RACK's front door",
+   "enemy_near": 4,
+   "first_flag": false
+  },
+  {
+   "rid": "753564d5-e9ef-5401-a2ac-f7406390e73d",
+   "team": "Apes",
+   "t": 476,
+   "by": "Hammer",
+   "place": "Apes's pit",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "c846ea68-8a2c-54c4-a3d7-c653880ae5ea",
+   "team": "Team",
+   "t": 587,
+   "by": "Hammer A",
+   "place": "Team's front door",
+   "enemy_near": 3,
+   "first_flag": false
+  },
+  {
+   "rid": "c846ea68-8a2c-54c4-a3d7-c653880ae5ea",
+   "team": "Team",
+   "t": 615,
+   "by": "Hammer A",
+   "place": "Team's front door",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "753564d5-e9ef-5401-a2ac-f7406390e73d",
+   "team": "Apes",
+   "t": 651,
+   "by": "Hammer",
+   "place": "Apes's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "ba1bb77d-8b3e-5c60-a9c7-9768b54fa3d0",
+   "team": "MBP",
+   "t": 694,
+   "by": "Hammer",
+   "place": "the field on MBP's side",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "753564d5-e9ef-5401-a2ac-f7406390e73d",
+   "team": "Apes",
+   "t": 768,
+   "by": "Hammer",
+   "place": "Apes's front door",
+   "enemy_near": 7,
+   "first_flag": false
+  },
+  {
+   "rid": "25d268c2-df1f-5bdb-a03f-408aa78096c2",
+   "team": "Crew",
+   "t": 1044,
+   "by": "Hammer",
+   "place": "Crew's front door",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "10470242-471b-532c-a54a-6d3b4e31d116",
+   "team": "hold",
+   "t": 1267,
+   "by": "AoB Derv",
+   "place": "hold's front door",
+   "enemy_near": 1,
+   "first_flag": false
+  },
+  {
+   "rid": "301cf599-22b0-5cee-a098-9bedc7bdcff3",
+   "team": "GW\ud06c",
+   "t": 463,
+   "by": "AoB Derv",
+   "place": "the greater stand area",
+   "enemy_near": 2,
+   "first_flag": false
+  },
+  {
+   "rid": "38adce2c-3241-5afa-a692-ce34fc3e608e",
+   "team": "GW\ud06c",
+   "t": 605,
+   "by": "AoB Derv",
+   "place": "GW\ud06c's pit",
+   "enemy_near": 6,
+   "first_flag": false
+  },
+  {
+   "rid": "1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba",
+   "team": "GW\ud06c",
+   "t": 299,
+   "by": "AoB Derv",
+   "place": "GW\ud06c's front door",
+   "enemy_near": 5,
+   "first_flag": false
+  },
+  {
+   "rid": "1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba",
+   "team": "GW\ud06c",
+   "t": 775,
+   "by": "AoB Derv",
+   "place": "GW\ud06c's front door",
+   "enemy_near": 5,
    "first_flag": false
   }
  ]

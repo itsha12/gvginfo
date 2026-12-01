@@ -4636,22 +4636,20 @@ def attempts_report(path, out_json=None):
 
 # ------------------------------------------------------------------ the pressure attempt's cut-offs, from the data (the catalogue's stage 4; R-741)
 PRESSURE_GRID = [(H, K, (X, 3)) for H in (100, 125, 150, 175, 200, 225, 250, 300) for K in (0, 1, 2, 3) for X in (1, 30, 60, 90, 120)]
-_PRESSURE_FC = {}
 
 
-def _pressure_init(path):
-    import common
-    _PRESSURE_FC.update(common.counted(json.load(open(path)))["flag_cost"])
-
-
-def _pressure_one(rid):
+def _pressure_one(arg):
+    """One match of the pressure report. `arg` is the match's id with all the report reads of the plays file for it: its spikes as (attacking team, target,
+    second, length, killed) and its deaths as (player, second, by a spike). Until round 1's Train batch every worker loaded the whole plays file for itself
+    (`_pressure_init`): four workers at 7.4 GB each on the 1,009 matches of that batch, and GitHub's machine of 16 GB stopped the job. The parent now reads
+    the file once and hands each match its rows; the table is the same to the last figure (checked on the development set)."""
     from forensics import Forensics
-    fc = _PRESSURE_FC[rid]
+    rid, attempts, deaths = arg
     F = Forensics(rid); m = F.m
     role2a = {(m.tag[m.team(a)], m.roles[a]): a for a in m.PL}
     spk, dts = collections.defaultdict(list), collections.defaultdict(list)
-    for r in fc["attempts"]: spk[role2a[(m.tag[3 - r["tm"]], r["target"])]].append((r["t"] - 3, r["t"] + r["s"]))
-    for d in fc["deaths"]: dts[d["id"]].append((d["t"], d["spike"]))
+    for tm, target, t, s_, _ in attempts: spk[role2a[(m.tag[3 - tm], target)]].append((t - 3, t + s_))
+    for a, t, sp in deaths: dts[a].append((t, sp))
     res = {}
     for g in PRESSURE_GRID:
         n = k8 = kd = cov = 0
@@ -4662,7 +4660,7 @@ def _pressure_one(rid):
                 n += 1; kd += e["died"]; k8 += any(e["told"] < d <= e["told"] + 8 for d, _ in dts[a])
             cov += sum(1 for d, sp in dts[a] if not sp and any(e["died"] and abs(e["t1"] - d) <= .3 for e in E))
         res[g] = (n, k8, kd, cov)
-    return res, sum(1 for d in fc["deaths"] if not d["spike"]), len(fc["attempts"]), sum(r["killed"] for r in fc["attempts"])
+    return res, sum(1 for _, _, sp in deaths if not sp), len(attempts), sum(k for *_, k in attempts)
 
 
 def pressure_report(path, out_json=None, jobs=2):
@@ -4675,10 +4673,13 @@ def pressure_report(path, out_json=None, jobs=2):
     the spikes and the deaths (`flag_cost[rid].attempts`, `.deaths`); the danger itself is read from the replays here, so the file's own cut-offs do not bear."""
     import multiprocessing
     import common
-    rids = sorted(common.counted(json.load(open(path)))["flag_cost"])
+    FC = common.counted(json.load(open(path)))["flag_cost"]
+    tasks = [(rid, [(r["tm"], r["target"], r["t"], r["s"], r["killed"]) for r in FC[rid]["attempts"]], [(d["id"], d["t"], d["spike"]) for d in FC[rid]["deaths"]]) for rid in sorted(FC)]
+    rids = [x[0] for x in tasks]
+    del FC; import gc; gc.collect()                         # the file is let go before the workers start: none of them holds it
     tot, nsd, na, nk = collections.defaultdict(lambda: [0, 0, 0, 0]), 0, 0, 0
-    with multiprocessing.Pool(jobs, initializer=_pressure_init, initargs=(path,)) as pool:
-        for res, a, b, c in pool.imap_unordered(_pressure_one, rids, chunksize=2):
+    with multiprocessing.Pool(jobs) as pool:
+        for res, a, b, c in pool.imap_unordered(_pressure_one, tasks, chunksize=2):
             nsd += a; na += b; nk += c
             for g, v in res.items():
                 for i in range(4): tot[g][i] += v[i]

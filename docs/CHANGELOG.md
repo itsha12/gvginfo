@@ -2,6 +2,46 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, afternoon (Fable, Reading lane, a second session): his two answers on the flag run, and the two faults from Men v RACK 0:51
+- R-941 filed and built: a removal on a slowed runner is late, and a fault, more than 50% slower than the usual wait (2.1 s; 33 of 111 on the development set); the row says how much slower.
+- R-942 filed and built: a snare or knockdown not interrupted is a fault, any other listed spell a count (613 rows). Whose fault it is ("runner's fault") is put back to him.
+- The flag lead beside a position is read with the cap of its own second (`_state`): 291 of 6,933 plays move, in the lead alone; 323 Classic rows pass. `round2-reading` fa3aca7.
+- The second runner who stops short: built on `round2-second-runner` (5786a28), not landed. It makes his amended row hold, meets two Classic rows (hold v RACK 3:04, put to him; Men v hold 10:12, a misreading to rebuild) and moves 179 plays, not 18.
+
+## 2026-12-01, afternoon (Fable, Reading lane, the same session): round 2's steps 0 and 1 on `round2-reading`
+- Python 3.12.10 on his computer (his yes); the engine runs there (the development set in two minutes; a Windows fault of the worker pool worked round, notes 44, round 2).
+- R-937 filed (each cap of the top obelisk one line for now).
+- Step 0: round 2's checks of the data counted by every run (`execution.round2_checks`), four of them faults that stop it; the lists file `data/model/round2_lists.json` (groups 2 and 3).
+- Step 1: saving a flag run (`execution.flag_saves`), tested on Men v RACK 45cf6756, 0:57 to 3:53, against his account. No play moves (6,933 the same on 82 matches; 323 Classic rows pass).
+- The obelisk: `other_stand` reads his two caps and not Fun's drops; on 130 counted matches it reads 84 caps in 61 matches, not 2 in 80 (put to him).
+- Not done: the two Reading faults from Men v RACK 0:51 (notes 38); what counts as a late removal (put to him).
+
+## 2026-12-01, midday (Fable, Reading lane, a new session): his word of 1 December filed
+- R-935 (the numbers moments, a team held in its base and the boost stay on round 3's list) and R-936 (the top obelisk of Isle of Meditation is not a first-minute errand; amends R-924). DEFINITIONS.md gains the errands' line; 3.8 of the round 2 specification is marked: the vine seed alone.
+
+## 2026-12-01 (Fable, Reading lane, the same Claude Code session): three failed Train batches, their fixes, the batch landed
+- The Train batch failed three times here and committed nothing each time (46577496690 and 46644371210 in `prepare`, memory; 46665843331 in `part`, a henchman game). Each stop and its fix: ENGINE_NOTES.md 38, last items.
+- Memory fixes, no play moved: the win model's tables read one at a time (625d890); the fight-state predictions no longer built twice, the deaths model's jobs made one at a time (26cf98c); a memory watch beside `prepare`, `part` and `finish` (`tools/golden/memwatch.sh`).
+- `batch-henchman-values` (d92859c, at Denning's word): the event-layer values leave out the games with a henchman (R-477); the read of fetched matches reads what a batch takes in, henchman games through their two steps, with the win model's table as a step (549 matches clean, 46672972828).
+- Denning's standing yes (in `docs/WORKFLOW.md`): a fix of memory or time alone which moves no play may be merged and the batch run again without asking him.
+- The fifth batch landed (46674645824, main 520e408, batch 18): 636 matches added, 1,015 read, 58,719 plays; the 524 matches read before differ in 0 plays and 0 moments, execution records in 386 (the usual rank and the values move, R-926); 323 Classic rows, 15 truths; the win model 85% on unseen matches against 77% for strength alone (log loss 0.361 v 0.482).
+
+## 2026-11-30, late night (Fable, Reading lane, a Claude Code session): the checkpoint resumed, the read of fetched matches
+- Documents only (1 December, Denning's yes on document sizes): ENGINE_NOTES.md section 44 split word for word into six files in `docs/engine_notes/` (index under its heading) and section 37 moved to `docs/engine_notes/archive.md`.
+- Rulings R-932 (the one-line moments become accounts as decision cards; a push on a flagger keeps no alternatives), R-933 (the resumption: trial, merge, one batch; `round1-fix`'s pressure fix kept), R-934 (the fetched matches are read for errors before any batch).
+- The read of the fetched matches built (`tools/golden/readcheck.py`, the workflow "Read fetched matches"; main fd5ade6): on main's engine it names the six matches of the failed batch with their faults (46575383376); on `round1-fix`'s engine all 491 fetched matches read clean (46575386468). Notes 38, last items.
+- The "new readings" trial of `round1-fix` (46575105957): 524 matches, 30,997 plays; plays and moments differ in 3ee18c0c and bad498e0 and no other match, execution records in none; 323 Classic rows, 15 truths. Seven report files move a few figures, all counts of hall NPCs (the two footmen now their team's).
+- `round1-fix` merged into main (e0482c8) with the trial's files (0b7471b); the Train batch with `add_batch` = yes started on it (46577496690).
+- PLAN.md 12: the rows of the numbers moments and a team held in its base amended, a row for the boost added (R-932). The handoff cut to its new size; what left it is in notes 38.
+
+## 2026-11-30, late night, a new chat (Fable, Sentences lane): his check on Men v RACK 0:51, the failed Train batch read, the times report
+- His check (R-922, end; Men v RACK 45cf6756, 0:51): the flag tally is right (it counts RACK's Mes/A as going back from 0:34) and the card's words repeat the play; the play is wrong. `run_starts` reads no set-off and no wait for a second runner who stops short of his spawn, `_flag_rows` then takes his pickup (0:57, after the cap at 0:51), and RACK's double run is told as a single run sent 6 s later. Development set: 15 such runs, 18 flag plays. Reading's (the handoff, Next 2).
+- Beside it: the card's "flags level" is the tally of the second before the cap it announces (`_state` reads the stand with the cap and the flag lead without it; notes 22, R-398): 224 of the set's 2,628 plays with a position.
+- At his word ("1. Yes"): his Classic row f1-45cf-4, marked correct as "RACK single run (Mes/A)", is amended to a RACK double run told from 0:32; in the review key as a later answer with an open check, and on the card's row c1-2. 323 Classic rows pass.
+- The Train batch 46565425221 failed and committed nothing, read here: one new match with three Hammer warriors on a team stops `Match()` (Apes v hdm 2e2e0505; Reading's), and `cases.py pressure` was ended for memory (each worker read the whole plays file).
+- `batch-pressure-memory` (ebe8bfc, `cases.py` only, not merged): the plays file read once, a worker handed its match's spikes and deaths; the same words and file on the development set, 1.88 GB to 0.89 GB.
+- `round2-sentences` (d4b2dba, `cases.py` and notes 22): `cases.py times`, the check of the times a card is read at (R-890, REDESIGN.md's steps 2 to 5) on `followed`, a report that chooses no time; `cases.py test` the same byte for byte. Development set only: the full figures at the next run on GitHub.
+
 ## 2026-11-30, night, a new chat (Fable, Reading lane): round 1 merged, its Train batch started, his answers of 21:46 filed (R-921 to R-924)
 - At his word: `round1` (9d8d6ed; the trialled 8ca88fb and a changelog entry) merged into main (3181213), the code, data and site byte for byte the trial's; the trial's digest (524 matches, with the execution records' hash) and report files from `trial-output` with it (921d8ff).
 - Found before the batch was started: it would have failed its digest gate and committed nothing. The batch brings the counted matches from 521 to 1,012 and moves the usual rank of a prot with them (R-906a: Guardian 12 to 14; 191 of 532 ranked skills move or are new), so the old matches' death, kill-attempt and pressure records differ, and R-906b's third hash fails on any such difference when the run is no trial.

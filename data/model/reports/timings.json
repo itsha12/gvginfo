@@ -2,40 +2,40 @@
  "cores": 4,
  "cpu": "AMD EPYC 9V74 80-Core Processor",
  "seconds": {
-  "candidate variables": 72.8,
-  "fit and honest test": 98.7,
-  "integrity and honest test text": 20.0,
+  "candidate variables": 339.3,
+  "fit and honest test": 174.2,
+  "integrity and honest test text": 47.0,
   "curves": 0.0,
-  "interaction screen": 0.2,
-  "surprises": 0.1,
-  "rulings": 0.1,
-  "event layer and values": 22.8,
-  "deaths model": 776.6,
-  "questions": 0.1
+  "interaction screen": 0.4,
+  "surprises": 0.2,
+  "rulings": 0.2,
+  "event layer and values": 16.0,
+  "deaths model": 1919.7,
+  "questions": 0.2
  },
  "split": {
   "cands": {
-   "seconds": 72.8,
+   "seconds": 339.3,
    "laps": {
-    "candidate variables": 72.8
+    "candidate variables": 339.3
    }
   },
   "main": {
-   "seconds": 141.9,
+   "seconds": 238.0,
    "laps": {
-    "fit and honest test": 98.7,
-    "integrity and honest test text": 20.0,
+    "fit and honest test": 174.2,
+    "integrity and honest test text": 47.0,
     "curves": 0.0,
-    "interaction screen": 0.2,
-    "surprises": 0.1,
-    "rulings": 0.1,
-    "event layer and values": 22.8
+    "interaction screen": 0.4,
+    "surprises": 0.2,
+    "rulings": 0.2,
+    "event layer and values": 16.0
    }
   },
   "nodes:deaths": {
-   "seconds": 776.7,
+   "seconds": 1919.7,
    "laps": {
-    "deaths model": 776.6
+    "deaths model": 1919.7
    }
   }
  }

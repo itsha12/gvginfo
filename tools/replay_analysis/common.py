@@ -363,7 +363,9 @@ def monk_kind(m, a):
     prot monk in slot 1 to 5 was read as a smiter in a dozen places, and a Word of Censure monk in slot 6 to 8 as a backline monk in half of them).
     His elite tells: a Smiting Prayers elite (Word of Censure, Ray of Judgment) makes a smite monk whatever else he carries, any other Monk elite a backline monk.
     Where the observer saw no Monk elite on his bar, the skills it saw tell: more Smiting Prayers skills than Healing Prayers, Protection Prayers and Divine
-    Favor ones is a smite monk, more of those a backline monk. A bar that tells neither stops the reading (R-460): no slot stands in for it."""
+    Favor ones is a smite monk, more of those a backline monk. A Monk with no heal or prot skill seen and no healing in the match is a smite monk
+    (R-925, amending R-698: cope v Men 8a3b4cf2, Men's fifth Monk, of whose bar the observer saw Dash alone). Any other bar that tells neither stops the
+    reading (R-460): no slot stands in for it."""
     K = m.__dict__.setdefault("_monk_kind", {})
     if a not in K:
         if m.A[a].get("p") != "Monk": K[a] = None
@@ -373,6 +375,7 @@ def monk_kind(m, a):
             hp, sm = sum(1 for r in rows if r.get("attr") in MONK_LINES), sum(1 for r in rows if r.get("attr") == SMITE_LINE)
             if el: K[a] = "smite" if el[0].get("attr") == SMITE_LINE else "backline"
             elif hp != sm: K[a] = "smite" if sm > hp else "backline"
+            elif hp == 0 and not any(e[1] == "hl" and e[2] == a and (e[5] or 0) > 0 for e in m.o.get("ev") or []): K[a] = "smite"      # R-925
             else: raise ValueError(f"common.monk_kind: the bar of {m.nm(a)} ({m.tag.get(m.team(a))}, a Monk) tells neither a backline monk nor a smite monk "
                                    f"({[m.sk(b) for b in m.A[a].get('bar') or [] if b]}): no Monk elite seen, {hp} heal and prot skills, {sm} smiting (R-460, R-698)")
     return K[a]

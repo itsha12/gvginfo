@@ -1,0 +1,561 @@
+{
+ "about": "The win model's verdict on each held-out advice test, kept from a \"Compare the two prices\" run (R-904) for knowledge/advice.md. Not read by the engine.",
+ "source": "the \"Compare the two prices\" run 46704346309 (1 December), on round 1's batch of 1,012 counted matches; not read again until such a run is made",
+ "tests": {
+  "their boost 30 s away, every case, 90 s on": {
+   "effect": 4.225930732750298,
+   "range": [
+    2.8877349814923736,
+    5.472339869860477
+   ],
+   "matched_mean": -0.9801701701701702,
+   "unmatched_mean": -4.986965016493724,
+   "verdict": "better"
+  },
+  "their boost 30 s away, without the flag only held at home, 90 s on": {
+   "effect": 5.034874578657508,
+   "range": [
+    3.8144466060260482,
+    6.321549479707075
+   ],
+   "matched_mean": -0.45261538461538464,
+   "unmatched_mean": -5.251623402910259,
+   "verdict": "better"
+  },
+  "their boost 30 s away, every case, 180 s on": {
+   "effect": 5.579871585100043,
+   "range": [
+    3.1455142223110037,
+    7.552649371519801
+   ],
+   "matched_mean": -0.6557571043453169,
+   "unmatched_mean": -6.206000000000001,
+   "verdict": "better"
+  },
+  "their boost 30 s away, without the flag only held at home, 180 s on": {
+   "effect": 6.82037739619769,
+   "range": [
+    4.16537194657578,
+    9.09963727253377
+   ],
+   "matched_mean": 0.1155816650612466,
+   "unmatched_mean": -6.4026860841423945,
+   "verdict": "better"
+  },
+  "their run, our answer read at 15 s, 60 s on": {
+   "effect": -0.40060110039360386,
+   "range": [
+    -1.340957814027668,
+    0.43933204608099885
+   ],
+   "matched_mean": -0.9206679035250461,
+   "unmatched_mean": 0.3503896103896109,
+   "verdict": "no clear difference"
+  },
+  "their run, our answer read at 15 s, 90 s on": {
+   "effect": -0.4796170881656536,
+   "range": [
+    -1.7119312150285282,
+    0.9037410349764627
+   ],
+   "matched_mean": -1.2691546762589927,
+   "unmatched_mean": -0.2648697394789579,
+   "verdict": "no clear difference"
+  },
+  "their run, our answer read at 15 s, 180 s on": {
+   "effect": 0.21654972547586482,
+   "range": [
+    -1.5703234121384924,
+    1.8244167143272456
+   ],
+   "matched_mean": 0.1869439071566733,
+   "unmatched_mean": 0.2975275590551177,
+   "verdict": "no clear difference"
+  },
+  "their run, our answer read at 30 s, 60 s on": {
+   "effect": 0.2735730791491324,
+   "range": [
+    -0.7474672006414238,
+    1.330100388663146
+   ],
+   "matched_mean": 0.15318941504178296,
+   "unmatched_mean": 0.02771309771309768,
+   "verdict": "no clear difference"
+  },
+  "their run, our answer read at 30 s, 90 s on": {
+   "effect": -0.6235625802127096,
+   "range": [
+    -1.607919321779324,
+    0.420360277433403
+   ],
+   "matched_mean": -0.28973684210526324,
+   "unmatched_mean": 0.2922531645569619,
+   "verdict": "no clear difference"
+  },
+  "their run, our answer read at 30 s, 180 s on": {
+   "effect": 1.4622429712892142,
+   "range": [
+    -0.38995108157395464,
+    3.14312190534158
+   ],
+   "matched_mean": 0.7832994923857866,
+   "unmatched_mean": -0.11775193798449617,
+   "verdict": "no clear difference"
+  },
+  "our flag just in, theirs still coming: run again, read 15 s after our cap, 60 s on": {
+   "effect": 0.07239318859311261,
+   "range": [
+    -1.0404035161953313,
+    1.331068154045667
+   ],
+   "matched_mean": 1.8129333333333337,
+   "unmatched_mean": 0.8967093235831812,
+   "verdict": "no clear difference"
+  },
+  "our flag just in, theirs still coming: run again, read 15 s after our cap, 90 s on": {
+   "effect": -0.5467732497997098,
+   "range": [
+    -2.1917980892610447,
+    1.0418916129192883
+   ],
+   "matched_mean": 1.1790654205607478,
+   "unmatched_mean": 0.6277453580901857,
+   "verdict": "no clear difference"
+  },
+  "our flag just in, theirs still coming: run again, read 15 s after our cap, 180 s on": {
+   "effect": -1.4598493571718638,
+   "range": [
+    -3.8652966167825937,
+    1.032861387247486
+   ],
+   "matched_mean": 1.1245177664974622,
+   "unmatched_mean": 2.087040816326531,
+   "verdict": "no clear difference"
+  },
+  "our flag just in, theirs still coming: run again, read 30 s after our cap, 60 s on": {
+   "effect": -6.527499082143781,
+   "range": [
+    -10.226540654482237,
+    -1.6726837160082284
+   ],
+   "matched_mean": -1.2677647058823525,
+   "unmatched_mean": -0.1580000000000007,
+   "verdict": "worse"
+  },
+  "our flag just in, theirs still coming: run again, read 30 s after our cap, 90 s on": {
+   "effect": -3.7515792108235555,
+   "range": [
+    -7.1693238659038165,
+    1.85268606166917
+   ],
+   "matched_mean": -1.5365999999999997,
+   "unmatched_mean": -1.8210227272727268,
+   "verdict": "no clear difference"
+  },
+  "our flag just in, theirs still coming: run again, read 30 s after our cap, 180 s on": {
+   "effect": -4.5129182375093855,
+   "range": [
+    -9.426479282156185,
+    2.8100105354476437
+   ],
+   "matched_mean": 0.8263636363636362,
+   "unmatched_mean": 3.1124050632911398,
+   "verdict": "no clear difference"
+  },
+  "Down on numbers from a runner away or players on the way, 60 s on": {
+   "effect": -2.3500558575139934,
+   "range": [
+    -5.133246803802288,
+    0.43806103778167566
+   ],
+   "matched_mean": -1.2377027027027032,
+   "unmatched_mean": -0.21887323943661982,
+   "verdict": "no clear difference"
+  },
+  "Down on numbers from a runner away or players on the way, 90 s on": {
+   "effect": -1.9901719374042954,
+   "range": [
+    -5.5472088857820445,
+    2.2556477108154125
+   ],
+   "matched_mean": 0.362647058823529,
+   "unmatched_mean": -1.2954430379746835,
+   "verdict": "no clear difference"
+  },
+  "Down on numbers from a runner away or players on the way, 180 s on": {
+   "effect": 0.8637677019192807,
+   "range": [
+    -7.3476410875981815,
+    11.093056375975573
+   ],
+   "matched_mean": -2.764693877551021,
+   "unmatched_mean": -3.8841025641025646,
+   "verdict": "no clear difference"
+  },
+  "Down on numbers from kills, 60 s on": {
+   "effect": 0.3967878853864632,
+   "range": [
+    -1.7009388593103716,
+    2.3279575757745405
+   ],
+   "matched_mean": -2.404035087719298,
+   "unmatched_mean": -1.88147859922179,
+   "verdict": "no clear difference"
+  },
+  "Down on numbers from kills, 90 s on": {
+   "effect": 0.19121718700221457,
+   "range": [
+    -2.0408724734093777,
+    2.4050666234640046
+   ],
+   "matched_mean": -2.0351388888888886,
+   "unmatched_mean": -1.4020628577115495,
+   "verdict": "no clear difference"
+  },
+  "Down on numbers from kills, 180 s on": {
+   "effect": -0.5507387077460317,
+   "range": [
+    -2.7835255905908096,
+    1.8112828903524663
+   ],
+   "matched_mean": -2.9177401129943505,
+   "unmatched_mean": -2.076008064516129,
+   "verdict": "no clear difference"
+  },
+  "Up on numbers from a runner away or players on the way, 60 s on": null,
+  "Up on numbers from a runner away or players on the way, 90 s on": null,
+  "Up on numbers from a runner away or players on the way, 180 s on": null,
+  "Up on numbers from kills, 60 s on": {
+   "effect": 3.763253416908685,
+   "range": [
+    1.8065697377376386,
+    5.864438651438632
+   ],
+   "matched_mean": 3.3540496563244617,
+   "unmatched_mean": 2.234673366834171,
+   "verdict": "better"
+  },
+  "Up on numbers from kills, 90 s on": {
+   "effect": 3.482680909455935,
+   "range": [
+    1.4219304321685007,
+    5.652440548223179
+   ],
+   "matched_mean": 3.0805016368541023,
+   "unmatched_mean": 1.6746575342465753,
+   "verdict": "better"
+  },
+  "Up on numbers from kills, 180 s on": {
+   "effect": 1.0759107482741683,
+   "range": [
+    -2.4264876262927277,
+    4.72002254425245
+   ],
+   "matched_mean": 3.156363636363635,
+   "unmatched_mean": 2.709476987447699,
+   "verdict": "no clear difference"
+  },
+  "A split of one player, 60 s on": null,
+  "A split of one player, 90 s on": {
+   "effect": 1.8846914579463534,
+   "range": [
+    -2.855421085082141,
+    7.054265090101177
+   ],
+   "matched_mean": 4.244516129032259,
+   "unmatched_mean": 1.3657894736842093,
+   "verdict": "no clear difference"
+  },
+  "A split of one player, 180 s on": {
+   "effect": 4.998494567774005,
+   "range": [
+    0.12982333162165274,
+    9.58484739911023
+   ],
+   "matched_mean": 5.046727272727271,
+   "unmatched_mean": 0.9391707317073178,
+   "verdict": "better"
+  },
+  "A split of two players, 60 s on": {
+   "effect": 0.3291072789967693,
+   "range": [
+    -2.0147187551694,
+    2.964991080257981
+   ],
+   "matched_mean": 0.785945945945944,
+   "unmatched_mean": 1.2530656934306568,
+   "verdict": "no clear difference"
+  },
+  "A split of two players, 90 s on": {
+   "effect": 0.06585098679063428,
+   "range": [
+    -4.470675553851153,
+    4.47202201288534
+   ],
+   "matched_mean": 0.44659090909090815,
+   "unmatched_mean": 1.4385826771653543,
+   "verdict": "no clear difference"
+  },
+  "A split of two players, 180 s on": {
+   "effect": 3.0441974127698446,
+   "range": [
+    -2.605610946526992,
+    8.993326218742812
+   ],
+   "matched_mean": 4.352916666666666,
+   "unmatched_mean": -0.5494852941176472,
+   "verdict": "no clear difference"
+  },
+  "A split of three players, 60 s on": {
+   "effect": -2.3109369416240657,
+   "range": [
+    -6.196805208155966,
+    1.0086722472433878
+   ],
+   "matched_mean": -1.11529411764706,
+   "unmatched_mean": 1.2197619047619055,
+   "verdict": "no clear difference"
+  },
+  "A split of three players, 90 s on": {
+   "effect": -3.1806542036473027,
+   "range": [
+    -6.275419056171742,
+    -0.1878482031758011
+   ],
+   "matched_mean": -2.5634999999999994,
+   "unmatched_mean": 0.5723463687150836,
+   "verdict": "worse"
+  },
+  "A split of three players, 180 s on": {
+   "effect": -2.1593113470376952,
+   "range": [
+    -7.37574756490076,
+    2.138434834325437
+   ],
+   "matched_mean": -0.8700000000000002,
+   "unmatched_mean": 0.808548387096774,
+   "verdict": "no clear difference"
+  },
+  "A split of four or more, 60 s on": {
+   "effect": 3.576141849390947,
+   "range": [
+    0.9903323771302117,
+    6.288191319389542
+   ],
+   "matched_mean": 3.495479452054795,
+   "unmatched_mean": -0.5589795918367344,
+   "verdict": "better"
+  },
+  "A split of four or more, 90 s on": {
+   "effect": 3.492117165504596,
+   "range": [
+    -0.5802404453138416,
+    7.030729913923386
+   ],
+   "matched_mean": 2.1130357142857155,
+   "unmatched_mean": 0.8283333333333335,
+   "verdict": "no clear difference"
+  },
+  "A split of four or more, 180 s on": null,
+  "Up at the main fight, their split in our base, 60 s on": {
+   "effect": 0.8862285034644531,
+   "range": [
+    -2.213643718595326,
+    3.914363961273721
+   ],
+   "matched_mean": 1.9593846153846162,
+   "unmatched_mean": 0.9858361159675822,
+   "verdict": "no clear difference"
+  },
+  "Up at the main fight, their split in our base, 90 s on": {
+   "effect": 0.433943081506849,
+   "range": [
+    -2.328786608326472,
+    3.4387777827815933
+   ],
+   "matched_mean": 0.4880487804878054,
+   "unmatched_mean": 0.8788946015424164,
+   "verdict": "no clear difference"
+  },
+  "Up at the main fight, their split in our base, 180 s on": {
+   "effect": -4.241428223533154,
+   "range": [
+    -10.022302985174157,
+    1.8596709385917134
+   ],
+   "matched_mean": -4.9664,
+   "unmatched_mean": -1.583171593208098,
+   "verdict": "no clear difference"
+  },
+  "Down at the main fight, our split out, 60 s on": {
+   "effect": -0.4026866301558546,
+   "range": [
+    -2.665580442179869,
+    1.8974177760844526
+   ],
+   "matched_mean": -1.0765822784810124,
+   "unmatched_mean": -1.3375842696629212,
+   "verdict": "no clear difference"
+  },
+  "Down at the main fight, our split out, 90 s on": {
+   "effect": -2.2891935484540396,
+   "range": [
+    -5.09453062847928,
+    0.728520610190295
+   ],
+   "matched_mean": -0.8601724137931027,
+   "unmatched_mean": 0.2089351851851857,
+   "verdict": "no clear difference"
+  },
+  "Down at the main fight, our split out, 180 s on": {
+   "effect": -5.297363104815264,
+   "range": [
+    -12.058181279819646,
+    0.5873461662928356
+   ],
+   "matched_mean": -6.222199999999999,
+   "unmatched_mean": -0.7382894736842102,
+   "verdict": "no clear difference"
+  },
+  "Down at the main fight, their split in our base, 60 s on": {
+   "effect": -3.498086929419962,
+   "range": [
+    -7.113228055925616,
+    -0.20499698551214784
+   ],
+   "matched_mean": -3.1176666666666666,
+   "unmatched_mean": 0.26597087378640766,
+   "verdict": "worse"
+  },
+  "Down at the main fight, their split in our base, 90 s on": {
+   "effect": -0.7215871117565502,
+   "range": [
+    -4.097861855225846,
+    2.4565426766244602
+   ],
+   "matched_mean": -0.08315789473684165,
+   "unmatched_mean": 0.1213526570048306,
+   "verdict": "no clear difference"
+  },
+  "Down at the main fight, their split in our base, 180 s on": {
+   "effect": 0.774649895990251,
+   "range": [
+    -1.8827486168753382,
+    3.9182446885649767
+   ],
+   "matched_mean": 1.1260377358490572,
+   "unmatched_mean": -1.610518134715026,
+   "verdict": "no clear difference"
+  },
+  "Up at the main fight, our split out, 60 s on": {
+   "effect": 1.5133984821031186,
+   "range": [
+    -1.4502899006053038,
+    3.7735900036249097
+   ],
+   "matched_mean": 1.6136842105263163,
+   "unmatched_mean": -0.13939393939394065,
+   "verdict": "no clear difference"
+  },
+  "Up at the main fight, our split out, 90 s on": {
+   "effect": -0.7314620114073638,
+   "range": [
+    -3.9029664883687083,
+    2.4029897658325465
+   ],
+   "matched_mean": -0.106410256410256,
+   "unmatched_mean": -0.3874358974358978,
+   "verdict": "no clear difference"
+  },
+  "Up at the main fight, our split out, 180 s on": {
+   "effect": 1.1160231085966825,
+   "range": [
+    -3.153846483839792,
+    5.150995260041162
+   ],
+   "matched_mean": 2.2547169811320766,
+   "unmatched_mean": 0.6885853658536581,
+   "verdict": "no clear difference"
+  },
+  "at the stand with a flag, no split: hold it 15 s or more, or cap without holding, at 5:00 on the match clock": {
+   "effect": 6.260544425946584,
+   "range": [
+    2.192394889253201,
+    10.18937912927327
+   ],
+   "matched_mean": 3.670645161290322,
+   "unmatched_mean": -1.5973770491803285,
+   "verdict": "better"
+  },
+  "at the stand with a flag, no split: hold it 15 s or more, or cap without holding, at 8:00 on the match clock": {
+   "effect": -1.8820718868915165,
+   "range": [
+    -7.688479239249908,
+    2.998090826026022
+   ],
+   "matched_mean": -2.4907246376811587,
+   "unmatched_mean": -1.764539007092199,
+   "verdict": "no clear difference"
+  },
+  "eight at the stand with a flag: hold, or cap without holding, at 5:00 on the match clock": {
+   "effect": 5.691480158423854,
+   "range": [
+    1.79038842748718,
+    9.750148573082134
+   ],
+   "matched_mean": 3.6492372881355917,
+   "unmatched_mean": -1.232465116279071,
+   "verdict": "better"
+  },
+  "eight at the stand with a flag: hold, or cap without holding, at 8:00 on the match clock": {
+   "effect": 0.0605377762859689,
+   "range": [
+    -6.078796476507776,
+    5.928498615904019
+   ],
+   "matched_mean": -0.6209333333333324,
+   "unmatched_mean": -0.3013114754098362,
+   "verdict": "no clear difference"
+  },
+  "a first flag brought up, no split: hand it on or keep it, at 5:00 on the match clock": {
+   "effect": 1.863229055142419,
+   "range": [
+    -2.227493909023238,
+    5.725676947037008
+   ],
+   "matched_mean": 1.112248062015503,
+   "unmatched_mean": -1.1677202072538866,
+   "verdict": "no clear difference"
+  },
+  "a first flag brought up, no split: hand it on or keep it, at 8:00 on the match clock": {
+   "effect": 0.22221415437652503,
+   "range": [
+    -6.289347549174614,
+    6.40497495202149
+   ],
+   "matched_mean": 1.0455797101449278,
+   "unmatched_mean": -1.9188666666666663,
+   "verdict": "no clear difference"
+  },
+  "from the gates: a split, or all eight to the stand, at 5:00 on the match clock": {
+   "effect": -7.669613993452274,
+   "range": [
+    -14.470311230464443,
+    0.879788135342892
+   ],
+   "matched_mean": -2.4990625,
+   "unmatched_mean": 3.400312499999998,
+   "verdict": "no clear difference"
+  },
+  "from the gates: a split, or all eight to the stand, at 8:00 on the match clock": {
+   "effect": -3.578984496661168,
+   "range": [
+    -7.516164585630207,
+    -0.008379109423294118
+   ],
+   "matched_mean": 0.0028813559322035053,
+   "unmatched_mean": 0.8944067796610178,
+   "verdict": "worse"
+  }
+ }
+}

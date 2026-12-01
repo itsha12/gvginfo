@@ -483,7 +483,8 @@ his exceptions (R-921; `docs/opus/round2-lists.md`), built as one data file. On 
 interrupts count, on a snare, a knockdown or a spell cast at him; a player's Pin Down can be caught, as the list of
 snares on our runner has it; which condition a removal took is read where the record shows it; the defence on a
 pusher is read over the whole push (R-922). Positioning to play defensively and a flag dropped to answer a split
-are round 3's (R-923); the first-minute errands of Druid's Isle and Isle of Meditation are round 2's (R-924). Every part, read or not, is on the coverage grid (`docs/PLAN.md`, 12).
+are round 3's (R-923); the first-minute errand of Druid's Isle is round 2's (R-924; the obelisk of Isle of Meditation is none, R-936, R-937).
+Built on `round2-reading` (2026-12-01): saving a flag run (`execution.flag_saves`: a snare or a knockdown at the runner not interrupted, a fault, and a listed spell not interrupted, a count (R-942); a Cripple or slowing hex with a removal ready that never came or came late, more than 50% slower than the usual 2.1 s (R-941); a knockdown with a prevention ready; the good play and the other team's entry; in seconds of flag time), with the checks of the data in every run. Notes: `docs/engine_notes/44-round-2.md`. Every part, read or not, is on the coverage grid (`docs/PLAN.md`, 12).
 
 ## Order of work (all on `bundle-4`, before the close; his marks after it, R-752)
 

@@ -96,7 +96,9 @@ energy, degen, execution; the last section says where every ruling no other page
   Lord no longer than the nearest split player's, and nearer to the split than to any group of two or more of the
   attackers' other players. Positions are read against the enemy's positions and aims, not alone (R-512).
 - A monk, when monks and damage are counted, is a backline monk only; a smiter and a ritualist healer count as damage
-  (R-457, R-699). A backline monk is told by his bar, never by his party slot (R-698).
+  (R-457, R-699). A backline monk is told by his bar, never by his party slot (R-698). A Monk with no heal or prot
+  skill seen on his bar and no healing in the match is a smite monk (R-925); any other bar that tells neither stops
+  the reading.
   *As built:* his elite tells: a Smiting Prayers elite (Word of Censure, Ray of Judgment) is a smite monk whatever
   else he carries, any other Monk elite a backline monk; where no Monk elite was seen, the skills seen.
 
@@ -262,6 +264,14 @@ energy, degen, execution; the last section says where every ruling no other page
   on whom; at the stand, cap or hold; hand the flag to another player; send a player back for the next flag before
   anyone has capped; split, or answer a split, in the first 3:00; and what to do with a flag when they bring none.
   Who caps first, and whether anybody caps, is what the two teams' choices come to and is never a call (R-608).
+- The first-minute errands (R-878, R-924 amended by R-936): on Druid's Isle the vine seed is one decision of the
+  opening with four answers for each team, its seed kept home, put on its own circle, put on theirs, or capped later
+  (R-928); its costs are figures beside the price, the enemy's entries over a team's own vine and the carrier's time
+  away from the stand (R-929); a vine stays up for the match, either team may steal either seed, a dropped seed is no
+  weapon (R-930). The top obelisk of Isle of Meditation is not a first-minute errand (R-936): for now each cap
+  is one line, team, runner and time, with no price or verdict, and it is built as a decision later (R-937); a cap
+  there is a put-down followed by a flag at a spawn with no pickup between, a flag only dropped there is no cap
+  (R-931). *Not built yet* (round 2, 3.8 of `docs/opus/execution-round2-draft.md`).
 - What a call at the opening is judged on (R-596): flag advantage and kills first; then, to a smaller extent, the
   boosts and the chance of winning at 5:00 and 8:00; and the NPCs lost to a split. That teams do different things
   on what they see shows a decision is made; whether it is the right one is read from the data, each call from the
@@ -605,10 +615,13 @@ energy, degen, execution; the last section says where every ruling no other page
   a play as each team's own entry (R-912). Every part of a report, read or not, is a row of the coverage grid
   (`docs/PLAN.md`, 12; R-913), checked at a round's start by four questions and at a checkpoint by a count (R-919).
   The readings of round 2, with what R-916 added, are specified in `docs/opus/execution-round2-draft.md`.
-- A flag run is saved by interrupts, removals and preventions, the runner's own among them (R-910, R-922): a snare, a
-  knockdown or a spell cast at the runner that a ready interrupt could have stopped is a fault, his own where the
-  interrupt was his; a player's Pin Down can be interrupted (R-727), an archer's is read from the outcome (R-909). A
-  removal that was ready and came late is a fault; where the record shows the removal took another condition, the
+- A flag run is saved by interrupts, removals and preventions, the runner's own among them (R-910, R-922): a snare or a
+  knockdown cast at the runner that a ready interrupt could have stopped is a fault, and any other listed spell at
+  him not interrupted is a count, not a fault (R-942; whether the fault is the runner's own alone or his team's is
+  put back to him: built as the team's, his own interrupt marked); a player's Pin Down can be interrupted (R-727),
+  an archer's is read from the outcome (R-909). A removal that was ready and came late is a fault: late is more
+  than 50% slower than the usual wait from the first chance to the removal landing (2.1 s, so 3.15 s), and the
+  record says how much slower in per cent (R-941); where the record shows the removal took another condition, the
   monk is not at fault; a monk out of range is not at fault for the cast (whether he could have stood in range is
   positioning, round 3: R-923). The runner's defence on a pusher is a chance each time it is ready over the push.
   Good play is said for the team that made it: the runner's hex on the pusher, a team mate attacking the pusher,
