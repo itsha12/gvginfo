@@ -1,0 +1,312 @@
+{
+ "about": "Prototype of the team report's layout (R-912), base res cycle as its skeleton. Tallies built by a scratch script from the stored replay and its extras file; the entries are the report file's, with round 2's kinds as samples written by hand from the replay (marked sample). Not the engine's output.",
+ "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+ "cycle_s": 120,
+ "lord_record": false,
+ "teams": {
+  "Men": "blue",
+  "RACK": "red"
+ },
+ "cycles": [
+  {
+   "from": 0,
+   "to": 120,
+   "res": 120,
+   "tally": {
+    "Men": {
+     "flag_s": 54,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 25,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 36,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 19,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 120,
+   "to": 240,
+   "res": 240,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 19,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 1,
+     "lord": null,
+     "monk_energy": 18,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 240,
+   "to": 360,
+   "res": 360,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 1,
+     "npcs": 1,
+     "lord": null,
+     "monk_energy": 16,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 17,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 360,
+   "to": 480,
+   "res": 480,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 1,
+     "npcs": 2,
+     "lord": null,
+     "monk_energy": 12,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 10,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 480,
+   "to": 600,
+   "res": 600,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 12,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 11,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 600,
+   "to": 720,
+   "res": 720,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 0,
+     "npcs": 1,
+     "lord": null,
+     "monk_energy": 15,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 1,
+     "lord": null,
+     "monk_energy": 19,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 720,
+   "to": 840,
+   "res": 840,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 2,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 12,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 17,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 840,
+   "to": 960,
+   "res": 960,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 4,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 16,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 17,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 960,
+   "to": 1080,
+   "res": 1080,
+   "tally": {
+    "Men": {
+     "flag_s": 120,
+     "kills": 1,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 18,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 12,
+     "aggr": null
+    }
+   }
+  },
+  {
+   "from": 1080,
+   "to": 1156,
+   "res": null,
+   "tally": {
+    "Men": {
+     "flag_s": 76,
+     "kills": 8,
+     "npcs": 2,
+     "lord": null,
+     "monk_energy": 20,
+     "aggr": null
+    },
+    "RACK": {
+     "flag_s": 0,
+     "kills": 0,
+     "npcs": 0,
+     "lord": null,
+     "monk_energy": 12,
+     "aggr": null
+    }
+   }
+  }
+ ],
+ "samples": [
+  {
+   "t": 72.0,
+   "t1": 233.2,
+   "team": "RACK",
+   "part": "execution",
+   "kind": "Saving a flag run",
+   "read": "ok",
+   "text": "The runner (Lyssa, Mes) was Crippled by Men's Ranger's Pin Down five times while carrying. Three were taken off by his monks: 1:12.0 by Life Sheath (Pendulum) in 2 s, 2:11.3 by Dismiss Condition (Denning) in 5 s, 2:43.8 in 8 s (Dismiss Condition at 2:48.7, Life Sheath at 2:51.4).",
+   "sample": true
+  },
+  {
+   "t": 196.7,
+   "t1": 220.7,
+   "team": "RACK",
+   "part": "execution",
+   "kind": "Saving a flag run",
+   "read": "miss",
+   "text": "Two Cripples stayed on him 10 s each: 3:16.7 (Dismiss Condition was cast on him at 3:21.2 and the Cripple stayed: it took another condition) and 3:30.7 (no removal until 3:46.2). Cost: about 10 s of flag time; the flag was dropped at 3:53.",
+   "sample": true
+  },
+  {
+   "t": 144.9,
+   "team": "RACK",
+   "part": "execution",
+   "kind": "Saving a flag run",
+   "read": "miss",
+   "text": "Knocked down at 2:24.9 by Men's Hammer B (Hammer Bash), who had been on him since 1:19. Aura of Stability (Pendulum) came at 2:32.8, after it. Whether it was ready before is the reading's to check.",
+   "sample": true
+  },
+  {
+   "t": 79.1,
+   "t1": 181.1,
+   "team": "RACK",
+   "part": "execution",
+   "kind": "The runner pushed",
+   "read": "miss",
+   "text": "His own defence: Empathy on his bar, never cast on the Hammer who attacked him 24 times from 1:19 to 3:01 (he cast Energy Surge and Energy Burn on him instead). Enchanted Haste used once, at 2:23.9.",
+   "sample": true
+  },
+  {
+   "t": 72.0,
+   "t1": 220.7,
+   "team": "Men",
+   "part": "execution",
+   "kind": "Saving a flag run (their side)",
+   "read": "ok",
+   "text": "Ranger (R O C K M A N): five Pin Downs landed on RACK's runner, about 36 s Crippled in all; Hammer B on him from 1:19, a knockdown at 2:24.9; Hammer A's \"Coward!\" at 3:43.6. RACK's flag never got in (returned at 3:53).",
+   "sample": true
+  },
+  {
+   "t": 246.9,
+   "team": "RACK",
+   "part": "execution",
+   "kind": "A spike's setup (tier 1)",
+   "read": "miss",
+   "text": "Kam (Hammer) knocked down Men's Monk (Male Monk Menik) with Hammer Bash at 4:06.2, then put Crushing Blow on the other Monk (Oko Trump Jr), who was standing: no Deep Wound. Said as a why only if the reading finds it on a kill attempt that failed.",
+   "sample": true
+  },
+  {
+   "t": 0,
+   "t1": 240,
+   "team": "Men",
+   "part": "figures",
+   "kind": "Figures (tier 3)",
+   "read": "info",
+   "text": "Where round 2's figures go for each play: setups cast with and without (\"Glowing Gaze 30 times, twice on a Burning target\"), spells into Spell Breaker, interrupts taken of chances, and the engine's own measures of the play.",
+   "sample": true
+  }
+ ]
+}
