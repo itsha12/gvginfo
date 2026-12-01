@@ -1,15 +1,9 @@
 # GvG Info: handoff
 
-## Start a new chat (paste one; this block stays at the top of every rewrite, outside the size limit)
-New Claude Code session in the desktop app, from the local clone (already checked out; never clone it again).
-- **Coordinator** (Opus, one, pinned):
-  `Coordinator: read docs/WORKFLOW.md and docs/HANDOFF.md, check GitHub and the linked sessions, then tell me where things stand.`
-- **Reading** (Fable):
-  `Reading lane: fetch main, read docs/HANDOFF.md and the "For Fable" section of docs/OPUS.md, then take the Reading item of "Next" in your own worktree. One job; end with HANDOFF rewritten and the work pushed.`
-- **Sentences** (Fable, only when its "Next" item does not wait on Reading):
-  `Sentences lane: fetch main, read docs/HANDOFF.md and the "For Fable" section of docs/OPUS.md, then take the Sentences item of "Next" in your own worktree. One job; end with HANDOFF rewritten and the work pushed.`
-- **Report** or **Background** (Opus):
-  `Report lane (or: Background lane): fetch main, read docs/HANDOFF.md (its "For Opus") and docs/OPUS.md, then take that lane's item of "Next" in your own worktree. One job; end with the work pushed and anything for Fable or Denning written where OPUS.md says.`
+## Start a new chat (this block stays at the top of every rewrite, outside the size limit)
+Start one coordinator session (Opus, in the desktop app, from the local clone) and paste:
+`Coordinator: read docs/WORKFLOW.md and docs/HANDOFF.md, check GitHub and the linked sessions, then tell me where things stand.`
+The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session himself.
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. `CLAUDE.md` is loaded already: read this, then
