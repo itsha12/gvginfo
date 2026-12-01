@@ -125,7 +125,7 @@ energy, degen, execution; the last section says where every ruling no other page
   when the second player goes back: until then the first run of the pair is a single run (R-485). The test is
   whether a team mate of the capper walked back for the next flag by the cap, not where he stood at the capture; a
   capper's own set-off is never read before his cap; a double run from its start is one run, told when it starts
-  (R-854). There is no minimum lead: a second runner gone 1 s before the cap counts (R-856). A hand-off and a double run are told apart afterwards, by what the players go on to do (R-340); in the
+  (R-854). There is no minimum lead: a second runner gone 1 s before the cap counts (R-856). A second runner who leaves the field and stops short of his spawn on his way home has gone back from when he turned for home (R-960: hold v RACK 3:04, Men v RACK 0:51). A hand-off and a double run are told apart afterwards, by what the players go on to do (R-340); in the
   flag grid a hand-off counts as a single run (R-426).
 - A flag returned (R-620, R-622): a flag put down goes back only when an enemy player picks it up, never by itself;
   its cost is the delay of the next cap, the boost it can lose and the player sent back, and what is measured is
@@ -655,7 +655,7 @@ energy, degen, execution; the last section says where every ruling no other page
   who had it (R-951); a player's Pin Down can be interrupted (R-727),
   an archer's is read from the outcome (R-909). A removal that was ready and came late is a fault: late is more
   than 50% slower than the usual wait from the first chance to the removal landing (2.1 s, so 3.15 s), and the
-  record says how much slower in per cent (R-941); where the record shows the removal took another condition, the
+  record says how much slower in per cent (R-941); a monk who cast something else first is no excuse (R-961); where the record shows the removal took another condition, the
   monk is not at fault; a monk out of range is not at fault for the cast (whether he could have stood in range is
   positioning, round 3: R-923). The runner's defence on a pusher is a chance each time it is ready over the push.
   Good play is said for the team that made it: the runner's hex on the pusher, a team mate attacking the pusher,
