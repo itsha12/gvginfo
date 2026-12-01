@@ -26,12 +26,13 @@ you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.
 - **Round 2 (R-908 to R-924, R-928 to R-932):** specification `docs/opus/execution-round2-draft.md`; grid PLAN 12.
 
 ## Next
-1. **Reading (one session): the fault in `prepare`, at its root, on a branch; no third batch without his word.**
-   Find which part ran out (`warm`'s pools of four over the rows and tables, `steady_pairs`, `cap_test`, the ten
-   held-out fits four at a time, `calibrate`, or `fightstate.build`): the step prints after each, but the log
-   died with the machine, so first make it survive (the step's words to a file uploaded with `if: always()`,
-   `free -g` between parts), then fix. No Python on his machine: every check is a GitHub run. The families' side
-   needs no change. Open for Denning, 1.
+1. **At his word only (Open for Denning, 1): merge `batch-prepare-memory` (8c367b8), then one Train batch.** The
+   likely cause, read from the code and not proven (the log died with the machine): every process of `prepare`
+   held every trained match's win-model table (about 3 MB a match; four fitting processes beside their parent,
+   475 trained matches then, about 1,113 now, on 16 GB). The fix reads one table at a time and keeps only the rows
+   used: the same rows, so the same fits; no play, moment or record moves. A memory watch beside `prepare`, `part`
+   and `finish` ends a starving step with its log kept. NOT RUN: no Python on his machine and no run without his
+   word, so the batch itself is its first test. `part` and `finish` are still unknown at this size. Notes 38, last.
 2. **Reading: round 2's Phase B on `round2-reading`**, cut from main after the batch lands, in the specification's
    order (section 6): 0, the checks of section 2 as steps of the run and each new record's shape; 1, saving a flag
    run (3.1; first test Men v RACK 45cf6756, 0:57 to 3:53, each moment as he read it); then 2 to 12. With it the two
@@ -51,10 +52,10 @@ you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.
 - Earlier items of round 1 and round 2's Phase A: notes 38, last item; the specification's section 7.
 
 ## Open for Denning
-- **1. The second Train batch failed in the win model's job (State). How to go on?** (a) Recommended: find and
-  fix the fault on a branch, then one more batch at his word; round 2's Reading waits for it. (b) Take the batch
-  in with the families alone and leave the win model's report for later: the match report needs only the
-  families' plays, but the workflow commits both together, so this is a change to the run, not a setting.
+- **1. The second Train batch failed in the win model's job (State). Run it a third time?** A fix for the likely
+  cause is built and unrun (Next, 1). (a) Recommended: merge it and run one more batch (80 minutes or more); if it
+  fails again the run now says why. (b) Take the batch in with the families alone and leave the win model's
+  report for later: the match report needs only the families' plays, but that changes how the run works.
 - To come to him after a batch lands: its snapshot; round 1's five reports to mark, with the grid's questions (1)
   and (2) (Opus); Opus's team report.
 - R-932 put three kinds on round 3's list (the numbers moments, a team held in its base, the boost, each told as a
