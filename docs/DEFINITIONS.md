@@ -264,6 +264,13 @@ energy, degen, execution; the last section says where every ruling no other page
   on whom; at the stand, cap or hold; hand the flag to another player; send a player back for the next flag before
   anyone has capped; split, or answer a split, in the first 3:00; and what to do with a flag when they bring none.
   Who caps first, and whether anybody caps, is what the two teams' choices come to and is never a call (R-608).
+- The first-minute errands (R-878, R-924 amended by R-936): on Druid's Isle the vine seed is one decision of the
+  opening with four answers for each team, its seed kept home, put on its own circle, put on theirs, or capped later
+  (R-928); its costs are figures beside the price, the enemy's entries over a team's own vine and the carrier's time
+  away from the stand (R-929); a vine stays up for the match, either team may steal either seed, a dropped seed is no
+  weapon (R-930). The top obelisk of Isle of Meditation is not a first-minute errand (R-936): how it is handled waits
+  on his word; a cap there is a put-down followed by a flag at a spawn with no pickup between, a flag only dropped
+  there is no cap (R-931). *Not built yet* (round 2, 3.8 of `docs/opus/execution-round2-draft.md`).
 - What a call at the opening is judged on (R-596): flag advantage and kills first; then, to a smaller extent, the
   boosts and the chance of winning at 5:00 and 8:00; and the NPCs lost to a split. That teams do different things
   on what they see shows a decision is made; whether it is the right one is read from the data, each call from the

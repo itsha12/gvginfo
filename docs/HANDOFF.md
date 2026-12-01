@@ -11,11 +11,12 @@ The coordinator starts and briefs the lane sessions (`docs/WORKFLOW.md`); he sta
   run again without asking (his standing yes, `docs/WORKFLOW.md`).
 - To come to him now the batch has landed: its snapshot; round 1's five reports to mark, with the grid's questions (1)
   and (2) (Opus); Opus's team report.
-- **His word to the coordinator, 1 December, for Reading to file as rulings:** (a) R-932's three kinds (the numbers
-  moments, a team held in its base, the boost) stay on round 3's list, not round 2. (b) Overruling R-924's last part:
-  "top obelisk of Isle of Meditation is not a first-minute errand. It should be handled differently." 3.8 is built
-  for Druid's Isle's vine seed only; the obelisk waits on how he wants it handled (asked; R-931's one line per cap
-  and the `other_stand` check stand).
+- **The top obelisk of Isle of Meditation: how is it to be handled?** His word of 1 December is filed (R-935: the
+  numbers moments, a team held in its base and the boost stay on round 3's list; R-936: the obelisk "is not a
+  first-minute errand. It should be handled differently."). So the first-minute errand reading is built for Druid's
+  Isle's vine seed alone, and nothing is built for the obelisk until he says how he wants it read (asked by the
+  coordinator). What stands meanwhile (R-931): a cap there is a flag put down at the obelisk and a new flag at a
+  spawn with no pickup between, two in 80 counted matches; a flag only dropped there is no cap.
 - Branches: the coordinator can delete them from the local clone. Merged and still on GitHub: `round0-reading`,
   `round1-reading`, `round1-sentences`, `round1-report`, `round1`, `round1-fix`, `batch-prepare-memory`,
   `batch-fightstate-memory`, `batch-henchman-values`, `read-check-main`. Not merged: `batch-pressure-memory`
@@ -27,7 +28,7 @@ Rewritten each session; under 80 lines and about 6,000 characters below the star
 you take up. Plan `docs/PLAN.md` (12: the coverage grid), rulings `docs/RULINGS.md` (search it), definitions
 `docs/DEFINITIONS.md`, history `docs/CHANGELOG.md`, execution `docs/EXECUTION.md`.
 
-## State (2026-12-01, 11:30; rulings to R-934, SO THE NEXT RULING IS R-935)
+## State (2026-12-01, 11:30; rulings to R-936, SO THE NEXT RULING IS R-937)
 - **Round 1 and its fixes are on main.** `round1-fix` is merged (e0482c8) with its trial's digest and report files
   (0b7471b). The trial (46575105957, "new readings"): 524 matches, 30,997 plays; plays and moments moved in Crew v BcS
   3ee18c0c and chic v aloo bad498e0 and in no other match (their footman's death is now its team's); 323 Classic

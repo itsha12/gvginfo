@@ -2,6 +2,9 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-01, midday (Fable, Reading lane, a new session): his word of 1 December filed
+- R-935 (the numbers moments, a team held in its base and the boost stay on round 3's list) and R-936 (the top obelisk of Isle of Meditation is not a first-minute errand; amends R-924). DEFINITIONS.md gains the errands' line; 3.8 of the round 2 specification is marked: the vine seed alone.
+
 ## 2026-12-01 (Fable, Reading lane, the same Claude Code session): three failed Train batches, their fixes, the batch landed
 - The Train batch failed three times here and committed nothing each time (46577496690 and 46644371210 in `prepare`, memory; 46665843331 in `part`, a henchman game). Each stop and its fix: ENGINE_NOTES.md 38, last items.
 - Memory fixes, no play moved: the win model's tables read one at a time (625d890); the fight-state predictions no longer built twice, the deaths model's jobs made one at a time (26cf98c); a memory watch beside `prepare`, `part` and `finish` (`tools/golden/memwatch.sh`).
