@@ -1370,6 +1370,32 @@ index pointing here. Read the section for a reading before changing it, and keep
   against b20a65c: plays, records and every record beside them identical on all 82 matches (the mark on three, nothing else), 323 Classic rows pass, the
   digest holds on 82, every report ran on 79 matches (every report file moves, as it must). On a full run the digest on the branch still lists the 40
   matches that left: said as "in the digest and not in this run", failing nothing. Not run here: the old engine's own stages (they need main's cache).
+- **Round 1's Train batch, the first read of the fetched matches (2026-11-30, night; run 46565425221 failed and committed nothing; fixed on
+  `round1-fix` at his word, R-925 to R-927).** A trial reads the counted matches alone (R-901), so the 491 matches the batch takes in were read for
+  the first time by the batch itself: six of them stopped, and one report ran out of memory. The gate on a batch run held as built (notes 44, last
+  item): on the 524 matches read before no play and no moment differed, 386 moved their execution records with the usual rank, 323 Classic rows
+  passed and 15 truths held on 1,009 matches.
+  **A hall NPC with no team in gvg.report's record** (`integrity.npc_teams`, inside `repair`; four matches stopped: Team v Men 1b957e91, hdm v Crew
+  76820baf, RACK v chic 9d11070d, RJT v RACK 6f7cea8f, each when such an archer or knight died and the old analysis had no side to book it to). 15
+  NPCs in 12 of the 1,012 matches (8 footmen, 5 archers, 2 knights; ten of the twelve matches are new, from 24 October on). Until now such an NPC was
+  nobody's: left out of its team's pit, a roster stand-in that never dies in its place. Its team is the one the players it fought are not on (the
+  players who hit it, the players it hit). Checked on the raw record (R-707), 139 matches: of 1,976 hall NPCs with a team and a fight the reading
+  agrees on 1,975 (one archer, two thirds of its fights against its own record), and each of the 15 fought players of one team only. One that
+  fought nobody stays as it was (`untold`); under nine tenths with one team stops the match (R-460). Two matches read before hold such a footman
+  (Crew v BcS 3ee18c0c, chic v aloo bad498e0): their plays move (the footman's death is now its team's: 46 and 91 values of their plays, NPC counts
+  and NPC damage), which is why the fix has a "new readings" trial of its own before the second batch. No other match read before moves.
+  **Three Hammer warriors on a team** (`replaylib._role_names`; Apes v hdm 2e2e0505): Hammer A and Hammer B were all the names there were; now C
+  and on by party slot. No match read before has three.
+  **A Monk of whose bar the observer saw nothing that tells** (`common.monk_kind`, notes 42; cope v Men 8a3b4cf2, Men's Boon Kai: Dash alone, two
+  casts, no heal): his ruling, R-925.
+  **The pressure report's memory** (`cases.pressure_report`; the Sentences lane's file, changed here at his word): every worker loaded the whole
+  plays file, 7.4 GB in memory at 1,009 matches, four of them on a machine of 16 GB, which stopped the job. The parent reads the file once and
+  hands each match its spikes and deaths; the table and the file are the same to the byte on the development set. For the same reason the trial's
+  extra steps (the win chance, the cards, the rows) now run one at a time (`TRIAL_OUTPUT_SERIAL=1` in the workflow).
+  **Checked in the chat:** the six matches and the eight others with such an NPC read to the end, the old analysis too; the development set on
+  `round1-fix` against main: 82 matches, no error, plays, moments and execution records the same in all 82, 323 Classic rows.
+  **Still to build (put to him as a set-up item):** a read of the fetched matches for errors before a batch is started, so that a batch is not the
+  first thing to read them.
 
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
@@ -1401,6 +1427,14 @@ index pointing here. Read the section for a reading before changing it, and keep
   Counts on the 75 counted matches (150 bases): by 1:00 at 18, by 1:30 at 21 (21 matches, never both bases), by 5:00 at 47, ever at 65;
   first across is the base's own team at 45, the enemy at 20. As built the engine names the errand a runner away or a split and says
   nothing of the seed (R-878 makes it a decision of the opening). The scratch script is outside the repository (no file is added to `tools/replay_analysis/`).
+- **The vine seed, what Opus's draft of 3.8 found and his answers of 2026-11-30, 22:25 (R-928 to R-931; not yet checked by Fable, R-707; nothing
+  built).** Opus's counts on the 75 counted matches of Druid's Isle, for the Reading lane to check before 3.8 is built: the two seeds are objects in
+  gvg.report's carrier inferences, which the engine does not read; the item above reads a player on the middle third of a Bridge area, and base B's
+  Bridge has its middle 155 from its capping circle, so a player standing on base B's circle reads as on its bridge (the draft reads the third at
+  the base's end instead); of 41 seeds at a circle by 1:30, 12 were a team's own seed taken to the enemy's circle. His answers: a vine stays up all
+  match, either team can take either seed, a dropped seed is no weapon. On Isle of Meditation `Moments.other_stand` ends a flag's life "back from
+  the hall's other flag stand" on a put-down near the obelisk, which likely reads Fun v hook's three drops (0:58, 2:30, 3:45) as caps where he
+  reads none (R-931): to be counted, with how many plays it moves, at step 0 of 3.8.
 
 
 ### 42. A backline monk, told by his bar (R-698)
@@ -1451,6 +1485,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   (+4.9, +0.1 to +9.8), and three numbers and main-fight lines fell to too few to call.
   Not rebuilt: `npcpower.py bench` (57 monk-games moved from its backline kind to its smiting monk kind: rebuild it
   before the next full run, since the plays read it) and the forensics benchmark (its healers moved the same way).
+- **A Monk with no heal or prot skill seen and no healing in the match is a smite monk (R-925, amending R-698; 2026-11-30).** Where no Monk elite
+  was seen and the skills seen tell neither way, `monk_kind` now asks two things before it stops the reading: was any Healing Prayers, Protection
+  Prayers or Divine Favor skill seen on his bar, and does the replay hold a heal of his (`hl` rows with him as the actor). Neither: a smite monk.
+  Either: the reading stops as before (R-460), and no slot stands in. Found on cope v Men 8a3b4cf2 (20 October), the one match of 1,012 it bears on.
 
 ### 43. Monk casting efficiency (R-689, piece 4)
 - Monk casting efficiency (R-666 the first aspect; R-678 to R-680, R-687; against the same monk role, R-671) is one

@@ -96,7 +96,9 @@ energy, degen, execution; the last section says where every ruling no other page
   Lord no longer than the nearest split player's, and nearer to the split than to any group of two or more of the
   attackers' other players. Positions are read against the enemy's positions and aims, not alone (R-512).
 - A monk, when monks and damage are counted, is a backline monk only; a smiter and a ritualist healer count as damage
-  (R-457, R-699). A backline monk is told by his bar, never by his party slot (R-698).
+  (R-457, R-699). A backline monk is told by his bar, never by his party slot (R-698). A Monk with no heal or prot
+  skill seen on his bar and no healing in the match is a smite monk (R-925); any other bar that tells neither stops
+  the reading.
   *As built:* his elite tells: a Smiting Prayers elite (Word of Censure, Ray of Judgment) is a smite monk whatever
   else he carries, any other Monk elite a backline monk; where no Monk elite was seen, the skills seen.
 

@@ -202,8 +202,8 @@ class Match:
             for a in sorted(ps, key=lambda a: self.A[a].get("slot") or 0):
                 if cnt[names[a]] > 1 and not names[a].startswith(("Monk ", "Hammer")):
                     seen[names[a]] += 1; names[a] = f"{names[a]} {seen[names[a]]}"
-            if len(hammers) > 1:
-                for i, a in enumerate(sorted(hammers, key=lambda a: self.A[a].get("slot") or 0)): names[a] = "Hammer " + "AB"[i]
+            if len(hammers) > 1:      # Hammer A, Hammer B, and on by party slot: a third stopped the match (Apes v hdm 2e2e0505, three on Apes; found at round 1's Train batch)
+                for i, a in enumerate(sorted(hammers, key=lambda a: self.A[a].get("slot") or 0)): names[a] = "Hammer " + "ABCDEFGH"[i]
         return names
 
     def role(self, a):
