@@ -7,6 +7,7 @@ Every piece of advice the engine reads, tested on matches it never saw, sorted i
 ## How to read it
 
 - **A test**: in one kind of situation, the nearest cases of other matches say which call did best (the **advice**). The teams whose own call matched the advice are set against those whose call did not, by the change in their chance of winning (in **win points**, 0 to 100), read a set time later. The same situation is tested at two or three times: a call can pay at once and fade, or the reverse.
+- **Advice given (share of clear cases)**: in each case the engine looks at the nearest cases of other matches and advises the call that did best there; the percent is how often it gave each call, out of the cases where its advice was clear (a case with no clear winner gives none and is left out). "run a flag 96%" means it advised a flag run in 96 of every 100 such cases. **Matched the advice**: how many of those cases the team itself made the advised call.
 - **Price of a position**: the stand-in's (R-904), the price the cards and reports use. The win model's verdict is not shown: no run has read both prices since this page was made (a "Compare the two prices" run adds it).
 - **better** / **worse**: the 90% range of the difference lies wholly above 0 / wholly below 0 (model.md's definition). **worse** means teams that did what the advice said fared worse: the advice is looked into before anything is built on it.
 - **not enough matches** (Claude's cut-off, his to overrule): fewer than 30 cases on one side, so the engine gives no verdict at all; or a 90% range more than 8 win points wide which, at today's lean, would take more than 3 times today's counted matches to call.
@@ -16,7 +17,7 @@ Every piece of advice the engine reads, tested on matches it never saw, sorted i
 
 ## Better (18)
 
-| Situation | Result read | Advice | Matched the advice | Difference, win points (90% range) | Family |
+| Situation | Result read | Advice given (share of clear cases) | Matched the advice | Difference, win points (90% range) | Family |
 |---|---|---|---|---|---|
 | Their morale boost is 30 s away: run a flag, or send none? (leaving out the times our flag was only held at home) | 180 s later | run a flag 95%; send no flag 5% | 742 of 1,062 cases (521 matches) | +9.7 (+7.0 to +12.2) | The flag game |
 | Their morale boost is 30 s away: run a flag, or send none? | 180 s later | run a flag 95%; send no flag 5% | 891 of 1,217 cases (561 matches) | +7.8 (+5.7 to +10.3) | The flag game |
@@ -39,7 +40,7 @@ Every piece of advice the engine reads, tested on matches it never saw, sorted i
 
 ## Worse (4)
 
-| Situation | Result read | Advice | Matched the advice | Difference, win points (90% range) | Family |
+| Situation | Result read | Advice given (share of clear cases) | Matched the advice | Difference, win points (90% range) | Family |
 |---|---|---|---|---|---|
 | We are winning the main fight while our split is out: bring players back from the split, stay and kill, or run a flag as a backup? | 180 s later | bring players back from the split 67%; stay and kill 33% | 32 of 127 cases (101 matches) | -6.3 (-11.8 to -1.0) | The main fight while a split is out |
 | We are winning the main fight while our split is out: bring players back from the split, stay and kill, or run a flag as a backup? | 90 s later | bring players back from the split 69%; stay and kill 23%; run a flag as a backup 8% | 33 of 106 cases (91 matches) | -3.6 (-7.1 to -0.1) | The main fight while a split is out |
@@ -50,7 +51,7 @@ Every piece of advice the engine reads, tested on matches it never saw, sorted i
 
 Nearest to being called first.
 
-| Situation | Result read | Advice | Matched the advice | Difference, win points (90% range) | Lean so far | Matches to call (estimate) | Family |
+| Situation | Result read | Advice given (share of clear cases) | Matched the advice | Difference, win points (90% range) | Lean so far | Matches to call (estimate) | Family |
 |---|---|---|---|---|---|---|---|
 | We are losing the main fight while our split is out: send more on the split, bring players back from it, stay and fight, or fall back to our footmen? | 180 s later | send more on the split 57%; fall back to our footmen 19%; stay and fight 19%; ... | 79 of 317 cases | -4.4 (-9.1 to +0.02) | against the advice (-4.4) | about 1,000 (about today's count: the next batch may call it) | The main fight while a split is out |
 | Opening, from the gates: send a split, or all eight to the stand? | at 8:00 on the match clock | eight to the stand 51%; a split 49% | 132 of 270 cases | -4.1 (-8.2 to +0.1) | against the advice (-4.1) | about 1,100 (about today's count: the next batch may call it) | The opening |
@@ -79,7 +80,7 @@ Nearest to being called first.
 
 Nearest to being called first.
 
-| Situation | Result read | Advice | Matched the advice | Difference, win points (90% range) | Lean so far | Matches to call (estimate) | Family |
+| Situation | Result read | Advice given (share of clear cases) | Matched the advice | Difference, win points (90% range) | Lean so far | Matches to call (estimate) | Family |
 |---|---|---|---|---|---|---|---|
 | They send one player into our base: who meets him (nobody, a defender on his way, one defender, a monk or not, or one more than the split)? | 60 s later | one more than their split 32%; nobody coming 20%; one defender, not a monk 19%; ... | 29 of 142 cases | no verdict | - | at least 1,000 | Answering a split |
 | We are winning the main fight while our split is out: bring players back from the split, stay and kill, or run a flag as a backup? | 60 s later | bring players back from the split 70%; stay and kill 23%; run a flag as a backup 7% | 29 of 82 cases | no verdict | - | at least 1,000 | The main fight while a split is out |

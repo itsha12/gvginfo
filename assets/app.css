@@ -201,6 +201,14 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
 /* short cells stay on one line; only the last (notes) column wraps */
 .doc td:not(:last-child) { white-space: nowrap; }
 .doc td:last-child { min-width: 16rem; }
+/* a page marked "wrap" in knowledge/index.json: every cell wraps, the page takes the full width, the first column is the widest */
+.doc.wrap { max-width: none; }
+.doc.wrap td:not(:last-child) { white-space: normal; }
+.doc.wrap td:last-child { min-width: 0; }
+.doc.wrap th { white-space: normal; }
+.doc.wrap td:first-child { min-width: 18rem; }
+.doc.wrap td { min-width: 6rem; }
+.doc.wrap td:nth-child(3) { min-width: 11rem; }
 .doc code { font-family: var(--mono); font-size: .86em; background: var(--bg-2); padding: .05rem .3rem; }
 .doc pre { background: var(--bg-2); padding: 1rem; overflow-x: auto; border: 1px solid var(--line); }
 .doc .tested { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: .35rem .7rem; }

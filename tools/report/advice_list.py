@@ -170,6 +170,7 @@ def render():
          "- **A test**: in one kind of situation, the nearest cases of other matches say which call did best (the **advice**). The teams whose own call "
          "matched the advice are set against those whose call did not, by the change in their chance of winning (in **win points**, 0 to 100), read a "
          "set time later. The same situation is tested at two or three times: a call can pay at once and fade, or the reverse.",
+         "- **Advice given (share of clear cases)**: in each case the engine looks at the nearest cases of other matches and advises the call that did best there; the percent is how often it gave each call, out of the cases where its advice was clear (a case with no clear winner gives none and is left out). \"run a flag 96%\" means it advised a flag run in 96 of every 100 such cases. **Matched the advice**: how many of those cases the team itself made the advised call.",
          "- **Price of a position**: the stand-in's (R-904), the price the cards and reports use. "
          + ("The win model's verdict is shown beside it, from " + msrc + "." if mv else
             "The win model's verdict is not shown: no run has read both prices since this page was made (a \"Compare the two prices\" run adds it)."),
@@ -205,7 +206,7 @@ def render():
         if not R: L += ["None.", ""]; continue
         if g in ("better", "worse"):
             R.sort(key=lambda r: -abs(r["t"]["v"]["effect"]))
-            L += ["| Situation | Result read | Advice | Matched the advice | Difference, win points (90% range) |" + (" On the win model's prices |" if mcol else "") + " Family |",
+            L += ["| Situation | Result read | Advice given (share of clear cases) | Matched the advice | Difference, win points (90% range) |" + (" On the win model's prices |" if mcol else "") + " Family |",
                   "|---|---|---|---|---|" + ("---|" if mcol else "") + "---|"]
             for r in R:
                 t = r["t"]
@@ -214,7 +215,7 @@ def render():
         else:
             R.sort(key=lambda r: r["est"])
             L += ["Nearest to being called first.", "",
-                  "| Situation | Result read | Advice | Matched the advice | Difference, win points (90% range) | Lean so far | Matches to call (estimate) |"
+                  "| Situation | Result read | Advice given (share of clear cases) | Matched the advice | Difference, win points (90% range) | Lean so far | Matches to call (estimate) |"
                   + (" On the win model's prices |" if mcol else "") + " Family |",
                   "|---|---|---|---|---|---|---|" + ("---|" if mcol else "") + "---|"]
             for r in R:
@@ -230,7 +231,7 @@ def render():
     with open(OUT, "w", encoding="utf-8", newline="\n") as f: f.write("\n".join(L) + "\n")
     idx = _load(INDEX) or []
     if not any(x.get("id") == "advice" for x in idx):
-        idx.append({"id": "advice", "title": "The advice list", "file": "advice.md", "group": "Structure", "tab": "model"})
+        idx.append({"id": "advice", "title": "The advice list", "file": "advice.md", "group": "Structure", "tab": "model", "wrap": True})
         with open(INDEX, "w", encoding="utf-8", newline="\n") as f: json.dump(idx, f, indent=1, ensure_ascii=False)
     return count, rows
 
