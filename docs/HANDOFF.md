@@ -39,6 +39,22 @@ removal are filed (R-960, R-961) and built.
 - **Settled: the match for the price's walk-through is Men v HC** ("Yes, that match looks good", 1 December): MAT
   21 November, Imperial Isle, 28:14, HC won on Lord damage,
   https://gvg.report/report/fab6db23-d17f-5f25-a3ad-21d104f56939#map. Nothing waits on him here.
+- **First results of the logic pass (a Fable chat, his "Can you start the work?", 1 December; stored data, nothing
+  pushed).** MBP v Crew 18:46: the runners are not down flags (flag lead -0.53 against -0.69 for those who held off;
+  plain results equal); the 3.3-point gap is the adjustment for the two groups starting 12 points apart. Across all
+  1,011 matches: the two teams' chances fail to add to 100 by 3+ points in 8% of readings; 3.2% of 5 s steps jump 8+
+  points, a fifth of them undone within 15 s. Three questions for him (Men v HC, link above):
+  - **5. A first boost:** at 3:00 the win model jumps 28 points the moment it lands (morale gap +30 to -50), while
+    the stand is worth 5 and the flag lead 2. Is a first boost in an even game worth that much, and should the
+    chance move before it lands (as the stand is taken)? Recommended: far less, moving as the stand is taken.
+  - **6. A death undone by a quick res:** priced as a full death until the res, then taken back 5 to 10 s later
+    (0:50, 6:25, 12:15). Does a death hard-ressed within 10 s cost more than its death penalty (the res spent, the
+    seconds down)? Recommended: a little more, the res skill's recharge and the seconds a player is down.
+  - **7. Who was ahead at 25:00:** the win model holds Men at 70 to 80% from 13:30 to 26:10 on HC's death penalty
+    alone, then drops to 9% in 25 s (26:10 to 26:35) as HC's split and Lord damage tell. How much is death penalty
+    worth against a team that splits and plays for Lord damage? Recommended: his read of 25:00 on the replay first.
+  For Reading: the rule checks still missing across all matches (the boost jump, deaths undone by a res, lag at a
+  collapse) and why the stand reads "nobody holds it" from 0:00 to 4:50 of Men v HC though HC is boosted at 3:00.
 - **For Reading, part of the price review (his "Sounds good", 1 December, to a Fable chat):** a logic pass on the
   price. Part 1, without him: both prices (`winmodel-series` and the stand-in) tested against symmetry (an equal
   trade, such as both teams running at once, nets to about zero), strength never moving the chance inside a game,
