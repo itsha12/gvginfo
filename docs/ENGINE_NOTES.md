@@ -1142,6 +1142,23 @@ index pointing here. Read the section for a reading before changing it, and keep
   fits and the predictions are the same; no reading reads the frame). NOT RUN: no Python on his machine; `nodes.py` is a measurement module, so
   the prepared data is built again by the batch's own shard jobs, as it was for the second fix.
 
+- **The fourth Train batch's stop in `part` (46665843331; 2026-12-01) and its fix (branch `batch-henchman-values`).** `prepare` passed, so
+  both memory fixes held. `learning.s_eventlayer` then stopped on the analysis of DUM v EDGE 9deed29a (2026-11-29,
+  https://gvg.report/report/9deed29a-3c7e-514a-aea4-5c8ea14343e5), a game in which a team fields a henchman: `fights.engagements` asks for the
+  numbers where the losing side's first death fell, and that player has no position 3 s before it. The root is not that line. The batches list
+  holds every stored game from the counting line on, henchman games among them (35 of the 475 trained before, 64 of the 636 this batch adds:
+  1,111 listed, 1,012 without them); the fits leave them out (`integrity.usable`) and every replay pool leaves them out (`common.replay_index`),
+  so no shard, no `read` job and no step of the read of fetched matches analyses one. The event-layer values (what an enchantment and a hex are
+  worth, each role's usual damage) were measured on the batches list as it stands, so that section alone analysed henchman games, and measured
+  them into `data/benchmarks/eventlayer_values.json` against R-477 ("out of every benchmark built from replays"). Fixed in `learning.py` (the
+  report layer, in no cache key): the values and the measures page leave henchman games out. No play or moment of any match changes; the values
+  file no longer holds the 35 old henchman games, so the execution records read from it at the next read of the plays may differ by that much
+  beside the 491 new matches (R-926). Nothing was added to `fights.engagements`: no run analyses a henchman game now (R-476: the engine is not
+  changed for them). The read of fetched matches now reads what a batch takes in, henchman games too, each through the steps a batch runs on
+  it: `rows` and the new step `table` (the win model's table, which the `tables` jobs build for every listed game) for a henchman game, every
+  step and `table` for the others. Checked on main's engine with the read as it was (46672357028, the 99 henchman games by id): the analysis
+  stops on 9deed29a alone; `rows` passes on all 99 (five others stop in the plays' read, which no run does on them).
+
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
   (`data/maps/index.json`, `outline/<map id>.json`, `auto/<map id>.json`); Denning's labels (points, areas, routes) are

@@ -2,7 +2,7 @@
 
 Round 1's Train batch (46565425221) was the first thing to read the 491 matches fetched for it, and six of them stopped the engine: nothing was
 committed and an 80-minute run was lost. `Match()` alone found one of the six; the others stopped later in the read. This reads every stored replay
-that the next batch would take in (stored, played from the counting line on, no henchman, not yet in data/model/counted.json), each through every
+that the next batch would take in (stored, played from the counting line on, not yet in data/model/counted.json), each through every
 step of a batch that reads one match by itself, and names every match that stops, with the step and the error. Nothing is taken in, nothing is
 written to the repository, no play is counted: a match read here is still read by no run (R-901).
 
@@ -11,8 +11,13 @@ The steps, in a batch's own order, each tried even when an earlier one stopped (
               (the `read` jobs of the workflow: `moments.py all`)
   analysis    analyze.analyze (the `shard` jobs: cache.py shard)
   rows        the deaths model's rows (the same jobs)
+  table       the win model's table (the `tables` jobs: cache.py shard_tables), built here without the fight-state predictions
   eventlayer  the event-layer records (the same jobs)
   pressure    the forensics a pressure report reads from the replay (the `reports` job: cases.py pressure), with no spike handed to it
+A game in which a team fields a henchman (R-477) is taken in by a batch like any other (batch.py add) and left out of the fits and of every
+replay pool; a batch still builds its rows and its table (cache.py warm, the `tables` jobs), so those two steps are read for it and no other.
+(The fourth batch of round 1, 46665843331, stopped on the analysis of one: the event-layer values were measured on the batches' list, henchman
+games among them, and this read had left those games out as the replay pools do.)
 What it does not read, because it is not one match's own: the fight-state predictions and the win-model tables (`tables`), `prepare`, `part`,
 `finish` and the reports on the whole plays file. Their memory and their time grow with the number of matches and are seen only in a batch.
 
@@ -33,15 +38,17 @@ import collections, glob, json, os, sys, traceback
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E = os.path.join(REPO, "tools", "replay_analysis")
 sys.path.insert(0, E)
-STEPS = ("read", "analysis", "rows", "eventlayer", "pressure")
+STEPS = ("read", "analysis", "rows", "table", "eventlayer", "pressure")
+HENCH_STEPS = ("rows", "table")          # what a batch builds for a game with a henchman
 
 
 def fetched_ids():
-    """The stored replays the next batch would take in and a run would then count: not yet taken in, from the counting line on, no henchman."""
+    """The stored replays the next batch would take in (batch.py add): not yet taken in, from the counting line on, the games with a henchman among
+    them (read through HENCH_STEPS only)."""
     import common
     idx = common.replay_index(all_dates=True)
-    hench, taken = common.henchman_games(), common.taken_in()
-    return sorted(k for k, v in idx.items() if k not in taken and k not in hench and str(v.get("date", ""))[:10] >= common.TRAIN_FROM)
+    taken = common.taken_in()
+    return sorted(k for k, v in idx.items() if k not in taken and str(v.get("date", ""))[:10] >= common.TRAIN_FROM)
 
 
 def named_ids(words):
@@ -79,6 +86,11 @@ def _step_rows(rid):
     for node in nodes.FITTED + ["deaths_all"]: nodes._build_rows(node, rid)
 
 
+def _step_table(rid):
+    import model
+    model.match_table(rid, keep=False)
+
+
 def _step_eventlayer(rid):
     import eventlayer
     eventlayer.build(rid)
@@ -92,8 +104,9 @@ def _step_pressure(rid):
 def one(rid):
     """One match through every step. Returns (id, has a hall, {step: [error, where]}). BaseException: a step that stops by design (`SystemExit`,
     R-460) is a stop of this match like any other."""
+    import common
     bad, hall = {}, True
-    for name in STEPS:
+    for name in (HENCH_STEPS if rid in common.henchman_games() else STEPS):
         if not hall and name != "analysis": continue          # a hall the engine does not read: only the analysis is built for it
         try:
             r = globals()["_step_" + name](rid)
