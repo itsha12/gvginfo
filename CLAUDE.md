@@ -299,6 +299,7 @@ The full rules, with how each reading is built and the games it is tested agains
 - Denning runs the lanes as Claude Code sessions in the desktop app, from the local clone of this repository. One
   coordinator session starts the lane sessions, sends them his words and tracks what waits on him; each lane session
   works in its own git worktree. The repository is already checked out: skip "attach my repo ... clone it".
+  Who does what, what runs at once and how a job is tested against the goal: `docs/WORKFLOW.md`.
 - Saved means on GitHub. Before a commit or branch is named in HANDOFF.md, OPUS.md or to Denning, push it and confirm
   with `git ls-remote origin <branch>` that GitHub holds that commit. Work only in a session's workspace is not saved.
 - A workflow's result (a Train batch, a trial) is read from GitHub, never assumed; a failed run is said as failed.

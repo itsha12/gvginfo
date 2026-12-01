@@ -1,0 +1,51 @@
+# How the work is run (Claude Code)
+
+Replaced in place, not appended. Read by the coordinator at every start and by a lane session when it is unsure
+whose a job is. The plan itself is `docs/PLAN.md`; the state is `docs/HANDOFF.md`; Opus's notes are `docs/OPUS.md`.
+
+## The goal, and the test every job passes
+- The match report is the output (R-897). A job names the part of a report it adds to or corrects, and the row of
+  the coverage grid (`docs/PLAN.md` 12) it fills; a job that names neither is not started (PLAN 1, R-899).
+- A job is on the round's list that Denning approved, or it is put to him first. Nothing is built because it is
+  "in front of" a session: that is how weeks went into the flag cards while execution was never asked about.
+
+## Who does what
+| Session | Model | Lane and files | What it does |
+|---|---|---|---|
+| Coordinator (one, pinned) | Opus | none but this file, CLAUDE.md's Claude Code section and HANDOFF's "Open for Denning" | Talks with Denning, starts and briefs the lane sessions, sends them his words, checks their work on GitHub, keeps one list of what waits on him |
+| Reading | Fable | measurement modules (`moments.py`, `jobs.py`, `execution.py`, ...) | The only lane that can move a play; rulings filed; HANDOFF rewritten; the checkpoint (trial, merge, Train batch) |
+| Sentences | Fable | `cases.py` | Only when it has work that does not wait on Reading: a second Fable session spends the allowance twice as fast (PLAN 3) |
+| Report | Opus | `tools/report/`, `assets/`, `index.html` | The match report page, the exporter |
+| Background | Opus | workflows, `docs/opus/` | Fetching, reading a trial or batch and its run report, the five reports, the readability test (a fresh reader), drafts and specifications |
+
+Rule of thumb: what can move a play, or changes what the engine believes, is Fable's. Machines, pages, reading
+output, drafts and coordination are Opus's. A specification Opus drafts is checked against the data by Fable before
+anything is built on it (round 2's draft was built on one replay).
+
+## What runs at once
+- At most one Fable session builds at a time, beside any number of Opus sessions on other files. Sentences runs
+  beside Reading only when its list holds work of its own.
+- Each lane session has its own worktree and branch (PLAN 3); documents-only commits go to main after a fetch.
+- One item, one session: the coordinator gives each item on the list to one lane (the pressure fix was built twice
+  on 30 November, on `round1-fix` and `batch-pressure-memory`).
+- A GitHub run (trial about 17 min, Train batch 80 min or more) is started, then the session ends its turn; it does
+  not wait inside the run. Never two Train batches queued. Its result is read from GitHub.
+- Serial by nature: the checkpoint (trial, merge, batch), then Opus's read and the five reports, then his marks.
+
+## Sessions, not chats
+- A lane session lasts a round: it is not replaced at every handoff (that cost 10 to 25 minutes of setup each
+  time). It compacts by itself when long. At a round's end the coordinator archives the lane sessions and starts
+  fresh ones from HANDOFF.md.
+- The repository is already checked out: no session attaches or clones it.
+- HANDOFF.md holds one "Next" line per lane, so a new session needs no other brief.
+
+## Saved, and what waits on Denning
+- Saved means on GitHub, confirmed with `git ls-remote` (CLAUDE.md). A session ends every turn with what is on
+  GitHub, what is running, and every question for him set out in full (R-329), also written under HANDOFF's "Open
+  for Denning".
+- The coordinator brings him only GvG questions, in plain words, numbered, each with a recommendation; technical
+  choices are Claude's (R-899) and listed under "Decided by Claude this round".
+
+## Names
+- In the repository he is Denning only: no other name in any file, note, commit message or branch. Commits from
+  the local clone are made as "Claude <noreply@anthropic.com>".
