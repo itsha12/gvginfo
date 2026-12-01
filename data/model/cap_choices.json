@@ -4,49 +4,49 @@
   "spike_killable_diff": {
    "max_points": null,
    "log_loss": {
-    "none": 0.3957,
-    "10": 0.3983,
-    "15": 0.3977,
-    "20": 0.3966,
-    "25": 0.3955
+    "none": 0.3611,
+    "10": 0.3606,
+    "15": 0.3607,
+    "20": 0.3609,
+    "25": 0.3611
    },
-   "matches": 440,
+   "matches": 1009,
    "verdict": "no cap (no option beat it on unseen matches)"
   }
  },
  "pairs": {
-  "block": true,
+  "block": false,
   "log_loss": {
-   "allowed": 0.3957,
-   "blocked": 0.3933
+   "allowed": 0.3611,
+   "blocked": 0.3611
   },
-  "matches": 440,
+  "matches": 1009,
   "pairs": [
    "morale_diff with map_flag_run, map_pit_to_stand, map_bases_apart",
    "morale_total with map_flag_run, map_pit_to_stand, map_bases_apart"
   ],
-  "verdict": "blocked (it predicts unseen matches better)"
+  "verdict": "allowed (blocking didn't predict unseen matches better)"
  },
  "steady_pairs": {
   "pairs": [
    [
-    "map_bases_apart",
+    "lord_health_diff",
+    "morale_diff"
+   ],
+   [
+    "lord_damage_diff",
     "morale_diff"
    ]
   ],
   "halves": [
    [
     [
-     "map_bases_apart",
-     "morale_diff"
+     "lord_exposed_diff",
+     "map_bases_apart"
     ],
     [
-     "archers_diff",
-     "spike_killable_diff"
-    ],
-    [
-     "flux_minion_apocalypse",
-     "morale_diff"
+     "lord_exposed_diff",
+     "map_flag_run"
     ],
     [
      "lord_dps_enemy",
@@ -54,37 +54,29 @@
     ],
     [
      "lord_dps_own",
+     "spike_killable_diff"
+    ],
+    [
+     "lord_health_diff",
+     "morale_diff"
+    ],
+    [
+     "lord_damage_diff",
+     "morale_diff"
+    ],
+    [
+     "map_bases_apart",
+     "spike_killable_diff"
+    ],
+    [
+     "flux_minion_apocalypse",
      "lord_exposed_diff"
-    ],
-    [
-     "lord_dps_enemy",
-     "lord_exposed_diff"
-    ],
-    [
-     "archers_diff",
-     "lord_dps_enemy"
-    ],
-    [
-     "archers_diff",
-     "lord_dps_own"
     ]
    ],
    [
     [
      "footmen_lost_diff",
-     "map_pit_to_stand"
-    ],
-    [
-     "footmen_lost_diff",
      "map_bases_apart"
-    ],
-    [
-     "knights_diff",
-     "map_flag_run"
-    ],
-    [
-     "map_bases_apart",
-     "morale_diff"
     ],
     [
      "lord_damage_diff",
@@ -95,18 +87,30 @@
      "morale_diff"
     ],
     [
-     "map_pit_to_stand",
+     "archers_diff",
+     "lord_damage_diff"
+    ],
+    [
+     "bodyguard_diff",
+     "lord_damage_diff"
+    ],
+    [
+     "minute",
      "morale_diff"
     ],
     [
-     "footmen_lost_diff",
-     "map_flag_run"
+     "flux_minion_apocalypse",
+     "footmen_lost_diff"
+    ],
+    [
+     "map_pit_to_stand",
+     "morale_diff"
     ]
    ]
   ],
   "matches": [
-   221,
-   219
+   526,
+   483
   ],
   "screened": 8
  }

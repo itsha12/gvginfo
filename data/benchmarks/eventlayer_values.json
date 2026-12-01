@@ -1,615 +1,118 @@
 {
  "about": "eventlayer.values(): measured from the cached event-layer records of every trained match. enchantments: recorded output (damage + healing + prevented) per second of uptime, plus the drop in the bearer's output (damage + healing per second) in the 10 s after it was stripped against the 10 s before, less the same change for its allies of the same class (5+ strips); hexes: recorded damage per second of uptime plus the drop in the hexed player's output (damage + healing per second) while it was on, against the same length before and after, less the same change for its allies of the same class over the same seconds (5+ cases); roles: median damage per second on enemy players per player per fight.",
- "matches": 475,
+ "matches": 1012,
  "enchantments": {
-  "Magnetic Surge": {
-   "per_s": 4.24,
-   "direct_per_s": 4.24,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 370
+  "Grenth's Aura": {
+   "per_s": 20.08,
+   "direct_per_s": 10.44,
+   "strip_output_drop_per_s": 9.64,
+   "strips": 83,
+   "uptime_s": 29121
   },
-  "Eremite's Zeal": {
-   "per_s": 7.22,
+  "Auspicious Incantation": {
+   "per_s": 0.55,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 7.22,
-   "strips": 45,
-   "uptime_s": 8119
+   "strip_output_drop_per_s": 0.55,
+   "strips": 58,
+   "uptime_s": 10150
   },
-  "Healing Breeze": {
-   "per_s": 10.95,
-   "direct_per_s": 7.01,
-   "strip_output_drop_per_s": 3.94,
-   "strips": 126,
-   "uptime_s": 36836
-  },
-  "Judge's Insight": {
-   "per_s": 9.96,
-   "direct_per_s": 0.38,
-   "strip_output_drop_per_s": 9.58,
-   "strips": 19,
-   "uptime_s": 5800
-  },
-  "Enchanted Haste": {
-   "per_s": 5.39,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 5.39,
-   "strips": 56,
-   "uptime_s": 13647
-  },
-  "Balthazar's Rage": {
-   "per_s": 1.98,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 1.98,
-   "strips": 48,
-   "uptime_s": 14034
-  },
-  "Armor of Mist": {
-   "per_s": 11.03,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 11.03,
-   "strips": 55,
-   "uptime_s": 20578
-  },
-  "Conviction": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 311
-  },
-  "Pensive Guardian": {
-   "per_s": 4.49,
-   "direct_per_s": 4.49,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 4,
-   "uptime_s": 438
-  },
-  "Blood Renewal": {
-   "per_s": 11.49,
-   "direct_per_s": 11.49,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 454
-  },
-  "Balthazar's Aura": {
-   "per_s": 23.66,
-   "direct_per_s": 15.02,
-   "strip_output_drop_per_s": 8.64,
-   "strips": 22,
-   "uptime_s": 4456
-  },
-  "Way of Perfection": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 258
-  },
-  "Peace and Harmony": {
-   "per_s": 1.0,
-   "direct_per_s": 1.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 3,
-   "uptime_s": 1052
-  },
-  "Intimidating Aura": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 3,
-   "uptime_s": 673
-  },
-  "Shield Guardian": {
-   "per_s": 7.21,
-   "direct_per_s": 4.59,
-   "strip_output_drop_per_s": 2.63,
-   "strips": 1642,
-   "uptime_s": 435093
-  },
-  "Magnetic Aura": {
-   "per_s": 5.39,
-   "direct_per_s": 3.26,
-   "strip_output_drop_per_s": 2.13,
-   "strips": 6,
-   "uptime_s": 1441
-  },
-  "Conjure Lightning": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 529
-  },
-  "Reverse Hex": {
-   "per_s": 3.15,
-   "direct_per_s": 3.77,
-   "strip_output_drop_per_s": -0.61,
-   "strips": 68,
-   "uptime_s": 8070
-  },
-  "Way of the Master": {
-   "per_s": 3.46,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 3.46,
-   "strips": 28,
-   "uptime_s": 4886
-  },
-  "Water Attunement": {
-   "per_s": 4.43,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 4.43,
-   "strips": 84,
-   "uptime_s": 46716
-  },
-  "Harriers Grasp": {
-   "per_s": 1.19,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 1.19,
-   "strips": 1846,
-   "uptime_s": 500709
-  },
-  "Aura of Displacement": {
-   "per_s": -2.24,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": -2.24,
-   "strips": 16,
-   "uptime_s": 2152
-  },
-  "Jaundiced Gaze": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 49
-  },
-  "Grenth's Fingers": {
-   "per_s": 2.27,
-   "direct_per_s": 2.27,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 131
-  },
-  "Spotless Mind": {
-   "per_s": 11.7,
-   "direct_per_s": 1.68,
-   "strip_output_drop_per_s": 10.03,
-   "strips": 12,
-   "uptime_s": 2466
-  },
-  "Fleeting Stability": {
-   "per_s": 2.29,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 2.29,
-   "strips": 352,
-   "uptime_s": 94840
-  },
-  "Air Attunement": {
-   "per_s": 7.09,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 7.09,
-   "strips": 292,
-   "uptime_s": 251339
-  },
-  "Healer's Covenant": {
-   "per_s": 7.7,
-   "direct_per_s": 0.07,
-   "strip_output_drop_per_s": 7.63,
-   "strips": 76,
-   "uptime_s": 26924
-  },
-  "Spotless Soul": {
-   "per_s": 7.82,
-   "direct_per_s": 1.68,
-   "strip_output_drop_per_s": 6.14,
-   "strips": 36,
-   "uptime_s": 7981
-  },
-  "Elemental Attunement": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 2,
-   "uptime_s": 2315
-  },
-  "Order of Apostasy": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 486
-  },
-  "Rending Aura": {
-   "per_s": 5.27,
-   "direct_per_s": 3.19,
-   "strip_output_drop_per_s": 2.09,
-   "strips": 167,
-   "uptime_s": 39158
-  },
-  "Earth Attunement": {
-   "per_s": 10.37,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 10.37,
-   "strips": 10,
-   "uptime_s": 4251
-  },
-  "Shield of Deflection": {
-   "per_s": 6.54,
-   "direct_per_s": 7.99,
-   "strip_output_drop_per_s": -1.44,
-   "strips": 24,
-   "uptime_s": 2016
-  },
-  "Dark Fury": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 120
+  "Life Sheath": {
+   "per_s": 19.98,
+   "direct_per_s": 19.07,
+   "strip_output_drop_per_s": 0.91,
+   "strips": 2398,
+   "uptime_s": 214195
   },
   "Meditation": {
    "per_s": 0.0,
    "direct_per_s": 0.0,
    "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 1536
+   "strips": 2,
+   "uptime_s": 4657
   },
-  "Fire Attunement": {
-   "per_s": 7.33,
+  "Judge's Intervention": {
+   "per_s": 0.48,
+   "direct_per_s": 0.48,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 213
+  },
+  "Rending Aura": {
+   "per_s": 6.33,
+   "direct_per_s": 3.23,
+   "strip_output_drop_per_s": 3.1,
+   "strips": 541,
+   "uptime_s": 116111
+  },
+  "Aura of Thorns": {
+   "per_s": -0.31,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 7.33,
-   "strips": 163,
-   "uptime_s": 130270
+   "strip_output_drop_per_s": -0.31,
+   "strips": 66,
+   "uptime_s": 14303
   },
-  "Vigorous Spirit": {
-   "per_s": 7.02,
-   "direct_per_s": 4.79,
-   "strip_output_drop_per_s": 2.24,
-   "strips": 1172,
-   "uptime_s": 399473
-  },
-  "Patient Spirit": {
-   "per_s": 55.41,
-   "direct_per_s": 52.29,
-   "strip_output_drop_per_s": 3.11,
-   "strips": 2191,
-   "uptime_s": 87504
-  },
-  "Reversal of Damage": {
-   "per_s": 8.51,
-   "direct_per_s": 9.62,
-   "strip_output_drop_per_s": -1.11,
-   "strips": 75,
-   "uptime_s": 6312
-  },
-  "Guardian": {
-   "per_s": 11.27,
-   "direct_per_s": 9.34,
-   "strip_output_drop_per_s": 1.93,
-   "strips": 3187,
-   "uptime_s": 298025
-  },
-  "Mystic Corruption": {
-   "per_s": 2.04,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 2.04,
-   "strips": 471,
-   "uptime_s": 80300
-  },
-  "Auspicious Incantation": {
-   "per_s": -0.47,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": -0.47,
-   "strips": 36,
-   "uptime_s": 6062
+  "Flame Djinn's Haste": {
+   "per_s": 8.47,
+   "direct_per_s": 0.9,
+   "strip_output_drop_per_s": 7.57,
+   "strips": 310,
+   "uptime_s": 89011
   },
   "Mystic Vigor": {
    "per_s": 0.0,
    "direct_per_s": 0.0,
    "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 947
+   "strips": 3,
+   "uptime_s": 1412
   },
-  "Shield of Regeneration": {
-   "per_s": 10.83,
-   "direct_per_s": 11.31,
-   "strip_output_drop_per_s": -0.48,
-   "strips": 48,
-   "uptime_s": 8391
-  },
-  "Dwayna's Sorrow": {
-   "per_s": 5.72,
-   "direct_per_s": 5.72,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 316
-  },
-  "Holy Veil": {
-   "per_s": 21.14,
-   "direct_per_s": 0.89,
-   "strip_output_drop_per_s": 20.24,
-   "strips": 9,
-   "uptime_s": 2700
-  },
-  "Healing Seed": {
-   "per_s": 2.21,
-   "direct_per_s": 2.21,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 229
-  },
-  "Aura of Faith": {
-   "per_s": 41.63,
-   "direct_per_s": 41.06,
-   "strip_output_drop_per_s": 0.58,
-   "strips": 792,
-   "uptime_s": 26693
-  },
-  "Shield of Absorption": {
-   "per_s": 12.57,
-   "direct_per_s": 14.36,
-   "strip_output_drop_per_s": -1.8,
-   "strips": 97,
-   "uptime_s": 8540
-  },
-  "Zealous Renewal": {
-   "per_s": 4.3,
-   "direct_per_s": 0.08,
-   "strip_output_drop_per_s": 4.22,
-   "strips": 41,
-   "uptime_s": 11734
-  },
-  "Armor of Sanctity": {
-   "per_s": 0.02,
-   "direct_per_s": 0.02,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 4,
-   "uptime_s": 1659
-  },
-  "Judge's Intervention": {
-   "per_s": 0.56,
-   "direct_per_s": 0.56,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 183
-  },
-  "Conjure Frost": {
-   "per_s": 14.43,
+  "Conjure Flame": {
+   "per_s": 5.48,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 14.43,
-   "strips": 12,
-   "uptime_s": 2510
+   "strip_output_drop_per_s": 5.48,
+   "strips": 30,
+   "uptime_s": 10905
   },
-  "Mirage Cloak": {
-   "per_s": 3.99,
-   "direct_per_s": 2.78,
-   "strip_output_drop_per_s": 1.21,
-   "strips": 163,
-   "uptime_s": 41770
+  "Mark of Protection": {
+   "per_s": 17.56,
+   "direct_per_s": 9.16,
+   "strip_output_drop_per_s": 8.4,
+   "strips": 27,
+   "uptime_s": 1932
   },
-  "Divine Spirit": {
-   "per_s": 20.65,
-   "direct_per_s": 0.9,
-   "strip_output_drop_per_s": 19.75,
-   "strips": 8,
-   "uptime_s": 1176
-  },
-  "Air of Enchantment": {
-   "per_s": 1.88,
-   "direct_per_s": 1.51,
-   "strip_output_drop_per_s": 0.37,
-   "strips": 16,
-   "uptime_s": 3186
-  },
-  "Life Sheath": {
-   "per_s": 18.13,
-   "direct_per_s": 18.45,
-   "strip_output_drop_per_s": -0.32,
-   "strips": 958,
-   "uptime_s": 84513
-  },
-  "Staggering Force": {
-   "per_s": 0.28,
-   "direct_per_s": 0.28,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 476
-  },
-  "Lyssa's Haste": {
-   "per_s": 6.08,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 6.08,
-   "strips": 39,
-   "uptime_s": 20770
-  },
-  "Dust Cloak": {
-   "per_s": 6.22,
-   "direct_per_s": 4.03,
-   "strip_output_drop_per_s": 2.19,
-   "strips": 16,
-   "uptime_s": 2071
+  "Spotless Mind": {
+   "per_s": 8.49,
+   "direct_per_s": 1.78,
+   "strip_output_drop_per_s": 6.71,
+   "strips": 103,
+   "uptime_s": 15904
   },
   "Supportive Spirit": {
-   "per_s": -2.14,
-   "direct_per_s": 1.12,
-   "strip_output_drop_per_s": -3.26,
-   "strips": 9,
-   "uptime_s": 1656
+   "per_s": 2.11,
+   "direct_per_s": 1.01,
+   "strip_output_drop_per_s": 1.1,
+   "strips": 40,
+   "uptime_s": 7762
   },
-  "Aura of Thorns": {
-   "per_s": 2.0,
+  "Harrier's Haste": {
+   "per_s": 1.66,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 2.0,
-   "strips": 26,
-   "uptime_s": 5984
+   "strip_output_drop_per_s": 1.66,
+   "strips": 2320,
+   "uptime_s": 473582
   },
-  "Shielding Hands": {
-   "per_s": 14.07,
-   "direct_per_s": 11.84,
-   "strip_output_drop_per_s": 2.23,
-   "strips": 2265,
-   "uptime_s": 179853
-  },
-  "Master of Magic": {
-   "per_s": 0.0,
+  "Whirling Charge": {
+   "per_s": 2.44,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 2,
-   "uptime_s": 121
-  },
-  "Windborne Speed": {
-   "per_s": 3.88,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 3.88,
-   "strips": 341,
-   "uptime_s": 97283
-  },
-  "Heart of Holy Flame": {
-   "per_s": 7.7,
-   "direct_per_s": 4.15,
-   "strip_output_drop_per_s": 3.55,
-   "strips": 68,
-   "uptime_s": 15398
-  },
-  "Sight Beyond Sight": {
-   "per_s": 0.17,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.17,
-   "strips": 6,
-   "uptime_s": 2531
-  },
-  "Illusion of Haste": {
-   "per_s": 0.74,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.74,
-   "strips": 43,
-   "uptime_s": 2977
-  },
-  "Storm Djinn's Haste": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 176
-  },
-  "Awaken the Blood": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 296
-  },
-  "Swirling Aura": {
-   "per_s": 8.86,
-   "direct_per_s": 3.39,
-   "strip_output_drop_per_s": 5.47,
-   "strips": 103,
-   "uptime_s": 25346
+   "strip_output_drop_per_s": 2.44,
+   "strips": 342,
+   "uptime_s": 80347
   },
   "Aura of Stability": {
-   "per_s": 3.85,
-   "direct_per_s": 2.5,
-   "strip_output_drop_per_s": 1.35,
-   "strips": 1173,
-   "uptime_s": 144580
-  },
-  "Divine Intervention": {
-   "per_s": 5.05,
-   "direct_per_s": 5.05,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 3,
-   "uptime_s": 434
-  },
-  "Verata's Aura": {
-   "per_s": -1.4,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": -1.4,
-   "strips": 5,
-   "uptime_s": 1025
-  },
-  "Contagion": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 2,
-   "uptime_s": 493
-  },
-  "Arcane Echo": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 2,
-   "uptime_s": 309
-  },
-  "Double Dragon": {
-   "per_s": 23.7,
-   "direct_per_s": 18.18,
-   "strip_output_drop_per_s": 5.52,
-   "strips": 46,
-   "uptime_s": 6716
-  },
-  "Protective Spirit": {
-   "per_s": 3.66,
-   "direct_per_s": 0.45,
-   "strip_output_drop_per_s": 3.21,
-   "strips": 686,
-   "uptime_s": 115304
-  },
-  "Veil of Thorns": {
-   "per_s": 1.45,
-   "direct_per_s": 1.45,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 3,
-   "uptime_s": 1120
-  },
-  "Watchful Intervention": {
-   "per_s": 4.03,
-   "direct_per_s": 1.48,
-   "strip_output_drop_per_s": 2.55,
-   "strips": 31,
-   "uptime_s": 10563
-  },
-  "Spirit Bond": {
-   "per_s": 18.02,
-   "direct_per_s": 11.43,
-   "strip_output_drop_per_s": 6.59,
-   "strips": 1281,
-   "uptime_s": 105116
-  },
-  "Featherfoot Grace": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 1339
-  },
-  "Gust": {
-   "per_s": 5.31,
-   "direct_per_s": 1.54,
-   "strip_output_drop_per_s": 3.77,
-   "strips": 49,
-   "uptime_s": 4999
-  },
-  "Aura of Restoration": {
-   "per_s": 9.51,
-   "direct_per_s": 1.48,
-   "strip_output_drop_per_s": 8.03,
-   "strips": 777,
-   "uptime_s": 364989
-  },
-  "Attackers Insight": {
-   "per_s": 4.11,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 4.11,
-   "strips": 16,
-   "uptime_s": 5947
-  },
-  "Flame Djinn's Haste": {
-   "per_s": 7.31,
-   "direct_per_s": 0.95,
-   "strip_output_drop_per_s": 6.36,
-   "strips": 158,
-   "uptime_s": 48155
+   "per_s": 4.1,
+   "direct_per_s": 2.59,
+   "strip_output_drop_per_s": 1.51,
+   "strips": 2665,
+   "uptime_s": 324851
   },
   "Masochism": {
    "per_s": 0.0,
@@ -618,145 +121,40 @@
    "strips": 4,
    "uptime_s": 203
   },
-  "Ebon Dust Aura": {
-   "per_s": 3.02,
-   "direct_per_s": 0.1,
-   "strip_output_drop_per_s": 2.92,
-   "strips": 41,
-   "uptime_s": 11781
-  },
-  "Faithful Intervention": {
-   "per_s": 0.0,
+  "Armor of Frost": {
+   "per_s": -0.44,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 2,
-   "uptime_s": 382
+   "strip_output_drop_per_s": -0.44,
+   "strips": 7,
+   "uptime_s": 329
   },
-  "Grenth's Aura": {
-   "per_s": 20.37,
-   "direct_per_s": 9.42,
-   "strip_output_drop_per_s": 10.95,
-   "strips": 50,
-   "uptime_s": 14760
-  },
-  "Whirling Charge": {
-   "per_s": 3.26,
+  "Air Attunement": {
+   "per_s": 6.79,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 3.26,
-   "strips": 120,
-   "uptime_s": 33852
+   "strip_output_drop_per_s": 6.79,
+   "strips": 605,
+   "uptime_s": 500596
   },
-  "Harrier's Haste": {
-   "per_s": 1.94,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 1.94,
-   "strips": 1007,
-   "uptime_s": 222676
+  "Judge's Insight": {
+   "per_s": 8.24,
+   "direct_per_s": 0.53,
+   "strip_output_drop_per_s": 7.71,
+   "strips": 31,
+   "uptime_s": 9936
   },
-  "Boon of Creation": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 1,
-   "uptime_s": 211
-  },
-  "Aegis": {
-   "per_s": 9.58,
-   "direct_per_s": 6.65,
-   "strip_output_drop_per_s": 2.94,
-   "strips": 27,
-   "uptime_s": 22131
-  },
-  "Spirit's Strength": {
-   "per_s": 2.5,
-   "direct_per_s": 0.56,
-   "strip_output_drop_per_s": 1.94,
-   "strips": 19,
-   "uptime_s": 6526
-  },
-  "Watchful Healing": {
-   "per_s": 3.76,
-   "direct_per_s": 3.76,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 2,
-   "uptime_s": 284
-  },
-  "Echo": {
-   "per_s": -0.47,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": -0.47,
-   "strips": 132,
-   "uptime_s": 14786
-  },
-  "Conjure Flame": {
-   "per_s": 6.87,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 6.87,
-   "strips": 13,
-   "uptime_s": 2772
-  },
-  "Channeling": {
+  "Recall": {
    "per_s": 0.0,
    "direct_per_s": 0.0,
    "strip_output_drop_per_s": 0.0,
    "strips": 0,
-   "uptime_s": 606
+   "uptime_s": 262
   },
-  "Attacker's Insight": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 397
-  },
-  "Mystic Regeneration": {
-   "per_s": 7.45,
-   "direct_per_s": 4.48,
-   "strip_output_drop_per_s": 2.98,
-   "strips": 100,
-   "uptime_s": 47097
-  },
-  "Feigned Neutrality": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 336
-  },
-  "Dark Bond": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 1585
-  },
-  "Spirit Channeling": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 768
-  },
-  "Order of Pain": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 292
-  },
-  "Vow of Piety": {
-   "per_s": -4.05,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": -4.05,
-   "strips": 8,
-   "uptime_s": 5254
-  },
-  "Iron Mist": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 0.0,
-   "strips": 0,
-   "uptime_s": 171
+  "Dust Cloak": {
+   "per_s": 1.04,
+   "direct_per_s": 3.18,
+   "strip_output_drop_per_s": -2.14,
+   "strips": 42,
+   "uptime_s": 5915
   },
   "Burning Speed": {
    "per_s": 0.0,
@@ -765,399 +163,910 @@
    "strips": 4,
    "uptime_s": 141
   },
-  "Symbolic Celerity": {
-   "per_s": 2.65,
+  "Mystic Regeneration": {
+   "per_s": 6.71,
+   "direct_per_s": 4.63,
+   "strip_output_drop_per_s": 2.09,
+   "strips": 186,
+   "uptime_s": 85975
+  },
+  "Illusion of Weakness": {
+   "per_s": 0.0,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": 2.65,
-   "strips": 17,
-   "uptime_s": 3682
+   "strip_output_drop_per_s": 0.0,
+   "strips": 4,
+   "uptime_s": 1013
   },
-  "Shadow Refuge": {
-   "per_s": -7.23,
+  "Veil of Thorns": {
+   "per_s": 1.44,
+   "direct_per_s": 1.44,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 1030
+  },
+  "Staggering Force": {
+   "per_s": 0.33,
+   "direct_per_s": 0.33,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 3,
+   "uptime_s": 876
+  },
+  "Aura of Restoration": {
+   "per_s": 9.28,
+   "direct_per_s": 1.38,
+   "strip_output_drop_per_s": 7.9,
+   "strips": 1387,
+   "uptime_s": 650717
+  },
+  "Vigorous Spirit": {
+   "per_s": 7.57,
+   "direct_per_s": 4.86,
+   "strip_output_drop_per_s": 2.71,
+   "strips": 3106,
+   "uptime_s": 1059020
+  },
+  "Fire Attunement": {
+   "per_s": 6.37,
    "direct_per_s": 0.0,
-   "strip_output_drop_per_s": -7.23,
-   "strips": 18,
-   "uptime_s": 3706
+   "strip_output_drop_per_s": 6.37,
+   "strips": 346,
+   "uptime_s": 242989
   },
-  "Stone Sheath": {
-   "per_s": 9.21,
-   "direct_per_s": 3.0,
-   "strip_output_drop_per_s": 6.21,
-   "strips": 18,
-   "uptime_s": 3823
+  "Order of Apostasy": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 1053
   },
-  "Mark of Protection": {
-   "per_s": 12.86,
-   "direct_per_s": 6.88,
-   "strip_output_drop_per_s": 5.97,
+  "Hexer's Vigor": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 8
+  },
+  "Vow of Piety": {
+   "per_s": 5.02,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 5.02,
    "strips": 11,
-   "uptime_s": 918
+   "uptime_s": 11586
   },
   "Reversal of Fortune": {
-   "per_s": 25.95,
-   "direct_per_s": 24.26,
-   "strip_output_drop_per_s": 1.7,
-   "strips": 640,
-   "uptime_s": 74271
+   "per_s": 26.13,
+   "direct_per_s": 24.08,
+   "strip_output_drop_per_s": 2.04,
+   "strips": 1451,
+   "uptime_s": 157926
+  },
+  "Pensive Guardian": {
+   "per_s": -3.58,
+   "direct_per_s": 4.91,
+   "strip_output_drop_per_s": -8.49,
+   "strips": 10,
+   "uptime_s": 1035
+  },
+  "Divine Intervention": {
+   "per_s": 8.71,
+   "direct_per_s": 3.8,
+   "strip_output_drop_per_s": 4.91,
+   "strips": 10,
+   "uptime_s": 642
+  },
+  "Mirage Cloak": {
+   "per_s": 5.61,
+   "direct_per_s": 2.93,
+   "strip_output_drop_per_s": 2.68,
+   "strips": 258,
+   "uptime_s": 72241
+  },
+  "Aegis": {
+   "per_s": 9.76,
+   "direct_per_s": 6.83,
+   "strip_output_drop_per_s": 2.93,
+   "strips": 68,
+   "uptime_s": 50646
+  },
+  "Spotless Soul": {
+   "per_s": 5.0,
+   "direct_per_s": 1.85,
+   "strip_output_drop_per_s": 3.15,
+   "strips": 192,
+   "uptime_s": 31972
+  },
+  "Healing Seed": {
+   "per_s": 2.27,
+   "direct_per_s": 2.27,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 2,
+   "uptime_s": 464
+  },
+  "Gust": {
+   "per_s": 7.36,
+   "direct_per_s": 1.79,
+   "strip_output_drop_per_s": 5.57,
+   "strips": 153,
+   "uptime_s": 21403
+  },
+  "Intimidating Aura": {
+   "per_s": 1.97,
+   "direct_per_s": 0.03,
+   "strip_output_drop_per_s": 1.94,
+   "strips": 14,
+   "uptime_s": 2735
+  },
+  "Sympathetic Visage": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 4,
+   "uptime_s": 141
+  },
+  "Divine Boon": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 292
+  },
+  "Grenth's Fingers": {
+   "per_s": 2.27,
+   "direct_per_s": 2.27,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 131
+  },
+  "Spirit Channeling": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 796
+  },
+  "Echo": {
+   "per_s": 0.49,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.49,
+   "strips": 244,
+   "uptime_s": 32116
+  },
+  "Illusion of Haste": {
+   "per_s": 1.34,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 1.34,
+   "strips": 121,
+   "uptime_s": 19334
+  },
+  "Shield of Absorption": {
+   "per_s": 12.24,
+   "direct_per_s": 12.44,
+   "strip_output_drop_per_s": -0.2,
+   "strips": 259,
+   "uptime_s": 24191
+  },
+  "Swirling Aura": {
+   "per_s": 7.06,
+   "direct_per_s": 3.55,
+   "strip_output_drop_per_s": 3.52,
+   "strips": 325,
+   "uptime_s": 81383
+  },
+  "Peace and Harmony": {
+   "per_s": 4.25,
+   "direct_per_s": 0.68,
+   "strip_output_drop_per_s": 3.57,
+   "strips": 7,
+   "uptime_s": 3515
+  },
+  "Mystic Corruption": {
+   "per_s": 1.65,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 1.65,
+   "strips": 956,
+   "uptime_s": 149284
+  },
+  "Enchanted Haste": {
+   "per_s": 1.37,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 1.37,
+   "strips": 314,
+   "uptime_s": 90431
+  },
+  "Healer's Boon": {
+   "per_s": 1.89,
+   "direct_per_s": 1.89,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 4,
+   "uptime_s": 1215
+  },
+  "Dark Fury": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 1307
+  },
+  "Verata's Aura": {
+   "per_s": 2.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 2.0,
+   "strips": 7,
+   "uptime_s": 1285
+  },
+  "Balthazar's Aura": {
+   "per_s": 20.61,
+   "direct_per_s": 16.51,
+   "strip_output_drop_per_s": 4.1,
+   "strips": 61,
+   "uptime_s": 12844
+  },
+  "Shield Guardian": {
+   "per_s": 7.1,
+   "direct_per_s": 4.54,
+   "strip_output_drop_per_s": 2.56,
+   "strips": 3226,
+   "uptime_s": 804254
+  },
+  "Kinetic Armor": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 100
+  },
+  "Boon of Creation": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 211
+  },
+  "Protective Spirit": {
+   "per_s": 3.9,
+   "direct_per_s": 0.43,
+   "strip_output_drop_per_s": 3.47,
+   "strips": 1262,
+   "uptime_s": 196444
+  },
+  "Armor of Mist": {
+   "per_s": 4.18,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 4.18,
+   "strips": 151,
+   "uptime_s": 57438
+  },
+  "Awaken the Blood": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 296
+  },
+  "Healing Breeze": {
+   "per_s": 12.01,
+   "direct_per_s": 7.46,
+   "strip_output_drop_per_s": 4.55,
+   "strips": 289,
+   "uptime_s": 87418
+  },
+  "Contagion": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 2,
+   "uptime_s": 493
+  },
+  "Shadow Refuge": {
+   "per_s": -4.18,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": -4.18,
+   "strips": 45,
+   "uptime_s": 7057
+  },
+  "Infuse Condition": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 178
+  },
+  "Stone Sheath": {
+   "per_s": 9.76,
+   "direct_per_s": 2.99,
+   "strip_output_drop_per_s": 6.77,
+   "strips": 22,
+   "uptime_s": 5140
+  },
+  "Reversal of Damage": {
+   "per_s": 11.51,
+   "direct_per_s": 10.51,
+   "strip_output_drop_per_s": 1.0,
+   "strips": 232,
+   "uptime_s": 26074
+  },
+  "Balthazar's Pendulum": {
+   "per_s": 1.83,
+   "direct_per_s": 1.83,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 3,
+   "uptime_s": 340
+  },
+  "Sight Beyond Sight": {
+   "per_s": 0.69,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.69,
+   "strips": 8,
+   "uptime_s": 4513
+  },
+  "Watchful Healing": {
+   "per_s": 3.63,
+   "direct_per_s": 3.63,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 3,
+   "uptime_s": 797
+  },
+  "Dark Bond": {
+   "per_s": 12.64,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 12.64,
+   "strips": 9,
+   "uptime_s": 5780
+  },
+  "Conjure Lightning": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 1302
+  },
+  "Jaundiced Gaze": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 313
+  },
+  "Spirit's Strength": {
+   "per_s": 1.59,
+   "direct_per_s": 0.51,
+   "strip_output_drop_per_s": 1.07,
+   "strips": 34,
+   "uptime_s": 11717
+  },
+  "Shield of Force": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 3,
+   "uptime_s": 279
+  },
+  "Way of the Master": {
+   "per_s": 6.68,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 6.68,
+   "strips": 35,
+   "uptime_s": 9950
+  },
+  "Double Dragon": {
+   "per_s": 20.28,
+   "direct_per_s": 17.62,
+   "strip_output_drop_per_s": 2.66,
+   "strips": 114,
+   "uptime_s": 13952
+  },
+  "Windborne Speed": {
+   "per_s": 4.51,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 4.51,
+   "strips": 612,
+   "uptime_s": 177135
+  },
+  "Faithful Intervention": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 2,
+   "uptime_s": 1841
+  },
+  "Holy Veil": {
+   "per_s": 6.04,
+   "direct_per_s": 0.71,
+   "strip_output_drop_per_s": 5.32,
+   "strips": 58,
+   "uptime_s": 14067
+  },
+  "Elemental Attunement": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 4,
+   "uptime_s": 4060
+  },
+  "Attackers Insight": {
+   "per_s": -0.84,
+   "direct_per_s": 0.35,
+   "strip_output_drop_per_s": -1.19,
+   "strips": 46,
+   "uptime_s": 9531
+  },
+  "Armor of Sanctity": {
+   "per_s": 8.12,
+   "direct_per_s": 0.02,
+   "strip_output_drop_per_s": 8.1,
+   "strips": 6,
+   "uptime_s": 2146
+  },
+  "Fleeting Stability": {
+   "per_s": 2.39,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 2.39,
+   "strips": 591,
+   "uptime_s": 172291
+  },
+  "Way of Perfection": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 650
+  },
+  "Feigned Neutrality": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 449
+  },
+  "Balthazar's Rage": {
+   "per_s": 1.5,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 1.5,
+   "strips": 161,
+   "uptime_s": 35005
+  },
+  "Aura of Faith": {
+   "per_s": 42.1,
+   "direct_per_s": 41.1,
+   "strip_output_drop_per_s": 1.0,
+   "strips": 1409,
+   "uptime_s": 52216
+  },
+  "Eremite's Zeal": {
+   "per_s": 4.12,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 4.12,
+   "strips": 114,
+   "uptime_s": 22365
+  },
+  "Dwayna's Sorrow": {
+   "per_s": 18.22,
+   "direct_per_s": 18.22,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 721
+  },
+  "Shield of Deflection": {
+   "per_s": 7.25,
+   "direct_per_s": 8.46,
+   "strip_output_drop_per_s": -1.21,
+   "strips": 76,
+   "uptime_s": 8816
+  },
+  "Magnetic Surge": {
+   "per_s": 1.8,
+   "direct_per_s": 4.58,
+   "strip_output_drop_per_s": -2.78,
+   "strips": 5,
+   "uptime_s": 2008
+  },
+  "Shield of Regeneration": {
+   "per_s": 15.53,
+   "direct_per_s": 12.12,
+   "strip_output_drop_per_s": 3.41,
+   "strips": 953,
+   "uptime_s": 107630
+  },
+  "Lyssa's Aura": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 2,
+   "uptime_s": 181
+  },
+  "Magnetic Aura": {
+   "per_s": 5.86,
+   "direct_per_s": 3.23,
+   "strip_output_drop_per_s": 2.63,
+   "strips": 11,
+   "uptime_s": 3384
+  },
+  "Iron Mist": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 171
+  },
+  "Patient Spirit": {
+   "per_s": 54.7,
+   "direct_per_s": 51.74,
+   "strip_output_drop_per_s": 2.96,
+   "strips": 4899,
+   "uptime_s": 191434
+  },
+  "Storm Djinn's Haste": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 2,
+   "uptime_s": 1077
+  },
+  "Water Attunement": {
+   "per_s": 3.44,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 3.44,
+   "strips": 229,
+   "uptime_s": 114719
+  },
+  "Heart of Holy Flame": {
+   "per_s": 6.43,
+   "direct_per_s": 3.61,
+   "strip_output_drop_per_s": 2.83,
+   "strips": 117,
+   "uptime_s": 32972
+  },
+  "Channeling": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 357
+  },
+  "Earth Attunement": {
+   "per_s": 10.48,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 10.48,
+   "strips": 11,
+   "uptime_s": 9156
+  },
+  "Shielding Hands": {
+   "per_s": 14.89,
+   "direct_per_s": 12.48,
+   "strip_output_drop_per_s": 2.41,
+   "strips": 5162,
+   "uptime_s": 403879
+  },
+  "Watchful Intervention": {
+   "per_s": 6.11,
+   "direct_per_s": 1.56,
+   "strip_output_drop_per_s": 4.56,
+   "strips": 58,
+   "uptime_s": 17092
+  },
+  "Blood Renewal": {
+   "per_s": 10.35,
+   "direct_per_s": 10.35,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 1,
+   "uptime_s": 1546
+  },
+  "Conviction": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 3,
+   "uptime_s": 678
+  },
+  "Divine Spirit": {
+   "per_s": 15.12,
+   "direct_per_s": 1.01,
+   "strip_output_drop_per_s": 14.11,
+   "strips": 11,
+   "uptime_s": 1356
+  },
+  "Attacker's Insight": {
+   "per_s": 3.73,
+   "direct_per_s": 0.9,
+   "strip_output_drop_per_s": 2.83,
+   "strips": 26,
+   "uptime_s": 3703
+  },
+  "Conjure Frost": {
+   "per_s": 8.25,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 8.25,
+   "strips": 42,
+   "uptime_s": 7812
+  },
+  "Guardian": {
+   "per_s": 11.12,
+   "direct_per_s": 9.33,
+   "strip_output_drop_per_s": 1.8,
+   "strips": 6721,
+   "uptime_s": 617714
+  },
+  "Arcane Echo": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 3,
+   "uptime_s": 670
+  },
+  "Reverse Hex": {
+   "per_s": 3.73,
+   "direct_per_s": 4.05,
+   "strip_output_drop_per_s": -0.32,
+   "strips": 341,
+   "uptime_s": 40972
+  },
+  "Ebon Dust Aura": {
+   "per_s": 5.79,
+   "direct_per_s": 0.11,
+   "strip_output_drop_per_s": 5.67,
+   "strips": 71,
+   "uptime_s": 19668
+  },
+  "Order of Pain": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 657
+  },
+  "Vengeance": {
+   "per_s": 0.97,
+   "direct_per_s": 0.97,
+   "strip_output_drop_per_s": 0.0,
+   "strips": 0,
+   "uptime_s": 30
+  },
+  "Lyssa's Haste": {
+   "per_s": 3.91,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 3.91,
+   "strips": 76,
+   "uptime_s": 38591
+  },
+  "Harriers Grasp": {
+   "per_s": 1.21,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 1.21,
+   "strips": 4216,
+   "uptime_s": 1082181
+  },
+  "Zealous Renewal": {
+   "per_s": 3.96,
+   "direct_per_s": 0.08,
+   "strip_output_drop_per_s": 3.88,
+   "strips": 59,
+   "uptime_s": 18675
+  },
+  "Air of Enchantment": {
+   "per_s": 1.46,
+   "direct_per_s": 1.8,
+   "strip_output_drop_per_s": -0.34,
+   "strips": 26,
+   "uptime_s": 5314
+  },
+  "Symbolic Celerity": {
+   "per_s": 3.03,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 3.03,
+   "strips": 37,
+   "uptime_s": 9870
+  },
+  "Spirit Bond": {
+   "per_s": 18.19,
+   "direct_per_s": 12.22,
+   "strip_output_drop_per_s": 5.96,
+   "strips": 2784,
+   "uptime_s": 222746
+  },
+  "Aura of Displacement": {
+   "per_s": 0.46,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": 0.46,
+   "strips": 22,
+   "uptime_s": 7104
+  },
+  "Healer's Covenant": {
+   "per_s": 5.06,
+   "direct_per_s": 0.06,
+   "strip_output_drop_per_s": 5.0,
+   "strips": 204,
+   "uptime_s": 81866
+  },
+  "Featherfoot Grace": {
+   "per_s": -13.62,
+   "direct_per_s": 0.0,
+   "strip_output_drop_per_s": -13.62,
+   "strips": 6,
+   "uptime_s": 1515
   }
  },
  "hexes": {
-  "Price of Pride": {
-   "per_s": 8.93,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 8.93,
-   "n": 39,
-   "uptime_s": 177
-  },
-  "Imagined Burden": {
-   "per_s": 3.06,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 3.06,
-   "n": 23,
-   "uptime_s": 130
-  },
-  "Parasitic Bond": {
-   "per_s": 3.73,
-   "direct_per_s": 4.36,
-   "output_drop_per_s": -0.63,
-   "n": 274,
-   "uptime_s": 2824
-  },
-  "Shared Burden": {
-   "per_s": 0.36,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 0.36,
-   "n": 25,
-   "uptime_s": 370
-  },
-  "Ineptitude": {
-   "per_s": -7.4,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -7.4,
-   "n": 5,
-   "uptime_s": 16
-  },
-  "Life Siphon": {
-   "per_s": 10.76,
-   "direct_per_s": 12.45,
-   "output_drop_per_s": -1.69,
-   "n": 48,
-   "uptime_s": 627
-  },
-  "Mark of Fury": {
-   "per_s": -3.74,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -3.74,
-   "n": 13,
-   "uptime_s": 59
-  },
-  "Crippling Anguish": {
-   "per_s": 11.97,
-   "direct_per_s": 11.02,
-   "output_drop_per_s": 0.95,
-   "n": 285,
-   "uptime_s": 3736
-  },
-  "Barbs": {
-   "per_s": 2.15,
-   "direct_per_s": 3.38,
-   "output_drop_per_s": -1.23,
-   "n": 610,
-   "uptime_s": 10357
-  },
-  "Siphon Speed": {
-   "per_s": -1.91,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -1.91,
-   "n": 308,
-   "uptime_s": 1817
-  },
-  "Price of Failure": {
-   "per_s": 3.63,
-   "direct_per_s": 2.37,
-   "output_drop_per_s": 1.26,
-   "n": 76,
-   "uptime_s": 1692
-  },
-  "Shard Storm": {
-   "per_s": 11.23,
-   "direct_per_s": 9.22,
-   "output_drop_per_s": 2.02,
-   "n": 183,
-   "uptime_s": 922
-  },
-  "Shadow Prison": {
-   "per_s": -2.89,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -2.89,
-   "n": 96,
-   "uptime_s": 284
-  },
-  "Chilling Winds": {
-   "per_s": 11.31,
-   "direct_per_s": 12.01,
-   "output_drop_per_s": -0.7,
-   "n": 18,
-   "uptime_s": 86
-  },
-  "Conjure Nightmare": {
-   "per_s": 7.98,
-   "direct_per_s": 13.36,
-   "output_drop_per_s": -5.38,
-   "n": 79,
-   "uptime_s": 998
-  },
-  "Wastrel's Worry": {
-   "per_s": 0.56,
-   "direct_per_s": 0.17,
-   "output_drop_per_s": 0.4,
-   "n": 80,
-   "uptime_s": 633
-  },
-  "Shadowy Burden": {
-   "per_s": 0.59,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 0.59,
-   "n": 59,
-   "uptime_s": 446
-  },
-  "Wastrel's Demise": {
-   "per_s": 20.75,
-   "direct_per_s": 19.13,
-   "output_drop_per_s": 1.62,
-   "n": 627,
-   "uptime_s": 3090
-  },
-  "Scorpion Wire": {
-   "per_s": -0.24,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -0.24,
-   "n": 48,
-   "uptime_s": 163
-  },
-  "Soul Barbs": {
-   "per_s": 13.22,
-   "direct_per_s": 11.45,
-   "output_drop_per_s": 1.77,
-   "n": 299,
-   "uptime_s": 4496
-  },
-  "Deep Freeze": {
-   "per_s": 111.64,
-   "direct_per_s": 111.75,
-   "output_drop_per_s": -0.11,
-   "n": 17,
-   "uptime_s": 96
-  },
-  "Ice Prison": {
-   "per_s": -3.03,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -3.03,
-   "n": 77,
-   "uptime_s": 607
-  },
-  "Earthen Shackles": {
-   "per_s": -1.9,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -1.9,
-   "n": 499,
-   "uptime_s": 1670
-  },
-  "Seeping Wound": {
-   "per_s": -27.37,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -27.37,
-   "n": 6,
-   "uptime_s": 27
-  },
-  "Smoldering Embers": {
-   "per_s": 54.81,
-   "direct_per_s": 57.09,
-   "output_drop_per_s": -2.27,
-   "n": 1747,
-   "uptime_s": 4886
-  },
-  "Stolen Speed": {
-   "per_s": 2.16,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 2.16,
-   "n": 160,
-   "uptime_s": 1119
-  },
-  "Arcane Conundrum": {
-   "per_s": 13.18,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 13.18,
-   "n": 5,
-   "uptime_s": 54
-  },
-  "Web of Disruption": {
-   "per_s": 0.17,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 0.17,
-   "n": 103,
-   "uptime_s": 936
-  },
-  "Empathy": {
-   "per_s": 16.76,
-   "direct_per_s": 15.81,
-   "output_drop_per_s": 0.95,
-   "n": 1226,
-   "uptime_s": 14418
-  },
-  "Air of Disenchantment": {
-   "per_s": 0.39,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 0.39,
-   "n": 818,
-   "uptime_s": 10335
-  },
-  "Backfire": {
-   "per_s": 25.74,
-   "direct_per_s": 24.07,
-   "output_drop_per_s": 1.67,
-   "n": 181,
-   "uptime_s": 1355
-  },
-  "Ether Lord": {
-   "per_s": 9.7,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 9.7,
-   "n": 7,
-   "uptime_s": 61
-  },
-  "Vile Miasma": {
-   "per_s": 19.37,
-   "direct_per_s": 19.7,
-   "output_drop_per_s": -0.32,
-   "n": 209,
-   "uptime_s": 1391
-  },
-  "Shadow of Fear": {
-   "per_s": 1.15,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 1.15,
-   "n": 73,
-   "uptime_s": 1115
-  },
   "Mark of Death": {
-   "per_s": 8.73,
+   "per_s": 6.32,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 8.73,
-   "n": 149,
-   "uptime_s": 613
-  },
-  "Shrinking Armor": {
-   "per_s": 1.36,
-   "direct_per_s": 0.49,
-   "output_drop_per_s": 0.87,
-   "n": 536,
-   "uptime_s": 3902
-  },
-  "Soothing Images": {
-   "per_s": -0.72,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -0.72,
-   "n": 64,
-   "uptime_s": 914
+   "output_drop_per_s": 6.32,
+   "n": 460,
+   "uptime_s": 1946
   },
   "Renewing Surge": {
-   "per_s": 11.85,
-   "direct_per_s": 12.44,
-   "output_drop_per_s": -0.58,
-   "n": 5668,
-   "uptime_s": 40362
+   "per_s": 11.53,
+   "direct_per_s": 12.32,
+   "output_drop_per_s": -0.79,
+   "n": 10292,
+   "uptime_s": 73396
   },
-  "Illusion of Pain": {
-   "per_s": 29.91,
-   "direct_per_s": 31.21,
-   "output_drop_per_s": -1.3,
-   "n": 42,
-   "uptime_s": 266
-  },
-  "Confusing Images": {
-   "per_s": -13.66,
+  "Ether Lord": {
+   "per_s": 8.51,
    "direct_per_s": 0.0,
-   "output_drop_per_s": -13.66,
-   "n": 5,
-   "uptime_s": 45
+   "output_drop_per_s": 8.51,
+   "n": 8,
+   "uptime_s": 66
   },
-  "Freezing Gust": {
-   "per_s": 7.29,
-   "direct_per_s": 8.39,
-   "output_drop_per_s": -1.1,
-   "n": 955,
-   "uptime_s": 3531
+  "Ulcerous Lungs": {
+   "per_s": 1.26,
+   "direct_per_s": 5.37,
+   "output_drop_per_s": -4.11,
+   "n": 35,
+   "uptime_s": 363
   },
-  "Shadow Shroud": {
-   "per_s": 9.64,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 9.64,
-   "n": 325,
-   "uptime_s": 1477
-  },
-  "Mind Freeze": {
-   "per_s": 24.3,
-   "direct_per_s": 23.05,
-   "output_drop_per_s": 1.26,
-   "n": 845,
-   "uptime_s": 3469
-  },
-  "Guilt": {
-   "per_s": 4.27,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 4.27,
-   "n": 380,
-   "uptime_s": 1872
+  "Images of Remorse": {
+   "per_s": 6.39,
+   "direct_per_s": 0.77,
+   "output_drop_per_s": 5.62,
+   "n": 26,
+   "uptime_s": 196
   },
   "Lightning Surge": {
-   "per_s": 24.72,
-   "direct_per_s": 31.7,
-   "output_drop_per_s": -6.98,
-   "n": 2439,
-   "uptime_s": 6912
+   "per_s": 25.13,
+   "direct_per_s": 31.65,
+   "output_drop_per_s": -6.52,
+   "n": 4116,
+   "uptime_s": 11745
+  },
+  "Dark Prison": {
+   "per_s": 16.35,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 16.35,
+   "n": 6,
+   "uptime_s": 12
+  },
+  "Defile Flesh": {
+   "per_s": 2.03,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 2.03,
+   "n": 576,
+   "uptime_s": 8471
+  },
+  "Confusing Images": {
+   "per_s": -16.47,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -16.47,
+   "n": 6,
+   "uptime_s": 51
+  },
+  "Blurred Vision": {
+   "per_s": 5.09,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 5.09,
+   "n": 1710,
+   "uptime_s": 13086
   },
   "Augury of Death": {
-   "per_s": 0.91,
+   "per_s": 1.2,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 0.91,
-   "n": 412,
-   "uptime_s": 2069
+   "output_drop_per_s": 1.2,
+   "n": 962,
+   "uptime_s": 5305
   },
-  "Malaise": {
-   "per_s": 0.74,
-   "direct_per_s": 0.52,
-   "output_drop_per_s": 0.22,
-   "n": 442,
-   "uptime_s": 8101
+  "Rising Bile": {
+   "per_s": 9.36,
+   "direct_per_s": 8.73,
+   "output_drop_per_s": 0.63,
+   "n": 1593,
+   "uptime_s": 23989
   },
-  "Ether Phantom": {
-   "per_s": 7.91,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 7.91,
-   "n": 51,
-   "uptime_s": 224
+  "Spiteful Spirit": {
+   "per_s": 14.41,
+   "direct_per_s": 12.53,
+   "output_drop_per_s": 1.88,
+   "n": 95,
+   "uptime_s": 1611
   },
-  "Arcane Languor": {
-   "per_s": 3.83,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 3.83,
-   "n": 222,
-   "uptime_s": 1918
+  "Lingering Curse": {
+   "per_s": 7.54,
+   "direct_per_s": 7.01,
+   "output_drop_per_s": 0.53,
+   "n": 2178,
+   "uptime_s": 37963
   },
   "Phantom Pain": {
-   "per_s": 7.58,
-   "direct_per_s": 7.8,
-   "output_drop_per_s": -0.21,
-   "n": 189,
-   "uptime_s": 1537
+   "per_s": 8.54,
+   "direct_per_s": 7.92,
+   "output_drop_per_s": 0.61,
+   "n": 907,
+   "uptime_s": 6941
+  },
+  "Shatterstone": {
+   "per_s": 68.07,
+   "direct_per_s": 70.24,
+   "output_drop_per_s": -2.17,
+   "n": 2089,
+   "uptime_s": 6023
+  },
+  "Freezing Gust": {
+   "per_s": 5.51,
+   "direct_per_s": 6.75,
+   "output_drop_per_s": -1.24,
+   "n": 2396,
+   "uptime_s": 9520
+  },
+  "Shame": {
+   "per_s": 17.54,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 17.54,
+   "n": 4152,
+   "uptime_s": 20235
+  },
+  "Rust": {
+   "per_s": 5.52,
+   "direct_per_s": 4.6,
+   "output_drop_per_s": 0.92,
+   "n": 1237,
+   "uptime_s": 14928
+  },
+  "Malign Intervention": {
+   "per_s": 1.13,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 1.13,
+   "n": 398,
+   "uptime_s": 4989
+  },
+  "Empathy": {
+   "per_s": 16.77,
+   "direct_per_s": 16.14,
+   "output_drop_per_s": 0.63,
+   "n": 4717,
+   "uptime_s": 54010
+  },
+  "Soothing Images": {
+   "per_s": 1.54,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 1.54,
+   "n": 523,
+   "uptime_s": 6434
+  },
+  "Smoldering Embers": {
+   "per_s": 58.24,
+   "direct_per_s": 58.61,
+   "output_drop_per_s": -0.37,
+   "n": 3339,
+   "uptime_s": 9365
+  },
+  "Mark of Insecurity": {
+   "per_s": 9.66,
+   "direct_per_s": 10.18,
+   "output_drop_per_s": -0.52,
+   "n": 246,
+   "uptime_s": 3303
   },
   "Enduring Toxin": {
-   "per_s": 14.59,
-   "direct_per_s": 8.97,
-   "output_drop_per_s": 5.62,
-   "n": 237,
-   "uptime_s": 1263
+   "per_s": 15.3,
+   "direct_per_s": 9.87,
+   "output_drop_per_s": 5.43,
+   "n": 410,
+   "uptime_s": 2073
+  },
+  "Web of Disruption": {
+   "per_s": 0.48,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 0.48,
+   "n": 853,
+   "uptime_s": 7504
   },
   "Atrophy": {
    "per_s": 0.0,
@@ -1166,61 +1075,180 @@
    "n": 2,
    "uptime_s": 12
   },
-  "Defile Flesh": {
-   "per_s": 2.34,
+  "Sum of All Fears": {
+   "per_s": 2.31,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 2.34,
+   "output_drop_per_s": 2.31,
+   "n": 411,
+   "uptime_s": 3938
+  },
+  "Wastrel's Demise": {
+   "per_s": 19.81,
+   "direct_per_s": 18.24,
+   "output_drop_per_s": 1.57,
+   "n": 4114,
+   "uptime_s": 19414
+  },
+  "Scorpion Wire": {
+   "per_s": -2.76,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -2.76,
    "n": 91,
-   "uptime_s": 1104
+   "uptime_s": 400
   },
-  "Power Leech": {
-   "per_s": 19.57,
+  "Lamentation": {
+   "per_s": 9.86,
+   "direct_per_s": 11.09,
+   "output_drop_per_s": -1.23,
+   "n": 12087,
+   "uptime_s": 148844
+  },
+  "Shadow Prison": {
+   "per_s": -1.01,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 19.57,
-   "n": 13,
-   "uptime_s": 122
+   "output_drop_per_s": -1.01,
+   "n": 153,
+   "uptime_s": 488
   },
-  "Siphon Strength": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 0.0,
-   "n": 2,
-   "uptime_s": 24
-  },
-  "Migraine": {
-   "per_s": 19.75,
-   "direct_per_s": 13.28,
-   "output_drop_per_s": 6.47,
-   "n": 652,
-   "uptime_s": 8392
-  },
-  "Fragility": {
-   "per_s": 5.42,
-   "direct_per_s": 5.87,
-   "output_drop_per_s": -0.45,
-   "n": 765,
-   "uptime_s": 9695
-  },
-  "Overload": {
-   "per_s": 8.63,
-   "direct_per_s": 5.22,
-   "output_drop_per_s": 3.41,
-   "n": 68,
-   "uptime_s": 243
-  },
-  "Images of Remorse": {
-   "per_s": -2.96,
-   "direct_per_s": 1.37,
-   "output_drop_per_s": -4.33,
-   "n": 15,
-   "uptime_s": 111
+  "Parasitic Bond": {
+   "per_s": 4.58,
+   "direct_per_s": 4.01,
+   "output_drop_per_s": 0.57,
+   "n": 496,
+   "uptime_s": 5560
   },
   "Winter's Embrace": {
-   "per_s": 5.74,
-   "direct_per_s": 6.21,
-   "output_drop_per_s": -0.47,
-   "n": 360,
-   "uptime_s": 1677
+   "per_s": 8.1,
+   "direct_per_s": 7.32,
+   "output_drop_per_s": 0.78,
+   "n": 1351,
+   "uptime_s": 7015
+  },
+  "Fragility": {
+   "per_s": 5.21,
+   "direct_per_s": 4.72,
+   "output_drop_per_s": 0.49,
+   "n": 4330,
+   "uptime_s": 52535
+  },
+  "Mark of Fury": {
+   "per_s": -7.19,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -7.19,
+   "n": 51,
+   "uptime_s": 225
+  },
+  "Imagined Burden": {
+   "per_s": -2.91,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -2.91,
+   "n": 94,
+   "uptime_s": 930
+  },
+  "Life Transfer": {
+   "per_s": 8.44,
+   "direct_per_s": 14.47,
+   "output_drop_per_s": -6.03,
+   "n": 52,
+   "uptime_s": 488
+  },
+  "Faintheartedness": {
+   "per_s": 9.85,
+   "direct_per_s": 6.4,
+   "output_drop_per_s": 3.45,
+   "n": 1607,
+   "uptime_s": 19159
+  },
+  "Shard Storm": {
+   "per_s": 9.42,
+   "direct_per_s": 9.35,
+   "output_drop_per_s": 0.07,
+   "n": 909,
+   "uptime_s": 4852
+  },
+  "Wastrel's Worry": {
+   "per_s": 2.14,
+   "direct_per_s": 0.06,
+   "output_drop_per_s": 2.09,
+   "n": 570,
+   "uptime_s": 5279
+  },
+  "Diversion": {
+   "per_s": 10.35,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 10.35,
+   "n": 694,
+   "uptime_s": 3375
+  },
+  "Clumsiness": {
+   "per_s": 32.79,
+   "direct_per_s": 23.48,
+   "output_drop_per_s": 9.3,
+   "n": 69,
+   "uptime_s": 217
+  },
+  "Ignorance": {
+   "per_s": -17.77,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -17.77,
+   "n": 7,
+   "uptime_s": 119
+  },
+  "Hidden Caltrops": {
+   "per_s": 3.43,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 3.43,
+   "n": 83,
+   "uptime_s": 612
+  },
+  "Ice Prison": {
+   "per_s": -5.2,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -5.2,
+   "n": 224,
+   "uptime_s": 1961
+  },
+  "Illusion of Pain": {
+   "per_s": 35.23,
+   "direct_per_s": 35.51,
+   "output_drop_per_s": -0.28,
+   "n": 340,
+   "uptime_s": 2255
+  },
+  "Scourge Enchantment": {
+   "per_s": 6.17,
+   "direct_per_s": 6.45,
+   "output_drop_per_s": -0.28,
+   "n": 509,
+   "uptime_s": 8559
+  },
+  "Siphon Speed": {
+   "per_s": -2.31,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -2.31,
+   "n": 653,
+   "uptime_s": 3899
+  },
+  "Shadowy Burden": {
+   "per_s": -1.31,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -1.31,
+   "n": 126,
+   "uptime_s": 904
+  },
+  "Price of Failure": {
+   "per_s": 3.87,
+   "direct_per_s": 2.1,
+   "output_drop_per_s": 1.77,
+   "n": 137,
+   "uptime_s": 3014
+  },
+  "Defile Defenses": {
+   "per_s": 0.88,
+   "direct_per_s": 0.91,
+   "output_drop_per_s": -0.03,
+   "n": 4448,
+   "uptime_s": 49930
   },
   "Shameful Fear": {
    "per_s": -2.72,
@@ -1229,194 +1257,117 @@
    "n": 7,
    "uptime_s": 61
   },
-  "Scourge Healing": {
-   "per_s": 4.25,
-   "direct_per_s": 6.45,
-   "output_drop_per_s": -2.2,
-   "n": 212,
-   "uptime_s": 3941
+  "Painful Bond": {
+   "per_s": 4.0,
+   "direct_per_s": 0.34,
+   "output_drop_per_s": 3.66,
+   "n": 34,
+   "uptime_s": 500
   },
-  "Mark of Insecurity": {
-   "per_s": 7.35,
-   "direct_per_s": 8.97,
-   "output_drop_per_s": -1.62,
-   "n": 161,
-   "uptime_s": 1799
-  },
-  "Blurred Vision": {
-   "per_s": 5.53,
+  "Price of Pride": {
+   "per_s": 2.8,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 5.53,
-   "n": 287,
-   "uptime_s": 2054
+   "output_drop_per_s": 2.8,
+   "n": 152,
+   "uptime_s": 697
   },
-  "Putrid Bile": {
-   "per_s": 6.42,
-   "direct_per_s": 6.97,
-   "output_drop_per_s": -0.56,
-   "n": 514,
-   "uptime_s": 8461
-  },
-  "Clumsiness": {
-   "per_s": 0.0,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 0.0,
-   "n": 4,
-   "uptime_s": 16
-  },
-  "Kitah's Burden": {
-   "per_s": -0.74,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": -0.74,
-   "n": 344,
-   "uptime_s": 3055
-  },
-  "Shame": {
-   "per_s": 18.57,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 18.57,
-   "n": 1608,
-   "uptime_s": 7678
-  },
-  "Frustration": {
-   "per_s": 3.29,
-   "direct_per_s": 0.05,
-   "output_drop_per_s": 3.24,
-   "n": 437,
-   "uptime_s": 7079
-  },
-  "Rising Bile": {
-   "per_s": 8.88,
-   "direct_per_s": 8.45,
-   "output_drop_per_s": 0.43,
-   "n": 620,
-   "uptime_s": 9369
-  },
-  "Shatterstone": {
-   "per_s": 69.42,
-   "direct_per_s": 72.03,
-   "output_drop_per_s": -2.62,
-   "n": 881,
-   "uptime_s": 2460
-  },
-  "Lingering Curse": {
-   "per_s": 7.7,
-   "direct_per_s": 7.1,
-   "output_drop_per_s": 0.6,
-   "n": 1064,
-   "uptime_s": 18115
-  },
-  "Mind Wrack": {
-   "per_s": 0.97,
-   "direct_per_s": 1.98,
-   "output_drop_per_s": -1.01,
-   "n": 25851,
-   "uptime_s": 352234
-  },
-  "Rust": {
-   "per_s": 10.67,
-   "direct_per_s": 9.16,
-   "output_drop_per_s": 1.51,
-   "n": 242,
-   "uptime_s": 2592
-  },
-  "Insidious Parasite": {
-   "per_s": 20.38,
-   "direct_per_s": 19.56,
-   "output_drop_per_s": 0.82,
-   "n": 1166,
-   "uptime_s": 13654
+  "Overload": {
+   "per_s": 5.33,
+   "direct_per_s": 3.9,
+   "output_drop_per_s": 1.44,
+   "n": 127,
+   "uptime_s": 486
   },
   "Incendiary Bonds": {
-   "per_s": 59.26,
-   "direct_per_s": 59.46,
-   "output_drop_per_s": -0.2,
-   "n": 51,
-   "uptime_s": 141
+   "per_s": 63.74,
+   "direct_per_s": 61.64,
+   "output_drop_per_s": 2.11,
+   "n": 71,
+   "uptime_s": 201
   },
-  "Ice Spikes": {
-   "per_s": 14.15,
-   "direct_per_s": 11.62,
-   "output_drop_per_s": 2.53,
-   "n": 54,
-   "uptime_s": 291
-  },
-  "Mistrust": {
-   "per_s": 12.91,
-   "direct_per_s": 5.98,
-   "output_drop_per_s": 6.94,
-   "n": 55,
-   "uptime_s": 229
-  },
-  "Mirror of Ice": {
-   "per_s": 16.77,
-   "direct_per_s": 14.34,
-   "output_drop_per_s": 2.42,
-   "n": 77,
-   "uptime_s": 379
-  },
-  "Faintheartedness": {
-   "per_s": 6.58,
-   "direct_per_s": 4.5,
-   "output_drop_per_s": 2.08,
-   "n": 888,
-   "uptime_s": 10523
-  },
-  "Suffering": {
-   "per_s": 5.49,
-   "direct_per_s": 4.95,
-   "output_drop_per_s": 0.54,
-   "n": 801,
-   "uptime_s": 13902
-  },
-  "Meekness": {
-   "per_s": 14.25,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 14.25,
-   "n": 13,
-   "uptime_s": 215
-  },
-  "Lamentation": {
-   "per_s": 9.86,
-   "direct_per_s": 10.98,
-   "output_drop_per_s": -1.11,
-   "n": 6525,
-   "uptime_s": 82039
-  },
-  "Defile Defenses": {
-   "per_s": 0.14,
-   "direct_per_s": 0.86,
-   "output_drop_per_s": -0.72,
-   "n": 2368,
-   "uptime_s": 26160
-  },
-  "Weaken Knees": {
-   "per_s": 16.24,
-   "direct_per_s": 16.88,
-   "output_drop_per_s": -0.64,
-   "n": 3624,
-   "uptime_s": 36753
-  },
-  "Lightning Strike": {
-   "per_s": 43.55,
-   "direct_per_s": 44.75,
-   "output_drop_per_s": -1.21,
-   "n": 5887,
-   "uptime_s": 16418
+  "Binding Chains": {
+   "per_s": 8.82,
+   "direct_per_s": 12.25,
+   "output_drop_per_s": -3.44,
+   "n": 103,
+   "uptime_s": 303
   },
   "Conjure Phantasm": {
-   "per_s": 12.07,
-   "direct_per_s": 10.25,
-   "output_drop_per_s": 1.82,
-   "n": 1294,
-   "uptime_s": 16440
+   "per_s": 11.29,
+   "direct_per_s": 9.81,
+   "output_drop_per_s": 1.48,
+   "n": 3788,
+   "uptime_s": 48085
   },
-  "Painful Bond": {
-   "per_s": 8.93,
+  "Mirror of Ice": {
+   "per_s": 24.18,
+   "direct_per_s": 22.67,
+   "output_drop_per_s": 1.51,
+   "n": 127,
+   "uptime_s": 652
+  },
+  "Ethereal Burden": {
+   "per_s": 0.33,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 8.93,
-   "n": 12,
-   "uptime_s": 161
+   "output_drop_per_s": 0.33,
+   "n": 2401,
+   "uptime_s": 22238
+  },
+  "Backfire": {
+   "per_s": 25.1,
+   "direct_per_s": 21.38,
+   "output_drop_per_s": 3.73,
+   "n": 991,
+   "uptime_s": 7859
+  },
+  "Guilt": {
+   "per_s": 5.0,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 5.0,
+   "n": 1166,
+   "uptime_s": 5840
+  },
+  "Suffering": {
+   "per_s": 5.71,
+   "direct_per_s": 5.24,
+   "output_drop_per_s": 0.47,
+   "n": 1605,
+   "uptime_s": 28356
+  },
+  "Siphon Strength": {
+   "per_s": 7.7,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 7.7,
+   "n": 29,
+   "uptime_s": 227
+  },
+  "Wandering Eye": {
+   "per_s": 62.15,
+   "direct_per_s": 55.45,
+   "output_drop_per_s": 6.69,
+   "n": 60,
+   "uptime_s": 197
+  },
+  "Frustration": {
+   "per_s": 3.62,
+   "direct_per_s": 0.1,
+   "output_drop_per_s": 3.52,
+   "n": 1945,
+   "uptime_s": 29894
+  },
+  "Ineptitude": {
+   "per_s": 27.81,
+   "direct_per_s": 21.86,
+   "output_drop_per_s": 5.95,
+   "n": 80,
+   "uptime_s": 292
+  },
+  "Earthen Shackles": {
+   "per_s": -2.52,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -2.52,
+   "n": 875,
+   "uptime_s": 2929
   },
   "Teinai's Prison": {
    "per_s": 5.11,
@@ -1425,308 +1376,518 @@
    "n": 17,
    "uptime_s": 76
   },
-  "Ethereal Burden": {
-   "per_s": 1.02,
+  "Vocal Minority": {
+   "per_s": -5.27,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 1.02,
-   "n": 475,
-   "uptime_s": 4499
-  },
-  "Diversion": {
-   "per_s": 8.5,
-   "direct_per_s": 0.0,
-   "output_drop_per_s": 8.5,
-   "n": 240,
-   "uptime_s": 1039
-  },
-  "Corrupt Enchantment": {
-   "per_s": 10.93,
-   "direct_per_s": 10.35,
-   "output_drop_per_s": 0.59,
-   "n": 573,
-   "uptime_s": 4157
-  },
-  "Binding Chains": {
-   "per_s": 13.24,
-   "direct_per_s": 18.24,
-   "output_drop_per_s": -5.0,
-   "n": 31,
+   "output_drop_per_s": -5.27,
+   "n": 8,
    "uptime_s": 91
   },
-  "Scourge Enchantment": {
-   "per_s": 4.8,
-   "direct_per_s": 5.13,
-   "output_drop_per_s": -0.33,
-   "n": 304,
-   "uptime_s": 5397
+  "Ice Spikes": {
+   "per_s": 11.58,
+   "direct_per_s": 10.78,
+   "output_drop_per_s": 0.8,
+   "n": 144,
+   "uptime_s": 823
+  },
+  "Scourge Healing": {
+   "per_s": 4.64,
+   "direct_per_s": 6.51,
+   "output_drop_per_s": -1.87,
+   "n": 252,
+   "uptime_s": 4927
+  },
+  "Chilling Winds": {
+   "per_s": 5.81,
+   "direct_per_s": 9.37,
+   "output_drop_per_s": -3.56,
+   "n": 61,
+   "uptime_s": 405
+  },
+  "Mark of Pain": {
+   "per_s": 0.0,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 0.0,
+   "n": 1,
+   "uptime_s": 30
   },
   "Rigor Mortis": {
-   "per_s": -0.89,
+   "per_s": -18.26,
    "direct_per_s": 0.0,
-   "output_drop_per_s": -0.89,
-   "n": 9,
-   "uptime_s": 48
+   "output_drop_per_s": -18.26,
+   "n": 11,
+   "uptime_s": 103
   },
-  "Hidden Caltrops": {
-   "per_s": 3.3,
+  "Mind Wrack": {
+   "per_s": 1.03,
+   "direct_per_s": 1.9,
+   "output_drop_per_s": -0.87,
+   "n": 57814,
+   "uptime_s": 800812
+  },
+  "Arcane Languor": {
+   "per_s": 3.5,
    "direct_per_s": 0.0,
-   "output_drop_per_s": 3.3,
-   "n": 49,
-   "uptime_s": 342
+   "output_drop_per_s": 3.5,
+   "n": 520,
+   "uptime_s": 4216
+  },
+  "Corrupt Enchantment": {
+   "per_s": 16.17,
+   "direct_per_s": 15.52,
+   "output_drop_per_s": 0.65,
+   "n": 745,
+   "uptime_s": 5044
+  },
+  "Soul Barbs": {
+   "per_s": 14.18,
+   "direct_per_s": 13.02,
+   "output_drop_per_s": 1.16,
+   "n": 1968,
+   "uptime_s": 31991
+  },
+  "Barbs": {
+   "per_s": 2.88,
+   "direct_per_s": 3.95,
+   "output_drop_per_s": -1.07,
+   "n": 2423,
+   "uptime_s": 36526
+  },
+  "Shrinking Armor": {
+   "per_s": 6.11,
+   "direct_per_s": 5.65,
+   "output_drop_per_s": 0.45,
+   "n": 3119,
+   "uptime_s": 22494
+  },
+  "Mistrust": {
+   "per_s": 14.18,
+   "direct_per_s": 8.03,
+   "output_drop_per_s": 6.15,
+   "n": 113,
+   "uptime_s": 494
+  },
+  "Ether Phantom": {
+   "per_s": 6.26,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 6.26,
+   "n": 72,
+   "uptime_s": 300
+  },
+  "Kitah's Burden": {
+   "per_s": -0.26,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -0.26,
+   "n": 2347,
+   "uptime_s": 21346
+  },
+  "Crippling Anguish": {
+   "per_s": 10.32,
+   "direct_per_s": 11.07,
+   "output_drop_per_s": -0.75,
+   "n": 534,
+   "uptime_s": 7155
+  },
+  "Mind Freeze": {
+   "per_s": 20.85,
+   "direct_per_s": 20.13,
+   "output_drop_per_s": 0.72,
+   "n": 2642,
+   "uptime_s": 11566
+  },
+  "Power Leech": {
+   "per_s": 14.4,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 14.4,
+   "n": 50,
+   "uptime_s": 442
+  },
+  "Wail of Doom": {
+   "per_s": 20.51,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 20.51,
+   "n": 206,
+   "uptime_s": 1115
+  },
+  "Air of Disenchantment": {
+   "per_s": 0.37,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 0.37,
+   "n": 4937,
+   "uptime_s": 62188
+  },
+  "Arcane Conundrum": {
+   "per_s": 2.76,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 2.76,
+   "n": 931,
+   "uptime_s": 11221
+  },
+  "Lightning Strike": {
+   "per_s": 42.2,
+   "direct_per_s": 43.3,
+   "output_drop_per_s": -1.1,
+   "n": 11767,
+   "uptime_s": 32924
+  },
+  "Malaise": {
+   "per_s": 0.43,
+   "direct_per_s": 0.45,
+   "output_drop_per_s": -0.02,
+   "n": 734,
+   "uptime_s": 14549
+  },
+  "Vile Miasma": {
+   "per_s": 19.02,
+   "direct_per_s": 18.58,
+   "output_drop_per_s": 0.44,
+   "n": 750,
+   "uptime_s": 5094
+  },
+  "Insidious Parasite": {
+   "per_s": 19.34,
+   "direct_per_s": 18.27,
+   "output_drop_per_s": 1.07,
+   "n": 2617,
+   "uptime_s": 30764
+  },
+  "Putrid Bile": {
+   "per_s": 7.63,
+   "direct_per_s": 7.04,
+   "output_drop_per_s": 0.6,
+   "n": 1398,
+   "uptime_s": 22363
+  },
+  "Stolen Speed": {
+   "per_s": 4.14,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 4.14,
+   "n": 278,
+   "uptime_s": 2003
+  },
+  "Life Siphon": {
+   "per_s": 13.3,
+   "direct_per_s": 13.05,
+   "output_drop_per_s": 0.25,
+   "n": 81,
+   "uptime_s": 1025
+  },
+  "Cacophony": {
+   "per_s": 3.94,
+   "direct_per_s": 1.14,
+   "output_drop_per_s": 2.8,
+   "n": 6,
+   "uptime_s": 92
+  },
+  "Conjure Nightmare": {
+   "per_s": 11.17,
+   "direct_per_s": 14.29,
+   "output_drop_per_s": -3.12,
+   "n": 249,
+   "uptime_s": 2988
+  },
+  "Shadow Shroud": {
+   "per_s": 3.84,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 3.84,
+   "n": 922,
+   "uptime_s": 4070
+  },
+  "Shadow of Fear": {
+   "per_s": 2.55,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 2.55,
+   "n": 205,
+   "uptime_s": 3196
+  },
+  "Migraine": {
+   "per_s": 18.37,
+   "direct_per_s": 12.91,
+   "output_drop_per_s": 5.46,
+   "n": 2304,
+   "uptime_s": 29670
+  },
+  "Weaken Knees": {
+   "per_s": 16.28,
+   "direct_per_s": 16.61,
+   "output_drop_per_s": -0.32,
+   "n": 8761,
+   "uptime_s": 88105
+  },
+  "Deep Freeze": {
+   "per_s": 14.29,
+   "direct_per_s": 15.59,
+   "output_drop_per_s": -1.3,
+   "n": 100,
+   "uptime_s": 787
+  },
+  "Seeping Wound": {
+   "per_s": -27.37,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": -27.37,
+   "n": 6,
+   "uptime_s": 27
+  },
+  "Shared Burden": {
+   "per_s": 1.69,
+   "direct_per_s": 0.0,
+   "output_drop_per_s": 1.69,
+   "n": 36,
+   "uptime_s": 594
   }
  },
  "roles": {
   "Hammer A": {
-   "median": 14.0,
-   "n": 177
+   "median": 13.9,
+   "n": 449
   },
   "Paragon": {
-   "median": 8.3,
-   "n": 539
+   "median": 8.4,
+   "n": 1397
   },
   "Hammer B": {
-   "median": 13.9,
-   "n": 179
+   "median": 14.2,
+   "n": 455
   },
   "Ranger": {
-   "median": 5.3,
-   "n": 1149
+   "median": 5.6,
+   "n": 2862
   },
   "Mes/A": {
-   "median": 6.2,
-   "n": 1811
+   "median": 6.7,
+   "n": 5200
   },
   "Monk 4 (WoC)": {
    "median": 8.0,
-   "n": 1091
+   "n": 2203
   },
   "Mesmer": {
-   "median": 4.9,
-   "n": 4215
+   "median": 4.8,
+   "n": 8082
   },
   "Stand Mes": {
-   "median": 6.7,
-   "n": 1749
+   "median": 5.9,
+   "n": 4922
   },
   "Prot": {
    "median": 0.0,
-   "n": 5821
+   "n": 12678
   },
   "7 Monk": {
    "median": 0.0,
-   "n": 6264
+   "n": 13832
   },
   "8 Monk": {
    "median": 0.0,
-   "n": 5839
+   "n": 13150
   },
   "Air Ele": {
-   "median": 8.2,
-   "n": 1349
+   "median": 8.3,
+   "n": 2213
   },
   "AoB Derv": {
-   "median": 8.2,
-   "n": 2182
+   "median": 9.1,
+   "n": 4787
   },
   "Fire Ele": {
-   "median": 7.4,
-   "n": 1071
+   "median": 7.7,
+   "n": 2054
   },
   "Hammer": {
-   "median": 12.8,
-   "n": 2580
+   "median": 13.3,
+   "n": 5912
   },
   "Monk 4": {
    "median": 0.0,
-   "n": 154
+   "n": 191
   },
   "Necromancer": {
-   "median": 6.9,
-   "n": 759
+   "median": 8.2,
+   "n": 1617
   },
   "Dervish": {
-   "median": 7.1,
-   "n": 1263
+   "median": 7.3,
+   "n": 2640
   },
   "Ritualist": {
    "median": 5.2,
-   "n": 2367
+   "n": 4565
   },
   "Ritualist 1": {
-   "median": 2.8,
-   "n": 95
+   "median": 4.7,
+   "n": 158
   },
   "Ritualist 2": {
-   "median": 4.5,
-   "n": 95
+   "median": 2.9,
+   "n": 162
   },
   "Ritualist 3": {
-   "median": 2.8,
-   "n": 12
+   "median": 5.6,
+   "n": 53
   },
   "Rit/Para": {
-   "median": 3.4,
-   "n": 90
+   "median": 3.2,
+   "n": 157
   },
   "Necromancer 1": {
-   "median": 6.8,
-   "n": 251
+   "median": 8.0,
+   "n": 703
   },
   "Air Ele 1": {
-   "median": 7.0,
-   "n": 421
+   "median": 8.4,
+   "n": 1104
   },
   "Necromancer 2": {
-   "median": 3.6,
-   "n": 254
+   "median": 6.1,
+   "n": 701
   },
   "Air Ele 2": {
-   "median": 8.8,
-   "n": 425
+   "median": 9.4,
+   "n": 1103
   },
   "Air Ele 3": {
-   "median": 8.8,
-   "n": 260
+   "median": 8.6,
+   "n": 593
   },
   "Air Ele 4": {
-   "median": 8.5,
-   "n": 145
+   "median": 8.1,
+   "n": 294
   },
   "Monk 2 (WoC)": {
-   "median": 5.6,
-   "n": 239
+   "median": 5.5,
+   "n": 602
   },
   "Monk 3 (WoC)": {
    "median": 7.2,
-   "n": 755
+   "n": 1507
   },
   "Monk 5 (WoC)": {
-   "median": 7.6,
-   "n": 864
+   "median": 8.0,
+   "n": 2038
   },
   "Snare (WoC)": {
-   "median": 4.6,
-   "n": 17
+   "median": 5.5,
+   "n": 34
   },
   "7 Monk (WoC)": {
    "median": 5.5,
-   "n": 157
+   "n": 466
   },
   "AoB Derv 1": {
-   "median": 9.2,
-   "n": 20
+   "median": 9.8,
+   "n": 31
   },
   "AoB Derv 2": {
-   "median": 10.6,
-   "n": 16
+   "median": 10.8,
+   "n": 25
   },
   "Warrior": {
-   "median": 11.6,
-   "n": 1912
+   "median": 12.3,
+   "n": 3819
   },
   "Water Ele": {
-   "median": 7.7,
-   "n": 568
+   "median": 7.9,
+   "n": 1442
   },
   "Paragon 1": {
-   "median": 10.3,
-   "n": 547
+   "median": 10.5,
+   "n": 1016
   },
   "Paragon 2": {
-   "median": 11.1,
-   "n": 534
+   "median": 11.3,
+   "n": 1006
   },
   "Assassin": {
-   "median": 10.5,
-   "n": 353
+   "median": 10.1,
+   "n": 685
   },
   "Prot (WoC)": {
-   "median": 5.2,
-   "n": 239
+   "median": 5.5,
+   "n": 573
   },
   "Earth Ele": {
-   "median": 6.5,
-   "n": 45
+   "median": 7.7,
+   "n": 95
   },
   "Necromancer 3": {
-   "median": 4.7,
-   "n": 27
+   "median": 7.6,
+   "n": 81
   },
   "Necromancer 4": {
-   "median": 8.1,
-   "n": 26
+   "median": 7.4,
+   "n": 79
   },
   "Necromancer 5": {
-   "median": 3.6,
-   "n": 28
+   "median": 8.7,
+   "n": 78
   },
   "Monk 5": {
    "median": 0.0,
-   "n": 166
+   "n": 167
   },
   "Necromancer 6": {
-   "median": 6.6,
-   "n": 26
+   "median": 8.6,
+   "n": 75
   },
   "Warrior 2": {
-   "median": 11.2,
-   "n": 350
+   "median": 10.9,
+   "n": 648
   },
   "Warrior 1": {
-   "median": 11.2,
-   "n": 365
+   "median": 10.8,
+   "n": 673
   },
   "Monk 1 (WoC)": {
    "median": 5.5,
-   "n": 112
+   "n": 160
   },
   "Assassin 1": {
-   "median": 13.3,
-   "n": 66
+   "median": 13.9,
+   "n": 227
   },
   "Assassin 2": {
-   "median": 13.8,
-   "n": 68
+   "median": 14.6,
+   "n": 231
   },
   "Stand Mes 1": {
-   "median": 5.5,
-   "n": 75
+   "median": 4.8,
+   "n": 244
   },
   "Stand Mes 2": {
-   "median": 5.9,
-   "n": 76
-  },
-  "Dervish 1": {
-   "median": 7.8,
-   "n": 201
-  },
-  "Dervish 2": {
-   "median": 5.9,
-   "n": 203
+   "median": 6.4,
+   "n": 247
   },
   "Monk 1": {
    "median": 0.0,
-   "n": 182
+   "n": 292
+  },
+  "Dervish 1": {
+   "median": 6.4,
+   "n": 328
+  },
+  "Dervish 2": {
+   "median": 5.0,
+   "n": 339
   },
   "Air Ele 5": {
-   "median": 8.4,
-   "n": 45
+   "median": 8.3,
+   "n": 123
   },
   "Fire Ele 1": {
-   "median": 7.7,
-   "n": 129
+   "median": 7.9,
+   "n": 235
   },
   "Fire Ele 2": {
-   "median": 7.0,
-   "n": 130
+   "median": 8.1,
+   "n": 228
   },
   "Ele 1": {
-   "median": 5.7,
-   "n": 6
+   "median": 4.8,
+   "n": 15
   },
   "Ele 2": {
    "median": 4.2,
-   "n": 5
+   "n": 14
   },
   "Ele 3": {
    "median": 7.1,
@@ -1749,70 +1910,98 @@
    "n": 4
   },
   "Necromancer 7": {
-   "median": 6.5,
-   "n": 6
-  },
-  "Monk 3": {
-   "median": 0.0,
-   "n": 36
+   "median": 6.2,
+   "n": 15
   },
   "Warrior 3": {
    "median": 8.5,
-   "n": 39
+   "n": 53
   },
   "Ele": {
-   "median": 5.2,
-   "n": 30
+   "median": 5.9,
+   "n": 62
   },
   "Ranger 1": {
-   "median": 8.8,
-   "n": 48
+   "median": 9.6,
+   "n": 127
   },
   "Ranger 2": {
-   "median": 10.6,
-   "n": 44
+   "median": 10.2,
+   "n": 122
   },
   "Ranger 3": {
-   "median": 11.9,
-   "n": 34
+   "median": 11.5,
+   "n": 72
+  },
+  "Monk 3": {
+   "median": 0.0,
+   "n": 44
   },
   "8 Monk (WoC)": {
-   "median": 5.5,
-   "n": 14
+   "median": 5.7,
+   "n": 25
   },
   "Warrior 5": {
-   "median": 10.9,
-   "n": 4
+   "median": 10.8,
+   "n": 13
   },
   "Warrior 4": {
-   "median": 4.3,
-   "n": 15
+   "median": 5.5,
+   "n": 22
   },
   "Dervish 3": {
-   "median": 2.4,
-   "n": 33
+   "median": 1.1,
+   "n": 66
+  },
+  "Assassin 3": {
+   "median": 19.4,
+   "n": 20
+  },
+  "Ranger 4": {
+   "median": 4.0,
+   "n": 7
+  },
+  "Hammer C": {
+   "median": 20.6,
+   "n": 5
+  },
+  "Water Ele 1": {
+   "median": 4.5,
+   "n": 7
+  },
+  "Water Ele 2": {
+   "median": 6.4,
+   "n": 8
   },
   "Monk 2": {
    "median": 0.0,
-   "n": 3
+   "n": 22
   },
-  "Assassin 3": {
-   "median": 15.8,
-   "n": 6
+  "Stand Mes 3": {
+   "median": 8.5,
+   "n": 34
+  },
+  "Stand Mes 4": {
+   "median": 0.3,
+   "n": 33
+  },
+  "Warrior 6": {
+   "median": 16.4,
+   "n": 2
   }
  },
  "classes": {
   "frontline": {
-   "median": 10.6,
-   "n": 10006
+   "median": 11.1,
+   "n": 21352
   },
   "midline": {
-   "median": 6.4,
-   "n": 22886
+   "median": 6.6,
+   "n": 50823
   },
   "healer": {
    "median": 0.0,
-   "n": 18604
+   "n": 40669
   }
  }
 }

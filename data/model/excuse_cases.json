@@ -1,88 +1,93 @@
 {
  "deaths": {
-  "read": 8831,
-  "with a monk in the fight": 7050,
-  "no monk in the fight": 1781,
+  "read": 16893,
+  "with a monk in the fight": 13540,
+  "no monk in the fight": 3353,
   "every monk in the fight out": {
-   "deaths": 72,
-   "share": 0.010212765957446808,
-   "matches": 57
+   "deaths": 117,
+   "share": 0.008641063515509601,
+   "matches": 92
   },
   "some of them out, not all": {
-   "deaths": 282,
-   "share": 0.04,
-   "matches": 136
+   "deaths": 483,
+   "share": 0.03567208271787297,
+   "matches": 247
   },
   "none out, one or more possibly out": {
-   "deaths": 156,
-   "share": 0.022127659574468085,
-   "matches": 86
+   "deaths": 407,
+   "share": 0.030059084194977843,
+   "matches": 186
   },
   "none out": {
-   "deaths": 6540,
-   "share": 0.9276595744680851,
-   "matches": 520
+   "deaths": 12533,
+   "share": 0.9256277695716396,
+   "matches": 1010
   },
-  "monks read at a death": 14383,
-  "of them out": 0.025863867065285408
+  "monks read at a death": 27410,
+  "of them out": 0.02276541408245166
  },
  "accounts": {
   "out at the death": {
-   "monks": 369,
-   "from": 43.50650406504065,
-   "to": 10.685636856368564,
-   "spent": 88.30623306233062,
-   "taken": 3.4008130081300814,
-   "unsure": 1.5579945799457995,
-   "came_back": 58.886178861788615
+   "monks": 619,
+   "from": 44.43683360258481,
+   "to": 10.7859450726979,
+   "spent": 90.38772213247172,
+   "taken": 3.779644588045234,
+   "unsure": 1.7263327948303715,
+   "came_back": 60.516478190630046
   },
   "possibly out": {
-   "monks": 170,
-   "from": 44.120588235294115,
-   "to": 26.29882352941176,
-   "spent": 82.23529411764706,
-   "taken": 4.5194117647058825,
-   "unsure": 1.8900000000000001,
-   "came_back": 68.93294117647059
+   "monks": 442,
+   "from": 43.898868778280544,
+   "to": 27.11787330316742,
+   "spent": 89.58144796380091,
+   "taken": 4.157013574660634,
+   "unsure": 1.67737556561086,
+   "came_back": 76.9574660633484
   },
   "not out": {
-   "monks": 13473,
-   "from": 55.18321828842871,
-   "to": 50.08845839827804,
-   "spent": 71.3964966970979,
-   "taken": 3.3266533066132267,
-   "unsure": 1.4592147257477919,
-   "came_back": 69.62839011356046
+   "monks": 25647,
+   "from": 55.262627207860575,
+   "to": 50.4430420711974,
+   "spent": 72.83970834795493,
+   "taken": 3.1149959059539127,
+   "unsure": 1.3867235934027373,
+   "came_back": 71.13511911724568
   },
-  "out monks with 20 or more taken in the minute": 0.04336043360433604
+  "out monks with 20 or more taken in the minute": 0.045234248788368334
  },
  "denial in those minutes": {
-  "Malaise": 0.0171607354002951,
-  "Shame": 0.15603712578609788,
-  "Energy Burn": 0.20560653782163313,
-  "Mind Wrack": 0.1063756317557317,
-  "Power Leak": 0.19395816547553046,
-  "Energy Surge": 0.319773562003621,
-  "Guilt": 0.0010882417570918844
+  "Malaise": 0.014003365005112756,
+  "Mind Wrack": 0.10854065348259338,
+  "Energy Surge": 0.3226708766153113,
+  "Energy Burn": 0.20228741061340708,
+  "Shame": 0.17804444931563013,
+  "Power Leak": 0.173695360933526,
+  "Guilt": 0.0007578840344149285
  },
  "kill jobs": {
   "did not kill": {
-   "plays": 2298,
-   "with midline read": 2125,
-   "one or more out": 0.001411764705882353,
-   "out a second or more": 0.010823529411764706,
-   "lowest midline player": 46.02428235294118
+   "plays": 4534,
+   "with midline read": 4202,
+   "one or more out": 0.0014278914802475012,
+   "out a second or more": 0.016658733936220846,
+   "lowest midline player": 44.215920990004754
   },
   "killed": {
-   "plays": 919,
-   "with midline read": 883,
-   "one or more out": 0.0033975084937712344,
-   "out a second or more": 0.04190260475651189,
-   "lowest midline player": 37.30758776896942
+   "plays": 1774,
+   "with midline read": 1707,
+   "one or more out": 0.0035149384885764497,
+   "out a second or more": 0.042765084944346804,
+   "lowest midline player": 36.50732278851787
   }
  },
  "moments": {
   "every monk out": [
+   {
+    "rid": "102d8727-2bd9-5765-aee1-4935fff0e27c",
+    "t": 59,
+    "sentence": "0:59 Team Stand Mes dies: every monk in his fight was out of energy (Prot at 12 (out); 7 Monk at 14 (out)). Prot, over the 60 s before he went from 69 to 12: spent 120 on casts, had 0 taken, and 63 came back. 7 Monk, over the 60 s before he went from 67 to 14: spent 100 on casts, had 0 taken, and 47 came back."
+   },
    {
     "rid": "36a65ac6-e25a-5d66-a8ed-2bf1032f243a",
     "t": 72,
@@ -99,17 +104,22 @@
     "sentence": "3:29 Fun 7 Monk dies: every monk in his fight was out of energy (7 Monk at 0 (out); 8 Monk at 8 (out)). 7 Monk, over the 60 s before he went from 52 to 0: spent 125 on casts, had 13 taken (Guilt 13; 13 of it not sure), and 86 came back. 8 Monk, over the 60 s before he went from 49 to 8: spent 115 on casts, had 0 taken, and 74 came back."
    },
    {
+    "rid": "dca58d4b-d092-5123-a0cf-939c9922f0ba",
+    "t": 79,
+    "sentence": "1:19 Book Stand Mes dies: every monk in his fight was out of energy (Prot at 17 (out); 7 Monk at 5 (out)). Prot, over the 60 s before he went from 55 to 17: spent 105 on casts, had 14 taken (Shame 14; 14 of it not sure), and 81 came back. 7 Monk, over the 60 s before he went from 54 to 5: spent 120 on casts, had 0 taken, and 71 came back."
+   },
+   {
     "rid": "ee3a719f-bd1a-561d-a5b5-57cae6999c1f",
     "t": 1589,
     "sentence": "26:29 Book Dervish dies: every monk in his fight was out of energy (Prot at 14 (out); 7 Monk at 17 (out)). Prot, over the 60 s before he went from 68 to 14: spent 110 on casts, had 5 taken (Shame 5; 5 of it not sure), and 61 came back. 7 Monk, over the 60 s before he went from 57 to 17: spent 85 on casts, had 7 taken (Energy Burn 7; 7 of it not sure), and 52 came back."
-   },
-   {
-    "rid": "f221e39f-faa4-5772-a498-b87e532515a6",
-    "t": 196,
-    "sentence": "3:16 \u6226\u6226\u6226\u6226 Air Ele 1 dies: every monk in his fight was out of energy (Prot at 8 (out); 8 Monk at 6 (out)). Prot, over the 60 s before he went from 12 to 8: spent 50 on casts, had 0 taken, and 46 came back. 8 Monk, over the 60 s before he went from 33 to 6: spent 90 on casts, had 0 taken, and 63 came back."
    }
   ],
   "drained": [
+   {
+    "rid": "2bbdd83c-7649-5482-abb3-f9080ec5b956",
+    "t": 1394,
+    "sentence": "23:14 GW\ud06c Hammer dies: 1 of the 3 monks in his fight was out of energy (Prot at 47; 7 Monk at 15 (out); 8 Monk at 48). 7 Monk, over the 60 s before he went from 70 to 15: spent 105 on casts, had 37 taken (Shame 30, Energy Surge 5, Mind Wrack 2; 30 of it not sure), and 87 came back."
+   },
    {
     "rid": "99494912-895b-5094-a0a0-0d82dd969946",
     "t": 679,
@@ -126,17 +136,17 @@
     "sentence": "20:28 \uc637\uc637\uc637\uc637 Mes/A dies: 1 of the 2 monks in his fight was out of energy (Prot at 26; 7 Monk at 0 (out)). 7 Monk, over the 60 s before he went from 59 to 0: spent 95 on casts, had 33 taken (Power Leak 23, Energy Surge 9, Mind Wrack 1; 23 of it not sure), and 69 came back."
    },
    {
-    "rid": "9b0816e2-c0eb-5797-a1b1-9962c8415307",
-    "t": 75,
-    "sentence": "1:15 Apes 7 Monk dies: 1 of the 2 monks in his fight was out of energy (Prot at 15 (out); 7 Monk at 58). Prot, over the 60 s before he went from 72 to 15: spent 65 on casts, had 31 taken (Power Leak 17, Energy Burn 10, Mind Wrack 4; 17 of it not sure), and 39 came back."
-   },
-   {
-    "rid": "ab2c7e42-bd7b-5312-a699-3ee39fb07c97",
-    "t": 704,
-    "sentence": "11:44 True 7 Monk dies: 1 of the 2 monks in his fight was out of energy (Prot at 47; 7 Monk at 13 (out)). 7 Monk, over the 60 s before he went from 57 to 13: spent 95 on casts, had 31 taken (Shame 26, Energy Burn 5; 31 of it not sure), and 82 came back."
+    "rid": "8bf3fe57-0618-5a9f-a428-aa4eda92c18b",
+    "t": 99,
+    "sentence": "1:39 EDGE Prot dies: 1 of the 3 monks in his fight was out of energy (Prot at 48; 7 Monk at 17 (out); 8 Monk at 50). 7 Monk, over the 60 s before he went from 67 to 17: spent 85 on casts, had 33 taken (Energy Surge 18, Power Leak 14, Mind Wrack 1; 14 of it not sure), and 68 came back."
    }
   ],
   "midline out": [
+   {
+    "rid": "5e048e82-5096-54d7-a22b-bba4f491614d",
+    "t": 377,
+    "sentence": "6:17 to 7:02 hold does not kill: Ritualist was out for 34 of 46 s (lowest 2; over the 60 s before he went from 3 to 5: spent 85 on casts, had 0 taken, and 87 came back); the other 2 midline were not out."
+   },
    {
     "rid": "70134991-57bc-5b1d-a499-e6d242bb35af",
     "t": 1346,
@@ -146,6 +156,11 @@
     "rid": "90f6bf08-15cd-5e38-aa98-23e1837b79e0",
     "t": 480,
     "sentence": "8:00 to 8:45 Chew does not kill: Water Ele was out for 22 of 44 s (lowest 0; the minute before is not read); the other 2 midline were not out."
+   },
+   {
+    "rid": "c1fb82ff-3538-5a02-a2d4-3ab9d54765d8",
+    "t": 1626,
+    "sentence": "27:06 to 27:51 hold does not kill: Stand Mes was out for 14 of 26 s (lowest 2; the minute before is not read)."
    },
    {
     "rid": "d26a7f5c-428f-5b34-a25c-11b4dcb407be",
