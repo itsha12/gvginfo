@@ -28,6 +28,12 @@ in that situation and what the win chance usually is at Time X."
 - The sentence he wants, no label of the four needed: "You made decision Y (which it already does); it resulted in
   -15% WR; teams in similar situations making decision Y usually resulted in +10% WR."
 
+- **His correction to the coordinator, 1 December:** "Time Y is not just relating to deaths, it was just an example
+  of a time measurement not associated with a decision but rather with an execution (e.g. failed spike would go here
+  too). Time X was just my fill in for the time before it has an effect. It will be different based on the win
+  chance." So Time Y is the measured time for any kind of execution event (deaths, failed spikes, ...) to show on
+  the win chance; Time X the same for each kind of decision; both read from the win chance, not set by hand.
+
 ## Where the engine differs (Fable's reading of the code and SPEC; a Reading session confirms 2 and 4)
 1. No Time X: every kind is read at 60, 90, 180 s and the verdict is at 180 s. R-890 already asks for the times from
    a check; `followed` (every 30 s) was built in round 1; `cases.py times` on `round2-sentences` waits to show him.
