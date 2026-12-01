@@ -53,11 +53,11 @@ jobs:
       - name: The batch's plays file
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n families -D /tmp/fam && ls -la /tmp/fam
+        run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n families -D /tmp/fam && gunzip /tmp/fam/plays.json && ls -la /tmp/fam
       - name: The win chance (cases.py winchance)
-        run: cd /tmp/engine && python3 tools/replay_analysis/cases.py winchance /tmp/fam/plays.json.gz --json /tmp/winchance.json
+        run: cd /tmp/engine && python3 tools/replay_analysis/cases.py winchance /tmp/fam/plays.json --json /tmp/winchance.json
       - name: The reports (export.py, the stand-in's prices)
-        run: python3 tools/report/export.py /tmp/engine /tmp/fam/plays.json.gz /tmp/winchance.json /tmp/reports
+        run: python3 tools/report/export.py /tmp/engine /tmp/fam/plays.json /tmp/winchance.json /tmp/reports
       - name: Commit to the reports branch
         run: |
           cd /tmp/reports
