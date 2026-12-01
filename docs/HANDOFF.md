@@ -43,18 +43,25 @@ removal are filed (R-960, R-961) and built.
   pushed).** MBP v Crew 18:46: the runners are not down flags (flag lead -0.53 against -0.69 for those who held off;
   plain results equal); the 3.3-point gap is the adjustment for the two groups starting 12 points apart. Across all
   1,011 matches: the two teams' chances fail to add to 100 by 3+ points in 8% of readings; 3.2% of 5 s steps jump 8+
-  points, a fifth of them undone within 15 s. Three questions for him (Men v HC, link above):
-  - **5. A first boost:** at 3:00 the win model jumps 28 points the moment it lands (morale gap +30 to -50), while
-    the stand is worth 5 and the flag lead 2. Is a first boost in an even game worth that much, and should the
-    chance move before it lands (as the stand is taken)? Recommended: far less, moving as the stand is taken.
-  - **6. A death undone by a quick res:** priced as a full death until the res, then taken back 5 to 10 s later
-    (0:50, 6:25, 12:15). Does a death hard-ressed within 10 s cost more than its death penalty (the res spent, the
-    seconds down)? Recommended: a little more, the res skill's recharge and the seconds a player is down.
-  - **7. Who was ahead at 25:00:** the win model holds Men at 70 to 80% from 13:30 to 26:10 on HC's death penalty
-    alone, then drops to 9% in 25 s (26:10 to 26:35) as HC's split and Lord damage tell. How much is death penalty
-    worth against a team that splits and plays for Lord damage? Recommended: his read of 25:00 on the replay first.
-  For Reading: the rule checks still missing across all matches (the boost jump, deaths undone by a res, lag at a
-  collapse) and why the stand reads "nobody holds it" from 0:00 to 4:50 of Men v HC though HC is boosted at 3:00.
+  points, a fifth of them undone within 15 s.
+- **For Reading to file, his answers on the logic pass (1 December, to the Fable chat):** the Men v HC walk "is SO
+  AWESOME!!!"; the win model's "reasoning and win chance is generally exactly what I would expect (though I don't
+  know about actual numbers, just general direction)". A death "costs a lot (especially on a monk)"; a quick res
+  takes it back, but "it probably isn't reversed all the way because the dead team's monk gets ressed with low
+  energy, has some DP, and was down for some time". A boost: "10WP sounds reasonable I think?" (the model gives 28).
+  A flag lead matters because the enemy "EITHER has to run a flag (giving up flag advantage) OR give up a boost": "a
+  small WP (based on giving up player advantage) until a boost where it increases quite a bit"; about the same for
+  the first 1:30 of a 2-minute boost clock while the enemy can still choose when to run, and "once it gets to the
+  30s mark ... the team HAS to either run or give up the boost". Men v HC at 25:00: "closer to 55/45 for Men because
+  if a game is going to 28, we generally think NPCs are worth a lot. But that's just a guess" (not a correction).
+  Found since: MBP v Crew's 60 s read falls mid-exchange (the enemy still holds the stand in 36 of 60 like spots at
+  60 s, 18 at 150 s; the runners' plain result -2.4 at 60 s, +1.5 at 180 s); hdm v Men 0f1fd794: boosts priced at
+  the tick though 30 s away with the enemy runner stopped, a one-reading fight flicker moving the chance 14 and back
+  (2:25), two deaths 64 to 39 to 57 in 10 s (12:45). Still for Reading: the rule checks across all matches (boost
+  jump, deaths undone by a res, lag at a collapse) and the stand read as nobody's at Men v HC 0:00 to 4:50.
+- **8. Read a flag decision at the end of its exchange** (both runs home), not at a fixed 60 s. Recommended: yes.
+- **9. His boost-clock rule as a test on the data:** the chance a boost lands, by seconds left against the enemy's
+  run time, to see whether the price should rise as the clock passes the run time. Recommended: yes.
 - **For Reading, part of the price review (his "Sounds good", 1 December, to a Fable chat):** a logic pass on the
   price. Part 1, without him: both prices (`winmodel-series` and the stand-in) tested against symmetry (an equal
   trade, such as both teams running at once, nets to about zero), strength never moving the chance inside a game,
