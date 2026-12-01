@@ -140,8 +140,8 @@ def result_words(t):
     return f"{pts(v['effect'])} ({pts(v['range'][0])} to {pts(v['range'][1])})" if v else "no verdict"
 
 
-def model_words(m):
-    if m is None: return "not read"
+def model_words(m, held):
+    if m is None: return "too few to call" if held else "not read"
     return f"{m['verdict']}, {pts(m['effect'])}"
 
 
@@ -156,7 +156,7 @@ def render():
         for name, key, when, t in family_tests(d):
             est = estimate(t, n_now)
             rows.append(dict(fam=fam, name=name, q=SITUATIONS.get(key, key), mapped=key in SITUATIONS, when=when, t=t, est=est,
-                             group=group_of(t, est, n_now), m=(mv or {}).get(name)))
+                             group=group_of(t, est, n_now), m=(mv or {}).get(name), mheld=name in (mv or {})))
     groups = ("better", "worse", "no clear difference", "not enough matches")
     count = {g: sum(r["group"] == g for r in rows) for g in groups}
     today = datetime.date.today().isoformat()
@@ -200,6 +200,10 @@ def render():
         return "none" if abs(e) < 0.05 else (f"toward the advice ({pts(e)})" if e > 0 else f"against the advice ({pts(e)})")
 
     mcol = mv is not None
+    if mcol:
+        agree = sum((r["m"] or {}).get("verdict", "too few to call") == ((r["t"].get("v") or {}).get("verdict") or "too few to call") for r in rows if r["mheld"])
+        L += [f"**The two prices agree on {agree} of {sum(r['mheld'] for r in rows)} tests.** Where they disagree, the advice reads one way on one price "
+              "and another way on the other: such a row is weaker evidence than one both prices read alike.", ""]
     for g in groups:
         R = [r for r in rows if r["group"] == g]
         L += [f"## {g[0].upper() + g[1:]} ({len(R)})", ""]
@@ -211,7 +215,7 @@ def render():
             for r in R:
                 t = r["t"]
                 L.append(f"| {r['q']} | {r['when']} | {advice_words(t)} | {num(t['matched'])} of {num(t['rows'])} cases ({num(t.get('matches') or 0)} matches) | "
-                         f"{result_words(t)} |" + (f" {model_words(r['m'])} |" if mcol else "") + f" {r['fam']} |")
+                         f"{result_words(t)} |" + (f" {model_words(r['m'], r['mheld'])} |" if mcol else "") + f" {r['fam']} |")
         else:
             R.sort(key=lambda r: r["est"])
             L += ["Nearest to being called first.", "",
@@ -221,7 +225,7 @@ def render():
             for r in R:
                 t = r["t"]
                 L.append(f"| {r['q']} | {r['when']} | {advice_words(t)} | {num(t.get('matched', 0))} of {num(t.get('rows', 0))} cases | {result_words(t)} | "
-                         f"{lean(r)} | {est_words(r)} |" + (f" {model_words(r['m'])} |" if mcol else "") + f" {r['fam']} |")
+                         f"{lean(r)} | {est_words(r)} |" + (f" {model_words(r['m'], r['mheld'])} |" if mcol else "") + f" {r['fam']} |")
         L.append("")
     unm = sorted({r["name"] for r in rows if not r["mapped"]})
     if unm: L += ["## Not yet put in GvG words", "", "A new test the page has no words for yet (shown by its engine name above): " + "; ".join(unm) + ".", ""]
