@@ -31,6 +31,9 @@ Items 1 to 3 and his marks (4) he has put off (1 December); the second-runner fi
 - **4. Still with him:** his marks on round 1's five reports (R-938: MBP v Crew b2611ae9, BcS v Book 773967ee, chic
   v cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c); the worked examples, one for each kind of moment, and
   the figures of Time X and Time Y, which the Sentences session puts to him (R-950, R-943).
+- **5. A look at round 2's team report** (branch `round2-team-report` 5d7630c, not on the site yet; the "2-minute
+  cycles" view, decision lines in round 1's form and not for marking): Men v RACK, RACK's run 0:57 to 3:53, and One
+  v Crew 4:21; detail in OPUS.md. Also his to delete: `report-by-team`, superseded by it.
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. Then `docs/WORKFLOW.md`,
