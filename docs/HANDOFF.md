@@ -78,11 +78,11 @@ job is, then only the notes named beside the item you take up. Plan `docs/PLAN.m
   interrupted is a fault only where it landed; each skill at the runner is its own chance; a monk whose removal
   took another condition is no chance; a slow begun before the pickup is not the run's; a bow attack lands inside
   2.5 s; the two Reading faults were left for a session of their own (each moves plays).
-- Opus: the workflow "Export match reports" is on main. Earlier items: notes 38, last item; the specification, 7.
+- Opus: the advice list (`knowledge/advice.md`, Model tab): "not enough matches" = under 30 cases a side, or a range over 8 points
+  needing 3x today's matches to call; rewritten by Train batch's finish job. Earlier: export workflow on main; notes 38; spec, 7.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
-- Your count of "2 caps in 80" at the obelisk does not hold (Open, Reading 1; notes 44 round 2, last part).
-- Done by Opus, 1 December: the run report, the exporter (`reports` 2ac68aa), `docs/opus/round1-checkpoint.md`, the readability test.
+- Done by Opus, 1 December: run report, exporter (`reports` 2ac68aa), `docs/opus/round1-checkpoint.md`, readability test, advice list.
 
 ## Cautions
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's
