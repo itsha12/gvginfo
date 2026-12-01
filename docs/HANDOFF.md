@@ -36,11 +36,9 @@ removal are filed (R-960, R-961) and built.
 - **His word to Reading (1 December, late), with his go for the price review first:** "We are trying to improve the
   win model price so that it beats the stand in." The price review (Next 2) goes ahead of Phase B (Next 1); its
   session is started from the desktop app (not over Remote Control).
-- **4. The match for the price's walk-through: Men v HC** (MAT 21 November, Imperial Isle, 28:14, HC won on Lord
-  damage, https://gvg.report/report/fab6db23-d17f-5f25-a3ad-21d104f56939#map: 35 deaths, 24 to spikes, 11 flag
-  moments, 8 splits, stand-in chance 15 to 90). Second choice hdm v Men (2 November, Nomad's Isle, 0f1fd794): more
-  flag play, but one-sided on the price. Recommended: Men v HC. He asked for two top guilds, long, with flags,
-  splits, deaths and spikes.
+- **Settled: the match for the price's walk-through is Men v HC** ("Yes, that match looks good", 1 December): MAT
+  21 November, Imperial Isle, 28:14, HC won on Lord damage,
+  https://gvg.report/report/fab6db23-d17f-5f25-a3ad-21d104f56939#map. Nothing waits on him here.
 - **For Reading, part of the price review (his "Sounds good", 1 December, to a Fable chat):** a logic pass on the
   price. Part 1, without him: both prices (`winmodel-series` and the stand-in) tested against symmetry (an equal
   trade, such as both teams running at once, nets to about zero), strength never moving the chance inside a game,
@@ -49,7 +47,7 @@ removal are filed (R-960, R-961) and built.
   MBP v Crew 18:46 (held off 0.8%, ran at once 4.1%): his "why would they be down flags? I would expect two teams
   that run at the same time (all else being equal) to maintain the same flag advantage." Split into kills, deaths,
   flag lead and players at the stand; tell apart the stand-in's fixed flag rule, a runner leaving a 5 v 3 stand, and
-  groups not level before the call. Part 2, with him: the match of item 4 walked on the win model's chance, each
+  groups not level before the call. Part 2, with him: Men v HC (above) walked on the win model's chance, each
   sizeable move given its cause in GvG terms with replay link and time, Part 1's failures marked; he says where the
   timing or size looks wrong. His question: "1. if the timing is right; 2. whether there are things to improve".
 
