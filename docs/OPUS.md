@@ -27,37 +27,21 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   METHODS is rewritten.
 - The readability test's four small word faults of 2026-11-29 (`docs/opus/readability-2026-11-29-late.md`) wait for
   round 1's one pass of words (R-903), with the test itself at its checkpoint.
-- **His answers of 2026-11-30, 22:25, on 3.8 (the first-minute errands), to file as the next rulings, worked into
-  `docs/opus/execution-round2-draft.md` 3.8:** (1) the vine seed is one decision of the opening with four answers
-  (kept home, own circle, their circle, later); a split through a vine is read as the split it is. (2) Both costs are
-  said as figures beside the decision's price: the enemy's entries over a team's own vine, and the carrier's time away
-  from the stand at the start. (3) A vine stays up for the whole match; either team can pick up (steal) either seed;
-  a dropped seed knocks down as the wiki says but is not used as a weapon in GvG (no reading built). (4) The obelisk:
-  Fun v hook's 0:58, 2:30 and 3:45 are drops and pickups, not caps (hook caps the tower at 4:05); in MBP v Dz the cap
-  is Dz's at 0:40 (his correction of 22:31), and True's at 1:27, not 0:32 and 1:18; holding the obelisk does the wiki's extra damage. So 2 caps in 80 counted matches,
-  a line with no price or verdict. **A check for you (R-452):** `moments.py`'s `other_stand` ends a flag's life "back
-  from the hall's other flag stand" on a put-down near the obelisk, which likely reads Fun's three drops as caps; the
-  cap is a put-down there followed by a flag at a spawn with no pickup between (3.8, step 0). Say how many plays it
-  moves. For your pages: REDESIGN.md's "no capture there in 40 replays" is now 2 caps in 80; notes 39's middle third
-  of the Bridge area reads a player on base B's circle as on its bridge (its middle 155 from the circle); a team can
-  take its own seed to the enemy's circle (12 of 41 early caps), and either team can steal either seed. PLAN.md 12's
-  errand row: round 2 for Druid's Isle and Isle of Meditation. Then your check of 3.8 against the data (R-924).
-- **His word of 2026-11-30, 22:32, to file as the next ruling:** every moment the report still tells as one line becomes
-  an account laid out as a decision card (flag situation, main fight, morale, base res, decision, the other team's
-  answer, result 180 s on, win chance; alternatives where a family reads similar spots), on a round's list: the
-  numbers moments (R-557: no family, so no alternatives), a team held in its base (R-621: the same; amends its "one
-  line, no account" row of PLAN.md 12), the boost (no grid row yet: add one) and the base res (already round 2,
-  Sentences). Opus's proposal: base res stays in round 2; numbers, held in base and the boost on round 3's list
-  (Sentences lane, `cases.accounts` extended), his to move into round 2. And at his word: a push on a flagger keeps no
-  alternatives for now (no similar spots read for it). The Report lane lays each new account out as `report-by-team`
-  does for splits and pushes (`acctCard`).
+- **The readability test of 2026-12-01 (round 1's checkpoint), for `modelpage.py`'s words at round 2's pass (R-903):**
+  `docs/opus/readability-2026-12-01.md` (a fresh reader of `knowledge/model.md` alone: passes with faults; one row not
+  explainable). The three largest: print the groups column beside each execution verdict (two rows read "fails" with
+  a clear range because they are right in 7 and 8 of 10 groups, and the page never says 9 are needed); say the deaths
+  model's 64,450 "results" are moments followed by a death, not deaths; name the matches behind 1,012 read, 1,011 in
+  the deaths model and 1,009 trained. Then the undefined terms (fall to footmen, mirror, add one, held at home, the
+  flag tally's scale, aggressiveness) and the ruling numbers given bare. None moves a play.
+- **The base res clock (R-907) for your round 2 item 12:** 29 of the 47 matches off the mark are among the 40 whose
+  length `integrity.py` repaired (29 of those 40 are off), but the offset is not the size of the repair. List and
+  figures: `docs/opus/round1-checkpoint.md`, last section.
 
 ## Queued for Opus (newest last; Opus clears a line when done)
-- Round 1's checkpoint: read the trial and the Train batch; the exporter run on its plays; propose the five games
-  (different halls, a split build among them, one decided at 28:00; he swaps any, PLAN.md 9, question 6); the
-  readability test on `knowledge/model.md`.
-- Round 2: the match report's team and view toggles (`report-by-team` 0e487ef, rebuilt on round 1's report at his word of 22:16: line-ups always shown, both teams side by side in key moments too, cycles in time order, accounts laid out as the flag cards are; his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete). At round 1's Train
-  batch: the grid's questions (1) and (2), with the five reports.
+- Round 2: the match report's team and view toggles (`report-by-team` 0e487ef, rebuilt on round 1's report at his word of 22:16: line-ups always shown, both teams side by side in key moments too, cycles in time order, accounts laid out as the flag cards are; his word 2026-11-30 22:06: the team report folded into the match report; Team 1, Team 2, Both; 2-minute cycles, Key moments): his approval to merge, and export.py to write each match's `cycles` (the tallies) and round 2's entries into the report file once round 2's records exist (until then the page reads `assets/proto/team-report/<id>.json`, one match). `team-report-proto` is superseded (his to delete).
+- Round 1: the checkpoint count of PLAN 12 (seconds each team spends in each kind of play and in none; plays with an
+  execution entry other than a death), from the report files, a script outside `tools/replay_analysis/`.
 
 ## The match report (the output, R-897)
 - The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
@@ -69,9 +53,11 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   out of the rows not marked yet (his word). Moments left out and a note on the match at the foot. Saved to
   `data/model/report_marks.json`; a moment reworded since his mark is flagged and starts clean, the old mark kept.
 - The exporter: `export.py <engine checkout> <plays file> <winchance file> <reports checkout>` (one price, the
-  stand-in's, R-904: no `--prices model`). The win chance file is on `trial-output` (`winchance.json.gz`). The plays
-  file is the Train batch artifact (`families`), which a chat cannot fetch (the storage host is not allowed): either
-  `moments.py all` at that commit in the chat (now on 2 cores about 25 min) or Denning downloads it.
+  stand-in's, R-904: no `--prices model`). No Python on this computer: run it on GitHub with the workflow "Export match
+  reports" (`.github/workflows/export-reports.yml`, on the branch `round1-export` and on main): it downloads the Train
+  batch's `families` artifact, runs `cases.py winchance` and the exporter with the engine at the batch's finish commit
+  (the run's own commit lacks the batch's `counted.json`), and commits to `reports`. `gh run download` from this
+  computer fetches the artifact too (171 MB).
 
 ## Ground rules for Opus
 - Never edit: the engine (`tools/replay_analysis/`, `tools/golden/`), HANDOFF.md, RULINGS.md, DEFINITIONS.md,
@@ -97,29 +83,51 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   counted matches alone; the Train batch with "add batch" = yes adds the fetched ones.
 
 ## Run reports (newest only; the older ones are in `docs/opus/archive.md`)
-### The rebuild, run 46361709889 on main 4c43b69 (2026-11-30, 00:45 to 02:07 Eastern; add_batch no; read by Opus)
-- Every job passed (fetch, families, 16 shards, 7 tables, prepare, 16 rows, 5 parts, families_model, finish; 1 h 22 min).
-  The finish job committed 00dab94 (54 files under `data/model/`, `data/benchmarks/eventlayer_values.json`,
-  `knowledge/model.md`). No match added: still batch 17 (`match_status.json` batches unchanged; 100 untrained matches
-  given a record with no batch). Trained 440 (was 506: R-864's line), calibration on 475, 35 left out.
-- Families job: 524 read (521 counted, 3 tests only), 24,570 moments, 30,997 plays, 0 errors; 323 Classic rows pass
-  (every kind); 15 of 15 truths hold; the digest the same on all 524 (the 40 before 6 September not read). Its record
-  names the commit as `e9f875c-dirty` (a commit made inside the run, not 4c43b69): worth a word in `families.sh`.
-- Families' held-out tests: stand-in 14 better, 25 no clear difference, 1 worse, 20 too few; win model's prices 11, 28,
-  1, 20. By R-858 the stand-in's prices stay. The one "worse" on both: the opening, a first flag handed on or kept, at
-  8:00 (-10.2, -19.5 to -1.3; advice "keeps it" 63, "hands it on" 29). Run again at 15 s: +1.6, +2.9 better, +3.2 not
-  clear, as at the third trial.
-- Old kinds, 440 trained against 506 before: 3 of 13 better (was 6): late_game, npcs_or_dp, runner_choice lose
-  "better"; play_for_28_or_lord no longer "worse". Win model: beats strength alone (+0.085 log loss, +0.042 to +0.127);
-  glass box 0.393 (0.355 at batch 16, on the older 506). For Denning (section 10): P.9 -> R.1 the data says reject;
-  8 waiting; 28 behaviour clusters to name.
-- The site's rows (`flag_cards.json`, `execution_rows.json`) are not written by a run with Trial no: main's stand
-  from 9b7079e; the plays are the same, so nothing in them moved.
-- Exporter: the artifact is out of a chat's reach, so `moments.py all` on main 00dab94 in the chat (524, 24,570, 0
-  errors; digest the same in every match), `cases.py winchance` (521 matches, 8,863 deaths priced), stand-in prices:
-  `reports` 5829bcf, 519 files (a6d52f60, d1e4b578 have no row in `recent.json`). Moved: words only (death heads and
-  lines of the sixth pass, the stand's "(lost to ...'s cap)", the opening's end, fault 7: Men v Crew 1:47 to 3:13);
-  no win chance moved.
+### Round 1's Train batch, run 46674645824 on main d92859c (2026-12-01, 10:04 to 11:04 Eastern; add_batch yes; read by Opus)
+- Every job passed (fetch, 16 reads, 16 shards, 7 tables, plays, 6 reports, prepare, 3 parts, families, finish; one
+  hour). The finish job committed 520e408 (35 files under `data/model/`, `data/benchmarks/eventlayer_values.json`,
+  `knowledge/model.md`): batch 18, 636 matches taken in (64 henchman games among them, left out of everything), the
+  win model trained on 1,009, `counted.json` 1,207 stored replays. Every step of the families job ended 0; the most
+  memory any step took was 7.5 GB.
+- Families job: 1,015 read (1,012 counted, 3 tests only), 58,719 plays, 46,144 moments, 77,934 execution records, 0
+  errors. Classic rows 323 of 323 (base res 25, boost 28, collapse 6, flag 63, Lord 12, numbers 49, opening 6, pinned
+  38, push on a flagger 9, split 87); truths 15 hold, 0 fail. Digest: the 524 read before differ in 0 plays and 0
+  moments; 491 new; execution records differ in 386 of the 524, as a batch moves the usual rank (R-906), not failing.
+  Self-check (R-488): 11 times a player counted in two fights at once for 12 s or longer, in 8 matches.
+- **Win model, honest test** (matches held out whole): 85% against 77% for strength alone (log loss 0.361 against
+  0.482; the gain +0.121, 90% range +0.095 to +0.147); even games (strength gap under 200) 77% against 61%; 15 min and
+  later 84% against 70%. Batch 17's 0.393 is now 0.361. Calibration: where it says 93% the team won 80 to 89%, worst
+  from 18:00 on (80%); the calibration step corrects it. Terms that moved most: footmen lost -0.19; Lord damage with
+  morale and Lord health with morale enter as pairs. Candidate variables (turtle, healerless groups, solo healers):
+  none improves on unseen matches.
+- **Families (stand-in's prices, R-904): 18 better, 28 no clear difference, 4 worse, 10 too few** (at the rebuild 14,
+  25, 1, 20 on 521 matches). Better: their boost 30 s away, run a flag (+6.4 to +9.7, all four); their run, a runner
+  sent (60 s at 15 s and 30 s, 180 s at 30 s); run again at 15 s, 60 s on (+1.5); down from kills, stay or go to the
+  pit (60, 90 s); up from kills, push their base or reset (60, 90, 180 s); a one-player split, a defender, 180 s on
+  (+7.1); down at the main fight with our split out, send more (60 s); their split in our base while down, collapse
+  (60 s); the opening, holding a flag at the stand 15 s or more (5:00, both scenarios). **Worse:** a three-player
+  split, the advice "one defender" (60 and 90 s: -2.2, -2.8); up at the main fight with our split out, "bring players
+  back" (90 s -3.6; 180 s -6.3, the minute before already differed). The opening's "hand on or keep" (worse at the
+  rebuild) is now no clear difference at both times.
+- **REDESIGN "What waits" against this run:** (1) the held flag cards: still no test of their own (not crossed). (2)
+  The kinds of missed chance failing their check: "Aegis already on him as the first skill lands" now passes (157
+  spikes, -12.5, 10 of 10 groups; failed 7 of 10 at 77 before): its first pass, the line is two; strip before a
+  burst (7 of 10), interrupt pressure on monks (5 of 10), spell immunity (4 of 10) still fail. (4) Split at all,
+  stages 2 to 4, and (8) Discovery on the families: both lines were "the first new training batches"; this batch
+  crossed them (1,009 trained, from 440): to him, as a round's list question. (6) Warrior's Isle, Isle of Wurms,
+  Frozen Isle, Burning Isle: 0 counted matches. Not crossed: 1, 5, 7, 9 to 12.
+- **The base res on the stored clock (R-907), for Denning:** 970 matches have a base res return; in 47 the dead come
+  back 3 s or more off the two-minute mark of the stored clock (180 returns in 91 matches lie off). 39 are early (up
+  to 45.8 s: Dz v xxx 8a217933, Dz v Men cf5bb1ff), 8 late (up to 59.2 s: DMG v Team 613036d1; hdm v Dz 7491864f 51.1
+  s). 29 of the 47 are among the 40 matches whose length the integrity step repaired (29 of those 40 have an offset),
+  so a repaired length goes with an offset; but the offset is not the size of the repair, and 7 of the 12 largest
+  (18 s or more) are in matches not repaired. The offset is taken from each match's own base res (round 2's fix,
+  item 12 of the specification).
+- Exporter (workflow "Export match reports", run 46696913744): `cases.py winchance` on the batch's plays (1,012 matches, 85,101
+  positions, 16,953 deaths priced; a death moves its team's chance -1.6 points on average), then the exporter: 1,012
+  files, `reports` 5829bcf to 2ac68aa (1,013 files changed). 438 split or push lines have no account and stay one
+  line under Other moments. The five reports, the grid's questions and the base res clock: `docs/opus/round1-checkpoint.md`;
+  the readability test: `docs/opus/readability-2026-12-01.md`.
 ## Starting a chat
 - Opus: HANDOFF's own starter message, naming the Report and Background lanes; then this file.
 - Fable: HANDOFF's own starter message, unchanged (CLAUDE.md sends it to "For Fable" here).

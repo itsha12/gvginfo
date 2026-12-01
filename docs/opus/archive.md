@@ -89,6 +89,29 @@ History moved out of `docs/OPUS.md` so sessions read less at start. Read by sect
 
 
 ## Run reports (newest first)
+### The rebuild, run 46361709889 on main 4c43b69 (2026-11-30, 00:45 to 02:07 Eastern; add_batch no; read by Opus)
+- Every job passed (fetch, families, 16 shards, 7 tables, prepare, 16 rows, 5 parts, families_model, finish; 1 h 22 min).
+  The finish job committed 00dab94 (54 files under `data/model/`, `data/benchmarks/eventlayer_values.json`,
+  `knowledge/model.md`). No match added: still batch 17 (`match_status.json` batches unchanged; 100 untrained matches
+  given a record with no batch). Trained 440 (was 506: R-864's line), calibration on 475, 35 left out.
+- Families job: 524 read (521 counted, 3 tests only), 24,570 moments, 30,997 plays, 0 errors; 323 Classic rows pass
+  (every kind); 15 of 15 truths hold; the digest the same on all 524 (the 40 before 6 September not read). Its record
+  names the commit as `e9f875c-dirty` (a commit made inside the run, not 4c43b69): worth a word in `families.sh`.
+- Families' held-out tests: stand-in 14 better, 25 no clear difference, 1 worse, 20 too few; win model's prices 11, 28,
+  1, 20. By R-858 the stand-in's prices stay. The one "worse" on both: the opening, a first flag handed on or kept, at
+  8:00 (-10.2, -19.5 to -1.3; advice "keeps it" 63, "hands it on" 29). Run again at 15 s: +1.6, +2.9 better, +3.2 not
+  clear, as at the third trial.
+- Old kinds, 440 trained against 506 before: 3 of 13 better (was 6): late_game, npcs_or_dp, runner_choice lose
+  "better"; play_for_28_or_lord no longer "worse". Win model: beats strength alone (+0.085 log loss, +0.042 to +0.127);
+  glass box 0.393 (0.355 at batch 16, on the older 506). For Denning (section 10): P.9 -> R.1 the data says reject;
+  8 waiting; 28 behaviour clusters to name.
+- The site's rows (`flag_cards.json`, `execution_rows.json`) are not written by a run with Trial no: main's stand
+  from 9b7079e; the plays are the same, so nothing in them moved.
+- Exporter: the artifact is out of a chat's reach, so `moments.py all` on main 00dab94 in the chat (524, 24,570, 0
+  errors; digest the same in every match), `cases.py winchance` (521 matches, 8,863 deaths priced), stand-in prices:
+  `reports` 5829bcf, 519 files (a6d52f60, d1e4b578 have no row in `recent.json`). Moved: words only (death heads and
+  lines of the sixth pass, the stand's "(lost to ...'s cap)", the opening's end, fault 7: Men v Crew 1:47 to 3:13);
+  no win chance moved.
 ### The third trial, run 46294479726 at `bundle-4` 0ed4b7f (2026-11-29, afternoon; Trial = yes; read by Opus)
 - Every gate held: 524 matches read (521 counted, 3 tests only), every step 0 (55 minutes on GitHub); the digest the
   same on all 524 (30,997 plays; the 40 before 6 September not read, as R-864 means); 323 Classic rows pass; 15 of 15
