@@ -3617,8 +3617,9 @@ def match_records(rid):
     DTH_ = execution.deaths(EX_, ATT_, PRS_, TRG_)                                 # every death with the checked chances missed (stage X4), a death with no spike read from its pressure attempt
     THR_ = execution.thrown(EX_, ATT_)                                       # R-837: every spike thrown, whatever landed (a spike Aegis stops is no kill attempt); kept beside the plays
     FLS_, CGT_ = execution.fails(EX_, ATT_), EX_.caught()                    # every spike that did not kill with the strip missed (R-729, R-744), and the casts into a ready interrupt (R-743)
+    SAV_ = execution.flag_saves(EX_, ATT_)                                   # round 2 (3.1; R-910, R-922): saving a flag run, in seconds of flag time; kept beside the plays, no play reads it
     EVN_ = execution.even_rows(EX_, P, ATT_, PRS_, DTH_, FLS_, CGT_)         # the even 8v8's execution-only rows (R-731): no play and no job, both teams read as trying to kill
-    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
+    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_, SAV_), "flag_saves": SAV_, "round2_checks": execution.round2_checks(EX_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
                   "energy": energy.record(M, P, ticks, spots), "excuse": energy.excuse(M, P), "split_holds": jobs.split_holds(M, P),
                   "flag_moments": dict(collections.Counter(r["moment_rule"] for r in M.run_starts() if r["set_off"] is not None))}
     EXTRA[rid]["res_clock"] = execution.res_clock(EX_)       # R-907: where the base res falls on the stored clock (a count for his eye; nothing reads it)
@@ -3739,6 +3740,7 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     def part(r):
         with open(os.path.join(parts, r + ".json")) as f: return json.load(f)
     fm, fe, ep, ut, ut_m, sc, n_rec = collections.Counter(), collections.Counter(), [], collections.Counter(), 0, [], 0
+    r2, sv = [], collections.Counter()                      # round 2: each match's checks of the data, and the rows of saving a flag run by side and kind
     rc = []                                                 # R-907: each match's base res against the stored clock's two-minute mark
     with open(path, "w") as f:                               # written a match at a time: the three lists of the file are three passes over the parts
         f.write('{"matches": ' + json.dumps({r: {"map": idx[r]["map"], "date": idx[r]["date"][:10], "teams": idx[r]["teams"], **({"tests_only": True} if r in tests else {})} for r in out}) + ', "records": [')
@@ -3760,6 +3762,8 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
             ut_m += bool(ex.get("untagged"))
             sc += [(r, c) for c in ex.get("selfcheck") or []]
             if (ex.get("res_clock") or {}).get("n"): rc.append((r, ex["res_clock"]))
+            r2.append(ex.get("round2_checks"))
+            for x in ex.get("flag_saves") or []: sv[(x["side"], x["kind"])] += 1
         f.write('}, "errors": ' + json.dumps(bad) + "}")
     print(len(out), "matches,", n_rec, "moments,", len(bad), "errors", list(bad.items())[:3])
     kept = [r for r in out if r in tests]
@@ -3775,8 +3779,12 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     print(f"the base res on the stored clock (R-907): {len(rc)} matches in which the dead come back at a base res; in {len(off)} of them it is {_ex.RES_CLOCK_OFF_S} s or more from the two-minute mark"
           + (": " + ", ".join(f"{' v '.join(idx[r]['teams'])} {r[:8]} ({c['phase']:+g} s, {c['n']} returns)" for r, c in off[:60]) if off else "")
           + f"; {sum(c['away'] for _r, c in rc)} returns in {sum(1 for _r, c in rc if c['away'])} matches lie away from their match's own res")
+    r2_lines, r2_faults = _ex.say_checks(r2)
+    print(chr(10).join(r2_lines))
+    print("saving a flag run (round 2, 3.1), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(sv.items())) or "none"))
     print(f"self-check (R-488): {len(sc)} times a player is counted in two fights at once for {JOIN_S} s or longer, in {len({r for r, _ in sc})} matches")
     if blanks((x for r in out for x in part(r)["rec"]), (p for r in out for p in (part(r)["ex"] or {}).get("plays", []))): sys.exit(1)
+    if r2_faults: sys.exit("FAULT (R-460), round 2's checks of the data: " + "; ".join(r2_faults))
     shutil.rmtree(parts)                                     # the run is whole: the parts have served
 
 
