@@ -10,7 +10,7 @@ name: Train batch
 # seven "tables" jobs build the fight-state predictions by group and those matches' win-model tables (cache.py shard_tables);
 # "prepare" merges them and warms the held-out win models; three "part" jobs then build the report's sections side by side
 # (learning.py part main | cands | nodes:deaths); "finish" joins them, adds the families' section and the model page
-# (learning.py finish), saves the cache and commits.
+# (learning.py finish) and the advice list (tools/report/advice_list.py, knowledge/advice.md), saves the cache and commits.
 # The families, on several machines side by side (the faster runs, R-902, R-905; the commands are tools/golden/families.sh, the same file a chat runs):
 # sixteen "read" jobs each read their share of the counted matches (moments.py all --shard); "plays" joins them into the plays file and checks the gates
 # (the review key, the known truths, the plays digest); six "reports" jobs run the cases.py reports on that file by group (the execution and the pressure
@@ -641,6 +641,8 @@ jobs:
           source ../golden/memwatch.sh
           python3 learning.py finish /tmp/parts
           python3 status.py sync > /dev/null
+      - name: The advice list (knowledge/advice.md, the families' tests in four groups; Opus's Report lane)
+        run: python3 tools/report/advice_list.py
       - name: Save prepared data
         working-directory: tools/replay_analysis
         run: python3 cache.py sync push
