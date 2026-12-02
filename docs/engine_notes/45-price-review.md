@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, after the fifth run, the last (its section near the end); the price waits on his word. Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026: he took the wide set (R-981); the switch is built on `price-switch` and its trial (46921147583) is running, not read ("The switch", near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -583,8 +583,40 @@ scratch script on the artifact's series, no fit.
   the one open choice (a gain of about 0.002 that the test cannot yet tell from nought, calmer steps, a last minute a little worse, every figure
   two-part).
 
+## The switch (R-981, 2 December: "Go with wide."): built, tested as code, trial 46921147583 started, NOT READ
+- **The win model of record is the wide set** (`model.RECORD = _WIDE`). Every fit that is not a candidate's uses it, in this process and in a worker:
+  `_frame` gives its 51 columns, `corrections()` carries his corrections to it (the strength gap gets no curve of its own; a correction naming a
+  replaced input goes to what stands for it), `steady_choice()` gives the chosen pairs then the record's, `_types` its given steps, `terms_for`
+  the strength gap for its pairs. So `WPModel.fit_on` and `heldout`, `calibrate`, `validate`, `cap_test`, `test_candidates` and `fit_and_save` all
+  fit the wide set with no caller changed. A candidate's fit sets `_JOB` and is fitted as before (`corrections(record=False)`,
+  `steady_choice(record=False)`); "as it is" is still the old win model. The pairs screened on two halves leave the strength gap out.
+- **Tested as code (60 matches, no result read):** the record's fit gives the same chances as the candidate `the wide set` on the same rows (the
+  largest difference 0.0); 44 terms, the strength gap none of them; `explain`, `readable` (every term described), `validate` and
+  `test_candidates` run.
+- **The price branch cannot land as it is.** `reading-price` was cut from `round2-reading`: it carries round 2's changes to `moments.py`, `jobs.py`
+  and `execution.py` (729924f, fa3aca7, and 5786a28 and a0dad23, both "NOT FOR MERGE until he rules"), which move plays. The price's own engine
+  changes are `model.py`, `features.py`, `cache.py` and `data/benchmarks/time_down.json`. **`price-switch`** is main with those four files alone
+  (54ac24e); the win model's table on it is the same as on `reading-price`, row for row, on the five matches checked (1,948 rows, 85 columns).
+- **Do plays move?** On `price-switch` no file a play is read by differs from main's but `cache.py` (three lines: the table's key), which the
+  reading reaches through `energy` and `pressure`; the price is not in the plays file at all (it is read by `cases.py` from a series). So none
+  should. The check is the trial's digest: run 46921147583 (Train batch, trial = yes, on `price-switch`), which reads every counted match again and sets
+  the plays against the digest of round 1's Train batch. Its count is said before anything lands on main.
+- **What the switch still needs, each in its lane (nothing built across the line):**
+  1. *Reading, after the trial:* at the coordinator's go `price-switch` lands on main (documents apart), then a Train batch with `add_batch` = no
+     is the fit of record: the held-out models, the calibration and `wp_model.json` are the wide set's.
+  2. *Sentences (`cases.py`):* `winmodel_series` writes each team's chance mirrored (`model.mirrored`, both teams of a reading); the win model's
+     price is the default (`--prices model` today); the account's "what the change was made of" (`MOVE_PARTS`, the stand-in's seven quantities,
+     with a stop where its parts do not add up) is told from the win model's parts (`WPModel.explain`); the match report's win chance line
+     (`winchance`) reads the series. The price of one more death at a position that never happened stays the stand-in's until a way to price it
+     by the win model is built.
+  3. *Opus (the workflow, `tools/golden/families.sh`):* the Train batch writes the series after the held-out models and the calibration, keeps it
+     where a later run can read it (an artifact is gone in a day), and runs the reports on it.
+- The lead kept (R-981): what the stand-in knows that the wide set does not (the blend's +0.0023, not clear of nought, not its calm alone).
+- Decided by Claude: the record is set in the code as the default of every fit, not passed by each caller; the switch is built on a price-only
+  branch; the pairs screened on two halves do not include the strength gap (as in every run of the review).
+
 ## What follows
-1. His word on the price: the wide set, or the wide set blended with the stand-in (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
+1. Trial 46921147583 read (do plays move); `price-switch` to main at the coordinator's go and the fit of record; Sentences' and Opus's parts of the switch (above). Was: his word on the price: the wide set, or the wide set blended with the stand-in (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
    `cases.py`'s price, the plays compared with the run before; the worked examples, Time X and Time Y follow it (Sentences).
 2. The last minutes' view (R-977), on the round's list after the switch. The opening cap's fix with round 2's Phase B (R-969).
 3. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.

@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, midday (Fable, Reading lane): R-981 ("Go with wide.") and R-982 filed; the switch built; trial 46921147583 started
+- R-981: the price is the win model's wide set, mirrored, no blend; the blend's gain kept as a lead. R-982: his 13 points on the team report (amending R-954's form). DEFINITIONS to match.
+- `model.RECORD`: the wide set is the win model of record, the default of every fit; tested equal to the candidate's fit on 60 matches (difference 0.0).
+- Found: `reading-price` carries round 2's reading changes (two marked NOT FOR MERGE), so it cannot land. `price-switch` = main with the price's four files alone (54ac24e); the win model's table is the same on it.
+- Trial 46921147583 on `price-switch` started to count the plays that move (none expected: no file a play is read by changes but three lines of `cache.py`); not read. Nothing landed on main but documents.
+- Left for their lanes: the mirrored series and the default price in `cases.py` (Sentences); the series in the Train batch (Opus).
+
 ## 2026-12-02, mid-morning (Fable, Reading lane): the fifth run read (run 46888539663, the last); the rule picks the wide set
 - Five candidates on the same 111,246 readings; the base 0.3448 again (0.3461 to 26:00, 0.2614 in the last two minutes); notes 45, "The fifth run".
 - Narrow 0.3449 | 0.3464 | 0.2458; mid 0.3443 | 0.3459 | 0.2411; wide 0.3445 | 0.3461 | 0.2411; wide blended with the stand-in 0.3422 | 0.3437 | 0.2477 (the stand-in's weight 0.23 to 0.35).
