@@ -6,6 +6,7 @@ that team's side ("own" and "enemy"), with whether that team won. Add a variable
 
 Usage:  python3 features.py <report id> [t]      prints the variables for one match (every 60 s, or at second t)
         python3 features.py time-down            measures how long a dead player stays down (data/benchmarks/time_down.json, R-965)
+        python3 features.py monk-cover           gvg.report's interrupts, knock-downs, hexes and enchantments set against the raw record (R-707)
 In code: table(st, sb, strength) -> list of rows (dicts); VARIABLES for names and descriptions."""
 import sys
 from replaylib import Match
@@ -299,6 +300,206 @@ def _monk_energy(sb, tm, t):
     return g["mean"] if g and g["n"] else None
 
 
+# ---- the third set of the price review (2026-12-02; notes 45, "The third set"): what happens to the monks, the tiebreak reached, strength learned from the
+# match, a team pinned in its base, a boost that cannot be stopped, deaths that last to the end, the fight state before
+WINDOW_S = 30                 # what was done to a monk "lately": the last 30 s (the window the Opus measurement read; docs/opus/unpriced-actions.md)
+KD_APART_S = 4                # a knock-down in the track is a new one where the monk was not read knocked down in the 4 s before (a knock-down lasts 2 to 3 s)
+PINNED_S = 180                # "held in its base over the last minutes": the last three
+PINNED_SHARE = 0.6            # a team is held in its base at a reading where 60 points more of it stand at home than of the enemy (the check of notes 45, fault 5)
+REACH_MARKS = (0.1, 0.25, 0.5, 0.75, 1, 1.5, 2)     # the tiebreak's reach is kept at these marks, so the fit gives each its own step (most readings are nought)
+BEFORE_S = (10, 20)           # the fight state "before": its readings from 10 to 20 s back
+
+
+def _monk_index(sb):
+    """What the record holds of pressure on each team's backline monks and of its enchantments, as sorted times in seconds: {team: {hex, intr, kd, es, ee}}.
+    Each field was first set against the raw record on 40 matches (R-707; `features.py monk-cover`, notes 45). Interrupts of monks pass: every row has
+    the monk's raw interrupt or stopped cast (1,109 of 1,109) and 964 of 967 raw interrupts have a row. Hexes on monks pass as hexes put on: 3,113 of
+    3,217 have their caster's cast begun at that monk in the 6 s before, 74% the raw effect too, and no such cast was stopped. Enchantments pass as an
+    estimate (R-717): 76% have a cast at the target (the rest come off attack skills and area skills), half the raw effect, 12 of 44,847 follow a
+    stopped cast, their ends are gvg.report's model in half and 0.8% of their seconds run past the target's death. gvg.report's knock-down list FAILS:
+    270 of 1,060 knock-downs of monks in the raw track have no row, so a knock-down is read from the track (the state `k`). None where the replay has
+    no summary part (R-460: a blank, never a nought)."""
+    if "_monk_idx" in sb.__dict__: return sb._monk_idx
+    m, st = sb.m, sb.st
+    if m.o.get("effects") is None or m.o.get("interrupts") is None: sb._monk_idx = None; return None
+    I = {tm: {"hex": [], "intr": [], "kd": [], "es": [], "ee": []} for tm in st.teams}
+    team_of = {a: tm for tm in st.teams for a in st.players[tm]}
+    monk = {a: tm for tm in st.teams for a in _monks(sb, tm)}
+    for x in m.o["effects"]:
+        if x[0] is None: continue
+        if x[2] == "h" and x[5] in monk: I[monk[x[5]]]["hex"].append(x[0] / 10)
+        elif x[2] == "e" and x[5] in team_of:
+            I[team_of[x[5]]]["es"].append(x[0] / 10); I[team_of[x[5]]]["ee"].append(1e9 if x[1] is None else x[1] / 10)
+    for x in m.o["interrupts"]:
+        if x[0] is not None and x[3] in monk: I[monk[x[3]]]["intr"].append(x[0] / 10)
+    for a, tm in monk.items():
+        T = m.TR.get(str(a)); last = -1e9
+        for i, c in enumerate(T["st"] if T else ()):
+            if c != "k": continue
+            if T["t"][i] / 10 - last > KD_APART_S: I[tm]["kd"].append(T["t"][i] / 10)
+            last = T["t"][i] / 10
+    for v in I.values():
+        for L in v.values(): L.sort()
+    sb._monk_idx = I
+    return I
+
+
+def _lately(sb, tm, t, what):
+    """How many of `what` (hex, intr, kd) fell on tm's backline monks in the last WINDOW_S seconds; None where the record has no summary part."""
+    import bisect
+    I = _monk_index(sb)
+    if I is None: return None
+    L = I[tm][what]
+    return bisect.bisect_right(L, t) - bisect.bisect_right(L, t - WINDOW_S)
+
+
+def _ench_up(sb, tm, t):
+    """Enchantments up on tm's players at second t (gvg.report's intervals: begun by t and not ended)."""
+    import bisect
+    I = _monk_index(sb)
+    if I is None: return None
+    return bisect.bisect_right(I[tm]["es"], t) - bisect.bisect_right(I[tm]["ee"], t)
+
+
+def _diff(a, b):
+    return None if a is None or b is None else a - b
+
+
+def _lord_can_do(sb, tm, t):
+    """The Lord damage tm can still do before 28:00: its build's measured Lord damage a second (all its players but the backline monks at the Lord) times
+    the seconds each of them still has at the enemy's Lord, averaged over them: the seconds left less his run there from where he stands (a dead player
+    waits for the base res and runs from his base: Scoreboard._reach), never under nought."""
+    st = sb.st
+    dps = sb.arch[tm]["lord_dps_measured"]
+    who = [a for a in st.players[tm] if a not in _monks(sb, tm)] or list(st.players[tm])
+    pit = st.geo.pit.get(3 - tm)
+    if dps is None or pit is None: return None
+    left = max(TIEBREAK_S - t, 0)
+    return dps * sum(max(left - sb._reach(a, pit, t), 0) for a in who) / len(who)
+
+
+def _lord_reach(s, sb, tm, t):
+    """The tiebreak reached (R-975, his two ways a match still turns): the Lord damage lead over what the team behind can still do before 28:00
+    (`_lord_can_do`), from the own side: +1 = the own team leads by all the enemy could still do with every damage dealer at the Lord from now, +2 = by twice
+    that or the enemy cannot get there at all; negative where the own team is behind. Kept at REACH_MARKS (the largest mark the ratio reaches; under the
+    first, nought). Nought at minute 10 for any lead (a lead of 1,000 against some 100,000 still to do), and the match at 27:30 with the team behind a hall
+    away. Blank where either Lord's damage was not observed."""
+    o, e = _own(s, sb, tm), _foe(s, sb, tm)
+    if not (o["lord_damage_observed"] and e["lord_damage_observed"]): return None
+    lead = o["lord_damage_dealt"] - e["lord_damage_dealt"]
+    if not lead: return 0
+    can = _lord_can_do(sb, 3 - tm if lead > 0 else tm, t)
+    if can is None: return None
+    r = abs(lead) / can if can > 0 else REACH_MARKS[-1]
+    return (1 if lead > 0 else -1) * max([k for k in REACH_MARKS if k <= r], default=0)
+
+
+def _lord_guard(s, sb, tm, t):
+    """The guard of the Lord of the team ahead on Lord damage, which the team behind must go through to turn the tiebreak: 1 + its knights and Bodyguard
+    alive, with + where the own team is the one ahead and - where the enemy is; 0 where neither leads. Blank as `_lord_reach`."""
+    o, e = _own(s, sb, tm), _foe(s, sb, tm)
+    if not (o["lord_damage_observed"] and e["lord_damage_observed"]): return None
+    lead = o["lord_damage_dealt"] - e["lord_damage_dealt"]
+    if not lead: return 0
+    w = tm if lead > 0 else 3 - tm
+    return (1 if lead > 0 else -1) * (1 + _npc(sb, w, t, "knight") + _npc(sb, w, t, "bodyguard"))
+
+
+def _kills(sb, tm, t):
+    """Kills by tm so far: the deaths of the enemy's players up to second t."""
+    st = sb.st
+    return sum(1 for a in st.players[3 - tm] for u in st.death_times.get(a, ()) if u <= t)
+
+
+def _boosts(sb, tm, t):
+    """Morale boosts tm has taken so far: every 120 s it held the stand unbroken since a cap (as the scoreboard's boost clock reads it)."""
+    from common import BOOST_EVERY
+    st = sb.st
+    B = sb.__dict__.get("_boost_ticks")
+    if B is None:
+        B = {k: [] for k in st.teams}
+        for i, (ct, who) in enumerate(st.caps):
+            end = st.caps[i + 1][0] if i + 1 < len(st.caps) else st.end
+            B[who] += [ct + BOOST_EVERY * k for k in range(1, int((end - ct) // BOOST_EVERY) + 1)]
+        sb._boost_ticks = B
+    return sum(1 for u in B[tm] if u <= t)
+
+
+def _npcs_lost_lately(sb, tm, t):
+    """tm's pit NPCs (knights, archers, Bodyguard) killed in the last PINNED_S seconds."""
+    st = sb.st
+    return sum(1 for a, v in st.geo.npcs.items() if v["team"] == tm and v.get("pit") and v["kind"] != "guild_lord" and t - PINNED_S < st.npc_dead.get(a, 1e9) <= t)
+
+
+def _boost_near(s, sb, tm):
+    """A boost under 30 s away and whether it can still be stopped (R-966, his rule: under 30 s the other team has to run or give the boost up): 2 where
+    the holder's boost is 30 s or less away and the other team's flag cannot reach the stand before it (the scoreboard's time for that flag: its carrier's
+    walk, or the run to a dropped flag or to the spawn and from there), 1 where it still can; + the own team holds, - the enemy; 0 otherwise."""
+    side = _stand_side(s, sb, tm)
+    if not side or not 0 < s["stand"]["boost_in"] <= 30: return 0
+    other = _foe(s, sb, tm) if side == 1 else _own(s, sb, tm)
+    return side * (1 if other["can_cap_before_boost"] else 2)
+
+
+def _out_to_end(sb, tm, t):
+    """tm's players dead now whom no base res brings back before 28:00 (the next base res is the match's end: from 26:00 on a death lasts unless a
+    teammate resses him)."""
+    st = sb.st
+    if st.next_res(t) < TIEBREAK_S: return 0
+    return sum(1 for a in st.players[tm] if not st.alive(a, t))
+
+
+def monk_cover(ids, n=40):
+    """`features.py monk-cover`: gvg.report's fields behind the third set's monk inputs set against the raw record on n matches spread over the pool
+    (R-707), printed. An interrupt of a backline monk: the monk's raw interrupt or stopped cast within a second. A hex on a monk, an enchantment on a
+    player: its caster's cast of that skill begun at that target in the 6 s before, the raw effect on the target within 0.3 s, a cast of them stopped
+    before the effect, and the seconds an interval runs on past its target's death. A knock-down: the raw track's (`k`, KD_APART_S apart) with a row
+    in the 3 s before."""
+    import bisect, collections
+    C = collections.Counter()
+    near = lambda L, t, lo, hi: (lambda i: i < len(L) and L[i] <= t + hi)(bisect.bisect_left(L, t + lo))
+    ids = ids[::max(1, len(ids) // n)][:n]
+    for rid in ids:
+        m = Match.from_branch(rid); o = m.o
+        from common import monk_kind
+        monks = {a for a in m.PL if monk_kind(m, a) == "backline"}
+        R = collections.defaultdict(lambda: collections.defaultdict(list))
+        for e in o["ev"]:
+            if e[1] == "ir": R["ir"][e[2]].append(e[0]); R["stop"][e[2]].append(e[0])
+            elif e[1] == "cx": R["stop"][e[2]].append(e[0])
+            elif e[1] == "ea": R["ea"][e[2]].append(e[0])
+            elif e[1] == "cs": R["cs"][(e[2], e[4], e[3])].append(e[0])
+            elif e[1] == "dt": R["dt"][e[2]].append(e[0])
+        for D in R.values():
+            for L in D.values(): L.sort()
+        rows = collections.defaultdict(list)
+        for x in o.get("interrupts") or []:
+            if x[0] is None or x[3] not in monks: continue
+            rows[x[3]].append(x[0]); C["interrupts of monks listed"] += 1; C["  with the monk's raw interrupt or stopped cast within 1 s"] += near(R["stop"][x[3]], x[0], -10, 10)
+        for a in monks:
+            for t in R["ir"][a]: C["raw interrupts of monks"] += 1; C["  with a row within 0.3 s"] += near(sorted(rows[a]), t, -3, 3)
+            T = m.TR.get(str(a)); last = -1e9
+            kd = sorted(x[0] for x in o.get("knockdowns") or [] if x[0] is not None and x[2] == a)
+            for i, c in enumerate(T["st"] if T else ()):
+                if c != "k": continue
+                if T["t"][i] - last > 10 * KD_APART_S: C["knock-downs of monks in the raw track"] += 1; C["  with a row of gvg.report's list in the 3 s before"] += near(kd, T["t"][i], -30, 5)
+                last = T["t"][i]
+        for x in o.get("effects") or []:
+            s, e, fam, sk, cas, tg = x[:6]
+            if s is None or s < 0 or not ((fam == "h" and tg in monks) or (fam == "e" and tg in m.PL)): continue
+            k = "hexes on monks" if fam == "h" else "enchantments on players"
+            L = R["cs"][(cas, sk, tg)] or R["cs"][(cas, sk, None)]; i = bisect.bisect_right(L, s + 3) - 1
+            c0 = L[i] if i >= 0 and L[i] >= s - 60 else None
+            C[k] += 1; C[f"  {k}: the caster's cast begun in the 6 s before"] += c0 is not None; C[f"  {k}: the raw effect on the target within 0.3 s"] += near(R["ea"][tg], s, -3, 3)
+            C[f"  {k}: the cast stopped or interrupted before the effect"] += c0 is not None and near(R["stop"][cas], c0, 1, max(s - c0, 1))
+            if e is not None:
+                D = R["dt"][tg]; j = bisect.bisect_left(D, s + 1); C[f"  {k}: seconds up"] += (e - s) // 10
+                if j < len(D) and D[j] < e - 10: C[f"  {k}: seconds past the target's death"] += (e - D[j]) // 10
+    print(f"the monk inputs' fields against the raw record, {len(ids)} matches (R-707):")
+    for k, v in C.items(): print(f"{k}: {v:,}")
+    return C
+
+
 # name, description, function(scoreboard row s, Scoreboard sb, team tm, second t, extra)
 # Matching own and enemy quantities are single differences (own minus enemy): with "own" and "enemy" as separate
 # variables they partly cancel and split the data. Build variables are separate (they describe each side's build).
@@ -437,6 +638,45 @@ PRICE_CANDIDATES = [
     ("monk_energy_low_diff", "own minus enemy energy of the lowest living backline monk; blank as monk_energy_diff. Proposed 2026-12-02: own lowest "
      "monk under 15 against an enemy lowest of 25+ reads -7.4 (-12.0 to -3.2); the Opus measurement: an enemy monk under 15% in a fight +1.2",
      lambda s, sb, tm, t, x: (lambda a, b: None if a is None or b is None else round(a - b, 1))(_monk_energy_low(sb, tm, t), _monk_energy_low(sb, 3 - tm, t))),
+    # the third set (2026-12-02; notes 45 "The third set"; his word: everything on the list but the health lead by hall and more matches)
+    ("monk_hexes_diff", "hexes put on the enemy's backline monks in the last 30 s minus those put on the own (gvg.report's effects, checked against the "
+     "raw record, R-707). Proposed 2026-12-02 from the Opus measurement: the fifth of readings furthest ahead wins 3.5 points more than said (+0.7 to +6.4)",
+     lambda s, sb, tm, t, x: _diff(_lately(sb, 3 - tm, t, "hex"), _lately(sb, tm, t, "hex"))),
+    ("monk_intr_diff", "interrupts landed on the enemy's backline monks in the last 30 s minus those on the own (gvg.report's list, checked, R-707). "
+     "Proposed 2026-12-02 from the Opus measurement: an enemy monk interrupted +1.1 (+0.2 to +2.1)",
+     lambda s, sb, tm, t, x: _diff(_lately(sb, 3 - tm, t, "intr"), _lately(sb, tm, t, "intr"))),
+    ("monk_kd_diff", "knock-downs of the enemy's backline monks in the last 30 s minus those of the own, read from the raw track (gvg.report's list "
+     "misses a quarter of them, R-707). Proposed 2026-12-02 from the Opus measurement: an enemy monk knocked down +1.7 (+0.7 to +2.7)",
+     lambda s, sb, tm, t, x: _diff(_lately(sb, 3 - tm, t, "kd"), _lately(sb, tm, t, "kd"))),
+    ("ench_up_diff", "own minus enemy enchantments up on the team's players now (gvg.report's intervals, checked, R-707: their ends are its model in half). "
+     "Proposed 2026-12-02 from the Opus measurement: the fifth furthest ahead +2.6 (+0.2 to +5.0)",
+     lambda s, sb, tm, t, x: _diff(_ench_up(sb, tm, t), _ench_up(sb, 3 - tm, t))),
+    ("lord_reach", "the tiebreak reached: the own Lord damage lead over the Lord damage the team behind can still do before 28:00 (its build's measured "
+     "Lord damage a second times the seconds its damage dealers still have at the Lord after their run there), at the marks 0.1 to 2; negative where "
+     "the own team is behind; blank where Lord damage was not observed. Proposed 2026-12-02 (R-975): a lead of 1,000+ from 27:00 is said 82% and wins 98%",
+     lambda s, sb, tm, t, x: _lord_reach(s, sb, tm, t)),
+    ("lord_guard", "the guard of the Lord of the team ahead on Lord damage: 1 + its knights and Bodyguard alive, + where the own team is ahead, - where "
+     "the enemy is, 0 where neither leads. Proposed 2026-12-02 with lord_reach (R-975: the team behind has to kill the defence and the Lord before 28:00)",
+     lambda s, sb, tm, t, x: _lord_guard(s, sb, tm, t)),
+    ("kills_so_far_diff", "own minus enemy kills since 0:00. Proposed 2026-12-02 (R-972: a team ahead on the field by minute 12 is 'not as weak as their "
+     "strength makes them seem'): with the strength gap it is the rating learned from the match; death penalty forgets a kill at the next boost",
+     lambda s, sb, tm, t, x: _kills(sb, tm, t) - _kills(sb, 3 - tm, t)),
+    ("boosts_so_far_diff", "own minus enemy morale boosts taken since 0:00. Proposed 2026-12-02 with kills_so_far_diff (R-972)",
+     lambda s, sb, tm, t, x: _boosts(sb, tm, t) - _boosts(sb, 3 - tm, t)),
+    ("npcs_lost_lately_diff", "enemy minus own pit NPCs (knights, archers, Bodyguard) killed in the last 180 s. Proposed 2026-12-02 with pinned_diff_s: "
+     "a team held in its base with its NPCs falling",
+     lambda s, sb, tm, t, x: _npcs_lost_lately(sb, 3 - tm, t) - _npcs_lost_lately(sb, tm, t)),
+    ("boost_near", "a boost 30 s or less away: 2 where the other team's flag cannot reach the stand before it, 1 where it still can; + the own team holds "
+     "the stand, - the enemy; 0 otherwise. Proposed 2026-12-02 (R-966, his rule): both prices say 2 to 3 points too little in the last 30 s before a boost",
+     lambda s, sb, tm, t, x: _boost_near(s, sb, tm)),
+    ("out_to_end_diff", "enemy minus own players dead whom no base res brings back before 28:00 (from 26:00 on). Proposed 2026-12-02: a death costs more "
+     "late; the model reads players alive at 27:00 as at minute 10",
+     lambda s, sb, tm, t, x: _out_to_end(sb, 3 - tm, t) - _out_to_end(sb, tm, t)),
+    ("pinned_diff_s", "seconds of the last 180 the enemy was held in its base (60 points more of it at home than of the own team) minus the seconds the "
+     "own team was (features.table, from turtle_diff). Proposed 2026-12-02: a team held in its base from minute 20 is said 6 to 7 points too high, and "
+     "the one reading of turtle_diff did not mend it", None),
+    ("fight_state_before", "the fight state 10 to 20 s ago (the mean of those readings; features.table). Proposed 2026-12-02: beside the fight state now "
+     "it tells a fight that has turned from a swing of one reading (smoothing the input itself cost on the test)", None),
 ] + [(n + "_smooth", f"{n}, smoothed: the middle of its last three readings (features.table). Proposed 2026-12-02 in the audit: this count swings for one "
       "reading and back thousands of times (a player a step outside a group or a pit), and the chance with it", None) for n in SMOOTHED]
 DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES + PRICE_CANDIDATES}
@@ -466,6 +706,13 @@ def table(st, sb, strength=None, step=STEP):
             for i, r in enumerate(mine):
                 v = sorted(q[n] for q in mine[max(0, i - SMOOTH_READINGS + 1):i + 1])
                 r[n + "_smooth"] = v[len(v) // 2]
+        w = max(PINNED_S // step, 1)                                   # the third set's two columns that read the rows before
+        back = [k for k in range(1, len(mine)) if BEFORE_S[0] <= k * step <= BEFORE_S[1]]
+        for i, r in enumerate(mine):
+            td = [q["turtle_diff"] for q in mine[max(0, i - w + 1):i + 1]]
+            r["pinned_diff_s"] = step * (sum(1 for v in td if v <= -PINNED_SHARE) - sum(1 for v in td if v >= PINNED_SHARE))
+            fs = [mine[i - k]["fight_state"] for k in back if i - k >= 0 and mine[i - k]["fight_state"] is not None]
+            r["fight_state_before"] = round(sum(fs) / len(fs), 3) if fs else None
     return rows
 
 
@@ -475,6 +722,9 @@ if __name__ == "__main__" and sys.argv[1:2] == ["time-down"]:
     res = time_down(ids)
     print(f"time down, {len(ids)} matches (seconds to the base res | a living teammate within reach: mean seconds still down, readings):")
     for k, v in res.items(): print(f"  {k}: {v['mean_s']} s ({v['readings']:,} readings, {v['matches']} matches)")
+elif __name__ == "__main__" and sys.argv[1:2] == ["monk-cover"]:
+    import common
+    monk_cover(common.replay_ids())
 elif __name__ == "__main__":
     from strength import strength_gap
     st = GameState(Match.from_branch(sys.argv[1])); sb = Scoreboard(st)

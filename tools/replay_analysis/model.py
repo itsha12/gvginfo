@@ -67,6 +67,10 @@ def strength_score(X):
 
 _JOB_SETTINGS = None         # a candidate of the price review fitted with other settings than SETTINGS (finer curves)
 _JOB_STRENGTH = False        # a candidate of the price review that lets the strength gap into pairs (never a curve of its own: `_variant_setup`)
+_JOB_CUTS = None             # a candidate of the price review that gives the fit the steps of some inputs ({input: [cuts]}; `_CUTS` says why)
+def _types(use):
+    """The fit's steps for each input in hand: the cuts a candidate gives (`_JOB_CUTS`), None for the fit's own (16 steps of equal count)."""
+    return [(_JOB_CUTS or {}).get(n) for n in use] if _JOB_CUTS else None
 def terms_for(n_matches, names=NAMES):
     """The variables the model may use at this many matches (strength is the baseline, not a term)."""
     out = [n for n in names if (n != "strength_gap" or _JOB_STRENGTH) and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES})]
@@ -254,6 +258,7 @@ def _ebm(corr, names, n_matches):
     drop = {c["term"] for c in corr if c["kind"] == "drop"}
     use = [n for n in terms_for(n_matches, names) if n not in drop]
     kw = dict(SETTINGS, **(_JOB_SETTINGS or {}), interactions=8 if n_matches >= STAGES["interactions"] else 0)
+    if _types(use): kw["feature_types"] = _types(use)
     steady = steady_choice() if kw["interactions"] else None
     if steady is not None:      # 2.13: only the pairs that passed on both halves of the matches, the same in every fit of the run
         barred = {tuple(sorted(t)) for t in _excluded(corr, use) if len(t) == 2}
@@ -306,6 +311,7 @@ def _fit(X, y, corr, n_matches):
     if missing:     # Denning asked for these pairs: refit with the chosen pairs plus his
         from interpret.glassbox import ExplainableBoostingClassifier as EBM
         kw = dict(SETTINGS, **(_JOB_SETTINGS or {})); kw["interactions"] = [tuple(use.index(x) for x in p) for p in chosen + missing]
+        if _types(use): kw["feature_types"] = _types(use)
         mains = [t for t in _excluded(corr, use, pairs=False)]
         if mains: kw["exclude"] = mains
         ebm = EBM(feature_names=use, **kw).fit(X[use], y, init_score=init)
@@ -712,7 +718,8 @@ def fit_and_save(ids, batch):
 # (`model.py standin-series`), a candidate's (`model.py candidates`). `model.py checks` puts every price it is given through the same checks on the same
 # matches and prints one table, the calibration by stage and strength gap, and the held-out test against the stand-in. Nothing here fits the win model.
 REVIEW_COLS = ("t", "won", "strength_gap", "alive_diff", "res_in", "morale_diff", "stand", "boost_clock", "fight_state", "knights_diff", "archers_diff",
-               "morale_total", "lord_damage_diff", "turtle_diff")
+               "morale_total", "lord_damage_diff", "turtle_diff",
+               "boost_near", "pinned_diff_s", "out_to_end_diff", "monk_hexes_diff", "monk_kd_diff", "lord_reach")      # the third set's (blank in tables stored before it)
 END_S = 1680                 # 28:00: a match is over by then; rows after it (all eight of one team read as dead) are not a position
 STEP_S = 5                   # a table row, and a reading of a price, every 5 s
 STAGES_MIN = ((0, 5), (5, 10), (10, 18), (18, 24), (24, 28))
@@ -932,6 +939,18 @@ def review_checks(T, P, E, exact=False):
                                               f"{_gap(cal(lambda x: near(x) & (own_m(x) >= 40) & (own_m(x) < 80)), True)}; a full boost held: {_gap(cal(lambda x: near(x) & (own_m(x) >= 80)), True)}")
     out["A team held in its base"] = (f"60 points more of the team at home than of the enemy: {_gap(cal(lambda x: x['turtle_diff'] >= 0.6))}; from minute 20: "
                                       f"{_gap(cal(lambda x: (x['turtle_diff'] >= 0.6) & (x['t'] >= 1200)), True)}")
+    # the third set's checks (2026-12-02, notes 45 "The third set"); "none" on tables stored before its columns
+    out["A boost that cannot be stopped"] = (f"own boost 30 s or less away and the enemy's flag cannot reach the stand before it: {_gap(cal(lambda x: x['boost_near'] == 2))}; "
+                                             f"where it still can: {_gap(cal(lambda x: x['boost_near'] == 1))}")
+    out["A team pinned in its base"] = (f"held in its base for 90 s or more of the last 180 beyond the enemy: {_gap(cal(lambda x: x['pinned_diff_s'] <= -90))}; from minute 20: "
+                                        f"{_gap(cal(lambda x: (x['pinned_diff_s'] <= -90) & (x['t'] >= 1200)), True)}")
+    out["A death that lasts to the end"] = (f"more players out to the end than the enemy (from 26:00): {_gap(cal(lambda x: x['out_to_end_diff'] < 0))}; fewer players alive, "
+                                            f"minute 24 to 26: {_gap(cal(lambda x: (x['alive_diff'] < 0) & stg(x, 24, 26)), True)}")
+    out["The tiebreak out of reach"] = (f"a Lord damage lead the team behind cannot make up before 28:00 (lord_reach 1 or more), from 26:00: {_gap(cal(lambda x: (x['lord_reach'] >= 1) & (x['t'] >= 1560)))}; "
+                                        f"half of what it can still do (0.5 to 1): {_gap(cal(lambda x: (x['lord_reach'] >= 0.5) & (x['lord_reach'] < 1) & (x['t'] >= 1560)), True)}; before 26:00, 1 or more: "
+                                        f"{_gap(cal(lambda x: (x['lord_reach'] >= 1) & (x['t'] < 1560)), True)}")
+    out["The monks under pressure"] = (f"3+ more hexes put on the enemy's monks than on the own in the last 30 s: {_gap(cal(lambda x: x['monk_hexes_diff'] >= 3))}; an enemy monk knocked "
+                                       f"down more than the own: {_gap(cal(lambda x: x['monk_kd_diff'] >= 1), True)}")
     return out
 
 
@@ -1065,6 +1084,36 @@ _NEAR = [v for n, v in _AUDIT if n in ("death penalty by player", "a health lead
 _THREE = {"add": [x for v in _NEAR for x in v["add"]], "pairs": [p for v in _NEAR for p in v.get("pairs") or []]}
 _KEPT = (("the three inputs together", _THREE),
          ("the four together", dict(_THREE, strength=True, pairs=[["strength_gap", "minute"]] + _THREE["pairs"])))
+# The third set (2026-12-02; his word: everything on the list put to him but the health lead by hall and more matches). Each is the four together with
+# its own inputs and pairs; the fit is given the steps of the inputs named in `_CUTS`. Why the steps: the fit cuts every input into 16 steps of about equal
+# count and joins a rare value to its neighbour, so a state that is rare and decisive (a Lord damage lead out of reach, a death after 26:00) is averaged
+# with the common one beside it: in a test on made-up data a state worth 2.5 on 0.3% of rows was learned as 0.3, and as 1.4 to 1.6 with its own step.
+# That is the root the tiebreak's clock failed at (`lord_catchup`, notes 45). The steps are the input's own marks; the pinned seconds' and the clock's are Claude's.
+def _mid(v): return [round((a + b) / 2, 4) for a, b in zip(v[:-1], v[1:])]
+_MARKS = sorted({k * g for k in __import__("features").REACH_MARKS for g in (-1, 1)} | {0})
+_CUTS = {"lord_reach": _mid(_MARKS), "lord_guard": _mid(list(range(-4, 5))), "out_to_end_diff": _mid(list(range(-3, 4))), "boost_near": _mid(list(range(-2, 3))),
+         "pinned_diff_s": [-132.5, -87.5, -42.5, -12.5, 12.5, 42.5, 87.5, 132.5], "npcs_lost_lately_diff": _mid(list(range(-2, 3))),
+         "monk_hexes_diff": [-4.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 4.5], "monk_intr_diff": _mid(list(range(-2, 3))), "monk_kd_diff": _mid(list(range(-2, 3)))}
+_CLOCK = {"minute": [float(k) for k in range(2, 27, 2)] + [27.0]}        # the clock in the game's own two-minute steps (the base res), and the last minute apart
+_FOUR = dict(_THREE, strength=True, pairs=[["strength_gap", "minute"]] + _THREE["pairs"])
+_SET3 = (
+    ("the monks under pressure", {"add": ["monk_hexes_diff", "monk_intr_diff", "monk_kd_diff", "ench_up_diff"]}),
+    ("the tiebreak reached", {"add": ["lord_reach", "lord_guard"], "pairs": [["lord_reach", "lord_guard"], ["lord_reach", "alive_diff"]]}),
+    ("strength learned from the match", {"add": ["kills_so_far_diff", "boosts_so_far_diff"], "pairs": [["strength_gap", "kills_so_far_diff"], ["strength_gap", "boosts_so_far_diff"]]}),
+    ("pinned in its base", {"add": ["pinned_diff_s", "npcs_lost_lately_diff"], "pairs": [["pinned_diff_s", "minute"], ["pinned_diff_s", "npcs_lost_lately_diff"]]}),
+    ("a boost that cannot be stopped", {"add": ["boost_near"]}),
+    ("the clock in two-minute steps", {"cuts": _CLOCK}),
+    ("deaths that last to the end", {"add": ["out_to_end_diff"], "pairs": [["alive_diff", "minute"], ["morale_diff", "minute"]], "cuts": _CLOCK}),
+    ("the fight state before", {"add": ["fight_state_before"], "pairs": [["fight_state", "fight_state_before"]]}),
+)
+def _on(base, *more):
+    """A candidate built on another: its inputs and pairs after the base's, and the steps of every input in hand that `_CUTS` names."""
+    add = list(base.get("add") or []) + [x for v in more for x in v.get("add") or []]
+    cuts = dict({n: _CUTS[n] for n in add if n in _CUTS}, **{k: c for v in more for k, c in (v.get("cuts") or {}).items()})
+    return dict(base, add=add, pairs=list(base.get("pairs") or []) + [p for v in more for p in v.get("pairs") or []], **({"cuts": cuts} if cuts else {}))
+_THIRD = tuple((n, _on(_FOUR, v)) for n, v in _SET3) + (
+    ("strength learned without the clock", _on(dict(_THREE, strength=True), _SET3[2][1])),       # whether the match so far stands in for the clock (R-972)
+    ("the third set together", _on(_FOUR, *[v for _, v in _SET3])))
 VARIANTS = (
     ("as it is", {}),
     ("rows after 28:00 cut", {"cut": True}),
@@ -1073,7 +1122,7 @@ VARIANTS = (
     ("fight state smoothed", {"as": {"fight_state": _NEW["fight_state"]}}),
     ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
     ("the first five together", _FIVE),
-) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT
+) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD
 
 
 def _variant_setup(spec, corr, steady):
@@ -1096,13 +1145,13 @@ def _variant_setup(spec, corr, steady):
 def _variant_fold(job):
     """One held-out fit of one candidate, and its chance for every row of the group left out. Top level for parallel.py."""
     import pandas as pd
-    global _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS
-    cols, Xtr, ytr, Xte, corr, n_tr, pairs, strength, settings = job
-    _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS = pairs, strength, settings
+    global _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS
+    cols, Xtr, ytr, Xte, corr, n_tr, pairs, strength, settings, cuts = job
+    _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = pairs, strength, settings, cuts
     try:
         m, use = _fit(pd.DataFrame(Xtr, columns=cols), pd.Series(ytr), corr, n_tr)
         return 100 * _predict(m, use, pd.DataFrame(Xte, columns=cols))
-    finally: _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS = None, False, None
+    finally: _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = None, False, None, None
 
 
 def candidates(out, tables=None, only=None, first=None, prices=None):
@@ -1142,7 +1191,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         ix = [have.index(c) for c in cols]
         tr = (fold != f) & (mw >= 0) & (mt % TRAIN_STEP == 0) & ((mt < END_S) if spec.get("cut") else True)
         te = fold == f
-        return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs, bool(spec.get("strength")), spec.get("settings"))
+        return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs, bool(spec.get("strength")), spec.get("settings"), spec.get("cuts"))
     res = parallel.run_lazy(_variant_fold, make, len(todo) * len(folds))
     os.makedirs(out, exist_ok=True)
     series = dict(prices or {})
