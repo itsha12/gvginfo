@@ -225,9 +225,30 @@ export async function renderReport(view, [rid] = []) {
     if (!m) return { raw: t };
     return { what: m[1], head: m[2], alts: ALTS(m[3]), verdict: m[4], who: m[5], answer: m[6], word: m[7] || "" };
   };
-  // the held-out test of a split's similar spots, said shortly (it says whether they are advice or a reading, which every verdict shown must)
-  const tested = (txt) => txt.replace(/^On unseen matches, for (.*?): teams whose answer matched clear advice against those whose answer did not, ([-+\d.]+) win points \(([^)]*)\); /,
-    "Tested on unseen matches ($1): teams that followed clear advice did $2 WP better ($3); ");
+  // the held-out test of "In other matches", said once at the report's foot, one line a kind of moment (his word, 2 December, point 5 (b)): whether that
+  // kind's similar spots hold as advice on matches the engine had not seen, or are a description only. Built from each split's `tested` line; a line
+  // whose form is not known is shown as it is (never dropped, R-460). Flag cards carry no such test in the report file: said so, a description only.
+  const testedKind = (txt) => {
+    let m = txt.match(/^On unseen matches, for (.*?): teams whose answer matched clear advice against those whose answer did not, ([-+\d.]+) win points \(([^)]*)\); (.*?)\.?$/);
+    if (m) {
+      const holds = /hold as advice/.test(m[4]) && !/reading, not advice/.test(m[4]);
+      return { kind: m[1], holds, txt: holds
+        ? `holds as advice. On matches the engine had not seen, teams that answered as the data favours did ${m[2]} WP better than those that did not (${m[3]}).`
+        : `a description only. On matches the engine had not seen, answering as the data favours showed no clear gain (${m[2]} WP, ${m[3]}).` };
+    }
+    m = txt.match(/^On unseen matches: too few cases with clear advice for (.*?) to test it/);
+    if (m) return { kind: m[1], holds: false, txt: "a description only. Too few matches the engine had not seen to test it." };
+    return { kind: null, holds: false, txt };
+  };
+  const SIZE = { "a split of one player": 1, "a split of two players": 2, "a split of three players": 3, "a split of four or more": 4 };
+  const testedFoot = () => {
+    const seen = new Map();
+    for (const a of accts) { const t = a.kind === "split" && L(a, "tested"); if (t && !seen.has(t)) seen.set(t, testedKind(t)); }
+    const rows = [...seen.values()].sort((x, y) => (SIZE[x.kind] || 9) - (SIZE[y.kind] || 9))
+      .map((x) => `<li>${x.kind ? `<b>${esc(cap(x.kind))}:</b> ${esc(x.txt)}` : esc(x.txt)}</li>`);
+    if (r.moments.length) rows.push(`<li><b>A flag run and its answer:</b> a description only. This report holds no test of these on matches the engine had not seen.</li>`);
+    return rows.length ? `<section class="rp-tested"><h3 class="rp-h">Is "In other matches" advice?</h3><p class="muted small">Each kind of moment, tested on matches the engine had not seen.</p><ul>${rows.join("")}</ul></section>` : "";
+  };
   const acctHead = (a) => a.kind === "split" ? `${esc(a.by)} splits (${a.size}) · ${esc(a.team)} answers`
     : a.kind === "push flagger" ? `${esc(a.team)} decides` : `${esc(A.tag)} v ${esc(B.tag)}`;
   // the opening's lead (his point of 2 December): no "The opening.", each team on its own line, then who caps first
@@ -260,7 +281,7 @@ export async function renderReport(view, [rid] = []) {
       const trade = tr ? [`On the split: ${tr[1].replace(/ and loses /, ", loses ")}`, `Elsewhere: ${tr[2].replace(/^(\S+) loses (.*?) and (\S+) (?!loses )/, "$1 loses $2; $3 loses ")}`] : L(a, "trade") ? [after(L(a, "trade")).replace(/\.$/, "")] : [];
       dl.push(["Decision", `<b>${esc(after(L(a, "answer")))}</b>`]);
       dl.push(chanceRow());
-      dl.push([OTHERS, sim && sim.alts ? `<ul class="rp-res">${others(a.team, sim.answer, sim.alts, sim.word).map((x) => `<li>${x}</li>`).join("")}</ul>${L(a, "tested") ? `<span class="muted small">${esc(tested(L(a, "tested")))}</span>` : ""}`
+      dl.push([OTHERS, sim && sim.alts ? `<ul class="rp-res">${others(a.team, sim.answer, sim.alts, sim.word).map((x) => `<li>${x}</li>`).join("")}</ul>`
         : sim ? `<span class="muted">${esc(cap(sim.raw.replace(/^Similar spots: /, "")))}</span>` : `<span class="muted">not read</span>`]);
       dl.push(resultRow(trade));
       // his order for the folded details (point 8): the split, morale, pit, main fight
@@ -519,8 +540,9 @@ export async function renderReport(view, [rid] = []) {
       <div><h3 class="rp-h">${esc(r.map)}</h3><div id="rp-map"></div></div></div>
     </div>
     <div id="rp-key"></div>
+    ${testedFoot()}
     <div id="rp-mk-foot"></div>
-    <p class="muted small rp-work-only">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}). The alternatives and a split's similar spots are readings, not advice: spot by spot they do not yet hold on unseen matches.</p>`;
+    <p class="muted small rp-work-only">The engine's reading at ${esc(r.engine)} (written ${esc(r.written)}${r.prices === "model" ? "; priced by the win model" : ""}).</p>`;
   view.querySelector("#rp-cutr").addEventListener("input", (e) => { cut = +e.target.value; draw(); });
   const body = document.body;
   const leave = () => { body.classList.remove("rp-clean"); window.removeEventListener("hashchange", leave); };

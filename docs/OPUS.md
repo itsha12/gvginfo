@@ -77,6 +77,11 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   the details folded as "Additional context" (a split: the split, morale, pit, main fight; a flag card: flag situation,
   main fight, morale; a push: flag situation, morale, pit, main fight). The title keeps the marked text, so no mark is
   reworded by it. Decided by Claude: "MBP's decision (…)" without his semicolon before the bracket.
+- His point 5 (b) (2 December, report-clearer-4): the held-out line is off the cards; the report's foot says once,
+  under 'Is "In other matches" advice?', one line a kind of moment in the report (a split of one player ... four or
+  more, from each split's `tested` line: "holds as advice" with its gain, or "a description only"), and a flag run as
+  a description only, since the report files carry no held-out test for flag cards. The old foot sentence ("readings,
+  not advice") is gone. A per-kind sentence from Sentences replaces the page's words once the files carry one.
 - Marking (`assets/js/pages/report-marks.js`, his formats, 2026-11-30): a decision (a flag moment, each Other moments
   line) is graded as on the Game review (Classic, Visible, Weak, No decision, Repeat; then Correct, Partly, Incorrect
   with what is off); a death as on the Execution view (Correct, Partly, Incorrect with what is off), optional and left
