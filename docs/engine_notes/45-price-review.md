@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, after the candidates' run (its section below). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026: he took the wide set (R-981); the switch is built on `price-switch`; its trial (46921147583) is read: no play moves; the fit of record waits on round 2's second-runner fix ("The trial of the switch", near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -301,8 +301,346 @@ MBP v Crew 18:46 (b2611ae9), the stand-in's price, 60 nearest like spots a call:
   it is (how often a price of that size was right at that minute), and the two ways the match can still turn named: the defence killing
   the attackers, the offence killing the defence and the Lord before 28:00.
 
+## The second run (run 46791543745, 2 December; success; artifact `price-candidates`)
+Four candidates, mirrored, the same 111,246 readings; the gains paired by match as before (a scratch script, no fit). Log loss by stage:
+
+| Price | Whole | 0 to 5 | 5 to 10 | 10 to 18 | 18 to 24 | 24 to 26 | 26 to 28 | To 26:00 |
+|---|---|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3598 | 0.3384 | 0.3713 | 0.3905 | 0.3900 | 0.3328 | 0.3608 |
+| As it is | 0.3482 | 0.3488 | 0.3254 | 0.3567 | 0.3841 | 0.3809 | 0.2989 | 0.3489 |
+| Strength with the clock | 0.3479 | 0.3509 | 0.3262 | 0.3560 | 0.3800 | 0.3617 | 0.2887 | 0.3489 |
+| The three inputs together | 0.3440 | 0.3441 | 0.3196 | 0.3530 | 0.3823 | 0.3831 | 0.3069 | 0.3446 |
+| The four together | 0.3451 | 0.3462 | 0.3210 | 0.3542 | 0.3813 | 0.3728 | 0.3040 | 0.3457 |
+
+- The three inputs together is the first candidate to beat `as it is` clear of nought: +0.0041 (+0.0008 to +0.0078); to 26:00 +0.0043 (+0.0009
+  to +0.0080). The inputs add to each other (each alone +0.0011 to +0.0020). It leaves the largest fault as it was: the stronger team behind
+  on the field -7.5, -16.7, -18.8 by stage; the stronger side too high from minute 10 (-2.3, -3.2, -3.9). Worse than strength with the clock
+  from 24:00, clear (-0.0214 at 24 to 26, -0.0183 at 26 to 28).
+- The four together: over the stand-in +0.0153 (+0.0051 to +0.0255); over `as it is` +0.0031 (-0.0034 to +0.0105); over strength with the
+  clock alone +0.0029 (-0.0010 to +0.0072), clear at 0 to 5 (+0.0047) and 5 to 10 (+0.0052), worse at 26 to 28 (-0.0153, clear). It keeps
+  the largest fault mended (-2.6, -8.0, -8.7) and the stronger side right at every stage (+0.6, +0.2, +0.3, +0.1, -0.6), and it has no cost in the
+  first five minutes (0.3462 for `as it is` 0.3488, where strength with the clock alone has 0.3509). A quick res is taken back 0.4 for 1.3 (mended);
+  a fight being lost -1.2 (late -3.1); a boost 0 to 30 s away +1.8. Costs: it jumps most (8.2% of steps for 5.8%; 25% undone), a boost's
+  step at the tick falls to +3.7 (+5.7 even on morale) for +5.0 (+7.6), and the last two minutes are worse than strength with the clock alone.
+- By R-974's test the four together does not beat strength with the clock alone clear of nought on the whole test (the range touches
+  nought); it does in the first ten minutes, and it keeps the fault mended. Proposed to him: the four together.
+- Still wrong in all four: the tiebreak from 27:00 (said 82, wins 98; fewer alive said 64, wins 92), the stronger team behind from minute
+  10 (8 to 9 points), a team held in its base late (-6.2), the over-reaction.
+- His answers of 2 December filed: R-976 (the opening's chance at 1:00), R-977 (the last minutes' view, built after the switch).
+
+## The third set (R-978, 2 December): built, tested as code, run 46802344891 read (the next section)
+His words, to the price question: "(d) anything else we can fix?", then to the list of nine: "Let's go with everything except for items 8 and 9" (out: the
+health lead by hall, training on more matches). Thirteen columns more in the table (`features.PRICE_CANDIDATES`, 31 in all) and ten variants more
+(`model.VARIANTS`, 34), each **the four together with its own inputs on top**. Engine files: `features.py`, `model.py`. No play moved.
+
+**The fields against the raw record first (R-707; `python3 features.py monk-cover`, 40 matches spread over the pool)**
+| Field (gvg.report) | Against the raw record | Verdict |
+|---|---|---|
+| `interrupts`, on a backline monk | 1,109 of 1,109 rows have the monk's raw interrupt or stopped cast within 1 s; 964 of 967 raw interrupts have a row | Passes |
+| `effects`, hexes on a monk | 3,113 of 3,217 have the caster's cast begun at that monk in the 6 s before, 74% the raw effect on him within 0.3 s; no such cast was stopped; 11 of 28,246 seconds run past his death | Passes, as hexes put on (the starts) |
+| `effects`, enchantments on a player | 76% a cast at the target (the rest come off attack and area skills), 50% the raw effect; 12 of 44,847 follow a stopped cast; the ends are gvg.report's model in half; 0.8% of the seconds run past the target's death | Passes as an estimate (R-717) |
+| `knockdowns`, on a monk | 270 of 1,060 knock-downs of monks in the raw track (state `k`) have no row | **Fails**: the input reads the raw track |
+
+**The root found: the fit joins a rare value to its neighbour.** Every input is cut into 16 steps of about equal count, so a state that is rare and
+decisive is averaged with the common one beside it. On made-up data a state worth 2.5 (log odds) on 0.3% of rows was learned as 0.3; with its own step,
+as 1.4 to 1.6. That is where `lord_catchup` failed (from 27:00 a lead of 1,000+ is under 1% of rows). A variant may now give the fit an input's steps
+(`cuts` in its spec, `model._CUTS`; `_JOB_CUTS`, the fit's `feature_types`); the steps are the input's own marks.
+
+**The candidates** (each on the four together; pairs after the four's)
+| Candidate | Inputs | Pairs offered | Steps given |
+|---|---|---|---|
+| The monks under pressure (1) | `monk_hexes_diff`, `monk_intr_diff`, `monk_kd_diff` (the last 30 s, on the enemy's backline monks less on the own), `ench_up_diff` (enchantments up now) | none | the three counts |
+| The tiebreak reached (2) | `lord_reach`: the Lord damage lead over what the team behind can still do before 28:00 (its build's measured Lord damage a second times the seconds its damage dealers still have at the Lord after their run there; a dead player waits for his base res), kept at the marks 0.1, 0.25, 0.5, 0.75, 1, 1.5, 2; `lord_guard`: 1 + the knights and Bodyguard of the team ahead | `lord_reach` with `lord_guard`, with `alive_diff` | both |
+| Strength learned from the match (3) | `kills_so_far_diff`, `boosts_so_far_diff` (since 0:00; knights and archers are in already) | the strength gap with each | none |
+| Strength learned without the clock | the same on the three inputs: the strength gap pairs with the match so far and not with the clock | | none |
+| Pinned in its base (4) | `pinned_diff_s` (seconds of the last 180 held in its base, the enemy's less the own; held = 60 points more of the team at home than of the enemy), `npcs_lost_lately_diff` (pit NPCs lost in the last 180 s) | `pinned_diff_s` with `minute`, with `npcs_lost_lately_diff` | both |
+| A boost that cannot be stopped (5) | `boost_near`: a boost 30 s or less away, 2 where the other team's flag cannot reach the stand before it (the scoreboard's time for that flag), 1 where it can | none | its five values |
+| The clock in two-minute steps | no input: `minute` cut at every base res and at 27:00 (16 steps of equal count put the last two minutes in one step with minute 20) | | `minute` |
+| Deaths that last to the end (6) | `out_to_end_diff`: the dead whom no base res brings back before 28:00 (from 26:00) | `alive_diff` with `minute`, `morale_diff` with `minute` | the input, `minute` |
+| The fight state before (7) | `fight_state_before`: the mean of the fight state's readings 10 to 20 s back | with `fight_state` | none |
+| The third set together | all of them | all | all |
+
+- In GvG terms, hdm v HC 524ee2e7 at 27:00 (hdm 7,973 ahead on Lord damage with three down, said 31% by every win model, won): `lord_reach` reads 2 for
+  hdm (HC cannot make the lead up at twice its full Lord damage for the seconds left) and `lord_guard` 2 (one of its knights and Bodyguard left). https://gvg.report/report/524ee2e7-d9a8-53fe-aa2f-2529db6eedce#map
+- Five checks added to `checks` (blank on tables stored before): a boost that cannot be stopped, a team pinned in its base, a death that lasts to the
+  end, the tiebreak out of reach, the monks under pressure.
+- Tested here, as code only: every new column mirrors at every reading of 29 matches; all 1,111 counted matches read with no failure and no reading unmirrored (one reading a minute; `lord_reach` blank in 5% of readings, Lord damage not observed); the whole path (`model.py candidates`, the given steps, the checks) on 50 matches with a made-up fight state. No result is read from those.
+- The run: 46802344891 of "Price candidates" (ref `reading-price` aff444f; 12 candidates, 120 fits): as it is, the four together (the same-run line), the ten above. Read for: each against the four together, as it is and the stand-in, by stage with the split at 26:00, and its own check.
+- Decided by Claude (his to overrule): the 30 s window (the Opus measurement's); a knock-down 4 s apart; pinned over 180 s at the audit's 60 points; the
+  reach's marks and its cap at 2; the clock's steps; `the clock in two-minute steps` added as a candidate of its own, so the steps are told from the inputs.
+- Not built: a monk's hexes up now (their ends are modelled; the starts are read), a res skill left (no record).
+
+## The third run (run 46802344891, 2 December; success; artifact `price-candidates`)
+Twelve candidates, mirrored, the same 111,246 readings of 1,009 matches; gains paired by match, matches drawn again 400 times (a scratch script on the
+artifact's series, no fit). Log loss by stage; "over the four" is the gain over the four together of the same run (* = clear of nought).
+
+| Price | Whole | 0 to 5 | 5 to 10 | 10 to 18 | 18 to 24 | 24 to 26 | 26 to 28 | To 26:00 | Over the four, whole | Over the four, 26 to 28 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3598 | 0.3384 | 0.3713 | 0.3905 | 0.3900 | 0.3328 | 0.3608 | | |
+| As it is | 0.3482 | 0.3488 | 0.3254 | 0.3568 | 0.3841 | 0.3809 | 0.2988 | 0.3489 | -0.0031 (-0.0098 to +0.0024) | +0.0052 (-0.0144 to +0.0282) |
+| The four together | 0.3451 | 0.3462 | 0.3210 | 0.3542 | 0.3813 | 0.3729 | 0.3040 | 0.3457 | | |
+| The monks under pressure | 0.3446 | 0.3456 | 0.3205 | 0.3531 | 0.3830 | 0.3745 | 0.2999 | 0.3453 | +0.0005 (-0.0016 to +0.0026) | +0.0041* |
+| **The tiebreak reached** | 0.3448 | 0.3466 | 0.3212 | 0.3545 | 0.3835 | 0.3672 | **0.2614** | 0.3461 | +0.0003 (-0.0013 to +0.0022) | **+0.0427 (+0.0130 to +0.0775)*** |
+| The clock in two-minute steps | 0.3449 | 0.3462 | 0.3209 | 0.3542 | 0.3811 | 0.3733 | 0.2963 | 0.3457 | +0.0001* | +0.0077 (+0.0040 to +0.0117)* |
+| A boost that cannot be stopped | 0.3451 | 0.3460 | 0.3210 | 0.3546 | 0.3813 | 0.3720 | 0.3046 | 0.3457 | -0.0000 | -0.0005 |
+| The fight state before | 0.3455 | 0.3465 | 0.3213 | 0.3547 | 0.3820 | 0.3743 | 0.3034 | 0.3461 | -0.0004* | +0.0007 |
+| Deaths that last to the end | 0.3456 | 0.3465 | 0.3215 | 0.3552 | 0.3822 | 0.3758 | 0.2951 | 0.3464 | -0.0005* | +0.0090* |
+| Pinned in its base | 0.3464 | 0.3469 | 0.3217 | 0.3564 | 0.3831 | 0.3767 | 0.3085 | 0.3470 | -0.0013* | -0.0044 |
+| Strength learned without the clock | 0.3505 | 0.3492 | 0.3286 | 0.3587 | 0.3883 | 0.3830 | 0.3273 | 0.3509 | -0.0055* | -0.0232* |
+| Strength learned from the match | 0.3506 | 0.3482 | 0.3279 | 0.3591 | 0.3909 | 0.3883 | 0.3323 | 0.3508 | -0.0055* | -0.0282* |
+| The third set together | 0.3534 | 0.3491 | 0.3318 | 0.3647 | 0.4006 | 0.3864 | 0.2796 | 0.3545 | -0.0083* | +0.0245 |
+
+**Each against its own check** (the four together first, then the candidate)
+- **The tiebreak reached mends the tiebreak.** A Lord damage lead of 1,000+ from 27:00: said 82.0, won 97.6 becomes said 92.8 (gap +4.9, +2.4 to +7.5,
+  for +15.6); with fewer players alive said 63.6 becomes 84.6, won 92.4 (+7.8, not clear, for +28.9). A lead the team behind cannot make up, from 26:00:
+  said 87.1 becomes 95.1, won 98.3 (118 matches). The last two minutes are the best any price has had (0.2614; strength with the clock alone had 0.2887);
+  nothing is lost before 26:00 (-0.0004, not clear) and no other check moves (jumps 8.1% for 8.2%; the strength fault -2.5, -7.7, -8.4). One cost: a
+  team with more players out to the end is said 18.9 for 17.5, won 15.4 (gap -3.5, clear, for -2.1). hdm v HC 524ee2e7, 26:00 to 27:50 (hdm 7,973
+  ahead on Lord damage with three down at 27:00, won): the four together said hdm 43, 55, 37, 18, 37%; this 78, 82, 74, 53, 72%.
+  https://gvg.report/report/524ee2e7-d9a8-53fe-aa2f-2529db6eedce#map  Men v HC fab6db23 from 27:00 (HC ahead after Men's five died in its base, won): 78, 76, 90
+  becomes 93, 98, 98. https://gvg.report/report/fab6db23-d17f-5f25-a3ad-21d104f56939#map
+- The clock in two-minute steps: a small clear gain in the last two minutes (+0.0077), nothing before; the tiebreak from 27:00 said 84.5 for 82.0. Not
+  fitted with the tiebreak reached yet (the together fit holds every input).
+- Deaths that last to the end: better in the last two minutes (+0.0090, clear), a hair worse before (-0.0007, clear); its check -1.5 for -2.1 (neither clear).
+- A boost that cannot be stopped: its check is mended (said 82.6 for 81.2, won 83.2: +0.7 for +2.0; a boost 0 to 30 s away +0.6 for +1.8) at no gain
+  and no loss on the test. His rule holds in the data: where the flag cannot arrive the boost was underpriced, and now is not.
+- The monks under pressure: level on the test (+0.0005), clear only at 26 to 28; its check moves from +1.2 to -0.2 (hexes) and +1.4 to +1.0 (a monk
+  knocked down); it jumps most (9.9% of steps for 8.2%; 31% undone). The Opus gaps (+3.5, +1.7) were mostly inside what the four already price.
+- Pinned in its base: its check a little better (from minute 20 -4.1 for -5.5) at a clear loss on the test. The fight state before: the flicker is
+  not mended (2.4 for 2.3) and it loses a hair. Left.
+- Strength learned from the match hurts, with or without the clock (-0.0055, clear; worst late): kills and boosts so far paired with the strength
+  gap let the fit learn which teams won. The stronger team behind from minute 10 stays 8 to 9 points too high in every candidate.
+- The third set together is the worst of the run: the changes do not add, as in the first run.
+
+**The price named for his word:** the four together with the tiebreak reached (strength with the clock, death penalty by player, a health lead, the
+monks' energy, and the Lord damage lead set against what the team behind can still do). Over the stand-in +0.0156 (+0.0054 to +0.0252); whole 0.3448;
+to 26:00 0.3461; the last two minutes 0.2614 for the stand-in's 0.3328. Next to try, at a later batch and not before the switch: it with the clock in
+two-minute steps and the boost that cannot be stopped, in one fit. Still wrong: the stronger team behind from minute 10 (8 points), a team held in its
+base late (5 to 6), the over-reaction (a quarter of its jumps undone), a team with more players out at the end 3.5 too high.
+
+## The blending look (2 December, his word: "there may be combinations that could be more optimal"; no fit, no run)
+On the stored held-out series of the three runs (33 candidates and the stand-in, mirrored, the same 111,246 readings). Base: the four together with
+the tiebreak reached (0.3448). Each other price is blended with the base in log odds, its weight chosen on nine groups of matches and scored on the
+tenth; the gain is paired by match (* = clear of nought). A scratch script outside the repository.
+- **No candidate's blend beats the base clear of nought.** Blending with `as it is` alone gives +0.0007 (two fits averaged are steadier), so that is
+  the line: morale in two and the first five together +0.0009, the 28:00 cut, counts smoothed, usual time down +0.0008, the rest of run 1 +0.0003 to
+  +0.0007, strength with the clock +0.0006, the three inputs +0.0007, death penalty by player, the monks' energy, a health lead +0.0004 to +0.0006
+  (the base holds them). Run 3's: the monks under pressure +0.0002, the clock's steps and the boost 0.0000, the fight state before, deaths to the end,
+  pinned in its base -0.0001, strength learned -0.0002 to -0.0004, all together -0.0003. None gains in the last two minutes.
+- **The stand-in is the one price that adds:** +0.0027 (-0.0001 to +0.0053) at its chosen weight (0.29); at a fixed 0.2, +0.0028 (+0.0008 to +0.0047)*,
+  with +0.0021* at 0 to 5 minutes and +0.0081 (+0.0024 to +0.0138)* at 18:00 to 26:00. It is a small straight-line model, calm where the win model
+  over-reacts, and it reads two things the win model does not: gvg.report's aggressiveness lead (the 28:00 score) and its Lord health.
+- Overlaps (the change each makes to the four together, correlated; whole | 26:00 to 28:00): deaths to the end with the clock's steps 0.48 | 0.85
+  (one change late); the tiebreak reached with deaths to the end 0.38 | 0.41, with the clock's steps under 0.15 | 0.66; the two of strength learned
+  0.96; the boost, the monks and pinned with nothing (under 0.3). In run 1: a full pit, fight in a base and the boost's gain move together (0.72 to 0.80).
+- **Combinations proposed to fit (each on the base; the base again as the same-run line; 70 fits):**
+  1. with the clock in two-minute steps and the boost that cannot be stopped: each mends its check at no loss, and neither overlaps the tiebreak.
+  2. (1) with `out_to_end_diff` alone, without its two pairs: the late gain (+0.0090) with the pairs that cost before 26:00 left out.
+  3. (1) with `monk_hexes_diff` alone: the one monk input whose check moved, without the three that added jumps.
+  4. (1) with the stand-in's two inputs the win model lacks, the aggressiveness lead and gvg.report's Lord health (a new column each, R-707 first).
+  5. (1) fitted steadier (eight bags for four): the averaging gain every blend shows, kept white box.
+  6. (1) with (3) and (4): the widest set the blends support.
+  Left out, with why: strength learned from the match (hurts), pinned in its base and the fight state before (hurt a hair, blend nil), the first
+  run's inputs (blend at the averaging line).
+
+## The fourth set (R-979, 2 December): built, tested as code, run 46814275927 read (the next section)
+His go after the blending look: each candidate **alone** on the base (the four together with the tiebreak reached, refitted in the same run as
+`the tiebreak reached`). Eleven columns more (42 in `features.PRICE_CANDIDATES`) and 21 variants (`model._FOURTH`; 55 in all). No play moved.
+
+| Candidate | Input | Read from |
+|---|---|---|
+| An enemy dead with no res left (his definition) | `no_res_dead_diff`: the dead of a team where nobody alive on it holds a ready res (a res skill recharged since its last use, or a Resurrection Signet not used since the team's last boost); 0 where a teammate can res | observed bars and the raw casts |
+| NPCs killed late | `npcs_late_diff`: knights, archers, the Bodyguard and footmen killed from 20:00 | the raw deaths |
+| The Bodyguard killed | `bodyguard_since_diff`: seconds since each Bodyguard died, to 120 | the raw deaths |
+| A monk killed | `monk_killed_lately_diff`: backline monks killed in the last 30 s | the raw deaths |
+| Positioning | `out_of_range_diff` (living players beyond casting range of every living backline monk of theirs), `monk_spread_diff` (the widest distance between two living monks) | the tracks |
+| The main fight on the enemy half | `fight_half`: the point between the two main groups (within 2,500) nearer whose res shrine | the tracks |
+| A damage lead | `dmg_lately_diff`: damage on the other team's players in the last 20 s, own less enemy | the raw hits (gvg.report's amounts, R-717) |
+| Aggressiveness and the Lord's health | `aggr_diff` (R-634: what decides 28:00), `lord_hp_gr_diff` (R-635) | gvg.report's Lord record (checked, R-632, ENGINE_NOTES 25) |
+| The tiebreak on aggressiveness (Claude's) | `aggr_reach`: `lord_reach` with the aggressiveness lead, paired with `lord_guard` | the same |
+| Again, each alone on the base | the clock in two-minute steps, a boost that cannot be stopped, the fight state before, the boost's gain, a full pit, usual time down, a dead monk, counts smoothed, NPCs by the clock, fight in a base, morale in two | |
+| The base fitted steadier | eight bags for four | |
+
+- R-707, the res reading (41 matches): 366 of 367 res casts begun are of a skill on the caster's observed bar; 116 of 656 players hold a res; 72% of
+  bars are seen whole, so a res never cast on a part-seen bar is missed. A cast counts as used where the raw record has it finished or its target stands
+  again within 12 s (a third of res casts are stopped or interrupted). The other new inputs read the raw record or the Lord record checked before.
+- Found while building: the win model's Lord damage is not what decides 28:00; aggressiveness is (R-634), and only the stand-in read it.
+- Tested as code only: all 1,111 counted matches with no failure and no reading unmirrored (`aggr_diff` and the reaches blank in 5%, Lord damage
+  not seen); the whole path on 40 matches for eight of the variants (a replaced input, given steps, eight bags). No result is read from those.
+- The run: 46814275927 (ref `reading-price` 68e808c; 23 candidates, 230 fits): as it is, the tiebreak reached (the line), the 21.
+- Decided by Claude: the Bodyguard's seconds to 120; "late" for NPCs from 20:00; the main fight within 2,500; a res used when its target is up in
+  12 s; the tiebreak on aggressiveness added; the best single candidate is not fitted steadier in this run (one pass).
+
+## The fourth run (run 46814275927, 2 December; success; artifact `price-candidates`)
+Twenty-three candidates, mirrored, the same 111,246 readings of 1,009 matches. The base (the four together with the tiebreak reached) came back the
+same as in the third run (0.3448). Gains are over the base, paired by match (* = clear of nought); a scratch script on the artifact's series, no fit.
+
+| Each alone on the base | Whole | To 26:00 | 26 to 28 | Over the base, whole | Over the base, 26 to 28 | Verdict |
+|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3608 | 0.3328 | -0.0156* | -0.0713* | |
+| As it is | 0.3481 | 0.3489 | 0.2989 | -0.0033 | -0.0375 | |
+| **The base** | 0.3448 | 0.3461 | 0.2614 | | | |
+| The main fight on the enemy half | 0.3446 | 0.3459 | 0.2606 | +0.0002 (-0.0005 to +0.0010) | +0.0008 | Costs nothing |
+| Counts smoothed | 0.3446 | 0.3459 | 0.2625 | +0.0002 (-0.0001 to +0.0005) | -0.0011 | Costs nothing |
+| **The tiebreak on aggressiveness** | 0.3447 | 0.3462 | **0.2477** | +0.0001 (-0.0003 to +0.0005) | **+0.0138 (+0.0034 to +0.0274)*** | Gains late, costs nothing |
+| The clock in two-minute steps | 0.3447 | 0.3460 | 0.2609 | +0.0001* | +0.0005 | Costs nothing |
+| A boost that cannot be stopped | 0.3447 | 0.3460 | 0.2611 | +0.0001 | +0.0003 | Its check mended (+0.8 for +2.1); costs nothing |
+| NPCs killed late | 0.3447 | 0.3461 | 0.2574 | +0.0001 (-0.0005 to +0.0006) | +0.0040 (-0.0040 to +0.0126) | Costs nothing |
+| Aggressiveness and the Lord's health | 0.3448 | 0.3461 | 0.2571 | 0.0000 (-0.0010 to +0.0011) | +0.0043 (-0.0032 to +0.0132) | Costs nothing; best at 18 to 24 (0.3806 for 0.3835) |
+| An enemy dead with no res left | 0.3448 | 0.3461 | 0.2635 | 0.0000 | -0.0021* | Level; a hair worse late |
+| The base fitted steadier | 0.3449 | 0.3462 | 0.2617 | -0.0001 | -0.0003 | Nothing |
+| A dead monk | 0.3449 | 0.3462 | 0.2611 | -0.0001 | +0.0003 | Nothing |
+| The Bodyguard killed | 0.3449 | 0.3462 | 0.2644 | -0.0001 | -0.0030* | Worse late |
+| Usual time down | 0.3449 | 0.3462 | 0.2632 | -0.0001 | -0.0017* | Worse late |
+| The boost's gain; a full pit; a monk killed | 0.3450 | 0.3462 to 0.3463 | 0.2611 to 0.2629 | -0.0002 | nil | Nothing |
+| NPCs by the clock | 0.3450 | 0.3462 | 0.2702 | -0.0002 | -0.0088* | Worse late |
+| A damage lead | 0.3451 | 0.3464 | 0.2614 | -0.0003 | 0.0000 | Nothing (the health lead holds it) |
+| The fight state before; fight in a base | 0.3452 | 0.3465 | 0.2621, 0.2631 | -0.0004* | nil | Cost, clear |
+| Morale in two | 0.3455 | 0.3467 | 0.2649 | -0.0007 | -0.0035 | Cost |
+| Positioning | 0.3455 | 0.3468 | 0.2612 | -0.0007* | nil | Cost, clear (as the Opus measurement found: nothing there) |
+
+- **No single input beats the base clear of nought on the whole test**; seven cost nothing, and one gains where it was built to: the tiebreak on
+  aggressiveness, in the last two minutes (0.2477, the best any price has had). A lead of 1,000+ from 27:00: said 94.4, won 97.6 (+3.2 for the base's
+  +4.9); with fewer players alive said 89.3, won 92.4 (+3.1 for +7.8). Its cost is the base's, a little more: more players out at the end said 19.6, wins 15.4.
+- His no res left: level on the whole test and a hair worse in the last two minutes; a quick res's check does not move (a death taken back +2.5 then
+  +1.5). The reading holds only what the observer saw of bars (72% whole).
+- **The blending look on this run's series** (each blended with the base, the weight chosen on nine groups and scored on the tenth): nothing adds on
+  the whole test (the best +0.0001); the tiebreak on aggressiveness adds in the last two minutes (+0.0093*); the stand-in still adds (+0.0027, -0.0000
+  to +0.0053), and `aggressiveness and the Lord's health` as inputs does not take that gain (so the stand-in's gain is its calm, not those two inputs).
+  Stacked on top of each other (candidates and weights chosen on nine groups, scored on the tenth): -0.0005 after one, -0.0008 after six, none clear;
+  with the stand-in allowed +0.0027 after it and no more after. So the inputs neither add to each other nor cost: a combination is for his wish to
+  have the variables in, not for score. Overlaps of the changes are all under 0.4 but fight in a base with the boost's gain (0.60).
+- **The combinations proposed for a last fit** (one run, the base again as the line; 40 fits):
+  1. *The narrow one:* the base with the tiebreak on aggressiveness, the clock in two-minute steps and a boost that cannot be stopped.
+  2. *The wide one (his "more variables"):* (1) with the main fight on the enemy half, NPCs killed late, aggressiveness and the Lord's health, and
+     the counts smoothed. Every part cost nothing alone.
+  3. *The widest:* (2) with an enemy dead with no res left and a dead monk (level alone; his own two).
+  The rule for the switch, set before the run: the widest that is not worse than the base clear of nought, whole and to 26:00, and keeps the last two
+  minutes of (1). Twice now changes fitted together scored worse than apart, so the run decides, not the sum of the singles.
+
+## The fifth set (R-980, 2 December): built, tested as code, run 46888539663 read (the next section)
+His word after the fourth run: one more run, the last, the base as the line and four options. Four variants more (`model._FIFTH`; 59 in all), no new
+column, no play moved. The base is refitted in the same run as `the tiebreak reached`.
+
+| Option | In `model.VARIANTS` | The base with |
+|---|---|---|
+| Narrow | `the narrow set` | the tiebreak on aggressiveness (`aggr_reach`, paired with `lord_guard`) and a boost that cannot be stopped (`boost_near`); he dropped the clock in two-minute steps |
+| Mid | `the mid set` | narrow, with the main fight on the enemy half (`fight_half`), the counts smoothed (four inputs replaced), NPCs killed late (`npcs_late_diff`), aggressiveness and the Lord's health (`aggr_diff`, `lord_hp_gr_diff`) |
+| Wide | `the wide set` | mid, with an enemy dead with no res left (`no_res_dead_diff`) and a dead monk (`monks_alive_diff`) |
+| Wide blended with the stand-in (his question) | `the wide set blended with the stand-in` | the wide set's fit, then the blend below |
+
+- **The blend (`model._blend`).** Both prices are read mirrored, then averaged in log odds: (1 - w) of the wide set's and w of the stand-in's. For each
+  of the 10 groups of matches w is the one (on a grid of 0.01) with the least log loss on the readings of the other nine (every 15 s to 28:00, the loss
+  as the held-out test counts it), so no match's result chose its own weight. Where the stand-in has no reading the wide set's mirrored chance stands.
+  The ten weights are printed in the fit job's log and kept in the series file (`blend`). The wide set is fitted a second time for it (the same fit;
+  one machine a candidate), so the workflow is unchanged.
+- **The rule for the switch, set before the run (R-980):** the widest that is not worse than the base clear of nought, whole and to 26:00, and keeps
+  narrow's last two minutes; the blend is judged by the same rule and taken only if it clears it, since it makes every figure of the price two-part.
+- Tested as code only, no result read from it. The blend on made-up data: two equally noisy readings of one truth get a weight of 0.48 to 0.49 and the
+  log loss falls (0.718 to 0.644); the result mirrors exactly; a match the other price lacks keeps the candidate's mirrored chance. The whole path on 40
+  matches for the five (the base, the three sets, the blend): every series written, the checks run, the blend comes out mirrored.
+- **A caution for the reading, seen in both tests (the run answered it: not so here, the next section).** A price that over-reacts gains from being pulled towards anything calmer: on made-up data a second
+  price of pure noise still got a weight of 0.4. So a gain for the blend does not show that the stand-in knows something; it may be its calm alone
+  (the blending look said the same). The reading sets the blend against the wide set shrunk towards even by the same weight (a scratch script on the
+  run's series, no fit): if that does as well, the gain is had without a two-part price. On 40 matches the weights ran from 0 to 0.54 by group
+  and the blend scored worse than both its parts (four matches a group: the weight is chosen against the group it is scored on); 1,009 matches steady it.
+- The run: 46888539663 (ref `reading-price` 2b0eef3; 5 candidates, 50 fits): the tiebreak reached (the line), the three sets, the blend.
+- Decided by Claude: the blend's weight is one figure for the whole match, not one by stage; its grid of 0.01; the names of the sets; "as it is" is not
+  fitted again (the base is the line; its figures stand from the fourth run).
+
+## The fifth run (run 46888539663, 2 December; success; artifact `price-candidates`)
+Five candidates, mirrored (the blend is mirrored as built), the same 111,246 readings of 1,009 matches. The base came back the same a third time
+(0.3448). Gains are paired by match, over the base and over narrow's last two minutes (* = clear of nought; 90% range from drawing matches again); a
+scratch script on the artifact's series, no fit.
+
+| Option | Whole | To 26:00 | 26 to 28 | Over the base, whole | Over the base, to 26:00 | Over the base, 26 to 28 | Over narrow, 26 to 28 |
+|---|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3608 | 0.3328 | -0.0156* | -0.0147* | -0.0714* | -0.0869* |
+| **The base** | 0.3448 | 0.3461 | 0.2614 | | | | -0.0155* |
+| Narrow | 0.3449 | 0.3464 | 0.2458 | -0.0001 (-0.0005 to +0.0003) | -0.0003 (-0.0007 to -0.0000)* | +0.0155 (+0.0042 to +0.0291)* | |
+| Mid | 0.3443 | 0.3459 | 0.2411 | +0.0005 (-0.0009 to +0.0019) | +0.0002 (-0.0011 to +0.0015) | +0.0202 (+0.0034 to +0.0399)* | +0.0047 (-0.0061 to +0.0166) |
+| **Wide** | 0.3445 | 0.3461 | **0.2411** | +0.0003 (-0.0013 to +0.0019) | -0.0000 (-0.0015 to +0.0015) | +0.0202 (+0.0032 to +0.0400)* | +0.0047 (-0.0065 to +0.0168) |
+| Wide blended with the stand-in | **0.3422** | **0.3437** | 0.2477 | +0.0026 (-0.0007 to +0.0058) | +0.0024 (-0.0008 to +0.0056) | +0.0136 (-0.0106 to +0.0373) | -0.0019 (-0.0200 to +0.0158) |
+
+- **The blend's weight:** the stand-in's share by group left out 0.23 to 0.35 (0.28, 0.35, 0.33, 0.31, 0.23, 0.34, 0.26, 0.30, 0.30, 0.27): steady.
+  Over the wide set it gains +0.0023 whole (-0.0006 to +0.0051) and +0.0024 to 26:00 (-0.0004 to +0.0051), neither clear; in the last two minutes it
+  gives back -0.0066 (-0.0210 to +0.0062), not clear. By stage over the base: 0 to 5 min +0.0027*, 18 to 24 +0.0097 (-0.0009 to +0.0200), 24 to 26 +0.0057.
+- **The caution answered: the blend's gain is not calm alone.** The wide set shrunk towards even by the blend's own weights scores 0.3604 (worse by
+  0.0159*); given its own best shrink, chosen on nine groups, it takes a weight of 0.00 to 0.02 and gains nothing. So the stand-in adds something the
+  win model does not hold. The blend also jumps less: steps of 8+ points in 10 s on 5.4% of steps for the wide set's 8.5%, 18% of them undone for 25%.
+- **By stage over the base (the three sets):** the mid and wide sets gain at 18 to 24 (+0.0035, +0.0031, not clear; aggressiveness and the Lord's
+  health) and cost a little at 10 to 18 (-0.0017, -0.0018, not clear); narrow costs -0.0008* at 10 to 18. Wide against mid: level everywhere
+  (+0.0002 whole in mid's favour, 0.0000 in the last two minutes): no res left and a dead monk neither add nor cost.
+- **The late game, the wide set** (the base in brackets). A Lord damage lead of 1,000+ from 27:00: said 94.4, won 97.6, gap +3.2 (+4.9); with fewer
+  players alive said 90.0, won 92.4, +2.5 (+7.8). More players out to the end than the enemy, from 26:00: said 19.3, won 15.4, -3.9 (-3.5). A lead
+  out of reach from 26:00: said 95.5, won 98.3, +2.8 (+3.2). A boost that cannot be stopped: +0.8 (+2.1), its check mended. **The blend:** 92.6 for
+  97.6, +5.0; fewer alive 87.9 for 92.4, +4.6; more out to the end 19.6 for 15.4, -4.2; out of reach +3.3: the stand-in pulls the last minute back.
+- **R-980's rule applied.** Narrow: level whole, worse than the base to 26:00 by 0.0003, clear by a hair: it fails on the letter. Mid: not worse
+  whole or to 26:00, the last two minutes 0.2411 for narrow's 0.2458: passes. Wide: the same (0.0000 to 26:00, 0.2411): passes, and is wider. **Of
+  the three sets the rule picks the wide set.** The blend: not worse than the base anywhere clear of nought, and not told apart from narrow in the last
+  two minutes, so on the ranges it clears too; on the figures it does not keep narrow's last two minutes (0.2477 for 0.2458, and for the wide set's
+  0.2411), and its gain over the wide set is not clear of nought. Claude's reading: the rule's pick is **the wide set**; the blend is put to him as
+  the one open choice (a gain of about 0.002 that the test cannot yet tell from nought, calmer steps, a last minute a little worse, every figure
+  two-part).
+
+## The switch (R-981, 2 December: "Go with wide."): built, tested as code, trial 46921147583 read (the next section)
+- **The win model of record is the wide set** (`model.RECORD = _WIDE`). Every fit that is not a candidate's uses it, in this process and in a worker:
+  `_frame` gives its 51 columns, `corrections()` carries his corrections to it (the strength gap gets no curve of its own; a correction naming a
+  replaced input goes to what stands for it), `steady_choice()` gives the chosen pairs then the record's, `_types` its given steps, `terms_for`
+  the strength gap for its pairs. So `WPModel.fit_on` and `heldout`, `calibrate`, `validate`, `cap_test`, `test_candidates` and `fit_and_save` all
+  fit the wide set with no caller changed. A candidate's fit sets `_JOB` and is fitted as before (`corrections(record=False)`,
+  `steady_choice(record=False)`); "as it is" is still the old win model. The pairs screened on two halves leave the strength gap out.
+- **Tested as code (60 matches, no result read):** the record's fit gives the same chances as the candidate `the wide set` on the same rows (the
+  largest difference 0.0); 44 terms, the strength gap none of them; `explain`, `readable` (every term described), `validate` and
+  `test_candidates` run.
+- **The price branch cannot land as it is.** `reading-price` was cut from `round2-reading`: it carries round 2's changes to `moments.py`, `jobs.py`
+  and `execution.py` (729924f, fa3aca7, and 5786a28 and a0dad23, both "NOT FOR MERGE until he rules"), which move plays. The price's own engine
+  changes are `model.py`, `features.py`, `cache.py` and `data/benchmarks/time_down.json`. **`price-switch`** is main with those four files alone
+  (54ac24e); the win model's table on it is the same as on `reading-price`, row for row, on the five matches checked (1,948 rows, 85 columns).
+- **Do plays move?** On `price-switch` no file a play is read by differs from main's but `cache.py` (three lines: the table's key), which the
+  reading reaches through `energy` and `pressure`; the price is not in the plays file at all (it is read by `cases.py` from a series). So none
+  should. The check is the trial's digest: run 46921147583 (Train batch, trial = yes, on `price-switch`), which reads every counted match again and sets
+  the plays against the digest of round 1's Train batch. Its count is said before anything lands on main.
+- **What the switch still needs, each in its lane (nothing built across the line):**
+  1. *Reading, after the trial:* at the coordinator's go `price-switch` lands on main (documents apart), then a Train batch with `add_batch` = no
+     is the fit of record: the held-out models, the calibration and `wp_model.json` are the wide set's.
+  2. *Sentences (`cases.py`):* `winmodel_series` writes each team's chance mirrored (`model.mirrored`, both teams of a reading); the win model's
+     price is the default (`--prices model` today); the account's "what the change was made of" (`MOVE_PARTS`, the stand-in's seven quantities,
+     with a stop where its parts do not add up) is told from the win model's parts (`WPModel.explain`); the match report's win chance line
+     (`winchance`) reads the series. The price of one more death at a position that never happened stays the stand-in's until a way to price it
+     by the win model is built.
+  3. *Opus (the workflow, `tools/golden/families.sh`):* the Train batch writes the series after the held-out models and the calibration, keeps it
+     where a later run can read it (an artifact is gone in a day), and runs the reports on it.
+- The lead kept (R-981): what the stand-in knows that the wide set does not (the blend's +0.0023, not clear of nought, not its calm alone).
+- Decided by Claude: the record is set in the code as the default of every fit, not passed by each caller; the switch is built on a price-only
+  branch; the pairs screened on two halves do not include the strength gap (as in every run of the review).
+
+## The trial of the switch (run 46921147583, 2 December; every read, the plays and the reports succeeded; the families step FAILED at the review key)
+- **No play moves.** The digest check, every counted match read again on `price-switch` against round 1's Train batch: 1,015 matches, 58,719 plays;
+  plays differ in 0 matches, moments in 0, the execution records (kill attempts, pressure attempts, deaths) in 0; none gone, none new.
+  (`compare.py` was not run on the two plays files, 7.4 GB each: the digest is the same comparison by hash, on every match.)
+- **The failure is not the price.** Two Classic rows fail: f1-45cf-4, Men v RACK 0:51 (the key wants RACK's answer a double run; the engine reads a
+  single run sent at 0:57) and f1-d492-9, hold v RACK 3:04 (the key wants a RACK double run with the Air Ele 2 its second runner; the engine reads
+  a single run sent at 3:04). Neither rests on a win chance. Main's review key was amended to those readings on 1 December at 15:23 (6070790, R-960),
+  after round 1's Train batch (520e408, 11:04); the reading that gives them is round 2's second-runner rebuild (5786a28, a0dad23, on
+  `round2-reading`, landed there on his word, R-960), which is not on main. With plays identical to the last full run, **main's own engine fails
+  the same two rows today: so would any trial or Train batch on main.** 321 Classic rows pass.
+- **The report files:** ten differ from main's beyond the sixth digit only. `execution_cases.json` differs in four measures, `dmg_v_usual`,
+  `strip_value`, `strip_right`, `hex_right` (and the readings and verdicts built on them): each rests on `data/benchmarks/eventlayer_values.json`
+  (the usual damage of a role, the worth of an enchantment or a hex), which round 1's Train batch wrote anew after its own read. A read on main's
+  files now uses the newer values, on any branch; `price-switch` does not touch that file. Not shown by a trial of main itself (none run). The
+  per-play execution measures are in no hash of the digest: a gap in the gate, written for Opus.
+- **What it means for the switch.** The fit of record is a Train batch on main, and a Train batch on main stops at the review key until the
+  second-runner reading is there. That reading moves plays (140 of 6,933 in 20 of the development set's 82 matches, the play's `moment` aside;
+  notes 44 round 2) and is round 2's, which lands in one piece (R-898). So: (a) the fit of record waits for round 2's checkpoint and lands with it;
+  or (b) the second-runner rebuild is landed early with the price, which is his word to give (it moves plays he has not seen on the full set).
+- **Meanwhile the price exists as a series:** the wide set's held-out chances from run 46888539663, mirrored, are kept on the branch
+  `winmodel-series` (`wide_set_mirrored_run46888539663.json.gz`, 1,011 matches, every pair adds to 100; 120da00). `model.RECORD` fits the same
+  model (tested equal), so Sentences can build and test `cases.py --prices model --series <that file>` on it now, before any Train batch.
+- Decided by Claude: the series of the fifth run stands in for the fit of record's until that has run; nothing is landed on main.
+
 ## What follows
-1. Run 46791543745 read: the four together against strength with the clock alone and `as it is`, by stage with the split at 26:00.
-2. The price is switched once, at his word (R-946); the worked examples, Time X and Time Y follow it (Sentences).
-3. The opening cap's fix with round 2's Phase B (R-969). The last minutes' showing: a proposal to him (R-975).
-4. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
+1. Trial 46921147583 read (do plays move); `price-switch` to main at the coordinator's go and the fit of record; Sentences' and Opus's parts of the switch (above). Was: his word on the price: the wide set, or the wide set blended with the stand-in (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
+   `cases.py`'s price, the plays compared with the run before; the worked examples, Time X and Time Y follow it (Sentences).
+2. The last minutes' view (R-977), on the round's list after the switch. The opening cap's fix with round 2's Phase B (R-969).
+3. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
