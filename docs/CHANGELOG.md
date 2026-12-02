@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane): R-947's check on `round2-reading` 48719f28
+- `execution.gap_check`, `say_gap`, `execution.py gap <decisions> <plays>`: each decision's gap (its result less the usual one of the same call, win points) set against the faults in its window, by kind of moment; the largest moments under the usual with no fault found. Decisions from `cases.usual_facts` of `round2-sentences` 4c6a52d9, read only.
+- Round 1's plays (20,158 decisions read): a fault on a death of its own, 16% of decisions and 36% of the shortfall; other faults only 48% and 39%; none found 36% and 26%. The counts of faults account for 8% of the spread of the gaps (8% unseen). Development set with round 2's faults: 15%, 10% unseen.
+- No play moved (6,936 the same); 323 Classic rows pass. Notes 44 round 2; outputs in the sessions' notes folder (`r947/`).
+
 ## 2026-12-02, night (Opus, documents only): R-991 filed; his marking list in the handoff
 - R-991 ("yes, let's stop after step 11 to bring the checkpoint forward."): Reading's order to the checkpoint is R-947's check, 13a, 7, 8, 10 with 9, 6, 11; the rest of step 13 is round 3's (under R-916). PLAN 8 and 12 and HANDOFF to match.
 - His word: Opus's groundwork for steps 7, 8, 6 and 11 and the Lord record's Blind and Blurred Vision misses goes on now, while Fable's usage runs short: data checks and specifications in `docs/opus/groundwork-round2.md`, nothing built; Reading's and Sentences' lines in HANDOFF and OPUS.md "For Fable" point Fable to it.

@@ -33,8 +33,9 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 ## State (2026-12-02; rulings to R-991, SO THE NEXT RULING IS R-992)
 - **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play
   moved) is in `round2-reading`; its series, mirrored: `winmodel-series` 120da00. Nothing but documents is on main.
-- **`round2-reading` (d5f7292c; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12 and 13b,
-  instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
+- **`round2-reading` (48719f28; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12 and 13b,
+  R-947's check (`execution.py gap`: faults account for 8% of the spread of the gaps, 26% of the shortfall has no
+  fault found; three largest no-fault moments a kind, to be looked at before he is shown them), instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
   development set is 82 matches, 6,936 plays; no step moved a play. Counted: 1,007 (the fits lose R-989's five at
   round 2's checkpoint). Round 1's Train batch: run 46674645824, main 520e408.
 - **`round2-sentences` (4c6a52d9; notes 22):** R-962's form at his times: `cases.py usual` writes every decision's
@@ -43,14 +44,13 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 
 ## Next
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
-   `docs/opus/execution-round2-draft.md`; PLAN 8): next **R-947's check** (do the faults explain the gap between a
-   team's result and the usual one, by kind; the largest moments with no fault found), taking `round2-sentences` in
-   read only (started); then 13a, 7, 8, 10 with 9 (after Opus's 3.8, checked), 6, 11, then the checkpoint (R-991:
+   `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check is done; next 13a, then 7, 8, 10 with 9 (after Opus's 3.8, checked), 6, 11, then the checkpoint (R-991:
    the rest of 13 is round 3's); R-969; R-970. **Before 7, 8, 6 and 11:** read Opus's groundwork, `docs/opus/groundwork-round2.md`
    (each item's data checks and specification, marked done or open, with the commit it was checked against); check
    it against the data and the code, then build on it.
    **Wanted by Sentences:** the result at the exact second a flag exchange ends (R-986), the base res play's record at
-   30 s, a death's chance 20 s on (R-985), the opening's two rewordings.
+   30 s, a death's chance 20 s on (R-985), the opening's two rewordings. **Wanted from Sentences:** `usual_lines`
+   records with `window` and `foe`, and `cases.py usual` over every match (R-947's check at the checkpoint).
 2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
    `deaths[i].after`, `escapes`, `split_targets`, each said by its `execution.say_*`.
 3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`),
