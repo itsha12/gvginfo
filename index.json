@@ -1,8 +1,8 @@
 {
 "format": "gvginfo.report.v1",
-"engine": "520e4085",
+"engine": "f762917a",
 "prices": "stand-in",
-"written": "2026-12-01",
+"written": "2026-12-02",
 "about": "The match report's per-match files (tools/report/export.py on main), one a counted match, made from a full run of the engine at the commit named. Read by the site's Match report page; nothing of a report is saved.",
 "matches": {
 "00331085-84e0-5a8b-ac23-4077dac58c02": {
