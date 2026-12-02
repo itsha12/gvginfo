@@ -1059,6 +1059,12 @@ _AUDIT = (
 _FINER = ("finer curves", {"settings": {"max_bins": 32}})      # every curve in 32 steps for 16: a death or a boost across one step's edge moves the chance by the whole step
 _ALL = {"cut": True, "strength": True, "as": dict(_NEW, **_SMOOTH), "add": [x for _, v in (("", _FIVE),) + _AUDIT for x in v.get("add") or []],
         "pairs": [p for _, v in (("", _FIVE),) + _AUDIT for p in v.get("pairs") or []]}
+# After the candidates' run (run 46780326317, R-974): strength with the clock, which mends the largest fault at no loss, with the three inputs that came nearest
+# to beating "as it is" (death penalty by player, a health lead, the monks' energy); and the three without it, to tell whether they add to each other.
+_NEAR = [v for n, v in _AUDIT if n in ("death penalty by player", "a health lead", "the monks' energy")]
+_THREE = {"add": [x for v in _NEAR for x in v["add"]], "pairs": [p for v in _NEAR for p in v.get("pairs") or []]}
+_KEPT = (("the three inputs together", _THREE),
+         ("the four together", dict(_THREE, strength=True, pairs=[["strength_gap", "minute"]] + _THREE["pairs"])))
 VARIANTS = (
     ("as it is", {}),
     ("rows after 28:00 cut", {"cut": True}),
@@ -1067,7 +1073,7 @@ VARIANTS = (
     ("fight state smoothed", {"as": {"fight_state": _NEW["fight_state"]}}),
     ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
     ("the first five together", _FIVE),
-) + _AUDIT + (_FINER, ("all together", _ALL))
+) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT
 
 
 def _variant_setup(spec, corr, steady):
