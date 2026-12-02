@@ -2,6 +2,10 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane; documents only): R-992 to R-995 filed
+- R-992: the first-minute cap of Isle of Meditation's top obelisk is a decision of the opening, like the vine seed (amends R-937, R-936); built with step 9 after spec 3.8 is checked. R-993: "a fair call, but no fault found" where no fault is in the window (amends R-987; Sentences words it). R-994: Wounding Strike not checked, out of tier 1 (amends R-918). R-995: NPCs balled on Dervishes only.
+- DEFINITIONS (the errands, the worked examples, execution), HANDOFF (Open for Denning 2 answered; Reading's and Sentences' lists).
+
 ## 2026-12-02, night (Opus, documents only): groundwork for round 2's steps 7, 8, 6 and 11
 - `docs/opus/groundwork-round2.md`: data checks (R-707) on 60 to 940 counted matches outside the development set, against `round2-reading` d5f7292c, and a specification for each step and the Lord record's Blind misses (none through Blurred Vision; said from the effects record); OPUS.md "For Fable".
 

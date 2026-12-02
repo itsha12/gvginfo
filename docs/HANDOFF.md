@@ -17,18 +17,17 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map); with them Reading's two questions: is a
   frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
   NPCs" (no cut-off set)?
-- **2. R-937's second look, the obelisk (`opus-spec38` 94f4087, section 5):** capped in 79 of 153 Meditation matches,
-  mostly in the first minute. (a) one line a cap; (b) rec.: plus holder and Fireball hits, figures only; (c) a decision.
-- **3. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
-- **Answered and filed, nothing waits:** R-984 to R-991 (Sentences' five; the broken-clock matches out; the decision
-  sentences on round 2's reports, R-990; Reading stops after step 11, R-991); the price (R-981; record R-983).
+- **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
+- **Answered and filed, nothing waits:** R-984 to R-995 (R-990 the decision sentences on round 2's reports; R-991
+  Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
+  fault found"; R-994 Wounding Strike not checked; R-995 NPCs balled on Dervishes only); the price (R-981, R-983).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); his to overrule: "Decided by Claude".
 
-## State (2026-12-02; rulings to R-991, SO THE NEXT RULING IS R-992)
+## State (2026-12-02; rulings to R-995, SO THE NEXT RULING IS R-996)
 - **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play
   moved) is in `round2-reading`; its series, mirrored: `winmodel-series` 120da00. Nothing but documents is on main.
 - **`round2-reading` (48719f28; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12 and 13b,
@@ -45,14 +44,15 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
    `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check is done; next 13a, then 7, 8, 10 with 9 (after Opus's 3.8, `docs/opus/spec-3.8-vine-obelisk.md`, checked), 6, 11, then the checkpoint (R-991:
    the rest of 13 is round 3's); R-969; R-970. **Before 7, 8, 6 and 11:** read Opus's groundwork, `docs/opus/groundwork-round2.md`
    (each item's data checks and specification, marked done or open, with the commit it was checked against); check
-   it against the data and the code, then build on it.
+   it against the data and the code, then build on it (R-994: no Wounding Strike in tier 1; R-995: step 6 Dervishes only).
+   **With step 9 (R-992):** the obelisk's first-minute cap as a decision of the opening, after 3.8 is checked on the data.
    **Wanted by Sentences:** the result at the exact second a flag exchange ends (R-986), the base res play's record at
    30 s, a death's chance 20 s on (R-985), the opening's two rewordings. **Wanted from Sentences:** `usual_lines`
    records with `window` and `foe`, and `cases.py usual` over every match (R-947's check at the checkpoint).
 2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
    `deaths[i].after`, `escapes`, `split_targets`, each said by its `execution.say_*`.
 3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`),
-   on the series of `winmodel-series`:** done: the price the default, the win chance line. Left: the account's parts
+   on the series of `winmodel-series`:** R-993's wording ("a fair call, but no fault found" where no fault is in the window). Done: the price the default, the win chance line. Left: the account's parts
    (need each reading's contributions in the series: only where the held-out models are); then the accounts' similar-spots line in R-962's form and the gate (R-956) on the
    usual results; then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917; whether the Lord record's
    Blind misses include Blurred Vision, R-707, is checked in Opus's groundwork) and spikes saved, each team; R-982's points 4, 10, 11 (words).

@@ -268,11 +268,13 @@ energy, degen, execution; the last section says where every ruling no other page
   opening with four answers for each team, its seed kept home, put on its own circle, put on theirs, or capped later
   (R-928); its costs are figures beside the price, the enemy's entries over a team's own vine and the carrier's time
   away from the stand (R-929); a vine stays up for the match, either team may steal either seed, a dropped seed is no
-  weapon (R-930). The top obelisk of Isle of Meditation is not a first-minute errand (R-936): for now each cap
-  is one line, team, runner and time, with no price or verdict, and it is built as a decision later (R-937, due a
-  second look: the engine's caps there are caps, 84 in 61 of 130 matches, read 2 to 3 s early, R-970); a cap
-  there is a put-down followed by a flag at a spawn with no pickup between, a flag only dropped there is no cap
-  (R-931). *Not built yet* (round 2, 3.8 of `docs/opus/execution-round2-draft.md`).
+  weapon (R-930). The cap of Isle of Meditation's top obelisk in the first minute is a decision of the opening, like
+  the vine seed: each team caps it in the first minute or not, told with its costs, a reading and not advice until
+  its held-out test shows a gain (R-992, amending R-936 and R-937; capped in 79 of 153 matches, 67 of 120 caps in the
+  first minute, the statues' Fireballs only on the team without it); a cap after the first minute is one line, team,
+  runner and time, with no price or verdict (R-937); the engine's caps there are caps, read 2 to 3 s early (R-970); a
+  cap there is a put-down followed by a flag at a spawn with no pickup between, a flag only dropped there is no cap
+  (R-931). *Not built yet* (round 2, step 9, on `docs/opus/spec-3.8-vine-obelisk.md` once checked against the data).
 - A cap of the stand the replay records with no player (141 of 8,787; mostly both runners arriving together in the
   opening) is given to the one team with a flag carrier at the stand, else to the team that takes the boost 120 s
   on or holds the stand at the next named cap; one that still has no team stops the run (R-969). *Not built:* with
@@ -587,7 +589,8 @@ energy, degen, execution; the last section says where every ruling no other page
   stopped (both flags in: the later arrival), the boost that follows told beside it as a fact (R-986, amending
   R-967). *As built* (`cases.exchange_end`): read at the first second of the every-30-s record at or after the end;
   the result at the exact second is Reading's to record.
-- The worked examples' form is approved (R-987). Where like spots do not stand round a spot the usual result is
+- The worked examples' form is approved (R-987); a loss is laid on execution only where a fault was found in the
+  decision's window, and with none the sentence says "a fair call, but no fault found" (R-993). Where like spots do not stand round a spot the usual result is
   still given and the gap is not said on the report; like spots are found with the chance of winning weighted more
   (R-988; `cases.CHANCE_WEIGHT`, measured by `cases.py level`).
 - A decision's sentence names the guild, never "you", and carries the why: what teams in like spots usually got for
@@ -673,7 +676,8 @@ energy, degen, execution; the last section says where every ruling no other page
 - Execution is read for each team on every kind of play, in the unit the play costs: a death or a kill on a kill
   attempt, seconds of flag time on a flag run, NPCs on a split that is there to take them (R-909, R-910); at 28:00
   the unit is aggressiveness (R-632, R-634). The attack's setups are a why on a spike that failed, and a figure over a play
-  (R-911); a setup may be on the caster himself (Wearying Strike, Wounding Strike, Golden Fang Strike: R-918). A
+  (R-911); a setup may be on the caster himself (Wearying Strike, Golden Fang Strike: R-918; Wounding Strike is not
+  checked, too rare, and stays a figure: R-994). NPCs balled is read on Dervishes only (R-995). A
   Mind skill that missed its bonus is a fault where the caster's energy with what a double high set would have added
   to the set he held (30 off a wand and focus, 32 off a staff, 42 off a shield set, 10 off a single high: R-667's
   scale) would have been more than the target's, whoever the target is and whether or not the caster showed a high
