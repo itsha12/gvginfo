@@ -8,73 +8,78 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Item 1 and his marks (2) he has put off (1 December). His answers of 1 December on hold v RACK 3:04 and the 2:11
-removal are filed (R-960, R-961) and built.
-- **1. Isle of Meditation's top obelisk is capped far more often than the 2 in 80 he was given.** By his definition
-  (a flag put down at the obelisk, a new flag at the spawn, no pickup between) the engine reads 84 caps in 61 of 130
-  counted matches, 46 in the first minute; in 82 the flag is back at its spawn the second it is put down (his two
-  took 4 to 6 s). To look at: chic v True, chic's Warrior at 0:28,
-  https://gvg.report/report/041fd700-c4ee-5bee-a248-27631dfc2c04#map; mddl v hold, hold at 0:31,
-  https://gvg.report/report/10bc4cdc-245a-54f2-a51b-b4312437bf06#map. Are these caps? (a) Yes: then "one line a
-  cap" (R-937) may deserve a second look (recommended to check); (b) no: he says what they are and the reading of a
-  cap there is rebuilt. Nothing is built for the obelisk until he says.
-- **2. Still with him:** his marks on round 1's five reports (R-938: MBP v Crew b2611ae9, BcS v Book 773967ee, chic
-  v cope dc54df8d, One v ohno 1036f735, One v Crew cd45824c); the worked examples, one for each kind of moment, and
-  the figures of Time X and Time Y, which the Sentences session puts to him (R-950, R-943).
-- **3. A look at round 2's team report** (branch `round2-team-report` 5d7630c, not on the site yet; the "2-minute
-  cycles" view, decision lines in round 1's form and not for marking): Men v RACK, RACK's run 0:57 to 3:53, and One
-  v Crew 4:21; detail in OPUS.md. Also his to delete: `report-by-team`, superseded by it.
+- **1. The price of a position (R-946, R-980): his word to switch, and to which.** The last run is read
+  (46888539663; notes 45, "The fifth run"). Log loss, lower is better: whole | to 26:00 | the last two minutes.
+  The stand-in (today's price) 0.3604 | 0.3608 | 0.3328. The base 0.3448 | 0.3461 | 0.2614. Narrow 0.3449 |
+  0.3464 | 0.2458. Mid 0.3443 | 0.3459 | 0.2411. **Wide 0.3445 | 0.3461 | 0.2411.** Wide blended with the
+  stand-in (its weight 0.23 to 0.35) 0.3422 | 0.3437 | 0.2477. Over the base, paired by match: all three sets
+  gain in the last two minutes clear of nought (+0.0155, +0.0202, +0.0202) and are level before; narrow is worse
+  to 26:00 by 0.0003, clear by a hair. Wide against mid is level: no res left and a dead monk neither add nor
+  cost. **His rule picks the wide set.** With it a Lord damage lead of 1,000+ from 27:00 is said 94.4 and wins
+  97.6 (the base 92.8); more players out at the end is said 19.3 and wins 15.4. The blend: +0.0023 over wide
+  whole (-0.0006 to +0.0051, not clear of nought), a little worse in the last two minutes (not clear), fewer
+  jumps (5.4% of steps for 8.5%); its gain is not calm alone (wide shrunk by the same weight scores 0.3604). It
+  clears the rule on the ranges, not on the last two minutes' figures, and makes every figure two-part.
+  Options: **(a, recommended) switch to the wide set**; **(b)** switch to the wide set blended with the stand-in;
+  **(c)** the mid set (the same score, two inputs fewer: no res left and a dead monk out).
+- **2. The last minutes' view (R-975, R-977): his "Sure"**; built after the switch, on the round's list.
+- **3. His marks on round 1's five reports** (R-938), paused after part of MBP v Crew (saved, main 4e61214) until
+  the report is made clearer (Report, `report-clearer`); he marks in Key moments, grades and "read correctly",
+  ignoring win figures. The worked examples, Time X and Time Y stay HELD until the price is switched (R-963); 60 s
+  flag figures unused (R-967).
+- **4. The team report: his 13 points (2 December; in full in main ed3dc5b's handoff, not yet a ruling: Reading
+  files them, amending R-954)**, built by Report and Sentences; he marks the rest once they are on the site.
+- **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. Then `docs/WORKFLOW.md`,
 and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-01, night; rulings to R-961, SO THE NEXT RULING IS R-962)
-- **His model of the match report is filed (R-943 to R-959; DEFINITIONS, "The match report's model"; PLAN 8, 12).**
-  Round 3 is the model alone, in a fixed order (R-955); the game plan and split at all are round 4's, the game plan
-  in the report round 5's; the team report keeps its form and layout (R-954); the pending notes are deleted.
-- **`round2-reading` (engine a0dad23; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 and 1, R-941 and R-942,
-  the flag lead read with the cap of its own second, and the second-runner fix (`round2-second-runner` a0dad23,
-  landed on his word, R-960: a stop is passed over only where the walk before it left the field). 323 Classic rows
-  pass, none fails; 140 plays moved in 20 of 82 matches (86 changed, 31 gone, 23 new), as measured before. Main's
-  review key: hold v RACK 3:04 amended to a RACK double run, f1-45cf-4's old auto check retired.
-- Round 1's Train batch landed (run 46674645824, main 520e408): 1,015 matches, 58,719 plays. Nothing is running.
+## State (2026-12-02; rulings to R-980, SO THE NEXT RULING IS R-981)
+- **The price review (notes `docs/engine_notes/45-price-review.md`, "The fifth run"), on `reading-price`:**
+  five runs read, the last 46888539663; R-980's rule picks the wide set (`model._WIDE`: the base with the tiebreak on
+  aggressiveness, a boost that cannot be stopped, the main fight on the enemy half, counts smoothed, NPCs killed
+  late, aggressiveness and the Lord's health, no res left, a dead monk). 59 candidates, none discarded (R-974).
+  No price switched, no play moved.
+- R-969: a cap with no player is given a team (Phase B). R-970: the obelisk's caps are caps, read 2 to 3 s early.
+  R-971: no vine seed in the win model. R-972: strength counts for less as the clock runs. R-973: all 22 in one run.
+- `round2-reading` (engine a0dad23; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0 and 1. 323 Classic
+  rows pass. Round 1's Train batch: run 46674645824, main 520e408.
 
 ## Next
-1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2), in this order: 2 (the main fight of 6 v 6
-   or fewer while a split is out, R-914), 3 (the runner pushed), 12 (the base res offset), 13b (what became of each
-   death), 4, 5, 13a (a snare ready and unused), 7, 8, 10 with 9, 6, 11, the rest of 13; the vine seed (9) may slip
-   to round 3. Every fault row keeps its second, team and player, for round 3's join. The "death within 10 s of the
-   chance" cut-off (spec 3.1) is set by hand: read from the data with Time Y. The check "in the play's own unit" stays.
-2. **Reading, the checks R-952 added (stored data, no play moved; not started):** the price (calibration by stage
-   and strength gap, lag, missing inputs: R-946); whether the faults found explain the gap for each kind of moment,
-   with a few of the largest moments with no fault found for him at each checkpoint (R-947).
-3. **Sentences (`round2-sentences`):** Time X and Time Y, on both prices (`cases.py times`), to him before any card; the worked examples
-   (R-950); round 2's words, among them the words of the team report's execution entries (the page lays out the
-   engine's fields until then: `exLine` in `assets/js/pages/report.js` on `round2-team-report`).
-4. **Opus:** at the checkpoint the grid's count and a first ledger from the run (R-958); 3.8's specification (the
-   obelisk part waits, R-937). The team report (R-954) is built on `round2-team-report` 5d7630c (site and exporter;
-   four of round 1's reports carry round 2's rows from `round2-reading` fa3aca7): his look, then merged at the
-   checkpoint, where the exporter writes the tallies and the entries for every match.
-5. **After his marks:** `data/model/report_marks.json` into the review key. The cards and rows are not written again
-   until round 3. Round 3's list (R-955) is put to him once the examples are approved.
+1. **His word on item 1; then the switch, once (Reading):** the fit of record on a Train batch, the win model
+   mirrored as the price in the plays (with the stand-in's part if he takes the blend), the plays compared with
+   the run before (how many move is said first).
+2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2): 2, 3, 12, 13b, 4, 5, 13a, 7, 8, 10
+   with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk cap's second (R-970).
+3. **Sentences (`round2-sentences` 9e666a7b):** his changes from MBP v Crew and his words on the two lines he
+   could not read are in the words (a split off their ground says which: "already over (it ended at 9:20)" or not
+   across); the five reports exported again, run 46919039794 (to be read). **For Report:** the unseen-matches
+   check comes off the card (his word) and is said once at the foot for each kind: a split's last line, `foot`
+   (`L(a, "foot")`: "A split of one player: checked on matches the engine had not seen: holds as advice."); flag
+   cards carry none yet. **For Reading:** the opening's two rewordings at their root (`story.py`, `jobs.py`).
+   Next: R-967's read; R-962's form; the times after the switch.
+4. **Opus:** at the checkpoint the grid's count and a first ledger (R-958); 3.8's specification.
+5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
-- Reading (notes 44 round 2): four of the data checks stop a run; each skill at the runner is its own chance; a bow
-  attack lands inside 2.5 s; the usual wait of R-941 is one figure, read again at the checkpoint; a second runner
-  "left the field" where the walk read back to starts outside his own base and pit; a double run is told from the
-  first second of the second runner's walk home (hold v RACK 2:14, Men v RACK 0:29), not from the second he is
-  clear of his team (2:28, 0:35: the times his answers were put to him with).
-- From the plan review (R-899): the Flag advice cards and Execution rows are not written again after his marks
-  (which still go into the review key) but once, in round 3; Time Y is measured with Time X now, both on the two
-  prices; a first ledger at round 2's checkpoint, counted from the run (inside one moment's window, more than one,
-  none), no build; Reading's order as in Next 1; no work on the advice list until round 3 (R-959).
-- Opus, the team report: one execution entry for each flag run and each team, marked as a death is; counts and each
-  run's numbers under Figures; the decisions carry no mark in the team view (the key moments view keeps round 1's);
-  Lord damage from the replay's own hits, blank when it holds none; monks' energy and the 28:00 score left blank.
+- Sentences: "1 of Crew's split of 3 is defended by ..."; "waits back" on the flag cards too; no "caps over it" in any opening.
+  A split still out but off their ground at the read is said "none of MBP's split is on Crew's side at that second".
+- The fifth set (notes 45): the blend's weight is one figure for the whole match, on a grid of 0.01; the sets' names;
+  "as it is" is not fitted again; the blend is also read against the wide set shrunk by the same weight.
+- The fifth run's reading: "keeps narrow's last two minutes" is read on the figures as well as the ranges, so
+  the blend is put to him and not taken by the rule alone.
+- The third set (notes 45): the 30 s window on the monks; a knock-down 4 s apart; pinned over 180 s at 60 points;
+  the tiebreak's marks (0.1 to 2) and the fit's given steps; the clock in two-minute steps as a candidate of its own.
+- The run's reading: every candidate is read mirrored; its gain over "as it is" is taken on the same readings with
+  matches drawn again (the run's table gives it over the stand-in only); "near" is a range that touches nought.
+- The audit: "behind on the field" is behind on two or more of five edges; a candidate is kept if it beats "as it
+  is" clear of nought or mends its check without losing.
+- Earlier ones (R-966 to R-968, notes 44 round 2): the handoff of main 8171ecc.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
-- R-958 (a first ledger beside the checkpoint's count). R-954 is built (Next 4).
+- The "Price candidates" workflow: wanted, the gain over "as it is" in its table (today from a scratch script) and
+  the run's tables kept in the artifact (a moment's inputs cannot be read without them).
 
 ## Cautions
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's

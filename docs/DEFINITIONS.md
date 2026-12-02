@@ -269,9 +269,15 @@ energy, degen, execution; the last section says where every ruling no other page
   (R-928); its costs are figures beside the price, the enemy's entries over a team's own vine and the carrier's time
   away from the stand (R-929); a vine stays up for the match, either team may steal either seed, a dropped seed is no
   weapon (R-930). The top obelisk of Isle of Meditation is not a first-minute errand (R-936): for now each cap
-  is one line, team, runner and time, with no price or verdict, and it is built as a decision later (R-937); a cap
+  is one line, team, runner and time, with no price or verdict, and it is built as a decision later (R-937, due a
+  second look: the engine's caps there are caps, 84 in 61 of 130 matches, read 2 to 3 s early, R-970); a cap
   there is a put-down followed by a flag at a spawn with no pickup between, a flag only dropped there is no cap
   (R-931). *Not built yet* (round 2, 3.8 of `docs/opus/execution-round2-draft.md`).
+- A cap of the stand the replay records with no player (141 of 8,787; mostly both runners arriving together in the
+  opening) is given to the one team with a flag carrier at the stand, else to the team that takes the boost 120 s
+  on or holds the stand at the next named cap; one that still has no team stops the run (R-969). *Not built:* with
+  round 2's Phase B.
+- Druid's vine seed is not an input of the win model for now (R-971).
 - What a call at the opening is judged on (R-596): flag advantage and kills first; then, to a smaller extent, the
   boosts and the chance of winning at 5:00 and 8:00; and the NPCs lost to a split. That teams do different things
   on what they see shows a decision is made; whether it is the right one is read from the data, each call from the
@@ -558,8 +564,21 @@ energy, degen, execution; the last section says where every ruling no other page
   guilds behind each call are background for the model page only (R-949).
 - The price of a position: the stand-in's is the one used and reported (R-904) until the review of it, with the win
   model as the candidate, has been shown to him; nothing is switched before (R-946). The strength gap sets the
-  starting level and is never a reason the chance moved. The checks (calibration by stage and gap, lag, missing
-  inputs) are Reading's, round 2's.
+  starting level, which stays as it is; its weight may fall as the clock runs and the field shows who is better, and
+  a report names the field as the reason a chance moved, never strength (R-972, amending R-946). After the candidates' run: one more fit of the kept changes together (strength with the clock, death penalty by player, a health lead, the monks' energy), then one switch at his word; no candidate is discarded (R-974). Before the switch a third set of fixes is tried in one run, each on top of those four: what happens to the monks, the tiebreak set against what the team behind can still do, strength learned from the match so far, a team held in its base late, a boost that cannot be stopped, deaths late, the fight state of the last 10 to 20 s; not the health lead by hall, not more matches (R-978). More inputs are wanted where they do not cost on the test, each tried alone on the base (the four with the tiebreak reached) before any are put together; an enemy killed with no res left is a death that leaves nobody alive on that team with a res skill recharged or a ready Res Signet (R-979). One last run then decides the price: the base as the line, and narrow (the base with the tiebreak on aggressiveness and a boost that cannot be stopped), mid (narrow with the main fight on the enemy half, the counts smoothed, NPCs killed late, aggressiveness and the Lord's health), wide (mid with an enemy dead with no res left and a dead monk) and wide blended with the stand-in (the weight chosen on nine groups of matches, scored on the tenth); the switch goes to the widest that is not worse than the base clear of nought, whole and to 26:00, and keeps narrow's last two minutes, and the blend is taken only if it clears the same rule, since it makes every figure two-part (R-980, amending R-979's one combination). The last minutes are not a fault to mend by a rule: from about 26:00 the report shows the chance with how unsure it is and the two ways the match can still turn, built after the price is switched (R-975, R-977). A team report's opening shows the chance at 1:00 (R-976). The checks (calibration by stage and gap, lag, missing
+  inputs) are Reading's, round 2's, and go ahead of its Phase B: the aim is a win model that beats the stand-in
+  (R-963). A logic pass is part of it (R-964): symmetry, strength, timing, direction and selection tested without
+  him, then a match walked with him (notes 45).
+- What the price is to carry, from his answers on the walks: a death ressed quickly is taken back but not all the
+  way (the death penalty, the res used, his energy, the time down: R-965); a flag lead is worth a little (the player
+  given up for the run) until a boost, which is worth much more and counts when it lands; no rule for a "safe"
+  boost, the rise before it is read from the data (R-966); whether an NPC is worth more late is a check, not a
+  correction (R-968).
+- A flag call is judged at the end of its exchange (the later of the two flags' arrival; the boost that follows
+  where a runner is stopped or no answer is sent), never at a fixed time after it; until built, the 60 s figures of
+  the flag kinds are not used (R-967). *Not built.*
+- A decision's sentence names the guild, never "you", and carries the why: what teams in like spots usually got for
+  the call in its parts and what this team got, before the faults (R-962).
 - Whether the faults found explain the gap between a result and the usual one is tested for each kind of moment;
   a few of the largest moments with no fault found are shown to him at each checkpoint (R-947).
 - A ledger gives every win point from the starting chance to the end once, to a decision, to execution or to "not

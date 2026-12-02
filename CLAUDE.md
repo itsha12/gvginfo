@@ -273,6 +273,7 @@ The full rules, with how each reading is built and the games it is tested agains
 - 44. Execution, the build (R-701 to R-856; the catalogue is `docs/EXECUTION.md`)
 - 40. The TQs (retired, R-894)
 - 41. The causal map and the old node models (retired, R-894; the deaths model stays)
+- 45. The price review (R-946, R-962 to R-968; notes `docs/engine_notes/45-price-review.md`)
 
 ## Rules
 - Do not edit `data/skills.json` by hand; it is regenerated from the wiki. Put corrections in `data/skill_notes.json`

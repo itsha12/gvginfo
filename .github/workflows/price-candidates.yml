@@ -1,0 +1,305 @@
+name: Price candidates
+
+# The price review's candidates fitted held out and compared in one run (docs/engine_notes/45-price-review.md, "It needs a workflow"; his word,
+# 2 December: "All 22 in one run"). Started from main; every job checks out the branch that holds the candidates (input `ref`, reading-price).
+# shard (16) -> tables (7) -> prepare: the Train batch's prepare chain, so every table is built again on the branch (its measurement key changed);
+# fit (one machine a candidate of model.VARIANTS, its 10 held-out groups side by side): model.py candidates --only <name>, which writes the candidate
+# as a price (<name>.json.gz) and its checks beside the stand-in; join: every candidate and the stand-in through model.py checks together (the table
+# in the log and the run's summary, all of it as JSON), uploaded as the artifact "price-candidates" (90 days).
+# Reads only: no batch is added (counted.json is never written), nothing is committed, the cache is never pushed. Opus's Background lane; by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The branch (or commit) that holds the candidates (model.VARIANTS)"
+        default: "reading-price"
+      only:
+        description: "Only these candidates, comma-separated as named in model.VARIANTS (blank = all of them)"
+        default: ""
+      standin:
+        description: "The stand-in's series, as <branch>:<file>"
+        default: "winmodel-series:standin_series_run46674645824.json.gz"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: price-candidates
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && pip install -r .github/workflows/train-requirements.txt
+      - name: The replays
+        run: git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+      - name: Load saved prepared data
+        working-directory: tools/replay_analysis
+        run: python3 cache.py sync pull
+      - name: Build this shard's matches
+        working-directory: tools/replay_analysis
+        run: |
+          touch /tmp/marker && sleep 1
+          python3 cache.py shard ${{ matrix.k }} 16
+      - name: Pack this shard
+        run: |
+          mkdir -p /tmp/shard
+          cd / && find "${HOME#/}/.cache/gvginfo" -type f -newer /tmp/marker > /tmp/newfiles.txt
+          wc -l /tmp/newfiles.txt
+          tar -czf /tmp/shard/shard-${{ matrix.k }}.tgz -C / -T /tmp/newfiles.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.k }}
+          path: /tmp/shard
+          retention-days: 1
+          compression-level: 0
+
+  tables:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      matrix:
+        k: ["0", "1", "2", "3", "4", "5", "extra"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: /tmp/shards
+          merge-multiple: true
+      - name: Restore the replays and the shards
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          ( cd tools/replay_analysis && python3 cache.py sync pull )
+          for t in /tmp/shards/*.tgz; do tar -xzf "$t" -C /; done
+          touch /tmp/marker && sleep 1
+      - name: Build this group's fight state and tables
+        working-directory: tools/replay_analysis
+        run: python3 cache.py shard_tables ${{ matrix.k }}
+      - name: Pack this group
+        run: |
+          mkdir -p /tmp/tables
+          cd / && find "${HOME#/}/.cache/gvginfo" -type f -newer /tmp/marker > /tmp/newfiles.txt
+          wc -l /tmp/newfiles.txt
+          tar -czf /tmp/tables/tables-${{ matrix.k }}.tgz -C / -T /tmp/newfiles.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tables-${{ matrix.k }}
+          path: /tmp/tables
+          retention-days: 1
+          compression-level: 0
+
+  prepare:
+    needs: tables
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: /tmp/shards
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tables-*
+          path: /tmp/tables
+          merge-multiple: true
+      - name: Restore the replays, the saved prepared data and the shards
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          cd tools/replay_analysis && python3 cache.py sync pull
+          for t in /tmp/shards/*.tgz /tmp/tables/*.tgz; do tar -xzf "$t" -C /; done
+      - name: Analyse every match
+        working-directory: tools/replay_analysis
+        run: python3 analyze.py --all --out /tmp/ga > /dev/null
+      - name: Held-out models and fight-state predictions
+        working-directory: tools/replay_analysis
+        run: |
+          source ../golden/memwatch.sh
+          python3 cache.py warm
+          python3 -c "import learning as L, model as M; L.fightstate_extra([m for b in M.batches() for m in b['matches']])"
+      - name: The candidates to fit
+        id: names
+        working-directory: tools/replay_analysis
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, sys, model
+          names = [n for n, _ in model.VARIANTS]
+          only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
+          bad = [x for x in only if x not in names]
+          if bad: sys.exit(f"not a candidate of model.VARIANTS: {bad}")
+          pick = [n for n in names if not only or n in only]
+          print(f"{len(pick)} candidates: {pick}", file=sys.stderr)
+          print("names=" + json.dumps([{"i": i, "name": n} for i, n in enumerate(pick)]))
+          PY
+      - name: Pack the prepared state
+        run: |
+          mkdir -p /tmp/state
+          git add -A && git diff --cached --binary > /tmp/state/prep.patch
+          tar -czf /tmp/state/prep.tgz -C / "${HOME#/}/.cache/gvginfo" tmp/ga
+          ls -la /tmp/state
+      - uses: actions/upload-artifact@v7
+        with:
+          name: prep
+          path: /tmp/state
+          retention-days: 3
+          compression-level: 0
+
+  fit:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false          # one candidate that stops is said; the others still run and the join reads what came back
+      matrix:
+        c: ${{ fromJSON(needs.prepare.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: prep
+          path: /tmp/state
+      - name: Restore the prepared state and the stand-in's series
+        env:
+          STANDIN: ${{ github.event.inputs.standin }}
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          [ -s /tmp/state/prep.patch ] && git apply --binary /tmp/state/prep.patch
+          tar -xzf /tmp/state/prep.tgz -C /
+          git fetch --depth 1 origin "+${STANDIN%%:*}:refs/remotes/origin/${STANDIN%%:*}"
+          git show "origin/${STANDIN%%:*}:${STANDIN#*:}" > /tmp/standin.json.gz && ls -la /tmp/standin.json.gz
+      - name: "Fit held out: ${{ matrix.c.name }}"
+        working-directory: tools/replay_analysis
+        env:
+          NAME: ${{ matrix.c.name }}
+        run: |
+          source ../golden/memwatch.sh
+          mkdir -p /tmp/cand
+          python3 model.py candidates /tmp/cand --only "$NAME" --price "the stand-in=/tmp/standin.json.gz" | tee "/tmp/cand/log-${{ matrix.c.i }}.txt"
+          ls -la /tmp/cand
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: cand-${{ matrix.c.i }}
+          path: /tmp/cand
+          retention-days: 3
+          compression-level: 0
+
+  join:
+    needs: [prepare, fit]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: prep
+          path: /tmp/state
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: cand-*
+          path: /tmp/cand
+          merge-multiple: true
+      - name: Restore the prepared state and the stand-in's series
+        env:
+          STANDIN: ${{ github.event.inputs.standin }}
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          [ -s /tmp/state/prep.patch ] && git apply --binary /tmp/state/prep.patch
+          tar -xzf /tmp/state/prep.tgz -C /
+          git fetch --depth 1 origin "+${STANDIN%%:*}:refs/remotes/origin/${STANDIN%%:*}"
+          git show "origin/${STANDIN%%:*}:${STANDIN#*:}" > /tmp/cand/standin.json.gz
+          ls -la /tmp/cand
+      - name: Every candidate and the stand-in through the same checks
+        working-directory: tools/replay_analysis
+        run: |
+          source ../golden/memwatch.sh
+          python3 - <<'PY' 2>&1 | tee /tmp/cand/table.md
+          import os, model
+          series, missing = {"the stand-in": "/tmp/cand/standin.json.gz"}, []
+          for name, _ in model.VARIANTS:                      # the file and series names model.candidates gives them
+              p = os.path.join("/tmp/cand", name.replace(" ", "_").replace(":", "") + ".json.gz")
+              if os.path.exists(p): series[("the win model, " if name != "as it is" else "the win model ") + name] = p
+              else: missing.append(name)
+          print(f"Candidates read: {len(series) - 1}; not written (not run, or their job failed): {missing or 'none'}")
+          model.checks(series, out_json="/tmp/cand/checks.json")
+          PY
+          { echo '```'; cat /tmp/cand/table.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Fails if a candidate's job failed
+        if: ${{ needs.fit.result != 'success' }}
+        run: echo "A fit job did not succeed (${{ needs.fit.result }}); the table above holds the candidates that came back." && exit 1
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: price-candidates
+          path: /tmp/cand
+          retention-days: 90

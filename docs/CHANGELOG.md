@@ -2,6 +2,97 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
+- His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
+- His word, (b): the "Tested on unseen matches" line comes off the card and is said once at the report's foot for each kind of moment. A split's `lines` end with `foot`, the sentence for its size: "A split of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not advice." The page places it (Report); `tested` stays.
+- `cases.py`, words only. `round2-sentences` 9e666a7b (notes 22). The five reports exported again: run 46919039794, queued behind Report's 46918173719. No card's first line changes, so none of his marks is flagged anew.
+
+## 2026-12-02, midday (Fable, Sentences lane): his changes from MBP v Crew in the words; the defender form his word
+- His word: the defender form stands ("Mes/A is defended by Crew's Ritualist"); notes 22 records it in place of 56cc50b2's note.
+- `cases.py`, words only (no play, figure or reading changed). The opening: "Mes/A waits back for the next flag" (was "waits back at the flag spawn for the next flag"); the last sentence ends "MBP caps first at 0:20." (was "...; Crew caps over it at 9:05."). Done where `opening_account` prints the description; its root is the Reading lane's (`story.py`, `jobs.py`). The flag cards' "who waits back at his flag spawn from" the same.
+- A split's first sentence is the card's title: "MBP's split by the back door: one player (Ritualist). Leaves at 0:04, crosses to Crew's side at 0:48, reaches at 1:10." (was "..., sent against Crew. Leaves ..."). A flag card's first sentence already is its title ("Crew's Mesmer sets off for a flag (single run)."). The category before it ("Flag:", "Split:") is the page's.
+- Not `cases.py`'s: "In other matches" in his form (the page composes it from the similar-spots line, unchanged), morale and "Additional context".
+- Proposed, not built (HANDOFF, Open for Denning 5): the "Tested on unseen matches" line and "(over, or not there yet)". In the five reports the second is a split already over 17 times of 20, and 3 times one whose players are not across at that second.
+- `round2-sentences` 66440a1a. The five reports exported again: run 46916006658. Of his nine marked cards on MBP v Crew, the opening is reworded and asks to be marked again (new); the five splits, already flagged, are reworded again; the three flag cards are not touched.
+
+## 2026-12-02, morning (Fable, Sentences lane): a defended split in his form (points 10 and 12 of his 13)
+- His point 10, as he wrote it: "Mes/A is defended by Crew's Ritualist." `cases.py` `_answer_words`, words only (no play, figure or reading changed): the split's players are the subject, as when undefended; a defender is always said with his team. Before: "20 s in, Crew's 8 Monk is defending MBP's split (Ritualist, Hammer)."; after: "20 s in, Ritualist and Hammer are defended by Crew's 8 Monk."
+- Where not all of the split is there: "1 of Crew's split of 3 is defended by One's Dervish, Hammer and 8 Monk". A collapse and the whole team's turn keep their words.
+- His point 12 ("Crew flagging on Mes/A") was already in a split's spot sentence (55d9fa44) and in the live reports; the page shows no flag situation on a split's card (6b81032b). Two runs of the five reports are said without the runner ("MBP flagging", "Book flagging"): no flag play tells that run, so its runner is not in the plays (the Reading lane's to give).
+- `round2-sentences` 141f69af (notes 22). The five round 1 reports exported again with it: run 46900682161. Of his nine marked cards on MBP v Crew, five (the splits) already ask to be marked again since the 2 December rewording of their first line; this change rewords the Decision row of four of them and flags none anew (a mark is tied to a card's first line).
+- Nothing that reads the win chance was touched (the price is being switched, R-981): Time X, Time Y and the worked examples wait.
+
+## 2026-12-02, mid-morning (Fable, Reading lane): the fifth run read (run 46888539663, the last); the rule picks the wide set
+- Five candidates on the same 111,246 readings; the base 0.3448 again (0.3461 to 26:00, 0.2614 in the last two minutes); notes 45, "The fifth run".
+- Narrow 0.3449 | 0.3464 | 0.2458; mid 0.3443 | 0.3459 | 0.2411; wide 0.3445 | 0.3461 | 0.2411; wide blended with the stand-in 0.3422 | 0.3437 | 0.2477 (the stand-in's weight 0.23 to 0.35).
+- All four gain in the last two minutes over the base (+0.0155*, +0.0202*, +0.0202*, +0.0136 not clear); none is told apart from it whole. Narrow is worse to 26:00 by 0.0003, clear by a hair.
+- R-980's rule: of the three sets, the wide set. The blend clears on the ranges, not on the figures of the last two minutes; its gain over the wide set (+0.0023) is not clear of nought. It is not calm alone: the wide set shrunk by the same weight scores 0.3604.
+- Put to him: the wide set (recommended) or the blend. No price switched, no play moved.
+
+## 2026-12-02, morning (Fable, Reading lane): R-980 filed; the fifth set built; run 46888539663 started (the last)
+- His word after the fourth run: one more run, the base as the line, four options. R-980 filed (amending R-979's one combination); DEFINITIONS.
+- Narrow: the base with the tiebreak on aggressiveness and a boost that cannot be stopped (he dropped the clock's steps). Mid: narrow with the main fight on the enemy half, counts smoothed, NPCs killed late, aggressiveness and the Lord's health. Wide: mid with an enemy dead with no res left and a dead monk. Wide blended with the stand-in (his question).
+- The blend (`model._blend`): both prices mirrored, averaged in log odds, the weight for each group of matches chosen on the other nine. The rule for the switch is set before the run.
+- Tested as code only (made-up data; the whole path on 40 matches). A caution kept for the reading: a blend can gain from calm alone, so it is set against the wide set shrunk by the same weight.
+- Run 46888539663 (`reading-price` 2b0eef3, 5 candidates) started; not read. No price switched, no play moved.
+
+## 2026-12-02, dawn (Fable, Reading lane): the fourth run read (run 46814275927); three combinations proposed
+- Twenty-one inputs each alone on the base (the four with the tiebreak reached, 0.3448 again); notes 45, "The fourth run".
+- No single input beats the base clear of nought. Cost nothing: the main fight on the enemy half, counts smoothed, the clock in two-minute steps, a boost that cannot be stopped, NPCs killed late, aggressiveness and the Lord's health. The tiebreak on aggressiveness gains in the last two minutes (0.2477 for 0.2614, clear).
+- Level: an enemy dead with no res left (a hair worse late), a dead monk, the base fitted steadier. Cost: positioning, the fight state before, fight in a base, morale in two; worse late: the Bodyguard killed, usual time down, NPCs by the clock.
+- The blending look on its series: the inputs neither add to each other nor cost; the stand-in's blend gain (+0.0027) is not taken by its two inputs.
+- Proposed for a last fit: a narrow, a wide and a widest combination with the base as the line. No price switched, no play moved.
+
+## 2026-12-02, before dawn (Fable, Reading lane): the blending look; the fourth set built (R-979); run 46814275927 started
+- The blending look on the three runs' held-out series (no fit): no candidate adds to the four with the tiebreak reached; the stand-in does (+0.0028 at a weight of 0.2, clear; +0.0081 at 18:00 to 26:00). It reads gvg.report's aggressiveness (what decides 28:00, R-634) and Lord health; the win model read neither.
+- R-979 filed: more inputs where they do not cost, each alone on the base first; his definition of an enemy killed with no res left.
+- Eleven columns, 21 candidates, each alone on the base: an enemy dead with no res left, NPCs killed late, the Bodyguard killed, a monk killed, positioning, the main fight on the enemy half, a damage lead, aggressiveness and the Lord's health, the tiebreak on aggressiveness; eleven earlier candidates again; the base fitted steadier.
+- R-707 for the res reading: 366 of 367 res casts are of a skill on the caster's observed bar. Tested as code only on all 1,111 matches. Run 46814275927 (`reading-price` 68e808c, 23 candidates) started; not read yet. No play moved.
+
+## 2026-12-02, small hours (Fable, Reading lane): the third set's run read (run 46802344891); one price named
+- Twelve candidates read mirrored on the same 111,246 readings, by stage with the split at 26:00, each paired by match against the four together; notes 45, "The third run".
+- The tiebreak reached mends the tiebreak: a Lord damage lead of 1,000+ from 27:00 said 92.8 for 82.0, won 97.6; the last two minutes 0.2614 for 0.3040 (+0.0427, clear), nothing lost before 26:00; whole 0.3448. hdm v HC at 27:00: hdm 74% for 37%, won.
+- Small or nil: the clock in two-minute steps (+0.0077 in the last two minutes), a boost that cannot be stopped (its check mended, the test level), the monks under pressure (level, jumps most), deaths that last to the end. Hurt: pinned in its base, the fight state before, strength learned from the match (-0.0055), all together (-0.0083).
+- Named for his word: the four together with the tiebreak reached. No price switched, no play moved.
+
+## 2026-12-02, late night (Fable, Reading lane): the third set of fixes to the price built (R-978); run 46802344891 started
+- His words to the price question: "(d) anything else we can fix?", then "Let's go with everything except for items 8 and 9". R-978 filed: seven fixes tried in one run before any switch; out, the health lead by hall and more matches.
+- R-707 first (`features.py monk-cover`, 40 matches): gvg.report's interrupts of monks pass (1,109 of 1,109 with the raw interrupt or stopped cast), hexes on monks pass as hexes put on (97% with the caster's cast at the monk), enchantments pass as an estimate (ends modelled in half); its knock-down list fails (270 of 1,060 knock-downs in the raw track have no row), so that input reads the track.
+- The root of the tiebreak's miss found: the fit cuts an input into 16 steps of equal count and joins a rare value to its neighbour (a state worth 2.5 on 0.3% of rows learned as 0.3 on made-up data; 1.4 to 1.6 with its own step). A candidate may now give the fit an input's steps.
+- Thirteen columns and ten candidates on the four together: the monks under pressure, the tiebreak reached (the lead over what the team behind can still do before 28:00, and the leader's Lord guard), strength learned from the match (kills and boosts so far with the strength gap; also without the clock), pinned in its base, a boost that cannot be stopped, the clock in two-minute steps, deaths that last to the end, the fight state before, all together. Five checks added.
+- Tested as code only: all 1,111 counted matches, every reading mirrored; the whole path on 50 matches. Run 46802344891 ("Price candidates", `reading-price` aff444f, 12 candidates, 120 fits) started; not read yet. No play moved; `model.py`, `features.py` only.
+
+## 2026-12-02, night (Fable, Reading lane): the candidates' run read (run 46780326317); the price put to him
+- All 22 candidates of the price review fitted on GitHub (47 of 47 jobs) and read mirrored on the same 111,246 held-out readings of 1,009 matches; notes 45, "The candidates' run".
+- Log loss: the stand-in 0.3604, the win model as it is 0.3481 (+0.0122, clear). No candidate beats "as it is" clear of nought; nearest death penalty by player (0.3462), a health lead (0.3465), the monks' energy (0.3471). Nineteen of 22 beat the stand-in clear.
+- Strength with the clock (R-972) scores level (0.3479) and mends the largest fault: the stronger team behind on the field -2.9, -8.0, -8.9 by stage for -8.7, -17.4, -19.9; the stronger side priced right at every stage. Costs: the first five minutes a little worse, more jumps.
+- Do nothing: a carrier near the stand, a full pit, fight in a base, held in its base, a dead monk, the boost's gain, counts smoothed, the 28:00 cut, NPCs by the clock, the tiebreak's clock. Hurt: finer curves, fight state smoothed (it mends the flicker), usual time down. All together is worse than each alone.
+- Still wrong: the tiebreak in the last minute (said 82, wins 98), the stronger team behind from minute 10 (8 to 9 points), a boost's last 30 s, the over-reaction.
+- His answers filed: R-974 ((a), one more fit of the kept together, nothing discarded) and R-975 (the last minutes are not mended by a rule; how they are shown is proposed first). Two candidates added (`the four together`, `the three inputs together`; reading-price 6aabc93, code only); run 46791543745 started. By stage with a split at 26:00: every price foretells the last minute best (as it is 0.2377 from 27:00, 0.3489 before 26:00).
+- The second run (46791543745) read: the three inputs together 0.3440, the first to beat "as it is" clear of nought (+0.0041), the strength fault left in; the four together 0.3451, the fault mended and the first ten minutes gained, its lead over strength with the clock alone (+0.0029) not clear. Proposed to him: the four together. R-976 (the opening's chance at 1:00) and R-977 (the last minutes' view, after the switch) filed. No price switched, no play moved.
+
+## 2026-12-02, later (Fable, Reading lane): the audit of the win model before the candidates' run; R-969 filed
+- His words: "I feel like there are probably other fixes to the win model that have to happen." Every input set against how often the team won (1,009 matches, the held-out chance mirrored), whole, by stage and in even games; notes 45, "The audit".
+- Found, largest first: strength keeps its full weight when the field says otherwise (a team 100+ stronger and behind on two of five edges from minute 20: said 37, won 17.5; the stand-in has it too; the late faults of the first pass are this one); the tiebreak in the last minute (a Lord damage lead of 1,000+ from 27:00: said 80.5, won 97.6); the monks' energy missing (20+ behind: -8.7); a boost coming by what it adds (+3.5 with room, +1.3 on a full boost); a team held in its base (-2.5, -6.7 late); the counts of who stands where flicker (the main groups' 11,784 times, the fight state's 735); step curves; players in a full pit (-4.6 mid-game).
+- Not faults: a dead monk against another dead player (-1.8, not clear), the flag lead, the stand, splits, NPCs (by the clock too), time down in even games.
+- Built, not fitted: eight columns (`boost_gain`, `lord_catchup`, `monks_alive_diff`, `monk_energy_diff`, four `_smooth` counts), twelve variants beside the seven (190 fits in all), the strength gap allowed into named pairs with no curve of its own, four checks added to `model.py checks`. Tested as code only (every earlier figure of `checks` the same to the decimal).
+- After his questions and the Opus measurement (`docs/opus/unpriced-actions.md`): a ninth fault (death penalty on one player, weak) and candidates for a health lead, a carrier near the stand and the lowest monk's energy; 22 variants, 220 fits, 18 columns. Not built: hexes, enchantments, monks knocked down or interrupted (R-707 first), the halls' objects.
+- R-970 (the obelisk's caps are caps, read 2 to 3 s early), R-971 (no vine seed in the win model for now), R-972 (strength counts for less as the clock runs and the field speaks, amending R-946), R-973 (all 22 in one run).
+- R-969: a cap with no player is given a team, built with round 2's Phase B. Engine files changed on `reading-price`: `model.py`, `features.py`: nothing a play is built from.
+
+## 2026-12-02 (Fable, Reading lane): the price review: both prices through one checks command; the candidates built
+- `model.py checks`: every price through the same checks, the calibration by stage and strength gap and the held-out test, one command (it gives the first pass's figures back with `--exact`). `model.py standin-series` puts the stand-in on the same 5 s grid; its series of run 46674645824 is on `winmodel-series` beside the win model's.
+- Found, 1,009 matches: the win model as it stands beats the stand-in on the held-out test (log loss 0.3487 against 0.3604; gain +0.0117, 90% range +0.0011 to +0.0217), at every stage; mirrored 0.3483. The stand-in does not price a player being down (gap -3.7 in the 20 s after a death) nor a fight being lost (-4.0). Both say 2 to 4 points too much for the stronger team from minute 10.
+- The missed opening cap, at its root: 141 of 8,787 caps are recorded with no player (76 matches, 122 in the first five minutes) and `state._flag` drops them. The fix is set out in notes 45 and not built: it moves plays.
+- The candidates, built and not fitted: five new columns of the win model's table (`dp_diff`, `boost_diff`, `down_usual_diff_s`, `fight_state_smooth`, `fight_base`), seven variants (`model.py candidates`), `data/benchmarks/time_down.json` (`features.py time-down`). The run is a checkpoint's, on GitHub.
+- Engine files changed on `reading-price`: `model.py`, `features.py`, `cache.py`: nothing a play is built from. Notes 45 rewritten.
+
+## 2026-12-01, late night (Fable, Reading lane): the price review's logic pass; R-962 to R-968 filed
+- R-962 (a sentence names the guild and carries the why), R-963 (the price review first: a win model that beats the stand-in), R-964 (the logic pass), R-965 (a death and a quick res), R-966 (a flag lead's worth, a boost), R-967 (a flag call judged at the end of its exchange), R-968 (NPCs late: a check).
+- Notes 45 (`docs/engine_notes/45-price-review.md`): the first worked example in parts (the runners are not down flags; the 60 s read is mid-exchange), the walks of Men v HC and hdm v Men, twelve checks of the win model on 1,011 matches.
+- Found: the win model over-reacts and does not lag; its chances do not mirror; a quick res is taken back a point too much; the chance should rise about 2.5 points in the last minute before a boost; a cap missed in the opening in some 22 matches (not root-caused).
+- Stored data only: no play moved, no engine file changed. The checks ran from scratch scripts, to be made a `model.py` command when the price is rebuilt.
+
 ## 2026-12-01, night (Fable, Reading lane): R-960 and R-961 filed; the second-runner fix landed on `round2-reading`
 - R-960: hold v RACK 3:04 is a RACK double run told from 2:28, as Men v RACK 0:51. R-961: his removal at 2:11 in Men v RACK is late, as built (R-941 stands; a monk busy protting is no excuse).
 - Main's review key: f1-d492-9 amended in his words (first check retired, a new one on the double run); f1-45cf-4's old auto check retired, its open check closed.

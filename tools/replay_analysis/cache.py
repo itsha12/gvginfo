@@ -26,7 +26,8 @@ from common import REPO
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("GVG_CACHE", os.path.expanduser("~/.cache/gvginfo"))
 DATA_DEPS = ["data/model/strength.json", "data/model/lineup.json", "data/model/context.json",
-             "data/model/integrity.json", "data/review_labels.json", "data/benchmarks/snare_measured.json"]
+             "data/model/integrity.json", "data/review_labels.json", "data/benchmarks/snare_measured.json",
+             "data/benchmarks/time_down.json"]      # the measured time a dead player stays down (features.py time-down, R-965): read by the win model's table
 # the labelled halls are measurement inputs since bundle 4 (hallmap.py): a saved label changes zones and distances
 DATA_DEPS += ["data/maps/hall_features.json", "data/benchmarks/footmen_reach.json"] + sorted(
     f"data/maps/{sub}/{f}" for sub in ("labels", "outline") if os.path.isdir(os.path.join(REPO, "data", "maps", sub))
