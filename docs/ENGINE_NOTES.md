@@ -743,6 +743,34 @@ index pointing here. Read the section for a reading before changing it, and keep
   of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not
   advice."; `tested` (line and record) stays, the figures behind it. The page places it; flag cards carry no such line yet.
 
+- **The switch in `cases.py`: the win model's price the default (R-981, R-983; 2 December 2026, late; step 1 of the switch's Sentences part, notes 45).**
+  *Built.* Every report of `cases.py` is priced by the win model's held-out series unless the stand-in is asked for by name: `default_prices`, called
+  from `prices(D, M)`, which every report and every importer (`tools/report/export.py`) passes through; the file is `--series <file>`, or
+  `GVG_WINMODEL_SERIES`, or `/tmp/winmodel_series.json.gz`, and none at hand stops the run (R-460). `--prices stand-in` (`use_stand_in`) is the price
+  before the switch, for comparison. A match the series does not hold keeps the stand-in and the run says how many, as before. The series is read
+  mirrored: `use_model_prices` stops on a file whose two teams do not add to 100, and `winmodel_series` writes them so (`_mirror`, the formula of
+  `model.mirrored`: each side's log odds less the other's, halved). *The win chance line* (`winchance`): `series` and `start` are the win model's where
+  it has the match, and `price` on the match says which; `deaths` keeps the stand-in's price of that death alone (a position that never happened, so
+  no series holds it; its before and after do not lie on the win model's line); beside it `deaths_model`, [second, team, role, his team's chance at
+  the death, 20 s on, the change], what the win model read over Time Y (R-985): everything that happened in the 20 s, not the death alone. Which of
+  the two the page shows is Report's. *Words:* a usual result that does not move reads "the flag lead unchanged: the chance of winning unmoved
+  (-0.3 to +0.4)" (was "the flag lead level: level").
+  *Not built.* (1) The account's parts from the win model: `_acct_price` gives no parts where the win model priced and the price line is left out
+  (the stand-in's seven parts were its own). The win model's parts need each reading's contributions (`WPModel._terms`) in the series; the series
+  of run 46888539663 holds chances only and no held-out wide-set model is on the chat's machine. The way: `winmodel_series` writes, per team and
+  reading, the log odds of a few groups of terms named in GvG words; a change's parts are (the team's step less the other's) / 2, scaled by one
+  slope to the change, as `_move_parts`. Testable only where the held-out models are (the workflow, or after the fit of record). (2) `winmodel_series`
+  itself is not run here (this branch holds the old `model.py`): its first run is the checkpoint's. (3) The accounts' similar-spots line in
+  R-962's form, the gate (R-956), the Lord push with aggressiveness and spikes saved: the next session's.
+  *For Report and Opus:* `export.py` now needs the series (`GVG_WINMODEL_SERIES` or `--series`) or stops; the Train batch and the export workflow
+  write or fetch the series before any `cases.py` report (notes 45, the switch, item 3).
+  *Checked:* no module that builds a play or scores the review key imports `cases.py` (only `learning.py`, `tools/report/export.py`,
+  `tools/golden/num_range_check.py` and `readcheck.py`), so no play and no Classic row can move; the development set and `review.py score` were not
+  run again for that reason (as at 4c6a52d9: 321 Classic rows pass, the 2 RACK double-run rows fail until this branch takes in `round2-reading`).
+  Run on round 1's plays and the series of `winmodel-series` with no `--prices`: `cases.py usual` for MBP v Crew b2611ae9 (44 sentences, the win model
+  on 26,619 of 26,649 positions); `winchance` (1,012 matches: the line the win model's in 1,011, the stand-in's in 1; 16,953 deaths); `accounts`
+  (6,927 of 6,937 positions). With no series at hand the run stops and says how to give one.
+
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
   split on the clock of the second it is told (R-562): when it left, crossed, could first do something and was first defended; at `SPLIT_TRACK_S` from

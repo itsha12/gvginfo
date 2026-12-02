@@ -79,7 +79,8 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py accounts <plays file> [f1 | <report id>] [--json <out.json>]    the accounts of a split and its answer, the opening and a push on a flagger (the match report, round 1), and how far the stand-in moved on them (R-904)
         python3 cases.py winmodel-series <out.json.gz>                                   the win model's held-out chance of every trained match every 5 s (the Train batch workflow's prepare job)
         python3 cases.py example <plays file> <folder of the stored reports> <family>:<report id>:<m:ss>[:<seconds>[:<team>]] ...      the facts of worked examples (R-950): one decision in the form of R-962, a flag call read at the end of its exchange (R-967)
-        python3 cases.py <report> <plays file> ... --prices model [--series <file>]      any report priced by the win model in the stand-in's place (the close, R-855)
+        python3 cases.py <report> <plays file> ... [--series <file>]                     every report is priced by the win model's held-out series (the default, R-981; the file: --series, GVG_WINMODEL_SERIES)
+        python3 cases.py <report> <plays file> ... --prices stand-in                     the same report on the stand-in's price, by name only (for comparison)
 A reading tool over the plays file: it writes no prepared data and is in no cache key (cache.REPORT_LAYER)."""
 import collections, json, math, os, re, sys
 import numpy as np
@@ -188,7 +189,8 @@ chance = lambda beta, x: 1.0 / (1.0 + math.exp(-float(np.dot(beta, np.array(x) /
 # only the price differs. A match with no held-out win model (counted and not trained) keeps the stand-in, and each run says how many. The price of one
 # more death at a position (the base res, the match report's line) is a position that never happened: it stays the stand-in's. Without the flag every
 # figure is the stand-in's, as before.
-SERIES = None                                    # {report id: {team: [chance % every STEP s]}} once `--prices model` is given
+SERIES = None                                    # {report id: {team: [chance % every STEP s]}}: the win model's series, read by `use_model_prices` (the default since the switch, R-981)
+STAND_IN = False                                 # `--prices stand-in` (or `use_stand_in()`): the run is priced by the stand-in throughout, and says so
 SERIES_STEP = 5
 SERIES_FILE = os.environ.get("GVG_WINMODEL_SERIES", "/tmp/winmodel_series.json.gz")
 PRICED_BY = collections.Counter()                # how each case of the run was priced (said at the end of a run on the win model's prices)
@@ -216,12 +218,23 @@ def winmodel_series(out):
         for team, S in by.items():
             if sorted(S) != list(range(0, SERIES_STEP * len(S), SERIES_STEP)): raise ValueError(f"{rid}: the win model's table is not one row every {SERIES_STEP} s (R-460)")
             res[rid][team] = [S[t] for t in sorted(S)]; rows += len(S)
+        res[rid] = _mirror(rid, res[rid])
     with gzip.open(out, "wt") as fh:
-        json.dump({"about": "The win model's held-out chance of winning (%, calibrated by minute) for every trained match, each team, every 5 s from 0:00: cases.py winmodel-series. "
+        json.dump({"about": "The win model's held-out chance of winning (%, calibrated by minute, then mirrored: the two teams add to 100) for every trained match, each team, every 5 s from 0:00: cases.py winmodel-series. "
                    "Read by `cases.py <report> --prices model`. An artifact of the Train batch workflow, not kept in the repository.", "step": SERIES_STEP,
                    "trained": len(ids), "fit_key": cache.fit_key("wp"), "calibration": MD.calib_key(), "matches": res}, fh, separators=(",", ":"))
     print(f"the win model's held-out chance every {SERIES_STEP} s: {len(res)} matches, {rows:,} readings: {out}")
     return res
+
+
+def _mirror(rid, two):
+    """A match's two series made to add to 100 at every reading (R-981: the price is read mirrored): each side's log odds less the other's, halved, the two
+    readings of one position averaged (as `model.mirrored`). Two series of different length, or not two teams, stop the run (R-460)."""
+    (ta, a), (tb, b) = two.items() if len(two) == 2 else (_ for _ in ()).throw(ValueError(f"{rid}: the win model reads {len(two)} teams, not two (R-460)"))
+    if len(a) != len(b): raise ValueError(f"{rid}: the two teams' series are not the same length ({len(a)} and {len(b)}) (R-460)")
+    lo = lambda x: np.log(np.clip(x, 0.01, 99.99) / (100 - np.clip(x, 0.01, 99.99)))
+    p = 100 / (1 + np.exp(-(lo(np.array(a, float)) - lo(np.array(b, float))) / 2))
+    return {ta: [round(float(x), 2) for x in p], tb: [round(100 - round(float(x), 2), 2) for x in p]}
 
 
 def use_model_prices(path=None):
@@ -232,7 +245,26 @@ def use_model_prices(path=None):
     with (gzip.open(path, "rt") if path.endswith(".gz") else open(path)) as fh: d = json.load(fh)
     if d.get("step") != SERIES_STEP or not d.get("matches"): raise ValueError(f"{path} holds no win model series every {SERIES_STEP} s (R-460)")
     SERIES = d["matches"]
+    off = [rid for rid, S in SERIES.items() if len(S) != 2 or any(abs(sum(x) - 100) > 0.05 for x in zip(*S.values()))]
+    if off: raise ValueError(f"{path}: the two teams' chances do not add to 100 in {len(off)} matches (first {off[0]}): the price is read mirrored (R-981); write the series again with this engine (R-460)")
     print(f"Prices: the win model's held-out chance of winning ({len(SERIES)} trained matches, read every {SERIES_STEP} s; {path}). A match with no held-out win model keeps the stand-in.")
+
+
+def use_stand_in():
+    """Price this run by the stand-in (`--prices stand-in`): the price before the switch of R-981, kept for comparison."""
+    global SERIES, STAND_IN
+    SERIES, STAND_IN = None, True
+    print("Prices: the stand-in's (asked for by `--prices stand-in`); the price in use is the win model's (R-981).")
+
+
+def default_prices():
+    """The win model's price is the default (R-981, R-983): a run that has not chosen reads the series (`--series <file>`, or GVG_WINMODEL_SERIES, or
+    SERIES_FILE). No series at hand stops the run (R-460): the stand-in is used only where it is asked for by name."""
+    if SERIES is not None or STAND_IN: return
+    try: use_model_prices()
+    except FileNotFoundError:
+        raise FileNotFoundError(f"no win model series at {SERIES_FILE}: the win model's price is the default (R-981). Give `--series <file>` (or set GVG_WINMODEL_SERIES), "
+                                "or ask for the stand-in by name with `--prices stand-in` (R-460)") from None
 
 
 def _second(af, bf=None):
@@ -281,7 +313,9 @@ def priced(beta, rid, team, gap, won, st, af, bf, HS, ends=None, at=None):
 
 def prices(D, M):
     """The prices fitted without each group of matches, the prices on every match (for the report), and how well the
-    held-out prices foretell who wins."""
+    held-out prices foretell who wins. (These are the stand-in's: the fit is kept for a match the win model has no held-out reading of, and for a position
+    that never happened. The price of the run is settled here: the win model's unless the stand-in was asked for, `default_prices`.)"""
+    default_prices()
     X, y, g, foot = price_rows(D, M)
     folds = sorted(set(g.tolist()))
     B = {f: fit_prices(X[g != f], y[g != f]) for f in folds}
@@ -1933,9 +1967,9 @@ def _own_words(o):
 
 def _usual_words(u):
     fl = u.get("flag lead change")
-    flag = "" if fl is None else ", the flag lead level" if abs(fl) < 0.05 else f", {'gaining' if fl > 0 else 'giving up'} {abs(fl):.1f} flags of lead"
+    flag = "" if fl is None else ", the flag lead unchanged" if abs(fl) < 0.05 else f", {'gaining' if fl > 0 else 'giving up'} {abs(fl):.1f} flags of lead"
     r = u["win_points_range"]
-    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {'level' if round(u['win_points']) == 0 else format(u['win_points'], '+.0f') + ' win point' + ('' if round(abs(u['win_points'])) == 1 else 's')} ({r[0]:+.1f} to {r[1]:+.1f})"
+    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {'the chance of winning unmoved' if round(u['win_points']) == 0 else format(u['win_points'], '+.0f') + ' win point' + ('' if round(abs(u['win_points'])) == 1 else 's')} ({r[0]:+.1f} to {r[1]:+.1f})"
 
 
 def usual_sentence(f):
@@ -5589,6 +5623,7 @@ def positions_report(path, out_json=None):
 # says what the stand-in's change was made of, since it prices seven quantities and knows nothing of who stands where (his concern, R-904): `moved`
 # on the record, the price line in the words, and `cases.py accounts`, section 2, over every split and push of the run. Nothing here changes a play,
 # a case or a price: the cases are `split_cases`, `push_cases` and `opening_cases` as the reports read them.
+DEATH_Y = 20                                     # Time Y: a death is read 20 s on (R-985)
 ACCT_H = "180"                                   # an account's "after" is the fixed record 180 s on, as a flag card's (R-294, R-543); 60 and 90 s ride along on its record
 MOVE_PARTS = ("flags", "death penalty", "morale boosts", "pit NPCs", "Lord health", "the aggressiveness lead (Lord damage, for 28:00)")      # what the stand-in prices beside the strength gap, which no moment moves
 MOVE_MIN = 0.05                                  # a part under a twentieth of a point is not said (Claude's draft)
@@ -6030,7 +6065,7 @@ def accounts_report(path, which="f1", out_json=None):
     D, M = load(path); B, P = prices(D, M)
     A, about = accounts(D, M, B)
     res = {"about": "The accounts of a split and its answer, of the opening and of a push on a flagger (cases.py accounts; docs/PLAN.md round 1), and how far the stand-in moved on them (R-904). "
-                    "`games`: the accounts of the games printed. A reading of what happened, priced by the stand-in; the similar spots of a split are a reading, not advice.",
+                    "`games`: the accounts of the games printed. A reading of what happened, priced by the win model (the stand-in where the run asked for it by name, or for a match with no held-out reading); the similar spots of a split are a reading, not advice.",
            "set": which, "accounts": {k: sum(1 for v in A.values() for r in v if r["kind"] == k) for k in ("opening", "split", "push flagger")}, **about, "moved": {}, "games": {}}
     lines = []
     pr = lambda x="": (lines.append(x), print(x))
@@ -6040,7 +6075,7 @@ def accounts_report(path, which="f1", out_json=None):
     n = res["accounts"]
     pr(f"1. The accounts, on {len(M)} matches: {n['opening']} openings, {n['split']} splits and {n['push flagger']} pushes on a flagger"
        + "".join(f"; {kind} set aside, {k}: {v}" for kind, sk in about["set aside"].items() for k, v in sk.items()))
-    pr("   What happened and what followed, with the chance of winning before and after by the price of a position (the stand-in). A split's similar spots are a reading, not advice, until the test on")
+    pr("   What happened and what followed, with the chance of winning before and after by the price of a position (the win model's held-out chance, R-981; the stand-in where a run asks for it by name). A split's similar spots are a reading, not advice, until the test on")
     pr("   unseen matches shows a gain for its size of split. Times are match time; the first is the second to go to.")
     for name, t_ in about["like spots"]["tested"].items():
         pr(f"   {name} ({about['like spots']['scenarios'][name]} cases), on unseen matches: " + (f"{t_['v']['effect']:+.1f} win points ({t_['v']['range'][0]:+.1f} to {t_['v']['range'][1]:+.1f}), {t_['v']['verdict']}"
@@ -6154,7 +6189,7 @@ def winchance(path, out_json=None):
     role, his team's chance before, after, the change]]}. A reading of the position, not advice."""
     import bisect
     D, M = load(path); B, P = prices(D, M)
-    out, n_d, cost, starts = {}, 0, [], []
+    out, n_d, cost, starts, n_model = {}, 0, [], [], 0
     for rid, fc in D["flag_cost"].items():
         S = fc.get("series")
         if S is None: raise ValueError("the plays file carries no position series: run moments.py all again on this engine (R-460)")
@@ -6166,13 +6201,20 @@ def winchance(path, out_json=None):
             lord = (r[8] - r[9]) if r[8] is not None and r[9] is not None else 0.0
             aggr = (r[10] - r[11]) if r[10] is not None and r[11] is not None else 0.0
             return [gap, r[1], (r[2] + dp_shift[0]) - (r[3] + dp_shift[1]), r[4] - r[5], r[7] - r[6], lord, aggr]
-        ser = [[r[0], None if x_of(r) is None else round(100 * chance(beta, x_of(r)), 1)] for r in S["rows"]]
+        by_model = SERIES is not None and rid in SERIES           # the line is the win model's where it has the match (R-981); a death's own price below stays the stand-in's
+        other = next(t for t in m["teams"] if t != S["team"])
+        if by_model: ser = [[r[0], round(100 * _model_at(rid, S["team"], r[0]), 1)] for r in S["rows"]]
+        else: ser = [[r[0], None if x_of(r) is None else round(100 * chance(beta, x_of(r)), 1)] for r in S["rows"]]
+        n_model += by_model
         secs = [r[0] for r in S["rows"]]
-        dl = []
+        dl, dm = [], []
         for td, k, role, m0, m1 in S["deaths"]:
             r = S["rows"][max(0, bisect.bisect_right(secs, td) - 1)]
             x0 = x_of(r)
-            team = S["team"] if k == 1 else next(t for t in m["teams"] if t != S["team"])
+            team = S["team"] if k == 1 else other
+            if by_model:                                        # what the win model read 20 s on from the death (Time Y, R-985): the whole position's change, not the death's alone
+                q0 = 100 * _model_at(rid, team, td); q1 = 100 * (float(m["winner"] == team) if m["length_s"] is not None and td + DEATH_Y >= m["length_s"] else _model_at(rid, team, td + DEATH_Y))
+                dm.append([td, team, role, round(q0, 1), round(q1, 1), round(q1 - q0, 1)])
             if x0 is None: dl.append([td, team, role, None, None, None]); continue
             add = -min(15, 60 + min(m0, 0))                     # what the death adds to his death penalty by the game's rule: 15%, to a floor of 60% (the replay writes the new figure up to several seconds late on one death in eight, so it is not read from there)
             x1 = x_of(r, (add, 0) if k == 1 else (0, add))
@@ -6180,9 +6222,12 @@ def winchance(path, out_json=None):
             if k == 2: p0, p1 = 1 - p0, 1 - p1                 # his own team's chance
             dl.append([td, team, role, round(100 * p0, 1), round(100 * p1, 1), round(100 * (p1 - p0), 1)])
             n_d += 1; cost.append(100 * (p1 - p0))
-        out[rid] = {"team": S["team"], "start": ser[0][1] if ser else None, "series": ser, "deaths": dl}
+        out[rid] = {"team": S["team"], "price": "win model" if by_model else "stand-in", "start": ser[0][1] if ser else None, "series": ser, "deaths": dl}
+        if by_model: out[rid]["deaths_model"] = dm
         if ser and ser[0][1] is not None: starts.append(ser[0][1])
     print(f"The win chance over the match (the price of a result, fitted without the match's group; a reading, not advice): {len(out)} matches, {sum(len(v['series']) for v in out.values()):,} positions, {n_d:,} deaths priced.")
+    print(f"   The line is the win model's held-out chance in {n_model} matches (`price`), the stand-in's in {len(out) - n_model}. A death's own price (`deaths`) is the stand-in's either way: a position"
+          f" that never happened; `deaths_model` is what the win model read from the death's second to {DEATH_Y} s on (R-985), everything that happened in them.")
     if starts: print(f"   At 0:00, for the first team named: middle {float(np.median(starts)):.0f}%, from {min(starts):.0f}% to {max(starts):.0f}% (the strength gap alone, with the flag lead the hall gives at the gates).")
     if cost: print(f"   A death moves its team's chance by {float(np.mean(cost)):+.1f} points on average (middle {float(np.median(cost)):+.1f}; nine in ten between {float(np.percentile(cost, 5)):+.1f} and {float(np.percentile(cost, 95)):+.1f}).")
     blank = sum(1 for v in out.values() for s_ in v["series"] if s_[1] is None)
@@ -6202,6 +6247,8 @@ if __name__ == "__main__":
         series = None
         if "--series" in a: i = a.index("--series"); series = a[i + 1]; del a[i:i + 2]
         if how == "model": use_model_prices(series)
+        else: use_stand_in()
+    elif "--series" in a: i = a.index("--series"); use_model_prices(a[i + 1]); del a[i:i + 2]
     if len(a) == 2 and a[0] == "winmodel-series": winmodel_series(a[1])
     elif len(a) >= 2 and a[0] == "winchance": winchance(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "test": report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
