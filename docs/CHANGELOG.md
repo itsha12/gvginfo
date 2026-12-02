@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, late night (Fable, Reading lane): the price's blind spots as candidates (`round2-reading` 58b5bfdf; run 46977256024 started)
+- R-996 (his "(a)": the blind spots mended before round 2's checkpoint) and R-997 (a Lord under threat read from position, his words) filed; DEFINITIONS "Similar cases".
+- `features.py`: `alive_after_res_diff`, `morale_certain_diff`, `lord_kill_s_diff`, `lord_help_s_diff`, `lord_att_monks_diff`; `blind-cover` (R-707). `model.py`: `_SIXTH`, six variants on the wide set. No play moved; the record untouched.
+- Checked first: the Lord's health was not blank at One v Team 22:30 or Dz v hook 8:32 (rebuilt from damage; the Lord died from full in 20 s in the first, the low value carried little in the second).
+- Development set, against the raw record: 90% of the dead said back are up 5 s after the res; a boost read certain landed in 97 to 99%, one that can be stopped in 37 to 60%; a Lord with help later than his seconds left and his guard dead died within 60 s in 38 to 55% of readings, with help in time in 1 to 12%.
+- Notes 45 "The blind spots"; the run (7 candidates, 70 fits) is to be read by stage against the wide set and the stand-in.
+
 ## 2026-12-02, night (Fable, Reading lane): round 2's step 13a on `round2-reading` f612fead
 - `execution.snare_chances`, `say_snare`, `execution.py snares <id>`: a snare ready and unused, for the team holding it, on a pusher of the runner and on a defender at a collapse (`flag_cost[rid].snares`; `round2_lists.json` group 7). A fault where none was begun on the target in the whole span and he got away (the flag in; the split player alive).
 - Development set: 451 rows in 64 matches (push 159 used, 25 faults, 16 context; collapse 168 used, 40 faults, 43 context). No play differs (6,936), no other record differs, 323 Classic rows pass.

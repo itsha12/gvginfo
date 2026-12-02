@@ -18,7 +18,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
   NPCs" (no cut-off set)? Step 13a, a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
-- **Answered and filed, nothing waits:** R-984 to R-995 (R-990 the decision sentences on round 2's reports; R-991
+- **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
   fault found"; R-994 Wounding Strike not checked; R-995 NPCs balled on Dervishes only); the price (R-981, R-983).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
@@ -27,10 +27,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); his to overrule: "Decided by Claude".
 
-## State (2026-12-02; rulings to R-995, SO THE NEXT RULING IS R-996)
+## State (2026-12-02; rulings to R-997, SO THE NEXT RULING IS R-998)
+- **The price's blind spots (R-996, R-997; notes 45 "The blind spots"):** six candidates on `round2-reading` 58b5bfdf (the numbers after the res, a certain boost, the Lord's health in its own steps, the Lord under threat from position), measured on the development set; **run 46977256024 started, to be read** (each against the wide set, by stage with the split at 26:00, and its own check); the kept go into the fit of record. No play moved.
 - **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play
   moved) is in `round2-reading`; its series, mirrored: `winmodel-series` 120da00. Nothing but documents is on main.
-- **`round2-reading` (f612fead; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12, 13a and 13b,
+- **`round2-reading` (58b5bfdf; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12, 13a and 13b,
   R-947's check (`execution.py gap`: faults account for 8% of the spread of the gaps, 26% of the shortfall has no
   fault found; three largest no-fault moments a kind, to be looked at before he is shown them), instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
   development set is 82 matches, 6,936 plays; no step moved a play. Counted: 1,007 (the fits lose R-989's five at
