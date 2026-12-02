@@ -93,42 +93,62 @@ export async function renderReport(view, [rid] = []) {
   };
 
   const alt = (o) => { const x = o.replace(/ \(([^)]*)\)/, " [$1]"); return x.charAt(0).toUpperCase() + x.slice(1); };
-  const verdict = (v) => {
+  // his points of 2 December: Decision then the answer's verdict as the first two rows, both bold; only the best answer of the similar spots;
+  // no base res row on a card (it stays where it is the play: held in base, numbers, deaths, base res); colons after a result's label;
+  // the deaths of the window folded, their counts in the title
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const colon = (x) => x.replace(/^(Deaths|NPCs lost|Boosts|Flag lead change|Dead) (?=[^:])/, "$1: ");
+  const vshort = (v) => {        // the verdict between the best answer and the next best, the best one already named
     let m = v.match(/^no clear difference \(([-\d.]+)(?: win points)?, ([^)]*)\)/);
-    if (m) return `No clear difference (${m[1]} WP; ${m[2]})`;
+    if (m) return `no clear difference from the next best (${m[1]} WP; ${m[2]})`;
     m = v.match(/^the data favours (.*?) by ([\d.]+) win points \(([^)]*)\)/);
-    return m ? `The data favours ${alt(m[1]).charAt(0).toLowerCase() + alt(m[1]).slice(1)} by ${m[2]} WP (${m[3]})` : v;
+    return m ? `ahead of the next best by ${m[2]} WP (${m[3]})` : v;
+  };
+  const best = (alts) => alts.reduce((b, x) => (b == null || parseFloat(x[1]) > parseFloat(b[1]) ? x : b), null);
+  const bestTxt = (alts, v) => { const b = best(alts); return b ? `${esc(alt(b[0]))}: ${esc(b[1])} WP (${b[2]} cases)${v ? `; ${esc(vshort(v))}` : ""}` : ""; };
+  // the second look (30 s in), told as the first one is: its best answer and the verdict on the team's answer
+  const secondLook = (mo) => {
+    const m = mo.second.match(/^Second look, (.*?), 180 s on, [^:]*: (.*?): (the data favours .*?\)|no clear difference \([^)]*\))[^.]*\. /);
+    const alts = m ? m[2].split("; ").map((x) => x.match(/^(.*) ([-+][\d.]+) \((\d+) cases\)$/)).filter(Boolean).map((x) => [x[1], x[2], x[3]]) : [];
+    if (!m || !alts.length) return `${esc(mo.second)}${mo.verdict_second ? ` <b>Second look: ${esc(mo.verdict_second)}.</b>` : ""}`;
+    return `Second look, ${esc(m[1])}: best ${bestTxt(alts, m[3]).replace(/^./, (c) => c.toLowerCase())}.${mo.verdict_second ? ` <b>${esc(mo.team)}'s answer: ${esc(mo.verdict_second)}.</b>` : ""}`;
+  };
+  const deathsIn = (list) => {
+    if (!list.length) return "";
+    const n = (t) => list.filter((i) => r.deaths[i].team === t).length;
+    return `<details class="rp-win-d"><summary>Deaths in this window: ${esc(A.tag)} ${n(A.tag)}, ${esc(B.tag)} ${n(B.tag)}</summary>
+      <ul class="rp-deaths">${list.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul></details>`;
   };
   const card = (mo, n, open = true, withDeaths = true) => {
     const lead1 = mo.lead_change == null ? null : +(mo.lead0 + mo.lead_change).toFixed(2);
     const leadTxt = (v) => (Math.abs(v) < 0.005 ? "level" : `${v > 0 ? mo.team : mo.foe} +${Math.abs(v).toFixed(2)}`);
     const stand = mo.stand.replace(/, boost in (\d+) s\./, ". Boost in $1 s.");
+    const shown = withDeaths && mo.deaths.length;
+    // the window's deaths line goes when the folded list below gives the same counts
+    const sameDeaths = shown && mo.deaths_n && [[mo.deaths_n[0], mo.deaths_n[1]], [mo.deaths_n[2], mo.deaths_n[3]]].every(([t, k]) => mo.deaths.filter((i) => r.deaths[i].team === t).length === k);
     return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}"><details class="rp-card-d"${open ? " open" : ""}>
       <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
         <b>${clock(mo.t)} · Flag: ${esc(mo.scenario)} · ${esc(mo.team)} decides</b> <span class="muted">${esc(mo.team)} ${wp(mo.swing)}</span></header></summary>
       <p class="rp-lead">${esc(mo.event)}</p>
       <dl class="rp-dl">
+        <dt>Decision</dt><dd><b>${esc(mo.decision)}</b></dd>
+        ${mo.verdict ? `<dt>Answer</dt><dd><b>${esc(cap(mo.verdict))}</b></dd>` : ""}
         <dt>Flag situation</dt><dd>${/^Run again/.test(mo.stand) || !stand ? "" : esc(stand) + " "}${esc(mo.flags)}.</dd>
         <dt>Main fight</dt><dd>${esc(mo.fight)} (${esc(mo.fight_up)})${mo.places.length ? "<br>" + mo.places.map(esc).join("<br>") : ""}</dd>
         <dt>Morale</dt><dd>${esc(mo.team)} ${pc(mo.morale[mo.team])}; ${esc(mo.foe)} ${pc(mo.morale[mo.foe])}</dd>
-        ${mo.base_res != null ? `<dt>Base res</dt><dd>in ${mo.base_res} s</dd>` : ""}
-        <dt>Decision</dt><dd><b>${esc(mo.decision)}</b></dd>
         <dt>Result, 180 s on</dt><dd><ul class="rp-res">
-          ${mo.result.map((x) => `<li>${esc(x)}</li>`).join("")}
+          ${mo.result.map((x) => `<li>${esc(colon(x))}</li>`).join("")}
           ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
-          ${mo.deaths_n ? `<li>Deaths in window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
+          ${mo.deaths_n && !sameDeaths ? `<li>Deaths in window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
           ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
         <dt>Win chance</dt><dd><b>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})</b>${tv ? ` <span class="muted">at ${clock(mo.t)}, then 180 s on</span>` : ""}${mo.began != null ? ` <span class="muted">(${mo.began}% at 0:00)</span>` : ""}</dd>
+        ${mo.alts.length ? `<dt>Best in similar spots</dt><dd>${bestTxt(mo.alts, mo.alt_verdict)}</dd>` : ""}
         ${tv ? R3 : ""}
       </dl>
+      ${mo.alts.length ? "" : `<p class="muted small">${esc(mo.lines[4])}</p>`}
       ${mo.no_second ? `<p class="muted small">${esc(mo.no_second)}</p>` : ""}
-      ${mo.second ? `<p class="muted small">${esc(mo.second)}${mo.verdict_second ? ` <b>Second look: ${esc(mo.verdict_second)}.</b>` : ""}</p>` : ""}
-      ${withDeaths && mo.deaths.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${mo.deaths.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
-      ${mo.alts.length ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4>
-        <p>${esc(mo.alt_head.replace(/^180 s on, /, "180 s on "))}:</p>
-        <ul class="rp-res">${mo.alts.map(([o, v, k]) => `<li>${esc(alt(o))} ${esc(v)} WP (${k} cases)</li>`).join("")}
-          ${mo.alt_verdict ? `<li><b>${esc(verdict(mo.alt_verdict))}</b></li>` : ""}
-          ${mo.verdict ? `<li>${esc(mo.team)}'s answer: <b>${esc(mo.verdict)}</b>.</li>` : ""}</ul></div>` : `<p class="muted small">${esc(mo.lines[4])}</p>`}
+      ${mo.second ? `<p class="muted small">${secondLook(mo)}</p>` : ""}
+      ${shown ? deathsIn(mo.deaths) : ""}
       ${dmk(fid(mo), mo.event)}
     </details></article>`;
   };
@@ -169,30 +189,45 @@ export async function renderReport(view, [rid] = []) {
     const ch = a.chance, aft = a.swing == null ? null : Math.round((ch.before + a.swing) * 10) / 10;
     const sim = a.kind === "split" ? similar(a) : null;
     const dl = [];
-    if (o) {
-      dl.push(["Flag situation", `${[...o.flag, ...o.other].map(esc).join("; ")}.`]);
-      dl.push(["Main fight", `${esc(o.fight)}${o.places.length ? "<br>" + o.places.map(esc).join("<br>") : ""}`]);
-      if (o.morale) dl.push(["Morale", esc(o.morale)]);
-      if (o.res != null) dl.push(["Base res", `in ${o.res} s`]);
-      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
-    }
+    const chanceRow = () => ["Win chance", aft == null ? "not read" : `<b>${esc(a.team)} ${Math.round(ch.before)}% to ${Math.round(aft)}% (${wp(a.swing)})</b>${tv ? ` <span class="muted">at ${clock(a.t)}, then 180 s on</span>` : ""}${ch.at_0 != null ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`];
+    const fightRow = (extra = []) => ["Main fight", `${esc(o.fight)}${[...o.places, ...extra].map((x) => "<br>" + esc(colon(cap(x)))).join("")}`];
+    const resultRow = (more = []) => ["Result, 180 s on", `<ul class="rp-res">${[...results(a).map(colon), ...more].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`];
     if (a.kind === "split") {
+      // his order (point 6): the decision, then the split, the win chance, the pit, morale, the main fight; no flag situation (point 2), no
+      // base res (point 3); the trade folded into the result, its two halves said as on the split and elsewhere (point 7)
+      const tr = L(a, "trade").match(/on the split (.*?); away from it (.*?)(?:, the flag lead moves|\.?$)/);
+      const trade = tr ? [`On the split: ${tr[1].replace(/ and loses /, ", loses ")}`, `Elsewhere: ${tr[2].replace(/ and /, ", ")}`] : L(a, "trade") ? [after(L(a, "trade")).replace(/\.$/, "")] : [];
       dl.push(["Decision", `<b>${esc(after(L(a, "answer")))}</b>`]);
+      if (sim && sim.word) dl.push(["Answer", `<b>${esc(cap(sim.word))}</b>`]);
       dl.push(["The split", esc(after(L(a, "split")))]);
-      if (L(a, "trade")) dl.push(["Trade, 180 s on", esc(after(L(a, "trade")))]);
+      dl.push(resultRow(trade));
+      dl.push(chanceRow());
+      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
+      if (o.morale) dl.push(["Morale", esc(o.morale)]);
+      dl.push(fightRow(o.other));
+      if (sim && sim.alts) dl.push(["Best in similar spots", bestTxt(sim.alts, sim.verdict)]);
     } else if (a.kind === "push flagger") {
       dl.push(["Decision", `<b>${esc(a.by)} pushes ${esc(foe(a.by))}'s flagger (${esc(a.flagger)}, ${esc(a.flagger_was || "carrying")}) with ${a.pushers.length} (${a.pushers.map(esc).join(", ")})</b>`]);
-      dl.push([`${esc(foe(a.by))}'s answer`, a.helped && a.helped.length ? `sends help (${a.helped.map(esc).join(", ")})` : "no help sent"]);
+      dl.push([`${esc(foe(a.by))}'s answer`, `<b>${a.helped && a.helped.length ? `Sends help (${a.helped.map(esc).join(", ")})` : "No help sent"}</b>`]);
+      dl.push(["Flag situation", `${[...o.flag, ...o.other].map((x) => esc(colon(cap(x)))).join(". ")}.`]);
+      dl.push(fightRow());
+      if (o.morale) dl.push(["Morale", esc(o.morale)]);
+      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
       dl.push(["The flag", esc(after(L(a, "flag")))]);
+      dl.push(resultRow());
+      dl.push(chanceRow());
     } else {
-      dl.push(["What stood after", `<ul class="rp-res">${L(a, "stood").replace(/^What stood after it\. /, "").replace(/\.$/, "").split(/\. (?=At \d)/).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
+      // the opening (point 1): the chance at 0:00 and at 1:00 only, 1:00 read from the report's series; what stood after is left out for now
+      const m = L(a, "chance").match(/^(\S+)'s chance of winning: ([\d.]+)% at 0:00/);
+      const s60 = (r.series.find(([t, v]) => t === 60 && v != null) || [])[1];
+      const of = (tag, v) => (tag === A.tag ? v : 100 - v);
+      if (m && s60 != null && r.start_chance != null) {
+        const d = Math.round((of(m[1], s60) - of(m[1], r.start_chance)) * 10) / 10;
+        dl.push(["Win chance", `<b>${esc(m[1])}'s chance of winning: ${m[2]}% at 0:00 (teams' strength and flag lead the hall gives), ${Math.round(of(m[1], s60))}% at 1:00 (${d > 0 ? "+" : ""}${d.toFixed(1)})</b>`]);
+      } else dl.push(["Win chance", esc(L(a, "chance"))]);
     }
-    if (o) dl.push(["Result, 180 s on", `<ul class="rp-res">${results(a).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
-    dl.push(["Win chance", a.kind === "opening" ? esc(L(a, "chance")) : aft == null ? "not read" : `<b>${esc(a.team)} ${Math.round(ch.before)}% to ${Math.round(aft)}% (${wp(a.swing)})</b>${tv ? ` <span class="muted">at ${clock(a.t)}, then 180 s on</span>` : ""}${ch.at_0 != null ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`]);
-    const dz = a.deaths.filter((i) => r.deaths[i].with == null);
-    const alts = sim && sim.alts ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4><p>${esc(sim.head)} (${esc(sim.what)}):</p>
-        <ul class="rp-res">${sim.alts.map(([x, v, k]) => `<li>${esc(alt(x))} ${esc(v)} WP (${k} cases)</li>`).join("")}<li><b>${esc(verdict(sim.verdict))}</b></li>
-        <li>${esc(sim.who)}'s answer, "${esc(sim.answer)}": <b>${esc(sim.word)}</b>.</li></ul>${L(a, "tested") ? `<p class="muted small">${esc(L(a, "tested"))}</p>` : ""}</div>`
+    const dz = a.deaths;
+    const alts = sim && sim.alts ? (L(a, "tested") ? `<p class="muted small">${esc(L(a, "tested"))}</p>` : "")
       : sim ? `<p class="muted small">${esc(sim.raw)}</p>`
       : a.kind === "push flagger" ? `<p class="muted small">No similar spots are read for a push on a flagger yet.</p>` : "";
     return `<article class="rp-card" id="rp-a-${a.t}-${esc(a.by || a.team)}" style="border-left-color:${col}"><details class="rp-card-d"${open ? " open" : ""}>
@@ -200,7 +235,7 @@ export async function renderReport(view, [rid] = []) {
         <b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b> ${a.swing == null ? "" : `<span class="muted">${esc(a.team)} ${wp(a.swing)}</span>`}</header></summary>
       <p class="rp-lead">${esc(L(a, "head"))}</p>
       <dl class="rp-dl">${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${tv && a.kind !== "opening" ? R3 : ""}</dl>
-      ${withDeaths && dz.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${dz.map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
+      ${withDeaths && dz.length ? deathsIn(dz) : ""}
       ${alts}
       ${dmk(aid(a), a.lines[0][1])}
     </details></article>`;
@@ -408,8 +443,8 @@ export async function renderReport(view, [rid] = []) {
     <div id="rp-mk-head"></div>
     <div class="rp-top">
     <div class="rp-metrics">
-      <div><span class="muted">Initial Win Chance</span><b>${r.start_chance != null ? `${esc(A.tag)} ${Math.round(r.start_chance)}% · ${esc(B.tag)} ${Math.round(chanceOf(B.tag, r.start_chance))}%` : "not read"}</b></div>
-      <div><span class="muted">Deaths</span><b>${esc(A.tag)} ${A.deaths} · ${esc(B.tag)} ${B.deaths}</b></div></div>
+      <div><span class="muted">Initial Win Chance:</span><b>${r.start_chance != null ? `${esc(A.tag)} ${Math.round(r.start_chance)}% · ${esc(B.tag)} ${Math.round(chanceOf(B.tag, r.start_chance))}%` : "not read"}</b></div>
+      <div><span class="muted">Deaths:</span><b>${esc(A.tag)} ${A.deaths} · ${esc(B.tag)} ${B.deaths}</b></div></div>
     <div class="rp-teams">${lineup(A)}${lineup(B)}</div>
     <div class="rp-cols"><div>
       <h3 class="rp-h">${esc(A.tag)}'s Win Chance</h3>
@@ -433,8 +468,10 @@ export async function renderReport(view, [rid] = []) {
   view.querySelector("#rp-key").addEventListener("click", (e) => {
     const a = e.target.closest("[data-cy]"), g = e.target.closest("[data-go-to]");
     if (a) { e.preventDefault(); document.getElementById(`tr-cy-${a.dataset.cy}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    if (g) { e.preventDefault(); const el = document.getElementById(g.dataset.goTo); if (el) { el.querySelector("details")?.setAttribute("open", ""); el.scrollIntoView({ behavior: "smooth", block: "center" }); } }
+    if (g) { e.preventDefault(); const el = document.getElementById(g.dataset.goTo); if (el) { openTo(el); el.scrollIntoView({ behavior: "smooth", block: "center" }); } }
   });
+  // open a moment or death and every fold it sits in (a death of a key moment is folded in its window, point 8)
+  function openTo(el) { el.querySelector("details")?.setAttribute("open", ""); for (let p = el.parentElement?.closest("details"); p; p = p.parentElement?.closest("details")) p.open = true; }
   view.querySelector("#rp-print").onclick = () => window.print();
   // frozen: in the clean view nothing opens or closes, and the chart and map do not jump to a moment
   view.addEventListener("click", (e) => {
@@ -443,7 +480,7 @@ export async function renderReport(view, [rid] = []) {
   view.addEventListener("click", (e) => {
     const g = e.target.closest(".rp-go"); if (!g) return;
     const el = document.getElementById(g.dataset.go); if (!el) return;
-    el.querySelector("details")?.setAttribute("open", "");
+    openTo(el);
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("rp-flash"); void el.offsetWidth; el.classList.add("rp-flash");
   });
