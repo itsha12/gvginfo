@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, late night (Fable, Reading lane): the third set of fixes to the price built (R-978); run 46802344891 started
+- His words to the price question: "(d) anything else we can fix?", then "Let's go with everything except for items 8 and 9". R-978 filed: seven fixes tried in one run before any switch; out, the health lead by hall and more matches.
+- R-707 first (`features.py monk-cover`, 40 matches): gvg.report's interrupts of monks pass (1,109 of 1,109 with the raw interrupt or stopped cast), hexes on monks pass as hexes put on (97% with the caster's cast at the monk), enchantments pass as an estimate (ends modelled in half); its knock-down list fails (270 of 1,060 knock-downs in the raw track have no row), so that input reads the track.
+- The root of the tiebreak's miss found: the fit cuts an input into 16 steps of equal count and joins a rare value to its neighbour (a state worth 2.5 on 0.3% of rows learned as 0.3 on made-up data; 1.4 to 1.6 with its own step). A candidate may now give the fit an input's steps.
+- Thirteen columns and ten candidates on the four together: the monks under pressure, the tiebreak reached (the lead over what the team behind can still do before 28:00, and the leader's Lord guard), strength learned from the match (kills and boosts so far with the strength gap; also without the clock), pinned in its base, a boost that cannot be stopped, the clock in two-minute steps, deaths that last to the end, the fight state before, all together. Five checks added.
+- Tested as code only: all 1,111 counted matches, every reading mirrored; the whole path on 50 matches. Run 46802344891 ("Price candidates", `reading-price` aff444f, 12 candidates, 120 fits) started; not read yet. No play moved; `model.py`, `features.py` only.
+
 ## 2026-12-02, night (Fable, Reading lane): the candidates' run read (run 46780326317); the price put to him
 - All 22 candidates of the price review fitted on GitHub (47 of 47 jobs) and read mirrored on the same 111,246 held-out readings of 1,009 matches; notes 45, "The candidates' run".
 - Log loss: the stand-in 0.3604, the win model as it is 0.3481 (+0.0122, clear). No candidate beats "as it is" clear of nought; nearest death penalty by player (0.3462), a health lead (0.3465), the monks' energy (0.3471). Nineteen of 22 beat the stand-in clear.

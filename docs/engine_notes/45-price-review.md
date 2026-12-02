@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, after the candidates' run (its section below). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026, with the third set's run started (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -327,6 +327,48 @@ Four candidates, mirrored, the same 111,246 readings; the gains paired by match 
 - Still wrong in all four: the tiebreak from 27:00 (said 82, wins 98; fewer alive said 64, wins 92), the stronger team behind from minute
   10 (8 to 9 points), a team held in its base late (-6.2), the over-reaction.
 - His answers of 2 December filed: R-976 (the opening's chance at 1:00), R-977 (the last minutes' view, built after the switch).
+
+## The third set (R-978, 2 December): built, tested as code, run 46802344891 started
+His words, to the price question: "(d) anything else we can fix?", then to the list of nine: "Let's go with everything except for items 8 and 9" (out: the
+health lead by hall, training on more matches). Thirteen columns more in the table (`features.PRICE_CANDIDATES`, 31 in all) and ten variants more
+(`model.VARIANTS`, 34), each **the four together with its own inputs on top**. Engine files: `features.py`, `model.py`. No play moved.
+
+**The fields against the raw record first (R-707; `python3 features.py monk-cover`, 40 matches spread over the pool)**
+| Field (gvg.report) | Against the raw record | Verdict |
+|---|---|---|
+| `interrupts`, on a backline monk | 1,109 of 1,109 rows have the monk's raw interrupt or stopped cast within 1 s; 964 of 967 raw interrupts have a row | Passes |
+| `effects`, hexes on a monk | 3,113 of 3,217 have the caster's cast begun at that monk in the 6 s before, 74% the raw effect on him within 0.3 s; no such cast was stopped; 11 of 28,246 seconds run past his death | Passes, as hexes put on (the starts) |
+| `effects`, enchantments on a player | 76% a cast at the target (the rest come off attack and area skills), 50% the raw effect; 12 of 44,847 follow a stopped cast; the ends are gvg.report's model in half; 0.8% of the seconds run past the target's death | Passes as an estimate (R-717) |
+| `knockdowns`, on a monk | 270 of 1,060 knock-downs of monks in the raw track (state `k`) have no row | **Fails**: the input reads the raw track |
+
+**The root found: the fit joins a rare value to its neighbour.** Every input is cut into 16 steps of about equal count, so a state that is rare and
+decisive is averaged with the common one beside it. On made-up data a state worth 2.5 (log odds) on 0.3% of rows was learned as 0.3; with its own step,
+as 1.4 to 1.6. That is where `lord_catchup` failed (from 27:00 a lead of 1,000+ is under 1% of rows). A variant may now give the fit an input's steps
+(`cuts` in its spec, `model._CUTS`; `_JOB_CUTS`, the fit's `feature_types`); the steps are the input's own marks.
+
+**The candidates** (each on the four together; pairs after the four's)
+| Candidate | Inputs | Pairs offered | Steps given |
+|---|---|---|---|
+| The monks under pressure (1) | `monk_hexes_diff`, `monk_intr_diff`, `monk_kd_diff` (the last 30 s, on the enemy's backline monks less on the own), `ench_up_diff` (enchantments up now) | none | the three counts |
+| The tiebreak reached (2) | `lord_reach`: the Lord damage lead over what the team behind can still do before 28:00 (its build's measured Lord damage a second times the seconds its damage dealers still have at the Lord after their run there; a dead player waits for his base res), kept at the marks 0.1, 0.25, 0.5, 0.75, 1, 1.5, 2; `lord_guard`: 1 + the knights and Bodyguard of the team ahead | `lord_reach` with `lord_guard`, with `alive_diff` | both |
+| Strength learned from the match (3) | `kills_so_far_diff`, `boosts_so_far_diff` (since 0:00; knights and archers are in already) | the strength gap with each | none |
+| Strength learned without the clock | the same on the three inputs: the strength gap pairs with the match so far and not with the clock | | none |
+| Pinned in its base (4) | `pinned_diff_s` (seconds of the last 180 held in its base, the enemy's less the own; held = 60 points more of the team at home than of the enemy), `npcs_lost_lately_diff` (pit NPCs lost in the last 180 s) | `pinned_diff_s` with `minute`, with `npcs_lost_lately_diff` | both |
+| A boost that cannot be stopped (5) | `boost_near`: a boost 30 s or less away, 2 where the other team's flag cannot reach the stand before it (the scoreboard's time for that flag), 1 where it can | none | its five values |
+| The clock in two-minute steps | no input: `minute` cut at every base res and at 27:00 (16 steps of equal count put the last two minutes in one step with minute 20) | | `minute` |
+| Deaths that last to the end (6) | `out_to_end_diff`: the dead whom no base res brings back before 28:00 (from 26:00) | `alive_diff` with `minute`, `morale_diff` with `minute` | the input, `minute` |
+| The fight state before (7) | `fight_state_before`: the mean of the fight state's readings 10 to 20 s back | with `fight_state` | none |
+| The third set together | all of them | all | all |
+
+- In GvG terms, hdm v HC 524ee2e7 at 27:00 (hdm 7,973 ahead on Lord damage with three down, said 31% by every win model, won): `lord_reach` reads 2 for
+  hdm (HC cannot make the lead up at twice its full Lord damage for the seconds left) and `lord_guard` 2 (one of its knights and Bodyguard left). https://gvg.report/report/524ee2e7-d9a8-53fe-aa2f-2529db6eedce#map
+- Five checks added to `checks` (blank on tables stored before): a boost that cannot be stopped, a team pinned in its base, a death that lasts to the
+  end, the tiebreak out of reach, the monks under pressure.
+- Tested here, as code only: every new column mirrors at every reading of 29 matches; all 1,111 counted matches read with no failure and no reading unmirrored (one reading a minute; `lord_reach` blank in 5% of readings, Lord damage not observed); the whole path (`model.py candidates`, the given steps, the checks) on 50 matches with a made-up fight state. No result is read from those.
+- The run: 46802344891 of "Price candidates" (ref `reading-price` aff444f; 12 candidates, 120 fits): as it is, the four together (the same-run line), the ten above. Read for: each against the four together, as it is and the stand-in, by stage with the split at 26:00, and its own check.
+- Decided by Claude (his to overrule): the 30 s window (the Opus measurement's); a knock-down 4 s apart; pinned over 180 s at the audit's 60 points; the
+  reach's marks and its cap at 2; the clock's steps; `the clock in two-minute steps` added as a candidate of its own, so the steps are told from the inputs.
+- Not built: a monk's hexes up now (their ends are modelled; the starts are read), a res skill left (no record).
 
 ## What follows
 1. His word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
