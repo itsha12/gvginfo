@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane): the candidates' run read (run 46780326317); the price put to him
+- All 22 candidates of the price review fitted on GitHub (47 of 47 jobs) and read mirrored on the same 111,246 held-out readings of 1,009 matches; notes 45, "The candidates' run".
+- Log loss: the stand-in 0.3604, the win model as it is 0.3481 (+0.0122, clear). No candidate beats "as it is" clear of nought; nearest death penalty by player (0.3462), a health lead (0.3465), the monks' energy (0.3471). Nineteen of 22 beat the stand-in clear.
+- Strength with the clock (R-972) scores level (0.3479) and mends the largest fault: the stronger team behind on the field -2.9, -8.0, -8.9 by stage for -8.7, -17.4, -19.9; the stronger side priced right at every stage. Costs: the first five minutes a little worse, more jumps.
+- Do nothing: a carrier near the stand, a full pit, fight in a base, held in its base, a dead monk, the boost's gain, counts smoothed, the 28:00 cut, NPCs by the clock, the tiebreak's clock. Hurt: finer curves, fight state smoothed (it mends the flicker), usual time down. All together is worse than each alone.
+- Still wrong: the tiebreak in the last minute (said 82, wins 98), the stronger team behind from minute 10 (8 to 9 points), a boost's last 30 s, the over-reaction.
+- Proposed to him: the win model mirrored with strength with the clock, the three near inputs tried with it in one fit first. No price switched, no play moved, no engine file changed.
+
 ## 2026-12-02, later (Fable, Reading lane): the audit of the win model before the candidates' run; R-969 filed
 - His words: "I feel like there are probably other fixes to the win model that have to happen." Every input set against how often the team won (1,009 matches, the held-out chance mirrored), whole, by stage and in even games; notes 45, "The audit".
 - Found, largest first: strength keeps its full weight when the field says otherwise (a team 100+ stronger and behind on two of five edges from minute 20: said 37, won 17.5; the stand-in has it too; the late faults of the first pass are this one); the tiebreak in the last minute (a Lord damage lead of 1,000+ from 27:00: said 80.5, won 97.6); the monks' energy missing (20+ behind: -8.7); a boost coming by what it adds (+3.5 with room, +1.3 on a full boost); a team held in its base (-2.5, -6.7 late); the counts of who stands where flicker (the main groups' 11,784 times, the fight state's 735); step curves; players in a full pit (-4.6 mid-game).
