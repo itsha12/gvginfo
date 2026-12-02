@@ -128,3 +128,106 @@ In order of the gap: a team health lead among living players (with numbers alive
 30 s; healers alive, own minus enemy; monks knocked down and interrupted over the last 30 s; enchantments up. Each fitted the way
 of `model.VARIANTS` and judged on the held-out log loss at the same checkpoint as the five candidates. Those from gvg.report's
 `effects`, `knockdowns` and `interrupts` fields are checked against the raw record on a sample of matches first (R-707).
+
+# Second pass: splits, positioning, the halls' objects, death penalty by player, and the coordinator's list (2 December)
+Same matches (1,009), same price (the win model), same test: like readings share the stage, the price band, fight or no fight and
+the start-strength band; where a test names an extra "like" (the split's size, the team's morale sum, the players-alive gap,
+carrying a flag) like readings share that too. Won-gap and the 30-60 s drift in points, 90% ranges from 400 match draws.
+Two corrections to the brief: the win model **does** take "players on a split" (`split_diff`) and "footmen lost" (`footmen_lost_diff`)
+beside players in the enemy pit and in the main group; and no counted hall has a catapult (Warrior's Isle's trebuchet is the only
+siege object, and Warrior's Isle has no counted match).
+Positions: a team's main group is the middle of its living players; a split is a living player 2,500+ from it on the enemy half,
+not carrying; a base is the hall's labelled Base area; the main fight is the point between the two main groups when they stand
+within 2,500 of each other; monks are backline monks by bar (`common.monk_kind`, R-698).
+
+## The halls' own mechanics, hall by hall (counted matches)
+| Hall (matches) | Mechanic | Recorded in the replay? | The engine now | In the win model? | Beyond the win model |
+|---|---|---|---|---|---|
+| Isle of Meditation (130) | The obelisk flag stand: the beach statues' Fireballs hit the team not holding it | Yes: "Fireball obelisk" damage hints, with their target, in 65 matches (0.5 a team a match); the cap at the obelisk is in the flag objects | `jobs.py`, `moments.py`: a flag put at the obelisk ends that run (his answer on TFS v 옷옷옷옷 2:54); nothing more | No | Fireballs landing on the enemy: **+9.2 (+0.2 to +16.9)**, drift +0.4, 65 matches. The obelisk's cap reading is under question with Denning (handoff item 1: 84 caps in 61 of 130 matches by his definition, most back at the spawn the same second); this figure reads the Fireballs, not the caps. Book v True, True at 17:40, 50% then 56%; True won. https://gvg.report/report/0e1f8299-992b-5ee2-a24b-ddbf13461a6d#map |
+| Druid's Isle (116) | The vine seed: carried to the outside circle it grows a vine bridge to that base's back | Yes: the seeds are flag objects (they start inside each base) and their carriers are in the carrier record; the bridge is not recorded, read here as a seed put down at the outside circle | Not read | No | Seed taken: **-3.7 (-6.7 to -0.7)**, drift -0.8, 98 matches (0.18 a team a match; most in the first minute). A bridge grown: +1.5 (-5.1 to +8.1), 74 matches: too few to call. Own bridge up, the enemy's not: -4.2 (-12.0 to +4.3): too few to call. OG v 옷옷옷옷, 옷옷옷옷 take the seed at 0:08, 53% then 72%; 옷옷옷옷 won (against the run of the figure). https://gvg.report/report/8d3f3d56-d666-56e4-ad16-7a6f3c2042c0#map |
+| Isle of Weeping Stone (60) | The gate lock, worked from the split side, opens the gate between the main path and the split path | No: neither the gate's state nor its use is recorded. Read here only as a player standing within 300 of the labelled lock | `hallmap.py` knows the lock's point (gates); nothing reads it | No | A player reaches the lock: -4.5 (-12.2 to +2.5), 47 matches: too few to call, and the reading is a stand-in for the gate |
+| Frozen Isle (0) | Two levers, each working one side's pair of gates | Not tested: no counted match | `hallmap.py` gates | No | Not recorded in any counted match |
+| Warrior's Isle (0) | The trebuchets and their repair kits | Not tested: no counted match | none | No | Not recorded in any counted match |
+| Isle of Wurms (0) | The Health Shrine (+120 maximum Health) | `health_shrine_events` exists; no counted match | none | No | Not recorded in any counted match |
+| Burning Isle (0) | Two Flame Sentinels on the short lava route | No counted match | none | No | Not recorded in any counted match |
+| Isle of Jade (109), Nomad's Isle (83), Imperial Isle (78), Isle of Solitude (143) | Coral, quicksand, acid traps; teleporters | Positions only (which way a flag or split went) | Read as how the flag run was carried out, not as a decision (R-879, R-882) | No | Not tested as actions; the hall itself, below |
+
+## The new rows (actions not priced, or priced only indirectly)
+| Action | How often | Priced? | Won-gap beyond the win model | 90% range | Drift 30-60 s | Matches | A match moment | Cost to add |
+|---|---|---|---|---|---|---|---|---|
+| **The weaker team still level at minute 10+** (started under 40%, chance now at or above its start) | state | Strength and clock only, apart | **+12.2** | +6.7 to +17.4 | -0.1 | 236 | Crew v Dz, Crew at 12:00, 25% (no lower than at the start); Crew won. https://gvg.report/report/b57ab90a-ef22-530b-a461-7359224952f4#map | Low: a pairing of strength gap and clock (`model.py` pairs), or the price review's calibration by minute and strength band |
+| The weaker team by stage (start under 40%) | state | as above | 0-5 min +0.9 (-0.6 to +2.6); 5-10 +2.2 (+0.4 to +4.1); 10-18 +4.0 (+1.0 to +6.4); 18-24 +5.4 (+1.6 to +9.2); 24-28 +7.4 (+3.4 to +11.3) | | about 0 | 898 to 132 | | The same; the stronger team from minute 18 reads -5.8 (-9.7 to -1.7), 223 matches |
+| The main fight in the enemy base | state | No (reading-audit's candidate 5 is this) | +1.9 | +0.8 to +3.1 | +0.4 (+0.2 to +0.5) | 991 | hdm v Men, Men at 4:20, 61% then 65%; Men won. https://gvg.report/report/0f1fd794-46cd-5fb1-a661-a7ec5f1cbadd#map | Built on `reading-price` (candidate 5) |
+| The main fight in own base | state | No | -2.1 | -3.2 to -0.9 | -0.3 | 991 | | as above |
+| The main fight within 2,000 of own res shrine | state | No | -1.8 | -3.2 to -0.4 | -0.5 (-0.7 to -0.2) | 877 | | as above |
+| The main fight on the enemy half | state | Players in the enemy pit only | +1.4 | +0.3 to +2.3 | +0.2 | 1,006 | | Low: one column |
+| Own flag carrier within 2,000 of the stand (like: carrying) | state | Carrying and flag lead, not the distance | +1.1 | +0.4 to +1.8 | **+0.6 (+0.5 to +0.7)** | 937 | Men v HC, HC at 3:05, 46% then 57%; HC won. https://gvg.report/report/fab6db23-d17f-5f25-a3ad-21d104f56939#map | Low: the stand's label and the carrier's track |
+| Own carrier 5,000+ from the stand | state | as above | -0.7 | -1.4 to -0.0 | -0.5 | 886 | | as above |
+| An enemy backline monk under 15% energy, in a fight | state | No (reading-audit builds the monks' energy) | +1.2 | +0.4 to +1.9 | +0.2 | 1,001 | hdm v Men, Men at 2:45, 59% then 63%; Men won. https://gvg.report/report/0f1fd794-46cd-5fb1-a661-a7ec5f1cbadd#map | reading-audit's |
+| Team energy 15+ points above the enemy's, in a fight | state | No | +0.2 | -1.9 to +2.2 | +0.4 (+0.2 to +0.5) | 1,005 | | No clear difference on the result; the price is a little late |
+| An enemy killed with no res left (no signet ready, no res skill) | 2.0 | Only as a death | +1.4 | +0.3 to +2.7 | -0.7 | 750 | | Medium: signets used and the boost that brings them back; set against a kill with a res left, +0.6 (-0.2 to +1.4): the two overlap, no clear difference |
+| Res signets ready, own more than the enemy's (both carry them) | state | No | -2.6 | -9.1 to +2.8 | -0.3 | 92 | | No clear difference. Carrying signets when the enemy carries none reads -3.5 (-6.8 to -0.1), 357 matches: a build marker, not res left |
+| An enemy backline monk killed (by bar) | 3.2 | Indirectly | +1.3 | +0.5 to +2.0 | -0.4 | 1,005 | | As in the first pass (a non-monk kill +0.6, -0.1 to +1.3) |
+| More backline monks alive, same players-alive gap | state | No | +0.4 | -2.5 to +3.1 | -0.2 | 1,007 | | No clear difference: the monk's death matters at the kill, not as a count after |
+| Own split of 2 out, the enemy's none | state | Players on a split | +2.4 | +0.0 to +4.9 | +0.1 | 819 | | Just short of clear |
+| Own split out, beyond its size; of 1; of 3+; in the enemy base; out 60 s+; undefended; met by more defenders; hitting enemy NPCs | state | Players on a split | from -1.0 to +1.1, every range across nought | | -0.1 to +0.4 | 703 to 975 | | Nothing to add: the split is priced (an undefended split +0.5, -0.5 to +1.7; hitting NPCs -0.4, -2.1 to +1.2) |
+| 2+ own players out of their monks' range; more than the enemy; own monks spread over 2,500 (in fights) | state | No | -0.2, -0.1, +0.5 | all across nought | about 0 | 871 to 1,007 | | Nothing to add |
+| Kills: 2+ more than deaths in the last 60 s (momentum) | state | The kills' results only | +0.9 | -0.1 to +1.8 | -0.4 (-0.6 to -0.2) | 1,008 | | Nothing to add: the trend does not carry; the price over-reacts to the kills (the price review's lag check) |
+| Blue side | state | No | -1.1 | -2.8 to +0.9 | 0 | 1,009 | | Nothing to add; gvg.report marks the side colours unconfirmed in every match |
+
+## Death penalty by player (like readings: the same team morale sum, own and enemy, by steps of 20)
+| Test | Won-gap | 90% range | Drift | Matches |
+|---|---|---|---|---|
+| A backline monk at -30 or worse | -0.6 | -1.7 to +0.5 | 0 | 680 |
+| The monks carry over half the team's death penalty | -1.6 | -3.2 to +0.2 | +0.1 | 435 |
+| The team in death penalty, no backline monk below 0 | +0.5 | -1.0 to +2.0 | 0 | 808 |
+| One player at -45 or worse | -0.0 | -1.0 to +1.2 | -0.1 | 634 |
+| An enemy backline monk at -30 or worse | +0.6 | -0.7 to +1.6 | 0 | 680 |
+Read: the same total weighs a little more on the monks (-1.6 where they carry most of it), but no test is clear of nought. The
+summed figure is a sum of capped values: no player's morale goes past -60 or +10 in any counted match, so a per-player cap changes
+nothing.
+
+## NPC worth by the minute (priced as counts alive; for the audit)
+| NPC killed | Minute 0 to 10 | 10 to 20 | 20 to 28 |
+|---|---|---|---|
+| Knight | +1.3 (+0.3 to +2.4), drift +0.5, 773 matches | +1.0 (-1.2 to +3.5), 294 | +2.9 (-1.1 to +6.1), drift +1.4, 126: too few to call |
+| Archer | +2.3 (+1.4 to +3.2), drift +0.9, 911 | +1.2 (-0.5 to +2.7), 440 | +1.0 (-1.7 to +3.8), 202 |
+| Footman | +1.0 (-0.1 to +2.1), 722 | +1.0 (-1.9 to +4.4), 185 | -1.8 (-7.6 to +4.7), 60: too few to call |
+Read: the pit NPCs are worth more than the price says early, when most are killed; late kills are too few to call.
+
+## Does an input weigh differently by hall?
+The team health lead with the same numbers alive (rank 1 of the first pass), by hall: Isle of Meditation +11.3 (+5.8 to +17.5,
+118 matches), Isle of Jade +11.1 (+6.1 to +16.0, 99), Nomad's Isle +10.2 (+4.1 to +17.0, 77), Uncharted Isle +4.5 (+1.3 to +7.9, 102),
+Druid's Isle +4.1 (-3.9 to +11.3), Corrupted Isle +3.3 (-0.3 to +7.5), Isle of Solitude +2.1 (-1.1 to +5.6), Imperial Isle -1.1
+(-5.1 to +2.9), Isle of Weeping Stone -4.9 (-12.3 to +2.1, 54), Isle of the Dead (8 matches): too few to call. A non-monk kill, by
+hall: no hall clear of the others (Imperial -2.3, Nomad's +3.0, the rest within 2 of nought). So yes for the health lead: it is
+worth most on the big open halls and nothing on Imperial and Weeping Stone; an input for it would want a pairing with the hall.
+
+## The observer's gaps
+- Per player, the track has no sample while a player stands still, so "unseen for 10 s" cannot be told from "standing": not measured.
+- By match, squared error of the price against like readings (in Brier terms): matches with packet-limited damage records +0.006
+  (-0.008 to +0.019, 437 matches), with unresolved damage records +0.001 (-0.013 to +0.014, 458), with every skill bar complete
+  +0.039 (-0.005 to +0.081, 47). No clear difference: the price is not measurably worse where gvg.report saw less.
+
+## Not measured in this pass, and why
+- The key skills on recharge after a spike (prots, heals): the replay records casts, not recharges; it could be rebuilt from the
+  cast times and `skills.json` recharge, not done here.
+- Energy denial landed: no record names it; it would be read from the energy model's drops after named skills.
+- Degen now: the extras hold degen per match only; conditions and hexes up were tested in the first pass (conditions no clear
+  difference, hexes up +3.5).
+- A flag lying on the field (dropped, not picked up): -0.3 (-1.3 to +0.5) own, +0.4 (-0.6 to +1.3) the enemy's: nothing to add.
+
+## The ranking, both passes together (clear of nought, largest first)
+1. The weaker team still level from minute 10: +12.2 (the price stays too kind to the stronger team as the match goes on: an input
+   pairing strength with the clock, or the calibration by stage and strength band).
+2. A team health lead, same numbers alive: +4.6, and +10 to +11 on Meditation, Jade and Nomad's.
+3. Hexes on the enemy monks in the last 30 s: +3.5.
+4. Enchantments up: +2.6.
+5. The main fight in the enemy base +1.9, in own base -2.1, by own res shrine -1.8 (candidate 5 on `reading-price` covers it).
+6. Damage lead, last 20 s: +2.0 (overlaps 2).
+7. An enemy monk knocked down +1.7; killed +1.3 to +1.5 (beyond a death); interrupted +1.1; under 15% energy in a fight +1.2.
+8. A flag carrier near the stand: +1.1, with the price late by +0.6.
+9. Pit archers and knights killed in the first ten minutes: +2.3 and +1.3, the price late by +0.9 and +0.5.
+10. Meditation obelisk Fireballs on the enemy: +9.2, but 65 matches and a range from +0.2: weak, and the obelisk reading is under question.
+Seen as not mattering beyond the price: splits of every kind, players out of their monks' range, a monk's death penalty against the
+team's total, res signets left, a flag lying, momentum in kills, the side, the observer's gaps.
