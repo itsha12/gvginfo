@@ -4281,9 +4281,151 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
     return out
 
 
+# ---- R-947's check: do the faults found explain the gap between a team's result and the usual one (round 2; reads stored data, moves no play)
+GAP_LISTS = ("deaths", "fails", "triggers", "balled", "positions", "caught", "flag_saves", "runner_pushed", "escapes", "split_targets")      # the records of a match that hold faults (`flag_cost[rid]`); one a match is run without is said, never passed over in silence
+GAP_WORDS = {"deaths": "a death with a missed {k}", "fails": "a spike that did not kill: {k}", "triggers": "walked into: {k}", "balled": "balled up in area damage", "positions": "position: {k}",
+             "caught": "a monk's cast caught inside a kill attempt", "flag_saves": "the flag run: {k}", "runner_pushed": "the runner pushed: {k}", "escapes": "the escape from a collapse: {k}",
+             "split_targets": "target choice on the split (a death fed)"}
+GAP_DEATH = "deaths"                                # the faults a decision's sentence lists today are those on a death (`cases.usual_sentence`): kept apart in the table
+
+
+def gap_faults(x, have=None):
+    """Every fault the records of one match hold, as (second, team at fault, list, label), in time order. x is `flag_cost[rid]` of a plays file. A death's
+    fault is the dying team's (a chance it missed); a failed spike's the attacking team's; a row of the round 2 records is a fault where its `side` says so.
+    A row that names no second or no team stops the reading (R-460). `have` collects which of GAP_LISTS the match holds."""
+    out = []
+    def add(name, r, t, team, k=None):
+        if t is None or team is None: raise ValueError(f"a fault row of `{name}` names no second or no team: {str(r)[:200]} (R-460)")
+        out.append((float(t), team, name, GAP_WORDS[name].format(k=k)))
+    for name in GAP_LISTS:
+        if name not in x: continue
+        if have is not None: have.add(name)
+        for r in x[name]:
+            if name in ("deaths", "fails"):
+                for f in r.get("faults") or (): add(name, r, r.get("t"), r.get("team"), f if isinstance(f, str) else f["kind"])
+            elif name == "split_targets":
+                if r.get("fault"): add(name, r, (r.get("t") or [None])[0], r.get("team"))
+            elif "side" in r and name != "split_targets":
+                if r["side"] == "fault": add(name, r, r.get("t"), r.get("team"), r.get("kind"))
+            elif r.get("fault"): add(name, r, r.get("t"), r.get("team"), r.get("skill") if name == "balled" else r.get("kind"))
+    return sorted(out)
+
+
+def gap_check(decisions, fc, matches, top=3):
+    """R-947: for each kind of moment, how much of the gap between a team's result and the usual result of the same call goes with faults found, how much with
+    none, and which faults carry most; then the largest moments under the usual with no fault of the team's found. `decisions` are the facts a decision's
+    sentence is written from (`cases.usual_facts` of the Sentences lane, one row a decision: `rid`, `kind`, `team`, `foe`, `window`, `own.win_points`,
+    `usual.win_points`); `fc` the plays file's `flag_cost`. The gap of a decision is its own change in the chance of winning over its window less the usual
+    one's, in win points. A decision's faults are those of GAP_LISTS inside its window, the team's own and the other team's apart. No cut-off is set here
+    (R-465): the shortfall is the sum of the gaps under the usual, whatever their size; a fault is one whatever it cost. What is not read is counted and
+    said: a decision with no usual result (too few like spots), one whose result is not read (the match ends, the exchange runs past the record).
+    Returns {"kinds": {kind: row}, "all": row, "largest": [...], "lists": [...], "not_read": {...}}. A row:
+      n, mean_gap; shortfall (win points under the usual, summed) and surplus (over it);
+      groups: for the team's own faults, {"a fault on a death", "other faults only", "none found"}: decisions, their share, the share of the shortfall,
+              mean gap; `their`: the same by the other team's faults, with the share of the surplus;
+      fit: the gap fitted on the net count of each kind of fault (the team's less the other team's), least squares: `r2` on the decisions fitted,
+           `r2_unseen` on matches held out (`cache.fold_of`, the ten fixed groups), and each fault's `points` (win points a fault) and `carried`
+           (points times how often: what it carries of the gaps in all)."""
+    import numpy as np
+    from cache import fold_of
+    F, have = {}, set()
+    def faults(rid):
+        if rid not in F:
+            if rid not in fc: raise ValueError(f"the plays file holds no records of the match {rid} the decisions name (R-460)")
+            F[rid] = gap_faults(fc[rid], have)
+        return F[rid]
+    rows, skipped = [], collections.Counter()
+    for d in decisions:
+        if not d.get("own") or d["own"].get("win_points") is None: skipped["its result is not read (the match ends first, or the exchange runs past the record)"] += 1; continue
+        if not d.get("usual"): skipped["too few like spots with the same call for a usual result"] += 1; continue
+        if not d.get("window"): raise ValueError(f"the decision {d.get('id')} has a result and no window (R-460)")
+        t0, t1 = d["window"]
+        fs = [f for f in faults(d["rid"]) if t0 <= f[0] <= t1]
+        own, their = [f for f in fs if f[1] == d["team"]], [f for f in fs if f[1] == d["foe"]]
+        if len(own) + len(their) != len(fs): raise ValueError(f"a fault in {d['rid']} is of neither team of the decision {d.get('id')} (R-460)")
+        rows.append({"d": d, "gap": d["own"]["win_points"] - d["usual"]["win_points"], "own": own, "their": their})
+    labels = sorted({f[3] for r in rows for f in r["own"] + r["their"]})
+    def group(fl): return "a fault on a death" if any(f[2] == GAP_DEATH for f in fl) else "other faults only" if fl else "none found"
+    def table(R):
+        g = np.array([r["gap"] for r in R], float); short, over = float(-g[g < 0].sum()), float(g[g > 0].sum())
+        out = {"n": len(R), "matches": len({r["d"]["rid"] for r in R}), "mean_gap": round(float(g.mean()), 2), "shortfall": round(short, 1), "surplus": round(over, 1), "groups": {}, "their": {}}
+        for side, tot, sign in (("own", short, -1), ("their", over, 1)):
+            for name in ("a fault on a death", "other faults only", "none found"):
+                v = np.array([r["gap"] for r in R if group(r[side]) == name], float)
+                part = float((sign * v[sign * v > 0]).sum()) if len(v) else 0.0
+                out["groups" if side == "own" else "their"][name] = {"decisions": len(v), "share": round(len(v) / len(R), 3), "of_shortfall" if side == "own" else "of_surplus": round(part / tot, 3) if tot else None,
+                                                                      "mean_gap": round(float(v.mean()), 2) if len(v) else None}
+        X = np.array([[sum(f[3] == L for f in r["own"]) - sum(f[3] == L for f in r["their"]) for L in labels] for r in R], float)
+        keep = [j for j in range(len(labels)) if np.any(X[:, j])]
+        if keep and len(R) > len(keep) + 1:
+            A = np.column_stack([np.ones(len(R)), X[:, keep]])
+            r2 = lambda y, yh, mu: None if not ((y - mu) ** 2).sum() else round(1 - float(((y - yh) ** 2).sum() / ((y - mu) ** 2).sum()), 3)
+            beta = np.linalg.lstsq(A, g, rcond=None)[0]
+            fold = np.array([fold_of(r["d"]["rid"]) for r in R]); yh = np.full(len(R), np.nan)
+            for k in sorted(set(fold.tolist())):
+                tr = fold != k
+                if tr.sum() > len(keep) + 1 and (~tr).sum(): yh[~tr] = A[~tr] @ np.linalg.lstsq(A[tr], g[tr], rcond=None)[0]
+            ok = ~np.isnan(yh)
+            out["fit"] = {"r2": r2(g, A @ beta, g.mean()), "r2_unseen": r2(g[ok], yh[ok], g[ok].mean()) if ok.sum() > 1 else None,
+                          "faults": sorted(({"fault": labels[j], "own": int(sum(sum(f[3] == labels[j] for f in r["own"]) for r in R)), "their": int(sum(sum(f[3] == labels[j] for f in r["their"]) for r in R)),
+                                             "decisions": int((X[:, j] != 0).sum()), "points": round(float(b), 2), "carried": round(float(b * np.abs(X[:, j]).sum()), 1)} for j, b in zip(keep, beta[1:])), key=lambda z: z["carried"])}
+        return out
+    kinds = collections.defaultdict(list)
+    for r in rows: kinds[r["d"]["kind"]].append(r)
+    largest, taken = [], collections.defaultdict(list)
+    for r in sorted((r for r in rows if not r["own"] and r["gap"] < 0), key=lambda r: r["gap"]):      # the largest under the usual with no fault of the team's found: one a moment (a window that overlaps one taken in the same match is the same moment), `top` a kind
+        d = r["d"]; w = d["window"]
+        if sum(1 for x in largest if x["kind"] == d["kind"]) >= top or any(a <= w[1] and w[0] <= b for a, b in taken[d["rid"]]): continue
+        taken[d["rid"]].append(tuple(w))
+        largest.append({"rid": d["rid"], "match": " v ".join(matches[d["rid"]]["teams"]), "link": f"https://gvg.report/report/{d['rid']}#map", "t": d["t"], "window": w, "kind": d["kind"], "scenario": d["scenario"],
+                        "team": d["team"], "call": d["call"], "chance_at_call": d["chance_at_call"], "own": d["own"]["win_points"], "usual": d["usual"]["win_points"], "gap": round(r["gap"], 1),
+                        "kills": d["own"].get("kills"), "deaths": d["own"].get("deaths"), "flag_lead_change": d["own"].get("flag lead change"), "their_faults": [(round(f[0]), f[3]) for f in r["their"]],
+                        "match_ends": (fc[d["rid"]].get("end_play") or {}).get("end")})      # where the match ends inside the window the fall is the loss itself: said beside the moment
+    return {"kinds": {k: table(v) for k, v in sorted(kinds.items())}, "all": table(rows) if rows else None, "largest": largest, "lists": sorted(have), "missing_lists": [n for n in GAP_LISTS if n not in have],
+            "not_read": dict(skipped), "decisions": len(decisions)}
+
+
+def say_gap(res):
+    """R-947's check in words (`gap_check`): the table by kind of moment, the faults that carry most, the largest moments with no fault found."""
+    clk = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
+    pc = lambda v: "  -" if v is None else f"{100 * v:3.0f}%"
+    L = [f"R-947: do the faults found explain the gap between a team's result and the usual result of the same call? {res['decisions']} decisions; " + "; ".join(f"{n} left out: {k}" for k, n in res["not_read"].items()) + ".",
+         "Faults read from: " + ", ".join(res["lists"]) + ("" if not res["missing_lists"] else ". NOT in this plays file (its faults are not counted): " + ", ".join(res["missing_lists"])) + ".", "",
+         "Under the usual. By the team's own faults in the window: share of the decisions / share of the shortfall (win points under the usual, summed) / mean gap.",
+         f"{'kind':8} {'n':>6} {'shortfall':>9}  {'a fault on a death':^22}  {'other faults only':^22}  {'none found':^22}  {'fit':>5} {'unseen':>6}"]
+    def line(name, r, side, key):
+        g = r[side]; cells = "  ".join(f"{pc(g[k]['share'])} {pc(g[k][key])} {('' if g[k]['mean_gap'] is None else format(g[k]['mean_gap'], '+.1f')):>6}".center(22) for k in ("a fault on a death", "other faults only", "none found"))
+        f = r.get("fit") or {}
+        return f"{name:8} {r['n']:>6} {r['shortfall' if side == 'groups' else 'surplus']:>9.0f}  {cells}  {pc(f.get('r2')):>5} {pc(f.get('r2_unseen')):>6}"
+    for k, r in list(res["kinds"].items()) + [("all", res["all"])]: L.append(line(k, r, "groups", "of_shortfall"))
+    L += ["", "Over the usual. By the OTHER team's faults in the window: share of the decisions / share of the surplus / mean gap."]
+    for k, r in list(res["kinds"].items()) + [("all", res["all"])]: L.append(line(k, r, "their", "of_surplus"))
+    L += ["", "`fit`: the share of the spread of the gaps that the counts of faults (the team's less the other team's) account for; `unseen`: the same on matches held out.", "",
+          "Which faults carry most (all kinds together; win points a fault, the team's less the other team's; `carried` = points times how often):"]
+    for z in (res["all"].get("fit") or {}).get("faults", []): L.append(f"  {z['fault']:58} {z['own'] + z['their']:>6} found in {z['decisions']:>6} decisions  {z['points']:+6.2f} a fault  carried {z['carried']:+9.0f}")
+    L += ["", "The largest moments under the usual with no fault of the team's found:"]
+    for x in res["largest"]:
+        L.append(f"  {x['match']} {clk(x['t'])} ({clk(x['window'][0])} to {clk(x['window'][1])})  {x['link']}  [{x['kind']}: {x['scenario']}] {x['team']}: \"{x['call']}\", {x['chance_at_call']:.0f}% at the call; "
+                 f"result {x['own']:+.0f}, usual {x['usual']:+.0f} (gap {x['gap']:+.0f}); killed {x['kills']}, lost {x['deaths']}"
+                 + ("" if x.get("flag_lead_change") in (None,) or x["flag_lead_change"] != x["flag_lead_change"] else f", flag lead {x['flag_lead_change']:+.1f}")
+                 + ("; the other team's faults in the window: " + ", ".join(f"{clk(t)} {w}" for t, w in x["their_faults"][:4]) if x["their_faults"] else "; no fault of either team found")
+                 + ("" if x.get("match_ends") is None or x["match_ends"] > x["window"][1] else f". THE MATCH ENDS INSIDE THE WINDOW, at {clk(x['match_ends'])}: the fall is the loss itself"))
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit()
+    if a[0] == "gap":                                     # python3 execution.py gap <decisions file> <plays file> [--json out] [--top n]: R-947's check on stored data (the decisions: the facts of `cases.usual_facts`, one row a decision)
+        import json
+        js = a[a.index("--json") + 1] if "--json" in a else None
+        with open(a[1], encoding="utf-8") as fh: U_ = json.load(fh)
+        with open(a[2], encoding="utf-8") as fh: fc_ = json.load(fh)["flag_cost"]
+        res_ = gap_check(U_["decisions"], fc_, U_["matches"], top=int(a[a.index("--top") + 1]) if "--top" in a else 3)
+        print(say_gap(res_))
+        if js:
+            with open(js, "w", encoding="utf-8") as fh: json.dump(res_, fh, ensure_ascii=False, indent=1)
+        sys.exit()
     from replaylib import Match
     from state import GameState
     if a[0] == "deaths":                                  # python3 execution.py deaths <report id> [m:ss]: every death with the checked chances missed (stage X4)
