@@ -1,6 +1,20 @@
 {
- "about": "Round 2's lists (R-921, approved by Denning 2026-11-30; the words and his answers are in docs/opus/round2-lists.md and section 5 of docs/opus/execution-round2-draft.md: change them together). Each group is a rule over data/model/skill_tags.json, which execution.group() applies, with the named exceptions kept here: `out` are skills the rule takes in and he left out, `in` are skills he put in whatever the rule says. A skill tagged later falls into its group without a new list. Names as in the tag file (no \" (PvP)\"). Groups 1, 4, 5 and 6 are added with the readings that use them (round 2's steps 3, 7 and 8).",
+ "about": "Round 2's lists (R-921, approved by Denning 2026-11-30; the words and his answers are in docs/opus/round2-lists.md and section 5 of docs/opus/execution-round2-draft.md: change them together). Each group is a rule over data/model/skill_tags.json, which execution.group() applies, with the named exceptions kept here: `out` are skills the rule takes in and he left out, `in` are skills he put in whatever the rule says. A skill tagged later falls into its group without a new list. Names as in the tag file (no \" (PvP)\"). `when` holds the skills he left in on a condition, which the reading tests (execution.group_when). Groups 5 and 6 are added with the readings that use them (round 2's steps 7 and 8).",
  "groups": {
+  "1": {
+   "name": "Speed on a run",
+   "rule": "tagged as a speed boost (speeds_up), for the caster or his allies",
+   "out": {"Shadow of Haste": "R-438, ruled", "Siphon Speed": "it needs a foe to slow", "Primal Rage": "he takes more damage (Rule 25)"},
+   "in": {},
+   "when": {"Godspeed": {"when": "enchanted", "about": "in only while the runner is enchanted"}, "\"Lead the Way!\"": {"when": "ally in earshot", "about": "alone on a run it gives nothing"}}
+  },
+  "4": {
+   "name": "Defence on a pusher",
+   "rule": "tagged as stopping damage on a foe (Weakness, Blind, the attack hexes). The snares on a pusher who chases are not read yet (round 2, step 13: a snare ready and unused)",
+   "out": {"Backfire": "it punishes spells, not attacks", "Decapitate": "Weakness only on a kill", "Gaze from Beyond": "Blind only near a spirit, not readable"},
+   "in": {},
+   "when": {"Steam": {"when": "burning", "about": "his answer, 2026-11-30: in only where the pusher is Burning (Oppressive Gaze in with no condition asked)"}}
+  },
   "2": {
    "name": "A Cripple or a slowing hex taken off",
    "rule": "tagged as removing conditions (for a Cripple) or hexes (for a slowing hex) from an ally or from the caster himself",
@@ -15,6 +29,7 @@
   }
  },
  "figures": {
+  "usual_defence_wait_s": {"s": 2.1, "about": "PROVISIONAL until measured"},
   "usual_removal_wait_s": {"s": 2.1, "about": "The usual wait for a Cripple or a slowing hex on a runner to be taken off, from the first chance (a removal ready, energy, in reach, free to cast) to the removal landing: the middle one of the 111 such removals of the development set's 82 matches (2026-12-01). A removal more than 50% slower than this is late (R-941; execution.LATE_REMOVAL). Every run prints its own figure beside this one; it is read again from all counted matches at round 2's checkpoint and changed here, nowhere else."}
  }
 }
