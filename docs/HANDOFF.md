@@ -8,18 +8,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **1. The price is the wide set (R-981). The switch moves no play; when its fit of record lands is his to say.**
-  The trial (46921147583, on `price-switch`) read every counted match again: 1,015 matches, 58,719 plays, none moved.
-  It stopped at the review key on two Classic rows, neither to do with a win chance: Men v RACK 0:51
-  (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map, RACK's Mes/A goes back at 0:32) and hold v
-  RACK 3:04 (https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map, RACK's Air Ele 2 goes back at
-  2:28). He ruled both RACK double runs (R-960) and the key on main says so; the reading that tells them so is
-  round 2's second-runner rebuild, on `round2-reading`, not on main. So every full run on main fails those two
-  rows until it lands, the fit of record among them. That rebuild moves plays (on the 82 development matches,
-  140 of 6,933 plays in 20 matches). Options: **(a, recommended) the fit of record lands with round 2 at its
-  checkpoint**; until then the reports are built on the wide set's series from the last run (the same model,
-  kept on `winmodel-series`); **(b)** the second-runner rebuild lands on main now with the price, ahead of the
-  rest of round 2: a trial first says how many plays move on all 1,015 matches, and they are put to him.
+- **1. Nothing waits on him for the price.** The wide set is the price (R-981); its fit of record lands with
+  round 2 at its checkpoint (R-983, his "(a)"). Until then the reports are built on the wide set's series of the
+  last run (`winmodel-series`). At the checkpoint he is told how many plays the round moves before anything lands.
 - **2. The last minutes' view (R-975, R-977): his "Sure"**; built after the switch, on the round's list.
 - **3. His marks on round 1's five reports** (R-938), paused after part of MBP v Crew (saved, main 4e61214) until
   the report is made clearer (Report, `report-clearer`); he marks in Key moments, grades and "read correctly",
@@ -33,7 +24,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. Then `docs/WORKFLOW.md`,
 and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-02; rulings to R-982, SO THE NEXT RULING IS R-983)
+## State (2026-12-02; rulings to R-983, SO THE NEXT RULING IS R-984)
 - **The price (notes `docs/engine_notes/45-price-review.md`, "The trial of the switch"):** the wide set is the
   win model of record in the code (`model.RECORD`); `price-switch` (54ac24e) is main with the price's four files
   alone; its trial 46921147583 moved no play and failed two Classic rows that main's own engine fails (the key was
@@ -45,8 +36,8 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
   rows pass. Round 1's Train batch: run 46674645824, main 520e408.
 
 ## Next
-1. **The switch (R-981).** His word on item 1 says when `price-switch` lands and the fit of record runs (a
-   Train batch, `add_batch` = no). **Sentences (`cases.py`), now, on the series of `winmodel-series`:** the
+1. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch; `price-switch`
+   (54ac24e) is brought into `round2-reading` by Reading. **Sentences (`cases.py`), now, on the series of `winmodel-series`:** the
    win model's price the default, the account's parts and the win chance line told from the win model.
    **Opus:** the Train batch writes and keeps the series and runs the reports on it; the digest gains a hash of
    the per-play execution measures (they moved unseen, notes 45).

@@ -2,6 +2,9 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, evening (Fable, Reading lane, a new session): R-983 filed
+- His word "(a)": the fit of record lands with round 2 at its checkpoint, not before; until then the reports and Sentences use the wide set's held-out series of run 46888539663 (`winmodel-series` 120da00). DEFINITIONS, HANDOFF to match; documents only.
+
 ## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
 - His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
 - His word, (b): the "Tested on unseen matches" line comes off the card and is said once at the report's foot for each kind of moment. A split's `lines` end with `foot`, the sentence for its size: "A split of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not advice." The page places it (Report); `tested` stays.
