@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane): round 2's steps 4 and 5 on `round2-reading` d5f7292c
+- Step 4, escapes from a collapse (`execution.escapes`): `flag_saves`' reading (moved whole into `_slow_rows`) on each split player over the play his split is collapsed on: a snare not interrupted, a Cripple or slowing hex with a removal ready, an archer's Pin Down, the defenders' snares and interrupts as their good play. Development set: 452 rows in 48 matches, 87 faults, 15 with his death inside 10 s.
+- With it a chance says the removal its holder began and had interrupted (`stopped`); three `flag_saves` rows gain it.
+- Step 5, target choice on the split (`execution.split_targets`): each kill attempt against the play's job (227 of the split's on a job to kill: 91 right, 30 wrong, 106 neither), the NPCs damaged in the order the damage went in with no verdict, NPC damage taken on a job to hold (a death fed in 38 of 507 rows).
+- Checks after each step: no play differs (6,936 the same), no other record differs, 323 Classic rows pass. Notes 44; documents only on main.
+
 ## 2026-12-02, late night (Fable, Reading lane): R-989, the five broken-clock matches out; round 2's step 13b
 - R-989 filed ("(a) Leave them out"): `data/model/clock_games.json`, `common.clock_games`; `replay_index` and `counts` take the five out of every pool and batch. Counted matches 1,012 to 1,007 (five fewer in the fits at round 2's checkpoint). DEFINITIONS.
 - Step 13b on `round2-reading` ae7b4202 (`execution.death_after`, `say_after`): each death's `after`: raised, lay dead to the base res (at the match's own second), to the end, or not recorded; the resurrections stopped on him and by whom. 1,511 deaths of the development set: base res 769 (middle 40.5 s dead), raised 402, to the end 337, not recorded 3 (named at the end of a run).

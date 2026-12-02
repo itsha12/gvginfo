@@ -72,6 +72,200 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   attack lands inside 2.5 s; who is "on" the runner for his own interrupts is the push record's players without their backline monks, or anyone who
   landed something on him in the 10 s before.
 
+## Step 2: the main fight while a split is out (`execution.main_even_rows`; R-914, amending R-868; 2026-12-02)
+- One execution-only row for an even main fight of 6 v 6 or fewer while a told split of either team is out, read as an even 8v8's (both teams trying
+  to kill, question 3 attempt by attempt). Kept with the even 8v8's rows (`flag_cost[rid].even`, returned by `even_rows`); told apart by `main`: true,
+  with `splits` (the splits out, by name) and `ids` (each team's players of the fight). The measures, kill attempts, deaths, failed spikes and casts
+  caught are those of the fight's own players, not the whole teams'. `execution.py even <report id>` says them. No play reads it.
+- How it is read. The main fight is the one fight both teams' main teams stand in (`Moments._tl`, the numbers record's own reading), the same number
+  a side, not a stand-off, at a second a told split has players on the enemy's ground (`M._split_at`, from `jobs.split_plays`; a missing record stops
+  the reading, R-460). A stretch is JOIN_S or longer at one number, one missed reading allowed, as the 8v8's.
+- "Unless the play's job says otherwise" (R-914). A split out always has plays over the same seconds (its own, the runners'), so the 8v8's test
+  (any play takes the seconds) would leave no row. Here a play takes the seconds only where it is a play of the main fight itself: the players its
+  execution is read for (`Exec.players`) are half or more of its team's side of that fight ("Kill at the main fight", a hold, a numbers play, a
+  boost conceded for kills). Such a play has its own job and record; the row is what no such play holds, where that is JOIN_S or longer; `under`
+  names the plays that took the rest.
+- The development set (82 matches): 277 such stretches, 7,910 s, most of them inside a play of the main fight; 114 rows in 42 matches, 2,578 s
+  (6v6 32, 5v5 44, 4v4 29, 3v3 9); 74 kill attempts and 11 deaths inside them. The 82 rows of the even 8v8 and 7v7 are as they were. No play moves
+  (6,926 the same); 323 Classic rows pass. First example, for his mark at the checkpoint: Men v RACK
+  (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map) 12:40 to 12:57, a 5v5 while RACK's split from 12:26 is out; neither team
+  makes a kill attempt.
+- Decided by Claude (his to overrule): a play of the main fight is one whose players are half or more of its team's side of it; the smallest fight
+  read is 2 v 2; the even 8v8 and 7v7 keep their own test (any play takes the seconds), so their rows do not move.
+- With this step `price-switch` (54ac24e: `model.py`, `features.py`, `cache.py`, the time-down benchmark) and main are merged into the branch
+  (41358f60), so the checkpoint's Train batch is the fit of record (R-983). Development set before and after the merge: no play differs.
+
+## Instant skills' uses (a check, R-452, R-707; 2026-12-02)
+- The fault: gvg.report records the use of a stance, a shout, a flash enchantment or a skill with no cast as `skill.activated` (`ca` in the trim) and
+  no module read it, so `Forensics.ready` read every instant skill as always off recharge (Men v RACK 45cf6756: Sprint 142 `ca` rows, no use).
+- The record first, on eight matches (Men v RACK and seven drawn): 3,478 `ca` rows, every one [t, "ca", agent, none, skill, none]; all of them a
+  stance (1,888), a flash enchantment (1,081), a shout (457) or a skill with no cast (52), none an attack skill or a spell; 8 follow a start of the
+  same skill inside a second (one use); 76 fall before the gates open. The gaps between one player's uses of a skill sit on its recharge (Sprint 15.1 s
+  and up, Harrier's Grasp 15.0); those under it are Dash (7.1 s against the skill data's 12), Harrier's Haste and Whirling Charge: the skill data's
+  recharge or an effect on it, not the record's (not looked into).
+- The fix at the root: `Forensics.casts` takes the `ca` rows in as uses (`_use`; read by `last_use` and `ready`), with no cast window; one inside
+  `INSTANT_SAME_S` (1 s) of a start of the same skill is that use. Development set: no play moves (6,926 the same), no execution record moves (6,893),
+  323 Classic rows pass; one row of `flag_saves` moves: of step 1's 61 "knocked down with a prevention ready" faults all 61 stand, and one (Men v NwAy
+  506102ee, 18:30, the AoB Derv) loses the chance of his own Fleeting Stability, which was recharging (the Prot's Aura of Stability stays).
+- Not done, for the list: `energy.py`, `pressure.py` and `movepower.py` read starts alone, so an instant skill's energy is in no reading of theirs.
+
+## Step 3: the runner pushed, and his speed (`execution.runner_pushed`; the specification's 3.2; R-910, R-922; 2026-12-02)
+- A record beside the plays (`flag_cost[rid].runner_pushed`), as `flag_saves` is; each execution record names the rows inside its play (`pushed`:
+  `own`, `their`). No play reads it: the development set's 6,926 plays are the same, 323 Classic rows pass; every execution record gains the key.
+  `execution.py pushed <report id> [m:ss]` says a match's rows (`say_pushed`). Every row: `t`, `tm`, `team`, `foe`, `id`, `who` (the runner), `side`
+  (as `flag_saves`), `kind`, `died`. Three kinds:
+  - `speed`, on every run of `SERIOUS_CARRY_S` or longer (`run`): a skill of group 1 ready and not used, his own (`own`) or a team mate's boost on
+    him (`by`). `unused` with `could_s` (never used on a run longer than its recharge; the flag seconds its uses would have saved); `missed`, each
+    stretch he was snared or pushed with it ready ([what, second, seconds in]). A count, and a fault only where he was caught after it (`caught`).
+  - `defence`, over the play in which he is pushed (`push`, with the push records inside it, `pushes`): each time a skill of group 4 was ready with a
+    pusher to cast it on (`on`), or his own stance or self-heal with a pusher's hit in the 10 s before (`own`). `cast`, `wait_s`, `open_s`, `late`.
+    Good where used; a fault where used late or left longer than 1.5 times the usual wait (R-941's form); a chance that closed sooner is context.
+  - `help`, one row a play: `pushers`, `by` (each team mate's hits and finished skills on them), `kd`, `intr`, `own_hits`. None is the fault.
+- The span. The push record on RACK's Mes/A ends at 1:54; the play runs 1:08 to 3:53 and his faults lie after 1:54. The rows are read over the play
+  "flagger pushed" (to the end of that flag, every push record on it inside); a push record no play took (a split on a carrier, R-430) keeps its own
+  span; a play that holds no record stops the reading (R-460). Who is pushing him at a second: the players a push record names at that second (its
+  backline monks left out), or any enemy but a backline monk who hit him or began a skill on him in the `PUSHFLAG_GAP_S` (10 s) before. A team
+  mate's hit, skill, knockdown or interrupt is help only on a player pushing him at that second, so the main fight's own trade is not counted.
+- The lists (R-921): group 1 (tagged `speeds_up`; Shadow of Haste, Siphon Speed and Primal Rage out; Godspeed only while he is enchanted, "Lead the
+  Way!" only with an ally in earshot) and group 4 (stops damage on a foe; Backfire, Decapitate, Gaze from Beyond out; Steam only on a Burning
+  pusher). The usual wait is `figures.usual_defence_wait_s`: 1.5 s, the middle one of the development set's 81 defences used; the run prints its own.
+- Men v RACK (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map), RACK's Mes/A pushed 1:08 to 3:53, against his account: Empathy
+  on Hammer B used at 1:25 (1.4 s) and 1:55; ready and left at 1:38 (6.5 s), 1:46 (7 s), 2:10, 2:30 (3.5 s: his "Empathy not cast" of 2:32), 3:00
+  and 3:10; used late at 2:16 (3.7 s) and 3:22 on the Ranger (8.5 s). Help: the AoB Derv 204 hits on the pushers, the Stand Mes Energy Surge, Mind
+  Wrack and Shatter Enchantment, 3 knockdowns and 2 interrupts on them. Speed: Enchanted Haste ready and unused while Crippled at 2:11, 2:43 and 3:30.
+- The development set: 827 rows. Speed 156 (59 faults, 97 counts); defence 362 (49 good, 32 used late, 206 left too long, 75 context); help 309
+  (152 with help, 157 with none).
+- Decided by Claude (his to overrule): the span and who is pushing, as above; a pusher is found on a grid of half a second; one figure for the usual
+  wait, in the lists file; a defence left unused is judged on how long its chance stood, the same cut-off as a late one.
+- Not built: the snares on a pusher who chases (step 13); a chance that closes for a second and opens again is two rows (1:36 and 1:38 above).
+
+## Step 4: escapes from a collapse (`execution.escapes`; the specification's 3.4; R-909; 2026-12-02)
+- What it is. A record beside the plays (`flag_cost[rid].escapes`), `flag_saves`' reading on a new unit: each player of a split, over the play in
+  which his split is collapsed on (the split's own play whose answer is "collapsed on" or "met by a full collapse": from the collapse being told,
+  R-508, to the end of that stretch of the split). No new cut-off (R-465): the span is the play's, the chances are `flag_saves`' own (an interrupt
+  ready, in range and in time; a removal ready with its caster free; late by R-941's 1.5 times the usual wait), a death is fed within `SAVE_DEATH_S`.
+- The rows: (a) `not interrupted`, a snare begun on him that landed with an interrupt of his team ready (a fault); (b) `slowed`, every stretch he was
+  Crippled or under a slowing hex, the removal that took it, who had one ready and free, how late it came (a fault where a chance was there and none
+  took it, or it came late); (c) `slowed` with `archer`: Crippled by an archer's Pin Down while leaving, said from the outcome, no dodge. The mirror:
+  `snare landed` and `interrupt landed` are the defenders' good play; `interrupted` and `removed` the split's. Each row: `play`, `collapse` (its
+  span), `full`, `came` (the defenders' play of the same stretch), `split`, `cost_s` (seconds of his escape), `died`. No knockdowns and no prot ahead
+  (the specification names neither for an escape). `execution.py escapes <report id> [m:ss]` says them (`say_escape`).
+- How it is built. `flag_saves`' per-run reading is moved, unchanged, into `_slow_rows(E, a, tm, t0, t1, row, ...)`, which both readings call (one
+  reading, two units). Each execution record names the rows inside its play (`escapes`: `own`, `their`). A split play whose player the replay cannot
+  name stops the reading (R-460).
+- With it, in both readings: a chance now says the removal its holder began on the slowed player and had interrupted (`chances[i].stopped`:
+  [skill, seconds in, by whom]). Before, the 8 Monk of the example read "had Dismiss Condition ready and no removal took it" with his own Dismiss
+  Condition interrupted by Hammer Bash unsaid. The side is not changed by it (no new rule); three rows of `flag_saves` gain the key.
+- The development set (82 matches): 257 collapse plays; 452 rows on 203 players of 139 of them, in 48 matches. Faults 87 (a snare not interrupted
+  12; slowed with a removal ready and none taken 42, 21 more from an archer's Pin Down; a late removal 12), 15 of them with his death inside 10 s,
+  268 s of escape in the slowed ones. Context 177 (69 an archer's Pin Down). Good 41. The defenders' good play 147 (80 snares, 67 interrupts landed).
+- Checks: no play reads it; against the run before no play differs (6,936 the same), no other record differs but the three `flag_saves` rows; 323
+  Classic rows pass, the review key's other counts the same.
+- First example for his eye: Men v RACK (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map), RACK's split collapsed on by Men's
+  Hammer A and Ranger 18:48 to 19:08. At 18:53 Men's Ranger's Pin Down on RACK's 8 Monk is not interrupted with RACK's Ranger's Savage Shot ready and
+  in range; he is Crippled 6.9 s from 18:54 with his own Dismiss Condition ready, begins it 3.2 s in and has it interrupted by Hammer A's Hammer
+  Bash (18:57); he dies inside 10 s. Men's entry for the same seconds: the snare landed, two interrupts landed.
+- Decided by Claude (his to overrule): the span is the split's own play (a full collapse from its turn, so the seconds the team is still on its way
+  are inside it); an interrupted removal is said with the chance and leaves the fault standing.
+- Not built: the path of the escape and half-running (R-909, R-924: given no round); the speed and escape skills kept for the escape (step 13).
+
+## Step 5: target choice on the split, NPCs among the targets, NPC damage against the job (`execution.split_targets`; 3.4; R-909, R-702, R-709; 2026-12-02)
+- What it is. One row for each play of a split, the split's own and its defenders' (`flag_cost[rid].split_targets`; each execution record holds its
+  row's place, `targets`). No play reads it. `execution.py targets <report id> [m:ss]` says them (`say_targets`). Three parts:
+  - `attempts`: each kill attempt the play's team made on an enemy the play met, inside the play, against the play's job (`objective`), attempt by
+    attempt where `dmg_on_front` reads the whole play. On a job to kill, `right` where the target is a backline monk (R-702: "killing, monks over
+    warriors") and `wrong` where he stood in their frontline while a backline monk of theirs was among the enemy the play met (the catalogue's
+    "frontline over monks when trying to kill"). An attempt on their midline, or on a frontliner with no monk there, is neither. On a job to hold or
+    survive, or one that gives no right target (NPCs to take), `right` is None.
+  - `npcs` (the split's own play): every enemy NPC its players damaged, in the order the damage went in, by kind (archer, knight, Bodyguard, Guild
+    Lord, footman; "no kind" where gvg.report gives none), with the damage (hits and degen; the Lord's from gvg.report's Lord record, R-632), who
+    dealt it and the NPC's death inside the play. No verdict on the order until he rules one.
+  - `npc_taken` (the split's own play on a job to hold, survive or keep defenders busy): their NPCs' damage on its players by kind and by player, and
+    each of them who died inside the play with NPC damage on him in the `SAVE_DEATH_S` before: the amount, and its share of the hits on him in those
+    seconds. A fault where it fed a death (the specification's words); no cut-off on the amount (R-465), so the amount is said with it.
+- The development set: 2,907 rows (1,328 the split's, 1,579 the defenders'; 927 on a job to kill, 1,240 to hold, 740 with no right target). On a job
+  to kill, the split's 227 attempts: 91 right, 30 wrong, 106 neither; the defenders' 149: 48 right, 25 wrong, 76 neither. 818 attempts fall in plays
+  whose job gives no kill to choose. NPCs damaged in 671 rows; the first NPC hit: an archer 208, a knight 128, a footman 126, the Guild Lord 83, one
+  with no kind 81, the Bodyguard 45. Jobs to hold: 507 rows, NPC damage taken in 260, a death fed in 38.
+- Checks: against the run before no play differs (6,936 the same) and no other record differs; 323 Classic rows pass, the other counts the same.
+- Examples for his eye. hdm v One (https://gvg.report/report/2bd43b13-b0d7-5fe4-ab0c-32897209152f#map) 15:06 to 15:26: One's Paragon 1, alone on
+  hdm's Lord with the job to hold two defenders, takes 311 from the Guild Lord, the Bodyguard and a knight and dies at 15:23, 255 of it in the 10 s
+  before, 83% of the hits on him. BcS v hook (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map) 17:09: hook, turned on BcS's
+  split of Dervish, Prot and Mesmer with the job to kill it, makes its one kill attempt on the Dervish (frontline) with the Prot there: read wrong,
+  and it killed.
+- Decided by Claude (his to overrule): `wrong` needs a backline monk of theirs among the enemy the play met; the midline is neither right nor wrong;
+  NPCs are listed on every play of the split's own, whatever its job (the job is in the row); any NPC damage in the 10 s before a death feeds it,
+  with its amount and share said (2 of damage, 1%, is a fault by these words: for his eye at the marking, not answered with a cut-off here).
+- Not built: NPCs balled (step 6); how fast NPCs fell (step 13).
+
+## Step 12: the base res at the match's own second (`execution.res_offset`; R-907, R-940; 2026-12-02)
+- What it is. In some matches the stored clock runs ahead of the game's own two-minute clock, so the dead come back some seconds before the
+  stored 2:00, 4:00 and so on. Every reading of the base res (the base res plays, caught out, left before the res, held in base to the res, the
+  hard res, a position's `res_in`, the story's lines) now reads it at the match's own second: `GameState.next_res`, `res_marks`, `res_phase`,
+  from `Match.res_clock()` ({`off`, `kind`, `n`, `phase`, `away`}), which is also the `res_clock` record beside the plays.
+- How the offset is taken (the docstring has it in full). The returns with no resurrection skill, while the match is on; the largest set of them
+  at one point of the two minutes (within `RES_CLOCK_OFF_S`, 3 s). On the mark where that set's middle is within 3 s of where a return is found
+  in a match whose clock is right (`RES_FOUND_S`, −0.8 s: the middle of 7,723 such returns). Off the mark the offset is taken only where the set
+  is two returns or more, more than half of them, and no two players outside it came back together; else the match stays on the mark and is
+  named at the end of the run ("no one clock", or one return alone).
+- Found on the way (a check, R-452): a player dead when the Lord dies is stood up with the end of the match. About 150 such "returns" were counted as
+  base res by round 1's count, and many of its 47 matches "off the mark" were only that (returns 11 to 15 s before the stored end).
+- The record first (R-707), all 1,015 read matches: on the mark 883; off 25, all early, by 3 to 12 s, steady through the match (Men v Apes
+  149fbdc6: nine returns at five base res, all 12.3 to 13.0 s before the mark); no return 51; one return 50 (three of them off the mark and
+  left on it: 1796f9bc, 81c3fba6, 82fa12be); no one clock 6 (1f65fd3b, 681495c7, 7491864f, 90ad5f3b, dc8e5146, da4ecc5f). The second witness:
+  gvg.report's recorded length ends 10 to 17 s after the Lord's death (nearly always 11 to 15) in the 803 matches on the mark with one, and that much plus the offset
+  in all 22 off matches with one (Men v Apes 25 s, offset 12; Crew v Free 15 s, offset 3). Not used by the reading; it is the check.
+- For the list, not built: five of the six "no one clock" matches have a recorded length far short of their Lord's death (153 s against 979 s
+  in cope v Crew 681495c7) and a base res that drifts through the match: their clock is not to be trusted for any reading (a question for him:
+  out, as the henchman games are?). In several DUM matches many returns fall away from the res with no resurrection skill in the record
+  (64b0a2fa 7 of 13): a resurrection `raised` does not see. The recorded length could give an offset where a match has one return or none.
+- The development set (82 matches) against the run before: three matches are read at an offset (Men v Apes 149fbdc6 −12 s, 옷옷옷옷 v Men
+  36a65ac6 −11 s, QenK v Fun 7ff01864 −9 s, the last a game kept as a test only) and every play that moves is in them: 151 plays change
+  (`res_in` in the position on nearly all; `clock.hard_res` on 26; the scenario's words on 7; `t1` on 4; a flag lead on 3), 4 "pinned" plays go
+  and 3 come at the res's own second, and 11 base res plays are new, which were not told while the res was read 9 to 12 s late. The other 79
+  matches: no play differs. 323 Classic rows pass; the review key's other counts are the same as the run before.
+  First example for his mark: Men v Apes (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map), the base res at 3:48, 5:48, 7:48 and 9:48 of the
+  stored clock: "Men has 7 in Apes's base at the base res: 7 stay" (told at 3:28) was not a play before.
+- What moves besides: `res_in` is an input of the win model and of the deaths model, so their fits move with the checkpoint's Train batch (the
+  25 matches); `state.py` is a measurement module, so prepared data is built again.
+- Decided by Claude (his to overrule): an offset is applied from 3 s (the count's own line), to the whole second; two returns that agree are
+  needed; a match that holds no one base res stays on the mark and is named, the run does not stop.
+
+## The five matches whose clock cannot be trusted are out (R-989; 2026-12-02)
+- His ruling: "(a) Leave them out". RACK v hdm 1f65fd3b, cope v Crew 681495c7, hdm v Dz 7491864f, hook v Team 90ad5f3b and GW크 v chic dc8e5146 are
+  left out of every reading, as the games with a henchman are (R-476, R-477). The sixth "no one clock" match (yM v RV da4ecc5f) has a recorded
+  length that fits its Lord's death, was not put to him and stays in, on the mark.
+- How: `data/model/clock_games.json` (a list he ruled on, written by hand; a match is added only at his word) read by `common.clock_games()`;
+  `common.replay_index` takes them out of every pool and `common.counts` out of the batches, so no fit, case, figure or benchmark holds one. Their
+  results still count for ratings. Without the file the run stops (R-460).
+- What it removes: the counted matches go from 1,012 to 1,007 (a full run reads 1,010 with the three kept as tests); all five had been taken in
+  by a Train batch, so the fits lose five matches at round 2's checkpoint. None is in the development set or the five reports: on the development
+  set no play differs (6,936 the same), the run's own lines are the same, 323 Classic rows pass and every other count of the review key is the same.
+
+## Step 13b: what became of each death (`execution.death_after`; the specification's 3.7; 2026-12-02)
+- What it is. Each death's record gains `after`: how the death ended. `kind` "raised" (a resurrection skill: who, what and how soon stay in the
+  death's `raised`, as before), "base res" (the replay next finds him alive at a base res of the match's own clock, step 12's offset in place: `res`
+  the base res, `missed` the base res that went by while he lay dead), "to the end" (never found alive again while the match is on) or "not
+  recorded" (found alive away from any base res with no resurrection finished on him in the record). `dead_s` the seconds he lay dead; `back` the
+  second he is found alive. `stopped`: each resurrection a team mate began on him while he lay dead that did not finish, with how (interrupted, by
+  which enemy and with what where gvg.report's interrupt record names them; hit while Dazed; cancelled by the caster, which is also a fake cast).
+- The words: one "Context:" line on the death (`say_after`, inside `death_lines`): "he lay dead 55.8 s, to the base res at 12:00; AoB Derv's
+  Death Pact Signet on him was interrupted by hold's Stand Mes with Complicate at 11:09". A raised death keeps its own line and gains the
+  resurrections stopped before it. None is a fault: an interrupted resurrection is the other team's good play, told as context.
+- No new cut-off (R-465): a return is at the base res by step 12's own line (`RES_CLOCK_OFF_S` round `RES_FOUND_S`), a resurrection by the skill tags.
+- The development set (82 matches, 1,511 deaths while the match is on): base res 769 (the middle one lay dead 40.5 s; on 8 a base res went by
+  first: he died in the second it went), raised 402, to the end 337, not recorded 3 (hold v hook fe0bdc51 18:10, where a Resurrect on him starts and
+  stops in one tenth of a second 3 s before he stands; 617aa3df 17:25; c8e26dc9 25:20): said as that and named at the end of the run, never read as
+  a base res (R-460). Resurrections begun on a dead player and not finished: 250 interrupted, 303 cancelled.
+- Checks: no play reads it, and against the run before no play differs (6,936 the same); 323 Classic rows pass, the review key's other counts the same.
+  First example for his eye: hold v hook (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map), hook's 7 Monk dead at 11:03, the Death
+  Pact Signet on him interrupted at 11:09, back at the base res at 12:00.
+- For Sentences and Report: `flag_cost[rid].deaths[i].after` ({kind, dead_s, back, res, missed, stopped}); `execution.say_after(d)`.
+- Not taken with it (they are the price's records, not the death's): the result at the exact second a flag exchange ends (R-986), the base res
+  play's record at 30 s, a death's chance 20 s on (R-985). They stay on Reading's list.
+- Decided by Claude (his to overrule): a cancelled resurrection is counted, not named (fake casts); the three returns the record does not explain
+  are said as they are.
+
 ## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
 - **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
   (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual

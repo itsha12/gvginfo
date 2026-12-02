@@ -26,9 +26,9 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 - **The price (notes `docs/engine_notes/45-price-review.md`):** the wide set is the win model of record in the code
   (`model.RECORD`); `price-switch` (54ac24e) is main with the price's four files alone; its trial 46921147583 moved
   no play. The wide set's series, mirrored: `winmodel-series` 120da00. Nothing but documents is on main.
-- **`round2-reading` (ae7b4202; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0, 1, 2, 3, 12 and 13b,
+- **`round2-reading` (d5f7292c; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12 and 13b,
   instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
-  development set is 82 matches, 6,936 plays. Counted matches: 1,007 (R-989 took five out; the fits lose them at
+  development set is 82 matches, 6,936 plays; steps 4 and 5 move no play. Counted matches: 1,007 (R-989 took five out; the fits lose them at
   round 2's checkpoint). Round 1's Train batch: run 46674645824, main 520e408.
 - **`round2-sentences` (4c6a52d9; notes 22):** R-962's form at his times: `cases.py usual` writes every decision's
   sentence; an exchange ends when the last runner is in or stopped (R-986); like spots with the chance weighted
@@ -38,14 +38,15 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 
 ## Next
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
-   `docs/opus/execution-round2-draft.md`): next 4, 5, 13a, 7, 8, 10 with 9, 6, 11, the rest of 13; the cap with no
+   `docs/opus/execution-round2-draft.md`): next 13a, 7, 8, 10 with 9, 6, 11, the rest of 13; the cap with no
    player (R-969); the obelisk cap's second (R-970). **Wanted by Sentences, still to write (the price's records):**
    the result at the exact second a flag exchange ends (R-986; 294 exchanges end past the 180 s record), the base
    res play's record at 30 s (read at 60 s until then), a death's chance 20 s on (R-985), the opening's two rewordings.
 2. **For Sentences and Report, from Reading:** the main-fight rows `flag_cost[rid].even` with `main`: true
    (`execution.say_even`; step 2); the runner pushed `flag_cost[rid].runner_pushed` (`say_pushed`; step 3); what
    became of each death `flag_cost[rid].deaths[i].after` ({kind, dead_s, back, res, missed, stopped};
-   `execution.say_after`; step 13b).
+   `execution.say_after`; step 13b); escapes from a collapse `flag_cost[rid].escapes` (`say_escape`; step 4); target
+   choice on the split, its NPCs in order and NPC damage taken `flag_cost[rid].split_targets` (`say_targets`; step 5).
 3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`),
    on the series of `winmodel-series`:** the win model's price the default, the account's parts and the win chance
    line told from the win model; then the accounts' similar-spots line in R-962's form and the gate (R-956) on the
@@ -60,6 +61,10 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
   death, was not put to him and stays in, on the mark; the list is written by hand, a match added only at his word.
 - Step 13b (notes 44): a resurrection the caster cancelled is counted, not named (fake casts); a return the record
   does not explain (3 of 1,511 deaths on the development set) is said as "not recorded", never read as a base res.
+- Steps 4 and 5 (notes 44): an escape is read over the split's own collapse play; a removal interrupted is said with
+  its chance, the fault stands. A kill attempt on a job to kill is right on a backline monk, wrong on a frontliner
+  with a monk of theirs there, neither on the midline; any NPC damage in the 10 s before a death feeds it, its amount
+  said (no cut-off).
 - Step 2: a main fight's seconds go to a play whose players are half or more of its side; smallest 2 v 2. Step 3:
   read over the play's span; a pusher is named by the push record or hit the runner in the 10 s before. Step 12: an
   offset from 3 s, to the second, on two agreeing returns; a match with no one base res stays on the mark, named.
