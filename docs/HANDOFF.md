@@ -8,48 +8,39 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **1. The price of a position (R-946, R-980): his word to switch, and to which.** The last run is read
-  (46888539663; notes 45, "The fifth run"). Log loss, lower is better: whole | to 26:00 | the last two minutes.
-  The stand-in (today's price) 0.3604 | 0.3608 | 0.3328. The base 0.3448 | 0.3461 | 0.2614. Narrow 0.3449 |
-  0.3464 | 0.2458. Mid 0.3443 | 0.3459 | 0.2411. **Wide 0.3445 | 0.3461 | 0.2411.** Wide blended with the
-  stand-in (its weight 0.23 to 0.35) 0.3422 | 0.3437 | 0.2477. Over the base, paired by match: all three sets
-  gain in the last two minutes clear of nought (+0.0155, +0.0202, +0.0202) and are level before; narrow is worse
-  to 26:00 by 0.0003, clear by a hair. Wide against mid is level: no res left and a dead monk neither add nor
-  cost. **His rule picks the wide set.** With it a Lord damage lead of 1,000+ from 27:00 is said 94.4 and wins
-  97.6 (the base 92.8); more players out at the end is said 19.3 and wins 15.4. The blend: +0.0023 over wide
-  whole (-0.0006 to +0.0051, not clear of nought), a little worse in the last two minutes (not clear), fewer
-  jumps (5.4% of steps for 8.5%); its gain is not calm alone (wide shrunk by the same weight scores 0.3604). It
-  clears the rule on the ranges, not on the last two minutes' figures, and makes every figure two-part.
-  Options: **(a, recommended) switch to the wide set**; **(b)** switch to the wide set blended with the stand-in;
-  **(c)** the mid set (the same score, two inputs fewer: no res left and a dead monk out).
+- **1. Nothing waits on him for the price.** The wide set is the price (R-981); its fit of record lands with
+  round 2 at its checkpoint (R-983, his "(a)"). Until then the reports are built on the wide set's series of the
+  last run (`winmodel-series`). At the checkpoint he is told how many plays the round moves before anything lands.
 - **2. The last minutes' view (R-975, R-977): his "Sure"**; built after the switch, on the round's list.
 - **3. His marks on round 1's five reports** (R-938), paused after part of MBP v Crew (saved, main 4e61214) until
   the report is made clearer (Report, `report-clearer`); he marks in Key moments, grades and "read correctly",
-  ignoring win figures. The worked examples, Time X and Time Y stay HELD until the price is switched (R-963); 60 s
-  flag figures unused (R-967).
-- **4. The team report: his 13 points (2 December; in full in main ed3dc5b's handoff, not yet a ruling: Reading
-  files them, amending R-954)**, built by Report and Sentences; he marks the rest once they are on the site.
+  ignoring win figures. The worked examples, Time X and Time Y stay HELD until the switch has landed (R-963);
+  60 s flag figures unused (R-967).
+- **4. The team report: his 13 points are filed (R-982, amending R-954's form)**; built by Report and Sentences;
+  he marks the rest once they are on the site.
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
 ## How to read this
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. Then `docs/WORKFLOW.md`,
 and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-02; rulings to R-980, SO THE NEXT RULING IS R-981)
-- **The price review (notes `docs/engine_notes/45-price-review.md`, "The fifth run"), on `reading-price`:**
-  five runs read, the last 46888539663; R-980's rule picks the wide set (`model._WIDE`: the base with the tiebreak on
-  aggressiveness, a boost that cannot be stopped, the main fight on the enemy half, counts smoothed, NPCs killed
-  late, aggressiveness and the Lord's health, no res left, a dead monk). 59 candidates, none discarded (R-974).
-  No price switched, no play moved.
+## State (2026-12-02; rulings to R-983, SO THE NEXT RULING IS R-984)
+- **The price (notes `docs/engine_notes/45-price-review.md`, "The trial of the switch"):** the wide set is the
+  win model of record in the code (`model.RECORD`); `price-switch` (54ac24e) is main with the price's four files
+  alone; its trial 46921147583 moved no play and failed two Classic rows that main's own engine fails (the key was
+  amended after round 1's batch; the fix is round 2's). The wide set's series, mirrored:
+  `winmodel-series` 120da00, `wide_set_mirrored_run46888539663.json.gz`. Nothing but documents is on main.
 - R-969: a cap with no player is given a team (Phase B). R-970: the obelisk's caps are caps, read 2 to 3 s early.
   R-971: no vine seed in the win model. R-972: strength counts for less as the clock runs. R-973: all 22 in one run.
 - `round2-reading` (engine a0dad23; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0 and 1. 323 Classic
   rows pass. Round 1's Train batch: run 46674645824, main 520e408.
 
 ## Next
-1. **His word on item 1; then the switch, once (Reading):** the fit of record on a Train batch, the win model
-   mirrored as the price in the plays (with the stand-in's part if he takes the blend), the plays compared with
-   the run before (how many move is said first).
+1. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch; `price-switch`
+   (54ac24e) is brought into `round2-reading` by Reading. **Sentences (`cases.py`), now, on the series of `winmodel-series`:** the
+   win model's price the default, the account's parts and the win chance line told from the win model.
+   **Opus:** the Train batch writes and keeps the series and runs the reports on it; the digest gains a hash of
+   the per-play execution measures (they moved unseen, notes 45).
 2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2): 2, 3, 12, 13b, 4, 5, 13a, 7, 8, 10
    with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk cap's second (R-970).
 3. **Sentences (`round2-sentences` 9e666a7b):** his changes from MBP v Crew and his words on the two lines he
@@ -65,6 +56,8 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 ## Decided by Claude this round (his to overrule)
 - Sentences: "1 of Crew's split of 3 is defended by ..."; "waits back" on the flag cards too; no "caps over it" in any opening.
   A split still out but off their ground at the read is said "none of MBP's split is on Crew's side at that second".
+- The switch (notes 45): the record is the default of every fit in `model.py`; it is built on a price-only branch;
+  `cases.py` and the workflow are left to their lanes.
 - The fifth set (notes 45): the blend's weight is one figure for the whole match, on a grid of 0.01; the sets' names;
   "as it is" is not fitted again; the blend is also read against the wide set shrunk by the same weight.
 - The fifth run's reading: "keeps narrow's last two minutes" is read on the figures as well as the ranges, so

@@ -2,6 +2,9 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, evening (Fable, Reading lane, a new session): R-983 filed
+- His word "(a)": the fit of record lands with round 2 at its checkpoint, not before; until then the reports and Sentences use the wide set's held-out series of run 46888539663 (`winmodel-series` 120da00). DEFINITIONS, HANDOFF to match; documents only.
+
 ## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
 - His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
 - His word, (b): the "Tested on unseen matches" line comes off the card and is said once at the report's foot for each kind of moment. A split's `lines` end with `foot`, the sentence for its size: "A split of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not advice." The page places it (Report); `tested` stays.
@@ -21,6 +24,20 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - His point 12 ("Crew flagging on Mes/A") was already in a split's spot sentence (55d9fa44) and in the live reports; the page shows no flag situation on a split's card (6b81032b). Two runs of the five reports are said without the runner ("MBP flagging", "Book flagging"): no flag play tells that run, so its runner is not in the plays (the Reading lane's to give).
 - `round2-sentences` 141f69af (notes 22). The five round 1 reports exported again with it: run 46900682161. Of his nine marked cards on MBP v Crew, five (the splits) already ask to be marked again since the 2 December rewording of their first line; this change rewords the Decision row of four of them and flags none anew (a mark is tied to a card's first line).
 - Nothing that reads the win chance was touched (the price is being switched, R-981): Time X, Time Y and the worked examples wait.
+
+## 2026-12-02, afternoon (Fable, Reading lane): the switch's trial read (run 46921147583): no play moves; the key's failure is not the price
+- Digest: 1,015 matches, 58,719 plays; plays differ in 0 matches, moments in 0, execution records in 0.
+- The families step failed at the review key: f1-45cf-4 (Men v RACK 0:51) and f1-d492-9 (hold v RACK 3:04), both amended on main to a RACK double run after round 1's Train batch (R-960); the reading that gives them is round 2's second-runner rebuild, not on main. Main's own engine fails them today.
+- `execution_cases.json` differs in the four measures that rest on `eventlayer_values.json`, which the Train batch wrote after its own read; not the price. The per-play execution measures are in no hash of the digest (for Opus).
+- The fit of record (a Train batch on main) cannot pass the key until the second-runner reading lands: with round 2, or early at his word.
+- The wide set's held-out series, mirrored, kept on `winmodel-series` (120da00) so Sentences can build on it now. Nothing landed on main but documents.
+
+## 2026-12-02, midday (Fable, Reading lane): R-981 ("Go with wide.") and R-982 filed; the switch built; trial 46921147583 started
+- R-981: the price is the win model's wide set, mirrored, no blend; the blend's gain kept as a lead. R-982: his 13 points on the team report (amending R-954's form). DEFINITIONS to match.
+- `model.RECORD`: the wide set is the win model of record, the default of every fit; tested equal to the candidate's fit on 60 matches (difference 0.0).
+- Found: `reading-price` carries round 2's reading changes (two marked NOT FOR MERGE), so it cannot land. `price-switch` = main with the price's four files alone (54ac24e); the win model's table is the same on it.
+- Trial 46921147583 on `price-switch` started to count the plays that move (none expected: no file a play is read by changes but three lines of `cache.py`); not read. Nothing landed on main but documents.
+- Left for their lanes: the mirrored series and the default price in `cases.py` (Sentences); the series in the Train batch (Opus).
 
 ## 2026-12-02, mid-morning (Fable, Reading lane): the fifth run read (run 46888539663, the last); the rule picks the wide set
 - Five candidates on the same 111,246 readings; the base 0.3448 again (0.3461 to 26:00, 0.2614 in the last two minutes); notes 45, "The fifth run".
