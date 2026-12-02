@@ -35,9 +35,8 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
   fault found; three largest no-fault moments a kind, to be looked at before he is shown them), instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
   development set is 82 matches, 6,936 plays; no step moved a play. Counted: 1,007 (the fits lose R-989's five at
   round 2's checkpoint). Round 1's Train batch: run 46674645824, main 520e408.
-- **`round2-sentences` (8d10fbab; notes 22):** the win model's price the default in `cases.py` (a series is needed,
-  also by `export.py`: `GVG_WINMODEL_SERIES` or `--series`; `winchance` gains `price`, `deaths_model`); `cases.py usual`
-  writes every decision's sentence in R-962's form. 321 Classic rows pass, the 2 RACK rows fail (R-983).
+- **`round2-sentences` (fcb5cfb7; notes 22):** the win model's price the default in `cases.py` (a series is needed, also by `export.py`); `cases.py usual` writes every decision's sentence in R-962's form, with R-993's ending. **The gate (R-956; `cases.py gate`) has landed:** no kind's usual result leans on
+  unseen matches (all under 0.25 win points); in three kinds (run again, the main fight, the answer to a split) it is no nearer a team's result than the plain average of the call. 321 Classic rows pass, the 2 RACK rows fail (R-983).
 
 ## Next
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
@@ -51,11 +50,10 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
    records with `window` and `foe`, and `cases.py usual` over every match (R-947's check at the checkpoint).
 2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
    `deaths[i].after`, `escapes`, `split_targets`, each said by its `execution.say_*`.
-3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`),
-   on the series of `winmodel-series`:** R-993's wording ("a fair call, but no fault found" where no fault is in the window). Done: the price the default, the win chance line. Left: the account's parts
-   (need each reading's contributions in the series: only where the held-out models are); then the accounts' similar-spots line in R-962's form and the gate (R-956) on the
-   usual results; then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917; whether the Lord record's
-   Blind misses include Blurred Vision, R-707, is checked in Opus's groundwork) and spikes saved, each team; R-982's points 4, 10, 11 (words).
+3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`), on the series of `winmodel-series`:** done: the price the default, the win chance line, and (fcb5cfb7) R-993's wording,
+   the gate, the records for R-947's check, a split's like-spots line at 60 s. Left: the account's parts (need each reading's contributions in the series); R-982's point 4 (base res timing in the held-in-base, numbers, death and base
+   res lines; 10 and 11 are in); then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917: from the hex and the condition, Opus's groundwork A) and spikes saved. **For Report from Sentences:** take `lines.usual` in
+   the place of `similar` on a split's card; the gate's table is `cases.py gate --json`.
    **Report:** built on `round2-team-report-3` fbaf7b0: R-982's page share; each decision's sentence with a marking box
    behind `LINES_ON` (off until R-947's check and the gate, R-990; `#/report/<id>/lines` shows it). Lands at the checkpoint.
 4. **Opus:** groundwork while Fable's usage runs short (started 2 December, his word): `docs/opus/groundwork-round2.md`, the data
@@ -73,6 +71,7 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
   over the split's own collapse, a removal interrupted still a fault; a kill attempt on a job to kill is right on a
   backline monk, wrong on a frontliner with their monk there; the base res offset from 3 s on two agreeing returns; a
   cancelled res is counted, not named; an unexplained return (3 of 1,511) is "not recorded".
+- Sentences, the gate: the new sentences are shown for every kind, since none leans (a kind "holds" under 1 win point of lean); the endings where the call is the usual worse one ("Lost on the call and on execution").
 - Sentences, the times of the kinds he did not name (R-984): fall back after kills, up, 90 s; a push on their
   flagger 60 s; a trade with a split 60 s; with a runner away or players on the way, the answers as after kills (pit
   60 s, footmen 90 s, NPCs 60 s, a backup flag 60 s); up at the main fight, send more on our split 60 s, collapse or

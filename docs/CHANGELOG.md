@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, afternoon (Fable, Sentences lane): the gate; "a fair call, but no fault found" (`round2-sentences` fcb5cfb7)
+- `cases.py usual`: a result under the usual ends "A fair call, lost on execution." only where a death of the team's own in the window carries a fault, else "A fair call, but no fault found." (R-993); of 6,247 such results on round 1's plays, 4,030 have no fault found.
+- `cases.py gate` (R-956): by kind, no usual result leans on unseen matches (the largest +0.24 win points); in run again, the main fight and the answer to a split it is no nearer a team's result than the plain average of the call.
+- `usual_lines` records carry `foe`, `window`, `verdict`; `usual ... all` runs over every match (R-947's check); a split's account carries `lines.usual` at 60 s beside `similar`. No play can move. Not done: R-982's point 4, the Lord push with aggressiveness, spikes saved.
+
 ## 2026-12-02, night (Fable, Reading lane; documents only): R-992 to R-995 filed
 - R-992: the first-minute cap of Isle of Meditation's top obelisk is a decision of the opening, like the vine seed (amends R-937, R-936); built with step 9 after spec 3.8 is checked. R-993: "a fair call, but no fault found" where no fault is in the window (amends R-987; Sentences words it). R-994: Wounding Strike not checked, out of tier 1 (amends R-918). R-995: NPCs balled on Dervishes only.
 - DEFINITIONS (the errands, the worked examples, execution), HANDOFF (Open for Denning 2 answered; Reading's and Sentences' lists).
