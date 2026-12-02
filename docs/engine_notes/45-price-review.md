@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026: the fifth set built and its run started, not read (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026, after the fifth run, the last (its section near the end); the price waits on his word. Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -518,7 +518,7 @@ same as in the third run (0.3448). Gains are over the base, paired by match (* =
   The rule for the switch, set before the run: the widest that is not worse than the base clear of nought, whole and to 26:00, and keeps the last two
   minutes of (1). Twice now changes fitted together scored worse than apart, so the run decides, not the sum of the singles.
 
-## The fifth set (R-980, 2 December): built, tested as code, run 46888539663 started, NOT READ
+## The fifth set (R-980, 2 December): built, tested as code, run 46888539663 read (the next section)
 His word after the fourth run: one more run, the last, the base as the line and four options. Four variants more (`model._FIFTH`; 59 in all), no new
 column, no play moved. The base is refitted in the same run as `the tiebreak reached`.
 
@@ -539,7 +539,7 @@ column, no play moved. The base is refitted in the same run as `the tiebreak rea
 - Tested as code only, no result read from it. The blend on made-up data: two equally noisy readings of one truth get a weight of 0.48 to 0.49 and the
   log loss falls (0.718 to 0.644); the result mirrors exactly; a match the other price lacks keeps the candidate's mirrored chance. The whole path on 40
   matches for the five (the base, the three sets, the blend): every series written, the checks run, the blend comes out mirrored.
-- **A caution for the reading, seen in both tests.** A price that over-reacts gains from being pulled towards anything calmer: on made-up data a second
+- **A caution for the reading, seen in both tests (the run answered it: not so here, the next section).** A price that over-reacts gains from being pulled towards anything calmer: on made-up data a second
   price of pure noise still got a weight of 0.4. So a gain for the blend does not show that the stand-in knows something; it may be its calm alone
   (the blending look said the same). The reading sets the blend against the wide set shrunk towards even by the same weight (a scratch script on the
   run's series, no fit): if that does as well, the gain is had without a two-part price. On 40 matches the weights ran from 0 to 0.54 by group
@@ -548,8 +548,43 @@ column, no play moved. The base is refitted in the same run as `the tiebreak rea
 - Decided by Claude: the blend's weight is one figure for the whole match, not one by stage; its grid of 0.01; the names of the sets; "as it is" is not
   fitted again (the base is the line; its figures stand from the fourth run).
 
+## The fifth run (run 46888539663, 2 December; success; artifact `price-candidates`)
+Five candidates, mirrored (the blend is mirrored as built), the same 111,246 readings of 1,009 matches. The base came back the same a third time
+(0.3448). Gains are paired by match, over the base and over narrow's last two minutes (* = clear of nought; 90% range from drawing matches again); a
+scratch script on the artifact's series, no fit.
+
+| Option | Whole | To 26:00 | 26 to 28 | Over the base, whole | Over the base, to 26:00 | Over the base, 26 to 28 | Over narrow, 26 to 28 |
+|---|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3608 | 0.3328 | -0.0156* | -0.0147* | -0.0714* | -0.0869* |
+| **The base** | 0.3448 | 0.3461 | 0.2614 | | | | -0.0155* |
+| Narrow | 0.3449 | 0.3464 | 0.2458 | -0.0001 (-0.0005 to +0.0003) | -0.0003 (-0.0007 to -0.0000)* | +0.0155 (+0.0042 to +0.0291)* | |
+| Mid | 0.3443 | 0.3459 | 0.2411 | +0.0005 (-0.0009 to +0.0019) | +0.0002 (-0.0011 to +0.0015) | +0.0202 (+0.0034 to +0.0399)* | +0.0047 (-0.0061 to +0.0166) |
+| **Wide** | 0.3445 | 0.3461 | **0.2411** | +0.0003 (-0.0013 to +0.0019) | -0.0000 (-0.0015 to +0.0015) | +0.0202 (+0.0032 to +0.0400)* | +0.0047 (-0.0065 to +0.0168) |
+| Wide blended with the stand-in | **0.3422** | **0.3437** | 0.2477 | +0.0026 (-0.0007 to +0.0058) | +0.0024 (-0.0008 to +0.0056) | +0.0136 (-0.0106 to +0.0373) | -0.0019 (-0.0200 to +0.0158) |
+
+- **The blend's weight:** the stand-in's share by group left out 0.23 to 0.35 (0.28, 0.35, 0.33, 0.31, 0.23, 0.34, 0.26, 0.30, 0.30, 0.27): steady.
+  Over the wide set it gains +0.0023 whole (-0.0006 to +0.0051) and +0.0024 to 26:00 (-0.0004 to +0.0051), neither clear; in the last two minutes it
+  gives back -0.0066 (-0.0210 to +0.0062), not clear. By stage over the base: 0 to 5 min +0.0027*, 18 to 24 +0.0097 (-0.0009 to +0.0200), 24 to 26 +0.0057.
+- **The caution answered: the blend's gain is not calm alone.** The wide set shrunk towards even by the blend's own weights scores 0.3604 (worse by
+  0.0159*); given its own best shrink, chosen on nine groups, it takes a weight of 0.00 to 0.02 and gains nothing. So the stand-in adds something the
+  win model does not hold. The blend also jumps less: steps of 8+ points in 10 s on 5.4% of steps for the wide set's 8.5%, 18% of them undone for 25%.
+- **By stage over the base (the three sets):** the mid and wide sets gain at 18 to 24 (+0.0035, +0.0031, not clear; aggressiveness and the Lord's
+  health) and cost a little at 10 to 18 (-0.0017, -0.0018, not clear); narrow costs -0.0008* at 10 to 18. Wide against mid: level everywhere
+  (+0.0002 whole in mid's favour, 0.0000 in the last two minutes): no res left and a dead monk neither add nor cost.
+- **The late game, the wide set** (the base in brackets). A Lord damage lead of 1,000+ from 27:00: said 94.4, won 97.6, gap +3.2 (+4.9); with fewer
+  players alive said 90.0, won 92.4, +2.5 (+7.8). More players out to the end than the enemy, from 26:00: said 19.3, won 15.4, -3.9 (-3.5). A lead
+  out of reach from 26:00: said 95.5, won 98.3, +2.8 (+3.2). A boost that cannot be stopped: +0.8 (+2.1), its check mended. **The blend:** 92.6 for
+  97.6, +5.0; fewer alive 87.9 for 92.4, +4.6; more out to the end 19.6 for 15.4, -4.2; out of reach +3.3: the stand-in pulls the last minute back.
+- **R-980's rule applied.** Narrow: level whole, worse than the base to 26:00 by 0.0003, clear by a hair: it fails on the letter. Mid: not worse
+  whole or to 26:00, the last two minutes 0.2411 for narrow's 0.2458: passes. Wide: the same (0.0000 to 26:00, 0.2411): passes, and is wider. **Of
+  the three sets the rule picks the wide set.** The blend: not worse than the base anywhere clear of nought, and not told apart from narrow in the last
+  two minutes, so on the ranges it clears too; on the figures it does not keep narrow's last two minutes (0.2477 for 0.2458, and for the wide set's
+  0.2411), and its gain over the wide set is not clear of nought. Claude's reading: the rule's pick is **the wide set**; the blend is put to him as
+  the one open choice (a gain of about 0.002 that the test cannot yet tell from nought, calmer steps, a last minute a little worse, every figure
+  two-part).
+
 ## What follows
-1. Run 46888539663 read at the coordinator's go, by R-980's rule; his word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
+1. His word on the price: the wide set, or the wide set blended with the stand-in (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
    `cases.py`'s price, the plays compared with the run before; the worked examples, Time X and Time Y follow it (Sentences).
 2. The last minutes' view (R-977), on the round's list after the switch. The opening cap's fix with round 2's Phase B (R-969).
 3. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
