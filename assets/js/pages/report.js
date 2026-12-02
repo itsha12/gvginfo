@@ -108,11 +108,12 @@ export async function renderReport(view, [rid] = []) {
     const m = (judge || "").match(/^(?:([\d.]+) win points under the best answer \(([-+\d.]+) to ([-+\d.]+)\), )?(.*?)\.?$/);
     if (!m || !m[4]) return "";
     const [, gap, lo, hi, word] = m;
-    if (/^the answer the data favours/.test(word)) return `${team}'s answer was the best, by a clear margin.`;
-    if (/^against what the data favours/.test(word)) return `Clearly worse than the best${gap ? `: ${gap} WP under it (somewhere between ${lo} and ${hi})` : ""}.`;
-    if (/^no clear difference/.test(word)) return isBest ? "Best on average, but not by a margin the number of cases can confirm."
-      : `Too close to call${gap ? `: ${gap} WP under the best, but the likely gap runs from ${lo} to ${hi}, which takes in no difference at all` : ": the averages are too near each other, for the cases there are, to say one answer was better"}.`;
-    if (/^too few/.test(word)) return "Too few teams answered that way to say.";
+    // short sentences that say which it is (his word, 2 December): a clear better option than the guild's answer, or none
+    if (/^the answer the data favours/.test(word)) return `${team}'s answer was clearly the best.`;
+    if (/^against what the data favours/.test(word)) return `The best answer was clearly better than ${team}'s${gap ? `: ${gap} WP more (${lo} to ${hi})` : ""}.`;
+    if (/^no clear difference/.test(word)) return isBest ? `No clear better option. ${team}'s answer scored best, but within chance.`
+      : `No clear better option. ${gap ? `The best answer scored ${gap} WP more than ${team}'s, within chance (${lo} to ${hi}).` : `The answers scored within chance of each other.`}`;
+    if (/^too few/.test(word)) return `Too few teams answered as ${team} did to say.`;
     return cap(word) + ".";
   };
   // what other teams got in like spots (his point 5): the team's own answer's average change in win chance, the best answer when it is another,
