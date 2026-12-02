@@ -65,15 +65,21 @@ def strength_score(X):
     return (X["strength_gap"].fillna(0) * math.log(10) / 400).values
 
 
+# The win model of record is the candidate `RECORD` names (the wide set, R-981; defined with the candidates below): its inputs, its pairs, its given steps
+# and the strength gap in its pairs are what every fit uses (`_frame`, `corrections`, `steady_choice`, `_types`, `terms_for`), in this process and in a worker.
+# A candidate's fit (`_variant_fold`) sets `_JOB` and the `_JOB_*` values for its own fit, and they are then used as they stand (None = none).
+_JOB = False                 # a candidate of the price review is being fitted: the `_JOB_*` values hold, not the record's
+def _rec(key): return RECORD.get(key)
 _JOB_SETTINGS = None         # a candidate of the price review fitted with other settings than SETTINGS (finer curves)
 _JOB_STRENGTH = False        # a candidate of the price review that lets the strength gap into pairs (never a curve of its own: `_variant_setup`)
 _JOB_CUTS = None             # a candidate of the price review that gives the fit the steps of some inputs ({input: [cuts]}; `_CUTS` says why)
 def _types(use):
     """The fit's steps for each input in hand: the cuts a candidate gives (`_JOB_CUTS`), None for the fit's own (16 steps of equal count)."""
-    return [(_JOB_CUTS or {}).get(n) for n in use] if _JOB_CUTS else None
+    cuts = _JOB_CUTS if _JOB else _rec("cuts")
+    return [(cuts or {}).get(n) for n in use] if cuts else None
 def terms_for(n_matches, names=NAMES):
     """The variables the model may use at this many matches (strength is the baseline, not a term)."""
-    out = [n for n in names if (n != "strength_gap" or _JOB_STRENGTH) and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES})]
+    out = [n for n in names if (n != "strength_gap" or (_JOB_STRENGTH if _JOB else _rec("strength"))) and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES})]
     if n_matches < STAGES["build_variables"]: out = [n for n in out if n not in STATIC]
     return out
 
@@ -126,10 +132,14 @@ CAPS = os.path.join(MODEL_DIR, "cap_choices.json")
 CALIB = os.path.join(MODEL_DIR, "calibration.json")
 
 
-def corrections(raw=False):
-    """Denning's corrections; a cap_test becomes the cap the data chose (or nothing) unless raw."""
+def corrections(raw=False, record=True):
+    """Denning's corrections; a cap_test becomes the cap the data chose (or nothing) unless raw. They are carried to the win model of record first
+    (`_carried`: one that names an input the record replaced is carried to what stands for it, and the strength gap gets no curve of its own);
+    `record=False` gives them as written (a candidate carries them itself, `_variant_setup`)."""
     try: corr = json.load(open(CORR))["corrections"]
-    except (OSError, ValueError, KeyError): return []
+    except (OSError, ValueError, KeyError): corr = []
+    if record: corr = _carried(RECORD, corr)
+    if not corr: return []
     if raw: return corr
     try: chosen = json.load(open(CAPS))["choices"]
     except (OSError, ValueError, KeyError): chosen = {}
@@ -156,7 +166,8 @@ def _frame(ids, step=TRAIN_STEP, extra=()):
     for rid in ids:              # one table at a time and only the rows that train: the same rows, in the same order, as every table read whole
         rows += [r for r in match_table(rid, keep=False) if r["won"] is not None and r["t"] % step == 0]
     df = pd.DataFrame(rows); del rows
-    return df, df[NAMES + list(extra)].astype(float), df["won"].astype(int), df["match"]
+    cols = _cols(RECORD)
+    return df, df[cols + [n for n in extra if n not in cols]].astype(float), df["won"].astype(int), df["match"]
 
 
 def _candidate_fold(job):
@@ -177,10 +188,11 @@ def test_candidates(ids, base=None):
     corr = corrections()
     df, X, y, g = _frame(ids, extra=[n for n, _, _ in CANDIDATES])
     folds = list(GroupKFold(n_splits=min(6, g.nunique())).split(X, y, g))
-    names = ([] if base is not None else [None]) + [n for n, _, _ in CANDIDATES if n in X]
+    rec = _cols(RECORD)
+    names = ([] if base is not None else [None]) + [n for n, _, _ in CANDIDATES if n in X and n not in rec]
     jobs, keys = [], []
     for n in names:
-        cols = NAMES + ([n] if n else [])
+        cols = rec + ([n] if n else [])
         for i, (tr, te) in enumerate(folds):
             jobs.append((X[cols].iloc[tr], y.iloc[tr], X[cols].iloc[te], corr, g.iloc[tr].nunique())); keys.append((n, i))
     res = parallel.run(_candidate_fold, jobs)
@@ -202,12 +214,18 @@ def _say_once(msg):
 
 
 _JOB_PAIRS = None            # the pairs of the fit in hand, where a job names them (a candidate of the price review: `_variant_fold`)
-def steady_choice():
-    """The pairs that passed on both halves of the matches ([[a, b], ...]), or None where no choice has been made yet."""
-    if _JOB_PAIRS is not None: return [tuple(p) for p in _JOB_PAIRS]
+def steady_choice(record=True):
+    """The pairs of a fit: those that passed on both halves of the matches ([[a, b], ...]; None where no choice has been made yet), then the pairs the win
+    model of record names, each carried to what stands for an input the record replaced (as `_variant_setup` does for a candidate). `record=False`: the
+    chosen pairs alone, as written. A candidate's fit gives its own (`_JOB_PAIRS`)."""
+    if _JOB and _JOB_PAIRS is not None: return [tuple(p) for p in _JOB_PAIRS]
     try: ch = json.load(open(CAPS)).get("steady_pairs")
-    except (OSError, ValueError): return None
-    return None if ch is None else [tuple(p) for p in ch["pairs"]]
+    except (OSError, ValueError): ch = None
+    chosen = None if ch is None else [tuple(p) for p in ch["pairs"]]
+    if _JOB or not record: return chosen
+    as_ = _rec("as") or {}
+    if chosen is None and not _rec("pairs"): return None
+    return [tuple(q) for p in list(chosen or []) + list(_rec("pairs") or []) for q in itertools.product(*[as_.get(t, [t]) for t in p])]
 
 
 def _screen(X, y, use, barred, mains_out=(), top=None):
@@ -230,7 +248,7 @@ def _screen(X, y, use, barred, mains_out=(), top=None):
 def _steady(X, y, g, corr, half_of):
     """2.13 on one frame: the pairs in the top SCREEN_TOP of both halves of its matches. `half_of`: match id -> 0 or 1."""
     drop = {c["term"] for c in corr if c["kind"] == "drop"}
-    use = [n for n in terms_for(g.nunique(), list(X.columns)) if n not in drop]
+    use = [n for n in terms_for(g.nunique(), list(X.columns)) if n not in drop and n != "strength_gap"]      # the strength gap enters the pairs the record names, and no pair is screened for it
     barred = {tuple(sorted(t)) for t in _excluded(corr, use) if len(t) == 2}
     h = g.map(half_of).values
     tops = [_screen(X[h == k], y[h == k], use, barred, _excluded(corr, use, pairs=False)) for k in (0, 1)]
@@ -257,7 +275,7 @@ def _ebm(corr, names, n_matches):
     from interpret.glassbox import ExplainableBoostingClassifier as EBM
     drop = {c["term"] for c in corr if c["kind"] == "drop"}
     use = [n for n in terms_for(n_matches, names) if n not in drop]
-    kw = dict(SETTINGS, **(_JOB_SETTINGS or {}), interactions=8 if n_matches >= STAGES["interactions"] else 0)
+    kw = dict(SETTINGS, **((_JOB_SETTINGS if _JOB else _rec("settings")) or {}), interactions=8 if n_matches >= STAGES["interactions"] else 0)
     if _types(use): kw["feature_types"] = _types(use)
     steady = steady_choice() if kw["interactions"] else None
     if steady is not None:      # 2.13: only the pairs that passed on both halves of the matches, the same in every fit of the run
@@ -310,7 +328,7 @@ def _fit(X, y, corr, n_matches):
     missing = [p for p in forced if p not in chosen and p[::-1] not in chosen and all(x in use for x in p)]
     if missing:     # Denning asked for these pairs: refit with the chosen pairs plus his
         from interpret.glassbox import ExplainableBoostingClassifier as EBM
-        kw = dict(SETTINGS, **(_JOB_SETTINGS or {})); kw["interactions"] = [tuple(use.index(x) for x in p) for p in chosen + missing]
+        kw = dict(SETTINGS, **((_JOB_SETTINGS if _JOB else _rec("settings")) or {})); kw["interactions"] = [tuple(use.index(x) for x in p) for p in chosen + missing]
         if _types(use): kw["feature_types"] = _types(use)
         mains = [t for t in _excluded(corr, use, pairs=False)]
         if mains: kw["exclude"] = mains
@@ -337,7 +355,7 @@ def _validate_fold(job):
     out = {}
     m1, use = _fit(Xtr, ytr, corr, n_tr); out["glass box"] = _predict(m1, use, Xte)
     if corr:
-        m0, use0 = _fit(Xtr, ytr, [], n_tr); out["glass box without corrections"] = _predict(m0, use0, Xte)
+        m0, use0 = _fit(Xtr, ytr, _carried(RECORD, []), n_tr); out["glass box without corrections"] = _predict(m0, use0, Xte)
     bb = HistGradientBoostingClassifier(max_iter=200, random_state=7).fit(Xtr.fillna(-999), ytr)
     out["black box"] = bb.predict_proba(Xte.fillna(-999))[:, 1]
     return out
@@ -1157,6 +1175,7 @@ _S4 = dict(_SET4)
 _NARROW = _on(_BASE, _S4["the tiebreak on aggressiveness"], _S3["a boost that cannot be stopped"])
 _MID = _on(_NARROW, _S4["the main fight on the enemy half"], _A["counts smoothed"], _S4["NPCs killed late"], _S4["aggressiveness and the Lord's health"])
 _WIDE = _on(_MID, _S4["an enemy dead with no res left"], _A["a dead monk"])
+RECORD = _WIDE               # the win model of record (R-981, "Go with wide"): every fit that is not a candidate's is this one
 _FIFTH = (("the narrow set", _NARROW), ("the mid set", _MID), ("the wide set", _WIDE), ("the wide set blended with the stand-in", dict(_WIDE, blend="the stand-in")))
 VARIANTS = (
     ("as it is", {}),
@@ -1169,10 +1188,16 @@ VARIANTS = (
 ) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH + _FIFTH
 
 
-def _variant_setup(spec, corr, steady):
-    """A candidate's columns, corrections and pairs: every correction and chosen pair that names a replaced input is carried to what stands for it."""
+def _cols(spec):
+    """A candidate's columns: the win model's inputs less those it replaces, what stands for them, then what it adds."""
     as_ = spec.get("as") or {}
-    cols = [n for n in NAMES if n not in as_] + [x for v in as_.values() for x in v] + list(spec.get("add") or [])
+    return [n for n in NAMES if n not in as_] + [x for v in as_.values() for x in v] + list(spec.get("add") or [])
+
+
+def _carried(spec, corr):
+    """Corrections carried to a candidate: one that names a replaced input goes to what stands for it; where the strength gap enters pairs it gets no curve
+    of its own (it is the constant part)."""
+    as_ = spec.get("as") or {}
     if spec.get("strength"): corr = list(corr) + [{"term": "strength_gap", "kind": "main_drop", "reason": "the strength gap is the constant part: it enters pairs only"}]
     cc = []
     for c in corr:
@@ -1180,6 +1205,13 @@ def _variant_setup(spec, corr, steady):
             d = dict(c, term=" & ".join(combo))
             if "with" in d: d["with"] = [x for w in d["with"] for x in as_.get(w, [w])]
             cc.append(d)
+    return cc
+
+
+def _variant_setup(spec, corr, steady):
+    """A candidate's columns, corrections and pairs: every correction and chosen pair that names a replaced input is carried to what stands for it."""
+    as_ = spec.get("as") or {}
+    cols, cc = _cols(spec), _carried(spec, corr)
     pairs = None
     if steady is not None or spec.get("pairs"):
         pairs = [list(q) for p in (steady or []) for q in itertools.product(*[as_.get(t, [t]) for t in p])] + [list(q) for p in spec.get("pairs") or [] for q in itertools.product(*[as_.get(t, [t]) for t in p])]
@@ -1189,13 +1221,13 @@ def _variant_setup(spec, corr, steady):
 def _variant_fold(job):
     """One held-out fit of one candidate, and its chance for every row of the group left out. Top level for parallel.py."""
     import pandas as pd
-    global _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS
+    global _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS
     cols, Xtr, ytr, Xte, corr, n_tr, pairs, strength, settings, cuts = job
-    _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = pairs, strength, settings, cuts
+    _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = True, pairs, strength, settings, cuts
     try:
         m, use = _fit(pd.DataFrame(Xtr, columns=cols), pd.Series(ytr), corr, n_tr)
         return 100 * _predict(m, use, pd.DataFrame(Xte, columns=cols))
-    finally: _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = None, False, None, None
+    finally: _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = False, None, False, None, None
 
 
 BLEND_STEP = 0.01            # the blend's weight is looked for on this grid, 0 (the candidate alone) to 1 (the other price alone)
@@ -1254,7 +1286,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         meta += [(k, r["team"], r["t"], -1 if r["won"] is None else int(r["won"])) for r in tab]
     X = np.vstack(X); mk = np.array([m[0] for m in meta]); mt = np.array([m[2] for m in meta]); mw = np.array([m[3] for m in meta])
     fold = np.array([cache.fold_of(r) for r in ids])[mk]
-    corr, steady = corrections(), steady_choice()
+    corr, steady = corrections(record=False), steady_choice(record=False)
     todo = []
     for name, spec in VARIANTS:
         if only and name not in only: continue
