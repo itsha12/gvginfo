@@ -139,6 +139,65 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   wait, in the lists file; a defence left unused is judged on how long its chance stood, the same cut-off as a late one.
 - Not built: the snares on a pusher who chases (step 13); a chance that closes for a second and opens again is two rows (1:36 and 1:38 above).
 
+## Step 4: escapes from a collapse (`execution.escapes`; the specification's 3.4; R-909; 2026-12-02)
+- What it is. A record beside the plays (`flag_cost[rid].escapes`), `flag_saves`' reading on a new unit: each player of a split, over the play in
+  which his split is collapsed on (the split's own play whose answer is "collapsed on" or "met by a full collapse": from the collapse being told,
+  R-508, to the end of that stretch of the split). No new cut-off (R-465): the span is the play's, the chances are `flag_saves`' own (an interrupt
+  ready, in range and in time; a removal ready with its caster free; late by R-941's 1.5 times the usual wait), a death is fed within `SAVE_DEATH_S`.
+- The rows: (a) `not interrupted`, a snare begun on him that landed with an interrupt of his team ready (a fault); (b) `slowed`, every stretch he was
+  Crippled or under a slowing hex, the removal that took it, who had one ready and free, how late it came (a fault where a chance was there and none
+  took it, or it came late); (c) `slowed` with `archer`: Crippled by an archer's Pin Down while leaving, said from the outcome, no dodge. The mirror:
+  `snare landed` and `interrupt landed` are the defenders' good play; `interrupted` and `removed` the split's. Each row: `play`, `collapse` (its
+  span), `full`, `came` (the defenders' play of the same stretch), `split`, `cost_s` (seconds of his escape), `died`. No knockdowns and no prot ahead
+  (the specification names neither for an escape). `execution.py escapes <report id> [m:ss]` says them (`say_escape`).
+- How it is built. `flag_saves`' per-run reading is moved, unchanged, into `_slow_rows(E, a, tm, t0, t1, row, ...)`, which both readings call (one
+  reading, two units). Each execution record names the rows inside its play (`escapes`: `own`, `their`). A split play whose player the replay cannot
+  name stops the reading (R-460).
+- With it, in both readings: a chance now says the removal its holder began on the slowed player and had interrupted (`chances[i].stopped`:
+  [skill, seconds in, by whom]). Before, the 8 Monk of the example read "had Dismiss Condition ready and no removal took it" with his own Dismiss
+  Condition interrupted by Hammer Bash unsaid. The side is not changed by it (no new rule); three rows of `flag_saves` gain the key.
+- The development set (82 matches): 257 collapse plays; 452 rows on 203 players of 139 of them, in 48 matches. Faults 87 (a snare not interrupted
+  12; slowed with a removal ready and none taken 42, 21 more from an archer's Pin Down; a late removal 12), 15 of them with his death inside 10 s,
+  268 s of escape in the slowed ones. Context 177 (69 an archer's Pin Down). Good 41. The defenders' good play 147 (80 snares, 67 interrupts landed).
+- Checks: no play reads it; against the run before no play differs (6,936 the same), no other record differs but the three `flag_saves` rows; 323
+  Classic rows pass, the review key's other counts the same.
+- First example for his eye: Men v RACK (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map), RACK's split collapsed on by Men's
+  Hammer A and Ranger 18:48 to 19:08. At 18:53 Men's Ranger's Pin Down on RACK's 8 Monk is not interrupted with RACK's Ranger's Savage Shot ready and
+  in range; he is Crippled 6.9 s from 18:54 with his own Dismiss Condition ready, begins it 3.2 s in and has it interrupted by Hammer A's Hammer
+  Bash (18:57); he dies inside 10 s. Men's entry for the same seconds: the snare landed, two interrupts landed.
+- Decided by Claude (his to overrule): the span is the split's own play (a full collapse from its turn, so the seconds the team is still on its way
+  are inside it); an interrupted removal is said with the chance and leaves the fault standing.
+- Not built: the path of the escape and half-running (R-909, R-924: given no round); the speed and escape skills kept for the escape (step 13).
+
+## Step 5: target choice on the split, NPCs among the targets, NPC damage against the job (`execution.split_targets`; 3.4; R-909, R-702, R-709; 2026-12-02)
+- What it is. One row for each play of a split, the split's own and its defenders' (`flag_cost[rid].split_targets`; each execution record holds its
+  row's place, `targets`). No play reads it. `execution.py targets <report id> [m:ss]` says them (`say_targets`). Three parts:
+  - `attempts`: each kill attempt the play's team made on an enemy the play met, inside the play, against the play's job (`objective`), attempt by
+    attempt where `dmg_on_front` reads the whole play. On a job to kill, `right` where the target is a backline monk (R-702: "killing, monks over
+    warriors") and `wrong` where he stood in their frontline while a backline monk of theirs was among the enemy the play met (the catalogue's
+    "frontline over monks when trying to kill"). An attempt on their midline, or on a frontliner with no monk there, is neither. On a job to hold or
+    survive, or one that gives no right target (NPCs to take), `right` is None.
+  - `npcs` (the split's own play): every enemy NPC its players damaged, in the order the damage went in, by kind (archer, knight, Bodyguard, Guild
+    Lord, footman; "no kind" where gvg.report gives none), with the damage (hits and degen; the Lord's from gvg.report's Lord record, R-632), who
+    dealt it and the NPC's death inside the play. No verdict on the order until he rules one.
+  - `npc_taken` (the split's own play on a job to hold, survive or keep defenders busy): their NPCs' damage on its players by kind and by player, and
+    each of them who died inside the play with NPC damage on him in the `SAVE_DEATH_S` before: the amount, and its share of the hits on him in those
+    seconds. A fault where it fed a death (the specification's words); no cut-off on the amount (R-465), so the amount is said with it.
+- The development set: 2,907 rows (1,328 the split's, 1,579 the defenders'; 927 on a job to kill, 1,240 to hold, 740 with no right target). On a job
+  to kill, the split's 227 attempts: 91 right, 30 wrong, 106 neither; the defenders' 149: 48 right, 25 wrong, 76 neither. 818 attempts fall in plays
+  whose job gives no kill to choose. NPCs damaged in 671 rows; the first NPC hit: an archer 208, a knight 128, a footman 126, the Guild Lord 83, one
+  with no kind 81, the Bodyguard 45. Jobs to hold: 507 rows, NPC damage taken in 260, a death fed in 38.
+- Checks: against the run before no play differs (6,936 the same) and no other record differs; 323 Classic rows pass, the other counts the same.
+- Examples for his eye. hdm v One (https://gvg.report/report/2bd43b13-b0d7-5fe4-ab0c-32897209152f#map) 15:06 to 15:26: One's Paragon 1, alone on
+  hdm's Lord with the job to hold two defenders, takes 311 from the Guild Lord, the Bodyguard and a knight and dies at 15:23, 255 of it in the 10 s
+  before, 83% of the hits on him. BcS v hook (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map) 17:09: hook, turned on BcS's
+  split of Dervish, Prot and Mesmer with the job to kill it, makes its one kill attempt on the Dervish (frontline) with the Prot there: read wrong,
+  and it killed.
+- Decided by Claude (his to overrule): `wrong` needs a backline monk of theirs among the enemy the play met; the midline is neither right nor wrong;
+  NPCs are listed on every play of the split's own, whatever its job (the job is in the row); any NPC damage in the 10 s before a death feeds it,
+  with its amount and share said (2 of damage, 1%, is a fault by these words: for his eye at the marking, not answered with a cut-off here).
+- Not built: NPCs balled (step 6); how fast NPCs fell (step 13).
+
 ## Step 12: the base res at the match's own second (`execution.res_offset`; R-907, R-940; 2026-12-02)
 - What it is. In some matches the stored clock runs ahead of the game's own two-minute clock, so the dead come back some seconds before the
   stored 2:00, 4:00 and so on. Every reading of the base res (the base res plays, caught out, left before the res, held in base to the res, the
