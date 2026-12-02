@@ -90,7 +90,7 @@ again in even games (strength gap under 100) to tell a fault of the input from a
    and the late gaps on players alive (+7 to +9), time down (+8) and a Lord damage lead by the weaker team (+18) are this one fault.
    Men v Crew 51683de9, 12:25 to 24:50: Men (505 stronger) 170 morale behind with the stand lost, said 54% on average, lost.
    Candidates: `strength with the clock` (the pair strength gap and minute), `strength with the field` (strength gap with morale, players
-   alive, knights, the stand). The strength gap gets no curve of its own: its level at 0:00 stays the constant part. Waits on his word (R-946).
+   alive, knights, the stand, the fight state). The strength gap gets no curve of its own: its level at 0:00 stays the constant part. Waits on his word (R-946).
 2. **The tiebreak in the last minute** (both prices). A Lord damage lead of 1,000+ from 27:00, strength gap under 250: said 80.5, won 97.6
    (+17.1, +11.6 to +22.2; 60 matches); with fewer players alive said 58.8, won 92.4 (+33.6; 20). 24:00 to 27:00 is not shown (+5.6, +8.2).
    Nothing tells the model the match ends: players alive and the fight count at 27:30 as at minute 10. hdm v HC 524ee2e7, 27:00: hdm 7,973
@@ -147,7 +147,8 @@ The audit's (each against the fault of the same number above): `strength with th
 variant lets the strength gap into the pairs named and gives it no curve), `the tiebreak's clock` (2; `lord_catchup`, with players alive),
 `the monks' energy` (3; `monk_energy_diff`, blank where a team has no monk alive), `the boost's gain` (4; `boost_gain`), `held in its base`
 (5; `turtle_diff`), `counts smoothed` (6; four `_smooth` columns made in `features.table` from the rows before), `finer curves` (7; the
-fit's `max_bins` 32), `a full pit` (8), `NPCs by the clock`, `a dead monk` (`monks_alive_diff`), and `all together` (every input and pair
+fit's `max_bins` 32), `a full pit` (8), `NPCs by the clock` (knights, archers and the Bodyguard each with minute: his point that an NPC taken at
+minute 2 is priced as one taken at minute 20; by stage the team a knight up is +3.4, +1.3, +5.8 and two up +1.4, +1.9, +3.8, the last clear), `a dead monk` (`monks_alive_diff`), and `all together` (every input and pair
 of the first five and of the audit, rows after 28:00 cut; not the finer curves).
 - Tested here, as code only: the new columns on Men v HC (each mirrors at every reading) and on the 102 stored matches outside the 1,009
   (none fails, all have energy); `checks` on the stored tables (the four new checks; every earlier figure the same to the decimal); the whole
