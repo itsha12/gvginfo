@@ -682,6 +682,31 @@ index pointing here. Read the section for a reading before changing it, and keep
   9 to 20 points off its like spots' (they do not stand round it): `Scenario` and `LikeSpots` carry the chance as one variable among many. Not built:
   the sentences themselves in `cases.py` (they wait on his word on the examples); like spots level at the start as a gate on a card.
 
+- **R-962's form at his times; like spots with the chance weighted more (R-984 to R-988; 2 December 2026, night; `cases.py usual`, `level`).**
+  His answers to the five questions are filed (R-984 the time of each kind, R-985 Time Y 20 s, R-986 the end of an exchange, R-987 the examples
+  right, R-988 the usual result given and the gap not said). *Built:* `his_time` (FAMILY_TIMES, CALL_TIMES, SCEN_TIMES: his times; a flag run
+  answered has none, it is read at the end of its exchange; "stay and kill" and "stay and fight" have none either and are read at the time of
+  the best other answer, each other answer at its own). `exchange_end`: the last runner in or stopped, `boost_after` a fact beside it; read at
+  the first every-30-s record at or after the end (on round 1's plays, the 15 s read: 143 exchanges with both flags in and 151 with their runner
+  stopped and ours in end past the 180 s the record holds and are not read). `usual_sentence` writes a decision's sentence from `example_facts`:
+  the guild's call, what it got in its parts and on the chance at the time, the usual for the same call, the best other answer only (R-982, 5),
+  whether the two stand apart (their 90% ranges do not touch) and how the guild's result stands to the usual (inside the usual's range or within
+  1 point: "about the usual"), then the deaths of either team in the window with the faults of the stored report; "a result worse than usual with
+  no fault of X's found" where its result is under the usual and no death of its own carries a fault. `usual_lines(X, reports, rids)` gives every
+  decision of a match its record (`line` and the facts); `cases.py usual <plays> <reports | -> [f1 | id ...]` prints them. Run on round 1's plays
+  and the wide set's series for MBP v Crew, BcS v Book, One v Crew and f1 (465 lines); a sample of every 25th case of each family writes with no
+  failure. *The weight* (`cases.py level`; CHANCE_WEIGHT 3, Claude's): the chance of winning at the call counts three times a variable where a
+  usual result's like spots are found (`Scenario(chance_weight=)`, `LikeSpots(weight=)`; the cards' and the tests' like spots are as they were).
+  How far a spot's own chance lies from its same-call like spots' mean, the middle spot, at weight 0 / 3 / 8, and how much further the like spots
+  then stand on the other variables at 3: a flag run answered 21.9 / 6.6 / 3.1 points (7% further); run again 23.2 / 5.4 / 1.5 (11%); their boost
+  5.1 / 2.0 / 0.7 (9%); numbers 7.8 / 2.9 / 1.3 (6%); the main fight 16.1 / 6.2 / 3.4 (6%); a split 20.4 / 7.9 / 4.5 (6%); the base res 3.0 /
+  1.6 / 0.7 (8%); a flag in hand 26.3 / 22.5 / 20.9 (it does not close: 192 spots, few of each call). *Not built, and whose:* the base res at
+  30 s (its plays hold 60, 90 and 180 s: read at 60 s and said so, HELD_TIMES; Reading's record); the result at the exact second an exchange
+  ends (Reading's); the lines on the page (Report: `cases.usual_lines`); a death's line at 20 s (the death lines are `execution.py`'s and the
+  exporter's `chance`: Reading and Report); the accounts' own "similar spots" line still reads 180 s (the page reads it by name: changed with
+  Report, once). *Checked:* no play can move (cases.py builds none; `Scenario` and `LikeSpots` are unchanged at their defaults, and no other
+  module calls `exchange_end`); the development set and `review.py score` were not run in this session (no replays in the worktree).
+
 - **The account sentences made clearer (his 13 points on the match report, 2 December 2026; words only: no play, figure or reading changed).** In
   `cases.py`, the accounts of a split, a push on a flagger and the opening (`split_account`, `push_account`, `_answer_words`, `_followed_words`).
   By the Report lane's map the page does points 1, 2, 4 to 8 and the rows of 3, from sentences left in their form; `cases.py` does: 3 no base res

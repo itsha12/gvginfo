@@ -1935,7 +1935,7 @@ def _usual_words(u):
     fl = u.get("flag lead change")
     flag = "" if fl is None else ", the flag lead level" if abs(fl) < 0.05 else f", {'gaining' if fl > 0 else 'giving up'} {abs(fl):.1f} flags of lead"
     r = u["win_points_range"]
-    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {_pts(u['win_points'])} win point{'' if round(abs(u['win_points'])) == 1 else 's'} ({r[0]:+.1f} to {r[1]:+.1f})"
+    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {u['win_points']:+.0f} win point{'' if round(abs(u['win_points'])) == 1 else 's'} ({r[0]:+.1f} to {r[1]:+.1f})"
 
 
 def usual_sentence(f):
@@ -1972,7 +1972,7 @@ def usual_sentence(f):
     D = f.get("deaths")
     if D is not None:
         said = [f"{d['team']}'s {d['who']} dies{' to a spike' if d.get('spike') else ''} at {cl(int(d['t']))}" + (f" (faults: {', '.join(d['missed'])})" if d.get("missed") else " (no fault found)") for d in D if not d.get("pact")]
-        if not said: L.append("Nobody died in the window, so no fault is found in a death.")
+        if not said: L.append("Nobody died in the window.")
         else: L.append("Deaths in the window and their faults: " + "; ".join(said) + ".")
         if ok(u) and not same and gap < 0 and not any(d["team"] == us and d.get("missed") for d in D): L.append(f"A result worse than usual with no fault of {us}'s found.")
     return " ".join(L)
