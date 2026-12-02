@@ -143,7 +143,7 @@ counts it. Fetching starts now; training happens at a checkpoint, in the Train b
 marks on its five reports are still to come, R-938, and go into round 3's list).
 
 **Round 2: execution on the split and on flag runs, the team report, the price** (R-908 to R-912, R-914 to R-918,
-R-921 to R-924, R-952, R-981 to R-990). The specification is `docs/opus/execution-round2-draft.md` (Phase A; the
+R-921 to R-924, R-952, R-981 to R-991). The specification is `docs/opus/execution-round2-draft.md` (Phase A; the
 lists approved as six groups, R-921); the order of Phase B is its section 6.
 - **Reading, done** (on `round2-reading`; notes 44 round 2): step 0, the checks of the data; 1, saving a flag run;
   2, the main fight of 6 v 6 or fewer while a split is out (R-914); 3, the runner pushed and his speed skills; 4,
@@ -151,13 +151,13 @@ lists approved as six groups, R-921); the order of Phase B is its section 6.
   match's own second (R-907); 13b, what became of each death. With them: instant skills' uses read (a check); the
   second runner who stops short of his spawn (R-960, which mends the two RACK Classic rows); the five matches whose
   clock cannot be trusted left out (R-989).
-- **Reading, to do, in this order:** R-947's check (do the faults found explain the gap between a team's result and
+- **Reading, to do, in this order, then the checkpoint (R-991):** R-947's check (do the faults found explain the gap between a team's result and
   the usual one, by kind of moment; which faults carry most; the largest moments with no fault found, for the
   checkpoint), reading `cases.py usual` from `round2-sentences`; 13a, a snare ready and unused; 7, a play's figures
   (tier 3); 8, the setups of a failed spike (tier 1); 9 with 10, the vine seed and the obelisk (on Opus's 3.8, once
-  Fable has checked it) and the way the flag is run; 6, NPCs balled; 11, healing NPCs; the rest of 13 (the split's
-  speed and escape skills kept for its escape, how fast NPCs fell, when a split left and the chase), moved to round 3
-  if not done by the checkpoint (R-916). With them: a cap with no player given a team (R-969); the obelisk's caps read
+  Fable has checked it) and the way the flag is run; 6, NPCs balled; 11, healing NPCs. The rest of 13 (the split's
+  speed and escape skills kept for its escape, how fast NPCs fell, when a split left and the chase) is round 3's
+  (R-991, under R-916). With them: a cap with no player given a team (R-969); the obelisk's caps read
   2 to 3 s early (R-970); no vine seed in the win model (R-971); the records Sentences reads: the result at the exact
   second a flag exchange ends (R-986), the base res play's record at 30 s, a death's chance 20 s on (R-985), the
   opening's two rewordings.
@@ -187,7 +187,7 @@ weights and limit (R-945; R-988 gives a usual result where like spots do not sta
 where "no like spots" is said); the ledger in full (R-948); the cards and the advice list written once, from those
 (R-959); the split spots read again (R-953); the numbers moments, a team held in its base and the boost as execution
 events with their own time (R-957; only a death's is set, R-985); the round 2 readings not done by its checkpoint
-(R-916); his marks on round 1's and round 2's reports into the review key, cards and rows written once.
+(R-916): the rest of step 13 (R-991); his marks on round 1's and round 2's reports into the review key, cards and rows written once.
 
 **Round 4: the reading of the game plan, and the decision to split at all** (R-955). Which plan each team is on
 (fight at main, the split game, a turtle, the play for 28:00) and when it changes, built on the small set after
@@ -269,11 +269,11 @@ its usual result printable, which waits on the gate (R-956). **Faults:** its fau
 | A push on a flagger | read; account (round 1) | deaths; the runner pushed (step 3) | the two rows above | flag seconds, deaths | in the report | Claude's (60 s) | no | waits gate | built; waits R-947 |
 | Splits and their answer | read; account and trade line (round 1) | deaths; target choice (step 5); escapes (step 4) | the answer and the collapse: read as decisions | NPCs, kills, flags | in the report | his (60 s) | yes | waits gate | built; waits R-947 |
 | Split: target choice by attempt, NPCs among them | n/a | read (step 5) | the defenders' targets on it, the same way | NPCs, kills | round 2, built | not set | n/a | n/a | n/a |
-| A split or a push: how fast NPCs fell against what its bars usually take (`npcpower`, R-433) | n/a | not read | the defender keeping them up | NPCs | round 2, step 13, last (R-916) | not set | n/a | n/a | n/a |
+| A split or a push: how fast NPCs fell against what its bars usually take (`npcpower`, R-433) | n/a | not read | the defender keeping them up | NPCs | round 3 (R-991) | not set | n/a | n/a | n/a |
 | Split: NPC damage taken against the job | n/a | read (step 5) | n/a | deaths, the job | round 2, built | not set | n/a | n/a | n/a |
 | Split: NPCs balled for a Dervish or warrior | n/a | not read | n/a | NPCs | round 2, step 6 | not set | n/a | n/a | n/a |
-| Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | read (step 4) | the collapse: its snares landed (good play); a snare ready and unused while he got away | deaths | round 2, built; the collapse's missed snare step 13a; the split's speed and escape skills kept for the escape, step 13, last (R-916) | not set | n/a | n/a | n/a |
-| Split: when it left (the seconds from the defenders turning for it to its leaving) | n/a | not read | defenders chasing a split that has left: their seconds away from their main fight | deaths, player-seconds | round 2, step 13, last (R-916) | not set | n/a | n/a | n/a |
+| Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | read (step 4) | the collapse: its snares landed (good play); a snare ready and unused while he got away | deaths | round 2, built; the collapse's missed snare step 13a; the split's speed and escape skills kept for the escape, round 3 (R-991) | not set | n/a | n/a | n/a |
+| Split: when it left (the seconds from the defenders turning for it to its leaving) | n/a | not read | defenders chasing a split that has left: their seconds away from their main fight | deaths, player-seconds | round 3 (R-991) | not set | n/a | n/a | n/a |
 | Split: the escape's path; half-running back | n/a | not read | n/a | | not for now (R-909; asked 2026-11-30 and given no round, R-924) | n/a | n/a | n/a | n/a |
 | Healing NPCs and the team | n/a | one figure a team | their heals on an NPC stopped | NPCs, Lord health | round 2, step 11 (What waits 9) | not set | n/a | n/a | n/a |
 | The main fight while a split is out | read | read at 6 v 6 or fewer (step 2, R-914) | the one row reads both teams | kills | round 2, built; its sentences round 2 | his (60 to 90 s) | yes | waits gate | built; waits R-947 |

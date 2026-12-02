@@ -2,6 +2,10 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Opus, documents only): R-991 filed; his marking list in the handoff
+- R-991 ("yes, let's stop after step 11 to bring the checkpoint forward."): Reading's order to the checkpoint is R-947's check, 13a, 7, 8, 10 with 9, 6, 11; the rest of step 13 is round 3's (under R-916). PLAN 8 and 12 and HANDOFF to match.
+- HANDOFF "Open for Denning" 1: his marking list for later (round 1's five reports; steps 12, 13b, 4 and 5's moments with their links; Reading's two questions: a frontliner as the target of a collapse on a split, R-702, and the NPC damage that makes a death "fed by NPCs").
+
 ## 2026-12-02, night (Opus, Report lane): the team report on `round2-team-report-3` fbaf7b0
 - Branch from `round2-team-report` with main's pages; the exporter's round 2 code (5d7630c9: two-minute tallies, execution entries), kept off main by 4a183e9e, put back on main's exporter.
 - R-982: the page's share was on main already (d8f3be45, 683ee263, 22a6e722); point 6 finished (a push's answer in bold). Sentences': point 4's base res words in the held, numbers, death and base res lines, 10 ("reaches at X"), 11 ("is defended by", "flagging on").
