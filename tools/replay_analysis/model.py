@@ -1177,6 +1177,26 @@ _MID = _on(_NARROW, _S4["the main fight on the enemy half"], _A["counts smoothed
 _WIDE = _on(_MID, _S4["an enemy dead with no res left"], _A["a dead monk"])
 RECORD = _WIDE               # the win model of record (R-981, "Go with wide"): every fit that is not a candidate's is this one
 _FIFTH = (("the narrow set", _NARROW), ("the mid set", _MID), ("the wide set", _WIDE), ("the wide set blended with the stand-in", dict(_WIDE, blend="the stand-in")))
+# The sixth set (2026-12-02, R-996 and R-997; notes 45 "The blind spots"): the four blind spots Opus's look at R-947's moments found, each ALONE on the
+# record (the wide set, refitted in the same run as the line), then together. What the clock makes certain: the numbers as they will stand after the base
+# res (with players alive read beside the seconds to it, in steps near the res), morale with a boost no flag can stop already in it (in morale's place,
+# and beside it). A Lord kill under way: the Lord's health given its own steps (both readings of it are in the record and carried little: the fit joins
+# a rare low value to its neighbour, `_CUTS`), and his point, the Lord under threat read from position (the seconds he has left with the damage dealers at
+# him, the seconds his defenders need, the monks with the attackers, read beside each other and beside the guard). The steps are Claude's.
+_CUTS.update({"alive_after_res_diff": _mid(list(range(-3, 4))), "lord_kill_s_diff": [-100.0, -75.0, -45.0, -22.5, -7.5, 7.5, 22.5, 45.0, 75.0, 100.0],
+              "lord_help_s_diff": [-60.0, -30.0, -15.0, -5.0, 5.0, 15.0, 30.0, 60.0], "lord_att_monks_diff": _mid(list(range(-3, 4)))})
+_HP_STEPS = [-0.9, -0.7, -0.5, -0.3, -0.15, -0.05, 0.05, 0.15, 0.3, 0.5, 0.7, 0.9]
+_BLIND = (
+    ("the numbers after the res", {"add": ["alive_after_res_diff"], "pairs": [["alive_diff", "res_in"]], "cuts": {"res_in": [5.0, 10.0, 15.0, 20.0, 30.0, 45.0, 60.0, 90.0]}}),
+    ("a certain boost counted", {"as": {"morale_diff": ["morale_certain_diff"]}}),
+    ("a certain boost beside morale", {"add": ["morale_certain_diff"]}),
+    ("the Lord's health in its own steps", {"cuts": {"lord_health_diff": _HP_STEPS, "lord_hp_gr_diff": _HP_STEPS}}),
+    ("the Lord under threat", {"add": ["lord_kill_s_diff", "lord_help_s_diff", "lord_att_monks_diff"],
+                               "pairs": [["lord_kill_s_diff", "lord_help_s_diff"], ["lord_kill_s_diff", "lord_exposed_diff"]]}),
+)
+_B = dict(_BLIND)
+_SIXTH = tuple((n, _on(_WIDE, v)) for n, v in _BLIND) + (
+    ("the blind spots together", _on(_WIDE, _B["the numbers after the res"], _B["a certain boost counted"], _B["the Lord's health in its own steps"], _B["the Lord under threat"])),)
 VARIANTS = (
     ("as it is", {}),
     ("rows after 28:00 cut", {"cut": True}),
@@ -1185,7 +1205,7 @@ VARIANTS = (
     ("fight state smoothed", {"as": {"fight_state": _NEW["fight_state"]}}),
     ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
     ("the first five together", _FIVE),
-) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH + _FIFTH
+) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH + _FIFTH + _SIXTH
 
 
 def _cols(spec):

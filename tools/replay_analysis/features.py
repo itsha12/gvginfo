@@ -6,6 +6,7 @@ that team's side ("own" and "enemy"), with whether that team won. Add a variable
 
 Usage:  python3 features.py <report id> [t]      prints the variables for one match (every 60 s, or at second t)
         python3 features.py time-down            measures how long a dead player stays down (data/benchmarks/time_down.json, R-965)
+        python3 features.py blind-cover          the blind spots' inputs set against the raw record on the development set (R-707)
         python3 features.py monk-cover           gvg.report's interrupts, knock-downs, hexes and enchantments set against the raw record (R-707)
 In code: table(st, sb, strength) -> list of rows (dicts); VARIABLES for names and descriptions."""
 import sys
@@ -595,6 +596,70 @@ def _aggr_reach(sb, tm, t):
     return (1 if lead > 0 else -1) * max([k for k in REACH_MARKS if k <= r], default=0)
 
 
+# ---- the blind spots of the price (2026-12-02, R-996 and R-997; notes 45, "The blind spots"): what the clock makes certain (the base res, a boost no flag
+# can stop) and a Lord under threat read from position (his point: attackers at the Lord, the pit's NPCs, the Lord's health, the defenders' run home)
+OUT_OF_RES_DP = -60           # a player at 60% death penalty is not brought back by the base res
+LORD_SECONDS = 120            # a Lord's seconds left and the seconds help needs are read to two minutes; beyond, and with nobody at him, it is 120
+
+
+def _alive_after_res(sb, tm, t):
+    """tm's players as they will stand after the next base res if nobody else dies: the living, and the dead whom the res brings back (every dead player
+    under 60% death penalty). From 26:00 no base res comes before 28:00, so the dead stay down: the living alone."""
+    st = sb.st
+    late = st.next_res(t) >= TIEBREAK_S
+    return sum(1 for a in st.players[tm] if st.alive(a, t) or (not late and st.morale(a, t) > OUT_OF_RES_DP))
+
+
+def _morale_certain(s, sb, tm, t):
+    """Own minus enemy morale as it will stand once a boost that cannot be stopped has landed: where a team holds the stand and the other team's flag cannot
+    reach it before the boost (the scoreboard's time for that flag, as `_boost_near`), the holder's morale is read with the boost's gain already in it
+    (`_boost_gain`), however far off the boost is; otherwise morale as it is."""
+    v = _own(s, sb, tm)["morale_sum"] - _foe(s, sb, tm)["morale_sum"]
+    side = _stand_side(s, sb, tm)
+    if not side: return v
+    other = _foe(s, sb, tm) if side == 1 else _own(s, sb, tm)
+    if other["can_cap_before_boost"]: return v
+    return v + side * _boost_gain(sb, tm if side == 1 else 3 - tm, t)
+
+
+def _at_lord(sb, tm, t):
+    """Who stands at tm's Lord at second t (within PIT_R + 500 of him, as `_in_pit`): (the enemy's damage dealers there, the enemy's backline monks there,
+    tm's own players there, tm's living players elsewhere). A damage dealer is every player who is not a backline monk (R-698)."""
+    st = sb.st; pit = st.geo.pit.get(tm)
+    near = lambda a: st.alive(a, t) and d(st.pos(a, t)[0], pit) < PIT_R + 500
+    foes = [a for a in st.players[3 - tm] if near(a)]
+    mk = set(_monks(sb, 3 - tm))
+    return ([a for a in foes if a not in mk], [a for a in foes if a in mk], [a for a in st.players[tm] if near(a)], [a for a in st.players[tm] if not near(a)])
+
+
+def _lord_kill_s(sb, tm, t):
+    """The seconds tm's Lord has left with the enemy's damage dealers who stand at him now: his health (lord.py's, in health points) over their Lord damage
+    a second, which is their build's measured Lord damage a second with every damage dealer at the Lord (`lord_dps_measured`) times the share of its
+    damage dealers who are there. To LORD_SECONDS; LORD_SECONDS with nobody at him. None where the damage on him was not observed or the build has no
+    measured rate. The pit's NPCs are not in it: the fit reads them beside it (the pairs of `the Lord under threat`)."""
+    st = sb.st
+    L = sb.lordstate; hp = L.health_abs(tm, t)
+    dps = sb.arch[3 - tm]["lord_dps_measured"]
+    if hp is None or dps is None or st.geo.pit.get(tm) is None: return None
+    dealers = [a for a in st.players[3 - tm] if a not in _monks(sb, 3 - tm)] or list(st.players[3 - tm])
+    att = _at_lord(sb, tm, t)[0]
+    if not att or dps <= 0: return LORD_SECONDS
+    return round(min(hp / (dps * len(att) / len(dealers)), LORD_SECONDS), 1)
+
+
+def _lord_help_s(sb, tm, t):
+    """The seconds until tm has as many players at its Lord as the enemy has there (damage dealers and monks): 0 where it has them already or nobody of
+    the enemy is there; otherwise the run of the last defender needed, of tm's players elsewhere taken nearest first (`Scoreboard._reach`: a dead player
+    waits for the base res and runs from his base). To LORD_SECONDS; LORD_SECONDS where tm has not that many players."""
+    st = sb.st; pit = st.geo.pit.get(tm)
+    if pit is None: return None
+    att, mk, home, away = _at_lord(sb, tm, t)
+    need = len(att) + len(mk) - len(home)
+    if not att or need <= 0: return 0
+    away = sorted(sb._reach(a, pit, t) for a in away)
+    return LORD_SECONDS if need > len(away) else round(min(away[need - 1], LORD_SECONDS), 1)
+
+
 def monk_cover(ids, n=40):
     """`features.py monk-cover`: gvg.report's fields behind the third set's monk inputs set against the raw record on n matches spread over the pool
     (R-707), printed. An interrupt of a backline monk: the monk's raw interrupt or stopped cast within a second. A hex on a monk, an enchantment on a
@@ -643,6 +708,37 @@ def monk_cover(ids, n=40):
                 if j < len(D) and D[j] < e - 10: C[f"  {k}: seconds past the target's death"] += (e - D[j]) // 10
     print(f"the monk inputs' fields against the raw record, {len(ids)} matches (R-707):")
     for k, v in C.items(): print(f"{k}: {v:,}")
+    return C
+
+
+def blind_cover(ids):
+    """`features.py blind-cover`: the blind spots' inputs set against the raw record (R-707), counted over `ids` and returned (the command prints it).
+    The res: every dead player at the last reading before a base res, by whether the input says the res brings him back, against whether the track has
+    him alive 5 s after it. A certain boost: every reading with a holder, by whether the input reads the boost as certain and how far off it is, against
+    whether the stand was still the holder's at the boost (the replay's caps). The Lord: every reading with a damage dealer at a Lord, by the seconds
+    the input gives him, whether help comes later than that and whether his knights and Bodyguard are dead, against whether he died within 60 s."""
+    import collections
+    C = collections.Counter()
+    for rid in ids:
+        st = GameState(Match.from_branch(rid)); sb = Scoreboard(st); L = sb.lordstate
+        for t in range(0, min(st.end - 1, TIEBREAK_S), STEP):
+            s = sb.at(t)
+            for tm in st.teams:
+                if st.next_res(t) - t <= STEP and st.next_res(t) + 5 < st.end:
+                    for a in st.players[tm]:
+                        if st.alive(a, t): continue
+                        k = "the res: dead, said back" if st.morale(a, t) > OUT_OF_RES_DP else "the res: dead at 60, said not back"
+                        C[k] += 1; C[k + ", alive 5 s after the res"] += st.alive(a, st.next_res(t) + 5)
+                if _stand_side(s, sb, tm) == 1 and t + s["stand"]["boost_in"] < st.end:
+                    b = s["stand"]["boost_in"]; sure = not _foe(s, sb, tm)["can_cap_before_boost"]
+                    k = f"a boost {'certain' if sure else 'that can be stopped'}, {'0 to 30' if b <= 30 else '30 to 60' if b <= 60 else '60 to 120'} s off"
+                    C[k] += 1; C[k + ", landed"] += not any(t < ct <= t + b and who != tm for ct, who in st.caps)
+                ks = _lord_kill_s(sb, tm, t)
+                if ks is not None and _at_lord(sb, tm, t)[0]:
+                    hs = _lord_help_s(sb, tm, t)
+                    k = (f"a Lord with {'under 15' if ks < 15 else '15 to 30' if ks < 30 else '30 to 60' if ks < 60 else '60 or more'} s left, "
+                         f"{'help later' if hs > ks else 'help in time'}, {'guard dead' if L.exposed(tm, t) else 'guard alive'}")
+                    C[k] += 1; C[k + ", dead within 60 s"] += L.dead[tm] is not None and t < L.dead[tm] <= t + 60
     return C
 
 
@@ -856,6 +952,27 @@ PRICE_CANDIDATES = [
     ("aggr_reach", "the tiebreak reached on aggressiveness: lord_reach with the aggressiveness lead in the Lord damage lead's place (R-634). Proposed "
      "2026-12-02 by Claude with aggr_diff",
      lambda s, sb, tm, t, x: _aggr_reach(sb, tm, t)),
+    # the blind spots of the price (2026-12-02, R-996 and R-997; notes 45 "The blind spots")
+    ("alive_after_res_diff", "own minus enemy players as they will stand after the next base res if nobody else dies (the living and the dead under 60% "
+     "death penalty; from 26:00 the living alone). Proposed 2026-12-02 (R-996; Opus's look at R-947's moments): a team's dead count at full value until "
+     "the base res brings them back (Book v Fun 1:53: 98% with three enemies 7 s from the res, then 2%)",
+     lambda s, sb, tm, t, x: _alive_after_res(sb, tm, t) - _alive_after_res(sb, 3 - tm, t)),
+    ("morale_certain_diff", "own minus enemy morale as it will stand once a boost that cannot be stopped has landed (the holder's morale with the boost's "
+     "gain in it wherever the other team's flag cannot reach the stand before the boost; otherwise morale as it is). Proposed 2026-12-02 (R-996): a "
+     "boost certain for 50 s was priced only when it landed (RACK v OG 6:57: 35 points in one 5 s step)",
+     lambda s, sb, tm, t, x: _morale_certain(s, sb, tm, t)),
+    ("lord_kill_s_diff", "the seconds the own Lord has left minus the seconds the enemy's has, each with the damage dealers standing at him now: his "
+     "health over their build's measured Lord damage a second times the share of its damage dealers there (to 120; 120 with nobody at him); + = the "
+     "enemy's Lord dies sooner; blank where Lord damage was not observed. Proposed 2026-12-02 by Denning (R-997: 'this is why position is important'): "
+     "a Lord kill under way was priced only when he died (One v Team 22:55: 96% with the enemy at the Bodyguard)",
+     lambda s, sb, tm, t, x: (lambda v: None if v is None else round(v, 1))(_diff(_lord_kill_s(sb, tm, t), _lord_kill_s(sb, 3 - tm, t)))),
+    ("lord_help_s_diff", "the seconds until the enemy has as many players at its Lord as the own team has there, minus the same for the own Lord (the "
+     "run of the last defender needed, a dead one waiting for the base res; to 120; 0 where the defenders are there or nobody attacks); + = the "
+     "enemy's help is further off. Proposed 2026-12-02 by Denning (R-997: 'the nearest defender is like 40s away')",
+     lambda s, sb, tm, t, x: (lambda v: None if v is None else round(v, 1))(_diff(_lord_help_s(sb, 3 - tm, t), _lord_help_s(sb, tm, t)))),
+    ("lord_att_monks_diff", "own backline monks standing at the enemy's Lord with a damage dealer minus the enemy's at the own Lord. Proposed 2026-12-02 "
+     "by Denning (R-997: '3 damage and a monk on the lord')",
+     lambda s, sb, tm, t, x: (lambda a, b: (len(a[1]) if a[0] else 0) - (len(b[1]) if b[0] else 0))(_at_lord(sb, 3 - tm, t), _at_lord(sb, tm, t))),
 ] + [(n + "_smooth", f"{n}, smoothed: the middle of its last three readings (features.table). Proposed 2026-12-02 in the audit: this count swings for one "
       "reading and back thousands of times (a player a step outside a group or a pit), and the chance with it", None) for n in SMOOTHED]
 DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES + PRICE_CANDIDATES}
@@ -901,6 +1018,12 @@ if __name__ == "__main__" and sys.argv[1:2] == ["time-down"]:
     res = time_down(ids)
     print(f"time down, {len(ids)} matches (seconds to the base res | a living teammate within reach: mean seconds still down, readings):")
     for k, v in res.items(): print(f"  {k}: {v['mean_s']} s ({v['readings']:,} readings, {v['matches']} matches)")
+elif __name__ == "__main__" and sys.argv[1:2] == ["blind-cover"]:
+    import moments
+    ids = moments.dev_ids()
+    C = blind_cover(ids)
+    print(f"the blind spots' inputs against the raw record, {len(ids)} matches of the development set (R-707):")
+    for k in sorted(k for k in C if "," not in k.split(": ")[-1] or not k.endswith(("res", "landed", "60 s"))): print(f"{k}: {C[k]:,}")
 elif __name__ == "__main__" and sys.argv[1:2] == ["monk-cover"]:
     import common
     monk_cover(common.replay_ids())
