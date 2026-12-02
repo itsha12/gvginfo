@@ -8,16 +8,17 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **1. Nothing waits on him for the price.** The wide set is the price (R-981); its fit of record lands with
-  round 2 at its checkpoint (R-983, his "(a)"). Until then the reports are built on the wide set's series of the
-  last run (`winmodel-series`). At the checkpoint he is told how many plays the round moves before anything lands.
-- **2. The last minutes' view (R-975, R-977): his "Sure"**; built after the switch, on the round's list.
-- **3. His marks on round 1's five reports** (R-938), paused after part of MBP v Crew (saved, main 4e61214) until
-  the report is made clearer (Report, `report-clearer`); he marks in Key moments, grades and "read correctly",
-  ignoring win figures. The worked examples, Time X and Time Y stay HELD until the switch has landed (R-963);
-  60 s flag figures unused (R-967).
-- **4. The team report: his 13 points are filed (R-982, amending R-954's form)**; built by Report and Sentences;
-  he marks the rest once they are on the site.
+- **1. Sentences' five questions on Time X, Time Y and the eight worked examples** (wide set's series; full text and
+  links on `round2-sentences` 43be880a, notes 22; put to him in the coordinator's chat 2 December): (1) the time each
+  kind is read at (rec.: 60 s for numbers and main fight kinds, 150 s for the boost); (2) Time Y of a death (rec.:
+  20 s); (3) where a flag exchange ends when a runner is stopped (rec.: when the last runner is in or stopped, not the
+  next boost; amends R-967); (4) each example's form and reading; (5) like spots that do not stand round the spot
+  (rec.: say their chance on the line now; weight the chance in finding them next).
+- **2. His marks on round 1's five reports** (R-938): the report is made clearer and exported again (reports 97e1917e);
+  he marks Key moments, grades and "read correctly", ignoring win figures.
+- **3. The last minutes' view (R-975, R-977): his "Sure"**; built after the fit of record lands.
+- **4. The team report: his 13 points are filed (R-982)**; built by Report and Sentences; he marks the rest on the site.
+- **The price:** nothing waits on him (R-981 wide set; R-983 fit of record at round 2's checkpoint).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
 ## How to read this
