@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane): round 2's step 12, the base res at the match's own second
+- `round2-reading` f8f99f40 (`execution.res_offset`; R-907, R-940): each match's offset from its own base res (the returns with no resurrection skill, two or more agreeing, more than half), read by every reading of the base res through `GameState.next_res`, `res_marks`, `res_phase`. 25 of 1,015 matches lie off the mark, all early, by 3 to 12 s, each borne out by gvg.report's recorded length.
+- Found: a player dead when the Lord dies is stood up at the end of the match; about 150 such returns were counted as base res by round 1's count of 47 matches. Six matches hold no one base res; five of them have a broken clock (put to him, HANDOFF item 5).
+- Development set: 151 plays change (`res_in`, the hard res), 4 pinned plays go, 3 pinned and 11 base res plays come, all in Men v Apes, 옷옷옷옷 v Men and QenK v Fun; the other 79 matches the same; 323 Classic rows pass. `res_in` feeds the win and deaths models: their fits move at the checkpoint. Not covered: the result at the second an exchange ends (still on Reading's list).
+
 ## 2026-12-02, night (Fable, Sentences lane): his five answers filed; R-962's form at his times
 - R-984 (his time for each kind of decision), R-985 (Time Y of a death 20 s), R-986 (an exchange ends when the last runner is in or stopped, amending R-967), R-987 (the eight examples right), R-988 (the usual result given, the gap not said; the chance weighted more) filed; DEFINITIONS replaced.
 - `round2-sentences` a724ab8a: `cases.py usual` (every decision's sentence: the guild's result at its kind's time, the usual for the same call, the best other answer, the faults), `his_time`, `exchange_end` by R-986, `cases.py level` and CHANCE_WEIGHT 3 (a spot's chance lies 2 to 8 points from its like spots' in place of 3 to 23, the like spots 6 to 11% further on the rest). No play can move; the development set was not run.

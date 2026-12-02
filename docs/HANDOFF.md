@@ -16,6 +16,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **4. The team report: his 13 points are filed (R-982)**; built by Report and Sentences; he marks the rest on the site.
 - **Lanes (coordinator, 2 December evening):** a new coordinator took over. Reading's step 3 (the runner pushed) is
   with a fresh Reading session; Sentences' next job goes to a fresh session once (1) and (2) are answered.
+- **5. Five matches whose clock cannot be trusted (Reading, step 12; notes 44).** In RACK v hdm 1f65fd3b, cope v Crew
+  681495c7, hdm v Dz 7491864f, hook v Team 90ad5f3b and GW크 v chic dc8e5146 gvg.report's recorded length is far short of
+  the Lord's death (153 s against 979 s in cope v Crew) and the base res drifts through the match (17, 27, 44, 53 s after
+  the mark), so no second of theirs is sure. Options: (a) out of every reading, as the henchman games are; (b) kept, the
+  base res left on the mark, as now. Recommended (a). None is in the development set or the five reports.
 - **The price:** nothing waits on him (R-981 wide set; R-983 fit of record at round 2's checkpoint).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
@@ -31,9 +36,9 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
   `winmodel-series` 120da00, `wide_set_mirrored_run46888539663.json.gz`. Nothing but documents is on main.
 - R-969: a cap with no player is given a team (Phase B). R-970: the obelisk's caps are caps, read 2 to 3 s early.
   R-971: no vine seed in the win model. R-972: strength counts for less as the clock runs. R-973: all 22 in one run.
-- `round2-reading` (c286a29a; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0, 1, 2 and 3 (the runner
-  pushed and his speed: 827 rows on the development set, no play moved), instant skills' uses read (stances, shouts,
-  flash enchantments: no play or execution record moved), with `price-switch` and main merged in. 323 Classic rows pass. Round 1's Train batch: run 46674645824, main 520e408.
+- `round2-reading` (f8f99f40; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0, 1, 2, 3 and 12 (the base
+  res read at the match's own second, R-907: 25 of 1,015 matches lie 3 to 12 s early; on the development set 151 plays
+  change, 4 go and 14 come, all in its three offset matches), instant skills' uses, `price-switch` and main merged in. 323 Classic rows pass. Round 1's Train batch: run 46674645824, main 520e408.
 
 ## Next
 1. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch; `price-switch`
@@ -41,8 +46,8 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    win model's price the default, the account's parts and the win chance line told from the win model.
    **Opus:** the Train batch writes and keeps the series and runs the reports on it; the digest gains a hash of
    the per-play execution measures (they moved unseen, notes 45).
-2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; steps 2 and 3 done): next 12,
-   then 13b, 4, 5, 13a, 7, 8, 10 with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk
+2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; steps 2, 3 and 12 done): next
+   13b, 4, 5, 13a, 7, 8, 10 with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk
    cap's second (R-970). **For Sentences and Report:** the main-fight rows are in `flag_cost[rid].even` with
    `main`: true, `splits`, `ids` (notes 44, step 2); `execution.say_even` says them. The runner pushed: `flag_cost[rid]
    .runner_pushed` (kinds `speed`, `defence`, `help`; notes 44, step 3), each record's `pushed`; `execution.say_pushed`.
@@ -61,6 +66,7 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 ## Decided by Claude this round (his to overrule)
 - Step 2 (notes 44): a main fight's seconds go to a play whose players are half or more of its side; smallest 2 v 2.
   Step 3: read over the play's span; a pusher is named by the push record or hit the runner in the 10 s before.
+  Step 12: an offset from 3 s, to the second, on two agreeing returns; a match with no one base res stays on the mark, named.
 - Sentences, the times of the kinds he did not name (R-984): fall back after kills, up, 90 s (as with a runner away);
   a push on their flagger 60 s (as a push for NPCs); a trade with a split 60 s (as more sent on the split); with a
   runner away or players on the way, the same answers as after kills (pit 60 s, footmen 90 s, NPCs 60 s, a backup flag
