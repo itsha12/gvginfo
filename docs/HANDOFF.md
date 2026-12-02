@@ -9,9 +9,18 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 He is marking items 1 and 2 now (2 December). The obelisk, strength and the run are settled: R-970 to R-973.
-- **1. His marks on round 1's five reports** (R-938). The worked examples, Time X and Time Y stay HELD until the
-  price is decided (R-946, R-963); the 60 s flag figures are not used at all (R-967).
-- **2. A look at round 2's team report** on the site: Men v RACK 0:57 to 3:53, One v Crew 4:21 (OPUS.md).
+- **1. His marks on round 1's five reports** (R-938), paused after part of MBP v Crew (saved, main 4e61214) until
+  the report is made clearer; he marks in Key moments, grades and "read correctly", ignoring win figures. The worked
+  examples, Time X and Time Y stay HELD until the price is decided (R-946, R-963); 60 s flag figures unused (R-967).
+- **2. The team report: answered by his 13 points (2 December), for Reading to file (amends R-954's form):** the
+  opening as the chance at 0:00 and 1:00 only, "what stood after" removed; no flag situation on split decisions; the
+  base res timing only on held in base, numbers, death and base res; the best alternative only; Decision then the
+  answer as the first two rows, both bold; a split: decision, the split, win chance, pit, morale, main fight; the
+  trade folded into the result, saying which is on the split and which elsewhere; deaths in a window folded by
+  default, counts in the title ("Deaths in this window: One 1, Crew 2"); "reaches at X"; "Mes/A is defended by
+  Crew's Ritualist."; less repetition; "Crew flagging on Mes/A"; more colons ("Deaths: One 15, Crew 0"). His words:
+  "It's really good, there's just a lot to read, so we want to make it as clear as possible." Built by Report
+  (`report-clearer`, page) and Sentences (`cases.py` words); he marks the rest once they are on the site.
 - **To come, after the candidates' run:** the price's checks shown to him, and his word to switch it (R-946).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
