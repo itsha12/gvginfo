@@ -3565,6 +3565,175 @@ def _first_free(E, h, tgt, sk, lo, hi, end):
     return None
 
 
+def _slow_ctx(E):
+    """What `_slow_rows` reads of the whole match, built once: every death by player, who stopped each interrupted cast, and the enemy players the push
+    record has on each flagger (its backline monks left out)."""
+    if getattr(E, "_slowctx", None) is None:
+        F = E.F
+        F.casts()
+        deaths = collections.defaultdict(list)
+        for e in F.ev:
+            if e[1] == "dt": deaths[e[2]].append(e[0] / 10)
+        stopped = {}                                           # (caster, start of his cast) -> (who stopped it, with what)
+        for c in F._casts:
+            if c[4] == "interrupted": stopped[(c[0], c[2])] = F.stopped_by(c)
+        pushers = collections.defaultdict(set)                 # flagger -> the enemy players the push record has on him, its backline monks left out
+        for r in E.M.flag_pushes(): pushers[r["flagger"]] |= {b for b in r["ids"] if b not in E.monk}
+        E._slowctx = (deaths, stopped, pushers)
+    return E._slowctx
+
+
+def _slow_rows(E, a, tm, t0, t1, row, ATT=None, kds=True, whats=("snare", "knockdown", "spell")):
+    """What was done to slow player a of team tm from t0 to t1 and what his team and he did about it, each given to `row(t, side, kind, **fields)`: the
+    one reading behind a flag run (`flag_saves`, which says what each kind is) and a split player's escape from a collapse (`escapes`). `whats`: the
+    kinds of skill begun on him that an interrupt chance is read for; `kds`: his knockdowns and their prevention; `ATT`: the kill attempts he lived
+    through with a prot ahead (None: not read)."""
+    from common import CAST_R, PUSHFLAG_GAP_S
+    from forensics import can_self
+    F, m, M = E.F, E.m, E.M
+    En, A_ = m.energy(), aimed(E)
+    usual = usual_wait()
+    is_intr = lambda sd: intr_kind(sd) is not None
+    kd_skill = lambda sd: "Knockdown" in (sd.get("causes") or [])
+    _deaths, stopped, pushers = _slow_ctx(E)
+    mates, foes = F.players(tm), F.players(3 - tm)
+    acts = collections.defaultdict(list)           # enemy player -> the seconds he hit the runner or began a skill on him, on this run
+    for u, b, tg, _n in E.dm:
+        if tg == a and t0 <= u <= t1: acts[b].append(u)
+    for c in A_.get(a, ()):
+        if c[0] in foes and t0 <= c[2] <= t1: acts[c[0]].append(c[2])
+    for b in acts: acts[b].sort()
+    def on_since(b, t):
+        """Since when enemy player b has been on the runner at t: the first of his hits and skills on him with no break longer than PUSHFLAG_GAP_S
+        up to t (the push record's own break); None where he landed nothing on him in that long before t."""
+        first = None
+        for u in reversed([u for u in acts.get(b, ()) if u < t - 1e-6]):
+            if (first if first is not None else t) - u > PUSHFLAG_GAP_S: break
+            first = u
+        return first
+    # the stretches he was slowed: Cripple and the slowing hexes, from the effects record
+    slow = []
+    for e in m.o.get("effects") or []:
+        if e[5] != a or e[0] is None: continue
+        s_, e_ = e[0] / 10, (e[1] / 10 if e[1] is not None else None)
+        if e[2] == "c" and e[7] == "crippled": what, fam, frac = "Crippled", "conditions", CRIPPLE_SLOW
+        elif e[2] == "h" and e[3] and _slows(tname(F, e[3])): what, fam, frac = tname(F, e[3]), "hexes", _slow_of(F.sdata(e[3]))
+        else: continue
+        if not (t0 <= s_ <= t1): continue          # begun on the run (one he took the flag up with is not this run's)
+        slow.append((s_, min(e_ if e_ is not None else t1, t1), e_, what, fam, frac, e[4], tname(F, e[3]) if e[3] else None))
+    slow.sort(key=lambda x: x[0])
+    # 1. skills begun on him by the other team: the interrupt chance, and the mirror
+    for c in A_.get(a, ()):
+        by, sid, cs, ce, how = c
+        if by not in foes or not (t0 <= cs <= t1): continue
+        sd = F.sdata(sid); name = tname(F, sid)
+        what = "snare" if name in worth("flag") else "knockdown" if kd_skill(sd) else "spell" if name in worth("defensive") and "Spell" in (sd.get("type") or "") else None
+        if what not in whats: what = None
+        if how == "interrupted":
+            w = stopped.get((by, cs))
+            if w is not None and w[0] in mates: row(ce if ce is not None else cs, "good", "interrupted", skill=name, of=m.roles[by], by=[F.name(w[0]) + " " + w[1]], self=w[0] == a, what=what)
+            continue
+        if what is None or how != "finished": continue
+        kd = next((k for k in F.kds_on(a, cs, ce + .6) if k[1] == by), None) if what == "knockdown" else None
+        sl = next((x for x in slow if x[6] == by and cs <= x[0] <= ce + 1.5 and (x[7] == name or x[3] == name)), None) if what == "snare" else None
+        came = what == "spell" or kd is not None or sl is not None
+        cost = KD_S if kd is not None else round((sl[1] - sl[0]) * sl[5], 1) if sl is not None and sl[5] is not None else 0 if what == "spell" else None
+        if what == "snare" and came: row(sl[0], "their good", "snare landed", skill=name, by=[F.name(by)], cost_s=cost)
+        if what == "knockdown" and came: row(kd[0], "their good", "knockdown landed", skill=name, by=[F.name(by)], cost_s=cost)
+        took, u = ce - cs, cs + REACT_S
+        ready = [(f, F.name(f) + " " + F.sname(i)) for f in mates for i, sd_i in _role_skills(F, f, is_intr)
+                 if can_stop(sd_i, sd) and took + 1e-6 >= REACT_S + intr_time(sd_i) and (F.dist(f, by, u) or 1e9) <= intr_range(F, f, sd_i, u)
+                 and _ready(F, f, i, sd_i, u) and not F.in_aftercast(f, u) and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]
+        tried = [r for r in E.ia if r[2] == by and r[1] in mates and cs - .5 <= r[0] <= ce and not r[3]]
+        if not came or not (ready or tried): continue
+        who_ = [(r[1], F.name(r[1]) + " " + F.sname(r[5])) for r in tried] or ready
+        row(cs, "count" if what == "spell" else "fault", "not interrupted", what=what, skill=name, of=m.roles[by], by=[n_ for _f, n_ in who_][:4], self=any(f == a for f, _n in who_),
+            cost_s=cost, **({"tried": [r[4] for r in tried]} if tried else {}))
+    for i in m.o.get("interrupts") or []:           # the mirror: interrupts landed on him; and his own on a player pushing him (R-922: Rapid Fire)
+        if i[0] is None or not (t0 <= i[0] / 10 <= t1): continue
+        if i[3] == a and i[1] in foes: row(i[0] / 10, "their good", "interrupt landed", skill=tname(F, i[4]) if i[4] else None, by=[F.name(i[1]) + (" " + F.sname(i[2]) if i[2] else "")])
+        elif i[1] == a and i[3] in foes and i[5] != a and (i[3] in pushers.get(a, ()) or on_since(i[3], i[0] / 10) is not None):
+            row(i[0] / 10, "good", "interrupted", skill=tname(F, i[4]) if i[4] else None, of=m.roles[i[3]], by=[F.name(a) + (" " + F.sname(i[2]) if i[2] else "")], self=True, what="pusher")
+    # 2. every stretch he was slowed: who took it off, who could have, and when
+    ends = collections.defaultdict(list)           # when each condition or hex on him ended, to tell which one a removal took (R-922)
+    for e in m.o.get("effects") or []:
+        if e[5] == a and e[1] is not None and e[2] in "ch": ends[e[2]].append((e[1] / 10, e[7] if e[2] == "c" else tname(F, e[3]) if e[3] else None))
+    for s_, e_, raw_end, what, fam, frac, src, skill in slow:
+        rem = []                                   # removals of this kind cast on him while it was on: (start, end, caster, skill id, took this one, what else it took)
+        for h in mates:
+            for c in F._by_agent.get(h, ()):
+                if c[1] is None or c[4] != "finished" or c[3] is None or not F.cast_on(c, a) or not (s_ <= c[3] <= e_ + .3) or not _takes(F, c[1], fam)[0]: continue
+                this = raw_end is not None and abs(c[3] - raw_end) <= .3
+                other = sorted({n_ for u, n_ in ends["c" if fam == "conditions" else "h"] if abs(u - c[3]) <= .3 and n_ and n_ != ("crippled" if fam == "conditions" else what) and n_ != "attack"})
+                rem.append((c[2], c[3], h, c[1], this, other))
+        rem.sort()
+        took_it = next((r for r in rem if r[4]), None)
+        stop = took_it[0] if took_it else e_       # a chance is a moment before the removal that took it was begun, or before it ran out
+        ch = []
+        for h in mates:
+            sk = [(sid, F.sdata(sid)) for sid in (m.A[h].get("bar") or []) if sid and _takes(F, sid, fam)[0] and (h == a or not _takes(F, sid, fam)[1]) and (h != a or can_self(F.sdata(sid)))]
+            if not sk: continue
+            x = _first_free(E, h, a, sk, s_ + REACT_S, stop - .05, e_)
+            if x is None: continue
+            mine = next((r for r in rem if r[2] == h and r[0] >= x[0] - 1e-6), None)       # his own removal after that moment, whatever it took
+            if mine is not None and not mine[4] and mine[5]: continue      # R-922 (c): he cast a removal and the record shows it took another condition: nothing he could do
+            upto = mine[0] if mine else stop
+            then = [[F.sname(c[1]), F.name(c[5]) if c[5] in m.PL else None] for c in F._by_agent.get(h, ()) if c[1] is not None and x[0] <= c[2] < upto - 1e-6 and not F.cast_on(c, a)]
+            cut = [c for c in F._by_agent.get(h, ()) if c[1] is not None and c[4] == "interrupted" and x[0] <= c[2] <= e_ and F.cast_on(c, a) and _takes(F, c[1], fam)[0]]     # he began a removal for it on him and it was interrupted: said with the chance (what happened, as a resurrection stopped is; the fault's side is not changed by it)
+            ch.append({"by": F.name(h), "id": h, "skills": x[1], "at": round(x[0] - s_, 1), "then": then, "after_s": round(e_ - x[0], 1),
+                       **({"stopped": [[F.sname(c[1]), round(c[2] - s_, 1), (lambda w: (F.name(w[0]) + " " + w[1]) if w else None)(stopped.get((h, c[2])))] for c in cut]} if cut else {}),
+                       **({"own_removal": [F.sname(mine[3]), round(mine[0] - s_, 1), "took it" if mine[4] else ("took " + ", ".join(mine[5])) if mine[5] else "took nothing the record shows"]} if mine else {}),
+                       **({"self": True} if h == a else {})})
+        cost = None if frac is None else round((e_ - s_) * frac, 1)
+        wait = round(took_it[1] - s_ - min(c_["at"] for c_ in ch), 1) if took_it is not None and ch else None
+        slower = None if wait is None else round((wait / usual - 1) * 100)             # R-941: how much slower than the usual removal, in per cent
+        late = slower is not None and wait > LATE_REMOVAL * usual
+        row(s_, "fault" if ch and (took_it is None or late) else "context", "slowed", what=what, skill=skill, by=[F.name(src)] if src in m.PL else ["an archer"] if what == "Crippled" and skill == "Pin Down" else [],
+            archer=bool(what == "Crippled" and skill == "Pin Down" and src not in m.PL), s=round(e_ - s_, 1), ran_out=took_it is None,
+            removed=None if took_it is None else {"by": F.name(took_it[2]), "skill": F.sname(took_it[3]), "at": round(took_it[1] - s_, 1)},
+            others=[{"by": F.name(r[2]), "skill": F.sname(r[3]), "at": round(r[1] - s_, 1), "took": r[5]} for r in rem if not r[4]],
+            chances=ch, cost_s=cost, after_s=max((c_["after_s"] for c_ in ch), default=0), wait_s=wait, slower_pct=slower, late=late)
+        if took_it is not None and not ch: row(took_it[1], "good", "removed", what=what, by=[F.name(took_it[2]) + " " + F.sname(took_it[3])], s=round(took_it[1] - s_, 1))
+    if kds:
+        # 3. every knockdown on him: could a prevention have been on him?
+        for k, src, kname in F.kds_on(a, t0, t1):
+            c = next((x for x in A_.get(a, ()) if x[0] == src and x[3] is not None and x[2] <= k <= x[3] + .6 and kd_skill(F.sdata(x[1]))), None)
+            pu = on_since(src, c[2] if c else k) if src in foes else None      # since when the player who knocked him down had been on him
+            start = min([x for x in (c[2] if c else None, pu) if x is not None], default=None)
+            ch, far = [], []
+            if start is not None:
+                for h in mates:
+                    sk = [(sid, F.sdata(sid)) for sid in (m.A[h].get("bar") or []) if sid and tname(F, sid) in group(3)
+                          and ((h == a and (tag_of(F, sid)["on"].get("stops disables") == "self" or can_self(F.sdata(sid)))) or (h != a and tag_of(F, sid)["on"].get("stops disables") != "self"))]
+                    if not sk or not F.alive(h, k): continue
+                    best, reach = None, h == a
+                    for sid, sd in sk:
+                        rk, _usual = _rank_of(E, h, sd)
+                        if rk is None: continue
+                        lo = max(start + REACT_S, k - _rule_val(sd, "Duration", rk) + cast_s(sd))      # cast no earlier than would still hold at the knockdown
+                        u = lo
+                        while u <= k - cast_s(sd) + 1e-6:
+                            reach = reach or (F.dist(h, a, u) or 1e9) <= CAST_R
+                            u += .5
+                        x = _first_free(E, h, a, [(sid, sd)], lo, k - cast_s(sd), k)
+                        if x is not None and (best is None or x[0] < best[0]): best = x
+                    if best is not None: ch.append({"by": F.name(h), "id": h, "skills": best[1], "at": round(best[0] - k, 1), **({"self": True} if h == a else {})})
+                    elif not reach: far.append(F.name(h))
+            row(k, "fault" if ch else "context", "knocked down", skill=kname, by=[F.name(src)] if src in m.PL else [], instant=start is None, chances=ch, out_of_reach=far, cost_s=KD_S)
+            if c is None and src in foes: row(k, "their good", "knockdown landed", skill=kname, by=[F.name(src)], cost_s=KD_S)
+        for c in A_.get(a, ()):                         # a knockdown skill that finished on him with a prevention on him, and no knockdown
+            by, sid, cs, ce, how = c
+            if by not in foes or how != "finished" or not (t0 <= cs <= t1) or not kd_skill(F.sdata(sid)) or F.kds_on(a, cs, ce + .6): continue
+            up = next((x for x in _fx(E).get(a, ()) if x[2] in group(3) and x[0] <= ce <= x[1]), None)
+            if up is not None: row(ce, "good", "prevented", skill=tname(F, sid), of=m.roles[by], by=[(F.name(up[3]) + " " if up[3] in m.PL else "") + up[2]])
+    if ATT is not None:
+        # 4. a prot ahead of a burst on him (the kill attempts he lived through)
+        for r in ATT or ():
+            if r["id"] != a or r["tm"] == tm or not (t0 <= r["t"] <= t1) or r["killed"]: continue
+            pr = [n_.replace(" PvP", "") for n_ in r["prots_up"]] + [n_.replace(" PvP", "") for n_, d_, o_ in r["prots_cast"] if o_ == "finished" and d_ <= CHANCE_S]
+            if pr: row(r["t"], "good", "prot ahead", skills=sorted(set(pr)), by=sorted(set(r.get("prots_by") or [])), dmg=r["dmg"])
+
+
 def flag_saves(E, ATT=None):
     """Saving a flag run (round 2, the specification's 3.1; R-910, R-922): for every carry of a flag that is a run (`Moments.flag_lives`: SERIOUS_CARRY_S or
     longer, from the pickup to the capture or the put-down), what was done to slow its runner and what his team and he did about it, each a row at its
@@ -3609,23 +3778,11 @@ def flag_saves(E, ATT=None):
     from common import CAST_R, SERIOUS_CARRY_S, PUSHFLAG_GAP_S
     from forensics import can_self
     F, m, M = E.F, E.m, E.M
-    F.casts()
-    En, A_, out = m.energy(), aimed(E), []
-    usual = usual_wait()
-    is_intr = lambda sd: intr_kind(sd) is not None
-    kd_skill = lambda sd: "Knockdown" in (sd.get("causes") or [])
-    deaths = collections.defaultdict(list)
-    for e in F.ev:
-        if e[1] == "dt": deaths[e[2]].append(e[0] / 10)
-    stopped = {}                                           # (caster, start of his cast) -> (who stopped it, with what)
-    for c in F._casts:
-        if c[4] == "interrupted": stopped[(c[0], c[2])] = F.stopped_by(c)
-    pushers = collections.defaultdict(set)                 # flagger -> the enemy players the push record has on him, its backline monks left out
-    for r in M.flag_pushes(): pushers[r["flagger"]] |= {b for b in r["ids"] if b not in E.monk}
+    out = []
+    deaths = _slow_ctx(E)[0]
     for L in M.flag_lives():
         tm = L["team"]
         if tm not in (1, 2): continue
-        mates, foes = F.players(tm), F.players(3 - tm)
         for a, p0, p1 in L["carries"]:
             t0, t1 = max(p0, 0), (p1 if p1 is not None else L["end"] if L["end"] is not None else M.T)
             if t1 - max(p0, 0) < SERIOUS_CARRY_S or t1 <= 0: continue
@@ -3633,137 +3790,54 @@ def flag_saves(E, ATT=None):
             def row(t, side, kind, **kw):
                 out.append({"t": round(t, 1), "tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "id": a, "who": m.roles[a], "run": run, "side": side, "kind": kind,
                             "died": any(t <= d <= t + SAVE_DEATH_S for d in deaths.get(a, ())), **kw})
-            acts = collections.defaultdict(list)           # enemy player -> the seconds he hit the runner or began a skill on him, on this run
-            for u, b, tg, _n in E.dm:
-                if tg == a and t0 <= u <= t1: acts[b].append(u)
-            for c in A_.get(a, ()):
-                if c[0] in foes and t0 <= c[2] <= t1: acts[c[0]].append(c[2])
-            for b in acts: acts[b].sort()
-            def on_since(b, t):
-                """Since when enemy player b has been on the runner at t: the first of his hits and skills on him with no break longer than PUSHFLAG_GAP_S
-                up to t (the push record's own break); None where he landed nothing on him in that long before t."""
-                first = None
-                for u in reversed([u for u in acts.get(b, ()) if u < t - 1e-6]):
-                    if (first if first is not None else t) - u > PUSHFLAG_GAP_S: break
-                    first = u
-                return first
-            # the stretches he was slowed: Cripple and the slowing hexes, from the effects record
-            slow = []
-            for e in m.o.get("effects") or []:
-                if e[5] != a or e[0] is None: continue
-                s_, e_ = e[0] / 10, (e[1] / 10 if e[1] is not None else None)
-                if e[2] == "c" and e[7] == "crippled": what, fam, frac = "Crippled", "conditions", CRIPPLE_SLOW
-                elif e[2] == "h" and e[3] and _slows(tname(F, e[3])): what, fam, frac = tname(F, e[3]), "hexes", _slow_of(F.sdata(e[3]))
-                else: continue
-                if not (t0 <= s_ <= t1): continue          # begun on the run (one he took the flag up with is not this run's)
-                slow.append((s_, min(e_ if e_ is not None else t1, t1), e_, what, fam, frac, e[4], tname(F, e[3]) if e[3] else None))
-            slow.sort(key=lambda x: x[0])
-            # 1. skills begun on him by the other team: the interrupt chance, and the mirror
-            for c in A_.get(a, ()):
-                by, sid, cs, ce, how = c
-                if by not in foes or not (t0 <= cs <= t1): continue
-                sd = F.sdata(sid); name = tname(F, sid)
-                what = "snare" if name in worth("flag") else "knockdown" if kd_skill(sd) else "spell" if name in worth("defensive") and "Spell" in (sd.get("type") or "") else None
-                if how == "interrupted":
-                    w = stopped.get((by, cs))
-                    if w is not None and w[0] in mates: row(ce if ce is not None else cs, "good", "interrupted", skill=name, of=m.roles[by], by=[F.name(w[0]) + " " + w[1]], self=w[0] == a, what=what)
-                    continue
-                if what is None or how != "finished": continue
-                kd = next((k for k in F.kds_on(a, cs, ce + .6) if k[1] == by), None) if what == "knockdown" else None
-                sl = next((x for x in slow if x[6] == by and cs <= x[0] <= ce + 1.5 and (x[7] == name or x[3] == name)), None) if what == "snare" else None
-                came = what == "spell" or kd is not None or sl is not None
-                cost = KD_S if kd is not None else round((sl[1] - sl[0]) * sl[5], 1) if sl is not None and sl[5] is not None else 0 if what == "spell" else None
-                if what == "snare" and came: row(sl[0], "their good", "snare landed", skill=name, by=[F.name(by)], cost_s=cost)
-                if what == "knockdown" and came: row(kd[0], "their good", "knockdown landed", skill=name, by=[F.name(by)], cost_s=cost)
-                took, u = ce - cs, cs + REACT_S
-                ready = [(f, F.name(f) + " " + F.sname(i)) for f in mates for i, sd_i in _role_skills(F, f, is_intr)
-                         if can_stop(sd_i, sd) and took + 1e-6 >= REACT_S + intr_time(sd_i) and (F.dist(f, by, u) or 1e9) <= intr_range(F, f, sd_i, u)
-                         and _ready(F, f, i, sd_i, u) and not F.in_aftercast(f, u) and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]
-                tried = [r for r in E.ia if r[2] == by and r[1] in mates and cs - .5 <= r[0] <= ce and not r[3]]
-                if not came or not (ready or tried): continue
-                who_ = [(r[1], F.name(r[1]) + " " + F.sname(r[5])) for r in tried] or ready
-                row(cs, "count" if what == "spell" else "fault", "not interrupted", what=what, skill=name, of=m.roles[by], by=[n_ for _f, n_ in who_][:4], self=any(f == a for f, _n in who_),
-                    cost_s=cost, **({"tried": [r[4] for r in tried]} if tried else {}))
-            for i in m.o.get("interrupts") or []:           # the mirror: interrupts landed on him; and his own on a player pushing him (R-922: Rapid Fire)
-                if i[0] is None or not (t0 <= i[0] / 10 <= t1): continue
-                if i[3] == a and i[1] in foes: row(i[0] / 10, "their good", "interrupt landed", skill=tname(F, i[4]) if i[4] else None, by=[F.name(i[1]) + (" " + F.sname(i[2]) if i[2] else "")])
-                elif i[1] == a and i[3] in foes and i[5] != a and (i[3] in pushers.get(a, ()) or on_since(i[3], i[0] / 10) is not None):
-                    row(i[0] / 10, "good", "interrupted", skill=tname(F, i[4]) if i[4] else None, of=m.roles[i[3]], by=[F.name(a) + (" " + F.sname(i[2]) if i[2] else "")], self=True, what="pusher")
-            # 2. every stretch he was slowed: who took it off, who could have, and when
-            ends = collections.defaultdict(list)           # when each condition or hex on him ended, to tell which one a removal took (R-922)
-            for e in m.o.get("effects") or []:
-                if e[5] == a and e[1] is not None and e[2] in "ch": ends[e[2]].append((e[1] / 10, e[7] if e[2] == "c" else tname(F, e[3]) if e[3] else None))
-            for s_, e_, raw_end, what, fam, frac, src, skill in slow:
-                rem = []                                   # removals of this kind cast on him while it was on: (start, end, caster, skill id, took this one, what else it took)
-                for h in mates:
-                    for c in F._by_agent.get(h, ()):
-                        if c[1] is None or c[4] != "finished" or c[3] is None or not F.cast_on(c, a) or not (s_ <= c[3] <= e_ + .3) or not _takes(F, c[1], fam)[0]: continue
-                        this = raw_end is not None and abs(c[3] - raw_end) <= .3
-                        other = sorted({n_ for u, n_ in ends["c" if fam == "conditions" else "h"] if abs(u - c[3]) <= .3 and n_ and n_ != ("crippled" if fam == "conditions" else what) and n_ != "attack"})
-                        rem.append((c[2], c[3], h, c[1], this, other))
-                rem.sort()
-                took_it = next((r for r in rem if r[4]), None)
-                stop = took_it[0] if took_it else e_       # a chance is a moment before the removal that took it was begun, or before it ran out
-                ch = []
-                for h in mates:
-                    sk = [(sid, F.sdata(sid)) for sid in (m.A[h].get("bar") or []) if sid and _takes(F, sid, fam)[0] and (h == a or not _takes(F, sid, fam)[1]) and (h != a or can_self(F.sdata(sid)))]
-                    if not sk: continue
-                    x = _first_free(E, h, a, sk, s_ + REACT_S, stop - .05, e_)
-                    if x is None: continue
-                    mine = next((r for r in rem if r[2] == h and r[0] >= x[0] - 1e-6), None)       # his own removal after that moment, whatever it took
-                    if mine is not None and not mine[4] and mine[5]: continue      # R-922 (c): he cast a removal and the record shows it took another condition: nothing he could do
-                    upto = mine[0] if mine else stop
-                    then = [[F.sname(c[1]), F.name(c[5]) if c[5] in m.PL else None] for c in F._by_agent.get(h, ()) if c[1] is not None and x[0] <= c[2] < upto - 1e-6 and not F.cast_on(c, a)]
-                    ch.append({"by": F.name(h), "id": h, "skills": x[1], "at": round(x[0] - s_, 1), "then": then, "after_s": round(e_ - x[0], 1),
-                               **({"own_removal": [F.sname(mine[3]), round(mine[0] - s_, 1), "took it" if mine[4] else ("took " + ", ".join(mine[5])) if mine[5] else "took nothing the record shows"]} if mine else {}),
-                               **({"self": True} if h == a else {})})
-                cost = None if frac is None else round((e_ - s_) * frac, 1)
-                wait = round(took_it[1] - s_ - min(c_["at"] for c_ in ch), 1) if took_it is not None and ch else None
-                slower = None if wait is None else round((wait / usual - 1) * 100)             # R-941: how much slower than the usual removal, in per cent
-                late = slower is not None and wait > LATE_REMOVAL * usual
-                row(s_, "fault" if ch and (took_it is None or late) else "context", "slowed", what=what, skill=skill, by=[F.name(src)] if src in m.PL else ["an archer"] if what == "Crippled" and skill == "Pin Down" else [],
-                    archer=bool(what == "Crippled" and skill == "Pin Down" and src not in m.PL), s=round(e_ - s_, 1), ran_out=took_it is None,
-                    removed=None if took_it is None else {"by": F.name(took_it[2]), "skill": F.sname(took_it[3]), "at": round(took_it[1] - s_, 1)},
-                    others=[{"by": F.name(r[2]), "skill": F.sname(r[3]), "at": round(r[1] - s_, 1), "took": r[5]} for r in rem if not r[4]],
-                    chances=ch, cost_s=cost, after_s=max((c_["after_s"] for c_ in ch), default=0), wait_s=wait, slower_pct=slower, late=late)
-                if took_it is not None and not ch: row(took_it[1], "good", "removed", what=what, by=[F.name(took_it[2]) + " " + F.sname(took_it[3])], s=round(took_it[1] - s_, 1))
-            # 3. every knockdown on him: could a prevention have been on him?
-            for k, src, kname in F.kds_on(a, t0, t1):
-                c = next((x for x in A_.get(a, ()) if x[0] == src and x[3] is not None and x[2] <= k <= x[3] + .6 and kd_skill(F.sdata(x[1]))), None)
-                pu = on_since(src, c[2] if c else k) if src in foes else None      # since when the player who knocked him down had been on him
-                start = min([x for x in (c[2] if c else None, pu) if x is not None], default=None)
-                ch, far = [], []
-                if start is not None:
-                    for h in mates:
-                        sk = [(sid, F.sdata(sid)) for sid in (m.A[h].get("bar") or []) if sid and tname(F, sid) in group(3)
-                              and ((h == a and (tag_of(F, sid)["on"].get("stops disables") == "self" or can_self(F.sdata(sid)))) or (h != a and tag_of(F, sid)["on"].get("stops disables") != "self"))]
-                        if not sk or not F.alive(h, k): continue
-                        best, reach = None, h == a
-                        for sid, sd in sk:
-                            rk, _usual = _rank_of(E, h, sd)
-                            if rk is None: continue
-                            lo = max(start + REACT_S, k - _rule_val(sd, "Duration", rk) + cast_s(sd))      # cast no earlier than would still hold at the knockdown
-                            u = lo
-                            while u <= k - cast_s(sd) + 1e-6:
-                                reach = reach or (F.dist(h, a, u) or 1e9) <= CAST_R
-                                u += .5
-                            x = _first_free(E, h, a, [(sid, sd)], lo, k - cast_s(sd), k)
-                            if x is not None and (best is None or x[0] < best[0]): best = x
-                        if best is not None: ch.append({"by": F.name(h), "id": h, "skills": best[1], "at": round(best[0] - k, 1), **({"self": True} if h == a else {})})
-                        elif not reach: far.append(F.name(h))
-                row(k, "fault" if ch else "context", "knocked down", skill=kname, by=[F.name(src)] if src in m.PL else [], instant=start is None, chances=ch, out_of_reach=far, cost_s=KD_S)
-                if c is None and src in foes: row(k, "their good", "knockdown landed", skill=kname, by=[F.name(src)], cost_s=KD_S)
-            for c in A_.get(a, ()):                         # a knockdown skill that finished on him with a prevention on him, and no knockdown
-                by, sid, cs, ce, how = c
-                if by not in foes or how != "finished" or not (t0 <= cs <= t1) or not kd_skill(F.sdata(sid)) or F.kds_on(a, cs, ce + .6): continue
-                up = next((x for x in _fx(E).get(a, ()) if x[2] in group(3) and x[0] <= ce <= x[1]), None)
-                if up is not None: row(ce, "good", "prevented", skill=tname(F, sid), of=m.roles[by], by=[(F.name(up[3]) + " " if up[3] in m.PL else "") + up[2]])
-            # 4. a prot ahead of a burst on him (the kill attempts he lived through)
-            for r in ATT or ():
-                if r["id"] != a or r["tm"] == tm or not (t0 <= r["t"] <= t1) or r["killed"]: continue
-                pr = [n_.replace(" PvP", "") for n_ in r["prots_up"]] + [n_.replace(" PvP", "") for n_, d_, o_ in r["prots_cast"] if o_ == "finished" and d_ <= CHANCE_S]
-                if pr: row(r["t"], "good", "prot ahead", skills=sorted(set(pr)), by=sorted(set(r.get("prots_by") or [])), dmg=r["dmg"])
+            _slow_rows(E, a, tm, t0, t1, row, ATT if ATT is not None else ())
     return sorted(out, key=lambda r: (r["t"], r["kind"]))
+
+
+ESCAPE_ANSWERS = ("collapsed on", "met by a full collapse")     # the answers of a split's own play that are a collapse on it (`jobs.split_plays`, R-428, R-429, R-508)
+
+
+def escapes(E, P):
+    """Escapes from a collapse (round 2, the specification's 3.4; R-909): for each player of a split, over the play in which his split is collapsed on (the
+    split's own play among the plays `P` whose answer is "collapsed on" or "met by a full collapse": from the collapse being told to the end of that
+    stretch of the split, ENGINE_NOTES 13), what was done to slow him and what his team and he did about it. `flag_saves`' reading on a new unit
+    (`_slow_rows`), its rows and their `side` the same, without the knockdowns and the prot ahead:
+      not interrupted   (a) a snare begun on him that landed, with an interrupt of his team ready, in range and in time. A fault.
+      slowed            (b) every stretch he was Crippled or under a slowing hex, with the removal that took it, each team mate (and he) who had a
+                        removal ready and was free, and how late it came (R-941's form). (c) `archer`: Crippled by an archer's Pin Down while leaving
+                        (the caster no player): said from the outcome, no interrupt chance and no dodge (R-909).
+      interrupted, removed                       good: the split's team's.
+      snare landed, interrupt landed             their good: the defenders' entry for the same events (each team's own, R-912).
+    `cost_s`: the seconds of his escape a stretch cost at his speed. `died`: he died within SAVE_DEATH_S of the row (a death fed by it). Each row names
+    its play (`play`), the collapse's span (`collapse`), whether the whole team turned on it (`full`), who came (`came`: the defenders' play of the same
+    stretch) and the split's players (`split`). A record beside the plays: no play reads it. The plays must be given; a split play whose player the
+    replay cannot name stops the reading (R-460)."""
+    if P is None: raise ValueError("escapes: the plays are needed (the split plays that are collapsed on), R-460")
+    m, M = E.m, E.M
+    deaths = _slow_ctx(E)[0]
+    out, seen = [], set()
+    for p in P:
+        if p.get("play") != "split" or p.get("side") != "attacker" or p.get("answer") not in ESCAPE_ANSWERS: continue
+        tm, t0, t1 = p["tm"], p["t0"], min(p["t1"], M.T)
+        ids = []
+        for r_ in p["who"]:
+            if (m.tag[tm], r_) not in E.agent: raise KeyError(f"escapes: {m.tag[tm]}'s {r_!r} of the split play at {t0} s is no player of the replay (R-460)")
+            ids.append(E.agent[(m.tag[tm], r_)])
+        d_ = next((q for q in P if q.get("play") == "split" and q.get("side") == "defender" and q["tm"] == 3 - tm and q["t0"] == p["t0"] and q.get("call") in ("collapse", "full collapse")), None)
+        for a in ids:
+            def row(t, side, kind, **kw):
+                if (a, round(t, 1), kind, kw.get("skill")) in seen: return        # two stretches of one split overlap by the seconds a play runs on after its phase
+                seen.add((a, round(t, 1), kind, kw.get("skill")))
+                out.append({"t": round(t, 1), "tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "id": a, "who": m.roles[a], "play": p.get("id"), "collapse": [t0, t1],
+                            "full": p["answer"] == "met by a full collapse", "came": list(d_["who"]) if d_ is not None else [], "split": list(p["who"]), "side": side, "kind": kind,
+                            "died": any(t <= d <= t + SAVE_DEATH_S for d in deaths.get(a, ())), **kw})
+            _slow_rows(E, a, tm, t0, t1, row, None, kds=False, whats=("snare",))
+    return sorted(out, key=lambda r: (r["t"], r["kind"]))
+
+
+def say_escape(r):
+    """One row of `escapes` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    return say_save(r).replace(" (the runner)", " (himself)")
 
 
 def runner_pushed(E, P=None):
@@ -3963,8 +4037,9 @@ def say_save(r):
     """One row of `flag_saves` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
     nm = lambda s_: (s_ or "").replace(" PvP", "")
-    head = f"{clk(r['t'])} {r['team']}'s {r['who']} (run {clk(r['run'][0])} to {clk(r['run'][1])}), {r['side']}: "
-    cost = "" if r.get("cost_s") in (None, 0) else f" Cost: {r['cost_s']:g} s of flag time."
+    esc = "collapse" in r                                  # a row of `escapes`: a split player in a collapse, not a runner on a run
+    head = f"{clk(r['t'])} {r['team']}'s {r['who']} (" + (f"on the split, {'the whole team turns on it' if r['full'] else 'collapsed on' + (' by ' + ', '.join(r['came']) if r['came'] else '')} {clk(r['collapse'][0])} to {clk(r['collapse'][1])}" if esc else f"run {clk(r['run'][0])} to {clk(r['run'][1])}") + f"), {r['side']}: "
+    cost = "" if r.get("cost_s") in (None, 0) else f" Cost: {r['cost_s']:g} s of " + ("his escape." if esc else "flag time.")
     died = " He died within 10 s." if r["died"] else ""
     k = r["kind"]
     if k == "not interrupted":
@@ -3978,6 +4053,7 @@ def say_save(r):
         for c in r["chances"]:
             s += f" {c['by']}{' (the runner)' if c.get('self') else ''} had {', '.join(nm(x) for x in c['skills'])} ready and was free from {c['at']:g} s"
             s += (f"; cast {', '.join(nm(x[0]) + (' on ' + x[1] if x[1] else '') for x in c['then'])} first" if c["then"] else "")
+            s += "".join(f"; his {nm(x[0])} begun at {x[1]:g} s was interrupted" + (f" by {nm(x[2])}" if x[2] else "") for x in c.get("stopped") or ())
             s += (f"; his {nm(c['own_removal'][0])} at {c['own_removal'][1]:g} s {c['own_removal'][2]}" if c.get("own_removal") else "") + f"; slowed {c['after_s']:g} s after that."
         if r.get("wait_s") is not None:
             s += f" From the first chance to the removal: {r['wait_s']:g} s, " + (f"{r['slower_pct']}% slower than the usual removal" if r["slower_pct"] > 0 else "no slower than the usual removal" if r["slower_pct"] == 0 else f"{-r['slower_pct']}% quicker than the usual removal") + (": late." if r["late"] else ".")
@@ -4048,7 +4124,7 @@ def say_checks(rows):
     return L, faults
 
 
-def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None):
+def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None, ESC=None):
     """{play id: its execution record} for the plays of one match (kept beside the plays; no play reads it). With the match's deaths (`deaths`), each record
     carries `deaths`: for the play's own players and for the enemy players it met, which deaths fell inside the play (their places in the deaths record), so
     the faults are said on the play (stage X4). With the kill attempts (`attempts`, `pressure`), each carries `attempts` and `pressure` the same way: the
@@ -4091,6 +4167,10 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
             X, Y, t0, t1 = E.players(p)
             Xs, Ys = set(X), set(Y)
             r["pushed"] = {"own": [i for i, x in enumerate(PSH) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(PSH) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if ESC is not None:                                # round 2 (3.4): the rows of `escapes` inside the play, as places in `escapes`, as `saves`
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            r["escapes"] = {"own": [i for i, x in enumerate(ESC) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(ESC) if x["id"] in Ys and t0 <= x["t"] <= t1]}
         out[p["id"]] = r
     return out
 
@@ -4111,7 +4191,7 @@ if __name__ == "__main__":
         for d in deaths(E_, A_, P_, T_):
             if d["t"] >= frm: print(say_death(d, T_) + "\n")
         sys.exit()
-    if a[0] in ("saves", "checks", "pushed"):                    # python3 execution.py saves <report id> [m:ss]: saving a flag run, row by row (round 2, 3.1); checks <report id>: round 2's checks of the data on one match
+    if a[0] in ("saves", "checks", "pushed", "escapes"):                    # python3 execution.py saves <report id> [m:ss]: saving a flag run, row by row (round 2, 3.1); checks <report id>: round 2's checks of the data on one match
         import moments
         from scoreboard import Scoreboard
         st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
@@ -4121,6 +4201,10 @@ if __name__ == "__main__":
             L_, bad_ = say_checks([round2_checks(E_)])
             print("\n".join(L_))
             if bad_: sys.exit("FAULT (R-460): " + "; ".join(bad_))
+            sys.exit()
+        if a[0] == "escapes":                              # python3 execution.py escapes <report id> [m:ss]: escapes from a collapse, row by row (round 2, 3.4)
+            for r in escapes(E_, __import__("jobs").plays(M, M.records())):
+                if r["t"] >= frm: print(say_escape(r) + "\n")
             sys.exit()
         if a[0] == "pushed":
             for r in runner_pushed(E_, __import__("jobs").plays(M, M.records())):
