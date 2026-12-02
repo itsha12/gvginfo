@@ -5470,7 +5470,8 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):
     first = _answer_words(s, SPLIT_READS[0], us, them, who, there(SPLIT_READS[0]) or (list(names) if names else []), coming(SPLIT_READS[0]))
     second = _answer_words(s, SPLIT_READS[1], us, them, who, there(SPLIT_READS[1]), coming(SPLIT_READS[1]), named=f"{us}'s " in first.replace(f"{us}'s ground", ""))
     off = lambda x, r_: x[len(f"{r_} s in, "):]
-    if off(first, SPLIT_READS[0]) == off(second, SPLIT_READS[1]): answer = f"The answer: {SPLIT_READS[0]} and {SPLIT_READS[1]} s in, {off(first, SPLIT_READS[0])}."      # the same at both reads: said once
+    same = _answer_words(s, SPLIT_READS[1], us, them, who, there(SPLIT_READS[1]), coming(SPLIT_READS[1]))      # the second read with the team named, as the first is
+    if off(first, SPLIT_READS[0]) == off(same, SPLIT_READS[1]): answer = f"The answer: {SPLIT_READS[0]} and {SPLIT_READS[1]} s in, {off(first, SPLIT_READS[0])}."      # the same at both reads: said once
     else: answer = f"The answer: {first}. {second}."
     # how the split went on, from its own record: every stretch it is told in, what it took and lost, how many of their players it held
     ST = sorted(s["stretches"], key=lambda x: (x[0], x[1]))
