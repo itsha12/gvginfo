@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Opus, Report lane): the team report on `round2-team-report-3` fbaf7b0
+- Branch from `round2-team-report` with main's pages; the exporter's round 2 code (5d7630c9: two-minute tallies, execution entries), kept off main by 4a183e9e, put back on main's exporter.
+- R-982: the page's share was on main already (d8f3be45, 683ee263, 22a6e722); point 6 finished (a push's answer in bold). Sentences': point 4's base res words in the held, numbers, death and base res lines, 10 ("reaches at X"), 11 ("is defended by", "flagging on").
+- R-990: the exporter writes each match's `usual` (cases.usual_lines: id, kind, scenario, t, team, call, his time, second read, line) from an engine that has it. The team report puts each sentence on the card of the same team and second, in place of round 3's three places, else as its own entry in the team's Decisions; a marking box each (as a decision; id `u-<play id>`). `LINES_ON` stays false; `#/report/<id>/lines` shows them.
+- Checked locally on the five round 1 reports, both views, switch on and off (Sentences' scratch output for Men v RACK and cd45824c: 29 and 34 sentences, each once). The exporter's new step not run (no full run in a chat).
+
 ## 2026-12-02, night (Opus, documents only): R-990 filed; PLAN sections 1, 8 and 12 brought up to date
 - His three "Yes." to the plan read against what had been done. R-990: round 2's team reports carry the decision sentences of R-962's form for him to mark, shown once R-947's check and the gate (R-956) have landed; amends R-954 (marked where it stands); DEFINITIONS to match.
 - Back on round 2's lists: R-947's check (Reading, next, reading `cases.py usual` from `round2-sentences`); the Lord push with aggressiveness (R-917) and spikes saved (Sentences, after the gate, movable to round 3).

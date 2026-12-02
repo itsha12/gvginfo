@@ -53,9 +53,9 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    on the series of `winmodel-series`:** the win model's price the default, the account's parts and the win chance
    line told from the win model; then the accounts' similar-spots line in R-962's form and the gate (R-956) on the
    usual results; then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917; first whether the Lord
-   record's Blind misses include Blurred Vision, R-707) and spikes saved, each team. **Report:** his 13 points
-   (R-982); the decisions on the team report from `cases.usual_lines(X, reports, rids)` with a marking box each,
-   shown only once R-947's check and the gate have landed (R-990).
+   record's Blind misses include Blurred Vision, R-707) and spikes saved, each team; R-982's points 4, 10, 11 (words).
+   **Report:** built on `round2-team-report-3` fbaf7b0: R-982's page share; each decision's sentence with a marking box
+   behind `LINES_ON` (off until R-947's check and the gate, R-990; `#/report/<id>/lines` shows it). Lands at the checkpoint.
 4. **Opus:** first 3.8's specification (vine seed, obelisk; before Reading's step 9); then the Train batch keeps the
    series and runs the reports on it, its digest with a hash of the per-play execution measures (notes 45); then the
    script of the checkpoint's grid count and first ledger (R-958).
