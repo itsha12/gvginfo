@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, with the third set's run started (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026, after the third set's run (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -328,7 +328,7 @@ Four candidates, mirrored, the same 111,246 readings; the gains paired by match 
   10 (8 to 9 points), a team held in its base late (-6.2), the over-reaction.
 - His answers of 2 December filed: R-976 (the opening's chance at 1:00), R-977 (the last minutes' view, built after the switch).
 
-## The third set (R-978, 2 December): built, tested as code, run 46802344891 started
+## The third set (R-978, 2 December): built, tested as code, run 46802344891 read (the next section)
 His words, to the price question: "(d) anything else we can fix?", then to the list of nine: "Let's go with everything except for items 8 and 9" (out: the
 health lead by hall, training on more matches). Thirteen columns more in the table (`features.PRICE_CANDIDATES`, 31 in all) and ten variants more
 (`model.VARIANTS`, 34), each **the four together with its own inputs on top**. Engine files: `features.py`, `model.py`. No play moved.
@@ -369,6 +369,54 @@ as 1.4 to 1.6. That is where `lord_catchup` failed (from 27:00 a lead of 1,000+ 
 - Decided by Claude (his to overrule): the 30 s window (the Opus measurement's); a knock-down 4 s apart; pinned over 180 s at the audit's 60 points; the
   reach's marks and its cap at 2; the clock's steps; `the clock in two-minute steps` added as a candidate of its own, so the steps are told from the inputs.
 - Not built: a monk's hexes up now (their ends are modelled; the starts are read), a res skill left (no record).
+
+## The third run (run 46802344891, 2 December; success; artifact `price-candidates`)
+Twelve candidates, mirrored, the same 111,246 readings of 1,009 matches; gains paired by match, matches drawn again 400 times (a scratch script on the
+artifact's series, no fit). Log loss by stage; "over the four" is the gain over the four together of the same run (* = clear of nought).
+
+| Price | Whole | 0 to 5 | 5 to 10 | 10 to 18 | 18 to 24 | 24 to 26 | 26 to 28 | To 26:00 | Over the four, whole | Over the four, 26 to 28 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3598 | 0.3384 | 0.3713 | 0.3905 | 0.3900 | 0.3328 | 0.3608 | | |
+| As it is | 0.3482 | 0.3488 | 0.3254 | 0.3568 | 0.3841 | 0.3809 | 0.2988 | 0.3489 | -0.0031 (-0.0098 to +0.0024) | +0.0052 (-0.0144 to +0.0282) |
+| The four together | 0.3451 | 0.3462 | 0.3210 | 0.3542 | 0.3813 | 0.3729 | 0.3040 | 0.3457 | | |
+| The monks under pressure | 0.3446 | 0.3456 | 0.3205 | 0.3531 | 0.3830 | 0.3745 | 0.2999 | 0.3453 | +0.0005 (-0.0016 to +0.0026) | +0.0041* |
+| **The tiebreak reached** | 0.3448 | 0.3466 | 0.3212 | 0.3545 | 0.3835 | 0.3672 | **0.2614** | 0.3461 | +0.0003 (-0.0013 to +0.0022) | **+0.0427 (+0.0130 to +0.0775)*** |
+| The clock in two-minute steps | 0.3449 | 0.3462 | 0.3209 | 0.3542 | 0.3811 | 0.3733 | 0.2963 | 0.3457 | +0.0001* | +0.0077 (+0.0040 to +0.0117)* |
+| A boost that cannot be stopped | 0.3451 | 0.3460 | 0.3210 | 0.3546 | 0.3813 | 0.3720 | 0.3046 | 0.3457 | -0.0000 | -0.0005 |
+| The fight state before | 0.3455 | 0.3465 | 0.3213 | 0.3547 | 0.3820 | 0.3743 | 0.3034 | 0.3461 | -0.0004* | +0.0007 |
+| Deaths that last to the end | 0.3456 | 0.3465 | 0.3215 | 0.3552 | 0.3822 | 0.3758 | 0.2951 | 0.3464 | -0.0005* | +0.0090* |
+| Pinned in its base | 0.3464 | 0.3469 | 0.3217 | 0.3564 | 0.3831 | 0.3767 | 0.3085 | 0.3470 | -0.0013* | -0.0044 |
+| Strength learned without the clock | 0.3505 | 0.3492 | 0.3286 | 0.3587 | 0.3883 | 0.3830 | 0.3273 | 0.3509 | -0.0055* | -0.0232* |
+| Strength learned from the match | 0.3506 | 0.3482 | 0.3279 | 0.3591 | 0.3909 | 0.3883 | 0.3323 | 0.3508 | -0.0055* | -0.0282* |
+| The third set together | 0.3534 | 0.3491 | 0.3318 | 0.3647 | 0.4006 | 0.3864 | 0.2796 | 0.3545 | -0.0083* | +0.0245 |
+
+**Each against its own check** (the four together first, then the candidate)
+- **The tiebreak reached mends the tiebreak.** A Lord damage lead of 1,000+ from 27:00: said 82.0, won 97.6 becomes said 92.8 (gap +4.9, +2.4 to +7.5,
+  for +15.6); with fewer players alive said 63.6 becomes 84.6, won 92.4 (+7.8, not clear, for +28.9). A lead the team behind cannot make up, from 26:00:
+  said 87.1 becomes 95.1, won 98.3 (118 matches). The last two minutes are the best any price has had (0.2614; strength with the clock alone had 0.2887);
+  nothing is lost before 26:00 (-0.0004, not clear) and no other check moves (jumps 8.1% for 8.2%; the strength fault -2.5, -7.7, -8.4). One cost: a
+  team with more players out to the end is said 18.9 for 17.5, won 15.4 (gap -3.5, clear, for -2.1). hdm v HC 524ee2e7, 26:00 to 27:50 (hdm 7,973
+  ahead on Lord damage with three down at 27:00, won): the four together said hdm 43, 55, 37, 18, 37%; this 78, 82, 74, 53, 72%.
+  https://gvg.report/report/524ee2e7-d9a8-53fe-aa2f-2529db6eedce#map  Men v HC fab6db23 from 27:00 (HC ahead after Men's five died in its base, won): 78, 76, 90
+  becomes 93, 98, 98. https://gvg.report/report/fab6db23-d17f-5f25-a3ad-21d104f56939#map
+- The clock in two-minute steps: a small clear gain in the last two minutes (+0.0077), nothing before; the tiebreak from 27:00 said 84.5 for 82.0. Not
+  fitted with the tiebreak reached yet (the together fit holds every input).
+- Deaths that last to the end: better in the last two minutes (+0.0090, clear), a hair worse before (-0.0007, clear); its check -1.5 for -2.1 (neither clear).
+- A boost that cannot be stopped: its check is mended (said 82.6 for 81.2, won 83.2: +0.7 for +2.0; a boost 0 to 30 s away +0.6 for +1.8) at no gain
+  and no loss on the test. His rule holds in the data: where the flag cannot arrive the boost was underpriced, and now is not.
+- The monks under pressure: level on the test (+0.0005), clear only at 26 to 28; its check moves from +1.2 to -0.2 (hexes) and +1.4 to +1.0 (a monk
+  knocked down); it jumps most (9.9% of steps for 8.2%; 31% undone). The Opus gaps (+3.5, +1.7) were mostly inside what the four already price.
+- Pinned in its base: its check a little better (from minute 20 -4.1 for -5.5) at a clear loss on the test. The fight state before: the flicker is
+  not mended (2.4 for 2.3) and it loses a hair. Left.
+- Strength learned from the match hurts, with or without the clock (-0.0055, clear; worst late): kills and boosts so far paired with the strength
+  gap let the fit learn which teams won. The stronger team behind from minute 10 stays 8 to 9 points too high in every candidate.
+- The third set together is the worst of the run: the changes do not add, as in the first run.
+
+**The price named for his word:** the four together with the tiebreak reached (strength with the clock, death penalty by player, a health lead, the
+monks' energy, and the Lord damage lead set against what the team behind can still do). Over the stand-in +0.0156 (+0.0054 to +0.0252); whole 0.3448;
+to 26:00 0.3461; the last two minutes 0.2614 for the stand-in's 0.3328. Next to try, at a later batch and not before the switch: it with the clock in
+two-minute steps and the boost that cannot be stopped, in one fit. Still wrong: the stronger team behind from minute 10 (8 points), a team held in its
+base late (5 to 6), the over-reaction (a quarter of its jumps undone), a team with more players out at the end 3.5 too high.
 
 ## What follows
 1. His word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in

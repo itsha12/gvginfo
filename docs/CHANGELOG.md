@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, small hours (Fable, Reading lane): the third set's run read (run 46802344891); one price named
+- Twelve candidates read mirrored on the same 111,246 readings, by stage with the split at 26:00, each paired by match against the four together; notes 45, "The third run".
+- The tiebreak reached mends the tiebreak: a Lord damage lead of 1,000+ from 27:00 said 92.8 for 82.0, won 97.6; the last two minutes 0.2614 for 0.3040 (+0.0427, clear), nothing lost before 26:00; whole 0.3448. hdm v HC at 27:00: hdm 74% for 37%, won.
+- Small or nil: the clock in two-minute steps (+0.0077 in the last two minutes), a boost that cannot be stopped (its check mended, the test level), the monks under pressure (level, jumps most), deaths that last to the end. Hurt: pinned in its base, the fight state before, strength learned from the match (-0.0055), all together (-0.0083).
+- Named for his word: the four together with the tiebreak reached. No price switched, no play moved.
+
 ## 2026-12-02, late night (Fable, Reading lane): the third set of fixes to the price built (R-978); run 46802344891 started
 - His words to the price question: "(d) anything else we can fix?", then "Let's go with everything except for items 8 and 9". R-978 filed: seven fixes tried in one run before any switch; out, the health lead by hall and more matches.
 - R-707 first (`features.py monk-cover`, 40 matches): gvg.report's interrupts of monks pass (1,109 of 1,109 with the raw interrupt or stopped cast), hexes on monks pass as hexes put on (97% with the caster's cast at the monk), enchantments pass as an estimate (ends modelled in half); its knock-down list fails (270 of 1,060 knock-downs in the raw track have no row), so that input reads the track.
