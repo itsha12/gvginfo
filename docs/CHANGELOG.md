@@ -4,6 +4,7 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 
 ## 2026-12-02, evening (Fable, Reading lane, a new session): R-983 filed
 - His word "(a)": the fit of record lands with round 2 at its checkpoint, not before; until then the reports and Sentences use the wide set's held-out series of run 46888539663 (`winmodel-series` 120da00). DEFINITIONS, HANDOFF to match; documents only.
+- Round 2 on `round2-reading`: `price-switch` and main merged in (no play differs on the development set); step 2 built, the main fight while a split is out (R-914; `execution.main_even_rows`): 114 rows in 42 of 82 matches, no play moved, 323 Classic rows pass (2310a33e; notes 44).
 
 ## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
 - His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
