@@ -218,8 +218,18 @@ class GameState:
             if r[1] == "dt" and r[2] in self.m.PL: self.death_times[r[2]].append(r[0] / 10)
 
     def next_res(self, t):
-        """Base res happens every 2 minutes of match clock."""
-        return (int(t // RES_EVERY) + 1) * RES_EVERY
+        """The next base res after second t. Base res happens every 2 minutes of the game's clock, which the stored clock of some matches runs apart
+        from: the match's own offset is in every reading of it (R-907, round 2's step 12; `Match.res_clock`, `execution.res_offset`)."""
+        off = self.m.res_off
+        return (int((t - off) // RES_EVERY) + 1) * RES_EVERY + off
+
+    def res_marks(self, end, frm=0):
+        """Every base res after second `frm`, up to `end` and with it, on the stored clock."""
+        return list(range(self.next_res(frm), int(end) + 1, RES_EVERY))
+
+    def res_phase(self, t):
+        """The seconds since the last base res at second t (before the first: since the start of its two minutes)."""
+        return (t - self.m.res_off) % RES_EVERY
 
     def _flag(self):
         caps = [(t / 10, self.m.team(a)) for t, typ, a in self.m.o.get("flags", []) if typ == "flagstand_captured" and self.m.team(a)]

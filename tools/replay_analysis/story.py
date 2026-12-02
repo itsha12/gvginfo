@@ -120,7 +120,7 @@ def state_line(M, t):
             elif sd is not None and sd != side and kind in GROUND: bits.append(f"{_names(M, sorted(g))} splitting at {where}{vs}{flag}")
             elif sd == side and kind in GROUND and foes: bits.append(f"{_names(M, sorted(g))} defending at {where}{vs}{flag}")
             else: bits.append(f"{_names(M, sorted(g))} at {where}{vs}{flag}")
-        if dead: bits.append(f"{_names(M, dead)} dead (base res in {round(RES_EVERY - t % RES_EVERY)} s)")
+        if dead: bits.append(f"{_names(M, dead)} dead (base res in {round(st.next_res(t) - t)} s)")
         parts.append(f"{m.tag[tm]}: " + "; ".join(bits))
     return f"STATE. " + ". ".join(parts) + "."
 
@@ -493,7 +493,7 @@ def _death_events(M):
             while j + 1 < len(ds) and ds[j + 1][0] - ds[j][0] <= 10: j += 1
             lines = []                                    # one line per place and base-res outcome; nobody twice in a line
             for td, a in ds[i:j + 1]:
-                nxt = (int(td) // RES_EVERY + 1) * RES_EVERY; res = nxt - td
+                nxt = st.next_res(int(td)); res = nxt - td
                 based = any(M.AL[a][u] for u in range(min(nxt, M.T), min(nxt + 4, M.T) + 1))
                 late = res <= 5 and not based and nxt + 4 <= M.T      # seen in the replay, not read off the clock
                 key = (_where(M, a, td - 2), late)
@@ -507,7 +507,7 @@ def _death_events(M):
         for td, a in ds:
             up = next((u for u in range(int(td) + 2, M.T + 1) if M.AL[a][u]), None)
             if up is None: continue
-            if min(up % RES_EVERY, RES_EVERY - up % RES_EVERY) <= 4: base[(tm, round(up / RES_EVERY) * RES_EVERY)].append(a)
+            if min(st.res_phase(up), RES_EVERY - st.res_phase(up)) <= 4: base[(tm, round((up - m.res_off) / RES_EVERY) * RES_EVERY + m.res_off)].append(a)
             else:
                 by = next((c for tc, c, tg in res_casts if up - 10 <= tc <= up + 2 and m.team(c) == tm and (tg == a or tg is None)), None)
                 out.append((up, f"{m.tag[tm]}'s {m.roles[a]} is resurrected" + (f" by {m.roles[by]}" if by is not None else "") + f" at {_where(M, a, up)} ({round(up - td)} s after dying)"))
@@ -526,7 +526,7 @@ def _death_events(M):
         v = st.geo.npcs.get(a)
         if v and v.get("team") in resign and abs(td - resign[v["team"]]) <= 1.5: continue
         if v and v.get("team") in m.tag and v["kind"] == "guild_lord":
-            out.append((td, f"{m.tag[3 - v['team']]} kills {m.tag[v['team']]}'s Guild Lord ({round(RES_EVERY - td % RES_EVERY)} s before the base res): {m.tag[3 - v['team']]} wins"))
+            out.append((td, f"{m.tag[3 - v['team']]} kills {m.tag[v['team']]}'s Guild Lord ({round(st.next_res(td) - td)} s before the base res): {m.tag[3 - v['team']]} wins"))
         elif v and v.get("team") in m.tag:
             out.append((td, f"{m.tag[3 - v['team']]} takes {m.tag[v['team']]}'s {v['kind'].replace('_', ' ')}"))
     for tm, xs in M.foot_dead.items():

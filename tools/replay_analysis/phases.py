@@ -83,7 +83,7 @@ def segment(st):
     """Phase boundaries: setup changes lasting MIN_PHASE s, deaths, res times, captures."""
     sigs = [setup(st, t)[0] for t in range(0, st.end)]
     hard = set(int(t) for a in st.m.PL for t in st.death_times.get(a, []))
-    hard |= set(range(RES_EVERY, st.end, RES_EVERY)) | {int(t) for t, _ in st.caps}
+    hard |= set(st.res_marks(st.end - 1)) | {int(t) for t, _ in st.caps}
     cuts, cur = [0], sigs[0]
     t = 1
     while t < st.end:

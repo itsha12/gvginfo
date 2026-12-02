@@ -2592,30 +2592,55 @@ def _back(E, a, td):
     return None if dead is None else next((u for u in ts if u > dead and F.alive(a, u)), None)
 
 
-RES_CLOCK_OFF_S = 3         # the base res is counted as off the stored clock's two-minute mark from this far (a return is found by a sample up to a second or so after it, so 1 to 2 s before the mark is on it); a count for his eye, nothing reads it
+RES_CLOCK_OFF_S = 3         # the base res is off the stored clock's two-minute mark from this far (R-907): the match's base res is then read at its own second (`res_offset`). Also how far apart two returns may lie and still be one base res
+RES_FOUND_S = -0.8          # where a return at the base res is found against the mark in a match whose clock is right: the middle of 7,723 such returns in 876 matches (2026-12-02; a sample finds him up to a second or so after, and the dead come back a little before the mark)
 
 
-def res_clock(E):
-    """R-907: where the base res falls on the match's stored clock. The dead who come back with no resurrection skill cast on them (`raised` None) come
-    back at the base res, every two minutes; on the stored clock that is the two-minute mark in most matches and 10 to 13 s before it in some (found
-    2026-11-30 on the development set: 3 of 82; his word: the clock diverges like this in matches he has reviewed, an offset for those matches may be
-    all it needs). {n: such returns, phase: the middle of their seconds against the nearest mark (under nought: before it), away: those more than
-    RES_CLOCK_OFF_S from that middle (something else brought him back, which the record does not show)}. A record for the count on every match
-    (`moments.py all` says it at the end of a run); nothing reads it and no reading is moved by it."""
-    import statistics
+def res_offset(m):
+    """R-907, round 2's step 12: the seconds by which this match's base res lies off the two-minute mark of its stored clock, taken from the match's own
+    base res. His word: the stored clock of some matches runs apart from the game's two-minute clock, and an offset for those matches is what it needs.
+    The dead who come back with no resurrection skill cast on them (`raised` None) while the match is still on (a player dead when the Lord dies is
+    stood up with the end of the match: no base res) come back at the base res, all at one second of the two minutes. The match's base res is the
+    largest set of such returns within RES_CLOCK_OFF_S of one of them, counted round the two minutes (of two sets of one size, the one nearer the mark). Where
+    that set is two returns or more and its middle is within RES_CLOCK_OFF_S of where a return is found in a match whose clock is right (RES_FOUND_S),
+    the base res is on the mark (`kind` "on", `off` 0). Off the mark, the offset is taken (`kind` "off"; `off` the middle less RES_FOUND_S, to the
+    second) where the set is two returns or more, more than half of them, and no two players outside it came back together (a second base res at
+    another point of the two minutes: the clock does not hold one base res, `kind` "no one clock", `off` 0 and the match named at the end of the
+    run). One return alone, or none, proves nothing (an unrecorded resurrection looks the same): `off` 0.
+    {off, kind, n, phase, away: the returns outside the set}. Every reading of the base res goes through it (`GameState.next_res`, `res_marks`,
+    `res_phase`); `Match.res_clock()` holds it. Checked against gvg.report's own recorded length (R-707): notes 44 round 2, step 12."""
+    import statistics, forensics
+    from types import SimpleNamespace
     from common import RES_EVERY
-    F, m, ph = E.F, E.m, []
-    pl = set(m.PL)
+    E = SimpleNamespace(F=forensics.Forensics((m.o.get("meta") or {}).get("id"), m), m=m)
+    F, pl = E.F, set(m.PL)
+    lords = {i for i, a in enumerate(m.A) if a.get("npc") == "guild_lord"}
+    over = min((e[0] / 10 for e in F.ev if e[1] == "dt" and e[0] is not None and e[2] in lords), default=None)
+    rel = lambda v: (v + RES_EVERY / 2) % RES_EVERY - RES_EVERY / 2          # a difference of two seconds of the two minutes, the short way round
+    back = []
     for e in F.ev:
         if e[1] != "dt" or e[0] is None or e[2] not in pl: continue
         a, td = e[2], e[0] / 10
-        back = _back(E, a, td)
-        if back is None or raised(E, a, td) is not None: continue
-        v = back % RES_EVERY
-        ph.append(round(v if v < RES_EVERY / 2 else v - RES_EVERY, 1))
-    if not ph: return {"n": 0, "phase": None, "away": 0}
-    md = statistics.median(ph)
-    return {"n": len(ph), "phase": round(md, 1), "away": sum(1 for v in ph if abs(v - md) > RES_CLOCK_OFF_S)}
+        u = _back(E, a, td)
+        if u is None or (over is not None and u >= over) or raised(E, a, td) is not None: continue
+        back.append((u, a))
+    if not back: return {"off": 0, "kind": "no return", "n": 0, "phase": None, "away": 0}
+    mid = lambda g: statistics.median(rel(x[0]) for x in g)
+    best = max(([x for x in back if abs(rel(x[0] - c[0])) <= RES_CLOCK_OFF_S] for c in back), key=lambda g: (len(g), -abs(mid(g) - RES_FOUND_S)))
+    out = [x for x in back if x not in best]
+    ph = round(mid(best), 1)
+    r = {"off": 0, "n": len(back), "phase": ph, "away": len(out)}
+    if len(back) == 1: r["kind"] = "one return"
+    elif len(best) >= 2 and abs(ph - RES_FOUND_S) < RES_CLOCK_OFF_S: r["kind"] = "on"
+    elif len(best) < 2 or len(best) * 2 <= len(back) or any(x[1] != y[1] and abs(x[0] - y[0]) <= 1 for x in out for y in out): r["kind"] = "no one clock"
+    else: r["kind"], r["off"] = "off", int(round(ph - RES_FOUND_S))
+    return r
+
+
+def res_clock(E):
+    """R-907: where the base res falls on the match's stored clock, the record beside the plays (`res_offset`, which every reading of the base res
+    goes through since round 2's step 12; `moments.py all` says the matches off the mark and those that hold no one base res at the end of a run)."""
+    return dict(E.m.res_clock())
 
 
 RAISED_LAG_S = 2            # a player brought back by a resurrection skill is found alive by his next sample, up to this long after the cast finished (his samples are about a second apart: 0 to 1.2 s on the development set)

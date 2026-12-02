@@ -139,6 +139,39 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   wait, in the lists file; a defence left unused is judged on how long its chance stood, the same cut-off as a late one.
 - Not built: the snares on a pusher who chases (step 13); a chance that closes for a second and opens again is two rows (1:36 and 1:38 above).
 
+## Step 12: the base res at the match's own second (`execution.res_offset`; R-907, R-940; 2026-12-02)
+- What it is. In some matches the stored clock runs ahead of the game's own two-minute clock, so the dead come back some seconds before the
+  stored 2:00, 4:00 and so on. Every reading of the base res (the base res plays, caught out, left before the res, held in base to the res, the
+  hard res, a position's `res_in`, the story's lines) now reads it at the match's own second: `GameState.next_res`, `res_marks`, `res_phase`,
+  from `Match.res_clock()` ({`off`, `kind`, `n`, `phase`, `away`}), which is also the `res_clock` record beside the plays.
+- How the offset is taken (the docstring has it in full). The returns with no resurrection skill, while the match is on; the largest set of them
+  at one point of the two minutes (within `RES_CLOCK_OFF_S`, 3 s). On the mark where that set's middle is within 3 s of where a return is found
+  in a match whose clock is right (`RES_FOUND_S`, −0.8 s: the middle of 7,723 such returns). Off the mark the offset is taken only where the set
+  is two returns or more, more than half of them, and no two players outside it came back together; else the match stays on the mark and is
+  named at the end of the run ("no one clock", or one return alone).
+- Found on the way (a check, R-452): a player dead when the Lord dies is stood up with the end of the match. About 150 such "returns" were counted as
+  base res by round 1's count, and many of its 47 matches "off the mark" were only that (returns 11 to 15 s before the stored end).
+- The record first (R-707), all 1,015 read matches: on the mark 883; off 25, all early, by 3 to 12 s, steady through the match (Men v Apes
+  149fbdc6: nine returns at five base res, all 12.3 to 13.0 s before the mark); no return 51; one return 50 (three of them off the mark and
+  left on it: 1796f9bc, 81c3fba6, 82fa12be); no one clock 6 (1f65fd3b, 681495c7, 7491864f, 90ad5f3b, dc8e5146, da4ecc5f). The second witness:
+  gvg.report's recorded length ends 10 to 17 s after the Lord's death (nearly always 11 to 15) in the 803 matches on the mark with one, and that much plus the offset
+  in all 22 off matches with one (Men v Apes 25 s, offset 12; Crew v Free 15 s, offset 3). Not used by the reading; it is the check.
+- For the list, not built: five of the six "no one clock" matches have a recorded length far short of their Lord's death (153 s against 979 s
+  in cope v Crew 681495c7) and a base res that drifts through the match: their clock is not to be trusted for any reading (a question for him:
+  out, as the henchman games are?). In several DUM matches many returns fall away from the res with no resurrection skill in the record
+  (64b0a2fa 7 of 13): a resurrection `raised` does not see. The recorded length could give an offset where a match has one return or none.
+- The development set (82 matches) against the run before: three matches are read at an offset (Men v Apes 149fbdc6 −12 s, 옷옷옷옷 v Men
+  36a65ac6 −11 s, QenK v Fun 7ff01864 −9 s, the last a game kept as a test only) and every play that moves is in them: 151 plays change
+  (`res_in` in the position on nearly all; `clock.hard_res` on 26; the scenario's words on 7; `t1` on 4; a flag lead on 3), 4 "pinned" plays go
+  and 3 come at the res's own second, and 11 base res plays are new, which were not told while the res was read 9 to 12 s late. The other 79
+  matches: no play differs. 323 Classic rows pass; the review key's other counts are the same as the run before.
+  First example for his mark: Men v Apes (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map), the base res at 3:48, 5:48, 7:48 and 9:48 of the
+  stored clock: "Men has 7 in Apes's base at the base res: 7 stay" (told at 3:28) was not a play before.
+- What moves besides: `res_in` is an input of the win model and of the deaths model, so their fits move with the checkpoint's Train batch (the
+  25 matches); `state.py` is a measurement module, so prepared data is built again.
+- Decided by Claude (his to overrule): an offset is applied from 3 s (the count's own line), to the whole second; two returns that agree are
+  needed; a match that holds no one base res stays on the mark and is named, the run does not stop.
+
 ## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
 - **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
   (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual

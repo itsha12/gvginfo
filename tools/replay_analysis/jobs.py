@@ -1256,7 +1256,7 @@ def _hard_res(M):
                     u = min(int(td) + 1, M.T)
                     while u <= M.T and not M.AL[a][u]: u += 1
                     if u > M.T or u - td < HARD_RES_DEAD_S: continue
-                    if abs(u - round(u / RES_EVERY) * RES_EVERY) > 3: out[tm].append([u, a])
+                    if min(M.st.res_phase(u), RES_EVERY - M.st.res_phase(u)) > 3: out[tm].append([u, a])
         M._hres = {tm: sorted(v) for tm, v in out.items()}
     return M._hres
 
@@ -1553,7 +1553,7 @@ def res_factors(M, p):
     stay. The 12:00 breakpoint of R-613 is recorded (`late`) and not counted: it showed nothing in the stays. A record beside the call and no verdict (R-617:
     whether a stay there is a mistake is not known; the engine says what the team stood at, what stood against the stay and what followed)."""
     st, mo = p["at_told"]["state"], p["at_told"]["after"][str(FLAG_AFTER_S[0])]["morale"]
-    B = next(b for b in range(RES_EVERY, M.T + RES_EVERY + 1, RES_EVERY) if b > p["t0"])        # the res the play is told for (it is told RES_READ_S before it, or LEAVE_RES_S or less before it)
+    B = M.st.next_res(p["t0"])        # the res the play is told for (it is told RES_READ_S before it, or LEAVE_RES_S or less before it)
     f = {"morale": mo[0][0] - mo[1][0], "stand": st["stand"] == "own", "res": B}
     f["morale_behind"] = f["morale"] <= -RES_MORALE_BEHIND; f["late"] = B >= RES_LATE_S
     f["against"] = int(f["morale_behind"]) + int(not f["stand"])
@@ -1655,7 +1655,7 @@ def res_spots(M):
         if r["kind"] == "left before res": told.setdefault((r["tm"], r["t"] + r["s"]), "left")
     for tm in st.teams:
         foe = 3 - tm
-        for B in range(RES_EVERY, T + 1, RES_EVERY):
+        for B in st.res_marks(T):
             u = B - RES_SPOT_S
             if B + 20 >= M.over - SPLIT_STEP: continue                    # a base res that falls on the end of the match is none (as for the plays)
             att = [a for a in st.players[tm] if M.AL[a][u] and M.P[a][u] and M._deep(a, u) in inb]

@@ -1484,7 +1484,7 @@ class Moments:
         inb = self.base_zones()
         for tm in st.teams:
             foe = 3 - tm
-            for B in range(RES_EVERY, self.T + 1, RES_EVERY):
+            for B in st.res_marks(self.T):
                 u = B - 6
                 att = [a for a in st.players[tm] if self.AL[a][u] and self._deep(a, u) in inb]
                 if not att: continue
@@ -2248,7 +2248,7 @@ class Moments:
         for x in self.attempts():
             if x.get("solo") == "other" or x["end"] in ("killed", "match ended"): continue
             tm = x["tm"]; foe = 3 - tm
-            for B in range((int(x["t_in"]) // RES_EVERY + 1) * RES_EVERY, min(int(x["t1"]) + LEAVE_RES_S, T) + 1, RES_EVERY):      # every base res the attempt ran up to: it may go back in afterwards
+            for B in st.res_marks(min(int(x["t1"]) + LEAVE_RES_S, T), int(x["t_in"])):      # every base res the attempt ran up to: it may go back in afterwards
                 last = max((u for a in x["ids"] for u in range(max(B - LEAVE_RES_S, int(x["t_in"])), min(B, int(x["t1"])) + 1) if u % SPLIT_STEP == 0 and self.AL[a][u] and self._deep(a, u) in inb), default=None)
                 if last is None or last >= B: continue
                 res = [b for b in st.players[foe] if not self.AL[b][max(B - 6, 0)] and any(self.AL[b][u] for u in range(B - 3, min(B + 4, T) + 1))]
@@ -3815,9 +3815,11 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
           f"{sum(1 for o in ep if o.get('kind') != 'push before it' and (o.get('told') or {}).get('lines'))} matches with a Lord line before their play for 28:00; {sum(1 for o in ep if o.get('kind') is None)} in which nobody is sent")
     print(f"untagged skills on a bar (R-767: counted and listed, never read as doing nothing): {len(ut)} skills in {ut_m} matches" + (": " + ", ".join(f"{n} {k}" for n, k in ut.most_common(40)) if ut else ""))
     import execution as _ex
-    off = sorted(((r, c) for r, c in rc if abs(c["phase"]) >= _ex.RES_CLOCK_OFF_S), key=lambda x: x[1]["phase"])
-    print(f"the base res on the stored clock (R-907): {len(rc)} matches in which the dead come back at a base res; in {len(off)} of them it is {_ex.RES_CLOCK_OFF_S} s or more from the two-minute mark"
-          + (": " + ", ".join(f"{' v '.join(idx[r]['teams'])} {r[:8]} ({c['phase']:+g} s, {c['n']} returns)" for r, c in off[:60]) if off else "")
+    off = sorted(((r, c) for r, c in rc if c["kind"] == "off"), key=lambda x: x[1]["off"])
+    odd = [(r, c) for r, c in rc if c["kind"] == "no one clock" or (c["kind"] == "one return" and abs(c["phase"] - _ex.RES_FOUND_S) >= _ex.RES_CLOCK_OFF_S)]
+    print(f"the base res on the stored clock (R-907; step 12: read at the match's own second): {len(rc)} matches in which the dead come back at a base res; in {len(off)} it is {_ex.RES_CLOCK_OFF_S} s or more off the two-minute mark and is read at its offset"
+          + (" (" + ", ".join(f"{r[:8]} {c['off']:+d} s" for r, c in off) + ")" if off else "")
+          + f"; {len(odd)} left on the mark for want of one base res" + (" (" + ", ".join(f"{r[:8]} {c['kind']}, {c['n']} returns" for r, c in odd) + ")" if odd else "")
           + f"; {sum(c['away'] for _r, c in rc)} returns in {sum(1 for _r, c in rc if c['away'])} matches lie away from their match's own res")
     r2_lines, r2_faults = _ex.say_checks(r2)
     print(chr(10).join(r2_lines))
