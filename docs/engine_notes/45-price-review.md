@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, after the third set's run (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026, with the fourth set's run started (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -442,6 +442,34 @@ tenth; the gain is paired by match (* = clear of nought). A scratch script outsi
   6. (1) with (3) and (4): the widest set the blends support.
   Left out, with why: strength learned from the match (hurts), pinned in its base and the fight state before (hurt a hair, blend nil), the first
   run's inputs (blend at the averaging line).
+
+## The fourth set (R-979, 2 December): built, tested as code, run 46814275927 started
+His go after the blending look: each candidate **alone** on the base (the four together with the tiebreak reached, refitted in the same run as
+`the tiebreak reached`). Eleven columns more (42 in `features.PRICE_CANDIDATES`) and 21 variants (`model._FOURTH`; 55 in all). No play moved.
+
+| Candidate | Input | Read from |
+|---|---|---|
+| An enemy dead with no res left (his definition) | `no_res_dead_diff`: the dead of a team where nobody alive on it holds a ready res (a res skill recharged since its last use, or a Resurrection Signet not used since the team's last boost); 0 where a teammate can res | observed bars and the raw casts |
+| NPCs killed late | `npcs_late_diff`: knights, archers, the Bodyguard and footmen killed from 20:00 | the raw deaths |
+| The Bodyguard killed | `bodyguard_since_diff`: seconds since each Bodyguard died, to 120 | the raw deaths |
+| A monk killed | `monk_killed_lately_diff`: backline monks killed in the last 30 s | the raw deaths |
+| Positioning | `out_of_range_diff` (living players beyond casting range of every living backline monk of theirs), `monk_spread_diff` (the widest distance between two living monks) | the tracks |
+| The main fight on the enemy half | `fight_half`: the point between the two main groups (within 2,500) nearer whose res shrine | the tracks |
+| A damage lead | `dmg_lately_diff`: damage on the other team's players in the last 20 s, own less enemy | the raw hits (gvg.report's amounts, R-717) |
+| Aggressiveness and the Lord's health | `aggr_diff` (R-634: what decides 28:00), `lord_hp_gr_diff` (R-635) | gvg.report's Lord record (checked, R-632, ENGINE_NOTES 25) |
+| The tiebreak on aggressiveness (Claude's) | `aggr_reach`: `lord_reach` with the aggressiveness lead, paired with `lord_guard` | the same |
+| Again, each alone on the base | the clock in two-minute steps, a boost that cannot be stopped, the fight state before, the boost's gain, a full pit, usual time down, a dead monk, counts smoothed, NPCs by the clock, fight in a base, morale in two | |
+| The base fitted steadier | eight bags for four | |
+
+- R-707, the res reading (41 matches): 366 of 367 res casts begun are of a skill on the caster's observed bar; 116 of 656 players hold a res; 72% of
+  bars are seen whole, so a res never cast on a part-seen bar is missed. A cast counts as used where the raw record has it finished or its target stands
+  again within 12 s (a third of res casts are stopped or interrupted). The other new inputs read the raw record or the Lord record checked before.
+- Found while building: the win model's Lord damage is not what decides 28:00; aggressiveness is (R-634), and only the stand-in read it.
+- Tested as code only: all 1,111 counted matches with no failure and no reading unmirrored (`aggr_diff` and the reaches blank in 5%, Lord damage
+  not seen); the whole path on 40 matches for eight of the variants (a replaced input, given steps, eight bags). No result is read from those.
+- The run: 46814275927 (ref `reading-price` 68e808c; 23 candidates, 230 fits): as it is, the tiebreak reached (the line), the 21.
+- Decided by Claude: the Bodyguard's seconds to 120; "late" for NPCs from 20:00; the main fight within 2,500; a res used when its target is up in
+  12 s; the tiebreak on aggressiveness added; the best single candidate is not fitted steadier in this run (one pass).
 
 ## What follows
 1. His word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in

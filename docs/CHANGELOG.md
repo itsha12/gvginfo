@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, before dawn (Fable, Reading lane): the blending look; the fourth set built (R-979); run 46814275927 started
+- The blending look on the three runs' held-out series (no fit): no candidate adds to the four with the tiebreak reached; the stand-in does (+0.0028 at a weight of 0.2, clear; +0.0081 at 18:00 to 26:00). It reads gvg.report's aggressiveness (what decides 28:00, R-634) and Lord health; the win model read neither.
+- R-979 filed: more inputs where they do not cost, each alone on the base first; his definition of an enemy killed with no res left.
+- Eleven columns, 21 candidates, each alone on the base: an enemy dead with no res left, NPCs killed late, the Bodyguard killed, a monk killed, positioning, the main fight on the enemy half, a damage lead, aggressiveness and the Lord's health, the tiebreak on aggressiveness; eleven earlier candidates again; the base fitted steadier.
+- R-707 for the res reading: 366 of 367 res casts are of a skill on the caster's observed bar. Tested as code only on all 1,111 matches. Run 46814275927 (`reading-price` 68e808c, 23 candidates) started; not read yet. No play moved.
+
 ## 2026-12-02, small hours (Fable, Reading lane): the third set's run read (run 46802344891); one price named
 - Twelve candidates read mirrored on the same 111,246 readings, by stage with the split at 26:00, each paired by match against the four together; notes 45, "The third run".
 - The tiebreak reached mends the tiebreak: a Lord damage lead of 1,000+ from 27:00 said 92.8 for 82.0, won 97.6; the last two minutes 0.2614 for 0.3040 (+0.0427, clear), nothing lost before 26:00; whole 0.3448. hdm v HC at 27:00: hdm 74% for 37%, won.
