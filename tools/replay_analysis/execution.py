@@ -2513,6 +2513,7 @@ def deaths(E, atts, prs=None, trig=None):
         if pk is not None: d["pact"] = {"by": m.roles[pk[0]], "id": pk[0], "cast": round(pk[1], 1)}
         rs_ = raised(E, a, td)
         if rs_ is not None: d["raised"] = rs_
+        d["after"] = death_after(E, a, td, rs_)                # step 13b: what became of the death (raised, the base res, the end; the resurrections stopped on him)
         # the walk of the sum, as `saves`, `prot_would` and `interrupt_saves` read it (not floored at nought): where it ends, and whether its parts reach
         # nought well before the second he died. Kept on the record so that a line says why a save is not told from the record itself; it was told from
         # the other reason being absent (the readability test of 2026-11-29, night)
@@ -2659,6 +2660,72 @@ def raised(E, a, td):
     c = max((c for h in F.players(m.team(a)) if h != a for c in F._by_agent.get(h, ()) if c[5] == a and c[4] == "finished" and c[3] is not None and c[1] is not None
              and back - RAISED_LAG_S <= c[3] <= back + .3 and c[3] > td and ((tag_of(F, c[1]) or {}).get("what") or "").startswith("resurrect")), key=lambda c: c[3], default=None)
     return None if c is None else {"by": F.name(c[0]), "skill": F.sname(c[1]), "at": round(c[3], 1), "after": round(c[3] - td, 1)}
+
+
+def death_after(E, a, td, rs=None):
+    """Round 2's step 13b (the specification's 3.7, "what became of each death"): how the death of a at td ended, from his own samples, his team's
+    casts and the match's base res (`Match.res_clock`, step 12's offset in place). {kind, dead_s, back, ...}:
+    "raised": brought back by a resurrection skill (`raised`, passed in as `rs`; who, with what and how soon are `d["raised"]`, as before);
+    "base res": the replay next finds him alive at a base res of the match's own clock (inside RES_CLOCK_OFF_S of where a return at the base res is
+      found, RES_FOUND_S: step 12's own line); `res` is that base res, `missed` the base res that went by while he lay dead (he died as one went, or
+      was not in the game to be stood up);
+    "to the end": the replay never finds him alive again while the match is on (`dead_s` to the end of the match, `Moments.over`);
+    "not recorded": he is found alive away from any base res with no resurrection skill finished on him in the record (a resurrection the replay
+      did not keep): said as that and counted at the end of a run, never read as a base res (R-460).
+    `dead_s`: the seconds he lay dead (to the cast that raised him, to the sample that finds him alive, or to the end). `stopped`: each resurrection
+    skill a team mate began on him while he lay dead that did not finish: [{by, skill, t: the second it stopped, how: "interrupted" (`by_foe`,
+    `with`: who stopped it and with what, where the record names them), "hit while Dazed" or "cancelled" (the caster's own: also a fake cast)}], in
+    order. An interrupted one is the other team's good play; none is read as a fault. No play reads it."""
+    from common import RES_EVERY
+    F, m, M = E.F, E.m, E.M
+    F.casts()
+    back = _back(E, a, td)
+    if back is not None and back >= M.over: back = None                  # stood up with the end of the match: no return
+    end = (rs["at"] if rs else back) if (rs or back is not None) else M.over
+    o = {"kind": None, "dead_s": round(end - td, 1), "back": None if back is None else round(back, 1)}
+    if rs: o["kind"] = "raised"
+    elif back is None: o["kind"] = "to the end"
+    else:
+        off = m.res_off
+        res = off + RES_EVERY * round((back - RES_FOUND_S - off) / RES_EVERY)
+        if abs(back - RES_FOUND_S - res) <= RES_CLOCK_OFF_S:
+            o["kind"], o["res"] = "base res", int(res)
+            o["missed"] = max(0, int(round((res - E.M.st.next_res(td)) / RES_EVERY)))
+        else: o["kind"] = "not recorded"
+    st_ = []
+    for h in F.players(m.team(a)):
+        if h == a: continue
+        for c in F._by_agent.get(h, ()):
+            if c[5] != a or c[1] is None or c[3] is None or c[4] == "finished" or not (td < c[2] <= end + .05): continue
+            if not ((tag_of(F, c[1]) or {}).get("what") or "").startswith("resurrect"): continue
+            x = {"by": F.name(h), "skill": F.sname(c[1]), "t": round(c[3], 1), "how": c[4]}
+            if c[4] == "interrupted":
+                w = F.stopped_by(c)
+                if w is not None: x["by_foe"], x["with"] = m.roles[w[0]], w[1]            # the enemy player, by his role (his team is the death's `by`)
+            st_.append(x)
+    if st_: o["stopped"] = sorted(st_, key=lambda x: x["t"])
+    return o
+
+
+def say_after(d, clk=None, mine=None, nm=None):
+    """A death's `after` in words (step 13b): one line, None where the record has none. A raised death keeps its own line (`death_lines`); here the
+    resurrections stopped on him and, where no skill raised him, how long he lay dead and to what."""
+    o = d.get("after")
+    if not o: return None
+    clk = clk or (lambda t: f"{int(t // 60)}:{int(t % 60):02d}")
+    mine = mine or (lambda s_: s_); nm = nm or (lambda s_: s_)
+    L = []
+    if o["kind"] == "base res":
+        L.append(f"he lay dead {o['dead_s']:g} s, to the base res at {clk(o['res'])}" + (f" ({o['missed']} base res went by while he lay dead)" if o.get("missed") else ""))
+    elif o["kind"] == "to the end": L.append(f"he lay dead to the end of the match, {o['dead_s']:g} s")
+    elif o["kind"] == "not recorded": L.append(f"he is found alive again {o['dead_s']:g} s later, at {clk(o['back'])}, away from the base res and with no resurrection in the record")
+    S = o.get("stopped") or ()
+    it = [x for x in S if x["how"] != "cancelled"]
+    for x in it:
+        L.append(f"{mine(x['by'])}'s {nm(x['skill'])} on him was " + ("interrupted" + (f" by {d['by']}'s {x['by_foe']} with {nm(x['with'])}" if x.get("by_foe") else "") if x["how"] == "interrupted" else "stopped by a hit while Dazed") + f" at {clk(x['t'])}")
+    n = len(S) - len(it)
+    if n: L.append(f"{n} resurrection{'s' if n > 1 else ''} begun on him {'were' if n > 1 else 'was'} cancelled by the caster")
+    return None if not L else "Context: " + "; ".join(L) + "."
 
 
 def also_ready(E, h, tgt, test, u, end, skip=()):
@@ -3229,6 +3296,8 @@ def death_lines(d, trig=None):
     if d.get("raised"):                                  # brought back by a resurrection skill before the base res: said, so that a count of his team's living a few seconds on is read right
         rs_ = d["raised"]
         L.append(f"Context: he was brought back {rs_['after']} s later, at {clk(rs_['at'])}, by {mine(rs_['by'])}'s {nm(rs_['skill'])}.")
+    af_ = say_after(d, clk, mine, nm)                    # step 13b: how long he lay dead and to what; the resurrections stopped on him
+    if af_: L.append(af_)
     g = d.get("ledger") or {}
     if g.get("start") is not None and g.get("end") == 0 and _unseen(g) and not _overkill(g):
         import re

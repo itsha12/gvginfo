@@ -3776,6 +3776,7 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     r2, sv = [], collections.Counter()                      # round 2: each match's checks of the data, and the rows of saving a flag run by side and kind
     pv, dwaits = collections.Counter(), []                  # ... the rows of the runner pushed (3.2) the same way, and every wait of a pushed runner to use a defence that was ready
     waits = []                                              # ... and every wait from the first chance to a removal landing on a slowed runner (R-941: the usual one is the measure of a late removal)
+    da, ds, da_s, da_odd = collections.Counter(), collections.Counter(), [], []      # step 13b: deaths by how they ended; resurrections stopped; seconds dead to the base res
     rc = []                                                 # R-907: each match's base res against the stored clock's two-minute mark
     with open(path, "w") as f:                               # written a match at a time: the three lists of the file are three passes over the parts
         f.write('{"matches": ' + json.dumps({r: {"map": idx[r]["map"], "date": idx[r]["date"][:10], "teams": idx[r]["teams"], **({"tests_only": True} if r in tests else {})} for r in out}) + ', "records": [')
@@ -3797,6 +3798,13 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
             ut_m += bool(ex.get("untagged"))
             sc += [(r, c) for c in ex.get("selfcheck") or []]
             if (ex.get("res_clock") or {}).get("n"): rc.append((r, ex["res_clock"]))
+            for d_ in ex.get("deaths") or []:               # step 13b: what became of each death
+                o_ = d_.get("after")
+                if o_ is None: continue                     # a pact kill and the like carry it too; a death with none is counted under "no record"
+                da[o_["kind"]] += 1
+                if o_["kind"] == "base res": da_s.append(o_["dead_s"]); da["a base res went by"] += bool(o_.get("missed"))
+                if o_["kind"] == "not recorded": da_odd.append(f"{r[:8]} {int(d_['t'] // 60)}:{int(d_['t'] % 60):02d}")
+                for x_ in o_.get("stopped") or []: ds[x_["how"]] += 1
             r2.append(ex.get("round2_checks"))
             for x in ex.get("runner_pushed") or []:
                 pv[(x["side"], x["kind"] + (", late" if x.get("late") and x.get("cast") else ""))] += 1
@@ -3821,6 +3829,11 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
           + (" (" + ", ".join(f"{r[:8]} {c['off']:+d} s" for r, c in off) + ")" if off else "")
           + f"; {len(odd)} left on the mark for want of one base res" + (" (" + ", ".join(f"{r[:8]} {c['kind']}, {c['n']} returns" for r, c in odd) + ")" if odd else "")
           + f"; {sum(c['away'] for _r, c in rc)} returns in {sum(1 for _r, c in rc if c['away'])} matches lie away from their match's own res")
+    da_s.sort()
+    print("what became of each death (round 2, step 13b): " + ("; ".join(f"{k_} {n_}" for k_, n_ in sorted(da.items())) or "none")
+          + (f"; lying dead to the base res, the middle one {da_s[len(da_s) // 2]:g} s" if da_s else "")
+          + "; resurrections begun on a dead player and not finished: " + ("; ".join(f"{k_} {n_}" for k_, n_ in sorted(ds.items())) or "none")
+          + (f"; found alive away from the base res with no resurrection in the record (R-460: said, never read as a base res): {', '.join(da_odd[:12])}" + (f" and {len(da_odd) - 12} more" if len(da_odd) > 12 else "") if da_odd else ""))
     r2_lines, r2_faults = _ex.say_checks(r2)
     print(chr(10).join(r2_lines))
     print("saving a flag run (round 2, 3.1), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(sv.items())) or "none"))

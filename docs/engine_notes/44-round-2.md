@@ -172,6 +172,41 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
 - Decided by Claude (his to overrule): an offset is applied from 3 s (the count's own line), to the whole second; two returns that agree are
   needed; a match that holds no one base res stays on the mark and is named, the run does not stop.
 
+## The five matches whose clock cannot be trusted are out (R-989; 2026-12-02)
+- His ruling: "(a) Leave them out". RACK v hdm 1f65fd3b, cope v Crew 681495c7, hdm v Dz 7491864f, hook v Team 90ad5f3b and GW크 v chic dc8e5146 are
+  left out of every reading, as the games with a henchman are (R-476, R-477). The sixth "no one clock" match (yM v RV da4ecc5f) has a recorded
+  length that fits its Lord's death, was not put to him and stays in, on the mark.
+- How: `data/model/clock_games.json` (a list he ruled on, written by hand; a match is added only at his word) read by `common.clock_games()`;
+  `common.replay_index` takes them out of every pool and `common.counts` out of the batches, so no fit, case, figure or benchmark holds one. Their
+  results still count for ratings. Without the file the run stops (R-460).
+- What it removes: the counted matches go from 1,012 to 1,007 (a full run reads 1,010 with the three kept as tests); all five had been taken in
+  by a Train batch, so the fits lose five matches at round 2's checkpoint. None is in the development set or the five reports: on the development
+  set no play differs (6,936 the same), the run's own lines are the same, 323 Classic rows pass and every other count of the review key is the same.
+
+## Step 13b: what became of each death (`execution.death_after`; the specification's 3.7; 2026-12-02)
+- What it is. Each death's record gains `after`: how the death ended. `kind` "raised" (a resurrection skill: who, what and how soon stay in the
+  death's `raised`, as before), "base res" (the replay next finds him alive at a base res of the match's own clock, step 12's offset in place: `res`
+  the base res, `missed` the base res that went by while he lay dead), "to the end" (never found alive again while the match is on) or "not
+  recorded" (found alive away from any base res with no resurrection finished on him in the record). `dead_s` the seconds he lay dead; `back` the
+  second he is found alive. `stopped`: each resurrection a team mate began on him while he lay dead that did not finish, with how (interrupted, by
+  which enemy and with what where gvg.report's interrupt record names them; hit while Dazed; cancelled by the caster, which is also a fake cast).
+- The words: one "Context:" line on the death (`say_after`, inside `death_lines`): "he lay dead 55.8 s, to the base res at 12:00; AoB Derv's
+  Death Pact Signet on him was interrupted by hold's Stand Mes with Complicate at 11:09". A raised death keeps its own line and gains the
+  resurrections stopped before it. None is a fault: an interrupted resurrection is the other team's good play, told as context.
+- No new cut-off (R-465): a return is at the base res by step 12's own line (`RES_CLOCK_OFF_S` round `RES_FOUND_S`), a resurrection by the skill tags.
+- The development set (82 matches, 1,511 deaths while the match is on): base res 769 (the middle one lay dead 40.5 s; on 8 a base res went by
+  first: he died in the second it went), raised 402, to the end 337, not recorded 3 (hold v hook fe0bdc51 18:10, where a Resurrect on him starts and
+  stops in one tenth of a second 3 s before he stands; 617aa3df 17:25; c8e26dc9 25:20): said as that and named at the end of the run, never read as
+  a base res (R-460). Resurrections begun on a dead player and not finished: 250 interrupted, 303 cancelled.
+- Checks: no play reads it, and against the run before no play differs (6,936 the same); 323 Classic rows pass, the review key's other counts the same.
+  First example for his eye: hold v hook (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map), hook's 7 Monk dead at 11:03, the Death
+  Pact Signet on him interrupted at 11:09, back at the base res at 12:00.
+- For Sentences and Report: `flag_cost[rid].deaths[i].after` ({kind, dead_s, back, res, missed, stopped}); `execution.say_after(d)`.
+- Not taken with it (they are the price's records, not the death's): the result at the exact second a flag exchange ends (R-986), the base res
+  play's record at 30 s, a death's chance 20 s on (R-985). They stay on Reading's list.
+- Decided by Claude (his to overrule): a cancelled resurrection is counted, not named (fake casts); the three returns the record does not explain
+  are said as they are.
+
 ## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
 - **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
   (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual
