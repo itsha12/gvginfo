@@ -26,6 +26,12 @@ name: Train batch
 # the difference said, and the digest made again (tools/golden/families.sh, FAMILIES_NEW_DIGEST).
 # A run that takes a batch in (`add_batch` = yes and a stored replay not yet counted): the plays and moments of the matches read before must agree with the
 # digest as always; their execution records may move with the usual rank of a prot (R-906), which is said and fails nothing; the digest is made again.
+# The win model's series (R-981, R-983; notes 45, "What the switch still needs", 3): "prepare" writes every trained match's held-out chance, both teams,
+# every 5 s (`cases.py winmodel-series`) after the held-out models and the calibration; the six "reports" machines wait for it and run the cases.py
+# reports on it (GVG_WINMODEL_SERIES: the win model's price is the default once round 2's cases.py is in); "finish" keeps it on the branch
+# `winmodel-series` as winmodel_series_run<run id>.json.gz and names it in LATEST, where a later run and a chat read it (an artifact is gone in days).
+# A trial fits nothing: its reports read the series LATEST names (before the first kept run, the wide set's of run 46888539663, notes 45).
+# The digest's fourth hash (tools/golden/digest.py): the per-play execution measures, with the four that rest on eventlayer_values.json told apart.
 # Jobs pass their work on as artifacts: a git patch of the files they changed plus the new cache files.
 # Each job may run up to 3 hours (Denning, after batch 9: room for a full rebuild and larger batches).
 on:
@@ -234,8 +240,8 @@ jobs:
           retention-days: 1
 
   reports:
-    needs: [fetch, plays]
-    if: ${{ !cancelled() && needs.plays.result == 'success' }}
+    needs: [fetch, plays, prepare]      # the reports run on this run's series (prepare); a trial has no prepare and reads the series kept on `winmodel-series`
+    if: ${{ !cancelled() && needs.plays.result == 'success' && (github.event.inputs.trial != 'no' || needs.prepare.result == 'success') }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
     strategy:
@@ -257,6 +263,18 @@ jobs:
           name: fetch
           path: /tmp/fetch
       - uses: actions/download-artifact@v8
+        if: ${{ github.event.inputs.trial == 'no' }}
+        with:
+          name: series
+          path: /tmp/series
+      - name: The series kept on the branch winmodel-series (trial only; the one LATEST names)
+        if: ${{ github.event.inputs.trial != 'no' }}
+        run: |
+          git fetch --depth 1 origin +winmodel-series:refs/remotes/origin/winmodel-series
+          f=$(git show origin/winmodel-series:LATEST 2>/dev/null | head -n 1); f=${f:-wide_set_mirrored_run46888539663.json.gz}
+          mkdir -p /tmp/series && git show "origin/winmodel-series:$f" > /tmp/series/winmodel_series.json.gz
+          echo "the series read: $f ($(stat -c %s /tmp/series/winmodel_series.json.gz) bytes)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/download-artifact@v8
         with:
           name: plays
           path: /tmp/plays
@@ -268,7 +286,9 @@ jobs:
           [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
           mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
       - name: This group's reports
-        run: bash tools/golden/families.sh reports /tmp/families /tmp/families/out ${{ matrix.group }} "$(nproc)"
+        env:
+          GVG_WINMODEL_SERIES: /tmp/series/winmodel_series.json.gz
+        run: test -s "$GVG_WINMODEL_SERIES" && bash tools/golden/families.sh reports /tmp/families /tmp/families/out ${{ matrix.group }} "$(nproc)"
       - name: Pack this group's files and words
         if: ${{ !cancelled() }}
         run: |
@@ -352,10 +372,18 @@ jobs:
       # A trial is also the full run (2026-11-29): what a chat used to make by reading every match again (the win chance, the site's cards and rows) is made
       # here, and with the trial's report files it is kept on the branch `trial-output` (one commit, written over each time), which a chat reads with git.
       # Neither step can fail the trial: what failed is said in the summary and in trial_output.txt.
+      - name: The series kept on the branch winmodel-series (trial only; the one LATEST names)
+        if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
+        continue-on-error: true
+        run: |
+          git fetch --depth 1 origin +winmodel-series:refs/remotes/origin/winmodel-series
+          f=$(git show origin/winmodel-series:LATEST 2>/dev/null | head -n 1); f=${f:-wide_set_mirrored_run46888539663.json.gz}
+          mkdir -p /tmp/series && git show "origin/winmodel-series:$f" > /tmp/series/winmodel_series.json.gz
       - name: The rest of a full run (trial only)
         if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
         continue-on-error: true
         env:
+          GVG_WINMODEL_SERIES: /tmp/series/winmodel_series.json.gz
           TRIAL_OUTPUT_SERIAL: "1"      # one at a time: each of the three holds the plays file, 7.4 GB at the 1,009 matches of round 1's Train batch, and the machine has 16
         run: |
           gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
@@ -529,6 +557,23 @@ jobs:
           source ../golden/memwatch.sh      # says the free memory each minute; out of memory, the step fails with its log kept
           python3 cache.py warm
           python3 -c "import learning as L, model as M; L.fightstate_extra([m for b in M.batches() for m in b['matches']])"
+      - name: The win model's series (every trained match's held-out chance, both teams, every 5 s; R-981, R-983)
+        working-directory: tools/replay_analysis
+        run: |
+          mkdir -p /tmp/series
+          python3 cases.py winmodel-series /tmp/series/winmodel_series.json.gz
+          python3 - <<'PY'
+          import gzip, json, sys
+          d = json.load(gzip.open("/tmp/series/winmodel_series.json.gz"))
+          m = d.get("matches") or {}
+          if not m: sys.exit("the win model's series is empty (R-460)")
+          print(f"the win model's series: {len(m)} matches, every {d.get('step')} s")
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: series
+          path: /tmp/series
+          retention-days: 7
       - name: Pack the prepared state
         run: |
           mkdir -p /tmp/state
@@ -622,6 +667,10 @@ jobs:
         with:
           name: families
           path: /tmp/fam
+      - uses: actions/download-artifact@v8
+        with:
+          name: series
+          path: /tmp/series
       - name: Join the prepared state and the parts
         run: |
           git config --global user.name "gvginfo-bot"
@@ -652,6 +701,15 @@ jobs:
           git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
           git commit -qm "Training batch: learning report (Train batch workflow)"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
+      - name: Keep the win model's series on the branch winmodel-series (named in LATEST)
+        run: |
+          f=winmodel_series_run${{ github.run_id }}.json.gz
+          git clone -q --depth 1 --branch winmodel-series "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ws
+          cp /tmp/series/winmodel_series.json.gz "/tmp/ws/$f" && echo "$f" > /tmp/ws/LATEST
+          printf '%s\n' "- $f: Train batch run ${{ github.run_id }}, main $(git rev-parse --short HEAD), $(date -u +%Y-%m-%d) (the win model's held-out series of that run; LATEST names the newest)" >> /tmp/ws/README.md
+          cd /tmp/ws && git add -A && git commit -qm "The win model's series of Train batch run ${{ github.run_id }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin winmodel-series && git push -q origin HEAD:winmodel-series && break; sleep 10; done
+          git ls-remote origin winmodel-series | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Summary
         if: always()
         run: |

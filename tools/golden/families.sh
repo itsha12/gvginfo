@@ -46,6 +46,7 @@ MODE=${1:?run, read, plays, reports, finish or model}; W=${2:?work dir}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 E="$REPO/tools/replay_analysis"; G="$REPO/tools/golden"
 PLAYS="$W/plays.json"; LOGS="$W/logs"; STEPS="$W/steps.tsv"
+VALUES="$REPO/data/benchmarks/eventlayer_values.json"      # what the valued execution measures rest on (digest.py, the fourth hash): the file this run read with
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p "$LOGS"
 FAILED=()
@@ -106,13 +107,13 @@ gates() {            # gates <out dir> <review key>: the plays file against the 
   step key python3 "$G/review.py" score "$PLAYS" --key "$key" || FAILED+=("the review key: a Classic row fails (key.txt)")
   step truths python3 "$G/truths.py" "$PLAYS" --json "$W/truths.json" || FAILED+=("a known truth fails (truths.txt)")
   if [ "${FAMILIES_NEW_DIGEST:-0}" = 1 ]; then      # after a change to the readings: the plays are meant to differ, so the digest is compared, said, and made again
-    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" || true
-    step digest-make python3 "$G/digest.py" make "$PLAYS" "$out/plays_digest.json" || FAILED+=("the digest could not be made again (digest-make.txt)")
+    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" --values "$VALUES" || true
+    step digest-make python3 "$G/digest.py" make "$PLAYS" "$out/plays_digest.json" --values "$VALUES" || FAILED+=("the digest could not be made again (digest-make.txt)")
   elif [ "${FAMILIES_BATCH_ADDED:-0}" = 1 ]; then  # a batch is taken in: plays and moments held as always, the execution records' move said (R-906), the digest made again
-    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" --batch || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
-    step digest-make python3 "$G/digest.py" make "$PLAYS" "$out/plays_digest.json" || FAILED+=("the digest could not be made again (digest-make.txt)")
+    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" --values "$VALUES" --batch || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
+    step digest-make python3 "$G/digest.py" make "$PLAYS" "$out/plays_digest.json" --values "$VALUES" || FAILED+=("the digest could not be made again (digest-make.txt)")
   else
-    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
+    step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" --values "$VALUES" || FAILED+=("the plays differ from the digest of the last full run (digest.txt)")
   fi
 }
 
