@@ -580,6 +580,10 @@ energy, degen, execution; the last section says where every ruling no other page
   inputs) are Reading's, round 2's, and go ahead of its Phase B: the aim is a win model that beats the stand-in
   (R-963). A logic pass is part of it (R-964): symmetry, strength, timing, direction and selection tested without
   him, then a match walked with him (notes 45).
+- The price's blind spots (R-996, R-997; notes 45, "The blind spots"): what the clock makes certain is to be in the price before it lands (the numbers as
+  they will stand after the next base res; morale with a boost no flag can stop already in it), and a Lord under threat is read from position (the
+  enemy's damage dealers and monks at him, the pit's NPCs left, his health, the seconds his defenders need). Each is a candidate tested held out on the
+  record before round 2's checkpoint; what is kept goes into the fit of record there (R-983). No play is built from a candidate.
 - What the price is to carry, from his answers on the walks: a death ressed quickly is taken back but not all the
   way (the death penalty, the res used, his energy, the time down: R-965); a flag lead is worth a little (the player
   given up for the run) until a boost, which is worth much more and counts when it lands; no rule for a "safe"

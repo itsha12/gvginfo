@@ -14,6 +14,7 @@ State on 2 December 2026: he took the wide set (R-981); the switch is built on `
 - `python3 model.py candidates <out folder> [--price "the stand-in=<file>"] [--only ...] [--tables <folder>] [--first N]`: every candidate
   of `model.VARIANTS` fitted without each of the 10 fixed groups of matches, calibrated by minute from its own held-out chances, written
   as a price, then all through `checks`. On GitHub at a checkpoint, never in a chat. `--first N` is a test of the code only.
+- `python3 features.py blind-cover`: the blind spots' inputs against the raw record on the development set (R-707; "The blind spots").
 - `python3 features.py time-down`: how long a dead player stays down (`data/benchmarks/time_down.json`; in the cache's key).
 - The two prices of run 46674645824 are kept on the branch `winmodel-series` (the win model's and the stand-in's series). The tables of
   that run are in its `prep` artifact, expired on GitHub and kept on his computer: `--tables` reads such a folder.
@@ -638,6 +639,52 @@ scratch script on the artifact's series, no fit.
   `winmodel-series` (`wide_set_mirrored_run46888539663.json.gz`, 1,011 matches, every pair adds to 100; 120da00). `model.RECORD` fits the same
   model (tested equal), so Sentences can build and test `cases.py --prices model --series <that file>` on it now, before any Train batch.
 - Decided by Claude: the series of the fifth run stands in for the fit of record's until that has run; nothing is landed on main.
+
+## The blind spots (R-996, R-997, 2 December): built, measured on the development set, run 46977256024 started
+His word "(a)": the four faults of the price that Opus found in R-947's ten largest no-fault moments (`docs/opus/r947-moments.md`) are mended before
+round 2's checkpoint, as candidates. Engine files on `round2-reading` 58b5bfdf: `features.py` (five columns in the win model's table, `blind-cover`),
+`model.py` (`_SIXTH`: six variants, 65 in all). Nothing a play is built from; the record (`model.RECORD`) is untouched.
+
+**Blind spot 3 checked first: the Lord's health was not blank.** `lord_health_diff` is always rebuilt from the replay's damage on the Lord (`lord.py`),
+whether gvg.report has a health estimate or not; `lord_hp_gr_diff` (gvg.report's, in the wide set) reads a full Lord where it has none. One v Team
+9fb1069f: rebuilt health 100% to 22:50, 97% at 22:55, 77, 47, 1 at 23:10: the Lord died from full in 20 s, so health cannot say it sooner; what could
+is position (four of Team within 1,500 of him from 22:45, eight by 23:05). Dz v hook dbdba26a: rebuilt 97% at 8:25, 81 at 8:40, 54 at 8:55, 41 at
+9:00 (gvg.report's 94, 69, 36, 17: the rebuild runs 15 to 25 points high in the last 20 s), the guard dead, and the price held 94 to 96%: both health
+inputs were there and carried little. The root is the one of "The third set": a rare low value joined to its neighbour's step.
+
+| Input (`features.PRICE_CANDIDATES`) | What it reads |
+|---|---|
+| `alive_after_res_diff` | Own minus enemy players as they will stand after the next base res if nobody else dies: the living and the dead under 60% death penalty; from 26:00 the living alone |
+| `morale_certain_diff` | Morale with the holder's next boost already in it (`boost_gain`) wherever the other team's flag cannot reach the stand before the boost (the scoreboard's flag time, as `boost_near`, at any distance to the boost); otherwise morale as it is |
+| `lord_kill_s_diff` | The seconds each Lord has left with the damage dealers standing at him now (within 2,000, as `pit_pressure_diff`): his health over their build's measured Lord damage a second times the share of its damage dealers there; to 120 s, 120 with nobody at him; own less enemy |
+| `lord_help_s_diff` | The seconds until the defending team has as many players at its Lord as the enemy has there (the run of the last defender needed; a dead one waits for the base res); 0 where they are there or nobody attacks |
+| `lord_att_monks_diff` | Backline monks standing at the enemy's Lord with a damage dealer ("3 damage and a monk") |
+
+**The variants, each on the record (`the wide set`, refitted in the run as the line):** `the numbers after the res` (the input, players alive beside the
+seconds to the res, the seconds to the res in steps near it: 5, 10, 15, 20, 30, 45, 60, 90); `a certain boost counted` (in morale's place) and `a
+certain boost beside morale`; `the Lord's health in its own steps` (no new input: both health readings in twelve given steps); `the Lord under threat`
+(the three Lord inputs, the seconds left beside the seconds of help and beside the guard dead); `the blind spots together` (all but "beside morale").
+
+**Against the raw record (R-707; `python3 features.py blind-cover`, the development set's 82 matches)**
+- The res: of 762 dead players said to come back at the last reading before a res, 689 (90%) are alive in the track 5 s after it; of 40 at 60%, 2.
+- A certain boost: read certain, it landed (no cap by the other team before it) in 1,810 of 1,827 readings 0 to 30 s off, 348 of 360 at 30 to 60 s, 21
+  of 22 beyond; read as one that can be stopped, in 49%, 60% and 37%. Certain beyond 60 s is rare (22 readings).
+- The Lord, dead within 60 s, by the seconds left, help and guard: under 15 s with help later 41% (guard dead, 232 readings) and 46% (guard alive, 98);
+  15 to 30 s with help later 55% and 25%; 30 to 60 s with help later 38% and 7%; help in time 1 to 12% in every band but under 15 s (10%, 22%).
+- At the faults: Book v Fun 1:50, players alive +3 for Fun and after the res 0; One v Team, One's Lord 44 s left from 22:40, 29 at 22:55, 10 at 23:05;
+  RACK v OG, the boost reads certain from 6:40, not 6:07 (RACK could still have run a flag from its spawn until then, by the scoreboard's flag time):
+  17 s before it lands, so that step moves and may not shrink. Each column mirrors at every reading (12 matches).
+- A caution: the seconds left take no account of the pit's NPCs (Dz's five at hook's guarded Lord read 19 to 31 s for a Lord never hurt); the fit reads
+  the guard beside it. The rebuild's health is used, so the seconds run long at the very end (Dz v hook).
+
+**The run:** 46977256024 ("Price candidates", ref `round2-reading` 58b5bfdf; 7 candidates, 70 fits). To be read as the fifth run was: each against the
+line whole, to 26:00 and 26 to 28, paired by match, with the stand-in; then each fault's own check (the step of the chance at every res and boost in
+the series; the chance against the Lord's seconds left before every Lord kill). Kept: what is not worse than the line clear of nought and mends its
+check; the kept go into the fit of record at the checkpoint (R-983). Not tested as a fit here (no prepared tables on this computer): the variants'
+columns, pairs and steps were checked as code.
+- Decided by Claude: "at the Lord" is within 2,000 of him (the radius `pit_pressure_diff` already uses); a damage dealer is every player who is not a
+  backline monk; help is counted to as many defenders as attackers; both readings to 120 s; the steps of each input; the boost is certain by the
+  scoreboard's flag time at any distance, not only inside 30 s.
 
 ## What follows
 1. Trial 46921147583 read (do plays move); `price-switch` to main at the coordinator's go and the fit of record; Sentences' and Opus's parts of the switch (above). Was: his word on the price: the wide set, or the wide set blended with the stand-in (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
