@@ -301,8 +301,35 @@ MBP v Crew 18:46 (b2611ae9), the stand-in's price, 60 nearest like spots a call:
   it is (how often a price of that size was right at that minute), and the two ways the match can still turn named: the defence killing
   the attackers, the offence killing the defence and the Lord before 28:00.
 
+## The second run (run 46791543745, 2 December; success; artifact `price-candidates`)
+Four candidates, mirrored, the same 111,246 readings; the gains paired by match as before (a scratch script, no fit). Log loss by stage:
+
+| Price | Whole | 0 to 5 | 5 to 10 | 10 to 18 | 18 to 24 | 24 to 26 | 26 to 28 | To 26:00 |
+|---|---|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3598 | 0.3384 | 0.3713 | 0.3905 | 0.3900 | 0.3328 | 0.3608 |
+| As it is | 0.3482 | 0.3488 | 0.3254 | 0.3567 | 0.3841 | 0.3809 | 0.2989 | 0.3489 |
+| Strength with the clock | 0.3479 | 0.3509 | 0.3262 | 0.3560 | 0.3800 | 0.3617 | 0.2887 | 0.3489 |
+| The three inputs together | 0.3440 | 0.3441 | 0.3196 | 0.3530 | 0.3823 | 0.3831 | 0.3069 | 0.3446 |
+| The four together | 0.3451 | 0.3462 | 0.3210 | 0.3542 | 0.3813 | 0.3728 | 0.3040 | 0.3457 |
+
+- The three inputs together is the first candidate to beat `as it is` clear of nought: +0.0041 (+0.0008 to +0.0078); to 26:00 +0.0043 (+0.0009
+  to +0.0080). The inputs add to each other (each alone +0.0011 to +0.0020). It leaves the largest fault as it was: the stronger team behind
+  on the field -7.5, -16.7, -18.8 by stage; the stronger side too high from minute 10 (-2.3, -3.2, -3.9). Worse than strength with the clock
+  from 24:00, clear (-0.0214 at 24 to 26, -0.0183 at 26 to 28).
+- The four together: over the stand-in +0.0153 (+0.0051 to +0.0255); over `as it is` +0.0031 (-0.0034 to +0.0105); over strength with the
+  clock alone +0.0029 (-0.0010 to +0.0072), clear at 0 to 5 (+0.0047) and 5 to 10 (+0.0052), worse at 26 to 28 (-0.0153, clear). It keeps
+  the largest fault mended (-2.6, -8.0, -8.7) and the stronger side right at every stage (+0.6, +0.2, +0.3, +0.1, -0.6), and it has no cost in the
+  first five minutes (0.3462 for `as it is` 0.3488, where strength with the clock alone has 0.3509). A quick res is taken back 0.4 for 1.3 (mended);
+  a fight being lost -1.2 (late -3.1); a boost 0 to 30 s away +1.8. Costs: it jumps most (8.2% of steps for 5.8%; 25% undone), a boost's
+  step at the tick falls to +3.7 (+5.7 even on morale) for +5.0 (+7.6), and the last two minutes are worse than strength with the clock alone.
+- By R-974's test the four together does not beat strength with the clock alone clear of nought on the whole test (the range touches
+  nought); it does in the first ten minutes, and it keeps the fault mended. Proposed to him: the four together.
+- Still wrong in all four: the tiebreak from 27:00 (said 82, wins 98; fewer alive said 64, wins 92), the stronger team behind from minute
+  10 (8 to 9 points), a team held in its base late (-6.2), the over-reaction.
+- His answers of 2 December filed: R-976 (the opening's chance at 1:00), R-977 (the last minutes' view, built after the switch).
+
 ## What follows
-1. Run 46791543745 read: the four together against strength with the clock alone and `as it is`, by stage with the split at 26:00.
-2. The price is switched once, at his word (R-946); the worked examples, Time X and Time Y follow it (Sentences).
-3. The opening cap's fix with round 2's Phase B (R-969). The last minutes' showing: a proposal to him (R-975).
-4. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
+1. His word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
+   `cases.py`'s price, the plays compared with the run before; the worked examples, Time X and Time Y follow it (Sentences).
+2. The last minutes' view (R-977), on the round's list after the switch. The opening cap's fix with round 2's Phase B (R-969).
+3. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.

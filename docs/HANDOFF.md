@@ -8,14 +8,20 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **1. The price of a position (R-946): his word to switch, after the second run.** He chose (a) and "keep
-  options" (R-974): run 46791543745 fits strength with the clock with death penalty on one player, a health lead
-  and the monks' energy. Reading reads it and puts the one price to him with its score by stage, split at 26:00.
-  From the first run: every price foretells the last minute best (as it is 0.2377 from 27:00 against 0.3489
-  before 26:00); the hardest stretch is 18:00 to 26:00.
-- **2. The last minutes (R-975): not a fault to mend by a rule.** A proposal for the report comes to him before
-  anything is built: the chance shown with how unsure it is, and the two ways a match still turns (the defence
-  kills the attackers; the offence kills the defence and the Lord before 28:00).
+- **1. The price of a position (R-946, R-974): his word to switch, and to which.** The second run is read (run
+  46791543745; notes 45). Log loss, lower is better: the stand-in 0.3604; the win model as it is 0.3482; strength
+  with the clock 0.3479; the three inputs together (death penalty on one player, a health lead, the monks' energy)
+  0.3440; the four together (those with strength with the clock) 0.3451. To 26:00: 0.3608, 0.3489, 0.3489, 0.3446,
+  0.3457; in the last two minutes 0.3328, 0.2989, 0.2887, 0.3069, 0.3040. Options: **(a, recommended) the four
+  together:** it beats the stand-in clear, keeps the largest fault mended (the stronger team behind on the field
+  3, 8 and 9 points too high for 9, 17 and 20; the stronger side right at every stage) and gains in the first ten
+  minutes; its lead over strength with the clock alone (0.0029) is not clear of nought, it jumps most (8.2% of
+  steps move 8+ points in 10 s for 5.8%) and its last two minutes are worse than strength with the clock alone.
+  **(b) the three inputs together:** the best score and the only one clear of "as it is", but the strength fault
+  stays (against R-972). **(c) strength with the clock alone:** the strict reading of R-974's test, best from
+  24:00, a little worse in the first five minutes. **(d)** keep trying before any switch. All three beat the
+  stand-in clear; all still miss the tiebreak from 27:00 (said 82%, wins 98%).
+- **2. The last minutes' view (R-975, R-977): his "Sure"**; built after the switch, on the round's list.
 - **3. His marks on round 1's five reports** (R-938), paused after part of MBP v Crew (saved, main 4e61214) until
   the report is made clearer (Report, `report-clearer`); he marks in Key moments, grades and "read correctly",
   ignoring win figures. The worked examples, Time X and Time Y stay HELD until the price is switched (R-963); 60 s
@@ -28,7 +34,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines and about 6,000 characters below the starter block. Then `docs/WORKFLOW.md`,
 and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-02; rulings to R-975, SO THE NEXT RULING IS R-976)
+## State (2026-12-02; rulings to R-977, SO THE NEXT RULING IS R-978)
 - **The price review (notes `docs/engine_notes/45-price-review.md`, "The candidates' run"), on `reading-price`:**
   all 22 candidates fitted and read; the table, each one's check and what the price still gets wrong are in the
   notes. No price switched, no play moved. Kept by the rule: strength with the clock. Nothing discarded (R-974).
@@ -38,8 +44,8 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
   rows pass. Round 1's Train batch: run 46674645824, main 520e408.
 
 ## Next
-1. **Run 46791543745 ("Price candidates", started by Reading; `reading-price` 6aabc93):** Reading reads it
-   (notes 45, "After the run"), names the price and puts it to him; then the switch, once, at his word.
+1. **His word on item 1; then the switch, once (Reading):** the fit of record on a Train batch, the win model
+   mirrored as the price in the plays, the plays compared with the run before (how many move is said first).
 2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2): 2, 3, 12, 13b, 4, 5, 13a, 7, 8, 10
    with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk cap's second (R-970).
 3. **Sentences (`round2-sentences`):** a flag call read at the end of its exchange (R-967); like spots level at
