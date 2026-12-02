@@ -36,9 +36,9 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
   fault found; three largest no-fault moments a kind, to be looked at before he is shown them), instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
   development set is 82 matches, 6,936 plays; no step moved a play. Counted: 1,007 (the fits lose R-989's five at
   round 2's checkpoint). Round 1's Train batch: run 46674645824, main 520e408.
-- **`round2-sentences` (4c6a52d9; notes 22):** R-962's form at his times: `cases.py usual` writes every decision's
-  sentence; an exchange ends when the last runner is in or stopped (R-986); like spots with the chance weighted
-  three times (`cases.py level`). Its checks: 321 Classic rows pass, the 2 known RACK double-run rows fail (R-983).
+- **`round2-sentences` (8d10fbab; notes 22):** the win model's price the default in `cases.py` (a series is needed,
+  also by `export.py`: `GVG_WINMODEL_SERIES` or `--series`; `winchance` gains `price`, `deaths_model`); `cases.py usual`
+  writes every decision's sentence in R-962's form. 321 Classic rows pass, the 2 RACK rows fail (R-983).
 
 ## Next
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
@@ -52,8 +52,8 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
    `deaths[i].after`, `escapes`, `split_targets`, each said by its `execution.say_*`.
 3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`),
-   on the series of `winmodel-series`:** the win model's price the default, the account's parts and the win chance
-   line told from the win model; then the accounts' similar-spots line in R-962's form and the gate (R-956) on the
+   on the series of `winmodel-series`:** done: the price the default, the win chance line. Left: the account's parts
+   (need each reading's contributions in the series: only where the held-out models are); then the accounts' similar-spots line in R-962's form and the gate (R-956) on the
    usual results; then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917; whether the Lord record's
    Blind misses include Blurred Vision, R-707, is checked in Opus's groundwork) and spikes saved, each team; R-982's points 4, 10, 11 (words).
    **Report:** built on `round2-team-report-3` fbaf7b0: R-982's page share; each decision's sentence with a marking box

@@ -7,6 +7,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - Round 1's plays (20,158 decisions read): a fault on a death of its own, 16% of decisions and 36% of the shortfall; other faults only 48% and 39%; none found 36% and 26%. The counts of faults account for 8% of the spread of the gaps (8% unseen). Development set with round 2's faults: 15%, 10% unseen.
 - No play moved (6,936 the same); 323 Classic rows pass. Notes 44 round 2; outputs in the sessions' notes folder (`r947/`).
 
+## 2026-12-02, night (Sentences lane): the win model's price the default, on `round2-sentences` 8d10fbab
+- `cases.py`: every report priced by the win model's series unless `--prices stand-in` is given by name (`default_prices`); no series at hand stops the run (R-460). The series is read and written mirrored.
+- `winchance`: the line is the win model's (`price`); `deaths` stays the stand-in's price of the death alone; `deaths_model` is the win model's read 20 s on (R-985). "The flag lead unchanged: the chance of winning unmoved."
+- Not done: the account's parts from the win model (the series holds no contributions), the similar-spots line in R-962's form, the gate (R-956), the Lord push, spikes saved. No play can move (no play's module imports `cases.py`).
+
 ## 2026-12-02, night (Opus, documents only): R-991 filed; his marking list in the handoff
 - R-991 ("yes, let's stop after step 11 to bring the checkpoint forward."): Reading's order to the checkpoint is R-947's check, 13a, 7, 8, 10 with 9, 6, 11; the rest of step 13 is round 3's (under R-916). PLAN 8 and 12 and HANDOFF to match.
 - His word: Opus's groundwork for steps 7, 8, 6 and 11 and the Lord record's Blind and Blurred Vision misses goes on now, while Fable's usage runs short: data checks and specifications in `docs/opus/groundwork-round2.md`, nothing built; Reading's and Sentences' lines in HANDOFF and OPUS.md "For Fable" point Fable to it.
