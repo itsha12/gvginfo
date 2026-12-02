@@ -47,6 +47,12 @@ anything is built on it (round 2's draft was built on one replay).
   is archived; the next job gets a fresh session. The repository is already checked out: no session clones it.
 - HANDOFF.md holds one "Next" line per lane, so a new session needs no other brief.
 
+- Starting sessions away from the desktop (2 December): a coordinator turn begun by Remote Control or by another
+  session's report cannot start a session, and after an app restart only open sessions keep Remote Control. So the
+  coordinator keeps one spare session a lane, started at the desktop. Fallback when away: `claude remote-control
+  --spawn worktree` run in a terminal in the clone (the terminal must stay open); sessions started that way are not
+  linked to the coordinator, which then writes the brief for him to paste.
+
 ## Tokens and time (his word, 1 December)
 - Parallel by default: whenever a step does not need an earlier step's result, it starts now, in its own lane
   session or as a GitHub run beside the one already going (the read of fetched matches ran beside round 1's trial).

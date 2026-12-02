@@ -18,6 +18,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   he marks Key moments, grades and "read correctly", ignoring win figures.
 - **3. The last minutes' view (R-975, R-977): his "Sure"**; built after the fit of record lands.
 - **4. The team report: his 13 points are filed (R-982)**; built by Report and Sentences; he marks the rest on the site.
+- **Lanes (coordinator, 2 December evening):** Reading stopped before round 2's step 3 (the runner pushed): its
+  session passed 100k; step 3 goes to a fresh Reading session (HANDOFF Next 2 says where). Sentences waits on item 1;
+  its session is long, so its next job goes to a fresh one too. Report has a spare session.
 - **The price:** nothing waits on him (R-981 wide set; R-983 fit of record at round 2's checkpoint).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
