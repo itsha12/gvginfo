@@ -68,6 +68,15 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   the same counts (as on flag cards); the folded title names the card's team first; "Elsewhere" says each team's losses
   in full and stops before the match's end and boosts (both in the result already). His 13 points checked on the five
   live reports: all of the page's share done; the words of "is defended by" and "X flagging on Y" are Sentences'.
+- His changes from MBP v Crew (2 December, report-clearer-3): a card's title is what happens with its kind ("Flag: Crew's
+  Mesmer sets off for a flag (single run)."; a split's head without "sent against X"), the kind of call, who decides and
+  the swing muted beside it; "In other matches" as "MBP's decision (...): +4.7 WP on average (60 cases)" then "No clear
+  better option. A runner out by 15 s: +8.7 WP (60 cases) [within margin]." or "Clear better option. ..."; morale at
+  the window's start and end ("MBP 0% → MBP 0%", a line a team; the exporter reads the end from the replay's own record,
+  `morale_end` on a flag card, `morale` [start, end] on an account, checked equal to the cards' start values 80 of 80);
+  the details folded as "Additional context" (a split: the split, morale, pit, main fight; a flag card: flag situation,
+  main fight, morale; a push: flag situation, morale, pit, main fight). The title keeps the marked text, so no mark is
+  reworded by it. Decided by Claude: "MBP's decision (…)" without his semicolon before the bracket.
 - Marking (`assets/js/pages/report-marks.js`, his formats, 2026-11-30): a decision (a flag moment, each Other moments
   line) is graded as on the Game review (Classic, Visible, Weak, No decision, Repeat; then Correct, Partly, Incorrect
   with what is off); a death as on the Execution view (Correct, Partly, Incorrect with what is off), optional and left

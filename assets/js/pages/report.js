@@ -104,27 +104,29 @@ export async function renderReport(view, [rid] = []) {
   const nm = (x) => x.replace(/ \(([^)]*)\)/, ", $1");            // an answer's name in a sentence: "holding off, no runner out at 15 s"
   const best = (alts) => alts.reduce((b, x) => (b == null || parseFloat(x[1]) > parseFloat(b[1]) ? x : b), null);
   // the engine's verdict on the team's answer, in plain words: "6.8 win points under the best answer (+1.9 to +11.8), against what the data favours"
-  const plain = (judge, isBest, team) => {
-    const m = (judge || "").match(/^(?:([\d.]+) win points under the best answer \(([-+\d.]+) to ([-+\d.]+)\), )?(.*?)\.?$/);
-    if (!m || !m[4]) return "";
-    const [, gap, lo, hi, word] = m;
-    // short sentences that say which it is (his word, 2 December): a clear better option than the guild's answer, or none
-    if (/^the answer the data favours/.test(word)) return `${team}'s answer was clearly the best.`;
-    if (/^against what the data favours/.test(word)) return `The best answer was clearly better than ${team}'s${gap ? `: ${gap} WP more (${lo} to ${hi})` : ""}.`;
-    if (/^no clear difference/.test(word)) return isBest ? `No clear better option. ${team}'s answer scored best, but within chance.`
-      : `No clear better option. ${gap ? `The best answer scored ${gap} WP more than ${team}'s, within chance (${lo} to ${hi}).` : `The answers scored within chance of each other.`}`;
-    if (/^too few/.test(word)) return `Too few teams answered as ${team} did to say.`;
-    return cap(word) + ".";
+  // the engine's verdict on the team's answer ("6.8 win points under the best answer (+1.9 to +11.8), against what the data favours"), as a kind
+  const verdictOf = (judge) => {
+    const w = ((judge || "").match(/^(?:[\d.]+ win points under the best answer \([^)]*\), )?(.*?)\.?$/) || [])[1] || "";
+    return /^the answer the data favours/.test(w) ? "best" : /^against what the data favours/.test(w) ? "against" : /^no clear difference/.test(w) ? "level"
+      : /^too few/.test(w) ? "few" : w ? cap(w) + "." : "";
   };
-  // what other teams got in like spots (his point 5): the team's own answer's average change in win chance, the best answer when it is another,
-  // and whether the gap is real
+  // what other teams got in like spots, in his form (2 December, MBP v Crew): the team's own decision and its average on the first line; then whether
+  // there is a better option, naming the best answer with its figure ("[within margin]" when the gap is within chance)
+  //   MBP's decision (holding off, no runner out at 15 s): +4.7 WP on average (60 cases)
+  //   No clear better option. A runner out by 15 s: +8.7 WP (60 cases) [within margin].   |   Clear better option. Holding off, ...: +6.1 WP (60 cases).
   const others = (team, mineKey, alts, judge) => {
     const own = mineKey ? alts.find((x) => x[0] === mineKey || x[0].startsWith(mineKey)) : null, b = best(alts);
-    const li = [];
-    if (own) li.push(`Teams that answered as ${esc(team)} did (${esc(nm(own[0]))}): <b>${esc(own[1])} WP</b> on average (${own[2]} cases)`);
-    if (b && b !== own) li.push(`The best answer, ${esc(nm(b[0]))}: ${esc(b[1])} WP (${b[2]} cases)`);
-    const p = plain(judge, own && own === b, team);
-    if (p) li.push(esc(p));
+    const li = [], v = verdictOf(judge), other = b && b !== own;
+    const bestTxt = other ? `${esc(cap(nm(b[0])))}: ${esc(b[1])} WP (${b[2]} cases)` : "";
+    if (own) li.push(`${esc(team)}'s decision (${esc(nm(own[0]))}): <b>${esc(own[1])} WP</b> on average (${own[2]} cases)`);
+    if (v === "best") li.push(`${esc(team)}'s decision was clearly the best.`);
+    else if (v === "against") li.push(other ? `Clear better option. ${bestTxt}.` : `Clear better option.`);
+    else if (v === "level") li.push(other ? `No clear better option. ${bestTxt} [within margin].` : `No clear better option: ${esc(team)}'s decision scored best.`);
+    else {
+      if (other) li.push(`Best answer: ${bestTxt}.`);
+      if (v === "few") li.push(`Too few teams answered as ${esc(team)} did to say.`);
+      else if (v) li.push(esc(v));
+    }
     return li;
   };
   // a flag card's answer, as the similar spots name it, from the last sentence of the card's similar-spots line ("MBP held off: ...")
@@ -157,6 +159,16 @@ export async function renderReport(view, [rid] = []) {
       <ul class="rp-deaths">${list.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul></details>`;
   };
   const OTHERS = "In other matches";
+  // the details that bore on the call, folded as the window's deaths are (his point 8, 2 December): "Additional context"
+  const context = (rows) => (rows.length ? `<details class="rp-win-d rp-ctx"><summary>Additional context</summary><dl class="rp-dl">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></details>` : "");
+  // morale at the start and the end of the window, each team on its line, the card's team first (his point 6): "MBP 0% → MBP 0%"
+  const moraleRow = (s, e, first) => {
+    const ts = first === B.tag ? [B.tag, A.tag] : [A.tag, B.tag];
+    return ts.map((t) => `${esc(t)} ${pc(s[t])}${e ? ` → ${esc(t)} ${pc(e[t])}` : ""}`).join("<br>");
+  };
+  // a card's title says what happens, with its kind (his point 3): "Flag: Crew's Mesmer sets off for a flag (single run)."; the kind of call and the
+  // team deciding follow, muted. A split's "sent against X" is dropped (the "answers" beside it says who).
+  const unsent = (x) => x.replace(/, sent against [^.,]+(?=\.)/, "");
   const card = (mo, n, open = true, withDeaths = true) => {
     const lead1 = mo.lead_change == null ? null : +(mo.lead0 + mo.lead_change).toFixed(2);
     const leadTxt = (v) => (Math.abs(v) < 0.005 ? "level" : `${v > 0 ? mo.team : mo.foe} +${Math.abs(v).toFixed(2)}`);
@@ -166,8 +178,7 @@ export async function renderReport(view, [rid] = []) {
     const sameDeaths = shown && mo.deaths_n && [[mo.deaths_n[0], mo.deaths_n[1]], [mo.deaths_n[2], mo.deaths_n[3]]].every(([t, k]) => mo.deaths.filter((i) => r.deaths[i].team === t).length === k);
     return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}"><details class="rp-card-d"${open ? " open" : ""}>
       <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
-        <b>${clock(mo.t)} · Flag: ${esc(mo.scenario)} · ${esc(mo.team)} decides</b> <span class="muted">${esc(mo.team)} ${wp(mo.swing)}</span></header></summary>
-      <p class="rp-lead">${esc(mo.event)}</p>
+        <b>${clock(mo.t)} · Flag: ${esc(mo.event)}</b> <span class="muted">${esc(cap(mo.scenario))} · ${esc(mo.team)} decides · ${esc(mo.team)} ${wp(mo.swing)}</span></header></summary>
       <dl class="rp-dl">
         <dt>Decision</dt><dd><b>${esc(mo.decision)}</b></dd>
         <dt>Win chance</dt><dd>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})${tv ? ` <span class="muted">at ${clock(mo.t)}, then 180 s on</span>` : ""}${mo.began != null ? ` <span class="muted">(${mo.began}% at 0:00)</span>` : ""}</dd>
@@ -177,11 +188,11 @@ export async function renderReport(view, [rid] = []) {
           ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
           ${mo.deaths_n && !sameDeaths ? `<li>Deaths in this window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
           ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
-        <dt>Flag situation</dt><dd>${/^Run again/.test(mo.stand) || !stand ? "" : esc(stand) + " "}${esc(mo.flags)}.</dd>
-        <dt>Main fight</dt><dd>${esc(mo.fight)} (${esc(mo.fight_up)})${mo.places.length ? "<br>" + mo.places.map(esc).join("<br>") : ""}</dd>
-        <dt>Morale</dt><dd>${esc(mo.team)} ${pc(mo.morale[mo.team])}; ${esc(mo.foe)} ${pc(mo.morale[mo.foe])}</dd>
         ${tv ? R3 : ""}
       </dl>
+      ${context([["Flag situation", `${/^Run again/.test(mo.stand) || !stand ? "" : esc(stand) + " "}${esc(mo.flags)}.`],
+        ["Main fight", `${esc(mo.fight)} (${esc(mo.fight_up)})${mo.places.length ? "<br>" + mo.places.map(esc).join("<br>") : ""}`],
+        ["Morale", moraleRow(mo.morale, mo.morale_end, mo.team)]])}
       ${shown ? deathsIn(mo.deaths, mo.team) : ""}
       ${dmk(fid(mo), mo.event)}
     </details></article>`;
@@ -237,7 +248,8 @@ export async function renderReport(view, [rid] = []) {
     const dn = (L(a, "followed").match(/deaths: (\S+) (\d+), (\S+) (\d+)/) || []).slice(1);
     const sameDeaths = withDeaths && a.deaths.length > 0 && dn.length === 4
       && [[dn[0], +dn[1]], [dn[2], +dn[3]]].every(([t, k]) => a.deaths.filter((i) => r.deaths[i].team === t).length === k);
-    const dl = [];
+    const dl = [], cx = [];                                    // cx: the rows folded under "Additional context"
+    const moraleR = () => ["Morale", a.morale ? moraleRow(a.morale[0], a.morale[1], a.team) : esc(o.morale)];
     const chanceRow = () => ["Win chance", aft == null ? "not read" : `${esc(a.team)} ${Math.round(ch.before)}% to ${Math.round(aft)}% (${wp(a.swing)})${tv ? ` <span class="muted">at ${clock(a.t)}, then 180 s on</span>` : ""}${ch.at_0 != null ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`];
     const fightRow = (extra = []) => ["Main fight", `${esc(o.fight)}${[...o.places, ...extra].map((x) => "<br>" + esc(colon(cap(x)))).join("")}`];
     const resultRow = (more = []) => ["Result, 180 s on", `<ul class="rp-res">${[...results(a).map(colon).filter((x) => !(sameDeaths && /^Deaths: /.test(x))), ...more].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`];
@@ -247,14 +259,15 @@ export async function renderReport(view, [rid] = []) {
       const tr = L(a, "trade").match(/on the split (.*?); away from it (.*?)(?:, the flag lead moves|, the match ends|, boosts|\.?$)/);
       const trade = tr ? [`On the split: ${tr[1].replace(/ and loses /, ", loses ")}`, `Elsewhere: ${tr[2].replace(/^(\S+) loses (.*?) and (\S+) (?!loses )/, "$1 loses $2; $3 loses ")}`] : L(a, "trade") ? [after(L(a, "trade")).replace(/\.$/, "")] : [];
       dl.push(["Decision", `<b>${esc(after(L(a, "answer")))}</b>`]);
-      dl.push(["The split", esc(after(L(a, "split")))]);
       dl.push(chanceRow());
       dl.push([OTHERS, sim && sim.alts ? `<ul class="rp-res">${others(a.team, sim.answer, sim.alts, sim.word).map((x) => `<li>${x}</li>`).join("")}</ul>${L(a, "tested") ? `<span class="muted small">${esc(tested(L(a, "tested")))}</span>` : ""}`
         : sim ? `<span class="muted">${esc(cap(sim.raw.replace(/^Similar spots: /, "")))}</span>` : `<span class="muted">not read</span>`]);
       dl.push(resultRow(trade));
-      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
-      if (o.morale) dl.push(["Morale", esc(o.morale)]);
-      dl.push(fightRow(o.other));
+      // his order for the folded details (point 8): the split, morale, pit, main fight
+      cx.push(["The split", esc(after(L(a, "split")))]);
+      if (a.morale || o.morale) cx.push(moraleR());
+      if (o.pit) cx.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
+      cx.push(fightRow(o.other));
     } else if (a.kind === "push flagger") {
       dl.push(["Decision", `<b>${esc(a.by)} pushes ${esc(foe(a.by))}'s flagger (${esc(a.flagger)}, ${esc(a.flagger_was || "carrying")}) with ${a.pushers.length} (${a.pushers.map(esc).join(", ")})</b>`]);
       dl.push([`${esc(foe(a.by))}'s answer`, a.helped && a.helped.length ? `Sends help (${a.helped.map(esc).join(", ")})` : "No help sent"]);
@@ -262,10 +275,10 @@ export async function renderReport(view, [rid] = []) {
       dl.push([OTHERS, `<span class="muted">Not read yet for a push on a flagger.</span>`]);
       dl.push(["The flag", esc(after(L(a, "flag")))]);
       dl.push(resultRow());
-      dl.push(["Flag situation", `${[...o.flag, ...o.other].map((x) => esc(colon(cap(x)))).join(". ")}.`]);
-      dl.push(fightRow());
-      if (o.morale) dl.push(["Morale", esc(o.morale)]);
-      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
+      cx.push(["Flag situation", `${[...o.flag, ...o.other].map((x) => esc(colon(cap(x)))).join(". ")}.`]);
+      if (a.morale || o.morale) cx.push(moraleR());
+      if (o.pit) cx.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
+      cx.push(fightRow());
     } else {
       // the opening: the chance at 0:00 and at 1:00 only (1:00 from the record's chance.after["60"] once exported so, else the report's series)
       const m = L(a, "chance").match(/^(\S+)'s chance of winning: ([\d.]+)% at 0:00/);
@@ -281,16 +294,18 @@ export async function renderReport(view, [rid] = []) {
     const alts = "";
     return `<article class="rp-card" id="rp-a-${a.t}-${esc(a.by || a.team)}" style="border-left-color:${col}"><details class="rp-card-d"${open ? " open" : ""}>
       <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
-        <b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b> ${a.swing == null ? "" : `<span class="muted">${esc(a.team)} ${wp(a.swing)}</span>`}</header></summary>
-      ${a.kind === "opening" ? openingLead(L(a, "head")) : `<p class="rp-lead">${esc(L(a, "head"))}</p>`}
+        ${a.kind === "opening" ? `<b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b>`
+          : `<b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)}: ${esc(unsent(L(a, "head")))}</b> <span class="muted">${acctHead(a)}${a.swing == null ? "" : ` · ${esc(a.team)} ${wp(a.swing)}`}</span>`}</header></summary>
+      ${a.kind === "opening" ? openingLead(L(a, "head")) : ""}
       <dl class="rp-dl">${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${tv && a.kind !== "opening" ? R3 : ""}</dl>
+      ${context(cx)}
       ${withDeaths && dz.length ? deathsIn(dz, a.kind === "opening" ? A.tag : a.team) : ""}
       ${alts}
       ${dmk(aid(a), a.lines[0][1])}
     </details></article>`;
   };
   // in the other team's column: one line pointing to the account (the split sent against them, the push on their flagger)
-  const pointer = (a) => `<p class="muted rp-ptr"><b>${clock(a.t)}</b> ${esc(KIND[a.kind])}: ${esc(L(a, "head").split(". ")[0])}. <a href="#" data-go-to="rp-a-${a.t}-${esc(a.by || a.team)}">The account is under ${esc(a.team)}'s</a>.</p>`;
+  const pointer = (a) => `<p class="muted rp-ptr"><b>${clock(a.t)}</b> ${esc(KIND[a.kind])}: ${esc(unsent(L(a, "head").split(". ")[0] + "."))} <a href="#" data-go-to="rp-a-${a.t}-${esc(a.by || a.team)}">The account is under ${esc(a.team)}'s</a>.</p>`;
   const elId = (x) => (x.lines && !x.event ? `rp-a-${x.t}-${x.by || x.team}` : `rp-m-${x.t}`);
 
   // the hall: gvg.report's walkable outline, the key moments where the deciding team stood, the deaths where they fell
