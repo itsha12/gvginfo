@@ -966,7 +966,7 @@ def card(s, i, K, M, B=None, RUN=None, D=None):
     fu = c.get("flag_up")
     up_ = "" if not fu else f" {us}'s next flag is already up: " + (f"carried by its {fu['by']} {'in' if fu['where'].startswith(('the greater', 'the field')) else 'at'} {fu['where']}" if fu["carried"] else f"lying {'in' if fu['where'].startswith(('the greater', 'the field')) else 'at'} {fu['where']} since {at(fu['since'])}") + "."
     if c["from_cap"]:
-        way = f"he waited back at his flag spawn from {at(wb)} and took it up at {at(k['their_pick'])}" if wb is not None else f"he set off at {at(k['their_off'])}"
+        way = f"he waited back from {at(wb)} and took it up at {at(k['their_pick'])}" if wb is not None else f"he set off at {at(k['their_off'])}"
         goes = f"{us}'s first flag goes in, over {them}'s (in since {at(k['cap_over'])})," if k.get("cap_over") is not None else f"{us}'s flag goes in"
         if k.get("before_cap") is not None:
             # our next runner went back before our own flag was in: the decision to run again was made then (R-485), and the card is told from that second, with
@@ -975,7 +975,7 @@ def card(s, i, K, M, B=None, RUN=None, D=None):
             L = [f"{at(k['anchor'])}  {us}'s flag is {k['before_cap'] - k['anchor']} s from going in (at {at(k['before_cap'])}) and {them}'s {tr} is still on his way with theirs ({way}). Run again, or not? "
                  f"{us} sends {sec_} back for its next flag now, before its own is in" + (": a double run" if k["our_double"] else "") + f". {hold}{boost}."]      # (the flag "already up" at this second is the one about to go in: said above)
         else: L = [f"{at(k['anchor'])}  {goes} while {them}'s {tr} is still on his way with theirs ({way}). Run again, or not?{up_}"]
-    elif wb is not None: L = [f"{at(k['anchor'])}  {them}'s {tr}, who waits back at his flag spawn from {at(wb)}, takes up a flag at {at(k['their_pick'])} ({c['their']}). {hold}{boost}.{up_}"]
+    elif wb is not None: L = [f"{at(k['anchor'])}  {them}'s {tr}, who waits back from {at(wb)}, takes up a flag at {at(k['their_pick'])} ({c['their']}). {hold}{boost}.{up_}"]
     else: L = [f"{at(k['anchor'])}  {them}'s {tr} sets off for a flag ({c['their']}). {hold}{boost}.{up_}"]
     L.append(f"    The spot: main fight {us} {x[2]:.0f} v {them} {x[3]:.0f} ({up}); {us}'s main team {place(mo[1], us, them)}, {them}'s {place(mo[2], them, us)}; morale {us} {morale_(x[4])}, {them} {morale_(x[5])} ({MORALE_NOTE}); "
              f"{flags_}; base res in {mo[0]:.0f} s; {us}'s chance of winning {100 * c['p0']:.0f}%{_began_words(_began(B, m, c['rid'], us, D))}.")
@@ -5444,7 +5444,9 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):
     who = list(a["who"]) if a else []
     name = a["scenario"].split(":")[0] if a else f"{them}'s split"             # the engine's own name for it: "ohno's split by the back door"
     mk = s["monks"]; monks = "" if not mk or not who else ", a monk" if len(who) == 1 else ", one of them a monk" if mk == 1 else f", {mk} of them monks"
-    on = f"{name}: {_n_players(len(who))} ({', '.join(who)}){monks}, sent against {us}" if who else f"{name}: {_n_players(s['size'])}, sent against {us}"
+    # the card's title (his word, 2 December 2026: "Split: MBP's split by the back door: one player (Ritualist). Leaves at ..."; no "sent against Crew":
+    # the category is the page's, from the record's `kind`)
+    on = f"{name}: {_n_players(len(who))} ({', '.join(who)}){monks}" if who else f"{name}: {_n_players(s['size'])}"
     # "reaches" is the first of their base, their footmen or a defender (his word, 2 December 2026: just "reaches at X")
     left = f"Leaves at {cl(s['left'])}, crosses" if s["left"] < told else "Crosses"
     way = f"{left} to {us}'s side at {cl(s['crossed'])}, " + (f"reaches at {cl(s['reached'])}." if s["reached"] is not None else "never reaches.")
@@ -5632,7 +5634,11 @@ def opening_account(c, c2, p, p2, M, B, D):
     st, af, lt = p["at_told"]["state"], p["at_told"]["after"], p["open"]["later"]
     recs = {"60": af["60"], "180": af["180"], "300": lt["300"], "480": lt["480"]}
     ch, moved = _acct_price(D, M, B, c["rid"], us, st, af["90"], recs, c["p0"], c["v"], None)
-    head = f"{cl(p['t0'])}  {p['opening']}."
+    # the engine's one description (R-520), with two of his words on MBP v Crew (2 December 2026) applied to what is said here: a player back for the
+    # next flag "waits back", not "at the flag spawn"; and the second team's first cap is not said ("Crew caps over it at 9:05": its opening flag
+    # is over when it is returned, which its own sentence says). The description itself is the Reading lane's (story.py, jobs.py)
+    told = re.sub(r"; [^;.]*? caps over it at \d+:\d\d$", "", p["opening"].replace(" waits back at the flag spawn for the next flag", " waits back for the next flag"))
+    head = f"{cl(p['t0'])}  {told}."
     def stood(H, word):
         r = recs[H]
         if r["ended"]: return f"By {word} the match is over."

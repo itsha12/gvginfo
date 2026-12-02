@@ -671,14 +671,19 @@ index pointing here. Read the section for a reading before changing it, and keep
   (`card`: read by the exporter by their form, written once in round 3, R-903; they still say the base res), the Other moments lines (a play's
   `scenario`, `jobs.py`, and `tools/golden/review.py`) and the death lines (`execution.py`): points 12 and 13 there are the Reading lane's.
   Checked on One v Crew cd45824c and MBP v Crew b2611ae9 from round 1's plays.
-  The split's defence lines again, in his form (2 December, later): "20 s in, Book's Ranger is undefended; BcS's 8 Monk on the way. 40 s in, 8 Monk
-  is defending Book's split (Ranger)." The defenders at each read and those on the way are named from the defending team's own plays of the split
-  (the stretch that holds that second, where it names as many as are counted there; else "one of BcS's players", "3 of BcS's players"); where
-  not all of the split is there, "Book's split (1 of 3 there)"; the same at both reads is said once ("20 and 40 s in, ...").
-  A defended split, by his point 10 as he wrote it (2 December, at his marking): "Mes/A is defended by Crew's Ritualist." The split's players
-  are the subject, as when they are undefended, and a defender is always said with his team ("40 s in, Ranger is defended by BcS's 8 Monk");
-  where not all of the split is there, "1 of Crew's split of 3 is defended by ...". A collapse and the whole team's turn keep their words. His
-  point 12 ("Crew flagging on Mes/A") is in the spot's sentence since 55d9fa44; the page shows no flag situation on a split's card.
+  The split's defence lines, his word (2 December, confirmed by him the same day; it replaces the form noted at 56cc50b2, "8 Monk is defending
+  Book's split (Ranger)"): "Mes/A is defended by Crew's Ritualist." So: "20 s in, Book's Ranger is undefended; BcS's 8 Monk on the way. 40 s in,
+  Ranger is defended by BcS's 8 Monk." The split's players are the subject at both; a defender is always said with his team. The defenders at
+  each read and those on the way are named from the defending team's own plays of the split (the stretch that holds that second, where it
+  names as many as are counted there; else "one of BcS's players", "3 of BcS's players"); where not all of the split is there, "1 of Crew's
+  split of 3 is defended by ..."; the same at both reads is said once ("20 and 40 s in, ..."). A collapse and the whole team's turn keep their
+  words. His point 12 ("Crew flagging on Mes/A") is in the spot's sentence since 55d9fa44; the page shows no flag situation on a split's card.
+  His changes from MBP v Crew (2 December): a split's first sentence is the card's title and no longer says "sent against Crew" (the category,
+  "Split:", is the page's, from `kind`); a flag card's first sentence is its title as it stands. The opening's description is the Reading
+  lane's (`story.py`, `jobs.py`), and `opening_account` rewords two things in what it prints until the root is changed there: "waits back for
+  the next flag" (no "at the flag spawn"; the flag cards' "who waits back from 0:04" the same) and no "; Crew caps over it at 9:05" (the second
+  team's opening flag is over when it is returned, which its own sentence says). "In other matches" in his form is composed by the page from
+  the similar-spots line, which is unchanged.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
