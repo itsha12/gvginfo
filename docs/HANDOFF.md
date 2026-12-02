@@ -8,12 +8,17 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **1. Sentences' five questions on Time X, Time Y and the eight worked examples** (`round2-sentences` 43be880a,
-  notes 22). **Answered 2 December, to be filed by Sentences:** (3) **(b)** a flag exchange ends when the last runner
-  is in or stopped, the boost after told beside it as a fact (amends R-967; needs Reading's record at the second);
-  (4) **yes**, the eight examples' form and readings are right; (5) **(b)** where like spots do not stand round the
-  spot, give no usual result. **Still open:** (1) the time each kind is read at and (2) Time Y of a death: he asked to
-  see the Time X and Time Y tables again to choose (shown in the coordinator's chat 2 December evening).
+- **1. Sentences' five questions: all answered 2 December, to be filed by Sentences** (`round2-sentences` 43be880a,
+  notes 22). (1) His time for each kind (his reasons in brackets): their boost 30 s away 30 s (the boost has landed
+  or not); down after kills: pit 60 s (time to reach it), footmen 90 s (they are weaker, so the difference shows later);
+  up after kills: push for NPCs 60 s (time to get in and kill one), backup flag 60 s; down at the main fight with our
+  split out: send more 60 s, bring players back 60 s; up at the main fight: our split out, bring players back 90 s;
+  their split in our base, backup flag 90 s, fall back 90 s (get back, push the split out, see it); overcap at once
+  90 s and run again after our cap 90 s (a flag cycle); up with a runner away, fall back 90 s; the answer to a split of
+  any size 60 s; leaving before their base res 30 s; the defending answers to their split in our base 60 s. (2) Time Y
+  20 s for every death. (3) (b) a flag exchange ends when the last runner is in or stopped, the boost after told as a
+  fact (amends R-967). (4) yes, the eight examples are right. (5) (a) the usual result is given where like spots do
+  not stand round the spot, but the gap is not said on the report; next, like spots found with the chance weighted more.
 - **2. His marks on round 1's five reports** (R-938): the report is made clearer and exported again (reports 97e1917e);
   he marks Key moments, grades and "read correctly", ignoring win figures.
 - **3. The last minutes' view (R-975, R-977): his "Sure"**; built after the fit of record lands.
