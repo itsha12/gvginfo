@@ -55,7 +55,17 @@ jobs:
       - name: The batch's plays file
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n families -D /tmp/fam && gunzip /tmp/fam/plays.json.gz && ls -la /tmp/fam
+        # the families artifact of a batch that is not a trial is kept one day; past it, the copy on the `plays` branch (its parts and sha256), byte for byte
+        run: |
+          mkdir -p /tmp/fam
+          if ! gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n families -D /tmp/fam; then
+            echo "the families artifact of run $RUN_ID is gone: reading the plays branch"
+            git fetch --depth 1 origin +plays:refs/remotes/origin/plays
+            git ls-tree --name-only origin/plays "$RUN_ID/" | grep -q . || { echo "no copy of run $RUN_ID's plays file on the plays branch (R-460)"; exit 1; }
+            for p in $(git ls-tree --name-only origin/plays "$RUN_ID/" | grep '/plays.json.gz\.' | sort); do git cat-file blob "origin/plays:$p"; done > /tmp/fam/plays.json.gz
+            echo "$(git cat-file blob "origin/plays:$RUN_ID/sha256")  /tmp/fam/plays.json.gz" | sha256sum -c -
+          fi
+          gunzip /tmp/fam/plays.json.gz && ls -la /tmp/fam
       - name: The win chance (cases.py winchance)
         run: cd /tmp/engine && python3 tools/replay_analysis/cases.py winchance /tmp/fam/plays.json --json /tmp/winchance.json
       - name: The reports (export.py, the stand-in's prices)

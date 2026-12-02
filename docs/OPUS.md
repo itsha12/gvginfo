@@ -87,7 +87,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   reports" (`.github/workflows/export-reports.yml`, on the branch `round1-export` and on main): it downloads the Train
   batch's `families` artifact, runs `cases.py winchance` and the exporter with the engine at the batch's finish commit
   (the run's own commit lacks the batch's `counted.json`), and commits to `reports`. `gh run download` from this
-  computer fetches the artifact too (171 MB).
+  computer fetches the artifact too (171 MB). A batch that is not a trial keeps `families` one day: round 1's batch's
+  plays file is kept on the branch `plays` (`46674645824/`, two parts and its sha256, byte for byte the artifact's), which
+  the workflow reads when the artifact is gone. Keep a later batch's there the same way before its day is out.
 
 ## Ground rules for Opus
 - Never edit: the engine (`tools/replay_analysis/`, `tools/golden/`), HANDOFF.md, RULINGS.md, DEFINITIONS.md,
