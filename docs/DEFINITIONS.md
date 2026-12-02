@@ -565,7 +565,7 @@ energy, degen, execution; the last section says where every ruling no other page
 - The price of a position: the stand-in's is the one used and reported (R-904) until the review of it, with the win
   model as the candidate, has been shown to him; nothing is switched before (R-946). The strength gap sets the
   starting level, which stays as it is; its weight may fall as the clock runs and the field shows who is better, and
-  a report names the field as the reason a chance moved, never strength (R-972, amending R-946). The checks (calibration by stage and gap, lag, missing
+  a report names the field as the reason a chance moved, never strength (R-972, amending R-946). After the candidates' run: one more fit of the kept changes together (strength with the clock, death penalty by player, a health lead, the monks' energy), then one switch at his word; no candidate is discarded (R-974). The last minutes are not a fault to mend by a rule: how they are shown is a reading for the report, proposed first (R-975). The checks (calibration by stage and gap, lag, missing
   inputs) are Reading's, round 2's, and go ahead of its Phase B: the aim is a win model that beats the stand-in
   (R-963). A logic pass is part of it (R-964): symmetry, strength, timing, direction and selection tested without
   him, then a match walked with him (notes 45).
