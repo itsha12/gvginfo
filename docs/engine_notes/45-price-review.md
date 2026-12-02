@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026: he took the wide set (R-981); the switch is built on `price-switch` and its trial (46921147583) is running, not read ("The switch", near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026: he took the wide set (R-981); the switch is built on `price-switch`; its trial (46921147583) is read: no play moves; the fit of record waits on round 2's second-runner fix ("The trial of the switch", near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -583,7 +583,7 @@ scratch script on the artifact's series, no fit.
   the one open choice (a gain of about 0.002 that the test cannot yet tell from nought, calmer steps, a last minute a little worse, every figure
   two-part).
 
-## The switch (R-981, 2 December: "Go with wide."): built, tested as code, trial 46921147583 started, NOT READ
+## The switch (R-981, 2 December: "Go with wide."): built, tested as code, trial 46921147583 read (the next section)
 - **The win model of record is the wide set** (`model.RECORD = _WIDE`). Every fit that is not a candidate's uses it, in this process and in a worker:
   `_frame` gives its 51 columns, `corrections()` carries his corrections to it (the strength gap gets no curve of its own; a correction naming a
   replaced input goes to what stands for it), `steady_choice()` gives the chosen pairs then the record's, `_types` its given steps, `terms_for`
@@ -614,6 +614,30 @@ scratch script on the artifact's series, no fit.
 - The lead kept (R-981): what the stand-in knows that the wide set does not (the blend's +0.0023, not clear of nought, not its calm alone).
 - Decided by Claude: the record is set in the code as the default of every fit, not passed by each caller; the switch is built on a price-only
   branch; the pairs screened on two halves do not include the strength gap (as in every run of the review).
+
+## The trial of the switch (run 46921147583, 2 December; every read, the plays and the reports succeeded; the families step FAILED at the review key)
+- **No play moves.** The digest check, every counted match read again on `price-switch` against round 1's Train batch: 1,015 matches, 58,719 plays;
+  plays differ in 0 matches, moments in 0, the execution records (kill attempts, pressure attempts, deaths) in 0; none gone, none new.
+  (`compare.py` was not run on the two plays files, 7.4 GB each: the digest is the same comparison by hash, on every match.)
+- **The failure is not the price.** Two Classic rows fail: f1-45cf-4, Men v RACK 0:51 (the key wants RACK's answer a double run; the engine reads a
+  single run sent at 0:57) and f1-d492-9, hold v RACK 3:04 (the key wants a RACK double run with the Air Ele 2 its second runner; the engine reads
+  a single run sent at 3:04). Neither rests on a win chance. Main's review key was amended to those readings on 1 December at 15:23 (6070790, R-960),
+  after round 1's Train batch (520e408, 11:04); the reading that gives them is round 2's second-runner rebuild (5786a28, a0dad23, on
+  `round2-reading`, landed there on his word, R-960), which is not on main. With plays identical to the last full run, **main's own engine fails
+  the same two rows today: so would any trial or Train batch on main.** 321 Classic rows pass.
+- **The report files:** ten differ from main's beyond the sixth digit only. `execution_cases.json` differs in four measures, `dmg_v_usual`,
+  `strip_value`, `strip_right`, `hex_right` (and the readings and verdicts built on them): each rests on `data/benchmarks/eventlayer_values.json`
+  (the usual damage of a role, the worth of an enchantment or a hex), which round 1's Train batch wrote anew after its own read. A read on main's
+  files now uses the newer values, on any branch; `price-switch` does not touch that file. Not shown by a trial of main itself (none run). The
+  per-play execution measures are in no hash of the digest: a gap in the gate, written for Opus.
+- **What it means for the switch.** The fit of record is a Train batch on main, and a Train batch on main stops at the review key until the
+  second-runner reading is there. That reading moves plays (140 of 6,933 in 20 of the development set's 82 matches, the play's `moment` aside;
+  notes 44 round 2) and is round 2's, which lands in one piece (R-898). So: (a) the fit of record waits for round 2's checkpoint and lands with it;
+  or (b) the second-runner rebuild is landed early with the price, which is his word to give (it moves plays he has not seen on the full set).
+- **Meanwhile the price exists as a series:** the wide set's held-out chances from run 46888539663, mirrored, are kept on the branch
+  `winmodel-series` (`wide_set_mirrored_run46888539663.json.gz`, 1,011 matches, every pair adds to 100; 120da00). `model.RECORD` fits the same
+  model (tested equal), so Sentences can build and test `cases.py --prices model --series <that file>` on it now, before any Train batch.
+- Decided by Claude: the series of the fifth run stands in for the fit of record's until that has run; nothing is landed on main.
 
 ## What follows
 1. Trial 46921147583 read (do plays move); `price-switch` to main at the coordinator's go and the fit of record; Sentences' and Opus's parts of the switch (above). Was: his word on the price: the wide set, or the wide set blended with the stand-in (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in

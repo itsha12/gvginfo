@@ -22,6 +22,13 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - `round2-sentences` 141f69af (notes 22). The five round 1 reports exported again with it: run 46900682161. Of his nine marked cards on MBP v Crew, five (the splits) already ask to be marked again since the 2 December rewording of their first line; this change rewords the Decision row of four of them and flags none anew (a mark is tied to a card's first line).
 - Nothing that reads the win chance was touched (the price is being switched, R-981): Time X, Time Y and the worked examples wait.
 
+## 2026-12-02, afternoon (Fable, Reading lane): the switch's trial read (run 46921147583): no play moves; the key's failure is not the price
+- Digest: 1,015 matches, 58,719 plays; plays differ in 0 matches, moments in 0, execution records in 0.
+- The families step failed at the review key: f1-45cf-4 (Men v RACK 0:51) and f1-d492-9 (hold v RACK 3:04), both amended on main to a RACK double run after round 1's Train batch (R-960); the reading that gives them is round 2's second-runner rebuild, not on main. Main's own engine fails them today.
+- `execution_cases.json` differs in the four measures that rest on `eventlayer_values.json`, which the Train batch wrote after its own read; not the price. The per-play execution measures are in no hash of the digest (for Opus).
+- The fit of record (a Train batch on main) cannot pass the key until the second-runner reading lands: with round 2, or early at his word.
+- The wide set's held-out series, mirrored, kept on `winmodel-series` (120da00) so Sentences can build on it now. Nothing landed on main but documents.
+
 ## 2026-12-02, midday (Fable, Reading lane): R-981 ("Go with wide.") and R-982 filed; the switch built; trial 46921147583 started
 - R-981: the price is the win model's wide set, mirrored, no blend; the blend's gain kept as a lead. R-982: his 13 points on the team report (amending R-954's form). DEFINITIONS to match.
 - `model.RECORD`: the wide set is the win model of record, the default of every fit; tested equal to the candidate's fit on 60 matches (difference 0.0).
