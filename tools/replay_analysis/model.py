@@ -1051,7 +1051,9 @@ _AUDIT = (
     ("a full pit", {"pairs": [["pit_pressure_diff", "knights_diff"]]}),
     ("NPCs by the clock", {"pairs": [["knights_diff", "minute"], ["archers_diff", "minute"], ["bodyguard_diff", "minute"]]}),
     ("a dead monk", {"add": ["monks_alive_diff"]}),
-    ("the monks' energy", {"add": ["monk_energy_diff"], "pairs": [["monk_energy_diff", "fight_state"]]}),
+    ("the monks' energy", {"add": ["monk_energy_diff", "monk_energy_low_diff"], "pairs": [["monk_energy_diff", "fight_state"]]}),
+    ("a health lead", {"add": ["health_diff"], "pairs": [["health_diff", "alive_diff"]]}),
+    ("a carrier near the stand", {"add": ["carrier_near_diff"]}),
     ("death penalty by player", {"add": ["dp_worst_diff", "monk_dp_diff"]}),
 )
 _FINER = ("finer curves", {"settings": {"max_bins": 32}})      # every curve in 32 steps for 16: a death or a boost across one step's edge moves the chance by the whole step

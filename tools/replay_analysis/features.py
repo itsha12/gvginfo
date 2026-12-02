@@ -264,6 +264,29 @@ def _dp_monks(sb, tm, t):
     return sum(min(sb.st.morale(a, t), 0) for a in _monks(sb, tm))
 
 
+CARRIER_NEAR = 2000           # a flag carrier this close to the stand is about to cap (the Opus measurement of 2026-12-02 read at 2,000)
+
+
+def _health(sb, tm, t):
+    """The mean health of tm's living players, in percent of each one's maximum (the track's reading); None where nobody is alive."""
+    st = sb.st
+    v = [s["hp"] for s in (st.pos(a, t)[1] for a in st.players[tm]) if st.m.alive(s)]
+    return sum(v) / len(v) if v else None
+
+
+def _carrier_near(sb, tm, t):
+    """tm's flag carriers within CARRIER_NEAR of the stand."""
+    st = sb.st
+    return sum(1 for a in st.carrier(t) if st.m.team(a) == tm and (p := st.pos(a, t)[0]) and d(p, st.geo.stand) < CARRIER_NEAR)
+
+
+def _monk_energy_low(sb, tm, t):
+    """The energy of tm's lowest living backline monk (energy.py's scale); None as `_monk_energy`."""
+    E = sb.m.energy()
+    g = E.group([a for a in _monks(sb, tm) if sb.st.alive(a, t)], t) if E.ok else None
+    return g["low"] if g and g["n"] else None
+
+
 def _monks_alive(sb, tm, t):
     return sum(1 for a in _monks(sb, tm) if sb.st.alive(a, t))
 
@@ -403,6 +426,17 @@ PRICE_CANDIDATES = [
     ("monk_dp_diff", "own minus enemy death penalty on the backline monks, summed (negative = more on the own monks). Proposed 2026-12-02 in the "
      "audit, his point ('-45 dp on a monk'): at equal totals a team whose monks carry 15 to 29 more reads -4.7 (-9.5 to +0.7), not clear",
      lambda s, sb, tm, t, x: _dp_monks(sb, tm, t) - _dp_monks(sb, 3 - tm, t)),
+    # from the Opus measurement of actions the win model does not price (docs/opus/unpriced-actions.md, 2026-12-02)
+    ("health_diff", "own minus enemy mean health of the living players, in percent of their maximum; blank where a team has nobody alive. Proposed "
+     "2026-12-02 from the Opus measurement: with the same numbers alive, the fifth of readings furthest ahead on health wins 4.6 points more than said "
+     "(+2.9 to +6.3; 982 matches)",
+     lambda s, sb, tm, t, x: (lambda a, b: None if a is None or b is None else round(a - b, 3))(_health(sb, tm, t), _health(sb, 3 - tm, t))),
+    ("carrier_near_diff", "own minus enemy flag carriers within 2,000 of the stand. Proposed 2026-12-02 from the Opus measurement: a carrier near "
+     "the stand +1.1 (+0.4 to +1.8), and the price is late by 0.6",
+     lambda s, sb, tm, t, x: _carrier_near(sb, tm, t) - _carrier_near(sb, 3 - tm, t)),
+    ("monk_energy_low_diff", "own minus enemy energy of the lowest living backline monk; blank as monk_energy_diff. Proposed 2026-12-02: own lowest "
+     "monk under 15 against an enemy lowest of 25+ reads -7.4 (-12.0 to -3.2); the Opus measurement: an enemy monk under 15% in a fight +1.2",
+     lambda s, sb, tm, t, x: (lambda a, b: None if a is None or b is None else round(a - b, 1))(_monk_energy_low(sb, tm, t), _monk_energy_low(sb, 3 - tm, t))),
 ] + [(n + "_smooth", f"{n}, smoothed: the middle of its last three readings (features.table). Proposed 2026-12-02 in the audit: this count swings for one "
       "reading and back thousands of times (a player a step outside a group or a pit), and the chance with it", None) for n in SMOOTHED]
 DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES + PRICE_CANDIDATES}
