@@ -2,6 +2,9 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Opus, documents only): groundwork for round 2's steps 7, 8, 6 and 11
+- `docs/opus/groundwork-round2.md`: data checks (R-707) on 60 to 940 counted matches outside the development set, against `round2-reading` d5f7292c, and a specification for each step and the Lord record's Blind misses (none through Blurred Vision; said from the effects record); OPUS.md "For Fable".
+
 ## 2026-12-02, night (Opus background lane): specification 3.8; the Train batch's series, digest and coverage count on `opus-spec38` 4a41f1b
 - `docs/opus/spec-3.8-vine-obelisk.md` replaces 3.8 of the round 2 draft, checked on all 124 Druid's Isle and 153 Isle of Meditation matches since 6 September. Seed: type id follows the seed by a chain rule (carrier of the seed's own team in 75 of 75 early caps); 137 kept home, 48 own circle and 27 theirs by 1:30, 34 later; the vine's path is not in the labels (a cell method given; no crossing read before it is drawn).
 - Obelisk at (4283, 1522): a cap is a spawn flag with no stand capture and a player within 400 of it: 120 caps in 79 matches, 67 in the first minute; the Fireballs (skill 1318 hints) hit only the team without it, 935 of 935. R-970's early second: the tenth dropped, plus 1.1 to 1.7 s before the game's message; no fixed lag added (R-465).
