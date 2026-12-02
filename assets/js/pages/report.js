@@ -168,7 +168,7 @@ export async function renderReport(view, [rid] = []) {
       else if (/^base res in (\d+) s/.test(p)) o.res = +p.match(/^base res in (\d+) s/)[1];
       else if (/'s pit: /.test(p)) o.pit = p;
       else if (/chance of winning/.test(p)) continue;
-      else if (/holds the stand|flags|flag run|stand is empty|level/.test(p)) o.flag.push(p.charAt(0).toUpperCase() + p.slice(1));
+      else if (/holds the stand|flags|flagging|flag run|stand is empty|level/.test(p)) o.flag.push(p.charAt(0).toUpperCase() + p.slice(1));
       else o.other.push(p);
     }
     return o;
