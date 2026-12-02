@@ -11,6 +11,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - Not built: the Lord push with aggressiveness (R-917); the plays file holds no enchantment on a Lord and no Blind on his attackers
   (wanted from Reading, notes 22). Development set and `review.py score` not run: only `cases.py` changed, which builds no play.
 
+## 2026-12-02, late night (Fable, Reading lane; documents only): the sixth run of the price candidates read (46977256024)
+- Each of the six blind-spot candidates against the wide set, whole, to 26:00, 26 to 28 and in the 60 s before a Lord kill, a monk's death, a base res and a boost; lurches of 30+ points counted (notes 45, "The sixth run").
+- Kept for his word: a certain boost counted (+0.0006 whole, +0.0017 before a boost, both clear); the numbers after the res for the last two minutes (+0.0135, clear). The res fault and the Lord kill under way are not mended at their six moments; the next build is written, not started.
+
 ## 2026-12-02, late night (Fable, Reading lane): the price's blind spots as candidates (`round2-reading` 58b5bfdf; run 46977256024 started)
 - R-996 (his "(a)": the blind spots mended before round 2's checkpoint) and R-997 (a Lord under threat read from position, his words) filed; DEFINITIONS "Similar cases".
 - `features.py`: `alive_after_res_diff`, `morale_certain_diff`, `lord_kill_s_diff`, `lord_help_s_diff`, `lord_att_monks_diff`; `blind-cover` (R-707). `model.py`: `_SIXTH`, six variants on the wide set. No play moved; the record untouched.

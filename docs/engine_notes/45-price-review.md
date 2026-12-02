@@ -686,6 +686,53 @@ columns, pairs and steps were checked as code.
   backline monk; help is counted to as many defenders as attackers; both readings to 120 s; the steps of each input; the boost is certain by the
   scoreboard's flag time at any distance, not only inside 30 s.
 
+## The sixth run (run 46977256024, 2 December; success; artifact `price-candidates`): read
+Seven candidates, each read mirrored, 1,005 matches with a winner, the same readings every 15 s to 28:00 (55,422; a scratch script on the artifact's
+series, no fit). Gains are over the wide set as refitted in this run (0.3432 whole), paired by match (* = clear of nought; 90% range from drawing
+matches again). The "decisive moments" are the 60 s before a Lord kill, a backline monk's death, a base res and a boost (asked for by the coordinator).
+
+| Candidate | Whole | To 26:00 | 26 to 28 | Before a Lord kill | Before a monk's death | Before a base res | Before a boost | Lurches of 30+ in 10 s |
+|---|---|---|---|---|---|---|---|---|
+| The stand-in | -0.0163* | -0.0151* | -0.0951* | -0.0354* | -0.0285* | -0.0145* | -0.0167* | 0 |
+| The wide set (the line) | 0.3432 | 0.3448 | 0.2416 | 0.1020 | 0.2468 | 0.3535 | 0.2769 | 369 |
+| The numbers after the res | +0.0002 | +0.0000 | **+0.0135*** (+0.0033 to +0.0231) | +0.0017 | +0.0005 | +0.0002 | +0.0005 | 366 |
+| A certain boost counted | **+0.0006*** (+0.0002 to +0.0010) | **+0.0006*** | -0.0015 | +0.0008 | +0.0004 | +0.0006* | **+0.0017*** (+0.0008 to +0.0029) | 376 |
+| A certain boost beside morale | +0.0000 | +0.0000 | +0.0005 | +0.0002 | +0.0003 | +0.0002 | +0.0005 | 358 |
+| The Lord's health in its own steps | -0.0000 | -0.0000 | +0.0008 | -0.0001 | -0.0001 | -0.0002* | -0.0000 | 378 |
+| The Lord under threat | -0.0004 | -0.0003 | -0.0037 | +0.0007 | +0.0002 | -0.0002 | -0.0009* | 376 |
+| The blind spots together | +0.0004 | +0.0002 | +0.0111 (-0.0016 to +0.0235) | **+0.0040*** (+0.0013 to +0.0064) | +0.0012* | +0.0002 | +0.0011 | 386 |
+
+**Each fault's own check (the chance of the team named, the wide set then the candidate)**
+- *The res.* Book v Fun, Fun: 97, 96 at 1:50 and 1:55, 72 at 2:00, 10 at 2:20; with the numbers after the res 97, 96, 72, 12. MBP v Dz, MBP at 5:15
+  and 5:55: 70, 64 for 68, 61 (49 at the res either way). cope v Fun, Fun at 1:05 and 1:55: 89, 64 for 86, 60 (48 at the res). **Not mended**: two to
+  four points of a fall of twenty to forty. Across every res the chance moves 3.24 points on average for 3.12, and by 15+ at 201 for 220. Its clear gain is
+  elsewhere, in the last two minutes (the seconds to the res in given steps tell the fit that no res is left).
+- *A certain boost.* RACK v OG, RACK: the wide set 60 at 6:35, 54 at 6:40 and 6:55, 23 at 7:00; counted, 60 at 6:35, **15 at 6:40**, 15 at 6:55, 21 at
+  7:00. The boost is priced when it becomes certain, 17 s sooner, as the measurement said it would be; the step is not smaller, it is earlier (and
+  larger: 45 points for 31). Across every boost the chance moves 2.34 for 2.67, by 15+ at 50 for 72. **Mended as built** (certain by the flag's time,
+  not from the dropped flag at 6:07). Beside morale it does nothing: the fit keeps morale.
+- *A Lord kill under way.* One v Team, One, 22:45 to 23:10: the wide set 95, 96, 91, 88, 73, 57; the Lord under threat 96, 96, 93, 90, 77, 63; the
+  health's steps 95, 96, 92, 87, 68, 54. Dz v hook, Dz, 8:20 to 9:00: 96 to 97 throughout for every candidate. **Not mended by either.** His point
+  (R-997) is not answered by this build.
+
+**Read**
+- **Kept, to be put to him: `a certain boost counted`** (not worse anywhere clear of nought, a clear gain whole and before a boost, its check mended as
+  built) and **`the numbers after the res`** for the last two minutes alone (+0.0135*, level elsewhere), with the plain statement that it does not
+  mend the res fault it was built for. Not kept: a certain boost beside morale, the Lord's health in its own steps (nothing either way), the Lord
+  under threat (level to slightly worse, clear before a boost).
+- **Together** is the best in the 60 s before a Lord kill (+0.0040*) and a monk's death (+0.0012*) and not told apart from the line elsewhere; it
+  lurches a little more (386 for 369). No candidate reduces the lurches; the stand-in has none because it knows less.
+- **Why the res and the Lord are not mended (a reading, not yet tested).** The dev-set measurement shows the signal is there (a Lord with help later
+  than his seconds left and no guard died within 60 s in 38 to 55% of readings). The fit does not use it: each input enters as one added part beside a
+  position already at 95% on morale and kills (some three in log odds), the inputs are differences of the two Lords (a guarded Lord with five at him
+  reads like a dying one), and the state is rare. The same holds for players alive three up 5 s before the res. An added input of this size cannot
+  carry a state that should overrule the rest.
+- **The next build, not started (his word first, R-996 stands):** read the state itself, one input with its own steps and no difference of the two
+  Lords: "this Lord dies before help comes" (his seconds left under his help's seconds, with the guard dead or not, by gvg.report's health where it has
+  one); and for the res, players alive replaced by the numbers after the res inside the last 10 to 15 s before it, not set beside them. Tested the
+  same way, with the six moments as the check.
+- Decided by Claude: the decisive moments are read at 60 s before each event on the 15 s grid; a lurch is 30+ points over 10 s on the 5 s grid.
+
 ## What follows
 1. Trial 46921147583 read (do plays move); `price-switch` to main at the coordinator's go and the fit of record; Sentences' and Opus's parts of the switch (above). Was: his word on the price: the wide set, or the wide set blended with the stand-in (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
    `cases.py`'s price, the plays compared with the run before; the worked examples, Time X and Time Y follow it (Sentences).
