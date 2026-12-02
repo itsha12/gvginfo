@@ -8,14 +8,20 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **1. The price of a position (R-946, R-974, R-978): his word to switch, and to which; it waits on run
-  46802344891.** He asked "(d) anything else we can fix?" and took the list but the health lead by hall and more
-  matches. The third set is built and its run started (12 candidates, each on the four together; notes 45, "The
-  third set"). Until it is read the standing figures are (log loss, lower is better): the stand-in 0.3604; as it is
-  0.3482; strength with the clock 0.3479; the three inputs together 0.3440; the four together 0.3451 (it keeps the
-  largest fault mended: the stronger team behind on the field 3, 8 and 9 points too high for 9, 17 and 20). Still
-  wrong in all: the tiebreak from 27:00 (said 82%, wins 98%). When the run is read, one price is named for his
-  word, each candidate set against the four together, as it is and the stand-in, by stage with the split at 26:00.
+- **1. The price of a position (R-946, R-974, R-978): his word to switch, and to which.** The third set's run is
+  read (46802344891; notes 45, "The third run"). Log loss, lower is better (whole; to 26:00; the last two minutes):
+  the stand-in 0.3604, 0.3608, 0.3328; as it is 0.3482, 0.3489, 0.2988; the four together 0.3451, 0.3457, 0.3040;
+  the four with the tiebreak reached 0.3448, 0.3461, 0.2614. Options: **(a, recommended) the four together with
+  the tiebreak reached:** it sets the Lord damage lead against what the team behind can still do before 28:00. A
+  lead of 1,000+ from 27:00 is said 93% for 82% and wins 98%; with fewer players alive 85% for 64%, wins 92%. hdm v
+  HC at 27:00 (hdm 7,973 ahead, three down, won): 74% for 37%. Nothing is lost before 26:00 and the strength fault
+  stays mended. Its cost: a team with more players out in the last two minutes is said 19%, wins 15%. **(b) the
+  four together** as put to him before. **(c)** one more fit first (the tiebreak with the clock in two-minute
+  steps and the boost that cannot be stopped, each a small gain alone); recommended at a later batch, not before
+  the switch. Of his seven: the tiebreak mended; the boost's check mended at no gain; the monks, deaths late and
+  the clock small or nil; pinned in base and the fight state before a hair worse; strength learned from the match
+  worse (it lets the fit learn which teams won). Still wrong in all: the stronger team behind from minute 10 (8
+  points too high), the over-reaction.
 - **2. The last minutes' view (R-975, R-977): his "Sure"**; built after the switch, on the round's list.
 - **3. His marks on round 1's five reports** (R-938), paused after part of MBP v Crew (saved, main 4e61214) until
   the report is made clearer (Report, `report-clearer`); he marks in Key moments, grades and "read correctly",
@@ -30,21 +36,18 @@ Rewritten each session; under 80 lines and about 6,000 characters below the star
 and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it).
 
 ## State (2026-12-02; rulings to R-978, SO THE NEXT RULING IS R-979)
-- **The price review (notes `docs/engine_notes/45-price-review.md`, "The third set"), on `reading-price` aff444f:**
-  R-978's seven fixes built as ten candidates on the four together, thirteen columns, the fit given the steps of
-  rare inputs; R-707: interrupts, hexes and enchantments pass, gvg.report's knock-down list fails (the raw track is
-  read). **Run 46802344891 ("Price candidates", 12 candidates) started 2 December, 03:25 UTC: not read yet.** No
-  price switched, no play moved. Nothing discarded (R-974).
+- **The price review (notes `docs/engine_notes/45-price-review.md`, "The third run"), on `reading-price`:** R-978's
+  seven fixes fitted as ten candidates on the four together (run 46802344891) and read. Kept: the tiebreak reached.
+  The fit can be given an input's steps (rare states were joined to their neighbours). R-707: gvg.report's
+  knock-down list fails, the raw track is read. No price switched, no play moved. Nothing discarded (R-974).
 - R-969: a cap with no player is given a team (Phase B). R-970: the obelisk's caps are caps, read 2 to 3 s early.
   R-971: no vine seed in the win model. R-972: strength counts for less as the clock runs. R-973: all 22 in one run.
 - `round2-reading` (engine a0dad23; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0 and 1. 323 Classic
   rows pass. Round 1's Train batch: run 46674645824, main 520e408.
 
 ## Next
-1. **Reading: read run 46802344891** (the table by stage with the split at 26:00, each candidate's check, the
-   gain over the four together paired by match), name one price, put item 1 to him; **then the switch, once,** at
-   his word: the fit of record on a Train batch, the win model mirrored as the price in the plays, the plays
-   compared with the run before (how many move is said first).
+1. **His word on item 1; then the switch, once (Reading):** the fit of record on a Train batch, the win model
+   mirrored as the price in the plays, the plays compared with the run before (how many move is said first).
 2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2): 2, 3, 12, 13b, 4, 5, 13a, 7, 8, 10
    with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk cap's second (R-970).
 3. **Sentences (`round2-sentences`):** a flag call read at the end of its exchange (R-967); like spots level at
