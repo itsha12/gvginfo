@@ -254,6 +254,16 @@ def _monks(sb, tm):
     return K[tm]
 
 
+def _dp_worst(sb, tm, t):
+    """The most death penalty on any one player of tm (a negative number; 0 where nobody carries any)."""
+    return min(min(sb.st.morale(a, t), 0) for a in sb.st.players[tm])
+
+
+def _dp_monks(sb, tm, t):
+    """The death penalty on tm's backline monks, summed (a negative number)."""
+    return sum(min(sb.st.morale(a, t), 0) for a in _monks(sb, tm))
+
+
 def _monks_alive(sb, tm, t):
     return sum(1 for a in _monks(sb, tm) if sb.st.alive(a, t))
 
@@ -386,6 +396,13 @@ PRICE_CANDIDATES = [
     ("monk_energy_diff", "own minus enemy mean energy of the living backline monks (energy.py's scale: what each would have on his double high set); blank "
      "where the match has no energy or a team has no monk alive. Proposed 2026-12-02 in the audit (R-946's list)",
      lambda s, sb, tm, t, x: (lambda a, b: None if a is None or b is None else round(a - b, 1))(_monk_energy(sb, tm, t), _monk_energy(sb, 3 - tm, t))),
+    ("dp_worst_diff", "own minus enemy: the most death penalty on any one player (negative = the own team's worst player carries more). Proposed "
+     "2026-12-02 in the audit, his point: death penalty spread over a team is less harmful than the same on one player. A team 30 to 60 behind on "
+     "death penalty from minute 10: with one player at 45+ said 38, won 22; spread, said 30, won 29",
+     lambda s, sb, tm, t, x: _dp_worst(sb, tm, t) - _dp_worst(sb, 3 - tm, t)),
+    ("monk_dp_diff", "own minus enemy death penalty on the backline monks, summed (negative = more on the own monks). Proposed 2026-12-02 in the "
+     "audit, his point ('-45 dp on a monk'): at equal totals a team whose monks carry 15 to 29 more reads -4.7 (-9.5 to +0.7), not clear",
+     lambda s, sb, tm, t, x: _dp_monks(sb, tm, t) - _dp_monks(sb, 3 - tm, t)),
 ] + [(n + "_smooth", f"{n}, smoothed: the middle of its last three readings (features.table). Proposed 2026-12-02 in the audit: this count swings for one "
       "reading and back thousands of times (a player a step outside a group or a pit), and the chance with it", None) for n in SMOOTHED]
 DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES + PRICE_CANDIDATES}

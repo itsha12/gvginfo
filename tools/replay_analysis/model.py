@@ -1043,15 +1043,16 @@ _FIVE = {"cut": True, "as": _NEW, "add": ["fight_base"], "pairs": [["fight_base"
 # 0:00 stays the constant part it is: it gets no curve of its own). A pair that names a replaced input is carried to what stands for it.
 _AUDIT = (
     ("strength with the clock", {"strength": True, "pairs": [["strength_gap", "minute"]]}),
-    ("strength with the field", {"strength": True, "pairs": [["strength_gap", "morale_diff"], ["strength_gap", "alive_diff"], ["strength_gap", "knights_diff"], ["strength_gap", "stand"]]}),
+    ("strength with the field", {"strength": True, "pairs": [["strength_gap", "morale_diff"], ["strength_gap", "alive_diff"], ["strength_gap", "knights_diff"], ["strength_gap", "stand"], ["strength_gap", "fight_state"]]}),
     ("the tiebreak's clock", {"add": ["lord_catchup"], "pairs": [["lord_catchup", "alive_diff"]]}),
     ("the boost's gain", {"add": ["boost_gain"], "pairs": [["boost_gain", "boost_clock"]]}),
     ("counts smoothed", {"as": _SMOOTH}),
     ("held in its base", {"add": ["turtle_diff"]}),
     ("a full pit", {"pairs": [["pit_pressure_diff", "knights_diff"]]}),
-    ("NPCs by the clock", {"pairs": [["knights_diff", "minute"], ["archers_diff", "minute"]]}),
+    ("NPCs by the clock", {"pairs": [["knights_diff", "minute"], ["archers_diff", "minute"], ["bodyguard_diff", "minute"]]}),
     ("a dead monk", {"add": ["monks_alive_diff"]}),
     ("the monks' energy", {"add": ["monk_energy_diff"], "pairs": [["monk_energy_diff", "fight_state"]]}),
+    ("death penalty by player", {"add": ["dp_worst_diff", "monk_dp_diff"]}),
 )
 _FINER = ("finer curves", {"settings": {"max_bins": 32}})      # every curve in 32 steps for 16: a death or a boost across one step's edge moves the chance by the whole step
 _ALL = {"cut": True, "strength": True, "as": dict(_NEW, **_SMOOTH), "add": [x for _, v in (("", _FIVE),) + _AUDIT for x in v.get("add") or []],
