@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, after the audit. Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026, after the candidates' run (its section below). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -191,6 +191,74 @@ of the first five and of the audit, rows after 28:00 cut; not the finer curves).
   (the four new checks beside the twelve). Kept: what beats `as it is` clear of nought, or mends its check without losing; then one fit of
   the kept ones together.
 
+## The candidates' run (run 46780326317, 2 December; 47 of 47 jobs; artifact `price-candidates`)
+All 22 fitted without each of the 10 groups, read mirrored, on the same 111,246 readings of 1,009 matches. The run's table sets each
+against the stand-in only; the gain over `as it is` was read from the artifact's series the same way (the same readings, matches drawn
+again 400 times; a scratch script, no fit). Log loss, lower is better; gains with their 90% range.
+
+| Candidate (mirrored) | Log loss | Over the stand-in | Over `as it is` | By stage, where clear | Its own check |
+|---|---|---|---|---|---|
+| The stand-in | 0.3604 | | -0.0122 | | |
+| As it is | 0.3481 | +0.0122 (+0.0026 to +0.0212) | | | |
+| Death penalty by player | 0.3462 | +0.0142 | +0.0020 (-0.0005 to +0.0048) | Better at 5 to 10 min | Jumps fewer (5.2% of steps for 5.8%); a quick res taken back 0.9 for 1.3; a boost's step falls to +3.4 |
+| A health lead | 0.3465 | +0.0139 | +0.0017 (-0.0001 to +0.0035) | Better at 0 to 5 | A fight being lost -1.4 for -2.0; jumps more (7.0%) |
+| The monks' energy | 0.3471 | +0.0133 | +0.0011 (-0.0006 to +0.0027) | Better at 0 to 5 | None of its own; jumps a little more (6.3%) |
+| Morale in two | 0.3474 | +0.0130 | +0.0008 (-0.0008 to +0.0026) | None | A boost's step even on morale +7.0; behind +5.1 (worse) |
+| Strength with the clock | 0.3479 | +0.0124 | +0.0002 (-0.0047 to +0.0056) | Worse at 0 to 5 (-0.0021), better at 24 to 28 (+0.0155) | Mended, below |
+| The first five together | 0.3478 | +0.0126 | +0.0003 (-0.0015 to +0.0023) | Worse at 24 to 28 (-0.0124) | |
+| Counts smoothed | 0.3480 | +0.0124 | +0.0001 (-0.0002 to +0.0004) | Better at 18 to 24 | Jumps the same (5.8%): not mended |
+| A carrier near the stand | 0.3482 | +0.0122 | -0.0000 | None | Nothing |
+| Rows after 28:00 cut | 0.3482 | +0.0122 | -0.0001 | Worse at 24 to 28 (-0.0051) | The tiebreak worse (+18.7) |
+| The boost's gain | 0.3482 | +0.0121 | -0.0001 | None | Morale under 40: +3.1 for +3.6: not mended |
+| A full pit | 0.3483 | +0.0121 | -0.0001 | None | Nothing |
+| Usual time down | 0.3483 | +0.0121 | -0.0002 (-0.0003 to -0.0000) | Worse at 24 to 28 | A quick res -1.3 as before: not mended |
+| Fight in a base | 0.3484 | +0.0120 | -0.0003 | None | Nothing |
+| Held in its base | 0.3485 | +0.0119 | -0.0003 | None | -2.1 for -2.7, late -6.1 for -6.9: not mended |
+| A dead monk | 0.3485 | +0.0119 | -0.0003 | Worse at 18 to 24 | Nothing (R-965's point stands unshown) |
+| NPCs by the clock | 0.3485 | +0.0119 | -0.0004 | Worse at 24 to 28 (-0.0080) | Early NPCs -3.5 for -4.0; nothing late |
+| Fight state smoothed | 0.3487 | +0.0117 | -0.0006 (-0.0008 to -0.0004) | Worse at every stage | The flicker 0.8 for 1.9: mended, at a clear loss |
+| The tiebreak's clock | 0.3488 | +0.0116 | -0.0006 | None | From 27:00 +15.3 for +17.3; fewer alive +32.2 for +33.7: not mended |
+| Finer curves | 0.3503 | +0.0100, not told apart | -0.0022 (-0.0039 to -0.0006) | Worse at most stages | Nothing |
+| All together | 0.3513 | +0.0090, not told apart | -0.0032 (-0.0115 to +0.0067) | None clear | Fault 1 and the calibration mended; a boost's step +3.3 |
+| Strength with the field | 0.3518 | +0.0086, not told apart | -0.0036 (-0.0089 to +0.0022) | Worse at 0 to 10, better at 24 to 28 (+0.0144) | Fault 1 mended as the clock's does |
+
+**Read**
+- Nothing beats `as it is` clear of nought on the whole test. Three come near, each a new input: death penalty by player, a health lead,
+  the monks' energy (the ranges just touch nought; each is clear in one early stage). Nineteen of 22 beat the stand-in clear of nought;
+  finer curves, strength with the field and all together are not told apart from it.
+- Do nothing: a carrier near the stand, a full pit, fight in a base, held in its base, a dead monk, the boost's gain, counts smoothed,
+  rows after 28:00 cut, NPCs by the clock, the tiebreak's clock (its fault stands). Hurt, clear: finer curves, fight state smoothed, usual time down (a hair).
+- All together is worse than every candidate alone but one: the changes do not add. The first five together are no better than morale in two alone.
+- **Strength with the clock mends the largest fault without a loss on the whole test** (R-972's change). The stronger team behind on the
+  field: said less won -2.9, -8.0, -8.9 by stage where `as it is` has -8.7, -17.4, -19.9 (the stand-in -9.1, -13.0, -10.8). The stronger
+  team's side by stage: +0.6, +0.2, +0.2, -0.2, -1.2 where `as it is` has +0.2, -1.6, -2.4, -3.3, -4.3 (three of them clear). A fight being
+  lost late -2.9 for -4.0; a boost 0 to 30 s away +1.7 for +2.7; held in its base late -5.4 for -6.9. Its costs: the first five minutes
+  are priced a little worse (0.3509 for 0.3488, clear) and it jumps more (7.3% of steps move 8+ points in 10 s for 5.8%; 23% undone for 21%).
+- By the rule set before the run (kept: beats `as it is` clear of nought, or mends its check without losing): strength with the clock
+  alone is kept. The three inputs are near and are to be tried with it in one fit.
+
+**The price proposed** (no switch and no play moved until his word): the win model, mirrored, with strength counting for less as the clock
+runs, and with death penalty by player, a health lead and the monks' energy added if one fit of the four together (10 fits, a run through the coordinator) beats
+strength with the clock alone and keeps fault 1 mended; if it does not, strength with the clock alone. Measured today for that fallback: log loss
+0.3479 against the stand-in's 0.3604 (+0.0124, +0.0026 to +0.0226). In GvG terms, each with the moment the two prices part most:
+- Strength with the clock: a guild's rating says less the longer the weaker team has held. Men v Crew 51683de9, 12:25 to 24:50: Men (574
+  stronger) behind on morale with the stand lost; `as it is` said 54% for Men, the stand-in 46%, this 36%; Crew won.
+  https://gvg.report/report/51683de9-4096-5833-ad4a-56a69c4759e4#map
+- Death penalty by player: 45 on one player is worse than 45 spread over the team (his point). BcS v MBP 0f3510eb, 10:30 to 11:30: MBP said
+  51% by `as it is`, 69% by this, 33% by the stand-in; MBP won. https://gvg.report/report/0f3510eb-c197-5156-a470-dbc2fc94da39#map
+- A health lead: the team whose living players stand at more health is ahead before anyone dies. One v DMG 00331085, 9:00 to 10:00: DMG
+  said 47% by `as it is`, 65% by this, 44% by the stand-in; DMG won. https://gvg.report/report/00331085-84e0-5a8b-ac23-4077dac58c02#map
+- The monks' energy: hdm v Men 368cb5d2, 14:45 to 15:45, hdm's monks at 36 against Men's 59: hdm said 45% by `as it is`, 31% by this, 57% by
+  the stand-in; Men won. https://gvg.report/report/368cb5d2-f517-5137-ae27-0607789747a8#map
+  (The inputs' own values at the three new moments were not read here: the run's tables are not in the artifact.)
+
+**What it still gets wrong** (any of the choices)
+- The tiebreak in the last minute: a Lord damage lead of 1,000+ from 27:00 is said 82, wins 98; with fewer players alive said 59, wins 92
+  (20 matches). hdm v HC 524ee2e7, 27:00: hdm said 28 to 34% by every win model, won. `lord_catchup` did not mend it: to rebuild at its root.
+- The stronger team behind on the field is still 8 to 9 points too high from minute 10. A boost 0 to 30 s away is 1.7 to 2.7 short. A
+  quick res is taken back about a point. It over-reacts (a fifth of its jumps are undone within 15 s). A team held in its base late is 5 to 7 too high.
+- The fight state's flicker (2 points a swing): smoothing the input mends it and costs on the test; left as it is.
+
 ## The first worked example, in parts (his question, R-967)
 MBP v Crew 18:46 (b2611ae9), the stand-in's price, 60 nearest like spots a call:
 - Held off: 0.47 kills, 0.25 deaths, flag lead -0.69, plain result -2.5 at 60 s, adjusted worth -0.8; chance at the start 67.6%.
@@ -211,8 +279,7 @@ MBP v Crew 18:46 (b2611ae9), the stand-in's price, 60 nearest like spots a call:
   12:45 two deaths, 64 to 39 to 57 in 10 s; 23:55 hdm's boost -20 at the tick (-16 without the fight state's swing of that reading).
 
 ## What follows
-1. The run of all 22 candidates (R-973; fault 1's two have his yes, R-972): an Opus session builds the workflow and starts it; its table
-   decides which changes the win model keeps.
-2. The price is switched once, after the run, and only after the checks are shown to him (R-946).
-3. The opening cap's fix with round 2's Phase B (R-969).
+1. His word on the price (HANDOFF, "Open for Denning"): the fit of the four together first, or switch now.
+2. The price is switched once, at his word (R-946); the worked examples, Time X and Time Y follow it (Sentences).
+3. The tiebreak in the last minute rebuilt at its root; the opening cap's fix with round 2's Phase B (R-969).
 4. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
