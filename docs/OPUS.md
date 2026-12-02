@@ -14,6 +14,11 @@ Only Opus writes this file. Fable reads the "For Fable" section alone, at the st
 this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), which Opus reads.
 
 ## For Fable (at most 10 items; Opus removes a line once it is acted on)
+- **Groundwork for round 2's steps 7, 8, 6 and 11 (started 2 December, while Fable's usage runs short):** `docs/opus/groundwork-round2.md`
+  holds, for each step and for the Lord record's Blind and Blurred Vision misses (Sentences' R-917), the data checks
+  (R-707) and a specification, each marked done or open and naming the `round2-reading` commit it was checked
+  against. Nothing is built. Read it before building those steps; check it against the data and the code (WORKFLOW:
+  a specification Opus drafts is checked by Fable before anything is built on it). The vine seed and obelisk are 3.8's.
 - Round 2's team report adds marks on execution entries to `report_marks.json` (ids `e-<s>-<column team>-<runner's
   team>-<run>`, marked correct, partly or incorrect as a death; the run is `flag_saves`' `id`): to the review key
   with the rest at round 2's checkpoint.

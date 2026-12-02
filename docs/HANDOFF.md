@@ -37,26 +37,29 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 - **`round2-sentences` (4c6a52d9; notes 22):** R-962's form at his times: `cases.py usual` writes every decision's
   sentence; an exchange ends when the last runner is in or stopped (R-986); like spots with the chance weighted
   three times (`cases.py level`). Its checks: 321 Classic rows pass, the 2 known RACK double-run rows fail (R-983).
-- `docs/PLAN.md` 1, 8 and 12 rewritten (R-990, R-991): round 2's real list, round 3 cut down, the grid's four states.
 
 ## Next
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
    `docs/opus/execution-round2-draft.md`; PLAN 8): next **R-947's check** (do the faults explain the gap between a
    team's result and the usual one, by kind; the largest moments with no fault found), taking `round2-sentences` in
    read only (started); then 13a, 7, 8, 10 with 9 (after Opus's 3.8, checked), 6, 11, then the checkpoint (R-991:
-   the rest of 13 is round 3's); R-969; R-970.
+   the rest of 13 is round 3's); R-969; R-970. **Before 7, 8, 6 and 11:** read Opus's groundwork, `docs/opus/groundwork-round2.md`
+   (each item's data checks and specification, marked done or open, with the commit it was checked against); check
+   it against the data and the code, then build on it.
    **Wanted by Sentences:** the result at the exact second a flag exchange ends (R-986), the base res play's record at
    30 s, a death's chance 20 s on (R-985), the opening's two rewordings.
-2. **For Sentences and Report, from Reading** (shapes in notes 44 round 2): `flag_cost[rid]`'s `even` (`main`: true),
-   `runner_pushed`, `deaths[i].after`, `escapes`, `split_targets`, each said by its `execution.say_*`.
+2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
+   `deaths[i].after`, `escapes`, `split_targets`, each said by its `execution.say_*`.
 3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`),
    on the series of `winmodel-series`:** the win model's price the default, the account's parts and the win chance
    line told from the win model; then the accounts' similar-spots line in R-962's form and the gate (R-956) on the
-   usual results; then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917; first whether the Lord
-   record's Blind misses include Blurred Vision, R-707) and spikes saved, each team; R-982's points 4, 10, 11 (words).
+   usual results; then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917; whether the Lord record's
+   Blind misses include Blurred Vision, R-707, is checked in Opus's groundwork) and spikes saved, each team; R-982's points 4, 10, 11 (words).
    **Report:** built on `round2-team-report-3` fbaf7b0: R-982's page share; each decision's sentence with a marking box
    behind `LINES_ON` (off until R-947's check and the gate, R-990; `#/report/<id>/lines` shows it). Lands at the checkpoint.
-4. **Opus:** first 3.8's specification (vine seed, obelisk; before Reading's step 9); then the Train batch keeps the
+4. **Opus:** groundwork while Fable's usage runs short (started 2 December, his word): `docs/opus/groundwork-round2.md`, the data
+   checks (R-707) and a specification for steps 7, 8, 6 and 11 and the Lord record's Blind and Blurred Vision misses;
+   `docs/opus/` only, nothing built; not the vine seed or obelisk. 3.8's specification (before Reading's step 9); then the Train batch keeps the
    series and runs the reports on it, its digest with a hash of the per-play execution measures (notes 45); then the
    script of the checkpoint's grid count and first ledger (R-958).
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
@@ -69,14 +72,12 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
   over the split's own collapse, a removal interrupted still a fault; a kill attempt on a job to kill is right on a
   backline monk, wrong on a frontliner with their monk there; the base res offset from 3 s on two agreeing returns; a
   cancelled res is counted, not named; an unexplained return (3 of 1,511) is "not recorded".
-- Sentences, the times of the kinds he did not name (R-984): fall back after kills, up, 90 s; a
-  push on their flagger 60 s; a trade with a split 60 s; with a runner away or players on the way, the answers as
-  after kills (pit 60 s, footmen 90 s, NPCs 60 s, a backup flag 60 s); up at the main fight, send more on our split
-  60 s, collapse or pull a defender back on theirs 60 s; "stay and kill" and "stay and fight" at the time of the best
-  other answer. The chance counts three times a variable (R-988). Two answers "stand apart" where their 90% ranges
+- Sentences, the times of the kinds he did not name (R-984): fall back after kills, up, 90 s; a push on their
+  flagger 60 s; a trade with a split 60 s; with a runner away or players on the way, the answers as after kills (pit
+  60 s, footmen 90 s, NPCs 60 s, a backup flag 60 s); up at the main fight, send more on our split 60 s, collapse or
+  pull a defender back on theirs 60 s; "stay and kill" and "stay and fight" at the time of the best other answer. The chance counts three times a variable (R-988). Two answers "stand apart" where their 90% ranges
   do not touch; "about the usual" inside the usual's range.
-- Sentences' wordings and the price's choices (the switch, the sets, the run's reading, the audit): notes 22 and
-  45; word for word in the handoff of main ade047f9, the earlier ones (R-966 to R-968) in that of main 8171ecc.
+- Sentences' wordings and the price's choices: notes 22 and 45; the handoffs of main ade047f9 and 8171ecc.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
 - The "Price candidates" workflow: wanted, the gain over "as it is" in its table (today from a scratch script) and

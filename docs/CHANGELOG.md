@@ -4,6 +4,7 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 
 ## 2026-12-02, night (Opus, documents only): R-991 filed; his marking list in the handoff
 - R-991 ("yes, let's stop after step 11 to bring the checkpoint forward."): Reading's order to the checkpoint is R-947's check, 13a, 7, 8, 10 with 9, 6, 11; the rest of step 13 is round 3's (under R-916). PLAN 8 and 12 and HANDOFF to match.
+- His word: Opus's groundwork for steps 7, 8, 6 and 11 and the Lord record's Blind and Blurred Vision misses goes on now, while Fable's usage runs short: data checks and specifications in `docs/opus/groundwork-round2.md`, nothing built; Reading's and Sentences' lines in HANDOFF and OPUS.md "For Fable" point Fable to it.
 - HANDOFF "Open for Denning" 1: his marking list for later (round 1's five reports; steps 12, 13b, 4 and 5's moments with their links; Reading's two questions: a frontliner as the target of a collapse on a split, R-702, and the NPC damage that makes a death "fed by NPCs").
 
 ## 2026-12-02, night (Opus, Report lane): the team report on `round2-team-report-3` fbaf7b0
