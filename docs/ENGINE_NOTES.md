@@ -659,6 +659,22 @@ index pointing here. Read the section for a reading before changing it, and keep
   - *Not built:* their boost 30 s away (the boost play carries no run record: the arrival of a flag run in answer is not on it; asked of Reading);
     sentences in R-962's form (they wait on the price for the usual result).
 
+- **The account sentences made clearer (his 13 points on the match report, 2 December 2026; words only: no play, figure or reading changed).** In
+  `cases.py`, the accounts of a split, a push on a flagger and the opening (`split_account`, `push_account`, `opening_account`, `_answer_words`,
+  `_followed_words`); the page's side of the list (row order, which rows show, collapsible deaths) is the Report lane's. By his point:
+  1 the opening's chance line gives 0:00 and 1:00 only ("One's chance of winning: 60% at 0:00 (teams' strength and flag lead the hall gives), 66%
+  at 1:00 (+5.9)."), and the line `stood` is gone; the record keeps 3:00, 5:00 and 8:00 and gains 60 s (`chance.after`, `moved`, `hard`).
+  2, 3 a split's spot says no stand, boost, flag lead or base res; a push's spot no base res. 4 the similar spots name the best answer only (every
+  answer's figure stays in `similar.calls`). 7 the trade is laid out as the result is, an item a part, each "on the split" or "elsewhere"; the
+  line `followed` is still written for a split, for the page to drop. 9 "crosses to One's side at 0:46, reaches at 1:22". 10 the answer by name:
+  "Monk 1 is undefended, with nobody coming", "Ritualist and Hammer are defended by Crew's 8 Monk" (the answer's own name is said in the similar
+  spots only); where the players there are not the whole split it is still "1 of the split". 11 the split's own line is shorter ("Defended for
+  32 s, by 3 of One's players at most"). 12 "Crew flagging on Air Ele 1": the runner is looked up from the flag plays of the match (a run under
+  way at the telling), "Crew flagging" where none is found. 13 colons in what followed ("deaths: One 0, Crew 5"). Not touched: the flag cards'
+  sentences (`card`), which the exporter reads by their form and which are written once, in round 3 (R-903): they still say the base res.
+  The page reads these sentences by their form (`report.js`: `spot`, `similar`, `results`): "flagging" lands in its `other` list, and a split
+  now has no flag part and no base res for it to show. Checked on One v Crew cd45824c and MBP v Crew b2611ae9 from round 1's plays.
+
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
   split on the clock of the second it is told (R-562): when it left, crossed, could first do something and was first defended; at `SPLIT_TRACK_S` from

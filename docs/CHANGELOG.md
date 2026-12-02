@@ -2,6 +2,9 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02 (Fable, Sentences lane): the account sentences made clearer (his 13 points on the match report)
+- `cases.py`, words only (no play, figure or reading changed): the opening's chance at 0:00 and 1:00 and no "what stood after"; a split's spot without the flag situation and the base res, a push's without the base res; the best answer only in the similar spots; the trade laid out as the result; "reaches at X"; the answer by name ("Mes/A is defended by Crew's Ritualist"); "Crew flagging on Mes/A"; colons. The flag cards' sentences are not touched (R-903). Notes: section 22.
+
 ## 2026-12-02, later (Fable, Reading lane): the audit of the win model before the candidates' run; R-969 filed
 - His words: "I feel like there are probably other fixes to the win model that have to happen." Every input set against how often the team won (1,009 matches, the held-out chance mirrored), whole, by stage and in even games; notes 45, "The audit".
 - Found, largest first: strength keeps its full weight when the field says otherwise (a team 100+ stronger and behind on two of five edges from minute 20: said 37, won 17.5; the stand-in has it too; the late faults of the first pass are this one); the tiebreak in the last minute (a Lord damage lead of 1,000+ from 27:00: said 80.5, won 97.6); the monks' energy missing (20+ behind: -8.7); a boost coming by what it adds (+3.5 with room, +1.3 on a full boost); a team held in its base (-2.5, -6.7 late); the counts of who stands where flicker (the main groups' 11,784 times, the fight state's 735); step curves; players in a full pit (-4.6 mid-game).
