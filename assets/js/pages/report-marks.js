@@ -4,7 +4,8 @@
 //   Game review's grade (classic, visible, weak, no decision, repeat), then whether the engine read it correctly
 //   (correct, partly, incorrect) with what is off, then his words;
 // - a death: the Execution view's correct, partly or incorrect, with what is off, then his words;
-// - an execution entry of round 2 (a team's faults, good play and counts on one flag run; id e-<s>-<team>-<runner's team>-<run>): as a death.
+// - an execution entry of round 2 (a team's faults, good play and counts on one flag run; id e-<s>-<team>-<runner's team>-<run>): as a death;
+// - a decision's sentence on the team report (R-990; id u-<the play's id>, from cases.usual_lines): as a decision.
 // Each mark keeps the text he saw and the engine commit; a moment reworded since is flagged, never marked over (R-903).
 // He can add a moment the report left out (time, kind, words) and a note on the whole game. Marks are kept in this
 // browser until Save. Nothing here shows in the clean view or the PDF.
@@ -12,7 +13,7 @@ import { esc, readJson, writeJson, canSave, toast } from "../core.js";
 
 const FILE = "data/model/report_marks.json";
 const DRAFT = "gvginfo.reportMarks.draft";
-const ABOUT = "Denning's marks on the match report (R-897; docs/PLAN.md 2, step 5), by match. For a decision (a flag moment, a split, a push, the opening, the base res, a Lord push, any other moment line): his grade (classic, visible, weak, none = no decision, repeat), why for a visible, weak or no decision grade (brief, small, nofight, unclear), whether the engine read it correct, partly or incorrect, what he ticked as off (numbers, who, when, where, kind = kind of play), his words. For a death, and for an execution entry of round 2 (ids e-<s>-<column team>-<runner's team>-<run>: one team's faults, good play and counts on one flag run): correct, partly or incorrect, what he ticked as off (extra = a chance listed was not there, missing = a missed chance is not listed, who, when, death = how he died), his words. Each mark keeps `text`, the words he saw, and `engine`, the commit of the report; `was` holds earlier marks on words since changed. `added` holds the moments he says the report left out (time, kind, words); `notes` his note on the game. Only what he marked. Saved by the page; Claude files them in the review key.";
+const ABOUT = "Denning's marks on the match report (R-897; docs/PLAN.md 2, step 5), by match. For a decision (a flag moment, a split, a push, the opening, the base res, a Lord push, any other moment line; and a decision's sentence on the team report, ids u-<the play's id>, R-990): his grade (classic, visible, weak, none = no decision, repeat), why for a visible, weak or no decision grade (brief, small, nofight, unclear), whether the engine read it correct, partly or incorrect, what he ticked as off (numbers, who, when, where, kind = kind of play), his words. For a death, and for an execution entry of round 2 (ids e-<s>-<column team>-<runner's team>-<run>: one team's faults, good play and counts on one flag run): correct, partly or incorrect, what he ticked as off (extra = a chance listed was not there, missing = a missed chance is not listed, who, when, death = how he died), his words. Each mark keeps `text`, the words he saw, and `engine`, the commit of the report; `was` holds earlier marks on words since changed. `added` holds the moments he says the report left out (time, kind, words); `notes` his note on the game. Only what he marked. Saved by the page; Claude files them in the review key.";
 
 const GRADE = [["classic", "Classic"], ["visible", "Visible"], ["weak", "Weak"], ["none", "No decision"], ["repeat", "Repeat"]];
 const READ = [["correct", "Correct"], ["partly", "Partly"], ["incorrect", "Incorrect"]];

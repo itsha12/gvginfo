@@ -43,6 +43,12 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
     print("the accounts of the splits, pushes on a flagger and openings (cases.py accounts)...", flush=True)
     ACC, _ = CS.accounts(D, M, B)
     rids = sorted(r for r in M if not only or r.startswith(tuple(only)))
+    # each decision's sentence (R-990, amending R-954; cases.usual_lines, round2-sentences 4c6a52d9 on): the team report shows them behind a switch.
+    # An engine without it gives None: the page then says the report holds no sentences.
+    USUAL = None
+    if hasattr(CS, "usual_lines"):
+        print("each decision's sentence (cases.py usual_lines)...", flush=True)
+        USUAL = CS.usual_lines(CS.example_build(plays), None, set(rids))
     cards = collections.defaultdict(list)                  # rid -> the flag cards, as the site's flag_cards.json holds them
     RUN = CS.runners(C, M)                                 # a late runner named from the other team's card, as the site's cards (bundle-4 fd84362)
     for name, s in S.items():
@@ -74,6 +80,7 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
         ex = dict(FC.get(rid) or {}); ex["plays"] = PL.get(rid, [])
         rp = blob(idx[rid]["file"])
         rec = one(rid, recent[rid], WC[rid], cards.get(rid, []), ex, rp, EX, RV, RL, reads0, ACC.get(rid, []))
+        rec["usual"] = None if USUAL is None else [{k: x[k] for k in USUAL_KEEP} for x in USUAL.get(rid, [])]
         rec.update({"format": FORMAT, "engine": eng, "prices": prices, "written": datetime.date.today().isoformat()})
         path = os.path.join(out, rid + ".json")
         os.makedirs(out, exist_ok=True)
@@ -93,6 +100,9 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
     if UNPLACED: print(f"{len(UNPLACED)} deaths not placed on the hall (the replay names no player for them): " + "; ".join(UNPLACED[:20]))
     sizes.sort()
     print(f"{len(rids) - len(NOT_LISTED)} matches written to {out} at engine {eng}; file size median {sizes[len(sizes) // 2] // 1024} KB, largest {sizes[-1] // 1024} KB, all {sum(sizes) // 1024 // 1024} MB")
+
+
+USUAL_KEEP = ("id", "kind", "scenario", "t", "team", "call", "his_time", "read_s", "line")   # a decision's sentence: the facts it is written from stay in cases.py
 
 
 def clock(s): return f"{int(s) // 60}:{int(s) % 60:02d}"
