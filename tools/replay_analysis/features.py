@@ -220,6 +220,52 @@ def _fight_base(sb, tm, t):
     return int(away) - int(home)
 
 
+# ---- the audit's candidate inputs (2026-12-02; notes 45, "The audit")
+BOOST_ADDS = 10               # a morale boost adds 10 to each player's morale, to a most of +10 (knowledge/gvg-rules.md; every boost of Men v HC and hdm v Men reads so)
+TIEBREAK_S = 1680             # 28:00: the match ends on Lord damage
+CATCHUP_FLOOR_S = 5           # the seconds left are never read as fewer than one reading
+SMOOTHED = ("main_diff", "split_diff", "pit_pressure_diff", "carrying_diff")     # counts of who stands where, each also kept as the middle of its last three readings
+
+
+def _boost_gain(sb, tm, t):
+    """What the next boost would add to tm's morale, summed over its players: 10 a player, less where he is within 10 of the most (+10). A team on a full
+    boost gains nothing from the next but its skills recharged; a team carrying death penalty gains 80."""
+    st = sb.st
+    return sum(min(BOOST_ADDS, BOOST_ADDS - st.morale(a, t)) for a in st.players[tm])
+
+
+def _stand_side(s, sb, tm):
+    return 0 if not s["stand"]["owner"] else (1 if s["stand"]["owner"] == sb.m.tag[tm] else -1)
+
+
+def _lord_catchup(s, sb, tm, t):
+    """The Lord damage lead over the seconds left to 28:00: the Lord damage a second the team behind must out-deal the other by to win the tiebreak. The
+    same lead is nothing at minute 10 (0.9 a second for a lead of 1,000) and the match at 27:30 (33 a second). Blank where either Lord's damage was not observed."""
+    o, e = _own(s, sb, tm), _foe(s, sb, tm)
+    if not (o["lord_damage_observed"] and e["lord_damage_observed"]): return None
+    return round((o["lord_damage_dealt"] - e["lord_damage_dealt"]) / max(TIEBREAK_S - t, CATCHUP_FLOOR_S), 2)
+
+
+def _monks(sb, tm):
+    """tm's backline monks, told by their bars (common.monk_kind, R-698)."""
+    from common import monk_kind
+    K = sb.__dict__.setdefault("_backline", {})
+    if tm not in K: K[tm] = [a for a in sb.st.players[tm] if monk_kind(sb.m, a) == "backline"]
+    return K[tm]
+
+
+def _monks_alive(sb, tm, t):
+    return sum(1 for a in _monks(sb, tm) if sb.st.alive(a, t))
+
+
+def _monk_energy(sb, tm, t):
+    """The mean energy of tm's living backline monks on the scale of energy.py (what each would have on his double high set, the middle of gvg.report's
+    least and most); None where the match has no energy or no monk of the team is alive and read."""
+    E = sb.m.energy()
+    g = E.group([a for a in _monks(sb, tm) if sb.st.alive(a, t)], t) if E.ok else None
+    return g["mean"] if g and g["n"] else None
+
+
 # name, description, function(scoreboard row s, Scoreboard sb, team tm, second t, extra)
 # Matching own and enemy quantities are single differences (own minus enemy): with "own" and "enemy" as separate
 # variables they partly cancel and split the data. Build variables are separate (they describe each side's build).
@@ -325,7 +371,23 @@ PRICE_CANDIDATES = [
      "neither or both. Proposed 2026-12-01 in the price review (R-946's list; the collapse of Men v HC at 26:10): with the base res clock it "
      "tells a fight in a base with the res near",
      lambda s, sb, tm, t, x: _fight_base(sb, tm, t)),
-]
+    # the audit of 2026-12-02 (notes 45, "The audit"): the inputs of the faults found after the first five
+    ("boost_gain", "what the next boost would add to the morale of the team holding the stand, summed over its players (+ own team holds, - the enemy, "
+     "0 nobody): 10 a player, less within 10 of a full boost. Proposed 2026-12-02 in the audit (R-966): the model says 3.7 points too little for a team "
+     "with room for the boost in the last 30 s before it and 1.3 for a team on a full boost",
+     lambda s, sb, tm, t, x: (lambda side: 0 if not side else side * _boost_gain(sb, tm if side == 1 else 3 - tm, t))(_stand_side(s, sb, tm))),
+    ("lord_catchup", "own Lord damage lead over the seconds left to 28:00 (the Lord damage a second the team behind must out-deal the other by); blank "
+     "where Lord damage was not observed. Proposed 2026-12-02 in the audit: in the last minute a lead of 1,000+ is said at 80% and wins 98%, and the "
+     "team with that lead and players down is said at 59% and wins 92%: the model does not know the match ends",
+     lambda s, sb, tm, t, x: _lord_catchup(s, sb, tm, t)),
+    ("monks_alive_diff", "own minus enemy backline monks alive (told by their bars). Proposed 2026-12-02 in the audit (R-965: 'a death costs a lot "
+     "(especially on a monk)'): the model counts every dead player alike",
+     lambda s, sb, tm, t, x: _monks_alive(sb, tm, t) - _monks_alive(sb, 3 - tm, t)),
+    ("monk_energy_diff", "own minus enemy mean energy of the living backline monks (energy.py's scale: what each would have on his double high set); blank "
+     "where the match has no energy or a team has no monk alive. Proposed 2026-12-02 in the audit (R-946's list)",
+     lambda s, sb, tm, t, x: (lambda a, b: None if a is None or b is None else round(a - b, 1))(_monk_energy(sb, tm, t), _monk_energy(sb, 3 - tm, t))),
+] + [(n + "_smooth", f"{n}, smoothed: the middle of its last three readings (features.table). Proposed 2026-12-02 in the audit: this count swings for one "
+      "reading and back thousands of times (a player a step outside a group or a pit), and the chance with it", None) for n in SMOOTHED]
 DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES + PRICE_CANDIDATES}
 
 
@@ -345,8 +407,14 @@ def table(st, sb, strength=None, step=STEP):
         for t in range(0, st.end - 1, step):
             s = sb.at(t)
             r = {"match": m.o["meta"]["id"], "team": m.tag[tm], "t": t, "won": int(win == tm) if win in (1, 2) else None}
-            for n, _, fn in VARIABLES + CANDIDATES + PRICE_CANDIDATES: r[n] = fn(s, sb, tm, t, x)
+            for n, _, fn in VARIABLES + CANDIDATES + PRICE_CANDIDATES:
+                if fn is not None: r[n] = fn(s, sb, tm, t, x)
             rows.append(r)
+        mine = [r for r in rows if r["team"] == m.tag[tm]]          # the smoothed counts: the middle of this reading and the two before it
+        for n in SMOOTHED:
+            for i, r in enumerate(mine):
+                v = sorted(q[n] for q in mine[max(0, i - SMOOTH_READINGS + 1):i + 1])
+                r[n + "_smooth"] = v[len(v) // 2]
     return rows
 
 

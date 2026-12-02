@@ -45,7 +45,7 @@ import collections, itertools, json, math, os, subprocess, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
 from common import REPO
-from features import VARIABLES, CANDIDATES, PRICE_CANDIDATES, DESCRIPTIONS
+from features import VARIABLES, CANDIDATES, PRICE_CANDIDATES, DESCRIPTIONS, SMOOTHED
 
 MODEL_DIR = os.path.join(REPO, "data", "model")
 CORR = os.path.join(REPO, "data", "model_corrections.json")
@@ -65,9 +65,11 @@ def strength_score(X):
     return (X["strength_gap"].fillna(0) * math.log(10) / 400).values
 
 
+_JOB_SETTINGS = None         # a candidate of the price review fitted with other settings than SETTINGS (finer curves)
+_JOB_STRENGTH = False        # a candidate of the price review that lets the strength gap into pairs (never a curve of its own: `_variant_setup`)
 def terms_for(n_matches, names=NAMES):
     """The variables the model may use at this many matches (strength is the baseline, not a term)."""
-    out = [n for n in names if n != "strength_gap" and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES})]
+    out = [n for n in names if (n != "strength_gap" or _JOB_STRENGTH) and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES})]
     if n_matches < STAGES["build_variables"]: out = [n for n in out if n not in STATIC]
     return out
 
@@ -251,7 +253,7 @@ def _ebm(corr, names, n_matches):
     from interpret.glassbox import ExplainableBoostingClassifier as EBM
     drop = {c["term"] for c in corr if c["kind"] == "drop"}
     use = [n for n in terms_for(n_matches, names) if n not in drop]
-    kw = dict(SETTINGS, interactions=8 if n_matches >= STAGES["interactions"] else 0)
+    kw = dict(SETTINGS, **(_JOB_SETTINGS or {}), interactions=8 if n_matches >= STAGES["interactions"] else 0)
     steady = steady_choice() if kw["interactions"] else None
     if steady is not None:      # 2.13: only the pairs that passed on both halves of the matches, the same in every fit of the run
         barred = {tuple(sorted(t)) for t in _excluded(corr, use) if len(t) == 2}
@@ -303,7 +305,7 @@ def _fit(X, y, corr, n_matches):
     missing = [p for p in forced if p not in chosen and p[::-1] not in chosen and all(x in use for x in p)]
     if missing:     # Denning asked for these pairs: refit with the chosen pairs plus his
         from interpret.glassbox import ExplainableBoostingClassifier as EBM
-        kw = dict(SETTINGS); kw["interactions"] = [tuple(use.index(x) for x in p) for p in chosen + missing]
+        kw = dict(SETTINGS, **(_JOB_SETTINGS or {})); kw["interactions"] = [tuple(use.index(x) for x in p) for p in chosen + missing]
         mains = [t for t in _excluded(corr, use, pairs=False)]
         if mains: kw["exclude"] = mains
         ebm = EBM(feature_names=use, **kw).fit(X[use], y, init_score=init)
@@ -709,7 +711,8 @@ def fit_and_save(ids, batch):
 # A price is a chance of winning for each team every 5 s of every match: the win model's held-out series (`cases.py winmodel-series`), the stand-in's
 # (`model.py standin-series`), a candidate's (`model.py candidates`). `model.py checks` puts every price it is given through the same checks on the same
 # matches and prints one table, the calibration by stage and strength gap, and the held-out test against the stand-in. Nothing here fits the win model.
-REVIEW_COLS = ("t", "won", "strength_gap", "alive_diff", "res_in", "morale_diff", "stand", "boost_clock", "fight_state", "knights_diff", "archers_diff")
+REVIEW_COLS = ("t", "won", "strength_gap", "alive_diff", "res_in", "morale_diff", "stand", "boost_clock", "fight_state", "knights_diff", "archers_diff",
+               "morale_total", "lord_damage_diff", "turtle_diff")
 END_S = 1680                 # 28:00: a match is over by then; rows after it (all eight of one team read as dead) are not a position
 STEP_S = 5                   # a table row, and a reading of a price, every 5 s
 STAGES_MIN = ((0, 5), (5, 10), (10, 18), (18, 24), (24, 28))
@@ -913,6 +916,22 @@ def review_checks(T, P, E, exact=False):
     out["The start level"] = "favoured at " + "; ".join(band(a, b) for a, b in ((50, 55), (55, 60), (60, 70), (70, 85), (85, 101))) + \
                              (f". Strength gap under 100 and a start of 55%+: said {A[m, 0].mean():.1f}%, won {100 * A[m, 1].mean():.1f}% ({int(m.sum())})" if m.any() else
                               ". Strength gap under 100 and a start of 55%+: none")
+    # the audit's checks (2026-12-02, notes 45 "The audit"): the faults a candidate is built against, so the candidates' run shows whether each is mended
+    lead = lambda x: sum(np.sign(x[c]) for c in ("alive_diff", "knights_diff", "archers_diff", "morale_diff", "stand"))        # edges ahead less edges behind
+    stg = lambda x, a, b: (x["t"] >= a * 60) & (x["t"] < b * 60)
+    out["The stronger team behind on the field"] = "strength gap 100+ and behind on two or more of players alive, knights, archers, morale and the stand: " + "; ".join(
+        f"minute {a} to {b}: {_gap(cal(lambda x, a=a, b=b: (x['strength_gap'] >= 100) & (lead(x) <= -2) & stg(x, a, b)))}" for a, b in ((0, 10), (10, 20), (20, 28))) + \
+        f". Level on all five: {_gap(cal(lambda x: (x['strength_gap'] >= 100) & (lead(x) == 0) & (x['alive_diff'] == 0) & (x['morale_diff'] == 0) & (x['stand'] == 0)), True)}"
+    tb = lambda x: (x["lord_damage_diff"] >= 1000) & (np.abs(x["strength_gap"]) < 250)
+    out["The tiebreak in the last minute"] = (f"a Lord damage lead of 1,000+, strength gap under 250: minute 24 to 26: {_gap(cal(lambda x: tb(x) & stg(x, 24, 26)), True)}; 26 to 27: "
+                                              f"{_gap(cal(lambda x: tb(x) & stg(x, 26, 27)), True)}; from 27:00: {_gap(cal(lambda x: tb(x) & stg(x, 27, 28)))}; from 27:00 with "
+                                              f"fewer players alive: {_gap(cal(lambda x: tb(x) & stg(x, 27, 28) & (x['alive_diff'] < 0)))}")
+    own_m = lambda x: (x["morale_total"] + x["morale_diff"]) / 2
+    near = lambda x: (x["stand"] == 1) & (x["boost_clock"] > 0) & (x["boost_clock"] <= 30)
+    out["A boost coming, by what it adds"] = (f"own boost 0 to 30 s away, the team's morale under 40 of 80: gap {_gap(cal(lambda x: near(x) & (own_m(x) < 40)), True)}; 40 to 79: "
+                                              f"{_gap(cal(lambda x: near(x) & (own_m(x) >= 40) & (own_m(x) < 80)), True)}; a full boost held: {_gap(cal(lambda x: near(x) & (own_m(x) >= 80)), True)}")
+    out["A team held in its base"] = (f"60 points more of the team at home than of the enemy: {_gap(cal(lambda x: x['turtle_diff'] >= 0.6))}; from minute 20: "
+                                      f"{_gap(cal(lambda x: (x['turtle_diff'] >= 0.6) & (x['t'] >= 1200)), True)}")
     return out
 
 
@@ -1018,6 +1037,25 @@ def checks(series, tables=None, exact=False, out_json=None, ids=None):
 # WPModel.heldout), calibrated by minute from its own held-out chances (as `calibrate`) and written every 5 s as a price, so `checks` reads it beside
 # the stand-in. "as it is" is the win model fitted the same way, the line every other is set against. Fits: on GitHub at a checkpoint, never in a chat.
 _NEW = {"morale_diff": ["dp_diff", "boost_diff"], "down_diff_s": ["down_usual_diff_s"], "fight_state": ["fight_state_smooth"]}
+_SMOOTH = {n: [n + "_smooth"] for n in SMOOTHED}
+_FIVE = {"cut": True, "as": _NEW, "add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}
+# The audit's candidates (2026-12-02, notes 45 "The audit"), each against one fault found. `strength`: the strength gap may enter the pairs named (its level at
+# 0:00 stays the constant part it is: it gets no curve of its own). A pair that names a replaced input is carried to what stands for it.
+_AUDIT = (
+    ("strength with the clock", {"strength": True, "pairs": [["strength_gap", "minute"]]}),
+    ("strength with the field", {"strength": True, "pairs": [["strength_gap", "morale_diff"], ["strength_gap", "alive_diff"], ["strength_gap", "knights_diff"], ["strength_gap", "stand"]]}),
+    ("the tiebreak's clock", {"add": ["lord_catchup"], "pairs": [["lord_catchup", "alive_diff"]]}),
+    ("the boost's gain", {"add": ["boost_gain"], "pairs": [["boost_gain", "boost_clock"]]}),
+    ("counts smoothed", {"as": _SMOOTH}),
+    ("held in its base", {"add": ["turtle_diff"]}),
+    ("a full pit", {"pairs": [["pit_pressure_diff", "knights_diff"]]}),
+    ("NPCs by the clock", {"pairs": [["knights_diff", "minute"], ["archers_diff", "minute"]]}),
+    ("a dead monk", {"add": ["monks_alive_diff"]}),
+    ("the monks' energy", {"add": ["monk_energy_diff"], "pairs": [["monk_energy_diff", "fight_state"]]}),
+)
+_FINER = ("finer curves", {"settings": {"max_bins": 32}})      # every curve in 32 steps for 16: a death or a boost across one step's edge moves the chance by the whole step
+_ALL = {"cut": True, "strength": True, "as": dict(_NEW, **_SMOOTH), "add": [x for _, v in (("", _FIVE),) + _AUDIT for x in v.get("add") or []],
+        "pairs": [p for _, v in (("", _FIVE),) + _AUDIT for p in v.get("pairs") or []]}
 VARIANTS = (
     ("as it is", {}),
     ("rows after 28:00 cut", {"cut": True}),
@@ -1025,14 +1063,15 @@ VARIANTS = (
     ("usual time down", {"as": {"down_diff_s": _NEW["down_diff_s"]}}),
     ("fight state smoothed", {"as": {"fight_state": _NEW["fight_state"]}}),
     ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
-    ("all together", {"cut": True, "as": _NEW, "add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state_smooth"]]}),
-)
+    ("the first five together", _FIVE),
+) + _AUDIT + (_FINER, ("all together", _ALL))
 
 
 def _variant_setup(spec, corr, steady):
     """A candidate's columns, corrections and pairs: every correction and chosen pair that names a replaced input is carried to what stands for it."""
     as_ = spec.get("as") or {}
     cols = [n for n in NAMES if n not in as_] + [x for v in as_.values() for x in v] + list(spec.get("add") or [])
+    if spec.get("strength"): corr = list(corr) + [{"term": "strength_gap", "kind": "main_drop", "reason": "the strength gap is the constant part: it enters pairs only"}]
     cc = []
     for c in corr:
         for combo in itertools.product(*[as_.get(t, [t]) for t in c["term"].split(" & ")]):
@@ -1041,20 +1080,20 @@ def _variant_setup(spec, corr, steady):
             cc.append(d)
     pairs = None
     if steady is not None or spec.get("pairs"):
-        pairs = [list(q) for p in (steady or []) for q in itertools.product(*[as_.get(t, [t]) for t in p])] + [list(p) for p in spec.get("pairs") or []]
+        pairs = [list(q) for p in (steady or []) for q in itertools.product(*[as_.get(t, [t]) for t in p])] + [list(q) for p in spec.get("pairs") or [] for q in itertools.product(*[as_.get(t, [t]) for t in p])]
     return cols, cc, pairs
 
 
 def _variant_fold(job):
     """One held-out fit of one candidate, and its chance for every row of the group left out. Top level for parallel.py."""
     import pandas as pd
-    global _JOB_PAIRS
-    cols, Xtr, ytr, Xte, corr, n_tr, pairs = job
-    _JOB_PAIRS = pairs
+    global _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS
+    cols, Xtr, ytr, Xte, corr, n_tr, pairs, strength, settings = job
+    _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS = pairs, strength, settings
     try:
         m, use = _fit(pd.DataFrame(Xtr, columns=cols), pd.Series(ytr), corr, n_tr)
         return 100 * _predict(m, use, pd.DataFrame(Xte, columns=cols))
-    finally: _JOB_PAIRS = None
+    finally: _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS = None, False, None
 
 
 def candidates(out, tables=None, only=None, first=None, prices=None):
@@ -1069,7 +1108,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         for f in glob.glob(os.path.join(tables, "**", "*.json.gz"), recursive=True): files[os.path.basename(f)[:-8].split("_", 1)[-1]] = f
         ids = [r for r in ids if r in files]
     if first: ids = ids[:int(first)]
-    allc = list(dict.fromkeys(NAMES + [n for n, _, _ in PRICE_CANDIDATES]))
+    allc = list(dict.fromkeys(NAMES + [n for n, _, _ in CANDIDATES + PRICE_CANDIDATES]))
     X, meta, have = [], [], None                     # one row every 5 s for each team: the columns, then (match index, team, t, won or -1)
     for k, rid in enumerate(ids):
         if tables:
@@ -1094,7 +1133,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         ix = [have.index(c) for c in cols]
         tr = (fold != f) & (mw >= 0) & (mt % TRAIN_STEP == 0) & ((mt < END_S) if spec.get("cut") else True)
         te = fold == f
-        return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs)
+        return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs, bool(spec.get("strength")), spec.get("settings"))
     res = parallel.run_lazy(_variant_fold, make, len(todo) * len(folds))
     os.makedirs(out, exist_ok=True)
     series = dict(prices or {})
