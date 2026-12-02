@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Opus, documents only): R-990 filed; PLAN sections 1, 8 and 12 brought up to date
+- His three "Yes." to the plan read against what had been done. R-990: round 2's team reports carry the decision sentences of R-962's form for him to mark, shown once R-947's check and the gate (R-956) have landed; amends R-954 (marked where it stands); DEFINITIONS to match.
+- Back on round 2's lists: R-947's check (Reading, next, reading `cases.py usual` from `round2-sentences`); the Lord push with aggressiveness (R-917) and spikes saved (Sentences, after the gate, movable to round 3).
+- PLAN 1: 1,007 counted matches; the decision's form from round 2's checkpoint. PLAN 8: round 2 as done and to do by lane (R-969 to R-971, R-975/R-977, R-982, R-989, R-990); round 3 cut to what is left (like spots' weights and limit, the ledger, cards once, split spots, execution events' times); the game plan rounds 4 and 5. PLAN 12: rounds fixed, R-958's four states a row.
+- HANDOFF: lanes' lists; his item 4 (may Reading stop after step 11); 79 lines below the starter block.
+
 ## 2026-12-02, night (Fable, Reading lane): round 2's steps 4 and 5 on `round2-reading` d5f7292c
 - Step 4, escapes from a collapse (`execution.escapes`): `flag_saves`' reading (moved whole into `_slow_rows`) on each split player over the play his split is collapsed on: a snare not interrupted, a Cripple or slowing hex with a removal ready, an archer's Pin Down, the defenders' snares and interrupts as their good play. Development set: 452 rows in 48 matches, 87 faults, 15 with his death inside 10 s.
 - With it a chance says the removal its holder began and had interrupted (`stopped`); three `flag_saves` rows gain it.
