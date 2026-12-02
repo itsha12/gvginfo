@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, morning (Fable, Reading lane): R-980 filed; the fifth set built; run 46888539663 started (the last)
+- His word after the fourth run: one more run, the base as the line, four options. R-980 filed (amending R-979's one combination); DEFINITIONS.
+- Narrow: the base with the tiebreak on aggressiveness and a boost that cannot be stopped (he dropped the clock's steps). Mid: narrow with the main fight on the enemy half, counts smoothed, NPCs killed late, aggressiveness and the Lord's health. Wide: mid with an enemy dead with no res left and a dead monk. Wide blended with the stand-in (his question).
+- The blend (`model._blend`): both prices mirrored, averaged in log odds, the weight for each group of matches chosen on the other nine. The rule for the switch is set before the run.
+- Tested as code only (made-up data; the whole path on 40 matches). A caution kept for the reading: a blend can gain from calm alone, so it is set against the wide set shrunk by the same weight.
+- Run 46888539663 (`reading-price` 2b0eef3, 5 candidates) started; not read. No price switched, no play moved.
+
 ## 2026-12-02, dawn (Fable, Reading lane): the fourth run read (run 46814275927); three combinations proposed
 - Twenty-one inputs each alone on the base (the four with the tiebreak reached, 0.3448 again); notes 45, "The fourth run".
 - No single input beats the base clear of nought. Cost nothing: the main fight on the enemy half, counts smoothed, the clock in two-minute steps, a boost that cannot be stopped, NPCs killed late, aggressiveness and the Lord's health. The tiebreak on aggressiveness gains in the last two minutes (0.2477 for 0.2614, clear).

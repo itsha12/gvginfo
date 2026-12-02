@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, after the fourth set's run (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026: the fifth set built and its run started, not read (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -518,8 +518,38 @@ same as in the third run (0.3448). Gains are over the base, paired by match (* =
   The rule for the switch, set before the run: the widest that is not worse than the base clear of nought, whole and to 26:00, and keeps the last two
   minutes of (1). Twice now changes fitted together scored worse than apart, so the run decides, not the sum of the singles.
 
+## The fifth set (R-980, 2 December): built, tested as code, run 46888539663 started, NOT READ
+His word after the fourth run: one more run, the last, the base as the line and four options. Four variants more (`model._FIFTH`; 59 in all), no new
+column, no play moved. The base is refitted in the same run as `the tiebreak reached`.
+
+| Option | In `model.VARIANTS` | The base with |
+|---|---|---|
+| Narrow | `the narrow set` | the tiebreak on aggressiveness (`aggr_reach`, paired with `lord_guard`) and a boost that cannot be stopped (`boost_near`); he dropped the clock in two-minute steps |
+| Mid | `the mid set` | narrow, with the main fight on the enemy half (`fight_half`), the counts smoothed (four inputs replaced), NPCs killed late (`npcs_late_diff`), aggressiveness and the Lord's health (`aggr_diff`, `lord_hp_gr_diff`) |
+| Wide | `the wide set` | mid, with an enemy dead with no res left (`no_res_dead_diff`) and a dead monk (`monks_alive_diff`) |
+| Wide blended with the stand-in (his question) | `the wide set blended with the stand-in` | the wide set's fit, then the blend below |
+
+- **The blend (`model._blend`).** Both prices are read mirrored, then averaged in log odds: (1 - w) of the wide set's and w of the stand-in's. For each
+  of the 10 groups of matches w is the one (on a grid of 0.01) with the least log loss on the readings of the other nine (every 15 s to 28:00, the loss
+  as the held-out test counts it), so no match's result chose its own weight. Where the stand-in has no reading the wide set's mirrored chance stands.
+  The ten weights are printed in the fit job's log and kept in the series file (`blend`). The wide set is fitted a second time for it (the same fit;
+  one machine a candidate), so the workflow is unchanged.
+- **The rule for the switch, set before the run (R-980):** the widest that is not worse than the base clear of nought, whole and to 26:00, and keeps
+  narrow's last two minutes; the blend is judged by the same rule and taken only if it clears it, since it makes every figure of the price two-part.
+- Tested as code only, no result read from it. The blend on made-up data: two equally noisy readings of one truth get a weight of 0.48 to 0.49 and the
+  log loss falls (0.718 to 0.644); the result mirrors exactly; a match the other price lacks keeps the candidate's mirrored chance. The whole path on 40
+  matches for the five (the base, the three sets, the blend): every series written, the checks run, the blend comes out mirrored.
+- **A caution for the reading, seen in both tests.** A price that over-reacts gains from being pulled towards anything calmer: on made-up data a second
+  price of pure noise still got a weight of 0.4. So a gain for the blend does not show that the stand-in knows something; it may be its calm alone
+  (the blending look said the same). The reading sets the blend against the wide set shrunk towards even by the same weight (a scratch script on the
+  run's series, no fit): if that does as well, the gain is had without a two-part price. On 40 matches the weights ran from 0 to 0.54 by group
+  and the blend scored worse than both its parts (four matches a group: the weight is chosen against the group it is scored on); 1,009 matches steady it.
+- The run: 46888539663 (ref `reading-price` 2b0eef3; 5 candidates, 50 fits): the tiebreak reached (the line), the three sets, the blend.
+- Decided by Claude: the blend's weight is one figure for the whole match, not one by stage; its grid of 0.01; the names of the sets; "as it is" is not
+  fitted again (the base is the line; its figures stand from the fourth run).
+
 ## What follows
-1. His word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
+1. Run 46888539663 read at the coordinator's go, by R-980's rule; his word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
    `cases.py`'s price, the plays compared with the run before; the worked examples, Time X and Time Y follow it (Sentences).
 2. The last minutes' view (R-977), on the round's list after the switch. The opening cap's fix with round 2's Phase B (R-969).
 3. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
