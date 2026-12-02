@@ -72,6 +72,7 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py pushes <plays file> [--json <out.json>]                         pushing the flagger, stage 1: its readings checked and what followed each push
         python3 cases.py held <plays file> [--json <out.json>]                           a team held in its base, stage 1: its readings checked and what followed each hold
         python3 cases.py res <plays file> [--json <out.json>]                            the base res, stage 1: a team in the enemy's base when their dead come back
+        python3 cases.py res-clock <plays file> [<report id> ...] [--json <out.json>]    the base res clock on a hold, a numbers advantage, a death and the base res (R-982, 4), and spikes saved, each team (R-916)
         python3 cases.py opening <plays file> [--json <out.json>]                        the opening, stage 1: the first flag and where the players went
         python3 cases.py energy <plays file> [--json <out.json>]                         energy at the decisions (R-689): what followed each call by the fight's monk energy
         python3 cases.py excuse <plays file> [--json <out.json>]                         the energy excuse (R-689, piece 3): the monks out at a death, where the minute's energy went, the midline at a failure to kill
@@ -84,7 +85,7 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
 A reading tool over the plays file: it writes no prepared data and is in no cache key (cache.REPORT_LAYER)."""
 import collections, json, math, os, re, sys
 import numpy as np
-from common import REPO
+from common import REPO, RES_EVERY
 
 MIN_PLAYS, MIN_MATCHES = 30, 15                  # R-538: the floor under any verdict
 LEVEL_MIN, RIDGE = 60, 10.0                      # setting the nearest cases level: the cases of a call a slope is fitted from at least, and how hard it is held towards none (Claude's draft)
@@ -1914,7 +1915,11 @@ def example_facts(X, family, rid, at, H=None, reports=None, K=EXCH_K, team=None,
                                "nearest": [(M[rows[n]["rid"]]["teams"], cl(rows[n]["t"]), rows[n]["team"], f"https://gvg.report/report/{rows[n]['rid']}#map") for n in j[:3]]}
     for k in ("numbers", "side", "whose", "by", "read", "stayed", "back", "their", "stand", "size0", "lasted"):
         if k in c0 and not isinstance(c0[k], (dict, list)): out.setdefault("spot", {})[k] = c0[k]
-    if reports and "window" in out: out["deaths"] = _ex_deaths(reports, c0["rid"], *out["window"])
+    if family == "numbers": out["res"] = dict(res_timing(c0["t"], m.get("length_s")), dead=[int(c0["dead"][0]), int(c0["dead"][1])])      # R-982, 4: the base res clock on a numbers advantage, with each side's dead who come back at it
+    if family == "res": out["res"] = dict(res_timing(c0["t"], m.get("length_s")), back=int(c0["back"]), call_s=RES_READ)      # ... and on the base res itself: told RES_READ s before it, with their dead who come back
+    if reports and "window" in out:
+        out["deaths"] = _ex_deaths(reports, c0["rid"], *out["window"])
+        for d in out["deaths"] or []: d["res"] = res_timing(d["t"], m.get("length_s"))      # ... and on a death: the seconds he is dead before the base res
     return out
 
 
@@ -1958,6 +1963,120 @@ def his_time(family, scenario=None, call=None):
 def _pts(x): return "no change" if round(x) == 0 else f"{x:+.0f}"
 
 
+def res_timing(t, length=None):
+    """The base res clock at second t (R-982, point 4): {"at": the second of the next base res (every two minutes of the match clock, `common.RES_EVERY`),
+    "in": the seconds to it}; "at" is None where the match is over before it (`length`). Said only on a team held in its base, a numbers advantage, a death
+    and the base res itself (his word): a split, a push on a flagger and the flag calls carry no base res clock."""
+    at = (int(t) // RES_EVERY + 1) * RES_EVERY
+    if length is not None and at > length: return {"at": None, "in": None}
+    return {"at": at, "in": int(round(at - t))}
+
+
+def _res_say(r, was=True):
+    """`the base res was 34 s away (6:00)`; where the match ends first, that."""
+    if r["at"] is None: return "the match ended before the next base res"
+    return f"the base res {'was ' if was else ''}{r['in']} s away ({cl(r['at'])})"
+
+
+def res_lines(D, M, rids=None):
+    """The base res clock where the report shows it (R-982, point 4: on a team held in its base, a numbers advantage, a death and the base res; nowhere
+    else), from the plays file alone: {report id: {"held": [...], "numbers": [...], "res": [...], "deaths": [...]}}, each record with the play's `id` (a
+    death: its second `t`, `team`, `who`), `res` (`res_timing`) and `line`. For the Report lane's rows of these four kinds; the decisions' own sentences
+    (`usual_lines`) say the same clock for a numbers call and a base res call."""
+    out = {}
+    for p in D["plays"]:
+        rid = p["rid"]
+        if (rids is not None and rid not in rids) or rid not in M or p["play"] not in ("pinned", "numbers", "base res"): continue
+        o = out.setdefault(rid, {"held": [], "numbers": [], "res": [], "deaths": []}); L = M[rid].get("length_s")
+        us = p["team"]; them = next(x for x in M[rid]["teams"] if x != us); r = res_timing(p["t0"], L)
+        if p["play"] == "pinned":
+            s_ = p["beside"]["pinned_s"]
+            how = "breaks out after" if p.get("broke_out") else "is held"
+            end = ("" if r["at"] is None else f", {'to within a few seconds of' if abs(s_ - r['in']) <= 12 else 'through' if s_ > r['in'] else 'ending ' + str(r['in'] - s_) + ' s before'} that base res")
+            o["held"].append({"id": p["id"], "team": us, "t": p["t0"], "held_s": s_, "broke_out": bool(p.get("broke_out")), "res": r,
+                              "line": f"{us} is held in its base from {cl(p['t0'])}: {_res_say(r, False)}. It {how} {s_} s{end}."})
+        elif p["play"] == "numbers":
+            if "clock" not in p: continue             # a numbers play with no clock is no decision (the wipe's own job)
+            dead = [int(x) for x in p["clock"]["dead"]]
+            dd = "nobody dead" if not sum(dead) else " and ".join(f"{t_} with {_n_players(n_)} dead" for t_, n_ in zip((us, them), dead) if n_)
+            o["numbers"].append({"id": p["id"], "team": us, "t": p["t0"], "numbers": p["numbers"], "side": p.get("numbers_side"), "res": dict(r, dead=dead),
+                                 "line": f"{us} is {p.get('numbers_side') or 'level'} on numbers ({p['numbers'].replace('v', ' v ')}) from {cl(p['t0'])}: {_res_say(r, False)}" + ("." if r["at"] is None else f", {dd}.")})
+        else:
+            n = p["res"]["coming_back"]; rr = res_timing(p["t0"], L)
+            o["res"].append({"id": p["id"], "team": us, "t": p["t0"], "call": p.get("call"), "res": dict(rr, back=n),
+                             "line": f"{us} in {them}'s base at the base res of {cl(rr['at'] or p['t1'])}, read {rr['in'] if rr['in'] is not None else RES_READ} s before it: {n or 'none'} of {them}'s dead coming back at it."})
+    for rid, fc in D["flag_cost"].items():
+        if (rids is not None and rid not in rids) or rid not in M: continue
+        o = out.setdefault(rid, {"held": [], "numbers": [], "res": [], "deaths": []})
+        for d in fc.get("deaths") or []:
+            if d.get("pact"): continue
+            r = res_timing(d["t"], M[rid].get("length_s"))
+            o["deaths"].append({"t": d["t"], "team": d["team"], "who": d["who"], "res": r, "line": f"{d['team']}'s {d['who']} dies at {cl(int(d['t']))}{_dead_res({'res': r})}{'' if r['at'] is None else ' (' + cl(r['at']) + ')'}."})
+    return {r: {k: sorted(v, key=lambda x: x["t"]) for k, v in o.items()} for r, o in out.items()}
+
+
+SAVE_PRE = 3.0                                    # a prot that landed this long or less before the first big hit of a spike was on him as it came (Claude's, R-899)
+
+
+def spikes_saved(D, M, rids=None):
+    """Spikes saved, each team (R-916, words only: the kill attempts of `execution.attempts`, kept on the plays file): how many spikes thrown at a team its
+    target lived through, and how fast the saving prot landed. A spike survived is told three ways by its prots (`landed`, seconds from the first big
+    hit): a prot already on him as it came (one up at the first big hit, or landed in the SAVE_PRE s before it); a prot that landed after the first
+    big hit, with its seconds (the saving prot: the first of them); no prot (healed through, or the spike fell short). A target whose own pact killed
+    him is left out. Each team's middle seconds are set beside the middle of every spike survived in the file. {report id: {team: record, "line"}}."""
+    out, run = {}, []
+    def one(a):
+        pre = bool(a.get("prots_up")) or any(x["kind"] == "prot" and -SAVE_PRE <= x["at"] < 0 for x in a.get("landed") or [])
+        aft = sorted(x["at"] for x in a.get("landed") or [] if x["kind"] == "prot" and x["at"] >= 0)
+        return ("already", None) if pre else ("after", aft[0]) if aft else ("none", None)
+    for rid, fc in D["flag_cost"].items():
+        if rid not in M: continue
+        if "attempts" not in fc: raise ValueError(f"match {rid} carries no kill attempts: run moments.py all again on this engine (R-460)")
+        T = {t_: {"thrown": 0, "survived": 0, "already": 0, "none": 0, "after": []} for t_ in M[rid]["teams"]}
+        for a in fc["attempts"]:
+            if a["kind"] != "spike" or a.get("pact"): continue
+            o = T[next(t_ for t_ in M[rid]["teams"] if t_ != a["team"])]; o["thrown"] += 1
+            if a["killed"]: continue
+            o["survived"] += 1; k, v = one(a)
+            if k == "after": o["after"].append(round(v, 1)); run.append(v)
+            else: o[k] += 1
+        if rids is None or rid in rids: out[rid] = T
+    mid = float(np.median(run)) if run else None
+    for rid, T in out.items():
+        say = []
+        for t_, o in T.items():
+            o["middle_s"] = float(np.median(o["after"])) if o["after"] else None
+            if not o["thrown"]: say.append(f"{t_} had no spike thrown at it"); continue
+            parts = ([f"the saving prot landed {o['middle_s']:.1f} s after the first big hit in the middle of {len(o['after'])}"] if o["after"] else []) + \
+                    ([f"{o['already']} with a prot already on the target"] if o["already"] else []) + ([f"{o['none']} with no prot (healed through, or the spike fell short)"] if o["none"] else [])
+            say.append(f"{t_} lived through {o['survived']} of the {o['thrown']} thrown at it" + (f" ({'; '.join(parts)})" if parts else ""))
+        T["line"] = "Spikes saved: " + ". ".join(say) + "." + ("" if mid is None else f" Over the run's matches the saving prot lands a middle {mid:.1f} s after the first big hit.")
+        T["run_middle_s"] = mid
+    return out
+
+
+def clock_report(path, which=(), out_json=None):
+    """`cases.py res-clock <plays file> [<report id> ...] [--json out]`: the base res clock on the four kinds that show it (`res_lines`) and the spikes saved,
+    each team (`spikes_saved`), for every match of the file or those named."""
+    D, M = load(path)
+    rids = {r for r in M if any(r.startswith(w) for w in which)} if which else None
+    if which and not rids: raise ValueError(f"{which} name no match of the run (R-460)")
+    R, S = res_lines(D, M, rids), spikes_saved(D, M, rids)
+    for rid in sorted(S):
+        print(f"\n{' v '.join(M[rid]['teams'])}  https://gvg.report/report/{rid}#map\n  {S[rid]['line']}")
+        for k in ("held", "numbers", "res", "deaths"):
+            for x in R.get(rid, {}).get(k, []): print(f"  {cl(x['t'])}  [{k}]  {x['line']}")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump({"res_clock": R, "spikes_saved": S}, fh, ensure_ascii=False, indent=1, default=float)
+    return R, S
+
+
+def _dead_res(d):
+    """`, 34 s before the base res` on a death (R-982, 4): the seconds he is dead at the least before he can come back at the base."""
+    r = d.get("res")
+    return "" if not r else ", with no base res left in the match" if r["at"] is None else f", {r['in']} s before the base res"
+
+
 def _own_words(o):
     n = lambda k: "nobody" if not k else _n_players(int(k))
     fl = o.get("flag lead change"); fl = None if fl is None or fl != fl else fl
@@ -1983,6 +2102,12 @@ def usual_sentence(f):
     mine = (NONE if call == NONE else EXCH_BOTH) if flagfam else call
     did = f"{us} {DID_WORDS[call]} {READS[0]} s after {'its own cap' if fam == 'again' else them + chr(39) + 's runner set off'}" if flagfam else f"{us}'s call: \"{call}\""
     if "own" not in f: return f"{did}. Not read: {f['exchange']['why'] or 'the match ends before the read'}."
+    r_ = f.get("res")                                 # the base res clock, on a numbers advantage and the base res only (R-982, 4)
+    if r_ and fam == "numbers":
+        dd = "nobody was dead" if not sum(r_["dead"]) else " and ".join(f"{tm_} had {_n_players(n_)} dead" for tm_, n_ in zip((us, them), r_["dead"]) if n_)
+        did += f". At the call {_res_say(r_)}" + ("" if r_["at"] is None else f": {dd}")
+    if r_ and fam == "res" and r_["at"] is not None:
+        did += f". The base res was at {cl(r_['at'])}, {r_['in']} s after the call was read, with {r_['back'] or 'none'} of {them}'s dead coming back at it"
     o, p0 = f["own"], f["chance_at_call"]; e = f.get("exchange")
     if fam == "flag":
         when = f"By the end of the exchange at {cl(f['clock']['anchor'] + e['end'])} ({e['kind']})"
@@ -2008,7 +2133,7 @@ def usual_sentence(f):
         L.append(f"{us}'s result was about the usual for its call." if same else f"{us}'s result was {abs(gap):.0f} win points {'over' if gap > 0 else 'under'} the usual for its call.")
     D = f.get("deaths")
     if D is not None:
-        said = [f"{d['team']}'s {d['who']} dies{' to a spike' if d.get('spike') else ''} at {cl(int(d['t']))}" + (f" (faults: {', '.join(d['missed'])})" if d.get("missed") else " (no fault found)") for d in D if not d.get("pact")]
+        said = [f"{d['team']}'s {d['who']} dies{' to a spike' if d.get('spike') else ''} at {cl(int(d['t']))}{_dead_res(d)}" + (f" (faults: {', '.join(d['missed'])})" if d.get("missed") else " (no fault found)") for d in D if not d.get("pact")]
         if not said: L.append("Nobody died in the window.")
         else: L.append("Deaths in the window and their faults: " + "; ".join(said) + ".")
         if ok(u) and not same and gap < 0:
@@ -2051,7 +2176,7 @@ def usual_lines(X, reports=None, rids=None):
             if fam in ("flag", "again") and c.get("read", READS[0]) != READS[0]: continue
             f, t = usual_facts(X, fam, c, reports)
             out[c["rid"]].append({"id": c["id"], "kind": fam, "scenario": c["scenario"], "t": c["t"], "team": c["team"], "call": c["call"], "his_time": t, "read_s": f.get("read_s"), "foe": f["foe"], "window": f.get("window"),
-                                  "chance_at_call": f["chance_at_call"], "line": usual_sentence(f), "verdict": f.get("verdict"), "own": f.get("own"), "calls": f.get("calls"), "exchange": f.get("exchange")})
+                                  "chance_at_call": f["chance_at_call"], "line": usual_sentence(f), "verdict": f.get("verdict"), "res": f.get("res"), "own": f.get("own"), "calls": f.get("calls"), "exchange": f.get("exchange")})
     return {r: sorted(v, key=lambda x: (x["t"], x["kind"], x["team"])) for r, v in out.items()}
 
 
@@ -6338,6 +6463,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "timey": timey(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "exchange": exchange(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 3 and a[0] == "usual": usual(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)] if x != "--quiet"] or ["f1"], a[a.index("--json") + 1] if "--json" in a else None, "--quiet" in a)
+    elif len(a) >= 2 and a[0] == "res-clock": clock_report(a[1], [x for x in a[2:a.index("--json") if "--json" in a else len(a)] if not x.startswith("--")], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "gate": gate(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "level": level(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 4 and a[0] == "example": example(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)]], a[a.index("--json") + 1] if "--json" in a else None)

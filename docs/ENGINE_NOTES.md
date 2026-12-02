@@ -801,6 +801,29 @@ index pointing here. Read the section for a reading before changing it, and keep
   groundwork A) and spikes saved (R-916), the account's parts from the win model. *Checked:* `cases.py` builds no play (no play or Classic row
   can move; the development set and `review.py score` not run again for that reason: 321 pass, the 2 RACK rows fail until this branch takes in
   `round2-reading`); every `usual` line written again with no failure.
+- **The base res clock on the four kinds that show it (R-982, point 4), and spikes saved, each team (R-916); 2 December 2026, words only: no play,
+  figure or reading changed.** `res_timing(t, length)` is the one clock: the next base res (every two minutes, `common.RES_EVERY`) and the seconds to
+  it; where the match is over first it says so. It is said in four places and nowhere else (a split, a push on a flagger and the flag calls carry
+  none; the old flag cards still say it, R-903). (1) A numbers call's sentence (`usual_sentence`, the family `numbers`): "At the call the base res
+  was 34 s away (6:00): Crew had two players dead", the dead of each side from the play's clock. (2) A base res call's: "The base res was at 16:00,
+  20 s after the call was read, with 3 of Team's dead coming back at it". (3) A death in a decision's window: "dies at 15:03, 56 s before the base
+  res". (4) A team held in its base has no decision sentence, so `res_lines(D, M, rids)` writes a line a hold ("Team is held in its base from
+  15:28: the base res 32 s away (16:00). It is held 48 s, through that base res."; "to within a few seconds of" inside 12 s, as `HELD_ENDS`), and the
+  same clock as a line for every numbers play, base res play and death, for the page's rows: {report id: {held, numbers, res, deaths}}, each record
+  with `id` (a death: `t`, `team`, `who`), `res` and `line`. `usual_lines` records carry `res` on the two kinds.
+  *Spikes saved (`spikes_saved`):* from the kill attempts kept on the plays file (`flag_cost[rid].attempts`, kind `spike`, a pact's own death left
+  out): how many of the spikes thrown at a team its target lived through, and by the prots that landed on him (`landed`, seconds from the first big
+  hit) one of three: a prot already on him (one up at the first big hit, or landed in the 3 s before it, `SAVE_PRE`, Claude's); the saving prot
+  after the first big hit, with its seconds (the first prot to land; the team's middle is said, beside the middle of every such spike in the file,
+  1.2 s on round 1's plays); no prot (healed through, or the spike fell short). Both are printed and written by `cases.py res-clock <plays file>
+  [<report id> ...] [--json out]`. Checked on 27 matches of round 1's plays (the set f1 and six with a play for 28:00) and `usual ... all` written
+  again. **Not built: the Lord push with aggressiveness (R-917).** The plays file holds each team's aggressiveness as a total only
+  (`beside.aggressiveness`): the enchantments and weapon spells on a team's own Lord are in gvg.report's Lord record (`LordRecord.events`, kind `e`
+  with its cost, 50 or 300 under Entourage, the caster and the skill) and Blind and Blurred Vision on a Lord's attackers in the effects record
+  (Opus's groundwork A), neither on a play. Wanted from Reading on the `lord` play and on a hold's `lord` line: `own_lord_spells` [[second, caster's
+  role, skill, cost, under Entourage]] and `attackers_blinded` [{attacker's role, state (Blind or Blurred Vision), caster's role or None ("not
+  recorded"), attacks begun on the Lord in that state, seconds it stayed, a removal ready on a team mate in reach (`execution._first_free`)}]; no
+  miss is said as fact. The snares of step 13a: `cases.py` says no snare "landed" anywhere (its snares are counts of a bar's skills).
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
