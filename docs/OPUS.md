@@ -56,8 +56,6 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   those functions from `round2-reading` fa3aca7 for Men v RACK, One v Crew, One v ohno, chic v cope. Waits: his
   look, then the merge at round 2's checkpoint with the export; the words of the entries are Sentences'.
   Python is on this computer now (`%LOCALAPPDATA%\Programs\Python\Python312`; a worktree's `.venv`).
-- Round 1: the checkpoint count of PLAN 12 (seconds each team spends in each kind of play and in none; plays with an
-  execution entry other than a death), from the report files, a script outside `tools/replay_analysis/`.
 
 ## The match report (the output, R-897)
 - The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
