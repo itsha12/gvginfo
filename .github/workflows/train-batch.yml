@@ -347,6 +347,28 @@ jobs:
           python3 tools/replay_analysis/learning.py families > /tmp/families/section.md || true
           cat /tmp/families/section.md >> "$GITHUB_STEP_SUMMARY"
           { echo; echo '```'; cat /tmp/families/steps.tsv; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: The series kept on the branch winmodel-series (trial only; the one LATEST names)
+        if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
+        continue-on-error: true
+        run: |
+          git fetch --depth 1 origin +winmodel-series:refs/remotes/origin/winmodel-series
+          f=$(git show origin/winmodel-series:LATEST 2>/dev/null | head -n 1); f=${f:-wide_set_mirrored_run46888539663.json.gz}
+          mkdir -p /tmp/series && git show "origin/winmodel-series:$f" > /tmp/series/winmodel_series.json.gz
+      - uses: actions/download-artifact@v8
+        if: ${{ !cancelled() && github.event.inputs.trial == 'no' }}
+        continue-on-error: true
+        with:
+          name: series
+          path: /tmp/series
+      # the checkpoint's count and first ledger (PLAN 12, R-919, R-958): the seconds in each kind of play and in none, the plays with an execution entry,
+      # where the chance moved; kept beside the families' files (coverage.md, coverage.json) and in the run's summary. It cannot fail the run.
+      - name: The coverage count and the first ledger
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/fam
+          python3 tools/golden/coverage.py /tmp/plays/plays.json.gz /tmp/series/winmodel_series.json.gz --json /tmp/fam/coverage.json --md /tmp/fam/coverage.md > /dev/null
+          cat /tmp/fam/coverage.md >> "$GITHUB_STEP_SUMMARY"
       - name: Pack the families' files
         if: ${{ !cancelled() }}
         run: |
@@ -372,13 +394,6 @@ jobs:
       # A trial is also the full run (2026-11-29): what a chat used to make by reading every match again (the win chance, the site's cards and rows) is made
       # here, and with the trial's report files it is kept on the branch `trial-output` (one commit, written over each time), which a chat reads with git.
       # Neither step can fail the trial: what failed is said in the summary and in trial_output.txt.
-      - name: The series kept on the branch winmodel-series (trial only; the one LATEST names)
-        if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
-        continue-on-error: true
-        run: |
-          git fetch --depth 1 origin +winmodel-series:refs/remotes/origin/winmodel-series
-          f=$(git show origin/winmodel-series:LATEST 2>/dev/null | head -n 1); f=${f:-wide_set_mirrored_run46888539663.json.gz}
-          mkdir -p /tmp/series && git show "origin/winmodel-series:$f" > /tmp/series/winmodel_series.json.gz
       - name: The rest of a full run (trial only)
         if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}
         continue-on-error: true
@@ -394,7 +409,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p /tmp/push && cd /tmp/push
-          for f in files logs section.md steps.tsv truths.json differ.txt; do if [ -e "/tmp/fam/$f" ]; then cp -r "/tmp/fam/$f" . ; fi; done
+          for f in files logs section.md steps.tsv truths.json differ.txt coverage.md coverage.json; do if [ -e "/tmp/fam/$f" ]; then cp -r "/tmp/fam/$f" . ; fi; done
           if [ -d /tmp/trial ]; then cp -r /tmp/trial/. . ; fi
           printf '%s\n' "# The output of the last trial" "" "Run ${{ github.run_id }} of the Train batch workflow, trial = ${{ github.event.inputs.trial }}, branch ${{ github.ref_name }}, commit ${{ github.sha }}, $(date -u +%Y-%m-%dT%H:%MZ)." \
             "Written over by every trial (tools/golden/trial_output.sh says what each file is). \`files/\` holds the report files that differ from the commit's, the digest among them when it was made again." > README.md
