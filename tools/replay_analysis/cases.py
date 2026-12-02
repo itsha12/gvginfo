@@ -5409,10 +5409,11 @@ def _held_on(s):
 
 def _answer_words(s, read, B, A, who=(), names=(), coming=(), named=False):
     """The answer a split has met `read` s after it is told, in his form (2 December 2026: "20 s in, Book's Ranger is undefended; BcS's 8 Monk on the
-    way. 40 s in, 8 Monk is defending Book's split (Ranger)."): the split's players and the defenders by their role names, short clauses. `B`: the
-    defending team, `A`: the splitting team; `who`: the split's players; `names`: the defenders at that second and `coming`: those there within 20 s
-    more, where the plays name them; `named`: the defending team has been named in the sentence before, so its players are said without it. The
-    answer's own name (R-566, R-569) is not said here: the similar spots name it."""
+    way. 40 s in, Ranger is defended by BcS's 8 Monk."; his point 10, "Mes/A is defended by Crew's Ritualist."): the split's players first, then
+    the defenders, both by their role names, short clauses; a defender is always said with his team. `B`: the defending team, `A`: the splitting
+    team; `who`: the split's players; `names`: the defenders at that second and `coming`: those there within 20 s more, where the plays name
+    them; `named`: the defending team has been named in the sentence before, so a collapse's players are said without it. The answer's own name
+    (R-566, R-569) is not said here: the similar spots name it."""
     size, ans = _split_answer(s, read)
     if ans is None: return f"{read} s in, {A}'s split is not on {B}'s ground (over, or not there yet)"
     k, n, mk = s["numbers"][s["at"].index(read)][:3]
@@ -5428,7 +5429,10 @@ def _answer_words(s, read, B, A, who=(), names=(), coming=(), named=False):
     by = ours + both(list(names)) if names and len(names) == n else f"{n} of {B}'s players{monks}" if n > 1 else f"one of {B}'s {'monks' if mk else 'players'}"
     if ans == "the whole team": return f"{read} s in, {B}'s whole team is turning on {split}; {n} there so far"
     if ans == "a collapse": return f"{read} s in, {B} collapses on {split}: {by}, from the main fight among them"
-    return f"{read} s in, {by} {'is' if n == 1 else 'are'} defending {split}"
+    # the split's players are the subject, as when they are undefended; where not all of it is there, how many of it are ("1 of Crew's split of 3")
+    held = both(list(who)) if whole else f"{k} of {A}'s split" + (f" of {len(who) or s['size']}" if k < (len(who) or s["size"]) else "")
+    theirs = f"{B}'s {both(list(names))}" if names and len(names) == n else by
+    return f"{read} s in, {held} {'is' if k == 1 else 'are'} defended by {theirs}"
 
 
 def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):

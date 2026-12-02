@@ -675,6 +675,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   is defending Book's split (Ranger)." The defenders at each read and those on the way are named from the defending team's own plays of the split
   (the stretch that holds that second, where it names as many as are counted there; else "one of BcS's players", "3 of BcS's players"); where
   not all of the split is there, "Book's split (1 of 3 there)"; the same at both reads is said once ("20 and 40 s in, ...").
+  A defended split, by his point 10 as he wrote it (2 December, at his marking): "Mes/A is defended by Crew's Ritualist." The split's players
+  are the subject, as when they are undefended, and a defender is always said with his team ("40 s in, Ranger is defended by BcS's 8 Monk");
+  where not all of the split is there, "1 of Crew's split of 3 is defended by ...". A collapse and the whole team's turn keep their words. His
+  point 12 ("Crew flagging on Mes/A") is in the spot's sentence since 55d9fa44; the page shows no flag situation on a split's card.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
