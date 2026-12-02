@@ -1107,13 +1107,48 @@ _SET3 = (
     ("the fight state before", {"add": ["fight_state_before"], "pairs": [["fight_state", "fight_state_before"]]}),
 )
 def _on(base, *more):
-    """A candidate built on another: its inputs and pairs after the base's, and the steps of every input in hand that `_CUTS` names."""
+    """A candidate built on another: its inputs, pairs and replaced inputs after the base's, the steps of every input in hand that `_CUTS` names, its settings."""
     add = list(base.get("add") or []) + [x for v in more for x in v.get("add") or []]
-    cuts = dict({n: _CUTS[n] for n in add if n in _CUTS}, **{k: c for v in more for k, c in (v.get("cuts") or {}).items()})
-    return dict(base, add=add, pairs=list(base.get("pairs") or []) + [p for v in more for p in v.get("pairs") or []], **({"cuts": cuts} if cuts else {}))
+    cuts = dict({n: _CUTS[n] for n in add if n in _CUTS}, **{k: c for v in (base,) + more for k, c in (v.get("cuts") or {}).items()})
+    out = dict(base, add=add, pairs=list(base.get("pairs") or []) + [p for v in more for p in v.get("pairs") or []], **({"cuts": cuts} if cuts else {}))
+    for k in ("as", "settings"):
+        got = dict(base.get(k) or {}, **{a: b for v in more for a, b in (v.get(k) or {}).items()})
+        if got: out[k] = got
+    return out
 _THIRD = tuple((n, _on(_FOUR, v)) for n, v in _SET3) + (
     ("strength learned without the clock", _on(dict(_THREE, strength=True), _SET3[2][1])),       # whether the match so far stands in for the clock (R-972)
     ("the third set together", _on(_FOUR, *[v for _, v in _SET3])))
+# The fourth set (2026-12-02; his word after the blending look): each tried ALONE on the base, the four together with the tiebreak reached, which is refitted
+# in the same run as the line (`the tiebreak reached`). New inputs, then the earlier candidates again on this base, then the base fitted steadier.
+_CUTS.update({"no_res_dead_diff": _mid(list(range(-3, 4))), "npcs_late_diff": _mid(list(range(-3, 4))), "bodyguard_since_diff": [-117.5, -62.5, -32.5, -2.5, 2.5, 32.5, 62.5, 117.5],
+              "monk_killed_lately_diff": _mid(list(range(-2, 3))), "fight_half": _mid([-1, 0, 1]), "aggr_reach": _mid(_MARKS)})
+_BASE = dict(_THIRD)["the tiebreak reached"]
+_A = dict(_AUDIT); _V = {"morale in two": {"as": {"morale_diff": _NEW["morale_diff"]}}, "usual time down": {"as": {"down_diff_s": _NEW["down_diff_s"]}},
+                         "fight in a base": {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}}
+_S3 = dict(_SET3)
+_FOURTH = tuple((n, _on(_BASE, v)) for n, v in (
+    ("an enemy dead with no res left", {"add": ["no_res_dead_diff"]}),
+    ("NPCs killed late", {"add": ["npcs_late_diff"]}),
+    ("the Bodyguard killed", {"add": ["bodyguard_since_diff"]}),
+    ("a monk killed", {"add": ["monk_killed_lately_diff"]}),
+    ("positioning", {"add": ["out_of_range_diff", "monk_spread_diff"]}),
+    ("the main fight on the enemy half", {"add": ["fight_half"]}),
+    ("a damage lead", {"add": ["dmg_lately_diff"]}),
+    ("aggressiveness and the Lord's health", {"add": ["aggr_diff", "lord_hp_gr_diff"]}),
+    ("the tiebreak on aggressiveness", {"add": ["aggr_reach"], "pairs": [["aggr_reach", "lord_guard"]]}),
+    ("the clock in two-minute steps on the base", _S3["the clock in two-minute steps"]),
+    ("a boost that cannot be stopped on the base", _S3["a boost that cannot be stopped"]),
+    ("the fight state before on the base", _S3["the fight state before"]),
+    ("the boost's gain on the base", _A["the boost's gain"]),
+    ("a full pit on the base", _A["a full pit"]),
+    ("usual time down on the base", _V["usual time down"]),
+    ("a dead monk on the base", _A["a dead monk"]),
+    ("counts smoothed on the base", _A["counts smoothed"]),
+    ("NPCs by the clock on the base", _A["NPCs by the clock"]),
+    ("fight in a base on the base", _V["fight in a base"]),
+    ("morale in two on the base", _V["morale in two"]),
+    ("the base fitted steadier", {"settings": {"outer_bags": 8}}),
+))
 VARIANTS = (
     ("as it is", {}),
     ("rows after 28:00 cut", {"cut": True}),
@@ -1122,7 +1157,7 @@ VARIANTS = (
     ("fight state smoothed", {"as": {"fight_state": _NEW["fight_state"]}}),
     ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
     ("the first five together", _FIVE),
-) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD
+) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH
 
 
 def _variant_setup(spec, corr, steady):

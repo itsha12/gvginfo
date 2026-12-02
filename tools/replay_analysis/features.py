@@ -412,17 +412,8 @@ def _kills(sb, tm, t):
 
 
 def _boosts(sb, tm, t):
-    """Morale boosts tm has taken so far: every 120 s it held the stand unbroken since a cap (as the scoreboard's boost clock reads it)."""
-    from common import BOOST_EVERY
-    st = sb.st
-    B = sb.__dict__.get("_boost_ticks")
-    if B is None:
-        B = {k: [] for k in st.teams}
-        for i, (ct, who) in enumerate(st.caps):
-            end = st.caps[i + 1][0] if i + 1 < len(st.caps) else st.end
-            B[who] += [ct + BOOST_EVERY * k for k in range(1, int((end - ct) // BOOST_EVERY) + 1)]
-        sb._boost_ticks = B
-    return sum(1 for u in B[tm] if u <= t)
+    """Morale boosts tm has taken so far (`_boost_ticks`)."""
+    return sum(1 for u in _boost_ticks(sb)[tm] if u <= t)
 
 
 def _npcs_lost_lately(sb, tm, t):
@@ -447,6 +438,161 @@ def _out_to_end(sb, tm, t):
     st = sb.st
     if st.next_res(t) < TIEBREAK_S: return 0
     return sum(1 for a in st.players[tm] if not st.alive(a, t))
+
+
+# ---- the fourth set (2026-12-02; notes 45, "The fourth set"): his list after the blending look, each tried alone on the four with the tiebreak reached
+RES_SIGNET = 2
+RES_RECHARGE = {304: 20, 305: 8, 306: 0, 314: 8, 1128: 15, 1222: 20, 1263: 5, 2866: 6, 791: 6, 2872: 12, 1481: 12, 3030: 20, 1778: 20}     # the res skills a player casts on a party member (data/skills.json, PvP and original ids): seconds of recharge
+RES_UP_S = 12                 # a res cast was used where its target stands again within 12 s of its start, or the cast is recorded finished
+BG_SINCE_S = 120              # the seconds since a Bodyguard died are read to two minutes; beyond, he is long dead
+LATE_NPC_S = 1200             # "NPCs killed late": from 20:00
+DMG_S = 20                    # the damage lead is read over the last 20 s (the Opus measurement's window)
+FIGHT_APART = 2500            # the main fight: the two main groups within this of each other (as a split is told, `_splitting`)
+
+
+def _res_index(sb):
+    """Who holds a res and when each was used: {player: {skill: [seconds it was used]}}, for every res skill on his observed bar or that he was seen to
+    cast. A cast counts as used where the raw record has it finished, or its target stands again within RES_UP_S. Checked against the raw record on 41
+    matches (R-707; notes 45): 366 of 367 res casts begun are of a skill on the caster's observed bar; 72% of bars are seen whole, so a res never cast on
+    a part-seen bar is missed."""
+    if "_res_idx" in sb.__dict__: return sb._res_idx
+    m = sb.m; held = {a: {k: [] for k in (m.A[a].get("bar") or []) if k == RES_SIGNET or k in RES_RECHARGE} for a in m.PL}
+    by = {a: [] for a in m.PL}
+    for e in m.o["ev"]:
+        if e[2] in by and e[1] in ("cs", "ca", "cf", "cx", "ir"): by[e[2]].append(e)
+    for a, L in by.items():
+        for i, e in enumerate(L):
+            if e[1] != "cs" or not (e[4] == RES_SIGNET or e[4] in RES_RECHARGE): continue
+            nx = next((x for x in L[i + 1:] if x[0] - e[0] <= 100), None)
+            up = e[3] is not None and any(m.alive(q) for q in (m.snap(e[3], e[0] + k) for k in range(20, 10 * RES_UP_S + 1, 10)) if q)
+            held[a].setdefault(e[4], [])
+            if up or (nx is not None and nx[1] == "cf"): held[a][e[4]].append(e[0] / 10)
+    sb._res_idx = held
+    return held
+
+
+def _boost_ticks(sb):
+    """Each team's morale boosts as seconds: every 120 s it held the stand unbroken since a cap (as the scoreboard's boost clock reads it)."""
+    from common import BOOST_EVERY
+    st = sb.st
+    B = sb.__dict__.get("_boost_ticks")
+    if B is None:
+        B = {k: [] for k in st.teams}
+        for i, (ct, who) in enumerate(st.caps):
+            end = st.caps[i + 1][0] if i + 1 < len(st.caps) else st.end
+            B[who] += [ct + BOOST_EVERY * k for k in range(1, int((end - ct) // BOOST_EVERY) + 1)]
+        sb._boost_ticks = B
+    return B
+
+
+def _res_ready(sb, a, t):
+    """Whether player a holds a res he can use at second t: a res skill recharged since he last used it, or a Resurrection Signet not used since his
+    team's last morale boost (a boost recharges it)."""
+    for k, used in _res_index(sb)[a].items():
+        last = max((u for u in used if u <= t), default=None)
+        if last is None: return True
+        if k == RES_SIGNET:
+            if any(last < b <= t for b in _boost_ticks(sb)[sb.m.team(a)]): return True
+        elif last + RES_RECHARGE[k] <= t: return True
+    return False
+
+
+def _no_res_dead(sb, tm, t):
+    """tm's dead players where nobody of tm alive holds a ready res (his definition, 2026-12-02: a death that leaves no living character on that team
+    with a res skill recharged or a ready Res Signet, so the dead cannot come back before the base res); 0 where somebody can res."""
+    st = sb.st
+    dead = [a for a in st.players[tm] if not st.alive(a, t)]
+    if not dead or any(_res_ready(sb, a, t) for a in st.players[tm] if a not in dead): return 0
+    return len(dead)
+
+
+def _npcs_late(sb, tm, t):
+    """tm's NPCs (knights, archers, the Bodyguard, footmen) killed from LATE_NPC_S on, by second t."""
+    st = sb.st
+    return (sum(1 for a, v in st.geo.npcs.items() if v["team"] == tm and v.get("pit") and v["kind"] != "guild_lord" and LATE_NPC_S <= st.npc_dead.get(a, 1e9) <= t)
+            + sum(1 for _, dt in footmen(sb.m)[tm] if dt is not None and LATE_NPC_S <= dt <= t))
+
+
+def _bg_since(sb, tm, t):
+    """Seconds since tm's Bodyguard died, to BG_SINCE_S; 0 while he lives."""
+    st = sb.st
+    td = min((st.npc_dead[a] for a, v in st.geo.npcs.items() if v["team"] == tm and v["kind"] == "bodyguard" and a in st.npc_dead), default=None)
+    return 0 if td is None or td > t else min(int(t - td) + 1, BG_SINCE_S)
+
+
+def _monks_killed_lately(sb, tm, t):
+    """Deaths of tm's backline monks in the last WINDOW_S seconds."""
+    return sum(1 for a in _monks(sb, tm) for u in sb.st.death_times.get(a, ()) if t - WINDOW_S < u <= t)
+
+
+def _out_of_range(sb, tm, t):
+    """tm's living players who are not backline monks and stand beyond casting range of every living backline monk of tm."""
+    from common import CAST_R
+    st = sb.st
+    mk = [p for p in (st.pos(a, t)[0] for a in _monks(sb, tm) if st.alive(a, t)) if p]
+    return sum(1 for a in st.players[tm] if a not in _monks(sb, tm) and st.alive(a, t) and (p := st.pos(a, t)[0]) and all(d(p, q) > CAST_R for q in mk))
+
+
+def _monk_spread(sb, tm, t):
+    """The widest distance between two of tm's living backline monks, in hundreds; 0 with fewer than two alive."""
+    st = sb.st
+    mk = [p for p in (st.pos(a, t)[0] for a in _monks(sb, tm) if st.alive(a, t)) if p]
+    return round(max((d(p, q) for i, p in enumerate(mk) for q in mk[i + 1:]), default=0) / 100)
+
+
+def _fight_half(sb, tm, t):
+    """Whose half the main fight is on: +1 where the two main groups stand within FIGHT_APART of each other and the point between them is nearer the
+    enemy's res shrine than tm's, -1 nearer tm's, 0 where there is no main fight."""
+    st = sb.st
+    a, b = st.centroid(st.main_group(tm, t), t), st.centroid(st.main_group(3 - tm, t), t)
+    if not a or not b or d(a, b) > FIGHT_APART or not st.geo.base.get(tm) or not st.geo.base.get(3 - tm): return 0
+    mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    x, y = d(mid, st.geo.base[3 - tm]), d(mid, st.geo.base[tm])
+    return 0 if x == y else (1 if x < y else -1)
+
+
+def _dmg_lately(sb, tm, t):
+    """Damage tm's players dealt to the enemy's players in the last DMG_S seconds (the replay's own hits, gvg.report's amounts: R-717)."""
+    import bisect
+    D = sb.__dict__.get("_dmg_idx")
+    if D is None:
+        m = sb.m; team = {a: m.team(a) for a in m.PL}
+        D = {k: ([], [0.0]) for k in sb.st.teams}
+        for e in m.o["ev"]:
+            if e[1] == "dm" and e[5] and team.get(e[2]) and team.get(e[3]) and team[e[2]] != team[e[3]]:
+                ts, cs = D[team[e[2]]]; ts.append(e[0] / 10); cs.append(cs[-1] + e[5])
+        sb._dmg_idx = D
+    ts, cs = D[tm]
+    return cs[bisect.bisect_right(ts, t)] - cs[bisect.bisect_right(ts, t - DMG_S)]
+
+
+def _lord_unseen(sb): return set(sb.m.o.get("integrity", {}).get("lord_damage_unobserved", []))
+
+
+def _aggr(sb, tm, t):
+    """tm's aggressiveness by second t as gvg.report scores it (R-634: what decides 28:00; its Lord record, checked against the replays' hits, R-632 and
+    ENGINE_NOTES 25); None where its Lord damage was not seen."""
+    return None if tm in _lord_unseen(sb) else sb.m.extras().lord_record().aggressiveness(tm, t)
+
+
+def _lord_hp(sb, tm, t):
+    """tm's Lord's health as a share, gvg.report's estimate (R-635); 1 for a Lord its record holds no health of (never hit, as far as seen); None where
+    the damage on him was not seen."""
+    if (3 - tm) in _lord_unseen(sb): return None
+    h = sb.m.extras().lord_record().health(tm, t)
+    return 1.0 if not h or not h[1] else h[0] / h[1]
+
+
+def _aggr_reach(sb, tm, t):
+    """`_lord_reach` on the aggressiveness lead: what decides 28:00 is aggressiveness (R-634), not Lord damage alone."""
+    o, e = _aggr(sb, tm, t), _aggr(sb, 3 - tm, t)
+    if o is None or e is None: return None
+    lead = o - e
+    if not lead: return 0
+    can = _lord_can_do(sb, 3 - tm if lead > 0 else tm, t)
+    if can is None: return None
+    r = abs(lead) / can if can > 0 else REACH_MARKS[-1]
+    return (1 if lead > 0 else -1) * max([k for k in REACH_MARKS if k <= r], default=0)
 
 
 def monk_cover(ids, n=40):
@@ -677,6 +823,39 @@ PRICE_CANDIDATES = [
      "the one reading of turtle_diff did not mend it", None),
     ("fight_state_before", "the fight state 10 to 20 s ago (the mean of those readings; features.table). Proposed 2026-12-02: beside the fight state now "
      "it tells a fight that has turned from a swing of one reading (smoothing the input itself cost on the test)", None),
+    # the fourth set (2026-12-02; notes 45 "The fourth set"): his list after the blending look
+    ("no_res_dead_diff", "enemy minus own players dead where nobody alive on their team holds a ready res (a res skill recharged, or a Resurrection "
+     "Signet not used since the team's last boost), so the dead stay down to the base res; 0 where a teammate can res. Proposed 2026-12-02 by Denning",
+     lambda s, sb, tm, t, x: _no_res_dead(sb, 3 - tm, t) - _no_res_dead(sb, tm, t)),
+    ("npcs_late_diff", "enemy minus own NPCs (knights, archers, the Bodyguard, footmen) killed from 20:00 on. Proposed 2026-12-02 by Denning (R-968: "
+     "'if a game is going to 28, we generally think NPCs are worth a lot')",
+     lambda s, sb, tm, t, x: _npcs_late(sb, 3 - tm, t) - _npcs_late(sb, tm, t)),
+    ("bodyguard_since_diff", "seconds since the enemy's Bodyguard died minus the seconds since the own did (each to 120; 0 while he lives). Proposed "
+     "2026-12-02 from the Opus measurement: at the kill the price jumps too far, then the team still wins 1.5 points more than said",
+     lambda s, sb, tm, t, x: _bg_since(sb, 3 - tm, t) - _bg_since(sb, tm, t)),
+    ("monk_killed_lately_diff", "the enemy's backline monks killed in the last 30 s minus the own. Proposed 2026-12-02 from the Opus measurement: a monk's "
+     "death matters at the kill (+1.3 to +1.5 beyond any death), not as a count after",
+     lambda s, sb, tm, t, x: _monks_killed_lately(sb, 3 - tm, t) - _monks_killed_lately(sb, tm, t)),
+    ("out_of_range_diff", "enemy minus own living players beyond casting range of every living backline monk of their team. Proposed 2026-12-02 by "
+     "Denning (positioning; the Opus measurement found no gap)",
+     lambda s, sb, tm, t, x: _out_of_range(sb, 3 - tm, t) - _out_of_range(sb, tm, t)),
+    ("monk_spread_diff", "enemy minus own widest distance between two living backline monks, in hundreds. Proposed 2026-12-02 with out_of_range_diff",
+     lambda s, sb, tm, t, x: _monk_spread(sb, 3 - tm, t) - _monk_spread(sb, tm, t)),
+    ("fight_half", "whose half the main fight is on: +1 the enemy's, -1 the own, 0 no main fight (the main groups 2,500+ apart). Proposed 2026-12-02 "
+     "from the Opus measurement: the main fight on the enemy half +1.4 (+0.3 to +2.3)",
+     lambda s, sb, tm, t, x: _fight_half(sb, tm, t)),
+    ("dmg_lately_diff", "own minus enemy damage dealt to the other team's players in the last 20 s. Proposed 2026-12-02 from the Opus measurement: the "
+     "fifth furthest ahead +2.0 (+0.3 to +3.6); it moves with the health lead (0.63)",
+     lambda s, sb, tm, t, x: round(_dmg_lately(sb, tm, t) - _dmg_lately(sb, 3 - tm, t))),
+    ("aggr_diff", "own minus enemy aggressiveness as gvg.report scores it (R-634: what decides 28:00); blank where Lord damage was not seen. Proposed "
+     "2026-12-02 from the blending look: the stand-in reads it and is the one price that adds to the win model",
+     lambda s, sb, tm, t, x: (lambda a, b: None if a is None or b is None else round(a - b))(_aggr(sb, tm, t), _aggr(sb, 3 - tm, t))),
+    ("lord_hp_gr_diff", "own minus enemy Lord's health as a share, gvg.report's estimate (R-635); blank where the damage was not seen. Proposed 2026-12-02 "
+     "with aggr_diff (the stand-in reads it)",
+     lambda s, sb, tm, t, x: (lambda a, b: None if a is None or b is None else round(a - b, 3))(_lord_hp(sb, tm, t), _lord_hp(sb, 3 - tm, t))),
+    ("aggr_reach", "the tiebreak reached on aggressiveness: lord_reach with the aggressiveness lead in the Lord damage lead's place (R-634). Proposed "
+     "2026-12-02 by Claude with aggr_diff",
+     lambda s, sb, tm, t, x: _aggr_reach(sb, tm, t)),
 ] + [(n + "_smooth", f"{n}, smoothed: the middle of its last three readings (features.table). Proposed 2026-12-02 in the audit: this count swings for one "
       "reading and back thousands of times (a player a step outside a group or a pit), and the chance with it", None) for n in SMOOTHED]
 DESCRIPTIONS = {n: dsc for n, dsc, _ in VARIABLES + CANDIDATES + PRICE_CANDIDATES}
