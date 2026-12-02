@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, midday (Fable, Sentences lane): his changes from MBP v Crew in the words; the defender form his word
+- His word: the defender form stands ("Mes/A is defended by Crew's Ritualist"); notes 22 records it in place of 56cc50b2's note.
+- `cases.py`, words only (no play, figure or reading changed). The opening: "Mes/A waits back for the next flag" (was "waits back at the flag spawn for the next flag"); the last sentence ends "MBP caps first at 0:20." (was "...; Crew caps over it at 9:05."). Done where `opening_account` prints the description; its root is the Reading lane's (`story.py`, `jobs.py`). The flag cards' "who waits back at his flag spawn from" the same.
+- A split's first sentence is the card's title: "MBP's split by the back door: one player (Ritualist). Leaves at 0:04, crosses to Crew's side at 0:48, reaches at 1:10." (was "..., sent against Crew. Leaves ..."). A flag card's first sentence already is its title ("Crew's Mesmer sets off for a flag (single run)."). The category before it ("Flag:", "Split:") is the page's.
+- Not `cases.py`'s: "In other matches" in his form (the page composes it from the similar-spots line, unchanged), morale and "Additional context".
+- Proposed, not built (HANDOFF, Open for Denning 5): the "Tested on unseen matches" line and "(over, or not there yet)". In the five reports the second is a split already over 17 times of 20, and 3 times one whose players are not across at that second.
+- `round2-sentences` 66440a1a. The five reports exported again: run 46916006658. Of his nine marked cards on MBP v Crew, the opening is reworded and asks to be marked again (new); the five splits, already flagged, are reworded again; the three flag cards are not touched.
+
 ## 2026-12-02, morning (Fable, Sentences lane): a defended split in his form (points 10 and 12 of his 13)
 - His point 10, as he wrote it: "Mes/A is defended by Crew's Ritualist." `cases.py` `_answer_words`, words only (no play, figure or reading changed): the split's players are the subject, as when undefended; a defender is always said with his team. Before: "20 s in, Crew's 8 Monk is defending MBP's split (Ritualist, Hammer)."; after: "20 s in, Ritualist and Hammer are defended by Crew's 8 Monk."
 - Where not all of the split is there: "1 of Crew's split of 3 is defended by One's Dervish, Hammer and 8 Monk". A collapse and the whole team's turn keep their words.
