@@ -10,6 +10,7 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 ## 2026-12-02, night (Fable, Sentences lane): his five answers filed; R-962's form at his times
 - R-984 (his time for each kind of decision), R-985 (Time Y of a death 20 s), R-986 (an exchange ends when the last runner is in or stopped, amending R-967), R-987 (the eight examples right), R-988 (the usual result given, the gap not said; the chance weighted more) filed; DEFINITIONS replaced.
 - `round2-sentences` a724ab8a: `cases.py usual` (every decision's sentence: the guild's result at its kind's time, the usual for the same call, the best other answer, the faults), `his_time`, `exchange_end` by R-986, `cases.py level` and CHANCE_WEIGHT 3 (a spot's chance lies 2 to 8 points from its like spots' in place of 3 to 23, the like spots 6 to 11% further on the rest). No play can move; the development set was not run.
+- The checks, run after (`round2-sentences` 4c6a52d9): development set 82 matches, 6,933 plays, none changed against 43be880a; 321 Classic rows pass, the 2 known RACK double-run rows fail (R-983); 21,663 sentences written with no failure.
 - Wanted of Reading: the base res record at 30 s, the result at the exact second an exchange ends, a death's chance 20 s on. Of Report: the lines on the page (`cases.usual_lines`).
 
 ## 2026-12-02, night (Fable, Reading lane): instant skills' uses; round 2's step 3, the runner pushed
