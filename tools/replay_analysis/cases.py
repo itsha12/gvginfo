@@ -397,7 +397,7 @@ def read_cases(C):
 
 class Scenario:
     """The cases of one scenario, laid out for finding the nearest."""
-    def __init__(self, C):
+    def __init__(self, C, chance_weight=0.0):
         self.C = C
         self.extended = all(c["more"] is not None for c in C)   # the added variables, where every case of the scenario has them (the flag plays)
         X = np.array([[np.nan if v is None else v for v in (c["x"] + c["more"] if self.extended else c["x"])] for c in C], float)
@@ -410,6 +410,8 @@ class Scenario:
         X = np.where(np.isnan(X), med, X)                       # a variable not read for a case: the scenario's middle, so it leans nowhere
         sd = X.std(axis=0); sd[sd == 0] = 1.0
         self.Z = (X - X.mean(axis=0)) / sd
+        if chance_weight:                                       # R-988: the chance of winning at the call as one more column, counted `chance_weight` times a variable (the usual result's like spots; the cards' and the tests' are as they were)
+            p0 = np.array([100 * c["p0"] for c in C]); self.Z = np.column_stack([self.Z, chance_weight * (p0 - p0.mean()) / (p0.std() or 1.0)])
         self.names = list(VARS + MORE) if self.extended else list(VARS)
         self.rid = np.array([c["rid"] for c in C]); self.fold = np.array([c["fold"] for c in C]); self.call = np.array([c["call"] for c in C])
         self.calls = [k for k, _ in collections.Counter(self.call.tolist()).most_common()]
@@ -1512,24 +1514,24 @@ def _b60(p, f):
 
 
 def exchange_end(p):
-    """When the exchange a flag play belongs to is over (R-967), in seconds from the play's clock (their runner's set-off; our cap where our own runner was
-    already out), from the run records on the play. A flag is in where its run ends captured; a run that ends any other way (returned, put down, or with no way recorded) is a
-    runner stopped. Both flags get in: the later of the two arrivals. One runner is stopped, or no answer is sent: the boost
-    that follows, which is the first boost of either team after the clock, and never before a flag of the exchange that did get in. Then the second of the
-    stored record it is read at: the first of the every-30-s record at or after the end (so the end itself is inside the read), with the seconds between
-    the two and what else fell in them (a cap, a boost). An end the record does not reach is said with its reason, never read at another time (R-460)."""
+    """When the exchange a flag play belongs to is over (R-986, amending R-967), in seconds from the play's clock (their runner's set-off; our cap where our
+    own runner was already out), from the run records on the play: when the last runner is in or stopped. A flag is in where its run ends captured; a run that
+    ends any other way (returned, put down, or with no way recorded) is a runner stopped, at the second his run ends. No answer sent: the end of their run.
+    The boost that follows the end is a fact beside it (`boost_after`, in seconds from the clock; None where the record holds none), never the end itself.
+    Then the second of the stored record it is read at: the first of the every-30-s record at or after the end (so the end itself is inside the read), with
+    the seconds between the two and what else fell in them (a cap, a boost): the result at the exact second is the Reading lane's to record. An end the
+    record does not reach is said with its reason, never read at another time (R-460)."""
     k, tr = p["clock"], p["track"]
     a, shift = k["anchor"], k["anchor"] - k["their_off"]      # the track's caps and boosts are on their runner's set-off; the record of what followed is on the play's clock
     caps, boosts = [t - shift for t, _ in tr["caps"]], [t - shift for t, _ in tr["boosts"]]
     theirs = k["their_end"] - a if (p.get("beside") or {}).get("their_flag") == "captured" else None
     ours = k["our_end"] - a if k["our_how"] == "captured" else None
-    if theirs is not None and ours is not None: kind, end = EXCH_ENDS[0], max(theirs, ours)
-    else:
-        kind = ("their flag in" if theirs is not None else "their runner stopped") + ", " + ("our flag in" if ours is not None else "no answer sent" if k["our_off"] is None else "our runner stopped")
-        boost = min((t for t in boosts if t > 0), default=None)
-        end = None if boost is None else max([boost] + [x for x in (theirs, ours) if x is not None])
-    out = {"kind": kind, "end": end, "read": None, "why": None, "their_in": theirs, "our_in": ours}
-    if end is None: out["why"] = "no boost in the record after the call"; return out
+    kind = EXCH_ENDS[0] if theirs is not None and ours is not None else ("their flag in" if theirs is not None else "their runner stopped") + ", " + ("our flag in" if ours is not None else "no answer sent" if k["our_off"] is None else "our runner stopped")
+    ends = [k.get("their_end")] + ([k.get("our_end")] if k["our_off"] is not None else [])
+    end = None if any(x is None for x in ends) else max(0, max(ends) - a)
+    out = {"kind": kind, "end": end, "read": None, "why": None, "their_in": theirs, "our_in": ours, "boost_after": None}
+    if end is None: out["why"] = "the end of a run of the exchange is not on the play"; return out
+    out["boost_after"] = min((t for t in boosts if t > end), default=None)
     read = next((int(H) for H in TIMES if int(H) >= end), None)
     if read is None: out["why"] = f"the exchange ends after the {TIMES[-1]} s the record holds"; return out
     out.update(read=read, slack=read - end, in_slack=[w for w, ts in (("cap", caps), ("boost", boosts)) if any(end < t <= read for t in ts)])
@@ -1572,7 +1574,7 @@ def exchange_cases(D, M, B=None):
         if ended: e = dict(e, read=None, why="the match ends before the read")
         out.append({"id": p["id"], "rid": p["rid"], "fold": m["fold"], "team": p["team"], "t": p["t0"], "kind": "flag", "in_hand": False, "clock": p["clock"], "stand": st["stand"], "their": p["their"],
                     "from_cap": bool(p["clock"].get("from_cap")), "x": x, "start": [gap if f is None else f(p) for _, f in LEVEL_PARTS], "end": e,
-                    "parts": None if e["read"] is None else _exch_parts(af[str(e["read"])], e["read"]), "parts60": None if af["60"]["ended"] else _exch_parts(af["60"], 60),
+                    "parts": None if e["read"] is None else _exch_parts(af[str(e["read"])], e["read"]), "parts_at": {H: None if af[H]["ended"] else _exch_parts(af[H], int(H)) for H in TIMES}, "parts60": None if af["60"]["ended"] else _exch_parts(af["60"], 60),
                     "last_step_deaths": None if e["read"] is None else sum(af[str(e["read"])]["deaths"]) - (sum(af[str(e["read"] - 30)]["deaths"]) if e["read"] > 30 else 0), **({} if pz is None else {"p0": pz[0], "v": pz[1], "pre": pz[2], "sec": pz[3], "said": p["scenario"], "their_runner": p.get("their_runner"), "our_runner": p.get("our_runner"), "state": st})})
     return out, skipped
 
@@ -1581,7 +1583,7 @@ class LikeSpots:
     """The cases of one scenario laid out for choosing like spots without a price: the nearest on the matching variables (standard units of the scenario,
     equal weight, as `Scenario`), and whether the two groups so chosen are level on the parts of the start. `price`: one more column to find the nearest
     on and one more part to be level on, the chance of winning at the call, once the price is decided (R-946): the place it plugs in."""
-    def __init__(self, C, with_before=False, price=None):
+    def __init__(self, C, with_before=False, price=None, weight=1.0):
         self.C = C
         def units(rows):
             X = np.array([[np.nan if v is None else v for v in r] for r in rows], float)
@@ -1592,18 +1594,19 @@ class LikeSpots:
         extra = [[price(c)] for c in C] if price else [[] for _ in C]
         self.P = units([c["start"] + e for c, e in zip(C, extra)])       # the parts of the start; a part not read for a case (the first minute has no 60 s before) stays blank
         Zx = np.nan_to_num(units([c["x"] + e for c, e in zip(C, extra)]))     # a variable not read for a case: the scenario's mean, so it leans nowhere
+        if price: Zx[:, -1] *= weight                           # `weight`: the chance of winning at the call counts this many times a variable in the distance (R-988: like spots level at the start)
         self.Z = np.column_stack([Zx, np.nan_to_num(self.P[:, list(LEVEL_BEFORE)])]) if with_before else Zx
         self.rid = np.array([c["rid"] for c in C])
         self.sent = np.array([c["call"] != NONE for c in C])
         self.read = np.array([c["parts"] is not None for c in C])
         self.Y = np.array([c["parts"] if c["parts"] is not None else [np.nan] * len(EXCH_PARTS) for c in C], float)
 
-    def groups(self, i, K=EXCH_K):
+    def groups(self, i, K=EXCH_K, ok=None):
         """The K nearest spots of other matches that held off and the K nearest that sent a runner, among the spots whose exchange is read; None under the
         floor of R-538 for either."""
         out = []
         for sent in (False, True):
-            j = np.flatnonzero((self.sent == sent) & (self.rid != self.rid[i]) & self.read)
+            j = np.flatnonzero((self.sent == sent) & (self.rid != self.rid[i]) & (self.read if ok is None else ok))
             j = j[np.argsort(((self.Z[j] - self.Z[i]) ** 2).sum(axis=1), kind="stable")[:K]]
             if len(j) < MIN_PLAYS or len(set(self.rid[j].tolist())) < MIN_MATCHES: return None
             out.append(j)
@@ -1811,7 +1814,7 @@ def _ex_deaths(reports, rid, t0, t1):
     f = os.path.join(reports, rid + ".json")
     if not os.path.exists(f): return None
     r = json.load(open(f, encoding="utf-8"))
-    return [{"t": d["t"], "team": d["team"], "who": d.get("name") or d.get("who"), "head": d.get("head"), "faults": d.get("faults"), "pact": d.get("pact")} for d in r["deaths"] if t0 <= d["t"] <= t1]
+    return [{"t": d["t"], "team": d["team"], "who": d.get("who") or d.get("name"), "spike": d.get("spike"), "missed": d.get("missed"), "head": d.get("head"), "faults": d.get("faults"), "pact": d.get("pact")} for d in r["deaths"] if t0 <= d["t"] <= t1]
 
 
 def _ex_range(v, rids):
@@ -1822,7 +1825,7 @@ def _ex_range(v, rids):
     return [round(mu - Z * se, 1), round(mu + Z * se, 1)]
 
 
-def example_facts(X, family, rid, at, H=None, reports=None, K=EXCH_K, team=None):
+def example_facts(X, family, rid, at, H=None, reports=None, K=EXCH_K, team=None, weight=None, case=None):
     """The facts of one worked example (R-950, in the form of R-944 and R-962): the spot, the call, this team's result in its parts and on the chance of
     winning, what the K nearest like spots of other matches got for the same call and for each other answer in the same parts, and the deaths of either team
     in the window with the faults the stored report tells. A flag call that answers a run (`flag`, `again`) is read at the end of its own exchange (R-967),
@@ -1831,31 +1834,38 @@ def example_facts(X, family, rid, at, H=None, reports=None, K=EXCH_K, team=None)
     M = X["M"]; t = (lambda a: int(a[0]) * 60 + int(a[1]))(at.split(":"))
     V = [c for c in X[family] if c["rid"].startswith(rid) and team in (None, c["team"])]      # `team`: a numbers moment is a case of each side
     if not V: raise ValueError(f"no case of the family `{family}` in the match {rid} (R-460)")
-    c0 = min(V, key=lambda c: (abs(c["t"] - t), c.get("read", 0)))
-    rows = [c for c in X[family] if c["scenario"] == c0["scenario"]]; i = next(n for n, c in enumerate(rows) if c is c0)
+    c0 = case if case is not None else min(V, key=lambda c: (abs(c["t"] - t), c.get("read", 0)))
+    weight = CHANCE_WEIGHT if weight is None else weight
+    memo = X.setdefault("_like", {}); key = (family, c0["scenario"], weight)
+    if key not in memo:
+        rows = [c for c in X[family] if c["scenario"] == c0["scenario"]]
+        memo[key] = (rows, {id(c): n for n, c in enumerate(rows)}, LikeSpots(rows, price=lambda c: 100 * c["p0"], weight=weight) if family in ("flag", "again") else Scenario(rows, chance_weight=weight))
+    rows, where, s = memo[key]; i = where[id(c0)]
     m = M[c0["rid"]]; us = c0["team"]; them = next(x for x in m["teams"] if x != us)
     out = {"match": " v ".join(m["teams"]), "map": m["map"], "date": m["date"], "link": f"https://gvg.report/report/{c0['rid']}#map", "at": cl(c0["t"]), "team": us, "foe": them, "family": family,
            "scenario": c0["scenario"], "call": c0["call"], "chance_at_call": round(100 * c0["p0"], 1), "said": c0.get("said"), "x": c0["x"], "more": c0.get("more"), "cases_in_scenario": len(rows), "calls": {}}
     mean = lambda v: None if not len(v) else round(float(np.mean(v)), 2)
     if family in ("flag", "again"):
-        e = c0["end"]; out["exchange"] = {k: e[k] for k in ("kind", "end", "read", "why", "their_in", "our_in")}; out["clock"] = c0["clock"]
-        s = LikeSpots(rows, price=lambda c: 100 * c["p0"])
-        g = s.groups(i, K)
-        if c0["parts"] is not None:
-            out["own"] = dict(zip([n for n, _ in EXCH_PARTS], c0["parts"]), win_points=round(c0["v"][str(e["read"])], 1), read_s=e["read"])
-            out["window"] = [c0["clock"]["anchor"], c0["clock"]["anchor"] + e["read"]]      # the record of what followed is on the play's clock (`anchor`)
+        e = c0["end"]; out["exchange"] = {k: e.get(k) for k in ("kind", "end", "read", "why", "their_in", "our_in", "boost_after")}; out["clock"] = c0["clock"]
+        # read at the end of its own exchange (R-986), each like spot at its own; with H given (run again after our cap, R-984) at that fixed second
+        rd = (lambda c: str(H)) if H else (lambda c: None if c["end"]["read"] is None else str(c["end"]["read"]))
+        pt = lambda c: None if rd(c) is None else c["parts_at"][rd(c)]
+        g = s.groups(i, K, np.array([pt(c) is not None for c in rows]))
+        if pt(c0) is not None:
+            out["own"] = dict(zip([n for n, _ in EXCH_PARTS], pt(c0)), win_points=round(c0["v"][rd(c0)], 1), read_s=int(rd(c0)))
+            out["read_s"] = int(rd(c0)); out["window"] = [c0["clock"]["anchor"], c0["clock"]["anchor"] + int(rd(c0))]      # the record of what followed is on the play's clock (`anchor`)
         out["own_fixed"] = {H_: round(c0["v"][H_], 1) for H_ in TIMES}
         if g is None: out["like"] = "under the floor of R-538 for one answer or the other"
         else:
             d = s.apart(g); out["apart"] = {"largest": round(float(np.abs(d).max()), 2), "on": (list(LEVEL_PARTS) + [("the chance of winning at the call", None)])[int(np.abs(d).argmax())][0], "stood_round": s.round_it(i, g)}
             for j, name in zip(g, (NONE, EXCH_BOTH)):
-                P = np.array([rows[n]["parts"] for n in j], float); v = [rows[n]["v"][str(rows[n]["end"]["read"])] for n in j]
+                P = np.array([pt(rows[n]) for n in j], float); v = [rows[n]["v"][rd(rows[n])] for n in j]
                 out["calls"][name] = dict({nm: round(float(np.nanmean(P[:, q])), 2) for q, (nm, _) in enumerate(EXCH_PARTS)}, win_points=mean(v), spots=len(j), matches=len({rows[n]["rid"] for n in j}),
-                                          chance_at_call=mean([100 * rows[n]["p0"] for n in j]), kill_no_death=mean([rows[n]["parts"][0] > 0 and rows[n]["parts"][1] == 0 for n in j]),
+                                          chance_at_call=mean([100 * rows[n]["p0"] for n in j]), kill_no_death=mean([pt(rows[n])[0] > 0 and pt(rows[n])[1] == 0 for n in j]),
                                           lost_points=mean([x < 0 for x in v]), win_points_range=_ex_range(v, [rows[n]["rid"] for n in j]), win_points_60=mean([rows[n]["v"]["60"] for n in j]),
                                           nearest=[(M[rows[n]["rid"]]["teams"], cl(rows[n]["t"]), rows[n]["team"], f"https://gvg.report/report/{rows[n]['rid']}#map") for n in j[:3]])
     else:
-        H = str(H); s = Scenario(rows)
+        H = str(H)
         if H not in c0["v"]: raise ValueError(f"the family `{family}` holds no record at {H} s (it holds {sorted(c0['v'], key=int)}) (R-460)")
         h = c0["hard"][H]; out["read_s"] = int(H); out["window"] = [c0["t"], c0["t"] + int(H)]
         out["own"] = {"kills": h["deaths"][1], "deaths": h["deaths"][0], "flag lead change": h["lead_change"], "own NPCs lost": h["npcs"][0], "their NPCs lost": h["npcs"][1], "win_points": round(c0["v"][H], 1)}
@@ -1884,6 +1894,173 @@ def example(path, reports, specs, out_json=None):
         print(json.dumps(r, ensure_ascii=False, indent=1, default=float))
     if out_json:
         with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+# ---- the usual result of a call, as a sentence in R-962's form at his times (R-984 to R-988)
+FAMILY_TIMES = {"boost": 30, "hand": 90, "again": 90, "split": 60, "res": 30}      # R-984, his: the seconds after a decision of each kind at which its result is read (a flag run answered: the end of its exchange, R-986)
+CALL_TIMES = {"retreat to the pit": 60, "fall to footmen": 90, "push into their base for NPCs": 60, "run a flag for a backup": 60, "send more on the split": 60, "bring players back from the split": 60, "collapse on the split": 60, "pull a defender back to the main fight": 60,      # his, by the answer (after kills; the main fight with a split out; the defending answers to their split in our base)
+              "fall back and reset": 90, "push their flagger": 60, "trade with a split": 60}      # Claude's (R-899, his to overrule): the time of the same answer in its nearest named kind (fall back: up with a runner away; a push on their flagger: a push for NPCs; a trade with a split: more sent on the split)
+SCEN_TIMES = {("Up at the main fight, our split out", "bring players back from the split"): 90, ("Up at the main fight, their split in our base", "run a flag for a backup"): 90, ("Down at the main fight, their split in our base", "fall to footmen"): 60}      # his, where a kind's time is not its answer's elsewhere
+BASE_CALLS = ("stay and kill", "stay and fight")  # the answer every other is set against: read at the time of the answer it is set beside
+HELD_TIMES = {"res": 60}                          # a kind whose plays do not hold his time: read at the nearest second they hold, and said so (a base res play is recorded at 60, 90 and 180 s: the 30 s record is the Reading lane's)
+DEATH_TIME = 20                                   # R-985, his: Time Y, the seconds after a death at which its cost is read, for every death
+CHANCE_WEIGHT = 3.0                               # R-988: the chance of winning at the call counts this many times a variable where a usual result's like spots are found (`cases.py level` is the measurement; the weight is Claude's, R-899)
+LEVEL_WEIGHTS = (0.0, 1.0, 2.0, 3.0, 5.0, 8.0)
+USUAL_APART = 1.0                                 # own result and the usual are "about the same" inside the usual's range, or within this many win points
+
+
+def his_time(family, scenario=None, call=None):
+    """The seconds after a decision at which its result is read (R-984): None for a flag run answered (the end of its exchange) and for the answer every
+    other is set against (the time of the answer beside it). A call with no time stops the run (R-460)."""
+    if family == "flag": return None
+    if family in FAMILY_TIMES: return FAMILY_TIMES[family]
+    if call in BASE_CALLS: return None
+    t = SCEN_TIMES.get((scenario, call), CALL_TIMES.get(call))
+    if t is None: raise ValueError(f"no time is set for the call `{call}` of `{scenario}` (R-984, R-460)")
+    return t
+
+
+def _pts(x): return "no change" if round(x) == 0 else f"{x:+.0f}"
+
+
+def _own_words(o):
+    n = lambda k: "nobody" if not k else _n_players(int(k))
+    fl = o.get("flag lead change"); fl = None if fl is None or fl != fl else fl
+    flag = "" if fl is None else ", and the flag lead had not moved" if abs(fl) < 0.05 else f", and had {'gained' if fl > 0 else 'given up'} {abs(fl):.1f} flags of lead"
+    return f"had killed {n(o['kills'])} and lost {n(o['deaths'])}{flag}"
+
+
+def _usual_words(u):
+    fl = u.get("flag lead change")
+    flag = "" if fl is None else ", the flag lead level" if abs(fl) < 0.05 else f", {'gaining' if fl > 0 else 'giving up'} {abs(fl):.1f} flags of lead"
+    r = u["win_points_range"]
+    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {_pts(u['win_points'])} win point{'' if round(abs(u['win_points'])) == 1 else 's'} ({r[0]:+.1f} to {r[1]:+.1f})"
+
+
+def usual_sentence(f):
+    """A decision's sentence in the form of R-944 and R-962, from its facts (`example_facts`): the guild's call, what it got in its parts and on the chance of
+    winning at the kind's time (R-984; a flag run answered at the end of its exchange, R-986, the boost after as a fact), what teams in like spots usually
+    got for the same call in the same parts, the best other answer only (R-982, 5), how the two compare and how the guild's result stands to the usual,
+    then the faults of either team in the window (the deaths the stored report tells). The usual result is given whether or not the like spots stand
+    round the spot, and the gap is not said (R-987). A reading, not advice (the test on unseen matches is the gate behind it, R-956)."""
+    us, them, call, fam = f["team"], f["foe"], f["call"], f["family"]
+    flagfam = fam in ("flag", "again")
+    mine = (NONE if call == NONE else EXCH_BOTH) if flagfam else call
+    did = f"{us} {DID_WORDS[call]} {READS[0]} s after {'its own cap' if fam == 'again' else them + chr(39) + 's runner set off'}" if flagfam else f"{us}'s call: \"{call}\""
+    if "own" not in f: return f"{did}. Not read: {f['exchange']['why']}."
+    o, p0 = f["own"], f["chance_at_call"]; e = f.get("exchange")
+    if fam == "flag":
+        when = f"By the end of the exchange at {cl(f['clock']['anchor'] + e['end'])} ({e['kind']})"
+        after = "" if e.get("boost_after") is None else f" The next boost came at {cl(f['clock']['anchor'] + e['boost_after'])}."
+    else: when, after = f"{f['read_s']} s on", ""
+    L = [f"{did}.", f"{when} {us} {_own_words(o)}; its chance of winning went from {p0:.0f}% to {p0 + o['win_points']:.0f}% ({_pts(o['win_points'])}).{after}"]
+    C = f["calls"] if isinstance(f.get("calls"), dict) else {}
+    u = C.get(mine); ok = lambda x: x is not None and not x.get("too_few")
+    if not ok(u): L.append("Too few like spots with the same call to give its usual result.")
+    else:
+        L.append(f"Teams in like spots who made the same call usually got {_usual_words(u)}.")
+        alts = sorted(((a, x) for a, x in C.items() if a != mine and ok(x)), key=lambda ax: -ax[1]["win_points"])
+        if alts:
+            a, x = alts[0]; d = u["win_points"] - x["win_points"]
+            L.append(f"Teams whose call was \"{a}\" usually got {_usual_words(x)}.")
+            apart = u["win_points_range"][0] > x["win_points_range"][1] or x["win_points_range"][0] > u["win_points_range"][1]
+            L.append("The two answers usually come out about the same." if not apart else f"\"{mine if d > 0 else a}\" is the usual better call here by about {abs(d):.0f} win points.")
+        gap = o["win_points"] - u["win_points"]; lo, hi = u["win_points_range"]
+        same = lo <= o["win_points"] <= hi or abs(gap) < USUAL_APART
+        L.append(f"{us}'s result was about the usual for its call." if same else f"{us}'s result was {abs(gap):.0f} win points {'over' if gap > 0 else 'under'} the usual for its call.")
+    D = f.get("deaths")
+    if D is not None:
+        said = [f"{d['team']}'s {d['who']} dies{' to a spike' if d.get('spike') else ''} at {cl(int(d['t']))}" + (f" (faults: {', '.join(d['missed'])})" if d.get("missed") else " (no fault found)") for d in D if not d.get("pact")]
+        if not said: L.append("Nobody died in the window, so no fault is found in a death.")
+        else: L.append("Deaths in the window and their faults: " + "; ".join(said) + ".")
+        if ok(u) and not same and gap < 0 and not any(d["team"] == us and d.get("missed") for d in D): L.append(f"A result worse than usual with no fault of {us}'s found.")
+    return " ".join(L)
+
+
+def usual_facts(X, family, c, reports=None, K=EXCH_K):
+    """One case's facts at his time for its kind (R-984). The answer every other is set against (stay and kill, stay and fight) has no time of its own:
+    it is read at the time of the best other answer, each other answer taken at its own time."""
+    hold = lambda t: HELD_TIMES.get(family, t)
+    t = his_time(family, c["scenario"], c["call"])
+    if family == "flag" or t is not None: return example_facts(X, family, c["rid"], cl(c["t"]), None if family == "flag" else hold(t), reports, K, case=c), t
+    rows = [x for x in X[family] if x["scenario"] == c["scenario"]]
+    T = {a: his_time(family, c["scenario"], a) for a in {x["call"] for x in rows} if a not in BASE_CALLS}
+    F = {t_: example_facts(X, family, c["rid"], cl(c["t"]), t_, reports, K, case=c) for t_ in sorted(set(T.values()))}
+    if not F: raise ValueError(f"`{c['scenario']}` holds no answer but `{c['call']}`: nothing to set it against (R-460)")
+    best = max(((F[t_]["calls"][a]["win_points"], t_) for a, t_ in T.items() if a in F[t_]["calls"] and not F[t_]["calls"][a].get("too_few")), default=(None, min(F)))[1]
+    f = F[best]; f["calls"] = {a: x for a, x in f["calls"].items() if a == c["call"] or T.get(a) == best}      # only the answers whose own time this is
+    return f, best
+
+
+def usual_lines(X, reports=None, rids=None):
+    """Every decision of the matches `rids` (all where None) with its sentence in R-962's form at his times: {report id: [record]} in match order. A record:
+    `id` (its play's), `kind` (the family), `scenario`, `t`, `team`, `call`, `his_time` (None: the end of its exchange), `read_s` (the second read; it
+    differs from his time only where the plays do not hold it, HELD_TIMES), `line`, and the facts the line is written from (`own`, `calls`, `exchange`).
+    A flag run answered is told at the 15 s read alone. For the match report (the Report lane lays it out)."""
+    out = collections.defaultdict(list)
+    for fam in EXAMPLE_FAMILIES:
+        for c in X[fam]:
+            if rids is not None and c["rid"] not in rids: continue
+            if fam in ("flag", "again") and c.get("read", READS[0]) != READS[0]: continue
+            f, t = usual_facts(X, fam, c, reports)
+            out[c["rid"]].append({"id": c["id"], "kind": fam, "scenario": c["scenario"], "t": c["t"], "team": c["team"], "call": c["call"], "his_time": t, "read_s": f.get("read_s"),
+                                  "line": usual_sentence(f), "own": f.get("own"), "calls": f.get("calls"), "exchange": f.get("exchange")})
+    return {r: sorted(v, key=lambda x: (x["t"], x["kind"], x["team"])) for r, v in out.items()}
+
+
+def usual(path, reports, which=("f1",), out_json=None):
+    """`cases.py usual <plays file> <folder of the stored reports, or -> [f1 | <report id> ...] [--json out] [--prices model --series <file>]`: the decisions of
+    a set of whole games of the development set (default f1), or of the matches named, each with its sentence in R-962's form at his times."""
+    X = example_build(path)
+    dv = json.load(open(os.path.join(REPO, "data", "model", "dev_set.json")))
+    want = set()
+    for w in which:
+        got = {x["rid"] for x in dv["whole_game"] if x.get("set") == w and x["rid"] in X["M"]} or {r for r in X["M"] if r.startswith(w)}
+        if not got: raise ValueError(f"`{w}` names no match of the run and no set of the development set (R-460)")
+        want |= got
+    res = usual_lines(X, None if reports == "-" else reports, want)
+    for rid, rows in res.items():
+        print(f"\n{' v '.join(X['M'][rid]['teams'])}  https://gvg.report/report/{rid}#map")
+        for r in rows: print(f"  {cl(r['t'])}  [{r['kind']}: {r['scenario']}; read at {r['read_s']} s]  {r['line']}")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+def level(path, out_json=None, most=400):
+    """`cases.py level <plays file> [--json out]`: like spots level at the start (notes 45; R-988): for each family and each weight on the chance of winning
+    at the call (LEVEL_WEIGHTS; 0 is the chance left out as a column of its own), over the spots of the family (every n-th, `most` at most): how far the
+    spot's own chance lies from the mean of its same-call like spots' (the middle spot's and the nine-in-ten spot's, in points), the share of spots whose
+    like spots stand round it on the chance (inside nine in ten of them), and what the weight costs: how far the like spots stand on the other variables,
+    as a multiple of weight 0's. The weight in use is CHANCE_WEIGHT."""
+    X = example_build(path); res = {}
+    print(f"{'family':10} {'weight':>6} {'spots':>6} {'chance off, middle':>19} {'nine in ten':>12} {'stand round':>12} {'other variables':>16}")
+    for fam in EXAMPLE_FAMILIES:
+        by = collections.defaultdict(list)
+        for c in X[fam]: by[c["scenario"]].append(c)
+        base = None
+        for w in LEVEL_WEIGHTS:
+            off, rnd, far = [], [], []
+            for name, rows in by.items():
+                if len(rows) < MIN_PLAYS: continue
+                flagfam = fam in ("flag", "again")
+                s = LikeSpots(rows, price=lambda c: 100 * c["p0"], weight=w) if flagfam else Scenario(rows, chance_weight=w or 1e-9)
+                p0 = np.array([100 * c["p0"] for c in rows]); Zo = s.Z[:, :-1]
+                for i in range(0, len(rows), max(1, len(rows) * len(by) // most)):
+                    if flagfam:
+                        g = s.groups(i, EXCH_K, np.ones(len(rows), bool)); j = None if g is None else g[int(rows[i]["call"] != NONE)]
+                    else: j = s.near(i, rows[i]["call"], EXCH_K, False)
+                    if j is None or len(j) < MIN_PLAYS: continue
+                    lo, hi = np.percentile(p0[j], [5, 95])
+                    off.append(abs(p0[i] - p0[j].mean())); rnd.append(lo <= p0[i] <= hi); far.append(float(((Zo[j] - Zo[i]) ** 2).sum(axis=1).mean()))
+            if not off: continue
+            base = base or float(np.mean(far))
+            r = {"spots": len(off), "off_middle": float(np.median(off)), "off_9in10": float(np.percentile(off, 90)), "round": float(np.mean(rnd)), "other": float(np.mean(far)) / base}
+            res.setdefault(fam, {})[str(w)] = r
+            print(f"{fam:10} {w:6.0f} {r['spots']:6d} {r['off_middle']:19.1f} {r['off_9in10']:12.1f} {r['round']:12.0%} {r['other']:16.2f}")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1)
     return res
 
 
@@ -6033,6 +6210,8 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timey": timey(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "exchange": exchange(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 3 and a[0] == "usual": usual(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)]] or ["f1"], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "level": level(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 4 and a[0] == "example": example(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)]], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timex": timex(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "ladder": ladder(a[1], a[a.index("--json") + 1] if "--json" in a else None)
