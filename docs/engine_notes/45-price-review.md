@@ -1,7 +1,7 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
 State on 2 December 2026, after the audit. Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
-`cache.py` (the win model's table gains thirteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
+`cache.py` (the win model's table gains fifteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
 - `python3 model.py checks --price "<name>=<series file>" [--price ...] [--tables <folder>] [--exact] [--json <out>]`: every price given goes
@@ -90,7 +90,7 @@ again in even games (strength gap under 100) to tell a fault of the input from a
    and the late gaps on players alive (+7 to +9), time down (+8) and a Lord damage lead by the weaker team (+18) are this one fault.
    Men v Crew 51683de9, 12:25 to 24:50: Men (505 stronger) 170 morale behind with the stand lost, said 54% on average, lost.
    Candidates: `strength with the clock` (the pair strength gap and minute), `strength with the field` (strength gap with morale, players
-   alive, knights, the stand). The strength gap gets no curve of its own: its level at 0:00 stays the constant part. Waits on his word (R-946).
+   alive, knights, the stand, the fight state). The strength gap gets no curve of its own: its level at 0:00 stays the constant part. Waits on his word (R-946).
 2. **The tiebreak in the last minute** (both prices). A Lord damage lead of 1,000+ from 27:00, strength gap under 250: said 80.5, won 97.6
    (+17.1, +11.6 to +22.2; 60 matches); with fewer players alive said 58.8, won 92.4 (+33.6; 20). 24:00 to 27:00 is not shown (+5.6, +8.2).
    Nothing tells the model the match ends: players alive and the fight count at 27:30 as at minute 10. hdm v HC 524ee2e7, 27:00: hdm 7,973
@@ -115,6 +115,21 @@ again in even games (strength gap under 100) to tell a fault of the input from a
 8. **Players in a full pit** (W5 "an intact pit kills attackers"): 3+ in the enemy's pit with both its knights alive, minutes 10 to 20:
    -4.6 (-9.3 to -0.1; 258 matches); not shown early or late. OG v cope 84586253, 11:05 to 19:45: said 67%, lost. Candidate `a full pit`.
 
+9. **Death penalty on one player** (his point, 2 December: "-45 dp spread across a team is generally thought of as less detrimental than
+   -45dp on a monk"; morale is summed over the team). A team 30 to 60 behind on death penalty from minute 10: with one player at 45+ said
+   38.1, won 22.4 (-15.7, -24.2 to -8.0; 33 matches); with nobody past 30, -1.2. A player at 60 (out of the base res) and none of the enemy's:
+   -2.6 (-4.9 to -0.6). On the monks at equal totals (15 to 29 more on ours): -4.7 (-9.5 to +0.7; 345 matches), his way, not clear.
+   Candidate `death penalty by player`: `dp_worst_diff` (the most on any one player) and `monk_dp_diff` (the backline monks' sum).
+
+**Asked by him on 2 December, and where each stands**
+- NPCs at minute 2 as at minute 20: one curve for every minute today; `NPCs by the clock` built. Splits: `split_diff` is in the model and
+  priced within a point. Positioning: `fight in a base` (with the base res clock) and `held in its base` built.
+- Each hall's own mechanic (the Meditation obelisk, the gate lock on Frozen and Weeping, levers, the trebuchet, the catapult, the vine seed):
+  not in the model and no reading of them exists yet (round 2's 3.8; the obelisk's cap waits on his answer). A candidate once each is read.
+- Res skills left, the flag dropped or in transit, conditions and hexes, the midline's energy and energy denial, the hall and the starting
+  side, momentum: not built; `opus-unpriced` measures each against the win model first. Morale is already capped by player (+10, -60) before
+  it is summed. Footmen are in as footmen lost (alive reads backwards: an untouched footman is not in a replay). A leaver, the home guild: dropped by him.
+
 **Tested and not a fault** (no candidate, or a cheap one for the record)
 - A dead monk against any other dead player (R-965): one down and he is a monk -1.8 (-4.1 to +0.3), not a monk -0.3. Not shown; `a dead
   monk` (`monks_alive_diff`) is built so the run can say.
@@ -130,7 +145,7 @@ again in even games (strength gap under 100) to tell a fault of the input from a
 - The res skills left to a team (R-965): no record of them is kept; a boost recharges a Resurrection Signet, which `boost_gain` does not read.
 
 ## The candidates (built, not fitted)
-Thirteen columns in every table (`features.PRICE_CANDIDATES`, kept apart from the learning report's one-at-a-time candidates) and nineteen
+Fifteen columns in every table (`features.PRICE_CANDIDATES`, kept apart from the learning report's one-at-a-time candidates) and twenty
 variants (`model.VARIANTS`), each in the place of the input it replaces, its corrections and chosen pairs carried over. The first five:
 1. `as it is`: the win model fitted the same way, the line the others are set against. `rows after 28:00 cut`: its rows from 28:00 left
    out of training (the replay runs on with a whole team read as dead).
@@ -147,14 +162,15 @@ The audit's (each against the fault of the same number above): `strength with th
 variant lets the strength gap into the pairs named and gives it no curve), `the tiebreak's clock` (2; `lord_catchup`, with players alive),
 `the monks' energy` (3; `monk_energy_diff`, blank where a team has no monk alive), `the boost's gain` (4; `boost_gain`), `held in its base`
 (5; `turtle_diff`), `counts smoothed` (6; four `_smooth` columns made in `features.table` from the rows before), `finer curves` (7; the
-fit's `max_bins` 32), `a full pit` (8), `NPCs by the clock`, `a dead monk` (`monks_alive_diff`), and `all together` (every input and pair
+fit's `max_bins` 32), `a full pit` (8), `NPCs by the clock` (knights, archers and the Bodyguard each with minute: his point that an NPC taken at
+minute 2 is priced as one taken at minute 20; by stage the team a knight up is +3.4, +1.3, +5.8 and two up +1.4, +1.9, +3.8, the last clear), `a dead monk` (`monks_alive_diff`), `death penalty by player` (9), and `all together` (every input and pair
 of the first five and of the audit, rows after 28:00 cut; not the finer curves).
 - Tested here, as code only: the new columns on Men v HC (each mirrors at every reading) and on the 102 stored matches outside the 1,009
   (none fails, all have energy); `checks` on the stored tables (the four new checks; every earlier figure the same to the decimal); the whole
   path on 60 and 80 matches with the stored tables for the variants that need no new column (as it is, the two of strength, held in its
   base, a full pit, NPCs by the clock). No result is read from those.
 - To run them (a checkpoint, GitHub): the prepare job of a Train batch on `reading-price` (the tables are built again: the measurement
-  key changed), then `model.py candidates /tmp/cand --price "the stand-in=<the series on winmodel-series>"`. 190 fits (19 variants, 10
+  key changed), then `model.py candidates /tmp/cand --price "the stand-in=<the series on winmodel-series>"`. 200 fits (20 variants, 10
   groups each), where the first list was 70: `--only "<name>,<name>"` runs a part. It needs a workflow (the Background lane's).
 - What the run is read for: each candidate's held-out log loss against `as it is` and the stand-in, and whether its own check is mended
   (the four new checks beside the twelve). Kept: what beats `as it is` clear of nought, or mends its check without losing; then one fit of
