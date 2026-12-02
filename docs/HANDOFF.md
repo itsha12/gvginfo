@@ -36,7 +36,7 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
   fault found; three largest no-fault moments a kind, to be looked at before he is shown them), instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
   development set is 82 matches, 6,936 plays; no step moved a play. Counted: 1,007 (the fits lose R-989's five at
   round 2's checkpoint). Round 1's Train batch: run 46674645824, main 520e408.
-- **`round2-sentences` (fcb5cfb7; notes 22):** the win model's price the default in `cases.py` (a series is needed, also by `export.py`); `cases.py usual` writes every decision's sentence in R-962's form, with R-993's ending. **The gate (R-956; `cases.py gate`) has landed:** no kind's usual result leans on
+- **`round2-sentences` (e47ce0ed; notes 22):** the base res clock on a hold, a numbers advantage, a death and the base res (R-982, 4) and spikes saved, each team (R-916), `cases.py res-clock`; the win model's price the default in `cases.py` (a series is needed, also by `export.py`); `cases.py usual` writes every decision's sentence in R-962's form, with R-993's ending. **The gate (R-956; `cases.py gate`) has landed:** no kind's usual result leans on
   unseen matches (all under 0.25 win points); in three kinds (run again, the main fight, the answer to a split) it is no nearer a team's result than the plain average of the call. 321 Classic rows pass, the 2 RACK rows fail (R-983).
 
 ## Next
@@ -52,8 +52,8 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
    `deaths[i].after`, `escapes`, `split_targets`, `snares` (13a; not its `landed` for Caltrops and Harrier's Grasp), each said by its `execution.say_*`.
 3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`), on the series of `winmodel-series`:** done: the price the default, the win chance line, and (fcb5cfb7) R-993's wording,
-   the gate, the records for R-947's check, a split's like-spots line at 60 s. Left: the account's parts (need each reading's contributions in the series); R-982's point 4 (base res timing in the held-in-base, numbers, death and base
-   res lines; 10 and 11 are in); then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917: from the hex and the condition, Opus's groundwork A) and spikes saved. **For Report from Sentences:** take `lines.usual` in
+   the gate, the records for R-947's check, a split's like-spots line at 60 s. Done too (e47ce0ed): R-982's point 4 and spikes saved. Left: the account's parts (need each reading's contributions in the series); the Lord push with aggressiveness, which waits on Reading (`own_lord_spells`, `attackers_blinded` on the `lord` play, notes 22).
+   **For Report from Sentences:** `res_lines` (the base res row of the four kinds) and `spikes_saved[rid].line`, both in `cases.py res-clock --json`; take `lines.usual` in
    the place of `similar` on a split's card; the gate's table is `cases.py gate --json`.
    **Report:** built on `round2-team-report-3` fbaf7b0: R-982's page share; each decision's sentence with a marking box
    behind `LINES_ON` (off until R-947's check and the gate, R-990; `#/report/<id>/lines` shows it). Lands at the checkpoint.

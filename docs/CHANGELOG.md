@@ -2,6 +2,15 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, evening (Fable, Sentences lane): the base res clock and spikes saved
+- `round2-sentences` e47ce0ed (`cases.py` and notes 22 only; no play, figure or reading changed).
+- R-982's point 4: the base res clock (`res_timing`) said on a numbers call, a base res call and each death of a decision's window; `res_lines`
+  writes it for every hold, numbers play, base res play and death, for the page's rows.
+- R-916: `spikes_saved`, each team: spikes lived through of those thrown at it, the saving prot's seconds from the first big hit, a prot
+  already on the target, none. Both by `cases.py res-clock`. `usual ... all` written again: 21,129 decisions of 1,003 matches.
+- Not built: the Lord push with aggressiveness (R-917); the plays file holds no enchantment on a Lord and no Blind on his attackers
+  (wanted from Reading, notes 22). Development set and `review.py score` not run: only `cases.py` changed, which builds no play.
+
 ## 2026-12-02, late night (Fable, Reading lane): the price's blind spots as candidates (`round2-reading` 58b5bfdf; run 46977256024 started)
 - R-996 (his "(a)": the blind spots mended before round 2's checkpoint) and R-997 (a Lord under threat read from position, his words) filed; DEFINITIONS "Similar cases".
 - `features.py`: `alive_after_res_diff`, `morale_certain_diff`, `lord_kill_s_diff`, `lord_help_s_diff`, `lord_att_monks_diff`; `blind-cover` (R-707). `model.py`: `_SIXTH`, six variants on the wide set. No play moved; the record untouched.
