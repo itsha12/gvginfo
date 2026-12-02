@@ -3653,7 +3653,8 @@ def match_records(rid):
     PSH_ = execution.runner_pushed(EX_, P)                                   # round 2 (3.2; R-910, R-922): the runner pushed and his speed; kept beside the plays, no play reads it
     EVN_ = execution.even_rows(EX_, P, ATT_, PRS_, DTH_, FLS_, CGT_)         # the even 8v8's execution-only rows (R-731): no play and no job, both teams read as trying to kill
     ESC_ = execution.escapes(EX_, P)                                         # round 2 (3.4; R-909): escapes from a collapse, a split player slowed and what was done about it; kept beside the plays, no play reads it
-    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_, SAV_, PSH_, ESC_), "flag_saves": SAV_, "runner_pushed": PSH_, "escapes": ESC_, "round2_checks": execution.round2_checks(EX_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
+    TGT_ = execution.split_targets(EX_, P, ATT_)                             # round 2 (3.4; R-909): target choice on the split attempt by attempt, NPC damage in its order, NPC damage taken against the job; kept beside the plays, no play reads it
+    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_, SAV_, PSH_, ESC_, TGT_), "flag_saves": SAV_, "runner_pushed": PSH_, "escapes": ESC_, "split_targets": TGT_, "round2_checks": execution.round2_checks(EX_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
                   "energy": energy.record(M, P, ticks, spots), "excuse": energy.excuse(M, P), "split_holds": jobs.split_holds(M, P),
                   "flag_moments": dict(collections.Counter(r["moment_rule"] for r in M.run_starts() if r["set_off"] is not None))}
     EXTRA[rid]["res_clock"] = execution.res_clock(EX_)       # R-907: where the base res falls on the stored clock (a count for his eye; nothing reads it)
@@ -3774,6 +3775,7 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     def part(r):
         with open(os.path.join(parts, r + ".json")) as f: return json.load(f)
     fm, fe, ep, ut, ut_m, sc, n_rec = collections.Counter(), collections.Counter(), [], collections.Counter(), 0, [], 0
+    tg = collections.Counter()                              # round 2 (3.4): target choice on the split
     es, es_d = collections.Counter(), collections.Counter()   # round 2 (3.4): the rows of escapes from a collapse by side and kind, and those a death followed within 10 s
     r2, sv = [], collections.Counter()                      # round 2: each match's checks of the data, and the rows of saving a flag run by side and kind
     pv, dwaits = collections.Counter(), []                  # ... the rows of the runner pushed (3.2) the same way, and every wait of a pushed runner to use a defence that was ready
@@ -3811,6 +3813,12 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
             for x in ex.get("runner_pushed") or []:
                 pv[(x["side"], x["kind"] + (", late" if x.get("late") and x.get("cast") else ""))] += 1
                 if x["kind"] == "defence" and x.get("wait_s") is not None: dwaits.append(x["wait_s"])
+            for x in ex.get("split_targets") or []:
+                tg["rows"] += 1; tg["rows, " + str(x["objective"])] += 1
+                for a_ in x["attempts"]: tg[f"attempts, {x['side']}, " + ("right" if a_["right"] else "wrong" if a_["wrong"] else "midline or frontline with no monk met" if x["objective"] == "offence" else "no right target by the job")] += 1
+                if x.get("npcs"): tg["rows with NPCs damaged"] += 1; tg["first NPC damaged: " + x["npcs"][0]["kind"]] += 1
+                g_ = x.get("npc_taken")
+                if g_ is not None: tg["jobs to hold: rows"] += 1; tg["jobs to hold: NPC damage taken"] += bool(g_["dmg"]); tg["jobs to hold: it fed a death (fault)"] += g_["fault"]
             for x in ex.get("escapes") or []:
                 es[(x["side"], x["kind"] + (", an archer's Pin Down" if x.get("archer") else ", late removal" if x.get("late") else ""))] += 1; es_d[x["side"]] += bool(x["died"])
             for x in ex.get("flag_saves") or []:
@@ -3845,6 +3853,7 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
         waits.sort()
         print(f"the usual wait for a removal on a slowed runner (R-941): {_ex.usual_wait():g} s in data/model/round2_lists.json; this run's own, the middle one of {len(waits)} removals after a chance: {waits[len(waits) // 2] if len(waits) % 2 else round((waits[len(waits) // 2 - 1] + waits[len(waits) // 2]) / 2, 2):g} s; "
               f"{sum(1 for w_ in waits if w_ > _ex.LATE_REMOVAL * _ex.usual_wait())} of them late (more than {round((_ex.LATE_REMOVAL - 1) * 100)}% slower)")
+    print("target choice on the split (round 2, 3.4): " + ("; ".join(f"{k_} {n_}" for k_, n_ in sorted(tg.items())) or "none"))
     print("escapes from a collapse (round 2, 3.4), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(es.items())) or "none") + "; a death within 10 s: " + (", ".join(f"{s_} {n_}" for s_, n_ in sorted(es_d.items()) if n_) or "none"))
     print("the runner pushed (round 2, 3.2), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(pv.items())) or "none"))
     if dwaits:                                              # the figure a late defence is read against (R-941's form), beside this run's own

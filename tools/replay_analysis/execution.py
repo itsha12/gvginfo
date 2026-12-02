@@ -3840,6 +3840,110 @@ def say_escape(r):
     return say_save(r).replace(" (the runner)", " (himself)")
 
 
+NPC_KINDS = {"archer": "archer", "knight": "knight", "bodyguard": "Bodyguard", "guild_lord": "Guild Lord", "footman": "footman"}
+
+
+def _npc_on(E):
+    """Every hit of an NPC on a player of the other team, in the replay's damage rows: [(second, NPC agent, player, amount)], built once."""
+    if getattr(E, "_npcon", None) is None:
+        m, pl, L = E.m, set(E.m.PL), []
+        for r in m.o["ev"]:
+            if r[0] is None or r[1] != "dm" or not isinstance(r[2], int) or not isinstance(r[3], int) or max(r[2], r[3]) >= len(m.A) or r[2] in pl or r[3] not in pl: continue
+            n = r[5] if len(r) > 5 and isinstance(r[5], (int, float)) else 0
+            if n > 0 and m.A[r[2]].get("npc") and m.A[r[2]].get("team") not in (None, m.team(r[3])): L.append((r[0] / 10, r[2], r[3], n))
+        E._npcon = sorted(L)
+    return E._npcon
+
+
+def split_targets(E, P, ATT):
+    """Target choice on the split (round 2, the specification's 3.4; R-909, R-702, R-709): one row for each play of a split, the split's own
+    (`side` "attacker") and its defenders' ("defender"), over the play. A record beside the plays: no play reads it.
+      attempts   each kill attempt the play's players' team made on an enemy player the play met, inside the play, against the play's job
+                 (`objective`, attempt by attempt in place of over the play): `on` the target, `line` ("backline monk", "frontline", "midline"),
+                 `killed`, `i` its place in the attempts record, and `right`: on a job to kill, was he a backline monk (R-702: "killing, monks over
+                 warriors"; `dmg_on_front`'s reading); on a job to hold or survive there is no kill to choose and `right` is None, as it is where the
+                 job gives no right target (NPCs to take, the main fight to gain at). `wrong`: the attempts on a job to kill whose target stood in
+                 their frontline while a backline monk of theirs was among the enemy the play met (the catalogue's "frontline over monks when trying
+                 to kill"); an attempt on their midline is neither right nor wrong by the ruling.
+      npcs       the split's own play alone: every enemy NPC its players damaged inside the play, in the order the damage went in (`first`), by kind
+                 (archer, knight, Bodyguard, Guild Lord, footman, or "no kind" where gvg.report gives none), with the damage (hits and degen; the
+                 Guild Lord's is gvg.report's own Lord record, R-632), who dealt it and the NPC's death (`died`, the second, where it fell inside
+                 the play). No verdict on the order (the specification: none until he rules one).
+      npc_taken  the split's own play on a job to hold, survive or keep defenders busy (`objective` "defence": not to take NPCs): the damage their
+                 NPCs did to its players inside the play, by kind and by player, and `deaths`: each of those players who died inside the play with
+                 NPC damage on him in the SAVE_DEATH_S before (the amount, and the share of all hits on him in those seconds). `fault` where it fed
+                 a death (the specification's 3.4).
+    The plays and the attempts must be given (R-460)."""
+    if P is None or ATT is None: raise ValueError("split_targets: the plays and the kill attempts are needed, R-460")
+    m, M = E.m, E.M
+    deaths = _slow_ctx(E)[0]
+    line = lambda b: "backline monk" if b in E.monk else "frontline" if E.line(m, b) == "frontline" else "midline"
+    kind_of = lambda z: NPC_KINDS.get(m.A[z].get("npc"), "no kind")
+    out = []
+    for p in P:
+        if p.get("play") != "split" or p.get("side") not in ("attacker", "defender"): continue
+        x = E.players(p)
+        if x is None: continue                             # shorter than EXEC_MIN_S: no execution is read on it
+        X, Y, t0, t1 = x
+        Xs, Ys, tm, obj = set(X), set(Y), p["tm"], objective(p)
+        monk_met = any(b in E.monk for b in Ys)
+        att = []
+        for i, r in enumerate(ATT):
+            if r["tm"] != tm or r["id"] not in Ys or not (t0 <= r["t"] <= t1): continue
+            ln = line(r["id"])
+            att.append({"t": r["t"], "i": i, "on": r["target"], "line": ln, "killed": bool(r["killed"]), "right": (ln == "backline monk") if obj == "offence" else None,
+                        "wrong": obj == "offence" and ln == "frontline" and monk_met})
+        row = {"play": p.get("id"), "t": [t0, t1], "tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "side": p["side"], "job": p["job"], "objective": obj, "who": list(p.get("who") or ()),
+               "monk_met": monk_met, "attempts": att}
+        if p["side"] == "attacker":
+            N = {}
+            def add(u, a, z, n):
+                if a not in Xs or not (t0 <= u <= t1): return
+                g = N.setdefault(z, {"kind": kind_of(z), "first": round(u, 1), "last": round(u, 1), "dmg": 0, "by": collections.Counter()})
+                g["first"], g["last"] = min(g["first"], round(u, 1)), max(g["last"], round(u, 1)); g["dmg"] += n; g["by"][m.roles[a]] += n
+            lords = {z for z, ag in enumerate(m.A) if ag.get("npc") == "guild_lord" and ag.get("team") == 3 - tm}
+            for u, a, z, n in E._cut(E.dm_npc, t0, t1) + E._cut(E.dg_npc, t0, t1):
+                if z not in lords: add(u, a, z, n)
+            lz = min(lords) if lords else "lord"
+            for u, a, v in M.lord_record().hits(3 - tm):
+                if v and a in Xs and t0 <= u <= t1:
+                    g = N.setdefault(lz, {"kind": "Guild Lord", "first": round(u, 1), "last": round(u, 1), "dmg": 0, "by": collections.Counter()})
+                    g["first"], g["last"] = min(g["first"], round(u, 1)), max(g["last"], round(u, 1)); g["dmg"] += v; g["by"][m.roles[a]] += v
+            row["npcs"] = [{"kind": g["kind"], "id": z, "first": g["first"], "last": g["last"], "dmg": round(g["dmg"]), "by": [r_ for r_, _n in g["by"].most_common()],
+                            "died": (lambda td: round(td, 1) if td is not None and t0 <= td <= t1 else None)(M.st.npc_dead.get(z))} for z, g in sorted(N.items(), key=lambda kv: (kv[1]["first"], str(kv[0])))]
+            if obj == "defence":
+                by_kind, on, fed = collections.Counter(), collections.Counter(), []
+                for u, z, a, n in _npc_on(E):
+                    if a in Xs and t0 <= u <= t1: by_kind[kind_of(z)] += n; on[a] += n
+                for a in X:
+                    for td in deaths.get(a, ()):
+                        if not (t0 <= td <= t1): continue
+                        nd = sum(n for u, z, b, n in _npc_on(E) if b == a and td - SAVE_DEATH_S <= u <= td)
+                        if nd <= 0: continue
+                        pd = sum(n for u, b, tg, n in E._cut(E.dm, td - SAVE_DEATH_S, td) if tg == a)
+                        fed.append({"who": m.roles[a], "id": a, "t": round(td, 1), "npc_dmg": round(nd), "share": round(nd / (nd + pd), 2)})
+                row["npc_taken"] = {"dmg": round(sum(by_kind.values())), "by_kind": {k: round(v) for k, v in sorted(by_kind.items())}, "on": [{"who": m.roles[a], "id": a, "dmg": round(n)} for a, n in on.most_common()],
+                                    "deaths": fed, "fault": bool(fed)}
+        out.append(row)
+    return sorted(out, key=lambda r: (r["t"][0], r["tm"], r["side"]))
+
+
+def say_targets(r):
+    """One row of `split_targets` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    s = f"{clk(r['t'][0])} to {clk(r['t'][1])} {r['team']} ({'the split' if r['side'] == 'attacker' else 'defending the split'}: {', '.join(r['who']) or 'nobody named'}). Job: {r['job']}"
+    s += {"offence": " (to kill: a backline monk is the right target).", "defence": " (to hold: no kill to choose).", None: " (the job gives no right target)."}[r["objective"]]
+    if r["attempts"]:
+        s += " Kill attempts: " + "; ".join(f"{clk(a['t'])} on {r['foe']}'s {a['on']} ({a['line']}" + (", right" if a["right"] else ", the frontline with a monk of theirs there: wrong" if a["wrong"] else "") + (", killed)" if a["killed"] else ")") for a in r["attempts"]) + "."
+    else: s += " No kill attempt."
+    if r.get("npcs"): s += " NPCs, in the order the damage went in: " + "; ".join(f"{n['kind']} from {clk(n['first'])}, {n['dmg']} by {', '.join(n['by'])}" + (f", dead at {clk(n['died'])}" if n["died"] is not None else "") for n in r["npcs"]) + "."
+    g = r.get("npc_taken")
+    if g and g["dmg"]:
+        s += f" NPC damage taken against the job: {g['dmg']} (" + ", ".join(f"{k} {v}" for k, v in g["by_kind"].items()) + "), on " + ", ".join(f"{o['who']} {o['dmg']}" for o in g["on"]) + "."
+        for d in g["deaths"]: s += f" Fault: it fed {d['who']}'s death at {clk(d['t'])}: {d['npc_dmg']} from NPCs in the 10 s before, {round(d['share'] * 100)}% of the hits on him."
+    return s
+
+
 def runner_pushed(E, P=None):
     """The runner pushed, and his speed (round 2, the specification's 3.2; R-910, R-922). A record beside the plays, as `flag_saves` is: no play reads it.
     Every row holds `t`, `tm`, `team`, `foe`, `id` and `who` (the runner), `side` and `kind`; `side` as in `flag_saves` ("fault", "count", "good" are the
@@ -4124,7 +4228,7 @@ def say_checks(rows):
     return L, faults
 
 
-def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None, ESC=None):
+def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None, ESC=None, TGT=None):
     """{play id: its execution record} for the plays of one match (kept beside the plays; no play reads it). With the match's deaths (`deaths`), each record
     carries `deaths`: for the play's own players and for the enemy players it met, which deaths fell inside the play (their places in the deaths record), so
     the faults are said on the play (stage X4). With the kill attempts (`attempts`, `pressure`), each carries `attempts` and `pressure` the same way: the
@@ -4171,6 +4275,8 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
             X, Y, t0, t1 = E.players(p)
             Xs, Ys = set(X), set(Y)
             r["escapes"] = {"own": [i for i, x in enumerate(ESC) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(ESC) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if TGT is not None:                                # round 2 (3.4): the play's own row of `split_targets`, as its place in `split_targets` (None where it has none)
+            r["targets"] = next((i for i, x in enumerate(TGT) if x["play"] == p["id"]), None)
         out[p["id"]] = r
     return out
 
@@ -4191,7 +4297,7 @@ if __name__ == "__main__":
         for d in deaths(E_, A_, P_, T_):
             if d["t"] >= frm: print(say_death(d, T_) + "\n")
         sys.exit()
-    if a[0] in ("saves", "checks", "pushed", "escapes"):                    # python3 execution.py saves <report id> [m:ss]: saving a flag run, row by row (round 2, 3.1); checks <report id>: round 2's checks of the data on one match
+    if a[0] in ("saves", "checks", "pushed", "escapes", "targets"):                    # python3 execution.py saves <report id> [m:ss]: saving a flag run, row by row (round 2, 3.1); checks <report id>: round 2's checks of the data on one match
         import moments
         from scoreboard import Scoreboard
         st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
@@ -4201,6 +4307,10 @@ if __name__ == "__main__":
             L_, bad_ = say_checks([round2_checks(E_)])
             print("\n".join(L_))
             if bad_: sys.exit("FAULT (R-460): " + "; ".join(bad_))
+            sys.exit()
+        if a[0] == "targets":                              # python3 execution.py targets <report id> [m:ss]: target choice on the split, play by play (round 2, 3.4)
+            for r in split_targets(E_, __import__("jobs").plays(M, M.records()), attempts(E_)):
+                if r["t"][0] >= frm: print(say_targets(r) + "\n")
             sys.exit()
         if a[0] == "escapes":                              # python3 execution.py escapes <report id> [m:ss]: escapes from a collapse, row by row (round 2, 3.4)
             for r in escapes(E_, __import__("jobs").plays(M, M.records())):
