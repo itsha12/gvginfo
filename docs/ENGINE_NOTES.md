@@ -771,6 +771,37 @@ index pointing here. Read the section for a reading before changing it, and keep
   on 26,619 of 26,649 positions); `winchance` (1,012 matches: the line the win model's in 1,011, the stand-in's in 1; 16,953 deaths); `accounts`
   (6,927 of 6,937 positions). With no series at hand the run stops and says how to give one.
 
+- **His wording on a result under the usual; the gate; the split account's like-spots line (R-956, R-947, R-962; 2 December 2026, afternoon).**
+  *His word (2 December):* a loss is put on execution only where a fault was found in the decision's window. `usual_sentence` ends a result under
+  the usual with one of: "A fair call, lost on execution." (the call no worse than the best other answer, a death of its own with a fault in the
+  window); "A fair call, but no fault found."; where the call is the usual worse one, "Lost on the call and on execution: ..." or "Lost on the
+  call: the usual worse call, with no fault of X's found."; with no other answer to set it against, "Lost on execution." or "A result worse than
+  usual, but no fault found." (the last four wordings Claude's). The record carries it as `verdict`. A fault is a death of the team's own in the
+  window that the stored report tells a fault for; with no stored report nothing is said. On round 1's plays and the series of `winmodel-series`
+  (21,129 decisions of 1,003 matches; 534 flag answers not read): 6,247 results under the usual, of them a fair call with no fault found 4,030, a
+  fair call lost on execution 2,047, the worse call 154, no other answer 16 (R-947's check: the faults found go with about 8% of the spread).
+  *For R-947's check at the checkpoint:* `usual_lines` records carry `foe`, `window`, `chance_at_call` and `verdict`; `cases.py usual <plays>
+  <reports | -> all --json out --quiet` runs over every match (about 6 minutes here). The file also holds `priced_by`, not a match.
+  *The gate (R-956; `cases.py gate <that file>`):* by kind, the result of each decision against the usual result of its call, which is built from
+  other matches' like spots and priced by a win model fitted without the match's group. How far off (the middle distance, win points, usual / the
+  plain mean of the same call in the same kind of spot from other matches), the lean (result less usual, 90% range over whole matches), the
+  slope of result on usual (1 right, 0 no information): their flag run answered 4.5 / 4.6, +0.12 (-0.2 to +0.5), 0.51 (0.13 to 0.89); run again
+  after our cap 5.2 / 5.0, +0.24 (-0.2 to +0.7), 0.26 (-0.03 to 0.54); a flag in hand 5.7 / 5.9, -0.10 (-1.4 to +1.2), 0.56; their boost 2.2 /
+  2.3, -0.23 (-0.5 to +0.1), 0.76; numbers 2.9 / 3.4, +0.21 (+0.1 to +0.4), 1.00 (0.89 to 1.11); the main fight 4.2 / 4.1, +0.03, 0.65 (0.31 to
+  1.00); the answer to a split 3.6 / 3.4, -0.03, 0.40 (0.24 to 0.56); leaving before their base res 1.9 / 1.9, -0.05, 0.99. In kills and deaths
+  no kind leans by more than 0.08 of a player. Read: no kind's usual leans (all under GATE_LEAN, 1 point; Claude's); in five kinds it is as near
+  a team's result as the plain mean or nearer ("holds"); in three (run again, the main fight, the answer to a split) the like spots bring it no
+  nearer than the plain mean of the call, and for run again the slope's range holds nought: there the usual is an honest average of the call,
+  not a reading of the spot. Not built: the gate's result on the record of a line (Report reads `gate --json`); a stricter gate with like spots
+  from other groups of matches only.
+  *The split account (step 2):* `lines.usual` and the record's `usual`, the answer's sentence in R-962's form at 60 s (`usual_facts` on the
+  account's own cases), beside `similar`, which stays at 180 s because the page reads it by name: Report takes `usual` in its place, then
+  `similar` goes. *Not done, the next session's:* R-982's point 4 (the base res timing in the held-in-base, numbers, death and base res lines;
+  points 10 and 11 are in since 55d9fa44, see above), the Lord push with aggressiveness (R-917: from the hex and the condition, Opus's
+  groundwork A) and spikes saved (R-916), the account's parts from the win model. *Checked:* `cases.py` builds no play (no play or Classic row
+  can move; the development set and `review.py score` not run again for that reason: 321 pass, the 2 RACK rows fail until this branch takes in
+  `round2-reading`); every `usual` line written again with no failure.
+
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
   split on the clock of the second it is told (R-562): when it left, crossed, could first do something and was first defended; at `SPLIT_TRACK_S` from

@@ -1991,6 +1991,8 @@ def usual_sentence(f):
     L = [f"{did}.", f"{when} {us} {_own_words(o)}; its chance of winning went from {p0:.0f}% to {p0 + o['win_points']:.0f}% ({_pts(o['win_points'])}).{after}"]
     C = f["calls"] if isinstance(f.get("calls"), dict) else {}
     u = C.get(mine); ok = lambda x: x is not None and not x.get("too_few")
+    fair = None                                       # the call is no worse than the best other answer (None: no other answer to set it against)
+    f["verdict"] = None
     if not ok(u): L.append("Too few like spots with the same call to give its usual result.")
     else:
         L.append(f"Teams in like spots who made the same call usually got {_usual_words(u)}.")
@@ -2000,6 +2002,7 @@ def usual_sentence(f):
             L.append(f"Teams whose call was \"{a}\" usually got {_usual_words(x)}.")
             apart = u["win_points_range"][0] > x["win_points_range"][1] or x["win_points_range"][0] > u["win_points_range"][1]
             L.append("The two answers usually come out about the same." if not apart else f"\"{mine if d > 0 else a}\" is the usual better call here by about {abs(d):.0f} win points.")
+            fair = not apart or d > 0
         gap = o["win_points"] - u["win_points"]; lo, hi = u["win_points_range"]
         same = lo <= o["win_points"] <= hi or abs(gap) < USUAL_APART
         L.append(f"{us}'s result was about the usual for its call." if same else f"{us}'s result was {abs(gap):.0f} win points {'over' if gap > 0 else 'under'} the usual for its call.")
@@ -2008,7 +2011,14 @@ def usual_sentence(f):
         said = [f"{d['team']}'s {d['who']} dies{' to a spike' if d.get('spike') else ''} at {cl(int(d['t']))}" + (f" (faults: {', '.join(d['missed'])})" if d.get("missed") else " (no fault found)") for d in D if not d.get("pact")]
         if not said: L.append("Nobody died in the window.")
         else: L.append("Deaths in the window and their faults: " + "; ".join(said) + ".")
-        if ok(u) and not same and gap < 0 and not any(d["team"] == us and d.get("missed") for d in D): L.append(f"A result worse than usual with no fault of {us}'s found.")
+        if ok(u) and not same and gap < 0:
+            # his word (2 December 2026): a loss is put on execution only where a fault was found in the window; under the usual with none found is
+            # "a fair call, but no fault found" (R-947's check: the faults found go with about 8% of the spread of these gaps)
+            fault = any(d["team"] == us and d.get("missed") for d in D)
+            f["verdict"] = ("fair call" if fair else "worse call" if fair is False else "no other answer") + (", lost on execution" if fault else ", no fault found")
+            L.append({(True, True): "A fair call, lost on execution.", (True, False): "A fair call, but no fault found.",
+                      (False, True): f"Lost on the call and on execution: the usual worse call, and faults of {us}'s found.", (False, False): f"Lost on the call: the usual worse call, with no fault of {us}'s found.",
+                      (None, True): "Lost on execution.", (None, False): "A result worse than usual, but no fault found."}[(fair, fault)])
     return " ".join(L)
 
 
@@ -2030,7 +2040,9 @@ def usual_facts(X, family, c, reports=None, K=EXCH_K):
 def usual_lines(X, reports=None, rids=None):
     """Every decision of the matches `rids` (all where None) with its sentence in R-962's form at his times: {report id: [record]} in match order. A record:
     `id` (its play's), `kind` (the family), `scenario`, `t`, `team`, `call`, `his_time` (None: the end of its exchange), `read_s` (the second read; it
-    differs from his time only where the plays do not hold it, HELD_TIMES), `line`, and the facts the line is written from (`own`, `calls`, `exchange`).
+    differs from his time only where the plays do not hold it, HELD_TIMES), `foe`, `window` (the seconds of the match its result is read over; None where it is not read), `chance_at_call`, `line`, `verdict` (where its result is
+    under the usual: whether the call was fair and whether a fault of its own was found in the window; None otherwise, and where no stored report is given), and the
+    facts the line is written from (`own`, `calls`, `exchange`).
     A flag run answered is told at the 15 s read alone. For the match report (the Report lane lays it out)."""
     out = collections.defaultdict(list)
     for fam in EXAMPLE_FAMILIES:
@@ -2038,27 +2050,85 @@ def usual_lines(X, reports=None, rids=None):
             if rids is not None and c["rid"] not in rids: continue
             if fam in ("flag", "again") and c.get("read", READS[0]) != READS[0]: continue
             f, t = usual_facts(X, fam, c, reports)
-            out[c["rid"]].append({"id": c["id"], "kind": fam, "scenario": c["scenario"], "t": c["t"], "team": c["team"], "call": c["call"], "his_time": t, "read_s": f.get("read_s"),
-                                  "line": usual_sentence(f), "own": f.get("own"), "calls": f.get("calls"), "exchange": f.get("exchange")})
+            out[c["rid"]].append({"id": c["id"], "kind": fam, "scenario": c["scenario"], "t": c["t"], "team": c["team"], "call": c["call"], "his_time": t, "read_s": f.get("read_s"), "foe": f["foe"], "window": f.get("window"),
+                                  "chance_at_call": f["chance_at_call"], "line": usual_sentence(f), "verdict": f.get("verdict"), "own": f.get("own"), "calls": f.get("calls"), "exchange": f.get("exchange")})
     return {r: sorted(v, key=lambda x: (x["t"], x["kind"], x["team"])) for r, v in out.items()}
 
 
-def usual(path, reports, which=("f1",), out_json=None):
-    """`cases.py usual <plays file> <folder of the stored reports, or -> [f1 | <report id> ...] [--json out] [--prices model --series <file>]`: the decisions of
-    a set of whole games of the development set (default f1), or of the matches named, each with its sentence in R-962's form at his times."""
+def usual(path, reports, which=("f1",), out_json=None, quiet=False):
+    """`cases.py usual <plays file> <folder of the stored reports, or -> [f1 | all | <report id> ...] [--json out] [--quiet] [--prices model --series <file>]`: the decisions of
+    a set of whole games of the development set (default f1), of every match of the run (`all`; for R-947's check at a checkpoint, `execution.py gap`), or
+    of the matches named, each with its sentence in R-962's form at his times. `--quiet` prints the count alone."""
     X = example_build(path)
     dv = json.load(open(os.path.join(REPO, "data", "model", "dev_set.json")))
     want = set()
     for w in which:
-        got = {x["rid"] for x in dv["whole_game"] if x.get("set") == w and x["rid"] in X["M"]} or {r for r in X["M"] if r.startswith(w)}
+        got = set(X["M"]) if w == "all" else {x["rid"] for x in dv["whole_game"] if x.get("set") == w and x["rid"] in X["M"]} or {r for r in X["M"] if r.startswith(w)}
         if not got: raise ValueError(f"`{w}` names no match of the run and no set of the development set (R-460)")
         want |= got
     res = usual_lines(X, None if reports == "-" else reports, want)
-    for rid, rows in res.items():
+    if quiet: print(f"{sum(len(v) for v in res.values())} decisions of {len(res)} matches written")
+    for rid, rows in ({} if quiet else res).items():
         print(f"\n{' v '.join(X['M'][rid]['teams'])}  https://gvg.report/report/{rid}#map")
         for r in rows: print(f"  {cl(r['t'])}  [{r['kind']}: {r['scenario']}; read at {r['read_s']} s]  {r['line']}")
     if out_json:
         with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+GATE_LEAN = 1.0                                   # the gate (R-956): a kind's usual result "holds" where its lean on unseen matches is under this many win points, or its 90% range holds nought (Claude's, R-899)
+GATE_MIN = 100                                    # ... and a kind with fewer decisions read than this is "too few to say"
+GATE_KINDS = {"flag": "their flag run answered", "again": "run again after our cap", "hand": "a flag in hand", "boost": "their boost 30 s away", "numbers": "numbers after kills",
+              "main": "the main fight with a split out", "split": "the answer to a split", "res": "leaving before their base res"}
+
+
+def gate(path, out_json=None):
+    """`cases.py gate <the file of `cases.py usual ... all --json`> [--json out]`: the gate (R-956), by kind of decision: does the usual result of a call hold
+    on unseen matches. Every decision's usual result is built from like spots of other matches alone and priced by a win model fitted without the match's
+    group, so each match is unseen by its own usual result. For each kind: how far off the usual is (the middle distance between a team's result and its
+    call's usual, win points, beside the same for the plain mean of that call in that kind of spot, other matches only: the usual must be no further off),
+    which way it leans (the mean of result less usual, with its 90% range over whole matches, on the chance and in kills and deaths), and whether a
+    higher usual goes with a higher result (the slope of result on usual: 1 is right, 0 is no information). `holds`: the lean under GATE_LEAN points or
+    its range holding nought, and the usual no further off than the plain mean. A reading of the usual results, not of which call is better."""
+    R = {k: v for k, v in json.load(open(path, encoding="utf-8")).items() if isinstance(v, list)}; res = {}      # the file also says what it was priced by
+    rows = [dict(r, rid=rid) for rid, v in R.items() for r in v]
+    def mine(r):
+        C = r.get("calls") if isinstance(r.get("calls"), dict) else {}
+        u = C.get((NONE if r["call"] == NONE else EXCH_BOTH) if r["kind"] in ("flag", "again") else r["call"])
+        return None if u is None or u.get("too_few") or not r.get("own") else u
+    def rng(v, rids):
+        lo, hi = _ex_range(v, rids); return [float(np.mean(v)), lo, hi]
+    print(f"The gate (R-956): does the usual result of a call hold on unseen matches, by kind of decision ({len(rows):,} decisions of {len(R):,} matches)")
+    print(f"{'kind':34} {'read':>6} {'matches':>7}  {'off, usual':>10} {'off, plain':>10}  {'lean, win points':>22}  {'kills':>6} {'deaths':>6}  {'slope':>18}  verdict")
+    for fam in EXAMPLE_FAMILIES:
+        V = [(r, mine(r)) for r in rows if r["kind"] == fam]; n_all = len(V); V = [(r, u) for r, u in V if u is not None]
+        if not V: res[fam] = {"decisions": n_all, "read": 0, "verdict": "too few to say"}; print(f"{GATE_KINDS[fam]:34} {0:6d}  none read (of {n_all})"); continue
+        own = np.array([r["own"]["win_points"] for r, _ in V], float); us = np.array([u["win_points"] for _, u in V], float); rid = [r["rid"] for r, _ in V]
+        # the plain mean: the same call in the same kind of spot, every other match's decisions, no like spots
+        tot = collections.defaultdict(lambda: [0.0, 0]); per = collections.defaultdict(lambda: [0.0, 0])
+        for (r, _), o in zip(V, own):
+            k = (r["scenario"], r["call"]); tot[k][0] += o; tot[k][1] += 1; per[k + (r["rid"],)][0] += o; per[k + (r["rid"],)][1] += 1
+        def plain(r):
+            k = (r["scenario"], r["call"]); a, n = tot[k]; a2, n2 = per[k + (r["rid"],)]
+            return (a - a2) / (n - n2) if n > n2 else np.nan
+        pl = np.array([plain(r) for r, _ in V], float); ok = ~np.isnan(pl)
+        lean = rng(own - us, rid)
+        part = lambda k: None if not all(k in r["own"] and u.get(k) is not None for r, u in V) else round(float(np.mean([r["own"][k] - u[k] for r, u in V])), 2)
+        # the slope of result on usual, its range by leaving a group of matches out in turn (10 groups by the report id's order)
+        def slope(m): return float(np.polyfit(us[m], own[m], 1)[0]) if m.sum() > 2 and us[m].std() > 0 else np.nan
+        ids = sorted(set(rid)); grp = {x: n % 10 for n, x in enumerate(ids)}; g = np.array([grp[x] for x in rid])
+        b = slope(np.ones(len(V), bool)); J = np.array([slope(g != k) for k in range(10)]); se = float(np.sqrt(9 / 10 * np.nansum((J - np.nanmean(J)) ** 2)))
+        off_u, off_p = float(np.median(np.abs(own - us)[ok])), float(np.median(np.abs(own - pl)[ok]))
+        few = len(V) < GATE_MIN or len(ids) < MIN_MATCHES
+        level = abs(lean[0]) < GATE_LEAN or lean[1] <= 0 <= lean[2]
+        verdict = "too few to say" if few else "holds" if level and off_u <= off_p + 0.05 else "leans " + ("low" if lean[0] > 0 else "high") if not level else "no nearer than the plain mean"
+        res[fam] = {"kind": GATE_KINDS[fam], "decisions": n_all, "read": len(V), "matches": len(ids), "off_usual": round(off_u, 2), "off_plain": round(off_p, 2), "lean": [round(x, 2) for x in lean],
+                    "lean_kills": part("kills"), "lean_deaths": part("deaths"), "slope": [round(b, 2), round(b - Z * se, 2), round(b + Z * se, 2)], "verdict": verdict, "holds": verdict == "holds"}
+        f2 = lambda x: "     -" if x is None else f"{x:+6.2f}"
+        print(f"{GATE_KINDS[fam]:34} {len(V):6d} {len(ids):7d}  {off_u:10.1f} {off_p:10.1f}  {lean[0]:+6.2f} ({lean[1]:+.1f} to {lean[2]:+.1f})  {f2(part('kills'))} {f2(part('deaths'))}  {b:5.2f} ({b - Z * se:.2f} to {b + Z * se:.2f})  {verdict}")
+    print("off: the middle distance, in win points, between a team's result and the usual result of its call (usual), or the plain mean of that call in that kind of spot (plain).")
+    print("lean: result less usual (over nought: teams did better than the usual said, so the usual leans low). kills, deaths: the same in players. slope: 1 is right, 0 no information.")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1)
     return res
 
 
@@ -5763,7 +5833,7 @@ def _answer_words(s, read, B, A, who=(), names=(), coming=(), named=False):
     return f"{read} s in, {held} {'is' if k == 1 else 'are'} defended by {theirs}"
 
 
-def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):
+def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=(), usual=None):
     """One split and its answer as sentences. `c`: its case (`split_cases`); `p`: the defending team's play of its first told stretch; `a`: the
     splitting team's first play of it; `s_`, `i`: its scenario among the like spots and its place there (None where its size has too few cases, or
     it was not on their ground 20 s in). Returns its record (`accounts`); `account_text` prints it."""
@@ -5852,6 +5922,14 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):
             own = "" if not third else f"{-r['mine'][0]:.1f} win points under the best answer ({-r['mine'][2]:+.1f} to {-r['mine'][1]:+.1f}), "
             mine = f" {us} answered with \"{c['call']}\": " + (f"{own}{VERDICT_WORDS.get(r['verdict'], r['verdict'])}." if "mine" in r else "too few like cases of that answer to place it.")
             similar = (f"Similar spots ({c['scenario'][0].lower() + c['scenario'][1:]}), {ACCT_H} s on, from the same position, the change in {us}'s win chance (points) with each answer {SPLIT_READS[0]} s in: {parts}: {verdict}.{mine}")
+    # the same in R-962's form at his time for the answer to a split (60 s, R-984): the answer's result in its parts, the usual for the same answer in
+    # like spots, the best other answer (`usual_sentence`; `usual`: its facts and time, `usual_facts`). Beside `similar`, which the page reads by name
+    # and which stays at 180 s until the Report lane takes this line in its place
+    usual_line = usual_rec = None
+    if usual is not None:
+        f_, his = usual
+        usual_line = f"Like spots ({c['scenario'][0].lower() + c['scenario'][1:]}): " + usual_sentence(f_)
+        usual_rec = {"his_time": his, "read_s": f_.get("read_s"), "window": f_.get("window"), "own": f_.get("own"), "calls": f_.get("calls"), "verdict": f_.get("verdict")}
     t_ = (tested or {}).get(c["scenario"]) if sim["compared"] and not sim["unusual"] else None
     test_line = None
     if t_ is not None:
@@ -5864,12 +5942,12 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):
     kind_ = c["scenario"][0].upper() + c["scenario"][1:] if c.get("scenario") else None
     foot = None if t_ is None else (f"{kind_}: checked on matches the engine had not seen: holds as advice." if t_.get("holds") else f"{kind_}: not proven on unseen matches: a description, not advice.")
     return {"id": c["id"], "kind": "split", "rid": c["rid"], "t": told, "t1": s["end"], "team": us, "by": them, "sid": c["sid"],
-           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "trade": trade, "followed": followed, "price": price or None, "similar": similar, "tested": test_line, "foot": foot},
+           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "trade": trade, "followed": followed, "price": price or None, "similar": similar, "usual": usual_line, "tested": test_line, "foot": foot},
            "chance": ch, "moved": moved, "hard": {H: {k: af[H][k] for k in ("deaths", "npcs", "boosts", "lead_change", "ended")} for H in HORIZONS},
            "size": len(who) or s["size"], "players": who, "answer": {str(r_): list(_split_answer(s, r_)) for r_ in SPLIT_READS}, "defenders": list(names),
            "took": {"pit_npcs": pitn, "npcs": dict(npcs), "lord_damage": round(lord)}, "split_deaths": len(sd), "defender_deaths": len(dd), "lasted": s["end"] - told,
            "in_window": {"pit_npcs": c["pit"][int(ACCT_H)], "npcs": c["any_npc"][int(ACCT_H)], "lord_damage": round(c["lord"][int(ACCT_H)]), "split_deaths": c["split_dies"][int(ACCT_H)], "defender_deaths": c["defender_dies"][int(ACCT_H)]},      # the same, inside the 180 s the chance is read over
-           "held": {"players": held, "s": held_s}, "trade": tr, "similar": sim, "tested": None if t_ is None else {"verdict": (t_.get("v") or {}).get("verdict", "too few to call"), "holds": bool(t_.get("holds"))}}
+           "held": {"players": held, "s": held_s}, "trade": tr, "similar": sim, "usual": usual_rec, "tested": None if t_ is None else {"verdict": (t_.get("v") or {}).get("verdict", "too few to call"), "holds": bool(t_.get("holds"))}}
 
 
 def split_accounts(D, M, B, test=True):
@@ -5907,9 +5985,11 @@ def split_accounts(D, M, B, test=True):
     for p in D["plays"]:
         if p["play"] == "split" and p["side"] == "defender" and p.get("who"): defs[(p["rid"], p["split"]["id"])].append((p["t0"], p["t1"], list(p["who"])))
     out = collections.defaultdict(list)
+    Xu = {"M": M, "split": [c for c in C if c["scenario"]]}      # the split family as `usual_lines` reads it: the usual result of an answer at his time
     for c in sorted(C, key=lambda c: (c["rid"], c["t"], c["sid"])):
         s_ = S.get(c["scenario"])
-        out[c["rid"]].append(split_account(c, play[c["id"]], first.get((c["rid"], c["sid"])), s_, at.get((c["scenario"], c["id"])) if s_ is not None else None, K, M, B, D, tested if test else None, runs, sorted(defs.get((c["rid"], c["sid"]), ()))))
+        out[c["rid"]].append(split_account(c, play[c["id"]], first.get((c["rid"], c["sid"])), s_, at.get((c["scenario"], c["id"])) if s_ is not None else None, K, M, B, D, tested if test else None, runs, sorted(defs.get((c["rid"], c["sid"]), ())),
+                                           usual_facts(Xu, "split", c) if c["scenario"] else None))
     return out, skipped, {"K": K, "scenarios": {k: len(v) for k, v in by_s.items()}, "tested": {k: {x: t_[x] for x in ("rows", "matched", "advice", "v", "pre", "holds", "verdict") if x in t_} for k, t_ in tested.items()}}
 
 
@@ -6257,7 +6337,8 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timey": timey(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "exchange": exchange(a[1], a[a.index("--json") + 1] if "--json" in a else None)
-    elif len(a) >= 3 and a[0] == "usual": usual(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)]] or ["f1"], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 3 and a[0] == "usual": usual(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)] if x != "--quiet"] or ["f1"], a[a.index("--json") + 1] if "--json" in a else None, "--quiet" in a)
+    elif len(a) >= 2 and a[0] == "gate": gate(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "level": level(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 4 and a[0] == "example": example(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)]], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timex": timex(a[1], a[a.index("--json") + 1] if "--json" in a else None)
