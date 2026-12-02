@@ -541,11 +541,15 @@ energy, degen, execution; the last section says where every ruling no other page
 
 ### The match report's model (R-943 to R-959; his words of 2026-12-01)
 - A match starts at a chance of winning set by the builds, the line-up and the hall. Each kind of decision has its
-  own Time X, the measured time that kind takes to show on the chance of winning; each kind of execution event (a
-  death, a failed spike and the rest) has its own Time Y, measured the same way. Both are read from the chance of
-  winning and never set by hand: one time for each kind for now, whether it also depends on the situation a later
-  check (R-943). Time X is measured first (the Sentences lane, `cases.py times`); *as built* the reads are still
-  at 60, 90 and 180 s and the verdict at 180 s.
+  own time at which its result is read, and each kind of execution event its own (R-943). The times of the decisions
+  are his, kind by kind, and stand where the measured Time X differs (R-984): their boost 30 s away 30 s; down after
+  kills, the pit 60 s, footmen 90 s; up after kills, a push for NPCs 60 s, a backup flag 60 s; down at the main fight
+  with our split out, send more 60 s, bring players back 60 s; up at the main fight, our split out, bring players
+  back 90 s, their split in our base, a backup flag 90 s, fall back 90 s; overcap at once and run again after our
+  cap 90 s; up with a runner away, fall back 90 s; the answer to a split 60 s; leaving before their base res 30 s;
+  the defending answers to their split in our base 60 s. A kind he did not name takes the time of the same answer in
+  its nearest named kind (Claude's, listed for him). Time Y of a death is 20 s, for every death (R-985). *As built*
+  (`cases.py usual`, `his_time`): the base res is read at 60 s until its plays hold 30 s (Reading's).
 - What a decision says in a report: "You made decision Y; it resulted in -15% WR; teams in similar situations
   making decision Y usually resulted in +10% WR", then the faults of either team in the window up to Time X. The
   same call usually gains and this team lost: the right call badly executed. It usually loses: the wrong call. It
@@ -576,9 +580,13 @@ energy, degen, execution; the last section says where every ruling no other page
   given up for the run) until a boost, which is worth much more and counts when it lands; no rule for a "safe"
   boost, the rise before it is read from the data (R-966); whether an NPC is worth more late is a check, not a
   correction (R-968).
-- A flag call is judged at the end of its exchange (the later of the two flags' arrival; the boost that follows
-  where a runner is stopped or no answer is sent), never at a fixed time after it; until built, the 60 s figures of
-  the flag kinds are not used (R-967). *Not built.*
+- A flag call is judged at the end of its exchange, never at a fixed time after it: when the last runner is in or
+  stopped (both flags in: the later arrival), the boost that follows told beside it as a fact (R-986, amending
+  R-967). *As built* (`cases.exchange_end`): read at the first second of the every-30-s record at or after the end;
+  the result at the exact second is Reading's to record.
+- The worked examples' form is approved (R-987). Where like spots do not stand round a spot the usual result is
+  still given and the gap is not said on the report; like spots are found with the chance of winning weighted more
+  (R-988; `cases.CHANCE_WEIGHT`, measured by `cases.py level`).
 - A decision's sentence names the guild, never "you", and carries the why: what teams in like spots usually got for
   the call in its parts and what this team got, before the faults (R-962).
 - Whether the faults found explain the gap between a result and the usual one is tested for each kind of moment;

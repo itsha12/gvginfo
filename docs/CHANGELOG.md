@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Sentences lane): his five answers filed; R-962's form at his times
+- R-984 (his time for each kind of decision), R-985 (Time Y of a death 20 s), R-986 (an exchange ends when the last runner is in or stopped, amending R-967), R-987 (the eight examples right), R-988 (the usual result given, the gap not said; the chance weighted more) filed; DEFINITIONS replaced.
+- `round2-sentences` a724ab8a: `cases.py usual` (every decision's sentence: the guild's result at its kind's time, the usual for the same call, the best other answer, the faults), `his_time`, `exchange_end` by R-986, `cases.py level` and CHANCE_WEIGHT 3 (a spot's chance lies 2 to 8 points from its like spots' in place of 3 to 23, the like spots 6 to 11% further on the rest). No play can move; the development set was not run.
+- Wanted of Reading: the base res record at 30 s, the result at the exact second an exchange ends, a death's chance 20 s on. Of Report: the lines on the page (`cases.usual_lines`).
+
 ## 2026-12-02, night (Fable, Reading lane): instant skills' uses; round 2's step 3, the runner pushed
 - A check (R-452, R-707): gvg.report records a stance, a shout or a flash enchantment as `skill.activated` and no module read it, so every instant skill read as always off recharge. `Forensics.casts` takes those rows in as uses (the record checked on eight matches first: 3,478 rows, all instants). Development set: no play and no execution record moves; one flag-save row loses a false chance; step 1's 61 knockdown faults all stand.
 - Step 3 (`execution.runner_pushed`; R-910, R-922): his speed, his defence on the players pushing him and his team's help, read over the play's span (RACK's Mes/A 1:08 to 3:53, not the push record's 1:54); the usual wait measured, 1.5 s (81 defences used). 827 rows on the development set, no play moved, 323 Classic rows pass. `round2-reading` c286a29a; notes 44.
