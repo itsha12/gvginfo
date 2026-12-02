@@ -5425,7 +5425,7 @@ def _answer_words(s, read, B, A, who=(), names=(), coming=(), named=False):
         return f"{read} s in, {on}; " + (f"{B}'s {both(list(coming))}" if coming else "a defender") + " on the way"
     ours = "" if named else f"{B}'s "
     monks = "" if n == 1 or not mk else f", {'all' if mk == n else mk} of them monks" if mk > 1 else ", one of them a monk"
-    by = ours + both(list(names)) if names and len(names) == n else f"{n} of {B}'s players{monks}" if n > 1 else f"one of {B}'s players" + (", a monk" if mk else "")
+    by = ours + both(list(names)) if names and len(names) == n else f"{n} of {B}'s players{monks}" if n > 1 else f"one of {B}'s {'monks' if mk else 'players'}"
     if ans == "the whole team": return f"{read} s in, {B}'s whole team is turning on {split}; {n} there so far"
     if ans == "a collapse": return f"{read} s in, {B} collapses on {split}: {by}, from the main fight among them"
     return f"{read} s in, {by} {'is' if n == 1 else 'are'} defending {split}"

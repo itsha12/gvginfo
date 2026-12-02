@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane): the candidates' run read (run 46780326317); the price put to him
+- All 22 candidates of the price review fitted on GitHub (47 of 47 jobs) and read mirrored on the same 111,246 held-out readings of 1,009 matches; notes 45, "The candidates' run".
+- Log loss: the stand-in 0.3604, the win model as it is 0.3481 (+0.0122, clear). No candidate beats "as it is" clear of nought; nearest death penalty by player (0.3462), a health lead (0.3465), the monks' energy (0.3471). Nineteen of 22 beat the stand-in clear.
+- Strength with the clock (R-972) scores level (0.3479) and mends the largest fault: the stronger team behind on the field -2.9, -8.0, -8.9 by stage for -8.7, -17.4, -19.9; the stronger side priced right at every stage. Costs: the first five minutes a little worse, more jumps.
+- Do nothing: a carrier near the stand, a full pit, fight in a base, held in its base, a dead monk, the boost's gain, counts smoothed, the 28:00 cut, NPCs by the clock, the tiebreak's clock. Hurt: finer curves, fight state smoothed (it mends the flicker), usual time down. All together is worse than each alone.
+- Still wrong: the tiebreak in the last minute (said 82, wins 98), the stronger team behind from minute 10 (8 to 9 points), a boost's last 30 s, the over-reaction.
+- Proposed to him: the win model mirrored with strength with the clock, the three near inputs tried with it in one fit first. No price switched, no play moved, no engine file changed.
 ## 2026-12-02 (Fable, Sentences lane): the account sentences made clearer (his 13 points on the match report)
 - `cases.py`, words only (no play, figure or reading changed), by the Report lane's map of the points: no base res in a split's or a push's spot; "reaches at X"; the answer by name ("Mes/A is defended by Crew's Ritualist"); the split's line shorter; "Crew flagging on Mes/A"; colons in what followed. The opening's record gains the read at 60 s for the page's 1:00 line. The page does points 1, 2, 4 to 8. Not `cases.py`'s: the flag cards (R-903), the Other moments lines and the death lines (the Reading lane's files). Notes: section 22.
 

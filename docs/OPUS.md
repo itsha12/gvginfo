@@ -58,12 +58,12 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
   one file a counted match on the `reports` branch, made by `tools/report/export.py` after a full run. The clean view
   prints the PDF. The spec: the Docs artifact "GvG Info: match report spec".
-- His 13 points of 2 December (a clearer report), the page's share done on main: Decision then Answer as rows 1 and 2,
-  both bold; only the best answer of the similar spots (the second look too); no base res row on any card; a split's rows
-  in his order (Decision, Answer, The split, Result, Win chance, Pit, Morale, Main fight), no flag situation, the trade
-  folded into Result as "On the split" and "Elsewhere"; the opening's chance at 0:00 and 1:00 only (1:00 from the
-  series), no "What stood after"; a window's deaths folded with the counts in the title; colons after result labels.
-  Points 9, 10, 12 and the sentences' share of 11 and 13 are `cases.py`'s (the Sentences lane).
+- His points of 2 December (a clearer report, two rounds), on main: a card reads the situation (lead), Decision (the only
+  bold), the split, Win chance, "In other matches" (the team's own answer's average in similar spots, the best answer when
+  another, and in plain words whether the gap is real; the held-out test said shortly), Result (a split's trade folded in as
+  "On the split" and "Elsewhere"), then the details (flag situation, pit, morale, main fight). An answer row only on a
+  push. No base res row on a card. The opening: each team on its own line, the chance at 0:00 and 1:00. A window's
+  deaths folded, counts in the title. The five round 1 reports exported again with Sentences' f762917a (run 46787884693).
 - Marking (`assets/js/pages/report-marks.js`, his formats, 2026-11-30): a decision (a flag moment, each Other moments
   line) is graded as on the Game review (Classic, Visible, Weak, No decision, Repeat; then Correct, Partly, Incorrect
   with what is off); a death as on the Execution view (Correct, Partly, Incorrect with what is off), optional and left
