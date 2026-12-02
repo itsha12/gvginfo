@@ -272,6 +272,10 @@ energy, degen, execution; the last section says where every ruling no other page
   is one line, team, runner and time, with no price or verdict, and it is built as a decision later (R-937); a cap
   there is a put-down followed by a flag at a spawn with no pickup between, a flag only dropped there is no cap
   (R-931). *Not built yet* (round 2, 3.8 of `docs/opus/execution-round2-draft.md`).
+- A cap of the stand the replay records with no player (141 of 8,787; mostly both runners arriving together in the
+  opening) is given to the one team with a flag carrier at the stand, else to the team that takes the boost 120 s
+  on or holds the stand at the next named cap; one that still has no team stops the run (R-969). *Not built:* with
+  round 2's Phase B.
 - What a call at the opening is judged on (R-596): flag advantage and kills first; then, to a smaller extent, the
   boosts and the chance of winning at 5:00 and 8:00; and the NPCs lost to a split. That teams do different things
   on what they see shows a decision is made; whether it is the right one is read from the data, each call from the
