@@ -61,14 +61,12 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    words (a split's title without "sent against"; the opening's "waits back for the next flag", no "caps over
    it"); the five reports exported again, run 46916006658 (to be read). **For Report:** the category before a
    card's title and "In other matches" in his form (the page composes both). **For Reading:** the opening's two
-   rewordings at their root (`story.py`, `jobs.py`). Next: R-967's exchange read; R-962's form; the times and
-   examples once the price is switched.
+   rewordings at their root (`story.py`, `jobs.py`). Next: R-967's read; R-962's form; the times after the switch.
 4. **Opus:** at the checkpoint the grid's count and a first ledger (R-958); 3.8's specification.
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
-- Sentences: the split's players said without their team; "1 of Crew's split of 3 is defended by ..."; item 1
-  applied to the flag cards too ("who waits back from 0:04"); "caps over it" dropped from every opening.
+- Sentences: "1 of Crew's split of 3 is defended by ..."; "waits back" on the flag cards too; no "caps over it" in any opening.
 - The fifth set (notes 45): the blend's weight is one figure for the whole match, on a grid of 0.01; the sets' names;
   "as it is" is not fitted again; the blend is also read against the wide set shrunk by the same weight.
 - The fifth run's reading: "keeps narrow's last two minutes" is read on the figures as well as the ranges, so
