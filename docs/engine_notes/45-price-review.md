@@ -1,7 +1,7 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
 State on 2 December 2026, after the audit. Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
-`cache.py` (the win model's table gains fifteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
+`cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
 - `python3 model.py checks --price "<name>=<series file>" [--price ...] [--tables <folder>] [--exact] [--json <out>]`: every price given goes
@@ -130,6 +130,21 @@ again in even games (strength gap under 100) to tell a fault of the input from a
   side, momentum: not built; `opus-unpriced` measures each against the win model first. Morale is already capped by player (+10, -60) before
   it is summed. Footmen are in as footmen lost (alive reads backwards: an untouched footman is not in a replay). A leaver, the home guild: dropped by him.
 
+**From the Opus measurement of what the win model does not price** (`docs/opus/unpriced-actions.md`, branch `claude/opus-unpriced-1338c1`;
+like readings by stage, price band, fight and start strength)
+- Its largest, the weaker team still level from minute 10 (+12.2, +6.7 to +17.4; 236 matches), is fault 1 from the other side. Its main fight in
+  the enemy's base (+1.9), in the own base (-2.1) and by the own res shrine (-1.8) are `fight in a base`; pit NPCs priced too low in the first
+  ten minutes (archers +2.3, knights +1.3) are `NPCs by the clock`.
+- Candidates built from it: `a health lead` (`health_diff`, the living players' mean health, with players alive: +4.6, +2.9 to +6.3, at the
+  same numbers alive); `a carrier near the stand` (`carrier_near_diff`: +1.1, the price late by 0.6); the lowest monk's energy
+  (`monk_energy_low_diff`, in `the monks' energy`).
+- Not built: hexes on the enemy monks (+3.5), enchantments up (+2.6), a monk knocked down (+1.7) or interrupted (+1.1): each is read from a
+  gvg.report field that is first to be checked against the raw record (R-707). The health lead by hall (+11 on Meditation, Jade and Nomad's,
+  none on Imperial and Weeping Stone): after the run says what the health lead is worth. Meditation's Fireballs (+9.2 from +0.2, 65 matches)
+  and Druid's vine seed (-3.7, 98 matches): weak, and neither is read by the engine yet.
+- It finds death penalty on a monk not clear (-1.6, -3.2 to +0.2) and one player at 45+ no different at equal totals (0.0); fault 9's clear
+  slice is 33 matches of a team already 30 to 60 behind. `death penalty by player` stays for the run to say; it is the weakest of the nine.
+
 **Tested and not a fault** (no candidate, or a cheap one for the record)
 - A dead monk against any other dead player (R-965): one down and he is a monk -1.8 (-4.1 to +0.3), not a monk -0.3. Not shown; `a dead
   monk` (`monks_alive_diff`) is built so the run can say.
@@ -145,7 +160,7 @@ again in even games (strength gap under 100) to tell a fault of the input from a
 - The res skills left to a team (R-965): no record of them is kept; a boost recharges a Resurrection Signet, which `boost_gain` does not read.
 
 ## The candidates (built, not fitted)
-Fifteen columns in every table (`features.PRICE_CANDIDATES`, kept apart from the learning report's one-at-a-time candidates) and twenty
+Eighteen columns in every table (`features.PRICE_CANDIDATES`, kept apart from the learning report's one-at-a-time candidates) and twenty-two
 variants (`model.VARIANTS`), each in the place of the input it replaces, its corrections and chosen pairs carried over. The first five:
 1. `as it is`: the win model fitted the same way, the line the others are set against. `rows after 28:00 cut`: its rows from 28:00 left
    out of training (the replay runs on with a whole team read as dead).
@@ -170,7 +185,7 @@ of the first five and of the audit, rows after 28:00 cut; not the finer curves).
   path on 60 and 80 matches with the stored tables for the variants that need no new column (as it is, the two of strength, held in its
   base, a full pit, NPCs by the clock). No result is read from those.
 - To run them (a checkpoint, GitHub): the prepare job of a Train batch on `reading-price` (the tables are built again: the measurement
-  key changed), then `model.py candidates /tmp/cand --price "the stand-in=<the series on winmodel-series>"`. 200 fits (20 variants, 10
+  key changed), then `model.py candidates /tmp/cand --price "the stand-in=<the series on winmodel-series>"`. 220 fits (22 variants, 10
   groups each), where the first list was 70: `--only "<name>,<name>"` runs a part. It needs a workflow (the Background lane's).
 - What the run is read for: each candidate's held-out log loss against `as it is` and the stand-in, and whether its own check is mended
   (the four new checks beside the twelve). Kept: what beats `as it is` clear of nought, or mends its check without losing; then one fit of

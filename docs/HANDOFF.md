@@ -26,8 +26,8 @@ He has put off items 1 to 3 (1 December). Items 4 and 5 are from the audit of th
   https://gvg.report/report/51683de9-4096-5833-ad4a-56a69c4759e4#map. (a) Yes: the weight of strength falls as the
   clock runs and the field speaks, the starting level stays as it is, and a report names the field as the reason,
   never strength (recommended; built as two candidates); (b) no: strength stays one constant and the fault stays.
-- **5. The run of the candidates, now 20 for 7 (200 fits for 70; its machine time is not measured).** The audit
-  added thirteen (notes 45, "The audit"). (a) All 20 in one run, then the price is switched once (recommended);
+- **5. The run of the candidates, now 22 for 7 (220 fits for 70; its machine time is not measured).** The audit
+  added fifteen (notes 45, "The audit"). (a) All 22 in one run, then the price is switched once (recommended);
   (b) the six largest first (strength twice, the tiebreak, the monks' energy, the boost's gain, all together).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
@@ -39,8 +39,8 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 - **The price review (R-946, R-963 to R-968; notes `docs/engine_notes/45-price-review.md`), on `reading-price`:**
   the audit is done. Nine faults (strength at full weight when the field says otherwise; the tiebreak in the last
   minute; the monks' energy missing; a boost by what it adds; a team held in its base; counts that flicker; step
-  curves; a full pit; death penalty on one player), each with a candidate built and tested as code only: 15 new columns of the win model's
-  table, 20 variants (`model.py candidates`), 4 new checks (`model.py checks`). No fit of record; no play moved.
+  curves; a full pit; death penalty on one player), each with a candidate built and tested as code only: 18 new columns of the win model's
+  table, 22 variants (`model.py candidates`), 4 new checks (`model.py checks`). No fit of record; no play moved.
   As it stands the win model beats the stand-in held out (log loss 0.3487 against 0.3604).
 - R-969: a cap with no player is given a team, built with round 2's Phase B.
 - `round2-reading` (engine a0dad23; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0 and 1. 323 Classic
@@ -69,7 +69,7 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 ## For Opus (Fable never edits `docs/OPUS.md`)
 - **A workflow for the candidates' run:** from a chosen branch, the Train batch's prepare job (tables, fight state;
   no batch added, nothing committed), then `python3 model.py candidates /tmp/cand --price "the stand-in=<file>"`
-  (the series on `winmodel-series`), `--only` as an input; output and `/tmp/cand` kept as an artifact. 200 fits.
+  (the series on `winmodel-series`), `--only` as an input; output and `/tmp/cand` kept as an artifact. 220 fits.
 - If `down_usual_diff_s` is kept: `features.py time-down` before the tables at each Train batch. R-958.
 
 ## Cautions
