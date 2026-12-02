@@ -1126,7 +1126,7 @@ _BASE = dict(_THIRD)["the tiebreak reached"]
 _A = dict(_AUDIT); _V = {"morale in two": {"as": {"morale_diff": _NEW["morale_diff"]}}, "usual time down": {"as": {"down_diff_s": _NEW["down_diff_s"]}},
                          "fight in a base": {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}}
 _S3 = dict(_SET3)
-_FOURTH = tuple((n, _on(_BASE, v)) for n, v in (
+_SET4 = (
     ("an enemy dead with no res left", {"add": ["no_res_dead_diff"]}),
     ("NPCs killed late", {"add": ["npcs_late_diff"]}),
     ("the Bodyguard killed", {"add": ["bodyguard_since_diff"]}),
@@ -1148,7 +1148,16 @@ _FOURTH = tuple((n, _on(_BASE, v)) for n, v in (
     ("fight in a base on the base", _V["fight in a base"]),
     ("morale in two on the base", _V["morale in two"]),
     ("the base fitted steadier", {"settings": {"outer_bags": 8}}),
-))
+)
+_FOURTH = tuple((n, _on(_BASE, v)) for n, v in _SET4)
+# The fifth set (2026-12-02, R-980; the last run): three combinations of the inputs that cost nothing alone, each on the base, and the widest blended
+# with the stand-in. `blend`: the candidate's mirrored chance and the named price's, averaged in log odds; the weight for each of the 10 groups of
+# matches is chosen on the other nine (`_blend`), so the blended chance is held out as the candidate's own is. The base is refitted as the line.
+_S4 = dict(_SET4)
+_NARROW = _on(_BASE, _S4["the tiebreak on aggressiveness"], _S3["a boost that cannot be stopped"])
+_MID = _on(_NARROW, _S4["the main fight on the enemy half"], _A["counts smoothed"], _S4["NPCs killed late"], _S4["aggressiveness and the Lord's health"])
+_WIDE = _on(_MID, _S4["an enemy dead with no res left"], _A["a dead monk"])
+_FIFTH = (("the narrow set", _NARROW), ("the mid set", _MID), ("the wide set", _WIDE), ("the wide set blended with the stand-in", dict(_WIDE, blend="the stand-in")))
 VARIANTS = (
     ("as it is", {}),
     ("rows after 28:00 cut", {"cut": True}),
@@ -1157,7 +1166,7 @@ VARIANTS = (
     ("fight state smoothed", {"as": {"fight_state": _NEW["fight_state"]}}),
     ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
     ("the first five together", _FIVE),
-) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH
+) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH + _FIFTH
 
 
 def _variant_setup(spec, corr, steady):
@@ -1187,6 +1196,39 @@ def _variant_fold(job):
         m, use = _fit(pd.DataFrame(Xtr, columns=cols), pd.Series(ytr), corr, n_tr)
         return 100 * _predict(m, use, pd.DataFrame(Xte, columns=cols))
     finally: _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = None, False, None, None
+
+
+BLEND_STEP = 0.01            # the blend's weight is looked for on this grid, 0 (the candidate alone) to 1 (the other price alone)
+def _blend(cal, other, mk, team, mt, mw, fold):
+    """A candidate's chance blended with another price's (R-980). Both are read mirrored first (the two teams' chances of one reading made to add to
+    100), then averaged in log odds: (1 - w) of the candidate's and w of the other's. For each group of matches w is the one with the least log
+    loss on the readings of the other nine (every 15 s to 28:00, a winner known, both prices there; the loss as the held-out test counts it), so no
+    match's own result chose its weight. Where the other price has no reading the candidate's mirrored chance stands. Returns the chances and
+    {group: weight}."""
+    rows = collections.defaultdict(dict)
+    for i in range(len(mk)): rows[int(mk[i])].setdefault(team[i], {})[int(mt[i])] = i
+    a, b = np.full(len(mk), np.nan), np.full(len(mk), np.nan)
+    for k, d in rows.items():
+        if len(d) != 2: raise ValueError(f"match {k} of the blend holds {len(d)} teams, not two (R-460)")
+        (_, A), (_, B) = sorted(d.items())
+        ts = sorted(set(A) & set(B)); ia, ib = [A[t] for t in ts], [B[t] for t in ts]
+        a[ia], a[ib] = mirrored(cal[ia], cal[ib])
+        b[ia], b[ib] = mirrored(other[ia], other[ib])
+    la, lb = (np.log(np.clip(x, 0.01, 99.99) / (100 - np.clip(x, 0.01, 99.99))) for x in (a, b))
+    ok = np.isfinite(la) & np.isfinite(lb) & (mw >= 0) & (mt % TRAIN_STEP == 0) & (mt < END_S)
+    if not ok.any(): raise ValueError("the blend has no reading that both prices hold (R-460)")
+    grid = np.round(np.arange(0, 1 + BLEND_STEP / 2, BLEND_STEP), 4)
+    def loss(w, m):
+        q = np.clip(1 / (1 + np.exp(-((1 - w) * la[m] + w * lb[m]))), 0.02, 0.98)
+        return float(-np.mean(mw[m] * np.log(q) + (1 - mw[m]) * np.log(1 - q)))
+    out, weights = np.where(np.isfinite(a), a, cal), {}
+    for f in sorted(set(fold.tolist())):
+        tr = ok & (fold != f)
+        w = float(grid[int(np.argmin([loss(w, tr) for w in grid]))]) if tr.any() else 0.0
+        weights[int(f)] = w
+        te = (fold == f) & np.isfinite(la) & np.isfinite(lb)
+        out[te] = 100 / (1 + np.exp(-((1 - w) * la[te] + w * lb[te])))
+    return out, weights
 
 
 def candidates(out, tables=None, only=None, first=None, prices=None):
@@ -1239,12 +1281,23 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
             b = min(max(e for e, edge in enumerate(CAL_EDGES[:-1]) if raw[i] >= edge), len(CAL_EDGES) - 2)
             c = cells[(band, b)]; c["n"] += 1; c["raw"] += raw[i]; c["won"] += int(mw[i]) * 100; c["matches"].add(int(mk[i]))
         bands = _cal_bands(cells)
+        cal = np.array([float(calibrated(float(raw[i]), mt[i] / 60, bands)) for i in range(len(mk))])
+        weights = None
+        if spec.get("blend"):                        # blended with another price given beside it (the stand-in): R-980
+            src = spec["blend"]
+            if src not in (prices or {}): raise ValueError(f"'{name}' is blended with '{src}', and no such price was given (--price \"{src}=<file>\"; R-460)")
+            O, other = load_series(prices[src]), np.full(len(mk), np.nan)
+            for i in range(len(mk)):
+                v = (O.get(ids[mk[i]]) or {}).get(meta[i][1]); j = int(mt[i]) // STEP_S
+                if v is not None and j < len(v) and v[j] is not None: other[i] = v[j]
+            cal, weights = _blend(cal, other, mk, [m[1] for m in meta], mt, mw, fold)
+            print(f"blended: {name}: the weight of {src} by group left out {weights}; {int(np.isfinite(other).sum()):,} of {len(mk):,} readings hold it")
         ms = collections.defaultdict(lambda: collections.defaultdict(dict))
-        for i in range(len(mk)): ms[ids[mk[i]]][meta[i][1]][int(mt[i])] = round(float(calibrated(float(raw[i]), mt[i] / 60, bands)), 2)
+        for i in range(len(mk)): ms[ids[mk[i]]][meta[i][1]][int(mt[i])] = round(float(cal[i]), 2)
         path = os.path.join(out, name.replace(" ", "_").replace(":", "") + ".json.gz")
         with gzip.open(path, "wt") as fh:
             json.dump({"about": f"The win model's candidate '{name}' (model.py candidates): its held-out chance of winning (%, calibrated by minute from its own held-out "
-                       "chances), each team, every 5 s from 0:00.", "step": STEP_S, "variant": spec, "inputs": cols, "pairs": pairs, "trained": len(ids),
+                       "chances), each team, every 5 s from 0:00.", "step": STEP_S, "variant": spec, "inputs": cols, "pairs": pairs, "trained": len(ids), **({"blend": {"with": spec["blend"], "weights": weights}} if weights else {}),
                        "matches": {r: {tm: [S[t] for t in sorted(S)] for tm, S in d.items()} for r, d in ms.items()}}, fh, separators=(",", ":"))
         series[("the win model, " if name != "as it is" else "the win model ") + name] = path
         print(f"written: {path}")
