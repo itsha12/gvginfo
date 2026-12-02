@@ -148,10 +148,12 @@ export async function renderReport(view, [rid] = []) {
     if (mo.no_second) out.push(`<span class="muted">${esc(mo.no_second)}</span>`);
     return out.join("");
   };
-  const deathsIn = (list) => {
+  // the card's own team first, as its result lines are
+  const deathsIn = (list, first = A.tag) => {
     if (!list.length) return "";
     const n = (t) => list.filter((i) => r.deaths[i].team === t).length;
-    return `<details class="rp-win-d"><summary>Deaths in this window: ${esc(A.tag)} ${n(A.tag)}, ${esc(B.tag)} ${n(B.tag)}</summary>
+    const [t1, t2] = first === B.tag ? [B.tag, A.tag] : [A.tag, B.tag];
+    return `<details class="rp-win-d"><summary>Deaths in this window: ${esc(t1)} ${n(t1)}, ${esc(t2)} ${n(t2)}</summary>
       <ul class="rp-deaths">${list.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul></details>`;
   };
   const OTHERS = "In other matches";
@@ -173,14 +175,14 @@ export async function renderReport(view, [rid] = []) {
         <dt>Result, 180 s on</dt><dd><ul class="rp-res">
           ${mo.result.map((x) => `<li>${esc(colon(x))}</li>`).join("")}
           ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
-          ${mo.deaths_n && !sameDeaths ? `<li>Deaths in window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
+          ${mo.deaths_n && !sameDeaths ? `<li>Deaths in this window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
           ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
         <dt>Flag situation</dt><dd>${/^Run again/.test(mo.stand) || !stand ? "" : esc(stand) + " "}${esc(mo.flags)}.</dd>
         <dt>Main fight</dt><dd>${esc(mo.fight)} (${esc(mo.fight_up)})${mo.places.length ? "<br>" + mo.places.map(esc).join("<br>") : ""}</dd>
         <dt>Morale</dt><dd>${esc(mo.team)} ${pc(mo.morale[mo.team])}; ${esc(mo.foe)} ${pc(mo.morale[mo.foe])}</dd>
         ${tv ? R3 : ""}
       </dl>
-      ${shown ? deathsIn(mo.deaths) : ""}
+      ${shown ? deathsIn(mo.deaths, mo.team) : ""}
       ${dmk(fid(mo), mo.event)}
     </details></article>`;
   };
@@ -231,14 +233,19 @@ export async function renderReport(view, [rid] = []) {
     const o = a.kind === "opening" ? null : spot(a);
     const ch = a.chance, aft = a.swing == null ? null : Math.round((ch.before + a.swing) * 10) / 10;
     const sim = a.kind === "split" ? similar(a) : null;
+    // the result's deaths line goes when the folded list below gives the same counts (less repetition, his point of 2 December)
+    const dn = (L(a, "followed").match(/deaths: (\S+) (\d+), (\S+) (\d+)/) || []).slice(1);
+    const sameDeaths = withDeaths && a.deaths.length > 0 && dn.length === 4
+      && [[dn[0], +dn[1]], [dn[2], +dn[3]]].every(([t, k]) => a.deaths.filter((i) => r.deaths[i].team === t).length === k);
     const dl = [];
     const chanceRow = () => ["Win chance", aft == null ? "not read" : `${esc(a.team)} ${Math.round(ch.before)}% to ${Math.round(aft)}% (${wp(a.swing)})${tv ? ` <span class="muted">at ${clock(a.t)}, then 180 s on</span>` : ""}${ch.at_0 != null ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`];
     const fightRow = (extra = []) => ["Main fight", `${esc(o.fight)}${[...o.places, ...extra].map((x) => "<br>" + esc(colon(cap(x)))).join("")}`];
-    const resultRow = (more = []) => ["Result, 180 s on", `<ul class="rp-res">${[...results(a).map(colon), ...more].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`];
+    const resultRow = (more = []) => ["Result, 180 s on", `<ul class="rp-res">${[...results(a).map(colon).filter((x) => !(sameDeaths && /^Deaths: /.test(x))), ...more].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`];
     if (a.kind === "split") {
       // no flag situation and no base res on a split; the trade folded into the result, its two halves said as on the split and elsewhere
-      const tr = L(a, "trade").match(/on the split (.*?); away from it (.*?)(?:, the flag lead moves|\.?$)/);
-      const trade = tr ? [`On the split: ${tr[1].replace(/ and loses /, ", loses ")}`, `Elsewhere: ${tr[2].replace(/ and /, ", ")}`] : L(a, "trade") ? [after(L(a, "trade")).replace(/\.$/, "")] : [];
+      // "Elsewhere" ends at the flag lead, the match's end or the boosts, all three in the result already; each team's losses said in full
+      const tr = L(a, "trade").match(/on the split (.*?); away from it (.*?)(?:, the flag lead moves|, the match ends|, boosts|\.?$)/);
+      const trade = tr ? [`On the split: ${tr[1].replace(/ and loses /, ", loses ")}`, `Elsewhere: ${tr[2].replace(/^(\S+) loses (.*?) and (\S+) (?!loses )/, "$1 loses $2; $3 loses ")}`] : L(a, "trade") ? [after(L(a, "trade")).replace(/\.$/, "")] : [];
       dl.push(["Decision", `<b>${esc(after(L(a, "answer")))}</b>`]);
       dl.push(["The split", esc(after(L(a, "split")))]);
       dl.push(chanceRow());
@@ -277,7 +284,7 @@ export async function renderReport(view, [rid] = []) {
         <b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b> ${a.swing == null ? "" : `<span class="muted">${esc(a.team)} ${wp(a.swing)}</span>`}</header></summary>
       ${a.kind === "opening" ? openingLead(L(a, "head")) : `<p class="rp-lead">${esc(L(a, "head"))}</p>`}
       <dl class="rp-dl">${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${tv && a.kind !== "opening" ? R3 : ""}</dl>
-      ${withDeaths && dz.length ? deathsIn(dz) : ""}
+      ${withDeaths && dz.length ? deathsIn(dz, a.kind === "opening" ? A.tag : a.team) : ""}
       ${alts}
       ${dmk(aid(a), a.lines[0][1])}
     </details></article>`;

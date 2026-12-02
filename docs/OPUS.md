@@ -64,6 +64,10 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   "On the split" and "Elsewhere"), then the details (flag situation, pit, morale, main fight). An answer row only on a
   push. No base res row on a card. The opening: each team on its own line, the chance at 0:00 and 1:00. A window's
   deaths folded, counts in the title. The five round 1 reports exported again with Sentences' f762917a (run 46787884693).
+  Less repetition (2 December, report-clearer-2): an account's "Deaths:" result line goes when the folded window gives
+  the same counts (as on flag cards); the folded title names the card's team first; "Elsewhere" says each team's losses
+  in full and stops before the match's end and boosts (both in the result already). His 13 points checked on the five
+  live reports: all of the page's share done; the words of "is defended by" and "X flagging on Y" are Sentences'.
 - Marking (`assets/js/pages/report-marks.js`, his formats, 2026-11-30): a decision (a flag moment, each Other moments
   line) is graded as on the Game review (Classic, Visible, Weak, No decision, Repeat; then Correct, Partly, Incorrect
   with what is off); a death as on the Execution view (Correct, Partly, Incorrect with what is off), optional and left
