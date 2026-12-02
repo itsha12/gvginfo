@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, morning (Fable, Sentences lane): a defended split in his form (points 10 and 12 of his 13)
+- His point 10, as he wrote it: "Mes/A is defended by Crew's Ritualist." `cases.py` `_answer_words`, words only (no play, figure or reading changed): the split's players are the subject, as when undefended; a defender is always said with his team. Before: "20 s in, Crew's 8 Monk is defending MBP's split (Ritualist, Hammer)."; after: "20 s in, Ritualist and Hammer are defended by Crew's 8 Monk."
+- Where not all of the split is there: "1 of Crew's split of 3 is defended by One's Dervish, Hammer and 8 Monk". A collapse and the whole team's turn keep their words.
+- His point 12 ("Crew flagging on Mes/A") was already in a split's spot sentence (55d9fa44) and in the live reports; the page shows no flag situation on a split's card (6b81032b). Two runs of the five reports are said without the runner ("MBP flagging", "Book flagging"): no flag play tells that run, so its runner is not in the plays (the Reading lane's to give).
+- `round2-sentences` 141f69af (notes 22). The five round 1 reports exported again with it: run 46900682161. Of his nine marked cards on MBP v Crew, five (the splits) already ask to be marked again since the 2 December rewording of their first line; this change rewords the Decision row of four of them and flags none anew (a mark is tied to a card's first line).
+- Nothing that reads the win chance was touched (the price is being switched, R-981): Time X, Time Y and the worked examples wait.
+
 ## 2026-12-02, mid-morning (Fable, Reading lane): the fifth run read (run 46888539663, the last); the rule picks the wide set
 - Five candidates on the same 111,246 readings; the base 0.3448 again (0.3461 to 26:00, 0.2614 in the last two minutes); notes 45, "The fifth run".
 - Narrow 0.3449 | 0.3464 | 0.2458; mid 0.3443 | 0.3459 | 0.2411; wide 0.3445 | 0.3461 | 0.2411; wide blended with the stand-in 0.3422 | 0.3437 | 0.2477 (the stand-in's weight 0.23 to 0.35).

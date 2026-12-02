@@ -52,12 +52,16 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    the run before (how many move is said first).
 2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2): 2, 3, 12, 13b, 4, 5, 13a, 7, 8, 10
    with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk cap's second (R-970).
-3. **Sentences (`round2-sentences`):** a flag call read at the end of its exchange (R-967); like spots level at
-   the start (notes 45); R-962's form; Time X, Time Y and the examples again once the price is switched.
+3. **Sentences (`round2-sentences` 141f69af):** his points 10 and 12 are in the words ("Mes/A is defended by
+   Crew's Ritualist."; "Crew flagging on Mes/A"); the five reports exported again, run 46900682161 (to be read).
+   Next: a flag call read at the end of its exchange (R-967); like spots level at the start (notes 45); R-962's
+   form; Time X, Time Y and the examples again once the price is switched.
 4. **Opus:** at the checkpoint the grid's count and a first ledger (R-958); 3.8's specification.
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
+- Sentences, point 10: the split's players are said without their team ("Ranger is defended by BcS's 8 Monk"), a
+  defender always with his; where not all of the split is there, "1 of Crew's split of 3 is defended by ...".
 - The fifth set (notes 45): the blend's weight is one figure for the whole match, on a grid of 0.01; the sets' names;
   "as it is" is not fitted again; the blend is also read against the wide set shrunk by the same weight.
 - The fifth run's reading: "keeps narrow's last two minutes" is read on the figures as well as the ranges, so
