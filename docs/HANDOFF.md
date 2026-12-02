@@ -46,13 +46,13 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    then 12, 13b, 4, 5, 13a, 7, 8, 10 with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk
    cap's second (R-970). **For Sentences and Report:** the main-fight rows are in `flag_cost[rid].even` with
    `main`: true, `splits`, `ids` (notes 44, step 2); `execution.say_even` says them.
-3. **Sentences (`round2-sentences` 9e666a7b):** his changes from MBP v Crew and his words on the two lines he
-   could not read are in the words (a split off their ground says which: "already over (it ended at 9:20)" or not
-   across); the five reports exported again, run 46919039794 (to be read). **For Report:** the unseen-matches
-   check comes off the card (his word) and is said once at the foot for each kind: a split's last line, `foot`
-   (`L(a, "foot")`: "A split of one player: checked on matches the engine had not seen: holds as advice."); flag
-   cards carry none yet. **For Reading:** the opening's two rewordings at their root (`story.py`, `jobs.py`).
-   Next: R-967's read; R-962's form; the times after the switch.
+3. **Sentences (`round2-sentences` 43be880a; notes 22):** Time X, Time Y and eight worked examples read on the
+   wide set's series and sent to the coordinator for him (five questions: the time each kind is read at; Time Y
+   of a death; where a stopped runner's exchange ends; each example's form; like spots that do not stand round
+   the spot). `cases.py example` draws an example's facts. **For Report:** the unseen-matches check off the card,
+   said once at the foot (a split's `foot` line); flag cards carry none yet. **For Reading:** the opening's two
+   rewordings (`story.py`, `jobs.py`); the result at the exact second an exchange ends. Next, after his word on
+   the examples: R-962's form in the sentences; like spots level at the start.
 4. **Opus:** at the checkpoint the grid's count and a first ledger (R-958); 3.8's specification.
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
