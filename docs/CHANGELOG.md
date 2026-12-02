@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, late night (Fable, Reading lane): R-989, the five broken-clock matches out; round 2's step 13b
+- R-989 filed ("(a) Leave them out"): `data/model/clock_games.json`, `common.clock_games`; `replay_index` and `counts` take the five out of every pool and batch. Counted matches 1,012 to 1,007 (five fewer in the fits at round 2's checkpoint). DEFINITIONS.
+- Step 13b on `round2-reading` ae7b4202 (`execution.death_after`, `say_after`): each death's `after`: raised, lay dead to the base res (at the match's own second), to the end, or not recorded; the resurrections stopped on him and by whom. 1,511 deaths of the development set: base res 769 (middle 40.5 s dead), raised 402, to the end 337, not recorded 3 (named at the end of a run).
+- Checks, both changes: development set 82 matches, 6,936 plays, none changed; 323 Classic rows pass; the review key's other counts the same. Notes 44 round 2.
+- HANDOFF rewritten under its limit; the older "Decided by Claude" lines stand in the handoff of main ade047f9 and in notes 44, 45 and 22.
+
 ## 2026-12-02, night (Fable, Reading lane): round 2's step 12, the base res at the match's own second
 - `round2-reading` f8f99f40 (`execution.res_offset`; R-907, R-940): each match's offset from its own base res (the returns with no resurrection skill, two or more agreeing, more than half), read by every reading of the base res through `GameState.next_res`, `res_marks`, `res_phase`. 25 of 1,015 matches lie off the mark, all early, by 3 to 12 s, each borne out by gvg.report's recorded length.
 - Found: a player dead when the Lord dies is stood up at the end of the match; about 150 such returns were counted as base res by round 1's count of 47 matches. Six matches hold no one base res; five of them have a broken clock (put to him, HANDOFF item 5).

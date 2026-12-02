@@ -311,7 +311,8 @@ energy, degen, execution; the last section says where every ruling no other page
   *As built:* held in is the main team on its own ground no further out than its doors with the enemy's main team on
   that ground; a break-out is half the living players, four at least, out past the doors where being held in ends.
 - Which games count: from 1 September 2026, and never a game in which a team fields a henchman (R-476, R-477); a team
-  of seven with no henchman counts. A draft number moves only on a fresh game's evidence and a GvG reason (R-480).
+  of seven with no henchman counts. Nor the five matches whose clock cannot be trusted (R-989: the recorded length far
+  short of the Lord's death, the base res drifting; `data/model/clock_games.json`). A draft number moves only on a fresh game's evidence and a GvG reason (R-480).
 - A flag run's job counts only deaths at the main fight: deaths out on a split, and deaths defending an enemy
   split, are the split's own (R-466, R-443, R-499).
   Staying against a run is also met when their flag does not get in (R-468). The flag decision is told once, from the
