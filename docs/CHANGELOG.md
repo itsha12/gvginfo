@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane): round 2's step 13a on `round2-reading` f612fead
+- `execution.snare_chances`, `say_snare`, `execution.py snares <id>`: a snare ready and unused, for the team holding it, on a pusher of the runner and on a defender at a collapse (`flag_cost[rid].snares`; `round2_lists.json` group 7). A fault where none was begun on the target in the whole span and he got away (the flag in; the split player alive).
+- Development set: 451 rows in 64 matches (push 159 used, 25 faults, 16 context; collapse 168 used, 40 faults, 43 context). No play differs (6,936), no other record differs, 323 Classic rows pass.
+- Found (R-707, not mended): the effects record names no caster for a Cripple under Harrier's Grasp and writes Caltrops' Cripple with no kind; `landed` is "not recorded" for 240 of 474 uses, and a Caltrops Cripple is not read as slowed by `flag_saves` or `escapes`. Notes 44, step 13a.
+
 ## 2026-12-02, evening (Opus, documents only): R-947's ten largest no-fault moments looked at
 - `docs/opus/r947-moments.md`: six real (One v Team 22:30, Dz v hook 8:32, One v cope 26:33, Book v Fun 6:12, DMG v chic 20:26, NwAy v Men 8:30), four faults of the price (the res and a boost priced only when they land; Book v Fun 1:53, RACK v OG 6:04, MBP v Dz 5:14, cope v Fun 1:05), none of the match end; the price also misses a Lord being killed until he dies.
 

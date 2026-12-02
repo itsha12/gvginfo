@@ -16,7 +16,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   15:06 to 15:23 (https://gvg.report/report/2bd43b13-b0d7-5fe4-ab0c-32897209152f#map), BcS v hook 17:09
   (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map); with them Reading's two questions: is a
   frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
-  NPCs" (no cut-off set)?
+  NPCs" (no cut-off set)? Step 13a, a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-995 (R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
@@ -30,7 +30,7 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 ## State (2026-12-02; rulings to R-995, SO THE NEXT RULING IS R-996)
 - **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play
   moved) is in `round2-reading`; its series, mirrored: `winmodel-series` 120da00. Nothing but documents is on main.
-- **`round2-reading` (48719f28; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12 and 13b,
+- **`round2-reading` (f612fead; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12, 13a and 13b,
   R-947's check (`execution.py gap`: faults account for 8% of the spread of the gaps, 26% of the shortfall has no
   fault found; three largest no-fault moments a kind, to be looked at before he is shown them), instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
   development set is 82 matches, 6,936 plays; no step moved a play. Counted: 1,007 (the fits lose R-989's five at
@@ -40,7 +40,7 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 
 ## Next
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
-   `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check is done; next 13a, then 7, 8, 10 with 9 (after Opus's 3.8, `docs/opus/spec-3.8-vine-obelisk.md`, checked), 6, 11, then the checkpoint (R-991:
+   `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check and 13a are done (13a found: the record names no Cripple from Caltrops or Harrier's Grasp, to be checked and taken in before the checkpoint, notes 44); next 7, 8, 10 with 9 (after Opus's 3.8, `docs/opus/spec-3.8-vine-obelisk.md`, checked), 6, 11, then the checkpoint (R-991:
    the rest of 13 is round 3's); R-969; R-970. **Before 7, 8, 6 and 11:** read Opus's groundwork, `docs/opus/groundwork-round2.md`
    (each item's data checks and specification, marked done or open, with the commit it was checked against); check
    it against the data and the code, then build on it (R-994: no Wounding Strike in tier 1; R-995: step 6 Dervishes only).
@@ -49,7 +49,7 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
    30 s, a death's chance 20 s on (R-985), the opening's two rewordings. **Wanted from Sentences:** `usual_lines`
    records with `window` and `foe`, and `cases.py usual` over every match (R-947's check at the checkpoint).
 2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
-   `deaths[i].after`, `escapes`, `split_targets`, each said by its `execution.say_*`.
+   `deaths[i].after`, `escapes`, `split_targets`, `snares` (13a; not its `landed` for Caltrops and Harrier's Grasp), each said by its `execution.say_*`.
 3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`), on the series of `winmodel-series`:** done: the price the default, the win chance line, and (fcb5cfb7) R-993's wording,
    the gate, the records for R-947's check, a split's like-spots line at 60 s. Left: the account's parts (need each reading's contributions in the series); R-982's point 4 (base res timing in the held-in-base, numbers, death and base
    res lines; 10 and 11 are in); then, movable to round 3 (R-916), the Lord push with aggressiveness (R-917: from the hex and the condition, Opus's groundwork A) and spikes saved. **For Report from Sentences:** take `lines.usual` in
@@ -75,8 +75,7 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 - Sentences, the times of the kinds he did not name (R-984): fall back after kills, up, 90 s; a push on their
   flagger 60 s; a trade with a split 60 s; with a runner away or players on the way, the answers as after kills (pit
   60 s, footmen 90 s, NPCs 60 s, a backup flag 60 s); up at the main fight, send more on our split 60 s, collapse or
-  pull a defender back on theirs 60 s; "stay and kill" and "stay and fight" at the time of the best other answer. The chance counts three times a variable (R-988). Two answers "stand apart" where their 90% ranges
-  do not touch; "about the usual" inside the usual's range.
+  pull a defender back on theirs 60 s; "stay and kill" and "stay and fight" at the time of the best other answer. The chance counts three times a variable (R-988). Two answers "stand apart" where their 90% ranges do not touch; "about the usual" inside the usual's range.
 - Sentences' wordings and the price's choices: notes 22 and 45; the handoffs of main ade047f9 and 8171ecc.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
