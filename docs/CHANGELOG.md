@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, dawn (Fable, Reading lane): the fourth run read (run 46814275927); three combinations proposed
+- Twenty-one inputs each alone on the base (the four with the tiebreak reached, 0.3448 again); notes 45, "The fourth run".
+- No single input beats the base clear of nought. Cost nothing: the main fight on the enemy half, counts smoothed, the clock in two-minute steps, a boost that cannot be stopped, NPCs killed late, aggressiveness and the Lord's health. The tiebreak on aggressiveness gains in the last two minutes (0.2477 for 0.2614, clear).
+- Level: an enemy dead with no res left (a hair worse late), a dead monk, the base fitted steadier. Cost: positioning, the fight state before, fight in a base, morale in two; worse late: the Bodyguard killed, usual time down, NPCs by the clock.
+- The blending look on its series: the inputs neither add to each other nor cost; the stand-in's blend gain (+0.0027) is not taken by its two inputs.
+- Proposed for a last fit: a narrow, a wide and a widest combination with the base as the line. No price switched, no play moved.
+
 ## 2026-12-02, before dawn (Fable, Reading lane): the blending look; the fourth set built (R-979); run 46814275927 started
 - The blending look on the three runs' held-out series (no fit): no candidate adds to the four with the tiebreak reached; the stand-in does (+0.0028 at a weight of 0.2, clear; +0.0081 at 18:00 to 26:00). It reads gvg.report's aggressiveness (what decides 28:00, R-634) and Lord health; the win model read neither.
 - R-979 filed: more inputs where they do not cost, each alone on the base first; his definition of an enemy killed with no res left.

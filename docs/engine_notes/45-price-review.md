@@ -1,6 +1,6 @@
 # 45. The price review (R-946, R-963, R-964): the logic pass, the checks of both prices, the audit, the candidates
 
-State on 2 December 2026, with the fourth set's run started (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
+State on 2 December 2026, after the fourth set's run (its section near the end). Stored data only: no play moved. Engine files changed on `reading-price`: `model.py`, `features.py`,
 `cache.py` (the win model's table gains eighteen columns; nothing a play is built from). Read with DEFINITIONS, "Similar cases" (the price).
 
 ## The commands (the checks are one command now)
@@ -443,7 +443,7 @@ tenth; the gain is paired by match (* = clear of nought). A scratch script outsi
   Left out, with why: strength learned from the match (hurts), pinned in its base and the fight state before (hurt a hair, blend nil), the first
   run's inputs (blend at the averaging line).
 
-## The fourth set (R-979, 2 December): built, tested as code, run 46814275927 started
+## The fourth set (R-979, 2 December): built, tested as code, run 46814275927 read (the next section)
 His go after the blending look: each candidate **alone** on the base (the four together with the tiebreak reached, refitted in the same run as
 `the tiebreak reached`). Eleven columns more (42 in `features.PRICE_CANDIDATES`) and 21 variants (`model._FOURTH`; 55 in all). No play moved.
 
@@ -470,6 +470,53 @@ His go after the blending look: each candidate **alone** on the base (the four t
 - The run: 46814275927 (ref `reading-price` 68e808c; 23 candidates, 230 fits): as it is, the tiebreak reached (the line), the 21.
 - Decided by Claude: the Bodyguard's seconds to 120; "late" for NPCs from 20:00; the main fight within 2,500; a res used when its target is up in
   12 s; the tiebreak on aggressiveness added; the best single candidate is not fitted steadier in this run (one pass).
+
+## The fourth run (run 46814275927, 2 December; success; artifact `price-candidates`)
+Twenty-three candidates, mirrored, the same 111,246 readings of 1,009 matches. The base (the four together with the tiebreak reached) came back the
+same as in the third run (0.3448). Gains are over the base, paired by match (* = clear of nought); a scratch script on the artifact's series, no fit.
+
+| Each alone on the base | Whole | To 26:00 | 26 to 28 | Over the base, whole | Over the base, 26 to 28 | Verdict |
+|---|---|---|---|---|---|---|
+| The stand-in | 0.3604 | 0.3608 | 0.3328 | -0.0156* | -0.0713* | |
+| As it is | 0.3481 | 0.3489 | 0.2989 | -0.0033 | -0.0375 | |
+| **The base** | 0.3448 | 0.3461 | 0.2614 | | | |
+| The main fight on the enemy half | 0.3446 | 0.3459 | 0.2606 | +0.0002 (-0.0005 to +0.0010) | +0.0008 | Costs nothing |
+| Counts smoothed | 0.3446 | 0.3459 | 0.2625 | +0.0002 (-0.0001 to +0.0005) | -0.0011 | Costs nothing |
+| **The tiebreak on aggressiveness** | 0.3447 | 0.3462 | **0.2477** | +0.0001 (-0.0003 to +0.0005) | **+0.0138 (+0.0034 to +0.0274)*** | Gains late, costs nothing |
+| The clock in two-minute steps | 0.3447 | 0.3460 | 0.2609 | +0.0001* | +0.0005 | Costs nothing |
+| A boost that cannot be stopped | 0.3447 | 0.3460 | 0.2611 | +0.0001 | +0.0003 | Its check mended (+0.8 for +2.1); costs nothing |
+| NPCs killed late | 0.3447 | 0.3461 | 0.2574 | +0.0001 (-0.0005 to +0.0006) | +0.0040 (-0.0040 to +0.0126) | Costs nothing |
+| Aggressiveness and the Lord's health | 0.3448 | 0.3461 | 0.2571 | 0.0000 (-0.0010 to +0.0011) | +0.0043 (-0.0032 to +0.0132) | Costs nothing; best at 18 to 24 (0.3806 for 0.3835) |
+| An enemy dead with no res left | 0.3448 | 0.3461 | 0.2635 | 0.0000 | -0.0021* | Level; a hair worse late |
+| The base fitted steadier | 0.3449 | 0.3462 | 0.2617 | -0.0001 | -0.0003 | Nothing |
+| A dead monk | 0.3449 | 0.3462 | 0.2611 | -0.0001 | +0.0003 | Nothing |
+| The Bodyguard killed | 0.3449 | 0.3462 | 0.2644 | -0.0001 | -0.0030* | Worse late |
+| Usual time down | 0.3449 | 0.3462 | 0.2632 | -0.0001 | -0.0017* | Worse late |
+| The boost's gain; a full pit; a monk killed | 0.3450 | 0.3462 to 0.3463 | 0.2611 to 0.2629 | -0.0002 | nil | Nothing |
+| NPCs by the clock | 0.3450 | 0.3462 | 0.2702 | -0.0002 | -0.0088* | Worse late |
+| A damage lead | 0.3451 | 0.3464 | 0.2614 | -0.0003 | 0.0000 | Nothing (the health lead holds it) |
+| The fight state before; fight in a base | 0.3452 | 0.3465 | 0.2621, 0.2631 | -0.0004* | nil | Cost, clear |
+| Morale in two | 0.3455 | 0.3467 | 0.2649 | -0.0007 | -0.0035 | Cost |
+| Positioning | 0.3455 | 0.3468 | 0.2612 | -0.0007* | nil | Cost, clear (as the Opus measurement found: nothing there) |
+
+- **No single input beats the base clear of nought on the whole test**; seven cost nothing, and one gains where it was built to: the tiebreak on
+  aggressiveness, in the last two minutes (0.2477, the best any price has had). A lead of 1,000+ from 27:00: said 94.4, won 97.6 (+3.2 for the base's
+  +4.9); with fewer players alive said 89.3, won 92.4 (+3.1 for +7.8). Its cost is the base's, a little more: more players out at the end said 19.6, wins 15.4.
+- His no res left: level on the whole test and a hair worse in the last two minutes; a quick res's check does not move (a death taken back +2.5 then
+  +1.5). The reading holds only what the observer saw of bars (72% whole).
+- **The blending look on this run's series** (each blended with the base, the weight chosen on nine groups and scored on the tenth): nothing adds on
+  the whole test (the best +0.0001); the tiebreak on aggressiveness adds in the last two minutes (+0.0093*); the stand-in still adds (+0.0027, -0.0000
+  to +0.0053), and `aggressiveness and the Lord's health` as inputs does not take that gain (so the stand-in's gain is its calm, not those two inputs).
+  Stacked on top of each other (candidates and weights chosen on nine groups, scored on the tenth): -0.0005 after one, -0.0008 after six, none clear;
+  with the stand-in allowed +0.0027 after it and no more after. So the inputs neither add to each other nor cost: a combination is for his wish to
+  have the variables in, not for score. Overlaps of the changes are all under 0.4 but fight in a base with the boost's gain (0.60).
+- **The combinations proposed for a last fit** (one run, the base again as the line; 40 fits):
+  1. *The narrow one:* the base with the tiebreak on aggressiveness, the clock in two-minute steps and a boost that cannot be stopped.
+  2. *The wide one (his "more variables"):* (1) with the main fight on the enemy half, NPCs killed late, aggressiveness and the Lord's health, and
+     the counts smoothed. Every part cost nothing alone.
+  3. *The widest:* (2) with an enemy dead with no res left and a dead monk (level alone; his own two).
+  The rule for the switch, set before the run: the widest that is not worse than the base clear of nought, whole and to 26:00, and keeps the last two
+  minutes of (1). Twice now changes fitted together scored worse than apart, so the run decides, not the sum of the singles.
 
 ## What follows
 1. His word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
