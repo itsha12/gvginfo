@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
+- His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
+- His word, (b): the "Tested on unseen matches" line comes off the card and is said once at the report's foot for each kind of moment. A split's `lines` end with `foot`, the sentence for its size: "A split of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not advice." The page places it (Report); `tested` stays.
+- `cases.py`, words only. `round2-sentences` 9e666a7b (notes 22). The five reports exported again: run 46919039794, queued behind Report's 46918173719. No card's first line changes, so none of his marks is flagged anew.
+
 ## 2026-12-02, midday (Fable, Sentences lane): his changes from MBP v Crew in the words; the defender form his word
 - His word: the defender form stands ("Mes/A is defended by Crew's Ritualist"); notes 22 records it in place of 56cc50b2's note.
 - `cases.py`, words only (no play, figure or reading changed). The opening: "Mes/A waits back for the next flag" (was "waits back at the flag spawn for the next flag"); the last sentence ends "MBP caps first at 0:20." (was "...; Crew caps over it at 9:05."). Done where `opening_account` prints the description; its root is the Reading lane's (`story.py`, `jobs.py`). The flag cards' "who waits back at his flag spawn from" the same.

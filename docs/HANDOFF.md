@@ -29,11 +29,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   flag figures unused (R-967).
 - **4. The team report: his 13 points (2 December; in full in main ed3dc5b's handoff, not yet a ruling: Reading
   files them, amending R-954)**, built by Report and Sentences; he marks the rest once they are on the site.
-- **5. Two lines on a split's card he could not read (his changes from MBP v Crew), not built until he says:**
-  (i) "Tested on unseen matches ...": a short line, "Checked on matches the engine had not seen: holds as advice"
-  or "not proven: a description, not advice" (recommended), or off the card, said once at the report's foot.
-  (ii) "(over, or not there yet)": none of the split stands on the enemy's side at that second. Say which: "20 s
-  in, MBP's split is already over (it ended at 9:20)" or "none of MBP's split has crossed yet" (recommended).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
 
 ## How to read this
@@ -57,16 +52,19 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    the run before (how many move is said first).
 2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2): 2, 3, 12, 13b, 4, 5, 13a, 7, 8, 10
    with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk cap's second (R-970).
-3. **Sentences (`round2-sentences` 66440a1a):** his defender form and his changes from MBP v Crew are in the
-   words (a split's title without "sent against"; the opening's "waits back for the next flag", no "caps over
-   it"); the five reports exported again, run 46916006658 (to be read). **For Report:** the category before a
-   card's title and "In other matches" in his form (the page composes both). **For Reading:** the opening's two
-   rewordings at their root (`story.py`, `jobs.py`). Next: R-967's read; R-962's form; the times after the switch.
+3. **Sentences (`round2-sentences` 9e666a7b):** his changes from MBP v Crew and his words on the two lines he
+   could not read are in the words (a split off their ground says which: "already over (it ended at 9:20)" or not
+   across); the five reports exported again, run 46919039794 (to be read). **For Report:** the unseen-matches
+   check comes off the card (his word) and is said once at the foot for each kind: a split's last line, `foot`
+   (`L(a, "foot")`: "A split of one player: checked on matches the engine had not seen: holds as advice."); flag
+   cards carry none yet. **For Reading:** the opening's two rewordings at their root (`story.py`, `jobs.py`).
+   Next: R-967's read; R-962's form; the times after the switch.
 4. **Opus:** at the checkpoint the grid's count and a first ledger (R-958); 3.8's specification.
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
 - Sentences: "1 of Crew's split of 3 is defended by ..."; "waits back" on the flag cards too; no "caps over it" in any opening.
+  A split still out but off their ground at the read is said "none of MBP's split is on Crew's side at that second".
 - The fifth set (notes 45): the blend's weight is one figure for the whole match, on a grid of 0.01; the sets' names;
   "as it is" is not fitted again; the blend is also read against the wide set shrunk by the same weight.
 - The fifth run's reading: "keeps narrow's last two minutes" is read on the figures as well as the ranges, so
