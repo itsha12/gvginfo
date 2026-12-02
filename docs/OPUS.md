@@ -58,6 +58,12 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
 - The page: `#/report/<match id>` (`assets/js/pages/report.js`), opened from Recent matches and a guild's results;
   one file a counted match on the `reports` branch, made by `tools/report/export.py` after a full run. The clean view
   prints the PDF. The spec: the Docs artifact "GvG Info: match report spec".
+- His points of 2 December (a clearer report, two rounds), on main: a card reads the situation (lead), Decision (the only
+  bold), the split, Win chance, "In other matches" (the team's own answer's average in similar spots, the best answer when
+  another, and in plain words whether the gap is real; the held-out test said shortly), Result (a split's trade folded in as
+  "On the split" and "Elsewhere"), then the details (flag situation, pit, morale, main fight). An answer row only on a
+  push. No base res row on a card. The opening: each team on its own line, the chance at 0:00 and 1:00. A window's
+  deaths folded, counts in the title. The five round 1 reports exported again with Sentences' f762917a (run 46787884693).
 - Marking (`assets/js/pages/report-marks.js`, his formats, 2026-11-30): a decision (a flag moment, each Other moments
   line) is graded as on the Game review (Classic, Visible, Weak, No decision, Repeat; then Correct, Partly, Incorrect
   with what is off); a death as on the Execution view (Correct, Partly, Incorrect with what is off), optional and left

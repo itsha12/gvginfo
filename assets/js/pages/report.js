@@ -93,48 +93,99 @@ export async function renderReport(view, [rid] = []) {
   };
 
   const alt = (o) => { const x = o.replace(/ \(([^)]*)\)/, " [$1]"); return x.charAt(0).toUpperCase() + x.slice(1); };
-  const verdict = (v) => {
-    let m = v.match(/^no clear difference \(([-\d.]+)(?: win points)?, ([^)]*)\)/);
-    if (m) return `No clear difference (${m[1]} WP; ${m[2]})`;
-    m = v.match(/^the data favours (.*?) by ([\d.]+) win points \(([^)]*)\)/);
-    return m ? `The data favours ${alt(m[1]).charAt(0).toLowerCase() + alt(m[1]).slice(1)} by ${m[2]} WP (${m[3]})` : v;
+  // his points of 2 December (two rounds): the situation in the lead, then what the team did (Decision; the split), then its win chance, then what
+  // other teams got in like spots, then the result, then the details that bore on the call (flag situation, pit, morale, main fight). Only the
+  // decision bold; an answer row only where the other team answers (a push). No base res row on a card. Colons after a result's label.
+  // The deaths of the window folded, their counts in the title.
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const low = (x) => x.charAt(0).toLowerCase() + x.slice(1);
+  const colon = (x) => x.replace(/^(Deaths|NPCs lost|Boosts|Flag lead change|Dead) (?=[^:])/, "$1: ");
+  const ALTS = (txt) => txt.split("; ").map((x) => x.match(/^(.*) ([-+][\d.]+) \((\d+) cases\)$/)).filter(Boolean).map((x) => [x[1], x[2], x[3]]);
+  const nm = (x) => x.replace(/ \(([^)]*)\)/, ", $1");            // an answer's name in a sentence: "holding off, no runner out at 15 s"
+  const best = (alts) => alts.reduce((b, x) => (b == null || parseFloat(x[1]) > parseFloat(b[1]) ? x : b), null);
+  // the engine's verdict on the team's answer, in plain words: "6.8 win points under the best answer (+1.9 to +11.8), against what the data favours"
+  const plain = (judge, isBest, team) => {
+    const m = (judge || "").match(/^(?:([\d.]+) win points under the best answer \(([-+\d.]+) to ([-+\d.]+)\), )?(.*?)\.?$/);
+    if (!m || !m[4]) return "";
+    const [, gap, lo, hi, word] = m;
+    if (/^the answer the data favours/.test(word)) return `${team}'s answer was the best, by a clear margin.`;
+    if (/^against what the data favours/.test(word)) return `Clearly worse than the best${gap ? `: ${gap} WP under it (somewhere between ${lo} and ${hi})` : ""}.`;
+    if (/^no clear difference/.test(word)) return isBest ? "Best on average, but not by a margin the number of cases can confirm."
+      : `Too close to call${gap ? `: ${gap} WP under the best, but the likely gap runs from ${lo} to ${hi}, which takes in no difference at all` : ": the averages are too near each other, for the cases there are, to say one answer was better"}.`;
+    if (/^too few/.test(word)) return "Too few teams answered that way to say.";
+    return cap(word) + ".";
   };
+  // what other teams got in like spots (his point 5): the team's own answer's average change in win chance, the best answer when it is another,
+  // and whether the gap is real
+  const others = (team, mineKey, alts, judge) => {
+    const own = mineKey ? alts.find((x) => x[0] === mineKey || x[0].startsWith(mineKey)) : null, b = best(alts);
+    const li = [];
+    if (own) li.push(`Teams that answered as ${esc(team)} did (${esc(nm(own[0]))}): <b>${esc(own[1])} WP</b> on average (${own[2]} cases)`);
+    if (b && b !== own) li.push(`The best answer, ${esc(nm(b[0]))}: ${esc(b[1])} WP (${b[2]} cases)`);
+    const p = plain(judge, own && own === b, team);
+    if (p) li.push(esc(p));
+    return li;
+  };
+  // a flag card's answer, as the similar spots name it, from the last sentence of the card's similar-spots line ("MBP held off: ...")
+  const flagMine = (txt, team) => {
+    const i = txt.lastIndexOf(`${team} `), s = i < 0 ? "" : txt.slice(i + team.length + 1);
+    const m = s.match(/^(held off|had a runner out|[^:.]*double run[^:.]*)(?:: (.*?))?\.?$/);
+    if (!m) return null;
+    return { key: m[1] === "held off" ? "holding off" : m[1] === "had a runner out" ? "a runner out" : "a double run", judge: m[2] || "" };
+  };
+  const flagOthers = (mo) => {
+    const out = [];
+    if (mo.alts.length) {
+      const f = flagMine(mo.lines[4], mo.team);
+      out.push(`<ul class="rp-res">${others(mo.team, f && f.key, mo.alts, f ? f.judge : "").map((x) => `<li>${x}</li>`).join("")}</ul>`);
+    } else out.push(`<span class="muted">${esc(mo.lines[4].replace(/^Similar spots: /, "").replace(new RegExp(` ${mo.team} (held off|had a runner out)\\.$`), ""))}</span>`);
+    if (mo.second) {
+      const m = mo.second.match(/^Second look, (.*?), 180 s on, [^:]*: (.*?): (?:the data favours .*?\)|no clear difference \([^)]*\))[^.]*\. (.*)$/);
+      const f = m && flagMine(m[3], mo.team), alts = m ? ALTS(m[2]) : [];
+      out.push(m && alts.length ? `<span class="muted">Second look, ${esc(m[1])}:</span><ul class="rp-res">${others(mo.team, f && f.key, alts, f ? f.judge : "").map((x) => `<li>${x}</li>`).join("")}</ul>` : `<span class="muted">${esc(mo.second)}</span>`);
+    }
+    if (mo.no_second) out.push(`<span class="muted">${esc(mo.no_second)}</span>`);
+    return out.join("");
+  };
+  const deathsIn = (list) => {
+    if (!list.length) return "";
+    const n = (t) => list.filter((i) => r.deaths[i].team === t).length;
+    return `<details class="rp-win-d"><summary>Deaths in this window: ${esc(A.tag)} ${n(A.tag)}, ${esc(B.tag)} ${n(B.tag)}</summary>
+      <ul class="rp-deaths">${list.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul></details>`;
+  };
+  const OTHERS = "In other matches";
   const card = (mo, n, open = true, withDeaths = true) => {
     const lead1 = mo.lead_change == null ? null : +(mo.lead0 + mo.lead_change).toFixed(2);
     const leadTxt = (v) => (Math.abs(v) < 0.005 ? "level" : `${v > 0 ? mo.team : mo.foe} +${Math.abs(v).toFixed(2)}`);
     const stand = mo.stand.replace(/, boost in (\d+) s\./, ". Boost in $1 s.");
+    const shown = withDeaths && mo.deaths.length;
+    // the window's deaths line goes when the folded list below gives the same counts
+    const sameDeaths = shown && mo.deaths_n && [[mo.deaths_n[0], mo.deaths_n[1]], [mo.deaths_n[2], mo.deaths_n[3]]].every(([t, k]) => mo.deaths.filter((i) => r.deaths[i].team === t).length === k);
     return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}"><details class="rp-card-d"${open ? " open" : ""}>
       <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
         <b>${clock(mo.t)} · Flag: ${esc(mo.scenario)} · ${esc(mo.team)} decides</b> <span class="muted">${esc(mo.team)} ${wp(mo.swing)}</span></header></summary>
       <p class="rp-lead">${esc(mo.event)}</p>
       <dl class="rp-dl">
+        <dt>Decision</dt><dd><b>${esc(mo.decision)}</b></dd>
+        <dt>Win chance</dt><dd>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})${tv ? ` <span class="muted">at ${clock(mo.t)}, then 180 s on</span>` : ""}${mo.began != null ? ` <span class="muted">(${mo.began}% at 0:00)</span>` : ""}</dd>
+        <dt>${OTHERS}</dt><dd>${flagOthers(mo)}</dd>
+        <dt>Result, 180 s on</dt><dd><ul class="rp-res">
+          ${mo.result.map((x) => `<li>${esc(colon(x))}</li>`).join("")}
+          ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
+          ${mo.deaths_n && !sameDeaths ? `<li>Deaths in window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
+          ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
         <dt>Flag situation</dt><dd>${/^Run again/.test(mo.stand) || !stand ? "" : esc(stand) + " "}${esc(mo.flags)}.</dd>
         <dt>Main fight</dt><dd>${esc(mo.fight)} (${esc(mo.fight_up)})${mo.places.length ? "<br>" + mo.places.map(esc).join("<br>") : ""}</dd>
         <dt>Morale</dt><dd>${esc(mo.team)} ${pc(mo.morale[mo.team])}; ${esc(mo.foe)} ${pc(mo.morale[mo.foe])}</dd>
-        ${mo.base_res != null ? `<dt>Base res</dt><dd>in ${mo.base_res} s</dd>` : ""}
-        <dt>Decision</dt><dd><b>${esc(mo.decision)}</b></dd>
-        <dt>Result, 180 s on</dt><dd><ul class="rp-res">
-          ${mo.result.map((x) => `<li>${esc(x)}</li>`).join("")}
-          ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
-          ${mo.deaths_n ? `<li>Deaths in window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
-          ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
-        <dt>Win chance</dt><dd><b>${esc(mo.team)} ${mo.chance[0]}% to ${mo.chance[1]}% (${wp(mo.chance[2])})</b>${tv ? ` <span class="muted">at ${clock(mo.t)}, then 180 s on</span>` : ""}${mo.began != null ? ` <span class="muted">(${mo.began}% at 0:00)</span>` : ""}</dd>
         ${tv ? R3 : ""}
       </dl>
-      ${mo.no_second ? `<p class="muted small">${esc(mo.no_second)}</p>` : ""}
-      ${mo.second ? `<p class="muted small">${esc(mo.second)}${mo.verdict_second ? ` <b>Second look: ${esc(mo.verdict_second)}.</b>` : ""}</p>` : ""}
-      ${withDeaths && mo.deaths.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${mo.deaths.filter((i) => r.deaths[i].with == null).map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
-      ${mo.alts.length ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4>
-        <p>${esc(mo.alt_head.replace(/^180 s on, /, "180 s on "))}:</p>
-        <ul class="rp-res">${mo.alts.map(([o, v, k]) => `<li>${esc(alt(o))} ${esc(v)} WP (${k} cases)</li>`).join("")}
-          ${mo.alt_verdict ? `<li><b>${esc(verdict(mo.alt_verdict))}</b></li>` : ""}
-          ${mo.verdict ? `<li>${esc(mo.team)}'s answer: <b>${esc(mo.verdict)}</b>.</li>` : ""}</ul></div>` : `<p class="muted small">${esc(mo.lines[4])}</p>`}
+      ${shown ? deathsIn(mo.deaths) : ""}
       ${dmk(fid(mo), mo.event)}
     </details></article>`;
   };
 
   // an account (cases.accounts, round 1) laid out as a flag card is (his word, 2026-11-30): the spot taken apart into the card's rows, the answer as
-  // the decision, what followed as the result 180 s on, the similar spots as the alternatives. The engine's words are kept; only their order moves.
+  // the decision, what followed as the result 180 s on, the similar spots as what other teams got. The engine's words are kept; only their order moves.
   const L = (a, k) => (a.lines.find(([x]) => x === k) || [])[1] || "";
   const after = (txt) => txt.replace(/^[^:]*?: /, "");                 // a line without its lead-in ("The answer: ...")
   const morale = (txt) => txt.replace(/^morale \(the eight summed\) /, "").replace(/no death penalty or boost/g, "0%").replace(/ ([-+]\d+)(?=,|$)/g, " $1%").replace(", ", "; ");
@@ -148,7 +199,7 @@ export async function renderReport(view, [rid] = []) {
       else if (/^base res in (\d+) s/.test(p)) o.res = +p.match(/^base res in (\d+) s/)[1];
       else if (/'s pit: /.test(p)) o.pit = p;
       else if (/chance of winning/.test(p)) continue;
-      else if (/holds the stand|flags|flag run|stand is empty|level/.test(p)) o.flag.push(p.charAt(0).toUpperCase() + p.slice(1));
+      else if (/holds the stand|flags|flagging|flag run|stand is empty|level/.test(p)) o.flag.push(p.charAt(0).toUpperCase() + p.slice(1));
       else o.other.push(p);
     }
     return o;
@@ -156,51 +207,76 @@ export async function renderReport(view, [rid] = []) {
   const results = (a) => after(L(a, "followed")).replace(/\.$/, "").split("; ").filter((x) => !/chance of winning/.test(x)).map((x) => x.charAt(0).toUpperCase() + x.slice(1));
   const similar = (a) => {
     const t = L(a, "similar"); if (!t) return null;
-    const m = t.match(/^Similar spots \(([^)]*)\), (.*?): (.*?): (the data favours .*?|no clear difference.*?)(?: over the next best)?\. (\w+) answered with "([^"]+)": (.*?)\.?$/);
+    const m = t.match(/^Similar spots \(([^)]*)\), (.*?): (.*?): (the data favours .*?|no clear difference.*?)(?: over the next best| between the two best answers)?\. (\w+) answered with "([^"]+)"(?:: (.*?))?\.?$/);
     if (!m) return { raw: t };
-    return { what: m[1], head: m[2], alts: m[3].split("; ").map((x) => x.match(/^(.*) ([-+][\d.]+) \((\d+) cases\)$/)).filter(Boolean).map((x) => [x[1], x[2], x[3]]),
-      verdict: m[4], who: m[5], answer: m[6], word: m[7] };
+    return { what: m[1], head: m[2], alts: ALTS(m[3]), verdict: m[4], who: m[5], answer: m[6], word: m[7] || "" };
   };
+  // the held-out test of a split's similar spots, said shortly (it says whether they are advice or a reading, which every verdict shown must)
+  const tested = (txt) => txt.replace(/^On unseen matches, for (.*?): teams whose answer matched clear advice against those whose answer did not, ([-+\d.]+) win points \(([^)]*)\); /,
+    "Tested on unseen matches ($1): teams that followed clear advice did $2 WP better ($3); ");
   const acctHead = (a) => a.kind === "split" ? `${esc(a.by)} splits (${a.size}) · ${esc(a.team)} answers`
     : a.kind === "push flagger" ? `${esc(a.team)} decides` : `${esc(A.tag)} v ${esc(B.tag)}`;
+  // the opening's lead (his point of 2 December): no "The opening.", each team on its own line, then who caps first
+  const openingLead = (txt) => {
+    const s = txt.replace(/^The opening\. /, "");
+    const [t1, t2] = s.startsWith(`${B.tag}: `) ? [B.tag, A.tag] : [A.tag, B.tag];
+    const i2 = s.indexOf(`. ${t2}: `), i3 = i2 < 0 ? -1 : s.indexOf(". ", i2 + 2);
+    if (!s.startsWith(`${t1}: `) || i2 < 0) return `<p class="rp-lead">${esc(s)}</p>`;
+    const line = (x) => `<p class="rp-lead">${esc(x)}</p>`;
+    return line(s.slice(0, i2 + 1)) + line(i3 < 0 ? s.slice(i2 + 2) : s.slice(i2 + 2, i3 + 1)) + (i3 < 0 ? "" : line(s.slice(i3 + 2)));
+  };
   const acctCard = (a, n, open = true, withDeaths = true) => {
     const col = a.kind === "opening" ? MOMENT : C[a.team];
     const o = a.kind === "opening" ? null : spot(a);
     const ch = a.chance, aft = a.swing == null ? null : Math.round((ch.before + a.swing) * 10) / 10;
     const sim = a.kind === "split" ? similar(a) : null;
     const dl = [];
-    if (o) {
-      dl.push(["Flag situation", `${[...o.flag, ...o.other].map(esc).join("; ")}.`]);
-      dl.push(["Main fight", `${esc(o.fight)}${o.places.length ? "<br>" + o.places.map(esc).join("<br>") : ""}`]);
-      if (o.morale) dl.push(["Morale", esc(o.morale)]);
-      if (o.res != null) dl.push(["Base res", `in ${o.res} s`]);
-      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
-    }
+    const chanceRow = () => ["Win chance", aft == null ? "not read" : `${esc(a.team)} ${Math.round(ch.before)}% to ${Math.round(aft)}% (${wp(a.swing)})${tv ? ` <span class="muted">at ${clock(a.t)}, then 180 s on</span>` : ""}${ch.at_0 != null ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`];
+    const fightRow = (extra = []) => ["Main fight", `${esc(o.fight)}${[...o.places, ...extra].map((x) => "<br>" + esc(colon(cap(x)))).join("")}`];
+    const resultRow = (more = []) => ["Result, 180 s on", `<ul class="rp-res">${[...results(a).map(colon), ...more].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`];
     if (a.kind === "split") {
+      // no flag situation and no base res on a split; the trade folded into the result, its two halves said as on the split and elsewhere
+      const tr = L(a, "trade").match(/on the split (.*?); away from it (.*?)(?:, the flag lead moves|\.?$)/);
+      const trade = tr ? [`On the split: ${tr[1].replace(/ and loses /, ", loses ")}`, `Elsewhere: ${tr[2].replace(/ and /, ", ")}`] : L(a, "trade") ? [after(L(a, "trade")).replace(/\.$/, "")] : [];
       dl.push(["Decision", `<b>${esc(after(L(a, "answer")))}</b>`]);
       dl.push(["The split", esc(after(L(a, "split")))]);
-      if (L(a, "trade")) dl.push(["Trade, 180 s on", esc(after(L(a, "trade")))]);
+      dl.push(chanceRow());
+      dl.push([OTHERS, sim && sim.alts ? `<ul class="rp-res">${others(a.team, sim.answer, sim.alts, sim.word).map((x) => `<li>${x}</li>`).join("")}</ul>${L(a, "tested") ? `<span class="muted small">${esc(tested(L(a, "tested")))}</span>` : ""}`
+        : sim ? `<span class="muted">${esc(cap(sim.raw.replace(/^Similar spots: /, "")))}</span>` : `<span class="muted">not read</span>`]);
+      dl.push(resultRow(trade));
+      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
+      if (o.morale) dl.push(["Morale", esc(o.morale)]);
+      dl.push(fightRow(o.other));
     } else if (a.kind === "push flagger") {
       dl.push(["Decision", `<b>${esc(a.by)} pushes ${esc(foe(a.by))}'s flagger (${esc(a.flagger)}, ${esc(a.flagger_was || "carrying")}) with ${a.pushers.length} (${a.pushers.map(esc).join(", ")})</b>`]);
-      dl.push([`${esc(foe(a.by))}'s answer`, a.helped && a.helped.length ? `sends help (${a.helped.map(esc).join(", ")})` : "no help sent"]);
+      dl.push([`${esc(foe(a.by))}'s answer`, a.helped && a.helped.length ? `Sends help (${a.helped.map(esc).join(", ")})` : "No help sent"]);
+      dl.push(chanceRow());
+      dl.push([OTHERS, `<span class="muted">Not read yet for a push on a flagger.</span>`]);
       dl.push(["The flag", esc(after(L(a, "flag")))]);
+      dl.push(resultRow());
+      dl.push(["Flag situation", `${[...o.flag, ...o.other].map((x) => esc(colon(cap(x)))).join(". ")}.`]);
+      dl.push(fightRow());
+      if (o.morale) dl.push(["Morale", esc(o.morale)]);
+      if (o.pit) dl.push(["Pit", esc(o.pit.replace(/^\w+'s pit: /, ""))]);
     } else {
-      dl.push(["What stood after", `<ul class="rp-res">${L(a, "stood").replace(/^What stood after it\. /, "").replace(/\.$/, "").split(/\. (?=At \d)/).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
+      // the opening: the chance at 0:00 and at 1:00 only (1:00 from the record's chance.after["60"] once exported so, else the report's series)
+      const m = L(a, "chance").match(/^(\S+)'s chance of winning: ([\d.]+)% at 0:00/);
+      const of = (tag, v) => (tag === A.tag ? v : 100 - v);
+      const s60 = ch && ch.after && ch.after["60"] != null ? ch.after["60"] : (() => { const v = (r.series.find(([t, x]) => t === 60 && x != null) || [])[1]; return v == null || !m ? null : of(m[1], v); })();
+      const v0 = ch && ch.before != null ? ch.before : r.start_chance != null && m ? of(m[1], r.start_chance) : null;
+      if (m && s60 != null && v0 != null) {
+        const d = Math.round((s60 - v0) * 10) / 10;
+        dl.push(["Win chance", `${esc(m[1])}'s chance of winning: ${m[2]}% at 0:00 (teams' strength and flag lead the hall gives), ${Math.round(s60)}% at 1:00 (${d > 0 ? "+" : ""}${d.toFixed(1)})`]);
+      } else dl.push(["Win chance", esc(L(a, "chance"))]);
     }
-    if (o) dl.push(["Result, 180 s on", `<ul class="rp-res">${results(a).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`]);
-    dl.push(["Win chance", a.kind === "opening" ? esc(L(a, "chance")) : aft == null ? "not read" : `<b>${esc(a.team)} ${Math.round(ch.before)}% to ${Math.round(aft)}% (${wp(a.swing)})</b>${tv ? ` <span class="muted">at ${clock(a.t)}, then 180 s on</span>` : ""}${ch.at_0 != null ? ` <span class="muted">(${Math.round(ch.at_0)}% at 0:00)</span>` : ""}`]);
-    const dz = a.deaths.filter((i) => r.deaths[i].with == null);
-    const alts = sim && sim.alts ? `<div class="rp-alt"><h4>Alternatives (similar spots)</h4><p>${esc(sim.head)} (${esc(sim.what)}):</p>
-        <ul class="rp-res">${sim.alts.map(([x, v, k]) => `<li>${esc(alt(x))} ${esc(v)} WP (${k} cases)</li>`).join("")}<li><b>${esc(verdict(sim.verdict))}</b></li>
-        <li>${esc(sim.who)}'s answer, "${esc(sim.answer)}": <b>${esc(sim.word)}</b>.</li></ul>${L(a, "tested") ? `<p class="muted small">${esc(L(a, "tested"))}</p>` : ""}</div>`
-      : sim ? `<p class="muted small">${esc(sim.raw)}</p>`
-      : a.kind === "push flagger" ? `<p class="muted small">No similar spots are read for a push on a flagger yet.</p>` : "";
+    const dz = a.deaths;
+    const alts = "";
     return `<article class="rp-card" id="rp-a-${a.t}-${esc(a.by || a.team)}" style="border-left-color:${col}"><details class="rp-card-d"${open ? " open" : ""}>
       <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
         <b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b> ${a.swing == null ? "" : `<span class="muted">${esc(a.team)} ${wp(a.swing)}</span>`}</header></summary>
-      <p class="rp-lead">${esc(L(a, "head"))}</p>
+      ${a.kind === "opening" ? openingLead(L(a, "head")) : `<p class="rp-lead">${esc(L(a, "head"))}</p>`}
       <dl class="rp-dl">${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${tv && a.kind !== "opening" ? R3 : ""}</dl>
-      ${withDeaths && dz.length ? `<h4>Deaths in this window</h4><ul class="rp-deaths">${dz.map((i) => death(r.deaths[i], i)).join("")}</ul>` : ""}
+      ${withDeaths && dz.length ? deathsIn(dz) : ""}
       ${alts}
       ${dmk(aid(a), a.lines[0][1])}
     </details></article>`;
@@ -408,8 +484,8 @@ export async function renderReport(view, [rid] = []) {
     <div id="rp-mk-head"></div>
     <div class="rp-top">
     <div class="rp-metrics">
-      <div><span class="muted">Initial Win Chance</span><b>${r.start_chance != null ? `${esc(A.tag)} ${Math.round(r.start_chance)}% · ${esc(B.tag)} ${Math.round(chanceOf(B.tag, r.start_chance))}%` : "not read"}</b></div>
-      <div><span class="muted">Deaths</span><b>${esc(A.tag)} ${A.deaths} · ${esc(B.tag)} ${B.deaths}</b></div></div>
+      <div><span class="muted">Initial Win Chance:</span><b>${r.start_chance != null ? `${esc(A.tag)} ${Math.round(r.start_chance)}% · ${esc(B.tag)} ${Math.round(chanceOf(B.tag, r.start_chance))}%` : "not read"}</b></div>
+      <div><span class="muted">Deaths:</span><b>${esc(A.tag)} ${A.deaths} · ${esc(B.tag)} ${B.deaths}</b></div></div>
     <div class="rp-teams">${lineup(A)}${lineup(B)}</div>
     <div class="rp-cols"><div>
       <h3 class="rp-h">${esc(A.tag)}'s Win Chance</h3>
@@ -433,8 +509,10 @@ export async function renderReport(view, [rid] = []) {
   view.querySelector("#rp-key").addEventListener("click", (e) => {
     const a = e.target.closest("[data-cy]"), g = e.target.closest("[data-go-to]");
     if (a) { e.preventDefault(); document.getElementById(`tr-cy-${a.dataset.cy}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    if (g) { e.preventDefault(); const el = document.getElementById(g.dataset.goTo); if (el) { el.querySelector("details")?.setAttribute("open", ""); el.scrollIntoView({ behavior: "smooth", block: "center" }); } }
+    if (g) { e.preventDefault(); const el = document.getElementById(g.dataset.goTo); if (el) { openTo(el); el.scrollIntoView({ behavior: "smooth", block: "center" }); } }
   });
+  // open a moment or death and every fold it sits in (a death of a key moment is folded in its window, point 8)
+  function openTo(el) { el.querySelector("details")?.setAttribute("open", ""); for (let p = el.parentElement?.closest("details"); p; p = p.parentElement?.closest("details")) p.open = true; }
   view.querySelector("#rp-print").onclick = () => window.print();
   // frozen: in the clean view nothing opens or closes, and the chart and map do not jump to a moment
   view.addEventListener("click", (e) => {
@@ -443,7 +521,7 @@ export async function renderReport(view, [rid] = []) {
   view.addEventListener("click", (e) => {
     const g = e.target.closest(".rp-go"); if (!g) return;
     const el = document.getElementById(g.dataset.go); if (!el) return;
-    el.querySelector("details")?.setAttribute("open", "");
+    openTo(el);
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("rp-flash"); void el.offsetWidth; el.classList.add("rp-flash");
   });

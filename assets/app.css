@@ -549,3 +549,5 @@ body.rp-clean .rp-lone-d > summary h3::after, body.rp-clean .rp-rest { display: 
 .rp-ptr { font-size: .85rem; margin: .4rem 0; }
 .tr-col .rp-rest { margin: 1rem 0; }
 .tr-col .rp-h { font-size: 1rem; margin: 1rem 0 .4rem; }
+/* a key moment's deaths, folded, the counts in the title (his point 8, 2 December) */
+.rp-win-d > summary { cursor: pointer; font-size: .85rem; font-weight: 600; margin: 1rem 0 .3rem; }
