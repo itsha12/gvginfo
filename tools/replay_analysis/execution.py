@@ -2196,6 +2196,7 @@ def say_place(r, who="He"):
 # ------------------------------------------------------------------ the even 8v8's row (the catalogue's stage 4; R-731)
 EVEN_GAP_S = 4              # one reading missed (the fights are read every other second) does not end an even 8v8
 EVEN_N = (8, 7)             # the even fights that get a row: 8v8 (R-731) and 7v7 (R-781)
+MAIN_EVEN_N = (6, 5, 4, 3, 2)   # ... and the even main fight of 6 v 6 or fewer while a split is out (R-914, amending R-868): `main_even_rows`
 
 
 def even_rows(E, plays, ATT=None, PRS=None, D=None, FL=None, CT=None):
@@ -2251,6 +2252,75 @@ def even_rows(E, plays, ATT=None, PRS=None, D=None, FL=None, CT=None):
                 if D is not None: sd["deaths"] = [i for i, d in enumerate(D) if d["tm"] == tm and t0 <= d["t"] <= t1]
                 if FL is not None: sd["fails"] = [i for i, d in enumerate(FL) if d["tm"] == tm and t0 <= d["t"] <= t1]
                 if CT is not None: sd["caught"] = [i for i, c in enumerate(CT) if c["fault"] and c["tm"] == tm and t0 <= c["t"] <= t1]
+                row["sides"][m.tag[tm]] = sd
+            out.append(row)
+    return out + main_even_rows(E, plays, ATT, PRS, D, FL, CT)
+
+
+def main_even_rows(E, plays, ATT=None, PRS=None, D=None, FL=None, CT=None):
+    """R-914 (amending R-868): the main fight while a split is out. An even main fight of 6 v 6 or fewer gets an execution row, read as R-731 reads an even
+    8v8 (both teams trying to kill) "unless the play's job says otherwise". The main fight is the one fight both teams' main teams stand in (`Moments._tl`,
+    as the numbers record reads it), the same number a side, not a stand-off, while a told split of either team is out (`M._split_at`, set by
+    `jobs.split_plays`: its players on the enemy's ground at that second), for JOIN_S or longer, one missed reading allowed, read at one number as an 8v8
+    is. "Unless the play's job says otherwise": a split out always has plays over those seconds (its own, and the plays of the runners), so here a play
+    takes the seconds only where it is a play of the main fight itself: its own players (`Exec.players`) are half or more of its team's side of that fight
+    ("Kill at the main fight", a hold, a numbers play, a boost conceded for kills). Such a play has its own job and its own execution record; the row is
+    the part of the stretch no such play holds, where that part is JOIN_S or longer. `under` names the plays that took the rest, `splits` the splits out.
+    Each row as an even 8v8's, read for the players of the fight alone (`ids`): the measures of each side against the other, and the kill attempts,
+    deaths, failed spikes and casts caught of the fight's own players. Kept with the even 8v8's rows (`flag_cost[rid].even`); no play reads it."""
+    from common import JOIN_S, SPLIT_STEP
+    M, m = E.M, E.m
+    step = EXEC_STEP
+    if step != SPLIT_STEP: raise RuntimeError("main_even_rows: the fights and the numbers record are read at different steps (R-460)")
+    if getattr(M, "_split_at", None) is None: raise RuntimeError("main_even_rows: the told splits are not read yet (jobs.plays first; R-460)")
+    tl = M._tl()
+    ok = collections.defaultdict(list)
+    for t in range(0, int(min(M.T, M.over)) + 1, step):
+        sp = sorted(s_["name"] for s_ in M._split_at if t in s_["at"] and s_["at"][t][0])
+        if not sp: continue
+        r1, r2 = tl[t][1], tl[t][2]
+        if not r1["main"] or not r2["main"] or r1["main"][0] != r1["main"][1] or r1["main"][0] not in MAIN_EVEN_N: continue
+        g = next((g for g in M.fights(t) if g["ids"][1] == r1["ids"] and g["ids"][2] == r2["ids"]), None)      # one fight, both main teams in it
+        if g is None or M.standoff_at(g["ids"][1] | g["ids"][2], t) is not None: continue
+        ok[g["n"][1]].append((t, g["ids"][1], g["ids"][2], sp))
+    runs = []
+    for k in sorted(ok, reverse=True):
+        cur = None
+        for t, i1, i2, sp in ok[k]:
+            if cur is not None and t - cur["b"] <= EVEN_GAP_S: cur["b"] = t; cur[1] |= i1; cur[2] |= i2; cur["sp"] |= set(sp)
+            else:
+                if cur is not None: runs.append(cur)
+                cur = {"a": t, "b": t, "k": k, 1: set(i1), 2: set(i2), "sp": set(sp)}
+        if cur is not None: runs.append(cur)
+    held = []                                               # each play with the players its execution is read for
+    for p in plays:
+        w = E.players(p)
+        if w is not None: held.append((int(p["t0"]), int(p["t1"]), p["play"], p["tm"], set(w[0])))
+    held.sort(key=lambda h: h[:3])
+    out, rid = [], m.o["meta"]["id"]
+    for r in runs:
+        a, b, k = r["a"], r["b"] + step, r["k"]
+        if b - a < JOIN_S: continue
+        free, u, under = [], a, set()
+        for c0, c1, kind, tm, X in held:
+            if c1 <= a or c0 >= b or len(X & r[tm]) * 2 < k: continue
+            under.add(kind)
+            if c0 > u: free.append((u, min(c0, b)))
+            u = max(u, c1)
+        if u < b: free.append((u, b))
+        for t0, t1 in free:
+            if t1 - t0 < JOIN_S: continue
+            row = {"id": f"{rid[:8]}-even_{k}v{k}-{t0}", "rid": rid, "play": f"even {k}v{k}", "n": k, "t0": t0, "t1": t1, "s": t1 - t0, "fight": [a, b], "under": sorted(under),
+                   "objective": "offence", "teams": [m.tag[1], m.tag[2]], "main": True, "splits": sorted(r["sp"]),
+                   "ids": {m.tag[1]: sorted(r[1]), m.tag[2]: sorted(r[2])}, "sides": {}}
+            for tm in (1, 2):
+                X, Y = r[tm], r[3 - tm]
+                sd = {"measures": E.side(sorted(X), sorted(Y), t0, t1, "offence")}
+                if ATT is not None: sd["attempts"] = [i for i, x in enumerate(ATT) if x["tm"] == tm and x["id"] in Y and t0 <= x["t"] <= t1]
+                if PRS is not None: sd["pressure"] = [i for i, x in enumerate(PRS) if x["tm"] == tm and x["id"] in Y and t0 <= x["t"] <= t1]
+                if D is not None: sd["deaths"] = [i for i, d in enumerate(D) if d["tm"] == tm and d["id"] in X and t0 <= d["t"] <= t1]
+                if FL is not None: sd["fails"] = [i for i, d in enumerate(FL) if d["tm"] == tm and d["id"] in Y and t0 <= d["t"] <= t1]
+                if CT is not None: sd["caught"] = [i for i, c in enumerate(CT) if c["fault"] and c["tm"] == tm and c["id"] in X and t0 <= c["t"] <= t1]
                 row["sides"][m.tag[tm]] = sd
             out.append(row)
     return out
@@ -3244,7 +3314,9 @@ def say_even(row, ATT, PRS, FL=None):
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
     a, b = row["teams"]
     k = row.get("n", 8)
-    L = [f"{clk(row['t0'])} to {clk(row['t1'])}, an even {k}v{k} with no other job ({row['s']} s; execution only, no decision, R-731" + (", R-781" if k != 8 else "") + "): both teams are read as trying to kill."]
+    if row.get("main"): L = [f"{clk(row['t0'])} to {clk(row['t1'])}, an even {k}v{k} at the main fight while a split is out ({', '.join(row['splits'])}; {row['s']} s; execution only, no decision, R-914): "
+                             "no play of the main fight gives it another job, so both teams are read as trying to kill."]
+    else: L = [f"{clk(row['t0'])} to {clk(row['t1'])}, an even {k}v{k} with no other job ({row['s']} s; execution only, no decision, R-731" + (", R-781" if k != 8 else "") + "): both teams are read as trying to kill."]
     for team, foe in ((a, b), (b, a)):
         sd = row["sides"][team]
         L.append(say_q3(team, foe, [ATT[i] for i in sd.get("attempts", ())], [PRS[i] for i in sd.get("pressure", ())], row["t0"], row["t1"], FL))

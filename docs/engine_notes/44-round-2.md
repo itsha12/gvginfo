@@ -72,6 +72,29 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   attack lands inside 2.5 s; who is "on" the runner for his own interrupts is the push record's players without their backline monks, or anyone who
   landed something on him in the 10 s before.
 
+## Step 2: the main fight while a split is out (`execution.main_even_rows`; R-914, amending R-868; 2026-12-02)
+- One execution-only row for an even main fight of 6 v 6 or fewer while a told split of either team is out, read as an even 8v8's (both teams trying
+  to kill, question 3 attempt by attempt). Kept with the even 8v8's rows (`flag_cost[rid].even`, returned by `even_rows`); told apart by `main`: true,
+  with `splits` (the splits out, by name) and `ids` (each team's players of the fight). The measures, kill attempts, deaths, failed spikes and casts
+  caught are those of the fight's own players, not the whole teams'. `execution.py even <report id>` says them. No play reads it.
+- How it is read. The main fight is the one fight both teams' main teams stand in (`Moments._tl`, the numbers record's own reading), the same number
+  a side, not a stand-off, at a second a told split has players on the enemy's ground (`M._split_at`, from `jobs.split_plays`; a missing record stops
+  the reading, R-460). A stretch is JOIN_S or longer at one number, one missed reading allowed, as the 8v8's.
+- "Unless the play's job says otherwise" (R-914). A split out always has plays over the same seconds (its own, the runners'), so the 8v8's test
+  (any play takes the seconds) would leave no row. Here a play takes the seconds only where it is a play of the main fight itself: the players its
+  execution is read for (`Exec.players`) are half or more of its team's side of that fight ("Kill at the main fight", a hold, a numbers play, a
+  boost conceded for kills). Such a play has its own job and record; the row is what no such play holds, where that is JOIN_S or longer; `under`
+  names the plays that took the rest.
+- The development set (82 matches): 277 such stretches, 7,910 s, most of them inside a play of the main fight; 114 rows in 42 matches, 2,578 s
+  (6v6 32, 5v5 44, 4v4 29, 3v3 9); 74 kill attempts and 11 deaths inside them. The 82 rows of the even 8v8 and 7v7 are as they were. No play moves
+  (6,926 the same); 323 Classic rows pass. First example, for his mark at the checkpoint: Men v RACK
+  (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map) 12:40 to 12:57, a 5v5 while RACK's split from 12:26 is out; neither team
+  makes a kill attempt.
+- Decided by Claude (his to overrule): a play of the main fight is one whose players are half or more of its team's side of it; the smallest fight
+  read is 2 v 2; the even 8v8 and 7v7 keep their own test (any play takes the seconds), so their rows do not move.
+- With this step `price-switch` (54ac24e: `model.py`, `features.py`, `cache.py`, the time-down benchmark) and main are merged into the branch
+  (41358f60), so the checkpoint's Train batch is the fit of record (R-983). Development set before and after the merge: no play differs.
+
 ## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
 - **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
   (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual
