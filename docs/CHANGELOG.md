@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, mid-morning (Fable, Reading lane): the fifth run read (run 46888539663, the last); the rule picks the wide set
+- Five candidates on the same 111,246 readings; the base 0.3448 again (0.3461 to 26:00, 0.2614 in the last two minutes); notes 45, "The fifth run".
+- Narrow 0.3449 | 0.3464 | 0.2458; mid 0.3443 | 0.3459 | 0.2411; wide 0.3445 | 0.3461 | 0.2411; wide blended with the stand-in 0.3422 | 0.3437 | 0.2477 (the stand-in's weight 0.23 to 0.35).
+- All four gain in the last two minutes over the base (+0.0155*, +0.0202*, +0.0202*, +0.0136 not clear); none is told apart from it whole. Narrow is worse to 26:00 by 0.0003, clear by a hair.
+- R-980's rule: of the three sets, the wide set. The blend clears on the ranges, not on the figures of the last two minutes; its gain over the wide set (+0.0023) is not clear of nought. It is not calm alone: the wide set shrunk by the same weight scores 0.3604.
+- Put to him: the wide set (recommended) or the blend. No price switched, no play moved.
+
 ## 2026-12-02, morning (Fable, Reading lane): R-980 filed; the fifth set built; run 46888539663 started (the last)
 - His word after the fourth run: one more run, the base as the line, four options. R-980 filed (amending R-979's one combination); DEFINITIONS.
 - Narrow: the base with the tiebreak on aggressiveness and a boost that cannot be stopped (he dropped the clock's steps). Mid: narrow with the main fight on the enemy half, counts smoothed, NPCs killed late, aggressiveness and the Lord's health. Wide: mid with an enemy dead with no res left and a dead monk. Wide blended with the stand-in (his question).
