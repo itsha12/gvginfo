@@ -269,13 +269,15 @@ energy, degen, execution; the last section says where every ruling no other page
   (R-928); its costs are figures beside the price, the enemy's entries over a team's own vine and the carrier's time
   away from the stand (R-929); a vine stays up for the match, either team may steal either seed, a dropped seed is no
   weapon (R-930). The top obelisk of Isle of Meditation is not a first-minute errand (R-936): for now each cap
-  is one line, team, runner and time, with no price or verdict, and it is built as a decision later (R-937); a cap
+  is one line, team, runner and time, with no price or verdict, and it is built as a decision later (R-937, due a
+  second look: the engine's caps there are caps, 84 in 61 of 130 matches, read 2 to 3 s early, R-970); a cap
   there is a put-down followed by a flag at a spawn with no pickup between, a flag only dropped there is no cap
   (R-931). *Not built yet* (round 2, 3.8 of `docs/opus/execution-round2-draft.md`).
 - A cap of the stand the replay records with no player (141 of 8,787; mostly both runners arriving together in the
   opening) is given to the one team with a flag carrier at the stand, else to the team that takes the boost 120 s
   on or holds the stand at the next named cap; one that still has no team stops the run (R-969). *Not built:* with
   round 2's Phase B.
+- Druid's vine seed is not an input of the win model for now (R-971).
 - What a call at the opening is judged on (R-596): flag advantage and kills first; then, to a smaller extent, the
   boosts and the chance of winning at 5:00 and 8:00; and the NPCs lost to a split. That teams do different things
   on what they see shows a decision is made; whether it is the right one is read from the data, each call from the
@@ -562,7 +564,8 @@ energy, degen, execution; the last section says where every ruling no other page
   guilds behind each call are background for the model page only (R-949).
 - The price of a position: the stand-in's is the one used and reported (R-904) until the review of it, with the win
   model as the candidate, has been shown to him; nothing is switched before (R-946). The strength gap sets the
-  starting level and is never a reason the chance moved. The checks (calibration by stage and gap, lag, missing
+  starting level, which stays as it is; its weight may fall as the clock runs and the field shows who is better, and
+  a report names the field as the reason a chance moved, never strength (R-972, amending R-946). The checks (calibration by stage and gap, lag, missing
   inputs) are Reading's, round 2's, and go ahead of its Phase B: the aim is a win model that beats the stand-in
   (R-963). A logic pass is part of it (R-964): symmetry, strength, timing, direction and selection tested without
   him, then a match walked with him (notes 45).
