@@ -278,8 +278,31 @@ MBP v Crew 18:46 (b2611ae9), the stand-in's price, 60 nearest like spots a call:
   swing of the fight state, 60 to 46 to 62; 5:55 Men's boost +10.5 at the tick, flat from 5:25 though hdm's runner was stopped at the spawn;
   12:45 two deaths, 64 to 39 to 57 in 10 s; 23:55 hdm's boost -20 at the tick (-16 without the fight state's swing of that reading).
 
+## After the run: his answers (R-974, R-975) and the second run
+- R-974: "(a) but keep options". Two candidates added to `model.VARIANTS` (reading-price 6aabc93, code only): `the four together` (strength
+  with the clock, death penalty by player, a health lead, the monks' energy) and `the three inputs together` (the same without strength, to
+  tell whether the inputs add). Run 46791543745 of "Price candidates" (`only`: as it is, strength with the clock, and the two), 40 fits.
+  Nothing is discarded: every candidate's code and series stay.
+- His "it could even be that it works all the way up until chaos at the end", on the first run's series (log loss, mirrored):
+
+| Price | 0:00 to 26:00 | 24 to 26 | 26 to 27 | 27 to 28 |
+|---|---|---|---|---|
+| The stand-in | 0.3608 | 0.3900 | 0.3711 | 0.2866 |
+| As it is | 0.3489 | 0.3808 | 0.3495 | 0.2377 |
+| Strength with the clock | 0.3489 | 0.3617 | 0.3447 | 0.2212 |
+| A health lead | 0.3472 | 0.3801 | 0.3529 | 0.2346 |
+| Death penalty by player | 0.3469 | 0.3824 | 0.3525 | 0.2452 |
+| The monks' energy | 0.3478 | 0.3838 | 0.3575 | 0.2365 |
+
+  (169 matches reach 24:00, 123 reach 26:00, 105 reach 27:00.) The last minute is the best foretold stretch of every price, not the worst:
+  most matches that reach it are settled by then; the misses are the close ones (the tiebreak check: said 82, wins 98). The hardest stretch
+  is 18:00 to 26:00. The three inputs earn their gain before 26:00; strength with the clock earns its gain after 24:00.
+- R-975: the last minutes are not mended by a rule. Proposed for the report, not built: from about 26:00 the chance shown with how unsure
+  it is (how often a price of that size was right at that minute), and the two ways the match can still turn named: the defence killing
+  the attackers, the offence killing the defence and the Lord before 28:00.
+
 ## What follows
-1. His word on the price (HANDOFF, "Open for Denning"): the fit of the four together first, or switch now.
+1. Run 46791543745 read: the four together against strength with the clock alone and `as it is`, by stage with the split at 26:00.
 2. The price is switched once, at his word (R-946); the worked examples, Time X and Time Y follow it (Sentences).
-3. The tiebreak in the last minute rebuilt at its root; the opening cap's fix with round 2's Phase B (R-969).
+3. The opening cap's fix with round 2's Phase B (R-969). The last minutes' showing: a proposal to him (R-975).
 4. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
