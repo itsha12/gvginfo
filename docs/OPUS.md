@@ -64,6 +64,24 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   "On the split" and "Elsewhere"), then the details (flag situation, pit, morale, main fight). An answer row only on a
   push. No base res row on a card. The opening: each team on its own line, the chance at 0:00 and 1:00. A window's
   deaths folded, counts in the title. The five round 1 reports exported again with Sentences' f762917a (run 46787884693).
+  Less repetition (2 December, report-clearer-2): an account's "Deaths:" result line goes when the folded window gives
+  the same counts (as on flag cards); the folded title names the card's team first; "Elsewhere" says each team's losses
+  in full and stops before the match's end and boosts (both in the result already). His 13 points checked on the five
+  live reports: all of the page's share done; the words of "is defended by" and "X flagging on Y" are Sentences'.
+- His changes from MBP v Crew (2 December, report-clearer-3): a card's title is what happens with its kind ("Flag: Crew's
+  Mesmer sets off for a flag (single run)."; a split's head without "sent against X"), the kind of call, who decides and
+  the swing muted beside it; "In other matches" as "MBP's decision (...): +4.7 WP on average (60 cases)" then "No clear
+  better option. A runner out by 15 s: +8.7 WP (60 cases) [within margin]." or "Clear better option. ..."; morale at
+  the window's start and end ("MBP 0% → MBP 0%", a line a team; the exporter reads the end from the replay's own record,
+  `morale_end` on a flag card, `morale` [start, end] on an account, checked equal to the cards' start values 80 of 80);
+  the details folded as "Additional context" (a split: the split, morale, pit, main fight; a flag card: flag situation,
+  main fight, morale; a push: flag situation, morale, pit, main fight). The title keeps the marked text, so no mark is
+  reworded by it. Decided by Claude: "MBP's decision (…)" without his semicolon before the bracket.
+- His point 5 (b) (2 December, report-clearer-4): the held-out line is off the cards; the report's foot says once,
+  under 'Is "In other matches" advice?', one line a kind of moment in the report (a split of one player ... four or
+  more, from each split's `tested` line: "holds as advice" with its gain, or "a description only"), and a flag run as
+  a description only, since the report files carry no held-out test for flag cards. The old foot sentence ("readings,
+  not advice") is gone. A per-kind sentence from Sentences replaces the page's words once the files carry one.
 - Marking (`assets/js/pages/report-marks.js`, his formats, 2026-11-30): a decision (a flag moment, each Other moments
   line) is graded as on the Game review (Classic, Visible, Weak, No decision, Repeat; then Correct, Partly, Incorrect
   with what is off); a death as on the Execution view (Correct, Partly, Incorrect with what is off), optional and left
@@ -74,7 +92,9 @@ this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), wh
   reports" (`.github/workflows/export-reports.yml`, on the branch `round1-export` and on main): it downloads the Train
   batch's `families` artifact, runs `cases.py winchance` and the exporter with the engine at the batch's finish commit
   (the run's own commit lacks the batch's `counted.json`), and commits to `reports`. `gh run download` from this
-  computer fetches the artifact too (171 MB).
+  computer fetches the artifact too (171 MB). A batch that is not a trial keeps `families` one day: round 1's batch's
+  plays file is kept on the branch `plays` (`46674645824/`, two parts and its sha256, byte for byte the artifact's), which
+  the workflow reads when the artifact is gone. Keep a later batch's there the same way before its day is out.
 
 ## Ground rules for Opus
 - Never edit: the engine (`tools/replay_analysis/`, `tools/golden/`), HANDOFF.md, RULINGS.md, DEFINITIONS.md,

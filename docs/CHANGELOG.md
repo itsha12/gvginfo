@@ -2,6 +2,26 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
+- His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
+- His word, (b): the "Tested on unseen matches" line comes off the card and is said once at the report's foot for each kind of moment. A split's `lines` end with `foot`, the sentence for its size: "A split of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not advice." The page places it (Report); `tested` stays.
+- `cases.py`, words only. `round2-sentences` 9e666a7b (notes 22). The five reports exported again: run 46919039794, queued behind Report's 46918173719. No card's first line changes, so none of his marks is flagged anew.
+
+## 2026-12-02, midday (Fable, Sentences lane): his changes from MBP v Crew in the words; the defender form his word
+- His word: the defender form stands ("Mes/A is defended by Crew's Ritualist"); notes 22 records it in place of 56cc50b2's note.
+- `cases.py`, words only (no play, figure or reading changed). The opening: "Mes/A waits back for the next flag" (was "waits back at the flag spawn for the next flag"); the last sentence ends "MBP caps first at 0:20." (was "...; Crew caps over it at 9:05."). Done where `opening_account` prints the description; its root is the Reading lane's (`story.py`, `jobs.py`). The flag cards' "who waits back at his flag spawn from" the same.
+- A split's first sentence is the card's title: "MBP's split by the back door: one player (Ritualist). Leaves at 0:04, crosses to Crew's side at 0:48, reaches at 1:10." (was "..., sent against Crew. Leaves ..."). A flag card's first sentence already is its title ("Crew's Mesmer sets off for a flag (single run)."). The category before it ("Flag:", "Split:") is the page's.
+- Not `cases.py`'s: "In other matches" in his form (the page composes it from the similar-spots line, unchanged), morale and "Additional context".
+- Proposed, not built (HANDOFF, Open for Denning 5): the "Tested on unseen matches" line and "(over, or not there yet)". In the five reports the second is a split already over 17 times of 20, and 3 times one whose players are not across at that second.
+- `round2-sentences` 66440a1a. The five reports exported again: run 46916006658. Of his nine marked cards on MBP v Crew, the opening is reworded and asks to be marked again (new); the five splits, already flagged, are reworded again; the three flag cards are not touched.
+
+## 2026-12-02, morning (Fable, Sentences lane): a defended split in his form (points 10 and 12 of his 13)
+- His point 10, as he wrote it: "Mes/A is defended by Crew's Ritualist." `cases.py` `_answer_words`, words only (no play, figure or reading changed): the split's players are the subject, as when undefended; a defender is always said with his team. Before: "20 s in, Crew's 8 Monk is defending MBP's split (Ritualist, Hammer)."; after: "20 s in, Ritualist and Hammer are defended by Crew's 8 Monk."
+- Where not all of the split is there: "1 of Crew's split of 3 is defended by One's Dervish, Hammer and 8 Monk". A collapse and the whole team's turn keep their words.
+- His point 12 ("Crew flagging on Mes/A") was already in a split's spot sentence (55d9fa44) and in the live reports; the page shows no flag situation on a split's card (6b81032b). Two runs of the five reports are said without the runner ("MBP flagging", "Book flagging"): no flag play tells that run, so its runner is not in the plays (the Reading lane's to give).
+- `round2-sentences` 141f69af (notes 22). The five round 1 reports exported again with it: run 46900682161. Of his nine marked cards on MBP v Crew, five (the splits) already ask to be marked again since the 2 December rewording of their first line; this change rewords the Decision row of four of them and flags none anew (a mark is tied to a card's first line).
+- Nothing that reads the win chance was touched (the price is being switched, R-981): Time X, Time Y and the worked examples wait.
+
 ## 2026-12-02, mid-morning (Fable, Reading lane): the fifth run read (run 46888539663, the last); the rule picks the wide set
 - Five candidates on the same 111,246 readings; the base 0.3448 again (0.3461 to 26:00, 0.2614 in the last two minutes); notes 45, "The fifth run".
 - Narrow 0.3449 | 0.3464 | 0.2458; mid 0.3443 | 0.3459 | 0.2411; wide 0.3445 | 0.3461 | 0.2411; wide blended with the stand-in 0.3422 | 0.3437 | 0.2477 (the stand-in's weight 0.23 to 0.35).
