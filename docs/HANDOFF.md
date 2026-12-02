@@ -60,11 +60,9 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
    behind `LINES_ON` (off until R-947's check and the gate, R-990; `#/report/<id>/lines` shows it). Lands at the checkpoint.
 4. **Opus:** groundwork while Fable's usage runs short (started 2 December, his word): `docs/opus/groundwork-round2.md`, the data
    checks (R-707) and a specification for steps 7, 8, 6 and 11 and the Lord record's Blind and Blurred Vision misses;
-   `docs/opus/` only, nothing built; not the vine seed or obelisk. **Done:** 3.8's specification, `docs/opus/spec-3.8-vine-obelisk.md`
-   (all stored matches; Reading checks it before step 9; its section 5 is R-937's second look). On `opus-spec38` 4a41f1b, to land
-   with the checkpoint (the checkpoint's Train batch must run it): the Train batch writes the win model's series in `prepare`,
-   runs the reports on it, keeps it on `winmodel-series` (LATEST); `digest.py`'s fourth hash, the per-play execution
-   measures; `tools/golden/coverage.py <plays> <series>`, the grid's count and first ledger, run in the families job.
+   `docs/opus/` only. **Done:** 3.8, `docs/opus/spec-3.8-vine-obelisk.md` (Reading checks it before step 9). On `opus-spec38`
+   4a41f1b, to land before the checkpoint's Train batch: the series written, used by the reports and kept (`winmodel-series`,
+   LATEST); `digest.py`'s hash of the execution measures; `tools/golden/coverage.py`, the grid's count and first ledger.
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
