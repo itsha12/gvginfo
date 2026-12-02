@@ -329,3 +329,41 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   took four and six seconds, with the flag lying at the obelisk between. The specification's "2 caps in 80 counted matches" counted flags left lying
   at the obelisk, which a cap does not leave. Put to him with two matches to look at (HANDOFF, "Open for Denning"): R-931's count and R-937's
   "one line a cap" rest on it.
+
+## R-947's check: do the faults found explain the gap (`execution.gap_check`, `say_gap`; `execution.py gap`; 2026-12-02)
+- **What it reads.** `python execution.py gap <decisions file> <plays file> [--json out] [--top n]`. The decisions are the facts a decision's sentence is
+  written from (`cases.usual_facts` of the Sentences lane, taken in read only from the worktree of `round2-sentences` 4c6a52d9, not merged: one row a
+  decision with `rid`, `kind`, `team`, `foe`, `window`, `own.win_points`, `usual.win_points`; written by a scratch driver, kept in the sessions' shared
+  notes folder, `r947/usual_all.py`). The gap of a decision is its own change in the chance of winning over its window (his times, R-984 to R-986) less
+  the usual one of the same call in like spots, in win points. Its faults are the rows of the match's records inside the window (`GAP_LISTS`: a death's
+  missed chances, the dying team's; a failed spike's, the attackers'; the triggers walked into, balling, Flail lock, a monk's cast caught inside a kill
+  attempt; round 2's flag run, runner pushed, escape and split target rows where `side` is `fault`), the team's own and the other team's apart.
+- **What it gives, by kind of moment.** The shortfall (the gaps under the usual, summed) shared between decisions with a fault on one of the team's
+  deaths, with other faults only, and with none found, each beside its share of the decisions; the mirror for the surplus and the other team's faults;
+  a least-squares fit of the gap on the net count of each kind of fault, with its share of the spread on the decisions fitted and on matches held out
+  (`cache.fold_of`); each fault's win points and what it carries; then the largest moments under the usual with no fault of the team's found, `top` a
+  kind, one a moment (overlapping windows of a match are one), each with its link and time, and said where the match ends inside the window.
+- **No cut-off is set (R-465).** Every gap under the usual counts at its size; a fault counts whatever it cost. A fault row with no second or team, a
+  decision with a result and no window, a match the decisions name that the plays file lacks: each stops the run (R-460). A record the plays file was
+  run without is named in the first lines ("NOT in this plays file"); a decision with no usual result or no result read is counted and said.
+- **Round 1's plays (run 46674645824, 1,015 matches; the win model's wide series; round 1's faults only).** 21,129 decisions, 20,158 read (534 with no
+  result, 437 with too few like spots). All kinds: decisions with a fault on a death of their own are 16% of the decisions and hold 36% of the
+  shortfall (mean gap -6.2); other faults only 48% and 39% (+1.1); none found 36% and 26% (+1.4). By kind the "none found" share of the shortfall:
+  a flag in hand 7%, run again 18%, a flag run answered 19%, numbers 20%, the main fight with a split out 25%, the base res 31%, a split 34%, their
+  boost 43%. The fit: the counts of faults account for 8% of the spread of the gaps (8% on unseen matches); by kind 14% run again, 13% a flag run
+  answered, 9% the main fight, 8% a split and their boost, 5% numbers, 2% the base res. So the faults go with the gap in the right direction, and
+  explain little of its size: his doubt (R-947) holds on today's faults. Most carried: a death with a missed prot (-1.1 a fault), a monk's cast
+  caught inside a kill attempt (-3.5), balling (-0.24, by its count), a death with a missed interrupt (-0.9), Bull's Strike walked into (-0.8). No
+  sign of cost: Flail lock, Harrier's Toss, Backfire, a spike with a strip unused (+0.7: the wrong sign).
+- **The development set with round 2's faults (82 matches, 2,308 decisions read).** The same shape (none found: 36% of decisions, 27% of the
+  shortfall); the fit 15% on the decisions and 10% on unseen matches; by kind it does not hold up unseen (too few decisions a kind). Of round 2's
+  rows, "the flag run: not interrupted" carries most (-2.0 a fault, 221 found).
+- **To know when reading it.** A fault on a death means a death, and the price counts a death: part of that group's gap is the death itself. Three of
+  round 1's five largest no-fault moments hold the match's end in their window (the fall is the loss). The largest of all (One v Team 22:30, Dz v hook
+  8:32, 96% to a loss inside 90 s with nobody dead) are to be looked at as a check of the price or the match end before they are shown to him.
+- **Checks.** The development set: 6,936 plays, the same before and after (`compare.py`: 0 changed, gone or new); `review.py score` with main's
+  key: 323 Classic rows pass, none fails. The "match ends inside" words were added after that run: they touch `gap_check`'s output alone.
+- **Wanted from Sentences (its list):** `cases.usual_lines` records to carry `window` and `foe`, and `cases.py usual` to take every match, so the
+  checkpoint runs the check from `cases.py usual --json` with no driver.
+- **Decided by Claude (R-899):** the three groups (a fault on a death; other faults only; none found); net counts in the fit (the team's less the
+  other team's); three moments a kind shown.
