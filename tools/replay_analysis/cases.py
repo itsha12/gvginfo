@@ -78,6 +78,7 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py positions <plays file> [--json <out.json>]                      the readings from positions (stage 5): their cut-offs from the data, each kind checked once
         python3 cases.py accounts <plays file> [f1 | <report id>] [--json <out.json>]    the accounts of a split and its answer, the opening and a push on a flagger (the match report, round 1), and how far the stand-in moved on them (R-904)
         python3 cases.py winmodel-series <out.json.gz>                                   the win model's held-out chance of every trained match every 5 s (the Train batch workflow's prepare job)
+        python3 cases.py example <plays file> <folder of the stored reports> <family>:<report id>:<m:ss>[:<seconds>[:<team>]] ...      the facts of worked examples (R-950): one decision in the form of R-962, a flag call read at the end of its exchange (R-967)
         python3 cases.py <report> <plays file> ... --prices model [--series <file>]      any report priced by the win model in the stand-in's place (the close, R-855)
 A reading tool over the plays file: it writes no prepared data and is in no cache key (cache.REPORT_LAYER)."""
 import collections, json, math, os, re, sys
@@ -1541,7 +1542,7 @@ def _exch_parts(af, H):
     return [af["deaths"][1], af["deaths"][0], af["deaths"][1] - af["deaths"][0], np.nan if af["lead_change"] is None else af["lead_change"], af["boosts"][0], af["boosts"][1], af["npcs"][0], af["npcs"][1], nm["main_up_s"] / H, nm["main_down_s"] / H, H]
 
 
-def exchange_cases(D, M):
+def exchange_cases(D, M, B=None):
     """One case a flag play that answers their run, as `cases` takes them (Shadow of Haste runs, the opening, a flag already in hand and a stand nobody holds
     set aside), with no price on it: the end of its exchange, the plain results in their parts at the read of that end and at 60 s, the variables like spots
     are found on (those of `cases` without the chance of winning: the price plugs in there once it is decided, R-946) and the parts of its start."""
@@ -1565,12 +1566,14 @@ def exchange_cases(D, M):
         x = [st["flag_lead"], st["boost_in"], st["main"][0], st["main"][1], af["90"]["morale"][0][0], af["90"]["morale"][1][0], gap, m["run_s"],
              st["res_in"], stp[0], stp[1], float(tr["monks"] > 0), tr["speed"], tms["snare"][1], tms["snare"][0], eta, None if beats is None else float(beats), _e_mean(D, p["rid"], p["id"], "their")]
         e = exchange_end(p)
+        pz = None if B is None or not m["winner"] else priced(B[m["fold"]], p["rid"], p["team"], gap, float(m["winner"] == p["team"]), st, af, p.get("before"), list(TIMES))      # the price plugs in here (R-981): the chance at the call and its change at each time of the record
+        if B is not None and pz is None: skipped["no winner recorded"] += 1; continue
         ended = e["read"] is not None and af[str(e["read"])]["ended"]
         if ended: e = dict(e, read=None, why="the match ends before the read")
         out.append({"id": p["id"], "rid": p["rid"], "fold": m["fold"], "team": p["team"], "t": p["t0"], "kind": "flag", "in_hand": False, "clock": p["clock"], "stand": st["stand"], "their": p["their"],
                     "from_cap": bool(p["clock"].get("from_cap")), "x": x, "start": [gap if f is None else f(p) for _, f in LEVEL_PARTS], "end": e,
                     "parts": None if e["read"] is None else _exch_parts(af[str(e["read"])], e["read"]), "parts60": None if af["60"]["ended"] else _exch_parts(af["60"], 60),
-                    "last_step_deaths": None if e["read"] is None else sum(af[str(e["read"])]["deaths"]) - (sum(af[str(e["read"] - 30)]["deaths"]) if e["read"] > 30 else 0)})
+                    "last_step_deaths": None if e["read"] is None else sum(af[str(e["read"])]["deaths"]) - (sum(af[str(e["read"] - 30)]["deaths"]) if e["read"] > 30 else 0), **({} if pz is None else {"p0": pz[0], "v": pz[1], "pre": pz[2], "sec": pz[3], "said": p["scenario"], "their_runner": p.get("their_runner"), "our_runner": p.get("our_runner"), "state": st})})
     return out, skipped
 
 
@@ -1774,6 +1777,113 @@ def exchange(path, out_json=None):
        "`LikeSpots(price=...)` (one more variable to be near on, one more part to be level on) once it is decided (R-946, R-963).")
     if out_json:
         with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+# ---- a worked example (R-950): one decision's facts for a sentence in R-962's form, on the price in use (`--prices model --series <file>`, R-981)
+EXAMPLE_FAMILIES = ("flag", "again", "hand", "boost", "numbers", "main", "split", "res")
+
+
+def example_build(path):
+    """Every family's cases for the worked examples, priced as the run is priced: the flag plays that answer a run with the end of their exchange (R-967), and
+    the flag in hand, boost, numbers and main fight cases on the every-30-s record; a split's answer and a base res on the three times they hold."""
+    global HORIZONS
+    D, M = load(path)
+    for q in D["plays"]:
+        if q["play"] in ("flag", "boost", "numbers") and "state" in q:
+            if "followed" not in q: raise ValueError(f"the plays file carries no `followed` for {q['id']}: run moments.py all again on this engine (R-460)")
+            q["after"] = dict(q["after"], **q["followed"])
+    B, _ = prices(D, M)
+    keep = HORIZONS
+    HORIZONS = TIMES
+    try:
+        C, _ = cases(D, M, B); NC, _ = numbers_cases(D, M, B); MC, _ = main_cases(D, M, B)
+    finally: HORIZONS = keep
+    SC, _ = split_cases(D, M, B); XC, _ = res_cases(D, M, B)
+    EC, _ = exchange_cases(D, M, B)
+    R = read_cases(EC)
+    return {"M": M, "flag": [c for c in R if not c["from_cap"]], "again": [c for c in R if c["from_cap"]], "hand": [c for c in C if c["in_hand"]], "boost": [c for c in C if c["kind"] == "boost"],
+            "numbers": NC, "main": MC, "split": [c for c in SC if c["scenario"]], "res": [dict(c, scenario="In their base at their base res") for c in XC]}
+
+
+def _ex_deaths(reports, rid, t0, t1):
+    """The deaths of either team in a window, with the faults the stored match report tells for each (the branch `reports`)."""
+    f = os.path.join(reports, rid + ".json")
+    if not os.path.exists(f): return None
+    r = json.load(open(f, encoding="utf-8"))
+    return [{"t": d["t"], "team": d["team"], "who": d.get("name") or d.get("who"), "head": d.get("head"), "faults": d.get("faults"), "pact": d.get("pact")} for d in r["deaths"] if t0 <= d["t"] <= t1]
+
+
+def _ex_range(v, rids):
+    """A mean's 90% range with the plays of one match as one draw (as `Scenario.worth`)."""
+    v = np.array(v, float); mu = float(v.mean()); res = collections.defaultdict(float)
+    for r, e in zip(rids, v - mu): res[r] += e
+    G = len(res); se = math.sqrt(sum(e * e for e in res.values()) * (G / (G - 1) if G > 1 else 1)) / len(v)
+    return [round(mu - Z * se, 1), round(mu + Z * se, 1)]
+
+
+def example_facts(X, family, rid, at, H=None, reports=None, K=EXCH_K, team=None):
+    """The facts of one worked example (R-950, in the form of R-944 and R-962): the spot, the call, this team's result in its parts and on the chance of
+    winning, what the K nearest like spots of other matches got for the same call and for each other answer in the same parts, and the deaths of either team
+    in the window with the faults the stored report tells. A flag call that answers a run (`flag`, `again`) is read at the end of its own exchange (R-967),
+    each like spot at the end of its own, among the spots whose exchange the record reaches, the two groups found with the chance of winning as one more
+    thing to be near on. Every other family is read at H seconds (the kind's Time X). Figures only: a reading, not advice; the sentence is written from them."""
+    M = X["M"]; t = (lambda a: int(a[0]) * 60 + int(a[1]))(at.split(":"))
+    V = [c for c in X[family] if c["rid"].startswith(rid) and team in (None, c["team"])]      # `team`: a numbers moment is a case of each side
+    if not V: raise ValueError(f"no case of the family `{family}` in the match {rid} (R-460)")
+    c0 = min(V, key=lambda c: (abs(c["t"] - t), c.get("read", 0)))
+    rows = [c for c in X[family] if c["scenario"] == c0["scenario"]]; i = next(n for n, c in enumerate(rows) if c is c0)
+    m = M[c0["rid"]]; us = c0["team"]; them = next(x for x in m["teams"] if x != us)
+    out = {"match": " v ".join(m["teams"]), "map": m["map"], "date": m["date"], "link": f"https://gvg.report/report/{c0['rid']}#map", "at": cl(c0["t"]), "team": us, "foe": them, "family": family,
+           "scenario": c0["scenario"], "call": c0["call"], "chance_at_call": round(100 * c0["p0"], 1), "said": c0.get("said"), "x": c0["x"], "more": c0.get("more"), "cases_in_scenario": len(rows), "calls": {}}
+    mean = lambda v: None if not len(v) else round(float(np.mean(v)), 2)
+    if family in ("flag", "again"):
+        e = c0["end"]; out["exchange"] = {k: e[k] for k in ("kind", "end", "read", "why", "their_in", "our_in")}; out["clock"] = c0["clock"]
+        s = LikeSpots(rows, price=lambda c: 100 * c["p0"])
+        g = s.groups(i, K)
+        if c0["parts"] is not None:
+            out["own"] = dict(zip([n for n, _ in EXCH_PARTS], c0["parts"]), win_points=round(c0["v"][str(e["read"])], 1), read_s=e["read"])
+            out["window"] = [c0["clock"]["anchor"], c0["clock"]["anchor"] + e["read"]]      # the record of what followed is on the play's clock (`anchor`)
+        out["own_fixed"] = {H_: round(c0["v"][H_], 1) for H_ in TIMES}
+        if g is None: out["like"] = "under the floor of R-538 for one answer or the other"
+        else:
+            d = s.apart(g); out["apart"] = {"largest": round(float(np.abs(d).max()), 2), "on": (list(LEVEL_PARTS) + [("the chance of winning at the call", None)])[int(np.abs(d).argmax())][0], "stood_round": s.round_it(i, g)}
+            for j, name in zip(g, (NONE, EXCH_BOTH)):
+                P = np.array([rows[n]["parts"] for n in j], float); v = [rows[n]["v"][str(rows[n]["end"]["read"])] for n in j]
+                out["calls"][name] = dict({nm: round(float(np.nanmean(P[:, q])), 2) for q, (nm, _) in enumerate(EXCH_PARTS)}, win_points=mean(v), spots=len(j), matches=len({rows[n]["rid"] for n in j}),
+                                          chance_at_call=mean([100 * rows[n]["p0"] for n in j]), kill_no_death=mean([rows[n]["parts"][0] > 0 and rows[n]["parts"][1] == 0 for n in j]),
+                                          lost_points=mean([x < 0 for x in v]), win_points_range=_ex_range(v, [rows[n]["rid"] for n in j]), win_points_60=mean([rows[n]["v"]["60"] for n in j]),
+                                          nearest=[(M[rows[n]["rid"]]["teams"], cl(rows[n]["t"]), rows[n]["team"], f"https://gvg.report/report/{rows[n]['rid']}#map") for n in j[:3]])
+    else:
+        H = str(H); s = Scenario(rows)
+        if H not in c0["v"]: raise ValueError(f"the family `{family}` holds no record at {H} s (it holds {sorted(c0['v'], key=int)}) (R-460)")
+        h = c0["hard"][H]; out["read_s"] = int(H); out["window"] = [c0["t"], c0["t"] + int(H)]
+        out["own"] = {"kills": h["deaths"][1], "deaths": h["deaths"][0], "flag lead change": h["lead_change"], "own NPCs lost": h["npcs"][0], "their NPCs lost": h["npcs"][1], "win_points": round(c0["v"][H], 1)}
+        out["own_fixed"] = {H_: round(c0["v"][H_], 1) for H_ in sorted(c0["v"], key=int)}
+        for a in s.calls:
+            j = s.near(i, a, K, False)
+            if len(j) < MIN_PLAYS or len(set(s.rid[j].tolist())) < MIN_MATCHES: out["calls"][a] = {"spots": int(len(j)), "too_few": True}; continue
+            hh = [rows[n]["hard"][H] for n in j]; v = [rows[n]["v"][H] for n in j]
+            out["calls"][a] = {"kills": mean([x["deaths"][1] for x in hh]), "deaths": mean([x["deaths"][0] for x in hh]), "flag lead change": mean([x["lead_change"] for x in hh if x["lead_change"] is not None]),
+                               "own NPCs lost": mean([x["npcs"][0] for x in hh]), "their NPCs lost": mean([x["npcs"][1] for x in hh]), "win_points": mean(v), "spots": int(len(j)), "matches": len(set(s.rid[j].tolist())),
+                               "chance_at_call": mean([100 * rows[n]["p0"] for n in j]), "kill_no_death": mean([x["deaths"][1] > 0 and x["deaths"][0] == 0 for x in hh]), "lost_points": mean([x < 0 for x in v]), "win_points_range": _ex_range(v, [rows[n]["rid"] for n in j]),
+                               "nearest": [(M[rows[n]["rid"]]["teams"], cl(rows[n]["t"]), rows[n]["team"], f"https://gvg.report/report/{rows[n]['rid']}#map") for n in j[:3]]}
+    for k in ("numbers", "side", "whose", "by", "read", "stayed", "back", "their", "stand", "size0", "lasted"):
+        if k in c0 and not isinstance(c0[k], (dict, list)): out.setdefault("spot", {})[k] = c0[k]
+    if reports and "window" in out: out["deaths"] = _ex_deaths(reports, c0["rid"], *out["window"])
+    return out
+
+
+def example(path, reports, specs, out_json=None):
+    """`cases.py example <plays file> <folder of the stored reports> <family>:<report id>:<m:ss>[:<seconds>[:<team>]] ... [--prices model --series <file>]`: the facts
+    of worked examples (R-950), one a spec; the family is one of EXAMPLE_FAMILIES and the seconds the time a family other than `flag` and `again` is read at."""
+    X = example_build(path); res = []
+    for sp in specs:
+        fam, rid, mm, ss, *h = sp.split(":")
+        r = example_facts(X, fam, rid, f"{mm}:{ss}", h[0] if h and h[0] else None, reports, team=h[1] if len(h) > 1 else None); res.append(r)
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=float))
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
     return res
 
 
@@ -5923,6 +6033,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timey": timey(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "exchange": exchange(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 4 and a[0] == "example": example(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)]], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "timex": timex(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "ladder": ladder(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers": numbers(a[1], a[a.index("--json") + 1] if "--json" in a else None)

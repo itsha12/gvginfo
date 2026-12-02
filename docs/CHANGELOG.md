@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, afternoon (Fable, Sentences lane, session 2): Time X, Time Y and the worked examples on the wide set
+- On the wide set's held-out series (run 46888539663, `winmodel-series`), round 1's plays and the stored reports; `round2-sentences`. Put to him, none ruled on.
+- Time X: 16 of 47 pairs of answers clear, 20 with no effect to time; the clear gaps are 2 to 4 win points. Their boost 150 s; numbers after kills 60 s; flag answers weak or none; a split's answer and the base res none.
+- Time Y: a death costs 4 to 5 win points, four fifths of it by 20 s; a spike and the first death of a fight 20 s, any death 40 s.
+- `cases.py example` (new): one decision's facts in R-962's form on the price in use; the exchange cases carry the price. Eight examples written from it, one a kind of moment.
+- Found: a stopped runner's exchange ends at the next boost, too late in the first example; a 150 s window runs into the next decision; like spots often do not stand round the spot on the chance of winning.
+- Notes: section 22 of `docs/ENGINE_NOTES.md`. No play, card or stored row changed.
+
 ## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
 - His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
 - His word, (b): the "Tested on unseen matches" line comes off the card and is said once at the report's foot for each kind of moment. A split's `lines` end with `foot`, the sentence for its size: "A split of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not advice." The page places it (Report); `tested` stays.

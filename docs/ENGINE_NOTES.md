@@ -659,6 +659,29 @@ index pointing here. Read the section for a reading before changing it, and keep
   - *Not built:* their boost 30 s away (the boost play carries no run record: the arrival of a flag run in answer is not on it; asked of Reading);
     sentences in R-962's form (they wait on the price for the usual result).
 
+- **Time X, Time Y and the worked examples on the wide set (R-981; 2 December 2026; `cases.py timex`, `timey`, `example`, all with `--prices model
+  --series wide_set_mirrored_run46888539663.json.gz` of `winmodel-series`; figures `data/model/timex_cases_model.json`, `timey_cases_model.json`).**
+  Put to him, none ruled on. *Time X:* of the 47 pairs of answers 16 are clear, 20 show no effect to time, 11 are too few; the clear gaps are 2 to 4
+  win points. Their boost 30 s away: +3.0 at 150 s, Time X 150 s (78% of draws). A flag in hand overcapped: 90 s (+4.0 at 120 s; a gap of +3.5 already
+  there before the call). Their run answered at 15 s: +1.1 at 180 s and still growing (the stand-in's +2.2 at 60 s is gone: it was the flag lead priced
+  by rule); at 30 s, run again, a split's answer (any size), the base res and "down with their split in our base": no effect to time. After kills: down,
+  retreat to the pit 60 s (+1.9, gone by 150 s), fall to footmen unsettled (30 or 180 s); up, push for NPCs 60 s (-1.9, the worse answer), a backup flag
+  30 s (+2.6, flat to 120 s). The main fight with a split out: 60 to 150 s by the pair. *Time Y* (16,245 deaths): -2.5 at 10 s, -4.0 at 20 s, -4.4 at
+  60 s, -4.8 at 180 s; any death 40 s (draws spread), a spike 20 s (91%), the first death of a fight 20 s (100%), a burst on a hurt player 50 s, no spike
+  on him 120 s. *The price on the exchange read:* `exchange_cases(D, M, B)` prices each case (`p0`, `v` at every time of the record, `pre`) and
+  `LikeSpots(price=...)` is used by the examples (the chance at the call one more thing to be near on and level on); `cases.py exchange` itself is as it
+  was (no price). *`cases.py example`* (`example_build`, `example_facts`): one decision's facts for a sentence in R-962's form: the spot, the call, the
+  team's parts and win points, the 60 nearest like spots' parts and win points for each answer with a 90% range (a match one draw), the largest part the
+  two groups stand apart on, and the window's deaths with their faults from the stored report. A flag call that answers a run is read at the end of its
+  own exchange, each like spot at its own (among the read spots); every other family at the seconds given. Eight examples were written from it by hand
+  (a flag run MBP v Crew 18:46; run again BcS v Book 1:47; their boost One v Crew 12:50; down after kills MBP v Crew 12:56; up after kills BcS v Book
+  19:18; the main fight with a split out MBP v Crew 10:38; the answer to a split One v Crew 3:08; a death MBP v Crew 19:13). Found on the way: (1)
+  where a runner is stopped the exchange ends at the next boost, which in the first example is 155 s on, past a second fight and a Lord push (-8 at the
+  read, -47 at 90 s): put to him whether it should end when the last runner is in or stopped; (2) a window of 150 s runs into the next decision (the
+  main fight example's whole fall is the deaths the next numbers moment is told for); (3) in three of the examples the team's chance at the call lies
+  9 to 20 points off its like spots' (they do not stand round it): `Scenario` and `LikeSpots` carry the chance as one variable among many. Not built:
+  the sentences themselves in `cases.py` (they wait on his word on the examples); like spots level at the start as a gate on a card.
+
 - **The account sentences made clearer (his 13 points on the match report, 2 December 2026; words only: no play, figure or reading changed).** In
   `cases.py`, the accounts of a split, a push on a flagger and the opening (`split_account`, `push_account`, `_answer_words`, `_followed_words`).
   By the Report lane's map the page does points 1, 2, 4 to 8 and the rows of 3, from sentences left in their form; `cases.py` does: 3 no base res
