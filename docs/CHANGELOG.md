@@ -2,6 +2,10 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Fable, Reading lane): instant skills' uses; round 2's step 3, the runner pushed
+- A check (R-452, R-707): gvg.report records a stance, a shout or a flash enchantment as `skill.activated` and no module read it, so every instant skill read as always off recharge. `Forensics.casts` takes those rows in as uses (the record checked on eight matches first: 3,478 rows, all instants). Development set: no play and no execution record moves; one flag-save row loses a false chance; step 1's 61 knockdown faults all stand.
+- Step 3 (`execution.runner_pushed`; R-910, R-922): his speed, his defence on the players pushing him and his team's help, read over the play's span (RACK's Mes/A 1:08 to 3:53, not the push record's 1:54); the usual wait measured, 1.5 s (81 defences used). 827 rows on the development set, no play moved, 323 Classic rows pass. `round2-reading` c286a29a; notes 44.
+
 ## 2026-12-02, evening (Fable, Reading lane, a new session): R-983 filed
 - His word "(a)": the fit of record lands with round 2 at its checkpoint, not before; until then the reports and Sentences use the wide set's held-out series of run 46888539663 (`winmodel-series` 120da00). DEFINITIONS, HANDOFF to match; documents only.
 - Round 2 on `round2-reading`: `price-switch` and main merged in (no play differs on the development set); step 2 built, the main fight while a split is out (R-914; `execution.main_even_rows`): 114 rows in 42 of 82 matches, no play moved, 323 Classic rows pass (2310a33e; notes 44).

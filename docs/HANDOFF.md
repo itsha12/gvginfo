@@ -35,9 +35,9 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
   `winmodel-series` 120da00, `wide_set_mirrored_run46888539663.json.gz`. Nothing but documents is on main.
 - R-969: a cap with no player is given a team (Phase B). R-970: the obelisk's caps are caps, read 2 to 3 s early.
   R-971: no vine seed in the win model. R-972: strength counts for less as the clock runs. R-973: all 22 in one run.
-- `round2-reading` (2310a33e; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0, 1 and 2 (the main fight
-  while a split is out: 114 rows on the development set, no play moved), with `price-switch` and main merged in. 323
-  Classic rows pass. Round 1's Train batch: run 46674645824, main 520e408.
+- `round2-reading` (c286a29a; notes `docs/engine_notes/44-round-2.md`): round 2's steps 0, 1, 2 and 3 (the runner
+  pushed and his speed: 827 rows on the development set, no play moved), instant skills' uses read (stances, shouts,
+  flash enchantments: no play or execution record moved), with `price-switch` and main merged in. 323 Classic rows pass. Round 1's Train batch: run 46674645824, main 520e408.
 
 ## Next
 1. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch; `price-switch`
@@ -45,10 +45,11 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
    win model's price the default, the account's parts and the win chance line told from the win model.
    **Opus:** the Train batch writes and keeps the series and runs the reports on it; the digest gains a hash of
    the per-play execution measures (they moved unseen, notes 45).
-2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; step 2 done): next 3 (the runner pushed),
-   then 12, 13b, 4, 5, 13a, 7, 8, 10 with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk
+2. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; steps 2 and 3 done): next 12,
+   then 13b, 4, 5, 13a, 7, 8, 10 with 9, 6, 11, the rest of 13; the cap with no player (R-969); the obelisk
    cap's second (R-970). **For Sentences and Report:** the main-fight rows are in `flag_cost[rid].even` with
-   `main`: true, `splits`, `ids` (notes 44, step 2); `execution.say_even` says them.
+   `main`: true, `splits`, `ids` (notes 44, step 2); `execution.say_even` says them. The runner pushed: `flag_cost[rid]
+   .runner_pushed` (kinds `speed`, `defence`, `help`; notes 44, step 3), each record's `pushed`; `execution.say_pushed`.
 3. **Sentences (`round2-sentences` 43be880a; notes 22):** Time X, Time Y and eight worked examples read on the
    wide set's series and sent to the coordinator for him (five questions: the time each kind is read at; Time Y
    of a death; where a stopped runner's exchange ends; each example's form; like spots that do not stand round
@@ -60,8 +61,8 @@ and only the notes named beside the item you take up. Plan `docs/PLAN.md`; rulin
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
-- Step 2 (notes 44): a play takes a main fight's seconds only if its players are half or more of its team's side of
-  that fight; the smallest main fight read is 2 v 2; the even 8v8 and 7v7 rows keep their own test.
+- Step 2 (notes 44): a main fight's seconds go to a play whose players are half or more of its side; smallest 2 v 2.
+  Step 3: read over the play's span; a pusher is named by the push record or hit the runner in the 10 s before.
 - Sentences: "1 of Crew's split of 3 is defended by ..."; "waits back" on the flag cards too; no "caps over it" in any opening.
   A split still out but off their ground at the read is said "none of MBP's split is on Crew's side at that second".
 - The switch (notes 45): the record is the default of every fit in `model.py`; it is built on a price-only branch;
