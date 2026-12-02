@@ -17,8 +17,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map); with them Reading's two questions: is a
   frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
   NPCs" (no cut-off set)?
-- **2. The last minutes' view (R-975, R-977): his "Sure"**; built after the fit of record lands.
-- **3. The team report: his 13 points are filed (R-982)**; built by Report and Sentences; he marks the rest on the site.
+- **2. R-937's second look, the obelisk (spec 3.8, `opus-spec38` 94f4087, its section 5):** capped in 79 of 153 Isle of
+  Meditation matches, 67 of 120 caps in the first minute; the statues' Fireballs then land only on the other team.
+  (a) one line a cap; (b) recommended: that line plus who holds it and each team's Fireball hits, figures only;
+  (c) a decision of the opening. Put to him 2 December.
+- **3. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-991 (Sentences' five; the broken-clock matches out; the decision
   sentences on round 2's reports, R-990; Reading stops after step 11, R-991); the price (R-981; record R-983).
 - **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
