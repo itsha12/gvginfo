@@ -90,7 +90,7 @@ again in even games (strength gap under 100) to tell a fault of the input from a
    and the late gaps on players alive (+7 to +9), time down (+8) and a Lord damage lead by the weaker team (+18) are this one fault.
    Men v Crew 51683de9, 12:25 to 24:50: Men (505 stronger) 170 morale behind with the stand lost, said 54% on average, lost.
    Candidates: `strength with the clock` (the pair strength gap and minute), `strength with the field` (strength gap with morale, players
-   alive, knights, the stand, the fight state). The strength gap gets no curve of its own: its level at 0:00 stays the constant part. Waits on his word (R-946).
+   alive, knights, the stand, the fight state). The strength gap gets no curve of its own: its level at 0:00 stays the constant part. His word: yes (R-972).
 2. **The tiebreak in the last minute** (both prices). A Lord damage lead of 1,000+ from 27:00, strength gap under 250: said 80.5, won 97.6
    (+17.1, +11.6 to +22.2; 60 matches); with fewer players alive said 58.8, won 92.4 (+33.6; 20). 24:00 to 27:00 is not shown (+5.6, +8.2).
    Nothing tells the model the match ends: players alive and the fight count at 27:30 as at minute 10. hdm v HC 524ee2e7, 27:00: hdm 7,973
@@ -141,7 +141,7 @@ like readings by stage, price band, fight and start strength)
 - Not built: hexes on the enemy monks (+3.5), enchantments up (+2.6), a monk knocked down (+1.7) or interrupted (+1.1): each is read from a
   gvg.report field that is first to be checked against the raw record (R-707). The health lead by hall (+11 on Meditation, Jade and Nomad's,
   none on Imperial and Weeping Stone): after the run says what the health lead is worth. Meditation's Fireballs (+9.2 from +0.2, 65 matches)
-  and Druid's vine seed (-3.7, 98 matches): weak, and neither is read by the engine yet.
+  and Druid's vine seed (-3.7, 98 matches): weak, and neither is read by the engine yet; the vine seed is left off at his word (R-971).
 - It finds death penalty on a monk not clear (-1.6, -3.2 to +0.2) and one player at 45+ no different at equal totals (0.0); fault 9's clear
   slice is 33 matches of a team already 30 to 60 behind. `death penalty by player` stays for the run to say; it is the weakest of the nine.
 
@@ -211,8 +211,8 @@ MBP v Crew 18:46 (b2611ae9), the stand-in's price, 60 nearest like spots a call:
   12:45 two deaths, 64 to 39 to 57 in 10 s; 23:55 hdm's boost -20 at the tick (-16 without the fight state's swing of that reading).
 
 ## What follows
-1. His word on fault 1 (may the strength gap's weight change with the clock and the field: R-946), then the run of the candidates at a
-   checkpoint; its table decides which changes the win model keeps.
+1. The run of all 22 candidates (R-973; fault 1's two have his yes, R-972): an Opus session builds the workflow and starts it; its table
+   decides which changes the win model keeps.
 2. The price is switched once, after the run, and only after the checks are shown to him (R-946).
 3. The opening cap's fix with round 2's Phase B (R-969).
 4. Then R-947's check (faults against the gap) and the exact-second read of R-967 if the 30 s grid is too coarse.
