@@ -2,6 +2,9 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, evening (Opus, documents only): R-947's ten largest no-fault moments looked at
+- `docs/opus/r947-moments.md`: six real (One v Team 22:30, Dz v hook 8:32, One v cope 26:33, Book v Fun 6:12, DMG v chic 20:26, NwAy v Men 8:30), four faults of the price (the res and a boost priced only when they land; Book v Fun 1:53, RACK v OG 6:04, MBP v Dz 5:14, cope v Fun 1:05), none of the match end; the price also misses a Lord being killed until he dies.
+
 ## 2026-12-02, afternoon (Fable, Sentences lane): the gate; "a fair call, but no fault found" (`round2-sentences` fcb5cfb7)
 - `cases.py usual`: a result under the usual ends "A fair call, lost on execution." only where a death of the team's own in the window carries a fault, else "A fair call, but no fault found." (R-993); of 6,247 such results on round 1's plays, 4,030 have no fault found.
 - `cases.py gate` (R-956): by kind, no usual result leans on unseen matches (the largest +0.24 win points); in run again, the main fight and the answer to a split it is no nearer a team's result than the plain average of the call.
