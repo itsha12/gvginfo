@@ -671,6 +671,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   (`card`: read by the exporter by their form, written once in round 3, R-903; they still say the base res), the Other moments lines (a play's
   `scenario`, `jobs.py`, and `tools/golden/review.py`) and the death lines (`execution.py`): points 12 and 13 there are the Reading lane's.
   Checked on One v Crew cd45824c and MBP v Crew b2611ae9 from round 1's plays.
+  The split's defence lines again, in his form (2 December, later): "20 s in, Book's Ranger is undefended; BcS's 8 Monk on the way. 40 s in, 8 Monk
+  is defending Book's split (Ranger)." The defenders at each read and those on the way are named from the defending team's own plays of the split
+  (the stretch that holds that second, where it names as many as are counted there; else "one of BcS's players", "3 of BcS's players"); where
+  not all of the split is there, "Book's split (1 of 3 there)"; the same at both reads is said once ("20 and 40 s in, ...").
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its

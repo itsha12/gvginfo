@@ -5407,26 +5407,31 @@ def _held_on(s):
     return max((n for _, _, _, n, _ in s["stretches"]), default=0), secs
 
 
-def _answer_words(s, read, B, names=(), who=()):
-    """The answer a split has met `read` s after it is told, said by name where the names are at hand (his word, 2 December 2026: "Mes/A is defended by
-    Crew's Ritualist", not "1 of the split is on Crew's ground with 1 defending"). `who`: the split's players; `names`: the defenders. The answer's own
-    name (R-566, R-569) is said only where the sentence does not already say it (a collapse, the whole team): the similar spots name it."""
+def _answer_words(s, read, B, A, who=(), names=(), coming=(), named=False):
+    """The answer a split has met `read` s after it is told, in his form (2 December 2026: "20 s in, Book's Ranger is undefended; BcS's 8 Monk on the
+    way. 40 s in, 8 Monk is defending Book's split (Ranger)."): the split's players and the defenders by their role names, short clauses. `B`: the
+    defending team, `A`: the splitting team; `who`: the split's players; `names`: the defenders at that second and `coming`: those there within 20 s
+    more, where the plays name them; `named`: the defending team has been named in the sentence before, so its players are said without it. The
+    answer's own name (R-566, R-569) is not said here: the similar spots name it."""
     size, ans = _split_answer(s, read)
-    if ans is None: return f"{read} s in, the split is not on {B}'s ground (over by then, or not there yet)"
+    if ans is None: return f"{read} s in, {A}'s split is not on {B}'s ground (over, or not there yet)"
     k, n, mk = s["numbers"][s["at"].index(read)][:3]
     both = lambda L: L[0] if len(L) == 1 else ", ".join(L[:-1]) + " and " + L[-1]
-    on = both(list(who)) if who and len(who) == k else f"{k} of the split"
-    be = "is" if k == 1 else "are"
-    if ans == "nobody coming": return f"{read} s in, {on} {be} undefended, with nobody coming (no defender within 20 s more)"
-    if ans == "a defender on his way": return f"{read} s in, {on} {be} undefended, with a defender on his way (there within 20 s more)"
-    if ans == "the whole team": return f"{read} s in, {B}'s whole team is turning on {on} ({n} there so far)"
-    if ans == "a collapse": return f"{read} s in, {B} collapses on {on} with {n}, players come over from the main fight among them"
+    whole = bool(who) and len(who) == k
+    split = f"{A}'s split ({', '.join(who)})" if whole else f"{A}'s split ({k} of {len(who) or s['size']} there)"
+    if n == 0:
+        on = f"{A}'s {both(list(who))} {'is' if k == 1 else 'are'} undefended" if whole else f"{k} of {A}'s split {'is' if k == 1 else 'are'} undefended"
+        if ans == "nobody coming": return f"{read} s in, {on}; nobody coming"
+        return f"{read} s in, {on}; " + (f"{B}'s {both(list(coming))}" if coming else "a defender") + " on the way"
+    ours = "" if named else f"{B}'s "
     monks = "" if n == 1 or not mk else f", {'all' if mk == n else mk} of them monks" if mk > 1 else ", one of them a monk"
-    by = f"{B}'s {both(list(names))}" if names and len(names) == n else f"{n} of {B}'s players{monks}" if n > 1 else f"one of {B}'s players"
-    return f"{read} s in, {on} {be} defended by {by}"
+    by = ours + both(list(names)) if names and len(names) == n else f"{n} of {B}'s players{monks}" if n > 1 else f"one of {B}'s players" + (", a monk" if mk else "")
+    if ans == "the whole team": return f"{read} s in, {B}'s whole team is turning on {split}; {n} there so far"
+    if ans == "a collapse": return f"{read} s in, {B} collapses on {split}: {by}, from the main fight among them"
+    return f"{read} s in, {by} {'is' if n == 1 else 'are'} defending {split}"
 
 
-def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None):
+def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):
     """One split and its answer as sentences. `c`: its case (`split_cases`); `p`: the defending team's play of its first told stretch; `a`: the
     splitting team's first play of it; `s_`, `i`: its scenario among the like spots and its place there (None where its size has too few cases, or
     it was not on their ground 20 s in). Returns its record (`accounts`); `account_text` prints it."""
@@ -5456,7 +5461,17 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None):
             f"morale (the eight summed) {us} {_morale_words(mor[0][0])}, {them} {_morale_words(mor[1][0])}; {_flag_words(st['flag_lead'], us, them)}; "
             f"{us}'s pit: {', '.join(pit) if pit else 'no pit NPC left'}" + "".join(f"; {x}" for x in more) + f"; {us}'s chance of winning {ch['before']:.0f}%{_began_words(None if ch['at_0'] is None else ch['at_0'] / 100)}.")
     names = p["who"] if p["side"] == "defender" else ()
-    answer = f"The answer: {_answer_words(s, SPLIT_READS[0], us, names, who)}. " + _answer_words(s, SPLIT_READS[1], us, (), who) + "."
+    # the defenders by name at each read: from the defending team's plays of this split (`defs`: (from, to, who) of each stretch told), the one that holds that second
+    def there(read):
+        v = s["numbers"][s["at"].index(read)]
+        t = told + read
+        return next((list(w) for a_, b_, w in defs if a_ <= t <= b_ and v and len(w) == v[1] and w), [])
+    coming = lambda read: next((list(w) for a_, b_, w in defs if told + read < a_ <= told + read + 20 and w), [])
+    first = _answer_words(s, SPLIT_READS[0], us, them, who, there(SPLIT_READS[0]) or (list(names) if names else []), coming(SPLIT_READS[0]))
+    second = _answer_words(s, SPLIT_READS[1], us, them, who, there(SPLIT_READS[1]), coming(SPLIT_READS[1]), named=f"{us}'s " in first.replace(f"{us}'s ground", ""))
+    off = lambda x, r_: x[len(f"{r_} s in, "):]
+    if off(first, SPLIT_READS[0]) == off(second, SPLIT_READS[1]): answer = f"The answer: {SPLIT_READS[0]} and {SPLIT_READS[1]} s in, {off(first, SPLIT_READS[0])}."      # the same at both reads: said once
+    else: answer = f"The answer: {first}. {second}."
     # how the split went on, from its own record: every stretch it is told in, what it took and lost, how many of their players it held
     ST = sorted(s["stretches"], key=lambda x: (x[0], x[1]))
     along = [f"{cl(told + a_)} to {cl(told + b_)} " + _STRETCH.get(kd, kd + ", {n} on {k}").format(k=k, n=n, B=us) for a_, b_, k, n, kd in ST[:ALONG_MAX]]
@@ -5549,10 +5564,13 @@ def split_accounts(D, M, B, test=True):
         if foe and k.get("their_off") is not None and k.get("their_end") is not None: runs[(p["rid"], foe)].add((k["their_off"], k["their_end"], (p.get("their_runner") or {}).get("role")))
         if k.get("our_off") is not None and k.get("our_end") is not None: runs[(p["rid"], p["team"])].add((k["our_off"], k["our_end"], (p.get("our_runner") or {}).get("role")))
     runs = {k: sorted(v, key=lambda x: (x[0], x[1], x[2] or "")) for k, v in runs.items()}
+    defs = collections.defaultdict(list)                       # {(match, split): (from, to, who)} of the defending team's plays of each split, to name its defenders
+    for p in D["plays"]:
+        if p["play"] == "split" and p["side"] == "defender" and p.get("who"): defs[(p["rid"], p["split"]["id"])].append((p["t0"], p["t1"], list(p["who"])))
     out = collections.defaultdict(list)
     for c in sorted(C, key=lambda c: (c["rid"], c["t"], c["sid"])):
         s_ = S.get(c["scenario"])
-        out[c["rid"]].append(split_account(c, play[c["id"]], first.get((c["rid"], c["sid"])), s_, at.get((c["scenario"], c["id"])) if s_ is not None else None, K, M, B, D, tested if test else None, runs))
+        out[c["rid"]].append(split_account(c, play[c["id"]], first.get((c["rid"], c["sid"])), s_, at.get((c["scenario"], c["id"])) if s_ is not None else None, K, M, B, D, tested if test else None, runs, sorted(defs.get((c["rid"], c["sid"]), ()))))
     return out, skipped, {"K": K, "scenarios": {k: len(v) for k, v in by_s.items()}, "tested": {k: {x: t_[x] for x in ("rows", "matched", "advice", "v", "pre", "holds", "verdict") if x in t_} for k, t_ in tested.items()}}
 
 
