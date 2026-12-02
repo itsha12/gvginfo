@@ -1,0 +1,45 @@
+{
+ "about": "Stored replays whose clock cannot be trusted (R-989): gvg.report's recorded length is far short of the Lord's death and the base res drifts through the match, so no second of theirs is sure. Left out of every replay pool and of training, as the games with a henchman are (R-476, R-477); their results still count for ratings. Found by round 2's step 12 (docs/engine_notes/44-round-2.md); a list he ruled on, written by hand: a new match is added only at his word.",
+ "games": {
+  "1f65fd3b-9c22-5bb1-a488-86c87801b3a3": {
+   "teams": [
+    "RACK",
+    "hdm"
+   ],
+   "map": "Uncharted Isle",
+   "date": "2026-10-17"
+  },
+  "681495c7-8b87-5c28-a778-602ebbde4136": {
+   "teams": [
+    "cope",
+    "Crew"
+   ],
+   "map": "Uncharted Isle",
+   "date": "2026-10-21"
+  },
+  "7491864f-3ed3-598e-a617-536c20bade03": {
+   "teams": [
+    "hdm",
+    "Dz"
+   ],
+   "map": "Isle of Solitude",
+   "date": "2026-10-17"
+  },
+  "90ad5f3b-3457-5258-a098-0cd177e841cc": {
+   "teams": [
+    "hook",
+    "Team"
+   ],
+   "map": "Isle of Meditation",
+   "date": "2026-10-17"
+  },
+  "dc8e5146-885a-580a-a85f-dbb98df67857": {
+   "teams": [
+    "GW크",
+    "chic"
+   ],
+   "map": "Isle of Jade",
+   "date": "2026-10-21"
+  }
+ }
+}
