@@ -95,6 +95,50 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
 - With this step `price-switch` (54ac24e: `model.py`, `features.py`, `cache.py`, the time-down benchmark) and main are merged into the branch
   (41358f60), so the checkpoint's Train batch is the fit of record (R-983). Development set before and after the merge: no play differs.
 
+## Instant skills' uses (a check, R-452, R-707; 2026-12-02)
+- The fault: gvg.report records the use of a stance, a shout, a flash enchantment or a skill with no cast as `skill.activated` (`ca` in the trim) and
+  no module read it, so `Forensics.ready` read every instant skill as always off recharge (Men v RACK 45cf6756: Sprint 142 `ca` rows, no use).
+- The record first, on eight matches (Men v RACK and seven drawn): 3,478 `ca` rows, every one [t, "ca", agent, none, skill, none]; all of them a
+  stance (1,888), a flash enchantment (1,081), a shout (457) or a skill with no cast (52), none an attack skill or a spell; 8 follow a start of the
+  same skill inside a second (one use); 76 fall before the gates open. The gaps between one player's uses of a skill sit on its recharge (Sprint 15.1 s
+  and up, Harrier's Grasp 15.0); those under it are Dash (7.1 s against the skill data's 12), Harrier's Haste and Whirling Charge: the skill data's
+  recharge or an effect on it, not the record's (not looked into).
+- The fix at the root: `Forensics.casts` takes the `ca` rows in as uses (`_use`; read by `last_use` and `ready`), with no cast window; one inside
+  `INSTANT_SAME_S` (1 s) of a start of the same skill is that use. Development set: no play moves (6,926 the same), no execution record moves (6,893),
+  323 Classic rows pass; one row of `flag_saves` moves: of step 1's 61 "knocked down with a prevention ready" faults all 61 stand, and one (Men v NwAy
+  506102ee, 18:30, the AoB Derv) loses the chance of his own Fleeting Stability, which was recharging (the Prot's Aura of Stability stays).
+- Not done, for the list: `energy.py`, `pressure.py` and `movepower.py` read starts alone, so an instant skill's energy is in no reading of theirs.
+
+## Step 3: the runner pushed, and his speed (`execution.runner_pushed`; the specification's 3.2; R-910, R-922; 2026-12-02)
+- A record beside the plays (`flag_cost[rid].runner_pushed`), as `flag_saves` is; each execution record names the rows inside its play (`pushed`:
+  `own`, `their`). No play reads it: the development set's 6,926 plays are the same, 323 Classic rows pass; every execution record gains the key.
+  `execution.py pushed <report id> [m:ss]` says a match's rows (`say_pushed`). Every row: `t`, `tm`, `team`, `foe`, `id`, `who` (the runner), `side`
+  (as `flag_saves`), `kind`, `died`. Three kinds:
+  - `speed`, on every run of `SERIOUS_CARRY_S` or longer (`run`): a skill of group 1 ready and not used, his own (`own`) or a team mate's boost on
+    him (`by`). `unused` with `could_s` (never used on a run longer than its recharge; the flag seconds its uses would have saved); `missed`, each
+    stretch he was snared or pushed with it ready ([what, second, seconds in]). A count, and a fault only where he was caught after it (`caught`).
+  - `defence`, over the play in which he is pushed (`push`, with the push records inside it, `pushes`): each time a skill of group 4 was ready with a
+    pusher to cast it on (`on`), or his own stance or self-heal with a pusher's hit in the 10 s before (`own`). `cast`, `wait_s`, `open_s`, `late`.
+    Good where used; a fault where used late or left longer than 1.5 times the usual wait (R-941's form); a chance that closed sooner is context.
+  - `help`, one row a play: `pushers`, `by` (each team mate's hits and finished skills on them), `kd`, `intr`, `own_hits`. None is the fault.
+- The span. The push record on RACK's Mes/A ends at 1:54; the play runs 1:08 to 3:53 and his faults lie after 1:54. The rows are read over the play
+  "flagger pushed" (to the end of that flag, every push record on it inside); a push record no play took (a split on a carrier, R-430) keeps its own
+  span; a play that holds no record stops the reading (R-460). Who is pushing him at a second: the players a push record names at that second (its
+  backline monks left out), or any enemy but a backline monk who hit him or began a skill on him in the `PUSHFLAG_GAP_S` (10 s) before. A team
+  mate's hit, skill, knockdown or interrupt is help only on a player pushing him at that second, so the main fight's own trade is not counted.
+- The lists (R-921): group 1 (tagged `speeds_up`; Shadow of Haste, Siphon Speed and Primal Rage out; Godspeed only while he is enchanted, "Lead the
+  Way!" only with an ally in earshot) and group 4 (stops damage on a foe; Backfire, Decapitate, Gaze from Beyond out; Steam only on a Burning
+  pusher). The usual wait is `figures.usual_defence_wait_s`: 1.5 s, the middle one of the development set's 81 defences used; the run prints its own.
+- Men v RACK (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map), RACK's Mes/A pushed 1:08 to 3:53, against his account: Empathy
+  on Hammer B used at 1:25 (1.4 s) and 1:55; ready and left at 1:38 (6.5 s), 1:46 (7 s), 2:10, 2:30 (3.5 s: his "Empathy not cast" of 2:32), 3:00
+  and 3:10; used late at 2:16 (3.7 s) and 3:22 on the Ranger (8.5 s). Help: the AoB Derv 204 hits on the pushers, the Stand Mes Energy Surge, Mind
+  Wrack and Shatter Enchantment, 3 knockdowns and 2 interrupts on them. Speed: Enchanted Haste ready and unused while Crippled at 2:11, 2:43 and 3:30.
+- The development set: 827 rows. Speed 156 (59 faults, 97 counts); defence 362 (49 good, 32 used late, 206 left too long, 75 context); help 309
+  (152 with help, 157 with none).
+- Decided by Claude (his to overrule): the span and who is pushing, as above; a pusher is found on a grid of half a second; one figure for the usual
+  wait, in the lists file; a defence left unused is judged on how long its chance stood, the same cut-off as a late one.
+- Not built: the snares on a pusher who chases (step 13); a chance that closes for a second and opens again is two rows (1:36 and 1:38 above).
+
 ## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
 - **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
   (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual

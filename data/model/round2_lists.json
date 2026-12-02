@@ -29,7 +29,7 @@
   }
  },
  "figures": {
-  "usual_defence_wait_s": {"s": 2.1, "about": "PROVISIONAL until measured"},
+  "usual_defence_wait_s": {"s": 1.5, "about": "The usual wait of a pushed runner from a defence of his being ready with a use for it (a skill of group 4 he could cast on a player pushing him, or his own stance or self-heal with a pusher on him) to his using it: the middle one of the 81 defences used on the development set's 82 matches (2026-12-02). A defence used more than 50% later than this, or left unused for longer, is a fault (R-941's form; execution.LATE_REMOVAL). Every run prints its own figure beside this one; it is read again from all counted matches at round 2's checkpoint and changed here, nowhere else."},
   "usual_removal_wait_s": {"s": 2.1, "about": "The usual wait for a Cripple or a slowing hex on a runner to be taken off, from the first chance (a removal ready, energy, in reach, free to cast) to the removal landing: the middle one of the 111 such removals of the development set's 82 matches (2026-12-01). A removal more than 50% slower than this is late (R-941; execution.LATE_REMOVAL). Every run prints its own figure beside this one; it is read again from all counted matches at round 2's checkpoint and changed here, nowhere else."}
  }
 }

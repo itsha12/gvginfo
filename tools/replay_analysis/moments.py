@@ -3650,8 +3650,9 @@ def match_records(rid):
     THR_ = execution.thrown(EX_, ATT_)                                       # R-837: every spike thrown, whatever landed (a spike Aegis stops is no kill attempt); kept beside the plays
     FLS_, CGT_ = execution.fails(EX_, ATT_), EX_.caught()                    # every spike that did not kill with the strip missed (R-729, R-744), and the casts into a ready interrupt (R-743)
     SAV_ = execution.flag_saves(EX_, ATT_)                                   # round 2 (3.1; R-910, R-922): saving a flag run, in seconds of flag time; kept beside the plays, no play reads it
+    PSH_ = execution.runner_pushed(EX_, P)                                   # round 2 (3.2; R-910, R-922): the runner pushed and his speed; kept beside the plays, no play reads it
     EVN_ = execution.even_rows(EX_, P, ATT_, PRS_, DTH_, FLS_, CGT_)         # the even 8v8's execution-only rows (R-731): no play and no job, both teams read as trying to kill
-    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_, SAV_), "flag_saves": SAV_, "round2_checks": execution.round2_checks(EX_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
+    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_, SAV_, PSH_), "flag_saves": SAV_, "runner_pushed": PSH_, "round2_checks": execution.round2_checks(EX_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
                   "energy": energy.record(M, P, ticks, spots), "excuse": energy.excuse(M, P), "split_holds": jobs.split_holds(M, P),
                   "flag_moments": dict(collections.Counter(r["moment_rule"] for r in M.run_starts() if r["set_off"] is not None))}
     EXTRA[rid]["res_clock"] = execution.res_clock(EX_)       # R-907: where the base res falls on the stored clock (a count for his eye; nothing reads it)
@@ -3773,6 +3774,7 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
         with open(os.path.join(parts, r + ".json")) as f: return json.load(f)
     fm, fe, ep, ut, ut_m, sc, n_rec = collections.Counter(), collections.Counter(), [], collections.Counter(), 0, [], 0
     r2, sv = [], collections.Counter()                      # round 2: each match's checks of the data, and the rows of saving a flag run by side and kind
+    pv, dwaits = collections.Counter(), []                  # ... the rows of the runner pushed (3.2) the same way, and every wait of a pushed runner to use a defence that was ready
     waits = []                                              # ... and every wait from the first chance to a removal landing on a slowed runner (R-941: the usual one is the measure of a late removal)
     rc = []                                                 # R-907: each match's base res against the stored clock's two-minute mark
     with open(path, "w") as f:                               # written a match at a time: the three lists of the file are three passes over the parts
@@ -3796,6 +3798,9 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
             sc += [(r, c) for c in ex.get("selfcheck") or []]
             if (ex.get("res_clock") or {}).get("n"): rc.append((r, ex["res_clock"]))
             r2.append(ex.get("round2_checks"))
+            for x in ex.get("runner_pushed") or []:
+                pv[(x["side"], x["kind"] + (", late" if x.get("late") and x.get("cast") else ""))] += 1
+                if x["kind"] == "defence" and x.get("wait_s") is not None: dwaits.append(x["wait_s"])
             for x in ex.get("flag_saves") or []:
                 sv[(x["side"], x["kind"] + (", " + x["what"] if x["kind"] == "not interrupted" else ", late removal" if x.get("late") else ""))] += 1
                 if x["kind"] == "slowed" and x.get("wait_s") is not None: waits.append(x["wait_s"])
@@ -3821,6 +3826,11 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
         waits.sort()
         print(f"the usual wait for a removal on a slowed runner (R-941): {_ex.usual_wait():g} s in data/model/round2_lists.json; this run's own, the middle one of {len(waits)} removals after a chance: {waits[len(waits) // 2] if len(waits) % 2 else round((waits[len(waits) // 2 - 1] + waits[len(waits) // 2]) / 2, 2):g} s; "
               f"{sum(1 for w_ in waits if w_ > _ex.LATE_REMOVAL * _ex.usual_wait())} of them late (more than {round((_ex.LATE_REMOVAL - 1) * 100)}% slower)")
+    print("the runner pushed (round 2, 3.2), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(pv.items())) or "none"))
+    if dwaits:                                              # the figure a late defence is read against (R-941's form), beside this run's own
+        dwaits.sort()
+        print(f"the usual wait of a pushed runner to use a defence that is ready: {_ex.usual_defence_wait():g} s in data/model/round2_lists.json; this run's own, the middle one of {len(dwaits)} defences used: "
+              f"{dwaits[len(dwaits) // 2] if len(dwaits) % 2 else round((dwaits[len(dwaits) // 2 - 1] + dwaits[len(dwaits) // 2]) / 2, 2):g} s")
     print(f"self-check (R-488): {len(sc)} times a player is counted in two fights at once for {JOIN_S} s or longer, in {len({r for r, _ in sc})} matches")
     if blanks((x for r in out for x in part(r)["rec"]), (p for r in out for p in (part(r)["ex"] or {}).get("plays", []))): sys.exit(1)
     if r2_faults: sys.exit("FAULT (R-460), round 2's checks of the data: " + "; ".join(r2_faults))

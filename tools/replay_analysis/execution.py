@@ -3672,7 +3672,7 @@ def flag_saves(E, ATT=None):
     return sorted(out, key=lambda r: (r["t"], r["kind"]))
 
 
-def runner_pushed(E):
+def runner_pushed(E, P=None):
     """The runner pushed, and his speed (round 2, the specification's 3.2; R-910, R-922). A record beside the plays, as `flag_saves` is: no play reads it.
     Every row holds `t`, `tm`, `team`, `foe`, `id` and `who` (the runner), `side` and `kind`; `side` as in `flag_saves` ("fault", "count", "good" are the
     runner's team's entry, "context" nobody's). Three kinds:
@@ -3682,15 +3682,19 @@ def runner_pushed(E):
                  each stretch he was slowed (Crippled, a slowing hex) or pushed (the push record) in which it was ready, he free to use it, and it
                  was not used: [what, second, seconds into the stretch]. A figure ("count"), and a fault only where he was caught after the chance:
                  pushed, knocked down or killed (`caught`). A team mate's boost is read in those stretches alone, with him in reach.
-      defence    on a push on him (`Moments.flag_pushes`; `push`), each time a defence of his was ready with a use for it: a skill of group 4 that he
-                 could cast (`_free_to`) on a player pushing him who is not under it already (`on`; Weakness and Blind on a pusher who attacks,
+      defence    on a push on him (`push`: the span of the play "flagger pushed" among the plays `P`, which runs to the end of that flag and holds every
+                 push record on it, `pushes`; a push record no play took is read over its own span), each time a defence of his was ready with a use
+                 for it: a skill of group 4 that he could cast (`_free_to`) on a player pushing him who is not under it already. A player is pushing
+                 him at a second inside a push record he is named in (`Moments.flag_pushes`, the backline monks left out), or, anywhere in the span,
+                 where he has hit the runner or begun a skill on him in the PUSHFLAG_GAP_S before (`on`; Weakness and Blind on a pusher who attacks,
                  Steam on one who is Burning), or (`own`) his own stance or self-heal, ready with a pusher's hit or skill on him in the PUSHFLAG_GAP_S
                  before. Read over the whole push, each time it is ready again (R-922). `cast`: he used it, `wait_s` after the chance began; `open_s`:
                  how long the chance stood. Good where he used it; a fault where he used it late or left it for a while: longer than LATE_REMOVAL
                  times the usual wait (`usual_defence_wait`, R-941's form); a chance that closed sooner unused is context.
       help       on a push on him, what his team mates did to the players pushing him (R-922, the catalogue's "No peel"): `by`, each team mate with his
-                 hits on them and the skills he finished on them; `kd` and `intr`, the knockdowns and interrupts landed on them. Good where there
-                 was any; none is the row's fault."""
+                 hits on them and the skills he finished on them; `kd` and `intr`, the knockdowns and interrupts landed on them: each counted only
+                 at a second its target is pushing him (as above), so that the main fight's own trade is not help. Good where there was any; none
+                 is the row's fault."""
     import movepower, re
     from common import CAST_R, SERIOUS_CARRY_S, PUSHFLAG_GAP_S, FIGHT_CLOSE
     F, m, M = E.F, E.m, E.M
@@ -3770,58 +3774,77 @@ def runner_pushed(E):
                     c = caught(at)
                     out.append({"t": round(at, 1), **base(a, tm), "run": [round(t0, 1), round(t1, 1)], "side": "fault" if c else "count", "kind": "speed", "skill": name, "own": h == a,
                                 "by": F.name(h), "unused": unused, "could_s": could, "missed": missed, "caught": c, "died": "died" in c})
-    # 2. his defence on the players pushing him, and his team's help, on every push on him
-    for a, rows in pushes.items():
+    # 2. his defence on the players pushing him, and his team's help, over every play in which he is pushed
+    spans, taken = [], set()                               # (the runner, from, to, the push records inside)
+    for q in P or ():
+        if q.get("play") != "flagger pushed": continue
+        a = next((b for b in pushes if m.team(b) == q["tm"] and m.roles[b] == q["who"][0]), None)
+        rs = [r for r in pushes.get(a, ()) if id(r) not in taken and q["t0"] - 1 <= r["t"] <= q["t1"] + 2]
+        if not rs: raise ValueError(f"runner_pushed: the play of {q['who'][0]} pushed at {q['t0']} s holds no push record (R-460)")
+        taken |= {id(r) for r in rs}
+        spans.append((a, min(q["t0"], rs[0]["t"]), max(q["t1"], max(r["t1"] for r in rs)), rs))
+    spans += [(a, r["t"], r["t1"], [r]) for a, rows in pushes.items() for r in rows if id(r) not in taken]
+    for a, t0, t1, rs in sorted(spans, key=lambda x: (x[1], x[0])):
         tm = m.team(a)
         mates, foes = [h for h in F.players(tm) if h != a], set(F.players(3 - tm))
-        for r in rows:
-            t0, t1 = r["t"], r["t1"]
-            ids = [b for b in r["ids"] if b not in E.monk] or list(r["ids"])
-            common = {**base(a, tm), "push": [t0, t1], "died": any(t0 <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ()))}
-            acts = sorted([u for u, b, tg_, _n in E.dm if tg_ == a and b in foes and t0 - PUSHFLAG_GAP_S <= u <= t1] + [c[2] for c in A_.get(a, ()) if c[0] in foes and t0 - PUSHFLAG_GAP_S <= c[2] <= t1])
-            on_him = lambda u: any(u - PUSHFLAG_GAP_S <= v < u for v in acts)
-            attacks = {b: any("Attack" in (sd.get("type") or "") for _s, sd in bar(b)) for b in ids}
-            for sid, sd in bar(a):
-                name, tg = tname(F, sid), tag_of(F, sid)
-                if tg is None: continue
-                parts, on = set(tg.get("parts") or ()), tg.get("on") or {}
-                if name in group(4):
-                    cond = "weakness" if "Weakness" in (tg.get("what") or "") else "blind" if "Blind" in (tg.get("what") or "") else None
-                    hex_ = "Hex" in (sd.get("type") or "")
-                    def target(u, sid=sid, sd=sd, name=name, cond=cond, hex_=hex_):
-                        for b in ids:
-                            if not F.alive(b, u) or (cond and not attacks[b]) or (hex_ and fx_up(E, b, name, u)) or (cond and not hex_ and F.has(b, "c", cond, u)): continue
-                            if when_ok(4, name, a, a, b, u) and _free_to(E, a, b, sid, sd, u, t1 + cast_s(sd)): return b
-                        return None
-                    own = False
-                elif ("stops damage" in parts and on.get("stops damage") == "self") or ("heals" in parts and on.get("heals") == "self"):
-                    target = lambda u, sid=sid, sd=sd: a if on_him(u) and can(a, sid, sd, u) else None
-                    own = True
-                else: continue
-                u = t0
-                while u <= t1 + 1e-6:
-                    b = target(u)
-                    if b is None: u += .5; continue
-                    v = u
-                    while v + .5 <= t1 + 1e-6 and target(v + .5) is not None: v += .5
-                    use = next(iter(uses(a, sid, u, v + .5)), None)
-                    wait, open_s = (round(use - u, 1) if use is not None else None), round(v - u, 1)
-                    late = (wait if use is not None else open_s) > LATE_REMOVAL * usual
-                    if use is not None or open_s >= REACT_S:
-                        out.append({"t": round(u, 1), **common, "side": "fault" if late else "good" if use is not None else "context", "kind": "defence", "skill": name, "own": own,
-                                    "on": None if own else m.roles[b], "cast": use is not None, "wait_s": wait, "open_s": open_s, "late": late})
-                    u = (use if use is not None else v) + .5
-            by = collections.defaultdict(lambda: {"hits": 0, "skills": []})
-            for u, s_, tg_, _n in E.dm:
-                if s_ in mates and tg_ in ids and t0 <= u <= t1: by[s_]["hits"] += 1
-            for c in F._casts:
-                if c[0] in mates and c[1] is not None and c[5] in ids and c[4] == "finished" and t0 <= c[2] <= t1: by[c[0]]["skills"].append(tname(F, c[1]))
-            kd = sum(1 for b in ids for k in F.kds_on(b, t0, t1) if k[1] in mates or k[1] == a)
-            it = sum(1 for i in m.o.get("interrupts") or [] if i[0] is not None and t0 <= i[0] / 10 <= t1 and i[3] in ids and (i[1] in mates or i[1] == a))
-            mine = sum(1 for u, s_, tg_, _n in E.dm if s_ == a and tg_ in ids and t0 <= u <= t1)
-            out.append({"t": t0, **common, "side": "good" if by else "fault", "kind": "help", "pushers": [m.roles[b] for b in ids],
-                        "by": [{"who": m.roles[h], "id": h, "hits": v["hits"], "skills": sorted(set(v["skills"]))} for h, v in sorted(by.items(), key=lambda x: -x[1]["hits"] - len(x[1]["skills"]))],
-                        "kd": kd, "intr": it, "own_hits": mine})
+        stretch = [(r["t"], r["t1"], [b for b in r["ids"] if b not in E.monk] or list(r["ids"])) for r in rs]
+        common = {**base(a, tm), "push": [t0, t1], "pushes": [[x[0], x[1]] for x in stretch], "died": any(t0 <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ()))}
+        acts_by = collections.defaultdict(list)       # each enemy's hits and skills begun on the runner
+        for u, b, tg_, _n in E.dm:
+            if tg_ == a and b in foes and t0 - PUSHFLAG_GAP_S <= u <= t1: acts_by[b].append(u)
+        for c in A_.get(a, ()):
+            if c[0] in foes and t0 - PUSHFLAG_GAP_S <= c[2] <= t1: acts_by[c[0]].append(c[2])
+        acts = sorted(u for L in acts_by.values() for u in L)
+        on_him = lambda u: any(u - PUSHFLAG_GAP_S <= v < u for v in acts)
+        _pa = {}
+        def pushing(u):                                # who is pushing him at u
+            k = round(u * 2)
+            if k not in _pa:
+                _pa[k] = sorted({b for s_, e_, I in stretch if s_ <= u <= e_ for b in I} | {b for b, L in acts_by.items() if b not in E.monk and any(u - PUSHFLAG_GAP_S <= v <= u for v in L)})
+            return _pa[k]
+        ids = sorted({b for _s, _e, I in stretch for b in I} | {b for b in acts_by if b not in E.monk})
+        attacks = {b: any("Attack" in (sd.get("type") or "") for _s, sd in bar(b)) for b in ids}
+        for sid, sd in bar(a):
+            name, tg = tname(F, sid), tag_of(F, sid)
+            if tg is None: continue
+            parts, on = set(tg.get("parts") or ()), tg.get("on") or {}
+            if name in group(4):
+                cond = "weakness" if "Weakness" in (tg.get("what") or "") else "blind" if "Blind" in (tg.get("what") or "") else None
+                hex_ = "Hex" in (sd.get("type") or "")
+                def target(u, sid=sid, sd=sd, name=name, cond=cond, hex_=hex_):
+                    for b in pushing(u):
+                        if not F.alive(b, u) or (cond and not attacks[b]) or (hex_ and fx_up(E, b, name, u)) or (cond and not hex_ and F.has(b, "c", cond, u)): continue
+                        if when_ok(4, name, a, a, b, u) and _free_to(E, a, b, sid, sd, u, t1 + cast_s(sd)): return b
+                    return None
+                own = False
+            elif ("stops damage" in parts and on.get("stops damage") == "self") or ("heals" in parts and on.get("heals") == "self"):
+                target = lambda u, sid=sid, sd=sd: a if on_him(u) and can(a, sid, sd, u) else None
+                own = True
+            else: continue
+            u = t0
+            while u <= t1 + 1e-6:
+                b = target(u)
+                if b is None: u += .5; continue
+                v = u
+                while v + .5 <= t1 + 1e-6 and target(v + .5) is not None: v += .5
+                use = next(iter(uses(a, sid, u, v + .5)), None)
+                wait, open_s = (round(use - u, 1) if use is not None else None), round(v - u, 1)
+                late = (wait if use is not None else open_s) > LATE_REMOVAL * usual
+                if use is not None or open_s >= REACT_S:
+                    out.append({"t": round(u, 1), **common, "side": "fault" if late else "good" if use is not None else "context", "kind": "defence", "skill": name, "own": own,
+                                "on": None if own else m.roles[b], "cast": use is not None, "wait_s": wait, "open_s": open_s, "late": late})
+                u = (use if use is not None else v) + .5
+        by = collections.defaultdict(lambda: {"hits": 0, "skills": []})
+        for u, s_, tg_, _n in E.dm:
+            if s_ in mates and tg_ in foes and t0 <= u <= t1 and tg_ in pushing(u): by[s_]["hits"] += 1
+        for c in F._casts:
+            if c[0] in mates and c[1] is not None and c[5] in foes and c[4] == "finished" and t0 <= c[2] <= t1 and c[5] in pushing(c[2]): by[c[0]]["skills"].append(tname(F, c[1]))
+        kd = sum(1 for b in ids for k in F.kds_on(b, t0, t1) if (k[1] in mates or k[1] == a) and b in pushing(k[0]))
+        it = sum(1 for i in m.o.get("interrupts") or [] if i[0] is not None and t0 <= i[0] / 10 <= t1 and i[3] in ids and (i[1] in mates or i[1] == a) and i[3] in pushing(i[0] / 10))
+        mine = sum(1 for u, s_, tg_, _n in E.dm if s_ == a and tg_ in foes and t0 <= u <= t1 and tg_ in pushing(u))
+        out.append({"t": t0, **common, "side": "good" if by else "fault", "kind": "help", "pushers": [m.roles[b] for b in ids],
+                    "by": [{"who": m.roles[h], "id": h, "hits": v["hits"], "skills": sorted(set(v["skills"]))} for h, v in sorted(by.items(), key=lambda x: -x[1]["hits"] - len(x[1]["skills"]))],
+                    "kd": kd, "intr": it, "own_hits": mine})
     return sorted(out, key=lambda r: (r["t"], r["kind"]))
 
 
@@ -3931,7 +3954,7 @@ def say_checks(rows):
     return L, faults
 
 
-def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None):
+def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None):
     """{play id: its execution record} for the plays of one match (kept beside the plays; no play reads it). With the match's deaths (`deaths`), each record
     carries `deaths`: for the play's own players and for the enemy players it met, which deaths fell inside the play (their places in the deaths record), so
     the faults are said on the play (stage X4). With the kill attempts (`attempts`, `pressure`), each carries `attempts` and `pressure` the same way: the
@@ -3970,6 +3993,10 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
             X, Y, t0, t1 = E.players(p)
             Xs, Ys = set(X), set(Y)
             r["saves"] = {"own": [i for i, x in enumerate(SAV) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(SAV) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if PSH is not None:                                # round 2 (3.2): the rows of `runner_pushed` inside the play, as places in `runner_pushed`, as `saves`
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            r["pushed"] = {"own": [i for i, x in enumerate(PSH) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(PSH) if x["id"] in Ys and t0 <= x["t"] <= t1]}
         out[p["id"]] = r
     return out
 
@@ -4002,7 +4029,7 @@ if __name__ == "__main__":
             if bad_: sys.exit("FAULT (R-460): " + "; ".join(bad_))
             sys.exit()
         if a[0] == "pushed":
-            for r in runner_pushed(E_):
+            for r in runner_pushed(E_, __import__("jobs").plays(M, M.records())):
                 if r["t"] >= frm: print(say_pushed(r) + "\n")
             sys.exit()
         for r in flag_saves(E_, attempts(E_)):
