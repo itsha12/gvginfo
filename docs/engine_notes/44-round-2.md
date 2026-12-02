@@ -266,6 +266,43 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
 - Decided by Claude (his to overrule): a cancelled resurrection is counted, not named (fake casts); the three returns the record does not explain
   are said as they are.
 
+## Step 13a: a snare ready and unused (`execution.snare_chances`, `say_snare`; `execution.py snares`; the specification's 3.7; R-916, R-991; 2026-12-02)
+- What it is. A record beside the plays (`flag_cost[rid].snares`), the mirror of `flag_saves` and `escapes`, read for the team that holds the snare.
+  Two units (`unit`): `push`, a player pushing the other team's runner over the push (the spans and the pushers `runner_pushed` reads, moved unchanged
+  into `_push_spans` and `_pushers`, which both readings call); `collapse`, a defender who came to a collapse on a split (the defenders' play of the
+  stretch `escapes` reads), for each player of the split. One row for each holder, snare and target over the span. No play reads it.
+- A chance: a stretch in which the target is alive and not slowed already, the holder is pushing him or came to the collapse, the target is in the
+  skill's reach (`intr_range`: bow range, melee reach, cast range; half of it for a skill of half range) and the holder could use it (a spell or signet
+  by `_free_to`; an attack or a stance by its recharge, his hands, his energy, and not Blinded). It counts where it stood `REACT_S` or he used it.
+- The rows. `snare unused`: he had the chance and began no snare of that kind on the target in the whole span (`chances`, `open_s`; `elsewhere` where
+  he used it on another player in a chance: then no fault). A fault where the target got away (`away`: the flag was captured and the runner did not die
+  on the push; the split player did not die within `SAVE_DEATH_S`), context where he did not. `snare used`: good; `uses` [second, seconds after the
+  chance began, landed, seconds it cost him], with the chances he left besides as a figure. No new cut-off (R-465).
+- The list (`round2_lists.json`, group 7; `GROUP_RULES[7]` is `_slows`): tagged as slowing a foe, the catalogue's not-snares left out. Left out by
+  Claude, each with its reason in the file (the record cannot tell their chance): Axe Rake, Crippling Slash (adrenaline), Black Mantis Thrust, Mantis
+  Touch, Grasping Earth, Spike Trap, Aura of Thorns, "You're All Alone!", Mind Freeze. On a condition the reading tests: Melandru's Shot and Harrier's
+  Grasp (the target moving, by his position samples), Maiming Spear (Bleeding), Freezing Gust (no Water Magic hex on him).
+- The development set (82 matches): 451 rows in 64 matches. Push: 159 used, 25 unused with the flag in (faults), 16 unused, flag not in. Collapse: 168
+  used, 40 unused and he got away (faults), 43 unused and he died. Faults by skill: Caltrops 20, Pin Down 18, Signet of Pious Restraint 7, Harrier's
+  Grasp 5, Siphon Speed 4, Freezing Gust 4. Rows by skill: Harrier's Grasp 132, Caltrops 111, Pin Down 68, Siphon Speed 32.
+- **Found, a limit of the record (a check, R-707; not mended):** of 474 uses, 183 read as landed, 51 as not, 240 as "not recorded". The effects record
+  names no caster for a Cripple from a melee hit under Harrier's Grasp (194 uses: all "not recorded" unless a Cripple of his is named), and writes
+  Caltrops' Cripple as a condition of no kind and no caster beside its Bleeding (옷옷옷옷 v RACK a8ba43a8, 6:18 and 6:31). So (a) `landed` and `cost_s` are
+  not to be said for those two skills, and (b) a player Crippled by Caltrops is not read as slowed by `_snare_at`, `flag_saves` or `escapes`, and
+  may be given a chance here while he is Crippled. To do before the checkpoint: count the conditions of no kind over the counted matches and say
+  whether one beside a Bleeding at a Caltrops' end is its Cripple; then `E.crip` takes it in and the three readings are run again.
+- Checks: against the run before, no play differs (6,936 the same) and no other record differs (6,903 execution records but for the new `snares`
+  key); `review.py score` with main's key: 323 Classic rows pass, the other counts the same.
+- Example for his eye: RJT v RACK (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map), RACK's Ranger pushing RJT's Mes/A 10:04 to
+  10:49: Pin Down ready and the runner in bow range for 21.5 s from 10:05, never used on him; the flag went in. Men v RACK 45cf6756, 1:11 to 3:53:
+  Men's Ranger used Pin Down on RACK's Mes/A seven times, five landed, 17.8 s of his flag time.
+- For Sentences and Report: `flag_cost[rid].snares` ({t, tm, team, foe, id, who, unit, span, on, on_id, skill, away, died, chances, open_s, side,
+  kind; `uses`, `landed`, `cost_s` or `elsewhere`; `flag` on a push; `play`, `full` on a collapse}); each execution record's `snares` (`own`, `their`);
+  `execution.say_snare(r)`. `gap_faults` takes its faults ("snare unused: he got away").
+- Decided by Claude (his to overrule): one row a holder, snare and target over the span, a fault only where none was begun on him in the whole span;
+  a target slowed already is no chance; a backline monk who came to a collapse with a snare is read as any defender; group 7's left-outs.
+- Not built (round 3, R-991): the split's speed and escape skills kept for its escape; how fast NPCs fell; when a split left and the chase.
+
 ## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
 - **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
   (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual

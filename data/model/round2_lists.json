@@ -1,5 +1,5 @@
 {
- "about": "Round 2's lists (R-921, approved by Denning 2026-11-30; the words and his answers are in docs/opus/round2-lists.md and section 5 of docs/opus/execution-round2-draft.md: change them together). Each group is a rule over data/model/skill_tags.json, which execution.group() applies, with the named exceptions kept here: `out` are skills the rule takes in and he left out, `in` are skills he put in whatever the rule says. A skill tagged later falls into its group without a new list. Names as in the tag file (no \" (PvP)\"). `when` holds the skills he left in on a condition, which the reading tests (execution.group_when). Groups 5 and 6 are added with the readings that use them (round 2's steps 7 and 8).",
+ "about": "Round 2's lists (R-921, approved by Denning 2026-11-30; the words and his answers are in docs/opus/round2-lists.md and section 5 of docs/opus/execution-round2-draft.md: change them together). Each group is a rule over data/model/skill_tags.json, which execution.group() applies, with the named exceptions kept here: `out` are skills the rule takes in and he left out, `in` are skills he put in whatever the rule says. A skill tagged later falls into its group without a new list. Names as in the tag file (no \" (PvP)\"). `when` holds the skills he left in on a condition, which the reading tests (execution.group_when). Group 7 (round 2's step 13a) is Claude's (R-899), his to overrule. Groups 5 and 6 are added with the readings that use them (round 2's steps 7 and 8).",
  "groups": {
   "1": {
    "name": "Speed on a run",
@@ -26,6 +26,13 @@
    "rule": "tagged as stopping disables",
    "out": {"Ward of Stability": "his answer, 2026-11-30"},
    "in": {}
+  },
+  "7": {
+   "name": "A snare on their runner or on a split player (step 13a: a snare ready and unused)",
+   "rule": "tagged as slowing a foe, the catalogue's not-snares left out (execution._slows). `out` here are Claude's (R-899), not his: the snares whose chance the record cannot tell, so no chance is read for them",
+   "out": {"Axe Rake": "adrenaline, and it Cripples only a foe with a Deep Wound", "Crippling Slash": "adrenaline: the record does not hold it, so 'ready' cannot be told", "Black Mantis Thrust": "a lead attack that Cripples only a hexed foe", "Mantis Touch": "it counts as an off-hand attack: the lead before it is not read", "Grasping Earth": "no target: the foes near the caster", "Spike Trap": "a trap, set on the ground", "Aura of Thorns": "no target, and it Cripples only as it ends", "\"You're All Alone!\"": "only on a foe not near an ally", "Mind Freeze": "its slow hangs on the two players' energy"},
+   "in": {},
+   "when": {"Melandru's Shot": {"when": "moving", "about": "it Cripples a moving foe"}, "Harrier's Grasp": {"when": "moving", "about": "his melee hits Cripple a moving foe: read with the target in melee reach"}, "Maiming Spear": {"when": "bleeding", "about": "it Cripples a Bleeding foe"}, "Freezing Gust": {"when": "no Water Magic hex", "about": "it slows a foe under no Water Magic hex (under one it strikes for damage)"}}
   }
  },
  "figures": {
