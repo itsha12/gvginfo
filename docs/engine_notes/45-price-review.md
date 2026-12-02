@@ -418,6 +418,31 @@ to 26:00 0.3461; the last two minutes 0.2614 for the stand-in's 0.3328. Next to 
 two-minute steps and the boost that cannot be stopped, in one fit. Still wrong: the stronger team behind from minute 10 (8 points), a team held in its
 base late (5 to 6), the over-reaction (a quarter of its jumps undone), a team with more players out at the end 3.5 too high.
 
+## The blending look (2 December, his word: "there may be combinations that could be more optimal"; no fit, no run)
+On the stored held-out series of the three runs (33 candidates and the stand-in, mirrored, the same 111,246 readings). Base: the four together with
+the tiebreak reached (0.3448). Each other price is blended with the base in log odds, its weight chosen on nine groups of matches and scored on the
+tenth; the gain is paired by match (* = clear of nought). A scratch script outside the repository.
+- **No candidate's blend beats the base clear of nought.** Blending with `as it is` alone gives +0.0007 (two fits averaged are steadier), so that is
+  the line: morale in two and the first five together +0.0009, the 28:00 cut, counts smoothed, usual time down +0.0008, the rest of run 1 +0.0003 to
+  +0.0007, strength with the clock +0.0006, the three inputs +0.0007, death penalty by player, the monks' energy, a health lead +0.0004 to +0.0006
+  (the base holds them). Run 3's: the monks under pressure +0.0002, the clock's steps and the boost 0.0000, the fight state before, deaths to the end,
+  pinned in its base -0.0001, strength learned -0.0002 to -0.0004, all together -0.0003. None gains in the last two minutes.
+- **The stand-in is the one price that adds:** +0.0027 (-0.0001 to +0.0053) at its chosen weight (0.29); at a fixed 0.2, +0.0028 (+0.0008 to +0.0047)*,
+  with +0.0021* at 0 to 5 minutes and +0.0081 (+0.0024 to +0.0138)* at 18:00 to 26:00. It is a small straight-line model, calm where the win model
+  over-reacts, and it reads two things the win model does not: gvg.report's aggressiveness lead (the 28:00 score) and its Lord health.
+- Overlaps (the change each makes to the four together, correlated; whole | 26:00 to 28:00): deaths to the end with the clock's steps 0.48 | 0.85
+  (one change late); the tiebreak reached with deaths to the end 0.38 | 0.41, with the clock's steps under 0.15 | 0.66; the two of strength learned
+  0.96; the boost, the monks and pinned with nothing (under 0.3). In run 1: a full pit, fight in a base and the boost's gain move together (0.72 to 0.80).
+- **Combinations proposed to fit (each on the base; the base again as the same-run line; 70 fits):**
+  1. with the clock in two-minute steps and the boost that cannot be stopped: each mends its check at no loss, and neither overlaps the tiebreak.
+  2. (1) with `out_to_end_diff` alone, without its two pairs: the late gain (+0.0090) with the pairs that cost before 26:00 left out.
+  3. (1) with `monk_hexes_diff` alone: the one monk input whose check moved, without the three that added jumps.
+  4. (1) with the stand-in's two inputs the win model lacks, the aggressiveness lead and gvg.report's Lord health (a new column each, R-707 first).
+  5. (1) fitted steadier (eight bags for four): the averaging gain every blend shows, kept white box.
+  6. (1) with (3) and (4): the widest set the blends support.
+  Left out, with why: strength learned from the match (hurts), pinned in its base and the fight state before (hurt a hair, blend nil), the first
+  run's inputs (blend at the averaging line).
+
 ## What follows
 1. His word on the price (HANDOFF, "Open for Denning"); then the switch, once (R-946): the fit of record, the win model mirrored in
    `cases.py`'s price, the plays compared with the run before; the worked examples, Time X and Time Y follow it (Sentences).
