@@ -5415,7 +5415,13 @@ def _answer_words(s, read, B, A, who=(), names=(), coming=(), named=False):
     them; `named`: the defending team has been named in the sentence before, so a collapse's players are said without it. The answer's own name
     (R-566, R-569) is not said here: the similar spots name it."""
     size, ans = _split_answer(s, read)
-    if ans is None: return f"{read} s in, {A}'s split is not on {B}'s ground (over, or not there yet)"
+    if ans is None:
+        # none of the split stands on their ground at that second, and which it is is said (his word, 2 December 2026: "20 s in, MBP's split is
+        # already over (it ended at 9:20)." or "20 s in, none of MBP's split has crossed yet."); a split that has crossed and stands off their
+        # ground at that second (stepped back, still out) is said as that, never as not crossed
+        if s["end"] < s["told"] + read: return f"{read} s in, {A}'s split is already over (it ended at {cl(s['end'])})"
+        if s["crossed"] > s["told"] + read: return f"{read} s in, none of {A}'s split has crossed yet"
+        return f"{read} s in, none of {A}'s split is on {B}'s side at that second"
     k, n, mk = s["numbers"][s["at"].index(read)][:3]
     both = lambda L: L[0] if len(L) == 1 else ", ".join(L[:-1]) + " and " + L[-1]
     whole = bool(who) and len(who) == k
@@ -5531,8 +5537,12 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=()):
         else:
             test_line = (f"On unseen matches, for {c['scenario'][0].lower() + c['scenario'][1:]}: teams whose answer matched clear advice against those whose answer did not, {t_['v']['effect']:+.1f} win points "
                          f"({t_['v']['range'][0]:+.1f} to {t_['v']['range'][1]:+.1f}); " + ("the similar spots hold as advice." if t_["holds"] else "no gain shown, so the similar spots are a reading, not advice."))
+    # his word (2 December 2026): the test comes off the card and is said once at the report's foot for each kind of moment, in plain words. `foot`
+    # is that sentence, the last of `lines`, the same for every split of its size (the page prints one a kind; `tested` stays, the figures behind it)
+    kind_ = c["scenario"][0].upper() + c["scenario"][1:] if c.get("scenario") else None
+    foot = None if t_ is None else (f"{kind_}: checked on matches the engine had not seen: holds as advice." if t_.get("holds") else f"{kind_}: not proven on unseen matches: a description, not advice.")
     return {"id": c["id"], "kind": "split", "rid": c["rid"], "t": told, "t1": s["end"], "team": us, "by": them, "sid": c["sid"],
-           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "trade": trade, "followed": followed, "price": price or None, "similar": similar, "tested": test_line},
+           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "trade": trade, "followed": followed, "price": price or None, "similar": similar, "tested": test_line, "foot": foot},
            "chance": ch, "moved": moved, "hard": {H: {k: af[H][k] for k in ("deaths", "npcs", "boosts", "lead_change", "ended")} for H in HORIZONS},
            "size": len(who) or s["size"], "players": who, "answer": {str(r_): list(_split_answer(s, r_)) for r_ in SPLIT_READS}, "defenders": list(names),
            "took": {"pit_npcs": pitn, "npcs": dict(npcs), "lord_damage": round(lord)}, "split_deaths": len(sd), "defender_deaths": len(dd), "lasted": s["end"] - told,

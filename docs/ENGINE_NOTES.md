@@ -684,6 +684,12 @@ index pointing here. Read the section for a reading before changing it, and keep
   the next flag" (no "at the flag spawn"; the flag cards' "who waits back from 0:04" the same) and no "; Crew caps over it at 9:05" (the second
   team's opening flag is over when it is returned, which its own sentence says). "In other matches" in his form is composed by the page from
   the similar-spots line, which is unchanged.
+  His words on two lines he could not read (2 December). A read at which none of the split stands on their ground says which: "20 s in,
+  MBP's split is already over (it ended at 9:20)." or "20 s in, none of MBP's split has crossed yet."; a split is told once it has crossed, so
+  where it is still out and stands off their ground at that second it is said "none of MBP's split is on Crew's side at that second". The
+  test on unseen matches comes off the card and is said once at the report's foot for each kind: a split's `lines` end with `foot`, "A split
+  of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not
+  advice."; `tested` (line and record) stays, the figures behind it. The page places it; flag cards carry no such line yet.
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its
