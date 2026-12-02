@@ -1935,7 +1935,7 @@ def _usual_words(u):
     fl = u.get("flag lead change")
     flag = "" if fl is None else ", the flag lead level" if abs(fl) < 0.05 else f", {'gaining' if fl > 0 else 'giving up'} {abs(fl):.1f} flags of lead"
     r = u["win_points_range"]
-    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {u['win_points']:+.0f} win point{'' if round(abs(u['win_points'])) == 1 else 's'} ({r[0]:+.1f} to {r[1]:+.1f})"
+    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {'level' if round(u['win_points']) == 0 else format(u['win_points'], '+.0f') + ' win point' + ('' if round(abs(u['win_points'])) == 1 else 's')} ({r[0]:+.1f} to {r[1]:+.1f})"
 
 
 def usual_sentence(f):
@@ -1948,7 +1948,7 @@ def usual_sentence(f):
     flagfam = fam in ("flag", "again")
     mine = (NONE if call == NONE else EXCH_BOTH) if flagfam else call
     did = f"{us} {DID_WORDS[call]} {READS[0]} s after {'its own cap' if fam == 'again' else them + chr(39) + 's runner set off'}" if flagfam else f"{us}'s call: \"{call}\""
-    if "own" not in f: return f"{did}. Not read: {f['exchange']['why']}."
+    if "own" not in f: return f"{did}. Not read: {f['exchange']['why'] or 'the match ends before the read'}."
     o, p0 = f["own"], f["chance_at_call"]; e = f.get("exchange")
     if fam == "flag":
         when = f"By the end of the exchange at {cl(f['clock']['anchor'] + e['end'])} ({e['kind']})"

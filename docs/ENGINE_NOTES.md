@@ -705,7 +705,11 @@ index pointing here. Read the section for a reading before changing it, and keep
   ends (Reading's); the lines on the page (Report: `cases.usual_lines`); a death's line at 20 s (the death lines are `execution.py`'s and the
   exporter's `chance`: Reading and Report); the accounts' own "similar spots" line still reads 180 s (the page reads it by name: changed with
   Report, once). *Checked:* no play can move (cases.py builds none; `Scenario` and `LikeSpots` are unchanged at their defaults, and no other
-  module calls `exchange_end`); the development set and `review.py score` were not run in this session (no replays in the worktree).
+  module calls `exchange_end`). The development set at a724ab8a against 43be880a (`compare.py`): 82 matches, 6,933 plays, none changed, none gone,
+  none new. `review.py score` with main's key: 321 Classic rows pass, 2 fail, the two RACK double runs every run fails until round 2's
+  second-runner reading (Men v RACK 0:51, hold v RACK 3:04; R-983). Every decision of the run written (21,663 sentences, no failure): 534 flag
+  answers not read (the exchange or the match ends past the record), 437 with too few like spots of the same call (a split 234, a flag in hand
+  89, numbers 59, the main fight 55). After it: a usual result that rounds to nought is said "level"; a fixed read the match ends before says so.
 
 - **The account sentences made clearer (his 13 points on the match report, 2 December 2026; words only: no play, figure or reading changed).** In
   `cases.py`, the accounts of a split, a push on a flagger and the opening (`split_account`, `push_account`, `_answer_words`, `_followed_words`).
