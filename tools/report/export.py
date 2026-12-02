@@ -209,6 +209,18 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0, acc=()):
         except Exception as e: raise SystemExit(f"{rid[:8]} card {cid} at {clock(f['rec']['t'])}: the card's sentences could not be read ({type(e).__name__}: {e}); R-460")
     moments.sort(key=lambda x: x["t"])
     used = {i for mo in moments for i in mo["deaths"]}
+    # morale at the start and the end of a card's window (his point 6, 2 December): the replay's own record ("mo" events, each player's net max health),
+    # a team's players summed, as the engine's state.py reads it; checked equal to every flag card's start value on round 1's five reports (80 of 80)
+    mo_ev = collections.defaultdict(list)
+    for e in rp["ev"]:
+        if e[1] == "mo" and e[5] is not None: mo_ev[e[2]].append((e[0] / 10, e[5]))
+    def morale_at(tag, t):
+        return sum(next((n for tt, n in reversed(mo_ev.get(i, [])) if tt <= t), 0) for i, x in enumerate(ag) if x.get("player") and x["team"] == tm_of[tag])
+    for mo in moments:
+        mo["morale_end"] = {g: morale_at(g, mo["t"] + 180) for g in (A, B)}
+        if any(mo["morale"][g] != morale_at(g, mo["t"]) for g in (A, B)): raise SystemExit(f"{rid[:8]} {clock(mo['t'])}: the card's morale is not the replay's record (R-460)")
+    for a in accounts:
+        a["morale"] = [{g: morale_at(g, a["t"]) for g in (A, B)}, {g: morale_at(g, a["t1"] if a["kind"] == "opening" else a["t"] + 180) for g in (A, B)}]
 
     # the other families' situations are in `others`, in the engine's own reading (tools/golden/review.py: the Game review's rows)
     op = next((p for p in P if p["play"] == "opening"), None)
