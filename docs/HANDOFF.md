@@ -42,7 +42,7 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
 
 ## Next
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
-   `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check is done; next 13a, then 7, 8, 10 with 9 (after Opus's 3.8, checked), 6, 11, then the checkpoint (R-991:
+   `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check is done; next 13a, then 7, 8, 10 with 9 (after Opus's 3.8, `docs/opus/spec-3.8-vine-obelisk.md`, checked), 6, 11, then the checkpoint (R-991:
    the rest of 13 is round 3's); R-969; R-970. **Before 7, 8, 6 and 11:** read Opus's groundwork, `docs/opus/groundwork-round2.md`
    (each item's data checks and specification, marked done or open, with the commit it was checked against); check
    it against the data and the code, then build on it.
@@ -60,9 +60,11 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
    behind `LINES_ON` (off until R-947's check and the gate, R-990; `#/report/<id>/lines` shows it). Lands at the checkpoint.
 4. **Opus:** groundwork while Fable's usage runs short (started 2 December, his word): `docs/opus/groundwork-round2.md`, the data
    checks (R-707) and a specification for steps 7, 8, 6 and 11 and the Lord record's Blind and Blurred Vision misses;
-   `docs/opus/` only, nothing built; not the vine seed or obelisk. 3.8's specification (before Reading's step 9); then the Train batch keeps the
-   series and runs the reports on it, its digest with a hash of the per-play execution measures (notes 45); then the
-   script of the checkpoint's grid count and first ledger (R-958).
+   `docs/opus/` only, nothing built; not the vine seed or obelisk. **Done:** 3.8's specification, `docs/opus/spec-3.8-vine-obelisk.md`
+   (all stored matches; Reading checks it before step 9; its section 5 is R-937's second look). On `opus-spec38` 4a41f1b, to land
+   with the checkpoint (the checkpoint's Train batch must run it): the Train batch writes the win model's series in `prepare`,
+   runs the reports on it, keeps it on `winmodel-series` (LATEST); `digest.py`'s fourth hash, the per-play execution
+   measures; `tools/golden/coverage.py <plays> <series>`, the grid's count and first ledger, run in the families job.
 5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)

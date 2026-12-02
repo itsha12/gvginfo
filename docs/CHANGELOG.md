@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-02, night (Opus background lane): specification 3.8; the Train batch's series, digest and coverage count on `opus-spec38` 4a41f1b
+- `docs/opus/spec-3.8-vine-obelisk.md` replaces 3.8 of the round 2 draft, checked on all 124 Druid's Isle and 153 Isle of Meditation matches since 6 September. Seed: type id follows the seed by a chain rule (carrier of the seed's own team in 75 of 75 early caps); 137 kept home, 48 own circle and 27 theirs by 1:30, 34 later; the vine's path is not in the labels (a cell method given; no crossing read before it is drawn).
+- Obelisk at (4283, 1522): a cap is a spawn flag with no stand capture and a player within 400 of it: 120 caps in 79 matches, 67 in the first minute; the Fireballs (skill 1318 hints) hit only the team without it, 935 of 935. R-970's early second: the tenth dropped, plus 1.1 to 1.7 s before the game's message; no fixed lag added (R-465).
+- Train batch (`opus-spec38`, not on main): `prepare` writes `cases.py winmodel-series`; the reports wait for it (GVG_WINMODEL_SERIES); `finish` keeps it on `winmodel-series` and names it in LATEST; a trial reads LATEST.
+- `digest.py` fourth hash: per-play execution measures, with `dmg_v_usual`, `strip_value`, `strip_right` and `hex_right` apart (they fail only if `eventlayer_values.json` is unchanged); per-measure hashes say which moved.
+- `tools/golden/coverage.py <plays> <series>`: seconds per kind of play and in none, plays with an execution entry, the first ledger (inside one window, more than one, none) and the largest "not explained" 30 s items; run in the families job. Tested on synthetic files only; no Train batch started.
+
 ## 2026-12-02, night (Fable, Reading lane): R-947's check on `round2-reading` 48719f28
 - `execution.gap_check`, `say_gap`, `execution.py gap <decisions> <plays>`: each decision's gap (its result less the usual one of the same call, win points) set against the faults in its window, by kind of moment; the largest moments under the usual with no fault found. Decisions from `cases.usual_facts` of `round2-sentences` 4c6a52d9, read only.
 - Round 1's plays (20,158 decisions read): a fault on a death of its own, 16% of decisions and 36% of the shortfall; other faults only 48% and 39%; none found 36% and 26%. The counts of faults account for 8% of the spread of the gaps (8% unseen). Development set with round 2's faults: 15%, 10% unseen.

@@ -256,6 +256,7 @@ to round 3.
   of either kind is said only if it passes the check on unseen matches (R-713). Cut-offs from the data (R-741).
 
 ### 3.8 The first-minute errands: Druid's Isle's vine seed, Isle of Meditation's obelisk (R-878, R-880, R-924; Opus, 2026-11-30, night)
+**Replaced by `docs/opus/spec-3.8-vine-obelisk.md` (2026-12-02: all stored matches, R-970, R-971); what follows is history.**
 **Amended by him, 2026-12-01 (R-936): the obelisk is not a first-minute errand and is to be handled differently; this section is built for the vine seed alone, and of the obelisk's parts below only the one line a cap is built for now (R-937; the `other_stand` check stands, R-931).**
 Taken up at his answer of 21:46 to grid question (4) (R-924) for the two halls with an object that have counted matches. They
 are decisions of the opening (R-878), read for each team, with the other team's answer as its mirror. Warrior's Isle,
