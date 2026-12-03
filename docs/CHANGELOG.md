@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-03, afternoon (Opus, coordinator; a one-time exception at his word: Opus ran round 2's checkpoint, not Fable)
+- His word (2026-12-03): the checkpoint now, cut down (no reports put to him, no fetched matches taken in); R-991 and R-996 amended (Reading's steps 7, 8, 10 with 9, 6 and 11 and the two blind spots not mended, the res and a Lord kill under way, move to the roll's round); the two kept of the sixth run go into the fit of record. To be filed as rulings by the next Reading session (the next is R-998).
+- `round2`: main with `round2-reading` 58b5bfdf, `round2-sentences` e47ce0ed, `round2-team-report-3`, `opus-spec38` merged (clashes in notes 44 and this file only, both sides kept); `model.RECORD` = the wide set with "the numbers after the res" and "a certain boost counted" (not fitted together before: the Train batch is their first fit as one).
+- Trial 47197235776 (new readings): 1,010 matches, 58,362 plays, 0 errors; 323 Classic rows pass (the two RACK rows of R-960 among them), 15 known truths hold, no gate failed. The digest made again; plays differ in 655 matches, as expected.
+- Development set, main against `round2` (`compare.py`): 573 changed, 35 gone, 37 new of 6,936, all in what notes 44 names: the flag lead read with the cap landed (fault ii), the base res at the match's own second (step 12), the second runner (R-960), a play's place in the match. Note for Reading: HANDOFF's "no step moved a play" was not so against main.
+- Merged into main; the Train batch started (add_batch no): the fit of record.
+
 ## 2026-12-02, evening (Fable, Sentences lane): the base res clock and spikes saved
 - `round2-sentences` e47ce0ed (`cases.py` and notes 22 only; no play, figure or reading changed).
 - R-982's point 4: the base res clock (`res_timing`) said on a numbers call, a base res call and each death of a decision's window; `res_lines`
