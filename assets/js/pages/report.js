@@ -30,7 +30,13 @@ const fromBranch = (path) => {
   return fetch(`https://raw.githubusercontent.com/${s.owner}/${s.repo}/reports/${path}`, { cache: "no-cache" }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
 };
 
-export async function renderReport(view, [rid] = []) {
+// Each decision's sentence on the team report, with a marking box (R-990, amending R-954; `cases.usual_lines`, the report file's `usual`). Off until
+// R-947's check (Reading) and the gate R-956 (Sentences) have landed: then set true. Until then `#/report/<id>/lines` shows them for a look.
+// The page takes the sentence as it comes (`line`) and keys the mark by the play's id: it never reads the words.
+const LINES_ON = false;
+const UKIND = { flag: "Flag", again: "Run again", split: "Split", numbers: "Numbers", main: "Main fight", boost: "Boost", res: "Base res" };
+
+export async function renderReport(view, [rid, flag] = []) {
   if (!rid) { view.innerHTML = `<h2>Match report</h2><p class="lede">Open a report from Recent matches.</p>`; return; }
   view.innerHTML = `<h2>Match report</h2><p class="muted">Loading…</p>`;
   const r = await fromBranch(`${encodeURIComponent(rid)}.json`);
@@ -42,8 +48,11 @@ export async function renderReport(view, [rid] = []) {
   }
   // the two-minute tallies and round 2's execution entries: in the report file once the exporter writes them (export.py cycles, round2); until then a
   // file beside the site for the matches it covers (assets/proto/team-report/<id>.json, made by the same functions from the Reading lane's branch)
-  const tr = r.cycles ? { cycles: r.cycles, execution: r.execution, from: null }
-    : await fetch(`assets/proto/team-report/${encodeURIComponent(rid)}.json`).then((x) => (x.ok ? x.json() : null)).then((p) => p && { cycles: p.cycles, execution: p.execution, from: p.engine }).catch(() => null);
+  const tr = r.cycles ? { cycles: r.cycles, execution: r.execution, usual: r.usual, from: null }
+    : await fetch(`assets/proto/team-report/${encodeURIComponent(rid)}.json`).then((x) => (x.ok ? x.json() : null)).then((p) => p && { cycles: p.cycles, execution: p.execution, usual: p.usual, from: p.engine }).catch(() => null);
+  const linesOn = LINES_ON || flag === "lines";
+  const U = (linesOn && tr?.usual) || [];
+  let uUsed = new Set();     // the sentences already placed on a card in this drawing of the cycles
   await loadMarks();
   const mk = marking(r, () => draw());
   const fid = (m) => `f-${m.t}-${m.team}`, did = (d) => `d-${d.t}-${d.team}-${d.who}`, oid = (m) => `o-${m.kind}-${m.t}`;
@@ -52,6 +61,17 @@ export async function renderReport(view, [rid] = []) {
   const R3 = `<dt class="tr-r3">Result at Time X</dt><dd class="tr-r3">round 3</dd>
         <dt class="tr-r3">Usual result of the same call</dt><dd class="tr-r3">round 3: what teams in like spots making this call usually got</dd>
         <dt class="tr-r3">Time X</dt><dd class="tr-r3">round 3: the time this kind of call takes to show on the chance of winning, measured</dd>`;
+  // a decision's sentence (R-990): on the card of the same team and second, in place of round 3's three places; a decision with no card is an entry
+  // of its own in the team's Decisions. Each is marked as a decision is (is it one, and is it read correctly), by the play's id.
+  const uid = (u) => `u-${u.id}`;
+  const takeU = (team, t) => { const us = U.filter((u) => u.team === team && u.t === t && !uUsed.has(u)); us.forEach((u) => uUsed.add(u)); return us; };
+  const uRows = (us) => us.map((u) => `<dt>The call and the usual${us.length > 1 ? ` (${esc(u.call)})` : ""}</dt><dd>${esc(u.line)}</dd>`).join("");
+  const uMarks = (us) => us.map((u) => mk.row(uid(u), "decision", u.line)).join("");
+  const r3For = (team, t) => { if (!tv) return { dl: "", box: "" }; const us = takeU(team, t); return us.length ? { dl: uRows(us), box: uMarks(us) } : { dl: R3, box: "" }; };
+  const uEntry = (u) => `<article class="rp-card" id="tr-u-${esc(u.id)}" style="border-left-color:${C[u.team]}"><details class="rp-card-d" open>
+      <summary><header><b>${clock(u.t)} · ${esc(UKIND[u.kind] || cap(u.kind))}: ${esc(u.scenario)}</b> <span class="muted">${esc(u.team)} decides</span></header></summary>
+      <dl class="rp-dl"><dt>Decision</dt><dd><b>${esc(cap(u.call))}</b></dd><dt>The call and the usual</dt><dd>${esc(u.line)}</dd></dl>
+      ${mk.row(uid(u), "decision", u.line)}</details></article>`;
   const aid = (a) => `o-${a.kind}-${a.t}-${a.by || a.team}`;      // an account (split, push on a flagger, opening): a decision, as the Other moments line it replaces
   const accts = r.accounts || [];
   const outline = r.map_id != null ? await fetch(`data/maps/outline/${r.map_id}.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
@@ -174,6 +194,7 @@ export async function renderReport(view, [rid] = []) {
     const leadTxt = (v) => (Math.abs(v) < 0.005 ? "level" : `${v > 0 ? mo.team : mo.foe} +${Math.abs(v).toFixed(2)}`);
     const stand = mo.stand.replace(/, boost in (\d+) s\./, ". Boost in $1 s.");
     const shown = withDeaths && mo.deaths.length;
+    const u3 = r3For(mo.team, mo.t);
     // the window's deaths line goes when the folded list below gives the same counts
     const sameDeaths = shown && mo.deaths_n && [[mo.deaths_n[0], mo.deaths_n[1]], [mo.deaths_n[2], mo.deaths_n[3]]].every(([t, k]) => mo.deaths.filter((i) => r.deaths[i].team === t).length === k);
     return `<article class="rp-card" id="rp-m-${mo.t}" style="border-left-color:${C[mo.team]}"><details class="rp-card-d"${open ? " open" : ""}>
@@ -188,8 +209,9 @@ export async function renderReport(view, [rid] = []) {
           ${lead1 == null ? "" : `<li>Flag lead: ${esc(leadTxt(mo.lead0))} → ${esc(leadTxt(lead1))} ${mo.up_after.length ? `(${mo.up_after.map((t) => `${esc(t)}'s next flag is already up`).join("; ")})` : ""}</li>`}
           ${mo.deaths_n && !sameDeaths ? `<li>Deaths in this window: ${esc(mo.deaths_n[0])} ${mo.deaths_n[1]}, ${esc(mo.deaths_n[2])} ${mo.deaths_n[3]}</li>` : ""}
           ${mo.boosts_n ? `<li>Boosts in window: ${esc(mo.boosts_n[0])} ${mo.boosts_n[1]}, ${esc(mo.boosts_n[2])} ${mo.boosts_n[3]}</li>` : ""}</ul></dd>
-        ${tv ? R3 : ""}
+        ${u3.dl}
       </dl>
+      ${u3.box}
       ${context([["Flag situation", `${/^Run again/.test(mo.stand) || !stand ? "" : esc(stand) + " "}${esc(mo.flags)}.`],
         ["Main fight", `${esc(mo.fight)} (${esc(mo.fight_up)})${mo.places.length ? "<br>" + mo.places.map(esc).join("<br>") : ""}`],
         ["Morale", moraleRow(mo.morale, mo.morale_end, mo.team)]])}
@@ -291,7 +313,7 @@ export async function renderReport(view, [rid] = []) {
       cx.push(fightRow(o.other));
     } else if (a.kind === "push flagger") {
       dl.push(["Decision", `<b>${esc(a.by)} pushes ${esc(foe(a.by))}'s flagger (${esc(a.flagger)}, ${esc(a.flagger_was || "carrying")}) with ${a.pushers.length} (${a.pushers.map(esc).join(", ")})</b>`]);
-      dl.push([`${esc(foe(a.by))}'s answer`, a.helped && a.helped.length ? `Sends help (${a.helped.map(esc).join(", ")})` : "No help sent"]);
+      dl.push([`${esc(foe(a.by))}'s answer`, `<b>${a.helped && a.helped.length ? `Sends help (${a.helped.map(esc).join(", ")})` : "No help sent"}</b>`]);     // his point 6 (R-982): the Decision, then the answer, both bold
       dl.push(chanceRow());
       dl.push([OTHERS, `<span class="muted">Not read yet for a push on a flagger.</span>`]);
       dl.push(["The flag", esc(after(L(a, "flag")))]);
@@ -313,12 +335,14 @@ export async function renderReport(view, [rid] = []) {
     }
     const dz = a.deaths;
     const alts = "";
+    const u3 = a.kind === "opening" ? { dl: "", box: "" } : r3For(a.team, a.t);
     return `<article class="rp-card" id="rp-a-${a.t}-${esc(a.by || a.team)}" style="border-left-color:${col}"><details class="rp-card-d"${open ? " open" : ""}>
       <summary><header>${n ? `<span class="rp-num" style="border-color:${MOMENT};color:${MOMENT}">${n}</span>` : ""}
         ${a.kind === "opening" ? `<b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)} · ${acctHead(a)}</b>`
           : `<b>${clock(a.t)} · ${esc(KIND[a.kind] || a.kind)}: ${esc(unsent(L(a, "head")))}</b> <span class="muted">${acctHead(a)}${a.swing == null ? "" : ` · ${esc(a.team)} ${wp(a.swing)}`}</span>`}</header></summary>
       ${a.kind === "opening" ? openingLead(L(a, "head")) : ""}
-      <dl class="rp-dl">${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${tv && a.kind !== "opening" ? R3 : ""}</dl>
+      <dl class="rp-dl">${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${u3.dl}</dl>
+      ${u3.box}
       ${context(cx)}
       ${withDeaths && dz.length ? deathsIn(dz, a.kind === "opening" ? A.tag : a.team) : ""}
       ${alts}
@@ -457,7 +481,7 @@ export async function renderReport(view, [rid] = []) {
   };
 
   // the two-minute cycles: each cycle's tally, then each team's decisions, execution and figures, in time order, in the report's own form
-  const cycleView = (keyNo) => { tv = true; try { return cycleHtml(keyNo); } finally { tv = false; } };
+  const cycleView = (keyNo) => { tv = true; uUsed = new Set(); try { return cycleHtml(keyNo); } finally { tv = false; } };
   const cycleHtml = (keyNo) => {
     const cyc = tr?.cycles || Array.from({ length: Math.ceil(r.dur / CYCLE) }, (_, i) => ({ from: i * CYCLE, to: Math.min((i + 1) * CYCLE, r.dur), res: (i + 1) * CYCLE < r.dur ? (i + 1) * CYCLE : null, tally: null }));
     const last = cyc[cyc.length - 1];
@@ -478,6 +502,8 @@ export async function renderReport(view, [rid] = []) {
         ...accts.filter((a) => (owner(a) === t || (team && owner(a) === "both")) && inC(c, a.t)).map((a) => [a.t, cardOf(a)]),
         ...accts.filter((a) => pointsTo(a) === t && inC(c, a.t)).map((a) => [a.t, pointer(a)]),
         ...r.other_moments.filter((m) => ownerLine(m) === t && inC(c, m.t)).map((m) => [m.t, otherLine(m)])];
+      // the decisions with a sentence and no card of their own (R-990): after the cards above have taken theirs
+      dec.push(...U.filter((u) => u.team === t && inC(c, u.t) && !uUsed.has(u)).map((u) => { uUsed.add(u); return [u.t, uEntry(u)]; }));
       const ent = (tr?.execution || []).filter((e) => e.team === t && inC(c, e.t));
       const exe = [...r.deaths.map((d, i) => [d, i]).filter(([d]) => d.team === t && d.with == null && inC(c, d.t)).map(([d, i]) => [d.t, death(d, i)]),
         ...ent.filter((e) => e.rows.some((x) => x.side !== "count")).map((e) => [e.t, exEntry(e)])];
@@ -486,7 +512,9 @@ export async function renderReport(view, [rid] = []) {
         ${part("Decisions", byTime(dec))}${part("Execution", exe.length ? `<ul class="rp-deaths">${byTime(exe)}</ul>` : "")}${part("Figures", figs.length ? `<ul class="rp-deaths">${byTime(figs)}</ul>` : "")}
         ${dec.length + exe.length + figs.length ? "" : `<p class="muted small">Nothing called or read for ${esc(t)} in these two minutes.</p>`}</div>`;
     };
-    const note = `<p class="muted small tr-note rp-work-only">The team report, round 2. The decisions are in round 1's form and are not for marking this round: round 3 rewrites them (the result at the call's measured time, against the usual result of the same call). Mark the Execution entries and what is missing.
+    const note = `<p class="muted small tr-note rp-work-only">The team report, round 2. ${linesOn
+      ? `Each decision carries its sentence (the call, its result at the time it is read, and what teams in like spots usually got with it and with the other call), with a marking box: mark whether it is a decision and whether the sentence reads it correctly. ${tr?.usual ? "" : "This report holds no sentences yet (the exporter writes them from an engine with cases.usual_lines). "}`
+      : "The decisions are in round 1's form and are not for marking this round: round 3 rewrites them (the result at the call's measured time, against the usual result of the same call). "}Mark the Execution entries and what is missing.
       ${tr?.execution == null ? " Round 2's execution entries are not in this report (made before round 2's reading)." : tr.from ? ` Round 2's entries here come from the Reading lane's branch (${esc(tr.from)}), not from a full run; the words are laid out from the engine's fields until the Sentences lane writes them.` : ""}</p>`;
     return `${note}${glance}${cyc.map((c, i) => {
       const opening = team ? null : accts.find((a) => owner(a) === "both" && inC(c, a.t));

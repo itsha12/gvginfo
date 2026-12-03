@@ -43,6 +43,12 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
     print("the accounts of the splits, pushes on a flagger and openings (cases.py accounts)...", flush=True)
     ACC, _ = CS.accounts(D, M, B)
     rids = sorted(r for r in M if not only or r.startswith(tuple(only)))
+    # each decision's sentence (R-990, amending R-954; cases.usual_lines, round2-sentences 4c6a52d9 on): the team report shows them behind a switch.
+    # An engine without it gives None: the page then says the report holds no sentences.
+    USUAL = None
+    if hasattr(CS, "usual_lines"):
+        print("each decision's sentence (cases.py usual_lines)...", flush=True)
+        USUAL = CS.usual_lines(CS.example_build(plays), None, set(rids))
     cards = collections.defaultdict(list)                  # rid -> the flag cards, as the site's flag_cards.json holds them
     RUN = CS.runners(C, M)                                 # a late runner named from the other team's card, as the site's cards (bundle-4 fd84362)
     for name, s in S.items():
@@ -74,6 +80,7 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
         ex = dict(FC.get(rid) or {}); ex["plays"] = PL.get(rid, [])
         rp = blob(idx[rid]["file"])
         rec = one(rid, recent[rid], WC[rid], cards.get(rid, []), ex, rp, EX, RV, RL, reads0, ACC.get(rid, []))
+        rec["usual"] = None if USUAL is None else [{k: x[k] for k in USUAL_KEEP} for x in USUAL.get(rid, [])]
         rec.update({"format": FORMAT, "engine": eng, "prices": prices, "written": datetime.date.today().isoformat()})
         path = os.path.join(out, rid + ".json")
         os.makedirs(out, exist_ok=True)
@@ -93,6 +100,9 @@ def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
     if UNPLACED: print(f"{len(UNPLACED)} deaths not placed on the hall (the replay names no player for them): " + "; ".join(UNPLACED[:20]))
     sizes.sort()
     print(f"{len(rids) - len(NOT_LISTED)} matches written to {out} at engine {eng}; file size median {sizes[len(sizes) // 2] // 1024} KB, largest {sizes[-1] // 1024} KB, all {sum(sizes) // 1024 // 1024} MB")
+
+
+USUAL_KEEP = ("id", "kind", "scenario", "t", "team", "call", "his_time", "read_s", "line")   # a decision's sentence: the facts it is written from stay in cases.py
 
 
 def clock(s): return f"{int(s) // 60}:{int(s) % 60:02d}"
@@ -238,7 +248,74 @@ def one(rid, m, wc, cards, ex, rp, EX, RV, RL, reads0, acc=()):
                                     "deaths": sum(1 for d in deaths if d["team"] == t["tag"] and d["name"] == p["n"])}
                                    for p in sorted(t["players"], key=lambda p: p["pos"])]} for t in m["teams"]],
             "start_chance": flip(wc["team"], wc.get("start")), "series": series, "moments": moments, "deaths": deaths,
-            "lone_deaths": [i for i in range(len(deaths)) if i not in used], "accounts": accounts, "other_moments": others}
+            "lone_deaths": [i for i in range(len(deaths)) if i not in used], "accounts": accounts, "other_moments": others,
+            "cycles": cycles(MR, m["dur"], A, B, tm_of), "execution": round2(ex.get("flag_saves"), rid)}
+
+
+# ---- round 2: the team report's two-minute tallies and its execution entries (his word 2026-12-01: the layout, Execution and Figures in full)
+CYCLE_S = 120                                            # the base res comes every two minutes of match clock: the team report's cycles
+NPC_KINDS = ("bodyguard", "knight", "archer")            # the pit and the Bodyguard; the Lord is counted as damage, not as a kill
+
+
+def cycles(MR, dur, A, B, tm_of):
+    """Each two-minute cycle's tally, each team: seconds its flag stood on the stand (from the captures: the stand stays a team's until the other
+    team caps), players of the other team killed, the other team's NPCs killed, damage on the other team's Lord (the replay's own damage events: left
+    blank for the whole match when the replay holds none on either Lord, as integrity.py leaves unobserved Lord damage). The monks' energy and the
+    28:00 score are left blank until the exporter reads the extras file and the engine's score (said on the page as "not in this match's record")."""
+    o, team = MR.o, MR.team
+    caps = sorted((t / 10, team(a)) for t, typ, a in o.get("flags", []) if typ == "flagstand_captured" and team(a))
+    owner = lambda t: next((tm for ct, tm in reversed(caps) if ct <= t), None)
+    pdeaths = [(r[0] / 10, team(r[2])) for r in o["ev"] if r[1] == "dt" and r[2] in MR.PL]
+    ndeaths, seen = [], set()
+    for r in o["ev"]:
+        if r[1] == "dt" and isinstance(r[2], int) and r[2] < len(MR.A) and MR.A[r[2]].get("npc") in NPC_KINDS and r[2] not in seen:
+            seen.add(r[2]); ndeaths.append((r[0] / 10, team(r[2])))
+    lords = {i: team(i) for i, x in enumerate(MR.A) if x.get("npc") == "guild_lord"}
+    lhits = [(r[0] / 10, team(r[2]), r[5] or 0) for r in o["ev"] if r[1] == "dm" and r[3] in lords and r[2] in MR.PL and team(r[2]) != lords[r[3]]]
+    out = []
+    for f in range(0, int(dur) + (1 if dur % CYCLE_S else 0), CYCLE_S):
+        if f >= dur: break
+        to = min(f + CYCLE_S, dur)
+        last = to >= dur
+        inside = lambda t: f <= t < to or (last and t == to)
+        tally = {}
+        for tag in (A, B):
+            tm = tm_of[tag]
+            tally[tag] = {"flag_s": sum(1 for s in range(int(f), int(to)) if owner(s + 0.5) == tm),
+                          "kills": sum(1 for t, x in pdeaths if x != tm and inside(t)),
+                          "npcs": sum(1 for t, x in ndeaths if x != tm and inside(t)),
+                          "lord": round(sum(n for t, x, n in lhits if x == tm and inside(t))) if lhits else None,
+                          "monk_energy": None, "aggr": None}
+        out.append({"from": f, "to": to, "res": None if last else to, "tally": tally})
+    return out
+
+
+R2_KEEP = ("t", "team", "who", "side", "kind", "what", "skill", "of", "by", "self", "cost_s", "s", "wait_s", "slower_pct", "late", "removed", "ran_out",
+           "archer", "instant", "out_of_reach", "dmg", "skills", "tried", "died")
+
+
+def round2(rows, rid):
+    """Round 2's execution entries (`execution.flag_saves`, R-910, R-922, R-941, R-942): one entry for each flag run and each team, the runner's team's
+    faults, good play, counts and what applied ("context"), the other team's good play on that run in an entry of its own (shown in its column). The
+    rows keep the engine's fields; the words are the Sentences lane's (cases.py) once written, the page lays the fields out until then. An engine
+    without the record (round 1) gives None: the page then says round 2's entries are not in this report."""
+    if rows is None: return None
+    runs = collections.OrderedDict()
+    for r in rows:
+        if r["side"] not in ("fault", "good", "count", "context", "their good"):
+            raise SystemExit(f"{rid[:8]} {clock(r['t'])}: a flag-save row of side {r['side']!r} the report does not know (R-460)")
+        mine = r["side"] != "their good"
+        tag = r["team"] if mine else r["foe"]
+        key = (r["team"], r["id"], tuple(r["run"]), mine)
+        e = runs.setdefault(key, {"part": "execution", "kind": "flag run" if mine else "flag run (their side)", "team": tag, "runner_team": r["team"],
+                                  "runner": r["who"], "run": r["id"], "t": r["run"][0], "t1": r["run"][1], "rows": []})
+        e["rows"].append({k: r[k] for k in R2_KEEP if k in r and r[k] not in (None, [], "")} | ({"chances": [{k: c.get(k) for k in ("by", "skills", "at", "after_s")}
+                                                                                                         for c in r["chances"]]} if r.get("chances") else {}))
+    out = list(runs.values())
+    for e in out:
+        e["rows"].sort(key=lambda x: x["t"])
+        e["id"] = f"e-{int(e['t'])}-{e['team']}-{e['runner_team']}-{e['run']}"     # the marking id of an execution entry (report-marks.js)
+    return sorted(out, key=lambda e: (e["t"], e["team"]))
 
 
 UNTOLD = []                                              # split and push situations no account tells (kept under Other moments; said at the end)
