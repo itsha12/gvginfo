@@ -14,6 +14,7 @@ Only Opus writes this file. Fable reads the "For Fable" section alone, at the st
 this file: anything Fable wants Opus to know goes in HANDOFF.md ("For Opus"), which Opus reads.
 
 ## For Fable (at most 10 items; Opus removes a line once it is acted on)
+- **Read before the roll analysis (his word, 2026-12-03):** `docs/opus/three-needs-brief.md`: his three needs (coverage of the result, an accurate price at every stage, verdicts that are true), where each stands on batch 18, and the tests proposed. The roll is judged against these, not on log loss alone.
 - **Groundwork for round 2's steps 7, 8, 6 and 11, done (2 December):** `docs/opus/groundwork-round2.md`, checked against
   `round2-reading` d5f7292c on counted matches outside the development set. The Lord record books 3 Blind misses in 940
   matches and none through Blurred Vision: Blind and Blurred Vision on a Lord's attackers are said from the effects
