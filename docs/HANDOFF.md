@@ -18,6 +18,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
   NPCs" (no cut-off set)? Step 13a, a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **Batch 18's family tests (asked 2026-12-03):** 10 worse against round 1's 4 (run again after our cap, 5; our answer to their run read at 30 s, 2; down on numbers with a runner away, 1; a split of three, 2, as before). Two things changed at once (the win model's price in the stand-in's place, and round 2's readings: the second runner, the flag lead at a cap). Offered: the same plays priced by the stand-in (an Opus job on GitHub, reports only, no reading run) to tell which; his answer waited.
+- **Fable's fresh look at the price (2026-12-03; full answer local only, `.claude/discussion/fable-price-answer-2026-12-03.md`):**
+  drop the roll, keep the win model, add a "forward part" learned from each match's real next 90 s, put the main effort
+  into the verdicts; first six Opus measurements on stored data (the price's timing test, the ruler by call, stand-in
+  repricing of batch 18, the verdicts' own calibration, his scenario marks against real moments, the ledger's count).
+  His seven questions, each with Fable's recommendation: 1 what the chance means when a team is about to do something
+  unusual (a: what teams usually get, falls when the Lord is threatened); 2 how early (a: early enough that the right
+  play gets the swing); 3 coverage (a: share of the chance's movement given a named play and cause); 4 a verdict like
+  spots can't settle (a: "about the same", range behind a click); 5 drop the roll as the plan (yes); 6 take fetched
+  matches in at the next Train batch (yes); 7 hold scenario marking until measurement 5 (yes).
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
