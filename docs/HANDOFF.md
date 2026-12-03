@@ -17,6 +17,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map); with them Reading's two questions: is a
   frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
   NPCs" (no cut-off set)? Step 13a, a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
+- **Batch 18's family tests (asked 2026-12-03):** 10 worse against round 1's 4 (run again after our cap, 5; our answer to their run read at 30 s, 2; down on numbers with a runner away, 1; a split of three, 2, as before). Two things changed at once (the win model's price in the stand-in's place, and round 2's readings: the second runner, the flag lead at a cap). Offered: the same plays priced by the stand-in (an Opus job on GitHub, reports only, no reading run) to tell which; his answer waited.
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
