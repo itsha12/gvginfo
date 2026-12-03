@@ -1,25 +1,25 @@
 {
- "cases": 1406,
+ "cases": 1402,
  "skipped": {
-  "a Shadow of Haste run (R-456)": 160,
+  "a Shadow of Haste run (R-456)": 157,
   "no winner recorded, or the flag lead not read": 7
  },
  "counts": {
   "one player": {
-   "pushes": 620,
-   "matches": 343,
+   "pushes": 619,
+   "matches": 342,
    "on": {
-    "carrying": 474,
+    "carrying": 473,
     "going back": 95,
     "at the stand": 51,
     "other": 0
    }
   },
   "two or more players": {
-   "pushes": 468,
-   "matches": 295,
+   "pushes": 465,
+   "matches": 293,
    "on": {
-    "carrying": 370,
+    "carrying": 367,
     "going back": 51,
     "at the stand": 47,
     "other": 0
@@ -38,254 +38,254 @@
  },
  "checks": {
   "U1 two or more players stop the flag more often than one": {
-   "first": 0.2918918918918919,
-   "second": 0.16033755274261605,
-   "difference": 0.13155433914927586,
+   "first": 0.29427792915531337,
+   "second": 0.160676532769556,
+   "difference": 0.13360139638575735,
    "range": [
-    0.08685439244145621,
-    0.18293356456861237
+    0.08872669774285456,
+    0.1848131692726133
    ],
    "n": [
-    370,
-    474
+    367,
+    473
    ],
    "reads": "HOLDS"
   },
   "U2 the main team stops the flag more often than players sent for him": {
    "first": 0.3438914027149321,
-   "second": 0.21800947867298578,
-   "difference": 0.12588192404194634,
+   "second": 0.21904761904761905,
+   "difference": 0.12484378366731308,
    "range": [
-    0.07429844786731418,
-    0.18573244742197514
+    0.07092711763520003,
+    0.18343117691279856
    ],
    "n": [
     221,
-    844
+    840
    ],
    "reads": "HOLDS"
   },
   "U3 a flagger who dies under the push: the flag is stopped more often": {
    "first": 0.9318181818181818,
-   "second": 0.18219037871033777,
-   "difference": 0.749627803107844,
+   "second": 0.1829393627954779,
+   "difference": 0.7488788190227038,
    "range": [
-    0.7024258690419882,
-    0.799817120995472
+    0.695778451457487,
+    0.7968020446862694
    ],
    "n": [
     88,
-    977
+    973
    ],
    "reads": "HOLDS"
   },
   "U4 a flag that still gets in is later against two or more than against one": {
-   "first": 1.9310945273631839,
-   "second": 1.6218639798488665,
-   "difference": 0.30923054751431733,
+   "first": 1.942581453634085,
+   "second": 1.6236363636363638,
+   "difference": 0.3189450899977213,
    "range": [
-    0.13360294394319983,
-    0.5398296173145649
+    0.14550366715707705,
+    0.5389736234938793
    ],
    "n": [
-    402,
-    397
+    399,
+    396
    ],
    "reads": "HOLDS"
   },
   "U5 a push that stops the flag leaves the pushers better off in flags 90 s on": {
    "first": 0.31869230769230766,
-   "second": -0.2572049689440994,
-   "difference": 0.575897276636407,
+   "second": -0.25596754057428217,
+   "difference": 0.5746598482665899,
    "range": [
-    0.4915854736654215,
-    0.6590926698301699
+    0.49253061716975216,
+    0.6571029060063884
    ],
    "n": [
     260,
-    805
+    801
    ],
    "reads": "HOLDS"
   },
   "U6 with no runner of ours sent, one player pushing gets their flag stopped more often than nobody pushing": {
-   "first": 0.30927835051546393,
-   "second": 0.3471444568868981,
-   "difference": -0.03786610637143417,
+   "first": 0.30851063829787234,
+   "second": 0.3517559009786989,
+   "difference": -0.04324526268082657,
    "range": [
-    -0.11258667464455739,
-    0.04410177747895
+    -0.1265408991909284,
+    0.02587621964308775
    ],
    "n": [
-    97,
-    1786
+    94,
+    1737
    ],
    "reads": "not clear"
   },
   "U7 with no runner of ours sent, two or more pushing get their flag stopped more often than one": {
-   "first": 0.5543478260869565,
-   "second": 0.30927835051546393,
-   "difference": 0.2450694755714926,
+   "first": 0.5666666666666667,
+   "second": 0.30851063829787234,
+   "difference": 0.2581560283687943,
    "range": [
-    0.13000612664892305,
-    0.35220188519594237
+    0.1328613164962496,
+    0.36241701907705304
    ],
    "n": [
-    92,
-    97
+    90,
+    94
    ],
    "reads": "HOLDS"
   },
   "U8 a team pushing with one player is better off in flags (level) where it also sends a runner of its own": {
-   "first": 0.16076182232134198,
-   "second": -0.19454560006139554,
-   "difference": 0.3553074223827375,
+   "first": 0.173826938013769,
+   "second": -0.19221231848200196,
+   "difference": 0.36603925649577096,
    "range": [
-    0.1854192178174572,
-    0.5356426712747785
+    0.1858740884286461,
+    0.56623042191191
    ],
    "n": [
-    136,
-    97
+    137,
+    94
    ],
    "reads": "HOLDS"
   },
   "U9 with no runner of ours sent, one player pushing leaves us better off in flags (level) than nobody pushing": {
-   "first": -0.19454560006139554,
-   "second": -0.1566601141784009,
-   "difference": -0.037885485882994646,
+   "first": -0.19221231848200196,
+   "second": -0.15555309916550056,
+   "difference": -0.0366592193165014,
    "range": [
-    -0.1815884799763664,
-    0.10984051888377017
+    -0.20173057684619816,
+    0.0949321231183238
    ],
    "n": [
-    97,
-    1786
+    94,
+    1737
    ],
    "reads": "not clear"
   },
   "U10 a push leaves the pushing team better off in flags 90 s on (level)": {
-   "first": 0.12980529451593034,
-   "second": -0.026758134377951267,
-   "difference": 0.1565634288938816,
+   "first": 0.135041037719715,
+   "second": -0.027071913961519103,
+   "difference": 0.16211295168123413,
    "range": [
-    0.09377358942504774,
-    0.22230287750035368
+    0.09241636959706075,
+    0.23846157445691715
    ],
    "n": [
-    424,
-    3378
+    421,
+    3332
    ],
    "reads": "HOLDS"
   },
   "U11 a push brings more kills in the 90 s": {
-   "first": 0.8042452830188679,
-   "second": 0.7539964476021315,
-   "difference": 0.050248835416736415,
+   "first": 0.7814726840855107,
+   "second": 0.7584033613445378,
+   "difference": 0.023069322740972953,
    "range": [
-    -0.08302537958991783,
-    0.17637755982520262
+    -0.0999225652763882,
+    0.16649757518076921
    ],
    "n": [
-    424,
-    3378
+    421,
+    3332
    ],
    "reads": "not clear"
   },
   "U11b ... and the same teams were already killing more in the 60 s before (if so, the kills mark the spot)": {
-   "first": 0.43414634146341463,
-   "second": 0.41209302325581393,
-   "difference": 0.022053318207600703,
+   "first": 0.4236453201970443,
+   "second": 0.4114877589453861,
+   "difference": 0.012157561251658233,
    "range": [
-    -0.07012200925376134,
-    0.12200915134656039
+    -0.06673795077436209,
+    0.1156759646607926
    ],
    "n": [
-    410,
-    3225
+    406,
+    3186
    ],
    "reads": "not clear"
   },
   "U12 a push brings more NPCs in the 90 s": {
-   "first": 0.4740566037735849,
-   "second": 0.4650680876258141,
-   "difference": 0.008988516147770798,
+   "first": 0.47030878859857483,
+   "second": 0.4690876350540216,
+   "difference": 0.0012211535445532107,
    "range": [
-    -0.0681515924661129,
-    0.09243733731325918
+    -0.08432896130195343,
+    0.0844061207579927
    ],
    "n": [
-    424,
-    3378
+    421,
+    3332
    ],
    "reads": "not clear"
   },
   "U13 a team that pushes is split on more often in the 90 s": {
-   "first": 0.22169811320754718,
-   "second": 0.22202486678507993,
-   "difference": -0.0003267535775327568,
+   "first": 0.22327790973871733,
+   "second": 0.22418967587034813,
+   "difference": -0.0009117661316307979,
    "range": [
-    -0.03668356615900121,
-    0.04066617661721337
+    -0.03959364384295562,
+    0.03917371210794886
    ],
    "n": [
-    424,
-    3378
+    421,
+    3332
    ],
    "reads": "not clear"
   },
   "U13b ... and loses more NPCs": {
-   "first": 0.3136792452830189,
-   "second": 0.5047365304914151,
-   "difference": -0.1910572852083962,
+   "first": 0.3087885985748218,
+   "second": 0.49909963985594236,
+   "difference": -0.19031104128112053,
    "range": [
-    -0.2711349376842267,
-    -0.10926871368496417
+    -0.2663028119859473,
+    -0.11604718782592838
    ],
    "n": [
-    424,
-    3378
+    421,
+    3332
    ],
    "reads": "AGAINST"
   },
   "U14 a team that pushes takes more deaths of its own in the 90 s": {
-   "first": 0.4882075471698113,
-   "second": 0.6024274718768502,
-   "difference": -0.1142199247070389,
+   "first": 0.47743467933491684,
+   "second": 0.6095438175270108,
+   "difference": -0.13210913819209397,
    "range": [
-    -0.21471062569715268,
-    -0.019023796430882214
+    -0.23155252615976613,
+    -0.041718401696789226
    ],
    "n": [
-    424,
-    3378
+    421,
+    3332
    ],
    "reads": "AGAINST"
   },
   "U14b ... and was already taking more in the 60 s before": {
-   "first": 0.28292682926829266,
-   "second": 0.5144186046511627,
-   "difference": -0.23149177538287008,
+   "first": 0.2733990147783251,
+   "second": 0.5144381669805399,
+   "difference": -0.24103915220221478,
    "range": [
-    -0.29499603144186276,
-    -0.16410992754969317
+    -0.3080508734974494,
+    -0.17556223138390553
    ],
    "n": [
-    410,
-    3225
+    406,
+    3186
    ],
    "reads": "AGAINST"
   },
   "U15 a team that pushes has its main fight a player down for longer in the 90 s": {
-   "first": 20.849056603773583,
-   "second": 21.177619893428062,
-   "difference": -0.328563289654479,
+   "first": 21.121140142517813,
+   "second": 21.06422569027611,
+   "difference": 0.05691445224170266,
    "range": [
-    -1.8851173963914172,
-    1.3578169364533865
+    -1.5848107662584188,
+    1.6350643588885319
    ],
    "n": [
-    424,
-    3378
+    421,
+    3332
    ],
    "reads": "not clear"
   }
@@ -293,136 +293,136 @@
  "as_it_fell": {
   "carrying": {
    "one player": {
-    "cases": 474,
-    "matches": 299,
-    "started at": 55.568472461970785,
-    "the 60 s before": 0.5604695453030888,
-    "they lose one": 31.856540084388186,
-    "we lose one": 26.79324894514768,
-    "net NPCs": 0.10759493670886076,
-    "flags": -0.20754273504273507,
-    "win points 90": -0.7979992127095225,
-    "win points 180": -1.0654194398653951,
-    "flag stopped": 16.033755274261605,
-    "he dies": 3.1645569620253164,
+    "cases": 473,
+    "matches": 298,
+    "started at": 56.035243128964055,
+    "the 60 s before": -0.001378504672897171,
+    "they lose one": 31.92389006342495,
+    "we lose one": 26.849894291754755,
+    "net NPCs": 0.10993657505285412,
+    "flags": -0.20751605995717343,
+    "win points 90": -1.2108879492600422,
+    "win points 180": -1.3917336152219872,
+    "flag stopped": 16.0676532769556,
+    "he dies": 3.171247357293869,
     "late (middle)": 1.21
    },
    "  one player, his team sends help": {
-    "cases": 131,
-    "matches": 95,
-    "started at": 53.69727021005573,
-    "the 60 s before": 0.15789565045705534,
-    "they lose one": 20.610687022900763,
-    "we lose one": 28.24427480916031,
-    "net NPCs": 0.09923664122137404,
-    "flags": -0.1966923076923077,
-    "win points 90": -0.7711353874900246,
-    "win points 180": -0.9019186083770278,
-    "flag stopped": 7.633587786259542,
+    "cases": 130,
+    "matches": 94,
+    "started at": 53.18176923076924,
+    "the 60 s before": -1.3649122807017546,
+    "they lose one": 20.76923076923077,
+    "we lose one": 28.46153846153846,
+    "net NPCs": 0.1076923076923077,
+    "flags": -0.19651162790697677,
+    "win points 90": -1.1218461538461537,
+    "win points 180": -0.1607692307692305,
+    "flag stopped": 7.6923076923076925,
     "he dies": 0.0,
     "late (middle)": 1.28
    },
    "  one player, no help": {
     "cases": 343,
     "matches": 251,
-    "started at": 56.28312988179841,
-    "the 60 s before": 0.7079090290842793,
+    "started at": 57.11673469387756,
+    "the 60 s before": 0.49366242038216596,
     "they lose one": 36.15160349854227,
     "we lose one": 26.239067055393583,
     "net NPCs": 0.11078717201166181,
     "flags": -0.21171597633136097,
-    "win points 90": -0.8082591576184268,
-    "win points 180": -1.1278643638449175,
+    "win points 90": -1.2446355685131198,
+    "win points 180": -1.8582798833819245,
     "flag stopped": 19.24198250728863,
     "he dies": 4.373177842565598,
-    "late (middle)": 1.165
+    "late (middle)": 1.17
    },
    "two or more players": {
-    "cases": 370,
-    "matches": 255,
-    "started at": 60.34229368209352,
-    "the 60 s before": 1.0738873257165067,
-    "they lose one": 39.45945945945946,
-    "we lose one": 27.56756756756757,
-    "net NPCs": 0.2891891891891892,
-    "flags": -0.02414634146341463,
-    "win points 90": 0.4476084604154632,
-    "win points 180": 0.1912083979002587,
-    "flag stopped": 29.18918918918919,
-    "he dies": 11.081081081081082,
-    "late (middle)": 1.34
+    "cases": 367,
+    "matches": 253,
+    "started at": 61.00160762942779,
+    "the 60 s before": 1.189239766081871,
+    "they lose one": 39.509536784741144,
+    "we lose one": 27.79291553133515,
+    "net NPCs": 0.27520435967302453,
+    "flags": -0.019426229508196714,
+    "win points 90": -1.2052316076294278,
+    "win points 180": -1.705449591280654,
+    "flag stopped": 29.427792915531338,
+    "he dies": 11.1716621253406,
+    "late (middle)": 1.35
    },
    "  two or more players, his team sends help": {
-    "cases": 118,
-    "matches": 96,
-    "started at": 50.57919582647072,
-    "the 60 s before": 0.13302224388082942,
-    "they lose one": 30.508474576271187,
-    "we lose one": 32.20338983050847,
-    "net NPCs": 0.2627118644067797,
-    "flags": -0.13347457627118645,
-    "win points 90": 0.07253302566326211,
-    "win points 180": -0.025852125190841867,
-    "flag stopped": 16.94915254237288,
-    "he dies": 3.389830508474576,
-    "late (middle)": 1.41
+    "cases": 117,
+    "matches": 95,
+    "started at": 50.377435897435895,
+    "the 60 s before": -0.5387962962962971,
+    "they lose one": 30.76923076923077,
+    "we lose one": 32.47863247863248,
+    "net NPCs": 0.23931623931623933,
+    "flags": -0.11948717948717948,
+    "win points 90": -0.1698290598290592,
+    "win points 180": -0.17897435897435834,
+    "flag stopped": 17.094017094017094,
+    "he dies": 3.418803418803419,
+    "late (middle)": 1.415
    },
    "  two or more players, no help": {
-    "cases": 252,
-    "matches": 202,
-    "started at": 64.9139029954407,
-    "the 60 s before": 1.5044527021497827,
-    "they lose one": 43.65079365079365,
-    "we lose one": 25.396825396825395,
-    "net NPCs": 0.30158730158730157,
-    "flags": 0.027250996015936255,
-    "win points 90": 0.6232390211327636,
-    "win points 180": 0.29284784918894846,
-    "flag stopped": 34.92063492063492,
-    "he dies": 14.682539682539684,
+    "cases": 250,
+    "matches": 200,
+    "started at": 65.97372,
+    "the 60 s before": 1.9867948717948718,
+    "they lose one": 43.6,
+    "we lose one": 25.6,
+    "net NPCs": 0.292,
+    "flags": 0.02759036144578313,
+    "win points 90": -1.6898000000000002,
+    "win points 180": -2.41984,
+    "flag stopped": 35.199999999999996,
+    "he dies": 14.799999999999999,
     "late (middle)": 1.33
    },
    "the main team": {
     "cases": 221,
     "matches": 167,
-    "started at": 67.47128087503567,
-    "the 60 s before": 1.5757394824402884,
+    "started at": 69.52194570135748,
+    "the 60 s before": 2.0340865384615388,
     "they lose one": 49.7737556561086,
     "we lose one": 25.791855203619914,
     "net NPCs": 0.3574660633484163,
     "flags": -0.08212669683257919,
-    "win points 90": 1.4517707670391669,
-    "win points 180": 2.726545932752949,
+    "win points 90": -0.9176018099547515,
+    "win points 180": -0.4747963800904978,
     "flag stopped": 34.38914027149321,
     "he dies": 14.479638009049776,
-    "late (middle)": 1.53
+    "late (middle)": 1.58
    },
    "  the main team, his team sends help": {
     "cases": 147,
     "matches": 125,
-    "started at": 66.65584481107967,
-    "the 60 s before": 1.5198357434367833,
+    "started at": 68.21081632653062,
+    "the 60 s before": 1.9983703703703701,
     "they lose one": 46.25850340136054,
     "we lose one": 25.850340136054424,
     "net NPCs": 0.38095238095238093,
     "flags": -0.16891156462585036,
-    "win points 90": 0.5760472965562801,
-    "win points 180": 2.130811294241713,
+    "win points 90": -1.3363945578231304,
+    "win points 180": -0.21700680272108905,
     "flag stopped": 30.612244897959183,
     "he dies": 6.802721088435375,
-    "late (middle)": 1.625
+    "late (middle)": 1.665
    },
    "  the main team, no help": {
     "cases": 74,
     "matches": 63,
-    "started at": 69.09113359667802,
-    "the 60 s before": 1.6791231093645784,
+    "started at": 72.1264864864865,
+    "the 60 s before": 2.1001369863013704,
     "they lose one": 56.75675675675676,
     "we lose one": 25.675675675675674,
     "net NPCs": 0.3108108108108108,
     "flags": 0.09027027027027028,
-    "win points 90": 3.1913836070524684,
-    "win points 180": 3.90996474168743,
+    "win points 90": -0.08567567567567479,
+    "win points 180": -0.9868918918918905,
     "flag stopped": 41.891891891891895,
     "he dies": 29.72972972972973,
     "late (middle)": 1.5
@@ -432,44 +432,44 @@
    "one player": {
     "cases": 95,
     "matches": 79,
-    "started at": 50.71072847470881,
-    "the 60 s before": -0.0778807596417062,
+    "started at": 50.126421052631585,
+    "the 60 s before": -0.16931034482758675,
     "they lose one": 24.210526315789473,
     "we lose one": 26.31578947368421,
     "net NPCs": 0.021052631578947368,
     "flags": -0.1508421052631579,
-    "win points 90": -0.4405357748823795,
-    "win points 180": 0.18095773382918975,
-    "flag stopped": 15.789473684210526,
+    "win points 90": 0.6779999999999999,
+    "win points 180": 0.9040000000000002,
+    "flag stopped": 16.842105263157894,
     "he dies": 2.1052631578947367,
     "late (middle)": 1.28
    },
    "  one player, his team sends help": {
     "cases": 19,
     "matches": 17,
-    "started at": 41.1270291485346,
-    "the 60 s before": -0.49002977981196694,
+    "started at": 41.03789473684211,
+    "the 60 s before": 0.15611111111111053,
     "they lose one": 10.526315789473683,
     "we lose one": 21.052631578947366,
     "net NPCs": -0.05263157894736842,
     "flags": -0.12736842105263155,
-    "win points 90": -0.7038438055436662,
-    "win points 180": -0.5152554286666047,
-    "flag stopped": 5.263157894736842,
+    "win points 90": 1.8668421052631596,
+    "win points 180": -0.5915789473684215,
+    "flag stopped": 10.526315789473683,
     "he dies": 0.0,
     "late (middle)": 1.11
    },
    "  one player, no help": {
     "cases": 76,
     "matches": 68,
-    "started at": 53.10665330625236,
-    "the 60 s before": 0.029636376054883923,
+    "started at": 52.39855263157895,
+    "the 60 s before": -0.25420289855072487,
     "they lose one": 27.631578947368425,
     "we lose one": 27.631578947368425,
     "net NPCs": 0.039473684210526314,
     "flags": -0.15671052631578947,
-    "win points 90": -0.3747087672170578,
-    "win points 180": 0.3550110244531385,
+    "win points 90": 0.3807894736842103,
+    "win points 180": 1.2778947368421056,
     "flag stopped": 18.421052631578945,
     "he dies": 2.631578947368421,
     "late (middle)": 1.32
@@ -477,59 +477,59 @@
    "two or more players": {
     "cases": 51,
     "matches": 45,
-    "started at": 59.50153807561238,
-    "the 60 s before": -0.6108918635177264,
+    "started at": 59.120980392156866,
+    "the 60 s before": -1.6375510204081631,
     "they lose one": 29.411764705882355,
     "we lose one": 35.294117647058826,
     "net NPCs": -0.0392156862745098,
     "flags": 0.005294117647058833,
-    "win points 90": -0.40943938201778973,
-    "win points 180": -1.7598125821920938,
-    "flag stopped": 23.52941176470588,
+    "win points 90": -2.1819607843137256,
+    "win points 180": -3.5047058823529413,
+    "flag stopped": 25.49019607843137,
     "he dies": 9.803921568627452,
-    "late (middle)": 1.25
+    "late (middle)": 1.29
    },
    "  two or more players, his team sends help": {
     "cases": 16,
     "matches": 15,
-    "started at": 65.79300268684982,
-    "the 60 s before": 0.280807957678077,
+    "started at": 67.185625,
+    "the 60 s before": 0.6953333333333335,
     "they lose one": 25.0,
     "we lose one": 18.75,
     "net NPCs": -0.3125,
     "flags": -0.31562500000000004,
-    "win points 90": -0.045331283573335046,
-    "win points 180": 0.8438440817892209,
+    "win points 90": -0.40249999999999986,
+    "win points 180": -2.1356249999999988,
     "flag stopped": 6.25,
     "he dies": 0.0,
-    "late (middle)": 1.24
+    "late (middle)": 1.2650000000000001
    },
    "  two or more players, no help": {
     "cases": 35,
     "matches": 31,
-    "started at": 56.62543996761813,
-    "the 60 s before": -1.004288843457051,
+    "started at": 55.4342857142857,
+    "the 60 s before": -2.666764705882353,
     "they lose one": 31.428571428571427,
     "we lose one": 42.857142857142854,
     "net NPCs": 0.08571428571428572,
     "flags": 0.152,
-    "win points 90": -0.5758887984495403,
-    "win points 180": -2.950055628583552,
-    "flag stopped": 31.428571428571427,
+    "win points 90": -2.995428571428571,
+    "win points 180": -4.130571428571429,
+    "flag stopped": 34.285714285714285,
     "he dies": 14.285714285714285,
     "late (middle)": 1.29
    },
    "the main team": {
     "cases": 15,
     "matches": 15,
-    "started at": 69.16301159303268,
-    "the 60 s before": 3.406013433896113,
+    "started at": 72.28466666666667,
+    "the 60 s before": 5.21066666666667,
     "they lose one": 46.666666666666664,
     "we lose one": 20.0,
     "net NPCs": 0.7333333333333333,
     "flags": 0.06599999999999996,
-    "win points 90": 2.0571716005579983,
-    "win points 180": 3.1832072030910856,
+    "win points 90": -1.8446666666666678,
+    "win points 180": -0.45066666666666805,
     "flag stopped": 33.33333333333333,
     "he dies": 20.0,
     "late (middle)": 1.005
@@ -537,14 +537,14 @@
    "  the main team, his team sends help": {
     "cases": 7,
     "matches": 7,
-    "started at": 68.2773569937012,
-    "the 60 s before": 2.4649820846815933,
+    "started at": 69.80142857142857,
+    "the 60 s before": 2.642857142857149,
     "they lose one": 14.285714285714285,
     "we lose one": 14.285714285714285,
     "net NPCs": 0.14285714285714285,
     "flags": -7.93016446160826e-18,
-    "win points 90": -0.19186666645570924,
-    "win points 180": 0.2098942271600401,
+    "win points 90": -6.978571428571432,
+    "win points 180": -0.1871428571428595,
     "flag stopped": 14.285714285714285,
     "he dies": 0.0,
     "late (middle)": 0.98
@@ -552,14 +552,14 @@
    "  the main team, no help": {
     "cases": 8,
     "matches": 8,
-    "started at": 69.93795936744772,
-    "the 60 s before": 4.229415864458818,
+    "started at": 74.4575,
+    "the 60 s before": 7.4575000000000005,
     "they lose one": 75.0,
     "we lose one": 25.0,
     "net NPCs": 1.25,
     "flags": 0.12374999999999997,
-    "win points 90": 4.025080084194992,
-    "win points 180": 5.78485605703075,
+    "win points 90": 2.647500000000001,
+    "win points 180": -0.6812500000000001,
     "flag stopped": 50.0,
     "he dies": 37.5,
     "late (middle)": 1.06
@@ -569,14 +569,14 @@
    "one player": {
     "cases": 51,
     "matches": 42,
-    "started at": 75.57718086220825,
-    "the 60 s before": 2.753974257540401,
+    "started at": 74.16274509803922,
+    "the 60 s before": 2.7322448979591814,
     "they lose one": 43.13725490196079,
     "we lose one": 23.52941176470588,
     "net NPCs": 0.43137254901960786,
     "flags": -0.2884313725490196,
-    "win points 90": -3.0753957277137274,
-    "win points 180": -2.1860149773468374,
+    "win points 90": -3.6421568627450958,
+    "win points 180": -2.413333333333333,
     "flag stopped": 27.450980392156865,
     "he dies": 0.0,
     "late (middle)": 1.68
@@ -584,14 +584,14 @@
    "  one player, his team sends help": {
     "cases": 20,
     "matches": 19,
-    "started at": 68.66915081642225,
-    "the 60 s before": 4.1383374798190955,
+    "started at": 66.384,
+    "the 60 s before": 2.9815789473684187,
     "they lose one": 40.0,
     "we lose one": 25.0,
     "net NPCs": 0.3,
     "flags": -0.5780000000000001,
-    "win points 90": -6.520735566691725,
-    "win points 180": -5.1587660334011405,
+    "win points 90": -7.805999999999997,
+    "win points 180": -6.590000000000001,
     "flag stopped": 25.0,
     "he dies": 0.0,
     "late (middle)": 1.79
@@ -599,29 +599,29 @@
    "  one player, no help": {
     "cases": 31,
     "matches": 27,
-    "started at": 80.03397444013473,
-    "the 60 s before": 1.8772108834305596,
+    "started at": 79.18129032258065,
+    "the 60 s before": 2.5743333333333314,
     "they lose one": 45.16129032258064,
     "we lose one": 22.58064516129032,
     "net NPCs": 0.5161290322580645,
     "flags": -0.10161290322580645,
-    "win points 90": -0.8525958315988896,
-    "win points 180": -0.26811107021502883,
+    "win points 90": -0.955806451612901,
+    "win points 180": 0.2812903225806458,
     "flag stopped": 29.03225806451613,
     "he dies": 0.0,
-    "late (middle)": 1.525
+    "late (middle)": 1.535
    },
    "two or more players": {
     "cases": 47,
     "matches": 41,
-    "started at": 73.10126386998903,
-    "the 60 s before": 2.0979760861760246,
+    "started at": 70.5755319148936,
+    "the 60 s before": 0.7655319148936169,
     "they lose one": 40.42553191489361,
     "we lose one": 19.148936170212767,
     "net NPCs": 0.3404255319148936,
     "flags": -0.31086956521739134,
-    "win points 90": -1.4533181085302205,
-    "win points 180": -1.677060792318004,
+    "win points 90": 0.02936170212765941,
+    "win points 180": -1.7634042553191507,
     "flag stopped": 31.914893617021278,
     "he dies": 10.638297872340425,
     "late (middle)": 2.05
@@ -629,14 +629,14 @@
    "  two or more players, his team sends help": {
     "cases": 21,
     "matches": 19,
-    "started at": 63.874668773417106,
-    "the 60 s before": 3.369425309904867,
+    "started at": 60.786666666666676,
+    "the 60 s before": 0.7585714285714292,
     "they lose one": 19.047619047619047,
     "we lose one": 9.523809523809524,
     "net NPCs": 0.47619047619047616,
     "flags": -0.5928571428571429,
-    "win points 90": -1.2717948621977138,
-    "win points 180": -1.3527183384098227,
+    "win points 90": 1.2942857142857138,
+    "win points 180": 0.36809523809523476,
     "flag stopped": 19.047619047619047,
     "he dies": 0.0,
     "late (middle)": 2.06
@@ -644,14 +644,14 @@
    "  two or more players, no help": {
     "cases": 26,
     "matches": 25,
-    "started at": 80.55351375568172,
-    "the 60 s before": 1.0710363285488822,
+    "started at": 78.48192307692308,
+    "the 60 s before": 0.7711538461538456,
     "they lose one": 57.692307692307686,
     "we lose one": 26.923076923076923,
     "net NPCs": 0.23076923076923078,
     "flags": -0.07399999999999998,
-    "win points 90": -1.599933038260322,
-    "win points 180": -1.9390296973976897,
+    "win points 90": -0.9923076923076922,
+    "win points 180": -3.485,
     "flag stopped": 42.30769230769231,
     "he dies": 19.230769230769234,
     "late (middle)": 1.83
@@ -659,14 +659,14 @@
    "the main team": {
     "cases": 82,
     "matches": 72,
-    "started at": 76.01498102756706,
-    "the 60 s before": 2.946953474603851,
+    "started at": 77.47353658536585,
+    "the 60 s before": 4.414512195121952,
     "they lose one": 62.19512195121951,
     "we lose one": 21.951219512195124,
     "net NPCs": 0.6341463414634146,
     "flags": -0.14576923076923073,
-    "win points 90": 2.8578005955577437,
-    "win points 180": 3.2699869198535003,
+    "win points 90": -0.5384146341463417,
+    "win points 180": 0.9139024390243891,
     "flag stopped": 43.90243902439025,
     "he dies": 18.29268292682927,
     "late (middle)": 1.7
@@ -674,14 +674,14 @@
    "  the main team, his team sends help": {
     "cases": 65,
     "matches": 56,
-    "started at": 74.61390707690452,
-    "the 60 s before": 2.298704839190976,
+    "started at": 75.48446153846155,
+    "the 60 s before": 3.528615384615385,
     "they lose one": 55.38461538461539,
     "we lose one": 20.0,
     "net NPCs": 0.5076923076923077,
     "flags": -0.24603174603174613,
-    "win points 90": 1.9297341002150254,
-    "win points 180": 1.8905696575939395,
+    "win points 90": -1.4204615384615382,
+    "win points 180": -0.1650769230769244,
     "flag stopped": 36.92307692307693,
     "he dies": 12.307692307692308,
     "late (middle)": 1.73
@@ -689,14 +689,14 @@
    "  the main team, no help": {
     "cases": 17,
     "matches": 16,
-    "started at": 81.37202848598255,
-    "the 60 s before": 5.425551198241314,
+    "started at": 85.07882352941178,
+    "the 60 s before": 7.801764705882353,
     "they lose one": 88.23529411764706,
     "we lose one": 29.411764705882355,
     "net NPCs": 1.1176470588235294,
     "flags": 0.2753333333333334,
-    "win points 90": 6.406290136574019,
-    "win points 180": 8.544229393198881,
+    "win points 90": 2.8341176470588207,
+    "win points 180": 5.039411764705881,
     "flag stopped": 70.58823529411765,
     "he dies": 41.17647058823529,
     "late (middle)": 1.5150000000000001
@@ -705,146 +705,149 @@
  },
  "their_runs": {
   "no push, no runner of ours": {
-   "runs": 1786,
-   "matches": 693,
-   "their flag gets in": 65.2855543113102,
-   "flags": -0.6922340425531915,
-   "level": -0.1566601141784009,
+   "runs": 1737,
+   "matches": 687,
+   "their flag gets in": 64.82440990213011,
+   "flags": -0.6975187104202649,
+   "level": -0.15555309916550056,
    "range": [
-    -0.19019015200359057,
-    -0.12109333548644916
+    -0.19233765817349763,
+    -0.12102907288640483
    ]
   },
   "no push, a runner of ours": {
-   "runs": 1592,
-   "matches": 493,
-   "their flag gets in": 80.15075376884423,
-   "flags": -0.2931532663316583,
-   "level": 0.11897360929265363,
+   "runs": 1595,
+   "matches": 489,
+   "their flag gets in": 79.68652037617555,
+   "flags": -0.30299686520376173,
+   "level": 0.11284772158664126,
    "range": [
-    0.0894841554810003,
-    0.1484266429191373
+    0.07980088671663405,
+    0.1453636896317306
    ]
   },
   "one player, no runner of ours": {
-   "runs": 97,
-   "matches": 84,
-   "their flag gets in": 69.0721649484536,
-   "flags": -0.8518556701030929,
-   "level": -0.19454560006139554,
+   "runs": 94,
+   "matches": 81,
+   "their flag gets in": 69.14893617021278,
+   "flags": -0.8545744680851064,
+   "level": -0.19221231848200196,
    "range": [
-    -0.33764355499217835,
-    -0.042605718156646814
+    -0.34801069257512013,
+    -0.051413444733266304
    ]
   },
   "one player, a runner of ours": {
-   "runs": 136,
-   "matches": 107,
-   "their flag gets in": 91.17647058823529,
-   "flags": -0.25198529411764703,
-   "level": 0.16076182232134198,
+   "runs": 137,
+   "matches": 105,
+   "their flag gets in": 91.24087591240875,
+   "flags": -0.25,
+   "level": 0.173826938013769,
    "range": [
-    0.051937768353983185,
-    0.28111736249344005
+    0.0634513468223068,
+    0.29939415433539723
    ]
   },
   "two or more players, no runner of ours": {
-   "runs": 92,
-   "matches": 84,
-   "their flag gets in": 44.565217391304344,
-   "flags": -0.29500000000000004,
-   "level": 0.3119346730869807,
+   "runs": 90,
+   "matches": 81,
+   "their flag gets in": 43.333333333333336,
+   "flags": -0.28900000000000003,
+   "level": 0.3047060514660424,
    "range": [
-    0.1713317446055192,
-    0.4577982026849285
+    0.1573410370429114,
+    0.4462158223436433
    ]
   },
   "two or more players, a runner of ours": {
-   "runs": 99,
-   "matches": 81,
-   "their flag gets in": 86.86868686868688,
-   "flags": -0.18202020202020203,
-   "level": 0.23582596283843546,
+   "runs": 100,
+   "matches": 79,
+   "their flag gets in": 88.0,
+   "flags": -0.1725,
+   "level": 0.23682399677478028,
    "range": [
-    0.09890770761970584,
-    0.36665135566033535
+    0.10309418784076599,
+    0.37546810686578885
    ]
   },
   "the main team, no runner of ours": {
-   "runs": 70,
-   "matches": 62,
-   "their flag gets in": 42.857142857142854,
-   "flags": -0.37599999999999995,
-   "level": 0.2621625906622813,
+   "runs": 68,
+   "matches": 61,
+   "their flag gets in": 42.64705882352941,
+   "flags": -0.4169117647058823,
+   "level": 0.24989462329223736,
    "range": [
-    0.10539587510939434,
-    0.3939592602755498
+    0.07004660116847507,
+    0.4351378039010122
    ]
   },
   "the main team, a runner of ours": {
-   "runs": 63,
-   "matches": 51,
-   "their flag gets in": 87.3015873015873,
-   "flags": -0.19492063492063494,
-   "level": 0.269843677898497,
+   "runs": 61,
+   "matches": 50,
+   "their flag gets in": 86.88524590163934,
+   "flags": -0.19377049180327868,
+   "level": 0.2681722304247584,
    "range": [
-    0.08919798526667311,
-    0.4844388678291712
+    0.08154524414653734,
+    0.48802050949290027
    ]
   }
  },
  "five": {
   "no push": {
-   "runs": 3378,
-   "matches": 757,
-   "flags (level)": -0.026758134377951267,
-   "kills": 0.7539964476021315,
-   "kills, 60 s before": 0.41209302325581393,
-   "own deaths": 0.6024274718768502,
-   "own deaths, 60 s before": 0.5144186046511627,
-   "NPCs taken": 0.4650680876258141,
-   "NPCs lost": 0.5047365304914151,
-   "they split on us": 22.202486678507995,
-   "main fight down, s": 21.177619893428062
+   "runs": 3332,
+   "matches": 749,
+   "flags (level)": -0.027071913961519103,
+   "kills": 0.7584033613445378,
+   "kills, 60 s before": 0.4114877589453861,
+   "own deaths": 0.6095438175270108,
+   "own deaths, 60 s before": 0.5144381669805399,
+   "NPCs taken": 0.4690876350540216,
+   "NPCs lost": 0.49909963985594236,
+   "they split on us": 22.418967587034814,
+   "main fight down, s": 21.06422569027611
   },
   "one player": {
-   "runs": 233,
-   "matches": 166,
-   "flags (level)": 0.01284414004183322,
-   "kills": 0.7253218884120172,
-   "kills, 60 s before": 0.4072398190045249,
-   "own deaths": 0.6051502145922747,
-   "own deaths, 60 s before": 0.2986425339366516,
-   "NPCs taken": 0.4721030042918455,
-   "NPCs lost": 0.296137339055794,
-   "they split on us": 23.605150214592275,
-   "main fight down, s": 21.896995708154506
+   "runs": 231,
+   "matches": 162,
+   "flags (level)": 0.02487589857393151,
+   "kills": 0.7402597402597403,
+   "kills, 60 s before": 0.3972602739726027,
+   "own deaths": 0.5800865800865801,
+   "own deaths, 60 s before": 0.2694063926940639,
+   "NPCs taken": 0.46320346320346323,
+   "NPCs lost": 0.2857142857142857,
+   "they split on us": 23.809523809523807,
+   "main fight down, s": 21.982683982683984
   },
   "two or more players": {
-   "runs": 191,
-   "matches": 153,
-   "flags (level)": 0.27248565573302264,
-   "kills": 0.900523560209424,
-   "kills, 60 s before": 0.4656084656084656,
-   "own deaths": 0.34554973821989526,
-   "own deaths, 60 s before": 0.26455026455026454,
-   "NPCs taken": 0.47643979057591623,
-   "NPCs lost": 0.33507853403141363,
-   "they split on us": 20.418848167539267,
-   "main fight down, s": 19.57068062827225
+   "runs": 190,
+   "matches": 150,
+   "flags (level)": 0.268978654260115,
+   "kills": 0.8315789473684211,
+   "kills, 60 s before": 0.45454545454545453,
+   "own deaths": 0.3526315789473684,
+   "own deaths, 60 s before": 0.27807486631016043,
+   "NPCs taken": 0.4789473684210526,
+   "NPCs lost": 0.3368421052631579,
+   "they split on us": 20.526315789473685,
+   "main fight down, s": 20.073684210526316
   },
   "the main team": {
-   "runs": 133,
-   "matches": 104,
-   "flags (level)": 0.26580100040575194,
-   "kills": 0.8796992481203008,
+   "runs": 129,
+   "matches": 102,
+   "flags (level)": 0.2585375227890109,
+   "kills": 0.8914728682170543,
    "kills, 60 s before": 0.6666666666666666,
-   "own deaths": 0.39849624060150374,
-   "own deaths, 60 s before": 0.15503875968992248,
-   "NPCs taken": 0.5413533834586466,
-   "NPCs lost": 0.3007518796992481,
-   "they split on us": 18.045112781954884,
-   "main fight down, s": 17.082706766917294
+   "own deaths": 0.4108527131782946,
+   "own deaths, 60 s before": 0.15079365079365079,
+   "NPCs taken": 0.5658914728682171,
+   "NPCs lost": 0.2868217054263566,
+   "they split on us": 17.05426356589147,
+   "main fight down, s": 17.05426356589147
   }
+ },
+ "priced_by": {
+  "the win model": 1402
  }
 }

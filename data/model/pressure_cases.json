@@ -1,68 +1,68 @@
 {
- "matches": 1012,
- "spikes": 31760,
+ "matches": 1007,
+ "spikes": 31667,
  "spike_killed": 0.329,
- "deaths_no_spike": 6533,
+ "deaths_no_spike": 6488,
  "rows": [
   {
    "health": 100,
    "kept": 0,
    "landed": 1,
-   "attempts": 8065,
+   "attempts": 8005,
    "die_8s": 0.463,
    "end_in_death": 0.521,
-   "held": 0.63
+   "held": 0.629
   },
   {
    "health": 100,
    "kept": 0,
    "landed": 30,
-   "attempts": 7840,
+   "attempts": 7780,
    "die_8s": 0.471,
    "end_in_death": 0.525,
-   "held": 0.618
+   "held": 0.617
   },
   {
    "health": 100,
    "kept": 0,
    "landed": 60,
-   "attempts": 7184,
+   "attempts": 7127,
    "die_8s": 0.484,
    "end_in_death": 0.532,
-   "held": 0.577
+   "held": 0.576
   },
   {
    "health": 100,
    "kept": 0,
    "landed": 90,
-   "attempts": 6117,
-   "die_8s": 0.482,
+   "attempts": 6066,
+   "die_8s": 0.481,
    "end_in_death": 0.53,
-   "held": 0.49
+   "held": 0.488
   },
   {
    "health": 100,
    "kept": 0,
    "landed": 120,
-   "attempts": 4683,
-   "die_8s": 0.468,
-   "end_in_death": 0.521,
-   "held": 0.369
+   "attempts": 4641,
+   "die_8s": 0.467,
+   "end_in_death": 0.52,
+   "held": 0.368
   },
   {
    "health": 100,
    "kept": 1,
    "landed": 1,
-   "attempts": 5026,
+   "attempts": 4984,
    "die_8s": 0.481,
    "end_in_death": 0.528,
-   "held": 0.401
+   "held": 0.4
   },
   {
    "health": 100,
    "kept": 1,
    "landed": 30,
-   "attempts": 4768,
+   "attempts": 4727,
    "die_8s": 0.496,
    "end_in_death": 0.538,
    "held": 0.387
@@ -71,44 +71,44 @@
    "health": 100,
    "kept": 1,
    "landed": 60,
-   "attempts": 4112,
+   "attempts": 4075,
    "die_8s": 0.513,
-   "end_in_death": 0.554,
-   "held": 0.345
+   "end_in_death": 0.553,
+   "held": 0.344
   },
   {
    "health": 100,
    "kept": 1,
    "landed": 90,
-   "attempts": 3186,
+   "attempts": 3153,
    "die_8s": 0.502,
-   "end_in_death": 0.553,
-   "held": 0.268
+   "end_in_death": 0.552,
+   "held": 0.266
   },
   {
    "health": 100,
    "kept": 1,
    "landed": 120,
-   "attempts": 2141,
-   "die_8s": 0.484,
-   "end_in_death": 0.551,
-   "held": 0.177
+   "attempts": 2117,
+   "die_8s": 0.483,
+   "end_in_death": 0.55,
+   "held": 0.176
   },
   {
    "health": 100,
    "kept": 2,
    "landed": 1,
-   "attempts": 3050,
+   "attempts": 3020,
    "die_8s": 0.478,
    "end_in_death": 0.497,
-   "held": 0.234
+   "held": 0.233
   },
   {
    "health": 100,
    "kept": 2,
    "landed": 30,
-   "attempts": 2727,
-   "die_8s": 0.503,
+   "attempts": 2698,
+   "die_8s": 0.504,
    "end_in_death": 0.513,
    "held": 0.217
   },
@@ -116,79 +116,79 @@
    "health": 100,
    "kept": 2,
    "landed": 60,
-   "attempts": 2063,
-   "die_8s": 0.519,
-   "end_in_death": 0.533,
+   "attempts": 2040,
+   "die_8s": 0.52,
+   "end_in_death": 0.532,
    "held": 0.171
   },
   {
    "health": 100,
    "kept": 2,
    "landed": 90,
-   "attempts": 1352,
-   "die_8s": 0.487,
-   "end_in_death": 0.511,
-   "held": 0.109
+   "attempts": 1332,
+   "die_8s": 0.486,
+   "end_in_death": 0.509,
+   "held": 0.108
   },
   {
    "health": 100,
    "kept": 2,
    "landed": 120,
-   "attempts": 742,
-   "die_8s": 0.466,
-   "end_in_death": 0.504,
-   "held": 0.059
+   "attempts": 728,
+   "die_8s": 0.467,
+   "end_in_death": 0.501,
+   "held": 0.058
   },
   {
    "health": 100,
    "kept": 3,
    "landed": 1,
-   "attempts": 1870,
-   "die_8s": 0.464,
-   "end_in_death": 0.481,
+   "attempts": 1853,
+   "die_8s": 0.465,
+   "end_in_death": 0.482,
    "held": 0.139
   },
   {
    "health": 100,
    "kept": 3,
    "landed": 30,
-   "attempts": 1402,
-   "die_8s": 0.517,
-   "end_in_death": 0.522,
+   "attempts": 1387,
+   "die_8s": 0.518,
+   "end_in_death": 0.523,
    "held": 0.114
   },
   {
    "health": 100,
    "kept": 3,
    "landed": 60,
-   "attempts": 754,
-   "die_8s": 0.508,
-   "end_in_death": 0.557,
+   "attempts": 742,
+   "die_8s": 0.511,
+   "end_in_death": 0.561,
    "held": 0.066
   },
   {
    "health": 100,
    "kept": 3,
    "landed": 90,
-   "attempts": 340,
+   "attempts": 335,
    "die_8s": 0.409,
-   "end_in_death": 0.506,
+   "end_in_death": 0.504,
    "held": 0.028
   },
   {
    "health": 100,
    "kept": 3,
    "landed": 120,
-   "attempts": 144,
-   "die_8s": 0.326,
-   "end_in_death": 0.438,
+   "attempts": 143,
+   "die_8s": 0.329,
+   "end_in_death": 0.441,
    "held": 0.011
   },
   {
    "health": 125,
    "kept": 0,
    "landed": 1,
-   "attempts": 10635,
+   "attempts": 10559,
    "die_8s": 0.382,
    "end_in_death": 0.451,
    "held": 0.716
@@ -197,133 +197,133 @@
    "health": 125,
    "kept": 0,
    "landed": 30,
-   "attempts": 10327,
+   "attempts": 10254,
    "die_8s": 0.392,
-   "end_in_death": 0.456,
-   "held": 0.704
+   "end_in_death": 0.455,
+   "held": 0.703
   },
   {
    "health": 125,
    "kept": 0,
    "landed": 60,
-   "attempts": 9606,
-   "die_8s": 0.404,
+   "attempts": 9537,
+   "die_8s": 0.403,
    "end_in_death": 0.459,
-   "held": 0.664
+   "held": 0.663
   },
   {
    "health": 125,
    "kept": 0,
    "landed": 90,
-   "attempts": 8320,
+   "attempts": 8255,
    "die_8s": 0.407,
    "end_in_death": 0.459,
-   "held": 0.577
+   "held": 0.576
   },
   {
    "health": 125,
    "kept": 0,
    "landed": 120,
-   "attempts": 6478,
+   "attempts": 6421,
    "die_8s": 0.401,
-   "end_in_death": 0.453,
-   "held": 0.445
+   "end_in_death": 0.452,
+   "held": 0.444
   },
   {
    "health": 125,
    "kept": 1,
    "landed": 1,
-   "attempts": 7133,
+   "attempts": 7076,
    "die_8s": 0.418,
    "end_in_death": 0.476,
-   "held": 0.514
+   "held": 0.513
   },
   {
    "health": 125,
    "kept": 1,
    "landed": 30,
-   "attempts": 6810,
+   "attempts": 6754,
    "die_8s": 0.433,
    "end_in_death": 0.486,
-   "held": 0.502
+   "held": 0.501
   },
   {
    "health": 125,
    "kept": 1,
    "landed": 60,
-   "attempts": 6063,
+   "attempts": 6012,
    "die_8s": 0.452,
-   "end_in_death": 0.5,
-   "held": 0.461
+   "end_in_death": 0.499,
+   "held": 0.46
   },
   {
    "health": 125,
    "kept": 1,
    "landed": 90,
-   "attempts": 4862,
+   "attempts": 4818,
    "die_8s": 0.459,
-   "end_in_death": 0.51,
-   "held": 0.38
+   "end_in_death": 0.509,
+   "held": 0.378
   },
   {
    "health": 125,
    "kept": 1,
    "landed": 120,
-   "attempts": 3401,
-   "die_8s": 0.449,
-   "end_in_death": 0.514,
-   "held": 0.268
+   "attempts": 3368,
+   "die_8s": 0.448,
+   "end_in_death": 0.513,
+   "held": 0.266
   },
   {
    "health": 125,
    "kept": 2,
    "landed": 1,
-   "attempts": 4708,
-   "die_8s": 0.428,
-   "end_in_death": 0.468,
-   "held": 0.338
+   "attempts": 4664,
+   "die_8s": 0.429,
+   "end_in_death": 0.467,
+   "held": 0.337
   },
   {
    "health": 125,
    "kept": 2,
    "landed": 30,
-   "attempts": 4320,
-   "die_8s": 0.453,
+   "attempts": 4278,
+   "die_8s": 0.454,
    "end_in_death": 0.485,
-   "held": 0.323
+   "held": 0.322
   },
   {
    "health": 125,
    "kept": 2,
    "landed": 60,
-   "attempts": 3497,
-   "die_8s": 0.48,
-   "end_in_death": 0.508,
-   "held": 0.277
+   "attempts": 3460,
+   "die_8s": 0.481,
+   "end_in_death": 0.507,
+   "held": 0.276
   },
   {
    "health": 125,
    "kept": 2,
    "landed": 90,
-   "attempts": 2492,
+   "attempts": 2460,
    "die_8s": 0.47,
-   "end_in_death": 0.51,
-   "held": 0.201
+   "end_in_death": 0.508,
+   "held": 0.199
   },
   {
    "health": 125,
    "kept": 2,
    "landed": 120,
-   "attempts": 1476,
-   "die_8s": 0.449,
-   "end_in_death": 0.509,
-   "held": 0.12
+   "attempts": 1452,
+   "die_8s": 0.448,
+   "end_in_death": 0.506,
+   "held": 0.118
   },
   {
    "health": 125,
    "kept": 3,
    "landed": 1,
-   "attempts": 3082,
+   "attempts": 3055,
    "die_8s": 0.427,
    "end_in_death": 0.464,
    "held": 0.221
@@ -332,26 +332,26 @@
    "health": 125,
    "kept": 3,
    "landed": 30,
-   "attempts": 2531,
+   "attempts": 2508,
    "die_8s": 0.475,
-   "end_in_death": 0.505,
+   "end_in_death": 0.504,
    "held": 0.198
   },
   {
    "health": 125,
    "kept": 3,
    "landed": 60,
-   "attempts": 1616,
-   "die_8s": 0.512,
-   "end_in_death": 0.553,
+   "attempts": 1599,
+   "die_8s": 0.513,
+   "end_in_death": 0.554,
    "held": 0.14
   },
   {
    "health": 125,
    "kept": 3,
    "landed": 90,
-   "attempts": 831,
-   "die_8s": 0.474,
+   "attempts": 821,
+   "die_8s": 0.475,
    "end_in_death": 0.555,
    "held": 0.073
   },
@@ -359,16 +359,16 @@
    "health": 125,
    "kept": 3,
    "landed": 120,
-   "attempts": 364,
-   "die_8s": 0.426,
-   "end_in_death": 0.536,
+   "attempts": 361,
+   "die_8s": 0.429,
+   "end_in_death": 0.54,
    "held": 0.032
   },
   {
    "health": 150,
    "kept": 0,
    "landed": 1,
-   "attempts": 13926,
+   "attempts": 13823,
    "die_8s": 0.296,
    "end_in_death": 0.374,
    "held": 0.766
@@ -377,7 +377,7 @@
    "health": 150,
    "kept": 0,
    "landed": 30,
-   "attempts": 13494,
+   "attempts": 13394,
    "die_8s": 0.306,
    "end_in_death": 0.379,
    "held": 0.754
@@ -386,125 +386,125 @@
    "health": 150,
    "kept": 0,
    "landed": 60,
-   "attempts": 12539,
+   "attempts": 12448,
    "die_8s": 0.322,
    "end_in_death": 0.385,
-   "held": 0.718
+   "held": 0.717
   },
   {
    "health": 150,
    "kept": 0,
    "landed": 90,
-   "attempts": 10997,
-   "die_8s": 0.329,
+   "attempts": 10911,
+   "die_8s": 0.328,
    "end_in_death": 0.385,
-   "held": 0.635
+   "held": 0.634
   },
   {
    "health": 150,
    "kept": 0,
    "landed": 120,
-   "attempts": 8761,
-   "die_8s": 0.328,
+   "attempts": 8683,
+   "die_8s": 0.327,
    "end_in_death": 0.378,
-   "held": 0.502
+   "held": 0.5
   },
   {
    "health": 150,
    "kept": 1,
    "landed": 1,
-   "attempts": 9575,
+   "attempts": 9499,
    "die_8s": 0.346,
-   "end_in_death": 0.422,
-   "held": 0.608
+   "end_in_death": 0.421,
+   "held": 0.607
   },
   {
    "health": 150,
    "kept": 1,
    "landed": 30,
-   "attempts": 9149,
+   "attempts": 9078,
    "die_8s": 0.363,
    "end_in_death": 0.431,
-   "held": 0.596
+   "held": 0.595
   },
   {
    "health": 150,
    "kept": 1,
    "landed": 60,
-   "attempts": 8252,
-   "die_8s": 0.386,
+   "attempts": 8186,
+   "die_8s": 0.385,
    "end_in_death": 0.444,
-   "held": 0.559
+   "held": 0.558
   },
   {
    "health": 150,
    "kept": 1,
    "landed": 90,
-   "attempts": 6826,
-   "die_8s": 0.396,
-   "end_in_death": 0.452,
-   "held": 0.475
+   "attempts": 6767,
+   "die_8s": 0.395,
+   "end_in_death": 0.451,
+   "held": 0.473
   },
   {
    "health": 150,
    "kept": 1,
    "landed": 120,
-   "attempts": 4997,
+   "attempts": 4945,
    "die_8s": 0.393,
    "end_in_death": 0.452,
-   "held": 0.352
+   "held": 0.351
   },
   {
    "health": 150,
    "kept": 2,
    "landed": 1,
-   "attempts": 6765,
+   "attempts": 6707,
    "die_8s": 0.371,
-   "end_in_death": 0.433,
-   "held": 0.449
+   "end_in_death": 0.432,
+   "held": 0.448
   },
   {
    "health": 150,
    "kept": 2,
    "landed": 30,
-   "attempts": 6274,
+   "attempts": 6220,
    "die_8s": 0.399,
-   "end_in_death": 0.452,
-   "held": 0.437
+   "end_in_death": 0.451,
+   "held": 0.436
   },
   {
    "health": 150,
    "kept": 2,
    "landed": 60,
-   "attempts": 5350,
+   "attempts": 5303,
    "die_8s": 0.426,
-   "end_in_death": 0.472,
-   "held": 0.392
+   "end_in_death": 0.471,
+   "held": 0.391
   },
   {
    "health": 150,
    "kept": 2,
    "landed": 90,
-   "attempts": 4032,
-   "die_8s": 0.434,
-   "end_in_death": 0.483,
-   "held": 0.307
+   "attempts": 3993,
+   "die_8s": 0.433,
+   "end_in_death": 0.482,
+   "held": 0.305
   },
   {
    "health": 150,
    "kept": 2,
    "landed": 120,
-   "attempts": 2565,
-   "die_8s": 0.426,
-   "end_in_death": 0.488,
-   "held": 0.199
+   "attempts": 2535,
+   "die_8s": 0.425,
+   "end_in_death": 0.487,
+   "held": 0.198
   },
   {
    "health": 150,
    "kept": 3,
    "landed": 1,
-   "attempts": 4658,
-   "die_8s": 0.389,
+   "attempts": 4616,
+   "die_8s": 0.39,
    "end_in_death": 0.44,
    "held": 0.316
   },
@@ -512,70 +512,70 @@
    "health": 150,
    "kept": 3,
    "landed": 30,
-   "attempts": 3961,
+   "attempts": 3924,
    "die_8s": 0.443,
    "end_in_death": 0.483,
-   "held": 0.296
+   "held": 0.295
   },
   {
    "health": 150,
    "kept": 3,
    "landed": 60,
-   "attempts": 2855,
+   "attempts": 2828,
    "die_8s": 0.491,
-   "end_in_death": 0.53,
+   "end_in_death": 0.529,
    "held": 0.236
   },
   {
    "health": 150,
    "kept": 3,
    "landed": 90,
-   "attempts": 1714,
+   "attempts": 1692,
    "die_8s": 0.489,
-   "end_in_death": 0.549,
-   "held": 0.148
+   "end_in_death": 0.547,
+   "held": 0.147
   },
   {
    "health": 150,
    "kept": 3,
    "landed": 120,
-   "attempts": 827,
-   "die_8s": 0.466,
-   "end_in_death": 0.548,
-   "held": 0.073
+   "attempts": 814,
+   "die_8s": 0.467,
+   "end_in_death": 0.547,
+   "held": 0.072
   },
   {
    "health": 175,
    "kept": 0,
    "landed": 1,
-   "attempts": 18007,
+   "attempts": 17874,
    "die_8s": 0.224,
    "end_in_death": 0.306,
-   "held": 0.788
+   "held": 0.787
   },
   {
    "health": 175,
    "kept": 0,
    "landed": 30,
-   "attempts": 17415,
+   "attempts": 17286,
    "die_8s": 0.232,
    "end_in_death": 0.311,
-   "held": 0.778
+   "held": 0.777
   },
   {
    "health": 175,
    "kept": 0,
    "landed": 60,
-   "attempts": 16229,
+   "attempts": 16107,
    "die_8s": 0.249,
    "end_in_death": 0.317,
-   "held": 0.748
+   "held": 0.747
   },
   {
    "health": 175,
    "kept": 0,
    "landed": 90,
-   "attempts": 14340,
+   "attempts": 14230,
    "die_8s": 0.259,
    "end_in_death": 0.32,
    "held": 0.672
@@ -584,61 +584,61 @@
    "health": 175,
    "kept": 0,
    "landed": 120,
-   "attempts": 11550,
+   "attempts": 11454,
    "die_8s": 0.262,
    "end_in_death": 0.317,
-   "held": 0.544
+   "held": 0.543
   },
   {
    "health": 175,
    "kept": 1,
    "landed": 1,
-   "attempts": 12810,
+   "attempts": 12711,
    "die_8s": 0.277,
    "end_in_death": 0.36,
-   "held": 0.683
+   "held": 0.682
   },
   {
    "health": 175,
    "kept": 1,
    "landed": 30,
-   "attempts": 12208,
+   "attempts": 12113,
    "die_8s": 0.291,
    "end_in_death": 0.37,
-   "held": 0.672
+   "held": 0.671
   },
   {
    "health": 175,
    "kept": 1,
    "landed": 60,
-   "attempts": 11082,
+   "attempts": 10994,
    "die_8s": 0.316,
    "end_in_death": 0.383,
-   "held": 0.638
+   "held": 0.637
   },
   {
    "health": 175,
    "kept": 1,
    "landed": 90,
-   "attempts": 9327,
+   "attempts": 9251,
    "die_8s": 0.332,
    "end_in_death": 0.394,
-   "held": 0.558
+   "held": 0.557
   },
   {
    "health": 175,
    "kept": 1,
    "landed": 120,
-   "attempts": 7000,
-   "die_8s": 0.338,
+   "attempts": 6933,
+   "die_8s": 0.337,
    "end_in_death": 0.398,
-   "held": 0.429
+   "held": 0.428
   },
   {
    "health": 175,
    "kept": 2,
    "landed": 1,
-   "attempts": 9325,
+   "attempts": 9255,
    "die_8s": 0.312,
    "end_in_death": 0.39,
    "held": 0.547
@@ -647,106 +647,106 @@
    "health": 175,
    "kept": 2,
    "landed": 30,
-   "attempts": 8650,
+   "attempts": 8583,
    "die_8s": 0.338,
    "end_in_death": 0.408,
-   "held": 0.535
+   "held": 0.534
   },
   {
    "health": 175,
    "kept": 2,
    "landed": 60,
-   "attempts": 7512,
+   "attempts": 7454,
    "die_8s": 0.368,
    "end_in_death": 0.429,
-   "held": 0.493
+   "held": 0.492
   },
   {
    "health": 175,
    "kept": 2,
    "landed": 90,
-   "attempts": 5896,
-   "die_8s": 0.383,
-   "end_in_death": 0.442,
-   "held": 0.406
+   "attempts": 5847,
+   "die_8s": 0.382,
+   "end_in_death": 0.441,
+   "held": 0.405
   },
   {
    "health": 175,
    "kept": 2,
    "landed": 120,
-   "attempts": 3933,
-   "die_8s": 0.39,
-   "end_in_death": 0.454,
-   "held": 0.283
+   "attempts": 3891,
+   "die_8s": 0.389,
+   "end_in_death": 0.453,
+   "held": 0.281
   },
   {
    "health": 175,
    "kept": 3,
    "landed": 1,
-   "attempts": 6634,
+   "attempts": 6579,
    "die_8s": 0.335,
    "end_in_death": 0.408,
-   "held": 0.414
+   "held": 0.413
   },
   {
    "health": 175,
    "kept": 3,
    "landed": 30,
-   "attempts": 5763,
-   "die_8s": 0.383,
-   "end_in_death": 0.446,
-   "held": 0.395
+   "attempts": 5713,
+   "die_8s": 0.384,
+   "end_in_death": 0.445,
+   "held": 0.394
   },
   {
    "health": 175,
    "kept": 3,
    "landed": 60,
-   "attempts": 4454,
+   "attempts": 4414,
    "die_8s": 0.434,
-   "end_in_death": 0.491,
-   "held": 0.339
+   "end_in_death": 0.49,
+   "held": 0.338
   },
   {
    "health": 175,
    "kept": 3,
    "landed": 90,
-   "attempts": 2943,
+   "attempts": 2912,
    "die_8s": 0.45,
-   "end_in_death": 0.516,
-   "held": 0.239
+   "end_in_death": 0.515,
+   "held": 0.238
   },
   {
    "health": 175,
    "kept": 3,
    "landed": 120,
-   "attempts": 1583,
-   "die_8s": 0.447,
-   "end_in_death": 0.538,
-   "held": 0.137
+   "attempts": 1563,
+   "die_8s": 0.448,
+   "end_in_death": 0.537,
+   "held": 0.136
   },
   {
    "health": 200,
    "kept": 0,
    "landed": 1,
-   "attempts": 23283,
+   "attempts": 23114,
    "die_8s": 0.166,
    "end_in_death": 0.25,
-   "held": 0.8
+   "held": 0.799
   },
   {
    "health": 200,
    "kept": 0,
    "landed": 30,
-   "attempts": 22477,
+   "attempts": 22314,
    "die_8s": 0.174,
    "end_in_death": 0.254,
-   "held": 0.79
+   "held": 0.789
   },
   {
    "health": 200,
    "kept": 0,
    "landed": 60,
-   "attempts": 20854,
+   "attempts": 20700,
    "die_8s": 0.189,
    "end_in_death": 0.261,
    "held": 0.763
@@ -755,124 +755,124 @@
    "health": 200,
    "kept": 0,
    "landed": 90,
-   "attempts": 18467,
+   "attempts": 18333,
    "die_8s": 0.201,
    "end_in_death": 0.264,
-   "held": 0.695
+   "held": 0.694
   },
   {
    "health": 200,
    "kept": 0,
    "landed": 120,
-   "attempts": 15011,
+   "attempts": 14890,
    "die_8s": 0.207,
    "end_in_death": 0.264,
-   "held": 0.577
+   "held": 0.575
   },
   {
    "health": 200,
    "kept": 1,
    "landed": 1,
-   "attempts": 16767,
+   "attempts": 16640,
    "die_8s": 0.213,
    "end_in_death": 0.302,
-   "held": 0.73
+   "held": 0.729
   },
   {
    "health": 200,
    "kept": 1,
    "landed": 30,
-   "attempts": 15961,
+   "attempts": 15841,
    "die_8s": 0.226,
    "end_in_death": 0.311,
-   "held": 0.719
+   "held": 0.718
   },
   {
    "health": 200,
    "kept": 1,
    "landed": 60,
-   "attempts": 14475,
+   "attempts": 14363,
    "die_8s": 0.251,
-   "end_in_death": 0.326,
+   "end_in_death": 0.325,
    "held": 0.69
   },
   {
    "health": 200,
    "kept": 1,
    "landed": 90,
-   "attempts": 12296,
+   "attempts": 12198,
    "die_8s": 0.269,
-   "end_in_death": 0.338,
-   "held": 0.618
+   "end_in_death": 0.337,
+   "held": 0.617
   },
   {
    "health": 200,
    "kept": 1,
    "landed": 120,
-   "attempts": 9401,
-   "die_8s": 0.281,
+   "attempts": 9317,
+   "die_8s": 0.28,
    "end_in_death": 0.344,
-   "held": 0.492
+   "held": 0.49
   },
   {
    "health": 200,
    "kept": 2,
    "landed": 1,
-   "attempts": 12454,
+   "attempts": 12353,
    "die_8s": 0.252,
    "end_in_death": 0.341,
-   "held": 0.627
+   "held": 0.626
   },
   {
    "health": 200,
    "kept": 2,
    "landed": 30,
-   "attempts": 11548,
-   "die_8s": 0.275,
+   "attempts": 11456,
+   "die_8s": 0.274,
    "end_in_death": 0.359,
-   "held": 0.617
+   "held": 0.616
   },
   {
    "health": 200,
    "kept": 2,
    "landed": 60,
-   "attempts": 10068,
+   "attempts": 9984,
    "die_8s": 0.309,
    "end_in_death": 0.383,
-   "held": 0.58
+   "held": 0.579
   },
   {
    "health": 200,
    "kept": 2,
    "landed": 90,
-   "attempts": 8123,
+   "attempts": 8051,
    "die_8s": 0.333,
-   "end_in_death": 0.401,
-   "held": 0.498
+   "end_in_death": 0.4,
+   "held": 0.497
   },
   {
    "health": 200,
    "kept": 2,
    "landed": 120,
-   "attempts": 5638,
+   "attempts": 5583,
    "die_8s": 0.347,
    "end_in_death": 0.415,
-   "held": 0.367
+   "held": 0.366
   },
   {
    "health": 200,
    "kept": 3,
    "landed": 1,
-   "attempts": 9106,
+   "attempts": 9039,
    "die_8s": 0.28,
-   "end_in_death": 0.367,
+   "end_in_death": 0.366,
    "held": 0.5
   },
   {
    "health": 200,
    "kept": 3,
    "landed": 30,
-   "attempts": 7941,
+   "attempts": 7885,
    "die_8s": 0.324,
    "end_in_death": 0.403,
    "held": 0.485
@@ -881,7 +881,7 @@
    "health": 200,
    "kept": 3,
    "landed": 60,
-   "attempts": 6318,
+   "attempts": 6268,
    "die_8s": 0.384,
    "end_in_death": 0.449,
    "held": 0.434
@@ -890,25 +890,25 @@
    "health": 200,
    "kept": 3,
    "landed": 90,
-   "attempts": 4410,
+   "attempts": 4373,
    "die_8s": 0.412,
    "end_in_death": 0.482,
-   "held": 0.331
+   "held": 0.33
   },
   {
    "health": 200,
    "kept": 3,
    "landed": 120,
-   "attempts": 2581,
+   "attempts": 2556,
    "die_8s": 0.421,
-   "end_in_death": 0.503,
-   "held": 0.208
+   "end_in_death": 0.502,
+   "held": 0.207
   },
   {
    "health": 225,
    "kept": 0,
    "landed": 1,
-   "attempts": 29957,
+   "attempts": 29758,
    "die_8s": 0.121,
    "end_in_death": 0.207,
    "held": 0.807
@@ -917,16 +917,16 @@
    "health": 225,
    "kept": 0,
    "landed": 30,
-   "attempts": 28819,
-   "die_8s": 0.129,
+   "attempts": 28628,
+   "die_8s": 0.128,
    "end_in_death": 0.21,
-   "held": 0.798
+   "held": 0.797
   },
   {
    "health": 225,
    "kept": 0,
    "landed": 60,
-   "attempts": 26751,
+   "attempts": 26565,
    "die_8s": 0.142,
    "end_in_death": 0.216,
    "held": 0.773
@@ -935,7 +935,7 @@
    "health": 225,
    "kept": 0,
    "landed": 90,
-   "attempts": 23705,
+   "attempts": 23542,
    "die_8s": 0.152,
    "end_in_death": 0.218,
    "held": 0.71
@@ -944,16 +944,16 @@
    "health": 225,
    "kept": 0,
    "landed": 120,
-   "attempts": 19364,
-   "die_8s": 0.16,
+   "attempts": 19219,
+   "die_8s": 0.159,
    "end_in_death": 0.219,
-   "held": 0.597
+   "held": 0.596
   },
   {
    "health": 225,
    "kept": 1,
    "landed": 1,
-   "attempts": 21665,
+   "attempts": 21512,
    "die_8s": 0.161,
    "end_in_death": 0.253,
    "held": 0.757
@@ -962,16 +962,16 @@
    "health": 225,
    "kept": 1,
    "landed": 30,
-   "attempts": 20543,
+   "attempts": 20395,
    "die_8s": 0.173,
    "end_in_death": 0.261,
-   "held": 0.747
+   "held": 0.746
   },
   {
    "health": 225,
    "kept": 1,
    "landed": 60,
-   "attempts": 18629,
+   "attempts": 18489,
    "die_8s": 0.194,
    "end_in_death": 0.273,
    "held": 0.722
@@ -980,70 +980,70 @@
    "health": 225,
    "kept": 1,
    "landed": 90,
-   "attempts": 15904,
+   "attempts": 15783,
    "die_8s": 0.212,
    "end_in_death": 0.284,
-   "held": 0.655
+   "held": 0.654
   },
   {
    "health": 225,
    "kept": 1,
    "landed": 120,
-   "attempts": 12280,
+   "attempts": 12174,
    "die_8s": 0.227,
-   "end_in_death": 0.294,
-   "held": 0.535
+   "end_in_death": 0.293,
+   "held": 0.533
   },
   {
    "health": 225,
    "kept": 2,
    "landed": 1,
-   "attempts": 16289,
+   "attempts": 16159,
    "die_8s": 0.196,
    "end_in_death": 0.29,
-   "held": 0.677
+   "held": 0.676
   },
   {
    "health": 225,
    "kept": 2,
    "landed": 30,
-   "attempts": 15090,
+   "attempts": 14968,
    "die_8s": 0.217,
    "end_in_death": 0.306,
-   "held": 0.668
+   "held": 0.667
   },
   {
    "health": 225,
    "kept": 2,
    "landed": 60,
-   "attempts": 13197,
+   "attempts": 13087,
    "die_8s": 0.249,
    "end_in_death": 0.328,
-   "held": 0.638
+   "held": 0.637
   },
   {
    "health": 225,
    "kept": 2,
    "landed": 90,
-   "attempts": 10716,
+   "attempts": 10622,
    "die_8s": 0.277,
    "end_in_death": 0.351,
-   "held": 0.564
+   "held": 0.563
   },
   {
    "health": 225,
    "kept": 2,
    "landed": 120,
-   "attempts": 7605,
+   "attempts": 7529,
    "die_8s": 0.296,
    "end_in_death": 0.37,
-   "held": 0.431
+   "held": 0.429
   },
   {
    "health": 225,
    "kept": 3,
    "landed": 1,
-   "attempts": 12127,
+   "attempts": 12026,
    "die_8s": 0.227,
    "end_in_death": 0.325,
    "held": 0.575
@@ -1052,7 +1052,7 @@
    "health": 225,
    "kept": 3,
    "landed": 30,
-   "attempts": 10594,
+   "attempts": 10506,
    "die_8s": 0.268,
    "end_in_death": 0.359,
    "held": 0.562
@@ -1061,34 +1061,34 @@
    "health": 225,
    "kept": 3,
    "landed": 60,
-   "attempts": 8533,
+   "attempts": 8464,
    "die_8s": 0.324,
    "end_in_death": 0.404,
-   "held": 0.519
+   "held": 0.518
   },
   {
    "health": 225,
    "kept": 3,
    "landed": 90,
-   "attempts": 6186,
-   "die_8s": 0.36,
+   "attempts": 6134,
+   "die_8s": 0.359,
    "end_in_death": 0.439,
-   "held": 0.418
+   "held": 0.417
   },
   {
    "health": 225,
    "kept": 3,
    "landed": 120,
-   "attempts": 3837,
+   "attempts": 3801,
    "die_8s": 0.378,
    "end_in_death": 0.467,
-   "held": 0.282
+   "held": 0.281
   },
   {
    "health": 250,
    "kept": 0,
    "landed": 1,
-   "attempts": 38182,
+   "attempts": 37919,
    "die_8s": 0.091,
    "end_in_death": 0.174,
    "held": 0.813
@@ -1097,7 +1097,7 @@
    "health": 250,
    "kept": 0,
    "landed": 30,
-   "attempts": 36602,
+   "attempts": 36348,
    "die_8s": 0.097,
    "end_in_death": 0.177,
    "held": 0.804
@@ -1106,43 +1106,43 @@
    "health": 250,
    "kept": 0,
    "landed": 60,
-   "attempts": 33841,
+   "attempts": 33605,
    "die_8s": 0.108,
    "end_in_death": 0.182,
-   "held": 0.781
+   "held": 0.78
   },
   {
    "health": 250,
    "kept": 0,
    "landed": 90,
-   "attempts": 29950,
+   "attempts": 29744,
    "die_8s": 0.118,
    "end_in_death": 0.185,
-   "held": 0.724
+   "held": 0.723
   },
   {
    "health": 250,
    "kept": 0,
    "landed": 120,
-   "attempts": 24444,
+   "attempts": 24262,
    "die_8s": 0.127,
    "end_in_death": 0.187,
-   "held": 0.616
+   "held": 0.615
   },
   {
    "health": 250,
    "kept": 1,
    "landed": 1,
-   "attempts": 27992,
+   "attempts": 27784,
    "die_8s": 0.121,
    "end_in_death": 0.213,
-   "held": 0.782
+   "held": 0.781
   },
   {
    "health": 250,
    "kept": 1,
    "landed": 30,
-   "attempts": 26500,
+   "attempts": 26301,
    "die_8s": 0.131,
    "end_in_death": 0.219,
    "held": 0.772
@@ -1151,7 +1151,7 @@
    "health": 250,
    "kept": 1,
    "landed": 60,
-   "attempts": 23907,
+   "attempts": 23724,
    "die_8s": 0.15,
    "end_in_death": 0.23,
    "held": 0.75
@@ -1160,7 +1160,7 @@
    "health": 250,
    "kept": 1,
    "landed": 90,
-   "attempts": 20508,
+   "attempts": 20354,
    "die_8s": 0.167,
    "end_in_death": 0.241,
    "held": 0.69
@@ -1169,16 +1169,16 @@
    "health": 250,
    "kept": 1,
    "landed": 120,
-   "attempts": 15922,
-   "die_8s": 0.182,
-   "end_in_death": 0.251,
-   "held": 0.575
+   "attempts": 15788,
+   "die_8s": 0.181,
+   "end_in_death": 0.25,
+   "held": 0.574
   },
   {
    "health": 250,
    "kept": 2,
    "landed": 1,
-   "attempts": 21107,
+   "attempts": 20948,
    "die_8s": 0.152,
    "end_in_death": 0.25,
    "held": 0.722
@@ -1187,7 +1187,7 @@
    "health": 250,
    "kept": 2,
    "landed": 30,
-   "attempts": 19513,
+   "attempts": 19363,
    "die_8s": 0.169,
    "end_in_death": 0.262,
    "held": 0.712
@@ -1196,7 +1196,7 @@
    "health": 250,
    "kept": 2,
    "landed": 60,
-   "attempts": 17035,
+   "attempts": 16903,
    "die_8s": 0.198,
    "end_in_death": 0.284,
    "held": 0.687
@@ -1205,34 +1205,34 @@
    "health": 250,
    "kept": 2,
    "landed": 90,
-   "attempts": 13893,
+   "attempts": 13781,
    "die_8s": 0.224,
    "end_in_death": 0.305,
-   "held": 0.616
+   "held": 0.615
   },
   {
    "health": 250,
    "kept": 2,
    "landed": 120,
-   "attempts": 10074,
-   "die_8s": 0.245,
+   "attempts": 9981,
+   "die_8s": 0.244,
    "end_in_death": 0.323,
-   "held": 0.488
+   "held": 0.487
   },
   {
    "health": 250,
    "kept": 3,
    "landed": 1,
-   "attempts": 15974,
+   "attempts": 15852,
    "die_8s": 0.179,
    "end_in_death": 0.283,
-   "held": 0.637
+   "held": 0.636
   },
   {
    "health": 250,
    "kept": 3,
    "landed": 30,
-   "attempts": 13967,
+   "attempts": 13861,
    "die_8s": 0.213,
    "end_in_death": 0.311,
    "held": 0.624
@@ -1241,34 +1241,34 @@
    "health": 250,
    "kept": 3,
    "landed": 60,
-   "attempts": 11287,
+   "attempts": 11201,
    "die_8s": 0.265,
    "end_in_death": 0.353,
-   "held": 0.588
+   "held": 0.587
   },
   {
    "health": 250,
    "kept": 3,
    "landed": 90,
-   "attempts": 8385,
+   "attempts": 8318,
    "die_8s": 0.306,
-   "end_in_death": 0.393,
-   "held": 0.497
+   "end_in_death": 0.392,
+   "held": 0.496
   },
   {
    "health": 250,
    "kept": 3,
    "landed": 120,
-   "attempts": 5426,
+   "attempts": 5372,
    "die_8s": 0.326,
    "end_in_death": 0.422,
-   "held": 0.355
+   "held": 0.353
   },
   {
    "health": 300,
    "kept": 0,
    "landed": 1,
-   "attempts": 59296,
+   "attempts": 58943,
    "die_8s": 0.052,
    "end_in_death": 0.13,
    "held": 0.818
@@ -1277,7 +1277,7 @@
    "health": 300,
    "kept": 0,
    "landed": 30,
-   "attempts": 56452,
+   "attempts": 56115,
    "die_8s": 0.056,
    "end_in_death": 0.132,
    "held": 0.809
@@ -1286,16 +1286,16 @@
    "health": 300,
    "kept": 0,
    "landed": 60,
-   "attempts": 51741,
+   "attempts": 51433,
    "die_8s": 0.064,
-   "end_in_death": 0.136,
-   "held": 0.788
+   "end_in_death": 0.135,
+   "held": 0.787
   },
   {
    "health": 300,
    "kept": 0,
    "landed": 90,
-   "attempts": 45589,
+   "attempts": 45314,
    "die_8s": 0.072,
    "end_in_death": 0.138,
    "held": 0.735
@@ -1304,79 +1304,79 @@
    "health": 300,
    "kept": 0,
    "landed": 120,
-   "attempts": 37106,
+   "attempts": 36874,
    "die_8s": 0.081,
    "end_in_death": 0.141,
-   "held": 0.639
+   "held": 0.638
   },
   {
    "health": 300,
    "kept": 1,
    "landed": 1,
-   "attempts": 45344,
+   "attempts": 45041,
    "die_8s": 0.069,
    "end_in_death": 0.155,
-   "held": 0.804
+   "held": 0.803
   },
   {
    "health": 300,
    "kept": 1,
    "landed": 30,
-   "attempts": 42525,
-   "die_8s": 0.075,
+   "attempts": 42242,
+   "die_8s": 0.074,
    "end_in_death": 0.159,
-   "held": 0.794
+   "held": 0.793
   },
   {
    "health": 300,
    "kept": 1,
    "landed": 60,
-   "attempts": 38182,
+   "attempts": 37920,
    "die_8s": 0.087,
    "end_in_death": 0.167,
-   "held": 0.773
+   "held": 0.772
   },
   {
    "health": 300,
    "kept": 1,
    "landed": 90,
-   "attempts": 32698,
+   "attempts": 32478,
    "die_8s": 0.1,
    "end_in_death": 0.175,
-   "held": 0.721
+   "held": 0.72
   },
   {
    "health": 300,
    "kept": 1,
    "landed": 120,
-   "attempts": 25575,
-   "die_8s": 0.115,
+   "attempts": 25385,
+   "die_8s": 0.114,
    "end_in_death": 0.184,
-   "held": 0.619
+   "held": 0.618
   },
   {
    "health": 300,
    "kept": 2,
    "landed": 1,
-   "attempts": 34831,
+   "attempts": 34582,
    "die_8s": 0.088,
    "end_in_death": 0.182,
-   "held": 0.771
+   "held": 0.77
   },
   {
    "health": 300,
    "kept": 2,
    "landed": 30,
-   "attempts": 31876,
+   "attempts": 31647,
    "die_8s": 0.097,
    "end_in_death": 0.191,
-   "held": 0.761
+   "held": 0.76
   },
   {
    "health": 300,
    "kept": 2,
    "landed": 60,
-   "attempts": 27691,
+   "attempts": 27488,
    "die_8s": 0.118,
    "end_in_death": 0.206,
    "held": 0.738
@@ -1385,25 +1385,25 @@
    "health": 300,
    "kept": 2,
    "landed": 90,
-   "attempts": 22850,
+   "attempts": 22687,
    "die_8s": 0.139,
    "end_in_death": 0.222,
-   "held": 0.683
+   "held": 0.682
   },
   {
    "health": 300,
    "kept": 2,
    "landed": 120,
-   "attempts": 16985,
+   "attempts": 16850,
    "die_8s": 0.159,
    "end_in_death": 0.239,
-   "held": 0.569
+   "held": 0.568
   },
   {
    "health": 300,
    "kept": 3,
    "landed": 1,
-   "attempts": 26686,
+   "attempts": 26482,
    "die_8s": 0.108,
    "end_in_death": 0.211,
    "held": 0.714
@@ -1412,7 +1412,7 @@
    "health": 300,
    "kept": 3,
    "landed": 30,
-   "attempts": 23179,
+   "attempts": 22999,
    "die_8s": 0.129,
    "end_in_death": 0.232,
    "held": 0.704
@@ -1421,7 +1421,7 @@
    "health": 300,
    "kept": 3,
    "landed": 60,
-   "attempts": 18738,
+   "attempts": 18592,
    "die_8s": 0.168,
    "end_in_death": 0.266,
    "held": 0.68
@@ -1430,8 +1430,8 @@
    "health": 300,
    "kept": 3,
    "landed": 90,
-   "attempts": 14246,
-   "die_8s": 0.206,
+   "attempts": 14136,
+   "die_8s": 0.205,
    "end_in_death": 0.3,
    "held": 0.605
   },
@@ -1439,20 +1439,20 @@
    "health": 300,
    "kept": 3,
    "landed": 120,
-   "attempts": 9634,
+   "attempts": 9549,
    "die_8s": 0.235,
    "end_in_death": 0.328,
-   "held": 0.468
+   "held": 0.467
   }
  ],
  "rule": {
   "health": 150,
   "kept": 1,
   "landed": 1,
-  "attempts": 9575,
+  "attempts": 9499,
   "die_8s": 0.346,
-  "end_in_death": 0.422,
-  "held": 0.608
+  "end_in_death": 0.421,
+  "held": 0.607
  },
  "engine": [
   225,
@@ -1463,9 +1463,9 @@
   "health": 225,
   "kept": 1,
   "landed": 90,
-  "attempts": 15904,
+  "attempts": 15783,
   "die_8s": 0.212,
   "end_in_death": 0.284,
-  "held": 0.655
+  "held": 0.654
  }
 }

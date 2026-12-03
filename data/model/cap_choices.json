@@ -2,27 +2,27 @@
  "about": "Choices made by the data for Denning's cap_test and pair_test corrections (model.py cap_test): held-out log loss with no cap and with each option, and with the tested pairs allowed or blocked; a change is kept only if it beats the alternative by 0.0005. steady_pairs: the pairs that passed on both halves of the matches (2.13).",
  "choices": {
   "spike_killable_diff": {
-   "max_points": null,
+   "max_points": 10,
    "log_loss": {
-    "none": 0.3611,
-    "10": 0.3606,
-    "15": 0.3607,
-    "20": 0.3609,
-    "25": 0.3611
+    "none": 0.3487,
+    "10": 0.3473,
+    "15": 0.3478,
+    "20": 0.3484,
+    "25": 0.3487
    },
-   "matches": 1009,
-   "verdict": "no cap (no option beat it on unseen matches)"
+   "matches": 1005,
+   "verdict": "cap at 10 points"
   }
  },
  "pairs": {
   "block": false,
   "log_loss": {
-   "allowed": 0.3611,
-   "blocked": 0.3611
+   "allowed": 0.3487,
+   "blocked": 0.3487
   },
-  "matches": 1009,
+  "matches": 1005,
   "pairs": [
-   "morale_diff with map_flag_run, map_pit_to_stand, map_bases_apart",
+   "morale_certain_diff with map_flag_run, map_pit_to_stand, map_bases_apart",
    "morale_total with map_flag_run, map_pit_to_stand, map_bases_apart"
   ],
   "verdict": "allowed (blocking didn't predict unseen matches better)"
@@ -30,12 +30,20 @@
  "steady_pairs": {
   "pairs": [
    [
-    "lord_health_diff",
-    "morale_diff"
+    "lord_guard",
+    "morale_certain_diff"
    ],
    [
     "lord_damage_diff",
-    "morale_diff"
+    "morale_certain_diff"
+   ],
+   [
+    "lord_hp_gr_diff",
+    "morale_certain_diff"
+   ],
+   [
+    "aggr_diff",
+    "morale_certain_diff"
    ]
   ],
   "halves": [
@@ -53,24 +61,24 @@
      "spike_killable_diff"
     ],
     [
-     "lord_dps_own",
-     "spike_killable_diff"
+     "map_bases_apart",
+     "monks_alive_diff"
     ],
     [
-     "lord_health_diff",
-     "morale_diff"
+     "lord_guard",
+     "morale_certain_diff"
     ],
     [
      "lord_damage_diff",
-     "morale_diff"
+     "morale_certain_diff"
     ],
     [
-     "map_bases_apart",
-     "spike_killable_diff"
+     "lord_hp_gr_diff",
+     "morale_certain_diff"
     ],
     [
-     "flux_minion_apocalypse",
-     "lord_exposed_diff"
+     "aggr_diff",
+     "morale_certain_diff"
     ]
    ],
    [
@@ -79,38 +87,38 @@
      "map_bases_apart"
     ],
     [
+     "dp_worst_diff",
+     "map_pit_to_stand"
+    ],
+    [
+     "lord_hp_gr_diff",
+     "morale_certain_diff"
+    ],
+    [
+     "lord_reach",
+     "morale_certain_diff"
+    ],
+    [
+     "aggr_diff",
+     "morale_certain_diff"
+    ],
+    [
      "lord_damage_diff",
-     "morale_diff"
+     "morale_certain_diff"
     ],
     [
-     "lord_health_diff",
-     "morale_diff"
+     "aggr_reach",
+     "morale_certain_diff"
     ],
     [
-     "archers_diff",
-     "lord_damage_diff"
-    ],
-    [
-     "bodyguard_diff",
-     "lord_damage_diff"
-    ],
-    [
-     "minute",
-     "morale_diff"
-    ],
-    [
-     "flux_minion_apocalypse",
-     "footmen_lost_diff"
-    ],
-    [
-     "map_pit_to_stand",
-     "morale_diff"
+     "lord_guard",
+     "morale_certain_diff"
     ]
    ]
   ],
   "matches": [
-   526,
-   483
+   523,
+   482
   ],
   "screened": 8
  }

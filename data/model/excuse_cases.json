@@ -1,40 +1,40 @@
 {
  "deaths": {
-  "read": 16893,
-  "with a monk in the fight": 13540,
-  "no monk in the fight": 3353,
+  "read": 16813,
+  "with a monk in the fight": 13469,
+  "no monk in the fight": 3344,
   "every monk in the fight out": {
    "deaths": 117,
-   "share": 0.008641063515509601,
+   "share": 0.008686613705546069,
    "matches": 92
   },
   "some of them out, not all": {
-   "deaths": 483,
-   "share": 0.03567208271787297,
-   "matches": 247
+   "deaths": 480,
+   "share": 0.03563738956121464,
+   "matches": 246
   },
   "none out, one or more possibly out": {
    "deaths": 407,
-   "share": 0.030059084194977843,
+   "share": 0.03021753656544658,
    "matches": 186
   },
   "none out": {
-   "deaths": 12533,
-   "share": 0.9256277695716396,
-   "matches": 1010
+   "deaths": 12465,
+   "share": 0.9254584601677928,
+   "matches": 1005
   },
-  "monks read at a death": 27410,
-  "of them out": 0.02276541408245166
+  "monks read at a death": 27271,
+  "of them out": 0.022771442191338784
  },
  "accounts": {
   "out at the death": {
-   "monks": 619,
-   "from": 44.43683360258481,
-   "to": 10.7859450726979,
-   "spent": 90.38772213247172,
-   "taken": 3.779644588045234,
-   "unsure": 1.7263327948303715,
-   "came_back": 60.516478190630046
+   "monks": 616,
+   "from": 44.41298701298701,
+   "to": 10.782467532467532,
+   "spent": 90.51136363636364,
+   "taken": 3.754220779220779,
+   "unsure": 1.7347402597402597,
+   "came_back": 60.63506493506493
   },
   "possibly out": {
    "monks": 442,
@@ -46,39 +46,39 @@
    "came_back": 76.9574660633484
   },
   "not out": {
-   "monks": 25647,
-   "from": 55.262627207860575,
-   "to": 50.4430420711974,
-   "spent": 72.83970834795493,
-   "taken": 3.1149959059539127,
-   "unsure": 1.3867235934027373,
-   "came_back": 71.13511911724568
+   "monks": 25511,
+   "from": 55.26220453921838,
+   "to": 50.427764493747794,
+   "spent": 72.89051781584415,
+   "taken": 3.11892516953471,
+   "unsure": 1.3870448042021088,
+   "came_back": 71.17500293990827
   },
-  "out monks with 20 or more taken in the minute": 0.045234248788368334
+  "out monks with 20 or more taken in the minute": 0.045454545454545456
  },
  "denial in those minutes": {
-  "Malaise": 0.014003365005112756,
-  "Mind Wrack": 0.10854065348259338,
-  "Energy Surge": 0.3226708766153113,
-  "Energy Burn": 0.20228741061340708,
-  "Shame": 0.17804444931563013,
-  "Power Leak": 0.173695360933526,
-  "Guilt": 0.0007578840344149285
+  "Malaise": 0.014060811546490201,
+  "Mind Wrack": 0.10866981912949379,
+  "Energy Surge": 0.3226435262314315,
+  "Energy Burn": 0.2027426192446959,
+  "Shame": 0.17877484788918016,
+  "Power Leak": 0.17234738282754558,
+  "Guilt": 0.0007609931311589202
  },
  "kill jobs": {
   "did not kill": {
-   "plays": 4534,
-   "with midline read": 4202,
-   "one or more out": 0.0014278914802475012,
-   "out a second or more": 0.016658733936220846,
-   "lowest midline player": 44.215920990004754
+   "plays": 4482,
+   "with midline read": 4150,
+   "one or more out": 0.0014457831325301205,
+   "out a second or more": 0.016867469879518072,
+   "lowest midline player": 44.17616867469879
   },
   "killed": {
-   "plays": 1774,
-   "with midline read": 1707,
-   "one or more out": 0.0035149384885764497,
-   "out a second or more": 0.042765084944346804,
-   "lowest midline player": 36.50732278851787
+   "plays": 1761,
+   "with midline read": 1694,
+   "one or more out": 0.0035419126328217238,
+   "out a second or more": 0.04250295159386069,
+   "lowest midline player": 36.44864226682409
   }
  },
  "moments": {

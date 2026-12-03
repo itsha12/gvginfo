@@ -1,6 +1,6 @@
 {
- "lives": 11144,
- "put_downs": 7481,
+ "lives": 11101,
+ "put_downs": 7450,
  "holds": 140,
  "skipped": {
   "a put-down: no winner recorded, or the flag lead not read": 139,
@@ -8,142 +8,142 @@
  },
  "checks": {
   "X1 a flag put down with an enemy player in range is returned more often than one put down out of range": {
-   "first": 0.3515392254220457,
-   "second": 0.13001356326293353,
-   "difference": 0.22152566215911215,
+   "first": 0.3517412935323383,
+   "second": 0.12989289191820838,
+   "difference": 0.22184840161412991,
    "range": [
-    0.20348938482970455,
-    0.23785853566177234
+    0.2024009019267881,
+    0.24038619991457666
    ],
    "n": [
-    2014,
-    5161
+    2010,
+    5135
    ],
    "reads": "HOLDS"
   },
   "X2 ... and more often with two or more in range than with one": {
-   "first": 0.422275641025641,
-   "second": 0.2362924281984334,
-   "difference": 0.18598321282720762,
+   "first": 0.42215088282504015,
+   "second": 0.2369109947643979,
+   "difference": 0.18523988806064226,
    "range": [
-    0.15153549908873512,
-    0.2181271029261545
+    0.15104011105639756,
+    0.21801671793220803
    ],
    "n": [
-    1248,
-    766
+    1246,
+    764
    ],
    "reads": "HOLDS"
   },
   "X3 in range, a flag put down by a frontliner is returned more often than one put down by a midline player": {
-   "first": 0.36376210235131395,
-   "second": 0.3620689655172414,
-   "difference": 0.0016931368340725728,
+   "first": 0.3638888888888889,
+   "second": 0.3624161073825503,
+   "difference": 0.0014727815063385608,
    "range": [
-    -0.04197950213621381,
-    0.03831129159639476
+    -0.038577228150161465,
+    0.045782553840082695
    ],
    "n": [
-    723,
-    1044
+    720,
+    1043
    ],
    "reads": "not clear"
   },
   "X4 a hand-off with an enemy player within an aggro bubble is returned within 15 s more often than one 1.5 bubbles or more from the enemy": {
-   "first": 0.2621412803532009,
-   "second": 0.03172205438066465,
-   "difference": 0.23041922597253622,
+   "first": 0.2620232172470978,
+   "second": 0.031546940326871914,
+   "difference": 0.2304762769202259,
    "range": [
-    0.21218243285622276,
-    0.24927934302730398
+    0.21128141810767642,
+    0.24986870925220836
    ],
    "n": [
-    1812,
-    2648
+    1809,
+    2631
    ],
    "reads": "HOLDS"
   },
   "X5 ... and than one 2 bubbles or more from the enemy": {
-   "first": 0.2621412803532009,
-   "second": 0.029509757258448358,
-   "difference": 0.23263152309475255,
+   "first": 0.2620232172470978,
+   "second": 0.029256594724220625,
+   "difference": 0.2327666225228772,
    "range": [
-    0.2144133370007763,
-    0.2520956399834706
+    0.2128304138838048,
+    0.2518783529322684
    ],
    "n": [
-    1812,
-    2101
+    1809,
+    2085
    ],
    "reads": "HOLDS"
   },
   "C1 with the stand ours, a flag run to the stand on the frontliner is returned more often than one handed on before it": {
-   "first": 0.05263157894736842,
+   "first": 0.052781740370898715,
    "second": 0.06521739130434782,
-   "difference": -0.012585812356979406,
+   "difference": -0.01243565093344911,
    "range": [
-    -0.0448349026624041,
-    0.01656567410956642
+    -0.04129806041883075,
+    0.015640982294917057
    ],
    "n": [
-    703,
+    701,
     276
    ],
    "reads": "not clear"
   },
   "C2 ... the team loses a player in the 90 s more often": {
-   "first": 0.2574679943100996,
+   "first": 0.2582025677603424,
    "second": 0.19927536231884058,
-   "difference": 0.058192631991259014,
+   "difference": 0.05892720544150182,
    "range": [
-    0.007346396136066537,
-    0.10348598364640003
+    0.006382059074111801,
+    0.1087865146789286
    ],
    "n": [
-    703,
+    701,
     276
    ],
    "reads": "HOLDS"
   },
   "C3 ... is worse off in flags 90 s on": {
-   "first": -0.40974395448079654,
+   "first": -0.4118972895863053,
    "second": -0.4425,
-   "difference": 0.03275604551920347,
+   "difference": 0.030602710413694723,
    "range": [
-    -0.07462914089195234,
-    0.1431345567488296
+    -0.09003734536348286,
+    0.13067901298476625
    ],
    "n": [
-    703,
+    701,
     276
    ],
    "reads": "not clear"
   },
   "C4 ... and in the chance of winning three minutes on": {
-   "first": -2.585281229557397,
-   "second": -1.8878167917424455,
-   "difference": -0.6974644378149513,
+   "first": -0.800784593437946,
+   "second": 0.2525362318840575,
+   "difference": -1.0533208253220034,
    "range": [
-    -2.1826745750766747,
-    0.69318428556223
+    -2.930933464232833,
+    0.7991572216875243
    ],
    "n": [
-    703,
+    701,
     276
    ],
    "reads": "not clear"
   },
   "D1 a first flag kept on the frontliner is returned more often than one handed on": {
-   "first": 0.11819887429643527,
-   "second": 0.16339869281045752,
-   "difference": -0.045199818514022244,
+   "first": 0.11864406779661017,
+   "second": 0.16447368421052633,
+   "difference": -0.045829616413916155,
    "range": [
-    -0.08232026030904063,
-    -0.005730719952678004
+    -0.0855038206226079,
+    -0.006155286662725207
    ],
    "n": [
-    533,
-    306
+    531,
+    304
    ],
    "reads": "AGAINST"
   },
@@ -156,15 +156,15 @@
   },
   "D3 a frontliner's first flag put down in range is returned more often than one put down out of range": {
    "first": 0.2711864406779661,
-   "second": 0.10029498525073746,
-   "difference": 0.17089145542722864,
+   "second": 0.10119047619047619,
+   "difference": 0.1699959644874899,
    "range": [
-    0.06935624257952647,
-    0.27063284864507603
+    0.06431736614663444,
+    0.26745270894013906
    ],
    "n": [
     59,
-    339
+    336
    ],
    "reads": "HOLDS"
   },
@@ -185,171 +185,171 @@
  },
  "record": {
   "a team mate took it up": {
-   "all": 4356,
-   "out of range": 3320,
-   "one in range": 464,
-   "two or more": 572
+   "all": 4339,
+   "out of range": 3305,
+   "one in range": 463,
+   "two or more": 571
   },
   "its carrier took it up again": {
-   "all": 973,
-   "out of range": 796,
+   "all": 968,
+   "out of range": 791,
    "one in range": 87,
    "two or more": 90
   },
   "returned": {
-   "all": 1379,
-   "out of range": 671,
+   "all": 1374,
+   "out of range": 667,
    "one in range": 181,
-   "two or more": 527
+   "two or more": 526
   },
   "left lying": {
-   "all": 467,
-   "out of range": 374,
-   "one in range": 34,
+   "all": 464,
+   "out of range": 372,
+   "one in range": 33,
    "two or more": 59
   },
   "returned, out of range": {
-   "put-downs": 5161,
-   "returned": 13.001356326293353
+   "put-downs": 5135,
+   "returned": 12.989289191820838
   },
   "returned, one enemy player in range": {
-   "put-downs": 766,
-   "returned": 23.62924281984334
+   "put-downs": 764,
+   "returned": 23.69109947643979
   },
   "returned, two or more in range": {
-   "put-downs": 1248,
-   "returned": 42.2275641025641
+   "put-downs": 1246,
+   "returned": 42.21508828250401
   },
   "hand-offs by what became of them": {
-   "a team mate took it up": 3540,
+   "a team mate took it up": 3526,
    "returned later": 309,
-   "returned within 15 s": 606,
-   "left lying": 205,
-   "its carrier took it up again": 473
+   "returned within 15 s": 604,
+   "left lying": 203,
+   "its carrier took it up again": 469
   }
  },
  "price": {
   "by_lay": {
    "a hand-off, returned within 15 s": {
-    "returns": 606,
-    "started at": 31.596411472929265,
-    "flags 60": -0.4738613861386139,
-    "flags 90": -0.3098013245033112,
-    "flags 180": -0.19194957983193278,
-    "win points 180": -4.712238119742307
+    "returns": 604,
+    "started at": 28.968940397350995,
+    "flags 60": -0.47407284768211916,
+    "flags 90": -0.30966777408637874,
+    "flags 180": -0.19148397976391232,
+    "win points 180": 0.044966887417218396
    },
    "no team mate by it, returned within 15 s": {
-    "returns": 227,
-    "started at": 33.183009430140366,
-    "flags 60": -0.42229074889867846,
-    "flags 90": -0.3001762114537445,
-    "flags 180": -0.29121076233183857,
-    "win points 180": -3.5501377688679208
+    "returns": 225,
+    "started at": 31.0764,
+    "flags 60": -0.4221333333333333,
+    "flags 90": -0.29551111111111117,
+    "flags 180": -0.29027149321266965,
+    "win points 180": -1.4352888888888886
    },
    "it lay 15 s to 2 minutes first": {
     "returns": 433,
-    "started at": 39.55139983346957,
+    "started at": 37.71616628175519,
     "flags 60": -0.61375,
     "flags 90": -0.6174477958236659,
     "flags 180": -0.4914685314685315,
-    "win points 180": -5.384481775192978
+    "win points 180": -3.137806004618938
    },
    "it lay 2 minutes or longer first": {
-    "returns": 113,
-    "started at": 56.48061193124483,
-    "flags 60": -0.16796460176991151,
-    "flags 90": -0.16106194690265485,
-    "flags 180": -0.5246902654867257,
-    "win points 180": 0.007808503725380318
+    "returns": 112,
+    "started at": 57.28991071428571,
+    "flags 60": -0.16517857142857142,
+    "flags 90": -0.1582142857142857,
+    "flags 180": -0.5250892857142857,
+    "win points 180": -2.6878571428571427
    }
   },
   "every hand-off": {
-   "hand-offs": 5133,
-   "returned within 15 s": 606,
-   "a team mate took it up": 3540,
+   "hand-offs": 5111,
+   "returned within 15 s": 604,
+   "a team mate took it up": 3526,
    "flags 60": {
-    "difference": -0.5931495217318342,
+    "difference": -0.5922747762130324,
     "range": [
-     -0.6443317036277902,
-     -0.5417651195414481
+     -0.6453183904719104,
+     -0.5412040977873556
     ],
     "n": [
-     606,
-     3540
+     604,
+     3526
     ]
    },
    "flags 90": {
-    "difference": -0.41123932986518996,
+    "difference": -0.41063614474124105,
     "range": [
-     -0.46771043758186226,
-     -0.36059709372302334
+     -0.4709183660766698,
+     -0.3529222789076599
     ],
     "n": [
-     606,
-     3540
+     604,
+     3526
     ]
    },
    "flags 180": {
-    "difference": -0.26612918834256305,
+    "difference": -0.26609651857722955,
     "range": [
-     -0.32716807291005,
-     -0.20564107135285742
+     -0.33805214207837814,
+     -0.19776418880656305
     ],
     "n": [
-     606,
-     3540
+     604,
+     3526
     ]
    },
    "win points 180": {
-    "difference": -4.324162000131514,
+    "difference": -0.8053450808187432,
     "range": [
-     -5.21098047511038,
-     -3.2604401310768103
+     -2.000193497890844,
+     0.6124970369636349
     ]
    }
   },
   "hand-offs with an enemy player in range": {
-   "hand-offs": 1812,
-   "returned within 15 s": 475,
-   "a team mate took it up": 1004,
+   "hand-offs": 1809,
+   "returned within 15 s": 474,
+   "a team mate took it up": 1003,
    "flags 60": {
-    "difference": -0.6361095827217446,
+    "difference": -0.6369867612352815,
     "range": [
-     -0.6977082813086405,
-     -0.5699061425796916
+     -0.7003231046230809,
+     -0.5721958702248272
     ],
     "n": [
-     475,
-     1004
+     474,
+     1003
     ]
    },
    "flags 90": {
-    "difference": -0.4795495701404906,
+    "difference": -0.4804110453449777,
     "range": [
-     -0.5488922731772813,
-     -0.4057384634284177
+     -0.555868489964511,
+     -0.4033991959756114
     ],
     "n": [
-     475,
-     1004
+     474,
+     1003
     ]
    },
    "flags 180": {
-    "difference": -0.2963749423359195,
+    "difference": -0.2962103142050641,
     "range": [
-     -0.374476831033757,
-     -0.21195521142857543
+     -0.3759485151069658,
+     -0.22046290070041102
     ],
     "n": [
-     475,
-     1004
+     474,
+     1003
     ]
    },
    "win points 180": {
-    "difference": -5.014563052365357,
+    "difference": -2.2935908729507686,
     "range": [
-     -6.247694134436682,
-     -3.6005855929013313
+     -3.847925249302518,
+     -0.7900736247357436
     ]
    }
   }
@@ -357,33 +357,33 @@
  "frontliner": {
   "we hold the stand at the pickup": {
    "run to the stand on the frontliner": {
-    "cases": 703,
-    "matches": 338,
-    "started at": 57.92405487510488,
-    "the 60 s before": 2.441467826564327,
-    "they lose one": 22.759601706970127,
-    "we lose one": 25.746799431009958,
-    "net NPCs": 0.07539118065433854,
-    "flags": -0.40974395448079654,
-    "win points 90": -2.1828713996030165,
-    "win points 180": -2.585281229557397,
-    "capped": 93.02987197724039,
-    "returned": 5.263157894736842,
-    "capped in": 42.94999999999999,
-    "on him": 6.849999999999994,
-    "handed there": 19.630156472261735
+    "cases": 701,
+    "matches": 336,
+    "started at": 55.20378031383737,
+    "the 60 s before": 0.7270439189189187,
+    "they lose one": 22.82453637660485,
+    "we lose one": 25.82025677603424,
+    "net NPCs": 0.07560627674750357,
+    "flags": -0.4118972895863053,
+    "win points 90": -0.22514978601997152,
+    "win points 180": -0.800784593437946,
+    "capped": 93.00998573466477,
+    "returned": 5.2781740370898715,
+    "capped in": 42.849999999999994,
+    "on him": 6.800000000000011,
+    "handed there": 19.686162624821684
    },
    "handed on before the stand": {
     "cases": 276,
     "matches": 185,
-    "started at": 60.41953153550856,
-    "the 60 s before": 2.297027039045038,
+    "started at": 57.73934782608696,
+    "the 60 s before": 0.036355932203389764,
     "they lose one": 27.173913043478258,
     "we lose one": 19.92753623188406,
     "net NPCs": -0.03985507246376811,
     "flags": -0.4425,
-    "win points 90": -1.508222331982908,
-    "win points 180": -1.8878167917424455,
+    "win points 90": 1.3730797101449272,
+    "win points 180": 0.2525362318840575,
     "capped": 91.30434782608695,
     "returned": 6.521739130434782,
     "capped in": 65.5,
@@ -391,18 +391,18 @@
     "handed there": 3.6231884057971016
    },
    "never stood at the stand": {
-    "cases": 175,
-    "matches": 149,
-    "started at": 53.000421521480725,
-    "the 60 s before": 1.876166045903031,
-    "they lose one": 25.142857142857146,
-    "we lose one": 42.285714285714285,
-    "net NPCs": 0.04,
-    "flags": -0.9622413793103448,
-    "win points 90": -5.060098555479894,
-    "win points 180": -6.0220409841316815,
-    "capped": 5.714285714285714,
-    "returned": 66.85714285714286,
+    "cases": 174,
+    "matches": 148,
+    "started at": 49.96252873563218,
+    "the 60 s before": -0.025290322580644554,
+    "they lose one": 25.287356321839084,
+    "we lose one": 41.95402298850575,
+    "net NPCs": 0.05172413793103448,
+    "flags": -0.9587861271676301,
+    "win points 90": -1.8052873563218397,
+    "win points 180": -3.2666091954022995,
+    "capped": 5.747126436781609,
+    "returned": 66.66666666666666,
     "capped in": 0.15000000000000568,
     "on him": 0.0,
     "handed there": 0.0
@@ -410,33 +410,33 @@
   },
   "we do not hold the stand": {
    "run to the stand on the frontliner": {
-    "cases": 1184,
-    "matches": 446,
-    "started at": 39.075934133241475,
-    "the 60 s before": -2.3927472220922286,
-    "they lose one": 18.83445945945946,
-    "we lose one": 33.9527027027027,
-    "net NPCs": -0.12753378378378377,
-    "flags": 0.6403989813242784,
-    "win points 90": 1.6947854469754597,
-    "win points 180": 1.465029808581463,
-    "capped": 95.94594594594594,
-    "returned": 3.2939189189189184,
-    "capped in": 37.849999999999994,
+    "cases": 1181,
+    "matches": 443,
+    "started at": 38.21022015241321,
+    "the 60 s before": -2.3659183673469393,
+    "they lose one": 18.79762912785775,
+    "we lose one": 33.95427603725656,
+    "net NPCs": -0.12701100762066045,
+    "flags": 0.6406808510638298,
+    "win points 90": 1.6937002540220154,
+    "win points 180": 1.9780863674851819,
+    "capped": 95.93564775613886,
+    "returned": 3.302286198137172,
+    "capped in": 37.80000000000001,
     "on him": 6.7000000000000455,
-    "handed there": 3.125
+    "handed there": 3.132938187976291
    },
    "handed on before the stand": {
     "cases": 133,
     "matches": 108,
-    "started at": 38.62290405855755,
-    "the 60 s before": -2.7132888405856974,
+    "started at": 35.51248120300752,
+    "the 60 s before": -3.5666929133858267,
     "they lose one": 29.32330827067669,
     "we lose one": 24.06015037593985,
     "net NPCs": -0.14285714285714285,
     "flags": 0.7110526315789473,
-    "win points 90": 2.462778826082337,
-    "win points 180": 2.6329869599747924,
+    "win points 90": 4.072932330827067,
+    "win points 180": 5.543157894736842,
     "capped": 96.2406015037594,
     "returned": 3.007518796992481,
     "capped in": 58.45,
@@ -444,32 +444,32 @@
     "handed there": 2.2556390977443606
    },
    "never stood at the stand": {
-    "cases": 326,
-    "matches": 250,
-    "started at": 19.027747538043847,
-    "the 60 s before": -3.588177713154245,
-    "they lose one": 10.122699386503067,
-    "we lose one": 68.71165644171779,
-    "net NPCs": -0.941717791411043,
-    "flags": -0.14781249999999999,
-    "win points 90": -4.6466192822875945,
-    "win points 180": -5.923171570657861,
-    "capped": 0.6134969325153374,
-    "returned": 79.75460122699386,
+    "cases": 324,
+    "matches": 249,
+    "started at": 16.744999999999997,
+    "the 60 s before": -3.6786874999999997,
+    "they lose one": 10.185185185185185,
+    "we lose one": 68.82716049382715,
+    "net NPCs": -0.9444444444444444,
+    "flags": -0.1479245283018868,
+    "win points 90": -2.057037037037037,
+    "win points 180": -2.302376543209877,
+    "capped": 0.6172839506172839,
+    "returned": 79.93827160493827,
     "capped in": 30.4,
     "on him": 0.0,
     "handed there": 0.0
    }
   },
   "hand-offs": {
-   "put-downs": 1296,
+   "put-downs": 1294,
    "before the stand, out of range": [
-    628,
-    21.019108280254777
+    627,
+    20.893141945773525
    ],
    "before the stand, in range": [
-    397,
-    52.39294710327456
+    396,
+    52.27272727272727
    ],
    "at the stand, in range": [
     152,
@@ -486,7 +486,7 @@
     "returned": 36.36363636363637,
     "flags 5:00": -0.13545454545454547,
     "net kills 5:00": 0.45454545454545453,
-    "win points 180": 0.2647691113331906
+    "win points 180": -1.2645454545454569
    },
    "handed to a midline player or a monk": {
     "openings": 21,
@@ -495,33 +495,33 @@
     "returned": 14.285714285714285,
     "flags 5:00": -0.08055555555555556,
     "net kills 5:00": 2.5714285714285716,
-    "win points 180": 3.2991702751623198
+    "win points 180": 3.535238095238096
    }
   },
   "every other opening": {
    "kept on the frontliner": {
-    "openings": 522,
-    "matches": 467,
-    "capped": 87.93103448275862,
-    "returned": 11.302681992337165,
-    "flags 5:00": 0.09093750000000002,
-    "net kills 5:00": -0.578544061302682,
-    "win points 180": -0.9303880139985984
+    "openings": 520,
+    "matches": 466,
+    "capped": 87.88461538461539,
+    "returned": 11.346153846153847,
+    "flags 5:00": 0.09131799163179917,
+    "net kills 5:00": -0.5807692307692308,
+    "win points 180": -1.7437115384615383
    },
    "handed to a midline player or a monk": {
-    "openings": 285,
-    "matches": 253,
-    "capped": 81.75438596491227,
-    "returned": 16.49122807017544,
-    "flags 5:00": 0.00114814814814815,
-    "net kills 5:00": 0.45964912280701753,
-    "win points 180": 0.3810230071910286
+    "openings": 283,
+    "matches": 251,
+    "capped": 81.62544169611307,
+    "returned": 16.607773851590103,
+    "flags 5:00": -0.0005223880597014913,
+    "net kills 5:00": 0.4416961130742049,
+    "win points 180": 0.05738515901060084
    }
   },
   "hand-offs": {
    "out of range": [
-    339,
-    10.029498525073747
+    336,
+    10.119047619047619
    ],
    "in range": [
     59,
@@ -534,14 +534,14 @@
    "held on the stand mesmer": {
     "cases": 5,
     "matches": 5,
-    "started at": 79.61456899049546,
-    "the 60 s before": 4.1864492244386895,
+    "started at": 76.666,
+    "the 60 s before": 3.405000000000005,
     "they lose one": 20.0,
     "we lose one": 0.0,
     "net NPCs": 2.0,
     "flags": -0.6220000000000001,
-    "win points 90": 1.3140763069466033,
-    "win points 180": -3.616813364883798,
+    "win points 90": 0.08000000000000185,
+    "win points 180": -0.23800000000000168,
     "held s": 25.0,
     "next flag": 25.400000000000006,
     "NPCs lost": 0.4,
@@ -550,14 +550,14 @@
    "held on the Mes/A": {
     "cases": 23,
     "matches": 19,
-    "started at": 49.778650100757005,
-    "the 60 s before": -0.1705986548842797,
+    "started at": 48.49739130434783,
+    "the 60 s before": -1.4104999999999992,
     "they lose one": 30.434782608695656,
     "we lose one": 21.73913043478261,
     "net NPCs": -0.08695652173913043,
     "flags": 0.23956521739130437,
-    "win points 90": 1.6155833941001567,
-    "win points 180": 2.8524135883030386,
+    "win points 90": 1.2873913043478267,
+    "win points 180": 3.5991304347826087,
     "held s": 21.0,
     "next flag": 40.2,
     "NPCs lost": 0.6086956521739131,
@@ -566,14 +566,14 @@
    "held on another midline player": {
     "cases": 81,
     "matches": 70,
-    "started at": 55.46413811396871,
-    "the 60 s before": 0.14780045585113644,
+    "started at": 56.199382716049385,
+    "the 60 s before": 0.5822784810126584,
     "they lose one": 34.5679012345679,
     "we lose one": 24.691358024691358,
     "net NPCs": 0.2222222222222222,
     "flags": -0.027901234567901247,
-    "win points 90": 0.4870132411664768,
-    "win points 180": 1.359298175406101,
+    "win points 90": 0.7124691358024695,
+    "win points 180": -0.2755555555555551,
     "held s": 22.0,
     "next flag": 41.74999999999999,
     "NPCs lost": 0.654320987654321,
@@ -582,14 +582,14 @@
    "held on a frontliner": {
     "cases": 18,
     "matches": 17,
-    "started at": 41.91444175451349,
-    "the 60 s before": -1.1221206803694461,
+    "started at": 40.063333333333325,
+    "the 60 s before": -4.043529411764705,
     "they lose one": 16.666666666666664,
     "we lose one": 27.77777777777778,
     "net NPCs": -0.16666666666666666,
     "flags": 0.5683333333333334,
-    "win points 90": 1.0383543888601754,
-    "win points 180": 1.8651677299543696,
+    "win points 90": 2.0749999999999997,
+    "win points 180": 4.020000000000001,
     "held s": 17.5,
     "next flag": 42.30000000000001,
     "NPCs lost": 0.8888888888888888,
@@ -598,14 +598,14 @@
    "held on a monk": {
     "cases": 13,
     "matches": 13,
-    "started at": 59.19307417723291,
-    "the 60 s before": -0.42639755765497844,
+    "started at": 62.10384615384616,
+    "the 60 s before": -0.289230769230769,
     "they lose one": 30.76923076923077,
     "we lose one": 46.15384615384615,
     "net NPCs": 0.6153846153846154,
     "flags": -0.09307692307692308,
-    "win points 90": -2.3482505576699357,
-    "win points 180": -4.14656092096916,
+    "win points 90": -5.02230769230769,
+    "win points 180": -3.3899999999999975,
     "held s": 18.0,
     "next flag": 36.89999999999998,
     "NPCs lost": 1.0769230769230769,
@@ -616,14 +616,14 @@
    "Mes/A": {
     "cases": 23,
     "matches": 19,
-    "started at": 49.778650100757005,
-    "the 60 s before": -0.1705986548842797,
+    "started at": 48.49739130434783,
+    "the 60 s before": -1.4104999999999992,
     "they lose one": 30.434782608695656,
     "we lose one": 21.73913043478261,
     "net NPCs": -0.08695652173913043,
     "flags": 0.23956521739130437,
-    "win points 90": 1.6155833941001567,
-    "win points 180": 2.8524135883030386,
+    "win points 90": 1.2873913043478267,
+    "win points 180": 3.5991304347826087,
     "held s": 21.0,
     "next flag": 40.2,
     "NPCs lost": 0.6086956521739131,
@@ -632,14 +632,14 @@
    "Mesmer": {
     "cases": 20,
     "matches": 17,
-    "started at": 55.87319929758448,
-    "the 60 s before": 0.6508296606914129,
+    "started at": 55.02300000000001,
+    "the 60 s before": 2.3129999999999984,
     "they lose one": 25.0,
     "we lose one": 20.0,
     "net NPCs": 0.4,
     "flags": 0.03650000000000001,
-    "win points 90": -0.12143842872890127,
-    "win points 180": -1.3087798836192288,
+    "win points 90": -1.1885000000000001,
+    "win points 180": -2.375499999999998,
     "held s": 19.5,
     "next flag": 25.899999999999977,
     "NPCs lost": 0.9,
@@ -648,14 +648,14 @@
    "Ritualist": {
     "cases": 19,
     "matches": 17,
-    "started at": 54.79770215482883,
-    "the 60 s before": -0.07483828594178263,
+    "started at": 53.68157894736842,
+    "the 60 s before": -0.9816666666666656,
     "they lose one": 26.31578947368421,
     "we lose one": 36.84210526315789,
     "net NPCs": 0.21052631578947367,
     "flags": -0.08631578947368422,
-    "win points 90": -0.40115347981767896,
-    "win points 180": -0.9132093598141493,
+    "win points 90": -0.152631578947369,
+    "win points 180": -6.376842105263158,
     "held s": 20.0,
     "next flag": 52.900000000000006,
     "NPCs lost": 0.7894736842105263,
@@ -664,14 +664,14 @@
    "Monk 4 (WoC)": {
     "cases": 13,
     "matches": 12,
-    "started at": 56.64988099028172,
-    "the 60 s before": -0.589265408270463,
+    "started at": 61.31230769230768,
+    "the 60 s before": -1.5284615384615399,
     "they lose one": 38.46153846153847,
     "we lose one": 15.384615384615385,
     "net NPCs": 0.0,
     "flags": -0.2692307692307693,
-    "win points 90": 0.20465230334412207,
-    "win points 180": 0.4003014249067397,
+    "win points 90": -1.0769230769230762,
+    "win points 180": -0.9461538461538443,
     "held s": 22.0,
     "next flag": 72.04999999999998,
     "NPCs lost": 0.9230769230769231,
@@ -680,14 +680,14 @@
    "8 Monk": {
     "cases": 10,
     "matches": 10,
-    "started at": 51.86102645340971,
-    "the 60 s before": -0.7713247768314525,
+    "started at": 56.193000000000005,
+    "the 60 s before": 1.2,
     "they lose one": 30.0,
     "we lose one": 60.0,
     "net NPCs": 0.7,
     "flags": -0.32399999999999995,
-    "win points 90": -4.48365521676689,
-    "win points 180": -7.625975919079673,
+    "win points 90": -8.663,
+    "win points 180": -8.441999999999998,
     "held s": 19.5,
     "next flag": 56.55000000000001,
     "NPCs lost": 1.4,
@@ -696,14 +696,14 @@
    "Monk 5 (WoC)": {
     "cases": 10,
     "matches": 9,
-    "started at": 46.29015393855119,
-    "the 60 s before": 0.135591214828552,
+    "started at": 42.333999999999996,
+    "the 60 s before": 1.3519999999999994,
     "they lose one": 30.0,
     "we lose one": 20.0,
     "net NPCs": 0.3,
     "flags": -0.20600000000000002,
-    "win points 90": 0.2362751431170734,
-    "win points 180": 8.546286953110862,
+    "win points 90": 6.170999999999999,
+    "win points 180": 7.775,
     "held s": 26.0,
     "next flag": 44.349999999999994,
     "NPCs lost": 0.2,
@@ -712,14 +712,14 @@
    "Hammer": {
     "cases": 7,
     "matches": 6,
-    "started at": 49.95494852143757,
-    "the 60 s before": 2.0921792854182875,
+    "started at": 46.63285714285714,
+    "the 60 s before": -8.099999999999998,
     "they lose one": 14.285714285714285,
     "we lose one": 14.285714285714285,
     "net NPCs": 0.42857142857142855,
     "flags": 0.6571428571428571,
-    "win points 90": 4.224523729241541,
-    "win points 180": 3.8509152479779183,
+    "win points 90": 3.125714285714282,
+    "win points 180": 7.747142857142856,
     "held s": 17.0,
     "next flag": 27.399999999999977,
     "NPCs lost": 0.2857142857142857,
@@ -728,14 +728,14 @@
    "Air Ele": {
     "cases": 6,
     "matches": 5,
-    "started at": 56.42730722328876,
-    "the 60 s before": 0.9789738462172547,
+    "started at": 65.20666666666668,
+    "the 60 s before": 8.618333333333338,
     "they lose one": 50.0,
     "we lose one": 16.666666666666664,
     "net NPCs": 0.3333333333333333,
     "flags": -0.15166666666666664,
-    "win points 90": 1.6186342065049188,
-    "win points 180": 3.2740546060845883,
+    "win points 90": -3.620000000000001,
+    "win points 180": 2.5116666666666654,
     "held s": 18.5,
     "next flag": 41.849999999999994,
     "NPCs lost": 0.6666666666666666,
@@ -744,14 +744,14 @@
    "Stand Mes": {
     "cases": 5,
     "matches": 5,
-    "started at": 79.61456899049546,
-    "the 60 s before": 4.1864492244386895,
+    "started at": 76.666,
+    "the 60 s before": 3.405000000000005,
     "they lose one": 20.0,
     "we lose one": 0.0,
     "net NPCs": 2.0,
     "flags": -0.6220000000000001,
-    "win points 90": 1.3140763069466033,
-    "win points 180": -3.616813364883798,
+    "win points 90": 0.08000000000000185,
+    "win points 180": -0.23800000000000168,
     "held s": 25.0,
     "next flag": 25.400000000000006,
     "NPCs lost": 0.4,
@@ -760,14 +760,14 @@
    "Dervish": {
     "cases": 4,
     "matches": 4,
-    "started at": 16.163066534220217,
-    "the 60 s before": -6.499273425859259,
+    "started at": 16.95,
+    "the 60 s before": -0.7825000000000003,
     "they lose one": 0.0,
     "we lose one": 50.0,
     "net NPCs": 0.0,
     "flags": 0.5850000000000001,
-    "win points 90": -0.2855140854834508,
-    "win points 180": -1.986414700983332,
+    "win points 90": -1.155,
+    "win points 180": -6.6,
     "held s": 18.0,
     "next flag": 65.69999999999999,
     "NPCs lost": 0.75,
@@ -776,14 +776,14 @@
    "Necromancer": {
     "cases": 4,
     "matches": 4,
-    "started at": 58.12668004347632,
-    "the 60 s before": 7.639549650522169,
+    "started at": 61.83249999999999,
+    "the 60 s before": 0.6500000000000029,
     "they lose one": 75.0,
     "we lose one": 0.0,
     "net NPCs": -0.25,
     "flags": 0.7324999999999999,
-    "win points 90": 5.91206348292194,
-    "win points 180": 8.050068834088464,
+    "win points 90": 9.260000000000003,
+    "win points 180": 10.279999999999998,
     "held s": 33.0,
     "next flag": 16.64999999999999,
     "NPCs lost": 0.5,
@@ -792,14 +792,14 @@
    "AoB Derv": {
     "cases": 4,
     "matches": 4,
-    "started at": 46.13307865611624,
-    "the 60 s before": -0.6994777214521107,
+    "started at": 47.339999999999996,
+    "the 60 s before": 1.1449999999999954,
     "they lose one": 25.0,
     "we lose one": 25.0,
     "net NPCs": -0.5,
     "flags": 0.585,
-    "win points 90": 0.13847051913316166,
-    "win points 180": 7.139571320180057,
+    "win points 90": 3.3200000000000034,
+    "win points 180": 8.112500000000004,
     "held s": 15.0,
     "next flag": 43.0,
     "NPCs lost": 1.0,
@@ -972,10 +972,10 @@
   },
   {
    "rid": "59c8737c-61a7-5976-a030-37cf5cb00362",
-   "team": "\u3052\u3048\u3048\u3048",
+   "team": "げえええ",
    "t": 480,
    "by": "Hammer",
-   "place": "\u3052\u3048\u3048\u3048's front door",
+   "place": "げえええ's front door",
    "enemy_near": 4,
    "first_flag": false
   },
@@ -1215,10 +1215,10 @@
   },
   {
    "rid": "113c3dc5-a172-5fcc-af51-02392df65383",
-   "team": "\u3052\u3048\u3048\u3048",
+   "team": "げえええ",
    "t": 694,
    "by": "Hammer",
-   "place": "\u3052\u3048\u3048\u3048's front door",
+   "place": "げえええ's front door",
    "enemy_near": 2,
    "first_flag": false
   },
@@ -1386,10 +1386,10 @@
   },
   {
    "rid": "06d2fc28-9c14-54ed-a966-f2b914e3c347",
-   "team": "\u6226\u6226\u6226\u6226",
+   "team": "戦戦戦戦",
    "t": 323,
    "by": "Dervish",
-   "place": "\u6226\u6226\u6226\u6226's front door",
+   "place": "戦戦戦戦's front door",
    "enemy_near": 2,
    "first_flag": false
   },
@@ -1494,7 +1494,7 @@
   },
   {
    "rid": "4e2fc3c7-5680-5b93-ad92-86133b4a5dc2",
-   "team": "\u6226\u6226\u6226\u6226",
+   "team": "戦戦戦戦",
    "t": 191,
    "by": "Assassin",
    "place": "the flag stand",
@@ -1674,7 +1674,7 @@
   },
   {
    "rid": "c71fdca0-91ef-5ef5-a344-5d9c3b6db05d",
-   "team": "\uc637\uc637\uc637\uc637",
+   "team": "옷옷옷옷",
    "t": 455,
    "by": "Dervish",
    "place": "the flag stand",
@@ -1692,10 +1692,10 @@
   },
   {
    "rid": "c71fdca0-91ef-5ef5-a344-5d9c3b6db05d",
-   "team": "\uc637\uc637\uc637\uc637",
+   "team": "옷옷옷옷",
    "t": 696,
    "by": "Dervish",
-   "place": "\uc637\uc637\uc637\uc637's front door",
+   "place": "옷옷옷옷's front door",
    "enemy_near": 2,
    "first_flag": false
   },
@@ -1944,7 +1944,7 @@
   },
   {
    "rid": "39229b8c-24bc-5823-a4a7-9da747fe1189",
-   "team": "\uc637\uc637\uc637\uc637",
+   "team": "옷옷옷옷",
    "t": 52,
    "by": "Dervish",
    "place": "the field on Men's side",
@@ -2151,10 +2151,10 @@
   },
   {
    "rid": "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d",
-   "team": "\uc637\uc637\uc637\uc637",
+   "team": "옷옷옷옷",
    "t": 306,
    "by": "Dervish",
-   "place": "\uc637\uc637\uc637\uc637's front door",
+   "place": "옷옷옷옷's front door",
    "enemy_near": 1,
    "first_flag": false
   },
@@ -2398,15 +2398,6 @@
    "t": 196,
    "by": "AoB Derv",
    "place": "Book's front door",
-   "enemy_near": 3,
-   "first_flag": false
-  },
-  {
-   "rid": "90ad5f3b-3457-5258-a098-0cd177e841cc",
-   "team": "hook",
-   "t": 222,
-   "by": "AoB Derv",
-   "place": "hook's pit",
    "enemy_near": 3,
    "first_flag": false
   },
@@ -2727,10 +2718,10 @@
   },
   {
    "rid": "3b341008-8ca4-5fbb-aaab-729ca445e4df",
-   "team": "GW\ud06c",
+   "team": "GW크",
    "t": 661,
    "by": "Hammer B",
-   "place": "GW\ud06c's front door",
+   "place": "GW크's front door",
    "enemy_near": 6,
    "first_flag": false
   },
@@ -2925,7 +2916,7 @@
   },
   {
    "rid": "20e64c1a-7033-5cdd-a8f6-7979a96f61b4",
-   "team": "GW\ud06c",
+   "team": "GW크",
    "t": 201,
    "by": "Hammer B",
    "place": "the flag stand",
@@ -3006,7 +2997,7 @@
   },
   {
    "rid": "ddf077e9-1884-5628-af9c-0a1aad6e3781",
-   "team": "GW\ud06c",
+   "team": "GW크",
    "t": 286,
    "by": "Hammer",
    "place": "the greater stand area",
@@ -3141,7 +3132,7 @@
   },
   {
    "rid": "301cf599-22b0-5cee-a098-9bedc7bdcff3",
-   "team": "GW\ud06c",
+   "team": "GW크",
    "t": 463,
    "by": "AoB Derv",
    "place": "the greater stand area",
@@ -3150,30 +3141,33 @@
   },
   {
    "rid": "38adce2c-3241-5afa-a692-ce34fc3e608e",
-   "team": "GW\ud06c",
+   "team": "GW크",
    "t": 605,
    "by": "AoB Derv",
-   "place": "GW\ud06c's pit",
+   "place": "GW크's pit",
    "enemy_near": 6,
    "first_flag": false
   },
   {
    "rid": "1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba",
-   "team": "GW\ud06c",
+   "team": "GW크",
    "t": 299,
    "by": "AoB Derv",
-   "place": "GW\ud06c's front door",
+   "place": "GW크's front door",
    "enemy_near": 5,
    "first_flag": false
   },
   {
    "rid": "1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba",
-   "team": "GW\ud06c",
+   "team": "GW크",
    "t": 775,
    "by": "AoB Derv",
-   "place": "GW\ud06c's front door",
+   "place": "GW크's front door",
    "enemy_near": 5,
    "first_flag": false
   }
- ]
+ ],
+ "priced_by": {
+  "the win model": 18691
+ }
 }
