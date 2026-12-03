@@ -1175,7 +1175,7 @@ _S4 = dict(_SET4)
 _NARROW = _on(_BASE, _S4["the tiebreak on aggressiveness"], _S3["a boost that cannot be stopped"])
 _MID = _on(_NARROW, _S4["the main fight on the enemy half"], _A["counts smoothed"], _S4["NPCs killed late"], _S4["aggressiveness and the Lord's health"])
 _WIDE = _on(_MID, _S4["an enemy dead with no res left"], _A["a dead monk"])
-RECORD = _WIDE               # the win model of record (R-981, "Go with wide"): every fit that is not a candidate's is this one
+RECORD = _WIDE               # the win model of record (R-981, "Go with wide"), until round 2's checkpoint names it again below with the two kept of the sixth run
 _FIFTH = (("the narrow set", _NARROW), ("the mid set", _MID), ("the wide set", _WIDE), ("the wide set blended with the stand-in", dict(_WIDE, blend="the stand-in")))
 # The sixth set (2026-12-02, R-996 and R-997; notes 45 "The blind spots"): the four blind spots Opus's look at R-947's moments found, each ALONE on the
 # record (the wide set, refitted in the same run as the line), then together. What the clock makes certain: the numbers as they will stand after the base
@@ -1197,6 +1197,10 @@ _BLIND = (
 _B = dict(_BLIND)
 _SIXTH = tuple((n, _on(_WIDE, v)) for n, v in _BLIND) + (
     ("the blind spots together", _on(_WIDE, _B["the numbers after the res"], _B["a certain boost counted"], _B["the Lord's health in its own steps"], _B["the Lord under threat"])),)
+# The win model of record from round 2's checkpoint (his "yes", 2026-12-03, to the two kept of the sixth run, notes 45): the wide set with the numbers
+# after the res and a certain boost counted in morale's place. Not tested together alone before this fit: the checkpoint's Train batch is their first
+# fit as one; its held-out test is read against the wide set's (0.3432) before anything is said of it.
+RECORD = _on(_WIDE, _B["the numbers after the res"], _B["a certain boost counted"])
 VARIANTS = (
     ("as it is", {}),
     ("rows after 28:00 cut", {"cut": True}),
