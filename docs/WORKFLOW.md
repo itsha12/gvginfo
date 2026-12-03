@@ -18,17 +18,39 @@ whose a job is. The plan itself is `docs/PLAN.md`; the state is `docs/HANDOFF.md
 | Session | Model | Lane and files | What it does |
 |---|---|---|---|
 | Coordinator (one, pinned) | Opus | none but this file, CLAUDE.md's Claude Code section and HANDOFF's "Open for Denning" | Talks with Denning, starts and briefs the lane sessions, sends them his words, checks their work on GitHub, keeps one list of what waits on him |
-| Reading | Fable | measurement modules (`moments.py`, `jobs.py`, `execution.py`, ...) | The only lane that can move a play; rulings filed; HANDOFF rewritten; the checkpoint (trial, merge, Train batch) |
-| Sentences | Fable | `cases.py` | Only when it has work that does not wait on Reading: a second Fable session spends the allowance twice as fast (PLAN 3) |
+| Fable Analysis (a few kept open) | Fable | none; writes direction notes and specifications under `docs/fable/`, which the coordinator commits | Decides what to build and directs the builders; measures results and says what went wrong and how to improve; frames and diagnoses (below) |
+| Reading | Opus, or Fable when Fable Analysis asks | measurement modules (`moments.py`, `jobs.py`, `execution.py`, ...) | Builds to Fable Analysis's specification; the only lane that can move a play; rulings filed; HANDOFF rewritten; the checkpoint (trial, merge, Train batch) |
+| Sentences | Opus, or Fable when Fable Analysis asks | `cases.py` | Builds to Fable Analysis's specification |
 | Report | Opus | `tools/report/`, `assets/`, `index.html` | The match report page, the exporter |
-| Background | Opus | workflows, `docs/opus/` | Fetching, reading a trial or batch and its run report, the five reports, the readability test (a fresh reader), drafts and specifications |
+| Background | Opus | workflows, `docs/opus/` | Fetching, measurements on stored data, reading a trial or batch and its run report, the five reports, the readability test (a fresh reader), drafts |
 
-Rule of thumb: what can move a play, or changes what the engine believes, is Fable's. Machines, pages, reading
-output, drafts and coordination are Opus's. A specification Opus drafts is checked against the data by Fable before
-anything is built on it (round 2's draft was built on one replay).
+Rule of thumb (his word, 3 December, a trial for the next round): Fable's judgement goes into direction, not admin.
+Fable Analysis decides what is built, what each build must show and whether results mean what they seem; Opus builds,
+runs and keeps the documents. Compare the round's check failures, rework and his marks with round 2's; a kind of build
+that keeps failing Fable's review goes back to a Fable builder.
+
+## Fable Analysis (his word, 3 December)
+- **What it does.** (1) Makes the calls on what to build, and gives the coordinator directions for the builders: each
+  job's definitions, the matches and moments to test on, the result expected on each, what would count as wrong.
+  (2) Measures or reads a result (a measurement, a trial, a Train batch) and tells him what went wrong and how to
+  improve. (3) Frames and diagnoses: what a part is for, why the data does or doesn't show something. It keeps one
+  direction note (`docs/fable/DIRECTION.md`: the plan, the reasons, what is ruled out) that each session reads first.
+- **What it does not do.** Routing, git, HANDOFF and CHANGELOG rewrites, waiting on runs, building by default. The
+  coordinator commits what it writes. It reads freely and may run read-only scripts outside the repository.
+- **When a build needs Fable.** Fable Analysis flags any step it judges needs Fable to build (a reading that is a
+  deep GvG call throughout, such as the execution whys), says why, and proposes it to the coordinator; the coordinator
+  starts a Fable builder for that step only.
+- **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
+  asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
+- **The review gate gets results, not summaries:** the output on the test moments and on a sample of fresh ones.
+- **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). When one
+  grows large, the coordinator moves to a fresh one, which reads the direction note.
+- **Relaying to him.** The coordinator gives him Fable's own words: its message or answer in full (or the file it
+  wrote, sent to him), with at most a line or two of framing. No summary in its place (his word: he got much more
+  from the Fable chat itself than from the coordinator's summary).
 
 ## What runs at once
-- At most one Fable session builds at a time, beside any number of Opus sessions on other files. Sentences runs
+- At most one Fable builder at a time (Fable Analysis sessions do not count), beside any number of Opus sessions on other files. Sentences runs
   beside Reading only when its list holds work of its own.
 - Each lane session has its own worktree and branch (PLAN 3); documents-only commits go to main after a fetch.
 - One item, one session: the coordinator gives each item on the list to one lane (the pressure fix was built twice
