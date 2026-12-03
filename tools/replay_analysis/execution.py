@@ -2196,6 +2196,7 @@ def say_place(r, who="He"):
 # ------------------------------------------------------------------ the even 8v8's row (the catalogue's stage 4; R-731)
 EVEN_GAP_S = 4              # one reading missed (the fights are read every other second) does not end an even 8v8
 EVEN_N = (8, 7)             # the even fights that get a row: 8v8 (R-731) and 7v7 (R-781)
+MAIN_EVEN_N = (6, 5, 4, 3, 2)   # ... and the even main fight of 6 v 6 or fewer while a split is out (R-914, amending R-868): `main_even_rows`
 
 
 def even_rows(E, plays, ATT=None, PRS=None, D=None, FL=None, CT=None):
@@ -2251,6 +2252,75 @@ def even_rows(E, plays, ATT=None, PRS=None, D=None, FL=None, CT=None):
                 if D is not None: sd["deaths"] = [i for i, d in enumerate(D) if d["tm"] == tm and t0 <= d["t"] <= t1]
                 if FL is not None: sd["fails"] = [i for i, d in enumerate(FL) if d["tm"] == tm and t0 <= d["t"] <= t1]
                 if CT is not None: sd["caught"] = [i for i, c in enumerate(CT) if c["fault"] and c["tm"] == tm and t0 <= c["t"] <= t1]
+                row["sides"][m.tag[tm]] = sd
+            out.append(row)
+    return out + main_even_rows(E, plays, ATT, PRS, D, FL, CT)
+
+
+def main_even_rows(E, plays, ATT=None, PRS=None, D=None, FL=None, CT=None):
+    """R-914 (amending R-868): the main fight while a split is out. An even main fight of 6 v 6 or fewer gets an execution row, read as R-731 reads an even
+    8v8 (both teams trying to kill) "unless the play's job says otherwise". The main fight is the one fight both teams' main teams stand in (`Moments._tl`,
+    as the numbers record reads it), the same number a side, not a stand-off, while a told split of either team is out (`M._split_at`, set by
+    `jobs.split_plays`: its players on the enemy's ground at that second), for JOIN_S or longer, one missed reading allowed, read at one number as an 8v8
+    is. "Unless the play's job says otherwise": a split out always has plays over those seconds (its own, and the plays of the runners), so here a play
+    takes the seconds only where it is a play of the main fight itself: its own players (`Exec.players`) are half or more of its team's side of that fight
+    ("Kill at the main fight", a hold, a numbers play, a boost conceded for kills). Such a play has its own job and its own execution record; the row is
+    the part of the stretch no such play holds, where that part is JOIN_S or longer. `under` names the plays that took the rest, `splits` the splits out.
+    Each row as an even 8v8's, read for the players of the fight alone (`ids`): the measures of each side against the other, and the kill attempts,
+    deaths, failed spikes and casts caught of the fight's own players. Kept with the even 8v8's rows (`flag_cost[rid].even`); no play reads it."""
+    from common import JOIN_S, SPLIT_STEP
+    M, m = E.M, E.m
+    step = EXEC_STEP
+    if step != SPLIT_STEP: raise RuntimeError("main_even_rows: the fights and the numbers record are read at different steps (R-460)")
+    if getattr(M, "_split_at", None) is None: raise RuntimeError("main_even_rows: the told splits are not read yet (jobs.plays first; R-460)")
+    tl = M._tl()
+    ok = collections.defaultdict(list)
+    for t in range(0, int(min(M.T, M.over)) + 1, step):
+        sp = sorted(s_["name"] for s_ in M._split_at if t in s_["at"] and s_["at"][t][0])
+        if not sp: continue
+        r1, r2 = tl[t][1], tl[t][2]
+        if not r1["main"] or not r2["main"] or r1["main"][0] != r1["main"][1] or r1["main"][0] not in MAIN_EVEN_N: continue
+        g = next((g for g in M.fights(t) if g["ids"][1] == r1["ids"] and g["ids"][2] == r2["ids"]), None)      # one fight, both main teams in it
+        if g is None or M.standoff_at(g["ids"][1] | g["ids"][2], t) is not None: continue
+        ok[g["n"][1]].append((t, g["ids"][1], g["ids"][2], sp))
+    runs = []
+    for k in sorted(ok, reverse=True):
+        cur = None
+        for t, i1, i2, sp in ok[k]:
+            if cur is not None and t - cur["b"] <= EVEN_GAP_S: cur["b"] = t; cur[1] |= i1; cur[2] |= i2; cur["sp"] |= set(sp)
+            else:
+                if cur is not None: runs.append(cur)
+                cur = {"a": t, "b": t, "k": k, 1: set(i1), 2: set(i2), "sp": set(sp)}
+        if cur is not None: runs.append(cur)
+    held = []                                               # each play with the players its execution is read for
+    for p in plays:
+        w = E.players(p)
+        if w is not None: held.append((int(p["t0"]), int(p["t1"]), p["play"], p["tm"], set(w[0])))
+    held.sort(key=lambda h: h[:3])
+    out, rid = [], m.o["meta"]["id"]
+    for r in runs:
+        a, b, k = r["a"], r["b"] + step, r["k"]
+        if b - a < JOIN_S: continue
+        free, u, under = [], a, set()
+        for c0, c1, kind, tm, X in held:
+            if c1 <= a or c0 >= b or len(X & r[tm]) * 2 < k: continue
+            under.add(kind)
+            if c0 > u: free.append((u, min(c0, b)))
+            u = max(u, c1)
+        if u < b: free.append((u, b))
+        for t0, t1 in free:
+            if t1 - t0 < JOIN_S: continue
+            row = {"id": f"{rid[:8]}-even_{k}v{k}-{t0}", "rid": rid, "play": f"even {k}v{k}", "n": k, "t0": t0, "t1": t1, "s": t1 - t0, "fight": [a, b], "under": sorted(under),
+                   "objective": "offence", "teams": [m.tag[1], m.tag[2]], "main": True, "splits": sorted(r["sp"]),
+                   "ids": {m.tag[1]: sorted(r[1]), m.tag[2]: sorted(r[2])}, "sides": {}}
+            for tm in (1, 2):
+                X, Y = r[tm], r[3 - tm]
+                sd = {"measures": E.side(sorted(X), sorted(Y), t0, t1, "offence")}
+                if ATT is not None: sd["attempts"] = [i for i, x in enumerate(ATT) if x["tm"] == tm and x["id"] in Y and t0 <= x["t"] <= t1]
+                if PRS is not None: sd["pressure"] = [i for i, x in enumerate(PRS) if x["tm"] == tm and x["id"] in Y and t0 <= x["t"] <= t1]
+                if D is not None: sd["deaths"] = [i for i, d in enumerate(D) if d["tm"] == tm and d["id"] in X and t0 <= d["t"] <= t1]
+                if FL is not None: sd["fails"] = [i for i, d in enumerate(FL) if d["tm"] == tm and d["id"] in Y and t0 <= d["t"] <= t1]
+                if CT is not None: sd["caught"] = [i for i, c in enumerate(CT) if c["fault"] and c["tm"] == tm and c["id"] in X and t0 <= c["t"] <= t1]
                 row["sides"][m.tag[tm]] = sd
             out.append(row)
     return out
@@ -2443,6 +2513,7 @@ def deaths(E, atts, prs=None, trig=None):
         if pk is not None: d["pact"] = {"by": m.roles[pk[0]], "id": pk[0], "cast": round(pk[1], 1)}
         rs_ = raised(E, a, td)
         if rs_ is not None: d["raised"] = rs_
+        d["after"] = death_after(E, a, td, rs_)                # step 13b: what became of the death (raised, the base res, the end; the resurrections stopped on him)
         # the walk of the sum, as `saves`, `prot_would` and `interrupt_saves` read it (not floored at nought): where it ends, and whether its parts reach
         # nought well before the second he died. Kept on the record so that a line says why a save is not told from the record itself; it was told from
         # the other reason being absent (the readability test of 2026-11-29, night)
@@ -2522,30 +2593,55 @@ def _back(E, a, td):
     return None if dead is None else next((u for u in ts if u > dead and F.alive(a, u)), None)
 
 
-RES_CLOCK_OFF_S = 3         # the base res is counted as off the stored clock's two-minute mark from this far (a return is found by a sample up to a second or so after it, so 1 to 2 s before the mark is on it); a count for his eye, nothing reads it
+RES_CLOCK_OFF_S = 3         # the base res is off the stored clock's two-minute mark from this far (R-907): the match's base res is then read at its own second (`res_offset`). Also how far apart two returns may lie and still be one base res
+RES_FOUND_S = -0.8          # where a return at the base res is found against the mark in a match whose clock is right: the middle of 7,723 such returns in 876 matches (2026-12-02; a sample finds him up to a second or so after, and the dead come back a little before the mark)
 
 
-def res_clock(E):
-    """R-907: where the base res falls on the match's stored clock. The dead who come back with no resurrection skill cast on them (`raised` None) come
-    back at the base res, every two minutes; on the stored clock that is the two-minute mark in most matches and 10 to 13 s before it in some (found
-    2026-11-30 on the development set: 3 of 82; his word: the clock diverges like this in matches he has reviewed, an offset for those matches may be
-    all it needs). {n: such returns, phase: the middle of their seconds against the nearest mark (under nought: before it), away: those more than
-    RES_CLOCK_OFF_S from that middle (something else brought him back, which the record does not show)}. A record for the count on every match
-    (`moments.py all` says it at the end of a run); nothing reads it and no reading is moved by it."""
-    import statistics
+def res_offset(m):
+    """R-907, round 2's step 12: the seconds by which this match's base res lies off the two-minute mark of its stored clock, taken from the match's own
+    base res. His word: the stored clock of some matches runs apart from the game's two-minute clock, and an offset for those matches is what it needs.
+    The dead who come back with no resurrection skill cast on them (`raised` None) while the match is still on (a player dead when the Lord dies is
+    stood up with the end of the match: no base res) come back at the base res, all at one second of the two minutes. The match's base res is the
+    largest set of such returns within RES_CLOCK_OFF_S of one of them, counted round the two minutes (of two sets of one size, the one nearer the mark). Where
+    that set is two returns or more and its middle is within RES_CLOCK_OFF_S of where a return is found in a match whose clock is right (RES_FOUND_S),
+    the base res is on the mark (`kind` "on", `off` 0). Off the mark, the offset is taken (`kind` "off"; `off` the middle less RES_FOUND_S, to the
+    second) where the set is two returns or more, more than half of them, and no two players outside it came back together (a second base res at
+    another point of the two minutes: the clock does not hold one base res, `kind` "no one clock", `off` 0 and the match named at the end of the
+    run). One return alone, or none, proves nothing (an unrecorded resurrection looks the same): `off` 0.
+    {off, kind, n, phase, away: the returns outside the set}. Every reading of the base res goes through it (`GameState.next_res`, `res_marks`,
+    `res_phase`); `Match.res_clock()` holds it. Checked against gvg.report's own recorded length (R-707): notes 44 round 2, step 12."""
+    import statistics, forensics
+    from types import SimpleNamespace
     from common import RES_EVERY
-    F, m, ph = E.F, E.m, []
-    pl = set(m.PL)
+    E = SimpleNamespace(F=forensics.Forensics((m.o.get("meta") or {}).get("id"), m), m=m)
+    F, pl = E.F, set(m.PL)
+    lords = {i for i, a in enumerate(m.A) if a.get("npc") == "guild_lord"}
+    over = min((e[0] / 10 for e in F.ev if e[1] == "dt" and e[0] is not None and e[2] in lords), default=None)
+    rel = lambda v: (v + RES_EVERY / 2) % RES_EVERY - RES_EVERY / 2          # a difference of two seconds of the two minutes, the short way round
+    back = []
     for e in F.ev:
         if e[1] != "dt" or e[0] is None or e[2] not in pl: continue
         a, td = e[2], e[0] / 10
-        back = _back(E, a, td)
-        if back is None or raised(E, a, td) is not None: continue
-        v = back % RES_EVERY
-        ph.append(round(v if v < RES_EVERY / 2 else v - RES_EVERY, 1))
-    if not ph: return {"n": 0, "phase": None, "away": 0}
-    md = statistics.median(ph)
-    return {"n": len(ph), "phase": round(md, 1), "away": sum(1 for v in ph if abs(v - md) > RES_CLOCK_OFF_S)}
+        u = _back(E, a, td)
+        if u is None or (over is not None and u >= over) or raised(E, a, td) is not None: continue
+        back.append((u, a))
+    if not back: return {"off": 0, "kind": "no return", "n": 0, "phase": None, "away": 0}
+    mid = lambda g: statistics.median(rel(x[0]) for x in g)
+    best = max(([x for x in back if abs(rel(x[0] - c[0])) <= RES_CLOCK_OFF_S] for c in back), key=lambda g: (len(g), -abs(mid(g) - RES_FOUND_S)))
+    out = [x for x in back if x not in best]
+    ph = round(mid(best), 1)
+    r = {"off": 0, "n": len(back), "phase": ph, "away": len(out)}
+    if len(back) == 1: r["kind"] = "one return"
+    elif len(best) >= 2 and abs(ph - RES_FOUND_S) < RES_CLOCK_OFF_S: r["kind"] = "on"
+    elif len(best) < 2 or len(best) * 2 <= len(back) or any(x[1] != y[1] and abs(x[0] - y[0]) <= 1 for x in out for y in out): r["kind"] = "no one clock"
+    else: r["kind"], r["off"] = "off", int(round(ph - RES_FOUND_S))
+    return r
+
+
+def res_clock(E):
+    """R-907: where the base res falls on the match's stored clock, the record beside the plays (`res_offset`, which every reading of the base res
+    goes through since round 2's step 12; `moments.py all` says the matches off the mark and those that hold no one base res at the end of a run)."""
+    return dict(E.m.res_clock())
 
 
 RAISED_LAG_S = 2            # a player brought back by a resurrection skill is found alive by his next sample, up to this long after the cast finished (his samples are about a second apart: 0 to 1.2 s on the development set)
@@ -2564,6 +2660,72 @@ def raised(E, a, td):
     c = max((c for h in F.players(m.team(a)) if h != a for c in F._by_agent.get(h, ()) if c[5] == a and c[4] == "finished" and c[3] is not None and c[1] is not None
              and back - RAISED_LAG_S <= c[3] <= back + .3 and c[3] > td and ((tag_of(F, c[1]) or {}).get("what") or "").startswith("resurrect")), key=lambda c: c[3], default=None)
     return None if c is None else {"by": F.name(c[0]), "skill": F.sname(c[1]), "at": round(c[3], 1), "after": round(c[3] - td, 1)}
+
+
+def death_after(E, a, td, rs=None):
+    """Round 2's step 13b (the specification's 3.7, "what became of each death"): how the death of a at td ended, from his own samples, his team's
+    casts and the match's base res (`Match.res_clock`, step 12's offset in place). {kind, dead_s, back, ...}:
+    "raised": brought back by a resurrection skill (`raised`, passed in as `rs`; who, with what and how soon are `d["raised"]`, as before);
+    "base res": the replay next finds him alive at a base res of the match's own clock (inside RES_CLOCK_OFF_S of where a return at the base res is
+      found, RES_FOUND_S: step 12's own line); `res` is that base res, `missed` the base res that went by while he lay dead (he died as one went, or
+      was not in the game to be stood up);
+    "to the end": the replay never finds him alive again while the match is on (`dead_s` to the end of the match, `Moments.over`);
+    "not recorded": he is found alive away from any base res with no resurrection skill finished on him in the record (a resurrection the replay
+      did not keep): said as that and counted at the end of a run, never read as a base res (R-460).
+    `dead_s`: the seconds he lay dead (to the cast that raised him, to the sample that finds him alive, or to the end). `stopped`: each resurrection
+    skill a team mate began on him while he lay dead that did not finish: [{by, skill, t: the second it stopped, how: "interrupted" (`by_foe`,
+    `with`: who stopped it and with what, where the record names them), "hit while Dazed" or "cancelled" (the caster's own: also a fake cast)}], in
+    order. An interrupted one is the other team's good play; none is read as a fault. No play reads it."""
+    from common import RES_EVERY
+    F, m, M = E.F, E.m, E.M
+    F.casts()
+    back = _back(E, a, td)
+    if back is not None and back >= M.over: back = None                  # stood up with the end of the match: no return
+    end = (rs["at"] if rs else back) if (rs or back is not None) else M.over
+    o = {"kind": None, "dead_s": round(end - td, 1), "back": None if back is None else round(back, 1)}
+    if rs: o["kind"] = "raised"
+    elif back is None: o["kind"] = "to the end"
+    else:
+        off = m.res_off
+        res = off + RES_EVERY * round((back - RES_FOUND_S - off) / RES_EVERY)
+        if abs(back - RES_FOUND_S - res) <= RES_CLOCK_OFF_S:
+            o["kind"], o["res"] = "base res", int(res)
+            o["missed"] = max(0, int(round((res - E.M.st.next_res(td)) / RES_EVERY)))
+        else: o["kind"] = "not recorded"
+    st_ = []
+    for h in F.players(m.team(a)):
+        if h == a: continue
+        for c in F._by_agent.get(h, ()):
+            if c[5] != a or c[1] is None or c[3] is None or c[4] == "finished" or not (td < c[2] <= end + .05): continue
+            if not ((tag_of(F, c[1]) or {}).get("what") or "").startswith("resurrect"): continue
+            x = {"by": F.name(h), "skill": F.sname(c[1]), "t": round(c[3], 1), "how": c[4]}
+            if c[4] == "interrupted":
+                w = F.stopped_by(c)
+                if w is not None: x["by_foe"], x["with"] = m.roles[w[0]], w[1]            # the enemy player, by his role (his team is the death's `by`)
+            st_.append(x)
+    if st_: o["stopped"] = sorted(st_, key=lambda x: x["t"])
+    return o
+
+
+def say_after(d, clk=None, mine=None, nm=None):
+    """A death's `after` in words (step 13b): one line, None where the record has none. A raised death keeps its own line (`death_lines`); here the
+    resurrections stopped on him and, where no skill raised him, how long he lay dead and to what."""
+    o = d.get("after")
+    if not o: return None
+    clk = clk or (lambda t: f"{int(t // 60)}:{int(t % 60):02d}")
+    mine = mine or (lambda s_: s_); nm = nm or (lambda s_: s_)
+    L = []
+    if o["kind"] == "base res":
+        L.append(f"he lay dead {o['dead_s']:g} s, to the base res at {clk(o['res'])}" + (f" ({o['missed']} base res went by while he lay dead)" if o.get("missed") else ""))
+    elif o["kind"] == "to the end": L.append(f"he lay dead to the end of the match, {o['dead_s']:g} s")
+    elif o["kind"] == "not recorded": L.append(f"he is found alive again {o['dead_s']:g} s later, at {clk(o['back'])}, away from the base res and with no resurrection in the record")
+    S = o.get("stopped") or ()
+    it = [x for x in S if x["how"] != "cancelled"]
+    for x in it:
+        L.append(f"{mine(x['by'])}'s {nm(x['skill'])} on him was " + ("interrupted" + (f" by {d['by']}'s {x['by_foe']} with {nm(x['with'])}" if x.get("by_foe") else "") if x["how"] == "interrupted" else "stopped by a hit while Dazed") + f" at {clk(x['t'])}")
+    n = len(S) - len(it)
+    if n: L.append(f"{n} resurrection{'s' if n > 1 else ''} begun on him {'were' if n > 1 else 'was'} cancelled by the caster")
+    return None if not L else "Context: " + "; ".join(L) + "."
 
 
 def also_ready(E, h, tgt, test, u, end, skip=()):
@@ -3134,6 +3296,8 @@ def death_lines(d, trig=None):
     if d.get("raised"):                                  # brought back by a resurrection skill before the base res: said, so that a count of his team's living a few seconds on is read right
         rs_ = d["raised"]
         L.append(f"Context: he was brought back {rs_['after']} s later, at {clk(rs_['at'])}, by {mine(rs_['by'])}'s {nm(rs_['skill'])}.")
+    af_ = say_after(d, clk, mine, nm)                    # step 13b: how long he lay dead and to what; the resurrections stopped on him
+    if af_: L.append(af_)
     g = d.get("ledger") or {}
     if g.get("start") is not None and g.get("end") == 0 and _unseen(g) and not _overkill(g):
         import re
@@ -3244,14 +3408,992 @@ def say_even(row, ATT, PRS, FL=None):
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
     a, b = row["teams"]
     k = row.get("n", 8)
-    L = [f"{clk(row['t0'])} to {clk(row['t1'])}, an even {k}v{k} with no other job ({row['s']} s; execution only, no decision, R-731" + (", R-781" if k != 8 else "") + "): both teams are read as trying to kill."]
+    if row.get("main"): L = [f"{clk(row['t0'])} to {clk(row['t1'])}, an even {k}v{k} at the main fight while a split is out ({', '.join(row['splits'])}; {row['s']} s; execution only, no decision, R-914): "
+                             "no play of the main fight gives it another job, so both teams are read as trying to kill."]
+    else: L = [f"{clk(row['t0'])} to {clk(row['t1'])}, an even {k}v{k} with no other job ({row['s']} s; execution only, no decision, R-731" + (", R-781" if k != 8 else "") + "): both teams are read as trying to kill."]
     for team, foe in ((a, b), (b, a)):
         sd = row["sides"][team]
         L.append(say_q3(team, foe, [ATT[i] for i in sd.get("attempts", ())], [PRS[i] for i in sd.get("pressure", ())], row["t0"], row["t1"], FL))
     return "\n".join(L)
 
 
-def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None):
+# ------------------------------------------------------------------ round 2 (R-908 to R-924): the lists, saving a flag run (3.1), the checks of the data
+# The specification is docs/opus/execution-round2-draft.md; the build notes are in docs/engine_notes/44-round-2.md.
+_LISTS = {}
+_WHEN = {}
+_FIGURES = {}
+GROUP_RULES = {             # each group's rule over the skill tags (R-921); the named exceptions are in data/model/round2_lists.json
+    2: lambda t: bool(set(t.get("removes") or ()) & {"conditions", "hexes"}) and bool(set(str((t.get("on") or {}).get("removes") or "").split(",")) & {"ally", "self"}),
+    3: lambda t: "stops disables" in (t.get("parts") or ()),
+    1: lambda t: bool(t.get("speeds_up")),
+    4: lambda t: "stops damage" in (t.get("parts") or ()) and (t.get("on") or {}).get("stops damage") == "foe",
+    7: lambda t: t.get("reads") == "read" and "slows" in (t.get("parts") or ()) and (t.get("on") or {}).get("slows") == "foe" and not t.get("not_snare"),      # `_slows`
+}
+
+
+def group(n):
+    """Round 2's list n (R-921): the names of the skills its rule takes from the tag file, less the skills he left out, with those he put in. A missing
+    file, a group not built yet or an exception that names no tagged skill stops the reading (R-460)."""
+    if not _LISTS:
+        import json, os
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        d = json.load(open(os.path.join(here, "data", "model", "round2_lists.json"), encoding="utf-8"))["groups"]
+        for k, g in d.items():
+            rule = GROUP_RULES[int(k)]
+            for nm in list(g.get("out") or ()) + list(g.get("in") or ()):
+                if nm not in tags(): raise KeyError(f"round2_lists.json, group {k}: {nm!r} is not in the tag file")
+            for nm in g.get("when") or ():
+                if nm not in tags(): raise KeyError(f"round2_lists.json, group {k}: {nm!r} is not in the tag file")
+            _LISTS[int(k)] = frozenset((n_ for n_, t in tags().items() if rule(t) and n_ not in (g.get("out") or ()))) | frozenset(g.get("in") or ())
+            _WHEN[int(k)] = {nm: v["when"] for nm, v in (g.get("when") or {}).items()}
+    return _LISTS[n]
+
+
+def group_when(n, name):
+    """The condition he set on a skill of list n (R-921: Godspeed only while enchanted, "Lead the Way!" only with an ally in earshot, Steam only where the
+    pusher is Burning), or None."""
+    group(n)
+    return _WHEN[n].get(name)
+
+
+def usual_defence_wait():
+    """The usual wait of a pushed runner from his defence being ready with a pusher to use it on (or his own stance or self-heal ready with a pusher on
+    him) to his using it, in seconds: the middle one of the chances taken, measured by a run and kept in data/model/round2_lists.json (`figures`), as
+    `usual_wait` is. A missing figure stops the reading (R-460)."""
+    if "defence" not in _FIGURES:
+        import json, os
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        v = json.load(open(os.path.join(here, "data", "model", "round2_lists.json"), encoding="utf-8"))["figures"]["usual_defence_wait_s"]["s"]
+        if not (isinstance(v, (int, float)) and v > 0): raise ValueError(f"round2_lists.json, figures.usual_defence_wait_s: {v!r} is no length of time")
+        _FIGURES["defence"] = float(v)
+    return _FIGURES["defence"]
+
+
+def usual_wait():
+    """The usual wait for a Cripple or a slowing hex on a runner to be taken off, in seconds from the first chance to the removal landing (R-941: a
+    removal is late against it): the middle one of the removals that came after a chance, measured by a run (`moments.py all` prints the run's own beside
+    it) and kept in data/model/round2_lists.json (`figures`), so that every match is read against the same figure. A missing figure stops the reading
+    (R-460)."""
+    if "wait" not in _FIGURES:
+        import json, os
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        v = json.load(open(os.path.join(here, "data", "model", "round2_lists.json"), encoding="utf-8"))["figures"]["usual_removal_wait_s"]["s"]
+        if not (isinstance(v, (int, float)) and v > 0): raise ValueError(f"round2_lists.json, figures.usual_removal_wait_s: {v!r} is no length of time")
+        _FIGURES["wait"] = float(v)
+    return _FIGURES["wait"]
+
+
+def _takes(F, sid, what):
+    """Does this skill of group 2 take `what` ("conditions" or "hexes") off, and can it only be used on its own caster?  (takes it, self only)"""
+    t = tag_of(F, sid)
+    if t is None or tname(F, sid) not in group(2): return False, False
+    return what in (t.get("removes") or ()), (t.get("on") or {}).get("removes") == "self"
+
+
+def aimed(E):
+    """Every skill a player began on another agent, {target: [(caster, skill id, start s, end s or None, how it ended)]}: the casts of `Forensics.casts`,
+    and beside them the bow attack skills, which the replay opens (`cs`) and never closes (Pin Down at 2:42.6 in Men v RACK 45cf6756, its hit at 2:43.8):
+    such a skill ends at its caster's first hit on that target inside BOW_LAND_S ("finished"), and where no hit follows how it ended is not known (None:
+    a miss, a block or a cancel, which the record does not tell apart)."""
+    if getattr(E, "_aimed", None) is None:
+        F, m = E.F, E.m
+        F.casts()
+        out, closed = collections.defaultdict(list), {(c[0], c[2]) for c in F._casts}
+        for c in F._casts:
+            if c[1] is not None and c[5] is not None and c[5] != c[0]: out[c[5]].append((c[0], c[1], c[2], c[3], c[4]))
+        hits = collections.defaultdict(list)
+        for e in F.ev:
+            if e[1] == "dm" and isinstance(e[2], int) and isinstance(e[3], int): hits[(e[2], e[3])].append(e[0] / 10)
+        for e in F.ev:
+            if e[1] != "cs" or e[2] not in m.PL or e[4] is None or e[3] is None or e[3] == e[2] or (e[2], e[0] / 10) in closed: continue
+            if "Attack" not in (F.sdata(e[4]).get("type") or ""): continue
+            t = e[0] / 10
+            land = next((u for u in hits.get((e[2], e[3]), ()) if t < u <= t + BOW_LAND_S), None)
+            out[e[3]].append((e[2], e[4], t, land, "finished" if land is not None else None))
+        for L in out.values(): L.sort(key=lambda x: x[2])
+        E._aimed = out
+    return E._aimed
+
+
+BOW_LAND_S = 2.5            # a bow attack skill lands inside this long of its start (a longbow's 2.025 s swing halved and its flight at full range, with room; Claude's)
+KD_S = 2                    # a knockdown holds a player this long (as `Forensics.ready` and `_down_at` read it)
+CRIPPLE_SLOW = 0.5          # a Crippled player moves 50% slower (knowledge/mechanics.md)
+LATE_REMOVAL = 1.5          # a removal is late where it lands more than this many times the usual wait after the first chance (R-941, his figure: "50% slower than the usual removal is late")
+SAVE_DEATH_S = 10           # a chance fed a death where the runner died within this long of it (the specification's 3.1; Opus's, his to overrule)
+
+
+def _slow_of(sd):
+    """How much slower a hex makes the foe it is on, from its own text ("moves 66% slower"); None where the text gives no figure."""
+    import re
+    x = re.search(r"(\d+)% slower", sd.get("desc") or "")
+    return int(x.group(1)) / 100 if x else None
+
+
+def _rank_of(E, a, sd):
+    """The rank a player has in a skill's attribute: gvg.report's where it has one for him, else the usual rank of those who carry the skill (`usual_rank`).
+    (rank or None, read at the usual rank)"""
+    import movepower
+    mine = movepower._ranks().get((E.rid, E.m.nm(a))) or {}
+    r = mine.get(sd.get("attr"))
+    if r is not None: return r, False
+    return usual_rank((sd.get("name") or "").replace(" (PvP)", ""), sd.get("attr")), True
+
+
+def _free_to(E, h, tgt, sid, sd, u, end):
+    """Could player h cast skill sid on tgt at second u and have it land by `end`? The test of a monk's chance (`Forensics.chances`), one moment of it: he
+    is alive and in reach, the skill off recharge and not disabled, his hands free and his own aftercast over, the cast (doubled by Daze for a spell) done
+    by `end`, no enchantment onto a target under Shadow Shroud, no spell on an ally through Shame, nothing through Diversion, himself not under pressure
+    (R-790), and not out of energy by gvg.report's model."""
+    from common import CAST_R
+    F = E.F
+    ty = sd.get("type") or ""
+    if h != tgt and (F.dist(h, tgt, u) or 1e9) > CAST_R: return False
+    if u + cast_s(sd) * (2 if "Spell" in ty and F.dazed_at(h, u) else 1) > end + 1e-6: return False
+    if not F.ready(h, sid, sd, u, hands=True) or F.in_aftercast(h, u): return False
+    if ("Enchantment" in ty and F.barred(tgt, "enchant", u)) or F.barred(h, "skill", u) or ("Spell" in ty and h != tgt and F.barred(h, "ally spell", u)): return False
+    if h != tgt and sum(d[3] for d in F.damage_on(h, u - 2, u)) >= PRESSED: return False
+    En = E.m.energy()
+    return not (En.ok and (En.at(h, u) or {}).get("out") == "yes")
+
+
+def _first_free(E, h, tgt, sk, lo, hi, end):
+    """The first moment from lo to hi (tenths) at which h could cast one of his skills sk on tgt and land it by `end`: (second, [skill names]) or None."""
+    F, u = E.F, lo
+    while u <= hi + 1e-6:
+        ok = [F.sname(sid) for sid, sd in sk if _free_to(E, h, tgt, sid, sd, u, end)]
+        if ok: return round(u, 1), ok
+        u += .1
+    return None
+
+
+def _slow_ctx(E):
+    """What `_slow_rows` reads of the whole match, built once: every death by player, who stopped each interrupted cast, and the enemy players the push
+    record has on each flagger (its backline monks left out)."""
+    if getattr(E, "_slowctx", None) is None:
+        F = E.F
+        F.casts()
+        deaths = collections.defaultdict(list)
+        for e in F.ev:
+            if e[1] == "dt": deaths[e[2]].append(e[0] / 10)
+        stopped = {}                                           # (caster, start of his cast) -> (who stopped it, with what)
+        for c in F._casts:
+            if c[4] == "interrupted": stopped[(c[0], c[2])] = F.stopped_by(c)
+        pushers = collections.defaultdict(set)                 # flagger -> the enemy players the push record has on him, its backline monks left out
+        for r in E.M.flag_pushes(): pushers[r["flagger"]] |= {b for b in r["ids"] if b not in E.monk}
+        E._slowctx = (deaths, stopped, pushers)
+    return E._slowctx
+
+
+def _slow_rows(E, a, tm, t0, t1, row, ATT=None, kds=True, whats=("snare", "knockdown", "spell")):
+    """What was done to slow player a of team tm from t0 to t1 and what his team and he did about it, each given to `row(t, side, kind, **fields)`: the
+    one reading behind a flag run (`flag_saves`, which says what each kind is) and a split player's escape from a collapse (`escapes`). `whats`: the
+    kinds of skill begun on him that an interrupt chance is read for; `kds`: his knockdowns and their prevention; `ATT`: the kill attempts he lived
+    through with a prot ahead (None: not read)."""
+    from common import CAST_R, PUSHFLAG_GAP_S
+    from forensics import can_self
+    F, m, M = E.F, E.m, E.M
+    En, A_ = m.energy(), aimed(E)
+    usual = usual_wait()
+    is_intr = lambda sd: intr_kind(sd) is not None
+    kd_skill = lambda sd: "Knockdown" in (sd.get("causes") or [])
+    _deaths, stopped, pushers = _slow_ctx(E)
+    mates, foes = F.players(tm), F.players(3 - tm)
+    acts = collections.defaultdict(list)           # enemy player -> the seconds he hit the runner or began a skill on him, on this run
+    for u, b, tg, _n in E.dm:
+        if tg == a and t0 <= u <= t1: acts[b].append(u)
+    for c in A_.get(a, ()):
+        if c[0] in foes and t0 <= c[2] <= t1: acts[c[0]].append(c[2])
+    for b in acts: acts[b].sort()
+    def on_since(b, t):
+        """Since when enemy player b has been on the runner at t: the first of his hits and skills on him with no break longer than PUSHFLAG_GAP_S
+        up to t (the push record's own break); None where he landed nothing on him in that long before t."""
+        first = None
+        for u in reversed([u for u in acts.get(b, ()) if u < t - 1e-6]):
+            if (first if first is not None else t) - u > PUSHFLAG_GAP_S: break
+            first = u
+        return first
+    # the stretches he was slowed: Cripple and the slowing hexes, from the effects record
+    slow = []
+    for e in m.o.get("effects") or []:
+        if e[5] != a or e[0] is None: continue
+        s_, e_ = e[0] / 10, (e[1] / 10 if e[1] is not None else None)
+        if e[2] == "c" and e[7] == "crippled": what, fam, frac = "Crippled", "conditions", CRIPPLE_SLOW
+        elif e[2] == "h" and e[3] and _slows(tname(F, e[3])): what, fam, frac = tname(F, e[3]), "hexes", _slow_of(F.sdata(e[3]))
+        else: continue
+        if not (t0 <= s_ <= t1): continue          # begun on the run (one he took the flag up with is not this run's)
+        slow.append((s_, min(e_ if e_ is not None else t1, t1), e_, what, fam, frac, e[4], tname(F, e[3]) if e[3] else None))
+    slow.sort(key=lambda x: x[0])
+    # 1. skills begun on him by the other team: the interrupt chance, and the mirror
+    for c in A_.get(a, ()):
+        by, sid, cs, ce, how = c
+        if by not in foes or not (t0 <= cs <= t1): continue
+        sd = F.sdata(sid); name = tname(F, sid)
+        what = "snare" if name in worth("flag") else "knockdown" if kd_skill(sd) else "spell" if name in worth("defensive") and "Spell" in (sd.get("type") or "") else None
+        if what not in whats: what = None
+        if how == "interrupted":
+            w = stopped.get((by, cs))
+            if w is not None and w[0] in mates: row(ce if ce is not None else cs, "good", "interrupted", skill=name, of=m.roles[by], by=[F.name(w[0]) + " " + w[1]], self=w[0] == a, what=what)
+            continue
+        if what is None or how != "finished": continue
+        kd = next((k for k in F.kds_on(a, cs, ce + .6) if k[1] == by), None) if what == "knockdown" else None
+        sl = next((x for x in slow if x[6] == by and cs <= x[0] <= ce + 1.5 and (x[7] == name or x[3] == name)), None) if what == "snare" else None
+        came = what == "spell" or kd is not None or sl is not None
+        cost = KD_S if kd is not None else round((sl[1] - sl[0]) * sl[5], 1) if sl is not None and sl[5] is not None else 0 if what == "spell" else None
+        if what == "snare" and came: row(sl[0], "their good", "snare landed", skill=name, by=[F.name(by)], cost_s=cost)
+        if what == "knockdown" and came: row(kd[0], "their good", "knockdown landed", skill=name, by=[F.name(by)], cost_s=cost)
+        took, u = ce - cs, cs + REACT_S
+        ready = [(f, F.name(f) + " " + F.sname(i)) for f in mates for i, sd_i in _role_skills(F, f, is_intr)
+                 if can_stop(sd_i, sd) and took + 1e-6 >= REACT_S + intr_time(sd_i) and (F.dist(f, by, u) or 1e9) <= intr_range(F, f, sd_i, u)
+                 and _ready(F, f, i, sd_i, u) and not F.in_aftercast(f, u) and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]
+        tried = [r for r in E.ia if r[2] == by and r[1] in mates and cs - .5 <= r[0] <= ce and not r[3]]
+        if not came or not (ready or tried): continue
+        who_ = [(r[1], F.name(r[1]) + " " + F.sname(r[5])) for r in tried] or ready
+        row(cs, "count" if what == "spell" else "fault", "not interrupted", what=what, skill=name, of=m.roles[by], by=[n_ for _f, n_ in who_][:4], self=any(f == a for f, _n in who_),
+            cost_s=cost, **({"tried": [r[4] for r in tried]} if tried else {}))
+    for i in m.o.get("interrupts") or []:           # the mirror: interrupts landed on him; and his own on a player pushing him (R-922: Rapid Fire)
+        if i[0] is None or not (t0 <= i[0] / 10 <= t1): continue
+        if i[3] == a and i[1] in foes: row(i[0] / 10, "their good", "interrupt landed", skill=tname(F, i[4]) if i[4] else None, by=[F.name(i[1]) + (" " + F.sname(i[2]) if i[2] else "")])
+        elif i[1] == a and i[3] in foes and i[5] != a and (i[3] in pushers.get(a, ()) or on_since(i[3], i[0] / 10) is not None):
+            row(i[0] / 10, "good", "interrupted", skill=tname(F, i[4]) if i[4] else None, of=m.roles[i[3]], by=[F.name(a) + (" " + F.sname(i[2]) if i[2] else "")], self=True, what="pusher")
+    # 2. every stretch he was slowed: who took it off, who could have, and when
+    ends = collections.defaultdict(list)           # when each condition or hex on him ended, to tell which one a removal took (R-922)
+    for e in m.o.get("effects") or []:
+        if e[5] == a and e[1] is not None and e[2] in "ch": ends[e[2]].append((e[1] / 10, e[7] if e[2] == "c" else tname(F, e[3]) if e[3] else None))
+    for s_, e_, raw_end, what, fam, frac, src, skill in slow:
+        rem = []                                   # removals of this kind cast on him while it was on: (start, end, caster, skill id, took this one, what else it took)
+        for h in mates:
+            for c in F._by_agent.get(h, ()):
+                if c[1] is None or c[4] != "finished" or c[3] is None or not F.cast_on(c, a) or not (s_ <= c[3] <= e_ + .3) or not _takes(F, c[1], fam)[0]: continue
+                this = raw_end is not None and abs(c[3] - raw_end) <= .3
+                other = sorted({n_ for u, n_ in ends["c" if fam == "conditions" else "h"] if abs(u - c[3]) <= .3 and n_ and n_ != ("crippled" if fam == "conditions" else what) and n_ != "attack"})
+                rem.append((c[2], c[3], h, c[1], this, other))
+        rem.sort()
+        took_it = next((r for r in rem if r[4]), None)
+        stop = took_it[0] if took_it else e_       # a chance is a moment before the removal that took it was begun, or before it ran out
+        ch = []
+        for h in mates:
+            sk = [(sid, F.sdata(sid)) for sid in (m.A[h].get("bar") or []) if sid and _takes(F, sid, fam)[0] and (h == a or not _takes(F, sid, fam)[1]) and (h != a or can_self(F.sdata(sid)))]
+            if not sk: continue
+            x = _first_free(E, h, a, sk, s_ + REACT_S, stop - .05, e_)
+            if x is None: continue
+            mine = next((r for r in rem if r[2] == h and r[0] >= x[0] - 1e-6), None)       # his own removal after that moment, whatever it took
+            if mine is not None and not mine[4] and mine[5]: continue      # R-922 (c): he cast a removal and the record shows it took another condition: nothing he could do
+            upto = mine[0] if mine else stop
+            then = [[F.sname(c[1]), F.name(c[5]) if c[5] in m.PL else None] for c in F._by_agent.get(h, ()) if c[1] is not None and x[0] <= c[2] < upto - 1e-6 and not F.cast_on(c, a)]
+            cut = [c for c in F._by_agent.get(h, ()) if c[1] is not None and c[4] == "interrupted" and x[0] <= c[2] <= e_ and F.cast_on(c, a) and _takes(F, c[1], fam)[0]]     # he began a removal for it on him and it was interrupted: said with the chance (what happened, as a resurrection stopped is; the fault's side is not changed by it)
+            ch.append({"by": F.name(h), "id": h, "skills": x[1], "at": round(x[0] - s_, 1), "then": then, "after_s": round(e_ - x[0], 1),
+                       **({"stopped": [[F.sname(c[1]), round(c[2] - s_, 1), (lambda w: (F.name(w[0]) + " " + w[1]) if w else None)(stopped.get((h, c[2])))] for c in cut]} if cut else {}),
+                       **({"own_removal": [F.sname(mine[3]), round(mine[0] - s_, 1), "took it" if mine[4] else ("took " + ", ".join(mine[5])) if mine[5] else "took nothing the record shows"]} if mine else {}),
+                       **({"self": True} if h == a else {})})
+        cost = None if frac is None else round((e_ - s_) * frac, 1)
+        wait = round(took_it[1] - s_ - min(c_["at"] for c_ in ch), 1) if took_it is not None and ch else None
+        slower = None if wait is None else round((wait / usual - 1) * 100)             # R-941: how much slower than the usual removal, in per cent
+        late = slower is not None and wait > LATE_REMOVAL * usual
+        row(s_, "fault" if ch and (took_it is None or late) else "context", "slowed", what=what, skill=skill, by=[F.name(src)] if src in m.PL else ["an archer"] if what == "Crippled" and skill == "Pin Down" else [],
+            archer=bool(what == "Crippled" and skill == "Pin Down" and src not in m.PL), s=round(e_ - s_, 1), ran_out=took_it is None,
+            removed=None if took_it is None else {"by": F.name(took_it[2]), "skill": F.sname(took_it[3]), "at": round(took_it[1] - s_, 1)},
+            others=[{"by": F.name(r[2]), "skill": F.sname(r[3]), "at": round(r[1] - s_, 1), "took": r[5]} for r in rem if not r[4]],
+            chances=ch, cost_s=cost, after_s=max((c_["after_s"] for c_ in ch), default=0), wait_s=wait, slower_pct=slower, late=late)
+        if took_it is not None and not ch: row(took_it[1], "good", "removed", what=what, by=[F.name(took_it[2]) + " " + F.sname(took_it[3])], s=round(took_it[1] - s_, 1))
+    if kds:
+        # 3. every knockdown on him: could a prevention have been on him?
+        for k, src, kname in F.kds_on(a, t0, t1):
+            c = next((x for x in A_.get(a, ()) if x[0] == src and x[3] is not None and x[2] <= k <= x[3] + .6 and kd_skill(F.sdata(x[1]))), None)
+            pu = on_since(src, c[2] if c else k) if src in foes else None      # since when the player who knocked him down had been on him
+            start = min([x for x in (c[2] if c else None, pu) if x is not None], default=None)
+            ch, far = [], []
+            if start is not None:
+                for h in mates:
+                    sk = [(sid, F.sdata(sid)) for sid in (m.A[h].get("bar") or []) if sid and tname(F, sid) in group(3)
+                          and ((h == a and (tag_of(F, sid)["on"].get("stops disables") == "self" or can_self(F.sdata(sid)))) or (h != a and tag_of(F, sid)["on"].get("stops disables") != "self"))]
+                    if not sk or not F.alive(h, k): continue
+                    best, reach = None, h == a
+                    for sid, sd in sk:
+                        rk, _usual = _rank_of(E, h, sd)
+                        if rk is None: continue
+                        lo = max(start + REACT_S, k - _rule_val(sd, "Duration", rk) + cast_s(sd))      # cast no earlier than would still hold at the knockdown
+                        u = lo
+                        while u <= k - cast_s(sd) + 1e-6:
+                            reach = reach or (F.dist(h, a, u) or 1e9) <= CAST_R
+                            u += .5
+                        x = _first_free(E, h, a, [(sid, sd)], lo, k - cast_s(sd), k)
+                        if x is not None and (best is None or x[0] < best[0]): best = x
+                    if best is not None: ch.append({"by": F.name(h), "id": h, "skills": best[1], "at": round(best[0] - k, 1), **({"self": True} if h == a else {})})
+                    elif not reach: far.append(F.name(h))
+            row(k, "fault" if ch else "context", "knocked down", skill=kname, by=[F.name(src)] if src in m.PL else [], instant=start is None, chances=ch, out_of_reach=far, cost_s=KD_S)
+            if c is None and src in foes: row(k, "their good", "knockdown landed", skill=kname, by=[F.name(src)], cost_s=KD_S)
+        for c in A_.get(a, ()):                         # a knockdown skill that finished on him with a prevention on him, and no knockdown
+            by, sid, cs, ce, how = c
+            if by not in foes or how != "finished" or not (t0 <= cs <= t1) or not kd_skill(F.sdata(sid)) or F.kds_on(a, cs, ce + .6): continue
+            up = next((x for x in _fx(E).get(a, ()) if x[2] in group(3) and x[0] <= ce <= x[1]), None)
+            if up is not None: row(ce, "good", "prevented", skill=tname(F, sid), of=m.roles[by], by=[(F.name(up[3]) + " " if up[3] in m.PL else "") + up[2]])
+    if ATT is not None:
+        # 4. a prot ahead of a burst on him (the kill attempts he lived through)
+        for r in ATT or ():
+            if r["id"] != a or r["tm"] == tm or not (t0 <= r["t"] <= t1) or r["killed"]: continue
+            pr = [n_.replace(" PvP", "") for n_ in r["prots_up"]] + [n_.replace(" PvP", "") for n_, d_, o_ in r["prots_cast"] if o_ == "finished" and d_ <= CHANCE_S]
+            if pr: row(r["t"], "good", "prot ahead", skills=sorted(set(pr)), by=sorted(set(r.get("prots_by") or [])), dmg=r["dmg"])
+
+
+def flag_saves(E, ATT=None):
+    """Saving a flag run (round 2, the specification's 3.1; R-910, R-922): for every carry of a flag that is a run (`Moments.flag_lives`: SERIOUS_CARRY_S or
+    longer, from the pickup to the capture or the put-down), what was done to slow its runner and what his team and he did about it, each a row at its
+    second. The unit is seconds of flag time (`cost_s`), never a kill. A record beside the plays: no play reads it.
+
+    `side` says whose entry a row is: "fault", "count" and "good" are the runner's team's; "their good" is the other team's (R-912: each team's own
+    entry); "context" is neither. A "count" is a thing the runner's team had ready and did not do that is counted and is no fault (R-942). The kinds:
+      not interrupted   a skill begun on the runner that landed, with an interrupt of his team ready, in range and with time to react (Rule 1; the test
+                        of a spike skill's chance, `attempts`): `what` is "snare" (the list of snares on our runner, R-727; a player's Pin Down is on it,
+                        R-922), "knockdown" (a skill that knocks down), or "spell" (a spell on the lists of skills worth interrupting: Energy Surge).
+                        `by` names every interrupt that could have stopped it; `self` where the runner's own is among them (R-922: his fault);
+                        `tried` where one was thrown and missed. A snare or a knockdown not interrupted is a fault (R-942), and only where the Cripple, the
+                        hex or the knockdown came of it; `cost_s` is the whole of what it let through. A spell is a count, not a fault (R-942: "the
+                        snares/kds are runner's fault, but the other should be a count").
+      interrupted       good: a skill aimed at the runner was interrupted, or the runner himself stopped a skill of a player who is on him (Rapid Fire:
+                        one the push record has on him, `Moments.flag_pushes`, its backline monks left out, or who landed something on him in the
+                        PUSHFLAG_GAP_S before).
+      slowed            every stretch he was Crippled or under a slowing hex (the effects record names the skill and the caster; a Cripple whose
+                        caster is no player is an archer's Pin Down, R-909: no interrupt chance, read from the outcome). `removed`: the removal of
+                        group 2 that took it off, and how long after it began. `others`: removals cast on him meanwhile that took something else,
+                        where the record shows what (R-922: no fault of that monk's). `chances`: each team mate, and the runner himself, who had a
+                        removal for it ready and was free to cast it (`_free_to`), with the first moment (`at`, seconds from the start), what he
+                        cast for somebody else between that moment and the removal (`then`), and how long the runner stayed slowed after it
+                        (`after_s`). A fault where a chance was there and no removal took it (it ran its length, or the run ended with it on him).
+                        Where a removal did take it after a chance, the row holds `wait_s`, the seconds from the first chance to the removal
+                        landing, and `slower_pct`, how much slower that is than the usual wait in per cent (`usual_wait()`: 2.1 s; under nought,
+                        quicker). It is late, and a fault (`late`; R-922: "a removal that was ready and came late is a fault"), where it is more
+                        than 50% slower than usual (R-941: "50% slower than the usual removal is late (e.g. in this case it would be 3.15s and we can
+                        say fault that removal is 50%, 86%, etc. slower than usual removal)"); else context. `cost_s`: the flag time the stretch cost
+                        at his speed.
+      removed           good: a Cripple or slowing hex taken off with nobody free to do it sooner.
+      knocked down      every knockdown on him: `chances`, each team mate (and he himself) with a prevention of group 3 ready, in reach and free to
+                        cast it so that it would still have been on him at the knockdown, from when a pusher who carries a knockdown is on him
+                        (his hits and skills on him with no break of PUSHFLAG_GAP_S) or from the knockdown skill's cast, whichever is earlier; `out_of_reach`, the carriers who never came
+                        in reach in those seconds (R-922: no fault for the cast; where he could have stood is round 3's, R-923); `instant`, a
+                        knockdown with no cast and no pusher on him ("Coward!"): no chance is read. `cost_s` its length.
+      prevented         good: a knockdown skill finished on him with a prevention of group 3 on him, and he stayed up.
+      prot ahead        good: a kill attempt on him that he lived through with a prot on him at its first big hit or landed in the seconds a chance
+                        is looked for (Guardian, Aura of Faith).
+      snare landed, knockdown landed, interrupt landed    their good: the other team's entry for the same events.
+    `died`: the runner died within SAVE_DEATH_S of the row (a death fed by the chance)."""
+    from common import CAST_R, SERIOUS_CARRY_S, PUSHFLAG_GAP_S
+    from forensics import can_self
+    F, m, M = E.F, E.m, E.M
+    out = []
+    deaths = _slow_ctx(E)[0]
+    for L in M.flag_lives():
+        tm = L["team"]
+        if tm not in (1, 2): continue
+        for a, p0, p1 in L["carries"]:
+            t0, t1 = max(p0, 0), (p1 if p1 is not None else L["end"] if L["end"] is not None else M.T)
+            if t1 - max(p0, 0) < SERIOUS_CARRY_S or t1 <= 0: continue
+            run = [round(t0, 1), round(t1, 1)]
+            def row(t, side, kind, **kw):
+                out.append({"t": round(t, 1), "tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "id": a, "who": m.roles[a], "run": run, "side": side, "kind": kind,
+                            "died": any(t <= d <= t + SAVE_DEATH_S for d in deaths.get(a, ())), **kw})
+            _slow_rows(E, a, tm, t0, t1, row, ATT if ATT is not None else ())
+    return sorted(out, key=lambda r: (r["t"], r["kind"]))
+
+
+ESCAPE_ANSWERS = ("collapsed on", "met by a full collapse")     # the answers of a split's own play that are a collapse on it (`jobs.split_plays`, R-428, R-429, R-508)
+
+
+def escapes(E, P):
+    """Escapes from a collapse (round 2, the specification's 3.4; R-909): for each player of a split, over the play in which his split is collapsed on (the
+    split's own play among the plays `P` whose answer is "collapsed on" or "met by a full collapse": from the collapse being told to the end of that
+    stretch of the split, ENGINE_NOTES 13), what was done to slow him and what his team and he did about it. `flag_saves`' reading on a new unit
+    (`_slow_rows`), its rows and their `side` the same, without the knockdowns and the prot ahead:
+      not interrupted   (a) a snare begun on him that landed, with an interrupt of his team ready, in range and in time. A fault.
+      slowed            (b) every stretch he was Crippled or under a slowing hex, with the removal that took it, each team mate (and he) who had a
+                        removal ready and was free, and how late it came (R-941's form). (c) `archer`: Crippled by an archer's Pin Down while leaving
+                        (the caster no player): said from the outcome, no interrupt chance and no dodge (R-909).
+      interrupted, removed                       good: the split's team's.
+      snare landed, interrupt landed             their good: the defenders' entry for the same events (each team's own, R-912).
+    `cost_s`: the seconds of his escape a stretch cost at his speed. `died`: he died within SAVE_DEATH_S of the row (a death fed by it). Each row names
+    its play (`play`), the collapse's span (`collapse`), whether the whole team turned on it (`full`), who came (`came`: the defenders' play of the same
+    stretch) and the split's players (`split`). A record beside the plays: no play reads it. The plays must be given; a split play whose player the
+    replay cannot name stops the reading (R-460)."""
+    if P is None: raise ValueError("escapes: the plays are needed (the split plays that are collapsed on), R-460")
+    m, M = E.m, E.M
+    deaths = _slow_ctx(E)[0]
+    out, seen = [], set()
+    for p in P:
+        if p.get("play") != "split" or p.get("side") != "attacker" or p.get("answer") not in ESCAPE_ANSWERS: continue
+        tm, t0, t1 = p["tm"], p["t0"], min(p["t1"], M.T)
+        ids = []
+        for r_ in p["who"]:
+            if (m.tag[tm], r_) not in E.agent: raise KeyError(f"escapes: {m.tag[tm]}'s {r_!r} of the split play at {t0} s is no player of the replay (R-460)")
+            ids.append(E.agent[(m.tag[tm], r_)])
+        d_ = next((q for q in P if q.get("play") == "split" and q.get("side") == "defender" and q["tm"] == 3 - tm and q["t0"] == p["t0"] and q.get("call") in ("collapse", "full collapse")), None)
+        for a in ids:
+            def row(t, side, kind, **kw):
+                if (a, round(t, 1), kind, kw.get("skill")) in seen: return        # two stretches of one split overlap by the seconds a play runs on after its phase
+                seen.add((a, round(t, 1), kind, kw.get("skill")))
+                out.append({"t": round(t, 1), "tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "id": a, "who": m.roles[a], "play": p.get("id"), "collapse": [t0, t1],
+                            "full": p["answer"] == "met by a full collapse", "came": list(d_["who"]) if d_ is not None else [], "split": list(p["who"]), "side": side, "kind": kind,
+                            "died": any(t <= d <= t + SAVE_DEATH_S for d in deaths.get(a, ())), **kw})
+            _slow_rows(E, a, tm, t0, t1, row, None, kds=False, whats=("snare",))
+    return sorted(out, key=lambda r: (r["t"], r["kind"]))
+
+
+def say_escape(r):
+    """One row of `escapes` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    return say_save(r).replace(" (the runner)", " (himself)")
+
+
+NPC_KINDS = {"archer": "archer", "knight": "knight", "bodyguard": "Bodyguard", "guild_lord": "Guild Lord", "footman": "footman"}
+
+
+def _npc_on(E):
+    """Every hit of an NPC on a player of the other team, in the replay's damage rows: [(second, NPC agent, player, amount)], built once."""
+    if getattr(E, "_npcon", None) is None:
+        m, pl, L = E.m, set(E.m.PL), []
+        for r in m.o["ev"]:
+            if r[0] is None or r[1] != "dm" or not isinstance(r[2], int) or not isinstance(r[3], int) or max(r[2], r[3]) >= len(m.A) or r[2] in pl or r[3] not in pl: continue
+            n = r[5] if len(r) > 5 and isinstance(r[5], (int, float)) else 0
+            if n > 0 and m.A[r[2]].get("npc") and m.A[r[2]].get("team") not in (None, m.team(r[3])): L.append((r[0] / 10, r[2], r[3], n))
+        E._npcon = sorted(L)
+    return E._npcon
+
+
+def split_targets(E, P, ATT):
+    """Target choice on the split (round 2, the specification's 3.4; R-909, R-702, R-709): one row for each play of a split, the split's own
+    (`side` "attacker") and its defenders' ("defender"), over the play. A record beside the plays: no play reads it.
+      attempts   each kill attempt the play's players' team made on an enemy player the play met, inside the play, against the play's job
+                 (`objective`, attempt by attempt in place of over the play): `on` the target, `line` ("backline monk", "frontline", "midline"),
+                 `killed`, `i` its place in the attempts record, and `right`: on a job to kill, was he a backline monk (R-702: "killing, monks over
+                 warriors"; `dmg_on_front`'s reading); on a job to hold or survive there is no kill to choose and `right` is None, as it is where the
+                 job gives no right target (NPCs to take, the main fight to gain at). `wrong`: the attempts on a job to kill whose target stood in
+                 their frontline while a backline monk of theirs was among the enemy the play met (the catalogue's "frontline over monks when trying
+                 to kill"); an attempt on their midline is neither right nor wrong by the ruling.
+      npcs       the split's own play alone: every enemy NPC its players damaged inside the play, in the order the damage went in (`first`), by kind
+                 (archer, knight, Bodyguard, Guild Lord, footman, or "no kind" where gvg.report gives none), with the damage (hits and degen; the
+                 Guild Lord's is gvg.report's own Lord record, R-632), who dealt it and the NPC's death (`died`, the second, where it fell inside
+                 the play). No verdict on the order (the specification: none until he rules one).
+      npc_taken  the split's own play on a job to hold, survive or keep defenders busy (`objective` "defence": not to take NPCs): the damage their
+                 NPCs did to its players inside the play, by kind and by player, and `deaths`: each of those players who died inside the play with
+                 NPC damage on him in the SAVE_DEATH_S before (the amount, and the share of all hits on him in those seconds). `fault` where it fed
+                 a death (the specification's 3.4).
+    The plays and the attempts must be given (R-460)."""
+    if P is None or ATT is None: raise ValueError("split_targets: the plays and the kill attempts are needed, R-460")
+    m, M = E.m, E.M
+    deaths = _slow_ctx(E)[0]
+    line = lambda b: "backline monk" if b in E.monk else "frontline" if E.line(m, b) == "frontline" else "midline"
+    kind_of = lambda z: NPC_KINDS.get(m.A[z].get("npc"), "no kind")
+    out = []
+    for p in P:
+        if p.get("play") != "split" or p.get("side") not in ("attacker", "defender"): continue
+        x = E.players(p)
+        if x is None: continue                             # shorter than EXEC_MIN_S: no execution is read on it
+        X, Y, t0, t1 = x
+        Xs, Ys, tm, obj = set(X), set(Y), p["tm"], objective(p)
+        monk_met = any(b in E.monk for b in Ys)
+        att = []
+        for i, r in enumerate(ATT):
+            if r["tm"] != tm or r["id"] not in Ys or not (t0 <= r["t"] <= t1): continue
+            ln = line(r["id"])
+            att.append({"t": r["t"], "i": i, "on": r["target"], "line": ln, "killed": bool(r["killed"]), "right": (ln == "backline monk") if obj == "offence" else None,
+                        "wrong": obj == "offence" and ln == "frontline" and monk_met})
+        row = {"play": p.get("id"), "t": [t0, t1], "tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "side": p["side"], "job": p["job"], "objective": obj, "who": list(p.get("who") or ()),
+               "monk_met": monk_met, "attempts": att}
+        if p["side"] == "attacker":
+            N = {}
+            def add(u, a, z, n):
+                if a not in Xs or not (t0 <= u <= t1): return
+                g = N.setdefault(z, {"kind": kind_of(z), "first": round(u, 1), "last": round(u, 1), "dmg": 0, "by": collections.Counter()})
+                g["first"], g["last"] = min(g["first"], round(u, 1)), max(g["last"], round(u, 1)); g["dmg"] += n; g["by"][m.roles[a]] += n
+            lords = {z for z, ag in enumerate(m.A) if ag.get("npc") == "guild_lord" and ag.get("team") == 3 - tm}
+            for u, a, z, n in E._cut(E.dm_npc, t0, t1) + E._cut(E.dg_npc, t0, t1):
+                if z not in lords: add(u, a, z, n)
+            lz = min(lords) if lords else "lord"
+            for u, a, v in M.lord_record().hits(3 - tm):
+                if v and a in Xs and t0 <= u <= t1:
+                    g = N.setdefault(lz, {"kind": "Guild Lord", "first": round(u, 1), "last": round(u, 1), "dmg": 0, "by": collections.Counter()})
+                    g["first"], g["last"] = min(g["first"], round(u, 1)), max(g["last"], round(u, 1)); g["dmg"] += v; g["by"][m.roles[a]] += v
+            row["npcs"] = [{"kind": g["kind"], "id": z, "first": g["first"], "last": g["last"], "dmg": round(g["dmg"]), "by": [r_ for r_, _n in g["by"].most_common()],
+                            "died": (lambda td: round(td, 1) if td is not None and t0 <= td <= t1 else None)(M.st.npc_dead.get(z))} for z, g in sorted(N.items(), key=lambda kv: (kv[1]["first"], str(kv[0])))]
+            if obj == "defence":
+                by_kind, on, fed = collections.Counter(), collections.Counter(), []
+                for u, z, a, n in _npc_on(E):
+                    if a in Xs and t0 <= u <= t1: by_kind[kind_of(z)] += n; on[a] += n
+                for a in X:
+                    for td in deaths.get(a, ()):
+                        if not (t0 <= td <= t1): continue
+                        nd = sum(n for u, z, b, n in _npc_on(E) if b == a and td - SAVE_DEATH_S <= u <= td)
+                        if nd <= 0: continue
+                        pd = sum(n for u, b, tg, n in E._cut(E.dm, td - SAVE_DEATH_S, td) if tg == a)
+                        fed.append({"who": m.roles[a], "id": a, "t": round(td, 1), "npc_dmg": round(nd), "share": round(nd / (nd + pd), 2)})
+                row["npc_taken"] = {"dmg": round(sum(by_kind.values())), "by_kind": {k: round(v) for k, v in sorted(by_kind.items())}, "on": [{"who": m.roles[a], "id": a, "dmg": round(n)} for a, n in on.most_common()],
+                                    "deaths": fed, "fault": bool(fed)}
+        out.append(row)
+    return sorted(out, key=lambda r: (r["t"][0], r["tm"], r["side"]))
+
+
+def say_targets(r):
+    """One row of `split_targets` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    s = f"{clk(r['t'][0])} to {clk(r['t'][1])} {r['team']} ({'the split' if r['side'] == 'attacker' else 'defending the split'}: {', '.join(r['who']) or 'nobody named'}). Job: {r['job']}"
+    s += {"offence": " (to kill: a backline monk is the right target).", "defence": " (to hold: no kill to choose).", None: " (the job gives no right target)."}[r["objective"]]
+    if r["attempts"]:
+        s += " Kill attempts: " + "; ".join(f"{clk(a['t'])} on {r['foe']}'s {a['on']} ({a['line']}" + (", right" if a["right"] else ", the frontline with a monk of theirs there: wrong" if a["wrong"] else "") + (", killed)" if a["killed"] else ")") for a in r["attempts"]) + "."
+    else: s += " No kill attempt."
+    if r.get("npcs"): s += " NPCs, in the order the damage went in: " + "; ".join(f"{n['kind']} from {clk(n['first'])}, {n['dmg']} by {', '.join(n['by'])}" + (f", dead at {clk(n['died'])}" if n["died"] is not None else "") for n in r["npcs"]) + "."
+    g = r.get("npc_taken")
+    if g and g["dmg"]:
+        s += f" NPC damage taken against the job: {g['dmg']} (" + ", ".join(f"{k} {v}" for k, v in g["by_kind"].items()) + "), on " + ", ".join(f"{o['who']} {o['dmg']}" for o in g["on"]) + "."
+        for d in g["deaths"]: s += f" Fault: it fed {d['who']}'s death at {clk(d['t'])}: {d['npc_dmg']} from NPCs in the 10 s before, {round(d['share'] * 100)}% of the hits on him."
+    return s
+
+
+def _push_spans(E, P):
+    """Every span a runner is pushed over, [(the runner, from, to, the push records inside)]: the play "flagger pushed" among the plays `P`, which runs to
+    the end of that flag and holds every push record on it (`Moments.flag_pushes`); a push record no play took is its own span. A play that holds no
+    record stops the reading (R-460)."""
+    m = E.m
+    pushes = collections.defaultdict(list)                 # flagger -> the push records on him
+    for r in E.M.flag_pushes(): pushes[r["flagger"]].append(r)
+    spans, taken = [], set()
+    for q in P or ():
+        if q.get("play") != "flagger pushed": continue
+        a = next((b for b in pushes if m.team(b) == q["tm"] and m.roles[b] == q["who"][0]), None)
+        rs = [r for r in pushes.get(a, ()) if id(r) not in taken and q["t0"] - 1 <= r["t"] <= q["t1"] + 2]
+        if not rs: raise ValueError(f"runner_pushed: the play of {q['who'][0]} pushed at {q['t0']} s holds no push record (R-460)")
+        taken |= {id(r) for r in rs}
+        spans.append((a, min(q["t0"], rs[0]["t"]), max(q["t1"], max(r["t1"] for r in rs)), rs))
+    spans += [(a, r["t"], r["t1"], [r]) for a, rows in pushes.items() for r in rows if id(r) not in taken]
+    return sorted(spans, key=lambda x: (x[1], x[0]))
+
+
+def _pushers(E, a, t0, t1, rs):
+    """Who is pushing runner a over the span t0 to t1 with the push records rs: (stretch, acts_by, pushing), `pushing(u)` the enemy players pushing him at
+    second u: those a push record names at that second (its backline monks left out), and any enemy but a backline monk who hit him or began a skill on
+    him in the PUSHFLAG_GAP_S before (read on a grid of half a second)."""
+    from common import PUSHFLAG_GAP_S
+    m, F = E.m, E.F
+    foes = set(F.players(3 - m.team(a)))
+    stretch = [(r["t"], r["t1"], [b for b in r["ids"] if b not in E.monk] or list(r["ids"])) for r in rs]
+    acts_by = collections.defaultdict(list)       # each enemy's hits and skills begun on the runner
+    for u, b, tg_, _n in E.dm:
+        if tg_ == a and b in foes and t0 - PUSHFLAG_GAP_S <= u <= t1: acts_by[b].append(u)
+    for c in aimed(E).get(a, ()):
+        if c[0] in foes and t0 - PUSHFLAG_GAP_S <= c[2] <= t1: acts_by[c[0]].append(c[2])
+    _pa = {}
+    def pushing(u):                                # who is pushing him at u
+        k = round(u * 2)
+        if k not in _pa:
+            _pa[k] = sorted({b for s_, e_, I in stretch if s_ <= u <= e_ for b in I} | {b for b, L in acts_by.items() if b not in E.monk and any(u - PUSHFLAG_GAP_S <= v <= u for v in L)})
+        return _pa[k]
+    return stretch, acts_by, pushing
+
+
+SNARE_KINDS = ("snare unused", "snare used")
+
+
+def snare_chances(E, P):
+    """A snare ready and unused (round 2, step 13a; the specification's 3.7; R-916, R-991): the mirror of `flag_saves` and of `escapes`, read for the team
+    that holds the snare. A record beside the plays: no play reads it. Two units (`unit`):
+      push       a player pushing the other team's runner (`_push_spans`, `_pushers`: the spans and the pushers `runner_pushed` reads), over the push;
+      collapse   a defender who came to a collapse on a split (the defenders' play of the same stretch as `escapes` reads; where the plays name none,
+                 any player of the defending team), over the collapse, for each player of the split.
+    One row for each holder, snare and target over the span, where he had a chance or used it. The snares are round 2's list 7 (`group(7)`: tagged as
+    slowing a foe, the catalogue's not-snares left out, less those whose chance the record cannot tell; the conditions of `group_when` are tested). A
+    chance is a stretch of the span in which the target is alive and not slowed already (not Crippled, under no slowing hex), the holder is pushing him
+    (a push) or came to the collapse, the target is in the skill's reach (`intr_range`: a bow's range, melee reach, cast range, half of it for a skill of
+    half range), and the holder could use it: a spell or signet by `_free_to` (the monk's test: ready, hands free, energy, not barred, not under
+    pressure), an attack or a stance by its recharge, his hands, his energy, and for an attack not Blinded. A stretch counts where it stood REACT_S or
+    longer or he used it.
+      snare unused   he had the chance and began no snare of that kind on the target in the whole span. `chances`: [second, how long it stood]; `open_s`
+                     their sum; `elsewhere`: he used the skill on another player in a chance (then no fault). A fault where the target got away (`away`:
+                     the runner's flag was captured and he did not die on the push; the split player did not die within SAVE_DEATH_S of the collapse);
+                     context where he did not.
+      snare used     good: he began it on the target. `uses`: [second, seconds after his chance began or None, landed, the seconds it cost the target at
+                     his speed]; landed is None where the effects record names no slow of his and holds a condition of no kind and no caster on the
+                     target then (Caltrops' Cripple: not recorded, never read as a miss); a stance or enchantment on himself (Harrier's Grasp) has
+                     landed where a Cripple of his began on the target while it was on him. `landed`, `cost_s` their sums; `chances` the stretches he
+                     left besides (a figure, no fault).
+    No cut-off of its own (R-465): the spans, the pushers, the reach and the tests are those of the readings it mirrors. A snare `flag_saves` and
+    `escapes` tell as "snare landed" is the same event from the runner's side."""
+    if P is None: raise ValueError("snare_chances: the plays are needed (the pushes and the collapses), R-460")
+    from common import CAST_R, FIGHT_CLOSE
+    F, m, M = E.F, E.m, E.M
+    F.casts()
+    En, A_, out = m.energy(), aimed(E), []
+    deaths = _slow_ctx(E)[0]
+    L7 = group(7)
+    def snares(b):
+        return [(sid, F.sdata(sid), tname(F, sid)) for sid in (m.A[b].get("bar") or []) if sid and tname(F, sid) in L7]
+    def reach(b, sd, name, u):
+        if tag_of_name(name).get("area") == ["self"]: return MELEE_R          # a stance or enchantment on himself that snares by his melee hits (Harrier's Grasp)
+        return intr_range(F, b, sd, u) * (.5 if sd.get("range") == "half" else 1)
+    def tag_of_name(name): return tags()[name]
+    def when_ok(name, b, a, u):
+        w = group_when(7, name)
+        if w is None: return True
+        if w == "moving": return "m" in (_states(m, a, u) or ())
+        if w == "bleeding": return F.has(a, "c", "bleeding", u)
+        if w == "no Water Magic hex": return not any(e[5] == a and e[2] == "h" and e[0] is not None and e[0] / 10 <= u <= (e[1] / 10 if e[1] is not None else M.T) and e[3] and F.sdata(e[3]).get("attr") == "Water Magic" for e in m.o.get("effects") or [])
+        raise ValueError(f"round2_lists.json, group 7: {name!r} has a condition the reading does not know ({w!r})")
+    def can(b, a, sid, sd, name, u, end):
+        ty = sd.get("type") or ""
+        if not F.alive(a, u) or _snare_at(E, a, u) or (F.dist(b, a, u) or 1e9) > reach(b, sd, name, u) or not when_ok(name, b, a, u): return False
+        if "Attack" in ty or tag_of_name(name).get("area") == ["self"]:
+            return F.ready(b, sid, sd, u, hands=True) and not F.in_aftercast(b, u) and not F.barred(b, "skill", u) and not (En.ok and (En.at(b, u) or {}).get("out") == "yes") \
+                and not ("Attack" in ty and F.has(b, "c", "blind", u))
+        return _free_to(E, b, a, sid, sd, u, end + cast_s(sd))
+    def slowed_by(b, a, lo, hi):
+        """The seconds a Cripple or slowing hex that b put on a from lo to hi cost a at his speed; None where none began; "not recorded" where none is
+        named and a condition the effects record gives no kind and no caster began on him then (Caltrops' Cripple is written so: R-460, never read as
+        a miss)."""
+        cost, blank = None, False
+        for e in m.o.get("effects") or []:
+            if e[5] != a or e[0] is None or not (lo - 1e-6 <= e[0] / 10 <= hi + 1e-6): continue
+            if e[2] == "c" and e[7] is None and e[4] is None: blank = True
+            if e[4] != b: continue
+            if e[2] == "c" and e[7] == "crippled": frac = CRIPPLE_SLOW
+            elif e[2] == "h" and e[3] and _slows(tname(F, e[3])): frac = _slow_of(F.sdata(e[3])) or 0
+            else: continue
+            cost = (cost or 0) + ((e[1] / 10 if e[1] is not None else M.T) - e[0] / 10) * frac
+        return ("not recorded" if blank else None) if cost is None else round(cost, 1)
+    def until(b, name, sd, x):
+        """To when a use at x can slow its target: the cast and an arrow's flight; for a stance or enchantment on himself, as long as it is on him."""
+        up = next((f[1] for f in _fx(E).get(b, ()) if f[2] == name and abs(f[0] - x) <= 1), None) if tag_of_name(name).get("area") == ["self"] else None
+        return up if up is not None else x + cast_s(sd) + BOW_LAND_S
+    done = collections.defaultdict(float)                  # (holder, target, skill, unit) -> read up to this second (two stretches of one split overlap)
+    def read(unit, a, tm_a, t0, t1, holders_at, away, extra):
+        """Target a of team tm_a over t0 to t1; `holders_at(u)` the enemy players who are on him at u."""
+        foes = F.players(3 - tm_a)
+        for b in foes:
+            for sid, sd, name in snares(b):
+                lo = max(t0, done[(b, a, sid, unit)])
+                if lo >= t1: continue
+                done[(b, a, sid, unit)] = t1
+                self_ = tag_of_name(name).get("area") == ["self"]
+                used = [u for u in F._use.get((b, sid), ()) if lo <= u <= t1 and b in holders_at(u) and (F.dist(b, a, u) or 1e9) <= FIGHT_CLOSE] if self_ else [c[2] for c in A_.get(a, ()) if c[0] == b and c[1] == sid and lo <= c[2] <= t1]
+                other = [] if self_ else [u for u in F._use.get((b, sid), ()) if lo <= u <= t1 and not any(abs(u - v) < .05 for v in used)]
+                ch, uses, u = [], [], lo
+                while u <= t1 + 1e-6:
+                    if b not in holders_at(u) or not can(b, a, sid, sd, name, u, t1): u += .5; continue
+                    v = u
+                    while v + .5 <= t1 + 1e-6 and b in holders_at(v + .5) and can(b, a, sid, sd, name, v + .5, t1): v += .5
+                    use = next((x for x in used if u - 1e-6 <= x <= v + .5), None)
+                    if use is not None: uses.append([round(use, 1), round(use - u, 1)])
+                    elif v - u >= REACT_S - 1e-6: ch.append([round(u, 1), round(v - u, 1), any(u - 1e-6 <= x <= v + .5 for x in other)])
+                    u = v + .5
+                uses += [[round(x, 1), None] for x in used if not any(abs(x - y[0]) < .06 for y in uses)]      # used with no chance read (out of the reach read, or on a target slowed already)
+                uses.sort()
+                if not uses and not ch: continue
+                for y in uses: y += (lambda c_: [None if c_ == "not recorded" else c_ is not None, None if c_ == "not recorded" else c_])(slowed_by(b, a, y[0], until(b, name, sd, y[0])) or ("not recorded" if self_ else None))      # a Cripple by his melee hits under Harrier's Grasp names no caster the reading can rely on: not recorded, never a miss
+                elsewhere = any(c[2] for c in ch)
+                row = {"t": (uses[0][0] if uses else ch[0][0]), "tm": 3 - tm_a, "team": m.tag[3 - tm_a], "foe": m.tag[tm_a], "id": b, "who": m.roles[b], "unit": unit, "span": [round(t0, 1), round(t1, 1)],
+                       "on": m.roles[a], "on_id": a, "skill": name, "away": away, "died": any(t0 <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ())),
+                       "chances": [c[:2] for c in ch], "open_s": round(sum(c[1] for c in ch), 1), **extra}
+                if uses: row.update(side="good", kind="snare used", uses=uses, landed=sum(1 for y in uses if y[2]), cost_s=round(sum(y[3] or 0 for y in uses), 1))
+                else: row.update(side="fault" if away and not elsewhere else "context", kind="snare unused", elsewhere=elsewhere)
+                out.append(row)
+    # 1. the players pushing a runner
+    lives = [L for L in M.flag_lives() if L["team"] in (1, 2)]
+    for a, t0, t1, rs in _push_spans(E, P):
+        tm = m.team(a)
+        _st, _acts, pushing = _pushers(E, a, t0, t1, rs)
+        L = next((L for L in lives if L["team"] == tm and any(c[0] == a and c[1] <= t1 and (c[2] if c[2] is not None else M.T) >= t0 for c in L["carries"])), None)
+        away = L is not None and L["how"] == "captured" and not any(t0 <= d <= t1 for d in deaths.get(a, ()))
+        read("push", a, tm, t0, min(t1, M.T), pushing, away, {"flag": None if L is None else L["how"]})
+    # 2. the defenders of a collapse, on each player of the split
+    for p in P:
+        if p.get("play") != "split" or p.get("side") != "attacker" or p.get("answer") not in ESCAPE_ANSWERS: continue
+        tm, t0, t1 = p["tm"], p["t0"], min(p["t1"], M.T)
+        d_ = next((q for q in P if q.get("play") == "split" and q.get("side") == "defender" and q["tm"] == 3 - tm and q["t0"] == p["t0"] and q.get("call") in ("collapse", "full collapse")), None)
+        came = set(F.players(3 - tm))
+        if d_ is not None:
+            for r_ in d_["who"]:
+                if (m.tag[3 - tm], r_) not in E.agent: raise KeyError(f"snare_chances: {m.tag[3 - tm]}'s {r_!r} of the collapse at {t0} s is no player of the replay (R-460)")
+            came = {E.agent[(m.tag[3 - tm], r_)] for r_ in d_["who"]}
+        for r_ in p["who"]:
+            if (m.tag[tm], r_) not in E.agent: raise KeyError(f"snare_chances: {m.tag[tm]}'s {r_!r} of the split play at {t0} s is no player of the replay (R-460)")
+            a = E.agent[(m.tag[tm], r_)]
+            away = not any(t0 <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ()))
+            read("collapse", a, tm, t0, t1, lambda u, came=came: came, away, {"play": p.get("id"), "full": p["answer"] == "met by a full collapse", "came_named": d_ is not None})
+    return sorted(out, key=lambda r: (r["t"], r["id"], r["skill"], r["on_id"]))
+
+
+def say_snare(r):
+    """One row of `snare_chances` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    where = f"pushing {r['foe']}'s {r['on']} {clk(r['span'][0])} to {clk(r['span'][1])}" if r["unit"] == "push" else f"at the collapse on {r['foe']}'s {r['on']} {clk(r['span'][0])} to {clk(r['span'][1])}"
+    end = ("His flag went in." if r["away"] else "His flag did not go in." if r["unit"] == "push" else "") if r["unit"] == "push" else ("He got away." if r["away"] else "He died.")
+    head = f"{clk(r['t'])} {r['team']}'s {r['who']}, {r['side']} ({where}): "
+    left = (f"{len(r['chances'])} chance" + ("s" if len(r["chances"]) != 1 else "") + f" ({r['open_s']:g} s in reach and ready, the first at {clk(r['chances'][0][0])})") if r["chances"] else ""
+    if r["kind"] == "snare unused":
+        return head + f"{r['skill']} never used on him: {left}" + ("; he used it on another player in one of them" if r["elsewhere"] else "") + ". " + end
+    return head + f"{r['skill']} used on him " + ", ".join(clk(y[0]) + (f" ({y[1]:g} s after it was ready)" if y[1] is not None else "") + ("" if y[2] else ", not recorded whether it slowed him" if y[2] is None else ", it did not slow him") for y in r["uses"]) \
+        + f": {r['landed']} landed, {r['cost_s']:g} s of his " + ("flag time" if r["unit"] == "push" else "escape") + (f"; besides, {left}" if left else "") + ". " + end
+
+
+def runner_pushed(E, P=None):
+    """The runner pushed, and his speed (round 2, the specification's 3.2; R-910, R-922). A record beside the plays, as `flag_saves` is: no play reads it.
+    Every row holds `t`, `tm`, `team`, `foe`, `id` and `who` (the runner), `side` and `kind`; `side` as in `flag_saves` ("fault", "count", "good" are the
+    runner's team's entry, "context" nobody's). Three kinds:
+      speed      on a run (a carry of SERIOUS_CARRY_S or longer; `run`), one row a skill of group 1 that was ready and not used: his own (`own`) or a boost a
+                 team mate casts on him (`by`: the team's). `unused`: his own, ready and never used on a run longer than its recharge, with `could_s`,
+                 the seconds of flag time its uses would have saved (each use its length at his rank times how much faster it makes him). `missed`:
+                 each stretch he was slowed (Crippled, a slowing hex) or pushed (the push record) in which it was ready, he free to use it, and it
+                 was not used: [what, second, seconds into the stretch]. A figure ("count"), and a fault only where he was caught after the chance:
+                 pushed, knocked down or killed (`caught`). A team mate's boost is read in those stretches alone, with him in reach.
+      defence    on a push on him (`push`: the span of the play "flagger pushed" among the plays `P`, which runs to the end of that flag and holds every
+                 push record on it, `pushes`; a push record no play took is read over its own span), each time a defence of his was ready with a use
+                 for it: a skill of group 4 that he could cast (`_free_to`) on a player pushing him who is not under it already. A player is pushing
+                 him at a second inside a push record he is named in (`Moments.flag_pushes`, the backline monks left out), or, anywhere in the span,
+                 where he has hit the runner or begun a skill on him in the PUSHFLAG_GAP_S before (`on`; Weakness and Blind on a pusher who attacks,
+                 Steam on one who is Burning), or (`own`) his own stance or self-heal, ready with a pusher's hit or skill on him in the PUSHFLAG_GAP_S
+                 before. Read over the whole push, each time it is ready again (R-922). `cast`: he used it, `wait_s` after the chance began; `open_s`:
+                 how long the chance stood. Good where he used it; a fault where he used it late or left it for a while: longer than LATE_REMOVAL
+                 times the usual wait (`usual_defence_wait`, R-941's form); a chance that closed sooner unused is context.
+      help       on a push on him, what his team mates did to the players pushing him (R-922, the catalogue's "No peel"): `by`, each team mate with his
+                 hits on them and the skills he finished on them; `kd` and `intr`, the knockdowns and interrupts landed on them: each counted only
+                 at a second its target is pushing him (as above), so that the main fight's own trade is not help. Good where there was any; none
+                 is the row's fault."""
+    import movepower, re
+    from common import CAST_R, SERIOUS_CARRY_S, PUSHFLAG_GAP_S, FIGHT_CLOSE
+    F, m, M = E.F, E.m, E.M
+    F.casts()
+    En, A_, out = m.energy(), aimed(E), []
+    usual = usual_defence_wait()
+    deaths = collections.defaultdict(list)
+    for e in F.ev:
+        if e[1] == "dt": deaths[e[2]].append(e[0] / 10)
+    pushes = collections.defaultdict(list)                 # flagger -> the push records on him
+    for r in M.flag_pushes(): pushes[r["flagger"]].append(r)
+    bar = lambda h: [(sid, F.sdata(sid)) for sid in (m.A[h].get("bar") or []) if sid]
+    uses = lambda h, sid, lo, hi: [u for u in F._use.get((h, sid), ()) if lo - 1e-6 <= u <= hi + 1e-6]
+    def can(h, sid, sd, u):                                # his own instant or self skill: off recharge, he up and free, not out of energy
+        return F.ready(h, sid, sd, u, hands=True) and not F.in_aftercast(h, u) and not F.barred(h, "skill", u) and not (En.ok and (En.at(h, u) or {}).get("out") == "yes")
+    def when_ok(n, name, h, a, x, u):
+        w = group_when(n, name)
+        if w is None: return True
+        if w == "enchanted": return any(f[4] == "e" and f[0] <= u <= f[1] for f in _fx(E).get(a, ()))
+        if w == "ally in earshot": return any(b != h and F.alive(b, u) and (F.dist(h, b, u) or 1e9) <= FIGHT_CLOSE for b in F.players(m.team(h)))
+        if w == "burning": return x is not None and F.has(x, "c", "burning", u)
+        raise ValueError(f"round2_lists.json, group {n}: {name!r} has a condition the reading does not know ({w!r})")
+    def first(test, lo, hi, step=.5):
+        u = lo
+        while u <= hi + 1e-6:
+            if test(u): return round(u, 1)
+            u += step
+        return None
+    base = lambda a, tm: {"tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "id": a, "who": m.roles[a]}
+    # 1. his speed, on every run
+    for L in M.flag_lives():
+        tm = L["team"]
+        if tm not in (1, 2): continue
+        mates = F.players(tm)
+        for a, p0, p1 in L["carries"]:
+            t0, t1 = max(p0, 0), (p1 if p1 is not None else L["end"] if L["end"] is not None else M.T)
+            if t1 - t0 < SERIOUS_CARRY_S or t1 <= 0: continue
+            st = []                                        # the stretches he was slowed or pushed on this run
+            for e in m.o.get("effects") or []:
+                if e[5] != a or e[0] is None or not (t0 <= e[0] / 10 <= t1): continue
+                if (e[2] == "c" and e[7] == "crippled") or (e[2] == "h" and e[3] and _slows(tname(F, e[3]))): st.append(("snared", e[0] / 10, min(e[1] / 10 if e[1] is not None else t1, t1)))
+            for r in pushes.get(a, ()):
+                if r["t"] <= t1 and r["t1"] >= t0: st.append(("pushed", max(r["t"], t0), min(r["t1"], t1)))
+            st.sort(key=lambda x: x[1])
+            kds = [k[0] for k in F.kds_on(a, t0, t1)]
+            def caught(u):                                 # pushed, knocked down or killed after the chance (the specification's test of a fault)
+                c = (["pushed"] if any(w == "pushed" and e_ >= u for w, s_, e_ in st) else []) + (["knocked down"] if any(k >= u for k in kds) else []) \
+                    + (["died"] if any(u <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ())) else [])
+                return c
+            for h in mates:
+                if not F.alive(h, t0) and h != a: continue
+                for sid, sd in bar(h):
+                    name, tg = tname(F, sid), tag_of(F, sid)
+                    if name not in group(1) or tg is None: continue
+                    area = set(tg.get("area") or ())
+                    if h != a and not (area - {"self"}): continue                  # a team mate's stance is his own
+                    reach = (lambda u: True) if h == a else (lambda u, r_=(CAST_R if "target" in area else FIGHT_CLOSE): (F.dist(h, a, u) or 1e9) <= r_)
+                    ok = lambda u: reach(u) and can(h, sid, sd, u) and when_ok(1, name, h, a, None, u)
+                    missed = []
+                    for w, s_, e_ in st:
+                        x = first(ok, s_ + REACT_S, e_)
+                        if x is not None and not uses(h, sid, x, e_): missed.append([w, round(s_, 1), round(x - s_, 1)])
+                    unused, could, t_first = False, None, None
+                    if h == a and t1 - t0 > _act(sd.get("recharge")) and not uses(a, sid, t0, t1):
+                        t_first = first(ok, t0, t1)
+                        if t_first is not None:
+                            unused = True
+                            pc = re.search(r"(\d+)% faster", (tg.get("what") or "") + " " + (sd.get("desc") or ""))
+                            rk, _u = _rank_of(E, a, sd)
+                            dur = movepower._duration(sd, rk, None) if rk is not None else None
+                            if pc and dur:
+                                every, u, could = max(_act(sd.get("recharge")), dur), t_first, 0
+                                while u < t1: could += min(dur, t1 - u) * int(pc.group(1)) / 100; u += every
+                                could = round(could, 1)
+                    if not unused and not missed: continue
+                    at = t_first if unused else missed[0][1] + missed[0][2]
+                    c = caught(at)
+                    out.append({"t": round(at, 1), **base(a, tm), "run": [round(t0, 1), round(t1, 1)], "side": "fault" if c else "count", "kind": "speed", "skill": name, "own": h == a,
+                                "by": F.name(h), "unused": unused, "could_s": could, "missed": missed, "caught": c, "died": "died" in c})
+    # 2. his defence on the players pushing him, and his team's help, over every play in which he is pushed
+    for a, t0, t1, rs in _push_spans(E, P):                # (the runner, from, to, the push records inside)
+        tm = m.team(a)
+        mates, foes = [h for h in F.players(tm) if h != a], set(F.players(3 - tm))
+        stretch, acts_by, pushing = _pushers(E, a, t0, t1, rs)       # who is pushing him at a second
+        common = {**base(a, tm), "push": [t0, t1], "pushes": [[x[0], x[1]] for x in stretch], "died": any(t0 <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ()))}
+        acts = sorted(u for L in acts_by.values() for u in L)
+        on_him = lambda u: any(u - PUSHFLAG_GAP_S <= v < u for v in acts)
+        ids = sorted({b for _s, _e, I in stretch for b in I} | {b for b in acts_by if b not in E.monk})
+        attacks = {b: any("Attack" in (sd.get("type") or "") for _s, sd in bar(b)) for b in ids}
+        for sid, sd in bar(a):
+            name, tg = tname(F, sid), tag_of(F, sid)
+            if tg is None: continue
+            parts, on = set(tg.get("parts") or ()), tg.get("on") or {}
+            if name in group(4):
+                cond = "weakness" if "Weakness" in (tg.get("what") or "") else "blind" if "Blind" in (tg.get("what") or "") else None
+                hex_ = "Hex" in (sd.get("type") or "")
+                def target(u, sid=sid, sd=sd, name=name, cond=cond, hex_=hex_):
+                    for b in pushing(u):
+                        if not F.alive(b, u) or (cond and not attacks[b]) or (hex_ and fx_up(E, b, name, u)) or (cond and not hex_ and F.has(b, "c", cond, u)): continue
+                        if when_ok(4, name, a, a, b, u) and _free_to(E, a, b, sid, sd, u, t1 + cast_s(sd)): return b
+                    return None
+                own = False
+            elif ("stops damage" in parts and on.get("stops damage") == "self") or ("heals" in parts and on.get("heals") == "self"):
+                target = lambda u, sid=sid, sd=sd: a if on_him(u) and can(a, sid, sd, u) else None
+                own = True
+            else: continue
+            u = t0
+            while u <= t1 + 1e-6:
+                b = target(u)
+                if b is None: u += .5; continue
+                v = u
+                while v + .5 <= t1 + 1e-6 and target(v + .5) is not None: v += .5
+                use = next(iter(uses(a, sid, u, v + .5)), None)
+                wait, open_s = (round(use - u, 1) if use is not None else None), round(v - u, 1)
+                late = (wait if use is not None else open_s) > LATE_REMOVAL * usual
+                if use is not None or open_s >= REACT_S:
+                    out.append({"t": round(u, 1), **common, "side": "fault" if late else "good" if use is not None else "context", "kind": "defence", "skill": name, "own": own,
+                                "on": None if own else m.roles[b], "cast": use is not None, "wait_s": wait, "open_s": open_s, "late": late})
+                u = (use if use is not None else v) + .5
+        by = collections.defaultdict(lambda: {"hits": 0, "skills": []})
+        for u, s_, tg_, _n in E.dm:
+            if s_ in mates and tg_ in foes and t0 <= u <= t1 and tg_ in pushing(u): by[s_]["hits"] += 1
+        for c in F._casts:
+            if c[0] in mates and c[1] is not None and c[5] in foes and c[4] == "finished" and t0 <= c[2] <= t1 and c[5] in pushing(c[2]): by[c[0]]["skills"].append(tname(F, c[1]))
+        kd = sum(1 for b in ids for k in F.kds_on(b, t0, t1) if (k[1] in mates or k[1] == a) and b in pushing(k[0]))
+        it = sum(1 for i in m.o.get("interrupts") or [] if i[0] is not None and t0 <= i[0] / 10 <= t1 and i[3] in ids and (i[1] in mates or i[1] == a) and i[3] in pushing(i[0] / 10))
+        mine = sum(1 for u, s_, tg_, _n in E.dm if s_ == a and tg_ in foes and t0 <= u <= t1 and tg_ in pushing(u))
+        out.append({"t": t0, **common, "side": "good" if by else "fault", "kind": "help", "pushers": [m.roles[b] for b in ids],
+                    "by": [{"who": m.roles[h], "id": h, "hits": v["hits"], "skills": sorted(set(v["skills"]))} for h, v in sorted(by.items(), key=lambda x: -x[1]["hits"] - len(x[1]["skills"]))],
+                    "kd": kd, "intr": it, "own_hits": mine})
+    return sorted(out, key=lambda r: (r["t"], r["kind"]))
+
+
+def say_pushed(r):
+    """One row of `runner_pushed` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    head = f"{clk(r['t'])} {r['team']}'s {r['who']}, {r['side']}: "
+    k = r["kind"]
+    if k == "speed":
+        return head + (f"{r['skill']} " + ("(his own)" if r["own"] else f"(the team's, {r['by']})") + f" on the run {clk(r['run'][0])} to {clk(r['run'][1])}: "
+                       + ("ready and never used" + (f", {r['could_s']:g} s of flag time" if r["could_s"] is not None else "") + ". " if r["unused"] else "")
+                       + "".join(f"Ready and not used while {w} from {clk(s_)} ({x:g} s in). " for w, s_, x in r["missed"])
+                       + ("Caught after it: " + ", ".join(r["caught"]) + "." if r["caught"] else "Not caught after it."))
+    if k == "defence":
+        what = f"{r['skill']} " + ("(his own defence)" if r["own"] else f"on {r['foe']}'s {r['on']}")
+        return head + (f"{what} used {r['wait_s']:g} s after it was ready" + (" (late)." if r["late"] else ".") if r["cast"] else f"{what} ready for {r['open_s']:g} s and not used.") + f" Push {clk(r['push'][0])} to {clk(r['push'][1])}."
+    return head + f"pushed {clk(r['push'][0])} to {clk(r['push'][1])} by {', '.join(r['pushers'])}: " + ("; ".join(f"{b['who']} {b['hits']} hits" + (", " + ", ".join(b["skills"]) if b["skills"] else "") for b in r["by"]) or "no team mate did anything to them") \
+        + f". Knockdowns on them {r['kd']}, interrupts {r['intr']}, his own hits {r['own_hits']}."
+
+
+def say_save(r):
+    """One row of `flag_saves` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    nm = lambda s_: (s_ or "").replace(" PvP", "")
+    esc = "collapse" in r                                  # a row of `escapes`: a split player in a collapse, not a runner on a run
+    head = f"{clk(r['t'])} {r['team']}'s {r['who']} (" + (f"on the split, {'the whole team turns on it' if r['full'] else 'collapsed on' + (' by ' + ', '.join(r['came']) if r['came'] else '')} {clk(r['collapse'][0])} to {clk(r['collapse'][1])}" if esc else f"run {clk(r['run'][0])} to {clk(r['run'][1])}") + f"), {r['side']}: "
+    cost = "" if r.get("cost_s") in (None, 0) else f" Cost: {r['cost_s']:g} s of " + ("his escape." if esc else "flag time.")
+    died = " He died within 10 s." if r["died"] else ""
+    k = r["kind"]
+    if k == "not interrupted":
+        return head + (f"{r['of']}'s {nm(r['skill'])} ({r['what']}) not interrupted: " + ("thrown and missed by " if r.get("tried") else "ready, in range and in time: ")
+                       + ", ".join(nm(b) for b in r["by"]) + (" (his own among them)" if r["self"] else "") + "." + cost + died)
+    if k == "interrupted": return head + f"{r['of']}'s {nm(r['skill'])} interrupted by {', '.join(nm(b) for b in r['by'])}" + (" (the runner himself)." if r["self"] else ".")
+    if k == "slowed":
+        s = head + f"{nm(r['what'])}" + (f" ({nm(r['skill'])})" if r.get("skill") and r["skill"] != r["what"] else "") + (f" by {', '.join(r['by'])}" if r["by"] else "") + f" for {r['s']:g} s; "
+        s += f"taken off by {r['removed']['by']} with {nm(r['removed']['skill'])} after {r['removed']['at']:g} s." if r["removed"] else "no removal took it."
+        for o in r["others"]: s += f" {o['by']}'s {nm(o['skill'])} at {o['at']:g} s " + (f"took {', '.join(o['took'])} instead (no fault of his)." if o["took"] else "took nothing the record shows.")
+        for c in r["chances"]:
+            s += f" {c['by']}{' (the runner)' if c.get('self') else ''} had {', '.join(nm(x) for x in c['skills'])} ready and was free from {c['at']:g} s"
+            s += (f"; cast {', '.join(nm(x[0]) + (' on ' + x[1] if x[1] else '') for x in c['then'])} first" if c["then"] else "")
+            s += "".join(f"; his {nm(x[0])} begun at {x[1]:g} s was interrupted" + (f" by {nm(x[2])}" if x[2] else "") for x in c.get("stopped") or ())
+            s += (f"; his {nm(c['own_removal'][0])} at {c['own_removal'][1]:g} s {c['own_removal'][2]}" if c.get("own_removal") else "") + f"; slowed {c['after_s']:g} s after that."
+        if r.get("wait_s") is not None:
+            s += f" From the first chance to the removal: {r['wait_s']:g} s, " + (f"{r['slower_pct']}% slower than the usual removal" if r["slower_pct"] > 0 else "no slower than the usual removal" if r["slower_pct"] == 0 else f"{-r['slower_pct']}% quicker than the usual removal") + (": late." if r["late"] else ".")
+        return s + cost + died
+    if k == "knocked down":
+        s = head + f"knocked down by {', '.join(r['by']) or 'an NPC'} ({nm(r['skill'])})" + (", instant and nobody with a knockdown on him: no chance read." if r["instant"] else ".")
+        for c in r["chances"]: s += f" {c['by']}{' (the runner)' if c.get('self') else ''} had {', '.join(nm(x) for x in c['skills'])} ready, in reach and free {abs(c['at']):g} s before it."
+        if r["out_of_reach"]: s += f" Out of reach with a prevention: {', '.join(r['out_of_reach'])} (no fault for the cast)."
+        return s + cost + died
+    if k == "prevented": return head + f"{r['of']}'s {nm(r['skill'])} did not knock him down: {', '.join(nm(b) for b in r['by'])} was on him."
+    if k == "prot ahead": return head + f"lived through a burst of {r['dmg']} with {', '.join(r['skills'])} on him or landed in time" + (f" ({', '.join(r['by'])})." if r["by"] else ".")
+    if k == "removed": return head + f"{nm(r['what'])} taken off after {r['s']:g} s by {', '.join(nm(b) for b in r['by'])}, with nobody free to do it sooner."
+    return head + f"{k}: {nm(r.get('skill'))} by {', '.join(nm(b) for b in r['by'])}." + cost
+
+
+def round2_checks(E):
+    """The checks of the data round 2's readings rest on (the specification's section 2; R-707: a field of gvg.report's is checked against the raw record
+    before a reading is built on it), counted for one match and summed by every run (`moments.py all` prints them; `say_checks`). What each is for:
+    NPCs hold no positions, so balling NPCs is read from hits (3.4); a knight is told by gvg.report's label and its attacks name their target (3.4);
+    the effects record names the skill and the caster of a condition on a player (3.1, 3.4, 3.5), which the condition rows do not; a Cripple from Pin
+    Down whose caster is no player is an archer's (R-909); a condition on an NPC is in the condition rows alone (3.5). The setup tables, the weapon
+    sets and the Mind skills are counted with the readings that rest on them (3.5; steps 7 and 8)."""
+    m, F = E.m, E.F
+    pl, c = set(m.PL), collections.Counter()
+    tracks = {int(k) for k, v in (m.o.get("tracks") or {}).items() if v and v.get("t")}
+    for i, ag in enumerate(m.A):
+        if i in pl: continue
+        c["npc agents"] += 1
+        c["npc agents with a track"] += i in tracks
+        c["npc agents with a kind"] += bool(ag.get("npc"))
+    knight = {i for i, ag in enumerate(m.A) if i not in pl and ag.get("npc") == "knight"}
+    for e in m.o["ev"]:
+        if e[0] is None: continue
+        if e[2] in knight and e[1] in ("at", "dm"):
+            c[f"knight {e[1]}"] += 1; c[f"knight {e[1]}, target named"] += e[3] is not None
+        elif e[1] == "co" and isinstance(e[2], int) and e[2] not in pl: c["condition rows on an NPC"] += 1
+    pin = next((sid for sid, n_ in ((s, tname(F, s)) for s in {e[3] for e in m.o.get("effects") or [] if e[3]}) if n_ == "Pin Down"), None)
+    for e in m.o.get("effects") or []:
+        if e[2] != "c" or e[0] is None or e[7] is None: continue
+        if e[5] not in pl: c["effects record, a condition on an NPC"] += 1; continue
+        c[f"condition {e[7]}"] += 1; c[f"condition {e[7]}, skill named"] += bool(e[3]); c[f"condition {e[7]}, caster named"] += e[4] is not None
+        if e[7] == "crippled" and e[3] is not None and e[3] == pin:
+            c["Pin Down Cripple"] += 1
+            c["Pin Down Cripple, " + ("by a player" if e[4] in pl else "by an archer" if e[4] is not None and m.A[e[4]].get("npc") == "archer" else "by an NPC with no kind" if e[4] is not None and not m.A[e[4]].get("npc") else "by another NPC" if e[4] is not None else "no caster")] += 1
+    return dict(c)
+
+
+def say_checks(rows):
+    """The checks summed over the matches of a run, as lines; and the faults among them (R-460), which end the run with an error: an NPC that holds a
+    track (balling NPCs is read from hits because none does), a knight's attack that names no target, an effects record with a condition on an NPC
+    (the readings take those from the condition rows alone)."""
+    t = collections.Counter()
+    for r in rows: t.update(r or {})
+    L, faults = [], []
+    if not t: return ["round 2's checks of the data: no match holds them"], []
+    L.append(f"round 2's checks of the data (the specification's section 2), {sum(1 for r in rows if r)} matches:")
+    L.append(f"  NPC agents: {t['npc agents']:,}; with a position track {t['npc agents with a track']:,}; with gvg.report's kind {t['npc agents with a kind']:,} (one with no kind is never read as a knight)")
+    L.append(f"  knights: attack starts {t['knight at']:,}, target named in {t['knight at, target named']:,}; damage rows {t['knight dm']:,}, target named in {t['knight dm, target named']:,}")
+    conds = sorted({k[10:] for k in t if k.startswith("condition ") and "," not in k and not k.startswith("condition rows")}, key=lambda k: -t["condition " + k])
+    L.append("  conditions on players in the effects record, with the skill named and the caster named: " + "; ".join(f"{k} {t['condition ' + k]:,} ({t[f'condition {k}, skill named']:,}, {t[f'condition {k}, caster named']:,})" for k in conds))
+    L.append(f"  Cripples from Pin Down: {t['Pin Down Cripple']:,}; by a player {t['Pin Down Cripple, by a player']:,}, by an archer {t['Pin Down Cripple, by an archer']:,}, by an NPC with no kind {t['Pin Down Cripple, by an NPC with no kind']:,}, "
+             f"by another NPC {t['Pin Down Cripple, by another NPC']:,}, no caster {t['Pin Down Cripple, no caster']:,}")
+    L.append(f"  conditions on NPCs: {t['condition rows on an NPC']:,} condition rows; {t['effects record, a condition on an NPC']:,} in the effects record (read from the rows alone)")
+    if t["npc agents with a track"]: faults.append(f"{t['npc agents with a track']} NPC agents hold a position track")
+    if t["knight at"] != t["knight at, target named"] or t["knight dm"] != t["knight dm, target named"]: faults.append("a knight's attack or damage row names no target")
+    if t["effects record, a condition on an NPC"]: faults.append(f"the effects record holds {t['effects record, a condition on an NPC']} conditions on NPCs")
+    if t["Pin Down Cripple, by another NPC"]: faults.append(f"{t['Pin Down Cripple, by another NPC']} Cripples from Pin Down are by an NPC that is no archer")
+    return L, faults
+
+
+def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None, ESC=None, TGT=None, SNR=None):
     """{play id: its execution record} for the plays of one match (kept beside the plays; no play reads it). With the match's deaths (`deaths`), each record
     carries `deaths`: for the play's own players and for the enemy players it met, which deaths fell inside the play (their places in the deaths record), so
     the faults are said on the play (stage X4). With the kill attempts (`attempts`, `pressure`), each carries `attempts` and `pressure` the same way: the
@@ -3286,13 +4428,173 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
             X, Y, t0, t1 = E.players(p)
             Xs, Ys = set(X), set(Y)
             r["positions"] = {"own": [i for i, x in enumerate(POS) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(POS) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if SAV is not None:                                # round 2 (3.1): the rows of `flag_saves` inside the play, as places in `flag_saves`: `own` where the runner is one of the play's players, `their` where he is an enemy it met
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            r["saves"] = {"own": [i for i, x in enumerate(SAV) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(SAV) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if PSH is not None:                                # round 2 (3.2): the rows of `runner_pushed` inside the play, as places in `runner_pushed`, as `saves`
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            r["pushed"] = {"own": [i for i, x in enumerate(PSH) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(PSH) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if ESC is not None:                                # round 2 (3.4): the rows of `escapes` inside the play, as places in `escapes`, as `saves`
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            r["escapes"] = {"own": [i for i, x in enumerate(ESC) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(ESC) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if SNR is not None:                                # round 2 (step 13a): the rows of `snare_chances` inside the play, as places in `snares`: `own` where the holder of the snare is one of the play's players
+            X, Y, t0, t1 = E.players(p)
+            Xs, Ys = set(X), set(Y)
+            r["snares"] = {"own": [i for i, x in enumerate(SNR) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(SNR) if x["id"] in Ys and t0 <= x["t"] <= t1]}
+        if TGT is not None:                                # round 2 (3.4): the play's own row of `split_targets`, as its place in `split_targets` (None where it has none)
+            r["targets"] = next((i for i, x in enumerate(TGT) if x["play"] == p["id"]), None)
         out[p["id"]] = r
     return out
+
+
+# ---- R-947's check: do the faults found explain the gap between a team's result and the usual one (round 2; reads stored data, moves no play)
+GAP_LISTS = ("deaths", "fails", "triggers", "balled", "positions", "caught", "flag_saves", "runner_pushed", "escapes", "split_targets", "snares")      # the records of a match that hold faults (`flag_cost[rid]`); one a match is run without is said, never passed over in silence
+GAP_WORDS = {"deaths": "a death with a missed {k}", "fails": "a spike that did not kill: {k}", "triggers": "walked into: {k}", "balled": "balled up in area damage", "positions": "position: {k}",
+             "caught": "a monk's cast caught inside a kill attempt", "flag_saves": "the flag run: {k}", "runner_pushed": "the runner pushed: {k}", "escapes": "the escape from a collapse: {k}",
+             "split_targets": "target choice on the split (a death fed)", "snares": "{k}: he got away"}
+GAP_DEATH = "deaths"                                # the faults a decision's sentence lists today are those on a death (`cases.usual_sentence`): kept apart in the table
+
+
+def gap_faults(x, have=None):
+    """Every fault the records of one match hold, as (second, team at fault, list, label), in time order. x is `flag_cost[rid]` of a plays file. A death's
+    fault is the dying team's (a chance it missed); a failed spike's the attacking team's; a row of the round 2 records is a fault where its `side` says so.
+    A row that names no second or no team stops the reading (R-460). `have` collects which of GAP_LISTS the match holds."""
+    out = []
+    def add(name, r, t, team, k=None):
+        if t is None or team is None: raise ValueError(f"a fault row of `{name}` names no second or no team: {str(r)[:200]} (R-460)")
+        out.append((float(t), team, name, GAP_WORDS[name].format(k=k)))
+    for name in GAP_LISTS:
+        if name not in x: continue
+        if have is not None: have.add(name)
+        for r in x[name]:
+            if name in ("deaths", "fails"):
+                for f in r.get("faults") or (): add(name, r, r.get("t"), r.get("team"), f if isinstance(f, str) else f["kind"])
+            elif name == "split_targets":
+                if r.get("fault"): add(name, r, (r.get("t") or [None])[0], r.get("team"))
+            elif "side" in r and name != "split_targets":
+                if r["side"] == "fault": add(name, r, r.get("t"), r.get("team"), r.get("kind"))
+            elif r.get("fault"): add(name, r, r.get("t"), r.get("team"), r.get("skill") if name == "balled" else r.get("kind"))
+    return sorted(out)
+
+
+def gap_check(decisions, fc, matches, top=3):
+    """R-947: for each kind of moment, how much of the gap between a team's result and the usual result of the same call goes with faults found, how much with
+    none, and which faults carry most; then the largest moments under the usual with no fault of the team's found. `decisions` are the facts a decision's
+    sentence is written from (`cases.usual_facts` of the Sentences lane, one row a decision: `rid`, `kind`, `team`, `foe`, `window`, `own.win_points`,
+    `usual.win_points`); `fc` the plays file's `flag_cost`. The gap of a decision is its own change in the chance of winning over its window less the usual
+    one's, in win points. A decision's faults are those of GAP_LISTS inside its window, the team's own and the other team's apart. No cut-off is set here
+    (R-465): the shortfall is the sum of the gaps under the usual, whatever their size; a fault is one whatever it cost. What is not read is counted and
+    said: a decision with no usual result (too few like spots), one whose result is not read (the match ends, the exchange runs past the record).
+    Returns {"kinds": {kind: row}, "all": row, "largest": [...], "lists": [...], "not_read": {...}}. A row:
+      n, mean_gap; shortfall (win points under the usual, summed) and surplus (over it);
+      groups: for the team's own faults, {"a fault on a death", "other faults only", "none found"}: decisions, their share, the share of the shortfall,
+              mean gap; `their`: the same by the other team's faults, with the share of the surplus;
+      fit: the gap fitted on the net count of each kind of fault (the team's less the other team's), least squares: `r2` on the decisions fitted,
+           `r2_unseen` on matches held out (`cache.fold_of`, the ten fixed groups), and each fault's `points` (win points a fault) and `carried`
+           (points times how often: what it carries of the gaps in all)."""
+    import numpy as np
+    from cache import fold_of
+    F, have = {}, set()
+    def faults(rid):
+        if rid not in F:
+            if rid not in fc: raise ValueError(f"the plays file holds no records of the match {rid} the decisions name (R-460)")
+            F[rid] = gap_faults(fc[rid], have)
+        return F[rid]
+    rows, skipped = [], collections.Counter()
+    for d in decisions:
+        if not d.get("own") or d["own"].get("win_points") is None: skipped["its result is not read (the match ends first, or the exchange runs past the record)"] += 1; continue
+        if not d.get("usual"): skipped["too few like spots with the same call for a usual result"] += 1; continue
+        if not d.get("window"): raise ValueError(f"the decision {d.get('id')} has a result and no window (R-460)")
+        t0, t1 = d["window"]
+        fs = [f for f in faults(d["rid"]) if t0 <= f[0] <= t1]
+        own, their = [f for f in fs if f[1] == d["team"]], [f for f in fs if f[1] == d["foe"]]
+        if len(own) + len(their) != len(fs): raise ValueError(f"a fault in {d['rid']} is of neither team of the decision {d.get('id')} (R-460)")
+        rows.append({"d": d, "gap": d["own"]["win_points"] - d["usual"]["win_points"], "own": own, "their": their})
+    labels = sorted({f[3] for r in rows for f in r["own"] + r["their"]})
+    def group(fl): return "a fault on a death" if any(f[2] == GAP_DEATH for f in fl) else "other faults only" if fl else "none found"
+    def table(R):
+        g = np.array([r["gap"] for r in R], float); short, over = float(-g[g < 0].sum()), float(g[g > 0].sum())
+        out = {"n": len(R), "matches": len({r["d"]["rid"] for r in R}), "mean_gap": round(float(g.mean()), 2), "shortfall": round(short, 1), "surplus": round(over, 1), "groups": {}, "their": {}}
+        for side, tot, sign in (("own", short, -1), ("their", over, 1)):
+            for name in ("a fault on a death", "other faults only", "none found"):
+                v = np.array([r["gap"] for r in R if group(r[side]) == name], float)
+                part = float((sign * v[sign * v > 0]).sum()) if len(v) else 0.0
+                out["groups" if side == "own" else "their"][name] = {"decisions": len(v), "share": round(len(v) / len(R), 3), "of_shortfall" if side == "own" else "of_surplus": round(part / tot, 3) if tot else None,
+                                                                      "mean_gap": round(float(v.mean()), 2) if len(v) else None}
+        X = np.array([[sum(f[3] == L for f in r["own"]) - sum(f[3] == L for f in r["their"]) for L in labels] for r in R], float)
+        keep = [j for j in range(len(labels)) if np.any(X[:, j])]
+        if keep and len(R) > len(keep) + 1:
+            A = np.column_stack([np.ones(len(R)), X[:, keep]])
+            r2 = lambda y, yh, mu: None if not ((y - mu) ** 2).sum() else round(1 - float(((y - yh) ** 2).sum() / ((y - mu) ** 2).sum()), 3)
+            beta = np.linalg.lstsq(A, g, rcond=None)[0]
+            fold = np.array([fold_of(r["d"]["rid"]) for r in R]); yh = np.full(len(R), np.nan)
+            for k in sorted(set(fold.tolist())):
+                tr = fold != k
+                if tr.sum() > len(keep) + 1 and (~tr).sum(): yh[~tr] = A[~tr] @ np.linalg.lstsq(A[tr], g[tr], rcond=None)[0]
+            ok = ~np.isnan(yh)
+            out["fit"] = {"r2": r2(g, A @ beta, g.mean()), "r2_unseen": r2(g[ok], yh[ok], g[ok].mean()) if ok.sum() > 1 else None,
+                          "faults": sorted(({"fault": labels[j], "own": int(sum(sum(f[3] == labels[j] for f in r["own"]) for r in R)), "their": int(sum(sum(f[3] == labels[j] for f in r["their"]) for r in R)),
+                                             "decisions": int((X[:, j] != 0).sum()), "points": round(float(b), 2), "carried": round(float(b * np.abs(X[:, j]).sum()), 1)} for j, b in zip(keep, beta[1:])), key=lambda z: z["carried"])}
+        return out
+    kinds = collections.defaultdict(list)
+    for r in rows: kinds[r["d"]["kind"]].append(r)
+    largest, taken = [], collections.defaultdict(list)
+    for r in sorted((r for r in rows if not r["own"] and r["gap"] < 0), key=lambda r: r["gap"]):      # the largest under the usual with no fault of the team's found: one a moment (a window that overlaps one taken in the same match is the same moment), `top` a kind
+        d = r["d"]; w = d["window"]
+        if sum(1 for x in largest if x["kind"] == d["kind"]) >= top or any(a <= w[1] and w[0] <= b for a, b in taken[d["rid"]]): continue
+        taken[d["rid"]].append(tuple(w))
+        largest.append({"rid": d["rid"], "match": " v ".join(matches[d["rid"]]["teams"]), "link": f"https://gvg.report/report/{d['rid']}#map", "t": d["t"], "window": w, "kind": d["kind"], "scenario": d["scenario"],
+                        "team": d["team"], "call": d["call"], "chance_at_call": d["chance_at_call"], "own": d["own"]["win_points"], "usual": d["usual"]["win_points"], "gap": round(r["gap"], 1),
+                        "kills": d["own"].get("kills"), "deaths": d["own"].get("deaths"), "flag_lead_change": d["own"].get("flag lead change"), "their_faults": [(round(f[0]), f[3]) for f in r["their"]],
+                        "match_ends": (fc[d["rid"]].get("end_play") or {}).get("end")})      # where the match ends inside the window the fall is the loss itself: said beside the moment
+    return {"kinds": {k: table(v) for k, v in sorted(kinds.items())}, "all": table(rows) if rows else None, "largest": largest, "lists": sorted(have), "missing_lists": [n for n in GAP_LISTS if n not in have],
+            "not_read": dict(skipped), "decisions": len(decisions)}
+
+
+def say_gap(res):
+    """R-947's check in words (`gap_check`): the table by kind of moment, the faults that carry most, the largest moments with no fault found."""
+    clk = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
+    pc = lambda v: "  -" if v is None else f"{100 * v:3.0f}%"
+    L = [f"R-947: do the faults found explain the gap between a team's result and the usual result of the same call? {res['decisions']} decisions; " + "; ".join(f"{n} left out: {k}" for k, n in res["not_read"].items()) + ".",
+         "Faults read from: " + ", ".join(res["lists"]) + ("" if not res["missing_lists"] else ". NOT in this plays file (its faults are not counted): " + ", ".join(res["missing_lists"])) + ".", "",
+         "Under the usual. By the team's own faults in the window: share of the decisions / share of the shortfall (win points under the usual, summed) / mean gap.",
+         f"{'kind':8} {'n':>6} {'shortfall':>9}  {'a fault on a death':^22}  {'other faults only':^22}  {'none found':^22}  {'fit':>5} {'unseen':>6}"]
+    def line(name, r, side, key):
+        g = r[side]; cells = "  ".join(f"{pc(g[k]['share'])} {pc(g[k][key])} {('' if g[k]['mean_gap'] is None else format(g[k]['mean_gap'], '+.1f')):>6}".center(22) for k in ("a fault on a death", "other faults only", "none found"))
+        f = r.get("fit") or {}
+        return f"{name:8} {r['n']:>6} {r['shortfall' if side == 'groups' else 'surplus']:>9.0f}  {cells}  {pc(f.get('r2')):>5} {pc(f.get('r2_unseen')):>6}"
+    for k, r in list(res["kinds"].items()) + [("all", res["all"])]: L.append(line(k, r, "groups", "of_shortfall"))
+    L += ["", "Over the usual. By the OTHER team's faults in the window: share of the decisions / share of the surplus / mean gap."]
+    for k, r in list(res["kinds"].items()) + [("all", res["all"])]: L.append(line(k, r, "their", "of_surplus"))
+    L += ["", "`fit`: the share of the spread of the gaps that the counts of faults (the team's less the other team's) account for; `unseen`: the same on matches held out.", "",
+          "Which faults carry most (all kinds together; win points a fault, the team's less the other team's; `carried` = points times how often):"]
+    for z in (res["all"].get("fit") or {}).get("faults", []): L.append(f"  {z['fault']:58} {z['own'] + z['their']:>6} found in {z['decisions']:>6} decisions  {z['points']:+6.2f} a fault  carried {z['carried']:+9.0f}")
+    L += ["", "The largest moments under the usual with no fault of the team's found:"]
+    for x in res["largest"]:
+        L.append(f"  {x['match']} {clk(x['t'])} ({clk(x['window'][0])} to {clk(x['window'][1])})  {x['link']}  [{x['kind']}: {x['scenario']}] {x['team']}: \"{x['call']}\", {x['chance_at_call']:.0f}% at the call; "
+                 f"result {x['own']:+.0f}, usual {x['usual']:+.0f} (gap {x['gap']:+.0f}); killed {x['kills']}, lost {x['deaths']}"
+                 + ("" if x.get("flag_lead_change") in (None,) or x["flag_lead_change"] != x["flag_lead_change"] else f", flag lead {x['flag_lead_change']:+.1f}")
+                 + ("; the other team's faults in the window: " + ", ".join(f"{clk(t)} {w}" for t, w in x["their_faults"][:4]) if x["their_faults"] else "; no fault of either team found")
+                 + ("" if x.get("match_ends") is None or x["match_ends"] > x["window"][1] else f". THE MATCH ENDS INSIDE THE WINDOW, at {clk(x['match_ends'])}: the fall is the loss itself"))
+    return "\n".join(L)
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit()
+    if a[0] == "gap":                                     # python3 execution.py gap <decisions file> <plays file> [--json out] [--top n]: R-947's check on stored data (the decisions: the facts of `cases.usual_facts`, one row a decision)
+        import json
+        js = a[a.index("--json") + 1] if "--json" in a else None
+        with open(a[1], encoding="utf-8") as fh: U_ = json.load(fh)
+        with open(a[2], encoding="utf-8") as fh: fc_ = json.load(fh)["flag_cost"]
+        res_ = gap_check(U_["decisions"], fc_, U_["matches"], top=int(a[a.index("--top") + 1]) if "--top" in a else 3)
+        print(say_gap(res_))
+        if js:
+            with open(js, "w", encoding="utf-8") as fh: json.dump(res_, fh, ensure_ascii=False, indent=1)
+        sys.exit()
     from replaylib import Match
     from state import GameState
     if a[0] == "deaths":                                  # python3 execution.py deaths <report id> [m:ss]: every death with the checked chances missed (stage X4)
@@ -3305,6 +4607,36 @@ if __name__ == "__main__":
         tagged_parts(E_, A_, P_, T_); position_parts(E_, A_, P_, positions(E_))
         for d in deaths(E_, A_, P_, T_):
             if d["t"] >= frm: print(say_death(d, T_) + "\n")
+        sys.exit()
+    if a[0] in ("saves", "checks", "pushed", "escapes", "targets", "snares"):                    # python3 execution.py saves <report id> [m:ss]: saving a flag run, row by row (round 2, 3.1); checks <report id>: round 2's checks of the data on one match
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        frm = (lambda s: int(s.split(":")[0]) * 60 + int(s.split(":")[1]))(a[2]) if len(a) > 2 else 0
+        E_ = Exec(M, a[1])
+        if a[0] == "checks":
+            L_, bad_ = say_checks([round2_checks(E_)])
+            print("\n".join(L_))
+            if bad_: sys.exit("FAULT (R-460): " + "; ".join(bad_))
+            sys.exit()
+        if a[0] == "targets":                              # python3 execution.py targets <report id> [m:ss]: target choice on the split, play by play (round 2, 3.4)
+            for r in split_targets(E_, __import__("jobs").plays(M, M.records()), attempts(E_)):
+                if r["t"][0] >= frm: print(say_targets(r) + "\n")
+            sys.exit()
+        if a[0] == "escapes":                              # python3 execution.py escapes <report id> [m:ss]: escapes from a collapse, row by row (round 2, 3.4)
+            for r in escapes(E_, __import__("jobs").plays(M, M.records())):
+                if r["t"] >= frm: print(say_escape(r) + "\n")
+            sys.exit()
+        if a[0] == "snares":                               # python3 execution.py snares <report id> [m:ss]: a snare ready and unused, row by row (round 2, step 13a)
+            for r in snare_chances(E_, __import__("jobs").plays(M, M.records())):
+                if r["t"] >= frm: print(say_snare(r) + "\n")
+            sys.exit()
+        if a[0] == "pushed":
+            for r in runner_pushed(E_, __import__("jobs").plays(M, M.records())):
+                if r["t"] >= frm: print(say_pushed(r) + "\n")
+            sys.exit()
+        for r in flag_saves(E_, attempts(E_)):
+            if r["t"] >= frm: print(say_save(r) + "\n")
         sys.exit()
     if a[0] in ("fails", "caught"):                       # python3 execution.py fails|caught <report id> [m:ss]: the spikes that did not kill with the strip missed; the casts into a ready interrupt (R-743)
         import moments

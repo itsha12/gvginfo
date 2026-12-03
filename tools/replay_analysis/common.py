@@ -37,6 +37,20 @@ def henchman_games():
     return _HENCH
 
 
+_CLOCK = None
+
+
+def clock_games():
+    """Ids of the stored replays whose clock cannot be trusted (R-989: the recorded length far short of the Lord's death, the base res drifting through
+    the match), from data/model/clock_games.json, a list he ruled on. Left out of every pool and of training as the henchman games are. Without the
+    file they would slip back in unseen, so its absence stops the run (R-460)."""
+    global _CLOCK
+    if _CLOCK is None:
+        try: _CLOCK = set(json.load(open(os.path.join(REPO, "data", "model", "clock_games.json"), encoding="utf-8"))["games"])
+        except (OSError, ValueError, KeyError) as e: raise SystemExit(f"common: data/model/clock_games.json, the list of the matches whose clock cannot be trusted, cannot be read ({type(e).__name__}): R-989, R-460")
+    return _CLOCK
+
+
 _TAKEN = None
 
 
@@ -53,21 +67,21 @@ def taken_in():
 
 def replay_index(all_dates=False, tests=False):
     """{report id: index entry} of the stored replays that count: taken in by a Train batch (R-901, `taken_in`), without those before TRAIN_FROM and
-    without the games in which a team fields a henchman (R-477); every stored replay with all_dates, the ones fetched and not yet taken in among
+    without the games in which a team fields a henchman (R-477) and those whose clock cannot be trusted (R-989); every stored replay with all_dates, the ones fetched and not yet taken in among
     them; with `tests`, the games kept as tests only beside the counted ones (R-866: what a full run reads)."""
     global _INDEX
     if _INDEX is None:
         import subprocess
         _INDEX = json.loads(subprocess.check_output(["git", "-C", REPO, "show", "origin/replays:index.json"]))["matches"]
     if all_dates: return dict(_INDEX)
-    hench, taken = henchman_games(), taken_in()
-    out = {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM and k not in hench and k in taken}
+    hench, taken, clock = henchman_games(), taken_in(), clock_games()
+    out = {k: v for k, v in _INDEX.items() if str(v.get("date", ""))[:10] >= TRAIN_FROM and k not in hench and k not in clock and k in taken}
     if tests: out.update({k: _INDEX[k] for k in tests_only()})
     return out
 
 
 def replay_ids():
-    """Ids of the stored replays that count (taken in by a Train batch, from TRAIN_FROM on, no henchman)."""
+    """Ids of the stored replays that count (taken in by a Train batch, from TRAIN_FROM on, no henchman, a clock to trust)."""
     return list(replay_index())
 
 
@@ -115,9 +129,10 @@ def strength_band(gap):
 
 
 def counts(rid):
-    """Whether a stored replay counts (played from TRAIN_FROM on); unknown ids count."""
+    """Whether a stored replay counts (played from TRAIN_FROM on, its clock to be trusted, R-989: so no batch lists such a match and no fit takes
+    it); unknown ids count."""
     e = replay_index(all_dates=True).get(rid)
-    return e is None or str(e.get("date", ""))[:10] >= TRAIN_FROM
+    return rid not in clock_games() and (e is None or str(e.get("date", ""))[:10] >= TRAIN_FROM)
 
 # ---- geometry
 CAST_R = 1250            # about spell range

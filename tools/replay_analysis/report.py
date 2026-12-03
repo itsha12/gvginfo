@@ -94,7 +94,7 @@ def deaths(m):
                and r[2] != v and t - 80 <= r[0] <= t]
         monks = [(m.role(a), round(m.dist(a, v, t - 20) or -1)) for a in m.PL if m.team(a) == tm and m.A[a].get("p") == "Monk" and a != v]
         hp = [m.snap(v, tt)["hp"] for tt in range(int(t - 60), int(t) + 1, 10) if m.snap(v, tt)]
-        after = "  AFTER TIME (waits ~2 min)" if 0 <= t % 1200 <= 150 and t > 150 else ""
+        after = "  AFTER TIME (waits ~2 min)" if 0 <= (t - 10 * m.res_off) % 1200 <= 150 and t > 150 else ""
         print(f"\n{m.f(t)} {m.role(v)} died ({m.loc(v, t - 10)}){after} | alive {al[tm]} v {al[3 - tm]} | carrying {[m.role(a) for a in m.carrier_at(t - 30)]}")
         print(f"  hp {hp} | damage {dict((k, round(n)) for k, n in dmg.most_common(4))}")
         print(f"  knockdowns {kd} | interrupts on target {rt} | interrupts on own monks {rm}")

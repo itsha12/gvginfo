@@ -314,7 +314,7 @@ def deaths(st, sb=None):
             attackers = {r[2] for r in hits if r[2] in m.PL}
             peel = sum(1 for r in m.o["ev"] if r[1] == "dm" and r[2] in st.players[tm] and r[3] in attackers and t0 * 10 <= r[0] <= td * 10)
             res = st.next_res(td)
-            after_time = (td % RES_EVERY) <= AFTER_TIME
+            after_time = st.res_phase(td) <= AFTER_TIME
             before_time = (res - td) <= AFTER_TIME
             sets = m.o.get("sets", {}).get(str(a), []); snap = m.snap(a, int(td * 10) - 10)
             death_set = None       # holding its lowest-health weapon set (40+ below its highest) when it died

@@ -161,7 +161,15 @@ def _flag_rows(M):
         if r2 is not None and not any(x["tm"] == f["tm"] and a_ == r2["a"] and qm["from"] <= went_at and qm["to"] >= went_at - SPLIT_GAP_S for x in splits for a_, qm in zip(x["ids"], x["members"])):
             # ... and at the opening, where the first flag is one decision from the gates to its cap (R-479), a second player who turns back for the next flag before that
             # cap makes it a double run (his mark, Men v RACK 0:00, Classic: "Men double ran with warrior waiting back": Hammer A turns back at 0:04 and waits at the spawn from 0:12, the first flag capped at 0:30)
-            if went_at <= int(f["start"]) + SPLIT_STEP or (f["pregame"] and went_at <= int(f["end"]) + SPLIT_STEP): second.add((f["tm"], int(f["start"]))); from_start.add((f["tm"], int(f["start"])))      # the second player was back before the first flag was picked up (left at the spawn at the opening): a double run from its start
+            if went_at <= int(f["start"]) + SPLIT_STEP or (f["pregame"] and went_at <= int(f["end"]) + SPLIT_STEP): second.add((f["tm"], int(f["start"])))
+            # ... and a double run from its start where the second player was back before the first flag was picked up, or, at the opening, went to run
+            # (R-461) while neither team's first flag was in (Men v RACK 0:04, Men's Hammer A waiting back; HC v cope 0:18, Classic: HC's Mes/A goes back
+            # 8 s before cope's first cap and "HC stays" at its own). A second player sent once the other team's flag is in answers that flag: the first
+            # flag is still a double run (R-479), and his going back is a decision of its own second, told from it (his amended Classic row, Men v RACK
+            # 0:51, 2026-11-30: "RACK sent its Mes/A after Men's flag went in", at 0:32, Men's in at 0:30 and RACK's own at 0:51; read as part of the
+            # opening's run, the play from RACK's cap said "RACK stays")
+            their_first = next((u for u, h in M.st.caps if h != f["tm"]), None)
+            if went_at <= int(f["start"]) + SPLIT_STEP or (f["pregame"] and went_at <= int(f["end"]) + SPLIT_STEP and (their_first is None or M._went_to_run(r2) <= their_first + SPLIT_STEP)): from_start.add((f["tm"], int(f["start"])))
             if went_at <= int(f["end"]) + SPLIT_STEP and not by_form: first_leg[(f["tm"], int(r2["pickup"]))] = {"runner": f["capper"] or f["runner"], "e": int(f["end"])}
             if went_at <= int(f["end"]) + SPLIT_STEP: second.add((f["tm"], int(r2["pickup"])))                     # ... and it is a double run only from then (R-484; his mark, RJT v RACK 1:41: "derv single runs twice"): the first run of the pair is a single run when the other team decides against it. The second player has to have gone back by the cap (R-472: "while the first is still capping"; his mark, Men v Crew 11:32, "a single run half run for Men": the AoB Derv caps at 11:36 and the Ranger sets off at 11:43)
     for f in M.flags_record():
@@ -1248,7 +1256,7 @@ def _hard_res(M):
                     u = min(int(td) + 1, M.T)
                     while u <= M.T and not M.AL[a][u]: u += 1
                     if u > M.T or u - td < HARD_RES_DEAD_S: continue
-                    if abs(u - round(u / RES_EVERY) * RES_EVERY) > 3: out[tm].append([u, a])
+                    if min(M.st.res_phase(u), RES_EVERY - M.st.res_phase(u)) > 3: out[tm].append([u, a])
         M._hres = {tm: sorted(v) for tm, v in out.items()}
     return M._hres
 
@@ -1545,7 +1553,7 @@ def res_factors(M, p):
     stay. The 12:00 breakpoint of R-613 is recorded (`late`) and not counted: it showed nothing in the stays. A record beside the call and no verdict (R-617:
     whether a stay there is a mistake is not known; the engine says what the team stood at, what stood against the stay and what followed)."""
     st, mo = p["at_told"]["state"], p["at_told"]["after"][str(FLAG_AFTER_S[0])]["morale"]
-    B = next(b for b in range(RES_EVERY, M.T + RES_EVERY + 1, RES_EVERY) if b > p["t0"])        # the res the play is told for (it is told RES_READ_S before it, or LEAVE_RES_S or less before it)
+    B = M.st.next_res(p["t0"])        # the res the play is told for (it is told RES_READ_S before it, or LEAVE_RES_S or less before it)
     f = {"morale": mo[0][0] - mo[1][0], "stand": st["stand"] == "own", "res": B}
     f["morale_behind"] = f["morale"] <= -RES_MORALE_BEHIND; f["late"] = B >= RES_LATE_S
     f["against"] = int(f["morale_behind"]) + int(not f["stand"])
@@ -1647,7 +1655,7 @@ def res_spots(M):
         if r["kind"] == "left before res": told.setdefault((r["tm"], r["t"] + r["s"]), "left")
     for tm in st.teams:
         foe = 3 - tm
-        for B in range(RES_EVERY, T + 1, RES_EVERY):
+        for B in st.res_marks(T):
             u = B - RES_SPOT_S
             if B + 20 >= M.over - SPLIT_STEP: continue                    # a base res that falls on the end of the match is none (as for the plays)
             att = [a for a in st.players[tm] if M.AL[a][u] and M.P[a][u] and M._deep(a, u) in inb]

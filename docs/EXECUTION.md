@@ -92,8 +92,8 @@ to kill and on every numbers advantage, attempt by attempt, with the enemy's cre
     not used on a protted target is a fault on a spike that failed, by his ruling; the check's result is shown beside
     it (it read backwards in stage X3).
 15. **Well of the Profane** is not needed (R-730).
-16. **An even 8v8 or 7v7**: both teams are read as trying to kill (R-731, R-781). An even 6v6 or fewer while a split
-    is out gets its row in round 2, read the same way unless the play's job says otherwise (R-914, amending R-868).
+16. **An even 8v8 or 7v7**: both teams are read as trying to kill (R-731, R-781). An even main fight of 6v6 or fewer while a split
+    is out has its row too (`main_even_rows`), read the same way unless a play of the main fight itself gives it another job (R-914, amending R-868).
 17. **Question 3's window** is the whole numbers advantage (R-732).
 18. **The enemy's credit** is shown apart from our faults (R-733).
 19. **Amounts shown** (R-734): each missed chance with what it would have stopped or added, measured, not ranked.

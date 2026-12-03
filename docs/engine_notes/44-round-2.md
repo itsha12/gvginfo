@@ -266,6 +266,43 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
 - Decided by Claude (his to overrule): a cancelled resurrection is counted, not named (fake casts); the three returns the record does not explain
   are said as they are.
 
+## Step 13a: a snare ready and unused (`execution.snare_chances`, `say_snare`; `execution.py snares`; the specification's 3.7; R-916, R-991; 2026-12-02)
+- What it is. A record beside the plays (`flag_cost[rid].snares`), the mirror of `flag_saves` and `escapes`, read for the team that holds the snare.
+  Two units (`unit`): `push`, a player pushing the other team's runner over the push (the spans and the pushers `runner_pushed` reads, moved unchanged
+  into `_push_spans` and `_pushers`, which both readings call); `collapse`, a defender who came to a collapse on a split (the defenders' play of the
+  stretch `escapes` reads), for each player of the split. One row for each holder, snare and target over the span. No play reads it.
+- A chance: a stretch in which the target is alive and not slowed already, the holder is pushing him or came to the collapse, the target is in the
+  skill's reach (`intr_range`: bow range, melee reach, cast range; half of it for a skill of half range) and the holder could use it (a spell or signet
+  by `_free_to`; an attack or a stance by its recharge, his hands, his energy, and not Blinded). It counts where it stood `REACT_S` or he used it.
+- The rows. `snare unused`: he had the chance and began no snare of that kind on the target in the whole span (`chances`, `open_s`; `elsewhere` where
+  he used it on another player in a chance: then no fault). A fault where the target got away (`away`: the flag was captured and the runner did not die
+  on the push; the split player did not die within `SAVE_DEATH_S`), context where he did not. `snare used`: good; `uses` [second, seconds after the
+  chance began, landed, seconds it cost him], with the chances he left besides as a figure. No new cut-off (R-465).
+- The list (`round2_lists.json`, group 7; `GROUP_RULES[7]` is `_slows`): tagged as slowing a foe, the catalogue's not-snares left out. Left out by
+  Claude, each with its reason in the file (the record cannot tell their chance): Axe Rake, Crippling Slash (adrenaline), Black Mantis Thrust, Mantis
+  Touch, Grasping Earth, Spike Trap, Aura of Thorns, "You're All Alone!", Mind Freeze. On a condition the reading tests: Melandru's Shot and Harrier's
+  Grasp (the target moving, by his position samples), Maiming Spear (Bleeding), Freezing Gust (no Water Magic hex on him).
+- The development set (82 matches): 451 rows in 64 matches. Push: 159 used, 25 unused with the flag in (faults), 16 unused, flag not in. Collapse: 168
+  used, 40 unused and he got away (faults), 43 unused and he died. Faults by skill: Caltrops 20, Pin Down 18, Signet of Pious Restraint 7, Harrier's
+  Grasp 5, Siphon Speed 4, Freezing Gust 4. Rows by skill: Harrier's Grasp 132, Caltrops 111, Pin Down 68, Siphon Speed 32.
+- **Found, a limit of the record (a check, R-707; not mended):** of 474 uses, 183 read as landed, 51 as not, 240 as "not recorded". The effects record
+  names no caster for a Cripple from a melee hit under Harrier's Grasp (194 uses: all "not recorded" unless a Cripple of his is named), and writes
+  Caltrops' Cripple as a condition of no kind and no caster beside its Bleeding (옷옷옷옷 v RACK a8ba43a8, 6:18 and 6:31). So (a) `landed` and `cost_s` are
+  not to be said for those two skills, and (b) a player Crippled by Caltrops is not read as slowed by `_snare_at`, `flag_saves` or `escapes`, and
+  may be given a chance here while he is Crippled. To do before the checkpoint: count the conditions of no kind over the counted matches and say
+  whether one beside a Bleeding at a Caltrops' end is its Cripple; then `E.crip` takes it in and the three readings are run again.
+- Checks: against the run before, no play differs (6,936 the same) and no other record differs (6,903 execution records but for the new `snares`
+  key); `review.py score` with main's key: 323 Classic rows pass, the other counts the same.
+- Example for his eye: RJT v RACK (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map), RACK's Ranger pushing RJT's Mes/A 10:04 to
+  10:49: Pin Down ready and the runner in bow range for 21.5 s from 10:05, never used on him; the flag went in. Men v RACK 45cf6756, 1:11 to 3:53:
+  Men's Ranger used Pin Down on RACK's Mes/A seven times, five landed, 17.8 s of his flag time.
+- For Sentences and Report: `flag_cost[rid].snares` ({t, tm, team, foe, id, who, unit, span, on, on_id, skill, away, died, chances, open_s, side,
+  kind; `uses`, `landed`, `cost_s` or `elsewhere`; `flag` on a push; `play`, `full` on a collapse}); each execution record's `snares` (`own`, `their`);
+  `execution.say_snare(r)`. `gap_faults` takes its faults ("snare unused: he got away").
+- Decided by Claude (his to overrule): one row a holder, snare and target over the span, a fault only where none was begun on him in the whole span;
+  a target slowed already is no chance; a backline monk who came to a collapse with a snare is read as any defender; group 7's left-outs.
+- Not built (round 3, R-991): the split's speed and escape skills kept for its escape; how fast NPCs fell; when a split left and the chase.
+
 ## His answers on step 1 (R-941, R-942) and the two faults from Men v RACK 0:51 (2026-12-01, a second session)
 - **A late removal (R-941).** A `slowed` row whose removal came after a chance holds `wait_s` (first chance to the removal landing), `slower_pct`
   (how much slower than the usual wait, in per cent; under nought, quicker) and `late`: more than `LATE_REMOVAL` (1.5, his figure) times the usual
@@ -329,3 +366,41 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
   took four and six seconds, with the flag lying at the obelisk between. The specification's "2 caps in 80 counted matches" counted flags left lying
   at the obelisk, which a cap does not leave. Put to him with two matches to look at (HANDOFF, "Open for Denning"): R-931's count and R-937's
   "one line a cap" rest on it.
+
+## R-947's check: do the faults found explain the gap (`execution.gap_check`, `say_gap`; `execution.py gap`; 2026-12-02)
+- **What it reads.** `python execution.py gap <decisions file> <plays file> [--json out] [--top n]`. The decisions are the facts a decision's sentence is
+  written from (`cases.usual_facts` of the Sentences lane, taken in read only from the worktree of `round2-sentences` 4c6a52d9, not merged: one row a
+  decision with `rid`, `kind`, `team`, `foe`, `window`, `own.win_points`, `usual.win_points`; written by a scratch driver, kept in the sessions' shared
+  notes folder, `r947/usual_all.py`). The gap of a decision is its own change in the chance of winning over its window (his times, R-984 to R-986) less
+  the usual one of the same call in like spots, in win points. Its faults are the rows of the match's records inside the window (`GAP_LISTS`: a death's
+  missed chances, the dying team's; a failed spike's, the attackers'; the triggers walked into, balling, Flail lock, a monk's cast caught inside a kill
+  attempt; round 2's flag run, runner pushed, escape and split target rows where `side` is `fault`), the team's own and the other team's apart.
+- **What it gives, by kind of moment.** The shortfall (the gaps under the usual, summed) shared between decisions with a fault on one of the team's
+  deaths, with other faults only, and with none found, each beside its share of the decisions; the mirror for the surplus and the other team's faults;
+  a least-squares fit of the gap on the net count of each kind of fault, with its share of the spread on the decisions fitted and on matches held out
+  (`cache.fold_of`); each fault's win points and what it carries; then the largest moments under the usual with no fault of the team's found, `top` a
+  kind, one a moment (overlapping windows of a match are one), each with its link and time, and said where the match ends inside the window.
+- **No cut-off is set (R-465).** Every gap under the usual counts at its size; a fault counts whatever it cost. A fault row with no second or team, a
+  decision with a result and no window, a match the decisions name that the plays file lacks: each stops the run (R-460). A record the plays file was
+  run without is named in the first lines ("NOT in this plays file"); a decision with no usual result or no result read is counted and said.
+- **Round 1's plays (run 46674645824, 1,015 matches; the win model's wide series; round 1's faults only).** 21,129 decisions, 20,158 read (534 with no
+  result, 437 with too few like spots). All kinds: decisions with a fault on a death of their own are 16% of the decisions and hold 36% of the
+  shortfall (mean gap -6.2); other faults only 48% and 39% (+1.1); none found 36% and 26% (+1.4). By kind the "none found" share of the shortfall:
+  a flag in hand 7%, run again 18%, a flag run answered 19%, numbers 20%, the main fight with a split out 25%, the base res 31%, a split 34%, their
+  boost 43%. The fit: the counts of faults account for 8% of the spread of the gaps (8% on unseen matches); by kind 14% run again, 13% a flag run
+  answered, 9% the main fight, 8% a split and their boost, 5% numbers, 2% the base res. So the faults go with the gap in the right direction, and
+  explain little of its size: his doubt (R-947) holds on today's faults. Most carried: a death with a missed prot (-1.1 a fault), a monk's cast
+  caught inside a kill attempt (-3.5), balling (-0.24, by its count), a death with a missed interrupt (-0.9), Bull's Strike walked into (-0.8). No
+  sign of cost: Flail lock, Harrier's Toss, Backfire, a spike with a strip unused (+0.7: the wrong sign).
+- **The development set with round 2's faults (82 matches, 2,308 decisions read).** The same shape (none found: 36% of decisions, 27% of the
+  shortfall); the fit 15% on the decisions and 10% on unseen matches; by kind it does not hold up unseen (too few decisions a kind). Of round 2's
+  rows, "the flag run: not interrupted" carries most (-2.0 a fault, 221 found).
+- **To know when reading it.** A fault on a death means a death, and the price counts a death: part of that group's gap is the death itself. Three of
+  round 1's five largest no-fault moments hold the match's end in their window (the fall is the loss). The largest of all (One v Team 22:30, Dz v hook
+  8:32, 96% to a loss inside 90 s with nobody dead) are to be looked at as a check of the price or the match end before they are shown to him.
+- **Checks.** The development set: 6,936 plays, the same before and after (`compare.py`: 0 changed, gone or new); `review.py score` with main's
+  key: 323 Classic rows pass, none fails. The "match ends inside" words were added after that run: they touch `gap_check`'s output alone.
+- **Wanted from Sentences (its list):** `cases.usual_lines` records to carry `window` and `foe`, and `cases.py usual` to take every match, so the
+  checkpoint runs the check from `cases.py usual --json` with no driver.
+- **Decided by Claude (R-899):** the three groups (a fault on a death; other faults only; none found); net counts in the fit (the team's less the
+  other team's); three moments a kind shown.

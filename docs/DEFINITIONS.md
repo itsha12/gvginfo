@@ -766,9 +766,9 @@ energy, degen, execution; the last section says where every ruling no other page
   Frenzied Defense or Primal Rage up during an attempt (R-740, R-768; Healing Signet's armour penalty is context); Deep Wound not removed on a spike target or to prevent a death, Daze
   left on another monk (R-725); any condition left by a non-monk who carries removal (R-726). Standing in area damage
   (R-735, R-803) is set aside for now and not read (R-807).
-- An even 8v8 or 7v7 with no other job: both teams are read as trying to kill (R-731, R-781); an even 6v6 or fewer
-  while a split is out gets its row in round 2, read the same way unless the play's job says otherwise (R-914,
-  amending R-868). Question 3 (why a team that should have
+- An even 8v8 or 7v7 with no other job: both teams are read as trying to kill (R-731, R-781); an even main fight of 6v6 or fewer
+  while a split is out has its row too, read the same way unless a play of the main fight itself (its players half or more of its
+  team's side of the fight) gives it another job (R-914, amending R-868; built on `round2-reading`). Question 3 (why a team that should have
   killed did not) is read over the whole numbers advantage (R-732). The enemy doing well is shown as their credit,
   apart from our faults (R-733). Cut-offs (too deep, monk following, nothing in melee reach, the floor of a burst on a
   hurt player) are set from the data (R-741); the pressure line is his (R-779).

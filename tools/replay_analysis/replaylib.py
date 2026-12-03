@@ -31,6 +31,7 @@ class Match:
             tab = (_spawn_table().get(self.o["meta"].get("map")) or {}).get("stand")
             if tab: self.stand = (float(tab[0]), float(tab[1]))
         self.roles = self._role_names()
+        self._res = None                                      # the base res against the stored clock (R-907; `res_clock`)
         self._src, self._x = None, None                       # where the replay was read from, for the file beside it (extras.py)
 
     @classmethod
@@ -71,6 +72,18 @@ class Match:
         m = cls(json.loads(gzip.decompress(raw)))
         m._src = ("branch", report_id, repo, idx["matches"][report_id])
         return m
+
+    # ---- the base res against the stored clock (R-907, round 2's step 12)
+    def res_clock(self):
+        """{off, kind, n, phase, away}: the seconds this match's base res lies off the two-minute mark of its stored clock, from its own base res
+        (`execution.res_offset`). Read once a match."""
+        if self._res is None:
+            import execution
+            self._res = execution.res_offset(self)
+        return self._res
+
+    @property
+    def res_off(self): return self.res_clock()["off"]
 
     # ---- basics
     def team(self, a): return self.A[a].get("team") if isinstance(a, int) and a < len(self.A) else None

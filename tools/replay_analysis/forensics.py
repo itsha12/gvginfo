@@ -53,6 +53,7 @@ SWING_LOOK_S = 3.0          # a hit is an attack's where its attacker began an a
 REACT_S = 0.2               # R-716: the time to see a thing and act on it, before the cast itself; ping left out. The clock starts at the first big hit for a prot or
                             # a heal and at the cast's start for an interrupt (R-748)
 AFTERCAST_S = 0.75          # knowledge/mechanics.md, Casting: a finished spell, signet or ritual holds its caster this long (no aftercast on an attack skill, stance, shout or flash)
+INSTANT_SAME_S = 1.0        # an instant skill recorded both as begun and as used within this long is one use (`Forensics.casts`)
 SPIKE_DMG, SPIKE_S = 400, 3 # a spike as `events._spikes` reads it: a monk with one on himself (from its first hit) is not available to another player (R-747)
 # R-780: a burst that takes most of a hurt player's health is a spike too, above a floor ("if a player is at 50hp, a skill cast on him that does 50 damage is
 # not really a spike"). The share and the floor are the engine's, from the data (R-741; development set, 2026-11-27, 82 matches): at two thirds of his health
@@ -378,6 +379,17 @@ class Forensics:
             self._casts = out
             self._use = collections.defaultdict(list); self._by_agent = collections.defaultdict(list)
             for x in out: self._use[(x[0], x[1])].append(x[2]); self._by_agent[x[0]].append(x)
+            # An instant skill (a stance, a shout, a flash enchantment, a skill with no cast) is no cast: gvg.report records its use as
+            # `skill.activated` ("ca": [t, "ca", agent, None, skill, None]), with no start and no end. It is a use, for the recharge (`last_use`,
+            # `ready`), and holds no cast window. A few are recorded with a start as well (8 of 3,478 on the sample of notes 44): one use.
+            inst = False
+            for e in self.ev:
+                if e[1] != "ca" or e[4] is None: continue
+                k, t = (e[2], e[4]), e[0] / 10
+                if any(abs(u - t) <= INSTANT_SAME_S for u in self._use.get(k, ())): continue
+                self._use[k].append(t); inst = True
+            if inst:
+                for L in self._use.values(): L.sort()
         return self._casts
 
     def stopped_by(self, c):

@@ -1,0 +1,136 @@
+{
+ "about": "How long a dead player stays down (features.py time-down; R-965): for each dead player at each 5 s reading, by the seconds to the base res (bands of 10 s: the key's first part is the band's lower edge) and whether a living teammate stands within casting range of him (the second part, 1 or 0), the mean seconds until he is next read alive. Read by the win model's candidate input down_usual_diff_s.",
+ "matches": 1012,
+ "cells": {
+  "0|0": {
+   "readings": 7074,
+   "matches": 919,
+   "mean_s": 5.7
+  },
+  "0|1": {
+   "readings": 2485,
+   "matches": 783,
+   "mean_s": 5.7
+  },
+  "10|0": {
+   "readings": 13998,
+   "matches": 948,
+   "mean_s": 13.1
+  },
+  "10|1": {
+   "readings": 4856,
+   "matches": 843,
+   "mean_s": 12.6
+  },
+  "20|0": {
+   "readings": 13057,
+   "matches": 949,
+   "mean_s": 22.8
+  },
+  "20|1": {
+   "readings": 4791,
+   "matches": 834,
+   "mean_s": 21.3
+  },
+  "30|0": {
+   "readings": 11896,
+   "matches": 933,
+   "mean_s": 32.5
+  },
+  "30|1": {
+   "readings": 4800,
+   "matches": 869,
+   "mean_s": 29.6
+  },
+  "40|0": {
+   "readings": 10414,
+   "matches": 943,
+   "mean_s": 42.2
+  },
+  "40|1": {
+   "readings": 4905,
+   "matches": 873,
+   "mean_s": 37.1
+  },
+  "50|0": {
+   "readings": 9095,
+   "matches": 931,
+   "mean_s": 51.4
+  },
+  "50|1": {
+   "readings": 4581,
+   "matches": 862,
+   "mean_s": 44.2
+  },
+  "60|0": {
+   "readings": 7254,
+   "matches": 882,
+   "mean_s": 60.1
+  },
+  "60|1": {
+   "readings": 4303,
+   "matches": 862,
+   "mean_s": 50.5
+  },
+  "70|0": {
+   "readings": 5930,
+   "matches": 821,
+   "mean_s": 68.5
+  },
+  "70|1": {
+   "readings": 4049,
+   "matches": 839,
+   "mean_s": 56.2
+  },
+  "80|0": {
+   "readings": 4456,
+   "matches": 725,
+   "mean_s": 75.9
+  },
+  "80|1": {
+   "readings": 3572,
+   "matches": 816,
+   "mean_s": 61.2
+  },
+  "90|0": {
+   "readings": 3241,
+   "matches": 638,
+   "mean_s": 83.0
+  },
+  "90|1": {
+   "readings": 2976,
+   "matches": 779,
+   "mean_s": 65.5
+  },
+  "100|0": {
+   "readings": 2580,
+   "matches": 562,
+   "mean_s": 91.1
+  },
+  "100|1": {
+   "readings": 2259,
+   "matches": 709,
+   "mean_s": 68.0
+  },
+  "110|0": {
+   "readings": 2843,
+   "matches": 487,
+   "mean_s": 104.8
+  },
+  "110|1": {
+   "readings": 1631,
+   "matches": 604,
+   "mean_s": 68.9
+  },
+  "120|0": {
+   "readings": 1687,
+   "matches": 333,
+   "mean_s": 112.6
+  },
+  "120|1": {
+   "readings": 348,
+   "matches": 250,
+   "mean_s": 64.7
+  }
+ }
+}

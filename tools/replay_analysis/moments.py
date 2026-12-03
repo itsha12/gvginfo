@@ -178,6 +178,7 @@ class Moments:
         self._fi, self._mv, self._sf, self._gr, self._und = None, None, None, None, None
         self._lost = {}
         self._fpush, self._lead, self._leadl, self._lead_on, self._so, self._hitc, self._mc, self._tim = None, None, None, None, None, None, None, None
+        self._lead_parts = None
         self._wo = None
         self._fc, self._tl_, self._npcd, self._bst, self._lord = {}, None, None, None, None      # fights by second; the map's numbers every 2 s; NPC deaths; boosts landed
         self.side_cut = set()                                # seconds at which a side fight was cut off a bigger one (counted for the thresholds table)
@@ -1483,7 +1484,7 @@ class Moments:
         inb = self.base_zones()
         for tm in st.teams:
             foe = 3 - tm
-            for B in range(RES_EVERY, self.T + 1, RES_EVERY):
+            for B in st.res_marks(self.T):
                 u = B - 6
                 att = [a for a in st.players[tm] if self.AL[a][u] and self._deep(a, u) in inb]
                 if not att: continue
@@ -1823,8 +1824,8 @@ class Moments:
             for tm in st.teams: out[tm] = {t: None for t in range(0, T + 1, S)}
             self._lead = out; return out
         trip = {tm: back[tm] + home[tm] for tm in st.teams}
-        def parts(tm, t, owner):
-            x = next((x for x in span[tm] if x[0] <= t < x[1]), None)
+        def parts(tm, t, owner, at=None):                       # `at`: the tenth of a second the flags are read at (`lead_value`'s `cap`: second t with its cap landed)
+            x = next((x for x in span[tm] if x[0] <= (t if at is None else at) < x[1]), None)
             runner = 0.0
             if x and x[2] is not None and self.AL[x[2]][t]: go = w(self.P[x[2]][t], hall.stand)
             else:
@@ -1845,22 +1846,31 @@ class Moments:
         for t in range(0, T + 1, S):
             owner, _ = st.stand_owner(t)
             for tm in st.teams: out[tm][t] = parts(tm, t, owner)
-        self._lead = out
+        self._lead, self._lead_parts = out, parts
         return out
 
-    def lead_value(self, tm, t):
-        """The team's flag lead at second t: its tally less the enemy's, in flags (R-408). None when it cannot be read."""
-        v = self._lead_values(); u = min(max(int(t), 0), self.T) // SPLIT_STEP * SPLIT_STEP
+    def lead_value(self, tm, t, cap=False):
+        """The team's flag lead at second t: its tally less the enemy's, in flags (R-408). None when it cannot be read.
+        `cap`: with the cap of its own second, as `_state` reads the stand. The tally is kept every SPLIT_STEP on the whole second, and a cap is recorded to
+        the tenth of a second: one recorded after that reading and before second t is out is in the stand `_state` gives and was not in the lead beside it
+        ("flags level" on a position that holds the stand it has just taken: his check on Men v RACK 0:51, 2026-11-30). Where there is such a cap both
+        tallies are read at second t itself with the cap landed: the stand its new holder's, the capped flag no longer in hand."""
+        v = self._lead_values(); t = min(max(int(t), 0), self.T); u = t // SPLIT_STEP * SPLIT_STEP
         a, b = v[tm][u], v[3 - tm][u]
+        if cap and self._lead_parts is not None and any(u < c <= t + 0.999 for c, _h in self.st.caps):
+            owner = self.st.stand_owner(t + 0.999)[0]
+            a, b = self._lead_parts(tm, t, owner, t + 0.999), self._lead_parts(3 - tm, t, owner, t + 0.999)
         return None if a is None or b is None else round(sum(a) - sum(b), 2)
+
+    @staticmethod
+    def _lead_band(v): return 0 if v is None or v < LEAD_HALF else 1 if v < LEAD_ONE else 2 if v < LEAD_ONE_HALF else 3 if v < LEAD_TWO else 4
 
     def _lead_levels(self):
         """{team: {second: 0 to 4}}: the bands of the lead Denning ruled (R-408). 0 = under LEAD_HALF (level, or
         behind); 1 = about half a flag up; 2 = a flag up (LEAD_ONE); 3 = a flag and a half (LEAD_ONE_HALF); 4 = two
         flags or more (LEAD_TWO)."""
         if self._leadl is None:
-            band = lambda v: 0 if v is None or v < LEAD_HALF else 1 if v < LEAD_ONE else 2 if v < LEAD_ONE_HALF else 3 if v < LEAD_TWO else 4
-            self._leadl = {tm: {t: band(self.lead_value(tm, t)) for t in range(0, self.T + 1, SPLIT_STEP)} for tm in self.st.teams}
+            self._leadl = {tm: {t: self._lead_band(self.lead_value(tm, t)) for t in range(0, self.T + 1, SPLIT_STEP)} for tm in self.st.teams}
         return self._leadl
 
     def flag_lead(self):
@@ -1890,9 +1900,10 @@ class Moments:
                      enemy_flag="at the spawn" if theirs is None else ("in hand" if theirs[2] is not None else "on the ground"))
         return sorted(out, key=lambda r: r["t"])
 
-    def lead_at(self, tm, t):
+    def lead_at(self, tm, t, cap=False):
         """The team's flag lead at second t in words (R-408): None under half a flag, else "half a flag", "a flag",
         "a flag and a half" or "two flags"."""
+        if cap and any(min(max(int(t), 0), self.T) // SPLIT_STEP * SPLIT_STEP < c <= int(t) + 0.999 for c, _h in self.st.caps): return LEAD_WORDS[self._lead_band(self.lead_value(tm, t, cap=True))]
         return LEAD_WORDS[self._lead_levels()[tm][min(max(int(t), 0), self.T) // SPLIT_STEP * SPLIT_STEP]]
 
     def _between(self, a, b, t):
@@ -2237,7 +2248,7 @@ class Moments:
         for x in self.attempts():
             if x.get("solo") == "other" or x["end"] in ("killed", "match ended"): continue
             tm = x["tm"]; foe = 3 - tm
-            for B in range((int(x["t_in"]) // RES_EVERY + 1) * RES_EVERY, min(int(x["t1"]) + LEAVE_RES_S, T) + 1, RES_EVERY):      # every base res the attempt ran up to: it may go back in afterwards
+            for B in st.res_marks(min(int(x["t1"]) + LEAVE_RES_S, T), int(x["t_in"])):      # every base res the attempt ran up to: it may go back in afterwards
                 last = max((u for a in x["ids"] for u in range(max(B - LEAVE_RES_S, int(x["t_in"])), min(B, int(x["t1"])) + 1) if u % SPLIT_STEP == 0 and self.AL[a][u] and self._deep(a, u) in inb), default=None)
                 if last is None or last >= B: continue
                 res = [b for b in st.players[foe] if not self.AL[b][max(B - 6, 0)] and any(self.AL[b][u] for u in range(B - 3, min(B + 4, T) + 1))]
@@ -2402,6 +2413,28 @@ class Moments:
                     if dist(u0) is not None and dist(u0) - min(ds) >= FIGHT_CLOSE and peak - min(ds) > 0.5 * (dist(u0) - min(ds)): return u
                     u -= 2
             u = for_good(u)
+            # ... and a runner who stopped short of his spawn on his way home, alone, was still on his way: the walk before the stop is the same going back (his
+            # amended Classic row, Men v RACK 0:51, 2026-11-30: RACK's Mes/A turns for home at 0:32 as Men's flag goes in, is met by Men's Ranger 2,000 from his
+            # spawn at 0:42, fights him there for 8 s and takes the flag up at 0:57; read from the last leg alone he had walked under 1,500 and had not waited,
+            # so he had "neither set off nor waited", and the run was told from its pickup as a single run sent after RACK's own cap, a double run by his word
+            # and by the flag's own record). Asked only of a runner whom the last leg leaves with neither: a walk that is a set-off by itself is told as it
+            # was (read through every stop, twelve of his Classic flag rows start elsewhere: tried and taken out, 2026-12-01). The stop is passed over while
+            # he stands apart from his team's main group (a player who stood with his team, or fell back with it, before he went has not set off yet: that
+            # reading stays) and gives up less than an aggro bubble of the ground he had made (FIGHT_CLOSE, the leaving of R-464 as above); the walk that
+            # brought him there is then read as every walk is (`for_good`). That walk has to be a leaving of the field: he turned for home from outside his
+            # own base and pit. A player at home with his team who moves about in his own pit before the new flag is there has gone back for nothing (Men v
+            # hold 10:12, a Classic row: hold's Earth Ele, in his pit while Men fights there, walks across it to the spawn at 9:44, steps away and takes
+            # the flag at 10:02; read through his stop that was a runner sent at 9:44, and Men's run of 10:12 the answer to it)
+            home = lambda v: self.place_at(a, v)[1] == self.st.side.get(tm) and self.place_at(a, v)[0] in ("pit", "base")
+            stop = lambda v, u0: v >= 4 and dist(v) is not None and dist(u0) is not None and a not in self.st.main_group(tm, v) and dist(v) < dist(u0) + FIGHT_CLOSE
+            short = lambda v: c[1] >= 2 and tp - waited < 10 and dist(v) is not None and dist(v) - SPAWN_R <= 1500      # neither a set-off nor a wait, as both are read below
+            while short(u) and stop(u, u):
+                v = u - 2
+                while stop(v, u) and not nearer(v): v -= 2
+                if not (stop(v, u) and nearer(v)): break
+                w = for_good(v)
+                if home(w): break
+                u = w
             # ... and no earlier than he let go of the flag before: a runner who caps and goes straight back has not set off while he still carried it (hold v RACK
             # 10:49, 2026-11-19: the Earth Ele was read turning for home 2 s before his own cap at 10:51, which made one player's two single runs, R-485, look like a
             # second player gone back before the cap)
@@ -2426,7 +2459,6 @@ class Moments:
             # a player who has not been out of his own base since the gates opened did not turn for home: he waited back for the flag (his words on Men v RACK 0:51,
             # 2026-11-20: "Warrior was waiting back, he didn't go back at 0:04"; the Hammer A walks from the gate to his spawn at 0:04 and waits there from 0:12).
             # `waited_back` says so wherever his run is told; the run record itself is left as it was (the plays read from it are his Classic rows: Men v RACK 0:51)
-            home = lambda v: self.place_at(a, v)[1] == self.st.side.get(tm) and self.place_at(a, v)[0] in ("pit", "base")
             waited_back = set_off is not None and tp - waited >= 10 and all(self.AL[a][v] and self.P[a][v] and home(v) for v in range(0, set_off + 1, 2))      # he waited there: a player sent back for a flag nobody brought turned for home (Men v hold 0:15, a Classic row)
             part = self._part_carries(L)                     # R-535: a defender's part-run is on its way nowhere
             pr |= part
@@ -2970,8 +3002,8 @@ class Moments:
              "enemy_boost": self.boost_worth(foe, t), "own_boost": self.boost_worth(tm, t)}
         nd = self._npc_deaths()                          # the NPCs each team has lost so far, [pit NPCs, footmen], own then enemy: part of the position a call is made from (similar cases, and the price of a result)
         s["npcs_lost"] = [[sum(1 for u, k2, kd in nd if k2 == k and u <= t and kd in ("knight", "archer", "bodyguard")), sum(1 for u, k2, kd in nd if k2 == k and u <= t and kd == "footman")] for k in (tm, foe)]
-        s["flag_lead"] = self.lead_value(tm, t)          # in flags, the tally of R-408 (None on a hall whose walks cannot be read)
-        s["lead_band"] = self.lead_at(tm, t)             # his bands: None under half a flag, "half a flag", "a flag" ...
+        s["flag_lead"] = self.lead_value(tm, t, cap=True)          # in flags, the tally of R-408 (None on a hall whose walks cannot be read), with the cap of its own second as the stand above
+        s["lead_band"] = self.lead_at(tm, t, cap=True)             # his bands: None under half a flag, "half a flag", "a flag" ...
         return s
 
     def _ladder(self, tm, kind, side):
@@ -3617,8 +3649,13 @@ def match_records(rid):
     DTH_ = execution.deaths(EX_, ATT_, PRS_, TRG_)                                 # every death with the checked chances missed (stage X4), a death with no spike read from its pressure attempt
     THR_ = execution.thrown(EX_, ATT_)                                       # R-837: every spike thrown, whatever landed (a spike Aegis stops is no kill attempt); kept beside the plays
     FLS_, CGT_ = execution.fails(EX_, ATT_), EX_.caught()                    # every spike that did not kill with the strip missed (R-729, R-744), and the casts into a ready interrupt (R-743)
+    SAV_ = execution.flag_saves(EX_, ATT_)                                   # round 2 (3.1; R-910, R-922): saving a flag run, in seconds of flag time; kept beside the plays, no play reads it
+    PSH_ = execution.runner_pushed(EX_, P)                                   # round 2 (3.2; R-910, R-922): the runner pushed and his speed; kept beside the plays, no play reads it
     EVN_ = execution.even_rows(EX_, P, ATT_, PRS_, DTH_, FLS_, CGT_)         # the even 8v8's execution-only rows (R-731): no play and no job, both teams read as trying to kill
-    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
+    ESC_ = execution.escapes(EX_, P)                                         # round 2 (3.4; R-909): escapes from a collapse, a split player slowed and what was done about it; kept beside the plays, no play reads it
+    TGT_ = execution.split_targets(EX_, P, ATT_)                             # round 2 (3.4; R-909): target choice on the split attempt by attempt, NPC damage in its order, NPC damage taken against the job; kept beside the plays, no play reads it
+    SNR_ = execution.snare_chances(EX_, P)                                   # round 2 (step 13a; R-916, R-991): a snare ready and unused on a pusher or at a collapse; kept beside the plays, no play reads it
+    EXTRA[rid] = {"runs": M.runner_cost(), "duty": [M.flag_duty()[tm] for tm in (1, 2)], "plays": P, "execution": execution.record(M, rid, P, EX_, DTH_, FLS_, CGT_, ATT_, PRS_, TRG_, BAL_, POS_, THR_, SAV_, PSH_, ESC_, TGT_, SNR_), "flag_saves": SAV_, "snares": SNR_, "runner_pushed": PSH_, "escapes": ESC_, "split_targets": TGT_, "round2_checks": execution.round2_checks(EX_), "triggers": TRG_, "balled": BAL_, "positions": POS_, "untagged": execution.untagged(EX_), "attempts": ATT_, "pressure": PRS_, "even": EVN_, "deaths": DTH_, "thrown": THR_, "fails": FLS_, "caught": CGT_, "caught_by_player": execution.caught_by_player(CGT_), "casting": {str(k): v for k, v in __import__("casting").record(M.m, rid)["monks"].items()}, "split_ticks": ticks, "flag_ends": M.flag_ends(), "selfcheck": jobs.selfcheck(M), "flags": jobs.bench_rows(M), "opening": jobs.opening(M)["words"], "res_spots": spots, "flag_hands": jobs.flag_hands(M), "end_play": M.end_play() if M.hall is not None else None,
                   "energy": energy.record(M, P, ticks, spots), "excuse": energy.excuse(M, P), "split_holds": jobs.split_holds(M, P),
                   "flag_moments": dict(collections.Counter(r["moment_rule"] for r in M.run_starts() if r["set_off"] is not None))}
     EXTRA[rid]["res_clock"] = execution.res_clock(EX_)       # R-907: where the base res falls on the stored clock (a count for his eye; nothing reads it)
@@ -3739,6 +3776,13 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     def part(r):
         with open(os.path.join(parts, r + ".json")) as f: return json.load(f)
     fm, fe, ep, ut, ut_m, sc, n_rec = collections.Counter(), collections.Counter(), [], collections.Counter(), 0, [], 0
+    tg = collections.Counter()                              # round 2 (3.4): target choice on the split
+    es, es_d = collections.Counter(), collections.Counter()   # round 2 (3.4): the rows of escapes from a collapse by side and kind, and those a death followed within 10 s
+    sn = collections.Counter()                              # round 2 (step 13a): the rows of a snare ready and unused by unit, side and kind
+    r2, sv = [], collections.Counter()                      # round 2: each match's checks of the data, and the rows of saving a flag run by side and kind
+    pv, dwaits = collections.Counter(), []                  # ... the rows of the runner pushed (3.2) the same way, and every wait of a pushed runner to use a defence that was ready
+    waits = []                                              # ... and every wait from the first chance to a removal landing on a slowed runner (R-941: the usual one is the measure of a late removal)
+    da, ds, da_s, da_odd = collections.Counter(), collections.Counter(), [], []      # step 13b: deaths by how they ended; resurrections stopped; seconds dead to the base res
     rc = []                                                 # R-907: each match's base res against the stored clock's two-minute mark
     with open(path, "w") as f:                               # written a match at a time: the three lists of the file are three passes over the parts
         f.write('{"matches": ' + json.dumps({r: {"map": idx[r]["map"], "date": idx[r]["date"][:10], "teams": idx[r]["teams"], **({"tests_only": True} if r in tests else {})} for r in out}) + ', "records": [')
@@ -3760,6 +3804,30 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
             ut_m += bool(ex.get("untagged"))
             sc += [(r, c) for c in ex.get("selfcheck") or []]
             if (ex.get("res_clock") or {}).get("n"): rc.append((r, ex["res_clock"]))
+            for d_ in ex.get("deaths") or []:               # step 13b: what became of each death
+                o_ = d_.get("after")
+                if o_ is None: continue                     # a pact kill and the like carry it too; a death with none is counted under "no record"
+                da[o_["kind"]] += 1
+                if o_["kind"] == "base res": da_s.append(o_["dead_s"]); da["a base res went by"] += bool(o_.get("missed"))
+                if o_["kind"] == "not recorded": da_odd.append(f"{r[:8]} {int(d_['t'] // 60)}:{int(d_['t'] % 60):02d}")
+                for x_ in o_.get("stopped") or []: ds[x_["how"]] += 1
+            r2.append(ex.get("round2_checks"))
+            for x in ex.get("runner_pushed") or []:
+                pv[(x["side"], x["kind"] + (", late" if x.get("late") and x.get("cast") else ""))] += 1
+                if x["kind"] == "defence" and x.get("wait_s") is not None: dwaits.append(x["wait_s"])
+            for x in ex.get("split_targets") or []:
+                tg["rows"] += 1; tg["rows, " + str(x["objective"])] += 1
+                for a_ in x["attempts"]: tg[f"attempts, {x['side']}, " + ("right" if a_["right"] else "wrong" if a_["wrong"] else "midline or frontline with no monk met" if x["objective"] == "offence" else "no right target by the job")] += 1
+                if x.get("npcs"): tg["rows with NPCs damaged"] += 1; tg["first NPC damaged: " + x["npcs"][0]["kind"]] += 1
+                g_ = x.get("npc_taken")
+                if g_ is not None: tg["jobs to hold: rows"] += 1; tg["jobs to hold: NPC damage taken"] += bool(g_["dmg"]); tg["jobs to hold: it fed a death (fault)"] += g_["fault"]
+            for x in ex.get("snares") or []:
+                sn[(x["unit"], x["side"], x["kind"])] += 1
+            for x in ex.get("escapes") or []:
+                es[(x["side"], x["kind"] + (", an archer's Pin Down" if x.get("archer") else ", late removal" if x.get("late") else ""))] += 1; es_d[x["side"]] += bool(x["died"])
+            for x in ex.get("flag_saves") or []:
+                sv[(x["side"], x["kind"] + (", " + x["what"] if x["kind"] == "not interrupted" else ", late removal" if x.get("late") else ""))] += 1
+                if x["kind"] == "slowed" and x.get("wait_s") is not None: waits.append(x["wait_s"])
         f.write('}, "errors": ' + json.dumps(bad) + "}")
     print(len(out), "matches,", n_rec, "moments,", len(bad), "errors", list(bad.items())[:3])
     kept = [r for r in out if r in tests]
@@ -3771,12 +3839,35 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
           f"{sum(1 for o in ep if o.get('kind') != 'push before it' and (o.get('told') or {}).get('lines'))} matches with a Lord line before their play for 28:00; {sum(1 for o in ep if o.get('kind') is None)} in which nobody is sent")
     print(f"untagged skills on a bar (R-767: counted and listed, never read as doing nothing): {len(ut)} skills in {ut_m} matches" + (": " + ", ".join(f"{n} {k}" for n, k in ut.most_common(40)) if ut else ""))
     import execution as _ex
-    off = sorted(((r, c) for r, c in rc if abs(c["phase"]) >= _ex.RES_CLOCK_OFF_S), key=lambda x: x[1]["phase"])
-    print(f"the base res on the stored clock (R-907): {len(rc)} matches in which the dead come back at a base res; in {len(off)} of them it is {_ex.RES_CLOCK_OFF_S} s or more from the two-minute mark"
-          + (": " + ", ".join(f"{' v '.join(idx[r]['teams'])} {r[:8]} ({c['phase']:+g} s, {c['n']} returns)" for r, c in off[:60]) if off else "")
+    off = sorted(((r, c) for r, c in rc if c["kind"] == "off"), key=lambda x: x[1]["off"])
+    odd = [(r, c) for r, c in rc if c["kind"] == "no one clock" or (c["kind"] == "one return" and abs(c["phase"] - _ex.RES_FOUND_S) >= _ex.RES_CLOCK_OFF_S)]
+    print(f"the base res on the stored clock (R-907; step 12: read at the match's own second): {len(rc)} matches in which the dead come back at a base res; in {len(off)} it is {_ex.RES_CLOCK_OFF_S} s or more off the two-minute mark and is read at its offset"
+          + (" (" + ", ".join(f"{r[:8]} {c['off']:+d} s" for r, c in off) + ")" if off else "")
+          + f"; {len(odd)} left on the mark for want of one base res" + (" (" + ", ".join(f"{r[:8]} {c['kind']}, {c['n']} returns" for r, c in odd) + ")" if odd else "")
           + f"; {sum(c['away'] for _r, c in rc)} returns in {sum(1 for _r, c in rc if c['away'])} matches lie away from their match's own res")
+    da_s.sort()
+    print("what became of each death (round 2, step 13b): " + ("; ".join(f"{k_} {n_}" for k_, n_ in sorted(da.items())) or "none")
+          + (f"; lying dead to the base res, the middle one {da_s[len(da_s) // 2]:g} s" if da_s else "")
+          + "; resurrections begun on a dead player and not finished: " + ("; ".join(f"{k_} {n_}" for k_, n_ in sorted(ds.items())) or "none")
+          + (f"; found alive away from the base res with no resurrection in the record (R-460: said, never read as a base res): {', '.join(da_odd[:12])}" + (f" and {len(da_odd) - 12} more" if len(da_odd) > 12 else "") if da_odd else ""))
+    r2_lines, r2_faults = _ex.say_checks(r2)
+    print(chr(10).join(r2_lines))
+    print("saving a flag run (round 2, 3.1), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(sv.items())) or "none"))
+    if waits:                                               # R-941: the figure a late removal is read against, beside this run's own
+        waits.sort()
+        print(f"the usual wait for a removal on a slowed runner (R-941): {_ex.usual_wait():g} s in data/model/round2_lists.json; this run's own, the middle one of {len(waits)} removals after a chance: {waits[len(waits) // 2] if len(waits) % 2 else round((waits[len(waits) // 2 - 1] + waits[len(waits) // 2]) / 2, 2):g} s; "
+              f"{sum(1 for w_ in waits if w_ > _ex.LATE_REMOVAL * _ex.usual_wait())} of them late (more than {round((_ex.LATE_REMOVAL - 1) * 100)}% slower)")
+    print("target choice on the split (round 2, 3.4): " + ("; ".join(f"{k_} {n_}" for k_, n_ in sorted(tg.items())) or "none"))
+    print("escapes from a collapse (round 2, 3.4), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(es.items())) or "none") + "; a death within 10 s: " + (", ".join(f"{s_} {n_}" for s_, n_ in sorted(es_d.items()) if n_) or "none"))
+    print("a snare ready and unused (round 2, step 13a), rows by unit, whose entry and kind: " + ("; ".join(f"{u_}, {s_}, {k_} {n_}" for (u_, s_, k_), n_ in sorted(sn.items())) or "none"))
+    print("the runner pushed (round 2, 3.2), rows by whose entry and kind: " + ("; ".join(f"{s_}, {k_} {n_}" for (s_, k_), n_ in sorted(pv.items())) or "none"))
+    if dwaits:                                              # the figure a late defence is read against (R-941's form), beside this run's own
+        dwaits.sort()
+        print(f"the usual wait of a pushed runner to use a defence that is ready: {_ex.usual_defence_wait():g} s in data/model/round2_lists.json; this run's own, the middle one of {len(dwaits)} defences used: "
+              f"{dwaits[len(dwaits) // 2] if len(dwaits) % 2 else round((dwaits[len(dwaits) // 2 - 1] + dwaits[len(dwaits) // 2]) / 2, 2):g} s")
     print(f"self-check (R-488): {len(sc)} times a player is counted in two fights at once for {JOIN_S} s or longer, in {len({r for r, _ in sc})} matches")
     if blanks((x for r in out for x in part(r)["rec"]), (p for r in out for p in (part(r)["ex"] or {}).get("plays", []))): sys.exit(1)
+    if r2_faults: sys.exit("FAULT (R-460), round 2's checks of the data: " + "; ".join(r2_faults))
     shutil.rmtree(parts)                                     # the run is whole: the parts have served
 
 

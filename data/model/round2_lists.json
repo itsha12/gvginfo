@@ -1,0 +1,42 @@
+{
+ "about": "Round 2's lists (R-921, approved by Denning 2026-11-30; the words and his answers are in docs/opus/round2-lists.md and section 5 of docs/opus/execution-round2-draft.md: change them together). Each group is a rule over data/model/skill_tags.json, which execution.group() applies, with the named exceptions kept here: `out` are skills the rule takes in and he left out, `in` are skills he put in whatever the rule says. A skill tagged later falls into its group without a new list. Names as in the tag file (no \" (PvP)\"). `when` holds the skills he left in on a condition, which the reading tests (execution.group_when). Group 7 (round 2's step 13a) is Claude's (R-899), his to overrule. Groups 5 and 6 are added with the readings that use them (round 2's steps 7 and 8).",
+ "groups": {
+  "1": {
+   "name": "Speed on a run",
+   "rule": "tagged as a speed boost (speeds_up), for the caster or his allies",
+   "out": {"Shadow of Haste": "R-438, ruled", "Siphon Speed": "it needs a foe to slow", "Primal Rage": "he takes more damage (Rule 25)"},
+   "in": {},
+   "when": {"Godspeed": {"when": "enchanted", "about": "in only while the runner is enchanted"}, "\"Lead the Way!\"": {"when": "ally in earshot", "about": "alone on a run it gives nothing"}}
+  },
+  "4": {
+   "name": "Defence on a pusher",
+   "rule": "tagged as stopping damage on a foe (Weakness, Blind, the attack hexes). The snares on a pusher who chases are not read yet (round 2, step 13: a snare ready and unused)",
+   "out": {"Backfire": "it punishes spells, not attacks", "Decapitate": "Weakness only on a kill", "Gaze from Beyond": "Blind only near a spirit, not readable"},
+   "in": {},
+   "when": {"Steam": {"when": "burning", "about": "his answer, 2026-11-30: in only where the pusher is Burning (Oppressive Gaze in with no condition asked)"}}
+  },
+  "2": {
+   "name": "A Cripple or a slowing hex taken off",
+   "rule": "tagged as removing conditions (for a Cripple) or hexes (for a slowing hex) from an ally or from the caster himself",
+   "out": {"Mend Body and Soul": "it needs spirits, which have no position", "Recovery": "a spirit that shortens conditions, no removal", "Spotless Soul": "his answer, 2026-11-30", "Spotless Mind": "his answer, 2026-11-30", "Enchanted Haste": "a speed skill: group 1 has it", "Featherfoot Grace": "a speed skill: group 1 has it"},
+   "in": {"Holy Veil": "his answer, 2026-11-30"}
+  },
+  "3": {
+   "name": "A knockdown stopped",
+   "rule": "tagged as stopping disables",
+   "out": {"Ward of Stability": "his answer, 2026-11-30"},
+   "in": {}
+  },
+  "7": {
+   "name": "A snare on their runner or on a split player (step 13a: a snare ready and unused)",
+   "rule": "tagged as slowing a foe, the catalogue's not-snares left out (execution._slows). `out` here are Claude's (R-899), not his: the snares whose chance the record cannot tell, so no chance is read for them",
+   "out": {"Axe Rake": "adrenaline, and it Cripples only a foe with a Deep Wound", "Crippling Slash": "adrenaline: the record does not hold it, so 'ready' cannot be told", "Black Mantis Thrust": "a lead attack that Cripples only a hexed foe", "Mantis Touch": "it counts as an off-hand attack: the lead before it is not read", "Grasping Earth": "no target: the foes near the caster", "Spike Trap": "a trap, set on the ground", "Aura of Thorns": "no target, and it Cripples only as it ends", "\"You're All Alone!\"": "only on a foe not near an ally", "Mind Freeze": "its slow hangs on the two players' energy"},
+   "in": {},
+   "when": {"Melandru's Shot": {"when": "moving", "about": "it Cripples a moving foe"}, "Harrier's Grasp": {"when": "moving", "about": "his melee hits Cripple a moving foe: read with the target in melee reach"}, "Maiming Spear": {"when": "bleeding", "about": "it Cripples a Bleeding foe"}, "Freezing Gust": {"when": "no Water Magic hex", "about": "it slows a foe under no Water Magic hex (under one it strikes for damage)"}}
+  }
+ },
+ "figures": {
+  "usual_defence_wait_s": {"s": 1.5, "about": "The usual wait of a pushed runner from a defence of his being ready with a use for it (a skill of group 4 he could cast on a player pushing him, or his own stance or self-heal with a pusher on him) to his using it: the middle one of the 81 defences used on the development set's 82 matches (2026-12-02). A defence used more than 50% later than this, or left unused for longer, is a fault (R-941's form; execution.LATE_REMOVAL). Every run prints its own figure beside this one; it is read again from all counted matches at round 2's checkpoint and changed here, nowhere else."},
+  "usual_removal_wait_s": {"s": 2.1, "about": "The usual wait for a Cripple or a slowing hex on a runner to be taken off, from the first chance (a removal ready, energy, in reach, free to cast) to the removal landing: the middle one of the 111 such removals of the development set's 82 matches (2026-12-01). A removal more than 50% slower than this is late (R-941; execution.LATE_REMOVAL). Every run prints its own figure beside this one; it is read again from all counted matches at round 2's checkpoint and changed here, nowhere else."}
+ }
+}
