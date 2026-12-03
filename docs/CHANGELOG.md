@@ -106,6 +106,13 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 ## 2026-12-02, evening (Fable, Reading lane, a new session): R-983 filed
 - His word "(a)": the fit of record lands with round 2 at its checkpoint, not before; until then the reports and Sentences use the wide set's held-out series of run 46888539663 (`winmodel-series` 120da00). DEFINITIONS, HANDOFF to match; documents only.
 - Round 2 on `round2-reading`: `price-switch` and main merged in (no play differs on the development set); step 2 built, the main fight while a split is out (R-914; `execution.main_even_rows`): 114 rows in 42 of 82 matches, no play moved, 323 Classic rows pass (2310a33e; notes 44).
+## 2026-12-02, afternoon (Fable, Sentences lane, session 2): Time X, Time Y and the worked examples on the wide set
+- On the wide set's held-out series (run 46888539663, `winmodel-series`), round 1's plays and the stored reports; `round2-sentences`. Put to him, none ruled on.
+- Time X: 16 of 47 pairs of answers clear, 20 with no effect to time; the clear gaps are 2 to 4 win points. Their boost 150 s; numbers after kills 60 s; flag answers weak or none; a split's answer and the base res none.
+- Time Y: a death costs 4 to 5 win points, four fifths of it by 20 s; a spike and the first death of a fight 20 s, any death 40 s.
+- `cases.py example` (new): one decision's facts in R-962's form on the price in use; the exchange cases carry the price. Eight examples written from it, one a kind of moment.
+- Found: a stopped runner's exchange ends at the next boost, too late in the first example; a 150 s window runs into the next decision; like spots often do not stand round the spot on the chance of winning.
+- Notes: section 22 of `docs/ENGINE_NOTES.md`. No play, card or stored row changed.
 
 ## 2026-12-02, afternoon (Fable, Sentences lane): his words on the two lines he could not read
 - His word, (a): a read at which none of the split is on their ground says which. Before: "20 and 40 s in, MBP's split is not on Crew's ground (over, or not there yet)."; after: "20 and 40 s in, MBP's split is already over (it ended at 9:20)." or "none of MBP's split has crossed yet". A split is told once it has crossed, so one still out and off their ground at that second is said "none of MBP's split is on Crew's side at that second" (3 of 20 in the five reports).
@@ -190,6 +197,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - His answers filed: R-974 ((a), one more fit of the kept together, nothing discarded) and R-975 (the last minutes are not mended by a rule; how they are shown is proposed first). Two candidates added (`the four together`, `the three inputs together`; reading-price 6aabc93, code only); run 46791543745 started. By stage with a split at 26:00: every price foretells the last minute best (as it is 0.2377 from 27:00, 0.3489 before 26:00).
 - The second run (46791543745) read: the three inputs together 0.3440, the first to beat "as it is" clear of nought (+0.0041), the strength fault left in; the four together 0.3451, the fault mended and the first ten minutes gained, its lead over strength with the clock alone (+0.0029) not clear. Proposed to him: the four together. R-976 (the opening's chance at 1:00) and R-977 (the last minutes' view, after the switch) filed. No price switched, no play moved.
 
+## 2026-12-02 (Fable, Sentences lane): the account sentences made clearer (his 13 points on the match report)
+- `cases.py`, words only (no play, figure or reading changed), by the Report lane's map of the points: no base res in a split's or a push's spot; "reaches at X"; the answer by name ("Mes/A is defended by Crew's Ritualist"); the split's line shorter; "Crew flagging on Mes/A"; colons in what followed. The opening's record gains the read at 60 s for the page's 1:00 line. The page does points 1, 2, 4 to 8. Not `cases.py`'s: the flag cards (R-903), the Other moments lines and the death lines (the Reading lane's files). Notes: section 22.
+
 ## 2026-12-02, later (Fable, Reading lane): the audit of the win model before the candidates' run; R-969 filed
 - His words: "I feel like there are probably other fixes to the win model that have to happen." Every input set against how often the team won (1,009 matches, the held-out chance mirrored), whole, by stage and in even games; notes 45, "The audit".
 - Found, largest first: strength keeps its full weight when the field says otherwise (a team 100+ stronger and behind on two of five edges from minute 20: said 37, won 17.5; the stand-in has it too; the late faults of the first pass are this one); the tiebreak in the last minute (a Lord damage lead of 1,000+ from 27:00: said 80.5, won 97.6); the monks' energy missing (20+ behind: -8.7); a boost coming by what it adds (+3.5 with room, +1.3 on a full boost); a team held in its base (-2.5, -6.7 late); the counts of who stands where flicker (the main groups' 11,784 times, the fight state's 735); step curves; players in a full pit (-4.6 mid-game).
@@ -205,6 +215,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - The missed opening cap, at its root: 141 of 8,787 caps are recorded with no player (76 matches, 122 in the first five minutes) and `state._flag` drops them. The fix is set out in notes 45 and not built: it moves plays.
 - The candidates, built and not fitted: five new columns of the win model's table (`dp_diff`, `boost_diff`, `down_usual_diff_s`, `fight_state_smooth`, `fight_base`), seven variants (`model.py candidates`), `data/benchmarks/time_down.json` (`features.py time-down`). The run is a checkpoint's, on GitHub.
 - Engine files changed on `reading-price`: `model.py`, `features.py`, `cache.py`: nothing a play is built from. Notes 45 rewritten.
+## 2026-12-01, late night (Fable, Sentences lane): a flag call read at the end of its exchange; like spots level at the start
+- `cases.py exchange <plays file>` (R-967, notes 45): the end of a flag exchange (the later flag in; the boost that follows where a runner is stopped or no answer is sent), the plain results in their parts at that read, and like spots whose two groups are level on thirteen parts of the start. No price in any figure; `cases.py` only, no play moved.
+- On round 1's plays (1,012 matches, 5,097 plays, 7,690 reads): 77% of exchanges are reached by the stored record; the 30 s record is too coarse (the read is 13.8 s late, 13% of the deaths counted fall after the end) and too short (a quarter not reached, mostly held-off exchanges): the exact-second read is asked of Reading at a checkpoint.
+- Level spots: 4,653 of 7,690 (61%) at a cut measured from random halves (0.48); 1,583 also stood round. Held off less sent over them: net kills +0.24, flag lead -0.12.
+- Notes: section 22 of `docs/ENGINE_NOTES.md`. Held: worked examples, Time X, Time Y (R-946, R-963).
 
 ## 2026-12-01, late night (Fable, Reading lane): the price review's logic pass; R-962 to R-968 filed
 - R-962 (a sentence names the guild and carries the why), R-963 (the price review first: a win model that beats the stand-in), R-964 (the logic pass), R-965 (a death and a quick res), R-966 (a flag lead's worth, a boost), R-967 (a flag call judged at the end of its exchange), R-968 (NPCs late: a check).
@@ -223,6 +238,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - R-953 to R-959 filed from his answers to Fable's review of the plan: the split spots read again in round 3; the team report keeps its form and layout; round 3 the model alone, the game plan round 4 and 5; the gate asks whether a call's usual result holds; Discovery folded in; the grid's count becomes the ledger; the advice list waits for Time X. PLAN 1, 8 and 12, REDESIGN "What waits" and DEFINITIONS follow; the review's note is deleted.
 - DEFINITIONS gains "The match report's model"; PLAN's rounds 2 and 3 carry the three checks and the model; the pending note is deleted.
 - The second runner rebuilt at its root on `round2-second-runner` (a0dad23): a stop is passed over only where the walk before it left the field. Men v hold 10:12 passes; hold v RACK 3:04 fails and waits on him; 140 plays move in 20 of 82 matches (177 as first built). Not landed (R-494).
+
+## 2026-12-01, afternoon (Fable, Sentences lane): Time X, kind of decision by kind
+- `cases.py timex` (a report; no play, card or price moves): when the gap between two answers has reached 90% of the largest it gets, with the share of redrawn matches at each time. `data/model/timex_cases.json`.
+- On round 1's plays (1,012 matches): flag answers show by 60 to 90 s and fade by 180 s; numbers calls 60 to 120 s; the main fight while a split is out 120 to 180 s or later; 17 of 47 pairs show no effect to time.
+- `cases.py timey`: Time Y for deaths from the stored reports; both times on both prices. A death shows by 20 s on the win model, about 120 s on the stand-in; the answer to a run shows on the stand-in only.
+- Main merged into `round2-sentences`. Notes: ENGINE_NOTES 22, last two items.
 
 ## 2026-12-01, afternoon (Fable, Reading lane, a second session): his two answers on the flag run, and the two faults from Men v RACK 0:51
 - R-941 filed and built: a removal on a slowed runner is late, and a fault, more than 50% slower than the usual wait (2.1 s; 33 of 111 on the development set); the row says how much slower.

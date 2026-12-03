@@ -546,6 +546,284 @@ index pointing here. Read the section for a reading before changing it, and keep
   plays that hold an `after` hold all six times (the Lord line's 36 rows and the 2,119 split rows with no position told hold none, as before); no
   later time holds fewer deaths or caps than an earlier one. The check of REDESIGN.md, "The times a card is read at are not settled", is the Sentences
   lane's to run on it (steps 2 to 5), after round 1's trial has written it for every match.
+- **The times a card is read at: the check's report (R-890; REDESIGN.md's steps 2 to 5; 2026-11-30, `round2-sentences`; `cases.py times <plays file>`,
+  `TIMES`).** A report on `followed` (step 1, the record): the cases, prices, scenarios and held-out test of `cases.py test`, read at 30, 60, 90, 120, 150
+  and 180 s by joining a play's `after` and `followed` (a plays file without `followed` stops, R-460). For each decision a card is written for (our answer
+  to their run read at 15 and 30 s; running again from our cap at 15 and 30 s; their boost 30 s away), time by time: how far the chance of winning has
+  moved, the two answers apart as they fell (win points, flags), the share of their runs and of ours that are over (step 2); the held-out gain with its
+  range (step 3); how often the better answer differs between two times among the decisions clear at both, and which answer it is (step 4, read as a
+  card reads it, over at most `TIMES_PAIRS` decisions of a kind, said when it is a sample); the answers apart for windows with a base res inside and
+  without, and with a boost due inside and without, both clocks known at the decision (step 5), with the hall's full run beside it. A time at or before
+  the read (30 s on for an answer read at 30 s) is left out: nothing has followed the answer yet. It chooses no time and no card, verdict or price reads
+  it; `cases.py test` is the same byte for byte with it in place. On the development set (79 counted matches): their run answered at 15 s, the runs are
+  over in 56% (theirs) and 40% (ours) of cases at 60 s, 87% and 80% at 90 s, 95% and 93% at 120 s; the held-out range grows from about 3 points either
+  side at 60 s to 4.5 at 90 s, 7.6 at 120 s and 11 at 180 s; the better answer differs between two times in 0 to 4 of the 40 to 89 decisions clear at
+  both. Their boost: better at every time, tightest at 60 s (+8.7, +6.3 to +11.3). The set is too small for the other held-out tests: the full figures
+  come from the next run on GitHub, where the report is to be a step of `tools/golden/families.sh` (the handoff, for the checkpoint).
+
+- **Time X, kind of decision by kind (his model of the match report, 1 December 2026; `cases.py timex <plays file>`, report `data/model/timex_cases.json`;
+  `round2-sentences`).** His model: each kind of decision has a Time X, the time before its effect has shown on the chance of winning, and the report reads
+  the team's result and the usual result of its call at that time. Built as a report beside `cases.py times` (no card, verdict or price reads it; it
+  chooses no time). The effect of a decision is the gap between two answers to the same spot (the mean change in the chance of winning after one, less the
+  mean after the other, as it fell, the stand-in's price); "fully shown" (Claude's, R-899) is the earliest time the gap has reached 90% of the largest it
+  gets in the record (`TIMEX_SHOWN`; 75% beside it): not the largest itself, which on a flat curve falls on whichever late time the noise favours, and not
+  the last time, since a flag gap closes again when the late flag gets in. How sure: the matches drawn again 300 times, the share of draws at each time;
+  a gap whose range at its largest holds zero has "no effect to time". The same gap over the 60 s before the decision stands beside it (a gap already
+  there is not the decision's). Flag, boost and numbers plays (the main fight while a split is out among them) hold the every-30-s record; a split's
+  answer and a base res hold 60, 90 and 180 s only; the opening, a push on a flagger and a hold at home are not read (no two answers, or its own times).
+  On round 1's plays (run 46674645824, 1,012 counted matches, read on his computer): of 47 pairs of answers 19 have a clear effect, 17 none, 11 too few.
+  Flag decisions show fast and then fade: our answer to their run read at 15 s, 60 s (96% of draws; +2.2 win points at 60 s, +1.6 at 180 s, 73% left);
+  run again after our cap, 90 s (82%; 39% left at 180 s); a flag in hand overcapped at once, 90 s (97%). Their boost 30 s away: three quarters shown at
+  60 s, then creeping up to 180 s (150 s by the rule, the draws split between 60 and 150 s). Numbers: down after kills, falling to footmen against
+  staying, 90 s (84%); up after kills, pushing their base for NPCs, 60 s (weak, draws spread), running a backup flag 120 s and not fading (+4.7 at 180 s).
+  The main fight while a split is out is the slow kind: 120 to 180 s, and two pairs still growing at 180 s (down with their split in our base, falling to
+  footmen; up with our split out, falling back), so 180 s may be too short there. The answer to a split shows no clear gap at any of its three times
+  for a split of one, two or three; leaving before their base res shows at 60 s and is gone by 180 s. Against today's fixed 180 s (R-886): for the flag
+  decisions 180 s reads a third to three fifths less effect than was there, inside twice the range. Time Y (a death, a failed spike) is not measured: no
+  play is told at a death, so no position is recorded at its second; it could be read the same way from a record of the position at each such event
+  and every 30 s after (the measurement lane's to add, as `followed` was), each event set against like seconds with none.
+
+- **Time Y, and both times on the two prices (R-943; the coordinator's addition, R-899; `cases.py timey <folder of the stored reports>`; `--prices model
+  --series <file>` on either report; `data/model/timey_cases.json`, `timex_cases_model.json`, `timey_cases_model.json`).** Time Y is read for the one
+  execution event the stored record tells by the second, a death (the `reports` branch: every death with its kind, and the stand-in's chance every 10 s).
+  The effect is the dying team's chance from the grid second just before the death, less the same from like seconds with no death of the team in the next
+  20 s (like: the same tenth of the chance, the same five minutes of the match, the same drift over the 30 s before); deaths that follow in the window
+  stay in (what a death usually leads to); a pact death is no event. Like seconds are matched on those three things only: a death marks a fight being
+  lost, so part of the later growth is the fight's. The win model's series (every 5 s, held out) was built on his computer from the batch's `prep`
+  artifact (kept one day) at d92859c with Unix line endings (the cache keys are of the files' bytes); a copy is in the sessions' shared notes folder.
+  **Deaths (16,268 in 1,011 matches).** Stand-in: -2.8 win points at 20 s, -4.9 at 60 s, -6.7 at 180 s; Time Y 120 s (93% of draws 70 to 120 s), by
+  kind 110 to 130 s. Win model: -4.1 at 20 s, -4.2 at 60 s, -5.0 at 180 s: four fifths there by 20 s; a death to a spike 20 s (93% of draws), the first
+  death of a fight 20 s (65%); "any death" 120 s by the rule only because the last fifth creeps in. The win model sees a death about 100 s sooner.
+  **Decisions on the win model's price** (20 clear, 16 none, of the same 47): it agrees on run again (90 s), a flag in hand overcapped (90 s), a backup
+  flag when up after kills (120 s), their boost (120 s against 150 s), and the main fight while a split is out (120 to 150 s). It disagrees on the
+  answer to their run read at 15 s: +2.2 at 60 s on the stand-in, no clear gap at any time on the win model (largest +0.4): the stand-in's gap there is
+  the flag lead it prices by rule. Down after kills, falling to footmen shows at 30 s on the win model (90 s on the stand-in) and is gone by 180 s.
+  A failed spike is in no stored record by the second (the reports hold deaths, the attempts file counts): the measurement lane's to write.
+
+- **The worked examples (R-950): what he has said so far (1 December 2026, evening; nothing built).** Eight were proposed (a flag run, run again, their
+  boost, down and up on numbers after kills, the main fight while a split is out, the answer to a split, a death). His word on the first, the flag run:
+  it "generally reads the way", with two corrections, and he will review again later. (1) Never "you": the guild is named ("MBP held off: no runner out
+  15 s later"). (2) The why is missing, and a decision's sentence must carry it: "we need to be looking for the why always, and we need to make sure we
+  are building toward the correct output." A reader must come away knowing why the call is usually the better one and why this team's result differed:
+  his own summary of what the sentence should let him say, "MBP was up on flags, the data says they should stay and kill. They failed to kill so they
+  lost flag advantage and on top of that, they took deaths whilst down on players. Looks like a decent call but terrible execution." So the form is:
+  the spot (flags, players at the fight, who holds the stand); the call; the result at the kind's time; what teams in like spots who made the same
+  call usually got for it, in its parts (kills, deaths, flag lead, NPCs, boost: `hard` on the like cases, read at the same time), and what this team
+  got in the same parts; the usual result of the call and of the other answer; then the faults. The first example as it stands with the parts read from
+  the data (MBP v Crew 18:46, https://gvg.report/report/b2611ae9-afb9-5829-a97a-a9b81a7afc56#map; stand-in price, 60 nearest like spots, a scratch
+  pass): "Crew's Air Ele 1 set off for a flag at 18:46. MBP held the stand, was 0.3 flags ahead and had 5 at the stand against Crew's 3. MBP held off:
+  no runner out 15 s later. 60 s on it had cost MBP 14.5% WR (82% to 67%). Teams in like spots who held off usually gave up 0.7 flags of lead and got
+  kills for it: 0.47 kills against 0.25 deaths of their own, a kill with no death in one case in four. MBP gave up 0.8 flags and got no kill: it lost
+  three players and was the side down at the stand for 34 of the 60 s. Teams who held off usually lost 0.8% WR; those who sent a runner at once lost
+  4.1%. The call was the usual better one; the 13.7 points beyond the usual are execution. MBP's faults in that minute: the Hammer dies to a spike at
+  19:13 (no prot, cast into an interrupt); the 8 Monk dies at 19:39 (no shield set, no heal); the Stand Mes dies at 19:44 (no shield set, Deep Wound
+  left on, no prot, no heal)." Not approved: he reviews it again. The times are held: he rules on no Time X or Time Y until the price has been reviewed
+  (R-946), since both move with the price (the item above); the examples' figures are redone then.
+
+- **A flag call read at the end of its exchange, and like spots level at the start (R-967, notes 45; 1 December 2026, late night; `cases.py exchange
+  <plays file>`; nothing rests on a price).** Built on the stored plays of round 1's Train batch (1,012 matches, 5,097 flag plays that answer their
+  run, 7,690 reads at 15 and 30 s); a report, no card or verdict reads it, and the worked examples, Time X and Time Y stay held (R-946, R-963).
+  - *The end* (`exchange_end`). A flag is in where its run ends captured; any other end (returned, put down, no way recorded) is a runner stopped.
+    Both in: the later arrival. Otherwise: the first boost of either team after the play's clock, never before a flag that did get in. Read at the
+    first second of the every-30-s record at or after the end. An end the record does not reach is counted with its reason, never read elsewhere.
+    The play's `track` (caps, boosts) is on their runner's set-off and `after`/`followed` on the play's clock (`anchor`): they differ on the 1,493
+    plays read from our own cap, and the track is shifted (as `runners` does). Checked: 7,289 of 7,420 captured runs have a cap of their side on
+    the track within 3 s of the run's end (101 end past the track's 290 s, 30 are off by more than 15 s: not looked into).
+  - *What the record reaches.* Both flags in 3,023 plays (ends at 73 / 96 / 126 s, quarter / middle / three quarters; 93% read). Their flag in and
+    our runner stopped 558 (48% read) or no answer 291 (46%); their runner stopped and our flag in 504 (22%), both stopped 327 (90%), no answer
+    394 (78%). In all 77% read: 627 end after 180 s, 494 have no boost in the track, 42 matches end first. By answer at 15 s: held off 73% read,
+    a runner sent 83%. So what is left out leans to the held-off exchanges that run to a late boost.
+  - *Is the 30 s record too coarse? Yes, and too short.* The read falls 13.8 s after the end on average; another cap falls in those seconds in
+    8.3% of plays; about 0.22 of the 1.64 deaths a read counts (13%) fall after the end. And a quarter of the exchanges are not reached at all.
+    Asked of the Reading lane, at a checkpoint (HANDOFF "Next 1" already holds it): the result at the exact second of the end on the play
+    (`moments.py`), out to the 290 s the track covers, with the run's end and how it ended for both runs.
+  - *The parts* (`_exch_parts`): kills, deaths, net kills, flag lead change, boosts and pit NPCs lost of each team, the share of the time up and down
+    in players at the main fight (`numbers` on the record; the count at the stand at one second is not stored), the seconds read. A count of one
+    side's grows with the seconds read and the two answers' exchanges are not the same length (held off 129 s, sent 103 s among like spots), so two
+    answers are set side by side on net kills and flag lead change only. As it fell, their run answered at 15 s: held off, flag lead -0.61 at 60 s
+    and -0.22 at the end of the exchange; a runner sent, -0.02 and +0.01 (his expectation of R-967: two teams who run at the same time keep the
+    same flag advantage).
+  - *Like spots level at the start* (`LikeSpots`). For every spot the 60 nearest of other matches that held off and the 60 nearest that sent a
+    runner, among the read spots, on the flag family's matching variables without the chance of winning. How far apart the two groups stand: the
+    largest difference on any of thirteen parts of the start (flag lead, players at the main fight and alive, morale, pit NPCs lost, strength gap;
+    and the 60 s before: flag lead change, each team's deaths, seconds up less down at the main fight), in the part's spread over the scenario. The
+    cut is measured, not set: the same 120 spots dealt into two halves at random stand no further apart than 0.48 in 95% of spots (`LEVEL_SHARE`,
+    Claude's, R-899). Level: 4,653 of 7,690 spots (61%; random halves 95%, so the selection fault of notes 45 is real: the middle spot's groups
+    stand 0.43 apart, random halves 0.29). Level and "stood round" (the spot's own start inside nine in ten of each group's on every part): 1,583
+    (21%). 147 spots are under the floor of R-538. Finding like spots on the 60 s before as well was tried: 56% level, so it is left out. Thinnest:
+    our flag just in, 30 s after our cap (98 of 395 level); their double run with us holding the stand, 15 s (108 of 304).
+  - *The plain results over the level spots* (held off less sent, at the end of the exchange): net kills +0.24, flag lead change -0.12; up in
+    players at the main fight 4 points more of the time. The ranges printed are too narrow (neighbouring spots share like spots). No price in it.
+  - *Where the price plugs in:* `LikeSpots(price=...)`, one more variable to be near on and one more part to be level on (the chance of winning
+    at the call); the priced result beside the parts in `exchange_cases`. First check then: whether the level spots are level on that chance too.
+  - *Not built:* their boost 30 s away (the boost play carries no run record: the arrival of a flag run in answer is not on it; asked of Reading);
+    sentences in R-962's form (they wait on the price for the usual result).
+
+- **Time X, Time Y and the worked examples on the wide set (R-981; 2 December 2026; `cases.py timex`, `timey`, `example`, all with `--prices model
+  --series wide_set_mirrored_run46888539663.json.gz` of `winmodel-series`; figures `data/model/timex_cases_model.json`, `timey_cases_model.json`).**
+  Put to him, none ruled on. *Time X:* of the 47 pairs of answers 16 are clear, 20 show no effect to time, 11 are too few; the clear gaps are 2 to 4
+  win points. Their boost 30 s away: +3.0 at 150 s, Time X 150 s (78% of draws). A flag in hand overcapped: 90 s (+4.0 at 120 s; a gap of +3.5 already
+  there before the call). Their run answered at 15 s: +1.1 at 180 s and still growing (the stand-in's +2.2 at 60 s is gone: it was the flag lead priced
+  by rule); at 30 s, run again, a split's answer (any size), the base res and "down with their split in our base": no effect to time. After kills: down,
+  retreat to the pit 60 s (+1.9, gone by 150 s), fall to footmen unsettled (30 or 180 s); up, push for NPCs 60 s (-1.9, the worse answer), a backup flag
+  30 s (+2.6, flat to 120 s). The main fight with a split out: 60 to 150 s by the pair. *Time Y* (16,245 deaths): -2.5 at 10 s, -4.0 at 20 s, -4.4 at
+  60 s, -4.8 at 180 s; any death 40 s (draws spread), a spike 20 s (91%), the first death of a fight 20 s (100%), a burst on a hurt player 50 s, no spike
+  on him 120 s. *The price on the exchange read:* `exchange_cases(D, M, B)` prices each case (`p0`, `v` at every time of the record, `pre`) and
+  `LikeSpots(price=...)` is used by the examples (the chance at the call one more thing to be near on and level on); `cases.py exchange` itself is as it
+  was (no price). *`cases.py example`* (`example_build`, `example_facts`): one decision's facts for a sentence in R-962's form: the spot, the call, the
+  team's parts and win points, the 60 nearest like spots' parts and win points for each answer with a 90% range (a match one draw), the largest part the
+  two groups stand apart on, and the window's deaths with their faults from the stored report. A flag call that answers a run is read at the end of its
+  own exchange, each like spot at its own (among the read spots); every other family at the seconds given. Eight examples were written from it by hand
+  (a flag run MBP v Crew 18:46; run again BcS v Book 1:47; their boost One v Crew 12:50; down after kills MBP v Crew 12:56; up after kills BcS v Book
+  19:18; the main fight with a split out MBP v Crew 10:38; the answer to a split One v Crew 3:08; a death MBP v Crew 19:13). Found on the way: (1)
+  where a runner is stopped the exchange ends at the next boost, which in the first example is 155 s on, past a second fight and a Lord push (-8 at the
+  read, -47 at 90 s): put to him whether it should end when the last runner is in or stopped; (2) a window of 150 s runs into the next decision (the
+  main fight example's whole fall is the deaths the next numbers moment is told for); (3) in three of the examples the team's chance at the call lies
+  9 to 20 points off its like spots' (they do not stand round it): `Scenario` and `LikeSpots` carry the chance as one variable among many. Not built:
+  the sentences themselves in `cases.py` (they wait on his word on the examples); like spots level at the start as a gate on a card.
+
+- **R-962's form at his times; like spots with the chance weighted more (R-984 to R-988; 2 December 2026, night; `cases.py usual`, `level`).**
+  His answers to the five questions are filed (R-984 the time of each kind, R-985 Time Y 20 s, R-986 the end of an exchange, R-987 the examples
+  right, R-988 the usual result given and the gap not said). *Built:* `his_time` (FAMILY_TIMES, CALL_TIMES, SCEN_TIMES: his times; a flag run
+  answered has none, it is read at the end of its exchange; "stay and kill" and "stay and fight" have none either and are read at the time of
+  the best other answer, each other answer at its own). `exchange_end`: the last runner in or stopped, `boost_after` a fact beside it; read at
+  the first every-30-s record at or after the end (on round 1's plays, the 15 s read: 143 exchanges with both flags in and 151 with their runner
+  stopped and ours in end past the 180 s the record holds and are not read). `usual_sentence` writes a decision's sentence from `example_facts`:
+  the guild's call, what it got in its parts and on the chance at the time, the usual for the same call, the best other answer only (R-982, 5),
+  whether the two stand apart (their 90% ranges do not touch) and how the guild's result stands to the usual (inside the usual's range or within
+  1 point: "about the usual"), then the deaths of either team in the window with the faults of the stored report; "a result worse than usual with
+  no fault of X's found" where its result is under the usual and no death of its own carries a fault. `usual_lines(X, reports, rids)` gives every
+  decision of a match its record (`line` and the facts); `cases.py usual <plays> <reports | -> [f1 | id ...]` prints them. Run on round 1's plays
+  and the wide set's series for MBP v Crew, BcS v Book, One v Crew and f1 (465 lines); a sample of every 25th case of each family writes with no
+  failure. *The weight* (`cases.py level`; CHANCE_WEIGHT 3, Claude's): the chance of winning at the call counts three times a variable where a
+  usual result's like spots are found (`Scenario(chance_weight=)`, `LikeSpots(weight=)`; the cards' and the tests' like spots are as they were).
+  How far a spot's own chance lies from its same-call like spots' mean, the middle spot, at weight 0 / 3 / 8, and how much further the like spots
+  then stand on the other variables at 3: a flag run answered 21.9 / 6.6 / 3.1 points (7% further); run again 23.2 / 5.4 / 1.5 (11%); their boost
+  5.1 / 2.0 / 0.7 (9%); numbers 7.8 / 2.9 / 1.3 (6%); the main fight 16.1 / 6.2 / 3.4 (6%); a split 20.4 / 7.9 / 4.5 (6%); the base res 3.0 /
+  1.6 / 0.7 (8%); a flag in hand 26.3 / 22.5 / 20.9 (it does not close: 192 spots, few of each call). *Not built, and whose:* the base res at
+  30 s (its plays hold 60, 90 and 180 s: read at 60 s and said so, HELD_TIMES; Reading's record); the result at the exact second an exchange
+  ends (Reading's); the lines on the page (Report: `cases.usual_lines`); a death's line at 20 s (the death lines are `execution.py`'s and the
+  exporter's `chance`: Reading and Report); the accounts' own "similar spots" line still reads 180 s (the page reads it by name: changed with
+  Report, once). *Checked:* no play can move (cases.py builds none; `Scenario` and `LikeSpots` are unchanged at their defaults, and no other
+  module calls `exchange_end`). The development set at a724ab8a against 43be880a (`compare.py`): 82 matches, 6,933 plays, none changed, none gone,
+  none new. `review.py score` with main's key: 321 Classic rows pass, 2 fail, the two RACK double runs every run fails until round 2's
+  second-runner reading (Men v RACK 0:51, hold v RACK 3:04; R-983). Every decision of the run written (21,663 sentences, no failure): 534 flag
+  answers not read (the exchange or the match ends past the record), 437 with too few like spots of the same call (a split 234, a flag in hand
+  89, numbers 59, the main fight 55). After it: a usual result that rounds to nought is said "level"; a fixed read the match ends before says so.
+
+- **The account sentences made clearer (his 13 points on the match report, 2 December 2026; words only: no play, figure or reading changed).** In
+  `cases.py`, the accounts of a split, a push on a flagger and the opening (`split_account`, `push_account`, `_answer_words`, `_followed_words`).
+  By the Report lane's map the page does points 1, 2, 4 to 8 and the rows of 3, from sentences left in their form; `cases.py` does: 3 no base res
+  in a split's or a push's spot; 9 "crosses to One's side at 0:46, reaches at 1:22"; 10 the answer by name ("Monk 1 is undefended, with nobody
+  coming", "Ritualist and Hammer are defended by Crew's 8 Monk"; the answer's own name is said in the similar spots only; where the players
+  there are not the whole split it is still "1 of the split"); 11 the split's own line shorter ("Defended for 32 s, by 3 of One's players at
+  most"); 12 "Crew flagging on Air Ele 1" in a split's spot, the runner looked up from the match's flag plays ("Crew flagging" where none is
+  found); 13 colons in what followed ("deaths: One 0, Crew 5"). For point 1 the opening's record gains the read at 60 s (`chance.after`, `moved`,
+  `hard`); its sentences are as they were. Every split's head line changes (9); no other head does. Not `cases.py`'s: the flag cards' sentences
+  (`card`: read by the exporter by their form, written once in round 3, R-903; they still say the base res), the Other moments lines (a play's
+  `scenario`, `jobs.py`, and `tools/golden/review.py`) and the death lines (`execution.py`): points 12 and 13 there are the Reading lane's.
+  Checked on One v Crew cd45824c and MBP v Crew b2611ae9 from round 1's plays.
+  The split's defence lines, his word (2 December, confirmed by him the same day; it replaces the form noted at 56cc50b2, "8 Monk is defending
+  Book's split (Ranger)"): "Mes/A is defended by Crew's Ritualist." So: "20 s in, Book's Ranger is undefended; BcS's 8 Monk on the way. 40 s in,
+  Ranger is defended by BcS's 8 Monk." The split's players are the subject at both; a defender is always said with his team. The defenders at
+  each read and those on the way are named from the defending team's own plays of the split (the stretch that holds that second, where it
+  names as many as are counted there; else "one of BcS's players", "3 of BcS's players"); where not all of the split is there, "1 of Crew's
+  split of 3 is defended by ..."; the same at both reads is said once ("20 and 40 s in, ..."). A collapse and the whole team's turn keep their
+  words. His point 12 ("Crew flagging on Mes/A") is in the spot's sentence since 55d9fa44; the page shows no flag situation on a split's card.
+  His changes from MBP v Crew (2 December): a split's first sentence is the card's title and no longer says "sent against Crew" (the category,
+  "Split:", is the page's, from `kind`); a flag card's first sentence is its title as it stands. The opening's description is the Reading
+  lane's (`story.py`, `jobs.py`), and `opening_account` rewords two things in what it prints until the root is changed there: "waits back for
+  the next flag" (no "at the flag spawn"; the flag cards' "who waits back from 0:04" the same) and no "; Crew caps over it at 9:05" (the second
+  team's opening flag is over when it is returned, which its own sentence says). "In other matches" in his form is composed by the page from
+  the similar-spots line, which is unchanged.
+  His words on two lines he could not read (2 December). A read at which none of the split stands on their ground says which: "20 s in,
+  MBP's split is already over (it ended at 9:20)." or "20 s in, none of MBP's split has crossed yet."; a split is told once it has crossed, so
+  where it is still out and stands off their ground at that second it is said "none of MBP's split is on Crew's side at that second". The
+  test on unseen matches comes off the card and is said once at the report's foot for each kind: a split's `lines` end with `foot`, "A split
+  of one player: checked on matches the engine had not seen: holds as advice." or "...: not proven on unseen matches: a description, not
+  advice."; `tested` (line and record) stays, the figures behind it. The page places it; flag cards carry no such line yet.
+
+- **The switch in `cases.py`: the win model's price the default (R-981, R-983; 2 December 2026, late; step 1 of the switch's Sentences part, notes 45).**
+  *Built.* Every report of `cases.py` is priced by the win model's held-out series unless the stand-in is asked for by name: `default_prices`, called
+  from `prices(D, M)`, which every report and every importer (`tools/report/export.py`) passes through; the file is `--series <file>`, or
+  `GVG_WINMODEL_SERIES`, or `/tmp/winmodel_series.json.gz`, and none at hand stops the run (R-460). `--prices stand-in` (`use_stand_in`) is the price
+  before the switch, for comparison. A match the series does not hold keeps the stand-in and the run says how many, as before. The series is read
+  mirrored: `use_model_prices` stops on a file whose two teams do not add to 100, and `winmodel_series` writes them so (`_mirror`, the formula of
+  `model.mirrored`: each side's log odds less the other's, halved). *The win chance line* (`winchance`): `series` and `start` are the win model's where
+  it has the match, and `price` on the match says which; `deaths` keeps the stand-in's price of that death alone (a position that never happened, so
+  no series holds it; its before and after do not lie on the win model's line); beside it `deaths_model`, [second, team, role, his team's chance at
+  the death, 20 s on, the change], what the win model read over Time Y (R-985): everything that happened in the 20 s, not the death alone. Which of
+  the two the page shows is Report's. *Words:* a usual result that does not move reads "the flag lead unchanged: the chance of winning unmoved
+  (-0.3 to +0.4)" (was "the flag lead level: level").
+  *Not built.* (1) The account's parts from the win model: `_acct_price` gives no parts where the win model priced and the price line is left out
+  (the stand-in's seven parts were its own). The win model's parts need each reading's contributions (`WPModel._terms`) in the series; the series
+  of run 46888539663 holds chances only and no held-out wide-set model is on the chat's machine. The way: `winmodel_series` writes, per team and
+  reading, the log odds of a few groups of terms named in GvG words; a change's parts are (the team's step less the other's) / 2, scaled by one
+  slope to the change, as `_move_parts`. Testable only where the held-out models are (the workflow, or after the fit of record). (2) `winmodel_series`
+  itself is not run here (this branch holds the old `model.py`): its first run is the checkpoint's. (3) The accounts' similar-spots line in
+  R-962's form, the gate (R-956), the Lord push with aggressiveness and spikes saved: the next session's.
+  *For Report and Opus:* `export.py` now needs the series (`GVG_WINMODEL_SERIES` or `--series`) or stops; the Train batch and the export workflow
+  write or fetch the series before any `cases.py` report (notes 45, the switch, item 3).
+  *Checked:* no module that builds a play or scores the review key imports `cases.py` (only `learning.py`, `tools/report/export.py`,
+  `tools/golden/num_range_check.py` and `readcheck.py`), so no play and no Classic row can move; the development set and `review.py score` were not
+  run again for that reason (as at 4c6a52d9: 321 Classic rows pass, the 2 RACK double-run rows fail until this branch takes in `round2-reading`).
+  Run on round 1's plays and the series of `winmodel-series` with no `--prices`: `cases.py usual` for MBP v Crew b2611ae9 (44 sentences, the win model
+  on 26,619 of 26,649 positions); `winchance` (1,012 matches: the line the win model's in 1,011, the stand-in's in 1; 16,953 deaths); `accounts`
+  (6,927 of 6,937 positions). With no series at hand the run stops and says how to give one.
+
+- **His wording on a result under the usual; the gate; the split account's like-spots line (R-956, R-947, R-962; 2 December 2026, afternoon).**
+  *His word (2 December):* a loss is put on execution only where a fault was found in the decision's window. `usual_sentence` ends a result under
+  the usual with one of: "A fair call, lost on execution." (the call no worse than the best other answer, a death of its own with a fault in the
+  window); "A fair call, but no fault found."; where the call is the usual worse one, "Lost on the call and on execution: ..." or "Lost on the
+  call: the usual worse call, with no fault of X's found."; with no other answer to set it against, "Lost on execution." or "A result worse than
+  usual, but no fault found." (the last four wordings Claude's). The record carries it as `verdict`. A fault is a death of the team's own in the
+  window that the stored report tells a fault for; with no stored report nothing is said. On round 1's plays and the series of `winmodel-series`
+  (21,129 decisions of 1,003 matches; 534 flag answers not read): 6,247 results under the usual, of them a fair call with no fault found 4,030, a
+  fair call lost on execution 2,047, the worse call 154, no other answer 16 (R-947's check: the faults found go with about 8% of the spread).
+  *For R-947's check at the checkpoint:* `usual_lines` records carry `foe`, `window`, `chance_at_call` and `verdict`; `cases.py usual <plays>
+  <reports | -> all --json out --quiet` runs over every match (about 6 minutes here). The file also holds `priced_by`, not a match.
+  *The gate (R-956; `cases.py gate <that file>`):* by kind, the result of each decision against the usual result of its call, which is built from
+  other matches' like spots and priced by a win model fitted without the match's group. How far off (the middle distance, win points, usual / the
+  plain mean of the same call in the same kind of spot from other matches), the lean (result less usual, 90% range over whole matches), the
+  slope of result on usual (1 right, 0 no information): their flag run answered 4.5 / 4.6, +0.12 (-0.2 to +0.5), 0.51 (0.13 to 0.89); run again
+  after our cap 5.2 / 5.0, +0.24 (-0.2 to +0.7), 0.26 (-0.03 to 0.54); a flag in hand 5.7 / 5.9, -0.10 (-1.4 to +1.2), 0.56; their boost 2.2 /
+  2.3, -0.23 (-0.5 to +0.1), 0.76; numbers 2.9 / 3.4, +0.21 (+0.1 to +0.4), 1.00 (0.89 to 1.11); the main fight 4.2 / 4.1, +0.03, 0.65 (0.31 to
+  1.00); the answer to a split 3.6 / 3.4, -0.03, 0.40 (0.24 to 0.56); leaving before their base res 1.9 / 1.9, -0.05, 0.99. In kills and deaths
+  no kind leans by more than 0.08 of a player. Read: no kind's usual leans (all under GATE_LEAN, 1 point; Claude's); in five kinds it is as near
+  a team's result as the plain mean or nearer ("holds"); in three (run again, the main fight, the answer to a split) the like spots bring it no
+  nearer than the plain mean of the call, and for run again the slope's range holds nought: there the usual is an honest average of the call,
+  not a reading of the spot. Not built: the gate's result on the record of a line (Report reads `gate --json`); a stricter gate with like spots
+  from other groups of matches only.
+  *The split account (step 2):* `lines.usual` and the record's `usual`, the answer's sentence in R-962's form at 60 s (`usual_facts` on the
+  account's own cases), beside `similar`, which stays at 180 s because the page reads it by name: Report takes `usual` in its place, then
+  `similar` goes. *Not done, the next session's:* R-982's point 4 (the base res timing in the held-in-base, numbers, death and base res lines;
+  points 10 and 11 are in since 55d9fa44, see above), the Lord push with aggressiveness (R-917: from the hex and the condition, Opus's
+  groundwork A) and spikes saved (R-916), the account's parts from the win model. *Checked:* `cases.py` builds no play (no play or Classic row
+  can move; the development set and `review.py score` not run again for that reason: 321 pass, the 2 RACK rows fail until this branch takes in
+  `round2-reading`); every `usual` line written again with no failure.
+- **The base res clock on the four kinds that show it (R-982, point 4), and spikes saved, each team (R-916); 2 December 2026, words only: no play,
+  figure or reading changed.** `res_timing(t, length)` is the one clock: the next base res (every two minutes, `common.RES_EVERY`) and the seconds to
+  it; where the match is over first it says so. It is said in four places and nowhere else (a split, a push on a flagger and the flag calls carry
+  none; the old flag cards still say it, R-903). (1) A numbers call's sentence (`usual_sentence`, the family `numbers`): "At the call the base res
+  was 34 s away (6:00): Crew had two players dead", the dead of each side from the play's clock. (2) A base res call's: "The base res was at 16:00,
+  20 s after the call was read, with 3 of Team's dead coming back at it". (3) A death in a decision's window: "dies at 15:03, 56 s before the base
+  res". (4) A team held in its base has no decision sentence, so `res_lines(D, M, rids)` writes a line a hold ("Team is held in its base from
+  15:28: the base res 32 s away (16:00). It is held 48 s, through that base res."; "to within a few seconds of" inside 12 s, as `HELD_ENDS`), and the
+  same clock as a line for every numbers play, base res play and death, for the page's rows: {report id: {held, numbers, res, deaths}}, each record
+  with `id` (a death: `t`, `team`, `who`), `res` and `line`. `usual_lines` records carry `res` on the two kinds.
+  *Spikes saved (`spikes_saved`):* from the kill attempts kept on the plays file (`flag_cost[rid].attempts`, kind `spike`, a pact's own death left
+  out): how many of the spikes thrown at a team its target lived through, and by the prots that landed on him (`landed`, seconds from the first big
+  hit) one of three: a prot already on him (one up at the first big hit, or landed in the 3 s before it, `SAVE_PRE`, Claude's); the saving prot
+  after the first big hit, with its seconds (the first prot to land; the team's middle is said, beside the middle of every such spike in the file,
+  1.2 s on round 1's plays); no prot (healed through, or the spike fell short). Both are printed and written by `cases.py res-clock <plays file>
+  [<report id> ...] [--json out]`. Checked on 27 matches of round 1's plays (the set f1 and six with a play for 28:00) and `usual ... all` written
+  again. **Not built: the Lord push with aggressiveness (R-917).** The plays file holds each team's aggressiveness as a total only
+  (`beside.aggressiveness`): the enchantments and weapon spells on a team's own Lord are in gvg.report's Lord record (`LordRecord.events`, kind `e`
+  with its cost, 50 or 300 under Entourage, the caster and the skill) and Blind and Blurred Vision on a Lord's attackers in the effects record
+  (Opus's groundwork A), neither on a play. Wanted from Reading on the `lord` play and on a hold's `lord` line: `own_lord_spells` [[second, caster's
+  role, skill, cost, under Entourage]] and `attackers_blinded` [{attacker's role, state (Blind or Blurred Vision), caster's role or None ("not
+  recorded"), attacks begun on the Lord in that state, seconds it stayed, a removal ready on a team mate in reach (`execution._first_free`)}]; no
+  miss is said as fact. The snares of step 13a: `cases.py` says no snare "landed" anywhere (its snares are counts of a bar's skills).
 
 ### 23. The split family and the main fight while a split is out
 - The split family (R-558; the split plays are ready, R-564), the answer to a split, on the branch. Every split play carries `split`, the record of its

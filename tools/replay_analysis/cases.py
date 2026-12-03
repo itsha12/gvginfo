@@ -66,21 +66,26 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py cards <plays file> [f1 | <report id>] [--site <main>/data/model/flag_cards.json]     every flag decision of the graded games, or of one match, as sentences
         python3 cases.py ladder <plays file> [--json <out.json>]                         the timing ladder: a check of the flag readings (no prices, no advice)
         python3 cases.py main-fight <plays file> [--json <out.json>]                     the split family's other half: the main fight while a split is out
+        python3 cases.py times <plays file> [--json <out.json>]                          the times a card is read at (R-890): what followed every 30 s, the check's steps 2 to 5 (a report; no card reads it)
+        python3 cases.py exchange <plays file> [--json <out.json>]                       a flag call read at the end of its exchange (R-967) and like spots level at the start; no price in it
         python3 cases.py splits <plays file> [--json <out.json>]                         the split family, stage 1: the answer to a split, its readings checked and what followed each answer
         python3 cases.py pushes <plays file> [--json <out.json>]                         pushing the flagger, stage 1: its readings checked and what followed each push
         python3 cases.py held <plays file> [--json <out.json>]                           a team held in its base, stage 1: its readings checked and what followed each hold
         python3 cases.py res <plays file> [--json <out.json>]                            the base res, stage 1: a team in the enemy's base when their dead come back
+        python3 cases.py res-clock <plays file> [<report id> ...] [--json <out.json>]    the base res clock on a hold, a numbers advantage, a death and the base res (R-982, 4), and spikes saved, each team (R-916)
         python3 cases.py opening <plays file> [--json <out.json>]                        the opening, stage 1: the first flag and where the players went
         python3 cases.py energy <plays file> [--json <out.json>]                         energy at the decisions (R-689): what followed each call by the fight's monk energy
         python3 cases.py excuse <plays file> [--json <out.json>]                         the energy excuse (R-689, piece 3): the monks out at a death, where the minute's energy went, the midline at a failure to kill
         python3 cases.py positions <plays file> [--json <out.json>]                      the readings from positions (stage 5): their cut-offs from the data, each kind checked once
         python3 cases.py accounts <plays file> [f1 | <report id>] [--json <out.json>]    the accounts of a split and its answer, the opening and a push on a flagger (the match report, round 1), and how far the stand-in moved on them (R-904)
         python3 cases.py winmodel-series <out.json.gz>                                   the win model's held-out chance of every trained match every 5 s (the Train batch workflow's prepare job)
-        python3 cases.py <report> <plays file> ... --prices model [--series <file>]      any report priced by the win model in the stand-in's place (the close, R-855)
+        python3 cases.py example <plays file> <folder of the stored reports> <family>:<report id>:<m:ss>[:<seconds>[:<team>]] ...      the facts of worked examples (R-950): one decision in the form of R-962, a flag call read at the end of its exchange (R-967)
+        python3 cases.py <report> <plays file> ... [--series <file>]                     every report is priced by the win model's held-out series (the default, R-981; the file: --series, GVG_WINMODEL_SERIES)
+        python3 cases.py <report> <plays file> ... --prices stand-in                     the same report on the stand-in's price, by name only (for comparison)
 A reading tool over the plays file: it writes no prepared data and is in no cache key (cache.REPORT_LAYER)."""
 import collections, json, math, os, re, sys
 import numpy as np
-from common import REPO
+from common import REPO, RES_EVERY
 
 MIN_PLAYS, MIN_MATCHES = 30, 15                  # R-538: the floor under any verdict
 LEVEL_MIN, RIDGE = 60, 10.0                      # setting the nearest cases level: the cases of a call a slope is fitted from at least, and how hard it is held towards none (Claude's draft)
@@ -185,7 +190,8 @@ chance = lambda beta, x: 1.0 / (1.0 + math.exp(-float(np.dot(beta, np.array(x) /
 # only the price differs. A match with no held-out win model (counted and not trained) keeps the stand-in, and each run says how many. The price of one
 # more death at a position (the base res, the match report's line) is a position that never happened: it stays the stand-in's. Without the flag every
 # figure is the stand-in's, as before.
-SERIES = None                                    # {report id: {team: [chance % every STEP s]}} once `--prices model` is given
+SERIES = None                                    # {report id: {team: [chance % every STEP s]}}: the win model's series, read by `use_model_prices` (the default since the switch, R-981)
+STAND_IN = False                                 # `--prices stand-in` (or `use_stand_in()`): the run is priced by the stand-in throughout, and says so
 SERIES_STEP = 5
 SERIES_FILE = os.environ.get("GVG_WINMODEL_SERIES", "/tmp/winmodel_series.json.gz")
 PRICED_BY = collections.Counter()                # how each case of the run was priced (said at the end of a run on the win model's prices)
@@ -213,12 +219,23 @@ def winmodel_series(out):
         for team, S in by.items():
             if sorted(S) != list(range(0, SERIES_STEP * len(S), SERIES_STEP)): raise ValueError(f"{rid}: the win model's table is not one row every {SERIES_STEP} s (R-460)")
             res[rid][team] = [S[t] for t in sorted(S)]; rows += len(S)
+        res[rid] = _mirror(rid, res[rid])
     with gzip.open(out, "wt") as fh:
-        json.dump({"about": "The win model's held-out chance of winning (%, calibrated by minute) for every trained match, each team, every 5 s from 0:00: cases.py winmodel-series. "
+        json.dump({"about": "The win model's held-out chance of winning (%, calibrated by minute, then mirrored: the two teams add to 100) for every trained match, each team, every 5 s from 0:00: cases.py winmodel-series. "
                    "Read by `cases.py <report> --prices model`. An artifact of the Train batch workflow, not kept in the repository.", "step": SERIES_STEP,
                    "trained": len(ids), "fit_key": cache.fit_key("wp"), "calibration": MD.calib_key(), "matches": res}, fh, separators=(",", ":"))
     print(f"the win model's held-out chance every {SERIES_STEP} s: {len(res)} matches, {rows:,} readings: {out}")
     return res
+
+
+def _mirror(rid, two):
+    """A match's two series made to add to 100 at every reading (R-981: the price is read mirrored): each side's log odds less the other's, halved, the two
+    readings of one position averaged (as `model.mirrored`). Two series of different length, or not two teams, stop the run (R-460)."""
+    (ta, a), (tb, b) = two.items() if len(two) == 2 else (_ for _ in ()).throw(ValueError(f"{rid}: the win model reads {len(two)} teams, not two (R-460)"))
+    if len(a) != len(b): raise ValueError(f"{rid}: the two teams' series are not the same length ({len(a)} and {len(b)}) (R-460)")
+    lo = lambda x: np.log(np.clip(x, 0.01, 99.99) / (100 - np.clip(x, 0.01, 99.99)))
+    p = 100 / (1 + np.exp(-(lo(np.array(a, float)) - lo(np.array(b, float))) / 2))
+    return {ta: [round(float(x), 2) for x in p], tb: [round(100 - round(float(x), 2), 2) for x in p]}
 
 
 def use_model_prices(path=None):
@@ -229,7 +246,26 @@ def use_model_prices(path=None):
     with (gzip.open(path, "rt") if path.endswith(".gz") else open(path)) as fh: d = json.load(fh)
     if d.get("step") != SERIES_STEP or not d.get("matches"): raise ValueError(f"{path} holds no win model series every {SERIES_STEP} s (R-460)")
     SERIES = d["matches"]
+    off = [rid for rid, S in SERIES.items() if len(S) != 2 or any(abs(sum(x) - 100) > 0.05 for x in zip(*S.values()))]
+    if off: raise ValueError(f"{path}: the two teams' chances do not add to 100 in {len(off)} matches (first {off[0]}): the price is read mirrored (R-981); write the series again with this engine (R-460)")
     print(f"Prices: the win model's held-out chance of winning ({len(SERIES)} trained matches, read every {SERIES_STEP} s; {path}). A match with no held-out win model keeps the stand-in.")
+
+
+def use_stand_in():
+    """Price this run by the stand-in (`--prices stand-in`): the price before the switch of R-981, kept for comparison."""
+    global SERIES, STAND_IN
+    SERIES, STAND_IN = None, True
+    print("Prices: the stand-in's (asked for by `--prices stand-in`); the price in use is the win model's (R-981).")
+
+
+def default_prices():
+    """The win model's price is the default (R-981, R-983): a run that has not chosen reads the series (`--series <file>`, or GVG_WINMODEL_SERIES, or
+    SERIES_FILE). No series at hand stops the run (R-460): the stand-in is used only where it is asked for by name."""
+    if SERIES is not None or STAND_IN: return
+    try: use_model_prices()
+    except FileNotFoundError:
+        raise FileNotFoundError(f"no win model series at {SERIES_FILE}: the win model's price is the default (R-981). Give `--series <file>` (or set GVG_WINMODEL_SERIES), "
+                                "or ask for the stand-in by name with `--prices stand-in` (R-460)") from None
 
 
 def _second(af, bf=None):
@@ -278,7 +314,9 @@ def priced(beta, rid, team, gap, won, st, af, bf, HS, ends=None, at=None):
 
 def prices(D, M):
     """The prices fitted without each group of matches, the prices on every match (for the report), and how well the
-    held-out prices foretell who wins."""
+    held-out prices foretell who wins. (These are the stand-in's: the fit is kept for a match the win model has no held-out reading of, and for a position
+    that never happened. The price of the run is settled here: the win model's unless the stand-in was asked for, `default_prices`.)"""
+    default_prices()
     X, y, g, foot = price_rows(D, M)
     folds = sorted(set(g.tolist()))
     B = {f: fit_prices(X[g != f], y[g != f]) for f in folds}
@@ -394,7 +432,7 @@ def read_cases(C):
 
 class Scenario:
     """The cases of one scenario, laid out for finding the nearest."""
-    def __init__(self, C):
+    def __init__(self, C, chance_weight=0.0):
         self.C = C
         self.extended = all(c["more"] is not None for c in C)   # the added variables, where every case of the scenario has them (the flag plays)
         X = np.array([[np.nan if v is None else v for v in (c["x"] + c["more"] if self.extended else c["x"])] for c in C], float)
@@ -407,6 +445,8 @@ class Scenario:
         X = np.where(np.isnan(X), med, X)                       # a variable not read for a case: the scenario's middle, so it leans nowhere
         sd = X.std(axis=0); sd[sd == 0] = 1.0
         self.Z = (X - X.mean(axis=0)) / sd
+        if chance_weight:                                       # R-988: the chance of winning at the call as one more column, counted `chance_weight` times a variable (the usual result's like spots; the cards' and the tests' are as they were)
+            p0 = np.array([100 * c["p0"] for c in C]); self.Z = np.column_stack([self.Z, chance_weight * (p0 - p0.mean()) / (p0.std() or 1.0)])
         self.names = list(VARS + MORE) if self.extended else list(VARS)
         self.rid = np.array([c["rid"] for c in C]); self.fold = np.array([c["fold"] for c in C]); self.call = np.array([c["call"] for c in C])
         self.calls = [k for k, _ in collections.Counter(self.call.tolist()).most_common()]
@@ -964,7 +1004,7 @@ def card(s, i, K, M, B=None, RUN=None, D=None):
     fu = c.get("flag_up")
     up_ = "" if not fu else f" {us}'s next flag is already up: " + (f"carried by its {fu['by']} {'in' if fu['where'].startswith(('the greater', 'the field')) else 'at'} {fu['where']}" if fu["carried"] else f"lying {'in' if fu['where'].startswith(('the greater', 'the field')) else 'at'} {fu['where']} since {at(fu['since'])}") + "."
     if c["from_cap"]:
-        way = f"he waited back at his flag spawn from {at(wb)} and took it up at {at(k['their_pick'])}" if wb is not None else f"he set off at {at(k['their_off'])}"
+        way = f"he waited back from {at(wb)} and took it up at {at(k['their_pick'])}" if wb is not None else f"he set off at {at(k['their_off'])}"
         goes = f"{us}'s first flag goes in, over {them}'s (in since {at(k['cap_over'])})," if k.get("cap_over") is not None else f"{us}'s flag goes in"
         if k.get("before_cap") is not None:
             # our next runner went back before our own flag was in: the decision to run again was made then (R-485), and the card is told from that second, with
@@ -973,7 +1013,7 @@ def card(s, i, K, M, B=None, RUN=None, D=None):
             L = [f"{at(k['anchor'])}  {us}'s flag is {k['before_cap'] - k['anchor']} s from going in (at {at(k['before_cap'])}) and {them}'s {tr} is still on his way with theirs ({way}). Run again, or not? "
                  f"{us} sends {sec_} back for its next flag now, before its own is in" + (": a double run" if k["our_double"] else "") + f". {hold}{boost}."]      # (the flag "already up" at this second is the one about to go in: said above)
         else: L = [f"{at(k['anchor'])}  {goes} while {them}'s {tr} is still on his way with theirs ({way}). Run again, or not?{up_}"]
-    elif wb is not None: L = [f"{at(k['anchor'])}  {them}'s {tr}, who waits back at his flag spawn from {at(wb)}, takes up a flag at {at(k['their_pick'])} ({c['their']}). {hold}{boost}.{up_}"]
+    elif wb is not None: L = [f"{at(k['anchor'])}  {them}'s {tr}, who waits back from {at(wb)}, takes up a flag at {at(k['their_pick'])} ({c['their']}). {hold}{boost}.{up_}"]
     else: L = [f"{at(k['anchor'])}  {them}'s {tr} sets off for a flag ({c['their']}). {hold}{boost}.{up_}"]
     L.append(f"    The spot: main fight {us} {x[2]:.0f} v {them} {x[3]:.0f} ({up}); {us}'s main team {place(mo[1], us, them)}, {them}'s {place(mo[2], them, us)}; morale {us} {morale_(x[4])}, {them} {morale_(x[5])} ({MORALE_NOTE}); "
              f"{flags_}; base res in {mo[0]:.0f} s; {us}'s chance of winning {100 * c['p0']:.0f}%{_began_words(_began(B, m, c['rid'], us, D))}.")
@@ -1248,6 +1288,1097 @@ def report(path, out_json=None):
     held = sum(1 for c in C if c["held"])
     pr(f"\n   The flag only held at home at a boost (a boost run that denies nothing while the rest fall back): {held} of {sum(1 for c in C if c['kind'] == 'boost')} boost cases.")
     if out_json: json.dump(res, open(out_json, "w"), ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+TIMES = ("30", "60", "90", "120", "150", "180")   # R-890: the seconds after a decision at which what followed is recorded (`after` and `followed` on the plays), so that the times a card is read at can be chosen from a record
+TIMES_PAIRS = 400                                # ... and how many decisions of a kind the count of a changed better answer is taken over at most, spread evenly over them (a sample said in the report)
+
+
+def times(path, out_json=None):
+    """`cases.py times <plays file>`: the check of the times a flag card is read at (R-890; REDESIGN.md, "The times a card is read at are not settled", steps 2
+    to 5; step 1, the record, is `followed` on the plays). For each of the decisions a card is written for (our answer to their run, read 15 and 30 s after
+    their runner set off; running again, read 15 and 30 s after our own cap; their boost 30 s away) and each time from 30 to 180 s:
+      step 2  has the result played out: how far the chance of winning has moved by then (either way), how far apart the two answers stand as they fell (win
+              points and flags), and in how many cases the run the answer was given to is over by then;
+      step 3  is it still the decision's own result: the held-out advice test read at that time (`advice_test`: the gain from matching the advice, its 90% range);
+      step 4  does the time change the advice: of the decisions with a clear better answer at both of two times, how many have a different one;
+      step 5  the game's own clocks: the two answers apart, read apart for windows that hold a base res and those that do not, and the same for a boost due
+              inside the window (both clocks are known at the decision, so neither split reads a consequence); and the hall's flag run beside each time.
+    A report: the cases, prices, scenarios and tests are those of `cases.py test`, read at six times in place of three. No card, verdict or price reads it,
+    and it chooses no time: the times are put to him (step 6) before any card is written at them. A plays file with no `followed` stops (R-460)."""
+    global HORIZONS
+    D, M = load(path)
+    ST = {}
+    for q in D["plays"]:
+        if q["play"] not in ("flag", "boost") or "state" not in q: continue
+        if "followed" not in q: raise ValueError(f"the plays file carries no `followed` for {q['id']}: run moments.py all again on this engine (R-460)")
+        q["after"] = dict(q["after"], **q["followed"])        # one record of what followed, at every time
+        if any(H not in q["after"] for H in TIMES): raise ValueError(f"{q['id']}: what followed is not recorded at {[H for H in TIMES if H not in q['after']]} s (R-460)")
+        ST[q["id"]] = q["state"]
+    keep = HORIZONS
+    HORIZONS = TIMES
+    try:
+        B, P = prices(D, M)
+        C, skipped = cases(D, M, B)
+        by = collections.defaultdict(list)
+        for c in [c for c in C if c["scenario"]] + read_cases(C): by[c["scenario"]].append(c)
+        S = {k: Scenario(by[k]) for k in sorted(by)}
+        K, _ = choose_k(S)
+    finally: HORIZONS = keep
+    pr = print
+    pr(f"The times a card is read at (R-890; REDESIGN.md, the check's steps 2 to 5), on {len(M)} matches: {len(C)} flag and boost cases" + "".join(f"; set aside, {k}: {v}" for k, v in skipped.items()))
+    pr(f"A report: no card, verdict or price reads it, and it chooses no time. The price is the stand-in's (R-904), fitted without the match's group; K {K}. \"Win points\" are points of the chance of winning.")
+    run_ab, boost_ab = ((SENT, DOUBLE), (NONE,)), (("run a flag",), ("send no flag",))
+    groups = [(f"Their run, our answer read {R} s after their runner set off", f"; {R} s after their runner set off", run_ab, "a runner sent less none yet", R) for R in READS]
+    groups += [(f"Our flag just in, theirs still on its way: run again or not, read {R} s after our cap", f"; {R} s after our cap", run_ab, "a runner sent less none yet", R) for R in READS]
+    groups += [("Their boost is 30 s away: run a flag, or send none", "boost", boost_ab, "a flag run less none sent", 0)]
+    res = {"about": "cases.py times: the check of the times a flag card is read at (R-890; REDESIGN.md steps 2 to 5). A report; no card reads it. Win points are points of the chance of winning, by the stand-in's price (R-904).",
+           "matches": len(M), "cases": len(C), "skipped": dict(skipped), "K": K, "times": [int(H) for H in TIMES], "decisions": {}}
+    span = lambda g: None if not g else [round(g[0], 2), round(g[1], 2), round(g[2], 2), g[3], g[4]]
+    for label, key, (a, b), words, read_at in groups:
+        Sx = {k: sc for k, sc in S.items() if key in k}
+        rows = [c for sc in Sx.values() for c in sc.C]
+        if not rows: continue
+        cnt = collections.Counter(c["call"] for c in rows)
+        out = res["decisions"][label] = {"cases": len(rows), "matches": len({c["rid"] for c in rows}), "calls": dict(cnt), "read_at": read_at, "by_time": {}}
+        # the times are counted from the decision's clock (their runner's set-off, or our cap), and the answer is read `read_at` s after it: a time at or before
+        # the read holds nothing that followed the answer, and is left out
+        TS = [H for H in TIMES if int(H) > read_at]
+        pr(f"\n{label}: {len(rows)} cases in {out['matches']} matches (" + ", ".join(f"{k} {v}" for k, v in cnt.most_common()) + ")")
+        is_run = key != "boost"
+        if len(TS) < len(TIMES): pr(f"   (Every time is counted from the decision's clock, {read_at} s before the answer is read: {' and '.join(H for H in TIMES if int(H) <= read_at)} s on is the read itself, or before it, and is left out.)")
+        if is_run:                                               # the hall's run beside the times (step 5): a time shorter than it cannot show whether a flag sent now got in
+            full = sorted(BACK_AND_RUN * M[c["rid"]]["run_s"] for c in rows)
+            out["full_run_s"] = [round(full[len(full) // 2]), round(full[0]), round(full[-1])]
+            pr(f"   The hall's full flag run from the stand (back to the spawn, then the carry): middle {out['full_run_s'][0]} s, from {out['full_run_s'][1]} to {out['full_run_s'][2]} s.")
+        # steps 2 and 3, time by time
+        pr("   Steps 2 and 3. s on | moved (win points, either way) | " + words + ": win points | flags | " + ("their run over | our run over | " if is_run else "") + "held-out gain from matching the advice (clear advice in)")
+        for H in TS:
+            T = int(H)
+            moved = float(np.mean([abs(c["v"][H]) for c in rows]))
+            gw, gf = _two(rows, lambda c: c["v"][H], a, b), _two(rows, lambda c: c["lead"][H], a, b)
+            t = advice_test(Sx, K, H)
+            o = out["by_time"][H] = {"moved": round(moved, 2), "apart_win_points": span(gw), "apart_flags": span(gf),
+                                     "advice_test": {"cases": t["tally"].get("cases", 0), "clear": t["rows"], "matched": t["matched"], "advice": t["advice"],
+                                                     **({"gain": round(t["v"]["effect"], 2), "range": [round(x, 2) for x in t["v"]["range"]], "verdict": t["v"]["verdict"]} if "v" in t else {"verdict": "too few to call"})}}
+            over = ""
+            if is_run:
+                th = sum(1 for c in rows if c["clock"]["their_end"] <= c["clock"]["anchor"] + T) / len(rows)
+                sent = [c for c in rows if c["clock"]["our_off"] is not None and c["clock"]["our_end"] is not None and c["call"] != NONE]
+                ou = (sum(1 for c in sent if c["clock"]["our_end"] <= c["clock"]["anchor"] + T) / len(sent)) if sent else None
+                o["their_run_over"], o["our_run_over"] = round(th, 3), None if ou is None else round(ou, 3)
+                over = f"{100 * th:>4.0f}% | " + ("   - | " if ou is None else f"{100 * ou:>4.0f}% | ")
+            at = o["advice_test"]
+            held = (f"{at['gain']:+.1f} ({at['range'][0]:+.1f} to {at['range'][1]:+.1f}) {at['verdict']}" if "gain" in at else "too few to call") + f" ({at['clear']} of {at['cases']})"
+            pr(f"   {T:>4} | {moved:>5.1f} | {_fmt(gw):>22} | {_fmt(gf, True):>24} | {over}{held}")
+        # step 4: the better answer at one time and at another (as a card reads it: the nearest cases of other matches)
+        idx = [(sc, i) for sc in Sx.values() for i in range(len(sc.C))]
+        step = max(1, -(-len(idx) // TIMES_PAIRS))
+        take = idx[::step]
+        adv = {H: [] for H in TS}
+        for sc, i in take:
+            for H in TS:
+                r = sc.read(i, K, False, H)
+                adv[H].append(r["advice"] if r["clear"] else None)
+        out["better_answer"] = {"decisions_read": len(take), "of": len(idx), "clear": {H: sum(1 for x in adv[H] if x) for H in TS}, "differs": {}}
+        pr(f"   Step 4. The better answer by the time it is read at, over {len(take)} of the {len(idx)} decisions" + (" (every one)" if step == 1 else f" (one in {step}, spread evenly)") + ": clear at "
+           + ", ".join(f"{int(H)} s in {out['better_answer']['clear'][H]}" for H in TS) + "." + ("" if any(out["better_answer"]["clear"].values()) else " No clear better answer at any time: nothing to count."))
+        out["better_answer"]["which"] = {H: dict(collections.Counter(x for x in adv[H] if x)) for H in TS}
+        if any(out["better_answer"]["clear"].values()):
+            pr("      which answer it is: " + "; ".join(f"{int(H)} s: " + (", ".join(f"{k} {v}" for k, v in sorted(out["better_answer"]["which"][H].items(), key=lambda kv: -kv[1])) or "none clear") for H in TS))
+        for n, H1 in enumerate(TS[:-1]):
+            if not any(out["better_answer"]["clear"].values()): break
+            cell = []
+            for H2 in TS[n + 1:]:
+                both = [(x, y) for x, y in zip(adv[H1], adv[H2]) if x and y]
+                diff = sum(1 for x, y in both if x != y)
+                out["better_answer"]["differs"][f"{H1}-{H2}"] = [diff, len(both)]
+                cell.append(f"{int(H2)} s: {diff} of {len(both)}")
+            pr(f"      a different better answer at {int(H1):>3} s and at " + "; ".join(cell) + "   (of the decisions clear at both)")
+        # step 5: the game's own clocks, known at the decision
+        pr("   Step 5. " + words + ", win points, read apart by the clocks known at the decision:")
+        out["clocks"] = {}
+        for H in TS:
+            T = int(H); o = out["clocks"][H] = {}
+            parts = []
+            for name, clock in (("a base res", "res_in"), ("a boost due", "boost_in")):
+                if clock == "boost_in" and not is_run: continue   # at their boost every window holds that boost
+                ins = [c for c in rows if ST[c["id"]].get(clock) is not None and ST[c["id"]][clock] <= T]
+                outs = [c for c in rows if not (ST[c["id"]].get(clock) is not None and ST[c["id"]][clock] <= T)]
+                gi, go = _two(ins, lambda c: c["v"][H], a, b), _two(outs, lambda c: c["v"][H], a, b)
+                o[name] = {"inside": len(ins), "outside": len(outs), "apart_inside": span(gi), "apart_outside": span(go)}
+                parts.append(f"{name} inside the window ({len(ins)}): {_fmt(gi)}; none ({len(outs)}): {_fmt(go)}" if outs else f"{name} inside every window")
+            pr(f"   {T:>4} | " + " | ".join(parts))
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+TIMEX_SHOWN = 0.9                                # Time X (R-890, his model of 1 December): an effect has "fully shown" at the earliest time the gap between two answers has reached this share of the largest it gets in the record (Claude's, R-899: his to overrule)
+TIMEX_ROUGH = 0.75                               # ... and the same at a looser share, beside it: where the two differ the curve has no sharp shoulder
+TIMEX_COARSE = ("60", "90", "180")               # the kinds whose plays carry no every-30-s record (a split, a base res) are read at the three times they hold
+
+
+def _timex(rows, a, b, TS, n=DRAWS):
+    """How the gap between two answers grows after a decision: at each time of TS, the mean change in the chance of winning among the calls `a` less the mean
+    among the calls `b` (win points, as it fell), with a 90% range over whole matches (a match is one draw), the same gap over the 60 s before the decision
+    (a gap already there is not the decision's), and Time X: the earliest time the gap has reached `TIMEX_SHOWN` of the largest it gets, with the share of
+    the draws that put it at each time. None under the floor (R-538)."""
+    by = collections.defaultdict(lambda: ([], []))
+    for c in rows:
+        k = 0 if c["call"] in a else 1 if c["call"] in b else None
+        if k is None or any(c["v"].get(H) is None for H in TS): continue
+        by[c["rid"]][k].append([c["v"][H] for H in TS] + [c["pre"] if c.get("pre") is not None else np.nan])
+    rids = sorted(by); W = len(TS) + 1
+    N = [np.array([len(by[r][k]) for r in rids], float) for k in (0, 1)]
+    if min(N[0].sum(), N[1].sum()) < MIN_PLAYS or min((N[0] > 0).sum(), (N[1] > 0).sum()) < MIN_MATCHES: return None
+    tot = lambda L: np.nansum(np.array(L, float).reshape(-1, W), 0)
+    cnt = lambda L: np.sum(~np.isnan(np.array(L, float).reshape(-1, W)), 0)
+    S = [np.array([tot(by[r][k]) for r in rids]) for k in (0, 1)]; Q = [np.array([cnt(by[r][k]) for r in rids], float) for k in (0, 1)]
+    gap = lambda w: (w @ S[0]) / np.maximum(w @ Q[0], 1) - (w @ S[1]) / np.maximum(w @ Q[1], 1)
+    def shown(g, share):
+        g = g[:-1]; i = int(np.argmax(np.abs(g))); s = 1.0 if g[i] >= 0 else -1.0
+        return next(j for j in range(len(g)) if s * g[j] >= share * abs(g[i]))
+    g0 = gap(np.ones(len(rids))); rng = np.random.default_rng(7)
+    dr = np.array([gap(rng.multinomial(len(rids), np.ones(len(rids)) / len(rids)).astype(float)) for _ in range(n)])
+    dr = dr[((dr[:, :-1] != 0).any(1))]
+    lo, hi = np.percentile(dr, [5, 95], 0); i = int(np.argmax(np.abs(g0[:-1]))); at = np.array([shown(d, TIMEX_SHOWN) for d in dr])
+    return {"cases": [int(N[0].sum()), int(N[1].sum())], "matches": [int((N[0] > 0).sum()), int((N[1] > 0).sum())], "times": [int(H) for H in TS],
+            "apart": [[round(float(g0[j]), 2), round(float(lo[j]), 2), round(float(hi[j]), 2)] for j in range(len(TS))],
+            "first": [round(float(x), 2) for x in (S[0].sum(0) / np.maximum(Q[0].sum(0), 1))[:-1]], "second": [round(float(x), 2) for x in (S[1].sum(0) / np.maximum(Q[1].sum(0), 1))[:-1]],
+            "before": [round(float(g0[-1]), 2), round(float(lo[-1]), 2), round(float(hi[-1]), 2)] if min(Q[0][:, -1].sum(), Q[1][:, -1].sum()) else None, "largest_at": int(TS[i]), "clear": bool(lo[i] > 0 or hi[i] < 0),
+            "time_x": int(TS[shown(g0, TIMEX_SHOWN)]), "time_x_rough": int(TS[shown(g0, TIMEX_ROUGH)]), "draws": {H: round(float(np.mean(at == j)), 2) for j, H in enumerate(TS)},
+            "left_at_last": round(float(g0[len(TS) - 1] / g0[i]), 2) if g0[i] else None}
+
+
+def timex(path, out_json=None):
+    """`cases.py timex <plays file>`: Time X, kind of decision by kind (his model of the match report, 1 December 2026; R-890's check carried on from
+    `cases.py times`): how long after a decision its effect on the chance of winning has fully shown. The effect of a decision is read as the gap between two
+    answers to the same spot (the mean change in the chance of winning after one, less the mean after the other, as it fell); it has fully shown at the
+    earliest time that gap has reached `TIMEX_SHOWN` of the largest it gets in the record. Not the latest time and not the largest gap itself: on a curve
+    that has gone flat the largest value falls on whichever late time the noise favours, and a gap that grows and then closes again (a flag answered late
+    still gets in) has shown at its top, not at its end. How sure: the matches are drawn again `DRAWS` times and the share of the draws that put Time X at
+    each time is given; a gap whose range at its largest holds zero has no effect to time, and says so. The flag, boost and numbers plays hold the
+    every-30-s record (`followed`); a split and a base res hold 60, 90 and 180 s only. A report: the cases and prices are those of the families' own
+    reports (the stand-in's price, R-904), no card, verdict or price reads it, and it chooses no time."""
+    global HORIZONS
+    D, M = load(path)
+    for q in D["plays"]:
+        if q["play"] in ("flag", "boost", "numbers") and "state" in q:
+            if "followed" not in q: raise ValueError(f"the plays file carries no `followed` for {q['id']}: run moments.py all again on this engine (R-460)")
+            q["after"] = dict(q["after"], **q["followed"])
+    keep = HORIZONS
+    HORIZONS = TIMES
+    try:
+        B, _ = prices(D, M)
+        C, _ = cases(D, M, B); RC = read_cases(C); NC, _ = numbers_cases(D, M, B); MC, _ = main_cases(D, M, B)
+    finally: HORIZONS = keep
+    SC, _ = split_cases(D, M, B); XC, _ = res_cases(D, M, B)
+    after = lambda R: [H for H in TIMES if int(H) > R]
+    G = []                                                   # (the kind, the clock its times are counted from, the first answers, the second, the cases, the times)
+    for R in READS:
+        G.append((f"Their flag run, our answer read {R} s after their runner set off: a runner of ours out, against none yet", "their runner setting off", (SENT, DOUBLE), (NONE,), [c for c in RC if f"; {R} s after their runner set off" in c["scenario"]], after(R)))
+    for R in READS:
+        G.append((f"Our flag just in, theirs still on its way, read {R} s after our cap: run again, against none yet", "our cap", (SENT, DOUBLE), (NONE,), [c for c in RC if f"; {R} s after our cap" in c["scenario"]], after(R)))
+    G.append(("Their boost is 30 s away: run a flag, against send none", "30 s before their boost", ("run a flag",), ("send no flag",), [c for c in C if c["kind"] == "boost"], list(TIMES)))
+    G.append(("Our flag already in hand as theirs comes: overcap at once, against capped before theirs got in", "their runner setting off", ("overcap at once",), ("capped before theirs got in",), [c for c in C if c["in_hand"]], list(TIMES)))
+    for rows, clock in ((NC, "the numbers being told (the call is read 20 s on)"), (MC, "the numbers being told (the call is read 20 s on)")):
+        by = collections.defaultdict(list)
+        for c in rows: by[c["scenario"]].append(c)
+        for s in sorted(by):
+            cnt = collections.Counter(c["call"] for c in by[s]); base = cnt.most_common(1)[0][0]
+            for call, _ in cnt.most_common()[1:]: G.append((f"{s}: {call}, against {base}", clock, (call,), (base,), by[s], after(NUM_READ)))
+    by = collections.defaultdict(list)
+    for c in SC:
+        if c["scenario"]: by[c["scenario"]].append(c)
+    for s in sorted(by): G.append((f"{s}, the defending team's first answer (read 20 s after the split is told): as many defenders as the split or more, against fewer", "the split being told", SPLIT_MATCHED, SPLIT_FEWER, by[s], list(TIMEX_COARSE)))
+    G.append(("In their base at their base res: left before the res, against stayed through it", f"{RES_READ} s before the res", (RES_CALLS[1],), (RES_CALLS[0],), XC, list(TIMEX_COARSE)))
+    pr = print
+    pr(f"Time X: when a decision's effect on the chance of winning has fully shown (his model of 1 December 2026; R-890), on {len(M)} matches.")
+    pr(f"The effect is the gap between two answers to the same spot, in win points (points of the chance of winning; {'the win model, held out, where it has the match' if SERIES is not None else 'the stand-in price, R-904'}), as it fell. Fully shown: the earliest time the gap has reached")
+    pr(f"{100 * TIMEX_SHOWN:.0f}% of the largest it gets in the record (beside it, {100 * TIMEX_ROUGH:.0f}%). The range is 90%, a match one draw; \"draws\" is the share of {DRAWS} redrawn sets of matches that put Time X at each time.")
+    pr("\"Before\" is the same gap over the 60 s before the decision: a gap already there is not the decision's. A report: no card, verdict or price reads it.")
+    res = {"about": "cases.py timex: Time X by kind of decision (his model of 1 December 2026; R-890). The gap between two answers in win points (the stand-in's price, R-904) at each time after the decision, and the earliest time it has "
+                    f"reached {TIMEX_SHOWN} of the largest it gets. A report; no card reads it.", "matches": len(M), "price": "win model" if SERIES is not None else "stand-in", "shown": TIMEX_SHOWN, "rough": TIMEX_ROUGH, "draws": DRAWS, "decisions": {}}
+    for label, clock, a, b, rows, TS in G:
+        r = _timex(rows, a, b, TS)
+        if r is None:
+            res["decisions"][label] = {"too_few": True, "calls": dict(collections.Counter(c["call"] for c in rows if c["call"] in a + b))}
+            pr(f"\n{label}: too few to read (under {MIN_PLAYS} cases or {MIN_MATCHES} matches an answer)"); continue
+        r["clock"] = clock; res["decisions"][label] = r
+        pr(f"\n{label}\n   {r['cases'][0]} cases in {r['matches'][0]} matches against {r['cases'][1]} in {r['matches'][1]}; times counted from {clock}" + ("; this kind's plays hold three times only" if TS == list(TIMEX_COARSE) else ""))
+        pr("   s on           " + "".join(f"{H:>22}" for H in TS) + "   | before")
+        pr("   apart          " + "".join(f"{f'{g:+.1f} ({lo:+.1f} to {hi:+.1f})':>22}" for g, lo, hi in r["apart"]) + ("   | not recorded" if not r["before"] else f"   | {r['before'][0]:+.1f} ({r['before'][1]:+.1f} to {r['before'][2]:+.1f})"))
+        pr("   the first      " + "".join(f"{x:>+22.1f}" for x in r["first"]) + "\n   the second     " + "".join(f"{x:>+22.1f}" for x in r["second"]))
+        if not r["clear"]: pr(f"   No effect to time: the gap at its largest ({r['largest_at']} s) has a range that holds zero. (Draws: " + ", ".join(f"{H} s {100 * v:.0f}%" for H, v in r["draws"].items()) + ")")
+        else:
+            pr(f"   Time X {r['time_x']} s" + (f" ({r['time_x_rough']} s at the looser share)" if r["time_x_rough"] != r["time_x"] else "") + f"; largest at {r['largest_at']} s; at the last time {100 * r['left_at_last']:.0f}% of the largest is left"
+               + ("; STILL GROWING at the record's end: it may not have fully shown" if r["time_x"] == int(TS[-1]) else "") + ". Draws: " + ", ".join(f"{H} s {100 * v:.0f}%" for H, v in r["draws"].items()))
+    pr("\nNot read here: the opening (its own times, 5:00 and 8:00 from the gates, R-590); a push on a flagger and a team held in its base (their plays record what happened, not a choice between two answers).")
+    pr("Time Y (how long a death, or another execution event, takes to show) is not measured here: no play is told at a death, so no position is recorded at its second. It could be read the same way from a")
+    pr("record of the position at each death and every 30 s after it (the measurement lane's to add, as `followed` was), each death set against seconds of other matches in a like position with no death.")
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+# ---- a flag call read at the end of its exchange (R-967), and like spots whose two groups are level at the start (notes 45). No price in any of it
+EXCH_ENDS = ("both flags in", "their flag in, our runner stopped", "their flag in, no answer sent", "their runner stopped, our flag in", "their runner stopped, our runner stopped",
+             "their runner stopped, no answer sent")
+EXCH_K = 60                                      # the like spots a call (the first worked example's; not chosen by a price here, since `choose_k` scores a K on the priced result)
+EXCH_BOTH = "a runner sent"                      # the two answers of a spot: a runner out by the read (a single runner or a double run), or none yet
+LEVEL_SHARE = 0.95                               # two groups are level where no part of the start differs between them by more than random halves of the same like spots differ in this share of draws: the cut is measured in each run, not set (the share is Claude's, R-899: his to overrule)
+LEVEL_CUTS = (0.25, 0.35, 0.5)                   # ... and the count of level spots is given at these three fixed cuts beside it, so the choice can be seen
+LEVEL_PARTS = (("flag lead at the call", lambda p: p["state"]["flag_lead"]), ("own players at the main fight", lambda p: p["state"]["main"][0]), ("their players at the main fight", lambda p: p["state"]["main"][1]),
+               ("own players alive", lambda p: p["state"]["alive"][0]), ("their players alive", lambda p: p["state"]["alive"][1]),
+               ("own morale", lambda p: p["after"]["90"]["morale"][0][0]), ("their morale", lambda p: p["after"]["90"]["morale"][1][0]),
+               ("pit NPCs lost, own less theirs", lambda p: p["state"]["npcs_lost"][0][0] - p["state"]["npcs_lost"][1][0]), ("strength gap", None),
+               ("60 s before: change in the flag lead", lambda p: _b60(p, lambda b: b["lead_change"])), ("60 s before: own deaths", lambda p: _b60(p, lambda b: b["deaths"][0])),
+               ("60 s before: their deaths", lambda p: _b60(p, lambda b: b["deaths"][1])),
+               ("60 s before: seconds up at the main fight less seconds down", lambda p: _b60(p, lambda b: b["numbers"]["main_up_s"] - b["numbers"]["main_down_s"])))
+LEVEL_BEFORE = tuple(n for n, (name, _) in enumerate(LEVEL_PARTS) if name.startswith("60 s before"))
+EXCH_PARTS = (("kills", "{:5.2f}"), ("deaths", "{:6.2f}"), ("net kills", "{:+9.2f}"), ("flag lead change", "{:+16.2f}"), ("own boosts", "{:10.2f}"), ("their boosts", "{:12.2f}"), ("own NPCs lost", "{:13.2f}"),
+              ("their NPCs lost", "{:15.2f}"), ("share of the time up at the main fight", "{:38.0%}"), ("share down", "{:10.0%}"), ("seconds read", "{:12.0f}"))
+EXCH_NETS = ("net kills", "flag lead change")     # the parts two answers can be set side by side on: a count of one side's (kills, deaths, boosts, NPCs) grows with the seconds read, and the two answers' exchanges are not the same length
+
+
+def _b60(p, f):
+    b = (p.get("before") or {}).get("after")
+    return None if not b else f(b)
+
+
+def exchange_end(p):
+    """When the exchange a flag play belongs to is over (R-986, amending R-967), in seconds from the play's clock (their runner's set-off; our cap where our
+    own runner was already out), from the run records on the play: when the last runner is in or stopped. A flag is in where its run ends captured; a run that
+    ends any other way (returned, put down, or with no way recorded) is a runner stopped, at the second his run ends. No answer sent: the end of their run.
+    The boost that follows the end is a fact beside it (`boost_after`, in seconds from the clock; None where the record holds none), never the end itself.
+    Then the second of the stored record it is read at: the first of the every-30-s record at or after the end (so the end itself is inside the read), with
+    the seconds between the two and what else fell in them (a cap, a boost): the result at the exact second is the Reading lane's to record. An end the
+    record does not reach is said with its reason, never read at another time (R-460)."""
+    k, tr = p["clock"], p["track"]
+    a, shift = k["anchor"], k["anchor"] - k["their_off"]      # the track's caps and boosts are on their runner's set-off; the record of what followed is on the play's clock
+    caps, boosts = [t - shift for t, _ in tr["caps"]], [t - shift for t, _ in tr["boosts"]]
+    theirs = k["their_end"] - a if (p.get("beside") or {}).get("their_flag") == "captured" else None
+    ours = k["our_end"] - a if k["our_how"] == "captured" else None
+    kind = EXCH_ENDS[0] if theirs is not None and ours is not None else ("their flag in" if theirs is not None else "their runner stopped") + ", " + ("our flag in" if ours is not None else "no answer sent" if k["our_off"] is None else "our runner stopped")
+    ends = [k.get("their_end")] + ([k.get("our_end")] if k["our_off"] is not None else [])
+    end = None if any(x is None for x in ends) else max(0, max(ends) - a)
+    out = {"kind": kind, "end": end, "read": None, "why": None, "their_in": theirs, "our_in": ours, "boost_after": None}
+    if end is None: out["why"] = "the end of a run of the exchange is not on the play"; return out
+    out["boost_after"] = min((t for t in boosts if t > end), default=None)
+    read = next((int(H) for H in TIMES if int(H) >= end), None)
+    if read is None: out["why"] = f"the exchange ends after the {TIMES[-1]} s the record holds"; return out
+    out.update(read=read, slack=read - end, in_slack=[w for w, ts in (("cap", caps), ("boost", boosts)) if any(end < t <= read for t in ts)])
+    return out
+
+
+def _exch_parts(af, H):
+    """The plain results of a window, in its parts (own first): no price in them."""
+    nm = af["numbers"]
+    return [af["deaths"][1], af["deaths"][0], af["deaths"][1] - af["deaths"][0], np.nan if af["lead_change"] is None else af["lead_change"], af["boosts"][0], af["boosts"][1], af["npcs"][0], af["npcs"][1], nm["main_up_s"] / H, nm["main_down_s"] / H, H]
+
+
+def exchange_cases(D, M, B=None):
+    """One case a flag play that answers their run, as `cases` takes them (Shadow of Haste runs, the opening, a flag already in hand and a stand nobody holds
+    set aside), with no price on it: the end of its exchange, the plain results in their parts at the read of that end and at 60 s, the variables like spots
+    are found on (those of `cases` without the chance of winning: the price plugs in there once it is decided, R-946) and the parts of its start."""
+    out, skipped = [], collections.Counter()
+    for p in D["plays"]:
+        if p["play"] != "flag" or "state" not in p: continue
+        if p.get("soh") or p.get("runner_soh"): skipped["Shadow of Haste run (R-456)"] += 1; continue
+        if p.get("opening"): skipped["the opening: a different decision (R-541)"] += 1; continue
+        if p["ours"] == "a flag already in hand": skipped["a flag already in hand: no run to answer with"] += 1; continue
+        m, st = M[p["rid"]], p["state"]
+        if "followed" not in p: raise ValueError(f"the plays file carries no `followed` for {p['id']}: run moments.py all again on this engine (R-460)")
+        af = dict(p["after"], **p["followed"])
+        if any(H not in af for H in TIMES): raise ValueError(f"{p['id']}: what followed is not recorded at {[H for H in TIMES if H not in af]} s (R-460)")
+        if not p.get("clock") or st["stand"] not in ("own", "enemy"): skipped["nobody holds the stand, or no clock on the play"] += 1; continue
+        if st["flag_lead"] is None or af["90"]["lead"][0] is None: skipped["flag lead not read"] += 1; continue
+        gap, tr, tms, stp, eta = m["gap"][p["team"]], p["their_runner"], p["teams"], p["steps"], p["clock"].get("their_eta_s")
+        beats = None
+        if st["boost_in"] is not None:
+            if st["stand"] == "own": beats = None if eta is None else eta < st["boost_in"]
+            else: beats = BACK_AND_RUN * m["run_s"] < st["boost_in"]
+        x = [st["flag_lead"], st["boost_in"], st["main"][0], st["main"][1], af["90"]["morale"][0][0], af["90"]["morale"][1][0], gap, m["run_s"],
+             st["res_in"], stp[0], stp[1], float(tr["monks"] > 0), tr["speed"], tms["snare"][1], tms["snare"][0], eta, None if beats is None else float(beats), _e_mean(D, p["rid"], p["id"], "their")]
+        e = exchange_end(p)
+        pz = None if B is None or not m["winner"] else priced(B[m["fold"]], p["rid"], p["team"], gap, float(m["winner"] == p["team"]), st, af, p.get("before"), list(TIMES))      # the price plugs in here (R-981): the chance at the call and its change at each time of the record
+        if B is not None and pz is None: skipped["no winner recorded"] += 1; continue
+        ended = e["read"] is not None and af[str(e["read"])]["ended"]
+        if ended: e = dict(e, read=None, why="the match ends before the read")
+        out.append({"id": p["id"], "rid": p["rid"], "fold": m["fold"], "team": p["team"], "t": p["t0"], "kind": "flag", "in_hand": False, "clock": p["clock"], "stand": st["stand"], "their": p["their"],
+                    "from_cap": bool(p["clock"].get("from_cap")), "x": x, "start": [gap if f is None else f(p) for _, f in LEVEL_PARTS], "end": e,
+                    "parts": None if e["read"] is None else _exch_parts(af[str(e["read"])], e["read"]), "parts_at": {H: None if af[H]["ended"] else _exch_parts(af[H], int(H)) for H in TIMES}, "parts60": None if af["60"]["ended"] else _exch_parts(af["60"], 60),
+                    "last_step_deaths": None if e["read"] is None else sum(af[str(e["read"])]["deaths"]) - (sum(af[str(e["read"] - 30)]["deaths"]) if e["read"] > 30 else 0), **({} if pz is None else {"p0": pz[0], "v": pz[1], "pre": pz[2], "sec": pz[3], "said": p["scenario"], "their_runner": p.get("their_runner"), "our_runner": p.get("our_runner"), "state": st})})
+    return out, skipped
+
+
+class LikeSpots:
+    """The cases of one scenario laid out for choosing like spots without a price: the nearest on the matching variables (standard units of the scenario,
+    equal weight, as `Scenario`), and whether the two groups so chosen are level on the parts of the start. `price`: one more column to find the nearest
+    on and one more part to be level on, the chance of winning at the call, once the price is decided (R-946): the place it plugs in."""
+    def __init__(self, C, with_before=False, price=None, weight=1.0):
+        self.C = C
+        def units(rows):
+            X = np.array([[np.nan if v is None else v for v in r] for r in rows], float)
+            mu = np.array([np.nan if np.isnan(X[:, j]).all() else np.nanmean(X[:, j]) for j in range(X.shape[1])])
+            sd = np.array([np.nan if np.isnan(X[:, j]).all() else np.nanstd(X[:, j]) for j in range(X.shape[1])])
+            sd[~(sd > 0)] = 1.0
+            return (X - np.where(np.isnan(mu), 0.0, mu)) / sd
+        extra = [[price(c)] for c in C] if price else [[] for _ in C]
+        self.P = units([c["start"] + e for c, e in zip(C, extra)])       # the parts of the start; a part not read for a case (the first minute has no 60 s before) stays blank
+        Zx = np.nan_to_num(units([c["x"] + e for c, e in zip(C, extra)]))     # a variable not read for a case: the scenario's mean, so it leans nowhere
+        if price: Zx[:, -1] *= weight                           # `weight`: the chance of winning at the call counts this many times a variable in the distance (R-988: like spots level at the start)
+        self.Z = np.column_stack([Zx, np.nan_to_num(self.P[:, list(LEVEL_BEFORE)])]) if with_before else Zx
+        self.rid = np.array([c["rid"] for c in C])
+        self.sent = np.array([c["call"] != NONE for c in C])
+        self.read = np.array([c["parts"] is not None for c in C])
+        self.Y = np.array([c["parts"] if c["parts"] is not None else [np.nan] * len(EXCH_PARTS) for c in C], float)
+
+    def groups(self, i, K=EXCH_K, ok=None):
+        """The K nearest spots of other matches that held off and the K nearest that sent a runner, among the spots whose exchange is read; None under the
+        floor of R-538 for either."""
+        out = []
+        for sent in (False, True):
+            j = np.flatnonzero((self.sent == sent) & (self.rid != self.rid[i]) & (self.read if ok is None else ok))
+            j = j[np.argsort(((self.Z[j] - self.Z[i]) ** 2).sum(axis=1), kind="stable")[:K]]
+            if len(j) < MIN_PLAYS or len(set(self.rid[j].tolist())) < MIN_MATCHES: return None
+            out.append(j)
+        return out
+
+    def apart(self, g):
+        """How far apart the two groups stand on each part of the start, held off less sent, in the part's spread over the scenario."""
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return np.nan_to_num(np.nanmean(self.P[g[0]], axis=0) - np.nanmean(self.P[g[1]], axis=0))
+
+    def round_it(self, i, g):
+        """Do the like spots stand round the spot: on every part of its start, its own value inside nine in ten of each group's (the rule `Scenario.read` keeps
+        for the chance of winning, part by part)."""
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for j in g:
+                lo, hi = np.nanpercentile(self.P[j], [5, 95], axis=0)
+                if not np.all(np.isnan(self.P[i]) | np.isnan(lo) | ((lo <= self.P[i]) & (self.P[i] <= hi))): return False
+        return True
+
+
+def exchange(path, out_json=None):
+    """`cases.py exchange <plays file>`: a flag call read at the end of its exchange (R-967) and like spots whose two groups are level at the start (notes 45),
+    with no price in any of it (the price review comes first, R-963: no figure here is adjusted by a price, and the 60 s figures stand beside the new read only
+    to show what the read changes).
+      1  when the exchange ends, by how it ends, and how much of it the stored every-30-s record reaches;
+      2  whether that record is too coarse: the seconds between the end and the read, and what falls in them;
+      3  the plain results of each answer in their parts at that read (kills, deaths, flag lead, boosts, NPCs, the time up and down in players at the main
+         fight), as they fell, beside the same plays at 60 s;
+      4  like spots: for every spot the `EXCH_K` nearest that held off and the nearest that sent a runner, and whether the two groups are level on the parts
+         of the start (the position at the call and the 60 s before it), against how far apart random halves of the same like spots stand; whether the like
+         spots stand round the spot; how many spots that leaves, and the plain results of the two groups over them.
+    A report: no card, verdict or price reads it."""
+    import random, warnings
+    D, M = load(path)
+    C, skipped = exchange_cases(D, M)
+    pr = print
+    res = {"about": "cases.py exchange: a flag call read at the end of its exchange (R-967), and like spots level at the start (notes 45). No price in any figure.",
+           "matches": len(M), "plays": len(C), "skipped": dict(skipped), "K": EXCH_K}
+    pr(f"A flag call read at the end of its exchange (R-967), on {len(M)} matches: {len(C)} flag plays that answer their run" + "".join(f"; set aside, {k}: {v}" for k, v in skipped.items()))
+    pr("No price in any figure. The clock of a play is their runner's set-off (our own cap where our runner was already out). The end: the later of the two flags' arrival; where a runner is stopped or no "
+       "answer is sent, the first boost of either team after the clock (never before a flag that did get in). Read at the first of the every-30-s record at or after the end.")
+    # 1. when it ends
+    q = lambda v, f: sorted(v)[min(len(v) - 1, int(f * len(v)))]
+    pr(f"\n1. When the exchange ends, and what the stored record (to {TIMES[-1]} s) reaches")
+    pr(f"   {'how it ends':42} {'plays':>6}  {'ends, s: quarter / middle / three quarters':>42}  {'read':>6}  {'ends after ' + TIMES[-1] + ' s':>16}  {'no boost in the record':>22}")
+    res["ends"] = {}
+    for k in [k for k in EXCH_ENDS if any(c["end"]["kind"] == k for c in C)] + ["all"]:
+        v = [c["end"] for c in C if k == "all" or c["end"]["kind"] == k]
+        e = [x["end"] for x in v if x["end"] is not None]
+        n, rd = len(v), sum(x["read"] is not None for x in v)
+        late, none = sum(1 for x in v if (x["why"] or "").startswith("the exchange ends after")), sum(1 for x in v if x["why"] == "no boost in the record after the call")
+        qs = [q(e, f) for f in (0.25, 0.5, 0.75)] if e else None
+        pr(f"   {k:42} {n:>6}  {('%d / %d / %d' % tuple(qs)) if qs else 'not known':>42}  {rd / n:>6.0%}  {late / n:>16.0%}  {none / n:>22.0%}")
+        res["ends"][k] = {"plays": n, "ends_s": qs, "read": rd, "after_record": late, "no_boost": none}
+    why = collections.Counter(c["end"]["why"] for c in C if c["end"]["read"] is None)
+    pr("   Not read: " + "; ".join(f"{k}: {v}" for k, v in why.most_common()) + ". (The quarters are of the ends the record of caps and boosts holds, about 290 s from their runner's set-off.)")
+    res["not_read"] = dict(why)
+    R = read_cases(C)
+    pr(f"\n   By the answer as it stood at the read ({len(R)} reads of {len({c['id'] for c in R})} plays): how many of each answer's exchanges the record reaches, and how many end with both flags in")
+    res["by_answer"] = {}
+    for rd_at in READS:
+        for frm in (False, True):
+            for sent in (False, True):
+                v = [c for c in R if c["read"] == rd_at and c["from_cap"] == frm and (c["call"] != NONE) == sent]
+                if not v: continue
+                label = (f"our flag just in, {rd_at} s after our cap" if frm else f"{rd_at} s after their runner set off") + ": " + (EXCH_BOTH if sent else NONE)
+                kk = collections.Counter(c["end"]["kind"] for c in v)
+                got = sum(c["parts"] is not None for c in v)
+                pr(f"   {label:62} {len(v):>5}  read {got / len(v):>4.0%}  both flags in {kk[EXCH_ENDS[0]] / len(v):>4.0%}")
+                res["by_answer"][label] = {"reads": len(v), "read": got, "both_in": kk[EXCH_ENDS[0]]}
+    # 2. is the record too coarse
+    rd = [c for c in C if c["end"]["read"] is not None]
+    sl = [c["end"]["slack"] for c in rd]
+    cap, boost = sum("cap" in c["end"]["in_slack"] for c in rd), sum("boost" in c["end"]["in_slack"] for c in rd)
+    dth, alld = [c["last_step_deaths"] * c["end"]["slack"] / 30 for c in rd], [c["parts"][0] + c["parts"][1] for c in rd]
+    pr(f"\n2. Is the every-30-s record too coarse? Over the {len(rd)} plays read")
+    pr(f"   The read falls {sum(sl) / len(sl):.1f} s after the end on average (the middle play {q(sl, 0.5)} s; one in four {q(sl, 0.75)} s or more).")
+    pr(f"   In those seconds another cap falls in {cap / len(rd):.1%} of plays and a boost in {boost / len(rd):.1%}; deaths of either team in them, about {sum(dth) / len(dth):.2f} a play of the "
+       f"{sum(alld) / len(alld):.2f} the read counts ({sum(dth) / sum(alld):.0%}: the deaths of the last 30 s step, by the share of that step past the end).")
+    res["coarse"] = {"read": len(rd), "slack_mean": sum(sl) / len(sl), "slack_mid": q(sl, 0.5), "cap_in_slack": cap, "boost_in_slack": boost, "deaths_in_slack": sum(dth) / len(dth), "deaths_read": sum(alld) / len(alld)}
+    # 3. the plain results of each answer, as they fell
+    pr("\n3. The plain results of each answer in their parts, as they fell (no like spots yet, no price): at the end of the exchange, and the same plays at 60 s. "
+       f"A count of one side's grows with the seconds read, so two answers are set side by side on {' and '.join(EXCH_NETS)} only.")
+    head = f"   {'':64} {'reads':>5}  " + "  ".join(f"{n:>{len(f.format(0))}}" for n, f in EXCH_PARTS)
+    res["as_it_fell"] = {}
+    for rd_at in READS:
+        for frm in (False, True):
+            v = [c for c in R if c["read"] == rd_at and c["from_cap"] == frm and c["parts"] is not None and c["parts60"] is not None]
+            if not v: continue
+            title = f"our flag just in, their flag still on its way: {rd_at} s after our cap" if frm else f"their run, our answer {rd_at} s after their runner set off"
+            pr(f"   {title}\n{head}")
+            for sent in (False, True):
+                g = [c for c in v if (c["call"] != NONE) == sent]
+                if not g: continue
+                for key, when in (("parts", "at the end of the exchange"), ("parts60", "at 60 s")):
+                    mu = np.nanmean(np.array([c[key] for c in g], float), axis=0)
+                    pr(f"   {'  ' + (EXCH_BOTH if sent else NONE) + ', ' + when:64} {len(g):>5}  " + "  ".join(f.format(x) for (_, f), x in zip(EXCH_PARTS, mu)))
+                    res["as_it_fell"][f"{title}: {EXCH_BOTH if sent else NONE}, {when}"] = {"reads": len(g), **{n: float(x) for (n, _), x in zip(EXCH_PARTS, mu)}}
+    # 4. like spots, level at the start
+    by = collections.defaultdict(list)
+    for c in R: by[c["scenario"]].append(c)
+    pr(f"\n4. Like spots whose two groups are level at the start. For every spot: the {EXCH_K} nearest spots of other matches that held off and the {EXCH_K} nearest that sent a runner, among the spots "
+       f"whose exchange is read (floor {MIN_PLAYS} plays of {MIN_MATCHES} matches a group, R-538). How far apart the two groups stand is the largest difference between them on any part of the start (the "
+       f"position at the call, the 60 s before it), in that part's spread over the scenario. The cut is measured: the same like spots dealt into two halves at random stand no further apart than it in "
+       f"{LEVEL_SHARE:.0%} of spots. A spot is stood round where its own start lies inside nine in ten of each group's on every part.")
+    res["like"] = {}
+    # found on the matching variables alone: finding them on the four parts of the 60 s before as well (`LikeSpots(with_before=True)`) was tried and left fewer spots level (notes 22)
+    for with_before, words in ((False, "found on the matching variables of the flag family, without the chance of winning"),):
+        S = {k: LikeSpots(by[k], with_before) for k in sorted(by)}
+        rows, nofloor, rnd = [], 0, np.random.default_rng(7)
+        for name, s in S.items():
+            for i in range(len(s.C)):
+                g = s.groups(i)
+                if g is None: nofloor += 1; continue
+                d = s.apart(g)
+                pool = rnd.permutation(np.concatenate(g))
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    ya, yb = np.nanmean(s.Y[g[0]], axis=0), np.nanmean(s.Y[g[1]], axis=0)
+                rows.append({"scenario": name, "rid": s.C[i]["rid"], "d": d, "max": float(np.abs(d).max()), "a": ya, "b": yb, "round": s.round_it(i, g),
+                             "chance": float(np.abs(s.apart([pool[:len(g[0])], pool[len(g[0]):]])).max())})
+        n = len(rows) + nofloor
+        key = "with the 60 s before" if with_before else "matching variables only"
+        pr(f"\n   Like spots {words}: {n} spots, {nofloor} of them under the floor for one answer or the other, {len(rows)} with two groups")
+        res["like"][key] = {"spots": n, "under_floor": nofloor, "two_groups": len(rows)}
+        if not rows: continue
+        cut = float(np.percentile([r["chance"] for r in rows], 100 * LEVEL_SHARE))
+        level = [r for r in rows if r["max"] <= cut]
+        pr(f"   The cut, measured: {cut:.2f}. Level: {len(level)} spots ({len(level) / n:.0%} of all; random halves {LEVEL_SHARE:.0%}); level and stood round: {sum(r['round'] for r in level)} "
+           f"({sum(r['round'] for r in level) / n:.0%}); stood round at all: {sum(r['round'] for r in rows)}. The middle spot's groups stand {q([r['max'] for r in rows], 0.5):.2f} apart, random halves {q([r['chance'] for r in rows], 0.5):.2f}.")
+        pr("   At fixed cuts: " + "; ".join(f"{c_}: {sum(r['max'] <= c_ for r in rows)} spots level ({sum(r['max'] <= c_ for r in rows) / n:.0%}; random halves {sum(r['chance'] <= c_ for r in rows) / len(rows):.0%})" for c_ in LEVEL_CUTS) + ".")
+        res["like"][key].update(cut=cut, level=len(level), level_round=sum(r["round"] for r in level), round=sum(r["round"] for r in rows),
+                                fixed={str(c_): [sum(r["max"] <= c_ for r in rows), sum(r["chance"] <= c_ for r in rows)] for c_ in LEVEL_CUTS}, parts={}, scenarios={}, results={})
+        Dm = np.array([r["d"] for r in rows])
+        pr(f"   {'part of the start (held off less sent, in spreads)':62} {'mean':>6}  {'apart by more than the cut':>26}")
+        for j, (nm, _) in enumerate(LEVEL_PARTS):
+            pr(f"   {nm:62} {Dm[:, j].mean():>+6.2f}  {(np.abs(Dm[:, j]) > cut).mean():>26.0%}")
+            res["like"][key]["parts"][nm] = {"mean": float(Dm[:, j].mean()), "apart": float((np.abs(Dm[:, j]) > cut).mean())}
+        pr(f"   {'by scenario':110} {'spots':>5}  {'two groups':>10}  {'level':>5}  {'and stood round':>15}")
+        for name, s in S.items():
+            rr = [r for r in rows if r["scenario"] == name]
+            lv, lr = sum(r["max"] <= cut for r in rr), sum(r["max"] <= cut and r["round"] for r in rr)
+            pr(f"   {name[:110]:110} {len(s.C):>5}  {len(rr):>10}  {lv:>5}  {lr:>15}")
+            res["like"][key]["scenarios"][name] = {"spots": len(s.C), "two_groups": len(rr), "level": lv, "level_round": lr}
+        # the plain results of the two groups: over every spot with two groups, and over the level ones (ranges from drawing the spots' matches again)
+        for label, keep in (("every spot with two groups", rows), ("the level spots", level), ("the level spots that are stood round", [r for r in level if r["round"]])):
+            if len(keep) < MIN_PLAYS: pr(f"   {label}: {len(keep)} spots, too few to read"); continue
+            A, Bm = np.array([r["a"] for r in keep]), np.array([r["b"] for r in keep])
+            bym = collections.defaultdict(list)
+            for n_, r in enumerate(keep): bym[r["rid"]].append(n_)
+            ids, rn, draws = sorted(bym), random.Random(7), []
+            for _ in range(DRAWS):
+                pick = np.array([n_ for k_ in (rn.choice(ids) for _ in ids) for n_ in bym[k_]])
+                draws.append((A[pick] - Bm[pick]).mean(axis=0))
+            draws = np.sort(np.array(draws), axis=0)
+            lo, hi = draws[int(0.05 * DRAWS)], draws[int(0.95 * DRAWS) - 1]
+            pr(f"   The plain results at the end of the exchange over {label}: {len(keep)} spots of {len(ids)} matches")
+            pr(f"   {'':46} {'like spots that held off':>24}  {'like spots that sent':>20}  {'held off less sent (90% range)':>32}")
+            out = {}
+            for j, (nm, _) in enumerate(EXCH_PARTS):
+                pct = 100 if "share" in nm else 1
+                pr(f"   {nm + ('' if nm in EXCH_NETS or nm == 'seconds read' else ' (grows with the seconds read)' if 'share' not in nm else ''):46} {A[:, j].mean() * pct:>24.2f}  {Bm[:, j].mean() * pct:>20.2f}  "
+                   f"{(A[:, j] - Bm[:, j]).mean() * pct:>+12.2f} ({lo[j] * pct:+.2f} to {hi[j] * pct:+.2f})")
+                out[nm] = {"held_off": float(A[:, j].mean()), "sent": float(Bm[:, j].mean()), "diff": float((A[:, j] - Bm[:, j]).mean()), "range": [float(lo[j]), float(hi[j])]}
+            res["like"][key]["results"][label] = {"spots": len(keep), "matches": len(ids), "parts": out}
+    pr("\nShares are in points of 100 in the last tables. The ranges come from drawing the spots' matches again; neighbouring spots share like spots, so they are narrower than the truth. The price plugs in at "
+       "`LikeSpots(price=...)` (one more variable to be near on, one more part to be level on) once it is decided (R-946, R-963).")
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+# ---- a worked example (R-950): one decision's facts for a sentence in R-962's form, on the price in use (`--prices model --series <file>`, R-981)
+EXAMPLE_FAMILIES = ("flag", "again", "hand", "boost", "numbers", "main", "split", "res")
+
+
+def example_build(path):
+    """Every family's cases for the worked examples, priced as the run is priced: the flag plays that answer a run with the end of their exchange (R-967), and
+    the flag in hand, boost, numbers and main fight cases on the every-30-s record; a split's answer and a base res on the three times they hold."""
+    global HORIZONS
+    D, M = load(path)
+    for q in D["plays"]:
+        if q["play"] in ("flag", "boost", "numbers") and "state" in q:
+            if "followed" not in q: raise ValueError(f"the plays file carries no `followed` for {q['id']}: run moments.py all again on this engine (R-460)")
+            q["after"] = dict(q["after"], **q["followed"])
+    B, _ = prices(D, M)
+    keep = HORIZONS
+    HORIZONS = TIMES
+    try:
+        C, _ = cases(D, M, B); NC, _ = numbers_cases(D, M, B); MC, _ = main_cases(D, M, B)
+    finally: HORIZONS = keep
+    SC, _ = split_cases(D, M, B); XC, _ = res_cases(D, M, B)
+    EC, _ = exchange_cases(D, M, B)
+    R = read_cases(EC)
+    return {"M": M, "flag": [c for c in R if not c["from_cap"]], "again": [c for c in R if c["from_cap"]], "hand": [c for c in C if c["in_hand"]], "boost": [c for c in C if c["kind"] == "boost"],
+            "numbers": NC, "main": MC, "split": [c for c in SC if c["scenario"]], "res": [dict(c, scenario="In their base at their base res") for c in XC]}
+
+
+def _ex_deaths(reports, rid, t0, t1):
+    """The deaths of either team in a window, with the faults the stored match report tells for each (the branch `reports`)."""
+    f = os.path.join(reports, rid + ".json")
+    if not os.path.exists(f): return None
+    r = json.load(open(f, encoding="utf-8"))
+    return [{"t": d["t"], "team": d["team"], "who": d.get("who") or d.get("name"), "spike": d.get("spike"), "missed": d.get("missed"), "head": d.get("head"), "faults": d.get("faults"), "pact": d.get("pact")} for d in r["deaths"] if t0 <= d["t"] <= t1]
+
+
+def _ex_range(v, rids):
+    """A mean's 90% range with the plays of one match as one draw (as `Scenario.worth`)."""
+    v = np.array(v, float); mu = float(v.mean()); res = collections.defaultdict(float)
+    for r, e in zip(rids, v - mu): res[r] += e
+    G = len(res); se = math.sqrt(sum(e * e for e in res.values()) * (G / (G - 1) if G > 1 else 1)) / len(v)
+    return [round(mu - Z * se, 1), round(mu + Z * se, 1)]
+
+
+def example_facts(X, family, rid, at, H=None, reports=None, K=EXCH_K, team=None, weight=None, case=None):
+    """The facts of one worked example (R-950, in the form of R-944 and R-962): the spot, the call, this team's result in its parts and on the chance of
+    winning, what the K nearest like spots of other matches got for the same call and for each other answer in the same parts, and the deaths of either team
+    in the window with the faults the stored report tells. A flag call that answers a run (`flag`, `again`) is read at the end of its own exchange (R-967),
+    each like spot at the end of its own, among the spots whose exchange the record reaches, the two groups found with the chance of winning as one more
+    thing to be near on. Every other family is read at H seconds (the kind's Time X). Figures only: a reading, not advice; the sentence is written from them."""
+    M = X["M"]; t = (lambda a: int(a[0]) * 60 + int(a[1]))(at.split(":"))
+    V = [c for c in X[family] if c["rid"].startswith(rid) and team in (None, c["team"])]      # `team`: a numbers moment is a case of each side
+    if not V: raise ValueError(f"no case of the family `{family}` in the match {rid} (R-460)")
+    c0 = case if case is not None else min(V, key=lambda c: (abs(c["t"] - t), c.get("read", 0)))
+    weight = CHANCE_WEIGHT if weight is None else weight
+    memo = X.setdefault("_like", {}); key = (family, c0["scenario"], weight)
+    if key not in memo:
+        rows = [c for c in X[family] if c["scenario"] == c0["scenario"]]
+        memo[key] = (rows, {id(c): n for n, c in enumerate(rows)}, LikeSpots(rows, price=lambda c: 100 * c["p0"], weight=weight) if family in ("flag", "again") else Scenario(rows, chance_weight=weight))
+    rows, where, s = memo[key]; i = where[id(c0)]
+    m = M[c0["rid"]]; us = c0["team"]; them = next(x for x in m["teams"] if x != us)
+    out = {"match": " v ".join(m["teams"]), "map": m["map"], "date": m["date"], "link": f"https://gvg.report/report/{c0['rid']}#map", "at": cl(c0["t"]), "team": us, "foe": them, "family": family,
+           "scenario": c0["scenario"], "call": c0["call"], "chance_at_call": round(100 * c0["p0"], 1), "said": c0.get("said"), "x": c0["x"], "more": c0.get("more"), "cases_in_scenario": len(rows), "calls": {}}
+    mean = lambda v: None if not len(v) else round(float(np.mean(v)), 2)
+    if family in ("flag", "again"):
+        e = c0["end"]; out["exchange"] = {k: e.get(k) for k in ("kind", "end", "read", "why", "their_in", "our_in", "boost_after")}; out["clock"] = c0["clock"]
+        # read at the end of its own exchange (R-986), each like spot at its own; with H given (run again after our cap, R-984) at that fixed second
+        rd = (lambda c: str(H)) if H else (lambda c: None if c["end"]["read"] is None else str(c["end"]["read"]))
+        pt = lambda c: None if rd(c) is None else c["parts_at"][rd(c)]
+        g = s.groups(i, K, np.array([pt(c) is not None for c in rows]))
+        if pt(c0) is not None:
+            out["own"] = dict(zip([n for n, _ in EXCH_PARTS], pt(c0)), win_points=round(c0["v"][rd(c0)], 1), read_s=int(rd(c0)))
+            out["read_s"] = int(rd(c0)); out["window"] = [c0["clock"]["anchor"], c0["clock"]["anchor"] + int(rd(c0))]      # the record of what followed is on the play's clock (`anchor`)
+        out["own_fixed"] = {H_: round(c0["v"][H_], 1) for H_ in TIMES}
+        if g is None: out["like"] = "under the floor of R-538 for one answer or the other"
+        else:
+            d = s.apart(g); out["apart"] = {"largest": round(float(np.abs(d).max()), 2), "on": (list(LEVEL_PARTS) + [("the chance of winning at the call", None)])[int(np.abs(d).argmax())][0], "stood_round": s.round_it(i, g)}
+            for j, name in zip(g, (NONE, EXCH_BOTH)):
+                P = np.array([pt(rows[n]) for n in j], float); v = [rows[n]["v"][rd(rows[n])] for n in j]
+                out["calls"][name] = dict({nm: round(float(np.nanmean(P[:, q])), 2) for q, (nm, _) in enumerate(EXCH_PARTS)}, win_points=mean(v), spots=len(j), matches=len({rows[n]["rid"] for n in j}),
+                                          chance_at_call=mean([100 * rows[n]["p0"] for n in j]), kill_no_death=mean([pt(rows[n])[0] > 0 and pt(rows[n])[1] == 0 for n in j]),
+                                          lost_points=mean([x < 0 for x in v]), win_points_range=_ex_range(v, [rows[n]["rid"] for n in j]), win_points_60=mean([rows[n]["v"]["60"] for n in j]),
+                                          nearest=[(M[rows[n]["rid"]]["teams"], cl(rows[n]["t"]), rows[n]["team"], f"https://gvg.report/report/{rows[n]['rid']}#map") for n in j[:3]])
+    else:
+        H = str(H)
+        if H not in c0["v"]: raise ValueError(f"the family `{family}` holds no record at {H} s (it holds {sorted(c0['v'], key=int)}) (R-460)")
+        h = c0["hard"][H]; out["read_s"] = int(H); out["window"] = [c0["t"], c0["t"] + int(H)]
+        out["own"] = {"kills": h["deaths"][1], "deaths": h["deaths"][0], "flag lead change": h["lead_change"], "own NPCs lost": h["npcs"][0], "their NPCs lost": h["npcs"][1], "win_points": round(c0["v"][H], 1)}
+        out["own_fixed"] = {H_: round(c0["v"][H_], 1) for H_ in sorted(c0["v"], key=int)}
+        for a in s.calls:
+            j = s.near(i, a, K, False)
+            if len(j) < MIN_PLAYS or len(set(s.rid[j].tolist())) < MIN_MATCHES: out["calls"][a] = {"spots": int(len(j)), "too_few": True}; continue
+            hh = [rows[n]["hard"][H] for n in j]; v = [rows[n]["v"][H] for n in j]
+            out["calls"][a] = {"kills": mean([x["deaths"][1] for x in hh]), "deaths": mean([x["deaths"][0] for x in hh]), "flag lead change": mean([x["lead_change"] for x in hh if x["lead_change"] is not None]),
+                               "own NPCs lost": mean([x["npcs"][0] for x in hh]), "their NPCs lost": mean([x["npcs"][1] for x in hh]), "win_points": mean(v), "spots": int(len(j)), "matches": len(set(s.rid[j].tolist())),
+                               "chance_at_call": mean([100 * rows[n]["p0"] for n in j]), "kill_no_death": mean([x["deaths"][1] > 0 and x["deaths"][0] == 0 for x in hh]), "lost_points": mean([x < 0 for x in v]), "win_points_range": _ex_range(v, [rows[n]["rid"] for n in j]),
+                               "nearest": [(M[rows[n]["rid"]]["teams"], cl(rows[n]["t"]), rows[n]["team"], f"https://gvg.report/report/{rows[n]['rid']}#map") for n in j[:3]]}
+    for k in ("numbers", "side", "whose", "by", "read", "stayed", "back", "their", "stand", "size0", "lasted"):
+        if k in c0 and not isinstance(c0[k], (dict, list)): out.setdefault("spot", {})[k] = c0[k]
+    if family == "numbers": out["res"] = dict(res_timing(c0["t"], m.get("length_s")), dead=[int(c0["dead"][0]), int(c0["dead"][1])])      # R-982, 4: the base res clock on a numbers advantage, with each side's dead who come back at it
+    if family == "res": out["res"] = dict(res_timing(c0["t"], m.get("length_s")), back=int(c0["back"]), call_s=RES_READ)      # ... and on the base res itself: told RES_READ s before it, with their dead who come back
+    if reports and "window" in out:
+        out["deaths"] = _ex_deaths(reports, c0["rid"], *out["window"])
+        for d in out["deaths"] or []: d["res"] = res_timing(d["t"], m.get("length_s"))      # ... and on a death: the seconds he is dead before the base res
+    return out
+
+
+def example(path, reports, specs, out_json=None):
+    """`cases.py example <plays file> <folder of the stored reports> <family>:<report id>:<m:ss>[:<seconds>[:<team>]] ... [--prices model --series <file>]`: the facts
+    of worked examples (R-950), one a spec; the family is one of EXAMPLE_FAMILIES and the seconds the time a family other than `flag` and `again` is read at."""
+    X = example_build(path); res = []
+    for sp in specs:
+        fam, rid, mm, ss, *h = sp.split(":")
+        r = example_facts(X, fam, rid, f"{mm}:{ss}", h[0] if h and h[0] else None, reports, team=h[1] if len(h) > 1 else None); res.append(r)
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=float))
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+
+# ---- the usual result of a call, as a sentence in R-962's form at his times (R-984 to R-988)
+FAMILY_TIMES = {"boost": 30, "hand": 90, "again": 90, "split": 60, "res": 30}      # R-984, his: the seconds after a decision of each kind at which its result is read (a flag run answered: the end of its exchange, R-986)
+CALL_TIMES = {"retreat to the pit": 60, "fall to footmen": 90, "push into their base for NPCs": 60, "run a flag for a backup": 60, "send more on the split": 60, "bring players back from the split": 60, "collapse on the split": 60, "pull a defender back to the main fight": 60,      # his, by the answer (after kills; the main fight with a split out; the defending answers to their split in our base)
+              "fall back and reset": 90, "push their flagger": 60, "trade with a split": 60}      # Claude's (R-899, his to overrule): the time of the same answer in its nearest named kind (fall back: up with a runner away; a push on their flagger: a push for NPCs; a trade with a split: more sent on the split)
+SCEN_TIMES = {("Up at the main fight, our split out", "bring players back from the split"): 90, ("Up at the main fight, their split in our base", "run a flag for a backup"): 90, ("Down at the main fight, their split in our base", "fall to footmen"): 60}      # his, where a kind's time is not its answer's elsewhere
+BASE_CALLS = ("stay and kill", "stay and fight")  # the answer every other is set against: read at the time of the answer it is set beside
+HELD_TIMES = {"res": 60}                          # a kind whose plays do not hold his time: read at the nearest second they hold, and said so (a base res play is recorded at 60, 90 and 180 s: the 30 s record is the Reading lane's)
+DEATH_TIME = 20                                   # R-985, his: Time Y, the seconds after a death at which its cost is read, for every death
+CHANCE_WEIGHT = 3.0                               # R-988: the chance of winning at the call counts this many times a variable where a usual result's like spots are found (`cases.py level` is the measurement; the weight is Claude's, R-899)
+LEVEL_WEIGHTS = (0.0, 1.0, 2.0, 3.0, 5.0, 8.0)
+USUAL_APART = 1.0                                 # own result and the usual are "about the same" inside the usual's range, or within this many win points
+
+
+def his_time(family, scenario=None, call=None):
+    """The seconds after a decision at which its result is read (R-984): None for a flag run answered (the end of its exchange) and for the answer every
+    other is set against (the time of the answer beside it). A call with no time stops the run (R-460)."""
+    if family == "flag": return None
+    if family in FAMILY_TIMES: return FAMILY_TIMES[family]
+    if call in BASE_CALLS: return None
+    t = SCEN_TIMES.get((scenario, call), CALL_TIMES.get(call))
+    if t is None: raise ValueError(f"no time is set for the call `{call}` of `{scenario}` (R-984, R-460)")
+    return t
+
+
+def _pts(x): return "no change" if round(x) == 0 else f"{x:+.0f}"
+
+
+def res_timing(t, length=None):
+    """The base res clock at second t (R-982, point 4): {"at": the second of the next base res (every two minutes of the match clock, `common.RES_EVERY`),
+    "in": the seconds to it}; "at" is None where the match is over before it (`length`). Said only on a team held in its base, a numbers advantage, a death
+    and the base res itself (his word): a split, a push on a flagger and the flag calls carry no base res clock."""
+    at = (int(t) // RES_EVERY + 1) * RES_EVERY
+    if length is not None and at > length: return {"at": None, "in": None}
+    return {"at": at, "in": int(round(at - t))}
+
+
+def _res_say(r, was=True):
+    """`the base res was 34 s away (6:00)`; where the match ends first, that."""
+    if r["at"] is None: return "the match ended before the next base res"
+    return f"the base res {'was ' if was else ''}{r['in']} s away ({cl(r['at'])})"
+
+
+def res_lines(D, M, rids=None):
+    """The base res clock where the report shows it (R-982, point 4: on a team held in its base, a numbers advantage, a death and the base res; nowhere
+    else), from the plays file alone: {report id: {"held": [...], "numbers": [...], "res": [...], "deaths": [...]}}, each record with the play's `id` (a
+    death: its second `t`, `team`, `who`), `res` (`res_timing`) and `line`. For the Report lane's rows of these four kinds; the decisions' own sentences
+    (`usual_lines`) say the same clock for a numbers call and a base res call."""
+    out = {}
+    for p in D["plays"]:
+        rid = p["rid"]
+        if (rids is not None and rid not in rids) or rid not in M or p["play"] not in ("pinned", "numbers", "base res"): continue
+        o = out.setdefault(rid, {"held": [], "numbers": [], "res": [], "deaths": []}); L = M[rid].get("length_s")
+        us = p["team"]; them = next(x for x in M[rid]["teams"] if x != us); r = res_timing(p["t0"], L)
+        if p["play"] == "pinned":
+            s_ = p["beside"]["pinned_s"]
+            how = "breaks out after" if p.get("broke_out") else "is held"
+            end = ("" if r["at"] is None else f", {'to within a few seconds of' if abs(s_ - r['in']) <= 12 else 'through' if s_ > r['in'] else 'ending ' + str(r['in'] - s_) + ' s before'} that base res")
+            o["held"].append({"id": p["id"], "team": us, "t": p["t0"], "held_s": s_, "broke_out": bool(p.get("broke_out")), "res": r,
+                              "line": f"{us} is held in its base from {cl(p['t0'])}: {_res_say(r, False)}. It {how} {s_} s{end}."})
+        elif p["play"] == "numbers":
+            if "clock" not in p: continue             # a numbers play with no clock is no decision (the wipe's own job)
+            dead = [int(x) for x in p["clock"]["dead"]]
+            dd = "nobody dead" if not sum(dead) else " and ".join(f"{t_} with {_n_players(n_)} dead" for t_, n_ in zip((us, them), dead) if n_)
+            o["numbers"].append({"id": p["id"], "team": us, "t": p["t0"], "numbers": p["numbers"], "side": p.get("numbers_side"), "res": dict(r, dead=dead),
+                                 "line": f"{us} is {p.get('numbers_side') or 'level'} on numbers ({p['numbers'].replace('v', ' v ')}) from {cl(p['t0'])}: {_res_say(r, False)}" + ("." if r["at"] is None else f", {dd}.")})
+        else:
+            n = p["res"]["coming_back"]; rr = res_timing(p["t0"], L)
+            o["res"].append({"id": p["id"], "team": us, "t": p["t0"], "call": p.get("call"), "res": dict(rr, back=n),
+                             "line": f"{us} in {them}'s base at the base res of {cl(rr['at'] or p['t1'])}, read {rr['in'] if rr['in'] is not None else RES_READ} s before it: {n or 'none'} of {them}'s dead coming back at it."})
+    for rid, fc in D["flag_cost"].items():
+        if (rids is not None and rid not in rids) or rid not in M: continue
+        o = out.setdefault(rid, {"held": [], "numbers": [], "res": [], "deaths": []})
+        for d in fc.get("deaths") or []:
+            if d.get("pact"): continue
+            r = res_timing(d["t"], M[rid].get("length_s"))
+            o["deaths"].append({"t": d["t"], "team": d["team"], "who": d["who"], "res": r, "line": f"{d['team']}'s {d['who']} dies at {cl(int(d['t']))}{_dead_res({'res': r})}{'' if r['at'] is None else ' (' + cl(r['at']) + ')'}."})
+    return {r: {k: sorted(v, key=lambda x: x["t"]) for k, v in o.items()} for r, o in out.items()}
+
+
+SAVE_PRE = 3.0                                    # a prot that landed this long or less before the first big hit of a spike was on him as it came (Claude's, R-899)
+
+
+def spikes_saved(D, M, rids=None):
+    """Spikes saved, each team (R-916, words only: the kill attempts of `execution.attempts`, kept on the plays file): how many spikes thrown at a team its
+    target lived through, and how fast the saving prot landed. A spike survived is told three ways by its prots (`landed`, seconds from the first big
+    hit): a prot already on him as it came (one up at the first big hit, or landed in the SAVE_PRE s before it); a prot that landed after the first
+    big hit, with its seconds (the saving prot: the first of them); no prot (healed through, or the spike fell short). A target whose own pact killed
+    him is left out. Each team's middle seconds are set beside the middle of every spike survived in the file. {report id: {team: record, "line"}}."""
+    out, run = {}, []
+    def one(a):
+        pre = bool(a.get("prots_up")) or any(x["kind"] == "prot" and -SAVE_PRE <= x["at"] < 0 for x in a.get("landed") or [])
+        aft = sorted(x["at"] for x in a.get("landed") or [] if x["kind"] == "prot" and x["at"] >= 0)
+        return ("already", None) if pre else ("after", aft[0]) if aft else ("none", None)
+    for rid, fc in D["flag_cost"].items():
+        if rid not in M: continue
+        if "attempts" not in fc: raise ValueError(f"match {rid} carries no kill attempts: run moments.py all again on this engine (R-460)")
+        T = {t_: {"thrown": 0, "survived": 0, "already": 0, "none": 0, "after": []} for t_ in M[rid]["teams"]}
+        for a in fc["attempts"]:
+            if a["kind"] != "spike" or a.get("pact"): continue
+            o = T[next(t_ for t_ in M[rid]["teams"] if t_ != a["team"])]; o["thrown"] += 1
+            if a["killed"]: continue
+            o["survived"] += 1; k, v = one(a)
+            if k == "after": o["after"].append(round(v, 1)); run.append(v)
+            else: o[k] += 1
+        if rids is None or rid in rids: out[rid] = T
+    mid = float(np.median(run)) if run else None
+    for rid, T in out.items():
+        say = []
+        for t_, o in T.items():
+            o["middle_s"] = float(np.median(o["after"])) if o["after"] else None
+            if not o["thrown"]: say.append(f"{t_} had no spike thrown at it"); continue
+            parts = ([f"the saving prot landed {o['middle_s']:.1f} s after the first big hit in the middle of {len(o['after'])}"] if o["after"] else []) + \
+                    ([f"{o['already']} with a prot already on the target"] if o["already"] else []) + ([f"{o['none']} with no prot (healed through, or the spike fell short)"] if o["none"] else [])
+            say.append(f"{t_} lived through {o['survived']} of the {o['thrown']} thrown at it" + (f" ({'; '.join(parts)})" if parts else ""))
+        T["line"] = "Spikes saved: " + ". ".join(say) + "." + ("" if mid is None else f" Over the run's matches the saving prot lands a middle {mid:.1f} s after the first big hit.")
+        T["run_middle_s"] = mid
+    return out
+
+
+def clock_report(path, which=(), out_json=None):
+    """`cases.py res-clock <plays file> [<report id> ...] [--json out]`: the base res clock on the four kinds that show it (`res_lines`) and the spikes saved,
+    each team (`spikes_saved`), for every match of the file or those named."""
+    D, M = load(path)
+    rids = {r for r in M if any(r.startswith(w) for w in which)} if which else None
+    if which and not rids: raise ValueError(f"{which} name no match of the run (R-460)")
+    R, S = res_lines(D, M, rids), spikes_saved(D, M, rids)
+    for rid in sorted(S):
+        print(f"\n{' v '.join(M[rid]['teams'])}  https://gvg.report/report/{rid}#map\n  {S[rid]['line']}")
+        for k in ("held", "numbers", "res", "deaths"):
+            for x in R.get(rid, {}).get(k, []): print(f"  {cl(x['t'])}  [{k}]  {x['line']}")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump({"res_clock": R, "spikes_saved": S}, fh, ensure_ascii=False, indent=1, default=float)
+    return R, S
+
+
+def _dead_res(d):
+    """`, 34 s before the base res` on a death (R-982, 4): the seconds he is dead at the least before he can come back at the base."""
+    r = d.get("res")
+    return "" if not r else ", with no base res left in the match" if r["at"] is None else f", {r['in']} s before the base res"
+
+
+def _own_words(o):
+    n = lambda k: "nobody" if not k else _n_players(int(k))
+    fl = o.get("flag lead change"); fl = None if fl is None or fl != fl else fl
+    flag = "" if fl is None else ", and the flag lead had not moved" if abs(fl) < 0.05 else f", and had {'gained' if fl > 0 else 'given up'} {abs(fl):.1f} flags of lead"
+    return f"had killed {n(o['kills'])} and lost {n(o['deaths'])}{flag}"
+
+
+def _usual_words(u):
+    fl = u.get("flag lead change")
+    flag = "" if fl is None else ", the flag lead unchanged" if abs(fl) < 0.05 else f", {'gaining' if fl > 0 else 'giving up'} {abs(fl):.1f} flags of lead"
+    r = u["win_points_range"]
+    return f"{u['kills']:.1f} kills for {u['deaths']:.1f} deaths{flag}: {'the chance of winning unmoved' if round(u['win_points']) == 0 else format(u['win_points'], '+.0f') + ' win point' + ('' if round(abs(u['win_points'])) == 1 else 's')} ({r[0]:+.1f} to {r[1]:+.1f})"
+
+
+def usual_sentence(f):
+    """A decision's sentence in the form of R-944 and R-962, from its facts (`example_facts`): the guild's call, what it got in its parts and on the chance of
+    winning at the kind's time (R-984; a flag run answered at the end of its exchange, R-986, the boost after as a fact), what teams in like spots usually
+    got for the same call in the same parts, the best other answer only (R-982, 5), how the two compare and how the guild's result stands to the usual,
+    then the faults of either team in the window (the deaths the stored report tells). The usual result is given whether or not the like spots stand
+    round the spot, and the gap is not said (R-987). A reading, not advice (the test on unseen matches is the gate behind it, R-956)."""
+    us, them, call, fam = f["team"], f["foe"], f["call"], f["family"]
+    flagfam = fam in ("flag", "again")
+    mine = (NONE if call == NONE else EXCH_BOTH) if flagfam else call
+    did = f"{us} {DID_WORDS[call]} {READS[0]} s after {'its own cap' if fam == 'again' else them + chr(39) + 's runner set off'}" if flagfam else f"{us}'s call: \"{call}\""
+    if "own" not in f: return f"{did}. Not read: {f['exchange']['why'] or 'the match ends before the read'}."
+    r_ = f.get("res")                                 # the base res clock, on a numbers advantage and the base res only (R-982, 4)
+    if r_ and fam == "numbers":
+        dd = "nobody was dead" if not sum(r_["dead"]) else " and ".join(f"{tm_} had {_n_players(n_)} dead" for tm_, n_ in zip((us, them), r_["dead"]) if n_)
+        did += f". At the call {_res_say(r_)}" + ("" if r_["at"] is None else f": {dd}")
+    if r_ and fam == "res" and r_["at"] is not None:
+        did += f". The base res was at {cl(r_['at'])}, {r_['in']} s after the call was read, with {r_['back'] or 'none'} of {them}'s dead coming back at it"
+    o, p0 = f["own"], f["chance_at_call"]; e = f.get("exchange")
+    if fam == "flag":
+        when = f"By the end of the exchange at {cl(f['clock']['anchor'] + e['end'])} ({e['kind']})"
+        after = "" if e.get("boost_after") is None else f" The next boost came at {cl(f['clock']['anchor'] + e['boost_after'])}."
+    else: when, after = f"{f['read_s']} s on", ""
+    L = [f"{did}.", f"{when} {us} {_own_words(o)}; its chance of winning went from {p0:.0f}% to {p0 + o['win_points']:.0f}% ({_pts(o['win_points'])}).{after}"]
+    C = f["calls"] if isinstance(f.get("calls"), dict) else {}
+    u = C.get(mine); ok = lambda x: x is not None and not x.get("too_few")
+    fair = None                                       # the call is no worse than the best other answer (None: no other answer to set it against)
+    f["verdict"] = None
+    if not ok(u): L.append("Too few like spots with the same call to give its usual result.")
+    else:
+        L.append(f"Teams in like spots who made the same call usually got {_usual_words(u)}.")
+        alts = sorted(((a, x) for a, x in C.items() if a != mine and ok(x)), key=lambda ax: -ax[1]["win_points"])
+        if alts:
+            a, x = alts[0]; d = u["win_points"] - x["win_points"]
+            L.append(f"Teams whose call was \"{a}\" usually got {_usual_words(x)}.")
+            apart = u["win_points_range"][0] > x["win_points_range"][1] or x["win_points_range"][0] > u["win_points_range"][1]
+            L.append("The two answers usually come out about the same." if not apart else f"\"{mine if d > 0 else a}\" is the usual better call here by about {abs(d):.0f} win points.")
+            fair = not apart or d > 0
+        gap = o["win_points"] - u["win_points"]; lo, hi = u["win_points_range"]
+        same = lo <= o["win_points"] <= hi or abs(gap) < USUAL_APART
+        L.append(f"{us}'s result was about the usual for its call." if same else f"{us}'s result was {abs(gap):.0f} win points {'over' if gap > 0 else 'under'} the usual for its call.")
+    D = f.get("deaths")
+    if D is not None:
+        said = [f"{d['team']}'s {d['who']} dies{' to a spike' if d.get('spike') else ''} at {cl(int(d['t']))}{_dead_res(d)}" + (f" (faults: {', '.join(d['missed'])})" if d.get("missed") else " (no fault found)") for d in D if not d.get("pact")]
+        if not said: L.append("Nobody died in the window.")
+        else: L.append("Deaths in the window and their faults: " + "; ".join(said) + ".")
+        if ok(u) and not same and gap < 0:
+            # his word (2 December 2026): a loss is put on execution only where a fault was found in the window; under the usual with none found is
+            # "a fair call, but no fault found" (R-947's check: the faults found go with about 8% of the spread of these gaps)
+            fault = any(d["team"] == us and d.get("missed") for d in D)
+            f["verdict"] = ("fair call" if fair else "worse call" if fair is False else "no other answer") + (", lost on execution" if fault else ", no fault found")
+            L.append({(True, True): "A fair call, lost on execution.", (True, False): "A fair call, but no fault found.",
+                      (False, True): f"Lost on the call and on execution: the usual worse call, and faults of {us}'s found.", (False, False): f"Lost on the call: the usual worse call, with no fault of {us}'s found.",
+                      (None, True): "Lost on execution.", (None, False): "A result worse than usual, but no fault found."}[(fair, fault)])
+    return " ".join(L)
+
+
+def usual_facts(X, family, c, reports=None, K=EXCH_K):
+    """One case's facts at his time for its kind (R-984). The answer every other is set against (stay and kill, stay and fight) has no time of its own:
+    it is read at the time of the best other answer, each other answer taken at its own time."""
+    hold = lambda t: HELD_TIMES.get(family, t)
+    t = his_time(family, c["scenario"], c["call"])
+    if family == "flag" or t is not None: return example_facts(X, family, c["rid"], cl(c["t"]), None if family == "flag" else hold(t), reports, K, case=c), t
+    rows = [x for x in X[family] if x["scenario"] == c["scenario"]]
+    T = {a: his_time(family, c["scenario"], a) for a in {x["call"] for x in rows} if a not in BASE_CALLS}
+    F = {t_: example_facts(X, family, c["rid"], cl(c["t"]), t_, reports, K, case=c) for t_ in sorted(set(T.values()))}
+    if not F: raise ValueError(f"`{c['scenario']}` holds no answer but `{c['call']}`: nothing to set it against (R-460)")
+    best = max(((F[t_]["calls"][a]["win_points"], t_) for a, t_ in T.items() if a in F[t_]["calls"] and not F[t_]["calls"][a].get("too_few")), default=(None, min(F)))[1]
+    f = F[best]; f["calls"] = {a: x for a, x in f["calls"].items() if a == c["call"] or T.get(a) == best}      # only the answers whose own time this is
+    return f, best
+
+
+def usual_lines(X, reports=None, rids=None):
+    """Every decision of the matches `rids` (all where None) with its sentence in R-962's form at his times: {report id: [record]} in match order. A record:
+    `id` (its play's), `kind` (the family), `scenario`, `t`, `team`, `call`, `his_time` (None: the end of its exchange), `read_s` (the second read; it
+    differs from his time only where the plays do not hold it, HELD_TIMES), `foe`, `window` (the seconds of the match its result is read over; None where it is not read), `chance_at_call`, `line`, `verdict` (where its result is
+    under the usual: whether the call was fair and whether a fault of its own was found in the window; None otherwise, and where no stored report is given), and the
+    facts the line is written from (`own`, `calls`, `exchange`).
+    A flag run answered is told at the 15 s read alone. For the match report (the Report lane lays it out)."""
+    out = collections.defaultdict(list)
+    for fam in EXAMPLE_FAMILIES:
+        for c in X[fam]:
+            if rids is not None and c["rid"] not in rids: continue
+            if fam in ("flag", "again") and c.get("read", READS[0]) != READS[0]: continue
+            f, t = usual_facts(X, fam, c, reports)
+            out[c["rid"]].append({"id": c["id"], "kind": fam, "scenario": c["scenario"], "t": c["t"], "team": c["team"], "call": c["call"], "his_time": t, "read_s": f.get("read_s"), "foe": f["foe"], "window": f.get("window"),
+                                  "chance_at_call": f["chance_at_call"], "line": usual_sentence(f), "verdict": f.get("verdict"), "res": f.get("res"), "own": f.get("own"), "calls": f.get("calls"), "exchange": f.get("exchange")})
+    return {r: sorted(v, key=lambda x: (x["t"], x["kind"], x["team"])) for r, v in out.items()}
+
+
+def usual(path, reports, which=("f1",), out_json=None, quiet=False):
+    """`cases.py usual <plays file> <folder of the stored reports, or -> [f1 | all | <report id> ...] [--json out] [--quiet] [--prices model --series <file>]`: the decisions of
+    a set of whole games of the development set (default f1), of every match of the run (`all`; for R-947's check at a checkpoint, `execution.py gap`), or
+    of the matches named, each with its sentence in R-962's form at his times. `--quiet` prints the count alone."""
+    X = example_build(path)
+    dv = json.load(open(os.path.join(REPO, "data", "model", "dev_set.json")))
+    want = set()
+    for w in which:
+        got = set(X["M"]) if w == "all" else {x["rid"] for x in dv["whole_game"] if x.get("set") == w and x["rid"] in X["M"]} or {r for r in X["M"] if r.startswith(w)}
+        if not got: raise ValueError(f"`{w}` names no match of the run and no set of the development set (R-460)")
+        want |= got
+    res = usual_lines(X, None if reports == "-" else reports, want)
+    if quiet: print(f"{sum(len(v) for v in res.values())} decisions of {len(res)} matches written")
+    for rid, rows in ({} if quiet else res).items():
+        print(f"\n{' v '.join(X['M'][rid]['teams'])}  https://gvg.report/report/{rid}#map")
+        for r in rows: print(f"  {cl(r['t'])}  [{r['kind']}: {r['scenario']}; read at {r['read_s']} s]  {r['line']}")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
+    return res
+
+GATE_LEAN = 1.0                                   # the gate (R-956): a kind's usual result "holds" where its lean on unseen matches is under this many win points, or its 90% range holds nought (Claude's, R-899)
+GATE_MIN = 100                                    # ... and a kind with fewer decisions read than this is "too few to say"
+GATE_KINDS = {"flag": "their flag run answered", "again": "run again after our cap", "hand": "a flag in hand", "boost": "their boost 30 s away", "numbers": "numbers after kills",
+              "main": "the main fight with a split out", "split": "the answer to a split", "res": "leaving before their base res"}
+
+
+def gate(path, out_json=None):
+    """`cases.py gate <the file of `cases.py usual ... all --json`> [--json out]`: the gate (R-956), by kind of decision: does the usual result of a call hold
+    on unseen matches. Every decision's usual result is built from like spots of other matches alone and priced by a win model fitted without the match's
+    group, so each match is unseen by its own usual result. For each kind: how far off the usual is (the middle distance between a team's result and its
+    call's usual, win points, beside the same for the plain mean of that call in that kind of spot, other matches only: the usual must be no further off),
+    which way it leans (the mean of result less usual, with its 90% range over whole matches, on the chance and in kills and deaths), and whether a
+    higher usual goes with a higher result (the slope of result on usual: 1 is right, 0 is no information). `holds`: the lean under GATE_LEAN points or
+    its range holding nought, and the usual no further off than the plain mean. A reading of the usual results, not of which call is better."""
+    R = {k: v for k, v in json.load(open(path, encoding="utf-8")).items() if isinstance(v, list)}; res = {}      # the file also says what it was priced by
+    rows = [dict(r, rid=rid) for rid, v in R.items() for r in v]
+    def mine(r):
+        C = r.get("calls") if isinstance(r.get("calls"), dict) else {}
+        u = C.get((NONE if r["call"] == NONE else EXCH_BOTH) if r["kind"] in ("flag", "again") else r["call"])
+        return None if u is None or u.get("too_few") or not r.get("own") else u
+    def rng(v, rids):
+        lo, hi = _ex_range(v, rids); return [float(np.mean(v)), lo, hi]
+    print(f"The gate (R-956): does the usual result of a call hold on unseen matches, by kind of decision ({len(rows):,} decisions of {len(R):,} matches)")
+    print(f"{'kind':34} {'read':>6} {'matches':>7}  {'off, usual':>10} {'off, plain':>10}  {'lean, win points':>22}  {'kills':>6} {'deaths':>6}  {'slope':>18}  verdict")
+    for fam in EXAMPLE_FAMILIES:
+        V = [(r, mine(r)) for r in rows if r["kind"] == fam]; n_all = len(V); V = [(r, u) for r, u in V if u is not None]
+        if not V: res[fam] = {"decisions": n_all, "read": 0, "verdict": "too few to say"}; print(f"{GATE_KINDS[fam]:34} {0:6d}  none read (of {n_all})"); continue
+        own = np.array([r["own"]["win_points"] for r, _ in V], float); us = np.array([u["win_points"] for _, u in V], float); rid = [r["rid"] for r, _ in V]
+        # the plain mean: the same call in the same kind of spot, every other match's decisions, no like spots
+        tot = collections.defaultdict(lambda: [0.0, 0]); per = collections.defaultdict(lambda: [0.0, 0])
+        for (r, _), o in zip(V, own):
+            k = (r["scenario"], r["call"]); tot[k][0] += o; tot[k][1] += 1; per[k + (r["rid"],)][0] += o; per[k + (r["rid"],)][1] += 1
+        def plain(r):
+            k = (r["scenario"], r["call"]); a, n = tot[k]; a2, n2 = per[k + (r["rid"],)]
+            return (a - a2) / (n - n2) if n > n2 else np.nan
+        pl = np.array([plain(r) for r, _ in V], float); ok = ~np.isnan(pl)
+        lean = rng(own - us, rid)
+        part = lambda k: None if not all(k in r["own"] and u.get(k) is not None for r, u in V) else round(float(np.mean([r["own"][k] - u[k] for r, u in V])), 2)
+        # the slope of result on usual, its range by leaving a group of matches out in turn (10 groups by the report id's order)
+        def slope(m): return float(np.polyfit(us[m], own[m], 1)[0]) if m.sum() > 2 and us[m].std() > 0 else np.nan
+        ids = sorted(set(rid)); grp = {x: n % 10 for n, x in enumerate(ids)}; g = np.array([grp[x] for x in rid])
+        b = slope(np.ones(len(V), bool)); J = np.array([slope(g != k) for k in range(10)]); se = float(np.sqrt(9 / 10 * np.nansum((J - np.nanmean(J)) ** 2)))
+        off_u, off_p = float(np.median(np.abs(own - us)[ok])), float(np.median(np.abs(own - pl)[ok]))
+        few = len(V) < GATE_MIN or len(ids) < MIN_MATCHES
+        level = abs(lean[0]) < GATE_LEAN or lean[1] <= 0 <= lean[2]
+        verdict = "too few to say" if few else "holds" if level and off_u <= off_p + 0.05 else "leans " + ("low" if lean[0] > 0 else "high") if not level else "no nearer than the plain mean"
+        res[fam] = {"kind": GATE_KINDS[fam], "decisions": n_all, "read": len(V), "matches": len(ids), "off_usual": round(off_u, 2), "off_plain": round(off_p, 2), "lean": [round(x, 2) for x in lean],
+                    "lean_kills": part("kills"), "lean_deaths": part("deaths"), "slope": [round(b, 2), round(b - Z * se, 2), round(b + Z * se, 2)], "verdict": verdict, "holds": verdict == "holds"}
+        f2 = lambda x: "     -" if x is None else f"{x:+6.2f}"
+        print(f"{GATE_KINDS[fam]:34} {len(V):6d} {len(ids):7d}  {off_u:10.1f} {off_p:10.1f}  {lean[0]:+6.2f} ({lean[1]:+.1f} to {lean[2]:+.1f})  {f2(part('kills'))} {f2(part('deaths'))}  {b:5.2f} ({b - Z * se:.2f} to {b + Z * se:.2f})  {verdict}")
+    print("off: the middle distance, in win points, between a team's result and the usual result of its call (usual), or the plain mean of that call in that kind of spot (plain).")
+    print("lean: result less usual (over nought: teams did better than the usual said, so the usual leans low). kills, deaths: the same in players. slope: 1 is right, 0 no information.")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1)
+    return res
+
+
+def level(path, out_json=None, most=400):
+    """`cases.py level <plays file> [--json out]`: like spots level at the start (notes 45; R-988): for each family and each weight on the chance of winning
+    at the call (LEVEL_WEIGHTS; 0 is the chance left out as a column of its own), over the spots of the family (every n-th, `most` at most): how far the
+    spot's own chance lies from the mean of its same-call like spots' (the middle spot's and the nine-in-ten spot's, in points), the share of spots whose
+    like spots stand round it on the chance (inside nine in ten of them), and what the weight costs: how far the like spots stand on the other variables,
+    as a multiple of weight 0's. The weight in use is CHANCE_WEIGHT."""
+    X = example_build(path); res = {}
+    print(f"{'family':10} {'weight':>6} {'spots':>6} {'chance off, middle':>19} {'nine in ten':>12} {'stand round':>12} {'other variables':>16}")
+    for fam in EXAMPLE_FAMILIES:
+        by = collections.defaultdict(list)
+        for c in X[fam]: by[c["scenario"]].append(c)
+        base = None
+        for w in LEVEL_WEIGHTS:
+            off, rnd, far = [], [], []
+            for name, rows in by.items():
+                if len(rows) < MIN_PLAYS: continue
+                flagfam = fam in ("flag", "again")
+                s = LikeSpots(rows, price=lambda c: 100 * c["p0"], weight=w) if flagfam else Scenario(rows, chance_weight=w or 1e-9)
+                p0 = np.array([100 * c["p0"] for c in rows]); Zo = s.Z[:, :-1]
+                for i in range(0, len(rows), max(1, len(rows) * len(by) // most)):
+                    if flagfam:
+                        g = s.groups(i, EXCH_K, np.ones(len(rows), bool)); j = None if g is None else g[int(rows[i]["call"] != NONE)]
+                    else: j = s.near(i, rows[i]["call"], EXCH_K, False)
+                    if j is None or len(j) < MIN_PLAYS: continue
+                    lo, hi = np.percentile(p0[j], [5, 95])
+                    off.append(abs(p0[i] - p0[j].mean())); rnd.append(lo <= p0[i] <= hi); far.append(float(((Zo[j] - Zo[i]) ** 2).sum(axis=1).mean()))
+            if not off: continue
+            base = base or float(np.mean(far))
+            r = {"spots": len(off), "off_middle": float(np.median(off)), "off_9in10": float(np.percentile(off, 90)), "round": float(np.mean(rnd)), "other": float(np.mean(far)) / base}
+            res.setdefault(fam, {})[str(w)] = r
+            print(f"{fam:10} {w:6.0f} {r['spots']:6d} {r['off_middle']:19.1f} {r['off_9in10']:12.1f} {r['round']:12.0%} {r['other']:16.2f}")
+    if out_json:
+        with open(out_json, "w", encoding="utf-8") as fh: json.dump(res, fh, ensure_ascii=False, indent=1)
+    return res
+
+
+TIMEY_STEP, TIMEY_TO = 10, 180                   # Time Y (R-943): the chance of winning is followed every 10 s to 180 s from the grid second just before an execution event
+TIMEY_CLEAR = 20                                 # ... and a like second with no such event is one with no death of the team in the 20 s after it
+TIMEY_KINDS = ("any death", "a death to a spike", "a death to a burst on a hurt player", "a death with no spike on him", "the first death of a fight (no death of either team in the 30 s before)")
+
+
+def timey(reports, out_json=None):
+    """`cases.py timey <folder of the stored match reports>` (a checkout of the branch `reports`): Time Y, how long an execution event takes to show on the
+    chance of winning (R-943), for the events the stored record holds by the second: a death, by its kind. Read as Time X is (`timex`): the effect is a gap,
+    here between the dying team's chance from just before the death on, and the chance over the same seconds from like seconds of other play with no death
+    of the team in the next `TIMEY_CLEAR` s (like: the same tenth of the chance of winning, the same five minutes of the match, the same drift over the 30 s
+    before: falling, flat or rising by 2 points). Time Y is the earliest time the gap has reached `TIMEX_SHOWN` of the largest it gets; the matches are drawn
+    again `DRAWS` times for how sure. The chance is the stand-in's as the reports hold it (every 10 s), or with `--prices model` the win model's held-out
+    chance (`winmodel-series`), for the matches it has. Deaths that follow in the window are part of what a death usually leads to and stay in. A pact
+    death (a Death Pact Signet's) is no event of its own. A failed spike is not told by the second in any stored record, and is not read (said)."""
+    files = sorted(f for f in os.listdir(reports) if f.endswith(".json"))
+    if not files: raise ValueError(f"{reports} holds no match report (R-460)")
+    counted, NH = set(__import__("common").replay_index()), TIMEY_TO // TIMEY_STEP
+    NB = 10 * 5 * 3
+    kinds = {k: [] for k in TIMEY_KINDS}; ctrl_s, ctrl_n, used, no_model = [], [], 0, 0
+    for f in files:
+        r = json.load(open(os.path.join(reports, f), encoding="utf-8")); rid = r.get("rid") if isinstance(r, dict) else None      # the folder's index is no report
+        if rid not in counted: continue
+        if SERIES is not None and rid not in SERIES: no_model += 1; continue
+        used += 1; tags = [t["tag"] for t in r["teams"]]; won = [t.get("won") for t in r["teams"]]
+        n = int(r["dur"]) // TIMEY_STEP + 1
+        if SERIES is not None: ch = [np.array(SERIES[rid][tg][::TIMEY_STEP // SERIES_STEP][:n], float) for tg in tags]
+        else:
+            s0 = np.array([c for _, c in r["series"]][:n], float); ch = [s0, 100 - s0]
+        for c in ch:                                             # a second with no reading keeps the reading before it (the first, the one after)
+            if np.isnan(c).all(): c[:] = 50.0
+            for k in range(len(c)):
+                if np.isnan(c[k]): c[k] = c[k - 1] if k and not np.isnan(c[k - 1]) else c[~np.isnan(c)][0]
+        deaths = sorted(((d["t"], tags.index(d["team"]), d) for d in r["deaths"]), key=lambda x: x[:2])
+        Cs, Cn, Dk = np.zeros((NB, NH)), np.zeros(NB), {k: [np.zeros((NB, NH)), np.zeros(NB)] for k in TIMEY_KINDS}
+        for tm in (0, 1):
+            c = ch[tm]; end = 100.0 if won[tm] else 0.0 if won[1 - tm] else float(c[-1])
+            full = np.concatenate([c, np.full(NH + 1, end)])
+            def spot(k):
+                drift = full[k] - full[max(k - 3, 0)]
+                return (min(int(full[k] // 10), 9) * 5 + min(k * TIMEY_STEP // 300, 4)) * 3 + (0 if drift < -2 else 2 if drift > 2 else 1), full[k + 1:k + 1 + NH] - full[k]
+            own = [t for t, w, _ in deaths if w == tm]
+            for k in range(len(c)):
+                if any(k * TIMEY_STEP < t <= k * TIMEY_STEP + TIMEY_CLEAR for t in own): continue
+                b, v = spot(k); Cs[b] += v; Cn[b] += 1
+            for t, w, d in deaths:
+                if w != tm or d.get("pact"): continue
+                k = min(max(int((t - TIMEY_STEP / 2) // TIMEY_STEP), 0), len(c) - 1); b, v = spot(k)
+                head = d.get("head", "")
+                which = ["any death", "a death to a spike" if " dies to a spike" in head else "a death to a burst on a hurt player" if "burst on a hurt player" in head else "a death with no spike on him" if "no spike on him" in head else None]
+                if not any(t - 30 <= t2 < t for t2, _, _ in deaths): which.append(TIMEY_KINDS[4])
+                for kd in which:
+                    if kd: Dk[kd][0][b] += v; Dk[kd][1][b] += 1
+        ctrl_s.append(Cs); ctrl_n.append(Cn)
+        for kd in TIMEY_KINDS: kinds[kd].append(Dk[kd])
+    CS, CN = np.array(ctrl_s), np.array(ctrl_n); G = len(CS); H = [TIMEY_STEP * (j + 1) for j in range(NH)]
+    price = "the win model's held-out chance" if SERIES is not None else "the stand-in's price (R-904), as the stored reports hold it"
+    pr = print
+    pr(f"Time Y: when an execution event's effect on the chance of winning has fully shown (R-943), on {used} counted matches with a stored report" + (f" ({no_model} left out: no held-out win model)" if no_model else "") + f". The chance: {price}.")
+    pr(f"The effect: the dying team's chance from the grid second just before the death, less the same from like seconds with no death of the team in the next {TIMEY_CLEAR} s (win points; negative: the death cost). Fully shown: the earliest")
+    pr(f"time the gap has reached {100 * TIMEX_SHOWN:.0f}% of the largest it gets. The range is 90%, a match one draw; the draws are {DRAWS} redrawn sets of matches. A report: nothing reads it.")
+    res = {"about": f"cases.py timey: Time Y by kind of death (R-943). The dying team's chance of winning ({price}) every {TIMEY_STEP} s after the death, less like seconds with no death; the earliest time the gap has reached {TIMEX_SHOWN} of its largest. A report.",
+           "matches": used, "price": "win model" if SERIES is not None else "stand-in", "times": H, "kinds": {}}
+    show = [j for j, h in enumerate(H) if h in (10, 20, 30, 60, 90, 120, 150, 180)]
+    def shown(g):
+        i = int(np.argmax(np.abs(g))); s = 1.0 if g[i] >= 0 else -1.0
+        return next(j for j in range(len(g)) if s * g[j] >= TIMEX_SHOWN * abs(g[i]))
+    for kd in TIMEY_KINDS:
+        DS, DN = np.array([x[0] for x in kinds[kd]]), np.array([x[1] for x in kinds[kd]])
+        def gap(w):
+            cn = w @ CN; cm = np.einsum("m,mbh->bh", w, CS) / np.maximum(cn, 1)[:, None]; dn = (w @ DN) * (cn > 0)
+            return (np.einsum("m,mbh->bh", w, DS) * (cn > 0)[:, None] - dn[:, None] * cm).sum(0) / max(dn.sum(), 1)
+        n_ev, n_m = int(DN.sum()), int((DN.sum(1) > 0).sum())
+        if n_ev < MIN_PLAYS or n_m < MIN_MATCHES: pr(f"\n{kd}: too few to read"); res["kinds"][kd] = {"too_few": True, "events": n_ev}; continue
+        g0 = gap(np.ones(G)); rng = np.random.default_rng(7)
+        dr = np.array([gap(rng.multinomial(G, np.ones(G) / G).astype(float)) for _ in range(DRAWS)])
+        lo, hi = np.percentile(dr, [5, 95], 0); i = int(np.argmax(np.abs(g0))); at = np.array([H[shown(d)] for d in dr]); ty = H[shown(g0)]
+        bands = {"10 to 30 s": float(np.mean(at <= 30)), "40 to 60 s": float(np.mean((at > 30) & (at <= 60))), "70 to 120 s": float(np.mean((at > 60) & (at <= 120))), "130 to 180 s": float(np.mean(at > 120))}
+        res["kinds"][kd] = {"events": n_ev, "matches": n_m, "apart": [[round(float(g0[j]), 2), round(float(lo[j]), 2), round(float(hi[j]), 2)] for j in range(NH)], "largest_at": H[i], "clear": bool(lo[i] > 0 or hi[i] < 0),
+                            "time_y": ty, "draws": {k: round(v, 2) for k, v in bands.items()}, "draws_middle": float(np.median(at)), "at_10_s_share_of_largest": round(float(g0[0] / g0[i]), 2) if g0[i] else None}
+        pr(f"\n{kd}: {n_ev} deaths in {n_m} matches")
+        pr("   s on    " + "".join(f"{H[j]:>22}" for j in show))
+        pr("   apart   " + "".join(f"{f'{g0[j]:+.1f} ({lo[j]:+.1f} to {hi[j]:+.1f})':>22}" for j in show))
+        pr(f"   Time Y {ty} s; largest at {H[i]} s; {100 * g0[0] / g0[i]:.0f}% of it there by 10 s" + ("; STILL GROWING at the record's end" if ty == H[-1] else "") + ". Draws: " + ", ".join(f"{k} {100 * v:.0f}%" for k, v in bands.items()) + f" (middle {np.median(at):.0f} s)")
+    pr("\nNot read: a failed spike (a kill attempt survived). No stored record tells one by the second: the reports hold the deaths, and the attempts file holds counts. It is the measurement lane's to write beside the deaths, and can then be read here the same way.")
+    if out_json:
+        with open(out_json, "w") as fh: json.dump(res, fh, ensure_ascii=False, indent=1, default=float)
     return res
 
 
@@ -4687,6 +5818,7 @@ def positions_report(path, out_json=None):
 # says what the stand-in's change was made of, since it prices seven quantities and knows nothing of who stands where (his concern, R-904): `moved`
 # on the record, the price line in the words, and `cases.py accounts`, section 2, over every split and push of the run. Nothing here changes a play,
 # a case or a price: the cases are `split_cases`, `push_cases` and `opening_cases` as the reports read them.
+DEATH_Y = 20                                     # Time Y: a death is read 20 s on (R-985)
 ACCT_H = "180"                                   # an account's "after" is the fixed record 180 s on, as a flag card's (R-294, R-543); 60 and 90 s ride along on its record
 MOVE_PARTS = ("flags", "death penalty", "morale boosts", "pit NPCs", "Lord health", "the aggressiveness lead (Lord damage, for 28:00)")      # what the stand-in prices beside the strength gap, which no moment moves
 MOVE_MIN = 0.05                                  # a part under a twentieth of a point is not said (Claude's draft)
@@ -4772,9 +5904,9 @@ def _price_words(team, mv, before, what="it"):
 def _followed_words(us, them, r, ch, mv, H=ACCT_H, since="the telling"):
     """What followed over the whole map on the fixed record, with the chance of winning before and after."""
     lc = r["lead_change"]
-    lead = f"the match ends inside the {H} s, {us} {'winning' if ch['after'][H] > 50 else 'losing'} it" if r["ended"] else f"flag lead change {'not read' if lc is None else format(lc, '+.2f') + ' flags for ' + us}"
-    return (f"What followed over the whole map, {H} s from {since}: deaths {us} {r['deaths'][0]}, {them} {r['deaths'][1]}; NPCs lost {us} {r['npcs'][0]}, {them} {r['npcs'][1]}; "
-            f"boosts {us} {r['boosts'][0]}, {them} {r['boosts'][1]}; {lead}; {us}'s chance of winning {ch['before']:.0f}% to {ch['after'][H]:.0f}% ({mv['points']:+.1f}).")
+    lead = f"the match ends inside the {H} s, {us} {'winning' if ch['after'][H] > 50 else 'losing'} it" if r["ended"] else f"flag lead change: {'not read' if lc is None else format(lc, '+.2f') + ' flags for ' + us}"
+    return (f"What followed over the whole map, {H} s from {since}: deaths: {us} {r['deaths'][0]}, {them} {r['deaths'][1]}; NPCs lost: {us} {r['npcs'][0]}, {them} {r['npcs'][1]}; "
+            f"boosts: {us} {r['boosts'][0]}, {them} {r['boosts'][1]}; {lead}; {us}'s chance of winning {ch['before']:.0f}% to {ch['after'][H]:.0f}% ({mv['points']:+.1f}).")
 
 
 # -- a split and its answer
@@ -4792,22 +5924,41 @@ def _held_on(s):
     return max((n for _, _, _, n, _ in s["stretches"]), default=0), secs
 
 
-def _answer_words(s, read, B, names=()):
-    """The answer a split has met `read` s after it is told, in his names (R-566, R-569), with the numbers it is read from."""
+def _answer_words(s, read, B, A, who=(), names=(), coming=(), named=False):
+    """The answer a split has met `read` s after it is told, in his form (2 December 2026: "20 s in, Book's Ranger is undefended; BcS's 8 Monk on the
+    way. 40 s in, Ranger is defended by BcS's 8 Monk."; his point 10, "Mes/A is defended by Crew's Ritualist."): the split's players first, then
+    the defenders, both by their role names, short clauses; a defender is always said with his team. `B`: the defending team, `A`: the splitting
+    team; `who`: the split's players; `names`: the defenders at that second and `coming`: those there within 20 s more, where the plays name
+    them; `named`: the defending team has been named in the sentence before, so a collapse's players are said without it. The answer's own name
+    (R-566, R-569) is not said here: the similar spots name it."""
     size, ans = _split_answer(s, read)
-    if ans is None: return f"{read} s in, the split is not on {B}'s ground (over by then, or not there yet)"
+    if ans is None:
+        # none of the split stands on their ground at that second, and which it is is said (his word, 2 December 2026: "20 s in, MBP's split is
+        # already over (it ended at 9:20)." or "20 s in, none of MBP's split has crossed yet."); a split that has crossed and stands off their
+        # ground at that second (stepped back, still out) is said as that, never as not crossed
+        if s["end"] < s["told"] + read: return f"{read} s in, {A}'s split is already over (it ended at {cl(s['end'])})"
+        if s["crossed"] > s["told"] + read: return f"{read} s in, none of {A}'s split has crossed yet"
+        return f"{read} s in, none of {A}'s split is on {B}'s side at that second"
     k, n, mk = s["numbers"][s["at"].index(read)][:3]
-    on = f"{k} of the split {'is' if k == 1 else 'are'} on {B}'s ground"
-    if ans == "nobody coming": return f"{read} s in, {on} with nobody on {'him' if k == 1 else 'them'} and nobody coming (no defender within 20 s more)"
-    if ans == "a defender on his way": return f"{read} s in, {on} with nobody on {'him' if k == 1 else 'them'} yet and a defender on his way (there within 20 s more)"
-    if ans == "the whole team": return f"{read} s in, {on} and {B}'s whole team is turning on {'him' if k == 1 else 'them'} ({n} there so far): \"{ans}\""
-    if ans == "a collapse": return f"{read} s in, {on} with {n} on {'him' if k == 1 else 'them'}, players come over from the main fight among them: \"{ans}\""
-    who = f" ({', '.join(names)})" if names and len(names) == n else ""
+    both = lambda L: L[0] if len(L) == 1 else ", ".join(L[:-1]) + " and " + L[-1]
+    whole = bool(who) and len(who) == k
+    split = f"{A}'s split ({', '.join(who)})" if whole else f"{A}'s split ({k} of {len(who) or s['size']} there)"
+    if n == 0:
+        on = f"{A}'s {both(list(who))} {'is' if k == 1 else 'are'} undefended" if whole else f"{k} of {A}'s split {'is' if k == 1 else 'are'} undefended"
+        if ans == "nobody coming": return f"{read} s in, {on}; nobody coming"
+        return f"{read} s in, {on}; " + (f"{B}'s {both(list(coming))}" if coming else "a defender") + " on the way"
+    ours = "" if named else f"{B}'s "
     monks = "" if n == 1 or not mk else f", {'all' if mk == n else mk} of them monks" if mk > 1 else ", one of them a monk"
-    return f"{read} s in, {on} with {n} defending{who}{monks}: \"{ans}\""
+    by = ours + both(list(names)) if names and len(names) == n else f"{n} of {B}'s players{monks}" if n > 1 else f"one of {B}'s {'monks' if mk else 'players'}"
+    if ans == "the whole team": return f"{read} s in, {B}'s whole team is turning on {split}; {n} there so far"
+    if ans == "a collapse": return f"{read} s in, {B} collapses on {split}: {by}, from the main fight among them"
+    # the split's players are the subject, as when they are undefended; where not all of it is there, how many of it are ("1 of Crew's split of 3")
+    held = both(list(who)) if whole else f"{k} of {A}'s split" + (f" of {len(who) or s['size']}" if k < (len(who) or s["size"]) else "")
+    theirs = f"{B}'s {both(list(names))}" if names and len(names) == n else by
+    return f"{read} s in, {held} {'is' if k == 1 else 'are'} defended by {theirs}"
 
 
-def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
+def split_account(c, p, a, s_, i, K, M, B, D, tested=None, runs=None, defs=(), usual=None):
     """One split and its answer as sentences. `c`: its case (`split_cases`); `p`: the defending team's play of its first told stretch; `a`: the
     splitting team's first play of it; `s_`, `i`: its scenario among the like spots and its place there (None where its size has too few cases, or
     it was not on their ground 20 s in). Returns its record (`accounts`); `account_text` prints it."""
@@ -4816,24 +5967,41 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
     who = list(a["who"]) if a else []
     name = a["scenario"].split(":")[0] if a else f"{them}'s split"             # the engine's own name for it: "ohno's split by the back door"
     mk = s["monks"]; monks = "" if not mk or not who else ", a monk" if len(who) == 1 else ", one of them a monk" if mk == 1 else f", {mk} of them monks"
-    on = f"{name}: {_n_players(len(who))} ({', '.join(who)}){monks}, sent against {us}" if who else f"{name}: {_n_players(s['size'])}, sent against {us}"
-    left = f"Its first player leaves at {cl(s['left'])}; it" if s["left"] < told else "It"
-    way = (f"{left} crosses to {us}'s side at {cl(s['crossed'])} and reaches {us}'s base, {us}'s footmen or a defender at {cl(s['reached'])}." if s["reached"] is not None
-           else f"{left} crosses to {us}'s side at {cl(s['crossed'])} and does not reach {us}'s base, {us}'s footmen or a defender.")
+    # the card's title (his word, 2 December 2026: "Split: MBP's split by the back door: one player (Ritualist). Leaves at ..."; no "sent against Crew":
+    # the category is the page's, from the record's `kind`)
+    on = f"{name}: {_n_players(len(who))} ({', '.join(who)}){monks}" if who else f"{name}: {_n_players(s['size'])}"
+    # "reaches" is the first of their base, their footmen or a defender (his word, 2 December 2026: just "reaches at X")
+    left = f"Leaves at {cl(s['left'])}, crosses" if s["left"] < told else "Crosses"
+    way = f"{left} to {us}'s side at {cl(s['crossed'])}, " + (f"reaches at {cl(s['reached'])}." if s["reached"] is not None else "never reaches.")
     head = f"{cl(told)}  {on}. {way}"
     # the spot, from the side of the team it is sent against (the answer is theirs): what the like spots are matched on (SPLIT_VARS) that a player would say
     mor = af["90"]["morale"]; pa = s["pit_alive"]
     pit = [f"{pa[k]} {k}{'s' if pa[k] != 1 else ''}" for k in ("knight", "archer") if pa.get(k)] + (["the Bodyguard"] if pa.get("bodyguard") else [])
-    more = ([f"{s['home']} of {us}'s players already in their base"] if s["home"] else []) + ([f"a flag run of {us}'s under way"] if s["runner_out"][1] else []) \
-        + ([f"a flag run of {them}'s under way"] if s["runner_out"][0] else []) + ([f"{us} has a split of its own out"] if s["own_split"] else []) \
-        + ([f"dead {us} {s['dead'][1]}, {them} {s['dead'][0]}"] if any(s["dead"]) else [])
+    def flagging(team):                                       # "Crew flagging on Mes/A" (his word, 2 December 2026): the runner of the flag run under way, from that run's own flag play
+        role = next((r for off, end, r in (runs or {}).get((c["rid"], team), ()) if off - 10 <= told <= end and r), None)
+        return f"{team} flagging on {role}" if role else f"{team} flagging"
+    more = ([f"{s['home']} of {us}'s players already in their base"] if s["home"] else []) + ([flagging(us)] if s["runner_out"][1] else []) \
+        + ([flagging(them)] if s["runner_out"][0] else []) + ([f"{us} has a split of its own out"] if s["own_split"] else []) \
+        + ([f"dead: {us} {s['dead'][1]}, {them} {s['dead'][0]}"] if any(s["dead"]) else [])
     ch, moved = _acct_price(D, M, B, c["rid"], us, st, af["90"], {H: af[H] for H in HORIZONS}, c["p0"], c["v"], c["pre"])
+    # no base res clock on a split (his word, 2 December 2026); its flag situation is still said here, and the page leaves that row out
     spot = (f"The spot, for {us} (the team it is sent against): {_hold_words(st['stand'], us, them)}" + ("" if st["boost_in"] is None else f", boost in {st['boost_in']:.0f} s")
             + f"; main fight {us} {st['main'][0]} v {them} {st['main'][1]} ({_up_words(st['main'][0], st['main'][1], us, them)}); {us}'s main team {_place_words(s['steps'][1], us, them)}, {them}'s {_place_words(s['steps'][0], them, us)}; "
-            f"morale (the eight summed) {us} {_morale_words(mor[0][0])}, {them} {_morale_words(mor[1][0])}; {_flag_words(st['flag_lead'], us, them)}; base res in {s['res_in']:.0f} s; "
+            f"morale (the eight summed) {us} {_morale_words(mor[0][0])}, {them} {_morale_words(mor[1][0])}; {_flag_words(st['flag_lead'], us, them)}; "
             f"{us}'s pit: {', '.join(pit) if pit else 'no pit NPC left'}" + "".join(f"; {x}" for x in more) + f"; {us}'s chance of winning {ch['before']:.0f}%{_began_words(None if ch['at_0'] is None else ch['at_0'] / 100)}.")
     names = p["who"] if p["side"] == "defender" else ()
-    answer = f"The answer: {_answer_words(s, SPLIT_READS[0], us, names)}. " + _answer_words(s, SPLIT_READS[1], us) + "."
+    # the defenders by name at each read: from the defending team's plays of this split (`defs`: (from, to, who) of each stretch told), the one that holds that second
+    def there(read):
+        v = s["numbers"][s["at"].index(read)]
+        t = told + read
+        return next((list(w) for a_, b_, w in defs if a_ <= t <= b_ and v and len(w) == v[1] and w), [])
+    coming = lambda read: next((list(w) for a_, b_, w in defs if told + read < a_ <= told + read + 20 and w), [])
+    first = _answer_words(s, SPLIT_READS[0], us, them, who, there(SPLIT_READS[0]) or (list(names) if names else []), coming(SPLIT_READS[0]))
+    second = _answer_words(s, SPLIT_READS[1], us, them, who, there(SPLIT_READS[1]), coming(SPLIT_READS[1]), named=f"{us}'s " in first.replace(f"{us}'s ground", ""))
+    off = lambda x, r_: x[len(f"{r_} s in, "):]
+    same = _answer_words(s, SPLIT_READS[1], us, them, who, there(SPLIT_READS[1]), coming(SPLIT_READS[1]))      # the second read with the team named, as the first is
+    if off(first, SPLIT_READS[0]) == off(same, SPLIT_READS[1]): answer = f"The answer: {SPLIT_READS[0]} and {SPLIT_READS[1]} s in, {off(first, SPLIT_READS[0])}."      # the same at both reads: said once
+    else: answer = f"The answer: {first}. {second}."
     # how the split went on, from its own record: every stretch it is told in, what it took and lost, how many of their players it held
     ST = sorted(s["stretches"], key=lambda x: (x[0], x[1]))
     along = [f"{cl(told + a_)} to {cl(told + b_)} " + _STRETCH.get(kd, kd + ", {n} on {k}").format(k=k, n=n, B=us) for a_, b_, k, n, kd in ST[:ALONG_MAX]]
@@ -4843,12 +6011,12 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
     lord = sum(x for t_, x in s["lord_damage"] if t_ >= 0)
     held, held_s = _held_on(s)
     whole_s = sum(b_ - a_ for a_, b_, _, _, kd in ST if kd == "whole team")
-    took = ("takes no NPC" if not npcs else "takes " + ", and ".join(x for x in ((f"{said(True)} of the pit" if said(True) else ""), (f"{said(False)} outside the pit" if said(False) else "")) if x)) + (f", does {lord:.0f} damage to {us}'s Lord" if lord else "")
+    took = ("takes no NPC" if not npcs else "takes " + " and ".join(x for x in ((f"{said(True)} of the pit" if said(True) else ""), (f"{said(False)} outside the pit" if said(False) else "")) if x)) + (f", does {lord:.0f} damage to {us}'s Lord" if lord else "")
     sd, dd = [x for x in s["split_deaths"] if x >= 0], [x for x in s["defender_deaths"] if x >= 0]
     lost = ("loses nobody" if not sd else f"loses {_n_players(len(sd))} ({', '.join(cl(told + x) for x in sd)})") + (", kills no defender" if not dd else f", kills {_n_players(len(dd))} of the defence ({', '.join(cl(told + x) for x in dd)})")
-    split = (f"The split itself, to its end at {cl(s['end'])} ({s['end'] - told} s), by the numbers each stretch had for longest: " + "; ".join(along) + f". It {took}; it {lost}. "
-             + ("It never has a defender on it." if not held else f"At most {held} of {us}'s players {'is' if held == 1 else 'are'} on it at once, and it has a defender on it for {held_s} s.")
-             + (f" {us}'s whole team turns on it for {whole_s} s." if whole_s else ""))
+    split = (f"The split itself, to its end at {cl(s['end'])} ({s['end'] - told} s), by the numbers each stretch had for longest: " + "; ".join(along) + f". It {took}, {lost}. "
+             + ("Never defended." if not held else f"Defended for {held_s} s, by {held} of {us}'s players at most.")
+             + (f" {us}'s whole team on it for {whole_s} s." if whole_s else ""))
     followed = _followed_words(us, them, dict(af[ACCT_H]), ch, moved[ACCT_H])
     tr = _trade(c, af)
     if tr["side"] is None: nums = f"not on {us}'s ground 20 s in"
@@ -4879,6 +6047,14 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
             own = "" if not third else f"{-r['mine'][0]:.1f} win points under the best answer ({-r['mine'][2]:+.1f} to {-r['mine'][1]:+.1f}), "
             mine = f" {us} answered with \"{c['call']}\": " + (f"{own}{VERDICT_WORDS.get(r['verdict'], r['verdict'])}." if "mine" in r else "too few like cases of that answer to place it.")
             similar = (f"Similar spots ({c['scenario'][0].lower() + c['scenario'][1:]}), {ACCT_H} s on, from the same position, the change in {us}'s win chance (points) with each answer {SPLIT_READS[0]} s in: {parts}: {verdict}.{mine}")
+    # the same in R-962's form at his time for the answer to a split (60 s, R-984): the answer's result in its parts, the usual for the same answer in
+    # like spots, the best other answer (`usual_sentence`; `usual`: its facts and time, `usual_facts`). Beside `similar`, which the page reads by name
+    # and which stays at 180 s until the Report lane takes this line in its place
+    usual_line = usual_rec = None
+    if usual is not None:
+        f_, his = usual
+        usual_line = f"Like spots ({c['scenario'][0].lower() + c['scenario'][1:]}): " + usual_sentence(f_)
+        usual_rec = {"his_time": his, "read_s": f_.get("read_s"), "window": f_.get("window"), "own": f_.get("own"), "calls": f_.get("calls"), "verdict": f_.get("verdict")}
     t_ = (tested or {}).get(c["scenario"]) if sim["compared"] and not sim["unusual"] else None
     test_line = None
     if t_ is not None:
@@ -4886,13 +6062,17 @@ def split_account(c, p, a, s_, i, K, M, B, D, tested=None):
         else:
             test_line = (f"On unseen matches, for {c['scenario'][0].lower() + c['scenario'][1:]}: teams whose answer matched clear advice against those whose answer did not, {t_['v']['effect']:+.1f} win points "
                          f"({t_['v']['range'][0]:+.1f} to {t_['v']['range'][1]:+.1f}); " + ("the similar spots hold as advice." if t_["holds"] else "no gain shown, so the similar spots are a reading, not advice."))
+    # his word (2 December 2026): the test comes off the card and is said once at the report's foot for each kind of moment, in plain words. `foot`
+    # is that sentence, the last of `lines`, the same for every split of its size (the page prints one a kind; `tested` stays, the figures behind it)
+    kind_ = c["scenario"][0].upper() + c["scenario"][1:] if c.get("scenario") else None
+    foot = None if t_ is None else (f"{kind_}: checked on matches the engine had not seen: holds as advice." if t_.get("holds") else f"{kind_}: not proven on unseen matches: a description, not advice.")
     return {"id": c["id"], "kind": "split", "rid": c["rid"], "t": told, "t1": s["end"], "team": us, "by": them, "sid": c["sid"],
-           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "trade": trade, "followed": followed, "price": price or None, "similar": similar, "tested": test_line},
+           "lines": {"head": head.split("  ", 1)[-1], "spot": spot, "answer": answer, "split": split, "trade": trade, "followed": followed, "price": price or None, "similar": similar, "usual": usual_line, "tested": test_line, "foot": foot},
            "chance": ch, "moved": moved, "hard": {H: {k: af[H][k] for k in ("deaths", "npcs", "boosts", "lead_change", "ended")} for H in HORIZONS},
            "size": len(who) or s["size"], "players": who, "answer": {str(r_): list(_split_answer(s, r_)) for r_ in SPLIT_READS}, "defenders": list(names),
            "took": {"pit_npcs": pitn, "npcs": dict(npcs), "lord_damage": round(lord)}, "split_deaths": len(sd), "defender_deaths": len(dd), "lasted": s["end"] - told,
            "in_window": {"pit_npcs": c["pit"][int(ACCT_H)], "npcs": c["any_npc"][int(ACCT_H)], "lord_damage": round(c["lord"][int(ACCT_H)]), "split_deaths": c["split_dies"][int(ACCT_H)], "defender_deaths": c["defender_dies"][int(ACCT_H)]},      # the same, inside the 180 s the chance is read over
-           "held": {"players": held, "s": held_s}, "trade": tr, "similar": sim, "tested": None if t_ is None else {"verdict": (t_.get("v") or {}).get("verdict", "too few to call"), "holds": bool(t_.get("holds"))}}
+           "held": {"players": held, "s": held_s}, "trade": tr, "similar": sim, "usual": usual_rec, "tested": None if t_ is None else {"verdict": (t_.get("v") or {}).get("verdict", "too few to call"), "holds": bool(t_.get("holds"))}}
 
 
 def split_accounts(D, M, B, test=True):
@@ -4918,10 +6098,23 @@ def split_accounts(D, M, B, test=True):
             t_["holds"] = "v" in t_ and t_["v"]["verdict"] == "better" and ("pre" not in t_ or t_["pre"]["verdict"] == "no clear difference")
             tested[name] = t_
     at = {(name, c["id"]): i for name, s_ in S.items() for i, c in enumerate(s_.C)}
+    runs = collections.defaultdict(set)                        # {(match, team): (set-off, end, runner)} of every flag run a flag play tells, to name the runner of a run under way
+    for p in D["plays"]:
+        k = p.get("clock") if p["play"] == "flag" else None
+        if not k: continue
+        foe = next(t for t in M[p["rid"]]["teams"] if t != p["team"]) if p["rid"] in M else None
+        if foe and k.get("their_off") is not None and k.get("their_end") is not None: runs[(p["rid"], foe)].add((k["their_off"], k["their_end"], (p.get("their_runner") or {}).get("role")))
+        if k.get("our_off") is not None and k.get("our_end") is not None: runs[(p["rid"], p["team"])].add((k["our_off"], k["our_end"], (p.get("our_runner") or {}).get("role")))
+    runs = {k: sorted(v, key=lambda x: (x[0], x[1], x[2] or "")) for k, v in runs.items()}
+    defs = collections.defaultdict(list)                       # {(match, split): (from, to, who)} of the defending team's plays of each split, to name its defenders
+    for p in D["plays"]:
+        if p["play"] == "split" and p["side"] == "defender" and p.get("who"): defs[(p["rid"], p["split"]["id"])].append((p["t0"], p["t1"], list(p["who"])))
     out = collections.defaultdict(list)
+    Xu = {"M": M, "split": [c for c in C if c["scenario"]]}      # the split family as `usual_lines` reads it: the usual result of an answer at his time
     for c in sorted(C, key=lambda c: (c["rid"], c["t"], c["sid"])):
         s_ = S.get(c["scenario"])
-        out[c["rid"]].append(split_account(c, play[c["id"]], first.get((c["rid"], c["sid"])), s_, at.get((c["scenario"], c["id"])) if s_ is not None else None, K, M, B, D, tested if test else None))
+        out[c["rid"]].append(split_account(c, play[c["id"]], first.get((c["rid"], c["sid"])), s_, at.get((c["scenario"], c["id"])) if s_ is not None else None, K, M, B, D, tested if test else None, runs, sorted(defs.get((c["rid"], c["sid"]), ())),
+                                           usual_facts(Xu, "split", c) if c["scenario"] else None))
     return out, skipped, {"K": K, "scenarios": {k: len(v) for k, v in by_s.items()}, "tested": {k: {x: t_[x] for x in ("rows", "matched", "advice", "v", "pre", "holds", "verdict") if x in t_} for k, t_ in tested.items()}}
 
 
@@ -4938,7 +6131,7 @@ def push_account(c, p, q, M, B, D):
     mor = af["90"]["morale"]
     spot = (f"The spot, for {us} (the team that pushes): {_hold_words(st['stand'], us, them)}" + ("" if st["boost_in"] is None else f", boost in {st['boost_in']:.0f} s")
             + f"; main fight {us} {st['main'][0]} v {them} {st['main'][1]} ({_up_words(st['main'][0], st['main'][1], us, them)}); morale (the eight summed) {us} {_morale_words(mor[0][0])}, {them} {_morale_words(mor[1][0])}; "
-            f"{_flag_words(st['flag_lead'], us, them)}; base res in {st['res_in']:.0f} s; {us}'s chance of winning {ch['before']:.0f}%{_began_words(None if ch['at_0'] is None else ch['at_0'] / 100)}.")
+            f"{_flag_words(st['flag_lead'], us, them)}; {us}'s chance of winning {ch['before']:.0f}%{_began_words(None if ch['at_0'] is None else ch['at_0'] / 100)}.")      # no base res clock on a push (his word, 2 December 2026)
     if c["flag_in"]:
         late = "" if b.get("arrival_s") is None or not b.get("usual_s") else f", {b['arrival_s']} s from when it was taken out against the hall's usual {b['usual_s']} s ({b['against_usual']:.2f} times the usual run)"
         flag = f"The flag: {them}'s flag gets in at {cl(p['t1'])}{late}"
@@ -4976,9 +6169,13 @@ def opening_account(c, c2, p, p2, M, B, D):
     no card is built on a call of the opening until its readings hold. `c`, `p`: the first team's case and play; `c2`, `p2`: the other's."""
     us, them = p["team"], p2["team"]
     st, af, lt = p["at_told"]["state"], p["at_told"]["after"], p["open"]["later"]
-    recs = {"180": af["180"], "300": lt["300"], "480": lt["480"]}
+    recs = {"60": af["60"], "180": af["180"], "300": lt["300"], "480": lt["480"]}
     ch, moved = _acct_price(D, M, B, c["rid"], us, st, af["90"], recs, c["p0"], c["v"], None)
-    head = f"{cl(p['t0'])}  {p['opening']}."
+    # the engine's one description (R-520), with two of his words on MBP v Crew (2 December 2026) applied to what is said here: a player back for the
+    # next flag "waits back", not "at the flag spawn"; and the second team's first cap is not said ("Crew caps over it at 9:05": its opening flag
+    # is over when it is returned, which its own sentence says). The description itself is the Reading lane's (story.py, jobs.py)
+    told = re.sub(r"; [^;.]*? caps over it at \d+:\d\d$", "", p["opening"].replace(" waits back at the flag spawn for the next flag", " waits back for the next flag"))
+    head = f"{cl(p['t0'])}  {told}."
     def stood(H, word):
         r = recs[H]
         if r["ended"]: return f"By {word} the match is over."
@@ -4987,6 +6184,7 @@ def opening_account(c, c2, p, p2, M, B, D):
                 f"boosts {us} {r['boosts'][0]}, {them} {r['boosts'][1]}.")
     then = "What stood after it. " + " ".join(stood(H, w) for H, w in OPEN_AT)
     steps = ", ".join(f"{ch['after'][H]:.0f}% at {w} ({moved[H]['points']:+.1f})" for H, w in OPEN_AT if H in ch["after"])
+    # the record also holds the chance at 1:00 (`chance.after["60"]`, `moved["60"]`), for the page's line of 2 December 2026 (his word: the chance at 1 minute)
     odds = f"{us}'s chance of winning: {ch['before']:.0f}% at 0:00 (the two teams' strength and the flag lead the hall gives at the gates), {steps}; each change is from 0:00. {them}'s chance is the rest of 100."
     price = _price_words(us, moved["300"], ch["before"], "the first five minutes") if "300" in moved else ""
     if price and not moved["300"]["ended"]: price = price.replace("The price of a position moved", "From 0:00 to 5:00 the price of a position moved", 1).replace("The price of a position (", "From 0:00 to 5:00 the price of a position (", 1).replace("The price of a position hardly", "From 0:00 to 5:00 the price of a position hardly", 1)
@@ -5072,7 +6270,7 @@ def accounts_report(path, which="f1", out_json=None):
     D, M = load(path); B, P = prices(D, M)
     A, about = accounts(D, M, B)
     res = {"about": "The accounts of a split and its answer, of the opening and of a push on a flagger (cases.py accounts; docs/PLAN.md round 1), and how far the stand-in moved on them (R-904). "
-                    "`games`: the accounts of the games printed. A reading of what happened, priced by the stand-in; the similar spots of a split are a reading, not advice.",
+                    "`games`: the accounts of the games printed. A reading of what happened, priced by the win model (the stand-in where the run asked for it by name, or for a match with no held-out reading); the similar spots of a split are a reading, not advice.",
            "set": which, "accounts": {k: sum(1 for v in A.values() for r in v if r["kind"] == k) for k in ("opening", "split", "push flagger")}, **about, "moved": {}, "games": {}}
     lines = []
     pr = lambda x="": (lines.append(x), print(x))
@@ -5082,7 +6280,7 @@ def accounts_report(path, which="f1", out_json=None):
     n = res["accounts"]
     pr(f"1. The accounts, on {len(M)} matches: {n['opening']} openings, {n['split']} splits and {n['push flagger']} pushes on a flagger"
        + "".join(f"; {kind} set aside, {k}: {v}" for kind, sk in about["set aside"].items() for k, v in sk.items()))
-    pr("   What happened and what followed, with the chance of winning before and after by the price of a position (the stand-in). A split's similar spots are a reading, not advice, until the test on")
+    pr("   What happened and what followed, with the chance of winning before and after by the price of a position (the win model's held-out chance, R-981; the stand-in where a run asks for it by name). A split's similar spots are a reading, not advice, until the test on")
     pr("   unseen matches shows a gain for its size of split. Times are match time; the first is the second to go to.")
     for name, t_ in about["like spots"]["tested"].items():
         pr(f"   {name} ({about['like spots']['scenarios'][name]} cases), on unseen matches: " + (f"{t_['v']['effect']:+.1f} win points ({t_['v']['range'][0]:+.1f} to {t_['v']['range'][1]:+.1f}), {t_['v']['verdict']}"
@@ -5196,7 +6394,7 @@ def winchance(path, out_json=None):
     role, his team's chance before, after, the change]]}. A reading of the position, not advice."""
     import bisect
     D, M = load(path); B, P = prices(D, M)
-    out, n_d, cost, starts = {}, 0, [], []
+    out, n_d, cost, starts, n_model = {}, 0, [], [], 0
     for rid, fc in D["flag_cost"].items():
         S = fc.get("series")
         if S is None: raise ValueError("the plays file carries no position series: run moments.py all again on this engine (R-460)")
@@ -5208,13 +6406,20 @@ def winchance(path, out_json=None):
             lord = (r[8] - r[9]) if r[8] is not None and r[9] is not None else 0.0
             aggr = (r[10] - r[11]) if r[10] is not None and r[11] is not None else 0.0
             return [gap, r[1], (r[2] + dp_shift[0]) - (r[3] + dp_shift[1]), r[4] - r[5], r[7] - r[6], lord, aggr]
-        ser = [[r[0], None if x_of(r) is None else round(100 * chance(beta, x_of(r)), 1)] for r in S["rows"]]
+        by_model = SERIES is not None and rid in SERIES           # the line is the win model's where it has the match (R-981); a death's own price below stays the stand-in's
+        other = next(t for t in m["teams"] if t != S["team"])
+        if by_model: ser = [[r[0], round(100 * _model_at(rid, S["team"], r[0]), 1)] for r in S["rows"]]
+        else: ser = [[r[0], None if x_of(r) is None else round(100 * chance(beta, x_of(r)), 1)] for r in S["rows"]]
+        n_model += by_model
         secs = [r[0] for r in S["rows"]]
-        dl = []
+        dl, dm = [], []
         for td, k, role, m0, m1 in S["deaths"]:
             r = S["rows"][max(0, bisect.bisect_right(secs, td) - 1)]
             x0 = x_of(r)
-            team = S["team"] if k == 1 else next(t for t in m["teams"] if t != S["team"])
+            team = S["team"] if k == 1 else other
+            if by_model:                                        # what the win model read 20 s on from the death (Time Y, R-985): the whole position's change, not the death's alone
+                q0 = 100 * _model_at(rid, team, td); q1 = 100 * (float(m["winner"] == team) if m["length_s"] is not None and td + DEATH_Y >= m["length_s"] else _model_at(rid, team, td + DEATH_Y))
+                dm.append([td, team, role, round(q0, 1), round(q1, 1), round(q1 - q0, 1)])
             if x0 is None: dl.append([td, team, role, None, None, None]); continue
             add = -min(15, 60 + min(m0, 0))                     # what the death adds to his death penalty by the game's rule: 15%, to a floor of 60% (the replay writes the new figure up to several seconds late on one death in eight, so it is not read from there)
             x1 = x_of(r, (add, 0) if k == 1 else (0, add))
@@ -5222,9 +6427,12 @@ def winchance(path, out_json=None):
             if k == 2: p0, p1 = 1 - p0, 1 - p1                 # his own team's chance
             dl.append([td, team, role, round(100 * p0, 1), round(100 * p1, 1), round(100 * (p1 - p0), 1)])
             n_d += 1; cost.append(100 * (p1 - p0))
-        out[rid] = {"team": S["team"], "start": ser[0][1] if ser else None, "series": ser, "deaths": dl}
+        out[rid] = {"team": S["team"], "price": "win model" if by_model else "stand-in", "start": ser[0][1] if ser else None, "series": ser, "deaths": dl}
+        if by_model: out[rid]["deaths_model"] = dm
         if ser and ser[0][1] is not None: starts.append(ser[0][1])
     print(f"The win chance over the match (the price of a result, fitted without the match's group; a reading, not advice): {len(out)} matches, {sum(len(v['series']) for v in out.values()):,} positions, {n_d:,} deaths priced.")
+    print(f"   The line is the win model's held-out chance in {n_model} matches (`price`), the stand-in's in {len(out) - n_model}. A death's own price (`deaths`) is the stand-in's either way: a position"
+          f" that never happened; `deaths_model` is what the win model read from the death's second to {DEATH_Y} s on (R-985), everything that happened in them.")
     if starts: print(f"   At 0:00, for the first team named: middle {float(np.median(starts)):.0f}%, from {min(starts):.0f}% to {max(starts):.0f}% (the strength gap alone, with the flag lead the hall gives at the gates).")
     if cost: print(f"   A death moves its team's chance by {float(np.mean(cost)):+.1f} points on average (middle {float(np.median(cost)):+.1f}; nine in ten between {float(np.percentile(cost, 5)):+.1f} and {float(np.percentile(cost, 95)):+.1f}).")
     blank = sum(1 for v in out.values() for s_ in v["series"] if s_[1] is None)
@@ -5244,11 +6452,22 @@ if __name__ == "__main__":
         series = None
         if "--series" in a: i = a.index("--series"); series = a[i + 1]; del a[i:i + 2]
         if how == "model": use_model_prices(series)
+        else: use_stand_in()
+    elif "--series" in a: i = a.index("--series"); use_model_prices(a[i + 1]); del a[i:i + 2]
     if len(a) == 2 and a[0] == "winmodel-series": winmodel_series(a[1])
     elif len(a) >= 2 and a[0] == "winchance": winchance(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "test": report(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 4 and a[0] == "case": case(a[1], a[2], a[3])
     elif len(a) >= 2 and a[0] == "cards": cards(a[1], a[2] if len(a) > 2 and not a[2].startswith("--") else "f1", a[a.index("--json") + 1] if "--json" in a else None, a[a.index("--site") + 1] if "--site" in a else None)
+    elif len(a) >= 2 and a[0] == "times": times(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "timey": timey(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "exchange": exchange(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 3 and a[0] == "usual": usual(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)] if x != "--quiet"] or ["f1"], a[a.index("--json") + 1] if "--json" in a else None, "--quiet" in a)
+    elif len(a) >= 2 and a[0] == "res-clock": clock_report(a[1], [x for x in a[2:a.index("--json") if "--json" in a else len(a)] if not x.startswith("--")], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "gate": gate(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "level": level(a[1], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 4 and a[0] == "example": example(a[1], a[2], [x for x in a[3:a.index("--json") if "--json" in a else len(a)]], a[a.index("--json") + 1] if "--json" in a else None)
+    elif len(a) >= 2 and a[0] == "timex": timex(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "ladder": ladder(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "numbers": numbers(a[1], a[a.index("--json") + 1] if "--json" in a else None)
     elif len(a) >= 2 and a[0] == "main-fight": main_fight(a[1], a[a.index("--json") + 1] if "--json" in a else None)
