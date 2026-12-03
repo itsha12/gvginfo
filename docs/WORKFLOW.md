@@ -43,6 +43,9 @@ that keeps failing Fable's review goes back to a Fable builder.
 - **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
   asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
 - **The review gate gets results, not summaries:** the output on the test moments and on a sample of fresh ones.
+- **Spares (his word, 3 December).** Spare sessions are named by kind, not lane: a bunch of "Opus Builder (spare)",
+  a few "Fable Analysis (spare)" and a couple of "Fable Builder (spare)", each in its own worktree with the remote
+  tools off, started at the desktop; a spare is renamed for its job when briefed.
 - **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). When one
   grows large, the coordinator moves to a fresh one, which reads the direction note.
 - **Relaying to him.** The coordinator gives him Fable's own words: its message or answer in full (or the file it
