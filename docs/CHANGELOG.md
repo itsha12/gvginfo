@@ -4,7 +4,7 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 
 ## 2026-12-04 (Opus builder: his answers filed as rulings, documents only)
 - R-1001 to R-1007: his seven answers of 3 December to Fable's fresh look at the price (the chance is what teams usually get; the price ties a change to the play that caused it, stacked plays each their share; coverage defined; "about the same" with the range behind a click; the roll dropped, its draft kept, amending R-998; no new matches for now; he marks rankings, `docs/fable/rankings-1.md`).
-- R-1008 to R-1011: his answers of 4 December to the price call's questions 1, 2 and 4 (a better call named only where the data is clear, amending R-990 and R-982's point 5; a healed spike is no movement, coverage on the steady price, amending R-948; the push on the Lord before 28:00 first) and his go for jobs 1 to 3 and the seven speed changes. Question 3 is not filed: it is back with Fable.
+- R-1008 to R-1011: his answers of 4 December to the price call's questions 1, 2 and 4 (a better call named only where the data is clear, amending R-990 and R-982's point 5; a healed spike is no movement, coverage on the steady price, amending R-948; the push on the Lord before 28:00 first) and his go for jobs 1 to 3 and the seven speed changes. Question 3 followed the same day: R-1012, the late step at a base res accepted and said in a clause, looked at again when jobs 2 and 3 report.
 - DEFINITIONS: what the price is, the decision line, the ledger and coverage replaced; R-948, R-982, R-990 and R-998 marked where they stand. HANDOFF: the next ruling and Open for Denning only.
 
 ## 2026-12-03, afternoon (Opus, coordinator; a one-time exception at his word: Opus ran round 2's checkpoint, not Fable)

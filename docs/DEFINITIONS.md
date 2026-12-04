@@ -579,7 +579,8 @@ energy, degen, execution; the last section says where every ruling no other page
 - What the price is (R-1001, R-1002): the chance of winning is what teams usually get from the position, not what
   best play could still get, so it falls when a Lord is threatened with help far away and the fall is charged to the
   decision; "unsure" may be said for a play most teams would not make. A change in the chance is tied to the play that
-  caused it, and plays stacked in the same seconds each get their share.
+  caused it, and plays stacked in the same seconds each get their share. Where it steps late at a base res (the dead
+  counted until they stand), the report says so in a clause and the win model is not mended for it now (R-1012).
 - The price of a position: the win model's wide set, read mirrored, with no blend (R-981, "Go with wide"; it takes the
   stand-in's place once the switch has landed: the fit of record on a Train batch, the plays compared first). The fit of record lands with round 2 at its checkpoint, not before; until then the reports and Sentences use the wide set's held-out series of run 46888539663, mirrored (`winmodel-series`), and no play is built from it (R-983). Until the
   review had been shown to him the stand-in's was the one used and reported (R-904, R-946). The strength gap sets the
