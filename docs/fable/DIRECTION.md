@@ -19,7 +19,7 @@ No proposal reaches him until it has been checked against four things, and it sa
 4. the engine as it is today (the code and `docs/ENGINE_NOTES.md`), including what already does the job.
 Fable Analysis works from his exact words, not a summary, and reasons about the project as a whole: before a step is
 specified, ask which of his three needs it serves and how he would know it had.
-**Flag proposals are paused** until the cold read of questions A to G and the builder's count are in.
+**The flag proposal is with him:** how the report tells each team's flag through the match, with four questions (HANDOFF, "Open for Denning"). Nothing on the flag is built until he answers. Whether a flag call was the better one is not part of that proposal: it is found by the hypotheses (R-1038, below).
 
 ## How the better call is found (R-1038, R-1032)
 - **What was tried and is closed.** Setting teams who made one call beside teams who made the other in like spots does
