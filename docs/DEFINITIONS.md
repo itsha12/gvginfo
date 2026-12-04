@@ -105,6 +105,8 @@ energy, degen, execution; the last section says where every ruling no other page
   is every player who is not a healer (`phases.healer`), Ritualists left out of both sides for now (R-1036). "The 8
   monk" is the slot-8 player only when he is a backline monk by his bar (`common.monk_kind`, R-698): Claude's choice
   (Fable Analysis 11), not a ruling.
+  A flag taken by the team's usual flagger is running on a damage when that flagger is a damage dealer by R-1036
+  (a Mes/A, say) (R-1037).
 
 ## Flags
 - A team cannot capture its flag while it holds the stand: it waits for the other team to cap. A flag at the stand
