@@ -44,6 +44,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
   min, moves nothing, no fit), or wait for round 3's checkpoint (recommended: the trial now, so a fault is not found at
   the checkpoint). Change 6 (the ten fits on ten machines) waits.
+- **The choice check read by Fable Analysis 3 (2026-12-04; `docs/fable/price-m8-read.md` section 3):** their boost 30 s
+  away passes; its line waits on two quick checks (B3). **Two questions for him:** (1) a runner alive but in the fight:
+  could he have run? (a) yes, as R-1014 stands, the line saying he was in the fight (recommended), (b) no, "could not
+  run", (c) a finer state he names; moments hdm v One 10:34, Book v Apes 11:58 (links in the read). (2) when is the
+  call to contest a boost made? (a) leave it at 30 s now, with "the last second to set off" noted for a later round
+  behind the push on the Lord (recommended), (b) build it.
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
