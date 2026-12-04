@@ -131,5 +131,6 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
   the run's tables kept in the artifact (a moment's inputs cannot be read without them).
 
 ## Cautions
+- `moments.py all` (run_all: 4 workers, max_tasks_per_child=4) hangs after 16 matches on Windows / Python 3.12 (retired workers not replaced); rerun in rounds with a timeout (it resumes from its parts) until the Reading lane fixes it (B5, 2026-12-04).
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's
   files (R-900). Fetch before every push. Say how many plays a fault's fix would move.
