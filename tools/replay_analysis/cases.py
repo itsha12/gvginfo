@@ -198,6 +198,17 @@ PRICED_BY = collections.Counter()                # how each case of the run was 
 BEFORE_S = 60                                    # `jobs.FLAG_BEFORE_S`: the position read again this long before a decision
 
 
+PARTS_TOL = 0.06                                 # the parts must give back the stored chance within this many points at every reading (job 1's test)
+PARTS_ABOUT = ("The price's parts by cause (job 1 of the price call, docs/fable/price-call-1.md; model.price_parts): for each match, each team and each "
+               "reading, seven numbers in the win model's raw log odds that add up to the team's log odds before calibration; summed, calibrated by "
+               "minute and mirrored they give back `matches` within parts_check.tolerance_points (checked at every reading). A team's part less the other "
+               "team's, halved, is that cause's share of the mirrored log odds. The inputs in each group are listed in part_inputs (measurement 6). A pair "
+               "of inputs: each 5 s change goes to the group of the input that changed, half each if both did; its level at 0:00 goes to the group "
+               "part_inputs names for it (the starting owner sets only a part's level, never a step's share). The level of the clock and strength part "
+               "includes the model's intercept (a constant, the same for both teams, never moving a step): it is not strength alone. The calibration's "
+               "change with the minute is applied after the parts and is in none of them.")
+
+
 def winmodel_series(out):
     """`cases.py winmodel-series <out.json.gz>`: the held-out win chance of every trained match, both teams, every 5 s, calibrated by minute as the engine
     shows it (WPModel.explain: the model fitted without the match's group, then model.calibrated). The raw chances come from the one pass
@@ -206,21 +217,34 @@ def winmodel_series(out):
     from integrity import usable
     ids = usable([m for b in MD.batches() for m in b["matches"]])
     raw_all = MD.raw_series(ids)
-    res, rows = {}, 0
+    res, parts, rows, worst = {}, {}, 0, 0.0
     for rid in ids:
-        by = collections.defaultdict(dict)
-        for team, (ts, mins, raw) in raw_all.pop(rid).items():
+        by, pz = collections.defaultdict(dict), {}
+        for team, (ts, mins, raw, P) in raw_all.pop(rid).items():
             for t, minute, p in zip(ts.tolist(), mins.tolist(), raw.tolist()):
                 by[team][t] = round(float(MD.calibrated(float(p), minute)), 2)
+            if len(P) != len(by[team]): raise ValueError(f"{rid}: {team}'s parts are {len(P)} readings, its series {len(by[team])} (R-460)")
+            pz[team] = (np.round(P, 4), mins.tolist())
         res[rid] = {}
         for team, S in by.items():
             if sorted(S) != list(range(0, SERIES_STEP * len(S), SERIES_STEP)): raise ValueError(f"{rid}: the win model's table is not one row every {SERIES_STEP} s (R-460)")
             res[rid][team] = [S[t] for t in sorted(S)]; rows += len(S)
         res[rid] = _mirror(rid, res[rid])
+        # the parts give back the price: summed, calibrated and mirrored, within PARTS_TOL points at every reading, or the run stops (R-460)
+        back = _mirror(rid, {tm: [round(float(MD.calibrated(float(100 * MD.sig(float(z))), mi)), 2) for z, mi in zip(P.sum(axis=1), m_)] for tm, (P, m_) in pz.items()})
+        for tm in res[rid]:
+            d = max(abs(a - b) for a, b in zip(back[tm], res[rid][tm])); worst = max(worst, d)
+            if d > PARTS_TOL:
+                k = max(range(len(back[tm])), key=lambda i: abs(back[tm][i] - res[rid][tm][i]))
+                raise ValueError(f"{rid}: the price's parts give back {back[tm][k]} for {tm} at {k * SERIES_STEP} s, the series {res[rid][tm][k]} (R-460)")
+        parts[rid] = {tm: {g: [float(x) for x in P[:, j]] for j, g in enumerate(MD.PART_NAMES)} for tm, (P, _) in pz.items()}
+    print(f"the price's parts give back the series within {worst:.3f} points at every reading (allowed {PARTS_TOL})")
     with gzip.open(out, "wt") as fh:
         json.dump({"about": "The win model's held-out chance of winning (%, calibrated by minute, then mirrored: the two teams add to 100) for every trained match, each team, every 5 s from 0:00: cases.py winmodel-series. "
                    "Read by `cases.py <report> --prices model`. An artifact of the Train batch workflow, not kept in the repository.", "step": SERIES_STEP,
-                   "trained": len(ids), "fit_key": cache.fit_key("wp"), "calibration": MD.calib_key(), "matches": res}, fh, separators=(",", ":"))
+                   "trained": len(ids), "fit_key": cache.fit_key("wp"), "calibration": MD.calib_key(), "matches": res,
+                   "parts_about": PARTS_ABOUT, "part_groups": {g: MD.PART_LABELS[g] for g in MD.PART_NAMES}, "part_inputs": MD.PARTS,
+                   "parts_check": {"tolerance_points": PARTS_TOL, "worst_points": round(worst, 4)}, "parts": parts}, fh, separators=(",", ":"))
     print(f"the win model's held-out chance every {SERIES_STEP} s: {len(res)} matches, {rows:,} readings: {out}")
     return res
 
