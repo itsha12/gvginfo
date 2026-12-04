@@ -43,6 +43,24 @@ that keeps failing Fable's review goes back to a Fable builder.
   starts a Fable builder for that step only.
 - **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
   asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
+- **Hypotheses (R-1039).** One Opus builder leads: it drafts and runs each test of his hypotheses (R-1038) from the
+  checklist below. Fable Analysis turns an unclear reason of his into a hypothesis, reads each batch of results (about
+  every five, always before he sees them), and decides what becomes an engine reading; nothing changes the engine
+  without that read. The checklist every hypothesis test carries:
+  - Count first: can each part be read (name the reading), how many cases a side, in how many matches.
+  - Stop and ask on any word of his that the engine has no reading for ("damage", "8 monk", "answered the split").
+  - The direct result first (a kill, deaths, the flag in, the runner dying). Win chance second.
+  - The fair comparison is the other choice in the same spot, not the average run or the average fight.
+  - Hold the fight alike (the deaths model's fight state in thirds, players alive each side, the minute); say what
+    the gap was before and after.
+  - Inside one match where the data allows: the same team making both choices.
+  - No-information run: the label shuffled inside the held cells.
+  - Windows counted from the same moment on both sides; one event counted once; cases with under 90 s of the match
+    left kept apart.
+  - Definitions fixed before the data is looked at; no cut-off tried until one passes.
+  - Ten random cases a side with link and time, and every case where there are few. Read them.
+  - Four verdicts only: holds, leans, no difference, too few.
+  - Say plainly where selection limits it: teams chose what they did.
 - **The review gate gets results, not summaries:** the output on the test moments and on a sample of fresh ones.
 - **The daily back-ups (his word, 3 December).** When he asks for them: two backup co-ordinators, each with nested
   spares of its own: 2 Fable Analysis, 2 Fable Builders, 5 Opus Builders. None on the live coordinator (he starts a
