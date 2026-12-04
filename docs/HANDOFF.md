@@ -44,12 +44,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
   min, moves nothing, no fit), or wait for round 3's checkpoint (recommended: the trial now, so a fault is not found at
   the checkpoint). Change 6 (the ten fits on ten machines) waits.
-- **The flag decision as a stretch (Fable Analysis 3, 2026-12-04; `docs/fable/price-answers-read.md` 1.5):** his four
-  answers are filed (R-1015 to R-1018). New question: is the real flag decision the stretch from their cap to the last
-  second the run still fits, the runner kept in to try for a kill and then sent or not? (a) nothing more, (b) on the list
-  of the round after next (recommended), (c) in the next round. Asked of him too: when the stretch begins (their cap, or
-  once the own flag is home), who goes (the runner, or whoever is free), what a run that costs too much looks like on the
-  map. Moment: One v DMG, One at 15:38, https://gvg.report/report/00331085-84e0-5a8b-ac23-4077dac58c02#map.
+- **The flag decision as a stretch: answered, filed R-1019 to R-1022** (`docs/fable/price-answers-read-2.md`): one flag
+  record per boost clock, on the round after next's list; nothing waits on him now. Queued for an Opus builder, read-only,
+  not urgent: Part 3's count of boost clocks by his patterns. On that round's list Fable will ask him: when a team keeps
+  everybody at the stand, what would tell him the wait paid?
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
@@ -60,7 +58,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); his to overrule: "Decided by Claude".
 
-## State (2026-12-03; rulings to R-1018, SO THE NEXT RULING IS R-1019)
+## State (2026-12-03; rulings to R-1022, SO THE NEXT RULING IS R-1023)
 - **Round 2's checkpoint, cut down (R-998 to R-1000; Opus ran it, a one-time exception):** lanes merged on `round2`, trial 47197235776 held every gate (323 Classic rows, the two RACK rows among them; 15 truths); merged into main; the Train batch 47206431538 (add_batch no, 71 min, success; batch 18) is the fit of record with R-999's two inputs: held-out log loss 0.347 (batch 17 0.393; strength alone 0.483), a certain boost the third input by weight; 323 Classic rows, 15 truths, digest the same; families 13 better, 33 no clear difference, 10 worse, 4 too few. For Fable (not broken): the report's line "Priced by the stand-in ... (R-904)" is stale, the families' files say `priced_by` the win model (learning.py's wording); the series step took 12 min of prepare's 30 (`cases.winmodel_series` loads a fold's model per match and keeps every table, `match_table(keep=True)`). Reading's steps 7, 8, 10 with 9, 6, 11 and the res and Lord-kill blind spots are now the roll round's (R-998). The lines below are the state before it.
 - **The price's blind spots (R-996, R-997; notes 45 "The sixth run"):** run 46977256024 read (six candidates on `round2-reading` 58b5bfdf, each against the wide set). **Kept, for his word:** a certain boost counted in morale's place (clear gain whole and before a boost; RACK v OG falls at 6:40, when the boost is certain, not at 6:57) and the numbers after the res for the last two minutes alone (+0.0135, clear). **Not mended:** the res (Book v Fun still 96% 5 s before three enemies come back) and a Lord kill under way (One v Team, Dz v hook unchanged; his position point, R-997, is not answered by this build). Next build, not started: the state itself as one input ("this Lord dies before help comes"; the numbers after the res in players alive's place near the res). Nothing switched, nothing fitted of record.
 - **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play

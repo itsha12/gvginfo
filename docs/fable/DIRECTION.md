@@ -2,7 +2,7 @@
 
 State: 4 December 2026, late. The price is settled (`docs/fable/price-call-1.md`). The verdict test, the choice check and the
 ledger are read (`price-m7-read.md`, `price-m8-read.md` with `price-m8-read-2.md`, `price-m9-read.md`, all in `docs/fable/`).
-His answers to all of them are in (`docs/fable/price-answers-read.md`; rulings R-1001 to R-1018). The next round holds two new
+His answers to all of them are in (`docs/fable/price-answers-read.md` and `price-answers-read-2.md`; rulings R-1001 to R-1022). The next round holds two new
 plays: the push on the Lord and the even fight.
 
 ## What the engine must do (his three needs, paraphrased)
@@ -78,12 +78,16 @@ plays: the push on the Lord and the even fight.
 - Building a reading of a snared or pressed runner: nothing in a line depends on it.
 
 ## What waits
-- **His answer on the boost-clock stretch** (`price-answers-read.md`, 1.5): from their cap to the last second the run fits,
-  the runner kept in to try for a kill, then sent or not. Recommended for the round after next. Three things asked: when it
-  begins, who goes, what a run that costs too much looks like.
+- **The flag record, the round after next** (R-1019; `price-answers-read-2.md`): one record for each boost clock, told as
+  facts (where the flag was, how long nobody was on it, who went, what the wait got, what the boost would give, what else
+  was running on the team, how it ended). No new fixed-moment kind. A call judged only at the last second anybody could
+  still have made the run. A flag decision is tied to no one moment and no one player (R-1020, R-1021); a run that costs
+  too much is a play already named on that team (R-1022). A read-only count is asked of an Opus builder first (Part 3).
+- **Whether the opening tells his three flag decisions** (flag brought up or left back, a player left back for the second
+  run, cap first): not checked. Check it when Reading's step 9 is specified.
 - **The findings page after every batch that adds matches:** each finding marked held, faded or turned.
 - For the next fit of record, whenever it comes, each judged by the ruler: an undefended split (5 too kind); a runner on his
-  way home for his own flag (finding 6).
+  way home for his own flag (finding 6; it may instead be a team keeping eight at the stand to try for a kill, see the count).
 - R-1012's three standing triggers: his marking finds the curve not believable at a res; a new fit of record for another
   reason; the push on the Lord built and moments like Book v Fun 1:55 still not named.
 - "Flag and morale with no play" (5.1% of swing points): the ten largest are in `price-m9-ledger.md`, not yet read.

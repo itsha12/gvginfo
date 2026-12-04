@@ -534,6 +534,17 @@ against general principles rather than past games. Match-by-match evidence lives
 - `F57` **Denning:** There is no one moment at which a team decides to contest a boost. It may keep its runner in the
   fight for a while (a minute, say) to try for a kill, and run only if that fails. 30 s before the boost is too late:
   from an 8v8 at the stand no player in any hall can leave, take the flag from the spawn and be back in time.
+- `F58` **Denning:** A flag decision is not tied to one moment. Besides the opening's (bring the flag up or leave it back,
+  leave a player back for the second run, cap first): a double run before your own cap when they cap first, or at any
+  point (about to cap, their flag on its way); holding the flag in hand about 1:55 and then sending no one for another
+  minute, about three minutes with eight at the stand; both cap, try to kill for a minute, then send someone with about
+  60 s to their boost.
+- `F59` **Denning:** Who runs follows no rule. The flagger usually does, but sometimes a frontliner (to get the flag in
+  more easily), another player to double run, or a player coming back from a split or the base res.
+- `F60` **Denning:** A run costs too much mostly through positioning and NPCs: a main team down players, heavily
+  death-penalised and stuck in its base dies running through their team; a split taking NPCs can mean the runner cannot
+  be spared (collapse, push it out, take a flag on the way back to the stand); stuck in base but winning on the split side,
+  a team may sit in the pit, ignore the flag and hope the split wins.
 
 ## 6. Kills, death penalty and timing
 - `K1` **Denning:** "After time": dying shortly after the 2 minute base res, so the player waits almost the full 2
