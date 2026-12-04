@@ -25,16 +25,16 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
   a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
-- **Answered today, filed R-1025 to R-1039** (search RULINGS): his short answers quoted (R-1025, R-1026); Fable chats
+- **Answered today, filed R-1025 to R-1040** (search RULINGS): his short answers quoted (R-1025, R-1026); Fable chats
   (R-1027, R-1028); the mock report (R-1029); the Lord held (R-1030); trial held (R-1031); the better call a goal
-  (R-1032), found by testing his hypotheses (R-1038), Opus leading, Fable reading (R-1039); new matches wait (R-1033); the even fight no play (R-1034); the
+  (R-1032), found by testing his hypotheses (R-1038), Opus leading, Fable reading (R-1039), situations marked on the site (R-1040); new matches wait (R-1033); the even fight no play (R-1034); the
   status-quo measurement (R-1035); H1's damage and flagger (R-1036, R-1037).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1039, SO THE NEXT RULING IS R-1040)
+## State (2026-12-04; rulings to R-1040, SO THE NEXT RULING IS R-1041)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving

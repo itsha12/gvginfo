@@ -46,7 +46,7 @@ that keeps failing Fable's review goes back to a Fable builder.
 - **Hypotheses (R-1039).** One Opus builder leads: it drafts and runs each test of his hypotheses (R-1038) from the
   checklist below. Fable Analysis turns an unclear reason of his into a hypothesis, reads each batch of results (about
   every five, always before he sees them), and decides what becomes an engine reading; nothing changes the engine
-  without that read. The checklist every hypothesis test carries:
+  without that read. Situations are marked on the site (R-1040). The checklist every hypothesis test carries:
   - Count first: can each part be read (name the reading), how many cases a side, in how many matches.
   - Stop and ask on any word of his that the engine has no reading for ("damage", "8 monk", "answered the split").
   - The direct result first (a kill, deaths, the flag in, the runner dying). Win chance second.

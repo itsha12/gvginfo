@@ -2,7 +2,8 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
-## 2026-12-04, Fable Analysis 11 (Opus builder: four rulings, documents only)
+## 2026-12-04, Fable Analysis 11 (Opus builder: five rulings, documents only)
+- R-1040: blind situations are marked on a portal page (his choice and reason saved to the repository), never in chat, never with the sealed answers (page on `situations-page`); a line in WORKFLOW's Hypotheses. HANDOFF: next ruling R-1041.
 - R-1039: one Opus builder leads the hypotheses from the checklist (now in WORKFLOW "Fable Analysis"); Fable Analysis frames unclear reasons, reads each batch before he sees it, decides what becomes a reading (adds to R-1038). HANDOFF: next ruling R-1040.
 - R-1038: the better call is found by testing his hypotheses on their direct results, each priced; too few cases is a result; new hypotheses from the blind situations he judges (adds to R-1032; Fable Analysis 9's five-conditions question overtaken). HANDOFF: next ruling R-1039, Fable Analysis's Next.
 - R-1037: in H1, the usual flagger taking the flag is running on a damage when he is a damage dealer by R-1036.

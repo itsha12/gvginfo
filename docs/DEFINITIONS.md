@@ -593,6 +593,8 @@ energy, degen, execution; the last section says where every ruling no other page
   One Opus builder drafts and runs each test from the checklist (`docs/WORKFLOW.md`, "Hypotheses"); Fable Analysis
   frames an unclear reason as a hypothesis, reads each batch before he sees it and decides what becomes an engine
   reading (R-1039).
+  The blind situations go to him on a page of the portal, where he marks his choice and his reason and the marks are
+  saved to the repository; never in chat, and never with their sealed answers (R-1040).
   Made shorter by his 13 points (R-982, amending R-954's form): the opening is the chance at 0:00 and 1:00 only, and "what stood after" is gone; no flag situation on a split decision; the base res timing only on held in base, numbers, a death and the base res; the best alternative only; the Decision then the answer as the first two rows, both bold; a split in the order decision, the split, win chance, pit, morale, main fight; the trade folded into the result, saying which part is on the split and which elsewhere; deaths in a window folded, the counts in the title ("Deaths in this window: One 1, Crew 2"); "reaches at X"; "Mes/A is defended by Crew's Ritualist."; "Crew flagging on Mes/A"; less repetition; more colons ("Deaths: One 15, Crew 0").
 - Like spots: weights measured for each kind of decision (snares matter for the answer to a run, little for push or
   backup flag after a wipe) and a limit on how far a like case may be, "no like spots" said beyond it; both checked
