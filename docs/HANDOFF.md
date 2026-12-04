@@ -50,6 +50,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   run", (c) a finer state he names; moments hdm v One 10:34, Book v Apes 11:58 (links in the read). (2) when is the
   call to contest a boost made? (a) leave it at 30 s now, with "the last second to set off" noted for a later round
   behind the push on the Lord (recommended), (b) build it.
+- **The ledger read by Fable Analysis 3 (2026-12-04; `docs/fable/price-m9-read.md` section 6):** coverage 66.3%;
+  question 3 closed (R-1012 stands); jobs 1 and 2 land after B1's two changes and the checks, first run a trial at his
+  word. **Two questions for him:** (1) the next round: (a) the push on the Lord alone, (b) the push on the Lord then
+  the even fight with every death tied to its fight (recommended), (c) the even fight first; (2) the even fight (Fun v
+  Crew 2:00 to 3:10): one play told by its kills, no call judged for now (recommended), or different fights / calls
+  inside it he names.
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
