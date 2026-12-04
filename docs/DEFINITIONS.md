@@ -575,7 +575,8 @@ energy, degen, execution; the last section says where every ruling no other page
   clear, with neither call's ruler gap clear at that window. A general fact about a pair (numbers after kills: stay and
   kill usually about 3 more than a push for NPCs or a backup flag) is not said on the line, nor on the tactics page: it
   is a finding of the data, checked again as matches are added (R-1013). "Send no flag" or "no runner yet" is a
-  choice only if the runner, or another who has carried a flag this match, is alive and not in the fight, the flag is
+  choice only if the runner (who has run its flags this match) is alive, or another who has carried a flag this match
+  is alive and not in the fight; the flag is
   at home or in a living player's hands, and the run fits before their boost lands at the runner's usual pace; else
   "could not run", with the reason; a snared or pressed runner is judged by the same tests (R-1014).
   Made shorter by his 13 points (R-982, amending R-954's form): the opening is the chance at 0:00 and 1:00 only, and "what stood after" is gone; no flag situation on a split decision; the base res timing only on held in base, numbers, a death and the base res; the best alternative only; the Decision then the answer as the first two rows, both bold; a split in the order decision, the split, win chance, pit, morale, main fight; the trade folded into the result, saying which part is on the split and which elsewhere; deaths in a window folded, the counts in the title ("Deaths in this window: One 1, Crew 2"); "reaches at X"; "Mes/A is defended by Crew's Ritualist."; "Crew flagging on Mes/A"; less repetition; more colons ("Deaths: One 15, Crew 0").
