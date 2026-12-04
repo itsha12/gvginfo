@@ -260,3 +260,62 @@ Single moments are anecdotes: one large said with a poor result does not count a
 - Why 81 stored positions miss a value the stand-in needs (the win model prices them from its own table). They are left out of the
   stand-in's windows. A window left out for any reason (this, or a record that does not reach it) is left out of all three prices, so the
   three columns are read on the same rows; the cells' counts show it (at most 9 of 1,895 decisions in a cell).
+
+## The res-window ruler (R-1012, condition 2)
+
+Asked by Fable Analysis (`docs/fable/price-m7-read.md`, section 3) for condition 2 of R-1012. The question: is the price clearly off, by 3
+points or more, for calls whose report window ends in the last 15 s before a base res?
+
+**What was run.**
+- The same decision records: every decision of numbers after kills, the main fight with a split out and the answer to a split that has a
+  report window and a winner. That is 11,560 decisions of 998 matches.
+- The base res is every two minutes of the match clock plus the match's own offset (R-907, the `res_clock` kept beside batch 18's plays).
+  24 of the 998 matches are off the two-minute mark, by 3 to 12 s.
+- Players back at a res: each team's deaths whose end is "base res" at that res (the execution record's `after`, on the match's own clock).
+- A window is read as before a res when the next base res comes 0 to 15 s after the window's end, inside the match.
+  - "Gets players back": the decision's team gets two or more players more back at that res than the other team.
+  - "Faces them": the other team gets two or more more back.
+  - "Under two net": a res, but neither team gets two or more more back.
+  - "Elsewhere": every other window.
+- Gap = won (100 or 0) less the price at the window's end (the chance at the call plus the team's own result), win model, in points.
+- A window the match ended inside stands at 100 or 0: checked on all 231 such windows, none off. A window ending at the match's last second
+  is read at the price's last reading.
+- Scripts: `m7_res.py` and `res_extract.py`, beside the others.
+
+| kind | side | decisions | matches | price at the window's end | won | gap (90% range) |
+|---|---|---|---|---|---|---|
+| all three | gets players back | 221 | 189 | 13.3 | 12.2 | -1.1 (-4.0 to +1.6) |
+| all three | faces them | 314 | 262 | 88.3 | 87.9 | -0.4 (-3.3 to +2.2) |
+| all three | a res, under two net | 1012 | 473 | 53.5 | 53.1 | -0.4 (-2.1 to +1.3) |
+| all three | elsewhere | 10013 | 983 | 53.1 | 53.1 | -0.0 (-0.6 to +0.5) |
+| numbers after kills | gets players back | 125 | 114 | 11.6 | 11.2 | -0.4 (-3.6 to +3.1) |
+| numbers after kills | faces them | 174 | 156 | 89.8 | 88.5 | -1.3 (-4.6 to +2.0) |
+| numbers after kills | elsewhere | 3857 | 863 | 55.0 | 55.7 | +0.7 (+0.3 to +1.1) |
+| main fight, split out | gets players back | 58 | 54 | 15.5 | 13.8 | -1.7 (-7.5 to +4.5) |
+| main fight, split out | faces them | 77 | 73 | 87.4 | 87.0 | -0.4 (-5.3 to +4.3) |
+| main fight, split out | elsewhere | 3293 | 612 | 51.1 | 51.2 | +0.1 (-0.3 to +0.4) |
+| answer to a split | gets players back | 38 | 36 | 15.4 | 13.2 | -2.3 (-9.6 to +6.2) |
+| answer to a split | faces them | 63 | 62 | 85.1 | 87.3 | +2.2 (-2.3 to +6.7) |
+| answer to a split | elsewhere | 2863 | 776 | 53.0 | 51.9 | -1.1 (-2.7 to +0.4) |
+
+(The "under two net" rows by kind are in `m7_res.txt`: -1.3, +0.6, -0.7, none clear.)
+
+**Condition 2 is not met.**
+- Both sides are within 2 points of what they won (-1.1 and -0.4), and neither is clear of nought, on 189 and 262 matches.
+- No kind's side reaches 3 points clear. The widest, the answer to a split, are -2.3 and +2.2 on 36 and 62 matches, with ranges about 15 points
+  wide.
+- The team about to get players back is not priced too low at the window's end: it stands at 13% and wins 12%.
+- Fable's expectation (both within 2 points, not clear) holds. The "if anything" lean it gave, that the team about to get players back wins a
+  little more than priced, does not show: -1.1 (-4.0 to +1.6).
+- The only clear cell is numbers after kills elsewhere: +0.7 (+0.3 to +1.1) on 863 matches, well under the 3-point line.
+
+**Moments** (the largest gaps on each side; the window's end, the res, and the net players back):
+- Book v hook, hook "fall to footmen" at 16:20 (https://gvg.report/report/19f38ea6-59d3-5264-a5a1-8ae0fea2e640#map). The window ends at 17:50,
+  the res is 18:00 with hook 6 back net. Priced 2.4 at 17:50; hook won.
+- The same match, Book "stay and kill" at 16:58. The window ends at 17:58; priced 97.6 at 17:58; Book lost.
+- Apes v True, True "one defender" at 10:52 (https://gvg.report/report/0b6d6241-6bf7-5ff8-a863-d460d4b165f6#map). The window ends at 11:52,
+  the res is 12:00 with True 7 back net. Priced 6.3; True won.
+- One v Dz, One "stay and kill" at 2:52 (https://gvg.report/report/a3bd5b54-4a0b-513b-a061-3e5d1657a445#map). The window ends at 3:52, the
+  res is 4:00 with Dz 6 back net. Priced 97.6; One lost.
+
+These are the late step of R-1012 (Book v Fun at 1:55 is the same shape). They are real and rare: on average they do not bend the ruler.
