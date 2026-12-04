@@ -248,7 +248,16 @@ Each band less the 0 band, held alike (points; no information = the band shuffle
   it was the lower-morale one in 64.1% (55.2 to 72.1; no information 44.3 to 55.3).
 - The usual flagger (most carrying seconds on his team) alive and at -16 or worse when a run leaves: he ran anyway 191 times (90
   matches; runner died 14%, flag in 75%, returned 24%), somebody else ran 164 times (99 matches; 10%, 72%, 23%). Teams rarely swap
-  him for death penalty: he ran 54% of runs at -16 or worse against 59% above it. Plain rates, no ranges.
+  him for death penalty: he ran 54% of runs at -16 or worse against 59% above it. The substitutes split by their own morale:
+
+| the usual flagger alive at -16 or worse, who ran | runs (matches) | runner died, % | flag in at all, % | returned, % |
+|---|---|---|---|---|
+| the usual flagger anyway | 191 (90) | 14 (10 to 19) | 75 (68 to 80) | 24 (18 to 30) |
+| a substitute at 0 or boosted | 75 (47) | 9 (3 to 17) | 75 (65 to 83) | 21 (13 to 31) |
+| a substitute on any death penalty | 89 (64) | 11 (6 to 17) | 70 (61 to 77) | 25 (18 to 33) |
+
+  A substitute with no death penalty dies less often than the usual flagger at -16 or worse (9% against 14%), but the ranges
+  overlap and the flag gets in as often (75% each): on these few runs the swap's gain is not shown, though it points his way.
 - Not checked: a boosted runner's flag gets in 3.5 points less often than one at 0 once held, which is not explained here.
 
 ## H3. Capping first as eight in the first two minutes against seven with one back
