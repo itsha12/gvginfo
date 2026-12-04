@@ -9,8 +9,9 @@ import { renderPlayers } from "./pages/players.js";
 import { renderSchedule } from "./pages/schedule.js";
 import { renderGuilds } from "./pages/guilds.js";
 import { renderPerson, renderCharacter } from "./pages/profile.js";
+import { renderSituations } from "./pages/situations.js";
 
-const routes = { "": renderSchedule, schedule: renderSchedule, matches: renderHome, home: renderHome, report: renderReport, guilds: renderGuilds, builds: renderBuilds, players: renderPlayers, player: renderPerson, character: renderCharacter, skills: renderSkills, model: renderModel, settings: renderSettings };
+const routes = { "": renderSchedule, schedule: renderSchedule, matches: renderHome, home: renderHome, report: renderReport, guilds: renderGuilds, builds: renderBuilds, players: renderPlayers, player: renderPerson, character: renderCharacter, skills: renderSkills, model: renderModel, situations: renderSituations, settings: renderSettings };
 const view = document.getElementById("view");
 
 function route() {

@@ -1,0 +1,412 @@
+{
+ "id": "set-1",
+ "title": "Ten situations to judge (first set, easy ones)",
+ "about": "Each is a real moment from a counted match, told as it stood at that second. Nothing here says what the team did or what happened next, and there is no win chance or engine reading.",
+ "how": "For each one: pick your choice and give your reason. The reason is the part that matters most; \"depends on\" with what it depends on is a full answer. If a situation leaves out something you would need to know, say what in the last box. Answer as many or as few at a time as you like. The replay link, behind \"Show what happened\", shows what the team did, so leave it until you have answered.",
+ "situations": [
+  {
+   "n": 1,
+   "lines": [
+    "Nomad's Isle, 2:35.",
+    "BcS 8 alive, main group of 8 at BcS's back door. Book 6 alive, main group of 6 at the greater stand area.",
+    "Line-ups in party order: BcS Dervish, Paragon, Air Ele 1, Air Ele 2, Mesmer, Prot, 7 Monk, Water Ele; Book Assassin, Paragon, Stand Mes, Mes/A, Necromancer, Prot, 7 Monk, 8 Monk.",
+    "BcS: nobody away, nobody dead. Book: dead: Assassin (died 2:33), Paragon (died 2:32); back at the base res in 85 s.",
+    "Death penalty and boosts. BcS: nobody on death penalty; backline monks: no death penalty. Book: 7 on death penalty, worst Assassin -15% (also Paragon -15%, Stand Mes -15%, Mes/A -15%, Necromancer -15%, Prot -15%, 7 Monk -15%); backline monks: Prot -15%, 7 Monk -15%.",
+    "Energy, res, health: BcS: backline monks' energy Prot 34, 7 Monk 35; a ready res on Dervish, Air Ele 2, Mesmer; under half health: nobody. Book: backline monks' energy Prot 22, 7 Monk 22, 8 Monk 28; a ready res on Stand Mes; under half health: nobody.",
+    "Pit NPCs: BcS 2 knights, 2 archers, the Bodyguard; Book 2 knights, 2 archers, the Bodyguard (lost in the last minute: archer outside the pit).",
+    "Flags: nobody holds the stand. BcS's flag at its spawn in its base; Book's flag in the hands of its Necromancer, at the flag stand. The hall's flag run, spawn to stand, takes about 44 s carrying.",
+    "Last 30 s: Book's Necromancer set off for its flag at 2:10; Book's Paragon died at 2:32; Book's Assassin died at 2:33."
+   ],
+   "question": "What should BcS do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "stay and kill with everyone, no run yet"
+    },
+    {
+     "key": "b",
+     "text": "run our flag on our 7 Monk (we have no monk in slot 8)"
+    },
+    {
+     "key": "c",
+     "text": "run our flag on a damage dealer"
+    },
+    {
+     "key": "d",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/c17ac69f-a671-5d32-af51-cc364843900d#map",
+    "at": "2:35"
+   }
+  },
+  {
+   "n": 2,
+   "lines": [
+    "Isle of Solitude, 0:11.",
+    "BcS 8 alive, main group of 8 at BcS's front footies. Book 8 alive, main group of 7 at the flag stand.",
+    "Line-ups in party order: BcS Warrior, Paragon 1, Paragon 2, Mesmer, Ritualist, Prot, 7 Monk, 8 Monk; Book Hammer, AoB Derv, Mes/A, Stand Mes, Ritualist, Prot, 7 Monk, 8 Monk.",
+    "BcS: nobody away, nobody dead. Book: Ritualist waits back at its flag spawn for the next flag.",
+    "Death penalty and boosts. BcS: nobody on death penalty; backline monks: no death penalty. Book: nobody on death penalty; backline monks: no death penalty.",
+    "Energy, res, health: BcS: backline monks' energy Prot 35, 7 Monk 25, 8 Monk 25; a ready res on Warrior, Paragon 1, Mesmer; under half health: nobody. Book: backline monks' energy Prot 35, 7 Monk 22, 8 Monk 20; a ready res on Stand Mes; under half health: nobody.",
+    "Pit NPCs: BcS 2 knights, 3 archers, the Bodyguard; Book 2 knights, 3 archers, the Bodyguard.",
+    "Flags: nobody holds the stand. BcS's flag in the hands of its Ritualist, at the flag stand; Book's flag in the hands of its AoB Derv, at the flag stand. The hall's flag run, spawn to stand, takes about 48 s carrying.",
+    "Last 30 s: the match began; both flags were picked up at the start."
+   ],
+   "question": "What should BcS do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "cap now, first"
+    },
+    {
+     "key": "b",
+     "text": "hold the flag at the stand and cap second, after them"
+    },
+    {
+     "key": "c",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/eb6aae96-e3ed-5cc4-a60b-0026ad8fb1fb#map",
+    "at": "0:11"
+   }
+  },
+  {
+   "n": 3,
+   "lines": [
+    "Nomad's Isle, 14:39.",
+    "chic 8 alive, main group of 8 at chic's front door. meow 8 alive, main group of 8 at the greater stand area.",
+    "Line-ups in party order: chic Paragon, Necromancer 1, Necromancer 2, Mes/A, Stand Mes, Water Ele, 7 Monk, 8 Monk; meow Mes/A, Stand Mes 1, Stand Mes 2, Stand Mes 3, Stand Mes 4, Prot, 7 Monk, 8 Monk.",
+    "chic: nobody away, nobody dead. meow: nobody away, nobody dead.",
+    "Death penalty and boosts. chic: 3 on death penalty, worst Water Ele -8% (also Necromancer 2 -3%, Mes/A -3%); 5 boosted (+10%); backline monks: no death penalty. meow: 6 on death penalty, worst Stand Mes 2 -40% (also Mes/A -19%, Prot -19%, Stand Mes 1 -2%, Stand Mes 4 -2%, 7 Monk -2%); 2 boosted (+10%); backline monks: Prot -19%, 7 Monk -2%.",
+    "Energy, res, health: chic: backline monks' energy 7 Monk 38, 8 Monk 40; a ready res on Necromancer 2; under half health: nobody. meow: backline monks' energy Prot 12, 7 Monk 19, 8 Monk 9; a ready res on Stand Mes 1, Stand Mes 3; under half health: Stand Mes 1 33%, Stand Mes 2 47%, Stand Mes 3 22%.",
+    "Pit NPCs: chic 0 knights, 0 archers, no Bodyguard; meow 0 knights, 1 archer, the Bodyguard.",
+    "Flags: meow holds the stand; its next boost in 92 s. chic's flag at its spawn in its base; meow's flag at its spawn in its base. The next boost would give meow +10% morale to each of the 6 players below +10% (6 of them on death penalty: it takes 10% off each one's penalty). The hall's flag run, spawn to stand, takes about 44 s carrying.",
+    "Last 30 s: nothing: no kill, no cap, no runner setting off."
+   ],
+   "question": "Two of meow stand within reach of each other in the fight: Stand Mes 2 (Mesmer/Warrior), morale -40%, health 47%, enchantments on him: none, hexes on him: Conjure Phantasm, Migraine, Rust, at the greater stand area; and Stand Mes 3 (Mesmer/Warrior), morale +10%, health 22%, enchantments on him: none, hexes on him: Frustration, Parasitic Bond, Rust, Shatterstone, Soul Barbs, Weaken Knees, at chic's front door. Who should chic spike?",
+   "options": [
+    {
+     "key": "a",
+     "text": "spike meow's Stand Mes 2"
+    },
+    {
+     "key": "b",
+     "text": "spike meow's Stand Mes 3"
+    },
+    {
+     "key": "c",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/d337174b-ad35-5942-a119-7d0eea38398c#map",
+    "at": "14:39"
+   }
+  },
+  {
+   "n": 4,
+   "lines": [
+    "Nomad's Isle, 14:02.",
+    "True 8 alive, main group of 4 at spread between chic's front door and the field on chic's side. chic 8 alive, main group of 7 at chic's front door.",
+    "Line-ups in party order: True Ranger 1, Ranger 2, Mes/A, Stand Mes 1, Stand Mes 2, Prot, 7 Monk, 8 Monk; chic Warrior, Fire Ele, AoB Derv, Stand Mes, Mes/A, Prot, 7 Monk, Ritualist.",
+    "True: on a split (Ranger 1, Mes/A, Stand Mes 1, Stand Mes 2) at spread between chic's front door and chic's pit, hitting Ritualist. chic: Ritualist away at chic's pit.",
+    "Death penalty and boosts. True: 1 on death penalty, worst Ranger 1 -3%; 7 boosted (+10%); backline monks: no death penalty. chic: 1 on death penalty, worst Warrior -5%; 7 boosted (+10%); backline monks: no death penalty.",
+    "Energy, res, health: True: backline monks' energy Prot 6, 7 Monk 24, 8 Monk 14; a ready res on Stand Mes 1; under half health: Stand Mes 2 45%. chic: backline monks' energy Prot 30, 7 Monk 27; a ready res on AoB Derv; under half health: nobody.",
+    "Pit NPCs: True 2 knights, 2 archers, the Bodyguard; chic 2 knights, 2 archers, the Bodyguard.",
+    "Flags: True holds the stand; its next boost in 119 s. True's flag at its spawn in its base; chic's flag at its spawn in its base. The next boost would give True +10% morale to its one player below +10% (he is on death penalty: it takes 10% off it). The hall's flag run, spawn to stand, takes about 44 s carrying.",
+    "Last 30 s: True capped at 14:01."
+   ],
+   "question": "What should True do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "run the flag now"
+    },
+    {
+     "key": "b",
+     "text": "wait until they answer the split, then run"
+    },
+    {
+     "key": "c",
+     "text": "pull the split back"
+    },
+    {
+     "key": "d",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/b8618e3f-eccf-55ed-a38b-a261217584ba#map",
+    "at": "14:02"
+   }
+  },
+  {
+   "n": 5,
+   "lines": [
+    "Isle of Jade, 7:05.",
+    "hdm 8 alive, main group of 8 at hdm's front door. 옷옷옷옷 8 alive, main group of 7 at hdm's pit.",
+    "Line-ups in party order: hdm Air Ele 1, Rit/Para, Air Ele 2, Fire Ele, Air Ele 3, Mesmer, 7 Monk, 8 Monk; 옷옷옷옷 Paragon, Warrior, Mes/A, Stand Mes, Necromancer, Prot, 7 Monk, 8 Monk.",
+    "hdm: nobody away, nobody dead. 옷옷옷옷: Paragon away at hdm's pit.",
+    "Death penalty and boosts. hdm: 2 on death penalty, worst 8 Monk -11% (also Rit/Para -7%); backline monks: 8 Monk -11%. 옷옷옷옷: 4 on death penalty, worst Paragon -31% (also Necromancer -31%, Mes/A -3%, Stand Mes -1%); 4 boosted (+10%); backline monks: no death penalty.",
+    "Energy, res, health: hdm: backline monks' energy 7 Monk 18, 8 Monk 15; a ready res on Mesmer; under half health: 7 Monk 46%, 8 Monk 48%. 옷옷옷옷: backline monks' energy Prot 11, 7 Monk 10, 8 Monk 25; a ready res on nobody; under half health: nobody.",
+    "Pit NPCs: hdm 2 knights, 2 archers, the Bodyguard; 옷옷옷옷 2 knights, 2 archers, the Bodyguard.",
+    "Flags: 옷옷옷옷 holds the stand; its next boost in 78 s. hdm's flag at its spawn in its base; 옷옷옷옷's flag at its spawn in its base. The next boost would give 옷옷옷옷 +10% morale to each of the 4 players below +10% (4 of them on death penalty: it takes 10% off each one's penalty). The hall's flag run, spawn to stand, takes about 34 s carrying.",
+    "Last 30 s: 옷옷옷옷's Paragon died at 6:57 (raised since)."
+   ],
+   "question": "Two of 옷옷옷옷 stand within reach of each other in the fight: Paragon (Paragon/Assassin), morale -31%, health not known, enchantments on him: none, hexes on him: none, at hdm's pit; and 7 Monk (Monk/Assassin), morale +10%, health 84%, enchantments on him: none, hexes on him: none, at hdm's pit. Who should hdm spike?",
+   "options": [
+    {
+     "key": "a",
+     "text": "spike 옷옷옷옷's Paragon"
+    },
+    {
+     "key": "b",
+     "text": "spike 옷옷옷옷's 7 Monk"
+    },
+    {
+     "key": "c",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/53175808-daeb-5e11-a57e-f5b96124d398#map",
+    "at": "7:05"
+   }
+  },
+  {
+   "n": 6,
+   "lines": [
+    "Druid's Isle, 12:37.",
+    "One 8 alive, main group of 8 at the flag stand. TFS 7 alive, main group of 6 at the flag stand.",
+    "Line-ups in party order: One Warrior, Paragon 1, Paragon 2, Monk 4 (WoC), Mesmer, Prot, 7 Monk, 8 Monk; TFS Warrior 1, Warrior 2, Monk 3 (WoC), Monk 4 (WoC), Mesmer, Prot, 7 Monk, 8 Monk.",
+    "One: nobody away, nobody dead. TFS: Monk 3 (WoC) at its flag spawn, picking up TFS's flag now; dead: Monk 4 (WoC) (died 12:14); back at the base res in 83 s.",
+    "Death penalty and boosts. One: 5 on death penalty, worst Warrior -11% (also Paragon 1 -11%, Monk 4 (WoC) -9%, Mesmer -1%, 8 Monk -1%); backline monks: 8 Monk -1%. TFS: 2 on death penalty, worst Monk 3 (WoC) -16% (also Monk 4 (WoC) -5%); 6 boosted (+10%); backline monks: no death penalty.",
+    "Energy, res, health: One: backline monks' energy Prot 15, 7 Monk 5, 8 Monk 8; a ready res on Warrior, Mesmer; under half health: nobody. TFS: backline monks' energy Prot 9, 7 Monk 28, 8 Monk 32; a ready res on Warrior 2, Mesmer; under half health: nobody.",
+    "Pit NPCs: One 2 knights, 2 archers, the Bodyguard; TFS 2 knights, 2 archers, the Bodyguard.",
+    "Flags: One holds the stand; its next boost in 90 s. One's flag at its spawn in its base; TFS's flag at its spawn, being picked up by its Monk 3 (WoC). The next boost would give One +10% morale to each of the eight (5 of them on death penalty: it takes 10% off each one's penalty). The hall's flag run, spawn to stand, takes about 36 s carrying.",
+    "Last 30 s: One capped at 12:07; TFS's Monk 4 (WoC) died at 12:14; TFS's Monk 3 (WoC) set off for its flag at 12:15."
+   ],
+   "question": "What should One do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "send a runner for our own flag now"
+    },
+    {
+     "key": "b",
+     "text": "keep all eight at the stand and hold it"
+    },
+    {
+     "key": "c",
+     "text": "push out to kill their runner"
+    },
+    {
+     "key": "d",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/dac72124-47c5-543d-a076-dd8afe568f6a#map",
+    "at": "12:37"
+   }
+  },
+  {
+   "n": 7,
+   "lines": [
+    "Druid's Isle, 9:28.",
+    "げえええ 8 alive, main group of 6 at the greater stand area. push 8 alive, main group of 8 at spread between the flag stand and the greater stand area.",
+    "Line-ups in party order: げえええ Water Ele, Air Ele 1, Air Ele 2, Dervish, Mesmer, Prot, 7 Monk, 8 Monk; push Hammer, Warrior, Monk 3 (WoC), Monk 4 (WoC), Mesmer, Prot, 7 Monk, 8 Monk.",
+    "げえええ: on a split (Air Ele 1, Mesmer) at spread between push's front door and the greater stand area, hitting nothing in the last 10 s. push: nobody away, nobody dead.",
+    "Death penalty and boosts. げえええ: 2 on death penalty, worst Air Ele 1 -5% (also Dervish -5%); 6 boosted (+10%); backline monks: no death penalty. push: 2 on death penalty, worst Monk 4 (WoC) -26% (also Monk 3 (WoC) -11%); backline monks: no death penalty.",
+    "Energy, res, health: げえええ: backline monks' energy Prot 22, 7 Monk 10, 8 Monk 29; a ready res on Mesmer; under half health: nobody. push: backline monks' energy Prot 46, 7 Monk 30, 8 Monk 25; a ready res on Hammer, Mesmer; under half health: nobody.",
+    "Pit NPCs: げえええ 2 knights, 2 archers, the Bodyguard; push 2 knights, 2 archers, the Bodyguard.",
+    "Flags: push holds the stand; its next boost in 119 s. げえええ's flag at its spawn in its base; push's flag at its spawn in its base. The next boost would give push +10% morale to each of the eight (2 of them on death penalty: it takes 10% off each one's penalty). The hall's flag run, spawn to stand, takes about 36 s carrying.",
+    "Last 30 s: げえええ's Dervish died at 8:59 (raised since); push capped at 9:27."
+   ],
+   "question": "What should げえええ do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "run the flag now"
+    },
+    {
+     "key": "b",
+     "text": "wait until they answer the split, then run"
+    },
+    {
+     "key": "c",
+     "text": "pull the split back"
+    },
+    {
+     "key": "d",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/4ccd0ddb-13bf-5c05-a3a0-bd83af9c1d39#map",
+    "at": "9:28"
+   }
+  },
+  {
+   "n": 8,
+   "lines": [
+    "Isle of Weeping Stone, 4:52.",
+    "ohno 8 alive, main group of 8 at the flag stand. xxx 6 alive, main group of 6 at the greater stand area.",
+    "Line-ups in party order: ohno Warrior, Hammer, Mesmer, Monk 4 (WoC), Monk 5 (WoC), Prot, 7 Monk, 8 Monk; xxx Hammer, Dervish, Monk 3 (WoC), Stand Mes, Mes/A, Prot, 7 Monk, 8 Monk.",
+    "ohno: nobody away, nobody dead. xxx: dead: Hammer (died 4:49), Dervish (died 4:21); back at the base res in 68 s.",
+    "Death penalty and boosts. ohno: nobody on death penalty; backline monks: no death penalty. xxx: 3 on death penalty, worst Dervish -30% (also Hammer -15%, Mes/A -15%); backline monks: no death penalty.",
+    "Energy, res, health: ohno: backline monks' energy Prot 12, 7 Monk 18, 8 Monk 7; a ready res on nobody; under half health: nobody. xxx: backline monks' energy Prot 6, 7 Monk 14, 8 Monk 9; a ready res on Mes/A; under half health: nobody.",
+    "Pit NPCs: ohno 2 knights, 2 archers, the Bodyguard; xxx 2 knights, 2 archers, the Bodyguard.",
+    "Flags: ohno holds the stand; its next boost in 96 s. ohno's flag at its spawn in its base; xxx's flag in the hands of its Monk 3 (WoC), at the flag stand. The next boost would give ohno +10% morale to each of the eight. The hall's flag run, spawn to stand, takes about 40 s carrying.",
+    "Last 30 s: ohno capped at 4:28; xxx's Hammer died at 4:49."
+   ],
+   "question": "What should ohno do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "stay and kill with everyone, no run yet"
+    },
+    {
+     "key": "b",
+     "text": "run our flag on the 8 Monk"
+    },
+    {
+     "key": "c",
+     "text": "run our flag on a damage dealer"
+    },
+    {
+     "key": "d",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/d70f3684-8f70-5513-a327-83e1a45013f1#map",
+    "at": "4:52"
+   }
+  },
+  {
+   "n": 9,
+   "lines": [
+    "Nomad's Isle, 0:14.",
+    "hdm 8 alive, main group of 8 at the flag stand. Men 8 alive, main group of 7 at the flag stand.",
+    "Line-ups in party order: hdm Hammer A, Paragon, Hammer B, Mes/A, Stand Mes, Prot, 7 Monk, 8 Monk; Men Hammer A, Hammer B, Ranger, Monk 4 (WoC), Mesmer, Prot, 7 Monk, 8 Monk.",
+    "hdm: nobody away, nobody dead. Men: Hammer B waits back at its flag spawn for the next flag.",
+    "Death penalty and boosts. hdm: nobody on death penalty; backline monks: no death penalty. Men: nobody on death penalty; backline monks: no death penalty.",
+    "Energy, res, health: hdm: backline monks' energy Prot 40, 7 Monk 25, 8 Monk 35; a ready res on Stand Mes; under half health: nobody. Men: backline monks' energy Prot 16, 7 Monk 35, 8 Monk 30; a ready res on Hammer B, Ranger, Mesmer; under half health: nobody.",
+    "Pit NPCs: hdm 2 knights, 2 archers, the Bodyguard; Men 2 knights, 2 archers, the Bodyguard.",
+    "Flags: nobody holds the stand. hdm's flag in the hands of its Hammer A, at the flag stand; Men's flag in the hands of its Monk 4 (WoC), at the flag stand. The hall's flag run, spawn to stand, takes about 44 s carrying.",
+    "Last 30 s: the match began; both flags were picked up at the start."
+   ],
+   "question": "What should hdm do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "cap now, first"
+    },
+    {
+     "key": "b",
+     "text": "hold the flag at the stand and cap second, after them"
+    },
+    {
+     "key": "c",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/0f1fd794-46cd-5fb1-a661-a7ec5f1cbadd#map",
+    "at": "0:14"
+   }
+  },
+  {
+   "n": 10,
+   "lines": [
+    "Isle of Solitude, 19:57.",
+    "xxx 8 alive, main group of 8 at the field on xxx's side. One 8 alive, main group of 7 at the field on One's side.",
+    "Line-ups in party order: xxx AoB Derv, Hammer, Ranger, Mes/A, Stand Mes, Prot, 7 Monk, 8 Monk; One Hammer, AoB Derv, Monk 3 (WoC), Monk 4 (WoC), Mesmer, Prot, 7 Monk, 8 Monk.",
+    "xxx: nobody away, nobody dead. One: Monk 4 (WoC) walking back to its flag spawn, now at One's front footies.",
+    "Death penalty and boosts. xxx: 1 on death penalty, worst Hammer -15%; backline monks: no death penalty. One: nobody on death penalty; backline monks: no death penalty.",
+    "Energy, res, health: xxx: backline monks' energy Prot 27, 7 Monk 32, 8 Monk 24; a ready res on AoB Derv, Stand Mes; under half health: nobody. One: backline monks' energy Prot 19, 7 Monk 23, 8 Monk 33; a ready res on nobody; under half health: nobody.",
+    "Pit NPCs: xxx 2 knights, 3 archers, the Bodyguard; One 2 knights, 3 archers, the Bodyguard.",
+    "Flags: xxx holds the stand; its next boost in 96 s. xxx's flag at its spawn in its base; One's flag at its spawn in its base. The next boost would give xxx +10% morale to each of the eight (1 of them on death penalty: it takes 10% off each one's penalty). The hall's flag run, spawn to stand, takes about 48 s carrying.",
+    "Last 30 s: xxx capped at 19:33; One's Monk 4 (WoC) set off for its flag at 19:57."
+   ],
+   "question": "What should xxx do now?",
+   "options": [
+    {
+     "key": "a",
+     "text": "send a runner for our own flag now"
+    },
+    {
+     "key": "b",
+     "text": "keep all eight at the stand and hold it"
+    },
+    {
+     "key": "c",
+     "text": "push out to kill their runner"
+    },
+    {
+     "key": "d",
+     "text": "it makes little difference"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/c3973a8c-9b5f-5186-ac9b-2bfb7eff396c#map",
+    "at": "19:57"
+   }
+  }
+ ]
+}
