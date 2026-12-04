@@ -506,14 +506,73 @@ def heldout_pass(ids, series_ids=None):
             ser = None
             if rid in series_ids:
                 p = 100 * _predict(wp.ebm, wp.use, X)
+                Ca, sta = wp.ebm.eval_terms(X[wp.use]), strength_score(X)
                 by = {}
-                for r, x in zip(tab, p):
-                    minute = r.get("minute") if r.get("minute") is not None else (r.get("t") or 0) / 60
-                    by.setdefault(r["team"], ([], [], []))
-                    by[r["team"]][0].append(r["t"]); by[r["team"]][1].append(minute); by[r["team"]][2].append(float(x))
-                ser = {tm: (np.array(a, dtype=np.int64), np.array(b, dtype=float), np.array(c, dtype=float)) for tm, (a, b, c) in by.items()}
+                for i, r in enumerate(tab): by.setdefault(r["team"], []).append(i)
+                ser = {}
+                for tm, idx in by.items():
+                    idx = sorted(idx, key=lambda i: tab[i]["t"])
+                    mins = [tab[i].get("minute") if tab[i].get("minute") is not None else (tab[i].get("t") or 0) / 60 for i in idx]
+                    ser[tm] = (np.array([tab[i]["t"] for i in idx], dtype=np.int64), np.array(mins, dtype=float), np.array([float(p[i]) for i in idx]),
+                               price_parts(wp, X.iloc[idx], Ca[idx], sta[idx], icpt, rid))
             del tab, X
             yield rid, rows, ser
+
+
+# ---- The price's parts by cause (job 1 of the price call, docs/fable/price-call-1.md Part 1, 3; written with the series, `cases.winmodel_series`).
+# Every term of the win model belongs to one of seven groups, as measurement 6 lists them (docs/opus/price-m6-coverage.md, "Groups", accepted by
+# Fable Analysis). At each reading a team's log odds (the intercept, team strength and every term) is shared among the seven, so the parts add up to it;
+# summed, calibrated by minute and mirrored they give back the series (checked at every reading, R-460). A term of one input is its group's. A pair
+# term starts at 0:00 with the group named for it below (its starting owner: it sets only the level of a part, never a step's share); from there each
+# 5 s change of the pair goes to the group of the input that changed, half each when both did (or neither shows a change). The intercept, a constant the
+# same for both teams, is in the level of the clock and strength part, so that part's level is not strength alone; it never moves a step.
+# The calibration's change with the minute is applied after the parts and belongs to no part (a ledger gives it to the clock, as measurement 6 did).
+PARTS = {
+    "flag": ["flag_lead", "stand", "boost_clock", "map_flag_run", "carrying_diff_smooth", "morale_certain_diff", "boost_near"],
+    "kills": ["alive_diff", "down_diff_s", "spike_killable_diff", "health_diff", "dp_worst_diff", "monk_dp_diff", "no_res_dead_diff",
+              "monks_alive_diff", "alive_after_res_diff", "res_in", "morale_total", "alive_diff & res_in", "health_diff & alive_diff"],
+    "fight": ["fight_state", "fight_half", "monk_energy_diff", "monk_energy_low_diff", "monk_energy_diff & fight_state", "aggr_diff & morale_certain_diff"],
+    "npcs": ["knights_diff", "archers_diff", "bodyguard_diff", "footmen_lost_diff", "npcs_late_diff"],
+    "lord": ["lord_damage_diff", "lord_health_diff", "lord_exposed_diff", "lord_dps_own", "lord_dps_enemy", "lord_reach", "lord_guard", "aggr_reach",
+             "aggr_diff", "lord_hp_gr_diff", "lord_damage_diff & minute", "lord_reach & alive_diff", "lord_damage_diff & morale_certain_diff",
+             "lord_guard & morale_certain_diff", "lord_hp_gr_diff & morale_certain_diff", "lord_reach & lord_guard", "aggr_reach & lord_guard"],
+    "where": ["main_diff_smooth", "split_diff_smooth", "pit_pressure_diff_smooth"],
+    "clock": ["minute", "strength_gap", "map_pit_to_stand", "map_bases_apart", "flux_minion_apocalypse", "flux_meek_shall_inherit",
+              "flux_jack_of_all_trades", "flux_chain_combo", "spike_build_own", "spike_build_enemy", "strength_gap & minute"],
+}
+PART_NAMES = list(PARTS)
+PART_LABELS = {"flag": "flag and morale", "kills": "kills, death penalty and health", "fight": "the fight", "npcs": "pit NPCs",
+               "lord": "the Lord and the 28:00 tiebreak", "where": "where players stand", "clock": "the clock and strength"}
+_PART_OF = {t: g for g, ts in PARTS.items() for t in ts}
+
+
+def price_parts(wp, X, C, st, icpt, rid=""):
+    """One team's parts at each of its readings (rows in time order): an array readings x 7 (PART_NAMES) in log odds that adds up, row by row, to
+    the intercept + strength + the sum of the terms. X: the team's rows of the table; C: the model's terms on them (`eval_terms`); st: strength."""
+    names = list(wp.ebm.term_names_)
+    miss = [n for n in names if n not in _PART_OF]
+    if miss: raise ValueError(f"{rid}: the win model's terms {miss} belong to no part of the price (PARTS) (R-460)")
+    C = np.asarray(C, dtype=float); n = len(C)
+    P = np.zeros((n, len(PART_NAMES)))
+    P[:, PART_NAMES.index("clock")] += icpt + np.asarray(st, dtype=float)
+    for j, nm in enumerate(names):
+        g = PART_NAMES.index(_PART_OF[nm])
+        if " & " not in nm: P[:, g] += C[:, j]; continue
+        ins = nm.split(" & ")
+        bad = [a for a in ins if a not in X.columns or a not in _PART_OF]
+        if bad: raise ValueError(f"{rid}: the pair {nm}: inputs {bad} not in the table or in no part (R-460)")
+        v = C[:, j]; P[:, g] += v[0]                    # the starting owner keeps the pair's value at 0:00 at every reading
+        if n < 2: continue
+        d = np.diff(v)
+        ch = []
+        for a in ins:
+            x = X[a].values.astype(float)
+            same = (x[1:] == x[:-1]) | (np.isnan(x[1:]) & np.isnan(x[:-1]))
+            ch.append(~same)
+        ch = np.array(ch, dtype=float)
+        k = ch.sum(axis=0); ch[:, k == 0] = 1.0; k[k == 0] = len(ins)
+        for a, c in zip(ins, ch): P[1:, PART_NAMES.index(_PART_OF[a])] += np.cumsum(d * c / k)
+    return P
 
 
 def _raw_path(series_ids):
