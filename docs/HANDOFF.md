@@ -31,13 +31,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   (R-1029); the push on the Lord: Fable Analysis reads first, R-1010's builder held (R-1030); the proving trial held (R-1031); naming the
   better call is a goal, tested first on his 67 marked flag cards (R-1032, audit Q1, (c)); new matches wait until
   there are more than the 24 of 1 to 3 December to fetch (R-1033, audit Q2); the even fight is no play: a decision
-  sets the terms of a fight (R-1034, audit Q5); the status-quo measurement is to be made (R-1035).
+  sets the terms of a fight (R-1034, audit Q5); the status-quo measurement is to be made (R-1035); the better call is
+  found by testing his hypotheses on their direct results (R-1038).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1037, SO THE NEXT RULING IS R-1038)
+## State (2026-12-04; rulings to R-1038, SO THE NEXT RULING IS R-1039)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
@@ -50,8 +51,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   (Reading 7, 8, 10 with 9, 6, 11; Sentences' account parts and the Lord push wording) are Fable Analysis's to order.
 
 ## Next
-1. **Fable Analysis:** his answers on the Lord and the flag proposals; the status-quo measurement's results read
-   (R-1035); the mock report when it judges right (R-1029).
+1. **Fable Analysis:** the hypotheses route (R-1038): his hypotheses tested on their direct results, each priced
+   (`docs/opus/hypotheses-1.md`, ea60b05a), new ones built from the blind situations he judges; Fable Analysis 9's
+   question on advice from five named conditions is overtaken. Also his answers on the Lord and the flag proposals;
+   the mock report when it judges right (R-1029).
 2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
    test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.
 3. **Co-ordinator:** DIRECTION.md brought in line with R-1030 (Fable Analysis's file).

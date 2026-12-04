@@ -587,6 +587,9 @@ energy, degen, execution; the last section says where every ruling no other page
   is alive and not in the fight; the flag is
   at home or in a living player's hands, and the run fits before their boost lands at the runner's usual pace; else
   "could not run", with the reason; a snared or pressed runner is judged by the same tests (R-1014).
+  The route to the better call (R-1038, adding to R-1032): his hypotheses tested on their direct results (a kill,
+  deaths, the flag in), each then priced; a hypothesis with too few cases to test is a result, not a failure; new
+  hypotheses come from the blind situations he judges, not from rules he frames cold.
   Made shorter by his 13 points (R-982, amending R-954's form): the opening is the chance at 0:00 and 1:00 only, and "what stood after" is gone; no flag situation on a split decision; the base res timing only on held in base, numbers, a death and the base res; the best alternative only; the Decision then the answer as the first two rows, both bold; a split in the order decision, the split, win chance, pit, morale, main fight; the trade folded into the result, saying which part is on the split and which elsewhere; deaths in a window folded, the counts in the title ("Deaths in this window: One 1, Crew 2"); "reaches at X"; "Mes/A is defended by Crew's Ritualist."; "Crew flagging on Mes/A"; less repetition; more colons ("Deaths: One 15, Crew 0").
 - Like spots: weights measured for each kind of decision (snares matter for the answer to a run, little for push or
   backup flag after a wipe) and a limit on how far a like case may be, "no like spots" said beyond it; both checked

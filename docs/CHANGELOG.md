@@ -2,7 +2,8 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
-## 2026-12-04, Fable Analysis 11 (Opus builder: two rulings, documents only)
+## 2026-12-04, Fable Analysis 11 (Opus builder: three rulings, documents only)
+- R-1038: the better call is found by testing his hypotheses on their direct results, each priced; too few cases is a result; new hypotheses from the blind situations he judges (adds to R-1032; Fable Analysis 9's five-conditions question overtaken). HANDOFF: next ruling R-1039, Fable Analysis's Next.
 - R-1037: in H1, the usual flagger taking the flag is running on a damage when he is a damage dealer by R-1036.
 - R-1036: in his hypothesis H1, "damage" is every player who is not a healer, Ritualists left out for now; DEFINITIONS "Counting players"; HANDOFF: the next ruling R-1037 (now R-1038), and "the 8 monk" (slot 8 only when a backline monk by his bar) under "Decided by Claude".
 
