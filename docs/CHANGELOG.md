@@ -4,6 +4,7 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 
 ## 2026-12-04, night (Opus builder: his answers to the plan audit filed, documents only)
 - R-1025 to R-1031: rulings quote his short answer again, full messages private (D(i)); messages kept verbatim on his PC (audit Q8); he answers Fable in any Fable chat, the co-ordinator tracks the lanes (Q6); more Fable usage for self-checks and cold reads, a trial (Q7); one mock finished report when Fable judges right (Q3); the push on the Lord: Fable Analysis reads first, R-1010 held (Q4, (c)); the proving trial held (D(ii)).
+- R-1032: naming the better call is a goal; the engine's favoured call tested first on his 67 marked flag cards (audit Q1, (c)); R-1008 stands meanwhile.
 - R-1010 and R-1016 marked held where they stand; DEFINITIONS' Lord push line says R-644 stands meanwhile.
 - WORKFLOW.md: the audit's six changes written in (his words whole; the brief to Fable; "Checked against", count first, cold read; builds tested on sentences; the end-state page, the mock report, one screen a proposal, a wrong-turn list); the coordinator's row, talking with him and the questions' rule replaced.
 - HANDOFF: Open for Denning holds only audit Q1, Q2, Q5, the flag proposal, the marking list, the last minutes' view and the 13 points; the rest trimmed to state.
