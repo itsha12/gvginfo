@@ -57,6 +57,11 @@ beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); hi
   unseen matches (all under 0.25 win points); in three kinds (run again, the main fight, the answer to a split) it is no nearer a team's result than the plain average of the call. 321 Classic rows pass, the 2 RACK rows fail (R-983).
 
 ## Next
+0. **Now (2026-12-03, coordinator):** the seven price notes are on main (`docs/opus/price-m1` to `m6`, `price-m5b`);
+   Fable Analysis passes them on his word only (`docs/fable/DIRECTION.md`, `measurements-1.md`, `rankings-1.md`; his
+   answers to Fable's seven questions under Open for Denning, to be filed from R-1001 by the next builder that files
+   rulings). Then Fable Analysis decides the price and directs the builds (WORKFLOW "Fable Analysis"). The items
+   below are older and are now Fable Analysis's to order.
 1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
    `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check and 13a are done (13a found: the record names no Cripple from Caltrops or Harrier's Grasp, to be checked and taken in before the checkpoint, notes 44); next 7, 8, 10 with 9 (after Opus's 3.8, `docs/opus/spec-3.8-vine-obelisk.md`, checked), 6, 11, then the checkpoint (R-991:
    the rest of 13 is round 3's); R-969; R-970. **Before 7, 8, 6 and 11:** read Opus's groundwork, `docs/opus/groundwork-round2.md`
