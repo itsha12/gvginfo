@@ -441,6 +441,8 @@ energy, degen, execution; the last section says where every ruling no other page
   into the base, the stay after a wipe, the split), with the Lord figures beside it, never as a row of its own
   (R-644). Its three signs, read together (R-646): it is early (25:00 is his "maybe" for the cut, not a line he
   has set), one team is already in the enemy's base, and the other team makes no push of its own in return.
+  R-1010, which would build this push as a play of its own, is held (R-1030): Fable Analysis reads the Lord notes,
+  these rulings and his marked Lord rows and puts one proposal; until he rules on it, R-644 stands as written here.
 - "28" is the end of the match, not the clock at 28:00 (R-642): a replay may run to 28:14, and a play for 28:00
   may end in a Lord kill before it, so neither the length of the match nor how it ended tells the play. It is set
   when the match allows, often before the 26:00 base res; about 24:30 is his estimate of the earliest, not a line.

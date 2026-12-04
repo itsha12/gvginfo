@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-04, night (Opus builder: his answers to the plan audit filed, documents only)
+- R-1025 to R-1031: rulings quote his short answer again, full messages private (D(i)); messages kept verbatim on his PC (audit Q8); he answers Fable in any Fable chat, the co-ordinator tracks the lanes (Q6); more Fable usage for self-checks and cold reads, a trial (Q7); one mock finished report when Fable judges right (Q3); the push on the Lord: Fable Analysis reads first, R-1010 held (Q4, (c)); the proving trial held (D(ii)).
+- R-1010 and R-1016 marked held where they stand; DEFINITIONS' Lord push line says R-644 stands meanwhile.
+- WORKFLOW.md: the audit's six changes written in (his words whole; the brief to Fable; "Checked against", count first, cold read; builds tested on sentences; the end-state page, the mock report, one screen a proposal, a wrong-turn list); the coordinator's row, talking with him and the questions' rule replaced.
+- HANDOFF: Open for Denning holds only audit Q1, Q2, Q5, the flag proposal, the marking list, the last minutes' view and the 13 points; the rest trimmed to state.
+
 ## 2026-12-04 (Opus builder: his answers filed as rulings, documents only)
 - R-1001 to R-1007: his seven answers of 3 December to Fable's fresh look at the price (the chance is what teams usually get; the price ties a change to the play that caused it, stacked plays each their share; coverage defined; "about the same" with the range behind a click; the roll dropped, its draft kept, amending R-998; no new matches for now; he marks rankings, `docs/fable/rankings-1.md`).
 - R-1008 to R-1011: his answers of 4 December to the price call's questions 1, 2 and 4 (a better call named only where the data is clear, amending R-990 and R-982's point 5; a healed spike is no movement, coverage on the steady price, amending R-948; the push on the Lord before 28:00 first) and his go for jobs 1 to 3 and the seven speed changes. Question 3 followed the same day: R-1012, the late step at a base res accepted and said in a clause, looked at again when jobs 2 and 3 report.

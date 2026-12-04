@@ -17,7 +17,7 @@ whose a job is. The plan itself is `docs/PLAN.md`; the state is `docs/HANDOFF.md
 ## Who does what
 | Session | Model | Lane and files | What it does |
 |---|---|---|---|
-| Coordinator (one, pinned) | Opus | none but this file, CLAUDE.md's Claude Code section and HANDOFF's "Open for Denning" | Talks with Denning, starts and briefs the lane sessions, sends them his words, checks their work on GitHub, keeps one list of what waits on him |
+| Coordinator (one, pinned) | Opus | none but this file, CLAUDE.md's Claude Code section and HANDOFF's "Open for Denning" | Tracks, assembles and distributes the work so he never tracks the lanes (what each builds, what next, where it is saved; R-1027); starts and briefs the sessions with his words whole; checks their work on GitHub; keeps one list of what waits on him. Does not design |
 | Fable Analysis (a few kept open) | Fable | none; writes direction notes and specifications under `docs/fable/`, which the coordinator commits | Decides what to build and directs the builders; measures results and says what went wrong and how to improve; frames and diagnoses (below) |
 | Reading | Opus, or Fable when Fable Analysis asks | measurement modules (`moments.py`, `jobs.py`, `execution.py`, ...) | Builds to Fable Analysis's specification; the only lane that can move a play; rulings filed; HANDOFF rewritten; the checkpoint (trial, merge, Train batch) |
 | Sentences | Opus, or Fable when Fable Analysis asks | `cases.py` | Builds to Fable Analysis's specification |
@@ -36,7 +36,8 @@ that keeps failing Fable's review goes back to a Fable builder.
   improve. (3) Frames and diagnoses: what a part is for, why the data does or doesn't show something. It keeps one
   direction note (`docs/fable/DIRECTION.md`: the plan, the reasons, what is ruled out) that each session reads first.
 - **What it does not do.** Routing, git, HANDOFF and CHANGELOG rewrites, waiting on runs, building by default. The
-  coordinator commits what it writes. It reads freely and may run read-only scripts outside the repository.
+  coordinator commits what it writes. It reads freely, reads the engine's real output itself before it proposes
+  (R-1028), and may run read-only scripts outside the repository.
 - **When a build needs Fable.** Fable Analysis flags any step it judges needs Fable to build (a reading that is a
   deep GvG call throughout, such as the execution whys), says why, and proposes it to the coordinator; the coordinator
   starts a Fable builder for that step only.
@@ -49,9 +50,51 @@ that keeps failing Fable's review goes back to a Fable builder.
   renamed for their job when briefed. A backup starts its own spares only on a line from him at the desktop.
 - **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). When one
   grows large, the coordinator moves to a fresh one, which reads the direction note.
-- **Relaying to him.** The coordinator gives him Fable's own words: its message or answer in full (or the file it
-  wrote, sent to him), with at most a line or two of framing. No summary in its place (his word: he got much more
-  from the Fable chat itself than from the coordinator's summary).
+- **Talking with him (R-1027).** He answers Fable directly in any Fable chat; the coordinator may just say "answer
+  Fable in chat X". Otherwise it gives him Fable's own words in full (or the file), with at most a line or two of
+  framing, never a summary, and gives Fable his words whole, never a paraphrase.
+
+## His words, kept and handed over whole (the plan audit's change 1; R-1025, R-1026)
+- The coordinator appends every message of his, verbatim, to the private file by date (`.claude/discussion/denning-words/`,
+  on his machine, never in the repository).
+- A ruling quotes his short answer, or the sentence that decides it, and is worded by the session that asked the
+  question, with his message in front of it. His long messages and anything else private stay out of the repository.
+- His standing statements (nothing interim; the why always; he does not code, reads on a phone and will not watch
+  replays to answer a question) sit at the top of `docs/fable/DIRECTION.md`, not only in the coordinator's memory.
+
+## The brief to Fable (change 2)
+- In this order: his message pasted whole; where his earlier words on the subject are; what the plan says about it
+  now; then "say first whether the question is the right one". No options chosen in advance, no "answer briefly".
+- The coordinator does not design, and does not start an Opus session to answer a question about what to build.
+
+## Before anything reaches him (changes 3 and 4; R-1028, a trial)
+- A proposal that defines a unit, a play, a definition or an order opens with a block "Checked against", and the
+  coordinator sends nothing to him without it: (1) his rulings on it (RULINGS and DEFINITIONS searched by subject,
+  the numbers listed, any it amends named); (2) his marks on it (review key, flag cards, Lord rows, execution rows);
+  (3) the engine as it is (the reading's ENGINE_NOTES section and its real output on three matches, read by Fable
+  itself; "I ran nothing" is not allowed); (4) every example he has given, in a table: holds or fails; (5) for a
+  decision, where the price is read and over what window; (6) what was not checked. A proposal to replace or add
+  beside a reading whose build was not read does not go to him.
+- Count first: the builder's "what exists, and how often" comes before the proposal is written up for him.
+- Then a cold read: one fresh Fable session gets the proposal and his words only, with one job, to break it with his
+  examples and rulings (definitions only, not every measurement). He is the third reader, not the first.
+
+## A build is tested against the need (change 5)
+- Every specification carries, written by Fable beforehand, the report's sentence it will produce on named moments,
+  his own where he has given any. The builder returns those sentences as built, and the same on ten moments drawn at
+  random, with links and times; Fable reads the sentences, not a summary.
+- His examples on a subject are its standing test list (the flag examples are the flag work's acceptance list).
+- A pass mark is never a figure alone (coverage, log loss): the figure and the sentences.
+
+## What he sees, and when (change 6)
+- Once: the end-state page, each part of the finished report with one real example line, and what it will not say.
+  He approves it or says what is missing; later proposals name the line of it they change.
+- One mock finished report on a match he knows, when Fable thinks it right (R-1029); he may review again later.
+- Each proposal on one screen: his words it answers, quoted; the proposal in five lines; his examples, holds or
+  fails; what was not checked; the question. The full note beside it.
+- A wrong-turn list kept by Fable Analysis under `docs/fable/`: when anything is withdrawn, one line, a fair question
+  that came back empty or a need of his not delivered, and for the second which check missed it. Read at each round's
+  start; a check that keeps missing is changed.
 
 ## What runs at once
 - At most one Fable builder at a time (Fable Analysis sessions do not count), beside any number of Opus sessions on other files. Sentences runs
@@ -115,8 +158,8 @@ that keeps failing Fable's review goes back to a Fable builder.
 - Every coordinator reply ends with the same four lines: **On GitHub** (what is saved), **Running** (sessions and
   runs, with what each waits for), **Waiting on you** (numbered, each with a recommendation, or "nothing"), **Next**
   (what happens next and who starts it). He should never have to ask where things stand.
-- Sessions are named after their lane and job, so the sidebar reads as the state; only the coordinator talks with
-  him about the plan, and the lane sessions report to the coordinator.
+- Sessions are named after their lane and job, so the sidebar reads as the state. The lane sessions report to the
+  coordinator; Fable Analysis may put questions to him in its own chat (R-1027), and the coordinator tracks them.
 - The coordinator renames itself "GvGInfo CO-ORDINATOR" in its first turn (his word, 1 December), so he always
   knows which session to talk to; the one it replaces is archived once its state is on GitHub.
 - At the start of every coordinator session, its first reply reminds him of everything under HANDOFF's "Open for
@@ -126,8 +169,8 @@ that keeps failing Fable's review goes back to a Fable builder.
 - Saved means on GitHub, confirmed with `git ls-remote` (CLAUDE.md). A session ends every turn with what is on
   GitHub, what is running, and every question for him set out in full (R-329), also written under HANDOFF's "Open
   for Denning".
-- The coordinator brings him only GvG questions, in plain words, numbered, each with a recommendation; technical
-  choices are Claude's (R-899) and listed under "Decided by Claude this round".
+- Only GvG questions go to him, in plain words, numbered, each with a recommendation, and a proposal only with its
+  "Checked against" block and cold read; technical choices are Claude's (R-899), listed under "Decided by Claude this round".
 
 ## Names
 - In the repository he is Denning only: no other name in any file, note, commit message or branch. Commits from

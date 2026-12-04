@@ -8,129 +8,68 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **1. His marking list (he marks later, not now).** Round 1's five reports (R-938; reports 97e1917e): Key moments,
-  grades and "read correctly", ignoring win figures. Step 12, the base res play: Men v Apes 3:28
-  (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map). Step 13b, what became of a death: hold v hook
-  11:03 to 12:00 (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map). Steps 4 and 5 (escapes, target
-  choice on a split): Men v RACK 18:53 (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map), hdm v One
-  15:06 to 15:23 (https://gvg.report/report/2bd43b13-b0d7-5fe4-ab0c-32897209152f#map), BcS v hook 17:09
-  (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map); with them Reading's two questions: is a
-  frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
-  NPCs" (no cut-off set)? Step 13a, a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
-- **The price call (Fable Analysis 2, 2026-12-04; `docs/fable/price-call-1.md`, DIRECTION.md replaced):** the price is
-  batch 18's win model as it is; work moves to reading it (steady price, swings shared out by cause) and an honest
-  verdict test. Batch 18's 10 "worse" families came from the switch of price, not round 2's readings (the stand-in job
-  is not needed). **His go (2026-12-04) for jobs 1 to 3 and the speed changes** (Opus builders, started by the
-  coordinator). **His answers to its four questions (2026-12-04), filed as R-1008 to R-1012 with his go:** (1) (a) a line
-  gives the facts and the result against its own call's usual; a better call is named only where the data is clear;
-  (2) (a) a healed spike is not movement to explain: coverage is counted on the steady price, saved spikes stay
-  execution rows; (4) (a) the push on the Lord before 28:00, with leaving late, is the first missing play (one Fable
-  builder, a round, at his word). **(3) answered (a) and filed (R-1012):** the rare late step at a base res is accepted and said in a clause; the
-  win model is not mended for it now. Fable Analysis looks at it again when jobs 2 and 3 report
-  (`docs/fable/price-call-1-q3.md` section 6).
-- **His answers to Fable's seven questions of 2026-12-03, filed as R-1001 to R-1007** (paraphrased): (1) the
-  chance is what teams usually get from there; "unsure" for an unusual play is fine. (2) The price ties the change in
-  win chance to the play that caused it, stacked plays each with their share. (3) Coverage is the share of the
-  chance's movement given a named play and cause. (4) "About the same" with the range behind a click (not certain).
-  (5) The roll dropped, draft kept. (6) No new matches for now. (7) He marks rankings (`docs/fable/rankings-1.md`).
-- **Job 3 read by Fable (2026-12-04; `docs/opus/price-m7-verdicts.md`, `docs/fable/price-m7-read.md`):** only their
-  boost 30 s away names a better call from the spot itself; the rule is by pair of calls (Fable's, his to overrule);
-  "the lean against running again" is the teams, not the price. Owed: the res-window ruler (question-3 condition 2,
-  Opus, about an hour) and the choice check (before any line names a better call). **Its two questions: answered, filed as R-1013 and R-1014** (a general fact is said neither on
-  the line nor on the tactics page; "send no flag" is a choice only on Fable's three tests, a snared or pressed runner
-  judged by them).
-- **The speed changes are on main (a17e4eec; R-1011):** change 1 (53bb7f75: calibration and series identical on batch
-  18) and changes 2, 3, 4, 5, 7 (pressure split byte-identical on trial 47197235776). Expected: Train batch about 45 min
-  for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
-  min, moves nothing, no fit), or wait for round 3's checkpoint (recommended: the trial now, so a fault is not found at
-  the checkpoint). Change 6 (the ten fits on ten machines) waits.
-- **The plan audit (Fable Analysis 5, 2026-12-04; private notes file fa5-plan-audit.md, not in the repo as it quotes him):** 17 wrong
-  turns, 13 his need not delivered; four causes; six changes. **Eight questions:** (1) must the report name a better call:
-  test the engine's favoured call against his 67 marked flag cards first (recommended); (2) new matches: one big batch
-  near the end with the last fit (recommended); (3) one mock finished report now, with a one-page end state
-  (recommended); (4) the push on the Lord: R-644 (no row of its own) or a play of its own; Fable reads first
-  (recommended, the builder held); (5) the even fight = his R-731/R-781 even fight at any equal number (recommended),
-  and what decides it; (6) definitions answered in the Fable session itself (recommended); (7) a little more Fable
-  usage for self-checks and cold reads (recommended); (8) his messages kept verbatim privately and quoted in rulings
-  (recommended).
-- **The flag decisions: nothing waits on him now.** Read-4's A to G is dropped as the definition (Fable Analysis 4's cold
-  read found five faults; Fable Analysis 3 agrees after checking jobs.py and the rulings); all four of read-4's questions
-  are withdrawn or held. Fable Analysis 4's form (the flag's three states; acts at their own second, passes; the result
-  at the end of the exchange) and its three questions come to him as one proposal once Opus A2's count is in, with
-  Fable Analysis 3's three limits said. Both reads are private (they quote him).
-- **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
-- **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
-  Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
-  fault found"; R-994 Wounding Strike not checked; R-995 NPCs balled on Dervishes only); the price (R-981, R-983).
-- **His remark, kept:** "I feel like the co-ordination in Code since our change has been lacking."
+- **Audit Q1, advice (he asked; the co-ordinator is explaining).** Plan audit (Fable Analysis 5, private, quotes him):
+  must the finished report say which call was better? His question back: is "teams in this spot gained 5 running and
+  lost 10 holding" not the same as "what the guild got against what teams making the same call usually get"? Waits on
+  the co-ordinator's explanation; no ruling yet.
+- **Audit Q2, new matches (an Opus count running).** He says new matches will come in, probably not many are left to
+  add, and wants Opus's count of outstanding matches before he decides (recommended: one big batch near the end with
+  the last fit of the price).
+- **Audit Q5, the even fight (thinking it through with a Fable Analysis).** His gist: even at the stand with no other
+  play is usually a straight 8 v 8 or 7 v 7 with nothing else to do; even fights elsewhere (6 v 6 during a split)
+  carry decisions (is the split winning, run a flag, start a split, collapse; a capped flag lets a team fall back
+  cheaply); even an 8 v 8 may hold a decision (break out to run a flag for 8 v 7), so the fight may sit inside a
+  decision or the decisions inside the fight. He asked for ideas.
+- **The flag proposal.** Fable Analysis 4's form (the flag's three states; acts at their own second; the result at
+  the end of the exchange) is being rewritten after a cold read; it comes to him as one proposal, with its "Checked
+  against" block (WORKFLOW), Opus's count (`docs/opus/flag-questions-count.md`) and Fable Analysis 3's limits.
+- **His marking list (he marks later).** Round 1's five reports (R-938; reports 97e1917e): key moments, grades, "read
+  correctly", ignoring win figures. Step 12, base res: Men v Apes 3:28 (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map).
+  Step 13b, what became of a death: hold v hook 11:03 to 12:00 (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map).
+  Steps 4, 5 (escapes, target choice on a split): Men v RACK 18:53 (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map),
+  hdm v One 15:06 to 15:23 (https://gvg.report/report/2bd43b13-b0d7-5fe4-ab0c-32897209152f#map), BcS v hook 17:09
+  (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map), with Reading's two questions: is a frontliner
+  the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
+  a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
+- **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
+- **Answered today, filed R-1025 to R-1031:** rulings quote his short answer, full messages private (R-1025); messages
+  kept verbatim on his PC (R-1026); he answers Fable in any Fable chat, the co-ordinator tracks the lanes (R-1027);
+  more Fable usage for self-checks and cold reads, a trial (R-1028); one mock finished report when Fable thinks right
+  (R-1029); the push on the Lord: Fable Analysis reads first, R-1010's builder held (R-1030); the proving trial held (R-1031).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
-beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); his to overrule: "Decided by Claude".
+beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-03; rulings to R-1024, SO THE NEXT RULING IS R-1025)
-- **Round 2's checkpoint, cut down (R-998 to R-1000; Opus ran it, a one-time exception):** lanes merged on `round2`, trial 47197235776 held every gate (323 Classic rows, the two RACK rows among them; 15 truths); merged into main; the Train batch 47206431538 (add_batch no, 71 min, success; batch 18) is the fit of record with R-999's two inputs: held-out log loss 0.347 (batch 17 0.393; strength alone 0.483), a certain boost the third input by weight; 323 Classic rows, 15 truths, digest the same; families 13 better, 33 no clear difference, 10 worse, 4 too few. For Fable (not broken): the report's line "Priced by the stand-in ... (R-904)" is stale, the families' files say `priced_by` the win model (learning.py's wording); the series step took 12 min of prepare's 30 (`cases.winmodel_series` loads a fold's model per match and keeps every table, `match_table(keep=True)`). Reading's steps 7, 8, 10 with 9, 6, 11 and the res and Lord-kill blind spots are now the roll round's (R-998). The lines below are the state before it.
-- **The price's blind spots (R-996, R-997; notes 45 "The sixth run"):** run 46977256024 read (six candidates on `round2-reading` 58b5bfdf, each against the wide set). **Kept, for his word:** a certain boost counted in morale's place (clear gain whole and before a boost; RACK v OG falls at 6:40, when the boost is certain, not at 6:57) and the numbers after the res for the last two minutes alone (+0.0135, clear). **Not mended:** the res (Book v Fun still 96% 5 s before three enemies come back) and a Lord kill under way (One v Team, Dz v hook unchanged; his position point, R-997, is not answered by this build). Next build, not started: the state itself as one input ("this Lord dies before help comes"; the numbers after the res in players alive's place near the res). Nothing switched, nothing fitted of record.
-- **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play
-  moved) is in `round2-reading`; its series, mirrored: `winmodel-series` 120da00. Nothing but documents is on main.
-- **`round2-reading` (58b5bfdf; notes `docs/engine_notes/44-round-2.md`):** round 2's steps 0 to 5, 12, 13a and 13b,
-  R-947's check (`execution.py gap`: faults account for 8% of the spread of the gaps, 26% of the shortfall has no
-  fault found; three largest no-fault moments a kind, to be looked at before he is shown them), instant skills' uses, R-989's five matches out, `price-switch` and main merged in. 323 Classic rows pass; the
-  development set is 82 matches, 6,936 plays; no step moved a play. Counted: 1,007 (the fits lose R-989's five at
-  round 2's checkpoint). Round 1's Train batch: run 46674645824, main 520e408.
-- **`round2-sentences` (e47ce0ed; notes 22):** the base res clock on a hold, a numbers advantage, a death and the base res (R-982, 4) and spikes saved, each team (R-916), `cases.py res-clock`; the win model's price the default in `cases.py` (a series is needed, also by `export.py`); `cases.py usual` writes every decision's sentence in R-962's form, with R-993's ending. **The gate (R-956; `cases.py gate`) has landed:** no kind's usual result leans on
-  unseen matches (all under 0.25 win points); in three kinds (run again, the main fight, the answer to a split) it is no nearer a team's result than the plain average of the call. 321 Classic rows pass, the 2 RACK rows fail (R-983).
+## State (2026-12-04; rulings to R-1031, SO THE NEXT RULING IS R-1032)
+- Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
+  taken in (R-1006). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
+  ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
+  trial held (R-1031).
+- Next round (R-1016): the even fight (Fable Analysis specifies first; Q5 open) and the push on the Lord (held, R-1030).
+  The flag decisions follow (R-1019). Not yet in DIRECTION.md: R-1030's hold (it still says the Lord builder "can start").
+- WORKFLOW.md now holds the audit's six changes (R-1025 to R-1029): his words whole; the brief; "Checked against",
+  count first, cold read; builds tested on sentences; the end-state page and one mock report; a wrong-turn list.
+- `round2-reading` 58b5bfdf and `round2-sentences` e47ce0ed: older lane branches (notes 44, 22); their open steps
+  (Reading 7, 8, 10 with 9, 6, 11; Sentences' account parts and the Lord push wording) are Fable Analysis's to order.
 
 ## Next
-0. **Now (2026-12-03, coordinator):** the seven price notes are on main (`docs/opus/price-m1` to `m6`, `price-m5b`);
-   Fable Analysis passes them on his word only (`docs/fable/DIRECTION.md`, `measurements-1.md`, `rankings-1.md`; his
-   answers to Fable's seven questions under Open for Denning, to be filed from R-1001 by the next builder that files
-   rulings). Then Fable Analysis decides the price and directs the builds (WORKFLOW "Fable Analysis"). The items
-   below are older and are now Fable Analysis's to order.
-1. **Reading, round 2's Phase B on `round2-reading`** (notes 44 round 2; the order is the specification's section 6,
-   `docs/opus/execution-round2-draft.md`; PLAN 8): R-947's check and 13a are done (13a found: the record names no Cripple from Caltrops or Harrier's Grasp, to be checked and taken in before the checkpoint, notes 44); next 7, 8, 10 with 9 (after Opus's 3.8, `docs/opus/spec-3.8-vine-obelisk.md`, checked), 6, 11, then the checkpoint (R-991:
-   the rest of 13 is round 3's); R-969; R-970. **Before 7, 8, 6 and 11:** read Opus's groundwork, `docs/opus/groundwork-round2.md`
-   (each item's data checks and specification, marked done or open, with the commit it was checked against); check
-   it against the data and the code, then build on it (R-994: no Wounding Strike in tier 1; R-995: step 6 Dervishes only).
-   **With step 9 (R-992):** the obelisk's first-minute cap as a decision of the opening, after 3.8 is checked on the data.
-   **Wanted by Sentences:** the result at the exact second a flag exchange ends (R-986), the base res play's record at
-   30 s, a death's chance 20 s on (R-985), the opening's two rewordings. **Wanted from Sentences:** `usual_lines`
-   records with `window` and `foe`, and `cases.py usual` over every match (R-947's check at the checkpoint).
-2. **For Sentences and Report, from Reading** (notes 44 round 2): `flag_cost[rid]`'s `even`, `runner_pushed`,
-   `deaths[i].after`, `escapes`, `split_targets`, `snares` (13a; not its `landed` for Caltrops and Harrier's Grasp), each said by its `execution.say_*`.
-3. **The switch (R-981, R-983).** The fit of record is round 2's checkpoint Train batch. **Sentences (`cases.py`), on the series of `winmodel-series`:** done: the price the default, the win chance line, and (fcb5cfb7) R-993's wording,
-   the gate, the records for R-947's check, a split's like-spots line at 60 s. Done too (e47ce0ed): R-982's point 4 and spikes saved. Left: the account's parts (need each reading's contributions in the series); the Lord push with aggressiveness, which waits on Reading (`own_lord_spells`, `attackers_blinded` on the `lord` play, notes 22).
-   **For Report from Sentences:** `res_lines` (the base res row of the four kinds) and `spikes_saved[rid].line`, both in `cases.py res-clock --json`; take `lines.usual` in
-   the place of `similar` on a split's card; the gate's table is `cases.py gate --json`.
-   **Report:** built on `round2-team-report-3` fbaf7b0: R-982's page share; each decision's sentence with a marking box
-   behind `LINES_ON` (off until R-947's check and the gate, R-990; `#/report/<id>/lines` shows it). Lands at the checkpoint.
-4. **Opus:** groundwork while Fable's usage runs short (started 2 December, his word): `docs/opus/groundwork-round2.md`, the data
-   checks (R-707) and a specification for steps 7, 8, 6 and 11 and the Lord record's Blind and Blurred Vision misses;
-   `docs/opus/` only. **Done:** 3.8, `docs/opus/spec-3.8-vine-obelisk.md` (Reading checks it before step 9). On `opus-spec38`
-   4a41f1b, to land before the checkpoint's Train batch: the series written, used by the reports and kept (`winmodel-series`,
-   LATEST); `digest.py`'s hash of the execution measures; `tools/golden/coverage.py`, the grid's count and first ledger.
-5. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
+1. **Fable Analysis:** R-1030's read of the Lord (ENGINE_NOTES 25, R-640 to R-656, his marked Lord rows), then one
+   proposal; Q5 with him; the flag proposal rewritten; the mock report when it judges right (R-1029).
+2. **Opus:** the count of outstanding matches (Q2, running).
+3. **Co-ordinator:** Q1's explanation to him; DIRECTION.md brought in line with R-1030 (Fable Analysis's file).
+4. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
-- R-989: the sixth match with no one base res (yM v RV da4ecc5f) has a length that fits its Lord's death and stays
-  in, on the mark; a match joins the list only at his word. PLAN's rewrite (R-990): the grid's four states as read.
-- Steps 2 to 13b (notes 44, each step's "Decided by Claude"): a main fight's seconds go to a play with half or more
-  of its side, smallest 2 v 2; a pusher is named by the push record or a hit in the 10 s before; an escape is read
-  over the split's own collapse, a removal interrupted still a fault; a kill attempt on a job to kill is right on a
-  backline monk, wrong on a frontliner with their monk there; the base res offset from 3 s on two agreeing returns; a
-  cancelled res is counted, not named; an unexplained return (3 of 1,511) is "not recorded".
-- Sentences, the gate: the new sentences are shown for every kind, since none leans (a kind "holds" under 1 win point of lean); the endings where the call is the usual worse one ("Lost on the call and on execution").
-- Sentences, the times of the kinds he did not name (R-984): fall back after kills, up, 90 s; a push on their
-  flagger 60 s; a trade with a split 60 s; with a runner away or players on the way, the answers as after kills (pit
-  60 s, footmen 90 s, NPCs 60 s, a backup flag 60 s); up at the main fight, send more on our split 60 s, collapse or
-  pull a defender back on theirs 60 s; "stay and kill" and "stay and fight" at the time of the best other answer. The chance counts three times a variable (R-988). Two answers "stand apart" where their 90% ranges do not touch; "about the usual" inside the usual's range.
-- Sentences' wordings and the price's choices: notes 22 and 45; the handoffs of main ade047f9 and 8171ecc.
+- R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each
+  step's "Decided by Claude" in notes 44 and 22; the price's choices in notes 45.
+- R-1028's cold read is for definitions only, not for every measurement (the audit's change 4).
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
-- The "Price candidates" workflow: wanted, the gain over "as it is" in its table (today from a scratch script) and
-  the run's tables kept in the artifact (a moment's inputs cannot be read without them).
+- The "Price candidates" workflow: wanted, the gain over "as it is" in its table, and the run's tables kept in the artifact.
 
 ## Cautions
-- `moments.py all` (run_all: 4 workers, max_tasks_per_child=4) hangs after 16 matches on Windows / Python 3.12 (retired workers not replaced); rerun in rounds with a timeout (it resumes from its parts) until the Reading lane fixes it (B5, 2026-12-04).
+- `moments.py all` (4 workers, max_tasks_per_child=4) hangs after 16 matches on Windows / Python 3.12; rerun in rounds
+  with a timeout (it resumes) until Reading fixes it (B5, 2026-12-04).
 - Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's
   files (R-900). Fetch before every push. Say how many plays a fault's fix would move.
