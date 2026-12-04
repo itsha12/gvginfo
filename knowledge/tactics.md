@@ -526,6 +526,14 @@ against general principles rather than past games. Match-by-match evidence lives
   boosts every 2 minutes. A split plan has to win more than the boosts it gives away. [Men v Team] [RACK v hdm M]
 - `F32` **Claude:** A good runner can swing the flag game on its own: moving a mobile player onto the flag turned a
   lost stand into 459 s of holding and 3 boosts. [OG v chic]
+- `F55` **Denning:** Contesting a boost is worth less the nearer the boosting team already stands to the full +10%
+  morale: a team that has boosted twice with no deaths gains little more, so leaving the flag out can be right. A team
+  still carrying death penalty gains a lot from its boost. [Book v Apes] [hdm v One]
+- `F56` **Denning:** A team sometimes leaves its flag out though it could bring it in, because the run would cost too
+  much (it expects deaths, or NPCs lost, on the way). Could have run is not should have run. [Book v Apes]
+- `F57` **Denning:** There is no one moment at which a team decides to contest a boost. It may keep its runner in the
+  fight for a while (a minute, say) to try for a kill, and run only if that fails. 30 s before the boost is too late:
+  from an 8v8 at the stand no player in any hall can leave, take the flag from the spawn and be back in time.
 
 ## 6. Kills, death penalty and timing
 - `K1` **Denning:** "After time": dying shortly after the 2 minute base res, so the player waits almost the full 2
