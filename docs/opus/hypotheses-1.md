@@ -18,6 +18,7 @@ Cut points marked "Claude's" are choices Fable Analysis may overrule. A verdict 
 | H4. Running a flag through eight when two or more down and stuck in base | leans (the flag in less often than runs in general, not than other runs two down; no extra deaths) |
 | H4b. Running through eight while two or more are away on an unanswered split | leans overall; does not hold in his own picture (all eight alive, down only by the split) |
 | H3. Capping first as eight in the first two minutes against seven with one back | too few |
+| H5. A runner on death penalty dies more often on the run, and the flag is lost with him | holds |
 | Job 0. Does the price treat every death the same? | the price is fair on average; a monk down long, and a monk with no res ready, cost more |
 
 ## Job 0. Does the price treat every death the same?
@@ -214,6 +215,41 @@ those cells:
   most of those spots have players dead as well as away.
 - In his own picture the flag gets in as often either way and the deaths do not differ.
 - Not checked: what became of the split (its kills, NPCs and deaths); the spot is taken from the table, not from a split play.
+
+## H5. A runner on death penalty dies more often on the run, and the flag is lost with him
+
+Hypothesis: a flagger on heavy death penalty should be replaced, because he is likely to die on the run and the team then loses
+the flag as well as the death. **Verdict: holds.**
+
+Count: the H4 runs, 10,307; the rates use the 10,043 with 90 s or more left (1,006 matches). The runner's morale at the second
+he leaves (`state.morale`), in H2's bands. Held alike: the fight state (H2's thirds, the reading at the leaving), own alive
+(8 / 7 / 6 or fewer), theirs alive (6 or more / 5 / 4 or fewer), most of their main group on the drawn flag run, the runner a
+backline monk, the minute in fives (9,128 runs with a fight state reading).
+
+| runner's morale | runs (matches) | runner died, % | in at all, % | in in time, % | returned, % | given he died: returned / not in, % |
+|---|---|---|---|---|---|---|
+| boosted | 1,317 (380) | 2.4 (1.6 to 3.1) | 85.5 | 76.2 | 10.4 | 55 / 71 (31 deaths) |
+| 0 | 7,161 (1,006) | 4.7 (4.2 to 5.1) | 85.1 | 72.8 | 12.6 | 73 / 86 (334) |
+| -1 to -15 | 1,163 (462) | 8.0 (6.7 to 9.4) | 79.9 | 70.1 | 17.6 | 77 / 95 (93) |
+| -16 to -30 | 275 (166) | 12.7 (9.3 to 16.3) | 76.0 | 68.4 | 21.8 | 77 / 80 (35) |
+| below -30 | 127 (82) | 17.3 (11.4 to 23.8) | 59.1 (51.1 to 66.7) | 49.6 | 35.4 | 68 / 95 (22) |
+
+Each band less the 0 band, held alike (points; no information = the band shuffled inside the cells):
+
+| runner's morale | runner died | flag in at all | returned |
+|---|---|---|---|
+| boosted | -0.3 (-1.4 to +0.8) | -3.5 (-5.6 to -1.4); no information ±1.9 | +1.6 (-0.3 to +3.7) |
+| -1 to -15 | +3.9 (+2.4 to +5.6); no information ±1.3 | -6.6 (-8.6 to -4.3); no information ±1.9 | +5.9 (+3.6 to +8.4) |
+| -16 to -30 | +7.6 (+4.5 to +11.3); no information -2.4 to +2.9 | -9.2 (-14.3 to -3.6); no information ±4.1 | +9.1 (+4.5 to +13.4) |
+| below -30 | +13.2 (+6.8 to +19.9); no information -2.9 to +4.5 | -28.1 (-35.5 to -19.7); no information ±5.8 | +24.0 (+17.0 to +32.0) |
+
+- Holding the fight barely moves the gaps (runner died +3.6 / +8.3 / +12.9 raw).
+- Inside one match (the same team's runs on different runners in different bands, 8,920 pairs): where exactly one runner died,
+  it was the lower-morale one in 64.1% (55.2 to 72.1; no information 44.3 to 55.3).
+- The usual flagger (most carrying seconds on his team) alive and at -16 or worse when a run leaves: he ran anyway 191 times (90
+  matches; runner died 14%, flag in 75%, returned 24%), somebody else ran 164 times (99 matches; 10%, 72%, 23%). Teams rarely swap
+  him for death penalty: he ran 54% of runs at -16 or worse against 59% above it. Plain rates, no ranges.
+- Not checked: a boosted runner's flag gets in 3.5 points less often than one at 0 once held, which is not explained here.
 
 ## H3. Capping first as eight in the first two minutes against seven with one back
 
