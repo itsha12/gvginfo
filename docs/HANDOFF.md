@@ -25,14 +25,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
   a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
-- **Answered today, filed R-1025 to R-1031:** rulings quote his short answer, full messages private (R-1025); messages
-  kept verbatim on his PC (R-1026); he answers Fable in any Fable chat, the co-ordinator tracks the lanes (R-1027);
-  more Fable usage for self-checks and cold reads, a trial (R-1028); one mock finished report when Fable thinks right
-  (R-1029); the push on the Lord: Fable Analysis reads first, R-1010's builder held (R-1030); the proving trial held (R-1031); naming the
-  better call is a goal, tested first on his 67 marked flag cards (R-1032, audit Q1, (c)); new matches wait until
-  there are more than the 24 of 1 to 3 December to fetch (R-1033, audit Q2); the even fight is no play: a decision
-  sets the terms of a fight (R-1034, audit Q5); the status-quo measurement is to be made (R-1035); the better call is
-  found by testing his hypotheses on their direct results (R-1038).
+- **Answered today, filed R-1025 to R-1038** (search RULINGS): his short answers quoted (R-1025, R-1026); Fable chats
+  (R-1027, R-1028); the mock report (R-1029); the Lord held (R-1030); trial held (R-1031); the better call a goal
+  (R-1032), found by testing his hypotheses (R-1038); new matches wait (R-1033); the even fight no play (R-1034); the
+  status-quo measurement (R-1035); H1's damage and flagger (R-1036, R-1037).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
