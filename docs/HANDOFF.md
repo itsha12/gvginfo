@@ -19,14 +19,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   NPCs" (no cut-off set)? Step 13a, a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **The price call (Fable Analysis 2, 2026-12-04; `docs/fable/price-call-1.md`, DIRECTION.md replaced):** the price is
   batch 18's win model as it is; work moves to reading it (steady price, swings shared out by cause) and an honest
-  verdict test. Batch 18's 10 "worse" families came from the switch of price, not round 2's readings (answered; the
-  stand-in job is not needed). Jobs 1 to 3 (Opus, stored data, no play moves) and the faster Train batch (about 71 to
-  46 min, standing yes) wait only on his go. **Four questions for him:** (1) a line when calls cannot be told apart
-  (19 in 20): (a) facts and result against its own call's usual, a better call named only where clear (recommended),
-  (b) always name the usually better call, (c) hold lines back; (2) a healed spike is not movement to explain, coverage
-  on the steady price (recommended (a)) or every dip given a play (b); (3) the rare late step (Book v Fun 1:55): (a)
-  accept and say it in a clause (recommended) or (b) mend the win model first; (4) which missing play first: (a) the
-  push on the Lord before 28:00 with leaving late, one Fable builder (recommended), or (b) the even fight at the stand.
+  verdict test. Batch 18's 10 "worse" families came from the switch of price, not round 2's readings (the stand-in job
+  is not needed). **His go (2026-12-04) for jobs 1 to 3 and the speed changes** (Opus builders, started by the
+  coordinator). **His answers to its four questions (2026-12-04), to be filed with the rulings below:** (1) (a) a line
+  gives the facts and the result against its own call's usual; a better call is named only where the data is clear;
+  (2) (a) a healed spike is not movement to explain: coverage is counted on the steady price, saved spikes stay
+  execution rows; (4) (a) the push on the Lord before 28:00, with leaving late, is the first missing play (one Fable
+  builder, a round, at his word). **(3) open:** the rare late step (Book v Fun 1:55, Fun at 98% five seconds before
+  three of Book stand at the res): accept and say it in a clause, or mend the win model first. He is unsure and asked
+  Fable to explain more; Fable Analysis 2 is writing that.
 - **His answers to Fable's seven questions of 2026-12-03, to be filed as rulings from R-1001** (paraphrased): (1) the
   chance is what teams usually get from there; "unsure" for an unusual play is fine. (2) The price ties the change in
   win chance to the play that caused it, stacked plays each with their share. (3) Coverage is the share of the
