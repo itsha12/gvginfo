@@ -29,14 +29,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   the plan, draft kept on file. (6) No new matches for now (about 30 waiting). (7) Hold scenario marking until
   measurement 5; he is happy to mark rankings (orders of moments), which is easier than match reviews. **Go-ahead given
   for Fable's six measurements on stored data** (Fable Analysis directs, an Opus Builder runs them).
-- **Fable Analysis's three questions (2026-12-03; `docs/fable/DIRECTION.md`, measurements on four Opus Builders):**
-  (1) eleven rankings to mark for measurement 5 (pit NPC lost at 10:00; a boost by morale; two up by seconds to the
-  res; where an even 8v8 is fought; a 1,000 Lord damage lead by the clock; a Lord push by what is left in the pit; a
-  runner near the stand by where our snarer is; who is dead for 60 s; monks out of energy against a dead or 45% monk
-  or 2 down; a split of two by who is home; held in base from 20:00 by Lord damage): mark now (recommended) or after
-  the results; (2) a death at the main fight while a split is out (DMG v chic 20:40): filed under the main fight with
-  "a monk short because of the split" named (recommended), shared, or filed under the split's answer; (3) the "leave
-  20 s sooner" figure from like spots in real matches (recommended) or only with a roll.
+- **Fable Analysis's three questions: answered 2026-12-03** (`docs/fable/rankings-1.md`: his eleven rankings with
+  their "depends on", and (a) on both the death while a split is out and the "leave 20 s sooner" figure). All six
+  measurements are on main (`docs/opus/price-m1` to `m6`); measurement 5 is being extended to his new orders. **Fable
+  Analysis waits for his word** (his Fable allowance is used up): nothing goes to Fable until he says.
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
