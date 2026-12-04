@@ -2,13 +2,23 @@
 
 Read only, on stored batch 18 data (the 1,007 counted matches, main's engine code, the held-out price series of calibration
 970818d5); nothing was fitted and nothing run on GitHub. Directed by Fable Analysis 11; measured by Opus Builder A2.
-Rulings applied: R-1036 (damage in H1), R-1037 (the usual flagger in H1). Scripts and raw outputs are kept beside the session notes
-(`hypotheses-results/`), not in the repository.
+Rulings applied: R-1036 (damage in H1), R-1037 (the usual flagger in H1). Scripts and raw outputs, with ten random cases a side
+and every case of a small row, are kept beside the session notes (`hypotheses-results/`), not in the repository. Each hypothesis
+is set out in paraphrase.
 
 Common rules: every figure gives its cases and matches; ranges are 90%, from drawing whole matches again (1,000 draws); the
 no-information check shuffles the label being tested inside the cells held alike (200 shuffles); "too few" under 15 cases a
 side. The steady price is the median of seven 5 s readings of the held-out price; past a match's end its result stands in.
-The cut points below marked "Claude's" are choices Fable Analysis may overrule.
+Cut points marked "Claude's" are choices Fable Analysis may overrule. A verdict is a reading of the data, not advice.
+
+| hypothesis | verdict |
+|---|---|
+| H2. A spike on a target on death penalty kills more often than one on a boosted target | holds (for death penalty; the boost gives no protection once the fight is held) |
+| H1. Two of their damage dead: staying, or running on the 8 monk, beats running on a damage dealer | holds on kills; the 8 monk's flag gets in less often |
+| H4. Running a flag through eight when two or more down and stuck in base | leans (the flag in less often than runs in general, not than other runs two down; no extra deaths) |
+| H4b. Running through eight while two or more are away on an unanswered split | leans overall; does not hold in his own picture (all eight alive, down only by the split) |
+| H3. Capping first as eight in the first two minutes against seven with one back | too few |
+| Job 0. Does the price treat every death the same? | the price is fair on average; a monk down long, and a monk with no res ready, cost more |
 
 ## Job 0. Does the price treat every death the same?
 
@@ -42,7 +52,7 @@ before (2,067 deaths, 473 matches).
   -0.52, Lord -0.24, flag -0.10), another player's -0.61 (kills -0.38, Lord -0.13, flag -0.10). The monk's extra is
   monks_alive_diff, monk_dp_diff and Lord health lost in the window.
 
-## Job 0b. Is the price fair after a death, by who died?
+### Job 0b. Is the price fair after a death, by who died?
 
 From the steady price 20 s after each single death: the match result less it (the ruler), the price 90 s further on less it,
 and the team's own deaths in the 90 s after the death.
@@ -58,15 +68,14 @@ and the team's own deaths in the 90 s after the death.
   monk loses more players after it, and the price already carries it.
 - Death penalty: the price 90 s on drifts down after a death on heavy death penalty (-0.90 at -16 to -30, -0.76 below -30;
   spread 1.46 against no information 0.20 to 1.06); the ruler stays inside no information. A slow price, not a wrong one by
-  the result.
-- The res clock: flat in both outcomes.
+  the result. The res clock: flat in both outcomes.
 
 ### Who died by how long he was down, and the whole cost (Job 0c)
 
-Time down = the seconds from the death to the first second he is alive again (raised in the fight or at the base); a player
-never raised before the match's end is a band of his own. Job 0c = the steady price 10 s before less 90 s after. Time down is
-known only afterwards: a monk stays down long partly because the fight went badly, so the long-down rows carry the cost of
-that whole spot.
+Denning's guess: a monk who cannot be raised costs more than a damage dealer down as long. Time down = the seconds from the
+death to the first second he is alive again (raised in the fight or at the base); a player never raised before the match's end
+is a band of his own. Job 0c = the steady price 10 s before less 90 s after. Not checked: time down is known only afterwards,
+and a monk stays down long partly because the fight went badly, so the long-down rows carry the cost of that whole spot.
 
 Backline monk less any other player, price 20 to 80 before (90% range; no information = who died shuffled inside price bands):
 
@@ -86,7 +95,10 @@ Backline monk less any other player, price 20 to 80 before (90% range; no inform
 
 ## H2. A spike on a target on death penalty kills more often than one on a boosted target
 
-Every kill attempt of main's `execution.attempts` (31,667 in 1,006 matches); killed = the record's `killed`; the target's
+Hypothesis: spiking a player at -30% death penalty leads to a kill more often than spiking one at +10% morale.
+**Verdict: holds for death penalty; the boost's protection is not seen once the fight state is held.**
+
+Count: every kill attempt of main's `execution.attempts`, 31,667 in 1,006 matches; killed = the record's `killed`; the target's
 morale at the first big hit (`state.morale`, agreeing with the record's `state.ceiling` on every attempt). Held alike: the
 attacker's fight state (the table's `fight_state`, thirds of the attempts: Claude's cut points +0.02 and +0.16), numbers at the
 main fight, a backline monk target, the target team's backline monks alive, the minute in fives.
@@ -99,22 +111,58 @@ main fight, a backline monk target, the target team's backline monks alive, the 
 | -16 to -30 | 2,872 (719) | 45.8 (43.8 to 47.7) | +9.0 (+7.1 to +11.1) | +11.3 (+9.3 to +13.1) |
 | below -30 | 1,615 (445) | 55.2 (52.9 to 57.9) | +16.0 (+13.9 to +18.5) | +18.6 (+15.8 to +21.9) |
 
-- No-information ranges are within ±2.7 points everywhere.
+- No information: within ±2.7 points everywhere.
 - Inside one match (same attacking team, two targets in different bands within 3 minutes, 71,198 pairs): the lower-morale
   target was the one that died in 58.6% of split pairs (56.4 to 60.6; no information 48.8 to 51.2). A boosted target against
   one at 0: 400 against 376, no edge.
-- Holds: the kill share rises step by step with death penalty, about two thirds of the raw rise survives holding the fight
-  state, and it survives the pairs. The boost's protection is not seen once the fight state is held.
-- Limits: an attempt is also told by a burst that takes two thirds of a hurt player's health, which a lower ceiling meets
+- About two thirds of the raw rise survives holding the fight state; the rest was teams on death penalty losing the fight.
+- Not checked: an attempt is also told by a burst that takes two thirds of a hurt player's health, which a lower ceiling meets
   more easily; some records show health 0% at the first big hit and the target living.
 
-## H4. A flag run through eight when two or more down and stuck in base
+## H1. Two of their damage dead: stay, run on the 8 monk, or run on a damage dealer
 
-A run = a flag life from the pickup at the own spawn (`Moments.flag_lives`), read at the second its carrier first stands
+Hypothesis: when two of the other team's damage dealers are dead, staying to kill, or running the flag on the 8 monk, is better
+than running it on a damage dealer. **Verdict: holds on kills, also with the fight held alike; the 8 monk's flag gets in less
+often than a damage dealer's.**
+
+Count: damage (R-1036) = not a healer and not a Ritualist; the usual flagger who is a damage dealer runs on a damage (R-1037). A
+moment = the first second two or more of the other team's damage are dead at once; the call = who first picks up the team's
+flag in the next 30 s; the 8 monk = party slot 8 (`data/matches`) and a backline monk by his bar. 1,612 moments in 739 matches
+with 90 s or more left (891 with less left out, mostly end-of-match collapses).
+
+| call | cases (matches) | kills in 90 s | own deaths | own flag in, % | price 90 s on |
+|---|---|---|---|---|---|
+| nobody carries | 1,265 (650) | 2.62 (2.51 to 2.74) | 0.19 | 22 | +0.6 |
+| the 8 monk | 89 (75) | 2.51 (2.13 to 2.88) | 0.13 | 71 (63 to 79) | +1.5 |
+| a damage dealer | 194 (157) | 1.46 (1.28 to 1.66) | 0.19 | 80 (75 to 84) | +0.3 |
+| the usual flagger, not a damage dealer | 21 (21) | 1.95 | 0.29 | 71 | +1.8 |
+
+Held alike: the fight state at the moment (H2's thirds), their damage dead (two; three or more), own alive (8 / 7 / 6 or fewer),
+theirs alive (6 or more / 5 / 4 or fewer), the minute in fives (Claude's bands); then also the flag's state (at the spawn, a
+runner out, own cap just landed) and the price band. Each call less a damage dealer:
+
+| comparison | kills in 90 s | own deaths | own flag in, points | price 90 s on |
+|---|---|---|---|---|
+| nobody carries, the fight held | +1.18 (+0.94 to +1.45); no information ±0.3 | +0.04 | -60 | +0.6 (-1.4 to +2.2) |
+| the 8 monk, the fight held | +1.10 (+0.71 to +1.55); no information ±0.5 | 0.00 | -14 (-25 to -3); no information ±12 | +1.4 (-2.8 to +4.9) |
+| nobody carries, all held | +1.28 (+1.02 to +1.61) | +0.05 | -61 | +1.3 (+0.2 to +3.0) |
+| the 8 monk, all held | +1.19 (+0.65 to +1.76) | +0.04 | -16 (-28 to +1) | +1.4 (-3.4 to +5.7) |
+
+- The 8 monk's kills gap survives holding the fight (+0.97 before, +1.10 after); so does staying's (+1.05 before, +1.18 after).
+- The flag at the spawn alone gives the same: nobody carries +1.48 kills, the 8 monk +0.97 (+0.44 to +1.49), the fight held.
+- The price is not clearly better within 90 s but for staying with everything held (+1.3, from +0.2).
+- Not checked: the call is read after the moment; the fight beyond the cells above is not held.
+
+## H4. Running a flag through eight when two or more down and stuck in base
+
+Hypothesis: running a flag through the other team's eight when more than two players down and stuck in the base is less likely
+to get in and more likely to cost deaths. **Verdict: leans.**
+
+Count: a run = a flag life from the pickup at the own spawn (`Moments.flag_lives`), read at the second its carrier first stands
 outside his home (10,307 runs). Stuck in base = `features._fight_base` -1. Through eight (Claude's) = more than half of the
-enemy's living main group within a spell range of a drawn flag run of the team's side. Run time (Claude's) = the side's
-shortest drawn flag run walked at the carry speed. 39 of the 69 runs of the case leave within 90 s of the match's end, so the
-table keeps runs and spots with 90 s or more left.
+enemy's living main group within a spell range of a drawn flag run of the team's side. Run time (Claude's) = the side's shortest
+drawn flag run walked at the carry speed. 39 of the 69 runs of the case leave within 90 s of the match's end, so the table keeps
+runs and spots with 90 s or more left.
 
 | runs | cases (matches) | runner died, % | in within run time + 30 s, % | in at all, % | returned, % | team deaths in 90 s |
 |---|---|---|---|---|---|---|
@@ -125,50 +173,55 @@ table keeps runs and spots with 90 s or more left.
 | stuck, not two down | 169 (123) | 9 | 73 | 82 | 15 | 1.35 |
 | same spot, nobody running within 30 s | 650 spots (398) | | | | | 2.77 (2.55 to 3.00) |
 
-- The flag gets in less often than runs in general (-14 points; no information -11 to +9), about as often as other runs made
-  two down. The deaths belong to the spot: a team in it that does not run loses as many.
+- No information (the case's label shuffled inside bands of the minute): in at all -14 points against -11 to +9; deaths
+  +1.98 against ±0.35.
+- The flag gets in less often than runs in general, about as often as other runs made two down; the deaths belong to the
+  spot, since a team in it that does not run loses as many.
+- Not checked: nothing beyond the minute is held alike in the gap.
 
 ### H4b. Two or more away on a split, not answered
 
-The spot: the team's `main_diff_smooth` -2 or worse with its `split_diff_smooth` +2 or more (own less enemy players on a split),
-one case per stretch; 2,066 spots with 90 s or more left. Side 1: a run leaves while the spot holds. Side 2: the run leaves
-after the other team answers (the main fight no longer two down, the split still out), within 90 s.
+Hypothesis (his later picture): a team not really behind with two or more splitting should not run a flag through the other
+team's eight, but wait for the split to be answered and run then. **Verdict: leans over all spots; does not hold in his own
+picture (all eight alive on both teams, the main fight down only by the split).**
 
-| side | cases (matches) | runner died, % | in in time, % | in at all, % | team deaths in 90 s |
+Count: the spot = the team's `main_diff_smooth` -2 or worse with its `split_diff_smooth` +2 or more (own less enemy players on a
+split), one case a stretch (2,324 spots in 626 matches). Side 1: a run leaves while the spot holds. Side 2: the run leaves after
+the other team answers (the main fight no longer two down, the split still out), within 90 s of the spot's start. Side 3: no
+run in 90 s. Each run is counted once, under the latest spot that began before it; deaths are counted over the 90 s from the
+runner's leaving (side 3 from the spot's start); only cases whose 90 s fall inside the match.
+
+| pool, side | cases (matches) | runner died, % | in in time, % | in at all, % | team deaths in 90 s |
 |---|---|---|---|---|---|
-| 1. run while unanswered | 298 (200) | 8 | 72 | 81 | 0.96 (0.81 to 1.11) |
-| 2. run after the answer | 463 (268) | 4 | 78 | 87 | 0.58 (0.49 to 0.69) |
-| 3. no run within 90 s | 996 (451) | | | | 1.35 |
+| all spots: 1. run while unanswered | 297 (199) | 8 | 72 | 80 | 0.97 (0.82 to 1.14) |
+| all spots: 2. run after the answer | 366 (234) | 3 | 78 | 87 | 0.68 (0.58 to 0.80) |
+| all spots: 3. no run | 996 (451) | | | | 1.35 |
+| eight alive, down only by the split: 1. | 90 (77) | 4 | 82 | 90 | 0.69 (0.47 to 0.93) |
+| eight alive, down only by the split: 2. | 127 (108) | 2 | 79 | 89 | 0.61 (0.43 to 0.82) |
+| eight alive, down only by the split: 3. | 311 (228) | | | | 1.03 |
 
-- Side 1 less side 2: runner died +3.6 points (+0.9 to +6.5; no information ±3.0), in at all -6.3 (-10.8 to -1.8; no
-  information ±5.0), deaths +0.37 (+0.21 to +0.55; no information ±0.15). Through eight makes no visible difference.
-- At price 35 to 65 (51 against 60 runs) the flag gets in as often (88% each); the deaths +0.46 (+0.05 to +0.90) at the edge.
-- Side 2's 90 s include the time before its run, fought two down. What became of the split is not read here.
+Side 1 less side 2, held alike on the price (20-point bands) and the minute (fives); no information = the side shuffled inside
+those cells:
 
-## H1. Two of their damage dead: stay, run on the 8 monk, or run on a damage dealer
+| pool | runner died, points | in at all, points | team deaths in 90 s |
+|---|---|---|---|
+| all spots | +4.4 (+1.6 to +7.4); no information ±2.9 | -6.5 (-11.2 to -1.8); no information ±5.4 | +0.33 (+0.16 to +0.53); no information ±0.2 |
+| all spots, price 35 to 65 (51 v 50) | +6.2 (-2.2 to +14.9) | -3.7 (-17.6 to +10.5) | +0.39 (+0.01 to +0.93); no information ±0.45 |
+| eight alive, down only by the split | +3.5 (0.0 to +7.2); no information ±3.3 | +1.5 (-5.9 to +10.0) | +0.14 (-0.18 to +0.43) |
+| the same, price 35 to 65 (20 v 24) | 0 | -4.8 (-22.2 to +8.0) | +0.15 (-0.61 to +1.13) |
 
-Damage (R-1036) = not a healer and not a Ritualist; the usual flagger who is a damage dealer runs on a damage (R-1037). A
-moment = the first second two or more of the other team's damage are dead at once; the call = who first picks up the team's
-flag in the next 30 s; the 8 monk = party slot 8 (`data/matches`) and a backline monk by his bar. 1,612 moments in 739 matches
-with 90 s or more left. Held alike: the flag's state (at the spawn, a runner out, own cap just landed) and the price band.
-
-| call | cases (matches) | kills in 90 s | own deaths | own flag in, % | price 90 s on |
-|---|---|---|---|---|---|
-| nobody carries | 1,265 (650) | 2.62 (2.51 to 2.74) | 0.19 | 22 | +0.6 |
-| the 8 monk | 89 (75) | 2.51 (2.13 to 2.88) | 0.13 | 71 (63 to 79) | +1.5 |
-| a damage dealer | 194 (157) | 1.46 (1.28 to 1.66) | 0.19 | 80 (75 to 84) | +0.3 |
-| the usual flagger, not a damage dealer | 21 (21) | 1.95 | 0.29 | 71 | +1.8 |
-
-- Held alike, less a damage dealer: nobody carries +1.05 kills (+0.81 to +1.29; no information ±0.30), the 8 monk +0.97
-  (+0.57 to +1.38; no information ±0.48); own deaths no different; the 8 monk's flag in -8 points (-17 to +0.3).
-- Price 90 s on: nobody carries +1.3 (+0.0 to +2.6), the 8 monk +1.8 (-2.0 to +4.6): not clearly better.
-- The call is read after the moment and only the flag's state and the price band are held: teams that stay may be those whose
-  fight is going well.
+- Over all spots the run made before the answer gets in less often, costs the runner more often and the team more players;
+  most of those spots have players dead as well as away.
+- In his own picture the flag gets in as often either way and the deaths do not differ.
+- Not checked: what became of the split (its kills, NPCs and deaths); the spot is taken from the table, not from a split play.
 
 ## H3. Capping first as eight in the first two minutes against seven with one back
 
-The opening as main's `jobs.opening` reads it; eight at the stand against seven with one back at home (127 cases in 127 matches) or
-with one waiting at the flag spawn (100). Cap first = the eight cap within 2:00 and before the seven.
+Hypothesis: capping first in the first two minutes as eight, when the other team has a player waiting back, lowers the win
+chance. **Verdict: too few.**
+
+Count: the opening as main's `jobs.opening` reads it; eight at the stand against seven with one back at home (127 cases in 127
+matches) or with one waiting at the flag spawn (100). Cap first = the eight cap within 2:00 and before the seven.
 
 | call | cases | flag lead at 5:00 | boosts by 5:00, own v theirs | deaths by 5:00, own v theirs | price at 5:00 less at the meeting |
 |---|---|---|---|---|---|
@@ -177,5 +230,7 @@ with one waiting at the flag spawn (100). Cap first = the eight cap within 2:00 
 | waiting at the spawn: cap first (too few) | 10 | +0.35 | 0.5 v 0.4 | 1.8 v 2.9 | +4.2 |
 | waiting at the spawn: hold, cap second | 84 | -0.16 | 0.19 v 0.36 | 2.5 v 2.6 | +1.6 |
 
-- Too few to rate; the cases point against the hypothesis, and the fight decides most of them. Caps recorded with no player
-  are dropped by the engine until R-969's fix (76 matches), which may move some first caps.
+- No ranges and no no-information check at this size; every cap-first case is listed in the raw output. The cases point against
+  the hypothesis, and the fight decides most of them.
+- Not checked: nothing is held alike. Caps recorded with no player are dropped by the engine until R-969's fix (76 matches),
+  which may move some first caps.
