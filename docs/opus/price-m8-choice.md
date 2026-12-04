@@ -240,9 +240,9 @@ flag although a run was open (139 matches). Script `m8c.py`, output `m8c.txt`, i
 | at home | 107 (73) | 15.1% | -5.8 (-9.3 to -2.2) | +0.19 (-0.58 to +0.89) / +0.13 (-0.66 to +0.90) |
 | in a player's hands | 79 (73) | 17.1% | -10.8 (-14.9 to -6.6) | +1.96 (+1.49 to +2.40) / +2.08 (+1.58 to +2.57) |
 
-- The slope lies entirely with the teams whose flag was already in a player's hands and who did not bring it in. Most of those carriers were
-  in the fight (section 3).
+- The slope lies entirely with the teams whose flag was already in a player's hands and who did not bring it in. Whether the holder himself
+  was in the fight was not read: the reading records "in the fight" for the team's runner only.
 - Those teams were also the ones furthest below their price at the call's second, by about 11 points.
 - Where the flag was at home, not running shows no slope at all.
-- This is the picture Fable gave of a flag carrier caught in the fight: a team in trouble the price does not see, not a team that chose
-  badly.
+- This fits Fable's picture of a flag carrier caught in the fight: a team in trouble the price does not see, not a team that chose badly.
+  The holder's own fight state is still to be read.
