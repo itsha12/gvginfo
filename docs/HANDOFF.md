@@ -44,6 +44,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
   min, moves nothing, no fit), or wait for round 3's checkpoint (recommended: the trial now, so a fault is not found at
   the checkpoint). Change 6 (the ten fits on ten machines) waits.
+- **The plan audit (Fable Analysis 5, 2026-12-04; private notes file fa5-plan-audit.md, not in the repo as it quotes him):** 17 wrong
+  turns, 13 his need not delivered; four causes; six changes. **Eight questions:** (1) must the report name a better call:
+  test the engine's favoured call against his 67 marked flag cards first (recommended); (2) new matches: one big batch
+  near the end with the last fit (recommended); (3) one mock finished report now, with a one-page end state
+  (recommended); (4) the push on the Lord: R-644 (no row of its own) or a play of its own; Fable reads first
+  (recommended, the builder held); (5) the even fight = his R-731/R-781 even fight at any equal number (recommended),
+  and what decides it; (6) definitions answered in the Fable session itself (recommended); (7) a little more Fable
+  usage for self-checks and cold reads (recommended); (8) his messages kept verbatim privately and quoted in rulings
+  (recommended).
 - **Held (2026-12-04, his word): questions 1, 3 and 4 below wait for Fable Analysis 4's cold read of A to G, Opus A2's count (`docs/opus/flag-questions-count.md`) and Fable Analysis 5's plan audit; Fable Analysis 3's doubts on six steps are in `docs/fable/plan-doubts.md`.**
 - **The flag decisions (Fable Analysis 3; `docs/fable/price-answers-read-4.md` 1.4; cap to cap withdrawn, R-1024):**
   four questions. (1) a flag decision is a question the game puts to a team (A the opening, B their player sets off, C
