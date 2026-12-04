@@ -1,7 +1,7 @@
 """The checkpoint's coverage count and its first ledger (PLAN.md 12; R-913, R-919, R-958), read from a full run's output. It reads the files it is
 given and nothing else (no replay, no engine module), so it runs on a trial's or a Train batch's artifacts in a chat or on GitHub.
 
-    python3 tools/golden/coverage.py <plays.json[.gz]> <series.json[.gz]> [--top N] [--json <out.json>] [--md <out.md>]
+    python3 tools/golden/coverage.py <plays.json[.gz]> <series.json[.gz]> [--top N] [--json <out.json>] [--md <out.md>] [--calibration <calibration.json>]
 
 <plays.json>  the plays file of the run (`moments.py all`; the families artifact's plays.json.gz): its plays and its `flag_cost` records.
 <series>      the win model's held-out series of the same run (`cases.py winmodel-series`; on the branch `winmodel-series`, named by LATEST): each
@@ -20,9 +20,13 @@ than one (by the kinds together), inside none. A step's movement is the size of 
 are the same size, the series being mirrored), so a step counts once a match. The largest "not explained" items are the stretches of steps inside no
 window, cut into pieces of 30 s at most and ranked by the movement they hold, each with its match, its time and gvg.report's link: R-958's replacement for the grid's question (2).
 
+The ledger by cause (ledger.py; job 2 of the price call, R-1003, R-1009) follows: the steady price's swings shared among the seven causes of the
+price's parts (job 1, kept with the series) and filed under the plays that concern them, with coverage whole and by five minutes. It needs the series'
+parts and the calibration the series was written under (`--calibration`, by default data/model/calibration.json); a series without parts stops it (R-460).
+
 What the first ledger is not: it does not say a moment's movement was caused by the moment, nor read faults (R-947's check does); a play's window is
 the play's own t0 to t1, and a step inside two windows is not shared out. A record whose shape this script does not know stops it (R-460)."""
-import collections, gzip, json, sys
+import collections, gzip, json, os, sys
 
 EXEC_LISTS = ("attempts", "pressure", "triggers", "balled", "positions", "thrown", "fails", "caught",
               "flag_saves", "escapes", "split_targets", "runner_pushed")       # the execution records of a match other than its deaths (round 2's last four, where the run has them)
@@ -33,9 +37,12 @@ LINK = "https://gvg.report/report/{}#map"
 ITEM_S = 30                                           # the longest "not explained" item: a stretch inside no window is cut into pieces this long
 
 
+_LOADED = {}
 def _load(path):
-    op = gzip.open if path.endswith(".gz") else open
-    with op(path, "rt", encoding="utf-8") as fh: return json.load(fh)
+    if path not in _LOADED:
+        op = gzip.open if path.endswith(".gz") else open
+        with op(path, "rt", encoding="utf-8") as fh: _LOADED[path] = json.load(fh)
+    return _LOADED[path]
 
 
 def mmss(t): t = int(round(t)); return f"{t // 60}:{t % 60:02d}"
@@ -55,6 +62,8 @@ def union(iv, lo, hi):
 def _entry(rec, rid, key):
     """(time, team) of an execution entry: its time under t, t0, s or at; its team as `tm` (1 or 2) or `team` (the tag). Unknown: stop (R-460)."""
     t = next((rec[k] for k in TIME_KEYS if isinstance(rec.get(k), (int, float))), None)
+    if t is None:            # a split target's time is its stretch [start, end] (round 2): read at its start, as measurement 6 read it
+        t = next((rec[k][0] for k in TIME_KEYS if isinstance(rec.get(k), list) and len(rec[k]) == 2 and all(isinstance(x, (int, float)) for x in rec[k])), None)
     tm = rec.get("tm") if rec.get("tm") in (1, 2) else rec.get("team")
     if t is None or tm is None: raise SystemExit(f"coverage: {rid[:8]} `{key}`: an entry with no time or no team ({sorted(rec)[:12]}): the record's shape is not known here (R-460)")
     return float(t), tm
@@ -187,10 +196,14 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     opt = lambda f: (a[a.index(f) + 1] if f in a and len(a) > a.index(f) + 1 else None)
     js, md, top = opt("--json"), opt("--md"), int(opt("--top") or 15)
+    cal = opt("--calibration") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "model", "calibration.json")
     pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
     if len(pos) != 2: print(__doc__); sys.exit(2)
     o = run(pos[0], pos[1], top)
-    text = markdown(o)
+    import ledger
+    lg = ledger.report(ledger.run(_load(pos[0]), _load(pos[1]), cal))
+    o["ledger_by_cause"] = lg
+    text = markdown(o) + "\n" + ledger.markdown(lg)
     if js: json.dump(o, open(js, "w", encoding="utf-8"), indent=1)
     if md: open(md, "w", encoding="utf-8").write(text)
     print(text)
