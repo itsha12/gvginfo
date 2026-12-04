@@ -33,6 +33,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   win chance to the play that caused it, stacked plays each with their share. (3) Coverage is the share of the
   chance's movement given a named play and cause. (4) "About the same" with the range behind a click (not certain).
   (5) The roll dropped, draft kept. (6) No new matches for now. (7) He marks rankings (`docs/fable/rankings-1.md`).
+- **Job 3 read by Fable (2026-12-04; `docs/opus/price-m7-verdicts.md`, `docs/fable/price-m7-read.md`):** only their
+  boost 30 s away names a better call from the spot itself; the rule is by pair of calls (Fable's, his to overrule);
+  "the lean against running again" is the teams, not the price. Owed: the res-window ruler (question-3 condition 2,
+  Opus, about an hour) and the choice check (before any line names a better call). **Two questions for him:**
+  (1) where the data knows only a general fact (numbers after kills: stay and kill usually about 3 more than pushing
+  for NPCs or a backup flag), does the line say it? (a) no, the fact goes on the tactics page (recommended), (b) yes,
+  worded as general. (2) When is "send no flag" a choice? Fable's proposal (recommended): the runner (or another who
+  carried a flag this match) alive and not in the fight; the flag at home or in a living player's hands; the run fits
+  before their boost lands. Else "could not run", with the reason. Open: how a snared or pressed runner counts.
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
