@@ -120,5 +120,5 @@ readings (with the five matches fewer) are the only thing that differs between t
 | from the gates: a split, or all eight to the stand, at 5:00 on the match clock | -1.3 (-4.9 to +2.9) n.c.d. | -1.9 (-5.6 to +1.5) n.c.d. | -1.7 (-7.8 to +5.6) n.c.d. | 272 (201) / 292 (218) / 166 (148) |
 | from the gates: a split, or all eight to the stand, at 8:00 on the match clock | -4.1 (-8.2 to +0.1) n.c.d. | -3.0 (-7.5 to +1.2) n.c.d. | -0.3 (-5.5 to +5.1) n.c.d. | 270 (197) / 280 (204) / 301 (243) |
 
-Files kept locally (not in git): the four stand-in report files and their logs in `.claude/discussion/measure-scripts/m3out/`;
+Files kept locally (not in git): the five stand-in report files and their logs in `.claude/discussion/measure-scripts/m3out/`;
 the comparison script and its table in the session scratchpad (`m3_compare.py <round 1 dir> <b18 stand-in dir> <b18 win model dir>`).
