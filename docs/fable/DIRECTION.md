@@ -2,7 +2,7 @@
 
 State: 4 December 2026, late. The price is settled (`docs/fable/price-call-1.md`). The verdict test, the choice check and the
 ledger are read (`price-m7-read.md`, `price-m8-read.md` with `price-m8-read-2.md`, `price-m9-read.md`, all in `docs/fable/`).
-His answers to all of them are in (`docs/fable/price-answers-read.md` and `price-answers-read-2.md`; `price-answers-read-3.md`; rulings R-1001 to R-1023). The next round holds two new
+His answers to all of them are in (`docs/fable/price-answers-read.md` and `price-answers-read-2.md`; `-read-3.md`, `-read-4.md`; rulings R-1001 to R-1024). The next round holds two new
 plays: the push on the Lord and the even fight.
 
 ## What the engine must do (his three needs, paraphrased)
@@ -26,7 +26,7 @@ plays: the push on the Lord and the even fight.
   A runner in the fight is not stopped, and "could have" is not "should have": a team may leave a flag out because the run
   would cost too much or their boost would give them little (R-1017). Such a line never reads as a fault.
 - **The 30 s question is asked too late to be a decision** (R-1018): 839 of 1,025 teams that sent none could no longer
-  run. No lines are written for it; the flag record is to take its place.
+  run. No lines are written for it; proposed in its place, the last second anybody could still set off.
 - **A general fact is not a tactic** (R-1013): what the data knows about a pair of calls in general is kept in
   `docs/fable/findings.md` and checked again as matches are added. It goes neither on the tactics page nor into a line.
 - **The ledger works.** An average match has 106 win points of real swings and 19 of drift. 66.5% of swing points are filed
@@ -66,7 +66,7 @@ plays: the push on the Lord and the even fight.
 3. **Reading's steps after those plays:** 8 (the setups of a kill attempt's skills), 7 (a play's figures: setups, Spell
    Breaker, interrupts), 10 (the way the flag is run), then 9, 6 and 11.
 4. **Job 5:** the lines by the rule above; the shown curve is the steady price. No lines for the three flag questions:
-   what the boost would give and the numbers at the main fight are fields of the flag record.
+   what the boost would give and the numbers at the main fight are facts on each flag decision.
 5. **Beside these:** the faster Train batch and trial (Opus, under the standing yes).
 
 ## Ruled out
@@ -78,18 +78,21 @@ plays: the push on the Lord and the even fight.
 - Reading a ruler gap at the call's second as "the teams, not the call". "Won" is the match's end and holds whatever the
   call cost. The gap at the window's end is the test.
 - Building a reading of a snared or pressed runner: nothing in a line depends on it.
-- A flag record for each boost clock, and "the last second anybody could have made the run" as the one judged call.
-- More flag questions asked at seconds the engine picks: each cuts a team's plan in another place.
+- A flag record for each boost clock, or for each stretch from cap to cap (R-1024): neither is a decision.
+- Replacing the flag cards for their run answered and run again: they are sound in form and carry his 67 marks.
+- A flag question asked at a second that is no event in the game (30 s before a boost).
 
 ## What waits
-- **The flag record, the round after next** (R-1019; `price-answers-read-3.md`, which replaces the proposal of read-2). The
-  boost clock was the wrong unit (an empty stand, double runs, games with no boosts). Proposed: the stretch from one cap to
-  the next, the opening as the first; each team holding, not holding, or the stand empty; counted in players away from the
-  fight for the flag against time on the stand; his flag grid (R-426) as its test. Facts first, calls tested afterwards.
-  Aim: it replaces the three flag questions asked at the engine's own seconds. **Before specifying: read how the present
-  flag questions are built (`docs/ENGINE_NOTES.md` sections 15 to 19 and 22), and the count (read-3, Part 3).** Four
-  questions wait on him (read-3, 1.5): the unit; "could not run" as no living player could make it (amends R-1014); the
-  three questions replaced; one more fit of the price before the end (amends R-1012).
+- **The flag decisions, the round after next** (R-1019; `price-answers-read-4.md`, which replaces the proposals of read-2
+  and read-3). Both units I proposed are withdrawn: the boost clock, and cap to cap (R-1024: one stretch can hold several
+  decisions, caps can be ten minutes apart, a decision needs its own second, price and window). The form is the one his
+  marked flag cards already have: a question put to a team by an event in the game, the answer read over the time that
+  follows (at once, waited then sent, held, a second player, nobody), a fixed window. The questions: A the opening; B
+  their player sets off; C our flag goes in; D their flag goes in with no question open; E our flag in position (cap or
+  hold, R-553); F our run fails (missing today); G the last second anybody could set off before their boost (in place of
+  30 s). **Before specifying: the builder's account of what exists and its count (read-4, Part 3).** Four questions wait
+  on him (read-4, 1.4): is A to G the right form and complete; "could not run" as no living player could make it (amends
+  R-1014); G in place of 30 s; one more fit of the price before the end (amends R-1012).
 - **Whether the opening tells his three flag decisions** (flag brought up or left back, a player left back for the second
   run, cap first): not checked. Check it when Reading's step 9 is specified.
 - **The findings page after every batch that adds matches:** each finding marked held, faded or turned.
@@ -108,4 +111,6 @@ plays: the push on the Lord and the even fight.
 - A reading is not advice until its held-out test shows a gain.
 - A measurement's own build is checked before its figure is believed: ask what it would show if nothing were there.
 - A gap that shows on every price may still be the price: all three can lack the same reading (finding 6).
+- Before proposing to replace a reading, read how it is built and his marks on it. Before proposing a unit, run every one of
+  his examples through it, and ask where the price is read.
 - When his judgement of a moment and the data differ, find what he is using that the engine is not, and measure that.
