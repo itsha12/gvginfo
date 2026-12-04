@@ -453,15 +453,19 @@ def calibrate(ids):
     flat; the second, a shift and a slope per band, missed some ranges: 12 to 18 min, 93% predicted, won 92%,
     calibrated 77%.) Written to data/model/calibration.json."""
     import collections as C
+    from integrity import usable
+    series_ids = usable(list(ids))
+    cal, raw = {}, {}
+    for rid, rows, ser in heldout_pass(ids, series_ids):       # one pass: the calibration's rows, and the series' raw chances kept for `cases.winmodel_series`
+        cal[rid] = rows
+        if ser is not None: raw[rid] = ser
     cells = C.defaultdict(lambda: {"n": 0, "raw": 0.0, "won": 0, "matches": set()})
-    for rid in ids:
-        wp = WPModel.heldout(ids, rid)
-        for r in match_table(rid, keep=False):
-            if r["won"] is None or r["t"] % TRAIN_STEP: continue
-            p = wp.raw_chance(r); mi = (r.get("minute") or r["t"] / 60)
+    for rid in ids:                                            # summed in the order of the matches, as before (a sum's last digit depends on its order)
+        for mi, p, won in cal[rid]:
             band = next(i for i, (lo, hi) in enumerate(CAL_BANDS) if lo <= mi < hi)
             b = min(max(i for i, e in enumerate(CAL_EDGES[:-1]) if p >= e), len(CAL_EDGES) - 2)
-            c = cells[(band, b)]; c["n"] += 1; c["raw"] += p; c["won"] += int(r["won"]) * 100; c["matches"].add(rid)
+            c = cells[(band, b)]; c["n"] += 1; c["raw"] += p; c["won"] += int(won) * 100; c["matches"].add(rid)
+    del cal
     out = _cal_bands(cells)
     json.dump({"about": "Win-chance calibration by minute (model.py calibrate): held-out predictions on every training match "
                "against how often those teams won; per band, pooled cells joined by straight lines between their middles "
@@ -469,7 +473,76 @@ def calibrate(ids):
                "matches": len(ids), "bands": out}, open(CALIB, "w"), indent=1)
     global _CAL
     _CAL = None
+    _raw_keep(series_ids, raw)
     return out
+
+
+def heldout_pass(ids, series_ids=None):
+    """One pass for the held-out chances (speed change 1, docs/fable/price-call-1.md Part 2): the matches taken group by group (cache.FOLDS), each
+    group's held-out model loaded once, each match's table read once and not held, every reading priced at once. Yields, match by match,
+    (rid, rows, series): rows = [(minute, raw chance, won)] at every TRAIN_STEP s with a result, the calibration's rows, priced as `WPModel.raw_chance`
+    prices one row (intercept + strength + the sum of the terms, in that order); series = {team: (seconds, minutes, raw chances)} at every reading for a
+    match in series_ids (None otherwise), priced as `_predict` prices a table (the series' own sum). The calibration once read a row at a time and
+    loaded the model for every match, and the series did the same walk again holding every table: about 16.6 of prepare's 30 minutes in batch 18."""
+    import cache
+    import pandas as pd
+    series_ids = set(series_ids or ())
+    groups = {}
+    for rid in ids: groups.setdefault(cache.fold_of(rid) if cache.FOLDS else rid, []).append(rid)
+    for g in groups.values():
+        wp = WPModel.heldout(ids, g[0])            # the group shares its model: loaded once
+        icpt = float(np.ravel(wp.ebm.intercept_)[0])
+        for rid in g:
+            tab = match_table(rid, keep=False)
+            X = pd.DataFrame(tab)[list(dict.fromkeys(wp.use + ["strength_gap"]))].astype(float)
+            sel = [i for i, r in enumerate(tab) if r["won"] is not None and not r["t"] % TRAIN_STEP]
+            rows = []
+            if sel:
+                Xs = X.iloc[sel]
+                C, st = wp.ebm.eval_terms(Xs[wp.use]), strength_score(Xs)
+                for k, i in enumerate(sel):
+                    r = tab[i]
+                    rows.append(((r.get("minute") or r["t"] / 60), sig(icpt + float(st[k]) + float(sum(list(C[k])))) * 100, r["won"]))
+            ser = None
+            if rid in series_ids:
+                p = 100 * _predict(wp.ebm, wp.use, X)
+                by = {}
+                for r, x in zip(tab, p):
+                    minute = r.get("minute") if r.get("minute") is not None else (r.get("t") or 0) / 60
+                    by.setdefault(r["team"], ([], [], []))
+                    by[r["team"]][0].append(r["t"]); by[r["team"]][1].append(minute); by[r["team"]][2].append(float(x))
+                ser = {tm: (np.array(a, dtype=np.int64), np.array(b, dtype=float), np.array(c, dtype=float)) for tm, (a, b, c) in by.items()}
+            del tab, X
+            yield rid, rows, ser
+
+
+def _raw_path(series_ids):
+    import cache, tempfile
+    return os.path.join(tempfile.gettempdir(), f"gvg_heldout_raw_{cache.fit_key('wp')}_{cache.ids_key(series_ids)}.pkl")
+
+
+def _raw_keep(series_ids, raw):
+    """The series' raw held-out chances of `calibrate`'s pass, kept on this machine (not in the repository, not in the cache) for
+    `cases.winmodel_series`, which runs next in prepare in its own process. Marked with the keys it was priced under; `raw_series` refuses it on any other."""
+    import cache, pickle
+    meta = {"fit": cache.fit_key("wp"), "ids": cache.ids_key(series_ids), "table": cache.code_key("table"), "calibration": calib_key()}
+    with open(_raw_path(series_ids), "wb") as fh: pickle.dump({"meta": meta, "raw": raw}, fh, protocol=4)
+
+
+def raw_series(series_ids):
+    """The series' raw held-out chances for series_ids: those kept by this machine's last `calibrate`, if priced under the keys in force (the win
+    model's code and training set, the tables' code, the calibration), else one pass of its own (`heldout_pass`)."""
+    import cache, pickle
+    p = _raw_path(series_ids)
+    if os.path.exists(p):
+        try:
+            d = pickle.load(open(p, "rb"))
+            meta = {"fit": cache.fit_key("wp"), "ids": cache.ids_key(series_ids), "table": cache.code_key("table"), "calibration": calib_key()}
+            if d["meta"] == meta and set(d["raw"]) == set(series_ids):
+                print(f"the held-out chances of calibrate's pass, {len(d['raw'])} matches ({p})")
+                return d["raw"]
+        except Exception: pass
+    return {rid: ser for rid, _, ser in heldout_pass(series_ids, series_ids)}
 
 
 def _cal_bands(cells):
