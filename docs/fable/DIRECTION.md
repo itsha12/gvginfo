@@ -42,6 +42,9 @@ plays: the push on the Lord and the even fight.
   nought or below).
 - Their boost: the slope among teams with a run open (1.47) is real as a figure (no information gives -0.01) but all of it is
   the 79 decisions with the flag already in a player's hands; with the flag at home, nothing (+0.19).
+- What a boost is worth: where the boosting team is at the full +10%, running or not makes no difference (slope -0.24); with
+  room the slope is 1.05 and the price falls 2.1 over the window. The price sees it, as he reads the game (finding 11). With a
+  run open the trouble is there either way (-5.7 and -5.9 at the window's end).
 - The base res does not bend a verdict, and returns unfiled are 1.3% of swing points: question 3 is closed, R-1012 stands.
 - The Lord with no play is 0.4% of swing points because a split holds it; 3.1% of side points sit under "split (defender)",
   the wrong name for a main team on a Lord.
@@ -60,7 +63,8 @@ plays: the push on the Lord and the even fight.
 3. **Reading's steps after those plays:** 8 (the setups of a kill attempt's skills), 7 (a play's figures: setups, Spell
    Breaker, interrupts), 10 (the way the flag is run), then 9, 6 and 11.
 4. **Job 5:** the lines by the rule above; blind spots said in a clause; the shown curve is the steady price. At their boost
-   a line adds the other team's death penalty or morale and the numbers at the main fight, where the engine reads them.
+   a line adds what the boost would give the other team (the engine reads morale at a second: `Moments.boost_worth`) and the
+   numbers at the main fight, as facts.
 5. **Beside these:** the faster Train batch and trial (Opus, under the standing yes).
 
 ## Ruled out
@@ -77,8 +81,6 @@ plays: the push on the Lord and the even fight.
 - **His answer on the boost-clock stretch** (`price-answers-read.md`, 1.5): from their cap to the last second the run fits,
   the runner kept in to try for a kill, then sent or not. Recommended for the round after next. Three things asked: when it
   begins, who goes, what a run that costs too much looks like.
-- **The choice check split by what the boost would give** (asked of the Opus builder, `price-answers-read.md` Part 3): the
-  boosting team at the full +10% against one with room. His two judgements differ on exactly that.
 - **The findings page after every batch that adds matches:** each finding marked held, faded or turned.
 - For the next fit of record, whenever it comes, each judged by the ruler: an undefended split (5 too kind); a runner on his
   way home for his own flag (finding 6).
