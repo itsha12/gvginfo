@@ -36,12 +36,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Job 3 read by Fable (2026-12-04; `docs/opus/price-m7-verdicts.md`, `docs/fable/price-m7-read.md`):** only their
   boost 30 s away names a better call from the spot itself; the rule is by pair of calls (Fable's, his to overrule);
   "the lean against running again" is the teams, not the price. Owed: the res-window ruler (question-3 condition 2,
-  Opus, about an hour) and the choice check (before any line names a better call). **Two questions for him:**
-  (1) where the data knows only a general fact (numbers after kills: stay and kill usually about 3 more than pushing
-  for NPCs or a backup flag), does the line say it? (a) no, the fact goes on the tactics page (recommended), (b) yes,
-  worded as general. (2) When is "send no flag" a choice? Fable's proposal (recommended): the runner (or another who
-  carried a flag this match) alive and not in the fight; the flag at home or in a living player's hands; the run fits
-  before their boost lands. Else "could not run", with the reason. Open: how a snared or pressed runner counts.
+  Opus, about an hour) and the choice check (before any line names a better call). **Its two questions: answered, filed as R-1013 and R-1014** (a general fact is said neither on
+  the line nor on the tactics page; "send no flag" is a choice only on Fable's three tests, a snared or pressed runner
+  judged by them).
 - **The speed changes are on main (a17e4eec; R-1011):** change 1 (53bb7f75: calibration and series identical on batch
   18) and changes 2, 3, 4, 5, 7 (pressure split byte-identical on trial 47197235776). Expected: Train batch about 45 min
   for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
@@ -57,7 +54,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); his to overrule: "Decided by Claude".
 
-## State (2026-12-03; rulings to R-1012, SO THE NEXT RULING IS R-1013)
+## State (2026-12-03; rulings to R-1014, SO THE NEXT RULING IS R-1015)
 - **Round 2's checkpoint, cut down (R-998 to R-1000; Opus ran it, a one-time exception):** lanes merged on `round2`, trial 47197235776 held every gate (323 Classic rows, the two RACK rows among them; 15 truths); merged into main; the Train batch 47206431538 (add_batch no, 71 min, success; batch 18) is the fit of record with R-999's two inputs: held-out log loss 0.347 (batch 17 0.393; strength alone 0.483), a certain boost the third input by weight; 323 Classic rows, 15 truths, digest the same; families 13 better, 33 no clear difference, 10 worse, 4 too few. For Fable (not broken): the report's line "Priced by the stand-in ... (R-904)" is stale, the families' files say `priced_by` the win model (learning.py's wording); the series step took 12 min of prepare's 30 (`cases.winmodel_series` loads a fold's model per match and keeps every table, `match_table(keep=True)`). Reading's steps 7, 8, 10 with 9, 6, 11 and the res and Lord-kill blind spots are now the roll round's (R-998). The lines below are the state before it.
 - **The price's blind spots (R-996, R-997; notes 45 "The sixth run"):** run 46977256024 read (six candidates on `round2-reading` 58b5bfdf, each against the wide set). **Kept, for his word:** a certain boost counted in morale's place (clear gain whole and before a boost; RACK v OG falls at 6:40, when the boost is certain, not at 6:57) and the numbers after the res for the last two minutes alone (+0.0135, clear). **Not mended:** the res (Book v Fun still 96% 5 s before three enemies come back) and a Lord kill under way (One v Team, Dz v hook unchanged; his position point, R-997, is not answered by this build). Next build, not started: the state itself as one input ("this Lord dies before help comes"; the numbers after the res in players alive's place near the res). Nothing switched, nothing fitted of record.
 - **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play
