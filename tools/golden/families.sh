@@ -18,8 +18,18 @@
 #       matches it read (parts-<k>.tgz), its words (read-<k>.txt) and its seconds (steps.read-<k>.tsv).
 #   tools/golden/families.sh plays   <work dir> <out dir> <review key> [workers]
 #       The shards' folders, put together in <work dir>/shards/, are joined into the plays file (`moments.py all` finds every match read and reads
-#       none; a match no shard delivered is read here, and that is said), then the gates. A gate that fails is written to <work dir>/failed.txt
-#       and does not end this step with an error: the reports still run, and `finish` ends with the error.
+#       none; a match no shard delivered is read here, and that is said), then the first gate (no match stopped with an error). A gate that fails
+#       is written to <work dir>/failed.plays.txt and does not end this step with an error: the reports still run, and `finish` ends with the error.
+#       FAMILIES_GATES_HERE=1 runs the other three gates here too, as before speed change 5.
+#   tools/golden/families.sh gates   <work dir> <out dir> <review key>
+#       The other three gates (the review key, the known truths, the digest, made again where the run says so) on the plays file in <work dir>, on a
+#       machine of their own beside the reports (speed change 5). What fails goes to <work dir>/failed.gates.txt and ends nothing: `finish` ends
+#       with the error, and a gate with no row in the steps table did not run and fails there too.
+#   tools/golden/families.sh pressure-part <work dir> <k> <n> [workers]
+#   tools/golden/families.sh pressure-join <work dir> <out dir> <n>
+#       The pressure report on n machines by match (speed change 4; tools/golden/pressure_split.py, cases.py unchanged): each part reads every n-th
+#       match from the k-th and leaves its results in <work dir>/pressure/part-<k>.pkl; the join, given every part there, writes the report's file
+#       with cases.py's own summing, under the step name `pressure`. Its counts are sums over matches: the same file as on one machine.
 #   tools/golden/families.sh reports <work dir> <out dir> <group> [workers]
 #       One group of the reports (a, b, c, d, pressure, execution: `report_group` below) on the plays file in <work dir>, their files to <out dir>.
 #   tools/golden/families.sh finish  <work dir> <out dir>
@@ -42,7 +52,7 @@
 # that count, R-906), which is said and fails nothing; and the digest is made again from this run's plays, the new matches in it.
 # FAMILIES_DEV=1 reads the development set only (a quick check of the script in a chat: most truths and tests are then too few to call).
 set -u
-MODE=${1:?run, read, plays, reports, finish or model}; W=${2:?work dir}
+MODE=${1:?run, read, plays, gates, pressure-part, pressure-join, reports, finish or model}; W=${2:?work dir}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 E="$REPO/tools/replay_analysis"; G="$REPO/tools/golden"
 PLAYS="$W/plays.json"; LOGS="$W/logs"; STEPS="$W/steps.tsv"
@@ -54,17 +64,22 @@ FAILED=()
 step() {            # step <name> <command...>: run it, keep its words, note how it ended, how long it took and the most memory it held
   local name=$1; shift
   echo "== $name: $*"
-  python3 -c '
-import resource, subprocess, sys, time
+  mkdir -p "$W/laps"; rm -f "$W/laps/$name.txt"
+  # its laps (speed change 7): where the seconds went, from tools/golden/laps/sitecustomize.py, to a file of their own and then to this job's
+  # log; the step's own words (logs/<step>.txt, which the gates and the record read) are not touched
+  GVG_LAPS_NEXT="$W/laps/$name.txt" PYTHONPATH="$G/laps${PYTHONPATH:+:$PYTHONPATH}" python3 -c '
+import os, resource, subprocess, sys, time
 name, steps, log, cmd = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+env = dict(os.environ); env["GVG_LAPS"] = env.pop("GVG_LAPS_NEXT", "-")      # the command samples itself, not this wrapper
 t = time.time()
-with open(log, "w") as fh: rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT)
+with open(log, "w") as fh: rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
 gb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1048576
 with open(steps, "a") as fh: fh.write(f"{name}\t{rc}\t{time.time() - t:.0f}\t{gb:.1f}\n")
 print(f"   ended {rc}, {time.time() - t:.0f} s, {gb:.1f} GB at most")
 sys.exit(rc)' "$name" "$STEPS" "$LOGS/$name.txt" "$@"
   local rc=$?
   tail -n 4 "$LOGS/$name.txt" | cut -c1-400
+  [ -s "$W/laps/$name.txt" ] && sed 's/^/   | /' "$W/laps/$name.txt" | cut -c1-300
   return $rc
 }
 
@@ -102,8 +117,15 @@ report() {           # report <name> <out dir> <workers>: one cases.py report on
 }
 
 gates() {            # gates <out dir> <review key>: the plays file against the four gates; what fails goes to FAILED and stops nothing
-  local out=$1 key=$2
+  gate_moments; gates_file "$@"
+}
+
+gate_moments() {     # the first gate, read off the join's own words: no match stopped with an error
   grep -Eq '^[0-9]+ matches, [0-9]+ moments, 0 errors' "$LOGS/moments.txt" || FAILED+=("a match stopped with an error (moments.txt)")
+}
+
+gates_file() {       # gates_file <out dir> <review key>: the other three (the review key, the known truths, the digest), each on the plays file
+  local out=$1 key=$2
   step key python3 "$G/review.py" score "$PLAYS" --key "$key" || FAILED+=("the review key: a Classic row fails (key.txt)")
   step truths python3 "$G/truths.py" "$PLAYS" --json "$W/truths.json" || FAILED+=("a known truth fails (truths.txt)")
   if [ "${FAMILIES_NEW_DIGEST:-0}" = 1 ]; then      # after a change to the readings: the plays are meant to differ, so the digest is compared, said, and made again
@@ -204,10 +226,36 @@ elif [ "$MODE" = plays ]; then
   STEPS="$W/steps.plays.tsv"
   read_all "$JOBS"
   grep -h "taken up where it stopped" "$LOGS/moments.txt" | cut -c1-300      # how many matches the shards delivered and how many were read here
-  gates "$OUT" "$KEY"
+  # the other three gates (2.4 min) run in the step `gates`, on a machine of their own beside the reports (speed change 5); FAMILIES_GATES_HERE=1
+  # runs them here, as before
+  if [ "${FAMILIES_GATES_HERE:-0}" = 1 ]; then gates "$OUT" "$KEY"; else gate_moments; fi
   printf '%s\n' "${FAILED[@]:-}" | awk 'NF' > "$W/failed.plays.txt"
   if [ ${#FAILED[@]} -gt 0 ]; then echo; echo "A GATE FAILED (R-460; the reports still run, and the last step ends with the error):"; printf '  - %s\n' "${FAILED[@]}"; fi
   exit 0
+elif [ "$MODE" = gates ]; then
+  OUT=${3:?out dir}; KEY=${4:?review key}
+  [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
+  mkdir -p "$OUT"
+  STEPS="$W/steps.gates.tsv"; : > "$STEPS"
+  gates_file "$OUT" "$KEY"
+  printf '%s\n' "${FAILED[@]:-}" | awk 'NF' > "$W/failed.gates.txt"
+  if [ ${#FAILED[@]} -gt 0 ]; then echo; echo "A GATE FAILED (R-460; the reports still run, and the last step ends with the error):"; printf '  - %s\n' "${FAILED[@]}"; fi
+  exit 0
+elif [ "$MODE" = pressure-part ]; then
+  K=${3:?which part}; N=${4:?of how many}; JOBS=${5:-2}
+  [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
+  mkdir -p "$W/pressure"
+  STEPS="$W/steps.pressure-$K.tsv"; : > "$STEPS"
+  step "pressure-part-$K" python3 "$G/pressure_split.py" part "$PLAYS" "$K" "$N" "$W/pressure/part-$K.pkl" --jobs "$JOBS" || { echo "STOPPED (R-460): part $K of $N of the pressure report did not finish"; exit 1; }
+  exit 0
+elif [ "$MODE" = pressure-join ]; then
+  OUT=${3:?out dir}; N=${4:?how many parts}
+  [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
+  mkdir -p "$OUT"
+  STEPS="$W/steps.pressure.tsv"; : > "$STEPS"      # the row `pressure`, as when one machine ran the report (finish looks for it)
+  PARTS=(); for k in $(seq 0 $((N - 1))); do PARTS+=("$W/pressure/part-$k.pkl"); done
+  step pressure python3 "$G/pressure_split.py" join "$PLAYS" "$OUT/pressure_cases.json" "${PARTS[@]}" || FAILED+=("the report pressure stopped (pressure.txt)")
+  printf '%s\n' "${FAILED[@]:-}" | awk 'NF' > "$W/failed.pressure.txt"
 elif [ "$MODE" = reports ]; then
   OUT=${3:?out dir}; GROUP=${4:?which group of reports}; JOBS=${5:-2}
   NAMES=$(report_group "$GROUP") || { echo "no group of reports is named $GROUP (one of: $REPORT_GROUPS)"; exit 2; }
@@ -221,7 +269,7 @@ elif [ "$MODE" = finish ]; then
   mkdir -p "$OUT"
   [ -s "$W/steps.plays.tsv" ] || { echo "STOPPED (R-460): nothing of the step \`plays\` is in $W (steps.plays.tsv)"; exit 1; }
   if [ -d "$W/out" ] && [ "$(cd "$W/out" && pwd)" != "$(cd "$OUT" && pwd)" ]; then cp "$W"/out/*.json "$OUT"/ || FAILED+=("no report file was found in $W/out"); fi
-  { ls "$W"/steps.read-*.tsv 2>/dev/null | sort -V | xargs -r cat; cat "$W/steps.plays.tsv"; for g in $REPORT_GROUPS; do cat "$W/steps.$g.tsv" 2>/dev/null; done; } > "$STEPS"
+  { ls "$W"/steps.read-*.tsv 2>/dev/null | sort -V | xargs -r cat; cat "$W/steps.plays.tsv"; cat "$W/steps.gates.tsv" 2>/dev/null; ls "$W"/steps.pressure-*.tsv 2>/dev/null | sort -V | xargs -r cat; for g in $REPORT_GROUPS; do cat "$W/steps.$g.tsv" 2>/dev/null; done; } > "$STEPS"
   for name in $GATES $(for r in $REPORTS; do echo "${r%%:*}"; done); do      # R-460: what has no row did not run (a machine that never started, a file not carried over)
     grep -q -P "^\Q$name\E\t" "$STEPS" || FAILED+=("$name did not run: it has no row in the steps table")
   done
@@ -236,7 +284,7 @@ elif [ "$MODE" = model ]; then
     step "model-$name" python3 "$E/cases.py" "$cmd" "$PLAYS" --json "$OUT/prices_model/$file.json" --prices model --series "$SERIES" || FAILED+=("the report $name on the win model's prices stopped (model-$name.txt)")
   done
 else
-  echo "run, read, plays, reports, finish or model"; exit 2
+  echo "run, read, plays, gates, pressure-part, pressure-join, reports, finish or model"; exit 2
 fi
 
 if [ ${#FAILED[@]} -gt 0 ]; then
@@ -244,4 +292,5 @@ if [ ${#FAILED[@]} -gt 0 ]; then
   exit 1
 fi
 [ "$MODE" = reports ] && { echo; echo "The reports of group $GROUP ran."; exit 0; }
+[ "$MODE" = pressure-join ] && { echo; echo "The pressure report ran, joined from its parts."; exit 0; }
 echo; echo "The families job: every gate holds and every report ran."
