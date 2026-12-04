@@ -286,7 +286,8 @@ split).
 - **A planned absence.** A team one down because it chose to send a player away, on a flag run or a split, fares as the price says it will,
   whichever of the two it was.
 - **One player down because he is dead.** The price treats this alike within a point or two once 90 s have passed. Over the first minute such a
-  team fares about 2 points worse than a team whose player is on a run, in the same spot.
+  team fares about 2 points better against the price than a team whose player is on a run, in the same spot (the tables give the first cause
+  less the second: runner v dead, -1.8 at 60 s).
 - **A player wandering back alone.** Teams one down for this fare about 2 points worse than the price says, against a planned absence.
 - **The weak point.** That the starting prices differ so much (19% for dead, 51% for a runner) is the weak point of reading any of this as cause
   alone. Dead stretches are mostly teams already losing. The cells hold the six readings, not the strength of the position.
