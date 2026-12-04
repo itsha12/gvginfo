@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-04, late night (Opus builder: the even fight, documents only)
+- R-1034: the even fight is no play to build; a decision sets the terms of a fight, the fight is where it is carried out (audit Q5, with Fable Analysis 9). Amends R-1015 (its conditions fall away) and R-1016 (off the next round's list); R-731, R-781 stand as execution; the push on the Lord untouched.
+- R-1035: the status-quo measurement is to be made (Opus, read only, `docs/opus/status-quo-measurement.md`).
+- R-1015 and R-1016 marked; DEFINITIONS' even 8v8 line; HANDOFF: the Lord push and the flag proposal each wait on him with four questions.
+
 ## 2026-12-04, night (Opus builder: his answers to the plan audit filed, documents only)
 - R-1025 to R-1031: rulings quote his short answer again, full messages private (D(i)); messages kept verbatim on his PC (audit Q8); he answers Fable in any Fable chat, the co-ordinator tracks the lanes (Q6); more Fable usage for self-checks and cold reads, a trial (Q7); one mock finished report when Fable judges right (Q3); the push on the Lord: Fable Analysis reads first, R-1010 held (Q4, (c)); the proving trial held (D(ii)).
 - R-1032: naming the better call is a goal; the engine's favoured call tested first on his 67 marked flag cards (audit Q1, (c)); R-1008 stands meanwhile.

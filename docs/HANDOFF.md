@@ -8,14 +8,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Audit Q5, the even fight (thinking it through with a Fable Analysis).** His gist: even at the stand with no other
-  play is usually a straight 8 v 8 or 7 v 7 with nothing else to do; even fights elsewhere (6 v 6 during a split)
-  carry decisions (is the split winning, run a flag, start a split, collapse; a capped flag lets a team fall back
-  cheaply); even an 8 v 8 may hold a decision (break out to run a flag for 8 v 7), so the fight may sit inside a
-  decision or the decisions inside the fight. He asked for ideas.
-- **The flag proposal.** Fable Analysis 4's form (the flag's three states; acts at their own second; the result at
-  the end of the exchange) is being rewritten after a cold read; it comes to him as one proposal, with its "Checked
-  against" block (WORKFLOW), Opus's count (`docs/opus/flag-questions-count.md`) and Fable Analysis 3's limits.
+- **The push on the Lord: one proposal, four questions** (Fable Analysis 8, after R-1030's read; private, quotes him):
+  (1) the price still does not see a Lord about to die: still to be mended? (2) a Lord killed before 21:00: should the
+  report say how? (3) a Lord attacked with no play of the engine holding it: what is the play? (4) what does he call
+  both teams in each other's bases?
+- **The flag: one proposal, four questions** (Fable Analysis 6, after a cold read; private): the report tells each
+  team's flag through the match in five states, calls read at their own second, waiting told and not judged. (1) Is
+  this the right way to tell the flag? (2) Does the team that sends first get its own clause? (3) A team that sends no
+  flag while their boosts land: told, and how? (4) A team held in its own base: is its flag told?
 - **His marking list (he marks later).** Round 1's five reports (R-938; reports 97e1917e): key moments, grades, "read
   correctly", ignoring win figures. Step 12, base res: Men v Apes 3:28 (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map).
   Step 13b, what became of a death: hold v hook 11:03 to 12:00 (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map).
@@ -30,18 +30,19 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   more Fable usage for self-checks and cold reads, a trial (R-1028); one mock finished report when Fable thinks right
   (R-1029); the push on the Lord: Fable Analysis reads first, R-1010's builder held (R-1030); the proving trial held (R-1031); naming the
   better call is a goal, tested first on his 67 marked flag cards (R-1032, audit Q1, (c)); new matches wait until
-  there are more than the 24 of 1 to 3 December to fetch (R-1033, audit Q2).
+  there are more than the 24 of 1 to 3 December to fetch (R-1033, audit Q2); the even fight is no play: a decision
+  sets the terms of a fight (R-1034, audit Q5); the status-quo measurement is to be made (R-1035).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1033, SO THE NEXT RULING IS R-1034)
+## State (2026-12-04; rulings to R-1035, SO THE NEXT RULING IS R-1036)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
   trial held (R-1031).
-- Next round (R-1016): the even fight (Fable Analysis specifies first; Q5 open) and the push on the Lord (held, R-1030).
+- Next round (R-1016): the push on the Lord (held for his answers, R-1030); the even fight is off it (R-1034).
   The flag decisions follow (R-1019). Not yet in DIRECTION.md: R-1030's hold (it still says the Lord builder "can start").
 - WORKFLOW.md now holds the audit's six changes (R-1025 to R-1029): his words whole; the brief; "Checked against",
   count first, cold read; builds tested on sentences; the end-state page and one mock report; a wrong-turn list.
@@ -49,10 +50,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   (Reading 7, 8, 10 with 9, 6, 11; Sentences' account parts and the Lord push wording) are Fable Analysis's to order.
 
 ## Next
-1. **Fable Analysis:** R-1030's read of the Lord (ENGINE_NOTES 25, R-640 to R-656, his marked Lord rows), then one
-   proposal; Q5 with him; the flag proposal rewritten; the mock report when it judges right (R-1029).
-2. **Opus:** the call test, the engine's favoured call against his
-   67 marked flag cards (R-1032, read only, `docs/opus/call-test-67.md`, running).
+1. **Fable Analysis:** his answers on the Lord and the flag proposals; the status-quo measurement's results read
+   (R-1035); the mock report when it judges right (R-1029).
+2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
+   test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.
 3. **Co-ordinator:** DIRECTION.md brought in line with R-1030 (Fable Analysis's file).
 4. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 

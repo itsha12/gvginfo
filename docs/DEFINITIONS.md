@@ -839,6 +839,8 @@ energy, degen, execution; the last section says where every ruling no other page
   first thing landed on him after he was last above the line.
 - An even 8v8 or 7v7, as read (R-731, R-781): eight a side, or seven a side, in the largest fight on the map, which
   is no stand-off, for 12 s or longer at that one number, in the seconds no play of either team covers. Execution only.
+  The even fight is no play of its own (R-1034, amending R-1015 and R-1016): a fight lies under every decision, a
+  decision sets its terms and the fight is where it is carried out; R-1015's start and end conditions fall away.
 - The faults read from the records with the skill tags (stage 3 of the catalogue), as read: a knockdown by Bull's
   Strike (the knockdown names it); a Cripple at a melee hit by an attacker with Harrier's Grasp up, no other Cripple
   skill cast on him then; every hit Empathy did to him (the warrior's fault or the monks', by his team's objective);
