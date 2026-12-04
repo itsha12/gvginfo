@@ -21,18 +21,29 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   batch 18's win model as it is; work moves to reading it (steady price, swings shared out by cause) and an honest
   verdict test. Batch 18's 10 "worse" families came from the switch of price, not round 2's readings (the stand-in job
   is not needed). **His go (2026-12-04) for jobs 1 to 3 and the speed changes** (Opus builders, started by the
-  coordinator). **His answers to its four questions (2026-12-04), to be filed with the rulings below:** (1) (a) a line
+  coordinator). **His answers to its four questions (2026-12-04), filed as R-1008 to R-1012 with his go:** (1) (a) a line
   gives the facts and the result against its own call's usual; a better call is named only where the data is clear;
   (2) (a) a healed spike is not movement to explain: coverage is counted on the steady price, saved spikes stay
   execution rows; (4) (a) the push on the Lord before 28:00, with leaving late, is the first missing play (one Fable
-  builder, a round, at his word). **(3) open:** the rare late step (Book v Fun 1:55, Fun at 98% five seconds before
-  three of Book stand at the res): accept and say it in a clause, or mend the win model first. He is unsure and asked
-  Fable to explain more; Fable Analysis 2 is writing that.
-- **His answers to Fable's seven questions of 2026-12-03, to be filed as rulings from R-1001** (paraphrased): (1) the
+  builder, a round, at his word). **(3) answered (a) and filed (R-1012):** the rare late step at a base res is accepted and said in a clause; the
+  win model is not mended for it now. Fable Analysis looks at it again when jobs 2 and 3 report
+  (`docs/fable/price-call-1-q3.md` section 6).
+- **His answers to Fable's seven questions of 2026-12-03, filed as R-1001 to R-1007** (paraphrased): (1) the
   chance is what teams usually get from there; "unsure" for an unusual play is fine. (2) The price ties the change in
   win chance to the play that caused it, stacked plays each with their share. (3) Coverage is the share of the
   chance's movement given a named play and cause. (4) "About the same" with the range behind a click (not certain).
   (5) The roll dropped, draft kept. (6) No new matches for now. (7) He marks rankings (`docs/fable/rankings-1.md`).
+- **Job 3 read by Fable (2026-12-04; `docs/opus/price-m7-verdicts.md`, `docs/fable/price-m7-read.md`):** only their
+  boost 30 s away names a better call from the spot itself; the rule is by pair of calls (Fable's, his to overrule);
+  "the lean against running again" is the teams, not the price. Owed: the res-window ruler (question-3 condition 2,
+  Opus, about an hour) and the choice check (before any line names a better call). **Its two questions: answered, filed as R-1013 and R-1014** (a general fact is said neither on
+  the line nor on the tactics page; "send no flag" is a choice only on Fable's three tests, a snared or pressed runner
+  judged by them).
+- **The speed changes are on main (a17e4eec; R-1011):** change 1 (53bb7f75: calibration and series identical on batch
+  18) and changes 2, 3, 4, 5, 7 (pressure split byte-identical on trial 47197235776). Expected: Train batch about 45 min
+  for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
+  min, moves nothing, no fit), or wait for round 3's checkpoint (recommended: the trial now, so a fault is not found at
+  the checkpoint). Change 6 (the ten fits on ten machines) waits.
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
@@ -43,7 +54,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it); his to overrule: "Decided by Claude".
 
-## State (2026-12-03; rulings to R-1000, SO THE NEXT RULING IS R-1001)
+## State (2026-12-03; rulings to R-1014, SO THE NEXT RULING IS R-1015)
 - **Round 2's checkpoint, cut down (R-998 to R-1000; Opus ran it, a one-time exception):** lanes merged on `round2`, trial 47197235776 held every gate (323 Classic rows, the two RACK rows among them; 15 truths); merged into main; the Train batch 47206431538 (add_batch no, 71 min, success; batch 18) is the fit of record with R-999's two inputs: held-out log loss 0.347 (batch 17 0.393; strength alone 0.483), a certain boost the third input by weight; 323 Classic rows, 15 truths, digest the same; families 13 better, 33 no clear difference, 10 worse, 4 too few. For Fable (not broken): the report's line "Priced by the stand-in ... (R-904)" is stale, the families' files say `priced_by` the win model (learning.py's wording); the series step took 12 min of prepare's 30 (`cases.winmodel_series` loads a fold's model per match and keeps every table, `match_table(keep=True)`). Reading's steps 7, 8, 10 with 9, 6, 11 and the res and Lord-kill blind spots are now the roll round's (R-998). The lines below are the state before it.
 - **The price's blind spots (R-996, R-997; notes 45 "The sixth run"):** run 46977256024 read (six candidates on `round2-reading` 58b5bfdf, each against the wide set). **Kept, for his word:** a certain boost counted in morale's place (clear gain whole and before a boost; RACK v OG falls at 6:40, when the boost is certain, not at 6:57) and the numbers after the res for the last two minutes alone (+0.0135, clear). **Not mended:** the res (Book v Fun still 96% 5 s before three enemies come back) and a Lord kill under way (One v Team, Dz v hook unchanged; his position point, R-997, is not answered by this build). Next build, not started: the state itself as one input ("this Lord dies before help comes"; the numbers after the res in players alive's place near the res). Nothing switched, nothing fitted of record.
 - **The price (notes 45):** the wide set is `model.RECORD`; `price-switch` (54ac24e, trial 46921147583, no play

@@ -566,12 +566,29 @@ energy, degen, execution; the last section says where every ruling no other page
 - Round 2's team report keeps the form of a decision and the overall layout it has; its content may change (R-954).
   Its decisions are told in R-962's form (the guild's result, the usual result of the same call, the best other answer,
   the faults) and marked by him, shown only once R-947's check and the gate (R-956) have landed (R-990, amending R-954).
+  The line gives what happened (kills, deaths, flag lead) and the team's result against the usual for its own call; a
+  better call is named only where the data is clear (a kind whose verdict slope is clear of nought, the price call's
+  job 3), every other kind the facts and its own usual only (R-1008, amending R-990 and R-982's point 5). A verdict
+  the like spots cannot settle is said "about the same", the figure and its range one click behind (R-1004).
+  The rule is by pair of calls (decided by Fable Analysis, his to overrule; `docs/fable/price-m7-read.md`, 1; under
+  R-1008): a better call is named only for a pair whose own slope is clear above nought, in a kind whose slope is
+  clear, with neither call's ruler gap clear at that window. A general fact about a pair (numbers after kills: stay and
+  kill usually about 3 more than a push for NPCs or a backup flag) is not said on the line, nor on the tactics page: it
+  is a finding of the data, checked again as matches are added (R-1013). "Send no flag" or "no runner yet" is a
+  choice only if the runner, or another who has carried a flag this match, is alive and not in the fight, the flag is
+  at home or in a living player's hands, and the run fits before their boost lands at the runner's usual pace; else
+  "could not run", with the reason; a snared or pressed runner is judged by the same tests (R-1014).
   Made shorter by his 13 points (R-982, amending R-954's form): the opening is the chance at 0:00 and 1:00 only, and "what stood after" is gone; no flag situation on a split decision; the base res timing only on held in base, numbers, a death and the base res; the best alternative only; the Decision then the answer as the first two rows, both bold; a split in the order decision, the split, win chance, pit, morale, main fight; the trade folded into the result, saying which part is on the split and which elsewhere; deaths in a window folded, the counts in the title ("Deaths in this window: One 1, Crew 2"); "reaches at X"; "Mes/A is defended by Crew's Ritualist."; "Crew flagging on Mes/A"; less repetition; more colons ("Deaths: One 15, Crew 0").
 - Like spots: weights measured for each kind of decision (snares matter for the answer to a run, little for push or
   backup flag after a wipe) and a limit on how far a like case may be, "no like spots" said beyond it; both checked
   on his marked cards before use (R-945, amending R-544's equal weights). *Not built:* round 3.
 - No guild is filtered out of the like spots; teams are compared by strength gap, with no note in a report; the
   guilds behind each call are background for the model page only (R-949).
+- What the price is (R-1001, R-1002): the chance of winning is what teams usually get from the position, not what
+  best play could still get, so it falls when a Lord is threatened with help far away and the fall is charged to the
+  decision; "unsure" may be said for a play most teams would not make. A change in the chance is tied to the play that
+  caused it, and plays stacked in the same seconds each get their share. Where it steps late at a base res (the dead
+  counted until they stand), the report says so in a clause and the win model is not mended for it now (R-1012).
 - The price of a position: the win model's wide set, read mirrored, with no blend (R-981, "Go with wide"; it takes the
   stand-in's place once the switch has landed: the fit of record on a Train batch, the plays compared first). The fit of record lands with round 2 at its checkpoint, not before; until then the reports and Sentences use the wide set's held-out series of run 46888539663, mirrored (`winmodel-series`), and no play is built from it (R-983). Until the
   review had been shown to him the stand-in's was the one used and reported (R-904, R-946). The strength gap sets the
@@ -601,8 +618,12 @@ energy, degen, execution; the last section says where every ruling no other page
   the call in its parts and what this team got, before the faults (R-962).
 - Whether the faults found explain the gap between a result and the usual one is tested for each kind of moment;
   a few of the largest moments with no fault found are shown to him at each checkpoint (R-947).
-- A ledger gives every win point from the starting chance to the end once, to a decision, to execution or to "not
-  explained"; overlapping windows are not counted twice (R-948). *Not built:* round 3. The coverage grid's count
+- A ledger gives every win point of the steady price from the starting chance to the end once, to a decision, to
+  execution or to "not explained"; overlapping windows are not counted twice (R-948, R-1009). The steady price is, at
+  each reading, the middle value of the seven readings centred on it (15 s each side): a spike healed within 15 s is
+  not movement to explain and stays an execution row; verdict windows keep the price as it is (R-1009). Coverage is
+  the share of the chance's movement given to a named play and a named cause, counted on the steady price (R-1003,
+  R-1009); how well the winner is foretold may be shown beside it, and is not coverage. *Not built:* round 3. The coverage grid's count
   at a checkpoint becomes the ledger, and each of its rows has four states (R-958; `docs/PLAN.md`, 12).
 - One worked example for each kind of moment is approved by him before more of the model is built (R-950).
 

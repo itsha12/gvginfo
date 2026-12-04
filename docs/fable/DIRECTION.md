@@ -1,8 +1,8 @@
 # Direction (Fable Analysis; replaced in place, read first by every Fable Analysis session)
 
 State: 4 December 2026. The six measurements are read (`docs/opus/price-m1` to `m6`, `price-m5b`) and the call on the
-price is made (`docs/fable/price-call-1.md`). His answers of 3 December are to be filed from R-1001. Four questions
-from the call wait on him (HANDOFF, "Open for Denning").
+price is made (`docs/fable/price-call-1.md`). His answers of 3 December and his four answers to the call (4
+December) are to be filed from R-1001. Jobs 1 to 3 and the seven speed changes are with Opus builders, at his go.
 
 ## What the engine must do (his three needs, paraphrased)
 1. **Coverage:** the report gives a named play and cause to the chance's movement. No big swing, and no long stretch
@@ -54,8 +54,15 @@ from the call wait on him (HANDOFF, "Open for Denning").
 - **Coverage counted step by step, or on the broad map** (a kill is not explained by any play that happened to run).
 
 ## What waits
-- His four answers: what a line says when the calls cannot be told apart; whether a healed spike is movement to
-  explain; whether the rare late step is accepted; which missing play first.
+- His four answers are given (4 December): a line names a better call only where the data is clear; a healed spike
+  is not movement to explain (coverage on the steady price); the rare late step at a base res is accepted and said
+  in a clause; the push on the Lord before 28:00 is the first missing play.
+- **The late step, looked at again when jobs 2 and 3 report** (his question; `docs/fable/` note on question 3,
+  section 6). Mending it in the win model is recommended only if one of these holds: res swings are more than about
+  5% of the ledger's unfiled or misfiled swing points; a ruler gap of 3 points or more, clear of nought, for calls
+  whose window ends in the last 15 s before a res; his marking finds the curve not believable at such moments even
+  with the clause; a new fit of record is made for another reason (the build then rides along as a candidate); the
+  push on the Lord is built and moments like Book v Fun 1:55 are still not named by it.
 - For the next fit of record, whenever it comes: an input for an undefended split, and the lean against running
   again, each judged by the ruler with the whole-match test as guard.
 - Reading's steps 7, 8, 10 with 9, 6 and 11: ordered after job 2 shows which the ledger needs first.
