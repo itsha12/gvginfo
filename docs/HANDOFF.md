@@ -44,12 +44,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
   min, moves nothing, no fit), or wait for round 3's checkpoint (recommended: the trial now, so a fault is not found at
   the checkpoint). Change 6 (the ten fits on ten machines) waits.
-- **The choice check read by Fable Analysis 3 (2026-12-04; `docs/fable/price-m8-read.md` section 3):** their boost 30 s
-  away passes; its line waits on two quick checks (B3). **Two questions for him:** (1) a runner alive but in the fight:
-  could he have run? (a) yes, as R-1014 stands, the line saying he was in the fight (recommended), (b) no, "could not
-  run", (c) a finer state he names; moments hdm v One 10:34, Book v Apes 11:58 (links in the read). (2) when is the
-  call to contest a boost made? (a) leave it at 30 s now, with "the last second to set off" noted for a later round
-  behind the push on the Lord (recommended), (b) build it.
+- **The choice check, read again (2026-12-04; `docs/fable/price-m8-read-2.md` section 4):** their boost names no
+  better call (it is the teams), so no line in any kind names one today. **Two questions for him:** (1) a player holds
+  the flag near the stand and does not bring it in before their boost: what stopped him? (a) the line states the
+  facts only (recommended), (b) the engine reads why, on a later round's list; Book v Apes 11:58. (2) when the boost
+  call is made: leave the kind as it is, "the last second to set off" on a later list (recommended), or build it.
 - **The ledger read by Fable Analysis 3 (2026-12-04; `docs/fable/price-m9-read.md` section 6):** coverage 66.3%;
   question 3 closed (R-1012 stands); jobs 1 and 2 land after B1's two changes and the checks, first run a trial at his
   word. **Two questions for him:** (1) the next round: (a) the push on the Lord alone, (b) the push on the Lord then
