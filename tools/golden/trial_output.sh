@@ -20,11 +20,15 @@ PLAYS="$W/plays.json"
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p "$O/site" "$O/logs"
 FAILED=()
+# laps (speed change 7): each piece's seconds, and where inside it they went (tools/golden/laps/sitecustomize.py), said in the job's log after it
+T0=$(date +%s); LAPDIR=$(mktemp -d)      # not in <out dir>: nothing more is kept on the branch trial-output
+lap() { echo "[lap] $(( $(date +%s) - T0 )) s: $1"; [ -s "$LAPDIR/$2.txt" ] && sed 's/^/   | /' "$LAPDIR/$2.txt" | cut -c1-300; return 0; }
+LAPS() { local name=$1; shift; GVG_LAPS="$LAPDIR/$name.txt" PYTHONPATH="$G/laps${PYTHONPATH:+:$PYTHONPATH}" "$@"; }
 [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (run families.sh run first)"; exit 1; }
 
 echo "== winchance (beside the cards and the rows: each holds the plays file, three fit a machine of 16 GB; TRIAL_OUTPUT_SERIAL=1, a chat, runs it first and alone)"
-( python3 "$E/cases.py" winchance "$PLAYS" --json "$O/winchance.json" > "$O/logs/winchance.txt" 2>&1 && gzip -9 -f "$O/winchance.json" ) & WIN_PID=$!
-if [ "${TRIAL_OUTPUT_SERIAL:-0}" = 1 ]; then wait "$WIN_PID" || FAILED+=("winchance (logs/winchance.txt)"); WIN_PID=""; fi
+( LAPS winchance python3 "$E/cases.py" winchance "$PLAYS" --json "$O/winchance.json" > "$O/logs/winchance.txt" 2>&1 && gzip -9 -f "$O/winchance.json" ) & WIN_PID=$!
+if [ "${TRIAL_OUTPUT_SERIAL:-0}" = 1 ]; then wait "$WIN_PID" || FAILED+=("winchance (logs/winchance.txt)"); WIN_PID=""; lap "winchance ended" winchance; fi
 
 echo "== main's files for the site, as they stand now"
 for f in flag_cards.json flag_card_marks.json execution_rows.json; do
@@ -32,17 +36,19 @@ for f in flag_cards.json flag_card_marks.json execution_rows.json; do
 done
 
 echo "== the Flag advice cards"
-python3 "$E/cases.py" cards "$PLAYS" f1 --site "$O/site/flag_cards.json" > "$O/logs/cards.txt" 2>&1 || FAILED+=("the cards (logs/cards.txt)")
+LAPS cards python3 "$E/cases.py" cards "$PLAYS" f1 --site "$O/site/flag_cards.json" > "$O/logs/cards.txt" 2>&1 || FAILED+=("the cards (logs/cards.txt)")
 tail -n 1 "$O/logs/cards.txt" | cut -c1-300
+lap "the cards ended" cards
 
 echo "== the Execution rows"
 PICKS=$(python3 -c 'import json, sys; print(" ".join(g["rid"][:8] for g in json.load(open(sys.argv[1]))["games"]))' "$O/site/execution_rows.json") || PICKS=""
 if [ -n "$PICKS" ]; then
-  python3 "$G/review.py" execution "$PLAYS" "$O/site/execution_rows.json" $PICKS > "$O/logs/execution_rows.txt" 2>&1 || FAILED+=("the execution rows (logs/execution_rows.txt)")
+  LAPS execution_rows python3 "$G/review.py" execution "$PLAYS" "$O/site/execution_rows.json" $PICKS > "$O/logs/execution_rows.txt" 2>&1 || FAILED+=("the execution rows (logs/execution_rows.txt)")
   tail -n 1 "$O/logs/execution_rows.txt" | cut -c1-300
+  lap "the execution rows ended" execution_rows
 else FAILED+=("the execution rows: main's file names no game"); fi
 
-if [ -n "$WIN_PID" ]; then wait "$WIN_PID" || FAILED+=("winchance (logs/winchance.txt)"); fi
+if [ -n "$WIN_PID" ]; then wait "$WIN_PID" || FAILED+=("winchance (logs/winchance.txt)"); lap "winchance ended" winchance; fi
 tail -n 3 "$O/logs/winchance.txt" | cut -c1-300
 
 # what a chat is to tell him with the cards: how many of the cards he marked now say something else (R: never written over his marks without saying so)
