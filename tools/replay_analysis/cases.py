@@ -200,21 +200,18 @@ BEFORE_S = 60                                    # `jobs.FLAG_BEFORE_S`: the pos
 
 def winmodel_series(out):
     """`cases.py winmodel-series <out.json.gz>`: the held-out win chance of every trained match, both teams, every 5 s, calibrated by minute as the engine
-    shows it (WPModel.explain: the model fitted without the match's group, then model.calibrated). One pass a match over its whole table."""
+    shows it (WPModel.explain: the model fitted without the match's group, then model.calibrated). The raw chances come from the one pass
+    (`model.raw_series`: those `model.calibrate` priced in the step before, or a pass of its own); no table is read or held here."""
     import gzip, model as MD, cache
     from integrity import usable
     ids = usable([m for b in MD.batches() for m in b["matches"]])
+    raw_all = MD.raw_series(ids)
     res, rows = {}, 0
     for rid in ids:
-        wp = MD.WPModel.heldout(ids, rid)
-        import pandas as pd
-        tab = MD.match_table(rid)
-        X = pd.DataFrame(tab)[list(dict.fromkeys(wp.use + ["strength_gap"]))].astype(float)
-        raw = 100 * MD._predict(wp.ebm, wp.use, X)
         by = collections.defaultdict(dict)
-        for r, p in zip(tab, raw):
-            minute = r.get("minute") if r.get("minute") is not None else (r.get("t") or 0) / 60
-            by[r["team"]][r["t"]] = round(float(MD.calibrated(float(p), minute)), 2)
+        for team, (ts, mins, raw) in raw_all.pop(rid).items():
+            for t, minute, p in zip(ts.tolist(), mins.tolist(), raw.tolist()):
+                by[team][t] = round(float(MD.calibrated(float(p), minute)), 2)
         res[rid] = {}
         for team, S in by.items():
             if sorted(S) != list(range(0, SERIES_STEP * len(S), SERIES_STEP)): raise ValueError(f"{rid}: the win model's table is not one row every {SERIES_STEP} s (R-460)")
