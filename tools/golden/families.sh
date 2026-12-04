@@ -25,6 +25,11 @@
 #       The other three gates (the review key, the known truths, the digest, made again where the run says so) on the plays file in <work dir>, on a
 #       machine of their own beside the reports (speed change 5). What fails goes to <work dir>/failed.gates.txt and ends nothing: `finish` ends
 #       with the error, and a gate with no row in the steps table did not run and fails there too.
+#   tools/golden/families.sh pressure-part <work dir> <k> <n> [workers]
+#   tools/golden/families.sh pressure-join <work dir> <out dir> <n>
+#       The pressure report on n machines by match (speed change 4; tools/golden/pressure_split.py, cases.py unchanged): each part reads every n-th
+#       match from the k-th and leaves its results in <work dir>/pressure/part-<k>.pkl; the join, given every part there, writes the report's file
+#       with cases.py's own summing, under the step name `pressure`. Its counts are sums over matches: the same file as on one machine.
 #   tools/golden/families.sh reports <work dir> <out dir> <group> [workers]
 #       One group of the reports (a, b, c, d, pressure, execution: `report_group` below) on the plays file in <work dir>, their files to <out dir>.
 #   tools/golden/families.sh finish  <work dir> <out dir>
@@ -47,7 +52,7 @@
 # that count, R-906), which is said and fails nothing; and the digest is made again from this run's plays, the new matches in it.
 # FAMILIES_DEV=1 reads the development set only (a quick check of the script in a chat: most truths and tests are then too few to call).
 set -u
-MODE=${1:?run, read, plays, gates, reports, finish or model}; W=${2:?work dir}
+MODE=${1:?run, read, plays, gates, pressure-part, pressure-join, reports, finish or model}; W=${2:?work dir}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 E="$REPO/tools/replay_analysis"; G="$REPO/tools/golden"
 PLAYS="$W/plays.json"; LOGS="$W/logs"; STEPS="$W/steps.tsv"
@@ -236,6 +241,21 @@ elif [ "$MODE" = gates ]; then
   printf '%s\n' "${FAILED[@]:-}" | awk 'NF' > "$W/failed.gates.txt"
   if [ ${#FAILED[@]} -gt 0 ]; then echo; echo "A GATE FAILED (R-460; the reports still run, and the last step ends with the error):"; printf '  - %s\n' "${FAILED[@]}"; fi
   exit 0
+elif [ "$MODE" = pressure-part ]; then
+  K=${3:?which part}; N=${4:?of how many}; JOBS=${5:-2}
+  [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
+  mkdir -p "$W/pressure"
+  STEPS="$W/steps.pressure-$K.tsv"; : > "$STEPS"
+  step "pressure-part-$K" python3 "$G/pressure_split.py" part "$PLAYS" "$K" "$N" "$W/pressure/part-$K.pkl" --jobs "$JOBS" || { echo "STOPPED (R-460): part $K of $N of the pressure report did not finish"; exit 1; }
+  exit 0
+elif [ "$MODE" = pressure-join ]; then
+  OUT=${3:?out dir}; N=${4:?how many parts}
+  [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
+  mkdir -p "$OUT"
+  STEPS="$W/steps.pressure.tsv"; : > "$STEPS"      # the row `pressure`, as when one machine ran the report (finish looks for it)
+  PARTS=(); for k in $(seq 0 $((N - 1))); do PARTS+=("$W/pressure/part-$k.pkl"); done
+  step pressure python3 "$G/pressure_split.py" join "$PLAYS" "$OUT/pressure_cases.json" "${PARTS[@]}" || FAILED+=("the report pressure stopped (pressure.txt)")
+  printf '%s\n' "${FAILED[@]:-}" | awk 'NF' > "$W/failed.pressure.txt"
 elif [ "$MODE" = reports ]; then
   OUT=${3:?out dir}; GROUP=${4:?which group of reports}; JOBS=${5:-2}
   NAMES=$(report_group "$GROUP") || { echo "no group of reports is named $GROUP (one of: $REPORT_GROUPS)"; exit 2; }
@@ -249,7 +269,7 @@ elif [ "$MODE" = finish ]; then
   mkdir -p "$OUT"
   [ -s "$W/steps.plays.tsv" ] || { echo "STOPPED (R-460): nothing of the step \`plays\` is in $W (steps.plays.tsv)"; exit 1; }
   if [ -d "$W/out" ] && [ "$(cd "$W/out" && pwd)" != "$(cd "$OUT" && pwd)" ]; then cp "$W"/out/*.json "$OUT"/ || FAILED+=("no report file was found in $W/out"); fi
-  { ls "$W"/steps.read-*.tsv 2>/dev/null | sort -V | xargs -r cat; cat "$W/steps.plays.tsv"; cat "$W/steps.gates.tsv" 2>/dev/null; for g in $REPORT_GROUPS; do cat "$W/steps.$g.tsv" 2>/dev/null; done; } > "$STEPS"
+  { ls "$W"/steps.read-*.tsv 2>/dev/null | sort -V | xargs -r cat; cat "$W/steps.plays.tsv"; cat "$W/steps.gates.tsv" 2>/dev/null; ls "$W"/steps.pressure-*.tsv 2>/dev/null | sort -V | xargs -r cat; for g in $REPORT_GROUPS; do cat "$W/steps.$g.tsv" 2>/dev/null; done; } > "$STEPS"
   for name in $GATES $(for r in $REPORTS; do echo "${r%%:*}"; done); do      # R-460: what has no row did not run (a machine that never started, a file not carried over)
     grep -q -P "^\Q$name\E\t" "$STEPS" || FAILED+=("$name did not run: it has no row in the steps table")
   done
@@ -264,7 +284,7 @@ elif [ "$MODE" = model ]; then
     step "model-$name" python3 "$E/cases.py" "$cmd" "$PLAYS" --json "$OUT/prices_model/$file.json" --prices model --series "$SERIES" || FAILED+=("the report $name on the win model's prices stopped (model-$name.txt)")
   done
 else
-  echo "run, read, plays, gates, reports, finish or model"; exit 2
+  echo "run, read, plays, gates, pressure-part, pressure-join, reports, finish or model"; exit 2
 fi
 
 if [ ${#FAILED[@]} -gt 0 ]; then
@@ -272,4 +292,5 @@ if [ ${#FAILED[@]} -gt 0 ]; then
   exit 1
 fi
 [ "$MODE" = reports ] && { echo; echo "The reports of group $GROUP ran."; exit 0; }
+[ "$MODE" = pressure-join ] && { echo; echo "The pressure report ran, joined from its parts."; exit 0; }
 echo; echo "The families job: every gate holds and every report ran."

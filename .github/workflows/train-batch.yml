@@ -14,7 +14,7 @@ name: Train batch
 # The families, on several machines side by side (the faster runs, R-902, R-905; the commands are tools/golden/families.sh, the same file a chat runs):
 # sixteen "read" jobs each read their share of the counted matches (moments.py all --shard; in a Train batch after the tables, so the shards and the tables
 # have their machines first); "plays" joins them into the plays file; "gates" checks it (the review key, the known truths, the plays digest) beside the
-# reports; "pressure" runs the pressure report as soon as the plays file is joined (it reads no price); five "reports" jobs run the other cases.py reports
+# reports; four "pressure" jobs read the pressure report by match as soon as the plays file is joined (it reads no price) and "pressure-join" writes it; five "reports" jobs run the other cases.py reports
 # on that file by group (the execution report alone); "families" puts their files together and writes the run's record (families_run.json). "finish" carries the files over and writes the
 # section "The families: each held-out test". One price of a position is read, the stand-in's (R-904): the win model's pricing of the families is kept in
 # the code (cases.py --prices model, families.sh model) and is not run here.
@@ -298,12 +298,18 @@ jobs:
           retention-days: 1
 
   # (speed change 4) the pressure report reads no price (cases.py pressure_report: the plays file's spikes and deaths and the replays; never the
-  # win model's series), so it starts when the plays file is joined, not after prepare: in a Train batch it is off the long path
+  # win model's series), so it starts when the plays file is joined, not after prepare: in a Train batch it is off the long path. And it is read on
+  # four machines by match (tools/golden/pressure_split.py, cases.py unchanged): its counts are sums over matches, so "pressure-join" writes the same
+  # file as one machine did (checked on the 1,010 matches of trial 47197235776: the joined file equals that run's, byte for byte).
   pressure:
     needs: [fetch, plays]
     if: ${{ !cancelled() && needs.plays.result == 'success' }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      matrix:
+        k: [0, 1, 2, 3]      # the 4 is pressure-join's last argument below
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -329,9 +335,59 @@ jobs:
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
           [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
           mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
-      - name: The pressure report
-        run: bash tools/golden/families.sh reports /tmp/families /tmp/families/out pressure "$(nproc)"
-      - name: Pack its files and words
+      - name: This machine's share of the pressure report
+        run: bash tools/golden/families.sh pressure-part /tmp/families ${{ matrix.k }} 4 "$(nproc)"
+      - name: Pack its results and words
+        run: |
+          mkdir -p /tmp/pack
+          cd /tmp/families && for f in logs pressure steps.*.tsv; do if [ -e "$f" ]; then cp -r --parents "$f" /tmp/pack/; fi; done
+          ls -laR /tmp/pack | head -20
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pressure-${{ matrix.k }}
+          path: /tmp/pack
+          retention-days: 1
+
+  pressure-join:
+    needs: [fetch, plays, pressure]
+    if: ${{ !cancelled() && needs.plays.result == 'success' }}
+    runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        if: ${{ github.event.inputs.trial == 'no' }}
+        with:
+          name: fetch
+          path: /tmp/fetch
+      - uses: actions/download-artifact@v8
+        with:
+          name: plays
+          path: /tmp/plays
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pressure-*
+          path: /tmp/families
+          merge-multiple: true
+      - name: Restore the batch, the replays and the plays
+        run: |
+          git config --global user.name "gvginfo-bot"
+          git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
+          mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
+          ls -la /tmp/families /tmp/families/pressure || true
+      # a part that did not finish leaves no results: the join stops (R-460), the row `pressure` fails, and so does "families"
+      - name: The pressure report, joined from its parts
+        run: bash tools/golden/families.sh pressure-join /tmp/families /tmp/families/out 4
+      - name: Pack its file and words
         if: ${{ !cancelled() }}
         run: |
           mkdir -p /tmp/pack
@@ -408,7 +464,7 @@ jobs:
           retention-days: 1
 
   families:
-    needs: [fetch, plays, gates, pressure, reports]
+    needs: [fetch, plays, gates, pressure-join, reports]
     if: ${{ !cancelled() && needs.plays.result == 'success' }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
