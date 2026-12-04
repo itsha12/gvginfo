@@ -11,6 +11,16 @@ plays: the push on the Lord and the even fight.
 2. **Accuracy:** a team said to be at 80% wins about 80% of the time, at every stage. The price must not be the weak link.
 3. **True verdicts:** "teams in this spot gained 5 running and lost 10 holding" must be true of teams in that spot.
 
+## The standing rule (agreed by him, 4 December)
+No proposal reaches him until it has been checked against four things, and it says plainly what it has not checked:
+1. his rulings on the topic (`docs/RULINGS.md`, by way of `docs/DEFINITIONS.md`);
+2. his Denning lines on the topic (`knowledge/tactics.md`), each of his examples run through the proposal;
+3. his marks on the topic (the review key, the flag card marks, the Lord and execution rows);
+4. the engine as it is today (the code and `docs/ENGINE_NOTES.md`), including what already does the job.
+Fable Analysis works from his exact words, not a summary, and reasons about the project as a whole: before a step is
+specified, ask which of his three needs it serves and how he would know it had.
+**Flag proposals are paused** until the cold read of questions A to G and the builder's count are in.
+
 ## Where things stand
 - **Nothing interim (R-1023).** He uses no report until the project is complete. No stop-gap line and no "until it is
   built" wording. What will be built is built by the end; what will not gets a permanent answer agreed with him. Before
@@ -83,6 +93,9 @@ plays: the push on the Lord and the even fight.
 - A flag question asked at a second that is no event in the game (30 s before a boost).
 
 ## What waits
+- **Doubts about the plan itself** (`docs/fable/plan-doubts.md`): his third need is not met and that was filed as a state;
+  the even fight may lift coverage by definition; the Lord push has an existing reading not yet read; the ledger's random
+  swings are unread; the Reading order and "one more fit" were set without reading `EXECUTION.md` and `PLAN.md`.
 - **The flag decisions, the round after next** (R-1019; `price-answers-read-4.md`, which replaces the proposals of read-2
   and read-3). Both units I proposed are withdrawn: the boost clock, and cap to cap (R-1024: one stretch can hold several
   decisions, caps can be ten minutes apart, a decision needs its own second, price and window). The form is the one his

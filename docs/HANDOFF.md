@@ -44,6 +44,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   for 71, trial about 25 for 32. Not yet run on GitHub. **For him:** one trial now to prove the new workflow (about 25
   min, moves nothing, no fit), or wait for round 3's checkpoint (recommended: the trial now, so a fault is not found at
   the checkpoint). Change 6 (the ten fits on ten machines) waits.
+- **Held (2026-12-04, his word): questions 1, 3 and 4 below wait for Fable Analysis 4's cold read of A to G, Opus A2's count (`docs/opus/flag-questions-count.md`) and Fable Analysis 5's plan audit; Fable Analysis 3's doubts on six steps are in `docs/fable/plan-doubts.md`.**
 - **The flag decisions (Fable Analysis 3; `docs/fable/price-answers-read-4.md` 1.4; cap to cap withdrawn, R-1024):**
   four questions. (1) a flag decision is a question the game puts to a team (A the opening, B their player sets off, C
   our flag goes in, D their flag goes in with no question open, E our flag in hand in position: cap or hold, F our run
