@@ -2,6 +2,9 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-04, Fable Analysis 11 (Opus builder: one ruling, documents only)
+- R-1036: in his hypothesis H1, "damage" is every player who is not a healer, Ritualists left out for now; DEFINITIONS "Counting players"; HANDOFF: the next ruling R-1037, and "the 8 monk" (slot 8 only when a backline monk by his bar) under "Decided by Claude".
+
 ## 2026-12-04, late night (Opus builder: the even fight, documents only)
 - R-1034: the even fight is no play to build; a decision sets the terms of a fight, the fight is where it is carried out (audit Q5, with Fable Analysis 9). Amends R-1015 (its conditions fall away) and R-1016 (off the next round's list); R-731, R-781 stand as execution; the push on the Lord untouched.
 - R-1035: the status-quo measurement is to be made (Opus, read only, `docs/opus/status-quo-measurement.md`).

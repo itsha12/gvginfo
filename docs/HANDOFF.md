@@ -37,7 +37,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1035, SO THE NEXT RULING IS R-1036)
+## State (2026-12-04; rulings to R-1036, SO THE NEXT RULING IS R-1037)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
@@ -61,6 +61,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each
   step's "Decided by Claude" in notes 44 and 22; the price's choices in notes 45.
 - R-1028's cold read is for definitions only, not for every measurement (the audit's change 4).
+- H1's "8 monk" (R-1036): the slot-8 player only when he is a backline monk by his bar (`common.monk_kind`, R-698), Fable Analysis 11.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
 - The "Price candidates" workflow: wanted, the gain over "as it is" in its table, and the run's tables kept in the artifact.
