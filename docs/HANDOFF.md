@@ -17,22 +17,21 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map); with them Reading's two questions: is a
   frontliner the wrong target when a collapse kills on a split (R-702), and how much NPC damage makes a death "fed by
   NPCs" (no cut-off set)? Step 13a, a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
-- **Batch 18's family tests (asked 2026-12-03):** 10 worse against round 1's 4 (run again after our cap, 5; our answer to their run read at 30 s, 2; down on numbers with a runner away, 1; a split of three, 2, as before). Two things changed at once (the win model's price in the stand-in's place, and round 2's readings: the second runner, the flag lead at a cap). Offered: the same plays priced by the stand-in (an Opus job on GitHub, reports only, no reading run) to tell which; his answer waited.
-- **Fable's fresh look at the price: answered 2026-12-03, to be filed as rulings from R-1001** (full answer local
-  only, `.claude/discussion/fable-price-answer-2026-12-03.md`). His answers, paraphrased: (1) the chance is what teams
-  usually get from there; a price that says "unsure, this play could go either way" for an unusual play is fine. (2)
-  Exact timing matters little; what matters is that the price ties the change in win chance to the play that caused it
-  (e.g. "lost because no one was left in range to save the Lord in time; 20 s earlier and you stay at 88%"), including
-  stacked plays (a split sent and a flag run 10 s later must get their own shares). (3) Coverage is the share of the
-  chance's movement the report gives a named play and cause: no big swings, or long stretches of small ones, where the
-  engine sees nothing. (4) "About the same" with the range behind a click, but he is not certain. (5) Drop the roll as
-  the plan, draft kept on file. (6) No new matches for now (about 30 waiting). (7) Hold scenario marking until
-  measurement 5; he is happy to mark rankings (orders of moments), which is easier than match reviews. **Go-ahead given
-  for Fable's six measurements on stored data** (Fable Analysis directs, an Opus Builder runs them).
-- **Fable Analysis's three questions: answered 2026-12-03** (`docs/fable/rankings-1.md`: his eleven rankings with
-  their "depends on", and (a) on both the death while a split is out and the "leave 20 s sooner" figure). All six
-  measurements are on main (`docs/opus/price-m1` to `m6`); measurement 5 is being extended to his new orders. **Fable
-  Analysis waits for his word** (his Fable allowance is used up): nothing goes to Fable until he says.
+- **The price call (Fable Analysis 2, 2026-12-04; `docs/fable/price-call-1.md`, DIRECTION.md replaced):** the price is
+  batch 18's win model as it is; work moves to reading it (steady price, swings shared out by cause) and an honest
+  verdict test. Batch 18's 10 "worse" families came from the switch of price, not round 2's readings (answered; the
+  stand-in job is not needed). Jobs 1 to 3 (Opus, stored data, no play moves) and the faster Train batch (about 71 to
+  46 min, standing yes) wait only on his go. **Four questions for him:** (1) a line when calls cannot be told apart
+  (19 in 20): (a) facts and result against its own call's usual, a better call named only where clear (recommended),
+  (b) always name the usually better call, (c) hold lines back; (2) a healed spike is not movement to explain, coverage
+  on the steady price (recommended (a)) or every dip given a play (b); (3) the rare late step (Book v Fun 1:55): (a)
+  accept and say it in a clause (recommended) or (b) mend the win model first; (4) which missing play first: (a) the
+  push on the Lord before 28:00 with leaving late, one Fable builder (recommended), or (b) the even fight at the stand.
+- **His answers to Fable's seven questions of 2026-12-03, to be filed as rulings from R-1001** (paraphrased): (1) the
+  chance is what teams usually get from there; "unsure" for an unusual play is fine. (2) The price ties the change in
+  win chance to the play that caused it, stacked plays each with their share. (3) Coverage is the share of the
+  chance's movement given a named play and cause. (4) "About the same" with the range behind a click (not certain).
+  (5) The roll dropped, draft kept. (6) No new matches for now. (7) He marks rankings (`docs/fable/rankings-1.md`).
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no

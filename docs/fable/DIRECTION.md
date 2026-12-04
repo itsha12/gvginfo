@@ -1,7 +1,8 @@
 # Direction (Fable Analysis; replaced in place, read first by every Fable Analysis session)
 
-State: 3 December 2026, after batch 18 (Train batch 47206431538, the fit of record) and Denning's answers of that day
-(to be filed from R-1001). Six measurements on stored data are out (`docs/opus/price-m1` to `m6`); nothing is being built.
+State: 4 December 2026. The six measurements are read (`docs/opus/price-m1` to `m6`, `price-m5b`) and the call on the
+price is made (`docs/fable/price-call-1.md`). His answers of 3 December are to be filed from R-1001. Four questions
+from the call wait on him (HANDOFF, "Open for Denning").
 
 ## What the engine must do (his three needs, paraphrased)
 1. **Coverage:** the report gives a named play and cause to the chance's movement. No big swing, and no long stretch
@@ -9,59 +10,61 @@ State: 3 December 2026, after batch 18 (Train batch 47206431538, the fit of reco
 2. **Accuracy:** a team said to be at 80% wins about 80% of the time, at every stage. The price must not be the weak link.
 3. **True verdicts:** "teams in this spot gained 5 running and lost 10 holding" must be true of teams in that spot.
 
-## What the price is for
-- To score what a team got for a call (the change of the chance over a window, averaged over like spots). It must be
-  fair to the position each call leaves a team in. It need not be sharp.
-- To file each swing under the play that caused it, also when plays are stacked (a split, then a flag run 10 s later).
-  His ruling: the exact second matters little; the right play matters.
-- The chance means what teams usually get from there. Before an unusual play it may sit between the outcomes.
+## The call (4 December)
+- **The price is batch 18's win model, as it is.** Nothing is built into it now: no forward part, no narrow readings
+  as inputs, no roll, no new fit.
+- **It is read two ways.** Verdict windows read it as it stands. The ledger and the shown curve read the steady price
+  (the middle value of the seven readings centred on each one), with each swing shared out by cause from the model's
+  own parts.
+- **A verdict names a better call only where the data is clear** and the kind passes the verdict test (job 3 of the
+  call). Everything else is facts and the team's result against the usual for its own call.
 
-## Why the price review's candidates showed little
-- The win model learns from one win or loss a match (about 1,000 lessons). A thing seen in 40 matches is known to
-  about 13 points either way. His scenarios are combinations, each a handful of matches.
-- Most of what he named (a res ready, help 40 s away) changes when the price moves, not where it ends. The test
-  (who wins, over every reading) barely sees that.
-- Asked a near question, the data shows it: a Lord whose help is later than his seconds left dies within a minute in
-  38 to 55% of cases, against 1 to 12% (notes 45).
+## Why (the measurements, one line each)
+- Timing: 2.2% of the price's next-minute move can be foretold, half of it the price taking back its own jumps; 3.6
+  of 313 points a match are filed under the wrong play at a res, a boost or a Lord kill.
+- Flicker: 52% of all movement is undone within 15 s (the fight state and health). Smoothing it inside the model
+  tests worse (notes 45), so it is taken out in the reading.
+- Stacking: 82% of movement is inside two or more plays; 77% of that has more than one cause, so it can be shared.
+- Fairness: within 2 points in most cells. Clear gaps: an undefended split (5 too kind), "the whole team" home (8),
+  run again (leans against running by 2 to 4), a flag held out of position (9, few matches).
+- Batch 18's ten "worse" tests came from the switch of price, not from round 2's readings; seven are one flag finding.
+- Verdicts: 95% of decisions are "about the same"; five of eight kinds are no nearer than the plain average.
+  Measurement 4(b)'s slopes are overstated by their build (about 0.5 is what no information gives): not to be quoted.
+- Orders: the price agrees with 6 of his 20 steps, disagrees with 2, cannot tell 12; it charges the same for any
+  death that lasts 60 s, whoever dies.
 
 ## The plan
-1. **Measure first** (Opus Builders; `measurements-1`): (1) is a swing filed under the play that caused it; (2) is
-   the price fair to each call; (3) which change moved batch 18's tests; (4) do verdicts hold on unseen matches;
-   (5) does the price order moments as he does; (6) coverage as the ledger, by what moved the chance.
-2. **Then one decision on the price:**
-   - late only at the base res and a Lord kill, and those steps are misfiled: two narrow readings (the numbers as
-     they will stand after the res in the place of players alive; "this Lord dies before help comes");
-   - late more widely: a forward part on the win model, learned from what each match's price did in its own next
-     90 s (certain events counted as landed; his combinations built as single readings);
-   - the price unfair to a call in the flag kinds: read those calls at the exchange's end (R-967) first;
-   - none of these shows harm to the report: the price is left as it is.
-3. **The verdicts, whatever the price does:** each verdict leads with its parts as facts (kills, deaths, flag lead,
-   R-962) and carries its range; what the like spots cannot tell is said as "about the same" (his lean, not yet
-   certain: measurement 4 counts how many verdicts that is). A sentence of the kind "leave 20 s sooner and the chance
-   stays at 88%" is told from teams in like spots who did leave in time.
-4. **Coverage** is worked from the ledger's largest unexplained items and quiet stretches: each becomes a play the
-   engine does not read yet, a missing kind of fault, or a fault of the price.
+1. **Job 1:** the price's parts by cause written with the series (Opus).
+2. **Job 2:** the steady price and the ledger by cause; coverage as his definition, on the narrow map (Opus).
+3. **Job 3:** the verdict test with both calls' real results, in wins too, and the flag ruler on the steady price and
+   the stand-in (Opus).
+4. **Job 4, a round, at his word:** the plays the ledger asks for. A push on the Lord before 28:00 with leaving late
+   (one Fable builder); the even fight at the stand; every death tied to its fight (Opus, specified after job 2).
+5. **Job 5:** the lines by job 3's rule; blind spots said in a clause; the shown curve is the steady price.
+6. **Beside these:** the faster Train batch and trial (the call's part 2; Opus, under the standing yes).
 
 ## Ruled out
-- **The short roll as the plan** (his word, 3 December; the draft stays, `docs/opus/roll-plan-draft.md`). For every
-  real position the match itself holds the next 90 s, with the teams' real reactions. The roll's one gain, pricing a
-  call nobody made, would rest on rates the data cannot set.
-- **Choosing a price input by the whole-match test alone.** That test stays as a guard (a change must not make it
-  worse); timing and fairness are judged by measurements 1 and 2.
-- **New matches for now** (his word: about 30 wait).
-- **Foretelling the winner as the measure of coverage.** Most of what is unexplained early is fights not yet fought.
+- **The short roll** (his word, 3 December; the draft stays, `docs/opus/roll-plan-draft.md`).
+- **A forward part on the win model.** Measurement 1: there is almost nothing to foretell.
+- **The two narrow readings as price inputs** ("this Lord dies before help comes", the numbers after the res). Two
+  builds did not mend the moments; the moments are rare; the Lord fault is in the reading of who can reach him.
+- **Going back to the stand-in.** It does not price a player being down or a fight being lost, and has no parts.
+- **Choosing a price input by the whole-match test alone.** It stays as a guard; fairness is judged by the ruler.
+- **New matches for now** (his word). "About the same" is cured only by several hundred more.
+- **Coverage counted step by step, or on the broad map** (a kill is not explained by any play that happened to run).
 
 ## What waits
-- The decision of step 2, on the six notes. If a build follows it changes the win model (`model.py`, `features.py`):
-  a Fable builder, proposed then.
-- His rankings (orders of kinds of moment), for measurement 5: put to him before its results, so his order is his own.
-- Reading's steps 7, 8, 10 with 9, 6 and 11 and the two blind spots, which R-998 moved to "the round of the short
-  roll": they need a round. The reading of when a split leaves, how long a collapse takes and when a team goes home
-  (the rest of step 13) bears on "leave 20 s sooner" and should come first.
-- The last minutes' view (R-975, R-977).
-- The stale line in the learning report ("priced by the stand-in"): `learning.py`'s wording, not the prices.
+- His four answers: what a line says when the calls cannot be told apart; whether a healed spike is movement to
+  explain; whether the rare late step is accepted; which missing play first.
+- For the next fit of record, whenever it comes: an input for an undefended split, and the lean against running
+  again, each judged by the ruler with the whole-match test as guard.
+- Reading's steps 7, 8, 10 with 9, 6 and 11: ordered after job 2 shows which the ledger needs first.
+- Readings the price lacks for his "depends on" (energy near the floor, a snarer's place, a flag truly returned,
+  whether a res can be interrupted): none is built until a line in a report needs it.
+- The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
 
 ## How a result is judged here
 - Results, not summaries: the tables, the test moments, and fresh moments with link and time.
 - Every figure with the matches it rests on and a range from drawing whole matches again; under 30 matches is "too few".
 - A reading is not advice until its held-out test shows a gain.
+- A measurement's own build is checked before its figure is believed: ask what it would show if nothing were there.
