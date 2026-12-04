@@ -1,9 +1,9 @@
 # Direction (Fable Analysis; replaced in place, read first by every Fable Analysis session)
 
-State: 4 December 2026, late. The price is settled (`docs/fable/price-call-1.md`). The verdict test, the choice check and the
-ledger are read (`price-m7-read.md`, `price-m8-read.md` with `price-m8-read-2.md`, `price-m9-read.md`, all in `docs/fable/`).
-His answers to all of them are in (`docs/fable/price-answers-read.md` and `price-answers-read-2.md`; `-read-3.md`, `-read-4.md`; rulings R-1001 to R-1024). The next round holds two new
-plays: the push on the Lord and the even fight.
+State: 4 December 2026, night. The price is settled (`docs/fable/price-call-1.md`). The way to the better call has
+changed (R-1038): his hypotheses are tested on their direct results and then priced, and new hypotheses come from
+blind situations he judges. The first five are read (`docs/opus/hypotheses-1.md`). The even fight is no play of its
+own (R-1034). The push on the Lord waits for his answers (R-1030).
 
 ## What the engine must do (his three needs, paraphrased)
 1. **Coverage:** the report gives a named play and cause to the chance's movement. No big swing, and no long stretch
@@ -21,6 +21,34 @@ Fable Analysis works from his exact words, not a summary, and reasons about the 
 specified, ask which of his three needs it serves and how he would know it had.
 **Flag proposals are paused** until the cold read of questions A to G and the builder's count are in.
 
+## How the better call is found (R-1038, R-1032)
+- **What was tried and is closed.** Setting teams who made one call beside teams who made the other in like spots does
+  not name a better call for the flag decisions: no method's verdict holds on matches it has not seen
+  (`docs/opus/status-quo-measurement.md`, `docs/opus/call-test-67.md`). Two reasons, both permanent. Teams choose their
+  call, so where his rules bite hardest nearly everyone makes the same one and the other side has no cases. And the
+  price is fair for a team one player down in every kind of spot, so a flag call by itself moves the win chance by a
+  fraction of a point: the points are won in the fight the call sets up.
+- **The method now.** A hypothesis of his names a situation, a choice and a result that can be seen in the match (a
+  kill, deaths, the flag in, the runner dying). It is tested on that direct result, on every case in the data, with
+  the fight held alike and a check of what would show if nothing were there. The price then says what the result is
+  worth in the spot. Win chance is read second, never first: it is the noisiest thing that can be measured.
+- **What the price can do with a result.** It sizes a death by the seconds to the base res (about 4, 6 and 9 points in
+  a close game) and by the players left, and it is fair afterwards whoever died. A monk down 45 s or more costs about
+  5 points more than another player down as long; a monk lost with no res ready is the one place it looks too kind.
+- **Three kinds of answer, all results.** A hypothesis holds; it shows no difference; or there are too few cases to
+  say. The third is not a failure and is said as it is.
+- **Where hypotheses come from.** Real moments described in text for him to judge blind: no outcome, no win chance, no
+  engine reading, a line for his reason. His reason is turned into the next hypothesis. Easy moments first (one
+  decision live, the game in the balance), then two decisions at once, then sequences.
+- **His earlier marks.** The 67 flag card marks were made with the engine's reading on the card and carry no reasons.
+  They are not used as a test of a call again.
+- **Read so far** (`docs/opus/hypotheses-1.md`): a spike on a player at -16 to -30% kills 11 points more often than on
+  one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With two or more of their
+  damage dealers dead, staying or running on the 8 monk gives about one more kill in 90 s than running on a damage
+  dealer, with the fight held alike; the 8 monk's flag gets in about 14 points less often (holds on kills). Running a
+  flag while two or more are away on an unanswered split: no difference in his picture. Capping first as eight against
+  seven with one back: too few cases.
+
 ## Where things stand
 - **Nothing interim (R-1023).** He uses no report until the project is complete. No stop-gap line and no "until it is
   built" wording. What will be built is built by the end; what will not gets a permanent answer agreed with him. Before
@@ -28,10 +56,8 @@ specified, ask which of his three needs it serves and how he would know it had.
 - **The price is batch 18's win model, as it is.** No forward part, no narrow readings as inputs, no roll, no new fit.
 - **It is read two ways.** Verdict windows read it as it stands. The ledger and the shown curve read the steady price
   (the middle value of the seven readings centred on each one), each swing shared out by cause from the model's parts.
-- **No line names a better call, in any kind of play.** A decision's line gives what happened and the guild's result against
-  the usual for its own call (R-1008). The one pair that might have passed, their boost 30 s away (run a flag or send none),
-  failed at the ruler: teams that sent none with a run open won 5.8 less than the price said at the window's end (-8.5 to
-  -3.1), after the boost had landed. It is the teams, not the call.
+- **A better call is named only where one of his hypotheses has held on its direct result** (R-1038, with R-1008). No
+  like-spots verdict names one. Their boost 30 s away is no decision (R-1018) and its slope is not used.
 - **"Could have run" is R-1014's three tests** (someone to run, a flag to run, time), used only to say why a team could not.
   A runner in the fight is not stopped, and "could have" is not "should have": a team may leave a flag out because the run
   would cost too much or their boost would give them little (R-1017). Such a line never reads as a fault.
@@ -68,11 +94,13 @@ specified, ask which of his three needs it serves and how he would know it had.
    The first GitHub run after landing is a trial at his word, and its series must equal batch 18's (calibration 970818d5).
    The ledger is shown in no report until Fable Analysis has read the twenty random swings (in `price-m9-ledger.md`).
 2. **Job 4, the next round (R-1016), at his word for its list:**
-   - the push on the Lord before 28:00 with leaving late (R-1010; one Fable builder; can start, it is specified);
-   - the even fight (R-1015) with every death tied to its fight. **Fable Analysis specifies it first.** Begins: both main
-     teams in the fight, the same number alive, no split out. Ends: a lasting numbers gap, a split leaving, a team falling
-     back. No call judged. It names its row on the coverage grid (R-913).
-   - Built side by side on two branches, landing together; the even fight first if only one can be built at a time.
+   - the push on the Lord before 28:00: held until he answers Fable Analysis's proposal (R-1030); its builder does
+     not start;
+   - the even fight is off the list as a play (R-1034): a decision sets the terms of a fight and the fight is where it
+     is carried out. What a fight on given terms usually costs (deaths by numbers at the main fight, death penalty and
+     pit NPCs) is a reading to specify, not a play;
+   - beside these, the hypotheses: each new one read by an Opus builder on stored data, results to Fable Analysis.
+     None changes the engine until Fable Analysis specifies a reading from the ones that hold.
 3. **Reading's steps after those plays:** 8 (the setups of a kill attempt's skills), 7 (a play's figures: setups, Spell
    Breaker, interrupts), 10 (the way the flag is run), then 9, 6 and 11.
 4. **Job 5:** the lines by the rule above; the shown curve is the steady price. No lines for the three flag questions:
@@ -91,6 +119,10 @@ specified, ask which of his three needs it serves and how he would know it had.
 - A flag record for each boost clock, or for each stretch from cap to cap (R-1024): neither is a decision.
 - Replacing the flag cards for their run answered and run again: they are sound in form and carry his 67 marks.
 - A flag question asked at a second that is no event in the game (30 s before a boost).
+- Judging a call by the status quo it leads to, by the price of both status quos, or by like spots drawn from every
+  stretch in a like status quo (R-1035's measurement: neither passes).
+- Testing a call on win chance first, or on teams who made each call without a direct result to compare.
+- Taking the conditions of a call from his marked flag cards: they carry no reasons.
 
 ## What waits
 - **Doubts about the plan itself** (`docs/fable/plan-doubts.md`): his third need is not met and that was filed as a state;
@@ -116,6 +148,14 @@ specified, ask which of his three needs it serves and how he would know it had.
 - Readings the price lacks for his "depends on" (energy near the floor, a snarer's place, a flag truly returned,
   whether a res can be interrupted): none is built until a line in a report needs it.
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
+- **From the hypotheses, for the next fit of record,** each judged by the ruler: a monk lost with no res ready (a team
+  then does about 3 points worse than the price says); a death with the base res 20 s or less away for a player who
+  comes back at the base (about 2 too kind); a death on heavy death penalty (the price takes part of the cost up to
+  90 s late).
+- **Readings the hypotheses that hold will need, none specified yet:** at a spike, whether a lower-morale target stood
+  in reach; at two or more of their damage dealers dead, who took the flag; what a fight on given terms usually costs.
+- **Still open with him:** how long a player raised at the base res takes to rejoin the fight; what a lone player
+  between fights usually is; whose a kill is when a decision set the terms (Fable Analysis 9's note).
 
 ## How a result is judged here
 - Results, not summaries: the tables, the test moments, and fresh moments with link and time.
@@ -126,3 +166,6 @@ specified, ask which of his three needs it serves and how he would know it had.
 - Before proposing to replace a reading, read how it is built and his marks on it. Before proposing a unit, run every one of
   his examples through it, and ask where the price is read.
 - When his judgement of a moment and the data differ, find what he is using that the engine is not, and measure that.
+- A hypothesis is read on its direct result with the fight state held alike, and again inside one match where the
+  same team made both choices; a figure that is gone once the fight is held alike is "the team was winning anyway".
+- The cases are read, not only the tables: ten at random a side, and every case where there are few.

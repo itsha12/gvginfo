@@ -40,7 +40,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
   trial held (R-1031).
 - Next round (R-1016): the push on the Lord (held for his answers, R-1030); the even fight is off it (R-1034).
-  The flag decisions follow (R-1019). Not yet in DIRECTION.md: R-1030's hold (it still says the Lord builder "can start").
+  The flag decisions follow (R-1019). DIRECTION.md updated (Fable Analysis 11): the hypotheses route, R-1030's hold.
 - WORKFLOW.md now holds the audit's six changes (R-1025 to R-1029): his words whole; the brief; "Checked against",
   count first, cold read; builds tested on sentences; the end-state page and one mock report; a wrong-turn list.
 - `round2-reading` 58b5bfdf and `round2-sentences` e47ce0ed: older lane branches (notes 44, 22); their open steps
@@ -53,8 +53,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    the mock report when it judges right (R-1029).
 2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
    test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.
-3. **Co-ordinator:** DIRECTION.md brought in line with R-1030 (Fable Analysis's file).
-4. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
+3. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
 
 ## Decided by Claude this round (his to overrule)
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each
