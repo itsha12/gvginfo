@@ -246,3 +246,86 @@ flag although a run was open (139 matches). Script `m8c.py`, output `m8c.txt`, i
 - Where the flag was at home, not running shows no slope at all.
 - This fits Fable's picture of a flag carrier caught in the fight: a team in trouble the price does not see, not a team that chose badly.
   The holder's own fight state is still to be read.
+
+## 7. What the boost would give the boosting team (`docs/fable/price-answers-read.md`, Part 3)
+
+Denning judged two moments by how much the boost would give the boosting team (all eight at the full +10%, or carrying death penalty), and by
+the numbers at the main fight. This section reads both at the call's second, nothing after. The decisions are the same 2,457 as section 3
+(1,432 ran a flag, 1,025 sent none) on 762 matches; no match failed. Scripts `morale_read.py`, `morale_chk.py`, `morale_chk2.py`, `m8d.py`,
+output `m8d.txt`, in the notes folder.
+
+**Does the engine read a player's morale at a second? Yes.**
+- `GameState.morale(player, t)` is the replay's own morale record: each change of a player's maximum health in percent, -60 to +10, the last
+  one at or before t.
+- `Moments.boost_worth` turns that into what the next boost would add.
+- The boosting team is the team whose boost it is, the other team. The stand's holder at the call is that team in 2,447 of the 2,457.
+
+**The check against the raw record (R-707).** Drops in the morale record were set against gvg.report's deaths per team per match (1,524 team
+matches).
+- The record never shows more drops than deaths.
+- They are equal in 1,070 team matches and fewer in 454. In all, 12,692 drops against 13,640 deaths: 93%.
+- On 60 matches, the replay's deaths with no drop in the record within 3 s:
+  - 17 came at -60 already, where no drop is possible;
+  - 52 fell in the match's last 5 s;
+  - 198 of about 1,240 had no reason found. The observer's morale record misses some deaths.
+- So the record can understate death penalty. It cannot make a team look as though it carries penalty when it does not.
+- A strict check was run: a team counts as at the full +10 only if none of its players died after his last morale record and before the
+  call. It moved no decision. None of the 501 decisions read at the full +10 had such a death, so that group is sound. "With room" may hold
+  teams with more room than the record shows.
+
+**1. What the boost would give at the call** (the boosting team's eight):
+
+| | decisions | all eight at +10 | players below +10, mean | mean morale | what the boost adds over the eight (points) |
+|---|---|---|---|---|---|
+| all | 2,457 | 20.4% | 4.72 | +2.2 | 46.2 |
+| ran a flag | 1,432 | 13.5% | 5.50 | +0.6 | 54.3 |
+| sent none | 1,025 | 30.0% | 3.64 | +4.3 | 34.9 |
+
+- Players below +10 across all 2,457: 0 below in 501 decisions; 1 to 7 below in 720; all eight below in 1,236.
+- Teams sent none more often when the boost would give the other team little. Teams that sent none faced a boosting team already at the full
+  +10 in 30% of decisions; teams that ran, in 13.5%.
+
+**2 and 3. The slope, the ruler and the price's fall, by group** (90% ranges; "too few" under 30 matches on a side).
+- The ruler is won less the price: at the call, less the chance at the call; at the window's end, less the price there.
+- The price's fall is the window's price less the call's.
+
+| scope, boosting team | ran / sent none: decisions (matches) | slope plain / held level | ruler at the call: ran / sent none | ruler at the window's end: ran / sent none | price over the window, sent none |
+|---|---|---|---|---|---|
+| all teams, at the full +10 | 194 (133) / 307 (189) | -0.24 (-1.12 to +0.73) / +0.08 | -0.2 / -1.1 (-4.1 to +1.9) | +0.1 / -1.2 (-3.9 to +1.6) | +0.1 (-0.6 to +0.8) |
+| all teams, with room | 1,238 (563) / 718 (469) | +1.05 (+0.62 to +1.48) / +0.99 (+0.61 to +1.43) | -0.3 / -2.7 (-5.0 to -0.0) | -0.5 / -0.6 (-2.9 to +1.9) | -2.1 (-2.7 to -1.4) |
+| run open, at the full +10 | 194 (133) / 50 (40) | -0.05 (-0.94 to +0.83) / +0.48 (-0.43 to +1.69) | -0.2 / -6.0 (-8.6 to -3.7) | +0.1 / -5.7 (-8.1 to -3.7) | -0.3 (-1.0 to +0.4) |
+| run open, with room | 1,238 (563) / 136 (115) | +1.59 (+1.08 to +2.03) / +1.59 (+1.04 to +2.06) | -0.3 / -8.6 (-12.3 to -4.8) | -0.5 / -5.9 (-9.4 to -2.3) | -2.7 (-3.7 to -1.7) |
+| run open, flag home, at the full +10 | 194 (133) / 36 (28) | too few | | | |
+| run open, flag home, with room | 1,238 (563) / 71 (55) | +0.32 (-0.61 to +1.17) / +0.25 (-0.64 to +1.06) | -0.3 / -6.2 (-11.3 to -1.1) | -0.5 / -5.6 (-10.7 to -0.7) | -0.6 (-1.5 to +0.4) |
+| run open, flag in hand, at the full +10 | 194 (133) / 14 (14) | too few | | | |
+| run open, flag in hand, with room | 1,238 (563) / 65 (62) | +2.05 (+1.56 to +2.54) / +2.12 (+1.58 to +2.63) | -0.3 / -11.3 (-16.1 to -6.2) | -0.5 / -6.2 (-10.7 to -1.2) | -5.0 (-6.5 to -3.6) |
+
+The ranges of the "ran" rulers are in `m8d.txt`. They are -5.6 to +5.7 at the full +10 and -2.6 to +1.8 with room. The strict grouping gives the same table.
+
+What it says, in the game's terms:
+- **All teams.** Where the boosting team was already at the full +10, running or not made no difference (slope about nought). Neither side
+  won more or less than priced. Where the boost would give them something, the slope is about 1.
+  - The price falls 2.1 points over the window for the teams that sent none with room. With the full +10 it does not fall at all.
+  - By the window's end, the teams that sent none with room win what they were priced at (-0.6).
+  - So the price sees what a boost is worth, as Denning reads the game, and the ruler gap is no different once the boost has landed. This
+    is the first of Fable's two outcomes.
+- **The 186 with a run open.** The teams that sent none stood below their price at the call in both groups:
+  - -6.0 where the boost would give nothing, and the price does not fall over the window there;
+  - -8.6 with room, where the price falls 2.7.
+
+  The trouble the price does not see (section 6) is there whatever the boost was worth.
+- **By the flag.** With room and the flag at home, the slope is +0.3, not clear. With room and the flag in a player's hands, it is +2.1, the
+  ruler at the call is -11.3, and the price falls 5.0 points over the window. Both flag groups at the full +10 are too few.
+- Nothing here names a better call. Each group is decided at the call's second.
+
+**4. The numbers at the main fight at the call, the 79 flag holders** (sent none, run open, flag in a player's hands; 73 matches):
+- The main fight is read now-only: the largest group of living players of both teams linked within `FIGHT_LINK`. The engine's main team
+  looks ahead, so it is not used.
+- At the main fight, on average: the holder's team 5.15, the boosting team 5.54. Alive: 7.49 against 7.95.
+- The holder's team was down at the main fight in 22 decisions, level in 43 and up in 14. In 9 there was no group holding both teams.
+- The commonest numbers: 8 v 8 (16), 5 v 5 (5), 6 v 6, 8 v 7, 7 v 7, 4 v 4 and 7 v 8 (4 each).
+- The holder himself was in the main fight in 52 of the 79, and within `FIGHT_LINK` of a living enemy in 49.
+- Beside them, the teams that ran with the flag in hand (1,135 decisions, 530 matches) were down at the main fight as often (28%). Their
+  holder was in the main fight in 61%, against 66% for the 79.
+- So the 79 were not commonly outnumbered at the main fight, and their holders were in the fight about as often as those who ran. What sets
+  them apart is not visible in the numbers at the call.
