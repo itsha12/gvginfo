@@ -205,3 +205,44 @@ The time is the call's second.
 - The no-information check of job 3 was not run again on the open subset. The slope is the same build as job 3's on fewer decisions, so a
   slope above 1 is read as the open teams' result, not checked against a null here. Its size rests on 139 matches on the open "send no
   flag" side, and its range runs from about 1 to 1.9.
+
+## 6. Fable's two checks on the open boost teams (`docs/fable/price-m8-read.md`, section 2)
+
+The same records and build as section 3. The groups are the 1,432 decisions to run a flag (587 matches) and the 186 decisions to send no
+flag although a run was open (139 matches). Script `m8c.py`, output `m8c.txt`, in the same notes folder as the other scripts.
+
+**a. The no-information check on the open subset.**
+- Each decision's "said" was replaced by the size of another decision's, with a random sign, 500 times.
+- Plain: the real slope is 1.47; with no information it is -0.01 (5% to 95%: -0.18 to +0.17).
+- Held level: the real slope is 1.49; with no information it is +0.01 (-0.17 to +0.17).
+- No draw reached the real slope. The build is sound on this subset: the uneven sides do not make the slope.
+
+**b. The ruler for the two groups** (won less the price, points; 90% ranges):
+
+| | read at the call's second (won less the chance at the call) | read at the report's window (won less the price at the window's end) |
+|---|---|---|
+| sent no flag with a run open (186 decisions, 139 matches) | **-7.9 (-10.8 to -5.1)** | -5.8 (-8.5 to -3.1) |
+| ran a flag (1,432, 587) | -0.3 (-2.5 to +1.9) | -0.4 (-2.7 to +1.6) |
+| ran less sent none | +7.6 (+4.4 to +11.0) | +5.4 (+2.2 to +8.7) |
+
+- At the call's second the call has cost nothing yet. Even so, the teams that conceded with a run open won about 8 points less than their
+  chance said, clear of nought and well past 3 points.
+- **By Fable's rule this is the teams, not the call.** They were worse off than the price could see, and the pair does not name a better
+  call. Their boost stays a finding.
+- The teams that ran won what they were priced at.
+- Between the call and the window the price fell by 2.1 points on average for the teams that sent no flag (+0.2 for those that ran). The
+  window gap is smaller only because the price had caught up with part of that trouble.
+
+**The 186 split by the flag:**
+
+| flag at the call | sent no flag: decisions (matches) | chance at the call | ruler at the call's second | slope against the teams that ran: plain / held level |
+|---|---|---|---|---|
+| at home | 107 (73) | 15.1% | -5.8 (-9.3 to -2.2) | +0.19 (-0.58 to +0.89) / +0.13 (-0.66 to +0.90) |
+| in a player's hands | 79 (73) | 17.1% | -10.8 (-14.9 to -6.6) | +1.96 (+1.49 to +2.40) / +2.08 (+1.58 to +2.57) |
+
+- The slope lies entirely with the teams whose flag was already in a player's hands and who did not bring it in. Most of those carriers were
+  in the fight (section 3).
+- Those teams were also the ones furthest below their price at the call's second, by about 11 points.
+- Where the flag was at home, not running shows no slope at all.
+- This is the picture Fable gave of a flag carrier caught in the fight: a team in trouble the price does not see, not a team that chose
+  badly.
