@@ -96,16 +96,15 @@ specified, ask which of his three needs it serves and how he would know it had.
 - **Doubts about the plan itself** (`docs/fable/plan-doubts.md`): his third need is not met and that was filed as a state;
   the even fight may lift coverage by definition; the Lord push has an existing reading not yet read; the ledger's random
   swings are unread; the Reading order and "one more fit" were set without reading `EXECUTION.md` and `PLAN.md`.
-- **The flag decisions, the round after next** (R-1019; `price-answers-read-4.md`, which replaces the proposals of read-2
-  and read-3). Both units I proposed are withdrawn: the boost clock, and cap to cap (R-1024: one stretch can hold several
-  decisions, caps can be ten minutes apart, a decision needs its own second, price and window). The form is the one his
-  marked flag cards already have: a question put to a team by an event in the game, the answer read over the time that
-  follows (at once, waited then sent, held, a second player, nobody), a fixed window. The questions: A the opening; B
-  their player sets off; C our flag goes in; D their flag goes in with no question open; E our flag in position (cap or
-  hold, R-553); F our run fails (missing today); G the last second anybody could set off before their boost (in place of
-  30 s). **Before specifying: the builder's account of what exists and its count (read-4, Part 3).** Four questions wait
-  on him (read-4, 1.4): is A to G the right form and complete; "could not run" as no living player could make it (amends
-  R-1014); G in place of 30 s; one more fit of the price before the end (amends R-1012).
+- **The flag decisions, the round after next** (R-1019). Three proposals of Fable Analysis 3 are withdrawn as the
+  definition: the boost clock, cap to cap (R-1024), and questions A to G (`price-answers-read-4.md`; kept only as a
+  checklist with its table of his 26 examples). The working candidate is Fable Analysis 4's cold read: the flag's three
+  standings (nobody on it, on its way, in hand) by whose stand it is; a decision is an act (a team changes its flag's
+  standing, read at that second: R-461, R-485, R-471) or a pass; the result read at the end of the exchange (R-967,
+  R-986, R-984); completeness as a count (every run and cap on a card of the team that made it). Checked against the
+  code: every flag play today opens only on the other team's run, and a held team is skipped (R-434). Cautions
+  (`fa4-read.md`): passes are still a list; two prices round a wait do not measure the wait; the judging is unchanged.
+  **Nothing goes to him until the builder's count (`docs/opus/flag-questions-count.md`) is in.**
 - **Whether the opening tells his three flag decisions** (flag brought up or left back, a player left back for the second
   run, cap first): not checked. Check it when Reading's step 9 is specified.
 - **The findings page after every batch that adds matches:** each finding marked held, faded or turned.

@@ -53,14 +53,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   and what decides it; (6) definitions answered in the Fable session itself (recommended); (7) a little more Fable
   usage for self-checks and cold reads (recommended); (8) his messages kept verbatim privately and quoted in rulings
   (recommended).
-- **Held (2026-12-04, his word): questions 1, 3 and 4 below wait for Fable Analysis 4's cold read of A to G, Opus A2's count (`docs/opus/flag-questions-count.md`) and Fable Analysis 5's plan audit; Fable Analysis 3's doubts on six steps are in `docs/fable/plan-doubts.md`.**
-- **The flag decisions (Fable Analysis 3; `docs/fable/price-answers-read-4.md` 1.4; cap to cap withdrawn, R-1024):**
-  four questions. (1) a flag decision is a question the game puts to a team (A the opening, B their player sets off, C
-  our flag goes in, D their flag goes in with no question open, E our flag in hand in position: cap or hold, F our run
-  fails: run again?, G the last second anyone could set off before their boost), answer read over time, fixed window
-  (recommended); is A to G complete? (2) "could not run" = no living player could have made it (recommended; amends
-  R-1014). (3) replace "30 s before their boost" by G (recommended), keep 30 s, or no fixed point. (4) one more fit of
-  the price before the end, its three blind spots tried, the rest said in a clause (recommended; amends R-1012).
+- **The flag decisions: nothing waits on him now.** Read-4's A to G is dropped as the definition (Fable Analysis 4's cold
+  read found five faults; Fable Analysis 3 agrees after checking jobs.py and the rulings); all four of read-4's questions
+  are withdrawn or held. Fable Analysis 4's form (the flag's three states; acts at their own second, passes; the result
+  at the end of the exchange) and its three questions come to him as one proposal once Opus A2's count is in, with
+  Fable Analysis 3's three limits said. Both reads are private (they quote him).
 - **2. Last minutes' view (R-975, R-977) after the fit of record; team report's 13 points (R-982) marked on the site.**
 - **Answered and filed, nothing waits:** R-984 to R-997 (R-996 the price's blind spots mended before the checkpoint, R-997 a Lord under threat read from position; R-990 the decision sentences on round 2's reports; R-991
   Reading stops after step 11; R-992 the obelisk's first-minute cap a decision of the opening; R-993 "a fair call, but no
