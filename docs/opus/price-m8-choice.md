@@ -1,0 +1,207 @@
+# The choice check: did the teams choose freely? — results
+
+Opus Builder (job 3), 4 December 2026. Specification: Fable Analysis, `docs/fable/price-m7-read.md` section 4. The reading of "open" is
+Fable Analysis 3's (4 December), built on R-1014 as set right on main (bb730fc3). Results, then which pairs survive. Where a verdict is
+mentioned it is a reading, not advice: no held-out test has shown a gain for it.
+
+**In short.**
+- **Their boost 30 s away survives, and grows.**
+  - Among the teams that sent no flag although a run was open, the slope is 1.47 (0.99 to 1.87), and 1.49 (0.95 to 1.94) held level for
+    strength and the chance at the call.
+  - It holds with 5 s less or more allowed for the run: 1.40 and 1.35.
+- **Stay and kill against a backup flag does not survive held level.** Among the teams that stayed while a run was open, it is 1.67 (1.06
+  to 2.37) plain, but 0.50 (-0.14 to 1.16) held level.
+- **Stay and kill against a push for NPCs** has no definition of "open" (R-1014 defines a run). It is reported as held level for strength
+  and the chance at the call: 0.61 (0.08 to 1.11).
+- By R-1013 neither numbers pair can reach a report line whatever it shows: the check only marks findings 2 and 3.
+
+**What was run.**
+- The same decision records as job 3 (batch 18, Train batch 47206431538; the pairs as `docs/opus/price-m7-verdicts.md` reads them, a pair
+  read only with 30 matches or more on each side).
+- "Open" is read from each match's replay through the engine as it stands on main: `GameState` and `Moments`, flag lives and carries,
+  alive, positions every second, the stand's holder. That is 960 matches, read in 72 s, with no match failing.
+- Nothing after the call's second is read anywhere:
+  - not the main team (it looks ahead);
+  - not the scoreboard's carry speeds (measured over the whole match);
+  - not a carry begun in the 5 s before the call (a pickup is known to be a carry only 5 s after it, `SERIOUS_CARRY_S`); a player holding
+    the flag at the call is read anyway.
+- Scripts outside the repository: backup co-ordinator 2's notes folder, `price-m7-scripts/` (`open_read.py`, `m8.py`, `m8b.py`, outputs
+  `m8.txt`, `m8b.txt`).
+- Ranges are 90%, from drawing whole matches again (1,000 draws). A group under 30 matches on a side is "too few".
+
+## 1. The two groups, on what was known before the call
+
+The 60 s change is read from the held-out series at the call's second less 60 s (for the numbers pairs, where 60 s before falls inside
+the match: 1,386, 372 and 150 decisions); it agrees with the numbers cases' own record in every case. The boost plays keep no record of it.
+
+| pair | measure | call A | call B | A less B (90% range) |
+|---|---|---|---|---|
+| their boost: run a flag (A, 1432 decisions, 587 matches) v send no flag (B, 1025, 541) | chance at the call (%) | 36.4 | 19.6 | +16.8 (+14.4 to +19.3) |
+| | its change over the 60 s before (points) | +0.2 | -2.0 | +2.2 (+1.4 to +2.8) |
+| | strength gap | -77 | -190 | +113 (+86 to +140) |
+| | flag lead (flags) | -0.69 | -1.03 | +0.34 (+0.30 to +0.37) |
+| numbers: stay and kill (A, 1549, 727) v push into their base for NPCs (B, 388, 311) | chance at the call (%) | 72.4 | 85.7 | -13.3 (-15.7 to -11.0) |
+| | its change over the 60 s before | +3.1 | +5.2 | -2.1 (-3.0 to -1.2) |
+| | strength gap | +160 | +277 | -117 (-152 to -80) |
+| | flag lead | +0.35 | +0.58 | -0.24 (-0.30 to -0.17) |
+| numbers: stay and kill (A, 1549, 727) v run a flag for a backup (B, 167, 145) | chance at the call (%) | 72.4 | 61.4 | +11.0 (+6.8 to +15.3) |
+| | its change over the 60 s before | +3.1 | +4.3 | -1.2 (-2.7 to +0.1) |
+| | strength gap | +160 | +114 | +46 (-8 to +98) |
+| | flag lead | +0.35 | -0.26 | +0.60 (+0.50 to +0.71) |
+
+The choice is a sign of the spot in all three pairs:
+- Teams that sent no flag before their boost were further behind, weaker and falling.
+- Teams that pushed for NPCs were further ahead and stronger than those that stayed to kill.
+- Teams that ran a backup flag were behind on flags.
+
+## 2. The test again inside like groups (no "open" yet)
+
+Each group is given its own level and trend (the slope of job 3 with the pair's terms read inside each group).
+
+| pair | as in job 3 | strength thirds | chance bands (under 25, 25 to 50, 50 to 75, 75 or more) | both |
+|---|---|---|---|---|
+| their boost | 0.95 (0.53 to 1.37) | 0.92 (0.51 to 1.34) | 0.87 (0.46 to 1.28) | 0.87 (0.51 to 1.29) |
+| stay and kill v push for NPCs | 1.14 (0.68 to 1.62) | 1.12 (0.66 to 1.59) | 0.58 (0.05 to 1.09) | 0.61 (0.08 to 1.11) |
+| stay and kill v a backup flag | 2.07 (1.46 to 2.74) | 1.87 (1.21 to 2.55) | 0.74 (0.10 to 1.40) | 0.70 (0.11 to 1.36) |
+
+- The chance at the call carries the numbers pairs' slopes; the strength gap barely moves them. Their boost hardly moves under either.
+- Group by group, every group of 30 matches a side or more is listed in `m8.txt`. Among teams at 75% or more:
+  - stay and kill v push: 0.93 (0.54 to 1.30);
+  - stay and kill v a backup flag: 1.22 (0.11 to 2.24).
+
+  The groups below 50% are mostly too few on the push and backup side.
+
+## 3. "Open" (R-1014, read as Fable Analysis 3 set it)
+
+**How it is read**, at the call's second:
+- **Candidates:** the players of the team with a flag carry begun (and known to be a carry) before the call, the pre-game flag included.
+- **The runner:** the candidate with the most such carries, a tie going to the latest carry.
+- **Someone to run:** the runner alive, or another candidate alive and not in the fight. "Not in the fight" means no living enemy within
+  `FIGHT_LINK` (1,600) at the call or in the 5 s before it. For the runner it is recorded, not tested.
+- **The flag:** at its spawn (no flag life running), in a living team mate's hands, or lying in the field. Where a living player holds it,
+  he is the one who runs, and tests 1 and 4 are read on him.
+- **The run fits:**
+  - The run is his walk to the spawn (none if he holds the flag), at the run speed scaled by his pace, plus the walked carry to the stand at
+    his carry speed. The walk to the stand starts from where he stands if he holds the flag.
+  - His carry speed is measured as the hall's usual is: pickup at the spawn to arriving within `STAND_R` of the stand, on two or more of his
+    carries before the call. Otherwise the hall's usual (`flag_arrival.json`, as it is) is used.
+  - The shortest run among those who pass counts.
+  - It fits if it is no longer than the seconds left to their boost at the call. These are read from the replay (the stand's holder and
+    its boost clock) for all 1,025 "send no flag" decisions; the 30 s fallback was never used. The median was 30.5 s, the range 30.0 to
+    30.9 s.
+  - The pace was his own for 258 decisions and the hall's for 650; 117 stopped at an earlier test.
+- **Numbers, stay and kill v a backup flag:** tests 1 to 3, no time test, read on the teams that stayed. Staying was open to every team
+  that ran.
+- **Numbers, stay and kill v push for NPCs:** no filter.
+
+**Their boost: the teams that sent no flag** (1,025 decisions, 541 matches):
+
+| | decisions | matches | chance at the call |
+|---|---|---|---|
+| open | 186 | 139 | 16.0% |
+| not open: too far | 434 | 274 | 21.5% |
+| not open: no flag at home (lying in the field) | 288 | 202 | 24.1% |
+| not open: nobody out of the fight (runner dead, the other candidates alive but fighting) | 83 | 78 | 7.7% |
+| not open: runner dead (no candidate alive) | 29 | 29 | 6.2% |
+| not open: no carry yet | 5 | 3 | 2.1% |
+| not open, all | 839 | 473 | 20.4% |
+| (teams that ran a flag) | 1432 | 587 | 36.4% |
+
+- Four in five teams that sent no flag could not have run, mostly because the run was too long for the 30 s left. In a typical hall the
+  walk from the stand to the spawn and the carry back take far longer than 30 s. Most of these teams run from the flag in hand or from
+  near the spawn, or not at all.
+- **Against the expectation:** Fable expected the teams that could not run to carry most of the gap in the chance at the call (19.6%
+  against 36.4%). They do not. The open teams stand lower, at 16.0%, than the teams that could not run, at 20.4%. Choosing to concede
+  the boost while a run was open is itself the mark of a team well behind.
+
+**Their boost: the slope among teams for whom the other call was open** (all teams that ran, and the open "send no flag" teams):
+
+| allowed for the run | "send no flag" decisions (matches) | plain | held level for strength and the chance at the call |
+|---|---|---|---|
+| the seconds left to their boost | 186 (139) | **1.47 (0.99 to 1.87)** | **1.49 (0.95 to 1.94)** |
+| 5 s less | 104 (83) | **1.40 (0.92 to 1.80)** | **1.44 (0.89 to 1.89)** |
+| 5 s more | 283 (207) | **1.35 (0.84 to 1.83)** | **1.33 (0.79 to 1.85)** |
+| (the not open only, against the same teams that ran) | 839 (473) | 0.83 (0.36 to 1.31) | |
+
+The result does not turn on the 30 s line.
+
+**Their boost: split by whether the runner was in the fight** (open teams only; decides nothing now, for the snared or pressed runner's
+question to Denning):
+
+| runner at the call | decisions | matches, ran / sent none | plain | held level |
+|---|---|---|---|---|
+| in the fight | 1115 | 476 / 110 | 1.44 (0.94 to 1.87) | 1.44 (0.89 to 1.93) |
+| out of the fight | 453 | 291 / 32 | 1.75 (0.25 to 2.75) | 1.52 (0.18 to 2.50) |
+
+**Numbers, stay and kill v a backup flag: the teams that stayed** (1,549 decisions, 727 matches):
+
+| | decisions | matches | chance at the call |
+|---|---|---|---|
+| open | 1221 | 625 | 70.5% |
+| not open: no flag at home | 322 | 227 | 79.8% |
+| not open: no carry yet | 3 | 3 | 61.8% |
+| not open: nobody out of the fight | 2 | 2 | 47.0% |
+| not open: runner dead | 1 | 1 | 27.4% |
+| (teams that ran a backup flag) | 167 | 145 | 61.4% |
+
+| among open | decisions | plain | held level for strength and the chance at the call |
+|---|---|---|---|
+| stayed (open) 1221 (625 matches) and ran a backup 167 (145 matches) | 1388 | 1.67 (1.06 to 2.37) | 0.50 (-0.14 to 1.16) |
+| (the not open only, 328 on 233 matches, against the same teams that ran) | | 0.67 (-0.32 to 1.80) | |
+
+**Numbers, stay and kill v push into their base for NPCs** (1,937 decisions; no filter): plain 1.14 (0.68 to 1.62); held level for
+strength and the chance at the call, open not defined: 0.61 (0.08 to 1.11).
+
+## 4. Which pairs survive
+
+A pair survives if its slope among teams for whom the other call was open is clear of nought.
+
+| pair | among open, plain | among open, held level | survives |
+|---|---|---|---|
+| their boost 30 s away: run a flag v send no flag | 1.47 (0.99 to 1.87) | 1.49 (0.95 to 1.94) | **yes**, plain and held level, with 5 s less or more allowed |
+| numbers: stay and kill v run a flag for a backup | 1.67 (1.06 to 2.37) | 0.50 (-0.14 to 1.16) | **no once held level**: it passes the plain test only, on the teams' different chances (72% against 61%) |
+| numbers: stay and kill v push into their base for NPCs | open not defined | 0.61 (0.08 to 1.11), held level only | marked only: open not defined; by R-1013 it reaches no line |
+
+- **Against the expectation:**
+  - Their boost keeps 0.6 or more, clear, as expected; it rises to about 1.4 to 1.5.
+  - Stay and kill against a backup flag falls below 0.70 held level (0.50) and is no longer clear, as Fable thought it might.
+- Their boost's slope above 1 means the open teams that sent no flag did even worse than the like spots said. That is about 1.5 points for
+  every point said. A team that concedes a boost it could have denied loses more than the usual for that call.
+
+## 5. "No runner yet" after our own cap (finding 6), tests 1 to 3
+
+Read at the call (our cap plus 15 s). There is no time test, since there is no boost to beat. The ruler gap at 30 s is on the win model.
+
+| call | open / not open | decisions | matches | gap at 30 s |
+|---|---|---|---|---|
+| no runner yet | open | 742 | 392 | **-3.3 (-5.6 to -1.0)** |
+| no runner yet | not open | 18 | 18 | too few |
+| a runner sent | open | 606 | 262 | +0.2 (-1.7 to +2.0) |
+| a runner sent | not open | 10 | 8 | too few |
+
+Almost every team with no runner yet could have run by tests 1 to 3: 742 of 760. The lean stays among them, at -3.3. So finding 6 is not
+teams that could not run, as far as the runner, the flag and the fight tell it. What remains unread is whether the run would have been in
+time for anything; that has no deadline here.
+
+## Test moments
+
+The time is the call's second.
+- Open, sent no flag:
+  - hdm v One, One at 10:34 (https://gvg.report/report/0121638f-833a-5966-a282-d3a89894da44#map). Runner AoB Derv, in the fight; flag at
+    home; run 31 s against 31 s left; One lost.
+  - Book v Apes, Apes at 11:58 (https://gvg.report/report/0408be72-d8e9-570b-a194-6690f709c11a#map). The flag was in Monk 5 (WoC)'s hands
+    (in the fight); run 16 s against 30 s left; Apes lost.
+- Not open, too far:
+  - One v DMG, One at 15:38 (https://gvg.report/report/00331085-84e0-5a8b-ac23-4077dac58c02#map). Runner Monk 4 (WoC), in the fight; flag at
+    home; run 73 s against 30 s; One lost.
+  - One v True, One at 5:03 (https://gvg.report/report/00410f95-20a4-5dfe-a0f4-76e9df4b138f#map). Runner Dervish, in the fight; flag at
+    home; run 42 s against 30 s; One lost.
+
+## What I did not check
+
+- Whether a flag reported "lying" can be one the team set down on purpose near its own spawn. It is read as not at home, as R-1014 says.
+- Pathing: the walked distance is the hall's walk from the player's snapped position. A player standing where the walk is not defined has no
+  run: 0 decisions in the boost pair stopped there (the "no run read" reason never occurred).
+- The no-information check of job 3 was not run again on the open subset. The slope is the same build as job 3's on fewer decisions, so a
+  slope above 1 is read as the open teams' result, not checked against a null here. Its size rests on 139 matches on the open "send no
+  flag" side, and its range runs from about 1 to 1.9.
