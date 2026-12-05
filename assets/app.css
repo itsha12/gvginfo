@@ -573,6 +573,14 @@ body.rp-clean .rp-lone-d > summary h3::after, body.rp-clean .rp-rest { display: 
 .sit-f.sit-f-on { color: var(--ink); }
 .sit-f textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; font: 400 1rem/1.4 var(--sans); padding: .55rem .65rem; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); }
 .sit-f.sit-f-on textarea { border-color: var(--accent); border-width: 2px; }
+.sit-ticks { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.sit-ticks legend { font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; padding: 0; }
+.sit-tick { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .4rem .7rem; box-sizing: border-box; border: 1px solid var(--ink); background: var(--card); cursor: pointer; font-size: .92rem; user-select: none; }
+.sit-tick.on { background: var(--ink); color: #fff; }
+.sit-tick input { position: absolute; opacity: 0; width: 0; height: 0; }
+.sit-tick:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sit-free { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; font: 400 1rem/1.4 var(--sans); padding: .55rem .65rem; min-height: 44px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); }
+.sit-ticks .sit-free { flex: 1 0 100%; }
 .sit-replay { margin: .4rem 0 1rem; }
 .sit-replay .btn { min-height: 46px; }
 .sit-link { display: block; padding: .6rem 0; }
