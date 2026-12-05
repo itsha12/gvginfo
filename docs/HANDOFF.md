@@ -8,6 +8,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
+- **NEW, 5 December (Fable Analysis 16): the round's list for the first engine readings from his hypotheses.** Seven
+  readings, each a fact added to what the report already tells (no new kind of play, nothing told moves): the answer to
+  a split (who went; a snare for a lone attacker); up from kills at the stand, pushed in or not against their res clock;
+  a death at the main fight, res ready, base res clock, raised within 20 s; whom they spiked, a heavier death penalty in
+  reach; our flag in with theirs on its way, how soon we ran again; a pushed runner, how many helped; a numbers edge
+  with their monks low. One full run on GitHub at his word. The question: at a team up from kills (R-557, R-957: no
+  decision), where two of his tested lines hold, (a) recommended: no card, the facts added and a team going against his
+  line said with its size; (b) facts only; (c) a decision of its own (amends R-557). And yes or no to the round.
+  Specification: Fable's note `fa16-spec-first-readings.md` (private notes).
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
