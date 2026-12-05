@@ -113,7 +113,7 @@ call was the better one is found by the hypotheses (R-1038, below).
   every team misses at about the same rate, and about ten more misses make one more death. The prot's cost is by which prot: an Aegis landed by 2 s is worth about 14 points of a kill attempt,
   Spirit Bond 12, Shield Guardian 8, Reversal of Fortune and Protective Spirit about 7; Aegis on the target
   against Shield Guardian or Shielding Hands without it is about 4 points (his prediction, holds); Protective
-  Spirit already up changes nothing; Infuse Health landed within 1 s about 9 points, within 2 s about 4
+  Spirit already up changes nothing; and a heal, Infuse Health landed within 1 s about 9 points, within 2 s about 4
   (`docs/opus/h35-2.md`). A day far over usual
   shows as more kill attempts faced, more kills inside a second and a backline already a monk short; monks in reach,
   casts stopped and the speed of a save are the same on good and bad days. Deaths far over usual are mostly taken
@@ -250,6 +250,14 @@ call was the better one is found by the hypotheses (R-1038, below).
 - Readings the price lacks for his "depends on" (energy near the floor, a snarer's place, a flag truly returned,
   whether a res can be interrupted): none is built until a line in a report needs it.
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
+- **For the next engine round, from the tests read on 5 December:** the prot by name and Infuse Health on every
+  kill attempt, with each one's measured worth (`h35-2.md`); what H40 finds; a team in their base at their base res,
+  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans'
+  until the line-up cut.
+- **The next fit of the price (proposed to him, 5 December):** once, after the next engine round and with the next
+  batch of matches, at his word; given as inputs what the engine by then reads (a res ready, a resign's mark, the
+  Lord push if built). After it, only what is read off the win chance is run again (the falls, a monk's death by
+  time down, the bands in the balance, coverage in swing points, the ledger).
 - **From the hypotheses, for the next fit of record,** each judged by the ruler: a monk lost with no res ready (a team
   then does about 3 points worse than the price says); a death with the base res 20 s or less away for a player who
   comes back at the base (about 2 too kind); a second death of the same player (the price is slow on it); a boost that becomes certain before either Lord is
