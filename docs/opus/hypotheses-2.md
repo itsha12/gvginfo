@@ -13,7 +13,9 @@
     difference between them is not shown. And the gain is not nothing when they are fresh, as he predicted.
   - It costs our flag, in about 27 points less often within 90 s (in part by construction). With their monks fresh, it also
     comes with a boost of theirs about 12 points more often.
-  - The energy figure is his single high set (R-1044).
+  - "How long their runner will be away" cannot be read as asked: by the second the edge is told, most runners are near the end
+    of their run (22, 10 and 10 s to go by third).
+  - The energy figure is his single high set (R-1044): the energy shown, plus what a single high set would add.
 - **H7, his prediction (a main group down by its own split dies if it stays): not shown.** Staying, it loses 0.2 to 0.6
   players in 90 s, on every pool.
   - With the side fixed by the first 20 s, there is no difference on the flag: it is picked up 39% of the time both ways, and
@@ -21,6 +23,7 @@
   - On deaths it leans against the chosen fall back: +0.32 (+0.13 to +0.58; nothing-there ±0.27), at the edge.
   - The earlier lean to "going home for the flag" is withdrawn: that side was told by its own success.
   - The pool is two or more down. At his three or more down there are too few: 14 on the flag side.
+  - Caution: deaths are counted over 90 s, not wipes, so a fall back made to avoid a wipe is not tested by this.
 - **H8: too few in his picture.** There are 8 cases of his call (called back, and a flag run).
   - Called back with no run, against left out: no difference on deaths or flags.
   - An idle split left out takes almost nothing more: 0.05 NPCs and 0.02 kills in 90 s.
@@ -163,6 +166,7 @@ back costs nothing.
   - On deaths it leans against the chosen fall back (+0.32, at the edge).
 - The earlier lean to "going home for the flag" is withdrawn: that side was told by its own success.
 - The pool is two or more down. At his three or more down there are too few (14 on the flag side).
+- Caution: deaths are counted over 90 s, not wipes, so a fall back made to avoid a wipe is not tested by this.
 
 **The first pool was wider than his picture.** It took the play's own call, read 20 s in (R-556), on 2,812 plays in 738 matches.
 Falls back less stays, held alike:
