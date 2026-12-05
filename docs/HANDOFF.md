@@ -13,6 +13,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   loss; H47b with H48), and nothing new is started until he has marked it (his word, 5 December). The engine round of
   first readings is merged (9e0ee9c8); its checkpoint closed on the trial's reports, with no second Train batch
   (97142cbb, R-1049). The test queue is `docs/fable/TEST-QUEUE.md`.
+- **NEW, 5 December (C24's energy check): a quick in-game test.** When a monk at 0 energy on a low set (spear and
+  shield, max 25) swaps to his high set (max 72), does his energy move by the difference (to 47), stay at 0, or
+  something else? And swapping down, does he lose the difference? In 42% of very-low moments the monk has just
+  swapped up, and gvg.report gives far less than the engine's rule (energy moves by the difference). H43 holds either
+  way (+14.5, +7.7, +2.6 on readings with no swap). Recommended: a test in game, then a **Tested** line.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
