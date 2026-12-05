@@ -10,10 +10,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **The second engine round: yes (R-1051).** The kind of build goes on every team in his kinds; no landing or
   trial before it. Reading builds the other heads (`fa19-spec-engine-round-2.md`); the trial runs when 1b passes.
-- **His kinds of build: three rounds labelled** (5 December; "other" defined by him: rare, no category, no typical play).
-  14% of 2,014 team-games unaccounted. **Asked:** (1) the 23 unplaced teams "other" unless he names one; (2) the six
-  hex-alternative teams (True 82376d10 hexway, five "other"); (3) the 266 leftovers read as balanced, fairly sure (his
-  labels: 91% right). C30's page `c30-build-kinds-4.md`. Then 1b's rules final (R-1051).
+- **His kinds of build: labelled to the end** (5 December, four rounds; "other" defined by him: rare, no category, no
+  typical play). His last answers: the 266 leftovers balanced; the 23 unplaced by team (seven named, the rest other);
+  three hex teams hexway (True, chic, RV), three other. C33 applies them; then 1b's rules are final (R-1051).
 - **Price fit (R-1052): not yet** (round landed, trial = batch 18; December fetched; the fit's list written).
 - **Set 2: marked** (seven answers), read as H49 to H59; H51 and H58 amended on his words, chosen or driven
   dropped. C27 to C29 run.
