@@ -8,16 +8,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Set 2 of the situations** (`#/situations/set-2`, numbers down from deaths) is his next act: this round ends at
-  the digest of the three tests now running (the very-low energy check with H43's re-cuts; the spare flag at a stand
-  loss; H47b with H48), and nothing new is started until he has marked it (his word, 5 December). The engine round of
-  first readings is merged (9e0ee9c8); its checkpoint closed on the trial's reports, with no second Train batch
-  (97142cbb, R-1049). The test queue is `docs/fable/TEST-QUEUE.md`.
+- **Set 2 of the situations** (`#/situations/set-2`, numbers down from deaths) is his next act. The round ended with
+  Fable Analysis 19's digest of 5 December (`hypotheses-11.md`, `energy-check-2.md`); nothing new is started until he
+  has marked it. The engine round of first readings is merged (9e0ee9c8); its checkpoint closed on the trial's reports,
+  with no second Train batch (97142cbb, R-1049).
 - **NEW, 5 December (C24's energy check): a quick in-game test.** When a monk at 0 energy on a low set (spear and
   shield, max 25) swaps to his high set (max 72), does his energy move by the difference (to 47), stay at 0, or
   something else? And swapping down, does he lose the difference? In 42% of very-low moments the monk has just
   swapped up, and gvg.report gives far less than the engine's rule (energy moves by the difference). H43 holds either
-  way (+14.5, +7.7, +2.6 on readings with no swap). Recommended: a test in game, then a **Tested** line.
+  way (+14.5, +7.7, +2.6 on readings with no swap). Recommended: a test in game, then a **Tested** line. Fable Analysis 19, from memory of the game, not data: energy may go below 0 (shown as 0) on swapping down with less than the set's bonus, which would explain gvg.report's lower figure; worth watching whether the bar sits at 0 on the low set.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -31,12 +30,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
   a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
-- **Answered today, filed R-1025 to R-1043** (search RULINGS): his short answers quoted (R-1025, R-1026); Fable chats
-  (R-1027, R-1028); the mock report (R-1029); the Lord held (R-1030); trial held (R-1031); the better call a goal
-  (R-1032), found by testing his hypotheses (R-1038), Opus leading, Fable reading (R-1039), situations marked on the site (R-1040); new matches wait (R-1033); the even fight no play (R-1034); the
-  status-quo measurement (R-1035); H1's damage (H1 only) and flagger (R-1036,
-  R-1037); Fable Analysis 12's plan changes (R-1041); a tilted game judged in points (R-1042); execution as deaths
-  against the usual (R-1043).
+- **Answered earlier, filed R-1025 to R-1043** (search RULINGS; his short answers, Fable chats, the mock report, the
+  Lord held, the hypotheses route and its tests, H1's damage and flagger, a tilted game, execution as deaths).
 - **Answered 5 December: R-1044 to R-1048** (energy with his single high set; gains and costs ticked; usual deaths
   for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested). R-1049: the price
   is next fitted once, not now, after the next engine round with the next matches, at his word. On the fit's list:
@@ -69,9 +64,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 4. **Reading** (eight readings built, `tested.py`, ENGINE_NOTES 46). Next round: (a) Moments built before features, nodes,
    scoreboard, fights read death times, in every run; (b) a resign by `docs/opus/resigns-1.md` mark B; (c) the ratio's sizes
    (R-457, hypotheses-6); (d) a res cast: Aegis on the reser, their ready interrupts in reach; (e) each kill attempt (h40-1):
-   big hits in 0.5 s and health gone, out of his monks' reach, monks under the energy figure, a second attempt in 5 s.
+   big hits in 0.5 s and health gone, out of his monks' reach, monks under the energy figure, a second attempt in 5 s; (f) the checked homes list in DIRECTION "What waits" is the round's source; (g) `price_parts` by rule.
 
 ## Decided by Claude this round (his to overrule)
+- An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; no "pinned" reading is built; a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
 - The price's parts for pairs are given by a rule, not a fixed list (DIRECTION, "The next fit of the price"). A flag made ready is stored by place (by the stand, at home), so no ruling on a flag kept at home is needed. "Actually spikes" is kept as counts of attempts a team a match (Fable Analysis 19).
 - Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each

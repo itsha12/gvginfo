@@ -118,6 +118,20 @@ call was the better one is found by the hypotheses (R-1038, below).
   too few, for good (teams nearly always stay; 9 waits).
   `hypotheses-8.md` (H43, his bands): a team's share of minutes with an own death climbs with its lower backline monk's energy, 22% at 39 and over, 28% at 29 to 38, 35% at 13 to 28, 45% at 12 or under (holds at every step, numbers and the fight held; inside one match); the climb is all deaths with no fast spike, fast-spike deaths are flat; one monk very low beside a full one costs a third of two low together. A kill on a team of eight is followed by a second death within 60 s in 58 to 66%, more with the monks at 28 or under (holds). A quick res after a fast-spike kill shows no fewer further deaths (no difference; re-cut owed on the team back to eight and level). The very-low readings could not be checked against the raw record. `hypotheses-9.md` (H44, H45): in a level fight the attempts come from damage dealers in range (holds, the largest) and the ratio met (holds); their monks at 28 or under show on the kill, not the attempt; damage dealers free of hindrances is not shown and cannot be tested from who was hit. Three hits inside half a second follow the build most (spike builds 15% of attempts against 1.7%), then the attackers free and in range (holds), and guilds on a like build differ beyond chance.
   `hypotheses-10.md` (H47, the states counted on the defending team every second): by the second all kill, inside one team and match: out of his monks' reach 3.0 times the deaths, on -16% or worse in their reach 3.2, the same and nearest to them 4.7 (on -16% anywhere 1.75), the lower monk at 12 or under 4.3 times the team's deaths (13 to 28: 2.4; 29 to 38: 1.6). As a team's habit while the game is level, strength held: a player on death penalty in their reach holds (+0.23 deaths a minute; inside one guild +0.19; guilds differ beyond chance); monks at 28 or under holds (+0.08); left hurt no difference; out of the monks' reach runs the other way (-0.10), so counted on every player it is not carelessness (a narrower count is owed).
+  `hypotheses-11.md` (the round's last batch): the very low band is confirmed on readings with one weapon set held
+  (98% within 5 energy; `energy-check-2.md`), gvg.report reads a low monk about 3 low at times, and a reading at a
+  weapon swap is not settled (42% of very low moments; his in-game test). H43 with strength and their denial held is a
+  little larger (+15.2, +8.1, +3.3). A quick res after a fast-spike kill: back to eight +64 points at 30 s and +32 at
+  60 s (holds), nothing at 120 s; the price leans 3 points less lost; further deaths no difference, a slide a little
+  more often. The spare flag at a stand loss (7,599 losses; none taken up 4, 30, 74% in again within 30, 60, 120 s):
+  in hands at home +42 within 30 s and +14 within 120 s with 0.12 fewer own deaths, lying at home +19 and +8 (hold);
+  lying by the stand +61 within 30 s on 28 losses (too few). Cut off from his monks with two or more of their damage
+  dealers in reach: 5.5 to 8.7 times the deaths by the second in every job and side (holds), four-fifths of
+  out-of-reach time is out of their reach as well, and no cell of it is a team's habit that costs deaths while level
+  (closed as a habit). A hindered damage dealer in range lands 0.59 times the big hits (knocked down 0.20, Blind 0.36,
+  Weakened 0.39, interrupted 0.46; holds), but teams hindered more make no fewer attempts or kills while level and
+  faster removal changes nothing (no difference; Blind too few); teams snared more die more while level (+0.08 a
+  minute, holds).
 - **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost are
   read. The call comes from the hypotheses. "The execution was lacking" is the team's deaths set against what any
   team on those terms usually takes (the usual-deaths yardstick; sound as a count). Missed saves are sized (an
@@ -261,8 +275,6 @@ call was the better one is found by the hypotheses (R-1038, below).
 - **Whether the opening tells his three flag decisions** (flag brought up or left back, a player left back for the second
   run, cap first): not checked. Check it when Reading's step 9 is specified.
 - **The findings page after every batch that adds matches:** each finding marked held, faded or turned.
-- For the next fit of record, whenever it comes, each judged by the ruler: an undefended split (5 too kind); a runner on his
-  way home for his own flag (finding 6; it may instead be a team keeping eight at the stand to try for a kill, see the count).
 - R-1012's three standing triggers: his marking finds the curve not believable at a res; a new fit of record for another
   reason; the push on the Lord built and moments like Book v Fun 1:55 still not named.
 - "Flag and morale with no play" (5.1% of swing points): the ten largest are in `price-m9-ledger.md`, not yet read.
@@ -271,7 +283,7 @@ call was the better one is found by the hypotheses (R-1038, below).
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
 - **For the next engine round, from the tests read on 5 December:** the prot by name and Infuse Health on every
   kill attempt, with each one's measured worth (`h35-2.md`); what H40 finds; a team in their base at their base res,
-  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans' until the line-up cut; on a res cast, whether it finished, was interrupted or was cancelled, the Aegis on the player resing (up at the cast's start or landed in its first second), whether the team's Aegis carrier was alive, in range and had it ready when a cast went without it, their ready interrupts in reach that can stop that res skill, the cancelled casts before it and whether each drew an interrupt, with H46's measured sizes beside them (`hypotheses-7.md`; his word, 5 December: "make sure that's in the engine"); on a level fight's windows, each team's damage dealers in range and the ratio met beside the attempts begun; on a kill attempt, the big hits inside 0.5 s and the build's label (named item 1 below); H1's reading and the flag made ready (named item 2 below); on the defending team at every second, a player at -16% death penalty or worse in their damage dealers' reach and whether he is the nearest to them (out of his monks' reach stays a fact on the kill attempt only, until H47b); monk energy in his bands on both teams (named item 3 below).
+  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans' until the line-up cut; on a res cast, whether it finished, was interrupted or was cancelled, the Aegis on the player resing (up at the cast's start or landed in its first second), whether the team's Aegis carrier was alive, in range and had it ready when a cast went without it, their ready interrupts in reach that can stop that res skill, the cancelled casts before it and whether each drew an interrupt, with H46's measured sizes beside them (`hypotheses-7.md`; his word, 5 December: "make sure that's in the engine"); on a level fight's windows, each team's damage dealers in range and the ratio met beside the attempts begun; on a kill attempt, the big hits inside 0.5 s and the build's label (named item 1 below); H1's reading and the flag made ready (named item 2 below); on the defending team at every second, a player at -16% death penalty or worse in their damage dealers' reach and whether he is the nearest to them (out of his monks' reach is a fact on the kill attempt and, by the second, with two or more of their damage dealers in reach and the distance to his nearest monk: 5.5 to 8.7 times the deaths; never a team's habit, H47b); monk energy in his bands on both teams (named item 3 below).
 - **Named by him for the next engine round (5 December: "make sure Fable has these in the engine somewhere"),** each a
   stored fact with its tested size, no play, card or wording, each tested by giving back its builder's pool row by row:
   1. **Spike builds that actually spike** (H45, `hypotheses-9.md`; H40, `h40-1.md`). On every kill attempt: the big
@@ -291,8 +303,11 @@ call was the better one is found by the hypotheses (R-1038, below).
      where the losing team's spare flag was (by the stand, in hand, at home, none) and the seconds to its flag in
      again. Sizes: the stand not ours, the 8 monk's flag in 91% against a damage dealer's 92% (57 and 145 runs), with
      about 1.1 more kills in 90 s (2.77 against 1.63); 36% of the 8 monk's runs begin with the stand ours against 25%;
-     by the stand 5 runs of 283, at home 23; a flag lying by the stand at the loss, in again within 30 s 57% against
-     29%, the middle time 9 s against 48 s (28 losses, too few; the spare-flag test's figure replaces it).
+     by the stand 5 runs of 283, at home 23; at a stand loss (7,599; `hypotheses-11.md`), against no flag taken up (4, 30 and 74% in again within 30, 60 and 120 s): in hands
+     at home +42 within 30 s and +14 within 120 s, 0.12 fewer own deaths; lying at home +19 and +8; lying by the stand
+     +61 within 30 s (28, too few; 7 never in again); taken up 30 s or more before the loss, held at home 46% within
+     30 s and lying at home 21%. Stored with the seconds since the pickup; a flag in hands by the stand is the stand
+     fight and kept apart. Not the engine's "a flag held at home" (ENGINE_NOTES 19): no run in common.
   3. **Monk energy in his bands, both teams, every second** (H43, `hypotheses-8.md`; H47, `hypotheses-10.md`; H6;
      H44). Each backline monk's figure (R-1044), its band (12 or under very low; 13 to 28 low; 29 to 38; 39 and over),
      whether the reading is reliable (just after his own cast), the lower monk's band and the monks alive; the
@@ -301,9 +316,40 @@ call was the better one is found by the hypotheses (R-1038, below).
      (holds at every step, all of it deaths with no fast spike); by the second inside one team and match 1.6, 2.4 and
      4.3 times the deaths; as a habit while level +0.08 deaths a minute at 28 or under; one monk very low beside a
      full one a third of two low together; a second death inside 60 s after a kill on eight in 58 to 66%, more at 28
-     or under; their monks low, +0.31 kills in 60 s on a numbers edge. The 12-or-under band is unverified until the
-     very-low check is filed.
+     or under; their monks low, +0.31 kills in 60 s on a numbers edge. With strength and their denial held +15.2, +8.1, +3.3. The 12-or-under band is confirmed
+     on readings with one set held; a reading at 0 on a lower set or just after a weapon swap is marked unsure until
+     his in-game test (`energy-check-2.md`).
   The same round gives every pair the win model can pick a part of the price by rule (below), proven in its trial.
+- **Where every result that held, leaned or was a trade lives (his word, 5 December: "make sure all the good results
+  ... are accounted for somewhere"; checked against every filed page).**
+  - **In the engine** (the first readings, ENGINE_NOTES 46): H2 and H2c (a target at -1 to -15, -16 to -30, below -30:
+    +10.5, +14.5, +23.9 points killed); H12 (+0.15 of his deaths in 3 min); H24 and H25 (a snare: collapse, the
+    attacker dead 30% against 10%; none: hold one against one), H25 by who holds (a trade: +0.20 own deaths, +0.62
+    kills with the 8 monk); H33 (+0.21 kills in 60 s with the base res over 60 s off); H34 (+0.74 NPCs at 30 to 60 s,
+    +1.39 over 60 s, our flag in -25 points); H29 (-0.27 own deaths, our cap before their boost +27 points); H31
+    (-0.25 own deaths in 90 s); H32 (the runner dead -7 points, flag in +8); H6 (+0.31 kills in 60 s).
+  - **The next engine round** (the two bullets above), and added by this check: on every flag run, the runner's death
+    penalty band (H5: he dies +3.9, +7.6, +13.2 points more, the flag in -6.6, -9.2, -28.1); at H1's spot, the choice
+    with nobody carrying (+1.18 kills in 90 s against a damage dealer running); on every kill attempt, an interrupt
+    landed or not (+7.9 points of a kill when not) and a heal by the second (h35-1), the target's health and whether he
+    was knocked down at the first hit (+5.7 below full, +6.5 knocked down), half his health gone by 0.5 s (+15.6), a
+    second attempt inside 5 s (+7.3 wide), the attackers hindered by kind (a hindered damage dealer lands 0.59 times
+    the big hits, H48); on the ratio's reading (`common.can_kill`, H41): our ratio met +0.175 kills in 20 s at the
+    main fight, their monks drawn to our split +8.9 points a kill away from it, at the split a lean; on a res, a res
+    on a backline monk finishes 4 to 6 points less often (H42); a kill with the monks at 28 or under followed by a
+    second death +7.7 points (H43); a quick res, back to eight +32 points at 60 s (H43b).
+  - **The engine round after that:** the spots the records do not mark: H19 (their boost 30 s off, no run of ours:
+    staying +0.53 kills and -0.54 own NPCs for a team not losing); H21 (10 s late: their boost +27 points, our flag
+    -44); H30 (send the runner: our flag in +52 points, their flag +34, a trade); H6b (keep everyone: +0.17 kills in
+    45 s, own flag in -27 points; leans); H4 and H4b (lean); H9 (their flag in -23 points); and the usual-deaths
+    yardstick (R-1043; true on unseen matches, not luck) once monk energy is stored on R-1044's figure.
+  - **No engine reading, with the reason:** H38 and H38b (counts of how a level game is lost, read off the price: run
+    again after the fit); a backline monk's death by time down (the price's, on the fit's list); H7 (leans against the
+    fall back: first a reading that tells a chosen fall back, TEST-QUEUE row 23); H39 (the team up's monks recover
+    1 to 2: inside named item 3); H41 at seven against seven, H46's losing fight and last interrupt (too few for now);
+    snared teams dying more (H48: first counted on every player, TEST-QUEUE row 27); guilds differing beyond chance
+    (H45, H47, H48: a property of the stored counts); and what held the other way or went with the build (H44 P1, H45
+    P3 to P5b, H46 P2, out of reach as a habit).
 - **The next fit of the price (R-1049):** once, not now. Suggested to him (5 December, at his asking): it is the
   Train batch at the next engine round's checkpoint, after that round's trial has passed on batch 18 with the price
   unchanged, taking in the matches played since 1 December in the same run, at his word. Given as inputs what the
@@ -316,10 +362,23 @@ call was the better one is found by the hypotheses (R-1038, below).
   failing loudly (R-460); built in the next engine round and proven in its trial (the parts add up to the price at
   every reading). After the fit, only what is read off the win chance is run again (the falls, a monk's death by
   time down, the bands in the balance, coverage in swing points, the ledger).
-- **From the hypotheses, for the next fit of record,** each judged by the ruler: a monk lost with no res ready (a team
-  then does about 3 points worse than the price says); a death with the base res 20 s or less away for a player who
-  comes back at the base (about 2 too kind); a second death of the same player (the price is slow on it); a boost that becomes certain before either Lord is
-  read (about 46 points in one step, 9 times in 1,007 matches; `docs/opus/price-steps-1.md`).
+- **For the next fit of the price, everything a test has found (his word, 5 December: "any change in the price
+  needed ... go in with the price change"; the Lord push's apart),** each judged by the ruler:
+  - faults: a monk lost with no res ready (about 3 points worse than the price says); a backline monk down 30 to
+    60 s (the price shows nothing more, his team loses half a player more in 90 s); a death with the base res 20 s or
+    less away (about 2 too kind); a second death of the same player (slow: +2 points more by 3 min); a death on -16%
+    or worse (about 1 point slow at 90 s); an undefended split (5 too kind); a runner on his way home (finding 6);
+    a boost made certain through pairs whose Lord half is blank (about 46 points in one step, 9 times); 5 s steps of
+    15 points or more with no death near (450 in 206 matches, 62 undone within 30 s; `price-steps-1.md`), among them
+    a pit knight's death (58 steps, 6 over 25), the monks alive (9, 3 over 25), the base res and aggressiveness near
+    28:00 (8 steps of the players alive after the res, 6 over 25); monk energy read at a weapon swap
+    (`energy-check-2.md`: the energy inputs use the reliable reading and his answer on the swap);
+  - inputs to try, kept only if the ruler is no worse: monk energy in his bands in place of the model's low cut-off;
+    a res ready; a resign's mark; a spare flag ready with the stand not ours (in again +42 points within 30 s); a
+    player on -16% or worse in their reach (+0.23 deaths a minute as a habit); and the deaths model (who is winning
+    the fight) given monk energy, which it lacks;
+  - with the Lord push, not here (R-1030): the Lord about to die; steps carried by the Lord's health, damage and
+    reach (59 steps, 9 over 25); the falls of the match's last minute.
 - **Readings the hypotheses that hold will need:** at a spike, whether a lower-morale target stood in reach, and
   whether each target stood in reach of his own monks; at two or more of their damage dealers dead, who took the flag
   and when. Not specified. What a fight on given terms usually costs is specified (the yardstick, above).
