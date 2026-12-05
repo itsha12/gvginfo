@@ -1,5 +1,5 @@
 {
- "about": "The kind of build (head 1b, Fable Analysis 19's Part 2 A, R-1051; ENGINE_NOTES 47), read by facts.build_kinds alone. Copied as data from C33's kit (hypotheses-kit/c33: rules_c.json, labels4.json; c33-build-kinds-5.md), his labels of rounds 1 to 5 applied: no team of batch 18 is left unaccounted for. A team's kind is, in order: his team label; his line-up label (the profession and elite of each player not on a backline monk bar, sorted, and the backline count); his group label (the members listed, the first group wins); the same line-up as a team he labelled (same guild, same month, same backline count and professions, and 60% or more of the skills of the players not on a backline monk bar shared); else rule C, tried in order (its 'backed' says whether he backed the alternative that held); else not placed. Bars are gvg.report's (data/matches) by skill name, a split skill's original id read as its PvP id; backline monks by common.monk_kind (R-698). A change of his is a change to this file only. His labels are final (5 December 2026); the balanced leftover is balanced by his yes, fairly sure.",
+ "about": "The kind of build (head 1b, Fable Analysis 19's Part 2 A, R-1051; ENGINE_NOTES 47), read by facts.build_kinds alone. Copied as data from C33's kit (hypotheses-kit/c33: rules_c.json, labels4.json; c33-build-kinds-5.md), his labels of rounds 1 to 5 applied: no team of batch 18 is left unaccounted for. A team's kind is, in order: his team label; his line-up label (the profession and elite of each player not on a backline monk bar, sorted, and the backline count); his group label (the members listed, the first group wins); the same line-up as a team he labelled (same guild, same month, same backline count and professions, and 60% or more of the skills of the players not on a backline monk bar shared); else rule C, tried in order (its 'backed' says whether he backed the alternative that held); else not placed. Bars are gvg.report's (data/matches) by skill name, a split skill's original id read as its PvP id; backline monks by common.monk_kind (R-698). A change of his is a change to this file only. His labels are final (5 December 2026), and so are the two loosenings of rule C (balanced spike with two backline monks, 4/4 with one or two, R-1054); the balanced leftover is balanced by his yes, fairly sure.",
  "kind_names": {
   "spike": "pure spike",
   "bspike": "balanced spike",
@@ -170,7 +170,7 @@
      ],
      [
       "bm",
-      3,
+      2,
       8
      ]
     ]
@@ -178,7 +178,8 @@
    "backed": [
     true,
     true
-   ]
+   ],
+   "his_word": "round 6 (5 December 2026): asked \"Should balanced spike allow two backline monks and 4/4 one or two: yes to both, or keep them as labels only?\", he said \"Yes, both\": alternative 2 now allows 2 backline monks (was 3+)."
   },
   {
    "kind": "singust",
@@ -351,7 +352,7 @@
     [
      [
       "bm",
-      2,
+      1,
       2
      ],
      [
@@ -364,7 +365,8 @@
     true,
     true,
     true
-   ]
+   ],
+   "his_word": "round 6 (5 December 2026): asked \"Should balanced spike allow two backline monks and 4/4 one or two: yes to both, or keep them as labels only?\", he said \"Yes, both\": alternative 3 now allows 1 or 2 backline monks (was exactly 2)."
   },
   {
    "kind": "other",

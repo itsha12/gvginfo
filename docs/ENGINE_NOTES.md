@@ -1815,8 +1815,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   his Rit/Para spike 1; split 188, dual ele 156 and 4/4 32; other 112; Singust 11; not placed 0); his 102 labelled teams in it give
   back his kind; 416 teams in the 8v8 grouping. The earlier passes were tested the same way before each was replaced (C30's rule A
   and 57 labels; C30's fourth pass, all 2,014 the same): rule A, its backline monks, bars partly seen and rule B the same on every
-  team, rule B's table given back. The two loosenings put to him (balanced spike with two backline monks, 4/4 with one or two) are
-  not in the file. The specification's rule that a team with a bar partly seen and no signature is not placed
+  team, rule B's table given back. His two loosenings of rule C (R-1054: balanced spike by Decapitate or Glass Arrows with a Word of
+  Censure with two backline monks or more, 4/4 by two support Ritualists with one or two) are in the file; tested again on batch 18,
+  every team the same as C33's final rows, no kind or tier changed. The specification's rule that a team with a bar partly seen and no signature is not placed
   (`partly_seen_without_signature`, off as C33 reads it) would move 387 of the 460 teams told by no signature found (265 leftover
   balanced and 195 of the same sub-build as teams he labelled) to not placed: Fable Analysis 20's to settle (C30's third job: a team
   not seen whole misses about 3.5 of 64 skills; hiding as many from whole teams changed the kind of 1%).
