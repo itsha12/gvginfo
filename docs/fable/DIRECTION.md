@@ -136,7 +136,13 @@ call was the better one is found by the hypotheses (R-1038, below).
   main fight more often (56% against 46%) and on a player alone half as often, with the base res 60 s or more off in
   58% against 47%, somewhat more often on a player on death penalty; who died makes no difference. So the first
   readings from the hypotheses are of the fight (whom they spike, the raise by the res clock, the minute after a
-  first death) and of the answer to a split, not of who is put where. A call is judged also when the game is already
+  first death) and of the answer to a split, not of who is put where. How those deaths are got (H40, `docs/opus/h40-1.md`; kill attempts on a full team in
+  a level fight): by the damage landing together (three big hits inside half a second: 32% killed against 12%), by
+  the target (death penalty, out of his monks' reach, already hurt) and by a second attempt at once; no single
+  shutdown of a monk does it, and two monks shut down together is under 3% of attempts; a stripped prot adds nothing
+  of its own once those are held; the team that gets the first kill has made three times the attempts. The kills
+  that start a fall are more often pressure with both monks low on energy and are followed by a second death (a
+  pointer; H43). A call is judged also when the game is already
   tilted (R-1042).
 - **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 40 a match, each
   team's counted apart), how many a hypothesis that holds speaks to. After the first five: about 2 in 25 moments.
