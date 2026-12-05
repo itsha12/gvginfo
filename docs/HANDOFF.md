@@ -8,16 +8,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **The next engine round's list** (put to him 5 December by Fable Analysis 19, nine heads, facts only): spike
-  builds that actually spike; the 8 monk's run and the flag made ready; monk energy in his bands by the pool; on
-  every kill attempt the target and the saves; on every res; on every flag run; the ratio; their base at their base
-  res; the resign mark, death times and the price's parts by rule. His yes, or changes. Then the one fit of the
-  price at his word (R-1049).
-- **His kinds of build:** which kinds he tells apart (pure spike, pressure or burst, 8v8, 4/4) and what in a
-  line-up marks a 4/4 build; needed for set 3 and for the engine later. The tests running use only "a spike label
-  or not" and "two backline monks or three".
-- **Set 2: marked** (his seven answers, 1 to 6 and 8), read as H49 to H59; three builders specified (C27 to C29),
-  waiting on his yes.
+- **The second engine round: yes (5 December), on his condition.** The kind of build is stored on every team in
+  his own kinds and the round neither lands nor goes to its trial until it is in. Reading builds the other heads
+  now (`fa19-spec-engine-round-2.md`). Waiting on him later: his confirmation of the kinds' rules (from C30), then
+  his word for the round's checkpoint, then the one fit of the price (R-1049).
+- **His kinds of build: answered** in words and 36 labelled matches (pure spike; 8v8 pressure: hexway, AoD train;
+  split: dual ele split, 4/4; balanced; balanced spike). C30 reads the matches and drafts the rules; they go to him
+  to confirm, with any teams the rules cannot place as links for him to label.
+- **Set 2: marked** (his seven answers, 1 to 6 and 8), read as H49 to H59. H51 and H58 are amended on his words;
+  the chosen or driven cut is dropped. C28 and C29 run; C27 when the kinds' rules are passed.
 - **Answered 5 December: energy at a weapon swap** (R-1050; **Tested**, `knowledge/mechanics.md`): one pool, energy
   hidden under 0 on the low set, steal takes none of it; named item 3 of the next round; C27 counts what it touches.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
@@ -41,7 +40,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1050, SO THE NEXT RULING IS R-1051)
+## State (2026-12-04; rulings to R-1051, SO THE NEXT RULING IS R-1052)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
@@ -61,14 +60,12 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
    test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.
 3. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
-4. **Reading** (eight readings built, `tested.py`, ENGINE_NOTES 46). Next round: (a) Moments built before features, nodes,
-   scoreboard, fights read death times, in every run; (b) a resign by `docs/opus/resigns-1.md` mark B; (c) the ratio's sizes
-   (R-457, hypotheses-6); (d) a res cast: Aegis on the reser, their ready interrupts in reach; (e) each kill attempt (h40-1):
-   big hits in 0.5 s and health gone, out of his monks' reach, monks under the energy figure, a second attempt in 5 s; (f) the checked homes list in DIRECTION "What waits" is the round's source; (g) `price_parts` by rule.
+4. **Reading** (eight readings built, `tested.py`, ENGINE_NOTES 46). Next round, specified (`fa19-spec-engine-round-2.md`, branch `engine-round-2`, notes section 47): energy by the pool; the kill attempt's target, saves and how the damage landed; the res cast; the flag run; the 8 monk's run and the flag made ready; the ratio; their base at their base res; the resign mark, death times and `price_parts` by rule; last, the kind of build on every team, which the round waits for. No merge, no trial, before it.
 
 ## Decided by Claude this round (his to overrule)
 - An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
-- A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk; a fall back is "chosen" before a second kill attempt on the group and "driven" after (Fable Analysis 19).
+- A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk (Fable Analysis 19). The chosen or driven cut of a fall back is dropped at his word.
+- In the second engine round, how each kill attempt's damage landed (hits inside 0.5 s, as counts) is built before the kind of build is in, since it carries no label; the pool reading of energy is stored beside `energy.py`'s scale, whose users move to it at the fit; death times read one way is held for the fit if it would move a price input (Fable Analysis 19).
 - The price's parts for pairs are given by a rule, not a fixed list (DIRECTION, "The next fit of the price"). A flag made ready is stored by place (by the stand, at home), so no ruling on a flag kept at home is needed. "Actually spikes" is kept as counts of attempts a team a match (Fable Analysis 19).
 - Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each

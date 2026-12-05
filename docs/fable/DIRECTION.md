@@ -186,12 +186,14 @@ call was the better one is found by the hypotheses (R-1038, below).
   clock against a res in the fight, what is already spent (a flag at the stand is capped first), what the other
   team must do next (they will have to run), and a team that can lose the game giving up the flag. H49: a spike
   build two damage dealers down makes almost no kills. H50: a two-monk build dies more for each damage dealer
-  dead. H51: a backline monk dead costs more against a pressure build. H52: their boost cuts a spike build's
+  dead. H51 (as he amended it): a team short a backline monk, dead or away, takes more deaths against a pressure build than against the other kinds, tested several ways. H52: their boost cuts a spike build's
   kills more. H53: a backline monk dead away from home, fall back. H54: a flag in hand at the stand is capped
   first; cap second with both flags there. H55: come out again when their runner leaves. H56: their split with
   no monk met by as many or more with a monk, and pushed on to their pit. H57: a held team runs no flag through
-  them, fights at its pit after its base res and runs when they pull out. H58: four or fewer alive hold in the
-  pit. H59 (his energy answer): a monk who hides energy on his shield set loses less to denial. Agreeing with
+    them, fights at its pit after its base res and runs when they pull out. H58 (as he amended it): four or fewer
+  alive making their stand among their pit NPCs have a chance of a come back and outside almost none, by the NPCs
+  left and by whether the other team is already in the pit. H59 (his energy answer): a monk who hides energy on
+  his shield set loses less to denial. No cut of a fall back as chosen or driven is made (his word). Agreeing with
   H33 and not tested again: no res with the base res 22 s off, a res with it 66 s off. Carried to set 3: the
   main team plays safe while its four are away.
 
@@ -338,7 +340,7 @@ call was the better one is found by the hypotheses (R-1038, below).
     The same round gives every pair the win model can pick a part of the price by rule (below), proven in its trial.
   The round's whole list was put to him on 5 December after his set 2 marks (nine heads: these three, the kill
   attempt's target and saves, the res, the flag run, the ratio, their base at their base res, and the resign mark,
-  death times and the price's parts); the specification is written on his yes. Nothing of H49 to H59 is in it.
+  death times and the price's parts). His yes, 5 December, on one condition: the kind of build is stored on every team in his own kinds, with no label standing in, and the round neither lands nor goes to its trial until that field is in. Reading builds the other heads meanwhile (specification: Fable Analysis 19, 5 December; notes ENGINE_NOTES 47). Nothing of H49 to H59 is in it.
 - **Where every result that held, leaned or was a trade lives (his word, 5 December: "make sure all the good results
   ... are accounted for somewhere"; checked against every filed page).**
   - **In the engine** (the first readings, ENGINE_NOTES 46): H2 and H2c (a target at -1 to -15, -16 to -30, below -30:
@@ -423,7 +425,7 @@ call was the better one is found by the hypotheses (R-1038, below).
 - **Still open with him:** what a lone player
   between fights usually is; whose a kill is when a decision set the terms (Fable Analysis 9's note); three readings of his marks on set 1 for him to correct (in 4, waiting for the answer means the
   main group falls back and takes a flag on the way; in 2, a flag in a weapon attacker's hands costs his damage; in 7,
-  both acts, the split pulled back and the flag run). Answered: what counts as a snare (a skill that slows a foe; Return never, R-128; Flail slows only its user, his mark on set 2). Open from set 2: the kinds of build he tells apart and what marks a 4/4 build.
+  both acts, the split pulled back and the flag run). Answered: what counts as a snare (a skill that slows a foe; Return never, R-128; Flail slows only its user, his mark on set 2). His kinds of build, in his words (5 December): pure spike (one way to win, kill with spikes; usually two backline monks; full collapses on a split; holds the flag or runs only after kills); 8v8 pressure (hexway, AoD train: kills by damage kept on a target and party-wide degen; AoD train keeps three monks and kills by bursts); split (dual ele split, 4/4: weak in the team fight, wins by NPCs, movement and flags, for 28:00 or the Lord); balanced (can flag, split and fight 8v8; kills by pressure, bursts or spikes); balanced spike (kills by bursts or spikes, splits less well, can win either way). The rules that tell them from a line-up and from what a team does come from C30's page on his 36 labelled matches; none is used until he has confirmed them.
 - **Answered from the data:** a player raised at the base res rejoins a main group that is out of its base in
   a middle 14 s, 4 to 39 s by hall (small samples; `hypotheses-3.md`).
 - **Coverage (R-1041) is owed a count** after `hypotheses-3.md` and `hypotheses-4.md` are on main: the stored
