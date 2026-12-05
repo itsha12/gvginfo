@@ -1,0 +1,22 @@
+{
+ "sets": {
+  "set-1": {
+   "1": {
+    "choice": "a",
+    "why": "necro will probably cap for Book, BcS can kill necro as he runs from the flag along with additional kills. Then has 1:30 to push in for NPCs or just wait for base res whilst running. I would run on damage after around 45s of trying to kill.",
+    "leaves_out": "It's important to note that the water ele probably has a snare. This increases your ability to prevent their next flag (meaning it's not as important to be up on flags).",
+    "choice_text": "stay and kill with everyone, no run yet",
+    "question": "What should BcS do now?",
+    "saved": "2026-12-05T00:48:57.118Z"
+   },
+   "2": {
+    "choice": "b",
+    "why": "BcS should actually drop flag to mesmer so that they can hold. Holding on AoB is not advantageous so I would want to hold on mesmer for BcS. Solitude is split map so I would want to keep rit free to split offensively or defend split in case the one waiting back for Book actually splits instead.",
+    "choice_text": "hold the flag at the stand and cap second, after them",
+    "question": "What should BcS do now?",
+    "saved": "2026-12-05T00:48:57.118Z"
+   }
+  }
+ },
+ "about": "Denning's marks on the blind situations (R-1038 to R-1040), by set and situation number. For each: `choice` (the option's letter) and `choice_text` (its words as he saw them), `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need), `question` (the question as he saw it) and `saved` (when). Only what he marked. Saved by the Situations page."
+}
