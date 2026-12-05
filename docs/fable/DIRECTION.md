@@ -28,7 +28,7 @@ Five are put to him as blind situations instead: a Lord attacked with no play ho
 teams in each other's bases (One v Team 22:20, Book v hook 22:25); when to send the first runner; no flag sent while
 their boosts land; a held team's flag. Two wait for the report's final form: how a Lord killed before 21:00 is told,
 and the flag told in five states. One stays owed: the price does not see a Lord about to die, put to him again at the
-next fit or when a Lord hypothesis needs a price. Nothing on the flag or the Lord push is built meanwhile. Whether a
+next fit or when a Lord hypothesis needs a price. Nothing on the flag or the Lord push is built meanwhile, but for one stored fact: at each capture of theirs with no run of ours out, the seconds to our next run and what followed (H31, his word of 5 December; no decision, no card). Whether a
 call was the better one is found by the hypotheses (R-1038, below).
 
 ## How he wants the work run (5 December)
