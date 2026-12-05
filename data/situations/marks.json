@@ -53,6 +53,14 @@
     "choice_text": "run the flag now",
     "question": "What should げえええ do now?",
     "saved": "2026-12-05T01:11:31.571Z"
+   },
+   "8": {
+    "choice": "a",
+    "why": "I would normally run on 8 (usual play is to run on 8 once 2 damage are dead), but it looks like monks are all very low on ohno and xxx has a res ready so we would too big of a risk to have 8 monk leave mainteam. ohno only has 1 mesmer interupt to potentially take the res, and xxx has prot up to aegis the res so I would assume xxx manages to res the mes/a or hammer. They just capped a flag so they are in no rush to run again. I would run on damage and let monks recover after trying to kill for a bit longer.",
+    "leaves_out": "Yes, one note that may be interesting to see (unrelated to this test) is how often a res gets off successfully with aegis on the reser vs not with aegis.",
+    "choice_text": "stay and kill with everyone, no run yet",
+    "question": "What should ohno do now?",
+    "saved": "2026-12-05T01:14:40.852Z"
    }
   }
  },
