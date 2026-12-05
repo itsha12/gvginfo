@@ -24,8 +24,8 @@ own deaths, our flag in, their flag or boost stopped, their NPCs, our NPCs kept,
 ## 2. Next, in order
 | # | test | what it asks | source |
 |---|---|---|---|
+| 0 | Resigns and the 28:00 end | How many matches end in a resign (every living player of a side and their Lord dead inside 1.5 s, the Lord undamaged just before) or at 28:00, and how many deaths that is; then the yardstick's two figures (share of deaths over usual in the last 90 s; the gap in the balance) and H38's 16 Lord falls again with those deaths set apart; checked against the raw record on 20 matches first (R-707). Before deaths over usual are read or used again; ahead of H40, which joins to H38b's rows | his word, 5 December; Fable Analysis 17 |
 | 1 | H40 | How the one or two deaths that lose a level game are got: kill attempts on a full team in a level fight, killed against survived, by the target's death penalty, his place against his monks, their monks' energy, a monk knocked down or interrupted just before, the number of attackers, which prot was up | his point 8; H38, H38b |
-| 2 | H31 in the engine | After their cap with no run of ours out: seconds to our next run, with our flag in before their boost, their boosts, kills and deaths (the test is filed; the engine has no record at their cap) | his point 4 |
 | 3 | Set 2's hypotheses | The minute after a first death at the main fight: what he does by who died, whether he falls back and what he says it gains, a flag in hand when down | his marks on set 2, when saved (R-1047) |
 | 4 | Set 3 of the situations | Our own split: when to send one, and what the main team does while it is out (the second hole in coverage: 10 points a match) | coverage-1; R-1041 |
 | 5 | H13 | The monk as the target when their backline is dry and they are deep in our ground (with: one backline monk alive) | set 1, situation 5 |
