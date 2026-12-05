@@ -1820,6 +1820,15 @@ index pointing here. Read the section for a reading before changing it, and keep
   (`partly_seen_without_signature`, off as C33 reads it) would move 387 of the 460 teams told by no signature found (265 leftover
   balanced and 195 of the same sub-build as teams he labelled) to not placed: Fable Analysis 20's to settle (C30's third job: a team
   not seen whole misses about 3.5 of 64 skills; hiding as many from whole teams changed the kind of 1%).
+- The readability test (5 December, a fresh reader of `knowledge/model.md` alone, before the trial): 28 parts, 18 explained in GvG
+  terms, 10 not. This round changes neither the page nor `modelpage.py`; the ten are main's page as it stands, owed before the merge
+  and not fixed in this round (no wording now; Fable Analysis 20 says which lane fixes them, and when): the flag family's "a double
+  run" and "only held at home"; the numbers family's call "fall to footmen"; in the execution reading Deep Wound "carried" and the
+  Standing labels "a why of the attack's" and "context: the attack's good play", "a monk of his stopped" (interrupted, knocked down
+  or dead), "an interrupt ready and the skill went off" (whose, and its with and without), and "kept in danger" (three rows); in the
+  deaths model no unit on the counts of interrupt, condition removal and prot skills, and "context (fixed for the match)"; in the
+  win model `pit_pressure_diff` and `features.table`, "strength.py blend", two "aggressiveness" lines told apart by nothing, pit
+  knights and archers not explained.
 - Found and mended in head 4: a distance of 0 (an enemy on the player's own track sample) was read as no position (`or 1e9`), seven
   team-seconds of S1 with reach lost; `facts._far_d` reads it as a distance. `execution.py` has the same form in 15 places: not
   touched (it would move execution rows), put to the co-ordinator.
