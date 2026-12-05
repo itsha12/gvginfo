@@ -1,14 +1,13 @@
 # Direction (Fable Analysis; replaced in place, read first by every Fable Analysis session)
 
-State: 5 December 2026. The price is settled (`docs/fable/price-call-1.md`). The way to the better call has
-changed (R-1038): his hypotheses are tested on their direct results and then priced, and new hypotheses come from
-blind situations he judges. The first five are read (`docs/opus/hypotheses-1.md`). The even fight is no play of its
-own (R-1034). The push on the Lord waits for his answers (R-1030). His marks on the first ten situations gave
-H6 to H17; his tactics lines and the past tests gave H18 to H34
-(R-1048). H6 to H12 are read (`docs/opus/hypotheses-2.md`), H18 to H34 are read and being re-cut. The
-usual-deaths yardstick is built (`docs/opus/usual-deaths-1.md`); missed saves are sized and closed as the
-reason for a gap (`docs/opus/h35-1.md`). Set 2 of the situations (numbers down from deaths, R-1047) is being
-drawn.
+State: 5 December 2026. The price is settled (`docs/fable/price-call-1.md`). The way to the better call has changed
+(R-1038): his hypotheses are tested on their direct results and then priced, and new hypotheses come from blind
+situations he judges. The first five are read (`docs/opus/hypotheses-1.md`). The even fight is no play of its own
+(R-1034). The push on the Lord waits for his answers (R-1030). His marks on the first ten situations gave H6 to H17;
+his tactics lines and the past tests gave H18 to H34 (R-1048). H6 to H12 are read (`docs/opus/hypotheses-2.md`), H18
+to H34 are read and being re-cut. The usual-deaths yardstick is built (`docs/opus/usual-deaths-1.md`); missed saves
+are sized and closed as the reason for a gap (`docs/opus/h35-1.md`). How a level game is lost is counted
+(`docs/opus/h38-1.md`). Set 2 of the situations (numbers down from deaths, R-1047) is being drawn.
 
 ## What the engine must do (his three needs, paraphrased)
 1. **Coverage:** the report gives a named play and cause to the chance's movement. No big swing, and no long stretch
@@ -103,19 +102,26 @@ call was the better one is found by the hypotheses (R-1038, below).
   one and a half; it costs our own flag (in 25 points less often). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk
   alone against three, too few for the net. In their base at their base res, and waiting for raised players:
   too few, for good (teams nearly always stay; 9 waits).
-- **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost
-  are read. The call comes from the hypotheses. "The execution was lacking" is the team's deaths set against
-  what any team on those terms usually takes (the usual-deaths yardstick; sound as a count). Missed saves are
-  sized (an interrupt not landed about 8 points of one kill attempt, a prot not landed by 2 s after the hit
-  about 10, a heal about 5; against the fastest quarter of kills only the interrupt helps) and are closed as
-  the reason for a gap: every team misses at about the same rate, and about ten more misses make one more
-  death. A day far over usual shows as more kill attempts faced, more kills inside a second and a backline
-  already a monk short; monks in reach, casts stopped and the speed of a save are the same on good and bad
-  days. Deaths far over usual are mostly taken after the game is gone (63% with the team under 25% to win, 32% in
-  the last 90 s, 6 to 8% in the balance), and most teams far over usual are much weaker than their opponent. So
-  the gap to usual deaths is read while the game is in the balance, apart from after; there a bad day is about
-  two thirds of a death a match and most deaths are single. How a level game leaves the balance is being counted
-  (H38). A call is judged also when the game is already tilted (R-1042).
+- **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost are
+  read. The call comes from the hypotheses. "The execution was lacking" is the team's deaths set against what any
+  team on those terms usually takes (the usual-deaths yardstick; sound as a count). Missed saves are sized (an
+  interrupt not landed about 8 points of one kill attempt, a prot not landed by 2 s after the hit about 10, a heal
+  about 5; against the fastest quarter of kills only the interrupt helps) and are closed as the reason for a gap:
+  every team misses at about the same rate, and about ten more misses make one more death. A day far over usual
+  shows as more kill attempts faced, more kills inside a second and a backline already a monk short; monks in reach,
+  casts stopped and the speed of a save are the same on good and bad days. Deaths far over usual are mostly taken
+  after the game is gone (63% with the team under 25% to win, 32% in the last 90 s, 6 to 8% in the balance), and
+  most teams far over usual are much weaker than their opponent. So the gap to usual deaths is read while the game
+  is in the balance, apart from after; there a bad day is about two thirds of a death a match and most deaths are
+  single. How a level game leaves the balance is counted (H38, `docs/opus/h38-1.md`; 366 falls from 40 to 60% to
+  under 25% for a minute): on the falling team's own deaths (57% of the points, the other team losing anybody in 22%
+  of falls), mostly one or two not at once; a slide of three or more is an eighth of falls; pit NPCs lost to a split
+  are a quarter of the falls inside a match; the flag alone almost none, though the price moves before a boost
+  lands, so its share is under-read. The minute before looks level on main groups, players alive, the stand, the
+  boost clock, monk energy and splits. A fifth of the falls are the match's last minute (the Lord and a wipe) and
+  are read apart. Who died and where in those deaths is being counted (H38b); it decides whether the first readings
+  from the hypotheses are of the fight or of who is put where. A call is judged also when the game is already tilted
+  (R-1042).
 - **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 25 a match), how
   many a hypothesis that holds speaks to. After the first five: about 2 in 25. Situations are aimed at the commonest
   moments: numbers at the main fight (6 a match), splits (4), their boost coming (3), a team pinned (3), the base res
