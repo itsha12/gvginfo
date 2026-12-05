@@ -107,7 +107,10 @@ call was the better one is found by the hypotheses (R-1038, below).
   team on those terms usually takes (the usual-deaths yardstick; sound as a count). Missed saves are sized (an
   interrupt not landed about 8 points of one kill attempt, a prot not landed by 2 s after the hit about 10, a heal
   about 5; against the fastest quarter of kills only the interrupt helps) and are closed as the reason for a gap:
-  every team misses at about the same rate, and about ten more misses make one more death. A day far over usual
+  every team misses at about the same rate, and about ten more misses make one more death. The prot's cost is by which prot: an Aegis landed by 2 s is worth about 14 points of a kill attempt,
+  Spirit Bond 12, Shield Guardian 8, Reversal of Fortune and Protective Spirit about 7; Aegis on the target
+  against Shield Guardian or Shielding Hands without it is about 4 points (his prediction, holds); Protective
+  Spirit already up changes nothing (`docs/opus/h35-2.md`). A day far over usual
   shows as more kill attempts faced, more kills inside a second and a backline already a monk short; monks in reach,
   casts stopped and the speed of a save are the same on good and bad days. Deaths far over usual are mostly taken
   after the game is gone (63% with the team under 25% to win, 32% in the last 90 s, 6 to 8% in the balance), and
