@@ -153,7 +153,7 @@ call was the better one is found by the hypotheses (R-1038, below).
 - **Nothing interim (R-1023).** He uses no report until the project is complete. No stop-gap line and no "until it is
   built" wording. What will be built is built by the end; what will not gets a permanent answer agreed with him. Before
   writing "for now" anywhere, stop and name the permanent answer.
-- **The price is batch 18's win model, as it is.** No forward part, no narrow readings as inputs, no roll, no new fit.
+- **The price is batch 18's win model, as it is.** No forward part, no narrow readings as inputs, no roll, no new fit. The next fit is one, later (R-1049).
 - **It is read two ways.** Verdict windows read it as it stands. The ledger and the shown curve read the steady price
   (the middle value of the seven readings centred on each one), each swing shared out by cause from the model's parts.
 - **A better call is named only where one of his hypotheses has held on its direct result** (R-1038, with R-1008). No
@@ -254,7 +254,7 @@ call was the better one is found by the hypotheses (R-1038, below).
   kill attempt, with each one's measured worth (`h35-2.md`); what H40 finds; a team in their base at their base res,
   stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans'
   until the line-up cut.
-- **The next fit of the price (proposed to him, 5 December):** once, after the next engine round and with the next
+- **The next fit of the price (R-1049):** once, not now: after the next engine round and with the next
   batch of matches, at his word; given as inputs what the engine by then reads (a res ready, a resign's mark, the
   Lord push if built). After it, only what is read off the win chance is run again (the falls, a monk's death by
   time down, the bands in the balance, coverage in swing points, the ledger).
