@@ -10,13 +10,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **The second engine round: yes (R-1051).** The kind of build goes on every team in his kinds; no landing or
   trial before it. Reading builds the other heads (`fa19-spec-engine-round-2.md`); the trial runs when 1b passes.
-- **His kinds of build: eight questions with him** (Fable Analysis 19, 5 December; C30's page). The line-up tells
-  the kind by signature skills and fits his 60 labelled teams, but was written from them, and "balanced" is the
-  leftover (1,205 of 2,014 teams). Asked: Singust's kind; Decapitate with two Word of Censure monks as balanced
-  spike; the "Coward!" Warrior, two Avatars and two Energy Surge Mesmers (68 teams): balanced or 8v8 pressure;
-  Crew's Hundred Blades line-up; two backline monks with two Ritualists as a 4/4; the beast Rangers and EDGE's air
-  eles; "8v8" stored as its own fact; and one more round of labels on the twelve commonest "balanced" line-ups
-  (links from C30, through the co-ordinator). The round cannot land before his answers (R-1051).
+- **His kinds of build: answered** (5 December, in the words file): Singust its own kind; balanced spike for
+  Decapitate with two WoC monks; the double Avatar line-up classic balanced; "other" for Crew's, chic's, DUM's,
+  ohno's, EDGE's; 8v8 = pure spike and pressure (not balanced spike, R-1053). C30 builds finer kinds from whole
+  bars and the next rounds of labels (September and October first); he labels them. No landing before (R-1051).
 - **Price fit (R-1052): not yet** (round landed, trial = batch 18; December fetched; the fit's list written).
 - **Set 2: marked** (seven answers), read as H49 to H59; H51 and H58 amended on his words, chosen or driven
   dropped. C27 to C29 run.
@@ -41,7 +38,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1052, SO THE NEXT RULING IS R-1053)
+## State (2026-12-04; rulings to R-1053, SO THE NEXT RULING IS R-1054)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
