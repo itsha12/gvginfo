@@ -1,68 +1,127 @@
 # The test queue (Fable Analysis; replaced in place)
 
-State: 5 December 2026. Every test owed or next, in order, with where it came from. A test leaves this page
-only when its result is filed (the page named) or it gets a permanent answer agreed with Denning. Fable
-Analysis keeps the order; the co-ordinator starts the builders. Results already filed are in
-`docs/fable/DIRECTION.md`. "Not run" is by Fable Analysis 16's records; the sweep of the tactics page, his
-marks and the notes is read against this list and anything it finds is added here.
+State: 5 December 2026, after the sweep. Every test owed or next, in order, with where it came from. A test
+leaves this page only when its result is filed (the page named) or it gets a permanent answer agreed with
+Denning. Fable Analysis keeps the order; the co-ordinator starts the builders. Results already filed are in
+`docs/fable/DIRECTION.md`.
 
-Every test measures all the direct results it can see in its window, not one (his word, 5 December): kills,
-own deaths, our flag in, their flag or boost stopped, their NPCs, our NPCs kept, death penalty on them
-(R-1045's list).
+**The sweep (5 December).** An Opus builder read the tactics page (every Denning line, every Claude line
+with a call, the open questions), his marks (set 1 of the situations and the review key), the Fable and
+builder notes, his words files, the past tests and the repository against this page. About 120 candidates
+were queued nowhere; all are below. Not swept: the Bounty, Nick and OG lines of the tactics page. Set 2 of
+the situations is not marked yet.
+
+**Rules of the queue.**
+- Every test measures all the direct results it can see in its window, not one: kills, own deaths, our flag
+  in, their flag or boost stopped, their NPCs, our NPCs kept, death penalty on them (R-1045).
+- Every test says what happens at the match's end: a resign and the 28:00 end are set apart, never counted
+  as kills.
+- A test is a prediction with a direct result. No test here builds a report line (R-1046).
+- "His" marks a call or an ask of his own. Source ids: W, J, B, S, P, F, K, L, X, M, I, O, D, Q are
+  `knowledge/tactics.md`; "key" is the review key; "set 1" is his marks on the situations.
 
 ## 1. Running now
 | test | what it asks, in GvG terms | source |
 |---|---|---|
-| H39 | Does a team down on numbers for long get low on monk energy? The down team's backline monks' energy by seconds since the edge arose | his point 1 on the results, 5 December |
-| H9 by snares | Going out to meet their runner while holding the stand: does it stop his flag more often with snares? (Filed as a push on their flagger) | his point 2 |
-| H25 by who holds | A lone attacker in our base held by the 8 monk, by one other player, or by nobody: attacker dead, defender dead, NPCs lost | his point 7 |
-| A backline monk's death by time down | The extra cost of a backline monk's death when he is down over 30 s, over 60 s, over 90 s | his point 9 |
-| H22 as a count | What a team that stays in their base through their base res gets in the next minute (no comparison: nearly all stay) | his point 11 |
-| H35 by which prot | On a kill attempt, which prot was up or missing (Aegis on the party against a prot on the target, each skill): share killed | his point 10 |
-| The round of first readings | The engine finds seven tested spots itself on every match and is checked row by row against the builders' tests (`round-first-readings`) | R-1038; H38; coverage-1 |
+| The round of first readings | The engine finds eight tested spots itself on every match, checked row by row against the builders' tests (`round-first-readings`); reading 8 is the spot after their cap (H31) | R-1038; H38; coverage-1; his point 4 |
+| Job 1, the five re-cuts | H39 (energy when down on numbers for long); H9 by snares; H25 by who holds a lone attacker; a backline monk's death by time down; H22 as a count. Read; two checks out before filing (`hypotheses-5.md`) | his points 1, 2, 7, 9, 11 |
+| H35 by which prot | On a kill attempt, which prot was up or missing (Aegis on the party against a prot on the target, each skill, and Infuse Health): share killed | his point 10; X3, X4 |
 
 ## 2. Next, in order
 | # | test | what it asks | source |
 |---|---|---|---|
-| 0 | Resigns and the 28:00 end | How many matches end in a resign (every living player of a side and their Lord dead inside 1.5 s, the Lord undamaged just before) or at 28:00, and how many deaths that is; then the yardstick's two figures (share of deaths over usual in the last 90 s; the gap in the balance) and H38's 16 Lord falls again with those deaths set apart; checked against the raw record on 20 matches first (R-707). Before deaths over usual are read or used again; ahead of H40, which joins to H38b's rows | his word, 5 December; Fable Analysis 17 |
-| 1 | H40 | How the one or two deaths that lose a level game are got: kill attempts on a full team in a level fight, killed against survived, by the target's death penalty, his place against his monks, their monks' energy, a monk knocked down or interrupted just before, the number of attackers, which prot was up | his point 8; H38, H38b |
-| 3 | Set 2's hypotheses | The minute after a first death at the main fight: what he does by who died, whether he falls back and what he says it gains, a flag in hand when down | his marks on set 2, when saved (R-1047) |
-| 4 | Set 3 of the situations | Our own split: when to send one, and what the main team does while it is out (the second hole in coverage: 10 points a match) | coverage-1; R-1041 |
-| 5 | H13 | The monk as the target when their backline is dry and they are deep in our ground (with: one backline monk alive) | set 1, situation 5 |
-| 6 | H14 | A target out of his monks' reach dies more often | set 1, situation 3 |
-| 7 | H11 | A res gets off more often with Aegis on the player resing, and against fewer attackers | set 1, situation 8 |
-| 8 | H10 | Two of their damage dealers dead: stay about 45 s, then run on a damage dealer | set 1, situations 1 and 8 |
-| 9 | H16 | A snare on our side stops their flags | set 1, situations 1 and 9 |
-| 10 | H15, H17 | The opening: a flag held at the stand costs more on an attacker than a caster; cap second and send a player back at once | set 1, situations 2 and 9 |
-| 11 | H26, H27, H28 | A flag held in hand and capped just before their boost; up on flags with the group behind the runner outnumbered; pinned with our split taking NPCs, sit or run | his tactics lines (F10, F6, F60) |
-| 12 | A fall back that was chosen | A reading that tells a team that chose to fall back from one driven back; then H7 and H19 again on it | DIRECTION, "Was the team free to choose" |
+| 0 | Resigns and the 28:00 end | How many matches end in a resign (a whole side and its Lord dead at once) and how many deaths that is; then the usual-deaths yardstick, the "bad day" reading (H36) and H38's 16 falls on a Lord kill again with those deaths apart | his word, 5 December |
+| 1 | H40 | How the one or two deaths that lose a level game are got: kill attempts on a full team in a level fight, killed against survived, by how much of their backline was shut down at the hit (knocked down, Dazed, interrupted, hexed, low on energy), a prot stripped, the damage landing inside half a second, the target's place and death penalty, a second attempt. With it, from his execution marks: interrupts kept for the spike skill or spent early; area damage just before the burst; Deep Wound left on; the bursts no save can catch | his point 8; H38, H38b; M1, K12, K13, X1 to X3; key (execution marks) |
+| 2 | Who is expected to kill, by the ratio | **His.** The damage dealers on one side against the backline monks on the other, at the main fight and at a split: which group gets the kill, and whether a team whose main fight has the better ratio (their monks drawn to our split) does kill | key (six marks); J12; S22, S23 |
+| 3 | H2 on the same damage | A check on H2 before reading 4 is relied on: a kill attempt is told by the share of health gone, which a player on death penalty reaches on less damage. H2 again with attempts told by the damage itself | Fable Analysis 12's doubt; hypotheses-1 |
+| 4 | When a split is answered | **His.** An answer within about 15 s against one at 60 s; and when the collapse comes. NPCs lost, the split's players dead, deaths at the main fight | S18; J7 |
+| 5 | The collapser killed on his way | **His.** A split that kills the player coming to collapse before he joins: how often, and what it gains | key (his ask to measure it) |
+| 6 | A prot monk's death | **His.** A backline monk's death by which monk he is (by his bar): the prot against the other, and how long each stays down | his words, 2 December |
+| 7 | Set 2's hypotheses | The minute after a first death at the main fight: what he does by who died, whether he falls back and what he says it gains, a flag in hand when down | his marks on set 2, when saved (R-1047) |
+| 8 | Set 3 of the situations | Our own split: when to send one, what the main team does while it is out (coverage's second hole: 10 points a match). To carry: split from the gates or all eight to the stand; a split held by monks staying or leaving by its monks' energy; split hard with the 8 monk against a build that out-damages us | coverage-1; R-1041; S6 |
+| 9 | Who is sent to run | **His.** The usual flagger, or another player when the flagger is on heavy death penalty: the flag in, the runner dead, and the cost at the fight. With H5's loose end: a boosted runner's flag gets in a little less often | his words, 4 December; hypotheses-1 |
+| 10 | A double run against a single | **His.** A second player sent back before the first has capped: flags in and boosts stopped against the player time it costs at the fight; also before our own cap | key; F1, F58 |
+| 11 | The first flag, and a flag left lying | **His.** Bringing the first flag up with the team against sending a player back for it; a player sent for a flag lying on the ground | key (two marks) |
+| 12 | After a clean cap | **His.** Pushing on to their door against resetting | key |
+| 13 | Breaking out of a held base | **His.** A break out counts only if nobody dies on the way, and four or five out is enough; when a main team defending its pit may step out (to stop a cap, to get a res) | key; Q1 |
+| 14 | A push on their runner, by a snare landed | Every push on a flagger, by whether a snare landed on him in the push: his flag stopped, the runner dead, the pushers' deaths. With H9's own gain not yet a result: the team kept together with no runner of ours sent; H9 by their runner's death penalty and our monks' energy | his point 2; job 1 (b); set 1 |
+| 15 | The 8 monk against another lone holder, in one line-up | The main team's kills and deaths when the same guild's same line-up held a lone attacker both ways | job 1 (c); S20 |
+| 16 | H13 | The monk as the target when their backline is dry and they are deep in our ground (with: one backline monk alive) | set 1, situation 5 |
+| 17 | H14 | A target out of his monks' reach dies more often (built inside H40) | set 1, situation 3 |
+| 18 | H11 | A res gets off more often with Aegis on the player resing, and against fewer ready interrupts on the other team | set 1, situation 8 |
+| 19 | H10 | Two of their damage dealers dead: stay about 45 s, then run on a damage dealer. Cut also by our own monks' energy and by their ready res | set 1, situations 1 and 8 |
+| 20 | H16 | A snare on our side stops their flags; and his other result: with a snare it matters less to be up on flags | set 1, situations 1 and 9 |
+| 21 | H15, H17 | The opening: a flag held at the stand costs more on an attacker than a caster; cap second and send a player back at once. With: on a split map, the free player kept free and not given the first flag; who caps first by the teams' strength; how often the player waiting back splits and does not run | set 1, situations 2 and 9; F44, F46 |
+| 22 | H26, H27, H28 | A flag held in hand and capped just before their boost; up on flags with the group behind the runner outnumbered; pinned with our split taking NPCs, sit or run | F10, F6, F60 |
+| 23 | A fall back that was chosen | A reading that tells a team that chose to fall back from one driven back (and a waiting side that could have left); then H7 and H19 again on it, and two of his: falling back from an even 8v8 is cheap with our flag capped and costs a boost without; easing off to let our monks recover | DIRECTION; his words; set 1, situation 8 |
+| 24 | Kills around the base res | Kills in the 15 s before a base res against the 15 s after, held alike (his "timing" a player); why some teams caught at their base res die and others do not; a team dying before time on purpose, now that energy is read | K2, K14; R-610 |
+| 25 | A pit knight against a death | **His.** What the price says a pit knight is worth beside a death; and pit NPCs taken against the players needed at 28:00 | W12, R-144; W4 |
+| 26 | After a wipe | **His.** A two-monk spike build presses death penalty and not NPCs; what a team stacking death penalty against a spike build should do; how rarely a team rushes their base to spike players as they are resed (a count) | B23, D5, Q15, D6 |
+| 27 | H3b | **His.** A snared player at low health under heavy hexes dies with no spike (count first) | set 1, situation 3 |
+| 28 | H6, two cuts | "Their monks pressed" as all of them low or one of them; the edges with their monks not pressed | Fable Analysis 13 |
 
-## 3. Kinds of moment with no tested call (situations to be drawn; R-1041)
-| moment | swing points a match with nothing tested | what exists |
+## 3. Queued behind those, by kind of moment (nothing tested yet; each needs a count first)
+| moment | swing points a match with nothing tested | what is queued |
 |---|---|---|
-| numbers at the main fight | 13.4 | set 2 |
-| our own split | 10.0 | set 3 (above) |
-| the flag game otherwise | 4.7 | the flag proposal's calls (below) |
-| a team pinned | 3.0 | H4 (leans), H28 not run |
-| their boost coming | 2.7 | H19, H21 filed; H26 not run |
-| the opening | 2.6 | H3 too few; H5 on death penalty; H15, H17 not run |
-| the base res | 2.3 | H18, H22 too few for good; H33 on resing |
-| the Lord | 1.5 | held (below) |
+| numbers at the main fight | 13.4 | set 2. How long a numbers edge will last (not readable as asked: a permanent answer is owed to him). One up from a single kill: finish, then run. Down one because our runner is away: stay or fall back to the footmen. A lone player on his way back: wait or fight as seven. One dead with the base res 20 s off: fall back toward it or fight on. Two or more down and not held in base: run or not. A divided team that loses two monks: regroup or stay apart. The only player with a res dies; whether the res holder could reach the body. A res that gets off and a death inside 12 s. A player lost for good deep in their base. Coming out of our own res together or one at a time. **His:** a 5v3 that fails (low damage against healing, shut down, bursts not together, nobody commits, the three kite into their pit); damage lost to interrupts, knockdowns, Blind, Weakness, kiting and peeling |
+| our own split | 10.0 | set 3. **His:** a quick collapse that fails to kill costs twice; a Mes/A and a frontliner collapsing on a lone ranger; the 8 monk and two damage against ranger and hammer; a defender holding one against one who runs his flag partway (S27); an 8v8 build ignoring a three-man split with a snarer shadowing it (S41). Also: a full collapse on a bigger split; the main team pushing a split out and taking a flag on the way back; up or down at main with their split in our base; the runner dropping the flag to answer; chasing a split that is leaving; what became of the split in H4b; H7 with a wipe as the result; H24's late joiners |
+| the flag game otherwise | 4.7 | the flag decisions (held, section 4). Not held: the runner dies carrying and the team runs again; against a boosted team, run or fight; holding the stand level or ahead, hold or send; the runner's own defence under a push; control on a runner by where it lands (R-288); "we are boosting, so we can die for NPCs" (K18). **His** flag lines: a backup flag (F2); the backside falls back once the runner caps alone (F7); the rest plays safe while the runner is out (F11); an extra damage sent back to help the run (F12); losing the stand just before a boost (F26) |
+| a team pinned | 2.7 | H4 (leans); H28 and the break out (section 2) |
+| their boost coming | 2.7 | H19, H21 filed; H26; **his:** a spike build is locked out by their boost more than a pressure build |
+| the opening | 2.6 | H3 too few; H5; H15, H17 and the opening rows (section 2) |
+| the base res | 2.3 | H18, H22 too few for good; H33; kills around the res (section 2) |
+| the Lord and the pit | 1.5 | held (section 4). Not held, **his:** winning on Lord damage at 28:00 while dying to a spike build (B6); a balanced build that reaches 26:00 without losses against a two-monk hex build (L1); knights first, and a full pit is harder for monks (P9); two monks on the push side against a full pit (P10) |
+| a push on a flagger | 0.7 | H9, H32 filed; section 2, row 14; when to send help (Q7); help sent before or after the push began |
+| execution, beside H40 | | **His** marks: attacking into Empathy, taking Bull's Strike, hit while moving; Cracked Armor on the target first; a benchmark for a good 7 monk's Infuse Health. His monk and mesmer lines M3 to M18 (the peel; Aura of Stability on a monk being knocked down; pre-kiting; defensive interrupts on Shatter Enchantment and energy denial; the shield set against denial; spacing from their ranger and mesmer; the 8 monk on Draw Conditions as lone healer). The whys marked "No" in `docs/EXECUTION.md` (in reach of their NPCs; the victim's own escape unused; fell back too late; Backfire on a monk; a prot too early; both monks on one player; prots on players nobody attacked; switched targets too early; the target not snared; a kill undone by a quick res) |
+| builds | | **His:** how hard each matchup is must come from data (J10); matchup skills (Infuse against a spike, Purge against hexes, two Auras against two hammers: B2); spike and 8v8 builds want the 8v8 (B4); against Word of Censure split hard or survive the first spikes (B5); a spike build's first-minute spikes; spike answers carried only by the 8 monk while he is on a split (B21) |
+| Claude's lines on the tactics page | | Not his. Tested only where a hypothesis of his or a situation touches one: K9, K10, S10 to S13, S17, S37, J4, F13, F29 to F32, W9, P5, P8, L4, L8, L12, O2 |
 
 ## 4. Held, with what releases each
 | test | held by |
 |---|---|
-| The flag decisions (the flag's standings; a decision as an act or a pass; first runner; no flag sent while their boosts land; a held team's flag) | R-1019; the proposal waits; five are put to him as blind situations |
-| The push on the Lord before 28:00; a Lord attacked with no play holding it; both teams in each other's bases | R-1030; his answers to Fable Analysis's proposal |
+| The flag decisions (the flag's standings; a decision as an act or a pass; first runner; no flag sent while their boosts land; a held team's flag; what their boost would be worth; breaking from an even 8v8 to run) | R-1019; the proposal waits; five are put to him as blind situations. With it: the flag reading's owed checks (Book v Apes 10:11 and 7:58; the 33 stopped boosts with nobody on the flag; the held flag cards at 30 cases a side) |
+| The push on the Lord before 28:00; a Lord attacked with no play holding it; both teams in each other's bases; the Lord proposal's row faults | R-1030; his answers to Fable Analysis's proposal; the resign count first |
 | H30, H19, H21, H1, H4, H5, H6b, H9 as engine readings | the round after the first readings (each needs a spot the records do not mark) |
 | H6b and H19's energy rows on the reliable reading; the yardstick's second version on R-1044's figure | only if a reading comes to need them |
-| The proving trial of the price's jobs 1 and 2 | R-1031 |
+| The proving trial of the price's jobs 1 and 2; the ledger's twenty random swings and the ten largest "flag and morale with no play" swings, read before the ledger's figure is used | R-1031 |
+| For the next fit of the price: a monk lost with no res ready; a death with the base res 20 s or less away; a second death of the same player; an undefended split; a runner on his way home; "this Lord dies before help comes" | the next fit of record |
+| R-1012's three triggers for the late step at a base res | his marking, a new fit, or the Lord push built |
+| Whether the opening tells his three flag decisions | Reading's step 9 |
+| The grid's rows not read (`docs/PLAN.md`, 12): the opening errands with the vine seed and the obelisk, NPCs balled, healing NPCs, the setups of a spike's skills, a play's figures, the way the flag is run, how fast NPCs fell, when a split left, a dropped flag, the game plan | their round or step |
+| The last minutes' view (R-975, R-977) | not set |
 
-## 4b. Data checks when new matches come (his word, 5 December)
+## 4b. Data checks and reads owed (not GvG calls)
 | check | what it asks | when |
 |---|---|---|
-| Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? (December's rotation has Warriors' Isle) | When the December matches on Warriors' Isle are fetched |
-| A Lord kill with no damage is a resign | His reading: a Lord killed with no damage recorded is a resign; then every player of the losing team and the Lord die at the same second, as at the 28-minute end for the losing team. Check that this is what the records show, and tell resigns apart from Lord pushes everywhere the Lord's death is read | Now, on stored matches, and on each fetch |
+| Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
+| A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch | Now |
+| Coverage counted again | After each batch of results (R-1041): next after job 1, job 2 and H40 | each batch |
+| The findings page | Each finding marked held, faded or turned; finding 6 split by whether the runner set off within 30 s | each batch that adds matches |
+| Whether the faults explain the gap to the usual result, for each kind of moment | Answered for deaths only (R-947) | with each family's readings |
+| Every checkpoint's count of the seconds in each kind of play and in none | R-913, R-919 | each checkpoint |
 
 ## 5. Too few, for good (a permanent answer, not a queue item)
-H8 in his picture; H18; H22 as a comparison; H12 on heavier death penalty; H3.
+H8 in his picture; H18; H22 as a comparison; H12 on heavier death penalty; H3; H9 by a snare carried (nearly
+every group has one); a runner killed before he picks up his flag (not readable; owed to him as a permanent
+limit, not yet told).
+
+## 5b. Too few for now (run again when matches are added)
+H24, the 8 monk alone against three, and one defender who is not a monk; H21's kills from keeping the runner
+in; H19 for a losing team low on energy; H31 when the team is down; H7, three or more down and going home
+for the flag; H12 in close games only; H34 with six alive; H29's thin side; H10's 8 monk row by our own
+monks' energy.
+
+## 6. Cuts left on filed tests (small; taken when that test is next opened)
+H29: whether the fight let the runner go. H30: whether the player kept home went to the NPCs. H33: where
+the res holder stood; the 40 to 60 s band. H34: kills inside one match; a push told by position. H35: the
+second at which a save became open.
+
+## 7. His lines and marks that run against a filed result (kept; each is put to him only with the test that explains it)
+- Set 1, situation 8 (no rush to run again just after our cap) against H29 (run again: holds).
+- His note on two knights killed with 19 s to the base res against H34 (almost nothing reached under 30 s).
+- O1 (a lone player dies) against H38b (the death that starts a fall is on a lone player half as often).
+- F29 (boosts are the scoreboard) against H38 (the flag alone loses almost no level game; that share is under-read).
+
+## 8. Still open with him (asked when the test that needs each is next)
+Three readings of his marks on set 1; whose a kill is when a decision set the terms; what a lone player
+between fights usually is. Never written: H20, H23.
