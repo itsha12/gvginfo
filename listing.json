@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-03T21:26:15.244Z",
+ "updated": "2026-12-05T14:53:29.165Z",
  "matches": [
   {
-   "id": "bcb93b5f-e69a-56ac-a621-c4bf27eb951e",
-   "date": "2026-12-03",
+   "id": "2d9bd55b-c6dc-567e-ab63-5efcaafc4ec4",
+   "date": "2026-12-05",
    "map": "Warrior's Isle",
    "teams": [
-    "HC",
-    "Team"
+    "DUM",
+    "meow"
    ],
    "winner": 1,
    "occasion": "automated",
@@ -47,6 +47,17 @@
     "tournament_occasion",
     "observed_match_clock"
    ]
+  },
+  {
+   "id": "bcb93b5f-e69a-56ac-a621-c4bf27eb951e",
+   "date": "2026-12-03",
+   "map": "Warrior's Isle",
+   "teams": [
+    "HC",
+    "Team"
+   ],
+   "winner": 1,
+   "occasion": "automated"
   },
   {
    "id": "303a0cd0-3688-5ecf-aff0-d37e6a182655",
@@ -332,6 +343,17 @@
     "EDGE"
    ],
    "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "a117c927-1c83-5e27-a416-55ac44d6a3a6",
+   "date": "2026-11-29",
+   "map": "Imperial Isle",
+   "teams": [
+    "RV",
+    "True"
+   ],
+   "winner": 2,
    "occasion": "automated"
   },
   {
@@ -1399,6 +1421,17 @@
     "RV"
    ],
    "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "e0552e2c-f52a-53cc-ab68-347cf9780136",
+   "date": "2026-11-19",
+   "map": "Corrupted Isle",
+   "teams": [
+    "chic",
+    "OG"
+   ],
+   "winner": 2,
    "occasion": "automated"
   },
   {
@@ -4400,39 +4433,6 @@
    "teams": [
     "Book",
     "Team"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "d94f50d4-6e95-5d74-abe4-b4532ba504ea",
-   "date": "2026-10-21",
-   "map": "Uncharted Isle",
-   "teams": [
-    "hold",
-    "mddl"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "fb9ee671-d715-53e9-a163-5821ebbaedc2",
-   "date": "2026-10-21",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Team",
-    "Crew"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "a491d469-6397-5630-ae5f-c781f6a04caa",
-   "date": "2026-10-21",
-   "map": "Isle of Meditation",
-   "teams": [
-    "hold",
-    "cope"
    ],
    "winner": 2,
    "occasion": "automated"
