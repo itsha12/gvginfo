@@ -23,7 +23,8 @@ the situations is not marked yet.
 ## 1. Running now
 | test | what it asks, in GvG terms | source |
 |---|---|---|
-| The round of first readings | The engine finds eight tested spots itself on every match, checked row by row against the builders' tests (`round-first-readings`); reading 8 is the spot after their cap (H31) | R-1038; H38; coverage-1; his point 4 |
+| The round's last batch | The very-low energy figure rebuilt forward from a reliable reading, with H43's two re-cuts (H43b); the spare flag at every stand loss (F2); out of his monks' reach counted narrower (H47b) with offence hindered counted on time (H48). Read as one batch; **the round ends with its digest** | his words, 5 December |
+| His marks on set 2 | Nothing in section 2 below is started until he has marked set 2 (`#/situations/set-2`). Then row 7, then the next engine round's list (`DIRECTION.md`, "What waits": the three items he named) put to him once | his word, 5 December |
 
 ## 2. Next, in order
 | # | test | what it asks | source |
@@ -77,7 +78,7 @@ the situations is not marked yet.
 |---|---|
 | The flag decisions (the flag's standings; a decision as an act or a pass; first runner; no flag sent while their boosts land; a held team's flag; what their boost would be worth; breaking from an even 8v8 to run) | R-1019; the proposal waits; five are put to him as blind situations. With it: the flag reading's owed checks (Book v Apes 10:11 and 7:58; the 33 stopped boosts with nobody on the flag; the held flag cards at 30 cases a side) |
 | The push on the Lord before 28:00; a Lord attacked with no play holding it; both teams in each other's bases; the Lord proposal's row faults | R-1030; his answers to Fable Analysis's proposal; the resign count first |
-| H30, H19, H21, H1, H4, H5, H6b, H9 as engine readings | the round after the first readings (each needs a spot the records do not mark) |
+| H30, H19, H21, H4, H5, H6b, H9 as engine readings (H1 is on the next engine round's list, named by him) | the round after the first readings (each needs a spot the records do not mark) |
 | H6b and H19's energy rows on the reliable reading; the yardstick's second version on R-1044's figure | only if a reading comes to need them |
 | The proving trial of the price's jobs 1 and 2; the ledger's twenty random swings and the ten largest "flag and morale with no play" swings, read before the ledger's figure is used | R-1031 |
 | For the next fit of the price: a monk lost with no res ready; a death with the base res 20 s or less away; a second death of the same player; an undefended split; a runner on his way home; "this Lord dies before help comes"; the certain boost read through pairs whose Lord half is blank | the next fit of record |

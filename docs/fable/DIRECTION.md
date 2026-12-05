@@ -38,6 +38,11 @@ call was the better one is found by the hypotheses (R-1038, below).
   word or a definition.
 - Questions on how a report line reads, or which figure it shows, are not put to him until the report's final
   form (R-1046). They are kept in "What waits".
+- This round ends at the three tests running on 5 December (the very-low energy check with H43's re-cuts; the
+  spare flag at a stand loss; H47b with H48), read as one batch. After that digest nothing new is started (no test,
+  no set 3, no specification, no run) until he has marked set 2 (`#/situations/set-2`; his word, 5 December: "After
+  this round, I think I should mark set 2 before we carry on"). Then: his marks read, their hypotheses tested, and
+  the next engine round's whole list put to him once.
 
 ## How the better call is found (R-1038, R-1032)
 - **What was tried and is closed.** Setting teams who made one call beside teams who made the other in like spots does
@@ -266,10 +271,50 @@ call was the better one is found by the hypotheses (R-1038, below).
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
 - **For the next engine round, from the tests read on 5 December:** the prot by name and Infuse Health on every
   kill attempt, with each one's measured worth (`h35-2.md`); what H40 finds; a team in their base at their base res,
-  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans' until the line-up cut; on a res cast, whether it finished, was interrupted or was cancelled, the Aegis on the player resing (up at the cast's start or landed in its first second), whether the team's Aegis carrier was alive, in range and had it ready when a cast went without it, their ready interrupts in reach that can stop that res skill, the cancelled casts before it and whether each drew an interrupt, with H46's measured sizes beside them (`hypotheses-7.md`; his word, 5 December: "make sure that's in the engine"); on a level fight's windows, each team's damage dealers in range and the ratio met beside the attempts begun; on a kill attempt, the attackers free and in range at the first hit and the build's label; H1's reading counts a run only with the stand not the running team's (a pickup with the stand ours is a flag made ready); on the defending team at every second, a player at -16% death penalty or worse in their damage dealers' reach and whether he is the nearest to them (out of his monks' reach stays a fact on the kill attempt only, until H47b), and each backline monk's energy band (his bands: 12 or under very low, 13 to 28 low, 29 to 38, 39 and over).
-- **The next fit of the price (R-1049):** once, not now: after the next engine round and with the next
-  batch of matches, at his word; given as inputs what the engine by then reads (a res ready, a resign's mark, the
-  Lord push if built). After it, only what is read off the win chance is run again (the falls, a monk's death by
+  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans' until the line-up cut; on a res cast, whether it finished, was interrupted or was cancelled, the Aegis on the player resing (up at the cast's start or landed in its first second), whether the team's Aegis carrier was alive, in range and had it ready when a cast went without it, their ready interrupts in reach that can stop that res skill, the cancelled casts before it and whether each drew an interrupt, with H46's measured sizes beside them (`hypotheses-7.md`; his word, 5 December: "make sure that's in the engine"); on a level fight's windows, each team's damage dealers in range and the ratio met beside the attempts begun; on a kill attempt, the big hits inside 0.5 s and the build's label (named item 1 below); H1's reading and the flag made ready (named item 2 below); on the defending team at every second, a player at -16% death penalty or worse in their damage dealers' reach and whether he is the nearest to them (out of his monks' reach stays a fact on the kill attempt only, until H47b); monk energy in his bands on both teams (named item 3 below).
+- **Named by him for the next engine round (5 December: "make sure Fable has these in the engine somewhere"),** each a
+  stored fact with its tested size, no play, card or wording, each tested by giving back its builder's pool row by row:
+  1. **Spike builds that actually spike** (H45, `hypotheses-9.md`; H40, `h40-1.md`). On every kill attempt: the big
+     hits inside 0.5 s, the share of health gone by then, the attackers free and in range at the first hit, the
+     attacking build's label. For each team in each match: its attempts, and those with two and with three hits
+     together, as counts beside the label (a guild's share is read across matches, never from one match). Sizes: three
+     together kills 32% against 12%; a spike label lands three together on 15.3% of attempts against 1.7% (+13.3 held;
+     Word of Censure spike 25%, Invoke Lightning spike 17%, paragon spike 8%, balance 1.7%); guilds inside the spike
+     builds spread 12.7 points against 3.4 to 5.7 by chance (22 to 29% for one guild, 0 to 1% for others); four or more
+     attackers free and in range against two or fewer +12, with the build held +5 (leans, level) to +10 (holds, wide).
+     Pools: 1,625 level attempts, 4,821 wide.
+  2. **The 8 monk's run and the flag made ready** (H1, `hypotheses-1.md`; `h1-flag-by-stand.md`; the spare-flag test
+     of 5 December when filed). At H1's spot (two or more of their damage dealers dead, R-1036, R-1037): who took the
+     flag, who held the stand at the pickup, every direct result in 90 s. A run counts only with the stand not the
+     running team's; a pickup with the stand ours is a flag made ready, stored with who and where it was put down or
+     carried, by the stand (his back-up flag) kept apart from at home (base, backside, own pit). At every stand loss:
+     where the losing team's spare flag was (by the stand, in hand, at home, none) and the seconds to its flag in
+     again. Sizes: the stand not ours, the 8 monk's flag in 91% against a damage dealer's 92% (57 and 145 runs), with
+     about 1.1 more kills in 90 s (2.77 against 1.63); 36% of the 8 monk's runs begin with the stand ours against 25%;
+     by the stand 5 runs of 283, at home 23; a flag lying by the stand at the loss, in again within 30 s 57% against
+     29%, the middle time 9 s against 48 s (28 losses, too few; the spare-flag test's figure replaces it).
+  3. **Monk energy in his bands, both teams, every second** (H43, `hypotheses-8.md`; H47, `hypotheses-10.md`; H6;
+     H44). Each backline monk's figure (R-1044), its band (12 or under very low; 13 to 28 low; 29 to 38; 39 and over),
+     whether the reading is reliable (just after his own cast), the lower monk's band and the monks alive; the
+     defending team's bands on every kill attempt and death; for each team in each match the seconds in each band,
+     apart while level with eight alive. Sizes: minutes with an own death 22, 28, 35, 45% by the lower monk's band
+     (holds at every step, all of it deaths with no fast spike); by the second inside one team and match 1.6, 2.4 and
+     4.3 times the deaths; as a habit while level +0.08 deaths a minute at 28 or under; one monk very low beside a
+     full one a third of two low together; a second death inside 60 s after a kill on eight in 58 to 66%, more at 28
+     or under; their monks low, +0.31 kills in 60 s on a numbers edge. The 12-or-under band is unverified until the
+     very-low check is filed.
+  The same round gives every pair the win model can pick a part of the price by rule (below), proven in its trial.
+- **The next fit of the price (R-1049):** once, not now. Suggested to him (5 December, at his asking): it is the
+  Train batch at the next engine round's checkpoint, after that round's trial has passed on batch 18 with the price
+  unchanged, taking in the matches played since 1 December in the same run, at his word. Given as inputs what the
+  engine by then reads (a res ready, a resign's mark, monk energy in his bands in place of the model's own low
+  cut-off if it tests better, the Lord push if built). Suggested: it does not wait for the push on the Lord
+  (R-1030); that question is put to him when the fit is due. Before it: `model.price_parts` gives every pair the
+  screen can pick a part by rule (listed pairs keep theirs; a pair of a game input with the minute, a hall input or
+  the strength gap goes to the game input's part; otherwise a pair with a Lord input goes to the Lord; otherwise to
+  the part of its first input in the order flag, kills, fight, NPCs, where), a single term in no part still
+  failing loudly (R-460); built in the next engine round and proven in its trial (the parts add up to the price at
+  every reading). After the fit, only what is read off the win chance is run again (the falls, a monk's death by
   time down, the bands in the balance, coverage in swing points, the ledger).
 - **From the hypotheses, for the next fit of record,** each judged by the ruler: a monk lost with no res ready (a team
   then does about 3 points worse than the price says); a death with the base res 20 s or less away for a player who

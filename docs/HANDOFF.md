@@ -8,11 +8,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **5 December: the engine-only round is approved and running** (branch `round-first-readings`, eight readings from
-  his tested hypotheses, engine measurements only; no sentences or report work until he says). His word is given (5 December)
-  for the full run on GitHub (trial, then Train batch, no new matches taken in) once all eight readings pass their
-  checks; a failed check or trial comes back to him. **Set 2 of the situations** is live at
-  `#/situations/set-2`, waiting for his marks. The test queue is `docs/fable/TEST-QUEUE.md`.
+- **Set 2 of the situations** (`#/situations/set-2`, numbers down from deaths) is his next act: this round ends at
+  the digest of the three tests now running (the very-low energy check with H43's re-cuts; the spare flag at a stand
+  loss; H47b with H48), and nothing new is started until he has marked it (his word, 5 December). The engine round of
+  first readings is merged (9e0ee9c8); its checkpoint closed on the trial's reports, with no second Train batch
+  (97142cbb, R-1049). The test queue is `docs/fable/TEST-QUEUE.md`.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -35,7 +35,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Answered 5 December: R-1044 to R-1048** (energy with his single high set; gains and costs ticked; usual deaths
   for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested). R-1049: the price
   is next fitted once, not now, after the next engine round with the next matches, at his word. On the fit's list:
-  `model.price_parts`' fixed list needs a part for every pair the screen can pick, its owner by meaning set by Fable Analysis.
+  `model.price_parts`' fixed list needs a part for every pair the screen can pick, its owner by meaning set by Fable Analysis. Suggested by Fable Analysis 19: the fit is the Train batch at the next engine round's checkpoint, after its trial, with the matches since 1 December, at his word; whether it waits for the push on the Lord is asked when it is due.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
@@ -67,6 +67,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    big hits in 0.5 s and health gone, out of his monks' reach, monks under the energy figure, a second attempt in 5 s.
 
 ## Decided by Claude this round (his to overrule)
+- The price's parts for pairs are given by a rule, not a fixed list (DIRECTION, "The next fit of the price"). A flag made ready is stored by place (by the stand, at home), so no ruling on a flag kept at home is needed. "Actually spikes" is kept as counts of attempts a team a match (Fable Analysis 19).
 - Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each
   step's "Decided by Claude" in notes 44 and 22; the price's choices in notes 45.
