@@ -91,6 +91,7 @@ the situations is not marked yet.
 ## 4b. Data checks and reads owed (not GvG calls)
 | check | what it asks | when |
 |---|---|---|
+| H6 with monks under denial left out | The kit's script divided the denial seconds twice; run that cut again (`c7_h6r.py`) | now, small |
 | Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
 | A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch. No question to him on resigns (his word: they come from a team losing heavily; nothing is built on them but the guard that a resign is never read as a Lord kill). | Now |
 | Deaths with no damage recorded | 723 of 16,876, not at a match's end: what they are | now, small |

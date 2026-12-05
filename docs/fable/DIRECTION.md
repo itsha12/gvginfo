@@ -285,8 +285,8 @@ call was the better one is found by the hypotheses (R-1038, below).
 - **Monk energy against the raw record: checked** (`docs/opus/energy-check-1.md`). gvg.report's estimate is close
   while one weapon set is held; it reads too low after a monk has not cast for 8 s and around set changes, and too
   high under energy denial. A fresh reading is reliable, a pressed one is the weak side: H6 (their monks pressed)
-  holds on the reliable readings too (+0.31 kills in 60 s, energy read just after the monk's own cast, and with
-  monks under denial left out); H6b and H19's energy rows were not re-cut and are indicative. Deaths against the
+  holds on the reliable readings too (+0.31 kills in 60 s, energy read just after the monk's own cast; the cut
+  with monks under denial left out had a fault in its script and is owed again); H6b and H19's energy rows were not re-cut and are indicative. Deaths against the
   raw record: checked, all real; the second a dead player stood again was wrong in about 14% and is mended
   (c4_up_out).
 - **Monk energy is one figure, the total counting a single high set (R-1044).** The yardstick's second version
