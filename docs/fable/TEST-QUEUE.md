@@ -29,12 +29,9 @@ the situations is not marked yet.
 | # | test | what it asks | source |
 |---|---|---|---|
 | 1 | H40 | How the one or two deaths that lose a level game are got: kill attempts on a full team in a level fight, killed against survived, by how much of their backline was shut down at the hit (knocked down, Dazed, interrupted, hexed, low on energy), a prot stripped, the damage landing inside half a second, the target's place and death penalty, a second attempt. With it, from his execution marks: interrupts kept for the spike skill or spent early; area damage just before the burst; Deep Wound left on; the bursts no save can catch | his point 8; H38, H38b; M1, K12, K13, X1 to X3; key (execution marks) |
-| 2 | Who is expected to kill, by the ratio | **His.** The damage dealers on one side against the backline monks on the other, at the main fight and at a split: which group gets the kill, and whether a team whose main fight has the better ratio (their monks drawn to our split) does kill | key (six marks); J12; S22, S23 |
-| 3 | H2 on the same damage | A check on H2 before reading 4 is relied on: a kill attempt is told by the share of health gone, which a player on death penalty reaches on less damage. H2 again with attempts told by the damage itself. He thinks this was already tested: checked first; hypotheses-1 lists it as not checked. | Fable Analysis 12's doubt; hypotheses-1 |
 | 3b | H1's flag result by the stand | **His.** With two of their damage dead and the 8 monk sent to run: did our team already hold the stand? Then the 8 monk was bringing a back-up flag and leaving it by the stand, a correct play, and 'his flag got in less often' counted it as a failed cap. H1's flag result again with those cases apart (the stand's holder at the run; the flag left inside the stand's range) | his word, 5 December; hypotheses-1 |
 | 4 | When a split is answered | **His.** An answer within about 15 s against one at 60 s; and when the collapse comes. NPCs lost, the split's players dead, deaths at the main fight | S18; J7 |
 | 5 | The collapser killed on his way | **His.** A split that kills the player coming to collapse before he joins: how often, and what it gains | key (his ask to measure it) |
-| 6 | A res on a prot monk | **His.** A prot monk is harder to res than another monk because no Aegis covers the res: how often a res on him gets off against a res on the other monk and on any other player, held alike on attackers near and ready interrupts. (Joins H11.) | his words, 2 and 5 December |
 | 7 | Set 2's hypotheses | The minute after a first death at the main fight: what he does by who died, whether he falls back and what he says it gains, a flag in hand when down | his marks on set 2, when saved (R-1047) |
 | 8 | Set 3 of the situations | Our own split: when to send one, what the main team does while it is out (coverage's second hole: 10 points a match). To carry: split from the gates or all eight to the stand; a split held by monks staying or leaving by its monks' energy; split hard with the 8 monk against a build that out-damages us | coverage-1; R-1041; S6 |
 | 9 | Who is sent to run | **His.** The usual flagger, or another player when the flagger is on heavy death penalty: the flag in, the runner dead, and the cost at the fight. With H5's loose end: a boosted runner's flag gets in a little less often | his words, 4 December; hypotheses-1 |
@@ -46,7 +43,7 @@ the situations is not marked yet.
 | 15 | The 8 monk against another lone holder, in one line-up | The main team's kills and deaths when the same guild's same line-up held a lone attacker both ways | job 1 (c); S20 |
 | 16 | H13 | The monk as the target when their backline is dry and they are deep in our ground (with: one backline monk alive) | set 1, situation 5 |
 | 17 | H14 | A target out of his monks' reach dies more often (built inside H40) | set 1, situation 3 |
-| 18 | H11 | A res gets off more often with Aegis on the player resing, and against fewer ready interrupts on the other team. *Both halves read with H42 (`hypotheses-6.md`): an Aegis already on the player resing, +27 points; the ready interrupts as a count* | set 1, situation 8 |
+| 18 | H11, what is left | The res by where the dead player lies and by the res skill (Death Pact Signet against the others); the Aegis on the player resing and the ready interrupts are read (H42, `hypotheses-6.md`) | set 1, situation 8 |
 | 19 | H10 | Two of their damage dealers dead: stay about 45 s, then run on a damage dealer. Cut also by our own monks' energy and by their ready res | set 1, situations 1 and 8 |
 | 20 | H16 | A snare on our side stops their flags; and his other result: with a snare it matters less to be up on flags | set 1, situations 1 and 9 |
 | 21 | H15, H17 | The opening: a flag held at the stand costs more on an attacker than a caster; cap second and send a player back at once. With: on a split map, the free player kept free and not given the first flag; who caps first by the teams' strength; how often the player waiting back splits and does not run | set 1, situations 2 and 9; F44, F46 |
@@ -108,7 +105,7 @@ limit, not yet told).
 H24, the 8 monk alone against three, and one defender who is not a monk; H21's kills from keeping the runner
 in; H19 for a losing team low on energy; H31 when the team is down; H7, three or more down and going home
 for the flag; H12 in close games only; H34 with six alive; H29's thin side; H10's 8 monk row by our own
-monks' energy.
+monks' energy; the ratio at seven against seven by who is dead.
 
 ## 6. Cuts left on filed tests (small; taken when that test is next opened)
 H29: whether the fight let the runner go. H30: whether the player kept home went to the NPCs. H33: where
