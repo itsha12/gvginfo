@@ -2,6 +2,10 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-05 (Opus builder: his answers of 5 December filed, documents only)
+- R-1044 energy counted with his single high set, one total; R-1045 situations tick gains and costs, hypotheses verdict each; R-1046 usual deaths for any team, report-form questions wait for the final form; R-1047 set 2 leads with numbers down from deaths, Lord situations later, tactics lines sorted by moment; R-1048 H18 to H25 then H29 to H34 tested.
+- DEFINITIONS (Energy; Similar cases), HANDOFF (answered line, next ruling R-1049).
+
 ## 2026-12-04, late night (Opus builder: Fable Analysis 12's questions answered, documents only)
 - R-1041: Fable Analysis 12's four plan changes (count decisions spoken to after each batch; situations at the commonest moments; the usual-deaths yardstick next; one H1 moment in final form). R-1042: a call judged in a tilted game, in points. R-1043: execution lacking = deaths against the usual on those terms.
 - R-1036 noted: reach H1 only, R-457 and R-699 stand. His spike answer is no ruling (Fable Analysis 12 makes it a hypothesis).

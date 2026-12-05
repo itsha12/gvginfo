@@ -600,6 +600,9 @@ energy, degen, execution; the last section says where every ruling no other page
   situations aim at the commonest moments (R-1041). A call is judged also when the game is already tilted, its worth
   given in points as it was (R-1042). "The execution was lacking" is the team's deaths against what teams on those
   terms usually take, the usual-deaths yardstick (R-1043, R-1041).
+  Usual deaths are usual for any team on those terms (R-1046). A situation asks what his choice is expected to gain
+  and give up, from a tick list (kills, own deaths, our flag in, their flag or boost stopped, their NPCs, our NPCs
+  kept, death penalty on them); each hypothesis names each choice's gains and costs, a verdict on each (R-1045).
   Made shorter by his 13 points (R-982, amending R-954's form): the opening is the chance at 0:00 and 1:00 only, and "what stood after" is gone; no flag situation on a split decision; the base res timing only on held in base, numbers, a death and the base res; the best alternative only; the Decision then the answer as the first two rows, both bold; a split in the order decision, the split, win chance, pit, morale, main fight; the trade folded into the result, saying which part is on the split and which elsewhere; deaths in a window folded, the counts in the title ("Deaths in this window: One 1, Crew 2"); "reaches at X"; "Mes/A is defended by Crew's Ritualist."; "Crew flagging on Mes/A"; less repetition; more colons ("Deaths: One 15, Crew 0").
 - Like spots: weights measured for each kind of decision (snares matter for the answer to a run, little for push or
   backup flag after a wipe) and a limit on how far a like case may be, "no like spots" said beyond it; both checked
@@ -667,6 +670,8 @@ energy, degen, execution; the last section says where every ruling no other page
 - A call is judged only against like spots (R-556): a team's call follows the spot it is in.
 
 ## Energy (R-664 to R-689; built in the order of R-689, the reading first)
+- In the situations and the hypotheses, a monk's energy is counted with his single high set and given as one total
+  figure (R-1044).
 - The engine reads gvg.report's energy estimate, the least and the most energy a player can have every two seconds,
   from the file beside each replay (R-664). It is an estimate with bounds, and every reading from it says so.
 - Whose energy: the monks' first; the midline's too, which for energy is the Ritualist, the Mesmer, the
