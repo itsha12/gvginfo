@@ -199,6 +199,8 @@ at each 5 s reading.
 - Dz go from 8 alive to 2 between 4:25 and 4:55, walking fast toward their own Lord (from about 8,300 to 2,500 away) with Men following.
 - This is a slide and a run home, then the resign.
 
+The same kind of step over all 1,007 matches is counted in `docs/opus/price-steps-1.md`.
+
 **For the Reading lane's list (not a verdict):**
 - whether the certain-boost term's pairs with blank Lord terms should be able to move a level game by 48 points in one 5 s step;
 - whether the price should read "a team that has stopped playing".
