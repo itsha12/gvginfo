@@ -2,20 +2,18 @@
 
 ## What is true today
 
-- **H19, their boost 30 s off and no run of ours (stay in the fight, or fall back): staying holds for a team not losing.**
-  - Staying gains what it claims: about half a kill more in 90 s (+0.53), with fewer own NPCs lost (-0.54).
-  - Falling back is claimed to cost nothing and to save players. It is not shown to save anybody over three minutes: in 180 s
-    there is no difference in wipes, deaths or who has more players alive. It costs about one own NPC more in 180 s (+0.94).
-  - His second half (a team losing the fight may as well fall back) is not shown: for a losing team, falling back is not shown
-    to save anybody over three minutes and costs about one NPC more (+1.3).
-  - The first reading's extra deaths after falling back are deaths taken sooner, not more deaths. "Falling back costs deaths"
-    is withdrawn; what stands is "falling back is not shown to save any, and costs NPCs".
-- **H21, keep the runner in for a kill and send him at the last second a run still fits: his line holds on the cost.**
-  - Read with each runner's own time to the cap, a run sent in the last 10 s that still fits stops their boost about as often as
-    one sent a minute early (their boost lands 21% against 13%; held alike, nothing clear).
-  - The kill gained by keeping him in leans, too few: 0.57 against 0.32 kills raw, not clear held alike, 42 cases.
-  - The margin is thin: ten seconds past the last second, their boost lands 27 points more often and our flag is in 44 points
-    less often. Never sending costs +0.6 own deaths.
+- **H19, their boost 30 s off and no run of ours (stay in the fight, or fall back).**
+  - Staying in the fight holds for a team not losing: about half a kill more in 90 s.
+  - Falling back is not shown to save anybody: over 180 s there is no difference in wipes, deaths or players alive, for a losing
+    team too. Its deaths come sooner (three or more in 90 s, +18 points), and it costs about one own NPC more.
+  - His line that a losing team may as well fall back: on players, no difference over three minutes; on NPCs, it costs.
+- **H21, keep the runner in for a kill and send him at the last second a run still fits.**
+  - His line holds on the cost: a run sent in the last 10 s that still fits stops their boost as often as one sent a minute
+    early.
+  - The kill gain leans and is too few to say (42 cases; 0.57 against 0.32 raw, not clear held alike).
+  - The margin is thin: up to 10 s past the last second their boost lands 27 points more often and our flag is in 44 points less
+    often. Never sending goes with 0.6 more own deaths.
+  - The first reading's cost came from runs that left too late for their runner: it took one run time for the whole team.
 - **H25, a lone attacker in our base (collapse on him if we have a snare, hold one against one if not): holds, both halves.**
   With a snare the collapse kills him three times as often (30% against 10%) and loses no more pit NPCs. Without one it seldom
   kills (19% against 12%) and loses a quarter of a pit NPC more.
@@ -66,8 +64,10 @@ in the fight than falling back; a team losing the fight may as well fall back. H
 a numbers edge at the main fight, and who is winning the fight.
 
 **Verdict.**
-- Staying holds for a team not losing: about half a kill more, fewer own NPCs lost.
-- For a losing team, falling back is not shown to save anybody over three minutes and costs about one NPC.
+- Staying in the fight holds for a team not losing: about half a kill more in 90 s.
+- Falling back is not shown to save anybody: over 180 s no difference in wipes, deaths or players alive, for a losing team too.
+  Its deaths come sooner, and it costs about one own NPC more.
+- His line that a losing team may as well fall back: on players, no difference over three minutes; on NPCs, it costs.
 
 **Count.** The engine's own flag decision "their boost is 30 s away; they hold the stand" (30 s before their boost, the engine's
 decision point, not 60 s), with no runner of ours in the call, nobody of ours carrying, the team not pinned, 90 s or more left:
@@ -126,6 +126,7 @@ read in bands and over 180 s. Falls back less stays, held alike as above (180 s 
 What the figures show:
 - Falling back takes its deaths sooner, not more of them: by 180 s the wipes, the deaths and who has more alive are the same.
 - It costs NPCs on every pool.
+- With nobody of ours dead in the first 20 s, the losing third is too few to read (27 v 23 cases; 20 v 19 over 180 s).
 - Not checked: the fight state is held only in thirds; the losing-third and energy rows are small (25 to 60 a side).
 
 ## H21. Their boost coming: send the runner early, at the last second a run fits, or never
@@ -133,7 +134,7 @@ What the figures show:
 **The hypothesis** (F57). Keep the runner in the fight for a kill and send him at the last second a run still fits: the run still
 stops their boost, and the kill is gained.
 
-**Verdict: his line holds on the cost; the kill gain leans, too few; the margin is thin.**
+**Verdict: his line holds on the cost; the kill gain leans and is too few to say; the margin is thin.**
 
 **The last second a run fits** (the builder's cut). For each boost of theirs, L is their boost less our runner's own time to the
 cap: the middle of his completed runs in that match, from leaving to the cap. Where nobody left, or the runner had no completed
@@ -178,8 +179,8 @@ What the figures show:
   less often.
 - **The kill.** 0.57 against 0.32 raw; held alike, not clear. Inside one match (28 team-matches): 0.57 against 0.26.
 - **Never sending** costs about 0.6 own deaths more, and their boost lands most of the time.
-- The first reading took one time a team and match. It gave a cost of 31 points on our flag and 18 on their boost; that cost came
-  from runs that left too late, and is replaced by this one.
+- The first reading took one run time for the whole team in a match. It gave a cost of 31 points on our flag and 18 on their
+  boost. That cost came from runs that left too late for their runner, and is replaced by this one.
 - Not checked: who ran is not read beyond his own run times.
 
 ## H25. A lone attacker in our base: hold one against one, or collapse; by the snare
