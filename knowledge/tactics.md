@@ -709,8 +709,8 @@ against general principles rather than past games. Match-by-match evidence lives
 - `M23` **Denning:** With no Aegis for the res, cancel the res cast a few times to waste their interrupts, then try.
   An Aegis on the player resing means the res is interrupted less. Whether a res has its Aegis is execution, not
   decided by the fight: a good team waits for the Aegis even when losing.
-- `M24` **Denning:** For a backline monk under 25 energy is low; at about 10 it is very low and the team is going to
-  take deaths.
+- `M24` **Denning:** For a backline monk 12 energy or under is very low and the team is going to take deaths; 13 to 28 is low;
+  then 29 to 38, and 39 and over.
 
 ## 10. Interrupts and shutdown (micro)
 - `I1` **Denning:** An interrupt can be critical, e.g. an interrupt on Healing Burst that leads to a wipe.
