@@ -6,7 +6,7 @@ pool and rule, cut by one more thing.
 ## What is true today
 
 - **H39, a long numbers disadvantage and the down team's monks: no difference beyond about 2 points of 62 for the team down; the team
-  up's monks recover a little.**
+  up's monks recover a little (holds, small).**
   - The down team's backline monks do run lower in long edges: 44.5 in the first 15 s, 40.5 past two minutes.
   - Against the same monk at level numbers, in the same minute and a like fight, the difference is under one point either way. In a
     looser match (the same five minutes), it is about 2 points lower past 60 s.
@@ -26,7 +26,8 @@ pool and rule, cut by one more thing.
   - His team loses about half a player more in the next 90 s from 30 s down on.
 - **H22 as a count, staying in the other team's base through their base res: too few to compare (13 stepped out).**
   - In the 60 s after the res, the 185 teams that stayed got 1.54 kills, lost 0.17 players and took 0.55 NPCs, nearly all pit NPCs.
-  - The kills sit in few cases: the median is 1, and a fifth of the cases hold 63% of the kills.
+  - The kills are of players coming back at the res, and they sit in few cases: the median is 1, and a fifth of the cases hold 63%
+    of the kills.
 
 ## How these were measured
 
@@ -50,7 +51,7 @@ Common rules as in `hypotheses-1.md`:
   would miss the driest seconds. They do not. The down team's backline monks cast about 0.22 times a second in every band of the
   edge, the same as at level numbers in the same cells (within ±0.02 everywhere).
 - **Does the match's end get into the counts?** A resign, or the 28:00 end, kills a whole side at once. The kit's death tables leave
-  out every death at or after the match's last second, so none of these deaths is in any pool here.
+  out every death at or after the match's last second, so deaths at or after a match's end were never in the pools here.
   - Checked against the raw record on 40 replays: the one whole-side wipe in them falls 0 to 2.4 s after the last second.
   - H25 and H22 also keep only windows that end before the match does.
 
@@ -59,7 +60,7 @@ Common rules as in `hypotheses-1.md`:
 **The hypothesis.** The longer a team stays a player or more down, the lower its monks' energy gets. If so, how long the edge has
 lasted and how low their monks are would be one thing, not two.
 
-**Verdict: no difference beyond about 2 points of 62 for the team down; the team up's monks recover a little.**
+**Verdict: no difference beyond about 2 points of 62 for the team down; the team up's monks recover a little (holds, small).**
 
 **Count.**
 - **The pool:** H6's numbers edges at the main fight, 90 s or more left, one per arising. There are 5,119 in 979 matches.
@@ -92,11 +93,12 @@ lasted and how low their monks are would be one thing, not two.
   - about 0.22 in every band;
   - edge less level within ±0.02 everywhere (all edges +0.002, -0.001 to +0.006).
 
+**The cast check.** Energy is read only just after the monk's own cast, so a dry monk who casts less would be read less. He does not
+cast less: the casts-a-second line above is the same during an edge as at level numbers.
+
 **Limits.**
-1. Energy is read only just after the monk's own cast. The cast count shows that this thins nothing during an edge, but the reading
-   is still of monks who are casting.
-2. gvg.report's energy is weakest when low (the energy check): it reads too low after a quiet spell.
-3. Holding a like fight may hold away part of the claim, since a fight going badly is how a team comes to be down. The raw fall
+1. gvg.report's energy is weakest when a monk is low (the energy check): it reads too low after a quiet spell.
+2. Holding a like fight may hold away part of the claim, since a fight going badly is how a team comes to be down. The raw fall
    (44.5 to 40.5) is the claim with nothing held.
 
 ## H9 by snare. Holding the stand and up on players, their runner setting off: go out to meet him, cut by snares
@@ -222,8 +224,8 @@ In the 60 s after the res:
 - **Of the teams that stayed:**
   - Kills less own deaths: +1.37. More kills than deaths in 93, even in 74, fewer in 18.
   - Kills by how many of theirs were due at the res: 2 due, 0.97; 3, 1.69; 4 or more, 2.08.
-  - The kills sit in few cases. The median is 1. 12 of the 185 got 6 or more, holding 29% of the kills. Without them the mean is
-    1.16.
+  - The kills are of players coming back at the res, and they sit in few cases. The median is 1 kill, beside the mean of 1.54. 12 of
+    the 185 got 6 or more, holding 29% of the kills; a fifth of the cases hold 63%. Without the 12, the mean is 1.16.
 - **The 13 that stepped out** are listed with their links in the kit. No comparison is drawn.
 
 ## The five together
