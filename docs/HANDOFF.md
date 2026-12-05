@@ -21,8 +21,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   three hex teams hexway (True, chic, RV), three other. Applied (C33): none unaccounted; 1b's labels final (R-1051).
   Balanced spike may have two backline monks and 4/4 one or two: his yes ("Yes, both"), applied by C33.
 - **Price fit (R-1052): not yet** (round landed, trial = batch 18; December fetched; the fit's list written).
-- **Set 2: marked** (seven answers), read as H49 to H59; H51 and H58 amended on his words, chosen or driven
-  dropped. C27 to C29 run.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -79,7 +77,6 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 - Reading 8 stores the fight state and R-1014's three tests as not read, with the reason (no function for them yet).
 - Round-first-readings' checkpoint closes on the trial's reports (run 47503576852), with no second Train batch: a refit
   would change the price (R-1049; the Train batch 47532971396 stopped on a pair `price_parts` does not list).
-- R-1028's cold read is for definitions only, not for every measurement (the audit's change 4).
 - H1's "8 monk" (R-1036): the slot-8 player only when he is a backline monk by his bar (`common.monk_kind`, R-698), Fable Analysis 11.
 
 ## For Opus (Fable never edits `docs/OPUS.md`)
