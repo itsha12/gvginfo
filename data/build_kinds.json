@@ -1,5 +1,5 @@
 {
- "about": "The kind of build (head 1b, Fable Analysis 19's Part 2 A, R-1051; ENGINE_NOTES 47), read by facts.build_kinds alone. Copied as data from C30's fourth pass (hypotheses-kit/c30: rules_c.json, labels3.json; c30-build-kinds-4.md section 6), his labels of rounds 1 to 4 applied. A team's kind is, in order: his team label; his line-up label (the profession and elite of each player not on a backline monk bar, sorted, and the backline count); his group label (the members listed, the first group wins); the same line-up as a team he labelled (same guild, same month, same backline count and professions, and 60% or more of the skills of the players not on a backline monk bar shared); else rule C, tried in order (its 'backed' says whether he backed the alternative that held); else not placed. Bars are gvg.report's (data/matches) by skill name, a split skill's original id read as its PvP id; backline monks by common.monk_kind (R-698). A change of his is a change to this file only. Provisional until he settles the 23 not placed, the six hex-alternative teams and the leftover balanced (R-1051).",
+ "about": "The kind of build (head 1b, Fable Analysis 19's Part 2 A, R-1051; ENGINE_NOTES 47), read by facts.build_kinds alone. Copied as data from C33's kit (hypotheses-kit/c33: rules_c.json, labels4.json; c33-build-kinds-5.md), his labels of rounds 1 to 5 applied: no team of batch 18 is left unaccounted for. A team's kind is, in order: his team label; his line-up label (the profession and elite of each player not on a backline monk bar, sorted, and the backline count); his group label (the members listed, the first group wins); the same line-up as a team he labelled (same guild, same month, same backline count and professions, and 60% or more of the skills of the players not on a backline monk bar shared); else rule C, tried in order (its 'backed' says whether he backed the alternative that held); else not placed. Bars are gvg.report's (data/matches) by skill name, a split skill's original id read as its PvP id; backline monks by common.monk_kind (R-698). A change of his is a change to this file only. His labels are final (5 December 2026); the balanced leftover is balanced by his yes, fairly sure.",
  "kind_names": {
   "spike": "pure spike",
   "bspike": "balanced spike",
@@ -32,7 +32,7 @@
   "Ranger"
  ],
  "same_lineup_share": 0.6,
- "rules_about": "Rule C (C30 job 3). Read in order; the first rule whose 'when' holds names the team. 'when' is a list of alternatives; each alternative is a list of tests that must all hold. Tests: [\"bars\", skills, min] = bars carrying any of the skills; [\"prof\", profession, min, max]; [\"bm\", min, max] = backline monks by bar (common.monk_kind); [\"hexmn\", min] = hex spells on Mesmer and Necromancer bars; [\"bowshare\", min] = Rangers whose bars share 2+ bow attacks with each other; [\"mesnec\", min] = Mesmers and Necromancers not on a monk bar; [\"frontmax\", max] = at most this many of the frontliners below; [\"front\", min] = Warriors, Dervishes, Assassins, Paragons and Rangers not on a monk bar; [\"suprit\", min] = non-monk Ritualists carrying a support weapon spell or Spirit Channeling. Denning's labels override every rule for the teams he labelled; 'other' by his word spreads to the same line-up (see labels3.json). 'backed' per alternative: true = a signature shown to him in Fable Analysis 19's table that he did not object to, or confirmed in his answers; 'half' = he confirmed some teams it takes (Decapitate with two Word of Censure; Book's two Ritualists) but not the whole rule; false = not yet seen by him. Balanced is not backed as a rule: only the teams he labelled and their same line-ups are.",
+ "rules_about": "Rule C (C30 job 3). Read in order; the first rule whose 'when' holds names the team. 'when' is a list of alternatives; each alternative is a list of tests that must all hold. Tests: [\"bars\", skills, min] = bars carrying any of the skills; [\"prof\", profession, min, max]; [\"bm\", min, max] = backline monks by bar (common.monk_kind); [\"hexmn\", min] = hex spells on Mesmer and Necromancer bars; [\"bowshare\", min] = Rangers whose bars share 2+ bow attacks with each other; [\"mesnec\", min] = Mesmers and Necromancers not on a monk bar; [\"frontmax\", max] = at most this many of the frontliners below; [\"front\", min] = Warriors, Dervishes, Assassins, Paragons and Rangers not on a monk bar; [\"suprit\", min] = non-monk Ritualists carrying a support weapon spell or Spirit Channeling. Denning's labels override every rule for the teams he labelled; 'other' by his word spreads to the same line-up (see labels3.json). 'backed' per alternative: true = a signature shown to him in Fable Analysis 19's table that he did not object to, or confirmed in his answers; 'half' = he confirmed some teams it takes (Decapitate with two Word of Censure; Book's two Ritualists) but not the whole rule; false = not yet seen by him. Balanced is not backed as a rule: only the teams he labelled and their same line-ups are. Labels now in labels4.json (round 5 added by C33).",
  "rules": [
   {
    "kind": "spike",
@@ -253,7 +253,7 @@
     true,
     "half"
    ],
-   "his_word": "round 4: push (0ed66ddc) hexway, DUM (70134991, two frontliners) other; his Men games of 29 August pass"
+   "his_word": "round 4: push (0ed66ddc) hexway, DUM (70134991, two frontliners) other; his Men games of 29 August pass; round 5 (5 December 2026, on c30-build-kinds-4.md Appendix B): \"3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" True 82376d10, chic 7c27bfcb, RV 190b9a25 hexway; hook 113190c3, RV a6d52f60, EDGE e15c7ee4 other. Kept at \"half\": no line-up test separates the two sets (see c33-build-kinds-5.md section 3); his answers stand as team labels."
   },
   {
    "kind": "split",
@@ -425,7 +425,8 @@
    "variants": [
     "three backline monks",
     "two backline monks and a Ritualist healer"
-   ]
+   ],
+   "his_word": "round 5 (5 December 2026): \"For 1; I think that's fine.\" The leftover (alternative 1, and any team no rule names) is read as balanced, fairly sure; it stays backed false as a signature (labels4.json \"leftover\")."
   }
  ],
  "eight_v_eight": {
@@ -439,7 +440,7 @@
   "other": null
  },
  "other_definition": "Denning, 5 December 2026: \"Other is just a category of all the rejects. 'a strange build that doesn't really have a category, doesn't get played in a typical way, and is pretty rare'. It's essentially like a grouping of build that we don't often see so we don't think it's important enough to categorize and we can't anticipate their playstyle.\"",
- "labels_about": "Denning's labels of the kind of build, team by team, in his words. kind: spike (pure spike), bspike (balanced spike), pressure (8v8 pressure), singust (its own kind), split, balanced, other (not categorised, his word). A label overrides every rule for that team. 'other' spreads to a team of the same guild in the same month whose seen line-up matches (see c30-build-kinds-3.md). Source of round 2: denning-words-2026-12-04-continued.md, 5 December 2026 (answers to Fable Analysis 19's eight questions) lineup_labels (round 3): his kind for a whole line-up; key = the profession and elite of each player not on a backline monk bar (C21's players), sorted, plus the backline count, as on c30-balanced-lineups.md. Every team with that key takes it, after his team labels. group_labels (round 4): his kind for each group of c30-build-kinds-3.md section 2, with its members as listed then; read in the order given (a team in two groups takes the first: L6 before L1). New games reach these kinds through rules_c.json, where the rules he backed are marked.",
+ "labels_about": "Denning's labels of the kind of build, team by team, in his words. kind: spike (pure spike), bspike (balanced spike), pressure (8v8 pressure), singust (its own kind), split, balanced, other (not categorised, his word). A label overrides every rule for that team. 'other' spreads to a team of the same guild in the same month whose seen line-up matches (see c30-build-kinds-3.md). Source of round 2: denning-words-2026-12-04-continued.md, 5 December 2026 (answers to Fable Analysis 19's eight questions) lineup_labels (round 3): his kind for a whole line-up; key = the profession and elite of each player not on a backline monk bar (C21's players), sorted, plus the backline count, as on c30-balanced-lineups.md. Every team with that key takes it, after his team labels. group_labels (round 4): his kind for each group of c30-build-kinds-3.md section 2, with its members as listed then; read in the order given (a team in two groups takes the first: L6 before L1). New games reach these kinds through rules_c.json, where the rules he backed are marked. Round 5 (C33, 5 December 2026): his answers on Appendix A and B of c30-build-kinds-4.md as team labels (round 5), and 'leftover' records his yes on the balanced leftovers as fairly sure.",
  "guild_aliases": {
   "HC": [
    "옷옷옷옷"
@@ -1156,6 +1157,296 @@
    "words": "\"L6 is other; L8 is balanced; L9 is other; L10 other for the two examples; L11 other; L12 4/4; L13 the DUM build is other; push build is hexway. L1-5, 7 I agree with C30's marking.\" (5 December 2026, on c30-build-kinds-3.md section 2)",
    "date": "2026-12-05",
    "round": 4
+  },
+  {
+   "rid": "08527658-b701-5050-a15d-4f8f6798835f",
+   "tag": "Crew",
+   "kind": "bspike",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "0e935804-81b8-5698-aff8-cc830e25fa77",
+   "tag": "chic",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "113190c3-1390-5291-a67c-ed7b58bf77c1",
+   "tag": "hook",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "3",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "190b9a25-da7e-5a72-a1ce-fae9a6bd5eaf",
+   "tag": "RV",
+   "kind": "pressure",
+   "variant": "hexway",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "3",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "1cb73c20-1b06-5b7b-a728-25c7640f8a84",
+   "tag": "ohno",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "21459385-888c-5151-aacd-349d9608b7f6",
+   "tag": "meow",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "2a0aafd3-7b0d-5a8b-a625-bcd0afb5e0bd",
+   "tag": "True",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "4450bf64-fe65-5edd-a3cb-765da6c051c0",
+   "tag": "RACK",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "4c7fef11-2946-56a5-a9b1-a0d5088f7338",
+   "tag": "True",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "51f98f7f-7516-51fa-a7db-748fe1d61aa6",
+   "tag": "Crew",
+   "kind": "split",
+   "variant": "4/4",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "645edf3e-d46a-5710-ae11-a9e270dc116c",
+   "tag": "Book",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "67a1fa65-2b94-57f3-affa-3b569e31df86",
+   "tag": "meow",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "77206c78-5eb2-5a36-aa45-8e0168e624df",
+   "tag": "Crew",
+   "kind": "bspike",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "7c27bfcb-b8bf-5e8c-abb8-b1f46a5766aa",
+   "tag": "chic",
+   "kind": "pressure",
+   "variant": "hexway",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "3",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "82376d10-f3a6-5981-ab31-cca5c7b984dc",
+   "tag": "True",
+   "kind": "pressure",
+   "variant": "hexway",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "3",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "8b6395d7-90c9-5aa3-a368-704ee72e96d8",
+   "tag": "yM",
+   "kind": "bspike",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "8cf10244-9bc2-51a1-a550-173cd254ef7c",
+   "tag": "hdm",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "953160c4-6607-5914-aded-7591cd8604ea",
+   "tag": "hdm",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "a6d52f60-03a9-58c4-a687-3bcf77eca500",
+   "tag": "RV",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "3",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "a83889d5-a508-57ac-a814-beb81b66b539",
+   "tag": "xxx",
+   "kind": "balanced",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "ad75813a-2393-56f4-aee1-975ff4c85196",
+   "tag": "Men",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "bad498e0-bdb7-5eab-a3c5-5fe2d79a00bb",
+   "tag": "chic",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "bca7f248-b0a7-5c15-a018-914233c74a70",
+   "tag": "True",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "cc9d407a-a53a-5925-ab3b-6cf51e897b69",
+   "tag": "chic",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "cd1bd099-fea6-54d6-aae9-d3d76505e4e7",
+   "tag": "True",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "d9e8531e-e43b-594a-acad-6737954e1230",
+   "tag": "DMG",
+   "kind": "split",
+   "variant": "4/4",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "e15c7ee4-dc82-5bbd-a9e9-5250306c9155",
+   "tag": "EDGE",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "3",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "e2026656-7597-5ac9-a204-f6833b79b9f6",
+   "tag": "Crew",
+   "kind": "split",
+   "variant": "4/4",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2",
+   "date": "2026-12-05",
+   "round": 5
+  },
+  {
+   "rid": "efbb469b-53a9-58ea-ac70-eeda1bc93c81",
+   "tag": "Book",
+   "kind": "other",
+   "variant": "",
+   "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+   "part": "2, the rest",
+   "date": "2026-12-05",
+   "round": 5
   }
  ],
  "lineup_labels": [
@@ -16340,6 +16631,5322 @@
      "Spirit Light Weapon"
     ]
    ]
+  },
+  {
+   "report": "08527658-b701-5050-a15d-4f8f6798835f",
+   "guild": "Crew",
+   "month": "2026-09",
+   "kind": "bspike",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Mesmer",
+    "Mesmer",
+    "Monk",
+    "Monk",
+    "Paragon",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Dash"
+    ],
+    [
+     "Mesmer",
+     "Drain Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Flesh of My Flesh"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Leak"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Recall"
+    ],
+    [
+     "Monk",
+     "Aegis"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Dark Escape"
+    ],
+    [
+     "Monk",
+     "Dark Escape"
+    ],
+    [
+     "Monk",
+     "Draw Conditions"
+    ],
+    [
+     "Monk",
+     "Draw Conditions"
+    ],
+    [
+     "Monk",
+     "Guardian"
+    ],
+    [
+     "Monk",
+     "Guardian"
+    ],
+    [
+     "Monk",
+     "Reversal of Fortune"
+    ],
+    [
+     "Monk",
+     "Shield Guardian"
+    ],
+    [
+     "Monk",
+     "Shield Guardian"
+    ],
+    [
+     "Monk",
+     "Shielding Hands"
+    ],
+    [
+     "Monk",
+     "Spirit Bond"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ],
+    [
+     "Paragon",
+     "\"Make Your Time!\""
+    ],
+    [
+     "Paragon",
+     "\"The Power Is Yours!\""
+    ],
+    [
+     "Paragon",
+     "Aggressive Refrain"
+    ],
+    [
+     "Paragon",
+     "Chest Thumper"
+    ],
+    [
+     "Paragon",
+     "Hexbreaker Aria"
+    ],
+    [
+     "Paragon",
+     "Mighty Throw"
+    ],
+    [
+     "Paragon",
+     "Signet of Return"
+    ],
+    [
+     "Paragon",
+     "Weaken Armor"
+    ],
+    [
+     "Warrior",
+     "Bull's Strike"
+    ],
+    [
+     "Warrior",
+     "Decapitate"
+    ],
+    [
+     "Warrior",
+     "Executioner's Strike"
+    ],
+    [
+     "Warrior",
+     "Frenzy"
+    ],
+    [
+     "Warrior",
+     "Protector's Strike"
+    ],
+    [
+     "Warrior",
+     "Resurrection Signet"
+    ],
+    [
+     "Warrior",
+     "Shock"
+    ],
+    [
+     "Warrior",
+     "Sprint"
+    ]
+   ]
+  },
+  {
+   "report": "0e935804-81b8-5698-aff8-cc830e25fa77",
+   "guild": "chic",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Elementalist",
+    "Mesmer",
+    "Mesmer",
+    "Paragon",
+    "Warrior",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Armor of Mist"
+    ],
+    [
+     "Elementalist",
+     "Blurred Vision"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Rust"
+    ],
+    [
+     "Elementalist",
+     "Shatterstone"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Elementalist",
+     "Winter's Embrace"
+    ],
+    [
+     "Mesmer",
+     "Backfire"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Enchanted Haste"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Guilt"
+    ],
+    [
+     "Mesmer",
+     "Lyssa's Balance"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Block"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Paragon",
+     "\"Go for the Eyes!\""
+    ],
+    [
+     "Paragon",
+     "\"Make Your Time!\""
+    ],
+    [
+     "Paragon",
+     "Aggressive Refrain"
+    ],
+    [
+     "Paragon",
+     "Anthem of Envy"
+    ],
+    [
+     "Paragon",
+     "Mighty Throw"
+    ],
+    [
+     "Paragon",
+     "Shadow Shroud"
+    ],
+    [
+     "Paragon",
+     "Unblockable Throw"
+    ],
+    [
+     "Paragon",
+     "Vicious Attack"
+    ],
+    [
+     "Warrior",
+     "\"Coward!\""
+    ],
+    [
+     "Warrior",
+     "\"You Will Die!\""
+    ],
+    [
+     "Warrior",
+     "Bull's Strike"
+    ],
+    [
+     "Warrior",
+     "Decapitate"
+    ],
+    [
+     "Warrior",
+     "Executioner's Strike"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Lion's Comfort"
+    ],
+    [
+     "Warrior",
+     "Mighty Throw"
+    ],
+    [
+     "Warrior",
+     "Protector's Strike"
+    ],
+    [
+     "Warrior",
+     "Rush"
+    ],
+    [
+     "Warrior",
+     "Sprint"
+    ],
+    [
+     "Warrior",
+     "Unblockable Throw"
+    ]
+   ]
+  },
+  {
+   "report": "113190c3-1390-5291-a67c-ed7b58bf77c1",
+   "guild": "hook",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 3,
+   "professions": [
+    "Elementalist",
+    "Elementalist",
+    "Mesmer",
+    "Mesmer",
+    "Mesmer"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Blinding Flash"
+    ],
+    [
+     "Elementalist",
+     "Blinding Flash"
+    ],
+    [
+     "Elementalist",
+     "Chain Lightning"
+    ],
+    [
+     "Elementalist",
+     "Chain Lightning"
+    ],
+    [
+     "Elementalist",
+     "Lightning Orb"
+    ],
+    [
+     "Elementalist",
+     "Lightning Orb"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Mesmer",
+     "Accumulated Pain"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Conjure Phantasm"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Ethereal Burden"
+    ],
+    [
+     "Mesmer",
+     "Gaze of Contempt"
+    ],
+    [
+     "Mesmer",
+     "Kitah's Burden"
+    ],
+    [
+     "Mesmer",
+     "Migraine"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Phantom Pain"
+    ],
+    [
+     "Mesmer",
+     "Power Leak"
+    ],
+    [
+     "Mesmer",
+     "Power Leak"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Resurrect"
+    ],
+    [
+     "Mesmer",
+     "Resurrect"
+    ],
+    [
+     "Mesmer",
+     "Resurrection Signet"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Soothing Images"
+    ]
+   ]
+  },
+  {
+   "report": "190b9a25-da7e-5a72-a1ce-fae9a6bd5eaf",
+   "guild": "RV",
+   "month": "2026-11",
+   "kind": "pressure",
+   "variant": "hexway",
+   "backline_monks": 2,
+   "professions": [
+    "Elementalist",
+    "Elementalist",
+    "Mesmer",
+    "Mesmer",
+    "Necromancer",
+    "Ritualist"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Blinding Flash"
+    ],
+    [
+     "Elementalist",
+     "Blurred Vision"
+    ],
+    [
+     "Elementalist",
+     "Chain Lightning"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Glowing Ice"
+    ],
+    [
+     "Elementalist",
+     "Ice Spikes"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Resurrection Signet"
+    ],
+    [
+     "Elementalist",
+     "Shatterstone"
+    ],
+    [
+     "Elementalist",
+     "Shell Shock"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Mesmer",
+     "Accumulated Pain"
+    ],
+    [
+     "Mesmer",
+     "Conjure Phantasm"
+    ],
+    [
+     "Mesmer",
+     "Death Pact Signet"
+    ],
+    [
+     "Mesmer",
+     "Drain Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Guilt"
+    ],
+    [
+     "Mesmer",
+     "Leech Signet"
+    ],
+    [
+     "Mesmer",
+     "Migraine"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Phantom Pain"
+    ],
+    [
+     "Mesmer",
+     "Power Drain"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Disruption"
+    ],
+    [
+     "Mesmer",
+     "Storm's Embrace"
+    ],
+    [
+     "Necromancer",
+     "Angorodon's Gaze"
+    ],
+    [
+     "Necromancer",
+     "Caltrops"
+    ],
+    [
+     "Necromancer",
+     "Dash"
+    ],
+    [
+     "Necromancer",
+     "Defile Defenses"
+    ],
+    [
+     "Necromancer",
+     "Enfeeble"
+    ],
+    [
+     "Necromancer",
+     "Faintheartedness"
+    ],
+    [
+     "Necromancer",
+     "Soul Barbs"
+    ],
+    [
+     "Necromancer",
+     "Weaken Knees"
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Dash"
+    ],
+    [
+     "Ritualist",
+     "Essence Strike"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ]
+   ]
+  },
+  {
+   "report": "1cb73c20-1b06-5b7b-a728-25c7640f8a84",
+   "guild": "ohno",
+   "month": "2026-09",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Dervish",
+    "Dervish",
+    "Elementalist",
+    "Elementalist",
+    "Mesmer",
+    "Monk"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Aegis"
+    ],
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Aura of Faith"
+    ],
+    [
+     "Dervish",
+     "Aura of Stability"
+    ],
+    [
+     "Dervish",
+     "Avatar of Lyssa"
+    ],
+    [
+     "Dervish",
+     "Death Pact Signet"
+    ],
+    [
+     "Dervish",
+     "Eremite's Zeal"
+    ],
+    [
+     "Dervish",
+     "Fleeting Stability"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Mystic Regeneration"
+    ],
+    [
+     "Dervish",
+     "Shielding Hands"
+    ],
+    [
+     "Dervish",
+     "Spirit Bond"
+    ],
+    [
+     "Dervish",
+     "Veil of Thorns"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Dash"
+    ],
+    [
+     "Elementalist",
+     "Dash"
+    ],
+    [
+     "Elementalist",
+     "Fire Attunement"
+    ],
+    [
+     "Elementalist",
+     "Glowing Gaze"
+    ],
+    [
+     "Elementalist",
+     "Glowing Ice"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Immolate"
+    ],
+    [
+     "Elementalist",
+     "Lava Font"
+    ],
+    [
+     "Elementalist",
+     "Mind Burn"
+    ],
+    [
+     "Elementalist",
+     "Recall"
+    ],
+    [
+     "Elementalist",
+     "Rust"
+    ],
+    [
+     "Elementalist",
+     "Shadow Meld"
+    ],
+    [
+     "Elementalist",
+     "Steam"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Mesmer",
+     "Arcane Larceny"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Dash"
+    ],
+    [
+     "Mesmer",
+     "Psychic Instability"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Recall"
+    ],
+    [
+     "Monk",
+     "Bane Signet"
+    ],
+    [
+     "Monk",
+     "Caltrops"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Dark Escape"
+    ],
+    [
+     "Monk",
+     "Dash"
+    ],
+    [
+     "Monk",
+     "Protective Spirit"
+    ],
+    [
+     "Monk",
+     "Reversal of Damage"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ]
+   ]
+  },
+  {
+   "report": "21459385-888c-5151-aacd-349d9608b7f6",
+   "guild": "meow",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Elementalist",
+    "Elementalist",
+    "Mesmer",
+    "Ranger",
+    "Warrior",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Blinding Flash"
+    ],
+    [
+     "Elementalist",
+     "Earth Attunement"
+    ],
+    [
+     "Elementalist",
+     "Gale"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Obsidian Flame"
+    ],
+    [
+     "Elementalist",
+     "Resurrection Signet"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Signet of Malice"
+    ],
+    [
+     "Elementalist",
+     "Stone Daggers"
+    ],
+    [
+     "Elementalist",
+     "Stone Sheath"
+    ],
+    [
+     "Elementalist",
+     "Stoning"
+    ],
+    [
+     "Elementalist",
+     "Ward Against Foes"
+    ],
+    [
+     "Elementalist",
+     "Ward of Weakness"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Gaze of Contempt"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Leak"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Disenchantment"
+    ],
+    [
+     "Ranger",
+     "Antidote Signet"
+    ],
+    [
+     "Ranger",
+     "Burning Arrow"
+    ],
+    [
+     "Ranger",
+     "Concussion Shot"
+    ],
+    [
+     "Ranger",
+     "Marauder's Shot"
+    ],
+    [
+     "Ranger",
+     "Pin Down"
+    ],
+    [
+     "Ranger",
+     "Rapid Fire"
+    ],
+    [
+     "Ranger",
+     "Savage Shot"
+    ],
+    [
+     "Ranger",
+     "Storm's Embrace"
+    ],
+    [
+     "Warrior",
+     "\"Coward!\""
+    ],
+    [
+     "Warrior",
+     "\"Coward!\""
+    ],
+    [
+     "Warrior",
+     "Auspicious Blow"
+    ],
+    [
+     "Warrior",
+     "Auspicious Blow"
+    ],
+    [
+     "Warrior",
+     "Crushing Blow"
+    ],
+    [
+     "Warrior",
+     "Crushing Blow"
+    ],
+    [
+     "Warrior",
+     "Death Pact Signet"
+    ],
+    [
+     "Warrior",
+     "Death's Charge"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Hammer Bash"
+    ],
+    [
+     "Warrior",
+     "Hammer Bash"
+    ],
+    [
+     "Warrior",
+     "Protector's Strike"
+    ],
+    [
+     "Warrior",
+     "Protector's Strike"
+    ],
+    [
+     "Warrior",
+     "Sprint"
+    ],
+    [
+     "Warrior",
+     "Sprint"
+    ]
+   ]
+  },
+  {
+   "report": "2a0aafd3-7b0d-5a8b-a625-bcd0afb5e0bd",
+   "guild": "True",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 4,
+   "professions": [
+    "Dervish",
+    "Mesmer",
+    "Ranger",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Aura of Displacement"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Heart of Holy Flame"
+    ],
+    [
+     "Dervish",
+     "Intimidating Aura"
+    ],
+    [
+     "Dervish",
+     "Mystic Sweep"
+    ],
+    [
+     "Dervish",
+     "Mystic Vigor"
+    ],
+    [
+     "Dervish",
+     "Rending Touch"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Echo"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Lyssa's Balance"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Ranger",
+     "Burning Arrow"
+    ],
+    [
+     "Ranger",
+     "Concussion Shot"
+    ],
+    [
+     "Ranger",
+     "Hunter's Shot"
+    ],
+    [
+     "Ranger",
+     "Marauder's Shot"
+    ],
+    [
+     "Ranger",
+     "Pin Down"
+    ],
+    [
+     "Ranger",
+     "Rapid Fire"
+    ],
+    [
+     "Ranger",
+     "Savage Shot"
+    ],
+    [
+     "Ranger",
+     "Storm's Embrace"
+    ],
+    [
+     "Warrior",
+     "\"Coward!\""
+    ],
+    [
+     "Warrior",
+     "Auspicious Blow"
+    ],
+    [
+     "Warrior",
+     "Crushing Blow"
+    ],
+    [
+     "Warrior",
+     "Death Pact Signet"
+    ],
+    [
+     "Warrior",
+     "Hammer Bash"
+    ],
+    [
+     "Warrior",
+     "Protector's Strike"
+    ],
+    [
+     "Warrior",
+     "Sprint"
+    ]
+   ]
+  },
+  {
+   "report": "4450bf64-fe65-5edd-a3cb-765da6c051c0",
+   "guild": "RACK",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 4,
+   "professions": [
+    "Assassin",
+    "Assassin",
+    "Mesmer",
+    "Mesmer"
+   ],
+   "skills": [
+    [
+     "Assassin",
+     "Conjure Flame"
+    ],
+    [
+     "Assassin",
+     "Conjure Frost"
+    ],
+    [
+     "Assassin",
+     "Critical Eye"
+    ],
+    [
+     "Assassin",
+     "Critical Eye"
+    ],
+    [
+     "Assassin",
+     "Critical Strike"
+    ],
+    [
+     "Assassin",
+     "Critical Strike"
+    ],
+    [
+     "Assassin",
+     "Death Blossom"
+    ],
+    [
+     "Assassin",
+     "Death Blossom"
+    ],
+    [
+     "Assassin",
+     "Fox Fangs"
+    ],
+    [
+     "Assassin",
+     "Fox Fangs"
+    ],
+    [
+     "Assassin",
+     "Golden Fang Strike"
+    ],
+    [
+     "Assassin",
+     "Golden Fang Strike"
+    ],
+    [
+     "Assassin",
+     "Jagged Strike"
+    ],
+    [
+     "Assassin",
+     "Jagged Strike"
+    ],
+    [
+     "Assassin",
+     "Way of the Assassin"
+    ],
+    [
+     "Assassin",
+     "Way of the Assassin"
+    ],
+    [
+     "Mesmer",
+     "Arcane Conundrum"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Calculated Risk"
+    ],
+    [
+     "Mesmer",
+     "Clumsiness"
+    ],
+    [
+     "Mesmer",
+     "Consume Corpse"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Illusion of Haste"
+    ],
+    [
+     "Mesmer",
+     "Leech Signet"
+    ],
+    [
+     "Mesmer",
+     "Lyssa's Aura"
+    ],
+    [
+     "Mesmer",
+     "Psychic Instability"
+    ],
+    [
+     "Mesmer",
+     "Signet of Clumsiness"
+    ],
+    [
+     "Mesmer",
+     "Signet of Humility"
+    ],
+    [
+     "Mesmer",
+     "Sympathetic Visage"
+    ],
+    [
+     "Mesmer",
+     "Wandering Eye"
+    ],
+    [
+     "Mesmer",
+     "Well of the Profane"
+    ]
+   ]
+  },
+  {
+   "report": "4c7fef11-2946-56a5-a9b1-a0d5088f7338",
+   "guild": "True",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 5,
+   "professions": [
+    "Dervish",
+    "Mesmer",
+    "Ranger"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Avatar of Grenth"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Heart of Holy Flame"
+    ],
+    [
+     "Dervish",
+     "Intimidating Aura"
+    ],
+    [
+     "Dervish",
+     "Mystic Sweep"
+    ],
+    [
+     "Dervish",
+     "Rending Touch"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Echo"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Lyssa's Balance"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Ranger",
+     "Brutal Strike"
+    ],
+    [
+     "Ranger",
+     "Call of Protection"
+    ],
+    [
+     "Ranger",
+     "Comfort Animal"
+    ],
+    [
+     "Ranger",
+     "Enraged Lunge"
+    ],
+    [
+     "Ranger",
+     "Feral Aggression"
+    ],
+    [
+     "Ranger",
+     "Lyssa's Balance"
+    ],
+    [
+     "Ranger",
+     "Predator's Pounce"
+    ],
+    [
+     "Ranger",
+     "Signet of Disenchantment"
+    ]
+   ]
+  },
+  {
+   "report": "51f98f7f-7516-51fa-a7db-748fe1d61aa6",
+   "guild": "Crew",
+   "month": "2026-11",
+   "kind": "split",
+   "variant": "4/4",
+   "backline_monks": 1,
+   "professions": [
+    "Dervish",
+    "Dervish",
+    "Elementalist",
+    "Mesmer",
+    "Ritualist",
+    "Ritualist",
+    "Ritualist"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Attacker's Insight"
+    ],
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Avatar of Lyssa"
+    ],
+    [
+     "Dervish",
+     "Death Pact Signet"
+    ],
+    [
+     "Dervish",
+     "Dwayna's Touch"
+    ],
+    [
+     "Dervish",
+     "Fleeting Stability"
+    ],
+    [
+     "Dervish",
+     "Grenth's Aura"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Harrier's Haste"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Mirage Cloak"
+    ],
+    [
+     "Dervish",
+     "Mystic Regeneration"
+    ],
+    [
+     "Dervish",
+     "Mystic Twister"
+    ],
+    [
+     "Dervish",
+     "Onslaught"
+    ],
+    [
+     "Dervish",
+     "Vow of Piety"
+    ],
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Gale"
+    ],
+    [
+     "Elementalist",
+     "Lightning Hammer"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Echo"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Storm's Embrace"
+    ],
+    [
+     "Ritualist",
+     "\"You're All Alone!\""
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Dash"
+    ],
+    [
+     "Ritualist",
+     "Enchanted Haste"
+    ],
+    [
+     "Ritualist",
+     "Essence Strike"
+    ],
+    [
+     "Ritualist",
+     "Essence Strike"
+    ],
+    [
+     "Ritualist",
+     "Gaze from Beyond"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Mend Body and Soul"
+    ],
+    [
+     "Ritualist",
+     "Nightmare Weapon"
+    ],
+    [
+     "Ritualist",
+     "Recovery"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ],
+    [
+     "Ritualist",
+     "Weapon of Warding"
+    ],
+    [
+     "Ritualist",
+     "Wielder's Boon"
+    ]
+   ]
+  },
+  {
+   "report": "645edf3e-d46a-5710-ae11-a9e270dc116c",
+   "guild": "Book",
+   "month": "2026-09",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 1,
+   "professions": [
+    "Assassin",
+    "Dervish",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Necromancer"
+   ],
+   "skills": [
+    [
+     "Assassin",
+     "Blades of Steel"
+    ],
+    [
+     "Assassin",
+     "Dash"
+    ],
+    [
+     "Assassin",
+     "Falling Lotus Strike"
+    ],
+    [
+     "Assassin",
+     "Fox Fangs"
+    ],
+    [
+     "Assassin",
+     "Leaping Mantis Sting"
+    ],
+    [
+     "Assassin",
+     "Tiger Stance"
+    ],
+    [
+     "Assassin",
+     "Twisting Fangs"
+    ],
+    [
+     "Assassin",
+     "Wastrel's Collapse"
+    ],
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Aura of Displacement"
+    ],
+    [
+     "Dervish",
+     "Grenth's Aura"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Harrier's Haste"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Lyssa's Haste"
+    ],
+    [
+     "Dervish",
+     "Vow of Piety"
+    ],
+    [
+     "Elementalist",
+     "Armor of Mist"
+    ],
+    [
+     "Elementalist",
+     "Armor of Mist"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Blurred Vision"
+    ],
+    [
+     "Elementalist",
+     "Fire Attunement"
+    ],
+    [
+     "Elementalist",
+     "Flame Djinn's Haste"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Glowing Gaze"
+    ],
+    [
+     "Elementalist",
+     "Glowing Ice"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Immolation"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Immolation"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Healing Breeze"
+    ],
+    [
+     "Elementalist",
+     "Healing Breeze"
+    ],
+    [
+     "Elementalist",
+     "Inferno"
+    ],
+    [
+     "Elementalist",
+     "Lava Font"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Touch"
+    ],
+    [
+     "Elementalist",
+     "Meteor Shower"
+    ],
+    [
+     "Elementalist",
+     "Mind Freeze"
+    ],
+    [
+     "Elementalist",
+     "Patient Spirit"
+    ],
+    [
+     "Elementalist",
+     "Resurrection Signet"
+    ],
+    [
+     "Elementalist",
+     "Ride the Lightning"
+    ],
+    [
+     "Elementalist",
+     "Shatterstone"
+    ],
+    [
+     "Elementalist",
+     "Shock"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Star Burst"
+    ],
+    [
+     "Elementalist",
+     "Steam"
+    ],
+    [
+     "Elementalist",
+     "Steam"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Necromancer",
+     "Corrupt Enchantment"
+    ],
+    [
+     "Necromancer",
+     "Dark Escape"
+    ],
+    [
+     "Necromancer",
+     "Defile Defenses"
+    ],
+    [
+     "Necromancer",
+     "Foul Feast"
+    ],
+    [
+     "Necromancer",
+     "Insidious Parasite"
+    ],
+    [
+     "Necromancer",
+     "Parasitic Bond"
+    ],
+    [
+     "Necromancer",
+     "Rend Enchantments"
+    ],
+    [
+     "Necromancer",
+     "Signet of Lost Souls"
+    ]
+   ]
+  },
+  {
+   "report": "67a1fa65-2b94-57f3-affa-3b569e31df86",
+   "guild": "meow",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Assassin",
+    "Elementalist",
+    "Mesmer",
+    "Mesmer",
+    "Paragon",
+    "Ranger"
+   ],
+   "skills": [
+    [
+     "Assassin",
+     "Critical Eye"
+    ],
+    [
+     "Assassin",
+     "Critical Strike"
+    ],
+    [
+     "Assassin",
+     "Death Blossom"
+    ],
+    [
+     "Assassin",
+     "Death's Charge"
+    ],
+    [
+     "Assassin",
+     "Fox Fangs"
+    ],
+    [
+     "Assassin",
+     "Golden Fang Strike"
+    ],
+    [
+     "Assassin",
+     "Jagged Strike"
+    ],
+    [
+     "Assassin",
+     "Way of the Assassin"
+    ],
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Gaze of Contempt"
+    ],
+    [
+     "Elementalist",
+     "Gust"
+    ],
+    [
+     "Elementalist",
+     "Lightning Touch"
+    ],
+    [
+     "Elementalist",
+     "Shock"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Whirlwind"
+    ],
+    [
+     "Mesmer",
+     "\"You're All Alone!\""
+    ],
+    [
+     "Mesmer",
+     "Accumulated Pain"
+    ],
+    [
+     "Mesmer",
+     "Arcane Conundrum"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Fragility"
+    ],
+    [
+     "Mesmer",
+     "Guilt"
+    ],
+    [
+     "Mesmer",
+     "Illusion of Haste"
+    ],
+    [
+     "Mesmer",
+     "Illusion of Pain"
+    ],
+    [
+     "Mesmer",
+     "Kitah's Burden"
+    ],
+    [
+     "Mesmer",
+     "Power Leak"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Second Wind"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shrinking Armor"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Demise"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Worry"
+    ],
+    [
+     "Paragon",
+     "\"Brace Yourself!\""
+    ],
+    [
+     "Paragon",
+     "\"Go for the Eyes!\""
+    ],
+    [
+     "Paragon",
+     "Aggressive Refrain"
+    ],
+    [
+     "Paragon",
+     "Angelic Bond"
+    ],
+    [
+     "Paragon",
+     "Hasty Refrain"
+    ],
+    [
+     "Paragon",
+     "Mighty Throw"
+    ],
+    [
+     "Paragon",
+     "Unblockable Throw"
+    ],
+    [
+     "Paragon",
+     "Vicious Attack"
+    ],
+    [
+     "Ranger",
+     "Antidote Signet"
+    ],
+    [
+     "Ranger",
+     "Burning Arrow"
+    ],
+    [
+     "Ranger",
+     "Concussion Shot"
+    ],
+    [
+     "Ranger",
+     "Marauder's Shot"
+    ],
+    [
+     "Ranger",
+     "Pin Down"
+    ],
+    [
+     "Ranger",
+     "Rapid Fire"
+    ],
+    [
+     "Ranger",
+     "Savage Shot"
+    ],
+    [
+     "Ranger",
+     "Storm's Embrace"
+    ]
+   ]
+  },
+  {
+   "report": "77206c78-5eb2-5a36-aa45-8e0168e624df",
+   "guild": "Crew",
+   "month": "2026-09",
+   "kind": "bspike",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Mesmer",
+    "Mesmer",
+    "Monk",
+    "Monk",
+    "Paragon",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Dash"
+    ],
+    [
+     "Mesmer",
+     "Death Pact Signet"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Leak"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shadowy Burden"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Monk",
+     "Aegis"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Dark Escape"
+    ],
+    [
+     "Monk",
+     "Foul Feast"
+    ],
+    [
+     "Monk",
+     "Guardian"
+    ],
+    [
+     "Monk",
+     "Protective Spirit"
+    ],
+    [
+     "Monk",
+     "Rend Enchantments"
+    ],
+    [
+     "Monk",
+     "Reversal of Damage"
+    ],
+    [
+     "Monk",
+     "Shield Guardian"
+    ],
+    [
+     "Monk",
+     "Shield Guardian"
+    ],
+    [
+     "Monk",
+     "Shield of Absorption"
+    ],
+    [
+     "Monk",
+     "Spirit Bond"
+    ],
+    [
+     "Monk",
+     "Weaken Armor"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ],
+    [
+     "Paragon",
+     "\"Go for the Eyes!\""
+    ],
+    [
+     "Paragon",
+     "\"The Power Is Yours!\""
+    ],
+    [
+     "Paragon",
+     "Aggressive Refrain"
+    ],
+    [
+     "Paragon",
+     "Hexbreaker Aria"
+    ],
+    [
+     "Paragon",
+     "Mighty Throw"
+    ],
+    [
+     "Paragon",
+     "Signet of Return"
+    ],
+    [
+     "Paragon",
+     "Unblockable Throw"
+    ],
+    [
+     "Paragon",
+     "Vicious Attack"
+    ],
+    [
+     "Warrior",
+     "\"To the Limit!\""
+    ],
+    [
+     "Warrior",
+     "Death Pact Signet"
+    ],
+    [
+     "Warrior",
+     "Decapitate"
+    ],
+    [
+     "Warrior",
+     "Dismember"
+    ],
+    [
+     "Warrior",
+     "Executioner's Strike"
+    ],
+    [
+     "Warrior",
+     "Frenzy"
+    ],
+    [
+     "Warrior",
+     "Rush"
+    ]
+   ]
+  },
+  {
+   "report": "7c27bfcb-b8bf-5e8c-abb8-b1f46a5766aa",
+   "guild": "chic",
+   "month": "2026-11",
+   "kind": "pressure",
+   "variant": "hexway",
+   "backline_monks": 2,
+   "professions": [
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Mesmer",
+    "Mesmer",
+    "Necromancer"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Armor of Frost"
+    ],
+    [
+     "Elementalist",
+     "Armor of Mist"
+    ],
+    [
+     "Elementalist",
+     "Blurred Vision"
+    ],
+    [
+     "Elementalist",
+     "Blurred Vision"
+    ],
+    [
+     "Elementalist",
+     "Chain Lightning"
+    ],
+    [
+     "Elementalist",
+     "Chilling Winds"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Ice Prison"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Mind Freeze"
+    ],
+    [
+     "Elementalist",
+     "Resurrection Signet"
+    ],
+    [
+     "Elementalist",
+     "Rust"
+    ],
+    [
+     "Elementalist",
+     "Shatterstone"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Vapor Blade"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Elementalist",
+     "Winter's Embrace"
+    ],
+    [
+     "Mesmer",
+     "Arcane Conundrum"
+    ],
+    [
+     "Mesmer",
+     "Backfire"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Ethereal Burden"
+    ],
+    [
+     "Mesmer",
+     "Frustration"
+    ],
+    [
+     "Mesmer",
+     "Guilt"
+    ],
+    [
+     "Mesmer",
+     "Migraine"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Phantom Pain"
+    ],
+    [
+     "Mesmer",
+     "Power Block"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Resurrect"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Soothing Images"
+    ],
+    [
+     "Mesmer",
+     "Web of Disruption"
+    ],
+    [
+     "Necromancer",
+     "Enfeebling Blood"
+    ],
+    [
+     "Necromancer",
+     "Malaise"
+    ],
+    [
+     "Necromancer",
+     "Resurrection Signet"
+    ],
+    [
+     "Necromancer",
+     "Rip Enchantment"
+    ],
+    [
+     "Necromancer",
+     "Soul Barbs"
+    ],
+    [
+     "Necromancer",
+     "Suffering"
+    ],
+    [
+     "Necromancer",
+     "Weaken Armor"
+    ],
+    [
+     "Necromancer",
+     "Weaken Knees"
+    ]
+   ]
+  },
+  {
+   "report": "82376d10-f3a6-5981-ab31-cca5c7b984dc",
+   "guild": "True",
+   "month": "2026-11",
+   "kind": "pressure",
+   "variant": "hexway",
+   "backline_monks": 3,
+   "professions": [
+    "Mesmer",
+    "Mesmer",
+    "Mesmer",
+    "Mesmer",
+    "Mesmer"
+   ],
+   "skills": [
+    [
+     "Mesmer",
+     "Accumulated Pain"
+    ],
+    [
+     "Mesmer",
+     "Accumulated Pain"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Calculated Risk"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Conjure Phantasm"
+    ],
+    [
+     "Mesmer",
+     "Conjure Phantasm"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Ethereal Burden"
+    ],
+    [
+     "Mesmer",
+     "Ethereal Burden"
+    ],
+    [
+     "Mesmer",
+     "Frustration"
+    ],
+    [
+     "Mesmer",
+     "Frustration"
+    ],
+    [
+     "Mesmer",
+     "Kitah's Burden"
+    ],
+    [
+     "Mesmer",
+     "Migraine"
+    ],
+    [
+     "Mesmer",
+     "Migraine"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Leak"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Resurrect"
+    ],
+    [
+     "Mesmer",
+     "Resurrection Signet"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Twilight"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Collapse"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Demise"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Demise"
+    ],
+    [
+     "Mesmer",
+     "Web of Disruption"
+    ],
+    [
+     "Mesmer",
+     "Web of Disruption"
+    ]
+   ]
+  },
+  {
+   "report": "8b6395d7-90c9-5aa3-a368-704ee72e96d8",
+   "guild": "yM",
+   "month": "2026-09",
+   "kind": "bspike",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Dervish",
+    "Mesmer",
+    "Monk",
+    "Monk",
+    "Warrior",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Aegis"
+    ],
+    [
+     "Dervish",
+     "Aura of Stability"
+    ],
+    [
+     "Dervish",
+     "Eremite's Zeal"
+    ],
+    [
+     "Dervish",
+     "Fleeting Stability"
+    ],
+    [
+     "Dervish",
+     "Guardian"
+    ],
+    [
+     "Dervish",
+     "Life Sheath"
+    ],
+    [
+     "Dervish",
+     "Shielding Hands"
+    ],
+    [
+     "Dervish",
+     "Spirit Bond"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Drain Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Echo"
+    ],
+    [
+     "Mesmer",
+     "Guilt"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Monk",
+     "Bane Signet"
+    ],
+    [
+     "Monk",
+     "Bane Signet"
+    ],
+    [
+     "Monk",
+     "Caltrops"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Dash"
+    ],
+    [
+     "Monk",
+     "Protective Spirit"
+    ],
+    [
+     "Monk",
+     "Protective Spirit"
+    ],
+    [
+     "Monk",
+     "Shield Guardian"
+    ],
+    [
+     "Monk",
+     "Shield Guardian"
+    ],
+    [
+     "Monk",
+     "Signet of Rage"
+    ],
+    [
+     "Monk",
+     "Symbol of Wrath"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ],
+    [
+     "Warrior",
+     "\"Coward!\""
+    ],
+    [
+     "Warrior",
+     "Auspicious Blow"
+    ],
+    [
+     "Warrior",
+     "Bull's Strike"
+    ],
+    [
+     "Warrior",
+     "Crushing Blow"
+    ],
+    [
+     "Warrior",
+     "Death's Charge"
+    ],
+    [
+     "Warrior",
+     "Decapitate"
+    ],
+    [
+     "Warrior",
+     "Dismember"
+    ],
+    [
+     "Warrior",
+     "Distracting Strike"
+    ],
+    [
+     "Warrior",
+     "Executioner's Strike"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Frenzy"
+    ],
+    [
+     "Warrior",
+     "Hammer Bash"
+    ],
+    [
+     "Warrior",
+     "Protector's Strike"
+    ],
+    [
+     "Warrior",
+     "Rush"
+    ],
+    [
+     "Warrior",
+     "Sprint"
+    ]
+   ]
+  },
+  {
+   "report": "8cf10244-9bc2-51a1-a550-173cd254ef7c",
+   "guild": "hdm",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 4,
+   "professions": [
+    "Mesmer",
+    "Necromancer",
+    "Warrior",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Mesmer",
+     "Backfire"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Second Wind"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Disruption"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Demise"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Worry"
+    ],
+    [
+     "Necromancer",
+     "Animate Bone Minions"
+    ],
+    [
+     "Necromancer",
+     "Animate Flesh Golem"
+    ],
+    [
+     "Necromancer",
+     "Barbs"
+    ],
+    [
+     "Necromancer",
+     "Glyph of Essence"
+    ],
+    [
+     "Necromancer",
+     "Glyph of Lesser Energy"
+    ],
+    [
+     "Necromancer",
+     "Mark of Pain"
+    ],
+    [
+     "Necromancer",
+     "Rend Enchantments"
+    ],
+    [
+     "Necromancer",
+     "Well of the Profane"
+    ],
+    [
+     "Warrior",
+     "Death Pact Signet"
+    ],
+    [
+     "Warrior",
+     "Dolyak Signet"
+    ],
+    [
+     "Warrior",
+     "Dolyak Signet"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Gash"
+    ],
+    [
+     "Warrior",
+     "Hundred Blades"
+    ],
+    [
+     "Warrior",
+     "Hundred Blades"
+    ],
+    [
+     "Warrior",
+     "Protector's Defense"
+    ],
+    [
+     "Warrior",
+     "Protector's Defense"
+    ],
+    [
+     "Warrior",
+     "Sever Artery"
+    ],
+    [
+     "Warrior",
+     "Silverwing Slash"
+    ],
+    [
+     "Warrior",
+     "Silverwing Slash"
+    ],
+    [
+     "Warrior",
+     "Standing Slash"
+    ],
+    [
+     "Warrior",
+     "Sun and Moon Slash"
+    ],
+    [
+     "Warrior",
+     "Sun and Moon Slash"
+    ]
+   ]
+  },
+  {
+   "report": "953160c4-6607-5914-aded-7591cd8604ea",
+   "guild": "hdm",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 4,
+   "professions": [
+    "Mesmer",
+    "Necromancer",
+    "Warrior",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Mesmer",
+     "Backfire"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Second Wind"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Demise"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Worry"
+    ],
+    [
+     "Necromancer",
+     "Barbs"
+    ],
+    [
+     "Necromancer",
+     "Corrupt Enchantment"
+    ],
+    [
+     "Necromancer",
+     "Defile Flesh"
+    ],
+    [
+     "Necromancer",
+     "Foul Feast"
+    ],
+    [
+     "Necromancer",
+     "Mark of Pain"
+    ],
+    [
+     "Necromancer",
+     "Resurrection Signet"
+    ],
+    [
+     "Necromancer",
+     "Weaken Armor"
+    ],
+    [
+     "Necromancer",
+     "Well of the Profane"
+    ],
+    [
+     "Warrior",
+     "Body Blow"
+    ],
+    [
+     "Warrior",
+     "Death Pact Signet"
+    ],
+    [
+     "Warrior",
+     "Dolyak Signet"
+    ],
+    [
+     "Warrior",
+     "Dolyak Signet"
+    ],
+    [
+     "Warrior",
+     "Final Thrust"
+    ],
+    [
+     "Warrior",
+     "Final Thrust"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Gash"
+    ],
+    [
+     "Warrior",
+     "Hundred Blades"
+    ],
+    [
+     "Warrior",
+     "Hundred Blades"
+    ],
+    [
+     "Warrior",
+     "Power Attack"
+    ],
+    [
+     "Warrior",
+     "Sever Artery"
+    ],
+    [
+     "Warrior",
+     "Standing Slash"
+    ],
+    [
+     "Warrior",
+     "Sun and Moon Slash"
+    ],
+    [
+     "Warrior",
+     "Sun and Moon Slash"
+    ]
+   ]
+  },
+  {
+   "report": "a6d52f60-03a9-58c4-a687-3bcf77eca500",
+   "guild": "RV",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Elementalist",
+    "Elementalist",
+    "Mesmer",
+    "Mesmer",
+    "Necromancer",
+    "Ritualist"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Arc Lightning"
+    ],
+    [
+     "Elementalist",
+     "Blinding Flash"
+    ],
+    [
+     "Elementalist",
+     "Blurred Vision"
+    ],
+    [
+     "Elementalist",
+     "Chain Lightning"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Glowing Ice"
+    ],
+    [
+     "Elementalist",
+     "Ice Spikes"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Shatterstone"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Elementalist",
+     "Whirlwind"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Drain Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Echo"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Gaze of Contempt"
+    ],
+    [
+     "Mesmer",
+     "Guilt"
+    ],
+    [
+     "Mesmer",
+     "Overload"
+    ],
+    [
+     "Mesmer",
+     "Power Block"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Disruption"
+    ],
+    [
+     "Necromancer",
+     "Angorodon's Gaze"
+    ],
+    [
+     "Necromancer",
+     "Caltrops"
+    ],
+    [
+     "Necromancer",
+     "Corrupt Enchantment"
+    ],
+    [
+     "Necromancer",
+     "Faintheartedness"
+    ],
+    [
+     "Necromancer",
+     "Insidious Parasite"
+    ],
+    [
+     "Necromancer",
+     "Signet of Twilight"
+    ],
+    [
+     "Necromancer",
+     "Soul Barbs"
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Dash"
+    ],
+    [
+     "Ritualist",
+     "Essence Strike"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ]
+   ]
+  },
+  {
+   "report": "a83889d5-a508-57ac-a814-beb81b66b539",
+   "guild": "xxx",
+   "month": "2026-09",
+   "kind": "balanced",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Dervish",
+    "Mesmer",
+    "Mesmer",
+    "Necromancer",
+    "Ranger",
+    "Warrior"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Avatar of Balthazar"
+    ],
+    [
+     "Dervish",
+     "Death Pact Signet"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Harrier's Haste"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Mystic Corruption"
+    ],
+    [
+     "Dervish",
+     "Signet of Pious Restraint"
+    ],
+    [
+     "Dervish",
+     "Wearying Strike"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Dash"
+    ],
+    [
+     "Mesmer",
+     "Drain Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Empathy"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Flesh of My Flesh"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Psychic Instability"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Recall"
+    ],
+    [
+     "Necromancer",
+     "Angorodon's Gaze"
+    ],
+    [
+     "Necromancer",
+     "Caltrops"
+    ],
+    [
+     "Necromancer",
+     "Dash"
+    ],
+    [
+     "Necromancer",
+     "Defile Defenses"
+    ],
+    [
+     "Necromancer",
+     "Enfeeble"
+    ],
+    [
+     "Necromancer",
+     "Faintheartedness"
+    ],
+    [
+     "Necromancer",
+     "Foul Feast"
+    ],
+    [
+     "Necromancer",
+     "Weaken Knees"
+    ],
+    [
+     "Ranger",
+     "Apply Poison"
+    ],
+    [
+     "Ranger",
+     "Distracting Shot"
+    ],
+    [
+     "Ranger",
+     "Hunter's Shot"
+    ],
+    [
+     "Ranger",
+     "Lightning Reflexes"
+    ],
+    [
+     "Ranger",
+     "Marauder's Shot"
+    ],
+    [
+     "Ranger",
+     "Natural Stride"
+    ],
+    [
+     "Ranger",
+     "Practiced Stance"
+    ],
+    [
+     "Ranger",
+     "Savage Shot"
+    ],
+    [
+     "Warrior",
+     "\"Coward!\""
+    ],
+    [
+     "Warrior",
+     "Auspicious Blow"
+    ],
+    [
+     "Warrior",
+     "Crushing Blow"
+    ],
+    [
+     "Warrior",
+     "Death's Charge"
+    ],
+    [
+     "Warrior",
+     "Flail"
+    ],
+    [
+     "Warrior",
+     "Hammer Bash"
+    ],
+    [
+     "Warrior",
+     "Protector's Strike"
+    ],
+    [
+     "Warrior",
+     "Sprint"
+    ]
+   ]
+  },
+  {
+   "report": "ad75813a-2393-56f4-aee1-975ff4c85196",
+   "guild": "Men",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 3,
+   "professions": [
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Blurred Vision"
+    ],
+    [
+     "Elementalist",
+     "Double Dragon"
+    ],
+    [
+     "Elementalist",
+     "Earth Attunement"
+    ],
+    [
+     "Elementalist",
+     "Fire Attunement"
+    ],
+    [
+     "Elementalist",
+     "Flame Djinn's Haste"
+    ],
+    [
+     "Elementalist",
+     "Gale"
+    ],
+    [
+     "Elementalist",
+     "Glowing Gaze"
+    ],
+    [
+     "Elementalist",
+     "Glowing Ice"
+    ],
+    [
+     "Elementalist",
+     "Glowstone"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Incendiary Bonds"
+    ],
+    [
+     "Elementalist",
+     "Lava Font"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Lightning Touch"
+    ],
+    [
+     "Elementalist",
+     "Mirror of Ice"
+    ],
+    [
+     "Elementalist",
+     "Phoenix"
+    ],
+    [
+     "Elementalist",
+     "Recall"
+    ],
+    [
+     "Elementalist",
+     "Resurrection Signet"
+    ],
+    [
+     "Elementalist",
+     "Ride the Lightning"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Signet of Twilight"
+    ],
+    [
+     "Elementalist",
+     "Stone Sheath"
+    ],
+    [
+     "Elementalist",
+     "Stoning"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Ward Against Foes"
+    ],
+    [
+     "Elementalist",
+     "Water Attunement"
+    ],
+    [
+     "Elementalist",
+     "Whirlwind"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Elementalist",
+     "Winter's Embrace"
+    ]
+   ]
+  },
+  {
+   "report": "bad498e0-bdb7-5eab-a3c5-5fe2d79a00bb",
+   "guild": "chic",
+   "month": "2026-10",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 1,
+   "professions": [
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist",
+    "Elementalist"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "\"Fall Back!\""
+    ],
+    [
+     "Elementalist",
+     "\"Fall Back!\""
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Death Pact Signet"
+    ],
+    [
+     "Elementalist",
+     "Deep Freeze"
+    ],
+    [
+     "Elementalist",
+     "Deep Freeze"
+    ],
+    [
+     "Elementalist",
+     "Deep Freeze"
+    ],
+    [
+     "Elementalist",
+     "Deep Freeze"
+    ],
+    [
+     "Elementalist",
+     "Deep Freeze"
+    ],
+    [
+     "Elementalist",
+     "Deep Freeze"
+    ],
+    [
+     "Elementalist",
+     "Dragon's Stomp"
+    ],
+    [
+     "Elementalist",
+     "Elemental Attunement"
+    ],
+    [
+     "Elementalist",
+     "Elemental Attunement"
+    ],
+    [
+     "Elementalist",
+     "Elemental Attunement"
+    ],
+    [
+     "Elementalist",
+     "Elemental Attunement"
+    ],
+    [
+     "Elementalist",
+     "Elemental Attunement"
+    ],
+    [
+     "Elementalist",
+     "Elemental Attunement"
+    ],
+    [
+     "Elementalist",
+     "Elemental Attunement"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Freezing Gust"
+    ],
+    [
+     "Elementalist",
+     "Frozen Soil"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Glyph of Sacrifice"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Icy Prism"
+    ],
+    [
+     "Elementalist",
+     "Magnetic Surge"
+    ],
+    [
+     "Elementalist",
+     "Protective Was Kaolai"
+    ],
+    [
+     "Elementalist",
+     "Protective Was Kaolai"
+    ],
+    [
+     "Elementalist",
+     "Rust"
+    ],
+    [
+     "Elementalist",
+     "Rust"
+    ],
+    [
+     "Elementalist",
+     "Rust"
+    ],
+    [
+     "Elementalist",
+     "Swirling Aura"
+    ],
+    [
+     "Elementalist",
+     "Teinai's Crystals"
+    ],
+    [
+     "Elementalist",
+     "Ward Against Foes"
+    ],
+    [
+     "Elementalist",
+     "Ward Against Melee"
+    ],
+    [
+     "Elementalist",
+     "Ward of Stability"
+    ]
+   ]
+  },
+  {
+   "report": "bca7f248-b0a7-5c15-a018-914233c74a70",
+   "guild": "True",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 5,
+   "professions": [
+    "Dervish",
+    "Mesmer",
+    "Ranger"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Avatar of Grenth"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Heart of Holy Flame"
+    ],
+    [
+     "Dervish",
+     "Imbue Health"
+    ],
+    [
+     "Dervish",
+     "Intimidating Aura"
+    ],
+    [
+     "Dervish",
+     "Mystic Sweep"
+    ],
+    [
+     "Dervish",
+     "Rending Touch"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Echo"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Lyssa's Balance"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Ranger",
+     "Brutal Strike"
+    ],
+    [
+     "Ranger",
+     "Call of Protection"
+    ],
+    [
+     "Ranger",
+     "Enraged Lunge"
+    ],
+    [
+     "Ranger",
+     "Feral Aggression"
+    ],
+    [
+     "Ranger",
+     "Lyssa's Balance"
+    ],
+    [
+     "Ranger",
+     "Predator's Pounce"
+    ],
+    [
+     "Ranger",
+     "Signet of Disenchantment"
+    ]
+   ]
+  },
+  {
+   "report": "cc9d407a-a53a-5925-ab3b-6cf51e897b69",
+   "guild": "chic",
+   "month": "2026-09",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 2,
+   "professions": [
+    "Dervish",
+    "Mesmer",
+    "Necromancer",
+    "Paragon",
+    "Paragon",
+    "Ritualist"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Aura of Thorns"
+    ],
+    [
+     "Dervish",
+     "Avatar of Lyssa"
+    ],
+    [
+     "Dervish",
+     "Balthazar's Rage"
+    ],
+    [
+     "Dervish",
+     "Eremite's Zeal"
+    ],
+    [
+     "Dervish",
+     "Fleeting Stability"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Pious Assault"
+    ],
+    [
+     "Dervish",
+     "Wearying Strike"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Psychic Instability"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Recall"
+    ],
+    [
+     "Necromancer",
+     "Caltrops"
+    ],
+    [
+     "Necromancer",
+     "Dark Escape"
+    ],
+    [
+     "Necromancer",
+     "Defile Defenses"
+    ],
+    [
+     "Necromancer",
+     "Insidious Parasite"
+    ],
+    [
+     "Necromancer",
+     "Signet of Lost Souls"
+    ],
+    [
+     "Necromancer",
+     "Weaken Knees"
+    ],
+    [
+     "Paragon",
+     "\"Go for the Eyes!\""
+    ],
+    [
+     "Paragon",
+     "\"Make Your Time!\""
+    ],
+    [
+     "Paragon",
+     "\"None Shall Pass!\""
+    ],
+    [
+     "Paragon",
+     "\"The Power Is Yours!\""
+    ],
+    [
+     "Paragon",
+     "\"To the Limit!\""
+    ],
+    [
+     "Paragon",
+     "Aggressive Refrain"
+    ],
+    [
+     "Paragon",
+     "Aggressive Refrain"
+    ],
+    [
+     "Paragon",
+     "Angelic Bond"
+    ],
+    [
+     "Paragon",
+     "Aria of Zeal"
+    ],
+    [
+     "Paragon",
+     "Hasty Refrain"
+    ],
+    [
+     "Paragon",
+     "Mighty Throw"
+    ],
+    [
+     "Paragon",
+     "Mighty Throw"
+    ],
+    [
+     "Paragon",
+     "Unblockable Throw"
+    ],
+    [
+     "Paragon",
+     "Vicious Attack"
+    ],
+    [
+     "Ritualist",
+     "Boon of Creation"
+    ],
+    [
+     "Ritualist",
+     "Displacement"
+    ],
+    [
+     "Ritualist",
+     "Famine"
+    ],
+    [
+     "Ritualist",
+     "Quickening Zephyr"
+    ],
+    [
+     "Ritualist",
+     "Shadowsong"
+    ],
+    [
+     "Ritualist",
+     "Shelter"
+    ],
+    [
+     "Ritualist",
+     "Spirit Siphon"
+    ],
+    [
+     "Ritualist",
+     "Union"
+    ]
+   ]
+  },
+  {
+   "report": "cd1bd099-fea6-54d6-aae9-d3d76505e4e7",
+   "guild": "True",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 5,
+   "professions": [
+    "Dervish",
+    "Dervish",
+    "Mesmer"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Avatar of Grenth"
+    ],
+    [
+     "Dervish",
+     "Avatar of Grenth"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Heart of Holy Flame"
+    ],
+    [
+     "Dervish",
+     "Heart of Holy Flame"
+    ],
+    [
+     "Dervish",
+     "Imbue Health"
+    ],
+    [
+     "Dervish",
+     "Imbue Health"
+    ],
+    [
+     "Dervish",
+     "Intimidating Aura"
+    ],
+    [
+     "Dervish",
+     "Intimidating Aura"
+    ],
+    [
+     "Dervish",
+     "Mystic Sweep"
+    ],
+    [
+     "Dervish",
+     "Mystic Sweep"
+    ],
+    [
+     "Dervish",
+     "Rending Touch"
+    ],
+    [
+     "Dervish",
+     "Rending Touch"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Echo"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Lyssa's Balance"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ]
+   ]
+  },
+  {
+   "report": "d9e8531e-e43b-594a-acad-6737954e1230",
+   "guild": "DMG",
+   "month": "2026-09",
+   "kind": "split",
+   "variant": "4/4",
+   "backline_monks": 2,
+   "professions": [
+    "Dervish",
+    "Dervish",
+    "Mesmer",
+    "Mesmer",
+    "Monk",
+    "Necromancer"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Attacker's Insight"
+    ],
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Avatar of Grenth"
+    ],
+    [
+     "Dervish",
+     "Avatar of Lyssa"
+    ],
+    [
+     "Dervish",
+     "Death Pact Signet"
+    ],
+    [
+     "Dervish",
+     "Fleeting Stability"
+    ],
+    [
+     "Dervish",
+     "Grenth's Aura"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Mirage Cloak"
+    ],
+    [
+     "Dervish",
+     "Mystic Regeneration"
+    ],
+    [
+     "Dervish",
+     "Watchful Intervention"
+    ],
+    [
+     "Dervish",
+     "Wearying Strike"
+    ],
+    [
+     "Dervish",
+     "Whirling Charge"
+    ],
+    [
+     "Mesmer",
+     "Backfire"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Cry of Frustration"
+    ],
+    [
+     "Mesmer",
+     "Dash"
+    ],
+    [
+     "Mesmer",
+     "Dash"
+    ],
+    [
+     "Mesmer",
+     "Drain Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Energy Burn"
+    ],
+    [
+     "Mesmer",
+     "Energy Surge"
+    ],
+    [
+     "Mesmer",
+     "Mind Wrack"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Psychic Instability"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Recall"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Demise"
+    ],
+    [
+     "Monk",
+     "Aegis"
+    ],
+    [
+     "Monk",
+     "Castigation Signet"
+    ],
+    [
+     "Monk",
+     "Dash"
+    ],
+    [
+     "Monk",
+     "Shadow of Haste"
+    ],
+    [
+     "Monk",
+     "Shielding Hands"
+    ],
+    [
+     "Monk",
+     "Word of Censure"
+    ],
+    [
+     "Necromancer",
+     "Angorodon's Gaze"
+    ],
+    [
+     "Necromancer",
+     "Caltrops"
+    ],
+    [
+     "Necromancer",
+     "Corrupt Enchantment"
+    ],
+    [
+     "Necromancer",
+     "Dash"
+    ],
+    [
+     "Necromancer",
+     "Defile Defenses"
+    ],
+    [
+     "Necromancer",
+     "Foul Feast"
+    ],
+    [
+     "Necromancer",
+     "Insidious Parasite"
+    ],
+    [
+     "Necromancer",
+     "Soul Barbs"
+    ]
+   ]
+  },
+  {
+   "report": "e15c7ee4-dc82-5bbd-a9e9-5250306c9155",
+   "guild": "EDGE",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 3,
+   "professions": [
+    "Elementalist",
+    "Mesmer",
+    "Mesmer",
+    "Necromancer",
+    "Ritualist"
+   ],
+   "skills": [
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Aura of Restoration"
+    ],
+    [
+     "Elementalist",
+     "Chain Lightning"
+    ],
+    [
+     "Elementalist",
+     "Healing Breeze"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Mesmer",
+     "Accumulated Pain"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Conjure Phantasm"
+    ],
+    [
+     "Mesmer",
+     "Crippling Anguish"
+    ],
+    [
+     "Mesmer",
+     "Diversion"
+    ],
+    [
+     "Mesmer",
+     "Ether Feast"
+    ],
+    [
+     "Mesmer",
+     "Power Block"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Resurrection Signet"
+    ],
+    [
+     "Mesmer",
+     "Shadow Walk"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Mesmer",
+     "Signet of Disruption"
+    ],
+    [
+     "Mesmer",
+     "Signet of Distraction"
+    ],
+    [
+     "Mesmer",
+     "Signet of Recall"
+    ],
+    [
+     "Mesmer",
+     "Sprint"
+    ],
+    [
+     "Mesmer",
+     "Wastrel's Demise"
+    ],
+    [
+     "Necromancer",
+     "Enchanted Haste"
+    ],
+    [
+     "Necromancer",
+     "Faintheartedness"
+    ],
+    [
+     "Necromancer",
+     "Insidious Parasite"
+    ],
+    [
+     "Necromancer",
+     "Parasitic Bond"
+    ],
+    [
+     "Necromancer",
+     "Plague Sending"
+    ],
+    [
+     "Necromancer",
+     "Rip Enchantment"
+    ],
+    [
+     "Necromancer",
+     "Soul Barbs"
+    ],
+    [
+     "Necromancer",
+     "Weaken Knees"
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Dash"
+    ],
+    [
+     "Ritualist",
+     "Essence Strike"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ]
+   ]
+  },
+  {
+   "report": "e2026656-7597-5ac9-a204-f6833b79b9f6",
+   "guild": "Crew",
+   "month": "2026-11",
+   "kind": "split",
+   "variant": "4/4",
+   "backline_monks": 1,
+   "professions": [
+    "Dervish",
+    "Dervish",
+    "Elementalist",
+    "Mesmer",
+    "Ritualist",
+    "Ritualist",
+    "Ritualist"
+   ],
+   "skills": [
+    [
+     "Dervish",
+     "Attacker's Insight"
+    ],
+    [
+     "Dervish",
+     "Aura Slicer"
+    ],
+    [
+     "Dervish",
+     "Avatar of Lyssa"
+    ],
+    [
+     "Dervish",
+     "Dwayna's Touch"
+    ],
+    [
+     "Dervish",
+     "Fleeting Stability"
+    ],
+    [
+     "Dervish",
+     "Grenth's Aura"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Harrier's Grasp"
+    ],
+    [
+     "Dervish",
+     "Harrier's Haste"
+    ],
+    [
+     "Dervish",
+     "Heart of Fury"
+    ],
+    [
+     "Dervish",
+     "Mirage Cloak"
+    ],
+    [
+     "Dervish",
+     "Mystic Regeneration"
+    ],
+    [
+     "Dervish",
+     "Mystic Twister"
+    ],
+    [
+     "Dervish",
+     "Onslaught"
+    ],
+    [
+     "Dervish",
+     "Vow of Piety"
+    ],
+    [
+     "Elementalist",
+     "Air Attunement"
+    ],
+    [
+     "Elementalist",
+     "Gale"
+    ],
+    [
+     "Elementalist",
+     "Gaze of Contempt"
+    ],
+    [
+     "Elementalist",
+     "Lightning Hammer"
+    ],
+    [
+     "Elementalist",
+     "Lightning Strike"
+    ],
+    [
+     "Elementalist",
+     "Lightning Surge"
+    ],
+    [
+     "Elementalist",
+     "Shock Arrow"
+    ],
+    [
+     "Elementalist",
+     "Windborne Speed"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Lyssa's Balance"
+    ],
+    [
+     "Mesmer",
+     "Power Block"
+    ],
+    [
+     "Mesmer",
+     "Power Spike"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Shatter Enchantment"
+    ],
+    [
+     "Ritualist",
+     "\"You're All Alone!\""
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Dash"
+    ],
+    [
+     "Ritualist",
+     "Enchanted Haste"
+    ],
+    [
+     "Ritualist",
+     "Essence Strike"
+    ],
+    [
+     "Ritualist",
+     "Gaze from Beyond"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Mend Body and Soul"
+    ],
+    [
+     "Ritualist",
+     "Nightmare Weapon"
+    ],
+    [
+     "Ritualist",
+     "Protective Was Kaolai"
+    ],
+    [
+     "Ritualist",
+     "Recovery"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ],
+    [
+     "Ritualist",
+     "Weapon of Warding"
+    ],
+    [
+     "Ritualist",
+     "Wielder's Boon"
+    ]
+   ]
+  },
+  {
+   "report": "efbb469b-53a9-58ea-ac70-eeda1bc93c81",
+   "guild": "Book",
+   "month": "2026-11",
+   "kind": "other",
+   "variant": "",
+   "backline_monks": 4,
+   "professions": [
+    "Assassin",
+    "Assassin",
+    "Mesmer",
+    "Ritualist"
+   ],
+   "skills": [
+    [
+     "Assassin",
+     "Conjure Flame"
+    ],
+    [
+     "Assassin",
+     "Conjure Lightning"
+    ],
+    [
+     "Assassin",
+     "Critical Eye"
+    ],
+    [
+     "Assassin",
+     "Critical Eye"
+    ],
+    [
+     "Assassin",
+     "Critical Strike"
+    ],
+    [
+     "Assassin",
+     "Critical Strike"
+    ],
+    [
+     "Assassin",
+     "Death Blossom"
+    ],
+    [
+     "Assassin",
+     "Death Blossom"
+    ],
+    [
+     "Assassin",
+     "Fox Fangs"
+    ],
+    [
+     "Assassin",
+     "Golden Fang Strike"
+    ],
+    [
+     "Assassin",
+     "Golden Fang Strike"
+    ],
+    [
+     "Assassin",
+     "Jagged Strike"
+    ],
+    [
+     "Assassin",
+     "Jagged Strike"
+    ],
+    [
+     "Assassin",
+     "Way of the Assassin"
+    ],
+    [
+     "Assassin",
+     "Way of the Assassin"
+    ],
+    [
+     "Assassin",
+     "Wild Strike"
+    ],
+    [
+     "Mesmer",
+     "Blackout"
+    ],
+    [
+     "Mesmer",
+     "Complicate"
+    ],
+    [
+     "Mesmer",
+     "Diversion"
+    ],
+    [
+     "Mesmer",
+     "Mantra of Concentration"
+    ],
+    [
+     "Mesmer",
+     "Power Block"
+    ],
+    [
+     "Mesmer",
+     "Shame"
+    ],
+    [
+     "Mesmer",
+     "Well of the Profane"
+    ],
+    [
+     "Ritualist",
+     "Bloodsong"
+    ],
+    [
+     "Ritualist",
+     "Dash"
+    ],
+    [
+     "Ritualist",
+     "Essence Strike"
+    ],
+    [
+     "Ritualist",
+     "Lamentation"
+    ],
+    [
+     "Ritualist",
+     "Rejuvenation"
+    ],
+    [
+     "Ritualist",
+     "Renewing Surge"
+    ],
+    [
+     "Ritualist",
+     "Spirit Burn"
+    ],
+    [
+     "Ritualist",
+     "Spirit Light Weapon"
+    ]
+   ]
   }
- ]
+ ],
+ "leftover": {
+  "kind": "balanced",
+  "variant": "",
+  "tier": "fairly sure",
+  "applies_to": "teams rule C calls balanced only because nothing else fits (the 'balanced leftover' tier), not reached by any label or by the same-sub-build tier",
+  "words": "\"For 1; I think that's fine. For 2: yM, 7 Sep: Decapitate, Coward, two Word of Censure is balanced spike; xxx, 18 Sep: Coward/Avatar of Balthazar with Weaken Knees and an Aura of Faith monk balanced; DMG, 13 Sep: two Dervish avatars, Corrupt Enchantment 4/4; Crew, 19 Sep and 26 Sep balanced spike; Crew, 17 Nov and 21 Nov: 4/4; the rest are other\n\n3. True; chic; RV, 11 Nov (12%) hexway; the rest are other.\" (5 December 2026, on c30-build-kinds-4.md section 5; 1 = the 266 balanced leftovers, 2 = Appendix A, the 23 unplaced, 3 = Appendix B, the six teams placed by the hex alternative alone)",
+  "part": "1",
+  "note": "C30's measured accuracy of the leftover against his later labels: 561 of 617 balanced (91%)."
+ }
 }

@@ -878,7 +878,7 @@ def death_attempt(attempts, pressure, deaths):
         d.setdefault("facts", {})["attempt"] = {"kind": "none (the engine's fallback)"} if r is None else {"kind": attempt_kind(r), "t": r["t"]}
 
 
-# ---- head 1b: the kind of build (C30's fourth pass: his labels and rule C, data/build_kinds.json; C30's rule B as the check; Fable Analysis 19's Part 2 A)
+# ---- head 1b: the kind of build (C33's kit: his labels and rule C, data/build_kinds.json; C30's rule B as the check; Fable Analysis 19's Part 2 A)
 BK_SPLIT_SHARE = 0.5           # rule B (c30/ruleB.py): split out for half the match or more ...
 BK_SPLIT_NPC = 4               # ... or four NPCs or more killed on splits of two or more: split-like
 BK_FEW_KILLS = 5               # under five kills: too few kills to read
@@ -1005,7 +1005,7 @@ def _bk_beh(M, attempts, tm):
 
 
 def build_kinds(M, attempts):
-    """Each team's kind of build on the match's record (`build_kind`, by team), from data/build_kinds.json (C30's fourth pass, c30/job3.py): his team
+    """Each team's kind of build on the match's record (`build_kind`, by team), from data/build_kinds.json (C33's kit, c33/job3.py and final.py): his team
     label, his line-up label, his group label, the same line-up as a team he labelled, else rule C, else not placed (counted, never defaulted, R-460);
     `check` is rule B's reading of what it did in this match and never changes the kind. gvg.report's record of the match is where the bars are: a
     match without one stops the reading (R-460)."""
@@ -1050,11 +1050,11 @@ def build_kinds(M, attempts):
         elif gl: k, v, told = gl["kind"], gl["variant"], f"his group label ({gl['group']})"
         elif sim: k, v, told = sim[1]["kind"], sim[1]["variant"], f"the same line-up as his label ({sim[1]['report'][:8]} {sim[1]['guild']}, {sim[0]:.2f} of skills shared)"
         elif rk is None: k, v, told = "", "", "no rule holds"
-        elif rk == "balanced": k, v, told = "balanced", "", "no signature found"
+        elif rk == "balanced": k, v, told = "balanced", "", "no signature found" + (f" (the balanced leftover, {doc['leftover']['tier']}: his yes)" if doc.get("leftover") else "")
         else: k, v, told = rk, rv, f"rule C {rn} ({'he backed it' if backed is True else 'he partly backed it' if backed == 'half' else 'he has not seen it'})"
         if k and not v and rk == k: v = rv
         kind = KN[k]
-        if told == "no signature found" and not whole and doc.get("partly_seen_without_signature"):
+        if told.startswith("no signature found") and not whole and doc.get("partly_seen_without_signature"):
             kind, v, told = doc["partly_seen_without_signature"], "", "bars partly seen and no signature (rule C would read balanced)"
         b, g = _bk_beh(M, attempts, tm)
         ev = e8.get(k) if k else None
