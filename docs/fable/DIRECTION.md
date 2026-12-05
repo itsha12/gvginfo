@@ -52,8 +52,9 @@ call was the better one is found by the hypotheses (R-1038, below).
   the fight held alike and a check of what would show if nothing were there. The price then says what the result is
   worth in the spot. Win chance is read second, never first: it is the noisiest thing that can be measured.
 - **What the price can do with a result.** It sizes a death by the seconds to the base res (about 4, 6 and 9 points in
-  a close game) and by the players left, and it is fair afterwards whoever died. A monk down 45 s or more costs about
-  5 points more than another player down as long; a monk lost with no res ready is the one place it looks too kind.
+  a close game) and by the players left, and it is fair afterwards whoever died. A backline monk down over
+  90 s costs about 7 points more than another player down as long (21 deaths); at 45 to 90 s about 4 points, not
+  told from chance; a monk lost with no res ready is the one place it looks too kind.
 - **Three kinds of answer, all results.** A hypothesis holds; it shows no difference; or there are too few cases to
   say. The third is not a failure and is said as it is.
 - **A prediction and a weighing (R-1045).** "Which choice leads to more kills, or the flag in" is a prediction,
