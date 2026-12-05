@@ -11,7 +11,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **The second engine round: yes (5 December), on his condition.** The kind of build is stored on every team in
   his own kinds and the round neither lands nor goes to its trial until it is in. Reading builds the other heads
   now (`fa19-spec-engine-round-2.md`). Waiting on him later: his confirmation of the kinds' rules (from C30), then
-  his word for the round's checkpoint, then the one fit of the price (R-1049).
+  the trial runs when 1b passes (his yes), then the fit of the price when Fable Analysis says it is good to go (R-1052).
 - **His kinds of build: answered** in words and 36 labelled matches (pure spike; 8v8 pressure: hexway, AoD train;
   split: dual ele split, 4/4; balanced; balanced spike). C30 reads the matches and drafts the rules; they go to him
   to confirm, with any teams the rules cannot place as links for him to label.
@@ -40,7 +40,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1051, SO THE NEXT RULING IS R-1052)
+## State (2026-12-04; rulings to R-1052, SO THE NEXT RULING IS R-1053)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
