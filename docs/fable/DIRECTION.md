@@ -252,7 +252,8 @@ call was the better one is found by the hypotheses (R-1038, below).
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
 - **From the hypotheses, for the next fit of record,** each judged by the ruler: a monk lost with no res ready (a team
   then does about 3 points worse than the price says); a death with the base res 20 s or less away for a player who
-  comes back at the base (about 2 too kind); a second death of the same player (the price is slow on it).
+  comes back at the base (about 2 too kind); a second death of the same player (the price is slow on it); a boost that becomes certain before either Lord is
+  read (about 46 points in one step, 9 times in 1,007 matches; `docs/opus/price-steps-1.md`).
 - **Readings the hypotheses that hold will need:** at a spike, whether a lower-morale target stood in reach, and
   whether each target stood in reach of his own monks; at two or more of their damage dealers dead, who took the flag
   and when. Not specified. What a fight on given terms usually costs is specified (the yardstick, above).
