@@ -3,8 +3,12 @@
 State: 5 December 2026. The price is settled (`docs/fable/price-call-1.md`). The way to the better call has
 changed (R-1038): his hypotheses are tested on their direct results and then priced, and new hypotheses come from
 blind situations he judges. The first five are read (`docs/opus/hypotheses-1.md`). The even fight is no play of its
-own (R-1034). The push on the Lord waits for his answers (R-1030). His marks on the first ten situations are read
-and give twelve more hypotheses; the usual-deaths yardstick is specified (R-1041, R-1043).
+own (R-1034). The push on the Lord waits for his answers (R-1030). His marks on the first ten situations gave
+H6 to H17; his tactics lines and the past tests gave H18 to H34
+(R-1048). H6 to H12 are read (`docs/opus/hypotheses-2.md`), H18 to H34 are read and being re-cut. The
+usual-deaths yardstick is built (`docs/opus/usual-deaths-1.md`); missed saves are sized and closed as the
+reason for a gap (`docs/opus/h35-1.md`). Set 2 of the situations (numbers down from deaths, R-1047) is being
+drawn.
 
 ## What the engine must do (his three needs, paraphrased)
 1. **Coverage:** the report gives a named play and cause to the chance's movement. No big swing, and no long stretch
@@ -28,6 +32,14 @@ and the flag told in five states. One stays owed: the price does not see a Lord 
 next fit or when a Lord hypothesis needs a price. Nothing on the flag or the Lord push is built meanwhile. Whether a
 call was the better one is found by the hypotheses (R-1038, below).
 
+## How he wants the work run (5 December)
+- Readings go to a file; a chat carries one or two lines. The co-ordinator hears from Fable Analysis only when
+  a batch is read (a digest in plain GvG terms, with the file) or a question for him is ready and checked.
+- The co-ordinator runs the builders. A builder messages Fable Analysis once a finished batch, or for a GvG
+  word or a definition.
+- Questions on how a report line reads, or which figure it shows, are not put to him until the report's final
+  form (R-1046). They are kept in "What waits".
+
 ## How the better call is found (R-1038, R-1032)
 - **What was tried and is closed.** Setting teams who made one call beside teams who made the other in like spots does
   not name a better call for the flag decisions: no method's verdict holds on matches it has not seen
@@ -44,6 +56,15 @@ call was the better one is found by the hypotheses (R-1038, below).
   5 points more than another player down as long; a monk lost with no res ready is the one place it looks too kind.
 - **Three kinds of answer, all results.** A hypothesis holds; it shows no difference; or there are too few cases to
   say. The third is not a failure and is said as it is.
+- **A prediction and a weighing (R-1045).** "Which choice leads to more kills, or the flag in" is a prediction,
+  and the data tests predictions. "What would you do" is a weighing, built from priced predictions. So every
+  hypothesis names, for each choice, the result it is claimed to gain and the result it is claimed to give up,
+  and each is given its own verdict. His choice on a blind situation is kept as the check on the weighing. A
+  choice that gains what it claims and pays what it costs is filed as a trade, with both sizes.
+- **Was the team free to choose.** Tests that set acting at once against waiting, or staying against falling
+  back, hold the fight alike and also hold whether the team was under a kill attempt or had just lost a
+  player. A team driven back is not a team that chose to fall back. No reading of "a fall back that was
+  chosen" exists yet; where a test needs one it says how it told the two apart.
 - **Where hypotheses come from.** Real moments described in text for him to judge blind: no outcome, no win chance, no
   engine reading, a line for his reason. His reason is turned into the next hypothesis. Easy moments first (one
   decision live, the game in the balance), then two decisions at once, then sequences. He marks them on the site
@@ -51,16 +72,46 @@ call was the better one is found by the hypotheses (R-1038, below).
   `data/situations/marks.json`. Sealed answers never go on the page or in the repository.
 - **His earlier marks.** The 67 flag card marks were made with the engine's reading on the card and carry no reasons.
   They are not used as a test of a call again.
-- **Read so far** (`docs/opus/hypotheses-1.md`): a spike on a player at -16 to -30% kills 11 points more often than on
-  one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With two or more of their
-  damage dealers dead, staying or running on the 8 monk gives about one more kill in 90 s than running on a damage
-  dealer, with the fight held alike; the 8 monk's flag gets in about 14 points less often (holds on kills). Running a
-  flag while two or more are away on an unanswered split: no difference in his picture. Capping first as eight against
-  seven with one back: too few cases.
-- **What his sentence needs, part by part (R-1041 to R-1043).** What happened and what the deaths cost are read. The
-  call comes from the hypotheses. "The execution was lacking" means the team's deaths set against what teams on those
-  terms usually take (R-1043): the usual-deaths yardstick. A call is judged also when the game is already tilted, its
-  worth given as it was (R-1042): the figure comes from the direct result and the price, and is often about a point.
+- **Read so far.** `docs/opus/hypotheses-1.md`: a spike on a player at -16 to -30% kills 11 points more often
+  than on one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With two or
+  more of their damage dealers dead, staying or running on the 8 monk gives about one more kill in 90 s than
+  running on a damage dealer; the 8 monk's flag gets in about 14 points less often (holds on kills). Running a
+  flag while two or more are away on an unanswered split: no difference. Capping first as eight against seven
+  with one back: too few.
+  `docs/opus/hypotheses-2.md`: a numbers edge gives more kills when their monks are low on energy (holds);
+  whether the edge lasts cannot be read as asked. Up a player because their runner is away, keeping everyone
+  gains a little in kills and costs our flag (leans). A main group down by its own split does not die if it
+  stays (his prediction not shown); a chosen fall back gains no flag and leans to a cost in deaths. A split
+  that has hit nothing, called back and a flag run: too few (8 cases); left out it takes almost nothing more.
+  Going out to meet their runner while holding the stand stops his flag 23 points more often (holds) and
+  changes nothing seen two minutes on. A player on a first death penalty dies again more often with his deaths
+  so far held (holds); heavier death penalty, too few.
+  H18 to H34 (the notes of Fable Analysis 15; the pages `hypotheses-3.md` and `hypotheses-4.md` follow their
+  re-cuts): a lone attacker in the base is collapsed on with a snare and held one against one without (holds,
+  both halves). A pushed runner is helped by one or two (holds); three or more lose a helper for no more
+  flags. A dead damage dealer is raised in the fight when the base res is 40 s or more off (holds on kills;
+  re-cut). After our cap with their flag on its way, and after their cap, the kills claimed for staying or
+  waiting do not show (re-cut on deaths). Their boost 30 s off with no run of ours: staying in the fight gains
+  for a team not losing; falling back is not shown to be free for a team that is (re-cut on wipes). The runner
+  kept in and sent at the last second: a trade, a fifth of a kill against their boost landing more often
+  (re-cut). Their split on our NPCs as their runner leaves: keeping our runner home saves no NPCs. Up from
+  kills at the stand, pushing in takes about one NPC more and costs our own flag (his line on the last 30 s
+  before their res: re-cut). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk
+  alone against three, too few for the net. In their base at their base res, and waiting for raised players:
+  too few, for good (teams nearly always stay; 9 waits).
+- **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost
+  are read. The call comes from the hypotheses. "The execution was lacking" is the team's deaths set against
+  what any team on those terms usually takes (the usual-deaths yardstick; sound as a count). Missed saves are
+  sized (an interrupt not landed about 8 points of one kill attempt, a prot not landed by 2 s after the hit
+  about 10, a heal about 5; against the fastest quarter of kills only the interrupt helps) and are closed as
+  the reason for a gap: every team misses at about the same rate, and about ten more misses make one more
+  death. A day far over usual shows as more kill attempts faced, more kills inside a second and a backline
+  already a monk short; monks in reach, casts stopped and the speed of a save are the same on good and bad
+  days. The extra deaths come in runs (each death within 20 s of the one before), and on a bad day every
+  first death is followed by more; the first death itself looks the same on good and bad days (H37, a count,
+  being re-cut without the match's end). So the unit for "the execution was lacking" is likely the slide: its
+  first death, what the team did next, how many followed. Not specified until the re-cut is in. A call is
+  judged also when the game is already tilted (R-1042).
 - **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 25 a match), how
   many a hypothesis that holds speaks to. After the first five: about 2 in 25. Situations are aimed at the commonest
   moments: numbers at the main fight (6 a match), splits (4), their boost coming (3), a team pinned (3), the base res
@@ -125,8 +176,8 @@ call was the better one is found by the hypotheses (R-1038, below).
    - the even fight is off the list as a play (R-1034): a decision sets the terms of a fight and the fight is where it
      is carried out. What a fight on given terms usually costs is the usual-deaths yardstick (R-1043): specified as a
      measurement on stored data, terms only (numbers, death penalty, monks alive, place and NPCs, res, the minute; a
-     second version with monk energy), nothing that is itself execution. No line says a team's execution was lacking
-     from it unless a guild's gap in half its matches goes with its gap in the other half;
+     second version with monk energy), nothing that is itself execution. The yardstick is built and sound as a count; its
+     test of a guild's gap in half its matches against the other half is in `docs/opus/usual-deaths-1.md`. No report line is fixed from it (R-1046);
    - beside these, the hypotheses: each new one read by an Opus builder on stored data, results to Fable Analysis.
      None changes the engine until Fable Analysis specifies a reading from the ones that hold.
 3. **Reading's steps after those plays:** 8 (the setups of a kill attempt's skills), 7 (a play's figures: setups, Spell
@@ -178,20 +229,30 @@ call was the better one is found by the hypotheses (R-1038, below).
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
 - **From the hypotheses, for the next fit of record,** each judged by the ruler: a monk lost with no res ready (a team
   then does about 3 points worse than the price says); a death with the base res 20 s or less away for a player who
-  comes back at the base (about 2 too kind); a death on heavy death penalty (the price takes part of the cost up to
-  90 s late).
+  comes back at the base (about 2 too kind); a second death of the same player (the price is slow on it).
 - **Readings the hypotheses that hold will need:** at a spike, whether a lower-morale target stood in reach, and
   whether each target stood in reach of his own monks; at two or more of their damage dealers dead, who took the flag
   and when. Not specified. What a fight on given terms usually costs is specified (the yardstick, above).
-- **What each kind of missed fault costs** (his thought, for later): the yardstick at the level of the fault. His
-  guess as a hypothesis: a missed interrupt is less deadly than a missed prot, which is less deadly than a missed
-  heal. It needs the kill attempts the target survived, with the same save open, not only the deaths.
+- **What each kind of missed save costs: read** (`docs/opus/h35-1.md`). His order (interrupt, prot, heal) is
+  not shown; a missed heal costs less than a missed prot, and the heal is worth more under pressure than
+  against a spike.
+- **Waits for the report's final form (R-1046), not put to him now:** how a gap to usual deaths is worded; how
+  a miss is worded and priced in a line (usually a fraction of a death); how a prediction that held with no
+  priced gain behind it is said (their runner met and his flag stopped, nothing different two minutes on).
+- **Checks owed against the raw record (R-707):** gvg.report's energy estimate (every test using monk energy
+  rests on it); deaths that stand again within 3 s with no res cast (about 5% of recorded deaths; under check).
+- **Monk energy is one figure, the total counting a single high set (R-1044).** The yardstick's second version
+  is on the double-high scale and is re-cut on this figure when it is next run.
 - **The situations' descriptions lack, by his marks:** each team's snares, interrupts and res skills; whether a
   target stands in reach of his own monks; where a dead player died; an option for an order of acts.
-- **Still open with him:** how long a player raised at the base res takes to rejoin the fight; what a lone player
+- **Still open with him:** what a lone player
   between fights usually is; whose a kill is when a decision set the terms (Fable Analysis 9's note); three readings of his marks on set 1 for him to correct (in 4, waiting for the answer means the
   main group falls back and takes a flag on the way; in 2, a flag in a weapon attacker's hands costs his damage; in 7,
   both acts, the split pulled back and the flag run); what counts as a snare.
+- **Answered from the data:** a player raised at the base res rejoins a main group that is out of its base in
+  a middle 14 s, 4 to 39 s by hall (small samples; `hypotheses-3.md`).
+- **Coverage (R-1041) is owed a count** after `hypotheses-3.md` and `hypotheses-4.md` are on main: the stored
+  decisions that sit in the spot of a hypothesis read as holds, leans or trade, by kind of moment.
 
 ## How a result is judged here
 - Results, not summaries: the tables, the test moments, and fresh moments with link and time.
