@@ -1636,3 +1636,40 @@ index pointing here. Read the section for a reading before changing it, and keep
 
 ### 45. The price review (R-946, R-963, R-964)
 - In `docs/engine_notes/45-price-review.md`: the logic pass on the price, the two walks (Men v HC, hdm v Men), the checks of the win model across all matches and what follows for the price.
+
+### 46. The tested calls: the first readings from his hypotheses (Fable Analysis 16's round, R-1038; `tested.py`)
+- What it is. Seven readings, each at the spot of one of his hypotheses that holds, read on every match and stored on a record the
+  engine already keeps as `tested_call` (reading 4 as `tested_dp`): the spot, the team's choice, the direct result, and `hyp` (the
+  hypothesis, its verdict and size, and `better` with `matched` only where his hypothesis held, R-1038 with R-1008). No new kind of
+  play, no play moves, no play or card reads them; no wording is made (R-1046; his word of 5 December, engine only). Called once
+  from `moments.match_records` (`tested.add`); the spots no record tells are the match's `tested_unplaced`.
+- The spots are the hypotheses kit's own definitions, one script each, so that the engine gives back each builder's pool:
+  1 the answer to a split, on the defender's first play of each split (`c3_split.py`; H24 as a lean, H25): who went in H24's words
+  with numbers sent and come, the 8 Monk (by the role name, as the kit; `monk8_backline` beside it), a snare among them, a collapse
+  within 60 s and who held a lone attacker, and the 90 s result. 3 a death at the main fight and the res, on each death of
+  `execution.deaths` (`c4_res_ex.py`, `c4_h33.py`; H33): a res ready on a living team mate, seconds to the base res and its band,
+  every res cast begun on him, C4's corrected stand-up second, the call (resed within 20 s; no res; later) and the 60 s after.
+  4 whom they spiked, on each kill attempt and each death (`h2_ex.py`, `j0_ex.py`, `c1_h12b.py`; H2, H12): the target's death
+  penalty in H2's bands, every team mate of his in reach of the attackers with his death penalty (reach: Claude's draft, CAST_R, put
+  to Fable Analysis 17), and the victim's death penalty, deaths so far and deaths in 3 minutes. 2 up from kills at the stand, on the
+  numbers record "up|kills" at the flag stand or the greater stand area (`c4_h34.py`, `c4_h34b.py`; H34, his line D5a): their base res
+  in his bands, the record's own call, their NPCs, kills and own deaths up to that res. 5 our flag in with theirs on its way, on the
+  flag play (`c4_h29.py`; H29): the runs as `h4_ex.py` tells them (the second a carrier leaves his base), seconds to our next run,
+  their flag's seconds from in, our next cap before their boost, their runner dead, kills and deaths in 60 s, boosts in 180 s.
+  6 help for a pushed runner, on the flagger-pushed play (`c4_h32.py`; H32): the helpers, the pushers, and the helpers' and the
+  rest's deaths over the push and 20 s. 7 a numbers edge with their monks' energy, on the numbers play of the team up
+  (`c7_h6r.py`; H6): their backline monks in the fight (energy.record's reading), each one's R-1044 figure only from the last sample
+  in the 15 s before that lies within 3 s after his own cast (C7's rule), denial in the 20 s before beside it, and the seconds
+  since the edge arose.
+- Where reading 5 stands (Claude's choice, R-899): on our flag play against their run; where the pair of runs is told once from
+  their side (our runner set off first, R-521), on their play that tells our run, with `tm` saying whose call it is; a cap at the
+  opening on the opening's play. A pair of runs no flag play tells (their run under 10 s, a team held in its base, runs merged)
+  goes to `tested_unplaced`, counted, never dropped: 75 caps on batch 18, 45 of them in the opening, 28 in H29's analysed pool.
+- Tested (5 December, R-453, R-465): each reading run on batch 18's 1,007 counted matches, on the stored plays and records
+  (`c1_plays.pkl`) and the engine of this branch, against the kit's own rows. Readings 1, 2, 3, 5, 6 and 7 give the pool back
+  whole with no field differing: 3,609 split answers (3,382 with 90 s left, H24's count); 16,876 deaths with 5,886 res spots and the
+  same call on each; 795 stand records (753 bound by the res); 2,909 caps; 1,565 pushed runners; 5,119 numbers edges, 4,444 with a
+  reliable energy reading. H33's page counts its calls on the kit's own match end, 8 spots fewer at the 90 s cut than `Moments.over`
+  gives. One difference found and mended in reading 6: deaths recorded as the match ends counted (the engine never counts them).
+- Found in the kit: `c7_h6r.py`'s denial variant divides `energy.denial`'s seconds by 10 a second time, so its "monks under denial
+  left out" figures rest on the wrong seconds; the main figure is unaffected. The engine reads the seconds as they are.

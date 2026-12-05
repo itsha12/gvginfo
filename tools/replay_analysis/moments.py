@@ -3661,7 +3661,7 @@ def match_records(rid):
     EXTRA[rid]["res_clock"] = execution.res_clock(EX_)       # R-907: where the base res falls on the stored clock (a count for his eye; nothing reads it)
     EXTRA[rid]["series"] = M.position_series()               # the position every 10 s and at every death, for the win chance over the match (`cases.py winchance`)
     import tested                                            # the tested calls (Fable Analysis 16's round, R-1038): facts at the spots of his hypotheses that hold, on the records
-    EXTRA[rid]["tested_unplaced"] = tested.add(M, recs, P, ATT_, DTH_)   # above (`tested_call`); no play moves and no play reads them; spots no record tells (ENGINE_NOTES 46)
+    EXTRA[rid].update(tested.add(M, recs, P, ATT_, DTH_))   # above (`tested_call`); no play moves and no play reads them; the spots no play tells and reading 8's rows (ENGINE_NOTES 46)
     return recs
 
 
