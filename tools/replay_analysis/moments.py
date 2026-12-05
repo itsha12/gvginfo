@@ -3662,9 +3662,9 @@ def match_records(rid):
     EXTRA[rid]["series"] = M.position_series()               # the position every 10 s and at every death, for the win chance over the match (`cases.py winchance`)
     import tested                                            # the tested calls (Fable Analysis 16's round, R-1038): facts at the spots of his hypotheses that hold, on the records
     EXTRA[rid].update(tested.add(M, recs, P, ATT_, DTH_))   # above (`tested_call`); no play moves and no play reads them; the spots no play tells and reading 8's rows (ENGINE_NOTES 46)
-    EXTRA[rid]["energy_pool"] = energy.pool_record(M, ATT_, DTH_)   # the second round, head 3 (R-1050): monk energy by the pool, beside the scale; on each attempt and death `energy_pool` (ENGINE_NOTES 47)
+    EXTRA[rid]["energy_pool"] = energy.pool_record(M, ATT_ + PRS_, DTH_)   # the second round, head 3 (R-1050): monk energy by the pool, beside the scale; on each attempt and death `energy_pool` (ENGINE_NOTES 47)
     import facts                                             # the second round's facts (Fable Analysis 19, R-1051): on each attempt and death `facts`; the match's own beside (ENGINE_NOTES 47)
-    EXTRA[rid].update(facts.add(M, EX_, ATT_, DTH_, P, recs))
+    EXTRA[rid].update(facts.add(M, EX_, ATT_, DTH_, P, recs, PRS_))
     return recs
 
 

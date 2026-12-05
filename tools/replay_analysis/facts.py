@@ -12,7 +12,10 @@ what differs. A fact that cannot be read is stored as not read with its reason, 
                                5 s, each attacker hindered at the first hit and by what); by the second, the defending team's players on -16% or
                                worse in their reach and cut off with two or more in reach, as seconds a team a match and on each death
 
-In code: add(M, EX, attempts, deaths, plays, recs) runs every head in place and returns what goes on the match's record (moments.match_records)."""
+  head 1b build_kinds(...)     on the match's record (`build_kind`, by team): the kind of build, his label else C30's rule A from data/build_kinds.json,
+                               with rule B's reading of what the team did beside it as `check` (never changes the kind)
+
+In code: add(M, EX, attempts, deaths, plays, recs, pressure) runs every head in place and returns what goes on the match's record (moments.match_records)."""
 import bisect, collections, math
 from common import monk_kind, line, CAST_R
 
@@ -336,8 +339,20 @@ def level_seconds(M, EX):
     return {"seconds": secs, "teams": rows, "windows_not_read": "cut on the steady price's 40-60 band (c21_h44.py), built after the records: join on the second"}
 
 
-def attempt_facts(M, EX, attempts, C=None):
-    """Head 4 in place on every kill attempt (`facts` = {"target", "saves", "attack", "landed"}); returns the defending team's seconds (team_seconds)."""
+ATTEMPT_KINDS = ("spike", "burst on a hurt player", "pressure")     # as the engine names them: a spike, one with `hurt` set (R-780), a pressure attempt (R-741, R-749)
+
+
+def attempt_kind(x):
+    """The kind of a kill attempt as the engine names it (ATTEMPT_KINDS)."""
+    if x.get("kind") == "pressure": return "pressure"
+    return "spike" if x.get("hurt") is None else "burst on a hurt player"
+
+
+def attempt_facts(M, EX, attempts, C=None, pressure=None):
+    """Head 4 in place on every kill attempt, spikes and bursts (`execution.attempts`) and pressure attempts (`execution.pressure`; the second round's
+    amendment B): `facts` = {"kind", "target", "saves", "attack", "landed", "hyp"}. On a pressure attempt the first second is the danger's start, head 1a
+    is not read (it reads spikes and bursts only) and the interrupts on the attackers are not read (the pressure record defines no interrupt chance).
+    Returns the defending team's seconds (team_seconds)."""
     import execution as X
     m, st = M.m, M.st
     F = EX.F
@@ -348,11 +363,12 @@ def attempt_facts(M, EX, attempts, C=None):
     bars = {a: [(sid, F.sdata(sid)) for sid in (m.A[a].get("bar") or []) if sid and "Infuse Health" in (F.sdata(sid).get("name") or "")] for a in m.PL}
     by_tm = collections.defaultdict(list)
     for x in attempts: by_tm[x["tm"]].append((x["t"], x["id"]))
-    for x in attempts:
+    for x in list(attempts) + list(pressure or []):
         tgt, tm, first = x["id"], x["tm"], x["t"]
         dt = 3 - tm
-        win = W.get((tm, tgt, round(first, 1)))
-        lan = landing(EX, x, win)
+        kind = attempt_kind(x)
+        if kind == "pressure": lan = {"read": False, "not_read": "a pressure attempt: head 1a reads spikes and bursts only"}
+        else: lan = landing(EX, x, W.get((tm, tgt, round(first, 1))))
         kd = F.kds_on(tgt, first - KD_BEFORE, first + KD_AFTER)
         near_monk = any(F.alive(h, first) and _far_d(F.dist(h, tgt, first)) <= CAST_R for h in st.players[dt] if h != tgt and monk_kind(m, h) == "backline")
         target = {"health_before_pct": _hp_before(m, tgt, first), "health_points": F.health(tgt, first - .05), "knocked_down": [round(k[0] - first, 1) for k in kd],
@@ -378,7 +394,8 @@ def attempt_facts(M, EX, attempts, C=None):
                  "infuse": {"carried_by": [m.roles[h] for h, _, _ in inf_carry], "ready_at_hit": inf_ready, "landed_before_hit": any(f < 0 for f in inf),
                             **{f"by_{int(b)}s": any(0 <= f <= b for f in inf) for b in INFUSE_BY}},
                  "interrupts_on_attackers": {"landed": [[y.get("at"), y.get("done")] for y in dm if y["kind"] == "interrupt" and y.get("taken")],
-                                             "open_not_landed": [[y.get("at"), bool(y.get("tried"))] for y in dm if y["kind"] == "interrupt" and y.get("chance")]},
+                                             "open_not_landed": [[y.get("at"), bool(y.get("tried"))] for y in dm if y["kind"] == "interrupt" and y.get("chance")]}
+                                            if kind != "pressure" else {"not_read": "the pressure record defines no interrupt chance (execution.pressure)"},
                  "heals_landed": sorted(l["finish"] for l in land if l["kind"] == "heal" and l["finish"] is not None)}
         saves["first_heal_s"] = saves["heals_landed"][0] if saves["heals_landed"] else None
         # the attack
@@ -396,7 +413,7 @@ def attempt_facts(M, EX, attempts, C=None):
         if target["state"] is not None and (target["state"]["cut_off"] or target["state"]["dp16_in_reach"]): hyp.append(dict(H47, case="cut off" if target["state"]["cut_off"] else "-16% or worse in their reach"))
         if attack["hindered"]: hyp.append(dict(H48, case=f"{attack['hindered']} attacker(s) hindered"))
         if lan["read"]: lan["dealers_at_first_hit"] = free_in_range(M, EX, H, x)
-        x["facts"] = {"target": target, "saves": saves, "attack": attack, "landed": lan, "hyp": hyp}
+        x["facts"] = {"kind": kind, "target": target, "saves": saves, "attack": attack, "landed": lan, "hyp": hyp}
     return team_seconds(M, S)
 
 
@@ -411,8 +428,53 @@ def death_states(M, EX, deaths):
         u = int(td) - LAG
         tm = M.m.team(a)
         xs = [S[b][u] for b in st.players[tm] if 0 <= u < len(S[b]) and S[b][u] is not None]
-        e["facts"] = {"state": state_row(S, a, td), "team_dp16_in_reach": any(x[2] and x[3] >= REACH_N for x in xs),
-                      "team_cut_off_in_reach": any(x[1] == 1 and x[3] >= REACH_N for x in xs), "team_in_a_fight": bool(xs)}
+        e.setdefault("facts", {}).update({"state": state_row(S, a, td), "team_dp16_in_reach": any(x[2] and x[3] >= REACH_N for x in xs),
+                      "team_cut_off_in_reach": any(x[1] == 1 and x[3] >= REACH_N for x in xs), "team_in_a_fight": bool(xs)})
+
+
+LEVEL_WIN = 20                 # c21_h44.py: 20 s windows over each stretch of level seconds ...
+LEVEL_MIN = 10                 # ... a last window under 10 s dropped, unless the first kill falls in it (it is kept at any length) ...
+LEVEL_GAP = 2                  # ... and a gap of 2 s or less with no death does not end a stretch
+LEVEL_LEFT = 90                # a window with under 90 s left is kept apart (marked)
+LEVEL_PRICE = "not read: the price is built after the records; join on the window's second (c21_h44.py cuts on the steady price's 40-60 band)"
+
+
+def level_windows(M, lv, attempts):
+    """Head 1a's level windows (c21_h44.py, the price band left out, R-460): stretches of level seconds (`level_seconds`; no death in the second),
+    joined over gaps of LEVEL_GAP or less with no death, cut in LEVEL_WIN windows; a stretch the first death ends runs to the death. Each window:
+    its start and end, under 90 s left or not, and for each team its damage dealers in range and its ratio at the start, its kill attempts begun
+    (spikes and bursts, a pact kill left out) and those with two or more big hits inside 0.5 s, and kills and own deaths in it."""
+    st, over = M.st, M.over
+    dts = sorted((td, M.m.team(a)) for a in M.m.PL for td in st.death_times.get(a, ()) if td < over)
+    no_death = lambda t0, t1: not any(t0 <= d < t1 for d, _ in dts)
+    idx = {t: i for i, t in enumerate(lv["seconds"])}
+    ok = [t for t in lv["seconds"] if no_death(t, t + 1)]
+    strs = []
+    for t in ok:
+        if strs and (t == strs[-1][-1] + 1 or (t - strs[-1][-1] <= LEVEL_GAP + 1 and no_death(strs[-1][-1], t + 1))): strs[-1].append(t)
+        else: strs.append([t])
+    out = []
+    for s_ in strs:
+        s0, s1 = s_[0], s_[-1] + 1
+        nxt = next((d for d, _ in dts if d >= s0), None)
+        end = nxt + .01 if nxt is not None and nxt <= s1 + 1 else s1
+        w0 = s0
+        while w0 < end:
+            w1 = min(w0 + LEVEL_WIN, end)
+            killed = nxt is not None and w0 <= nxt < w1 + .01
+            if w1 - w0 < LEVEL_MIN and not killed: break
+            i = idx.get(w0)
+            if i is None: i = idx[max(u for u in idx if u <= w0)]
+            w = {"t0": w0, "t1": round(w1, 2), "under_90s_left": over - w0 < LEVEL_LEFT, "price_band": LEVEL_PRICE, "teams": {}}
+            for tm in st.teams:
+                T = lv["teams"][str(tm)]
+                A_ = [x for x in attempts if x["tm"] == tm and not x.get("pact") and w0 <= x["t"] < w1]
+                w["teams"][str(tm)] = {"in_range": T["in_range"][i], "ratio_met": T["ratio_met"][i] == "1", "attempts": len(A_),
+                                       "two_big_hits": sum(1 for x in A_ if ((x.get("facts") or {}).get("landed") or {}).get("big_in_05", 0) >= 2),
+                                       "kills": sum(1 for d, t2 in dts if w0 <= d < w1 + .01 and t2 == 3 - tm), "own_deaths": sum(1 for d, t2 in dts if w0 <= d < w1 + .01 and t2 == tm)}
+            out.append(w)
+            w0 += LEVEL_WIN
+    return out
 
 
 # ---- head 5: on every res cast (C20's record, c20_ex.py and c20.py; H46, hypotheses-7.md; H42, hypotheses-6.md; c24_h43b.py)
@@ -806,13 +868,175 @@ def resign_mark(M, _c={}):
     return out
 
 
-def add(M, EX, attempts, deaths, plays=None, recs=None):
+def death_attempt(attempts, pressure, deaths):
+    """On each death (`facts["attempt"]`): the kill attempt that killed him, as the engine's death account finds it (execution.deaths: a killed spike or
+    burst ending within 0.3 s of the death, else a killed pressure attempt ending within 0.3 s), its kind and first second; none where neither did
+    (the engine's own fallback, the first thing landed after he was last above the line)."""
+    for d in deaths:
+        r = max((r for r in attempts if r["killed"] and r["tm"] == 3 - d["tm"] and r["id"] == d["id"] and abs(r["t"] + r["s"] - d["t"]) <= 0.3), key=lambda r: r["t"], default=None)
+        if r is None: r = next((q for q in (pressure or ()) if q["killed"] and q["id"] == d["id"] and abs(q["t"] + q["s"] - d["t"]) <= 0.3), None)
+        d.setdefault("facts", {})["attempt"] = {"kind": "none (the engine's fallback)"} if r is None else {"kind": attempt_kind(r), "t": r["t"]}
+
+
+# ---- head 1b: the kind of build (C30's rule A and his labels, data/build_kinds.json; C30's rule B as the check; Fable Analysis 19's Part 2 A)
+BK_SPLIT_SHARE = 0.5           # rule B (c30/ruleB.py): split out for half the match or more ...
+BK_SPLIT_NPC = 4               # ... or four NPCs or more killed on splits of two or more: split-like
+BK_FEW_KILLS = 5               # under five kills: too few kills to read
+BK_FAST = (0.3, 0.25)          # three in ten kills from 90% health to dead in 3 s or less, and a quarter after two or more big hits in 0.5 s: spike-like
+BK_LOW3 = 0.25                 # their three or more under 75% for a quarter of the main fight ...
+BK_PRESS = (0.4, 15)           # ... or four in ten kills neither a spike nor a burst with a median of 15 s from 90% to dead: pressure-like
+BK_KILL_WIN = (0.5, 1.0)       # a kill is the latest killed attempt on him from 0.5 s before its start to 1 s after its end (c30/feat.py)
+BK_FULL_BACK = 120             # 90% health looked for up to 120 s back, a second at a time (c30_ex.py)
+BK_SPREAD = (30, 2)            # the main fight's health spread from 0:30, every 2 s (c30_ex.py)
+_BK = {}
+
+
+def _bk_file():
+    if "doc" not in _BK:
+        import json, os
+        from common import REPO
+        _BK["doc"] = json.load(open(os.path.join(REPO, "data", "build_kinds.json"), encoding="utf-8"))
+        SK = {s["id"]: s for s in json.load(open(os.path.join(REPO, "data", "skills.json"), encoding="utf-8"))["skills"]}
+        tm_ = json.load(open(os.path.join(REPO, "data", "template_id_map.json"), encoding="utf-8")).get("pvp_to_template", {})
+        _BK["sk"], _BK["inv"] = SK, {int(v): int(k) for k, v in tm_.items()}
+    return _BK["doc"]
+
+
+def _bk_id(i):
+    """A bar's skill as its in-game PvP id: gvg.report sometimes records a split skill by its original id (CLAUDE.md)."""
+    return i if i in _BK["sk"] or i not in _BK["inv"] else _BK["inv"][i]
+
+
+def _bk_holds(c, ps, bm):
+    if "any" in c: return any(_bk_holds(x, ps, bm) for x in c["any"])
+    if "all" in c: return all(_bk_holds(x, ps, bm) for x in c["all"])
+    if "bars_with" in c: return sum(1 for p in ps if set(c["bars_with"]) & {_bk_id(i) for i in p.get("bar") or [] if i}) >= c["at_least"]
+    if "profession" in c: return sum(1 for p in ps if p.get("p") == c["profession"]) >= c["at_least"]
+    if "profession_any" in c: return sum(1 for p in ps if p.get("p") in c["profession_any"]) >= c["at_least"]
+    if "backline_monks" in c: return bm == c["backline_monks"]
+    if "same_elite" in c:
+        E = collections.Counter(next((_bk_id(i) for i in p.get("bar") or [] if i and (_BK["sk"].get(_bk_id(i)) or {}).get("elite")), None)
+                                for p in ps if p.get("p") == c["same_elite"])
+        return any(n >= c["at_least"] for e, n in E.items() if e is not None)
+    raise ValueError(f"data/build_kinds.json: a condition the reading does not know: {c} (R-460)")
+
+
+def rule_kind(ps, bm, doc=None):
+    """C30's rule A on one team's line-up (gvg.report's players of the team, its backline monks): (kind, variant, step, signature) of the first rule that
+    holds, or (None, None, None, None)."""
+    doc = doc or _bk_file()
+    for r in doc["rules"]:
+        if _bk_holds(r["when"], ps, bm):
+            v = r["variant"]
+            if isinstance(v, dict): v = v["yes"] if (bm or 0) >= v["backline_monks_at_least"] else v["no"]
+            return r["kind"], v, r["step"], r["signature"]
+    return None, None, None, None
+
+
+def _bk_beh(M, attempts, tm):
+    """C30's rule B measures of what team tm did in this match (c30_ex.py, c30/feat.py, c30/tab.py), and its reading."""
+    m, st = M.m, M.st
+    over, en = M.over, 3 - tm
+    PL = [a for t_ in st.teams for a in st.players[t_]]
+    def hp(a, t):
+        sn = m.snap(a, round(t * 10)) or {}
+        return sn.get("hp"), sn.get("st")
+    kills = []
+    for e in m.o.get("ev") or []:
+        if e[1] == "dt" and e[2] in PL and m.team(e[2]) == en and e[0] / 10 < over:
+            a, t = e[2], e[0] / 10
+            full, u = None, t - 1
+            while u > max(t - BK_FULL_BACK, -1):
+                h, s_ = hp(a, u)
+                if s_ == "d": break
+                if h is not None and h >= 90: full = u; break
+                u -= 1
+            kills.append((a, round(t, 1), None if full is None else round(t - full, 1)))
+    killed = [x for x in attempts if x.get("killed") and x["tm"] == tm]
+    sp = collections.Counter()
+    for a, t, _ in kills:
+        x = max((x for x in killed if x["id"] == a and x["t"] - BK_KILL_WIN[0] <= t <= x["t"] + x["s"] + BK_KILL_WIN[1]), key=lambda x: x["t"], default=None)
+        n05 = None if x is None else ((x.get("facts") or {}).get("landed") or {}).get("big_in_05")
+        sp["none" if x is None else "3+" if (n05 or 0) >= 3 else "2" if n05 == 2 else "1"] += 1
+    full = [f for _, _, f in kills if f is not None]
+    low3 = []
+    for t in range(BK_SPREAD[0], min(int(over), M.T), BK_SPREAD[1]):
+        mains = {t_: {a for a in M.main_team(t_, t) if M.AL[a][t]} for t_ in st.teams}
+        if not all(mains.values()): continue
+        fs = [g for g in M.fights(t) if g["n"][1] and g["n"][2] and all(len(g["ids"][t_] & mains[t_]) * 2 >= len(mains[t_]) for t_ in st.teams)]
+        if not fs: continue
+        hs = [h for h in (hp(a, t)[0] for a in st.players[en] if st.alive(a, t)) if h is not None]
+        if len(hs) >= 6: low3.append(1 if sum(1 for h in hs if h < 75) >= 3 else 0)
+    spl = [r for r in M.attempts() if r.get("kind") == "split" and int(r.get("tm")) == tm]
+    iv = sorted((float(r["t0"]), min(float(r["t1"]), over)) for r in spl if (r.get("size") or 0) >= 2 and r.get("t1") is not None)
+    out_s, cur = 0.0, None
+    for a, b in iv:
+        if cur and a <= cur[1]: cur[1] = max(cur[1], b)
+        else:
+            if cur: out_s += cur[1] - cur[0]
+            cur = [a, b]
+    if cur: out_s += cur[1] - cur[0]
+    k = len(kills)
+    g = {"kills": k, "after_3_big_hits": sp["3+"], "after_2": sp["2"], "after_1": sp["1"], "neither_spike_nor_burst": sp["none"],
+         "fast": None if not full else round(sum(1 for f in full if f <= 3) / len(full), 3),
+         "full_median": None if not full else sorted(full)[len(full) // 2] if len(full) % 2 else (sorted(full)[len(full) // 2 - 1] + sorted(full)[len(full) // 2]) / 2,
+         "their_3_under_75": None if not low3 else round(sum(low3) / len(low3), 3),
+         "split_share": round(out_s / over, 3), "split_npcs": sum(len([n for n in (r.get("npcs") or []) if n != "guild lord"]) for r in spl if (r.get("max") or 0) >= 2)}
+    sh23 = (sp["3+"] + sp["2"]) / k if k else None
+    shn = sp["none"] / k if k else None
+    if g["split_share"] >= BK_SPLIT_SHARE or g["split_npcs"] >= BK_SPLIT_NPC: b = "split-like"
+    elif k < BK_FEW_KILLS: b = "too few kills"
+    elif g["fast"] is not None and g["fast"] >= BK_FAST[0] and sh23 >= BK_FAST[1]: b = "spike-like"
+    elif (g["their_3_under_75"] or 0) >= BK_LOW3 or (shn >= BK_PRESS[0] and (g["full_median"] or 0) >= BK_PRESS[1]): b = "pressure-like"
+    else: b = "neither"
+    return b, g
+
+
+def build_kinds(M, attempts):
+    """Each team's kind of build on the match's record (`build_kind`, by team): his label for that team in that match, else C30's rule A on its line-up
+    (data/build_kinds.json); a team whose bars were partly seen and that holds no signature is not placed, never balanced (Part 2 A); `check` is rule B's
+    reading of what it did in this match and never changes the kind. gvg.report's record of the match is where the bars are: a match without one stops
+    the reading (R-460)."""
+    import eventlayer
+    doc = _bk_file()
+    m = M.m; rid = m.o["meta"]["id"]
+    rec = eventlayer._match_players(rid)
+    if not rec: raise ValueError(f"facts.build_kinds: no gvg.report record of match {rid} in data/matches: the bars are not known (R-460)")
+    al = {t: set(v) for t, v in doc["guild_aliases"].items()}
+    lab = {}
+    for x in doc["labels"]:
+        if x["report"] == rid: lab[x["guild"]] = x
+    e8 = doc["eight_v_eight"]
+    out = {}
+    for tm in M.st.teams:
+        ps = sorted((p for p in rec if p.get("team") == tm), key=lambda p: p.get("pos") or 0)
+        if not ps: raise ValueError(f"facts.build_kinds: team {tm} of {rid} has no players in data/matches (R-460)")
+        bm = sum(1 for a in m.PL if m.team(a) == tm and monk_kind(m, a) == "backline")
+        whole = all(p.get("full") for p in ps)
+        k, v, step, sig = rule_kind(ps, bm, doc)
+        tag = m.tag.get(tm)
+        L = lab.get(tag) or next((lab[g] for g, s in al.items() if tag in s and g in lab), None)
+        if L: kind, var, told = L["kind"], L["variant"], "Denning's label"
+        elif k is None: kind, var, told = doc["not_placed"], "none", "no rule holds"
+        elif not sig and not whole: kind, var, told = doc["partly_seen_without_signature"], "none", f"bars partly seen and no signature (rule A step {step} would read {k})"
+        else: kind, var, told = k, v, ("no signature found" if not sig else f"rule A step {step}")
+        b, g = _bk_beh(M, attempts, tm)
+        out[str(tm)] = {"kind": kind, "variant": var,
+                        "eight_v_eight": e8["proposed"].get(kind) if e8["set"] else f"not set: waits on Denning ({e8['waits_on']})",
+                        "backline_monks": bm, "told_from": told, "bars_seen_whole": whole,
+                        "rule_a": {"kind": k or doc["not_placed"], "variant": v or "none", "step": step}, "check": b, "check_measures": g}
+    return out
+
+
+def add(M, EX, attempts, deaths, plays=None, recs=None, pressure=None):
     """Every head of the round built so far, in place; returns what goes on the match's record."""
     out = {"resign": resign_mark(M)}
     if attempts is not None:
-        out["easy_target_seconds"] = attempt_facts(M, EX, attempts)
+        out["easy_target_seconds"] = attempt_facts(M, EX, attempts, pressure=pressure)
+        if deaths is not None: death_attempt(attempts, pressure, deaths)
         out["attempts_by_team"] = team_attempts(M, attempts)
     out["level_seconds"] = level_seconds(M, EX)
+    out["level_windows"] = level_windows(M, out["level_seconds"], attempts or [])
     if deaths is not None:
         death_states(M, EX, deaths)
         res_casts(M, EX, deaths, attempts)
@@ -821,4 +1045,5 @@ def add(M, EX, attempts, deaths, plays=None, recs=None):
     out["stand_losses"] = stand_losses(M)
     if plays is not None: ratio_plays(M, plays)
     out["base_res_in_their_base"] = base_res_stay(M, plays)
+    out["build_kind"] = build_kinds(M, attempts or [])
     return out

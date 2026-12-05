@@ -1760,6 +1760,18 @@ index pointing here. Read the section for a reading before changing it, and keep
   not built, stopped and reported (it moves the price): the deaths model (`nodes.py`) builds its own GameState and labels deaths up
   to the match length less 1 s, a median 12 s past the result, so 3,519 end deaths in 847 of batch 18's 1,007 matches lie in its
   label window; cutting them refits the deaths model and moves the fight state the win model reads: it belongs to the fit.
+  His word since (the co-ordinator, 5 December): at a resign every player of the resigning team dies, and those deaths are not to be
+  counted. In this round they are in no record: `Moments.over` already cuts every death from the result's second on (the losing
+  team dying at once as the match ends, ENGINE_NOTES 20), and the resign's deaths fall in it. Checked on batch 18's 98 resigns: 427
+  players of the resigning team recorded dying 0.2 or 0.3 s before their Lord in 95 of them (in the other three none was left
+  alive), every one cut, none in a death, kill attempt, run, res cast, direct result or fact of this round (the one death of a
+  resigning team in the last second before its Lord kept in the state is a kill at -0.9 s). Eight more deaths fall in the cut
+  second 0.0 to 0.6 s past the result's second (a kill in the last fraction of a second is cut with the end; as before).
+  What the fit must change (R-1052; not in this round's trial, which must equal batch 18's): the deaths model (`nodes.py`) builds its
+  own GameState without `Moments`, so its labels count deaths up to the match length less 1 s; it must cut at `Moments.over`, which
+  leaves out both the resign deaths (427 in batch 18) and the wipe of the losing team after the Lord is killed or at 28:00 (C16
+  counted 3,629 losing-team deaths at the match's end; 3,519 of all end deaths lie in its label window in 847 matches); then the
+  deaths model is refitted and the fight state and the price move with it, in the fit.
   (c) `model.part_of`: a listed term keeps its part; an unlisted pair goes by the rule (a game input with the minute, a hall input or
   the strength gap: the game input's part; else with a Lord input: the Lord; else the first of flag, kills, fight, NPCs, where); a
   single term in no part stops the reading. Every term of today's model is listed, so no part moves.

@@ -1,0 +1,660 @@
+{
+ "about": "The kind of build (head 1b, Fable Analysis 19's Part 2 A, R-1051; ENGINE_NOTES 47). Read by facts.build_kinds alone. The rules are C30's rule A (hypotheses-kit/c30/lib.py), tried in order, the first that holds tells the kind; signature skills by in-game id (data/skills.json; a bar's original id of a split skill is read as its PvP id through data/template_id_map.json), professions and bars from gvg.report's record of the match (data/matches), backline monks by common.monk_kind (R-698). Denning's labels, by report and guild, override the rules for that team in that match. A change of his is a change to this file only. Not final until he answers questions 1 to 8 (R-1051).",
+ "not_placed": "not placed",
+ "partly_seen_without_signature": "not placed",
+ "eight_v_eight": {
+  "set": false,
+  "waits_on": "question 7",
+  "proposed": {
+   "pure spike": true,
+   "8v8 pressure": true,
+   "Singust": true,
+   "balanced spike": true,
+   "balanced": false,
+   "split": false
+  }
+ },
+ "guild_aliases": {
+  "HC": [
+   "옷옷옷옷"
+  ]
+ },
+ "rules": [
+  {
+   "step": 1,
+   "kind": "pure spike",
+   "variant": "WoC spike",
+   "signature": true,
+   "when": {
+    "bars_with": [
+     1129
+    ],
+    "at_least": 4
+   },
+   "words": "Word of Censure on four or more bars"
+  },
+  {
+   "step": 2,
+   "kind": "pure spike",
+   "variant": "invoke spike",
+   "signature": true,
+   "when": {
+    "any": [
+     {
+      "bars_with": [
+       1664
+      ],
+      "at_least": 2
+     },
+     {
+      "all": [
+       {
+        "bars_with": [
+         1664
+        ],
+        "at_least": 1
+       },
+       {
+        "bars_with": [
+         2803
+        ],
+        "at_least": 1
+       }
+      ]
+     }
+    ]
+   },
+   "words": "Invoke Lightning on two or more bars, or on one with a Mind Freeze"
+  },
+  {
+   "step": 3,
+   "kind": "pure spike",
+   "variant": "Rangerspike",
+   "signature": true,
+   "when": {
+    "same_elite": "Ranger",
+    "at_least": 3
+   },
+   "words": "three or more Rangers on one elite"
+  },
+  {
+   "step": 4,
+   "kind": "balanced spike",
+   "variant": "none",
+   "signature": true,
+   "when": {
+    "all": [
+     {
+      "profession": "Paragon",
+      "at_least": 2
+     },
+     {
+      "any": [
+       {
+        "bars_with": [
+         1696
+        ],
+        "at_least": 1
+       },
+       {
+        "bars_with": [
+         1129
+        ],
+        "at_least": 1
+       }
+      ]
+     }
+    ]
+   },
+   "words": "two or more Paragons with Decapitate or a Word of Censure"
+  },
+  {
+   "step": 5,
+   "kind": "8v8 pressure",
+   "variant": "AoD train",
+   "signature": true,
+   "when": {
+    "bars_with": [
+     1656
+    ],
+    "at_least": 1
+   },
+   "words": "Air of Disenchantment on a bar"
+  },
+  {
+   "step": 6,
+   "kind": "8v8 pressure",
+   "variant": "hexway",
+   "signature": true,
+   "when": {
+    "profession": "Necromancer",
+    "at_least": 2
+   },
+   "words": "two or more Necromancers"
+  },
+  {
+   "step": 7,
+   "kind": "Singust",
+   "variant": "Singust",
+   "signature": true,
+   "when": {
+    "all": [
+     {
+      "bars_with": [
+       1649
+      ],
+      "at_least": 2
+     },
+     {
+      "bars_with": [
+       843
+      ],
+      "at_least": 2
+     }
+    ]
+   },
+   "words": "two Way of the Assassin and two Gust"
+  },
+  {
+   "step": 8,
+   "kind": "split",
+   "variant": {
+    "backline_monks_at_least": 3,
+    "yes": "dual ele split",
+    "no": "4/4"
+   },
+   "signature": true,
+   "when": {
+    "all": [
+     {
+      "bars_with": [
+       2804
+      ],
+      "at_least": 1
+     },
+     {
+      "bars_with": [
+       185
+      ],
+      "at_least": 1
+     }
+    ]
+   },
+   "words": "a Mind Shock ele and a Mind Burn ele (three backline monks: dual ele split; fewer: 4/4)"
+  },
+  {
+   "step": 9,
+   "kind": "split",
+   "variant": "4/4",
+   "signature": true,
+   "when": {
+    "all": [
+     {
+      "bars_with": [
+       1091
+      ],
+      "at_least": 1
+     },
+     {
+      "bars_with": [
+       799
+      ],
+      "at_least": 1
+     }
+    ]
+   },
+   "words": "Double Dragon with Beguiling Haze"
+  },
+  {
+   "step": 10,
+   "kind": "balanced",
+   "variant": "none",
+   "signature": false,
+   "when": {
+    "all": [
+     {
+      "backline_monks": 3
+     },
+     {
+      "profession_any": [
+       "Warrior",
+       "Dervish",
+       "Assassin"
+      ],
+      "at_least": 1
+     }
+    ]
+   },
+   "words": "three backline monks and a frontliner (Warrior, Dervish or Assassin), none of the above: no signature found"
+  }
+ ],
+ "labels": [
+  {
+   "report": "a921418b-c4d1-5872-aca9-18f9ad99bf40",
+   "guild": "OG",
+   "kind": "Singust",
+   "variant": "Singust",
+   "his_words": "OG is playing an 8v8 build, Singust"
+  },
+  {
+   "report": "2bd43b13-b0d7-5fe4-ab0c-32897209152f",
+   "guild": "hdm",
+   "kind": "pure spike",
+   "variant": "Rangerspike",
+   "his_words": "hdm playing pure spike build, Rangerspike. It is a physical spike."
+  },
+  {
+   "report": "2bd43b13-b0d7-5fe4-ab0c-32897209152f",
+   "guild": "One",
+   "kind": "balanced spike",
+   "variant": "none",
+   "his_words": "One is playing a balance spike build (not pure spike)."
+  },
+  {
+   "report": "13eace7b-2a52-5a3d-ad37-a3481154dbb5",
+   "guild": "chic",
+   "kind": "split",
+   "variant": "4/4",
+   "his_words": "chic is playing 4/4."
+  },
+  {
+   "report": "8be99b9b-dcf5-56de-add5-73599df7fa94",
+   "guild": "RACK",
+   "kind": "8v8 pressure",
+   "variant": "hexway",
+   "his_words": "RACK is playing an 8v8 build, hexway (pressure build)."
+  },
+  {
+   "report": "8be99b9b-dcf5-56de-add5-73599df7fa94",
+   "guild": "chic",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "chic is playing a balanced build."
+  },
+  {
+   "report": "ee446d17-501c-55ff-ab9b-11768cf40f9a",
+   "guild": "RACK",
+   "kind": "pure spike",
+   "variant": "WoC spike",
+   "his_words": "RACK is playing a pure spike build, WoC spike."
+  },
+  {
+   "report": "36a65ac6-e25a-5d66-a8ed-2bf1032f243a",
+   "guild": "HC",
+   "kind": "8v8 pressure",
+   "variant": "hexway",
+   "his_words": "High Council is playing an 8v8 build, hexway."
+  },
+  {
+   "report": "36a65ac6-e25a-5d66-a8ed-2bf1032f243a",
+   "guild": "Men",
+   "kind": "8v8 pressure",
+   "variant": "AoD train",
+   "his_words": "Men is playing an 8v8 build, AoD train. Both are pressure builds rather than spike builds."
+  },
+  {
+   "report": "7209c1a1-20ff-5f4f-a176-9cf92f7c594c",
+   "guild": "hdm",
+   "kind": "split",
+   "variant": "dual ele split",
+   "his_words": "hdm is playing dual ele split."
+  },
+  {
+   "report": "7209c1a1-20ff-5f4f-a176-9cf92f7c594c",
+   "guild": "HC",
+   "kind": "split",
+   "variant": "4/4",
+   "his_words": "High council is playing 4/4. Both are split builds."
+  },
+  {
+   "report": "af5f953b-0a8a-52c7-a1a5-7b66b2396084",
+   "guild": "HC",
+   "kind": "balanced spike",
+   "variant": "none",
+   "his_words": "high council is playing a balanced spike build."
+  },
+  {
+   "report": "d337174b-ad35-5942-a119-7d0eea38398c",
+   "guild": "chic",
+   "kind": "8v8 pressure",
+   "variant": "hexway",
+   "his_words": "chic is playing hexway (pressure build, 8v8)."
+  },
+  {
+   "report": "ee6bde54-8b0e-5250-aa16-2afdd4e0563f",
+   "guild": "hold",
+   "kind": "8v8 pressure",
+   "variant": "hexway",
+   "his_words": "hold is playing hexway (pressure build, 8v8)"
+  },
+  {
+   "report": "a2d86b10-e3b5-5c05-a88b-bbcf21fc0ffe",
+   "guild": "RACK",
+   "kind": "pure spike",
+   "variant": "invoke spike",
+   "his_words": "RACK is playing pure spike build, 8v8, invoke spike."
+  },
+  {
+   "report": "a2d86b10-e3b5-5c05-a88b-bbcf21fc0ffe",
+   "guild": "cope",
+   "kind": "8v8 pressure",
+   "variant": "AoD train",
+   "his_words": "cope is playing 8v8 build, AoD train (pressure build)."
+  },
+  {
+   "report": "d981d37e-b034-5279-a7d5-911ce5b93042",
+   "guild": "hold",
+   "kind": "pure spike",
+   "variant": "invoke spike",
+   "his_words": "hold is playing pure spike build, 8v8, invoke spike."
+  },
+  {
+   "report": "05027b01-d32f-5cac-ab42-18ba5f8e47f4",
+   "guild": "Crew",
+   "kind": "pure spike",
+   "variant": "WoC spike",
+   "his_words": "crew is playing pure spike build, 8v8, WoC spike."
+  },
+  {
+   "report": "05027b01-d32f-5cac-ab42-18ba5f8e47f4",
+   "guild": "Book",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "Book is playing a balanced build."
+  },
+  {
+   "report": "6f7cea8f-7551-58b4-aca2-ac792c97ed65",
+   "guild": "RACK",
+   "kind": "pure spike",
+   "variant": "invoke spike",
+   "his_words": "RACK is playing a pure spike build, 8v8, invoke spike."
+  },
+  {
+   "report": "6f7cea8f-7551-58b4-aca2-ac792c97ed65",
+   "guild": "RJT",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "RJT is playing a balanced build."
+  },
+  {
+   "report": "294aedb4-c279-5fd0-aeee-683f5efff3a0",
+   "guild": "RACK",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "both teams are playing balanced builds."
+  },
+  {
+   "report": "294aedb4-c279-5fd0-aeee-683f5efff3a0",
+   "guild": "hold",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "both teams are playing balanced builds."
+  },
+  {
+   "report": "a69674df-e7e1-56fd-afb9-60e800f716ed",
+   "guild": "hdm",
+   "kind": "pure spike",
+   "variant": "WoC spike",
+   "his_words": "hdm is playing a pure spike build, 8v8, WoC spike."
+  },
+  {
+   "report": "a69674df-e7e1-56fd-afb9-60e800f716ed",
+   "guild": "Men",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "Men is playing a balanced build."
+  },
+  {
+   "report": "0f3510eb-c197-5156-a470-dbc2fc94da39",
+   "guild": "BcS",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "BcS is playing a balanced build."
+  },
+  {
+   "report": "0f3510eb-c197-5156-a470-dbc2fc94da39",
+   "guild": "MBP",
+   "kind": "8v8 pressure",
+   "variant": "AoD train",
+   "his_words": "MBP is playing an 8v8 build, AoD train (pressure build)."
+  },
+  {
+   "report": "44bc11c2-dad1-5402-a30c-d55b76fda4c1",
+   "guild": "HC",
+   "kind": "8v8 pressure",
+   "variant": "AoD train",
+   "his_words": "HC is playing an 8v8 build, AoD train (pressure build)."
+  },
+  {
+   "report": "44bc11c2-dad1-5402-a30c-d55b76fda4c1",
+   "guild": "hdm",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "hdm is playing a balanced build."
+  },
+  {
+   "report": "21e6fea5-a7d3-514e-ad9b-d5227f29db62",
+   "guild": "Apes",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "Apes is playing a balanced build."
+  },
+  {
+   "report": "c4f917df-59f2-58cb-aed0-f73dc7bb3ff9",
+   "guild": "mddl",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "mddl is playing a balanced build."
+  },
+  {
+   "report": "c4f917df-59f2-58cb-aed0-f73dc7bb3ff9",
+   "guild": "cope",
+   "kind": "pure spike",
+   "variant": "invoke spike",
+   "his_words": "cope is playing a pure spike build, 8v8, invoke spike."
+  },
+  {
+   "report": "87c38674-bc2a-58af-a585-ba8353eaceab",
+   "guild": "hdm",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "hdm is playing a balanced build."
+  },
+  {
+   "report": "87c38674-bc2a-58af-a585-ba8353eaceab",
+   "guild": "BcS",
+   "kind": "pure spike",
+   "variant": "none",
+   "his_words": "BcS is playing a pure spike build, 8v8."
+  },
+  {
+   "report": "034e530d-077d-502e-a816-1ef3b59bb09b",
+   "guild": "Men",
+   "kind": "balanced spike",
+   "variant": "none",
+   "his_words": "this was an ignore game because of the henchman, but Men is playing a balanced spike build, 8v8."
+  },
+  {
+   "report": "c6457c09-0d44-5e12-ae1b-643e73c8a7ac",
+   "guild": "mddl",
+   "kind": "pure spike",
+   "variant": "invoke spike",
+   "his_words": "mddl is playing a pure spike build, 8v8, invoke spike."
+  },
+  {
+   "report": "6632967e-5c30-5154-a05d-caaae426aa87",
+   "guild": "hold",
+   "kind": "Singust",
+   "variant": "Singust",
+   "his_words": "hold is playing an 8v8 build, singust."
+  },
+  {
+   "report": "6632967e-5c30-5154-a05d-caaae426aa87",
+   "guild": "Men",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "Men is playing a balanced build."
+  },
+  {
+   "report": "17718bb1-f36c-5c99-a386-da2f55af2d2c",
+   "guild": "BcS",
+   "kind": "pure spike",
+   "variant": "none",
+   "his_words": "BcS is playing a pure spike build, 8v8."
+  },
+  {
+   "report": "17718bb1-f36c-5c99-a386-da2f55af2d2c",
+   "guild": "HC",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "HC is playing a balanced build."
+  },
+  {
+   "report": "06acd6d9-af4f-5039-a106-ab545218e441",
+   "guild": "Team",
+   "kind": "pure spike",
+   "variant": "none",
+   "his_words": "both teams are playing pure spike builds, 8v8."
+  },
+  {
+   "report": "06acd6d9-af4f-5039-a106-ab545218e441",
+   "guild": "BcS",
+   "kind": "pure spike",
+   "variant": "none",
+   "his_words": "both teams are playing pure spike builds, 8v8."
+  },
+  {
+   "report": "fcee27d7-d206-52f5-a27f-da601086cabb",
+   "guild": "mddl",
+   "kind": "8v8 pressure",
+   "variant": "hexway",
+   "his_words": "mddl is playing an  8v8 build, hexway (pressure build)."
+  },
+  {
+   "report": "fcee27d7-d206-52f5-a27f-da601086cabb",
+   "guild": "Book",
+   "kind": "pure spike",
+   "variant": "Rit/Para spike",
+   "his_words": "Book is playing a pure spike build, 8v8, Rit/Para spike."
+  },
+  {
+   "report": "2fd50937-6cfd-5fa4-a26c-6ef038b5824a",
+   "guild": "hdm",
+   "kind": "split",
+   "variant": "4/4",
+   "his_words": "hdm is playing a 4/4 split build."
+  },
+  {
+   "report": "736d10c5-a66b-59c7-a6d6-450714d38e57",
+   "guild": "hdm",
+   "kind": "split",
+   "variant": "dual ele split",
+   "his_words": "hdm is playing a dual ele split build."
+  },
+  {
+   "report": "736d10c5-a66b-59c7-a6d6-450714d38e57",
+   "guild": "Fun",
+   "kind": "pure spike",
+   "variant": "invoke spike",
+   "his_words": "Fun is playing a pure spike build, 8v8, invoke spike."
+  },
+  {
+   "report": "0ab1d6cd-09aa-503b-ad34-cdfc570a52b0",
+   "guild": "cope",
+   "kind": "balanced spike",
+   "variant": "none",
+   "his_words": "cope is playing a balanced spike build."
+  },
+  {
+   "report": "0ab1d6cd-09aa-503b-ad34-cdfc570a52b0",
+   "guild": "hold",
+   "kind": "8v8 pressure",
+   "variant": "hexway",
+   "his_words": "Hold is playing an 8v8, pressure build, hexway."
+  },
+  {
+   "report": "3401bbf1-caab-59fb-a265-14999e1e25d0",
+   "guild": "Crew",
+   "kind": "pure spike",
+   "variant": "WoC spike",
+   "his_words": "crew is playing a pure spike build, WoC spike, 8v8."
+  },
+  {
+   "report": "3401bbf1-caab-59fb-a265-14999e1e25d0",
+   "guild": "Men",
+   "kind": "balanced spike",
+   "variant": "none",
+   "his_words": "Men is playing a balanced spike build."
+  },
+  {
+   "report": "b547337a-ad89-5dfd-a180-75e4df97f78b",
+   "guild": "HC",
+   "kind": "8v8 pressure",
+   "variant": "AoD train",
+   "his_words": "High Council is playing an 8v8 build, AoD train (pressure build)."
+  },
+  {
+   "report": "b547337a-ad89-5dfd-a180-75e4df97f78b",
+   "guild": "Men",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "Men is playing a balanced build."
+  },
+  {
+   "report": "ad347cfb-1179-5a06-a484-37aa63bfebd4",
+   "guild": "MBP",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "mbp is playing a balanced build."
+  },
+  {
+   "report": "ad347cfb-1179-5a06-a484-37aa63bfebd4",
+   "guild": "Dz",
+   "kind": "split",
+   "variant": "dual ele split",
+   "his_words": "Dz is playing a dual ele split build."
+  },
+  {
+   "report": "137d4b45-d222-5cd3-aac5-ed8855f315d4",
+   "guild": "Men",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "Men is playing a balanced build."
+  },
+  {
+   "report": "137d4b45-d222-5cd3-aac5-ed8855f315d4",
+   "guild": "One",
+   "kind": "split",
+   "variant": "dual ele split",
+   "his_words": "One is playing a dual ele split build."
+  },
+  {
+   "report": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "guild": "RACK",
+   "kind": "balanced",
+   "variant": "none",
+   "his_words": "RACK is playing a balanced build."
+  },
+  {
+   "report": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "guild": "HC",
+   "kind": "pure spike",
+   "variant": "WoC spike",
+   "his_words": "High Council is playing a pure 8v8, spike build, WoC spike."
+  },
+  {
+   "report": "70fad44b-559e-58ec-a8b8-c26386fcc533",
+   "guild": "Men",
+   "kind": "8v8 pressure",
+   "variant": "AoD train",
+   "his_words": "Men is playing an 8v8 build, AoD train (pressure build)."
+  },
+  {
+   "report": "70fad44b-559e-58ec-a8b8-c26386fcc533",
+   "guild": "One",
+   "kind": "balanced spike",
+   "variant": "none",
+   "his_words": "One is playing a balanced spike build."
+  }
+ ]
+}
