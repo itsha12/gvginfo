@@ -161,8 +161,10 @@ call was the better one is found by the hypotheses (R-1038, below).
   a level fight): by the damage landing together (three big hits inside half a second: 32% killed against 12%), by
   the target (death penalty, out of his monks' reach, already hurt) and by a second attempt at once; no single
   shutdown of a monk does it, and two monks shut down together is under 3% of attempts; a stripped prot adds nothing
-  of its own once those are held; the team that gets the first kill has made three times the attempts. The kills
-  that start a fall are more often pressure with both monks low on energy and are followed by a second death (a
+    of its own once those are held; the team that gets the first kill has made three times the attempts. H40 read
+  spikes and bursts on a hurt player only: pressure attempts, a quarter of all deaths, were not in its pool (C16's
+  check; C32 runs it again). The kills that start a fall are more often a burst on a player already hurt (45%
+  against 36%; first filed as "pressure"), with both monks low on energy, and are followed by a second death (a
   pointer; H43). Confirmed by him: a single spike death with a quick res does not doom a fight; games are lost when deaths add up or when the monks are too low to keep players alive with no spike. That attackers choose what they can see they can kill limits the size of H40's figures, not their direction; its other side (his) is that a team should not offer easy targets, which is counted on the defending team at every second (H47). A call is judged also when the game is already
   tilted (R-1042).
 - **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 40 a match, each
@@ -195,7 +197,21 @@ call was the better one is found by the hypotheses (R-1038, below).
   left and by whether the other team is already in the pit. H59 (his energy answer): a monk who hides energy on
   his shield set loses less to denial. No cut of a fall back as chosen or driven is made (his word). Agreeing with
   H33 and not tested again: no res with the base res 22 s off, a res with it 66 s off. Carried to set 3: the
-  main team plays safe while its four are away.
+    main team plays safe while its four are away.
+- **His kinds of build (C30, `c30-build-kinds.md` in the notes folder; not final until he confirms, R-1051).** The
+  line-up tells the kind by signature skills: Word of Censure on four or more bars, Invoke Lightning on two or
+  more, three Rangers on one elite (pure spike); two Paragons with Decapitate or a Word of Censure (balanced
+  spike); two Necromancers (hexway) or Air of Disenchantment (AoD train), both 8v8 pressure; a Mind Shock and a
+  Mind Burn ele (dual ele split with three backline monks, 4/4 with two); three backline monks, a frontliner and
+  none of these (balanced: the leftover, stored as "no signature found" until he has labelled its commonest
+  line-ups); else not placed (108, 92 with a bar not seen whole). Counts of 2,014 teams: balanced 1,205, pressure
+  225, pure spike 205, balanced spike 131, split 129, Singust 11. It fits his 60 labelled teams but was written
+  from them. What a team did in one match is a check beside the kind, never the kind: it never confuses spike
+  with pressure and cannot tell balanced from split or from an AoD train. Eight questions are with him.
+- **The three kinds of kill attempt, named rightly from now on:** spike, burst on a hurt player, pressure. On the
+  engine's 16,876 deaths: 21%, 41%, 25%, and 13% with none. "Half of all deaths have no kill attempt" was a
+  script fault (C16's check). H60 (his): away from spikes a bad day is monk casting efficiency. H61 (his):
+  falling back brings quick deaths but fewer that start a fall. Both are with C31.
 
 ## Where things stand
 - **Nothing interim (R-1023).** He uses no report until the project is complete. No stop-gap line and no "until it is
@@ -371,7 +387,7 @@ call was the better one is found by the hypotheses (R-1038, below).
     snared teams dying more (H48: first counted on every player, TEST-QUEUE row 27); guilds differing beyond chance
     (H45, H47, H48: a property of the stored counts); and what held the other way or went with the build (H44 P1, H45
     P3 to P5b, H46 P2, out of reach as a habit).
-- **The next fit of the price (R-1049):** once, not now. Suggested to him (5 December, at his asking): it is the
+- **The next fit of the price (R-1049):** once, not now; it has his word in advance and runs when Fable Analysis says it is good to go (R-1052): the engine round landed with its trial equal to batch 18's, December's matches fetched, and the fit's list written (owed at Fable Analysis's next wake). Suggested to him (5 December, at his asking): it is the
   Train batch at the next engine round's checkpoint, after that round's trial has passed on batch 18 with the price
   unchanged, taking in the matches played since 1 December in the same run, at his word. Given as inputs what the
   engine by then reads (a res ready, a resign's mark, monk energy in his bands in place of the model's own low
@@ -396,7 +412,7 @@ call was the better one is found by the hypotheses (R-1038, below).
     model's energy inputs over-read a monk hiding little (R-1050: the inputs are built on the pool reading);
   - inputs to try, kept only if the ruler is no worse: monk energy in his bands in place of the model's low cut-off;
     a res ready; a resign's mark; a spare flag ready with the stand not ours (in again +42 points within 30 s); a
-    player on -16% or worse in their reach (+0.23 deaths a minute as a habit); and the deaths model (who is winning
+    player on -16% or worse in their reach (+0.23 deaths a minute as a habit); each team's kind of build, once confirmed; and the deaths model (who is winning
     the fight) given monk energy, which it lacks;
   - with the Lord push, not here (R-1030): the Lord about to die; steps carried by the Lord's health, damage and
     reach (59 steps, 9 over 25); the falls of the match's last minute.

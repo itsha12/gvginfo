@@ -8,17 +8,19 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **The second engine round: yes (5 December), on his condition.** The kind of build is stored on every team in
-  his own kinds and the round neither lands nor goes to its trial until it is in. Reading builds the other heads
-  now (`fa19-spec-engine-round-2.md`). Waiting on him later: his confirmation of the kinds' rules (from C30), then
-  the trial runs when 1b passes (his yes), then the fit of the price when Fable Analysis says it is good to go (R-1052).
-- **His kinds of build: answered** in words and 36 labelled matches (pure spike; 8v8 pressure: hexway, AoD train;
-  split: dual ele split, 4/4; balanced; balanced spike). C30 reads the matches and drafts the rules; they go to him
-  to confirm, with any teams the rules cannot place as links for him to label.
-- **Set 2: marked** (his seven answers, 1 to 6 and 8), read as H49 to H59. H51 and H58 are amended on his words;
-  the chosen or driven cut is dropped. C28 and C29 run; C27 when the kinds' rules are passed.
-- **Answered 5 December: energy at a weapon swap** (R-1050; **Tested**, `knowledge/mechanics.md`): one pool, energy
-  hidden under 0 on the low set, steal takes none of it; named item 3 of the next round; C27 counts what it touches.
+- **The second engine round: yes (R-1051).** The kind of build goes on every team in his kinds; no landing or
+  trial before it. Reading builds the other heads (`fa19-spec-engine-round-2.md`); the trial runs when 1b passes.
+- **His kinds of build: eight questions with him** (Fable Analysis 19, 5 December; C30's page). The line-up tells
+  the kind by signature skills and fits his 60 labelled teams, but was written from them, and "balanced" is the
+  leftover (1,205 of 2,014 teams). Asked: Singust's kind; Decapitate with two Word of Censure monks as balanced
+  spike; the "Coward!" Warrior, two Avatars and two Energy Surge Mesmers (68 teams): balanced or 8v8 pressure;
+  Crew's Hundred Blades line-up; two backline monks with two Ritualists as a 4/4; the beast Rangers and EDGE's air
+  eles; "8v8" stored as its own fact; and one more round of labels on the twelve commonest "balanced" line-ups
+  (links from C30, through the co-ordinator). The round cannot land before his answers (R-1051).
+- **Price fit (R-1052): not yet** (round landed, trial = batch 18; December fetched; the fit's list written).
+- **Set 2: marked** (seven answers), read as H49 to H59; H51 and H58 amended on his words, chosen or driven
+  dropped. C27 to C29 run.
+- **Answered 5 December:** energy at a weapon swap (R-1050, **Tested** in `knowledge/mechanics.md`; energy hiding).
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -65,6 +67,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 ## Decided by Claude this round (his to overrule)
 - An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
 - A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk (Fable Analysis 19). The chosen or driven cut of a fall back is dropped at his word.
+- The line-up decides a team's kind and what it did in one match is only a check; "balanced" is stored as "no signature found" until he has labelled the common line-ups; his own label overrides the rule; kill attempts are named spike, burst on a hurt player, pressure in every test (Fable Analysis 19).
 - In the second engine round, how each kill attempt's damage landed (hits inside 0.5 s, as counts) is built before the kind of build is in, since it carries no label; the pool reading of energy is stored beside `energy.py`'s scale, whose users move to it at the fit; death times read one way is held for the fit if it would move a price input (Fable Analysis 19).
 - The price's parts for pairs are given by a rule, not a fixed list (DIRECTION, "The next fit of the price"). A flag made ready is stored by place (by the stand, at home), so no ruling on a flag kept at home is needed. "Actually spikes" is kept as counts of attempts a team a match (Fable Analysis 19).
 - Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
