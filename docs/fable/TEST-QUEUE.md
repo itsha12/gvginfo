@@ -23,13 +23,15 @@ the situations is not marked yet.
 ## 1. Running now
 | test | what it asks, in GvG terms | source |
 |---|---|---|
-| C27: H49 to H52, energy by the pool, H59 | Kills by the attacking team's kind (his kinds) and its damage dealers dead; a two-monk team's deaths by its damage dealers dead; a team short a backline monk, dead or away, against each kind (H51 as he amended it, several ways); their boost against a pure spike build. A monk showing 0 on a lower set, counted, and H43's bands on the pool reading (R-1050). Energy hidden from denial. Starts now on C30's rule A, each line-up he is asked about in its own row, kills named by the three kinds of attempt | set 2, situations 3, 4, 5; his words, 5 December |
+| C27: H49 to H52, H59, H43 on the pool | to start (fresh Opus builder) on the final kinds (C33's final rows; firm teams shown apart) | set 2, situations 3, 5, 6, 8 |
 | C28: H53 to H55 | A backline monk dead away from home: stay or fall back by the base res clock, the fall back counted by its timing only; a flag in hand at the stand capped first, and cap second with both flags there; coming out again when their runner leaves. With the res record of situation 1 checked | set 2, situations 1, 4 |
 | C29: H56 to H58 | Their split with no monk met by as many or more with a monk, and followed to their pit; a held team's run through them, and its run once they pull out; four or fewer alive: where they make their stand (among their pit NPCs, in base, outside), by the NPCs left and by whether the other team is already in the pit, with a come back counted (H58 as he amended it). With the places of situation 2 checked | set 2, situations 2, 8, 6; his words, 5 December |
 | The second engine round (Reading) | His yes, 5 December. Heads 2 to 9 and the kill attempt's counts are built now on a branch; the kind of build on every team is last, from C30's rules once he has confirmed them; no landing and no trial before it | `fa19-spec-engine-round-2.md` (notes folder); DIRECTION, "What waits" |
 | C30: his kinds of build | Read (`c30-build-kinds.md`): the line-up tells the kind; eight questions are with him. Second job: the twelve most played "balanced" line-ups with two links each, for him to label; "no kill attempt" renamed on its page | his words, 5 December; Fable Analysis 19 |
-| C31: H60 and H61 | **His.** Monk casting efficiency (overheal, prots on players not hit) against energy late in a fight and deaths with no spike, by the other team's kind. After a fall back, the quick deaths against the deaths that start a fall from a level game | his words, 5 December (the rejected list) |
-| C32: H40 with all three kinds of kill attempt | H40's pool built again with pressure attempts in it (C16's check: the engine was right, the tests read spikes and bursts only); each of H40's findings said for pressure attempts | `c16-h38b-check.md` |
+| C31: H60 at equal danger; who can stay after a monk dies away from home; H61 at level prices (count first) | follow-ups to c31 and c28 | his words, 5 December |
+| C32: the track's knocked-down state against the knockdown list; death penalty on pressure by a share of health and by the minute | checks on c32 | R-707 |
+| C33: what each kind does, in his own lines; kind against kind; C27's cells | the kinds, final | his words on the kinds |
+| Set 3 (our own split): specification | waits on his answer to Fable Analysis 21's change 3 (the route's answer sealed first); two page rules added from situations 1 and 2 | Fable Analysis 20's next wake |
 
 ## 2. Next, in order
 | # | test | what it asks | source |

@@ -16,11 +16,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   sealed against his blind marks; DIRECTION cut back, PLAN brought up to date)? Note: `fa21-on-track.md`.
 - **The second engine round: merged** (R-1051; trial run 47580328833 passed). Its facts are stored, nothing reads them
   (R-496); the price fit is not yet good to go (Fable Analysis 20), so no Train batch.
-- **His kinds of build: labelled to the end** (5 December, four rounds; "other" defined by him: rare, no category, no
-  typical play). His last answers: the 266 leftovers balanced; the 23 unplaced by team (seven named, the rest other);
-  three hex teams hexway (True, chic, RV), three other. Applied (C33): none unaccounted; 1b's labels final (R-1051).
-  Balanced spike may have two backline monks and 4/4 one or two: his yes ("Yes, both"), applied by C33.
-- **Price fit (R-1052): not yet** (round landed, trial = batch 18; December fetched; the fit's list written).
+- **His kinds of build: labelled to the end** (four rounds, "other" his definition, R-1054); on every team in the engine.
+- **Price fit (R-1052): not good to go (Fable Analysis 20).** Nothing needs it; no December match is stored; the faults of a match's last minutes belong to the push on the Lord. **Asked:** does the one fit wait for the push on the Lord and the flag decisions (a: wait, fit once, inputs tried on the side meanwhile; b: fit when the inputs and December are in, and again after the Lord push)? Recommended a.
+- **The next engine round, asked: yes to its list?** Facts only: a held team's run and the wait after its base res (H57); four or fewer alive, with the NPCs left and the other team's place (H58); the answer to their split with no monk (H56); the move home after a monk dies away (H53, H61); a monk under his own kill attempt and a second attempt of any kind (H40 with pressure); two mendings (a distance of 0 in the execution reading; the story's resign rule). Recommended yes.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -65,6 +63,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 4. **Reading** (the second round merged: `facts.py`, `energy.py` pool, `data/build_kinds.json`; ENGINE_NOTES 47). Next: a fresh Reading session takes the next round from Fable's specification once he answers the round's list; on it as item 6, `execution.py`'s 15 `dist or 1e9` places and `story.py`'s own resign rule. With the price fit, in one pass: the deaths model cut at the result's second (R-1053, the resign deaths and the Lord-kill wipe), and the model page's ten undefined terms mended in `modelpage.py` (ENGINE_NOTES 47).
 
 ## Decided by Claude this round (his to overrule)
+- A team with a bar not seen whole keeps its kind (the switch stays off; hiding as many skills changes 1% of kinds); the model page's ten owed terms are mended by Reading in one pass with the fit and do not hold the merge; December's matches are fetched at about a hundred (R-1033); "other" and Singust are left out of tables by kind, and firm teams are shown apart; H58's choice is closed as not testable; a split with a monk on it is not compared (Fable Analysis 20).
 - An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
 - A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk (Fable Analysis 19). The chosen or driven cut of a fall back is dropped at his word.
 - The line-up decides a team's kind and what it did in one match is only a check; "balanced" is stored as "no signature found" until he has labelled the common line-ups; his own label overrides the rule; kill attempts are named spike, burst on a hurt player, pressure in every test (Fable Analysis 19).
