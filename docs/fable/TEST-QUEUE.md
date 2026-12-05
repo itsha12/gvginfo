@@ -28,7 +28,7 @@ the situations is not marked yet.
 ## 2. Next, in order
 | # | test | what it asks | source |
 |---|---|---|---|
-| H43 | H43 | With both their backline monks low on energy, pressure kills and a second death follows; a fast spike kills at any energy. Energy in bands fixed beforehand (his word on what is low) | H40; waits on his confirmation |
+| H43 | H43 | With both their backline monks low on energy, pressure kills and a second death follows; a fast spike kills at any energy. Energy in bands fixed beforehand on his word: under 25 low; about 10 very low, where deaths are certain | H40; confirmed by him, 5 December |
 | H44 | H44 | What lets a team make the attempts (1.67 against 0.52 before the first kill): its damage dealers free of Blind, Weakness, hexes and snares; its ratio met (H41); their monks pressed | H40, H36; J9, K12 |
 | H45 | H45 | What makes three hits land inside half a second: the build, the attackers in range and free | H40; X1, X8 |
 | 3b | H1's flag result by the stand | **His.** With two of their damage dead and the 8 monk sent to run: did our team already hold the stand? Then the 8 monk was bringing a back-up flag and leaving it by the stand, a correct play, and 'his flag got in less often' counted it as a failed cap. H1's flag result again with those cases apart (the stand's holder at the run; the flag left inside the stand's range) | his word, 5 December; hypotheses-1 |

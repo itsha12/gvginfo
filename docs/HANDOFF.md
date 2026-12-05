@@ -13,10 +13,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   for the full run on GitHub (trial, then Train batch, no new matches taken in) once all eight readings pass their
   checks; a failed check or trial comes back to him. **Set 2 of the situations** is live at
   `#/situations/set-2`, waiting for his marks. The test queue is `docs/fable/TEST-QUEUE.md`.
-- **NEW, 5 December (Fable Analysis 17, from H40): one hypothesis to confirm.** "A fast spike kills whatever their
-  monks' energy; pressure kills when both their backline monks are low, and that kill is the one followed by a second
-  death." Is that how he sees it, and what energy is low for a backline monk in a fight (under a third? a quarter?)
-  It becomes H43, tested in bands fixed on his answer.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
