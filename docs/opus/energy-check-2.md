@@ -1,6 +1,6 @@
 # The very low energy band against the raw record (energy check 2, 2026-12-05)
 
-**Verdict (Fable Analysis 19):** confirmed where one set is held (98% within 5); a few points low at times; not settled at a weapon swap (his in-game test, HANDOFF).
+**Verdict (Fable Analysis 19):** confirmed where one set is held (98% within 5); a few points low at times. At a weapon swap, settled by Denning's answer (R-1050, energy hiding): gvg.report's lower figure after a swap up is right and the rebuild's set-change rule below is wrong there; the after-a-set-change moments are truly very low. R-1044's sum on a shield set showing 0 (the "37" in the example below) is the reading that is wrong.
 
 Opus Builder C24, for Fable Analysis 18 through the co-ordinator. Read only, on C19's readings of batch 18's 1,007 counted matches (part A's
 33,089 kept moments). Nothing fitted, nothing on GitHub, no sealed field read, no report wording. Energy bands are Denning's: 12 or under,

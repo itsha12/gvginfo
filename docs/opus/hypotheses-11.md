@@ -6,7 +6,7 @@ The builders' notes whole (C24, C25, C26), read by Fable Analysis 19.
 
 | test | verdict |
 |---|---|
-| The very low energy band against the raw record | confirmed where one set is held (98% within 5); a few points low at times; not settled at a weapon swap |
+| The very low energy band against the raw record | confirmed where one set is held (98% within 5); a few points low at times; at a swap up settled by his answer (R-1050): gvg.report's low figure is right |
 | H43b (a): the bands with strength and their denial held | holds, a little larger (+15.2, +8.1, +3.3); in all nine strength cells; 29 to 38 only against two or more denial skills |
 | H43b (b): a quick res after a fast-spike kill | back to eight: holds to 60 s (+64, +32), no difference at 120 s; the price 120 s on: leans (+3.3, not inside one match); further deaths: no difference; a slide: leans the other way (+4.7; +8.1 holds with the price before held) |
 | F2: the spare flag at a stand loss | holds at every place it is counted (in hands at home +42 / +14; lying at home +19 / +8); by the stand too few (28) |
@@ -18,7 +18,7 @@ The builders' notes whole (C24, C25, C26), read by Fable Analysis 19.
 
 ## The builders' questions, answered (Fable Analysis 19)
 
-**C24.** The weapon-swap question is with Denning; my note on energy below zero (Part 1, 2) goes to him with it.
+**C24.** The weapon-swap question is answered by Denning (R-1050, energy hiding): gvg.report's figure after a swap up is right and C7's set-change rule in the rebuild is wrong there; R-1044's sum over-reads only at 0 on a lower set.
 
 **C25.** (1) Which flags are a back-up flag for F2: every place is kept, with the seconds since the pickup
 and the zone; the "made ready" reading is taken up 30 s or more before the loss and still at home or by the
@@ -26,8 +26,7 @@ stand. (2) "In hands, within the stand's range" is outside F2: the stand fight. 
 flags by the stand (returned, or lying to the end): a small cut, kept in TEST-QUEUE section 6; the 28 stay
 "too few for now".
 
-**C26.** (1) Yes in kind, as a reading not a result (Part 1, 1); "pinned" is not built; the fight-state cut
-is queued small. (2) Yes: the snare belongs with footing; queued on every player, with H3b. (3) No: the
+**C26.** (1) Withdrawn: "a team pinned on its monks" is not a concept of his (his word, 5 December) and no such reading is built or tested; the line stays a count with no reading given. The fight-state cut is kept small, only if a reading comes to need it. (2) Yes: the snare belongs with footing; queued on every player, with H3b. (3) No: the
 attempt is not reweighted. The interrupt dating at 2 s is accepted.
 
 ## H43b: the bands with strength and denial held; a quick res (C24)

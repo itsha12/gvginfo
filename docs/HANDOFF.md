@@ -8,16 +8,21 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Set 2 of the situations** (`#/situations/set-2`, numbers down from deaths) is his next act. The round ended with
-  Fable Analysis 19's digest of 5 December (`hypotheses-11.md`, `energy-check-2.md`); nothing new is started until he
-  has marked it. The engine round of first readings is merged (9e0ee9c8); its checkpoint closed on the trial's reports,
-  with no second Train batch (97142cbb, R-1049).
-- **Answered 5 December: energy at a weapon swap** (his in-game knowledge, a **Tested** line in `knowledge/mechanics.md`):
-  one pool shared by the sets, energy hidden below 0 on the low set, energy steal takes none of it. Goes to Fable 19.
+- **The next engine round's list** (put to him 5 December by Fable Analysis 19, nine heads, facts only): spike
+  builds that actually spike; the 8 monk's run and the flag made ready; monk energy in his bands by the pool; on
+  every kill attempt the target and the saves; on every res; on every flag run; the ratio; their base at their base
+  res; the resign mark, death times and the price's parts by rule. His yes, or changes. Then the one fit of the
+  price at his word (R-1049).
+- **His kinds of build:** which kinds he tells apart (pure spike, pressure or burst, 8v8, 4/4) and what in a
+  line-up marks a 4/4 build; needed for set 3 and for the engine later. The tests running use only "a spike label
+  or not" and "two backline monks or three".
+- **Set 2: marked** (his seven answers, 1 to 6 and 8), read as H49 to H59; three builders specified (C27 to C29),
+  waiting on his yes.
+- **Answered 5 December: energy at a weapon swap** (R-1050; **Tested**, `knowledge/mechanics.md`): one pool, energy
+  hidden under 0 on the low set, steal takes none of it; named item 3 of the next round; C27 counts what it touches.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
-- **The ten situations (first set): marked** (`data/situations/marks.json`).
 - **His marking list (he marks later).** Round 1's five reports (R-938; reports 97e1917e): key moments, grades, "read
   correctly", ignoring win figures. Step 12, base res: Men v Apes 3:28 (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map).
   Step 13b, what became of a death: hold v hook 11:03 to 12:00 (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map).
@@ -27,8 +32,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
   a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
-- **Answered earlier, filed R-1025 to R-1043** (search RULINGS; his short answers, Fable chats, the mock report, the
-  Lord held, the hypotheses route and its tests, H1's damage and flagger, a tilted game, execution as deaths).
 - **Answered 5 December: R-1044 to R-1048** (energy with his single high set; gains and costs ticked; usual deaths
   for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested). R-1049: the price
   is next fitted once, not now, after the next engine round with the next matches, at his word. On the fit's list:
@@ -38,7 +41,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1049, SO THE NEXT RULING IS R-1050)
+## State (2026-12-04; rulings to R-1050, SO THE NEXT RULING IS R-1051)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
@@ -64,7 +67,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    big hits in 0.5 s and health gone, out of his monks' reach, monks under the energy figure, a second attempt in 5 s; (f) the checked homes list in DIRECTION "What waits" is the round's source; (g) `price_parts` by rule.
 
 ## Decided by Claude this round (his to overrule)
-- An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; no "pinned" reading is built; a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
+- An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
+- A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk; a fall back is "chosen" before a second kill attempt on the group and "driven" after (Fable Analysis 19).
 - The price's parts for pairs are given by a rule, not a fixed list (DIRECTION, "The next fit of the price"). A flag made ready is stored by place (by the stand, at home), so no ruling on a flag kept at home is needed. "Actually spikes" is kept as counts of attempts a team a match (Fable Analysis 19).
 - Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each

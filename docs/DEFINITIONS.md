@@ -671,7 +671,11 @@ energy, degen, execution; the last section says where every ruling no other page
 
 ## Energy (R-664 to R-689; built in the order of R-689, the reading first)
 - In the situations and the hypotheses, a monk's energy is counted with his single high set and given as one total
-  figure (R-1044).
+  figure (R-1044). Energy is one pool shared by the weapon sets (R-1050; **Tested**, knowledge/mechanics.md): the
+  figure is what he shows plus the difference in maximum only where he shows more than 0; at 0 on a lower set the
+  pool is hidden under it, so the figure is carried from his last reading above 0 with his regeneration since, never
+  more than the difference. The same holds for the engine's scale (R-667, R-668). Energy denial takes at most what
+  is shown when it lands. *Not built:* energy.py still adds the difference at 0 (the next engine round).
 - The engine reads gvg.report's energy estimate, the least and the most energy a player can have every two seconds,
   from the file beside each replay (R-664). It is an estimate with bounds, and every reading from it says so.
 - Whose energy: the monks' first; the midline's too, which for energy is the Ritualist, the Mesmer, the
