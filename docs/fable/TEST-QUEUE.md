@@ -81,7 +81,7 @@ the situations is not marked yet.
 | H30, H19, H21, H1, H4, H5, H6b, H9 as engine readings | the round after the first readings (each needs a spot the records do not mark) |
 | H6b and H19's energy rows on the reliable reading; the yardstick's second version on R-1044's figure | only if a reading comes to need them |
 | The proving trial of the price's jobs 1 and 2; the ledger's twenty random swings and the ten largest "flag and morale with no play" swings, read before the ledger's figure is used | R-1031 |
-| For the next fit of the price: a monk lost with no res ready; a death with the base res 20 s or less away; a second death of the same player; an undefended split; a runner on his way home; "this Lord dies before help comes" | the next fit of record |
+| For the next fit of the price: a monk lost with no res ready; a death with the base res 20 s or less away; a second death of the same player; an undefended split; a runner on his way home; "this Lord dies before help comes"; the certain boost read through pairs whose Lord half is blank | the next fit of record |
 | R-1012's three triggers for the late step at a base res | his marking, a new fit, or the Lord push built |
 | Whether the opening tells his three flag decisions | Reading's step 9 |
 | The grid's rows not read (`docs/PLAN.md`, 12): the opening errands with the vine seed and the obelisk, NPCs balled, healing NPCs, the setups of a spike's skills, a play's figures, the way the flag is run, how fast NPCs fell, when a split left, a dropped flag, the game plan | their round or step |
@@ -93,6 +93,7 @@ the situations is not marked yet.
 | Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
 | A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch | Now |
 | Deaths with no damage recorded | 723 of 16,876, not at a match's end: what they are | now, small |
+| Price steps of 15 points or more in 5 s with no death | How many, which input carries them (the certain boost with the Lord's terms blank), and how many of H38's falls start with one | running, C15 |
 | Coverage counted again | After each batch of results (R-1041): next after job 1, job 2 and H40 | each batch |
 | The findings page | Each finding marked held, faded or turned; finding 6 split by whether the runner set off within 30 s | each batch that adds matches |
 | Whether the faults explain the gap to the usual result, for each kind of moment | Answered for deaths only (R-947) | with each family's readings |
