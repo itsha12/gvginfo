@@ -24,7 +24,6 @@ the situations is not marked yet.
 | test | what it asks, in GvG terms | source |
 |---|---|---|
 | The round of first readings | The engine finds eight tested spots itself on every match, checked row by row against the builders' tests (`round-first-readings`); reading 8 is the spot after their cap (H31) | R-1038; H38; coverage-1; his point 4 |
-| Job 1, the five re-cuts | H39 (energy when down on numbers for long); H9 by snares; H25 by who holds a lone attacker; a backline monk's death by time down; H22 as a count. Read; two checks out before filing (`hypotheses-5.md`) | his points 1, 2, 7, 9, 11 |
 
 ## 2. Next, in order
 | # | test | what it asks | source |
