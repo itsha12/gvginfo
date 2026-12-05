@@ -203,6 +203,34 @@
     "why": "DUM needs to just stay in pit and play as defensively as possible. DUM is at risk of losing the game, and falling all the way back to pit/lord is the best chance to survive. Falling back will probably result in more deaths on DUM, NPCs lost, and also a boost by GW, but those were going to happen anyway in this situation and DUM just needs every defensive tool (including the pit NPCs) to avoid losing the game. They cannot really fall back any further because they are already in pit.",
     "depends": "Pit and lord should be the same thing, no?",
     "saved": "2026-12-05T17:38:15.732Z"
+   },
+   "8": {
+    "answers": [
+     {
+      "question": "What should cope do now?",
+      "choice": "a",
+      "choice_text": "sit in the pit with the NPCs"
+     },
+     {
+      "question": "And the flag?",
+      "choice": "c",
+      "choice_text": "ignore the flag"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "fewer of our own deaths",
+      "our NPCs kept"
+     ]
+    },
+    "gives_up": {
+     "ticked": [
+      "our flag in",
+      "their flag or boost stopped"
+     ]
+    },
+    "why": "cope has a decent amount of DP, 1 player dead and unresable (in hold's pit), most NPCs down, and no flag capped. hold is in theri base and has taken NPCs. cope can't fight this 7v8 and can't just run a flag into hold or it will die. cope needs to ignore the flag, giving up flag advantage,  and try their best to fight hold in cope's pit after the base res. If they can establish some pressure and make hold pull out, then they need to run the flag as soon as possible after that.",
+    "saved": "2026-12-05T17:41:49.712Z"
    }
   }
  },
