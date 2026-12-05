@@ -185,6 +185,8 @@ What the figures show:
 
 ## H25. A lone attacker in our base: hold one against one, or collapse; by the snare
 
+*Re-cut by who holds him (the 8 monk, one other player) on 5 December: a trade, leans (`hypotheses-5.md`).*
+
 **The hypothesis** (S31, S19, S26). Against a lone attacker in our base, collapse on him if a snare is at hand; without one, hold
 him one against one.
 
@@ -253,6 +255,8 @@ What the figures show:
 - Not checked: the answer is the first call; later joins and leaves are not followed beyond the collapse.
 
 ## H22. In their base at their base res: stay or step out
+
+*What staying gets, as a count, 5 December: still too few to compare (`hypotheses-5.md`).*
 
 **The hypothesis** (P11, P17 to P19). A main team in the other team's base as their base res comes steps out before the raised
 players stand, rather than stay.
