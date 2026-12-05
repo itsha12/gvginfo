@@ -95,6 +95,7 @@ the situations is not marked yet.
 |---|---|---|
 | Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
 | A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch | Now |
+| Deaths with no damage recorded | 723 of 16,876, not at a match's end: what they are | now, small |
 | Coverage counted again | After each batch of results (R-1041): next after job 1, job 2 and H40 | each batch |
 | The findings page | Each finding marked held, faded or turned; finding 6 split by whether the runner set off within 30 s | each batch that adds matches |
 | Whether the faults explain the gap to the usual result, for each kind of moment | Answered for deaths only (R-947) | with each family's readings |

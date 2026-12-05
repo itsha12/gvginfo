@@ -15,6 +15,7 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 7 | 5 Dec 2026 | "The report says so" in the round's question to Denning; before it, report wording put to him three times | a need of his not delivered | R-1046 was filed and still missed: proposals were checked against rulings, not against his repeated words. Every proposal, option and round is now said as what the engine measures and stores; no Sentences or Report lane work is proposed until he opens it |
 | 8 | 5 Dec 2026 | A question to him on storing facts on the up-from-kills event (R-557, R-957) | a question that was not his | With no card and no line it was a technical choice (R-899). A question goes to him only if a GvG answer changes what is built |
 | 9 | 5 Dec 2026 | Job 2's spec called Aegis the party-wide prot; in the game as it is (PvP version) Aegis is on one player and Shield Guardian is the party's | a fact taken from memory | The builder caught it in the skill data. A skill named in a spec is looked up in `data/skills.json` before the spec goes out |
+| 10 | 5 Dec 2026 | A warning that resign deaths inflate the death counts (the usual-deaths yardstick, H36), sent before the count: the engine already cuts them | a reading stated too early | Say "not known whether" until the count is in |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a
