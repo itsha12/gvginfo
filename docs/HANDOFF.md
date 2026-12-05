@@ -12,7 +12,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   trial before it. Reading builds the other heads (`fa19-spec-engine-round-2.md`); the trial runs when 1b passes.
 - **His kinds of build: labelled to the end** (5 December, four rounds; "other" defined by him: rare, no category, no
   typical play). His last answers: the 266 leftovers balanced; the 23 unplaced by team (seven named, the rest other);
-  three hex teams hexway (True, chic, RV), three other. C33 applies them; then 1b's rules are final (R-1051).
+  three hex teams hexway (True, chic, RV), three other. Applied (C33): none unaccounted; 1b's labels final (R-1051).
+  **Asked:** may balanced spike have two backline monks, and 4/4 one or two (new games only; his labels show both)?
 - **Price fit (R-1052): not yet** (round landed, trial = batch 18; December fetched; the fit's list written).
 - **Set 2: marked** (seven answers), read as H49 to H59; H51 and H58 amended on his words, chosen or driven
   dropped. C27 to C29 run.
