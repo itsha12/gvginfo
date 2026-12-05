@@ -86,7 +86,7 @@ the situations is not marked yet.
 ## 4b. Data checks and reads owed (not GvG calls)
 | check | what it asks | when |
 |---|---|---|
-| Energy at a weapon swap | His in-game test: a monk at 0 on a lower set swaps to a higher one (does energy move by the difference; does it sit below 0 on the lower set). Then a **Tested** line, and R-1044's figure read by it | waits on him (HANDOFF) |
+| Energy at a weapon swap | Answered by him (**Tested (2026-12-05)**, `knowledge/mechanics.md`, Energy, Limits): one pool shared by the sets; a low set shows 0 while the high set's energy stays hidden below it, and energy steal takes none of it. R-1044's figure is to be read by it: the engine's rule "energy moves by the difference" holds only when the low set showed more than 0 | the next engine round (Fable to place it) |
 | An Aegis recorded at 6 s | The skill gives 3 s; 4 s is the 20% mod rounded up (**Tested (2026-12-05)**, his, `knowledge/mechanics.md`); 6 s is not explained (89 effects) | small, when the effects record is next opened |
 | Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
 | A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch. No question to him on resigns (his word: they come from a team losing heavily; nothing is built on them but the guard that a resign is never read as a Lord kill). | Now |

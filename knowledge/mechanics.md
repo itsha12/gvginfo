@@ -72,6 +72,12 @@ One pip = 1 energy every 3 seconds.
 - Energy regeneration and degeneration cap at ±10 pips.
 - Overcast lowers max energy, recovers 1 per 3 seconds, and persists through death.
 - Each maintained enchantment costs −1 energy pip (see Blocking, stances and enchantments).
+- **Tested (2026-12-05):** energy is one pool shared by the weapon sets; a set's energy bonus only changes how much
+  of that pool can be used or taken. A monk with 10 energy on his high set who swaps to his shield set shows 0 but
+  still holds 10 of his high set's 62 (in effect below 0 on the shield set); regenerating 2 puts him at 12 of 62 on
+  the high set while the shield set still shows 0. Energy steal never takes the pool below 0: an Energy Surge on a
+  character showing 0 on his shield set takes none of the energy hidden by the high set. This is energy hiding
+  (wiki.guildwars.com/wiki/Energy_hiding).
 
 ## Attributes and runes
 
