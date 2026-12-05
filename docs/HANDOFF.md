@@ -8,13 +8,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **NEW, 5 December (Fable Analysis 16): an engine-only round, the first readings from his hypotheses.** No
-  sentences, no report work, no wording (his word: those wait until the engine is built better). At seven tested spots
-  the engine stores on records it already keeps: the spot, the team's choice, what came of it, and which tested line
-  applies with its size (the answer to a split; up from kills at the stand; a death at the main fight and the res; a
-  heavier death penalty in reach; our flag in with theirs on its way; a pushed runner; a numbers edge with their monks
-  low). Reading lane, one chat, on a branch, one full run on GitHub at his word. Asked: yes or no to the round; yes or
-  no to two builders for the re-cuts from his eleven points (they run beside it). Spec: `fa16-spec-first-readings.md`.
+- **5 December: the engine-only round is approved and running** (branch `round-first-readings`, eight readings from
+  his tested hypotheses, engine measurements only; no sentences or report work until he says). Its full run on GitHub
+  (trial, then Train batch) waits for his word when the branch reports. **Set 2 of the situations** is live at
+  `#/situations/set-2`, waiting for his marks. The test queue is `docs/fable/TEST-QUEUE.md`.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
