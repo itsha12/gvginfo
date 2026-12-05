@@ -28,7 +28,9 @@ the situations is not marked yet.
 ## 2. Next, in order
 | # | test | what it asks | source |
 |---|---|---|---|
-| 1 | H40 | How the one or two deaths that lose a level game are got: kill attempts on a full team in a level fight, killed against survived, by how much of their backline was shut down at the hit (knocked down, Dazed, interrupted, hexed, low on energy), a prot stripped, the damage landing inside half a second, the target's place and death penalty, a second attempt. With it, from his execution marks: interrupts kept for the spike skill or spent early; area damage just before the burst; Deep Wound left on; the bursts no save can catch | his point 8; H38, H38b; M1, K12, K13, X1 to X3; key (execution marks) |
+| H43 | H43 | With both their backline monks low on energy, pressure kills and a second death follows; a fast spike kills at any energy. Energy in bands fixed beforehand (his word on what is low) | H40; waits on his confirmation |
+| H44 | H44 | What lets a team make the attempts (1.67 against 0.52 before the first kill): its damage dealers free of Blind, Weakness, hexes and snares; its ratio met (H41); their monks pressed | H40, H36; J9, K12 |
+| H45 | H45 | What makes three hits land inside half a second: the build, the attackers in range and free | H40; X1, X8 |
 | 3b | H1's flag result by the stand | **His.** With two of their damage dead and the 8 monk sent to run: did our team already hold the stand? Then the 8 monk was bringing a back-up flag and leaving it by the stand, a correct play, and 'his flag got in less often' counted it as a failed cap. H1's flag result again with those cases apart (the stand's holder at the run; the flag left inside the stand's range) | his word, 5 December; hypotheses-1 |
 | 4 | When a split is answered | **His.** An answer within about 15 s against one at 60 s; and when the collapse comes. NPCs lost, the split's players dead, deaths at the main fight | S18; J7 |
 | 5 | The collapser killed on his way | **His.** A split that kills the player coming to collapse before he joins: how often, and what it gains | key (his ask to measure it) |
@@ -42,7 +44,6 @@ the situations is not marked yet.
 | 14 | A push on their runner, by a snare landed | Every push on a flagger, by whether a snare landed on him in the push: his flag stopped, the runner dead, the pushers' deaths. With H9's own gain not yet a result: the team kept together with no runner of ours sent; H9 by their runner's death penalty and our monks' energy | his point 2; job 1 (b); set 1 |
 | 15 | The 8 monk against another lone holder, in one line-up | The main team's kills and deaths when the same guild's same line-up held a lone attacker both ways | job 1 (c); S20 |
 | 16 | H13 | The monk as the target when their backline is dry and they are deep in our ground (with: one backline monk alive) | set 1, situation 5 |
-| 17 | H14 | A target out of his monks' reach dies more often (built inside H40) | set 1, situation 3 |
 | 18 | H11, what is left | The res by where the dead player lies and by the res skill (Death Pact Signet against the others); the Aegis on the player resing and the ready interrupts are read (H42, `hypotheses-6.md`) | set 1, situation 8 |
 | 19 | H10 | Two of their damage dealers dead: stay about 45 s, then run on a damage dealer. Cut also by our own monks' energy and by their ready res | set 1, situations 1 and 8 |
 | 20 | H16 | A snare on our side stops their flags; and his other result: with a snare it matters less to be up on flags | set 1, situations 1 and 9 |
