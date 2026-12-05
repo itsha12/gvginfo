@@ -14,8 +14,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   fit, the whole-sentence count, then the report's form)? (3) December's matches read once as unseen before they are
   taken in? (4) yes to its changes 1, 2, 3, 5 (the whole-sentence count; a check before a better call is stored; set 3
   sealed against his blind marks; DIRECTION cut back, PLAN brought up to date)? Note: `fa21-on-track.md`.
-- **The second engine round: yes (R-1051).** The kind of build goes on every team in his kinds; no landing or
-  trial before it. Reading builds the other heads (`fa19-spec-engine-round-2.md`); the trial runs when 1b passes.
+- **The second engine round: merged** (R-1051; trial run 47580328833 passed). Its facts are stored, nothing reads them
+  (R-496); the price fit is not yet good to go (Fable Analysis 20), so no Train batch.
 - **His kinds of build: labelled to the end** (5 December, four rounds; "other" defined by him: rare, no category, no
   typical play). His last answers: the 266 leftovers balanced; the 23 unplaced by team (seven named, the rest other);
   three hex teams hexway (True, chic, RV), three other. Applied (C33): none unaccounted; 1b's labels final (R-1051).
@@ -62,7 +62,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
    test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.
 3. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
-4. **Reading** (eight readings built, `tested.py`, ENGINE_NOTES 46). Next round, specified (`fa19-spec-engine-round-2.md`, branch `engine-round-2`, notes section 47): energy by the pool; the kill attempt's target, saves and how the damage landed; the res cast; the flag run; the 8 monk's run and the flag made ready; the ratio; their base at their base res; the resign mark, death times and `price_parts` by rule; last, the kind of build on every team, which the round waits for. No merge, no trial, before it.
+4. **Reading** (the second round merged: `facts.py`, `energy.py` pool, `data/build_kinds.json`; ENGINE_NOTES 47). Next: a fresh Reading session takes the next round from Fable's specification once he answers the round's list; on it as item 6, `execution.py`'s 15 `dist or 1e9` places and `story.py`'s own resign rule. With the price fit, in one pass: the deaths model cut at the result's second (R-1053, the resign deaths and the Lord-kill wipe), and the model page's ten undefined terms mended in `modelpage.py` (ENGINE_NOTES 47).
 
 ## Decided by Claude this round (his to overrule)
 - An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).

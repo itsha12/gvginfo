@@ -1703,3 +1703,144 @@ index pointing here. Read the section for a reading before changing it, and keep
   deaths, `tested_dp` on 2,978 attempts and 1,511 deaths, `tested_after_cap` and `tested_unplaced` on all 82 matches.
 - Found in the kit: `c7_h6r.py`'s denial variant divides `energy.denial`'s seconds by 10 a second time, so its "monks under denial
   left out" figures rest on the wrong seconds; the main figure is unaffected. The engine reads the seconds as they are.
+
+### 47. The second round's facts: from the tested hypotheses (Fable Analysis 19's specification, R-1049 to R-1051; `facts.py`, `energy.py`)
+- What it is. Facts only, read on every match from the hypotheses that held, each stored beside a record the engine already keeps; no
+  play moves, no new kind of play, nothing reads them (R-496), no wording; the price does not move (no win-model input changes; the
+  fit follows at his word, R-1049). Called once from `moments.match_records`, after `tested.add`: `energy.pool_record` (head 3) and
+  `facts.add` (the rest). Each fact names its hypothesis in `hyp` (id, verdict, words, source, the case), and names no better call.
+  Each is the kit's own definition, script by script, so that the engine gives back the builder's pool; where a fact cannot be read
+  it says so (`..._not_read` with the reason), never a blank (R-460). Order of building: 3, 4, 1a, 5, 6, 2, 7, 8, 9, then 1b (the kind
+  of build), from C33's rules and his final labels (R-1051).
+- Head 3, monk energy by the pool (R-1050, R-1044; `energy.py`, beside the scale of R-667 and the excuse of R-681, which keep their
+  figures): the pool is what a backline monk shows plus the gap to his single high set's maximum (62 less the set held, death penalty
+  and morale as the scale moves them, less 10); a sample showing 0 on a lower set is carried from his last sample showing more than 0
+  or on his high set, plus his regeneration since at the set held (pips/3 a second), never past the gap, within 20 s; otherwise a
+  range (0 to the gap), not read. The reading at an edge is C7's (the last sample in the 15 s before, within 3 s after his own cast).
+  Bands: 12 or under, 13 to 28, 29 to 38, 39 and over. Stored on the match's `energy_pool`: each monk's pool a sample with its flags,
+  each team's lower monk's band each second (`track`) and the monks alive, the seconds in each band (all and level with eight
+  alive), denial (what a landing took, at most what he showed; a landing on a monk showing 0 on a lower set as energy hidden); on
+  every kill attempt and death `energy_pool` (the defending team's bands); the pool's "out" beside the excuse's.
+- Head 4, the target and the saves, on every kill attempt (`facts`): his health before the first big hit (C17's track rule) and in
+  points, knocked down then, half his health gone by 0.5 s, a backline monk of his in cast range, C23's state the second before
+  (where, cut off, no other monk, -16% or worse with two or more of their damage dealers in their own range, a mate at 0 further
+  back) and C26's nearest monk band and front; the saves (prots up, prots landed by 2 s on the cast's finish, Infuse carried, ready
+  and landed by 1 and 2 s, interrupts on the attackers landed and open, heals); the attack (a second attempt within 5 s before or
+  after, each attacker hindered and by what, C26's cover rule: an interval covers the seconds from its start's to the one before its
+  end's ceiling; knockdown and interrupt 2 s, an untimed effect 8 s, Dazed not on a frontliner); H35, H47, H48 where they speak.
+  Each death carries the state the second before; the match's `easy_target_seconds` counts each team's seconds in S2 and in S1 with
+  reach, at the main fight apart.
+- Head 1a, how the damage landed (no label; Claude's choice to build it with head 4, R-899): the big hits inside 0.5 s, the damage by
+  then and its share of his health; at the first big hit the attacking team's living damage dealers (R-1036), those in range (a
+  frontliner within 300, others CAST_R) and of those the ones not hindered (C21's own reading for H45: knocked down in the 2 s
+  before, interrupted in the 3 s before; head 4's H48 reads an interrupt for 2 s); each team's attempts and those with two and
+  three big hits (`attempts_by_team`); every second with sixteen alive and a main fight, each team's damage dealers in range, its
+  main group's damage dealers and monks, and its ratio met (`level_seconds`). The level windows of `c21_h44.py` are cut on the
+  steady price's 40 to 60 band, which is built after the records: not cut here, joined on the second (stored as not read).
+- Head 5, every res cast, on each death (`facts["res"]`, C20's record): kind (finished, interrupted, broken by death, stopped as he
+  was up, a fake, gave up), the Aegis on the player resing (up at the start, landed in its first second), his team's Aegis
+  carriers and the wait (waited, did not wait, could not and why), their ready interrupts in reach that stop that skill, their
+  interrupt skills thrown and landed, the fakes before and whether each drew one; the player resed a backline monk or not; and
+  after a fast-spike kill (two or more big hits inside 0.5 s), the team back to eight at 30 and 60 s.
+- Head 6, every flag run (`flag_run_dp`): the runner's death penalty at the leave and its H5 band.
+- Head 2, the 8 monk's run and the flag made ready (`h1_spot`, `stand_losses`): at H1's spot (two or more of their damage dealers
+  dead, R-1036, R-1037) who took the flag in 30 s (the 8 monk: slot 8 and a backline monk by his bar; a damage dealer, the usual
+  flagger among them; nobody; other), the flag's state, who held the stand at the pickup and every direct result in 90 s; a pickup
+  with the stand not the running team's is a run, with it the running team's a flag made ready, stored with where it was put down
+  or carried at 90 s (C25's groups; in hands by the stand is the stand fight, marked) and the seconds from the pickup. At every
+  stand loss, the losing team's spare flag in C25's seven groups and the seconds to its flag in again. ENGINE_NOTES 19's "a flag held
+  at home" is left as it is.
+- Head 7, the ratio (R-457 with R-462): on every split play the job at the split (this side's damage against the other side's monks
+  there) and at the main fight (jobs.py's own counts), and their monks drawn (the defence's monks on the split more than the
+  split's own); on every numbers play the job at the main fight at its start (Moments.MAIN). `facts["ratio"]`.
+- Head 8, in their base at their base res (H22's pool, `c12_h22.py`): stayed or stepped out, and kills, own deaths, their NPCs and
+  pit NPCs in the 60 s after; on the match (`base_res_in_their_base`) and on the team up's numbers play covering the res. No call.
+- Head 9: (a) a resign by mark B (no damage on the Lord in the 5 s before his death, the 28:00 ends apart) on the match's `resign`;
+  the direct results (`tested._Ctx`) no longer count a resigning team's Lord as taken. (b) Death times read the same everywhere:
+  not built, stopped and reported (it moves the price): the deaths model (`nodes.py`) builds its own GameState and labels deaths up
+  to the match length less 1 s, a median 12 s past the result, so 3,519 end deaths in 847 of batch 18's 1,007 matches lie in its
+  label window; cutting them refits the deaths model and moves the fight state the win model reads: it belongs to the fit.
+  His word since (the co-ordinator, 5 December): at a resign every player of the resigning team dies, and those deaths are not to be
+  counted. In this round they are in no record: `Moments.over` already cuts every death from the result's second on (the losing
+  team dying at once as the match ends, ENGINE_NOTES 20), and the resign's deaths fall in it. Checked on batch 18's 98 resigns: 427
+  players of the resigning team recorded dying 0.2 or 0.3 s before their Lord in 95 of them (in the other three none was left
+  alive), every one cut, none in a death, kill attempt, run, res cast, direct result or fact of this round (the one death of a
+  resigning team in the last second before its Lord kept in the state is a kill at -0.9 s). Eight more deaths fall in the cut
+  second 0.0 to 0.6 s past the result's second (a kill in the last fraction of a second is cut with the end; as before).
+  What the fit must change (R-1052; not in this round's trial, which must equal batch 18's): the deaths model (`nodes.py`) builds its
+  own GameState without `Moments`, so its labels count deaths up to the match length less 1 s; it must cut at `Moments.over`, which
+  leaves out both the resign deaths (427 in batch 18) and the wipe of the losing team after the Lord is killed or at 28:00 (C16
+  counted 3,629 losing-team deaths at the match's end; 3,519 of all end deaths lie in its label window in 847 matches); then the
+  deaths model is refitted and the fight state and the price move with it, in the fit.
+  (c) `model.part_of`: a listed term keeps its part; an unlisted pair goes by the rule (a game input with the minute, a hall input or
+  the strength gap: the game input's part; else with a Lord input: the Lord; else the first of flag, kills, fight, NPCs, where); a
+  single term in no part stops the reading. Every term of today's model is listed, so no part moves.
+- Tested (5 December, R-453, R-707): each head run on batch 18's 1,007 counted matches against the kit's own rows. Head 3: C19's
+  60,280 uncarried readings the same; C23's band track 1,176,781 of 1,176,783 seconds; the carried pool within 5 of gvg.report's
+  first figure on the higher set at 70% of 52,175 swaps up (median -2), so a carried figure is kept as a reading, the range as not.
+  Head 4: 31,667 attempts the same on every field (80,974 hindrance rows), 1,460,518 team-seconds the same; 188 of C13's save rows
+  are ambiguous by the second and not compared. Head 1a: 31,667 attempts and 930,916 level seconds the same. Heads 5 and 6: 16,876
+  deaths, 9,670 res casts, 10,307 runs the same, but back to eight after a fast-spike kill (20 of 1,363 at 30 s, 26 at 60 s, kit no,
+  engine yes): the kit counts the living on C4's corrected stand-up seconds, the engine on its track (the same gap as head 3's 8,259
+  team-seconds with other alive counts). Head 2: 2,503 spots, 400 pickups (105 flags made ready), 7,599 stand losses the same.
+  Head 7: 9,355 split phases and 152,314 main-group samples the same. Head 8: 214 spots (201 stayed, 13 stepped out) the same.
+  Head 9a: the same 98 resigns as C15, match for match.
+- Amendment B (Fable Analysis 19's Part 2 B): head 4's facts are on `execution.pressure` too, each attempt's `facts["kind"]` the
+  engine's own (spike; burst on a hurt player, `hurt` set, R-780; pressure, R-741, R-749); on a pressure attempt head 1a's landing
+  is not read (it reads spikes and bursts) and so are the interrupts on the attackers (the pressure record defines no interrupt
+  chance); each death's `facts["attempt"]` is the attempt the death account found (execution.deaths: a killed spike or burst ending
+  within 0.3 s, else a killed pressure attempt, else none, the engine's fallback); the pool (head 3) reads pressure attempts too.
+  Tested on batch 18: the deaths by kind equal C16's account (spike or burst 10,388: 3,540 and 6,848; pressure 4,242; neither 2,246;
+  16,876); all 28,828 pressure attempts carry the facts (182 with no state the second before their target, stored as not read).
+- Head 1a's level windows (Claude's choice, accepted by the co-ordinator): C21's windows (`c21_h44.py`: 20 s windows over stretches
+  of seconds with eight alive each side at the main fight, a gap of 2 s or less with no death kept, a window ending at a kill kept at
+  any length, others under 10 s dropped, under 90 s left marked) each with its start second; the price band is not read (the price
+  is built after the records) and the window is joined to it on its second. Tested: all 4,958 of C21's window rows the same, joined
+  by second (in range, ratio met, attempts, those with two big hits or more, kills, own deaths).
+- Head 1b, the kind of build (Part 2 A, R-1051; his labels final, 5 December): `data/build_kinds.json` is C33's kit copied as data
+  (`hypotheses-kit/c33`: rules_c.json, labels4.json; c33-build-kinds-5.md), read by `facts.build_kinds` alone onto the match's
+  `build_kind` by team. In order: his team label (rounds 1, 2, 4 and 5); his line-up label (round 3: the profession and elite of each
+  player not on a backline monk bar, sorted, and the backline count); his group label (round 4: the members listed, the first group
+  wins); the same line-up as a team he labelled (same guild and month, same backline count and professions, 60% or more of those
+  players' skills shared); else rule C in order, with whether he backed the alternative that held; a team rule C calls balanced only
+  because nothing else fits is balanced by his yes, fairly sure; a team no rule names is not placed (a value, counted, never
+  defaulted, R-460; none in batch 18). Bars are gvg.report's (`data/matches`), by skill name (rule C's own form), a split skill's
+  original id read as its PvP id; backline monks by `common.monk_kind` on the replay's player of the same name (a player of the
+  record not in the replay stops the reading). Each team: kind, variant, eight_v_eight (his grouping: pure spike and 8v8 pressure
+  yes; balanced spike, balanced and split no; Singust and other not said), backline_monks, told_from, bars_seen_whole, the line-up
+  key, rule C's own reading, and `check`: C30's rule B on what the team did, with its measures, which never changes the kind. C33's
+  sub-builds (a clustering across matches) say how sure a balanced team is, not its kind, and are not read. Tested on batch 18's
+  2,014 teams: kind and variant the same as C33's final rows on every team (balanced 1,053, 70 of them his classic balanced;
+  balanced spike 234; 8v8 pressure 213, AoD train 110 and hexway 103; pure spike 203, invoke 136, Word of Censure 60, Rangerspike 6,
+  his Rit/Para spike 1; split 188, dual ele 156 and 4/4 32; other 112; Singust 11; not placed 0); his 102 labelled teams in it give
+  back his kind; 416 teams in the 8v8 grouping. The earlier passes were tested the same way before each was replaced (C30's rule A
+  and 57 labels; C30's fourth pass, all 2,014 the same): rule A, its backline monks, bars partly seen and rule B the same on every
+  team, rule B's table given back. His two loosenings of rule C (R-1054: balanced spike by Decapitate or Glass Arrows with a Word of
+  Censure with two backline monks or more, 4/4 by two support Ritualists with one or two) are in the file; tested again on batch 18,
+  every team the same as C33's final rows, no kind or tier changed. The specification's rule that a team with a bar partly seen and no signature is not placed
+  (`partly_seen_without_signature`, off as C33 reads it) would move 387 of the 460 teams told by no signature found (265 leftover
+  balanced and 195 of the same sub-build as teams he labelled) to not placed: Fable Analysis 20's to settle (C30's third job: a team
+  not seen whole misses about 3.5 of 64 skills; hiding as many from whole teams changed the kind of 1%).
+- The readability test (5 December, a fresh reader of `knowledge/model.md` alone, before the trial): 28 parts, 18 explained in GvG
+  terms, 10 not. This round changes neither the page nor `modelpage.py`; the ten are main's page as it stands, not fixed in this
+  round and not holding its merge (Fable Analysis 20): Reading mends them in `modelpage.py` in one pass with the price fit: the flag family's "a double
+  run" and "only held at home"; the numbers family's call "fall to footmen"; in the execution reading Deep Wound "carried" and the
+  Standing labels "a why of the attack's" and "context: the attack's good play", "a monk of his stopped" (interrupted, knocked down
+  or dead), "an interrupt ready and the skill went off" (whose, and its with and without), and "kept in danger" (three rows); in the
+  deaths model no unit on the counts of interrupt, condition removal and prot skills, and "context (fixed for the match)"; in the
+  win model `pit_pressure_diff` and `features.table`, "strength.py blend", two "aggressiveness" lines told apart by nothing, pit
+  knights and archers not explained.
+- The trial (5 December, R-899): run 47580328833 on the branch at eb715782, trial = new readings (the first, 47577262932, was
+  started as yes and stopped at the digest alone). Every gate holds (the review key's 323 Classic rows; 15 approved truths); the
+  plays differ from the last digest in 1,008 matches and the execution records in all 1,010, the play counts and every execution
+  measure the same (the round's new facts alone), and the digest is made again; every report priced from batch 18's stored
+  held-out series (run 47206431538, nothing fitted); ten report files differ beyond the sixth digit of a fraction only. Merged on it
+  (Fable Analysis 20), with no Train batch: the price fit is not yet good to go.
+- Found and mended in head 4: a distance of 0 (an enemy on the player's own track sample) was read as no position (`or 1e9`), seven
+  team-seconds of S1 with reach lost; `facts._far_d` reads it as a distance. `execution.py` has the same form in 15 places: not
+  touched (it would move execution rows), put to the co-ordinator.
+- Checked (5 December, R-453, R-494): the development set (82 matches) on this branch against main's engine. `review.py score` with
+  main's review key: 323 Classic rows pass, none fail, the score the same line for line. `compare.py`: 6,936 plays each side, none
+  gone or new; 3,724 differ, in the key `facts` alone (1,273 numbers, 2,451 split). Every other part of the output is the same but
+  the new keys: 5,428 records the same; `facts` and `energy_pool` on 2,978 attempts and 1,511 deaths; the pool beside the excuse
+  (`pool`, `pool_carry`, `pool_out`) in 80 matches; the match's new keys in all 82. `tested_call` does not change.

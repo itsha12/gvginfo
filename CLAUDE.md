@@ -275,6 +275,7 @@ The full rules, with how each reading is built and the games it is tested agains
 - 41. The causal map and the old node models (retired, R-894; the deaths model stays)
 - 45. The price review (R-946, R-962 to R-968; notes `docs/engine_notes/45-price-review.md`)
 - 46. The tested calls: the first readings from his hypotheses (Fable Analysis 16's round, `tested.py`)
+- 47. The second round's facts: from the tested hypotheses (Fable Analysis 19's round, `facts.py`, `energy.py` pool)
 
 ## Rules
 - Do not edit `data/skills.json` by hand; it is regenerated from the wiki. Put corrections in `data/skill_notes.json`

@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-05 (Reading lane C12: the second round's facts, branch `engine-round-2`, merged)
+- `facts.py` (heads 4, 1a, 5, 6, 2, 7, 8, 9a, 9c, 1b) and `energy.py`'s pool (head 3), from Fable Analysis 19's specification: facts on attempts (pressure ones too), deaths, res casts, runs, stand losses, split and numbers plays and the match; nothing reads them (R-496); 9b stopped (it moves the price).
+- Head 1b: `data/build_kinds.json`, C33's rules and his final labels (R-1054's loosenings in), the same as C33's final rows on all 2,014 teams of batch 18.
+- Each head gives back its kit pool on batch 18; dev set, review score (323 Classic pass) and compare (only the new keys) passed; trial 47580328833 passed (the first, 47577262932, failed on its input). ENGINE_NOTES 47.
+- Resign deaths (R-1053): already in no record; the deaths model's cut and the model page's ten terms go with the price fit.
+
 ## 2026-12-05 (Reading lane C11: the first readings from his hypotheses, branch `round-first-readings`)
 - `tested.py`: eight readings from his tested hypotheses (Fable Analysis 16 and 17), stored as `tested_call`, `tested_dp`, `tested_after_cap` and `tested_unplaced`: the spot, the choice, the direct results (R-1045's list, a window past the match's end not read) and the tested hypothesis with its verdict and size; a better call only where it held.
 - Readings 1 split answers (the 8 Monk by his bar, H24, H25 and H25 by who holds), 3 res chances, 4 death penalty in reach (H2), 2 push into their res, 5 run again, 8 after their cap (H31), 6 pushed runner, 7 numbers edge with their monks' energy (H6).

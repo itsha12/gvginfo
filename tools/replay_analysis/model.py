@@ -544,19 +544,44 @@ PART_NAMES = list(PARTS)
 PART_LABELS = {"flag": "flag and morale", "kills": "kills, death penalty and health", "fight": "the fight", "npcs": "pit NPCs",
                "lord": "the Lord and the 28:00 tiebreak", "where": "where players stand", "clock": "the clock and strength"}
 _PART_OF = {t: g for g, ts in PARTS.items() for t in ts}
+PAIR_ORDER = ("flag", "kills", "fight", "npcs", "where")      # an unlisted pair's part: the first of its inputs' parts in this order (head 9c)
+
+
+def _context_input(a):
+    """The minute, a hall input (map_...) or the strength gap: a pair of a game input with one of these goes to the game input's part (head 9c)."""
+    return a in ("minute", "strength_gap") or a.startswith("map_")
+
+
+def part_of(nm, rid=""):
+    """The part a term of the win model belongs to (head 9c, the round's specification): a listed term or pair keeps its part (PARTS); an unlisted pair
+    of a game input with the minute, a hall input or the strength gap goes to the game input's part; otherwise a pair with a Lord input goes to the
+    Lord; otherwise to the part of its first input in the order flag, kills, fight, NPCs, where (a pair whose inputs are all of one part, to that part).
+    A single term in no part, or a pair holding an input in no part, stops the reading (R-460)."""
+    if nm in _PART_OF: return _PART_OF[nm]
+    if " & " not in nm: raise ValueError(f"{rid}: the win model's term {nm!r} belongs to no part of the price (PARTS) (R-460)")
+    ins = nm.split(" & ")
+    bad = [a for a in ins if a not in _PART_OF]
+    if bad: raise ValueError(f"{rid}: the pair {nm}: inputs {bad} in no part (R-460)")
+    game = [a for a in ins if not _context_input(a)]
+    if game and len(game) < len(ins) and len({_PART_OF[a] for a in game}) == 1: return _PART_OF[game[0]]
+    if any(_PART_OF[a] == "lord" for a in ins): return "lord"
+    for g in PAIR_ORDER:
+        if any(_PART_OF[a] == g for a in ins): return g
+    gs = {_PART_OF[a] for a in ins}
+    if len(gs) == 1: return gs.pop()
+    raise ValueError(f"{rid}: the pair {nm}: its inputs' parts {sorted(gs)} name no part by the rule (R-460)")
 
 
 def price_parts(wp, X, C, st, icpt, rid=""):
     """One team's parts at each of its readings (rows in time order): an array readings x 7 (PART_NAMES) in log odds that adds up, row by row, to
     the intercept + strength + the sum of the terms. X: the team's rows of the table; C: the model's terms on them (`eval_terms`); st: strength."""
     names = list(wp.ebm.term_names_)
-    miss = [n for n in names if n not in _PART_OF]
-    if miss: raise ValueError(f"{rid}: the win model's terms {miss} belong to no part of the price (PARTS) (R-460)")
+    owner = {nm: part_of(nm, rid) for nm in names}
     C = np.asarray(C, dtype=float); n = len(C)
     P = np.zeros((n, len(PART_NAMES)))
     P[:, PART_NAMES.index("clock")] += icpt + np.asarray(st, dtype=float)
     for j, nm in enumerate(names):
-        g = PART_NAMES.index(_PART_OF[nm])
+        g = PART_NAMES.index(owner[nm])
         if " & " not in nm: P[:, g] += C[:, j]; continue
         ins = nm.split(" & ")
         bad = [a for a in ins if a not in X.columns or a not in _PART_OF]

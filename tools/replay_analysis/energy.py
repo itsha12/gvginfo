@@ -212,6 +212,193 @@ def record(M, plays, ticks=(), spots=()):
     return out
 
 
+# ---- the pool (R-1050, R-1044; the second engine round, head 3, ENGINE_NOTES 47): a backline monk's energy as one pool shared by his weapon sets,
+# counted on his single high set. Kept BESIDE the scale above and the excuse: the win model reads the scale, and its inputs move to the pool only at
+# the fit of the price (R-1049). Nothing reads the pool in this round (R-496).
+#   Where he shows more than 0 (the middle of gvg.report's least and most), the pool is what he shows plus the difference in maximum: what his single
+#   high set holds over the set he holds (62 less its maximum, death penalty and morale moving it as the scale moves them: the scale's addition less
+#   POOL_LESS), never less than nothing. On his single or double high set the pool is what he shows, and gvg.report's figure after a swap up stands.
+#   Where he shows 0 on a set below his single high, the pool is hidden under it (energy hiding): it is carried from his last sample showing more than
+#   0 or on his high set, plus his regeneration since at the set held (POOL_PIPS), never more than the difference. With no such sample in the
+#   POOL_CARRY_S before, it is a range, 0 to the difference, and is not read (no band): never a figure made up (R-460).
+#   A reading at a second is C7's: the last sample in the POOL_BACK_S before that lies within POOL_AFTER_CAST_S after a cast of his own
+#   (docs/opus/energy-check-1.md; `tested.monk_energy` reads the same samples). Bands are his (POOL_BANDS, R-1044), told on the figure rounded.
+POOL_LESS = 10                  # the double high set holds 72, the single high 62: R-1044's figure is the scale less this
+POOL_CARRY_S = 20               # a hidden pool is carried from a sample this recent at most (Claude's choice, put to him through the handoff)
+POOL_BACK_S = 15                # C7's reading: the last sample in the 15 s before ...
+POOL_AFTER_CAST_S = 3           # ... lying within 3 s after a cast of his own
+POOL_BANDS = ("12 or under", "13 to 28", "29 to 38", "39 and over")     # his bands (5 December)
+POOL_OUT = OUT_MONK - POOL_LESS # the excuse's line (R-681: under 20 on the scale) on the pool, for the pool's "out" kept beside the excuse's
+
+
+def pool_band(v):
+    """His band of a pool figure (the figure rounded to the nearest point first, as the hypotheses kit reads it); None for None."""
+    if v is None: return None
+    v = int(round(v))
+    return POOL_BANDS[0] if v <= 12 else POOL_BANDS[1] if v <= 28 else POOL_BANDS[2] if v <= 38 else POOL_BANDS[3]
+
+
+def _pips(label):
+    """Natural regeneration on a set, in pips (a third of an energy a second): 2 on double high, 3 on single high, 4 on anything else (c24_energy.py)."""
+    return 2 if label and "Double High" in label else 3 if label and "Single High" in label else 4
+
+
+def _pool(self, a):
+    """[(second, pool, lo, hi, carry, after_cast, diff, shown_hi)] for every gvg.report sample of backline monk a: `pool` None where he is dead or unread
+    or the pool is a range; `lo`/`hi` its bounds (the range 0 to the difference where `carry` is "range"); `carry` None, "carried" or "range";
+    `after_cast` C7's rule. Cached a monk."""
+    P = self.__dict__.setdefault("_pools", {})
+    if a in P: return P[a]
+    out = []
+    if not self.ok or self._k.get(a) != "monk" or a not in self._p:
+        P[a] = out; return out
+    import tested
+    ct = tested._own_casts(self.m, a)
+    L, n = self._sets.get(a) or [], len(self._p[a]["lo"])
+    base = None                                          # (second, pool) of the last sample showing more than 0 or on his high set
+    last_t, regen, lab = None, 0.0, None                 # regeneration since the base, a sample at a time at the set held
+    for i in range(n):
+        t = self.start + i * self.step
+        r = self.at(a, t + 0.01)
+        if r is None:
+            out.append((t, None, None, None, None, False, None, None)); base, last_t, regen = None, None, 0.0; continue
+        j = bisect.bisect_right(ct, t) - 1
+        ac = j >= 0 and t - ct[j] <= POOL_AFTER_CAST_S
+        lo_s, hi_s = r["shown"]
+        sh = round((lo_s + hi_s) / 2, 1)
+        diff = max(r["top"] - r["cap"] - POOL_LESS, 0)
+        s = self.m.snap(a, round(t * 10)) or {}
+        w = s.get("w", -1)
+        label = L[w] if w is not None and 0 <= w < len(L) else None
+        if last_t is not None: regen += (t - last_t) * _pips(lab) / 3.0
+        last_t, lab = t, label
+        if sh > 0 or diff <= 0:
+            v = round(sh + diff, 1)
+            out.append((t, v, round(lo_s + diff, 1), round(hi_s + diff, 1), None, ac, round(diff, 1), hi_s)); base, regen = (t, v), 0.0
+        elif base is not None and t - base[0] <= POOL_CARRY_S:
+            v = round(min(base[1] + regen, diff), 1)
+            out.append((t, v, v, v, "carried", ac, round(diff, 1), hi_s))
+        else:
+            out.append((t, None, 0.0, round(diff, 1), "range", ac, round(diff, 1), hi_s))
+    P[a] = out
+    return out
+
+
+def _pool_at(self, a, t):
+    """Backline monk a's pool on C7's reading at second t: the last sample in the POOL_BACK_S before t lying within POOL_AFTER_CAST_S after a cast
+    of his own. {pool, band, carry, at, lo, hi} (pool and band None where that sample is a range: hidden, not read), or None where no such sample is."""
+    S = self.pool(a)
+    if not S: return None
+    i = min(int((t - self.start) // self.step), len(S) - 1)
+    while i >= 0 and S[i][0] >= t - POOL_BACK_S:
+        x = S[i]
+        if x[5] and (x[1] is not None or x[4] == "range"):
+            return {"pool": x[1], "band": pool_band(x[1]), "carry": x[4], "at": x[0], "lo": x[2], "hi": x[3]}
+        i -= 1
+    return None
+
+
+def _pool_sample(self, a, t):
+    """The pool of the sample at or before second t, whatever its rule (the excuse reads any sample, as `Energy.at`); None where unread."""
+    S = self.pool(a)
+    i = int((t - self.start) // self.step) if S else -1
+    if i < 0 or i >= len(S) or (S[i][1] is None and S[i][4] != "range"): return None
+    x = S[i]
+    return {"pool": x[1], "lo": x[2], "hi": x[3], "carry": x[4]}
+
+
+Energy.pool, Energy.pool_at, Energy.pool_sample = _pool, _pool_at, _pool_sample
+
+
+def pool_out(x):
+    """The pool's "out" beside the excuse's (R-681's line on the pool): "yes" where even its top is under POOL_OUT, "maybe" where only its bottom is."""
+    if x is None: return None
+    return "yes" if x["hi"] < POOL_OUT else "maybe" if x["lo"] < POOL_OUT else "no"
+
+
+BAND_CODE = "0123"              # a team-second's lower monk band, by its index in POOL_BANDS; "-" not read (a monk alive with no reading, or hidden), "x" none alive
+
+
+def pool_track(M):
+    """{tm: (bands, alive)} a character a second from 0 to M.T: the team's lower backline monk's band, every living backline monk read (H43's rule,
+    c23_h47.band_track: a monk alive with no reading, or with his pool hidden, leaves the second not read) and how many are alive (a digit)."""
+    E, m, st, T = M.m.energy(), M.m, M.st, M.T
+    out = {}
+    for tm in st.teams:
+        mk = E.monks(st.players[tm])
+        B, N = [], []
+        for t in range(T + 1):
+            al = [a for a in mk if M.AL[a][t]]
+            N.append(str(min(len(al), 9)))
+            if not al: B.append("x"); continue
+            R = [E.pool_at(a, t) for a in al]
+            B.append("-" if any(r is None or r["pool"] is None for r in R) else BAND_CODE[POOL_BANDS.index(pool_band(min(r["pool"] for r in R)))])
+        out[tm] = ("".join(B), "".join(N))
+    return out
+
+
+def pool_side(M, tm, t, target=None):
+    """The defending team's bands at second t (on a kill attempt or a death): every living backline monk with his pool on C7's reading; the lower band
+    of them all, and of them less the target himself. A monk with no reading is listed with pool None and the lower band is then not read."""
+    E, m = M.m.energy(), M.m
+    u = min(max(int(t), 0), M.T)
+    rows = []
+    for a in E.monks(M.st.players[tm]):
+        if not M.AL[a][u]: continue
+        r = E.pool_at(a, t)
+        rows.append({"who": m.roles[a], "target": a == target, "pool": None if r is None else r["pool"], "band": None if r is None else r["band"],
+                     "carry": None if r is None else r["carry"], "read_at": None if r is None else r["at"], "not_read": "no sample after his own cast in the 15 s before" if r is None else "hidden: a range" if r["pool"] is None else None})
+    low = lambda R: None if not R or any(x["pool"] is None for x in R) else pool_band(min(x["pool"] for x in R))
+    return {"alive": len(rows), "monks": rows, "low": low(rows), "low_not_target": low([x for x in rows if not x["target"]])}
+
+
+def pool_record(M, attempts=None, deaths=None):
+    """The pool's record for one match (head 3): `ok` False and nothing else where gvg.report has no energy (R-672). Otherwise:
+      monks       for every backline monk, every sample's pool (int, or the range's top) and a flag character: "r" C7's reading, "." another sample,
+                  upper case where carried ("R", "."→"c"), "h"/"H" a range (hidden, not read), " " dead or unread
+      track       for each team a character a second (pool_track) and the backline monks alive
+      seconds     for each team the seconds before the match is over in each band, not read and none alive; apart, the seconds level with eight alive
+      denial      every energy denial landing on a backline monk: what it took at most (no more than the most he showed on the set he held), and
+                  energy hidden where he showed 0 on a set below his single high
+    On every kill attempt and death (`energy_pool`, in place): the defending team's bands (pool_side)."""
+    E = M.m.energy()
+    if not E.ok:
+        for x in (attempts or []): x["energy_pool"] = {"ok": False}
+        for e in (deaths or []): e["energy_pool"] = {"ok": False}
+        return {"ok": False}
+    m, st, over, T = M.m, M.st, M.over, M.T
+    monks = {}
+    for tm in st.teams:
+        for a in E.monks(st.players[tm]):
+            S = E.pool(a)
+            f = "".join(" " if x[1] is None and x[4] != "range" else ("H" if x[5] else "h") if x[4] == "range" else ("R" if x[5] else "c") if x[4] == "carried" else ("r" if x[5] else ".") for x in S)
+            monks[str(a)] = {"who": m.roles[a], "tm": tm, "start": E.start, "step": E.step, "pool": [None if x[1] is None and x[4] != "range" else int(round(x[1] if x[1] is not None else x[3])) for x in S], "flags": f}
+    trk = pool_track(M)
+    lvl = [all(sum(1 for a in st.players[k] if M.AL[a][t]) == 8 for k in st.teams) for t in range(T + 1)]
+    end = min(int(over), T + 1)
+    sec = {}
+    for tm, (B, N) in trk.items():
+        name = lambda c: "none alive" if c == "x" else "not read" if c == "-" else POOL_BANDS[int(c)]
+        c_all, c_lvl = collections.Counter(), collections.Counter()
+        for t in range(end):
+            c_all[name(B[t])] += 1
+            if lvl[t]: c_lvl[name(B[t])] += 1
+        sec[str(tm)] = {"all": dict(c_all), "level_8": dict(c_lvl)}
+    den = []
+    for t, by, on, sk, e, sure in denial(m):
+        if E.kind(on) != "monk" or t >= over: continue
+        x = E.pool_sample(on, t - 0.01); s = E.shown(on, t - 0.01)
+        hi = None if s is None else s[1]
+        hidden = bool(x is not None and hi == 0 and (x["carry"] is not None))
+        den.append({"t": round(t, 1), "on": m.roles[on], "by": m.roles[by] if by in m.PL else None, "skill": sk, "read": e, "sure": sure, "shown_hi": hi,
+                    "took": None if e is None else (e if hi is None else min(e, float(hi))), "hidden": hidden})
+    for x in (attempts or []): x["energy_pool"] = pool_side(M, 3 - x["tm"], x["t"], target=x["id"])
+    for e in (deaths or []):
+        if e["t"] < over: e["energy_pool"] = pool_side(M, m.team(e["id"]), e["t"], target=e["id"])
+    return {"ok": True, "monks": monks, "track": {str(tm): {"bands": B, "alive": N} for tm, (B, N) in trk.items()}, "seconds": sec, "denial": den,
+            "rules": {"carry_s": POOL_CARRY_S, "back_s": POOL_BACK_S, "after_cast_s": POOL_AFTER_CAST_S, "bands": POOL_BANDS, "out_line": POOL_OUT}}
+
+
 # ---- the excuse (R-689, piece 3; R-666, the second aspect): "if the monks in a fight are all out of energy, there is no micro play regardless of how good
 # the monks are to save the target", and "the reason a team may not kill in a fight (although rare) can be the midlines are out of energy". Three readings,
 # all here, and one record kept beside the plays (`flag_cost[rid].excuse`: it tells no play and changes none):
@@ -361,7 +548,11 @@ def excuse(M, plays):
     E = M.m.energy()
     if not E.ok: return {"ok": False}
     m, T = M.m, M.T
-    row = lambda b, u, t0: {"who": m.roles[b], **{k: v for k, v in (E.at(b, u) or {}).items() if k in ("lo", "hi", "mid", "out")}, "account": E.account(b, t0, u)}
+    def row(b, u, t0):
+        r = {"who": m.roles[b], **{k: v for k, v in (E.at(b, u) or {}).items() if k in ("lo", "hi", "mid", "out")}, "account": E.account(b, t0, u)}
+        x = E.pool_sample(b, u)                             # the pool beside the scale (R-1050; head 3): read beside the excuse, never in its place (R-1049)
+        r["pool"], r["pool_carry"], r["pool_out"] = (None if x is None else x["pool"]), (None if x is None else x["carry"]), pool_out(x)
+        return r
     out = {"ok": True, "deaths": [], "kill_jobs": []}
     for tm in M.st.teams:
         for a in M.st.players[tm]:
