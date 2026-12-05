@@ -1,0 +1,249 @@
+{
+ "about": "The families job (tools/golden/families.sh): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The families: each held-out test\" and by the model page.",
+ "commit": "eb71578",
+ "branch": "engine-round-2",
+ "matches": 1010,
+ "moments": 45977,
+ "errors": 0,
+ "tests_only": 3,
+ "plays": 58362,
+ "key": {
+  "line": "The review key: 323 classic, pass, 9 history, does not hold (reported; blocks nothing), 129 history, holds, 376 no check (not marked, or nothing to test), 23 none, holds, 27 visible, holds, 5 weak, holds",
+  "classic_pass": 323,
+  "classic_fail": 0
+ },
+ "truths": {
+  "hold": 15,
+  "fail": 0,
+  "not_clear": 0,
+  "too_few": 0,
+  "failing": []
+ },
+ "digest": {
+  "lines": [
+   "execution measures (all but dmg_v_usual, strip_value, strip_right, hex_right) differ in 0 of the 1010 matches both hold them for",
+   "the valued measures (dmg_v_usual, strip_value, strip_right, hex_right) differ in 0 of the 1010"
+  ],
+  "agrees": false,
+  "made_again": true,
+  "records_moved": false
+ },
+ "gates_failed": [],
+ "steps": {
+  "read-0": {
+   "ended": 0,
+   "seconds": 282,
+   "gb": 0.4
+  },
+  "read-1": {
+   "ended": 0,
+   "seconds": 136,
+   "gb": 0.4
+  },
+  "read-2": {
+   "ended": 0,
+   "seconds": 192,
+   "gb": 0.4
+  },
+  "read-3": {
+   "ended": 0,
+   "seconds": 164,
+   "gb": 0.4
+  },
+  "read-4": {
+   "ended": 0,
+   "seconds": 298,
+   "gb": 0.4
+  },
+  "read-5": {
+   "ended": 0,
+   "seconds": 217,
+   "gb": 0.4
+  },
+  "read-6": {
+   "ended": 0,
+   "seconds": 206,
+   "gb": 0.4
+  },
+  "read-7": {
+   "ended": 0,
+   "seconds": 306,
+   "gb": 0.4
+  },
+  "read-8": {
+   "ended": 0,
+   "seconds": 286,
+   "gb": 0.4
+  },
+  "read-9": {
+   "ended": 0,
+   "seconds": 306,
+   "gb": 0.4
+  },
+  "read-10": {
+   "ended": 0,
+   "seconds": 165,
+   "gb": 0.4
+  },
+  "read-11": {
+   "ended": 0,
+   "seconds": 271,
+   "gb": 0.4
+  },
+  "read-12": {
+   "ended": 0,
+   "seconds": 165,
+   "gb": 0.4
+  },
+  "read-13": {
+   "ended": 0,
+   "seconds": 159,
+   "gb": 0.4
+  },
+  "read-14": {
+   "ended": 0,
+   "seconds": 184,
+   "gb": 0.4
+  },
+  "read-15": {
+   "ended": 0,
+   "seconds": 305,
+   "gb": 0.4
+  },
+  "moments": {
+   "ended": 0,
+   "seconds": 128,
+   "gb": 0.1
+  },
+  "key": {
+   "ended": 0,
+   "seconds": 32,
+   "gb": 9.0
+  },
+  "truths": {
+   "ended": 0,
+   "seconds": 50,
+   "gb": 9.0
+  },
+  "digest": {
+   "ended": 1,
+   "seconds": 86,
+   "gb": 9.0
+  },
+  "digest-make": {
+   "ended": 0,
+   "seconds": 85,
+   "gb": 9.0
+  },
+  "pressure-part-0": {
+   "ended": 0,
+   "seconds": 236,
+   "gb": 9.1
+  },
+  "pressure-part-1": {
+   "ended": 0,
+   "seconds": 228,
+   "gb": 9.1
+  },
+  "pressure-part-2": {
+   "ended": 0,
+   "seconds": 289,
+   "gb": 9.1
+  },
+  "pressure-part-3": {
+   "ended": 0,
+   "seconds": 333,
+   "gb": 9.1
+  },
+  "ladder": {
+   "ended": 0,
+   "seconds": 150,
+   "gb": 9.1
+  },
+  "test": {
+   "ended": 0,
+   "seconds": 282,
+   "gb": 9.1
+  },
+  "numbers": {
+   "ended": 0,
+   "seconds": 198,
+   "gb": 9.1
+  },
+  "main-fight": {
+   "ended": 0,
+   "seconds": 141,
+   "gb": 9.1
+  },
+  "splits": {
+   "ended": 0,
+   "seconds": 146,
+   "gb": 9.1
+  },
+  "pushes": {
+   "ended": 0,
+   "seconds": 118,
+   "gb": 9.1
+  },
+  "held": {
+   "ended": 0,
+   "seconds": 171,
+   "gb": 9.1
+  },
+  "res": {
+   "ended": 0,
+   "seconds": 171,
+   "gb": 9.1
+  },
+  "opening": {
+   "ended": 0,
+   "seconds": 186,
+   "gb": 9.1
+  },
+  "handoff": {
+   "ended": 0,
+   "seconds": 171,
+   "gb": 9.1
+  },
+  "accounts": {
+   "ended": 0,
+   "seconds": 199,
+   "gb": 9.1
+  },
+  "split-at-all": {
+   "ended": 0,
+   "seconds": 142,
+   "gb": 9.1
+  },
+  "energy": {
+   "ended": 0,
+   "seconds": 139,
+   "gb": 9.1
+  },
+  "excuse": {
+   "ended": 0,
+   "seconds": 51,
+   "gb": 9.1
+  },
+  "positions": {
+   "ended": 0,
+   "seconds": 73,
+   "gb": 9.1
+  },
+  "attempts": {
+   "ended": 0,
+   "seconds": 93,
+   "gb": 9.1
+  },
+  "pressure": {
+   "ended": 0,
+   "seconds": 84,
+   "gb": 9.1
+  },
+  "execution": {
+   "ended": 0,
+   "seconds": 701,
+   "gb": 9.1
+  }
+ }
+}

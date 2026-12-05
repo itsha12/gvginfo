@@ -1,0 +1,74 @@
+The energy excuse (R-666, the second aspect), on 1007 matches, 1007 with gvg.report's energy (0 without: left out, R-672).
+A monk is out under 20 and a midline player under 15, on the double high scale (R-681, R-682, R-686). 'Out' is out for certain: even the most he can have
+is under the line. What was so at a death or a failure to kill, never why: a team that is losing a fight both spends its energy and dies.
+
+A. Deaths: 16813 read; 13469 with a backline monk of the dead player's team in his fight a second before, 3344 with none.
+   every monk in the fight out               117    0.9%   in 92 matches
+   some of them out, not all                 480    3.6%   in 246 matches
+   none out, one or more possibly out        407    3.0%   in 186 matches
+   none out                                12465   92.5%   in 1005 matches
+   by how many monks stood in the fight (deaths; share with every monk out; with one or more out):
+      one monk: 4369; 2.5%; 2.5%
+      two monks: 4424; 0.2%; 5.2%
+      three or more: 4676; 0.0%; 5.6%
+   by who died (deaths with a monk in the fight; share with one or more monks out):
+      a backline monk: 5638; 4.8%
+      a midline player: 4644; 4.5%
+      anybody else: 3187; 3.7%
+   Of the 27,271 monk readings a second before a death in their fight, 2.3% are out for certain and 1.7% possibly;
+   a monk is out for certain 0.5% of all his time alive (`energy.py cover`): being out goes with a death in the fight, as it must, and says nothing of cause.
+
+B. Where the energy of the minute before a death went, a monk in that fight (means, on the double high scale; 'came back' is the balance: regeneration,
+   energy skills and the error of the estimate; 'not sure' is the part of what was taken that is a bound, not a count)
+                                       monks   had  left  spent  taken not sure came back
+   out at the death                      616    44    11     91    3.8      1.7        61
+   possibly out                          442    44    27     90    4.2      1.7        77
+   not out                             25511    55    50     73    3.1      1.4        71
+   Of the monks out at a death, 5% had 20 or more taken by the enemy in the minute before, and 75% under 5:
+   his word (R-685), a monk low because he is drained is not at fault; the account says which it was, death by death.
+
+C. What took it, of all the energy taken from those monks in those minutes: Energy Surge 32%; Energy Burn 20%; Shame 18%; Power Leak 17%; Mind Wrack 11%; Malaise 1%; Guilt 0%.
+
+D. The job to kill (6243 plays with it and energy: up on numbers, the strong side while a split is out, the main fight against no monk). The midline of
+   the team with the job, in that fight; a player counts as out where he was out for half the stretch or more.
+                                   plays with midline read one or more out out a second or more lowest midline player, mean
+   did not kill                     4482              4150            0.1%                 1.7%                        44.2
+   killed                           1761              1694            0.4%                 4.3%                        36.4
+   His word: a team's midline out of energy is, rarely, why it does not kill. The table says how rarely, and whether it is rarer where the team killed.
+
+E. Moments to look at (the time is the death, or the start of the stretch)
+   every monk in the fight out (two or more monks):
+     Team v OG, Isle of Solitude, 2026-10-11, 0:59: https://gvg.report/report/102d8727-2bd9-5765-aee1-4935fff0e27c#map
+        0:59 Team Stand Mes dies: every monk in his fight was out of energy (Prot at 12 (out); 7 Monk at 14 (out)). Prot, over the 60 s before he went from 69 to 12: spent 120 on casts, had 0 taken, and 63 came back. 7 Monk, over the 60 s before he went from 67 to 14: spent 100 on casts, had 0 taken, and 47 came back.
+     옷옷옷옷 v Men, Isle of Jade, 2026-10-13, 1:12: https://gvg.report/report/36a65ac6-e25a-5d66-a8ed-2bf1032f243a#map
+        1:12 옷옷옷옷 Mes/A dies: every monk in his fight was out of energy (Prot at 13 (out); 7 Monk at 19 (out)). Prot, over the 60 s before he went from 72 to 13: spent 135 on casts, had 0 taken, and 76 came back. 7 Monk, over the 60 s before he went from 66 to 19: spent 125 on casts, had 0 taken, and 78 came back.
+     cope v Book, Corrupted Isle, 2026-09-06, 21:35: https://gvg.report/report/8de08cc4-4baa-58dc-a6c9-fd22e4d4f04f#map
+        21:35 Book Ritualist dies: every monk in his fight was out of energy (7 Monk at 6 (out); 8 Monk at 6 (out)). 7 Monk, over the 60 s before he went from 2 to 6: spent 50 on casts, had 0 taken, and 54 came back. 8 Monk, over the 60 s before he went from 12 to 6: spent 70 on casts, had 0 taken, and 64 came back.
+     Men v Fun, Isle of Weeping Stone, 2026-09-13, 3:29: https://gvg.report/report/b264d21f-8b86-51a7-ae6a-65db0e814dcd#map
+        3:29 Fun 7 Monk dies: every monk in his fight was out of energy (7 Monk at 0 (out); 8 Monk at 8 (out)). 7 Monk, over the 60 s before he went from 52 to 0: spent 125 on casts, had 13 taken (Guilt 13; 13 of it not sure), and 86 came back. 8 Monk, over the 60 s before he went from 49 to 8: spent 115 on casts, had 0 taken, and 74 came back.
+     Book v BcS, Isle of Jade, 2026-10-27, 1:19: https://gvg.report/report/dca58d4b-d092-5123-a0cf-939c9922f0ba#map
+        1:19 Book Stand Mes dies: every monk in his fight was out of energy (Prot at 17 (out); 7 Monk at 5 (out)). Prot, over the 60 s before he went from 55 to 17: spent 105 on casts, had 14 taken (Shame 14; 14 of it not sure), and 81 came back. 7 Monk, over the 60 s before he went from 54 to 5: spent 120 on casts, had 0 taken, and 71 came back.
+     Book v ohno, Druid's Isle, 2026-09-06, 26:29: https://gvg.report/report/ee3a719f-bd1a-561d-a5b5-57cae6999c1f#map
+        26:29 Book Dervish dies: every monk in his fight was out of energy (Prot at 14 (out); 7 Monk at 17 (out)). Prot, over the 60 s before he went from 68 to 14: spent 110 on casts, had 5 taken (Shame 5; 5 of it not sure), and 61 came back. 7 Monk, over the 60 s before he went from 57 to 17: spent 85 on casts, had 7 taken (Energy Burn 7; 7 of it not sure), and 52 came back.
+   a monk out at a death who had the most taken from him in the minute before:
+     chic v GW크, Nomad's Isle, 2026-11-18, 23:14: https://gvg.report/report/2bbdd83c-7649-5482-abb3-f9080ec5b956#map
+        23:14 GW크 Hammer dies: 1 of the 3 monks in his fight was out of energy (Prot at 47; 7 Monk at 15 (out); 8 Monk at 48). 7 Monk, over the 60 s before he went from 70 to 15: spent 105 on casts, had 37 taken (Shame 30, Energy Surge 5, Mind Wrack 2; 30 of it not sure), and 87 came back.
+     push v OG, Uncharted Isle, 2026-10-01, 11:19: https://gvg.report/report/99494912-895b-5094-a0a0-0d82dd969946#map
+        11:19 push 7 Monk dies: every monk in his fight was out of energy (7 Monk at 5 (out)). 7 Monk, over the 60 s before he went from 72 to 5: spent 75 on casts, had 36 taken (Energy Burn 18, Energy Surge 13, Mind Wrack 5), and 44 came back.
+     chic v True, Corrupted Isle, 2026-09-29, 10:00: https://gvg.report/report/e9bbb5bf-e3f6-5d36-a168-fec153561605#map
+        10:00 chic Warrior dies: 1 of the 3 monks in his fight was out of energy (Prot at 53; 7 Monk at 7 (out); 8 Monk at 18 (possibly out)). 7 Monk, over the 60 s before he went from 56 to 7: spent 110 on casts, had 35 taken (Power Leak 34, Mind Wrack 1; 34 of it not sure), and 96 came back. 8 Monk, over the 60 s before he went from 29 to 18: spent 90 on casts, had 16 taken (Power Leak 16; 16 of it not sure), and 96 came back.
+     Book v 옷옷옷옷, Uncharted Isle, 2026-10-14, 20:28: https://gvg.report/report/77b64e5c-caf6-5b64-a52a-1e6b422108d5#map
+        20:28 옷옷옷옷 Mes/A dies: 1 of the 2 monks in his fight was out of energy (Prot at 26; 7 Monk at 0 (out)). 7 Monk, over the 60 s before he went from 59 to 0: spent 95 on casts, had 33 taken (Power Leak 23, Energy Surge 9, Mind Wrack 1; 23 of it not sure), and 69 came back.
+     EDGE v NwAy, Druid's Isle, 2026-09-17, 1:39: https://gvg.report/report/8bf3fe57-0618-5a9f-a428-aa4eda92c18b#map
+        1:39 EDGE Prot dies: 1 of the 3 monks in his fight was out of energy (Prot at 48; 7 Monk at 17 (out); 8 Monk at 50). 7 Monk, over the 60 s before he went from 67 to 17: spent 85 on casts, had 33 taken (Energy Surge 18, Power Leak 14, Mind Wrack 1; 14 of it not sure), and 68 came back.
+   a team with the job to kill that did not, a midline player of it out for half the stretch or more:
+     Book v hold, Isle of Jade, 2026-10-21, 6:17: https://gvg.report/report/5e048e82-5096-54d7-a22b-bba4f491614d#map
+        6:17 to 7:02 hold does not kill: Ritualist was out for 34 of 46 s (lowest 2; over the 60 s before he went from 3 to 5: spent 85 on casts, had 0 taken, and 87 came back); the other 2 midline were not out.
+     DUM v RV, Druid's Isle, 2026-09-27, 22:26: https://gvg.report/report/70134991-57bc-5b1d-a499-e6d242bb35af#map
+        22:26 to 23:11 DUM does not kill: Necromancer was out for 28 of 46 s (lowest 2; over the 60 s before he went from 49 to 2: spent 100 on casts, had 0 taken, and 53 came back); the other 2 midline were not out.
+     Chew v One, Corrupted Isle, 2026-09-22, 8:00: https://gvg.report/report/90f6bf08-15cd-5e38-aa98-23e1837b79e0#map
+        8:00 to 8:45 Chew does not kill: Water Ele was out for 22 of 44 s (lowest 0; the minute before is not read); the other 2 midline were not out.
+     Team v hold, Nomad's Isle, 2026-11-20, 27:06: https://gvg.report/report/c1fb82ff-3538-5a02-a2d4-3ab9d54765d8#map
+        27:06 to 27:51 hold does not kill: Stand Mes was out for 14 of 26 s (lowest 2; the minute before is not read).
+     DMG v RV, Druid's Isle, 2026-09-13, 6:42: https://gvg.report/report/d26a7f5c-428f-5b34-a25c-11b4dcb407be#map
+        6:42 to 7:04 DMG does not kill: Necromancer 1 was out for 12 of 24 s (lowest 5; over the 60 s before he went from 66 to 12: spent 55 on casts, had 0 taken, and 1 came back); the other 3 midline were not out.

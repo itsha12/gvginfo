@@ -1,0 +1,3 @@
+Flag advice cards: 61 written at engine 4b3728f; 59 carry his marks; 53 of those now ask to be marked again (`changed`); 8 he marked are no longer written (`gone`).
+Execution rows: 44 deaths in 3 games, written at engine 4b3728f.
+Win chance: winchance.json.gz

@@ -1,0 +1,37 @@
+The known truths (R-533), on 1007 matches, 58121 plays
+
+Truths (a FAILS here stops the run: look before building on these plays)
+  HOLDS     T1  [Denning] An undefended split takes more NPCs than a defended one.
+            NPCs taken a minute: undefended 1.02 (1,857 in 645 matches); defended 0.42 (6,891 in 795); difference +0.60 (90% range 0.54 to 0.67)
+  HOLDS     T2  [Claude, approved] The side up on numbers at the main fight kills more than it loses.
+            deaths a minute while the numbers last: kills 1.79 (5,817 in 996 matches); losses 0.12 (5,817 in 996); difference +1.67 (90% range 1.60 to 1.75)
+  HOLDS     T3  [Claude, approved] A main team pushing a flagger stops the flag more often than one player does.
+            share of pushes that stop the flag: the main team 37% (321 in 221 matches); one player 18% (622 in 345); difference +20% (90% range 14% to 24%)
+  HOLDS     T4  [Claude, approved] The longer a team is held in its base, the more often it loses a pit NPC.
+            share that lose a pit NPC: held 60 s or longer 65% (1,420 in 667 matches); held under 30 s 36% (440 in 300); difference +29% (90% range 25% to 33%)
+  HOLDS     T7  [Claude, approved] Answering their run with a run leaves a team better off in flags than staying (same start: behind, level or ahead).
+            change in flag lead 90 s on, in flags: a single run in answer -0.06 (2,300 in 603 matches); a stay -0.41 (2,042 in 749); difference +0.36 (90% range 0.31 to 0.40)
+  HOLDS     T12 [Denning] With their runner 30 s into his run, a team that has sent a runner of its own is better off in flags than one that has not (same holder of the stand).
+            change in flag lead 90 s on, in flags: a runner sent by then -0.11 (1,110 in 417 matches); no runner sent by then -0.56 (1,872 in 675); difference +0.46 (90% range 0.41 to 0.50)
+  HOLDS     T8  [Claude, approved] A team that wipes loses NPCs.
+            share that lose an NPC within 3 minutes: six or more of its players die within 90 s 95% (1,083 in 525 matches); two or fewer die 41% (38,952 in 1007); difference +54% (90% range 52% to 56%)
+  HOLDS     T9  [Claude, approved] A flag whose carrier dies under a push gets in less often than one whose carrier lives.
+            share of pushed flags that are capped: the carrier lives 82% (1,253 in 486 matches); the carrier dies 15% (109 in 100); difference +68% (90% range 61% to 73%)
+  HOLDS     T10 [Claude, approved] A split that is collapsed on loses a player more often than one that is mirrored.
+            share of split phases that lose a split player: collapsed on 27% (1,918 in 558 matches); mirrored 18% (855 in 365); difference +9% (90% range 6% to 11%)
+  HOLDS     T13 [Denning] A hand-off with at least one enemy player in aggro bubble gets returned more often in the next 15s than a hand-off that is at least 1.5-2 aggro bubbles away from enemy.
+            share of hand-offs returned within 15 s: an enemy player within an aggro bubble 26% (1,846 in 662 matches); 1.5 aggro bubbles or more from the enemy 3% (2,679 in 792); difference +23% (90% range 21% to 25%)
+  HOLDS     P1  [Claude, approved] A split with more players than defenders kills a defender more often than one with fewer.
+            share of split phases that kill a defender: more split players than defenders 23% (1,370 in 520 matches); more defenders than split players 3% (2,977 in 616); difference +20% (90% range 18% to 22%)
+  HOLDS     P2  [Claude, approved] An undefended split of two or more damage players takes NPCs faster than a solo one.
+            NPCs taken a minute: two or more damage players 1.34 (617 in 326 matches); one damage player 0.90 (1,232 in 542); difference +0.45 (90% range 0.29 to 0.60)
+  HOLDS     P3  [Claude, approved] Up by two or more at the main fight kills faster than up by one.
+            kills a minute while the numbers last: up by two or more 2.26 (1,991 in 823 matches); up by one 1.52 (3,826 in 922); difference +0.74 (90% range 0.59 to 0.86)
+  HOLDS     P4  [Claude, approved] The longer a numbers advantage lasts, the more often it gets a kill.
+            share with a kill: 30 s or longer 58% (3,524 in 981 matches); under 15 s 13% (604 in 410); difference +45% (90% range 43% to 48%)
+  HOLDS     P5  [Claude, approved] A flag that is pushed and still caps arrives later than the usual run for that hall and side.
+            arrival against the usual run (1 = on time): a pushed flag that still caps 1.81 (1,017 in 415 matches); the usual run 1.00 (1,017 in 415); difference +0.81 (90% range 0.72 to 0.90)
+
+Claude's proposals, his to approve (reported, never failing)
+
+Approved truths: 15 hold, 0 fail, 0 not clear, 0 too few to call.

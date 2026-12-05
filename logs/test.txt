@@ -1,0 +1,488 @@
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+Similar cases for the flag family (R-451, R-531, R-538 to R-544), on 1007 matches: 7861 cases; set aside, Shadow of Haste run (R-456): 2062; set aside, the opening: a different decision (R-541): 1469; set aside, a flag in hand and their flag never got in: nothing to answer: 55; set aside, flag lead not read: 68; set aside, no winner recorded: 23
+  note: no strength gap: 2
+  note: halls with no measured flag run: ['Isle of the Dead']
+  note: no winner: 2
+
+1. The price of a result: what each is worth to the chance of winning the match, from an even position
+   (191,536 positions; fitted without the match priced; the spread is across the ten groups of matches)
+   strength gap (per 100 points of rating)      +9.3 win points   (spread 0.3)
+   a flag of lead                               +8.0 win points   (spread 0.7)
+   death penalty (per 15%, one death's worth)   +5.0 win points   (spread 0.2)
+   morale boost (+10% on all eight)            +10.8 win points   (spread 1.3)
+   a pit NPC                                    +5.3 win points   (spread 0.4)
+   Lord health (per 10%)                        -0.2 win points   (spread 0.7)
+   aggressiveness lead (per 500)                +3.9 win points   (spread 0.6)
+   A footman is not priced: beside the strength gap alone it is worth +5.7 win points, and beside the results above -1.5 (backwards: a reaction, not a price)
+   Who wins, foretold on matches the prices never saw: 83% right; log loss 0.3813 against 0.494 from the strength gap alone
+   Foretold chance against what happened: 4% said, 4% won (43,322); 15% said, 16% won (19,377); 25% said, 25% won (13,436); 35% said, 34% won (11,641); 45% said, 44% won (10,722); 55% said, 55% won (10,689); 65% said, 67% won (11,418); 75% said, 75% won (12,913); 85% said, 84% won (18,679); 96% said, 96% won (39,339)
+
+2. Similar cases. Matched on: flag lead, seconds to the boost, own players at the main fight, their players at the main fight, own morale, their morale, strength gap, the hall's flag run, s, own chance of winning at that second; and for their run and our answer also: seconds to the base res, own main team's place (steps toward own pit), their main team's place (steps toward their pit), their runner is a backline monk, their runner's speed, their team's snares, own team's snares, seconds their flag should take to the stand, the flag can beat the boost, their monks' energy in the fight.
+   K (how many nearest cases a call is read from), by how well it foretells a case's own result: K 30: miss 16.63 win points (10,193 cases); K 45: miss 16.55 win points (10,193 cases); K 60: miss 16.48 win points (10,193 cases); K 90: miss 16.42 win points (10,193 cases); K 120: miss 16.40 win points (10,193 cases). Chosen: 120.
+
+   Their boost is 30 s away: 2508 cases in 777 matches
+     run a flag                          1443   as it fell, 180 s on:  +0.9 win points; flag lead +0.47; deaths 1.92 own, 1.16 theirs; NPCs lost 1.14 own, 0.75 theirs
+     send no flag                        1065   as it fell, 180 s on:  -1.4 win points; flag lead +0.17; deaths 3.25 own, 0.72 theirs; NPCs lost 2.04 own, 0.49 theirs
+     in similar spots, 180 s on, the better call is: run a flag in 784 (31%); send no flag in 170 (6%); no clear difference in 1554 (61%)
+
+   Their double run; they hold the stand; 15 s after their runner set off: 100 cases in 86 matches
+     no runner yet                         48   as it fell, 180 s on:  -0.4 win points; flag lead +0.14; deaths 0.94 own, 1.56 theirs; NPCs lost 1.15 own, 0.71 theirs
+     a runner sent by now                  41   as it fell, 180 s on:  -2.1 win points; flag lead +0.44; deaths 0.63 own, 1.00 theirs; NPCs lost 0.76 own, 0.76 theirs
+     a double run started by now           11   as it fell, 180 s on:  +6.1 win points; flag lead +0.22; deaths 0.27 own, 1.45 theirs; NPCs lost 0.55 own, 1.18 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.35 (+0.09 to +0.61); win points -2.7 (-5.7 to +0.2)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.46 (+0.16 to +0.76); win points +0.2 (-3.7 to +4.1)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.25 (-0.11 to +0.61); win points +0.0 (-5.7 to +5.8)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second -6.5 (-17.6 to +4.6) points; what the 60 s before had done to it
+     +0.4 (-2.9 to +4.0) plain, -1.8 (-6.7 to +2.6) set against the same position: level. 180 s on: -0.0 (-6.2 to +5.2) plain, -1.3 (-9.9 to +7.6) set against the same position
+     in similar spots, 180 s on, the better call is: nowhere clear; no clear difference in 100 (100%)
+
+   Their double run; they hold the stand; 30 s after their runner set off, nobody sent by 15 s: 44 cases in 42 matches
+     no runner yet                         34   as it fell, 180 s on:  -0.2 win points; flag lead -0.03; deaths 1.03 own, 1.68 theirs; NPCs lost 1.18 own, 0.71 theirs
+     a runner sent by now                  10   as it fell, 180 s on:  -0.9 win points; flag lead +0.46; deaths 1.00 own, 1.60 theirs; NPCs lost 1.40 own, 0.80 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead too few; win points too few
+     a runner sent (single or double) less none yet,  90 s on: flag lead too few; win points too few
+     a runner sent (single or double) less none yet, 180 s on: flag lead too few; win points too few
+     no two calls with enough cases: no verdict in this scenario
+
+   Their double run; we hold the stand; 15 s after their runner set off: 304 cases in 207 matches
+     no runner yet                        198   as it fell, 180 s on:  -1.1 win points; flag lead -0.66; deaths 1.30 own, 1.35 theirs; NPCs lost 1.14 own, 1.03 theirs
+     a runner sent by now                  88   as it fell, 180 s on:  -2.5 win points; flag lead -0.66; deaths 1.11 own, 0.84 theirs; NPCs lost 0.93 own, 0.67 theirs
+     a double run started by now           18   as it fell, 180 s on:  -3.0 win points; flag lead -0.41; deaths 0.44 own, 0.83 theirs; NPCs lost 0.67 own, 0.94 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.58 (+0.44 to +0.72); win points -1.2 (-2.9 to +0.4)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.35 (+0.17 to +0.53); win points -1.4 (-3.3 to +0.6)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.05 (-0.15 to +0.24); win points -1.4 (-4.4 to +1.5)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second -6.8 (-12.8 to -1.1) points; what the 60 s before had done to it
+     -0.3 (-2.4 to +1.5) plain, -1.7 (-3.8 to +0.3) set against the same position: level. 180 s on: +1.4 (-1.4 to +4.8) plain, +2.1 (-0.8 to +5.6) set against the same position
+     in similar spots, 180 s on, the better call is: no runner yet in 99 (32%); a runner sent by now in 65 (21%); no clear difference in 140 (46%)
+
+   Their double run; we hold the stand; 30 s after their runner set off, nobody sent by 15 s: 189 cases in 152 matches
+     no runner yet                        131   as it fell, 180 s on:  -1.1 win points; flag lead -0.65; deaths 1.47 own, 1.42 theirs; NPCs lost 1.30 own, 1.09 theirs
+     a runner sent by now                  56   as it fell, 180 s on:  -2.3 win points; flag lead -0.72; deaths 0.96 own, 0.95 theirs; NPCs lost 0.70 own, 0.82 theirs
+     a double run started by now            2   as it fell, 180 s on:  +7.7 win points; flag lead -1.02; deaths 0.00 own, 0.00 theirs; NPCs lost 1.50 own, 1.00 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.34 (+0.16 to +0.52); win points -2.0 (-4.5 to +0.4)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.34 (+0.12 to +0.56); win points -2.2 (-4.7 to +0.3)
+     a runner sent (single or double) less none yet, 180 s on: flag lead -0.08 (-0.31 to +0.16); win points -0.8 (-4.1 to +2.5)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second -6.4 (-14.0 to +2.0) points; what the 60 s before had done to it
+     -0.7 (-3.8 to +2.1) plain, -0.8 (-3.9 to +1.6) set against the same position: level. 180 s on: +0.8 (-2.6 to +4.2) plain, +0.6 (-2.5 to +3.5) set against the same position
+     in similar spots, 180 s on, the better call is: no runner yet in 45 (23%); a runner sent by now in 26 (13%); no clear difference in 118 (62%)
+
+   Their single run; they hold the stand; 15 s after their runner set off: 970 cases in 446 matches
+     no runner yet                        638   as it fell, 180 s on:  -0.7 win points; flag lead +0.20; deaths 1.75 own, 1.14 theirs; NPCs lost 1.23 own, 0.79 theirs
+     a runner sent by now                 291   as it fell, 180 s on:  +0.6 win points; flag lead +0.48; deaths 1.18 own, 1.02 theirs; NPCs lost 0.88 own, 0.73 theirs
+     a double run started by now           41   as it fell, 180 s on:  +2.4 win points; flag lead +0.16; deaths 1.00 own, 1.10 theirs; NPCs lost 0.59 own, 0.78 theirs
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.39 (+0.31 to +0.47); win points +0.6 (-0.6 to +1.7)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.32 (+0.23 to +0.42); win points +0.8 (-0.4 to +2.1)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.24 (+0.14 to +0.34); win points +1.5 (-0.2 to +3.2)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second -4.3 (-8.7 to -0.1) points; what the 60 s before had done to it
+     -1.2 (-2.4 to -0.2) plain, -0.9 (-2.0 to +0.1) set against the same position: level. 180 s on: -1.5 (-3.1 to +0.1) plain, -1.9 (-3.5 to -0.4) set against the same position
+     in similar spots, 180 s on, the better call is: a double run started by now in 125 (12%); a runner sent by now in 74 (7%); no runner yet in 3 (0%); no clear difference in 768 (79%)
+
+   Their single run; they hold the stand; 30 s after their runner set off, nobody sent by 15 s: 585 cases in 360 matches
+     no runner yet                        433   as it fell, 180 s on:  -0.8 win points; flag lead +0.10; deaths 1.88 own, 1.19 theirs; NPCs lost 1.33 own, 0.84 theirs
+     a runner sent by now                 149   as it fell, 180 s on:  +0.1 win points; flag lead +0.45; deaths 1.22 own, 1.05 theirs; NPCs lost 0.84 own, 0.64 theirs
+     a double run started by now            3   as it fell, 180 s on:  +7.0 win points; flag lead +0.81; deaths 0.00 own, 1.00 theirs; NPCs lost 0.00 own, 0.67 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.31 (+0.19 to +0.43); win points -1.0 (-2.5 to +0.5)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.51 (+0.38 to +0.64); win points +0.4 (-1.4 to +2.3)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.36 (+0.21 to +0.51); win points +1.1 (-1.0 to +3.2)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second -3.5 (-8.7 to +1.7) points; what the 60 s before had done to it
+     +0.6 (-0.8 to +2.2) plain, +0.7 (-0.5 to +2.2) set against the same position: level. 180 s on: -1.1 (-3.3 to +0.8) plain, -1.8 (-4.1 to +0.5) set against the same position
+     in similar spots, 180 s on, the better call is: a runner sent by now in 210 (35%); no runner yet in 74 (12%); no clear difference in 301 (51%)
+
+   Their single run; we hold the stand; 15 s after their runner set off: 2053 cases in 672 matches
+     no runner yet                       1784   as it fell, 180 s on:  -0.5 win points; flag lead -0.64; deaths 1.31 own, 2.01 theirs; NPCs lost 0.93 own, 1.21 theirs
+     a runner sent by now                 260   as it fell, 180 s on:  +1.7 win points; flag lead -0.45; deaths 1.01 own, 1.27 theirs; NPCs lost 0.68 own, 0.98 theirs
+     a double run started by now            9   as it fell, 180 s on:  +1.0 win points; flag lead -0.36; deaths 0.22 own, 1.78 theirs; NPCs lost 0.56 own, 1.78 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.36 (+0.28 to +0.44); win points +1.0 (+0.0 to +2.0)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.48 (+0.39 to +0.57); win points +0.8 (-0.5 to +2.1)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.19 (+0.08 to +0.29); win points +2.2 (+0.4 to +3.9)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second +1.6 (-2.6 to +5.8) points; what the 60 s before had done to it
+     -0.2 (-1.3 to +0.9) plain, +0.1 (-1.0 to +1.2) set against the same position: level. 180 s on: -2.2 (-4.0 to -0.3) plain, -1.9 (-3.8 to -0.1) set against the same position
+     in similar spots, 180 s on, the better call is: a runner sent by now in 701 (34%); no runner yet in 261 (12%); no clear difference in 1091 (53%)
+
+   Their single run; we hold the stand; 30 s after their runner set off, nobody sent by 15 s: 1472 cases in 602 matches
+     no runner yet                       1284   as it fell, 180 s on:  -0.4 win points; flag lead -0.71; deaths 1.35 own, 1.94 theirs; NPCs lost 0.94 own, 1.22 theirs
+     a runner sent by now                 188   as it fell, 180 s on:  -0.1 win points; flag lead -0.49; deaths 1.01 own, 1.78 theirs; NPCs lost 0.65 own, 1.06 theirs
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.12 (+0.01 to +0.22); win points -0.2 (-1.6 to +1.1)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.38 (+0.27 to +0.48); win points -0.4 (-1.9 to +1.0)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.22 (+0.11 to +0.34); win points +0.3 (-1.6 to +2.2)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second -1.2 (-6.1 to +3.3) points; what the 60 s before had done to it
+     -1.0 (-2.2 to +0.1) plain, -1.0 (-2.2 to +0.0) set against the same position: level. 180 s on: -0.3 (-2.2 to +1.7) plain, -0.2 (-2.3 to +1.7) set against the same position
+     in similar spots, 180 s on, the better call is: no runner yet in 316 (21%); a runner sent by now in 220 (14%); no clear difference in 936 (63%)
+
+   Our flag just in, their double run still on its way; 15 s after our cap: 421 cases in 228 matches
+     no runner yet                        180   as it fell, 180 s on:  -0.6 win points; flag lead +0.41; deaths 1.33 own, 1.32 theirs; NPCs lost 1.15 own, 1.18 theirs
+     a double run started by now          142   as it fell, 180 s on:  +3.7 win points; flag lead +0.44; deaths 0.70 own, 0.92 theirs; NPCs lost 0.64 own, 0.97 theirs
+     a runner sent by now                  99   as it fell, 180 s on:  +0.8 win points; flag lead +0.36; deaths 1.34 own, 0.83 theirs; NPCs lost 1.05 own, 0.81 theirs
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.16 (+0.04 to +0.29); win points +0.8 (-0.6 to +2.3)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.42 (+0.30 to +0.55); win points +2.0 (+0.3 to +3.7)
+     a runner sent (single or double) less none yet, 180 s on: flag lead -0.01 (-0.15 to +0.14); win points +3.1 (+0.4 to +5.8)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second +3.7 (-1.1 to +8.1) points; what the 60 s before had done to it
+     +0.2 (-1.2 to +1.5) plain, -1.2 (-2.5 to +0.1) set against the same position: level. 180 s on: -3.1 (-5.6 to +0.0) plain, -2.7 (-5.7 to +0.7) set against the same position
+     in similar spots, 180 s on, the better call is: a double run started by now in 162 (38%); a runner sent by now in 46 (10%); no runner yet in 12 (2%); no clear difference in 201 (47%)
+
+   Our flag just in, their double run still on its way; 30 s after our cap, nobody sent by 15 s: 112 cases in 93 matches
+     no runner yet                         86   as it fell, 180 s on:  -1.4 win points; flag lead +0.45; deaths 1.13 own, 1.55 theirs; NPCs lost 1.10 own, 1.24 theirs
+     a runner sent by now                  23   as it fell, 180 s on:  -1.6 win points; flag lead +0.09; deaths 1.04 own, 0.52 theirs; NPCs lost 0.57 own, 0.43 theirs   (under the floor: no verdict)
+     a double run started by now            3   as it fell, 180 s on: -12.9 win points; flag lead +0.04; deaths 0.33 own, 0.33 theirs; NPCs lost 0.67 own, 1.33 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead too few; win points too few
+     a runner sent (single or double) less none yet,  90 s on: flag lead too few; win points too few
+     a runner sent (single or double) less none yet, 180 s on: flag lead too few; win points too few
+     no two calls with enough cases: no verdict in this scenario
+
+   Our flag just in, their single run still on its way; 15 s after our cap: 947 cases in 398 matches
+     no runner yet                        573   as it fell, 180 s on:  +0.3 win points; flag lead +0.24; deaths 1.62 own, 1.42 theirs; NPCs lost 1.13 own, 0.99 theirs
+     a runner sent by now                 217   as it fell, 180 s on:  +0.3 win points; flag lead +0.41; deaths 1.22 own, 0.99 theirs; NPCs lost 0.91 own, 0.86 theirs
+     a double run started by now          157   as it fell, 180 s on:  +2.3 win points; flag lead +0.49; deaths 1.04 own, 0.87 theirs; NPCs lost 0.75 own, 0.68 theirs
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.38 (+0.30 to +0.46); win points +1.4 (+0.3 to +2.5)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.58 (+0.49 to +0.66); win points +1.7 (+0.4 to +2.9)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.20 (+0.10 to +0.30); win points +0.8 (-0.9 to +2.6)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second -1.6 (-5.1 to +2.1) points; what the 60 s before had done to it
+     -0.6 (-1.5 to +0.5) plain, -1.2 (-2.3 to -0.1) set against the same position: NOT LEVEL: the answer marks the situation here, and what follows it is no advice. 180 s on: -0.8 (-2.5 to +0.8) plain, -0.3 (-2.2 to +1.6) set against the same position
+     in similar spots, 180 s on, the better call is: a double run started by now in 168 (17%); a runner sent by now in 124 (13%); no runner yet in 92 (9%); no clear difference in 563 (59%)
+
+   Our flag just in, their single run still on its way; 30 s after our cap, nobody sent by 15 s: 388 cases in 249 matches
+     no runner yet                        325   as it fell, 180 s on:  -0.4 win points; flag lead +0.16; deaths 1.63 own, 1.45 theirs; NPCs lost 0.97 own, 0.98 theirs
+     a runner sent by now                  60   as it fell, 180 s on:  +1.8 win points; flag lead +0.45; deaths 1.03 own, 1.23 theirs; NPCs lost 1.03 own, 0.87 theirs
+     a double run started by now            3   as it fell, 180 s on:  -8.9 win points; flag lead +0.97; deaths 0.67 own, 0.00 theirs; NPCs lost 0.33 own, 0.00 theirs   (under the floor: no verdict)
+     a runner sent (single or double) less none yet,  60 s on: flag lead +0.15 (-0.02 to +0.32); win points -0.4 (-2.8 to +2.0)
+     a runner sent (single or double) less none yet,  90 s on: flag lead +0.32 (+0.14 to +0.51); win points +0.3 (-2.3 to +3.0)
+     a runner sent (single or double) less none yet, 180 s on: flag lead +0.32 (+0.11 to +0.53); win points +1.7 (-2.0 to +5.4)
+     were the two answers on the same road before? none yet less a runner sent: chance of winning at that second +1.3 (-5.7 to +9.6) points; what the 60 s before had done to it
+     -1.0 (-3.7 to +1.0) plain, -0.4 (-2.8 to +1.3) set against the same position: level. 180 s on: -1.7 (-5.9 to +2.3) plain, -2.5 (-6.7 to +1.3) set against the same position
+     in similar spots, 180 s on, the better call is: a runner sent by now in 99 (25%); no runner yet in 15 (3%); no clear difference in 274 (70%)
+
+   Their double run; our flag already in hand: 103 cases in 77 matches
+     capped before theirs got in           54   as it fell, 180 s on:  -3.5 win points; flag lead -0.53; deaths 1.20 own, 1.06 theirs; NPCs lost 1.13 own, 0.65 theirs
+     hold, not in position to overcap      29   as it fell, 180 s on:  -1.7 win points; flag lead -0.61; deaths 0.79 own, 1.10 theirs; NPCs lost 0.83 own, 0.93 theirs   (under the floor: no verdict)
+     overcap at once                       19   as it fell, 180 s on:  +0.5 win points; flag lead +0.06; deaths 0.79 own, 1.00 theirs; NPCs lost 0.32 own, 0.89 theirs   (under the floor: no verdict)
+     put down before theirs got in          1   as it fell, 180 s on: -16.1 win points; flag lead -2.55; deaths 0.00 own, 0.00 theirs; NPCs lost 0.00 own, 0.00 theirs   (under the floor: no verdict)
+     no two calls with enough cases: no verdict in this scenario
+
+   Their single run; our flag already in hand: 177 cases in 128 matches
+     capped before theirs got in           83   as it fell, 180 s on:  -1.6 win points; flag lead +0.03; deaths 1.57 own, 0.81 theirs; NPCs lost 0.94 own, 0.54 theirs
+     overcap at once                       54   as it fell, 180 s on:  -0.8 win points; flag lead -0.67; deaths 0.44 own, 1.24 theirs; NPCs lost 0.37 own, 1.04 theirs
+     hold, not in position to overcap      27   as it fell, 180 s on:  -0.4 win points; flag lead -0.59; deaths 1.52 own, 0.63 theirs; NPCs lost 1.41 own, 1.11 theirs   (under the floor: no verdict)
+     put down before theirs got in         10   as it fell, 180 s on:  -0.8 win points; flag lead -1.21; deaths 0.40 own, 1.00 theirs; NPCs lost 1.30 own, 0.60 theirs   (under the floor: no verdict)
+     in position, hold                      3   as it fell, 180 s on: -14.1 win points; flag lead -1.11; deaths 1.67 own, 0.33 theirs; NPCs lost 0.67 own, 1.00 theirs   (under the floor: no verdict)
+     in similar spots, 180 s on, the better call is: overcap at once in 62 (35%); capped before theirs got in in 19 (10%); no clear difference in 96 (54%)
+
+3. The held-out advice test: where the advice is clear, did teams that matched it do better? (advice and prices from the other nine groups of matches;
+   matched against not matched in win points, set against the same scenario and position, with its 90% range)
+   their boost 30 s away, every case, 90 s on: 2508 cases, clear advice in 1044 (run a flag 879; send no flag 165), matched 723: +3.0 (+1.0 to +4.9) better; in how the match ended +5.6 (+0.9 to +10.6)
+   their boost 30 s away, without the flag only held at home, 90 s on: 2186 cases, clear advice in 926 (run a flag 774; send no flag 152), matched 618: +4.2 (+2.0 to +6.3) better; in how the match ended +7.0 (+2.0 to +12.5)
+   their boost 30 s away, every case, 180 s on: 2508 cases, clear advice in 964 (run a flag 798; send no flag 166), matched 692: +4.5 (+1.6 to +7.4) better; in how the match ended +2.9 (-2.1 to +7.3)
+   their boost 30 s away, without the flag only held at home, 180 s on: 2186 cases, clear advice in 865 (run a flag 711; send no flag 154), matched 605: +5.8 (+2.5 to +8.9) better; in how the match ended +3.8 (-1.8 to +9.0)
+   their run, our answer read at 15 s, 60 s on: 3427 cases, clear advice in 1348 (a runner sent by now 588; no runner yet 478; a double run started by now 282), matched 463: +0.8 (-0.5 to +1.9) no clear difference; in how the match ended -2.2 (-7.0 to +2.4); in the 60 s before +0.1 (-1.2 to +1.2)
+   their run, our answer read at 15 s, 90 s on: 3427 cases, clear advice in 1229 (a runner sent by now 643; no runner yet 437; a double run started by now 149), matched 466: +0.7 (-1.0 to +2.5) no clear difference; in how the match ended -2.1 (-6.3 to +2.4); in the 60 s before +0.7 (-0.5 to +1.9)
+   their run, our answer read at 15 s, 180 s on: 3427 cases, clear advice in 1309 (a runner sent by now 824; no runner yet 366; a double run started by now 119), matched 429: +2.5 (+0.6 to +4.4) better; in how the match ended +1.4 (-2.9 to +6.1); in the 60 s before +0.9 (-0.6 to +2.2)
+   their run, our answer read at 30 s, 60 s on: 2290 cases, clear advice in 1019 (no runner yet 606; a runner sent by now 413), matched 554: +0.8 (-0.6 to +2.2) no clear difference; in how the match ended +3.5 (-1.5 to +8.1); in the 60 s before +1.0 (-0.2 to +2.0)
+   their run, our answer read at 30 s, 90 s on: 2290 cases, clear advice in 942 (no runner yet 519; a runner sent by now 423), matched 505: -2.0 (-3.5 to -0.5) worse; in how the match ended +2.7 (-2.4 to +8.0); in the 60 s before +1.2 (-0.2 to +2.6)
+   their run, our answer read at 30 s, 180 s on: 2290 cases, clear advice in 921 (a runner sent by now 478; no runner yet 443), matched 451: -1.9 (-3.8 to -0.1) worse; in how the match ended -0.3 (-5.1 to +3.8); in the 60 s before +0.3 (-1.1 to +1.8)
+   our flag just in, theirs still coming: run again, read 15 s after our cap, 60 s on: 1368 cases, clear advice in 543 (a double run started by now 241; a runner sent by now 204; no runner yet 98), matched 174: -3.4 (-5.8 to -0.7) worse; in how the match ended +2.8 (-2.9 to +9.4); in the 60 s before +0.0 (-1.5 to +1.4)
+   our flag just in, theirs still coming: run again, read 15 s after our cap, 90 s on: 1368 cases, clear advice in 591 (a double run started by now 340; a runner sent by now 169; no runner yet 82), matched 225: -2.5 (-5.0 to -0.2) worse; in how the match ended +6.4 (-0.3 to +13.4); in the 60 s before +2.1 (+0.6 to +3.4) NOT LEVEL
+   our flag just in, theirs still coming: run again, read 15 s after our cap, 180 s on: 1368 cases, clear advice in 592 (a double run started by now 319; a runner sent by now 166; no runner yet 107), matched 224: -0.6 (-3.6 to +1.9) no clear difference; in how the match ended +2.3 (-3.8 to +8.0); in the 60 s before +0.5 (-0.7 to +1.7)
+   our flag just in, theirs still coming: run again, read 30 s after our cap, 60 s on: 500 cases, clear advice in 120 (no runner yet 88; a runner sent by now 32), matched 80: -12.6 (-19.9 to -1.9) worse; in how the match ended -5.5 (-20.7 to +11.5); in the 60 s before -1.0 (-6.0 to +2.9)
+   our flag just in, theirs still coming: run again, read 30 s after our cap, 90 s on: 500 cases, clear advice in 110 (a runner sent by now 71; no runner yet 39), matched 47: -9.3 (-17.2 to -1.9) worse; in how the match ended -16.6 (-40.6 to +4.3); in the 60 s before -0.9 (-5.6 to +4.9)
+   our flag just in, theirs still coming: run again, read 30 s after our cap, 180 s on: 500 cases, clear advice in 107 (a runner sent by now 92; no runner yet 15), matched 31: -16.0 (-27.0 to -4.5) worse; in how the match ended -6.6 (-24.4 to +16.0); in the 60 s before -0.8 (-3.8 to +2.0)
+
+4. His given (R-542), their runner 30 s into a run still under way (2985 cases): a runner sent by then, less none (+ is the runner ahead)
+   In flags, 90 s on: +0.65 (+0.59 to +0.71) [1103 sent, 1861 not]   HOLDS
+   In win points, where nobody and no NPC dies in the 90 s (a stay with no kill should be worse off, so + is expected):
+     we hold the stand, every such case: 90 s on +1.4 (-0.1 to +2.8)   NOT CLEAR; 180 s on +3.3 (+0.9 to +5.7); flags 90 s on +0.46 (+0.32 to +0.59); own boosts landed in 90 s -0.18 (-0.23 to -0.13) [191 sent, 271 not]
+     we hold the stand, their flag should be in before our boost: 90 s on +1.8 (+0.3 to +3.3)   HOLDS; 180 s on +3.6 (+1.2 to +6.0); flags 90 s on +0.52 (+0.38 to +0.66); own boosts landed in 90 s -0.11 (-0.15 to -0.07) [177 sent, 232 not]
+     we hold the stand, their flag cannot be in before our boost: 90 s on too few; 180 s on too few; flags 90 s on too few; own boosts landed in 90 s too few [53 cases]
+     we hold the stand, and no boost lands for either side either: 90 s on +2.0 (+0.5 to +3.5)   HOLDS; flags 90 s on +0.53 (+0.39 to +0.67) [182 sent, 209 not]
+     they hold the stand, every such case: 90 s on +1.3 (-0.2 to +2.8)   NOT CLEAR; 180 s on +0.3 (-2.3 to +2.8); flags 90 s on +0.51 (+0.36 to +0.66); own boosts landed in 90 s +0.00 (+0.00 to +0.00) [191 sent, 108 not]
+     they hold the stand, a run of ours could be in before their boost: 90 s on +1.5 (+0.0 to +3.0)   HOLDS; 180 s on +0.5 (-2.2 to +3.2); flags 90 s on +0.49 (+0.34 to +0.65); own boosts landed in 90 s +0.00 (+0.00 to +0.00) [180 sent, 99 not]
+     they hold the stand, a run of ours could not be in before their boost: 90 s on too few; 180 s on too few; flags 90 s on too few; own boosts landed in 90 s too few [20 cases]
+     they hold the stand, and no boost lands for either side either: 90 s on +1.6 (+0.0 to +3.2)   HOLDS; flags 90 s on +0.46 (+0.31 to +0.62) [181 sent, 100 not]
+
+5. What the advice was: their run and our answer, read 15 s after their runner set off and judged 180 s on (the advice as the held-out test gives it)
+
+   Their single run; they hold the stand; 15 s after their runner set off: the advice says hold off in 4, send a runner in 182, nothing clear in 784
+     what a team could see at that second                     hold off         send  nothing clear
+     we are up on numbers at the main fight                    too few          45%            31%
+     we are down on numbers there                              too few          20%            34%
+     we stand on their side of the stand                       too few           9%             5%
+     we stand on our own side of it                            too few          17%            29%
+     they stand on their own side of it                        too few          17%            15%
+     their runner is a backline monk                           too few           8%            13%
+     the flag can beat the boost                               too few          88%            91%
+     the base res is under 40 s away                           too few          31%            32%
+     we are the stronger team (by 100 points or more)          too few          32%            39%
+     we are the weaker team (by 100 or more)                   too few          46%            45%
+     flag lead, in flags                                       too few        -0.58          -0.54
+     seconds to the boost                                      too few           94             94
+     seconds their flag should take                            too few           50             53
+     own morale (the eight summed)                             too few           -8            -22
+     their morale                                              too few           -5              3
+     their team's snares                                       too few           48             43
+     where it says hold off: 4 did, 180 s on too few; 0 did otherwise, too few
+       look at: Book v One, Isle of Jade, 2026-10-04, 28:13 long; their runner sets off at 12:52 (Book single run (8 Monk); One stays); One at 15 s: no runner yet; similar spots favour hold off by 5.5 win points; what followed 180 s on +5.2: https://gvg.report/report/996e36a3-0191-516c-ae13-2fc9651534ae#map
+       look at: Crew v Book, Isle of Solitude, 2026-09-09, 10:01 long; their runner sets off at 5:48 (Book single run (Paragon); Crew stays); Crew at 15 s: no runner yet; similar spots favour hold off by 4.5 win points; what followed 180 s on +3.8: https://gvg.report/report/5f669829-a4ef-5231-a224-3ad1fdc73f99#map
+       look at: Book v MBP, Corrupted Isle, 2026-11-21, 16:05 long; their runner sets off at 12:36 (MBP single run (7 Monk, handing it to Mes/A); Book stays); Book at 15 s: no runner yet; similar spots favour hold off by 3.7 win points; what followed 180 s on -2.8: https://gvg.report/report/e2ee084e-06d5-5e45-a0ac-8d7e02a8eec2#map
+     where it says send a runner: 57 did, 180 s on -0.1 (-4.2 to +4.0); 125 did otherwise, -1.0 (-3.8 to +1.7)
+       look at: hold v RACK, Imperial Isle, 2026-11-01, 25:16 long; their runner sets off at 5:21 (hold single run (Earth Ele); RACK stays); RACK at 15 s: no runner yet; similar spots favour send a runner by 6.3 win points; what followed 180 s on -1.7: https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map
+       look at: hold v RACK, Imperial Isle, 2026-11-01, 25:16 long; their runner sets off at 9:28 (hold single run (Earth Ele); RACK single run (Air Ele 2, handing it to Rit/Para)); RACK at 15 s: no runner yet; similar spots favour send a runner by 5.2 win points; what followed 180 s on -4.3: https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map
+       look at: hold v RACK, Imperial Isle, 2026-11-01, 25:16 long; their runner sets off at 6:37 (hold single run (Earth Ele); RACK single run (Air Ele 2, handing it to Rit/Para)); RACK at 15 s: a runner sent by now; similar spots favour send a runner by 4.8 win points; what followed 180 s on +1.6: https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map
+
+   Their single run; we hold the stand; 15 s after their runner set off: the advice says hold off in 259, send a runner in 695, nothing clear in 1099
+     what a team could see at that second                     hold off         send  nothing clear
+     we are up on numbers at the main fight                        31%          38%            39%
+     we are down on numbers there                                  41%          29%            32%
+     we stand on their side of the stand                           25%          36%            30%
+     we stand on our own side of it                                23%          12%            17%
+     they stand on their own side of it                            50%          48%            45%
+     their runner is a backline monk                               33%           3%            13%
+     the flag can beat the boost                                   95%          78%            89%
+     the base res is under 40 s away                               37%          26%            30%
+     we are the stronger team (by 100 points or more)              63%          36%            52%
+     we are the weaker team (by 100 or more)                       19%          45%            32%
+     flag lead, in flags                                         +0.71        +0.86          +0.79
+     seconds to the boost                                           80           83             86
+     seconds their flag should take                                 46           43             46
+     own morale (the eight summed)                                 -21           16              1
+     their morale                                                   -6          -32            -28
+     their team's snares                                            45           41             44
+     where it says hold off: 225 did, 180 s on +0.1 (-2.1 to +2.2); 34 did otherwise, -1.4 (-4.3 to +1.5)
+       look at: 옷옷옷옷 v RACK, Isle of Solitude, 2026-10-17, 17:44 long; their runner sets off at 6:14 (RACK single run (Prot, handing it to Mesmer); 옷옷옷옷 stays); 옷옷옷옷 at 15 s: no runner yet; similar spots favour hold off by 17.6 win points; what followed 180 s on -5.0: https://gvg.report/report/a8ba43a8-7703-5131-a6ce-9e274fbd3ac4#map
+       look at: 옷옷옷옷 v RACK, Isle of Solitude, 2026-10-17, 17:44 long; their runner sets off at 1:41 (RACK single run (Hammer); 옷옷옷옷 single run (8 Monk)); 옷옷옷옷 at 15 s: no runner yet; similar spots favour hold off by 7.9 win points; what followed 180 s on +20.9: https://gvg.report/report/a8ba43a8-7703-5131-a6ce-9e274fbd3ac4#map
+       look at: hold v RACK, Imperial Isle, 2026-11-01, 25:16 long; their runner sets off at 15:25 (hold single run (Water Ele); RACK single run (Air Ele 2)); RACK at 15 s: a runner sent by now; similar spots favour hold off by 7.5 win points; what followed 180 s on -4.5: https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map
+     where it says send a runner: 92 did, 180 s on +2.7 (-0.6 to +6.0); 603 did otherwise, -0.8 (-1.9 to +0.3)
+       look at: Men v hold, Isle of Meditation, 2026-11-01, 21:13 long; their runner sets off at 10:12 (hold single run (Earth Ele); Men single run (Ritualist 2)); Men at 15 s: a runner sent by now; similar spots favour send a runner by 17.8 win points; what followed 180 s on -0.2: https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map
+       look at: HC v hdm, Isle of Jade, 2026-10-25, 17:16 long; their runner sets off at 8:01 (HC single run (Monk 4 (WoC)); hdm single run (Water Ele)); hdm at 15 s: a runner sent by now; similar spots favour send a runner by 16.2 win points; what followed 180 s on +27.7: https://gvg.report/report/af831111-a724-5a33-ad1d-e01bebeaac6e#map
+       look at: Men v NwAy, Corrupted Isle, 2026-09-19, 15:59 long; their runner sets off at 8:18 (NwAy single run (Hammer); Men stays); Men at 15 s: no runner yet; similar spots favour send a runner by 13.8 win points; what followed 180 s on -26.3: https://gvg.report/report/c19f13e3-7c93-5ea8-ae4c-16f2d75104da#map
+
+6. What a team with no runner out at 15 s goes on to do
+
+   Their single run; they hold the stand; 15 s after their runner set off: 638 with no runner yet. What they went on to do:
+     a runner 15 to 30 s after theirs          165 (25%): their flag got in 71%; we pushed their flagger 24%; one of theirs died within 60 s 16%; 180 s on +0.2 (-1.5 to +1.9) win points, flag lead +0.43 (+0.30 to +0.56)
+     a runner later, their flag still out      194 (30%): their flag got in 70%; we pushed their flagger 20%; one of theirs died within 60 s 20%; 180 s on -1.4 (-3.0 to +0.1) win points, flag lead +0.21 (+0.10 to +0.32)
+     a runner once their run had ended          97 (15%): their flag got in 63%; we pushed their flagger 6%; one of theirs died within 60 s 27%; 180 s on +0.3 (-2.7 to +3.4) win points, flag lead +0.22 (+0.05 to +0.39)
+     no runner in the next 90 s                182 (28%): their flag got in 28%; we pushed their flagger 11%; one of theirs died within 60 s 20%; 180 s on -1.3 (-3.0 to +0.4) win points, flag lead -0.04 (-0.15 to +0.06)
+     where the advice says hold off (4), holding off less sending, 180 s on, in win points:
+       every such case              too few   [4 held off, 0 sent]
+       their flag got in            too few   [0 held off, 0 sent]
+       their flag did not get in    too few   [4 held off, 0 sent]
+       their flag got in after 0% of the holds and nan% of the sends there
+
+   Their single run; we hold the stand; 15 s after their runner set off: 1784 with no runner yet. What they went on to do:
+     a runner 15 to 30 s after theirs          236 (13%): their flag got in 89%; we pushed their flagger 16%; one of theirs died within 60 s 28%; 180 s on -0.1 (-1.7 to +1.5) win points, flag lead -0.47 (-0.57 to -0.37)
+     a runner later, their flag still out      352 (19%): their flag got in 92%; we pushed their flagger 24%; one of theirs died within 60 s 20%; 180 s on -0.1 (-1.3 to +1.1) win points, flag lead -0.66 (-0.74 to -0.58)
+     a runner once their run had ended         474 (26%): their flag got in 91%; we pushed their flagger 17%; one of theirs died within 60 s 34%; 180 s on -1.9 (-3.0 to -0.8) win points, flag lead -0.54 (-0.61 to -0.47)
+     no runner in the next 90 s                722 (40%): their flag got in 52%; we pushed their flagger 19%; one of theirs died within 60 s 45%; 180 s on +0.1 (-1.1 to +1.2) win points, flag lead -0.75 (-0.82 to -0.69)
+     where the advice says hold off (259), holding off less sending, 180 s on, in win points:
+       every such case              +1.5 (-2.1 to +5.0)   [225 held off, 34 sent]
+       their flag got in            too few   [170 held off, 29 sent]
+       their flag did not get in    too few   [55 held off, 5 sent]
+       their flag got in after 76% of the holds and 85% of the sends there
+
+7. The run in answer (1856 runs set off while their flag was still out), as it fell
+
+   every run
+                                         runs         our flag got in    time against a clean run   own less their deaths at main      win points 90 s on                180 s on
+     every run in answer                 1856          80% (78 to 82)        x1.36 (1.32 to 1.41)          -0.05 (-0.09 to -0.02)     -0.8 (-1.2 to -0.4)     -0.0 (-0.6 to +0.5)
+
+   by our runner's line
+                                         runs         our flag got in    time against a clean run   own less their deaths at main      win points 90 s on                180 s on
+     a backline monk                      235          74% (69 to 80)        x1.21 (1.11 to 1.31)          -0.38 (-0.50 to -0.26)     +1.2 (+0.0 to +2.3)     +1.1 (-1.0 to +3.3)
+     a midline player                     961          82% (79 to 84)        x1.42 (1.36 to 1.48)          -0.05 (-0.10 to +0.00)     -0.7 (-1.3 to -0.2)     +0.1 (-0.6 to +0.8)
+     a frontline player                   660          80% (77 to 83)        x1.32 (1.26 to 1.38)          +0.05 (-0.00 to +0.10)     -1.6 (-2.4 to -0.9)     -0.7 (-1.6 to +0.3)
+
+   by our runner
+                                         runs         our flag got in    time against a clean run   own less their deaths at main      win points 90 s on                180 s on
+     Mes/                                 269          85% (80 to 89)        x1.57 (1.47 to 1.68)          -0.01 (-0.09 to +0.06)     -0.9 (-2.1 to +0.3)     +0.2 (-1.0 to +1.5)
+     Hammer                               192          80% (74 to 85)        x1.27 (1.17 to 1.37)          +0.09 (+0.02 to +0.16)     -2.2 (-3.5 to -0.9)     -2.2 (-4.2 to -0.3)
+     Ritualist                            169          74% (68 to 81)        x1.34 (1.20 to 1.49)          -0.09 (-0.22 to +0.04)     +0.4 (-1.0 to +1.8)     -0.3 (-1.9 to +1.4)
+     Dervish                              167          81% (76 to 87)        x1.28 (1.17 to 1.38)          -0.02 (-0.17 to +0.12)     -2.6 (-4.1 to -1.0)     -0.9 (-3.3 to +1.5)
+     8 Monk                               161          75% (68 to 81)        x1.27 (1.15 to 1.39)          -0.55 (-0.70 to -0.39)     +1.8 (+0.4 to +3.3)     +2.6 (-0.1 to +5.4)
+     AoB Derv                             158          75% (68 to 82)        x1.38 (1.26 to 1.49)          +0.06 (+0.00 to +0.12)     -1.2 (-2.7 to +0.3)     +1.2 (-0.6 to +3.0)
+     Mesmer                               112          80% (73 to 87)        x1.15 (1.01 to 1.28)          +0.11 (-0.01 to +0.22)     -0.5 (-2.2 to +1.3)     +0.4 (-2.2 to +3.0)
+     Air Ele                               81          74% (65 to 83)        x1.40 (1.23 to 1.57)          -0.10 (-0.33 to +0.13)     -3.3 (-5.0 to -1.7)     -0.5 (-3.6 to +2.6)
+     Warrior                               76          93% (87 to 99)        x1.27 (1.10 to 1.44)          +0.14 (+0.00 to +0.29)     +0.5 (-2.0 to +3.1)     -0.7 (-4.0 to +2.6)
+     Necromancer                           64          84% (76 to 92)        x1.45 (1.24 to 1.65)          +0.06 (-0.18 to +0.31)     -0.4 (-2.3 to +1.6)     +1.5 (-1.1 to +4.1)
+     Monk 5 (WoC)                          59          91% (85 to 96)        x1.55 (1.37 to 1.72)          -0.32 (-0.50 to -0.15)     -0.9 (-2.8 to +1.0)     +0.8 (-1.4 to +3.0)
+     Monk 4 (WoC)                          58          90% (83 to 97)        x1.28 (1.11 to 1.44)          -0.03 (-0.24 to +0.18)     -0.0 (-2.5 to +2.4)     -1.3 (-3.6 to +1.1)
+     Water Ele                             50          88% (80 to 97)        x1.56 (1.29 to 1.84)          -0.16 (-0.54 to +0.22)     +2.2 (-1.3 to +5.7)     +1.8 (-3.6 to +7.2)
+     Ranger                                41          70% (55 to 84)                     too few          -0.02 (-0.28 to +0.23)     -2.3 (-4.8 to +0.2)     +0.0 (-3.2 to +3.2)
+     Prot                                  37                 too few                     too few          +0.19 (-0.10 to +0.48)     -1.9 (-4.6 to +0.7)     -4.4 (-8.8 to +0.0)
+     7 Monk                                30                 too few                     too few          -0.23 (-0.43 to -0.04)     +1.1 (-1.9 to +4.0)     +0.4 (-2.0 to +2.7)
+
+   by our runner's speed skills
+                                         runs         our flag got in    time against a clean run   own less their deaths at main      win points 90 s on                180 s on
+     the slowest third                   1049          81% (78 to 83)        x1.38 (1.32 to 1.43)          -0.12 (-0.17 to -0.07)     -0.3 (-0.8 to +0.2)     +0.2 (-0.6 to +0.9)
+     the middle third                     350          78% (74 to 83)        x1.36 (1.28 to 1.44)          +0.03 (-0.04 to +0.11)     -1.8 (-2.8 to -0.9)     -0.0 (-1.4 to +1.3)
+     the fastest third                    457          81% (77 to 84)        x1.34 (1.26 to 1.42)          +0.04 (-0.05 to +0.12)     -1.0 (-1.9 to -0.2)     -0.5 (-1.7 to +0.8)
+
+   by our runner's self-defence
+                                         runs         our flag got in    time against a clean run   own less their deaths at main      win points 90 s on                180 s on
+     none on his bar                     1536          80% (78 to 82)        x1.39 (1.34 to 1.44)          -0.03 (-0.06 to +0.01)     -0.9 (-1.3 to -0.4)     -0.2 (-0.8 to +0.4)
+     some on his bar                      320          84% (80 to 88)        x1.25 (1.17 to 1.33)          -0.18 (-0.28 to -0.08)     -0.3 (-1.4 to +0.7)     +0.6 (-0.7 to +1.9)
+
+   by their team's snares
+                                         runs         our flag got in    time against a clean run   own less their deaths at main      win points 90 s on                180 s on
+     the fewest third                     647          82% (79 to 85)        x1.25 (1.19 to 1.31)          -0.07 (-0.14 to -0.01)     -0.4 (-1.2 to +0.4)     +0.1 (-0.9 to +1.2)
+     the middle third                     614          82% (79 to 85)        x1.40 (1.33 to 1.47)          -0.08 (-0.14 to -0.03)     -1.2 (-1.9 to -0.6)     -0.2 (-1.2 to +0.8)
+     the most third                       595          77% (74 to 80)        x1.45 (1.37 to 1.53)          -0.01 (-0.07 to +0.06)     -0.8 (-1.6 to -0.1)     -0.0 (-1.1 to +1.0)
+
+   by who holds the stand
+                                         runs         our flag got in    time against a clean run   own less their deaths at main      win points 90 s on                180 s on
+     we hold it                          1091          76% (73 to 79)        x1.38 (1.33 to 1.44)          -0.08 (-0.13 to -0.03)     -1.3 (-1.9 to -0.8)     -0.2 (-0.9 to +0.6)
+     they hold it                         765          86% (84 to 88)        x1.34 (1.27 to 1.40)          -0.01 (-0.06 to +0.03)     -0.1 (-0.8 to +0.6)     +0.1 (-0.8 to +1.0)
+
+8. As it fell, 180 s on: what followed each answer (their run still under way 15 s in; a description, set against no like spot)
+   started at = own chance of winning at the decision second; 60 s before = what the minute before had done to it, in win points; flags = change in flag lead;
+   net kills = their deaths less ours; boosts = morale boosts landed; win points = change in the chance of winning.
+
+   Their single run; we hold the stand (2053)
+                                            cases  started at  60 s before  their flag in   flags  net kills  own boost  their boost  win points
+     a runner within 15 s                     269        59%        +0.6            91%   -0.45      +0.30       0.22         0.05        +1.6
+     a runner 15 to 90 s on                   989        61%        +0.7            91%   -0.55      +0.51       0.24         0.07        -1.1
+     no runner for 90 s                       795        59%        +0.2            55%   -0.75      +0.94       0.62         0.17        +0.2
+       no runner, their flag got in           439        45%        -1.3           100%   -1.17      -0.74       0.27         0.31        -3.0
+       no runner, their flag did not          356        77%        +2.1             0%   -0.16      +3.01       1.05         0.00        +4.1
+
+   Their single run; they hold the stand (970)
+                                            cases  started at  60 s before  their flag in   flags  net kills  own boost  their boost  win points
+     a runner within 15 s                     332        44%        -1.0            78%   +0.44      -0.13       0.05         0.15        +0.8
+     a runner 15 to 90 s on                   417        42%        -1.8            70%   +0.32      -0.42       0.02         0.26        -0.4
+     no runner for 90 s                       221        35%        -2.8            33%   -0.03      -0.94       0.17         0.58        -1.3
+       no runner, their flag got in            72        37%        -3.6           100%   -0.25      -1.12       0.03         0.21        -3.5
+       no runner, their flag did not          149        34%        -2.5             0%   +0.08      -0.85       0.24         0.77        -0.3
+
+   Our flag just in, their single run still on its way: run again, or not (from our cap) (947)
+                                            cases  started at  60 s before  their flag in   flags  net kills  own boost  their boost  win points
+     a runner within 15 s                     374        49%        -0.1            94%   +0.44      -0.21       0.05         0.09        +1.1
+     a runner 15 to 90 s on                   370        50%        -0.7            92%   +0.35      +0.04       0.05         0.11        +1.5
+     no runner for 90 s                       203        44%        -0.6            69%   +0.04      -0.64       0.27         0.29        -2.0
+       no runner, their flag got in           141        34%        -0.8           100%   -0.27      -2.13       0.02         0.41        -4.4
+       no runner, their flag did not           62        66%        -0.0             0%   +0.80      +2.77       0.82         0.00        +3.5
+
+9. What else changes the answer: what holding off is worth (no runner out at 15 s, less a runner out), 180 s on, at the same position, by what a team can see
+   + = holding off is ahead; - = the runner is ahead. MATTERS: the worth differs between the groups beyond a 1 in 100 chance; MAY MATTER: beyond 1 in 20. Read as where to look: about one row in ten is clear by chance.
+
+   Their single run; they hold the stand; 15 s after their runner set off (970: 638 held off, 332 sent)
+     Numbers at the main fight   (no clear difference between its groups)
+       even                                      223 held off, 119 sent:  -2.5 (-5.3 to -0.1)  the runner ahead
+       we are up                                 220 held off, 105 sent:  -2.3 (-5.2 to +1.1)  not clear
+       we are down                               195 held off, 108 sent:  -0.6 (-3.4 to +2.1)  not clear
+     Their morale   (no clear difference between its groups)
+       little or none                            536 held off, 269 sent:  -1.8 (-3.5 to -0.2)  the runner ahead
+       two deaths' worth of penalty or more      102 held off,  63 sent:  -2.4 (-6.1 to +1.5)  not clear
+     Our morale   (no clear difference between its groups)
+       little or none                            417 held off, 239 sent:  -2.7 (-4.7 to -0.9)  the runner ahead
+       two deaths' worth of penalty or more      221 held off,  93 sent:  -0.3 (-3.2 to +3.0)  not clear
+     Their runner   MATTERS: 8.8 win points between its groups (+2.0 to +14.2)
+       a midline player                          352 held off, 183 sent:  -2.5 (-4.3 to -0.3)  the runner ahead
+       a frontline player                        196 held off, 118 sent:  -3.5 (-6.5 to -0.4)  the runner ahead
+       a backline monk                            90 held off,  31 sent:  +5.4 (-0.0 to +10.0)  not clear
+     Where our main team stands   (no clear difference between its groups)
+       at the stand                              418 held off, 233 sent:  -1.7 (-3.5 to +0.1)  not clear
+       on our own side                           175 held off,  82 sent:  -2.3 (-5.5 to +1.5)  not clear
+       on their side of the stand                 41 held off,  17 sent:  -2.7 (-9.1 to +2.8)  not clear
+     Seconds to their boost   (no clear difference between its groups)
+       60 s or more                              538 held off, 298 sent:  -2.1 (-3.8 to -0.2)  the runner ahead
+       under 60 s                                100 held off,  34 sent:  -1.1 (-5.8 to +3.4)  not clear
+     The flag can beat the boost   (no clear difference between its groups)
+       yes                                       570 held off, 305 sent:  -2.1 (-3.8 to -0.4)  the runner ahead
+       no                                         68 held off,  27 sent:  -0.4 (-6.3 to +4.2)  not clear
+     The base res   (no clear difference between its groups)
+       later                                     423 held off, 238 sent:  -1.9 (-3.8 to +0.0)  not clear
+       within 40 s                               215 held off,  94 sent:  -2.1 (-4.8 to +0.6)  not clear
+     Flag lead before their run   (no clear difference between its groups)
+       we are behind (half a flag or more)       351 held off, 200 sent:  -1.5 (-4.2 to +0.8)  not clear
+       level                                     276 held off, 130 sent:  -2.2 (-4.1 to +0.1)  not clear
+     Strength   (no clear difference between its groups)
+       we are the weaker team                    305 held off, 136 sent:  -0.7 (-2.7 to +1.1)  not clear
+       we are the stronger team                  231 held off, 134 sent:  -1.2 (-3.9 to +1.6)  not clear
+       close                                     102 held off,  62 sent:  -5.8 (-10.7 to -1.1)  the runner ahead
+     Our snares, to slow their flag   MAY MATTER: 4.0 win points between its groups (+0.3 to +7.4)
+       the middle third                          205 held off, 123 sent:  -3.8 (-6.4 to -1.1)  the runner ahead
+       the fewest third                          217 held off, 109 sent:  +0.3 (-2.1 to +3.0)  not clear
+       the most third                            216 held off, 100 sent:  -2.2 (-5.5 to +1.1)  not clear
+     How long their flag should take   (no clear difference between its groups)
+       45 s or more                              449 held off, 210 sent:  -1.1 (-3.1 to +0.8)  not clear
+       under 45 s                                189 held off, 121 sent:  -3.4 (-6.4 to -0.2)  the runner ahead
+
+   Their single run; we hold the stand; 15 s after their runner set off (2053: 1784 held off, 269 sent)
+     Numbers at the main fight   MAY MATTER: 5.5 win points between its groups (+0.7 to +10.9)
+       we are up                                 671 held off, 102 sent:  -2.0 (-4.8 to +1.1)  not clear
+       we are down                               557 held off,  97 sent:  +0.4 (-2.5 to +3.5)  not clear
+       even                                      556 held off,  70 sent:  -5.2 (-9.6 to -1.2)  the runner ahead
+     Their morale   (no clear difference between its groups)
+       little or none                           1065 held off, 192 sent:  -2.3 (-4.7 to -0.1)  the runner ahead
+       two deaths' worth of penalty or more      719 held off,  77 sent:  -0.9 (-3.8 to +2.9)  not clear
+     Our morale   (no clear difference between its groups)
+       little or none                           1366 held off, 213 sent:  -2.4 (-4.5 to -0.2)  the runner ahead
+       two deaths' worth of penalty or more      418 held off,  56 sent:  +0.0 (-2.8 to +3.2)  not clear
+     Their runner   MAY MATTER: 5.2 win points between its groups (+0.1 to +10.1)
+       a midline player                          848 held off, 139 sent:  -3.5 (-5.8 to -0.7)  the runner ahead
+       a frontline player                        712 held off, 106 sent:  -0.7 (-3.9 to +2.4)  not clear
+       a backline monk                           224 held off,  24 sent:  +1.7 (-2.2 to +6.7)  not clear
+     Where our main team stands   MAY MATTER: 5.3 win points between its groups (+1.2 to +9.4)
+       at the stand                              898 held off, 178 sent:  -3.3 (-5.4 to -1.0)  the runner ahead
+       on their side of the stand                609 held off,  36 sent:  -1.5 (-5.7 to +2.7)  not clear
+       on our own side                           269 held off,  55 sent:  +2.0 (-1.6 to +6.2)  not clear
+     Seconds to our boost   (no clear difference between its groups)
+       60 s or more                             1376 held off, 231 sent:  -1.8 (-3.8 to +0.2)  not clear
+       under 60 s                                408 held off,  38 sent:  -2.8 (-7.9 to +3.8)  not clear
+     The flag can beat the boost   (no clear difference between its groups)
+       yes                                      1526 held off, 244 sent:  -1.5 (-3.5 to +0.4)  not clear
+       no                                        258 held off,  25 sent:  -5.9 (-10.7 to -1.6)  the runner ahead
+     The base res   (no clear difference between its groups)
+       later                                    1269 held off, 183 sent:  -1.9 (-4.1 to +0.6)  not clear
+       within 40 s                               515 held off,  86 sent:  -1.9 (-4.7 to +1.3)  not clear
+     Flag lead before their run   MAY MATTER: 5.5 win points between its groups (+1.0 to +9.5)
+       we are ahead (half a flag or more)       1552 held off, 231 sent:  -2.7 (-4.6 to -0.9)  the runner ahead
+       level                                     232 held off,  38 sent:  +2.9 (-1.0 to +6.9)  not clear
+     Strength   (no clear difference between its groups)
+       we are the stronger team                  851 held off, 130 sent:  -0.1 (-1.9 to +2.0)  not clear
+       we are the weaker team                    634 held off,  86 sent:  -2.8 (-6.4 to +0.7)  not clear
+       close                                     299 held off,  53 sent:  -4.6 (-9.7 to +0.8)  not clear
+     Our snares, to slow their flag   MAY MATTER: 4.0 win points between its groups (+0.2 to +7.9)
+       the fewest third                          651 held off, 102 sent:  -3.7 (-5.8 to -1.6)  the runner ahead
+       the most third                            596 held off,  83 sent:  +0.3 (-3.2 to +3.7)  not clear
+       the middle third                          537 held off,  84 sent:  -1.8 (-5.8 to +2.4)  not clear
+     How long their flag should take   MAY MATTER: 3.4 win points between its groups (+0.6 to +6.8)
+       under 45 s                                986 held off, 136 sent:  -3.6 (-6.1 to -0.9)  the runner ahead
+       45 s or more                              798 held off, 133 sent:  -0.2 (-2.4 to +1.9)  not clear
+
+   Our flag just in, their single run still on its way; 15 s after our cap (947: 573 held off, 374 sent)
+     Numbers at the main fight   (no clear difference between its groups)
+       we are up                                 225 held off, 165 sent:  +1.6 (-1.5 to +4.8)  not clear
+       we are down                               200 held off, 104 sent:  -2.1 (-5.3 to +1.5)  not clear
+       even                                      148 held off, 105 sent:  -0.4 (-3.8 to +3.3)  not clear
+     Their morale   (no clear difference between its groups)
+       little or none                            419 held off, 285 sent:  -1.2 (-3.7 to +1.1)  not clear
+       two deaths' worth of penalty or more      154 held off,  89 sent:  +2.0 (-2.0 to +6.1)  not clear
+     Our morale   (no clear difference between its groups)
+       little or none                            425 held off, 300 sent:  -0.4 (-2.6 to +1.9)  not clear
+       two deaths' worth of penalty or more      148 held off,  74 sent:  +0.0 (-3.7 to +3.8)  not clear
+     Their runner   (no clear difference between its groups)
+       a midline player                          311 held off, 178 sent:  -0.8 (-3.2 to +1.9)  not clear
+       a frontline player                        200 held off, 160 sent:  +1.3 (-2.2 to +4.3)  not clear
+       a backline monk                            62 held off,  36 sent:  -2.0 (-11.4 to +5.8)  not clear
+     Where our main team stands   MAY MATTER: 4.7 win points between its groups (+0.1 to +10.8)
+       at the stand                              405 held off, 287 sent:  +0.9 (-1.2 to +3.3)  not clear
+       on our own side                            92 held off,  61 sent:  -3.8 (-9.0 to +0.4)  not clear
+       on their side of the stand                 75 held off,  26 sent:  -2.2 (-7.3 to +2.7)  not clear
+     The base res   (no clear difference between its groups)
+       later                                     391 held off, 270 sent:  -1.2 (-3.5 to +1.1)  not clear
+       within 40 s                               182 held off, 104 sent:  +1.9 (-1.3 to +5.0)  not clear
+     Flag lead before their run   (no clear difference between its groups)
+       we are ahead (half a flag or more)        383 held off, 149 sent:  -1.9 (-4.3 to +0.6)  not clear
+       level                                     190 held off, 125 sent:  +2.3 (-1.2 to +6.0)  not clear
+     Strength   (no clear difference between its groups)
+       we are the weaker team                    242 held off, 153 sent:  +0.1 (-3.0 to +3.4)  not clear
+       we are the stronger team                  244 held off, 142 sent:  +0.1 (-2.7 to +2.6)  not clear
+       close                                      87 held off,  79 sent:  -3.3 (-7.7 to +1.6)  not clear
+     Our snares, to slow their flag   (no clear difference between its groups)
+       the fewest third                          196 held off, 143 sent:  -1.7 (-4.4 to +1.8)  not clear
+       the most third                            205 held off, 107 sent:  +1.3 (-2.2 to +5.0)  not clear
+       the middle third                          172 held off, 124 sent:  -0.2 (-3.2 to +2.9)  not clear
+     How long their flag should take   MAY MATTER: 4.9 win points between its groups (+1.5 to +9.3)
+       under 45 s                                441 held off, 291 sent:  +0.8 (-1.3 to +3.1)  not clear
+       45 s or more                              132 held off,  83 sent:  -4.1 (-7.8 to -1.0)  the runner ahead
+
+   The flag only held at home at a boost (a boost run that denies nothing while the rest fall back): 322 of 2508 boost cases.
+Priced by: the win model 7,861 of 7,861 positions.

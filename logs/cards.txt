@@ -1,0 +1,479 @@
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+Flag decisions as the engine reads them. "Similar spots" is a reading, not advice: spot by spot it does not yet hold on unseen matches. Times are match time; the first is the second to go to.
+
+
+=== HC v Team, Imperial Isle, 2026-11-05, 20:20 long: https://gvg.report/report/9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96#map
+
+2:55  HC's Mes/A sets off for a flag (single run). Team holds the stand, boost in 86 s.
+    The spot: main fight Team 7 v HC 7 (even); Team's main team at the stand, HC's at the stand; morale Team no death penalty or boost, HC -30 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Team ahead by 1.0 flags; base res in 65 s; Team's chance of winning 38% (19% at 0:00).
+    The answer: Team sends its Monk 5 (WoC) 47 s later.
+    What followed, 180 s on: HC's flag in at 3:35; Team's in at 4:34; flag lead change -1.59 flags for Team; deaths Team 1, HC 2; boosts Team 0, HC 0; Team's chance of winning 38% to 27% (-11.1).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +3.4 (120 cases); holding off (no runner out at 15 s) +2.4 (120 cases): no clear difference (1.0 win points, -2.7 to +4.6) between the two answers. Team held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +2.6 (120 cases); a runner out by 30 s -1.8 (120 cases): the data favours holding off (no runner out at 30 s) by 4.4 win points (+1.0 to +7.9) over the next best. Team held off: the answer the data favours.
+
+3:42  Team's Monk 5 (WoC) sets off for a flag (single run). HC holds the stand, boost in 114 s.
+    The spot: main fight HC 7 v Team 7 (even); HC's main team at the stand, Team's at the stand; morale HC -30, Team no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.0 flags; base res in 18 s; HC's chance of winning 65% (81% at 0:00).
+    The answer: HC sends its Mes/A 30 s later.
+    What followed, 180 s on: Team's flag in at 4:34; HC's in at 5:08; flag lead change -0.24 flags for HC; deaths HC 2, Team 1; boosts HC 0, Team 0; HC's chance of winning 65% to 72% (+7.2).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +2.7 (120 cases); a runner out by 15 s +2.7 (120 cases): no clear difference (0.1 win points, -3.2 to +3.3) between the two answers. HC held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +3.4 (120 cases); a runner out by 30 s +1.1 (120 cases): no clear difference (2.3 win points, -0.9 to +5.5) between the two answers. HC had a runner out: no clear difference either way.
+
+4:34  Team's flag goes in while HC's Mes/A is still on his way with theirs (he set off at 4:12). Run again, or not?
+    The spot: main fight Team 6 v HC 4 (Team up by 2); Team's main team at the stand, HC's at the stand; morale Team no death penalty or boost, HC -45 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Team ahead by 0.5 flags; base res in 86 s; Team's chance of winning 34% (19% at 0:00).
+    The answer: Team sends its Monk 5 (WoC) 18 s later.
+    What followed, 180 s on: HC's flag in at 5:08; Team's in at 5:58; flag lead change -0.05 flags for Team; deaths Team 2, HC 1; boosts Team 0, HC 0; Team's chance of winning 34% to 15% (-18.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +1.5 (120 cases); a double run started by 15 s -2.4 (120 cases); a runner out by 15 s -7.8 (120 cases): the data favours holding off (no runner out at 15 s) by 3.9 win points (+0.3 to +7.5) over the next best. Team held off: the answer the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +2.1 (59 cases); holding off (no runner out at 30 s) -4.6 (120 cases): the data favours a runner out by 30 s by 6.7 win points (+2.2 to +11.2) over the next best. Team had a runner out: the answer the data favours.
+
+5:08  HC's flag goes in while Team's Monk 5 (WoC) is still on his way with theirs (he set off at 4:52). Run again, or not?
+    The spot: main fight HC 7 v Team 6 (HC up by 1); HC's main team at the stand, Team's at the stand; morale HC -45, Team no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.0 flags; base res in 52 s; HC's chance of winning 62% (81% at 0:00).
+    The answer: HC sends its Mes/A 38 s later.
+    What followed, 180 s on: Team's flag in at 5:58; HC's in at 6:36; flag lead change -0.95 flags for HC; deaths HC 3, Team 2; boosts HC 0, Team 0; HC's chance of winning 62% to 63% (+1.2).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +7.0 (120 cases); holding off (no runner out at 15 s) +1.1 (120 cases); a runner out by 15 s -4.2 (120 cases): the data favours a double run started by 15 s by 6.0 win points (+2.5 to +9.5) over the next best. HC held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +2.1 (59 cases); holding off (no runner out at 30 s) -0.3 (120 cases): no clear difference (2.5 win points, -1.8 to +6.8) between the two answers. HC held off: no clear difference either way.
+
+5:58  Team's flag goes in while HC's Mes/A is still on his way with theirs (he set off at 5:46). Run again, or not?
+    The spot: main fight Team 7 v HC 5 (Team up by 2); Team's main team at the stand, HC's at the stand; morale Team -15, HC -54 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Team ahead by 0.4 flags; base res in 2 s; Team's chance of winning 27% (19% at 0:00).
+    The answer: Team sends its Monk 5 (WoC) 36 s later.
+    What followed, 180 s on: HC's flag in at 6:36; Team's in at 7:33; flag lead change +0.48 flags for Team; deaths Team 1, HC 2; boosts Team 0, HC 0; Team's chance of winning 27% to 40% (+12.7).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +5.0 (120 cases); a runner out by 15 s -1.5 (120 cases); a double run started by 15 s -2.5 (120 cases): the data favours holding off (no runner out at 15 s) by 6.5 win points (+2.6 to +10.4) over the next best. Team held off: the answer the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +2.1 (59 cases); holding off (no runner out at 30 s) +0.9 (120 cases): no clear difference (1.2 win points, -3.1 to +5.6) between the two answers. Team held off: no clear difference either way.
+
+6:34  Team's Monk 5 (WoC) sets off for a flag (single run). Team holds the stand (HC caps 2 s later), boost in 84 s (lost to HC's cap).
+    The spot: main fight HC 7 v Team 7 (even); HC's main team at the stand, Team's at the stand; morale HC -54, Team -15 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 86 s; HC's chance of winning 65% (81% at 0:00).
+    The answer: HC sends its Mes/A 32 s later.
+    What followed, 180 s on: Team's flag in at 7:33; HC's does not get in; flag lead change +1.01 flags for HC; deaths HC 2, Team 1; boosts HC 0, Team 0; HC's chance of winning 65% to 73% (+7.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +5.7 (120 cases); holding off (no runner out at 15 s) +2.9 (120 cases); a double run started by 15 s +2.4 (41 cases): no clear difference (2.8 win points, -0.3 to +5.9) between the two best answers. HC held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +2.6 (120 cases); holding off (no runner out at 30 s) +0.6 (120 cases): no clear difference (2.0 win points, -0.9 to +4.9) between the two answers. HC held off: no clear difference either way.
+
+7:51  HC's Ranger sets off for a flag (single run). Team holds the stand, boost in 102 s.
+    The spot: main fight Team 7 v HC 5 (Team up by 2); Team's main team at the stand, HC's at the stand; morale Team -26, HC -76 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Team ahead by 1.0 flags; base res in 9 s; Team's chance of winning 35% (19% at 0:00).
+    The answer: Team sends a runner 76 s later.
+    What followed, 180 s on: HC's flag in at 9:02; Team's in at 10:24; flag lead change -1.68 flags for Team; deaths Team 0, HC 0; boosts Team 0, HC 0; Team's chance of winning 35% to 22% (-12.6).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +4.2 (120 cases); a runner out by 15 s +0.2 (120 cases): the data favours holding off (no runner out at 15 s) by 4.0 win points (+0.1 to +8.0) over the next best. Team held off: the answer the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +5.4 (120 cases); a runner out by 30 s -0.0 (120 cases): the data favours holding off (no runner out at 30 s) by 5.5 win points (+2.0 to +9.0) over the next best. Team held off: the answer the data favours.
+
+8:53  HC's Mes/A sets off for a flag (double run). Team holds the stand (HC caps 9 s later), boost in 40 s (lost to HC's cap).
+    The spot: main fight Team 6 v HC 8 (HC up by 2); Team's main team at the stand, HC's at the stand; morale Team -26, HC -76 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 67 s; Team's chance of winning 36% (19% at 0:00).
+    The answer: Team sends its Monk 5 (WoC) 14 s later.
+    What followed, 180 s on: HC's flag in at 10:27; Team's in at 10:24; flag lead change +0.63 flags for Team; deaths Team 0, HC 0; boosts Team 0, HC 0; Team's chance of winning 36% to 33% (-3.1).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +9.0 (86 cases); holding off (no runner out at 15 s) +4.4 (120 cases): the data favours a runner out by 15 s by 4.6 win points (+1.5 to +7.7) over the next best. Team had a runner out: the answer the data favours.
+
+10:23  Team's Warrior sets off for a flag (double run). HC holds the stand (Team caps 1 s later, HC caps 4 s later), boost in 39 s (lost to Team's cap).
+    The spot: main fight HC 4 v Team 4 (even); HC's main team at the stand, Team's at the stand; morale HC -76, Team -26 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.0 flags; base res in 97 s; HC's chance of winning 71% (81% at 0:00).
+    The answer: HC sends its Mes/A 56 s later.
+    What followed, 180 s on: Team's flag in at 11:35; HC's in at 12:02; flag lead change -1.80 flags for HC; deaths HC 0, Team 2; boosts HC 0, Team 0; HC's chance of winning 71% to 82% (+11.0).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +6.6 (86 cases); holding off (no runner out at 15 s) +2.0 (120 cases): the data favours a runner out by 15 s by 4.6 win points (+1.4 to +7.7) over the next best. HC held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) -0.5 (120 cases); a runner out by 30 s -2.3 (56 cases): no clear difference (1.8 win points, -1.4 to +5.1) between the two answers. HC held off: no clear difference either way.
+
+11:18  Team's Monk 5 (WoC) sets off for a flag (double run). HC holds the stand, boost in 69 s.
+    The spot: main fight HC 6 v Team 6 (even); HC's main team at the stand, Team's at Team's footmen; morale HC -76, Team -26 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 42 s; HC's chance of winning 71% (81% at 0:00).
+    The answer: HC sends its Mes/A 1 s later.
+    What followed, 180 s on: Team's flag in at 12:33; HC's in at 12:02; flag lead change -1.19 flags for HC; deaths HC 0, Team 3; boosts HC 0, Team 0; HC's chance of winning 71% to 79% (+7.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) -0.1 (120 cases); a runner out by 15 s -1.6 (86 cases): no clear difference (1.5 win points, -1.8 to +4.7) between the two answers. HC had a runner out: no clear difference either way.
+
+12:49  Team's Monk 5 (WoC) sets off for a flag (single run). Team holds the stand, boost in 105 s.
+    The spot: main fight HC 5 v Team 5 (even); HC's main team at the stand, Team's at the stand; morale HC -66, Team -41 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Team ahead by 1.0 flags; base res in 71 s; HC's chance of winning 72% (81% at 0:00).
+    The answer: HC sends its AoB Derv 6 s later.
+    What followed, 180 s on: Team's flag in at 14:04; HC's in at 13:34; flag lead change +2.00 flags for HC; deaths HC 0, Team 4; boosts HC 0, Team 0; HC's chance of winning 72% to 97% (+24.8).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); a runner out by 15 s +0.4 (120 cases); holding off (no runner out at 15 s) -0.8 (120 cases): no clear difference (2.0 win points, -2.7 to +6.7) between the two best answers. HC had a runner out: no clear difference either way.
+
+14:18  HC's Mes/A sets off for a flag (single run). Team holds the stand, boost in 107 s.
+    The spot: main fight Team 3 v HC 5 (HC up by 2); Team's main team at the stand, HC's at the stand; morale Team -71, HC -46 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Team ahead by 1.0 flags; base res in 102 s; Team's chance of winning 21% (19% at 0:00).
+    The answer: Team sends nobody in the next three minutes.
+    What followed, 180 s on: HC's flag in at 14:57; flag lead change -2.00 flags for Team; deaths Team 2, HC 0; boosts Team 0, HC 1; Team's chance of winning 21% to 3% (-18.1).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +0.4 (120 cases); a runner out by 15 s +0.2 (120 cases): no clear difference (0.2 win points, -3.5 to +3.9) between the two answers. Team held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s -0.3 (120 cases); holding off (no runner out at 30 s) -0.7 (120 cases): no clear difference (0.4 win points, -2.9 to +3.7) between the two answers. Team held off: no clear difference either way.
+
+  In this game, at the first look: no clear difference either way 6; the answer the data favours 4; against what the data favours 2
+
+
+=== Men v Crew, Isle of Jade, 2026-10-02, 28:14 long: https://gvg.report/report/51683de9-4096-5833-ad4a-56a69c4759e4#map
+
+4:01  Men's AoB Derv sets off for a flag (single run). Crew holds the stand, boost in 73 s.
+    The spot: main fight Crew 8 v Men 6 (Crew up by 2); Crew's main team at the stand, Men's at the stand; morale Crew no death penalty or boost, Men -60 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Crew ahead by 0.5 flags; base res in 119 s; Crew's chance of winning 38% (11% at 0:00).
+    The answer: Crew sends nobody in the next three minutes.
+    What followed, 180 s on: Men's flag does not get in (returned, 4:18); flag lead change -0.58 flags for Crew; deaths Crew 0, Men 2; boosts Crew 1, Men 0; Crew's chance of winning 38% to 63% (+25.6).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +7.5 (120 cases); holding off (no runner out at 15 s) -1.1 (120 cases): the data favours a runner out by 15 s by 8.6 win points (+4.8 to +12.4) over the next best. Crew held off: against what the data favours.
+    No second look at 30 s: Men's run was over by then (returned, 4:18).
+
+4:53  Men's Ranger sets off for a flag (single run). Crew holds the stand, boost in 21 s.
+    The spot: main fight Crew 8 v Men 6 (Crew up by 2); Crew's main team at the stand, Men's at Men's footmen; morale Crew no death penalty or boost, Men -90 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Crew ahead by 1.0 flags; base res in 67 s; Crew's chance of winning 61% (11% at 0:00).
+    The answer: Crew sends nobody in the next three minutes.
+    What followed, 180 s on: Men's flag still out at the end of the 180 s (it goes in later, at 11:36); flag lead change -1.04 flags for Crew; deaths Crew 0, Men 0; boosts Crew 2, Men 0; Crew's chance of winning 61% to 57% (-3.4).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +4.7 (120 cases); holding off (no runner out at 15 s) -6.5 (120 cases): the data favours a runner out by 15 s by 11.2 win points (+7.5 to +14.9) over the next best. Crew held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s -4.2 (120 cases); holding off (no runner out at 30 s) -6.0 (120 cases): no clear difference (1.8 win points, -1.7 to +5.4) between the two answers. Crew held off: no clear difference either way.
+
+11:32  Crew's Water Ele sets off for a flag (single run). Crew holds the stand (Men caps 4 s later), boost in 102 s (lost to Men's cap).
+    The spot: main fight Men 4 v Crew 5 (Crew up by 1); Men's main team at the stand, Crew's at the stand; morale Men -90, Crew +80 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 28 s; Men's chance of winning 43% (89% at 0:00).
+    The answer: Men sends its Ranger 11 s later.
+    What followed, 180 s on: Crew's flag in at 12:23; Men's does not get in; flag lead change -0.74 flags for Men; deaths Men 0, Crew 0; boosts Men 0, Crew 1; Men's chance of winning 43% to 36% (-6.8).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +5.7 (120 cases); a double run started by 15 s +2.4 (41 cases); holding off (no runner out at 15 s) +2.2 (120 cases): no clear difference (3.3 win points, -1.4 to +7.9) between the two best answers. Men had a runner out: no clear difference either way.
+
+12:23  Crew's flag goes in while Men's Ranger is still on his way with theirs (he set off at 11:43). Run again, or not?
+    The spot: main fight Crew 8 v Men 8 (even); Crew's main team at the stand, Men's at Men's footmen; morale Crew +80, Men -90 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 97 s; Crew's chance of winning 53% (11% at 0:00).
+    The answer: Crew sends its Water Ele 54 s later.
+    What followed, 180 s on: Men's flag still out at the end of the 180 s (it does not get in: returned, 17:14); Crew's does not get in; flag lead change +1.46 flags for Crew; deaths Crew 0, Men 0; boosts Crew 1, Men 0; Crew's chance of winning 53% to 66% (+12.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +1.0 (120 cases); holding off (no runner out at 15 s) -1.5 (120 cases); a double run started by 15 s -2.2 (120 cases): no clear difference (2.5 win points, -1.1 to +6.1) between the two best answers. Crew held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +1.8 (60 cases); holding off (no runner out at 30 s) -2.9 (120 cases): the data favours a runner out by 30 s by 4.7 win points (+0.4 to +9.0) over the next best. Crew held off: against what the data favours.
+
+20:48  Men's AoB Derv sets off for a flag (single run). Crew holds the stand, boost in 95 s.
+    The spot: main fight Crew 8 v Men 8 (even); Crew's main team at Men's door, Men's at Men's door; morale Crew +80, Men -90 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Crew ahead by 0.6 flags; base res in 72 s; Crew's chance of winning 56% (11% at 0:00).
+    The answer: Crew sends nobody in the next three minutes.
+    What followed, 180 s on: Men's flag does not get in (returned, 21:56); flag lead change +0.52 flags for Crew; deaths Crew 0, Men 0; boosts Crew 1, Men 0; Crew's chance of winning 56% to 62% (+5.7).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +12.4 (120 cases); holding off (no runner out at 15 s) -1.1 (120 cases): the data favours a runner out by 15 s by 13.5 win points (+9.6 to +17.3) over the next best. Crew held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +0.6 (120 cases); holding off (no runner out at 30 s) -2.3 (120 cases): no clear difference (2.9 win points, -0.8 to +6.6) between the two answers. Crew held off: no clear difference either way.
+
+23:56  Men's Warrior sets off for a flag (single run). Crew holds the stand, boost in 27 s.
+    The spot: main fight Crew 7 v Men 4 (Crew up by 3); Crew's main team at the stand, Men's at Men's door; morale Crew +80, Men -90 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Crew ahead by 1.1 flags; base res in 4 s; Crew's chance of winning 70% (11% at 0:00).
+    The answer: Crew sends nobody in the next three minutes.
+    What followed, 180 s on: Men's flag does not get in (not capped, 24:21); flag lead change +0.09 flags for Crew; deaths Crew 0, Men 5; boosts Crew 2, Men 0; Crew's chance of winning 70% to 98% (+27.8).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +6.9 (120 cases); holding off (no runner out at 15 s) -6.6 (120 cases): the data favours a runner out by 15 s by 13.5 win points (+10.0 to +17.0) over the next best. Crew held off: against what the data favours.
+    No second look at 30 s: Men's run was over by then (not capped, 24:21).
+
+  In this game, at the first look: against what the data favours 4; no clear difference either way 2
+
+
+=== 옷옷옷옷 v RACK, Isle of Solitude, 2026-10-17, 17:44 long: https://gvg.report/report/a8ba43a8-7703-5131-a6ce-9e274fbd3ac4#map
+
+1:41  RACK's Hammer sets off for a flag (single run). 옷옷옷옷 holds the stand, boost in 64 s.
+    The spot: main fight 옷옷옷옷 6 v RACK 4 (옷옷옷옷 up by 2); 옷옷옷옷's main team at RACK's door, RACK's in RACK's pit; morale 옷옷옷옷 no death penalty or boost, RACK no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); 옷옷옷옷 ahead by 0.5 flags; base res in 19 s; 옷옷옷옷's chance of winning 65% (65% at 0:00).
+    The answer: 옷옷옷옷 sends its 8 Monk 32 s later.
+    What followed, 180 s on: RACK's flag in at 2:15; 옷옷옷옷's in at 3:03; flag lead change +0.01 flags for 옷옷옷옷; deaths 옷옷옷옷 0, RACK 3; boosts 옷옷옷옷 0, RACK 0; 옷옷옷옷's chance of winning 65% to 86% (+20.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +0.4 (120 cases); a runner out by 15 s -7.0 (120 cases): the data favours holding off (no runner out at 15 s) by 7.4 win points (+4.1 to +10.8) over the next best. 옷옷옷옷 held off: the answer the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +1.7 (120 cases); a runner out by 30 s -6.9 (120 cases): the data favours holding off (no runner out at 30 s) by 8.6 win points (+5.2 to +12.0) over the next best. 옷옷옷옷 held off: the answer the data favours.
+
+2:13  옷옷옷옷's 8 Monk sets off for a flag (single run). 옷옷옷옷 holds the stand (RACK caps 2 s later), boost in 32 s (lost to RACK's cap).
+    The spot: main fight RACK 3 v 옷옷옷옷 8 (옷옷옷옷 up by 5); RACK's main team at the stand, 옷옷옷옷's in 옷옷옷옷's pit; morale RACK -15, 옷옷옷옷 no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 107 s; RACK's chance of winning 15% (35% at 0:00).
+    The answer: RACK sends nobody in the next three minutes.
+    What followed, 180 s on: 옷옷옷옷's flag in at 3:03; flag lead change -1.09 flags for RACK; deaths RACK 2, 옷옷옷옷 0; boosts RACK 0, 옷옷옷옷 1; RACK's chance of winning 15% to 16% (+0.8).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); holding off (no runner out at 15 s) +1.5 (120 cases); a runner out by 15 s -1.2 (120 cases): no clear difference (0.9 win points, -3.8 to +5.6) between the two best answers. RACK held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +17.2 (120 cases); holding off (no runner out at 30 s) -2.9 (120 cases): the data favours a runner out by 30 s by 20.1 win points (+17.1 to +23.1) over the next best. RACK held off: against what the data favours.
+
+6:14  RACK's Prot sets off for a flag (single run). 옷옷옷옷 holds the stand, boost in 50 s.
+    The spot: main fight 옷옷옷옷 2 v RACK 3 (RACK up by 1); 옷옷옷옷's main team in 옷옷옷옷's pit, RACK's in RACK's pit; morale 옷옷옷옷 +80, RACK -60 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); 옷옷옷옷 ahead by 1.2 flags; base res in 106 s; 옷옷옷옷's chance of winning 95% (65% at 0:00).
+    The answer: 옷옷옷옷 sends nobody in the next three minutes.
+    What followed, 180 s on: RACK's flag does not get in (returned, 7:05); flag lead change -0.37 flags for 옷옷옷옷; deaths 옷옷옷옷 0, RACK 7; boosts 옷옷옷옷 2, RACK 0; 옷옷옷옷's chance of winning 95% to 90% (-5.0).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) -2.0 (120 cases); a runner out by 15 s -20.1 (120 cases): the data favours holding off (no runner out at 15 s) by 18.1 win points (+14.5 to +21.7) over the next best. 옷옷옷옷 held off: the answer the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +0.9 (120 cases); holding off (no runner out at 30 s) -1.7 (120 cases): no clear difference (2.7 win points, -0.5 to +5.8) between the two answers. 옷옷옷옷 held off: no clear difference either way.
+
+  In this game, at the first look: the answer the data favours 2; no clear difference either way 1
+
+
+=== Men v RACK, Nomad's Isle, 2026-11-01, 19:16 long: https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map
+
+1:08  Men's flag is 19 s from going in (at 1:27) and RACK's Mes/A is still on his way with theirs (he set off at 0:29). Run again, or not? Men sends its Hammer A back for its next flag now, before its own is in: a double run. RACK holds the stand, boost in 104 s.
+    The spot: main fight Men 8 v RACK 8 (even); Men's main team at the stand, RACK's at the stand; morale Men no death penalty or boost, RACK no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); RACK ahead by 0.6 flags; base res in 52 s; Men's chance of winning 67% (64% at 0:00).
+    The answer: Men runs again, its second runner gone before its flag was in (a double run).
+    What followed, 180 s on: RACK's flag does not get in (returned, 3:53); Men's does not get in; flag lead change +1.48 flags for Men; deaths Men 0, RACK 1; boosts Men 1, RACK 0; Men's chance of winning 67% to 98% (+30.7).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s -2.1 (120 cases); a runner out by 15 s -4.5 (99 cases); holding off (no runner out at 15 s) -7.7 (120 cases): no clear difference (2.4 win points, -1.2 to +5.9) between the two best answers. Men had started a double run: no clear difference either way.
+
+  In this game, at the first look: no clear difference either way 1
+
+
+=== Men v hold, Isle of Meditation, 2026-11-01, 21:13 long: https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map
+
+2:07  hold's Earth Ele sets off for a flag (single run). Men holds the stand, boost in 10 s. Men's next flag is already up: lying in the greater stand area since 1:40.
+    The spot: main fight Men 5 v hold 5 (even); Men's main team at hold's door, hold's in hold's pit; morale Men no death penalty or boost, hold no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Men ahead by 1.8 flags; base res in 113 s; Men's chance of winning 97% (89% at 0:00).
+    The answer: Men sends nobody in the next three minutes.
+    What followed, 180 s on: hold's flag does not get in (returned, 3:09); flag lead change -0.51 flags for Men; deaths Men 0, hold 0; boosts Men 2, hold 0; Men's chance of winning 97% to 97% (+0.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +5.9 (120 cases); holding off (no runner out at 15 s) -2.9 (120 cases): the data favours a runner out by 15 s by 8.8 win points (+5.5 to +12.2) over the next best. Men held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) -4.4 (120 cases); a runner out by 30 s -7.2 (120 cases): no clear difference (2.7 win points, -0.5 to +6.0) between the two answers. Men held off: no clear difference either way.
+
+3:54  hold's Earth Ele sets off for a flag (single run). Men holds the stand, boost in 23 s. Men's next flag is already up: lying in the greater stand area since 3:15.
+    The spot: main fight Men 6 v hold 5 (Men up by 1); Men's main team at hold's door, hold's in hold's pit; morale Men +80, hold no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Men ahead by 1.7 flags; base res in 6 s; Men's chance of winning 98% (89% at 0:00).
+    The answer: Men sends its Ritualist 1 144 s later.
+    What followed, 180 s on: hold's flag does not get in (returned, 5:36); Men's still out at the end of the 180 s (in later, at 8:06); flag lead change -0.05 flags for Men; deaths Men 2, hold 0; boosts Men 2, hold 0; Men's chance of winning 98% to 90% (-7.5).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +7.7 (120 cases); holding off (no runner out at 15 s) -0.3 (120 cases): the data favours a runner out by 15 s by 8.0 win points (+4.8 to +11.1) over the next best. Men held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) -1.8 (120 cases); a runner out by 30 s -3.0 (120 cases): no clear difference (1.2 win points, -1.7 to +4.1) between the two answers. Men held off: no clear difference either way.
+
+6:18  Men's Ritualist 1 sets off for a flag (single run). Men holds the stand, boost in 119 s.
+    The spot: main fight hold 5 v Men 2 (hold up by 3); hold's main team at the stand, Men's in Men's pit; morale hold no death penalty or boost, Men +70 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Men ahead by 1.9 flags; base res in 102 s; hold's chance of winning 9% (11% at 0:00).
+    The answer: hold sends its Earth Ele 17 s later.
+    What followed, 180 s on: Men's flag in at 8:06; hold's in at 7:21; flag lead change +1.75 flags for hold; deaths hold 1, Men 3; boosts hold 0, Men 0; hold's chance of winning 9% to 6% (-3.5).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); a runner out by 15 s +1.2 (120 cases); holding off (no runner out at 15 s) -6.3 (120 cases): no clear difference (1.2 win points, -3.5 to +6.0) between the two best answers. hold held off: 8.8 win points under the best answer (+4.2 to +13.3), against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) -4.9 (120 cases); a runner out by 30 s -6.1 (120 cases): no clear difference (1.2 win points, -1.8 to +4.1) between the two answers. hold had a runner out: no clear difference either way.
+
+10:12  hold's Earth Ele sets off for a flag (single run). Men holds the stand, boost in 115 s.
+    The spot: main fight Men 4 v hold 2 (Men up by 2); Men's main team at the stand, hold's at the stand; morale Men +66, hold -24 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Men ahead by 1.2 flags; base res in 108 s; Men's chance of winning 97% (89% at 0:00).
+    The answer: Men sends its Ritualist 2 5 s later.
+    What followed, 180 s on: hold's flag does not get in (returned, 10:44); Men's does not get in; flag lead change -0.77 flags for Men; deaths Men 0, hold 4; boosts Men 1, hold 0; Men's chance of winning 97% to 97% (-0.2).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +15.7 (120 cases); holding off (no runner out at 15 s) -3.0 (120 cases): the data favours a runner out by 15 s by 18.7 win points (+15.5 to +21.9) over the next best. Men had a runner out: the answer the data favours.
+
+17:25  hold's Earth Ele sets off for a flag (single run). Men holds the stand, boost in 42 s.
+    The spot: main fight Men 3 v hold 6 (hold up by 3); Men's main team in hold's pit, hold's in hold's pit; morale Men +80, hold -99 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 35 s; Men's chance of winning 97% (89% at 0:00).
+    The answer: Men sends its Ranger 8 s later.
+    What followed, 180 s on: hold's flag in at 17:53; Men's in at 19:46; flag lead change +0.94 flags for Men; deaths Men 1, hold 7; boosts Men 0, hold 0; Men's chance of winning 97% to 98% (+0.5).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +5.8 (120 cases); holding off (no runner out at 15 s) -3.9 (120 cases): the data favours a runner out by 15 s by 9.8 win points (+6.8 to +12.7) over the next best. Men had a runner out: the answer the data favours.
+
+17:53  hold's flag goes in while Men's Ranger is still on his way with theirs (he set off at 17:33). Run again, or not?
+    The spot: main fight hold 5 v Men 3 (hold up by 2); hold's main team in hold's pit, Men's in hold's pit; morale hold -99, Men +80 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 0.8 flags; base res in 7 s; hold's chance of winning 3% (11% at 0:00).
+    The answer: hold sends nobody in the next three minutes.
+    What followed, 180 s on: Men's flag in at 19:46; flag lead change -1.21 flags for hold; deaths hold 9, Men 1; boosts hold 0, Men 0; hold's chance of winning 3% to 2% (-0.4).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +4.6 (120 cases); a runner out by 15 s +3.1 (120 cases); a double run started by 15 s -8.9 (120 cases): no clear difference (1.5 win points, -1.9 to +4.9) between the two best answers. hold held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s): an unusual spot (hold at 3% to win); the nearest cases all lie to one side of it, so no reading. hold held off.
+
+  In this game, at the first look: against what the data favours 3; the answer the data favours 2; no clear difference either way 1
+
+
+=== hold v Men, Uncharted Isle, 2026-10-31, 8:58 long: https://gvg.report/report/b870f84e-b838-5f2a-ae83-b1e25499d9ee#map
+
+1:10  hold's Ritualist sets off for a flag (single run). hold holds the stand, boost in 117 s.
+    The spot: main fight Men 5 v hold 4 (Men up by 1); Men's main team at the stand, hold's at the stand; morale Men no death penalty or boost, hold no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 0.4 flags; base res in 50 s; Men's chance of winning 93% (84% at 0:00).
+    The answer: Men sends its Ritualist 1 14 s later.
+    What followed, 180 s on: hold's flag in at 2:20; Men's in at 2:03; flag lead change +1.57 flags for Men; deaths Men 0, hold 1; boosts Men 0, hold 0; Men's chance of winning 93% to 94% (+0.7).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); holding off (no runner out at 15 s) -3.3 (120 cases); a runner out by 15 s -4.5 (120 cases): the data favours a double run started by 15 s by 5.8 win points (+1.2 to +10.4) over the next best. Men had a runner out: 6.9 win points under the best answer (+2.2 to +11.6), against what the data favours.
+
+2:20  hold's flag goes in while Men's Hammer is still on his way with theirs (he set off at 1:38). Run again, or not?
+    The spot: main fight hold 5 v Men 4 (hold up by 1); hold's main team at the stand, Men's at the stand; morale hold no death penalty or boost, Men no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 100 s; hold's chance of winning 6% (16% at 0:00).
+    The answer: hold sends its Hammer 6 s later.
+    What followed, 180 s on: Men's flag in at 2:36; hold's does not get in; flag lead change -0.42 flags for hold; deaths hold 1, Men 1; boosts hold 0, Men 1; hold's chance of winning 6% to 7% (+1.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +7.4 (98 cases); a double run started by 15 s +5.8 (120 cases); holding off (no runner out at 15 s) -4.4 (120 cases): no clear difference (1.5 win points, -2.0 to +5.1) between the two best answers. hold had a runner out: no clear difference either way.
+
+2:26  hold's Hammer sets off for a flag (single run). hold holds the stand (Men caps 10 s later), boost in 115 s (lost to Men's cap).
+    The spot: main fight Men 4 v hold 5 (hold up by 1); Men's main team at the stand, hold's at the stand; morale Men no death penalty or boost, hold no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 94 s; Men's chance of winning 93% (84% at 0:00).
+    The answer: Men sends nobody in the next three minutes.
+    What followed, 180 s on: hold's flag does not get in (returned, 3:11); flag lead change +0.92 flags for Men; deaths Men 1, hold 2; boosts Men 1, hold 0; Men's chance of winning 93% to 91% (-1.4).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); holding off (no runner out at 15 s) +0.3 (120 cases); a runner out by 15 s -3.8 (120 cases): no clear difference (2.1 win points, -2.5 to +6.7) between the two best answers. Men held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +0.6 (120 cases); a runner out by 30 s -0.9 (120 cases): no clear difference (1.6 win points, -1.5 to +4.6) between the two answers. Men held off: no clear difference either way.
+
+5:15  hold's Hammer sets off for a flag (single run). Men holds the stand, boost in 82 s.
+    The spot: main fight Men 3 v hold 4 (hold up by 1); Men's main team at the stand, hold's at hold's door; morale Men +65, hold -13 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Men ahead by 1.4 flags; base res in 45 s; Men's chance of winning 88% (84% at 0:00).
+    The answer: Men sends its Ritualist 1 32 s later.
+    What followed, 180 s on: hold's flag in at 6:05; Men's in at 6:21; flag lead change -0.42 flags for Men; deaths Men 0, hold 2; boosts Men 0, hold 0; Men's chance of winning 88% to 90% (+2.1).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +0.5 (120 cases); a runner out by 15 s -2.6 (120 cases): no clear difference (3.1 win points, -0.1 to +6.4) between the two answers. Men held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +4.7 (120 cases); holding off (no runner out at 30 s) +0.3 (120 cases): the data favours a runner out by 30 s by 4.3 win points (+0.9 to +7.8) over the next best. Men held off: against what the data favours.
+
+6:05  hold's flag goes in while Men's Ritualist 1 is still on his way with theirs (he set off at 5:47). Run again, or not?
+    The spot: main fight hold 5 v Men 7 (Men up by 2); hold's main team at hold's door, Men's at the stand; morale hold -43, Men +69 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 115 s; hold's chance of winning 12% (16% at 0:00).
+    The answer: hold sends nobody in the next three minutes.
+    What followed, 180 s on: Men's flag in at 6:21; flag lead change -0.21 flags for hold; deaths hold 5, Men 0; boosts hold 0, Men 1; hold's chance of winning 12% to 0% (-12.3).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s -0.9 (120 cases); a double run started by 15 s -1.1 (120 cases); holding off (no runner out at 15 s) -2.9 (120 cases): no clear difference (0.3 win points, -3.1 to +3.6) between the two best answers. hold held off: 2.0 win points under the best answer (-1.5 to +5.6), no clear difference either way.
+    No second look at 30 s: Men's run was over by then (its flag in at 6:21).
+
+  In this game, at the first look: no clear difference either way 4; against what the data favours 1
+
+
+=== HC v hdm, Isle of Jade, 2026-10-25, 17:16 long: https://gvg.report/report/af831111-a724-5a33-ad1d-e01bebeaac6e#map
+
+8:01  HC's Monk 4 (WoC) sets off for a flag (single run). hdm holds the stand, boost in 16 s.
+    The spot: main fight hdm 7 v HC 8 (HC up by 1); hdm's main team in HC's pit, HC's at HC's door; morale hdm -15, HC -28 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hdm ahead by 0.9 flags; base res in 119 s; hdm's chance of winning 33% (36% at 0:00).
+    The answer: hdm sends its Water Ele 3 s later.
+    What followed, 180 s on: HC's flag in at 8:42; hdm's in at 9:21; flag lead change -0.78 flags for hdm; deaths hdm 0, HC 8; boosts hdm 1, HC 0; hdm's chance of winning 33% to 61% (+27.7).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +12.2 (120 cases); holding off (no runner out at 15 s) -2.4 (120 cases): the data favours a runner out by 15 s by 14.6 win points (+10.7 to +18.5) over the next best. hdm had a runner out: the answer the data favours.
+
+10:04  HC's Monk 4 (WoC) sets off for a flag (single run). hdm holds the stand, boost in 78 s.
+    The spot: main fight hdm 8 v HC 8 (even); hdm's main team in HC's pit, HC's at HC's door; morale hdm +70, HC -133 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hdm ahead by 0.5 flags; base res in 116 s; hdm's chance of winning 63% (36% at 0:00).
+    The answer: hdm sends its Water Ele 102 s later.
+    What followed, 180 s on: HC's flag in at 11:13; hdm's in at 12:43; flag lead change +0.50 flags for hdm; deaths hdm 0, HC 4; boosts hdm 0, HC 0; hdm's chance of winning 63% to 76% (+13.5).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +10.5 (120 cases); holding off (no runner out at 15 s) -2.0 (120 cases): the data favours a runner out by 15 s by 12.4 win points (+8.8 to +16.1) over the next best. hdm held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +3.8 (120 cases); holding off (no runner out at 30 s) -1.6 (120 cases): the data favours a runner out by 30 s by 5.3 win points (+1.6 to +9.1) over the next best. hdm held off: against what the data favours.
+
+11:46  hdm's Water Ele sets off for a flag (single run). HC holds the stand, boost in 88 s.
+    The spot: main fight HC 8 v hdm 8 (even); HC's main team at the stand, hdm's at the stand; morale HC -133, hdm +70 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.0 flags; base res in 14 s; HC's chance of winning 57% (64% at 0:00).
+    The answer: HC sends a runner 93 s later.
+    What followed, 180 s on: hdm's flag in at 12:43; HC's in at 14:44; flag lead change -0.91 flags for HC; deaths HC 6, hdm 0; boosts HC 0, hdm 1; HC's chance of winning 57% to 12% (-44.6).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +0.0 (120 cases); a runner out by 15 s -0.4 (120 cases): no clear difference (0.4 win points, -3.5 to +4.4) between the two answers. HC held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +0.8 (120 cases); a runner out by 30 s -8.7 (120 cases): the data favours holding off (no runner out at 30 s) by 9.5 win points (+5.7 to +13.3) over the next best. HC held off: the answer the data favours.
+
+12:57  hdm's Water Ele sets off for a flag (single run). hdm holds the stand, boost in 106 s.
+    The spot: main fight HC 8 v hdm 7 (HC up by 1); HC's main team at hdm's footmen, hdm's at hdm's footmen; morale HC -163, hdm +70 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hdm ahead by 1.0 flags; base res in 63 s; HC's chance of winning 20% (64% at 0:00).
+    The answer: HC sends its Monk 4 (WoC) 22 s later.
+    What followed, 180 s on: hdm's flag in at 14:54; HC's in at 14:44; flag lead change +0.02 flags for HC; deaths HC 7, hdm 0; boosts HC 0, hdm 1; HC's chance of winning 20% to 9% (-10.6).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +4.1 (120 cases); a double run started by 15 s +2.4 (41 cases); holding off (no runner out at 15 s) -2.0 (120 cases): no clear difference (1.6 win points, -3.1 to +6.3) between the two best answers. HC held off: 6.1 win points under the best answer (+2.8 to +9.3), against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) -0.9 (120 cases); a runner out by 30 s -5.0 (120 cases): the data favours holding off (no runner out at 30 s) by 4.2 win points (+1.4 to +6.9) over the next best. HC had a runner out: against what the data favours.
+
+16:05  HC's Paragon 1 sets off for a flag (single run). hdm holds the stand, boost in 50 s.
+    The spot: main fight hdm 8 v HC 6 (hdm up by 2); hdm's main team at the stand, HC's at the stand; morale hdm +80, HC -255 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hdm ahead by 0.5 flags; base res in 115 s; hdm's chance of winning 96% (36% at 0:00).
+    The answer: hdm sends nobody in the next three minutes.
+    What followed, 180 s on: HC's flag does not get in (not capped, 16:24); flag lead change not read; deaths hdm 0, HC 5; boosts hdm 1, HC 0; hdm's chance of winning 96% to 100% (+4.3).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +7.6 (120 cases); holding off (no runner out at 15 s) -0.1 (120 cases): the data favours a runner out by 15 s by 7.7 win points (+4.5 to +11.0) over the next best. hdm held off: against what the data favours.
+    No second look at 30 s: HC's run was over by then (not capped, 16:24).
+
+  In this game, at the first look: against what the data favours 3; the answer the data favours 1; no clear difference either way 1
+
+
+=== RACK v hdm, Isle of Meditation, 2026-10-17, 8:17 long: https://gvg.report/report/d06ef3c7-521d-5de4-a453-5fdb82c7c467#map
+
+
+=== hold v RACK, Imperial Isle, 2026-11-01, 25:16 long: https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map
+
+2:16  hold's flag goes in while RACK's Water Ele is still on his way with theirs (he set off at 0:02). Run again, or not?
+    The spot: main fight hold 8 v RACK 8 (even); hold's main team at the stand, RACK's at the stand; morale hold -15, RACK no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 104 s; hold's chance of winning 13% (17% at 0:00).
+    The answer: hold sends its Earth Ele 1 s later.
+    What followed, 180 s on: RACK's flag in at 2:50; hold's in at 3:04; flag lead change +0.15 flags for hold; deaths hold 0, RACK 0; boosts hold 0, RACK 0; hold's chance of winning 13% to 14% (+1.3).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +4.7 (120 cases); holding off (no runner out at 15 s) +1.4 (120 cases); a runner out by 15 s -0.1 (120 cases): the data favours a double run started by 15 s by 3.3 win points (+0.1 to +6.5) over the next best. hold had a runner out: 4.9 win points under the best answer (+1.5 to +8.2), against what the data favours.
+
+3:56  RACK's Air Ele 2 sets off for a flag (single run). hold holds the stand, boost in 114 s.
+    The spot: main fight hold 7 v RACK 8 (RACK up by 1); hold's main team at the stand, RACK's at the stand; morale hold -15, RACK no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 1.0 flags; base res in 4 s; hold's chance of winning 17% (17% at 0:00).
+    The answer: hold sends its Earth Ele 2 s later.
+    What followed, 180 s on: RACK's flag in at 4:56; hold's in at 5:03; flag lead change +0.22 flags for hold; deaths hold 1, RACK 0; boosts hold 0, RACK 0; hold's chance of winning 17% to 13% (-3.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +6.0 (120 cases); holding off (no runner out at 15 s) +4.0 (120 cases): no clear difference (2.1 win points, -1.5 to +5.6) between the two answers. hold had a runner out: no clear difference either way.
+
+4:40  RACK's flag is 16 s from going in (at 4:56) and hold's Earth Ele is still on his way with theirs (he set off at 3:58). Run again, or not? RACK sends its Air Ele 2 back for its next flag now, before its own is in: a double run. hold holds the stand, boost in 70 s.
+    The spot: main fight RACK 8 v hold 5 (RACK up by 3); RACK's main team at the stand, hold's at the stand; morale RACK no death penalty or boost, hold -15 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 1.1 flags; base res in 80 s; RACK's chance of winning 82% (83% at 0:00).
+    The answer: RACK runs again, its second runner gone before its flag was in (a double run).
+    What followed, 180 s on: hold's flag in at 5:03; RACK's in at 5:30; flag lead change +0.47 flags for RACK; deaths RACK 0, hold 1; boosts RACK 0, hold 0; RACK's chance of winning 82% to 85% (+3.1).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +3.7 (120 cases); a double run started by 15 s +2.1 (120 cases); a runner out by 15 s -15.7 (120 cases): no clear difference (1.7 win points, -1.6 to +4.9) between the two best answers. RACK had started a double run: no clear difference either way.
+
+5:21  hold's Earth Ele sets off for a flag (single run). hold holds the stand (RACK caps 9 s later), boost in 103 s (lost to RACK's cap).
+    The spot: main fight RACK 7 v hold 5 (RACK up by 2); RACK's main team at the stand, hold's at the stand; morale RACK no death penalty or boost, hold -15 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 39 s; RACK's chance of winning 89% (83% at 0:00).
+    The answer: RACK sends a runner 85 s later.
+    What followed, 180 s on: hold's flag in at 6:24; RACK's in at 7:43; flag lead change +0.12 flags for RACK; deaths RACK 0, hold 1; boosts RACK 0, hold 0; RACK's chance of winning 89% to 87% (-1.7).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); holding off (no runner out at 15 s) -2.9 (120 cases); a runner out by 15 s -3.9 (120 cases): the data favours a double run started by 15 s by 5.3 win points (+0.7 to +9.9) over the next best. RACK held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s -1.1 (120 cases); holding off (no runner out at 30 s) -2.7 (120 cases): no clear difference (1.7 win points, -1.2 to +4.5) between the two answers. RACK held off: no clear difference either way.
+
+6:37  hold's Earth Ele sets off for a flag (single run). hold holds the stand, boost in 108 s.
+    The spot: main fight RACK 8 v hold 7 (RACK up by 1); RACK's main team at the stand, hold's at the stand; morale RACK no death penalty or boost, hold -30 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 1.0 flags; base res in 83 s; RACK's chance of winning 81% (83% at 0:00).
+    The answer: RACK sends its Air Ele 2 9 s later.
+    What followed, 180 s on: hold's flag in at 7:58; RACK's in at 7:43; flag lead change +0.00 flags for RACK; deaths RACK 0, hold 1; boosts RACK 0, hold 0; RACK's chance of winning 81% to 83% (+1.6).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); a runner out by 15 s -2.4 (120 cases); holding off (no runner out at 15 s) -2.8 (120 cases): the data favours a double run started by 15 s by 4.8 win points (+0.2 to +9.4) over the next best. RACK had a runner out: against what the data favours.
+
+8:20  hold's Earth Ele sets off for a flag (single run). hold holds the stand (RACK caps 3 s later), boost in 99 s (lost to RACK's cap).
+    The spot: main fight RACK 8 v hold 6 (RACK up by 2); RACK's main team at the stand, hold's at the stand; morale RACK no death penalty or boost, hold -30 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 100 s; RACK's chance of winning 87% (83% at 0:00).
+    The answer: RACK sends a runner 89 s later.
+    What followed, 180 s on: hold's flag in at 9:27; RACK's in at 10:48; flag lead change -0.86 flags for RACK; deaths RACK 0, hold 1; boosts RACK 0, hold 0; RACK's chance of winning 87% to 66% (-21.7).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); a runner out by 15 s -0.4 (120 cases); holding off (no runner out at 15 s) -3.4 (120 cases): no clear difference (2.9 win points, -1.8 to +7.5) between the two best answers. RACK held off: 5.8 win points under the best answer (+1.4 to +10.3), against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +1.4 (120 cases); holding off (no runner out at 30 s) -4.7 (120 cases): the data favours a runner out by 30 s by 6.2 win points (+3.2 to +9.2) over the next best. RACK held off: against what the data favours.
+
+9:28  hold's Earth Ele sets off for a flag (single run). hold holds the stand, boost in 119 s.
+    The spot: main fight RACK 6 v hold 4 (RACK up by 2); RACK's main team at RACK's door, hold's at the stand; morale RACK no death penalty or boost, hold -45 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 1.0 flags; base res in 32 s; RACK's chance of winning 87% (83% at 0:00).
+    The answer: RACK sends its Air Ele 2 21 s later.
+    What followed, 180 s on: hold's flag in at 10:51; RACK's in at 10:48; flag lead change +0.00 flags for RACK; deaths RACK 0, hold 1; boosts RACK 0, hold 0; RACK's chance of winning 87% to 83% (-4.3).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); a runner out by 15 s -2.7 (120 cases); holding off (no runner out at 15 s) -4.3 (120 cases): the data favours a double run started by 15 s by 5.2 win points (+0.5 to +9.8) over the next best. RACK held off: 6.7 win points under the best answer (+2.2 to +11.2), against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s -1.7 (120 cases); holding off (no runner out at 30 s) -4.9 (120 cases): the data favours a runner out by 30 s by 3.2 win points (+0.1 to +6.2) over the next best. RACK had a runner out: the answer the data favours.
+
+11:00  RACK's Air Ele 2 sets off for a flag (single run). hold holds the stand, boost in 112 s.
+    The spot: main fight hold 3 v RACK 6 (RACK up by 3); hold's main team at the stand, RACK's at RACK's footmen; morale hold -45, RACK no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 1.1 flags; base res in 60 s; hold's chance of winning 33% (17% at 0:00).
+    The answer: hold sends its Earth Ele 5 s later.
+    What followed, 180 s on: RACK's flag in at 11:52; hold's in at 11:55; flag lead change -2.08 flags for hold; deaths hold 1, RACK 0; boosts hold 0, RACK 0; hold's chance of winning 33% to 14% (-19.4).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) -0.2 (120 cases); a runner out by 15 s -1.3 (120 cases): no clear difference (1.1 win points, -3.0 to +5.1) between the two answers. hold had a runner out: no clear difference either way.
+
+12:29  RACK's Air Ele 2 sets off for a flag (single run). hold holds the stand, boost in 86 s.
+    The spot: main fight hold 7 v RACK 8 (RACK up by 1); hold's main team at RACK's footmen, RACK's at RACK's footmen; morale hold -60, RACK no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); hold ahead by 1.0 flags; base res in 91 s; hold's chance of winning 17% (17% at 0:00).
+    The answer: hold sends its Earth Ele 48 s later.
+    What followed, 180 s on: RACK's flag in at 13:38; hold's in at 14:33; flag lead change -2.00 flags for hold; deaths hold 3, RACK 0; boosts hold 0, RACK 0; hold's chance of winning 17% to 15% (-2.1).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +6.5 (120 cases); a runner out by 15 s +2.9 (120 cases): no clear difference (3.6 win points, -0.5 to +7.7) between the two answers. hold held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +5.2 (120 cases); a runner out by 30 s -1.0 (120 cases): the data favours holding off (no runner out at 30 s) by 6.2 win points (+2.4 to +9.9) over the next best. hold held off: the answer the data favours.
+
+15:25  hold's Water Ele sets off for a flag (single run). RACK holds the stand, boost in 68 s.
+    The spot: main fight RACK 7 v hold 4 (RACK up by 3); RACK's main team at the stand, hold's at the stand; morale RACK no death penalty or boost, hold -90 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); RACK ahead by 1.0 flags; base res in 35 s; RACK's chance of winning 85% (83% at 0:00).
+    The answer: RACK sends its Air Ele 2 12 s later.
+    What followed, 180 s on: hold's flag does not get in (returned, 16:16); RACK's does not get in; flag lead change +0.54 flags for RACK; deaths RACK 0, hold 2; boosts RACK 1, hold 0; RACK's chance of winning 85% to 80% (-4.5).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +1.3 (120 cases); a runner out by 15 s -6.3 (120 cases): the data favours holding off (no runner out at 15 s) by 7.6 win points (+4.1 to +11.0) over the next best. RACK had a runner out: against what the data favours.
+
+16:43  RACK's Air Ele 2 sets off for a flag (single run). RACK holds the stand, boost in 110 s.
+    The spot: main fight hold 5 v RACK 7 (RACK up by 2); hold's main team at hold's footmen, RACK's at hold's footmen; morale hold -120, RACK +80 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); RACK ahead by 1.9 flags; base res in 77 s; hold's chance of winning 9% (17% at 0:00).
+    The answer: hold sends its Air Ele 151 s later.
+    What followed, 180 s on: RACK's flag still out at the end of the 180 s (it does not get in: returned, 21:29); hold's does not get in; flag lead change +1.08 flags for hold; deaths hold 0, RACK 0; boosts hold 0, RACK 1; hold's chance of winning 9% to 21% (+11.9).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a double run started by 15 s +2.4 (41 cases); holding off (no runner out at 15 s) -0.6 (120 cases); a runner out by 15 s -3.5 (120 cases): no clear difference (3.1 win points, -1.4 to +7.5) between the two best answers. hold held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +2.4 (120 cases); a runner out by 30 s -3.8 (120 cases): the data favours holding off (no runner out at 30 s) by 6.3 win points (+3.6 to +8.9) over the next best. hold held off: the answer the data favours.
+
+  In this game, at the first look: against what the data favours 6; no clear difference either way 5
+
+
+=== HC v cope, Nomad's Isle, 2026-11-03, 7:22 long: https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map
+
+0:30  HC's first flag goes in, over cope's (in since 0:26), while cope's Mes/A is still on his way with theirs (he set off at 0:08). Run again, or not?
+    The spot: main fight HC 5 v cope 6 (cope up by 1); HC's main team at the stand, cope's at the stand; morale HC no death penalty or boost, cope no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.0 flags; base res in 90 s; HC's chance of winning 76% (79% at 0:00).
+    The answer: HC sends nobody in the next three minutes.
+    What followed, 180 s on: cope's flag in at 1:21; flag lead change -0.42 flags for HC; deaths HC 1, cope 1; boosts HC 0, cope 0; HC's chance of winning 76% to 97% (+20.5).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) +1.4 (120 cases); a double run started by 15 s -2.9 (120 cases); a runner out by 15 s -4.0 (99 cases): the data favours holding off (no runner out at 15 s) by 4.3 win points (+1.0 to +7.6) over the next best. HC held off: the answer the data favours.
+    Second look, 30 s in (nobody sent by 15 s): too few to compare the answers.
+
+2:33  cope's Hammer A sets off for a flag (single run). HC holds the stand, boost in 69 s.
+    The spot: main fight HC 2 v cope 5 (cope up by 3); HC's main team at HC's door, cope's at cope's door; morale HC no death penalty or boost, cope -15 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.6 flags; base res in 87 s; HC's chance of winning 96% (79% at 0:00).
+    The answer: HC sends nobody in the next three minutes.
+    What followed, 180 s on: cope's flag does not get in (returned, 3:05); flag lead change -0.60 flags for HC; deaths HC 1, cope 3; boosts HC 1, cope 0; HC's chance of winning 96% to 99% (+3.2).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 15 s) -1.6 (120 cases); a runner out by 15 s -8.5 (120 cases): the data favours holding off (no runner out at 15 s) by 6.9 win points (+2.9 to +10.9) over the next best. HC held off: the answer the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +2.1 (120 cases); holding off (no runner out at 30 s) -1.5 (120 cases): the data favours a runner out by 30 s by 3.6 win points (+0.1 to +7.1) over the next best. HC held off: against what the data favours.
+
+3:23  cope's Hammer A sets off for a flag (single run). HC holds the stand, boost in 19 s.
+    The spot: main fight HC 7 v cope 5 (HC up by 2); HC's main team at the stand, cope's at cope's door; morale HC -15, cope -13 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); HC ahead by 1.0 flags; base res in 37 s; HC's chance of winning 98% (79% at 0:00).
+    The answer: HC sends nobody in the next three minutes.
+    What followed, 180 s on: cope's flag does not get in (returned, 3:52); flag lead change -0.51 flags for HC; deaths HC 0, cope 5; boosts HC 2, cope 0; HC's chance of winning 98% to 99% (+1.4).
+    Similar spots: an unusual spot (HC at 98% to win); the nearest cases all lie to one side of it, so no reading. HC held off.
+    No second look at 30 s: cope's run was over by then (returned, 3:52).
+
+  In this game, at the first look: the answer the data favours 2; an unusual spot, no reading 1
+
+
+=== 옷옷옷옷 v hdm, Isle of Jade, 2026-10-02, 13:49 long: https://gvg.report/report/53175808-daeb-5e11-a57e-f5b96124d398#map
+
+7:24  hdm's Fire Ele sets off for a flag (single run). 옷옷옷옷 holds the stand, boost in 59 s.
+    The spot: main fight 옷옷옷옷 7 v hdm 8 (hdm up by 1); 옷옷옷옷's main team in hdm's pit, hdm's at hdm's door; morale 옷옷옷옷 -41, hdm -10 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 36 s; 옷옷옷옷's chance of winning 14% (55% at 0:00).
+    The answer: 옷옷옷옷 sends nobody in the next three minutes.
+    What followed, 180 s on: hdm's flag in at 8:05; flag lead change +0.03 flags for 옷옷옷옷; deaths 옷옷옷옷 10, hdm 0; boosts 옷옷옷옷 0, hdm 1; 옷옷옷옷's chance of winning 14% to 6% (-7.5).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +5.8 (120 cases); holding off (no runner out at 15 s) +3.6 (120 cases): no clear difference (2.2 win points, -1.7 to +6.1) between the two answers. 옷옷옷옷 held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +3.4 (120 cases); a runner out by 30 s -0.7 (120 cases): the data favours holding off (no runner out at 30 s) by 4.1 win points (+0.3 to +8.0) over the next best. 옷옷옷옷 held off: the answer the data favours.
+
+11:32  옷옷옷옷's Necromancer sets off for a flag (single run). hdm holds the stand, boost in 34 s.
+    The spot: main fight hdm 8 v 옷옷옷옷 6 (hdm up by 2); hdm's main team at 옷옷옷옷's door, 옷옷옷옷's at 옷옷옷옷's door; morale hdm +80, 옷옷옷옷 -214 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 28 s; hdm's chance of winning 95% (45% at 0:00).
+    The answer: hdm sends its Air Ele 3 22 s later.
+    What followed, 180 s on: 옷옷옷옷's flag in at 12:07; hdm's in at 13:32; flag lead change +0.94 flags for hdm; deaths hdm 0, 옷옷옷옷 7; boosts hdm 1, 옷옷옷옷 0; hdm's chance of winning 95% to 100% (+5.4).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +2.7 (120 cases); holding off (no runner out at 15 s) +1.2 (120 cases): no clear difference (1.5 win points, -1.4 to +4.4) between the two answers. hdm held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +1.8 (120 cases); a runner out by 30 s +0.1 (120 cases): no clear difference (1.7 win points, -1.0 to +4.4) between the two answers. hdm had a runner out: no clear difference either way.
+
+  In this game, at the first look: no clear difference either way 2
+
+
+=== Dz v Team, Druid's Isle, 2026-09-09, 9:01 long: https://gvg.report/report/15a20f7a-0112-519a-a5f9-797a6822bf1b#map
+
+2:09  Team's Mes/A sets off for a flag (single run). Dz holds the stand, boost in 89 s.
+    The spot: main fight Dz 7 v Team 6 (Dz up by 1); Dz's main team at the stand, Team's at Team's door; morale Dz no death penalty or boost, Team -105 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Dz ahead by 1.0 flags; base res in 111 s; Dz's chance of winning 99% (72% at 0:00).
+    The answer: Dz sends its Mesmer 58 s later.
+    What followed, 180 s on: Team's flag in at 3:06; Dz's in at 4:01; flag lead change -2.75 flags for Dz; deaths Dz 1, Team 3; boosts Dz 0, Team 0; Dz's chance of winning 99% to 98% (-0.8).
+    Similar spots: an unusual spot (Dz at 99% to win); the nearest cases all lie to one side of it, so no reading. Dz held off.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 30 s +3.3 (120 cases); holding off (no runner out at 30 s) +0.1 (120 cases): the data favours a runner out by 30 s by 3.2 win points (+0.1 to +6.3) over the next best. Dz held off: against what the data favours.
+
+3:07  Dz's Mesmer sets off for a flag (single run). Team holds the stand, boost in 119 s.
+    The spot: main fight Team 3 v Dz 2 (Team up by 1); Team's main team at the stand, Dz's at the stand; morale Team -105, Dz no death penalty or boost (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Team ahead by 0.8 flags; base res in 53 s; Team's chance of winning 1% (28% at 0:00).
+    The answer: Team sends its 7 Monk 58 s later.
+    What followed, 180 s on: Dz's flag in at 4:01; Team's in at 4:41; flag lead change +1.30 flags for Team; deaths Team 3, Dz 1; boosts Team 0, Dz 0; Team's chance of winning 1% to 2% (+1.3).
+    Similar spots: an unusual spot (Team at 1% to win); the nearest cases all lie to one side of it, so no reading. Team held off.
+    Second look, 30 s in (nobody sent by 15 s): an unusual spot (Team at 1% to win); the nearest cases all lie to one side of it, so no reading. Team held off.
+
+4:05  Team's 7 Monk sets off for a flag (single run). Dz holds the stand, boost in 116 s.
+    The spot: main fight Dz 6 v Team 3 (Dz up by 3); Dz's main team at the stand, Team's at the stand; morale Dz no death penalty or boost, Team -120 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Dz ahead by 0.5 flags; base res in 115 s; Dz's chance of winning 99% (72% at 0:00).
+    The answer: Dz sends a runner 50 s later.
+    What followed, 180 s on: Team's flag in at 4:41; Dz's does not get in; flag lead change -1.31 flags for Dz; deaths Dz 1, Team 4; boosts Dz 0, Team 0; Dz's chance of winning 99% to 99% (+0.2).
+    Similar spots: an unusual spot (Dz at 99% to win); the nearest cases all lie to one side of it, so no reading. Dz held off.
+    Second look, 30 s in (nobody sent by 15 s): an unusual spot (Dz at 99% to win); the nearest cases all lie to one side of it, so no reading. Dz held off.
+
+4:37  Team's Ritualist sets off for a flag (double run). Dz holds the stand (Team caps 4 s later), boost in 84 s (lost to Team's cap).
+    The spot: main fight Dz 8 v Team 4 (Dz up by 4); Dz's main team at the stand, Team's at the stand; morale Dz no death penalty or boost, Team -135 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 83 s; Dz's chance of winning 99% (72% at 0:00).
+    The answer: Dz sends its 8 Monk 18 s later.
+    What followed, 180 s on: Team's flag in at 6:19; Dz's does not get in; flag lead change -0.48 flags for Dz; deaths Dz 1, Team 5; boosts Dz 0, Team 0; Dz's chance of winning 99% to 99% (+0.1).
+    Similar spots: an unusual spot (Dz at 99% to win); the nearest cases all lie to one side of it, so no reading. Dz held off.
+    Second look, 30 s in (nobody sent by 15 s): an unusual spot (Dz at 99% to win); the nearest cases all lie to one side of it, so no reading. Dz had a runner out.
+
+  In this game, at the first look: an unusual spot, no reading 4
+
+
+=== Men v NwAy, Corrupted Isle, 2026-09-19, 15:59 long: https://gvg.report/report/c19f13e3-7c93-5ea8-ae4c-16f2d75104da#map
+
+8:18  NwAy's Hammer sets off for a flag (single run). Men holds the stand, boost in 8 s.
+    The spot: main fight Men 7 v NwAy 7 (even); Men's main team at NwAy's footmen, NwAy's at NwAy's footmen; morale Men +80, NwAy -60 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); flags level; base res in 102 s; Men's chance of winning 30% (55% at 0:00).
+    The answer: Men sends nobody in the next three minutes.
+    What followed, 180 s on: NwAy's flag in at 8:42; flag lead change -0.74 flags for Men; deaths Men 2, NwAy 5; boosts Men 1, NwAy 1; Men's chance of winning 30% to 4% (-26.3).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +14.5 (120 cases); holding off (no runner out at 15 s) +0.9 (120 cases): the data favours a runner out by 15 s by 13.6 win points (+10.0 to +17.2) over the next best. Men held off: against what the data favours.
+    No second look at 30 s: NwAy's run was over by then (its flag in at 8:42).
+
+12:10  Men's Mes/A sets off for a flag (single run). NwAy holds the stand, boost in 33 s.
+    The spot: main fight NwAy 3 v Men 6 (Men up by 3); NwAy's main team at the stand, Men's at Men's door; morale NwAy -35, Men +54 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); NwAy ahead by 1.0 flags; base res in 110 s; NwAy's chance of winning 76% (45% at 0:00).
+    The answer: NwAy sends its Hammer 79 s later.
+    What followed, 180 s on: Men's flag in at 12:43; NwAy's in at 14:04; flag lead change -0.51 flags for NwAy; deaths NwAy 5, Men 0; boosts NwAy 1, Men 0; NwAy's chance of winning 76% to 82% (+5.2).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s -0.9 (120 cases); holding off (no runner out at 15 s) -7.2 (120 cases): the data favours a runner out by 15 s by 6.3 win points (+2.5 to +10.1) over the next best. NwAy held off: against what the data favours.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) -7.5 (120 cases); a runner out by 30 s -10.0 (120 cases): no clear difference (2.4 win points, -0.9 to +5.8) between the two answers. NwAy held off: no clear difference either way.
+
+13:29  NwAy's Hammer sets off for a flag (single run). Men holds the stand, boost in 75 s.
+    The spot: main fight Men 6 v NwAy 5 (Men up by 1); Men's main team in NwAy's pit, NwAy's in NwAy's pit; morale Men +54, NwAy +15 (the eight summed, as the game records it: a death is -15, a boost +10, a death by one's own Death Pact Signet nothing); Men ahead by 0.7 flags; base res in 31 s; Men's chance of winning 25% (55% at 0:00).
+    The answer: Men sends nobody in the next three minutes.
+    What followed, 180 s on: NwAy's flag in at 14:04; flag lead change -1.10 flags for Men; deaths Men 0, NwAy 6; boosts Men 0, NwAy 0; Men's chance of winning 25% to 100% (+75.2).
+    Similar spots, 180 s on, from the same position, the change in win chance (points) with each answer: a runner out by 15 s +6.1 (120 cases); holding off (no runner out at 15 s) +2.9 (120 cases): no clear difference (3.2 win points, -0.2 to +6.6) between the two answers. Men held off: no clear difference either way.
+    Second look, 30 s in (nobody sent by 15 s), 180 s on, from the same position, the change in win chance (points) with each answer: holding off (no runner out at 30 s) +2.8 (120 cases); a runner out by 30 s -7.9 (120 cases): the data favours holding off (no runner out at 30 s) by 10.8 win points (+7.5 to +14.1) over the next best. Men held off: the answer the data favours.
+
+  In this game, at the first look: against what the data favours 2; no clear difference either way 1
+
+All 13 games, 61 decisions at the first look: no clear difference either way 24; against what the data favours 21; the answer the data favours 11; an unusual spot, no reading 5
+Priced by: the win model 7,861 of 7,861 positions.

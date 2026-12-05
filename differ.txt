@@ -1,0 +1,13 @@
+The digest of the plays differs from HEAD: the plays themselves moved (a change to the readings), so the report files below differ in substance too.
+The report files against HEAD: 10 differ.
+  data/model/account_cases.json: 17,474 values; 123 fractions differ beyond the sixth digit only (largest 1.0e-13 of the value); nothing else
+  data/model/attempts_cases.json: 688 values; 194 fractions differ beyond the sixth digit only (largest 3.4e-08 of the value); nothing else
+  data/model/flag_cases.json: 2,923 values; 547 fractions differ beyond the sixth digit only (largest 4.0e-11 of the value); nothing else
+  data/model/flag_ladder.json: 865 values; 3 fractions differ beyond the sixth digit only (largest 6.7e-16 of the value); nothing else
+  data/model/main_fight_cases.json: 848 values; 121 fractions differ beyond the sixth digit only (largest 1.1e-12 of the value); nothing else
+  data/model/numbers_cases.json: 520 values; 76 fractions differ beyond the sixth digit only (largest 4.7e-14 of the value); nothing else
+  data/model/opening_cases.json: 1,599 values; 84 fractions differ beyond the sixth digit only (largest 1.3e-13 of the value); nothing else
+  data/model/positions_cases.json: 17 values; 3 fractions differ beyond the sixth digit only (largest 2.8e-12 of the value); nothing else
+  data/model/res_cases.json: 9,901 values; 38 fractions differ beyond the sixth digit only (largest 2.0e-13 of the value); nothing else
+  data/model/split_cases.json: 2,464 values; 707 fractions differ beyond the sixth digit only (largest 6.5e-13 of the value); nothing else
+In sum: every difference is in the far digits of a fraction (the same plays summed on another machine); no word, count or printed figure differs.

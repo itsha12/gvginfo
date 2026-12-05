@@ -1,0 +1,1326 @@
+{
+ "cases": 3829,
+ "skipped": {
+  "no told split on the enemy's ground in the first 20 s (players on their way, or the whole team's turn)": 822,
+  "no clear decision (the numbers never held, or a player counted twice)": 605,
+  "a split of each team out at once (a trade): too few to read apart": 420,
+  "flag lead not read": 41,
+  "no main team alive 20 s in, or the match over": 3,
+  "no winner recorded": 7
+ },
+ "counts": {
+  "Up at the main fight, their split in our base": {
+   "cases": 1402,
+   "matches": 562,
+   "the split still on its way as the numbers are told": 241
+  },
+  "Down at the main fight, our split out": {
+   "cases": 1225,
+   "matches": 519,
+   "the split still on its way as the numbers are told": 218
+  },
+  "Down at the main fight, their split in our base": {
+   "cases": 626,
+   "matches": 352,
+   "the split still on its way as the numbers are told": 42
+  },
+  "Up at the main fight, our split out": {
+   "cases": 576,
+   "matches": 329,
+   "the split still on its way as the numbers are told": 33
+  }
+ },
+ "checks": {
+  "M1 the team up at the main fight kills more often than the team down": {
+   "first": 0.3584428715874621,
+   "second": 0.22204213938411668,
+   "difference": 0.1364007322033454,
+   "range": [
+    0.10554887673804876,
+    0.16468133045867211
+   ],
+   "n": [
+    1978,
+    1851
+   ],
+   "reads": "HOLDS"
+  },
+  "M2 up by two or more kills more often than up by one": {
+   "first": 0.45569620253164556,
+   "second": 0.32070175438596493,
+   "difference": 0.13499444814568062,
+   "range": [
+    0.09437914683137506,
+    0.177032727324923
+   ],
+   "n": [
+    553,
+    1425
+   ],
+   "reads": "HOLDS"
+  },
+  "M3 their split in our base and we are up at the main fight: we lose more pit NPCs than when we are down there (3 min)": {
+   "first": 1.1340941512125535,
+   "second": 0.8993610223642172,
+   "difference": 0.2347331288483363,
+   "range": [
+    0.11444986728579222,
+    0.34226714363331767
+   ],
+   "n": [
+    1402,
+    626
+   ],
+   "reads": "HOLDS"
+  },
+  "M4 our split out and we are down at the main fight: we take more pit NPCs than when we are up there (3 min)": {
+   "first": 1.1844897959183673,
+   "second": 0.9166666666666666,
+   "difference": 0.2678231292517007,
+   "range": [
+    0.14852458857881332,
+    0.3764219712437693
+   ],
+   "n": [
+    1225,
+    576
+   ],
+   "reads": "HOLDS"
+  },
+  "M5 a collapse on their split: they lose a player more often than when nobody is added (90 s)": {
+   "first": 0.4206896551724138,
+   "second": 0.3763358778625954,
+   "difference": 0.044353777309818376,
+   "range": [
+    -0.0032275630160104427,
+    0.08987172808543585
+   ],
+   "n": [
+    435,
+    1310
+   ],
+   "reads": "not clear"
+  },
+  "M6 more sent on our split: more of their pit NPCs fall than when nobody is added (3 min)": {
+   "first": 1.0807692307692307,
+   "second": 1.051937984496124,
+   "difference": 0.028831246273106625,
+   "range": [
+    -0.1096796917961813,
+    0.16833681564723202
+   ],
+   "n": [
+    260,
+    1290
+   ],
+   "reads": "not clear"
+  }
+ },
+ "as_it_fell": {
+  "Up at the main fight, their split in our base": {
+   "stay and kill": {
+    "cases": 656,
+    "matches": 391,
+    "started at": 47.98564024390244,
+    "the 60 s before": -0.5538297872340427,
+    "they lose one": 42.073170731707314,
+    "we lose one": 26.82926829268293,
+    "net kills": 0.5167682926829268,
+    "our pit NPCs": 1.1692073170731707,
+    "their pit NPCs": 0.75,
+    "flags": -0.06633846153846154,
+    "win points 90": 1.4732621951219513,
+    "win points 180": 0.5725609756097563
+   },
+   "collapse on the split": {
+    "cases": 263,
+    "matches": 201,
+    "started at": 51.74577946768062,
+    "the 60 s before": 0.8898684210526314,
+    "they lose one": 41.44486692015209,
+    "we lose one": 16.730038022813687,
+    "net kills": 0.6463878326996197,
+    "our pit NPCs": 1.064638783269962,
+    "their pit NPCs": 0.8136882129277566,
+    "flags": -0.07992395437262359,
+    "win points 90": 1.4173764258555137,
+    "win points 180": 0.24243346007604602
+   },
+   "run a flag for a backup": {
+    "cases": 132,
+    "matches": 111,
+    "started at": 41.95212121212121,
+    "the 60 s before": 0.7384615384615378,
+    "they lose one": 28.030303030303028,
+    "we lose one": 21.21212121212121,
+    "net kills": 0.30303030303030304,
+    "our pit NPCs": 1.1666666666666667,
+    "their pit NPCs": 0.6666666666666666,
+    "flags": 0.07113636363636364,
+    "win points 90": -1.4211363636363632,
+    "win points 180": -0.8788636363636361
+   },
+   "push into their base for NPCs": {
+    "cases": 126,
+    "matches": 107,
+    "started at": 66.05738095238097,
+    "the 60 s before": 2.4090265486725677,
+    "they lose one": 57.14285714285714,
+    "we lose one": 24.6031746031746,
+    "net kills": 0.9603174603174603,
+    "our pit NPCs": 1.0555555555555556,
+    "their pit NPCs": 1.5714285714285714,
+    "flags": -0.09411290322580645,
+    "win points 90": -1.0947619047619062,
+    "win points 180": -1.8797619047619059
+   },
+   "pull a defender back to the main fight": {
+    "cases": 122,
+    "matches": 102,
+    "started at": 44.652540983606556,
+    "the 60 s before": -0.48008620689655157,
+    "they lose one": 38.52459016393443,
+    "we lose one": 23.770491803278688,
+    "net kills": 0.45081967213114754,
+    "our pit NPCs": 1.0573770491803278,
+    "their pit NPCs": 0.8032786885245902,
+    "flags": -0.009747899159663866,
+    "win points 90": 0.6667213114754102,
+    "win points 180": 1.8348360655737714
+   },
+   "fall back and reset": {
+    "cases": 98,
+    "matches": 87,
+    "started at": 54.01948979591836,
+    "the 60 s before": 0.5240000000000001,
+    "they lose one": 43.87755102040816,
+    "we lose one": 31.63265306122449,
+    "net kills": 0.673469387755102,
+    "our pit NPCs": 1.2448979591836735,
+    "their pit NPCs": 0.8469387755102041,
+    "flags": -0.19072164948453604,
+    "win points 90": -1.8475510204081638,
+    "win points 180": 0.2518367346938769
+   },
+   "push their flagger": {
+    "cases": 5,
+    "matches": 5,
+    "started at": 74.982,
+    "the 60 s before": 5.411999999999997,
+    "they lose one": 60.0,
+    "we lose one": 0.0,
+    "net kills": 1.6,
+    "our pit NPCs": 1.0,
+    "their pit NPCs": 2.4,
+    "flags": -0.16,
+    "win points 90": 6.544000000000002,
+    "win points 180": 9.934000000000003
+   }
+  },
+  "Down at the main fight, our split out": {
+   "stay and fight": {
+    "cases": 663,
+    "matches": 386,
+    "started at": 55.020920060331825,
+    "the 60 s before": 0.5847027027027029,
+    "they lose one": 23.68024132730015,
+    "we lose one": 38.612368024132735,
+    "net kills": -0.4856711915535445,
+    "our pit NPCs": 0.6998491704374057,
+    "their pit NPCs": 1.3122171945701357,
+    "flags": 0.0026403641881638834,
+    "win points 90": -0.5457767722473607,
+    "win points 180": -0.3276923076923078
+   },
+   "send more on the split": {
+    "cases": 218,
+    "matches": 174,
+    "started at": 50.3902752293578,
+    "the 60 s before": -1.3026153846153847,
+    "they lose one": 24.770642201834864,
+    "we lose one": 39.44954128440367,
+    "net kills": -0.4036697247706422,
+    "our pit NPCs": 0.7752293577981652,
+    "their pit NPCs": 1.0779816513761469,
+    "flags": 0.06442396313364056,
+    "win points 90": 0.5050458715596335,
+    "win points 180": 1.7094495412844035
+   },
+   "fall to footmen": {
+    "cases": 165,
+    "matches": 134,
+    "started at": 56.68030303030304,
+    "the 60 s before": -0.216643835616438,
+    "they lose one": 23.636363636363637,
+    "we lose one": 38.18181818181819,
+    "net kills": -0.3393939393939394,
+    "our pit NPCs": 0.7151515151515152,
+    "their pit NPCs": 1.0,
+    "flags": 0.06524390243902438,
+    "win points 90": -1.1466060606060604,
+    "win points 180": -0.4862424242424242
+   },
+   "bring players back from the split": {
+    "cases": 129,
+    "matches": 107,
+    "started at": 53.331550387596906,
+    "the 60 s before": -1.0595121951219515,
+    "they lose one": 25.581395348837212,
+    "we lose one": 31.007751937984494,
+    "net kills": -0.12403100775193798,
+    "our pit NPCs": 0.6976744186046512,
+    "their pit NPCs": 0.9147286821705426,
+    "flags": 0.1551937984496124,
+    "win points 90": 0.5272093023255813,
+    "win points 180": -0.28403100775193835
+   },
+   "retreat to the pit": {
+    "cases": 43,
+    "matches": 39,
+    "started at": 30.87511627906977,
+    "the 60 s before": 0.22750000000000004,
+    "they lose one": 25.581395348837212,
+    "we lose one": 60.46511627906976,
+    "net kills": -1.7906976744186047,
+    "our pit NPCs": 1.5813953488372092,
+    "their pit NPCs": 1.2325581395348837,
+    "flags": 0.2,
+    "win points 90": -1.8906976744186048,
+    "win points 180": 0.6618604651162797
+   },
+   "trade with a split": {
+    "cases": 7,
+    "matches": 7,
+    "started at": 42.56999999999999,
+    "the 60 s before": -10.08,
+    "they lose one": 28.57142857142857,
+    "we lose one": 42.857142857142854,
+    "net kills": -0.14285714285714285,
+    "our pit NPCs": 1.1428571428571428,
+    "their pit NPCs": 1.4285714285714286,
+    "flags": 0.3057142857142857,
+    "win points 90": 1.5214285714285745,
+    "win points 180": 6.217142857142861
+   }
+  },
+  "Down at the main fight, their split in our base": {
+   "stay and fight": {
+    "cases": 262,
+    "matches": 200,
+    "started at": 46.21763358778626,
+    "the 60 s before": -1.0156224899598394,
+    "they lose one": 34.73282442748092,
+    "we lose one": 33.969465648854964,
+    "net kills": -0.22519083969465647,
+    "our pit NPCs": 0.8816793893129771,
+    "their pit NPCs": 0.5801526717557252,
+    "flags": 0.026908396946564897,
+    "win points 90": 0.07190839694656471,
+    "win points 180": -1.7559923664122135
+   },
+   "collapse on the split": {
+    "cases": 172,
+    "matches": 142,
+    "started at": 53.205000000000005,
+    "the 60 s before": -0.9720886075949373,
+    "they lose one": 43.02325581395349,
+    "we lose one": 27.325581395348834,
+    "net kills": 0.19186046511627908,
+    "our pit NPCs": 0.7616279069767442,
+    "their pit NPCs": 0.5174418604651163,
+    "flags": -0.03825581395348837,
+    "win points 90": -0.9430813953488367,
+    "win points 180": -0.6920930232558141
+   },
+   "pull a defender back to the main fight": {
+    "cases": 97,
+    "matches": 79,
+    "started at": 41.125360824742266,
+    "the 60 s before": -2.5207865168539327,
+    "they lose one": 23.711340206185564,
+    "we lose one": 37.11340206185567,
+    "net kills": -0.29896907216494845,
+    "our pit NPCs": 0.9072164948453608,
+    "their pit NPCs": 0.4948453608247423,
+    "flags": 0.04350515463917526,
+    "win points 90": -0.2381443298969076,
+    "win points 180": -1.1207216494845362
+   },
+   "fall to footmen": {
+    "cases": 80,
+    "matches": 67,
+    "started at": 41.96275,
+    "the 60 s before": -5.474999999999999,
+    "they lose one": 25.0,
+    "we lose one": 51.24999999999999,
+    "net kills": -0.8375,
+    "our pit NPCs": 1.25,
+    "their pit NPCs": 0.3625,
+    "flags": 0.13774999999999998,
+    "win points 90": -0.06850000000000075,
+    "win points 180": -4.191125000000001
+   },
+   "retreat to the pit": {
+    "cases": 9,
+    "matches": 9,
+    "started at": 11.544444444444443,
+    "the 60 s before": -3.0811111111111114,
+    "they lose one": 33.33333333333333,
+    "we lose one": 55.55555555555556,
+    "net kills": -2.3333333333333335,
+    "our pit NPCs": 1.1111111111111112,
+    "their pit NPCs": 0.1111111111111111,
+    "flags": 0.041111111111111126,
+    "win points 90": 3.2255555555555557,
+    "win points 180": 3.1222222222222222
+   },
+   "trade with a split": {
+    "cases": 6,
+    "matches": 6,
+    "started at": 64.95333333333333,
+    "the 60 s before": 0.9449999999999982,
+    "they lose one": 16.666666666666664,
+    "we lose one": 16.666666666666664,
+    "net kills": 0.5,
+    "our pit NPCs": 0.5,
+    "their pit NPCs": 1.0,
+    "flags": -0.07,
+    "win points 90": -3.2199999999999975,
+    "win points 180": -1.6533333333333342
+   }
+  },
+  "Up at the main fight, our split out": {
+   "stay and kill": {
+    "cases": 280,
+    "matches": 205,
+    "started at": 50.73321428571429,
+    "the 60 s before": 1.326299212598425,
+    "they lose one": 33.214285714285715,
+    "we lose one": 38.21428571428571,
+    "net kills": 0.11785714285714285,
+    "our pit NPCs": 0.5178571428571429,
+    "their pit NPCs": 0.9035714285714286,
+    "flags": -0.06321428571428571,
+    "win points 90": -0.07407142857142876,
+    "win points 180": 1.7722857142857145
+   },
+   "bring players back from the split": {
+    "cases": 136,
+    "matches": 123,
+    "started at": 66.12713235294117,
+    "the 60 s before": 2.6221969696969705,
+    "they lose one": 46.32352941176471,
+    "we lose one": 18.38235294117647,
+    "net kills": 0.7205882352941176,
+    "our pit NPCs": 0.4411764705882353,
+    "their pit NPCs": 1.0588235294117647,
+    "flags": 0.06705882352941174,
+    "win points 90": 1.5645588235294117,
+    "win points 180": 2.879632352941177
+   },
+   "run a flag for a backup": {
+    "cases": 56,
+    "matches": 52,
+    "started at": 48.21160714285714,
+    "the 60 s before": 1.9492000000000005,
+    "they lose one": 25.0,
+    "we lose one": 26.785714285714285,
+    "net kills": -0.125,
+    "our pit NPCs": 0.3392857142857143,
+    "their pit NPCs": 0.6071428571428571,
+    "flags": 0.08196428571428571,
+    "win points 90": 0.4414285714285704,
+    "win points 180": 0.38053571428571303
+   },
+   "send more on the split": {
+    "cases": 42,
+    "matches": 39,
+    "started at": 54.12571428571429,
+    "the 60 s before": 1.89425,
+    "they lose one": 30.952380952380953,
+    "we lose one": 40.476190476190474,
+    "net kills": -0.23809523809523808,
+    "our pit NPCs": 0.6904761904761905,
+    "their pit NPCs": 1.0952380952380953,
+    "flags": 0.1007142857142857,
+    "win points 90": -0.42095238095238,
+    "win points 180": -0.6604761904761905
+   },
+   "fall back and reset": {
+    "cases": 34,
+    "matches": 31,
+    "started at": 51.05411764705883,
+    "the 60 s before": -1.6669696969696972,
+    "they lose one": 20.588235294117645,
+    "we lose one": 47.05882352941176,
+    "net kills": -0.23529411764705882,
+    "our pit NPCs": 0.7647058823529411,
+    "their pit NPCs": 0.7352941176470589,
+    "flags": -0.14764705882352944,
+    "win points 90": -3.4973529411764717,
+    "win points 180": -3.8585294117647058
+   },
+   "push into their base for NPCs": {
+    "cases": 19,
+    "matches": 19,
+    "started at": 84.32842105263157,
+    "the 60 s before": 4.586842105263157,
+    "they lose one": 31.57894736842105,
+    "we lose one": 15.789473684210526,
+    "net kills": 1.263157894736842,
+    "our pit NPCs": 0.10526315789473684,
+    "their pit NPCs": 1.2105263157894737,
+    "flags": -0.3657894736842106,
+    "win points 90": -3.099473684210526,
+    "win points 180": -2.8026315789473686
+   },
+   "push their flagger": {
+    "cases": 9,
+    "matches": 9,
+    "started at": 64.85,
+    "the 60 s before": 2.1833333333333305,
+    "they lose one": 33.33333333333333,
+    "we lose one": 22.22222222222222,
+    "net kills": -0.1111111111111111,
+    "our pit NPCs": 0.4444444444444444,
+    "their pit NPCs": 0.3333333333333333,
+    "flags": -0.2888888888888889,
+    "win points 90": -2.673333333333333,
+    "win points 180": 0.9255555555555568
+   }
+  }
+ },
+ "trade": {
+  "their split in our base (up: fewer sent home than they split; down: more)": {
+   "90 s on": {
+    "difference": 0.9344189724401014,
+    "range": [
+     -0.13584805403055936,
+     1.9815871134723582
+    ],
+    "n": [
+     1402,
+     626
+    ]
+   },
+   "180 s on": {
+    "difference": 1.8797132120703877,
+    "range": [
+     0.4341705205917305,
+     3.4605465750867435
+    ],
+    "n": [
+     1402,
+     626
+    ]
+   },
+   "the 60 s before": {
+    "difference": 2.039443351231447,
+    "range": [
+     1.1543511574607983,
+     2.9485962476586614
+    ],
+    "n": [
+     1238,
+     587
+    ]
+   }
+  },
+  "our split out (up: they sent more home than we split; down: fewer)": {
+   "90 s on": {
+    "difference": 0.3572797335600905,
+    "range": [
+     -0.4879292885684475,
+     1.3217961148531705
+    ],
+    "n": [
+     576,
+     1225
+    ]
+   },
+   "180 s on": {
+    "difference": 1.1343190051020413,
+    "range": [
+     -0.1344014951851393,
+     2.7790642877136613
+    ],
+    "n": [
+     576,
+     1225
+    ]
+   },
+   "the 60 s before": {
+    "difference": 1.8156961362904465,
+    "range": [
+     0.9497840472723273,
+     2.6749586930362117
+    ],
+    "n": [
+     537,
+     1064
+    ]
+   }
+  }
+ },
+ "K": 120,
+ "like_spots": {
+  "Up at the main fight, their split in our base": {
+   "cases": 1402,
+   "against": "stay and kill",
+   "calls": {
+    "collapse on the split": {
+     "cases": 263,
+     "worth": -0.026712990544259414,
+     "range": [
+      -4.233029042485176,
+      4.179603061396657
+     ],
+     "reads": "no clear difference"
+    },
+    "run a flag for a backup": {
+     "cases": 132,
+     "worth": -1.2090786519167127,
+     "range": [
+      -4.881132168000794,
+      2.462974864167368
+     ],
+     "reads": "no clear difference"
+    },
+    "push into their base for NPCs": {
+     "cases": 126,
+     "worth": -2.638095617308845,
+     "range": [
+      -6.876624325676582,
+      1.6004330910588926
+     ],
+     "reads": "no clear difference"
+    },
+    "pull a defender back to the main fight": {
+     "cases": 122,
+     "worth": 0.0616242680627967,
+     "range": [
+      -4.242356921774826,
+      4.36560545790042
+     ],
+     "reads": "no clear difference"
+    },
+    "fall back and reset": {
+     "cases": 98,
+     "worth": 1.5062179895866252,
+     "range": [
+      -2.8539533367391616,
+      5.8663893159124125
+     ],
+     "reads": "no clear difference"
+    },
+    "push their flagger": {
+     "cases": 5,
+     "reads": "too few"
+    }
+   }
+  },
+  "Down at the main fight, our split out": {
+   "cases": 1225,
+   "against": "stay and fight",
+   "calls": {
+    "send more on the split": {
+     "cases": 218,
+     "worth": 2.847962834753864,
+     "range": [
+      -1.4443911561337748,
+      7.140316825641503
+     ],
+     "reads": "no clear difference"
+    },
+    "fall to footmen": {
+     "cases": 165,
+     "worth": -2.2287781274832987,
+     "range": [
+      -6.064566375909925,
+      1.6070101209433276
+     ],
+     "reads": "no clear difference"
+    },
+    "bring players back from the split": {
+     "cases": 129,
+     "worth": -2.2666966715473222,
+     "range": [
+      -6.175435587427495,
+      1.6420422443328508
+     ],
+     "reads": "no clear difference"
+    },
+    "retreat to the pit": {
+     "cases": 43,
+     "worth": 0.9283602203596545,
+     "range": [
+      -7.4230693035609585,
+      9.279789744280267
+     ],
+     "reads": "no clear difference"
+    },
+    "trade with a split": {
+     "cases": 7,
+     "reads": "too few"
+    }
+   }
+  },
+  "Down at the main fight, their split in our base": {
+   "cases": 626,
+   "against": "stay and fight",
+   "calls": {
+    "collapse on the split": {
+     "cases": 172,
+     "worth": 1.8683213088905906,
+     "range": [
+      -1.355856514825924,
+      5.092499132607105
+     ],
+     "reads": "no clear difference"
+    },
+    "pull a defender back to the main fight": {
+     "cases": 97,
+     "worth": -0.7599780955971366,
+     "range": [
+      -4.18861470641516,
+      2.668658515220887
+     ],
+     "reads": "no clear difference"
+    },
+    "fall to footmen": {
+     "cases": 80,
+     "worth": -1.7357014198352856,
+     "range": [
+      -5.091856883904981,
+      1.6204540442344102
+     ],
+     "reads": "no clear difference"
+    },
+    "retreat to the pit": {
+     "cases": 9,
+     "reads": "too few"
+    },
+    "trade with a split": {
+     "cases": 6,
+     "reads": "too few"
+    }
+   }
+  },
+  "Up at the main fight, our split out": {
+   "cases": 576,
+   "against": "stay and kill",
+   "calls": {
+    "bring players back from the split": {
+     "cases": 136,
+     "worth": 1.1180045722367258,
+     "range": [
+      -2.001375774398581,
+      4.237384918872032
+     ],
+     "reads": "no clear difference"
+    },
+    "run a flag for a backup": {
+     "cases": 56,
+     "worth": -2.427861270880749,
+     "range": [
+      -5.872951378125524,
+      1.0172288363640267
+     ],
+     "reads": "no clear difference"
+    },
+    "send more on the split": {
+     "cases": 42,
+     "worth": -3.460792847976757,
+     "range": [
+      -7.493732475684654,
+      0.5721467797311401
+     ],
+     "reads": "no clear difference"
+    },
+    "fall back and reset": {
+     "cases": 34,
+     "worth": -6.668687010916958,
+     "range": [
+      -12.349046583211091,
+      -0.9883274386228251
+     ],
+     "reads": "worse"
+    },
+    "push into their base for NPCs": {
+     "cases": 19,
+     "reads": "too few"
+    },
+    "push their flagger": {
+     "cases": 9,
+     "reads": "too few"
+    }
+   }
+  }
+ },
+ "advice_test": {
+  "Up at the main fight, their split in our base": {
+   "60": {
+    "tally": {
+     "cases": 1402,
+     "no clear advice": 921,
+     "clear advice": 481
+    },
+    "rows": 481,
+    "matched": 73,
+    "advice": {
+     "stay and kill": 38,
+     "pull a defender back to the main fight": 80,
+     "push into their base for NPCs": 164,
+     "run a flag for a backup": 34,
+     "collapse on the split": 133,
+     "fall back and reset": 32
+    },
+    "v": {
+     "effect": -1.0991000031204627,
+     "range": [
+      -3.920455133941108,
+      2.1098356810709302
+     ],
+     "matched_mean": 1.2423287671232894,
+     "unmatched_mean": 1.315588235294118,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": -0.9442544778532485,
+     "range": [
+      -9.30634704425142,
+      8.017061380148943
+     ],
+     "matched_mean": -2.146027397260274,
+     "unmatched_mean": -3.615441176470588,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": 0.006831343866459001,
+     "range": [
+      -2.4873499906475134,
+      2.3062982099821228
+     ],
+     "matched_mean": 0.41092307692307684,
+     "unmatched_mean": 0.2249604221635883,
+     "verdict": "no clear difference"
+    },
+    "matches": 298
+   },
+   "90": {
+    "tally": {
+     "cases": 1402,
+     "no clear advice": 974,
+     "clear advice": 428
+    },
+    "rows": 428,
+    "matched": 75,
+    "advice": {
+     "push into their base for NPCs": 102,
+     "run a flag for a backup": 9,
+     "collapse on the split": 178,
+     "stay and kill": 30,
+     "fall back and reset": 32,
+     "pull a defender back to the main fight": 77
+    },
+    "v": {
+     "effect": 2.108350035722771,
+     "range": [
+      -1.4971199954692618,
+      5.944708781406914
+     ],
+     "matched_mean": 0.9134666666666663,
+     "unmatched_mean": 0.125467422096317,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 0.7598452886261525,
+     "range": [
+      -5.996738463333749,
+      9.579579732677464
+     ],
+     "matched_mean": -2.9090666666666674,
+     "unmatched_mean": -3.3363172804532586,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": -0.7901287599838474,
+     "range": [
+      -3.4198817285378125,
+      1.5626815316110627
+     ],
+     "matched_mean": -0.2601428571428566,
+     "unmatched_mean": -0.3983076923076925,
+     "verdict": "no clear difference"
+    },
+    "matches": 257
+   },
+   "180": {
+    "tally": {
+     "cases": 1402,
+     "clear advice": 415,
+     "no clear advice": 987
+    },
+    "rows": 415,
+    "matched": 45,
+    "advice": {
+     "fall back and reset": 115,
+     "pull a defender back to the main fight": 78,
+     "push into their base for NPCs": 79,
+     "collapse on the split": 111,
+     "stay and kill": 1,
+     "run a flag for a backup": 31
+    },
+    "v": {
+     "effect": -0.39597589891261836,
+     "range": [
+      -6.045512536280145,
+      5.529452473258235
+     ],
+     "matched_mean": -2.060222222222223,
+     "unmatched_mean": -0.5442702702702701,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": -4.668190652990615,
+     "range": [
+      -13.10452739511429,
+      4.599562989647946
+     ],
+     "matched_mean": -4.21088888888889,
+     "unmatched_mean": 0.9415945945945944,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": 1.4176994365563456,
+     "range": [
+      -1.115892192326204,
+      4.213530789984816
+     ],
+     "matched_mean": 2.306744186046511,
+     "unmatched_mean": -0.43913173652694626,
+     "verdict": "no clear difference"
+    },
+    "matches": 268
+   }
+  },
+  "Down at the main fight, our split out": {
+   "60": {
+    "tally": {
+     "cases": 1225,
+     "clear advice": 465,
+     "no clear advice": 760
+    },
+    "rows": 465,
+    "matched": 70,
+    "advice": {
+     "bring players back from the split": 176,
+     "send more on the split": 211,
+     "stay and fight": 16,
+     "fall to footmen": 60,
+     "retreat to the pit": 2
+    },
+    "v": {
+     "effect": 3.8855865024302423,
+     "range": [
+      0.636434512376487,
+      6.868559193889918
+     ],
+     "matched_mean": 3.342714285714287,
+     "unmatched_mean": -2.3429367088607598,
+     "verdict": "better"
+    },
+    "end": {
+     "effect": 0.6245833899179655,
+     "range": [
+      -7.331618266057247,
+      8.183021028425467
+     ],
+     "matched_mean": 2.0192857142857137,
+     "unmatched_mean": -2.2088101265822777,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": -2.231482004265901,
+     "range": [
+      -4.135281310579858,
+      -0.34627497650667405
+     ],
+     "matched_mean": -4.527910447761196,
+     "unmatched_mean": -0.19658536585365843,
+     "verdict": "worse"
+    },
+    "matches": 265
+   },
+   "90": {
+    "tally": {
+     "cases": 1225,
+     "clear advice": 372,
+     "no clear advice": 853
+    },
+    "rows": 372,
+    "matched": 79,
+    "advice": {
+     "bring players back from the split": 48,
+     "stay and fight": 64,
+     "fall to footmen": 85,
+     "send more on the split": 175
+    },
+    "v": {
+     "effect": 1.250417072613641,
+     "range": [
+      -1.946303075048594,
+      4.613120377486459
+     ],
+     "matched_mean": -0.5408860759493673,
+     "unmatched_mean": -1.4332081911262802,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 11.43821779768022,
+     "range": [
+      2.016263826320285,
+      19.961076101002824
+     ],
+     "matched_mean": 5.683164556962026,
+     "unmatched_mean": -5.724641638225257,
+     "verdict": "better"
+    },
+    "pre": {
+     "effect": 0.48087236380151377,
+     "range": [
+      -1.7179479079741167,
+      2.3708308187620637
+     ],
+     "matched_mean": -2.416666666666668,
+     "unmatched_mean": -0.6077323420074342,
+     "verdict": "no clear difference"
+    },
+    "matches": 255
+   },
+   "180": {
+    "tally": {
+     "cases": 1225,
+     "no clear advice": 1078,
+     "clear advice": 147
+    },
+    "rows": 147,
+    "matched": 41,
+    "advice": {
+     "stay and fight": 42,
+     "fall to footmen": 29,
+     "bring players back from the split": 30,
+     "send more on the split": 46
+    },
+    "v": {
+     "effect": -1.2526953481405463,
+     "range": [
+      -8.049546134285631,
+      6.183625475182631
+     ],
+     "matched_mean": -1.616585365853658,
+     "unmatched_mean": -0.34500000000000014,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 3.8584527794713916,
+     "range": [
+      -6.122674085562392,
+      15.680655103905918
+     ],
+     "matched_mean": -1.443170731707317,
+     "unmatched_mean": -6.446509433962264,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": -0.24540497961370197,
+     "range": [
+      -3.5481860622038983,
+      2.7693880835996314
+     ],
+     "matched_mean": -2.3552499999999994,
+     "unmatched_mean": -1.3605825242718446,
+     "verdict": "no clear difference"
+    },
+    "matches": 121
+   }
+  },
+  "Down at the main fight, their split in our base": {
+   "60": {
+    "tally": {
+     "cases": 626,
+     "clear advice": 242,
+     "no clear advice": 384
+    },
+    "rows": 242,
+    "matched": 64,
+    "advice": {
+     "collapse on the split": 123,
+     "pull a defender back to the main fight": 68,
+     "fall to footmen": 30,
+     "stay and fight": 21
+    },
+    "v": {
+     "effect": -2.1290315702573546,
+     "range": [
+      -5.1333003284746335,
+      1.2666781560050138
+     ],
+     "matched_mean": -1.1554687499999992,
+     "unmatched_mean": 0.22634831460674187,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": -7.024449794083934,
+     "range": [
+      -15.095247106567848,
+      0.4155969639431511
+     ],
+     "matched_mean": -6.0353125,
+     "unmatched_mean": -0.033932584269663994,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": -2.3949593003000156,
+     "range": [
+      -5.157897157341938,
+      -0.20905175864254677
+     ],
+     "matched_mean": -3.4669354838709676,
+     "unmatched_mean": -2.5156140350877183,
+     "verdict": "worse"
+    },
+    "matches": 174
+   },
+   "90": {
+    "tally": {
+     "cases": 626,
+     "no clear advice": 387,
+     "clear advice": 239
+    },
+    "rows": 239,
+    "matched": 62,
+    "advice": {
+     "collapse on the split": 88,
+     "fall to footmen": 72,
+     "pull a defender back to the main fight": 67,
+     "stay and fight": 12
+    },
+    "v": {
+     "effect": -2.461808641702431,
+     "range": [
+      -6.116148295507773,
+      0.9479639393709907
+     ],
+     "matched_mean": -0.828064516129033,
+     "unmatched_mean": -0.2342937853107351,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 0.9618090440107091,
+     "range": [
+      -7.9715318600867215,
+      8.72414773686385
+     ],
+     "matched_mean": -2.3864516129032256,
+     "unmatched_mean": -2.731299435028249,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": -1.2927716716580835,
+     "range": [
+      -3.604370993310449,
+      0.7430962258976564
+     ],
+     "matched_mean": -1.5273770491803276,
+     "unmatched_mean": -1.5521176470588234,
+     "verdict": "no clear difference"
+    },
+    "matches": 166
+   },
+   "180": {
+    "tally": {
+     "cases": 626,
+     "no clear advice": 409,
+     "clear advice": 217
+    },
+    "rows": 217,
+    "matched": 62,
+    "advice": {
+     "pull a defender back to the main fight": 77,
+     "collapse on the split": 102,
+     "fall to footmen": 27,
+     "stay and fight": 11
+    },
+    "v": {
+     "effect": -2.4364006495696016,
+     "range": [
+      -6.353527217512106,
+      1.1388691951804937
+     ],
+     "matched_mean": -0.3880645161290321,
+     "unmatched_mean": -0.0818709677419351,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": -5.553997408436712,
+     "range": [
+      -13.050577710587334,
+      2.4851799585697925
+     ],
+     "matched_mean": -3.1533870967741944,
+     "unmatched_mean": -0.6204516129032259,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": 0.029914442288602548,
+     "range": [
+      -2.0904248267589836,
+      2.378457607502997
+     ],
+     "matched_mean": -1.189661016949153,
+     "unmatched_mean": -1.6730405405405402,
+     "verdict": "no clear difference"
+    },
+    "matches": 152
+   }
+  },
+  "Up at the main fight, our split out": {
+   "60": {
+    "tally": {
+     "cases": 576,
+     "no clear advice": 426,
+     "clear advice": 150
+    },
+    "rows": 150,
+    "matched": 39,
+    "advice": {
+     "stay and kill": 28,
+     "bring players back from the split": 122
+    },
+    "v": {
+     "effect": 0.7256645250826822,
+     "range": [
+      -1.7628648393326116,
+      2.912460102584026
+     ],
+     "matched_mean": 1.8084615384615381,
+     "unmatched_mean": 1.5567567567567555,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 9.982676887360386,
+     "range": [
+      -1.8695224627135274,
+      21.4435846206892
+     ],
+     "matched_mean": 8.063076923076924,
+     "unmatched_mean": -1.8994594594594585,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": 0.4359512075303415,
+     "range": [
+      -2.9969904826761753,
+      3.4141744727544427
+     ],
+     "matched_mean": 2.209736842105263,
+     "unmatched_mean": 1.243944954128441,
+     "verdict": "no clear difference"
+    },
+    "matches": 125
+   },
+   "90": {
+    "tally": {
+     "cases": 576,
+     "no clear advice": 399,
+     "clear advice": 177
+    },
+    "rows": 177,
+    "matched": 57,
+    "advice": {
+     "stay and kill": 68,
+     "bring players back from the split": 109
+    },
+    "v": {
+     "effect": 1.8905556769554546,
+     "range": [
+      -2.1640744219799672,
+      5.361419555702978
+     ],
+     "matched_mean": 0.7857894736842105,
+     "unmatched_mean": -0.8982500000000008,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 10.914716848856568,
+     "range": [
+      -2.1154368093072726,
+      21.434349318529332
+     ],
+     "matched_mean": 7.043157894736843,
+     "unmatched_mean": 0.4378333333333328,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": 1.23491262182067,
+     "range": [
+      -1.0262454108639927,
+      3.4024774308133714
+     ],
+     "matched_mean": 1.1925454545454548,
+     "unmatched_mean": -0.9731355932203387,
+     "verdict": "no clear difference"
+    },
+    "matches": 137
+   },
+   "180": {
+    "tally": {
+     "cases": 576,
+     "clear advice": 247,
+     "no clear advice": 329
+    },
+    "rows": 247,
+    "matched": 73,
+    "advice": {
+     "bring players back from the split": 156,
+     "stay and kill": 91
+    },
+    "v": {
+     "effect": 3.9164860251808884,
+     "range": [
+      -0.3658832933151904,
+      8.027543293674942
+     ],
+     "matched_mean": 4.59150684931507,
+     "unmatched_mean": 0.6289080459770118,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 6.675482282662437,
+     "range": [
+      -2.290715078205156,
+      15.16343181117897
+     ],
+     "matched_mean": 8.409178082191781,
+     "unmatched_mean": 4.459482758620688,
+     "verdict": "no clear difference"
+    },
+    "pre": {
+     "effect": 2.638147120365354,
+     "range": [
+      0.4768311936583011,
+      4.880555598465181
+     ],
+     "matched_mean": 3.2581690140845074,
+     "unmatched_mean": 0.2811445783132527,
+     "verdict": "better"
+    },
+    "matches": 177
+   }
+  }
+ },
+ "priced_by": {
+  "the win model": 3829
+ }
+}

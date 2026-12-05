@@ -1,0 +1,68 @@
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+The numbers advantage (R-550 to R-552), stage 1, on 1007 matches: 4575 situations read from one side each; set aside, from split elsewhere: left for the split family, or the wipe's own job: 5122; set aside, no clear decision (the numbers never held, or a player counted twice): 1113; set aside, kills at their base, the wipe's own job: 116; set aside, flag lead not read: 112; set aside, from wipe: left for the split family, or the wipe's own job: 25; set aside, no main team alive 20 s in: 14
+
+A. How many, by cause and side (a situation is told once for the team up and once for the team down)
+   from kills        team up     1979 in 788 matches; lasted (middle)  48 s
+   from kills        team down   1603 in 736 matches; lasted (middle)  48 s
+   from runner away  team up      241 in 210 matches; lasted (middle)  32 s
+   from runner away  team down    356 in 293 matches; lasted (middle)  30 s
+   from on the way   team up      200 in 171 matches; lasted (middle)  36 s
+   from on the way   team down    196 in 168 matches; lasted (middle)  34 s
+
+B. The readings, on numbers from kills, the team up (1979). A kill = more of theirs die than of ours in the 90 s after the numbers are told.
+   B1 up by two or more kills more often than up by one: up by two or more 82% (642); up by one 67% (1337); difference +15% (+12 to +18)   HOLDS
+   B2 the base res far off kills more often than the base res near: base res 60 s or more away 75% (1001); under 30 s away 65% (418); difference +10% (+6 to +15)   HOLDS
+   B3 the base res far off, the numbers last longer: base res 60 s or more away 63 s (1001); under 30 s away 48 s (418); difference +15 s (+11 to +20)   HOLDS
+   B4 a res in their fight, team up by one (1337): one came while the numbers stood in 541 (40%); the numbers were then over within 6 s in 43% and still told 30 s on in 40% (a middle 18 s more); ended within 12 s of the base res: 495 (37%)
+   B4 a res in their fight, team up by two or more (642): one came while the numbers stood in 170 (26%); the numbers were then over within 6 s in 13% and still told 30 s on in 64% (a middle 43 s more); ended within 12 s of the base res: 291 (45%)
+      Open: a numbers situation is told once through a level spell shorter than 10 s, so a res that levels the fight and a new kill seconds later are one situation today; by R-552 the res ended it.
+
+C. As it fell: what followed each call, read 20 s in, 90 and 180 s on (a description set against no like spot; who makes a call follows the spot)
+   started at = own chance of winning when the numbers are told; 60 s before = what the minute before had done to it, in win points.
+
+   Up on numbers from kills (1979)
+                                      cases  started at  60 s before  they lose one  we lose one  net kills  net NPCs   flags  win pts 90  win pts 180
+     stay and kill                     1377         79%         +3.5            75%          12%      +2.49     +1.11   +0.03        +2.9         +3.5
+     push into their base for NPCs      357         88%         +5.1            77%          11%      +2.55     +1.73   +0.06        +1.8         +2.7
+     push their flagger                  12         79%         +1.9            83%           0%      +2.42     +0.83   +0.09        +3.2         +1.4   (under the floor)
+     run a flag for a backup            133         62%         +4.2            63%          11%      +1.47     +0.61   +0.71        +5.4         +5.3
+     fall back and reset                100         81%         +3.0            66%          15%      +1.88     +1.00   +0.06        +1.7         +2.9
+
+   Down on numbers from kills (1603)
+                                      cases  started at  60 s before  they lose one  we lose one  net kills  net NPCs   flags  win pts 90  win pts 180
+     stay and fight                    1016         27%         -4.4            13%          68%      -1.92     -0.77   -0.13        -3.1         -3.4
+     fall to footmen                    356         28%         -6.6            13%          73%      -2.12     -1.38   -0.17        -2.4         -1.8
+     retreat to the pit                 209         11%         -5.1            10%          77%      -2.47     -1.90   -0.05        -1.2         -2.8
+     trade with a split                  22         38%         -1.1            14%          91%      -1.77     -0.50   -0.34        -3.1         -1.3   (under the floor)
+
+   Up on numbers, their runner away or their players on the way (441)
+                                      cases  started at  60 s before  they lose one  we lose one  net kills  net NPCs   flags  win pts 90  win pts 180
+     stay and kill                      329         54%         +0.2            45%          22%      +0.59     +0.02   -0.11        +1.6         +1.8
+     push into their base for NPCs       42         67%         +2.8            60%          26%      +1.62     +0.43   -0.44        +3.3         +1.0
+     push their flagger                   2         97%         -0.6           100%           0%      +3.50     +0.00   +0.27        +1.7         +1.8   (under the floor)
+     run a flag for a backup             34         57%         +5.6            38%          24%      +0.65     +0.41   +0.26        +4.6         +2.9
+     fall back and reset                 34         57%         -2.0            53%          21%      +0.76     -0.59   -0.23        +1.4         -4.8
+
+   Down on numbers, our runner away or our players on the way (552)
+                                      cases  started at  60 s before  they lose one  we lose one  net kills  net NPCs   flags  win pts 90  win pts 180
+     stay and fight                     464         51%         -0.2            26%          42%      -0.41     +0.14   +0.14        -1.3         -0.9
+     fall to footmen                     66         58%         -2.7            30%          47%      -0.68     -0.24   +0.23        -2.2         -0.9
+     retreat to the pit                  16         26%         -1.9             6%          56%      -1.50     +0.00   +0.34        -4.2         -5.3   (under the floor)
+     trade with a split                   6         40%         -5.0             0%          33%      -1.17     -0.50   +0.37        +0.6         +1.0   (under the floor)
+
+D. Like spots, and the test on matches the advice never saw (the 60 nearest cases of each call, set level with the case read; the floor of 30 plays and 15 matches)
+   matched on: flag lead, seconds to the boost, each side's players in the fight, each side's morale, strength gap, seconds to the base res, chance of winning, where each main team stands, each side's dead
+   For each scenario: where the advice is clear, teams whose call 20 s in matched it against those whose call did not, in win points; and the same test on the 60 s before, which no call can change.
+   Down on numbers from a runner away or players on the way, 60 s on: 552 cases, clear advice in 153 (stay and fight 117, fall to footmen 36), matched 91: -3.3 (-6.7 to -0.2) worse; in how the match ended +11.2 (-1.9 to +22.4); in the 60 s before +3.5 (+0.9 to +6.9) NOT LEVEL
+   Down on numbers from a runner away or players on the way, 90 s on: 552 cases, clear advice in 143 (stay and fight 75, fall to footmen 68), matched 65: -1.5 (-6.1 to +3.2) no clear difference; in how the match ended +6.1 (-6.2 to +21.0); in the 60 s before +1.1 (-1.9 to +4.2)
+   Down on numbers from a runner away or players on the way, 180 s on: 552 cases, clear advice in 133 (fall to footmen 67, stay and fight 66), matched 59: -3.0 (-10.9 to +3.6) no clear difference; in how the match ended -7.6 (-23.1 to +8.6); in the 60 s before +3.8 (+0.5 to +7.9) NOT LEVEL
+   Down on numbers from kills, 60 s on: 1603 cases, clear advice in 414 (retreat to the pit 226, fall to footmen 132, stay and fight 56), matched 117: -0.9 (-3.2 to +1.4) no clear difference; in how the match ended +1.3 (-4.3 to +6.4); in the 60 s before -0.5 (-2.2 to +1.4)
+   Down on numbers from kills, 90 s on: 1603 cases, clear advice in 358 (retreat to the pit 182, fall to footmen 98, stay and fight 78), matched 106: -1.8 (-4.3 to +0.5) no clear difference; in how the match ended +3.7 (-1.5 to +9.5); in the 60 s before -0.1 (-2.4 to +2.1)
+   Down on numbers from kills, 180 s on: 1603 cases, clear advice in 437 (fall to footmen 243, retreat to the pit 150, stay and fight 44), matched 130: -1.2 (-3.9 to +2.1) no clear difference; in how the match ended +4.4 (-0.7 to +9.6); in the 60 s before -1.6 (-3.2 to +0.2)
+   Up on numbers from a runner away or players on the way, 60 s on: 441 cases, clear advice in 48: too few to call [push into their base for NPCs 39, stay and kill 9]
+   Up on numbers from a runner away or players on the way, 90 s on: 441 cases, clear advice in 20: too few to call [stay and kill 20]
+   Up on numbers from a runner away or players on the way, 180 s on: 441 cases, clear advice in 28: too few to call [stay and kill 28]
+   Up on numbers from kills, 60 s on: 1979 cases, clear advice in 627 (run a flag for a backup 221, stay and kill 173, push into their base for NPCs 152, fall back and reset 81), matched 216: +3.7 (+2.1 to +5.0) better; in how the match ended +2.5 (-1.9 to +6.9); in the 60 s before +0.4 (-1.0 to +1.7)
+   Up on numbers from kills, 90 s on: 1979 cases, clear advice in 505 (run a flag for a backup 177, stay and kill 122, push into their base for NPCs 109, fall back and reset 97), matched 153: +4.0 (+1.6 to +6.6) better; in how the match ended -0.7 (-8.1 to +4.5); in the 60 s before +1.1 (-0.6 to +2.7)
+   Up on numbers from kills, 180 s on: 1979 cases, clear advice in 563 (run a flag for a backup 244, push into their base for NPCs 160, fall back and reset 110, stay and kill 49), matched 99: +1.2 (-1.3 to +4.0) no clear difference; in how the match ended -0.6 (-5.9 to +4.3); in the 60 s before +1.0 (-0.5 to +2.5)
+Priced by: the win model 4,575 of 4,575 positions.

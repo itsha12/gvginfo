@@ -1,0 +1,5 @@
+1010 matches compared (58,362 plays); 0 in this run and not in the digest, 0 in the digest and not in this run
+plays differ in 1008 matches: 00331085 (36 to 36), 00410f95 (35 to 35), 0121638f (65 to 65), 01b33948 (104 to 104), 01b3c945 (22 to 22), 01c0b3c1 (8 to 8), 01e26c63 (128 to 128), 021c32e2 (35 to 35), 023475ba (85 to 85), 02380efc (111 to 111), 029c0e7c (191 to 191), 037870de (43 to 43), 03a87923 (27 to 27), 03f3bd70 (31 to 31), 0408be72 (160 to 160), 041fd700 (22 to 22), 0426f3a7 (91 to 91), 04801f27 (27 to 27), 04a72e8e (49 to 49), 04befe7e (32 to 32); moments differ in 0
+execution records (kill attempts, pressure attempts, deaths) differ in 1010 of the 1010 matches both hold them for: 00331085, 00410f95, 0121638f, 01b33948, 01b3c945, 01c0b3c1, 01e26c63, 021c32e2, 023475ba, 02380efc, 029c0e7c, 037870de, 03a87923, 03f3bd70, 0408be72, 041fd700, 0426f3a7, 04801f27, 04a72e8e, 04befe7e
+execution measures (all but dmg_v_usual, strip_value, strip_right, hex_right) differ in 0 of the 1010 matches both hold them for
+the valued measures (dmg_v_usual, strip_value, strip_right, hex_right) differ in 0 of the 1010

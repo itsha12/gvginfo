@@ -1,0 +1,57 @@
+history s1-17 (split attacker; his mark: wrong) BcS v hook, Weeping Stone 21:32-22:26: no longer holds
+open w1p1-bdaa-1 (numbers; history): TFS v 옷옷옷옷 0:43: 7 v 5 once a Mesmer leaves, where the engine read 7 v 6
+open w1p1-bdaa-25 (split; history): TFS v 옷옷옷옷 6:46: the 7 Monk is also defending when the Dervish gets there (it had held only because its window reached into the next phase; the fight is told once now and says 2 v 1 from 6:46)
+open w1p1-bdaa-31 (numbers; history): TFS v 옷옷옷옷 8:40: 4 v 6, where the engine read 3 v 6
+open w1p1-149f-12 (numbers; history): Men v Apes 2:10: he reads 5 v 3 where the engine read 4 v 2
+history w1p1-149f-25 (numbers; his mark: wrong) Men v Apes, Imperial 6:12-6:34: no longer holds
+open w1p1-149f-28 (split; history): Men v Apes 6:58: not a solo split: 7 Monk, Hammer and Ranger against the Mesmer and a monk
+open w1p1-149f-31 (numbers; history): Men v Apes 7:10: he reads 5 v 4 where the engine read 5 v 3
+open w1p1-149f-35 (numbers; history): Men v Apes: he reads 6 v 7 from 8:52 where the engine read 8 v 7 for Men from 8:16
+open w1p1-149f-43 (numbers; history): Men v Apes: he reads 8 v 7 for Apes from 10:28
+open w1p1-149f-43 (numbers; history): Men v Apes: he reads 5 v 8 for Men from 10:57
+open w1p1-149f-missed (missed; history): Men v Apes 5:31: a clear 5 v 4 in Apes's pit that the engine did not read
+open w1p1-149f-missed (missed; history): Men v Apes 10:10: Men's 8 Monk running the flag was not read
+open w1p2-8bf4-9 (split; history): hdm v hook 3:44: three on the split defended by three, then four defended by three; the engine read 4 v 1
+open w1p2-8bf4-12 (split; history): hdm v hook 4:08: defended by three until 4:42, then by four; the engine read two
+open w1p2-8bf4-13 (numbers; history): hdm v hook 4:12: hdm is 3 v 2 and does not retreat; hook has two damage against two monks and is not expected to kill
+now passes, was open: w1p2-8bf4-16 (numbers): hdm v hook 4:46: the main teams are a rough 4 v 4, no numbers moment
+history w1p2-8bf4-26 (numbers; his mark: right) hdm v hook, Uncharted 6:52-7:12: no longer holds
+now passes, was open: w1p2-8bf4-36 (numbers): hdm v hook 8:08: no clear numbers advantage
+history w1p2-8bf4-47 (flag; his mark: right) hdm v hook, Uncharted 10:23-11:04: no longer holds
+open w1p2-8bf4-48 (split; history): hdm v hook 10:28: 5 v 5, hdm's Prot joins the split
+open w1p2-8bf4-58 (split; history): hdm v hook 13:02: defended by an ele (it had held only because its window reached into the next phase)
+open w1p2-8bf4-missed (missed; history): hdm v hook 12:40: a Ritualist of hook splits solo out of the back door
+open w2-4629-3 (numbers; history): hook v hold 0:38: hook is up in this fight; its call is not a retreat
+open w2-4629-8 (flag; history): hook v hold 3:12: an intentional delay: hook holds its flag and plays 7 v 7 with the power play until 4:14; one flag exchange with the next row
+open w2-4629-9 (flag; history): hook v hold 4:10: hold has no flag in hand; it sends its 8 back to run
+open w2-4629-13 (push flagger; history): hook v hold 5:40: a very fast cap that the push did little to; the engine measures 63 s from a pickup at 5:09 against a usual 21 s
+open w2-4629-16 (numbers; history): hook v hold: a 5 v 4 from 7:01 that the engine did not read
+open w2-4629-17 (split; history): hook v hold: 2 v 2 from 7:40, where the engine reads 3 v 2
+open w2-4629-25 (split; history): hook v hold 10:38: the defender is hold's 8 Ritualist; the Prot only from 11:29
+history w2-4629-30 (split; his mark: wrong) hook v hold, Nomad's 12:46-13:24: no longer holds
+open w2-4629-31 (numbers; history): hook v hold 13:04: not a clear numbers advantage, the fight is too messy
+open w2-4629-34 (split; history): hook v hold: the split starts at 14:09; the engine starts it at 14:32, when the fighting starts
+open w2-4629-41 (numbers; history): hook v hold: 6 v 6 until 18:58, when hook's 8 Monk leaves; then a clear power play for hold until 19:25
+open w2-4629-43 (split; history): hook v hold: the split starts at 18:44 with two, defended by the Air Ele and the Ritualist; 3 v 2 from 19:14 when the 8 Monk joins; the Prot and the Air Ele swap at 19:47
+open w2-4629-missed (missed; history): hook v hold 1:18: hold's Air Ele (and maybe its main team) pushes hook's flag; not read. Also the opening: hook leaves one back for the next flag
+history w2-427c-3 (flag; his mark: wrong) cope v Team, Jade 2:43-5:43: no longer holds
+open w2-427c-18 (base res; history): cope v Team 11:40: Team has 7 in cope's base, where the engine read 6
+history w2-eea5-6 (flag; his mark: wrong) RJT v RACK, Nomad's 1:41-2:56: no longer holds
+history w2-eea5-8 (flag; his mark: wrong) RJT v RACK, Nomad's 2:23-3:11: no longer holds
+open w2-eea5-15 (split; history): RJT v RACK 4:06: 'this is now the mainteam fight I think'. Claude's reading: from about 4:18 to 4:36 the teams stand together (8 v 8 at 4:24), which the engine still tells inside RACK's split of 4:06 to 4:58
+now passes, was open: f1-5168-4 (numbers): Men v Crew 3:38 (Visible, partly): 'men did not stay at the stand, it fell back to own footies'
+now passes, was open: f1-5168-40 (base res): Men v Crew, Jade 27:40: he graded it No decision: base res at 28 minutes doesn't matter as the match ends at 28 min no matter what
+now passes, was open: f1-572c-14 (push flagger): Men v hold, Meditation 3:12: he graded it No decision
+now passes, was open: f1-572c-14 (push flagger): Men v hold, Meditation 3:12: he graded it No decision
+now passes, was open: f1-572c-54 (flag): Men v hold, Meditation 17:33: he graded it No decision: single run is already described; and hold's prot does not run
+open f1-572c-57 (split; visible): Men v hold 18:06 (Visible, incorrect, kind): 'this is a collapse, not a split'
+now passes, was open: f1-572c-62 (numbers): Men v hold, Meditation 19:36: told as context; he graded it a visible decision: 5v4 men has player advantage
+now passes, was open: f1-af83-13 (push flagger): HC v hdm, Jade 8:34: he graded it No decision: I don't see any flag push here
+now passes, was open: f1-af83-13 (push flagger): HC v hdm, Jade 8:34: he graded it No decision: I don't see any flag push here
+history c1-2 (flag; his mark: partly) Men v RACK, Nomad's 0:51-3:51: no longer holds
+open p3-1 (split; history): Apes v cope 11:20 (picked row): 'players on the way to collapse ... but I'm not sure. This seems rare': held, not built (R-582)
+open p4-1 (lord; visible): Book v hook 23:11: his 'against 4 defending'. Open: the Lord line counts the defenders over the whole held row (22:08 to the kill), not at 23:11.
+
+The review key: 323 classic, pass, 9 history, does not hold (reported; blocks nothing), 129 history, holds, 376 no check (not marked, or nothing to test), 23 none, holds, 27 visible, holds, 5 weak, holds 
+Open checks that hold now, of the open checks, by set: f1: 8 of 9; p3: 0 of 1; p4: 0 of 1; w1p1: 0 of 11; w1p2: 2 of 8; w2: 0 of 14
+Classic rows by kind of play (passing of checked): base res 25/25; boost 28/28; collapse 6/6; flag 63/63; lord 12/12; numbers 49/49; opening 6/6; pinned 38/38; push flagger 9/9; split 87/87

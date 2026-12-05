@@ -1,0 +1,170 @@
+Kill attempts (R-708, R-713): 31,667 spikes (400 or more on one player inside 3 s) in 1006 matches; 10,428 killed (33%).
+Each is read to its own outcome: the target's death, or 8 s after the first big hit. Rates side by side are not causes: stage X3 tests each on unseen matches.
+
+A. How tightly the big hits landed (thirds at 0.6 and 1.9 s; R-701)
+   within 0.6 s                                                36.9% of 11180
+   0.6 to 1.9 s                                                32.5% of 10332
+   over 1.9 s                                                  29.0% of 10155
+
+B. The strip on the target (R-701, R-708)
+   no strip                                                    37.2% of 19576
+   a strip before the first big hit                            33.1% of  1777
+   a strip at or after it                                      24.9% of 10314
+   prots up at the first hit, no strip                         20.5% of  4183
+   prots up at the first hit, a prot stripped                  22.4% of  3423
+
+C. Pressure on the target's monks (interrupts, knockdowns, Dazed; R-708)
+   none                                                        34.7% of 20588
+   some, before the first big hit                              37.9% of  4309
+   some, at or after it                                        24.4% of  6770
+
+D-prot. Missed by the defence: a prot ready on a monk in reach who was not busy, not cast on the target
+   missed (and not taken by anyone else)                       50.8% of  6945
+   missed by one, taken by another                             14.7% of  6209
+   taken, nobody missed it                                     16.7% of 10007
+   no chance either way                                        50.7% of  8506
+
+D-heal. Missed by the defence: a heal ready on a monk in reach with energy, who was not busy, not cast on the target before the outcome
+   missed (and not taken by anyone else)                       64.2% of  4688
+   missed by one, taken by another                             15.7% of  2178
+   taken, nobody missed it                                     13.9% of 12636
+   no chance either way                                        43.7% of 12165
+
+D-interrupt. Missed by the defence: a spike skill cast with an interrupt of ours ready and in range, and it went off (on a spike of 400 or more only, R-805)
+   missed (and not taken by anyone else)                       27.0% of 13861
+   missed by one, taken by another                             14.6% of   721
+   taken, nobody missed it                                     20.2% of   935
+   no chance either way                                        39.5% of 16150
+
+D-strip. Missed by the attack: a prot on the target with a strip of ours ready and in range, and none came
+   missed (and not taken by anyone else)                       22.3% of  1417
+   missed by one, taken by another                                          
+   taken, nobody missed it                                     22.4% of  3423
+   no chance either way                                        34.8% of 26827
+
+D-pressure. Missed by the attack: an interrupt of ours ready on one of their monks in reach of the target, and none landed on their monks
+   missed (and not taken by anyone else)                       31.9% of 10298
+   missed by one, taken by another                                          
+   taken, nobody missed it                                     27.3% of  6899
+   no chance either way                                        36.3% of 14470
+
+D-let through. Missed by the attack: a prot or heal for the target on the list of skills worth interrupting that landed, with an interrupt of ours ready, in reach and with time to react (on a spike of 400 or more only, R-850)
+   missed (and not taken by anyone else)                       12.4% of  3314
+   missed by one, taken by another                             21.7% of   152
+   taken, nobody missed it                                     36.0% of  2174
+   no chance either way                                        35.3% of 26027
+
+E. Every missed chance of the defence counted (none ranked, R-713)
+   0                                                           38.4% of  8799
+   1                                                           27.4% of  7393
+   2                                                           28.3% of  5996
+   3+                                                          35.0% of  9479
+
+F. Every missed chance of the attack counted
+   0                                                           35.1% of 19307
+   1                                                           33.8% of  9591
+   2+                                                          14.4% of  2769
+
+Not counted as chances: 65 times a monk with a prot or heal ready was busy on another player under pressure (R-711); 406 times he was out of energy (R-681).
+
+G. Stage X3: each kind of missed chance tested on unseen matches (R-713). Among the attempts where the chance was there for that side, those where it was
+   taken (by anyone in time, R-715) against those where it was missed, all within the first 1.5 s; like with like = killed less the kill expected from the
+   situation at the first big hit (target, prots on him, health and ceiling, healers in range, hexes, distance from his group, attackers), the expectation fitted
+   without the attempt's group of matches. Passes: the 90% range over whole matches clear, and the right sign in every group of matches but 1.
+              side                taken           missed         like with like, points  groups  verdict          late (apart)
+   prot       defence  16216  15.9% killed  6945  50.8%    -29.8 ( -31.0 to  -28.4)       10/10  passes           
+   heal       defence  14814  14.2% killed  4688  64.2%    -46.7 ( -48.1 to  -45.3)       10/10  passes           
+   interrupt  defence    309  21.7% killed  5410  30.1%    -12.4 ( -16.8 to   -7.8)        9/10  passes           
+   strip      attack    1338  32.2% killed  1417  22.3%     +6.4 (  +3.7 to   +8.9)        8/10  fails            3675, 27.5% killed
+   pressure   attack    3911  35.6% killed 10298  31.9%     -0.3 (  -1.6 to   +1.2)        5/10  fails            2988, 16.4% killed
+   let through attack     535  39.3% killed  1001  18.2%    +12.6 (  +9.1 to  +16.6)       10/10  passes           
+   Checked kinds that may be told as faults: prot, heal, interrupt, let through; not faults: strip, pressure.
+   Told as faults by his ruling whatever the check shows (R-744): strip, let through.
+   Told as a fault on a spike by his ruling (R-805), the check beside it: interrupt: passes.
+
+H1. On the spikes and bursts: the target's own play, what the spike went into, Deep Wound, Shadow Shroud, his monks stopped
+                                                             should            with it         without it       like with like, points  groups  verdict
+   a damage-raising stance up on him (R-740)              kill more    474  25.3% killed    555  20.4%    +11.1 (  +7.2 to  +15.4)     10/10  passes  [a fault by his ruling]
+                                                        (against the same players in the same matches, out of a stance)
+                                                        (the plain test, against every attempt without it:  31178  33.0%   +2.5 (  -0.6 to   +6.2), 6/10, fails)
+   a block up on him, over a third of the spike attacks   kill less   3223  21.5% killed  16373  32.9%     -5.8 (  -7.3 to   -4.5)     10/10  passes  [a why of the attack's (R-831)]
+                                                        (the block itself left out of the prots held level; the other prots on him still are)
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:  16373  32.9%   +1.4 (  +0.0 to   +2.7), 2/10, reads backwards)
+   spell immunity up on him, the spike with spells in it   kill less     79  29.1% killed  28762  32.1%     -1.1 (  -9.2 to   +6.8)      4/10  fails  [a why of the attack's]
+                                                        (the immunity itself left out of the prots held level)
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:  28762  32.1%   +6.7 (  -1.4 to  +14.5), 3/10, fails)
+   Deep Wound carried and not on him in time (R-751)      kill less  14774  31.0% killed  12027  34.5%     -5.2 (  -6.2 to   -4.2)     10/10  passes  [a why of the attack's]
+   Deep Wound left on him, a removal ready (R-725)        kill more   2858  54.4% killed  12672  29.3%    +27.1 ( +25.3 to  +28.9)     10/10  passes  [a fault by his ruling]
+   Shadow Shroud on him at the spike                      kill more    688  45.8% killed  30964  32.6%     +9.7 (  +6.1 to  +13.6)     10/10  passes  [context: the attack's good play]
+   a monk of his stopped at the spike                     kill more   3906  31.4% killed  27746  33.1%     +6.0 (  +4.7 to   +7.3)     10/10  passes  [context: the attack's good play]
+   Shadow Shroud, against the same team's other spikes    kill more    688  45.8% killed   1346  36.3%    +14.9 ( +11.2 to  +18.8)     10/10  passes  [the attack's good play (R-849)]
+                                                        (no prots held level (none can be cast on him); the same teams in the same matches)
+                                                        (kept by his ruling, R-849, whatever the groups bar says)
+                                                        (the plain test, against every attempt without it:  30964  32.6%   +9.7 (  +6.1 to  +13.6), 10/10, passes)
+   a spike: a prot stripped before the first big hit      kill more    520  41.0% killed    411  26.8%    +10.3 (  +5.2 to  +15.2)      7/10  fails  [the strip that matters (R-835)]
+                                                        (against prots on him before, a strip ready and none that matters; the prots before the strip held level)
+                                                        (kept by his ruling, R-842, whatever the groups bar says)
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:    411  26.8%   -0.1 (  -5.0 to   +4.7), 5/10, fails)
+   a burst: a prot or heal stripped before it             kill more    810  26.7% killed   1006  20.5%     +2.7 (  +0.2 to   +5.6)      7/10  fails  [the strip that matters (R-835)]
+                                                        (against the same, on bursts)
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:   1006  20.5%   -5.0 (  -7.7 to   -2.0), 3/10, reads backwards)
+   a spike: a strip took a prot or heal that landed during it   kill more   2331  20.0% killed   4319  14.4%     +8.2 (  +6.2 to  +10.1)      9/10  passes  [the strip that matters (R-835)]
+                                                        (against an enchantment prot or heal that landed on him during it and no strip took: a strip can only take what the monks put on)
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:   4319  14.4%   +8.5 (  +6.6 to  +10.5), 9/10, passes)
+   a spike:   ... the strip dealing damage (Shatter)      kill more   2060  19.2% killed   4319  14.4%     +7.5 (  +5.6 to   +9.5)      9/10  passes  [the strip that matters (R-835)]
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:   4319  14.4%   +7.8 (  +6.0 to   +9.8), 9/10, passes)
+   a spike:   ... the strip dealing none                  kill more    271  26.2% killed   4319  14.4%    +13.2 (  +8.6 to  +17.5)     10/10  passes  [the strip that matters (R-839)]
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:   4319  14.4%  +13.8 (  +9.2 to  +18.1), 10/10, passes)
+   a spike: a damaging strip during it that took neither   kill more    562  34.7% killed   5846  38.1%     -1.2 (  -4.4 to   +2.0)      2/10  fails  [damage like any other, no strip (R-840)]
+                                                        (against the spikes with no strip at all; evidence only: its damage is in the spike's own sum)
+   a burst: a strip took a prot or heal that landed during it   kill more   3595  13.7% killed   9185  12.1%     +4.6 (  +3.6 to   +5.9)     10/10  passes  [the strip that matters (R-835)]
+                                                        (against the same, on bursts)
+                                                        (the plain test, the prots on him at the first big hit held level, as for the other kinds:   9185  12.1%   +5.1 (  +4.0 to   +6.4), 10/10, passes)
+   a prot or heal of his monks' for him interrupted       kill more   2325  35.1% killed  20775  20.6%    +10.2 (  +8.6 to  +11.8)     10/10  passes  [the attack's good play (R-836)]
+   one of his monks knocked down at the spike             kill more   1103  34.4% killed  30549  32.8%     +9.3 (  +7.2 to  +11.8)     10/10  passes  [the attack's good play (R-836)]
+                                                        (kept by his ruling, R-842, whatever the groups bar says)
+
+H2. The interrupt on a burst on a hurt player: not asked, never a fault (R-805); kept as evidence
+                                                             should            with it         without it       like with like, points  groups  verdict
+   an interrupt ready and the skill went off              kill more   7564  25.9% killed    389  25.7%     +4.7 (  +1.2 to   +8.2)      8/10  fails  [not a fault (R-805)]
+
+H3. On the 16,817 times a player was kept in danger: a prot, a heal, Deep Wound left on him
+                                                             should            with it         without it       like with like, points  groups  verdict
+   a prot ready and not cast on him                       kill more   5322  35.7% killed   5946  13.3%    +19.6 ( +18.0 to  +21.1)     10/10  passes  [a fault (checked)]
+   a heal ready and not cast on him                       kill more   3190  42.9% killed   4672  10.9%    +30.4 ( +28.6 to  +32.1)     10/10  passes  [a fault (checked)]
+   Deep Wound left on him, a removal ready (R-725)        kill more   1436  49.2% killed   5154  31.6%    +17.9 ( +15.3 to  +20.3)     10/10  passes  [a fault by his ruling]
+   A fault by his ruling stands whatever this shows (R-744); none of them reads backwards.
+
+I. The spike package together (R-708): by when the part landed against the first big hit, killed less expected against the same attempts with the part ready
+   and not done; after the first big hit, against those of them whose target was still alive when it landed (points, 90% range over whole matches; in brackets
+   the figure against every such attempt, which a late part cannot be set against); blank under the floor of attempts
+   the strip of a prot, against 1417 attempts with it ready and not done
+      -3.0 to  -1.5 s    136     -0.3 (-5.6 to +5.5)
+      -1.5 to  -0.5 s     81     -3.9 (-9.8 to +2.1)
+      -0.5 to  +0.0 s     54     -6.1 (-12.9 to +1.7)
+      +0.0 to  +0.5 s   1813     +2.5 (-0.1 to +4.8)
+      +0.5 to  +1.0 s    274     +4.8 (+0.6 to +9.0)  clear   [+1.5 against all 1417]
+      +1.0 to  +1.5 s    361     +4.6 (+0.7 to +8.4)  clear   [-0.5 against all 1417]
+      +1.5 to  +3.0 s    425     +4.8 (+1.6 to +8.0)  clear   [-2.9 against all 1417]
+      +3.0 to  +8.1 s    279     +8.4 (+5.1 to +11.8)  clear   [-6.5 against all 1417]
+   the first interrupt on his monks, against 10298 attempts with it ready and not done
+      -3.0 to  -1.5 s   1160     +1.1 (-0.8 to +3.3)
+      -1.5 to  -0.5 s    636     +1.0 (-2.0 to +4.1)
+      -0.5 to  +0.0 s    311     +2.3 (-2.2 to +6.9)
+      +0.0 to  +0.5 s    931     -2.9 (-5.1 to -0.3)  clear
+      +0.5 to  +1.0 s    375     +3.4 (-0.3 to +7.2)   [-0.1 against all 10298]
+      +1.0 to  +1.5 s    428     +4.0 (+0.6 to +7.3)  clear   [-2.5 against all 10298]
+      +1.5 to  +3.0 s   1089     +8.0 (+6.0 to +9.9)  clear   [-4.5 against all 10298]
+      +3.0 to  +8.1 s   1969     +1.6 (+0.2 to +2.8)  clear   [-21.3 against all 10298]
+
+J. The spike thrown (R-837): what was aimed at a player, whatever landed
+   31,100 in 1004 matches; 19.9% killed; 54% landed as a kill attempt (400 landed inside 3 s, or a burst on a hurt player).
+                                                   spikes   killed  landed, middle  an attempt     like with like against neither  groups  verdict
+   neither Aegis nor a block on him                 24269    22.5%             286         57%
+   Aegis on him as the first skill lands              157    10.2%              60         20%          -12.5 ( -16.3 to   -8.1)     10/10  passes
+   Aegis coming during it                            1615     2.0%             252         40%          -20.9 ( -22.0 to  -19.7)     10/10  passes
+   a block on him at its start, no Aegis             5059    13.3%             266         48%           -7.2 (  -8.2 to   -6.1)     10/10  passes
+   Aegis coming during it, against targets still alive    1615     2.0%                                      -17.4 ( -18.3 to  -16.3)     10/10  passes
+                                                  (against the 23,081 plain spikes whose target was alive 1.8 s after the first skill, the middle of when Aegis came: 18.5% died after it)
+   Into Aegis: 1,772 spikes thrown, 1,174 spells that stopped on it (812 spikes with one or more); against 3,994 stopping with no interrupt on the 24,269 with neither.
+written: /tmp/families/out/attempts_cases.json

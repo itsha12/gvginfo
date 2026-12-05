@@ -1,0 +1,40 @@
+{
+ "attempts": 48508,
+ "matches": 1007,
+ "cuts": {},
+ "kinds": {
+  "the attack's frontline snared": {
+   "with": [
+    3429,
+    21.4
+   ],
+   "without": [
+    45079,
+    32.7
+   ],
+   "spikes_with": 2040,
+   "difference": -13.106114187123751,
+   "range": [
+    -14.628086866337357,
+    -11.590350975259565
+   ],
+   "groups_right": [
+    10,
+    10
+   ],
+   "verdict": "passes"
+  }
+ },
+ "position_faults": {
+  "pass": [],
+  "engine": [],
+  "paused": true
+ },
+ "rows": {
+  "flail": {
+   "rows": 4822,
+   "matches": 187,
+   "amount": 27483.7
+  }
+ }
+}

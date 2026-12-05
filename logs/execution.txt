@@ -1,0 +1,848 @@
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+Execution of a play over the whole play (R-710), both teams by the same measures, on 1007 matches: 26166 plays whose players met somebody; set aside, no position on the play, no winner recorded, or the flag lead not read: 15922; set aside, its players met nobody in the window: 1984; set aside, too short for a reading (under 6 s): 275
+
+A. The record: the middle of each measure by kind of play, the team making the play / the enemy it meets (blank: under the floor of plays)
+                                  numbers, up       numbers, down split, the split's   split, the defence    held in its base            base res   push on a flagger      flagger pushed
+   plays                                 5696                5123                4195                3800                2551                1921                1440                1440
+   dmg                        62.00 /   34.80     41.20 /   54.10     28.40 /   13.90     39.90 /   20.70     53.80 /   50.50     58.30 /   38.20     94.80 /   13.95     24.15 /   29.75
+   dmg_v_usual                 1.04 /    0.63      0.78 /    0.90      0.42 /    0.28      0.84 /    0.32      1.06 /    0.79      0.96 /    0.68      1.20 /    0.23      0.39 /    0.51
+   healer_share                0.43 /    0.21      0.20 /    0.41      0.33 /    0.00      0.11 /    0.27      0.21 /    0.42      0.40 /    0.22      0.09 /    0.00      0.02 /    0.00
+   focus                       0.44 /    0.47      0.48 /    0.46      0.64 /    0.73      0.62 /    0.71      0.42 /    0.44      0.40 /    0.43      0.76 /    1.00      0.79 /    1.00
+   spikes                      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   interrupts                  0.24 /    0.00      0.00 /    0.20      0.00 /    0.00      0.00 /    0.00      0.19 /    0.28      0.20 /    0.20      0.00 /    0.00      0.00 /    0.00
+   interrupts_on_healers       0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   knockdowns                  0.08 /    0.00      0.00 /    0.19      0.00 /    0.00      0.00 /    0.00      0.00 /    0.26      0.20 /    0.00      0.00 /    0.00      0.00 /    0.10
+   knockdowns_on_casting       0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   disable                     0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   castprev                    0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   degen                       3.10 /    2.00      1.70 /    3.20      0.30 /    0.00      0.00 /    1.30      2.40 /    3.20      2.90 /    2.40      1.85 /    0.00      0.00 /    1.10
+   kite                        0.75 /    1.25      1.16 /    1.04      0.00 /    0.45      0.00 /    0.45      0.97 /    0.68      0.60 /    1.00      0.00 /    1.50      0.27 /    0.97
+   baits                       0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   strips                      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.10      0.20 /    0.00      0.00 /    0.00      0.00 /    0.00
+   strips_wasted               0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   blind_secs                  0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   hex_secs                    7.24 /    3.71      4.82 /    6.05      2.91 /    0.56      4.29 /    0.81      5.02 /    4.85      6.06 /    3.62      9.04 /    1.43      6.70 /    1.36
+   hex_removed                 0.06 /    0.12      0.00 /    0.12      0.00 /    0.00      0.00 /    0.00      0.06 /    0.20      0.20 /    0.20      0.00 /    0.00      0.00 /    0.00
+   npc_dmg                     0.80 /    0.00      0.00 /    0.00     15.80 /    0.00      0.00 /   11.20      0.00 /   33.00     17.60 /    0.00      0.00 /    0.00      0.00 /    0.00
+   npc_heal                    0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00     53.86 /    0.00      0.00 /   21.20      0.00 /    0.00      0.00 /    0.00
+   into_ready                  0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   blind_attacks               0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   off_shield                  0.43 /    0.33      0.33 /    0.41      0.46 /    0.39      0.40 /    0.41      0.36 /    0.47      0.43 /    0.35      0.52 /    0.24      0.00 /    0.43
+   drain                       1.22 /    0.00      0.00 /    0.83      0.00 /    0.00      0.00 /    0.00      0.42 /    0.83      1.38 /    0.40      0.00 /    0.00      0.00 /    0.00
+   drain_on_monks              0.50 /    0.00      0.00 /    0.50      0.41 /    0.00      0.21 /    0.07      0.16 /    0.50      0.38 /    0.00      0.09 /    0.00      0.00 /    0.00
+   spike_spread                1.60 /    1.70      1.70 /    1.55      1.90 /    1.80      1.70 /    2.10      1.70 /    1.45      1.40 /    1.70      1.90 /    2.02      1.80 /    2.00
+   spikes_on_healers           0.50 /    0.00      0.00 /    0.40      0.50 /    0.00      0.00 /    0.50      0.00 /    0.50      0.25 /    0.00      0.00 /    0.00      0.00 /    0.00
+   dazed_casts                 0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   blind_front_secs            0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   blind_def_secs              0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   strip_right                 0.50 /    0.50      0.50 /    0.50      0.67 /    0.50      0.50 /    0.50      0.40 /    0.50      0.50 /    0.33      0.50 /    0.50      0.50 /    0.50
+   strip_value                 2.33 /    0.00      0.00 /    2.39      0.00 /    0.00      0.00 /    0.00      0.17 /    2.53      2.22 /    0.30      0.00 /    0.00      0.00 /    0.85
+   hex_right                   0.75 /    0.67      0.64 /    0.75      0.92 /    0.83      1.00 /    0.75      0.60 /    0.67      0.67 /    0.67      0.78 /    0.75      1.00 /    0.75
+   cripple_secs                0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.21 /    0.00      3.42 /    0.00      0.00 /    1.52      0.00 /    0.00      0.00 /    0.00
+   escapes_ready               1.00 /    1.00      1.00 /    1.00      1.00 /    1.00      1.00 /    1.00      1.00 /    1.00      1.00 /    1.00      1.00 /    1.00      1.00 /    1.00
+   intr_tried                  0.29 /    0.08      0.05 /    0.25      0.00 /    0.00      0.00 /    0.00      0.25 /    0.34      0.20 /    0.20      0.00 /    0.00      0.00 /    0.00
+   intr_missed_share           0.33 /    0.33      0.33 /    0.33      0.33 /    0.33      0.33 /    0.33      0.33 /    0.33      0.33 /    0.33      0.33 /    0.33      0.33 /    0.29
+   intr_slow_share             0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.08 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   spike_kill_share            0.50 /    0.00      0.00 /    0.33      0.00 /    0.00      0.00 /    0.00      0.00 /    0.50      0.50 /    0.00      0.00 /    0.00      0.00 /    0.00
+   res_tried                   0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00      0.00 /    0.00
+   res_first_s                 6.80 /    5.20      4.00 /    7.20     15.60 /   16.50      9.60 /   11.60     10.40 /    8.20      2.00 /   25.40      9.25 /    7.70     14.20 /    7.40
+   res_stopped_share           0.33 /    0.67      0.67 /    0.33      0.07 /    0.50      0.50 /    0.50      0.50 /    0.50      0.50 /    0.50      0.50 /    0.50      0.50 /    0.50
+   ground_back              -299.00 /  245.00    399.00 / -418.00  -1401.50 /  297.00    633.00 / -634.00    256.00 / -220.00    -94.00 /  193.50     57.50 / -188.00   -373.00 /  -55.00
+   water_share                 0.70 /    0.68      0.68 /    0.72      0.70 /    0.71      0.70 /    0.69      0.75 /    0.67      0.58 /    0.70      0.67 /    0.66      0.62 /    0.72
+   disrupt_right               0.50 /              1.00 /              0.33 /              1.00 /              0.80 /                   /                   /                   /        
+   dmg_on_front                0.15 /                   /              0.03 /              0.13 /                   /                   /                   /                   /        
+   What each is: dmg = damage on their players, hits and degen, a living player a 10 s; dmg_v_usual = the hits in that damage against the usual of the players alive (1.0 is the usual; the usual is of hits); healer_share = share of that damage on their backline monks (offence or defence: no direction, R-304); focus = share of that damage on the one player hit most; spikes = bursts of 450 or more on one player inside 2 s, a 10 s; interrupts = interrupts landed, a 10 s; interrupts_on_healers = interrupts landed on their backline monks, a 10 s; knockdowns = knockdowns landed, a 10 s; knockdowns_on_casting = knockdowns landed on a player who was casting, a 10 s; disable = skill-seconds disabled on them (Complicate, Power Lock, Power Block, Blackout), a 10 s; castprev = casts of theirs punished by Shame, Guilt or Diversion, a 10 s; degen = degen landed on their players, health a living player a 10 s (gvg.report's, in the damage above too); kite = seconds their melee chased without hitting (kiting and pre-kiting), a 10 s; baits = their interrupts thrown at a cancelled cast, a 10 s; strips = useful strips (a prot off a player under attack, or an enchantment off their midline or frontline), a 10 s; strips_wasted = strips that removed nothing, a 10 s; blind_secs = seconds their physical attackers spent Blind, a 10 s; hex_secs = hex-seconds kept on them, a 10 s; hex_removed = hexes removed from our own players, a 10 s; npc_dmg = damage on their NPCs, a living player a 10 s; npc_heal = healing on our own NPCs, a 10 s; into_ready = casts of a skill worth interrupting by a backline monk, started with an enemy interrupt ready and in range, and interrupted, a 10 s (R-743); blind_attacks = attacks made while Blind, a 10 s; off_shield = share of the damage taken that landed on a player off his shield set and not casting (players who carry a shield set); drain = energy taken from their players (Energy Surge, Energy Burn, Mind Wrack, Power Leak, Shame, Guilt, Malaise), points a 10 s; drain_on_monks = share of that energy taken from their backline monks (offence or defence: no direction, R-692); spike_spread = how far apart the big hits of a spike landed, seconds, the middle spike (off-timed spikes, R-701); spikes_on_healers = share of the spikes on their healers (offence or defence: read against the play's job, R-709); dazed_casts = casts started while Dazed, a 10 s; blind_front_secs = seconds their frontline spent Blind, a 10 s; blind_def_secs = seconds Blind on players who had just hit our healers (defensive Blind), a 10 s; strip_right = share of the strips that took the most valuable enchantment in range; strip_value = worth of the enchantments stripped (their measured output a second), a 10 s; hex_right = share of the hex removals that took the most costly hex in range off our players; cripple_secs = seconds their players spent Crippled, a 10 s (on a flag runner, the control the old run node read); escapes_ready = share of the speed and escape skills on our bars off recharge as the play starts; intr_tried = targeted interrupts thrown at them, landed or missed, a 10 s (gvg.report's attempts); intr_missed_share = share of those that missed; intr_slow_share = share of those that missed because the cast finished first (thrown late); spike_kill_share = share of our spikes on them that killed (the conversion of an advantage into kills); res_tried = resurrection casts started on our dead, a 10 s; res_first_s = seconds from the start of the play to our first res cast, where a player of ours lay dead at its start; res_stopped_share = share of our res casts interrupted or cancelled; ground_back = how far our group fell back towards our own pit over the first 20 s, game units (negative: it advanced); water_share = share of our time in the flag stand area spent in its healing water (halls with water labelled: Druid's Isle, R-314); disrupt_right = share of our knockdowns and interrupts on the right players for the job (to kill: their backline monks; to hold: their damage dealers); dmg_on_front = share of our damage on their frontline when the job is to kill (warriors take less and stop only offence, R-702)
+
+B. Does it go with what followed? The plays in the upper third of a measure against those in the lower third (or any against none where most plays have none).
+   * = the 90% range over whole matches leaves out no difference. 60 s before = the same comparison on what the minute before had done: a measure that tells the past as
+   well as what followed marks the situation and is never a fix. apart = how far apart the two groups' chances of winning already were. reads backwards = against the
+   direction a player expects: likely a reaction to how the fight was going. The enemy's execution is read from our side: more of theirs should cost us.
+
+   numbers, up (5696 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1905 v 1901    +2.03 (+1.35 to +2.64)*    +1.86 (+1.70 to +1.99)*     +0.4     +17   
+     dmg_v_usual            1891 v 1901    +1.66 (+0.99 to +2.38)*    +1.55 (+1.38 to +1.69)*     -0.0     +15   
+     healer_share           1905 v 1875    +0.70 (+0.07 to +1.32)*    +0.76 (+0.62 to +0.89)*     +0.9      +7   marks the situation
+     focus                  1874 v 1927    -3.80 (-4.49 to -3.09)*    -2.23 (-2.38 to -2.08)*     -0.9     -17   
+     spikes                  622 v 5074    +3.11 (+2.09 to +4.12)*    +1.34 (+1.14 to +1.53)*     -0.5     +11   
+     interrupts             1966 v 2206    +2.50 (+1.85 to +3.15)*    +1.24 (+1.09 to +1.37)*     +0.1     +16   
+     interrupts_on_healers  1902 v 3290    +2.40 (+1.87 to +2.97)*    +1.11 (+0.96 to +1.24)*     -0.0     +12   
+     knockdowns             1901 v 2835    +1.42 (+0.77 to +2.10)*    +1.08 (+0.93 to +1.22)*     +0.9     +13   marks the situation
+     knockdowns_on_casting  1075 v 4621    +2.02 (+1.31 to +2.69)*    +0.95 (+0.80 to +1.11)*     +0.4     +11   
+     disable                1874 v 3822    +2.10 (+1.39 to +2.77)*    +0.88 (+0.76 to +1.02)*     +0.4     +10   
+     castprev                482 v 5214    +1.47 (+0.42 to +2.55)*    +0.82 (+0.57 to +1.05)*     -1.1      +7   marks the situation
+     degen                  1907 v 1992    +1.29 (+0.57 to +2.03)*    +0.91 (+0.76 to +1.11)*     +1.4      +7   marks the situation
+     kite                   1899 v 1941    -0.10 (-0.85 to +0.62)     -0.24 (-0.39 to -0.09)*     -0.8      -3   
+     baits                   446 v 5250    +0.77 (-0.14 to +1.74)     +0.43 (+0.21 to +0.63)*     -0.5      +6   
+     strips                 1952 v 2885    +1.46 (+0.81 to +2.10)*    +0.54 (+0.41 to +0.67)*     -0.4      +3   
+     strips_wasted          1904 v 3153    +1.28 (+0.56 to +1.85)*    +0.91 (+0.79 to +1.05)*     +0.5     +10   reads backwards: likely a reaction
+     blind_secs              336 v 5360    +1.10 (-0.24 to +2.37)     +0.36 (+0.07 to +0.61)*     -0.3      +1   
+     hex_secs               1899 v 1902    +0.45 (-0.27 to +1.10)     +0.32 (+0.13 to +0.48)*     +1.3      +2   
+     hex_removed            1950 v 2831    +0.59 (-0.08 to +1.23)     +0.28 (+0.14 to +0.42)*     +0.2      +5   
+     npc_dmg                1900 v 2797    +2.46 (+1.87 to +3.12)*    +1.68 (+1.55 to +1.82)*     +2.0     +25   marks the situation
+     npc_heal               1021 v 4675    +1.84 (+1.14 to +2.62)*    +0.00 (-0.17 to +0.17)      -1.0      -8   marks the situation
+     into_ready              631 v 5065    +0.57 (-0.29 to +1.42)     -0.35 (-0.53 to -0.19)*     -1.5      -7   
+     blind_attacks           219 v 5477    +1.43 (+0.26 to +2.62)*    +1.03 (+0.65 to +1.41)*     +0.8     +13   reads backwards: likely a reaction
+     off_shield             1785 v 1843    +0.14 (-0.56 to +0.83)     +0.85 (+0.69 to +1.01)*     +1.1     +12   
+     drain                  1913 v 2356    +0.78 (+0.20 to +1.38)*    +0.54 (+0.40 to +0.70)*     +0.1      +4   
+     drain_on_monks         1114 v 1124    +0.42 (-0.57 to +1.33)     +0.19 (-0.00 to +0.38)      -0.3      +2   
+     spike_spread            530 v  536    -2.05 (-3.26 to -0.81)*    -0.18 (-0.44 to +0.05)      +0.1      -2   
+     spikes_on_healers       529 v  644    -0.73 (-2.19 to +0.62)     +0.73 (+0.49 to +0.95)*     +0.3      +8   
+     dazed_casts             161 v 5535    +0.39 (-1.09 to +2.09)     +0.02 (-0.35 to +0.37)      -1.1      -2   
+     blind_front_secs        296 v 5400    +1.02 (-0.46 to +2.41)     +0.37 (+0.06 to +0.65)*     -0.3      -1   
+     blind_def_secs           87 v 5609    +1.45 (-0.72 to +3.52)     +0.38 (-0.07 to +0.78)      -0.5      -2   
+     strip_right            1195 v 1309    +0.74 (-0.10 to +1.63)     +0.11 (-0.08 to +0.28)      +0.2      +1   
+     strip_value            1902 v 2156    +2.10 (+1.35 to +2.74)*    +1.00 (+0.85 to +1.12)*     +0.1      +7   
+     hex_right              1366 v 1170    -0.04 (-0.90 to +0.79)     -0.30 (-0.49 to -0.11)*     -0.4      -3   
+     cripple_secs           1904 v 3565    +0.57 (+0.02 to +1.13)*    +0.05 (-0.08 to +0.18)      -0.3      -4   
+     intr_tried             1906 v 2127    +2.02 (+1.35 to +2.73)*    +0.97 (+0.83 to +1.13)*     +0.3     +15   
+     intr_missed_share      1460 v 1313    -0.82 (-1.63 to -0.04)*    -0.05 (-0.23 to +0.14)      +0.4      -2   
+     intr_slow_share        1239 v 2121    -0.28 (-1.00 to +0.43)     -0.09 (-0.24 to +0.07)      +0.2      -1   
+     spike_kill_share        533 v  643    +4.78 (+3.57 to +5.97)*    +2.63 (+2.38 to +2.88)*     +0.7     +18   
+     res_tried               165 v 5531    -1.56 (-3.84 to +0.94)     -0.98 (-1.36 to -0.58)*     -2.3     -14   
+     res_stopped_share        80 v   75    -0.52 (-5.39 to +4.42)     -0.40 (-1.04 to +0.37)      +2.1      +4   
+     ground_back            1899 v 1899    -1.63 (-2.33 to -0.98)*    -0.32 (-0.45 to -0.19)*     -1.7      -3   marks the situation
+     water_share             103 v   98    +4.17 (+0.33 to +7.79)*    -0.02 (-0.64 to +0.60)      +1.1      -1   
+     disrupt_right           977 v  915    +0.73 (-0.28 to +1.77)     +0.38 (+0.18 to +0.54)*     -0.5      +2   
+     dmg_on_front            951 v  948    +0.73 (-0.45 to +1.80)     -0.31 (-0.50 to -0.12)*     -0.3      -5   
+   numbers, up: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1904 v 1900    +0.65 (-0.05 to +1.32)     +0.27 (+0.13 to +0.45)*     -0.3      +2   
+     dmg_v_usual            1908 v 1917    -0.27 (-0.90 to +0.52)     -0.11 (-0.27 to +0.05)      -0.7      -0   
+     healer_share           1818 v 1799    +0.48 (-0.20 to +1.14)     -0.06 (-0.23 to +0.08)      -0.9      -1   
+     focus                  1811 v 1881    -2.36 (-3.01 to -1.73)*    -0.88 (-1.03 to -0.73)*     +0.2      -7   
+     spikes                  100 v 5596    -1.72 (-4.55 to +0.89)     +0.47 (-0.05 to +1.03)      +2.3     +11   
+     interrupts             1928 v 2945    +0.00 (-0.62 to +0.62)     -0.42 (-0.57 to -0.30)*     -0.3      -6   
+     interrupts_on_healers  1069 v 4627    +0.53 (-0.24 to +1.23)     -0.20 (-0.36 to -0.07)*     -0.8      -4   
+     knockdowns             1944 v 3125    -0.21 (-0.83 to +0.50)     -0.37 (-0.50 to -0.23)*     -0.3      -7   
+     knockdowns_on_casting   911 v 4785    +0.25 (-0.45 to +1.03)     -0.15 (-0.31 to +0.01)      +0.3      -5   
+     disable                1629 v 4067    +0.52 (-0.07 to +1.11)     -0.13 (-0.25 to -0.00)*     -0.4      -1   
+     castprev                192 v 5504    +0.66 (-0.87 to +2.43)     +0.39 (+0.02 to +0.77)*     +0.2      +7   
+     degen                  1916 v 2183    +1.55 (+0.96 to +2.18)*    +0.44 (+0.29 to +0.60)*     -0.4      +2   reads backwards: likely a reaction
+     kite                   1910 v 1903    +0.11 (-0.59 to +0.83)     -0.40 (-0.56 to -0.27)*     +0.3      -5   
+     baits                   644 v 5052    +3.00 (+2.12 to +3.90)*    +0.98 (+0.79 to +1.16)*     -0.3      +6   reads backwards: likely a reaction
+     strips                 1930 v 3542    -0.43 (-0.98 to +0.27)     -0.37 (-0.49 to -0.25)*     -0.5      -2   
+     strips_wasted          1844 v 3852    +0.39 (-0.20 to +0.99)     -0.22 (-0.33 to -0.09)*     -0.8      -3   
+     blind_secs              250 v 5446    +0.55 (-0.72 to +1.79)     +0.88 (+0.54 to +1.23)*     +1.0     +12   
+     hex_secs               1903 v 1899    -0.24 (-0.92 to +0.47)     -0.51 (-0.67 to -0.37)*     -0.8      -5   
+     hex_removed            1933 v 2666    -0.06 (-0.63 to +0.57)     -0.37 (-0.50 to -0.26)*     -0.0      -6   
+     npc_dmg                1771 v 3925    +1.38 (+0.77 to +2.06)*    -0.25 (-0.36 to -0.11)*     -1.4     -12   marks the situation
+     npc_heal               1899 v 3428    +0.97 (+0.33 to +1.60)*    +0.39 (+0.25 to +0.54)*     +1.0     +12   marks the situation
+     into_ready             1629 v 4067    +2.09 (+1.56 to +2.72)*    +1.01 (+0.87 to +1.12)*     +0.4     +12   
+     blind_attacks           264 v 5432    +0.72 (-0.83 to +2.05)     +0.25 (-0.07 to +0.54)      -0.6      -1   
+     off_shield             1905 v 1880    -0.09 (-0.74 to +0.59)     -0.30 (-0.44 to -0.18)*     +0.0      -5   
+     drain                  1908 v 3041    +0.22 (-0.45 to +0.89)     -0.39 (-0.54 to -0.25)*     -0.5      -3   
+     drain_on_monks          887 v 1490    -0.19 (-1.11 to +0.71)     -0.20 (-0.40 to -0.04)*     -1.2      -2   
+     spike_spread            123 v  128    +4.65 (+1.81 to +7.04)*    +0.42 (-0.23 to +1.03)      -3.2      -8   marks the situation
+     spikes_on_healers        99 v  252    +3.43 (+0.99 to +6.19)*    -0.14 (-0.71 to +0.45)      -0.7      -5   
+     dazed_casts             316 v 5380    +1.43 (+0.38 to +2.56)*    +0.86 (+0.59 to +1.11)*     -0.2     +13   
+     blind_front_secs        209 v 5487    +0.65 (-0.77 to +2.04)     +0.81 (+0.40 to +1.22)*     +0.6     +12   
+     blind_def_secs          115 v 5581    +0.93 (-0.75 to +2.69)     +1.49 (+1.02 to +1.99)*     +0.8     +16   
+     strip_right             875 v  925    +0.19 (-0.72 to +1.20)     -0.10 (-0.28 to +0.09)      -0.9      -3   
+     strip_value            1901 v 3105    -0.21 (-0.80 to +0.49)     -0.44 (-0.57 to -0.31)*     -0.9      -3   
+     hex_right              1291 v 1520    -0.99 (-1.80 to -0.23)*    -0.56 (-0.72 to -0.38)*     -1.2      -2   marks the situation
+     cripple_secs           1899 v 3007    +1.84 (+1.15 to +2.51)*    +1.24 (+1.10 to +1.36)*     +1.7     +19   reads backwards: likely a reaction; marks the situation
+     intr_tried             1938 v 2816    -0.13 (-0.79 to +0.51)     -0.47 (-0.61 to -0.34)*     -0.8      -6   
+     intr_missed_share      1135 v 1166    -0.21 (-0.92 to +0.65)     +0.33 (+0.17 to +0.52)*     -0.4      +6   
+     intr_slow_share         999 v 1685    +0.40 (-0.35 to +1.21)     +0.28 (+0.11 to +0.44)*     +0.1      +6   
+     spike_kill_share         73 v  278    -4.87 (-8.91 to -0.31)*    -1.81 (-2.36 to -1.09)*     +2.0      -7   
+     res_tried              1908 v 3726    +4.54 (+3.96 to +5.14)*    +2.33 (+2.21 to +2.45)*     +1.7     +20   
+     res_first_s             508 v  511    -2.18 (-3.48 to -0.91)*    +0.45 (+0.15 to +0.75)*     +0.7      +5   reads backwards: likely a reaction
+     res_stopped_share       676 v  936    +0.60 (-0.64 to +1.59)     -0.36 (-0.56 to -0.14)*     +0.2      +1   
+     ground_back            1892 v 1891    +1.39 (+0.65 to +2.05)*    +0.60 (+0.47 to +0.72)*     +2.9      +7   marks the situation
+     water_share             110 v  108    +0.72 (-2.49 to +4.04)     -0.13 (-0.70 to +0.42)      +0.7      -2   
+
+   numbers, down (5123 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1710 v 1714    +0.19 (-0.59 to +0.93)     +0.41 (+0.27 to +0.54)*     +1.0      +5   
+     dmg_v_usual            1692 v 1718    +1.41 (+0.72 to +2.06)*    +0.73 (+0.59 to +0.88)*     +1.3      +6   marks the situation
+     healer_share           1638 v 1662    -0.56 (-1.31 to +0.14)     +0.21 (+0.05 to +0.36)*     +0.8      +3   
+     focus                  1661 v 1623    +1.80 (+1.06 to +2.68)*    +0.52 (+0.38 to +0.66)*     +0.0      +3   
+     spikes                   74 v 5049    +3.10 (-0.03 to +6.65)     -0.06 (-0.69 to +0.54)      -2.4     -15   
+     interrupts             1710 v 2676    +0.32 (-0.32 to +0.99)     +0.54 (+0.43 to +0.68)*     +0.2      +9   
+     interrupts_on_healers   932 v 4191    -0.33 (-1.05 to +0.37)     +0.35 (+0.20 to +0.51)*     +0.5      +8   
+     knockdowns             1713 v 3148    +0.35 (-0.30 to +0.96)     +0.36 (+0.22 to +0.49)*     +0.2      +7   
+     knockdowns_on_casting   693 v 4430    -0.41 (-1.17 to +0.44)     +0.23 (+0.08 to +0.40)*     +0.2      +7   
+     disable                1285 v 3838    -0.39 (-1.04 to +0.23)     +0.24 (+0.12 to +0.37)*     +0.4      +3   
+     castprev                136 v 4987    -0.46 (-2.48 to +1.51)     -0.04 (-0.44 to +0.30)      -0.5      -4   
+     degen                  1712 v 2138    -1.08 (-1.81 to -0.37)*    -0.14 (-0.29 to -0.00)*     +0.1      +1   reads backwards: likely a reaction
+     kite                   1756 v 1714    +0.01 (-0.78 to +0.77)     +0.28 (+0.11 to +0.43)*     -0.3      +4   
+     baits                   463 v 4660    -3.04 (-4.16 to -2.06)*    -0.70 (-0.92 to -0.48)*     +0.6      -3   reads backwards: likely a reaction
+     strips                 1723 v 3373    -0.10 (-0.78 to +0.62)     +0.28 (+0.15 to +0.39)*     +0.5      +3   
+     strips_wasted          1502 v 3621    -0.24 (-0.93 to +0.41)     +0.34 (+0.21 to +0.47)*     +1.0      +6   
+     blind_secs              231 v 4892    -0.62 (-2.07 to +0.70)     -0.86 (-1.19 to -0.52)*     -1.1     -15   
+     hex_secs               1709 v 1710    +0.19 (-0.47 to +1.08)     +0.49 (+0.33 to +0.65)*     +0.8      +6   
+     hex_removed            1729 v 2647    +0.22 (-0.42 to +0.95)     +0.45 (+0.33 to +0.57)*     +0.2      +7   
+     npc_dmg                1221 v 3902    -1.99 (-2.76 to -1.21)*    +0.18 (+0.05 to +0.32)*     +1.8     +13   marks the situation
+     npc_heal               1375 v 3748    -0.33 (-1.01 to +0.35)     -0.39 (-0.51 to -0.25)*     -1.6     -11   
+     into_ready             1218 v 3905    -2.00 (-2.71 to -1.27)*    -0.75 (-0.89 to -0.61)*     -0.3      -8   
+     blind_attacks           219 v 4904    -0.92 (-2.75 to +0.70)     -0.13 (-0.47 to +0.21)      +1.2      +1   
+     off_shield             1698 v 1699    +0.36 (-0.30 to +1.05)     +0.42 (+0.30 to +0.56)*     +0.1      +9   
+     drain                  1708 v 2769    +0.38 (-0.25 to +1.12)     +0.59 (+0.45 to +0.73)*     +0.1      +5   
+     drain_on_monks          789 v 1314    -0.25 (-1.13 to +0.76)     +0.25 (+0.08 to +0.43)*     +0.8      +3   
+     spike_spread            116 v  119    -5.21 (-8.37 to -2.24)*    -0.33 (-0.92 to +0.20)      +2.3      +5   
+     spikes_on_healers       102 v  238    -1.59 (-4.39 to +1.05)     +0.29 (-0.25 to +0.81)      -0.3      +1   
+     dazed_casts             220 v 4903    -1.13 (-2.67 to +0.20)     -0.63 (-0.93 to -0.32)*     +0.1      -9   
+     blind_front_secs        198 v 4925    -0.51 (-2.14 to +0.80)     -0.86 (-1.24 to -0.47)*     -0.7     -16   
+     blind_def_secs          100 v 5023    +0.10 (-1.93 to +2.28)     -1.05 (-1.54 to -0.54)*     -1.0     -17   
+     strip_right             712 v  781    +0.06 (-0.94 to +1.21)     +0.06 (-0.11 to +0.25)      +1.0      +2   
+     strip_value            1713 v 3008    +0.16 (-0.53 to +0.85)     +0.48 (+0.35 to +0.61)*     +1.0      +4   
+     hex_right              1095 v  890    +1.24 (+0.37 to +2.24)*    +0.46 (+0.28 to +0.62)*     +0.9      +2   marks the situation
+     cripple_secs           1710 v 2849    -0.73 (-1.52 to -0.04)*    -0.87 (-1.01 to -0.74)*     -1.6     -15   reads backwards: likely a reaction; marks the situation
+     intr_tried             1708 v 2560    +0.01 (-0.68 to +0.65)     +0.62 (+0.48 to +0.75)*     +0.7      +9   
+     intr_missed_share      1016 v 1060    -0.39 (-1.22 to +0.43)     -0.24 (-0.42 to -0.07)*     +0.6      -5   
+     intr_slow_share         862 v 1540    -1.07 (-1.99 to -0.23)*    -0.28 (-0.46 to -0.14)*     +0.3      -5   
+     spike_kill_share         90 v  250    +6.49 (+2.71 to +10.15)*    +1.87 (+1.34 to +2.42)*     -1.9      +6   
+     res_tried              1467 v 3656    -5.02 (-5.79 to -4.25)*    -2.10 (-2.24 to -1.98)*     -2.3     -17   
+     res_first_s             360 v  366    +3.65 (+1.63 to +5.33)*    -0.03 (-0.34 to +0.28)      -1.7      -4   reads backwards: likely a reaction
+     res_stopped_share       591 v  653    -0.94 (-2.40 to +0.34)     +0.27 (+0.04 to +0.49)*     -0.2      -2   
+     ground_back            1705 v 1706    -1.46 (-2.13 to -0.72)*    -0.78 (-0.93 to -0.64)*     -3.1      -9   marks the situation
+     water_share              99 v   91    -0.04 (-3.55 to +3.83)     +0.15 (-0.45 to +0.80)      -0.2      +1   
+     disrupt_right          1670 v 1032    -0.50 (-1.29 to +0.30)     -0.38 (-0.54 to -0.20)*     -0.6      -5   
+   numbers, down: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1711 v 1711    -2.31 (-3.04 to -1.51)*    -1.26 (-1.41 to -1.10)*     -1.0     -11   
+     dmg_v_usual            1720 v 1713    -2.73 (-3.44 to -2.09)*    -1.13 (-1.29 to -1.01)*     -0.6     -10   
+     healer_share           1646 v 1674    -0.90 (-1.53 to -0.23)*    -0.51 (-0.66 to -0.38)*     -0.9      -5   marks the situation
+     focus                  1660 v 1729    +3.71 (+3.02 to +4.46)*    +1.54 (+1.39 to +1.68)*     +0.9     +11   
+     spikes                  512 v 4611    -2.50 (-3.42 to -1.40)*    -1.21 (-1.41 to -0.99)*     -0.2     -12   
+     interrupts             1798 v 2164    -2.13 (-2.83 to -1.42)*    -0.79 (-0.94 to -0.64)*     -0.2     -11   
+     interrupts_on_healers  1722 v 3171    -2.04 (-2.67 to -1.46)*    -0.79 (-0.91 to -0.66)*     -0.2      -9   
+     knockdowns             1769 v 2391    -1.38 (-2.05 to -0.61)*    -0.90 (-1.04 to -0.76)*     -1.6     -12   marks the situation
+     knockdowns_on_casting   960 v 4163    -1.63 (-2.49 to -0.80)*    -0.72 (-0.87 to -0.55)*     -0.7      -9   
+     disable                1633 v 3490    -2.43 (-3.16 to -1.74)*    -0.70 (-0.84 to -0.59)*     -0.3      -6   
+     castprev                391 v 4732    -2.06 (-3.39 to -0.78)*    -0.62 (-0.84 to -0.37)*     +1.1      -5   marks the situation
+     degen                  1712 v 1722    -1.37 (-2.23 to -0.53)*    -0.70 (-0.86 to -0.53)*     -1.6      -6   marks the situation
+     kite                   1710 v 1708    +0.34 (-0.43 to +1.15)     +0.30 (+0.16 to +0.45)*     +0.9      +4   
+     baits                   394 v 4729    -1.66 (-2.85 to -0.50)*    -0.14 (-0.32 to +0.07)      +0.5      -4   
+     strips                 1719 v 2585    -1.32 (-2.06 to -0.57)*    -0.37 (-0.50 to -0.23)*     +0.2      -2   
+     strips_wasted          1716 v 2846    -0.97 (-1.60 to -0.32)*    -0.64 (-0.79 to -0.50)*     -0.6      -8   reads backwards: likely a reaction; marks the situation
+     blind_secs              275 v 4848    -1.56 (-3.07 to +0.03)     -0.24 (-0.54 to +0.07)      +1.1      +1   
+     hex_secs               1708 v 1708    -0.71 (-1.42 to +0.13)     -0.25 (-0.41 to -0.10)*     -1.1      -1   
+     hex_removed            1778 v 2474    -0.66 (-1.31 to +0.01)     -0.14 (-0.26 to -0.01)*     -0.3      -2   
+     npc_dmg                1711 v 2829    -1.31 (-1.99 to -0.62)*    -1.13 (-1.26 to -1.01)*     -3.0     -20   marks the situation
+     npc_heal               1251 v 3872    -1.64 (-2.43 to -0.89)*    +0.04 (-0.12 to +0.19)      +0.7      +7   
+     into_ready              601 v 4522    +0.03 (-0.84 to +0.79)     +0.50 (+0.34 to +0.67)*     +1.2     +11   
+     blind_attacks           192 v 4931    -1.40 (-2.93 to -0.00)*    -1.02 (-1.40 to -0.64)*     -0.8     -16   reads backwards: likely a reaction
+     off_shield             1671 v 1681    +0.29 (-0.47 to +0.97)     -0.75 (-0.92 to -0.60)*     -1.8     -13   
+     drain                  1711 v 2248    -1.04 (-1.68 to -0.35)*    -0.30 (-0.44 to -0.17)*     -0.2      -1   
+     drain_on_monks          967 v  962    -0.87 (-1.85 to +0.15)     -0.18 (-0.36 to +0.02)      +0.0      -0   
+     spike_spread            421 v  409    +1.72 (+0.40 to +3.23)*    +0.05 (-0.19 to +0.36)      -0.4      -1   
+     spikes_on_healers       394 v  529    +0.70 (-0.79 to +2.29)     -0.72 (-1.00 to -0.45)*     -0.9      -7   
+     dazed_casts             166 v 4957    +0.77 (-0.73 to +2.28)     +0.21 (-0.04 to +0.50)      -0.1      +6   
+     blind_front_secs        247 v 4876    -1.61 (-3.21 to +0.03)     -0.29 (-0.61 to +0.03)      +1.0      +3   
+     blind_def_secs           67 v 5056    -2.64 (-5.68 to +0.19)     -0.60 (-1.13 to -0.07)*     +0.9      +0   
+     strip_right            1086 v 1188    -0.42 (-1.45 to +0.42)     -0.14 (-0.31 to +0.01)      -0.4      -2   
+     strip_value            1708 v 1949    -2.31 (-3.01 to -1.53)*    -0.84 (-0.97 to -0.71)*     -0.5      -7   
+     hex_right              1275 v 1051    +0.16 (-0.66 to +1.00)     +0.09 (-0.08 to +0.29)      +0.2      -1   
+     cripple_secs           1668 v 3455    -0.82 (-1.43 to -0.17)*    -0.18 (-0.31 to -0.04)*     +0.2      +4   
+     intr_tried             1714 v 2086    -2.02 (-2.96 to -1.23)*    -0.57 (-0.74 to -0.45)*     -0.0      -8   
+     intr_missed_share      1284 v 1200    +0.49 (-0.35 to +1.37)     +0.08 (-0.08 to +0.25)      -0.2      +1   
+     intr_slow_share        1043 v 1878    +0.52 (-0.26 to +1.38)     +0.24 (+0.07 to +0.40)*     +0.1      +1   
+     spike_kill_share        426 v  551    -4.90 (-6.29 to -3.48)*    -2.57 (-2.80 to -2.33)*     -1.1     -19   
+     res_tried               162 v 4961    +2.87 (+0.67 to +5.03)*    +1.13 (+0.79 to +1.45)*     +1.4     +17   
+     res_stopped_share        75 v   78    +4.05 (+0.24 to +8.22)*    +0.66 (+0.01 to +1.24)*     -1.7     -10   
+     ground_back            1709 v 1709    +1.71 (+0.99 to +2.49)*    +0.56 (+0.43 to +0.70)*     +2.0      +6   marks the situation
+     water_share             101 v   98    -6.08 (-9.81 to -2.50)*    +0.07 (-0.54 to +0.66)      -0.7      +3   
+
+   split, the split's side (4195 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1401 v 1399    +0.89 (+0.06 to +1.76)*    +1.30 (+1.13 to +1.47)*     +1.7     +12   marks the situation
+     dmg_v_usual            1376 v 1358    +1.67 (+0.81 to +2.67)*    +1.42 (+1.26 to +1.59)*     +1.8     +14   marks the situation
+     healer_share           1072 v 1066    -0.75 (-1.75 to +0.12)     +0.25 (+0.09 to +0.42)*     -0.2      +1   
+     focus                  1071 v 1061    -0.73 (-1.86 to +0.25)     -0.95 (-1.11 to -0.74)*     -1.5      -4   
+     spikes                   53 v 4142    +2.23 (-1.54 to +6.85)     +2.48 (+1.88 to +3.08)*     +2.4     +20   
+     interrupts             1261 v 2934    +1.19 (+0.45 to +2.04)*    +0.79 (+0.66 to +0.91)*     +0.6      +8   marks the situation
+     interrupts_on_healers   719 v 3476    +1.94 (+0.97 to +2.94)*    +1.09 (+0.93 to +1.25)*     +1.3     +13   marks the situation
+     knockdowns             1238 v 2957    +0.66 (-0.11 to +1.44)     +0.65 (+0.52 to +0.78)*     +0.6      +8   
+     knockdowns_on_casting   461 v 3734    +1.78 (+0.60 to +3.03)*    +0.69 (+0.50 to +0.87)*     +0.4     +11   
+     disable                 491 v 3704    +1.06 (+0.10 to +2.18)*    +0.73 (+0.54 to +0.93)*     +0.2      +4   
+     castprev                 77 v 4118    +1.38 (-2.47 to +5.50)     +1.18 (+0.58 to +1.76)*     +3.5     +12   
+     degen                  1405 v 2055    -0.04 (-0.81 to +0.75)     +0.55 (+0.43 to +0.69)*     +1.2      +5   
+     kite                   1357 v 2838    +1.49 (+0.76 to +2.21)*    +0.63 (+0.48 to +0.76)*     +0.9      +4   marks the situation
+     baits                   163 v 4032    +0.08 (-1.67 to +1.67)     +0.48 (+0.22 to +0.75)*     +0.3      +5   
+     strips                  668 v 3527    +0.73 (-0.27 to +1.82)     +1.00 (+0.82 to +1.17)*     +1.0      +7   
+     strips_wasted           695 v 3500    +1.14 (+0.04 to +2.17)*    +0.91 (+0.74 to +1.08)*     +0.7      +8   reads backwards: likely a reaction
+     blind_secs              114 v 4081    +0.44 (-1.69 to +2.60)     +0.19 (-0.26 to +0.73)      +1.3      -9   
+     hex_secs               1400 v 1400    +1.68 (+0.77 to +2.56)*    +0.94 (+0.80 to +1.09)*     +1.5     +10   marks the situation
+     hex_removed            1019 v 3176    +0.67 (-0.11 to +1.56)     +0.58 (+0.44 to +0.74)*     +1.4      +4   
+     npc_dmg                1401 v 1605    +0.02 (-0.74 to +0.80)     +0.03 (-0.10 to +0.17)      +0.5      +7   
+     npc_heal                824 v 3371    -0.22 (-0.99 to +0.60)     +0.20 (+0.04 to +0.37)*     -0.0      -4   
+     into_ready              278 v 3917    -0.09 (-1.63 to +1.51)     -0.11 (-0.32 to +0.13)      -1.4      -9   
+     blind_attacks            63 v 4132    -3.06 (-6.65 to +0.49)     +0.38 (-0.08 to +0.88)      +1.7     +12   
+     off_shield             1057 v 1028    +0.07 (-0.81 to +0.94)     +0.52 (+0.34 to +0.68)*     +0.4      +7   
+     drain                   825 v 3370    +1.01 (+0.19 to +1.91)*    +0.84 (+0.68 to +1.00)*     +0.8      +6   marks the situation
+     drain_on_monks          276 v  276    +1.71 (-0.64 to +4.54)     +0.81 (+0.43 to +1.17)*     +0.6      +7   
+     spike_spread            135 v  131    -1.89 (-4.55 to +0.69)     -0.02 (-0.65 to +0.55)      +0.0      +9   
+     spikes_on_healers       152 v  157    -1.90 (-4.78 to +0.65)     +0.86 (+0.33 to +1.34)*     +0.1      +6   
+     dazed_casts              73 v 4122    +0.91 (-2.60 to +4.71)     +0.06 (-0.32 to +0.46)      +0.3      -1   
+     blind_front_secs        106 v 4089    +0.41 (-1.85 to +2.64)     +0.15 (-0.30 to +0.70)      +1.4     -11   
+     blind_def_secs           40 v 4155    +0.13 (-2.23 to +2.72)     +0.44 (-0.13 to +1.08)      +2.6     -15   
+     strip_right             363 v  366    +1.81 (+0.13 to +3.37)*    -0.24 (-0.56 to +0.01)      +0.9      -4   
+     strip_value             865 v 3330    +0.81 (-0.01 to +1.74)     +1.02 (+0.86 to +1.19)*     +1.5      +7   
+     hex_right               516 v  356    +0.30 (-0.91 to +1.62)     -0.04 (-0.27 to +0.23)      +0.4      -2   
+     cripple_secs           1401 v 2588    +0.11 (-0.66 to +0.89)     +0.29 (+0.17 to +0.40)*     -0.1      +1   
+     intr_tried              915 v 3280    +0.90 (+0.20 to +1.70)*    +0.70 (+0.53 to +0.86)*     +0.6      +5   marks the situation
+     intr_missed_share       389 v  315    -1.35 (-3.25 to +0.25)     -0.03 (-0.35 to +0.25)      +1.6      -3   
+     intr_slow_share         338 v  478    -0.86 (-2.54 to +0.78)     +0.05 (-0.22 to +0.36)      +0.7      +1   
+     spike_kill_share        130 v  193    +4.12 (+1.39 to +6.86)*    +2.10 (+1.61 to +2.51)*     +1.2     +16   
+     res_tried               204 v 3991    -2.70 (-4.70 to -0.73)*    -1.39 (-1.63 to -1.15)*     -2.0     -19   marks the situation
+     res_stopped_share        68 v  102    -1.71 (-6.78 to +3.25)     -0.34 (-0.85 to +0.14)      +1.4      +2   
+     ground_back            1396 v 1396    -0.26 (-1.06 to +0.66)     +0.97 (+0.81 to +1.14)*     +0.6     +17   
+     disrupt_right           586 v  655    +1.32 (+0.01 to +2.75)*    +0.70 (+0.49 to +0.91)*     +1.8      +9   marks the situation
+     dmg_on_front            741 v 1031    +0.67 (-0.35 to +1.83)     +0.35 (+0.17 to +0.55)*     +1.0      -2   
+   split, the split's side: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1400 v 1399    -0.19 (-1.00 to +0.66)     +0.32 (+0.18 to +0.47)*     +0.9      +1   
+     dmg_v_usual            1308 v 1304    -0.57 (-1.35 to +0.22)     +0.15 (-0.02 to +0.31)      +0.9      -1   
+     healer_share           1045 v 1648    +0.21 (-0.65 to +0.99)     +0.37 (+0.23 to +0.50)*     +0.0      +3   
+     focus                  1175 v 1033    +0.18 (-0.71 to +1.12)     -0.49 (-0.66 to -0.34)*     -0.7      -2   
+     spikes                   61 v 4134    -2.10 (-4.07 to -0.11)*    -1.25 (-1.68 to -0.83)*     -0.1     -18   
+     interrupts             1099 v 3096    -0.18 (-0.86 to +0.69)     +0.35 (+0.20 to +0.48)*     +0.7      +0   
+     interrupts_on_healers   444 v 3751    -0.55 (-1.56 to +0.57)     +0.12 (-0.08 to +0.30)      +0.1      -4   
+     knockdowns             1400 v 2624    -0.21 (-0.95 to +0.60)     +0.13 (-0.02 to +0.27)      +0.1      +0   
+     knockdowns_on_casting   546 v 3649    -1.15 (-2.45 to +0.11)     -0.17 (-0.35 to +0.00)      -0.4      -6   
+     disable                 940 v 3255    +0.14 (-0.64 to +0.99)     +0.40 (+0.27 to +0.54)*     +0.2      +3   
+     castprev                164 v 4031    -1.52 (-3.75 to +0.81)     -0.09 (-0.38 to +0.17)      -0.4      -0   
+     degen                  1406 v 2505    +0.57 (-0.20 to +1.25)     +0.35 (+0.22 to +0.49)*     +0.8      +2   
+     kite                   1402 v 1689    +0.68 (-0.07 to +1.48)     +0.61 (+0.47 to +0.77)*     +1.0      +6   
+     baits                   377 v 3818    +0.88 (-0.28 to +2.09)     +0.55 (+0.30 to +0.79)*     +0.7      +4   
+     strips                 1404 v 2786    +0.44 (-0.33 to +1.26)     +0.12 (+0.00 to +0.27)*     +0.1      +1   
+     strips_wasted          1145 v 3050    -0.09 (-0.83 to +0.78)     +0.07 (-0.06 to +0.21)      +0.0      +0   
+     blind_secs               78 v 4117    -2.06 (-5.37 to +1.12)     +0.42 (-0.23 to +1.02)      +1.0      +6   
+     hex_secs               1399 v 1886    -0.24 (-1.13 to +0.65)     +0.31 (+0.16 to +0.45)*     +0.4      +1   
+     hex_removed            1431 v 2429    -0.12 (-0.87 to +0.73)     +0.18 (+0.06 to +0.30)*     +0.8      +3   
+     npc_dmg                1405 v 2615    -0.92 (-1.78 to -0.10)*    -0.00 (-0.12 to +0.12)      -0.7      -6   marks the situation
+     npc_heal               1399 v 2264    -0.97 (-1.69 to -0.24)*    +0.19 (+0.07 to +0.31)*     +0.5      +4   
+     into_ready              712 v 3483    +1.36 (+0.25 to +2.32)*    +1.00 (+0.81 to +1.18)*     +0.7     +15   marks the situation
+     blind_attacks            99 v 4096    -0.44 (-2.81 to +1.96)     -0.07 (-0.47 to +0.44)      +2.6     -13   
+     off_shield             1216 v 1244    -1.07 (-1.97 to -0.21)*    -0.53 (-0.69 to -0.38)*     -0.6      -8   reads backwards: likely a reaction
+     drain                  1058 v 3137    +0.58 (-0.30 to +1.51)     +0.45 (+0.31 to +0.59)*     +0.6      +2   
+     drain_on_monks          363 v  588    -0.96 (-2.61 to +0.51)     -0.20 (-0.47 to +0.02)      -1.0      -4   
+     spike_spread             59 v   57    +0.33 (-3.19 to +3.68)     +0.49 (-0.08 to +1.14)      +2.0      +7   
+     spikes_on_healers        62 v  103    +2.21 (-0.72 to +5.02)     -0.63 (-1.12 to -0.14)*     -0.0      -4   
+     dazed_casts             242 v 3953    +0.83 (-0.91 to +2.65)     +0.73 (+0.49 to +0.99)*     +0.7      +2   
+     blind_front_secs         69 v 4126    -3.09 (-6.58 to +0.25)     +0.21 (-0.33 to +0.77)      +1.0      +6   
+     strip_right             556 v  566    -0.22 (-1.56 to +1.13)     -0.05 (-0.31 to +0.19)      -0.3      -2   
+     strip_value            1400 v 2544    -0.20 (-0.98 to +0.65)     -0.04 (-0.17 to +0.09)      -0.0      +1   
+     hex_right               872 v  615    -1.70 (-3.14 to -0.23)*    -0.32 (-0.53 to -0.12)*     +0.2      -2   
+     cripple_secs           1403 v 2303    -0.09 (-0.77 to +0.64)     +0.01 (-0.14 to +0.16)      +0.3      +1   
+     intr_tried             1006 v 3189    +0.17 (-0.59 to +1.04)     +0.41 (+0.26 to +0.54)*     +0.5      +2   
+     intr_missed_share       391 v  376    +2.31 (+0.64 to +3.99)*    +0.36 (+0.08 to +0.65)*     +0.1      +1   
+     intr_slow_share         342 v  549    +2.38 (+0.79 to +4.04)*    +0.41 (+0.15 to +0.65)*     +0.9      +4   
+     spike_kill_share         66 v   86    -5.09 (-8.12 to -2.10)*    -1.56 (-2.06 to -1.14)*     -2.6     -24   
+     res_tried               451 v 3744    +5.33 (+3.77 to +7.02)*    +2.21 (+2.01 to +2.44)*     +2.2     +19   
+     res_first_s              36 v   37    +2.38 (-3.38 to +8.82)     -1.01 (-2.06 to -0.03)*     -0.3     -11   
+     res_stopped_share       154 v  163    +5.52 (+2.30 to +8.44)*    +0.16 (-0.26 to +0.57)      -0.6      +3   
+     ground_back            1393 v 1393    +0.67 (-0.30 to +1.63)     -0.54 (-0.72 to -0.39)*     -0.2     -14   
+     water_share              50 v   52    -2.97 (-8.06 to +1.89)     -0.42 (-1.33 to +0.47)      -0.3      -3   
+
+   split, the defence (3800 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1270 v 1267    +1.18 (+0.32 to +2.18)*    +0.46 (+0.30 to +0.62)*     +0.1      +4   
+     dmg_v_usual            1081 v 1074    +2.27 (+1.24 to +3.28)*    +0.68 (+0.54 to +0.82)*     +0.8      +6   
+     healer_share           1090 v 1309    +0.06 (-0.94 to +0.99)     +0.49 (+0.34 to +0.64)*     +1.2      +4   
+     focus                  1071 v 1104    -0.46 (-1.49 to +0.55)     -0.35 (-0.51 to -0.21)*     -0.9      -4   
+     spikes                   83 v 3717    -0.64 (-3.14 to +1.76)     +1.60 (+1.28 to +1.96)*     +1.5     +21   
+     interrupts             1216 v 2584    +0.41 (-0.39 to +1.31)     +0.32 (+0.20 to +0.46)*     +0.2      +5   
+     interrupts_on_healers   620 v 3180    +0.48 (-0.60 to +1.55)     +0.61 (+0.47 to +0.78)*     +0.8      +8   
+     knockdowns             1034 v 2766    +0.51 (-0.26 to +1.23)     +0.35 (+0.23 to +0.48)*     +0.5      +5   
+     knockdowns_on_casting   335 v 3465    +1.68 (+0.29 to +3.13)*    +0.55 (+0.36 to +0.74)*     +0.8     +10   
+     disable                 545 v 3255    -0.45 (-1.56 to +0.68)     +0.11 (-0.05 to +0.30)      +0.3      +1   
+     castprev                110 v 3690    -1.54 (-3.98 to +0.88)     +0.16 (-0.15 to +0.47)      -1.2      -0   
+     degen                  1271 v 2112    +0.19 (-0.67 to +1.12)     +0.24 (+0.12 to +0.38)*     +0.3      +2   
+     kite                   1280 v 1920    +0.04 (-0.76 to +0.87)     -0.04 (-0.18 to +0.10)      -0.2      -2   
+     baits                   152 v 3648    -1.02 (-2.57 to +0.64)     -0.36 (-0.64 to -0.08)*     -0.3      +1   
+     strips                  879 v 2921    +0.55 (-0.31 to +1.45)     +0.20 (+0.07 to +0.35)*     -0.1      +2   
+     strips_wasted           674 v 3126    +0.84 (-0.05 to +1.81)     +0.47 (+0.34 to +0.61)*     +0.6      +5   
+     blind_secs              162 v 3638    +0.09 (-2.45 to +2.59)     -0.19 (-0.51 to +0.12)      +0.6      -6   
+     hex_secs               1268 v 1274    +0.41 (-0.53 to +1.41)     +0.08 (-0.07 to +0.25)      +0.5      +0   
+     hex_removed            1234 v 2566    +0.07 (-0.75 to +0.91)     +0.19 (+0.07 to +0.31)*     +0.3      +2   
+     npc_dmg                 862 v 2938    +0.95 (-0.05 to +1.94)     +0.55 (+0.39 to +0.71)*     +1.1     +13   
+     npc_heal               1267 v 2291    +1.53 (+0.68 to +2.30)*    -0.03 (-0.17 to +0.10)      -0.1      -5   
+     into_ready              384 v 3416    -0.70 (-2.01 to +0.60)     -0.53 (-0.71 to -0.32)*     +0.1     -12   
+     blind_attacks            67 v 3733    +2.22 (+0.74 to +3.78)*    +0.58 (+0.06 to +1.16)*     -4.3     +15   reads backwards: likely a reaction; marks the situation
+     off_shield             1059 v 1076    +1.07 (+0.07 to +2.09)*    +0.41 (+0.27 to +0.57)*     +0.4      +7   reads backwards: likely a reaction
+     drain                  1115 v 2685    +0.58 (-0.29 to +1.51)     +0.16 (+0.05 to +0.29)*     +0.3      +1   
+     drain_on_monks          373 v  480    -0.06 (-1.72 to +1.39)     +0.52 (+0.31 to +0.74)*     +0.7      +2   
+     spike_spread            165 v  165    +0.66 (-1.90 to +2.93)     -0.11 (-0.48 to +0.27)      +1.2      -2   
+     spikes_on_healers       166 v  245    -0.55 (-2.53 to +1.46)     +0.76 (+0.35 to +1.15)*     +0.7      +2   
+     dazed_casts             148 v 3652    -2.25 (-4.50 to -0.34)*    -0.56 (-0.81 to -0.31)*     +0.8      -4   
+     blind_front_secs        154 v 3646    +0.48 (-2.05 to +3.10)     -0.11 (-0.42 to +0.15)      +0.3      -8   
+     blind_def_secs           46 v 3754    -3.41 (-6.78 to +0.32)     -0.29 (-0.86 to +0.16)      +1.9      -1   
+     strip_right             412 v  359    -0.38 (-1.85 to +1.45)     -0.01 (-0.26 to +0.24)      +0.9      +3   
+     strip_value            1086 v 2714    +0.99 (+0.14 to +1.83)*    +0.33 (+0.20 to +0.45)*     +0.3      +3   
+     hex_right               646 v  427    +1.22 (-0.39 to +2.79)     +0.08 (-0.16 to +0.26)      -0.5      +1   
+     cripple_secs           1267 v 1802    +0.56 (-0.19 to +1.46)     +0.08 (-0.06 to +0.22)      +0.3      -4   
+     intr_tried             1120 v 2680    -0.26 (-1.13 to +0.60)     +0.29 (+0.16 to +0.43)*     +0.4      +5   
+     intr_missed_share       479 v  409    -0.49 (-2.04 to +1.00)     -0.15 (-0.40 to +0.10)      -0.6      +0   
+     intr_slow_share         398 v  656    -0.63 (-2.13 to +1.04)     -0.25 (-0.44 to -0.03)*     +0.1      -2   
+     spike_kill_share        192 v  273    +3.70 (+1.66 to +5.71)*    +2.25 (+1.97 to +2.56)*     +0.4     +28   
+     res_tried               122 v 3678    -5.14 (-7.72 to -2.20)*    -1.57 (-1.96 to -1.21)*     -2.0     -16   
+     res_stopped_share        41 v   58    -6.12 (-12.05 to -0.92)*    -0.33 (-1.05 to +0.55)      -1.3      -4   
+     ground_back            1262 v 1262    -1.04 (-1.89 to -0.08)*    +0.14 (-0.02 to +0.29)      +0.0      +8   
+     water_share              37 v   38    +5.01 (-2.48 to +14.79)     -0.90 (-2.29 to +0.12)      -1.5      -9   
+     disrupt_right           435 v  281    -0.84 (-2.48 to +0.78)     -0.12 (-0.34 to +0.16)      -0.5      +4   
+     dmg_on_front            121 v  151    -0.12 (-2.50 to +2.24)     -0.02 (-0.45 to +0.42)      +0.0      -1   
+   split, the defence: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                    1268 v 1271    -0.74 (-1.60 to +0.09)     -0.35 (-0.49 to -0.20)*     -0.5      -7   
+     dmg_v_usual            1263 v 1292    -1.14 (-2.06 to -0.22)*    -0.39 (-0.54 to -0.24)*     -0.6      -7   
+     healer_share           1078 v 1079    +0.80 (-0.02 to +1.82)     +0.11 (-0.05 to +0.29)      +0.5      +1   
+     focus                  1215 v 1107    -0.20 (-1.15 to +0.66)     -0.13 (-0.28 to +0.02)      -0.1      -3   
+     interrupts             1267 v 2490    -0.89 (-1.69 to -0.03)*    -0.17 (-0.28 to -0.04)*     -0.0      -6   
+     interrupts_on_healers   645 v 3155    -1.18 (-2.19 to -0.08)*    -0.41 (-0.56 to -0.24)*     -0.4      -9   
+     knockdowns             1290 v 2019    -1.18 (-1.97 to -0.38)*    -0.62 (-0.74 to -0.50)*     -0.8     -12   marks the situation
+     knockdowns_on_casting   641 v 3159    -0.32 (-1.31 to +0.84)     -0.47 (-0.61 to -0.32)*     -0.6     -12   
+     disable                 975 v 2825    -0.36 (-1.29 to +0.62)     -0.24 (-0.38 to -0.09)*     -0.2      -3   
+     castprev                110 v 3690    -0.31 (-2.60 to +2.24)     -0.11 (-0.51 to +0.29)      +0.1      -2   
+     degen                  1273 v 1580    -0.08 (-0.92 to +0.78)     -0.28 (-0.41 to -0.14)*     -1.5      -3   
+     kite                   1267 v 1608    -0.55 (-1.54 to +0.29)     -0.21 (-0.34 to -0.06)*     -0.3      -5   
+     baits                   328 v 3472    +1.83 (+0.42 to +3.30)*    +0.07 (-0.13 to +0.27)      -0.3      -3   reads backwards: likely a reaction
+     strips                 1267 v 2524    -0.66 (-1.48 to +0.20)     -0.62 (-0.76 to -0.50)*     -0.4      -7   
+     strips_wasted          1218 v 2582    -0.78 (-1.58 to +0.07)     -0.58 (-0.71 to -0.44)*     -0.5      -7   
+     blind_secs               76 v 3724    +1.75 (+0.02 to +3.92)*    +0.46 (-0.03 to +1.02)      -2.7     +11   reads backwards: likely a reaction; marks the situation
+     hex_secs               1267 v 1604    -0.97 (-1.92 to -0.10)*    -0.23 (-0.36 to -0.07)*     -0.1      -2   
+     hex_removed            1271 v 2088    -0.57 (-1.34 to +0.27)     -0.20 (-0.35 to -0.06)*     +0.2      -4   
+     npc_dmg                1269 v 1383    +1.15 (+0.26 to +2.16)*    -0.18 (-0.33 to -0.03)*     -0.8     -10   marks the situation
+     npc_heal               1173 v 2627    +0.27 (-0.55 to +1.08)     -0.02 (-0.16 to +0.12)      +0.7      +7   
+     into_ready              670 v 3130    +0.25 (-0.80 to +1.16)     +0.33 (+0.18 to +0.50)*     +0.7      +8   
+     blind_attacks           136 v 3664    +0.92 (-1.47 to +3.49)     -0.26 (-0.61 to +0.06)      +0.2      -9   
+     off_shield             1167 v 1186    -0.01 (-0.97 to +1.07)     -0.67 (-0.84 to -0.53)*     -0.9     -10   
+     drain                   983 v 2817    -1.09 (-1.94 to -0.08)*    -0.15 (-0.28 to +0.00)      +0.0      -1   
+     drain_on_monks          329 v  476    -1.38 (-3.28 to +0.37)     -0.26 (-0.49 to -0.03)*     -0.4      -2   
+     spike_spread             47 v   49    -1.76 (-6.84 to +3.23)     -0.01 (-1.22 to +1.05)      -3.3      -3   
+     spikes_on_healers        64 v   67    +2.39 (-1.71 to +6.76)     -0.27 (-1.03 to +0.54)      -0.0      -7   
+     dazed_casts             153 v 3647    +1.07 (-0.72 to +2.95)     +0.22 (-0.11 to +0.61)      +0.3      +1   
+     blind_front_secs         66 v 3734    +1.43 (-0.48 to +3.77)     +0.59 (+0.04 to +1.17)*     -3.3     +13   
+     strip_right             559 v  514    +0.15 (-1.28 to +1.44)     -0.02 (-0.24 to +0.20)      -2.3      +2   
+     strip_value            1268 v 2282    -1.00 (-1.85 to -0.24)*    -0.68 (-0.82 to -0.56)*     -0.6      -8   
+     hex_right               754 v  673    -0.79 (-1.82 to +0.29)     -0.25 (-0.42 to -0.07)*     -0.8      -2   
+     cripple_secs            969 v 2831    -0.30 (-1.15 to +0.50)     +0.29 (+0.16 to +0.44)*     +1.0      +7   
+     intr_tried             1082 v 2718    -0.62 (-1.54 to +0.31)     +0.05 (-0.07 to +0.20)      +0.5      -1   
+     intr_missed_share       450 v  420    +1.08 (-0.62 to +2.69)     +0.20 (-0.04 to +0.46)      -1.1      +2   
+     intr_slow_share         392 v  630    +1.66 (+0.16 to +3.15)*    +0.29 (+0.07 to +0.49)*     -1.0      +0   
+     spike_kill_share         40 v   98    -0.59 (-6.53 to +5.30)     -1.74 (-2.62 to -0.77)*     -2.2     -15   
+     res_tried               447 v 3353    +4.05 (+2.69 to +5.41)*    +1.85 (+1.67 to +2.08)*     +1.3     +20   
+     res_first_s              58 v   58    -3.27 (-7.33 to +0.73)     -0.41 (-1.12 to +0.33)      -1.9      -5   
+     res_stopped_share       150 v  181    +2.58 (+0.09 to +4.72)*    +0.59 (+0.20 to +0.96)*     +0.5      +2   
+     ground_back            1265 v 1264    +0.95 (-0.06 to +1.84)     -0.20 (-0.36 to -0.03)*     +0.3      -8   
+     water_share              47 v   42    -3.95 (-8.25 to -0.30)*    -0.57 (-1.35 to +0.24)      -0.2      -8   
+
+   held in its base (2551 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     851 v  853    -0.01 (-1.14 to +1.13)     +0.83 (+0.58 to +1.07)*     +1.0      +7   
+     dmg_v_usual             826 v  837    +0.35 (-0.90 to +1.41)     +1.39 (+1.19 to +1.62)*     +2.0     +13   
+     healer_share            817 v  813    +0.27 (-0.85 to +1.34)     +0.50 (+0.22 to +0.76)*     +1.8      -0   
+     focus                   789 v  836    +0.48 (-0.72 to +1.65)     -0.09 (-0.27 to +0.17)      -1.6      +2   
+     spikes                  132 v 2419    -0.78 (-2.18 to +0.36)     +0.68 (+0.21 to +1.08)*     +2.0      -3   
+     interrupts              852 v 1067    +0.52 (-0.48 to +1.65)     +0.86 (+0.65 to +1.07)*     +1.6      +6   
+     interrupts_on_healers   754 v 1797    +0.58 (-0.54 to +1.51)     +0.79 (+0.57 to +0.99)*     +1.8      +2   
+     knockdowns              862 v 1483    +0.78 (-0.20 to +1.61)     +0.41 (+0.19 to +0.61)*     +1.6      +3   
+     knockdowns_on_casting   491 v 2060    +0.38 (-0.73 to +1.44)     +0.47 (+0.21 to +0.72)*     +0.3      +6   
+     disable                 854 v 1650    +0.47 (-0.52 to +1.44)     +0.38 (+0.17 to +0.58)*     +1.9      +2   
+     castprev                136 v 2415    -0.70 (-3.26 to +1.50)     -0.02 (-0.44 to +0.43)      +1.9      -2   
+     degen                   859 v 1050    -0.11 (-1.34 to +0.86)     +0.04 (-0.22 to +0.25)      +1.9      +0   
+     kite                    875 v  868    +3.02 (+1.99 to +4.16)*    +0.59 (+0.39 to +0.83)*     -0.2      -3   
+     baits                   364 v 2187    -1.29 (-2.50 to -0.07)*    -0.43 (-0.67 to -0.18)*     +1.2      -4   reads backwards: likely a reaction; marks the situation
+     strips                  864 v 1425    +0.05 (-0.87 to +0.99)     +0.95 (+0.76 to +1.15)*     +1.8      +3   
+     strips_wasted           853 v 1681    +0.66 (-0.33 to +1.58)     +0.65 (+0.47 to +0.83)*     +2.0      +3   
+     blind_secs              138 v 2413    -0.50 (-2.04 to +1.07)     +0.10 (-0.39 to +0.56)      +0.3      +0   
+     hex_secs                852 v  853    +0.69 (-0.35 to +1.73)     +1.04 (+0.79 to +1.25)*     +2.4      +6   
+     hex_removed             859 v 1259    -0.17 (-1.12 to +0.71)     +0.07 (-0.14 to +0.28)      +1.6      -0   
+     npc_dmg                 515 v 2036    -1.60 (-2.74 to -0.51)*    +0.16 (-0.10 to +0.40)      +0.5      +1   
+     npc_heal                852 v  851    +0.79 (-0.28 to +1.77)     +1.70 (+1.43 to +1.92)*     +2.5     +12   
+     into_ready              833 v 1718    -0.73 (-1.57 to +0.12)     -0.78 (-0.98 to -0.57)*     +0.9      -5   
+     blind_attacks            97 v 2454    -0.61 (-2.69 to +1.78)     -0.34 (-0.88 to +0.24)      +2.1      -0   
+     off_shield              820 v  831    -0.95 (-1.85 to +0.15)     +0.53 (+0.28 to +0.76)*     +1.4      +5   
+     drain                   851 v 1212    -0.14 (-1.26 to +0.91)     +0.77 (+0.56 to +1.00)*     +1.8      +4   
+     drain_on_monks          452 v  591    +1.40 (+0.07 to +2.72)*    +0.57 (+0.26 to +0.88)*     +2.0      +3   marks the situation
+     spike_spread            140 v  131    -0.92 (-4.06 to +1.36)     -0.45 (-0.98 to +0.19)      -0.7      +2   
+     spikes_on_healers       131 v  253    -0.63 (-2.95 to +1.48)     +0.81 (+0.28 to +1.29)*     +1.2     +10   
+     dazed_casts             177 v 2374    -1.00 (-2.25 to +0.26)     -0.47 (-0.85 to -0.12)*     +1.9      -6   
+     blind_front_secs        121 v 2430    +0.32 (-1.32 to +1.89)     +0.27 (-0.22 to +0.75)      -0.2      -1   
+     blind_def_secs           63 v 2488    -1.18 (-3.23 to +0.69)     -0.77 (-1.34 to -0.22)*     +1.0      -9   
+     strip_right             436 v  434    +0.64 (-0.97 to +2.01)     +0.25 (-0.03 to +0.58)      +0.2      +6   
+     strip_value             856 v 1265    -0.43 (-1.42 to +0.51)     +0.93 (+0.75 to +1.12)*     +2.4      +4   
+     hex_right               483 v  462    +0.23 (-1.21 to +1.60)     +0.48 (+0.17 to +0.78)*     +0.9      -0   
+     cripple_secs            851 v  853    -0.19 (-1.25 to +0.91)     +0.16 (-0.10 to +0.39)      -1.7      +5   
+     intr_tried              855 v 1061    +1.12 (-0.07 to +2.22)     +0.99 (+0.77 to +1.21)*     +2.0      +6   
+     intr_missed_share       561 v  501    -0.18 (-1.66 to +1.25)     -0.16 (-0.43 to +0.12)      +0.3      -3   
+     intr_slow_share         539 v  730    +0.87 (-0.21 to +1.98)     +0.03 (-0.22 to +0.30)      -0.2      -2   
+     spike_kill_share        127 v  258    +1.17 (-1.49 to +3.31)     +2.07 (+1.55 to +2.56)*     +1.1      +8   
+     res_tried               738 v 1813    -2.68 (-3.47 to -1.87)*    -2.02 (-2.19 to -1.81)*     +0.5     -10   
+     res_first_s              94 v   95    +1.09 (-0.51 to +2.97)     +0.33 (-0.30 to +0.89)      +2.0      -1   
+     res_stopped_share       260 v  250    +0.94 (-0.34 to +2.25)     -0.49 (-0.87 to -0.08)*     +1.0      -5   
+     ground_back             851 v  848    +0.10 (-1.09 to +1.22)     -0.63 (-0.84 to -0.39)*     -1.7      -3   
+     disrupt_right           771 v  594    -1.63 (-2.78 to -0.46)*    -0.84 (-1.09 to -0.57)*     -1.2      +0   reads backwards: likely a reaction; marks the situation
+   held in its base: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     855 v  852    -0.56 (-1.74 to +0.43)     -1.87 (-2.09 to -1.62)*     +1.0      -9   
+     dmg_v_usual             862 v  853    -0.71 (-1.76 to +0.43)     -2.03 (-2.25 to -1.79)*     +1.5     -13   
+     healer_share            825 v  811    -0.50 (-1.75 to +0.66)     -0.83 (-1.05 to -0.60)*     -0.2      -0   
+     focus                   813 v  839    +2.21 (+1.15 to +3.33)*    +1.55 (+1.31 to +1.77)*     -1.3     +10   marks the situation
+     spikes                  304 v 2247    -1.07 (-2.27 to +0.08)     -1.09 (-1.32 to -0.82)*     +1.6      -4   
+     interrupts              862 v  875    -0.93 (-1.92 to +0.10)     -1.10 (-1.33 to -0.89)*     +1.6      -9   
+     interrupts_on_healers   870 v 1352    -1.24 (-2.20 to -0.40)*    -1.05 (-1.24 to -0.83)*     +1.0      -6   marks the situation
+     knockdowns              862 v 1024    -0.63 (-1.68 to +0.37)     -1.04 (-1.27 to -0.80)*     +0.6     -10   
+     knockdowns_on_casting   695 v 1856    -1.00 (-2.04 to -0.13)*    -0.60 (-0.81 to -0.40)*     +0.9      -5   marks the situation
+     disable                 854 v 1552    -1.44 (-2.32 to -0.57)*    -0.51 (-0.73 to -0.32)*     +0.8      -3   marks the situation
+     castprev                257 v 2294    -1.07 (-2.51 to +0.12)     -0.74 (-1.04 to -0.40)*     +0.2      -3   
+     degen                   851 v  858    -0.16 (-1.23 to +0.94)     -0.54 (-0.80 to -0.28)*     -0.5      -1   
+     kite                    904 v  943    +0.47 (-0.65 to +1.52)     +0.28 (+0.06 to +0.52)*     +2.3      -1   
+     baits                   380 v 2171    -1.11 (-2.14 to -0.18)*    -0.18 (-0.42 to +0.07)      +1.8      -4   marks the situation
+     strips                  853 v 1190    -0.79 (-1.69 to +0.13)     -1.01 (-1.21 to -0.80)*     -0.1      -8   
+     strips_wasted           851 v 1326    -0.42 (-1.28 to +0.57)     -0.88 (-1.11 to -0.65)*     +0.2      -7   
+     blind_secs              113 v 2438    -0.88 (-2.77 to +1.05)     -0.42 (-1.02 to +0.20)      +1.6      -2   
+     hex_secs                851 v  852    +0.35 (-0.84 to +1.52)     -0.54 (-0.79 to -0.28)*     -0.0      -2   
+     hex_removed             854 v 1024    -0.83 (-1.88 to +0.10)     +0.03 (-0.19 to +0.27)      +1.4      -4   
+     npc_dmg                 852 v  855    -2.94 (-4.06 to -1.96)*    -0.20 (-0.43 to +0.02)      -2.6      +4   marks the situation
+     npc_heal                507 v 2044    -2.05 (-3.18 to -1.06)*    -0.14 (-0.41 to +0.16)      +0.4      +1   
+     into_ready              515 v 2036    +1.04 (-0.09 to +2.08)     +0.81 (+0.56 to +1.02)*     +2.2      +2   
+     blind_attacks           126 v 2425    -1.17 (-3.38 to +0.71)     +0.17 (-0.29 to +0.63)      +0.5      -0   
+     off_shield              834 v  826    -0.60 (-1.62 to +0.54)     -0.40 (-0.62 to -0.15)*     -0.8      -4   
+     drain                   886 v 1098    -0.34 (-1.23 to +0.61)     -0.86 (-1.10 to -0.64)*     +0.4      -8   
+     drain_on_monks          486 v  489    -0.60 (-1.83 to +0.69)     -0.49 (-0.71 to -0.21)*     +0.8      -1   
+     spike_spread            259 v  232    -0.60 (-2.34 to +1.04)     +0.25 (-0.12 to +0.59)      +1.5      +1   
+     spikes_on_healers       237 v  279    +0.24 (-1.74 to +2.07)     -0.79 (-1.15 to -0.43)*     -0.4      +4   
+     dazed_casts             116 v 2435    +0.01 (-2.45 to +2.56)     +0.70 (+0.25 to +1.15)*     +0.7      +6   
+     blind_front_secs         97 v 2454    -0.69 (-2.73 to +1.54)     -0.56 (-1.21 to +0.05)      +1.0      -3   
+     blind_def_secs           45 v 2506    -0.53 (-2.98 to +2.33)     -0.38 (-1.12 to +0.32)      +2.3      +1   
+     strip_right             573 v  578    -0.60 (-1.59 to +0.46)     -0.22 (-0.47 to +0.05)      -1.2      +1   
+     strip_value             851 v  907    -0.71 (-1.90 to +0.46)     -1.37 (-1.58 to -1.15)*     -0.4      -9   
+     hex_right               582 v  689    -0.05 (-1.20 to +1.00)     -0.03 (-0.29 to +0.28)      +0.1      +1   
+     cripple_secs            567 v 1984    -0.44 (-1.45 to +0.49)     -0.18 (-0.43 to +0.03)      +0.3      -3   
+     intr_tried              870 v  858    +0.20 (-0.72 to +1.21)     -0.80 (-1.01 to -0.54)*     +0.7      -8   
+     intr_missed_share       658 v  575    +1.00 (-0.21 to +2.27)     +0.11 (-0.20 to +0.39)      -0.6      +3   
+     intr_slow_share         570 v  870    +0.46 (-0.65 to +1.63)     +0.32 (+0.08 to +0.56)*     +0.5      +3   
+     spike_kill_share        250 v  258    -4.04 (-5.91 to -2.23)*    -2.30 (-2.62 to -1.98)*     -0.5      -6   
+     res_tried               281 v 2270    +3.55 (+1.92 to +5.21)*    +2.37 (+2.03 to +2.67)*     +3.0     +18   marks the situation
+     res_stopped_share       105 v   98    +2.79 (-0.56 to +6.19)     +0.31 (-0.30 to +0.95)      -1.7      -0   
+     ground_back             854 v  852    +0.52 (-0.62 to +1.56)     +0.24 (+0.03 to +0.44)*     +3.5      +2   
+
+   base res (1921 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     642 v  641    +2.60 (+1.53 to +3.71)*    +2.43 (+2.18 to +2.68)*     -2.4      +9   marks the situation
+     dmg_v_usual             641 v  643    +3.20 (+2.16 to +4.40)*    +2.24 (+2.02 to +2.49)*     -2.9      +9   marks the situation
+     healer_share            620 v  622    -0.89 (-2.10 to +0.42)     +0.84 (+0.58 to +1.06)*     -0.8      +3   
+     focus                   628 v  634    -0.92 (-2.01 to +0.26)     -1.85 (-2.10 to -1.62)*     +0.4      -8   
+     spikes                  187 v 1734    +3.45 (+2.06 to +5.14)*    +1.35 (+1.00 to +1.66)*     -1.4      +4   
+     interrupts              839 v  677    +1.35 (+0.40 to +2.46)*    +1.44 (+1.24 to +1.65)*     -1.2     +13   marks the situation
+     interrupts_on_healers   822 v 1099    +0.37 (-0.58 to +1.40)     +1.01 (+0.81 to +1.20)*     -1.0      +9   
+     knockdowns              772 v  859    +0.76 (-0.18 to +1.85)     +1.17 (+0.96 to +1.41)*     -0.7     +10   
+     knockdowns_on_casting   400 v 1521    +1.25 (+0.25 to +2.43)*    +0.96 (+0.68 to +1.23)*     -1.2      +7   marks the situation
+     disable                 639 v 1282    +1.27 (+0.18 to +2.36)*    +0.96 (+0.74 to +1.19)*     -0.9      +7   marks the situation
+     castprev                148 v 1773    +0.80 (-1.18 to +2.47)     +0.83 (+0.44 to +1.19)*     +0.3      +6   
+     degen                   647 v  647    -0.35 (-1.56 to +1.04)     +0.80 (+0.54 to +1.04)*     +0.6      +3   
+     kite                    713 v  722    -0.36 (-1.60 to +0.87)     -0.14 (-0.38 to +0.10)      -1.4      -1   
+     baits                   175 v 1746    +0.94 (-0.77 to +2.60)     +0.05 (-0.35 to +0.43)      -2.2      +2   
+     strips                  974 v  947    +1.51 (+0.48 to +2.55)*    +0.98 (+0.77 to +1.16)*     -1.0      +4   marks the situation
+     strips_wasted           912 v 1009    +0.42 (-0.43 to +1.31)     +0.77 (+0.58 to +0.96)*     -0.6      +5   
+     blind_secs              102 v 1819    +0.47 (-1.88 to +2.65)     +0.35 (-0.19 to +0.91)      -0.6      +1   
+     hex_secs                642 v  643    +0.34 (-0.82 to +1.55)     +0.33 (+0.10 to +0.58)*     +0.3      -2   
+     hex_removed             673 v  866    +0.47 (-0.69 to +1.38)     +0.35 (+0.13 to +0.56)*     -0.9      +5   
+     npc_dmg                 642 v  641    -0.26 (-1.35 to +0.91)     +0.32 (+0.10 to +0.56)*     +1.7      +8   
+     npc_heal                270 v 1651    +1.34 (-0.19 to +2.89)     +0.13 (-0.21 to +0.46)      +0.4      -2   
+     into_ready              244 v 1677    -1.55 (-3.34 to +0.20)     -0.46 (-0.77 to -0.12)*     -1.6      -2   
+     blind_attacks            97 v 1824    -0.03 (-1.97 to +1.83)     +0.20 (-0.27 to +0.64)      -0.5      +3   
+     off_shield              610 v  600    -0.81 (-1.90 to +0.42)     +0.44 (+0.18 to +0.71)*     +0.6      +2   
+     drain                   671 v  784    +1.08 (-0.08 to +2.22)     +1.12 (+0.86 to +1.37)*     -0.6      +9   
+     drain_on_monks          381 v  394    +1.96 (+0.23 to +3.47)*    +0.70 (+0.43 to +1.06)*     -0.6      +1   
+     spike_spread            169 v  174    -3.20 (-5.31 to -1.14)*    -0.39 (-0.84 to +0.03)      -0.5      +1   
+     spikes_on_healers       170 v  252    -2.69 (-4.26 to -1.18)*    +0.22 (-0.15 to +0.63)      +0.3      -0   
+     dazed_casts              53 v 1868    +2.76 (-1.24 to +6.63)     -0.74 (-1.27 to -0.16)*     -1.4      -7   
+     blind_front_secs         87 v 1834    +0.81 (-1.06 to +2.57)     +0.64 (+0.15 to +1.19)*     -0.5      +1   
+     blind_def_secs           32 v 1889    -0.06 (-4.03 to +3.14)     +0.15 (-0.94 to +1.10)      -1.4      -3   
+     strip_right             402 v  422    +0.66 (-0.73 to +2.06)     +0.24 (-0.07 to +0.57)      +0.6      +0   
+     strip_value             641 v  708    +1.76 (+0.58 to +3.01)*    +1.50 (+1.30 to +1.72)*     -1.4      +8   marks the situation
+     hex_right               466 v  458    -1.53 (-2.85 to -0.25)*    -0.21 (-0.52 to +0.12)      +0.9      -1   reads backwards: likely a reaction
+     cripple_secs            581 v 1340    -0.46 (-1.33 to +0.59)     +0.15 (-0.05 to +0.37)      -0.3      -1   
+     intr_tried              642 v  654    +0.72 (-0.36 to +1.82)     +1.41 (+1.18 to +1.63)*     -0.6     +13   
+     intr_missed_share       475 v  496    -1.47 (-2.84 to -0.03)*    -0.12 (-0.41 to +0.19)      +1.7      -1   marks the situation
+     intr_slow_share         439 v  780    -0.91 (-2.36 to +0.29)     -0.25 (-0.52 to -0.00)*     +0.8      +0   
+     spike_kill_share        202 v  195    +1.64 (-0.20 to +3.35)     +1.88 (+1.49 to +2.29)*     -0.2      +2   
+     res_tried               115 v 1806    -5.14 (-8.51 to -1.81)*    -2.00 (-2.48 to -1.48)*     +1.3      -9   
+     res_stopped_share        49 v   66    +5.27 (+0.49 to +10.32)*    -0.37 (-1.23 to +0.58)      -0.4      +1   reads backwards: likely a reaction
+     ground_back             641 v  641    +1.00 (-0.03 to +2.08)     -0.30 (-0.54 to -0.06)*     -1.9      -0   
+   base res: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     643 v  642    -0.51 (-1.61 to +0.62)     +0.33 (+0.06 to +0.61)*     -1.8      +3   
+     dmg_v_usual             642 v  638    -0.75 (-1.94 to +0.44)     +0.09 (-0.17 to +0.36)      -1.9      +2   
+     healer_share            611 v  593    -0.31 (-1.66 to +0.77)     -0.44 (-0.70 to -0.19)*     -1.5      +1   
+     focus                   602 v  601    +1.00 (-0.35 to +2.38)     -0.55 (-0.85 to -0.29)*     +1.3      -5   
+     spikes                   95 v 1826    -1.66 (-4.16 to +0.59)     -0.03 (-0.62 to +0.51)      +1.2      +6   
+     interrupts             1048 v  873    -0.79 (-1.64 to +0.08)     +0.25 (+0.03 to +0.44)*     -0.8      +1   
+     interrupts_on_healers   443 v 1478    -1.03 (-2.21 to +0.26)     -0.21 (-0.44 to +0.06)      -1.4      +1   
+     knockdowns              881 v 1040    -0.25 (-1.24 to +0.66)     -0.11 (-0.34 to +0.09)      -0.9      +1   
+     knockdowns_on_casting   302 v 1619    -0.46 (-1.86 to +0.76)     -0.15 (-0.43 to +0.14)      -0.6      -3   
+     disable                 612 v 1309    -2.02 (-3.04 to -1.00)*    -0.04 (-0.26 to +0.17)      -0.5      +3   
+     castprev                 94 v 1827    +1.29 (-0.07 to +2.79)     +0.19 (-0.27 to +0.65)      +0.7      +7   
+     degen                   642 v  673    -0.87 (-2.09 to +0.21)     +0.26 (+0.04 to +0.54)*     -1.1      +2   
+     kite                    710 v  666    -2.43 (-3.60 to -1.34)*    -0.13 (-0.37 to +0.12)      -0.0      +2   
+     baits                   195 v 1726    +1.62 (+0.14 to +3.09)*    +0.78 (+0.40 to +1.16)*     -0.2      +1   reads backwards: likely a reaction
+     strips                  807 v 1114    -0.91 (-2.00 to +0.14)     -0.47 (-0.66 to -0.28)*     -0.6      +0   
+     strips_wasted           667 v 1254    -1.50 (-2.52 to -0.47)*    -0.50 (-0.71 to -0.30)*     -0.8      -3   reads backwards: likely a reaction; marks the situation
+     blind_secs              115 v 1806    +2.00 (-0.31 to +4.59)     +0.03 (-0.39 to +0.51)      -0.6      -0   
+     hex_secs                641 v  641    +0.00 (-1.13 to +1.03)     -0.18 (-0.44 to +0.10)      -0.7      +1   
+     hex_removed             646 v  844    +0.79 (-0.26 to +1.78)     -0.07 (-0.31 to +0.16)      -0.4      -4   
+     npc_dmg                 480 v 1441    -0.04 (-0.99 to +1.06)     -0.42 (-0.63 to -0.20)*     +0.6      -4   
+     npc_heal                641 v  796    -0.87 (-2.21 to +0.31)     -0.47 (-0.69 to -0.24)*     -1.4      +2   
+     into_ready              556 v 1365    +0.26 (-0.81 to +1.27)     +0.84 (+0.64 to +1.07)*     -1.1      +7   
+     blind_attacks            82 v 1839    -0.04 (-2.71 to +2.47)     +0.29 (-0.32 to +0.87)      -0.8      -1   
+     off_shield              653 v  637    -0.94 (-1.99 to +0.39)     -0.39 (-0.59 to -0.13)*     -0.7      -2   
+     drain                   673 v  902    -0.23 (-1.36 to +0.93)     +0.03 (-0.19 to +0.27)      -0.4      +2   
+     drain_on_monks          340 v  525    +0.97 (-0.50 to +2.74)     -0.14 (-0.44 to +0.19)      -1.8      +0   
+     spike_spread             81 v   82    +3.30 (-0.32 to +6.84)     +0.09 (-0.69 to +0.90)      -2.2      +1   
+     spikes_on_healers        72 v  165    -3.52 (-8.02 to +0.25)     -0.91 (-1.62 to -0.26)*     +1.1      -4   
+     dazed_casts             117 v 1804    +0.08 (-1.46 to +1.47)     +0.44 (+0.07 to +0.81)*     -2.1      +4   
+     blind_front_secs         98 v 1823    +0.38 (-1.75 to +3.08)     -0.14 (-0.62 to +0.37)      -0.1      +0   
+     blind_def_secs           48 v 1873    -1.41 (-5.05 to +1.64)     -0.12 (-0.84 to +0.55)      -2.0      +1   
+     strip_right             324 v  381    -0.84 (-2.40 to +0.75)     -0.29 (-0.59 to +0.05)      -0.4      -2   
+     strip_value             695 v  951    -1.13 (-2.33 to +0.15)     -0.57 (-0.80 to -0.33)*     -0.9      -0   
+     hex_right               471 v  383    +1.09 (-0.30 to +2.70)     -0.45 (-0.76 to -0.11)*     -1.2      -0   
+     cripple_secs            646 v  669    -1.94 (-3.18 to -0.67)*    +0.27 (+0.02 to +0.51)*     +1.5      +6   marks the situation
+     intr_tried              744 v  845    -0.77 (-1.88 to +0.28)     +0.04 (-0.20 to +0.26)      -1.4      +1   
+     intr_missed_share       474 v  407    +1.80 (+0.40 to +3.20)*    -0.05 (-0.29 to +0.25)      -1.3      -2   marks the situation
+     intr_slow_share         398 v  636    +0.69 (-0.77 to +2.18)     +0.01 (-0.28 to +0.30)      -1.1      +0   
+     spike_kill_share         65 v  172    -5.32 (-9.58 to -1.75)*    -1.88 (-2.62 to -1.03)*     +2.7      -5   
+     res_tried               557 v 1364    +2.17 (+1.10 to +3.05)*    +2.50 (+2.29 to +2.72)*     -0.5      +9   
+     res_first_s             154 v  154    +2.49 (-0.03 to +5.03)     +0.08 (-0.52 to +0.66)      +0.9      +2   
+     res_stopped_share       198 v  283    +1.66 (-0.05 to +3.57)     -0.55 (-0.94 to -0.10)*     -0.9      -1   
+     ground_back             634 v  637    -0.74 (-1.91 to +0.39)     -0.35 (-0.63 to -0.09)*     +2.5      -2   
+
+   push on a flagger (1440 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     480 v  481    +1.22 (-0.12 to +2.41)     +0.50 (+0.28 to +0.73)*     -0.5      +7   
+     dmg_v_usual             476 v  477    +1.74 (+0.47 to +2.99)*    +1.02 (+0.77 to +1.26)*     +0.4     +15   
+     healer_share            476 v  613    +0.23 (-1.05 to +1.26)     -0.04 (-0.29 to +0.17)      -0.3      -0   
+     focus                   478 v  474    +0.06 (-1.18 to +1.41)     -0.21 (-0.46 to +0.03)      -0.3      -5   
+     interrupts              378 v 1062    -0.51 (-1.56 to +0.55)     +0.05 (-0.18 to +0.23)      +0.2      +8   
+     interrupts_on_healers   229 v 1211    -0.58 (-1.88 to +0.74)     +0.32 (+0.08 to +0.57)*     +0.6     +11   
+     knockdowns              458 v  982    +0.75 (-0.20 to +1.86)     +0.20 (+0.01 to +0.40)*     +1.2      +3   
+     knockdowns_on_casting   120 v 1320    +0.23 (-1.43 to +2.14)     +0.28 (-0.01 to +0.62)      +0.2     +10   
+     disable                 153 v 1287    -0.33 (-2.18 to +1.35)     +0.15 (-0.14 to +0.42)      +0.1      +7   
+     degen                   480 v  665    +0.08 (-1.00 to +1.14)     +0.10 (-0.10 to +0.32)      -0.9      +4   
+     kite                    480 v  865    -0.38 (-1.56 to +0.64)     -0.05 (-0.25 to +0.15)      +0.4      +4   
+     baits                    58 v 1382    -2.09 (-4.81 to +0.49)     -0.06 (-0.57 to +0.45)      +0.8      +7   
+     strips                  347 v 1093    +0.59 (-0.62 to +1.72)     +0.15 (-0.05 to +0.34)      +0.8      +9   
+     strips_wasted           350 v 1090    +1.43 (+0.29 to +2.51)*    +0.15 (-0.03 to +0.31)      +0.3      +7   reads backwards: likely a reaction
+     hex_secs                482 v  481    -0.45 (-2.01 to +0.84)     +0.30 (+0.07 to +0.56)*     +1.0      +8   
+     hex_removed             215 v 1225    -0.30 (-1.63 to +1.47)     +0.29 (+0.09 to +0.52)*     +0.9      +8   
+     npc_dmg                 302 v 1138    -0.41 (-1.76 to +0.78)     +0.16 (-0.05 to +0.39)      +1.2      +9   
+     npc_heal                 98 v 1342    +1.37 (-0.50 to +3.34)     +0.39 (-0.03 to +0.79)      +1.1     +12   
+     into_ready               71 v 1369    +0.76 (-1.70 to +3.14)     -0.14 (-0.43 to +0.13)      +2.3      +8   
+     blind_attacks            33 v 1407    -3.04 (-6.30 to +0.52)     -0.01 (-0.56 to +0.71)      -0.7     +12   
+     off_shield              351 v  354    -0.62 (-2.18 to +0.94)     +0.44 (+0.20 to +0.70)*     +0.0      +5   
+     drain                   370 v 1070    -0.45 (-1.59 to +0.63)     +0.11 (-0.09 to +0.29)      +0.2      +8   
+     drain_on_monks          127 v  174    -0.86 (-2.76 to +0.96)     +0.53 (+0.09 to +0.89)*     -1.1      +7   
+     spike_spread             52 v   47    -1.16 (-4.63 to +2.36)     -0.03 (-0.79 to +0.76)      -1.6      +1   
+     spikes_on_healers        49 v   80    -3.62 (-6.60 to -0.41)*    +0.51 (-0.21 to +1.23)      +0.6      +2   
+     strip_right             153 v  136    -2.22 (-3.89 to -0.57)*    -0.03 (-0.39 to +0.30)      +0.4      -0   reads backwards: likely a reaction
+     strip_value             412 v 1028    +0.19 (-0.87 to +1.22)     +0.16 (-0.02 to +0.35)      +0.8      +9   
+     hex_right               109 v   93    -2.27 (-5.62 to +0.62)     -0.12 (-0.56 to +0.33)      +1.5      +1   
+     cripple_secs            481 v  927    +0.24 (-0.94 to +1.45)     -0.09 (-0.29 to +0.12)      -0.3      +2   
+     intr_tried              322 v 1118    +0.11 (-1.17 to +1.32)     +0.23 (+0.02 to +0.42)*     +0.3     +11   
+     intr_missed_share       136 v  108    +2.01 (-0.22 to +4.36)     +0.01 (-0.38 to +0.40)      -1.4      -2   
+     intr_slow_share         109 v  173    -0.62 (-3.13 to +1.84)     -0.48 (-0.86 to -0.11)*     -1.4      +1   
+     spike_kill_share         40 v  100    +9.46 (+5.98 to +13.43)*    +1.80 (+1.15 to +2.45)*     -0.1      +7   
+     res_tried                47 v 1393    -7.49 (-12.19 to -3.23)*    -1.50 (-2.02 to -0.98)*     -1.3      -8   
+     ground_back             476 v  476    -2.43 (-3.83 to -1.01)*    -0.26 (-0.48 to -0.03)*     +0.2      +0   
+   push on a flagger: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     480 v  482    +0.91 (-0.60 to +2.32)     -0.25 (-0.48 to -0.04)*     -0.0      -5   
+     dmg_v_usual             477 v  481    +0.78 (-0.38 to +2.16)     -0.30 (-0.54 to -0.08)*     +0.2      -6   
+     healer_share            332 v  762    -0.18 (-1.52 to +1.06)     +0.40 (+0.20 to +0.61)*     +1.5     +11   
+     focus                   585 v  371    +1.45 (+0.36 to +2.75)*    -0.29 (-0.51 to -0.06)*     -1.4      -9   marks the situation
+     interrupts              354 v 1086    -0.34 (-1.66 to +0.89)     -0.04 (-0.23 to +0.11)      +1.5      +3   
+     interrupts_on_healers   116 v 1324    +0.19 (-1.62 to +1.91)     +0.00 (-0.28 to +0.22)      +1.7      +8   
+     knockdowns              481 v  849    -0.94 (-2.08 to +0.13)     -0.41 (-0.62 to -0.22)*     -0.2      -4   
+     knockdowns_on_casting   174 v 1266    -1.94 (-3.61 to -0.59)*    -0.47 (-0.75 to -0.27)*     +0.8      -6   
+     disable                 385 v 1055    -0.76 (-2.08 to +0.44)     -0.17 (-0.37 to +0.03)      +0.5      -3   
+     castprev                 61 v 1379    -0.22 (-2.31 to +1.84)     +0.03 (-0.34 to +0.39)      +0.1      +8   
+     degen                   486 v  851    +0.15 (-0.84 to +1.27)     -0.05 (-0.26 to +0.16)      -0.5      +1   
+     kite                    480 v  481    -1.58 (-2.95 to -0.17)*    -0.30 (-0.51 to -0.08)*     +1.2      -2   
+     baits                   110 v 1330    -0.34 (-2.58 to +1.49)     -0.05 (-0.30 to +0.28)      -0.8      +2   
+     strips                  480 v  889    -0.56 (-1.55 to +0.60)     -0.43 (-0.62 to -0.25)*     -0.1      -2   
+     strips_wasted           480 v  960    -0.14 (-1.20 to +0.94)     -0.31 (-0.47 to -0.11)*     +0.2      +1   
+     blind_secs               43 v 1397    -1.23 (-4.99 to +3.32)     +0.21 (-0.44 to +0.99)      -1.6     +13   
+     hex_secs                480 v  620    +0.32 (-0.92 to +1.46)     -0.16 (-0.37 to +0.03)      +0.2      -2   
+     hex_removed             483 v  768    +0.06 (-1.04 to +1.42)     -0.22 (-0.43 to -0.01)*     +0.7      +0   
+     npc_dmg                 227 v 1213    -0.20 (-1.76 to +1.49)     -0.41 (-0.62 to -0.19)*     -1.4      -4   
+     npc_heal                355 v 1085    -0.78 (-2.15 to +0.43)     +0.03 (-0.17 to +0.22)      +0.1      +6   
+     into_ready              348 v 1092    -0.42 (-1.53 to +0.77)     +0.22 (+0.03 to +0.43)*     +0.6     +12   
+     off_shield              495 v  489    -0.60 (-1.69 to +0.52)     -0.30 (-0.50 to -0.09)*     +0.1      -1   
+     drain                   452 v  988    -0.24 (-1.25 to +0.94)     -0.17 (-0.35 to +0.00)      +0.3      -2   
+     drain_on_monks          137 v  315    -0.65 (-2.45 to +1.12)     +0.00 (-0.29 to +0.32)      +1.2     +10   
+     dazed_casts              94 v 1346    -0.08 (-2.05 to +1.72)     +0.04 (-0.30 to +0.41)      -0.4      +3   
+     blind_front_secs         41 v 1399    -1.35 (-5.39 to +3.40)     +0.08 (-0.57 to +0.86)      -1.6     +11   
+     strip_right             230 v  263    +0.41 (-1.34 to +1.96)     -0.15 (-0.46 to +0.12)      -0.3      -5   
+     strip_value             480 v  764    +0.32 (-0.77 to +1.37)     -0.38 (-0.57 to -0.19)*     -0.6      -2   
+     hex_right               317 v  281    +0.01 (-1.63 to +1.72)     -0.42 (-0.70 to -0.15)*     +0.3      -2   
+     cripple_secs            348 v 1092    -0.10 (-1.47 to +1.08)     +0.26 (+0.05 to +0.45)*     -0.1      +5   
+     intr_tried              393 v 1047    -0.26 (-1.51 to +0.94)     -0.06 (-0.25 to +0.11)      +1.3      +3   
+     intr_missed_share       168 v  165    +3.04 (+1.28 to +5.02)*    +0.20 (-0.12 to +0.52)      +0.3      +3   
+     intr_slow_share         135 v  250    +3.33 (+1.56 to +5.28)*    +0.27 (-0.01 to +0.53)      +0.6      +3   
+     res_tried               123 v 1317    +3.69 (+1.87 to +5.22)*    +1.73 (+1.30 to +2.13)*     +3.0     +19   marks the situation
+     res_stopped_share        45 v   44    +0.19 (-3.90 to +4.64)     -0.17 (-1.05 to +0.60)      +1.4      +7   
+     ground_back             479 v  480    +2.68 (+1.36 to +3.98)*    -0.09 (-0.29 to +0.11)      -1.0      -4   
+     water_share              35 v   36    -1.67 (-6.52 to +2.97)     -0.80 (-1.95 to +0.34)      +3.5      +2   
+
+   flagger pushed (1440 plays): the team making the play
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     481 v  511    +0.12 (-1.08 to +1.33)     +0.46 (+0.24 to +0.67)*     +0.5      +9   
+     dmg_v_usual             465 v  513    +0.30 (-0.99 to +1.51)     +0.58 (+0.34 to +0.79)*     +0.8     +10   
+     healer_share            310 v  455    -0.13 (-1.69 to +1.40)     -0.33 (-0.58 to -0.07)*     +0.2      -8   
+     focus                   362 v  325    -1.79 (-3.41 to -0.21)*    +0.17 (-0.11 to +0.45)      +1.0      +8   
+     interrupts              250 v 1190    +1.81 (+0.35 to +3.47)*    +0.12 (-0.07 to +0.37)      -1.2      +0   marks the situation
+     interrupts_on_healers   100 v 1340    +2.42 (+0.24 to +5.20)*    +0.18 (-0.11 to +0.52)      -1.2      -5   
+     knockdowns              198 v 1242    +0.25 (-1.20 to +1.66)     -0.03 (-0.28 to +0.26)      -1.6      -4   
+     knockdowns_on_casting    42 v 1398    +3.66 (+0.03 to +7.91)*    +0.32 (-0.23 to +0.90)      -3.2      -5   marks the situation
+     disable                 140 v 1300    +1.43 (-0.19 to +3.04)     +0.06 (-0.17 to +0.33)      -1.7      +4   
+     degen                   430 v 1010    +0.35 (-0.84 to +1.65)     +0.01 (-0.19 to +0.18)      +0.2      +1   
+     kite                    484 v  645    +1.78 (+0.48 to +2.94)*    +0.21 (+0.03 to +0.40)*     -1.3      +1   marks the situation
+     baits                    33 v 1407    +1.31 (-3.19 to +7.07)     -0.02 (-0.47 to +0.47)      +0.5     -11   
+     strips                  213 v 1227    +1.10 (-0.47 to +2.52)     +0.21 (-0.04 to +0.42)      -1.1      +0   
+     strips_wasted           148 v 1292    -0.25 (-1.93 to +1.46)     +0.18 (-0.05 to +0.39)      +0.3      -1   
+     blind_secs               67 v 1373    -0.14 (-3.31 to +2.43)     -0.22 (-0.87 to +0.36)      -0.1     -12   
+     hex_secs                481 v  481    -0.29 (-1.60 to +1.01)     +0.37 (+0.19 to +0.60)*     -0.2      +4   
+     hex_removed             217 v 1223    +1.10 (-0.57 to +2.99)     +0.14 (-0.12 to +0.36)      -0.7      -5   
+     npc_dmg                  70 v 1370    -2.07 (-4.97 to +0.35)     -0.02 (-0.38 to +0.37)      +0.7      -2   
+     npc_heal                171 v 1269    -0.07 (-1.97 to +2.03)     -0.28 (-0.57 to +0.01)      +0.1      -3   
+     into_ready              113 v 1327    +0.29 (-1.54 to +2.37)     -0.45 (-0.79 to -0.16)*     -0.1     -16   
+     off_shield              469 v  901    +1.07 (-0.08 to +2.28)     +0.09 (-0.10 to +0.27)      -0.4      -2   
+     drain                   274 v 1166    +0.88 (-0.66 to +2.42)     +0.09 (-0.13 to +0.31)      -0.4      +1   
+     drain_on_monks           93 v  156    +0.40 (-1.73 to +3.18)     -0.42 (-0.78 to -0.02)*     +1.1     -13   
+     spike_spread             50 v   50    -2.38 (-6.55 to +1.36)     -0.30 (-1.13 to +0.54)      -0.6      -5   
+     spikes_on_healers        60 v   76    +4.99 (+1.59 to +9.11)*    +0.82 (+0.28 to +1.52)*     +2.1     +10   
+     dazed_casts              40 v 1400    +0.18 (-2.03 to +3.13)     +0.11 (-0.20 to +0.49)      +0.3      -3   
+     blind_front_secs         62 v 1378    -0.13 (-3.55 to +2.60)     -0.28 (-0.86 to +0.30)      -0.3     -13   
+     strip_right             101 v   88    -1.48 (-4.05 to +1.20)     -0.30 (-0.75 to +0.16)      +1.7      +7   
+     strip_value             248 v 1192    +0.77 (-0.65 to +1.99)     +0.11 (-0.13 to +0.34)      -0.6      -1   
+     hex_right               122 v   83    -2.72 (-5.88 to +0.35)     +0.47 (-0.08 to +0.99)      -0.7      +0   
+     cripple_secs            482 v  863    +0.31 (-0.76 to +1.53)     -0.30 (-0.47 to -0.10)*     -0.2      -6   
+     intr_tried              274 v 1166    +1.71 (+0.23 to +3.14)*    +0.16 (-0.02 to +0.38)      -0.9      +2   
+     intr_missed_share       121 v  114    -0.93 (-3.04 to +1.15)     -0.11 (-0.49 to +0.32)      +1.6      -3   
+     intr_slow_share          92 v  176    -1.79 (-4.09 to +0.32)     -0.27 (-0.67 to +0.13)      +1.3      -4   
+     spike_kill_share         44 v   95   +10.04 (+4.92 to +14.78)*    +2.19 (+1.58 to +2.85)*     -0.3     +14   
+     res_tried                39 v 1401    -2.79 (-5.66 to +0.66)     -1.84 (-2.35 to -1.29)*     +0.2     -22   
+     ground_back             476 v  475    -1.78 (-2.90 to -0.49)*    +0.05 (-0.18 to +0.29)      +0.2      +4   
+     water_share              34 v   35    +3.31 (-0.66 to +8.37)     +0.86 (-0.23 to +2.14)      -3.4      -5   
+   flagger pushed: the enemy it meets (scored the same way; never a fix, R-299)
+                                  plays           win points 90 s on            net kills 90 s on  60 s before   apart
+     dmg                     481 v  481    -0.17 (-1.39 to +1.03)     -0.49 (-0.68 to -0.30)*     -0.8     -11   
+     dmg_v_usual             484 v  486    -1.32 (-2.46 to -0.02)*    -0.56 (-0.76 to -0.35)*     -0.9     -11   
+     healer_share            446 v  961    +0.15 (-1.01 to +1.37)     +0.01 (-0.18 to +0.21)      +0.1      -2   
+     focus                   935 v  470    -0.26 (-1.38 to +0.98)     +0.14 (-0.03 to +0.32)      +0.2      +3   
+     interrupts              337 v 1103    +0.68 (-0.61 to +1.96)     +0.06 (-0.14 to +0.29)      -0.6      -7   
+     interrupts_on_healers   166 v 1274    +0.85 (-0.73 to +2.74)     -0.37 (-0.67 to -0.11)*     -0.7     -13   
+     knockdowns              487 v  718    -0.68 (-1.73 to +0.55)     -0.47 (-0.69 to -0.25)*     -1.8     -11   
+     knockdowns_on_casting   207 v 1233    +0.50 (-0.96 to +1.86)     -0.20 (-0.43 to +0.03)      -1.1     -10   
+     disable                 378 v 1062    -0.38 (-1.61 to +0.76)     -0.01 (-0.21 to +0.18)      -0.3      -5   
+     castprev                 61 v 1379    +0.12 (-1.44 to +1.90)     +0.07 (-0.28 to +0.46)      -1.4      -0   
+     degen                   484 v  615    +0.52 (-0.80 to +1.62)     -0.06 (-0.28 to +0.16)      +0.2      -5   
+     kite                    480 v  524    +0.37 (-0.82 to +1.52)     +0.13 (-0.10 to +0.34)      -0.1      -4   
+     baits                   101 v 1339    +0.10 (-1.61 to +1.84)     +0.20 (-0.17 to +0.50)      +0.4      -3   
+     strips                  480 v  807    -0.16 (-1.28 to +1.30)     -0.07 (-0.29 to +0.17)      -0.6      -4   
+     strips_wasted           493 v  836    -0.95 (-2.01 to +0.29)     -0.17 (-0.36 to +0.03)      -0.2      -3   
+     hex_secs                480 v  593    +0.94 (-0.36 to +2.27)     -0.34 (-0.58 to -0.12)*     -1.8     -10   
+     hex_removed             485 v  800    -0.59 (-1.70 to +0.41)     -0.15 (-0.34 to +0.03)      -0.5      -5   
+     npc_dmg                 441 v  999    -0.17 (-1.25 to +0.97)     -0.22 (-0.43 to -0.04)*     -1.4      -9   
+     npc_heal                187 v 1253    -1.67 (-3.46 to -0.11)*    -0.16 (-0.49 to +0.13)      +0.2      -3   
+     into_ready              226 v 1214    +0.21 (-1.11 to +1.75)     +0.53 (+0.32 to +0.76)*     +0.5      +3   
+     blind_attacks            52 v 1388    +0.86 (-1.58 to +3.00)     -0.12 (-0.79 to +0.41)      +0.4     -10   
+     off_shield              435 v  426    +0.21 (-1.20 to +1.48)     -0.62 (-0.87 to -0.37)*     -1.3      -7   
+     drain                   474 v  966    +0.15 (-0.82 to +1.19)     +0.05 (-0.14 to +0.25)      -1.0      -6   
+     drain_on_monks          159 v  308    +0.96 (-0.77 to +2.64)     -0.25 (-0.54 to +0.03)      -0.9      -7   
+     dazed_casts              73 v 1367    -0.11 (-2.17 to +2.37)     +0.52 (+0.24 to +0.89)*     +2.4      +3   
+     strip_right             266 v  266    +1.74 (+0.19 to +3.18)*    -0.07 (-0.39 to +0.20)      +0.5      -0   reads backwards: likely a reaction
+     strip_value             480 v  670    +0.42 (-0.70 to +1.66)     -0.16 (-0.39 to +0.05)      -1.1      -6   
+     hex_right               302 v  270    -0.14 (-1.98 to +1.62)     -0.18 (-0.45 to +0.08)      -0.6      -3   
+     cripple_secs            345 v 1095    -0.78 (-1.93 to +0.51)     +0.07 (-0.13 to +0.30)      +1.4      -3   
+     intr_tried              310 v 1130    +0.56 (-0.80 to +1.92)     -0.15 (-0.36 to +0.06)      -1.0      -9   
+     intr_missed_share       121 v  124    +0.78 (-1.59 to +3.43)     -0.12 (-0.57 to +0.31)      -0.9      -1   
+     intr_slow_share         108 v  191    +1.94 (-0.51 to +4.46)     +0.42 (+0.03 to +0.79)*     +0.3      +2   
+     res_tried                91 v 1349    +6.39 (+3.59 to +9.76)*    +1.92 (+1.53 to +2.34)*     +1.6     +18   
+     res_stopped_share        38 v   47    +7.32 (+1.48 to +13.68)*    +0.49 (-0.17 to +1.13)      -2.4      +3   
+     ground_back             478 v  478    +1.73 (+0.52 to +2.91)*    +0.15 (-0.06 to +0.35)      -0.1      -1   
+     water_share              32 v   33    -2.50 (-6.36 to +1.77)     +0.40 (-0.68 to +1.56)      -4.3      +4   
+
+   1336 readings were made and 610 are clear; about 134 would be by chance alone at a 90% range. One clear line is a place to look, not a finding.
+
+C. Stage X3: each measure tested on unseen matches (R-713, R-285). The thirds of a measure are cut on the other groups of matches and each play placed by them;
+   passes = the 90% range over whole matches clear, the right sign in every group but 1, and not told as well by the 60 s before (marks the situation).
+   Readings: fails 762; marks the situation 80; no direction 252; passes 137; reads backwards 105; too few 168. The same test on records shuffled among plays of the same kind: 10, 8, 8 pass by chance alone.
+   numbers, up, the team making the play: dmg (win points 90 +2.05, 9/10); dmg (net kills 90 +1.86, 10/10); dmg_v_usual (net kills 90 +1.54, 10/10); spikes (net kills 90 +1.34, 10/10); interrupts (win points 90 +2.46, 10/10); interrupts (net kills 90 +1.25, 10/10); interrupts_on_healers (win points 90 +2.40, 10/10); interrupts_on_healers (net kills 90 +1.11, 10/10); knockdowns_on_casting (win points 90 +2.02, 9/10); knockdowns_on_casting (net kills 90 +0.95, 10/10); disable (win points 90 +2.10, 9/10); disable (net kills 90 +0.88, 10/10); baits (net kills 90 +0.43, 9/10); strips (net kills 90 +0.54, 10/10); hex_removed (net kills 90 +0.28, 9/10); drain (net kills 90 +0.54, 10/10); spike_spread (win points 90 -1.91, 10/10); strip_value (win points 90 +2.12, 10/10); strip_value (net kills 90 +1.00, 10/10); intr_tried (net kills 90 +0.95, 10/10); spike_kill_share (win points 90 +4.77, 9/10); spike_kill_share (net kills 90 +2.64, 10/10); disrupt_right (net kills 90 +0.37, 9/10); dmg_on_front (net kills 90 -0.32, 9/10)
+   numbers, up, the enemy it meets: interrupts (net kills 90 -0.42, 10/10); knockdowns (net kills 90 -0.36, 10/10); kite (net kills 90 -0.40, 10/10); strips (net kills 90 -0.37, 10/10); hex_removed (net kills 90 -0.37, 9/10); into_ready (win points 90 +2.09, 9/10); into_ready (net kills 90 +1.01, 10/10); drain (net kills 90 -0.39, 10/10); dazed_casts (net kills 90 +0.86, 10/10); intr_slow_share (net kills 90 +0.28, 9/10); spike_kill_share (net kills 90 -1.81, 10/10)
+   numbers, down, the team making the play: interrupts (net kills 90 +0.54, 10/10); interrupts_on_healers (net kills 90 +0.35, 10/10); knockdowns (net kills 90 +0.36, 10/10); strips (net kills 90 +0.28, 10/10); hex_removed (net kills 90 +0.45, 10/10); into_ready (win points 90 -2.00, 9/10); into_ready (net kills 90 -0.75, 10/10); drain (net kills 90 +0.59, 10/10); dazed_casts (net kills 90 -0.63, 10/10); intr_slow_share (net kills 90 -0.28, 10/10)
+   numbers, down, the enemy it meets: dmg (win points 90 -2.31, 10/10); dmg_v_usual (win points 90 -2.66, 9/10); dmg_v_usual (net kills 90 -1.12, 10/10); spikes (net kills 90 -1.21, 10/10); interrupts (win points 90 -2.12, 10/10); interrupts (net kills 90 -0.79, 10/10); interrupts_on_healers (win points 90 -2.05, 10/10); interrupts_on_healers (net kills 90 -0.79, 10/10); knockdowns_on_casting (win points 90 -1.63, 9/10); disable (win points 90 -2.43, 9/10); disable (net kills 90 -0.70, 10/10); strips (win points 90 -1.32, 9/10); strips (net kills 90 -0.37, 9/10); spike_spread (win points 90 +2.00, 9/10); strip_value (win points 90 -2.31, 10/10); strip_value (net kills 90 -0.84, 10/10); cripple_secs (net kills 90 -0.18, 9/10); intr_tried (net kills 90 -0.58, 9/10); intr_slow_share (net kills 90 +0.24, 10/10); spike_kill_share (win points 90 -4.86, 10/10); spike_kill_share (net kills 90 -2.60, 10/10)
+   split, the split's side, the team making the play: knockdowns (net kills 90 +0.65, 10/10); knockdowns_on_casting (net kills 90 +0.69, 10/10); disable (net kills 90 +0.73, 10/10); baits (net kills 90 +0.48, 9/10); cripple_secs (net kills 90 +0.30, 9/10); spike_kill_share (net kills 90 +2.10, 10/10)
+   split, the split's side, the enemy it meets: spikes (net kills 90 -1.25, 10/10); dazed_casts (net kills 90 +0.73, 9/10); intr_missed_share (net kills 90 +0.36, 9/10); spike_kill_share (net kills 90 -1.56, 9/10)
+   split, the defence, the team making the play: dmg (net kills 90 +0.46, 10/10); dmg_v_usual (win points 90 +2.32, 9/10); dmg_v_usual (net kills 90 +0.68, 10/10); spikes (net kills 90 +1.60, 10/10); interrupts (net kills 90 +0.32, 10/10); knockdowns (net kills 90 +0.35, 9/10); knockdowns_on_casting (net kills 90 +0.55, 10/10); strips (net kills 90 +0.20, 9/10); into_ready (net kills 90 -0.53, 10/10); drain (net kills 90 +0.16, 9/10); strip_value (net kills 90 +0.33, 10/10); intr_tried (net kills 90 +0.29, 10/10); spike_kill_share (win points 90 +3.70, 9/10); spike_kill_share (net kills 90 +2.25, 10/10)
+   split, the defence, the enemy it meets: dmg (net kills 90 -0.35, 10/10); dmg_v_usual (net kills 90 -0.39, 10/10); interrupts_on_healers (net kills 90 -0.41, 10/10); knockdowns_on_casting (net kills 90 -0.47, 9/10); kite (net kills 90 -0.21, 9/10); strips (net kills 90 -0.62, 10/10); into_ready (net kills 90 +0.33, 9/10); strip_value (net kills 90 -0.68, 10/10)
+   held in its base, the team making the play: dmg (net kills 90 +0.83, 9/10); kite (win points 90 +3.05, 10/10); kite (net kills 90 +0.58, 9/10); spike_kill_share (net kills 90 +2.07, 10/10)
+   held in its base, the enemy it meets: knockdowns (net kills 90 -1.05, 10/10); strips (net kills 90 -1.02, 9/10); hex_secs (net kills 90 -0.52, 9/10); drain (net kills 90 -0.87, 9/10); strip_value (net kills 90 -1.37, 10/10); intr_tried (net kills 90 -0.80, 9/10); spike_kill_share (win points 90 -4.04, 9/10); spike_kill_share (net kills 90 -2.30, 10/10)
+   base res, the team making the play: spikes (win points 90 +3.45, 9/10); knockdowns (net kills 90 +1.17, 10/10); degen (net kills 90 +0.79, 9/10); drain (net kills 90 +1.11, 10/10); intr_tried (net kills 90 +1.26, 10/10); spike_kill_share (net kills 90 +1.88, 10/10)
+   base res, the enemy it meets: kite (win points 90 -2.43, 9/10); strips (net kills 90 -0.47, 9/10); strip_value (net kills 90 -0.57, 9/10); spike_kill_share (net kills 90 -1.88, 10/10)
+   push on a flagger, the team making the play: dmg (net kills 90 +0.49, 10/10); dmg_v_usual (net kills 90 +1.02, 10/10); spike_kill_share (net kills 90 +1.80, 9/10)
+   push on a flagger, the enemy it meets: knockdowns (net kills 90 -0.40, 9/10); strips (net kills 90 -0.42, 9/10); hex_right (net kills 90 -0.42, 9/10); intr_missed_share (win points 90 +3.04, 9/10); intr_slow_share (win points 90 +3.33, 9/10)
+   flagger pushed, the team making the play: dmg_v_usual (net kills 90 +0.60, 10/10); hex_secs (net kills 90 +0.36, 9/10); into_ready (net kills 90 -0.45, 9/10); spike_kill_share (win points 90 +10.04, 10/10); spike_kill_share (net kills 90 +2.19, 9/10)
+   flagger pushed, the enemy it meets: dmg (net kills 90 -0.48, 9/10); dmg_v_usual (net kills 90 -0.54, 9/10); interrupts_on_healers (net kills 90 -0.37, 9/10); into_ready (net kills 90 +0.53, 9/10)
+
+C2. The same test against the outcome of its own a kind of play has, from the side of the team making the play (% points; R-517, R-523, R-456): a split
+   holds when nobody on it dies, and the defence's side of it is a split player killed; a push on a flagger stops their flag, and the flagger's team gets it in.
+   Only the rows whose job it is: no join, leave or collapse told inside a split fight, no main team's row, no Shadow of Haste run.
+   Readings: fails 166; no direction 61; passes 36; reads backwards 36; too few 77. On shuffled records: 6, 0, 1 pass by chance alone.
+   split, the split's side: the split loses nobody in 88% of 3,100 plays (765 matches)
+      the team making the play, passes: into_ready (-31.1, -39.5 to -23.7, 10/10); res_stopped_share (-45.5, -59.8 to -31.5, 9/10)
+      the team making the play, reads backwards: dmg (-7.0, -9.4 to -4.5, 0/10); dmg_v_usual (-9.2, -11.6 to -6.7, 0/10); interrupts (-6.2, -8.7 to -3.5, 1/10); knockdowns (-7.4, -10.1 to -4.9, 1/10); disable (-11.7, -17.5 to -5.4, 3/10); degen (-4.4, -6.6 to -2.2, 1/10); kite (-12.6, -14.8 to -9.7, 0/10); baits (-19.1, -29.0 to -10.5, 1/10); strips (-7.8, -12.1 to -3.5, 1/10); hex_removed (-10.2, -13.6 to -6.8, 0/10); off_shield (+6.1, +2.5 to +9.3, 2/10); drain (-8.7, -12.8 to -4.1, 4/10); strip_value (-7.9, -11.6 to -4.2, 0/10); cripple_secs (-5.6, -7.6 to -3.3, 1/10); intr_tried (-7.9, -11.4 to -3.8, 3/10)
+      the enemy it meets, passes: dmg (-24.4, -27.0 to -21.9, 10/10); dmg_v_usual (-24.9, -27.5 to -22.4, 10/10); interrupts (-19.1, -23.0 to -16.0, 10/10); interrupts_on_healers (-33.2, -39.9 to -27.1, 10/10); knockdowns (-10.4, -13.0 to -8.3, 10/10); knockdowns_on_casting (-16.2, -20.4 to -12.5, 10/10); disable (-7.4, -10.2 to -4.5, 10/10); degen (-10.8, -13.4 to -8.1, 10/10); strips (-8.8, -11.4 to -6.3, 10/10); hex_secs (-12.7, -15.1 to -10.3, 10/10); drain (-14.6, -17.7 to -11.7, 10/10); strip_value (-8.7, -10.7 to -6.3, 10/10); cripple_secs (-11.6, -14.0 to -9.2, 10/10); intr_tried (-15.2, -18.6 to -12.0, 10/10)
+      the enemy it meets, reads backwards: strips_wasted (-8.7, -10.9 to -6.1, 0/10); blind_attacks (-9.7, -18.7 to -2.0, 4/10); off_shield (-5.3, -8.3 to -2.4, 1/10)
+   split, the defence: a split player is killed in 15% of 2,598 plays (678 matches)
+      the team making the play, passes: dmg (+21.9, +18.5 to +25.1, 10/10); dmg_v_usual (+23.0, +19.3 to +26.7, 10/10); interrupts (+17.4, +13.9 to +21.4, 10/10); interrupts_on_healers (+28.8, +22.9 to +35.7, 10/10); knockdowns (+15.6, +11.7 to +19.6, 9/10); knockdowns_on_casting (+23.1, +16.9 to +30.0, 10/10); disable (+8.6, +3.5 to +14.1, 10/10); degen (+7.4, +4.1 to +10.6, 9/10); hex_secs (+8.8, +5.3 to +12.2, 10/10); drain (+12.5, +8.7 to +16.7, 10/10); strip_value (+14.2, +10.3 to +18.4, 9/10); cripple_secs (+9.4, +6.8 to +12.5, 10/10); intr_tried (+11.5, +8.2 to +15.5, 10/10); spike_kill_share (+19.9, +11.6 to +28.9, 9/10)
+      the team making the play, reads backwards: strips_wasted (+14.0, +8.4 to +19.9, 0/10); blind_attacks (+16.8, +3.3 to +28.2, 3/10); off_shield (+5.7, +2.0 to +9.4, 2/10); disrupt_right (-9.7, -16.8 to -2.8, 1/10)
+      the enemy it meets, passes: into_ready (+8.3, +4.3 to +12.4, 9/10)
+      the enemy it meets, reads backwards: dmg_v_usual (+3.5, +0.4 to +6.7, 5/10); kite (+3.2, +0.4 to +6.3, 3/10); baits (+6.7, +2.0 to +11.7, 2/10); off_shield (-5.3, -8.6 to -1.6, 2/10)
+   push on a flagger: their flag is stopped in 22% of 1,291 plays (507 matches)
+      the team making the play, passes: dmg_v_usual (+11.3, +7.6 to +15.9, 9/10)
+      the team making the play, reads backwards: cripple_secs (-5.1, -9.2 to -1.1, 2/10)
+      the enemy it meets, passes: baits (-10.8, -16.4 to -4.5, 10/10); hex_removed (-8.1, -11.9 to -4.1, 10/10)
+      the enemy it meets, reads backwards: strips_wasted (-7.2, -11.5 to -2.8, 1/10); off_shield (-4.9, -10.1 to -0.7, 5/10); cripple_secs (+10.3, +5.3 to +15.3, 0/10)
+   flagger pushed: the flag gets in in 78% of 1,291 plays (507 matches)
+      the team making the play, reads backwards: knockdowns (-7.2, -13.2 to -1.6, 3/10); cripple_secs (-4.7, -8.8 to -0.4, 1/10)
+      the enemy it meets, passes: dmg (-10.5, -15.2 to -6.0, 9/10); dmg_v_usual (-10.5, -15.2 to -6.0, 10/10)
+      the enemy it meets, reads backwards: kite (+12.1, +6.9 to +16.6, 1/10); hex_removed (+4.7, +0.6 to +9.0, 2/10); off_shield (-8.1, -13.0 to -3.1, 1/10); drain (+5.7, +2.0 to +9.7, 2/10)
+
+D. A team held in its base (R-621): what it does in the first 20 s of the hold against what it then loses, only between holds that start alike
+   2551 holds in 884 matches. Alike = the same players down, the same stretch of the base res clock and the same pit NPCs already lost;
+   inside each such group a hold is above or below the group's middle on a measure, and the two halves are compared over all groups together.
+   Groups: level or up in players / more than 60 s off / three or more lost 593; level or up in players / more than 60 s off / one or two lost 372; a player down / more than 60 s off / three or more lost 175; two or more down / more than 60 s off / three or more lost 126; level or up in players / more than 60 s off / no pit NPC lost yet 113; two or more down / 30 to 60 s off / three or more lost 92; level or up in players / 30 to 60 s off / three or more lost 84; a player down / more than 60 s off / one or two lost 82 ...
+
+   the team held in: above the middle of its group against below it
+                                  holds     a pit NPC lost, % points      a player dies, % points           win points 90 s on  60 s before
+     dmg                    1269 v 1269         +1.3 (-2.2 to +4.9)          +2.9 (+0.0 to +6.4)*         +0.2 (-0.6 to +1.0)      +0.3
+     dmg_v_usual            1223 v 1226         -2.8 (-6.2 to +0.3)          -1.1 (-4.3 to +2.5)          +0.5 (-0.3 to +1.3)      +0.6
+     focus                  1093 v 1101         -4.6 (-8.0 to -1.4)*         -3.7 (-7.2 to -0.1)*         -0.6 (-1.5 to +0.4)      -0.7
+     healer_share           1083 v 1032         +1.2 (-2.5 to +4.9)          -4.3 (-7.6 to -0.8)*         +0.6 (-0.4 to +1.6)      +0.2
+     spikes                 too few holds that differ on it (60 v 0)
+     interrupts              852 v  293         -0.9 (-6.8 to +5.0)        +11.7 (+6.6 to +17.2)*         +1.3 (-0.5 to +2.9)      -2.4
+     knockdowns             too few holds that differ on it (692 v 0)
+     kite                   1167 v 1138         +2.9 (-0.5 to +5.9)          +1.0 (-2.7 to +4.5)          +1.3 (+0.4 to +2.2)*     -0.8
+     hex_removed             866 v   59        -7.6 (-17.3 to +4.1)        +10.9 (-0.1 to +22.1)          +3.3 (-0.0 to +6.8)      -0.6
+     npc_heal               1200 v  576        -9.0 (-13.4 to -4.6)*         -4.8 (-9.2 to -0.2)*         +0.7 (-0.6 to +2.0)      +1.8
+     blind_secs             too few holds that differ on it (89 v 0)
+     strips                 too few holds that differ on it (633 v 0)
+
+   the team holding it in (scored the same way; never a fix): above the middle of its group against below it
+                                  holds     a pit NPC lost, % points      a player dies, % points           win points 90 s on  60 s before
+     dmg                    1270 v 1269         +3.0 (-0.1 to +5.9)       +19.8 (+16.1 to +22.8)*         +0.2 (-0.7 to +1.1)      -1.0
+     dmg_v_usual            1254 v 1259         +2.5 (-0.6 to +5.4)       +20.4 (+17.1 to +23.4)*         +0.5 (-0.4 to +1.4)      -0.6
+     focus                  1138 v 1131         -4.6 (-7.6 to -1.0)*        -8.1 (-11.4 to -4.5)*         +0.5 (-0.3 to +1.4)      +0.6
+     healer_share           1149 v 1141         +1.1 (-2.4 to +4.6)          +4.3 (+0.9 to +8.0)*         +0.4 (-0.5 to +1.3)      -0.3
+     npc_dmg                1270 v 1269      +21.7 (+18.3 to +25.5)*         -3.0 (-6.1 to +0.5)          -0.5 (-1.4 to +0.4)      +0.4
+     spikes                 too few holds that differ on it (125 v 0)
+     interrupts             1048 v  193        -5.0 (-11.4 to +2.0)       +17.8 (+11.1 to +23.5)*         +0.7 (-1.2 to +2.5)      +2.0
+     knockdowns             1007 v  220         -2.2 (-7.9 to +4.0)          +2.2 (-3.8 to +8.2)          +1.4 (-0.2 to +3.0)      +1.7
+     hex_secs               1267 v 1262         +0.0 (-3.7 to +3.3)          +4.3 (+0.9 to +8.0)*         +0.3 (-0.6 to +1.2)      +0.1
+   Not read here: where in the base the held team stands (the pit or its door), whom it kills first, a res tried or the base res waited for (R-621: none is a
+   decision); energy is not in the replays. A held team that hits back harder is as likely a team less badly held: read every line with the 60 s before.
+Priced by: the win model 26,166 of 26,166 positions.

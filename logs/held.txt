@@ -1,0 +1,39 @@
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+A team held in its own base or pit by the enemy's main team, stage 1, on 1007 matches: 2566 holds in 885 matches, each read from the side of the team held in; set aside, no winner recorded, or the flag lead not read: 78
+
+A. How many, by how the hold ended and the players alive when it began
+   it breaks out               424 in 257 matches; held (middle)  52 s; level or up in players 354, a player down 46, two or more down 24
+   held to the base res        471 in 361 matches; held (middle)  48 s; level or up in players 157, a player down 79, two or more down 235
+   the hold ends otherwise    1671 in 760 matches; held (middle)  76 s; level or up in players 873, a player down 350, two or more down 448
+
+B. The readings (2566 holds). A pit NPC = a knight, a pit archer or the Bodyguard lost while the team is held.
+   H1 held 60 s or longer, a pit NPC is lost more often than held under 30 s: 60 s or longer 65% (1391); under 30 s 36% (435); difference +29% (+25% to +32%)   HOLDS
+   H2 held a player or more down, a pit NPC is lost more often than level or up: a player or more down 60% (1182); level or up 50% (1384); difference +10% (+7% to +13%)   HOLDS
+   H3 held two or more down, a player dies more often than level or up: two or more down 61% (707); level or up 45% (1384); difference +16% (+12% to +20%)   HOLDS
+   H4 the base res near when the hold begins, the hold is shorter than with the res far: base res within 30 s 79 s (408); 60 s or more away 95 s (1639); difference -16 s (-23 s to -10 s)   HOLDS
+   H5 the base res near, a pit NPC is lost less often than with the res far: base res within 30 s 45% (408); 60 s or more away 56% (1639); difference -10% (-15% to -6%)   HOLDS
+   Not a reading: the break-out. Which teams break out follows the spot (a team that can, does), so it marks the hold; it is shown below as it fell. A team that breaks out and
+   loses a player or a pit NPC on the way has not met its job (R-478).
+
+C. As it fell, from the side of the team held in, 90 s on (win points also 180 s on): a description set against no like spot; how a hold ends follows the spot
+   started at = its chance of winning when the hold begins; 60 s before = what the minute before had done to it; pit NPC lost, a player dies = while held;
+   they lose one, we lose one = a death anywhere on the map in the 90 s; net NPCs = theirs lost less ours.
+
+   Held in, level or up in players (1384)
+                                                          cases  started at  60 s before  held s (mid)  pit NPC lost  a player dies  job met  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     it breaks out                                          354         36%         +0.7            52           37%            27%      56%            35%          40%     +0.02   +0.17        +0.7         +2.3
+     held to the base res                                   157         24%         -1.6            76           55%            58%      25%            28%          63%     -0.89   +0.11        -2.1         -2.4
+     the hold ends otherwise                                873         17%         -0.8            76           54%            50%      33%            23%          60%     -0.86   +0.11        -0.6         -1.2
+
+   Held in, a player down (475)
+                                                          cases  started at  60 s before  held s (mid)  pit NPC lost  a player dies  job met  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     it breaks out                                           46         15%         -5.0            44           41%            39%      46%            24%          70%     -1.17   +0.02        +2.1         +5.7
+     held to the base res                                    79         15%         -3.6            56           59%            61%      23%            20%          71%     -1.25   +0.10        +1.5         +0.3
+     the hold ends otherwise                                350         12%         -2.6            88           51%            59%      24%            17%          76%     -1.41   +0.03        -0.4         -3.4
+
+   Held in, two or more down (707)
+                                                          cases  started at  60 s before  held s (mid)  pit NPC lost  a player dies  job met  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     it breaks out                                           24         15%         -9.9            44           58%            33%      29%            29%          46%     -1.96   -0.08        +3.9         +6.0   (under the floor)
+     held to the base res                                   235         12%        -10.4            36           63%            54%      20%            13%          67%     -2.18   +0.07        +1.2         +0.9
+     the hold ends otherwise                                448          8%         -7.0            60           67%            67%      13%            12%          84%     -2.63   -0.00        -0.1         -0.6
+Priced by: the win model 2,566 of 2,566 positions.
