@@ -102,7 +102,8 @@ energy, degen, execution; the last section says where every ruling no other page
   *As built:* his elite tells: a Smiting Prayers elite (Word of Censure, Ray of Judgment) is a smite monk whatever
   else he carries, any other Monk elite a backline monk; where no Monk elite was seen, the skills seen.
 - For his hypothesis H1 (two damage dead: stay and kill, or run on the 8 monk, rather than run on a damage), "damage"
-  is every player who is not a healer (`phases.healer`), Ritualists left out of both sides for now (R-1036). "The 8
+  is every player who is not a healer (`phases.healer`), Ritualists left out of both sides for now (R-1036; H1 only,
+  he confirmed: R-457 and R-699 stand elsewhere). "The 8
   monk" is the slot-8 player only when he is a backline monk by his bar (`common.monk_kind`, R-698): Claude's choice
   (Fable Analysis 11), not a ruling.
   A flag taken by the team's usual flagger is running on a damage when that flagger is a damage dealer by R-1036
@@ -595,6 +596,10 @@ energy, degen, execution; the last section says where every ruling no other page
   reading (R-1039).
   The blind situations go to him on a page of the portal, where he marks his choice and his reason and the marks are
   saved to the repository; never in chat, and never with their sealed answers (R-1040).
+  After each batch, the share of a stored report's decisions spoken to by a hypothesis that holds is counted; the
+  situations aim at the commonest moments (R-1041). A call is judged also when the game is already tilted, its worth
+  given in points as it was (R-1042). "The execution was lacking" is the team's deaths against what teams on those
+  terms usually take, the usual-deaths yardstick (R-1043, R-1041).
   Made shorter by his 13 points (R-982, amending R-954's form): the opening is the chance at 0:00 and 1:00 only, and "what stood after" is gone; no flag situation on a split decision; the base res timing only on held in base, numbers, a death and the base res; the best alternative only; the Decision then the answer as the first two rows, both bold; a split in the order decision, the split, win chance, pit, morale, main fight; the trade folded into the result, saying which part is on the split and which elsewhere; deaths in a window folded, the counts in the title ("Deaths in this window: One 1, Crew 2"); "reaches at X"; "Mes/A is defended by Crew's Ritualist."; "Crew flagging on Mes/A"; less repetition; more colons ("Deaths: One 15, Crew 0").
 - Like spots: weights measured for each kind of decision (snares matter for the answer to a run, little for push or
   backup flag after a wipe) and a limit on how far a like case may be, "no like spots" said beyond it; both checked

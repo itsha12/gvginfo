@@ -8,14 +8,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **The push on the Lord: one proposal, four questions** (Fable Analysis 8, after R-1030's read; private, quotes him):
-  (1) the price still does not see a Lord about to die: still to be mended? (2) a Lord killed before 21:00: should the
-  report say how? (3) a Lord attacked with no play of the engine holding it: what is the play? (4) what does he call
-  both teams in each other's bases?
-- **The flag: one proposal, four questions** (Fable Analysis 6, after a cold read; private): the report tells each
-  team's flag through the match in five states, calls read at their own second, waiting told and not judged. (1) Is
-  this the right way to tell the flag? (2) Does the team that sends first get its own clause? (3) A team that sends no
-  flag while their boosts land: told, and how? (4) A team held in its own base: is its flag told?
+- **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
+  and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
+  form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
+- **The ten situations (first set): marked** (`data/situations/marks.json`).
 - **His marking list (he marks later).** Round 1's five reports (R-938; reports 97e1917e): key moments, grades, "read
   correctly", ignoring win figures. Step 12, base res: Men v Apes 3:28 (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map).
   Step 13b, what became of a death: hold v hook 11:03 to 12:00 (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map).
@@ -25,21 +21,23 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
   a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
-- **Answered today, filed R-1025 to R-1040** (search RULINGS): his short answers quoted (R-1025, R-1026); Fable chats
+- **Answered today, filed R-1025 to R-1043** (search RULINGS): his short answers quoted (R-1025, R-1026); Fable chats
   (R-1027, R-1028); the mock report (R-1029); the Lord held (R-1030); trial held (R-1031); the better call a goal
   (R-1032), found by testing his hypotheses (R-1038), Opus leading, Fable reading (R-1039), situations marked on the site (R-1040); new matches wait (R-1033); the even fight no play (R-1034); the
-  status-quo measurement (R-1035); H1's damage and flagger (R-1036, R-1037).
+  status-quo measurement (R-1035); H1's damage (H1 only) and flagger (R-1036,
+  R-1037); Fable Analysis 12's plan changes (R-1041); a tilted game judged in points (R-1042); execution as deaths
+  against the usual (R-1043).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1040, SO THE NEXT RULING IS R-1041)
+## State (2026-12-04; rulings to R-1043, SO THE NEXT RULING IS R-1044)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
   trial held (R-1031).
-- Next round (R-1016): the push on the Lord (held for his answers, R-1030); the even fight is off it (R-1034).
+- Next round (R-1016): the push on the Lord (held, R-1030; its questions wait for later); the even fight is off it (R-1034).
   The flag decisions follow (R-1019). DIRECTION.md updated (Fable Analysis 11): the hypotheses route, R-1030's hold.
 - WORKFLOW.md now holds the audit's six changes (R-1025 to R-1029): his words whole; the brief; "Checked against",
   count first, cold read; builds tested on sentences; the end-state page and one mock report; a wrong-turn list.
@@ -49,7 +47,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 ## Next
 1. **Fable Analysis:** the hypotheses route (R-1038): his hypotheses tested on their direct results, each priced
    (`docs/opus/hypotheses-1.md`, ea60b05a), new ones built from the blind situations he judges; Fable Analysis 9's
-   question on advice from five named conditions is overtaken. Also his answers on the Lord and the flag proposals;
+   question on advice from five named conditions is overtaken. Next: R-1041's four changes (the usual-deaths yardstick first);
    the mock report when it judges right (R-1029).
 2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
    test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.

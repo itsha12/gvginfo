@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-04, late night (Opus builder: Fable Analysis 12's questions answered, documents only)
+- R-1041: Fable Analysis 12's four plan changes (count decisions spoken to after each batch; situations at the commonest moments; the usual-deaths yardstick next; one H1 moment in final form). R-1042: a call judged in a tilted game, in points. R-1043: execution lacking = deaths against the usual on those terms.
+- R-1036 noted: reach H1 only, R-457 and R-699 stand. His spike answer is no ruling (Fable Analysis 12 makes it a hypothesis).
+- HANDOFF: the Lord and flag questions moved to "waiting for later"; the ten situations marked; next ruling R-1044.
+
 ## 2026-12-04, Fable Analysis 11 (Opus builder: five rulings, documents only)
 - R-1040: blind situations are marked on a portal page (his choice and reason saved to the repository), never in chat, never with the sealed answers (page on `situations-page`); a line in WORKFLOW's Hypotheses. HANDOFF: next ruling R-1041.
 - R-1039: one Opus builder leads the hypotheses from the checklist (now in WORKFLOW "Fable Analysis"); Fable Analysis frames unclear reasons, reads each batch before he sees it, decides what becomes a reading (adds to R-1038). HANDOFF: next ruling R-1040.
