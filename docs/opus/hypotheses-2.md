@@ -1,5 +1,7 @@
 # Denning's hypotheses H6 to H9 and H12, tested on their direct results (2026-12-04)
 
+Fable Analysis 13 has read all five and asked for re-runs of H7 and H8 on his exact picture; this page is amended when they are in.
+
 Read only, on stored batch 18 data (the 1,007 counted matches, batch 18's plays file with its numbers, split, push and flag
 plays and their energy readings, main's engine code, the held-out price series of calibration 970818d5); nothing was fitted and
 nothing run on GitHub. Hypotheses worded by Fable Analysis 12 from his marks on the first ten situations (R-1040); measured by
