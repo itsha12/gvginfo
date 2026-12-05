@@ -372,6 +372,92 @@ def help_cost(M, plays):
     return plays
 
 
+# ---- 7. a numbers edge with their monks low on energy (H6, on C7's reliable reading; the numbers play, side up)
+
+EN_BACK_S = 15                 # the reading: the last gvg.report sample in the 15 s before the edge is told ...
+EN_AFTER_CAST_S = 3            # ... that lies within 3 s after a cast of the monk's own (C7's rule, docs/opus/energy-check-1.md; c7_h6r.py)
+EN_DENIAL_S = 20               # beside it: an enemy energy denial on him in the 20 s before (c7_h6r.py's variant)
+SINGLE_HIGH_OVER = 10          # R-1044's figure: the figure on the set he holds, plus what the double high scale holds over it less 10 (c1_h6b.py)
+H6 = {"id": "H6", "verdict": "holds", "words": "a numbers edge gives about a third to a half of a kill more in 60 s when their monks are pressed",
+      "size": {"R-1044's figure": {"low": "under 40.6", "high": "over 50.0", "kills in 60 s": 0.46}, "shown": {"low": "under 14.0", "high": "over 22.2", "kills in 60 s": 0.31}},
+      "unit": "their monks' mean energy in the low third less the high third, the team up's kills in 60 s", "source": "docs/opus/energy-check-1.md; results c7_h6r"}
+CUT_1044 = (40.6, 50.0)
+
+
+def _own_casts(m, a):
+    """A player's casts in seconds: every cs, and every ca that no earlier cs of the same skill claims within 6 s (an instant skill shows only its
+    ca; c7.own_casts)."""
+    cs = sorted((e[0], e[4]) for e in m.o["ev"] if e[2] == a and e[1] == "cs" and e[0] is not None and e[4] is not None)
+    ca = sorted((e[0], e[4]) for e in m.o["ev"] if e[2] == a and e[1] == "ca" and e[0] is not None and e[4] is not None)
+    used, out = set(), list(cs)
+    for c in cs:
+        for i, d_ in enumerate(ca):
+            if i in used or d_[1] != c[1] or d_[0] < c[0]: continue
+            if d_[0] - c[0] > 60: break
+            used.add(i); break
+    out += [d_ for i, d_ in enumerate(ca) if i not in used]
+    return sorted(x[0] / 10 for x in out)
+
+
+def monk_energy(M, a, t0, _c={}):
+    """One monk's energy on C7's reliable reading at second t0: the last gvg.report sample in the 15 s before that lies within 3 s after a cast of
+    his own; (shown, R-1044's figure, sample second) or None where there is no such sample."""
+    import bisect
+    m = M.m; E = m.energy()
+    k = (id(m), a)
+    if k not in _c: _c[k] = _own_casts(m, a)
+    ct = _c[k]
+    i = int((t0 - E.start) // E.step)
+    while i >= 0 and E.start + i * E.step >= t0 - EN_BACK_S:
+        ts = E.start + i * E.step
+        j = bisect.bisect_right(ct, ts) - 1
+        if j >= 0 and ts - ct[j] <= EN_AFTER_CAST_S:
+            r = E.at(a, ts + 0.01)
+            if r is not None and r.get("mid") is not None:
+                sh = round((r["shown"][0] + r["shown"][1]) / 2, 1)
+                return sh, sh + max(r["mid"] - sh - SINGLE_HIGH_OVER, 0), ts
+        i -= 1
+    return None
+
+
+def monks_low(M, plays):
+    """On each numbers play of the team up (not after a wipe; c7_h6r.py): their backline monks in the fight (energy.record's reading of who), each
+    one's energy on the reliable reading, the mean, the seconds since the edge arose, and kills and own deaths in 60 s."""
+    import energy
+    m, st, over, T = M.m, M.st, M.over, M.T
+    E = m.energy()
+    dts = {tm: sorted(td for a in st.players[tm] for td in st.death_times.get(a, ()) if td < over) for tm in st.teams}
+    den = None
+    for p in plays:
+        if p["play"] != "numbers" or p.get("numbers_side") != "up" or p["side"] == "after a wipe": continue
+        tm, t0 = p["tm"], p["t0"]
+        rec = {"reading": "a numbers edge and their monks' energy", "energy_ok": bool(E.ok), "since_arose_s": None if not p.get("clock") else int(t0 - p["clock"]["arose"]),
+               "edge": p.get("numbers"), "source": p.get("source"), "left_s": round(over - t0, 1),
+               "after": {"kills_60": sum(1 for z in dts[3 - tm] if t0 <= z < t0 + 60), "own_deaths_60": sum(1 for z in dts[tm] if t0 <= z < t0 + 60)}}
+        if E.ok:
+            u = min(max(int(t0), 0), T)
+            X = [a for a in M.main_team(tm, u) if M.AL[a][u]] or [a for a in st.players[tm] if M.AL[a][u]]
+            Y, how = energy._fight(M, X, 3 - tm, u)
+            if den is None:
+                try: den = energy.denial(m)
+                except Exception: den = False
+            mon = []
+            for a in E.monks(Y):
+                v = monk_energy(M, a, t0)
+                dn = None if den is False else any(d_[2] == a and t0 - EN_DENIAL_S <= d_[0] <= t0 for d_ in den)
+                mon.append({"who": m.roles[a], "shown": None if v is None else v[0], "energy": None if v is None else round(v[1], 1), "read_at": None if v is None else v[2], "denied_20": dn})
+            got = [x for x in mon if x["energy"] is not None]
+            rec.update(their_from=how, monks=mon, energy=round(sum(x["energy"] for x in got) / len(got), 1) if got else None,
+                       shown=round(sum(x["shown"] for x in got) / len(got), 1) if got else None)
+            if rec["energy"] is not None:
+                band = "low" if rec["energy"] < CUT_1044[0] else "high" if rec["energy"] > CUT_1044[1] else "middle"
+                rec["band"] = band
+                rec["hyp"] = [dict(H6, case=f"their monks {band}")]                 # a reading of the edge's worth, not a call: no better call is named
+        rec.setdefault("hyp", [])
+        p["tested_call"] = rec
+    return plays
+
+
 def add(M, recs, plays, attempts=None, deaths=None):
     """Every reading of the round, in place, on the records the engine already keeps. Returns the spots no record tells (kept as the match's
     `tested_unplaced`: said, never dropped, R-460)."""
@@ -380,4 +466,5 @@ def add(M, recs, plays, attempts=None, deaths=None):
     push_in(M, recs)
     unplaced = run_again(M, plays)
     help_cost(M, plays)
+    monks_low(M, plays)
     return unplaced
