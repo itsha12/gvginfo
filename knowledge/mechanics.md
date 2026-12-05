@@ -482,6 +482,8 @@ Source: Guild Wars Wiki, pulled 2026-10-08. Lines starting **Tested** are in-gam
 - Removal usually takes the most recent one ("covering").
 - Upkeep: each maintained enchantment costs −1 energy pip. It drops if net energy degeneration would pass −10, if
   energy hits 0, or if the target is out of party range (5020) for more than 5 seconds.
+- **Tested (2026-12-05):** enchantment durations round up after a +20% enchantment mod: Aegis (3 seconds) lasts 4
+  seconds with it.
 
 ## Ranges
 

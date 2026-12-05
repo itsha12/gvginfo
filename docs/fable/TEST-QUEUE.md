@@ -90,7 +90,7 @@ the situations is not marked yet.
 ## 4b. Data checks and reads owed (not GvG calls)
 | check | what it asks | when |
 |---|---|---|
-| An Aegis recorded at 4 s and 6 s | The skill gives 3 s; 4 s fits the 20% mod only if lengths round up; 6 s is not explained (89 effects) | small, when the effects record is next opened |
+| An Aegis recorded at 6 s | The skill gives 3 s; 4 s is the 20% mod rounded up (**Tested (2026-12-05)**, his, `knowledge/mechanics.md`); 6 s is not explained (89 effects) | small, when the effects record is next opened |
 | H6 with monks under denial left out | The kit's script divided the denial seconds twice; run that cut again (`c7_h6r.py`) | now, small |
 | Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
 | A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch. No question to him on resigns (his word: they come from a team losing heavily; nothing is built on them but the guard that a resign is never read as a Lord kill). | Now |
