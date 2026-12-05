@@ -60,11 +60,16 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
    test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.
 3. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
+4. **Reading** (eight readings built, `tested.py`, ENGINE_NOTES 46). Next round: (a) Moments built before features, nodes,
+   scoreboard, fights read death times, in every run; (b) a resign by `docs/opus/resigns-1.md` mark B; (c) the ratio's sizes
+   (R-457, hypotheses-6); (d) a res cast: Aegis on the reser, their ready interrupts in reach; (e) each kill attempt (h40-1):
+   big hits in 0.5 s and health gone, out of his monks' reach, monks under the energy figure, a second attempt in 5 s.
 
 ## Decided by Claude this round (his to overrule)
 - Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each
   step's "Decided by Claude" in notes 44 and 22; the price's choices in notes 45.
+- Reading 8 stores the fight state and R-1014's three tests as not read, with the reason (no function for them yet).
 - R-1028's cold read is for definitions only, not for every measurement (the audit's change 4).
 - H1's "8 monk" (R-1036): the slot-8 player only when he is a backline monk by his bar (`common.monk_kind`, R-698), Fable Analysis 11.
 

@@ -1636,3 +1636,70 @@ index pointing here. Read the section for a reading before changing it, and keep
 
 ### 45. The price review (R-946, R-963, R-964)
 - In `docs/engine_notes/45-price-review.md`: the logic pass on the price, the two walks (Men v HC, hdm v Men), the checks of the win model across all matches and what follows for the price.
+
+### 46. The tested calls: the first readings from his hypotheses (Fable Analysis 16's round, R-1038; `tested.py`)
+- What it is. Eight readings, each at the spot of one of his hypotheses that holds, read on every match and stored on a record the
+  engine already keeps as `tested_call` (reading 4 as `tested_dp`; reading 8 on the match's record as `tested_after_cap`): the spot,
+  the team's choice, every direct result, and `hyp` (the hypothesis, its verdict and size, and `better` with `matched` only where
+  his hypothesis held, R-1038 with R-1008). No new kind of play, no play moves, no play or card reads them; no wording is made
+  (R-1046; his word of 5 December, engine only). Called once from `moments.match_records` (`tested.add`); the spots no play tells
+  are the match's `tested_unplaced`. Order of building: 1, 3, 4, 2, 5, 8, 6, 7 (the co-ordinator's, from Fable Analysis 17).
+- Every direct result (Fable Analysis 17's part 1, R-1045's list): each reading stores `results`, counted from its spot's second on
+  both teams, over its window and at 60 s and 90 s: kills and own deaths; flags in each way and whether ours is in before their next
+  boost; boosts each way; pit NPCs, NPCs and the Lord taken and lost; the death penalty put on each side. The captures are the flag
+  record's (`flag_runs`; a capture with no player is not one, R-969), the boosts every BOOST_EVERY the stand is held from them. A
+  window that runs past the match's end is None, never nought (R-460). Deaths are those before the result's second (Moments cuts
+  every death at or after it), so no end-death flag is kept (Fable Analysis 17, answer c).
+- The spots are the hypotheses kit's own definitions, one script each, so that the engine gives back each builder's pool:
+  1 the answer to a split, on the defender's first play of each split (`c3_split.py`; H24 as a lean, H25, and H25 by who holds, a
+  trade with no better call, hypotheses-5): who went in H24's words with numbers sent and come, the 8 Monk, a snare among them, a
+  collapse within 60 s and who held a lone attacker, and the 90 s result. The 8 Monk kept is the slot-8 player (data/matches, by
+  team and name: party slots are not in the replays) who is a backline monk by his bar (`monk8`, R-698); the kit's role name stays
+  the test's key (`monk8_role`, `went`), with `went_by_bar` beside it (Fable Analysis 17, answer b). 3 a death at the main fight and
+  the res, on each death of `execution.deaths` (`c4_res_ex.py`, `c4_h33.py`; H33): a res ready on a living team mate, seconds to the
+  base res and its band, every res cast begun on him, C4's corrected stand-up second, the call and the 60 s after. 4 whom they
+  spiked, on each kill attempt and each death (`h2_ex.py`, `j0_ex.py`, `c1_h12b.py`; H2, H12), to Fable Analysis 17's answer a:
+  the target's death penalty and the heaviest among his team mates in reach; for each living team mate with that fight (linked to
+  the target or to an attacker, `Moments.linked`; dead or with his own group elsewhere is not in reach) on a heavier H2 band than
+  the target's (0 or above; -1 to -15; -16 to -30; below -30), how many of the attempt's attackers have him within CAST_R at its
+  first second; two flags, in range of one attacker and of at least half, the hypothesis keyed on the second; and the victim's
+  death penalty, deaths so far and in 3 minutes. 2 up from kills at the stand, on the numbers record "up|kills" at the flag stand
+  or the greater stand area (`c4_h34.py`, `c4_h34b.py`; H34, his line D5a): their base res in his bands, the record's own call,
+  what happened up to that res. 5 our flag in with theirs on its way, on the flag play (`c4_h29.py`; H29): the runs as `h4_ex.py`
+  tells them (the second a carrier leaves his base), seconds to our next run, their flag, our next cap before their boost.
+  8 after their cap with no run of ours out (`c4_h31.py`; H31; Fable Analysis 17's spec): one row per capture of B with no run of
+  A's out, for A, pinned teams (R-434) kept and marked; seconds to A's next run on the leave clock (the kit's, banded within 15 s,
+  15 to 45 s, over 45 s, none), the pickup and the off clock (R-498; not read where the flag record tells no run for that flag life:
+  585 of 5,678, said in `off_not_read`); results in 45, 60, 90 and 180 s; the state at the cap (alive each side, down, an attempt
+  on A in 10 s, a death of A's in 20 s, A's players at home); no better call in the opening, under 90 s left or with A down.
+  6 help for a pushed runner, on the flagger-pushed play (`c4_h32.py`; H32). 7 a numbers edge with their monks' energy, on the
+  numbers play of the team up (`c7_h6r.py`; H6): their backline monks in the fight, each one's R-1044 figure only from the last
+  sample in the 15 s before that lies within 3 s after his own cast (C7's rule), denial in the 20 s before beside it.
+- Not read on reading 8 (Claude's choices, R-899, put to Fable Analysis 17): the fight state (fightstate.py's predictions are
+  built after the records and nothing in the moments layer reads them; a later test joins `fightstate.diff` on the stored cap
+  second), and R-1014's three tests (the engine has no function for them; building one is a new reading). Both are stored as
+  "not read" with the reason.
+- Where reading 5 stands (Claude's choice, R-899): on our flag play against their run; where the pair of runs is told once from
+  their side (our runner set off first, R-521), on their play that tells our run, with `tm` saying whose call it is; a cap at the
+  opening on the opening's play. A pair of runs no flag play tells goes to `tested_unplaced`, counted, never dropped: 75 caps on
+  batch 18, 45 of them in the opening, 28 in H29's analysed pool. Reading 8 has no play anchored at its spot (every flag play opens
+  on the other team's run), so it stands on the match's record.
+- Tested (5 December, R-453, R-465): each reading run on batch 18's 1,007 counted matches, on the stored plays and records and the
+  engine of this branch, against the kit's own rows. Every pool comes back whole, no spot and no choice differing: 3,609 split
+  answers (3,382 with 90 s left); 16,876 deaths with 5,886 res spots and the same call on each; 31,667 kill attempts with the
+  target's death penalty and the kill the same, and 16,876 deaths with the victim's; 795 stand records (753 bound by the res);
+  2,909 caps; 5,678 caps of theirs in 918 matches (1,000 at the opening, 235 under 90 s left, 4,443 analysed; 863, 1,644, 1,936 by
+  band); 1,565 pushed runners; 5,119 numbers edges, 4,444 with a reliable energy reading. Reading 8's results differ from the kit's
+  only where a window runs past the match's end (the kit counts the part it sees; the engine does not read it, R-460). The 8 Monk by
+  his bar differs from the role name on 1 answer of 3,609 (the slot-8 player of one team at 0:08 is not a backline monk by his bar),
+  and H24's and H25's counts are the same on either. The two reach flags differ on 677 of 31,667 attempts. The direct results agree
+  with each reading's own result fields except one stand record (a pit NPC killed in the res's own second: the reading counts it up
+  to the res, the window up to the second before). H33's page counts its calls on the kit's own match end, 8 spots fewer at the
+  90 s cut than `Moments.over` gives. One difference found and mended in reading 6: deaths recorded as the match ends counted.
+- Checked (5 December, R-453, R-494): the development set (82 matches) on this branch against main's engine, `review.py score`
+  with main's review key: 323 Classic rows pass, none fail, and the score is the same line for line as main's run. `compare.py`:
+  6,936 plays on each side, none gone or new; 1,624 differ, in the key `tested_call` alone. Every other part of the output
+  (records, kill attempts, deaths, the match's record) differs in nothing but the new keys: `tested_call` on 79 records and 1,511
+  deaths, `tested_dp` on 2,978 attempts and 1,511 deaths, `tested_after_cap` and `tested_unplaced` on all 82 matches.
+- Found in the kit: `c7_h6r.py`'s denial variant divides `energy.denial`'s seconds by 10 a second time, so its "monks under denial
+  left out" figures rest on the wrong seconds; the main figure is unaffected. The engine reads the seconds as they are.

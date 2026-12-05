@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-05 (Reading lane C11: the first readings from his hypotheses, branch `round-first-readings`)
+- `tested.py`: eight readings from his tested hypotheses (Fable Analysis 16 and 17), stored as `tested_call`, `tested_dp`, `tested_after_cap` and `tested_unplaced`: the spot, the choice, the direct results (R-1045's list, a window past the match's end not read) and the tested hypothesis with its verdict and size; a better call only where it held.
+- Readings 1 split answers (the 8 Monk by his bar, H24, H25 and H25 by who holds), 3 res chances, 4 death penalty in reach (H2), 2 push into their res, 5 run again, 8 after their cap (H31), 6 pushed runner, 7 numbers edge with their monks' energy (H6).
+- Each gives back the kit's pool on batch 18 whole; dev set, `review.py score` with main's key (323 Classic pass) and `compare.py` (only the new keys) passed. ENGINE_NOTES 46, CLAUDE.md index line.
+
 ## 2026-12-05 (Opus builder: his answers of 5 December filed, documents only)
 - R-1044 energy counted with his single high set, one total; R-1045 situations tick gains and costs, hypotheses verdict each; R-1046 usual deaths for any team, report-form questions wait for the final form; R-1047 set 2 leads with numbers down from deaths, Lord situations later, tactics lines sorted by moment; R-1048 H18 to H25 then H29 to H34 tested.
 - DEFINITIONS (Energy; Similar cases), HANDOFF (answered line, next ruling R-1049).
