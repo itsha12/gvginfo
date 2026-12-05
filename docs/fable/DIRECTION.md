@@ -111,11 +111,11 @@ call was the better one is found by the hypotheses (R-1038, below).
   the reason for a gap: every team misses at about the same rate, and about ten more misses make one more
   death. A day far over usual shows as more kill attempts faced, more kills inside a second and a backline
   already a monk short; monks in reach, casts stopped and the speed of a save are the same on good and bad
-  days. The extra deaths come in runs (each death within 20 s of the one before), and on a bad day every
-  first death is followed by more; the first death itself looks the same on good and bad days (H37, a count,
-  being re-cut without the match's end). So the unit for "the execution was lacking" is likely the slide: its
-  first death, what the team did next, how many followed. Not specified until the re-cut is in. A call is
-  judged also when the game is already tilted (R-1042).
+  days. Deaths far over usual are mostly taken after the game is gone (63% with the team under 25% to win, 32% in
+  the last 90 s, 6 to 8% in the balance), and most teams far over usual are much weaker than their opponent. So
+  the gap to usual deaths is read while the game is in the balance, apart from after; there a bad day is about
+  two thirds of a death a match and most deaths are single. How a level game leaves the balance is being counted
+  (H38). A call is judged also when the game is already tilted (R-1042).
 - **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 25 a match), how
   many a hypothesis that holds speaks to. After the first five: about 2 in 25. Situations are aimed at the commonest
   moments: numbers at the main fight (6 a match), splits (4), their boost coming (3), a team pinned (3), the base res
