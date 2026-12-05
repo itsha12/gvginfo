@@ -125,10 +125,13 @@ call was the better one is found by the hypotheses (R-1038, below).
   readings from the hypotheses are of the fight (whom they spike, the raise by the res clock, the minute after a
   first death) and of the answer to a split, not of who is put where. A call is judged also when the game is already
   tilted (R-1042).
-- **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 25 a match), how
-  many a hypothesis that holds speaks to. After the first five: about 2 in 25. Situations are aimed at the commonest
-  moments: numbers at the main fight (6 a match), splits (4), their boost coming (3), a team pinned (3), the base res
-  (2), a push on a flagger (1 to 2), the opening (1).
+- **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 40 a match, each
+  team's counted apart), how many a hypothesis that holds speaks to. After the first five: about 2 in 25 moments.
+  After H1 to H34: 37% of decisions and 28% of swing points, 41% and 31% with whom to spike
+  (`docs/opus/coverage-1.md`); none is read by the engine until a reading is built. Largest holes by swing points a
+  match: numbers at the main fight 13.4, our own split 10.0. Situations are aimed at the commonest moments: numbers
+  at the main fight (6 a match), splits (4), their boost coming (3), a team pinned (3), the base res (2), a push on
+  a flagger (1 to 2), the opening (1).
 - **No Lord or split hypothesis is read on the win chance 90 s on.** Its direct result is the Lord dying or the NPCs
   taken; the price does not see a Lord about to die until his last seconds.
 - **From his marks on set 1:** how long an advantage lasts decides whether to press it or run; monk energy on both
