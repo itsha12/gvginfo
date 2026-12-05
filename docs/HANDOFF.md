@@ -34,7 +34,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   against the usual (R-1043).
 - **Answered 5 December: R-1044 to R-1048** (energy with his single high set; gains and costs ticked; usual deaths
   for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested). R-1049: the price
-  is next fitted once, not now, after the next engine round with the next matches, at his word.
+  is next fitted once, not now, after the next engine round with the next matches, at his word. On the fit's list:
+  `model.price_parts`' fixed list needs a part for every pair the screen can pick, its owner by meaning set by Fable Analysis.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
@@ -70,6 +71,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 - R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each
   step's "Decided by Claude" in notes 44 and 22; the price's choices in notes 45.
 - Reading 8 stores the fight state and R-1014's three tests as not read, with the reason (no function for them yet).
+- Round-first-readings' checkpoint closes on the trial's reports (run 47503576852), with no second Train batch: a refit
+  would change the price (R-1049; the Train batch 47532971396 stopped on a pair `price_parts` does not list).
 - R-1028's cold read is for definitions only, not for every measurement (the audit's change 4).
 - H1's "8 monk" (R-1036): the slot-8 player only when he is a backline monk by his bar (`common.monk_kind`, R-698), Fable Analysis 11.
 

@@ -1,7 +1,7 @@
 {
  "about": "The families job (tools/golden/families.sh): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The families: each held-out test\" and by the model page.",
- "commit": "9c3300a",
- "branch": "main",
+ "commit": "6c02cb2",
+ "branch": "round-first-readings",
  "matches": 1010,
  "moments": 45977,
  "errors": 0,
@@ -21,204 +21,229 @@
  },
  "digest": {
   "lines": [
-   "execution measures (all but dmg_v_usual, strip_value, strip_right, hex_right) differ in 0 of the 1010 matches both hold them for",
-   "the valued measures (dmg_v_usual, strip_value, strip_right, hex_right) differ in 0 of the 1010"
+   "the valued measures (dmg_v_usual, strip_value, strip_right, hex_right) differ in 1004 of the 1010: 00331085, 00410f95, 0121638f, 01b33948, 01b3c945, 01c0b3c1, 01e26c63, 021c32e2, 023475ba, 02380efc, 029c0e7c, 037870de, 03a87923, 03f3bd70, 0408be72, 041fd700, 0426f3a7, 04801f27, 04a72e8e, 04befe7e; not failing: the values file they rest on differs from the digest's (data/benchmarks/eventlayer_values.json, written by the last Train batch)",
+   "measures whose values moved, over every match: dmg_v_usual, hex_right, strip_right, strip_value"
   ],
-  "agrees": true,
-  "made_again": false,
+  "agrees": false,
+  "made_again": true,
   "records_moved": false
  },
  "gates_failed": [],
  "steps": {
   "read-0": {
    "ended": 0,
-   "seconds": 173,
+   "seconds": 134,
    "gb": 0.4
   },
   "read-1": {
    "ended": 0,
-   "seconds": 236,
+   "seconds": 171,
    "gb": 0.3
   },
   "read-2": {
    "ended": 0,
-   "seconds": 133,
+   "seconds": 172,
    "gb": 0.4
   },
   "read-3": {
    "ended": 0,
-   "seconds": 219,
+   "seconds": 181,
    "gb": 0.4
   },
   "read-4": {
    "ended": 0,
-   "seconds": 147,
+   "seconds": 262,
    "gb": 0.4
   },
   "read-5": {
    "ended": 0,
-   "seconds": 223,
+   "seconds": 268,
    "gb": 0.4
   },
   "read-6": {
    "ended": 0,
-   "seconds": 265,
+   "seconds": 275,
    "gb": 0.4
   },
   "read-7": {
    "ended": 0,
-   "seconds": 197,
+   "seconds": 277,
    "gb": 0.4
   },
   "read-8": {
    "ended": 0,
-   "seconds": 144,
+   "seconds": 256,
    "gb": 0.4
   },
   "read-9": {
    "ended": 0,
-   "seconds": 187,
+   "seconds": 198,
    "gb": 0.4
   },
   "read-10": {
    "ended": 0,
-   "seconds": 175,
+   "seconds": 153,
    "gb": 0.3
   },
   "read-11": {
    "ended": 0,
-   "seconds": 193,
+   "seconds": 159,
    "gb": 0.4
   },
   "read-12": {
    "ended": 0,
-   "seconds": 126,
+   "seconds": 204,
    "gb": 0.4
   },
   "read-13": {
    "ended": 0,
-   "seconds": 238,
+   "seconds": 131,
    "gb": 0.4
   },
   "read-14": {
    "ended": 0,
-   "seconds": 159,
+   "seconds": 162,
    "gb": 0.4
   },
   "read-15": {
    "ended": 0,
-   "seconds": 148,
+   "seconds": 264,
    "gb": 0.4
   },
   "moments": {
    "ended": 0,
-   "seconds": 129,
+   "seconds": 142,
    "gb": 0.1
   },
   "key": {
    "ended": 0,
-   "seconds": 27,
-   "gb": 7.6
+   "seconds": 32,
+   "gb": 8.0
   },
   "truths": {
    "ended": 0,
-   "seconds": 42,
-   "gb": 7.6
+   "seconds": 48,
+   "gb": 8.0
   },
   "digest": {
+   "ended": 1,
+   "seconds": 84,
+   "gb": 8.0
+  },
+  "digest-make": {
    "ended": 0,
-   "seconds": 72,
-   "gb": 7.6
+   "seconds": 85,
+   "gb": 8.0
+  },
+  "pressure-part-0": {
+   "ended": 0,
+   "seconds": 241,
+   "gb": 8.0
+  },
+  "pressure-part-1": {
+   "ended": 0,
+   "seconds": 207,
+   "gb": 8.0
+  },
+  "pressure-part-2": {
+   "ended": 0,
+   "seconds": 227,
+   "gb": 8.0
+  },
+  "pressure-part-3": {
+   "ended": 0,
+   "seconds": 246,
+   "gb": 8.0
   },
   "ladder": {
    "ended": 0,
-   "seconds": 119,
-   "gb": 7.7
+   "seconds": 132,
+   "gb": 8.1
   },
   "test": {
    "ended": 0,
-   "seconds": 234,
-   "gb": 7.7
+   "seconds": 257,
+   "gb": 8.1
   },
   "numbers": {
    "ended": 0,
-   "seconds": 158,
-   "gb": 7.7
+   "seconds": 185,
+   "gb": 8.1
   },
   "main-fight": {
    "ended": 0,
-   "seconds": 137,
-   "gb": 7.7
+   "seconds": 201,
+   "gb": 8.1
   },
   "splits": {
    "ended": 0,
-   "seconds": 144,
-   "gb": 7.7
+   "seconds": 214,
+   "gb": 8.1
   },
   "pushes": {
    "ended": 0,
-   "seconds": 117,
-   "gb": 7.7
+   "seconds": 164,
+   "gb": 8.1
   },
   "held": {
    "ended": 0,
-   "seconds": 138,
-   "gb": 7.7
+   "seconds": 141,
+   "gb": 8.1
   },
   "res": {
    "ended": 0,
-   "seconds": 140,
-   "gb": 7.7
+   "seconds": 141,
+   "gb": 8.1
   },
   "opening": {
    "ended": 0,
-   "seconds": 152,
-   "gb": 7.7
+   "seconds": 148,
+   "gb": 8.1
   },
   "handoff": {
    "ended": 0,
-   "seconds": 139,
-   "gb": 7.7
+   "seconds": 138,
+   "gb": 8.1
   },
   "accounts": {
    "ended": 0,
-   "seconds": 161,
-   "gb": 7.7
+   "seconds": 156,
+   "gb": 8.1
   },
   "split-at-all": {
    "ended": 0,
-   "seconds": 108,
-   "gb": 7.7
+   "seconds": 167,
+   "gb": 8.1
   },
   "energy": {
    "ended": 0,
-   "seconds": 108,
-   "gb": 7.7
+   "seconds": 167,
+   "gb": 8.1
   },
   "excuse": {
    "ended": 0,
-   "seconds": 38,
-   "gb": 7.7
+   "seconds": 43,
+   "gb": 8.1
   },
   "positions": {
    "ended": 0,
-   "seconds": 54,
-   "gb": 7.7
+   "seconds": 58,
+   "gb": 8.1
   },
   "attempts": {
    "ended": 0,
-   "seconds": 72,
-   "gb": 7.7
+   "seconds": 91,
+   "gb": 8.1
   },
   "pressure": {
    "ended": 0,
-   "seconds": 822,
-   "gb": 7.7
+   "seconds": 40,
+   "gb": 8.1
   },
   "execution": {
    "ended": 0,
-   "seconds": 515,
-   "gb": 7.7
+   "seconds": 563,
+   "gb": 8.1
   }
  }
 }
