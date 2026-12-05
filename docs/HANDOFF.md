@@ -20,7 +20,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Price fit (R-1052): not yet** (round landed, trial = batch 18; December fetched; the fit's list written).
 - **Set 2: marked** (seven answers), read as H49 to H59; H51 and H58 amended on his words, chosen or driven
   dropped. C27 to C29 run.
-- **Answered 5 December:** energy at a weapon swap (R-1050, **Tested** in `knowledge/mechanics.md`; energy hiding).
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -68,6 +67,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 - An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
 - A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk (Fable Analysis 19). The chosen or driven cut of a fall back is dropped at his word.
 - The line-up decides a team's kind and what it did in one match is only a check; "balanced" is stored as "no signature found" until he has labelled the common line-ups; his own label overrides the rule; kill attempts are named spike, burst on a hurt player, pressure in every test (Fable Analysis 19).
+- Round 2, head 1a: level windows stored on eight alive each side at the main fight; their price band "not read" (built after the records), joined on the window's second (co-ordinator, C12's proposal).
 - In the second engine round, how each kill attempt's damage landed (hits inside 0.5 s, as counts) is built before the kind of build is in, since it carries no label; the pool reading of energy is stored beside `energy.py`'s scale, whose users move to it at the fit; death times read one way is held for the fit if it would move a price input (Fable Analysis 19).
 - The price's parts for pairs are given by a rule, not a fixed list (DIRECTION, "The next fit of the price"). A flag made ready is stored by place (by the stand, at home), so no ruling on a flag kept at home is needed. "Actually spikes" is kept as counts of attempts a team a match (Fable Analysis 19).
 - Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
