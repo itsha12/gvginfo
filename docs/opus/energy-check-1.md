@@ -79,8 +79,21 @@ energy line rest on. Documents only: nothing in the engine changed.
 10. **Set change below full.** `d0964b86-7360-5a3a-a88b-037b4d2006d9`, 0:16, I Let You Live Long. 25 to 40 at 15 energy
     gives 40, where the difference and regeneration give 32.7.
 
-## Open
+## The swap question, and the H6 re-cut
 
-- **What a change of weapon set does to current energy below full, in the game** (GvG question, Denning's to answer). It
-  decides the swap reading's 3.5 median gap.
-- The scripts and tables are kept outside the repository, in the hypotheses kit (`c7*.py`).
+- **A change of weapon set, in the game** (Fable Analysis 15): current energy moves by the difference of the two maxima,
+  full or not, and never goes below 0. That is the rule the rebuild used, so the 3.5 median gap with set changes is the
+  estimate's own error.
+- **H6, their monks pressed, re-cut** (5,112 edges). Each monk's energy is now taken only from a reading within 3 s after a
+  cast of his own: the last such reading in the 15 s before the edge. 668 edges have no such reading for any of their monks
+  and are left out. Kills in 60 s, low third less high third, held alike:
+
+  | figure | old reading | new reading | nothing-there range (new) |
+  |---|---|---|---|
+  | shown | +0.31 (0.21 to 0.42) | +0.31 (0.21 to 0.42) | -0.11 to 0.10 |
+  | single high set (R-1044) | +0.49 | +0.46 (0.35 to 0.58) | -0.13 to 0.10 |
+  | shown, monks under denial in the 20 s before left out (816 edges out) | +0.32 | +0.30 (0.19 to 0.39) | -0.11 to 0.11 |
+  | single high set, monks under denial left out | +0.50 | +0.49 (0.36 to 0.62) | -0.16 to 0.13 |
+
+  - Neither the stall nor the denial makes the result. H6 (a) keeps "holds".
+  - Scripts are in the kit, outside the repository (`c7*.py`, `c7_h6r.py`).
