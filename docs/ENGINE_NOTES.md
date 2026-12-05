@@ -1703,3 +1703,63 @@ index pointing here. Read the section for a reading before changing it, and keep
   deaths, `tested_dp` on 2,978 attempts and 1,511 deaths, `tested_after_cap` and `tested_unplaced` on all 82 matches.
 - Found in the kit: `c7_h6r.py`'s denial variant divides `energy.denial`'s seconds by 10 a second time, so its "monks under denial
   left out" figures rest on the wrong seconds; the main figure is unaffected. The engine reads the seconds as they are.
+
+### 47. The second round's facts: from the tested hypotheses (Fable Analysis 19's specification, R-1049 to R-1051; `facts.py`, `energy.py`)
+- What it is. Facts only, read on every match from the hypotheses that held, each stored beside a record the engine already keeps; no
+  play moves, no new kind of play, nothing reads them (R-496), no wording; the price does not move (no win-model input changes; the
+  fit follows at his word, R-1049). Called once from `moments.match_records`, after `tested.add`: `energy.pool_record` (head 3) and
+  `facts.add` (the rest). Each fact names its hypothesis in `hyp` (id, verdict, words, source, the case), and names no better call.
+  Each is the kit's own definition, script by script, so that the engine gives back the builder's pool; where a fact cannot be read
+  it says so (`..._not_read` with the reason), never a blank (R-460). Order of building: 3, 4, 1a, 5, 6, 2, 7, 8, 9; 1b (the kind
+  of build) waits for its definition (R-1051) and no stand-in label is stored.
+- Head 3, monk energy by the pool (R-1050, R-1044; `energy.py`, beside the scale of R-667 and the excuse of R-681, which keep their
+  figures): the pool is what a backline monk shows plus the gap to his single high set's maximum (62 less the set held, death penalty
+  and morale as the scale moves them, less 10); a sample showing 0 on a lower set is carried from his last sample showing more than 0
+  or on his high set, plus his regeneration since at the set held (pips/3 a second), never past the gap, within 20 s; otherwise a
+  range (0 to the gap), not read. The reading at an edge is C7's (the last sample in the 15 s before, within 3 s after his own cast).
+  Bands: 12 or under, 13 to 28, 29 to 38, 39 and over. Stored on the match's `energy_pool`: each monk's pool a sample with its flags,
+  each team's lower monk's band each second (`track`) and the monks alive, the seconds in each band (all and level with eight
+  alive), denial (what a landing took, at most what he showed; a landing on a monk showing 0 on a lower set as energy hidden); on
+  every kill attempt and death `energy_pool` (the defending team's bands); the pool's "out" beside the excuse's.
+- Head 4, the target and the saves, on every kill attempt (`facts`): his health before the first big hit (C17's track rule) and in
+  points, knocked down then, half his health gone by 0.5 s, a backline monk of his in cast range, C23's state the second before
+  (where, cut off, no other monk, -16% or worse with two or more of their damage dealers in their own range, a mate at 0 further
+  back) and C26's nearest monk band and front; the saves (prots up, prots landed by 2 s on the cast's finish, Infuse carried, ready
+  and landed by 1 and 2 s, interrupts on the attackers landed and open, heals); the attack (a second attempt within 5 s before or
+  after, each attacker hindered and by what, C26's cover rule: an interval covers the seconds from its start's to the one before its
+  end's ceiling; knockdown and interrupt 2 s, an untimed effect 8 s, Dazed not on a frontliner); H35, H47, H48 where they speak.
+  Each death carries the state the second before; the match's `easy_target_seconds` counts each team's seconds in S2 and in S1 with
+  reach, at the main fight apart.
+- Head 1a, how the damage landed (no label; Claude's choice to build it with head 4, R-899): the big hits inside 0.5 s, the damage by
+  then and its share of his health; at the first big hit the attacking team's living damage dealers (R-1036), those in range (a
+  frontliner within 300, others CAST_R) and of those the ones not hindered (C21's own reading for H45: knocked down in the 2 s
+  before, interrupted in the 3 s before; head 4's H48 reads an interrupt for 2 s); each team's attempts and those with two and
+  three big hits (`attempts_by_team`); every second with sixteen alive and a main fight, each team's damage dealers in range, its
+  main group's damage dealers and monks, and its ratio met (`level_seconds`). The level windows of `c21_h44.py` are cut on the
+  steady price's 40 to 60 band, which is built after the records: not cut here, joined on the second (stored as not read).
+- Head 5, every res cast, on each death (`facts["res"]`, C20's record): kind (finished, interrupted, broken by death, stopped as he
+  was up, a fake, gave up), the Aegis on the player resing (up at the start, landed in its first second), his team's Aegis
+  carriers and the wait (waited, did not wait, could not and why), their ready interrupts in reach that stop that skill, their
+  interrupt skills thrown and landed, the fakes before and whether each drew one; the player resed a backline monk or not; and
+  after a fast-spike kill (two or more big hits inside 0.5 s), the team back to eight at 30 and 60 s.
+- Head 6, every flag run (`flag_run_dp`): the runner's death penalty at the leave and its H5 band.
+- Head 2, the 8 monk's run and the flag made ready (`h1_spot`, `stand_losses`): at H1's spot (two or more of their damage dealers
+  dead, R-1036, R-1037) who took the flag in 30 s (the 8 monk: slot 8 and a backline monk by his bar; a damage dealer, the usual
+  flagger among them; nobody; other), the flag's state, who held the stand at the pickup and every direct result in 90 s; a pickup
+  with the stand not the running team's is a run, with it the running team's a flag made ready, stored with where it was put down
+  or carried at 90 s (C25's groups; in hands by the stand is the stand fight, marked) and the seconds from the pickup. At every
+  stand loss, the losing team's spare flag in C25's seven groups and the seconds to its flag in again. ENGINE_NOTES 19's "a flag held
+  at home" is left as it is.
+- Head 7, the ratio (R-457 with R-462): on every split play the job at the split (this side's damage against the other side's monks
+  there) and at the main fight (jobs.py's own counts), and their monks drawn (the defence's monks on the split more than the
+  split's own); on every numbers play the job at the main fight at its start (Moments.MAIN). `facts["ratio"]`.
+- Head 8, in their base at their base res (H22's pool, `c12_h22.py`): stayed or stepped out, and kills, own deaths, their NPCs and
+  pit NPCs in the 60 s after; on the match (`base_res_in_their_base`) and on the team up's numbers play covering the res. No call.
+- Head 9: (a) a resign by mark B (no damage on the Lord in the 5 s before his death, the 28:00 ends apart) on the match's `resign`;
+  the direct results (`tested._Ctx`) no longer count a resigning team's Lord as taken. (b) Death times read the same everywhere:
+  not built, stopped and reported (it moves the price): the deaths model (`nodes.py`) builds its own GameState and labels deaths up
+  to the match length less 1 s, a median 12 s past the result, so 3,519 end deaths in 847 of batch 18's 1,007 matches lie in its
+  label window; cutting them refits the deaths model and moves the fight state the win model reads: it belongs to the fit.
+  (c) `model.part_of`: a listed term keeps its part; an unlisted pair goes by the rule (a game input with the minute, a hall input or
+  the strength gap: the game input's part; else with a Lord input: the Lord; else the first of flag, kills, fight, NPCs, where); a
+  single term in no part stops the reading. Every term of today's model is listed, so no part moves.

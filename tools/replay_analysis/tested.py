@@ -60,7 +60,9 @@ class _Ctx:
         st, over = M.st, M.over
         self.over = over
         self.dts = {tm: sorted((td, a) for a in st.players[tm] for td in st.death_times.get(a, ()) if td < over) for tm in st.teams}
-        self.npcs = M._npc_deaths()
+        import facts
+        rz = facts.resign_mark(M)["resigned"]                 # a resign's Lord is never read as a Lord taken (the second round's head 9a, mark B)
+        self.npcs = [x for x in M._npc_deaths() if not (rz is not None and x[1] == rz and x[2] == "guild_lord")]
         self.runs = flag_runs(M)
         self.caps = sorted((r["end"], r["tm"]) for r in self.runs if r["how"] == "captured" and r["end"] is not None)
         self.B = _boost_ticks(self.caps, over, BOOST_EVERY)
