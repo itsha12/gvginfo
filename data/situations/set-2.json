@@ -42,7 +42,7 @@
     "Bars of note. cope: AoB Derv (snare Signet of Pious Restraint; 1 of his skills not seen); Hammer (snare Flail); Dervish (interrupt Lyssa's Haste); Mes/A (interrupt Complicate; 1 of his skills not seen); Stand Mes (interrupt Power Spike, Power Leak, Complicate; 1 of his skills not seen); Prot (Aegis); 7 Monk (1 of his skills not seen); 8 Monk (1 of his skills not seen).",
     "Death penalty and boosts. Team: 2 on death penalty, worst 8 Monk -30% (also Ritualist -15%); backline monks: 8 Monk -30%. cope: nobody on death penalty; backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. Team: monks' energy Prot 48, 7 Monk 32; a ready res on nobody; under half health: nobody. cope: monks' energy Prot 41, 7 Monk 33, 8 Monk 42; a ready res on nobody; under half health: nobody.",
-    "Backline monks alive: Team 2, cope 3. The fight right now: Team even.",
+    "Backline monks alive: Team 2, cope 3. The main fight right now: Team is losing it.",
     "Pit NPCs: Team 2 knights, 2 archers, the Bodyguard; cope 2 knights, 2 archers, the Bodyguard.",
     "Flags: cope holds the stand; its next boost in 34 s. Team's flag in the hands of its Warrior, at the flag stand; cope's flag at its spawn in its base. The next boost would give cope +10% morale to each of the eight. The flag run, spawn to stand, takes about 47 s carrying.",
     "Last 30 s: Team's 8 Monk died at 4:00."
@@ -85,11 +85,11 @@
      "options": [
       {
        "key": "a",
-       "text": "carry on with the flag on the Warrior"
+       "text": "cap it now"
       },
       {
        "key": "b",
-       "text": "hold the flag back until we are back to even"
+       "text": "hold it in hand until we are back to even"
       },
       {
        "key": "c",
@@ -124,11 +124,12 @@
     "Uncharted Isle, 17:41.",
     "hook 8 alive, main group of 5 at Crew's front door. Crew 8 alive, main group of 5 at Crew's front door.",
     "Line-ups in party order: hook Mesmer, Dervish, Ritualist 1, Monk 4, Air Ele, Fire Ele, Ritualist 2, 8 Monk; Crew Assassin, Air Ele, Fire Ele, Hammer, Mesmer, Prot, 7 Monk, 8 Monk.",
-    "Away and dead. hook: on a split (Fire Ele, Ritualist 2, 8 Monk) at the field on Crew's side, hitting nothing in the last 10 s. Crew: on a split (Assassin, Air Ele, Fire Ele) at hook's pit, hitting the Bodyguard.",
+    "Away and dead. hook: on a split (Fire Ele, Ritualist 2, 8 Monk) at the field on Crew's side, hitting nothing in the last 10 s. Crew: on a split (Assassin, Air Ele, Fire Ele) at hook's pit, hitting nothing in the last 10 s.",
     "Bars of note. hook: Mesmer (interrupt Power Spike, Complicate); Dervish (snare Signet of Pious Restraint); Ritualist 1 (res Death Pact Signet); Monk 4 (snare Return); 8 Monk (snare Return).",
     "Bars of note. Crew: Assassin (snare Leaping Mantis Sting); Air Ele (interrupt Teinai's Wind); Hammer (snare Flail; 1 of his skills not seen); Mesmer (snare Caltrops; interrupt Complicate, Power Spike); Prot (Aegis); 7 Monk (snare Return); 8 Monk (snare Return).",
     "Death penalty and boosts. hook: 1 on death penalty, worst Mesmer -25%; 7 boosted (Dervish +5%, Ritualist 1 +5%, Monk 4 +5%, Air Ele +10%, Fire Ele +10%, Ritualist 2 +5%, 8 Monk +10%); backline monks: no death penalty. Crew: nobody on death penalty; 8 boosted (+10%); backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. hook: monks' energy Monk 4 55, 8 Monk 55; a ready res on Ritualist 1; under half health: nobody. Crew: monks' energy Prot 52, 7 Monk 49, 8 Monk 29; a ready res on nobody; under half health: nobody.",
+    "Backline monks alive: hook 2, Crew 3. The main fight right now: even.",
     "Pit NPCs: hook 2 knights, 2 archers, no Bodyguard (lost in the last minute: bodyguard); Crew 2 knights, 2 archers, the Bodyguard.",
     "Flags: hook holds the stand; its next boost in 98 s. hook's flag at its spawn in its base; Crew's flag at its spawn in its base. The next boost would give hook +10% morale to each of the 5 players below +10% (1 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 49 s carrying.",
     "Last 30 s: no kill, no cap, no runner setting off."
@@ -221,7 +222,7 @@
     "Bars of note. Free: Hammer (snare Flail); Dervish (res Death Pact Signet); Ranger (interrupt Savage Shot, Distracting Shot); Mesmer (interrupt Psychic Instability, Cry of Frustration, Complicate; res Flesh of My Flesh); Prot (Aegis; 4 of his skills not seen); 7 Monk (2 of his skills not seen); 8 Monk (3 of his skills not seen).",
     "Death penalty and boosts. Fun: 2 on death penalty, worst Air Ele 1 -15% (also Air Ele 2 -15%); backline monks: no death penalty. Free: nobody on death penalty; backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. Fun: monks' energy 7 Monk 27, 8 Monk 28; a ready res on Fire Ele; under half health: nobody. Free: monks' energy Prot 58, 7 Monk 46, 8 Monk 43; a ready res on Dervish, Mesmer; under half health: nobody.",
-    "Backline monks alive: Fun 2, Free 3. The fight right now: Fun even.",
+    "Backline monks alive: Fun 2, Free 3. The main fight right now: even.",
     "Pit NPCs: Fun 0 knights, 2 archers, the Bodyguard (lost in the last minute: archer outside the pit); Free 0 knights, 2 archers, the Bodyguard.",
     "Flags: Free holds the stand; its next boost in 36 s. Fun's flag at its spawn in its base; Free's flag at its spawn in its base. The next boost would give Free +10% morale to each of the eight. The flag run, spawn to stand, takes about 36 s carrying.",
     "Last 30 s: Fun's Air Ele 2 died at 3:17; Fun's Air Ele 1 died at 3:34."
@@ -309,7 +310,7 @@
     "Bars of note. chic: Dervish (interrupt Lyssa's Haste); Hammer (snare Flail); Paragon (res Signet of Return); Necromancer (snare Caltrops); Mesmer (interrupt Complicate, Cry of Frustration, Psychic Instability; res Death Pact Signet); Prot (Aegis); 7 Monk (1 of his skills not seen); 8 Monk (1 of his skills not seen).",
     "Death penalty and boosts. One: 1 on death penalty, worst 7 Monk -15%; backline monks: 7 Monk -15%. chic: 2 on death penalty, worst Mesmer -13% (also 7 Monk -13%); backline monks: 7 Monk -13%.",
     "Energy (counting a single high set), res, health. One: monks' energy Prot 32, 8 Monk 37; a ready res on nobody; under half health: nobody. chic: monks' energy Prot 42, 7 Monk 51, 8 Monk 46; a ready res on Paragon, Mesmer; under half health: nobody.",
-    "Backline monks alive: One 2, chic 3. The fight right now: One even.",
+    "Backline monks alive: One 2, chic 3. The main fight right now: even.",
     "Pit NPCs: One 2 knights, 2 archers, the Bodyguard; chic 2 knights, 2 archers, the Bodyguard.",
     "Flags: One holds the stand; its next boost in 34 s. One's flag in the hands of its Monk 4 (WoC), at the flag stand; chic's flag in the hands of its Necromancer, at the flag stand. The next boost would give One +10% morale to each of the eight (1 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 36 s carrying.",
     "Last 30 s: One's 7 Monk died at 5:47."
@@ -348,11 +349,11 @@
      "options": [
       {
        "key": "a",
-       "text": "carry on with the flag on the Monk 4 (WoC)"
+       "text": "cap it now"
       },
       {
        "key": "b",
-       "text": "hold the flag back until we are back to even"
+       "text": "hold it in hand until we are back to even"
       },
       {
        "key": "c",
@@ -388,7 +389,7 @@
     "Bars of note. One: Warrior (res Death Pact Signet); Hammer (snare Flail; 1 of his skills not seen); Monk 3 (WoC) (1 of his skills not seen); Monk 4 (WoC) (snare Caltrops); Mesmer (interrupt Complicate, Cry of Frustration, Psychic Instability; res Flesh of My Flesh); Prot (Aegis; 4 of his skills not seen); 8 Monk (2 of his skills not seen).",
     "Death penalty and boosts. Fun: 2 on death penalty, worst Monk 4 (WoC) -15% (also Prot (WoC) -15%); backline monks: no death penalty. One: 3 on death penalty, worst Hammer -26% (also Monk 3 (WoC) -11%, Prot -11%); backline monks: Prot -11%.",
     "Energy (counting a single high set), res, health. Fun: monks' energy 8 Monk 54; a ready res on Monk 2 (WoC), Monk 5 (WoC), 7 Monk (WoC); under half health: nobody. One: monks' energy Prot 29, 7 Monk 36, 8 Monk 29; a ready res on Warrior, Mesmer; under half health: nobody.",
-    "Backline monks alive: Fun 1, One 3. The fight right now: Fun even.",
+    "Backline monks alive: Fun 1, One 3. The main fight right now: even.",
     "Pit NPCs: Fun 2 knights, 2 archers, the Bodyguard; One 2 knights, 2 archers, the Bodyguard.",
     "Flags: One holds the stand; its next boost in 56 s. Fun's flag at its spawn in its base; One's flag at its spawn in its base. The next boost would give One +10% morale to each of the eight (3 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 36 s carrying.",
     "Last 30 s: One's Hammer died at 2:25 (raised since); Fun's Monk 4 (WoC) died at 2:49."
@@ -476,7 +477,7 @@
     "Bars of note. GW크: Warrior (snare Hamstring); Hammer (snare Flail); Mes/A (interrupt Power Spike, Complicate); Stand Mes (interrupt Power Spike, Power Block, Complicate; 1 of his skills not seen); Prot (Aegis).",
     "Death penalty and boosts. DUM: 5 on death penalty, worst Mesmer -40% (also Hammer -20%, Dervish 1 -10%, Dervish 2 -10%, Air Ele -10%); 3 boosted (Prot +10%, 7 Monk +5%, 8 Monk +5%); backline monks: no death penalty. GW크: nobody on death penalty; backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. DUM: monks' energy Prot 64, 7 Monk 60, 8 Monk 59; a ready res on Mesmer; under half health: nobody. GW크: monks' energy Prot 62, 7 Monk 55, 8 Monk 62; a ready res on nobody; under half health: nobody.",
-    "Backline monks alive: DUM 3, GW크 3. The fight right now: DUM losing.",
+    "Backline monks alive: DUM 3, GW크 3. The main fight right now: even.",
     "Pit NPCs: DUM 2 knights, 2 archers, the Bodyguard; GW크 0 knights, 2 archers, the Bodyguard.",
     "Flags: GW크 holds the stand; its next boost in 22 s. DUM's flag at its spawn in its base; GW크's flag at its spawn in its base. The next boost would give GW크 +10% morale to each of the eight. The flag run, spawn to stand, takes about 40 s carrying.",
     "Last 30 s: DUM's Hammer died at 19:02."
@@ -559,13 +560,14 @@
     "Imperial Isle, 3:32.",
     "Team 8 alive, main group of 6 at the flag stand. Book 8 alive, main group of 6 at the flag stand.",
     "Line-ups in party order: Team Warrior, Hammer, Stand Mes, Mes/A, Necromancer, Prot, 7 Monk, 8 Monk; Book Hammer, AoB Derv, Ranger, Stand Mes, Mes/A, Prot, 7 Monk, 8 Monk.",
-    "Away and dead. Team: Hammer carrying Team's flag, at the greater stand area; Mes/A away at the greater stand area. Book: on a split (Hammer, Ranger) at spread between Team's pit and the field on Team's side, hitting knights.",
+    "Away and dead. Team: Hammer carrying Team's flag, at the greater stand area; Mes/A standing apart at the greater stand area. Book: on a split (Hammer, Ranger) at spread between Team's pit and the field on Team's side, hitting knights.",
     "Bars of note. Team: Warrior (snare Hamstring; res Death Pact Signet); Hammer (snare Flail); Stand Mes (snare Sum of All Fears, Kitah's Burden, Ethereal Burden; 1 of his skills not seen); Mes/A (interrupt Complicate, Power Spike); Prot (Aegis); 7 Monk (1 of his skills not seen).",
     "Bars of note. Book: Hammer (snare Flail); AoB Derv (1 of his skills not seen); Ranger (snare Crippling Shot; interrupt Savage Shot, Concussion Shot); Stand Mes (interrupt Power Spike, Complicate, Power Block; res Resurrection Signet); Mes/A (interrupt Power Spike, Complicate); Prot (Aegis).",
     "Death penalty and boosts. Team: nobody on death penalty; backline monks: no death penalty. Book: nobody on death penalty; backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. Team: monks' energy Prot 37, 7 Monk 38, 8 Monk 46; a ready res on Warrior; under half health: nobody. Book: monks' energy Prot 57, 7 Monk 48, 8 Monk 54; a ready res on Stand Mes; under half health: nobody.",
+    "Backline monks alive: Team 3, Book 3. The main fight right now: even.",
     "Pit NPCs: Team 2 knights, 2 archers, the Bodyguard (lost in the last minute: archer outside the pit); Book 2 knights, 2 archers, the Bodyguard.",
-    "Flags: Book holds the stand; its next boost in 104 s. Team's flag in the hands of its Hammer, at the greater stand area, about 25% of the way from its spawn to the stand; Book's flag at its spawn in its base. The next boost would give Book +10% morale to each of the eight. The flag run, spawn to stand, takes about 27 s carrying.",
+    "Flags: Book holds the stand; its next boost in 104 s. Team's flag in the hands of its Hammer, at the greater stand area, about 20 s from the stand at carrying speed; Book's flag at its spawn in its base. The next boost would give Book +10% morale to each of the eight. The flag run, spawn to stand, takes about 27 s carrying.",
     "Last 30 s: Team capped at 3:12; Team's Hammer set off for its flag at 3:15; Book capped at 3:16."
    ],
    "questions": [
@@ -659,6 +661,7 @@
     "Bars of note. hold: AoB Derv 1 (res Death Pact Signet); AoB Derv 2 (1 of his skills not seen); Ranger (snare Caltrops; interrupt Savage Shot, Distracting Shot); Mesmer (interrupt Power Spike, Complicate, Cry of Frustration; res Death Pact Signet); Prot (Aegis); 7 Monk (1 of his skills not seen); 8 Monk (snare Return).",
     "Death penalty and boosts. cope: 8 on death penalty, worst Dervish -15% (also AoB Derv -13%, Hammer -13%, Mes/A -13%, Stand Mes -13%, Prot -13%, 7 Monk -13%, 8 Monk -13%); backline monks: Prot -13%, 7 Monk -13%, 8 Monk -13%. hold: 1 on death penalty, worst AoB Derv 2 -15%; backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. cope: monks' energy Prot 37, 7 Monk 53, 8 Monk 55; a ready res on AoB Derv, Stand Mes; under half health: nobody. hold: monks' energy Prot 57, 7 Monk 44, 8 Monk 45; a ready res on AoB Derv 1, Mesmer; under half health: nobody.",
+    "Backline monks alive: cope 3, hold 3. The main fight right now: even.",
     "Pit NPCs: cope 0 knights, 1 archer, the Bodyguard; hold 2 knights, 2 archers, the Bodyguard.",
     "Flags: hold holds the stand; its next boost in 59 s. cope's flag at its spawn in its base; hold's flag at its spawn in its base. The next boost would give hold +10% morale to each of the eight (1 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 40 s carrying.",
     "Last 30 s: no kill, no cap, no runner setting off."
@@ -746,7 +749,7 @@
     "Bars of note. chic: Paragon (res Signet of Return); Warrior (snare Hamstring, Flail; res Death Pact Signet); Assassin (interrupt Exhausting Assault, Skull Crack; res Resurrection Signet); Ranger 2 (snare Maiming Strike; 1 of his skills not seen); Dervish (1 of his skills not seen); 8 Monk (Aegis).",
     "Death penalty and boosts. DUM: 1 on death penalty, worst Monk 4 (WoC) -7%; backline monks: no death penalty. chic: 3 on death penalty, worst Assassin -30% (also Ranger 2 -30%, Warrior -15%); backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. DUM: monks' energy 7 Monk 42, 8 Monk 9; a ready res on Monk 3 (WoC), Monk 4 (WoC); under half health: 7 Monk 42%, 8 Monk 33%. chic: monks' energy 7 Monk 45, 8 Monk 45; a ready res on nobody; under half health: nobody.",
-    "Backline monks alive: DUM 2, chic 2. The fight right now: DUM even.",
+    "Backline monks alive: DUM 2, chic 2. The main fight right now: even.",
     "Pit NPCs: DUM 2 knights, 2 archers, the Bodyguard; chic 2 knights, 2 archers, the Bodyguard.",
     "Flags: chic holds the stand; its next boost in 103 s. DUM's flag at its spawn in its base; chic's flag at its spawn in its base. The next boost would give chic +10% morale to each of the eight (3 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 27 s carrying.",
     "Last 30 s: chic capped at 3:51; chic's Assassin died at 4:03; chic's Warrior died at 4:03."
@@ -834,7 +837,7 @@
     "Bars of note. ohno: Warrior 1 (snare Hamstring, Flail); Warrior 2 (snare Axe Rake; 1 of his skills not seen); Ranger (interrupt Distracting Shot, Savage Shot); Mesmer (interrupt Psychic Instability, Power Spike, Complicate; 1 of his skills not seen); Monk 5 (WoC) (snare Caltrops); Prot (Aegis); 7 Monk (snare Return); 8 Monk (snare Return).",
     "Death penalty and boosts. chic: 1 on death penalty, worst Mesmer -15%; backline monks: no death penalty. ohno: nobody on death penalty; backline monks: no death penalty.",
     "Energy (counting a single high set), res, health. chic: monks' energy Prot 28, 7 Monk 45; a ready res on Fire Ele 1; under half health: nobody. ohno: monks' energy Prot 32, 7 Monk 37, 8 Monk 49; a ready res on nobody; under half health: nobody.",
-    "Backline monks alive: chic 2, ohno 3. The fight right now: chic even.",
+    "Backline monks alive: chic 2, ohno 3. The main fight right now: even.",
     "Pit NPCs: chic 2 knights, 2 archers, the Bodyguard; ohno 2 knights, 2 archers, the Bodyguard.",
     "Flags: chic holds the stand; its next boost in 103 s. chic's flag at its spawn in its base; ohno's flag at its spawn in its base. The next boost would give chic +10% morale to each of the eight (1 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 36 s carrying.",
     "Last 30 s: ohno capped at 1:51; chic capped at 1:54; chic's Mesmer died at 2:06."
