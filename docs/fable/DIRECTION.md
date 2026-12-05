@@ -51,9 +51,9 @@ call was the better one is found by the hypotheses (R-1038, below).
   the fight held alike and a check of what would show if nothing were there. The price then says what the result is
   worth in the spot. Win chance is read second, never first: it is the noisiest thing that can be measured.
 - **What the price can do with a result.** It sizes a death by the seconds to the base res (about 4, 6 and 9 points in
-  a close game) and by the players left, and it is fair afterwards whoever died. A backline monk down over
-  90 s costs about 7 points more than another player down as long (21 deaths); at 45 to 90 s about 4 points, not
-  told from chance; a monk lost with no res ready is the one place it looks too kind.
+  a close game) and by the players left, and it is fair afterwards whoever died. A backline monk down over 60 s costs about 5 points more than another
+  player down as long (72 deaths), over 90 s about 7 (21); past 30 s the price shows nothing more, but his team loses
+  about half a player more in the next 90 s; a monk lost with no res ready is the one place it looks too kind.
 - **Three kinds of answer, all results.** A hypothesis holds; it shows no difference; or there are too few cases to
   say. The third is not a failure and is said as it is.
 - **A prediction and a weighing (R-1045).** "Which choice leads to more kills, or the flag in" is a prediction,
@@ -79,7 +79,8 @@ call was the better one is found by the hypotheses (R-1038, below).
   flag while two or more are away on an unanswered split: no difference. Capping first as eight against seven
   with one back: too few.
   `docs/opus/hypotheses-2.md`: a numbers edge gives more kills when their monks are low on energy (holds);
-  whether the edge lasts cannot be read as asked. Up a player because their runner is away, keeping everyone
+  whether the edge lasts cannot be read as asked. A team down on numbers for long is not shown to run lower on monk energy for that
+  alone (under 2 of 62 with the fight held alike); the team up's monks recover a little (`hypotheses-5.md`). Up a player because their runner is away, keeping everyone
   gains a little in kills and costs our flag (leans). A main group down by its own split does not die if it
   stays (his prediction not shown); a chosen fall back gains no flag and leans to a cost in deaths. A split
   that has hit nothing, called back and a flag run: too few (8 cases); left out it takes almost nothing more.
@@ -99,7 +100,9 @@ call was the better one is found by the hypotheses (R-1038, below).
   and their boost lands. Their split on our NPCs as their runner leaves: keeping our runner home saves no NPCs. Up from
   kills at the stand, his line holds: with their base res under 30 s off, pushing in reaches almost none of
   their NPCs before the res (0.19 a push); from 30 s up about three quarters of an NPC more, over 60 s about
-  one and a half; it costs our own flag (in 25 points less often). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk
+  one and a half; it costs our own flag (in 25 points less often). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk holding a lone
+  attacker saves the NPCs as well as another player and costs the main fight a fifth of a player for about 0.6 more
+  kills (a trade, leans); the 8 monk
   alone against three, too few for the net. In their base at their base res, and waiting for raised players:
   too few, for good (teams nearly always stay; 9 waits).
 - **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost are
