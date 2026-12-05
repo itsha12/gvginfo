@@ -41,6 +41,13 @@ that keeps failing Fable's review goes back to a Fable builder.
 - **When a build needs Fable.** Fable Analysis flags any step it judges needs Fable to build (a reading that is a
   deep GvG call throughout, such as the execution whys), says why, and proposes it to the coordinator; the coordinator
   starts a Fable builder for that step only.
+- **Fable's turns are saved (his word, 5 December: "ensure we are following this workflow at all times").** Every
+  message to a Fable session wakes a Fable turn, the costly part. So: (1) builders send their finished results and
+  technical questions to the coordinator, never to Fable; only a question that needs a GvG word or a definition goes
+  straight to Fable; (2) the coordinator wakes Fable once per batch, when every test of the batch is in, with all
+  the results files together, and Fable gives one digest; (3) the coordinator sends Fable no status notes (sessions
+  started, runs, commits filed): only his words, a finished batch, or a question Fable must answer; (4) Fable
+  replies to the coordinator with its digest or answer alone, no status block. Every builder brief says so.
 - **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
   asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
 - **Hypotheses (R-1039).** One Opus builder leads: it drafts and runs each test of his hypotheses (R-1038) from the
