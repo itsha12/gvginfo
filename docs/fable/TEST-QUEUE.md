@@ -31,7 +31,6 @@ the situations is not marked yet.
 | H43 | H43 | **His, confirmed.** A single spike death with a quick res leaves the fight as it was; deaths that add up, or monks too low to keep players alive with no spike, lose it. Each backline monk's energy in four bands fixed beforehand on R-1044's figure (his, 5 December: 12 or under very low; 13 to 28 low; 29 to 38; 39 and over), by the lower monk's band and the other's, on the reliable readings. Results: a death in the next 30 and 60 s with no three-hits-in-half-a-second attempt; deaths from a fast spike beside it (expected flat); a second death; the next minute after a spike death by how long he was down | H40; his words, 5 December (two messages) |
 | H44 | H44 | What lets a team make the attempts (1.67 against 0.52 before the first kill): its damage dealers free of Blind, Weakness, hexes and snares; its ratio met (H41); their monks pressed | H40, H36; J9, K12 |
 | H45 | H45 | What makes three hits land inside half a second: the build, the attackers in range and free | H40; X1, X8 |
-| H46 | The res as execution | **His.** A res is one try of several casts. With an Aegis on the player resing the real cast is interrupted less; with none, a real cast after one or more cancelled (fake) casts is interrupted less than one with no fake; a team that waits for the Aegis gets the res more often, also when losing the fight. Cancelled casts taken out of 'not finished'. Held: enemies near, ready interrupts in reach, the fight in thirds, numbers. Count first: whether an interrupt thrown at a cancelled cast can be read; tries made without the Aegis while its carrier was alive and it was recharged; by the guild's strength | his words, 5 December; H42 |
 | H47 | Time spent as an easy target | **His.** A team should avoid executions and decisions that make its players easy kills. On the defending team at every second, attacked or not: a player beyond every backline monk's reach; a player at -16% death penalty or worse within their damage dealers' reach; a player left below full health; a backline monk in a low energy band. How much of a match each team spends in each; whether attempts come more often there; whether teams that spend less time there take fewer deaths, the guilds' strength held and inside one guild across its matches. Count first | his words, 5 December; H40 |
 | 3b | H1's flag result by the stand | **His.** With two of their damage dead and the 8 monk sent to run: did our team already hold the stand? Then the 8 monk was bringing a back-up flag and leaving it by the stand, a correct play, and 'his flag got in less often' counted it as a failed cap. H1's flag result again with those cases apart (the stand's holder at the run; the flag left inside the stand's range) | his word, 5 December; hypotheses-1 |
 | 4 | When a split is answered | **His.** An answer within about 15 s against one at 60 s; and when the collapse comes. NPCs lost, the split's players dead, deaths at the main fight | S18; J7 |
@@ -46,7 +45,7 @@ the situations is not marked yet.
 | 14 | A push on their runner, by a snare landed | Every push on a flagger, by whether a snare landed on him in the push: his flag stopped, the runner dead, the pushers' deaths. With H9's own gain not yet a result: the team kept together with no runner of ours sent; H9 by their runner's death penalty and our monks' energy | his point 2; job 1 (b); set 1 |
 | 15 | The 8 monk against another lone holder, in one line-up | The main team's kills and deaths when the same guild's same line-up held a lone attacker both ways | job 1 (c); S20 |
 | 16 | H13 | The monk as the target when their backline is dry and they are deep in our ground (with: one backline monk alive) | set 1, situation 5 |
-| 18 | H11, what is left | The res by where the dead player lies and by the res skill (Death Pact Signet against the others); the Aegis on the player resing and the ready interrupts are read (H42, `hypotheses-6.md`). The res by fake casts and by waiting for the Aegis is H46. | set 1, situation 8 |
+| 18 | H11, what is left | The res by where the dead player lies and by the res skill (Death Pact Signet against the others); the Aegis on the player resing and the ready interrupts are read (H42, `hypotheses-6.md`). The res by fake casts and by waiting for the Aegis is read (H46, `hypotheses-7.md`). | set 1, situation 8 |
 | 19 | H10 | Two of their damage dealers dead: stay about 45 s, then run on a damage dealer. Cut also by our own monks' energy and by their ready res | set 1, situations 1 and 8 |
 | 20 | H16 | A snare on our side stops their flags; and his other result: with a snare it matters less to be up on flags | set 1, situations 1 and 9 |
 | 21 | H15, H17 | The opening: a flag held at the stand costs more on an attacker than a caster; cap second and send a player back at once. With: on a split map, the free player kept free and not given the first flag; who caps first by the teams' strength; how often the player waiting back splits and does not run | set 1, situations 2 and 9; F44, F46 |
@@ -91,6 +90,7 @@ the situations is not marked yet.
 ## 4b. Data checks and reads owed (not GvG calls)
 | check | what it asks | when |
 |---|---|---|
+| An Aegis recorded at 4 s and 6 s | The skill gives 3 s; 4 s fits the 20% mod only if lengths round up; 6 s is not explained (89 effects) | small, when the effects record is next opened |
 | H6 with monks under denial left out | The kit's script divided the denial seconds twice; run that cut again (`c7_h6r.py`) | now, small |
 | Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
 | A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch. No question to him on resigns (his word: they come from a team losing heavily; nothing is built on them but the guard that a resign is never read as a Lord kill). | Now |
@@ -109,7 +109,7 @@ limit, not yet told).
 H24, the 8 monk alone against three, and one defender who is not a monk; H21's kills from keeping the runner
 in; H19 for a losing team low on energy; H31 when the team is down; H7, three or more down and going home
 for the flag; H12 in close games only; H34 with six alive; H29's thin side; H10's 8 monk row by our own
-monks' energy; the ratio at seven against seven by who is dead.
+monks' energy; the ratio at seven against seven by who is dead; H46: waiting for the Aegis inside a losing fight (62 tries), and by strength inside it; a fake that takes the interrupter's last interrupt (62 against 38).
 
 ## 6. Cuts left on filed tests (small; taken when that test is next opened)
 H29: whether the fight let the runner go. H30: whether the player kept home went to the NPCs. H33: where

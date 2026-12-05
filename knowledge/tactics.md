@@ -711,6 +711,10 @@ against general principles rather than past games. Match-by-match evidence lives
   decided by the fight: a good team waits for the Aegis even when losing.
 - `M24` **Denning:** For a backline monk 12 energy or under is very low and the team is going to take deaths; 13 to 28 is low;
   then 29 to 38, and 39 and over.
+- `M25` **Claude:** An Aegis on the player resing cuts interrupted res casts by about 26 points where they have an
+  interrupt ready, and a try with the Aegis is resed about 10 points more often and sooner; the strongest guilds have
+  it more than twice as often as the weakest. Fake casts do not, on average, clear their interrupts: most draw none,
+  and an interrupter usually holds a second. [hypotheses-7]
 
 ## 10. Interrupts and shutdown (micro)
 - `I1` **Denning:** An interrupt can be critical, e.g. an interrupt on Healing Burst that leads to a wipe.
