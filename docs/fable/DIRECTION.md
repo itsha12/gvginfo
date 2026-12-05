@@ -73,7 +73,13 @@ call was the better one is found by the hypotheses (R-1038, below).
 - **His earlier marks.** The 67 flag card marks were made with the engine's reading on the card and carry no reasons.
   They are not used as a test of a call again.
 - **Read so far.** `docs/opus/hypotheses-1.md`: a spike on a player at -16 to -30% kills 11 points more often
-  than on one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With two or
+  than on one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With a kill attempt told by the damage itself the death penalty effect is larger (10, 14
+  and 24 points on spikes of 400 or more; `hypotheses-6.md`). A side kills when its own ratio of damage dealers to
+  backline monks is met (R-457), at the main fight (holds: about 0.18 more kills in 20 s with numbers and the fight
+  held) and when their monks are drawn to our split (holds); at the split itself it leans. A res cast finishes 27
+  points more often with an Aegis on the player resing (holds), but one lands on a tenth of res casts, so a res on
+  the monk who carries it is not shown to fail more often (41 against 43%); a res on a backline monk finishes 4 to 6
+  points less often than on another player; each ready interrupt of theirs in reach takes about 10 to 20 points off. With two or
   more of their damage dealers dead, staying or running on the 8 monk gives about one more kill in 90 s than
   running on a damage dealer; the 8 monk's flag gets in about 14 points less often (holds on kills). Running a
   flag while two or more are away on an unanswered split: no difference. Capping first as eight against seven
