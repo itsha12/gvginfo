@@ -124,6 +124,8 @@ main fight, a backline monk target, the target team's backline monks alive, the 
 
 ## H1. Two of their damage dead: stay, run on the 8 monk, or run on a damage dealer
 
+The 8 monk's flag result is withdrawn: see `h1-flag-by-stand.md`.
+
 Hypothesis: when two of the other team's damage dealers are dead, staying to kill, or running the flag on the 8 monk, is better
 than running it on a damage dealer. **Verdict: holds on kills, also with the fight held alike; the 8 monk's flag gets in less
 often than a damage dealer's.**

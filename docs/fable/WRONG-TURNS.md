@@ -19,6 +19,9 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 11 | 5 Dec 2026 | 'A bad day', used for a match far over usual deaths and written into DIRECTION | a word that was not his | It named a count of deaths as if it were a team playing below itself, and he could not tell what it covered. A coined word is not used for a measurement: the measurement is said as what it counts |
 | 12 | 5 Dec 2026 | 'An Aegis is thrown by a prot who is alive and free, which goes with a fight not lost' (H42's limit) | a guess stated as a limit | The fight state was not held in that test. A limit says what was not held and stops there; it does not say what the missing measurement would show |
 | 13 | 5 Dec 2026 | Infuse Health 'not landed' listed as too few in H40's digest when job 2 had sized it by the second | a result told twice as if open | A row that re-reads an earlier test inside a narrower pool is named as that test, with its filed figure beside it |
+| 14 | 5 Dec 2026 | 'The 8 monk's flag gets in about 14 points less often' (H1) | a definition fault | A pickup made with the stand already ours was counted as a run that failed. He named the cause. A flag result says first whether a cap was there to be made |
+| 15 | 5 Dec 2026 | 'gvg.report's energy reads too high under denial' (the energy check), and H6's denial cut | a units fault in a builder's script | An engine function's units were assumed (seconds against tenths) in three scripts. A script that borrows an engine reading checks one case by hand against the raw record before its figure is used |
+| 16 | 5 Dec 2026 | H44's 'damage dealers free' as a test of his K12 | a fair question that came back empty | Who was hit marks who was in the fight; who was kept free is not in the data. Asked again on time hindered while in range (H48) |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a

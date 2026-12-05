@@ -28,11 +28,10 @@ the situations is not marked yet.
 ## 2. Next, in order
 | # | test | what it asks | source |
 |---|---|---|---|
-| H43 | H43 | **His, confirmed.** A single spike death with a quick res leaves the fight as it was; deaths that add up, or monks too low to keep players alive with no spike, lose it. Each backline monk's energy in four bands fixed beforehand on R-1044's figure (his, 5 December: 12 or under very low; 13 to 28 low; 29 to 38; 39 and over), by the lower monk's band and the other's, on the reliable readings. Results: a death in the next 30 and 60 s with no three-hits-in-half-a-second attempt; deaths from a fast spike beside it (expected flat); a second death; the next minute after a spike death by how long he was down | H40; his words, 5 December (two messages) |
-| H44 | H44 | What lets a team make the attempts (1.67 against 0.52 before the first kill): its damage dealers free of Blind, Weakness, hexes and snares; its ratio met (H41); their monks pressed | H40, H36; J9, K12 |
-| H45 | H45 | What makes three hits land inside half a second: the build, the attackers in range and free | H40; X1, X8 |
+| H43b | H43, two re-cuts | Part A held also on the guilds' strength gap and their energy-denial skills; a quick res after a fast-spike kill read on the team back to eight, the price 120 s on and a slide | hypotheses-8; his words, 5 December |
+| F2 | The spare flag at a stand loss | **His.** A back-up flag left by the stand: every stand loss by where the losing team's spare flag was (by the stand; in hand; at home; none). Our flag in again in 30, 60 and 120 s, their boost stopped, own deaths | his word, 5 December; h1-flag-by-stand (28 cases: 57% in within 30 s against 29%) |
+| H48 | Offence hindered, counted on time | **His (K12, K13).** The seconds a team's damage dealers spend Blind, Weakened, hexed, snared, knocked down or interrupted while in range, and how fast removal comes: do teams with less of it make more attempts while level, strength held. After H47 | hypotheses-9 |
 | H47 | Time spent as an easy target | **His.** A team should avoid executions and decisions that make its players easy kills. On the defending team at every second, attacked or not: a player beyond every backline monk's reach; a player at -16% death penalty or worse within their damage dealers' reach; a player left below full health; a backline monk in a low energy band. How much of a match each team spends in each; whether attempts come more often there; whether teams that spend less time there take fewer deaths, the guilds' strength held and inside one guild across its matches. Count first | his words, 5 December; H40 |
-| 3b | H1's flag result by the stand | **His.** With two of their damage dead and the 8 monk sent to run: did our team already hold the stand? Then the 8 monk was bringing a back-up flag and leaving it by the stand, a correct play, and 'his flag got in less often' counted it as a failed cap. H1's flag result again with those cases apart (the stand's holder at the run; the flag left inside the stand's range) | his word, 5 December; hypotheses-1 |
 | 4 | When a split is answered | **His.** An answer within about 15 s against one at 60 s; and when the collapse comes. NPCs lost, the split's players dead, deaths at the main fight | S18; J7 |
 | 5 | The collapser killed on his way | **His.** A split that kills the player coming to collapse before he joins: how often, and what it gains | key (his ask to measure it) |
 | 7 | Set 2's hypotheses | The minute after a first death at the main fight: what he does by who died, whether he falls back and what he says it gains, a flag in hand when down | his marks on set 2, when saved (R-1047) |
@@ -90,12 +89,12 @@ the situations is not marked yet.
 ## 4b. Data checks and reads owed (not GvG calls)
 | check | what it asks | when |
 |---|---|---|
+| The very-low energy figure | A rebuild forward from a reliable reading to the next, on readings at 12 or under and 13 to 28 | now |
 | An Aegis recorded at 6 s | The skill gives 3 s; 4 s is the 20% mod rounded up (**Tested (2026-12-05)**, his, `knowledge/mechanics.md`); 6 s is not explained (89 effects) | small, when the effects record is next opened |
-| H6 with monks under denial left out | The kit's script divided the denial seconds twice; run that cut again (`c7_h6r.py`) | now, small |
 | Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? | When December's matches on Warriors' Isle are fetched |
 | A Lord kill with no damage is a resign | Section 2, row 0, and on each fetch. No question to him on resigns (his word: they come from a team losing heavily; nothing is built on them but the guard that a resign is never read as a Lord kill). | Now |
 | Deaths with no damage recorded | 723 of 16,876, not at a match's end: what they are | now, small |
-| Coverage counted again | After each batch of results (R-1041): next after job 1, job 2 and H40 | each batch |
+| Coverage counted again | After each batch of results (R-1041): next after job 1, job 2 and H40 | each batch (last: `coverage-2.md`) |
 | The findings page | Each finding marked held, faded or turned; finding 6 split by whether the runner set off within 30 s | each batch that adds matches |
 | Whether the faults explain the gap to the usual result, for each kind of moment | Answered for deaths only (R-947) | with each family's readings |
 | Every checkpoint's count of the seconds in each kind of play and in none | R-913, R-919 | each checkpoint |
@@ -109,7 +108,7 @@ limit, not yet told).
 H24, the 8 monk alone against three, and one defender who is not a monk; H21's kills from keeping the runner
 in; H19 for a losing team low on energy; H31 when the team is down; H7, three or more down and going home
 for the flag; H12 in close games only; H34 with six alive; H29's thin side; H10's 8 monk row by our own
-monks' energy; the ratio at seven against seven by who is dead; H46: waiting for the Aegis inside a losing fight (62 tries), and by strength inside it; a fake that takes the interrupter's last interrupt (62 against 38).
+monks' energy; the ratio at seven against seven by who is dead; H43: fast spikes with a monk at 12 or under (10 and 15); both monks at 12 or under (26); pressure per attempt at 12 or under (93); one backline monk alive by band. H44: their monk at 12 or under in level windows (67). The back-up flag by the stand in H1's pool (5); H46: waiting for the Aegis inside a losing fight (62 tries), and by strength inside it; a fake that takes the interrupter's last interrupt (62 against 38).
 
 ## 6. Cuts left on filed tests (small; taken when that test is next opened)
 H29: whether the fight let the runner go. H30: whether the player kept home went to the NPCs. H33: where

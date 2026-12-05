@@ -1,5 +1,7 @@
 # gvg.report's monk energy against the raw record (R-707)
 
+**Corrected 5 December 2026 (`hypotheses-8.md`):** the finding that gvg.report's figure reads too high under energy denial came from a units fault in `c7.py` (denial seconds compared with tenths). Mended, it reverses: gvg.report takes most denial in (the rebuild with the engine's denial is a median 0.5 above it, with none 2.6 above). The quiet-spell finding and the reliable-reading rule are unchanged.
+
 Opus Builder C7, 2026-12-04, as Fable Analysis 15 specified it. The check of the field that H6, H6b, H19 and set 2's
 energy line rest on. Documents only: nothing in the engine changed.
 

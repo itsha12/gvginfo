@@ -715,6 +715,10 @@ against general principles rather than past games. Match-by-match evidence lives
   interrupt ready, and a try with the Aegis is resed about 10 points more often and sooner; the strongest guilds have
   it more than twice as often as the weakest. Fake casts do not, on average, clear their interrupts: most draw none,
   and an interrupter usually holds a second. [hypotheses-7]
+- `M26` **Claude:** By the lower backline monk's energy a team loses a player in the next minute in 22% of
+  minutes at 39 and over, 28% at 29 to 38, 35% at 13 to 28 and 45% at 12 or under; the extra deaths are all
+  deaths with no fast spike, and two low monks together cost about three times one low beside a full one.
+  [hypotheses-8]
 
 ## 10. Interrupts and shutdown (micro)
 - `I1` **Denning:** An interrupt can be critical, e.g. an interrupt on Healing Burst that leads to a wipe.
