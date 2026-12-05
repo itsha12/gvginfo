@@ -61,6 +61,21 @@
     "choice_text": "stay and kill with everyone, no run yet",
     "question": "What should ohno do now?",
     "saved": "2026-12-05T01:14:40.852Z"
+   },
+   "9": {
+    "choice": "b",
+    "why": "I assume Men is going to cap first. They are one of the best guilds so they know we won't cap first. I would see if they are going to instantly cap, I would just run it in on warrior following hdm's cap and send back Mes/A at the same time.",
+    "leaves_out": "Snares on either team. I know from experience that these builds probably do not have snares but engine should flag that when it relates to flag situations. It's difficult sometimes in the situations listed to identify \"what do I know intuitively from gvg that the engine has not told me but I am relying on anyway to make my decision\".",
+    "choice_text": "hold the flag at the stand and cap second, after them",
+    "question": "What should hdm do now?",
+    "saved": "2026-12-05T01:19:06.710Z"
+   },
+   "10": {
+    "choice": "a",
+    "why": "just even fight, we don't want to give up flag advantage here and they don't seem under pressure based on monk energy and DP so I don't think staying 8v7 is going to result in kills. Plus, the WoC is on their way back anyway so it wouldn't be 8v7 for very long anyway. With numbers advantages, the timing is important, a few seconds isn't really enough to cause significant damage.",
+    "choice_text": "send a runner for our own flag now",
+    "question": "What should xxx do now?",
+    "saved": "2026-12-05T01:19:06.710Z"
    }
   }
  },
