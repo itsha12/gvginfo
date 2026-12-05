@@ -92,9 +92,9 @@ call was the better one is found by the hypotheses (R-1038, below).
   flags. A dead damage dealer is raised in the fight when the base res is 40 s or more off (holds on kills;
   re-cut). After our cap with their flag on its way, and after their cap, the kills claimed for staying or
   waiting do not show (re-cut on deaths). Their boost 30 s off with no run of ours: staying in the fight gains
-  for a team not losing; falling back is not shown to be free for a team that is (re-cut on wipes). The runner
-  kept in and sent at the last second: a trade, a fifth of a kill against their boost landing more often
-  (re-cut). Their split on our NPCs as their runner leaves: keeping our runner home saves no NPCs. Up from
+  for a team not losing; falling back is not shown to save anybody over three minutes and costs about one own
+  NPC. The runner sent in the last 10 s that fits: his line holds on the cost, the kill gain too few; 10 s late
+  and their boost lands. Their split on our NPCs as their runner leaves: keeping our runner home saves no NPCs. Up from
   kills at the stand, pushing in takes about one NPC more and costs our own flag (his line on the last 30 s
   before their res: re-cut). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk
   alone against three, too few for the net. In their base at their base res, and waiting for raised players:
