@@ -9,8 +9,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 - **5 December: the engine-only round is approved and running** (branch `round-first-readings`, eight readings from
-  his tested hypotheses, engine measurements only; no sentences or report work until he says). Its full run on GitHub
-  (trial, then Train batch) waits for his word when the branch reports. **Set 2 of the situations** is live at
+  his tested hypotheses, engine measurements only; no sentences or report work until he says). His word is given (5 December)
+  for the full run on GitHub (trial, then Train batch, no new matches taken in) once all eight readings pass their
+  checks; a failed check or trial comes back to him. **Set 2 of the situations** is live at
   `#/situations/set-2`, waiting for his marks. The test queue is `docs/fable/TEST-QUEUE.md`.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
