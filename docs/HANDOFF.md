@@ -33,13 +33,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   R-1037); Fable Analysis 12's plan changes (R-1041); a tilted game judged in points (R-1042); execution as deaths
   against the usual (R-1043).
 - **Answered 5 December: R-1044 to R-1048** (energy with his single high set; gains and costs ticked; usual deaths
-  for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested).
+  for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested). R-1049: the price
+  is next fitted once, not now, after the next engine round with the next matches, at his word.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1048, SO THE NEXT RULING IS R-1049)
+## State (2026-12-04; rulings to R-1049, SO THE NEXT RULING IS R-1050)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
