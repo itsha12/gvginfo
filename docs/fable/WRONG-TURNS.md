@@ -16,6 +16,9 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 8 | 5 Dec 2026 | A question to him on storing facts on the up-from-kills event (R-557, R-957) | a question that was not his | With no card and no line it was a technical choice (R-899). A question goes to him only if a GvG answer changes what is built |
 | 9 | 5 Dec 2026 | Job 2's spec called Aegis the party-wide prot; in the game as it is (PvP version) Aegis is on one player and Shield Guardian is the party's | a fact taken from memory | The builder caught it in the skill data. A skill named in a spec is looked up in `data/skills.json` before the spec goes out |
 | 10 | 5 Dec 2026 | A warning that resign deaths inflate the death counts (the usual-deaths yardstick, H36), sent before the count: the engine already cuts them | a reading stated too early | Say "not known whether" until the count is in |
+| 11 | 5 Dec 2026 | 'A bad day', used for a match far over usual deaths and written into DIRECTION | a word that was not his | It named a count of deaths as if it were a team playing below itself, and he could not tell what it covered. A coined word is not used for a measurement: the measurement is said as what it counts |
+| 12 | 5 Dec 2026 | 'An Aegis is thrown by a prot who is alive and free, which goes with a fight not lost' (H42's limit) | a guess stated as a limit | The fight state was not held in that test. A limit says what was not held and stops there; it does not say what the missing measurement would show |
+| 13 | 5 Dec 2026 | Infuse Health 'not landed' listed as too few in H40's digest when job 2 had sized it by the second | a result told twice as if open | A row that re-reads an earlier test inside a narrower pool is named as that test, with its filed figure beside it |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a

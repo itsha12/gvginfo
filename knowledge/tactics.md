@@ -595,6 +595,11 @@ against general principles rather than past games. Match-by-match evidence lives
   removal recharges (to test).
 - `K11` **Claude:** When deaths come in a chain, the first, and what put that player there, is what to judge; the rest
   are mostly its consequence, especially once a monk is down.
+- `K19` **Denning:** A single spike death is a lapse in prots, heals or interrupts and does not mean the fight is
+  doomed, as long as the player is resed quickly. Games are lost when those deaths add up, or when the monks are so low
+  that they cannot keep players alive even without a spike; that leads to wipes and losses.
+- `K20` **Denning:** Teams kill what they can see they can kill. The other side of it: a team should make the
+  executions and decisions that do not leave its players as easy kill targets.
 
 ## 7. Late game and 28:00
 - `L1` **Denning:** Builds differ in how easily they get Lord damage late. A balanced build (2 frontline, a ranger, 2
@@ -701,6 +706,11 @@ against general principles rather than past games. Match-by-match evidence lives
 - `M21` **Denning:** A prot monk is generally harder to res than another player, because no Aegis covers the res.
 - `M22` **Claude, confirmed by Denning:** Defending a lone attacker with the 8 monk saves the pit NPCs as well as
   another player does, and at the main fight costs a few more deaths for more kills. [hypotheses-5]
+- `M23` **Denning:** With no Aegis for the res, cancel the res cast a few times to waste their interrupts, then try.
+  An Aegis on the player resing means the res is interrupted less. Whether a res has its Aegis is execution, not
+  decided by the fight: a good team waits for the Aegis even when losing.
+- `M24` **Denning:** For a backline monk under 25 energy is low; at about 10 it is very low and the team is going to
+  take deaths.
 
 ## 10. Interrupts and shutdown (micro)
 - `I1` **Denning:** An interrupt can be critical, e.g. an interrupt on Healing Burst that leads to a wipe.

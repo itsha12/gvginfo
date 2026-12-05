@@ -79,7 +79,7 @@ call was the better one is found by the hypotheses (R-1038, below).
   held) and when their monks are drawn to our split (holds); at the split itself it leans. A res cast finishes 27
   points more often with an Aegis on the player resing (holds), but one lands on a tenth of res casts, so a res on
   the monk who carries it is not shown to fail more often (41 against 43%); a res on a backline monk finishes 4 to 6
-  points less often than on another player; each ready interrupt of theirs in reach takes about 10 to 20 points off. With two or
+  points less often than on another player; each ready interrupt of theirs in reach takes about 10 to 20 points off. Of res casts, 41 to 47% finish, 27 to 30% are interrupted and 26 to 29% are cancelled by the caster (fake casts and giving up); 'finished' counted the cancelled as failures, so 'an Aegis means the res is interrupted less' (his) is not yet measured and is H46. That an Aegis on the res goes with a fight not lost was a guess and is withdrawn: he says it is execution, a good team waits for the Aegis even when losing. With two or
   more of their damage dealers dead, staying or running on the 8 monk gives about one more kill in 90 s than
   running on a damage dealer; the 8 monk's flag gets in about 14 points less often (holds on kills). Running a
   flag while two or more are away on an unanswered split: no difference. Capping first as eight against seven
@@ -120,12 +120,12 @@ call was the better one is found by the hypotheses (R-1038, below).
   Spirit Bond 12, Shield Guardian 8, Reversal of Fortune and Protective Spirit about 7; Aegis on the target
   against Shield Guardian or Shielding Hands without it is about 4 points (his prediction, holds); Protective
   Spirit already up changes nothing; and a heal, Infuse Health landed within 1 s about 9 points, within 2 s about 4
-  (`docs/opus/h35-2.md`). A day far over usual
+  (`docs/opus/h35-2.md`). 'Far over usual' is the top fifth of team-matches by deaths taken less usual deaths (about 4.6 to 4.9 a match over); the words 'a bad day' are not his and are not used. A day far over usual
   shows as more kill attempts faced, more kills inside a second and a backline already a monk short; monks in reach,
-  casts stopped and the speed of a save are the same on good and bad days. Deaths far over usual are mostly taken
+  casts stopped and the speed of a save are the same in matches far over usual and in the rest. Deaths far over usual are mostly taken
   after the game is gone (63% with the team under 25% to win, 32% in the last 90 s, 6 to 8% in the balance), and
   most teams far over usual are much weaker than their opponent. So the gap to usual deaths is read while the game
-  is in the balance, apart from after; there a bad day is about two thirds of a death a match and most deaths are
+  is in the balance, apart from after; there a match far over usual is about two thirds of a death more than a middle one (1.23 against 0.57) and most deaths are
   single. How a level game leaves the balance is counted (H38, `docs/opus/h38-1.md`; 366 falls from 40 to 60% to
   under 25% for a minute): on the falling team's own deaths (57% of the points, the other team losing anybody in 22%
   of falls), mostly one or two not at once; a slide of three or more is an eighth of falls; pit NPCs lost to a split
@@ -142,7 +142,7 @@ call was the better one is found by the hypotheses (R-1038, below).
   shutdown of a monk does it, and two monks shut down together is under 3% of attempts; a stripped prot adds nothing
   of its own once those are held; the team that gets the first kill has made three times the attempts. The kills
   that start a fall are more often pressure with both monks low on energy and are followed by a second death (a
-  pointer; H43). A call is judged also when the game is already
+  pointer; H43). Confirmed by him: a single spike death with a quick res does not doom a fight; games are lost when deaths add up or when the monks are too low to keep players alive with no spike. That attackers choose what they can see they can kill limits the size of H40's figures, not their direction; its other side (his) is that a team should not offer easy targets, which is counted on the defending team at every second (H47). A call is judged also when the game is already
   tilted (R-1042).
 - **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 40 a match, each
   team's counted apart), how many a hypothesis that holds speaks to. After the first five: about 2 in 25 moments.
@@ -264,8 +264,7 @@ call was the better one is found by the hypotheses (R-1038, below).
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
 - **For the next engine round, from the tests read on 5 December:** the prot by name and Infuse Health on every
   kill attempt, with each one's measured worth (`h35-2.md`); what H40 finds; a team in their base at their base res,
-  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans'
-  until the line-up cut.
+  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans' until the line-up cut; on a res cast, whether it finished, was interrupted or was cancelled, the Aegis on the player resing, their ready interrupts in reach and the cancelled casts before it; on the defending team at every second, a player out of his monks' reach, a player at -16% death penalty or worse in their damage dealers' reach, and each backline monk's energy band (under 25 low, 12 or under very low; his line).
 - **The next fit of the price (R-1049):** once, not now: after the next engine round and with the next
   batch of matches, at his word; given as inputs what the engine by then reads (a res ready, a resign's mark, the
   Lord push if built). After it, only what is read off the win chance is run again (the falls, a monk's death by

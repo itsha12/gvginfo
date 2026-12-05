@@ -248,7 +248,7 @@ team.
 - **The res skills:** Death Pact Signet 3,723; Flesh of My Flesh 1,599; Resurrection Signet 1,240; Resurrect 519; Signet of Return 294.
 
 **Not checked.**
-- An Aegis is thrown when the prot sees the cast and is free. A prot free and alive goes with a fight that is not lost.
+- An Aegis is thrown when the prot sees the cast and is free. Whether that goes with the state of the fight was not measured here. Denning: it is execution; a good team waits for the Aegis even when losing (H46).
 - The fight state is not held here; the attackers near and the ready interrupts are.
 - Interrupts are counted within cast range of the player resing, so bow interrupts from further out are missed.
 
