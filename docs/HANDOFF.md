@@ -8,6 +8,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
+- **NEW, 5 December (Fable Analysis 21: on the right track?).** Its verdict: right track (about 80%); the step from a
+  hypothesis that holds to a stored better call has no check yet. Asked: (1) runner after their cap: "out within 45 s",
+  waiting judged only where he could run (R-1014), or keep 15 s? (2) what makes the tests complete (three largest gaps,
+  fit, the whole-sentence count, then the report's form)? (3) December's matches read once as unseen before they are
+  taken in? (4) yes to its changes 1, 2, 3, 5 (the whole-sentence count; a check before a better call is stored; set 3
+  sealed against his blind marks; DIRECTION cut back, PLAN brought up to date)? Note: `fa21-on-track.md`.
 - **The second engine round: yes (R-1051).** The kind of build goes on every team in his kinds; no landing or
   trial before it. Reading builds the other heads (`fa19-spec-engine-round-2.md`); the trial runs when 1b passes.
 - **His kinds of build: labelled to the end** (5 December, four rounds; "other" defined by him: rare, no category, no
