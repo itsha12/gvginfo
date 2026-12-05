@@ -1,12 +1,47 @@
-# Denning's hypotheses H6 to H9 and H12, tested on their direct results (2026-12-04)
+# Denning's hypotheses H6 to H9 and H12, tested on their direct results
+
+## What is true today
+
+- **H6 (a), their monks pressed: holds.** A numbers edge gives more kills when their monks are low: +0.31 kills in 60 s on the
+  energy shown, +0.50 on the scaled figure, +0.49 on his single high set. It is the same with each kill counted once, and
+  inside one match (1.18 against 0.92 kills). Their lowest monk and the mean of their monks give about the same.
+- **H6 (b), "it lasts": cannot be read as asked.** By the second the edge is told, most of their runners are already near the
+  end of their run: the three bands end 22, 10 and 10 s on. So "how long he will be away" does not separate the cases.
+- **H6b, his situation 10 (up a player because their runner is away: keep everyone, or send our own runner): leans.**
+  - Keeping everyone gains kills: +0.17 in 45 s.
+  - The gain is larger when their monks are pressed (+0.29) than when they are fresh (+0.13). The two ranges overlap, so the
+    difference between them is not shown. And the gain is not nothing when they are fresh, as he predicted.
+  - It costs our flag, in about 27 points less often within 90 s (in part by construction). With their monks fresh, it also
+    comes with a boost of theirs about 12 points more often.
+  - The energy figure is his single high set (R-1044).
+- **H7, his prediction (a main group down by its own split dies if it stays): not shown.** Staying, it loses 0.2 to 0.6
+  players in 90 s, on every pool.
+  - With the side fixed by the first 20 s, there is no difference on the flag: it is picked up 39% of the time both ways, and
+    own flag in is 54% against 55%.
+  - On deaths it leans against the chosen fall back: +0.32 (+0.13 to +0.58; nothing-there ±0.27), at the edge.
+  - The earlier lean to "going home for the flag" is withdrawn: that side was told by its own success.
+  - The pool is two or more down. At his three or more down there are too few: 14 on the flag side.
+- **H8: too few in his picture.** There are 8 cases of his call (called back, and a flag run).
+  - Called back with no run, against left out: no difference on deaths or flags.
+  - An idle split left out takes almost nothing more: 0.05 NPCs and 0.02 kills in 90 s.
+- **H9: holds on their flag.** A push with no runner of ours stops it 23 points more often than staying (-38 to -10;
+  nothing-there ±12).
+  - There is no difference on the stand held or on our next boost two minutes on, nor on kills and deaths against staying.
+  - Cautions: the 20 s pool was cut after the first look; "push and a runner" is 21 cases; the push is told by position.
+- **H12: holds for a first death penalty, with his deaths so far held.** That is +0.15 of his deaths in 3 minutes (+0.06 to
+  +0.23; nothing-there ±0.10).
+  - Heavier death penalty: too few (67 and 9 players).
+  - The inside-one-match pair comparison is set aside: the pair is chosen because the second death happened.
+  - The first run's +0.28 is the upper figure, and it is mostly "he has died before".
+
+## How these were measured
 
 Read only, on stored batch 18 data: the 1,007 counted matches; batch 18's plays file, with its numbers, split, push and flag
 plays and their energy readings; main's engine code; and the held-out price series of calibration 970818d5. Nothing was fitted
 and nothing run on GitHub.
 
 The hypotheses were worded by Fable Analysis 12 from his marks on the first ten situations (R-1040) and measured by Opus
-Builder C1 (R-1039). Fable Analysis 13 read the first run and asked for re-runs. Fable Analysis 14 read everything again and
-asked for the later runs. The verdicts are Fable Analysis 14's, except where a line says it waits for its read.
+Builder C1 (R-1039). The verdicts are Fable Analysis 15's, read with Fable Analysis 13's and 14's.
 
 Scripts and raw outputs are kept beside the session notes (`hypotheses-kit/`, files `c1_*`), not in the repository. They list
 every case of a side under thirty and ten random cases otherwise, each with its link and time. Each hypothesis is set out in
@@ -21,28 +56,24 @@ Common rules as in `hypotheses-1.md`:
   each test.
 - A verdict is a reading of the data, not advice.
 
-**Monk energy.** He reads a monk's energy as one figure: the total counting a single high set. It is not the energy on the set
-held (the figure gvg.report shows), and not the double high set that the engine's 0 to 72 scale counts.
+**Monk energy (R-1044).** He reads a monk's energy as one figure: the total counting a single high set. It is not the energy on
+the set held (the figure gvg.report shows), and not the double high set that the engine's 0 to 72 scale counts.
 - The engine has no reading of its own for the single high set. It is taken from the engine's figures: what gvg.report shows,
   plus what taking up a single high set would add, never less than shown.
 - `energy.py` counts a single high set as holding 62 at no Energy Storage, against 72 for a double high set. So the figure is
   shown + max(scaled − shown − 10, 0).
 - Every energy row below names its figure.
 
-| hypothesis | verdict |
-|---|---|
-| H12. A player killed while on death penalty is killed again sooner, and the 20 s price undersells that kill | holds for a first death penalty, with his deaths so far held; too few cases can tell a heavier one from a player who keeps dying |
-| H6. A numbers edge at the main fight gives kills only if it lasts and their monks are pressed | their monks pressed holds (on every energy figure); "it lasts" is not shown, and H6b is its test |
-| H7. A main group three or more down because its own players are split dies if it stays; falling back costs nothing | the group does not die if it stays; going home for the flag costs no deaths and leans to a flag gain; falling back with no flag goes with one death more and holds the driven teams |
-| H8. A split that has hit nothing, with the main group two down, is better called back and a flag run | too few in his picture; on the wider pool no difference |
-| H9. Holding the stand and up on players as their runner sets off: push out to stop him, and we need not run | holds on their flag; no difference on our next boost or on the stand two minutes on |
-
 ## H6. A numbers edge gives kills only if it lasts and their monks are pressed
 
 **The hypothesis.** When up one or more at the main fight, the edge turns into kills only if it lasts and the other team's
 backline monks are pressed (low on energy, or on death penalty).
 
-**Verdict:** their monks pressed holds, on every energy figure. "It lasts" is not shown, and H6b is its test.
+**Verdict.**
+- Their monks pressed: holds, on every energy figure.
+- "It lasts": cannot be read as asked. By the second the edge is told, most of their runners are near the end of their run, so
+  how long he will be away does not separate the cases (see H6b).
+- H6b, his situation 10: leans.
 
 **Count.** Batch 18's numbers plays on the side up, after a wipe left out: 5,661 edges in 992 matches, 5,119 of them with 90 s or
 more left (979 matches).
@@ -73,9 +104,11 @@ shown it is about a third of a kill.
   information ±0.11).
 - Counting each kill once (132 of 4,826 fell in two windows) changes nothing.
 
-**"It lasts" is not shown.** The length a team could see coming at the told second adds a quarter of a kill at most, and nothing
-when their monks are fresh. His picture is an edge from their runner away, and those edges are few here: R-431 merges 3,751 of
-the 4,424 runner-away differences into the same team's flag decision. H6b tests that picture.
+**"It lasts" cannot be read as asked.** For edges from kills, the length a team could see coming at the told second adds a
+quarter of a kill at most, and nothing when their monks are fresh. His picture is an edge from their runner away, and those
+edges are few in the plays: R-431 merges 3,751 of the 4,424 runner-away differences into the same team's flag decision. H6b
+takes them from the records instead. There, by the second the edge is told, most of their runners are near the end of their
+run, so how long he will be away does not separate the cases.
 
 Own deaths do not differ in any comparison.
 
@@ -85,9 +118,10 @@ Not checked:
 
 ### H6b. Up a player because their runner is away: keep everyone, or send our own runner
 
-C1's reading; it waits for Fable Analysis 14's read.
-
 **His prediction.** Keeping everyone at the fight gains no kills unless their monks are pressed.
+
+**Verdict: leans.** Keeping everyone gains kills, more when their monks are pressed, and not nothing when they are fresh. It
+costs our flag. The energy figure is his single high set (R-1044), made as set out at the top of the page.
 
 **Count.** Numbers records on the side up from their runner away, merged into the flag decision or not, with 90 s or more left:
 2,186.
@@ -98,7 +132,7 @@ C1's reading; it waits for Fable Analysis 14's read.
 - Pressed: their alive backline monks' mean on the single high set in the low third (under 45 energy), or their mean death
   penalty below -15.
 - How long he will be away, as foreseeable then: how far into his run he is (under 8 s, 8 to 22 s, over 22 s since he left his
-  base). The median time until his run ends is 22, 10 and 10 s, so this tells little apart.
+  base). The median time until his run ends is 22, 10 and 10 s, so this does not separate the cases.
 
 Kept everyone less sent our own runner, held alike (fight state thirds, up two or more and their alive, the minute):
 
@@ -123,11 +157,12 @@ What the figures show:
 back costs nothing.
 
 **Verdict.**
-- His prediction is not shown: a main group two or more down by its own split does not die if it stays.
-- Going home for the flag costs no deaths and leans to a flag gain. This is a lean, because that side is partly told by its own
-  success.
-- Falling back with no flag goes with one death more, and holds the teams that were driven back.
-- The last run, which takes the success out of the side, is below. It waits for Fable Analysis 14's read.
+- His prediction is not shown: staying, the group loses 0.2 to 0.6 players in 90 s, on every pool.
+- With the side fixed by the first 20 s:
+  - No difference on the flag.
+  - On deaths it leans against the chosen fall back (+0.32, at the edge).
+- The earlier lean to "going home for the flag" is withdrawn: that side was told by its own success.
+- The pool is two or more down. At his three or more down there are too few (14 on the flag side).
 
 **The first pool was wider than his picture.** It took the play's own call, read 20 s in (R-556), on 2,812 plays in 738 matches.
 Falls back less stays, held alike:
@@ -164,7 +199,7 @@ What the figures show:
 - "On its split" can read four to seven players beside a main group of three or four. There the engine's main group is the
   smaller half, and the count holds several split plays.
 
-**The last run: the side fixed by the first 20 s.** C1's reading; it waits for Fable Analysis 14's read.
+**The side fixed by the first 20 s.** This takes the success out of the side.
 - A chosen fall back has a fall-back call, loses nobody of the main group in the first 20 s, and its fight state at the told
   second is not in the losing third.
 - Stays are held to the same two conditions.
@@ -174,7 +209,7 @@ What the figures show:
 Chosen fall back less stays, held alike (77 v 59):
 - main-group deaths +0.32 (+0.13 to +0.58; no information ±0.27)
 - flag picked up within 60 s -11 points (n.s.); it is 39% on both sides, raw
-- own flag in -4 (n.s.)
+- own flag in -4 (n.s.); 54% against 55%, raw
 - their flag in -21 (-33 to -1, at the edge of no information)
 - flag lead +0.20 (-0.10 to +0.65; no information ±0.35)
 
@@ -186,8 +221,10 @@ death more. The re-run's flag-lead gain shrinks to inside the range of no differ
 **The hypothesis.** A split of ours that has been out 30 s or more and has hit nothing in the last 10 s, while the main group is
 two down, is better called back, and a flag run.
 
-**Verdict:** too few in his picture, with 8 cases of his full call (called back and a flag run), 24 called back with no run and
-61 left out. On the wider pool there is no difference. An idle split left out takes almost nothing more: 0.05 NPCs in 90 s.
+**Verdict.**
+- Too few in his picture: there are 8 cases of his call (called back, and a flag run).
+- Called back with no run, against left out: no difference on deaths or flags.
+- An idle split left out takes almost nothing more: 0.05 NPCs and 0.02 kills in 90 s.
 
 **The wider pool.**
 - Own splits: the split plays of the attacking side, grouped by split, 3,609 in all.
@@ -235,10 +272,12 @@ What the figures show:
 that we need not run. If that fails, there is time, because the stand is ours.
 
 **Verdict: holds on their flag.**
-- Going out to meet their runner, with no runner of ours sent, stops that flag 23 points more often than staying.
-- Against sending our own runner it is -17, at the edge.
-- There is no difference on our next boost or on the stand two minutes on.
-- Kills and deaths are as when staying; +0.24 own deaths against sending a runner.
+- A push with no runner of ours stops that flag 23 points more often than staying.
+- There is no difference on the stand held or on our next boost two minutes on, nor on kills and deaths against staying.
+- Cautions:
+  - The 20 s pool was cut after the first look.
+  - "Push and a runner" is 21 cases.
+  - The push is told by position.
 
 **The pool.** Their run leaves within 20 s of the decision: the "an enemy player leaves to run a flag; own team holds the stand"
 records with own alive more than theirs. 273 spots with 90 s or more left, in 211 matches.
@@ -279,9 +318,12 @@ What the figures show:
 **The hypothesis** (his answer to the target question). A player killed while already on death penalty is killed again sooner,
 so the kill is worth more than its first price shows; read the price 3 minutes on, not 20 s on.
 
-**Verdict: holds for a first death penalty, with his deaths so far held.** That is +0.15 of his deaths in 3 minutes. In the raw
-cell for players with one death before, it is 0.49 at -1 to -15 against 0.28 for those boosted back to 0. For a heavier death
-penalty, too few cases can tell it from a player who keeps dying.
+**Verdict: holds for a first death penalty, with his deaths so far held.**
+- That is +0.15 of his deaths in 3 minutes (+0.06 to +0.23; nothing-there ±0.10).
+- In the raw cell for players with one death before, it is 0.49 at -1 to -15 against 0.28 for those boosted back to 0.
+- Heavier death penalty: too few (67 and 9 players).
+- The inside-one-match pair comparison is set aside.
+- The first run's +0.28 is the upper figure, and it is mostly "he has died before".
 
 **Count.** Every death with 3 minutes or more left, with the player's morale before it: 8,550 in 914 matches.
 - His kind: the runner is his team's most frequent flag carrier in that match, with two or more runs. Otherwise his line by build:
@@ -301,9 +343,8 @@ What the figures show:
 - **Heavier death penalty.** The comparison cases are too few (67 and 9). The raw row for two deaths before points his way: 0.55
   of his deaths in 3 minutes at -16 to -30, against 0.34 at -1 to -15 and 0.37 boosted back to 0.
 - **Inside one match** (2,308 cases of the same player dying three times, the second death at lower morale than the first), the
-  gap after his second death was shorter in 44% of cases. Where boosts came between, it was shorter in 70%. These pairs cannot be
-  read: a pair is chosen because the later death happened, and the check goes the wrong way for any reading. They do not count
-  against the hypothesis.
+  gap after his second death was shorter in 44% of cases. Where boosts came between, it was shorter in 70%. These pairs are set
+  aside: a pair is chosen because the later death happened, and the check goes the wrong way for any reading.
 - **The price.** Single deaths, held on the price before:
   - The dying team's price falls more by 3 minutes than at 20 s: +2.0, +1.7 and +2.5 points by band.
   - That is flat across the bands. The price is slow on a second death; it is not shown to grow with heavier death penalty.
