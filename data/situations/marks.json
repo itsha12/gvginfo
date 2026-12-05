@@ -15,6 +15,21 @@
     "choice_text": "hold the flag at the stand and cap second, after them",
     "question": "What should BcS do now?",
     "saved": "2026-12-05T00:48:57.118Z"
+   },
+   "3": {
+    "choice": "a",
+    "why": "Shatterstone, Weaken Knees in combination with Soul Barbs are going to kill Stand Mes 3 anyway, and Shatterstone is a snare so he's not going anywhere and can always be killed later. I would spike the 40DP mes for the extra DP because I know I could kill the Stand 3 mes too.",
+    "depends": "We cannot see which of the two players are in range (or not in range) of meow's monks.",
+    "choice_text": "spike meow's Stand Mes 2",
+    "question": "Two of meow stand within reach of each other in the fight: Stand Mes 2 (Mesmer/Warrior), morale -40%, health 47%, enchantments on him: none, hexes on him: Conjure Phantasm, Migraine, Rust, at the greater stand area; and Stand Mes 3 (Mesmer/Warrior), morale +10%, health 22%, enchantments on him: none, hexes on him: Frustration, Parasitic Bond, Rust, Shatterstone, Soul Barbs, Weaken Knees, at chic's front door. Who should chic spike?",
+    "saved": "2026-12-05T00:56:47.265Z"
+   },
+   "4": {
+    "choice": "b",
+    "why": "True's mainteam of 4 is going to die to the 7 if they stay there, so they have to pull back anyway. True just capped meaning chic has to run. True can retreat, get a flag whilst the split pushes in. True will then have flag and numbers advantage.",
+    "choice_text": "wait until they answer the split, then run",
+    "question": "What should True do now?",
+    "saved": "2026-12-05T00:56:47.265Z"
    }
   }
  },
