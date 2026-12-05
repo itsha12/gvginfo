@@ -119,6 +119,8 @@ main fight, a backline monk target, the target team's backline monks alive, the 
 - About two thirds of the raw rise survives holding the fight state; the rest was teams on death penalty losing the fight.
 - Not checked: an attempt is also told by a burst that takes two thirds of a hurt player's health, which a lower ceiling meets
   more easily; some records show health 0% at the first big hit and the target living.
+- *The burst rule, checked on 5 December (H2c, `hypotheses-6.md`): on the 400+ spikes alone, the same damage on any target, H2 holds and is
+  larger (+10.5, +14.5 and +23.9 points by band, everything held).*
 
 ## H1. Two of their damage dead: stay, run on the 8 monk, or run on a damage dealer
 

@@ -46,7 +46,7 @@ the situations is not marked yet.
 | 15 | The 8 monk against another lone holder, in one line-up | The main team's kills and deaths when the same guild's same line-up held a lone attacker both ways | job 1 (c); S20 |
 | 16 | H13 | The monk as the target when their backline is dry and they are deep in our ground (with: one backline monk alive) | set 1, situation 5 |
 | 17 | H14 | A target out of his monks' reach dies more often (built inside H40) | set 1, situation 3 |
-| 18 | H11 | A res gets off more often with Aegis on the player resing, and against fewer ready interrupts on the other team | set 1, situation 8 |
+| 18 | H11 | A res gets off more often with Aegis on the player resing, and against fewer ready interrupts on the other team. *Both halves read with H42 (`hypotheses-6.md`): an Aegis already on the player resing, +27 points; the ready interrupts as a count* | set 1, situation 8 |
 | 19 | H10 | Two of their damage dealers dead: stay about 45 s, then run on a damage dealer. Cut also by our own monks' energy and by their ready res | set 1, situations 1 and 8 |
 | 20 | H16 | A snare on our side stops their flags; and his other result: with a snare it matters less to be up on flags | set 1, situations 1 and 9 |
 | 21 | H15, H17 | The opening: a flag held at the stand costs more on an attacker than a caster; cap second and send a player back at once. With: on a split map, the free player kept free and not given the first flag; who caps first by the teams' strength; how often the player waiting back splits and does not run | set 1, situations 2 and 9; F44, F46 |
