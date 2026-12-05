@@ -58,5 +58,11 @@ own deaths, our flag in, their flag or boost stopped, their NPCs, our NPCs kept,
 | H6b and H19's energy rows on the reliable reading; the yardstick's second version on R-1044's figure | only if a reading comes to need them |
 | The proving trial of the price's jobs 1 and 2 | R-1031 |
 
+## 4b. Data checks when new matches come (his word, 5 December)
+| check | what it asks | when |
+|---|---|---|
+| Trebuchet on Warriors' Isle | Can the replays show trebuchet damage and the kills it makes? (December's rotation has Warriors' Isle) | When the December matches on Warriors' Isle are fetched |
+| A Lord kill with no damage is a resign | His reading: a Lord killed with no damage recorded is a resign; then every player of the losing team and the Lord die at the same second, as at the 28-minute end for the losing team. Check that this is what the records show, and tell resigns apart from Lord pushes everywhere the Lord's death is read | Now, on stored matches, and on each fetch |
+
 ## 5. Too few, for good (a permanent answer, not a queue item)
 H8 in his picture; H18; H22 as a comparison; H12 on heavier death penalty; H3.
