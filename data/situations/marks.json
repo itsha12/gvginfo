@@ -77,7 +77,97 @@
     "question": "What should xxx do now?",
     "saved": "2026-12-05T01:19:06.710Z"
    }
+  },
+  "set-2": {
+   "1": {
+    "answers": [
+     {
+      "question": "What should Team's main group do now?",
+      "choice": "d",
+      "choice_text": "first one thing, then another:",
+      "text": "cap the flag that is right on warrior and then fall back to base. This is only based on your description of \"a ready res on nobody\". Based on game knowledge and what you say of the bars, I would imagine Warriors res sig is already used, but that Stand Mes' death pact signet is available. If it isn't already used, they should wait for aegis and then res 8 monk. Either way, warrior should cap the flag immediately."
+     },
+     {
+      "question": "And the flag?",
+      "choice": "a",
+      "choice_text": "cap it now"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "fewer of our own deaths",
+      "our flag in"
+     ]
+    },
+    "other_choice": "If they keep fighting 8v7 with no monk and cannot res, they are going to die more. Cope I don't think will run a flag yet, they will try to score kills.",
+    "why": "Being 8v7 without an 8 monk breaks the monk for damage ratio. Team is at significant risk of dying. However, there flag is already right beside stand. They can limit how much the situation sucks by getting the flag in (they already expended resources to get it that far, they will lose even more if the flag doesn't get in). From the builds, I think Team should have been able to res the monk, but maybe you are correct. After they cap, they need to fall back to footies (if they are up) or back to base for another flag. Cope will have to run a flag at some point so team can push out again when cope runs (because Team will then be 8v7).",
+    "leaves_out": "Return is not a snare, we have already ruled this somewhere.",
+    "saved": "2026-12-05T17:31:41.385Z"
+   },
+   "2": {
+    "answers": [
+     {
+      "question": "Who of hook goes back?",
+      "choice": "d",
+      "choice_text": "as many as they sent"
+     },
+     {
+      "question": "And the flag?",
+      "choice": "c",
+      "choice_text": "first one thing, then another:"
+     }
+    ],
+    "why": "I think you can ignore the A and B answers as I'm not sure they capture what I think hook should do. \n\nCrew has 3 on split at hook's pit but they have no monk. Hook has a 4/4 build where they WANT to be in 4v4 engagements constantly. But for some reason Hooks split is on crew's side and hasn't met Crew's split. Hook should have 4 players (likely Air Ele, Fire Ele, Ritualist 2, 8 Monk) that fight with crew's split. That means probably first pushing them out of Hook's pit, and then pushing them all the way to Crew's own pit. Whilst they are doing that, Hook's main team needs to play safe before Crew responds to the split because they will be 4v5 at main team. Once they leave Hook has good chances to flag (3 damage + 1 monk of hook vs 2 damage 2 monk of crew) but the monk does have to be careful. \n\nAdopting this approach, I imagine Hook would be behind on flags (because of the delay and then because of difficulty having 1 monk vs 2 damage) but I imagine hook would get kills on split and also NPCs. \n\nAway and dead. hook: on a split (Fire Ele, Ritualist 2, 8 Monk) at the field on Crew's side, hitting nothing in the last 10 s. Crew: on a split (Assassin, Air Ele, Fire Ele) at hook's pit, hitting nothing in the last 10 s.\nBars of note. hook: Mesmer (interrupt Power Spike, Complicate); Dervish (snare Signet of Pious Restraint); Ritualist 1 (res Death Pact Signet); Monk 4 (snare Return); 8 Monk (snare Return).",
+    "depends": "I'm a bit confused how both splits can be on the enemy side without meeting? hook on crew's side and crew at hook's pit? That doesn't usually match what happens in game.",
+    "leaves_out": "flail is only a self-snare so shouldn't really be counted with the snares group.",
+    "saved": "2026-12-05T17:31:41.385Z"
+   },
+   "3": {
+    "answers": [
+     {
+      "question": "What should Fun's main group do now?",
+      "choice": "a",
+      "choice_text": "stay where they are (Fun's pit) and fight on"
+     },
+     {
+      "question": "And the flag?",
+      "choice": "b",
+      "choice_text": "no run until we are back to even"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "fewer of our own deaths",
+      "our NPCs kept"
+     ]
+    },
+    "gives_up": {
+     "ticked": [
+      "more kills",
+      "our flag in",
+      "their flag or boost stopped",
+      "death penalty on them"
+     ]
+    },
+    "other_choice": "no kills, probably deaths.",
+    "why": "Fun has a pure spike build, and has 2 of their spikers dead. Because they don't kill through pressure, they are never going to score kills with 2 of their spikers dead. Also, spike builds only have 2 monks (6 damage) so a decent portion of their defense is their offense (essentially, killing more than they can kill you). Fun cannot run a flag and there is no point in doing anything other than sitting in the pit, playing defensively, trying to keep NPCs up, until the base res at 22s. Once they res, they will have to try to push out and score kills.",
+    "depends": "There is a confusing option here \"fall back to our base\" when Fun is already in their own pit. THey can't really fall back any further.",
+    "saved": "2026-12-05T17:31:41.385Z"
+   },
+   "4": {
+    "answers": [
+     {
+      "question": "What should One's main group do now?"
+     },
+     {
+      "question": "And the flag?"
+     }
+    ],
+    "why": "One is facing a very strong 8v8 build, but they also have an 8v8 build so they would probably not be very succesful on split. The 7 monk is down and chic has 2 interupts ready so they are probably not going to be able to get a res off. Base is in 8 seconds, so it's most likely that One will base their 7 monk, leaving them in a dangerous 7v8 position without their monk until he can come back to stand. One needs to fall back to their base to avoid dying. If chic caps right away, one can over cap and then fall back. Otherwise, they just have to drop the flag and retreat to avoid more deaths. This is particularly important because chic's build is a pressure/burst build rather than a spike build, so missing the 7 monk is going to hurt alot. If they don't fall back, they are going to die. One needs to go back to base, regroup, and then bring a flag to push out and spike once their 7 monk reses.",
+    "depends": "Lyssa's Haste is not an interupt that we track, I think we ruled this somewhere before.",
+    "saved": "2026-12-05T17:31:41.385Z"
+   }
   }
  },
- "about": "Denning's marks on the blind situations (R-1038 to R-1040), by set and situation number. For each: `choice` (the option's letter) and `choice_text` (its words as he saw them), `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need), `question` (the question as he saw it) and `saved` (when). Only what he marked. Saved by the Situations page."
+ "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
 }
