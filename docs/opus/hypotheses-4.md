@@ -5,7 +5,8 @@
 - **H29, our flag has just landed and theirs is on its way (run again at once, or stay and kill): holds for running at once.**
   - Staying costs own deaths: about a quarter of a player more in the minute (-0.27 for running at once; -0.40 to -0.15; nothing-there
     ±0.16). This holds with a kill attempt on us in the 10 s before, and a death of ours in the 20 s before, both held alike.
-  - The gain claimed for staying (kills) is not shown: -0.16 kills for running at once (-0.29 to +0.02).
+  - The gain claimed for staying (kills) is not shown: -0.16 kills for running at once (-0.29 to +0.02). Only where a player of
+    ours was at home does staying gain about a quarter of a kill.
   - Staying stops their flag a few times more (their flag in 8 points more often after a run at once). Running at once takes 0.20 of
     a boost from them in 3 minutes.
 - **H30, their split is on our NPCs as their runner sets off (send our runner, or keep him home): no difference on our NPCs; a trade
@@ -18,19 +19,24 @@
   - Waiting costs own deaths: -0.25 in 90 s for sending (-0.32 to -0.17; nothing-there ±0.07). It holds with the same two moments
     held alike as in H29.
   - The gain claimed for waiting (kills) is not shown over 90 s (+0.01). In 45 s, waiting gains 0.06 kills.
-  - Sending at 15 to 45 s is about the same as within 15 s. The loss is in waiting past 45 s: -0.39 own deaths in 90 s.
+  - Sending at 15 to 45 s is about the same as within 15 s. The loss is in waiting past 45 s: about 0.4 of a player in 90 s
+    (-0.39).
+  - When we are down at the moment, the cost does not show (54 cases on the sending side).
 - **H32, our runner is pushed (send help with him, or let him run alone): holds for one or two helpers.**
   - With help, the runner dies 7 points less often and the flag gets in 8 points more often.
   - The help costs 0.06 helpers dead. The rest of the team loses no more players.
   - A second helper adds nothing seen. Three or more helpers lose a third of a helper, for no more flags.
-- **H33, a dead player and a ready res in the fight (raise now, or wait for the base res): holds for raising a damage dealer with
-  the base res 40 s or more off.**
-  - Raising him gains kills: +0.17 in the minute (+0.11 to +0.22). No more of the team die, and the raiser dies no more often.
-  - With the base res 20 to 40 s off: no gain and no cost seen. The earlier lean to a cost went away once the stand-up second was
-    corrected.
+- **H33, a dead player and a ready res in the fight (raise now, or wait for the base res): holds on kills, narrowly.**
+  - Raising a player who is not a backline monk gains about a fifth of a kill in the minute with the base res over 60 s off (+0.21,
+    +0.14 to +0.27).
+  - With the base res 40 to 60 s off: not clear. With it 20 to 40 s off: no gain and no cost. The first reading's lean to a cost at
+    20 to 40 s went with the mended stand-up second.
+  - No difference on the team's deaths anywhere, and the raiser dies no more often.
   - Raising a backline monk shows nothing in the minute.
-- **H34, up from kills at the stand (push into their base for NPCs, or hold the stand): holds on their NPCs, paid with our own flag.**
-  - Pushing in kills about one more NPC before their next base res (+0.84). Their flag gets in 34 points less often.
+- **H34, up from kills at the stand (push into their base for NPCs, or hold the stand): holds on their NPCs from 30 s before their
+  base res up, paid with our own flag.**
+  - Before their next base res, pushing in kills about three quarters of an NPC more with the res 30 to 60 s off (+0.74), and one
+    and a half more with it over 60 s off (+1.39). Their flag gets in 34 points less often.
   - The cost is our own flag: in 25 points less often in 90 s.
   - Kills are not shown inside one match.
   - **His line D5a holds:** a push in with their base res under 30 s off reaches almost none of their NPCs before the res (0.19 a
@@ -62,11 +68,14 @@ Common rules as in `hypotheses-1.md`:
 - 40 of them were checked against the raw record. All 40 are real deaths: health 0 on the track in every one, and morale fell where
   it could.
 - The fault was the stand-up second. The track shows a player dead 1 to 2 s after the death record, so the first alive second after
-  the record was being read as standing up. That happened on about 14% of deaths.
+  the record was being read as standing up. Of 20,505 deaths read, 2,608 (about 13%) were read as up within 3 s. Mended, 1,432 of them
+  stand later in the fight, 1,176 are not up before their base res, and 273 still stand within 3 s (quick raises).
 - The corrected second is the first alive second after the track first shows him dead. All six were run on it. Only H33 moves much:
   that row falls to 17.
-- Other readings built on the old stand-up second are affected: Job 0c's time-down bands, the H12 windows and players-alive counts.
-  The usual-deaths yardstick counts deaths, not stand-ups, so it is not affected.
+- What it touched: H33's call groups; Job 0c's table by seconds down; and any players-alive count built on that second. Job 0c's
+  table was run again on the mended second; its gap for a backline monk down 45 to 90 s moves from +5.0 to +3.7 points, over 90 s
+  from +8.7 to +7.3. H12's second run counts from the death, not from standing, so it is unchanged. The usual-deaths yardstick
+  counts deaths, not stand-ups, so it is not affected.
 
 **Two more held moments (asked by Fable Analysis 15).** H29, H31 and H33 were run again, also holding alike:
 - a kill attempt on our team in the 10 s before (`execution.attempts`);
@@ -233,8 +242,10 @@ again at once gets our next flag in before their boost.
 
 **The hypothesis.** Raising now gets the player back; waiting for the base res saves the res holder and the team from dying on the cast.
 
-**Verdict: holds for raising a damage dealer with the base res 40 s or more off.** With the base res 20 to 40 s off, no gain is seen.
-Raising a backline monk shows nothing in the minute.
+**Verdict: holds on kills, narrowly.** Raising a player who is not a backline monk gains about a fifth of a kill in the minute with
+the base res over 60 s off. With it 40 to 60 s off the gain is not clear; 20 to 40 s off, no gain and no cost (the first reading's lean
+to a cost there went with the mended stand-up second). No difference on the team's deaths anywhere. Raising a backline monk shows
+nothing in the minute.
 
 **Count.**
 - **The spot:** a death in the main group, with a living team mate holding a ready res (a res skill recharged, or a Res Signet not
@@ -280,7 +291,8 @@ Raising a backline monk shows nothing in the minute.
 **The hypothesis.** Up from kills at the stand, pushing into their base kills NPCs, but not when their base res is near (his line D5a: a
 wipe at the stand seldom reaches their NPCs in the 30 s before their res).
 
-**Verdict: holds on their NPCs, paid with our own flag. His line D5a holds.** Kills are not shown inside one match.
+**Verdict: holds on their NPCs from 30 s before their base res up (about three quarters of an NPC at 30 to 60 s, one and a half over
+60 s), paid with our own flag. His line D5a holds.** Kills are not clear inside one match.
 
 **Count.**
 - **The spot:** batch 18's numbers record "up on numbers in the main fight, from kills", at the flag stand or the greater stand area.
@@ -333,8 +345,8 @@ wipe at the stand seldom reaches their NPCs in the 30 s before their res).
 | H30 their split on our NPCs as their runner leaves | no difference on our NPCs; a trade of flags | NPCs lost: sending -0.26, not more |
 | H31 they just capped: send within 15 s | holds for sending | waiting: own deaths +0.25 in 90 s; kills not shown |
 | H32 our runner pushed: help | holds for one or two helpers | runner dead -7, flag in +8, helpers dead +0.06 |
-| H33 raise now or wait for the base res | holds for a damage dealer, base res 40 s or more off | kills +0.17; team deaths no difference |
-| H34 up from kills at the stand: push in | holds on their NPCs, paid with our flag; D5a holds | NPCs before their res +0.84; under 30 s off +0.14, not told apart |
+| H33 raise now or wait for the base res | holds on kills, narrowly: not a backline monk, base res over 60 s off | kills +0.21 there; team deaths no difference anywhere |
+| H34 up from kills at the stand: push in | holds on their NPCs from 30 s before their res up, paid with our flag; D5a holds | NPCs before their res +0.74 at 30 to 60 s, +1.39 over 60 s; under 30 s off +0.14, not told apart |
 
 In H29, H31 and H33, the choice that wins on the direct result is the one that does something at once. The other choice is often the
 one a team makes when it is caught in a fight. That selection is the main thing not held. Whether the team could leave the fight is not
