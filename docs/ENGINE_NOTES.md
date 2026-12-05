@@ -1763,3 +1763,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   (c) `model.part_of`: a listed term keeps its part; an unlisted pair goes by the rule (a game input with the minute, a hall input or
   the strength gap: the game input's part; else with a Lord input: the Lord; else the first of flag, kills, fight, NPCs, where); a
   single term in no part stops the reading. Every term of today's model is listed, so no part moves.
+- Tested (5 December, R-453, R-707): each head run on batch 18's 1,007 counted matches against the kit's own rows. Head 3: C19's
+  60,280 uncarried readings the same; C23's band track 1,176,781 of 1,176,783 seconds; the carried pool within 5 of gvg.report's
+  first figure on the higher set at 70% of 52,175 swaps up (median -2), so a carried figure is kept as a reading, the range as not.
+  Head 4: 31,667 attempts the same on every field (80,974 hindrance rows), 1,460,518 team-seconds the same; 188 of C13's save rows
+  are ambiguous by the second and not compared. Head 1a: 31,667 attempts and 930,916 level seconds the same. Heads 5 and 6: 16,876
+  deaths, 9,670 res casts, 10,307 runs the same, but back to eight after a fast-spike kill (20 of 1,363 at 30 s, 26 at 60 s, kit no,
+  engine yes): the kit counts the living on C4's corrected stand-up seconds, the engine on its track (the same gap as head 3's 8,259
+  team-seconds with other alive counts). Head 2: 2,503 spots, 400 pickups (105 flags made ready), 7,599 stand losses the same.
+  Head 7: 9,355 split phases and 152,314 main-group samples the same. Head 8: 214 spots (201 stayed, 13 stepped out) the same.
+  Head 9a: the same 98 resigns as C15, match for match.
+- Found and mended in head 4: a distance of 0 (an enemy on the player's own track sample) was read as no position (`or 1e9`), seven
+  team-seconds of S1 with reach lost; `facts._far_d` reads it as a distance. `execution.py` has the same form in 15 places: not
+  touched (it would move execution rows), put to the co-ordinator.
+- Checked (5 December, R-453, R-494): the development set (82 matches) on this branch against main's engine. `review.py score` with
+  main's review key: 323 Classic rows pass, none fail, the score the same line for line. `compare.py`: 6,936 plays each side, none
+  gone or new; 3,724 differ, in the key `facts` alone (1,273 numbers, 2,451 split). Every other part of the output is the same but
+  the new keys: 5,428 records the same; `facts` and `energy_pool` on 2,978 attempts and 1,511 deaths; the pool beside the excuse
+  (`pool`, `pool_carry`, `pool_out`) in 80 matches; the match's new keys in all 82. `tested_call` does not change.
