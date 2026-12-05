@@ -38,6 +38,14 @@
     "choice_text": "spike 옷옷옷옷's 7 Monk",
     "question": "Two of 옷옷옷옷 stand within reach of each other in the fight: Paragon (Paragon/Assassin), morale -31%, health not known, enchantments on him: none, hexes on him: none, at hdm's pit; and 7 Monk (Monk/Assassin), morale +10%, health 84%, enchantments on him: none, hexes on him: none, at hdm's pit. Who should hdm spike?",
     "saved": "2026-12-05T01:00:45.127Z"
+   },
+   "6": {
+    "choice": "c",
+    "leaves_out": "we don't know where the WoC died.",
+    "why": "WoC is running and we can prevent him getting the flag in (meaning we can then keep our team together and don't have to run). If that fails, it's fine because we already have the stand capped so we have time. I would push to kill their team.",
+    "choice_text": "push out to kill their runner",
+    "question": "What should One do now?",
+    "saved": "2026-12-05T01:03:11.501Z"
    }
   }
  },
