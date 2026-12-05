@@ -46,6 +46,13 @@
     "choice_text": "push out to kill their runner",
     "question": "What should One do now?",
     "saved": "2026-12-05T01:03:11.501Z"
+   },
+   "7": {
+    "choice": "a",
+    "why": "It seems like Team A (the non-push team) is not under monk pressure and push has some DP. I would call the split back to mainteam and run a flag.",
+    "choice_text": "run the flag now",
+    "question": "What should げえええ do now?",
+    "saved": "2026-12-05T01:11:31.571Z"
    }
   }
  },
