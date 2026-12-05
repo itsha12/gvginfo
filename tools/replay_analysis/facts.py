@@ -12,7 +12,7 @@ what differs. A fact that cannot be read is stored as not read with its reason, 
                                5 s, each attacker hindered at the first hit and by what); by the second, the defending team's players on -16% or
                                worse in their reach and cut off with two or more in reach, as seconds a team a match and on each death
 
-  head 1b build_kinds(...)     on the match's record (`build_kind`, by team): the kind of build, his label else C30's rule A from data/build_kinds.json,
+  head 1b build_kinds(...)     on the match's record (`build_kind`, by team): the kind of build, his labels else C30's rule C from data/build_kinds.json,
                                with rule B's reading of what the team did beside it as `check` (never changes the kind)
 
 In code: add(M, EX, attempts, deaths, plays, recs, pressure) runs every head in place and returns what goes on the match's record (moments.match_records)."""
@@ -878,7 +878,7 @@ def death_attempt(attempts, pressure, deaths):
         d.setdefault("facts", {})["attempt"] = {"kind": "none (the engine's fallback)"} if r is None else {"kind": attempt_kind(r), "t": r["t"]}
 
 
-# ---- head 1b: the kind of build (C30's rule A and his labels, data/build_kinds.json; C30's rule B as the check; Fable Analysis 19's Part 2 A)
+# ---- head 1b: the kind of build (C30's fourth pass: his labels and rule C, data/build_kinds.json; C30's rule B as the check; Fable Analysis 19's Part 2 A)
 BK_SPLIT_SHARE = 0.5           # rule B (c30/ruleB.py): split out for half the match or more ...
 BK_SPLIT_NPC = 4               # ... or four NPCs or more killed on splits of two or more: split-like
 BK_FEW_KILLS = 5               # under five kills: too few kills to read
@@ -896,41 +896,53 @@ def _bk_file():
         import json, os
         from common import REPO
         _BK["doc"] = json.load(open(os.path.join(REPO, "data", "build_kinds.json"), encoding="utf-8"))
-        SK = {s["id"]: s for s in json.load(open(os.path.join(REPO, "data", "skills.json"), encoding="utf-8"))["skills"]}
+        sk = json.load(open(os.path.join(REPO, "data", "skills.json"), encoding="utf-8"))["skills"]
         tm_ = json.load(open(os.path.join(REPO, "data", "template_id_map.json"), encoding="utf-8")).get("pvp_to_template", {})
-        _BK["sk"], _BK["inv"] = SK, {int(v): int(k) for k, v in tm_.items()}
+        _BK["sk"], _BK["inv"] = {s["id"]: s for s in sk}, {int(v): int(k) for k, v in tm_.items()}
+        _BK["byname"] = {}
+        for s in sk: _BK["byname"].setdefault(s["name"].replace(" (PvP)", ""), s)
     return _BK["doc"]
 
 
-def _bk_id(i):
-    """A bar's skill as its in-game PvP id: gvg.report sometimes records a split skill by its original id (CLAUDE.md)."""
-    return i if i in _BK["sk"] or i not in _BK["inv"] else _BK["inv"][i]
+def _bk_name(i):
+    """A bar's skill by name (gvg.report sometimes records a split skill by its original id, CLAUDE.md: read as its PvP id)."""
+    if i not in _BK["sk"] and i in _BK["inv"]: i = _BK["inv"][i]
+    s = _BK["sk"].get(i)
+    return s["name"].replace(" (PvP)", "") if s else str(i)
 
 
-def _bk_holds(c, ps, bm):
-    if "any" in c: return any(_bk_holds(x, ps, bm) for x in c["any"])
-    if "all" in c: return all(_bk_holds(x, ps, bm) for x in c["all"])
-    if "bars_with" in c: return sum(1 for p in ps if set(c["bars_with"]) & {_bk_id(i) for i in p.get("bar") or [] if i}) >= c["at_least"]
-    if "profession" in c: return sum(1 for p in ps if p.get("p") == c["profession"]) >= c["at_least"]
-    if "profession_any" in c: return sum(1 for p in ps if p.get("p") in c["profession_any"]) >= c["at_least"]
-    if "backline_monks" in c: return bm == c["backline_monks"]
-    if "same_elite" in c:
-        E = collections.Counter(next((_bk_id(i) for i in p.get("bar") or [] if i and (_BK["sk"].get(_bk_id(i)) or {}).get("elite")), None)
-                                for p in ps if p.get("p") == c["same_elite"])
-        return any(n >= c["at_least"] for e, n in E.items() if e is not None)
-    raise ValueError(f"data/build_kinds.json: a condition the reading does not know: {c} (R-460)")
+def _bk_type(n): return (_BK["byname"].get(n) or {}).get("type") or ""
+def _bk_elite(n): return bool((_BK["byname"].get(n) or {}).get("elite"))
 
 
-def rule_kind(ps, bm, doc=None):
-    """C30's rule A on one team's line-up (gvg.report's players of the team, its backline monks): (kind, variant, step, signature) of the first rule that
-    holds, or (None, None, None, None)."""
+def _bk_test(c, ps, doc):
+    """One test of rule C (rules_c.json's own: c30/rulec.py) on the team's players [{p, bar (names), bm}]."""
+    k = c[0]
+    bm = sum(1 for p in ps if p["bm"])
+    front = sum(1 for p in ps if p["p"] in doc["frontliners"] and not p["bm"])
+    if k == "bars": return sum(1 for p in ps if set(c[1]) & set(p["bar"])) >= c[2]
+    if k == "prof": return c[2] <= sum(1 for p in ps if p["p"] == c[1]) <= c[3]
+    if k == "bm": return c[1] <= bm <= c[2]
+    if k == "hexmn": return sum(1 for p in ps if p["p"] in ("Mesmer", "Necromancer") for n in p["bar"] if "hex" in _bk_type(n).lower()) >= c[1]
+    if k == "bowshare":
+        rs = [{n for n in p["bar"] if _bk_type(n) == "Bow Attack"} for p in ps if p["p"] == "Ranger"]
+        best = max([1 + sum(1 for j, b in enumerate(rs) if j != i and len(a & b) >= 2) for i, a in enumerate(rs)] or [0])
+        return (best if best >= 2 else 0) >= c[1]
+    if k == "mesnec": return sum(1 for p in ps if p["p"] in ("Mesmer", "Necromancer") and not p["bm"]) >= c[1]
+    if k == "frontmax": return front <= c[1]
+    if k == "front": return front >= c[1]
+    if k == "suprit": return sum(1 for p in ps if p["p"] == "Ritualist" and not p["bm"] and set(doc["support_ritualist_skills"]) & set(p["bar"])) >= c[1]
+    raise ValueError(f"data/build_kinds.json: a test the reading does not know: {c} (R-460)")
+
+
+def rule_kind(ps, doc=None):
+    """Rule C on one team (c30/rulec.py's rule_c2): (kind, variant, backed, rule number, alternative) of the first rule and alternative that holds,
+    or (None, "", False, None, None)."""
     doc = doc or _bk_file()
-    for r in doc["rules"]:
-        if _bk_holds(r["when"], ps, bm):
-            v = r["variant"]
-            if isinstance(v, dict): v = v["yes"] if (bm or 0) >= v["backline_monks_at_least"] else v["no"]
-            return r["kind"], v, r["step"], r["signature"]
-    return None, None, None, None
+    for ri, r in enumerate(doc["rules"]):
+        for i, alt in enumerate(r["when"]):
+            if all(_bk_test(c, ps, doc) for c in alt): return r["kind"], r["variant"], r.get("backed", [False] * 9)[i], ri + 1, i
+    return None, "", False, None, None
 
 
 def _bk_beh(M, attempts, tm):
@@ -993,39 +1005,75 @@ def _bk_beh(M, attempts, tm):
 
 
 def build_kinds(M, attempts):
-    """Each team's kind of build on the match's record (`build_kind`, by team): his label for that team in that match, else C30's rule A on its line-up
-    (data/build_kinds.json); a team whose bars were partly seen and that holds no signature is not placed, never balanced (Part 2 A); `check` is rule B's
-    reading of what it did in this match and never changes the kind. gvg.report's record of the match is where the bars are: a match without one stops
-    the reading (R-460)."""
+    """Each team's kind of build on the match's record (`build_kind`, by team), from data/build_kinds.json (C30's fourth pass, c30/job3.py): his team
+    label, his line-up label, his group label, the same line-up as a team he labelled, else rule C, else not placed (counted, never defaulted, R-460);
+    `check` is rule B's reading of what it did in this match and never changes the kind. gvg.report's record of the match is where the bars are: a
+    match without one stops the reading (R-460)."""
     import eventlayer
     doc = _bk_file()
     m = M.m; rid = m.o["meta"]["id"]
     rec = eventlayer._match_players(rid)
     if not rec: raise ValueError(f"facts.build_kinds: no gvg.report record of match {rid} in data/matches: the bars are not known (R-460)")
-    al = {t: set(v) for t, v in doc["guild_aliases"].items()}
-    lab = {}
-    for x in doc["labels"]:
-        if x["report"] == rid: lab[x["guild"]] = x
-    e8 = doc["eight_v_eight"]
+    date = next((r_.get("date") for r_ in [_bk_rec(rid)] if r_), None) or ""
+    al = doc["guild_aliases"]
+    def ours(tag, tg): return tag == tg or tag in al.get(tg, ())
+    KN, e8 = doc["kind_names"], doc["eight_v_eight"]
     out = {}
     for tm in M.st.teams:
-        ps = sorted((p for p in rec if p.get("team") == tm), key=lambda p: p.get("pos") or 0)
-        if not ps: raise ValueError(f"facts.build_kinds: team {tm} of {rid} has no players in data/matches (R-460)")
-        bm = sum(1 for a in m.PL if m.team(a) == tm and monk_kind(m, a) == "backline")
-        whole = all(p.get("full") for p in ps)
-        k, v, step, sig = rule_kind(ps, bm, doc)
         tag = m.tag.get(tm)
-        L = lab.get(tag) or next((lab[g] for g, s in al.items() if tag in s and g in lab), None)
-        if L: kind, var, told = L["kind"], L["variant"], "Denning's label"
-        elif k is None: kind, var, told = doc["not_placed"], "none", "no rule holds"
-        elif not sig and not whole: kind, var, told = doc["partly_seen_without_signature"], "none", f"bars partly seen and no signature (rule A step {step} would read {k})"
-        else: kind, var, told = k, v, ("no signature found" if not sig else f"rule A step {step}")
+        agents = {m.A[a].get("n"): a for a in m.PL if m.team(a) == tm}
+        ps = []
+        for x in sorted((p for p in rec if p.get("team") == tm), key=lambda p: p.get("pos") or 0):
+            a = agents.get(x.get("n"))
+            if a is None: raise ValueError(f"facts.build_kinds: {x.get('n')} ({tag}) of {rid} is in data/matches but not in the replay: his backline monk reading is not known (R-460)")
+            ps.append({"p": x.get("p"), "bar": [_bk_name(i) for i in x.get("bar") or [] if i], "bm": monk_kind(m, a) == "backline", "full": bool(x.get("full"))})
+        if not ps: raise ValueError(f"facts.build_kinds: team {tm} of {rid} has no players in data/matches (R-460)")
+        bm = sum(1 for p in ps if p["bm"])
+        whole = all(p["full"] for p in ps)
+        dmg = [a for a in agents.values() if monk_kind(m, a) != "backline"]
+        bkey = " + ".join(sorted(f"{m.A[a].get('p')} {next((_bk_name(i) for i in m.A[a].get('bar') or [] if i and _bk_elite(_bk_name(i))), '-')}" for a in dmg)) + f" | {8 - len(dmg)} backline"
+        rk, rv, backed, rn, ralt = rule_kind(ps, doc)
+        lab = next((x for x in doc["labels"] if x["rid"] == rid and ours(tag, x["tag"])), None)
+        ll = next((x for x in doc["lineup_labels"] if x["key"] == bkey), None)
+        gl = next((g for g in doc["group_labels"] if any(r_ == rid and ours(tag, t_) for r_, t_ in g["members"])), None)
+        sim = None
+        if not (lab or ll or gl):
+            st_ = (bm, sorted(p["p"] for p in ps if not p["bm"]))
+            sg = {(p["p"], n) for p in ps if not p["bm"] for n in p["bar"]}
+            for x in doc["labelled_lineups"]:
+                if not ours(tag, x["guild"]) or x["month"] != date[:7] or (x["backline_monks"], x["professions"]) != st_: continue
+                s0 = {tuple(y) for y in x["skills"]}
+                j = len(sg & s0) / len(sg | s0) if sg | s0 else 0
+                if j >= doc["same_lineup_share"] and (sim is None or j > sim[0]): sim = (j, x)
+        if lab: k, v, told = lab["kind"], lab["variant"], "his label"
+        elif ll: k, v, told = ll["kind"], ll["variant"], f"his line-up label (group {ll['group']})"
+        elif gl: k, v, told = gl["kind"], gl["variant"], f"his group label ({gl['group']})"
+        elif sim: k, v, told = sim[1]["kind"], sim[1]["variant"], f"the same line-up as his label ({sim[1]['report'][:8]} {sim[1]['guild']}, {sim[0]:.2f} of skills shared)"
+        elif rk is None: k, v, told = "", "", "no rule holds"
+        elif rk == "balanced": k, v, told = "balanced", "", "no signature found"
+        else: k, v, told = rk, rv, f"rule C {rn} ({'he backed it' if backed is True else 'he partly backed it' if backed == 'half' else 'he has not seen it'})"
+        if k and not v and rk == k: v = rv
+        kind = KN[k]
+        if told == "no signature found" and not whole and doc.get("partly_seen_without_signature"):
+            kind, v, told = doc["partly_seen_without_signature"], "", "bars partly seen and no signature (rule C would read balanced)"
         b, g = _bk_beh(M, attempts, tm)
-        out[str(tm)] = {"kind": kind, "variant": var,
-                        "eight_v_eight": e8["proposed"].get(kind) if e8["set"] else f"not set: waits on Denning ({e8['waits_on']})",
-                        "backline_monks": bm, "told_from": told, "bars_seen_whole": whole,
-                        "rule_a": {"kind": k or doc["not_placed"], "variant": v or "none", "step": step}, "check": b, "check_measures": g}
+        ev = e8.get(k) if k else None
+        out[str(tm)] = {"kind": kind, "variant": v or "none",
+                        "eight_v_eight": ev if isinstance(ev, bool) else "not said (his grouping leaves it out)",
+                        "backline_monks": bm, "told_from": told, "bars_seen_whole": whole, "lineup": bkey,
+                        "rule_c": {"kind": KN.get(rk or "", doc["not_placed"]), "variant": rv or "none", "rule": rn, "alternative": ralt, "backed": backed},
+                        "check": b, "check_measures": g}
     return out
+
+
+def _bk_rec(rid, _c={}):
+    """gvg.report's record of the match (data/matches), for its date."""
+    if not _c:
+        import glob, json, os
+        from common import REPO
+        for f in glob.glob(os.path.join(REPO, "data", "matches", "20*.json")):
+            for r in json.load(open(f, encoding="utf-8")): _c[r["id"]] = {"date": r.get("date")}
+    return _c.get(rid)
 
 
 def add(M, EX, attempts, deaths, plays=None, recs=None, pressure=None):

@@ -1710,8 +1710,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   fit follows at his word, R-1049). Called once from `moments.match_records`, after `tested.add`: `energy.pool_record` (head 3) and
   `facts.add` (the rest). Each fact names its hypothesis in `hyp` (id, verdict, words, source, the case), and names no better call.
   Each is the kit's own definition, script by script, so that the engine gives back the builder's pool; where a fact cannot be read
-  it says so (`..._not_read` with the reason), never a blank (R-460). Order of building: 3, 4, 1a, 5, 6, 2, 7, 8, 9; 1b (the kind
-  of build) waits for its definition (R-1051) and no stand-in label is stored.
+  it says so (`..._not_read` with the reason), never a blank (R-460). Order of building: 3, 4, 1a, 5, 6, 2, 7, 8, 9, then 1b (the kind
+  of build), built from C30's rules and his labels and provisional until he confirms the kinds (R-1051): the round does not land
+  and its trial does not run before that.
 - Head 3, monk energy by the pool (R-1050, R-1044; `energy.py`, beside the scale of R-667 and the excuse of R-681, which keep their
   figures): the pool is what a backline monk shows plus the gap to his single high set's maximum (62 less the set held, death penalty
   and morale as the scale moves them, less 10); a sample showing 0 on a lower set is carried from his last sample showing more than 0
@@ -1785,6 +1786,39 @@ index pointing here. Read the section for a reading before changing it, and keep
   team-seconds with other alive counts). Head 2: 2,503 spots, 400 pickups (105 flags made ready), 7,599 stand losses the same.
   Head 7: 9,355 split phases and 152,314 main-group samples the same. Head 8: 214 spots (201 stayed, 13 stepped out) the same.
   Head 9a: the same 98 resigns as C15, match for match.
+- Amendment B (Fable Analysis 19's Part 2 B): head 4's facts are on `execution.pressure` too, each attempt's `facts["kind"]` the
+  engine's own (spike; burst on a hurt player, `hurt` set, R-780; pressure, R-741, R-749); on a pressure attempt head 1a's landing
+  is not read (it reads spikes and bursts) and so are the interrupts on the attackers (the pressure record defines no interrupt
+  chance); each death's `facts["attempt"]` is the attempt the death account found (execution.deaths: a killed spike or burst ending
+  within 0.3 s, else a killed pressure attempt, else none, the engine's fallback); the pool (head 3) reads pressure attempts too.
+  Tested on batch 18: the deaths by kind equal C16's account (spike or burst 10,388: 3,540 and 6,848; pressure 4,242; neither 2,246;
+  16,876); all 28,828 pressure attempts carry the facts (182 with no state the second before their target, stored as not read).
+- Head 1a's level windows (Claude's choice, accepted by the co-ordinator): C21's windows (`c21_h44.py`: 20 s windows over stretches
+  of seconds with eight alive each side at the main fight, a gap of 2 s or less with no death kept, a window ending at a kill kept at
+  any length, others under 10 s dropped, under 90 s left marked) each with its start second; the price band is not read (the price
+  is built after the records) and the window is joined to it on its second. Tested: all 4,958 of C21's window rows the same, joined
+  by second (in range, ratio met, attempts, those with two big hits or more, kills, own deaths).
+- Head 1b, the kind of build (Part 2 A; provisional until he settles the 23 not placed, the six teams of the hex alternative and the
+  leftover balanced, R-1051): `data/build_kinds.json` is C30's fourth pass copied as data (`hypotheses-kit/c30`: rules_c.json,
+  labels3.json; c30-build-kinds-4.md section 6), read by `facts.build_kinds` alone onto the match's `build_kind` by team. In order:
+  his team label (rounds 1, 2 and 4); his line-up label (round 3: the profession and elite of each player not on a backline monk bar,
+  sorted, and the backline count); his group label (round 4: the members listed, the first group wins); the same line-up as a team
+  he labelled (same guild and month, same backline count and professions, 60% or more of those players' skills shared); else rule C
+  in order, with whether he backed the alternative that held; else not placed (a value, counted, never defaulted, R-460). Bars are
+  gvg.report's (`data/matches`), by skill name (rule C's own form), a split skill's original id read as its PvP id; backline monks by
+  `common.monk_kind` on the replay's player of the same name (a player of the record not in the replay stops the reading). Each team:
+  kind, variant, eight_v_eight (his grouping: pure spike and 8v8 pressure yes; balanced spike, balanced and split no; Singust and
+  other not said), backline_monks, told_from, bars_seen_whole, the line-up key, rule C's own reading, and `check`: C30's rule B on what
+  the team did, with its measures, which never changes the kind. C30's sub-builds (a clustering across matches) name how sure a
+  balanced team is, not its kind, and are not read. Tested on batch 18's 2,014 teams: kind and variant the same as C30's final rows
+  on every team (balanced 1,052, 70 of them his classic balanced; balanced spike 231; 8v8 pressure 216, AoD train 110 and hexway
+  106; pure spike 203, invoke 136, Word of Censure 60, Rangerspike 6, his Rit/Para spike 1; split 185, dual ele 156 and 4/4 29;
+  other 93; not placed 23; Singust 11); his 73 labelled teams in it give back his kind; 419 teams in the 8v8 grouping. The first
+  pass (C30's rule A and 57 labels) was tested the same way before it was replaced: rule A, its backline monks, bars partly seen and
+  rule B the same on every team, rule B's table given back. The specification's rule that a team with a bar partly seen and no
+  signature is not placed (`partly_seen_without_signature`, off as C30 reads it) would move 387 of the 460 teams told by no signature
+  found (C30's 266 leftover balanced and 194 of the same sub-build as teams he labelled) to not placed: Fable Analysis 20's to settle
+  (C30's third job: a team not seen whole misses about 3.5 of 64 skills; hiding as many from whole teams changed the kind of 1%).
 - Found and mended in head 4: a distance of 0 (an enemy on the player's own track sample) was read as no position (`or 1e9`), seven
   team-seconds of S1 with reach lost; `facts._far_d` reads it as a distance. `execution.py` has the same form in 15 places: not
   touched (it would move execution rows), put to the co-ordinator.
