@@ -30,6 +30,14 @@
     "choice_text": "wait until they answer the split, then run",
     "question": "What should True do now?",
     "saved": "2026-12-05T00:56:47.265Z"
+   },
+   "5": {
+    "leaves_out": "I don't know how Counsil can have a \"main group of 7 at hdm's pit\" and also \"Paragon away at hdm's pit\". Doesn't that mean... Paragon is just with his mainteam at hdm's pit?",
+    "choice": "b",
+    "why": "I would go for the monk despite the DP of the paragon as the backline of counsil is all super low AND the counsil is in a dangerous position that is hard to retreat from (i.e. in hdm's pit). If we can get a monk down, they are going to lose a bunch of players, including the paragon.",
+    "choice_text": "spike 옷옷옷옷's 7 Monk",
+    "question": "Two of 옷옷옷옷 stand within reach of each other in the fight: Paragon (Paragon/Assassin), morale -31%, health not known, enchantments on him: none, hexes on him: none, at hdm's pit; and 7 Monk (Monk/Assassin), morale +10%, health 84%, enchantments on him: none, hexes on him: none, at hdm's pit. Who should hdm spike?",
+    "saved": "2026-12-05T01:00:45.127Z"
    }
   }
  },
