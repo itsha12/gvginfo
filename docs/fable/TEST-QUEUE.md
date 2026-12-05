@@ -30,8 +30,8 @@ the situations is not marked yet.
 |---|---|---|---|
 | H43b | H43, two re-cuts | Part A held also on the guilds' strength gap and their energy-denial skills; a quick res after a fast-spike kill read on the team back to eight, the price 120 s on and a slide | hypotheses-8; his words, 5 December |
 | F2 | The spare flag at a stand loss | **His.** A back-up flag left by the stand: every stand loss by where the losing team's spare flag was (by the stand; in hand; at home; none). Our flag in again in 30, 60 and 120 s, their boost stopped, own deaths | his word, 5 December; h1-flag-by-stand (28 cases: 57% in within 30 s against 29%) |
-| H48 | Offence hindered, counted on time | **His (K12, K13).** The seconds a team's damage dealers spend Blind, Weakened, hexed, snared, knocked down or interrupted while in range, and how fast removal comes: do teams with less of it make more attempts while level, strength held. After H47 | hypotheses-9 |
-| H47 | Time spent as an easy target | **His.** A team should avoid executions and decisions that make its players easy kills. On the defending team at every second, attacked or not: a player beyond every backline monk's reach; a player at -16% death penalty or worse within their damage dealers' reach; a player left below full health; a backline monk in a low energy band. How much of a match each team spends in each; whether attempts come more often there; whether teams that spend less time there take fewer deaths, the guilds' strength held and inside one guild across its matches. Count first | his words, 5 December; H40 |
+| H48 | Offence hindered, counted on time | **His (K12, K13).** The seconds a team's damage dealers spend Blind, Weakened, hexed, snared, knocked down or interrupted while in range, and how fast removal comes: do teams with less of it make more attempts while level, strength held. After H47 Specified (`fa18-spec-h47b-h48.md`). | hypotheses-9 |
+| H47b | Out of his monks' reach, counted narrower | Out of reach by whether two or more of their damage dealers can reach him, by his job (frontline, midline, backline monk) and by whether he is nearer their group than his nearest monk is; then the team's habit while level again on each | hypotheses-10 (counted on every player it runs the other way) |
 | 4 | When a split is answered | **His.** An answer within about 15 s against one at 60 s; and when the collapse comes. NPCs lost, the split's players dead, deaths at the main fight | S18; J7 |
 | 5 | The collapser killed on his way | **His.** A split that kills the player coming to collapse before he joins: how often, and what it gains | key (his ask to measure it) |
 | 7 | Set 2's hypotheses | The minute after a first death at the main fight: what he does by who died, whether he falls back and what he says it gains, a flag in hand when down | his marks on set 2, when saved (R-1047) |
@@ -120,6 +120,7 @@ second at which a save became open.
 - His note on two knights killed with 19 s to the base res against H34 (almost nothing reached under 30 s).
 - O1 (a lone player dies) against H38b (the death that starts a fall is on a lone player half as often).
 - F29 (boosts are the scoreboard) against H38 (the flag alone loses almost no level game; that share is under-read).
+- O3 (players who drift from their monks are the easiest kills; Claude's line) against H47: true by the second, not as a team's habit while level.
 
 ## 8. Still open with him (asked when the test that needs each is next)
 Three readings of his marks on set 1; whose a kill is when a decision set the terms; what a lone player

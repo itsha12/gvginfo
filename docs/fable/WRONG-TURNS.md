@@ -22,6 +22,7 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 14 | 5 Dec 2026 | 'The 8 monk's flag gets in about 14 points less often' (H1) | a definition fault | A pickup made with the stand already ours was counted as a run that failed. He named the cause. A flag result says first whether a cap was there to be made |
 | 15 | 5 Dec 2026 | 'gvg.report's energy reads too high under denial' (the energy check), and H6's denial cut | a units fault in a builder's script | An engine function's units were assumed (seconds against tenths) in three scripts. A script that borrows an engine reading checks one case by hand against the raw record before its figure is used |
 | 16 | 5 Dec 2026 | H44's 'damage dealers free' as a test of his K12 | a fair question that came back empty | Who was hit marks who was in the fight; who was kept free is not in the data. Asked again on time hindered while in range (H48) |
+| 17 | 5 Dec 2026 | 'Out of his monks' reach' as a team's carelessness (H47's first state) | a fair question that came back the other way | The state took in every player at the edge of cast range, a warrior on their backline with a caster drifting off. A state meant as a fault is counted by job and by the other team's reach before it is tested as a habit |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a

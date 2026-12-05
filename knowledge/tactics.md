@@ -600,6 +600,9 @@ against general principles rather than past games. Match-by-match evidence lives
   that they cannot keep players alive even without a spike; that leads to wipes and losses.
 - `K20` **Denning:** Teams kill what they can see they can kill. The other side of it: a team should make the
   executions and decisions that do not leave its players as easy kill targets.
+- `K21` **Claude:** A player on -16% death penalty or worse dies about 1.75 times as often wherever he stands, 3.2
+  times with two of their damage dealers in reach of him and 4.7 times when he is the nearest player to them; teams
+  that leave such a player in reach lose about 0.2 more players a minute while the game is level. [hypotheses-10]
 
 ## 7. Late game and 28:00
 - `L1` **Denning:** Builds differ in how easily they get Lord damage late. A balanced build (2 frontline, a ranger, 2
@@ -739,8 +742,8 @@ against general principles rather than past games. Match-by-match evidence lives
   [OG v cope U]
 - `O4` **Nick:** Against a mobile WoC spike that Returns onto its own outside archers, kill those archers first: they
   make every split or push into its base dangerous. [xxx v Men]
-- `O3` **Claude:** Players who drift away from their monks are the easiest kills; a mobile killer (e.g. a Mo/A WoC
-  with speed) punishes this best. [OG v chic]
+- `O3` **Claude:** Players who drift away from their monks are the easiest kills; a mobile killer (e.g. a Mo/A WoC  with speed) punishes this best. By the second this holds (three times the deaths), but teams whose players are more
+  often out of their monks' reach do not die more while the game is level. [hypotheses-10] [OG v chic]
 
 ## 12. Weapon sets
 - Energy hiding (Guild Wars Wiki: Energy hiding, Weapon swap): swapping to a low energy set lowers the available
