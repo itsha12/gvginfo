@@ -76,6 +76,8 @@ Common rules as in `hypotheses-1.md`:
   table was run again on the mended second; its gap for a backline monk down 45 to 90 s moves from +5.0 to +3.7 points, over 90 s
   from +8.7 to +7.3. H12's second run counts from the death, not from standing, so it is unchanged. The usual-deaths yardstick
   counts deaths, not stand-ups, so it is not affected.
+- *A backline monk's death, cut cumulative by time down (over 30, 60, 90 s) on 5 December: holds past 60 s on price, and from 30 s
+  on the team's further deaths (`hypotheses-5.md`).*
 
 **Two more held moments (asked by Fable Analysis 15).** H29, H31 and H33 were run again, also holding alike:
 - a kill attempt on our team in the 10 s before (`execution.attempts`);

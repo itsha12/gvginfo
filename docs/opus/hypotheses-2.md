@@ -272,6 +272,8 @@ What the figures show:
 
 ## H9. Holding the stand and up on players, their runner setting off: push him, stay, or run our own
 
+*Re-cut by snare on 5 December: too few as cut (`hypotheses-5.md`).*
+
 **The hypothesis.** Holding the stand and up on players as their runner sets off, the main group should go out to stop him, so
 that we need not run. If that fails, there is time, because the stand is ours.
 

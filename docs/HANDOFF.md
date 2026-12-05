@@ -8,13 +8,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **NEW, 5 December (Fable Analysis 16): an engine-only round, the first readings from his hypotheses.** No
-  sentences, no report work, no wording (his word: those wait until the engine is built better). At seven tested spots
-  the engine stores on records it already keeps: the spot, the team's choice, what came of it, and which tested line
-  applies with its size (the answer to a split; up from kills at the stand; a death at the main fight and the res; a
-  heavier death penalty in reach; our flag in with theirs on its way; a pushed runner; a numbers edge with their monks
-  low). Reading lane, one chat, on a branch, one full run on GitHub at his word. Asked: yes or no to the round; yes or
-  no to two builders for the re-cuts from his eleven points (they run beside it). Spec: `fa16-spec-first-readings.md`.
+- **5 December: the engine-only round is approved and running** (branch `round-first-readings`, eight readings from
+  his tested hypotheses, engine measurements only; no sentences or report work until he says). His word is given (5 December)
+  for the full run on GitHub (trial, then Train batch, no new matches taken in) once all eight readings pass their
+  checks; a failed check or trial comes back to him. **Set 2 of the situations** is live at
+  `#/situations/set-2`, waiting for his marks. The test queue is `docs/fable/TEST-QUEUE.md`.
+- **NEW, 5 December (Fable Analysis 17, from H40): one hypothesis to confirm.** "A fast spike kills whatever their
+  monks' energy; pressure kills when both their backline monks are low, and that kill is the one followed by a second
+  death." Is that how he sees it, and what energy is low for a backline monk in a fight (under a third? a quarter?)
+  It becomes H43, tested in bands fixed on his answer.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -35,13 +37,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   R-1037); Fable Analysis 12's plan changes (R-1041); a tilted game judged in points (R-1042); execution as deaths
   against the usual (R-1043).
 - **Answered 5 December: R-1044 to R-1048** (energy with his single high set; gains and costs ticked; usual deaths
-  for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested).
+  for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested). R-1049: the price
+  is next fitted once, not now, after the next engine round with the next matches, at his word.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1048, SO THE NEXT RULING IS R-1049)
+## State (2026-12-04; rulings to R-1049, SO THE NEXT RULING IS R-1050)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving

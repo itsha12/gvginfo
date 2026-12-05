@@ -695,6 +695,12 @@ against general principles rather than past games. Match-by-match evidence lives
   data will tell. [Men v HC C]
 - `M19` **Denning:** A monk alone is vulnerable because it has no other monk to support it (OG comms: "solo monk, go on
   the monk"). [ohno v One] [OG v Dz]
+- `M20` **Claude, confirmed by Denning:** Aegis is an answer to a spike, not a pre-prot; Spirit Bond is the best
+  pre-prot; Shield Guardian is worth most against attack-skill spikes and nothing against spell spikes; Protective
+  Spirit already up does not stop a kill attempt. [h35-2]
+- `M21` **Denning:** A prot monk is generally harder to res than another player, because no Aegis covers the res.
+- `M22` **Claude, confirmed by Denning:** Defending a lone attacker with the 8 monk saves the pit NPCs as well as
+  another player does, and at the main fight costs a few more deaths for more kills. [hypotheses-5]
 
 ## 10. Interrupts and shutdown (micro)
 - `I1` **Denning:** An interrupt can be critical, e.g. an interrupt on Healing Burst that leads to a wipe.
@@ -743,6 +749,7 @@ against general principles rather than past games. Match-by-match evidence lives
   one (a needless cap, chasing, a collapse that kills nothing) is how a slow build loses. **Inaccuracies** are small
   errors that add up to a blunder (his chess comparison), e.g. a monk not watching a split, a ritualist caught off
   shield set by Coward, a sleepy 8 monk.
+- **Denning:** **sg** means Shield Guardian; **sh** means Shielding Hands.
 - Auto-transcripts garble terms: "X-way" and "axes" mean hex way and hexes; "Ellie" or "LE" means elementalist.
 
 ## 14. Situations: what is the best play here?

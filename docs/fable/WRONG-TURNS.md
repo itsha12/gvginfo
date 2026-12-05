@@ -1,0 +1,23 @@
+# Wrong turns (Fable Analysis; one line each, read at each round's start)
+
+When anything is withdrawn it gets a line here: what it was, whether it was a
+fair question that came back empty or a need of Denning's not delivered, and for the second which check
+missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he sees, and when").
+
+| # | date | what was withdrawn | kind | the check that missed it, and the rule now |
+|---|---|---|---|---|
+| 1 | 5 Dec 2026 | "Falling back costs deaths" (first reading of H7's last run and H19) | a reading stated too early | Read before the re-cut on wipes and at 180 s. A verdict on a fall back is given only after the longer window and with wipes apart |
+| 2 | 5 Dec 2026 | "A bad day is long slides, and the slide is the unit for the execution was lacking" (H37) | a reading stated too early | The check of what would show if nothing were there came after the headline (H37b). The unit stays the kill attempt and the death |
+| 3 | 5 Dec 2026 | A "main fight right now" line on set 2's blind situations | a need not delivered | Not read on real cases before it was asked for: it said "even" for four against eight. No engine reading of who is winning goes on a blind situation |
+| 4 | 5 Dec 2026 | H38's first count of falls (82 of 366 were the match ending) | a definition fault | The spec did not say what happens at the match's end. Any test on "under X for N seconds" says so |
+| 5 | 5 Dec 2026 | H38b's first spec (a price of 40 to 60 required of a death that by definition comes after the price left 40) | a definition fault | A spec's conditions are checked against its own definition before it goes to a builder |
+| 6 | 5 Dec 2026 | Coverage "as specified" (any decision told while a spot was live counted as spoken to) | a definition fault | Coverage counts a decision only for a hypothesis of its own kind |
+| 7 | 5 Dec 2026 | "The report says so" in the round's question to Denning; before it, report wording put to him three times | a need of his not delivered | R-1046 was filed and still missed: proposals were checked against rulings, not against his repeated words. Every proposal, option and round is now said as what the engine measures and stores; no Sentences or Report lane work is proposed until he opens it |
+| 8 | 5 Dec 2026 | A question to him on storing facts on the up-from-kills event (R-557, R-957) | a question that was not his | With no card and no line it was a technical choice (R-899). A question goes to him only if a GvG answer changes what is built |
+| 9 | 5 Dec 2026 | Job 2's spec called Aegis the party-wide prot; in the game as it is (PvP version) Aegis is on one player and Shield Guardian is the party's | a fact taken from memory | The builder caught it in the skill data. A skill named in a spec is looked up in `data/skills.json` before the spec goes out |
+| 10 | 5 Dec 2026 | A warning that resign deaths inflate the death counts (the usual-deaths yardstick, H36), sent before the count: the engine already cuts them | a reading stated too early | Say "not known whether" until the count is in |
+
+## What keeps missing
+Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a
+spec now carries a line "at the match's end" and "checked against its own definition". Two are readings
+given before the nothing-there check (1, 2): a digest waits for it.

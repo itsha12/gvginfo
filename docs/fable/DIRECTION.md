@@ -28,7 +28,7 @@ Five are put to him as blind situations instead: a Lord attacked with no play ho
 teams in each other's bases (One v Team 22:20, Book v hook 22:25); when to send the first runner; no flag sent while
 their boosts land; a held team's flag. Two wait for the report's final form: how a Lord killed before 21:00 is told,
 and the flag told in five states. One stays owed: the price does not see a Lord about to die, put to him again at the
-next fit or when a Lord hypothesis needs a price. Nothing on the flag or the Lord push is built meanwhile. Whether a
+next fit or when a Lord hypothesis needs a price. Nothing on the flag or the Lord push is built meanwhile, but for one stored fact: at each capture of theirs with no run of ours out, the seconds to our next run and what followed (H31, his word of 5 December; no decision, no card). Whether a
 call was the better one is found by the hypotheses (R-1038, below).
 
 ## How he wants the work run (5 December)
@@ -51,9 +51,9 @@ call was the better one is found by the hypotheses (R-1038, below).
   the fight held alike and a check of what would show if nothing were there. The price then says what the result is
   worth in the spot. Win chance is read second, never first: it is the noisiest thing that can be measured.
 - **What the price can do with a result.** It sizes a death by the seconds to the base res (about 4, 6 and 9 points in
-  a close game) and by the players left, and it is fair afterwards whoever died. A backline monk down over
-  90 s costs about 7 points more than another player down as long (21 deaths); at 45 to 90 s about 4 points, not
-  told from chance; a monk lost with no res ready is the one place it looks too kind.
+  a close game) and by the players left, and it is fair afterwards whoever died. A backline monk down over 60 s costs about 5 points more than another
+  player down as long (72 deaths), over 90 s about 7 (21); past 30 s the price shows nothing more, but his team loses
+  about half a player more in the next 90 s; a monk lost with no res ready is the one place it looks too kind.
 - **Three kinds of answer, all results.** A hypothesis holds; it shows no difference; or there are too few cases to
   say. The third is not a failure and is said as it is.
 - **A prediction and a weighing (R-1045).** "Which choice leads to more kills, or the flag in" is a prediction,
@@ -73,13 +73,20 @@ call was the better one is found by the hypotheses (R-1038, below).
 - **His earlier marks.** The 67 flag card marks were made with the engine's reading on the card and carry no reasons.
   They are not used as a test of a call again.
 - **Read so far.** `docs/opus/hypotheses-1.md`: a spike on a player at -16 to -30% kills 11 points more often
-  than on one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With two or
+  than on one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With a kill attempt told by the damage itself the death penalty effect is larger (10, 14
+  and 24 points on spikes of 400 or more; `hypotheses-6.md`). A side kills when its own ratio of damage dealers to
+  backline monks is met (R-457), at the main fight (holds: about 0.18 more kills in 20 s with numbers and the fight
+  held) and when their monks are drawn to our split (holds); at the split itself it leans. A res cast finishes 27
+  points more often with an Aegis on the player resing (holds), but one lands on a tenth of res casts, so a res on
+  the monk who carries it is not shown to fail more often (41 against 43%); a res on a backline monk finishes 4 to 6
+  points less often than on another player; each ready interrupt of theirs in reach takes about 10 to 20 points off. With two or
   more of their damage dealers dead, staying or running on the 8 monk gives about one more kill in 90 s than
   running on a damage dealer; the 8 monk's flag gets in about 14 points less often (holds on kills). Running a
   flag while two or more are away on an unanswered split: no difference. Capping first as eight against seven
   with one back: too few.
   `docs/opus/hypotheses-2.md`: a numbers edge gives more kills when their monks are low on energy (holds);
-  whether the edge lasts cannot be read as asked. Up a player because their runner is away, keeping everyone
+  whether the edge lasts cannot be read as asked. A team down on numbers for long is not shown to run lower on monk energy for that
+  alone (under 2 of 62 with the fight held alike); the team up's monks recover a little (`hypotheses-5.md`). Up a player because their runner is away, keeping everyone
   gains a little in kills and costs our flag (leans). A main group down by its own split does not die if it
   stays (his prediction not shown); a chosen fall back gains no flag and leans to a cost in deaths. A split
   that has hit nothing, called back and a flag run: too few (8 cases); left out it takes almost nothing more.
@@ -99,7 +106,9 @@ call was the better one is found by the hypotheses (R-1038, below).
   and their boost lands. Their split on our NPCs as their runner leaves: keeping our runner home saves no NPCs. Up from
   kills at the stand, his line holds: with their base res under 30 s off, pushing in reaches almost none of
   their NPCs before the res (0.19 a push); from 30 s up about three quarters of an NPC more, over 60 s about
-  one and a half; it costs our own flag (in 25 points less often). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk
+  one and a half; it costs our own flag (in 25 points less often). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk holding a lone
+  attacker saves the NPCs as well as another player and costs the main fight a fifth of a player for about 0.6 more
+  kills (a trade, leans); the 8 monk
   alone against three, too few for the net. In their base at their base res, and waiting for raised players:
   too few, for good (teams nearly always stay; 9 waits).
 - **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost are
@@ -107,7 +116,11 @@ call was the better one is found by the hypotheses (R-1038, below).
   team on those terms usually takes (the usual-deaths yardstick; sound as a count). Missed saves are sized (an
   interrupt not landed about 8 points of one kill attempt, a prot not landed by 2 s after the hit about 10, a heal
   about 5; against the fastest quarter of kills only the interrupt helps) and are closed as the reason for a gap:
-  every team misses at about the same rate, and about ten more misses make one more death. A day far over usual
+  every team misses at about the same rate, and about ten more misses make one more death. The prot's cost is by which prot: an Aegis landed by 2 s is worth about 14 points of a kill attempt,
+  Spirit Bond 12, Shield Guardian 8, Reversal of Fortune and Protective Spirit about 7; Aegis on the target
+  against Shield Guardian or Shielding Hands without it is about 4 points (his prediction, holds); Protective
+  Spirit already up changes nothing; and a heal, Infuse Health landed within 1 s about 9 points, within 2 s about 4
+  (`docs/opus/h35-2.md`). A day far over usual
   shows as more kill attempts faced, more kills inside a second and a backline already a monk short; monks in reach,
   casts stopped and the speed of a save are the same on good and bad days. Deaths far over usual are mostly taken
   after the game is gone (63% with the team under 25% to win, 32% in the last 90 s, 6 to 8% in the balance), and
@@ -123,7 +136,13 @@ call was the better one is found by the hypotheses (R-1038, below).
   main fight more often (56% against 46%) and on a player alone half as often, with the base res 60 s or more off in
   58% against 47%, somewhat more often on a player on death penalty; who died makes no difference. So the first
   readings from the hypotheses are of the fight (whom they spike, the raise by the res clock, the minute after a
-  first death) and of the answer to a split, not of who is put where. A call is judged also when the game is already
+  first death) and of the answer to a split, not of who is put where. How those deaths are got (H40, `docs/opus/h40-1.md`; kill attempts on a full team in
+  a level fight): by the damage landing together (three big hits inside half a second: 32% killed against 12%), by
+  the target (death penalty, out of his monks' reach, already hurt) and by a second attempt at once; no single
+  shutdown of a monk does it, and two monks shut down together is under 3% of attempts; a stripped prot adds nothing
+  of its own once those are held; the team that gets the first kill has made three times the attempts. The kills
+  that start a fall are more often pressure with both monks low on energy and are followed by a second death (a
+  pointer; H43). A call is judged also when the game is already
   tilted (R-1042).
 - **Coverage is counted after each batch (R-1041).** Of the decisions a stored report lists (about 40 a match, each
   team's counted apart), how many a hypothesis that holds speaks to. After the first five: about 2 in 25 moments.
@@ -146,7 +165,7 @@ call was the better one is found by the hypotheses (R-1038, below).
 - **Nothing interim (R-1023).** He uses no report until the project is complete. No stop-gap line and no "until it is
   built" wording. What will be built is built by the end; what will not gets a permanent answer agreed with him. Before
   writing "for now" anywhere, stop and name the permanent answer.
-- **The price is batch 18's win model, as it is.** No forward part, no narrow readings as inputs, no roll, no new fit.
+- **The price is batch 18's win model, as it is.** No forward part, no narrow readings as inputs, no roll, no new fit. The next fit is one, later (R-1049).
 - **It is read two ways.** Verdict windows read it as it stands. The ledger and the shown curve read the steady price
   (the middle value of the seven readings centred on each one), each swing shared out by cause from the model's parts.
 - **A better call is named only where one of his hypotheses has held on its direct result** (R-1038, with R-1008). No
@@ -243,9 +262,18 @@ call was the better one is found by the hypotheses (R-1038, below).
 - Readings the price lacks for his "depends on" (energy near the floor, a snarer's place, a flag truly returned,
   whether a res can be interrupted): none is built until a line in a report needs it.
 - The last minutes' view (R-975, R-977). The stale line in the learning report ("priced by the stand-in").
+- **For the next engine round, from the tests read on 5 December:** the prot by name and Infuse Health on every
+  kill attempt, with each one's measured worth (`h35-2.md`); what H40 finds; a team in their base at their base res,
+  stayed or stepped out, as a fact with no call named (H22); the 8 monk against another lone holder stays 'leans'
+  until the line-up cut.
+- **The next fit of the price (R-1049):** once, not now: after the next engine round and with the next
+  batch of matches, at his word; given as inputs what the engine by then reads (a res ready, a resign's mark, the
+  Lord push if built). After it, only what is read off the win chance is run again (the falls, a monk's death by
+  time down, the bands in the balance, coverage in swing points, the ledger).
 - **From the hypotheses, for the next fit of record,** each judged by the ruler: a monk lost with no res ready (a team
   then does about 3 points worse than the price says); a death with the base res 20 s or less away for a player who
-  comes back at the base (about 2 too kind); a second death of the same player (the price is slow on it).
+  comes back at the base (about 2 too kind); a second death of the same player (the price is slow on it); a boost that becomes certain before either Lord is
+  read (about 46 points in one step, 9 times in 1,007 matches; `docs/opus/price-steps-1.md`).
 - **Readings the hypotheses that hold will need:** at a spike, whether a lower-morale target stood in reach, and
   whether each target stood in reach of his own monks; at two or more of their damage dealers dead, who took the flag
   and when. Not specified. What a fight on given terms usually costs is specified (the yardstick, above).
