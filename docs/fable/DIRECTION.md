@@ -86,17 +86,20 @@ call was the better one is found by the hypotheses (R-1038, below).
   Going out to meet their runner while holding the stand stops his flag 23 points more often (holds) and
   changes nothing seen two minutes on. A player on a first death penalty dies again more often with his deaths
   so far held (holds); heavier death penalty, too few.
-  H18 to H34 (the notes of Fable Analysis 15; the pages `hypotheses-3.md` and `hypotheses-4.md` follow their
-  re-cuts): a lone attacker in the base is collapsed on with a snare and held one against one without (holds,
+  H18 to H34 (`hypotheses-3.md`; `hypotheses-4.md` to follow): a lone attacker in the base is collapsed on with a snare and held one against one without (holds,
   both halves). A pushed runner is helped by one or two (holds); three or more lose a helper for no more
-  flags. A dead damage dealer is raised in the fight when the base res is 40 s or more off (holds on kills;
-  re-cut). After our cap with their flag on its way, and after their cap, the kills claimed for staying or
-  waiting do not show (re-cut on deaths). Their boost 30 s off with no run of ours: staying in the fight gains
+  flags. A player who is not a backline monk is raised in the fight when the base res is more than 60 s off
+  (holds: about a fifth of a kill in the minute); 20 to 60 s off, no clear gain and no cost; a backline monk
+  raised shows nothing in the minute; nowhere does raising cost deaths. After our cap with their flag on its
+  way, run again (holds: staying, with the team's state held alike, loses a quarter of a player more in the
+  minute and the kills it is meant to buy do not show). After their cap, send within 15 s (holds: waiting
+  costs a quarter of a player in 90 s, 0.4 past 45 s, and buys no kills). Their boost 30 s off with no run of ours: staying in the fight gains
   for a team not losing; falling back is not shown to save anybody over three minutes and costs about one own
   NPC. The runner sent in the last 10 s that fits: his line holds on the cost, the kill gain too few; 10 s late
   and their boost lands. Their split on our NPCs as their runner leaves: keeping our runner home saves no NPCs. Up from
-  kills at the stand, pushing in takes about one NPC more and costs our own flag (his line on the last 30 s
-  before their res: re-cut). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk
+  kills at the stand, his line holds: with their base res under 30 s off, pushing in reaches almost none of
+  their NPCs before the res (0.19 a push); from 30 s up about three quarters of an NPC more, over 60 s about
+  one and a half; it costs our own flag (in 25 points less often). Who answers a split: nobody or the 8 monk alone loses more pit NPCs; the 8 monk
   alone against three, too few for the net. In their base at their base res, and waiting for raised players:
   too few, for good (teams nearly always stay; 9 waits).
 - **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost
