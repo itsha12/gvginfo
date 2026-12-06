@@ -22,15 +22,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
-- **His marking list (he marks later).** Round 1's five reports (R-938; reports 97e1917e): key moments, grades, "read
-  correctly", ignoring win figures. Step 12, base res: Men v Apes 3:28 (https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map).
-  Step 13b, what became of a death: hold v hook 11:03 to 12:00 (https://gvg.report/report/fe0bdc51-c534-5b26-ae81-159809f5b3b7#map).
-  Steps 4, 5 (escapes, target choice on a split): Men v RACK 18:53 (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map),
-  hdm v One 15:06 to 15:23 (https://gvg.report/report/2bd43b13-b0d7-5fe4-ab0c-32897209152f#map), BcS v hook 17:09
-  (https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map), with Reading's two questions: is a frontliner
-  the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
-  a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
-- **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
+- **Parked by him, 6 December: "I think all can be parked."** His marking list (round 1's five reports, R-938, built on
+  the old engine and price; the six moments of steps 4, 5, 12, 13a and 13b with Reading's two questions) and the last
+  minutes' view (R-975, R-977) and the team report's 13 points (R-982). Not reminded; the list with its links is HANDOFF at c57063be.
 - **Answered 5 December: R-1044 to R-1054** (search RULINGS). On the fit's list: `model.price_parts` needs a part for every pair.
 
 ## How to read this
