@@ -38,8 +38,8 @@ the situations is not marked yet.
 | J8, read 6 December (fa23-set3-read.md) | H33 with free to choose read: "waits" without a ready res holder in range taken out | fa23-jbatch-read.md Part 2 C | not started |
 | J9, read 6 December (fa23-set3-read.md) | His line on set 1, situation 10: up a player with their monks fresh, run or stay, on the flag lead at +120 and +240 s | fa23-jbatch-read.md Part 2 C | not started |
 | J10, read 6 December (fa23-set3-read.md) | The fight's rows again: 15 s window, returns from the res record, the split-out row step by step | C35 | not started |
-| Set 3 (our own split): the picker | ten drawn; 1, 5 and 8 drawn again under five page rules (fa23-set3-read.md Part 2 A) | the picker | redraw |
-| Set 3: the site page's form | set-3.json in set 2's form, questions a list of two or three, lines "split" and "their answer"; no content until Fable Analysis has read the three | an Opus site builder | not started |
+| Set 3 (our own split): the picker | ten drawn; 1, 5 and 8 drawn again under five page rules (fa23-set3-read.md Part 2 A) | the picker | ten ready (fa23-set3-ready.md); to the site builder |
+| Set 3: the site page's form | set-3.json in set 2's form, questions a list of two or three, lines "split" and "their answer"; no content until Fable Analysis has read the three | an Opus site builder | form built (set3-page, e284e2c8); content to fill in |
 | The third engine round | trial read, merges with no Train batch (fa23-trial-read.md) | co-ordinator | merged 0370cee4 |
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 
