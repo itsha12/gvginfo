@@ -515,6 +515,12 @@ def _role_skills(F, a, test):
 def _ready(F, a, sid, sd, t, hands=True): return F.ready(a, sid, sd, t, hands)       # the one reading: forensics.Forensics.ready
 
 
+def _far(d):
+    """A distance, with no position read as very far; a distance of 0 (one player on the other's track sample) is a distance (round 3's mending 1, ENGINE_NOTES 48:
+    `F.dist(...) or 1e9` read it as no position)."""
+    return 1e9 if d is None else d
+
+
 def attempts(E):
     """Every spike of both teams (`Forensics.spikes`: 400 or more on one player inside 3 s, or a burst that takes most of a hurt player's health, R-780: two
     thirds of it and 200 or more, `hurt` his health as it began) as a kill attempt, read to its own outcome (R-710): the package
@@ -538,7 +544,7 @@ def attempts(E):
             ld = EV._landing(win)
             first = ([x for x in win if x[3] >= 60] or win)[0][0]
             att = sorted({x[1] for x in win})
-            near = lambda a, u: (F.dist(a, tgt, u) or 1e9) <= CAST_R
+            near = lambda a, u: a != tgt and _far(F.dist(a, tgt, u)) <= CAST_R      # the target is not near himself (as it read before the mend of round 3, ENGINE_NOTES 48)
             # the package (R-708)
             strips = [r for r in E.R.get("strips", ()) if r["team"] == m.tag[tm] and r["target"] == m.roles[tgt] and first - ATT_BEFORE_S <= r["t"] <= end]
             srows = sorted([round(r["t"] - first, 1), tname(F, off[0]) if off else r["enchantment"], (r["skill"] or "").replace(" PvP", ""), bool(off and is_prot(F.sdata(off[0]))),
@@ -571,7 +577,7 @@ def attempts(E):
                 took, u = (c[3] - c[2] if c[3] is not None else None), c[2] + REACT_S
                 ready = [f"{F.name(f)} {F.sname(sid)}" for f in theirs for sid, sd in _role_skills(F, f, is_intr)
                          if can_stop(sd, sd_c) and took is not None and took + 1e-6 >= REACT_S + intr_time(sd)
-                         and (F.dist(f, c[0], u) or 1e9) <= intr_range(F, f, sd, u) and _ready(F, f, sid, sd, u) and not F.in_aftercast(f, u)
+                         and _far(F.dist(f, c[0], u)) <= intr_range(F, f, sd, u) and _ready(F, f, sid, sd, u) and not F.in_aftercast(f, u)
                          and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]      # out of energy by gvg.report's model: no chance (the match report: "sufficient energy")
                 tried = [r for r in E.ia if r[2] == c[0] and r[1] in theirs and c[2] - 0.5 <= r[0] <= (c[3] or c[2] + 1)]
                 at = round(c[2] - first, 1)          # when the spike skill's cast started, from the first big hit (X3 compares taken and missed over the same seconds)
@@ -594,7 +600,7 @@ def attempts(E):
                 if ready: missed.append({"kind": "strip", "side": "attack", "by": ready[:3], "prots": prots_up, "chance": True})
             if not pr_i:
                 ready = [f"{F.name(a)} {F.sname(sid)} on {F.name(h)}" for a in mine for sid, sd in _role_skills(F, a, lambda x: intr_kind(x) in ("spell", "any")) for h in monks
-                         if near(h, first) and (F.dist(a, h, first) or 1e9) <= intr_range(F, a, sd, first) and _ready(F, a, sid, sd, first)]
+                         if near(h, first) and _far(F.dist(a, h, first)) <= intr_range(F, a, sd, first) and _ready(F, a, sid, sd, first)]
                 if ready: missed.append({"kind": "pressure", "side": "attack", "by": ready[:3], "chance": True})
             # attack: a prot or heal for the target let through with an interrupt ready (R-850, the attack's fault by name; his four points, 2026-11-28: "Yes, I
             # agree with your four conditions"). The mirror of the defence's interrupt on a spike skill, read the same way: (1) a fault on a spike only (R-805
@@ -611,7 +617,7 @@ def attempts(E):
                 took, u = (c[3] - c[2] if c[3] is not None else None), c[2] + REACT_S
                 ready = [f"{F.name(a)} {F.sname(sid)}" for a in mine for sid, sd in _role_skills(F, a, is_intr)
                          if can_stop(sd, sd_c) and took is not None and took + 1e-6 >= REACT_S + intr_time(sd)
-                         and (F.dist(a, c[0], u) or 1e9) <= intr_range(F, a, sd, u) and _ready(F, a, sid, sd, u) and not F.in_aftercast(a, u)
+                         and _far(F.dist(a, c[0], u)) <= intr_range(F, a, sd, u) and _ready(F, a, sid, sd, u) and not F.in_aftercast(a, u)
                          and not (En.ok and (En.at(a, u) or {}).get("out") == "yes")]
                 tried = [r for r in E.ia if r[2] == c[0] and r[1] in mine and c[2] - 0.5 <= r[0] <= (c[3] or c[2] + 1)]
                 row = {"kind": "let through", "side": "attack", "skill": F.sname(c[1]), "monk": m.roles[c[0]], "caster": c[0], "at": round(c[2] - first, 1), "prot": bool(is_prot(sd_c)), "chance": True}
@@ -1880,7 +1886,7 @@ def tagged_parts(E, atts, prs, trig):
         r["into"] = {"blocks": sorted({n_ for n_, sd in up if block.search(sd.get("desc") or "")}), "immune": sorted({n_ for n_, sd in up if immune.search(sd.get("desc") or "")}),
                      "attacks": n_att, "spells": n_sp}
         mine = F.players(tm)
-        near = [a for a in mine if F.alive(a, t0) and (F.dist(a, tgt, t0) or 1e9) <= CAST_R]
+        near = [a for a in mine if F.alive(a, t0) and _far(F.dist(a, tgt, t0)) <= CAST_R]
         carried = [f"{role[a]} {tname(F, sid)}" for a in near for sid in (m.A[a].get("bar") or []) if sid and "Deep Wound" in (F.sdata(sid).get("causes") or [])]
         app = [s_ for s_, e_ in dw_fx.get(tgt, ()) if t0 - DW_LOOK_S <= s_ <= t1 and e_ >= t0 - .05]
         had = any(s_ <= t0 + CHANCE_S and e_ >= t0 for s_, e_ in dw_fx.get(tgt, ()))
@@ -2356,7 +2362,7 @@ def caught(E):
             row = next(((by, sk) for u, by, sk in irs.get(a, ()) if abs(u - c[3]) <= .3 and by in foes), None)
             if row is None: continue
             by, sk = row
-            ready = [sid for sid, sd in foes[by] if (sk is None or sid == sk) and can_stop(sd, sd_c) and (F.dist(by, a, t) or 1e9) <= intr_range(F, by, sd, t) and _ready(F, by, sid, sd, t)]
+            ready = [sid for sid, sd in foes[by] if (sk is None or sid == sk) and can_stop(sd, sd_c) and _far(F.dist(by, a, t)) <= intr_range(F, by, sd, t) and _ready(F, by, sid, sd, t)]
             if not ready: continue
             tm = m.team(a)
             out.append({"t": round(t, 1), "id": a, "tm": tm, "team": m.tag[tm], "who": m.roles[a], "skill": F.sname(c[1]), "monk": a in E.monk, "fault": False,
@@ -2735,7 +2741,7 @@ def also_ready(E, h, tgt, test, u, end, skip=()):
     from forensics import can_self
     from common import CAST_R
     F, out = E.F, []
-    if h != tgt and (F.dist(h, tgt, u) or 1e9) > CAST_R: return out
+    if h != tgt and _far(F.dist(h, tgt, u)) > CAST_R: return out
     dz = 2 if F.dazed_at(h, u) else 1
     for sid in (E.m.A[h].get("bar") or []):
         sd = F.sdata(sid) if sid else {}
@@ -2803,7 +2809,7 @@ def death_rulings(E, d, a, tm, td, r):
     d["faults"], d["short"] = kept, dropped
     mk = [h for h in F.players(tm) if h in E.monk and h != a and F.alive(h, d["first"])]
     d["in_reach"] = [m.roles[h] for h in mk if F.in_reach(h, a, d["first"], td)]
-    near = min(((F.dist(h, a, d["first"]) or 1e9, m.roles[h]) for h in mk), default=None)
+    near = min(((_far(F.dist(h, a, d["first"])), m.roles[h]) for h in mk), default=None)
     d["nearest"] = None if near is None or near[0] >= 1e9 else [near[1], int(round(near[0], -1))]
     nt = [x for x in d["no_chance"] if x.get("no_time")]
     d["too_fast"] = bool(d["spike"] and nt and all(x["no_time"]["why"] == "fast" for x in nt) and len(nt) == len(d["no_chance"])
@@ -3547,7 +3553,7 @@ def _free_to(E, h, tgt, sid, sd, u, end):
     from common import CAST_R
     F = E.F
     ty = sd.get("type") or ""
-    if h != tgt and (F.dist(h, tgt, u) or 1e9) > CAST_R: return False
+    if h != tgt and _far(F.dist(h, tgt, u)) > CAST_R: return False
     if u + cast_s(sd) * (2 if "Spell" in ty and F.dazed_at(h, u) else 1) > end + 1e-6: return False
     if not F.ready(h, sid, sd, u, hands=True) or F.in_aftercast(h, u): return False
     if ("Enchantment" in ty and F.barred(tgt, "enchant", u)) or F.barred(h, "skill", u) or ("Spell" in ty and h != tgt and F.barred(h, "ally spell", u)): return False
@@ -3643,7 +3649,7 @@ def _slow_rows(E, a, tm, t0, t1, row, ATT=None, kds=True, whats=("snare", "knock
         if what == "knockdown" and came: row(kd[0], "their good", "knockdown landed", skill=name, by=[F.name(by)], cost_s=cost)
         took, u = ce - cs, cs + REACT_S
         ready = [(f, F.name(f) + " " + F.sname(i)) for f in mates for i, sd_i in _role_skills(F, f, is_intr)
-                 if can_stop(sd_i, sd) and took + 1e-6 >= REACT_S + intr_time(sd_i) and (F.dist(f, by, u) or 1e9) <= intr_range(F, f, sd_i, u)
+                 if can_stop(sd_i, sd) and took + 1e-6 >= REACT_S + intr_time(sd_i) and _far(F.dist(f, by, u)) <= intr_range(F, f, sd_i, u)
                  and _ready(F, f, i, sd_i, u) and not F.in_aftercast(f, u) and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]
         tried = [r for r in E.ia if r[2] == by and r[1] in mates and cs - .5 <= r[0] <= ce and not r[3]]
         if not came or not (ready or tried): continue
@@ -3714,7 +3720,7 @@ def _slow_rows(E, a, tm, t0, t1, row, ATT=None, kds=True, whats=("snare", "knock
                         lo = max(start + REACT_S, k - _rule_val(sd, "Duration", rk) + cast_s(sd))      # cast no earlier than would still hold at the knockdown
                         u = lo
                         while u <= k - cast_s(sd) + 1e-6:
-                            reach = reach or (F.dist(h, a, u) or 1e9) <= CAST_R
+                            reach = reach or _far(F.dist(h, a, u)) <= CAST_R
                             u += .5
                         x = _first_free(E, h, a, [(sid, sd)], lo, k - cast_s(sd), k)
                         if x is not None and (best is None or x[0] < best[0]): best = x
@@ -4035,7 +4041,7 @@ def snare_chances(E, P):
         raise ValueError(f"round2_lists.json, group 7: {name!r} has a condition the reading does not know ({w!r})")
     def can(b, a, sid, sd, name, u, end):
         ty = sd.get("type") or ""
-        if not F.alive(a, u) or _snare_at(E, a, u) or (F.dist(b, a, u) or 1e9) > reach(b, sd, name, u) or not when_ok(name, b, a, u): return False
+        if not F.alive(a, u) or _snare_at(E, a, u) or _far(F.dist(b, a, u)) > reach(b, sd, name, u) or not when_ok(name, b, a, u): return False
         if "Attack" in ty or tag_of_name(name).get("area") == ["self"]:
             return F.ready(b, sid, sd, u, hands=True) and not F.in_aftercast(b, u) and not F.barred(b, "skill", u) and not (En.ok and (En.at(b, u) or {}).get("out") == "yes") \
                 and not ("Attack" in ty and F.has(b, "c", "blind", u))
@@ -4068,7 +4074,7 @@ def snare_chances(E, P):
                 if lo >= t1: continue
                 done[(b, a, sid, unit)] = t1
                 self_ = tag_of_name(name).get("area") == ["self"]
-                used = [u for u in F._use.get((b, sid), ()) if lo <= u <= t1 and b in holders_at(u) and (F.dist(b, a, u) or 1e9) <= FIGHT_CLOSE] if self_ else [c[2] for c in A_.get(a, ()) if c[0] == b and c[1] == sid and lo <= c[2] <= t1]
+                used = [u for u in F._use.get((b, sid), ()) if lo <= u <= t1 and b in holders_at(u) and _far(F.dist(b, a, u)) <= FIGHT_CLOSE] if self_ else [c[2] for c in A_.get(a, ()) if c[0] == b and c[1] == sid and lo <= c[2] <= t1]
                 other = [] if self_ else [u for u in F._use.get((b, sid), ()) if lo <= u <= t1 and not any(abs(u - v) < .05 for v in used)]
                 ch, uses, u = [], [], lo
                 while u <= t1 + 1e-6:
@@ -4171,7 +4177,7 @@ def runner_pushed(E, P=None):
         w = group_when(n, name)
         if w is None: return True
         if w == "enchanted": return any(f[4] == "e" and f[0] <= u <= f[1] for f in _fx(E).get(a, ()))
-        if w == "ally in earshot": return any(b != h and F.alive(b, u) and (F.dist(h, b, u) or 1e9) <= FIGHT_CLOSE for b in F.players(m.team(h)))
+        if w == "ally in earshot": return any(b != h and F.alive(b, u) and _far(F.dist(h, b, u)) <= FIGHT_CLOSE for b in F.players(m.team(h)))
         if w == "burning": return x is not None and F.has(x, "c", "burning", u)
         raise ValueError(f"round2_lists.json, group {n}: {name!r} has a condition the reading does not know ({w!r})")
     def first(test, lo, hi, step=.5):
@@ -4208,7 +4214,7 @@ def runner_pushed(E, P=None):
                     if name not in group(1) or tg is None: continue
                     area = set(tg.get("area") or ())
                     if h != a and not (area - {"self"}): continue                  # a team mate's stance is his own
-                    reach = (lambda u: True) if h == a else (lambda u, r_=(CAST_R if "target" in area else FIGHT_CLOSE): (F.dist(h, a, u) or 1e9) <= r_)
+                    reach = (lambda u: True) if h == a else (lambda u, r_=(CAST_R if "target" in area else FIGHT_CLOSE): _far(F.dist(h, a, u)) <= r_)
                     ok = lambda u: reach(u) and can(h, sid, sd, u) and when_ok(1, name, h, a, None, u)
                     missed = []
                     for w, s_, e_ in st:
