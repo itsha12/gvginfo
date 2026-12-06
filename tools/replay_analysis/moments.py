@@ -3665,6 +3665,8 @@ def match_records(rid):
     EXTRA[rid]["energy_pool"] = energy.pool_record(M, ATT_ + PRS_, DTH_)   # the second round, head 3 (R-1050): monk energy by the pool, beside the scale; on each attempt and death `energy_pool` (ENGINE_NOTES 47)
     import facts                                             # the second round's facts (Fable Analysis 19, R-1051): on each attempt and death `facts`; the match's own beside (ENGINE_NOTES 47)
     EXTRA[rid].update(facts.add(M, EX_, ATT_, DTH_, P, recs, PRS_))
+    import facts3                                            # the third round's facts (Fable Analysis 20, R-1056): `facts3` on each attempt, pressure record, backline monk's death and numbers play covering a fall to four; the match's own beside (ENGINE_NOTES 48)
+    EXTRA[rid]["facts3"] = facts3.add(M, EX_, ATT_, DTH_, P, PRS_)
     return recs
 
 

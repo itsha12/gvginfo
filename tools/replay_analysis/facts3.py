@@ -1,0 +1,571 @@
+"""The third engine round's facts (Fable Analysis 20's specification with Fable Analysis 22's amendments, R-1056; ENGINE_NOTES 48): facts only.
+
+Each fact stands on a record the engine already tells (the flag run, the held stretch of `jobs.pinned`, the fall to four or fewer alive, the split
+record of `Moments.attempts`, the death, the kill attempt), with every direct result where it is a spot (`tested.results`, R-1045) and the tested
+size beside it (`hyp`). No new kind of play, no play moves, no card, no wording, no better call named; nothing reads these facts until he says so
+(R-496), and nothing here is an input of the win model: the price does not move (R-1055). The definitions are the hypotheses kit's own scripts, so
+that the engine gives back each builder's pool; a builder's cut is stored as a flag beside the fact (`pool` names each condition, `in_pool` is all of
+them met), never as a cut. A fact that cannot be read is stored as not read with its reason, never as nought or blank (R-460).
+
+  head 1  held_runs(M)        H57 (kit c29_ex.py, c29.py h57): every held stretch (`jobs.pinned`, R-434) on the match's record, with the base res,
+                              their leaving and the next run; every flag run (`tested.flag_runs`) with held at the leave
+  head 2  four_or_fewer(M)    H58 (c29_ex.py, c29.py h58): every second a team falls to four or fewer alive from five or more
+  head 3  split_answer(M)     H56 (c29_ex.py, c29.py h56): every split record that reaches the other team's base or pit, from the defending side
+  head 4  monk_move(M, ...)   H53, H61 (c28_ex.py, c28.py timing, c31_stay.py): every backline monk's death, the group that was with him and its
+                              move home (`home_move`, one function of a group and a second)
+  head 5  standing(...), second_and_monks(...)   H40 with pressure (c32_ex.py, c32_h40.py): on every spike, burst and pressure record, a second
+                              attempt of any kind and a monk under his own kill attempt; each pressure record's standing
+
+Where it is kept: the match's record `facts3` (held, four_or_fewer, split_answer); `facts3` on each kill attempt, pressure record, backline monk's
+death (monk_move) and numbers play covering a fall to four. In code: add(M, EX, attempts, deaths, plays, pressure) runs every head in place and
+returns what goes on the match's record (moments.match_records)."""
+import collections
+from common import monk_kind
+
+BASEK = ("pit", "base", "front door", "back door")     # "in our base or pit": the doors count as base (C29's choice 1, as jobs.pinned reads it)
+SIDEK = BASEK + ("front footies", "back footies")       # "their side" for a follow: doors, footmen, base or pit (c29.py)
+
+
+def _ctx(M):
+    """What the three C29 heads read, once a match (c29_ex.py's per-match tables): alive and placed by the second, backline monks by bar (R-698),
+    every death with whether it was at the main fight (1, 3 or 5 s before, c28's rule) and where, every NPC death with footmen, the caps."""
+    if getattr(M, "_r3_ctx", None) is not None: return M._r3_ctx
+    from state import d
+    st, m, T, AL, P = M.st, M.m, M.T, M.AL, M.P
+    side = dict(st.side)
+    bm = {a: monk_kind(m, a) == "backline" for a in m.PL}
+    ok = lambda t: 0 <= t <= T
+    al = lambda a, t: ok(t) and t < len(AL[a]) and bool(AL[a][t])
+
+    def pl(a, t):
+        if not al(a, t) or not P[a][t]: return None
+        return M.place_at(a, t)
+
+    def ground(a, t, tm, kinds=BASEK):
+        p = pl(a, t)
+        return p is not None and p[1] == side.get(tm) and p[0] in kinds
+
+    def main_fight(t):
+        t = int(t) - int(t) % 2
+        if t < 0 or t > T: return None
+        mains = {tm: {a for a in M.main_team(tm, t) if AL[a][t]} for tm in st.teams}
+        if not all(mains.values()): return None
+        fs = [g for g in M.fights(t) if g["n"][1] and g["n"][2] and all(len(g["ids"][tm] & mains[tm]) * 2 >= len(mains[tm]) for tm in st.teams)]
+        return max(fs, key=lambda g: g["n"][1] + g["n"][2]) if fs else None
+
+    deaths = []
+    for tm in st.teams:
+        for a in st.players[tm]:
+            for td in st.death_times.get(a, ()):
+                inmf = False
+                for back in (0, 2, 4):
+                    g = main_fight(td - 1 - back)
+                    if g is not None and a in g["ids"][tm]: inmf = True; break
+                u = int(td) - 1
+                deaths.append({"t": round(td, 1), "tm": tm, "a": a, "inmf": inmf, "where": M.place_at(a, u) if u >= 0 and ok(u) and P[a][u] else None})
+    npcd = []
+    for x, td in st.npc_dead.items():
+        v = st.geo.npcs.get(x)
+        if not v: continue
+        npcd.append({"t": round(td, 1), "tm": v["team"], "kind": v["kind"], "pit": bool(v.get("pit"))})
+    for tm, L in M.foot_dead.items():
+        for td in L: npcd.append({"t": round(td, 1), "tm": tm, "kind": "footman", "pit": False})
+    caps = [(round(float(ct), 1), int(w)) for ct, w in st.caps]
+    C = {"side": side, "bm": bm, "ok": ok, "al": al, "pl": pl, "ground": ground, "deaths": deaths, "npcd": npcd, "caps": caps, "d": d,
+         "mstep": lambda tm, t: M._main_step(tm, t)[0] if ok(t) else None}
+    M._r3_ctx = C
+    return C
+
+
+def _ends(M):
+    """How the match ended for the H58 results (c29.py's ENDS, from c15's rows): (the team whose Lord died, the second, resigned or not), or None for
+    a 28:00 end or no Lord death. A resign is the engine's mark B (`facts.resign_mark`, round 2's head 9a), never a loss by play (his word)."""
+    import facts
+    st = M.st
+    rz = facts.resign_mark(M)
+    if rz["end_28"]: return None
+    L = [(v["died"], int(tm)) for tm, v in rz["lords"].items()]
+    if not L: return None
+    td, tm = min(L)
+    return (tm, td, rz["resigned"] == tm)
+
+
+def _won(M):
+    """{team: won} from the replay's own result (casting.py's reading; c29.py read data/matches), or {} where it does not say."""
+    win = (M.m.o["meta"].get("result") or {}).get("winning_team_id")
+    return {tm: tm == win for tm in M.st.teams} if win in (1, 2) else {}
+
+
+# ---- head 1: a held team's run (H57; c29_ex.py's pins, c29.py h57)
+HELD_AFTER_S = 4               # a run counts as begun while held up to 4 s after the stretch's end (c29.py, as jobs.pinned reads every 4 s)
+LEFT_STEPS = 3                 # their leaving: three 2-s readings in a row (6 s) with their main team above our doors on the ladder (c29.py)
+LEFT_WINDOW_S = 180            # read up to 180 s past the res (or the stretch's end, whichever is later; c29_ex.py's steps)
+RUN_LAST_S = 60                # C29 read runs with 60 s or more of the match left (c29.py: the 158 runs of 10,307 that leave later are flagged)
+H57 = {"id": "H57", "verdict": "holds, both parts", "words": "a team held in its base mostly waits for the other team to leave before it runs a flag, "
+       "and a runner sent through the team holding it in is likely to die",
+       "size": {"runner dead": "12% against 5% (+5.1 points with numbers and the minute held)", "flag in": "70% against 84% (-9.4 points)"},
+       "unit": "a run begun while held against every other run", "source": "c29-h56-h58.md H57 (kit c29.py h57)"}
+
+
+def held_runs(M, C=None):
+    """Head 1. {stretches: [...], runs: [...]}: every held stretch of `jobs.pinned` (R-434) with its base res, their leaving (the first 2-s reading
+    from the res from which the other team's main team stands above the held team's doors, step -2, for three readings running), the held team's
+    next run after the res and the seconds from their leaving to it, and the runs begun inside it; and every flag run of `tested.flag_runs` with
+    held at the leave (inside a stretch of its team or up to 4 s after its end), the seconds into the stretch and whether they had left by then."""
+    import jobs, tested
+    st, m, T, over = M.st, M.m, M.T, M.over
+    X = _ctx(M); al, mstep = X["al"], X["mstep"]
+    C = C or tested._Ctx(M)
+    runs = C.runs
+    pins = []
+    for tm, a0, b0 in jobs.pinned(M):
+        res = st.next_res(a0)
+        steps = {}
+        for t in range(a0, min(int(max(res, b0)) + LEFT_WINDOW_S + 2, T + 1), 2):
+            steps[t] = (mstep(3 - tm, t), sum(al(b, t) for b in st.players[tm]))
+        lv, ts = None, sorted(t for t in steps if t >= res)
+        for i, t in enumerate(ts):
+            w = [steps[u] for u in ts[i:i + LEFT_STEPS]]
+            if len(w) == LEFT_STEPS and all(s[0] is None or s[0] > -2 for s in w): lv = t; break
+        res_in = a0 <= res <= b0 + HELD_AFTER_S
+        x = {"tm": tm, "team": m.tag[tm], "foe": m.tag[3 - tm], "start": a0, "end": b0, "base_res": res, "res_inside": res_in,
+             "alive_before_res": steps[max((u for u in steps if u < res), default=min(steps))][1] if steps else None}
+        if lv is not None: x["they_left"] = lv; x["they_left_after_res_s"] = lv - res
+        else:
+            x["they_left"] = None
+            x["they_left_not_read"] = ("the match ended first" if not ts or ts[-1] + 2 * LEFT_STEPS > min(T, over) else
+                                       f"not within {LEFT_WINDOW_S} s of the res") if res < over else "the base res falls after the match's end"
+        nxt = min((r["leave"] for r in runs if r["tm"] == tm and r["leave"] >= res), default=None)
+        x["next_run"] = nxt
+        x["next_run_after_they_left_s"] = None if (lv is None or nxt is None) else nxt - lv
+        x["runs_inside"] = [{"leave": r["leave"], "runner": m.roles[r["runner"]], "end": r["end"],
+                             "how": r["how"] if r["how"] in ("captured", "returned") else "still out at the end",
+                             "runner_died": any(r["leave"] <= u <= (r["end"] if r["end"] is not None else over) + 1 for u in r["runner_deaths"])}
+                            for r in runs if r["tm"] == tm and a0 <= r["leave"] <= b0 + HELD_AFTER_S]
+        x["pool"] = {"base res inside the stretch": res_in, "120 s or more left after the res": res + 120 <= over}
+        x["in_pool"] = all(x["pool"].values())
+        x["results_from_res_120s"] = tested.results(C, tm, res, (60, 120)) if res < over else None
+        x["hyp"] = [dict(H57, case="the wait after the base res")]
+        pins.append(x)
+    out = []
+    for r in runs:
+        tm, t = r["tm"], r["leave"]
+        P = [p for p in pins if p["tm"] == tm and p["start"] <= t <= p["end"] + HELD_AFTER_S]
+        end = r["end"] if r["end"] is not None else over
+        x = {"tm": tm, "team": m.tag[tm], "leave": t, "runner": m.roles[r["runner"]], "how": r["how"], "held_at_leave": bool(P),
+             "runner_died": any(t <= u <= end + 1 for u in r["runner_deaths"]), "captured": r["how"] == "captured",
+             "pool": {"60 s or more of the match left": t < over - RUN_LAST_S}}
+        x["in_pool"] = all(x["pool"].values())
+        if P:
+            p = P[0]
+            x["stretch"] = [p["start"], p["end"]]; x["seconds_into_stretch"] = t - p["start"]
+            x["they_had_left"] = p["they_left"] is not None and p["they_left"] <= t
+            x["hyp"] = [dict(H57, case="a run through them")]
+        else: x["hyp"] = []
+        out.append(x)
+    return {"stretches": pins, "runs": out}
+
+
+# ---- head 2: four or fewer alive (H58; c29_ex.py's low, c29.py h58)
+LOW_N = 4                      # four or fewer alive, from five or more the second before
+LOW_SERIES_S = 150             # survivors' places read every second to the base res, at most 150 s (c29_ex.py)
+STAND_S = 15                   # where they stand: the next 15 s (c29.py)
+RES_NEAR_S = 20                # flag: the base res under 20 s off
+END_NEAR_S = 15                # flag: under 15 s to the end
+BACK_N = 7                     # a come back: seven or more alive again ...
+BACK_AFTER_RES_S = 120         # ... inside 120 s of the res, with no own death from the fall until then; the stricter one also none in the 60 s after the res
+RESULTS_S = 180                # the direct results over three minutes
+H58 = {"id": "H58", "verdict": "his two conditions hold; the choice is not made (6 of 671), closed as not testable",
+       "words": "with four or fewer alive it depends on the pit NPCs left and on where the other team is; with the other team already in the pit the "
+       "match is nearly lost wherever the survivors stand",
+       "size": {"the other team in our pit": "lost in three minutes 80 to 88%", "four or more pit NPCs": "12 to 23% come back",
+                "none or one pit NPC": "0 to 6% come back"}, "unit": "falls with the base res 20 s or more off", "source": "c29-h56-h58.md H58 (kit c29.py h58)"}
+STANDS = ("among own pit NPCs", "in own base, not the pit", "outside")
+
+
+def _stand(series):
+    tot = sum(a + b + e for _, a, b, e in series) or 1
+    pit = sum(a for _, a, _, _ in series) / tot; base = sum(b for _, _, b, _ in series) / tot
+    return STANDS[0] if pit > 0.5 else STANDS[1] if pit + base > 0.5 else STANDS[2]
+
+
+def four_or_fewer(M, plays=None, C=None):
+    """Head 2. Every second a team falls to four or fewer alive from five or more (before the match is over): the survivors, where the team stood as
+    it fell, where the survivors stand over the next 15 s and until the base res, own pit NPCs alive, the other team in our pit and base, the base
+    res, alive just before it (3 s before: the stored clock can land a second early, R-907), the come back and the stricter one, and the direct
+    results over three minutes (c29.py's own, and tested.results). The builder's three cuts are flags. No call (H58's choice is not made). Set also
+    on the numbers play of that team covering the second, if one does (`facts3["four_or_fewer"]`)."""
+    import tested
+    st, m, T, over = M.st, M.m, M.T, M.over
+    X = _ctx(M); al, pl, side, bm = X["al"], X["pl"], X["side"], X["bm"]
+    C = C or tested._Ctx(M)
+    end, won = _ends(M), _won(M)
+    out = []
+
+    def where(b, u, tm):
+        p = pl(b, u)
+        if p is None: return None
+        return "pit" if (p[1] == side.get(tm) and p[0] == "pit") else "base" if (p[1] == side.get(tm) and p[0] in BASEK) else "out"
+
+    for tm in st.teams:
+        n = [sum(al(b, t) for b in st.players[tm]) for t in range(T + 1)]
+        od = sorted(y["t"] for y in X["deaths"] if y["tm"] == tm and y["t"] < over)
+        for t in range(1, T + 1):
+            if not (n[t] <= LOW_N and n[t - 1] > LOW_N) or t >= over: continue
+            res = st.next_res(t)
+            surv = [b for b in st.players[tm] if al(b, t)]
+            series = []
+            for u in range(t, min(int(res), t + LOW_SERIES_S, T) + 1):
+                c = collections.Counter(where(b, u, tm) for b in st.players[tm])
+                series.append((u, c["pit"], c["base"], c["out"]))
+            foe = collections.Counter(where(b, t, tm) for b in st.players[3 - tm])
+            npc = sum(1 for x, v in st.geo.npcs.items() if v["team"] == tm and v.get("pit") and v["kind"] != "guild_lord" and st.npc_dead.get(x, 1e9) > t)
+            after = n[t: min(int(res) + 121, T) + 1]
+            _, a0, b0, e0 = series[0]
+            x = {"tm": tm, "team": m.tag[tm], "t": t, "alive": n[t], "alive_before": n[t - 1], "survivors": [m.roles[b] for b in surv],
+                 "survivor_backline_monks": sum(bm[b] for b in surv),
+                 "fell": "at home (own pit or base)" if a0 + b0 > e0 else "outside",
+                 "stand_15s": _stand(series[:STAND_S + 1]), "stand_to_res": _stand(series),
+                 "own_pit_npcs": npc, "own_pit_npcs_band": "none or one" if npc <= 1 else "two or three" if npc <= 3 else "four or more",
+                 "foe_in_our_pit": foe["pit"], "foe_in_our_base": foe["base"], "foe_already_in_our_pit": foe["pit"] > 0,
+                 "foe": "in our pit" if foe["pit"] else "in our base" if foe["base"] else "not yet there",
+                 "base_res": res, "res_in_s": round(res - t)}
+            ir = int(res - t)
+            lim = min(ir - 2, int(over - t))
+            wipe = any(v == 0 for v in after[1:lim])
+            lost_pre = end is not None and end[0] == tm and end[1] < res
+            x["wiped_before_res"] = wipe
+            x["match_lost_before_res"] = lost_pre
+            if lost_pre: x["alive_3s_before_res"] = 0
+            elif ir - 3 < len(after) and t + ir - 3 < over: x["alive_3s_before_res"] = after[ir - 3]
+            elif wipe: x["alive_3s_before_res"] = 0
+            else: x["alive_3s_before_res"] = None; x["alive_3s_before_res_not_read"] = "the match ends before the res"
+            lost_end = end is not None and end[0] == tm and end[1] <= res + BACK_AFTER_RES_S
+            if res + BACK_AFTER_RES_S <= over or lost_end:
+                back = False
+                for k in range(1, min(ir + BACK_AFTER_RES_S + 1, len(after))):
+                    u = t + k
+                    if u >= over: break
+                    if any(t < y <= u for y in od): break
+                    if after[k] >= BACK_N: back = True; break
+                x["come_back"] = back
+                x["come_back_none_dead_60s_after_res"] = bool(back and not any(res - 2 <= y <= res + 60 for y in od))
+            else: x["come_back"] = x["come_back_none_dead_60s_after_res"] = None; x["come_back_not_read"] = "fewer than 120 s left after the res"
+            if t + RESULTS_S <= over or (end and end[1] <= t + RESULTS_S):
+                x["pit_npcs_lost_180s"] = sum(1 for y in X["npcd"] if y["tm"] == tm and y["pit"] and y["kind"] != "guild_lord" and t <= y["t"] < t + RESULTS_S)
+                x["lord_lost_180s"] = any(y["tm"] == tm and y["kind"] == "guild_lord" and t <= y["t"] < t + RESULTS_S for y in X["npcd"])
+            else: x["results_180s_not_read"] = "fewer than 180 s left"
+            if end:
+                lost = end[0] == tm and t <= end[1] <= t + RESULTS_S
+                x["resigned_180s"] = bool(lost and end[2]); x["lost_by_play_180s"] = bool(lost and not end[2])
+            else: x["resigned_180s"] = x["lost_by_play_180s"] = False
+            x["match_won"] = won.get(tm)
+            if x["match_won"] is None: x["match_won_not_read"] = "the replay names no winner"
+            x["results"] = tested.results(C, tm, t, (60, 90, RESULTS_S))
+            x["pool"] = {"not a wipe at that second": n[t] > 0, "base res 20 s or more off": res - t >= RES_NEAR_S, "15 s or more to the end": t + END_NEAR_S <= over}
+            x["in_pool"] = all(x["pool"].values())
+            x["hyp"] = [dict(H58, case=f"other team {x['foe']}; own pit NPCs {x['own_pit_npcs_band']}")]
+            out.append(x)
+            if plays is not None:
+                p = next((p for p in plays if p["play"] == "numbers" and p["tm"] == tm and p["t0"] <= t <= (p.get("t1") if p.get("t1") is not None else over)), None)
+                x["on_numbers_play"] = p is not None
+                if p is not None: p.setdefault("facts3", {}).setdefault("four_or_fewer", []).append({k: v for k, v in x.items() if k != "on_numbers_play"})
+    return sorted(out, key=lambda x: (x["t"], x["tm"]))
+
+
+# ---- head 3: the answer to their split with no backline monk (H56; c29_ex.py's splits, c29.py h56)
+REACH = 1250                   # an answerer: one of ours within 1,250 of a split player standing on our ground ...
+ANSWER_S = (3, 30)             # ... for 3 s or more of the 30 s from the split's arrival (players already at home count)
+SIZE_S = 20                    # the split's size on our ground: its members standing there within 20 s of the first second two of them do
+QUIET_S = 10                   # the split left: none of it on our ground for 10 s in a row
+FOLLOW = (3, 60)               # followed: an answerer on their side (doors, footmen, base or pit) for 3 s within 60 s of the split leaving
+FOLLOW_READ_S = 90             # a follow is read only with 90 s left after the split leaves (c29.py)
+H56 = {"id": "H56", "verdict": "the NPCs part holds; no more of the split killed; the monk's own part too few (17)",
+       "words": "a split of theirs with no monk is met by as many or more of ours with a monk, who then follow it out",
+       "size": {"pit NPCs lost in three minutes": "0.45 fewer (footmen counted)", "followed": "42% against 26 to 31%"},
+       "unit": "as many or more with a monk against the other answers, held alike", "source": "c29-h56-h58.md H56 (kit c29.py h56)"}
+CLASSES = ("as many or more, with a monk", "as many or more, no monk", "fewer, with a monk", "fewer, no monk", "nobody", "our main team at home")
+
+
+def split_answer(M, C=None):
+    """Head 3. Every split record of `Moments.attempts` (not a lone "other", not left behind) that reaches the other team's base or pit (two of it on
+    that ground at once, from 10 s before its start to 10 s after its end), from the defending team's side: its size on our ground and a backline
+    monk on it (R-698), the answerers, our main team at home (step 2 or deeper), the answer's class, the split leaving, the follow, and the direct
+    results C29 read. The builder's cuts are flags."""
+    import tested
+    st, m, T, over = M.st, M.m, M.T, M.over
+    X = _ctx(M); al, ground, bm, mstep, d = X["al"], X["ground"], X["bm"], X["mstep"], X["d"]
+    P, side = M.P, X["side"]
+    C = C or tested._Ctx(M)
+    out = []
+    for x in M.attempts():
+        if x["kind"] != "split" or x.get("solo") == "other" or x.get("left_behind"): continue
+        ts, our = x["tm"], 3 - x["tm"]
+        mem = list(x["ids"])
+        t_arr = None
+        for t in range(max(int(x["t_in"]) - 10, 0), min(int(x["t1"]) + 10, T) + 1):
+            if sum(1 for a in mem if ground(a, t, our)) >= 2: t_arr = t; break
+        if t_arr is None: continue
+        inside = sorted({a for a in mem for t in range(t_arr, min(t_arr + SIZE_S, T) + 1) if ground(a, t, our)})
+        near = collections.defaultdict(list)
+        for t in range(t_arr, min(t_arr + ANSWER_S[1], T) + 1):
+            sp = [a for a in mem if ground(a, t, our)]
+            for b in st.players[our]:
+                if not al(b, t) or not P[b][t]: continue
+                if any(P[a][t] and d(P[a][t], P[b][t]) < REACH for a in sp): near[b].append(t)
+        leave, quiet = None, 0
+        for t in range(t_arr, min(T, t_arr + 600) + 1):
+            if any(ground(a, t, our) for a in mem): quiet = 0
+            else:
+                quiet += 1
+                if quiet >= QUIET_S: leave = t - QUIET_S + 1; break
+        size, t0 = len(inside), t_arr
+        ans = sorted(b for b, v in near.items() if len(v) >= ANSWER_S[0])
+        n, mk = len(ans), any(bm[b] for b in ans)
+        step = mstep(our, t0)
+        home = step is not None and step >= 2
+        cls = (CLASSES[5] if home else CLASSES[0] if n >= size and mk else CLASSES[1] if n >= size else CLASSES[2] if mk else CLASSES[3] if n else CLASSES[4])
+        r = {"tm": our, "team": m.tag[our], "split_team": m.tag[ts], "split": {"t_in": x["t_in"], "t_end": x["t1"], "members": [m.roles[a] for a in mem]},
+             "arrived": t0, "size_on_our_ground": size, "on_our_ground": [m.roles[a] for a in inside],
+             "backline_monk_on_split": any(bm[a] for a in mem), "answerers": [m.roles[b] for b in ans], "answerers_n": n, "monk_among_answerers": mk,
+             "our_main_step": step, "our_main_team_at_home": home, "answer": cls, "split_left": leave,
+             "alive": {"ours": sum(al(b, t0) for b in st.players[our]), "theirs": sum(al(b, t0) for b in st.players[ts])}}
+        mset, D, NP = set(mem), X["deaths"], X["npcd"]
+        for W in (90, 180):
+            if t0 + W > over: r[f"results_{W}s_not_read"] = f"fewer than {W} s left"; continue
+            dd = [y for y in D if t0 <= y["t"] < t0 + W and y["t"] < over]
+            r[f"split_dead_{W}s"] = sum(1 for y in dd if y["a"] in mset)
+            r[f"ours_dead_on_our_ground_{W}s"] = sum(1 for y in dd if y["tm"] == our and y["where"] and y["where"][1] == side[our] and y["where"][0] in SIDEK)
+            r[f"our_pit_npcs_lost_{W}s"] = sum(1 for y in NP if y["tm"] == our and y["pit"] and y["kind"] != "guild_lord" and t0 <= y["t"] < t0 + W)
+            r[f"our_npcs_lost_with_footmen_{W}s"] = sum(1 for y in NP if y["tm"] == our and y["kind"] != "guild_lord" and t0 <= y["t"] < t0 + W)
+            r[f"main_fight_ours_dead_{W}s"] = sum(1 for y in dd if y["tm"] == our and y["inmf"])
+            r[f"main_fight_theirs_dead_{W}s"] = sum(1 for y in dd if y["tm"] == ts and y["inmf"])
+            r[f"caps_ours_{W}s"] = sum(1 for c, w in X["caps"] if w == our and t0 <= c < t0 + W)
+            r[f"caps_theirs_{W}s"] = sum(1 for c, w in X["caps"] if w == ts and t0 <= c < t0 + W)
+        if leave is not None and leave + FOLLOW_READ_S <= over and n:
+            fol = []
+            for b in ans:
+                k = sum(1 for t in range(leave, min(leave + FOLLOW[1], T) + 1) if ground(b, t, ts, SIDEK))
+                if k >= FOLLOW[0]: fol.append(b)
+            r["followed"] = bool(fol); r["followers"] = [m.roles[b] for b in fol]
+            r["after_follow_their_npcs_90s"] = sum(1 for y in NP if y["tm"] == ts and y["kind"] != "guild_lord" and leave <= y["t"] < leave + FOLLOW_READ_S)
+            r["after_follow_followers_dead_90s"] = sum(1 for y in D if y["a"] in set(fol) and leave <= y["t"] < leave + FOLLOW_READ_S and y["t"] < over)
+        else:
+            r["followed"] = None
+            r["followed_not_read"] = ("nobody answered" if not n else "the split did not leave our ground" if leave is None else f"fewer than {FOLLOW_READ_S} s left after it left")
+        r["results"] = tested.results(C, our, t0, (90, 180))
+        r["pool"] = {"no backline monk on the split": not r["backline_monk_on_split"], "two to four on our ground": 2 <= size <= 4, "90 s or more left": t0 + 90 <= over}
+        r["in_pool"] = all(r["pool"].values())
+        r["hyp"] = [dict(H56, case=cls)]
+        out.append(r)
+    return out
+
+
+# ---- head 4: the move home after a backline monk dies away from home (H53, H61; c28_ex.py, c28.py timing; C31's stay table, c31_stay.py)
+HOME_HOLD_S = 3                # moving home: the group in its footmen, own base or own pit for 3 s running ...
+HOME_WITHIN_S = 60             # ... from a second within 60 s of the death
+HOME_PLACES = {"own pit": "base", "own base": "base", "footmen": "footmen"}     # Moments.where's places, and where the group arrived
+MOVE_BANDS = ((10, "inside 10 s"), (20, "10 to 20 s"), (40, "20 to 40 s"), (60, "40 to 60 s"))
+SKILL_RES_S = 15               # flag: not up again by a res skill inside 15 s (c28.py's pool)
+BACK_FAST = (60, 20)           # "monk back fast": up by a res skill inside 60 s, or the base res inside 20 s (Fable Analysis 22, amendment 1; C31)
+FOE_AT = (15, 30)              # the other team's main group's place at +15 s and +30 s (c31_stay.py)
+ON_OUR_SIDE = ("push side", "enemy half", "enemy base", "enemy pit")            # their place, read from their side: on our side of the stand
+IN_OUR_BASE = ("enemy base", "enemy pit")
+GROUP_PLACES = {"own pit": "own pit or base", "own base": "own pit or base", "footmen": "own footmen", "backside": "own backside or half",
+                "own half": "own backside or half", "stand": "the stand", "push side": "their side", "enemy half": "their side", "enemy base": "their side",
+                "enemy pit": "their side", "spread": "spread apart", "nobody": "nobody"}
+H61 = {"id": "H61", "verdict": "first half holds; H53 as worded not supported; the teams that stayed were held under the same push and had the monk back "
+       "sooner (30 stays, counts); the choice closed as too few",
+       "words": "a team that falls back after a backline monk dies away from home takes deaths quickly",
+       "size": {"own deaths in the first minute": "+0.64 (+0.90 on this pool)"}, "unit": "moved home inside 60 s against not", "note": "who could stay not yet counted; no call",
+       "source": "c28-h53-h55.md (kit c28.py timing); c31-h60b-h61b.md job 2 (c31_stay.py)"}
+
+
+def home_move(M, g0, tm, t0, td, hold=HOME_HOLD_S, lim=HOME_WITHIN_S):
+    """The move home of a group (c28.py's home_move, one function of a group and a second so a later round can put it on every move home): the
+    players `g0`, each second only those of it alive and not dead since `td`; the first second in (t0, t0 + lim] from which they stand in their
+    footmen, own base or own pit (Moments.where) for `hold` seconds running. (where: "footmen", "base", "group dead first" or "not inside 60 s"
+    or None where the match ends first; seconds from t0)."""
+    st, T = M.st, M.T
+
+    def place(u):
+        if u > T: return None
+        g = [b for b in g0 if M.AL[b][u] and not any(td < x <= u for x in st.death_times.get(b, ()))]
+        return M.where(g, u, tm) if g else "nobody"
+    for v in range(int(t0) + 1, int(t0) + lim + 1):
+        p = place(v)
+        if p is None: return None, None
+        if p == "nobody": return "group dead first", None
+        if p in HOME_PLACES and all(place(v + k) in HOME_PLACES for k in range(hold)): return HOME_PLACES[p], v - t0
+    return "not inside 60 s", None
+
+
+def _move_band(s): return next((b for lim, b in MOVE_BANDS if s < lim), MOVE_BANDS[-1][1])     # a move at exactly 60 s from a death on a whole second is the last band (c28.py tband)
+
+
+def monk_move(M, deaths=None, C=None):
+    """Head 4. Every death of a backline monk (R-698) before the match's end: the group that was with him (the main group a second before, less him,
+    each second only those of it alive and not dead since), where it stood a second before, the move home (`home_move`) with where it arrived and
+    the band, own deaths between his death and the move, the base res clock at the death, a ready res within 1,250 of the body (in reach, out of
+    reach, none), up again inside 60 s and how, the other team's main group at +15 and +30 s, "monk back fast", and the direct results C28 read at
+    60, 90 and 180 s (and tested.results). C28's pool conditions are flags. No call is stored; nothing says staying is better. Set also on the
+    death's record (`facts3["monk_move"]`) where `deaths` is given."""
+    import features, tested
+    from common import CAST_R
+    st, m, T, over = M.st, M.m, M.T, M.over
+    X = _ctx(M); bm, AL = X["bm"], M.AL
+    C = C or tested._Ctx(M)
+    D = X["deaths"]
+    corr = [(y["t"], y["tm"], tested._up(st, y["a"], y["t"], over)) for y in D if y["t"] < over]
+    alive_c = lambda tm, t: 8 - sum(1 for u, k, up in corr if k == tm and u <= t and (up is None or up > t))
+    casts = tested._res_casts(M)
+    foot = features.footmen(m)
+    npc = {tm: sorted(t for a, v in st.geo.npcs.items() if v["team"] == tm and v.get("pit") and v["kind"] != "guild_lord" for t in [st.npc_dead.get(a)] if t is not None) for tm in st.teams}
+    footd = {tm: sorted(t for _, t in foot.get(tm, []) if t is not None) for tm in st.teams}
+    caps = [(float(ct), int(w)) for ct, w in st.caps]
+    own_d = {tm: sorted(y["t"] for y in D if y["tm"] == tm and y["t"] < over) for tm in st.teams}
+    cnt = lambda ts, a, b: sum(1 for t in ts if a < t <= b)
+    mor = lambda tm, t: round(sum(st.morale(a, min(t, over)) for a in st.players[tm]), 1)
+
+    def main_place(tm, u):
+        if u < 0 or u > T: return None
+        g = [a for a in M.MAIN[tm][u] if AL[a][u]]
+        return M.where(g, u, tm)
+
+    def kit_results(tm, t0):
+        out, foe = {}, 3 - tm
+        for W in (60, 90, 180):
+            a, b = t0, min(t0 + W, over)
+            own_caps = [c for c in caps if a < c[0] <= b and c[1] == tm]
+            owner = lambda t: next((w for ct, w in reversed(caps) if ct < t), None)
+            out[f"{W} s"] = {"own_deaths": cnt(own_d[tm], a, b), "kills": cnt(own_d[foe], a, b), "our_flag_in": bool(own_caps),
+                             "their_flag_in": any(a < c[0] <= b and c[1] == foe for c in caps), "their_boost_stopped": any(owner(c[0]) == foe for c in own_caps),
+                             "their_flag_stopped": any(r["tm"] == foe and r["how"] == "returned" and r["end"] is not None and a < r["end"] <= b for r in C.runs),
+                             "their_npcs": cnt(npc[foe], a, b) + cnt(footd[foe], a, b), "our_npcs_lost": cnt(npc[tm], a, b) + cnt(footd[tm], a, b),
+                             "own_morale_moved": round(mor(tm, int(t0) + W) - mor(tm, int(t0)), 1), "their_morale_moved": round(mor(foe, int(t0) + W) - mor(foe, int(t0)), 1),
+                             "window_cut_at_the_end": t0 + W > over}
+        return out
+
+    out = []
+    for y in D:
+        a, td, tm = y["a"], y["t"], y["tm"]
+        if not bm[a] or td >= over: continue
+        ti = int(td)
+        res_at = float(st.next_res(td))
+        up = tested._up(st, a, td, over)
+        body = M.P[a][min(ti, T)] if ti <= T else None
+        ready = []
+        for b in st.players[tm]:
+            if b == a or not st.alive(b, td) or not features._res_ready(M.sb, b, td): continue
+            pb = M.P[b][min(ti, T)]
+            ready.append({"role": m.roles[b], "dist": None if (pb is None or body is None) else round(X["d"](pb, body))})
+        g0 = [b for b in (M.MAIN[tm][ti - 1] if 0 < ti <= T + 1 else ()) if b != a and AL[b][max(ti - 1, 0)]]
+        p0 = M.where(g0, ti - 1, tm) if g0 and ti - 1 <= T else "nobody"
+        own_o = sum(1 for b in st.players[tm] if b != a and st.alive(b, td))
+        foe_m = [b for b in st.players[3 - tm] if bm[b]]
+        foe_ma = sum(1 for b in foe_m if st.alive(b, td))
+        to, s = home_move(M, g0, tm, td, td)
+        cs = [c for c in casts if c[2] == a and td < c[0] < res_at + 1 and m.team(c[1]) == tm]
+        skill = up is not None and up <= td + 60 and up < res_at - 1
+        x = {"tm": tm, "team": m.tag[tm], "t": round(td, 1), "monk": m.roles[a], "at_main_fight": y["inmf"],
+             "group": [m.roles[b] for b in g0], "group_place": p0, "group_place_kind": GROUP_PLACES.get(p0, p0),
+             "move_home": to, "move_home_s": None if s is None else round(s, 1)}
+        if td + HOME_WITHIN_S >= over: x["move_band"] = None; x["move_band_not_read"] = "fewer than 60 s left"
+        elif to is None: x["move_band"] = None; x["move_band_not_read"] = "the match ends first"
+        else: x["move_band"] = to if s is None else _move_band(s)
+        if s is not None: x["own_deaths_before_move"] = sum(1 for u in own_d[tm] if td < u <= td + s)      # up to the move's second with it (C28's before-move table)
+        x["own_deaths_first_60s"] = sum(1 for u in own_d[tm] if td < u <= td + 60)
+        x["base_res_in_s"] = round(res_at - td, 1)
+        x["base_res_band"] = "20 s or under" if res_at - td <= 20 else "21 to 60" if res_at - td <= 60 else "over 60"
+        x["ready_res"] = ("in reach" if any(q["dist"] is not None and q["dist"] <= CAST_R for q in ready) else "out of reach" if ready else "none")
+        x["ready_res_holders"] = ready
+        x["up"] = up
+        x["up_inside_60s"] = None if up is None or up > td + 60 else ("a res skill" if up < res_at - 1 else "the base res")
+        x["res_casts_on_him"] = [{"t": c[0], "by": m.roles[c[1]], "finished": c[4]} for c in cs]
+        x["monk_back_fast"] = bool(skill or res_at - td <= BACK_FAST[1])
+        for k in FOE_AT:
+            pf = main_place(3 - tm, ti + k)
+            if pf in (None, "nobody"): x[f"foe_{k}s"] = None; x[f"foe_{k}s_not_read"] = "their main group all dead" if pf == "nobody" else "past the match's end"
+            else: x[f"foe_{k}s"] = {"place": pf, "on_our_side": pf in ON_OUR_SIDE, "in_our_base_or_pit": pf in IN_OUR_BASE}
+        x["results_kit"] = kit_results(tm, td)
+        x["results"] = tested.results(C, tm, td, (60, 90, 180))
+        x["pool"] = {"at the main fight": y["inmf"], "seven others alive": own_o >= 7 and alive_c(tm, td) >= 7,
+                     "all their backline monks alive": bool(foe_m) and foe_ma == len(foe_m),
+                     "not up again by a res skill inside 15 s": not (up is not None and up <= td + SKILL_RES_S and up < res_at - 1),
+                     "the group not in its own base or pit": p0 not in ("own pit", "own base"), "the group not already at its own footmen": p0 != "footmen",
+                     "60 s of match left": td + HOME_WITHIN_S < over}
+        x["in_pool"] = all(x["pool"].values())
+        x["hyp"] = [dict(H61, case=x["move_band"] or "not read")]
+        out.append(x)
+        if deaths is not None:
+            e = next((e for e in deaths if e["id"] == a and abs(e["t"] - td) < 0.06), None)
+            x["on_death_record"] = e is not None
+            if e is not None: e.setdefault("facts3", {})["monk_move"] = {k: v for k, v in x.items() if k != "on_death_record"}
+    return out
+
+
+# ---- head 5: on every kill attempt, a monk under his own kill attempt and a second attempt of any kind (H40 with pressure; c32_ex.py, c32_h40.py)
+SECOND_S = 5                   # a second attempt: another attempt of any kind on the same defending team inside the 5 s before
+MONK_UNDER = (5, 2)            # a monk under his own kill attempt: attempts of any kind on him from 5 s before this one's start to 2 s after
+CREDIT_S = 0.3                 # a pressure death is a killed spike's when that spike ends within 0.3 s of it (execution.deaths' own rule)
+H40 = {"id": "H40 with pressure", "verdict": "a second attempt holds on pressure and in the wide pool; a monk under his own kill attempt holds on pressure "
+       "and on bursts in the wide pool", "words": "a kill attempt that comes while the defence is already answering another, or while a monk of theirs is "
+       "under his own, kills more often",
+       "size": {"a second attempt inside 5 s": "+7.9 points on pressure", "a monk under his own kill attempt": "+13.4 points on pressure, +18.3 on bursts (wide pool)"},
+       "unit": "kill share, held alike", "source": "c32-h40-all-kinds.md (kit c32_h40.py)"}
+
+
+def standing(attempts, pressure):
+    """In place on each pressure record (`facts3["standing"]`): "the spike going on" (it starts inside a spike's own reading, after_spike: no attempt
+    in any count), "its death a killed spike's" (its death the engine credits to a killed spike ending within 0.3 s), else "an attempt of its own"."""
+    for q in pressure or ():
+        if q.get("after_spike") is not None: s = "the spike going on"
+        elif q["killed"] and any(r["killed"] and r["tm"] == q["tm"] and r["id"] == q["id"] and abs(r["t"] + r["s"] - (q["t"] + q["s"])) <= CREDIT_S for r in attempts):
+            s = "its death a killed spike's"
+        else: s = "an attempt of its own"
+        q.setdefault("facts3", {})["standing"] = s
+
+
+def second_and_monks(M, attempts, pressure):
+    """In place on every spike, burst and pressure record (`facts3`): `second_any` (seconds since the last attempt of any kind on another player of the
+    same defending team, inside 5 s; None otherwise; round 2's spikes-and-bursts figure stays where it is), `monk_under_attempt` (each other backline
+    monk of the defending team, R-698, with the starts of attempts of any kind on him from 5 s before this one's start to 2 s after, and yes or no for
+    the team); on a spike or burst, whether the pressure record that continued it killed him, and when. Attempts of any kind are every spike and burst
+    and every pressure record that is not the spike going on (c32_ex.py's att_by). A pressure attempt is read at its own start (R-748), a spike or
+    burst at its start."""
+    st, m = M.st, M.m
+    monks = {tm: [a for a in st.players[tm] if monk_kind(m, a) == "backline"] for tm in st.teams}
+    att_by = collections.defaultdict(list)
+    for r in attempts: att_by[r["tm"]].append((r["t"], r["id"]))
+    for q in pressure or ():
+        if q.get("after_spike") is None: att_by[q["tm"]].append((q["t"], q["id"]))
+
+    def facts_at(tm, tgt, t0):
+        prev = [t0 - u for u, x in att_by[tm] if x != tgt and t0 - SECOND_S <= u < t0]
+        mk = {m.roles[h]: [round(u - t0, 1) for u, x in att_by[tm] if x == h and t0 - MONK_UNDER[0] <= u <= t0 + MONK_UNDER[1]] for h in monks[3 - tm] if h != tgt}
+        return {"second_any": round(min(prev), 1) if prev else None,
+                "monk_under_attempt": {"monks": mk, "any": any(bool(v) for v in mk.values())},
+                "hyp": [dict(H40, case=("a second attempt" if prev else "a first attempt") + (", a monk under his own" if any(mk.values()) else ""))]}
+    for r in attempts:
+        f = facts_at(r["tm"], r["id"], r["t"])
+        cont = [q for q in pressure or () if q.get("after_spike") is not None and q["tm"] == r["tm"] and q["id"] == r["id"] and abs(q["after_spike"] - r["t"]) < 0.05]
+        ck = [q for q in cont if q["killed"]]
+        f["continued_by_pressure"] = len(cont)
+        f["continuation_killed"] = bool(ck)
+        f["continuation_killed_at_s"] = round(ck[0]["t"] + ck[0]["s"] - r["t"], 1) if ck else None
+        r.setdefault("facts3", {}).update(f)
+    for q in pressure or ():
+        q.setdefault("facts3", {}).update(facts_at(q["tm"], q["id"], q["t"]))
+
+
+def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
+    """Every head of the round built so far, in place; returns what goes on the match's record."""
+    import tested
+    C = tested._Ctx(M)
+    out = {"held": held_runs(M, C), "four_or_fewer": four_or_fewer(M, plays, C), "split_answer": split_answer(M, C)}
+    mm = monk_move(M, deaths, C)
+    if deaths is not None: out["monk_move_not_on_a_death"] = [x for x in mm if not x["on_death_record"]]
+    if attempts is not None:
+        standing(attempts, pressure)
+        second_and_monks(M, attempts, pressure)
+    return out

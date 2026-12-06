@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-06 (Reading lane: the third round's facts, branch `engine-round-3`, merged)
+- `facts3.py` (Fable Analysis 20's specification, Fable Analysis 22's amendments; R-1056): H57 held run, H58 four or fewer, H56 the answer to their split, H53/H61 the move home after a backline monk dies (amendment 1), H40 with pressure; kept beside the plays, nothing reads them.
+- Each head gives back its kit pool on batch 18 row by row (differences each from a newer reading, ENGINE_NOTES 48); the 158 runs are the last minute's.
+- Mending 1 (`execution.py`, `_far`): moves Deep Wound carried on 2 attempts; mending 2 (`story.py`'s resign by mark B). Amendments 2 to 4 reported only.
+- Dev set, review score (323 Classic pass) and compare (only `facts3`) passed; trial 47612590887 passed.
+
 ## 2026-12-05 (Reading lane C12: the second round's facts, branch `engine-round-2`, merged)
 - `facts.py` (heads 4, 1a, 5, 6, 2, 7, 8, 9a, 9c, 1b) and `energy.py`'s pool (head 3), from Fable Analysis 19's specification: facts on attempts (pressure ones too), deaths, res casts, runs, stand losses, split and numbers plays and the match; nothing reads them (R-496); 9b stopped (it moves the price).
 - Head 1b: `data/build_kinds.json`, C33's rules and his final labels (R-1054's loosenings in), the same as C33's final rows on all 2,014 teams of batch 18.

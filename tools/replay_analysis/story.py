@@ -514,11 +514,11 @@ def _death_events(M):
     for (tm, tr), xs in base.items():
         out.append((tr, f"Base res: {m.tag[tm]}'s {_names(M, sorted(set(xs)))} come{_s(set(xs))} back"))
     resign = {}                                           # a resignation kills the whole side in one instant: say so, don't list it
-    for a, td in st.npc_dead.items():
+    import facts                                          # a resign is the engine's resign mark (round 2's mark B, `facts.resign_mark`: no damage on the Lord in
+    rz = facts.resign_mark(M)["resigned"]                 # the 5 s before his death, the 28:00 ends apart); the story's own rule read the deaths, which the record
+    for a, td in st.npc_dead.items():                     # does not hold at a resign (the third round, head 6; ENGINE_NOTES 48)
         v = st.geo.npcs.get(a)
-        if v and v.get("team") in m.tag and v["kind"] == "guild_lord":
-            up = [b for b in st.players[v["team"]] if M.AL[b][max(0, int(td) - 2)]]
-            if len(up) >= 2 and all(any(abs(x - td) <= 1.5 for x in st.death_times.get(b, [])) for b in up): resign[v["team"]] = td
+        if v and v.get("team") == rz and v["kind"] == "guild_lord": resign[rz] = td
     for tm, td in resign.items():
         out[:] = [(t, x) for t, x in out if not (abs(t - td) <= 1.5 and x.startswith(f"{m.tag[tm]} loses "))]
         out.append((td, f"{m.tag[tm]} resigns: {m.tag[3 - tm]} wins"))

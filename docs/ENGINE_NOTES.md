@@ -1844,3 +1844,115 @@ index pointing here. Read the section for a reading before changing it, and keep
   gone or new; 3,724 differ, in the key `facts` alone (1,273 numbers, 2,451 split). Every other part of the output is the same but
   the new keys: 5,428 records the same; `facts` and `energy_pool` on 2,978 attempts and 1,511 deaths; the pool beside the excuse
   (`pool`, `pool_carry`, `pool_out`) in 80 matches; the match's new keys in all 82. `tested_call` does not change.
+### 48. The third round's facts: from the tested hypotheses (Fable Analysis 20's specification with Fable Analysis 22's amendments, R-1056; `facts3.py`)
+- What it is. Facts only, as in 47: no play moves, no new kind of play, nothing reads them (R-496), no wording, and the price does not move
+  (no win-model input changes; no fit now, R-1055). Called once from `moments.match_records`, after `facts.add`: `facts3.add`. Each head
+  is the kit's own script (c29_ex.py and c29.py for heads 1 to 3, c28_ex.py, c28.py and c31_stay.py for head 4, c32_ex.py and
+  c32_h40.py for head 5), so that the engine gives back the builder's pool row by row; a builder's cut is a flag beside the fact
+  (`pool` names each condition, `in_pool` all met), never a cut; a fact that cannot be read says so with its reason (R-460). Each names
+  its hypothesis in `hyp`. Where kept: the match's record `facts3` (`held`, `four_or_fewer`, `split_answer`); `facts3` on each kill
+  attempt, pressure record, backline monk's death (`monk_move`) and numbers play covering a fall to four (`four_or_fewer`, a list).
+- Head 1, H57, a held team's run (`held_runs`): every held stretch of `jobs.pinned` (R-434, read every 4 s) with the base res, their
+  leaving (three 2 s readings in a row with their main team above our doors on the ladder, read from the res up to 180 s past the res or
+  the stretch's end; else `they_left_not_read` with the reason), the next run and its seconds from their leaving, the living before
+  the res, the runs inside it and the direct results from the res over 120 s; every flag run (`tested.flag_runs`) with held at the
+  leave, the runner's death and the capture, the stretch, the seconds into it and whether they had left. The 158 runs C29 did not
+  read are the runs that leave in the match's last 60 s (its cut): flagged (`pool`: 60 s or more left), so 10,307 runs less 158 give
+  C29's 10,149.
+- Head 2, H58, four or fewer alive (`four_or_fewer`): every second a team falls to four or fewer alive from five or more (`Moments.AL`),
+  where the survivors stand in the next 15 s (among own pit NPCs, in own base not the pit, outside) and up to the res, their pit NPCs
+  standing and its band, the other team's count, the base res and the seconds to it, wiped or the match lost before the res, the
+  living 3 s before the res, the come back (seven or more alive within 120 s of the res with no own death from the fall; the stricter
+  one also none in the 60 s after the res), pit NPCs and the Lord lost, a resign (mark B, `facts.resign_mark`) and the match lost by
+  play within 180 s, the match won (the replay's winner; `match_won_not_read` where it names none), the direct results.
+  Pool flags: not a wipe, the res 20 s off or more, 15 s or more to the end.
+- Head 3, H56, the answer to their split (`split_answer`), from the defending side: every split record of `Moments.attempts` that
+  reaches the other team's base or pit: its arrival, its size on our ground (members there within 20 s of the first second two are),
+  a backline monk on it (any member of the record), the answerers (ours within 1,250 of a split player on our ground for 3 s or more
+  of the 30 s from the arrival), our main team at home, C29's six classes, the split's leaving (none on our ground for 10 s), the
+  direct results at 90 and 180 s, and the follow (answerers on their side for 3 s within 60 s of the leaving; read only with 90 s
+  left, else `followed_not_read`). Pool flags: no backline monk on the split, two to four on our ground, 90 s or more left.
+- Head 4, H53 and H61, the move home after a backline monk dies away from home (`monk_move`, with Fable Analysis 22's amendment 1):
+  on every backline monk's death (R-698), the group that was with him, its place (C28's kinds), the move home by `home_move` (one
+  function of a group and a second: the group in its footmen, own base or own pit for 3 s running from a second within 60 s; "group
+  dead first" or "not inside 60 s"; none where the match ends first), its seconds and band, own deaths before the move (after the death,
+  up to and with the move's second: C28's table), the base res and its band, a res skill ready (in reach, out of reach, none), up again
+  and how, `monk_back_fast` (up by a res skill inside 60 s or by the base res inside 20 s), the other team's main group at +15 s and
+  +30 s (its place read from its side; on our side of the stand; in our base or pit) and C31's results at 60, 90 and 180 s. Pool flags
+  in C28's order: at the main fight, seven others alive (the track's and C4's corrected stand-up count), all their backline monks
+  alive, not up by a res skill inside 15 s, the group not at home, not already at its footmen, 60 s left.
+- Head 5, H40 with pressure (`standing`, `second_and_monks`): each pressure record's standing (the spike going on; its death a killed
+  spike's, a killed spike on him ending within 0.3 s; an attempt of its own); on every spike, burst and pressure record a second attempt
+  of any kind on the same team in the 5 s before (spikes, bursts, and pressure records not after a spike, credited ones too, as c32_ex.py
+  counts them) and each defending backline monk under his own attempt from 5 s before to 2 s after; on spikes and bursts whether a
+  pressure record continuing it killed and when. Amendment 2: round 2 stores the target's morale as a figure (`tested_dp.target_dp`,
+  with "boosted" above 0 apart from 0) on spikes and bursts only; pressure records carry none: noted, not added.
+- Tested (5 December, R-453, R-707) on batch 18's 1,007 counted matches against the kit's own rows. Head 1: 2,073 stretches and 10,149
+  runs the same field for field (193 runs through a held stretch in 159 matches: captured 135, returned 49, still out 9). Head 2: 1,505
+  falls, 1,119 in the pool, the same falls and C29's cross-table (home 459, 206, 6; outside 21, 99, 328); differences, each from a newer
+  reading: the resign and the loss by play within 180 s on 25 and 23 rows (mark B against C15's older mark), the match lost before the
+  res on 2 (6e97ceeb, 75a2d31d: Lord deaths C15 set apart as "undamaged near-misses"; their come back, Lord and pit NPC rows with them),
+  the match won on 1 (45dce220: both Lords died, the replay names no winner, stored as not read). Head 3: 2,282 splits reach the base,
+  607 in the pool, C29's classes 161, 17, 146, 75, 106, 102, every row the same; by size 431, 130, 46 (the specification's 444 for two
+  is a slip: the rows sum to 607 as 431). Head 4: 5,650 backline monk deaths, pool 483, timing 461; every field the same but own deaths
+  at 180 s on one row (c17ac69f at 960.5: the kit set a death at 1128.9 apart as an end death, `Moments.over` is 1129); the band table
+  (61, 69, 119, 53, 138, 21), footmen and base (18/43, 23/46, 27/92, 13/40), the before-move table and C31's 461 stay rows the same
+  but that row. Head 5: 28,828 pressure records (11,987 the spike going on, 1,133 a death credited to a spike, 15,708 of their own
+  with 3,899 kills, plus 343 continuations killed that no killed spike claims: 4,242); `c32_pool.json` (2,162 rows) and
+  `c32_pool_wide.json` (6,497) the same row for row; agents joined on role names (the kit's engine numbered them differently).
+- Head 3's two counts (no change made). (1) 877 split records have the 8 Monk as their only monk: in none is he carrying a flag at the
+  arrival, in 22 at some time in the record. (2) Of 3,875 split records, 1 is made wholly of answerers to their split in the 60 s
+  before and 2 are half or more (b57ab90a at 568, c9ab854e at 806), none of them among the 2,282 that reach the base. His example
+  (32882ec3 at 17:41) is no split record: hook's three there are players away from the main team, which the situation page reads.
+- Head 6, mending 2 (`story.py`): the match story's own resign rule is replaced by `facts.resign_mark` (mark B). Counted first on
+  batch 18: the story's rule and the mark agree on no match; the mark names 98 resigns the story called Lord kills (its rule never
+  fired on a real resign: the resigning team's last deaths are not in `st.death_times`, `Moments.over` cuts them), and the story named
+  9 "resigns" with damage on the Lord in the last 5 s (146 to 776: 30a7c2a8, 81c3fba6, 899b9032, 953160c4, a327ac56, ad5a505f,
+  cb4a420d, ddf077e9, eb6aae96). Mended: `story.py` is a report module (`cache.REPORT_LAYER`) read by the analyze, golden and
+  report tools alone; no play, card or price reads it (0a683b06 now reads "hold resigns", 30a7c2a8 a Lord kill).
+- Head 6, amendment 3 (count only, no change): the track's 'k' state where the engine reads it as knocked down, against the
+  knockdown list (a read is unlisted when no listed knockdown lies on that player from 3.5 s before to 0.5 s after, C32's rule).
+  nodes.py:111 (the deaths model's `knocked_down_now`, every living player every 5 s): 31,123 'k' reads, 3,569 unlisted; it is a
+  deaths-model input, so a change moves the price: the fit's list. phases.py:162 (capacities, not healers) 88,707 player-seconds,
+  11,366 unlisted; phases.py:174 (healers) 65,371, 6,375 unlisted; fights.py:165 (each death's live monks pressured by 'k' alone)
+  384 of 4,662 monks with a 'k', 143 unlisted; phases.capacities and fights.assess are read by `analyze.py` alone. C32's census on
+  backline monks' raw track: 27,498 runs, 21,558 listed, 5,940 not (C32: 27,483, 21,544, 5,939; the 15 runs' gap is the track's
+  edge on matches the kit's older engine read).
+- Head 6, amendment 4 (count only, no change): the pressure line as 225/480 of his maximum health (C32's `LINE=share`: only
+  `Forensics.danger`'s line replaced, `death_start` keeps its 225). On batch 18: 28,828 pressure records become 30,361; 13,826 the
+  same, 8,891 change their start, 2,404 only their end, 3,707 vanish, 5,418 appear (own kills 5,032 to 5,029). Of 16,876 deaths
+  (10,388 by a spike or burst, unchanged) 383 change their kind of attempt (231 kept in danger to not kept, 152 the other way) and
+  1,914 more keep their kind with another first second. Execution rows: 3 of the 44 rows in the three games of Model > Game review >
+  Execution are touched, all 3 among his 37 marked rows (51683de9 at 27:12, Men's Paragon; c19f13e3 at 4:35, NwAy's Stand Mes, and
+  9:43, NwAy's 8 Monk). No play reads pressure records; they are no win-model input, but the deaths' first second feeds the death
+  rows he marks: the fit's list.
+- Head 6, mending 1 (`execution.py`, `_far`): `F.dist(...) or 1e9` read a distance of 0 (one player on another's track sample) as no
+  position, very far, in 15 places. Counted first on batch 18 (each place numbered in file order): 23,910 zeros, 23,906 at place 1
+  (`attempts`' `near`, a monk within cast range of the target) in 935 matches and 4 at place 5 (`attempts`' attackers near the target,
+  for Deep Wound carried); none at the other 13. Every zero at place 1 is the target measured against himself (a sample of 15
+  matches: 298 zeros, all the target, none between two players): read as 0, the target would join his own list of monks near him
+  and the attempts' missed chances ("pressure" on a monk near him, the interrupts' "by") would change on 831 matches. That is no
+  distance mended but a change of what the list means, so the target is kept out of it as before (`a != tgt`, Claude's choice).
+  Mended: `_far` reads None as very far and 0 as 0 in all 15 places. On batch 18 this moves Deep Wound carried on 2 kill attempts
+  (10ee28cd, 7705f6af) and the same two fail rows, nothing else (checked on those and 8 other matches, the whole record compared);
+  no play, Classic row or win-model input moves.
+- Checked (6 December, R-453, R-494): the development set (82 matches) on this branch against main's engine (c8977b94).
+  `review.py score` with main's review key: 323 Classic rows pass, none fail, the score the same line for line. `compare.py`: 6,936
+  plays each side, none gone or new; 56 differ, in the key `facts3` alone (numbers plays covering a fall to four). The records, the
+  matches and the errors the same; the execution part (`flag_cost`) the same but the `facts3` keys. With the mend on (2d901626): the score the same, and
+  the whole output the same as without it (neither moved match is in the development set).
+- The trial (6 December, R-899): run 47612590887 on the branch at 19ab841d, trial = new readings, add_batch = no. Every gate holds
+  (the review key's 323 Classic rows pass; 15 truths hold, none fail); the plays differ from the last digest in 1,008 of 1,010
+  matches with the same count in each (the `facts3` keys), moments in none, the execution records in all 1,010 and every execution
+  measure in none; the digest is made again. Priced from batch 18's stored series (`winmodel_series_run47206431538`, 7,861 of 7,861
+  positions, nothing fitted); three report files differ from the branch's in the far digits of a fraction only. The families job's
+  coverage step stops on round 1's `tested_after_cap` (an entry with no time or team; the same in round 2's trial 47580328833): not
+  this round's, left to the lane that owns `tools/golden/coverage.py`. Fable Analysis reads it before any merge; no Train batch.
+- Decided by Claude this round (R-899; for him to overrule): the facts in a new module `facts3.py`, under a `facts3` key everywhere;
+  a pressure record whose death is credited to a spike still counts as an attempt for a second attempt and a monk under attempt
+  (c32_ex.py's own count); the match's winner read from the replay's meta (none named: not read); resigns by mark B in head 2 (C15's
+  older mark differs on 25 rows); own deaths before the move counted after the death up to and with the move's second (C28's table);
+  the other team's place at +15 and +30 s read from its own side (C31); the target kept out of his own "near" in mending 1;
+  amendment 4 counted with C32's patch (only `Forensics.danger`'s line).
+- For the fit's list (R-1055): amendment 3's `knocked_down_now` in the deaths model (3,569 unlisted 'k' reads), amendment 4's share
+  line (it moves death rows he marked), and 47's end-death cut.
