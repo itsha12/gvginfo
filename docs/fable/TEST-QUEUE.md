@@ -28,11 +28,12 @@ the situations is not marked yet.
 | The second engine round (Reading) | His yes, 5 December. Heads 2 to 9 and the kill attempt's counts are built now on a branch; the kind of build on every team is last, from C30's rules once he has confirmed them; no landing and no trial before it | `fa19-spec-engine-round-2.md` (notes folder); DIRECTION, "What waits" |
 | C30: his kinds of build | Read (`c30-build-kinds.md`): the line-up tells the kind; eight questions are with him. Second job: the twelve most played "balanced" line-ups with two links each, for him to label; "no kill attempt" renamed on its page | his words, 5 December; Fable Analysis 19 |
 | Set 3 (our own split): specification | waits on his answer to Fable Analysis 21's change 3 (the route's answer sealed first); two page rules added from situations 1 and 2 | Fable Analysis 20's next wake |
-| C31: going home in a level game with its cost (kinds and strength held, the short step apart from a retreat from the stand); H60 by the whole match on casting.py's record | follow-ups to c31b | his H61 and H60 |
-| C33: C27's tables with matches beside seconds; H52 (b) against a control for the minute; H51's dead seconds checked and "away" cut by carrying a flag; the set check; all eight near a split by main team already home | follow-ups to c27 and c33 | set 2, situations 3 to 5 |
-| C32: every result that holds, month by month (September, October, November) | R-1059, his caution on December's flux | his words, 5 December |
-| C34: the runner after their cap on flag advantage (inside 10 s against 30 to 45 s) | R-1057 | his words, 5 December |
-| C35: win-chance movement accounted for, by his four families, on the development set | R-1058; R-1060 change 1 | his words, 5 December |
+| J1: the dead-before-the-clock fault swept through every kit script; each touched result rerun | found by C33 in C27's base (22 deaths before 0:00 read as dead for most of a match) | Fable Analysis 23 |
+| J2 (C36): November's fades (H33, H6, H12, H43's end bands, H32, H29, H2c, H40e) with both teams' kinds held, and without 8v8 pressure teams | R-1059; is the fade the build mix | his caution on December |
+| J3: monk efficiency by habit against the monks' time in the low energy bands (the last test of H60) | his words on efficiency and his three doubts, 5 December | his |
+| J4 (C34): the split exception on the engine's split record; inside 10 s against 10 to 20 s held; the 30 early runs when down, listed | R-1057 | his words, 5 December |
+| J5 (C35): the fight's third of the movement by the step: kill attempts survived, energy bands, price steps with nothing near; each family's share under a tested decision | R-1058 | his words, 5 December |
+| J6: the seven other stored readings, one page each (his sentence, the measure, could the team choose, ten cases a side) | Fable Analysis 21's change 2, kept as our practice; reading 8's measure was blind | Fable Analysis 23's next wake |
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 
 ## 2. Next, in order
@@ -108,13 +109,13 @@ the situations is not marked yet.
 ## 5. Too few, for good (a permanent answer, not a queue item)
 H8 in his picture; H18; H22 as a comparison; H12 on heavier death penalty; H3; H9 by a snare carried (nearly
 every group has one); a runner killed before he picks up his flag (not readable; owed to him as a permanent
-limit, not yet told). H50 within a kind (two against three backline monks: each kind has one side only). H51 at exactly 7 v 8. H52 (b) for pure spike alone (85 boosts). H53's choice to stay or go home after a monk's death (30 stays).
+limit, not yet told). H50 within a kind (two against three backline monks: each kind has one side only). H51 at exactly 7 v 8. H52 (b) for pure spike alone (85 boosts). H53's choice to stay or go home after a monk's death (30 stays). The runner after their cap with our main team held in base (21 spots, none ran inside 10 s). A backline monk away carrying the flag, by the other team's kind. Going home at level by kind, for every kind but balanced.
 
 ## 5b. Too few for now (run again when matches are added)
 H24, the 8 monk alone against three, and one defender who is not a monk; H21's kills from keeping the runner
 in; H19 for a losing team low on energy; H31 when the team is down; H7, three or more down and going home
 for the flag; H12 in close games only; H34 with six alive; H29's thin side; H10's 8 monk row by our own
-monks' energy; the ratio at seven against seven by who is dead; H43: fast spikes with a monk at 12 or under (10 and 15); both monks at 12 or under (26); pressure per attempt at 12 or under (93); one backline monk alive by band. H44: their monk at 12 or under in level windows (67). The back-up flag by the stand in H1's pool (5); H46: waiting for the Aegis inside a losing fight (62 tries), and by strength inside it; a fake that takes the interrupter's last interrupt (62 against 38). The spare flag lying by the stand at a stand loss (28; 7 never in again). H48: Blind inside a team's level time (6 compared). H43b: the bands with one or no denial skill against them at 12 or under (52 and 59).
+monks' energy; the ratio at seven against seven by who is dead; H43: fast spikes with a monk at 12 or under (10 and 15); both monks at 12 or under (26); pressure per attempt at 12 or under (93); one backline monk alive by band. H44: their monk at 12 or under in level windows (67). The back-up flag by the stand in H1's pool (5); H46: waiting for the Aegis inside a losing fight (62 tries), and by strength inside it; a fake that takes the interrupter's last interrupt (62 against 38). The spare flag lying by the stand at a stand loss (28; 7 never in again). H48: Blind inside a team's level time (6 compared). H43b: the bands with one or no denial skill against them at 12 or under (52 and 59). The runner after their cap when down players (30 early runs, 29 matches) and against a team at full morale (50).
 
 ## 6. Cuts left on filed tests (small; taken when that test is next opened)
 H29: whether the fight let the runner go. H30: whether the player kept home went to the NPCs. H33: where
