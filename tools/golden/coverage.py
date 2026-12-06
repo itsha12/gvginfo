@@ -22,7 +22,8 @@ window, cut into pieces of 30 s at most and ranked by the movement they hold, ea
 
 The ledger by cause (ledger.py; job 2 of the price call, R-1003, R-1009) follows: the steady price's swings shared among the seven causes of the
 price's parts (job 1, kept with the series) and filed under the plays that concern them, with coverage whole and by five minutes. It needs the series'
-parts and the calibration the series was written under (`--calibration`, by default data/model/calibration.json); a series without parts stops it (R-460).
+parts and the calibration the series was written under (`--calibration`, by default data/model/calibration.json). With a series without parts the
+count and the first ledger are still written (--json, --md), and then it stops by name, saying the ledger by cause was not run (R-460).
 
 What the first ledger is not: it does not say a moment's movement was caused by the moment, nor read faults (R-947's check does); a play's window is
 the play's own t0 to t1, and a step inside two windows is not shared out. A record whose shape this script does not know stops it (R-460), and so does
@@ -209,6 +210,17 @@ if __name__ == "__main__":
     if len(pos) != 2: print(__doc__); sys.exit(2)
     o = run(pos[0], pos[1], top)
     import ledger
+    if _load(pos[1]).get("parts") is None:
+        # the count and the first ledger need only the series' prices; the ledger by cause needs its parts (job 1). Write what was built, then stop
+        # by name (R-460): the step stays failed until a series with parts is the one the run reads (J7, Fable Analysis 23; the co-ordinator's (b))
+        NOPARTS = (f"coverage: the ledger by cause was not run: the series {os.path.basename(pos[1])} holds no parts (write it with job 1's engine, "
+                   "cases.py winmodel-series on model.price_parts); the count and the first ledger were written (R-460)")
+        o["ledger_by_cause"] = {"not_run": NOPARTS}
+        text = markdown(o) + "\n## The ledger by cause\n\n**Not run.** " + NOPARTS + "\n"
+        if js: json.dump(o, open(js, "w", encoding="utf-8"), indent=1)
+        if md: open(md, "w", encoding="utf-8").write(text)
+        print(text)
+        raise SystemExit(NOPARTS)
     lg = ledger.report(ledger.run(_load(pos[0]), _load(pos[1]), cal))
     o["ledger_by_cause"] = lg
     text = markdown(o) + "\n" + ledger.markdown(lg)
