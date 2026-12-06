@@ -25,13 +25,21 @@ price's parts (job 1, kept with the series) and filed under the plays that conce
 parts and the calibration the series was written under (`--calibration`, by default data/model/calibration.json); a series without parts stops it (R-460).
 
 What the first ledger is not: it does not say a moment's movement was caused by the moment, nor read faults (R-947's check does); a play's window is
-the play's own t0 to t1, and a step inside two windows is not shared out. A record whose shape this script does not know stops it (R-460)."""
+the play's own t0 to t1, and a step inside two windows is not shared out. A record whose shape this script does not know stops it (R-460), and so does
+a list of records under `flag_cost[rid]` named in neither EXEC_LISTS nor NOT_EXEC: a new list is placed in one of the two before the count runs (J7,
+Fable Analysis 23; until then an unnamed list was read as execution entries and said, which is how `snares` and `split_holds` were counted in
+measurement 6)."""
 import collections, gzip, json, os, sys
 
 EXEC_LISTS = ("attempts", "pressure", "triggers", "balled", "positions", "thrown", "fails", "caught",
-              "flag_saves", "escapes", "split_targets", "runner_pushed")       # the execution records of a match other than its deaths (round 2's last four, where the run has them)
+              "flag_saves", "escapes", "split_targets", "runner_pushed", "snares")       # the execution records of a match other than its deaths (round 2's last four, where the run has them; snares: execution.snares, an input of execution.record)
 NOT_EXEC = {"deaths", "plays", "execution", "runs", "duty", "even", "casting", "caught_by_player", "split_ticks", "flag_ends", "selfcheck", "flags",
-            "opening", "res_spots", "flag_hands", "end_play", "untagged"}      # kept beside the plays but not execution entries (a death is counted by the death)
+            "opening", "res_spots", "flag_hands", "end_play", "untagged",      # kept beside the plays but not execution entries (a death is counted by the death)
+            "split_holds", "energy", "excuse", "flag_moments", "res_clock", "series", "round2_checks",       # a split's stay or fall back (jobs.split_holds) and the match's other records
+            "tested_after_cap", "tested_unplaced",                                                          # the tested calls (tested.add, ENGINE_NOTES 46): facts, read by nothing (R-496)
+            "energy_pool", "resign", "easy_target_seconds", "attempts_by_team", "level_seconds", "level_windows", "flag_run_dp", "h1_spot",
+            "stand_losses", "base_res_in_their_base", "build_kind",                                         # round 2's facts (energy.pool_record, facts.add; ENGINE_NOTES 47)
+            "facts3"}                                                                                       # round 3's facts (facts3.add; ENGINE_NOTES 48)
 TIME_KEYS = ("t", "t0", "s", "at")
 LINK = "https://gvg.report/report/{}#map"
 ITEM_S = 30                                           # the longest "not explained" item: a stretch inside no window is cut into pieces this long
@@ -114,7 +122,7 @@ def run(plays_path, series_path, top=15):
         ents = []
         for key, v in X.items():
             if key in NOT_EXEC or not isinstance(v, list) or not v or not isinstance(v[0], dict): continue
-            if key not in EXEC_LISTS: said[f"a list of records not named here, read as execution entries: {key}"] += 1
+            if key not in EXEC_LISTS: raise SystemExit(f"coverage: {rid[:8]} `{key}`: a list of records named in neither EXEC_LISTS nor NOT_EXEC: place it in one before the count runs (R-460)")
             found_lists[key] += 1
             for rec in v:
                 t, tm = _entry(rec, rid, key)
