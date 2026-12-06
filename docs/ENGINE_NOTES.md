@@ -1941,6 +1941,13 @@ index pointing here. Read the section for a reading before changing it, and keep
   plays each side, none gone or new; 56 differ, in the key `facts3` alone (numbers plays covering a fall to four). The records, the
   matches and the errors the same; the execution part (`flag_cost`) the same but the `facts3` keys. With the mend on (2d901626): the score the same, and
   the whole output the same as without it (neither moved match is in the development set).
+- The trial (6 December, R-899): run 47612590887 on the branch at 19ab841d, trial = new readings, add_batch = no. Every gate holds
+  (the review key's 323 Classic rows pass; 15 truths hold, none fail); the plays differ from the last digest in 1,008 of 1,010
+  matches with the same count in each (the `facts3` keys), moments in none, the execution records in all 1,010 and every execution
+  measure in none; the digest is made again. Priced from batch 18's stored series (`winmodel_series_run47206431538`, 7,861 of 7,861
+  positions, nothing fitted); three report files differ from the branch's in the far digits of a fraction only. The families job's
+  coverage step stops on round 1's `tested_after_cap` (an entry with no time or team; the same in round 2's trial 47580328833): not
+  this round's, left to the lane that owns `tools/golden/coverage.py`. Fable Analysis reads it before any merge; no Train batch.
 - Decided by Claude this round (R-899; for him to overrule): the facts in a new module `facts3.py`, under a `facts3` key everywhere;
   a pressure record whose death is credited to a spike still counts as an attempt for a second attempt and a monk under attempt
   (c32_ex.py's own count); the match's winner read from the replay's meta (none named: not read); resigns by mark B in head 2 (C15's
