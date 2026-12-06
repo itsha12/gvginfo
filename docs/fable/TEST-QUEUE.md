@@ -35,10 +35,11 @@ the situations is not marked yet.
 | J5, read 6 December (fa23-jbatch-read.md), (C35): the fight's third of the movement by the step: kill attempts survived, energy bands, price steps with nothing near; each family's share under a tested decision | R-1058 | his words, 5 December |
 | J6, read 6 December (fa23-jbatch-read.md),: the seven other stored readings, one page each (his sentence, the measure, could the team choose, ten cases a side) | Fable Analysis 21's change 2, kept as our practice; reading 8's measure was blind | Fable Analysis 23's next wake |
 | J7, read 6 December (fa23-jbatch-read.md), | The coverage step that stops on tested_after_cap (tools/golden/coverage.py): tested and facts keys named as not execution entries; run on trial 47612590887's artifact | C35, on main | not started |
-| J8 | H33 with free to choose read: "waits" without a ready res holder in range taken out | fa23-jbatch-read.md Part 2 C | not started |
-| J9 | His line on set 1, situation 10: up a player with their monks fresh, run or stay, on the flag lead at +120 and +240 s | fa23-jbatch-read.md Part 2 C | not started |
-| J10 | The fight's rows again: 15 s window, returns from the res record, the split-out row step by step | C35 | not started |
-| Set 3 (our own split): the picker | fa23-trial-read.md Part 2 F; count first; seed 20261206; the route's answer sealed (fa23-set3-SEALED.md, notes folder only) | an Opus picker | not started |
+| J8, read 6 December (fa23-set3-read.md) | H33 with free to choose read: "waits" without a ready res holder in range taken out | fa23-jbatch-read.md Part 2 C | not started |
+| J9, read 6 December (fa23-set3-read.md) | His line on set 1, situation 10: up a player with their monks fresh, run or stay, on the flag lead at +120 and +240 s | fa23-jbatch-read.md Part 2 C | not started |
+| J10, read 6 December (fa23-set3-read.md) | The fight's rows again: 15 s window, returns from the res record, the split-out row step by step | C35 | not started |
+| Set 3 (our own split): the picker | ten drawn; 1, 5 and 8 drawn again under five page rules (fa23-set3-read.md Part 2 A) | the picker | redraw |
+| Set 3: the site page's form | set-3.json in set 2's form, questions a list of two or three, lines "split" and "their answer"; no content until Fable Analysis has read the three | an Opus site builder | not started |
 | The third engine round | trial read, merges with no Train batch (fa23-trial-read.md) | co-ordinator | merged 0370cee4 |
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 

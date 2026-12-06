@@ -35,6 +35,7 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 27 | 6 Dec 2026 | H60 carried as his words ("a bad day away from spikes is about monk casting efficiency") and tested on deaths three times | a builder's paraphrase tested in place of his sentence, and the direct result skipped | He had said "a bad day" was not his word; his point was that energy lasts longer. The tests went past energy to deaths, where the figure reads the damage a team faced (his own first doubt). A hypothesis is filed with his sentence and its source; its first test is on the first thing his sentence says changes (Fable Analysis 19 to 22; found by 23) |
 | 28 | A share counted on the development set and put to him as a finding ("a third is the fight with no decision") lumped three things; on batch 18 it is 15.8%, with 9.0% fight while a split is out and 5.1% flag and morale | A working figure goes to him only from the whole pool, with its parts named |
 | 29 | A cost filed from one side of an exchange (H34: "costs our own flag") while the other side moved more | Where a choice trades flags, file both sides and the net |
+| 30 | A stored value named for its outcome when it reads the attempt (reading 3's "resed within 20 s" is a res begun; 944 came back by the base res) | Name a stored value for what it reads; store the attempt and the outcome apart |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a
