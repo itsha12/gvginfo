@@ -28,15 +28,18 @@ the situations is not marked yet.
 | The second engine round (Reading) | His yes, 5 December. Heads 2 to 9 and the kill attempt's counts are built now on a branch; the kind of build on every team is last, from C30's rules once he has confirmed them; no landing and no trial before it | `fa19-spec-engine-round-2.md` (notes folder); DIRECTION, "What waits" |
 | C30: his kinds of build | Read (`c30-build-kinds.md`): the line-up tells the kind; eight questions are with him. Second job: the twelve most played "balanced" line-ups with two links each, for him to label; "no kill attempt" renamed on its page | his words, 5 December; Fable Analysis 19 |
 | Set 3 (our own split): specification | waits on his answer to Fable Analysis 21's change 3 (the route's answer sealed first); two page rules added from situations 1 and 2 | Fable Analysis 20's next wake |
-| J1: the dead-before-the-clock fault swept through every kit script; each touched result rerun | found by C33 in C27's base (22 deaths before 0:00 read as dead for most of a match) | Fable Analysis 23 |
-| J2 (C36): November's fades (H33, H6, H12, H43's end bands, H32, H29, H2c, H40e) with both teams' kinds held, and without 8v8 pressure teams | R-1059; is the fade the build mix | his caution on December |
-| J3: monk efficiency by habit against the monks' time in the low energy bands (the last test of H60) | his words on efficiency and his three doubts, 5 December | his |
-| J4 (C34): the split exception on the engine's split record; inside 10 s against 10 to 20 s held; the 30 early runs when down, listed | R-1057 | his words, 5 December |
-| J5 (C35): the fight's third of the movement by the step: kill attempts survived, energy bands, price steps with nothing near; each family's share under a tested decision | R-1058 | his words, 5 December |
-| J6: the seven other stored readings, one page each (his sentence, the measure, could the team choose, ten cases a side) | Fable Analysis 21's change 2, kept as our practice; reading 8's measure was blind | Fable Analysis 23's next wake |
-| J7 | The coverage step that stops on tested_after_cap (tools/golden/coverage.py): tested and facts keys named as not execution entries; run on trial 47612590887's artifact | C35, on main | not started |
+| J1, read 6 December (fa23-jbatch-read.md),: the dead-before-the-clock fault swept through every kit script; each touched result rerun | found by C33 in C27's base (22 deaths before 0:00 read as dead for most of a match) | Fable Analysis 23 |
+| J2, read 6 December (fa23-jbatch-read.md), (C36): November's fades (H33, H6, H12, H43's end bands, H32, H29, H2c, H40e) with both teams' kinds held, and without 8v8 pressure teams | R-1059; is the fade the build mix | his caution on December |
+| J3, read 6 December (fa23-jbatch-read.md),: monk efficiency by habit against the monks' time in the low energy bands (the last test of H60) | his words on efficiency and his three doubts, 5 December | his |
+| J4, read 6 December (fa23-jbatch-read.md), (C34): the split exception on the engine's split record; inside 10 s against 10 to 20 s held; the 30 early runs when down, listed | R-1057 | his words, 5 December |
+| J5, read 6 December (fa23-jbatch-read.md), (C35): the fight's third of the movement by the step: kill attempts survived, energy bands, price steps with nothing near; each family's share under a tested decision | R-1058 | his words, 5 December |
+| J6, read 6 December (fa23-jbatch-read.md),: the seven other stored readings, one page each (his sentence, the measure, could the team choose, ten cases a side) | Fable Analysis 21's change 2, kept as our practice; reading 8's measure was blind | Fable Analysis 23's next wake |
+| J7, read 6 December (fa23-jbatch-read.md), | The coverage step that stops on tested_after_cap (tools/golden/coverage.py): tested and facts keys named as not execution entries; run on trial 47612590887's artifact | C35, on main | not started |
+| J8 | H33 with free to choose read: "waits" without a ready res holder in range taken out | fa23-jbatch-read.md Part 2 C | not started |
+| J9 | His line on set 1, situation 10: up a player with their monks fresh, run or stay, on the flag lead at +120 and +240 s | fa23-jbatch-read.md Part 2 C | not started |
+| J10 | The fight's rows again: 15 s window, returns from the res record, the split-out row step by step | C35 | not started |
 | Set 3 (our own split): the picker | fa23-trial-read.md Part 2 F; count first; seed 20261206; the route's answer sealed (fa23-set3-SEALED.md, notes folder only) | an Opus picker | not started |
-| The third engine round | trial read, merges with no Train batch (fa23-trial-read.md) | co-ordinator | to merge |
+| The third engine round | trial read, merges with no Train batch (fa23-trial-read.md) | co-ordinator | merged 0370cee4 |
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 
 ## 2. Next, in order
