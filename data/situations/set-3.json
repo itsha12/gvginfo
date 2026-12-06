@@ -1,7 +1,6 @@
 {
  "id": "set-3",
  "title": "Ten situations to judge (third set: our own split)",
- "placeholder": true,
  "about": "Each is a real moment from a counted match, told as it stood at that second, with one team's own split on the other team's ground. Nothing here says what the team did or what happened next, and there is no win chance. Each asks two things at once, and one asks three. \"Split\" names who is on the split, where it stands, how long it has been there and what it has killed and is hitting; \"Their answer\" names who of the other team is within reach of it. Monk energy counts the monk's single high set (62 is full at no death penalty). Bars of note list, by player, snares (anything that cripples or slows), interrupts, res skills and Aegis.",
  "how": "For each one: answer every question (A and B, and C where there is one), then tick what you expect your choice to gain and what it gives up, say in a line what happens if they do the other thing, and give your reason. One reason covers all the questions. \"First one thing, then another\" takes the order in its own line; \"depends on\" with what it depends on is a full answer. If a situation leaves out something you would need, say what in the last box. The replay link, behind \"Show what happened\", shows what the team did, so leave it until you have answered.",
  "ticks": [
@@ -35,24 +34,24 @@
   {
    "n": 1,
    "lines": [
-    "[placeholder, situation 1: arrived and not answered, a split of two] Map, match time.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Line-ups in party order.",
-    "Split. [placeholder, situation 1: arrived and not answered, a split of two] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 1: arrived and not answered, a split of two] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Away and dead (by place).",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Bars of note, first team.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Bars of note, second team.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Death penalty and boosts.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Backline monks alive.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Pit NPCs (no Lord health).",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Flags.",
-    "[placeholder, situation 1: arrived and not answered, a split of two] Last 30 s."
+    "Isle of Meditation, 10:41.",
+    "RACK 8 alive, main group of 5 at RACK's front door. hold 8 alive, main group of 5 at RACK's pit.",
+    "Line-ups in party order: RACK Hammer, AoB Derv, Ranger, Mes/A, Stand Mes, Prot, 7 Monk, 8 Monk; hold Hammer, AoB Derv, Ranger, Ritualist, Mesmer, Prot, 7 Monk, 8 Monk.",
+    "RACK's split: Ranger at hold's front door; Hammer, 8 Monk at hold's back door. It reached hold's base ground at 10:06, 35 s ago. Killed in the last 40 s: archer outside the pit. Hitting in the last 40 s: Hammer.",
+    "Their answer: Hammer, Ritualist, 8 Monk of hold within reach of the split, with a backline monk.",
+    "Away and dead. RACK: nobody else away, nobody dead. hold: nobody else away, nobody dead.",
+    "Bars of note. RACK: AoB Derv (res Death Pact Signet); Ranger (snare Pin Down; interrupt Savage Shot, Concussion Shot); Mes/A (interrupt Cry of Frustration, Complicate); Stand Mes (interrupt Power Block, Cry of Frustration, Complicate; res Resurrection Signet); Prot (Aegis); 8 Monk (1 of his skills not seen).",
+    "Bars of note. hold: AoB Derv (res Death Pact Signet); Ranger (snare Pin Down; interrupt Savage Shot, Concussion Shot); Mesmer (interrupt Complicate, Signet of Disruption, Power Leak; res Resurrect); Prot (Aegis).",
+    "Death penalty and boosts. RACK: 1 on death penalty, worst Ranger -13%; backline monks: no death penalty. hold: 1 on death penalty, worst 7 Monk -15%; backline monks: 7 Monk -15%.",
+    "Energy (counting a single high set), res, health. RACK: monks' energy Prot 36, 7 Monk 48, 8 Monk 56; a ready res on AoB Derv, Stand Mes; under half health: nobody. hold: monks' energy Prot 51, 7 Monk 42, 8 Monk 44; a ready res on AoB Derv, Mesmer; under half health: nobody.",
+    "Backline monks alive: RACK 3, hold 3. The main fight right now: even.",
+    "Pit NPCs: RACK 2 knights, 1 archer, the Bodyguard; hold 1 knight, 2 archers, the Bodyguard (lost in the last minute: archer outside the pit).",
+    "Flags: hold holds the stand; its next boost in 17 s. RACK's flag at its spawn in its base; hold's flag at its spawn in its base. The next boost would give hold +10% morale to each of the eight (1 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 40 s carrying.",
+    "Last 30 s: hold's 7 Monk died at 10:26 (resed since)."
    ],
    "questions": [
     {
-     "q": "What should <guild>'s split do now?",
+     "q": "What should RACK's split do now?",
      "options": [
       {
        "key": "a",
@@ -60,23 +59,27 @@
       },
       {
        "key": "b",
-       "text": "leave and rejoin the main team"
+       "text": "fight the players who came back"
       },
       {
        "key": "c",
-       "text": "leave and come back in by another way"
+       "text": "leave and rejoin the main team"
       },
       {
        "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
        "text": "first one thing, then another:",
        "free": "what first, then what"
       },
       {
-       "key": "e",
+       "key": "f",
        "text": "it makes little difference"
       },
       {
-       "key": "f",
+       "key": "g",
        "text": "depends on:",
        "free": "what it depends on",
        "depends": true
@@ -84,7 +87,7 @@
      ]
     },
     {
-     "q": "What should <guild>'s main team do now?",
+     "q": "What should RACK's main team do now?",
      "options": [
       {
        "key": "a",
@@ -92,32 +95,28 @@
       },
       {
        "key": "b",
-       "text": "fall back to our footmen"
-      },
-      {
-       "key": "c",
        "text": "fall back to our base"
       },
       {
-       "key": "d",
+       "key": "c",
        "text": "push in after their players who went back"
       },
       {
-       "key": "e",
-       "text": "send one more to the split:",
+       "key": "d",
+       "text": "send one more to the split",
        "free": "who"
       },
       {
-       "key": "f",
+       "key": "e",
        "text": "first one thing, then another:",
        "free": "what first, then what"
       },
       {
-       "key": "g",
+       "key": "f",
        "text": "it makes little difference"
       },
       {
-       "key": "h",
+       "key": "g",
        "text": "depends on:",
        "free": "what it depends on",
        "depends": true
@@ -126,31 +125,31 @@
     }
    ],
    "replay": {
-    "url": "",
-    "at": ""
+    "url": "https://gvg.report/report/294aedb4-c279-5fd0-aeee-683f5efff3a0#map",
+    "at": "10:41"
    }
   },
   {
    "n": 2,
    "lines": [
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Map, match time.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Line-ups in party order.",
-    "Split. [placeholder, situation 2: arrived and not answered, a split of three or four] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 2: arrived and not answered, a split of three or four] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Away and dead (by place).",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Bars of note, first team.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Bars of note, second team.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Death penalty and boosts.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Backline monks alive.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Pit NPCs (no Lord health).",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Flags.",
-    "[placeholder, situation 2: arrived and not answered, a split of three or four] Last 30 s."
+    "Isle of Weeping Stone, 7:34.",
+    "MBP 8 alive, main group of 4 at MBP's front door. One 8 alive, main group of 5 at MBP's front door.",
+    "Line-ups in party order: MBP Warrior, Hammer, AoB Derv, Ranger, Mesmer, Prot, 7 Monk, 8 Monk; One Warrior 1, Warrior 2, Monk 3 (WoC), Monk 4 (WoC), Mesmer, Prot, 7 Monk, 8 Monk.",
+    "MBP's split: Ranger, Hammer at One's back door. It reached One's base ground at 7:14, 20 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: archers.",
+    "Their answer: nobody yet.",
+    "Away and dead. MBP: AoB Derv carrying MBP's flag, at the flag stand; 8 Monk standing apart at the greater stand area. One: Monk 3 (WoC) standing apart at One's front door; Prot standing apart at the flag stand; 8 Monk standing apart at One's front door.",
+    "Bars of note. MBP: Warrior (snare Hamstring); AoB Derv (snare Signet of Pious Restraint; 1 of his skills not seen); Ranger (interrupt Savage Shot, Distracting Shot); Mesmer (interrupt Psychic Instability, Power Spike, Complicate; res Death Pact Signet); Prot (1 of his skills not seen); 7 Monk (1 of his skills not seen).",
+    "Bars of note. One: Warrior 2 (snare Hamstring; res Death Pact Signet); Monk 4 (WoC) (snare Caltrops); Mesmer (interrupt Power Spike, Complicate; res Flesh of My Flesh); Prot (Aegis); 7 Monk (1 of his skills not seen); 8 Monk (1 of his skills not seen).",
+    "Death penalty and boosts. MBP: 3 on death penalty, worst AoB Derv -26% (also Warrior -11%, Prot -11%); backline monks: Prot -11%. One: 1 on death penalty, worst 7 Monk -30%; backline monks: 7 Monk -30%.",
+    "Energy (counting a single high set), res, health. MBP: monks' energy Prot 47, 7 Monk 43, 8 Monk 53; a ready res on Mesmer; under half health: nobody. One: monks' energy Prot 62, 7 Monk 40, 8 Monk 62; a ready res on Warrior 2, Mesmer; under half health: nobody.",
+    "Backline monks alive: MBP 3, One 3. The main fight right now: even.",
+    "Pit NPCs: MBP 2 knights, 2 archers, the Bodyguard; One 2 knights, 2 archers, the Bodyguard.",
+    "Flags: MBP holds the stand; its next boost in 120 s. MBP's flag in the hands of its AoB Derv, at the flag stand; One's flag at its spawn in its base. The next boost would give MBP +10% morale to each of the eight (3 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 40 s carrying.",
+    "Last 30 s: no kill, no cap, no runner setting off."
    ],
    "questions": [
     {
-     "q": "What should <guild>'s split do now?",
+     "q": "What should MBP's split do now?",
      "options": [
       {
        "key": "a",
@@ -182,7 +181,7 @@
      ]
     },
     {
-     "q": "What should <guild>'s main team do now?",
+     "q": "What should MBP's main team do now?",
      "options": [
       {
        "key": "a",
@@ -190,32 +189,24 @@
       },
       {
        "key": "b",
-       "text": "fall back to our footmen"
-      },
-      {
-       "key": "c",
        "text": "fall back to our base"
       },
       {
-       "key": "d",
-       "text": "push in after their players who went back"
-      },
-      {
-       "key": "e",
-       "text": "send one more to the split:",
+       "key": "c",
+       "text": "send one more to the split",
        "free": "who"
       },
       {
-       "key": "f",
+       "key": "d",
        "text": "first one thing, then another:",
        "free": "what first, then what"
       },
       {
-       "key": "g",
+       "key": "e",
        "text": "it makes little difference"
       },
       {
-       "key": "h",
+       "key": "f",
        "text": "depends on:",
        "free": "what it depends on",
        "depends": true
@@ -224,31 +215,31 @@
     }
    ],
    "replay": {
-    "url": "",
-    "at": ""
+    "url": "https://gvg.report/report/cc5c2d75-968c-5574-a461-a9890cb25642#map",
+    "at": "7:34"
    }
   },
   {
    "n": 3,
    "lines": [
-    "[placeholder, situation 3: the 8 Monk went with it] Map, match time.",
-    "[placeholder, situation 3: the 8 Monk went with it] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 3: the 8 Monk went with it] Line-ups in party order.",
-    "Split. [placeholder, situation 3: the 8 Monk went with it] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 3: the 8 Monk went with it] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 3: the 8 Monk went with it] Away and dead (by place).",
-    "[placeholder, situation 3: the 8 Monk went with it] Bars of note, first team.",
-    "[placeholder, situation 3: the 8 Monk went with it] Bars of note, second team.",
-    "[placeholder, situation 3: the 8 Monk went with it] Death penalty and boosts.",
-    "[placeholder, situation 3: the 8 Monk went with it] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 3: the 8 Monk went with it] Backline monks alive.",
-    "[placeholder, situation 3: the 8 Monk went with it] Pit NPCs (no Lord health).",
-    "[placeholder, situation 3: the 8 Monk went with it] Flags.",
-    "[placeholder, situation 3: the 8 Monk went with it] Last 30 s."
+    "Corrupted Isle, 2:16.",
+    "DMG 8 alive, main group of 3 at the flag stand. chic 8 alive, main group of 4 at the flag stand.",
+    "Line-ups in party order: DMG Assassin, Air Ele 1, Air Ele 2, Dervish, Mesmer, Prot, 7 Monk, 8 Monk; chic Warrior, Assassin, Paragon, Fire Ele, Mesmer, Prot, 7 Monk, 8 Monk.",
+    "DMG's split: Assassin, Mesmer at chic's back door; Air Ele 1 at chic's front footies; 8 Monk at chic's back footies. It reached chic's base ground at 1:36, 40 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: Mesmer.",
+    "Their answer: Assassin, Mesmer, 8 Monk of chic within reach of the split, with a backline monk.",
+    "Away and dead. DMG: Air Ele 2 carrying DMG's flag, at DMG's front door. chic: Prot standing apart at chic's pit.",
+    "Bars of note. DMG: Assassin (snare Leaping Mantis Sting); Air Ele 2 (interrupt Teinai's Wind); Dervish (snare Signet of Pious Restraint; interrupt Lyssa's Haste); Mesmer (interrupt Power Spike, Cry of Frustration, Power Leak; res Flesh of My Flesh); Prot (Aegis); 7 Monk (1 of his skills not seen).",
+    "Bars of note. chic: Warrior (res Death Pact Signet); Assassin (snare \"You're All Alone!\", Leaping Mantis Sting); Paragon (res Signet of Return); Mesmer (interrupt Psychic Instability, Cry of Frustration, Complicate); Prot (Aegis; 1 of his skills not seen).",
+    "Death penalty and boosts. DMG: nobody on death penalty; backline monks: no death penalty. chic: nobody on death penalty; backline monks: no death penalty.",
+    "Energy (counting a single high set), res, health. DMG: monks' energy Prot 56, 7 Monk 43, 8 Monk 57; a ready res on Mesmer; under half health: Dervish 48%. chic: monks' energy Prot 57, 7 Monk 55, 8 Monk 57; a ready res on Warrior, Paragon; under half health: nobody.",
+    "Backline monks alive: DMG 3, chic 3. The main fight right now: even.",
+    "Pit NPCs: DMG 2 knights, 2 archers, the Bodyguard; chic 2 knights, 2 archers, the Bodyguard.",
+    "Flags: DMG holds the stand; its next boost in 10 s. DMG's flag in the hands of its Air Ele 2, at DMG's front door, about 25 s from the stand at carrying speed; chic's flag in the hands of its Warrior, at the flag stand. The next boost would give DMG +10% morale to each of the eight. The flag run, spawn to stand, takes about 47 s carrying.",
+    "Last 30 s: no kill, no cap, no runner setting off."
    ],
    "questions": [
     {
-     "q": "What should <guild>'s split do now?",
+     "q": "What should DMG's split do now?",
      "options": [
       {
        "key": "a",
@@ -284,7 +275,7 @@
      ]
     },
     {
-     "q": "What should <guild>'s main team do now?",
+     "q": "What should DMG's main team do now?",
      "options": [
       {
        "key": "a",
@@ -304,7 +295,7 @@
       },
       {
        "key": "e",
-       "text": "send one more to the split:",
+       "text": "send one more to the split",
        "free": "who"
       },
       {
@@ -326,31 +317,31 @@
     }
    ],
    "replay": {
-    "url": "",
-    "at": ""
+    "url": "https://gvg.report/report/e906615a-ad2c-5e55-a65a-bbe6020cce4d#map",
+    "at": "2:16"
    }
   },
   {
    "n": 4,
    "lines": [
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Map, match time.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Line-ups in party order.",
-    "Split. [placeholder, situation 4: answered, as many or more, with a backline monk] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 4: answered, as many or more, with a backline monk] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Away and dead (by place).",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Bars of note, first team.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Bars of note, second team.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Death penalty and boosts.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Backline monks alive.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Pit NPCs (no Lord health).",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Flags.",
-    "[placeholder, situation 4: answered, as many or more, with a backline monk] Last 30 s."
+    "Imperial Isle, 8:08.",
+    "Men 8 alive, main group of 5 at Men's front footies. cope 8 alive, main group of 6 at the greater stand area.",
+    "Line-ups in party order: Men Hammer A, Hammer B, Ranger, Mes/A, Stand Mes, Prot, 7 Monk, 8 Monk; cope Paragon, Hammer A, Dervish, Hammer B, Mesmer, Prot, 7 Monk, 8 Monk.",
+    "Men's split: Ranger, 7 Monk, Hammer B at cope's back door. It reached cope's base ground at 3:48, 260 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: Dervish.",
+    "Their answer: Dervish of cope within reach of the split, no backline monk among them.",
+    "Away and dead. Men: nobody else away, nobody dead. cope: 8 Monk standing apart at cope's pit.",
+    "Bars of note. Men: Hammer A (res Death Pact Signet); Ranger (snare Pin Down; interrupt Savage Shot, Concussion Shot; 1 of his skills not seen); Mes/A (interrupt Power Spike, Complicate); Stand Mes (interrupt Power Spike, Power Leak, Cry of Frustration; res Resurrection Signet); Prot (Aegis; 1 of his skills not seen).",
+    "Bars of note. cope: Dervish (res Death Pact Signet); Mesmer (interrupt Complicate, Power Leak, Power Spike; res Resurrect); Prot (Aegis).",
+    "Death penalty and boosts. Men: 1 on death penalty, worst Hammer A -15%; backline monks: no death penalty. cope: 1 on death penalty, worst 8 Monk -13%; backline monks: 8 Monk -13%.",
+    "Energy (counting a single high set), res, health. Men: monks' energy Prot 37, 7 Monk 57, 8 Monk 18; a ready res on Hammer A; under half health: Prot 37%, 8 Monk 38%. cope: monks' energy Prot 38, 7 Monk 53, 8 Monk 40; a ready res on Dervish, Mesmer; under half health: nobody.",
+    "Backline monks alive: Men 3, cope 3. The main fight right now: Men is losing it.",
+    "Pit NPCs: Men 2 knights, 2 archers, the Bodyguard; cope 2 knights, 2 archers, the Bodyguard.",
+    "Flags: Men holds the stand; its next boost in 69 s. Men's flag at its spawn in its base; cope's flag at its spawn in its base. The next boost would give Men +10% morale to each of the eight (1 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 27 s carrying.",
+    "Last 30 s: Men's Hammer A died at 8:03 (resed since)."
    ],
    "questions": [
     {
-     "q": "What should <guild>'s split do now?",
+     "q": "What should Men's split do now?",
      "options": [
       {
        "key": "a",
@@ -386,7 +377,7 @@
      ]
     },
     {
-     "q": "What should <guild>'s main team do now?",
+     "q": "What should Men's main team do now?",
      "options": [
       {
        "key": "a",
@@ -394,32 +385,28 @@
       },
       {
        "key": "b",
-       "text": "fall back to our footmen"
-      },
-      {
-       "key": "c",
        "text": "fall back to our base"
       },
       {
-       "key": "d",
+       "key": "c",
        "text": "push in after their players who went back"
       },
       {
-       "key": "e",
-       "text": "send one more to the split:",
+       "key": "d",
+       "text": "send one more to the split",
        "free": "who"
       },
       {
-       "key": "f",
+       "key": "e",
        "text": "first one thing, then another:",
        "free": "what first, then what"
       },
       {
-       "key": "g",
+       "key": "f",
        "text": "it makes little difference"
       },
       {
-       "key": "h",
+       "key": "g",
        "text": "depends on:",
        "free": "what it depends on",
        "depends": true
@@ -428,31 +415,31 @@
     }
    ],
    "replay": {
-    "url": "",
-    "at": ""
+    "url": "https://gvg.report/report/61d1642d-42cb-5339-a598-b6001d30c17e#map",
+    "at": "8:08"
    }
   },
   {
    "n": 5,
    "lines": [
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Map, match time.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Line-ups in party order.",
-    "Split. [placeholder, situation 5: answered, fewer than the split, no monk] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 5: answered, fewer than the split, no monk] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Away and dead (by place).",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Bars of note, first team.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Bars of note, second team.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Death penalty and boosts.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Backline monks alive.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Pit NPCs (no Lord health).",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Flags.",
-    "[placeholder, situation 5: answered, fewer than the split, no monk] Last 30 s."
+    "Isle of Meditation, 8:12.",
+    "hold 8 alive, main group of 6 at hold's pit. Crew 8 alive, main group of 6 at hold's front door.",
+    "Line-ups in party order: hold Hammer, AoB Derv, Ritualist, Mes/A, Stand Mes, Prot, 7 Monk, 8 Monk; Crew Air Ele, Necromancer 1, Necromancer 2, Mes/A, Stand Mes, Prot, 7 Monk, Ritualist.",
+    "hold's split: Hammer, Mes/A at Crew's back door. It reached Crew's base ground at 7:45, 27 s ago. Killed in the last 40 s: archer outside the pit. Hitting in the last 40 s: nothing.",
+    "Their answer: nobody yet.",
+    "Away and dead. hold: nobody else away, nobody dead. Crew: Air Ele standing apart at Crew's front door; 7 Monk standing apart at Crew's pit.",
+    "Bars of note. hold: AoB Derv (snare Signet of Pious Restraint; res Death Pact Signet); Mes/A (interrupt Power Spike, Complicate); Stand Mes (interrupt Complicate, Power Leak, Power Spike; res Flesh of My Flesh); Prot (Aegis); 7 Monk (1 of his skills not seen).",
+    "Bars of note. Crew: Necromancer 2 (res Resurrection Signet); Mes/A (interrupt Complicate, Power Leech; res Flesh of My Flesh); Stand Mes (interrupt Power Drain, Signet of Distraction, Signet of Disruption); Prot (Aegis).",
+    "Death penalty and boosts. hold: 1 on death penalty, worst 8 Monk -15%; backline monks: 8 Monk -15%. Crew: 4 on death penalty, worst Stand Mes -8% (also Necromancer 1 -3%, 7 Monk -3%, Ritualist -3%); 4 boosted (Air Ele +5%, Necromancer 2 +5%, Mes/A +5%, Prot +10%); backline monks: 7 Monk -3%.",
+    "Energy (counting a single high set), res, health. hold: monks' energy Prot 44, 7 Monk 37, 8 Monk 37; a ready res on Stand Mes; under half health: AoB Derv 36%. Crew: monks' energy Prot 64, 7 Monk 61; a ready res on Necromancer 2, Mes/A; under half health: nobody.",
+    "Backline monks alive: hold 3, Crew 2. The main fight right now: even.",
+    "Pit NPCs: hold 2 knights, 2 archers, the Bodyguard; Crew 0 knights, 2 archers, the Bodyguard (lost in the last minute: archer outside the pit).",
+    "Flags: Crew holds the stand; its next boost in 60 s. hold's flag at its spawn in its base; Crew's flag at its spawn in its base. The next boost would give Crew +10% morale to each of the 7 players below +10% (4 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 40 s carrying.",
+    "Last 30 s: hold's 8 Monk died at 8:00 (resed since)."
    ],
    "questions": [
     {
-     "q": "What should <guild>'s split do now?",
+     "q": "What should hold's split do now?",
      "options": [
       {
        "key": "a",
@@ -460,27 +447,23 @@
       },
       {
        "key": "b",
-       "text": "fight the players who came back"
-      },
-      {
-       "key": "c",
        "text": "leave and rejoin the main team"
       },
       {
-       "key": "d",
+       "key": "c",
        "text": "leave and come back in by another way"
       },
       {
-       "key": "e",
+       "key": "d",
        "text": "first one thing, then another:",
        "free": "what first, then what"
       },
       {
-       "key": "f",
+       "key": "e",
        "text": "it makes little difference"
       },
       {
-       "key": "g",
+       "key": "f",
        "text": "depends on:",
        "free": "what it depends on",
        "depends": true
@@ -488,7 +471,7 @@
      ]
     },
     {
-     "q": "What should <guild>'s main team do now?",
+     "q": "What should hold's main team do now?",
      "options": [
       {
        "key": "a",
@@ -496,338 +479,24 @@
       },
       {
        "key": "b",
-       "text": "fall back to our footmen"
-      },
-      {
-       "key": "c",
        "text": "fall back to our base"
       },
       {
-       "key": "d",
-       "text": "push in after their players who went back"
-      },
-      {
-       "key": "e",
-       "text": "send one more to the split:",
+       "key": "c",
+       "text": "send one more to the split",
        "free": "who"
       },
       {
-       "key": "f",
+       "key": "d",
        "text": "first one thing, then another:",
        "free": "what first, then what"
-      },
-      {
-       "key": "g",
-       "text": "it makes little difference"
-      },
-      {
-       "key": "h",
-       "text": "depends on:",
-       "free": "what it depends on",
-       "depends": true
-      }
-     ]
-    }
-   ],
-   "replay": {
-    "url": "",
-    "at": ""
-   }
-  },
-  {
-   "n": 6,
-   "lines": [
-    "[placeholder, situation 6: a full collapse] Map, match time.",
-    "[placeholder, situation 6: a full collapse] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 6: a full collapse] Line-ups in party order.",
-    "Split. [placeholder, situation 6: a full collapse] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 6: a full collapse] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 6: a full collapse] Away and dead (by place).",
-    "[placeholder, situation 6: a full collapse] Bars of note, first team.",
-    "[placeholder, situation 6: a full collapse] Bars of note, second team.",
-    "[placeholder, situation 6: a full collapse] Death penalty and boosts.",
-    "[placeholder, situation 6: a full collapse] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 6: a full collapse] Backline monks alive.",
-    "[placeholder, situation 6: a full collapse] Pit NPCs (no Lord health).",
-    "[placeholder, situation 6: a full collapse] Flags.",
-    "[placeholder, situation 6: a full collapse] Last 30 s."
-   ],
-   "questions": [
-    {
-     "q": "What should <guild>'s split do now?",
-     "options": [
-      {
-       "key": "a",
-       "text": "keep killing their NPCs"
-      },
-      {
-       "key": "b",
-       "text": "fight the players who came back"
-      },
-      {
-       "key": "c",
-       "text": "leave and rejoin the main team"
-      },
-      {
-       "key": "d",
-       "text": "leave and come back in by another way"
       },
       {
        "key": "e",
-       "text": "first one thing, then another:",
-       "free": "what first, then what"
-      },
-      {
-       "key": "f",
        "text": "it makes little difference"
       },
       {
-       "key": "g",
-       "text": "depends on:",
-       "free": "what it depends on",
-       "depends": true
-      }
-     ]
-    },
-    {
-     "q": "What should <guild>'s main team do now?",
-     "options": [
-      {
-       "key": "a",
-       "text": "fight on where it is"
-      },
-      {
-       "key": "b",
-       "text": "fall back to our footmen"
-      },
-      {
-       "key": "c",
-       "text": "fall back to our base"
-      },
-      {
-       "key": "d",
-       "text": "push in after their players who went back"
-      },
-      {
-       "key": "e",
-       "text": "send one more to the split:",
-       "free": "who"
-      },
-      {
        "key": "f",
-       "text": "first one thing, then another:",
-       "free": "what first, then what"
-      },
-      {
-       "key": "g",
-       "text": "it makes little difference"
-      },
-      {
-       "key": "h",
-       "text": "depends on:",
-       "free": "what it depends on",
-       "depends": true
-      }
-     ]
-    }
-   ],
-   "replay": {
-    "url": "",
-    "at": ""
-   }
-  },
-  {
-   "n": 7,
-   "lines": [
-    "[placeholder, situation 7: the main team meanwhile, losing] Map, match time.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Line-ups in party order.",
-    "Split. [placeholder, situation 7: the main team meanwhile, losing] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 7: the main team meanwhile, losing] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Away and dead (by place).",
-    "[placeholder, situation 7: the main team meanwhile, losing] Bars of note, first team.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Bars of note, second team.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Death penalty and boosts.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Backline monks alive.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Pit NPCs (no Lord health).",
-    "[placeholder, situation 7: the main team meanwhile, losing] Flags.",
-    "[placeholder, situation 7: the main team meanwhile, losing] Last 30 s."
-   ],
-   "questions": [
-    {
-     "q": "What should <guild>'s split do now?",
-     "options": [
-      {
-       "key": "a",
-       "text": "keep killing their NPCs"
-      },
-      {
-       "key": "b",
-       "text": "fight the players who came back"
-      },
-      {
-       "key": "c",
-       "text": "leave and rejoin the main team"
-      },
-      {
-       "key": "d",
-       "text": "leave and come back in by another way"
-      },
-      {
-       "key": "e",
-       "text": "first one thing, then another:",
-       "free": "what first, then what"
-      },
-      {
-       "key": "f",
-       "text": "it makes little difference"
-      },
-      {
-       "key": "g",
-       "text": "depends on:",
-       "free": "what it depends on",
-       "depends": true
-      }
-     ]
-    },
-    {
-     "q": "What should <guild>'s main team do now?",
-     "options": [
-      {
-       "key": "a",
-       "text": "fight on where it is"
-      },
-      {
-       "key": "b",
-       "text": "fall back to our footmen"
-      },
-      {
-       "key": "c",
-       "text": "fall back to our base"
-      },
-      {
-       "key": "d",
-       "text": "push in after their players who went back"
-      },
-      {
-       "key": "e",
-       "text": "send one more to the split:",
-       "free": "who"
-      },
-      {
-       "key": "f",
-       "text": "first one thing, then another:",
-       "free": "what first, then what"
-      },
-      {
-       "key": "g",
-       "text": "it makes little difference"
-      },
-      {
-       "key": "h",
-       "text": "depends on:",
-       "free": "what it depends on",
-       "depends": true
-      }
-     ]
-    }
-   ],
-   "replay": {
-    "url": "",
-    "at": ""
-   }
-  },
-  {
-   "n": 8,
-   "lines": [
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Map, match time.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Line-ups in party order.",
-    "Split. [placeholder, situation 8: the main team meanwhile, their boost coming] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 8: the main team meanwhile, their boost coming] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Away and dead (by place).",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Bars of note, first team.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Bars of note, second team.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Death penalty and boosts.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Backline monks alive.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Pit NPCs (no Lord health).",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Flags.",
-    "[placeholder, situation 8: the main team meanwhile, their boost coming] Last 30 s."
-   ],
-   "questions": [
-    {
-     "q": "What should <guild>'s split do now?",
-     "options": [
-      {
-       "key": "a",
-       "text": "keep killing their NPCs"
-      },
-      {
-       "key": "b",
-       "text": "fight the players who came back"
-      },
-      {
-       "key": "c",
-       "text": "leave and rejoin the main team"
-      },
-      {
-       "key": "d",
-       "text": "leave and come back in by another way"
-      },
-      {
-       "key": "e",
-       "text": "first one thing, then another:",
-       "free": "what first, then what"
-      },
-      {
-       "key": "f",
-       "text": "it makes little difference"
-      },
-      {
-       "key": "g",
-       "text": "depends on:",
-       "free": "what it depends on",
-       "depends": true
-      }
-     ]
-    },
-    {
-     "q": "What should <guild>'s main team do now?",
-     "options": [
-      {
-       "key": "a",
-       "text": "fight on where it is"
-      },
-      {
-       "key": "b",
-       "text": "fall back to our footmen"
-      },
-      {
-       "key": "c",
-       "text": "fall back to our base"
-      },
-      {
-       "key": "d",
-       "text": "push in after their players who went back"
-      },
-      {
-       "key": "e",
-       "text": "send one more to the split:",
-       "free": "who"
-      },
-      {
-       "key": "f",
-       "text": "first one thing, then another:",
-       "free": "what first, then what"
-      },
-      {
-       "key": "g",
-       "text": "it makes little difference"
-      },
-      {
-       "key": "h",
        "text": "depends on:",
        "free": "what it depends on",
        "depends": true
@@ -839,12 +508,13 @@
      "options": [
       {
        "key": "a",
-       "text": "send a runner now:",
+       "text": "send a runner now",
        "free": "who"
       },
       {
        "key": "b",
-       "text": "call a split player back to run it"
+       "text": "call a split player back to run it",
+       "free": "who"
       },
       {
        "key": "c",
@@ -869,31 +539,31 @@
     }
    ],
    "replay": {
-    "url": "",
-    "at": ""
+    "url": "https://gvg.report/report/f88e977a-151e-5803-a3ff-b8ca2f3e07f9#map",
+    "at": "8:12"
    }
   },
   {
-   "n": 9,
+   "n": 6,
    "lines": [
-    "[placeholder, situation 9: hit nothing] Map, match time.",
-    "[placeholder, situation 9: hit nothing] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 9: hit nothing] Line-ups in party order.",
-    "Split. [placeholder, situation 9: hit nothing] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 9: hit nothing] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 9: hit nothing] Away and dead (by place).",
-    "[placeholder, situation 9: hit nothing] Bars of note, first team.",
-    "[placeholder, situation 9: hit nothing] Bars of note, second team.",
-    "[placeholder, situation 9: hit nothing] Death penalty and boosts.",
-    "[placeholder, situation 9: hit nothing] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 9: hit nothing] Backline monks alive.",
-    "[placeholder, situation 9: hit nothing] Pit NPCs (no Lord health).",
-    "[placeholder, situation 9: hit nothing] Flags.",
-    "[placeholder, situation 9: hit nothing] Last 30 s."
+    "Isle of Solitude, 5:08.",
+    "Crew 8 alive, main group of 3 at the field on hook's side. hook 7 alive, main group of 4 at spread between hook's base and hook's front door.",
+    "Line-ups in party order: Crew Fire Ele, Air Ele, Ritualist, Dervish, Mesmer, Prot, 7 Monk, 8 Monk; hook Warrior 1, Warrior 2, Ritualist, Mes/A, Monk 5, Prot, Stand Mes, 8 Monk.",
+    "Crew's split: Fire Ele, Air Ele, Ritualist, 8 Monk at hook's back door. It reached hook's base ground at 4:48, 20 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: Ritualist, Warrior 1.",
+    "Their answer: nobody yet.",
+    "Away and dead. Crew: Mesmer standing apart at the flag stand. hook: Warrior 1 standing apart at hook's pit; Prot standing apart at hook's pit; Stand Mes standing apart at hook's pit; dead: Mes/A (died 4:01 at the flag stand); back at the base res in 52 s.",
+    "Bars of note. Crew: Air Ele (interrupt Teinai's Wind); Dervish (snare Signet of Pious Restraint); Mesmer (snare Shadowy Burden; interrupt Complicate); Prot (Aegis).",
+    "Bars of note. hook: Warrior 1 (interrupt Agonizing Chop; res Death Pact Signet); Warrior 2 (res Death Pact Signet); Mes/A (interrupt Complicate, Power Leak; res Death Pact Signet); Monk 5 (Aegis); Stand Mes (interrupt Power Spike, Complicate).",
+    "Death penalty and boosts. Crew: nobody on death penalty; backline monks: no death penalty. hook: 2 on death penalty, worst Mes/A -15% (also 8 Monk -15%); backline monks: 8 Monk -15%.",
+    "Energy (counting a single high set), res, health. Crew: monks' energy Prot 57, 7 Monk 55, 8 Monk 52; a ready res on nobody; under half health: nobody. hook: monks' energy Monk 5 57, Prot 57, 8 Monk 53; a ready res on Warrior 1, Warrior 2; under half health: nobody.",
+    "Backline monks alive: Crew 3, hook 3. The main fight right now: even.",
+    "Pit NPCs: Crew 2 knights, 3 archers, the Bodyguard; hook 2 knights, 2 archers, the Bodyguard.",
+    "Flags: Crew holds the stand; its next boost in 119 s. Crew's flag at its spawn in its base; hook's flag in the hands of its 8 Monk, at hook's front door, about 20 s from the stand at carrying speed. The next boost would give Crew +10% morale to each of the eight. The flag run, spawn to stand, takes about 48 s carrying.",
+    "Last 30 s: Crew capped at 5:07."
    ],
    "questions": [
     {
-     "q": "What should <guild>'s split do now?",
+     "q": "What should Crew's split do now?",
      "options": [
       {
        "key": "a",
@@ -925,7 +595,7 @@
      ]
     },
     {
-     "q": "What should <guild>'s main team do now?",
+     "q": "What should Crew's main team do now?",
      "options": [
       {
        "key": "a",
@@ -941,24 +611,20 @@
       },
       {
        "key": "d",
-       "text": "push in after their players who went back"
-      },
-      {
-       "key": "e",
-       "text": "send one more to the split:",
+       "text": "send one more to the split",
        "free": "who"
       },
       {
-       "key": "f",
+       "key": "e",
        "text": "first one thing, then another:",
        "free": "what first, then what"
       },
       {
-       "key": "g",
+       "key": "f",
        "text": "it makes little difference"
       },
       {
-       "key": "h",
+       "key": "g",
        "text": "depends on:",
        "free": "what it depends on",
        "depends": true
@@ -967,31 +633,31 @@
     }
    ],
    "replay": {
-    "url": "",
-    "at": ""
+    "url": "https://gvg.report/report/fae27012-dd9a-5d52-a821-89a22a89d957#map",
+    "at": "5:08"
    }
   },
   {
-   "n": 10,
+   "n": 7,
    "lines": [
-    "[placeholder, situation 10: the split loses one] Map, match time.",
-    "[placeholder, situation 10: the split loses one] Each team: alive, main group and where it stands.",
-    "[placeholder, situation 10: the split loses one] Line-ups in party order.",
-    "Split. [placeholder, situation 10: the split loses one] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
-    "Their answer. [placeholder, situation 10: the split loses one] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
-    "[placeholder, situation 10: the split loses one] Away and dead (by place).",
-    "[placeholder, situation 10: the split loses one] Bars of note, first team.",
-    "[placeholder, situation 10: the split loses one] Bars of note, second team.",
-    "[placeholder, situation 10: the split loses one] Death penalty and boosts.",
-    "[placeholder, situation 10: the split loses one] Energy (counting a single high set), res, health.",
-    "[placeholder, situation 10: the split loses one] Backline monks alive.",
-    "[placeholder, situation 10: the split loses one] Pit NPCs (no Lord health).",
-    "[placeholder, situation 10: the split loses one] Flags.",
-    "[placeholder, situation 10: the split loses one] Last 30 s."
+    "Isle of Weeping Stone, 9:09.",
+    "hook 8 alive, main group of 4 at the field on Book's side. Book 8 alive, main group of 4 at Book's front door.",
+    "Line-ups in party order: hook AoB Derv, Fire Ele, Air Ele, Ritualist, Mesmer, Prot, 7 Monk, 8 Monk; Book Dervish, Assassin, Ele 1, Ele 2, Fire Ele, Necromancer, Water Ele, 8 Monk.",
+    "hook's split: Fire Ele, Air Ele, Ritualist, 8 Monk at Book's pit. It reached Book's base ground at 8:43, 26 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: Ele 2.",
+    "Their answer: Ele 2 of Book within reach of the split, no backline monk among them.",
+    "Away and dead. hook: nobody else away, nobody dead. Book: Dervish carrying Book's flag, at Book's front door; Assassin standing apart at Book's front door; Ele 1 standing apart at Book's front door.",
+    "Bars of note. hook: AoB Derv (snare Signet of Pious Restraint; res Death Pact Signet); Mesmer (interrupt Complicate, Power Spike; 1 of his skills not seen); Prot (Aegis); 7 Monk (1 of his skills not seen); 8 Monk (1 of his skills not seen).",
+    "Bars of note. Book: Dervish (interrupt Lyssa's Haste); Assassin (snare Leaping Mantis Sting); Ele 1 (snare Mind Freeze, Freezing Gust); Ele 2 (res Resurrection Signet); Water Ele (snare Freezing Gust); 8 Monk (1 of his skills not seen).",
+    "Death penalty and boosts. hook: 4 on death penalty, worst 8 Monk -27% (also Mesmer -23%, Fire Ele -5%, Air Ele -3%); 4 boosted (AoB Derv +10%, Ritualist +10%, Prot +10%, 7 Monk +1%); backline monks: 8 Monk -27%. Book: 3 on death penalty, worst Fire Ele -12% (also Assassin -10%, Ele 2 -1%); 5 boosted (Dervish +3%, Ele 1 +5%, Necromancer +10%, Water Ele +3%, 8 Monk +10%); backline monks: no death penalty.",
+    "Energy (counting a single high set), res, health. hook: monks' energy Prot 46, 7 Monk 58, 8 Monk 53; a ready res on AoB Derv; under half health: nobody. Book: monks' energy 8 Monk 46; a ready res on Ele 2; under half health: nobody.",
+    "Backline monks alive: hook 3, Book 1. The main fight right now: even.",
+    "Pit NPCs: hook 2 knights, 2 archers, the Bodyguard; Book 1 knight, 0 archers, the Bodyguard.",
+    "Flags: hook holds the stand; its next boost in 86 s. hook's flag at its spawn in its base; Book's flag in the hands of its Dervish, at Book's front door, about 40 s from the stand at carrying speed. The next boost would give hook +10% morale to each of the 5 players below +10% (4 of them on death penalty: it takes 10% off each one's penalty). The flag run, spawn to stand, takes about 40 s carrying.",
+    "Last 30 s: no kill, no cap, no runner setting off."
    ],
    "questions": [
     {
-     "q": "What should <guild>'s split do now?",
+     "q": "What should hook's split do now?",
      "options": [
       {
        "key": "a",
@@ -1027,7 +693,105 @@
      ]
     },
     {
-     "q": "What should <guild>'s main team do now?",
+     "q": "What should hook's main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "c",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "d",
+       "text": "send one more to the split",
+       "free": "who"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/645edf3e-d46a-5710-ae11-a9e270dc116c#map",
+    "at": "9:09"
+   }
+  },
+  {
+   "n": 8,
+   "lines": [
+    "Corrupted Isle, 7:26.",
+    "Men 8 alive, main group of 5 at the greater stand area. Dz 8 alive, main group of 4 at the greater stand area.",
+    "Line-ups in party order: Men Hammer, AoB Derv, Ranger, Mesmer, Ritualist, Prot, 7 Monk, 8 Monk; Dz Hammer, Dervish, AoB Derv, Mes/A, Stand Mes, Prot, 7 Monk, 8 Monk.",
+    "Men's split: Hammer, Ranger, 8 Monk at Dz's back door. It reached Dz's base ground at 7:16, 10 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: Dervish.",
+    "Their answer: Dervish of Dz within reach of the split, no backline monk among them.",
+    "Away and dead. Men: nobody else away, nobody dead. Dz: Hammer picking up Dz's flag now; Mes/A standing apart at Dz's front door; 8 Monk standing apart at Dz's front door.",
+    "Bars of note. Men: AoB Derv (res Death Pact Signet); Ranger (interrupt Savage Shot, Distracting Shot); Mesmer (interrupt Psychic Instability, Complicate, Cry of Frustration; 1 of his skills not seen); Prot (Aegis).",
+    "Bars of note. Dz: Dervish (interrupt Lyssa's Haste); AoB Derv (res Death Pact Signet); Mes/A (interrupt Complicate, Power Spike); Stand Mes (interrupt Power Leak, Complicate, Power Spike; res Death Pact Signet); Prot (Aegis).",
+    "Death penalty and boosts. Men: nobody on death penalty; 8 boosted (+10%); backline monks: no death penalty. Dz: nobody on death penalty; backline monks: no death penalty.",
+    "Energy (counting a single high set), res, health. Men: monks' energy Prot 56, 7 Monk 53, 8 Monk 61; a ready res on AoB Derv; under half health: nobody. Dz: monks' energy Prot 57, 7 Monk 48, 8 Monk 59; a ready res on AoB Derv, Stand Mes; under half health: nobody.",
+    "Backline monks alive: Men 3, Dz 3. The main fight right now: even.",
+    "Pit NPCs: Men 2 knights, 2 archers, the Bodyguard; Dz 2 knights, 2 archers, the Bodyguard.",
+    "Flags: Dz holds the stand; its next boost in 106 s. Men's flag in the hands of its AoB Derv, at the greater stand area, about 15 s from the stand at carrying speed; Dz's flag at its spawn, being picked up by its Hammer. The next boost would give Dz +10% morale to each of the eight. The flag run, spawn to stand, takes about 47 s carrying.",
+    "Last 30 s: Dz's Hammer set off for its flag at 7:12; Dz capped at 7:12."
+   ],
+   "questions": [
+    {
+     "q": "What should Men's split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should Men's main team do now?",
      "options": [
       {
        "key": "a",
@@ -1047,7 +811,7 @@
       },
       {
        "key": "e",
-       "text": "send one more to the split:",
+       "text": "send one more to the split",
        "free": "who"
       },
       {
@@ -1069,8 +833,192 @@
     }
    ],
    "replay": {
-    "url": "",
-    "at": ""
+    "url": "https://gvg.report/report/55631140-b61e-5c8c-a84d-9282faf5febf#map",
+    "at": "7:26"
+   }
+  },
+  {
+   "n": 9,
+   "lines": [
+    "Corrupted Isle, 6:04.",
+    "Men 8 alive, main group of 5 at Men's front footies. NwAy 8 alive, main group of 6 at Men's front footies.",
+    "Line-ups in party order: Men Hammer, AoB Derv, Ranger, Mesmer, Ritualist, Prot, 7 Monk, 8 Monk; NwAy AoB Derv, Hammer, Monk 3 (WoC), Monk 4 (WoC), Mesmer, Prot, 7 Monk, 8 Monk.",
+    "Men's split: Ranger, Hammer, 8 Monk at NwAy's back footies. It reached NwAy's base ground at 5:44, 20 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: footmen.",
+    "Their answer: nobody yet.",
+    "Away and dead. Men: nobody else away, nobody dead. NwAy: Monk 4 (WoC) standing apart at NwAy's front door; 8 Monk standing apart at NwAy's pit.",
+    "Bars of note. Men: AoB Derv (res Death Pact Signet); Ranger (interrupt Distracting Shot, Savage Shot); Mesmer (interrupt Psychic Instability, Cry of Frustration, Complicate; res Flesh of My Flesh); Prot (Aegis); 8 Monk (1 of his skills not seen).",
+    "Bars of note. NwAy: AoB Derv (snare Signet of Pious Restraint; res Death Pact Signet); Monk 3 (WoC) (1 of his skills not seen); Monk 4 (WoC) (snare Caltrops); Mesmer (interrupt Complicate, Psychic Instability, Power Spike; res Flesh of My Flesh); Prot (Aegis).",
+    "Death penalty and boosts. Men: nobody on death penalty; backline monks: no death penalty. NwAy: nobody on death penalty; backline monks: no death penalty.",
+    "Energy (counting a single high set), res, health. Men: monks' energy Prot 44, 7 Monk 37, 8 Monk 62; a ready res on AoB Derv, Mesmer; under half health: nobody. NwAy: monks' energy Prot 57, 7 Monk 48, 8 Monk 62; a ready res on AoB Derv, Mesmer; under half health: nobody.",
+    "Backline monks alive: Men 3, NwAy 3. The main fight right now: even.",
+    "Pit NPCs: Men 2 knights, 2 archers, the Bodyguard; NwAy 2 knights, 2 archers, the Bodyguard.",
+    "Flags: NwAy holds the stand; its next boost in 73 s. Men's flag at its spawn in its base; NwAy's flag at its spawn in its base. The next boost would give NwAy +10% morale to each of the eight. The flag run, spawn to stand, takes about 47 s carrying.",
+    "Last 30 s: no kill, no cap, no runner setting off."
+   ],
+   "questions": [
+    {
+     "q": "What should Men's split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "c",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "d",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "e",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "f",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should Men's main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "c",
+       "text": "send one more to the split",
+       "free": "who"
+      },
+      {
+       "key": "d",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "e",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "f",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/862d6629-38f3-5359-a885-0285354ce534#map",
+    "at": "6:04"
+   }
+  },
+  {
+   "n": 10,
+   "lines": [
+    "Isle of Solitude, 5:44.",
+    "Team 7 alive, main group of 3 at the field on BcS's side. BcS 8 alive, main group of 5 at BcS's front door.",
+    "Line-ups in party order: Team AoB Derv, Hammer, Stand Mes, Mes/A, Ritualist, Prot, 7 Monk, 8 Monk; BcS Dervish, Paragon, Air Ele, Mesmer, Monk 5 (WoC), Prot, 7 Monk, Water Ele.",
+    "Team's split: Stand Mes, Ritualist, 8 Monk at BcS's back door. It reached BcS's base ground at 5:29, 15 s ago. Killed in the last 40 s: nothing. Hitting in the last 40 s: archers.",
+    "Their answer: nobody yet.",
+    "Away and dead. Team: AoB Derv carrying Team's flag, at Team's front footies; dead: Hammer (died 5:39 at BcS's pit); back at the base res in 16 s. BcS: Paragon standing apart at BcS's front door; Air Ele standing apart at BcS's front door; Monk 5 (WoC) standing apart at BcS's front door.",
+    "Bars of note. Team: AoB Derv (res Death Pact Signet); Stand Mes (interrupt Power Spike, Complicate, Cry of Frustration); Mes/A (interrupt Cry of Frustration, Complicate, Power Spike; res Flesh of My Flesh); Prot (Aegis); 7 Monk (1 of his skills not seen).",
+    "Bars of note. BcS: Air Ele (snare Ice Prison; res Death Pact Signet); Mesmer (interrupt Complicate, Leech Signet; res Resurrection Signet); Monk 5 (WoC) (res Resurrection Signet); Prot (Aegis); Water Ele (snare Mind Freeze, Winter's Embrace).",
+    "Death penalty and boosts. Team: 2 on death penalty, worst Hammer -15% (also Ritualist -15%); backline monks: no death penalty. BcS: nobody on death penalty; backline monks: no death penalty.",
+    "Energy (counting a single high set), res, health. Team: monks' energy Prot 57, 7 Monk 57, 8 Monk 60; a ready res on AoB Derv, Mes/A; under half health: nobody. BcS: monks' energy Prot 57, 7 Monk 62; a ready res on Air Ele, Mesmer, Monk 5 (WoC); under half health: nobody.",
+    "Backline monks alive: Team 3, BcS 2. The main fight right now: even.",
+    "Pit NPCs: Team 2 knights, 3 archers, the Bodyguard; BcS 1 knight, 3 archers, the Bodyguard.",
+    "Flags: BcS holds the stand; its next boost in 103 s. Team's flag in the hands of its AoB Derv, at Team's front footies, about 20 s from the stand at carrying speed; BcS's flag at its spawn in its base. The next boost would give BcS +10% morale to each of the eight. The flag run, spawn to stand, takes about 48 s carrying.",
+    "Last 30 s: BcS capped at 5:27; Team's Hammer died at 5:39."
+   ],
+   "questions": [
+    {
+     "q": "What should Team's split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "c",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "d",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "e",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "f",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should Team's main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "send one more to the split",
+       "free": "who"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/2c764dac-d2cb-50e3-a072-6b5b3bb9b633#map",
+    "at": "5:44"
    }
   }
  ]
