@@ -8,17 +8,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **NEW, 5 December (Fable Analysis 21: on the right track?).** Its verdict: right track (about 80%); the step from a
-  hypothesis that holds to a stored better call has no check yet. Asked: (1) runner after their cap: "out within 45 s",
-  waiting judged only where he could run (R-1014), or keep 15 s? (2) what makes the tests complete (three largest gaps,
-  fit, the whole-sentence count, then the report's form)? (3) December's matches read once as unseen before they are
-  taken in? (4) yes to its changes 1, 2, 3, 5 (the whole-sentence count; a check before a better call is stored; set 3
-  sealed against his blind marks; DIRECTION cut back, PLAN brought up to date)? Note: `fa21-on-track.md`.
+- **Answered 5 December, night: R-1055 to R-1060.** The one fit waits for set 3, the flag decisions and the Lord push;
+  yes to the next engine round; the runner after their cap not widened to 45 s (his view: within 10 s gives the better
+  flag advantage, Fable to test); tests complete when every major decision is accounted for; December read once as
+  unseen (his caution: a different flux); Fable Analysis 21's changes 1, 3, 5 taken.
 - **The second engine round: merged** (R-1051; trial run 47580328833 passed). Its facts are stored, nothing reads them
   (R-496); the price fit is not yet good to go (Fable Analysis 20), so no Train batch.
 - **His kinds of build: labelled to the end** (four rounds, "other" his definition, R-1054); on every team in the engine.
-- **Price fit (R-1052): not good to go (Fable Analysis 20).** Nothing needs it; no December match is stored; the faults of a match's last minutes belong to the push on the Lord. **Asked:** does the one fit wait for the push on the Lord and the flag decisions (a: wait, fit once, inputs tried on the side meanwhile; b: fit when the inputs and December are in, and again after the Lord push)? Recommended a.
-- **The next engine round, asked: yes to its list?** Facts only: a held team's run and the wait after its base res (H57); four or fewer alive, with the NPCs left and the other team's place (H58); the answer to their split with no monk (H56); the move home after a monk dies away (H53, H61); a monk under his own kill attempt and a second attempt of any kind (H40 with pressure); two mendings (a distance of 0 in the execution reading; the story's resign rule). Recommended yes.
+- **Price fit (R-1052): not good to go (Fable Analysis 20).** Nothing needs it; no December match is stored; the faults of a match's last minutes belong to the push on the Lord. It waits (R-1055).
+- **The next engine round: yes (R-1056).** Fable Analysis writes its specification; then a fresh Reading chat.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -40,7 +38,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-04; rulings to R-1054, SO THE NEXT RULING IS R-1055)
+## State (2026-12-04; rulings to R-1060, SO THE NEXT RULING IS R-1061)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
