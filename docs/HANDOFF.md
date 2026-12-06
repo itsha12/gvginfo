@@ -12,11 +12,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   yes to the next engine round; the runner after their cap not widened to 45 s (his view: within 10 s gives the better
   flag advantage, Fable to test); tests complete when every major decision is accounted for; December read once as
   unseen (his caution: a different flux); Fable Analysis 21's changes 1, 3, 5 taken.
-- **The second engine round: merged** (R-1051; trial run 47580328833 passed). Its facts are stored, nothing reads them
-  (R-496); the price fit is not yet good to go (Fable Analysis 20), so no Train batch.
-- **His kinds of build: labelled to the end** (four rounds, "other" his definition, R-1054); on every team in the engine.
-- **Price fit (R-1052): not good to go (Fable Analysis 20).** Nothing needs it; no December match is stored; the faults of a match's last minutes belong to the push on the Lord. It waits (R-1055).
-- **The next engine round: yes (R-1056).** Fable Analysis writes its specification; then a fresh Reading chat.
+- **NEW, 5 December, night (Fable Analysis 22): three of his words on the kinds of build.** (a) pure spike "usually hold
+  or only run when they get kills": hold the flag back, not run it (recommended), or hold the stand? (b) "full team
+  collapses" on a split: six or more of those alive (recommended), or all eight only? (c) split builds "creating
+  movement": the other team's time walking between places and how often they send players back (recommended), or else?
+- **Set 2's tests all read (Fable Analysis 22).** Follow-ups on C31 and C33; fresh builders at his word: C34 the runner
+  after their cap on flag advantage (R-1057), C35 win-chance movement accounted for (R-1058), C36 results by month
+  (R-1059). The third engine round stands with four small amendments (`fa22-batch-read.md`).
+- **Engine rounds:** the second merged (R-1051; trial 47580328833), nothing reads its facts (R-496); the third has his yes
+  (R-1056), a fresh Reading chat builds it. **Price fit:** not good to go; it waits (R-1055), so no Train batch.
 - **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
   and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
   form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
@@ -29,10 +33,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
   the wrong target when a collapse kills on a split (R-702); how much NPC damage makes a death "fed by NPCs"? Step 13a,
   a snare ready and unused: RJT v RACK 10:05 (https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map).
 - **The last minutes' view (R-975, R-977) after the fit of record; the team report's 13 points (R-982), on the site.**
-- **Answered 5 December: R-1044 to R-1048** (energy with his single high set; gains and costs ticked; usual deaths
-  for any team, report-form questions wait; set 2 leads with numbers down from deaths; H18 to H34 tested). R-1049: the price
-  is next fitted once, not now, after the next engine round with the next matches, at his word. On the fit's list:
-  `model.price_parts`' fixed list needs a part for every pair the screen can pick, its owner by meaning set by Fable Analysis. Suggested by Fable Analysis 19: the fit is the Train batch at the next engine round's checkpoint, after its trial, with the matches since 1 December, at his word; whether it waits for the push on the Lord is asked when it is due.
+- **Answered 5 December: R-1044 to R-1054** (search RULINGS). On the fit's list: `model.price_parts` needs a part for every pair.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
@@ -61,6 +62,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 4. **Reading** (the second round merged: `facts.py`, `energy.py` pool, `data/build_kinds.json`; ENGINE_NOTES 47). Next: a fresh Reading session takes the next round from Fable's specification once he answers the round's list; on it as item 6, `execution.py`'s 15 `dist or 1e9` places and `story.py`'s own resign rule. With the price fit, in one pass: the deaths model cut at the result's second (R-1053, the resign deaths and the Lord-kill wipe), and the model page's ten undefined terms mended in `modelpage.py` (ENGINE_NOTES 47).
 
 ## Decided by Claude this round (his to overrule)
+- For rates by the second, enough is 3,000 main-fight seconds and 30 matches a side, events shown beside; the engine takes nothing on a denial landing on hidden energy (R-1050) and H59 is closed; the pressure line stays at 225 and death penalty on pressure is read by the minute; the track's 'k' and the share line are counted in the third round and changed in none; H61 at level reads "no own death in the 10 s before"; H53's choice and H50 within a kind are closed as too few; heals are not tied to casts now; the third round's head 4 takes two facts from C31 (the other team's place at +15 and +30 s; the monk back fast) (Fable Analysis 22).
 - A team with a bar not seen whole keeps its kind (the switch stays off; hiding as many skills changes 1% of kinds); the model page's ten owed terms are mended by Reading in one pass with the fit and do not hold the merge; December's matches are fetched at about a hundred (R-1033); "other" and Singust are left out of tables by kind, and firm teams are shown apart; H58's choice is closed as not testable; a split with a monk on it is not compared (Fable Analysis 20).
 - An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
 - A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk (Fable Analysis 19). The chosen or driven cut of a fall back is dropped at his word.

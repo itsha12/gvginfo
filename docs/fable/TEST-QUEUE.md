@@ -23,15 +23,17 @@ the situations is not marked yet.
 ## 1. Running now
 | test | what it asks, in GvG terms | source |
 |---|---|---|
-| C27: H49 to H52, H59, H43 on the pool | to start (fresh Opus builder) on the final kinds (C33's final rows; firm teams shown apart) | set 2, situations 3, 5, 6, 8 |
 | C28: H53 to H55 | A backline monk dead away from home: stay or fall back by the base res clock, the fall back counted by its timing only; a flag in hand at the stand capped first, and cap second with both flags there; coming out again when their runner leaves. With the res record of situation 1 checked | set 2, situations 1, 4 |
 | C29: H56 to H58 | Their split with no monk met by as many or more with a monk, and followed to their pit; a held team's run through them, and its run once they pull out; four or fewer alive: where they make their stand (among their pit NPCs, in base, outside), by the NPCs left and by whether the other team is already in the pit, with a come back counted (H58 as he amended it). With the places of situation 2 checked | set 2, situations 2, 8, 6; his words, 5 December |
 | The second engine round (Reading) | His yes, 5 December. Heads 2 to 9 and the kill attempt's counts are built now on a branch; the kind of build on every team is last, from C30's rules once he has confirmed them; no landing and no trial before it | `fa19-spec-engine-round-2.md` (notes folder); DIRECTION, "What waits" |
 | C30: his kinds of build | Read (`c30-build-kinds.md`): the line-up tells the kind; eight questions are with him. Second job: the twelve most played "balanced" line-ups with two links each, for him to label; "no kill attempt" renamed on its page | his words, 5 December; Fable Analysis 19 |
-| C31: H60 at equal danger; who can stay after a monk dies away from home; H61 at level prices (count first) | follow-ups to c31 and c28 | his words, 5 December |
-| C32: the track's knocked-down state against the knockdown list; death penalty on pressure by a share of health and by the minute | checks on c32 | R-707 |
-| C33: what each kind does, in his own lines; kind against kind; C27's cells | the kinds, final | his words on the kinds |
 | Set 3 (our own split): specification | waits on his answer to Fable Analysis 21's change 3 (the route's answer sealed first); two page rules added from situations 1 and 2 | Fable Analysis 20's next wake |
+| C31: going home in a level game with its cost (kinds and strength held, the short step apart from a retreat from the stand); H60 by the whole match on casting.py's record | follow-ups to c31b | his H61 and H60 |
+| C33: C27's tables with matches beside seconds; H52 (b) against a control for the minute; H51's dead seconds checked and "away" cut by carrying a flag; the set check; all eight near a split by main team already home | follow-ups to c27 and c33 | set 2, situations 3 to 5 |
+| C32: every result that holds, month by month (September, October, November) | R-1059, his caution on December's flux | his words, 5 December |
+| C34: the runner after their cap on flag advantage (inside 10 s against 30 to 45 s) | R-1057 | his words, 5 December |
+| C35: win-chance movement accounted for, by his four families, on the development set | R-1058; R-1060 change 1 | his words, 5 December |
+| Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 
 ## 2. Next, in order
 | # | test | what it asks | source |
@@ -106,7 +108,7 @@ the situations is not marked yet.
 ## 5. Too few, for good (a permanent answer, not a queue item)
 H8 in his picture; H18; H22 as a comparison; H12 on heavier death penalty; H3; H9 by a snare carried (nearly
 every group has one); a runner killed before he picks up his flag (not readable; owed to him as a permanent
-limit, not yet told).
+limit, not yet told). H50 within a kind (two against three backline monks: each kind has one side only). H51 at exactly 7 v 8. H52 (b) for pure spike alone (85 boosts). H53's choice to stay or go home after a monk's death (30 stays).
 
 ## 5b. Too few for now (run again when matches are added)
 H24, the 8 monk alone against three, and one defender who is not a monk; H21's kills from keeping the runner
@@ -117,7 +119,7 @@ monks' energy; the ratio at seven against seven by who is dead; H43: fast spikes
 ## 6. Cuts left on filed tests (small; taken when that test is next opened)
 H29: whether the fight let the runner go. H30: whether the player kept home went to the NPCs. H33: where
 the res holder stood; the 40 to 60 s band. H34: kills inside one match; a push told by position. H35: the
-second at which a save became open. H43b: whether the team with the quick res was also killing in the 90 s after (a slide counts deaths, not who is winning). H47b: test 3 again with the fight state held (only if a reading comes to need it). H6b: by whether the player dead on the other team is a backline monk (his, set 2, situation 1: the team up will try for kills before it runs). F2: what became of the 28 flags lying by the stand (returned, or left to the end).
+second at which a save became open. H43b: whether the team with the quick res was also killing in the 90 s after (a slide counts deaths, not who is winning). H47b: test 3 again with the fight state held (only if a reading comes to need it). H6b: by whether the player dead on the other team is a backline monk (his, set 2, situation 1: the team up will try for kills before it runs). F2: what became of the 28 flags lying by the stand (returned, or left to the end). H59 by the order of events (a monk's drain in the 20 s after he swaps down against staying up). H49 on the spikers alone (players carrying the build's signature skill). Heals tied to their casts (C31's question; only if H60 by the match shows something).
 
 ## 7. His lines and marks that run against a filed result (kept; each is put to him only with the test that explains it)
 - Set 1, situation 8 (no rush to run again just after our cap) against H29 (run again: holds).
