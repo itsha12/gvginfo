@@ -1,0 +1,1077 @@
+{
+ "id": "set-3",
+ "title": "Ten situations to judge (third set: our own split)",
+ "placeholder": true,
+ "about": "Each is a real moment from a counted match, told as it stood at that second, with one team's own split on the other team's ground. Nothing here says what the team did or what happened next, and there is no win chance. Each asks two things at once, and one asks three. \"Split\" names who is on the split, where it stands, how long it has been there and what it has killed and is hitting; \"Their answer\" names who of the other team is within reach of it. Monk energy counts the monk's single high set (62 is full at no death penalty). Bars of note list, by player, snares (anything that cripples or slows), interrupts, res skills and Aegis.",
+ "how": "For each one: answer every question (A and B, and C where there is one), then tick what you expect your choice to gain and what it gives up, say in a line what happens if they do the other thing, and give your reason. One reason covers all the questions. \"First one thing, then another\" takes the order in its own line; \"depends on\" with what it depends on is a full answer. If a situation leaves out something you would need, say what in the last box. The replay link, behind \"Show what happened\", shows what the team did, so leave it until you have answered.",
+ "ticks": [
+  {
+   "text": "more kills"
+  },
+  {
+   "text": "fewer of our own deaths"
+  },
+  {
+   "text": "our flag in"
+  },
+  {
+   "text": "their flag or boost stopped"
+  },
+  {
+   "text": "their NPCs taken"
+  },
+  {
+   "text": "our NPCs kept"
+  },
+  {
+   "text": "death penalty on them"
+  },
+  {
+   "text": "something else:",
+   "free": true
+  }
+ ],
+ "situations": [
+  {
+   "n": 1,
+   "lines": [
+    "[placeholder, situation 1: arrived and not answered, a split of two] Map, match time.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Line-ups in party order.",
+    "Split. [placeholder, situation 1: arrived and not answered, a split of two] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 1: arrived and not answered, a split of two] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Away and dead (by place).",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Bars of note, first team.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Bars of note, second team.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Death penalty and boosts.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Backline monks alive.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Pit NPCs (no Lord health).",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Flags.",
+    "[placeholder, situation 1: arrived and not answered, a split of two] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "c",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "d",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "e",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "f",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 2,
+   "lines": [
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Map, match time.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Line-ups in party order.",
+    "Split. [placeholder, situation 2: arrived and not answered, a split of three or four] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 2: arrived and not answered, a split of three or four] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Away and dead (by place).",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Bars of note, first team.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Bars of note, second team.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Death penalty and boosts.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Backline monks alive.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Pit NPCs (no Lord health).",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Flags.",
+    "[placeholder, situation 2: arrived and not answered, a split of three or four] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "c",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "d",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "e",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "f",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 3,
+   "lines": [
+    "[placeholder, situation 3: the 8 Monk went with it] Map, match time.",
+    "[placeholder, situation 3: the 8 Monk went with it] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 3: the 8 Monk went with it] Line-ups in party order.",
+    "Split. [placeholder, situation 3: the 8 Monk went with it] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 3: the 8 Monk went with it] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 3: the 8 Monk went with it] Away and dead (by place).",
+    "[placeholder, situation 3: the 8 Monk went with it] Bars of note, first team.",
+    "[placeholder, situation 3: the 8 Monk went with it] Bars of note, second team.",
+    "[placeholder, situation 3: the 8 Monk went with it] Death penalty and boosts.",
+    "[placeholder, situation 3: the 8 Monk went with it] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 3: the 8 Monk went with it] Backline monks alive.",
+    "[placeholder, situation 3: the 8 Monk went with it] Pit NPCs (no Lord health).",
+    "[placeholder, situation 3: the 8 Monk went with it] Flags.",
+    "[placeholder, situation 3: the 8 Monk went with it] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 4,
+   "lines": [
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Map, match time.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Line-ups in party order.",
+    "Split. [placeholder, situation 4: answered, as many or more, with a backline monk] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 4: answered, as many or more, with a backline monk] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Away and dead (by place).",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Bars of note, first team.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Bars of note, second team.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Death penalty and boosts.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Backline monks alive.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Pit NPCs (no Lord health).",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Flags.",
+    "[placeholder, situation 4: answered, as many or more, with a backline monk] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 5,
+   "lines": [
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Map, match time.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Line-ups in party order.",
+    "Split. [placeholder, situation 5: answered, fewer than the split, no monk] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 5: answered, fewer than the split, no monk] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Away and dead (by place).",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Bars of note, first team.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Bars of note, second team.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Death penalty and boosts.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Backline monks alive.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Pit NPCs (no Lord health).",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Flags.",
+    "[placeholder, situation 5: answered, fewer than the split, no monk] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 6,
+   "lines": [
+    "[placeholder, situation 6: a full collapse] Map, match time.",
+    "[placeholder, situation 6: a full collapse] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 6: a full collapse] Line-ups in party order.",
+    "Split. [placeholder, situation 6: a full collapse] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 6: a full collapse] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 6: a full collapse] Away and dead (by place).",
+    "[placeholder, situation 6: a full collapse] Bars of note, first team.",
+    "[placeholder, situation 6: a full collapse] Bars of note, second team.",
+    "[placeholder, situation 6: a full collapse] Death penalty and boosts.",
+    "[placeholder, situation 6: a full collapse] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 6: a full collapse] Backline monks alive.",
+    "[placeholder, situation 6: a full collapse] Pit NPCs (no Lord health).",
+    "[placeholder, situation 6: a full collapse] Flags.",
+    "[placeholder, situation 6: a full collapse] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 7,
+   "lines": [
+    "[placeholder, situation 7: the main team meanwhile, losing] Map, match time.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Line-ups in party order.",
+    "Split. [placeholder, situation 7: the main team meanwhile, losing] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 7: the main team meanwhile, losing] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Away and dead (by place).",
+    "[placeholder, situation 7: the main team meanwhile, losing] Bars of note, first team.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Bars of note, second team.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Death penalty and boosts.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Backline monks alive.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Pit NPCs (no Lord health).",
+    "[placeholder, situation 7: the main team meanwhile, losing] Flags.",
+    "[placeholder, situation 7: the main team meanwhile, losing] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 8,
+   "lines": [
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Map, match time.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Line-ups in party order.",
+    "Split. [placeholder, situation 8: the main team meanwhile, their boost coming] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 8: the main team meanwhile, their boost coming] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Away and dead (by place).",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Bars of note, first team.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Bars of note, second team.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Death penalty and boosts.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Backline monks alive.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Pit NPCs (no Lord health).",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Flags.",
+    "[placeholder, situation 8: the main team meanwhile, their boost coming] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "And the flag?",
+     "options": [
+      {
+       "key": "a",
+       "text": "send a runner now:",
+       "free": "who"
+      },
+      {
+       "key": "b",
+       "text": "call a split player back to run it"
+      },
+      {
+       "key": "c",
+       "text": "let their boost land"
+      },
+      {
+       "key": "d",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "e",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "f",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 9,
+   "lines": [
+    "[placeholder, situation 9: hit nothing] Map, match time.",
+    "[placeholder, situation 9: hit nothing] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 9: hit nothing] Line-ups in party order.",
+    "Split. [placeholder, situation 9: hit nothing] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 9: hit nothing] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 9: hit nothing] Away and dead (by place).",
+    "[placeholder, situation 9: hit nothing] Bars of note, first team.",
+    "[placeholder, situation 9: hit nothing] Bars of note, second team.",
+    "[placeholder, situation 9: hit nothing] Death penalty and boosts.",
+    "[placeholder, situation 9: hit nothing] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 9: hit nothing] Backline monks alive.",
+    "[placeholder, situation 9: hit nothing] Pit NPCs (no Lord health).",
+    "[placeholder, situation 9: hit nothing] Flags.",
+    "[placeholder, situation 9: hit nothing] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "c",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "d",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "e",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "f",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  },
+  {
+   "n": 10,
+   "lines": [
+    "[placeholder, situation 10: the split loses one] Map, match time.",
+    "[placeholder, situation 10: the split loses one] Each team: alive, main group and where it stands.",
+    "[placeholder, situation 10: the split loses one] Line-ups in party order.",
+    "Split. [placeholder, situation 10: the split loses one] who is on it, where it stands, how long it has been on their ground, what it has killed and what it is hitting (last 40 s).",
+    "Their answer. [placeholder, situation 10: the split loses one] who of theirs is within reach of the split, with a backline monk or not; or nobody yet.",
+    "[placeholder, situation 10: the split loses one] Away and dead (by place).",
+    "[placeholder, situation 10: the split loses one] Bars of note, first team.",
+    "[placeholder, situation 10: the split loses one] Bars of note, second team.",
+    "[placeholder, situation 10: the split loses one] Death penalty and boosts.",
+    "[placeholder, situation 10: the split loses one] Energy (counting a single high set), res, health.",
+    "[placeholder, situation 10: the split loses one] Backline monks alive.",
+    "[placeholder, situation 10: the split loses one] Pit NPCs (no Lord health).",
+    "[placeholder, situation 10: the split loses one] Flags.",
+    "[placeholder, situation 10: the split loses one] Last 30 s."
+   ],
+   "questions": [
+    {
+     "q": "What should <guild>'s split do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "keep killing their NPCs"
+      },
+      {
+       "key": "b",
+       "text": "fight the players who came back"
+      },
+      {
+       "key": "c",
+       "text": "leave and rejoin the main team"
+      },
+      {
+       "key": "d",
+       "text": "leave and come back in by another way"
+      },
+      {
+       "key": "e",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "f",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "g",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    },
+    {
+     "q": "What should <guild>'s main team do now?",
+     "options": [
+      {
+       "key": "a",
+       "text": "fight on where it is"
+      },
+      {
+       "key": "b",
+       "text": "fall back to our footmen"
+      },
+      {
+       "key": "c",
+       "text": "fall back to our base"
+      },
+      {
+       "key": "d",
+       "text": "push in after their players who went back"
+      },
+      {
+       "key": "e",
+       "text": "send one more to the split:",
+       "free": "who"
+      },
+      {
+       "key": "f",
+       "text": "first one thing, then another:",
+       "free": "what first, then what"
+      },
+      {
+       "key": "g",
+       "text": "it makes little difference"
+      },
+      {
+       "key": "h",
+       "text": "depends on:",
+       "free": "what it depends on",
+       "depends": true
+      }
+     ]
+    }
+   ],
+   "replay": {
+    "url": "",
+    "at": ""
+   }
+  }
+ ]
+}
