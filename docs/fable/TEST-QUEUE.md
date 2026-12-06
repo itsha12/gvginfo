@@ -34,6 +34,9 @@ the situations is not marked yet.
 | J4 (C34): the split exception on the engine's split record; inside 10 s against 10 to 20 s held; the 30 early runs when down, listed | R-1057 | his words, 5 December |
 | J5 (C35): the fight's third of the movement by the step: kill attempts survived, energy bands, price steps with nothing near; each family's share under a tested decision | R-1058 | his words, 5 December |
 | J6: the seven other stored readings, one page each (his sentence, the measure, could the team choose, ten cases a side) | Fable Analysis 21's change 2, kept as our practice; reading 8's measure was blind | Fable Analysis 23's next wake |
+| J7 | The coverage step that stops on tested_after_cap (tools/golden/coverage.py): tested and facts keys named as not execution entries; run on trial 47612590887's artifact | C35, on main | not started |
+| Set 3 (our own split): the picker | fa23-trial-read.md Part 2 F; count first; seed 20261206; the route's answer sealed (fa23-set3-SEALED.md, notes folder only) | an Opus picker | not started |
+| The third engine round | trial read, merges with no Train batch (fa23-trial-read.md) | co-ordinator | to merge |
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 
 ## 2. Next, in order
