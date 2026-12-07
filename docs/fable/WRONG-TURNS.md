@@ -49,6 +49,7 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 41 | 7 Dec 2026 | A count held alike on the deaths model's fight state read in the same seconds: a forecast of the result held away the result (r5-C1; the brief was Fable Analysis 27's) |  | Hold a forecast only from before the choice. |
 | 42 | 7 Dec 2026 | A run's cost was read as a level against eight on eight, not as the two teams against each other in the same seconds. |  |  |
 | 43 | 7 Dec 2026 | A group test was put on a question that needs only who is away, and dropped most of the seconds it was about. |  |  |
+| 44 | 7 Dec 2026 | Item 9 was specified (by Fable Analysis 27, option b) as fights joined by who acts on whom. His marked rows read the main fight by the teams (R-335): a chase or a second door is the same fight | a need of his not delivered | The spec was checked against rulings on joining and leaving, not against how he counts a fight. |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a
