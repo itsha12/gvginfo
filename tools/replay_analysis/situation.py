@@ -40,7 +40,7 @@ Read from:
                    Every entry carries `place` (`Moments.place_words` of `place_at`) and `ground` (0, 1, 2), or `place_not_read` with the reason.
 Nothing is read past `Moments.over` (R-460): a second after it raises."""
 import collections
-from common import monk_kind, skill_row
+from common import monk_kind, skill_row, SPLIT_STEP
 from state import d
 
 BACK_S = 20                   # a player stood up at his base, or off a split record, this recently is coming back (Fable Analysis 25, specification 2)
@@ -212,8 +212,11 @@ def away_at(M, t, weapon=None):
     from features import _res_ready
     for tm in (1, 2):
         main = set(M.main_team(tm, t))                       # R-335 (ENGINE_NOTES 11), not the largest group by count (Fable Analysis 26, fa26-round4.md, mend 1)
-        for a in st.players[tm]:
-            if a in main and M.AL[a][t]:                      # main_team is read every SPLIT_STEP: a player dead at t is "dead", never main (H16 3:33)
+        u = t - t % SPLIT_STEP                               # main_team is kept every SPLIT_STEP and read at the even second u at or before t:
+        main_next = set(M.main_team(tm, min(u + SPLIT_STEP, M.T))) if u != t else main     # a player's place against it is read at a second where he
+        for a in st.players[tm]:                             # is alive or dead as he is at t (Fable Analysis 26, fa26-free.md, fault A): dead at t, "dead" (H16
+            in_main = (a in main_next) if (M.AL[a][t] and not M.AL[a][u]) else (a in main)  # 3:33); alive at t but dead at u, the next even second's main team
+            if in_main and M.AL[a][t]:
                 if any(s <= t < e for s, e in C["going"].get(a, ())):   # going back from the engine's set-off, whatever group `fights` still
                     out[a] = {"why": "running", "phase": "going back"}                # holds him in (Fable Analysis 26, fa26-round4.md, mend 2)
                 continue
