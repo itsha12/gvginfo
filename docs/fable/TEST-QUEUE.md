@@ -42,6 +42,8 @@ the situations is not marked yet.
 | Set 3: the site page's form | set-3.json in set 2's form, questions a list of two or three, lines "split" and "their answer"; no content until Fable Analysis has read the three | an Opus site builder | form built (set3-page, e284e2c8); content to fill in |
 | The third engine round | trial read, merges with no Train batch (fa23-trial-read.md) | co-ordinator | merged 0370cee4 |
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
+| C41 | The acceptance list: his 79 commentary calls as rows (game, second, team, kind, the inputs he named) | fa25-round-list.md Part 2, specification 1 | not started |
+| Engine round 4 | state, R-1064, state_moments, job_stretch, the carried list; flag_chain on his yes | fa25-round-list.md Part 2, specification 2 | waits for his yes |
 
 ## 2. Next, in order
 | # | test | what it asks | source |
