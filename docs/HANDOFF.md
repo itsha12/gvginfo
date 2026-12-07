@@ -8,7 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Asked 7 December: what 'expected' means for a kill to make (R-1083, R-1089; fa27-digest-batch2.md section 2).** (a) said of the edge (a kill is expected only where a side kills clearly more than it loses on those terms; even terms read 'even: kills both ways'), (b) said of the level, as round 4's labels do, (c) no word yet, both figures shown. Fable recommends (a).
+- **Answered 7 December: R-1090.** 'Expected' for a kill to make is said of the edge, as Fable recommended.
 - **Answered 7 December: R-1089.** "A kill to make" is stored as the measured rate, the names read from it for now; his examples shown beside the rates for him to rule whether a new rule is needed; his instinct that five on three at eight on eight is not "expected" (more intense fighting, no advantage) is tested.
 - **Answered 7 December, a fresh Fable read (docs/fable/fresh-read-2026-12-07.md): R-1086 to R-1088, his working view, to be tested.** A weapon carrier counts as a body for defence and is out for offence; the stay is giving up flag advantage for time eight against seven, maybe twice; the hybrid Ritualist is half a monk only in small fights. The read's changes to the next round go to Fable Analysis 27. Not blocking: one more commentary (a long eight on eight to a Lord push or 28:00); the line for a small fight, put to him with the cells when read.
 - **Round 4 merged into main, 7 December** (engine-round-4 c43cd227; trial 47874706915: 1,010 matches, 323 Classic, truths 15 of 15; ENGINE_NOTES 49). Fable Analysis 27 read seventy moments (docs/fable/fa27-digest-batch2.md, 4): the stored state agrees with the replay in every one. Three moment kinds are **not ready** (R-496, `statemoments.NOT_READY`): capped and nobody sent; their runner set off with none of ours out; free with the flag at home and no pickup. Nothing reads them, no count of state moments goes to him, and item 12's decisions replace them. The 14 plays whose job moved under piece 3 are not to be read as a job done (R-1085's pool).
@@ -45,7 +45,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-07; rulings to R-1089, SO THE NEXT RULING IS R-1090)
+## State (2026-12-07; rulings to R-1090, SO THE NEXT RULING IS R-1091)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
