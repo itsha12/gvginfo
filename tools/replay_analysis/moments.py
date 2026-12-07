@@ -3800,7 +3800,15 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
                 k["state_moments"] = [i for i, x in enumerate(sm) if abs(x["t"] - k["t"]) <= R4_LINK_S                # the joiner attaches them (fa25-parallel.md piece 8),
                                       or (span is not None and span[0] <= x["t"] <= span[1])]                     # and over the span of a late next flag or a flag held in hand (Fable Analysis 26, mend 6)
         out["flag_chain"] = _r4_names(m, C)
+    if R5_RECORDS["kill_terms"]:                              # round 5, item 11 (R-1084; brief-r5-11): the kill to make as terms, each second each fight both sides; no play reads it
+        import killrate
+        K = killrate.record(M)
+        for x in K: x["kills"] = {tm: [[t_, _r4_name(m, a)] for t_, a in v] for tm, v in x["kills"].items()}
+        out["kill_terms"] = {"stretches": _r4_names(m, K), "note": killrate.NOTE}
     return out
+
+
+R5_RECORDS = {"kill_terms": True}   # round 5's stored records, each behind its own switch (no play reads any of them, R-496)
 
 
 SERIES_STEP = 10 # the position series keeps the match's position this often (the match report's win chance line; `Moments.position_series`)
