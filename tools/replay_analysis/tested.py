@@ -22,6 +22,15 @@ Every reading also stores `results`: every direct result its window can see (R-1
 flags in and boosts each way, NPCs taken and lost, the death penalty put on each side), over its window and at 60 s and 90 s; a window that
 runs past the match's end is None, never nought (R-460).
 
+Round 4's carried list (piece 6, R-1067; fa25-parallel.md "Piece 6"; ENGINE_NOTES 49), facts only, nothing reads them (R-496):
+  every reading but 4 stores `flag_lead_after`: the scoreboard's flag lead of the reading's team at +120 and +240 s from its spot (C34's reading,
+    c34_ex.py: `Scoreboard.at(t)[tag]["flag_lead"]`); None where that second is at or past the match's end;
+  reading 8 is re-cut on C34b's bands (inside 10 s, 10 to 20, 20 to 30, 30 to 45, none by 45; c34b.py), with the seconds left on their boost clock at
+    our cap, his three exceptions and "down at the cap" as flags, and `hyp` reading R-1057 with C34b's sizes; the old 15 s band stays beside it;
+  reading 3 stores a res begun and a res landed apart (J10), whether the resed player lived 12 s (R-555), and free to choose as J8 read it;
+  reading 5 the living players at home at our cap; reading 1 the defending team's players already at home at the split's arrival;
+  reading 7 the stand's owner at the edge and the choice (a runner within 20 s; none in 60 s), as J9 read them.
+
 In code: add(M, recs, plays, attempts, deaths) runs every reading in place (moments.match_records)."""
 import collections
 from common import monk_kind
@@ -47,6 +56,19 @@ def _ids(m, tm, roles):
     for a in sorted(m.PL):
         if m.team(a) == tm: by[m.roles[a]].append(a)
     return [by[r][0] for r in roles if by.get(r)]
+
+
+LEAD_AFTER = (120, 240)        # the flag lead read at +120 and +240 s from a reading's spot (C34, J9; round 4's carried list, item 1)
+
+
+def lead_after(M, tm, t):
+    """The scoreboard's flag lead of team tm at +120 and +240 s from second t (c34_ex.py, j9_ex.py: `Scoreboard.at(u)[tag]["flag_lead"]`, never who holds
+    the stand), keyed "120" and "240"; None where that second is at or past the match's end (R-460: never read past `Moments.over`)."""
+    out = {}
+    for dt in LEAD_AFTER:
+        u = int(t) + dt
+        out[str(dt)] = None if u >= M.over else M.sb.at(u)[M.m.tag[tm]]["flag_lead"]
+    return out
 
 
 # ---- every direct result a reading's window can see (Fable Analysis 17's part 1, R-1045's list), for every reading
@@ -129,6 +151,20 @@ def _slots(M, _c={}):
     return _c[rid]
 
 
+def _home_at_arrival(M, tm, srec, def_ids):
+    """Players of the defending team tm alive in their own base or pit (`Moments.zone` in HOME, as reading 8's `at_home`) at the split's arrival: the
+    second the split record says it reached their base or pit (`reached`), else the second it crossed to their side (`crossed`); and which of the
+    first answer's defenders were among them (round 4's carried list, item 4; J6's "free to choose")."""
+    import moments
+    if not srec: return {"not_read": "the play carries no split record (jobs.split_plays' `split`)"}
+    t, how = (srec["reached"], "reached") if srec.get("reached") is not None else (srec.get("crossed"), "crossed")
+    if t is None: return {"not_read": "the split record holds neither a reached nor a crossed second"}
+    u = min(max(int(t), 0), M.T)
+    if u >= M.over: return {"not_read": "the split's arrival is at or past the match's end"}
+    home = [a for a in M.st.players[tm] if M.AL[a][u] and M.zone(a, u) in moments.HOME]
+    return {"t": u, "arrival": how, "n": len(home), "who": [M.m.roles[a] for a in home], "defenders": [M.m.roles[a] for a in def_ids if a in home]}
+
+
 def split_answers(M, plays, C=None):
     """On the defender's first play of each split (the first answer, jobs.split_plays): who went against how many came, the 8 Monk among
     them, a snare among them, a collapse within 60 s and who held a lone attacker; the 90 s result; and H24/H25 where they speak."""
@@ -171,6 +207,8 @@ def split_answers(M, plays, C=None):
                             "kills": sum(1 for t, x, tm in dts if tm == atm and inw(t))}}
         rec["after_90"]["attacker_dead"] = int(rec["after_90"]["split_dead"] > 0)
         rec["results"] = results(C, foe, p0, (60, 90))
+        rec["flag_lead_after"] = lead_after(M, foe, p0)
+        rec["home_at_arrival"] = _home_at_arrival(M, foe, a.get("split"), def_ids)
         hyp = []
         if k == 1:                                                         # H25: a lone attacker
             lone = "collapse" if coll else "holds alone" if a["call"] == "mirror" else "nobody" if a["call"] == "no answer" else "other"
@@ -225,6 +263,30 @@ def _res_casts(M):
     return out
 
 
+FREE_S = 20                    # free to choose a res: a ready holder in range at some second from the death to 20 s after (J8, fa23-set3-read.md B)
+LIVED_S = 12                   # a res that lives 12 s (R-555)
+
+
+def _free(M, a, td, ready):
+    """Free to choose a res, as J8 read it (j8_ex.py, j8.py): a ready res holder (`features._res_ready` at the death) alive and within CAST_R of the
+    body at some second from the death to FREE_S after. The body is where he lay at the death (else his last place in the 4 s before). {at_death,
+    within_20, nearest_at_death, first_in_s}; not read where no place of the body is in the record."""
+    from common import CAST_R
+    from state import d
+    T = M.T; u0 = min(int(td), T)
+    body = M.P[a][u0] or next((M.P[a][u] for u in range(u0, max(u0 - 4, -1), -1) if M.P[a][u]), None)
+    if body is None: return {"not_read": "no place of the body in the record at his death"}
+    best0 = first = None
+    for b in ready:
+        for k in range(FREE_S + 1):
+            u = min(u0 + k, T)
+            if not M.st.alive(b, u0 + k) or not M.P[b][u]: continue
+            ds = round(d(M.P[b][u], body))
+            if k == 0: best0 = ds if best0 is None else min(best0, ds)
+            if ds <= CAST_R and (first is None or k < first): first = k
+    return {"at_death": best0 is not None and best0 <= CAST_R, "within_20": first is not None, "nearest_at_death": best0, "first_in_s": first}
+
+
 def res_facts(M, C=None):
     """{(player, death second): facts} for every death before the match is over: at the main fight or not, a res ready on a living team mate,
     seconds to the base res, the res casts begun on him before it, when he stood again, the call and the 60 s after (c4_res_ex.py, c4_h33.py)."""
@@ -251,7 +313,8 @@ def res_facts(M, C=None):
                      "up": up, "back_before_res": bool(back), "down_s": round((min(up, nr) if up is not None else nr) - td, 1),
                      "own_deaths_60": sum(1 for x in dts[tm] if td + 0.5 <= x < td + 60), "kills_60": sum(1 for x in dts[3 - tm] if td <= x < td + 60),
                      "band": "under 20 s" if nr - td < 20 else "20 to 40 s" if nr - td < 40 else "40 to 60 s" if nr - td < 60 else "over 60 s",
-                     "left_s": round(over - td, 1), "results": results(C, tm, td, (60, 90))}
+                     "left_s": round(over - td, 1), "results": results(C, tm, td, (60, 90)),
+                     "res_begun_20": call == "resed within 20 s", "free": _free(M, a, td, ready), "flag_lead_after": lead_after(M, tm, td)}
                 hyp = []
                 if f["spot"] and call in ("resed within 20 s", "no res"):
                     over60, bm = nr - td >= 60, f["monk"] == "backline"
@@ -264,6 +327,19 @@ def res_facts(M, C=None):
     return out
 
 
+def _landed(M, a, td, d):
+    """A res landed, from the res record (J10: execution's `after`, kind "raised", and `raised` with the second its cast finished), apart from a res
+    begun (`res_begun_20`); and whether the resed player then lived LIVED_S (R-555): no death of his in the LIVED_S after he was raised, None where
+    the match ends inside them or he was not raised."""
+    af = d.get("after") or {}
+    if not af: return {"res_landed": {"not_read": "the death record holds no `after` (execution.death_after)"}}
+    rs = d.get("raised") if af.get("kind") == "raised" else None
+    if rs is None: return {"res_landed": False, "res_landed_s": None, "res_landed_20": False, "lived_12": None}
+    at = rs["at"]
+    lived = None if at + LIVED_S > M.over else not any(at < x <= at + LIVED_S for x in M.st.death_times.get(a, ()))
+    return {"res_landed": True, "res_landed_s": rs["after"], "res_landed_20": rs["after"] <= RES_NOW_S, "lived_12": lived}
+
+
 def res_chances(M, deaths, C=None):
     """Reading 3 on execution.deaths: each death record gets its res facts (`tested_call`). A death of the spot that has no record fails loudly (R-460)."""
     F = res_facts(M, C)
@@ -273,7 +349,7 @@ def res_chances(M, deaths, C=None):
         if d is None:
             if f["spot"]: raise ValueError(f"res reading: a death at the main fight with a res ready ({M.m.roles[a]} at {td}) has no death record")
             continue
-        d["tested_call"] = dict(f, reading="a death at the main fight and the res")
+        d["tested_call"] = dict(f, reading="a death at the main fight and the res", **_landed(M, a, td, d))
     return deaths
 
 
@@ -309,6 +385,7 @@ def push_in(M, recs, C=None):
                                  "their_lord": any(kd == "guild_lord" for u, kd in their),
                                  "kills": sum(1 for z in dts[3 - tm] if t <= z < nr), "own_deaths": sum(1 for z in dts[tm] if t <= z < nr)}
         rec["results"] = results(C, tm, t, (60, 90), {"to their res": nr})
+        rec["flag_lead_after"] = lead_after(M, tm, t)
         hyp = []
         if rec["call"] in ("pushes in", "holds the stand") and not rec["res_after_end"]:
             better = "holds the stand" if ri < 30 else "pushes in"
@@ -358,16 +435,47 @@ def _boost_ticks(caps, over, every):
     return B
 
 
+TALLY_BEFORE_S = 30            # T1's stop: the highest tally of ours (`Moments.lead_value`, R-408) in the 30 s before our cap, every 2 s (t1.py `lead_max`)
+T1B = {"id": "T1 decision B", "verdict": "holds under 0.6; a trade from 0.6 to 1.3; too few at 1.3 or more",
+       "words": "after our own cap with their run out, running again at once (a double run or within 10 s on the set-off clock) leaves us further ahead on flags "
+                "two minutes later, with fewer boosts for them and fewer own deaths; staying buys kills and seconds with our main team bigger",
+       "size": {"under 0.6": {"change in flag lead to +120, flags": 0.22, "their boosts in 240 s": -0.20, "own deaths in 60 s": -0.33, "kills in 60 s": -0.28, "our boosts in 240 s": -0.07},
+                "0.6 to 1.3": {"change in flag lead to +120, flags": "+0.28 to +0.36 (leans)", "kills in 60 s": "-0.50 to -1.01", "our boosts in 240 s": "-0.23 to -0.34",
+                               "their boosts in 240 s": "no difference", "own deaths in 60 s": "no difference", "reading": "a trade: no better call"},
+                "1.3 or more": "too few (56 decisions)"},
+       "unit": "runs again less stays (40 s or later), held alike on fight state, alive, minute and strength, outside his three exceptions, by the highest tally "
+               "of ours in the 30 s before our cap", "source": "t1-power-running.md (T1) 3c"}
+
+
+def _power(M, T, c, rows):
+    """Reading 5 on T1's clock (t1.py, decision B): our next runner's set-off from our cap (the engine's flag row after the cap, `off`, R-548; the
+    row's own mark of a double run first), banded double run / within 10 s / 10 to 20 / 20 to 40 / 40 to 90 / nobody by 90; and `tally_before`,
+    the highest tally of ours in the 30 s before our cap, with its band (under 0.6; 0.6 to 1.3; 1.3 or more)."""
+    if c >= M.over: return {"power_not_read": "the cap is at or after the match's end (`Moments.over`): nothing is read past it (R-460)"}
+    nf = min((f for f in rows if f["tm"] == T and f.get("pickup") is not None and f["pickup"] > c - 1), key=lambda f: f["pickup"], default=None)
+    gap = None if nf is None else nf.get("off", nf["s0"]) - c
+    band = ("double run" if nf is not None and nf.get("double") else "nobody by 90 s" if gap is None or gap > 90
+            else "within 10 s" if gap <= 10 else "10 to 20 s" if gap <= 20 else "20 to 40 s" if gap <= 40 else "40 to 90 s")
+    v = [M.lead_value(T, t) for t in range(max(int(c - TALLY_BEFORE_S), 0), int(c), 2)]
+    v = [x for x in v if x is not None]
+    tb = max(v) if v else None
+    ex, _sp, _inz = _exceptions(M, T, c)
+    return {"exceptions": ex, "clean": not any(ex.values()), "set_off_band": band, "set_off_s": None if gap is None else round(gap, 1), "tally_before": tb,
+            "tally_band": None if tb is None else "under 0.6" if tb < 0.6 else "0.6 to 1.3" if tb < 1.3 else "1.3 or more"}
+
+
 def run_again(M, plays, C=None):
     """At each cap of ours while a run of theirs is out (c4_h29.py): seconds from our cap to our next runner leaving, their flag's seconds from in,
     and the result (our next cap before their boost, their flag in, their runner dead, kills and own deaths in 60 s, boosts in 180 s). Stored on our
     flag play against that run of theirs (the play whose clock holds their run), else the play that tells the pair, else the opening's play; a cap
     no play tells is returned (the match's `tested_unplaced`, counted on the run's output, R-460)."""
-    import bisect
+    import bisect, moments
     from common import BOOST_EVERY
     st, over, m = M.st, M.over, M.m
     C = C or _Ctx(M)
     R, caps, B = C.runs, C.caps, C.B
+    import jobs
+    rows_ = jobs._flag_rows(M)
     dts = {tm: sorted(td for a in st.players[tm] for td in st.death_times.get(a, ()) if td < over) for tm in st.teams}
     first_after = lambda ts, t: (lambda i: ts[i] if i < len(ts) else None)(bisect.bisect_right(ts, t))
     fl = [p for p in plays if p["play"] == "flag" and isinstance(p.get("clock"), dict)]
@@ -385,15 +493,23 @@ def run_again(M, plays, C=None):
         their_boost = first_after(B[3 - T], c)
         qend = q["end"] if q["end"] is not None else over
         rec = {"cap": round(c, 1), "next_run_s": None if gap is None else round(gap, 1), "call": call, "their_runner": m.roles[q["runner"]],
-               "their_left": round(q["leave"], 1), "their_in_s": round(qend - c, 1), "opening": c < OPENING_S, "left_s": round(over - c, 1),
+               "their_left": round(q["leave"], 1), "their_in_s": round(qend - c, 1), "opening": c < OPENING_S, "left_s": round(over - c, 1), "under_90_left": over - c < 90,
                "after": {"ours_before_their_boost": bool(own_next is not None and (their_boost is None or own_next < their_boost) and own_next <= over),
                          "their_flag_in": q["how"] == "captured", "their_runner_dead": any(q["leave"] <= z <= qend + 1 for z in q["runner_deaths"]),
                          "kills_60": sum(1 for z in dts[3 - T] if c <= z < c + 60), "own_deaths_60": sum(1 for z in dts[T] if c <= z < c + 60),
                          "own_boosts_180": sum(1 for z in B[T] if c <= z < c + 180), "their_boosts_180": sum(1 for z in B[3 - T] if c <= z < c + 180)},
-               "results": results(C, T, c, (60, 90, 180))}
+               "results": results(C, T, c, (60, 90, 180)), "flag_lead_after": lead_after(M, T, c)}
+        u_ = min(int(c), M.T); home_ = [a for a in st.players[T] if M.AL[a][u_] and M.zone(a, u_) in moments.HOME]
+        rec["at_home"] = {"n": len(home_), "who": [m.roles[a] for a in home_]}     # living players at home at our cap (round 4's carried list, item 4)
+        rec.update(_power(M, T, c, rows_))
         hyp = []
         if not rec["opening"] and call in ("runs again at once", "stays"):
             hyp.append(dict(H29, better="runs again at once", matched=call == "runs again at once"))
+        if not rec["under_90_left"] and "power_not_read" not in rec:
+            h = dict(T1B, case=rec["tally_band"], clock="set-off", set_off=rec["set_off_band"])
+            if rec["tally_band"] == "under 0.6" and rec["clean"]:
+                h.update(better="runs again (double run or within 10 s of our cap)", matched=rec["set_off_band"] in ("double run", "within 10 s"))
+            hyp.append(h)
         rec["hyp"] = hyp
         # Where it is stored: our flag play against their run (its clock holds their run); where the pair of runs is told once from their side
         # (our runner set off first: R-521, every run told once), their play against our run, whose clock ends at this cap. `tm` on the stored
@@ -440,6 +556,7 @@ def help_cost(M, plays, C=None):
                          "rest_dead": sum(1 for td, a in dd if a not in hid | rid_),
                          "kills": sum(1 for a in st.players[3 - tm] for td in st.death_times.get(a, ()) if t0 <= td < t1 + HELP_AFTER_S and td < over)}}
         rec["results"] = results(C, tm, t0, (60, 90), {"the push and 20 s": t1 + HELP_AFTER_S})
+        rec["flag_lead_after"] = lead_after(M, tm, t0)
         rec["hyp"] = [dict(H32, better="help of one or two", matched=call == "help of one or two")] if q is not None else []
         p["tested_call"] = rec
     return plays
@@ -493,6 +610,26 @@ def monk_energy(M, a, t0, _c={}):
     return None
 
 
+RUN_SOON_S, NO_RUN_S = 20, 60  # J9's choice at a numbers edge: a run of ours leaving within 20 s, against none in 60 s (j9.py)
+
+
+def _edge_choice(M, C, tm, t0):
+    """At a numbers edge of team tm (reading 7), as J9 read it (j9_ex.py, j9.py): the stand's owner at the edge ("ours", "theirs", "nobody";
+    `GameState.stand_owner`) and how long held; each team's flag as the scoreboard has it (`Scoreboard.flag`: spawn, carried, dropped); and the
+    choice on the flag runs (`flag_runs`): "a run already out", "runner within 20 s", "no run in 60 s", "runner at 20 to 60 s"."""
+    st, m = M.st, M.m
+    u = int(t0)
+    own, since = st.stand_owner(u)
+    runs = [q for q in C.runs if q["tm"] == tm]
+    out_now = any(q["leave"] <= t0 and (q["end"] is None or q["end"] > t0) for q in runs)
+    nxt = min((q["leave"] - t0 for q in runs if q["leave"] > t0), default=None)
+    choice = ("a run already out" if out_now else "runner within 20 s" if nxt is not None and nxt <= RUN_SOON_S
+              else "no run in 60 s" if nxt is None or nxt > NO_RUN_S else "runner at 20 to 60 s")
+    return {"stand": "nobody" if own is None else "ours" if own == tm else "theirs", "stand_held_s": round(u - since, 1) if own else None,
+            "flags": {"ours": M.sb.flag(tm, u)[0], "theirs": M.sb.flag(3 - tm, u)[0]}, "choice": choice,
+            "next_run_s": None if nxt is None else round(nxt, 1), "choice_window_past_end": t0 + NO_RUN_S > M.over}
+
+
 def monks_low(M, plays, C=None):
     """On each numbers play of the team up (not after a wipe; c7_h6r.py): their backline monks in the fight (energy.record's reading of who), each
     one's energy on the reliable reading, the mean, the seconds since the edge arose, and kills and own deaths in 60 s."""
@@ -507,7 +644,8 @@ def monks_low(M, plays, C=None):
         rec = {"reading": "a numbers edge and their monks' energy", "energy_ok": bool(E.ok), "since_arose_s": None if not p.get("clock") else int(t0 - p["clock"]["arose"]),
                "edge": p.get("numbers"), "source": p.get("source"), "left_s": round(over - t0, 1),
                "after": {"kills_60": sum(1 for z in dts[3 - tm] if t0 <= z < t0 + 60), "own_deaths_60": sum(1 for z in dts[tm] if t0 <= z < t0 + 60)},
-               "results": results(C, tm, t0, (60, 90))}
+               "results": results(C, tm, t0, (60, 90)), "flag_lead_after": lead_after(M, tm, t0)}
+        rec.update(_edge_choice(M, C, tm, t0))
         if E.ok:
             u = min(max(int(t0), 0), T)
             X = [a for a in M.main_team(tm, u) if M.AL[a][u]] or [a for a in st.players[tm] if M.AL[a][u]]
@@ -605,6 +743,81 @@ H31 = {"id": "H31", "verdict": "holds", "words": "after their cap with no run of
        "unit": "by band, from their cap", "source": "docs/opus/hypotheses-4.md H31"}
 
 
+SET_OFF_SOON, SET_OFF_LATE, SET_OFF_NONE = 10, 45, "none by 45 s"     # reading 8 on the set-off clock (Fable Analysis 25's T1 read: before their cap; within 10 s after; 10 to 45 s after; none by 45 s)
+BANDS_10 = ((10, "inside 10 s"), (20, "10 to 20 s"), (30, "20 to 30 s"), (45, "30 to 45 s"))      # C34b's bands on the leave clock (c34b.py `band`)
+NONE_10 = "nobody out by 45 s"
+FULL_MORALE = 10               # their team at full morale: every living player of theirs at +10 (c34b.py `full`)
+R1057 = {"id": "R-1057", "verdict": "holds on the leave clock", "words": "after their cap with no run of ours out, a runner out inside 10 s gives a better flag lead than one out at 10 to 20 s, "
+         "at no cost in kills or deaths. Holds on the leave clock; 427 of 457 inside-10 s runners had set off before their cap; the lasting gain is the "
+         "flag waiting at the stand (+0.36 flags at two and four minutes, T1)",
+         "clock": "the leave clock (his runner leaves his base: `band_10`); the set-off clock is stored beside it (`set_off`, R-548), and the flag waiting at the stand when theirs lands (`flag_waiting_at_their_cap`)",
+         "size": {"inside 10 s less 10 to 20 s, outside his three exceptions": {"flag lead +120 s": 6.8, "flag lead +240 s": 6.4, "our boosts in 240 s": 0.05,
+                                                                                "their boosts in 240 s": "no difference", "kills in 40 s": "no difference",
+                                                                                "own deaths in 40 s": "no difference", "kills in 90 s": 0.18, "own deaths in 90 s": "no difference"},
+                  "with a split of theirs in our base or pit": {"inside 10 s less 30 to 45 s, kills in 40 s": -0.28, "verdict": "leans"},
+                  "down at the cap": "no verdict (31 early runs listed, c34b.md section 4)",
+                  "their main team in our base": "too few"},
+         "waiting at the stand when theirs lands, less not waiting": {"flag lead +120, flags": 0.36, "flag lead +240, flags": 0.36, "s to our cap": -40},
+         "unit": "held alike on fight state, numbers, minute and strength (hall not held); flag lead in the scoreboard's seconds", "source": "c34b.md (Opus Builder C34, J4); t1-power-running.md (T1) 5b; R-1057"}
+
+
+def _held_in_base(M, T, c):
+    """C34's second exception, "our main team held in base, down players, carrying DP" (c34b.py `exc`): a spot of h4_ex.py's (every 2 s, team T two or
+    more down, no life of its flag under way, `features._fight_base` -1) within 2 s before to 4 s after the cap, and its living players' morale summed
+    below nought."""
+    import features, math
+    st, over = M.st, M.over
+    spans = [(L["start"], L["end"] if L["end"] is not None else over) for L in M.flag_lives() if L["team"] == T]
+    alive = lambda tm, t: sum(1 for a in st.players[tm] if st.alive(a, t))
+    stuck = False
+    lo = max(0, math.ceil(c - 2)); lo += lo % 2                       # the kit's spots are read on even seconds from 0 (h4_ex.py)
+    for t in range(lo, min(int(over), int(c + 4) + 1), 2):
+        if t > c + 4 or any(s <= t <= e for s, e in spans): continue
+        if alive(3 - T, t) - alive(T, t) < 2: continue
+        if features._fight_base(M.sb, T, t) != -1: continue
+        stuck = True; break
+    mor = sum(st.morale(a, c) for a in st.players[T] if M.AL[a][min(int(c), M.T)])
+    return stuck and mor < 0
+
+
+def _exceptions(M, A, c):
+    """His three exceptions (4 December) for team A at second c, as C34b and T1 read them (c34b.py `exc`): their team at full morale; our main team
+    held in base, down players, carrying death penalty; a split record of theirs open with 2 or more of it alive in our base or pit. Returns the
+    flags, the open split records and the "in our base or pit" test."""
+    import moments
+    st = M.st; F = 3 - A; u = min(int(c), M.T)
+    full = [st.morale(a, c) for a in st.players[F] if M.AL[a][u]]
+    inz = lambda a: st.alive(a, u) and M.zone(a, u) in moments.THEIRS
+    sp = [x for x in M.attempts() if x["tm"] == F and x["kind"] == "split" and x.get("solo") != "other" and x["t0"] <= u <= x["t1"]]
+    ex = {"their_morale_full": bool(full) and all(v >= FULL_MORALE for v in full), "held_in_base": _held_in_base(M, A, c),
+          "split_in_base": any(sum(1 for a in x["ids"] if inz(a)) >= 2 for x in sp)}
+    return ex, sp, inz
+
+
+def _recut(M, C, A, c, gap, own_next, attempts):
+    """Reading 8 re-cut (round 4's carried list, item 2; C34b, c34b.py, c34b_ex.py): the band on C34b's clock (the leave less the cap, nought where the
+    runner left at most 1 s before it), the seconds to our next cap and the seconds then left on their first boost clock (their cap + 120: negative =
+    their boost went through first), his three exceptions and "down at the cap" as flags, and `clean` (none of the three)."""
+    import moments
+    from common import BOOST_EVERY
+    st, m, over = M.st, M.m, M.over
+    if c >= over: return {"recut_not_read": "the cap is at or after the match's end (`Moments.over`): nothing is read past it (R-460)"}
+    F = 3 - A; u = min(int(c), M.T)
+    g = None if gap is None else max(0.0, gap)
+    band = next((b for lim, b in BANDS_10 if g is not None and g <= lim), NONE_10)
+    cg = None if own_next is None or own_next > over else own_next - c
+    ex, sp, inz = _exceptions(M, A, c)
+    own = sum(1 for a in st.players[A] if M.AL[a][u]); foe = sum(1 for a in st.players[F] if M.AL[a][u])
+    import jobs
+    g_ = min((f for f in jobs._flag_rows(M) if f["tm"] == A and (f.get("e") is None or f["e"] > c)), key=lambda f: f.get("off", f["s0"]), default=None)      # T1's set-off clock (t1.py, C34 rebuilt)
+    go = None if g_ is None else g_.get("off", g_["s0"]) - c
+    so = SET_OFF_NONE if go is None or go > SET_OFF_LATE else "before their cap" if go < 0 else "within 10 s after" if go <= SET_OFF_SOON else "10 to 45 s after"
+    wait = bool(M.sb.at(max(int(c) - 1, 0))[m.tag[A]]["backup_flag"])           # T1's 5b: the scoreboard's backup flag one second before their cap
+    return {"set_off": so, "set_off_s": None if go is None else round(go, 1), "flag_waiting_at_their_cap": wait, "band_10": band, "leave_s_10": None if g is None else round(g, 1), "cap_gap_s": None if cg is None else round(cg, 1),
+            "clock_left_s": None if cg is None else round(BOOST_EVERY - cg, 1), "exceptions": ex, "clean": not any(ex.values()), "down_at_cap": own < foe,
+            "split_open": bool(sp), "their_main_in_base": sum(1 for a in M.main_team(F, u) if inz(a))}
+
+
 def after_cap(M, attempts=None, C=None):
     """At each capture of team B at second c with no run of A's out (no flag of A's whose carrier had left before c and that had not ended;
     c4_h31.py), one row for A: seconds from c to A's next run on each clock (off, the runner turned for home, R-498; the pickup; the leave, the
@@ -639,12 +852,19 @@ def after_cap(M, attempts=None, C=None):
                          "our_death_20": any(c - 20 <= td < c for td, _ in C.dts[A]), "at_home": home,
                          "r1014": "not read: the engine has no function for R-1014's three tests yet"},
                "ours_before_their_boost": bool(own_next is not None and (tb is None or own_next < tb) and own_next <= over),
-               "results": results(C, A, c, (45, 60, 90, 180))}
+               "results": results(C, A, c, (45, 60, 90, 180)), "flag_lead_after": lead_after(M, A, c)}
+        rec.update(_recut(M, C, A, c, gap, own_next, attempts))
         hyp = []
         if not rec["opening"] and not rec["under_90_left"]:
             h = dict(H31, case=band)
             if not rec["state"]["down"]:
                 h.update(better="within 15 s", matched=band == "within 15 s")     # no better call where A was down at c (the one condition the test did not show it)
+            hyp.append(h)
+            h = dict(R1057, case=rec.get("band_10"))                                # C34b's reading of his view (R-1057): a reading, not advice
+            if rec["clean"] and not rec["down_at_cap"]:
+                h.update(better="inside 10 s", matched=rec["band_10"] == "inside 10 s")
+            elif rec["exceptions"]["split_in_base"]:
+                h.update(case_exception="a split of theirs in our base or pit: the runner held to 30 to 45 s goes with more kills in 40 s (a lean); no better call named")
             hyp.append(h)
         rec["hyp"] = hyp
         out.append(rec)
