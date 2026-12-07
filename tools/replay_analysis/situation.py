@@ -245,9 +245,10 @@ def away_at(M, t, weapon=None):
                     out[a] = {"why": "back", "from": "base res" if _deaths(M, a, u1) else "stood up", "since": u1}; continue
             left = [e for s, e in on.get(a, ()) if t - BACK_S <= e < t]
             if left:                                          # fault B (Fable Analysis 26, fa26-free.md) waits for the next round; two fields stored so the trial counts it, no test on either:
-                e1 = max(left)                                # how the span ended, and whether he is in main_team at the second it ended
-                out[a] = {"why": "back", "from": "split", "since": e1, "split_end": C["split_ends"].get((a, e1)),
-                          "in_main_team_at_end": a in set(M.main_team(tm, min(int(e1), M.T)))}; continue
+                e1 = max(left)                                # how the span ended, and whether he is in main_team once it has ended: the first main team kept
+                ue = int(e1) - int(e1) % SPLIT_STEP + SPLIT_STEP   # after his span's last second (at the step holding that second he is still on the split,
+                out[a] = {"why": "back", "from": "split", "since": e1, "split_end": C["split_ends"].get((a, e1)),     # so read there it was False on all 968)
+                          "in_main_team_at_end": a in set(M.main_team(tm, min(ue, M.T)))}; continue
             out[a] = {"why": "other"}
     for a, v in out.items():
         if M.P[a][t]:
