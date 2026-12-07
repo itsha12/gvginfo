@@ -199,8 +199,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   gives way to his marks, to an even divide (R-335) and to a held base (R-506), and it is never cited as a ruling.
 - Item 14c (branch `r5-main-team`, 7 December): `Moments.main_alive(tm, t)` (the main team's living players) is read
   in place of the largest group (`Moments.MAIN`) by `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`
-  (with the other side's place at +15 and +30 s), `facts3.home_moves`, reading 3 (`tested.res_facts`) and the legs
-  (`away`, `_purpose`), one commit each. No grouping changed; `MAIN` is still built and read by nothing else. On the
+  (with the other side's place at +15 and +30 s), `facts3.home_moves` and reading 3 (`tested.res_facts`), one commit
+  each. The legs (`away`, `_purpose`) were moved and reverted (fc2ba66a, then its revert): they wait on item 9. No
+  grouping changed; `MAIN` is still built, and read only by the legs. On the
   development set: 323 Classic pass at every step; the facts readers move no play; the legs move 61 plays (pushes on a
   flagger, through "going back"), and the flag lead (which reads "going back"). Hand checks, ten a reader, in the
   notes folder (`r5-14c.md`): the swap is right where the largest group was a split far away, wrong where the main team
