@@ -759,11 +759,12 @@ def ratio_job(dmg_k, mon_k, dmg_o, mon_o):
 
 
 def main_counts(M, tm, t, carrier_out=True, t_end=None):
-    """[damage dealers (R-457: not a backline monk), backline monks] of team tm's main group (Moments.MAIN) at second t (c18_ex.py's samples). A weapon character
+    """[damage dealers (R-457: not a backline monk), backline monks] of team tm's main team (R-335; `Moments.main_alive`, its living players; item 14c)
+    at second t (c18_ex.py's samples). A weapon character
     carrying a flag is out of the damage count (R-1064), by the second (R-1077): with t_end, out when he carries for the greater part of t to t_end;
     carrier_out=False gives the count before it (`main_damage_all`)."""
-    u = min(max(int(t), 0), len(M.MAIN[tm]) - 1)
-    g = M.MAIN[tm][u] or frozenset()
+    u = min(max(int(t), 0), M.T)
+    g = M.main_alive(tm, u)
     mk = sum(1 for a in g if monk_kind(M.m, a) == "backline")
     if not carrier_out: return [len(g) - mk, mk]
     return [len(g) - mk - (carriers_out_over(M.m, M.st, g, u, t_end) if t_end is not None else carriers_out(M.m, M.st, g, u)), mk]
@@ -773,7 +774,7 @@ def ratio_plays(M, plays):
     """Head 7 in place (`facts` = {"ratio": ...}): on every split play (both sides; jobs.py's own counts in `beside`) the job at the split (this side's
     damage against the other side's monks there) and at the main fight (the split and its defenders left out, at the phase's middle), and whether the
     defence put more backline monks on the split than it brought (their monks drawn to the split); on every numbers play, the job at the main fight at
-    its start (Moments.MAIN). A main group with nobody in it is not read."""
+    its start (the main team of R-335, `Moments.main_alive`; item 14c). A main group with nobody in it is not read."""
     for p in plays:
         b = p.get("beside") or {}
         if p["play"] == "split" and "split" in b and "defence" in b and isinstance(b.get("main"), dict):
