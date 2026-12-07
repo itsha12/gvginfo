@@ -40,30 +40,14 @@ Read from:
                    Every entry carries `place` (`Moments.place_words` of `place_at`) and `ground` (0, 1, 2), or `place_not_read` with the reason.
 Nothing is read past `Moments.over` (R-460): a second after it raises."""
 import collections
-from common import monk_kind, skill_row, SPLIT_STEP
+from common import monk_kind, SPLIT_STEP
 from state import d
 
 BACK_S = 20                   # a player stood up at his base, or off a split record, this recently is coming back (Fable Analysis 25, specification 2)
-WEAPON_PRIMARY = ("Warrior", "Ranger", "Dervish", "Paragon")      # weapon characters by primary (R-344, R-1064)
-DAGGER_TYPES = ("Lead Attack", "Off-Hand Attack", "Dual Attack")   # an Assassin with WEAPON_DAGGERS or more of these on his bar is a weapon character
-WEAPON_DAGGERS = 2
-# R4-JOIN WEAPON SWAP: when piece 3 lands, `common.weapon_character` replaces the stand-in here, and only here (the joiner, R-1070):
-#     from common import weapon_character as WEAPON
-WEAPON = None                 # set below to the stand-in; every reading of this module asks WEAPON when no weapon is passed
+# R4-JOIN WEAPON SWAP (done at the join of piece 3): the state and the plays tell a weapon character the same way, by `common.weapon_character`
+# (R-344, R-1064; the caster assassin told by his bar, R-1072). Every reading of this module asks WEAPON when no weapon is passed.
+from common import weapon_character as WEAPON
 JOB = {"ours": 1, "theirs": 2, "both meet": "both", "neither meets": "none"}
-
-
-def weapon_standin(m, a):
-    """Is this player a weapon character (R-1064; the stand-in until `common.weapon_character` is joined): primary Warrior, Ranger, Dervish or Paragon, or
-    an Assassin with two or more Lead, Off-Hand or Dual attacks on his bar."""
-    p = m.A[a].get("p")
-    if p in WEAPON_PRIMARY: return True
-    if p != "Assassin": return False
-    rows = [skill_row(b, m.sk(b)) for b in m.A[a].get("bar") or [] if b]
-    return sum(1 for r in rows if r and r.get("type") in DAGGER_TYPES) >= WEAPON_DAGGERS
-
-
-WEAPON = weapon_standin        # R4-JOIN WEAPON SWAP (above): the stand-in until piece 3
 
 
 def _cache(M):
