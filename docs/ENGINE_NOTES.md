@@ -1956,3 +1956,127 @@ index pointing here. Read the section for a reading before changing it, and keep
   amendment 4 counted with C32's patch (only `Forensics.danger`'s line).
 - For the fit's list (R-1055): amendment 3's `knocked_down_now` in the deaths model (3,569 unlisted 'k' reads), amendment 4's share
   line (it moves death rows he marked), and 47's end-death cut.
+### 49. Round 4 joined: the state each second, its stretches, the moments found from it, and R-1064 in the kill ratios (R-1070 to R-1085; branch `engine-round-4`)
+- What is joined (branch `engine-round-4`, from c8fb1857). Each piece was joined from its own branch and checked before the next:
+
+| commit | piece | what it brings |
+|---|---|---|
+| 08b5c066 | 1 | `situation.py` from r4-1 f4a7eccb, with a marked spot `R4-JOIN WEAPON SWAP` |
+| 22738272 | 2 | `flagstate.py` from r4-2 d27fc196, and the joiner's state |
+| f1641bab | 5 | `jobstretch.py` from r4-5 37375768 |
+| 0447d0bb | 6 | `tested.py` from r4-6 f4dfc837 |
+| 84836627 | 7 | `facts3.py` and `energy.py` from r4-7 75093737 |
+| a3496205 | 4 | `statemoments.py` from r4-4 c0ca4a5b |
+| e55b0435 | | piece 1's two boundary fixes |
+| 0861bc35 | 8 | `flagchain.py` from r4-8 e2354d82, rebuilt to read level on the holds of the stand |
+| 3e96d778, 58990c40 | | Fable Analysis 26's mend 1: away, split and defending judged against `main_team` (R-335); a player dead at t is never main |
+| 19c25e60 | | mend 2: "going back" from the engine's set-off |
+| 1aca313a | | mend 3: a split from `members[].left` |
+| 17710987 | | mend 4: `waiting_at_stand` from the flag's own standing, `scoreboard_backup_flag` beside it |
+| 806b22f7 | | mend 5: a late next flag sized on the wait beyond 10 s plus the walk lost; `own_stand_s`, `boosts` |
+| 561c4974 | | mend 6: a link's moments over its span for a late next flag and a flag held in hand |
+| 3394f775 | | fault A: a player's place against the main team read at a second where he is alive or dead as at t |
+| 369bcc46 | | fault B stored only: `split_end` and `in_main_team_at_end` on "back from a split" |
+| 63cb968a | | the day review: every backline monk's pool is 62 (R-1075); piece 7's "own single high" dropped |
+| d77be0ad | | the day review: `in_main_team_at_end` read at the first main team kept after the split span ends |
+| b18af784 | | the day review: no "next flag late" link while a team holds its own stand through its own boost; a chain read back to an earlier chain's reset stores only the links after it |
+| be73a63f | | the day review: a job taken or lost, and players on our ground, hold 20 s before they are a moment (R-1080) |
+| f564b8dc | | his 79 commentary calls as test rows (`data/commentary/denning_calls.json`) and `tools/golden/accept_calls.py` |
+| 4c481df8 | 3 | r4-3 cd815353: R-1064 in the kill ratios, by the second (R-1077); `common.weapon_character` with the caster assassin (R-1072) |
+| 413e9885 | | the weapon swap: `situation.WEAPON` is `common.weapon_character`; the stand-in `weapon_standin` is gone |
+
+- How the state is kept (`moments.py`: `round4_state`, `round4`, called from `match_records` after `facts3.add`, into the match's EXTRA).
+  Every second from 0 to `Moments.over` the joiner reads `situation.groups_at` and `away_at` (piece 1) and `flagstate.flag_at` and
+  `defender_at` (piece 2). A stretch is a run of seconds over which no discrete field changes (`_r4_key`): each group's players, job and
+  two-more job; each away player's why and running phase; each flag's standing and carrier; the stand's owner; who may cap; the defenders
+  and their states. Places, the lead and the clocks are left out of the key, because they move every second. ENGINE_NOTES 12's flicker rule
+  (JOIN_S = 12) is applied to the stretches: a run shorter than 12 s whose neighbours carry the same key is absorbed into them. The lead
+  and the boost clocks are kept every 5 s (`R4_CLOCK_S`). Agent numbers are turned into "TAG Role" names at storage (`_r4_names`,
+  `R4_AGENT_KEYS`, `R4_AGENT_MAPS`); the defenders' long "how" strings are stored once, beside the stretches. Switches (`R4_JOINED`):
+  state, job_stretch, state_moments and flag_chain all on. job_stretch: `jobstretch.stretch_facts` on every stretch in which a side holds
+  the job with its weapon carrier out (`round4_job_stretches` follows a group by the players it keeps). state_moments: `statemoments.find`,
+  with `tested_after_cap` from piece 6. Size and time: Men v HC about 870 kB of state, about 18 s a match in all.
+- R-1064 in the kill ratios (piece 3). `common.weapon_character(m, a)`: primary Warrior, Ranger, Dervish or Paragon (R-344), or an
+  Assassin with two or more attack skills of any kind on his bar (R-1072: axe and dagger assassins alike; fewer is a caster assassin,
+  his words "primarily NOT having dagger attacks"). The any-attack cut was decided by Claude for him to overrule: on the dagger types
+  alone, 20 A/W melee bars (Decapitate, Bull's Strike) read as casters. Counted on the 1,007 counted matches: 173 whole Assassin bars,
+  0 at exactly two dagger attacks, 20 at exactly two attacks of any kind (all A/W melee), 12 caster bars. A bar not seen whole with
+  fewer than two is read as a weapon character and listed (`weapon_not_read`, 1 bar: R-460, said, never silent). The state
+  (`situation.WEAPON`) and the plays tell a weapon character by this one function since 413e9885; on the development set the swap moves
+  no stretch (the stand-in read the same carriers), only the stored name `state.weapon`.
+- By the second (R-1077): `common.carriers_out_over(m, st, ids, t0, t1)` counts the weapon carriers in a group who carry for the greater
+  part of a play's seconds (a tie counts the fewer out); they are out of their team's damage in `jobs.split_plays` (the split, the
+  defence and both main fights, over a phase p0 to p1), in `jobs.numbers_plays`' `kill_on` (from the play's start to `numbers_end`) and
+  in `facts.ratio_plays` on a numbers play. `facts.level_seconds` is read each second. The count before is kept beside as
+  `main_damage_all` and `ratio_met_all`. `common.line` is not changed. Decided by Claude: the greater part of the seconds, over "the
+  job is kill when the ratio is met on most seconds", so that the stored counts and the scenario's text stay one number the job agrees
+  with; with one carrier, nearly every case, the two give the same job. Traced: Men v NwAy 4:22 to 11:12, NwAy's Dervish carries 24 s
+  of 410 and counts back in, so the play he marked correct (f1-c19f-10) reads as before.
+- **R-1077 is not finished here** (Fable Analysis 27). A play has one job, so any one job for a play rounds the seconds off: a Warrior
+  who carries 60% of a two-minute numbers edge leaves his team the ratio for nearly 50 s, and the play reads "keep them busy, a kill is
+  not expected of it: met". It is finished by the next round's item 11, where the kill to make is a level read each second and a play
+  carries the seconds at each level, and the plays move once. Until then nothing reads those "met" as a team doing its job (R-496).
+  By R-1085 such a carry may be the mistake itself (the flag carried in on a weapon character where a hand-off or a drop was open), so
+  **the 14 plays whose job moved below are the first pool for R-1085's new kind of moment**, not credit to the team.
+- **The group itself is still read at one second** (a split phase's middle, a numbers play's start): only who carries is read over the
+  play. That is the handover's caution 4; the next round's items 9 (the joining of players into fights) and 11 cure it.
+- The day review's mends (R-1075, R-1080; no play moved by any of them):
+  - Every backline monk's pool is 62 (R-1075). Piece 7's own single high (read on three or more samples) is dropped with its records.
+  - `in_main_team_at_end` is read at the first main team kept (every 2 s) after the split span ends; at the step holding the span's last
+    second he was still on the split, which is why it was False on all 968. On the development set, by "back from a split" entry, ended
+    by the main team joining: 119 in the main team, 237 not (fault B as Fable Analysis 26 defined it, down from 356); left 90/317;
+    routed 20/150; killed 4/30; match ended 0/1. Still stored only; fault B itself waits for the next round.
+  - The chains: no "next flag late" link while a team holds its own stand through its own boost (a loss later counts the wait from the
+    loss, `needed_from`); a chain read back to the same reset as an earlier chain that ends no later stores only the links after it
+    (`continues`, `to`). Links 4,661 to 2,770, "next flag late" links 1,011 to 579, chains 586 unchanged. Left: a chain can still share
+    links with a stretch behind that ends after it (hdm v Men, the boost at 5:54 inside hdm's stretch behind 0:29 to 10:11), because
+    stopping it means choosing one story over the other.
+  - Lengths at 20 s (R-1080), measured in his three commentary games: the stays on our ground he called lasted 20 to 332 s (9 stays,
+    shortest 20, lower quartile 21, median 47); the job he called held unbroken in the stored state 4 to 58 s (13 of his 15 RATIO calls,
+    median 14; joined over gaps of 12 s or less, 6 to 210 s, median 44). Nothing points above 20 s, so both go to the floor of 20 s.
+    "Nothing done" after a cap stays at his 10 s (R-1057). The stored job flickers far faster than he reads it: that is the joining of
+    players into fights (item 9), and no length mends it.
+- Piece 1's boundary fixes (e55b0435, off by one, not a new rule, R-465): a carry that begins within second t counts in t, and a death
+  within second t counts in t. Found by the acceptance harness; plays unchanged.
+- What the development set holds now (82 matches, at 413e9885): 6,297 state moments, 4.10 a match-minute (7,416 and 4.82 at 369bcc46,
+  before the 20 s lengths): job 2,296, flag 1,392, free 719, nothing 1,520 (c, free with the flag at home and no pickup 493; b, the job
+  held with no kill attempt 483; a, capped and nobody sent 371; d, outnumbered and neither attacking nor leaving 173), on our ground 370.
+  24,201 stretches; 586 chains. The engine still stores about twice as many moments as he calls (in his span: hdm v Men 4.14 a minute
+  against his 3.97; Men v HC 5.51 against 2.86; Crew v hook 5.77 against 2.89).
+- Tested against his 79 calls (`data/commentary/denning_calls.json`; `tools/golden/accept_calls.py`, about 5 minutes on the three
+  games). At f564b8dc: a moment of his kind found for his team at his second 79%, for the other team 11%, none 10% (71 tries); with his
+  calls moved 45 to 150 s each way, 68% / 14% / 18% (617 tries), the rate at seconds where he made no call. Fields: 67 same, 38 differ,
+  51 shown, 42 absent, 83 not state fields. (At 58990c40, before the 20 s lengths and the moved-seconds line: moments 60 yes, 7 for the
+  other team, 4 no.) Read by hand at 58990c40, **12 real differences** from his calls are left: C17, C18, C23, C25 (fight linking holds a
+  player who has left, or which part is the main team), H19, H23 (a flag held at home), M26, C26, H16 (who splits and who answers, and
+  a split dated), C5 (the opening count), and M28, C15 (his flag words against the tally, R-408: the team he calls ahead does not hold the
+  stand and has its next flag nearer); and **four missed moments** as a class of their own (H21, C2, C13, C19: no state moment of their
+  kind within 15 s). Four of the seven wrong-group calls the state was built for still differ because `Moments.fights` joins players who
+  stand a walk apart into one fight (item 9).
+- Checked after every commit: the development set, 0 errors; `review.py score` with main's key, 323 Classic pass; `compare.py` against
+  the run before. Plays unchanged by pieces 1, 2, 4, 5, 7, 8 and every mend; piece 6 changes 1,624 plays, all under `tested_call`.
+  Piece 3 with the swap, against f564b8dc: 6,936 plays to 6,935, 1,560 changed (1,273 numbers, 287 split), nearly all through the new
+  `facts.ratio.main_damage_all`. Matched on call and side: 10 split plays gone and 9 new ("the main fight can kill" and "attacker's main
+  team" plays), and 14 plays whose verdict moved, every one a team whose weapon character carries for most of the play, from "Kill with
+  the numbers while their players are away" (or "Kill or take NPCs", "Take NPCs or kills") to "Keep them busy and lose nobody (a kill is
+  not expected of it)", met False to True in 12 of them, ruled True to False in all 14: hold v BcS 18:38, OG v cope 5:50, BcS v hook 0:48
+  and 2:14, Men v NwAy 4:50, RACK v chic 5:14 and 13:42, hdm v 옷옷옷옷 5:06 and 13:56, 옷옷옷옷 v Team 22:58, NwAy v hook 2:10,
+  Crew v Team 1:10, True v One 4:20 and 12:32. **None of his marked rows moves** (no review-key row sits on a play whose job, met,
+  ruled, answer or presence changed; the four that moved under piece 3 as first built read as before again). Keys that moved on the
+  plays: the `facts.ratio` counts (`main`, `main_damage_all`, `defence`, `split`, `at_main`, `at_split`, `at_main_not_read`, `hyp`),
+  `beside` (`main`, `main_can_kill`, `defence`, `split`, and on a split play whose neighbour came or went `carried_s`, `chased_until`,
+  `flag_lead`, `gained_elsewhere`, `lost`, `phase`), `scenario`, `split_damage`, `defenders`, `defending_monks`, `job`, `met`, `ruled`,
+  `tests.*`, `any_of.*`, `answer`, `call`, `side`, `who`. On the match record: `level_seconds`, `level_windows`, and, downstream of the
+  moved plays (play ids and the jobs they follow), `execution`, `excuse.kill_jobs`, `split_targets`, `split_holds`, `escapes`, `snares`,
+  `even`, `energy.plays`, the moments' `alloc` and the state moments' `tested` links; `state.weapon` names the function.
+- The trial (one, on GitHub, R-899; nothing taken in, R-1055): run 47874706915 on engine-round-4 413e9885, `trial` = new readings,
+  `add_batch` = no, `pick` = 0; success, 2026-12-07 17:40 UTC; output on the branch `trial-output` (864eff74). 1,010 matches read (3
+  kept as tests only, R-866), 0 errors, 58,326 plays, 45,977 moments; the digest made again (77,581 execution records). The gates: 323
+  Classic pass, 0 fail (9 history rows do not hold, reported, blocking nothing; 129 hold); the known truths 15 hold, 0 fail; no gate
+  failed. The self-check (R-488): 11 times a player is counted in two fights at once for 12 s or longer, in 8 of the 1,010 matches (0 on
+  the development set; not traced, and no earlier trial's figure is kept to set it against). Against the commit's report files, 2 hold a different reading:
+  `excuse_cases.json`, the kill jobs (did not kill 4,482 plays to 4,386, killed 1,761 to 1,765: piece 3's jobs moved from a kill to
+  "keep them busy" over the 1,010 matches); `execution_cases.json`, the split's side readings (531 counts and 1,680 fractions; one verdict,
+  their strips against net kills 90 s on, "reads backwards" to "fails"), downstream of the split plays that came and went.
+  `main_fight_cases.json` and `split_cases.json` differ beyond the sixth digit only. The price used is the stand-in's (R-904); the win
+  model's held-out test: 83% right, log loss 0.3813 against 0.494 from the strength gap alone.

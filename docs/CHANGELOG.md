@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-07 (round 4 merged into main, engine-round-4 c43cd227)
+- Round 4 (the state each second, its stretches, the state moments, job stretches, flag chains; R-1064 by the second) merged, no conflict; trial 47874706915.
+- Three moment kinds not ready (R-496; Fable Analysis 27): capped and nobody sent, their runner set off with none of ours out, free with no pickup; `statemoments.NOT_READY` marks them, nothing reads them.
+- `review.py score` with main's key on the development set's plays at 413e9885 (the same engine code): 323 Classic pass.
+- docs/fable/fa27-digest-batch2.md; WRONG-TURNS 41 to 43; CLAUDE.md index line 49; HANDOFF.
+
 ## 2026-12-06 (Reading lane: the third round's facts, branch `engine-round-3`, merged)
 - `facts3.py` (Fable Analysis 20's specification, Fable Analysis 22's amendments; R-1056): H57 held run, H58 four or fewer, H56 the answer to their split, H53/H61 the move home after a backline monk dies (amendment 1), H40 with pressure; kept beside the plays, nothing reads them.
 - Each head gives back its kit pool on batch 18 row by row (differences each from a newer reading, ENGINE_NOTES 48); the 158 runs are the last minute's.

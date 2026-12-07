@@ -277,6 +277,7 @@ The full rules, with how each reading is built and the games it is tested agains
 - 46. The tested calls: the first readings from his hypotheses (Fable Analysis 16's round, `tested.py`)
 - 47. The second round's facts: from the tested hypotheses (Fable Analysis 19's round, `facts.py`, `energy.py` pool)
 - 48. The third round's facts: from the tested hypotheses (Fable Analysis 20's round, `facts3.py`; mendings in `execution.py` and `story.py`)
+- 49. Round 4 joined: the state each second, its stretches, the moments found from it, and R-1064 in the kill ratios (`statemoments.py`; three moment kinds not ready, R-496)
 
 ## Rules
 - Do not edit `data/skills.json` by hand; it is regenerated from the wiki. Put corrections in `data/skill_notes.json`

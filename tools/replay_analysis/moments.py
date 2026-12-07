@@ -3667,7 +3667,140 @@ def match_records(rid):
     EXTRA[rid].update(facts.add(M, EX_, ATT_, DTH_, P, recs, PRS_))
     import facts3                                            # the third round's facts (Fable Analysis 20, R-1056): `facts3` on each attempt, pressure record, backline monk's death and numbers play covering a fall to four; the match's own beside (ENGINE_NOTES 48)
     EXTRA[rid]["facts3"] = facts3.add(M, EX_, ATT_, DTH_, P, PRS_)
+    EXTRA[rid].update(round4(M, rid, P, EX_, ATT_, PRS_))  # engine round 4 (R-1067, R-1070): the state as he reads it, its moments and job stretches; no play reads them
     return recs
+
+
+# ---- engine round 4, the joiner (R-1067, R-1070; Fable Analysis 25, fa25-parallel.md piece 9): the state as he reads it, stored beside the records.
+# Facts only: no play reads any of it, and none is added or moved (R-496). Each piece is joined behind its own switch, in the order the co-ordinator
+# set (1, 2, 5, 6, 7, 4, then 8; piece 3, R-1064 in the callers, held). Agents are agent numbers inside; role names at storage.
+R4_JOINED = {"state": True, "job_stretch": True, "state_moments": True, "flag_chain": True}
+R4_CLOCK_S = 5          # the lead and the boost clocks are kept every 5 s (fa25-parallel.md piece 9)
+R4_LINK_S = 5           # a chain's link carries the state moments within this many seconds of it, by their index in `state_moments` (decided by Claude: one clock step)
+R4_AGENT_KEYS = {"ids", "carrier", "runner", "agent", "agents", "who", "by", "on", "target", "attackers", "by_build", "second", "res_ready_by",
+                 "carriers_out", "at_home", "carrying"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
+R4_AGENT_MAPS = {"away", "hindered"}                         # the fields keyed by agent
+
+
+def _r4_name(m, a):
+    """An agent as stored: his team's tag and his role name ("Men Hammer B"), so a single name is never ambiguous between the teams."""
+    return f"{m.tag[m.team(a)]} {m.roles[a]}"
+
+
+def _r4_names(m, x, key=None):
+    """A record of the round-4 pieces with every agent number turned into his name (`_r4_name`): the values under R4_AGENT_KEYS and the keys of
+    R4_AGENT_MAPS. Any other number is left as it is."""
+    PL = set(m.PL)
+    if isinstance(x, dict):
+        if key in R4_AGENT_MAPS: return {(_r4_name(m, k) if isinstance(k, int) and k in PL else k): _r4_names(m, v) for k, v in x.items()}
+        return {k: (_r4_agents(m, v, PL) if k in R4_AGENT_KEYS else _r4_names(m, v, k)) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return [_r4_names(m, v, key) for v in x]
+    return x
+
+
+def _r4_agents(m, v, PL):
+    if isinstance(v, bool): return v
+    if isinstance(v, int): return _r4_name(m, v) if v in PL else v
+    if isinstance(v, (list, tuple, set, frozenset)): return [_r4_agents(m, y, PL) for y in v]
+    if isinstance(v, dict): return {k: _r4_agents(m, y, PL) for k, y in v.items()}
+    return v
+
+
+def _r4_key(G, A, F, D):
+    """What a stretch is made of: the discrete fields of pieces 1 and 2 (who is in which group and its jobs, every why, each flag's standing and
+    carrier, the stand's owner, who may cap, the defenders and their states). Places, clocks and the lead are not in it: they move every second."""
+    return (tuple(sorted((tuple(g["ids"][1]), tuple(g["ids"][2]), g["job"], g["job_carrier_out"], g["job_two_more"]) for g in G)),
+            tuple(sorted((a, v["why"], v.get("phase")) for a, v in A.items())),
+            tuple((f["tm"], f["standing"], f["carrier"]) for f in F["flags"]),
+            F["stand"][0], tuple(sorted(F["can_cap"].items())),
+            tuple((tm, D[tm]["by_build"], D[tm]["second"], tuple(sorted(D[tm]["state"].items()))) for tm in (1, 2)))
+
+
+def round4_state(M):
+    """The state each second to `Moments.over`, as stretches over which no discrete field of pieces 1 and 2 changes; the lead and the boost clocks
+    every R4_CLOCK_S. A change is taken by ENGINE_NOTES 12's flicker rule: a stretch shorter than JOIN_S between two stretches that are alike is no
+    change (a player away from his fight for less than JOIN_S has not left it, R-579), and the three are one stretch with the first's values.
+    Returns (stretches with agent numbers, clocks); each stretch {"t0", "t1", "groups", "away", "flags", "stand", "can_cap", "defender", "at_home"},
+    its values those of its first second. Nothing past `Moments.over` (R-460)."""
+    import situation, flagstate
+    secs, clocks = [], []
+    for t in range(0, M.over + 1):
+        G, A, F, D = situation.groups_at(M, t), situation.away_at(M, t), flagstate.flag_at(M, t), flagstate.defender_at(M, t)
+        secs.append((_r4_key(G, A, F, D), t, G, A, F, D))
+        if t % R4_CLOCK_S == 0: clocks.append({"t": t, "lead": F["lead"], "boost_in": F["boost_in"]})
+    runs = []                                                 # [key, t0, t1, first second's readings]
+    for k, t, *rest in secs:
+        if runs and runs[-1][0] == k: runs[-1][2] = t
+        else: runs.append([k, t, t, rest])
+    i = 1
+    while i < len(runs) - 1:                                  # the flicker rule
+        if runs[i][2] - runs[i][1] + 1 < JOIN_S and runs[i - 1][0] == runs[i + 1][0]:
+            runs[i - 1][2] = runs[i + 1][2]; del runs[i:i + 2]; i = max(i - 1, 1)
+        else: i += 1
+    out = []
+    for k, t0, t1, (G, A, F, D) in runs:
+        out.append({"t0": t0, "t1": t1, "groups": G, "away": A, "flags": F["flags"], "stand": F["stand"], "can_cap": F["can_cap"], "defender": D,
+                    "at_home": F["at_home"]})
+    return out, clocks
+
+
+def round4_job_stretches(S):
+    """Every stretch a side holds the job (`job_carrier_out`, R-457 with R-1064's carrier out) in a group, the group followed from stretch to stretch
+    by the players of that side it shares: [(tm, t0, t1, own ids, foe ids)], the ids the union over the stretch."""
+    out, open_ = [], {}                                       # tm -> list of [t0, t1, own, foe, last own set]
+    for s in S:
+        for tm in (1, 2):
+            held = [g for g in s["groups"] if g["job_carrier_out"] == tm]
+            cur, nxt = open_.get(tm, []), []
+            for g in held:
+                own, foe = set(g["ids"][tm]), set(g["ids"][3 - tm])
+                hit = next((c for c in cur if c[1] + 1 >= s["t0"] and c[4] & own), None)
+                if hit is not None:
+                    cur.remove(hit); hit[1] = s["t1"]; hit[2] |= own; hit[3] |= foe; hit[4] = own; nxt.append(hit)
+                else: nxt.append([s["t0"], s["t1"], set(own), set(foe), own])
+            for c in cur: out.append((tm, c[0], c[1], sorted(c[2]), sorted(c[3])))
+            open_[tm] = nxt
+    for tm, cur in open_.items():
+        for c in cur: out.append((tm, c[0], c[1], sorted(c[2]), sorted(c[3])))
+    return sorted(out, key=lambda x: (x[1], x[0]))
+
+
+def round4(M, rid, P, EX_, ATT_, PRS_):
+    """The round's records for one match (called from `match_records` after `facts3`): `state` (stretches and clocks), `job_stretch` on every stretch
+    a side holds the job, `state_moments` and, once joined, `flag_chain`. Stored with names, never agent numbers."""
+    m, ex, out = M.m, EXTRA.get(rid, {}), {}
+    import situation
+    S, clocks = round4_state(M)
+    how = {}                                                  # the defenders' reasons, the same every stretch, kept once
+    for s in S:
+        for tm, v in s["defender"].items():
+            how.setdefault(tm, {k: v[k] for k in ("by_build_how", "second_how", "by_habit_not_read") if k in v})
+    St = _r4_names(m, [dict(s, defender={tm: {k: v[k] for k in v if k not in ("by_build_how", "second_how", "by_habit_not_read")} for tm, v in s["defender"].items()}) for s in S])
+    out["state"] = {"stretches": St, "clocks": clocks, "defender_how": how, "weapon": situation.WEAPON.__name__,
+                    "note": "values of a stretch are those of its first second; ENGINE_NOTES 12's flicker rule (JOIN_S) joins a short stretch between two alike"}
+    if R4_JOINED["job_stretch"]:
+        import jobstretch
+        out["job_stretch"] = [_r4_names(m, jobstretch.stretch_facts(M, EX_, tm, own, foe, t0, t1, attempts=ATT_, pressure=PRS_, energy_pool=ex.get("energy_pool")))
+                              for tm, t0, t1, own, foe in round4_job_stretches(S) if t0 < M.over]
+    if R4_JOINED["state_moments"]:
+        import statemoments
+        if ex.get("tested_after_cap") is not None: M._tested_after_cap = ex["tested_after_cap"]
+        out["state_moments"] = _r4_names(m, statemoments.find(M, S, ATT_, PRS_, P))
+    if R4_JOINED["flag_chain"]:                               # piece 8 (r4-8 e2354d82, level read on holds of the stand, fa26-chains.md)
+        import flagchain
+        out["flag_holds"] = flagchain.holds(M)                # the chains' `holds` are indices into this list
+        sm = out.get("state_moments") or []
+        C = flagchain.chains(M)
+        for c in C:
+            for k in c.get("links") or ():
+                d = k.get("detail")
+                if isinstance(d, dict) and d.get("deaths"):   # [[second, agent]]: the agent named like every other
+                    d["deaths"] = [[s, _r4_name(m, a) if a in m.PL else a] for s, a in d["deaths"]]
+                span = ((d["cap"], d["pickup"]) if k["kind"] == "next flag late" else (k["t"], d["cap"]) if k["kind"] == "held in hand" else None) if isinstance(d, dict) else None
+                k["state_moments"] = [i for i, x in enumerate(sm) if abs(x["t"] - k["t"]) <= R4_LINK_S                # the joiner attaches them (fa25-parallel.md piece 8),
+                                      or (span is not None and span[0] <= x["t"] <= span[1])]                     # and over the span of a late next flag or a flag held in hand (Fable Analysis 26, mend 6)
+        out["flag_chain"] = _r4_names(m, C)
+    return out
 
 
 SERIES_STEP = 10 # the position series keeps the match's position this often (the match report's win chance line; `Moments.position_series`)
