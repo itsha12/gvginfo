@@ -2092,6 +2092,8 @@ index pointing here. Read the section for a reading before changing it, and keep
   Ritualist is told by T2b's rule (`rit_class`); a weapon character for R-1064 is `common.weapon_character` or a spear Ritualist; the terms read
   their monks as backline monks and healing Ritualists plus half the hybrids (his words, R-1074), with the hybrids kept beside so R-1088's
   small-fight reading can be made; C2's bins; C2's sound rule and main fight; the cause over both sides named as C2 named it, counted in players.
+- `main` is C2's main fight, not the engine's main team: set only when each team's living players who are not running are in one group, so
+  it is False at the stand while a split is out (Team v HC 3:11). The engine's main team is in `away` ("main fight, from a side fight").
 - The size of the fight is a term (R-1089): the larger side's bodies, four or fewer, five or six, seven or eight.
 - Kills: a death at second t is credited to the other side of the fight the dead player was in at t - 1.
 - The rates (each side's usual kills a minute on its terms, the other side's, the edge) are not in the record: they need the table over the
