@@ -3678,7 +3678,7 @@ R4_JOINED = {"state": True, "job_stretch": True, "state_moments": True, "flag_ch
 R4_CLOCK_S = 5          # the lead and the boost clocks are kept every 5 s (fa25-parallel.md piece 9)
 R4_LINK_S = 5           # a chain's link carries the state moments within this many seconds of it, by their index in `state_moments` (decided by Claude: one clock step)
 R4_AGENT_KEYS = {"ids", "carrier", "runner", "agent", "agents", "who", "by", "on", "target", "attackers", "by_build", "second", "res_ready_by",
-                 "carriers_out", "at_home", "carrying"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
+                 "carriers_out", "at_home", "carrying", "rit_other"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
 R4_AGENT_MAPS = {"away", "hindered"}                         # the fields keyed by agent
 
 

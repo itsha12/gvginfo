@@ -2080,3 +2080,31 @@ index pointing here. Read the section for a reading before changing it, and keep
   their strips against net kills 90 s on, "reads backwards" to "fails"), downstream of the split plays that came and went.
   `main_fight_cases.json` and `split_cases.json` differ beyond the sixth digit only. The price used is the stand-in's (R-904); the win
   model's held-out test: 83% right, log loss 0.3813 against 0.494 from the strength gap alone.
+
+### 50. The kill to make as a measured rate: the record (round 5, item 11; R-1084, R-1086, R-1088, R-1089; `killrate.py`, branch `r5-ratio`)
+- What it is. A stored record only (`moments.R5_RECORDS["kill_terms"]`, stored as `kill_terms` beside round 4's records); no play, job, call or
+  result reads it (R-496). The reading's own module is `killrate.py`. For every second to `Moments.over`, every fight holding both teams
+  (`situation.groups_at`), each side: bodies, attackers (`attackers_n`), damage, monks and hybrids in halves, its lower backline monk's band,
+  who is away and why, its cause class and the other side's, the player difference for its own kill, the terms and R-1083's label as ruled.
+  Each fight-second also carries `traded`, `main` and `sound`. Stored as exact stretches (no flicker rule): a run of seconds with the same players
+  and every field the same.
+- Built on Builder C2's definitions (r5-C2, the co-ordinator's answer 1), not redefined: bodies leave out any player `away_at` calls running; the
+  Ritualist is told by T2b's rule (`rit_class`); a weapon character for R-1064 is `common.weapon_character` or a spear Ritualist; the terms read
+  their monks as backline monks and healing Ritualists plus half the hybrids (his words, R-1074), with the hybrids kept beside so R-1088's
+  small-fight reading can be made; C2's bins; C2's sound rule and main fight; the cause over both sides named as C2 named it, counted in players.
+- The size of the fight is a term (R-1089): the larger side's bodies, four or fewer, five or six, seven or eight.
+- Kills: a death at second t is credited to the other side of the fight the dead player was in at t - 1.
+- The rates (each side's usual kills a minute on its terms, the other side's, the edge) are not in the record: they need the table over the
+  counted matches, read for a match from the folds that do not hold it (`cache.fold_of`). The fall-back for a cell under 30 matches: drop the
+  cause, then the band, then the difference, then the size. No `label_rate` until he rules (R-1089).
+- Stand-in: R-1083's "low on energy" has no figure; the lowest band (12 or under) stands in (`LOW_BANDS`) until he gives one.
+- Known: `situation.away_at` marks a team's players "other" when its main team is a split group (Crew v hook 7:24: Crew's main team is the five
+  on the split, the three at the stand are "other"); the cause then reads "other". Not classed here (round 4's reading).
+- Checked (7 December, development set, 82 matches): the record off against on, 0 errors either way; `review.py score` with main's key, 323
+  Classic rows pass, the score the same line for line; `compare.py`, 6,935 plays the same, none changed, gone or new; every stored key the same
+  but `kill_terms`. The record: 1,463 kills credited, 256,032 side-seconds, about 0.53 MB a match as written; a side's band not read on 11% of
+  side-seconds (a monk with no sample in the 15 s window); 1,400 side-seconds hold a Ritualist that T2b's rule tells no kind of. On the dev set
+  his examples read as C2's on the counted pool (five on three a player up 0.67 a minute against C2's 0.69; two damage on one monk three on two
+  0.37 against 0.32): a check that the record carries C2's cuts, not a result.
+- Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
+  taken up again where it stopped.
