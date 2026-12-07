@@ -3796,7 +3796,9 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
                 d = k.get("detail")
                 if isinstance(d, dict) and d.get("deaths"):   # [[second, agent]]: the agent named like every other
                     d["deaths"] = [[s, _r4_name(m, a) if a in m.PL else a] for s, a in d["deaths"]]
-                k["state_moments"] = [i for i, x in enumerate(sm) if abs(x["t"] - k["t"]) <= R4_LINK_S]   # the joiner attaches them (fa25-parallel.md piece 8)
+                span = ((d["cap"], d["pickup"]) if k["kind"] == "next flag late" else (k["t"], d["cap"]) if k["kind"] == "held in hand" else None) if isinstance(d, dict) else None
+                k["state_moments"] = [i for i, x in enumerate(sm) if abs(x["t"] - k["t"]) <= R4_LINK_S                # the joiner attaches them (fa25-parallel.md piece 8),
+                                      or (span is not None and span[0] <= x["t"] <= span[1])]                     # and over the span of a late next flag or a flag held in hand (Fable Analysis 26, mend 6)
         out["flag_chain"] = _r4_names(m, C)
     return out
 
