@@ -384,8 +384,12 @@ energy, degen, execution; the last section says where every ruling no other page
   holds the job there (R-1073). A weapon character carrying the flag, an axe or dagger Assassin included, is out of
   his team's damage for the seconds he carries, and a play's job is read over the play (R-1064, R-1072, R-1077). His
   description of how the ratio and the flag game work (R-1082: two on one kills when the monk is low or his side is
-  outnumbered; both sides can hold a kill at once; flags and splits are played for a player advantage) is worded
-  here once he has set the levels of a kill to make. A state held 10 s is too short to be a moment; the length is
+  outnumbered; both sides can hold a kill at once; flags and splits are played for a player advantage) sets the
+  levels, counted in halves (R-1083): a kill is expected at two or more damage more than their monks; a chance at 1.5
+  more, or one more against a lone monk whose side is outnumbered there or who is low on energy; not expected
+  otherwise; both sides at 1.5 read "a chance for both". *Not built:* the next round (R-1084). A weapon character
+  carrying in where a hand-off or a drop was open is a decision of its own, with no execution fault for the kill not
+  made while he carries (R-1085). A state held 10 s is too short to be a moment; the length is
   measured from his commentaries (R-1080).
 - Timing: an answer within about 15 s is on time; 60 s is late (R-116). After kills at their base, the NPC job needs
   the time to reach the pit before their base res; otherwise the job is to be out, or set for the fight, when they res
