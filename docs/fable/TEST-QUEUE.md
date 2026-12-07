@@ -47,8 +47,8 @@ the situations is not marked yet.
 | T6, T10, C42 | after a kill with their base res 30 s or more off, run or fight; splits by flag lead; how often the engine's main team is not the group at the stand | fa25-parallel.md Part 2 | done 7 December (t6.md, t10.md, c42.md; with t2b.md, read by Fable Analysis 26); T6 to run again on round 4's trial artifact for the lead at +120 and +240 s |
 | T1, T2, C40 | read 7 December (fa25-read-t1-t2-c40.md) | Fable Analysis 25 | read |
 | T2b, T1b | T2's two small tests from its own rows; T1's after his answer on the double run | fa25-read-t1-t2-c40.md Part 2 | T2b done and read (t2b.md, fa26-tests.md); T1b waits for his answer |
-| T2c | a Ritualist on their side as part of a monk (our kills a minute, by his class); our hybrid's effect on their kills on us | fa26-tests.md Part 2 | now |
-| C42b | MAIN's group against main_team's group: seconds, numbers plays whose job differs, monk_move and reading 3 records whose group differs | fa26-tests.md Part 2 | now |
+| T2c | a Ritualist on their side as part of a monk (our kills a minute, by his class); our hybrid's effect on their kills on us | fa26-tests.md Part 2 | done 7 December (t2c.md / c42b.md), with Fable Analysis 26 |
+| C42b | MAIN's group against main_team's group: seconds, numbers plays whose job differs, monk_move and reading 3 records whose group differs | fa26-tests.md Part 2 | done 7 December (t2c.md / c42b.md), with Fable Analysis 26 |
 | T6b, T10b | T6 from the state record with the lead at +120 and +240 s; T10 on the holds of the stand, with the answer and the collapse | fa26-tests.md Part 2 | after round 4's trial |
 | C40's seven traces | r4-c40-traces.md: engine faults traced at the join, the next round's first list; with reading 8 storing a cap after the match's end (b31ffe18, found by r4-6); and reading 2 storing no record in Men v HC, so his calls at 6:33 and 7:25 are in no pool (found by T6) | fa25-read-t1-t2-c40.md Part 2 | at the join |
 | T3, T4, T5, T7, T9, T11, T12 | the commentary tests that need the state record | fa24-commentary-extract.md Part C | wait for round 4's state |
