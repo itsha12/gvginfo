@@ -2132,3 +2132,47 @@ index pointing here. Read the section for a reading before changing it, and keep
   about 0.78 MB a match as written (0.84 MB with kills ahead so far, checked the same way).
 - Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
   taken up again where it stopped.
+
+### 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`, branch `r5-decisions`)
+- What it is. A stored record only (`moments.R5_RECORDS["decisions"]`, stored as `decisions` beside `kill_terms`); no play, job, call or result reads it
+  (R-496). The reading's own module is `decisions.py`, built on item 11's branch (`r5-ratio` 573a47b3). His words: "we just need to make sure the decisions
+  that create these situations (flags, splits, etc.) are shown"; so the unit is the decision, not the moment.
+- The kinds, each with its window (Fable Analysis 27's four answers, digest of the second batch, section 5):
+  - flag run: set-off (R-546; the pickup where none is read, `set_off_read`) to the last serious carrier back with his main team for R-350's 12 s, or dead;
+    a runner who sets off again first ends it there. The run again after our cap is this record with both clocks (`our_cap_before`, `wait_from_our_cap_s`).
+    The flag held in hand at the stand by the stand's holder is a field on it (`held_at_stand`: carrier, his kind, seconds), not a kind.
+  - double run (R-1078): the second runner's set-off to both back; `late` when he set off after the cap; told by the life's form or a set-off before our cap.
+  - after our cap: one decision a cap, three branches. "set off" (the wait in seconds, never cut; negative for a double run), "stay" (C1b of brief-r5-counts,
+    one stay a cap, its tries inside listed in `tries`), "could not" (R-1014 fails at the cap, with why), and "neither" where none came before our next cap
+    or the match's end (said, R-460). A stay with the other team already down stays in, with its cause beside (`their_away_at_start`, R-557).
+  - flag on the ground: our flag lying after our cap, ahead, nobody of ours going for it; where it lies (`place_at` and position) and who dropped it, how.
+  - split and answer to a split: as round 4's split records give them (`Moments.attempts`, its `left`: on the old groups); the answer in halves (nobody, a monk,
+    a damage dealer, more). Where both teams have players out, the other team's splits are named with item 10's three tells (`both_out`) and nothing is called.
+  - flag in a fight (R-1085): a carrier whose flag is "carried" in a group holding enemy players, to the cap, the hand-off, the drop or his leaving. Branches
+    carried in, handed off, dropped (no fault, a trade each); the flag's fate after; seconds his team's terms read with him counted and without
+    (`carrier_counted_label_s`, `carrier_out_s`).
+- Every decision: `numbers` and `before` (the 30 s before) from who is away in the stored state, final: seconds at each body difference at the main teams,
+  seconds a body down and up, every death with its side, whether at the main team, the difference then and the seconds into that difference (`s_into`,
+  `s_into_cut` where it began before the window); `fights` and `fights_before`, item 11's terms by fight (main fight, a fight with its players, another),
+  each side's seconds by label and by terms cell and its kills, marked on the old groups; `elsewhere` (the tally, its parts and gaining, R-1081, at start
+  and end; NPCs taken and lost; boosts and caps); `band` (each side's lower backline monk at start and end); `could_run` (R-1014 at the start; at the cap
+  for "after our cap"); `prev`; `overlaps` (every other decision of the team whose window meets it: each carries its whole window, nothing shared out);
+  `no_kill` (the job-stretch records over the window; the link only, no cut-off for "well above").
+- The usual kills on those terms are not in the record: they need item 11's table over the counted matches, read by folds. The terms seconds are stored
+  so that pass can price them.
+- R-1014 is an engine function here (`decisions.could_run`), read with no hindsight: the runner is the player who has carried most so far; the pace is the
+  team's captured runs so far (his own first), over the walk from where he set off to the spawn and on to the stand; the time test reads the walk from where
+  the player stands now. With no captured run yet the time test is "not read", said.
+- Decided by Claude (for him to overrule): a stay of a second or two that ends with our runner setting off still reads "stay" (C1b has no smallest
+  length); every branch keeps the wait in seconds so a cut can be made later. The fight classes (main fight, with its players, another). "Gaining" as the
+  team whose next run (its flag part plus the following runner's) is further along while it is not ahead.
+- Checked (7 December, development set, 82 matches, record on, against item 11's run with its records off): 0 errors; `compare.py`, 6,935 plays the
+  same, none changed, gone or new; every stored key the same but `kill_terms` and `decisions`; `review.py score` with main's key, 323 Classic rows pass, the
+  score the same line for line. About 0.4 MB a match as written.
+- What the development set holds: 5,571 decisions. Flag runs 1,273 (set-off read on 888; 855 after our cap; 230 with the flag held at the stand); double
+  runs 307; after our cap 1,017 (set off 756, the wait's middle 2.8 s, 231 set off before the cap; stay 223; could not 2; neither 36, nearly all at the
+  match's end); flag on the ground 272 (270 dropped alive; ended lead gone 88, picked up 83, a runner going for it 48, returned 31); splits 498 (237 with
+  the other team's split overlapping); answers 498 (28 with no start); flag in a fight 1,706 (carried in 1,311, dropped 340, handed off 55). Stays: 51 of
+  82 matches hold one of 40 s or more; 26 are under 5 s; 44 have more than one try; 52 start with the other team down.
+- Not read: their lower monk's band at the start on about a third of decisions (every living backline monk of the team must have a pool sample;
+  item 11's band, read only for the monks in a fight, misses 11% of side-seconds); R-1014's time test on 2% (no captured run yet).

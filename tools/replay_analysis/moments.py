@@ -3806,10 +3806,14 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
         for x in K: x["kills"] = {tm: [[t_, _r4_name(m, a)] for t_, a in v] for tm, v in x["kills"].items()}
         out["kill_terms"] = {"stretches": _r4_names(m, K), "on_monks": _r4_names(m, {"on_monks": killrate.on_monks(M)})["on_monks"],
                              "note": killrate.NOTE}
+    if R5_RECORDS["decisions"]:                               # round 5, item 12 (R-1084; brief-r5-12): each decision read by what it did to the numbers; no play reads it
+        import decisions
+        Dc = decisions.record(M, rid, S, job_stretch=out.get("job_stretch"))
+        out["decisions"] = {"decisions": decisions.named(Dc, lambda a: _r4_name(m, a) if a in m.PL else a), "note": decisions.NOTE}
     return out
 
 
-R5_RECORDS = {"kill_terms": True}   # round 5's stored records, each behind its own switch (no play reads any of them, R-496)
+R5_RECORDS = {"kill_terms": True, "decisions": True}   # round 5's stored records, each behind its own switch (no play reads any of them, R-496)
 
 
 SERIES_STEP = 10 # the position series keeps the match's position this often (the match report's win chance line; `Moments.position_series`)
