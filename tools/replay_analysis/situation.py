@@ -213,7 +213,10 @@ def away_at(M, t, weapon=None):
     for tm in (1, 2):
         main = set(M.main_team(tm, t))                       # R-335 (ENGINE_NOTES 11), not the largest group by count (Fable Analysis 26, fa26-round4.md, mend 1)
         for a in st.players[tm]:
-            if a in main: continue
+            if a in main:
+                if M.AL[a][t] and any(s <= t < e for s, e in C["going"].get(a, ())):   # going back from the engine's set-off, whatever group `fights` still
+                    out[a] = {"why": "running", "phase": "going back"}                # holds him in (Fable Analysis 26, fa26-round4.md, mend 2)
+                continue
             alive = M.AL[a][t]
             if not alive:
                 if not _deaths(M, a, t):
