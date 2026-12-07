@@ -3,7 +3,7 @@
 Distances are game units, times seconds unless named *_t (tenths). Thresholds are Denning's anchors where he gave one
 (knowledge/tactics.md), otherwise first guesses to calibrate on data/review_labels.json and, after the bulk pull, on
 benchmarks."""
-import json, os
+import collections, json, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -404,6 +404,56 @@ def backline_monk(m, a):
 def backline_roles(m, tm):
     """The role names of a team's backline monks, for a record that holds role names and no agent numbers (a role name is one player of his team)."""
     return {m.roles[a] for a in m.PL if m.team(a) == tm and backline_monk(m, a)}
+
+
+WEAPON_PRIMARIES = ("Warrior", "Ranger", "Dervish", "Paragon")      # R-344's weapon characters by primary
+SIN_ATTACKS_MIN = 2                 # an Assassin with this many attack skills on his bar is a weapon character; one with fewer is a caster assassin (R-1064)
+SIN_ATTACK_KIND = "any attack"      # which skills count: "any attack" (every skill type ending in "Attack": dagger, axe, sword, hammer, bow; an A/W axe bar
+                                    # is a weapon character) or "dagger" (Lead, Off-Hand and Dual attacks only, Fable Analysis 25's wording). Set by the co-ordinator
+DAGGER_TYPES = ("Lead Attack", "Off-Hand Attack", "Dual Attack")
+
+
+def _sin_attacks(m, a):
+    """(attack skills seen on an Assassin's bar, whether all eight slots were seen)."""
+    bar = [b for b in m.A[a].get("bar") or [] if b]
+    rows = [r for r in (skill_row(b, m.sk(b)) for b in bar) if r]
+    hit = (lambda t: t in DAGGER_TYPES) if SIN_ATTACK_KIND == "dagger" else (lambda t: t.endswith("Attack"))
+    return sum(1 for r in rows if hit(r.get("type") or "")), len(bar) == 8
+
+
+def weapon_character(m, a):
+    """A weapon character (R-344, R-1064): primary Warrior, Ranger, Dervish or Paragon, or an Assassin who is not a caster assassin. A caster assassin is told by
+    his bar (Denning: "primarily NOT having dagger attacks. It may have one"): fewer than SIN_ATTACKS_MIN attack skills. An Assassin whose bar was not seen whole
+    and shows fewer is read as a weapon character, and kept in `weapon_not_read(m)`. Not `line`: a midline Ranger or Paragon is a weapon character too."""
+    p = m.A[a].get("p")
+    if p in WEAPON_PRIMARIES: return True
+    if p != "Assassin": return False
+    n, whole = _sin_attacks(m, a)
+    if n >= SIN_ATTACKS_MIN: return True
+    if whole: return False
+    m.__dict__.setdefault("_weapon_not_read", set()).add(a)
+    return True
+
+
+def weapon_not_read(m):
+    """The Assassins read as weapon characters because their bars were not seen whole (R-460: said, never silent)."""
+    return sorted(m.__dict__.get("_weapon_not_read", ()))
+
+
+def carriers_out(m, st, ids, t):
+    """How many of these players are weapon characters carrying a flag at second t: R-1064 takes them out of their team's damage count while they carry."""
+    c = set(st.carrier(t))
+    return sum(1 for a in ids if a in c and weapon_character(m, a))
+
+
+def carriers_out_over(m, st, ids, t0, t1):
+    """R-1064 by the second (R-1077) over a play from t0 to t1: the number of these players who are weapon characters carrying a flag that held for the greater
+    part of the play's seconds (a tie counts the fewer out). A carrier who hands off or drops after a few seconds is counted in for the play (his word, hold v
+    Men: "they carry on weapon damage dealers for very small portions but hand off or drop flag"). Decided by Claude: the share of seconds, not one second."""
+    t0, t1 = int(t0), max(int(t0), int(t1))
+    n = collections.Counter(carriers_out(m, st, ids, t) for t in range(t0, t1 + 1))
+    top = max(n.values())
+    return min(k for k, v in n.items() if v == top)
 
 
 def line(m, a):

@@ -43,7 +43,11 @@ the situations is not marked yet.
 | The third engine round | trial read, merges with no Train batch (fa23-trial-read.md) | co-ordinator | merged 0370cee4 |
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 | C41 | The acceptance list: his 79 commentary calls as rows (game, second, team, kind, the inputs he named) | fa25-round-list.md Part 2, specification 1 | not started |
-| Engine round 4 | state, R-1064, state_moments, job_stretch, the carried list; flag_chain on his yes | fa25-round-list.md Part 2, specification 2 | waits for his yes |
+| Engine round 4 | in nine pieces: eight Opus builders on their own branches and files, the Reading chat joining (R-1067, R-1070) | fa25-parallel.md Part 2 | approved; to start |
+| T6, T10, C42 | after a kill with their base res 30 s or more off, run or fight; splits by flag lead; how often the engine's main team is not the group at the stand | fa25-parallel.md Part 2 | not started |
+| T3, T4, T5, T7, T9, T11, T12 | the commentary tests that need the state record | fa24-commentary-extract.md Part C | wait for round 4's state |
+| T8 | our split's pace and leaving | fa24-commentary-extract.md Part C | waits for set 3's marks |
+| F1 to F3 | the fit's build behind a switch that is off (knocked down from the list, the 60% pressure line, the deaths model's cut, the price's parts by rule) | fa25-parallel.md Part 2 | on his yes |
 
 ## 2. Next, in order
 | # | test | what it asks | source |
