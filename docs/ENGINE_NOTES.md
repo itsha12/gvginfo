@@ -2191,3 +2191,14 @@ index pointing here. Read the section for a reading before changing it, and keep
 - Read against his commentary (the three games' first ten minutes): every one of his calls of a decision kind is held by a decision of that kind and team
   but two, both round 4's split records (items 9 and 10): Crew v hook 0:15, Crew's answer to hook's opening split starts only at 0:54, its first
   "defending" second; Men v HC 7:25, no Men split is stored there.
+- Known gaps (Fable Analysis 27, digest of batch 4, 1; none stops the trial, since nothing reads the record):
+  1. A sit that goes on past the team's own boost has no window after the boost (hdm v Men: Men's sit runs to 9:19, the window ends at 5:54 on the
+     boost). The wait to the set-off (311 s there) is stored, so it can be read; a later round gives it a window.
+  2. A double run and its flag run are two decisions with one window and the same figures: any count must take one of them.
+  3. Their lower monk's band is not read at the start on about a quarter of decisions.
+  4. Splits and answers rest on round 4's split records and today's groups (items 9 and 10).
+  5. Some "after our cap" entries of the hand-in printed "team 2 (team 2)". Checked at the join (r5-checkpoint): the record stores the team on every
+     decision as `tm` and the match's tags in `bodies.tags`; the hand-in script (`r5-12/step3/handin.py`) took the tag from the first player's name,
+     and a wait with no set-off has no players. The script's fault only; the record is left as it is.
+- The checkpoint's count (R-913) reads this record: `tools/golden/coverage.py`, "The decisions count", seconds each team spends in each kind (and
+  "after our cap" by what ended the wait, "flag in a fight" by branch) and in none; an answer with nobody sent adds no seconds.
