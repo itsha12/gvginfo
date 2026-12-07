@@ -47,7 +47,7 @@ Usage:  python3 moments.py <report id> [family]      the match's moments in orde
         python3 jobs.py summary <out.json>            the plays and how often each job was met (jobs.py)
 In code: Moments(st, sb).records() -> list of dicts."""
 import collections, itertools, json, math, statistics, sys
-from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles
+from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles, CAST_R
 from common import (FLAG_LEFT_S, STAND_R, FOUGHT, DOUBLE_NEXT_S, FLAG_MOMENT_GREATER, FLAG_MOMENT_STAND, HANDOFF_GAP_S, FIGHT_HOLD, FIGHT_HOLD_S, FIGHT_ACT, FIGHT_CLOSE, READ_FROM, READ_TO, CONSEQ_S, ON_TIME_S, LATE_S, PIT_S, AREA_SHARE, PURPOSE_S, LEAVE_MIN_S, HOME_WAIT_S, SPAWN_R, GROUP_LEAVE_S, MEET_R,
                     NUMBERS_MIN_S, MERGE_S, BOOST_WARN_S, FLAGGER_R, SPLIT_FAR, BOOST_EVERY, SERIOUS_CARRY_S, FIGHT_LINK, GROUND_MOVE, GROUND_S, GROUND_BACK, GROUND_JUMP, GROUND_SPLIT_MOVE, SIDE_FIGHT_MAX, SIDE_FIGHT_S, UNDEFENDED_S,
                     RETURN_R, RETURN_CAP_S, FOOT_ENGAGED_S, SPLIT_STEP, SPLIT_MIN_S, SPLIT_GAP_S, FORCED_OUT_S, AHEAD_LOOK_S, CAUGHT_S, NPC_NEAR,
@@ -572,7 +572,8 @@ class Moments:
              again until nobody more joins (a caster between casts, a monk behind his front line). He is never in two.
           4. A heal joins nobody: a player still in no fight is with the players he heals or protects within FIGHT_HOLD_S, if one of them is in a fight
              within FIGHT_LINK of him; a backline monk (`backline_monk`, R-698) healing nobody then is with his nearest team mate in a fight within
-             FIGHT_LINK (a monk behind his line, out of the bubble). A monk healing across from the main fight to a split is further than that
+             his casting range, CAST_R (a monk behind his line, out of the bubble; Fable Analysis 27, batch 2: not FIGHT_LINK, so a monk 1,581 off at
+             his own base, Dz v Crew 13:02, is not in a field fight). A monk healing across from the main fight to a split is further than that
              (NwAy v Men 11:50, review key s1-21).
           5. Everybody else is in no fight: each team's rest, near one another (FIGHT_LINK), as groups of one team. A player walking between two fights
              an aggro bubble or more from both is in neither (R-488).
@@ -643,8 +644,8 @@ class Moments:
         for a in rest:                                       # 4: with the players he heals, within reach
             if a in of: continue
             near = min(((R(a, b), of[b], b) for b in aid[a] if b in of and R(a, b) < FIGHT_LINK), default=None)
-            if near is None and backline_monk(m, a):         # a backline monk behind his line is in the fight of his nearest team mate within reach, healing or not
-                near = min(((R(a, b), of[b], b) for b in of if m.team(b) == m.team(a) and R(a, b) < FIGHT_LINK), default=None)
+            if near is None and backline_monk(m, a):         # a backline monk behind his line is in the fight of his nearest team mate within his casting range (CAST_R), healing or not
+                near = min(((R(a, b), of[b], b) for b in of if m.team(b) == m.team(a) and R(a, b) < CAST_R), default=None)
             if near: of[a] = near[1]
         gs = collections.defaultdict(list)
         for a in live:
