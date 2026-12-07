@@ -2099,6 +2099,13 @@ index pointing here. Read the section for a reading before changing it, and keep
 - The state of a side (digest 2): the same players on both sides with the same attackers. `state_t0` is its first second; the terms carry the
   seconds into it (10 or under, 11 to 20, 21 to 40, over 40, digest 2's bands) and both sides' lower monk bands at its start; the bands at
   its end are stored beside and are never a term, since a term read at a second cannot know the state's end.
+- Kills ahead so far (Fable Analysis 27, digest 3, point 1): each side's `kills_ahead`, its team's kills less its deaths, both read from the
+  deaths before the second (never that second's), with `kills_ahead_band` (behind or level, 1 to 3 up, 4 or more up). A field and a cut of
+  every table, never a term of the lookup.
+- The name (R-1090): once the table exists, a side's name is read from the edge of its held-out cell: "expected" where the edge's 90% range
+  lies above nought, "even: kills both ways" where it holds nought, "not expected" where it lies below; `label_ruled` stays beside only to count
+  where the two disagree (one says "expected" and the other not). On the development set: five on three at eight on eight reads even from the
+  edge and expected by `label_ruled` on every second.
 - Dealers on a backline monk (item 14a's fields, digest 2, section 6): `kill_terms.on_monks`, for each backline monk each second, the enemy
   dealers on him by attacks and damage (attack starts and damage rows) and by any act (also cast starts and skills landed): a living dealer
   is on the living enemy player his last such act was aimed at, for 3 s; lengths not cut. Stored as runs by the monk, not in the fight's
@@ -2122,6 +2129,6 @@ index pointing here. Read the section for a reading before changing it, and keep
   0.37 against 0.32): a check that the record carries C2's cuts, not a result.
 - Checked again (7 December, after the state, bands, main and dealers): development set 0 errors; `review.py score` with main's key, 323
   Classic rows pass, the same line for line; `compare.py`, 6,935 plays the same; every stored key the same but `kill_terms`; the record
-  about 0.78 MB a match as written.
+  about 0.78 MB a match as written (0.84 MB with kills ahead so far, checked the same way).
 - Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
   taken up again where it stopped.

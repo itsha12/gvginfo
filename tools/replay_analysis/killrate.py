@@ -29,6 +29,9 @@ Each side of a fight:
   terms        C2's cells (`cell`): (damage less their monks, their monks, the difference, their lower monk's band, the cause of the numbers over both
                sides as C2 named it, the size of the fight), then the seconds into the state and the two bands at its start
   label_ruled  R-1083 as ruled, the difference read as R-1086 gives it
+  kills_ahead  its team's kills so far less its deaths so far, both read from the deaths before this second (never this second's), with
+               `kills_ahead_band` (behind or level, 1 to 3 up, 4 or more up): a field and a cut of every table, never a term of the lookup
+               (Fable Analysis 27, digest 3, point 1)
   state_t0     the second the side's state began: the same players on both sides with the same attackers. The terms carry the seconds into it
                (`state_bin`: 10 or under, 11 to 20, 21 to 40, over 40) and both sides' lower monk bands at its start (`band_start`,
                `band_other_start`); the bands at its end (`band_end`, `band_other_end`) are stored beside, never a term (read after the fact)
@@ -185,6 +188,11 @@ ON_HOLD = 3      # item 14a's fields (Fable Analysis 27, digest 2, section 6): a
 ON_ACTS = {"at": "attack", "dm": "damage", "cs": "cast", "sa": "skill landed"}
 
 
+def ahead_band(k):
+    """Kills ahead so far, in Fable Analysis 27's cut (digest 3, point 1): behind or level, 1 to 3 up, 4 or more up."""
+    return "behind or level" if k <= 0 else "1 to 3 up" if k <= 3 else "4 or more up"
+
+
 def state_bin(n):
     """Seconds into the state (counted from 1), in Fable Analysis 27's bands (digest 2, section 1)."""
     return "10 or under" if n <= 10 else "11 to 20" if n <= 20 else "21 to 40" if n <= 40 else "over 40"
@@ -230,6 +238,8 @@ def seconds(M):
         for td in ts:
             if 0 <= td <= M.over: deaths[int(td)].append(a)
     D = _acts(M)
+    import bisect
+    lost = {tm: sorted(td for a in st.players[tm] for td in st.death_times.get(a, ()) if 0 <= td <= M.over) for tm in (1, 2)}
     ptr = {a: [0, 0] for a in D}
     states, prev_states, filled = {}, {}, []
     BM = [a for tm in (1, 2) for a in st.players[tm] if monk_kind(m, a) == "backline"]
@@ -299,6 +309,8 @@ def seconds(M):
                 now_states[sk] = x
                 filled.append((s, x))
                 s["state_t0"], s["band_start"], s["band_other_start"] = x["t0"], x["band_start"], x["band_other_start"]
+                k = bisect.bisect_left(lost[3 - tm], t) - bisect.bisect_left(lost[tm], t)      # kills ahead so far: deaths before second t
+                s["kills_ahead"], s["kills_ahead_band"] = k, ahead_band(k)
                 om = o["monks"] + 0.5 * o["hybrids"]
                 s["terms"] = cell(s["damage"], om, s["diff"], o["band"], cause_pair(s["away"], o["away"]), size) + (
                     state_bin(t - x["t0"] + 1), s["band_start"], s["band_other_start"])
@@ -344,7 +356,7 @@ def _skey(r):
     s = r["side"]
     k = lambda tm: (tuple(s[tm]["carriers_out"]), s[tm]["bodies"], s[tm]["damage"], s[tm]["monks"], s[tm]["hybrids"], s[tm]["band"],
                     s[tm].get("band_not_read"), s[tm]["cause"], tuple(sorted(s[tm]["away"].items())), tuple(s[tm].get("rit_other", ())),
-                    s[tm]["terms"], s[tm]["label_ruled"], s[tm]["state_t0"], s[tm]["band_end"], s[tm]["band_other_end"])
+                    s[tm]["terms"], s[tm]["label_ruled"], s[tm]["state_t0"], s[tm]["band_end"], s[tm]["band_other_end"], s[tm]["kills_ahead"])
     return (tuple(r["ids"][1]), tuple(r["ids"][2]), r["traded"], r["main"], r["sound"], r["c2_sound"], k(1), k(2))
 
 
