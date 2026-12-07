@@ -3674,7 +3674,7 @@ def match_records(rid):
 # ---- engine round 4, the joiner (R-1067, R-1070; Fable Analysis 25, fa25-parallel.md piece 9): the state as he reads it, stored beside the records.
 # Facts only: no play reads any of it, and none is added or moved (R-496). Each piece is joined behind its own switch, in the order the co-ordinator
 # set (1, 2, 5, 6, 7, then 4; piece 3, R-1064 in the callers, and piece 8, the chains, held). Agents are agent numbers inside; role names at storage.
-R4_JOINED = {"state": True, "job_stretch": False, "state_moments": False, "flag_chain": False}
+R4_JOINED = {"state": True, "job_stretch": True, "state_moments": False, "flag_chain": False}
 R4_CLOCK_S = 5          # the lead and the boost clocks are kept every 5 s (fa25-parallel.md piece 9)
 R4_AGENT_KEYS = {"ids", "carrier", "runner", "agent", "agents", "who", "by", "on", "target", "attackers", "by_build", "second", "res_ready_by",
                  "carriers_out", "at_home", "carrying"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
