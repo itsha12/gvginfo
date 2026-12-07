@@ -169,10 +169,11 @@ def _splits(M):
     [(t_in, t1, defender ids)]."""
     C = _cache(M)
     if "splits" not in C:
-        on, dfd = collections.defaultdict(list), collections.defaultdict(list)
+        on, dfd, ends = collections.defaultdict(list), collections.defaultdict(list), {}
         for x in M.attempts():
             if x["kind"] != "split" or x.get("solo") == "other" or x.get("left_behind"): continue
             for a, mm in zip(x["ids"], x["members"]):
+                ends[(a, mm["to"])] = x.get("end")             # how his span ended: the attempt's own end reason ("main team joined" among them; fault B, stored only)
                 on[a].append((mm["left"] if mm.get("left") is not None else mm["from"], mm["to"]))   # from when he leaves (`left`), not when he arrives (Fable Analysis 26, mend 3)
             for b in (x.get("answer") or {}).get("ids") or ():
                 dfd[b].append((x["t_in"], x["t1"]))
@@ -183,7 +184,7 @@ def _splits(M):
                 b = rid.get((r["tm"], role))
                 if b is None: raise ValueError(f"situation: answerer {role} of {r['team']} has no agent (R-460)")
                 dfd[b].append((r["arrived"], r["split"]["t_end"]))
-        C["splits"] = (on, dfd)
+        C["splits"] = (on, dfd); C["split_ends"] = ends
     return C["splits"]
 
 
@@ -243,8 +244,10 @@ def away_at(M, t, weapon=None):
                 if M.P[a][u1] and M.at_home(a, u1, tm):
                     out[a] = {"why": "back", "from": "base res" if _deaths(M, a, u1) else "stood up", "since": u1}; continue
             left = [e for s, e in on.get(a, ()) if t - BACK_S <= e < t]
-            if left:
-                out[a] = {"why": "back", "from": "split", "since": max(left)}; continue
+            if left:                                          # fault B (Fable Analysis 26, fa26-free.md) waits for the next round; two fields stored so the trial counts it, no test on either:
+                e1 = max(left)                                # how the span ended, and whether he is in main_team at the second it ended
+                out[a] = {"why": "back", "from": "split", "since": e1, "split_end": C["split_ends"].get((a, e1)),
+                          "in_main_team_at_end": a in set(M.main_team(tm, min(int(e1), M.T)))}; continue
             out[a] = {"why": "other"}
     for a, v in out.items():
         if M.P[a][t]:
