@@ -197,7 +197,7 @@ def _sb(M):
 
 
 def _deaths(M, a, t):
-    return [td for td in M.st.death_times.get(a, ()) if 0 <= td <= t]
+    return [td for td in M.st.death_times.get(a, ()) if 0 <= td < t + 1]       # a death within second t is in it (Men v HC 6:56: the joiner's check)
 
 
 def away_at(M, t, weapon=None):
@@ -223,7 +223,7 @@ def away_at(M, t, weapon=None):
                 out[a] = {"why": "dead", "since": max(_deaths(M, a, t)), "res_in": round(st.next_res(t) - t, 1),
                           "res_ready": any(_res_ready(_sb(M), b, t) for b in mates), "res_ready_by": [b for b in mates if _res_ready(_sb(M), b, t)]}
                 continue
-            if any(s <= t <= e for s, e in runs.get(a, ())):
+            if any(int(s) <= t <= e for s, e in runs.get(a, ())):      # a carry begun within second t is in it: the pickup second is no "other" (the joiner's check)
                 out[a] = {"why": "running", "phase": "carrying"}; continue
             if any(s <= t < e for s, e in C["going"].get(a, ())):
                 out[a] = {"why": "running", "phase": "going back"}; continue
