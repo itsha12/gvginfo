@@ -308,7 +308,7 @@ def team_attempts(M, attempts):
 
 def level_seconds(M, EX):
     """Head 1a in a level fight (c21_ex.py's level rows, c21_h44.py's P2): every second with all sixteen alive and a main fight, and per team its damage
-    dealers (R-1036) within range of a living enemy (a frontliner FREE_MELEE_R, others CAST_R), its main group's damage dealers by R-457 (not a backline
+    dealers (R-1036) within range of a living enemy (a frontliner FREE_MELEE_R, others CAST_R), its main team's (R-335, living; item 14c) damage dealers by R-457 (not a backline
     monk) and backline monks, and whether its ratio is met (common.can_kill: its main group's damage dealers against the other team's main group's monks).
     The windows are not cut here: c21_h44.py cuts 20 s windows on the steady price's 40-60 band, which is built after the records; join on the second."""
     from common import can_kill
@@ -328,7 +328,7 @@ def level_seconds(M, EX):
         fs = [g for g in M.fights(t) if g["n"][1] and g["n"][2] and all(len(g["ids"][tm] & mains[tm]) * 2 >= len(mains[tm]) for tm in st.teams)]
         if not fs: continue
         secs.append(t)
-        mg = {tm: (M.MAIN[tm][t] if t < len(M.MAIN[tm]) and M.MAIN[tm][t] is not None else frozenset()) for tm in st.teams}
+        mg = mains                                                                              # the main team of R-335, its living players (item 14c; was the largest group)
         for tm in st.teams:
             r = rows[str(tm)]
             r["in_range"].append(sum(1 for a in st.players[tm] if dd[a] and in_range(a, t)))
