@@ -387,7 +387,7 @@ energy, degen, execution; the last section says where every ruling no other page
   outnumbered; both sides can hold a kill at once; flags and splits are played for a player advantage) sets the
   levels, counted in halves (R-1083): a kill is expected at two or more damage more than their monks; a chance at 1.5
   more, or one more against a lone monk whose side is outnumbered there or who is low on energy; not expected
-  otherwise; both sides at 1.5 read "a chance for both". *Not built:* the next round (R-1084). A weapon character
+  otherwise; both sides at 1.5 read "a chance for both". These names are labels read from the measured rate on the fight's terms, which the engine stores (R-1089, amending R-1083); his examples are shown beside the rates, and his instinct that five on three at eight on eight is not "expected" is tested. *Not built:* the next round (R-1084). A weapon character
   carrying in where a hand-off or a drop was open is a decision of its own, with no execution fault for the kill not
   made while he carries (R-1085). The stay: a team ahead on flags giving up flag advantage for time eight against seven, not one clean moment, and it may come twice (R-1087, his working view). A state held 10 s is too short to be a moment; the length is
   measured from his commentaries (R-1080).
