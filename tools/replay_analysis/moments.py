@@ -473,7 +473,8 @@ class Moments:
              an aggro bubble of it). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
              for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every enemy player of it and acting on none of
              them, and beyond FIGHT_HOLD of every team mate in it who is (a monk stepped back behind his line stays). Team mates alone hold nobody in a
-             fight: else a fight whose teams have drawn apart never ends.
+             fight: else a fight whose teams have drawn apart never ends. An enemy holds him only while that enemy is himself in a raw fight with the
+             fight's players (Fable Analysis 27, batch 4): two players in no raw fight do not hold each other in it from across the map.
              Left for another fight, he is in that one from the same second; a backline monk is held the same way, with no distance of his own.
           4. A dead player holds no label. A raw fight holding nobody already in a fight starts a new one."""
         if getattr(self, "_fol", None) is not None: return self._fol
@@ -512,8 +513,12 @@ class Moments:
             if together(u, [a], live): return False
             if rof[u].get(a) is not None: return True          # in another raw fight
             acts = acts_at(u)
-            def engaged(x):                                  # within FIGHT_HOLD of an enemy player of the fight, or acting on one or acted on by one
-                return any(m.team(y) != m.team(x) and (self._reach(P[x][u], P[y][u]) < FIGHT_HOLD or (x, y) in acts or (y, x) in acts) for y in live + [a] if y != x)
+            def fighting(y):                                 # the enemy is himself in a raw fight with the fight's players (Fable Analysis 27, batch 4): two
+                # players in no raw fight no longer hold each other in a fight across the map (Book v Crew 16:12, Men v NwAy 13:09)
+                r = rof[u].get(y)
+                return r is not None and any(rof[u].get(z) == r for z in live if z != y)
+            def engaged(x):                                  # within FIGHT_HOLD of an enemy player of the fight who is fighting, or acting on one or acted on by one
+                return any(m.team(y) != m.team(x) and fighting(y) and (self._reach(P[x][u], P[y][u]) < FIGHT_HOLD or (x, y) in acts or (y, x) in acts) for y in live + [a] if y != x)
             if engaged(a): return False
             # or within FIGHT_HOLD of a team mate who is engaged (a monk stepped back behind his line): his team mates alone hold nobody in a fight once
             # the two teams have drawn apart, else such a fight never ends
