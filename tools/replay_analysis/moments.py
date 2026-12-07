@@ -464,9 +464,11 @@ class Moments:
         applied to the groups. Returns, for every second, {player: the label of the fight he is in, or None}. Read from `_acts_raw`, the fights of
         each second on their own, in order:
           1. A fight that divides: a part of a followed fight that the raw fights have apart from the rest, holding both teams, is a fight of its own
-             only when the raw fights keep it apart (no raw fight holding most of each) for JOIN_S from the second it parted, dated from then.
+             only when the raw fights keep it apart (no raw fight holding most of each) for JOIN_S from the second it parted, dated from then; together
+             again for less than JOIN_S inside that is no break (R-579 both ways, Fable Analysis 27, batch 3: `held`).
           2. Two fights that come together: two followed fights are one only when the raw fights hold them together (one raw fight holding most of
-             each: a player or two crossing over is a player joining, 3) for JOIN_S from the second they met, dated from then; the larger keeps its label. A merge of three seconds is no merge (R-488).
+             each: a player or two crossing over is a player joining, 3) for JOIN_S from the second they met, dated from then, apart for less than JOIN_S inside that being no break (R-579 both ways: Men v RACK 13:32, two
+             breaks of 2 s); the larger keeps its label. A merge of three seconds is no merge (R-488).
           3. A player joins once and leaves once. With no fight, he joins the one the raw reading puts him in, at once (he acts in it or stands within
              an aggro bubble of it). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
              for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every enemy player of it and acting on none of
@@ -492,6 +494,17 @@ class Moments:
             h = rhome(u, xs)
             return h is not None and h == rhome(u, ys)
         def window(t): return range(t, min(t + JOIN_S, T + 1))
+        def held(t, holds):                                  # R-579 both ways, for a merge (rule 2) and a division (rule 1): `holds` from second t, and for
+            # JOIN_S running from t, breaks shorter than JOIN_S not counted (away for less never left; together for less never parted). Dated from t.
+            if not holds(t): return False
+            last, gap = t, 0
+            for u in range(t + 1, T + 1):
+                if holds(u): last, gap = u, 0
+                else:
+                    gap += 1
+                    if gap >= JOIN_S: return False
+                if last - t >= JOIN_S - 1: return True
+            return True                                      # the match ends inside it, as `window` is cut at the end
         def out_of(a, u, mates):                             # player a is out of the fight of `mates` at second u
             if not AL[a][u]: return True
             live = [b for b in mates if b != a and AL[b][u]]
@@ -525,7 +538,7 @@ class Moments:
                 for q in parts.values():
                     if q is main or not two(raw[t][rof[t][next(iter(q))]]): continue
                     rest = xs - q
-                    if all(not one(u, q, rest) for u in window(t)):
+                    if held(t, lambda u, q=q, rest=rest: not one(u, q, rest)):
                         g = new_id()
                         for a in q: lab[a] = g
                         mem[f] -= q; mem[g] = set(q)
@@ -533,7 +546,7 @@ class Moments:
             for i, g in enumerate(raw[t]):
                 fs = sorted({lab[a] for a in g if lab.get(a) is not None}, key=lambda f: (-len(mem[f]), f))
                 for f in fs[1:]:
-                    if all(one(u, mem[fs[0]], mem[f]) for u in window(t)):
+                    if held(t, lambda u, A=frozenset(mem[fs[0]]), B=frozenset(mem[f]): one(u, A, B)):
                         for a in mem[f]: lab[a] = fs[0]
                         mem[fs[0]] |= mem[f]; mem[f] = set()
             # 3: joining and leaving
