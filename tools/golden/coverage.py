@@ -49,6 +49,7 @@ NOT_EXEC = {"deaths", "plays", "execution", "runs", "duty", "even", "casting", "
             "energy_pool", "resign", "easy_target_seconds", "attempts_by_team", "level_seconds", "level_windows", "flag_run_dp", "h1_spot",
             "stand_losses", "base_res_in_their_base", "build_kind",                                         # round 2's facts (energy.pool_record, facts.add; ENGINE_NOTES 47)
             "facts3",                                                                                        # round 3's facts (facts3.add; ENGINE_NOTES 48)
+            "state", "job_stretch", "state_moments", "flag_holds", "flag_chain",                              # round 4's state, job stretches, state moments and flag chains (moments.round4, ENGINE_NOTES 49): stored, read by no play (R-496)
             "kill_terms", "decisions"}                                                                      # round 5's stored records (killrate.py, decisions.py; ENGINE_NOTES 50, 51): read by the decisions count, not execution entries
 TIME_KEYS = ("t", "t0", "s", "at")
 LINK = "https://gvg.report/report/{}#map"
