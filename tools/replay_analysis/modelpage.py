@@ -49,6 +49,10 @@ def clean(d):
     d = _re.sub(r"\benergy\.py's scale: what each would have on his double high set", "the older scale: what each would have on his high-energy weapon set, 72 at most", d)
     d = _re.sub(r"\b[a-z_]+\.py's\b", "the engine's", d)
     d = d.replace("1 + its knights and Bodyguard alive", "one plus its living knights and Bodyguard")
+    d = d.replace("(Shatter)", "(Shatter Enchantment)")
+    d = d.replace("distance from its own pit", "the player's distance from his own pit")
+    d = d.replace("a spike:   ... ", "a spike: ... ")
+    d = d.replace("; the model's baseline", "; the model's starting point, which every other input moves from")
     d = d.replace("(the 28:00 tiebreak; players can't see it)", "(the largest part of aggressiveness, which decides at 28:00; players can't see it)")
     d = d.replace("what decides 28:00)", "this is what decides at 28:00)")
     d = _re.sub(r",?\s*\b[a-z_]+\.py\b( blend)?", "", d)                       # a file name is no game word
@@ -61,6 +65,12 @@ GLOSSARY = [
     ("the pit", "the room in each team's base where its Guild Lord stands with his guards (two knights, two archers and the Bodyguard); \"pit NPCs\" are those guards"),
     ("footmen", "the NPC soldiers each team has outside its pit, at its gates, with the outer archers; \"fall to footmen\" is a team falling back to fight beside its own footmen"),
     ("healers", "a team's backline monks and healing or protection ritualists"),
+    ("a prot, a strip", "a prot is a protection spell that cuts or stops the damage a player takes (Guardian, Spirit Bond, Protective Spirit, Life Sheath and the like); a strip is the attackers removing a prot or a heal-over-time from him (Shatter Enchantment and the like)"),
+    ("a job", "what a play was for: to take a flag, kill, hold the stand, defend the base, and the like; a play is judged on whether it did its job"),
+    ("a card", "the short block the match report gives one decision: the situation, the call made, the advice and the like cases it rests on"),
+    ("a full run, a trial, a Train batch", "a full run reads every counted match with the engine and writes this page's figures; a trial is a full run "
+                                           "of a changed engine to check it, which changes nothing; a Train batch is a full run that also takes new "
+                                           "matches in and fits the models again"),
     ("Classic", "a moment of a match Denning marked as one the engine must read as he read it; every run checks all of them (the review key)"),
     ("the known truths", "statements about the game Denning approved (\"a team down a player at the main fight loses players faster\", and the like) that every run's plays must bear out"),
     ("AUC, log loss", "how well a model tells what happens from what does not, on matches it never saw. AUC: the chance that a row where it happened is ranked above one where it did not (0.5 is a coin, 1 is perfect). Log loss: how far the chances it gave were from what happened (lower is better)"),
@@ -70,8 +80,10 @@ GLOSSARY = [
                           "fight, morale, the strength gap, a hall with a flag run of like length) and the factors each family adds; the advice is what did best among them"),
     ("win points", "points of the chance of winning the match (0 to 100): a call is priced by the change in that chance from the decision to the second "
                    "the result is read at"),
-    ("the stand-in", "the price of a position in use (Denning chose one price for now): a small model of a position from seven quantities (strength gap, flag tally, death penalty, "
-                     "morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it"),
+    ("the stand-in", "the price of a position in use (Denning chose one price for now): a small model of a position from seven quantities, own minus enemy (strength gap, flag tally, death penalty, "
+                     "morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it" + ". Its seven weights are fitted on every position the run holds (each moment and play, at its start and 90 and 180 s on) "
+                    "against whether that team won the match, by logistic regression read from both teams' sides; a case is priced by weights fitted "
+                    "without its own group of matches"),
     ("the win model's prices", "the other way of pricing a position: the win model's own chance of winning, read every 5 s (the model is fitted on one row per team every 15 s), from a model that never saw the match. "
                                "Kept in the code and not read at a run (Denning chose one price for now); it is to be read again on a big training batch"),
     ("flag tally (the families)", "how far a team is ahead in flags: each team's tally is 1 while it holds the stand, plus the share of its next flag run already done, plus up to half a run more for a following runner already at its spawn; the flag lead is one team's tally less the other's, so it is already in flags (a stand held is 1, a run half done adds 0.5). Denning set the "
@@ -101,12 +113,19 @@ FAMILY_WORDS = [
     "- **A flag in hand**: a team that has capped and holds its next flag (in its base or at the stand) without running it.",
     "- **A boost case**: a case read 30 s before the other team's next morale boost lands, while it holds the stand: run a flag to take the stand "
     "first, or send none.",
-    "- **A double run**: a second runner of the same team sets off before the first could be back (Denning's definition). While answering their "
+    "- **A double run**: a second runner of the same team sets off before the capper (the first runner) could be back (Denning's definition). While answering their "
     "run, \"a double run started by now\" means that by the read second we had two runners out.",
     "- **The calls, in words**: **run a flag for a backup** is to send a runner for the next flag while ahead, so a flag is ready when theirs "
     "comes; **push into their base for NPCs** is to go in and kill their guards; **fall back and reset** is to give ground and regroup before "
     "fighting again; **pull a defender back to the main fight** is to bring a player home from defending a split; **hand it on or keep it** is "
-    "whether the first flag brought up is passed to another player to run or kept by the one who brought it.",
+    "whether the first flag brought up is passed to another player to run or kept by the one who brought it; **stay and fight** (a team down) and "
+    "**stay and kill** (a team up) are to keep fighting where it is; **retreat to the pit** is to fall back to its own Lord's room; **send more on "
+    "the split** and **bring players back from the split** are to add players to its own split or call them home; **collapse on the split** is "
+    "the main team putting more defenders on the other team's split by the read second than when the numbers were told. That last is not the "
+    "split answer \"a collapse\", which is read from the defenders' side: more defenders on a split than it has players, who come and go again.",
+    "- **The opening's rows** read a decision of the opening itself (from the gates, at the stand with the first flag, the first flag brought up) "
+    "and take the result at a fixed time on the match clock, 5:00 or 8:00, not a set time after the decision. **Hold**, in both stand rows, is "
+    "the first flag kept in hand at the stand 15 s or more before it is capped.",
     "- **The flag only held at home**: a boost case in which the team's \"run\" is a player holding its flag in its own base, which denies the "
     "other team nothing, while the rest fall back; the second row of each pair leaves these cases out.",
     "- **Their run, our answer read at 15 s (or 30 s)**: the call is read 15 (or 30) seconds after the other team's runner set off: by then had "
@@ -171,14 +190,16 @@ def execution_lines():
           "in at least 9 of the 10 fixed groups of matches (the **Groups** column); a range on the right side with fewer groups right still **fails**, "
           "and a range wholly on the wrong side **reads backwards**. \"With\" and \"without\" count only the attempts where the kind could arise at "
           "all (for \"a prot ready and not cast on him\": with, a prot ready and none cast; without, a prot cast on him in time), so the two need not add "
-          "to the section's count; one that **fails** is told on a death's lines only where Denning ruled it a fault, and "
+          "to the section's count; one that **fails** is said on the match report's lines for a death only where Denning ruled it a fault, and "
           "waits otherwise (docs/REDESIGN.md, \"What waits\").", "",
           "In the rows, **him** is the player the attack was on, and **his** team the defending one. **Standing** says what kind of thing a row is: "
-          "**a fault by his ruling**, a thing Denning has ruled a fault of the defending team (Deep Wound left on him with a removal ready); **a why of "
+          "**a fault by his ruling**, a thing Denning has ruled a fault of the defending team (Deep Wound left on him with a removal ready; a stance of his own that makes him take more damage, such as a warrior's Frenzy, up as "
+          "the attack lands); **a why of "
           "the attack's**, a reason the attack killed or failed that lies with the attackers and blames nobody (Deep Wound carried, meaning the "
           "attacking team brings Deep Wound on its bars and did not land it on him in time); **context: the attack's good play**, a good play of the "
-          "attackers set against every other attempt, kept as context (**a monk of his stopped**: one of his team's backline monks, in reach of him, knocked down, dazed, with his "
-          "heals and prots disabled, or under a hex that stops his next spell, at the spike itself); **the attack's good play**, a good play of the attackers Denning ruled is said as one, set against like attempts (pressure on his monks: a prot or heal of theirs "
+          "attackers set against every other attempt, kept as context: **Shadow Shroud** (an Assassin's elite hex: for 2 to 7 s he cannot be the "
+          "target of enchantments, so no protection spell can be put on him) and **a monk of his stopped** (one of his team's backline monks in "
+          "reach of him, at the spike itself: knocked down; dazed; his heals and prots disabled; or under a hex that stops his next spell); **the attack's good play**, a good play of the attackers Denning ruled is said as one, set against like attempts (pressure on his monks: a prot or heal of theirs "
           "for him interrupted, a monk knocked down); **the strip that matters**, a removal of his protection or heal by the attackers that came at the "
           "moment that counts; **damage like any other, no strip**, a damaging removal that took neither a prot nor a heal that matters, counted as "
           "plain damage (Denning's ruling); **a fault (checked)**, a missed chance of the defenders told as a fault only while this check passes; "
@@ -206,9 +227,9 @@ def deaths_lines():
     s = _load(os.path.join(NODE_DIR, "deaths.json"))
     if not s: return ["(no deaths model yet)", ""]
     v = s["validation"]; g, b = v["glass box"], v["simple baseline"]
-    L = [f"{s['rows']:,} rows (one per living player every 3 s; the quiet ones thinned to one in four and weighted), {s['events']:,} of them followed by the player's death within 10 s "
+    L = [f"{s['rows']:,} rows (one per living player every 3 s; the rows with no death in the next 10 s kept one in four, each counted four times), {s['events']:,} of them followed by the player's death within 10 s "
          f"(a death is counted in each of the three or four rows before it, so this is not a count of deaths), {s['matches']} matches. Held out by match: AUC {g['auc']} against "
-         f"{b['auc']} for current health and damage taken in the last 3 s alone ({v['verdict']}).", "",
+         f"{b['auc']} for a plain baseline model that knows only current health and damage taken in the last 3 s{': better than that baseline' if v['verdict'].startswith('adds') else ': no better than that baseline yet'}.", "",
          "Read from the player's own team's side. The win model takes one number from it: enemy minus own expected deaths in the next 10 s. It gives no "
          "advice and names no fault: why a player died, and what would have saved him, is the execution reading's answer, death by death.", "",
          "| Input | Read from | Reading |", "|---|---|---|"]
@@ -228,7 +249,6 @@ def deaths_lines():
 # a win model input whose direction is not a cause (the readability test of 2026-11-28: "more of your footmen lost, higher chance" reads as backwards)
 WIN_NOTES = {"pit_pressure_diff_smooth": " (a reaction: more of own team in the enemy pit goes with a lower chance, most likely because a team "
                                          "that is behind goes there to catch up; it is not a cause)",
-             "monk_energy_diff": " (on the older double high scale, not the 62 pool of the round 5 records)",
              "footmen_lost_diff": " (a reaction, never a price: on its own a footman is worth nothing to who wins, and beside the pit NPCs its price runs "
                                   "backwards; the families' price of a position leaves footmen out)"}
 
@@ -305,7 +325,7 @@ def records_lines():
         "62 energy for every monk (Denning's ruling; the engine used to read each monk's full pool from his own readings, which came out too low, 25 or "
         "42, for a monk who never put on his high-energy set) and put in one of four bands: 12 or under, 13 to 28, 29 to 38, 39 and over. A side's "
         "band is that of its lower backline monk. The win model below still reads monk energy on the engine's older scale (what each monk would "
-        "have if he swapped to his double high set, 72 at most) and moves to this pool only when the price is next fitted.",
+        "have if he swapped to his high-energy weapon set, 72 at most) and moves to this pool only when the price is next fitted.",
         "- **The pit** (also in the glossary) is the room in each base where the Guild Lord stands with his guards (two knights, two archers and the "
         "Bodyguard).", "",
         "### The kill to make: who can kill whom, second by second", "",
@@ -391,8 +411,12 @@ def render():
          "# The model: structure", "",
          "The engine answers two questions about a match moment. **The macro answer** (what should the team have done) comes from the families: each reads a "
          "kind of decision from the replay and judges the call a team made against the nearest cases of other matches. **The micro answer** (what went "
-         "wrong in carrying it out) comes from the execution reading: every kill and every death told by its whys. Two models are fitted beside them: the "
-         "win model, which says who is winning and by how much, and the deaths model, whose reading the win model takes in as who is winning the fight. Nothing else is fitted.", "",
+         "wrong in carrying it out) comes from the execution reading: every kill and every death told by its whys. Three things are fitted: the "
+         "win model, which says who is winning and by how much; the deaths model, whose reading the win model takes in as who is winning the fight; and "
+         "the stand-in, the small price of a position that every family row is priced on (seven weights, below). Everything else on the page is "
+         "counted or compared, not fitted.", "",
+         "Denning is the GvG player whose rulings, marks and tested results the engine follows; where the page says \"Denning ruled\", it is his "
+         "word on the game, not a figure from the data.", "",
          "## How to read this page", "",
          "- **Clear advice**: at a case, each call the team could have made is priced on its nearest cases (at least 30 cases from 15 matches "
          "for a call to count), and the advice is clear where the best call's worth beats the next best by more than its 90% range (1.645 "
