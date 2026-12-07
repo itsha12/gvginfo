@@ -2132,3 +2132,62 @@ index pointing here. Read the section for a reading before changing it, and keep
   about 0.78 MB a match as written (0.84 MB with kills ahead so far, checked the same way).
 - Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
   taken up again where it stopped.
+
+### 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`, branch `r5-decisions`)
+- What it is. A stored record only (`moments.R5_RECORDS["decisions"]`, stored as `decisions` beside `kill_terms`); no play, job, call or result reads it
+  (R-496). The reading's own module is `decisions.py`, built on item 11's branch (`r5-ratio` 573a47b3). His words: "we just need to make sure the decisions
+  that create these situations (flags, splits, etc.) are shown"; so the unit is the decision, not the moment.
+- The kinds, each with its window (Fable Analysis 27's four answers, digest of the second batch, section 5):
+  - flag run: set-off (R-546; the pickup where none is read, `set_off_read`) to the last serious carrier back with his main team for R-350's 12 s, or dead;
+    a runner who sets off again first ends it there. The run again after our cap is this record with both clocks (`our_cap_before`, `wait_from_our_cap_s`).
+    The flag held in hand at the stand by the stand's holder is a field on it (`held_at_stand`: carrier, his kind, seconds), not a kind.
+  - double run (R-1078): the second runner's set-off to both back; `late` when he set off after the cap; told by the life's form or a set-off before our cap.
+  - after our cap: one decision a cap, with no class cut by a label (Fable Analysis 27, digest 3, section 4): from the cap to what ended the wait (our
+    set-off, the lead gone once it was ahead, a boost, a death on its side, our next cap, the match over); the wait to our set-off in seconds (negative for a
+    double run); `held_s`, the seconds in it meeting C1b of brief-r5-counts, kept as seconds; R-1014 at the cap (`could_not`, with why); each team's away at
+    the cap by why (R-557: a wait with the other team already down stays in, its cause beside). Readings choose their lengths and show the spread.
+  - flag on the ground: our flag lying after our cap, ahead, nobody of ours going for it; where it lies (`place_at` and position) and who dropped it, how.
+  - split and answer to a split: as round 4's split records give them (`Moments.attempts`, its `left`: on the old groups); the answer in halves (nobody, a monk,
+    a damage dealer, more). Where both teams have players out, the other team's splits are named with item 10's three tells (`both_out`) and nothing is called.
+  - flag in a fight (R-1085): a carrier whose flag is "carried" in a group holding enemy players, to the cap, the hand-off, the drop or his leaving. Branches
+    carried in, handed off, dropped (no fault, a trade each); the flag's fate after; seconds his team's terms read with him counted and without
+    (`carrier_counted_label_s`, `carrier_out_s`).
+- Every decision: `kills_ahead` at its start (their deaths less ours before it; behind or level, 1 to 3 up, 4 or more up: digest 3, section 1); `numbers`
+  and `before` (the 30 s before) from who is away in the stored state, final, with a runner away only once he has left his team (r5-runs' item 4: from the
+  first second of his errand at which he stands more than `common.FIGHT_RANGE`, 1,300, from every living team mate not on an errand, to the errand's end):
+  seconds at each body difference at the main teams,
+  seconds a body down and up, every death with its side, whether at the main team, the difference then and the seconds into that difference (`s_into`,
+  `s_into_cut` where it began before the window), the first death (its side, when, the seconds a body down and up before it) and the deaths each way
+  after it (an end rule that stops on a death biases what follows); `fights` and `fights_before`, item 11's terms by fight (main fight, a fight with its players, another),
+  each side's seconds by label and by terms cell and its kills, marked on the old groups; `elsewhere` (the tally, its parts and gaining, R-1081, at start
+  and end; NPCs taken and lost; boosts and caps); `band` (each side's lower backline monk in its main team at start and end, read as item 11 reads it, `killrate._band`); `could_run` (R-1014 at the start; at the cap
+  for "after our cap"); `prev`; `overlaps` (every other decision of the team whose window meets it: each carries its whole window, nothing shared out);
+  `no_kill` (the job-stretch records over the window; the link only, no cut-off for "well above").
+- The usual kills on those terms are not in the record: they need item 11's table over the counted matches, read by folds. The terms seconds are stored
+  so that pass can price them.
+- R-1014 is an engine function here (`decisions.could_run`), read with no hindsight: the runner is the player who has carried most so far; the pace is the
+  team's captured runs so far (his own first), over the walk from where he set off to the spawn and on to the stand; the time test reads the walk from where
+  the player stands now. With no captured run yet the time test is "not read", said.
+- Each terms cell of item 11 is stored once a match (`cells`); a fight's `terms_s` keys are its indices.
+- `bodies`, one block a match beside `decisions` and `cells`, for the flag-run page to read from a trial (r5-runs' field list, the co-ordinator's choice
+  (a)): whole seconds 0 to `over`, windows [t0, t1) by stored name: `team`, `kind` (backline monk first, then weapon character, then other), `dead`,
+  `deaths`, `split_s` (any player of either team on a split or answering one), `no_state_s`, `errands` ([start, the second he left his team by item 4 or
+  null, end]), `band` (each team's main-team monk band a character a second: 0 to 3 his bands, "-" not read, "x" none in the main team) and `damage`
+  (damage taken each second by the team's players not away by item 4, from gvg.report's damage events). About 16 KB a match. Each "after our cap" also
+  stores `held_t0`, the first second of its wait that meets C1b.
+- Decided by Claude (for him to overrule): "the lead gone" ends a wait only once the team was ahead in it. The fight classes (main fight, with its players, another). "Gaining" as the
+  team whose next run (its flag part plus the following runner's) is further along while it is not ahead.
+- Checked (7 December, development set, 82 matches, rebased on `r5-ratio` e239a50a, against that commit's own run): 0 errors; `compare.py`, 6,935 plays
+  the same, none changed, gone or new; every stored key the same but `decisions`; `review.py score` with main's key, 323 Classic rows pass, the score the
+  same line for line. About 0.65 MB a match as written (Men v HC).
+- What the development set holds: 5,571 decisions. Flag runs 1,273 (set-off read on 888; 855 after our cap; 230 with the flag held at the stand); double
+  runs 307; after our cap 1,017 (ended by our set-off 665, the lead gone 181, a death on its side 117, a boost 43, the match over 11; the wait to our
+  set-off: before the cap 231, under 10 s 241, 10 to 45 s 239, 45 s or more 227, no set-off 79, middle 9.7 s; 195 hold C1b seconds, 53 of them 40 s or
+  more, in 32 matches; R-1014 fails at the cap 4); flag on the ground 272; splits 498 (237 with the other team's split overlapping); answers 498 (28 with
+  no start); flag in a fight 1,706 (carried in 1,311, dropped 340, handed off 55). Kills ahead at the start: behind or level 3,845, 1 to 3 up 1,181, 4 or
+  more up 545.
+- Not read: their lower monk's band at the start on about a quarter of decisions (a monk with no pool sample, or a match with no energy); R-1014's time test
+  on 2% (no captured run yet).
+- Read against his commentary (the three games' first ten minutes): every one of his calls of a decision kind is held by a decision of that kind and team
+  but two, both round 4's split records (items 9 and 10): Crew v hook 0:15, Crew's answer to hook's opening split starts only at 0:54, its first
+  "defending" second; Men v HC 7:25, no Men split is stored there.
