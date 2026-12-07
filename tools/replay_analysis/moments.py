@@ -237,7 +237,7 @@ class Moments:
         return self._z[k]
 
     def carrying(self, a, t): return any(s <= t <= e for s, e in self.carry.get(a, ()))
-    def away(self, a, t, tm): return self.AL[a][t] and a not in self.main_alive(tm, t)      # away from the main team of R-335 (item 14c; was the largest group)
+    def away(self, a, t, tm): return self.AL[a][t] and a not in self.MAIN[tm][t]
     def at_home(self, a, t, tm):
         return self.zone(a, t) in HOME or d(self.P[a][t], self.spawn[tm]) < SPAWN_R
 
@@ -2350,17 +2350,17 @@ class Moments:
             if not self.AL[a][t]: return "died", t
             if self.carrying(a, t): return "run", t
             z = self.zone(a, t)
-            if z in THEIRS and d(self.P[a][t], self.centre(self.main_alive(tm, t), t)) > SPLIT_FAR: return "split", t   # away from the own main team (R-335; item 14c)
+            if z in THEIRS and d(self.P[a][t], self.centre(self.MAIN[tm][t], t)) > SPLIT_FAR: return "split", t   # away from the own main
             foes = self.in_base_of(tm, t)
             wait = wait + 1 if (d(self.P[a][t], self.spawn[tm]) < SPAWN_R and not foes) else 0
             if wait >= HOME_WAIT_S: return "run", t
             if z in HOME and origin == "main":
                 home_at = home_at or t; coll = coll or bool(foes)
-            if a in self.main_alive(tm, t) and t - t0 >= 3 and t < self.T and a in self.main_alive(tm, t + 1):
+            if a in self.MAIN[tm][t] and t - t0 >= 3 and t < self.T and a in self.MAIN[tm][t + 1]:
                 return (("collapse" if coll else "retreat") if home_at else "return"), t
         if home_at: return ("collapse" if coll else "retreat"), home_at
         if self.AL[a][t] and self.zone(a, t) == "push side":
-            c1, c2 = self.centre(self.main_alive(tm, t), t), self.centre(self.main_alive(3 - tm, t), t)
+            c1, c2 = self.centre(self.MAIN[tm][t], t), self.centre(self.MAIN[3 - tm][t], t)
             if d(self.P[a][t], c1) > SPLIT_FAR and d(self.P[a][t], c2) > SPLIT_FAR: return "split", t
         return "other", t
 
