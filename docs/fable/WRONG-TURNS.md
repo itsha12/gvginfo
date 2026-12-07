@@ -36,6 +36,7 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 28 | A share counted on the development set and put to him as a finding ("a third is the fight with no decision") lumped three things; on batch 18 it is 15.8%, with 9.0% fight while a split is out and 5.1% flag and morale | A working figure goes to him only from the whole pool, with its parts named |
 | 29 | A cost filed from one side of an exchange (H34: "costs our own flag") while the other side moved more | Where a choice trades flags, file both sides and the net |
 | 30 | A stored value named for its outcome when it reads the attempt (reading 3's "resed within 20 s" is a res begun; 944 came back by the base res) | Name a stored value for what it reads; store the attempt and the outcome apart |
+| 31 | His commentary was first read against the stored report files of 2 December (the old engine), not against his rulings, the tested hypotheses and the stored facts: five things were called "not seen" that were ruled and built, and power running was called untested when H29 holds (Fable Analysis 24, 6 December) | Read anything of his against the rulings, the hypotheses and the engine as built on main, never against an old stored report |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a
