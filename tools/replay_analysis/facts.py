@@ -17,7 +17,7 @@ what differs. A fact that cannot be read is stored as not read with its reason, 
 
 In code: add(M, EX, attempts, deaths, plays, recs, pressure) runs every head in place and returns what goes on the match's record (moments.match_records)."""
 import bisect, collections, math
-from common import monk_kind, line, CAST_R
+from common import monk_kind, line, CAST_R, carriers_out
 
 # ---- the defending team's players by the second (C23's states, c23_ex.py and c26_ex.py; H47, H47b)
 LAG = 1                        # an attempt or a death is read on the state of the second before it (c23_h47.py's LAG)
@@ -320,7 +320,7 @@ def level_seconds(M, EX):
     def in_range(a, t):
         r = FREE_MELEE_R if fr[a] else CAST_R
         return any(F.alive(b, t) and (F.dist(a, b, t) if F.dist(a, b, t) is not None else 1e9) <= r for b in st.players[3 - m.team(a)])
-    secs, rows = [], {str(tm): {"in_range": [], "main_damage": [], "main_monks": [], "ratio_met": ""} for tm in st.teams}
+    secs, rows = [], {str(tm): {"in_range": [], "main_damage": [], "main_damage_all": [], "main_monks": [], "ratio_met": "", "ratio_met_all": ""} for tm in st.teams}
     for t in range(0, min(int(M.over), M.T) + 1):
         if not all(st.alive(a, t) for a in PL): continue
         mains = {tm: {a for a in M.main_team(tm, t) if AL[a][t]} for tm in st.teams}
@@ -332,10 +332,12 @@ def level_seconds(M, EX):
         for tm in st.teams:
             r = rows[str(tm)]
             r["in_range"].append(sum(1 for a in st.players[tm] if dd[a] and in_range(a, t)))
-            r["main_damage"].append(sum(1 for a in mg[tm] if not bm[a]))
+            r["main_damage_all"].append(sum(1 for a in mg[tm] if not bm[a]))                       # the count before R-1064, kept so T2's stored rows compare
+            r["main_damage"].append(r["main_damage_all"][-1] - carriers_out(m, st, mg[tm], t))     # R-1064: a weapon character carrying a flag is out of the damage count
             r["main_monks"].append(sum(1 for a in mg[tm] if bm[a]))
         for tm in st.teams:
             rows[str(tm)]["ratio_met"] += "1" if can_kill(rows[str(tm)]["main_damage"][-1], rows[str(3 - tm)]["main_monks"][-1]) else "0"
+            rows[str(tm)]["ratio_met_all"] += "1" if can_kill(rows[str(tm)]["main_damage_all"][-1], rows[str(3 - tm)]["main_monks"][-1]) else "0"
     return {"seconds": secs, "teams": rows, "windows_not_read": "cut on the steady price's 40-60 band (c21_h44.py), built after the records: join on the second"}
 
 
@@ -756,12 +758,13 @@ def ratio_job(dmg_k, mon_k, dmg_o, mon_o):
     return "neither meets"
 
 
-def main_counts(M, tm, t):
-    """[damage dealers (R-457: not a backline monk), backline monks] of team tm's main group (Moments.MAIN) at second t (c18_ex.py's samples)."""
+def main_counts(M, tm, t, carrier_out=True):
+    """[damage dealers (R-457: not a backline monk), backline monks] of team tm's main group (Moments.MAIN) at second t (c18_ex.py's samples). A weapon character
+    carrying a flag is out of the damage count (R-1064); carrier_out=False gives the count before it (`main_damage_all`)."""
     u = min(max(int(t), 0), len(M.MAIN[tm]) - 1)
     g = M.MAIN[tm][u] or frozenset()
     mk = sum(1 for a in g if monk_kind(M.m, a) == "backline")
-    return [len(g) - mk, mk]
+    return [len(g) - mk - (carriers_out(M.m, M.st, g, u) if carrier_out else 0), mk]
 
 
 def ratio_plays(M, plays):
@@ -785,7 +788,7 @@ def ratio_plays(M, plays):
         elif p["play"] == "numbers":
             tm = p["tm"]
             own, th = main_counts(M, tm, p["t0"]), main_counts(M, 3 - tm, p["t0"])
-            r = {"main": {"own": own, "theirs": th}, "at": p["t0"]}
+            r = {"main": {"own": own, "theirs": th}, "at": p["t0"], "main_damage_all": {"own": main_counts(M, tm, p["t0"], False)[0], "theirs": main_counts(M, 3 - tm, p["t0"], False)[0]}}
             if min(sum(own), sum(th)) > 0: r["at_main"] = ratio_job(own[0], own[1], th[0], th[1]); r["hyp"] = [dict(H41, case=f"at the main fight {r['at_main']}")]
             else: r["at_main_not_read"] = "a main group with nobody in it"; r["hyp"] = []
             p.setdefault("facts", {})["ratio"] = r
