@@ -22,8 +22,9 @@ Read from:
   at stand         `at_stand` is true on the one group with a player nearest the flag stand (`stand_d`, that player's distance).
   carrier out      a player in `st.carrier(t)` for whom `weapon(m, a)` holds is left out of his team's damage (R-1064). `weapon` defaults to this
                    module's stand-in (`weapon_standin`) until the joiner swaps in `common.weapon_character`.
-  away             his team's largest group: the group holding most of his team's living players (ties: the larger group, then the order of
-                   `fights`). Every other player of the team, living or dead, is away, with the first why that holds of:
+  away             his team's main team (`Moments.main_team`, R-335: the group on the flag stand side; ENGINE_NOTES 11), not the group with
+                   most living players (Fable Analysis 26, fa26-round4.md: that was MAIN's own test by another name; `largest` is kept, read by
+                   nothing). Every other player of the team, living or dead, is away, with the first why that holds of:
                      dead       not alive at t with a death at or after 0:00 and by t (a death before the match clock is no death: such a player is
                                 "other", `dead_before_clock`); `res_in` seconds to the base res (`GameState.next_res`), `res_ready` whether any living
                                 team mate holds a res he can use (`features._res_ready`)
@@ -201,7 +202,7 @@ def _deaths(M, a, t):
 
 
 def away_at(M, t, weapon=None):
-    """{agent: {"why", ...}} for each player, living or dead, not in his team's largest group at second t (`largest`)."""
+    """{agent: {"why", ...}} for each player, living or dead, not in his team's main team at second t (`Moments.main_team`, R-335)."""
     t = _check(M, t)
     C = _cache(M)
     key = ("away", t, weapon)
@@ -210,8 +211,7 @@ def away_at(M, t, weapon=None):
     runs, (on, dfd) = _runs(M), _splits(M)
     from features import _res_ready
     for tm in (1, 2):
-        g = largest(M, t, tm, weapon)
-        main = set(g["ids"][tm]) if g else set()
+        main = set(M.main_team(tm, t))                       # R-335 (ENGINE_NOTES 11), not the largest group by count (Fable Analysis 26, fa26-round4.md, mend 1)
         for a in st.players[tm]:
             if a in main: continue
             alive = M.AL[a][t]
