@@ -1,6 +1,12 @@
 # Direction (Fable Analysis; replaced in place, read first by every Fable Analysis session)
 
-State: 5 December 2026. The price is settled (`docs/fable/price-call-1.md`). The way to the better call has changed
+State: 7 December 2026. Round 4 is complete on `engine-round-4` (trial 47874706915 passed); it stores the state of
+the game by the second and moves no report line. Round 5 (R-1084) is under way: the joining of players into fights
+rebuilt (item 9), then the kill to make as a measured rate (item 11) and every decision read by what it did to the
+numbers in each fight (item 12). The paragraphs below this one are the state of 5 December and stand where this
+does not replace them.
+
+State of 5 December 2026: The price is settled (`docs/fable/price-call-1.md`). The way to the better call has changed
 (R-1038): his hypotheses are tested on their direct results and then priced, and new hypotheses come from blind
 situations he judges. The first five are read (`docs/opus/hypotheses-1.md`). The even fight is no play of its own
 (R-1034). The push on the Lord waits for his answers (R-1030). His marks on the first ten situations gave H6 to H17;
@@ -8,6 +14,44 @@ his tactics lines and the past tests gave H18 to H34 (R-1048). H6 to H12 are rea
 to H34 are read and being re-cut. The usual-deaths yardstick is built (`docs/opus/usual-deaths-1.md`); missed saves
 are sized and closed as the reason for a gap (`docs/opus/h35-1.md`). How a level game is lost is counted
 (`docs/opus/h38-1.md`). Set 2 of the situations (numbers down from deaths, R-1047) is marked: seven answers, read as H49 to H59 (below).
+
+## What the engine is for (his words of 7 December; the test for every item)
+
+His aim, in his words: "a final report that sees games like I do, in the form that we have build that still is to
+be settled a bit, but replaces my own intuition on what is right with data telling us what the actual numbers say
+about what the right play is; with execution showing when right calls don't end with the advantage expected". And:
+"it is of critical importance that the engine direction is building towards what we need in the final report."
+
+Four parts. Before an item is specified or handed in, say which it serves and how he would know.
+1. **It sees the game as he does.** Flags, double runs, splits and the answer to a split are played to get a player
+   advantage or the damage-to-monk ratio needed to kill (R-1082). "This is such a fundamental concept and the main
+   reason behind the vast majority of decisions we make."
+2. **In the form already built**, still to be settled. No wording work now (R-1046).
+3. **The data's right call in place of his intuition:** what teams in that spot usually get from each call, measured.
+4. **Execution shows when a right call did not end with the advantage expected**, and why.
+
+**The unit is the decision, not the moment.** For each flag run, run again, double run, stay (R-1087), split, answer
+to a split, and flag brought into a fight (carried in on a weapon character, handed off or dropped; R-1085), over
+that decision's own window: in each fight, for each side, the bodies, the attackers (R-1086), damage and monks in
+halves (R-1074, R-1088) and the lower monk's energy band; the seconds on each set of terms and the kills teams
+usually make on them; what it bought or cost elsewhere (flag advantage, NPCs, a boost); what this team got; and
+where the terms gave a kill to make and none came, why.
+
+**The kill to make is a measured rate with a name on it** (R-1083's three names are the label). The rate is cut by
+why the numbers are what they are: a player advantage from a kill is a team already winning (R-557); the advantage
+he means comes from a run or a split.
+
+**His three answers of 7 December are his working view** (R-1086 to R-1088): built as he says, with what lets the
+data show otherwise stored, and each tested before a play reads it.
+
+**How round 5 passes:** on item 12's record read against the replay, decision by decision, on a handful of matches,
+and on calls not yet seen. His 79 calls are the first ten minutes of three games and every session has read them:
+they are a check, not a test. A new commentary from him (a long eight on eight to a Lord push or 28:00) is the only
+held-out test, and the only place a stay would be called by him.
+
+**Not to be repeated** (WRONG-TURNS 24, 27, 33 to 35): a paraphrase built in place of his words; a reading fitted to
+the calls in front of it; a fault kept under a new name (groups made by a chain, in any form; a play read from one
+of its seconds); a large round that changes no report line.
 
 ## What the engine must do (his three needs, paraphrased)
 1. **Coverage:** the report gives a named play and cause to the chance's movement. No big swing, and no long stretch
@@ -471,6 +515,16 @@ call was the better one is found by the hypotheses (R-1038, below).
   decisions that sit in the spot of a hypothesis read as holds, leans or trade, by kind of moment.
 - **T2b, T6, T10, C42 read, 7 December (Fable Analysis 26; fa26-tests.md).** T2b: a Ritualist alone over the line 0.34 kills a minute (not met 0.11, met without 0.71), held +0.18 and +0.19, inside one match +0.15 and +0.34; by bar the hybrid (663 of 746) share 0.39 of a damage dealer, healing or protection 0.05 (36 matches), spear 0.49 pooled and about 1.2 at five and six on three (12 matches, too few), caster too few; nothing at a split; put to him by bar. Their side (a Ritualist as part of a monk) untested: T2c. Their monks drawn: −0.006 with our main fight's size held; T2's −0.10 withdrawn, C18 stands. T6: 20 against 288, the runners behind on flags (−0.76 held); with the lead held no difference on the lead; read as too few, his M19 and M21 not in the pool (reading 2 stores nothing in Men v HC); T6b on round 4's record. T10: splits in ten team-minutes behind 1.29, level 1.51, ahead 1.09; behind less than level early (1.07 against 1.51), more late; a split sent behind loses +0.21 to +0.31 players (holds, inside one match +0.16 to +0.20), kills and NPCs lean; on the lead against no split out, no difference; bands are the tally at one second: T10b on the holds, with the collapse. C42: MAIN's group not nearest the stand in 39% of divided team-seconds (36% with two or more each); main_counts, level_seconds' counts, monk_move, reading 3 and the legs read MAIN; C42b counts MAIN against main_team. T2c: a healing or protection Ritualist on their side −0.19 kills a minute held (holds), share of a backline monk 1.05, at three monks a fourth (0.53 to 0.09 at five on three); the hybrid +0.00 (share 0.01; 0.79 to 0.97 in four low-damage cells, more kills for us at five and six on two); spear no difference. Its second half was the first mirrored, by my design fault.
 - **Round 4's acceptance read, 7 December (Fable Analysis 26; fa26-round4.md).** engine-round-4 0861bc35 against his 79 calls: moments 59 his, 7 the other team, 5 none; fields 57 same, 48 shown, 79 differing or absent of which 19 real. The state by group inherits Moments.fights: players a walk apart are one fight, so C17, C23, C24, C25 still differ; the next round's first item. Mended before the trial in the state only: main_team for the largest group, going back from the set-off, a split from left, the backup flag from standing; piece 8's late next flag re-sized. His flag words agree with the tally at eight of eleven; M28 and C15 differ, cause not found. Next round also: who splits (attempts), damage on a target, a flag held at home and no runner while the main fight cannot kill as kinds of moment.
+- **Round 5, as it stands (Fable Analysis 27, 7 December).** Item 9: the groups steadied by joining and leaving
+  (R-464, R-350, R-579), not by a vote; hand-in before the switch (`fa27-r5-9-answer.md`). Item 10: the name of the
+  splitting team does not hold up items 11 and 12; its three tells are stored on every group away from its main
+  team; the question to him comes when the pairs are read. Item 11: `brief-r5-11.md`. Item 12: `brief-r5-12.md`.
+  Read-only counts beside them: `brief-r5-counts.md` (the flag run's cost in the fight; the stay; the rate by the
+  cause of the numbers; R-1086's and R-1088's tests). Item 13 ("gaining", R-1081) holds two things in his sentence
+  (further along the run now; the lead shrinking over time) and is specified after item 12's count. The round-4
+  moment kinds that hang on the groups (a job taken, a job lost, the job held and no attempt, outnumbered and not
+  leaving) are read against the replay after item 9's switch, not before; their counts are told to nobody until
+  then.
 
 ## How a result is judged here
 - Results, not summaries: the tables, the test moments, and fresh moments with link and time.
