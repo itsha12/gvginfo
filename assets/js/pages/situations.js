@@ -4,12 +4,14 @@
 // browser until Save, then merged into the freshest copy on GitHub. The sealed answers are never on this page.
 // Two shapes of situation: set 1's one `question` with `options`; from set 2, `questions` (a list, each {q, options}) and
 // the set's `ticks` (what his choice is expected to gain and to give up, R-1045), with "what if they do the other thing".
+// Set 3 (our own split) has two or three questions a situation and two more lines ("Split", "Their answer"), all as
+// plain lines. A set marked `placeholder: true` is a form waiting for its content: the page says so and saves nothing.
 import { esc, readJson, writeJson, canSave, toast } from "../core.js";
 
 const DIR = "data/situations";
 const FILE = `${DIR}/marks.json`;
 const DRAFT = "gvginfo.situations.draft";
-const ABOUT = "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page.";
+const ABOUT = "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page.";
 const TEXTS = ["why", "depends", "leaves_out", "other_choice", "gains_other", "gives_up_other"];
 
 let sets = null;          // [{id, title, about, how, situations, ticks?}], read once a page load
@@ -101,16 +103,17 @@ function draw(view, set) {
       <h3 class="sit-h">Situation ${s.n}${done(s) ? ` <span class="sit-done">answered: ${esc(tag)}</span>` : ""}${draft[sid]?.[s.n] ? ` <span class="sit-unsaved">not saved yet</span>` : ""}</h3>
       <ol class="sit-lines">${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
       ${two(s) ? body2(s, m) : body1(s, m)}
-      <label class="sit-f">Why? Your reason${two(s) ? " (for both)" : ""}<textarea data-k="why" rows="3" placeholder="your reason: the part that matters most">${esc(m.why || "")}</textarea></label>
+      <label class="sit-f">Why? Your reason${two(s) ? (s.questions.length > 2 ? " (for all three)" : " (for both)") : ""}<textarea data-k="why" rows="3" placeholder="your reason: the part that matters most">${esc(m.why || "")}</textarea></label>
       <label class="sit-f">This situation leaves out…<textarea data-k="leaves_out" rows="2" placeholder="anything you would need to know that is not here">${esc(m.leaves_out || "")}</textarea></label>
-      <div class="sit-replay"><button class="btn" data-show>Show what happened</button>
-        <span class="sit-link" hidden>The replay shows what the team did: <a href="${esc(s.replay.url)}" target="_blank" rel="noopener">open it at ${esc(s.replay.at)}</a> (gvg.report, in a new tab).</span></div>
+      ${set.placeholder ? "" : `<div class="sit-replay"><button class="btn" data-show>Show what happened</button>
+        <span class="sit-link" hidden>The replay shows what the team did: <a href="${esc(s.replay.url)}" target="_blank" rel="noopener">open it at ${esc(s.replay.at)}</a> (gvg.report, in a new tab).</span></div>`}
       <div class="sit-nav">${s.n > 1 ? `<a class="btn small ghost" href="#sit-${s.n - 1}" data-go="${s.n - 1}">← Situation ${s.n - 1}</a>` : "<span></span>"}${s.n < set.situations.length ? `<a class="btn small" href="#sit-${s.n + 1}" data-go="${s.n + 1}">Situation ${s.n + 1} →</a>` : ""}</div>
     </section>`;
   };
 
   const bar = () => {
     const u = unsaved();
+    if (set.placeholder) return `<span><b>Form only: the situations are not in yet, and nothing here is saved.</b></span>`;
     return `<span><b>${answered()} of ${set.situations.length} answered</b>${u ? `, <b class="sit-unsaved">${u} not saved yet</b>` : ""}</span>
       <button class="btn primary" data-save${u ? "" : " disabled"}>Save</button>
       ${canSave() ? "" : `<span class="sit-warn">Add your GitHub key in Settings to save.</span>`}`;
@@ -119,6 +122,7 @@ function draw(view, set) {
   view.innerHTML = `
     ${sets.length > 1 ? `<div class="tabs">${sets.map((s) => `<a class="btn small ${s.id === sid ? "primary" : "ghost"}" href="#/situations/${esc(s.id)}">${esc(s.title || s.id)}</a>`).join(" ")}</div>` : ""}
     <h2>${esc(set.title || "Situations")}</h2>
+    ${set.placeholder ? `<p class="callout"><b>Not ready to answer.</b> This set's page form is built; its ten situations are placeholders until they are drawn and read. Nothing marked here is saved.</p>` : ""}
     ${set.about ? `<p>${esc(set.about)}</p>` : ""}
     ${set.how ? `<p class="callout">${esc(set.how)}</p>` : ""}
     <nav class="sit-jump" aria-label="Situations">${set.situations.map((s) => `<a href="#sit-${s.n}" data-go="${s.n}" class="${done(s) ? "on" : ""}">${s.n}</a>`).join("")}</nav>
@@ -139,7 +143,7 @@ function draw(view, set) {
   };
   const redrawCard = (n) => {
     const el = view.querySelector(`#sit-${n}`), s = set.situations.find((x) => x.n === n);
-    const open = !el.querySelector(".sit-link").hidden;
+    const open = el.querySelector(".sit-link")?.hidden === false;
     el.outerHTML = card(s);
     if (open) { const nl = view.querySelector(`#sit-${n} .sit-link`); nl.hidden = false; nl.previousElementSibling.hidden = true; }
   };
@@ -170,7 +174,7 @@ function draw(view, set) {
     const go = e.target.closest("[data-go]");
     if (go) { e.preventDefault(); view.querySelector(`#sit-${go.dataset.go}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (e.target.matches("[data-show]")) { e.target.hidden = true; e.target.nextElementSibling.hidden = false; return; }
-    if (!e.target.matches("[data-save]")) return;
+    if (!e.target.matches("[data-save]") || set.placeholder) return;
     if (!canSave()) { toast("Add your GitHub key in Settings to save."); return; }
     e.target.disabled = true;
     try {
