@@ -215,17 +215,21 @@ def record(M, rid, S, job_stretch=None):
                 t = e
             else: t += 1
     AW = {a: [False] * (over + 1) for a in team_of}
+    LEFT = {a: [] for a in team_of}                           # [t0, the second he left his main team or None, t1 exclusive] (the `bodies` block)
     for a in team_of:
         mates = [b for b in st.players[team_of[a]] if b != a]
         for s0, e0 in errands[a]:
+            left = None
             for u in range(s0, e0):
                 if u > M.T or not M.AL[a][u]: break
                 pa = M.P[a][u]
                 if not pa: continue
                 ds = [((pa[0] - M.P[b][u][0]) ** 2 + (pa[1] - M.P[b][u][1]) ** 2) ** 0.5 for b in mates if M.AL[b][u] and not ER[b][u] and M.P[b][u]]
                 if ds and min(ds) > FIGHT_RANGE:
+                    left = u
                     for v in range(u, e0): AW[a][v] = M.AL[a][min(v, M.T)]
                     break
+            LEFT[a].append([s0, left, e0])
 
     def absent(t, a):
         """Not a body at his team's main team at t: away in the stored state for any why but running, or a runner away by item 4."""
@@ -440,10 +444,10 @@ def record(M, rid, S, job_stretch=None):
                 "their_away_at_cap": dict(collections.Counter(v["why"] for a, v in A0.items() if team_of.get(a) == 3 - tm)),
                 "own_away_at_cap": dict(collections.Counter(v["why"] for a, v in A0.items() if team_of.get(a) == tm))}
         if so is not None and so["start"] < ct:
-            add("after our cap", tm, ct, ct, so["players"], ended_by="our set-off", held_s=0, note="a double run: set off before the cap", **base); continue
+            add("after our cap", tm, ct, ct, so["players"], ended_by="our set-off", held_s=0, held_t0=None, note="a double run: set off before the cap", **base); continue
         end_t, ended = None, None
         was_ahead = False
-        hs = 0
+        hs, h0 = 0, None
         lim = min(int(so["start"]) if so is not None else over, int(nxt_cap), over)
         end_t = max(lim, int(ct))                                   # the wait ends within the cap's own second (set-off, next cap or match end there)
         ended = "our set-off" if so is not None and lim == int(so["start"]) else "our next cap" if lim == int(nxt_cap) and nxt_cap < over else "the match over"
@@ -457,8 +461,10 @@ def record(M, rid, S, job_stretch=None):
             if was_ahead and (L is None or L <= 0): end_t, ended = t, "the lead gone"; break
             if any(t - 1 < b <= t for b, _ in boosts): end_t, ended = t, "a boost"; break
             if any(t - 1 < dt <= t for p in st.players[tm] for dt in deaths[p]): end_t, ended = t, "a death on its side"; break
-            hs += held(tm, t)
-        add("after our cap", tm, ct, end_t, list(so["players"]) if so is not None and ended == "our set-off" else [], ended_by=ended, held_s=hs,
+            if held(tm, t):
+                hs += 1
+                if h0 is None: h0 = t
+        add("after our cap", tm, ct, end_t, list(so["players"]) if so is not None and ended == "our set-off" else [], ended_by=ended, held_s=hs, held_t0=h0,
             lead_end=lead(tm, end_t), **base)
 
     for tm in teams:
@@ -586,7 +592,42 @@ def record(M, rid, S, job_stretch=None):
         d["overlaps"] = [[e["id"], e["kind"]] for e in D if e is not d and e["tm"] == tm and e["t0"] <= b and e["t1"] >= a]
         d["no_kill"] = {"job_stretch": [j for j, x in enumerate(job_stretch or []) if x.get("team") == tm and x["t0"] <= b and x["t1"] >= a],
                         "kills_made": d["numbers"]["their_deaths"], "usual": "not stored: item 11's table over the counted matches prices the terms seconds"}
-    return {"decisions": D, "cells": [list(k) for k, _ in sorted(cells.items(), key=lambda x: x[1])]}
+    return {"decisions": D, "cells": [list(k) for k, _ in sorted(cells.items(), key=lambda x: x[1])], "bodies": bodies(M, over, team_of, deaths, away, band, AW, LEFT)}
+
+
+def _runs(flags):
+    """[[t0, t1 exclusive]] for every run of True in a list of seconds."""
+    out, t0 = [], None
+    for t, v in enumerate(flags):
+        if v and t0 is None: t0 = t
+        elif not v and t0 is not None: out.append([t0, t]); t0 = None
+    if t0 is not None: out.append([t0, len(flags)])
+    return out
+
+
+def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
+    """The per-match block the flag-run page reads from a trial (r5-runs' field list, 7 December 2026, the co-ordinator's choice (a)): seconds are
+    whole seconds 0 to `over`, windows [t0, t1] with t1 exclusive, players by stored name. No play reads it (R-496)."""
+    from energy import POOL_BANDS
+    m = M.m
+    nm = lambda a: f"{m.tag[m.team(a)]} {m.roles[a]}"
+    secs = range(0, over + 1)
+    A = [away(t) for t in secs]
+    BC = {None: "-", "none in the main team": "x"}
+    dmg = {tm: [0.0] * (over + 1) for tm in (1, 2)}
+    for e in m.o["ev"]:
+        if len(e) > 5 and e[1] == "dm" and e[3] in team_of:
+            t = int(e[0] // 10)
+            if 0 <= t <= over and not AW[e[3]][t] and isinstance(e[5], (int, float)): dmg[team_of[e[3]]][t] += e[5]
+    return {"over": over, "tags": {"1": m.tag[1], "2": m.tag[2]}, "team": {nm(a): tm for a, tm in team_of.items()},
+            "kind": {nm(a): "backline monk" if monk_kind(m, a) == "backline" else "weapon character" if weapon_character(m, a) else "other" for a in team_of},
+            "dead": {nm(a): _runs([not M.AL[a][min(t, M.T)] for t in secs]) for a in team_of},
+            "deaths": sorted([round(dt, 1), nm(a)] for a in team_of for dt in deaths[a]),
+            "split_s": _runs([x is not None and any(v["why"] in ("split", "defending") for v in x.values()) for x in A]),
+            "no_state_s": _runs([x is None for x in A]),
+            "errands": {nm(a): LEFT[a] for a in team_of},
+            "band": {str(tm): "".join(BC[b] if b in BC else str(POOL_BANDS.index(b)) for b in (band(tm, t) for t in secs)) for tm in (1, 2)},
+            "damage": {str(tm): [int(round(v)) for v in dmg[tm]] for tm in (1, 2)}}
 
 
 AGENT_KEYS = {"players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who"}

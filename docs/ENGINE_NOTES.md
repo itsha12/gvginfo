@@ -2169,6 +2169,12 @@ index pointing here. Read the section for a reading before changing it, and keep
   team's captured runs so far (his own first), over the walk from where he set off to the spawn and on to the stand; the time test reads the walk from where
   the player stands now. With no captured run yet the time test is "not read", said.
 - Each terms cell of item 11 is stored once a match (`cells`); a fight's `terms_s` keys are its indices.
+- `bodies`, one block a match beside `decisions` and `cells`, for the flag-run page to read from a trial (r5-runs' field list, the co-ordinator's choice
+  (a)): whole seconds 0 to `over`, windows [t0, t1) by stored name: `team`, `kind` (backline monk first, then weapon character, then other), `dead`,
+  `deaths`, `split_s` (any player of either team on a split or answering one), `no_state_s`, `errands` ([start, the second he left his team by item 4 or
+  null, end]), `band` (each team's main-team monk band a character a second: 0 to 3 his bands, "-" not read, "x" none in the main team) and `damage`
+  (damage taken each second by the team's players not away by item 4, from gvg.report's damage events). About 16 KB a match. Each "after our cap" also
+  stores `held_t0`, the first second of its wait that meets C1b.
 - Decided by Claude (for him to overrule): "the lead gone" ends a wait only once the team was ahead in it. The fight classes (main fight, with its players, another). "Gaining" as the
   team whose next run (its flag part plus the following runner's) is further along while it is not ahead.
 - Checked (7 December, development set, 82 matches, rebased on `r5-ratio` e239a50a, against that commit's own run): 0 errors; `compare.py`, 6,935 plays
