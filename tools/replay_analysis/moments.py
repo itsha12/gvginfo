@@ -475,7 +475,8 @@ class Moments:
           3. Standing in a fight: a player who acts on nobody belongs to the fight of the nearest player in one within an aggro bubble (FIGHT_CLOSE), read
              again until nobody more joins (a caster between casts, a monk behind his front line). He is never in two.
           4. A heal joins nobody: a player still in no fight is with the players he heals or protects within FIGHT_HOLD_S, if one of them is in a fight
-             within FIGHT_LINK of him (a backline monk out of the bubble). A monk healing across from the main fight to a split is further than that
+             within FIGHT_LINK of him; a backline monk (`backline_monk`, R-698) healing nobody then is with his nearest team mate in a fight within
+             FIGHT_LINK (a monk behind his line, out of the bubble). A monk healing across from the main fight to a split is further than that
              (NwAy v Men 11:50, review key s1-21).
           5. Everybody else is in no fight: each team's rest, near one another (FIGHT_LINK), as groups of one team. A player walking between two fights
              an aggro bubble or more from both is in neither (R-488).
@@ -546,6 +547,8 @@ class Moments:
         for a in rest:                                       # 4: with the players he heals, within reach
             if a in of: continue
             near = min(((R(a, b), of[b], b) for b in aid[a] if b in of and R(a, b) < FIGHT_LINK), default=None)
+            if near is None and backline_monk(m, a):         # a backline monk behind his line is in the fight of his nearest team mate within reach, healing or not
+                near = min(((R(a, b), of[b], b) for b in of if m.team(b) == m.team(a) and R(a, b) < FIGHT_LINK), default=None)
             if near: of[a] = near[1]
         gs = collections.defaultdict(list)
         for a in live:
