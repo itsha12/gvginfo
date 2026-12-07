@@ -558,6 +558,183 @@ def second_and_monks(M, attempts, pressure):
         q.setdefault("facts3", {}).update(facts_at(q["tm"], q["id"], q["t"]))
 
 
+# ---- the fourth round's carried list (Fable Analysis 25, piece 7; R-1067): six facts on records the engine already tells. Facts only, as above: no play,
+# no card, nothing reads them (R-496), and the price does not move. Each gives back its builder's pool: C31 (c31_lv.py, c31_h61c.py) for the move home,
+# J1 for the deaths before the clock, C33 (c33_sets.py) for the pool's mark (in energy.py), C27/C33 (c27_h52.py, c33_base2.py, c27_h49_51.py) for the rest.
+
+# 6a: a move home of the main group, on every move (H61 at level; c31_lv.py's rule, C31c's two kinds and sizes). Today's rule for a monk's death stays (head 4).
+MOVE_BACK = ("footmen", "own base", "own pit")                 # where a move home ends: C28's moving-home places
+MOVE_HOLD_S = 3                # the group there 3 s running (pl[v], pl[v+1], pl[v+2]) ...
+MOVE_FIELD_S = 5               # ... having stood in the field the 5 s before (any other place, "nobody" out), so a group flickering at its door counts once
+MOVE_OWN = ("backside", "own half")                            # a short step: from the own backside or own half (c31_h61c.py's OWN)
+MOVE_FAR = ("stand", "push side", "enemy half", "enemy base", "enemy pit")      # a retreat: from the stand or beyond (c31_h61c.py's FAR)
+MOVE_LEFT_S = 240              # C31's pool: 240 s or more of the match left ...
+MOVE_NO_DEATH_S = 10           # ... no own death in the 10 s before (reading (i))
+H61L = {"id": "H61 at level", "verdict": "the retreat leans (C31: holds); the short step: no difference on a fall's first death, costs an NPC",
+        "words": "going home from a level game buys fewer of the deaths that start a fall, at a cost",
+        "size": {"retreat": {"a fall's first death in 180 s": "-6.8 points (numbers and minute held), -10.3 (kinds and strength held); inside one guild -3.2 (-6.9 to +0.5)",
+                             "own deaths in 180 s": "-0.53", "own NPCs lost in 60 s": "+0.29", "seconds the stand is ours, of 180": "-15.5", "our boosts in 180 s": "-0.14"},
+                 "short step": {"a fall's first death in 180 s": "-1.5 points, no difference", "own NPCs lost in 60 s": "+0.22", "kills in 60 s": "-0.28",
+                                "under 25 for a minute inside 300 s": "-12.2 points"}},
+        "unit": "a move home against a stay from the same kind of place, at a steady price of 40 to 60, 240 s left, no own death in the 10 s before",
+        "note": "the steady price is built after the records: the pool's price band is joined on the second, not stored here",
+        "source": "c31-h61c-h60c.md job 1 (kit c31_lv.py, c31_h61c.py); fa23-batch-read.md Part 2 A"}
+
+
+def _move_kind(p): return "retreat" if p in MOVE_FAR else "short step" if p in MOVE_OWN else "other"
+
+
+def home_moves(M, C=None):
+    """Head 6a. Every move home of each team's main group (c31_lv.py): a second v at which the place of its living main group (Moments.where of
+    Moments.MAIN, read every second to the match's end) begins MOVE_HOLD_S seconds running in its footmen, own base or own pit, having stood in the
+    field the MOVE_FIELD_S before. Its kind from the place the second before: a retreat from the stand or beyond, a short step from the own backside or
+    own half, else other. C31's pool conditions are flags; the price band is not stored (joined on the second). Direct results at 60 and 180 s."""
+    import tested
+    st, m, over, T, AL = M.st, M.m, M.over, M.T, M.AL
+    C = C or tested._Ctx(M)
+    end = int(min(T, over))
+    own_d = {tm: sorted(t for a in st.players[tm] for t in st.death_times.get(a, ()) if 0 <= t < over) for tm in st.teams}
+    out = []
+    for tm in st.teams:
+        pl = [M.where([a for a in M.MAIN[tm][u] if AL[a][u]], u, tm) for u in range(end + 1)]
+        for v in range(MOVE_FIELD_S, len(pl) - MOVE_HOLD_S):
+            if not all(pl[v + k] in MOVE_BACK for k in range(MOVE_HOLD_S)): continue
+            if not all(pl[v - k] not in MOVE_BACK and pl[v - k] != "nobody" for k in range(1, MOVE_FIELD_S + 1)): continue
+            g = [a for a in M.MAIN[tm][v] if AL[a][v]]
+            nod = not any(v - MOVE_NO_DEATH_S <= t < v for t in own_d[tm])
+            x = {"tm": tm, "team": m.tag[tm], "t": v, "from": pl[v - 1], "kind": _move_kind(pl[v - 1]), "to": pl[v], "group": [m.roles[a] for a in g],
+                 "alive": [sum(1 for a in st.players[k] if AL[a][v]) for k in (tm, 3 - tm)],
+                 "pool": {f"{MOVE_LEFT_S} s or more left": v + MOVE_LEFT_S <= over, f"no own death in the {MOVE_NO_DEATH_S} s before": nod},
+                 "price_not_read": "the steady price (C31's 40 to 60) is built after the records: join on the second",
+                 "results": tested.results(C, tm, v, (60, 180))}
+            x["in_pool"] = all(x["pool"].values())
+            x["hyp"] = [dict(H61L, case=x["kind"])]
+            out.append(x)
+    return out
+
+
+# 6b: deaths before the match clock (J1's 22): a player who died before the gates opened is no death; on the match's record, who and when.
+def before_clock(M):
+    """Head 6b. Every death before the match clock (a time under 0: minion bomb and physical-way teams killing their own before the start), with
+    when he was up again: [{tm, team, who, backline_monk, t, up}]. An empty list where there is none; no other reading here counts them."""
+    import tested
+    st, m = M.st, M.m
+    out = []
+    for tm in st.teams:
+        for a in st.players[tm]:
+            for t in st.death_times.get(a, ()):
+                if t >= 0: continue
+                up = tested._up(st, a, t, M.over)          # C4's corrected stand-up second (J1 read the same record)
+                out.append({"tm": tm, "team": m.tag[tm], "who": m.roles[a], "backline_monk": monk_kind(m, a) == "backline", "t": round(float(t), 1),
+                            "up": None if up is None else round(float(up), 1)})
+    return sorted(out, key=lambda x: (x["t"], x["tm"], x["who"]))
+
+
+# 6c: the target's morale as a figure on every kill attempt, a boost of +10 apart from 0 (H52 (a); c27_h52.py's bands, c13_ex.py's reading at the start)
+MORALE_BANDS = ("+10", "+1 to +9", "0", "-1 to -15", "-16 to -30", "below -30")
+THREE_HITS = 3                 # H52 (a)'s pool: three or more big hits inside 0.5 s (c17's n05, facts' landed big_in_05)
+H52A = {"id": "H52 (a)", "verdict": "holds, all kinds: the kill share of three-together attempts rises as the target's morale falls",
+        "words": "a boost does protect: a clean spike kills less often on a +10% target, and more often on a heavy death penalty",
+        "size": {"+10": "-12.0 points against 0 (holds, all kinds)", "-1 to -15": "+17.0 points (leans, pure spike)", "-16 to -30": "+23.4 points (holds, all kinds)"},
+        "unit": "kill share of attempts with three big hits inside 0.5 s, held on attackers and defenders at the main fight, the target a backline monk, the minute",
+        "source": "c27-set2-kinds.md H52 (a) (kit c27_h52.py)"}
+
+
+def morale_band(v):
+    """H52 (a)'s band of a morale figure (c27_h52.py's mb); None for None."""
+    if v is None: return None
+    return "+10" if v >= 10 else "+1 to +9" if v > 0 else "0" if v == 0 else "-1 to -15" if v >= -15 else "-16 to -30" if v >= -30 else "below -30"
+
+
+def target_morale(M, attempts, pressure):
+    """Head 6c, in place on every spike, burst and pressure record (`facts3`): the target's morale at the attempt's first second (st.morale, as c13_ex.py
+    and round 2's `tested_dp` read it), its H52 (a) band, and the pool flag (three big hits inside 0.5 s, from `facts.landed`; a pressure record has no
+    landing reading, so the flag is not read there)."""
+    st = M.st
+    for x, kind in [(r, "attempt") for r in attempts or ()] + [(q, "pressure") for q in pressure or ()]:
+        v = float(st.morale(x["id"], x["t"]))
+        f = {"target_morale": v, "target_morale_band": morale_band(v)}
+        lan = (x.get("facts") or {}).get("landed") or {}
+        if kind == "pressure": f["three_together_not_read"] = "a pressure record has no landing reading"
+        elif not lan.get("read"): f["three_together_not_read"] = "the landing is not read"
+        else: f["three_together"] = lan["big_in_05"] >= THREE_HITS
+        f["morale_hyp"] = [dict(H52A, case=f["target_morale_band"])]
+        x.setdefault("facts3", {}).update(f)
+
+
+# 6d and 6e: at the main fight (c23_ex.py's rule, C33's mended base c33_base2.py), every team-second with both teams there: its backline monks dead and
+# its damage dealers dead (R-457: not a backline monk; 0, 1, 2 or more), read the second before (a death at t is not in the state it makes). Seconds 1 to
+# the match's end less 90 (C23's range). Stored as stretches; the kind of build from `facts.build_kinds`.
+STATE_TAIL_S = 90              # C23 read seconds to Moments.over less 90
+H51 = {"id": "H51", "verdict": "a backline monk dead costs more against 8v8 pressure than against balanced spike (holds) and split (leans); against pure spike "
+       "no difference on the mended base (Fable Analysis 23: leans); no more than against balanced; a monk away shows no cost",
+       "words": "missing a backline monk hurts a lot against a pressure or burst build, much more than against a spike build",
+       "size": {"8v8 pressure": "+0.73 deaths a minute (mended)", "balanced": "about +0.57", "pure spike": "about +0.11", "split": "below nought (about -0.19)",
+                "balanced spike": "below nought (about -0.59)",
+                "contrasts": {"against pressure v balanced spike": "+1.19 (holds)", "against pressure v split": "+0.93 (leans)", "against pressure v pure spike": "+0.62 (-0.05 to +1.31)"}},
+       "unit": "extra own deaths a minute with a backline monk dead, against the same team in the same match with all its monks at the fight, numbers held",
+       "source": "fa22-batch-read.md section 3; c33-c27-followups.md job 3 (kit c33_base2.py, c33_h51x.py); fa23-batch-read.md section 4 and Part 2 A"}
+H49 = {"id": "H49", "verdict": "holds as a fact of every kind: two or more damage dealers down, a team keeps about an eighth of its kills; the contrast between kinds is not shown",
+       "words": "a pure spike build with two of its spikers dead is never going to score kills",
+       "size": {"kills kept, two or more down": {"pure spike": 0.13, "balanced spike": 0.13, "8v8 pressure": 0.11, "split": 0.15, "balanced": 0.11},
+                "attempts kept, two or more down": {"pure spike": 0.12, "balanced spike": 0.16, "8v8 pressure": 0.24, "split": 0.32, "balanced": 0.13},
+                "kills kept, one down": {"pure spike": 0.63, "balanced spike": 0.17, "8v8 pressure": 0.40, "split": 0.38, "balanced": 0.34}},
+       "unit": "the rate a minute kept (down against none), held on the defenders alive, backline monks alive each side and the minute (C33's mended base)",
+       "source": "fa22-batch-read.md section 1; kit c33fu/outfix_h49.txt (c33_h4951fix.py)"}
+
+
+def main_fight_states(M, attempts=None):
+    """Heads 6d and 6e. For each team, every second t in [1, over - 90] at which both teams have a player at the main fight (the largest fights group
+    holding half or more of each team's living main team; a player carrying the flag is not at it) at t - 1: its backline monks dead and its damage
+    dealers dead (0, 1, 2 or more) at t - 1, as stretches [t0, t1, damage dealers dead, backline monks dead] (t1 the last second, consecutive seconds
+    with the same counts joined). Then 6d, `monk_dead`: the stretches with a backline monk dead, by the other team's kind of build, with H51; 6e,
+    `damage_down`: the stretches with one or more damage dealers dead, by the team's own kind, with H49. A death before the match clock is no death."""
+    import facts
+    st, m, over, AL = M.st, M.m, M.over, M.AL
+    L0 = max(0, int(over) - STATE_TAIL_S)
+    bm = {a: monk_kind(m, a) == "backline" for a in m.PL}
+    try: kinds = {int(k): v["kind"] for k, v in facts.build_kinds(M, attempts or []).items()}
+    except ValueError as e: kinds = {tm: f"not read: {e}" for tm in st.teams}
+    alive = lambda a, u: u >= 0 and u < len(AL[a]) and bool(AL[a][u])
+    from tested import _up
+    dead = {a: set() for a in m.PL}               # C33's mended dead state: from the death record's second to C4's corrected stand-up second
+    for a in m.PL:
+        for td in st.death_times.get(a, ()):
+            if td < 0 or td >= over: continue     # a death before the match clock is no death; nothing past over
+            up = _up(st, a, td, over)
+            dead[a].update(range(int(td), int(up) if up is not None else L0 + 1))
+    at = {}
+    for u in range(0, L0):
+        gs = [g for g in M.fights(u) if g["n"][1] and g["n"][2]]
+        if not gs: continue
+        mains = {tm: {a for a in M.main_team(tm, u) if AL[a][u]} for tm in st.teams}
+        if not all(mains.values()): continue
+        cand = [g for g in gs if all(len(g["ids"][tm] & mains[tm]) * 2 >= len(mains[tm]) for tm in st.teams)]
+        if not cand: continue
+        mf = max(cand, key=lambda g: g["n"][1] + g["n"][2])
+        ids = {tm: [a for a in mf["ids"][tm] if alive(a, u) and M.P[a][u] and not M.carrying(a, u)] for tm in st.teams}
+        if all(ids.values()): at[u] = ids
+    out = {}
+    for tm in st.teams:
+        S = []
+        for t in range(1, L0 + 1):
+            u = t - 1
+            if u not in at: continue
+            dd = min(sum(1 for a in st.players[tm] if not bm[a] and u in dead[a]), 2)
+            bd = sum(1 for a in st.players[tm] if bm[a] and u in dead[a])
+            if S and S[-1][1] == t - 1 and S[-1][2] == dd and S[-1][3] == bd: S[-1][1] = t
+            else: S.append([t, t, dd, bd])
+        foe_k, own_k = kinds.get(3 - tm), kinds.get(tm)
+        sec = lambda f: sum(b - a + 1 for a, b, d, k in S if f(d, k))
+        out[str(tm)] = {"team": m.tag[tm], "stretches": S, "seconds": sum(b - a + 1 for a, b, _, _ in S),
+                        "monk_dead": {"seconds": sec(lambda d, k: k > 0), "their_kind": foe_k, "stretches": [[a, b, k] for a, b, d, k in S if k > 0],
+                                      "hyp": [dict(H51, case=f"against {foe_k}")]},
+                        "damage_down": {"seconds_one": sec(lambda d, k: d == 1), "seconds_two_or_more": sec(lambda d, k: d >= 2), "own_kind": own_k,
+                                        "stretches": [[a, b, d] for a, b, d, k in S if d > 0],
+                                        "hyp": [dict(H49, case=f"{own_k}, kept share as read for that kind")]}}
+    return {"range": [1, L0], "rule": "c23_ex.py's main fight, read the second before; C33's mended dead state", "teams": out}
+
+
 def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     """Every head of the round built so far, in place; returns what goes on the match's record."""
     import tested
@@ -568,4 +745,8 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     if attempts is not None:
         standing(attempts, pressure)
         second_and_monks(M, attempts, pressure)
+        target_morale(M, attempts, pressure)
+    out["home_moves"] = home_moves(M, C)
+    out["deaths_before_clock"] = before_clock(M)
+    out["main_fight_states"] = main_fight_states(M, attempts)
     return out
