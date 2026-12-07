@@ -69,7 +69,7 @@ GLOSSARY = [
     ("stand", "who holds the flag stand: 1 own team, 0 nobody, -1 the enemy"),
     ("boost clock", "seconds until the stand holder's next morale boost (every 2 minutes held): + when own boost is coming, - when the enemy's is, 0 when nobody holds"),
     ("time down", "enemy minus own seconds until all dead players are back: positive means the enemy has more time down than own team, so more is good for own team"),
-    ("main", "the team's main group (players within 2,500 units of each other, not splitting or running)"),
+    ("main", "the team's main group (players within 2,500 units of each other, not splitting or running), as the older readings read it; the round 5 records read the main team instead: the players who are not away (see that section)"),
     ("players within one spike", "players whose health, after death penalty, an enemy spike build could take in one spike (DP stacking)"),
     ("team strength gap", "the measured rating gap between the two guilds (fitted rating blended with the lineup who played); 400 points is about 10 to 1 odds"),
     ("the usual", "the median for that role across every stored fight (damage per second on players), so output is judged against what that role normally does"),
@@ -201,12 +201,20 @@ def records_lines():
         "Two records are kept beside the plays of every match. Nothing in the match report reads them yet: Denning has ruled that no new reading is "
         "used until he says it is ready, so the families and the execution reading above are unchanged by them. They are what the next readings will "
         "be built on: **the kill to make** (who can kill whom, from the players each side has on the spot) and **each decision** (a flag run, a split, "
-        "what a team does after its own cap) told by what it did to those numbers. The run's coverage report (the count of match seconds each kind "
-        "of play, and now each kind of decision, takes up) shows how much of a match they cover.", "",
+        "what a team does after its own cap) told by what it did to those numbers. The coverage report written at the end of every full run of the engine over all the counted matches (a trial "
+        "or a Train batch) counts the match seconds each kind of play, and now each kind of decision, takes up, and the seconds in none.", "",
         "**Words used below.**", "",
+        "- **The counted matches** are the matches the engine learns from and is tested on: games from 6 September 2026 on, once a Train batch has "
+        "taken them in, less games with a henchman and three games kept only as tests (about a thousand today).",
+        "- **A backline monk** is told by his bar, never by his party slot or name: a Monk whose elite is a healing or protection one (or, with no "
+        "elite seen, more healing and protection skills than smiting ones). A smiting monk is damage. **A damage dealer** is every other player: "
+        "warriors, rangers, assassins, dervishes, paragons, mesmers, necromancers, elementalists, smiting monks and damage ritualists alike, one "
+        "each (the ritualists by their bars, below).",
         "- **A group** is players standing close together: a player is in a group when he is within 1,300 game units of any of its members (a little "
-        "more than casting range, which is about 1,000). **A fight** is a group that holds players of both teams. **The main fight** is the fight "
-        "holding most of each team's main team (the players not away, below); every other fight is a side fight (a split and its answer, a fight "
+        "more than a spell's casting range, about 1,250). **A fight** is a group that holds players of both teams. **The main team** of a team, in "
+        "both records, is its players who are not away (below), wherever they stand: Denning's main team, the group responsible for the flags. It is "
+        "not the glossary's **main** (the older readings' main group, players within 2,500 of each other), which these records do not use. **The "
+        "main fight** is the fight holding most of each team's main team; every other fight is a side fight (a split and its answer, a fight "
         "over a flag carrier, a chase). These groups are today's: they join players by distance alone, and they sometimes cut what Denning reads as "
         "one fight in two (a chase out of the fight, a base defended from two doors). A later round rebuilds them once he has said when it is one "
         "fight; until then, figures from seconds with a split out are not put to him.",
@@ -215,8 +223,10 @@ def records_lines():
         "away once he stands more than 1,300 from every team mate who is not on an errand himself.",
         "- **A state** of a fight is the stretch in which the same players stand on both sides with the same attackers; it ends when anyone joins, "
         "leaves or dies, or a weapon character picks up or drops a flag. **The seconds held** is how long the present state has lasted.",
-        "- **Energy bands**: a backline monk's energy is read out of 62 for every monk (Denning's ruling: a monk's pool is 62, whatever his highest "
-        "reading) and put in one of four bands: 12 or under, 13 to 28, 29 to 38, 39 and over. A side's band is that of its lower backline monk.",
+        "- **Energy bands**: gvg.report estimates each player's energy every two seconds. A backline monk's estimate is taken against a full pool of "
+        "62 energy for every monk (Denning's ruling; the engine used to take a monk's pool as the highest energy he was seen with, which was too "
+        "low for a monk who never put on his high-energy set) and put in one of four bands: 12 or under, 13 to 28, 29 to 38, 39 and over. A side's "
+        "band is that of its lower backline monk.",
         "- **The pit** (also in the glossary) is the room in each base where the Guild Lord stands with his guards (two knights, two archers and the "
         "Bodyguard).", "",
         "### The kill to make: who can kill whom, second by second", "",
@@ -231,8 +241,9 @@ def records_lines():
         "Remedy, Shelter, Union) is one monk. The **hybrid ritualist** (a Restoration elite such as Spirit Light Weapon, with three or more "
         "Channeling damage skills, often with Bloodsong) counts as half a damage and half a monk at the same time. Denning's later word narrows the "
         "monk half: the hybrid's half monk matters only in small fights (at the main fight his defence makes little difference, unless against a hex "
-        "build). So the record keeps the hybrids apart and counts them in the other side's monks as half each, as first ruled; where the line for a "
-        "small fight lies is to be read from the data and put to him.",
+        "build). A side's kill is weighed as its damage against the other side's monks, so a hybrid adds half a damage to his own side's kill and half a "
+        "monk to the defence the other side must kill through. The record counts him so everywhere, as first ruled, and keeps the hybrids apart so "
+        "the small-fight rule can be applied once the line for a small fight is read from the data and put to him.",
         "- **The monk's energy**: both sides' bands, now and at the start of the present state. Denning: two damage can kill one monk when the monk's "
         "side is outnumbered, or when the monk is low on energy; the band is how the second is read.",
         "- **Why the numbers are uneven**: nobody away, a runner, a split or its answer, a death, other, or more than one of these, for each side.",
@@ -242,19 +253,25 @@ def records_lines():
         "also shown split this way, because a team well up keeps killing even with its runner away; it is not one of the conditions a second is "
         "matched on.",
         "- **The main fight, and a clean second**: whether this is the main fight, and whether nobody of either team is on a split or answering one.",
-        "- **Dealers on each backline monk**: how many enemy damage dealers have their last attack (or any act) aimed at him, each second.",
-        "- **The level as first ruled**, kept beside the measured name to count where the two disagree. Counted in halves: *expected* where the side "
+        "- **Dealers on each backline monk**: how many enemy damage dealers are on him, each second, counted two ways: by attacks (attack starts and "
+        "damage) and by any act (also spells cast at him and skills landed on him). A dealer counts as on the player his last such act was aimed at, "
+        "for 3 s after it.",
+        "- **The level as first ruled**: Denning's first rule for the kill to make, read from the counts alone. It is kept beside **the name from "
+        "the edge** (the measured one, below) to count the seconds where the two disagree. Counted in halves: *expected* where the side "
         "has two or more damage more than the other side's monks; *a chance* at one and a half more, or one more against a lone monk whose side is "
         "outnumbered in that fight or who is low on energy; *not expected* otherwise; both sides at one and a half more read *a chance for both*.", "",
-        "**The measured rate.** Seconds alike in all of the above (the damage less their monks, their monks, the player difference, their band, why "
-        "the numbers are uneven, the size, the seconds held, both bands at the state's start) are pooled over the counted matches. For each such set "
+        "**The measured rate.** Seconds alike in all of the above (the side's damage less the other side's monks, the other side's monks, the player "
+        "difference, the other side's band, why the numbers are uneven, the size, the seconds held, both bands at the state's start) are pooled over "
+        "the counted matches. For each such set "
         "the record gives the kills a minute the side makes, the kills it takes in the same seconds, and **the edge** (the first less the second), "
-        "each with its 90% range from drawing whole matches again. A match is never read against figures that include itself: its seconds are read "
+        "each with its 90% range: the matches are drawn again at random 300 times (a match may come twice), the figure is worked out on each draw, "
+        "and the range holds the middle 90% of those figures, so one match cannot make a figure. A match is never read against figures that include itself: its seconds are read "
         "from figures built on the other matches only (held out by whole match, as everything on this page). The name comes from the edge "
         "(Denning's ruling that \"expected\" is said of the edge): **expected** where the range lies wholly above nought (the side clearly kills more "
-        "than it loses), **even: kills both ways** where the range takes in nought, **not expected** where it lies wholly below. A set seen in fewer "
-        "than 30 matches reads **too few**, never \"even\". Where the exact set is too rare, the second is matched on fewer conditions, leaving out "
-        "first why the numbers are uneven, then the energy bands, then the seconds held, then the player difference, then the size. \"Low on energy\" "
+        "than it loses), **even: kills both ways** where the range takes in nought, **not expected** where it lies wholly below. In the table of every set, a set seen in fewer "
+        "than 30 matches reads **too few**, never \"even\" (30 matches, which is not the families' rule of 30 cases on either side). When one second "
+        "is read, it is matched on the most exact set that reaches 30 matches, leaving out first why the numbers are uneven, then the energy bands, "
+        "then the seconds held, then the player difference, then the size; it reads too few only when even the fewest conditions do not reach 30. \"Low on energy\" "
         "has no figure from Denning yet: until he gives one it is taken as the lowest band, 12 or under, and said so wherever it is used.", "",
         "### Each decision, by what it did to the numbers", "",
         "Denning: the decisions that create the situations (flags, splits) are made to get to the ratios a team wants in order to kill. So the unit is "
@@ -272,12 +289,14 @@ def records_lines():
         "first death in the window and the deaths each way after it; the same numbers over the 30 s before; what the kill-to-make record keeps for every fight over the window (bodies, attackers, damage and monks, bands); "
         "the flag tally and each team's pit guards lost at its start and end; both teams' lower monk band at its start and end; kills ahead at its "
         "start; and Denning's test of whether a run was possible at all (a choice only if a player who has carried a flag this match is alive and "
-        "free, the flag is at home or in a living player's hands, and the run fits before the other team's boost lands at the team's usual pace; "
-        "otherwise \"could not run\", with why). \"After our cap\" also keeps the wait to the set-off and the seconds sat with all eight at home, as "
-        "seconds, not cut into a \"stay\"; \"flag in a fight\" keeps which of three trades the carrier made (carried it in, handed it off, dropped "
+        "free, the flag is at home or in a living player's hands, and the run fits before the other team's boost lands at the team's usual pace, which is the walking speed of its runs captured so "
+        "far in the match (set-off to cap over the walk, the player's own runs first; with no captured run yet the test is not read, and said); "
+        "otherwise \"could not run\", with why). A \"stay\" is a team sitting after its own cap with all eight, ahead on flags and nobody running, "
+        "instead of sending its runner. No decision is labelled a stay: \"after our cap\" keeps the wait from the cap to the set-off in seconds, and "
+        "the seconds of that wait that were a stay, so any length can be read and the spread shown; \"flag in a fight\" keeps which of three trades the carrier made (carried it in, handed it off, dropped "
         "it), none of them a fault. When both teams have players out at once, which side is \"the split\" and which \"the answer\" is not yet ruled: "
         "the other team's overlapping splits are listed and nothing is called.", "",
-        "Beside the decisions, one block a match keeps, second by second, each team's dead, who is on a split or answering one, each errand and the "
+        "The decisions record also keeps one block a match beside the decisions, **the bodies block**, which holds, second by second, each team's dead, who is on a split or answering one, each errand and the "
         "second the runner left his team, the main team's lower monk band and the damage the team's players at home take: the cost of a flag run "
         "(deaths each way while the runner is away, damage taken, monk energy) is read from it.", "",
         "A decision does not carry the kills a team would usually make with those numbers: they come from the kill-to-make figures above, applied to the "
