@@ -2202,3 +2202,9 @@ index pointing here. Read the section for a reading before changing it, and keep
      and a wait with no set-off has no players. The script's fault only; the record is left as it is.
 - The checkpoint's count (R-913) reads this record: `tools/golden/coverage.py`, "The decisions count", seconds each team spends in each kind (and
   "after our cap" by what ended the wait, "flag in a fight" by branch) and in none; an answer with nobody sent adds no seconds.
+- Checked on `engine-round-5` (7 December, r5-checkpoint; items 11, 12 and 15 joined, development set, 82 matches): 0 errors; `review.py score`
+  with main's key, 323 Classic rows pass and the score is the same line for line as main's engine (r5-11b's run with the records off, whose engine
+  differs from main's only by `statemoments.NOT_READY`); `compare.py` against it, 6,935 plays the same, none changed, gone or new; every stored
+  record of every match and every moment the same but `kill_terms` and `decisions` (both in all 82). The count on it: team-seconds in flag runs
+  62.4%, splits 34.6%, answers 27.4%, double runs 16.8%, flag in a fight 13.4%, after our cap 11.8%, flag on the ground 11.0%; in no decision
+  14.4% of team-seconds, 6.1% of match seconds for both teams.
