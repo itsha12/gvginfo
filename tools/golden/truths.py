@@ -27,6 +27,7 @@ Usage:  python3 tools/golden/truths.py <plays file from `moments.py all <file>`>
 Run it at every checkpoint (a run over every match). On the development set most truths are too few to call.
 A reading tool: it is in no cache key."""
 import collections, json, random, sys
+import lean                                              # tools/golden/lean.py: the plays file as the gates read it
 
 MIN_PLAYS, MIN_MATCHES, DRAWS = 30, 15, 400
 ms = lambda p: max(p["t1"] - p["t0"], 1) / 60.0
@@ -217,7 +218,7 @@ def measure(rows, hi, lo, rng):
 
 
 def run(path, out=None):
-    D = json.load(open(path)); rng = random.Random(533); res, failed = [], 0
+    D = lean.load(path); rng = random.Random(533); res, failed = [], 0
     t_ = {r for r, m in D["matches"].items() if m.get("tests_only")}       # R-866: the games kept as tests only are in no count (as `common.counted`)
     if t_:
         D["matches"] = {r: m for r, m in D["matches"].items() if r not in t_}

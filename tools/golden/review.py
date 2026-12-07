@@ -59,6 +59,7 @@ fault known and not yet fixed: it is reported apart and does not fail the row. E
 into RULINGS.md (R-452). An accuracy figure by kind of play comes from the rows of a whole-game review (R-454), where
 every call of a game is marked, not from rows picked to cover rare plays."""
 import collections, json, os, sys
+import lean                                              # tools/golden/lean.py: the plays file as the gates read it
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -114,7 +115,7 @@ def binding(r):
 
 
 def score(path, key=KEY):
-    K = json.load(open(key)); D = json.load(open(path))
+    K = json.load(open(key)); D = lean.load(path)          # the two records no gate reads left out (lean.py)
     by = collections.defaultdict(list)
     for p in D["plays"]: by[p["rid"]].append(p)
     res, missing, by_type = collections.Counter(), [], collections.defaultdict(lambda: [0, 0])
