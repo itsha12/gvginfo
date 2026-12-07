@@ -293,6 +293,9 @@ its usual result printable, which waits on the gate (R-956). **Faults:** its fau
 | Aggressiveness: enchantments and weapon spells on a team's own Lord (50 each, 300 under Entourage, R-634); Blind or Blurred Vision on the players attacking a Lord (a miss counts 30; R-917) | n/a | in the score; said nowhere | the defence that Blinds a Lord's attackers; the team that leaves it on them | aggressiveness | round 2, Sentences, movable to round 3 (R-916) | n/a | n/a | n/a | n/a |
 | The game plan | rounds 4 and 5 | n/a | each team's own plan | win points | rounds 4 and 5 (R-955) | n/a | n/a | n/a | n/a |
 | Each team's decisions and execution together | n/a | n/a | n/a | | round 2: the team report (R-912) | n/a | n/a | n/a | n/a |
+| Who has the job to kill, on each side of the map | read as a state (round 4): the ratios of R-457 with a weapon carrier out (R-1064) | why no kill came: attempts, attackers hindered, interrupts on their monks (round 4) | the same record reads both teams | kills | round 4 | not set | no | no | no |
+| Nothing done where a choice was open (capped and nobody sent; the job to kill and no attempt; a free player and a flag at home) | read as moments (round 4) | n/a | the other team's same moments | flags, kills | round 4 | not set | no | no | no |
+| Chains along the flag lead | n/a | n/a | n/a | flags, a boost | round 4 on his yes | n/a | no | no | no |
 
 Its count at a checkpoint is the ledger, in win points (R-958): a first one at round 2's checkpoint, counted from the
 run (the movement of the chance of winning inside one moment's window, inside more than one, inside none); round 3
