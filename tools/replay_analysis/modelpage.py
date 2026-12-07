@@ -125,7 +125,14 @@ def execution_lines():
           "was and was not so (how many, and the share that killed, in percent); the difference is in points of that share, with its 90% range, and is read against like attempts (the same "
           "players in the same matches, where a kind is checked that way), so it is not always the plain gap between the two shares. A kind that "
           "**passes** goes the way it should on matches drawn again; one that **fails** is told on a death's lines only where Denning ruled it a fault, and "
-          "waits otherwise (docs/REDESIGN.md, \"What waits\").", ""]
+          "waits otherwise (docs/REDESIGN.md, \"What waits\").", "",
+          "In the rows, **him** is the player the attack was on, and **his** team the defending one. **Standing** says what kind of thing a row is: "
+          "**a fault by his ruling**, a thing Denning has ruled a fault of the defending team (Deep Wound left on him with a removal ready); **a why of "
+          "the attack's**, a reason the attack killed or failed that lies with the attackers and blames nobody (Deep Wound carried, meaning the "
+          "attacking team brings Deep Wound on its bars and did not land it on him in time); **context: the attack's good play**, a good play of the "
+          "attackers kept as context (**a monk of his stopped**: one of his team's backline monks, in reach of him, knocked down, dazed, with his "
+          "heals and prots disabled, or under a hex that stops his next spell, at the spike itself); **the strip that matters**, a removal of his "
+          "protection or heal by the attackers that came at the moment that counts.", ""]
     head = None
     for name, v in a["parts"].items():
         sec, _, kind = name.partition(" | ")
@@ -165,7 +172,8 @@ def deaths_lines():
 
 
 # a win model input whose direction is not a cause (the readability test of 2026-11-28: "more of your footmen lost, higher chance" reads as backwards)
-WIN_NOTES = {"footmen_lost_diff": " (a reaction, never a price: on its own a footman is worth nothing to who wins, and beside the pit NPCs its price runs "
+WIN_NOTES = {"monk_energy_diff": " (on the older double high scale, not the 62 pool of the round 5 records)",
+             "footmen_lost_diff": " (a reaction, never a price: on its own a footman is worth nothing to who wins, and beside the pit NPCs its price runs "
                                   "backwards; the families' price of a position leaves footmen out)"}
 
 
@@ -178,16 +186,24 @@ def win_model_lines():
          "Importance = the variable's average absolute contribution to the win chance across every row, in log-odds (0.8 is large, 0.1 small); "
          "it says how much the variable moves the reading, not which way. Direction = the sign of its curve from low to high value "
          "(+ means more of it goes with a higher win chance for own team). A direction is what goes with winning, not what wins: a line marked "
-         "\"a reaction\" reads backwards if taken as a cause.", "",
+         "\"a reaction\" reads backwards if taken as a cause. A pairing's effect depends on both its variables at once, so it has no single "
+         "direction and that column is blank.", "",
          "| Variable | Kind | Importance | Direction |", "|---|---|---|---|"]
     import features as F
-    desc = getattr(F, "DESCRIPTIONS", {})
+    desc = dict(getattr(F, "DESCRIPTIONS", {}))
+    for t in w["terms"]:                                  # a single variable's own description, so a pairing can name both of its parts
+        if "&" not in t["term"] and t.get("description"): desc.setdefault(t["term"], t["description"])
+    for v in getattr(F, "VARIABLES", ()) or ():           # every variable's definition, where the module lists them as (name, words, ...)
+        if isinstance(v, (tuple, list)) and len(v) >= 2 and isinstance(v[1], str): desc.setdefault(v[0], v[1])
     fixed = {"strength_gap", "lord_dps_own", "lord_dps_enemy", "healing_monks_own", "healing_monks_enemy", "spike_build_own", "spike_build_enemy",
              "map_flag_run", "map_pit_to_stand", "map_bases_apart", "period"} | {v for v in w["variables_in_use"] if v.startswith("flux_")}
     for t in sorted(w["terms"], key=lambda t: -(t.get("importance") or 0))[:20]:
         kind = "pairing (two variables together)" if "&" in t["term"] else ("context" if t["term"] in fixed else "state")
-        d = clean(desc.get(t["term"], t.get("description") or t["term"]))
-        d = _re.split(r"\.\s+(?=[A-Z])", d)[0].rstrip(".")       # the first sentence: the definition, not the history
+        first = lambda x: _re.split(r"\.\s+(?=[A-Z])", clean(x))[0].rstrip(".")       # the first sentence: the definition, not the history
+        def one(n):
+            if n.endswith("_smooth") and n[:-7] in desc: return first(desc[n[:-7]]) + ", smoothed: the middle of its last three readings"
+            return first(desc.get(n, n))
+        d = " TOGETHER WITH ".join(one(n.strip()) for n in t["term"].split("&")) if "&" in t["term"] else one(t["term"]) if t["term"] in desc or t["term"].endswith("_smooth") else first(t.get("description") or t["term"])
         cv = [c for c in (t.get("curve") or []) if c.get("from") is not None]
         direction = ("+" if cv[-1]["points"] > cv[0]["points"] + 1 else "-" if cv[-1]["points"] < cv[0]["points"] - 1 else "flat") if len(cv) >= 2 else ""
         L.append(f"| {d}{WIN_NOTES.get(t['term'], '')} | {kind} | {t.get('importance', 0):.3f} | {direction} |")
@@ -205,11 +221,13 @@ def records_lines():
         "or a Train batch) counts the match seconds each kind of play, and now each kind of decision, takes up, and the seconds in none.", "",
         "**Words used below.**", "",
         "- **The counted matches** are the matches the engine learns from and is tested on: games from 6 September 2026 on, once a Train batch has "
-        "taken them in, less games with a henchman and three games kept only as tests (about a thousand today).",
+        "taken them in, less games with a henchman and three games kept only as tests (about a thousand today; a part of this page may count a match or two fewer "
+        "where a match gives it nothing to read).",
         "- **A backline monk** is told by his bar, never by his party slot or name: a Monk whose elite is a healing or protection one (or, with no "
         "elite seen, more healing and protection skills than smiting ones). A smiting monk is damage. **A damage dealer** is every other player: "
         "warriors, rangers, assassins, dervishes, paragons, mesmers, necromancers, elementalists, smiting monks and damage ritualists alike, one "
-        "each (the ritualists by their bars, below).",
+        "each. A healing or protection ritualist is on the monk side, not a damage dealer (the ritualists by their bars, below); the energy bands "
+        "and \"the lower backline monk\" read backline monks only, never a ritualist.",
         "- **A group** is players standing close together: a player is in a group when he is within 1,300 game units of any of its members (a little "
         "more than a spell's casting range, about 1,250). **A fight** is a group that holds players of both teams. **The main team** of a team, in "
         "both records, is its players who are not away (below), wherever they stand: Denning's main team, the group responsible for the flags. It is "
@@ -218,21 +236,28 @@ def records_lines():
         "over a flag carrier, a chase). These groups are today's: they join players by distance alone, and they sometimes cut what Denning reads as "
         "one fight in two (a chase out of the fight, a base defended from two doors). A later round rebuilds them once he has said when it is one "
         "fight; until then, figures from seconds with a split out are not put to him.",
-        "- **Away**: a player not in his team's fight, with the reason: running a flag, on a split, answering the other team's split, gone back to "
-        "base, or dead. **An errand** is a flag run, from the runner's set-off until he is back with his team for 12 s (or dead): a runner counts "
+        "- **Away**: a player who is not in his team's main team, with the reason: running a flag, on a split, answering the other team's split, "
+        "gone back to base, or dead. In the kill-to-make record a fight is read from where the players stand: a side's **bodies** in a fight are its "
+        "living players standing in that fight, less a runner passing through it; every other player of its team is listed as away from that fight "
+        "with his reason, and one standing in his team's main fight while this fight is a side fight reads \"at the main fight\". So a split's "
+        "players are the bodies of the side fight they are in. In the decisions record a team is a body down or up on the errand rule below: a team "
+        "whose runner is away has one player fewer at home. **An errand** is a flag run, from the runner's set-off until he is back with his team for 12 s (or dead): a runner counts "
         "away once he stands more than 1,300 from every team mate who is not on an errand himself.",
         "- **A state** of a fight is the stretch in which the same players stand on both sides with the same attackers; it ends when anyone joins, "
         "leaves or dies, or a weapon character picks up or drops a flag. **The seconds held** is how long the present state has lasted.",
         "- **Energy bands**: gvg.report estimates each player's energy every two seconds. A backline monk's estimate is taken against a full pool of "
-        "62 energy for every monk (Denning's ruling; the engine used to take a monk's pool as the highest energy he was seen with, which was too "
-        "low for a monk who never put on his high-energy set) and put in one of four bands: 12 or under, 13 to 28, 29 to 38, 39 and over. A side's "
-        "band is that of its lower backline monk.",
+        "62 energy for every monk (Denning's ruling; the engine used to read each monk's full pool from his own readings, which came out too low, 25 or "
+        "42, for a monk who never put on his high-energy set) and put in one of four bands: 12 or under, 13 to 28, 29 to 38, 39 and over. A side's "
+        "band is that of its lower backline monk. The win model below still reads monk energy on the engine's older scale (what each monk would "
+        "have if he swapped to his double high set, 72 at most) and moves to this pool only when the price is next fitted.",
         "- **The pit** (also in the glossary) is the room in each base where the Guild Lord stands with his guards (two knights, two archers and the "
         "Bodyguard).", "",
         "### The kill to make: who can kill whom, second by second", "",
         "For every second, every fight, and each side of it, the record keeps:", "",
-        "- **Bodies**: the side's living players in that fight who are not away (a runner on his way back is not a body, even inside the group).",
-        "- **Attackers**: the bodies less any weapon character carrying a flag (a warrior, a dervish, a paragon, a spear ritualist). Denning: a weapon "
+        "- **Bodies**: the side's living players standing in that fight, less a runner passing through it (a runner on his way back is not a body, "
+        "even inside the group).",
+        "- **Attackers**: the bodies less any weapon character carrying a flag (a warrior, a ranger, a dervish, a paragon, an assassin who "
+        "fights with dagger attacks, told by his bar (a caster assassin is not one), or a spear ritualist). Denning: a weapon "
         "character with the flag still soaks damage, so his team is not a player down when defending, but he cannot attack, so three against two "
         "with one of them carrying is two against two for the kill. **The player difference** for a side's own kill is its attackers less the other "
         "side's bodies.",
@@ -246,7 +271,7 @@ def records_lines():
         "the small-fight rule can be applied once the line for a small fight is read from the data and put to him.",
         "- **The monk's energy**: both sides' bands, now and at the start of the present state. Denning: two damage can kill one monk when the monk's "
         "side is outnumbered, or when the monk is low on energy; the band is how the second is read.",
-        "- **Why the numbers are uneven**: nobody away, a runner, a split or its answer, a death, other, or more than one of these, for each side.",
+        "- **Why the numbers are what they are**: nobody away (the numbers even), a runner, a split or its answer, a death, other, or more than one of these, for each side.",
         "- **The size of the fight** (the larger side's bodies: four or fewer, five or six, seven or eight) and **the seconds held** (10 or under, 11 "
         "to 20, 21 to 40, over 40): the longer a numbers edge is held, the more it kills.",
         "- **Kills ahead so far**: the team's kills less its deaths before that second (behind or level, 1 to 3 up, 4 or more up). Every table is "
@@ -268,7 +293,7 @@ def records_lines():
         "and the range holds the middle 90% of those figures, so one match cannot make a figure. A match is never read against figures that include itself: its seconds are read "
         "from figures built on the other matches only (held out by whole match, as everything on this page). The name comes from the edge "
         "(Denning's ruling that \"expected\" is said of the edge): **expected** where the range lies wholly above nought (the side clearly kills more "
-        "than it loses), **even: kills both ways** where the range takes in nought, **not expected** where it lies wholly below. In the table of every set, a set seen in fewer "
+        "than it loses), **even: kills both ways** where the range takes in nought (this also covers seconds where neither side kills), **not expected** where it lies wholly below. In the table of every set, a set seen in fewer "
         "than 30 matches reads **too few**, never \"even\" (30 matches, which is not the families' rule of 30 cases on either side). When one second "
         "is read, it is matched on the most exact set that reaches 30 matches, leaving out first why the numbers are uneven, then the energy bands, "
         "then the seconds held, then the player difference, then the size; it reads too few only when even the fewest conditions do not reach 30. \"Low on energy\" "
@@ -282,12 +307,12 @@ def records_lines():
         "| double run | a second runner sets off before the capper could be back (Denning's definition) | both runners back |",
         "| after our cap | the team's own cap | what ended the wait: its runner set off, its lead on flags gone, a morale boost, a death on its side, its next cap, the match over |",
         "| flag on the ground | after its own cap, the team's flag for its next run lies dropped on the field, the team ahead on flags and nobody of its own running | picked up, returned, the lead gone, one of its own setting off, or the match over |",
-        "| split | the first member leaves the main team | the split back, dead, or home |",
+        "| split | the first member leaves the main team | its players rejoin the main team, die, or are back on their own half of the map |",
         "| answer to a split | the first defender's first second defending (the split's arrival where nobody was sent) | the split's end |",
         "| flag in a fight | a carrier with the flag in a group holding enemy players | he caps, hands it off, drops it or leaves the fight |", "",
         "For every decision: the players in it; who was away and why, each second, and the seconds each team spent a body down and a body up; the "
         "first death in the window and the deaths each way after it; the same numbers over the 30 s before; what the kill-to-make record keeps for every fight over the window (bodies, attackers, damage and monks, bands); "
-        "the flag tally and each team's pit guards lost at its start and end; both teams' lower monk band at its start and end; kills ahead at its "
+        "the flag tally (in flags, as in the glossary) and each team's pit guards lost at its start and end; both teams' lower monk band at its start and end; kills ahead at its "
         "start; and Denning's test of whether a run was possible at all (a choice only if a player who has carried a flag this match is alive and "
         "free, the flag is at home or in a living player's hands, and the run fits before the other team's boost lands at the team's usual pace, which is the walking speed of its runs captured so "
         "far in the match (set-off to cap over the walk, the player's own runs first; with no captured run yet the test is not read, and said); "
@@ -297,7 +322,7 @@ def records_lines():
         "it), none of them a fault. When both teams have players out at once, which side is \"the split\" and which \"the answer\" is not yet ruled: "
         "the other team's overlapping splits are listed and nothing is called.", "",
         "The decisions record also keeps one block a match beside the decisions, **the bodies block**, which holds, second by second, each team's dead, who is on a split or answering one, each errand and the "
-        "second the runner left his team, the main team's lower monk band and the damage the team's players at home take: the cost of a flag run "
+        "second the runner left his team, the main team's lower monk band and the damage taken by the team's players other than a runner who is away: the cost of a flag run "
         "(deaths each way while the runner is away, damage taken, monk energy) is read from it.", "",
         "A decision does not carry the kills a team would usually make with those numbers: they come from the kill-to-make figures above, applied to the "
         "seconds the decision kept, so a decision can be read as kills bought or given up.", ""]
