@@ -2092,8 +2092,20 @@ index pointing here. Read the section for a reading before changing it, and keep
   Ritualist is told by T2b's rule (`rit_class`); a weapon character for R-1064 is `common.weapon_character` or a spear Ritualist; the terms read
   their monks as backline monks and healing Ritualists plus half the hybrids (his words, R-1074), with the hybrids kept beside so R-1088's
   small-fight reading can be made; C2's bins; C2's sound rule and main fight; the cause over both sides named as C2 named it, counted in players.
-- `main` is C2's main fight, not the engine's main team: set only when each team's living players who are not running are in one group, so
-  it is False at the stand while a split is out (Team v HC 3:11). The engine's main team is in `away` ("main fight, from a side fight").
+- The main fight is read from who is away (Fable Analysis 27, digest 2, section 2: the "one group" test is not needed for the main team at
+  eight on eight): `main` is the group holding most of each team's main team (its living players `away_at` does not name), the same group
+  for both; `sound` is the main fight with nobody on a split or answering one. C2's own rule is kept as `c2_sound`. On the development set:
+  76,775 main fight-seconds; 33,969 sound against 20,768 by C2's rule. Small-fight rows wait for item 9's groups.
+- The state of a side (digest 2): the same players on both sides with the same attackers. `state_t0` is its first second; the terms carry the
+  seconds into it (10 or under, 11 to 20, 21 to 40, over 40, digest 2's bands) and both sides' lower monk bands at its start; the bands at
+  its end are stored beside and are never a term, since a term read at a second cannot know the state's end.
+- Dealers on a backline monk (item 14a's fields, digest 2, section 6): `kill_terms.on_monks`, for each backline monk each second, the enemy
+  dealers on him by attacks and damage (attack starts and damage rows) and by any act (also cast starts and skills landed): a living dealer
+  is on the living enemy player his last such act was aimed at, for 3 s; lengths not cut. Stored as runs by the monk, not in the fight's
+  stretches (inside them a match's record was 1.95 MB; beside them the runs are about 10 kB).
+- The table (made from the checkpoint's run, never in a chat): each cell stores our kills a minute, theirs on us in the same seconds and
+  the edge, each with its range by drawing whole matches again. Fall-back: the cause; then every band; then the seconds into the state;
+  then the difference; then the size. With nine terms the full cells are thin (on the development set most seconds read at "no band").
 - The size of the fight is a term (R-1089): the larger side's bodies, four or fewer, five or six, seven or eight.
 - Kills: a death at second t is credited to the other side of the fight the dead player was in at t - 1.
 - The rates (each side's usual kills a minute on its terms, the other side's, the edge) are not in the record: they need the table over the
@@ -2104,9 +2116,12 @@ index pointing here. Read the section for a reading before changing it, and keep
   on the split, the three at the stand are "other"); the cause then reads "other". Not classed here (round 4's reading).
 - Checked (7 December, development set, 82 matches): the record off against on, 0 errors either way; `review.py score` with main's key, 323
   Classic rows pass, the score the same line for line; `compare.py`, 6,935 plays the same, none changed, gone or new; every stored key the same
-  but `kill_terms`. The record: 1,463 kills credited, 256,032 side-seconds, about 0.53 MB a match as written; a side's band not read on 11% of
+  but `kill_terms`. The record: 1,463 kills credited, 256,032 side-seconds, about 0.53 MB a match as written (first form); a side's band not read on 11% of
   side-seconds (a monk with no sample in the 15 s window); 1,400 side-seconds hold a Ritualist that T2b's rule tells no kind of. On the dev set
   his examples read as C2's on the counted pool (five on three a player up 0.67 a minute against C2's 0.69; two damage on one monk three on two
   0.37 against 0.32): a check that the record carries C2's cuts, not a result.
+- Checked again (7 December, after the state, bands, main and dealers): development set 0 errors; `review.py score` with main's key, 323
+  Classic rows pass, the same line for line; `compare.py`, 6,935 plays the same; every stored key the same but `kill_terms`; the record
+  about 0.78 MB a match as written.
 - Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
   taken up again where it stopped.

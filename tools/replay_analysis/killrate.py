@@ -27,11 +27,17 @@ Each side of a fight:
   cause        one class for the side (CAUSE): nobody away, a runner, a split or its answer, a death, other, or more than one
   cause_other  the other side's class
   terms        C2's cells (`cell`): (damage less their monks, their monks, the difference, their lower monk's band, the cause of the numbers over both
-               sides as C2 named it, the size of the fight). Read in that order of fall-back by the table: the cause first, then the band, then
-               the difference
+               sides as C2 named it, the size of the fight), then the seconds into the state and the two bands at its start
   label_ruled  R-1083 as ruled, the difference read as R-1086 gives it
-Each fight-second also: `traded` (hits between the two teams inside the fight in the 10 s before, C2's filter), `main` and `sound` (C2's sound rule:
-no split, answer, "back" or "other" away anywhere, and each team's living players who are not running all in this one group).
+  state_t0     the second the side's state began: the same players on both sides with the same attackers. The terms carry the seconds into it
+               (`state_bin`: 10 or under, 11 to 20, 21 to 40, over 40) and both sides' lower monk bands at its start (`band_start`,
+               `band_other_start`); the bands at its end (`band_end`, `band_other_end`) are stored beside, never a term (read after the fact)
+Each fight-second also: `traded` (hits between the two teams inside the fight in the 10 s before, C2's filter); `main`, the fight holding most of
+each team's main team as `away_at` reads it, the same fight for both (no "one group" test: Fable Analysis 27, digest 2, section 2); `sound`, the
+main fight with nobody on a split or answering one; `c2_sound`, C2's sound rule as it was (no split, answer, "back" or "other" away anywhere and
+each team's living players who are not running all in this one group).
+`on_monks(M)`: for each backline monk, each second, how many enemy dealers are on him by attacks and damage and by any act (3 s hold, lengths
+not cut), as runs beside the stretches (item 14a's fields, digest 2, section 6).
 The usual rates (its side's, the other side's, the edge) are not in this record: they need the table, and are added by the table pass, read for a
 match from the folds that do not hold it (R-1089; no `label_rate` until he rules).
 Where a count cannot be read (a Ritualist's bar that tells no kind), the side carries `not_read` with the reason and no terms (R-460: said, listed,
@@ -174,6 +180,43 @@ def _band(M, E, ids, t):
 
 
 TRADED_S = 10    # C2's filter: hits between the two teams inside the fight in the 10 s before
+ON_HOLD = 3      # item 14a's fields (Fable Analysis 27, digest 2, section 6): a dealer is on a player for 3 s after his last act aimed at a
+                 # living enemy player; lengths not cut
+ON_ACTS = {"at": "attack", "dm": "damage", "cs": "cast", "sa": "skill landed"}
+
+
+def state_bin(n):
+    """Seconds into the state (counted from 1), in Fable Analysis 27's bands (digest 2, section 1)."""
+    return "10 or under" if n <= 10 else "11 to 20" if n <= 20 else "21 to 40" if n <= 40 else "over 40"
+
+
+def _acts(M):
+    """{dealer: ([(tenths, target)] by attacks and damage, [(tenths, target)] by any act)}: each living-or-not dealer's acts aimed at an enemy
+    player, sorted. A dealer is any player with damage in halves (`unit`); damage rows of none are left out."""
+    m = M.m
+    PL = set(m.PL)
+    dl = {a for a in PL if unit(m, a)[0] > 0}
+    ad, an = collections.defaultdict(list), collections.defaultdict(list)
+    for e in m.o.get("ev") or []:
+        if e[1] in ON_ACTS and e[2] in dl and e[3] in PL and m.team(e[2]) != m.team(e[3]):
+            if e[1] == "dm" and not (e[5] or 0) > 0: continue
+            an[e[2]].append((e[0], e[3]))
+            if e[1] in ("at", "dm"): ad[e[2]].append((e[0], e[3]))
+    return {a: (sorted(ad[a]), sorted(an[a])) for a in dl}
+
+
+def _on_at(M, D, ptr, t):
+    """({target: n dealers} by attacks and damage, {target: n} by any act) at second t: a living dealer is on the living enemy player his
+    last act (at or before t) was aimed at, if it lies within ON_HOLD s."""
+    out = (collections.Counter(), collections.Counter())
+    for a, lists in D.items():
+        if not M.AL[a][t]: continue
+        for v in (0, 1):
+            L, i = lists[v], ptr[a][v]
+            while i < len(L) and L[i][0] <= t * 10: i += 1
+            ptr[a][v] = i
+            if i and t * 10 - L[i - 1][0] <= ON_HOLD * 10 and M.AL[L[i - 1][1]][t]: out[v][L[i - 1][1]] += 1
+    return out
 
 
 def seconds(M):
@@ -186,6 +229,11 @@ def seconds(M):
     for a, ts in st.death_times.items():
         for td in ts:
             if 0 <= td <= M.over: deaths[int(td)].append(a)
+    D = _acts(M)
+    ptr = {a: [0, 0] for a in D}
+    states, prev_states, filled = {}, {}, []
+    BM = [a for tm in (1, 2) for a in st.players[tm] if monk_kind(m, a) == "backline"]
+    on_monk = collections.defaultdict(list)                 # backline monk -> [(second, dealers on him by attacks and damage, by any act)]                # the state of a side: the same players on both sides with the same attackers
     out, prev = [], None
     for t in range(0, M.over + 1):
         G = situation.groups_at(M, t)
@@ -197,7 +245,18 @@ def seconds(M):
         # running in one group, the same group for both teams
         bad = any(v["why"] in ("split", "defending", "back", "other") for v in A.values())
         home = {tm: {i for i, g in enumerate(G) for a in g["ids"][tm] if M.AL[a][t] and a not in running} for tm in (1, 2)}
-        main_i = next(iter(home[1])) if len(home[1]) == 1 and home[1] == home[2] else None
+        main_i = next(iter(home[1])) if len(home[1]) == 1 and home[1] == home[2] else None      # C2's main fight (kept as `c2_sound`)
+        # the main fight read from who is away (Fable Analysis 27, digest 2, section 2: no "one group" test): the group holding most of
+        # each team's main team, its living players `away_at` does not name; the same group for both teams
+        mt = {tm: {a for a in st.players[tm] if M.AL[a][t] and a not in A} for tm in (1, 2)}
+        cnt = {tm: [len(mt[tm] & set(g["ids"][tm])) for g in G] for tm in (1, 2)}
+        mg = {tm: (max(range(len(G)), key=lambda i: cnt[tm][i]) if G and max(cnt[tm]) else None) for tm in (1, 2)}
+        main_g = mg[1] if mg[1] is not None and mg[1] == mg[2] else None
+        split_out = any(v["why"] in ("split", "defending") for v in A.values())
+        ON = _on_at(M, D, ptr, t)
+        for a in BM:
+            if M.AL[a][t]: on_monk[a].append((t, ON[0][a], ON[1][a]))
+        now_states = {}
         hits = [(x, y) for u in range(t - TRADED_S, t) for x, y in M.hits.get(u, ())]
         where_prev = {}                                     # a death at t is the kill of the fight the dead player was in at t - 1
         if prev is not None:
@@ -223,20 +282,30 @@ def seconds(M):
                     elif M.AL[a][t] and a in main[tm] and not is_main[tm]: away[a] = "main fight, from a side fight"
                     else: away[a] = "other"
                 ro = [a for a in own if rit_kind(m, a) in ("other",)]
+
                 side[tm] = {"bodies": len(own), "attackers_n": len(own) - len(out_c), "carriers_out": out_c,
                             "damage": sum(U[a][0] for a in own if a not in out_c), "monks": sum(U[a][1] for a in own),
                             "hybrids": sum(U[a][2] for a in own), "band": band, **({"band_not_read": band_nr} if band_nr else {}),
                             "away": away, "cause": cause_class(away), **({"rit_other": ro} if ro else {})}
             size = _size(side[1]["bodies"], side[2]["bodies"])
+            bod = {tm: tuple(sorted(a for a in ids[tm] if a not in running)) for tm in (1, 2)}
             for tm in (1, 2):
                 s, o = side[tm], side[3 - tm]
                 s["cause_other"] = o["cause"]
                 s["diff"] = s["attackers_n"] - o["bodies"]
+                sk = (tm, bod[tm], bod[3 - tm], s["attackers_n"], o["attackers_n"])
+                x = prev_states.get(sk) or {"t0": t, "band_start": s["band"], "band_other_start": o["band"]}
+                x["band_end"], x["band_other_end"] = s["band"], o["band"]
+                now_states[sk] = x
+                filled.append((s, x))
+                s["state_t0"], s["band_start"], s["band_other_start"] = x["t0"], x["band_start"], x["band_other_start"]
                 om = o["monks"] + 0.5 * o["hybrids"]
-                s["terms"] = cell(s["damage"], om, s["diff"], o["band"], cause_pair(s["away"], o["away"]), size)
+                s["terms"] = cell(s["damage"], om, s["diff"], o["band"], cause_pair(s["away"], o["away"]), size) + (
+                    state_bin(t - x["t0"] + 1), s["band_start"], s["band_other_start"])
                 s["label_ruled"] = label_ruled(s["damage"], om, s["diff"], o["band"])
             rows.append({"t": t, "place": g["place"], "ground": g["ground"], "ids": {tm: list(ids[tm]) for tm in (1, 2)}, "side": side,
-                         "traded": any(x in both and y in both for x, y in hits), "main": gi == main_i, "sound": (not bad) and gi == main_i,
+                         "traded": any(x in both and y in both for x, y in hits), "main": gi == main_g, "sound": gi == main_g and not split_out,
+                         "c2_sound": (not bad) and gi == main_i,
                          "kills": {1: [], 2: []}})
         for a in deaths.get(t, ()):                         # who killed whom, in which fight: the dead player's fight at t - 1, credited to the other side
             i = where_prev.get(a)
@@ -246,8 +315,28 @@ def seconds(M):
             r = next((r for r in out if r["t"] == t - 1 and (tuple(r["ids"][1]), tuple(r["ids"][2])) == key), None)
             if r is not None: r["kills"][3 - m.team(a)].append(a)
         prev = [g for g in G]
+        prev_states = now_states
         out.extend(rows)
+    for s_, x in filled: s_["band_end"], s_["band_other_end"] = x["band_end"], x["band_other_end"]     # the state's last second, after the fact
     C["seconds"] = out
+    C["on_monks"] = on_monk
+    return out
+
+
+def on_monks(M):
+    """Item 14a's two fields (Fable Analysis 27, digest 2, section 6): for each living backline monk, each second, how many enemy dealers are on
+    him by attacks and damage and by any act (`_on_at`, a 3 s hold, lengths not cut), as runs {agent: [[t0, t1, by attacks and damage, by any
+    act]]} with the zero runs left out. Kept by the monk, not in the fight's stretches (it changes nearly every second: a match's record was
+    1.95 MB with it inside, against about 0.5 MB without); a fight's second joins it by the monk in the fight's bodies and the second."""
+    seconds(M)
+    out = {}
+    for a, L in M.__dict__["_killrate"]["on_monks"].items():
+        runs = []
+        for t, x, y in L:
+            if runs and runs[-1][1] == t - 1 and runs[-1][2] == x and runs[-1][3] == y: runs[-1][1] = t
+            else: runs.append([t, t, x, y])
+        runs = [r for r in runs if r[2] or r[3]]
+        if runs: out[a] = runs
     return out
 
 
@@ -255,8 +344,8 @@ def _skey(r):
     s = r["side"]
     k = lambda tm: (tuple(s[tm]["carriers_out"]), s[tm]["bodies"], s[tm]["damage"], s[tm]["monks"], s[tm]["hybrids"], s[tm]["band"],
                     s[tm].get("band_not_read"), s[tm]["cause"], tuple(sorted(s[tm]["away"].items())), tuple(s[tm].get("rit_other", ())),
-                    s[tm]["terms"], s[tm]["label_ruled"])
-    return (tuple(r["ids"][1]), tuple(r["ids"][2]), r["traded"], r["main"], r["sound"], k(1), k(2))
+                    s[tm]["terms"], s[tm]["label_ruled"], s[tm]["state_t0"], s[tm]["band_end"], s[tm]["band_other_end"])
+    return (tuple(r["ids"][1]), tuple(r["ids"][2]), r["traded"], r["main"], r["sound"], r["c2_sound"], k(1), k(2))
 
 
 def record(M):
@@ -277,7 +366,7 @@ def record(M):
             else:
                 if x is not None: out.append(x)
                 x = {"t0": t, "t1": t, "place": r["place"], "ground": r["ground"], "ids": r["ids"], "traded": r["traded"], "main": r["main"],
-                     "sound": r["sound"], "side": r["side"], "kills": {1: [], 2: []}}
+                     "sound": r["sound"], "c2_sound": r["c2_sound"], "side": r["side"], "kills": {1: [], 2: []}}
             for tm in (1, 2): x["kills"][tm] += [[t, a] for a in r["kills"][tm]]
             now[k] = x
         out.extend(open_.values())

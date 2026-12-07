@@ -3679,7 +3679,7 @@ R4_CLOCK_S = 5          # the lead and the boost clocks are kept every 5 s (fa25
 R4_LINK_S = 5           # a chain's link carries the state moments within this many seconds of it, by their index in `state_moments` (decided by Claude: one clock step)
 R4_AGENT_KEYS = {"ids", "carrier", "runner", "agent", "agents", "who", "by", "on", "target", "attackers", "by_build", "second", "res_ready_by",
                  "carriers_out", "at_home", "carrying", "rit_other"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
-R4_AGENT_MAPS = {"away", "hindered"}                         # the fields keyed by agent
+R4_AGENT_MAPS = {"away", "hindered", "on_monks"}                       # the fields keyed by agent
 
 
 def _r4_name(m, a):
@@ -3804,7 +3804,8 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
         import killrate
         K = killrate.record(M)
         for x in K: x["kills"] = {tm: [[t_, _r4_name(m, a)] for t_, a in v] for tm, v in x["kills"].items()}
-        out["kill_terms"] = {"stretches": _r4_names(m, K), "note": killrate.NOTE}
+        out["kill_terms"] = {"stretches": _r4_names(m, K), "on_monks": _r4_names(m, {"on_monks": killrate.on_monks(M)})["on_monks"],
+                             "note": killrate.NOTE}
     return out
 
 
