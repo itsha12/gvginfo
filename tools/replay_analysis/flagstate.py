@@ -28,8 +28,8 @@ storage. Nothing is read past `Moments.over` (R-460): a second after it stops th
                    set_off_from_own_cap  the row's set-off (`off`, the engine's clock, R-548; its own fallback the pickup) less the second this team
                                          capped the flag before, in seconds: negative where he set off before that cap (a double run). No label changed.
                    life_not_read         why these are None on a flag that is out (no flag row for the life; no flag of the team capped before).
-                 waiting_at_stand: the scoreboard's `backup_flag` for the team at that second (it holds the stand and this flag is carried or lying
-                 near it), on every flag.
+                 waiting_at_stand: the flag's own standing is "at the stand in hand" and its team holds the stand (Fable Analysis 26, mend 4);
+                 scoreboard_backup_flag: the scoreboard's `backup_flag` for the team at that second, kept beside it (T1 was measured on it).
       lead_parts the lead's parts as `lead_value` builds them (R-408), each team's (stand, share of the run done, a runner waiting), read at the
                  SPLIT_STEP second at or before t (`read_at`), so a difference in the lead can be traced; {"not_read": why} where there are none.
       at_home    the living players of each team standing in their own base or pit (`Moments.zone` in HOME) and not carrying.
@@ -145,7 +145,8 @@ def _in_hand(M, C, tm, life, i, u, owner):
 def _flag(M, C, tm, t, u, owner):
     f = _flag_core(M, C, tm, t, u, owner)
     cur = f.pop("_life")
-    f["waiting_at_stand"] = bool(M.sb.at(u)[M.m.tag[tm]]["backup_flag"])
+    f["waiting_at_stand"] = f["standing"] == "at the stand in hand" and owner == tm    # from the flag's own standing (Fable Analysis 26, fa26-round4.md, mend 4)
+    f["scoreboard_backup_flag"] = bool(M.sb.at(u)[M.m.tag[tm]]["backup_flag"])      # the scoreboard's, kept beside it: T1's figure (+0.36 flags) was measured on it
     if cur is None: f.update(runner=None, runner_is_capper=None, set_off_from_own_cap=None, life_not_read=None)
     else: f.update(runner=cur["runner"], runner_is_capper=cur["runner_is_capper"], set_off_from_own_cap=cur["set_off"], life_not_read=cur["not_read"])
     return f
