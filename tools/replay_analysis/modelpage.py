@@ -46,22 +46,30 @@ def clean(d):
     d = _re.sub(r";\s*(Denning|Claude|Bounty|Nick|OG comms)[^;)]*(?=\))", "", d)
     d = _re.sub(r"\s*\((Denning|Claude|Bounty|Nick)[^)]*\)", "", d)
     d = _re.sub(r",\s*P\d+\)", ")", d)
+    d = _re.sub(r",?\s*\b[a-z_]+\.py\b( blend)?", "", d)                       # a file name is no game word
+    d = _re.sub(r"\s*\(R-\d+[a-z]?\)|R-\d+[a-z]?:\s*|\s*R-\d+[a-z]?\b", "", d)  # nor a bare ruling number
+    d = _re.sub(r"\(\s*;\s*", "(", d); d = _re.sub(r"\(\s*\)", "", d)
     return d.strip().rstrip(";").strip()
 
 
 GLOSSARY = [
     ("the pit", "the room in each team's base where its Guild Lord stands with his guards (two knights, two archers and the Bodyguard); \"pit NPCs\" are those guards"),
+    ("footmen", "the NPC soldiers each team has outside its pit, at its gates, with the outer archers; \"fall to footmen\" is a team falling back to fight beside its own footmen"),
+    ("healers", "a team's backline monks and healing or protection ritualists"),
+    ("Classic", "a moment of a match Denning marked as one the engine must read as he read it; every run checks all of them (the review key)"),
+    ("the known truths", "statements about the game Denning approved (\"a team down a player at the main fight loses players faster\", and the like) that every run's plays must bear out"),
+    ("AUC, log loss", "how well a model tells what happens from what does not, on matches it never saw. AUC: the chance that a row where it happened is ranked above one where it did not (0.5 is a coin, 1 is perfect). Log loss: how far the chances it gave were from what happened (lower is better)"),
     ("a play, a case", "a play is one thing a team did that the engine tells from the replay (a flag run, a split, a push, a hold, a numbers advantage), "
                        "with the job it carried; a case is one decision read from the plays (a scenario, the call the team made, the calls it could have made)"),
     ("the nearest cases", "the cases of other matches most like this one: the same scenario, then the position (the flag tally, the boost timer, players at the main "
                           "fight, morale, the strength gap, a hall with a flag run of like length) and the factors each family adds; the advice is what did best among them"),
     ("win points", "points of the chance of winning the match (0 to 100): a call is priced by the change in that chance from the decision to the second "
                    "the result is read at"),
-    ("the stand-in", "the price of a position in use (R-904): a small model of a position from seven quantities (strength gap, flag tally, death penalty, "
+    ("the stand-in", "the price of a position in use (Denning chose one price for now): a small model of a position from seven quantities (strength gap, flag tally, death penalty, "
                      "morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it"),
-    ("the win model's prices", "the other way of pricing a position: the win model's own chance of winning every 5 s, from a model that never saw the match. "
-                               "Kept in the code and not read at a run (R-904); it is to be read again on a big training batch"),
-    ("flag tally (the families)", "how far a team is ahead in flags, the held stand counting as one flag: about half a flag from 0.35, a flag from 0.8, a "
+    ("the win model's prices", "the other way of pricing a position: the win model's own chance of winning, read every 5 s (the model is fitted on one row per team every 15 s), from a model that never saw the match. "
+                               "Kept in the code and not read at a run (Denning chose one price for now); it is to be read again on a big training batch"),
+    ("flag tally (the families)", "how far a team is ahead in flags: each team's tally is 1 while it holds the stand, plus the share of its next flag run already done, plus up to half a run more for a following runner already at its spawn; the flag lead is one team's tally less the other's, read in flags: about half a flag from 0.35, a flag from 0.8, a "
                                   "flag and a half from 1.3, two flags from 1.7. The families and the cards count in flags"),
     ("flag lead in seconds (the win model)", "seconds the team is ahead (+) or behind (-) in the flag exchange: how much sooner than the enemy it could "
                                              "capture next. The win model and the deaths model count in seconds; it is the same position on another scale"),
@@ -70,11 +78,7 @@ GLOSSARY = [
     ("boost clock", "seconds until the stand holder's next morale boost (every 2 minutes held): + when own boost is coming, - when the enemy's is, 0 when nobody holds"),
     ("time down", "enemy minus own seconds until all dead players are back: positive means the enemy has more time down than own team, so more is good for own team"),
     ("main", "the team's main group (players within 2,500 units of each other, not splitting or running), as the older readings read it; the round 5 records read the main team instead: the players who are not away (see that section)"),
-    ("players within one spike", "players whose health, after death penalty, an enemy spike build could take in one spike (DP stacking)"),
     ("team strength gap", "the measured rating gap between the two guilds (fitted rating blended with the lineup who played); 400 points is about 10 to 1 odds"),
-    ("the usual", "the median for that role across every stored fight (damage per second on players), so output is judged against what that role normally does"),
-    ("value (of an enchantment or hex)", "its measured output: recorded damage, healing and prevented damage per second while up, plus the drop in the bearer's output after a strip"),
-    ("health ceiling", "maximum health after death penalty (what a spike has to get through)"),
     ("a spike, a burst", "a spike is 400 damage or more on one player inside 3 s; a burst on a hurt player is damage inside 3 s that takes most of the health he had as it began"),
     ("distance", "game units: 1,000 is about the aggro bubble's radius; a spell's cast range is about 1,250; a flag run is 4,000 to 9,000"),
     ("the 28:00 tiebreak", "a match that reaches 28:00 goes to the team with the lead in aggressiveness on the enemy Lord (gvg.report's record)"),
@@ -82,6 +86,24 @@ GLOSSARY = [
 
 
 # ---- tier 2: the families
+FAMILY_WORDS = [
+    "**Words used in the families.**", "",
+    "- **A flag in hand**: a team that has capped and holds its next flag (in its base or at the stand) without running it.",
+    "- **The flag only held at home**: a boost case in which the team's \"run\" is a player holding its flag in its own base, which denies the "
+    "other team nothing, while the rest fall back; the second row of each pair leaves these cases out.",
+    "- **Their run, our answer read at 15 s (or 30 s)**: the call is read 15 (or 30) seconds after the other team's runner set off: by then had "
+    "we sent a runner, started a double run, or sent nobody yet. **Read 15 s (or 30 s) after our cap**: the same, counted from our own cap "
+    "while their flag is still coming.",
+    "- **Down on numbers from a runner away or players on the way**: fewer players where the two main teams meet, because a runner is away or "
+    "players are walking back (resurrected or returning from a split).",
+    "- **The answers to a split**, read a set number of seconds after the split is told, by how many of the split stand on the defenders' "
+    "ground and how many defenders are on it: **nobody coming**; **a defender on his way** (nobody there yet, but one arrives within 20 s); "
+    "**one defender, a monk** or **one defender, not a monk** (one against a split of one); **one defender** (one against a larger split); "
+    "**two monks** (two backline monks against a larger split); **fewer than the split** (any other number below the split's); **mirror** "
+    "(as many defenders as split players); **add one** (one more defender than split players, who comes and stays); **two or more extra**; "
+    "**a collapse** (more defenders than split players who come and go again); **the whole team**.", ""]
+
+
 def family_lines():
     import learning as LR
     both = os.path.isdir(os.path.join(MODEL_DIR, "prices_model"))
@@ -90,8 +112,8 @@ def family_lines():
     if run:
         k, t = run["key"], run["truths"]
         L += [f"Last read: {(run.get('matches') or 0) - (run.get('tests_only') or 0)} counted matches, {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error; "
-              f"{k['classic_pass']} of the situations Denning graded Classic read as he read them ({k['classic_fail']} fail); "
-              f"{t['hold']} known truths hold ({t['fail']} fail, {t['not_clear']} not clear, {t['too_few']} too few to call).", ""]
+              f"{k['classic_pass']} of the moments Denning graded Classic (the ones the engine must read as he did) read as he read them ({k['classic_fail']} fail); "
+              f"{t['hold']} known truths (statements about the game he approved, which the plays must bear out) hold ({t['fail']} fail, {t['not_clear']} not clear, {t['too_few']} too few to call).", ""]
     L += ["One row a test. **Advice** = the call the nearest cases favoured, by how often it was each call. **Matched** = cases where the team's own call was "
           "that call, of the cases where the advice was clear. " + ("The two last columns say" if both else "The last column says") + " how the teams that matched the advice fared against those that did "
           "not, in win points, with the 90% range from drawing whole matches again" + (", on each price." if both else "."), ""]
@@ -119,30 +141,42 @@ def family_lines():
 def execution_lines():
     a = _load(os.path.join(MODEL_DIR, "attempts_cases.json")); p = _load(os.path.join(MODEL_DIR, "pressure_cases.json"))
     L = []
-    if p: L += [f"{p.get('spikes', 0):,} spikes and bursts read in {p.get('matches')} matches ({p.get('spike_killed', 0):.0%} killed), and {p.get('deaths_no_spike', 0):,} deaths with no spike.", ""]
+    if p: L += [f"{p.get('spikes', 0):,} spikes and bursts read in {p.get('matches')} matches ({p.get('spike_killed', 0):.0%} killed), and {p.get('deaths_no_spike', 0):,} deaths with no spike. "
+                "**A time a player was kept in danger** is the enemy holding a player's health at or under a set line for some seconds with damage "
+                "landing on him, outside any spike: the attempts that kill without a spike.", ""]
     if not a or not a.get("parts"): return L + ["The checks of the kinds of missed chance are not here (data/model/attempts_cases.json).", ""]
     L += ["Each row is one kind of missed chance or good play, checked against the result it should go with: \"with\" and \"without\" are the attempts where it "
           "was and was not so (how many, and the share that killed, in percent); the difference is in points of that share, with its 90% range, and is read against like attempts (the same "
           "players in the same matches, where a kind is checked that way), so it is not always the plain gap between the two shares. A kind that "
-          "**passes** goes the way it should on matches drawn again; one that **fails** is told on a death's lines only where Denning ruled it a fault, and "
+          "**passes** goes the way it should on matches drawn again: its 90% range lies wholly on the side it should, **and** it goes the right way "
+          "in at least 9 of the 10 fixed groups of matches (the **Groups** column); a range on the right side with fewer groups right still **fails**, "
+          "and a range wholly on the wrong side **reads backwards**. \"With\" and \"without\" count only the attempts where the kind could arise at "
+          "all (for \"a prot ready and not cast on him\": with, a prot ready and none cast; without, a prot cast on him in time), so the two need not add "
+          "to the section's count; one that **fails** is told on a death's lines only where Denning ruled it a fault, and "
           "waits otherwise (docs/REDESIGN.md, \"What waits\").", "",
           "In the rows, **him** is the player the attack was on, and **his** team the defending one. **Standing** says what kind of thing a row is: "
           "**a fault by his ruling**, a thing Denning has ruled a fault of the defending team (Deep Wound left on him with a removal ready); **a why of "
           "the attack's**, a reason the attack killed or failed that lies with the attackers and blames nobody (Deep Wound carried, meaning the "
           "attacking team brings Deep Wound on its bars and did not land it on him in time); **context: the attack's good play**, a good play of the "
           "attackers kept as context (**a monk of his stopped**: one of his team's backline monks, in reach of him, knocked down, dazed, with his "
-          "heals and prots disabled, or under a hex that stops his next spell, at the spike itself); **the strip that matters**, a removal of his "
-          "protection or heal by the attackers that came at the moment that counts.", ""]
+          "heals and prots disabled, or under a hex that stops his next spell, at the spike itself); **the attack's good play**, the same said of the attackers without \"context\" (pressure on his monks: a prot or heal of theirs "
+          "for him interrupted, a monk knocked down); **the strip that matters**, a removal of his protection or heal by the attackers that came at the "
+          "moment that counts; **damage like any other, no strip**, a damaging removal that took neither a prot nor a heal that matters, counted as "
+          "plain damage (Denning's ruling); **a fault (checked)**, a missed chance of the defenders told as a fault only while this check passes; "
+          "**not a fault**, a missed chance Denning ruled is not asked of them, kept as evidence: **an interrupt ready and the skill went off** is the "
+          "defending team holding an interrupt ready while the attack's skill went off on a burst on a hurt player (a missed interrupt is a fault "
+          "on a spike only, never on a burst).", ""]
     head = None
     for name, v in a["parts"].items():
         sec, _, kind = name.partition(" | ")
         if sec != head:
             head = sec
-            L += ["", "**" + _re.sub(r"^[A-Z][0-9]+[.] ", "", sec) + "**", "", "| Kind | Standing | Should | With | Without | Difference (90% range) | Check |", "|---|---|---|---|---|---|---|"]
+            L += ["", "**" + clean(_re.sub(r"^[A-Z][0-9]+[.] ", "", sec)) + "**", "", "| Kind | Standing | Should | With | Without | Difference (90% range) | Groups | Check |", "|---|---|---|---|---|---|---|---|"]
         w, wo = v.get("with") or [0, 0], v.get("without") or [0, 0]
         rg = v.get("range") or [None, None]
         diff = f"{v['difference']:+.1f} ({rg[0]:+.1f} to {rg[1]:+.1f})" if v.get("difference") is not None and rg[0] is not None else ""
-        L.append(f"| {kind or sec} | {v.get('status', '')} | {v.get('should', '')} | {w[0]:,} ({w[1]:.0f}%) | {wo[0]:,} ({wo[1]:.0f}%) | {diff} | {v.get('verdict', '')} |")
+        gr = v.get("groups_right"); grs = f"{gr[0]} of {gr[1]}" if isinstance(gr, list) and len(gr) == 2 else ""
+        L.append(f"| {clean(kind or sec)} | {clean(v.get('status', ''))} | {v.get('should', '')} | {w[0]:,} ({w[1]:.0f}%) | {wo[0]:,} ({wo[1]:.0f}%) | {diff} | {grs} | {v.get('verdict', '')} |")
     L.append("")
     return L
 
@@ -153,7 +187,8 @@ def deaths_lines():
     s = _load(os.path.join(NODE_DIR, "deaths.json"))
     if not s: return ["(no deaths model yet)", ""]
     v = s["validation"]; g, b = v["glass box"], v["simple baseline"]
-    L = [f"{s['rows']:,} rows (one per living player every 3 s; the quiet ones thinned to one in four and weighted), {s['events']:,} deaths, {s['matches']} matches. Held out by match: AUC {g['auc']} against "
+    L = [f"{s['rows']:,} rows (one per living player every 3 s; the quiet ones thinned to one in four and weighted), {s['events']:,} of them followed by the player's death within 10 s "
+         f"(a death is counted in each of the three or four rows before it, so this is not a count of deaths), {s['matches']} matches. Held out by match: AUC {g['auc']} against "
          f"{b['auc']} for current health and damage taken in the last 3 s alone ({v['verdict']}).", "",
          "Read from the player's own team's side. The win model takes one number from it: enemy minus own expected deaths in the next 10 s. It gives no "
          "advice and names no fault: why a player died, and what would have saved him, is the execution reading's answer, death by death.", "",
@@ -172,7 +207,9 @@ def deaths_lines():
 
 
 # a win model input whose direction is not a cause (the readability test of 2026-11-28: "more of your footmen lost, higher chance" reads as backwards)
-WIN_NOTES = {"monk_energy_diff": " (on the older double high scale, not the 62 pool of the round 5 records)",
+WIN_NOTES = {"pit_pressure_diff_smooth": " (a reaction: more of own team in the enemy pit goes with a lower chance, most likely because a team "
+                                         "that is behind goes there to catch up; it is not a cause)",
+             "monk_energy_diff": " (on the older double high scale, not the 62 pool of the round 5 records)",
              "footmen_lost_diff": " (a reaction, never a price: on its own a footman is worth nothing to who wins, and beside the pit NPCs its price runs "
                                   "backwards; the families' price of a position leaves footmen out)"}
 
@@ -181,12 +218,12 @@ def win_model_lines():
     w = _load(os.path.join(REPO, "data", "model", "wp_model.json"))
     if not w: return ["(no win model yet)", ""]
     v = w["validation"]; so, gb = v.get("strength only", {}).get("all", {}), v.get("glass box", {}).get("all", {})
-    L = [f"{w['rows']:,} rows (one per team per 15 s), {w['matches']} matches, {len(w['variables_in_use'])} variables in use. Held out by whole match: "
+    L = [f"{w['rows']:,} rows (one per team per 15 s), {w['matches']} matches, {len(w['variables_in_use'])} variables in use (the 20 that move the reading most are shown). Held out by whole match: "
          f"log loss {gb.get('log_loss')} against {so.get('log_loss')} for strength alone; accuracy {gb.get('accuracy', 0):.0%} against {so.get('accuracy', 0):.0%}.", "",
          "Importance = the variable's average absolute contribution to the win chance across every row, in log-odds (0.8 is large, 0.1 small); "
          "it says how much the variable moves the reading, not which way. Direction = the sign of its curve from low to high value "
          "(+ means more of it goes with a higher win chance for own team). A direction is what goes with winning, not what wins: a line marked "
-         "\"a reaction\" reads backwards if taken as a cause. A pairing's effect depends on both its variables at once, so it has no single "
+         "\"a reaction\" (where one is) reads backwards if taken as a cause. A pairing's effect depends on both its variables at once, so it has no single "
          "direction and that column is blank.", "",
          "| Variable | Kind | Importance | Direction |", "|---|---|---|---|"]
     import features as F
@@ -337,13 +374,17 @@ def render():
          "wrong in carrying it out) comes from the execution reading: every kill and every death told by its whys. Two models are fitted beside them: the "
          "win model, which says who is winning and by how much, and the deaths model, which it reads as who is winning the fight. Nothing else is fitted.", "",
          "## How to read this page", "",
+         "- **Clear advice**: at a case, each call the team could have made is priced on its nearest cases (at least 30 cases from 15 matches "
+         "for a call to count), and the advice is clear where the best call's worth beats the next best by more than its 90% range (1.645 "
+         "standard errors) and the case is not an unusual spot (its own chance of winning lies inside the middle 90% of its nearest cases'). "
+         "**The second the result is read at** (60, 90 or 180 s on) is how long after the decision the change in the chance of winning is taken.", "",
          "- **better**, **worse**, **no clear difference**: where the advice was clear, the teams whose call matched it did better (the 90% range lies wholly "
          "above 0), worse (wholly below), or neither, on matches the advice never saw. **too few to call**: fewer than 30 cases on either side.", "",
          "- A reading is a reading, not advice, until its own situation's test reads better. A test that reads worse is looked into before anything is built on it.", "",
          "- Every figure is from matches the model or the advice never saw (held out by whole match).", "",
          "## Glossary (the measured terms in game language)", ""]
     L += [f"- **{k}**: {v}" for k, v in GLOSSARY]
-    L += ["", "## The families (the macro answer)", ""] + family_lines()
+    L += ["", "## The families (the macro answer)", ""] + FAMILY_WORDS + family_lines()
     L += ["## Execution (the micro answer)", ""] + execution_lines()
     L += ["## The deaths model: does this player die in the next 10 s?", ""] + deaths_lines()
     L += ["## The win model", ""] + win_model_lines()

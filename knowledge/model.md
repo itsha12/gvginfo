@@ -6,6 +6,8 @@ The engine answers two questions about a match moment. **The macro answer** (wha
 
 ## How to read this page
 
+- **Clear advice**: at a case, each call the team could have made is priced on its nearest cases (at least 30 cases from 15 matches for a call to count), and the advice is clear where the best call's worth beats the next best by more than its 90% range (1.645 standard errors) and the case is not an unusual spot (its own chance of winning lies inside the middle 90% of its nearest cases'). **The second the result is read at** (60, 90 or 180 s on) is how long after the decision the change in the chance of winning is taken.
+
 - **better**, **worse**, **no clear difference**: where the advice was clear, the teams whose call matched it did better (the 90% range lies wholly above 0), worse (wholly below), or neither, on matches the advice never saw. **too few to call**: fewer than 30 cases on either side.
 
 - A reading is a reading, not advice, until its own situation's test reads better. A test that reads worse is looked into before anything is built on it.
@@ -15,30 +17,39 @@ The engine answers two questions about a match moment. **The macro answer** (wha
 ## Glossary (the measured terms in game language)
 
 - **the pit**: the room in each team's base where its Guild Lord stands with his guards (two knights, two archers and the Bodyguard); "pit NPCs" are those guards
+- **footmen**: the NPC soldiers each team has outside its pit, at its gates, with the outer archers; "fall to footmen" is a team falling back to fight beside its own footmen
+- **healers**: a team's backline monks and healing or protection ritualists
+- **Classic**: a moment of a match Denning marked as one the engine must read as he read it; every run checks all of them (the review key)
+- **the known truths**: statements about the game Denning approved ("a team down a player at the main fight loses players faster", and the like) that every run's plays must bear out
+- **AUC, log loss**: how well a model tells what happens from what does not, on matches it never saw. AUC: the chance that a row where it happened is ranked above one where it did not (0.5 is a coin, 1 is perfect). Log loss: how far the chances it gave were from what happened (lower is better)
 - **a play, a case**: a play is one thing a team did that the engine tells from the replay (a flag run, a split, a push, a hold, a numbers advantage), with the job it carried; a case is one decision read from the plays (a scenario, the call the team made, the calls it could have made)
 - **the nearest cases**: the cases of other matches most like this one: the same scenario, then the position (the flag tally, the boost timer, players at the main fight, morale, the strength gap, a hall with a flag run of like length) and the factors each family adds; the advice is what did best among them
 - **win points**: points of the chance of winning the match (0 to 100): a call is priced by the change in that chance from the decision to the second the result is read at
-- **the stand-in**: the price of a position in use (R-904): a small model of a position from seven quantities (strength gap, flag tally, death penalty, morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it
-- **the win model's prices**: the other way of pricing a position: the win model's own chance of winning every 5 s, from a model that never saw the match. Kept in the code and not read at a run (R-904); it is to be read again on a big training batch
-- **flag tally (the families)**: how far a team is ahead in flags, the held stand counting as one flag: about half a flag from 0.35, a flag from 0.8, a flag and a half from 1.3, two flags from 1.7. The families and the cards count in flags
+- **the stand-in**: the price of a position in use (Denning chose one price for now): a small model of a position from seven quantities (strength gap, flag tally, death penalty, morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it
+- **the win model's prices**: the other way of pricing a position: the win model's own chance of winning, read every 5 s (the model is fitted on one row per team every 15 s), from a model that never saw the match. Kept in the code and not read at a run (Denning chose one price for now); it is to be read again on a big training batch
+- **flag tally (the families)**: how far a team is ahead in flags: each team's tally is 1 while it holds the stand, plus the share of its next flag run already done, plus up to half a run more for a following runner already at its spawn; the flag lead is one team's tally less the other's, read in flags: about half a flag from 0.35, a flag from 0.8, a flag and a half from 1.3, two flags from 1.7. The families and the cards count in flags
 - **flag lead in seconds (the win model)**: seconds the team is ahead (+) or behind (-) in the flag exchange: how much sooner than the enemy it could capture next. The win model and the deaths model count in seconds; it is the same position on another scale
 - **morale**: death penalty and boosts, in percent of maximum health, summed over a team's eight players (-60 to +10 each); "own minus enemy" is the gap
 - **stand**: who holds the flag stand: 1 own team, 0 nobody, -1 the enemy
 - **boost clock**: seconds until the stand holder's next morale boost (every 2 minutes held): + when own boost is coming, - when the enemy's is, 0 when nobody holds
 - **time down**: enemy minus own seconds until all dead players are back: positive means the enemy has more time down than own team, so more is good for own team
 - **main**: the team's main group (players within 2,500 units of each other, not splitting or running), as the older readings read it; the round 5 records read the main team instead: the players who are not away (see that section)
-- **players within one spike**: players whose health, after death penalty, an enemy spike build could take in one spike (DP stacking)
 - **team strength gap**: the measured rating gap between the two guilds (fitted rating blended with the lineup who played); 400 points is about 10 to 1 odds
-- **the usual**: the median for that role across every stored fight (damage per second on players), so output is judged against what that role normally does
-- **value (of an enchantment or hex)**: its measured output: recorded damage, healing and prevented damage per second while up, plus the drop in the bearer's output after a strip
-- **health ceiling**: maximum health after death penalty (what a spike has to get through)
 - **a spike, a burst**: a spike is 400 damage or more on one player inside 3 s; a burst on a hurt player is damage inside 3 s that takes most of the health he had as it began
 - **distance**: game units: 1,000 is about the aggro bubble's radius; a spell's cast range is about 1,250; a flag run is 4,000 to 9,000
 - **the 28:00 tiebreak**: a match that reaches 28:00 goes to the team with the lead in aggressiveness on the enemy Lord (gvg.report's record)
 
 ## The families (the macro answer)
 
-Last read: 1007 counted matches, 58,362 plays, 0 stopped with an error; 323 of the situations Denning graded Classic read as he read them (0 fail); 15 known truths hold (0 fail, 0 not clear, 0 too few to call).
+**Words used in the families.**
+
+- **A flag in hand**: a team that has capped and holds its next flag (in its base or at the stand) without running it.
+- **The flag only held at home**: a boost case in which the team's "run" is a player holding its flag in its own base, which denies the other team nothing, while the rest fall back; the second row of each pair leaves these cases out.
+- **Their run, our answer read at 15 s (or 30 s)**: the call is read 15 (or 30) seconds after the other team's runner set off: by then had we sent a runner, started a double run, or sent nobody yet. **Read 15 s (or 30 s) after our cap**: the same, counted from our own cap while their flag is still coming.
+- **Down on numbers from a runner away or players on the way**: fewer players where the two main teams meet, because a runner is away or players are walking back (resurrected or returning from a split).
+- **The answers to a split**, read a set number of seconds after the split is told, by how many of the split stand on the defenders' ground and how many defenders are on it: **nobody coming**; **a defender on his way** (nobody there yet, but one arrives within 20 s); **one defender, a monk** or **one defender, not a monk** (one against a split of one); **one defender** (one against a larger split); **two monks** (two backline monks against a larger split); **fewer than the split** (any other number below the split's); **mirror** (as many defenders as split players); **add one** (one more defender than split players, who comes and stays); **two or more extra**; **a collapse** (more defenders than split players who come and go again); **the whole team**.
+
+Last read: 1007 counted matches, 58,362 plays, 0 stopped with an error; 323 of the moments Denning graded Classic (the ones the engine must read as he did) read as he read them (0 fail); 15 known truths (statements about the game he approved, which the plays must bear out) hold (0 fail, 0 not clear, 0 too few to call).
 
 One row a test. **Advice** = the call the nearest cases favoured, by how often it was each call. **Matched** = cases where the team's own call was that call, of the cases where the advice was clear. The last column says how the teams that matched the advice fared against those that did not, in win points, with the 90% range from drawing whole matches again.
 
@@ -141,52 +152,52 @@ One row a test. **Advice** = the call the nearest cases favoured, by how often i
 
 ## Execution (the micro answer)
 
-31,667 spikes and bursts read in 1007 matches (33% killed), and 6,488 deaths with no spike.
+31,667 spikes and bursts read in 1007 matches (33% killed), and 6,488 deaths with no spike. **A time a player was kept in danger** is the enemy holding a player's health at or under a set line for some seconds with damage landing on him, outside any spike: the attempts that kill without a spike.
 
-Each row is one kind of missed chance or good play, checked against the result it should go with: "with" and "without" are the attempts where it was and was not so (how many, and the share that killed, in percent); the difference is in points of that share, with its 90% range, and is read against like attempts (the same players in the same matches, where a kind is checked that way), so it is not always the plain gap between the two shares. A kind that **passes** goes the way it should on matches drawn again; one that **fails** is told on a death's lines only where Denning ruled it a fault, and waits otherwise (docs/REDESIGN.md, "What waits").
+Each row is one kind of missed chance or good play, checked against the result it should go with: "with" and "without" are the attempts where it was and was not so (how many, and the share that killed, in percent); the difference is in points of that share, with its 90% range, and is read against like attempts (the same players in the same matches, where a kind is checked that way), so it is not always the plain gap between the two shares. A kind that **passes** goes the way it should on matches drawn again: its 90% range lies wholly on the side it should, **and** it goes the right way in at least 9 of the 10 fixed groups of matches (the **Groups** column); a range on the right side with fewer groups right still **fails**, and a range wholly on the wrong side **reads backwards**. "With" and "without" count only the attempts where the kind could arise at all (for "a prot ready and not cast on him": with, a prot ready and none cast; without, a prot cast on him in time), so the two need not add to the section's count; one that **fails** is told on a death's lines only where Denning ruled it a fault, and waits otherwise (docs/REDESIGN.md, "What waits").
 
-In the rows, **him** is the player the attack was on, and **his** team the defending one. **Standing** says what kind of thing a row is: **a fault by his ruling**, a thing Denning has ruled a fault of the defending team (Deep Wound left on him with a removal ready); **a why of the attack's**, a reason the attack killed or failed that lies with the attackers and blames nobody (Deep Wound carried, meaning the attacking team brings Deep Wound on its bars and did not land it on him in time); **context: the attack's good play**, a good play of the attackers kept as context (**a monk of his stopped**: one of his team's backline monks, in reach of him, knocked down, dazed, with his heals and prots disabled, or under a hex that stops his next spell, at the spike itself); **the strip that matters**, a removal of his protection or heal by the attackers that came at the moment that counts.
+In the rows, **him** is the player the attack was on, and **his** team the defending one. **Standing** says what kind of thing a row is: **a fault by his ruling**, a thing Denning has ruled a fault of the defending team (Deep Wound left on him with a removal ready); **a why of the attack's**, a reason the attack killed or failed that lies with the attackers and blames nobody (Deep Wound carried, meaning the attacking team brings Deep Wound on its bars and did not land it on him in time); **context: the attack's good play**, a good play of the attackers kept as context (**a monk of his stopped**: one of his team's backline monks, in reach of him, knocked down, dazed, with his heals and prots disabled, or under a hex that stops his next spell, at the spike itself); **the attack's good play**, the same said of the attackers without "context" (pressure on his monks: a prot or heal of theirs for him interrupted, a monk knocked down); **the strip that matters**, a removal of his protection or heal by the attackers that came at the moment that counts; **damage like any other, no strip**, a damaging removal that took neither a prot nor a heal that matters, counted as plain damage (Denning's ruling); **a fault (checked)**, a missed chance of the defenders told as a fault only while this check passes; **not a fault**, a missed chance Denning ruled is not asked of them, kept as evidence: **an interrupt ready and the skill went off** is the defending team holding an interrupt ready while the attack's skill went off on a burst on a hurt player (a missed interrupt is a fault on a spike only, never on a burst).
 
 
 **On the spikes and bursts**
 
-| Kind | Standing | Should | With | Without | Difference (90% range) | Check |
-|---|---|---|---|---|---|---|
-| a damage-raising stance up on him (R-740) | a fault by his ruling | kill more | 474 (25%) | 555 (20%) | +11.1 (+7.2 to +15.4) | passes |
-| a block up on him, over a third of the spike attacks | a why of the attack's (R-831) | kill less | 3,223 (22%) | 16,373 (33%) | -5.8 (-7.3 to -4.5) | passes |
-| spell immunity up on him, the spike with spells in it | a why of the attack's | kill less | 79 (29%) | 28,762 (32%) | -1.1 (-9.2 to +6.8) | fails |
-| Deep Wound carried and not on him in time (R-751) | a why of the attack's | kill less | 14,774 (31%) | 12,027 (34%) | -5.2 (-6.2 to -4.2) | passes |
-| Deep Wound left on him, a removal ready (R-725) | a fault by his ruling | kill more | 2,858 (54%) | 12,672 (29%) | +27.1 (+25.3 to +28.9) | passes |
-| Shadow Shroud on him at the spike | context: the attack's good play | kill more | 688 (46%) | 30,964 (33%) | +9.7 (+6.1 to +13.6) | passes |
-| a monk of his stopped at the spike | context: the attack's good play | kill more | 3,906 (31%) | 27,746 (33%) | +6.0 (+4.7 to +7.3) | passes |
-| Shadow Shroud, against the same team's other spikes | the attack's good play (R-849) | kill more | 688 (46%) | 1,346 (36%) | +14.9 (+11.2 to +18.8) | passes |
-| a spike: a prot stripped before the first big hit | the strip that matters (R-835) | kill more | 520 (41%) | 411 (27%) | +10.3 (+5.2 to +15.2) | fails |
-| a burst: a prot or heal stripped before it | the strip that matters (R-835) | kill more | 810 (27%) | 1,006 (20%) | +2.7 (+0.2 to +5.6) | fails |
-| a spike: a strip took a prot or heal that landed during it | the strip that matters (R-835) | kill more | 2,331 (20%) | 4,319 (14%) | +8.2 (+6.2 to +10.1) | passes |
-| a spike:   ... the strip dealing damage (Shatter) | the strip that matters (R-835) | kill more | 2,060 (19%) | 4,319 (14%) | +7.5 (+5.6 to +9.5) | passes |
-| a spike:   ... the strip dealing none | the strip that matters (R-839) | kill more | 271 (26%) | 4,319 (14%) | +13.2 (+8.6 to +17.5) | passes |
-| a spike: a damaging strip during it that took neither | damage like any other, no strip (R-840) | kill more | 562 (35%) | 5,846 (38%) | -1.2 (-4.4 to +2.0) | fails |
-| a burst: a strip took a prot or heal that landed during it | the strip that matters (R-835) | kill more | 3,595 (14%) | 9,185 (12%) | +4.6 (+3.6 to +5.9) | passes |
-| a prot or heal of his monks' for him interrupted | the attack's good play (R-836) | kill more | 2,325 (35%) | 20,775 (21%) | +10.2 (+8.6 to +11.8) | passes |
-| one of his monks knocked down at the spike | the attack's good play (R-836) | kill more | 1,103 (34%) | 30,549 (33%) | +9.3 (+7.2 to +11.8) | passes |
+| Kind | Standing | Should | With | Without | Difference (90% range) | Groups | Check |
+|---|---|---|---|---|---|---|---|
+| a damage-raising stance up on him | a fault by his ruling | kill more | 474 (25%) | 555 (20%) | +11.1 (+7.2 to +15.4) | 10 of 10 | passes |
+| a block up on him, over a third of the spike attacks | a why of the attack's | kill less | 3,223 (22%) | 16,373 (33%) | -5.8 (-7.3 to -4.5) | 10 of 10 | passes |
+| spell immunity up on him, the spike with spells in it | a why of the attack's | kill less | 79 (29%) | 28,762 (32%) | -1.1 (-9.2 to +6.8) | 4 of 10 | fails |
+| Deep Wound carried and not on him in time | a why of the attack's | kill less | 14,774 (31%) | 12,027 (34%) | -5.2 (-6.2 to -4.2) | 10 of 10 | passes |
+| Deep Wound left on him, a removal ready | a fault by his ruling | kill more | 2,858 (54%) | 12,672 (29%) | +27.1 (+25.3 to +28.9) | 10 of 10 | passes |
+| Shadow Shroud on him at the spike | context: the attack's good play | kill more | 688 (46%) | 30,964 (33%) | +9.7 (+6.1 to +13.6) | 10 of 10 | passes |
+| a monk of his stopped at the spike | context: the attack's good play | kill more | 3,906 (31%) | 27,746 (33%) | +6.0 (+4.7 to +7.3) | 10 of 10 | passes |
+| Shadow Shroud, against the same team's other spikes | the attack's good play | kill more | 688 (46%) | 1,346 (36%) | +14.9 (+11.2 to +18.8) | 10 of 10 | passes |
+| a spike: a prot stripped before the first big hit | the strip that matters | kill more | 520 (41%) | 411 (27%) | +10.3 (+5.2 to +15.2) | 7 of 10 | fails |
+| a burst: a prot or heal stripped before it | the strip that matters | kill more | 810 (27%) | 1,006 (20%) | +2.7 (+0.2 to +5.6) | 7 of 10 | fails |
+| a spike: a strip took a prot or heal that landed during it | the strip that matters | kill more | 2,331 (20%) | 4,319 (14%) | +8.2 (+6.2 to +10.1) | 9 of 10 | passes |
+| a spike:   ... the strip dealing damage (Shatter) | the strip that matters | kill more | 2,060 (19%) | 4,319 (14%) | +7.5 (+5.6 to +9.5) | 9 of 10 | passes |
+| a spike:   ... the strip dealing none | the strip that matters | kill more | 271 (26%) | 4,319 (14%) | +13.2 (+8.6 to +17.5) | 10 of 10 | passes |
+| a spike: a damaging strip during it that took neither | damage like any other, no strip | kill more | 562 (35%) | 5,846 (38%) | -1.2 (-4.4 to +2.0) | 2 of 10 | fails |
+| a burst: a strip took a prot or heal that landed during it | the strip that matters | kill more | 3,595 (14%) | 9,185 (12%) | +4.6 (+3.6 to +5.9) | 10 of 10 | passes |
+| a prot or heal of his monks' for him interrupted | the attack's good play | kill more | 2,325 (35%) | 20,775 (21%) | +10.2 (+8.6 to +11.8) | 10 of 10 | passes |
+| one of his monks knocked down at the spike | the attack's good play | kill more | 1,103 (34%) | 30,549 (33%) | +9.3 (+7.2 to +11.8) | 10 of 10 | passes |
 
 **The interrupt on a burst on a hurt player**
 
-| Kind | Standing | Should | With | Without | Difference (90% range) | Check |
-|---|---|---|---|---|---|---|
-| an interrupt ready and the skill went off | not a fault (R-805) | kill more | 7,564 (26%) | 389 (26%) | +4.7 (+1.2 to +8.2) | fails |
+| Kind | Standing | Should | With | Without | Difference (90% range) | Groups | Check |
+|---|---|---|---|---|---|---|---|
+| an interrupt ready and the skill went off | not a fault | kill more | 7,564 (26%) | 389 (26%) | +4.7 (+1.2 to +8.2) | 8 of 10 | fails |
 
 **On the 16,817 times a player was kept in danger**
 
-| Kind | Standing | Should | With | Without | Difference (90% range) | Check |
-|---|---|---|---|---|---|---|
-| a prot ready and not cast on him | a fault (checked) | kill more | 5,322 (36%) | 5,946 (13%) | +19.6 (+18.0 to +21.1) | passes |
-| a heal ready and not cast on him | a fault (checked) | kill more | 3,190 (43%) | 4,672 (11%) | +30.4 (+28.6 to +32.1) | passes |
-| Deep Wound left on him, a removal ready (R-725) | a fault by his ruling | kill more | 1,436 (49%) | 5,154 (32%) | +17.9 (+15.3 to +20.3) | passes |
+| Kind | Standing | Should | With | Without | Difference (90% range) | Groups | Check |
+|---|---|---|---|---|---|---|---|
+| a prot ready and not cast on him | a fault (checked) | kill more | 5,322 (36%) | 5,946 (13%) | +19.6 (+18.0 to +21.1) | 10 of 10 | passes |
+| a heal ready and not cast on him | a fault (checked) | kill more | 3,190 (43%) | 4,672 (11%) | +30.4 (+28.6 to +32.1) | 10 of 10 | passes |
+| Deep Wound left on him, a removal ready | a fault by his ruling | kill more | 1,436 (49%) | 5,154 (32%) | +17.9 (+15.3 to +20.3) | 10 of 10 | passes |
 
 ## The deaths model: does this player die in the next 10 s?
 
-2,117,884 rows (one per living player every 3 s; the quiet ones thinned to one in four and weighted), 64,266 deaths, 1007 matches. Held out by match: AUC 0.927 against 0.788 for current health and damage taken in the last 3 s alone (adds to the simple baseline).
+2,117,884 rows (one per living player every 3 s; the quiet ones thinned to one in four and weighted), 64,266 of them followed by the player's death within 10 s (a death is counted in each of the three or four rows before it, so this is not a count of deaths), 1007 matches. Held out by match: AUC 0.927 against 0.788 for current health and damage taken in the last 3 s alone (adds to the simple baseline).
 
 Read from the player's own team's side. The win model takes one number from it: enemy minus own expected deaths in the next 10 s. It gives no advice and names no fault: why a player died, and what would have saved him, is the execution reading's answer, death by death.
 
@@ -211,13 +222,13 @@ Reading: the curve in points of the chance of dying for an otherwise even case, 
 
 ## The win model
 
-111,372 rows (one per team per 15 s), 1005 matches, 50 variables in use. Held out by whole match: log loss 0.347 against 0.483 for strength alone; accuracy 85% against 77%.
+111,372 rows (one per team per 15 s), 1005 matches, 50 variables in use (the 20 that move the reading most are shown). Held out by whole match: log loss 0.347 against 0.483 for strength alone; accuracy 85% against 77%.
 
-Importance = the variable's average absolute contribution to the win chance across every row, in log-odds (0.8 is large, 0.1 small); it says how much the variable moves the reading, not which way. Direction = the sign of its curve from low to high value (+ means more of it goes with a higher win chance for own team). A direction is what goes with winning, not what wins: a line marked "a reaction" reads backwards if taken as a cause. A pairing's effect depends on both its variables at once, so it has no single direction and that column is blank.
+Importance = the variable's average absolute contribution to the win chance across every row, in log-odds (0.8 is large, 0.1 small); it says how much the variable moves the reading, not which way. Direction = the sign of its curve from low to high value (+ means more of it goes with a higher win chance for own team). A direction is what goes with winning, not what wins: a line marked "a reaction" (where one is) reads backwards if taken as a cause. A pairing's effect depends on both its variables at once, so it has no single direction and that column is blank.
 
 | Variable | Kind | Importance | Direction |
 |---|---|---|---|
-| own minus enemy strength (blend of the guild fitted rating and the lineup of players who played, strength.py blend; rating points from results before this match; 400 = 10 to 1 odds); the model's baseline TOGETHER WITH match clock in minutes | pairing (two variables together) | 0.466 |  |
+| own minus enemy strength (blend of the guild fitted rating and the lineup of players who played; rating points from results before this match; 400 = 10 to 1 odds); the model's baseline TOGETHER WITH match clock in minutes | pairing (two variables together) | 0.466 |  |
 | own minus enemy: the most death penalty on any one player (negative = the own team's worst player carries more) | state | 0.431 | + |
 | own minus enemy morale as it will stand once a boost that cannot be stopped has landed (the holder's morale with the boost's gain in it wherever the other team's flag cannot reach the stand before the boost; otherwise morale as it is) | state | 0.377 | + |
 | own minus enemy pit knights alive | state | 0.307 | + |
@@ -227,16 +238,16 @@ Importance = the variable's average absolute contribution to the win chance acro
 | own minus enemy pit archers alive | state | 0.140 | + |
 | own minus enemy mean health of the living players, in percent of their maximum; blank where a team has nobody alive | state | 0.137 | + |
 | who holds the flag stand: 1 own, 0 nobody, -1 enemy | state | 0.121 | + |
-| own minus enemy aggressiveness as gvg.report scores it (R-634: what decides 28:00); blank where Lord damage was not seen | state | 0.116 | + |
+| own minus enemy aggressiveness as gvg.report scores it (what decides 28:00); blank where Lord damage was not seen | state | 0.116 | + |
 | own minus enemy death penalty on the backline monks, summed (negative = more on the own monks) | state | 0.112 | + |
-| own players in the enemy pit minus enemy players in the own pit, smoothed: the middle of its last three readings | state | 0.110 | - |
+| own players in the enemy pit minus enemy players in the own pit, smoothed: the middle of its last three readings (a reaction: more of own team in the enemy pit goes with a lower chance, most likely because a team that is behind goes there to catch up; it is not a cause) | state | 0.110 | - |
 | whose half the main fight is on: +1 the enemy's, -1 the own, 0 no main fight (the main groups 2,500+ apart) | state | 0.110 | + |
 | enemy minus own seconds until all dead players are back (+ = the enemy has more time down) | state | 0.105 | + |
-| own minus enemy mean energy of the living backline monks (energy.py's scale: what each would have on his double high set); blank where the match has no energy or a team has no monk alive (on the older double high scale, not the 62 pool of the round 5 records) | state | 0.105 | + |
-| own minus enemy Lord's health as a share, gvg.report's estimate (R-635); blank where the damage was not seen TOGETHER WITH own minus enemy morale as it will stand once a boost that cannot be stopped has landed (the holder's morale with the boost's gain in it wherever the other team's flag cannot reach the stand before the boost; otherwise morale as it is) | pairing (two variables together) | 0.095 |  |
-| own minus enemy aggressiveness as gvg.report scores it (R-634: what decides 28:00); blank where Lord damage was not seen TOGETHER WITH own minus enemy morale as it will stand once a boost that cannot be stopped has landed (the holder's morale with the boost's gain in it wherever the other team's flag cannot reach the stand before the boost; otherwise morale as it is) | pairing (two variables together) | 0.094 |  |
+| own minus enemy mean energy of the living backline monks ('s scale: what each would have on his double high set); blank where the match has no energy or a team has no monk alive (on the older double high scale, not the 62 pool of the round 5 records) | state | 0.105 | + |
+| own minus enemy Lord's health as a share, gvg.report's estimate; blank where the damage was not seen TOGETHER WITH own minus enemy morale as it will stand once a boost that cannot be stopped has landed (the holder's morale with the boost's gain in it wherever the other team's flag cannot reach the stand before the boost; otherwise morale as it is) | pairing (two variables together) | 0.095 |  |
+| own minus enemy aggressiveness as gvg.report scores it (what decides 28:00); blank where Lord damage was not seen TOGETHER WITH own minus enemy morale as it will stand once a boost that cannot be stopped has landed (the holder's morale with the boost's gain in it wherever the other team's flag cannot reach the stand before the boost; otherwise morale as it is) | pairing (two variables together) | 0.094 |  |
 | the guard of the Lord of the team ahead on Lord damage: 1 + its knights and Bodyguard alive, + where the own team is ahead, - where the enemy is, 0 where neither leads TOGETHER WITH own minus enemy morale as it will stand once a boost that cannot be stopped has landed (the holder's morale with the boost's gain in it wherever the other team's flag cannot reach the stand before the boost; otherwise morale as it is) | pairing (two variables together) | 0.093 |  |
-| own minus enemy Lord health as a share of its max (rebuilt from damage, healing and measured regeneration, lord.py); blank if unobserved | state | 0.084 | + |
+| own minus enemy Lord health as a share of its max (rebuilt from damage, healing and measured regeneration); blank if unobserved | state | 0.084 | + |
 
 ## Stored for the next readings: the kill to make and each decision (round 5)
 
