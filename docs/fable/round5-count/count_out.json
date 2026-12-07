@@ -1,0 +1,3265 @@
+{
+ "0ab1d6cd-09aa-503b-ad34-cdfc570a52b0": {
+  "tag": [
+   "cope",
+   "hold"
+  ],
+  "over": 1421,
+  "c": {
+   "fight_s": 1264,
+   "player_s": 18778,
+   "diam>2600": 430,
+   "diam>3200": 294,
+   "detached_s": 488,
+   "detached_player_s": 3100,
+   "detached_monk_s": 350,
+   "detached2_s": 372,
+   "job_differs_reach": 296,
+   "job_held_s": 1244,
+   "job_held_and_differs": 292,
+   "diam>4000": 182,
+   "diam>5000": 152,
+   "two_fights": 2,
+   "job_differs_bubble": 6
+  },
+  "plays": {
+   "1|n": 27,
+   "1|wide": 18,
+   "1|job": 18,
+   "1|det": 18,
+   "3|n": 20,
+   "3|wide": 16,
+   "3|det": 18,
+   "3|job": 12,
+   "3|two": 2
+  },
+  "s": 36
+ },
+ "26ba6a2d-768d-504d-ace8-19241884f21c": {
+  "tag": [
+   "Crew",
+   "hdm"
+  ],
+  "over": 574,
+  "c": {
+   "fight_s": 600,
+   "player_s": 8572,
+   "diam>2600": 128,
+   "diam>3200": 42,
+   "diam>4000": 8,
+   "detached_s": 86,
+   "detached_player_s": 146,
+   "detached_monk_s": 24,
+   "detached2_s": 20,
+   "job_differs_reach": 60,
+   "job_held_s": 550,
+   "job_held_and_differs": 60,
+   "job_differs_bubble": 4
+  },
+  "plays": {
+   "3|n": 12,
+   "3|wide": 6,
+   "3|job": 8,
+   "3|det": 10,
+   "1|n": 11,
+   "1|wide": 5,
+   "1|job": 8,
+   "1|det": 8,
+   "2|n": 2,
+   "2|job": 1,
+   "2|det": 1
+  },
+  "s": 11
+ },
+ "2bd43b13-b0d7-5fe4-ab0c-32897209152f": {
+  "tag": [
+   "hdm",
+   "One"
+  ],
+  "over": 1534,
+  "c": {
+   "fight_s": 1468,
+   "player_s": 21000,
+   "diam>2600": 526,
+   "diam>3200": 378,
+   "detached_s": 580,
+   "detached_player_s": 3952,
+   "detached_monk_s": 430,
+   "detached2_s": 454,
+   "job_differs_reach": 416,
+   "job_held_s": 1402,
+   "job_held_and_differs": 406,
+   "diam>4000": 306,
+   "diam>5000": 234,
+   "job_differs_bubble": 4,
+   "two_fights": 2
+  },
+  "plays": {
+   "3|n": 20,
+   "3|job": 12,
+   "3|det": 16,
+   "1|n": 26,
+   "1|wide": 14,
+   "1|job": 13,
+   "1|det": 15,
+   "3|wide": 12,
+   "2|n": 2,
+   "2|wide": 1,
+   "2|job": 1,
+   "2|det": 1
+  },
+  "s": 19
+ },
+ "427c825b-7e7f-54f4-aba9-7de41c9fcbaf": {
+  "tag": [
+   "cope",
+   "Team"
+  ],
+  "over": 877,
+  "c": {
+   "fight_s": 722,
+   "player_s": 10940,
+   "diam>2600": 368,
+   "diam>3200": 262,
+   "diam>4000": 212,
+   "detached_s": 384,
+   "detached_player_s": 3338,
+   "detached_monk_s": 280,
+   "detached2_s": 312,
+   "job_held_s": 718,
+   "job_differs_reach": 262,
+   "job_held_and_differs": 262,
+   "diam>5000": 174,
+   "two_fights": 8,
+   "job_differs_bubble": 8
+  },
+  "plays": {
+   "3|n": 14,
+   "1|n": 15,
+   "2|n": 6,
+   "2|wide": 6,
+   "2|job": 6,
+   "2|det": 6,
+   "1|job": 11,
+   "1|det": 11,
+   "1|wide": 8,
+   "3|wide": 4,
+   "3|job": 6,
+   "3|det": 6,
+   "3|two": 2,
+   "1|two": 2
+  },
+  "s": 14
+ },
+ "51683de9-4096-5833-ad4a-56a69c4759e4": {
+  "tag": [
+   "Men",
+   "Crew"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 1398,
+   "player_s": 19262,
+   "diam>2600": 832,
+   "diam>3200": 682,
+   "detached_s": 914,
+   "detached_player_s": 7754,
+   "detached_monk_s": 808,
+   "detached2_s": 798,
+   "job_differs_reach": 596,
+   "job_held_s": 1396,
+   "job_held_and_differs": 596,
+   "diam>4000": 530,
+   "diam>5000": 350,
+   "two_fights": 18,
+   "job_differs_bubble": 16
+  },
+  "plays": {
+   "1|n": 27,
+   "1|det": 18,
+   "3|n": 18,
+   "3|det": 18,
+   "1|wide": 15,
+   "1|job": 15,
+   "3|wide": 12,
+   "3|job": 14,
+   "2|n": 9,
+   "2|wide": 5,
+   "2|job": 5,
+   "2|det": 5,
+   "2|two": 1,
+   "3|two": 2
+  },
+  "s": 30
+ },
+ "62c3fad6-2ebb-5a65-ae51-186c08822dc4": {
+  "tag": [
+   "xxx",
+   "NwAy"
+  ],
+  "over": 1282,
+  "c": {
+   "fight_s": 2004,
+   "player_s": 17446,
+   "diam>2600": 656,
+   "diam>3200": 386,
+   "diam>4000": 186,
+   "diam>5000": 86,
+   "detached_s": 774,
+   "detached_player_s": 1958,
+   "detached_monk_s": 526,
+   "detached2_s": 460,
+   "job_differs_reach": 490,
+   "job_held_s": 1256,
+   "job_held_and_differs": 384,
+   "job_differs_bubble": 104,
+   "two_fights": 40
+  },
+  "plays": {
+   "2|n": 12,
+   "2|wide": 9,
+   "2|job": 10,
+   "2|det": 10,
+   "1|n": 29,
+   "1|wide": 21,
+   "1|det": 26,
+   "3|n": 22,
+   "3|job": 22,
+   "3|det": 22,
+   "1|job": 22,
+   "3|wide": 18,
+   "2|two": 2,
+   "1|two": 1,
+   "3|two": 4
+  },
+  "s": 22
+ },
+ "862d6629-38f3-5359-a885-0285354ce534": {
+  "tag": [
+   "NwAy",
+   "Men"
+  ],
+  "over": 1654,
+  "c": {
+   "fight_s": 2164,
+   "player_s": 24058,
+   "diam>2600": 708,
+   "diam>3200": 430,
+   "diam>4000": 192,
+   "detached_s": 632,
+   "detached_player_s": 1868,
+   "detached_monk_s": 416,
+   "detached2_s": 360,
+   "job_held_s": 1682,
+   "job_differs_reach": 444,
+   "job_held_and_differs": 388,
+   "job_differs_bubble": 130,
+   "diam>5000": 84,
+   "two_fights": 36
+  },
+  "plays": {
+   "3|n": 40,
+   "3|wide": 30,
+   "3|job": 34,
+   "3|det": 36,
+   "1|n": 34,
+   "1|wide": 20,
+   "1|job": 26,
+   "1|det": 27,
+   "2|n": 15,
+   "2|wide": 12,
+   "2|job": 10,
+   "2|det": 12,
+   "2|two": 4,
+   "1|two": 4,
+   "3|two": 8
+  },
+  "s": 39
+ },
+ "a921418b-c4d1-5872-aca9-18f9ad99bf40": {
+  "tag": [
+   "OG",
+   "Dz"
+  ],
+  "over": 523,
+  "c": {
+   "fight_s": 512,
+   "player_s": 7868,
+   "diam>2600": 154,
+   "diam>3200": 108,
+   "detached_s": 94,
+   "detached_player_s": 358,
+   "detached_monk_s": 38,
+   "detached2_s": 58,
+   "job_differs_reach": 26,
+   "job_held_s": 508,
+   "job_held_and_differs": 26,
+   "diam>4000": 54,
+   "diam>5000": 4,
+   "two_fights": 44,
+   "job_differs_bubble": 68
+  },
+  "plays": {
+   "3|n": 8,
+   "1|n": 5,
+   "1|two": 3,
+   "1|wide": 3,
+   "1|det": 3,
+   "3|two": 2,
+   "3|wide": 2
+  },
+  "s": 17
+ },
+ "bdaa145f-1471-57b3-ab2f-a04f090b7abb": {
+  "tag": [
+   "TFS",
+   "\uc637\uc637\uc637\uc637"
+  ],
+  "over": 748,
+  "c": {
+   "fight_s": 774,
+   "player_s": 6564,
+   "diam>2600": 266,
+   "diam>3200": 146,
+   "diam>4000": 62,
+   "detached_s": 438,
+   "detached_player_s": 1726,
+   "detached_monk_s": 290,
+   "detached2_s": 294,
+   "job_differs_reach": 240,
+   "job_held_s": 692,
+   "job_held_and_differs": 236,
+   "diam>5000": 14
+  },
+  "plays": {
+   "3|n": 14,
+   "3|wide": 12,
+   "3|job": 12,
+   "3|det": 14,
+   "2|n": 9,
+   "2|wide": 6,
+   "2|det": 9,
+   "2|job": 7,
+   "1|n": 29,
+   "1|wide": 25,
+   "1|job": 25,
+   "1|det": 27
+  },
+  "s": 30
+ },
+ "d06ef3c7-521d-5de4-a453-5fdb82c7c467": {
+  "tag": [
+   "RACK",
+   "hdm"
+  ],
+  "over": 484,
+  "c": {
+   "fight_s": 884,
+   "player_s": 6474,
+   "diam>2600": 112,
+   "diam>3200": 58,
+   "diam>4000": 24,
+   "detached_s": 252,
+   "detached_player_s": 592,
+   "detached_monk_s": 178,
+   "detached2_s": 120,
+   "job_differs_reach": 156,
+   "job_held_s": 464,
+   "job_held_and_differs": 84,
+   "diam>5000": 6,
+   "job_differs_bubble": 4
+  },
+  "plays": {
+   "2|n": 5,
+   "3|n": 6,
+   "3|wide": 2,
+   "3|job": 2,
+   "3|det": 4,
+   "1|n": 4,
+   "1|job": 3,
+   "1|det": 3,
+   "2|job": 2,
+   "2|det": 3,
+   "2|wide": 2,
+   "1|wide": 1
+  },
+  "s": 14
+ },
+ "f34cb3a9-98c7-53d0-a980-60aa7dd5bc8d": {
+  "tag": [
+   "True",
+   "One"
+  ],
+  "over": 934,
+  "c": {
+   "fight_s": 1236,
+   "player_s": 12652,
+   "diam>2600": 410,
+   "diam>3200": 256,
+   "detached_s": 490,
+   "detached_player_s": 1208,
+   "detached_monk_s": 124,
+   "detached2_s": 286,
+   "job_differs_reach": 252,
+   "job_held_s": 714,
+   "job_held_and_differs": 236,
+   "job_differs_bubble": 22,
+   "diam>4000": 126,
+   "diam>5000": 46,
+   "two_fights": 8
+  },
+  "plays": {
+   "3|n": 28,
+   "3|wide": 24,
+   "3|job": 24,
+   "3|det": 26,
+   "2|n": 12,
+   "2|job": 7,
+   "2|det": 9,
+   "1|n": 26,
+   "1|wide": 17,
+   "1|job": 20,
+   "1|det": 22,
+   "2|wide": 5,
+   "1|two": 2,
+   "3|two": 2
+  },
+  "s": 23
+ },
+ "ad75813a-2393-56f4-aee1-975ff4c85196": {
+  "tag": [
+   "Men",
+   "hook"
+  ],
+  "over": 578,
+  "c": {
+   "fight_s": 798,
+   "player_s": 7802,
+   "diam>2600": 318,
+   "diam>3200": 206,
+   "diam>4000": 96,
+   "detached_s": 312,
+   "detached_player_s": 776,
+   "detached_monk_s": 174,
+   "detached2_s": 172,
+   "job_differs_reach": 218,
+   "job_held_s": 558,
+   "job_held_and_differs": 168,
+   "diam>5000": 30,
+   "job_differs_bubble": 4
+  },
+  "plays": {
+   "3|n": 12,
+   "3|wide": 12,
+   "3|job": 12,
+   "3|det": 12,
+   "1|n": 14,
+   "2|n": 8,
+   "2|wide": 7,
+   "2|job": 7,
+   "2|det": 7,
+   "1|wide": 6,
+   "1|job": 10,
+   "1|det": 10
+  },
+  "s": 25
+ },
+ "cd870ad3-52e8-5de9-a73a-897015fab0dc": {
+  "tag": [
+   "Crew",
+   "cope"
+  ],
+  "over": 1524,
+  "c": {
+   "fight_s": 2076,
+   "player_s": 20900,
+   "diam>2600": 578,
+   "diam>3200": 328,
+   "diam>4000": 158,
+   "detached_s": 584,
+   "detached_player_s": 1128,
+   "detached_monk_s": 300,
+   "detached2_s": 286,
+   "job_differs_reach": 356,
+   "job_held_s": 1264,
+   "job_held_and_differs": 320,
+   "diam>5000": 60,
+   "job_differs_bubble": 64,
+   "two_fights": 16
+  },
+  "plays": {
+   "3|n": 32,
+   "3|wide": 24,
+   "3|job": 20,
+   "3|det": 28,
+   "1|n": 40,
+   "1|wide": 29,
+   "1|job": 23,
+   "1|det": 30,
+   "2|n": 21,
+   "2|wide": 14,
+   "2|job": 11,
+   "2|det": 18,
+   "3|two": 2,
+   "2|two": 2
+  },
+  "s": 29
+ },
+ "617aa3df-f264-553b-afe2-b9f5cb7068c2": {
+  "tag": [
+   "Apes",
+   "BcS"
+  ],
+  "over": 1615,
+  "c": {
+   "fight_s": 2730,
+   "player_s": 20816,
+   "diam>2600": 776,
+   "diam>3200": 478,
+   "diam>4000": 246,
+   "detached_s": 1216,
+   "detached_player_s": 2972,
+   "detached_monk_s": 676,
+   "detached2_s": 650,
+   "job_differs_reach": 746,
+   "job_held_s": 1692,
+   "job_held_and_differs": 616,
+   "diam>5000": 122,
+   "job_differs_bubble": 36,
+   "two_fights": 22
+  },
+  "plays": {
+   "3|n": 22,
+   "3|wide": 18,
+   "3|job": 16,
+   "3|det": 18,
+   "2|n": 19,
+   "2|wide": 13,
+   "2|job": 15,
+   "2|det": 19,
+   "1|n": 35,
+   "1|wide": 26,
+   "1|job": 28,
+   "1|det": 33,
+   "3|two": 4,
+   "1|two": 3
+  },
+  "s": 32
+ },
+ "0f1fd794-46cd-5fb1-a661-a7ec5f1cbadd": {
+  "tag": [
+   "hdm",
+   "Men"
+  ],
+  "over": 1682,
+  "c": {
+   "fight_s": 2110,
+   "player_s": 25630,
+   "diam>2600": 926,
+   "diam>3200": 614,
+   "diam>4000": 302,
+   "detached_s": 292,
+   "detached_player_s": 418,
+   "detached_monk_s": 60,
+   "detached2_s": 62,
+   "job_differs_reach": 218,
+   "job_held_s": 1686,
+   "job_held_and_differs": 218,
+   "job_differs_bubble": 374,
+   "two_fights": 124,
+   "diam>5000": 80
+  },
+  "plays": {
+   "3|n": 36,
+   "3|wide": 26,
+   "3|job": 20,
+   "3|det": 26,
+   "1|n": 46,
+   "1|wide": 39,
+   "2|n": 16,
+   "2|two": 10,
+   "2|wide": 14,
+   "2|job": 9,
+   "2|det": 12,
+   "1|two": 11,
+   "1|job": 27,
+   "1|det": 28,
+   "3|two": 8
+  },
+  "s": 59
+ },
+ "26fe2851-0355-5e98-a698-eed9daf582a9": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "Men"
+  ],
+  "over": 952,
+  "c": {
+   "fight_s": 1064,
+   "player_s": 14096,
+   "diam>2600": 266,
+   "detached_s": 276,
+   "detached_player_s": 900,
+   "detached_monk_s": 124,
+   "detached2_s": 150,
+   "job_differs_reach": 206,
+   "job_held_s": 956,
+   "job_held_and_differs": 200,
+   "diam>3200": 218,
+   "diam>4000": 156,
+   "diam>5000": 118,
+   "job_differs_bubble": 44,
+   "two_fights": 30
+  },
+  "plays": {
+   "3|n": 20,
+   "3|job": 10,
+   "3|det": 12,
+   "2|n": 4,
+   "2|wide": 4,
+   "2|job": 3,
+   "2|det": 4,
+   "1|n": 17,
+   "1|wide": 10,
+   "1|job": 10,
+   "1|det": 11,
+   "3|wide": 10,
+   "2|two": 1,
+   "3|two": 2
+  },
+  "s": 22
+ },
+ "2c764dac-d2cb-50e3-a072-6b5b3bb9b633": {
+  "tag": [
+   "Team",
+   "BcS"
+  ],
+  "over": 1240,
+  "c": {
+   "fight_s": 1414,
+   "player_s": 12244,
+   "diam>2600": 724,
+   "diam>3200": 466,
+   "diam>4000": 244,
+   "detached_s": 910,
+   "detached_player_s": 3428,
+   "detached_monk_s": 668,
+   "detached2_s": 674,
+   "job_differs_reach": 630,
+   "job_held_s": 1324,
+   "job_held_and_differs": 614,
+   "diam>5000": 78,
+   "two_fights": 10,
+   "job_differs_bubble": 26
+  },
+  "plays": {
+   "2|n": 19,
+   "2|wide": 13,
+   "2|job": 13,
+   "2|det": 13,
+   "3|n": 28,
+   "3|wide": 26,
+   "3|job": 24,
+   "3|det": 24,
+   "1|n": 26,
+   "1|wide": 22,
+   "1|job": 23,
+   "1|det": 24,
+   "1|two": 3,
+   "3|two": 2
+  },
+  "s": 25
+ },
+ "453bd7a0-ec5b-5e03-a6a2-023431c7deaa": {
+  "tag": [
+   "Men",
+   "OG"
+  ],
+  "over": 232,
+  "c": {
+   "fight_s": 434,
+   "player_s": 2926,
+   "diam>2600": 138,
+   "diam>3200": 84,
+   "diam>4000": 54,
+   "diam>5000": 36,
+   "detached_s": 158,
+   "detached_player_s": 372,
+   "detached_monk_s": 96,
+   "detached2_s": 82,
+   "job_differs_reach": 96,
+   "job_held_s": 278,
+   "job_held_and_differs": 68,
+   "job_differs_bubble": 36,
+   "two_fights": 22
+  },
+  "plays": {
+   "3|n": 8,
+   "3|wide": 6,
+   "3|job": 8,
+   "3|det": 8,
+   "2|n": 2,
+   "2|wide": 1,
+   "2|job": 1,
+   "2|det": 1,
+   "1|n": 7,
+   "1|wide": 6,
+   "1|job": 7,
+   "1|det": 7,
+   "1|two": 3,
+   "3|two": 2
+  },
+  "s": 8
+ },
+ "53175808-daeb-5e11-a57e-f5b96124d398": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "hdm"
+  ],
+  "over": 817,
+  "c": {
+   "fight_s": 706,
+   "player_s": 10358,
+   "diam>2600": 196,
+   "diam>3200": 148,
+   "diam>4000": 132,
+   "diam>5000": 130,
+   "detached_s": 208,
+   "detached_player_s": 1550,
+   "detached_monk_s": 150,
+   "detached2_s": 162,
+   "job_differs_reach": 128,
+   "job_held_s": 706,
+   "job_held_and_differs": 128,
+   "two_fights": 16,
+   "job_differs_bubble": 16
+  },
+  "plays": {
+   "3|n": 16,
+   "3|wide": 6,
+   "3|det": 8,
+   "1|n": 14,
+   "1|wide": 4,
+   "1|job": 6,
+   "1|det": 7,
+   "3|job": 4
+  },
+  "s": 15
+ },
+ "75312515-a408-5381-a999-7ec2432a66f8": {
+  "tag": [
+   "One",
+   "Crew"
+  ],
+  "over": 616,
+  "c": {
+   "fight_s": 354,
+   "player_s": 5282,
+   "diam>2600": 190,
+   "diam>3200": 122,
+   "diam>4000": 18,
+   "detached_s": 188,
+   "detached_player_s": 1234,
+   "detached_monk_s": 96,
+   "detached2_s": 138,
+   "job_differs_reach": 78,
+   "job_held_s": 354,
+   "job_held_and_differs": 78
+  },
+  "plays": {
+   "3|n": 10,
+   "1|n": 5,
+   "2|n": 2,
+   "2|wide": 2,
+   "2|job": 2,
+   "2|det": 2,
+   "1|wide": 2,
+   "1|job": 2,
+   "1|det": 2,
+   "3|wide": 4,
+   "3|det": 6,
+   "3|job": 2
+  },
+  "s": 21
+ },
+ "8bf4ffae-780e-535e-aa7b-44027b0fa6cc": {
+  "tag": [
+   "hdm",
+   "hook"
+  ],
+  "over": 1033,
+  "c": {
+   "fight_s": 1892,
+   "player_s": 14160,
+   "diam>2600": 692,
+   "diam>3200": 444,
+   "detached_s": 926,
+   "detached_player_s": 2578,
+   "detached_monk_s": 656,
+   "detached2_s": 608,
+   "job_differs_reach": 576,
+   "job_held_s": 1602,
+   "job_held_and_differs": 562,
+   "diam>4000": 224,
+   "diam>5000": 82,
+   "job_differs_bubble": 62,
+   "two_fights": 22
+  },
+  "plays": {
+   "2|n": 19,
+   "2|wide": 14,
+   "2|job": 14,
+   "2|det": 18,
+   "1|n": 21,
+   "1|wide": 17,
+   "1|job": 19,
+   "1|det": 20,
+   "3|n": 18,
+   "3|wide": 18,
+   "3|job": 14,
+   "3|det": 18,
+   "3|two": 6
+  },
+  "s": 39
+ },
+ "af831111-a724-5a33-ad1d-e01bebeaac6e": {
+  "tag": [
+   "HC",
+   "hdm"
+  ],
+  "over": 1024,
+  "c": {
+   "fight_s": 1038,
+   "player_s": 14736,
+   "diam>2600": 292,
+   "diam>3200": 204,
+   "detached_s": 266,
+   "detached_player_s": 1102,
+   "detached_monk_s": 128,
+   "detached2_s": 166,
+   "job_differs_reach": 122,
+   "job_held_s": 1036,
+   "job_held_and_differs": 122,
+   "diam>4000": 138,
+   "diam>5000": 108,
+   "two_fights": 28,
+   "job_differs_bubble": 38
+  },
+  "plays": {
+   "1|n": 20,
+   "3|n": 18,
+   "3|wide": 6,
+   "3|det": 8,
+   "1|wide": 8,
+   "1|det": 13,
+   "3|two": 2,
+   "3|job": 6,
+   "1|job": 7
+  },
+  "s": 24
+ },
+ "c553716d-a00b-5bff-ac49-6bfc480c5ca9": {
+  "tag": [
+   "ohno",
+   "One"
+  ],
+  "over": 1657,
+  "c": {
+   "fight_s": 1636,
+   "player_s": 17942,
+   "diam>2600": 662,
+   "diam>3200": 432,
+   "diam>4000": 236,
+   "detached_s": 872,
+   "detached_player_s": 3778,
+   "detached_monk_s": 724,
+   "detached2_s": 648,
+   "job_differs_reach": 548,
+   "job_held_s": 1362,
+   "job_held_and_differs": 480,
+   "diam>5000": 84,
+   "job_differs_bubble": 24,
+   "two_fights": 8
+  },
+  "plays": {
+   "2|n": 9,
+   "2|wide": 6,
+   "2|job": 7,
+   "2|det": 7,
+   "1|n": 41,
+   "1|wide": 27,
+   "1|job": 27,
+   "1|det": 32,
+   "3|n": 24,
+   "3|wide": 18,
+   "3|job": 20,
+   "3|det": 20,
+   "3|two": 2
+  },
+  "s": 37
+ },
+ "d492aa6c-a12b-5bce-a5ec-9ada965676f0": {
+  "tag": [
+   "hold",
+   "RACK"
+  ],
+  "over": 1505,
+  "c": {
+   "fight_s": 1658,
+   "player_s": 17926,
+   "diam>2600": 936,
+   "detached_s": 1152,
+   "detached_player_s": 4418,
+   "detached_monk_s": 776,
+   "detached2_s": 778,
+   "job_differs_reach": 710,
+   "job_held_s": 1658,
+   "job_held_and_differs": 710,
+   "diam>3200": 608,
+   "diam>4000": 262,
+   "diam>5000": 58,
+   "job_differs_bubble": 22,
+   "two_fights": 2
+  },
+  "plays": {
+   "1|n": 45,
+   "3|n": 18,
+   "3|wide": 18,
+   "3|job": 18,
+   "3|det": 18,
+   "2|n": 17,
+   "2|wide": 9,
+   "2|job": 14,
+   "2|det": 16,
+   "1|wide": 30,
+   "1|job": 37,
+   "1|det": 41,
+   "3|two": 2
+  },
+  "s": 25
+ },
+ "faec428a-5b92-54d1-a28c-b79c7f27cfcf": {
+  "tag": [
+   "Men",
+   "HC"
+  ],
+  "over": 1312,
+  "c": {
+   "fight_s": 1890,
+   "player_s": 18794,
+   "diam>2600": 930,
+   "diam>3200": 638,
+   "diam>4000": 404,
+   "detached_s": 492,
+   "detached_player_s": 928,
+   "detached_monk_s": 166,
+   "detached2_s": 176,
+   "job_differs_reach": 312,
+   "job_differs_bubble": 296,
+   "diam>5000": 194,
+   "two_fights": 134,
+   "job_held_s": 1336,
+   "job_held_and_differs": 276
+  },
+  "plays": {
+   "3|n": 42,
+   "3|wide": 40,
+   "3|job": 32,
+   "3|det": 34,
+   "2|n": 30,
+   "2|wide": 29,
+   "2|job": 22,
+   "2|det": 26,
+   "1|n": 49,
+   "1|two": 12,
+   "1|wide": 40,
+   "1|det": 42,
+   "2|two": 19,
+   "1|job": 31,
+   "3|two": 14
+  },
+  "s": 24
+ },
+ "fe0bdc51-c534-5b26-ae81-159809f5b3b7": {
+  "tag": [
+   "hold",
+   "hook"
+  ],
+  "over": 1183,
+  "c": {
+   "fight_s": 1344,
+   "player_s": 16496,
+   "diam>2600": 652,
+   "detached_s": 378,
+   "detached_player_s": 880,
+   "detached_monk_s": 158,
+   "detached2_s": 150,
+   "job_differs_reach": 252,
+   "job_held_s": 1088,
+   "job_held_and_differs": 230,
+   "diam>3200": 430,
+   "diam>4000": 180,
+   "diam>5000": 48,
+   "job_differs_bubble": 80,
+   "two_fights": 32
+  },
+  "plays": {
+   "1|n": 29,
+   "3|n": 28,
+   "3|wide": 22,
+   "3|job": 22,
+   "3|det": 22,
+   "2|n": 6,
+   "2|wide": 5,
+   "2|job": 4,
+   "2|det": 6,
+   "3|two": 6,
+   "1|two": 8,
+   "1|wide": 24,
+   "1|job": 18,
+   "1|det": 19
+  },
+  "s": 19
+ },
+ "480337e8-5e25-5320-a7ff-45522d1bb4b2": {
+  "tag": [
+   "hold",
+   "BcS"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 2490,
+   "player_s": 22218,
+   "diam>2600": 1048,
+   "diam>3200": 616,
+   "diam>4000": 328,
+   "detached_s": 1214,
+   "detached_player_s": 3488,
+   "detached_monk_s": 846,
+   "detached2_s": 770,
+   "job_differs_reach": 806,
+   "diam>5000": 126,
+   "job_held_s": 1538,
+   "job_held_and_differs": 726,
+   "two_fights": 76,
+   "job_differs_bubble": 122
+  },
+  "plays": {
+   "3|n": 50,
+   "3|wide": 46,
+   "3|job": 42,
+   "3|det": 46,
+   "2|n": 19,
+   "2|wide": 14,
+   "2|job": 15,
+   "2|det": 16,
+   "1|n": 51,
+   "1|wide": 37,
+   "1|job": 44,
+   "1|det": 48,
+   "1|two": 7,
+   "3|two": 14
+  },
+  "s": 52
+ },
+ "9eb315c2-bb0f-54aa-ae59-20db911cdbed": {
+  "tag": [
+   "ohno",
+   "Book"
+  ],
+  "over": 1549,
+  "c": {
+   "fight_s": 2440,
+   "player_s": 19812,
+   "diam>2600": 1008,
+   "diam>3200": 566,
+   "detached_s": 1310,
+   "detached_player_s": 3620,
+   "detached_monk_s": 922,
+   "detached2_s": 814,
+   "job_differs_reach": 774,
+   "job_held_s": 1408,
+   "job_held_and_differs": 636,
+   "diam>4000": 270,
+   "diam>5000": 76,
+   "two_fights": 18,
+   "job_differs_bubble": 38
+  },
+  "plays": {
+   "2|n": 31,
+   "2|wide": 27,
+   "2|job": 25,
+   "2|det": 30,
+   "1|n": 52,
+   "1|wide": 36,
+   "1|job": 47,
+   "1|det": 52,
+   "3|n": 28,
+   "3|wide": 24,
+   "3|job": 20,
+   "3|det": 28,
+   "2|two": 1,
+   "1|two": 3
+  },
+  "s": 28
+ },
+ "149fbdc6-f703-5171-a24e-9165a20cecb6": {
+  "tag": [
+   "Men",
+   "Apes"
+  ],
+  "over": 676,
+  "c": {
+   "fight_s": 1078,
+   "player_s": 9096,
+   "diam>2600": 344,
+   "diam>3200": 208,
+   "diam>4000": 92,
+   "detached_s": 308,
+   "detached_player_s": 564,
+   "detached_monk_s": 154,
+   "detached2_s": 140,
+   "job_differs_reach": 184,
+   "job_held_s": 782,
+   "job_held_and_differs": 178,
+   "diam>5000": 34,
+   "two_fights": 38,
+   "job_differs_bubble": 102
+  },
+  "plays": {
+   "1|n": 20,
+   "1|two": 7,
+   "1|wide": 14,
+   "1|job": 15,
+   "1|det": 16,
+   "3|n": 22,
+   "3|two": 6,
+   "3|wide": 18,
+   "3|job": 20,
+   "3|det": 22,
+   "2|n": 9,
+   "2|two": 5,
+   "2|wide": 9,
+   "2|job": 5,
+   "2|det": 7
+  },
+  "s": 28
+ },
+ "27d03c34-b283-5a83-a5dd-70a02424523d": {
+  "tag": [
+   "Book",
+   "Apes"
+  ],
+  "over": 1390,
+  "c": {
+   "fight_s": 1630,
+   "player_s": 19160,
+   "diam>2600": 576,
+   "diam>3200": 340,
+   "diam>4000": 160,
+   "diam>5000": 76,
+   "detached_s": 496,
+   "detached_player_s": 1208,
+   "detached_monk_s": 200,
+   "detached2_s": 248,
+   "job_differs_reach": 278,
+   "job_held_s": 1040,
+   "job_held_and_differs": 240,
+   "job_differs_bubble": 54,
+   "two_fights": 14
+  },
+  "plays": {
+   "3|n": 40,
+   "3|wide": 36,
+   "3|job": 32,
+   "3|det": 38,
+   "2|n": 14,
+   "2|wide": 10,
+   "2|job": 10,
+   "2|det": 12,
+   "1|n": 44,
+   "1|two": 8,
+   "1|wide": 31,
+   "1|job": 30,
+   "1|det": 37,
+   "3|two": 6,
+   "2|two": 2
+  },
+  "s": 25
+ },
+ "368cb5d2-f517-5137-ae27-0607789747a8": {
+  "tag": [
+   "hdm",
+   "Men"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 3304,
+   "player_s": 24112,
+   "diam>2600": 1232,
+   "diam>3200": 590,
+   "detached_s": 1590,
+   "detached_player_s": 4786,
+   "detached_monk_s": 1294,
+   "detached2_s": 1138,
+   "job_differs_reach": 1074,
+   "job_held_s": 3278,
+   "job_held_and_differs": 1072,
+   "diam>4000": 256,
+   "diam>5000": 78,
+   "job_differs_bubble": 126,
+   "two_fights": 26
+  },
+  "plays": {
+   "2|n": 21,
+   "3|n": 20,
+   "3|wide": 14,
+   "3|job": 18,
+   "3|det": 20,
+   "1|n": 49,
+   "1|job": 40,
+   "1|det": 42,
+   "1|wide": 35,
+   "1|two": 6,
+   "2|wide": 17,
+   "2|job": 18,
+   "2|det": 19,
+   "2|two": 2,
+   "3|two": 4
+  },
+  "s": 41
+ },
+ "457b3a21-b67f-5164-a70d-adfd73423fcf": {
+  "tag": [
+   "NwAy",
+   "SKT"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 2132,
+   "player_s": 21872,
+   "diam>2600": 878,
+   "diam>3200": 414,
+   "detached_s": 966,
+   "detached_player_s": 3646,
+   "detached_monk_s": 712,
+   "detached2_s": 674,
+   "job_differs_reach": 638,
+   "job_held_s": 2084,
+   "job_held_and_differs": 620,
+   "diam>4000": 182,
+   "diam>5000": 66,
+   "job_differs_bubble": 48,
+   "two_fights": 20
+  },
+  "plays": {
+   "3|n": 24,
+   "3|wide": 18,
+   "3|job": 20,
+   "3|det": 20,
+   "1|n": 35,
+   "1|det": 25,
+   "1|wide": 20,
+   "1|job": 20,
+   "2|n": 17,
+   "2|wide": 9,
+   "2|job": 14,
+   "2|det": 14,
+   "2|two": 1,
+   "3|two": 2
+  },
+  "s": 36
+ },
+ "541e0951-a43d-5678-ac46-a9d5ae29299a": {
+  "tag": [
+   "Apes",
+   "hold"
+  ],
+  "over": 301,
+  "c": {
+   "fight_s": 548,
+   "player_s": 3996,
+   "diam>2600": 56,
+   "detached_s": 120,
+   "detached_player_s": 304,
+   "detached_monk_s": 70,
+   "detached2_s": 54,
+   "job_differs_reach": 60,
+   "job_held_s": 278,
+   "job_held_and_differs": 60,
+   "diam>3200": 28,
+   "diam>4000": 6,
+   "diam>5000": 4,
+   "job_differs_bubble": 6
+  },
+  "plays": {
+   "3|n": 2,
+   "3|job": 2,
+   "3|det": 2,
+   "2|n": 2,
+   "2|wide": 2,
+   "2|job": 2,
+   "2|det": 2,
+   "1|n": 3,
+   "1|job": 3,
+   "1|det": 3
+  },
+  "s": 14
+ },
+ "7761aa5f-0ff1-5724-a537-f257af86b9a5": {
+  "tag": [
+   "Book",
+   "One"
+  ],
+  "over": 1171,
+  "c": {
+   "fight_s": 1806,
+   "player_s": 17524,
+   "diam>2600": 444,
+   "diam>3200": 260,
+   "diam>4000": 142,
+   "diam>5000": 68,
+   "detached_s": 282,
+   "detached_player_s": 492,
+   "detached_monk_s": 34,
+   "detached2_s": 116,
+   "job_differs_reach": 168,
+   "job_held_s": 1096,
+   "job_held_and_differs": 166,
+   "job_differs_bubble": 84,
+   "two_fights": 28
+  },
+  "plays": {
+   "2|n": 7,
+   "2|wide": 6,
+   "2|job": 5,
+   "2|det": 7,
+   "1|n": 26,
+   "1|wide": 23,
+   "1|det": 23,
+   "3|n": 16,
+   "3|wide": 12,
+   "3|det": 14,
+   "3|job": 8,
+   "1|two": 6,
+   "1|job": 15,
+   "3|two": 2,
+   "2|two": 1
+  },
+  "s": 33
+ },
+ "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96": {
+  "tag": [
+   "HC",
+   "Team"
+  ],
+  "over": 1208,
+  "c": {
+   "fight_s": 1928,
+   "player_s": 17956,
+   "diam>2600": 556,
+   "diam>3200": 388,
+   "diam>4000": 210,
+   "diam>5000": 78,
+   "detached_s": 290,
+   "detached_player_s": 412,
+   "detached_monk_s": 66,
+   "detached2_s": 76,
+   "job_differs_reach": 176,
+   "job_held_s": 1256,
+   "job_held_and_differs": 174,
+   "job_differs_bubble": 194,
+   "two_fights": 90
+  },
+  "plays": {
+   "1|n": 33,
+   "3|n": 30,
+   "3|wide": 18,
+   "2|n": 15,
+   "2|wide": 14,
+   "2|job": 10,
+   "2|det": 13,
+   "1|wide": 22,
+   "1|job": 22,
+   "1|det": 24,
+   "3|job": 20,
+   "3|det": 22,
+   "1|two": 9,
+   "3|two": 6,
+   "2|two": 9
+  },
+  "s": 26
+ },
+ "b31ffe18-07a9-589f-a516-8862f80ab668": {
+  "tag": [
+   "xxx",
+   "Men"
+  ],
+  "over": 502,
+  "c": {
+   "fight_s": 428,
+   "player_s": 4792,
+   "diam>2600": 212,
+   "diam>3200": 146,
+   "diam>4000": 100,
+   "diam>5000": 30,
+   "detached_s": 278,
+   "detached_player_s": 1056,
+   "detached_monk_s": 152,
+   "detached2_s": 200,
+   "job_differs_reach": 94,
+   "job_held_s": 424,
+   "job_held_and_differs": 94,
+   "two_fights": 4,
+   "job_differs_bubble": 8
+  },
+  "plays": {
+   "2|n": 6,
+   "2|wide": 5,
+   "2|det": 5,
+   "1|n": 19,
+   "1|wide": 11,
+   "1|job": 11,
+   "1|det": 14,
+   "3|n": 10,
+   "3|wide": 8,
+   "3|job": 8,
+   "3|det": 10,
+   "2|job": 4,
+   "1|two": 1,
+   "2|two": 1
+  },
+  "s": 17
+ },
+ "c71fdca0-91ef-5ef5-a344-5d9c3b6db05d": {
+  "tag": [
+   "hdm",
+   "\uc637\uc637\uc637\uc637"
+  ],
+  "over": 1654,
+  "c": {
+   "fight_s": 2588,
+   "player_s": 20540,
+   "detached_s": 1598,
+   "detached_player_s": 4760,
+   "detached_monk_s": 1126,
+   "detached2_s": 1078,
+   "job_differs_reach": 926,
+   "diam>2600": 1188,
+   "job_differs_bubble": 56,
+   "diam>3200": 708,
+   "job_held_s": 1658,
+   "job_held_and_differs": 810,
+   "diam>4000": 332,
+   "diam>5000": 148,
+   "two_fights": 8
+  },
+  "plays": {
+   "3|n": 48,
+   "3|job": 42,
+   "3|det": 48,
+   "2|n": 25,
+   "2|job": 21,
+   "2|det": 22,
+   "1|n": 63,
+   "1|det": 60,
+   "1|wide": 51,
+   "2|wide": 21,
+   "1|job": 55,
+   "3|wide": 40,
+   "1|two": 2,
+   "2|two": 1,
+   "3|two": 2
+  },
+  "s": 34
+ },
+ "d6ef0b00-a841-55ac-a976-4eca9f15c175": {
+  "tag": [
+   "NwAy",
+   "Men"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 3472,
+   "player_s": 21488,
+   "diam>2600": 1382,
+   "diam>3200": 744,
+   "diam>4000": 300,
+   "detached_s": 1826,
+   "detached_player_s": 4698,
+   "detached_monk_s": 1434,
+   "detached2_s": 1116,
+   "job_differs_reach": 1048,
+   "job_held_s": 2140,
+   "job_held_and_differs": 836,
+   "diam>5000": 88,
+   "job_differs_bubble": 136,
+   "two_fights": 62
+  },
+  "plays": {
+   "2|n": 32,
+   "2|wide": 26,
+   "2|job": 30,
+   "2|det": 32,
+   "3|n": 52,
+   "3|wide": 48,
+   "3|job": 48,
+   "3|det": 50,
+   "1|n": 83,
+   "1|job": 75,
+   "1|det": 82,
+   "1|wide": 75,
+   "1|two": 16,
+   "2|two": 5,
+   "3|two": 12
+  },
+  "s": 50
+ },
+ "febccb6c-2397-5d46-abe2-e1c3bcfbeaef": {
+  "tag": [
+   "Men",
+   "hold"
+  ],
+  "over": 656,
+  "c": {
+   "fight_s": 738,
+   "player_s": 9934,
+   "diam>2600": 392,
+   "diam>3200": 252,
+   "diam>4000": 114,
+   "detached_s": 152,
+   "detached_player_s": 258,
+   "detached_monk_s": 36,
+   "detached2_s": 40,
+   "job_differs_reach": 54,
+   "job_held_s": 736,
+   "job_held_and_differs": 54,
+   "job_differs_bubble": 84,
+   "two_fights": 44,
+   "diam>5000": 18
+  },
+  "plays": {
+   "2|n": 6,
+   "2|wide": 6,
+   "2|job": 5,
+   "2|det": 6,
+   "3|n": 16,
+   "3|wide": 12,
+   "3|job": 8,
+   "3|det": 12,
+   "1|n": 22,
+   "1|wide": 14,
+   "1|det": 13,
+   "1|job": 5,
+   "3|two": 4,
+   "1|two": 1,
+   "2|two": 1
+  },
+  "s": 15
+ },
+ "6aaa0f6d-da4e-5666-a036-7527fc7bd9d4": {
+  "tag": [
+   "Book",
+   "Crew"
+  ],
+  "over": 1507,
+  "c": {
+   "fight_s": 2246,
+   "player_s": 21938,
+   "diam>2600": 706,
+   "diam>3200": 520,
+   "detached_s": 648,
+   "detached_player_s": 1694,
+   "detached_monk_s": 316,
+   "detached2_s": 374,
+   "job_differs_reach": 436,
+   "job_held_s": 1534,
+   "job_held_and_differs": 412,
+   "diam>4000": 380,
+   "diam>5000": 298,
+   "two_fights": 54,
+   "job_differs_bubble": 102
+  },
+  "plays": {
+   "3|n": 38,
+   "3|wide": 28,
+   "3|job": 34,
+   "3|det": 38,
+   "1|n": 43,
+   "1|job": 35,
+   "1|det": 38,
+   "1|wide": 35,
+   "2|n": 17,
+   "2|wide": 16,
+   "2|job": 13,
+   "2|det": 15,
+   "2|two": 4,
+   "3|two": 8,
+   "1|two": 4
+  },
+  "s": 38
+ },
+ "90810e04-6855-5045-a7f4-d32f47815ade": {
+  "tag": [
+   "Team",
+   "hook"
+  ],
+  "over": 1680,
+  "c": {
+   "fight_s": 3042,
+   "player_s": 22240,
+   "diam>2600": 968,
+   "diam>3200": 550,
+   "diam>4000": 246,
+   "detached_s": 1154,
+   "detached_player_s": 2974,
+   "detached_monk_s": 704,
+   "detached2_s": 710,
+   "job_differs_reach": 652,
+   "diam>5000": 74,
+   "job_held_s": 1954,
+   "job_held_and_differs": 614,
+   "job_differs_bubble": 88,
+   "two_fights": 30
+  },
+  "plays": {
+   "2|n": 23,
+   "2|wide": 14,
+   "2|det": 19,
+   "3|n": 32,
+   "3|wide": 22,
+   "3|job": 22,
+   "3|det": 28,
+   "1|n": 51,
+   "1|det": 46,
+   "1|wide": 39,
+   "1|job": 38,
+   "2|job": 15,
+   "2|two": 3,
+   "3|two": 2
+  },
+  "s": 38
+ },
+ "efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6": {
+  "tag": [
+   "hold",
+   "Dz"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 2962,
+   "player_s": 23116,
+   "diam>2600": 932,
+   "detached_s": 936,
+   "detached_player_s": 2390,
+   "detached_monk_s": 544,
+   "detached2_s": 592,
+   "job_differs_reach": 614,
+   "job_held_s": 2182,
+   "job_held_and_differs": 504,
+   "diam>3200": 588,
+   "job_differs_bubble": 136,
+   "two_fights": 38,
+   "diam>4000": 222,
+   "diam>5000": 40
+  },
+  "plays": {
+   "3|n": 32,
+   "3|job": 26,
+   "3|det": 32,
+   "2|n": 31,
+   "2|wide": 20,
+   "2|job": 20,
+   "2|det": 26,
+   "1|n": 44,
+   "1|two": 7,
+   "1|wide": 33,
+   "1|job": 27,
+   "1|det": 35,
+   "3|wide": 28,
+   "2|two": 4
+  },
+  "s": 47
+ },
+ "15a20f7a-0112-519a-a5f9-797a6822bf1b": {
+  "tag": [
+   "Dz",
+   "Team"
+  ],
+  "over": 529,
+  "c": {
+   "fight_s": 562,
+   "player_s": 5432,
+   "diam>2600": 362,
+   "diam>3200": 274,
+   "diam>4000": 162,
+   "diam>5000": 52,
+   "detached_s": 402,
+   "detached_player_s": 1938,
+   "detached_monk_s": 230,
+   "detached2_s": 310,
+   "job_differs_reach": 198,
+   "job_held_s": 502,
+   "job_held_and_differs": 198,
+   "job_differs_bubble": 10
+  },
+  "plays": {
+   "3|n": 8,
+   "3|wide": 8,
+   "3|det": 8,
+   "1|n": 21,
+   "1|wide": 21,
+   "1|job": 21,
+   "1|det": 21,
+   "2|n": 8,
+   "2|wide": 7,
+   "2|job": 8,
+   "2|det": 8,
+   "3|job": 6
+  },
+  "s": 23
+ },
+ "28447c4a-7cc6-5db5-ac7c-aa2bcc23c62c": {
+  "tag": [
+   "hdm",
+   "HC"
+  ],
+  "over": 1603,
+  "c": {
+   "fight_s": 2718,
+   "player_s": 22604,
+   "diam>2600": 1074,
+   "diam>3200": 740,
+   "detached_s": 742,
+   "detached_player_s": 1538,
+   "detached_monk_s": 328,
+   "detached2_s": 400,
+   "job_differs_reach": 460,
+   "diam>4000": 400,
+   "diam>5000": 130,
+   "job_held_s": 1548,
+   "job_held_and_differs": 420,
+   "job_differs_bubble": 304,
+   "two_fights": 152
+  },
+  "plays": {
+   "1|n": 49,
+   "3|n": 44,
+   "3|wide": 40,
+   "3|job": 40,
+   "3|det": 40,
+   "1|wide": 37,
+   "1|job": 38,
+   "1|det": 43,
+   "2|n": 22,
+   "2|wide": 20,
+   "2|job": 18,
+   "2|det": 22,
+   "3|two": 14,
+   "2|two": 9,
+   "1|two": 9
+  },
+  "s": 24
+ },
+ "36a65ac6-e25a-5d66-a8ed-2bf1032f243a": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "Men"
+  ],
+  "over": 1294,
+  "c": {
+   "fight_s": 1124,
+   "player_s": 16844,
+   "diam>2600": 652,
+   "detached_s": 740,
+   "detached_player_s": 5368,
+   "detached_monk_s": 638,
+   "detached2_s": 632,
+   "job_differs_reach": 456,
+   "job_held_s": 1124,
+   "job_held_and_differs": 456,
+   "diam>3200": 454,
+   "diam>4000": 318,
+   "diam>5000": 202,
+   "two_fights": 2
+  },
+  "plays": {
+   "3|n": 14,
+   "3|wide": 6,
+   "3|job": 6,
+   "3|det": 10,
+   "1|n": 16,
+   "1|wide": 11,
+   "1|det": 14,
+   "1|job": 9,
+   "1|two": 1,
+   "3|two": 2
+  },
+  "s": 17
+ },
+ "45cf6756-afc8-51fa-ade0-162d7450be1c": {
+  "tag": [
+   "Men",
+   "RACK"
+  ],
+  "over": 1144,
+  "c": {
+   "fight_s": 1454,
+   "player_s": 17336,
+   "diam>2600": 578,
+   "diam>3200": 420,
+   "diam>4000": 246,
+   "diam>5000": 120,
+   "detached_s": 298,
+   "detached_player_s": 516,
+   "detached_monk_s": 110,
+   "detached2_s": 102,
+   "job_differs_reach": 228,
+   "job_held_s": 1112,
+   "job_held_and_differs": 210,
+   "job_differs_bubble": 208,
+   "two_fights": 110
+  },
+  "plays": {
+   "3|n": 20,
+   "3|wide": 20,
+   "3|job": 14,
+   "3|det": 14,
+   "1|n": 14,
+   "1|wide": 10,
+   "1|job": 6,
+   "1|det": 6,
+   "2|n": 17,
+   "2|wide": 16,
+   "2|job": 14,
+   "2|det": 15,
+   "1|two": 5,
+   "2|two": 6,
+   "3|two": 8
+  },
+  "s": 25
+ },
+ "572c2f95-b108-5dea-a98d-e7f39ae64514": {
+  "tag": [
+   "Men",
+   "hold"
+  ],
+  "over": 1261,
+  "c": {
+   "fight_s": 1764,
+   "player_s": 16282,
+   "diam>2600": 794,
+   "diam>3200": 560,
+   "detached_s": 830,
+   "detached_player_s": 2008,
+   "detached_monk_s": 444,
+   "detached2_s": 472,
+   "diam>4000": 378,
+   "job_differs_reach": 526,
+   "job_held_s": 1492,
+   "job_held_and_differs": 474,
+   "diam>5000": 144,
+   "job_differs_bubble": 176,
+   "two_fights": 84
+  },
+  "plays": {
+   "3|n": 28,
+   "3|wide": 22,
+   "3|job": 24,
+   "3|det": 28,
+   "2|n": 25,
+   "2|wide": 22,
+   "2|job": 20,
+   "2|det": 25,
+   "1|n": 27,
+   "1|wide": 19,
+   "1|job": 18,
+   "1|det": 23,
+   "2|two": 6,
+   "1|two": 2
+  },
+  "s": 30
+ },
+ "78c5bf08-c63a-50cd-a41e-ef7311995938": {
+  "tag": [
+   "cope",
+   "One"
+  ],
+  "over": 938,
+  "c": {
+   "fight_s": 1154,
+   "player_s": 12548,
+   "diam>2600": 390,
+   "diam>3200": 226,
+   "detached_s": 312,
+   "detached_player_s": 598,
+   "detached_monk_s": 124,
+   "detached2_s": 156,
+   "job_differs_reach": 192,
+   "job_held_s": 508,
+   "job_held_and_differs": 176,
+   "diam>4000": 104,
+   "diam>5000": 18,
+   "two_fights": 18,
+   "job_differs_bubble": 52
+  },
+  "plays": {
+   "1|n": 28,
+   "1|wide": 20,
+   "1|job": 17,
+   "1|det": 21,
+   "3|n": 20,
+   "3|wide": 12,
+   "3|job": 12,
+   "3|det": 16,
+   "2|n": 7,
+   "2|wide": 6,
+   "2|job": 5,
+   "2|det": 6,
+   "1|two": 6,
+   "2|two": 1
+  },
+  "s": 23
+ },
+ "9c9f7436-11d7-5283-a5aa-cbcc5f68bb77": {
+  "tag": [
+   "One",
+   "Men"
+  ],
+  "over": 580,
+  "c": {
+   "fight_s": 872,
+   "player_s": 7562,
+   "diam>2600": 270,
+   "diam>3200": 202,
+   "diam>4000": 98,
+   "detached_s": 176,
+   "detached_player_s": 352,
+   "detached_monk_s": 104,
+   "detached2_s": 68,
+   "job_differs_reach": 84,
+   "job_held_s": 574,
+   "job_held_and_differs": 84,
+   "job_differs_bubble": 64,
+   "two_fights": 14,
+   "diam>5000": 18
+  },
+  "plays": {
+   "3|n": 12,
+   "3|wide": 10,
+   "3|job": 12,
+   "3|det": 12,
+   "1|n": 15,
+   "1|wide": 13,
+   "1|job": 6,
+   "1|det": 8,
+   "2|n": 5,
+   "2|wide": 5,
+   "2|job": 3,
+   "2|det": 4,
+   "2|two": 1,
+   "3|two": 2,
+   "1|two": 2
+  },
+  "s": 12
+ },
+ "b5760ac4-e21a-54d0-a6ea-d6b5bb0d0e5d": {
+  "tag": [
+   "Men",
+   "NwAy"
+  ],
+  "over": 838,
+  "c": {
+   "fight_s": 1280,
+   "player_s": 10498,
+   "diam>2600": 672,
+   "diam>3200": 416,
+   "detached_s": 672,
+   "detached_player_s": 2308,
+   "detached_monk_s": 518,
+   "detached2_s": 488,
+   "job_differs_reach": 438,
+   "job_held_s": 896,
+   "job_held_and_differs": 384,
+   "diam>4000": 190,
+   "diam>5000": 84,
+   "two_fights": 30,
+   "job_differs_bubble": 50
+  },
+  "plays": {
+   "3|n": 26,
+   "3|wide": 24,
+   "3|job": 24,
+   "3|det": 26,
+   "1|n": 21,
+   "1|wide": 19,
+   "1|job": 20,
+   "1|det": 21,
+   "2|n": 9,
+   "2|wide": 9,
+   "2|job": 9,
+   "2|det": 9,
+   "1|two": 3,
+   "2|two": 2,
+   "3|two": 2
+  },
+  "s": 25
+ },
+ "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "Team"
+  ],
+  "over": 1537,
+  "c": {
+   "fight_s": 3134,
+   "player_s": 21856,
+   "diam>2600": 1078,
+   "diam>3200": 640,
+   "diam>4000": 312,
+   "diam>5000": 94,
+   "detached_s": 1078,
+   "detached_player_s": 2012,
+   "detached_monk_s": 606,
+   "detached2_s": 434,
+   "job_differs_reach": 684,
+   "job_held_s": 1822,
+   "job_held_and_differs": 590,
+   "two_fights": 116,
+   "job_differs_bubble": 206
+  },
+  "plays": {
+   "2|n": 31,
+   "2|wide": 28,
+   "2|job": 28,
+   "2|det": 30,
+   "1|n": 54,
+   "1|wide": 40,
+   "1|job": 41,
+   "1|det": 52,
+   "1|two": 13,
+   "3|n": 54,
+   "3|two": 20,
+   "3|wide": 50,
+   "3|job": 48,
+   "3|det": 52,
+   "2|two": 14
+  },
+  "s": 51
+ },
+ "dae60f33-00a0-5b98-ae10-69a8b5424269": {
+  "tag": [
+   "NwAy",
+   "hook"
+  ],
+  "over": 577,
+  "c": {
+   "fight_s": 992,
+   "player_s": 7534,
+   "diam>2600": 402,
+   "diam>3200": 240,
+   "diam>4000": 134,
+   "diam>5000": 42,
+   "detached_s": 424,
+   "detached_player_s": 1300,
+   "detached_monk_s": 340,
+   "detached2_s": 282,
+   "job_differs_reach": 194,
+   "job_held_s": 722,
+   "job_held_and_differs": 170,
+   "two_fights": 30,
+   "job_differs_bubble": 74
+  },
+  "plays": {
+   "2|n": 13,
+   "2|wide": 11,
+   "2|job": 9,
+   "2|det": 12,
+   "1|n": 16,
+   "1|two": 3,
+   "1|wide": 11,
+   "1|job": 13,
+   "1|det": 16,
+   "2|two": 4,
+   "3|n": 10,
+   "3|wide": 6,
+   "3|job": 8,
+   "3|det": 10
+  },
+  "s": 19
+ },
+ "c19f13e3-7c93-5ea8-ae4c-16f2d75104da": {
+  "tag": [
+   "Men",
+   "NwAy"
+  ],
+  "over": 946,
+  "c": {
+   "fight_s": 1678,
+   "player_s": 12514,
+   "diam>2600": 394,
+   "diam>3200": 210,
+   "diam>4000": 90,
+   "detached_s": 402,
+   "detached_player_s": 1066,
+   "detached_monk_s": 306,
+   "detached2_s": 234,
+   "job_differs_reach": 232,
+   "job_held_s": 1048,
+   "job_held_and_differs": 186,
+   "job_differs_bubble": 74,
+   "two_fights": 26,
+   "diam>5000": 30
+  },
+  "plays": {
+   "2|n": 13,
+   "3|n": 16,
+   "3|wide": 14,
+   "3|job": 10,
+   "3|det": 14,
+   "2|job": 7,
+   "2|det": 10,
+   "1|n": 16,
+   "1|two": 4,
+   "1|wide": 11,
+   "1|job": 8,
+   "1|det": 13,
+   "3|two": 4,
+   "2|two": 3,
+   "2|wide": 6
+  },
+  "s": 21
+ },
+ "01c0b3c1-673c-5602-af1b-2a5b1ecc9c59": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "cope"
+  ],
+  "over": 358,
+  "c": {
+   "fight_s": 352,
+   "player_s": 5104,
+   "diam>2600": 10,
+   "diam>3200": 4,
+   "detached_s": 24,
+   "detached_player_s": 60,
+   "detached_monk_s": 8,
+   "detached2_s": 4,
+   "job_differs_reach": 6,
+   "job_held_s": 352,
+   "job_held_and_differs": 6
+  },
+  "plays": {
+   "3|n": 4,
+   "1|n": 2,
+   "1|det": 2
+  },
+  "s": 9
+ },
+ "1729daac-175f-50db-a0ee-ea543f3a22e0": {
+  "tag": [
+   "Dz",
+   "Crew"
+  ],
+  "over": 1514,
+  "c": {
+   "fight_s": 2590,
+   "player_s": 20662,
+   "diam>2600": 580,
+   "detached_s": 740,
+   "detached_player_s": 1594,
+   "detached_monk_s": 336,
+   "detached2_s": 302,
+   "job_differs_reach": 432,
+   "job_held_s": 1660,
+   "job_held_and_differs": 372,
+   "diam>3200": 334,
+   "diam>4000": 132,
+   "diam>5000": 46,
+   "job_differs_bubble": 42,
+   "two_fights": 14
+  },
+  "plays": {
+   "3|n": 38,
+   "3|wide": 32,
+   "3|job": 32,
+   "3|det": 38,
+   "2|n": 11,
+   "2|wide": 7,
+   "2|job": 7,
+   "2|det": 7,
+   "1|n": 48,
+   "1|job": 31,
+   "1|det": 41,
+   "1|wide": 33,
+   "2|two": 1,
+   "3|two": 2
+  },
+  "s": 42
+ },
+ "5f9df5bb-014e-5494-a552-e66a2dc9794d": {
+  "tag": [
+   "hold",
+   "OG"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 2640,
+   "player_s": 22068,
+   "diam>2600": 842,
+   "diam>3200": 520,
+   "detached_s": 902,
+   "detached_player_s": 3124,
+   "detached_monk_s": 632,
+   "detached2_s": 554,
+   "job_differs_reach": 566,
+   "job_held_s": 1764,
+   "job_held_and_differs": 438,
+   "diam>4000": 294,
+   "diam>5000": 142,
+   "job_differs_bubble": 108,
+   "two_fights": 50
+  },
+  "plays": {
+   "3|n": 30,
+   "3|wide": 30,
+   "3|job": 24,
+   "3|det": 28,
+   "2|n": 19,
+   "2|wide": 16,
+   "2|job": 14,
+   "2|det": 16,
+   "1|n": 43,
+   "1|wide": 28,
+   "1|job": 34,
+   "1|det": 37,
+   "2|two": 3,
+   "1|two": 1,
+   "3|two": 4
+  },
+  "s": 36
+ },
+ "1cb73c20-1b06-5b7b-a728-25c7640f8a84": {
+  "tag": [
+   "ohno",
+   "Fun"
+  ],
+  "over": 1552,
+  "c": {
+   "fight_s": 1558,
+   "player_s": 14126,
+   "diam>2600": 602,
+   "diam>3200": 450,
+   "diam>4000": 246,
+   "detached_s": 758,
+   "detached_player_s": 4988,
+   "detached_monk_s": 586,
+   "detached2_s": 602,
+   "job_differs_reach": 500,
+   "job_held_s": 1316,
+   "job_held_and_differs": 494,
+   "diam>5000": 76,
+   "two_fights": 8,
+   "job_differs_bubble": 16
+  },
+  "plays": {
+   "3|n": 26,
+   "3|wide": 22,
+   "3|job": 20,
+   "3|det": 22,
+   "2|n": 9,
+   "2|wide": 7,
+   "2|job": 8,
+   "2|det": 9,
+   "1|n": 27,
+   "1|wide": 13,
+   "1|job": 17,
+   "1|det": 22
+  },
+  "s": 53
+ },
+ "29aad8d4-e585-5b0a-af7d-93527a333d2b": {
+  "tag": [
+   "xxx",
+   "ohno"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 2908,
+   "player_s": 20814,
+   "diam>2600": 1010,
+   "diam>3200": 532,
+   "detached_s": 1552,
+   "detached_player_s": 4320,
+   "detached_monk_s": 1180,
+   "detached2_s": 1004,
+   "diam>4000": 190,
+   "diam>5000": 56,
+   "job_differs_reach": 822,
+   "job_held_s": 1662,
+   "job_held_and_differs": 672,
+   "job_differs_bubble": 24,
+   "two_fights": 14
+  },
+  "plays": {
+   "2|n": 24,
+   "3|n": 46,
+   "3|wide": 36,
+   "3|job": 36,
+   "3|det": 44,
+   "1|n": 53,
+   "1|job": 42,
+   "1|det": 50,
+   "1|wide": 36,
+   "2|wide": 17,
+   "2|job": 18,
+   "2|det": 20,
+   "3|two": 2,
+   "1|two": 5
+  },
+  "s": 48
+ },
+ "39229b8c-24bc-5823-a4a7-9da747fe1189": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "Men"
+  ],
+  "over": 442,
+  "c": {
+   "fight_s": 480,
+   "player_s": 5754,
+   "diam>2600": 236,
+   "diam>3200": 150,
+   "detached_s": 206,
+   "detached_player_s": 850,
+   "detached_monk_s": 126,
+   "detached2_s": 122,
+   "job_differs_reach": 140,
+   "job_held_s": 370,
+   "job_held_and_differs": 120,
+   "diam>4000": 58,
+   "diam>5000": 20,
+   "job_differs_bubble": 12,
+   "two_fights": 2
+  },
+  "plays": {
+   "3|n": 14,
+   "3|wide": 10,
+   "3|job": 12,
+   "3|det": 12,
+   "1|n": 19,
+   "1|wide": 13,
+   "1|job": 16,
+   "1|det": 17,
+   "2|n": 2,
+   "2|wide": 2,
+   "2|job": 2,
+   "2|det": 2
+  },
+  "s": 12
+ },
+ "4629b08c-60ca-5b1b-a349-b241e5d2305a": {
+  "tag": [
+   "hook",
+   "hold"
+  ],
+  "over": 1271,
+  "c": {
+   "fight_s": 1602,
+   "player_s": 18446,
+   "diam>2600": 738,
+   "detached_s": 552,
+   "detached_player_s": 868,
+   "detached_monk_s": 184,
+   "detached2_s": 184,
+   "job_held_s": 1542,
+   "diam>3200": 450,
+   "job_differs_reach": 278,
+   "job_held_and_differs": 272,
+   "diam>4000": 240,
+   "job_differs_bubble": 132,
+   "two_fights": 52,
+   "diam>5000": 88
+  },
+  "plays": {
+   "3|n": 38,
+   "3|wide": 34,
+   "3|job": 22,
+   "3|det": 32,
+   "1|n": 33,
+   "1|wide": 27,
+   "1|job": 12,
+   "1|det": 28,
+   "3|two": 8,
+   "1|two": 10,
+   "2|n": 13,
+   "2|wide": 8,
+   "2|job": 10,
+   "2|det": 11
+  },
+  "s": 32
+ },
+ "5aa871bd-42b5-56f6-a193-2c6c4dea3fee": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "cope"
+  ],
+  "over": 526,
+  "c": {
+   "fight_s": 848,
+   "player_s": 7134,
+   "diam>2600": 142,
+   "diam>3200": 78,
+   "detached_s": 198,
+   "detached_player_s": 454,
+   "detached_monk_s": 78,
+   "detached2_s": 98,
+   "job_differs_reach": 118,
+   "job_held_s": 448,
+   "job_held_and_differs": 118,
+   "job_differs_bubble": 12,
+   "diam>4000": 32,
+   "two_fights": 2
+  },
+  "plays": {
+   "3|n": 12,
+   "3|wide": 2,
+   "3|job": 6,
+   "3|det": 8,
+   "1|n": 12,
+   "1|two": 2,
+   "1|wide": 4,
+   "1|job": 7,
+   "1|det": 9,
+   "2|n": 2,
+   "2|wide": 1,
+   "2|job": 1,
+   "2|det": 1
+  },
+  "s": 20
+ },
+ "7ff01864-64ea-5d6a-a396-a959c9673701": {
+  "tag": [
+   "QenK",
+   "Fun"
+  ],
+  "over": 685,
+  "c": {
+   "fight_s": 700,
+   "player_s": 5878,
+   "detached_s": 420,
+   "detached_player_s": 1946,
+   "detached_monk_s": 292,
+   "detached2_s": 342,
+   "job_differs_reach": 220,
+   "job_held_s": 598,
+   "job_held_and_differs": 214,
+   "diam>2600": 296,
+   "diam>3200": 218,
+   "diam>4000": 70,
+   "diam>5000": 22
+  },
+  "plays": {
+   "2|n": 7,
+   "1|n": 16,
+   "3|n": 20,
+   "3|wide": 16,
+   "3|job": 20,
+   "3|det": 20,
+   "1|wide": 8,
+   "1|job": 10,
+   "1|det": 10,
+   "2|wide": 4,
+   "2|job": 3,
+   "2|det": 4
+  },
+  "s": 21
+ },
+ "a0d60daa-0700-5a31-a1f5-495c0db986df": {
+  "tag": [
+   "ohno",
+   "NwAy"
+  ],
+  "over": 925,
+  "c": {
+   "fight_s": 1482,
+   "player_s": 12734,
+   "diam>2600": 592,
+   "detached_s": 596,
+   "detached_player_s": 1616,
+   "detached_monk_s": 346,
+   "detached2_s": 336,
+   "diam>3200": 356,
+   "job_differs_reach": 302,
+   "job_held_s": 988,
+   "job_held_and_differs": 276,
+   "diam>4000": 176,
+   "diam>5000": 88,
+   "two_fights": 44,
+   "job_differs_bubble": 110
+  },
+  "plays": {
+   "2|n": 15,
+   "2|wide": 13,
+   "2|job": 10,
+   "2|det": 14,
+   "3|n": 28,
+   "3|wide": 26,
+   "3|job": 26,
+   "3|det": 28,
+   "1|n": 21,
+   "1|job": 16,
+   "1|det": 18,
+   "1|two": 3,
+   "1|wide": 15,
+   "2|two": 2,
+   "3|two": 6
+  },
+  "s": 19
+ },
+ "b870f84e-b838-5f2a-ae83-b1e25499d9ee": {
+  "tag": [
+   "hold",
+   "Men"
+  ],
+  "over": 526,
+  "c": {
+   "fight_s": 842,
+   "player_s": 6582,
+   "diam>2600": 306,
+   "diam>3200": 170,
+   "diam>4000": 48,
+   "detached_s": 340,
+   "detached_player_s": 774,
+   "detached_monk_s": 142,
+   "detached2_s": 168,
+   "job_differs_reach": 170,
+   "job_held_s": 622,
+   "job_held_and_differs": 140,
+   "job_differs_bubble": 10,
+   "diam>5000": 12
+  },
+  "plays": {
+   "2|n": 4,
+   "2|wide": 2,
+   "2|job": 4,
+   "2|det": 4,
+   "3|n": 12,
+   "3|wide": 12,
+   "3|job": 10,
+   "3|det": 12,
+   "1|n": 15,
+   "1|wide": 15,
+   "1|job": 15,
+   "1|det": 15
+  },
+  "s": 17
+ },
+ "cc1e770d-8fbc-5a0f-ac5f-1d27864fdf37": {
+  "tag": [
+   "NwAy",
+   "ohno"
+  ],
+  "over": 697,
+  "c": {
+   "fight_s": 986,
+   "player_s": 10130,
+   "diam>2600": 244,
+   "diam>3200": 170,
+   "diam>4000": 68,
+   "diam>5000": 26,
+   "detached_s": 216,
+   "detached_player_s": 694,
+   "detached_monk_s": 108,
+   "detached2_s": 132,
+   "job_differs_reach": 144,
+   "job_held_s": 690,
+   "job_held_and_differs": 144,
+   "two_fights": 22,
+   "job_differs_bubble": 44
+  },
+  "plays": {
+   "3|n": 16,
+   "3|wide": 10,
+   "3|job": 14,
+   "3|det": 14,
+   "2|n": 6,
+   "2|wide": 5,
+   "2|job": 3,
+   "2|det": 5,
+   "1|n": 20,
+   "1|wide": 12,
+   "1|job": 11,
+   "1|det": 15,
+   "2|two": 1,
+   "1|two": 2,
+   "3|two": 2
+  },
+  "s": 16
+ },
+ "df4b3126-a073-5a2b-a5a7-a25b92fec2e3": {
+  "tag": [
+   "meow",
+   "One"
+  ],
+  "over": 1264,
+  "c": {
+   "fight_s": 1788,
+   "player_s": 17454,
+   "diam>2600": 554,
+   "diam>3200": 286,
+   "detached_s": 440,
+   "detached_player_s": 896,
+   "detached_monk_s": 240,
+   "detached2_s": 178,
+   "job_differs_reach": 240,
+   "job_held_s": 1254,
+   "job_held_and_differs": 206,
+   "diam>4000": 108,
+   "diam>5000": 22,
+   "job_differs_bubble": 62,
+   "two_fights": 14
+  },
+  "plays": {
+   "2|n": 10,
+   "2|wide": 10,
+   "2|job": 9,
+   "2|det": 10,
+   "1|n": 33,
+   "1|job": 26,
+   "1|det": 28,
+   "3|n": 30,
+   "3|wide": 26,
+   "3|job": 22,
+   "3|det": 26,
+   "1|wide": 22,
+   "3|two": 2,
+   "1|two": 2
+  },
+  "s": 33
+ },
+ "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816": {
+  "tag": [
+   "Apes",
+   "cope"
+  ],
+  "over": 1172,
+  "c": {
+   "fight_s": 1830,
+   "player_s": 13952,
+   "diam>2600": 720,
+   "diam>3200": 488,
+   "diam>4000": 214,
+   "diam>5000": 76,
+   "detached_s": 910,
+   "detached_player_s": 2542,
+   "detached_monk_s": 606,
+   "detached2_s": 602,
+   "job_differs_reach": 464,
+   "job_held_s": 1250,
+   "job_held_and_differs": 388,
+   "job_differs_bubble": 18,
+   "two_fights": 6
+  },
+  "plays": {
+   "2|n": 18,
+   "2|wide": 13,
+   "2|job": 17,
+   "2|det": 17,
+   "1|n": 24,
+   "1|wide": 19,
+   "1|job": 16,
+   "1|det": 20,
+   "3|n": 22,
+   "3|job": 16,
+   "3|det": 18,
+   "3|wide": 16,
+   "2|two": 1
+  },
+  "s": 24
+ },
+ "e7a93c30-8c9d-527f-a080-465c38c75136": {
+  "tag": [
+   "Crew",
+   "Team"
+  ],
+  "over": 775,
+  "c": {
+   "fight_s": 1002,
+   "player_s": 9544,
+   "diam>2600": 334,
+   "diam>3200": 192,
+   "diam>4000": 116,
+   "diam>5000": 38,
+   "detached_s": 380,
+   "detached_player_s": 1014,
+   "detached_monk_s": 254,
+   "detached2_s": 220,
+   "job_differs_reach": 212,
+   "job_held_s": 648,
+   "job_held_and_differs": 186,
+   "two_fights": 4,
+   "job_differs_bubble": 18
+  },
+  "plays": {
+   "2|n": 9,
+   "2|wide": 5,
+   "2|job": 6,
+   "2|det": 8,
+   "3|n": 16,
+   "3|wide": 14,
+   "3|job": 14,
+   "3|det": 16,
+   "1|n": 20,
+   "1|det": 19,
+   "1|wide": 12,
+   "1|job": 13,
+   "3|two": 2
+  },
+  "s": 15
+ },
+ "a0fae334-fc73-546f-aefc-9b8b16607862": {
+  "tag": [
+   "cope",
+   "Men"
+  ],
+  "over": 1660,
+  "c": {
+   "fight_s": 1766,
+   "player_s": 24540,
+   "diam>2600": 268,
+   "diam>3200": 116,
+   "diam>4000": 22,
+   "detached_s": 234,
+   "detached_player_s": 392,
+   "detached_monk_s": 74,
+   "detached2_s": 58,
+   "job_differs_reach": 204,
+   "job_held_s": 1494,
+   "job_held_and_differs": 198,
+   "job_differs_bubble": 24,
+   "two_fights": 12,
+   "diam>5000": 8
+  },
+  "plays": {
+   "3|n": 30,
+   "1|n": 52,
+   "1|wide": 25,
+   "1|job": 28,
+   "1|det": 32,
+   "3|wide": 12,
+   "3|job": 18,
+   "3|det": 20,
+   "1|two": 2,
+   "2|n": 2,
+   "2|two": 1,
+   "2|wide": 2,
+   "2|job": 2,
+   "2|det": 2
+  },
+  "s": 32
+ },
+ "25a90723-16b6-533d-a15d-570d9901c8a7": {
+  "tag": [
+   "BcS",
+   "hook"
+  ],
+  "over": 1423,
+  "c": {
+   "fight_s": 1514,
+   "player_s": 12682,
+   "diam>2600": 762,
+   "diam>3200": 528,
+   "detached_s": 944,
+   "detached_player_s": 4312,
+   "detached_monk_s": 644,
+   "detached2_s": 762,
+   "job_differs_reach": 528,
+   "job_held_s": 1404,
+   "job_held_and_differs": 524,
+   "diam>4000": 330,
+   "diam>5000": 166,
+   "two_fights": 4,
+   "job_differs_bubble": 10
+  },
+  "plays": {
+   "3|n": 28,
+   "3|wide": 24,
+   "3|job": 22,
+   "3|det": 28,
+   "2|n": 22,
+   "2|wide": 15,
+   "2|job": 15,
+   "2|det": 17,
+   "1|n": 42,
+   "1|wide": 22,
+   "1|job": 24,
+   "1|det": 31,
+   "1|two": 1
+  },
+  "s": 46
+ },
+ "29b7eca0-2660-5d04-adc2-06632123c2ec": {
+  "tag": [
+   "OG",
+   "cope"
+  ],
+  "over": 550,
+  "c": {
+   "fight_s": 460,
+   "player_s": 6574,
+   "diam>2600": 246,
+   "diam>3200": 138,
+   "detached_s": 252,
+   "detached_player_s": 1804,
+   "detached_monk_s": 180,
+   "detached2_s": 190,
+   "job_differs_reach": 158,
+   "job_held_s": 460,
+   "job_held_and_differs": 158,
+   "diam>4000": 50,
+   "diam>5000": 14
+  },
+  "plays": {
+   "1|n": 18,
+   "1|wide": 13,
+   "1|job": 11,
+   "1|det": 15,
+   "3|n": 10,
+   "3|job": 8,
+   "3|det": 8,
+   "3|wide": 6
+  },
+  "s": 9
+ },
+ "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a": {
+  "tag": [
+   "HC",
+   "cope"
+  ],
+  "over": 431,
+  "c": {
+   "fight_s": 664,
+   "player_s": 6186,
+   "diam>2600": 282,
+   "diam>3200": 220,
+   "diam>4000": 146,
+   "detached_s": 104,
+   "detached_player_s": 194,
+   "detached_monk_s": 40,
+   "detached2_s": 34,
+   "job_differs_reach": 60,
+   "job_held_s": 440,
+   "job_held_and_differs": 48,
+   "diam>5000": 86,
+   "job_differs_bubble": 132,
+   "two_fights": 64
+  },
+  "plays": {
+   "3|n": 10,
+   "3|wide": 10,
+   "3|job": 6,
+   "3|det": 8,
+   "1|n": 10,
+   "1|two": 5,
+   "1|wide": 10,
+   "1|job": 6,
+   "1|det": 7,
+   "2|n": 13,
+   "2|two": 8,
+   "2|wide": 13,
+   "2|job": 7,
+   "2|det": 10,
+   "3|two": 4
+  },
+  "s": 13
+ },
+ "506102ee-ef94-5ecf-a485-c1c836193322": {
+  "tag": [
+   "NwAy",
+   "Men"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 2676,
+   "player_s": 22762,
+   "diam>2600": 1038,
+   "diam>3200": 684,
+   "diam>4000": 370,
+   "diam>5000": 180,
+   "detached_s": 1180,
+   "detached_player_s": 3718,
+   "detached_monk_s": 812,
+   "detached2_s": 722,
+   "job_held_s": 1794,
+   "job_differs_reach": 790,
+   "job_held_and_differs": 652,
+   "two_fights": 62,
+   "job_differs_bubble": 118
+  },
+  "plays": {
+   "2|n": 16,
+   "2|wide": 14,
+   "2|job": 14,
+   "2|det": 16,
+   "3|n": 34,
+   "3|wide": 32,
+   "3|job": 30,
+   "3|det": 32,
+   "1|n": 45,
+   "1|wide": 33,
+   "1|job": 44,
+   "1|det": 44,
+   "1|two": 11,
+   "2|two": 3,
+   "3|two": 10
+  },
+  "s": 35
+ },
+ "5eebef5f-5389-5323-a62a-cbf7a40f993a": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "hold"
+  ],
+  "over": 235,
+  "c": {
+   "fight_s": 212,
+   "player_s": 2636,
+   "diam>2600": 36,
+   "diam>3200": 14,
+   "diam>4000": 4,
+   "detached_s": 96,
+   "detached_player_s": 396,
+   "detached_monk_s": 74,
+   "detached2_s": 68,
+   "job_differs_reach": 18,
+   "job_held_s": 210,
+   "job_held_and_differs": 18,
+   "job_differs_bubble": 2
+  },
+  "plays": {
+   "3|n": 4
+  },
+  "s": 7
+ },
+ "84586253-61c8-5848-ad75-1bfda24302ba": {
+  "tag": [
+   "OG",
+   "cope"
+  ],
+  "over": 1648,
+  "c": {
+   "fight_s": 3136,
+   "player_s": 21844,
+   "diam>2600": 1314,
+   "diam>3200": 798,
+   "diam>4000": 392,
+   "detached_s": 1710,
+   "detached_player_s": 4258,
+   "detached_monk_s": 1206,
+   "detached2_s": 1024,
+   "diam>5000": 132,
+   "job_differs_reach": 1140,
+   "job_held_s": 2084,
+   "job_held_and_differs": 860,
+   "job_differs_bubble": 136,
+   "two_fights": 46
+  },
+  "plays": {
+   "2|n": 18,
+   "1|n": 61,
+   "1|wide": 53,
+   "1|job": 59,
+   "1|det": 59,
+   "2|wide": 16,
+   "2|job": 15,
+   "2|det": 15,
+   "3|n": 52,
+   "3|wide": 50,
+   "3|job": 52,
+   "3|det": 52,
+   "2|two": 2,
+   "3|two": 12,
+   "1|two": 12
+  },
+  "s": 40
+ },
+ "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4": {
+  "tag": [
+   "\uc637\uc637\uc637\uc637",
+   "RACK"
+  ],
+  "over": 1051,
+  "c": {
+   "fight_s": 810,
+   "player_s": 6896,
+   "diam>2600": 348,
+   "detached_s": 438,
+   "detached_player_s": 2024,
+   "detached_monk_s": 324,
+   "detached2_s": 358,
+   "job_differs_reach": 262,
+   "job_held_s": 758,
+   "job_held_and_differs": 260,
+   "diam>3200": 212,
+   "diam>4000": 76,
+   "two_fights": 2,
+   "job_differs_bubble": 4,
+   "diam>5000": 18
+  },
+  "plays": {
+   "1|n": 17,
+   "2|n": 10,
+   "1|wide": 13,
+   "1|job": 12,
+   "1|det": 13,
+   "3|n": 20,
+   "3|wide": 16,
+   "3|job": 16,
+   "3|det": 20,
+   "2|wide": 6,
+   "2|job": 4,
+   "2|det": 7
+  },
+  "s": 41
+ },
+ "bb669b6f-5c52-589e-a4ed-1c621556c9a4": {
+  "tag": [
+   "RACK",
+   "chic"
+  ],
+  "over": 1681,
+  "c": {
+   "fight_s": 2622,
+   "player_s": 24066,
+   "diam>2600": 1204,
+   "diam>3200": 914,
+   "diam>4000": 536,
+   "diam>5000": 224,
+   "detached_s": 736,
+   "detached_player_s": 1142,
+   "detached_monk_s": 168,
+   "detached2_s": 266,
+   "job_differs_reach": 434,
+   "job_held_s": 1766,
+   "two_fights": 158,
+   "job_differs_bubble": 358,
+   "job_held_and_differs": 402
+  },
+  "plays": {
+   "1|n": 63,
+   "2|n": 32,
+   "2|wide": 29,
+   "1|wide": 56,
+   "1|job": 42,
+   "1|det": 54,
+   "3|n": 50,
+   "3|wide": 46,
+   "3|job": 36,
+   "3|det": 48,
+   "2|two": 12,
+   "2|job": 25,
+   "2|det": 29,
+   "3|two": 26,
+   "1|two": 8
+  },
+  "s": 32
+ },
+ "d016987b-e5a0-5cd5-a23c-4c5b2d2415f8": {
+  "tag": [
+   "OG",
+   "hdm"
+  ],
+  "over": 430,
+  "c": {
+   "fight_s": 382,
+   "player_s": 5774,
+   "diam>2600": 126,
+   "diam>3200": 58,
+   "diam>4000": 8,
+   "detached_s": 168,
+   "detached_player_s": 1014,
+   "detached_monk_s": 118,
+   "detached2_s": 142,
+   "job_differs_reach": 74,
+   "job_held_s": 382,
+   "job_held_and_differs": 74,
+   "job_differs_bubble": 2
+  },
+  "plays": {
+   "1|n": 6,
+   "1|wide": 2,
+   "1|job": 3,
+   "1|det": 5,
+   "3|n": 6,
+   "3|job": 2,
+   "3|det": 2
+  },
+  "s": 15
+ },
+ "eea5ba87-ac20-5ba3-a6c9-965f11ca8a65": {
+  "tag": [
+   "RJT",
+   "RACK"
+  ],
+  "over": 824,
+  "c": {
+   "fight_s": 1252,
+   "player_s": 11956,
+   "diam>2600": 686,
+   "diam>3200": 504,
+   "diam>4000": 344,
+   "detached_s": 424,
+   "detached_player_s": 824,
+   "detached_monk_s": 140,
+   "detached2_s": 184,
+   "job_differs_reach": 270,
+   "job_held_s": 852,
+   "job_held_and_differs": 244,
+   "job_differs_bubble": 278,
+   "diam>5000": 192,
+   "two_fights": 152
+  },
+  "plays": {
+   "3|n": 14,
+   "3|wide": 14,
+   "3|job": 10,
+   "3|det": 14,
+   "1|n": 26,
+   "1|wide": 23,
+   "1|det": 22,
+   "2|n": 19,
+   "2|wide": 18,
+   "2|job": 17,
+   "2|det": 18,
+   "1|two": 15,
+   "1|job": 15,
+   "2|two": 12,
+   "3|two": 8
+  },
+  "s": 27
+ },
+ "597fe160-569e-5180-ae19-0f1b1ce79e10": {
+  "tag": [
+   "push",
+   "True"
+  ],
+  "over": 1678,
+  "c": {
+   "fight_s": 2800,
+   "player_s": 16508,
+   "diam>2600": 1110,
+   "diam>3200": 728,
+   "detached_s": 1580,
+   "detached_player_s": 4442,
+   "detached_monk_s": 938,
+   "detached2_s": 1072,
+   "job_differs_reach": 976,
+   "job_held_s": 2136,
+   "job_held_and_differs": 926,
+   "diam>4000": 368,
+   "diam>5000": 118,
+   "two_fights": 50,
+   "job_differs_bubble": 94
+  },
+  "plays": {
+   "2|n": 38,
+   "2|wide": 29,
+   "2|job": 34,
+   "2|det": 36,
+   "3|n": 30,
+   "3|wide": 30,
+   "3|job": 24,
+   "3|det": 30,
+   "1|n": 61,
+   "1|wide": 57,
+   "1|job": 53,
+   "1|det": 61,
+   "3|two": 12,
+   "1|two": 6
+  },
+  "s": 38
+ },
+ "19f38ea6-59d3-5264-a5a1-8ae0fea2e640": {
+  "tag": [
+   "Book",
+   "hook"
+  ],
+  "over": 1525,
+  "c": {
+   "fight_s": 1950,
+   "player_s": 21072,
+   "diam>2600": 444,
+   "diam>3200": 226,
+   "diam>4000": 92,
+   "detached_s": 474,
+   "detached_player_s": 1034,
+   "detached_monk_s": 204,
+   "detached2_s": 216,
+   "job_differs_reach": 228,
+   "job_held_s": 1120,
+   "job_held_and_differs": 218,
+   "diam>5000": 20,
+   "job_differs_bubble": 56,
+   "two_fights": 12
+  },
+  "plays": {
+   "3|n": 38,
+   "3|job": 20,
+   "3|det": 26,
+   "1|n": 49,
+   "1|job": 20,
+   "1|det": 32,
+   "3|wide": 20,
+   "1|wide": 13,
+   "2|n": 10,
+   "2|wide": 4,
+   "2|job": 4,
+   "2|det": 6,
+   "1|two": 1
+  },
+  "s": 36
+ },
+ "9d84b1e6-6aef-5d0c-a417-fb87875add27": {
+  "tag": [
+   "BcS",
+   "hook"
+  ],
+  "over": 1654,
+  "c": {
+   "fight_s": 2386,
+   "player_s": 21144,
+   "diam>2600": 1008,
+   "diam>3200": 696,
+   "detached_s": 1086,
+   "detached_player_s": 3572,
+   "detached_monk_s": 710,
+   "detached2_s": 756,
+   "job_differs_reach": 648,
+   "job_held_s": 1774,
+   "job_held_and_differs": 580,
+   "diam>4000": 392,
+   "two_fights": 88,
+   "job_differs_bubble": 152,
+   "diam>5000": 140
+  },
+  "plays": {
+   "3|n": 42,
+   "3|wide": 40,
+   "3|job": 38,
+   "3|det": 42,
+   "2|n": 19,
+   "2|wide": 16,
+   "2|job": 14,
+   "2|det": 17,
+   "1|n": 52,
+   "1|wide": 46,
+   "1|job": 39,
+   "1|det": 50,
+   "1|two": 16,
+   "2|two": 3,
+   "3|two": 14
+  },
+  "s": 37
+ }
+}

@@ -98,7 +98,7 @@ energy, degen, execution; the last section says where every ruling no other page
 - A monk, when monks and damage are counted, is a backline monk only; a smiter counts as damage (R-457, R-699). A
   Ritualist is told by his bar: a spear Ritualist is one damage, a healing or protection Ritualist one monk of his
   own side and no damage, the common hybrid (Spirit Light Weapon, Bloodsong) half a damage and half a monk, so
-  counts go in halves (R-1074, amending R-457; *not built*, the next round). A backline monk is told by his bar, never by his party slot (R-698). A Monk with no heal or prot
+  counts go in halves (R-1074, amending R-457; *not built*, the next round); the hybrid is half a monk only in small fights, not at the main fight unless against a hexway, his working view to be tested (R-1088). A backline monk is told by his bar, never by his party slot (R-698). A Monk with no heal or prot
   skill seen on his bar and no healing in the match is a smite monk (R-925); any other bar that tells neither stops
   the reading.
   *As built:* his elite tells: a Smiting Prayers elite (Word of Censure, Ray of Judgment) is a smite monk whatever
@@ -382,14 +382,14 @@ energy, degen, execution; the last section says where every ruling no other page
   the main fight comes from the same ratios there, not from the monks the split brought, and goes only to a side that
   meets its ratio while the other does not; a side facing no monk there always has it (R-462, ohno v Fun 11:10), but a side with no damage in a group never
   holds the job there (R-1073). A weapon character carrying the flag, an axe or dagger Assassin included, is out of
-  his team's damage for the seconds he carries, and a play's job is read over the play (R-1064, R-1072, R-1077). His
+  his team's damage for the seconds he carries, and a play's job is read over the play (R-1064, R-1072, R-1077); for defence he still counts as a body, so a side's player difference for its own kill is its attackers less their bodies (R-1086, his working view to be tested). His
   description of how the ratio and the flag game work (R-1082: two on one kills when the monk is low or his side is
   outnumbered; both sides can hold a kill at once; flags and splits are played for a player advantage) sets the
   levels, counted in halves (R-1083): a kill is expected at two or more damage more than their monks; a chance at 1.5
   more, or one more against a lone monk whose side is outnumbered there or who is low on energy; not expected
   otherwise; both sides at 1.5 read "a chance for both". *Not built:* the next round (R-1084). A weapon character
   carrying in where a hand-off or a drop was open is a decision of its own, with no execution fault for the kill not
-  made while he carries (R-1085). A state held 10 s is too short to be a moment; the length is
+  made while he carries (R-1085). The stay: a team ahead on flags giving up flag advantage for time eight against seven, not one clean moment, and it may come twice (R-1087, his working view). A state held 10 s is too short to be a moment; the length is
   measured from his commentaries (R-1080).
 - Timing: an answer within about 15 s is on time; 60 s is late (R-116). After kills at their base, the NPC job needs
   the time to reach the pit before their base res; otherwise the job is to be out, or set for the fight, when they res

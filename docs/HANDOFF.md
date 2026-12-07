@@ -8,6 +8,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
+- **Answered 7 December, a fresh Fable read (docs/fable/fresh-read-2026-12-07.md): R-1086 to R-1088, his working view, to be tested.** A weapon carrier counts as a body for defence and is out for offence; the stay is giving up flag advantage for time eight against seven, maybe twice; the hybrid Ritualist is half a monk only in small fights. The read's changes to the next round go to Fable Analysis 27. Not blocking: one more commentary (a long eight on eight to a Lord push or 28:00); the line for a small fight, put to him with the cells when read.
+- **Round 4 complete on its branch, 7 December:** piece 3 joined, trial 47874706915 passed (1,010 matches, 323 Classic, truths 15 of 15), ENGINE_NOTES 49 filed (engine-round-4 c43cd227); r5-joined 0c2ad1f7 reads the same with its switch off. It merges to main after ten moments of each kind are read against the replay. The 14 plays whose job moved under piece 3 are not to be read as a job done (R-1085's pool).
 - **Answered 7 December, the day review's Part E: R-1083 to R-1085.** The levels of a kill to make (expected two more damage than monks; a chance 1.5 more, or one more on a lone monk outnumbered or low; both at 1.5 a chance for both); the next round in the order of R-1084, the joining of players into fights first; a weapon character carrying in where a hand-off or drop was open is a decision of its own (R-1085). Only set 3's marks wait on him.
 - **Answered 7 December, the day review: R-1072 to R-1082.** Axe and dagger Assassins are weapon characters (R-1072); a side with no damage never holds the job (R-1073); the Ritualist by his bar, in halves (R-1074); every monk's pool 62 (R-1075); the pressure line 55% (R-1076); R-1064 by the second, piece 3 "a big miss" as built (R-1077); the double run and the smite-monk defender as recommended (R-1078, R-1079); 10 s too short for a moment (R-1080); gaining on flags apart from ahead (R-1081, so "level" for a chain is redone on it); how the kill ratio and the flag game work, his words (R-1082). Piece 3's rows that still move after its mend are shown to him once (R-903).
 - **Answered 7 December, night: R-1070, R-1071.** Round 4 built by eight Opus builders at once and a joiner (fa25-parallel.md); the fifth round, the fit's build behind a switch that is off, three builders; the fit still waits (R-1055). Tests now: T6, T10, C42. The co-ordinator runs both rounds overnight.
@@ -41,7 +43,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-07; rulings to R-1085, SO THE NEXT RULING IS R-1086)
+## State (2026-12-07; rulings to R-1088, SO THE NEXT RULING IS R-1089)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving

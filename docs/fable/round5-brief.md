@@ -1,6 +1,6 @@
 # The next round's first two items: the brief (a spare Fable Analysis, 7 December 2026)
 
-For the co-ordinator, and through it for the builders. Item 9 of `day-review-2026-12-07-his-answers.md` Part C (the
+For the co-ordinator, and through it for the builders. Item 9 of `day-review-2026-12-07-answers.md (his words in Part A are kept on his machine; the co-ordinator gives them whole)` Part C (the
 joining of players into fights, rebuilt at its root) and item 10 (who is the splitting team). Ruled as the next round's
 first items (R-1084). Nothing was built: the counts below were run by scratch scripts outside the repository on a
 scratch checkout of `engine-round-4` 369bcc46 (since removed). Scripts and their outputs are in `round5-count/` beside
@@ -8,7 +8,7 @@ this file (`count.py`, `mutual.py`, `look.py`, `count_out.json`, `mutual_out.jso
 
 ## 1. Why this is first, in his words
 
-Give any builder Part A of `day-review-2026-12-07-his-answers.md` whole. The lines this item answers to:
+Give any builder Part A of `day-review-2026-12-07-answers.md` whole. The lines this item answers to:
 
 > the headline I see is that round 4 did not do what it is built for. What do we need to do to fill that gap?
 
