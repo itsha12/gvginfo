@@ -31,7 +31,7 @@ Read from:
                      running    in two phases (`phase`): "carrying", a live flag of `Moments.flag_lives` in his hands (a carry of it open at t) that
                                 is not only brought up with the team (`Moments.not_run` on the life, R-505); "going back", from the engine's set-off to
                                 his pickup (`Moments.run_starts`, `set_off`; not `not_run`)
-                     split      a member of a split record of `Moments.attempts` (not a lone "other", not left behind, R-381) inside his own span on it
+                     split      a member of a split record of `Moments.attempts` (not a lone "other", not left behind, R-381) inside his own span on it, from when he leaves (`left`) to `to`
                      defending  a defender of an enemy split record then (`answer.ids`), or an answerer of it in `facts3.split_answer` from its arrival
                                 to the split's end
                      back       stood up at his own base (alive at t, dead at some second of the last BACK_S, and at his own base or spawn when he
@@ -173,7 +173,7 @@ def _splits(M):
         for x in M.attempts():
             if x["kind"] != "split" or x.get("solo") == "other" or x.get("left_behind"): continue
             for a, mm in zip(x["ids"], x["members"]):
-                on[a].append((mm["from"], mm["to"]))
+                on[a].append((mm["left"] if mm.get("left") is not None else mm["from"], mm["to"]))   # from when he leaves (`left`), not when he arrives (Fable Analysis 26, mend 3)
             for b in (x.get("answer") or {}).get("ids") or ():
                 dfd[b].append((x["t_in"], x["t1"]))
         import facts3
