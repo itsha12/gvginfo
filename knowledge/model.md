@@ -272,6 +272,8 @@ Denning: the decisions that create the situations (flags, splits) are made to ge
 
 For every decision: the players in it; who was away and why, each second, and the seconds each team spent a body down and a body up (a runner counts away once he is more than 1,300 from every team mate not on an errand); the first death in the window and the deaths each way after it; the same numbers over the 30 s before; the fight terms above over the window; the flag tally and the pit and stand at its start and end; both teams' lower monk band at its start and end; kills ahead at its start; Denning's test of whether a run was possible at all (R-1014: a carrier alive, the flag at home or in hand, the run fits before their boost); the decision before it of the same kind. "After our cap" also stores the wait to the set-off and the seconds sat with all eight at home, as seconds, not cut into a "stay" class; "flag in a fight" stores which of the three trades the carrier made (carried in, handed off, dropped), none a fault. When both teams have players out, who is "the split" is not settled (item 10): the other team's splits are named and nothing is called.
 
+Beside the decisions, one block a match (`bodies`) keeps, second by second, each team's dead, who is on a split or answering one, each errand and the second the player left his team, the main team's lower monk band and the damage the team's players at home take: the flag run's cost (deaths each way while the runner is away, damage taken, monk energy) is read from it.
+
 The kills a team would usually make on those terms are not in the decision: they come from the kill table above, priced on the stored seconds, so a decision can be read as kills bought or given up.
 
 ## What waits

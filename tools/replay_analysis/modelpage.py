@@ -245,6 +245,9 @@ def records_lines():
         "stores the wait to the set-off and the seconds sat with all eight at home, as seconds, not cut into a \"stay\" class; \"flag in a fight\" stores "
         "which of the three trades the carrier made (carried in, handed off, dropped), none a fault. When both teams have players out, who is \"the "
         "split\" is not settled (item 10): the other team's splits are named and nothing is called.", "",
+        "Beside the decisions, one block a match (`bodies`) keeps, second by second, each team's dead, who is on a split or answering one, each "
+        "errand and the second the player left his team, the main team's lower monk band and the damage the team's players at home take: the "
+        "flag run's cost (deaths each way while the runner is away, damage taken, monk energy) is read from it.", "",
         "The kills a team would usually make on those terms are not in the decision: they come from the kill table above, priced on the stored "
         "seconds, so a decision can be read as kills bought or given up.", ""]
 
