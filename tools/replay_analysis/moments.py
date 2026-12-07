@@ -433,34 +433,120 @@ class Moments:
         return cut
 
     def _groups_by_acts(self, t):
-        """The groups of `_acts_raw`, held steady (round 5, item 9; Fable Analysis 27 asked that the new groups be no less steady than the old): two
-        living players are in one group at second t when `_acts_raw` puts them in one group in more than half of the seconds from FIGHT_HOLD_S before t
-        to FIGHT_HOLD_S after it in which both are alive. A player away from his fight for less than about JOIN_S has not left it (R-579), and a 4 v 4
-        that is a 3 v 4 for 3 s was a 4 v 4 (R-488). The groups are the players so joined, chained."""
-        m, AL = self.m, self.AL
-        live = [a for a in m.PL if AL[a][t]]
-        span = [u for u in range(max(t - FIGHT_HOLD_S, 0), min(t + FIGHT_HOLD_S, self.T) + 1) if u <= self.over]
-        lab = []
-        for u in span:
-            g_of = {}
-            for i, g in enumerate(self._acts_raw(u)):
-                for a in g: g_of[a] = i
-            lab.append(g_of)
-        near = collections.defaultdict(set)
-        for i, a in enumerate(live):
-            for b in live[i + 1:]:
-                both = [L for L in lab if a in L and b in L]
-                if both and 2 * sum(1 for L in both if L[a] == L[b]) > len(both): near[a].add(b); near[b].add(a)
-        seen, out = set(), []
+        """The groups at second t: the players who hold one followed fight's label (`_followed`), and each team's rest near one another
+        (FIGHT_LINK) as groups of one team. Nothing is chained after the labels, so a player is in one fight or none."""
+        lab = self._followed()[t]
+        live = [a for a in self.m.PL if self.AL[a][t]]
+        gs = collections.defaultdict(list)
         for a in live:
-            if a in seen: continue
-            c, todo = [], [a]
-            while todo:
-                x = todo.pop()
-                if x in seen: continue
-                seen.add(x); c.append(x); todo += [y for y in near[x] if y not in seen]
-            out.append(c)
+            if lab.get(a) is not None: gs[lab[a]].append(a)
+        out = [gs[k] for k in sorted(gs)]
+        left = [a for a in live if lab.get(a) is None]
+        for tm in self.st.teams:
+            xs = [a for a in left if self.m.team(a) == tm]
+            near = collections.defaultdict(set)
+            for i, a in enumerate(xs):
+                for b in xs[i + 1:]:
+                    if self._reach(self.P[a][t], self.P[b][t]) < FIGHT_LINK: near[a].add(b); near[b].add(a)
+            seen = set()
+            for a in xs:
+                if a in seen: continue
+                c, todo = [], [a]
+                while todo:
+                    x = todo.pop()
+                    if x in seen: continue
+                    seen.add(x); c.append(x); todo += [y for y in near[x] if y not in seen]
+                out.append(c)
         return out
+
+    def _followed(self):
+        """Every fight of the match followed through time (round 5, item 9, Fable Analysis 27's answer, fa27-r5-9-answer.md): R-464, R-350 and R-579
+        applied to the groups. Returns, for every second, {player: the label of the fight he is in, or None}. Read from `_acts_raw`, the fights of
+        each second on their own, in order:
+          1. A fight that divides: a part of a followed fight that the raw fights have apart from the rest, holding both teams, is a fight of its own
+             only when the raw fights keep it apart (no raw fight holding most of each) for JOIN_S from the second it parted, dated from then.
+          2. Two fights that come together: two followed fights are one only when the raw fights hold them together (one raw fight holding most of
+             each: a player or two crossing over is a player joining, 3) for JOIN_S from the second they met, dated from then; the larger keeps its label. A merge of three seconds is no merge (R-488).
+          3. A player joins once and leaves once. With no fight, he joins the one the raw reading puts him in, at once (he acts in it or stands within
+             an aggro bubble of it). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
+             for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every player of it and acting on none of them.
+             Left for another fight, he is in that one from the same second; a backline monk is held the same way, with no distance of his own.
+          4. A dead player holds no label. A raw fight holding nobody already in a fight starts a new one."""
+        if getattr(self, "_fol", None) is not None: return self._fol
+        m, P, AL, T = self.m, self.P, self.AL, self.T
+        two = lambda xs: len({m.team(x) for x in xs}) == 2
+        raw, rof = [], []
+        for t in range(T + 1):
+            gs = [g for g in self._acts_raw(t) if two(g)] if any(AL[a][t] for a in m.PL) else []
+            raw.append(gs); rof.append({a: i for i, g in enumerate(gs) for a in g})
+        def together(u, xs, ys):                             # one raw fight at second u holds a player of each set
+            return any(rof[u].get(x) is not None and rof[u].get(x) == rof[u].get(y) for x in xs for y in ys)
+        def rhome(u, xs):                                    # the raw fight holding more than half of the living players of a set at second u
+            live = [x for x in xs if AL[x][u]]
+            c = collections.Counter(rof[u][x] for x in live if rof[u].get(x) is not None)
+            k = c.most_common(1)
+            return k[0][0] if k and 2 * k[0][1] > len(live) else None
+        def one(u, xs, ys):                                  # two sets are one fight at second u: one raw fight holds most of each
+            h = rhome(u, xs)
+            return h is not None and h == rhome(u, ys)
+        def window(t): return range(t, min(t + JOIN_S, T + 1))
+        def out_of(a, u, mates):                             # player a is out of the fight of `mates` at second u
+            if not AL[a][u]: return True
+            live = [b for b in mates if b != a and AL[b][u]]
+            if not live: return True
+            if together(u, [a], live): return False
+            if rof[u].get(a) is not None: return True          # in another raw fight
+            if any(self._reach(P[a][u], P[b][u]) < FIGHT_HOLD for b in live): return False
+            acts = {(x, y) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1) for x, y in self.acts.get(v, ())}
+            return not any((a, b) in acts or (b, a) in acts for b in live)
+        lab, nxt, fol = {}, [0], []
+        def new_id(): nxt[0] += 1; return nxt[0]
+        for t in range(T + 1):
+            lab = {a: f for a, f in lab.items() if AL[a][t]}           # 4: the dead hold no label
+            mem = collections.defaultdict(set)
+            for a, f in lab.items(): mem[f].add(a)
+            # 1: a fight that divides
+            for f, xs in list(mem.items()):
+                parts = collections.defaultdict(set)
+                for a in xs:
+                    if rof[t].get(a) is not None: parts[rof[t][a]].add(a)
+                if len(parts) < 2: continue
+                main = max(parts.values(), key=lambda q: (len(q), -min(q)))
+                for q in parts.values():
+                    if q is main or not two(raw[t][rof[t][next(iter(q))]]): continue
+                    rest = xs - q
+                    if all(not one(u, q, rest) for u in window(t)):
+                        g = new_id()
+                        for a in q: lab[a] = g
+                        mem[f] -= q; mem[g] = set(q)
+            # 2: two fights that come together
+            for i, g in enumerate(raw[t]):
+                fs = sorted({lab[a] for a in g if lab.get(a) is not None}, key=lambda f: (-len(mem[f]), f))
+                for f in fs[1:]:
+                    if all(one(u, mem[fs[0]], mem[f]) for u in window(t)):
+                        for a in mem[f]: lab[a] = fs[0]
+                        mem[fs[0]] |= mem[f]; mem[f] = set()
+            # 3: joining and leaving
+            for i, g in enumerate(raw[t]):
+                fs = collections.Counter(lab[a] for a in g if lab.get(a) is not None)
+                home = fs.most_common(1)[0][0] if fs else None
+                for a in g:
+                    f = lab.get(a)
+                    if f == home and f is not None: continue
+                    if f is None:
+                        if home is None: home = new_id()
+                        lab[a] = home; mem[home].add(a); continue
+                    if all(out_of(a, u, mem[f]) for u in window(t)):      # he has left his fight, from this second
+                        mem[f].discard(a)
+                        if home is None: home = new_id()
+                        lab[a] = home; mem[home].add(a)
+            for a in [a for a in lab if rof[t].get(a) is None]:
+                f = lab[a]
+                if all(out_of(a, u, mem[f]) for u in window(t)):
+                    mem[f].discard(a); del lab[a]
+            fol.append(dict(lab))
+        self._fol = fol
+        return fol
 
     def _acts_raw(self, t):
         """The groups read from who is fighting whom (round 5, item 9, R-1084; ENGINE_NOTES 12). A fight is players of the two teams acting on each
