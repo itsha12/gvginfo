@@ -5,7 +5,7 @@ Facts only: no play is added or moved, no card, no wording, and nothing reads th
 the match clock is no death (J1). A moment needs 20 s of match left. Agents are agent numbers; the joiner turns them into role names at storage.
 
 The four kinds, as head 3 fixes them (team `tm` is the team whose moment it is):
-  job      a group's `job_carrier_out` becomes tm's, or stops being tm's, and stays so 10 s. The group is followed from stretch to stretch by
+  job      a group's `job_carrier_out` becomes tm's, or stops being tm's, and stays so 20 s (R-1080). The group is followed from stretch to stretch by
            the players it shares: one that splits goes on in each part and one that merges in the merged group, so a take is the job arising
            where no group it came from held it, and a loss is the job gone from every group it goes on in.
   flag     (B) tm's cap with their flag not in: a run of theirs set off and not ended (decision B, R-546);
@@ -25,8 +25,8 @@ The four kinds, as head 3 fixes them (team `tm` is the team whose moment it is):
                distance to their own base falls by less than FIGHT_CLOSE), and none of them in a split's defence (piece 1's why `defending`).
            A "nothing" moment stands at the end of its window (the second the thing was not done by); its cause is the cause of the moment it
            follows (`follows`).
-  on_our_ground (kind 5, from C40's H19b) a player or group of theirs in tm's base or pit (`Moments.in_base_of`) for 10 s with no split
-           record of `Moments.attempts` on him and no push play of theirs ("push flagger", "flagger pushed") over those seconds; the moment stands 10 s after it began.
+  on_our_ground (kind 5, from C40's H19b) a player or group of theirs in tm's base or pit (`Moments.in_base_of`) for 20 s (R-1080) with no split
+           record of `Moments.attempts` on him and no push play of theirs ("push flagger", "flagger pushed") over those seconds; the moment stands 20 s after it began.
            A main team push record is no push play (his co-ordinator's answer, decided by Claude): each moment names the push records of
            theirs it falls in (`push_record`), or None.
            Counted first: over one a match-minute, the reading stops and says so.
@@ -41,7 +41,8 @@ are read at need from flagstate.flag_at. A state that cannot be read stops the r
 import bisect, collections
 from common import FIGHT_CLOSE, BOOST_EVERY
 
-JOB_STAYS_S = 10            # head 3, 1: the job changes and stays 10 s
+JOB_STAYS_S = 20            # head 3, 1: the job changes and stays 20 s (R-1080: 10 s is too quick to be a moment; his called jobs held a median 14 s
+                            # unbroken in the stored state, 44 s over gaps of 12 s or less, so nothing above the floor of 20; the day review, Part C 6)
 NOTHING_S = 20              # head 3, 4 (b) to (d): held 20 s with nothing done
 SENT_S = 10                 # head 3, 4 (a): no set-off in 10 s after the cap
 OVERCAP_S = 15              # 4 (a) as amended: their flag landed in the 15 s before our cap (our overcap)
@@ -52,7 +53,8 @@ T1_HYP = {"under 0.6": {"id": "T1", "reads": "holds", "words": "running again at
           "1.3 or more": {"id": "T1", "reads": "too few", "words": "too few spots to read"}}
 T1_WAITING = {"id": "T1", "words": "our flag waiting at the stand when theirs lands: about 0.36 flags ahead at two and at four minutes, our cap about 40 s sooner",
               "source": "t1-power-running.md, section 1 and 6"}
-GROUND_S = 10               # kind 5: in our base or pit for 10 s
+GROUND_S = 20               # kind 5: in our base or pit for 20 s (R-1080; the stays he called in the three commentary games lasted 20 to 332 s,
+                            # the shortest 20 s, median 47; the day review, Part C 6)
 GROUND_STOP = 1             # kind 5: over one a match-minute, stop and report
 PUSH_PLAYS = ("push flagger", "flagger pushed")
 BOOST_NEAR_S = 60           # head 3, 2: their boost inside 60 s
@@ -274,7 +276,7 @@ def find(M, state, attempts, pressure, plays):
             if any(S.S[p[0]]["t0"] <= x[0] <= S.S[p[0]]["t1"] + 1 and x[2] in _members(S.S[p[0]]["groups"][p[1]], 3 - tm) for p in path): return True
         return False
 
-    # ---- on_our_ground (kind 5, from C40, H19b): a player or group of theirs in our base or pit for 10 s with no split record and no push play
+    # ---- on_our_ground (kind 5, from C40, H19b): a player or group of theirs in our base or pit for 20 s with no split record and no push play
     # over those seconds; counted first, and over one a match-minute the reading stops (Fable Analysis 25)
     cover = collections.defaultdict(list)                  # agent -> [(from, to)] on split records (a main team push record is no push play)
     for x in M.attempts():
@@ -307,7 +309,7 @@ def find(M, state, attempts, pressure, plays):
     if n5 > GROUND_STOP * over / 60:
         raise ValueError(f"statemoments: on_our_ground fires {n5} times in {over / 60:.1f} match-minutes, over {GROUND_STOP} a minute: stopped and reported (Fable Analysis 25)")
 
-    # ---- job: a group's job_carrier_out becomes tm's or stops being tm's, and stays 10 s. The group is followed by the players it shares
+    # ---- job: a group's job_carrier_out becomes tm's or stops being tm's, and stays 20 s (R-1080). The group is followed by the players it shares
     # (`_State.children`): a take is the job arising where none of the groups it came from held it; a loss, the job gone from every group a group
     # goes on in (a part splitting off without the job, while the rest keeps it, is no loss)
     J = lambda a, b: _job(S.S[a]["groups"][b].get("job_carrier_out"))
