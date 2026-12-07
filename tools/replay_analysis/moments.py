@@ -3673,9 +3673,10 @@ def match_records(rid):
 
 # ---- engine round 4, the joiner (R-1067, R-1070; Fable Analysis 25, fa25-parallel.md piece 9): the state as he reads it, stored beside the records.
 # Facts only: no play reads any of it, and none is added or moved (R-496). Each piece is joined behind its own switch, in the order the co-ordinator
-# set (1, 2, 5, 6, 7, then 4; piece 3, R-1064 in the callers, and piece 8, the chains, held). Agents are agent numbers inside; role names at storage.
-R4_JOINED = {"state": True, "job_stretch": True, "state_moments": True, "flag_chain": False}
+# set (1, 2, 5, 6, 7, 4, then 8; piece 3, R-1064 in the callers, held). Agents are agent numbers inside; role names at storage.
+R4_JOINED = {"state": True, "job_stretch": True, "state_moments": True, "flag_chain": True}
 R4_CLOCK_S = 5          # the lead and the boost clocks are kept every 5 s (fa25-parallel.md piece 9)
+R4_LINK_S = 5           # a chain's link carries the state moments within this many seconds of it, by their index in `state_moments` (decided by Claude: one clock step)
 R4_AGENT_KEYS = {"ids", "carrier", "runner", "agent", "agents", "who", "by", "on", "target", "attackers", "by_build", "second", "res_ready_by",
                  "carriers_out", "at_home", "carrying"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
 R4_AGENT_MAPS = {"away", "hindered"}                         # the fields keyed by agent
@@ -3785,9 +3786,18 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
         import statemoments
         if ex.get("tested_after_cap") is not None: M._tested_after_cap = ex["tested_after_cap"]
         out["state_moments"] = _r4_names(m, statemoments.find(M, S, ATT_, PRS_, P))
-    if R4_JOINED["flag_chain"]:                               # piece 8, held: the joining code is here and off until its reset is answered
+    if R4_JOINED["flag_chain"]:                               # piece 8 (r4-8 e2354d82, level read on holds of the stand, fa26-chains.md)
         import flagchain
-        out["flag_chain"] = _r4_names(m, flagchain.chains(M))
+        out["flag_holds"] = flagchain.holds(M)                # the chains' `holds` are indices into this list
+        sm = out.get("state_moments") or []
+        C = flagchain.chains(M)
+        for c in C:
+            for k in c.get("links") or ():
+                d = k.get("detail")
+                if isinstance(d, dict) and d.get("deaths"):   # [[second, agent]]: the agent named like every other
+                    d["deaths"] = [[s, _r4_name(m, a) if a in m.PL else a] for s, a in d["deaths"]]
+                k["state_moments"] = [i for i, x in enumerate(sm) if abs(x["t"] - k["t"]) <= R4_LINK_S]   # the joiner attaches them (fa25-parallel.md piece 8)
+        out["flag_chain"] = _r4_names(m, C)
     return out
 
 
