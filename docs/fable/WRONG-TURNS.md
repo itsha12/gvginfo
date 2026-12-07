@@ -37,6 +37,7 @@ missed it. A check that keeps missing is changed (`docs/WORKFLOW.md`, "What he s
 | 29 | A cost filed from one side of an exchange (H34: "costs our own flag") while the other side moved more | Where a choice trades flags, file both sides and the net |
 | 30 | A stored value named for its outcome when it reads the attempt (reading 3's "resed within 20 s" is a res begun; 944 came back by the base res) | Name a stored value for what it reads; store the attempt and the outcome apart |
 | 31 | His commentary was first read against the stored report files of 2 December (the old engine), not against his rulings, the tested hypotheses and the stored facts: five things were called "not seen" that were ruled and built, and power running was called untested when H29 holds (Fable Analysis 24, 6 December) | Read anything of his against the rulings, the hypotheses and the engine as built on main, never against an old stored report |
+| 32 | "Inside 10 s after their cap is the line" (C34, put to him 6 December), a clock fault: the kit counted a runner as out when he left his base with the flag, a middle 26 s after he set off; 427 of 457 had set off before the cap. The second clock fault on the same decision (row 23, and Fable Analysis 24's) | A flag test uses the engine's set-off, and shows its band against the other clock before any result is read |
 
 ## What keeps missing
 Three of eight are definitions not checked against their own terms before a builder ran them (4, 5, 6): a
