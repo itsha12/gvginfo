@@ -3,7 +3,7 @@
 Distances are game units, times seconds unless named *_t (tenths). Thresholds are Denning's anchors where he gave one
 (knowledge/tactics.md), otherwise first guesses to calibrate on data/review_labels.json and, after the bulk pull, on
 benchmarks."""
-import json, os
+import collections, json, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -444,6 +444,16 @@ def carriers_out(m, st, ids, t):
     """How many of these players are weapon characters carrying a flag at second t: R-1064 takes them out of their team's damage count while they carry."""
     c = set(st.carrier(t))
     return sum(1 for a in ids if a in c and weapon_character(m, a))
+
+
+def carriers_out_over(m, st, ids, t0, t1):
+    """R-1064 by the second (R-1077) over a play from t0 to t1: the number of these players who are weapon characters carrying a flag that held for the greater
+    part of the play's seconds (a tie counts the fewer out). A carrier who hands off or drops after a few seconds is counted in for the play (his word, hold v
+    Men: "they carry on weapon damage dealers for very small portions but hand off or drop flag"). Decided by Claude: the share of seconds, not one second."""
+    t0, t1 = int(t0), max(int(t0), int(t1))
+    n = collections.Counter(carriers_out(m, st, ids, t) for t in range(t0, t1 + 1))
+    top = max(n.values())
+    return min(k for k, v in n.items() if v == top)
 
 
 def line(m, a):

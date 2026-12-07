@@ -35,7 +35,7 @@ import collections, json, os, statistics, sys
 from common import (CONSEQ_S, MEET_R, OPEN_FROM_S, OPEN_BY_S, OPEN_S, STAND_R, MERGE_S, FIGHT_ACT, FIGHT_CLOSE, FIGHT_HOLD_S, HOLD_S, HANDOFF_GAP_S, REPO, READ_TO, SPLIT_STEP, SPLIT_GAP_S, FIGHT_LINK, JOIN_S, JOIN_LOOK_S, NPC_NEAR, can_kill, SOH_REMOVED, RUN_SPEED, GROUND_JUMP, RES_EVERY, BOOST_EVERY, BOOST_WARN_S, BOOST_LATE_S, LEAD_HALF, LEAD_ONE, CARRY_SPEED, PIT_R,
                     FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE)
 from state import d
-from common import line as _line, RETURN_R, backline_monk, carriers_out
+from common import line as _line, RETURN_R, backline_monk, carriers_out_over
 
 HOMEG = ("pit", "base", "front door", "back door", "front footies", "back footies")
 _BENCH = None
@@ -1081,7 +1081,7 @@ def split_plays(M, K):
             ga, gd = K.gain(tm, p0, e1), K.gain(foe, p0, e1)
             ms, md = sum(map(is_monk, Sp)), sum(map(is_monk, Dp))          # monks the split brought, monks defending it
             mid = (p0 + p1) // 2 // S_ * S_
-            co = lambda ids_: carriers_out(m, st, ids_, mid)               # R-1064: a weapon character carrying a flag at the phase's middle is out of the damage count
+            co = lambda ids_: carriers_out_over(m, st, ids_, p0, p1)       # R-1064 by the second (R-1077): a weapon character out for the phase when he carries for the greater part of it
             dmg_s, dmg_d = k - ms - co(Sp), n - md - co(Dp)
             ma, mdn = set(tl[mid][tm]["ids"]) - set(Sp), set(tl[mid][foe]["ids"]) - set(Dp)
             main = {"own": [len(ma) - sum(map(is_monk, ma)) - co(ma), sum(map(is_monk, ma))], "theirs": [len(mdn) - sum(map(is_monk, mdn)) - co(mdn), sum(map(is_monk, mdn))]}      # [damage, monks] of each main team's fight, the split and its defenders left out
@@ -1343,7 +1343,7 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         bes = lambda b: {"deaths": [dA(b), dB(b)], "npcs": [K.npcs(tm, t, b), K.npcs(foe, t, b)], "flag_lead": [K.lead(tm, t), K.lead(tm, b)], "lasted_s": e["last"] - e["start"]}
         back, push = c in ("retreat down the ladder", "fall out"), c in ("push up", "push in", "push their flagger")
         monk = lambda a: backline_monk(M.m, a)
-        dmg_own, monks_their = sum(1 for a in e["ids"][tm] if not monk(a)) - carriers_out(M.m, st, e["ids"][tm], int(t)), sum(1 for a in e["ids"][foe] if monk(a))      # R-1064: a weapon character carrying is out
+        dmg_own, monks_their = sum(1 for a in e["ids"][tm] if not monk(a)) - carriers_out_over(M.m, st, e["ids"][tm], int(t), int(e["last"])), sum(1 for a in e["ids"][foe] if monk(a))      # R-1064 by the second (R-1077): out when he carries for the greater part of the play
         kill_on = can_kill(dmg_own, monks_their)                          # R-457 in the main fight too (his marks, hdm v hook 4:12, 6:52: "2 damage v 2 monks again")
         kw = dict(source=src, numbers_side=side, call=c, numbers=x["scenario"]["parts"]["numbers"], numbers_end=int(e["last"]))
         kw.update(_numbers_at(M, tm, int(t), e))

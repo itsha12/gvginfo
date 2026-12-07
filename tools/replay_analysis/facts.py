@@ -17,7 +17,7 @@ what differs. A fact that cannot be read is stored as not read with its reason, 
 
 In code: add(M, EX, attempts, deaths, plays, recs, pressure) runs every head in place and returns what goes on the match's record (moments.match_records)."""
 import bisect, collections, math
-from common import monk_kind, line, CAST_R, carriers_out
+from common import monk_kind, line, CAST_R, carriers_out, carriers_out_over
 
 # ---- the defending team's players by the second (C23's states, c23_ex.py and c26_ex.py; H47, H47b)
 LAG = 1                        # an attempt or a death is read on the state of the second before it (c23_h47.py's LAG)
@@ -758,13 +758,15 @@ def ratio_job(dmg_k, mon_k, dmg_o, mon_o):
     return "neither meets"
 
 
-def main_counts(M, tm, t, carrier_out=True):
+def main_counts(M, tm, t, carrier_out=True, t_end=None):
     """[damage dealers (R-457: not a backline monk), backline monks] of team tm's main group (Moments.MAIN) at second t (c18_ex.py's samples). A weapon character
-    carrying a flag is out of the damage count (R-1064); carrier_out=False gives the count before it (`main_damage_all`)."""
+    carrying a flag is out of the damage count (R-1064), by the second (R-1077): with t_end, out when he carries for the greater part of t to t_end;
+    carrier_out=False gives the count before it (`main_damage_all`)."""
     u = min(max(int(t), 0), len(M.MAIN[tm]) - 1)
     g = M.MAIN[tm][u] or frozenset()
     mk = sum(1 for a in g if monk_kind(M.m, a) == "backline")
-    return [len(g) - mk - (carriers_out(M.m, M.st, g, u) if carrier_out else 0), mk]
+    if not carrier_out: return [len(g) - mk, mk]
+    return [len(g) - mk - (carriers_out_over(M.m, M.st, g, u, t_end) if t_end is not None else carriers_out(M.m, M.st, g, u)), mk]
 
 
 def ratio_plays(M, plays):
@@ -787,7 +789,8 @@ def ratio_plays(M, plays):
             p.setdefault("facts", {})["ratio"] = r
         elif p["play"] == "numbers":
             tm = p["tm"]
-            own, th = main_counts(M, tm, p["t0"]), main_counts(M, 3 - tm, p["t0"])
+            te = p.get("numbers_end", p["t0"])                            # the play's seconds (R-1077: a carrier read over the play, as jobs.py's kill_on)
+            own, th = main_counts(M, tm, p["t0"], t_end=te), main_counts(M, 3 - tm, p["t0"], t_end=te)
             r = {"main": {"own": own, "theirs": th}, "at": p["t0"], "main_damage_all": {"own": main_counts(M, tm, p["t0"], False)[0], "theirs": main_counts(M, 3 - tm, p["t0"], False)[0]}}
             if min(sum(own), sum(th)) > 0: r["at_main"] = ratio_job(own[0], own[1], th[0], th[1]); r["hyp"] = [dict(H41, case=f"at the main fight {r['at_main']}")]
             else: r["at_main_not_read"] = "a main group with nobody in it"; r["hyp"] = []
