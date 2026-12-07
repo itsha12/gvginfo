@@ -31,8 +31,12 @@ stored record read back from an end (R-1069), not a call made at the second.
                  cap             a capture (`GameState.caps`); size = tm's lead with the cap landed less just before it;
                                  detail "held_s": how long the other team had held the stand when it was capped over (its
                                  boost clock, from the start of its hold), None on a free stand.
-                 next flag late  from a team's cap to its next pick-up, less the free walk from stand to spawn (RUN_SPEED,
-                                 the walk `_trip` takes), less SET_OFF_S; t = the pick-up; size = minus that over the hall's
+                 next flag late  from a team's cap to its next pick-up; late seconds = the wait beyond SET_OFF_S (cap to set-off
+                                 less 10 s, not under 0; R-1057's figure is the set-off's alone) + `walk_lost_s` (Fable Analysis 26,
+                                 fa26-round4.md); where there is no set-off or no walk from it, as first built: cap to pick-up less
+                                 the free walk from stand to spawn (RUN_SPEED, the walk `_trip` takes), less SET_OFF_S (`sized_on`
+                                 says which). detail also: "late_s", "own_stand_s" (seconds of the span with the team's own stand
+                                 held), "boosts" (its boosts landed in the span), no cut-off on either. t = the pick-up; size = minus that over the hall's
                                  run time, at most 1 (while nobody brings it, the team's next flag stands at 0 in its tally).
                                  detail: "cap", "set_off" (None where the runner was at the spawn already), "pickup",
                                  "wait_s" (cap to set-off), "walk_lost_s" (set-off to pick-up beyond the free walk from where
@@ -133,8 +137,6 @@ def _events(M, trip):
         if pick is None or not (0 <= pick < over): continue
         prev = max((c for c in capped[tm] if c <= pick), default=None)
         if prev is None or any(prev < L["start"] < pick - 3 for L in M.flag_lives() if L["team"] == tm): continue      # the cap just before this flag's own life
-        late = pick - prev - free[tm] - SET_OFF_S
-        if late <= 0: continue
         off = f.get("off")
         if off is None and f["s0"] < pick: off = f["s0"]                    # the row's s0: the second he went for it, else the pick-up (jobs._flag_rows)
         who = next((a for a in st.players[tm] if m.roles[a] == f["runner"]), None)
@@ -142,11 +144,19 @@ def _events(M, trip):
         if off is not None and who is not None:
             w = _walk_from(M, who, tm, off)
             if w is not None: walk_lost = round(pick - off - w / RUN_SPEED, 1)
+        if off is not None and walk_lost is not None:                      # Fable Analysis 26 (fa26-round4.md, mend 5): the 10 s is R-1057's figure for the set-off,
+            late, sized = max(off - prev - SET_OFF_S, 0) + max(walk_lost, 0), "wait and walk"     # so it comes off the wait only
+        else:                                                              # no set-off or no walk from it (he was at the spawn already): the whole span, as first built
+            late, sized = pick - prev - free[tm] - SET_OFF_S, "cap to pick-up"
+        if late <= 0: continue
         p0 = max((p for p in picks[tm] if p < pick), default=0)
         deaths = sorted([round(td, 1), a] for a in st.players[tm] for td in st.death_times.get(a, ()) if 0 <= td < over and p0 <= td <= pick)
+        own = sum(1 for u in range(int(prev), int(pick)) if _stand_owner_at(M, u + 0.5) == tm)      # seconds of the span with its own stand held (no cut-off)
+        boosts = [round(u, 1) for u, h in M._boosts() if h == tm and prev <= u <= pick]            # its boosts landed in the span (no cut-off)
         out.append({"t": round(pick, 1), "tm": tm, "kind": "next flag late", "size": round(-min(late / trip[tm], 1), 2), "who": who,
                     "detail": {"cap": round(prev, 1), "set_off": None if off is None else round(off, 1), "pickup": round(pick, 1),
-                               "wait_s": None if off is None else round(off - prev, 1), "walk_lost_s": walk_lost, "deaths": deaths}})
+                               "wait_s": None if off is None else round(off - prev, 1), "walk_lost_s": walk_lost, "late_s": round(late, 1),
+                               "sized_on": sized, "own_stand_s": own, "boosts": boosts, "deaths": deaths}})
     for a, ts in st.death_times.items():                                    # the runner's deaths
         tm = m.team(a)
         if tm not in st.teams: continue
