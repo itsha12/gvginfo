@@ -5,7 +5,8 @@ Denning (7 December): "we just need to make sure the decisions that create these
 underpinning of most of these decisions are to get to the ratios we want in order to kill." So the unit is the decision, not the moment: for each one
 the record says what it did to the bodies and the ratio, for how long, what it bought elsewhere, and what this team got.
 
-    record(M, rid, S, job_stretch=None) -> {"decisions": [...], "note": ...}   called by `moments.round4` behind `R5_RECORDS["decisions"]`
+    record(M, rid, S, job_stretch=None) -> {"decisions": [...], "cells": [...]}   called by `moments.round4` behind `R5_RECORDS["decisions"]`;
+                                           `cells` holds each terms cell of item 11 once, the fights' `terms_s` keys are its indices
     could_run(M, tm, t)                 -> R-1014's three tests at second t, the engine's function (Fable Analysis 27, section 4)
 
 The kinds (Fable Analysis 27's four answers, section 5):
@@ -14,9 +15,10 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        the wait from it in seconds (the run again after our cap is this one record with both clocks, answer 2); the flag held in hand at
                        the stand by the stand's holder (`held_at_stand`: seconds, the carrier and his kind, R-1086; a field on the run, answer 3)
   double run           R-1078: the second runner's set-off to both back (the capper of the life before and this runner)
-  after our cap        one decision a cap of the team, three branches (answer 2): "set off" (the wait in seconds, never cut at 10), "stay" (C1b of
-                       brief-r5-counts, one stay a cap, the tries inside it linked: r5-C1's third answer), "could not" (R-1014 fails at the cap, with
-                       why); and "neither" where none of the three came before the next cap or the match's end (said, never a blank, R-460)
+  after our cap        one decision a cap of the team (answer 2, and digest 3's first change: no "stay" class cut by a label): from the cap to what
+                       ended the wait (our set-off, the lead gone, a boost, a death on its side, our next cap, the match over); the wait to our set-off in
+                       seconds (negative for a double run); `held_s`, the seconds in it that meet C1b of brief-r5-counts (kept as seconds); R-1014 at the
+                       cap (`could_not` where it fails, with why). Readings choose their lengths and show the spread
   flag on the ground   our flag lying on the ground after our cap, ahead, nobody of ours going for it (answer 4): where it lies and who dropped it
   split                its first member's `left` to the split record's end (`Moments.attempts`)
   answer to a split    the first answerer's first "defending" second, or the split's arrival with nobody sent; stored in halves: nobody, a monk, a
@@ -25,14 +27,15 @@ The kinds (Fable Analysis 27's four answers, section 5):
   flag in a fight      R-1085: a carrier whose flag is "carried" in a group that holds enemy players, to the cap, the hand-off, the drop, or his leaving.
                        Three branches, each a trade, none a fault: carried in, handed off, dropped; with the carrier's kind and the ratio the carry made
 
-Every decision: id, team, kind, t0, t1, players, link; `numbers` (who is away: final) and `before` (the same over the 30 s before); `fights` (the fight
+Every decision: id, team, kind, t0, t1, players, link; `kills_ahead` at its start (digest 3: behind or level, 1 to 3 up, 4 or more up); `numbers`
+(who is away: final; a runner counts away once he has left his team, r5-runs' item 4; with the first death and the deaths each way after it) and `before` (the same over the 30 s before); `fights` (the fight
 terms of item 11's record over the window, each side: on the old groups); `elsewhere` (the tally and gaining at start and end, NPCs, boosts); `band`
-(each side's lower backline monk at start and end); `could_run` (R-1014 at the start); `prev` (the decision before it of the same kind by the same team);
+(each side's lower backline monk in its main team at start and end, as item 11 reads it); `could_run` (R-1014 at the start); `prev` (the decision before it of the same kind by the same team);
 `overlaps` (every other decision of the same team whose window meets it, named: the whole window is carried, nothing is shared out, answer 1);
 `no_kill` (the job-stretch records over the window, the link only, R-1084). The usual kills on those terms are not stored here: they need item 11's
 table over the counted matches (read by folds); the seconds on each set of terms are stored so the table pass can price them."""
 import collections, statistics
-from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP
+from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_RANGE
 from energy import pool_band
 
 JOIN = 12            # R-350: a player counts in a fight after 12 s in it; a runner is back once with his main team that long
@@ -186,18 +189,57 @@ def record(M, rid, S, job_stretch=None):
         return over, "match over"
 
     def band(tm, t):
-        """The team's lower backline monk's band at t: every living backline monk of the team read; "none" with none alive, None where one is not read."""
+        """The team's lower backline monk's band at t, from the backline monks in its main team as item 11 reads it (`killrate._band` on its living
+        players the stored state does not name as away): "none in the main team" with none there; None where one is not read."""
         u = min(max(int(t), 0), over)
-        mk = [a for a in backline if team_of[a] == tm and M.AL[a][u]]
-        if not mk: return "none alive"
-        if not E.ok: return None
-        R = [E.pool_at(a, u) for a in mk]
-        if any(r is None or r.get("pool") is None for r in R): return None
-        return pool_band(min(r["pool"] for r in R))
+        A = away(u)
+        if A is None: return None
+        ids = [a for a in st.players[tm] if M.AL[a][u] and a not in A]
+        b, _nr = killrate._band(M, E, ids, u)
+        return "none in the main team" if b == "none" else b
+
+    # ---- r5-runs' item 4 "away" (Fable Analysis 27, digest 3, section 1, decided): a runner is away once he has left his main team: from the first
+    # second of his errand (the stored "running" why to back with his main team for R-350's 12 s, his death or the match's end) at which he stands
+    # more than FIGHT_RANGE from every living team mate not on an errand, to the errand's end. A runner who never leaves counts as present.
+    ER = {a: [False] * (over + 1) for a in team_of}
+    errands = {a: [] for a in team_of}
+    for a in team_of:
+        t = 0
+        while t <= over:
+            A = away(t)
+            if A is not None and A.get(a, {}).get("why") == "running":
+                e, _ = back_at(a, t)
+                e = max(e, t + 1)
+                errands[a].append((t, min(e, over + 1)))
+                for u in range(t, min(e, over + 1)): ER[a][u] = True
+                t = e
+            else: t += 1
+    AW = {a: [False] * (over + 1) for a in team_of}
+    for a in team_of:
+        mates = [b for b in st.players[team_of[a]] if b != a]
+        for s0, e0 in errands[a]:
+            for u in range(s0, e0):
+                if u > M.T or not M.AL[a][u]: break
+                pa = M.P[a][u]
+                if not pa: continue
+                ds = [((pa[0] - M.P[b][u][0]) ** 2 + (pa[1] - M.P[b][u][1]) ** 2) ** 0.5 for b in mates if M.AL[b][u] and not ER[b][u] and M.P[b][u]]
+                if ds and min(ds) > FIGHT_RANGE:
+                    for v in range(u, e0): AW[a][v] = M.AL[a][min(v, M.T)]
+                    break
+
+    def absent(t, a):
+        """Not a body at his team's main team at t: away in the stored state for any why but running, or a runner away by item 4."""
+        A = away(t)
+        return A is not None and ((a in A and A[a]["why"] != "running") or AW[a][t])
 
     def at_main(t, tm):
         A = away(t)
-        return None if A is None else sum(1 for a in st.players[tm] if a not in A)
+        return None if A is None else sum(1 for a in st.players[tm] if not absent(t, a))
+
+    def kills_ahead(tm, t):
+        """Kills ahead so far at t (their deaths less ours before t; from before the second): the number and digest 3's class."""
+        n = sum(1 for p in team_of for dt in deaths[p] if dt < t and team_of[p] != tm) - sum(1 for p in team_of for dt in deaths[p] if dt < t and team_of[p] == tm)
+        return {"n": n, "class": "behind or level" if n <= 0 else "1 to 3 up" if n <= 3 else "4 or more up"}
 
     # ---- who is away: the bodies at each team's main team each second (final: needs no fight group)
     def numbers(tm, a, b):
@@ -209,7 +251,10 @@ def record(M, rid, S, job_stretch=None):
             o, f = at_main(t, tm), at_main(t, foe)
             if o is None or f is None: series.append(None); continue
             diffs[o - f] += 1; pairs[f"{o}v{f}"] += 1; series.append(o - f)
-            for a_, v in away(t).items(): why[team_of[a_]][v["why"]] += 1
+            for a_, v in away(t).items():
+                if v["why"] != "running": why[team_of[a_]][v["why"]] += 1
+            for a_ in team_of:
+                if AW[a_][t]: why[team_of[a_]]["running, left his team"] += 1
         D = []
         for x in sorted((dt, p) for p in team_of for dt in deaths[p] if a <= dt < b):
             dt, p = x
@@ -221,18 +266,34 @@ def record(M, rid, S, job_stretch=None):
                 j = k
                 while j > 0 and series[j - 1] == d: j -= 1
                 into, cut = k - j, j == 0                   # seconds into the stretch at this difference; `cut`: it began before the window
-            D.append({"t": round(dt, 1), "who": p, "side": "own" if team_of[p] == tm else "theirs", "at_main": in_main(u, p),
+            D.append({"t": round(dt, 1), "who": p, "side": "own" if team_of[p] == tm else "theirs", "at_main": not absent(u, p),
                       "diff": d, "s_into": into, "s_into_cut": cut})
         n = sum(diffs.values())
-        return {"s": b - a, "read_s": n, "diff_s": {str(k): v for k, v in sorted(diffs.items())}, "pairs_s": dict(pairs),
-                "down_s": sum(v for k, v in diffs.items() if k < 0), "up_s": sum(v for k, v in diffs.items() if k > 0),
-                "away_why_s": {"own": dict(why[tm]), "theirs": dict(why[foe])},
-                "deaths": D, "own_deaths": sum(1 for x in D if x["side"] == "own"), "their_deaths": sum(1 for x in D if x["side"] == "theirs"),
-                "own_deaths_main": sum(1 for x in D if x["side"] == "own" and x["at_main"]), "their_deaths_main": sum(1 for x in D if x["side"] == "theirs" and x["at_main"])}
+        out = {"s": max(b - a, 0), "read_s": n, "diff_s": {str(k): v for k, v in sorted(diffs.items())}, "pairs_s": dict(pairs),
+               "down_s": sum(v for k, v in diffs.items() if k < 0), "up_s": sum(v for k, v in diffs.items() if k > 0),
+               "away_why_s": {"own": dict(why[tm]), "theirs": dict(why[foe])},
+               "deaths": D, "own_deaths": sum(1 for x in D if x["side"] == "own"), "their_deaths": sum(1 for x in D if x["side"] == "theirs"),
+               "own_deaths_main": sum(1 for x in D if x["side"] == "own" and x["at_main"]), "their_deaths_main": sum(1 for x in D if x["side"] == "theirs" and x["at_main"])}
+        if D:                                               # before and after the window's first death (an end rule that stops on a death biases what follows)
+            f0 = D[0]; k0 = max(int(f0["t"]) - a, 0)
+            pre = [v for v in series[:k0] if v is not None]
+            out["first_death"] = {"side": f0["side"], "t": f0["t"], "s_from_start": round(f0["t"] - a, 1), "down_s_before": sum(1 for v in pre if v < 0),
+                                  "up_s_before": sum(1 for v in pre if v > 0),
+                                  "after": {"own": sum(1 for x in D[1:] if x["side"] == "own"), "theirs": sum(1 for x in D[1:] if x["side"] == "theirs")}}
+        else: out["first_death"] = None
+        return out
 
     # ---- the fight terms (item 11's record, by the second): on the old groups
     K = collections.defaultdict(list)
     for r in killrate.seconds(M): K[r["t"]].append(r)
+
+    cells = {}
+
+    def cell_id(c):
+        """Each terms cell once a match (`cells`); the fights carry its index."""
+        k = tuple(c)
+        if k not in cells: cells[k] = len(cells)
+        return str(cells[k])
 
     def fights(tm, a, b, players, carrier=None):
         foe = 3 - tm
@@ -249,7 +310,7 @@ def record(M, rid, S, job_stretch=None):
                     s = r["side"][x]
                     if "terms" not in s: o[side]["label_s"]["not read"] += 1; continue
                     o[side]["label_s"][s["label_ruled"]] += 1
-                    o[side]["terms_s"][" | ".join(str(v) for v in s["terms"])] += 1
+                    o[side]["terms_s"][cell_id(s["terms"])] += 1
                     o[side]["kills"] += len(r["kills"][x])
                 if carrier is not None:
                     s = r["side"][tm]
@@ -296,7 +357,7 @@ def record(M, rid, S, job_stretch=None):
     D = []
 
     def add(kind, tm, t0, t1, players, **kw):
-        D.append(dict({"kind": kind, "tm": tm, "t0": round(float(t0), 1), "t1": round(float(t1), 1), "players": list(players)}, **kw))
+        D.append(dict({"kind": kind, "tm": tm, "t0": round(float(t0), 1), "t1": round(float(max(t1, t0)), 1), "players": list(players)}, **kw))   # an end read on the whole second never before the start
 
     # ---- A. flag runs, double runs
     rs = M.run_starts()
@@ -351,64 +412,54 @@ def record(M, rid, S, job_stretch=None):
                 second_runner=r["runner"], capper=capper, by_form=r["double_form"], by_set_off=r["after"] == "set off before our cap",
                 late=bool(r["cap_before"] is not None and r["start"] >= r["cap_before"]))
 
-    # ---- B. after our cap (one decision a cap, three branches), and the flag on the ground after our cap
-    def stay_ok(tm, t):
-        """C1b at second t: ahead on the tally, eight alive, the flag at home, nobody running, every living player at the main team, R-1014 passes."""
+    # ---- B. after our cap: one decision a cap, the wait in seconds and what ended it (Fable Analysis 27, digest 3, section 4: no "stay" class cut by a
+    # label; readings choose their lengths and show the spread), and the flag on the ground after our cap
+    def held(tm, t):
+        """C1b at second t (kept as seconds, never a class): ahead on the tally, eight alive, the flag at home, nobody running, every living player at
+        the main team, R-1014 passes."""
         A = away(t)
-        if A is None: return False, None
+        if A is None: return False
         L = lead(tm, t)
-        if L is None or L <= 0: return False, "lead"
-        ours = st.players[tm]
-        if any(A.get(a, {}).get("why") == "dead" for a in ours): return False, "death"
-        if any(A.get(a, {}).get("why") == "running" for a in ours): return False, "running"
-        if any(a in A for a in ours): return False, "away"
+        if L is None or L <= 0: return False
+        if any(a in A for a in st.players[tm]): return False
         f = flag(t, tm)
-        if not f or f["standing"] != "at home": return False, "flag"
-        cr = could_run(M, tm, t, flag=f, away=A)
-        if cr["passes"] is False: return False, "could not"
-        return True, None
+        if not f or f["standing"] != "at home": return False
+        return could_run(M, tm, t, flag=f, away=A)["passes"] is not False
 
     for i, (ct, tm) in enumerate(caps):
         nxt_cap = next((c for c, h in caps[i + 1:] if h == tm), over)
         setoffs = [r for r in runs if r["tm"] == tm and not r["brought_up"] and r["cap_before"] is not None and abs(r["cap_before"] - ct) < 0.5]
         so = min(setoffs, key=lambda r: r["start"]) if setoffs else None
         t_cap = min(int(ct) + 1, over)
-        end_search = min(int(so["start"]) if so else over, int(nxt_cap), over)
         f = flag(t_cap, tm)
         cr = could_run(M, tm, t_cap, flag=f, away=away(t_cap)) if f is not None and away(t_cap) is not None else None
-        base = {"cap": round(ct, 1), "could_run_at_cap": cr}
+        A0 = away(t_cap) or {}
+        base = {"cap": round(ct, 1), "could_run_at_cap": cr, "could_not": bool(cr is not None and cr["passes"] is False),
+                "wait_s": round(so["start"] - ct, 1) if so is not None else None, "run_set_off": round(so["start"], 1) if so is not None else None,
+                "set_off_read": so["set_off_read"] if so is not None else None, "lead_at_cap": lead(tm, t_cap),
+                "their_away_at_cap": dict(collections.Counter(v["why"] for a, v in A0.items() if team_of.get(a) == 3 - tm)),
+                "own_away_at_cap": dict(collections.Counter(v["why"] for a, v in A0.items() if team_of.get(a) == tm))}
         if so is not None and so["start"] < ct:
-            add("after our cap", tm, ct, ct, so["players"], branch="set off", wait_s=round(so["start"] - ct, 1), run_set_off=round(so["start"], 1),
-                set_off_read=so["set_off_read"], note="a double run: set off before the cap", **base); continue
-        spells, cur, prev_end = [], None, None
-        for t in range(t_cap, end_search):
-            ok, _ = stay_ok(tm, t)
-            if cur is None and ok:
-                cur = {"t0": t}
-            elif cur is not None:
-                A = away(t)
-                ours = st.players[tm]
-                L = lead(tm, t)
-                why = ("a runner set off" if any((A or {}).get(a, {}).get("why") == "running" for a in ours) else "lead gone" if L is None or L <= 0
-                       else "a boost landed" if any(t - 1 < b <= t for b, _ in boosts) else "a death on its side" if any((A or {}).get(a, {}).get("why") == "dead" for a in ours) else None)
-                if why: cur.update(t1=t, how=why); spells.append(cur); cur = None
-        if cur is not None: cur.update(t1=end_search, how="a runner set off" if so is not None and end_search == int(so["start"]) else "our next cap" if end_search == int(nxt_cap) and nxt_cap != over else "match over"); spells.append(cur)
-        if spells:
-            s0, s1 = spells[0]["t0"], spells[-1]["t1"]
-            players = [a for a in st.players[tm]]
-            add("after our cap", tm, s0, s1, players, branch="stay", stay_from_cap_s=round(s0 - ct, 1), tries=[{"t0": s["t0"], "t1": s["t1"], "how": s["how"]} for s in spells],
-                lead_start=lead(tm, s0), lead_end=lead(tm, s1), ended=spells[-1]["how"],
-                then_set_off=round(so["start"], 1) if so is not None else None, wait_s=round(so["start"] - ct, 1) if so is not None else None,
-                their_dead_at_start=sum(1 for a in st.players[3 - tm] if (away(s0) or {}).get(a, {}).get("why") == "dead"),
-                their_away_at_start=dict(collections.Counter(v["why"] for a, v in (away(s0) or {}).items() if team_of.get(a) == 3 - tm)),
-                **base)
-        elif cr is not None and cr["passes"] is False:
-            add("after our cap", tm, ct, end_search, [], branch="could not", why=cr["why"], then_set_off=round(so["start"], 1) if so is not None else None, **base)
-        elif so is not None:
-            add("after our cap", tm, ct, so["start"], so["players"], branch="set off", wait_s=round(so["start"] - ct, 1), run_set_off=round(so["start"], 1),
-                set_off_read=so["set_off_read"], **base)
-        else:
-            add("after our cap", tm, ct, end_search, [], branch="neither", why="no set-off, no stay and R-1014 not failed before " + ("our next cap" if end_search == int(nxt_cap) and nxt_cap != over else "the match's end"), **base)
+            add("after our cap", tm, ct, ct, so["players"], ended_by="our set-off", held_s=0, note="a double run: set off before the cap", **base); continue
+        end_t, ended = None, None
+        was_ahead = False
+        hs = 0
+        lim = min(int(so["start"]) if so is not None else over, int(nxt_cap), over)
+        end_t = max(lim, int(ct))                                   # the wait ends within the cap's own second (set-off, next cap or match end there)
+        ended = "our set-off" if so is not None and lim == int(so["start"]) else "our next cap" if lim == int(nxt_cap) and nxt_cap < over else "the match over"
+        for t in range(t_cap, lim + 1):
+            if t == lim:
+                end_t = t
+                ended = "our set-off" if so is not None and t == int(so["start"]) else "our next cap" if t == int(nxt_cap) and nxt_cap < over else "the match over"
+                break
+            L = lead(tm, t)
+            if L is not None and L > 0: was_ahead = True
+            if was_ahead and (L is None or L <= 0): end_t, ended = t, "the lead gone"; break
+            if any(t - 1 < b <= t for b, _ in boosts): end_t, ended = t, "a boost"; break
+            if any(t - 1 < dt <= t for p in st.players[tm] for dt in deaths[p]): end_t, ended = t, "a death on its side"; break
+            hs += held(tm, t)
+        add("after our cap", tm, ct, end_t, list(so["players"]) if so is not None and ended == "our set-off" else [], ended_by=ended, held_s=hs,
+            lead_end=lead(tm, end_t), **base)
 
     for tm in teams:
         cur = None
@@ -525,6 +576,7 @@ def record(M, rid, S, job_stretch=None):
         d["fights"] = fights(tm, a, b, d["players"], carrier=d.get("carrier"))
         d["fights_before"] = fights(tm, a - BEFORE_S, a, d["players"]) if a >= BEFORE_S else None
         d["elsewhere"] = elsewhere(tm, a, b)
+        d["kills_ahead"] = kills_ahead(tm, a)
         d["band"] = {"own": {"start": band(tm, a), "end": band(tm, b)}, "theirs": {"start": band(3 - tm, a), "end": band(3 - tm, b)}}
         if "could_run_at_cap" not in d:
             f, A = flag(a, tm), away(a)
@@ -534,7 +586,7 @@ def record(M, rid, S, job_stretch=None):
         d["overlaps"] = [[e["id"], e["kind"]] for e in D if e is not d and e["tm"] == tm and e["t0"] <= b and e["t1"] >= a]
         d["no_kill"] = {"job_stretch": [j for j, x in enumerate(job_stretch or []) if x.get("team") == tm and x["t0"] <= b and x["t1"] >= a],
                         "kills_made": d["numbers"]["their_deaths"], "usual": "not stored: item 11's table over the counted matches prices the terms seconds"}
-    return D
+    return {"decisions": D, "cells": [list(k) for k, _ in sorted(cells.items(), key=lambda x: x[1])]}
 
 
 AGENT_KEYS = {"players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who"}

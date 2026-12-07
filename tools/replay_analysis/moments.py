@@ -3809,7 +3809,7 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
     if R5_RECORDS["decisions"]:                               # round 5, item 12 (R-1084; brief-r5-12): each decision read by what it did to the numbers; no play reads it
         import decisions
         Dc = decisions.record(M, rid, S, job_stretch=out.get("job_stretch"))
-        out["decisions"] = {"decisions": decisions.named(Dc, lambda a: _r4_name(m, a) if a in m.PL else a), "note": decisions.NOTE}
+        out["decisions"] = {"decisions": decisions.named(Dc["decisions"], lambda a: _r4_name(m, a) if a in m.PL else a), "cells": Dc["cells"], "note": decisions.NOTE}
     return out
 
 
