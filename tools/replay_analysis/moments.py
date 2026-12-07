@@ -469,7 +469,9 @@ class Moments:
              each: a player or two crossing over is a player joining, 3) for JOIN_S from the second they met, dated from then; the larger keeps its label. A merge of three seconds is no merge (R-488).
           3. A player joins once and leaves once. With no fight, he joins the one the raw reading puts him in, at once (he acts in it or stands within
              an aggro bubble of it). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
-             for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every player of it and acting on none of them.
+             for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every enemy player of it and acting on none of
+             them, and beyond FIGHT_HOLD of every team mate in it who is (a monk stepped back behind his line stays). Team mates alone hold nobody in a
+             fight: else a fight whose teams have drawn apart never ends.
              Left for another fight, he is in that one from the same second; a backline monk is held the same way, with no distance of his own.
           4. A dead player holds no label. A raw fight holding nobody already in a fight starts a new one."""
         if getattr(self, "_fol", None) is not None: return self._fol
@@ -496,9 +498,17 @@ class Moments:
             if not live: return True
             if together(u, [a], live): return False
             if rof[u].get(a) is not None: return True          # in another raw fight
-            if any(self._reach(P[a][u], P[b][u]) < FIGHT_HOLD for b in live): return False
-            acts = {(x, y) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1) for x, y in self.acts.get(v, ())}
-            return not any((a, b) in acts or (b, a) in acts for b in live)
+            acts = acts_at(u)
+            def engaged(x):                                  # within FIGHT_HOLD of an enemy player of the fight, or acting on one or acted on by one
+                return any(m.team(y) != m.team(x) and (self._reach(P[x][u], P[y][u]) < FIGHT_HOLD or (x, y) in acts or (y, x) in acts) for y in live + [a] if y != x)
+            if engaged(a): return False
+            # or within FIGHT_HOLD of a team mate who is engaged (a monk stepped back behind his line): his team mates alone hold nobody in a fight once
+            # the two teams have drawn apart, else such a fight never ends
+            return not any(m.team(b) == m.team(a) and self._reach(P[a][u], P[b][u]) < FIGHT_HOLD and engaged(b) for b in live)
+        acts_c = {}
+        def acts_at(u):
+            if u not in acts_c: acts_c[u] = {(x, y) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1) for x, y in self.acts.get(v, ())}
+            return acts_c[u]
         lab, nxt, fol = {}, [0], []
         def new_id(): nxt[0] += 1; return nxt[0]
         for t in range(T + 1):
