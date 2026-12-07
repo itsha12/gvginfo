@@ -95,8 +95,10 @@ energy, degen, execution; the last section says where every ruling no other page
   job. *As built (`split_plays`, `defends`):* on his own ground, the split on his side of the hall, his walk to his own
   Lord no longer than the nearest split player's, and nearer to the split than to any group of two or more of the
   attackers' other players. Positions are read against the enemy's positions and aims, not alone (R-512).
-- A monk, when monks and damage are counted, is a backline monk only; a smiter and a ritualist healer count as damage
-  (R-457, R-699). A backline monk is told by his bar, never by his party slot (R-698). A Monk with no heal or prot
+- A monk, when monks and damage are counted, is a backline monk only; a smiter counts as damage (R-457, R-699). A
+  Ritualist is told by his bar: a spear Ritualist is one damage, a healing or protection Ritualist one monk of his
+  own side and no damage, the common hybrid (Spirit Light Weapon, Bloodsong) half a damage and half a monk, so
+  counts go in halves (R-1074, amending R-457; *not built*, the next round). A backline monk is told by his bar, never by his party slot (R-698). A Monk with no heal or prot
   skill seen on his bar and no healing in the match is a smite monk (R-925); any other bar that tells neither stops
   the reading.
   *As built:* his elite tells: a Smiting Prayers elite (Word of Censure, Ray of Judgment) is a smite monk whatever
@@ -128,7 +130,8 @@ energy, degen, execution; the last section says where every ruling no other page
   R-407).
 - A double run is never two players sent to the spawn together; its three forms are in R-305. It takes a second player
   who goes back to run the next flag while the first is still capping; a runner who caps and goes back himself is a
-  single run, and a player home from a split who picks up the next flag is no second runner (R-472). It is told from
+  single run, and a player home from a split who picks up the next flag is no second runner (R-472). The second runner sets off
+  before the capper could have got back; he is late when he sets off after the cap (R-1078, amending R-472). It is told from
   when the second player goes back: until then the first run of the pair is a single run (R-485). The test is
   whether a team mate of the capper walked back for the next flag by the cap, not where he stood at the capture; a
   capper's own set-off is never read before his cap; a double run from its start is one run, told when it starts
@@ -153,11 +156,14 @@ energy, degen, execution; the last section says where every ruling no other page
   spawn; who returned it is the living enemy player nearest where it lay that second. A flag put on the hall's
   other flag stand (the Obelisk flag stand) goes back at once. A flag brought up with the team, put down and taken
   up again later is no run until the carry that takes it up (R-505, `Moments.not_run_first`). Up on flags, for the frontliner's run, is the
-  held stand (R-627). Which builds are the primary defender or flag runner is left to the data (R-628).
+  held stand (R-627). Which builds are the primary defender or flag runner is left to the data (R-628). The usual defender is
+  the Mes/A, otherwise the midline player who carries the flag most, a Word of Censure smite monk included (R-1068,
+  R-1079).
 - Flag lead is a tally in which the stand counts as one flag: about half a flag from 0.35, a flag from 0.8, a flag and
   a half from 1.3, two flags from 1.7 (R-408, in his units of R-375). Flag position is never judged from who holds the
   stand (R-045). A lead is something a team keeps or gives up for something else (R-412). The runner's cost is no fixed
-  figure; the data shows it (R-423).
+  figure; the data shows it (R-423). Ahead on flags is the tally; gaining on flags is apart from it: a team further
+  along its run than the other in theirs, the other's lead shrinking, though not ahead (R-1081; *not built*).
 - A flag advantage gained is 0.35 or more; going "less negative" counts (R-426). For a lone defender part-running, 0.15
   (R-430).
 - The flag grid, their run against ours (R-426):
@@ -374,7 +380,13 @@ energy, degen, execution; the last section says where every ruling no other page
 - Damage against monks, from good play (R-457, with R-444, R-114 and R-120): two or more damage can kill against one
   monk, four or more against two, five or more against three; three are not expected to kill two. The job to kill at
   the main fight comes from the same ratios there, not from the monks the split brought, and goes only to a side that
-  meets its ratio while the other does not; a side facing no monk there always has it (R-462, ohno v Fun 11:10).
+  meets its ratio while the other does not; a side facing no monk there always has it (R-462, ohno v Fun 11:10), but a side with no damage in a group never
+  holds the job there (R-1073). A weapon character carrying the flag, an axe or dagger Assassin included, is out of
+  his team's damage for the seconds he carries, and a play's job is read over the play (R-1064, R-1072, R-1077). His
+  description of how the ratio and the flag game work (R-1082: two on one kills when the monk is low or his side is
+  outnumbered; both sides can hold a kill at once; flags and splits are played for a player advantage) is worded
+  here once he has set the levels of a kill to make. A state held 10 s is too short to be a moment; the length is
+  measured from his commentaries (R-1080).
 - Timing: an answer within about 15 s is on time; 60 s is late (R-116). After kills at their base, the NPC job needs
   the time to reach the pit before their base res; otherwise the job is to be out, or set for the fight, when they res
   (R-445, R-147). *As built:* 20 s more than the walk (`AFTER_WIPE_MIN_S`, draft).
@@ -671,7 +683,7 @@ energy, degen, execution; the last section says where every ruling no other page
 
 ## Energy (R-664 to R-689; built in the order of R-689, the reading first)
 - In the situations and the hypotheses, a monk's energy is counted with his single high set and given as one total
-  figure (R-1044). Energy is one pool shared by the weapon sets (R-1050; **Tested**, knowledge/mechanics.md): the
+  figure (R-1044); every backline monk's pool is 62 (R-1075). Energy is one pool shared by the weapon sets (R-1050; **Tested**, knowledge/mechanics.md): the
   figure is what he shows plus the difference in maximum only where he shows more than 0; at 0 on a lower set the
   pool is hidden under it, so the figure is carried from his last reading above 0 with his regeneration since, never
   more than the difference. The same holds for the engine's scale (R-667, R-668). Energy denial takes at most what
@@ -860,7 +872,7 @@ energy, degen, execution; the last section says where every ruling no other page
   ends, R-885); what was healed (as it landed: overhealing apart); his health at the end; and what the parts leave
   over, shown as what the replay did not record (health he got back, damage he took), so that the line adds up; the last damage of a death is counted whole, and what it did past nought is said (overkill). A prot that landed and blocked nothing is said under "Success" (R-827, R-888). What was stopped before it landed is gvg.report's estimate, where it has
   a recap. Beside a missed chance: what a cast of that skill gave that player on average this match.
-- A pressure attempt, as read (R-741, R-749; the line is his, R-779, R-1065): a player at or under 60% of his own maximum health (R-1065; built with the fit, 225 flat until then) for a second
+- A pressure attempt, as read (R-741, R-749; the line is his, R-779, R-1065): a player at or under 55% of his own maximum health (R-1076, amending R-1065's 60%; built with the fit, 225 flat until then) for a second
   or longer with 90 or more landed on him by the
   enemy in 3 s, hits and degen; it ends at his death, when his health is back above the line, or when nothing has
   landed on him for 6 s. A death with no spike is read from it (R-749); a death that is neither is read from the
