@@ -25,6 +25,10 @@ stored record read back from an end (R-1069), not a call made at the second.
                (the scoreboard's flag lead of team 1 there, in seconds), "from_start"}; t = 0 with "from_start": True where
                there is none. For a boost, the hold the boost lands in is cut at the boost (its length to that second).
     holds      the indices of the holds from the reset's hold to the end's.
+    to         the end's second (a stretch behind: its `to`).
+    continues  the index of the latest earlier chain read back to the same reset and ending no later, or None: its links are not stored
+               again, only those after its `to` (the day review of 7 December: nine boosts carried the same nine links). The whole
+               story of a chain is its links with those of the chains it continues.
     links      every event from the reset (its own cap included) up to the end (a stretch behind: up to its `to`) that
                moved the lead by PART_RUN_GAIN or more, in time order. Each {"t", "tm" (whose event), "kind", "size" (the
                change in tm's own lead, in flags: + gained, - lost), "who" (agent number or None), "detail"}:
@@ -36,7 +40,10 @@ stored record read back from an end (R-1069), not a call made at the second.
                                  fa26-round4.md); where there is no set-off or no walk from it, as first built: cap to pick-up less
                                  the free walk from stand to spawn (RUN_SPEED, the walk `_trip` takes), less SET_OFF_S (`sized_on`
                                  says which). detail also: "late_s", "own_stand_s" (seconds of the span with the team's own stand
-                                 held), "boosts" (its boosts landed in the span), no cut-off on either. t = the pick-up; size = minus that over the hall's
+                                 held), "boosts" (its boosts landed in the span), no cut-off on either. A team holding its own stand
+                                 through its own boost needs no next flag until the stand is lost: no link while it holds, and the wait
+                                 counted from the loss, not the cap ("needed_from"; the day review of 7 December, Part C 4). t = the
+                                 pick-up; size = minus that over the hall's
                                  run time, at most 1 (while nobody brings it, the team's next flag stands at 0 in its tally).
                                  detail: "cap", "set_off" (None where the runner was at the spawn already), "pickup",
                                  "wait_s" (cap to set-off), "walk_lost_s" (set-off to pick-up beyond the free walk from where
@@ -137,7 +144,11 @@ def _events(M, trip):
         if pick is None or not (0 <= pick < over): continue
         prev = max((c for c in capped[tm] if c <= pick), default=None)
         if prev is None or any(prev < L["start"] < pick - 3 for L in M.flag_lives() if L["team"] == tm): continue      # the cap just before this flag's own life
-        off = f.get("off")
+        lost = next((u for u in range(int(prev) + 1, int(pick)) if _stand_owner_at(M, u + 0.5) != tm), None)    # the first second its own stand is not held
+        held_to = pick if lost is None else lost
+        need = held_to if any(h == tm and prev <= u < held_to for u, h in M._boosts()) else prev   # a team holding the stand through its own boost has
+        if need >= pick: continue                                          # no need of a next flag until the stand is lost (the day review, Part C 4): no link
+        off = f.get("off")                                                 # while it holds, and a later one counted from the loss
         if off is None and f["s0"] < pick: off = f["s0"]                    # the row's s0: the second he went for it, else the pick-up (jobs._flag_rows)
         who = next((a for a in st.players[tm] if m.roles[a] == f["runner"]), None)
         walk_lost = None
@@ -145,9 +156,9 @@ def _events(M, trip):
             w = _walk_from(M, who, tm, off)
             if w is not None: walk_lost = round(pick - off - w / RUN_SPEED, 1)
         if off is not None and walk_lost is not None:                      # Fable Analysis 26 (fa26-round4.md, mend 5): the 10 s is R-1057's figure for the set-off,
-            late, sized = max(off - prev - SET_OFF_S, 0) + max(walk_lost, 0), "wait and walk"     # so it comes off the wait only
+            late, sized = max(off - need - SET_OFF_S, 0) + max(walk_lost, 0), "wait and walk"     # so it comes off the wait only
         else:                                                              # no set-off or no walk from it (he was at the spawn already): the whole span, as first built
-            late, sized = pick - prev - free[tm] - SET_OFF_S, "cap to pick-up"
+            late, sized = pick - need - free[tm] - SET_OFF_S, "cap to pick-up"
         if late <= 0: continue
         p0 = max((p for p in picks[tm] if p < pick), default=0)
         deaths = sorted([round(td, 1), a] for a in st.players[tm] for td in st.death_times.get(a, ()) if 0 <= td < over and p0 <= td <= pick)
@@ -156,7 +167,7 @@ def _events(M, trip):
         out.append({"t": round(pick, 1), "tm": tm, "kind": "next flag late", "size": round(-min(late / trip[tm], 1), 2), "who": who,
                     "detail": {"cap": round(prev, 1), "set_off": None if off is None else round(off, 1), "pickup": round(pick, 1),
                                "wait_s": None if off is None else round(off - prev, 1), "walk_lost_s": walk_lost, "late_s": round(late, 1),
-                               "sized_on": sized, "own_stand_s": own, "boosts": boosts, "deaths": deaths}})
+                               "sized_on": sized, "own_stand_s": own, "boosts": boosts, "needed_from": round(need, 1), "deaths": deaths}})
     for a, ts in st.death_times.items():                                    # the runner's deaths
         tm = m.team(a)
         if tm not in st.teams: continue
@@ -239,7 +250,7 @@ def chains(M):
     if M.__dict__.get("_flagchain") is not None: return M._flagchain
     trip = _trip(M)
     if trip is None or M.lead_value(1, 0) is None:
-        out = [{"end": None, "reset": None, "holds": [], "links": [], "not_read": "no labelled hall or spawn: the flag lead cannot be read"}]
+        out = [{"end": None, "reset": None, "holds": [], "links": [], "continues": None, "to": None, "not_read": "no labelled hall or spawn: the flag lead cannot be read"}]
         M.__dict__["_flagchain"] = out
         return out
     ev = _events(M, trip)
@@ -249,9 +260,11 @@ def chains(M):
         r = _reset(M, e)
         to = e["to"] if e["kind"] == "behind" else e["t"]
         links = [x for x in ev if r["t"] - 1e-6 <= x["t"] <= to and x["size"] is not None and abs(x["size"]) >= PART_RUN_GAIN]
+        j = max((i for i, c in enumerate(out) if c["reset"]["t"] == r["t"] and c["to"] <= to), default=None)    # an earlier chain from the same reset: its
+        if j is not None: links = [x for x in links if x["t"] > out[j]["to"]]                                     # links are not stored again (the day review)
         last = max((i for i, x in enumerate(H) if x["start"] <= to), default=None)
         hs = list(range(r["hold"] if r["hold"] is not None else 0, last + 1)) if last is not None else []
-        out.append({"end": e, "reset": r, "holds": hs, "links": links, "not_read": None})
+        out.append({"end": e, "reset": r, "holds": hs, "links": links, "continues": j, "to": to, "not_read": None})
     M.__dict__["_flagchain"] = out
     return out
 
