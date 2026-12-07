@@ -44,10 +44,10 @@ the situations is not marked yet.
 | Set 3 (our own split): specification | after the third engine round's head 3 counts; the tested results' answer sealed first (R-1060) | Fable Analysis 22's next wake |
 | C41 | The acceptance list: his 79 commentary calls as rows (game, second, team, kind, the inputs he named) | fa25-round-list.md Part 2, specification 1 | not started |
 | Engine round 4 | in nine pieces: eight Opus builders on their own branches and files, the Reading chat joining (R-1067, R-1070) | fa25-parallel.md Part 2 | approved; to start |
-| T6, T10, C42 | after a kill with their base res 30 s or more off, run or fight; splits by flag lead; how often the engine's main team is not the group at the stand | fa25-parallel.md Part 2 | not started |
+| T6, T10, C42 | after a kill with their base res 30 s or more off, run or fight; splits by flag lead; how often the engine's main team is not the group at the stand | fa25-parallel.md Part 2 | done 7 December (t6.md, t10.md, c42.md; with t2b.md, read by Fable Analysis 26); T6 to run again on round 4's trial artifact for the lead at +120 and +240 s |
 | T1, T2, C40 | read 7 December (fa25-read-t1-t2-c40.md) | Fable Analysis 25 | read |
 | T2b, T1b | T2's two small tests from its own rows; T1's after his answer on the double run | fa25-read-t1-t2-c40.md Part 2 | T2b not started; T1b waits for his answer |
-| C40's seven traces | r4-c40-traces.md: engine faults traced at the join, the next round's first list; with reading 8 storing a cap after the match's end (b31ffe18, found by r4-6) | fa25-read-t1-t2-c40.md Part 2 | at the join |
+| C40's seven traces | r4-c40-traces.md: engine faults traced at the join, the next round's first list; with reading 8 storing a cap after the match's end (b31ffe18, found by r4-6); and reading 2 storing no record in Men v HC, so his calls at 6:33 and 7:25 are in no pool (found by T6) | fa25-read-t1-t2-c40.md Part 2 | at the join |
 | T3, T4, T5, T7, T9, T11, T12 | the commentary tests that need the state record | fa24-commentary-extract.md Part C | wait for round 4's state |
 | T8 | our split's pace and leaving | fa24-commentary-extract.md Part C | waits for set 3's marks |
 | F1 to F3 | the fit's build behind a switch that is off (knocked down from the list, the 60% pressure line, the deaths model's cut, the price's parts by rule) | fa25-parallel.md Part 2 | on his yes |
