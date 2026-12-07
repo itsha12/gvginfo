@@ -18,7 +18,8 @@ name: Development check
 # Python 3.13 with train-requirements.txt, the same as the Train batch, so a check compares like with like. The switch to 3.14 is
 # its own step between round 5 and round 6 (the defaults below change then, with the Train batch's and cache.py's keys).
 # Both readers install the requirements file of the commit the run was started from, so the comparison branch is read with the
-# same Python and the same libraries as the branch.
+# same Python and the same libraries as the branch, unless base_python / base_requirements say otherwise (the switch step: the same
+# engine on 3.13 and on 3.14, so compare.py shows what the change of Python and libraries alone moves).
 on:
   workflow_dispatch:
     inputs:
@@ -38,6 +39,16 @@ on:
         type: choice
         options: [".github/workflows/train-requirements.txt", ".github/workflows/dev-requirements-314.txt"]
         default: ".github/workflows/train-requirements.txt"
+      base_python:
+        description: "Python for the comparison branch's reading (same = as above; for the switch step: the branch on 3.14, main on 3.13)"
+        type: choice
+        options: ["same", "3.13", "3.14"]
+        default: "same"
+      base_requirements:
+        description: "Libraries for the comparison branch's reading (same = as above)"
+        type: choice
+        options: ["same", ".github/workflows/train-requirements.txt", ".github/workflows/dev-requirements-314.txt"]
+        default: "same"
       runner:
         description: "Machine type (ubuntu-latest = the usual x64; ubuntu-24.04-arm = arm64)"
         type: choice
@@ -58,6 +69,9 @@ jobs:
   read:
     runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 90
+    env:
+      SIDE_PY: ${{ matrix.side == 'base' && inputs.base_python != 'same' && inputs.base_python || inputs.python || '3.13' }}
+      SIDE_REQS: ${{ matrix.side == 'base' && inputs.base_requirements != 'same' && inputs.base_requirements || inputs.requirements || '.github/workflows/train-requirements.txt' }}
     strategy:
       fail-fast: false
       matrix:
@@ -74,13 +88,13 @@ jobs:
           sparse-checkout: .github
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ env.PY }}
+          python-version: ${{ env.SIDE_PY }}
           cache: pip
-          cache-dependency-path: .devcheck-wf/${{ env.REQS }}
+          cache-dependency-path: .devcheck-wf/${{ env.SIDE_REQS }}
       - name: Install the model libraries
         run: |
           nproc && free -g
-          pip install -r ".devcheck-wf/$REQS"
+          pip install -r ".devcheck-wf/$SIDE_REQS"
           python3 -c "import sys; from importlib.metadata import version as v; print('python', sys.version.split()[0], '|', ' | '.join(f'{p} {v(p)}' for p in ('numpy', 'pandas', 'scikit-learn', 'scipy', 'interpret-core')))" | tee /tmp/versions.txt
       - name: Fetch the replays and main's development set
         run: |
@@ -161,7 +175,8 @@ jobs:
           L, bad = ["# Development check", ""], []
           sha, ref = os.environ.get("GITHUB_SHA", "")[:7], os.environ.get("GITHUB_REF_NAME", "")
           L.append(f"Branch **{ref}** at {sha}; comparison **{compare or '(none)'}**; review key and development set from main.")
-          L.append(f"Libraries: {rd('read-head/versions.txt').strip() or 'not recorded'}.")
+          L.append(f"Libraries, branch: {rd('read-head/versions.txt').strip() or 'not recorded'}.")
+          if rd('read-base/versions.txt').strip() and rd('read-base/versions.txt') != rd('read-head/versions.txt'): L.append(f"Libraries, comparison: {rd('read-base/versions.txt').strip()}.")
           L.append("")
           for side, name in (("head", ref), ("base", compare)):
               if not name and side == "base": continue
