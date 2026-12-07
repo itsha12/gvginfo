@@ -1,0 +1,215 @@
+name: Development check
+
+# The development check of docs/ENGINE_NOTES.md section 9 (R-453), on GitHub's machines instead of the PC (Denning, 7 December 2026):
+# the development set (data/model/dev_set.json, main's copy: it is written on main only) read by the branch's engine
+# (`moments.py all <file> --dev`), the same read by the comparison branch's engine (default main) on a second machine beside it,
+# then `tools/golden/review.py score` with main's review key (only a Classic row is binding, R-494) and
+# `tools/golden/compare.py <comparison> <branch>` (which keys of the plays moved).
+#
+# Start it on any branch:   gh workflow run dev-check.yml --ref <branch> [-f compare=main] [-f skip=lead,lead_change]
+# Read the result:          gh run view <run id> (the job summary), or gh run download <run id> -n dev-check (every file, summary.md first)
+#
+# Read-only. It pushes nothing to any branch (no cache, no main, no replays), never writes data/model/counted.json, the review key,
+# dev_set.json or any review file back, and holds no concurrency group: several may run at once, beside a Train batch too.
+# Its token can only read (permissions below). What it changes on its own machines (the dev set copied from main) is thrown away.
+#
+# Python and libraries. The workflow is built for Python 3.14 with .github/workflows/dev-requirements-314.txt (the newest releases
+# of 7 December 2026, every one with Linux and Windows wheels for 3.14). Until Denning says, the defaults stay today's setup:
+# Python 3.13 with train-requirements.txt, the same as the Train batch, so a check compares like with like. The switch to 3.14 is
+# its own step between round 5 and round 6 (the defaults below change then, with the Train batch's and cache.py's keys).
+# Both readers install the requirements file of the commit the run was started from, so the comparison branch is read with the
+# same Python and the same libraries as the branch.
+on:
+  workflow_dispatch:
+    inputs:
+      compare:
+        description: "Branch (or commit) whose engine reads the same development set, for tools/golden/compare.py (blank = no comparison)"
+        default: "main"
+      skip:
+        description: "Keys compare.py leaves out (its --skip; e.g. lead,lead_change,flag_lead,lead_band,followed)"
+        default: ""
+      python:
+        description: "Python version. Today's setup is 3.13; 3.14 waits on Denning's word"
+        type: choice
+        options: ["3.13", "3.14"]
+        default: "3.13"
+      requirements:
+        description: "Pinned libraries. train-requirements.txt is today's (3.13); dev-requirements-314.txt waits on Denning's word"
+        type: choice
+        options: [".github/workflows/train-requirements.txt", ".github/workflows/dev-requirements-314.txt"]
+        default: ".github/workflows/train-requirements.txt"
+      runner:
+        description: "Machine type (ubuntu-latest = the usual x64; ubuntu-24.04-arm = arm64)"
+        type: choice
+        options: ["ubuntu-latest", "ubuntu-24.04-arm"]
+        default: "ubuntu-latest"
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  # every input read with today's value as the fallback, so a run with no inputs is today's setup
+  PY: ${{ inputs.python || '3.13' }}
+  REQS: ${{ inputs.requirements || '.github/workflows/train-requirements.txt' }}
+
+jobs:
+  # the development set read twice side by side: "head" by the branch the run was started on, "base" by the comparison branch
+  read:
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        side: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.compare == '' && '["head"]' || '["head","base"]') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.side == 'head' && github.sha || inputs.compare || 'main' }}
+      # the requirements file of the commit the run was started from (the comparison branch may not hold it yet)
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .devcheck-wf
+          sparse-checkout: .github
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PY }}
+          cache: pip
+          cache-dependency-path: .devcheck-wf/${{ env.REQS }}
+      - name: Install the model libraries
+        run: |
+          nproc && free -g
+          pip install -r ".devcheck-wf/$REQS"
+          python3 -c "import sys; from importlib.metadata import version as v; print('python', sys.version.split()[0], '|', ' | '.join(f'{p} {v(p)}' for p in ('numpy', 'pandas', 'scikit-learn', 'scipy', 'interpret-core')))" | tee /tmp/versions.txt
+      - name: Fetch the replays and main's development set
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          git fetch --depth 1 origin +main:refs/remotes/origin/main
+          # dev_set.json is written on main only: both engines read the same matches (on this machine only; nothing is committed)
+          git show origin/main:data/model/dev_set.json > data/model/dev_set.json
+          echo "side ${{ matrix.side }}: $(git rev-parse --short HEAD) ($(git log -1 --format=%s | cut -c1-120))" | tee /tmp/commit.txt
+      - name: Read the development set
+        run: |
+          mkdir -p /tmp/dc
+          set -o pipefail
+          python3 tools/replay_analysis/moments.py all /tmp/dc/plays.json --dev --jobs "$(nproc)" 2>&1 | tee /tmp/dc/moments.txt
+      - name: Pack the plays file and its words
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p /tmp/out
+          [ -s /tmp/dc/plays.json ] && gzip -1 -c /tmp/dc/plays.json > /tmp/out/plays.json.gz
+          cp /tmp/dc/moments.txt /tmp/versions.txt /tmp/commit.txt /tmp/out/ 2>/dev/null
+          git status --short > /tmp/out/files_touched.txt      # what the run wrote in its own checkout (thrown away with the machine)
+          ls -la /tmp/out
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: read-${{ matrix.side }}
+          path: /tmp/out
+          retention-days: 3
+          compression-level: 0
+
+  # the review key and the comparison, then the job summary; the job fails, after everything is written, if a match stopped with an
+  # error or a Classic row fails (R-460: a reading which fails fails loudly)
+  check:
+    needs: read
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PY }}
+          cache: pip
+          cache-dependency-path: ${{ env.REQS }}
+      - name: Install the model libraries
+        run: pip install -r "$REQS"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: read-*
+          path: /tmp/reads
+      - name: Main's review key and the replays
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          git fetch --depth 1 origin +main:refs/remotes/origin/main
+          # the review key is written on main only: the branch's copy may be an older one
+          git show origin/main:data/model/review_key.json > /tmp/review_key.json
+          git show origin/main:data/model/dev_set.json > data/model/dev_set.json
+          for s in head base; do [ -s /tmp/reads/read-$s/plays.json.gz ] && gunzip -c /tmp/reads/read-$s/plays.json.gz > /tmp/reads/$s.json; done
+          ls -la /tmp/reads
+      - name: Score and compare
+        env:
+          SKIP: ${{ inputs.skip }}
+          COMPARE: ${{ github.event_name != 'workflow_dispatch' && 'main' || inputs.compare }}
+        run: |
+          R=/tmp/result; mkdir -p $R
+          cp -r /tmp/reads/read-* $R/ 2>/dev/null
+          rm -f $R/read-*/plays.json.gz
+          for s in head base; do
+            [ -s /tmp/reads/$s.json ] || continue
+            python3 tools/golden/review.py score /tmp/reads/$s.json --key /tmp/review_key.json > $R/review-$s.txt 2>&1; echo $? > $R/review-$s.rc
+          done
+          if [ -s /tmp/reads/head.json ] && [ -s /tmp/reads/base.json ]; then
+            python3 tools/golden/compare.py /tmp/reads/base.json /tmp/reads/head.json --show 20 ${SKIP:+--skip "$SKIP"} > $R/compare.txt 2>&1; echo $? > $R/compare.rc
+          fi
+          python3 - "$R" "$COMPARE" "$SKIP" <<'PY'
+          import os, re, sys
+          R, compare, skip = sys.argv[1:4]
+          rd = lambda p: open(os.path.join(R, p), errors="replace").read() if os.path.exists(os.path.join(R, p)) else ""
+          L, bad = ["# Development check", ""], []
+          sha, ref = os.environ.get("GITHUB_SHA", "")[:7], os.environ.get("GITHUB_REF_NAME", "")
+          L.append(f"Branch **{ref}** at {sha}; comparison **{compare or '(none)'}**; review key and development set from main.")
+          L.append(f"Libraries: {rd('read-head/versions.txt').strip() or 'not recorded'}.")
+          L.append("")
+          for side, name in (("head", ref), ("base", compare)):
+              if not name and side == "base": continue
+              m = re.search(r"^(\d+) matches, (\d+) moments, (\d+) errors(.*)$", rd(f"read-{side}/moments.txt"), re.M)
+              commit = rd(f"read-{side}/commit.txt").strip()
+              if not m:
+                  bad.append(f"the reading of {name} did not finish"); L.append(f"- **{name}**: the reading did not finish (read-{side}/moments.txt). {commit}"); continue
+              L.append(f"- **{name}**: {m.group(1)} matches, {m.group(2)} moments, **{m.group(3)} errors**{m.group(4)[:300]}. {commit}")
+              if m.group(3) != "0" and side == "head": bad.append(f"{m.group(3)} matches stopped with an error on {name}")
+          L.append("")
+          L.append("## The review key (main's): Classic rows are binding (R-494)")
+          for side, name in (("head", ref), ("base", compare)):
+              t = rd(f"review-{side}.txt")
+              if not t: continue
+              line = next((l for l in reversed(t.splitlines()) if l.startswith("The review key:")), "no summary line (see review-%s.txt)" % side)
+              cls = next((l for l in reversed(t.splitlines()) if l.startswith("Classic rows by kind")), "")
+              fails = [l for l in t.splitlines() if l.startswith("FAIL classic")]
+              L.append(f"- **{name}**: {line}" + (f"  \n  {cls}" if cls else ""))
+              for f in fails: L.append(f"  - {f}")
+              if side == "head" and (fails or rd("review-head.rc").strip() not in ("0", "")): bad.append(f"{len(fails) or 'a'} Classic row(s) fail on {name}")
+          L.append("")
+          c = rd("compare.txt")
+          if c:
+              L.append(f"## compare.py {compare} -> {ref}" + (f" (skipping {skip})" if skip else ""))
+              L.append("```")
+              for l in c.splitlines():
+                  if l.startswith(("matches ", "plays ", "same ", "gone ", "new ", "changed keys:")): L.append(l[:1500])
+              L.append("```")
+              if rd("compare.rc").strip() not in ("0", ""): bad.append("compare.py stopped with an error (compare.txt)")
+              L.append("Examples of each change are in compare.txt (the artifact).")
+          elif compare:
+              L.append("## compare.py: not run (a reading is missing)")
+          L.append("")
+          L.append("## Result: " + ("**FAILED** - " + "; ".join(bad) if bad else "every match read without an error and every Classic row holds"))
+          L.append("")
+          L.append("Every file: `gh run download " + os.environ.get("GITHUB_RUN_ID", "") + " -n dev-check`.")
+          open(os.path.join(R, "summary.md"), "w").write("\n".join(L) + "\n")
+          open(os.path.join(R, "failed.txt"), "w").write("\n".join(bad) + ("\n" if bad else ""))
+          PY
+          cat $R/summary.md >> "$GITHUB_STEP_SUMMARY"
+          cat $R/summary.md
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: dev-check
+          path: /tmp/result
+          retention-days: 30
+      - name: Fail loudly if a match stopped or a Classic row fails (R-460, R-494)
+        run: |
+          if [ -s /tmp/result/failed.txt ]; then echo "FAILED:"; cat /tmp/result/failed.txt; exit 1; fi
+          echo "Every match read without an error and every Classic row holds."
