@@ -58,6 +58,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    switch, off in trials and run on demand (about 12 of a trial's 20 minutes; the exporter does not read it; the
    marked-card count is 53 of 59 and tells little; the 323 review-key rows are still scored every trial; the Game
    review page keeps the cards as last written).
+   Also the gates onto the store (8.5 GB on lean). The ledger by cause is untested until a series with parts exists
+   (the next Train batch's prepare writes one): check it then. The store-* branches are deleted (all in main).
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
