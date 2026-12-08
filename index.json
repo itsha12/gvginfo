@@ -1,8 +1,8 @@
 {
 "format": "gvginfo.report.v1",
-"engine": "9e666a7b",
-"prices": "stand-in",
-"written": "2026-12-02",
+"engine": "8e782775",
+"prices": "model",
+"written": "2026-12-08",
 "about": "The match report's per-match files (tools/report/export.py on main), one a counted match, made from a full run of the engine at the commit named. Read by the site's Match report page; nothing of a report is saved.",
 "matches": {
 "00331085-84e0-5a8b-ac23-4077dac58c02": {
@@ -231,7 +231,7 @@
 "Team",
 "QenK"
 ],
-"moments": 6,
+"moments": 5,
 "accounts": 6,
 "deaths": 15
 },
@@ -401,7 +401,7 @@
 "Dz",
 "Book"
 ],
-"moments": 6,
+"moments": 7,
 "accounts": 4,
 "deaths": 16
 },
@@ -431,7 +431,7 @@
 "hold",
 "HC"
 ],
-"moments": 14,
+"moments": 13,
 "accounts": 6,
 "deaths": 6
 },
@@ -481,7 +481,7 @@
 "옷옷옷옷",
 "OG"
 ],
-"moments": 2,
+"moments": 3,
 "accounts": 7,
 "deaths": 9
 },
@@ -781,7 +781,7 @@
 "hook",
 "Crew"
 ],
-"moments": 13,
+"moments": 14,
 "accounts": 15,
 "deaths": 11
 },
@@ -1161,7 +1161,7 @@
 "One",
 "Apes"
 ],
-"moments": 15,
+"moments": 13,
 "accounts": 7,
 "deaths": 21
 },
@@ -1181,7 +1181,7 @@
 "Team",
 "Crew"
 ],
-"moments": 15,
+"moments": 14,
 "accounts": 4,
 "deaths": 13
 },
@@ -1231,7 +1231,7 @@
 "hook",
 "Book"
 ],
-"moments": 24,
+"moments": 23,
 "accounts": 12,
 "deaths": 8
 },
@@ -1241,7 +1241,7 @@
 "Book",
 "Team"
 ],
-"moments": 1,
+"moments": 2,
 "accounts": 7,
 "deaths": 9
 },
@@ -1301,7 +1301,7 @@
 "Book",
 "Team"
 ],
-"moments": 9,
+"moments": 10,
 "accounts": 5,
 "deaths": 19
 },
@@ -1351,7 +1351,7 @@
 "Book",
 "DRKN"
 ],
-"moments": 8,
+"moments": 7,
 "accounts": 6,
 "deaths": 14
 },
@@ -1364,16 +1364,6 @@
 "moments": 4,
 "accounts": 4,
 "deaths": 16
-},
-"1f65fd3b-9c22-5bb1-a488-86c87801b3a3": {
-"date": "2026-10-17",
-"teams": [
-"RACK",
-"hdm"
-],
-"moments": 0,
-"accounts": 8,
-"deaths": 7
 },
 "1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba": {
 "date": "2026-11-26",
@@ -1421,7 +1411,7 @@
 "Book",
 "Apes"
 ],
-"moments": 19,
+"moments": 20,
 "accounts": 22,
 "deaths": 21
 },
@@ -1481,7 +1471,7 @@
 "Apes",
 "Book"
 ],
-"moments": 6,
+"moments": 8,
 "accounts": 16,
 "deaths": 7
 },
@@ -1581,7 +1571,7 @@
 "BcS",
 "옷옷옷옷"
 ],
-"moments": 3,
+"moments": 4,
 "accounts": 6,
 "deaths": 6
 },
@@ -1751,7 +1741,7 @@
 "Book",
 "Apes"
 ],
-"moments": 10,
+"moments": 9,
 "accounts": 14,
 "deaths": 24
 },
@@ -1831,7 +1821,7 @@
 "xxx",
 "ohno"
 ],
-"moments": 21,
+"moments": 22,
 "accounts": 13,
 "deaths": 15
 },
@@ -2231,7 +2221,7 @@
 "BcS",
 "Book"
 ],
-"moments": 12,
+"moments": 11,
 "accounts": 8,
 "deaths": 27
 },
@@ -2511,7 +2501,7 @@
 "True",
 "Crew"
 ],
-"moments": 18,
+"moments": 20,
 "accounts": 17,
 "deaths": 19
 },
@@ -2851,7 +2841,7 @@
 "Men",
 "HC"
 ],
-"moments": 26,
+"moments": 25,
 "accounts": 12,
 "deaths": 8
 },
@@ -3011,7 +3001,7 @@
 "Men",
 "RACK"
 ],
-"moments": 2,
+"moments": 1,
 "accounts": 10,
 "deaths": 12
 },
@@ -3041,7 +3031,7 @@
 "HH",
 "TFS"
 ],
-"moments": 5,
+"moments": 4,
 "accounts": 5,
 "deaths": 8
 },
@@ -3121,7 +3111,7 @@
 "Men",
 "HC"
 ],
-"moments": 4,
+"moments": 3,
 "accounts": 6,
 "deaths": 9
 },
@@ -3261,7 +3251,7 @@
 "chic",
 "MBP"
 ],
-"moments": 7,
+"moments": 8,
 "accounts": 6,
 "deaths": 21
 },
@@ -3371,7 +3361,7 @@
 "BcS",
 "hook"
 ],
-"moments": 16,
+"moments": 18,
 "accounts": 28,
 "deaths": 6
 },
@@ -3651,7 +3641,7 @@
 "chic",
 "OG"
 ],
-"moments": 1,
+"moments": 2,
 "accounts": 6,
 "deaths": 12
 },
@@ -4255,16 +4245,6 @@
 "accounts": 2,
 "deaths": 13
 },
-"681495c7-8b87-5c28-a778-602ebbde4136": {
-"date": "2026-10-21",
-"teams": [
-"cope",
-"Crew"
-],
-"moments": 1,
-"accounts": 8,
-"deaths": 25
-},
 "68360185-a556-5f49-adec-d70fc6f1e567": {
 "date": "2026-10-17",
 "teams": [
@@ -4281,7 +4261,7 @@
 "Book",
 "hook"
 ],
-"moments": 22,
+"moments": 21,
 "accounts": 11,
 "deaths": 33
 },
@@ -4351,7 +4331,7 @@
 "RACK",
 "MBP"
 ],
-"moments": 17,
+"moments": 18,
 "accounts": 19,
 "deaths": 8
 },
@@ -4481,7 +4461,7 @@
 "Book",
 "fM"
 ],
-"moments": 15,
+"moments": 16,
 "accounts": 4,
 "deaths": 17
 },
@@ -4521,7 +4501,7 @@
 "RJT",
 "MBP"
 ],
-"moments": 9,
+"moments": 10,
 "accounts": 8,
 "deaths": 11
 },
@@ -4755,16 +4735,6 @@
 "accounts": 8,
 "deaths": 20
 },
-"7491864f-3ed3-598e-a617-536c20bade03": {
-"date": "2026-10-17",
-"teams": [
-"hdm",
-"Dz"
-],
-"moments": 1,
-"accounts": 9,
-"deaths": 23
-},
 "74b45f70-a246-54f2-a9b1-91bb2250c24c": {
 "date": "2026-11-07",
 "teams": [
@@ -4811,7 +4781,7 @@
 "DMG",
 "げえええ"
 ],
-"moments": 15,
+"moments": 16,
 "accounts": 10,
 "deaths": 23
 },
@@ -4931,7 +4901,7 @@
 "Book",
 "One"
 ],
-"moments": 4,
+"moments": 3,
 "accounts": 10,
 "deaths": 19
 },
@@ -4951,7 +4921,7 @@
 "Book",
 "옷옷옷옷"
 ],
-"moments": 8,
+"moments": 7,
 "accounts": 13,
 "deaths": 23
 },
@@ -4971,7 +4941,7 @@
 "cope",
 "One"
 ],
-"moments": 8,
+"moments": 7,
 "accounts": 8,
 "deaths": 12
 },
@@ -5001,7 +4971,7 @@
 "BcS",
 "Team"
 ],
-"moments": 12,
+"moments": 13,
 "accounts": 17,
 "deaths": 11
 },
@@ -5031,7 +5001,7 @@
 "RV",
 "DUM"
 ],
-"moments": 20,
+"moments": 21,
 "accounts": 13,
 "deaths": 21
 },
@@ -5121,7 +5091,7 @@
 "Men",
 "hook"
 ],
-"moments": 5,
+"moments": 6,
 "accounts": 11,
 "deaths": 10
 },
@@ -5301,7 +5271,7 @@
 "Book",
 "Crew"
 ],
-"moments": 16,
+"moments": 17,
 "accounts": 15,
 "deaths": 18
 },
@@ -5451,7 +5421,7 @@
 "TFS",
 "DMG"
 ],
-"moments": 18,
+"moments": 19,
 "accounts": 19,
 "deaths": 16
 },
@@ -5941,7 +5911,7 @@
 "True",
 "EdgE"
 ],
-"moments": 6,
+"moments": 5,
 "accounts": 4,
 "deaths": 15
 },
@@ -5994,16 +5964,6 @@
 "moments": 1,
 "accounts": 1,
 "deaths": 24
-},
-"90ad5f3b-3457-5258-a098-0cd177e841cc": {
-"date": "2026-10-17",
-"teams": [
-"hook",
-"Team"
-],
-"moments": 1,
-"accounts": 2,
-"deaths": 12
 },
 "90f6bf08-15cd-5e38-aa98-23e1837b79e0": {
 "date": "2026-09-22",
@@ -6101,7 +6061,7 @@
 "RACK",
 "DUM"
 ],
-"moments": 11,
+"moments": 12,
 "accounts": 9,
 "deaths": 27
 },
@@ -6121,7 +6081,7 @@
 "DMG",
 "chic"
 ],
-"moments": 9,
+"moments": 8,
 "accounts": 12,
 "deaths": 30
 },
@@ -6681,7 +6641,7 @@
 "Dz",
 "BcS"
 ],
-"moments": 12,
+"moments": 11,
 "accounts": 7,
 "deaths": 29
 },
@@ -6781,7 +6741,7 @@
 "GW크",
 "DUM"
 ],
-"moments": 9,
+"moments": 8,
 "accounts": 10,
 "deaths": 26
 },
@@ -7431,7 +7391,7 @@
 "DMG",
 "Apes"
 ],
-"moments": 8,
+"moments": 7,
 "accounts": 4,
 "deaths": 31
 },
@@ -7641,7 +7601,7 @@
 "TFS",
 "Book"
 ],
-"moments": 9,
+"moments": 10,
 "accounts": 11,
 "deaths": 27
 },
@@ -7661,7 +7621,7 @@
 "MBP",
 "Team"
 ],
-"moments": 16,
+"moments": 15,
 "accounts": 7,
 "deaths": 12
 },
@@ -7681,7 +7641,7 @@
 "Dz",
 "Free"
 ],
-"moments": 7,
+"moments": 6,
 "accounts": 8,
 "deaths": 21
 },
@@ -7701,7 +7661,7 @@
 "Dz",
 "Crew"
 ],
-"moments": 9,
+"moments": 8,
 "accounts": 9,
 "deaths": 19
 },
@@ -7731,7 +7691,7 @@
 "Team",
 "hold"
 ],
-"moments": 8,
+"moments": 7,
 "accounts": 14,
 "deaths": 29
 },
@@ -7901,7 +7861,7 @@
 "hdm",
 "옷옷옷옷"
 ],
-"moments": 26,
+"moments": 27,
 "accounts": 17,
 "deaths": 9
 },
@@ -7931,7 +7891,7 @@
 "cope",
 "Book"
 ],
-"moments": 17,
+"moments": 16,
 "accounts": 13,
 "deaths": 15
 },
@@ -8131,7 +8091,7 @@
 "Team",
 "Book"
 ],
-"moments": 1,
+"moments": 2,
 "accounts": 11,
 "deaths": 37
 },
@@ -8471,7 +8431,7 @@
 "hold",
 "RACK"
 ],
-"moments": 12,
+"moments": 11,
 "accounts": 10,
 "deaths": 16
 },
@@ -8581,7 +8541,7 @@
 "hold",
 "True"
 ],
-"moments": 7,
+"moments": 6,
 "accounts": 13,
 "deaths": 18
 },
@@ -8811,7 +8771,7 @@
 "Dz",
 "hook"
 ],
-"moments": 3,
+"moments": 2,
 "accounts": 6,
 "deaths": 13
 },
@@ -8821,7 +8781,7 @@
 "chic",
 "RACK"
 ],
-"moments": 3,
+"moments": 2,
 "accounts": 6,
 "deaths": 17
 },
@@ -8834,16 +8794,6 @@
 "moments": 13,
 "accounts": 17,
 "deaths": 18
-},
-"dc8e5146-885a-580a-a85f-dbb98df67857": {
-"date": "2026-10-21",
-"teams": [
-"GW크",
-"chic"
-],
-"moments": 1,
-"accounts": 1,
-"deaths": 13
 },
 "dca58d4b-d092-5123-a0cf-939c9922f0ba": {
 "date": "2026-10-27",
@@ -9051,7 +9001,7 @@
 "GW크",
 "EDGE"
 ],
-"moments": 2,
+"moments": 3,
 "accounts": 4,
 "deaths": 22
 },
@@ -9211,7 +9161,7 @@
 "Fun",
 "DUM"
 ],
-"moments": 3,
+"moments": 4,
 "accounts": 3,
 "deaths": 13
 },
@@ -9301,7 +9251,7 @@
 "Men",
 "cope"
 ],
-"moments": 2,
+"moments": 1,
 "accounts": 3,
 "deaths": 10
 },
@@ -9481,7 +9431,7 @@
 "chic",
 "MBP"
 ],
-"moments": 4,
+"moments": 5,
 "accounts": 5,
 "deaths": 20
 },
@@ -9531,7 +9481,7 @@
 "Book",
 "ohno"
 ],
-"moments": 7,
+"moments": 6,
 "accounts": 12,
 "deaths": 26
 },
@@ -9591,7 +9541,7 @@
 "Book",
 "mddl"
 ],
-"moments": 12,
+"moments": 11,
 "accounts": 10,
 "deaths": 18
 },
@@ -9741,7 +9691,7 @@
 "Team",
 "Apes"
 ],
-"moments": 13,
+"moments": 12,
 "accounts": 12,
 "deaths": 20
 },
@@ -9931,7 +9881,7 @@
 "hook",
 "Crew"
 ],
-"moments": 17,
+"moments": 18,
 "accounts": 20,
 "deaths": 26
 },
@@ -9941,7 +9891,7 @@
 "Men",
 "HC"
 ],
-"moments": 18,
+"moments": 19,
 "accounts": 21,
 "deaths": 16
 },
@@ -10051,7 +10001,7 @@
 "DUM",
 "chic"
 ],
-"moments": 10,
+"moments": 9,
 "accounts": 8,
 "deaths": 19
 },
