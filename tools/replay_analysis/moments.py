@@ -3300,14 +3300,14 @@ class Moments:
             # round 6, item 1, step 3 (R-552, R-555, R-557; with the fights by who is fighting whom only): a numbers advantage from kills is not the same thing as one
             # from players away, and runs from the death that makes it. The reason the short side is short is read at every reading as the scenario reads it
             # (`_short_why`); where a difference from players away is running and kills become the reason, and stay the reason for JOIN_S, the stretch from kills
-            # starts there, and is not a step of the play before
-            src = None
-            if adv and by_kills: src = "kills" if why == "kills" and ((cur and cur["adv"] == adv and cur.get("src") == "kills" and t - cur["last"] <= S) or from_kills(ti)) else "away"
-            turn = bool(cur) and src == "kills" and cur.get("src") == "away"
+            # starts there, and is not a step of the play before. A stretch keeps the reason it starts with, as its scenario is told; it is the change that must hold
+            # (tried with the start held too: a play worded "from kills" was then cut some seconds in, and three of his rows read not clear)
+            src = why                                    # a stretch is told with the reason it starts with, as its scenario is; only a change of reason has to hold
+            turn = bool(cur) and bool(adv) and cur["adv"] == adv and cur.get("src") == "away" and why == "kills" and from_kills(ti)
             if adv and cur and cur["adv"] == adv and t - cur["last"] <= S and not turn: cur["last"] = t; cur["ns"].append((n[1], n[2])); cur["all"] |= set(f["ids"][1]) | set(f["ids"][2]); cur["at"][t] = now
             else:
                 if cur: raw.append(cur)
-                cur = {"adv": adv, "start": t, "last": t, "ns": [(n[1], n[2])], "place": (f["kind"], f["side"]), "ids": {tm: frozenset(a for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams}, "all": set(f["ids"][1]) | set(f["ids"][2]), "at": {t: now}, "src": src} if adv else None      # ids: the players counted in it
+                cur = {"adv": adv, "start": t, "last": t, "ns": [(n[1], n[2])], "place": (f["kind"], f["side"]), "ids": {tm: frozenset(a for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams}, "all": set(f["ids"][1]) | set(f["ids"][2]), "at": {t: now}, "src": src, "held": src == "kills" and from_kills(ti)} if adv else None      # ids: the players counted in it
         if cur: raw.append(cur)
         # a numbers difference is told once: stretches with the same side up and less than a moment's length (NUMBERS_MIN_S) between them are one situation (a player resurrected
         # and killed again; his marks, cope v Team 5:18 and 13:52: "same situation, a continuation"). It runs from the first to the last stretch that is a moment in its own right
@@ -3335,7 +3335,7 @@ class Moments:
         self._level = [e for e in raw if e["level"]]
         groups, good = [], lambda e: e["last"] - e["start"] >= NUMBERS_MIN_S and fought(e)
         for e in raw:
-            if groups and groups[-1][-1]["adv"] == e["adv"] and e["start"] - groups[-1][-1]["last"] <= NUMBERS_MIN_S and not (e["src"] == "kills" and groups[-1][-1]["src"] == "away"): groups[-1].append(e)
+            if groups and groups[-1][-1]["adv"] == e["adv"] and e["start"] - groups[-1][-1]["last"] <= NUMBERS_MIN_S and not (e["src"] == "kills" and groups[-1][-1]["src"] == "away" and e["held"]): groups[-1].append(e)
             elif groups and groups[-1][-1]["adv"] != e["adv"] and not good(e) and e["last"] - groups[-1][-1]["last"] < NUMBERS_MIN_S: continue      # the other side up for less than a moment's length is no break either
             else: groups.append([e])
         for g in groups:
