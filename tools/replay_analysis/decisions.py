@@ -92,7 +92,7 @@ def could_run(M, tm, t, flag=None, away=None):
     """R-1014's three tests at second t for team tm (a choice only if all three hold; else "could not run", with why):
       runner  its runner (the player who has carried its flags most so far) is alive; or another player who has carried a flag so far is alive and
               not in the fight (away from the main team, not dead). Before anyone has carried, any player may: passes, said
-      flag    its flag is at home or in a living player's hands
+      flag    its flag is at home (or lies on the ground in its own base: `flagstate.home_for_run`) or in a living player's hands
       time    the run from where that player stands fits before their boost lands, at the usual pace (the team's captured runs so far, his own
               first). Their boost not coming: passes. No pace yet (no captured run so far): not read, said (R-460)
     `flag` (the team's flag record from the stored state) and `away` ({agent: {why}}) may be passed in; otherwise read here.
@@ -118,7 +118,9 @@ def could_run(M, tm, t, flag=None, away=None):
             else: r1 = {"passes": False, "who": runner, "how": "the runner is dead and nobody else who has carried is free"}; why.append("runner dead")
     sd = flag["standing"]
     c = flag.get("carrier")
-    r2 = {"passes": sd == "at home" or (c is not None and alive(c)), "standing": sd}
+    home = flagstate.home_for_run(M, tm, u, sd)              # a flag lying in its own base counts as at home here (Fable Analysis 28; round 6, item 4)
+    r2 = {"passes": home or (c is not None and alive(c)), "standing": sd}
+    if sd == "on the ground" and home: r2["how"] = "lying in its own base: counts as at home"
     if not r2["passes"]: why.append("no flag at home")
     foe = 3 - tm
     bi = _boost_in(M, foe, t)
@@ -425,7 +427,7 @@ def record(M, rid, S, job_stretch=None):
     # ---- B. after our cap: one decision a cap, the wait in seconds and what ended it (Fable Analysis 27, digest 3, section 4: no "stay" class cut by a
     # label; readings choose their lengths and show the spread), and the flag on the ground after our cap
     def held(tm, t):
-        """C1b at second t (kept as seconds, never a class): ahead on the tally, eight alive, the flag at home, nobody running, every living player at
+        """C1b at second t (kept as seconds, never a class): ahead on the tally, eight alive, the flag at home (or lying in its own base), nobody running, every living player at
         the main team, R-1014 passes."""
         A = away(t)
         if A is None: return False
@@ -433,7 +435,7 @@ def record(M, rid, S, job_stretch=None):
         if L is None or L <= 0: return False
         if any(a in A for a in st.players[tm]): return False
         f = flag(t, tm)
-        if not f or f["standing"] != "at home": return False
+        if not f or not flagstate.home_for_run(M, tm, t, f["standing"]): return False      # a flag lying in its own base counts as at home (round 6, item 4)
         return could_run(M, tm, t, flag=f, away=A)["passes"] is not False
 
     CL = {(x["t"], x["tm"]): x for x in flagstate.cap_links(M)}

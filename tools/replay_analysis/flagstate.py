@@ -88,7 +88,10 @@ OUT = ("carried", "at the stand in hand")
 
 STANDINGS = ("at home", "carried", "at the stand in hand", "on the ground")
 STATES = ("free", "carrying", "away", "dead", "on a split")
-STAND_AREA = ("stand", "greater stand")
+STAND_AREA = ("stand", "greater stand")   # the labelled areas the word read before round 6's mend (IN_HAND_BY = "area")
+CAP_REACH = 250       # round 6, item 4 mend 1 (Fable Analysis 28): "in hand at the stand" means he can cap from where he stands, within this
+                          # straight-line distance of the stand (`hallmap.stand`); measured: the capper's distance at every capture of the development set
+IN_HAND_BY = "reach"      # "reach" (as above) or "area" (the labelled stand and greater stand areas, as first built; kept for the count of the hand-in)
 SMITE_OUT = False         # one switch, off (R-1068 as written, the co-ordinator's word of 7 December): on, a smite monk is left out of the midline players
                           # who may be the usual defender, as backline monks are; his to choose (a WoC monk is the most carrying midline player of 9 of
                           # 17 teams without a Mes/A on the hand-in's thirteen matches)
@@ -156,17 +159,24 @@ def _boost_in(C, tm, t):
     return _sec(ct + k * BOOST_EVERY - t)
 
 
+def _at_stand(M, a, u):
+    """The carrier can cap from where he stands at second u: within CAP_REACH of the stand (IN_HAND_BY "reach"); or, as first built, in the
+    labelled stand or greater stand area ("area"). Without a labelled hall there is no stand point: the area reading, said in the notes."""
+    if IN_HAND_BY == "reach" and M.hall is not None: return math.dist(M.P[a][u][:2], M.hall.stand[:2]) <= CAP_REACH
+    return M.place_at(a, u)[0] in STAND_AREA
+
+
 def _in_hand(M, C, tm, life, i, u, owner):
     """A flag carried in the stand area at second u: in hand there (R-482, as `jobs.flag_plays` reads it), and the second it came into the area."""
     cs = life["carries"]; a = cs[i][0]
     u0 = u
-    while u0 - 1 >= max(int(cs[i][1]), 0) and M.AL[a][u0 - 1] and M.P[a][u0 - 1] and M.place_at(a, u0 - 1)[0] in STAND_AREA: u0 -= 1
+    while u0 - 1 >= max(int(cs[i][1]), 0) and M.AL[a][u0 - 1] and M.P[a][u0 - 1] and _at_stand(M, a, u0 - 1): u0 -= 1
     if owner == tm: return True, u0
     if u - u0 >= HOLD_S: return True, u0
     e = cs[i][2]
     hi = min(int(e) if e is not None else M.T, M.T)
     u1 = u
-    while u1 + 1 <= hi and M.AL[a][u1 + 1] and M.P[a][u1 + 1] and M.place_at(a, u1 + 1)[0] in STAND_AREA: u1 += 1
+    while u1 + 1 <= hi and M.AL[a][u1 + 1] and M.P[a][u1 + 1] and _at_stand(M, a, u1 + 1): u1 += 1
     capped_here = life["how"] == "captured" and i == len(cs) - 1 and life["end"] is not None and life["end"] <= u1 + 1
     if not capped_here: return True, u0                      # kept there and left (or went down) without capping: held, not walking in to cap
     tc = life["end"]
@@ -200,7 +210,7 @@ def _flag_core(M, C, tm, t, u, owner):
         return {"tm": tm, "standing": "on the ground", "carrier": None, "since": _sec(down), "brought_up": False, "_life": cur}
     a = cs[i][0]
     up = any(btm == tm and b == a and s <= t <= e for btm, b, s, e in C["bu"])
-    if M.AL[a][u] and M.P[a][u] and M.place_at(a, u)[0] in STAND_AREA:
+    if M.AL[a][u] and M.P[a][u] and _at_stand(M, a, u):
         held, u0 = _in_hand(M, C, tm, cur, i, u, owner)
         if held: return {"tm": tm, "standing": "at the stand in hand", "carrier": a, "since": max(u0, _sec(cs[i][1])), "brought_up": up, "_life": cur}
     return {"tm": tm, "standing": "carried", "carrier": a, "since": _sec(cs[i][1]), "brought_up": up, "_life": cur}
@@ -260,7 +270,8 @@ def run_at(M, t):
     for tm in st.teams:
         f = _flag_core(M, C, tm, t, u, owner)
         f.pop("_life")
-        x = {"standing": f["standing"], "carrier": f["carrier"], "brought_up": f["brought_up"], "run_s": None, "dist": None, "dist_how": None, "towards": None}
+        x = {"standing": f["standing"], "carrier": f["carrier"], "brought_up": f["brought_up"], "run_s": None, "dist": None, "dist_how": None, "towards": None,
+             "lies_in": None}
         a = f["carrier"]
         if f["standing"] not in OUT: x["why"] = "the flag is not out (" + f["standing"] + ")"
         elif f["standing"] == "at the stand in hand": x.update(run_s=0.0, dist=0, dist_how="in hand at the stand", towards=False)
@@ -299,21 +310,61 @@ def run_at(M, t):
     return out
 
 
+def lying(M, tm, t):
+    """A flag on the ground at second t: {"spot": (x, y) or None, "from": how the place was read, "place": "own base", "field", "stand" or
+    "enemy base" (or None), "why": where not read}. The place is the last carrier's last position; for a flag put down before the match clock
+    (no positions then), gvg.report's flag object recorded at the put-down (`Match.extras().flag_objects`, R-481; checked against the
+    carriers' positions at 943 put-downs of the development set: median 119 apart, 87% within 300). None for a flag not on the ground."""
+    C = _ctx(M)
+    u = min(max(int(t), 0), M.T)
+    cur = next((x for x in C["lives"][tm] if x["start"] <= t and (x["end"] is None or t < x["end"])), None)
+    if cur is None: return None
+    cs = [c for c in cur["life"]["carries"] if c[2] is not None and c[2] <= t]
+    if any(c[1] <= t and (c[2] is None or t <= c[2]) for c in cur["life"]["carries"]): return None
+    c = max(cs, key=lambda c: c[2]) if cs else None
+    if c is None: return {"spot": None, "from": None, "place": None, "why": "not read: no carry ended before this second"}
+    if float(c[2]) < 0:
+        try: fo = M.m.extras().flag_objects
+        except Exception as e: fo, err = [], repr(e)[:80]
+        near = sorted((abs(r[0] - float(c[2])), r) for r in fo if abs(r[0] - float(c[2])) <= 0.5)
+        if not near: return {"spot": None, "from": None, "place": None, "why": "not read: put down before the match clock and no flag object recorded at the put-down"}
+        if len(near) > 1 and near[1][0] - near[0][0] < 0.05 and near[1][1][3] != near[0][1][3]:
+            return {"spot": None, "from": None, "place": None, "why": "not read: two flag objects recorded at the put-down before the match clock"}
+        spot, frm = near[0][1][3], "the flag object at the put-down (before the match clock)"
+    else:
+        v = min(max(int(c[2]), 0), M.T)
+        while v >= max(int(c[1]), 0) and not M.P[c[0]][v]: v -= 1
+        if v < 0 or not M.P[c[0]][v]: return {"spot": None, "from": None, "place": None, "why": "not read: no position for the last carrier"}
+        spot, frm = M.P[c[0]][v], "the last carrier's last position"
+    place = None
+    if M.hall is not None:
+        k, sd = M.hall.place(spot)
+        own = M.st.side.get(tm)
+        place = ("stand" if k in ("stand", "greater stand") else "field" if k == "field" or sd is None else "own base" if sd == own else "enemy base")
+    return {"spot": tuple(spot[:2]), "from": frm, "place": place, "why": None}
+
+
+def home_for_run(M, tm, t, standing):
+    """For whether a team can run (R-1014) and for keeping eight (R-1095): its flag is at home, or lies on the ground in its own base (Fable
+    Analysis 28: a team has it to run with). The standing itself is not changed: a flag lying in its own base reads "on the ground"."""
+    if standing == "at home": return True
+    if standing != "on the ground": return False
+    L = lying(M, tm, t)
+    return bool(L and L["place"] == "own base")
+
+
 def _next(M, C, tm, t, u, standing):
     """A flag not out: the team's seconds to its next cap from where the flag is: its nearest living player's walk to the flag (RUN_SPEED: at
-    its spawn for a flag at home, where it lies for one on the ground) and the flag's walk on to the stand (CARRY_SPEED). Walked where the
-    hall gives a walk, else the straight line (said). {"next_s": None, "next_how": why} where it cannot be read."""
+    its spawn for a flag at home, where it lies for one on the ground, `lying`) and the flag's walk on to the stand (CARRY_SPEED). Walked where
+    the hall gives a walk, else the straight line (said). {"next_s": None, "next_how": why} where it cannot be read."""
     hall, st = M.hall, M.st
     if hall is None: return {"next_s": None, "next_how": "not read: no labelled hall (R-460)"}
+    lies_in = None
     if standing == "at home": spot, what = M.spawn.get(tm), "at its spawn"
     elif standing == "on the ground":
-        cur = next((x for x in C["lives"][tm] if x["start"] <= t and (x["end"] is None or t < x["end"])), None)
-        done = [c for c in (cur["carries"] if cur else ()) if c[2] is not None and c[2] <= t]
-        c = max(done, key=lambda c: c[2]) if done else None
-        v = min(max(int(c[2]), 0), M.T) if c else None
-        if c is not None and float(c[2]) < 0: return {"next_s": None, "next_how": "not read: put down before the match clock, where it lies is not in the positions"}
-        while v is not None and v >= max(int(c[1]), 0) and not M.P[c[0]][v]: v -= 1
-        spot, what = (M.P[c[0]][v] if c is not None and v is not None and v >= 0 and M.P[c[0]][v] else None), "where it lies"
+        L = lying(M, tm, t)
+        if L is None or L["spot"] is None: return {"next_s": None, "next_how": (L or {}).get("why") or "not read: where it lies", "lies_in": None}
+        spot, what, lies_in = L["spot"], "where it lies (" + L["from"] + ")", L["place"]
     else: return {"next_s": None, "next_how": "not read: the carrier is dead this second"}
     if not spot: return {"next_s": None, "next_how": f"not read: no place for the flag {what}"}
     ws = []
@@ -321,11 +372,13 @@ def _next(M, C, tm, t, u, standing):
         if not (M.AL[a][u] and M.P[a][u]): continue
         w = hall.walk(M.P[a][u], spot)
         ws.append((w, "walked") if w is not None and w < 1e8 else (round(math.dist(M.P[a][u][:2], spot[:2])), "straight line"))
-    if not ws: return {"next_s": None, "next_how": "not read: no living player with a place"}
+    if not ws: return {"next_s": None, "next_how": "not read: no living player with a place", "lies_in": lies_in}
     w, h1 = min(ws)
     g = hall.walk(spot, hall.stand)
     g, h2 = (g, "walked") if g is not None and g < 1e8 else (round(math.dist(spot[:2], hall.stand[:2])), "straight line")
-    return {"next_s": round(w / RUN_SPEED + g / CARRY_SPEED, 1), "next_how": f"the nearest player to the flag {what} ({h1}), then on to the stand ({h2})"}
+    out = {"next_s": round(w / RUN_SPEED + g / CARRY_SPEED, 1), "next_how": f"the nearest player to the flag {what} ({h1}), then on to the stand ({h2})"}
+    if standing == "on the ground": out["lies_in"] = lies_in
+    return out
 
 
 def _windows(vals, t0=0):
@@ -338,12 +391,17 @@ def _windows(vals, t0=0):
 
 
 def cap_links(M):
-    """(c) Every capture before `over`: the capping team, its lead just before and with the cap landed (as `flagchain._events` sizes a cap),
-    and each chain whose story (its own links and those of the chains it continues) holds the cap as a link, with its place in that story."""
+    """(c) Every capture before `over`: the capping team, its lead just before and with the cap landed (as `flagchain._events` sizes a cap), the
+    seconds the stand had been held when it was taken (`held_s`: from the start of the other team's hold, `flagchain.holds`; None on a free
+    stand; stored for "gaining across exchanges", asked of him, and called nothing), and each chain whose span (its reset to its `to`) holds
+    it, with its place in that chain's story. The story is the chain's own links and those of the chains it continues, with every capture in
+    its span a link (Fable Analysis 28, mend 2): a capture that moved the lead by less than PART_RUN_GAIN (a flag already in hand at the stand
+    counts a full flag, R-408, unchanged) is a link marked `small`, and is not in `flagchain`'s stored links (`stored_in` None)."""
     import flagchain
     from common import PART_RUN_GAIN
     st, over = M.st, M.over
     CH = flagchain.chains(M)
+    H = flagchain.holds(M)
 
     def story(i, seen=()):
         c = CH[i]
@@ -351,28 +409,38 @@ def cap_links(M):
         j = c.get("continues")
         return (story(j, seen + (i,)) if j is not None and j not in seen else []) + own
 
-    out = []
+    caps = []
     for c, h in st.caps:
         if not (0 <= c < over) or h not in st.teams: continue
         a, b = M.lead_value(h, max(int(c), 0), True), M.lead_value(h, max(int(c) - 1, 0))
         size = None if a is None or b is None else round(a - b, 2)
-        x = {"t": round(c, 1), "tm": h, "lead_before": b, "lead_after": a, "size": size, "chains": []}
-        for i, ch in enumerate(CH):
-            if ch.get("not_read"): continue
-            S = story(i)
-            for n, (j, k) in enumerate(S):
-                L = CH[j]["links"][k]
-                if L["kind"] == "cap" and L["tm"] == h and abs(L["t"] - round(c, 1)) < 0.05:
-                    e = ch["end"]
-                    x["chains"].append({"chain": i, "end": {"kind": e["kind"], "tm": e["tm"], "t": e["t"]}, "to": ch["to"], "reset_t": ch["reset"]["t"],
-                                        "link": n + 1, "of": len(S), "stored_in": j})
+        on = next((x for x in reversed(H) if x["start"] < c - 1e-6), None)
+        held = round(c - on["start"], 1) if on is not None and on["tm"] != h else None
+        caps.append({"t": round(c, 1), "tm": h, "lead_before": b, "lead_after": a, "size": size, "small": size is None or abs(size) < PART_RUN_GAIN,
+                     "held_s": held, "chains": []})
+    for i, ch in enumerate(CH):
+        if ch.get("not_read") or ch.get("reset") is None: continue
+        S = [("stored", j, k, CH[j]["links"][k]["t"]) for j, k in story(i)]
+        r0, to = ch["reset"]["t"], ch["to"]
+        for x in caps:
+            stored = next(((j, k) for kd, j, k, _t in S if kd == "stored" and CH[j]["links"][k]["kind"] == "cap" and CH[j]["links"][k]["tm"] == x["tm"]
+                           and abs(CH[j]["links"][k]["t"] - x["t"]) < 0.05), None)
+            if stored is None and r0 - 1e-6 <= x["t"] <= to: S.append(("small", None, None, x["t"]))
+        S.sort(key=lambda y: y[3])
+        e = ch["end"]
+        for x in caps:
+            for n, (kind, j, k, tt) in enumerate(S):
+                hit = (kind == "small" and abs(tt - x["t"]) < 0.05) or (kind == "stored" and CH[j]["links"][k]["kind"] == "cap" and
+                                                                          CH[j]["links"][k]["tm"] == x["tm"] and abs(CH[j]["links"][k]["t"] - x["t"]) < 0.05)
+                if hit:
+                    x["chains"].append({"chain": i, "end": {"kind": e["kind"], "tm": e["tm"], "t": e["t"]}, "to": to, "reset_t": r0,
+                                        "link": n + 1, "of": len(S), "stored_in": j, "small": kind == "small"})
+                    break
+    for x in caps:
         if not x["chains"]:
             x["not_a_link"] = (CH[0]["not_read"] if CH and CH[0].get("not_read") else
-                               "the lead is not read here (R-408)" if size is None else
-                               f"moved the lead by {size} flags, under PART_RUN_GAIN ({PART_RUN_GAIN}): no link" if abs(size) < PART_RUN_GAIN else
                                "in no chain's span (no boost or stretch behind is read back over it)")
-        out.append(x)
-    return out
+    return caps
 
 
 def record(M, over, nm):
@@ -395,6 +463,7 @@ def record(M, over, nm):
             "dist_how": {tag[tm]: _windows([R[t]["teams"][tm]["dist_how"] for t in secs]) for tm in st.teams},
             "next_s": {tag[tm]: [R[t]["teams"][tm]["next_s"] for t in secs] for tm in st.teams},
             "next_how": {tag[tm]: _windows([R[t]["teams"][tm]["next_how"] for t in secs]) for tm in st.teams},
+            "lies_in": {tag[tm]: [w for w in _windows([R[t]["teams"][tm]["lies_in"] for t in secs]) if w[2] is not None] for tm in st.teams},
             "diff_s": [R[t]["diff_s"] for t in secs],
             "next_diff_s": [R[t]["next_diff_s"] for t in secs],
             "gaining": [[a, b, tag.get(v)] for a, b, v in _windows([R[t]["gaining"] for t in secs]) if v is not None],
