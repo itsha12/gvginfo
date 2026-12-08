@@ -1191,6 +1191,196 @@ class Moments:
         u = min(max(int(t), 0), self.T)
         return frozenset(a for a in self.main_team(tm, u) if self.AL[a][u])
 
+    # ---- which groups are which (round 6, item 2; R-335, R-1091 to R-1094)
+    def _team_groups(self):
+        """Each team's groups through the match (R-1093: a team in two groups is two teams until they properly merge; R-1094: merged from the second a
+        monk of either group is in casting range of one of the other group's players, held JOIN_S). {team: [per second {player: group label}]}.
+        The groups of one second: a team's living players, two of them together when one is a monk (`_healers`) within CAST_R of the other, or when
+        they stand within an aggro bubble of each other (FIGHT_CLOSE: two players with no monk between them who stand together are one group;
+        Claude's reading, R-1094 speaks of monks only), chained. Followed as the fights are (`_followed`): two groups are one when the groups of the
+        second hold most of each together for JOIN_S, dated from the second they met, and a part is a group of its own when they hold it apart for
+        JOIN_S, dated from the second it parted, breaks shorter than JOIN_S not counted either way (R-579). A player back from the dead is with the
+        group he stands in, or a group of his own."""
+        if getattr(self, "_tg", None) is not None: return self._tg
+        m, P, AL, T = self.m, self.P, self.AL, self.T
+        H, out = self._healers(), {}
+        for tm in self.st.teams:
+            pl, comp = self.st.players[tm], []
+            for u in range(T + 1):
+                live = [a for a in pl if AL[a][u] and P[a][u]]
+                link = collections.defaultdict(set)
+                for i, a in enumerate(live):
+                    for b in live[i + 1:]:
+                        r = self._reach(P[a][u], P[b][u])
+                        if r < FIGHT_CLOSE or (r < CAST_R and (a in H or b in H)): link[a].add(b); link[b].add(a)
+                of, k = {}, 0
+                for a in live:
+                    if a in of: continue
+                    todo = [a]
+                    while todo:
+                        x = todo.pop()
+                        if x in of: continue
+                        of[x] = k; todo += [y for y in link[x] if y not in of]
+                    k += 1
+                comp.append(of)
+            def home(u, xs):
+                c = collections.Counter(comp[u][x] for x in xs if x in comp[u])
+                live = sum(1 for x in xs if AL[x][u])
+                k = c.most_common(1)
+                return k[0][0] if k and 2 * k[0][1] > live else None
+            def one(u, xs, ys):
+                h = home(u, xs)
+                return h is not None and h == home(u, ys)
+            def apart(u, xs, ys):                             # the group of the second that holds most of xs holds nobody of ys
+                h = home(u, xs)
+                return h is not None and not any(comp[u].get(y) == h for y in ys)
+            def held(t, holds):
+                if not holds(t): return False
+                last, gap = t, 0
+                for u in range(t + 1, T + 1):
+                    if holds(u): last, gap = u, 0
+                    else:
+                        gap += 1
+                        if gap >= JOIN_S: return False
+                    if last - t >= JOIN_S - 1: return True
+                return True
+            lab, nxt, fol = {}, 0, []
+            for t in range(T + 1):
+                lab = {a: g for a, g in lab.items() if AL[a][t] and a in comp[t]}
+                mem = collections.defaultdict(set)
+                for a, g in lab.items(): mem[g].add(a)
+                for g, xs in list(mem.items()):               # a group that divides
+                    parts = collections.defaultdict(set)
+                    for a in xs: parts[comp[t][a]].add(a)
+                    if len(parts) < 2: continue
+                    main = max(parts.values(), key=lambda q: (len(q), -min(q)))
+                    for q in parts.values():
+                        if q is main: continue
+                        if held(t, lambda u, q=frozenset(q), rest=frozenset(mem[g] - q): apart(u, q, rest)):
+                            nxt += 1
+                            for a in q: lab[a] = nxt
+                            mem[g] -= q; mem[nxt] = set(q)
+                byc = collections.defaultdict(set)
+                for a, g in lab.items(): byc[comp[t][a]].add(g)
+                for c, gs in byc.items():                     # two groups that merge (R-1094)
+                    gs = sorted(gs, key=lambda g: (-len(mem[g]), g))
+                    for g in gs[1:]:
+                        if mem[g] and mem[gs[0]] and held(t, lambda u, A=frozenset(mem[gs[0]]), B=frozenset(mem[g]): one(u, A, B)):
+                            for a in mem[g]: lab[a] = gs[0]
+                            mem[gs[0]] |= mem[g]; mem[g] = set()
+                for a in pl:                                  # the start of the match, and a player back from the dead
+                    if a in lab or a not in comp[t]: continue
+                    gs = collections.Counter(lab[b] for b in lab if comp[t][b] == comp[t][a])
+                    if gs: g = gs.most_common(1)[0][0]
+                    else: nxt += 1; g = nxt
+                    lab[a] = g; mem[g].add(a)
+                fol.append(dict(lab))
+            out[tm] = fol
+        self._tg = out
+        return out
+
+    def _named(self):
+        """Which groups are which, every SPLIT_STEP (round 6, item 2). {second: [group]}, a group {"tm", "gid", "ids", "name", "answer", "reach", "trade"}:
+          main    the group holding most of the main team of R-335 (`main_alive`: the group with the flag job, never the largest for being the largest).
+          split   any other group most of whose players stand on the enemy's ground (R-1093: the other group is the split, whichever is larger and
+                  whichever walked away; it is a split while it hits nothing); it stays a split on its way off that ground until it is back with
+                  its team, dead, or on its own ground. `answer`: the enemy players in its fight (`_followed`: R-1093, the defenders fighting it),
+                  and those who were, and are in no fight since, while it goes off their ground in front of them (R-1092: an answer that follows a
+                  split home stays the answer). `reach`: while it stands on their ground, the enemy players who are not its answer, are in no fight,
+                  and stand on that ground: its danger, not its answer (R-1093; told without a distance, Claude's reading: item 2b stores the walked
+                  seconds). `trade`: the other team has a split out
+                  too and the two are not fighting each other (R-1091: both are splits, neither is the answer).
+          answer  a group, not the main team, most of whose players are the answer of an enemy split; so too when it has followed that split onto
+                  the enemy's ground, while that split stands (R-1092); after that it is a split.
+          apart   any other group (a runner, players walking back from the base res, players left at home)."""
+        if getattr(self, "_nm", None) is not None: return self._nm
+        st, m, AL, T, S = self.st, self.m, self.AL, self.T, SPLIT_STEP
+        TG, F = self._team_groups(), self._followed()
+        foe_of = lambda tm: next(k for k in st.teams if k != tm)
+        def on_ground(ids, t, side):
+            return 2 * sum(1 for a in ids if self.place_at(a, t)[1] == side) > len(ids)
+        out, ans, live_split = {}, {}, set()                  # ans: {(team, group label of a split): its answer}; live_split: the splits standing a reading ago
+        for t in range(0, T + 1, S):
+            groups = {tm: collections.defaultdict(set) for tm in st.teams}
+            for tm in st.teams:
+                for a, g in TG[tm][t].items(): groups[tm][g].add(a)
+            main_g = {}
+            for tm in st.teams:
+                c = collections.Counter(TG[tm][t][a] for a in self.main_alive(tm, t) if a in TG[tm][t])
+                main_g[tm] = c.most_common(1)[0][0] if c else None
+            there = {(tm, g): on_ground(ids, t, st.side.get(foe_of(tm))) for tm in st.teams for g, ids in groups[tm].items() if st.side.get(foe_of(tm)) is not None}
+            # a split: a group, not the main team, on the enemy's ground; and it stays a split on its way off it, until it is back with its team, dead, or home
+            cand = {k for k in there if k[1] != main_g[k[0]] and (there[k] or (k in live_split and not on_ground(groups[k[0]][k[1]], t, st.side.get(k[0]))))}
+            was = {b: k for k, bs in ans.items() if k in cand for b in bs}      # who was an answer a reading ago, of a split that still stands
+            answering = {k for k in cand if 2 * sum(1 for a in groups[k[0]][k[1]] if a in was) > len(groups[k[0]][k[1]])}      # R-1092: it followed the split home
+            splits = cand - answering
+            new_ans, fight_of = {}, {}
+            for tm, g in splits:
+                ids, foe = groups[tm][g], foe_of(tm)
+                c = collections.Counter(F[t].get(a) for a in ids if F[t].get(a) is not None)
+                fl = c.most_common(1)[0][0] if c else None
+                fight_of[(tm, g)] = fl
+                now = {b for b in st.players[foe] if AL[b][t] and fl is not None and F[t].get(b) == fl}
+                # R-1092: those who were its answer and are in no fight keep the name while it goes off their ground in front of them. While it still stands on
+                # their ground and they are not fighting it, they are in reach of it, not its answer (R-1093)
+                keep = {b for b in ans.get((tm, g), ()) if AL[b][t] and b not in now and F[t].get(b) is None and not there[(tm, g)]}
+                new_ans[(tm, g)] = now | keep
+            ans, live_split = new_ans, set(splits)
+            rows = []
+            for tm in st.teams:
+                foe = foe_of(tm)
+                their = [k for k in splits if k[0] == foe]
+                for g, ids in sorted(groups[tm].items()):
+                    row = {"tm": tm, "gid": g, "ids": frozenset(ids), "name": "apart", "answer": frozenset(), "reach": frozenset(), "trade": False}
+                    if g == main_g[tm]: row["name"] = "main"
+                    elif (tm, g) in splits:
+                        row["name"] = "split"; row["answer"] = frozenset(ans[(tm, g)])
+                        row["reach"] = frozenset(b for b in st.players[foe] if there[(tm, g)] and AL[b][t] and b not in ans[(tm, g)] and F[t].get(b) is None and self.place_at(b, t)[1] == st.side[foe])
+                        row["trade"] = any(fight_of.get(k) is None or fight_of.get(k) != fight_of[(tm, g)] for k in their)
+                    elif any(2 * len(ids & ans[k]) > len(ids) for k in their) or (tm, g) in answering: row["name"] = "answer"
+                    rows.append(row)
+            out[t] = rows
+        self._nm = out
+        return out
+
+    def named(self, t):
+        """The groups at second t with their names (`_named`), read at the SPLIT_STEP at or before it."""
+        return self._named()[min(max(int(t), 0), self.T) // SPLIT_STEP * SPLIT_STEP]
+
+    def group_names(self):
+        """The record of `_named` (round 6, item 2): one row a stretch in which a group keeps its name, {"tm", "team", "gid", "name", "t0", "t1", "who"
+        (at its start), "n" (fewest and most players in it), "place" (at its start), "answer" and "reach" (each [role, from, to], a break of a reading
+        closed), "trade"}. A stored fact: no play reads it."""
+        m, S, N = self.m, SPLIT_STEP, self._named()
+        open_, rows = {}, []
+        def spans(seen):                                      # {player: [seconds]} -> [[role, from, to], ...]
+            o = []
+            for b, ts in seen.items():
+                a0 = prev = ts[0]
+                for u in ts[1:] + [None]:
+                    if u is None or u - prev > 2 * S: o.append([m.roles[b], a0, prev]); a0 = u
+                    prev = u
+            return sorted(o, key=lambda x: (x[1], x[0]))
+        def close(k):
+            r = open_.pop(k)
+            r["answer"], r["reach"] = spans(r.pop("_a")), spans(r.pop("_r"))
+            rows.append(r)
+        for t in sorted(N):
+            now = set()
+            for g in N[t]:
+                k = (g["tm"], g["gid"], g["name"]); now.add(k)
+                if k not in open_:
+                    kind, side = collections.Counter(self.place_at(a, t) for a in g["ids"]).most_common(1)[0][0]
+                    open_[k] = {"tm": g["tm"], "team": m.tag[g["tm"]], "gid": g["gid"], "name": g["name"], "t0": t, "t1": t, "who": sorted(m.roles[a] for a in g["ids"]),
+                                "n": [len(g["ids"]), len(g["ids"])], "place": self.place_words(kind, side), "trade": False, "_a": collections.defaultdict(list), "_r": collections.defaultdict(list)}
+                r = open_[k]
+                r["t1"] = t; r["n"] = [min(r["n"][0], len(g["ids"])), max(r["n"][1], len(g["ids"]))]; r["trade"] = r["trade"] or g["trade"]
+                for b in g["answer"]: r["_a"][b].append(t)
+                for b in g["reach"]: r["_r"][b].append(t)
+            for k in [k for k in open_ if k not in now]: close(k)
+        for k in list(open_): close(k)
+        return sorted(rows, key=lambda r: (r["t0"], r["tm"], r["gid"]))
+
     def main_lost(self, tm, t):
         """How many of the main team's players are dead at second t, having died as main team (R-392)."""
         self.main_team(tm, t)
@@ -4220,6 +4410,9 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
                 k["state_moments"] = [i for i, x in enumerate(sm) if abs(x["t"] - k["t"]) <= R4_LINK_S                # the joiner attaches them (fa25-parallel.md piece 8),
                                       or (span is not None and span[0] <= x["t"] <= span[1])]                     # and over the span of a late next flag or a flag held in hand (Fable Analysis 26, mend 6)
         out["flag_chain"] = _r4_names(m, C)
+    import common
+    if common.FIGHT_BUILD:                                    # round 6, item 2: which groups are which (main team, split, its answer, in reach, base trade); stored with the fights switch only; no play reads it
+        out["group_names"] = M.group_names()
     if R5_RECORDS["kill_terms"]:                              # round 5, item 11 (R-1084; brief-r5-11): the kill to make as terms, each second each fight both sides; no play reads it
         import killrate
         K = killrate.record(M)
