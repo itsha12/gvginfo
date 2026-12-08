@@ -78,7 +78,6 @@ concurrency:
 
 env:
   PYTHONDONTWRITEBYTECODE: "1"
-  GVG_SHOW_WARNINGS: "1"      # the 3.14 switch's one trial: DeprecationWarning and FutureWarning shown (model.py, nodes.py, fightstate.py, learning.py); taken out after it
 
 jobs:
   fetch:
