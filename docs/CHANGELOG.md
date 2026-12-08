@@ -2,6 +2,18 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-08 (export-fix merged into main: the exporter's price, the store's leftovers; trial 48166805524)
+- export.py prices by the win model's series by default (R-981); `--prices stand-in` now calls `cases.use_stand_in()`. export-reports.yml takes
+  the batch's series from the branch winmodel-series (the families artifact names it in series.txt); input `prices` for the stand-in.
+- cases.py `exchange_cases`: under the stand-in a play whose end has no flag lead is skipped as every other family does (cases.py 195's None);
+  the five on the development set are a team wiped in the match's last seconds, a legitimate blank. Win-model runs unchanged.
+- The gates read the plays file through the store: 2.2 / 2.9 / 4.8 GB (8.5 each); lean.py and lean_report.py retired. Swap steps removed.
+- trial_output.sh: the win chance and the Execution rows side by side (194 to 84 s); the Flag advice cards on demand (input `cards`, off).
+- Peaks in 48166805524: reports 2.3-4.0 GB, coverage 4.2, highest 4.8; families job 4 min 19 s (6 min 14). Digest the same; 14 reports
+  byte-identical to 48154934632, five within 1.1e-12 (groups b and c): the 1e-9 tolerance now covers any report (noise follows the machine).
+- numpy pin on x64 runners (OPENBLAS_CORETYPE=Haswell; NPY_DISABLE_CPU_FEATURES, completed after the trial); each job logs its CPU.
+  Round 6's first trial judges it: kept only if reports match exactly across machines, else dropped.
+
 ## 2026-12-08 (the plays-file store merged into main, store 4942bd76; Denning's yes to build it)
 - `tools/golden/plays_store.py`: an index of byte spans beside the plays file (19.5 MB, written in 61 s); each match's record and each moment
   record read part by part on demand, under a 512 MB budget (least recently used dropped). No copy of the data; the plays file stays the archive.

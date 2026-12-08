@@ -189,9 +189,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   moved nothing (dev check 47988928311). Plays moved in 4 of 1,010 matches, by one in a rounded figure; execution records
   in 5, execution measures in 21, and 42 spike entries in 14 matches, one spike kill becoming none (61d1642d). The digest
   was made again on 3.14 (trial 48128919043, "new readings"; the same as trial 48062274266 made).
-  Every job that reads the plays file whole (3.3 GB of JSON,
-  about 17 GB once read) adds 16 GB of swap first: each peaked at the 16 GB runner's ceiling on 3.13 and 3.14 alike, and
-  runners starved and lost contact (trials 47990368511, 48062274266, 48080881612, 48098110475). The reports, coverage.py and the pressure report read the plays file through a store
+  The plays file (3.3 GB of JSON) is never read whole on GitHub: whole, it took about 17 GB, the 16 GB runner's ceiling, and
+  runners starved and lost contact (trials 47990368511, 48062274266, 48080881612, 48098110475) until each job added 16 GB of
+  swap; the swap steps are gone since export-fix (8 December 2026), every job reading the file through its store. The
+  reports, the gates, coverage.py and the pressure report read the plays file through a store
   (`tools/golden/plays_store.py`, since 8 December 2026; before, `lean_report.py` dropped three record parts as the file was
   parsed, 17.2 to 11.2 GiB a report). The store is one small index beside the plays file, `<plays file>.store` (19.5 MB for
   1,010 matches), holding no copy of the data: the byte span of each top-level value, of each match's record
@@ -209,8 +210,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   cache per process, sized by its span's bytes; past the budget (`GVG_STORE_BUDGET`, MB of JSON text, default 512, about
   2.5 GB in memory) the least recently used are dropped and read again when next asked for; `plays_store.clear()` empties
   it before a pool forks (the pressure report). The switches: no store beside the file, or `GVG_STORE=off`, is a plain
-  `json.load` as before (chats, the development set, compare.py and old engines are untouched; `lean_report.py` keeps its
-  lean drop there); `GVG_STORE=require` (set by every workflow job that reads the plays file) stops if the store is
+  `json.load` as before (chats, the development set, compare.py and old engines are untouched); `GVG_STORE=require` (set by every workflow job that reads the plays file) stops if the store is
   missing, so a lost artifact is never a silent whole load; `GVG_STORE_BUDGET=0 GVG_STORE_CHECK=1` reads every part again
   on every use, keeps every object handed out and compares each with its text at exit, stopping (exit 3) if a report
   changed one in place. The test: `tools/golden/store_test.py <plays file> <work dir>` (every report of families.sh and
@@ -218,16 +218,45 @@ index pointing here. Read the section for a reading before changing it, and keep
   development set on Python 3.14, all 19 files byte-identical, 40 runs). Each load says on stderr which load it used. On
   the full file (trial 48154934632) every report peaked at 2.2 to 4.0 GB (11.2 before), the pressure parts and join at 2.2
   and 2.3 GB (8.5 and 8.6), most of them faster (execution 737 to 448 s); coverage.py byte-identical in 2 min. Who loads
-  through it: cases.py (its six loads, through `_plays`), `lean_report._load` (the plays file named on its command line),
-  coverage.py, `review.py execution` and the exporter (through cases.py; `tools/report/export.py` unchanged, its files on
-  the development set byte-identical with and without the store). The gates stay on `lean.py` (8.5 GB). The swap steps
-  stay until a later change removes them. Byte-identical across two GitHub runs fails by chance
-  in six reports (flag_cases, flag_ladder, numbers_cases, attempts, positions, and opening_cases, seen in the store's
-  trial 48154934632: its file is byte-identical to whole-load runs 48080881612 and 48062274266, and 48128919043's to
-  48098110475's, so it flips between two versions by runner whatever the load): their fitted figures differ in the last
-  float digits, about one part in 10^12, by the runner's CPU. Whole-load trials 48080881612 and 48098110475 differ so in
-  group a, and lean trial 48128919043's group a is byte-identical to 48080881612's; on one machine lean and whole load
-  give byte-identical files. Compare those six on one machine, or to a tolerance.
+  through it: cases.py (its six loads, through `_plays`), the three gates (`review.py score`, `truths.py`, `digest.py`;
+  digest.py keeps each moment record as the text it is hashed by, so the records are never all held parsed),
+  coverage.py, `review.py execution` and the exporter (through cases.py). `lean_report.py` (the reports' lean load) and
+  `lean.py` (the gates') are retired (export-fix): a run on GitHub always has a store, families.sh writes one right after
+  `moments.py all`, and chats read only the development set (380 MB), which loads whole. On the full file, trial
+  48166805524 (export-fix): the gates 2.2 (key), 2.9 (truths) and 4.8 GB (digest; 8.5 each on lean.py), every report 2.3
+  to 4.0 GB, coverage.py 4.2 GB, the store's writer 3.4 GB; the families job 4 min 19 s (6 min 14 s before); on the
+  development set the gates' files byte-identical with the store (budget nought, the check on) and without.
+  The tolerance (export-fix, the co-ordinator under R-899): any report may differ between two GitHub runs in the last float
+  digits, about one part in 10^12, and is compared to within 1e-9; only the digest and every word and whole number must be
+  identical. The noise follows the machine each report group lands on, not the report: in the store's trial 48154934632
+  six differed from the run before (flag_cases, flag_ladder, numbers_cases, attempts, positions, opening_cases), in
+  48166805524 those were identical again and account_cases, main_fight_cases, res_cases and split_cases differed (groups b
+  and c, on Intel Xeon 6975P-C; at most 1.1e-12), with opening_cases. On one machine a run repeats byte for byte. The
+  numpy pin (export-fix): on x64 runners OpenBLAS's kernel (`OPENBLAS_CORETYPE=Haswell`) and numpy's SIMD
+  (`NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"`) are held to the AVX2 path every runner has, and each job's
+  Install step says its CPU and `numpy.show_runtime()`. In 48166805524 OpenBLAS held (Haswell everywhere) but numpy's pin,
+  then `X86_V4` alone, left its AVX512_ICL and AVX512_SPR paths on (machines: AMD EPYC 9V45, 9V74 and 7763, Intel Xeon
+  6975P-C). Round 6's first trial judges the completed pin: kept only if every report then matches exactly across
+  machines; otherwise dropped for good and the 1e-9 tolerance stays the rule.
+- The rest of a full run (`tools/golden/trial_output.sh`, a trial's families job): the win chance (`cases.py winchance`, which
+  the exporter needs) and main's Execution rows run side by side, each reading the plays file through its store (2.3 and
+  2.2 GB, 84 and 17 s in 48166805524; one after the other before, 194 s with the cards). The Flag advice cards
+  (`cases.py cards f1 --site`) are written only on demand: `TRIAL_OUTPUT_CARDS=1`, the Train batch's input `cards` (off by
+  default; about 90 s; the exporter does not read them and the Game review page keeps the cards as last written; the 323
+  review-key rows are scored every trial by the gates). Side by side the three would peak at most 3 x 4.0 = 12 GB by the
+  reports' ceiling, about 7 GB as measured, on a 16 GB runner.
+- The exporter's price (export-fix): `tools/report/export.py` prices by the win model's held-out series, the engine's
+  default (R-981): `--series <file>`; `--prices stand-in` calls `cases.use_stand_in()` (before, its default said
+  "stand-in" but never told cases.py, so a run with no series stopped). `export-reports.yml` takes the series where the
+  Train batch keeps it: the branch `winmodel-series`, the file the batch's families artifact names in `series.txt` (a
+  trial's, the one LATEST named then; a batch's, `winmodel_series_run<run id>.json.gz`), or its input `series`; none
+  there stops the run (R-460); the win chance step reads the same price. With the stand-in forced, `example_build` stopped
+  at cases.py 195 (`chance(beta, None)`): `exchange_cases` was the one caller of `priced` that let the stand-in price a
+  position not read. Under the stand-in it now skips such a play as "flag lead not read", as every other family does; the
+  win model prices it from its series and keeps it, so under the stand-in this family's case set lacks those plays. On the
+  development set they are five, each 1 to 6 s before the match ends with one team wiped: its flag lies on the ground with
+  no living player to walk to it, so its lead cannot be read (`moments._lead_values`), a legitimate blank, not a fault
+  (15a20f7a 536 of 541 s, 3d0f3fc5 440 of 442, 427c825b 888 of 890, 617aa3df 1626 of 1627, eea5ba87 828 of 836).
 - cases.py imports one file from the tooling folder: `tools/golden/plays_store.py`, by file path (`cases._store`,
   `importlib.util.spec_from_file_location`), so that tools/golden's `lineup.py` never shadows the engine's on `sys.path`. It
   is in no cache key: cases.py is a report module (`cache.REPORT_LAYER`) and plays_store.py lies outside
@@ -1415,7 +1444,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   **The pressure report's memory** (`cases.pressure_report`; the Sentences lane's file, changed here at his word): every worker loaded the whole
   plays file, 7.4 GB in memory at 1,009 matches, four of them on a machine of 16 GB, which stopped the job. The parent reads the file once and
   hands each match its spikes and deaths; the table and the file are the same to the byte on the development set. For the same reason the trial's
-  extra steps (the win chance, the cards, the rows) now run one at a time (`TRIAL_OUTPUT_SERIAL=1` in the workflow).
+  extra steps (the win chance, the cards, the rows) then ran one at a time (`TRIAL_OUTPUT_SERIAL=1`; side by side again since export-fix, through the store, section 9).
   **Checked in the chat:** the six matches and the eight others with such an NPC read to the end, the old analysis too; the development set on
   `round1-fix` against main: 82 matches, no error, plays, moments and execution records the same in all 82, 323 Classic rows.
   **Still to build (put to him as a set-up item):** a read of the fetched matches for errors before a batch is started, so that a batch is not the
@@ -2280,7 +2309,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   report with only the six parts of the record they read (`end_play`, `flag_hands`, `attempts`, `pressure`, `deaths`, `execution`; found by
   tracking every read of every gate on the development set), and a gate that asks for another part stops by name (R-460). Peak 8.5 GB; on the
   development set the score, the known truths and the digest are the same line for line, and on the full file the pressure report's tasks are
-  the same (1,007 matches, same hash).
+  the same (1,007 matches, same hash). (Retired with export-fix: the gates read the store, section 9.)
 - A cache that passed from one match to the next (R-494, found by the digest of trial 47953810332). `tested.py`'s `monk_energy` (the tested call's
   monk energy) and `_snare` kept their caches in a default dict keyed by `(id(m), player)` and never cleared them. In a worker that reads several
   matches, a new match can take the memory, and so the id, of one already freed, and was then given the old match's casts: which matches share a

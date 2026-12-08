@@ -83,11 +83,12 @@ concurrency:
 
 env:
   PYTHONDONTWRITEBYTECODE: "1"
-  # the numpy pin (export-fix, tried on its trial and on round 6's first; kept only if the five reports that differ by runner then match exactly, else
-  # dropped for good and the 1e-9 tolerance is the rule): x64 runners are AMD or Intel, with or without AVX-512, and numpy's last float digits followed the
-  # code path each picked. OpenBLAS's kernel and numpy's own SIMD are held to the AVX2 path every x64 runner has (on arm64 neither is set)
+  # the numpy pin (export-fix; judged by round 6's first trial: kept only if the reports then match exactly across machines, else dropped for good and
+  # the 1e-9 tolerance stays the rule for every report): x64 runners are AMD or Intel, with or without AVX-512, and the last float digits of a report
+  # follow the code path its machine picked. OpenBLAS's kernel and numpy's own SIMD are held to the AVX2 path every x64 runner has (X86_V4 alone left
+  # numpy's AVX512_ICL and AVX512_SPR paths on, trial 48166805524); on arm64 neither is set. Each job's Install step says its CPU and numpy's paths.
   OPENBLAS_CORETYPE: "${{ (github.event.inputs.runner || 'ubuntu-latest') == 'ubuntu-latest' && 'Haswell' || '' }}"
-  NPY_DISABLE_CPU_FEATURES: "${{ (github.event.inputs.runner || 'ubuntu-latest') == 'ubuntu-latest' && 'X86_V4' || '' }}"
+  NPY_DISABLE_CPU_FEATURES: "${{ (github.event.inputs.runner || 'ubuntu-latest') == 'ubuntu-latest' && 'X86_V4 AVX512_ICL AVX512_SPR' || '' }}"
 
 jobs:
   fetch:
