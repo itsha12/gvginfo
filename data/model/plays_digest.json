@@ -13,7 +13,7 @@
 "degen": "63bef21276955854",
 "disable": "7c0720644c726e5d",
 "disrupt_right": "ad180f4c2aeabe2b",
-"dmg": "5f16d627ccf0bacb",
+"dmg": "fb112157f81d3d78",
 "dmg_on_front": "70dde247e237b00c",
 "dmg_v_usual": "f70d7d9f6aa51bad",
 "drain": "56edf5f346c86c0c",
@@ -34,8 +34,8 @@
 "kite": "7a5a90939ba8dd8b",
 "knockdowns": "e322b8ae467900c0",
 "knockdowns_on_casting": "23f409d41975693c",
-"npc_dmg": "bb6226a010fe103d",
-"npc_heal": "1715b84f9211e675",
+"npc_dmg": "cd1c0a3b33136e0e",
+"npc_heal": "6cd12219e4690994",
 "off_shield": "d7d3395da4ac25ad",
 "res_first_s": "3dcc0434bb153008",
 "res_stopped_share": "429e1092ce409329",
@@ -134,7 +134,7 @@
 "moments": 25,
 "moments_hash": "67614b01802b4b0c",
 "execution": 63,
-"execution_hash": "bfd2da7980a5354a",
+"execution_hash": "8239ed2a11ae21c2",
 "measures": 35,
 "measures_hash": "65c765ac6788510b",
 "valued_hash": "19ced887d3681b42"
@@ -334,7 +334,7 @@
 "execution": 49,
 "execution_hash": "8afd45c10b3edb32",
 "measures": 34,
-"measures_hash": "86f0dbf508c9d302",
+"measures_hash": "73e482ab729a935c",
 "valued_hash": "26d2f5b6d5dc6e20"
 },
 "06acd6d9-af4f-5039-a106-ab545218e441": {
@@ -807,7 +807,7 @@
 "execution": 108,
 "execution_hash": "3516e28f06209861",
 "measures": 40,
-"measures_hash": "0190d04e8effdd23",
+"measures_hash": "8a2b6b59c53eb4ab",
 "valued_hash": "31138ecda5107b56"
 },
 "0fce6cf8-5626-53eb-a4d5-dcc8d9878e3f": {
@@ -928,7 +928,7 @@
 "execution": 184,
 "execution_hash": "06dd1d5573db6588",
 "measures": 47,
-"measures_hash": "43e6e5730b438061",
+"measures_hash": "8837a4cea7b01fa4",
 "valued_hash": "94344bb1c4d97d76"
 },
 "11a38c49-c79a-5ab3-a7ff-abe01ef7fa3b": {
@@ -1038,7 +1038,7 @@
 "execution": 75,
 "execution_hash": "170d6a20bc7cec0f",
 "measures": 63,
-"measures_hash": "a509b342662eab6f",
+"measures_hash": "6902abdc56d62bce",
 "valued_hash": "15d611733cbd2666"
 },
 "14f43c71-f095-56e0-a626-41902f4d6600": {
@@ -1153,7 +1153,7 @@
 },
 "1687d679-5a81-5e81-a352-0b066b735400": {
 "plays": 28,
-"plays_hash": "8c2fe2477e982e46",
+"plays_hash": "1fb81dbcaf242162",
 "moments": 21,
 "moments_hash": "ebb02970dc5417b3",
 "execution": 61,
@@ -1538,7 +1538,7 @@
 },
 "1eb66e34-a3a9-5797-a9c5-c78df1b6d4ee": {
 "plays": 41,
-"plays_hash": "8b56c4b7af0718d6",
+"plays_hash": "189212d97d952726",
 "moments": 40,
 "moments_hash": "06ddc08586076457",
 "execution": 49,
@@ -1962,7 +1962,7 @@
 "execution": 109,
 "execution_hash": "9ea4cd5191a70d56",
 "measures": 92,
-"measures_hash": "21bc2a2baeef95c5",
+"measures_hash": "18c5918936e82e99",
 "valued_hash": "3f289be5cd5f76e3"
 },
 "28447c4a-7cc6-5db5-ac7c-aa2bcc23c62c": {
@@ -2341,7 +2341,7 @@
 },
 "31517add-2684-5095-a648-e3fec3e51b1c": {
 "plays": 20,
-"plays_hash": "eaebad0dc9ec7c02",
+"plays_hash": "6e6bad0c65040f9d",
 "moments": 7,
 "moments_hash": "4a6fd628f1af6dc6",
 "execution": 38,
@@ -2677,7 +2677,7 @@
 "execution": 109,
 "execution_hash": "4231aee4cc3e4a2d",
 "measures": 135,
-"measures_hash": "0014feee76613339",
+"measures_hash": "0eae63ad95d5cb5e",
 "valued_hash": "8c158409c7447a5e"
 },
 "37ccbc87-b760-5bd4-adaa-f841953ea14f": {
@@ -2825,7 +2825,7 @@
 },
 "39e9d728-9eec-5804-a9cf-14db1ef436c2": {
 "plays": 114,
-"plays_hash": "8bdd7305ba3b0ee5",
+"plays_hash": "79d770b94743466b",
 "moments": 80,
 "moments_hash": "b70d415d5db69a0c",
 "execution": 151,
@@ -3126,7 +3126,7 @@
 "moments": 10,
 "moments_hash": "7a9d05351b56ffe2",
 "execution": 86,
-"execution_hash": "0fc31f5590ce2ca2",
+"execution_hash": "e44a482c48817032",
 "measures": 13,
 "measures_hash": "21e0341dc28ef610",
 "valued_hash": "36c18860d4b341de"
@@ -3304,7 +3304,7 @@
 "execution": 81,
 "execution_hash": "30a30b315ad6edb3",
 "measures": 25,
-"measures_hash": "4efe67d3beac1baa",
+"measures_hash": "f6d9caa6a98392fc",
 "valued_hash": "b1507651107b9d6f"
 },
 "457b3a21-b67f-5164-a70d-adfd73423fcf": {
@@ -3995,7 +3995,7 @@
 "moments": 4,
 "moments_hash": "418a8b143adb9417",
 "execution": 67,
-"execution_hash": "b6fe2aef6c57a6c2",
+"execution_hash": "2f5005df2d025b94",
 "measures": 6,
 "measures_hash": "c6254a33745e9f79",
 "valued_hash": "c13573e9962918cc"
@@ -4250,7 +4250,7 @@
 "execution": 236,
 "execution_hash": "bf3fc257949daa4d",
 "measures": 97,
-"measures_hash": "7bd5911fc06543fd",
+"measures_hash": "e17203b39f82dfc6",
 "valued_hash": "bf38120aed8e5d76"
 },
 "5cb6a1d7-e86e-55c5-a7c5-7536d91f58aa": {
@@ -4470,7 +4470,7 @@
 "execution": 115,
 "execution_hash": "ab2bdc556c2af4e2",
 "measures": 151,
-"measures_hash": "96ea9a802a55057d",
+"measures_hash": "b6da0393a4e001de",
 "valued_hash": "5dc8eac42f14e4b8"
 },
 "61e3a1c4-8842-5bcf-a12c-dc4d2da41770": {
@@ -5306,7 +5306,7 @@
 "execution": 74,
 "execution_hash": "99a86f658dfadf12",
 "measures": 89,
-"measures_hash": "82d906eefcc53939",
+"measures_hash": "dda4a5dd04807971",
 "valued_hash": "6df8d82836739874"
 },
 "750186c6-c59b-5a04-a39c-d0d05b5bed14": {
@@ -6516,7 +6516,7 @@
 "execution": 103,
 "execution_hash": "42542991a8784344",
 "measures": 125,
-"measures_hash": "74b1810f49486969",
+"measures_hash": "5ea450e8853fc844",
 "valued_hash": "a3bc7cec0e5d9f37"
 },
 "8d3f3d56-d666-56e4-ad16-7a6f3c2042c0": {
@@ -6615,7 +6615,7 @@
 "execution": 124,
 "execution_hash": "38836f816c79eed1",
 "measures": 155,
-"measures_hash": "6f026483d8cf833d",
+"measures_hash": "93978fc199c7abf2",
 "valued_hash": "2ca981a405ebf993"
 },
 "908c617c-8f0d-5686-af2e-705e8c515996": {
@@ -6692,7 +6692,7 @@
 "execution": 84,
 "execution_hash": "a6fff317f97c6372",
 "measures": 35,
-"measures_hash": "8f7970934fa7da85",
+"measures_hash": "a864356958b45ac1",
 "valued_hash": "3d3d90b3e8a6f21c"
 },
 "9288c2a2-eb24-5586-a88c-235a930adb7a": {
@@ -7141,7 +7141,7 @@
 "moments": 113,
 "moments_hash": "1fde89d3916d6d0e",
 "execution": 130,
-"execution_hash": "f3be1beea365070f",
+"execution_hash": "80055e59038a3feb",
 "measures": 155,
 "measures_hash": "3ddc9d118acd6ba2",
 "valued_hash": "b7e3d8d64945803e"
@@ -7176,7 +7176,7 @@
 "execution": 88,
 "execution_hash": "9af1cf10061e32b1",
 "measures": 180,
-"measures_hash": "60fead138502b581",
+"measures_hash": "8562f8eae4b42b6b",
 "valued_hash": "ce06a94851c1fdf7"
 },
 "9f2fdfc4-bd56-5d4f-ad53-3be3dce85955": {
@@ -7286,7 +7286,7 @@
 "execution": 78,
 "execution_hash": "e50fa2e22cec62ff",
 "measures": 74,
-"measures_hash": "20e86ccaebc1411f",
+"measures_hash": "c1addf6a02809914",
 "valued_hash": "5dc5ebf76211449d"
 },
 "a183c582-e8f8-5e74-a086-20fdfca4eaf6": {
@@ -8166,7 +8166,7 @@
 "execution": 90,
 "execution_hash": "c2c510f24b4e1eee",
 "measures": 124,
-"measures_hash": "6844b344a56262f5",
+"measures_hash": "cff2b2d561e5af1b",
 "valued_hash": "6a9476b22ac44d5d"
 },
 "b870f84e-b838-5f2a-ae83-b1e25499d9ee": {
@@ -8529,7 +8529,7 @@
 "execution": 89,
 "execution_hash": "82cf26e42b7d48ee",
 "measures": 71,
-"measures_hash": "f810d79f53dd5d13",
+"measures_hash": "b98d7dc755aa57ac",
 "valued_hash": "3707d41dc8e7c6ab"
 },
 "c1fb82ff-3538-5a02-a2d4-3ab9d54765d8": {
@@ -8859,7 +8859,7 @@
 "execution": 162,
 "execution_hash": "cc3b5aec6e7099d7",
 "measures": 96,
-"measures_hash": "df27b3cbd09249ad",
+"measures_hash": "c7d36210d062559e",
 "valued_hash": "eeedc4ba64f0ae9b"
 },
 "ca387a42-f896-5055-ae6d-c2122c86083e": {
@@ -9077,7 +9077,7 @@
 "moments": 112,
 "moments_hash": "e1033bf414cfd38c",
 "execution": 182,
-"execution_hash": "6649346377290b41",
+"execution_hash": "06a169ba65336701",
 "measures": 93,
 "measures_hash": "e1a2052684093241",
 "valued_hash": "339e8a2c6dcbb49d"
@@ -9101,7 +9101,7 @@
 "execution": 60,
 "execution_hash": "26bc7acbc5e63032",
 "measures": 28,
-"measures_hash": "ad5130e754b3f6a2",
+"measures_hash": "210cc40c2530bcd0",
 "valued_hash": "b180f578ce76f6e9"
 },
 "ce2082b0-caf2-5e98-a926-152b64dd624d": {
@@ -10025,7 +10025,7 @@
 "execution": 119,
 "execution_hash": "67d3ceaa539445a7",
 "measures": 14,
-"measures_hash": "bac508a34df7044f",
+"measures_hash": "0c3327fd33b01c4b",
 "valued_hash": "ae8b2c2c428a2430"
 },
 "e2c34be6-7e6a-58d4-ae24-b71efc3c416c": {
@@ -10113,7 +10113,7 @@
 "execution": 128,
 "execution_hash": "63391d5716063571",
 "measures": 59,
-"measures_hash": "57f53d9bec63512c",
+"measures_hash": "286a4b20dce9bfb5",
 "valued_hash": "8b8cc82adc7b9e67"
 },
 "e4bd9c29-b8fe-54bd-a9c0-04de76ac13ac": {
