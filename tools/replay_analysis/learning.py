@@ -19,6 +19,8 @@ Claude reads the report, adds its own explanation in the chat, and turns confirm
 import collections, json, math, os, re, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
+if __import__("os").environ.get("GVG_SHOW_WARNINGS"):          # shown for a check run (the 3.14 trial): deprecations and future changes
+    warnings.filterwarnings("default", category=DeprecationWarning); warnings.filterwarnings("default", category=FutureWarning)
 import model as M
 from features import DESCRIPTIONS
 from common import REPO

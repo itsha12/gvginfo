@@ -172,8 +172,38 @@ index pointing here. Read the section for a reading before changing it, and keep
   Weak and No decision rows, the gate (`golden.py gate`) and the line-up (`lineup.py score`). Run every match
   (`moments.py all <file>`, about 10 minutes) only at a checkpoint: a benchmark rebuild, or counts a question needs. A
   full run applies the engine; it teaches it nothing.
+- The usual way is on GitHub: the Development check (`gh workflow run dev-check.yml --ref <branch>`, about 12 minutes; the
+  branch's and main's engines read the development set side by side, then `review.py score` with main's key and
+  `compare.py`; `gh run view <run id>` for the summary). The engine runs on Python 3.14 with the libraries pinned in
+  `.github/workflows/train-requirements.txt` (since 7 December 2026, Denning's yes; 3.13 before). `common.runtime()` (Python
+  major.minor and the versions of numpy, pandas, scikit-learn, scipy and interpret-core) is hashed into every cache key and
+  into `moments._engine_key`, so a change of Python or of those libraries rebuilds the cache once and a 3.13 entry is never
+  read by 3.14; `cache.py info` shows it. Since `sync push` keeps only the current entries, runs on two Pythons must not
+  alternate. Every multiprocessing pool is made by `common.pool` (fork on Linux, as 3.13 did; 3.14's Linux default is
+  forkserver), except the two that ask for spawn (`moments.run_all`, `parallel.py`); `tools/golden/pressure_split.py`
+  replaces `common.pool` to split the pressure report and stops if the report bypasses it. `GVG_SHOW_WARNINGS=1` shows the
+  DeprecationWarning and FutureWarning lines that model.py, nodes.py, fightstate.py and learning.py otherwise hide (the
+  switch's trial 47990368511 showed none). What the switch moved: Python 3.14's `sum()` keeps its compensated (exact)
+  float addition through int items, where 3.12 and 3.13 dropped it, so sums over mixed int and float lists (Lord damage,
+  NPC damage and healing, damage in a spike) differ in the last digits and a rounded number moves by one; the libraries
+  moved nothing (dev check 47988928311). Plays moved in 4 of 1,010 matches, by one in a rounded figure; execution records
+  in 5, execution measures in 21, and 42 spike entries in 14 matches, one spike kill becoming none (61d1642d). The digest
+  was made again on 3.14 (trial 48128919043, "new readings"; the same as trial 48062274266 made).
+  Every job that reads the plays file whole (3.3 GB of JSON,
+  about 17 GB once read) adds 16 GB of swap first: each peaked at the 16 GB runner's ceiling on 3.13 and 3.14 alike, and
+  runners starved and lost contact (trials 47990368511, 48062274266, 48080881612, 48098110475). The reports therefore run
+  through `tools/golden/lean_report.py` (cases.py unchanged): it drops the three largest record parts no report reads
+  (`state`, `kill_terms`, `decisions`) as the file is parsed, and a report that asks for one stops by name (R-460); 17.2 to
+  11.2 GiB a report, files byte-identical. coverage.py walks every part of a record, so it loads the file whole. The
+  lasting fix, a store by match and part read on demand, is a later tooling job; until then, a report that starts to
+  read one of the three parts names it in `lean_report.KEEP_TOO`. Byte-identical across two GitHub runs fails by chance
+  in five reports (flag_cases, flag_ladder, numbers_cases, attempts, positions): their fitted figures differ in the last
+  float digits, about one part in 10^12, by the runner's CPU. Whole-load trials 48080881612 and 48098110475 differ so in
+  group a, and lean trial 48128919043's group a is byte-identical to 48080881612's; on one machine lean and whole load
+  give byte-identical files. Compare those five on one machine, or to a tolerance.
 - Running it locally (moved here from the handoff, R-920). `git fetch --depth 1 --no-filter origin
-  +replays:refs/remotes/origin/replays`; `pip install interpret-core==0.7.8`. On 2 cores the development set and
+  +replays:refs/remotes/origin/replays`; `pip install -r .github/workflows/train-requirements.txt` (Python 3.14, the
+  GitHub runs' setup; the PC's own Python is Denning's call, and its cache keys differ by `common.runtime()`). On 2 cores the development set and
   every report and gate take about 15 minutes (`FAMILIES_DEV=1 FAMILIES_NEW_DIGEST=1 tools/golden/families.sh run
   <work dir> <out dir> <main's review key>`; the reading alone: `moments.py all <file> --dev --jobs 2`).
   `PYTHONDONTWRITEBYTECODE=1`; never edit an engine file while a run is going: run from a second worktree, the

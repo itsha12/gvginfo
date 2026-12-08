@@ -207,7 +207,7 @@ def _bench_one(rid):
 
 
 def bench():
-    from multiprocessing import Pool
+    from common import pool as Pool
     ids = __import__("common").replay_ids()
     tot = collections.defaultdict(lambda: [0, 0.0, 0])
     with Pool(os.cpu_count() or 2) as p:

@@ -2,6 +2,16 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-08 (Python 3.14 merged into main, py314-switch 561fbd35)
+- The engine runs on Python 3.14 with the newest pinned libraries (train-requirements.txt), Denning's yes; every workflow on 3.14.
+- `common.runtime()` in every cache key and in `moments._engine_key`; every pool made by `common.pool` (fork on Linux); pressure_split replaces it.
+- What moved: 3.14's `sum()` keeps exact float addition through int items, so plays moved in 4 of 1,010 matches (a rounded number by one),
+  execution records in 5, measures in 21, one spike kill fewer (61d1642d); digest made again (trial 48128919043, "new readings").
+- Runners' memory, 3.13 and 3.14 alike: every job reading the plays file adds 16 GB of swap; the reports load it without state, kill_terms and
+  decisions (`tools/golden/lean_report.py`, cases.py unchanged): 15 to 11.2 GB a report, 2.5 to 4 times faster. The store by match is next.
+- Five reports' fitted figures differ in the last float digits between GitHub runs, by the runner's CPU (ENGINE_NOTES 9).
+- Trials 47990368511, 48062274266, 48080881612, 48098110475 failed (digest, then runners lost); 48128919043 green: 323 Classic, 15 truths.
+
 ## 2026-12-08 (Python 3.14 trial; batch 6; hand-off)
 - Python 3.14 switch on branch py314-switch 75701069: Development check 47988928311 passed; trial 47990368511 failed its digest gate (a rounded number by one in 4 of 1,010 matches, one spike no longer a kill; 3.14's more exact sums). Not merged; put to him.
 - Fable Analysis 27's batch 6 (docs/fable/fa27-digest-batch6.md): set 3 situation 6 put as a question, round 6's list, the grid's four questions. HANDOFF rewritten with them.

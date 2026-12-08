@@ -5705,7 +5705,7 @@ def pressure_report(path, out_json=None, jobs=2):
     rids = [x[0] for x in tasks]
     del FC; import gc; gc.collect()                         # the file is let go before the workers start: none of them holds it
     tot, nsd, na, nk = collections.defaultdict(lambda: [0, 0, 0, 0]), 0, 0, 0
-    with multiprocessing.Pool(jobs) as pool:
+    with common.pool(jobs) as pool:
         for res, a, b, c in pool.imap_unordered(_pressure_one, tasks, chunksize=2):
             nsd += a; na += b; nk += c
             for g, v in res.items():

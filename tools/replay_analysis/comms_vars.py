@@ -340,7 +340,7 @@ def _one(rid):
 
 
 def collect(ids):
-    from multiprocessing import Pool
+    from common import pool as Pool
     allr = collections.defaultdict(list)
     with Pool(os.cpu_count() or 2) as p:
         for r in p.imap_unordered(_one, ids):

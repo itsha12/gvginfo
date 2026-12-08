@@ -7,6 +7,31 @@ import collections, json, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+
+# ---- the Python and libraries a run uses (the switch to 3.14, 7 December 2026): hashed into every cache key (cache.code_key,
+# cache.fit_key) and into the parts folder of a stopped reading (moments._engine_key), so an entry built on one Python or one set of
+# libraries is never read by another. Read from the installed packages' metadata, so nothing heavy is imported for it.
+RUNTIME_LIBS = ("numpy", "pandas", "scikit-learn", "scipy", "interpret-core")
+
+
+def runtime():
+    """'python 3.14 | numpy 2.5.5 | pandas 3.1.2 | ...' for the running interpreter (a library not installed shows as 'none')."""
+    import sys
+    from importlib.metadata import version, PackageNotFoundError
+    parts = [f"python {sys.version_info.major}.{sys.version_info.minor}"]
+    for lib in RUNTIME_LIBS:
+        try: parts.append(f"{lib} {version(lib)}")
+        except PackageNotFoundError: parts.append(f"{lib} none")
+    return " | ".join(parts)
+
+
+def pool(processes=None, *args, **kwargs):
+    """Every multiprocessing pool of the engine is made here, its start method said once: fork on Linux (the GitHub runs; what
+    Python 3.13 did by default, and 3.14 changed Linux's default to forkserver), the platform's own default elsewhere (spawn on
+    Windows and macOS). The two pools that ask for spawn themselves (moments.run_all, parallel.py) keep it."""
+    import multiprocessing, sys
+    return multiprocessing.get_context("fork" if sys.platform.startswith("linux") else None).Pool(processes, *args, **kwargs)
+
 # ---- which matches count (Denning, session 4u): replays played before TRAIN_FROM are left out of training and of
 # every benchmark built from replays; new picks come from PICK_FROM on. Team strength and lineup ratings still use every
 # stored result (they only rate who is good). Dates are the replay index's UTC dates.

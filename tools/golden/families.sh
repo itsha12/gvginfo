@@ -110,7 +110,7 @@ report() {           # report <name> <out dir> <workers>: one cases.py report on
     IFS=: read -r n cmd file <<< "$r"
     [ "$n" = "$name" ] || continue
     if [ "$name" = pressure ]; then step "$name" python3 "$E/cases.py" "$cmd" "$PLAYS" --json "$out/$file.json" --jobs "$jobs"      # read from the replays, match by match: every core
-    else step "$name" python3 "$E/cases.py" "$cmd" "$PLAYS" --json "$out/$file.json"; fi
+    else step "$name" python3 "$G/lean_report.py" "$cmd" "$PLAYS" --json "$out/$file.json"; fi      # cases.py without the record parts no report reads (lean_report.py)
     return $?
   done
   echo "no report is named $name"; return 2

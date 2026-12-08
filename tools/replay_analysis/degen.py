@@ -205,7 +205,7 @@ if __name__ == "__main__":
     if a and a[0] == "cover":
         import multiprocessing, json, subprocess, common
         idx = json.loads(subprocess.check_output(["git", "-C", common.REPO, "show", "origin/replays:index.json"]))["matches"]
-        with multiprocessing.Pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool: rows = pool.map(_account, sorted(idx), chunksize=8)
+        with common.pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool: rows = pool.map(_account, sorted(idx), chunksize=8)
         bad = [r for r in rows if "error" in r]
         tot, hits, unt = collections.Counter(), collections.Counter(), collections.Counter()
         for r in rows:

@@ -68,11 +68,10 @@ def one(rid):
 
 
 def run(path, jobs, every=1):
-    import multiprocessing
     sys.path.insert(0, ENGINE); os.chdir(ENGINE)
     import common
     out = {}
-    with multiprocessing.Pool(jobs) as pool:
+    with common.pool(jobs) as pool:
         for rid, rec in pool.imap_unordered(one, sorted(common.replay_ids())[::every], chunksize=4):
             if rec is not None: out[rid] = rec
     json.dump(out, open(path, "w"))

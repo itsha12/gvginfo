@@ -132,7 +132,7 @@ def _job(rid):
 def bench(jobs=2):
     import multiprocessing, common
     ids = common.replay_ids()
-    with multiprocessing.Pool(jobs) as pool: rows = pool.map(_job, ids, chunksize=8)
+    with common.pool(jobs) as pool: rows = pool.map(_job, ids, chunksize=8)
     bad = [r for r in rows if "error" in r]
     if bad: raise SystemExit(f"npcpower: {len(bad)} matches failed to read (R-460), first: {bad[0]}")
     agg = collections.defaultdict(lambda: [0.0, 0.0, 0, set(), 0.0])       # (class, kind) -> damage, seconds his group was on that kind, stretches, matches, seconds he was hitting

@@ -3849,10 +3849,11 @@ def dev_ids():
 
 def _engine_key():
     """A short hash of the engine as it stands (every .py file of this folder and the two tag files it reads): the parts of a run stopped half way are
-    kept only for the same engine."""
-    import hashlib, glob, os
+    kept only for the same engine, on the same Python and libraries (`common.runtime`)."""
+    import hashlib, glob, os, common
     here = os.path.dirname(os.path.abspath(__file__))
     h = hashlib.sha1()
+    h.update(common.runtime().encode())
     for f in sorted(glob.glob(os.path.join(here, "*.py"))) + [os.path.join(os.path.dirname(os.path.dirname(here)), "data", "model", n) for n in ("skill_tags.json", "interrupt_worth.json")]:
         if os.path.exists(f): h.update(os.path.basename(f).encode()); h.update(open(f, "rb").read())
     return h.hexdigest()[:16]
@@ -4119,7 +4120,7 @@ if __name__ == "__main__":
     elif a and a[0] == "flags":         # how every flag's life ended, over all counted matches
         import multiprocessing, common
         c, brief, bad = collections.Counter(), 0, 0
-        with multiprocessing.Pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool:
+        with common.pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool:
             for rid, rows in pool.imap_unordered(_flag_forms, common.replay_ids(), chunksize=4):
                 if not isinstance(rows, list): bad += rows is not None; continue
                 for form, n, b in rows: c[form] += 1; brief += b

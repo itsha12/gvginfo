@@ -64,7 +64,7 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     jobs = os.cpu_count() or 2
     if len(args) > 1 and not save:
-        from multiprocessing import Pool
+        from common import pool as Pool
         with Pool(jobs) as p:
             for rid in p.imap_unordered(_one, [(r, out, save) for r in args]): print("wrote", rid)
     else:
