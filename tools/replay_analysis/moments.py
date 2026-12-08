@@ -464,7 +464,8 @@ class Moments:
         applied to the groups. Returns, for every second, {player: the label of the fight he is in, or None}. Read from `_acts_raw`, the fights of
         each second on their own, in order:
           1. A fight that divides: a part of a followed fight that the raw fights have apart from the rest, holding both teams, is a fight of its own
-             only when the raw fights keep it apart (no raw fight holding most of each) for JOIN_S from the second it parted, dated from then; together
+             only when the raw fights keep it apart (most of each in a raw fight, and not the same one: a part most of which is in no raw fight is not
+             held apart by them, round 6, item 2a) for JOIN_S from the second it parted, dated from then; together
              again for less than JOIN_S inside that is no break (R-579 both ways, Fable Analysis 27, batch 3: `held`).
           2. Two fights that come together: two followed fights are one only when the raw fights hold them together (one raw fight holding most of
              each: a player or two crossing over is a player joining, 3) for JOIN_S from the second they met, dated from then, apart for less than JOIN_S inside that being no break (R-579 both ways: Men v RACK 13:32, two
@@ -508,6 +509,11 @@ class Moments:
         def one(u, xs, ys):                                  # two sets are one fight at second u: one raw fight holds most of each
             h = rhome(u, xs)
             return h is not None and h == rhome(u, ys)
+        def apart_raw(u, xs, ys):                            # the raw fights hold two sets apart at second u: most of each is in a raw fight, and not in the same one. A set most
+            # of which is in no raw fight is not held apart by them (round 6, item 2a: quiet ends nobody's membership, and neither does the death of the one
+            # enemy a part of a fight was on: Dz v Team 4:34); whether such a fight has come apart is asked of where its players stand (1b)
+            h, k = rhome(u, xs), rhome(u, ys)
+            return h is not None and k is not None and h != k
         def window(t): return range(t, min(t + JOIN_S, T + 1))
         def held(t, holds):                                  # R-579 both ways, for a merge (rule 2) and a division (rule 1): `holds` from second t, and for
             # JOIN_S running from t, breaks shorter than JOIN_S not counted (away for less never left; together for less never parted). Dated from t.
@@ -605,7 +611,7 @@ class Moments:
                 for q in parts.values():
                     if q is main or not two(raw[t][rof[t][next(iter(q))]]): continue
                     rest = xs - q
-                    if held(t, lambda u, q=q, rest=rest: not one(u, q, rest)):
+                    if held(t, lambda u, q=q, rest=rest: apart_raw(u, q, rest)):
                         g = new_id()
                         for a in q: lab[a] = g
                         mem[f] -= q; mem[g] = set(q)
@@ -695,7 +701,8 @@ class Moments:
              team with no monk alive in either joins nothing by this: the two stay as the steps above left them. So a Hammer on the other team's
              backline with his monks in range behind him is in the eight against eight (HC v cope 1:20), and four who have run a monk down past
              their own monks' reach are a fight of their own (Men v RACK 15:10). `_followed` reads these fights, so its merge (rule 2) is dated by
-             the same test.
+             the same test. A second reading, a candidate to show him and no decision (`common.FIGHT_ONE_TEAM`, off): the two are one when either
+             team's monks reach across, so a team that is still whole keeps a player who dives on its backline in the one fight.
           5. Everybody else is in no fight: each team's rest, near one another (FIGHT_LINK), as groups of one team. A player walking between two fights
              an aggro bubble or more from both is in neither (R-488).
         Teleporters join both ends as in `_reach` (R-575)."""
@@ -773,6 +780,8 @@ class Moments:
             if a in of: gs[of[a]].append(a)
         out = [gs[i] for i in sorted(gs)]
         mk = self._healers()
+        import common
+        one_team = common.FIGHT_ONE_TEAM
         joined = True
         while joined:                                        # 4b: one fight while the monks reach (R-1093, R-1094)
             joined = False
@@ -782,7 +791,7 @@ class Moments:
                     def reach(tm):                           # a monk of the team in one knot stands within casting range of a player of his team in the other
                         a_, b_ = [x for x in A if m.team(x) == tm], [x for x in B if m.team(x) == tm]
                         return any(R(x, y) < CAST_R for xs, ys in ((a_, b_), (b_, a_)) for x in xs if x in mk for y in ys)
-                    if all(reach(tm) for tm in self.st.teams):
+                    if (any if one_team else all)(reach(tm) for tm in self.st.teams):
                         out[i] = A + B; del out[j]; joined = True; break
                 if joined: break
         left = [a for a in live if a not in of]
@@ -3268,20 +3277,32 @@ class Moments:
         self._stayed = stay
         import common
         by_kills = common.FIGHT_BUILD
+        seen = {}
+        def read(ti):                                    # one reading: the fight, its numbers, the side up, the players counted, and why the short side is short
+            if ti not in seen:
+                t = times[ti]; f = F[t]
+                n = {tm: sum(1 for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams} if f is not None else None
+                adv = None if n is None or not n[1] or not n[2] or n[1] == n[2] else (1 if n[1] > n[2] else 2)
+                if adv and stay[t] and len({n[tm] + sum(1 for a in stay[t] if self.m.team(a) == tm and a not in f["ids"][tm]) for tm in self.st.teams}) == 1: adv = None      # R-579: level with the players who have not left
+                now = frozenset(a for tm in self.st.teams for a in f["ids"][tm] if counted[a][ti]) if f is not None else frozenset()
+                why = None
+                if adv and by_kills:
+                    short = next(tm for tm in self.st.teams if tm != adv)
+                    why = "kills" if self._short_why(short, frozenset(a for a in f["ids"][short] if counted[a][ti]), t)[1] in ("kills", "wipe") else "away"
+                seen[ti] = (f, n, adv, now, why)
+            return seen[ti]
+        def from_kills(ti):                              # kills are the reason at this reading and stay the reason, the same side up, for JOIN_S: a change of reason that
+            # lasts less is no new stretch, as a difference that lasts less is none (R-350, R-488)
+            adv = read(ti)[2]
+            return all(q < len(times) and read(q)[2] == adv and read(q)[4] == "kills" for q in range(ti, ti + JOIN_S // S + 1))
         for ti, t in enumerate(times):
-            f = F[t]
-            n = {tm: sum(1 for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams} if f is not None else None
-            adv = None if n is None or not n[1] or not n[2] or n[1] == n[2] else (1 if n[1] > n[2] else 2)
-            if adv and stay[t] and len({n[tm] + sum(1 for a in stay[t] if self.m.team(a) == tm and a not in f["ids"][tm]) for tm in self.st.teams}) == 1: adv = None      # R-579: level with the players who have not left
-            now = frozenset(a for tm in self.st.teams for a in f["ids"][tm] if counted[a][ti]) if f is not None else frozenset()
+            f, n, adv, now, why = read(ti)
             # round 6, item 1, step 3 (R-552, R-555, R-557; with the fights by who is fighting whom only): a numbers advantage from kills is not the same thing as one
             # from players away, and runs from the death that makes it. The reason the short side is short is read at every reading as the scenario reads it
-            # (`_short_why`); where a difference from players away is running and kills become the reason, the stretch from kills starts there, and is not a
-            # step of the play before
+            # (`_short_why`); where a difference from players away is running and kills become the reason, and stay the reason for JOIN_S, the stretch from kills
+            # starts there, and is not a step of the play before
             src = None
-            if adv and by_kills:
-                short = next(tm for tm in self.st.teams if tm != adv)
-                src = "kills" if self._short_why(short, frozenset(a for a in f["ids"][short] if counted[a][ti]), t)[1] in ("kills", "wipe") else "away"
+            if adv and by_kills: src = "kills" if why == "kills" and ((cur and cur["adv"] == adv and cur.get("src") == "kills" and t - cur["last"] <= S) or from_kills(ti)) else "away"
             turn = bool(cur) and src == "kills" and cur.get("src") == "away"
             if adv and cur and cur["adv"] == adv and t - cur["last"] <= S and not turn: cur["last"] = t; cur["ns"].append((n[1], n[2])); cur["all"] |= set(f["ids"][1]) | set(f["ids"][2]); cur["at"][t] = now
             else:
