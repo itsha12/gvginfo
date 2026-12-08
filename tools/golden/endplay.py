@@ -145,7 +145,7 @@ def summary(R):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "all":
-        with multiprocessing.Pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool:
+        with common.pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool:
             R = dict(pool.imap_unordered(_one, list(common.replay_ids()), chunksize=4))
         json.dump({"about": "The play for 28:00, a draft reading (tools/golden/endplay.py; R-640 to R-642): for every counted match ending at 24:30 or later, each player's last place alive at the end of play (sent, kept, field) and since when, each team's send and the second the play is set. A draft: nothing in the engine reads it.",
                    "matches": {k: v for k, v in R.items() if v and not v.get("short") and v["end"] >= FROM}}, open(a[1], "w"), ensure_ascii=False, separators=(",", ":"))

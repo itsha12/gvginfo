@@ -13,11 +13,12 @@ workers (its own note). Here the same function runs twice, each time with its po
 
 The test of the change: the joined file equals the one the report writes on one machine (`pressure_cases.json` of the run before).
 """
-import multiprocessing, os, pickle, sys
+import os, pickle, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "replay_analysis"))
 import cases  # noqa: E402  (the engine's own report; nothing of it is changed here)
+import common  # noqa: E402  (common.pool: the one place the engine makes its pools, the one replaced here)
 import json  # noqa: E402
 import lean  # noqa: E402  (tools/golden/lean.py: the plays file as the gates read it)
 
@@ -32,7 +33,8 @@ class _LeanJson:
 
 cases.json = _LeanJson()
 
-_REAL_POOL = multiprocessing.Pool
+_REAL_POOL = common.pool          # cases.pressure_report opens its pool with common.pool (the 3.14 switch: fork on Linux, said once)
+_USED = []                        # each replacement pool notes it was opened, so a report that bypasses it stops (R-460) instead of reading all
 
 
 def _one(task):
@@ -44,7 +46,7 @@ class _PartPool:
     def __init__(self, k, n, jobs, keep):
         self.k, self.n, self.jobs, self.keep = k, n, jobs, keep
 
-    def __enter__(self): return self
+    def __enter__(self): _USED.append("part"); return self
     def __exit__(self, *a): return False
 
     def imap_unordered(self, fn, tasks, chunksize=1):
@@ -59,7 +61,7 @@ class _PartPool:
 class _JoinPool:
     """The pool cases.pressure_report opens at the join: the saved results, in the order of its tasks."""
     def __init__(self, saved): self.saved = saved
-    def __enter__(self): return self
+    def __enter__(self): _USED.append("join"); return self
     def __exit__(self, *a): return False
 
     def imap_unordered(self, fn, tasks, chunksize=1):
@@ -73,10 +75,11 @@ class _JoinPool:
 
 def part(plays, k, n, out, jobs):
     keep = {}
-    multiprocessing.Pool = lambda *a, **kw: _PartPool(k, n, jobs, keep)
+    common.pool = lambda *a, **kw: _PartPool(k, n, jobs, keep)
     so = sys.stdout; sys.stdout = open(os.devnull, "w")      # cases.py's table of nothing is not printed
     try: cases.pressure_report(plays, None, jobs)
-    finally: sys.stdout = so; multiprocessing.Pool = _REAL_POOL
+    finally: sys.stdout = so; common.pool = _REAL_POOL
+    if "part" not in _USED: raise SystemExit("STOPPED (R-460): cases.pressure_report did not open its pool with common.pool, so this part read every match")
     pickle.dump(keep, open(out, "wb"))
     print(f"pressure, part {k} of {n}: {len(keep)} matches read, their results in {out}")
 
@@ -89,9 +92,10 @@ def join(plays, out_json, parts):
         if both: raise SystemExit(f"STOPPED (R-460): {len(both)} matches are in two parts ({p})")
         saved.update(d)
     print(f"pressure, joined: {len(parts)} parts, {len(saved)} matches")
-    multiprocessing.Pool = lambda *a, **kw: _JoinPool(saved)
+    common.pool = lambda *a, **kw: _JoinPool(saved)
     try: cases.pressure_report(plays, out_json, 1)
-    finally: multiprocessing.Pool = _REAL_POOL
+    finally: common.pool = _REAL_POOL
+    if "join" not in _USED: raise SystemExit("STOPPED (R-460): cases.pressure_report did not open its pool with common.pool, so the join read every match again")
 
 
 if __name__ == "__main__":
