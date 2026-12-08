@@ -10,7 +10,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 Seven questions of round 6 (put in the chat 8 December night, each in full; nothing waits on them to build behind switches):
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10); situation 6 is his account of 8 December.
-2. **A knot inside a big fight** (`r6-fights/fa28-read.md` 7): a knot is part of the big fight while within casting
+2. **On hold, being rewritten** (step 1 built as worded does not join HC v cope 1:20 or Dz v Team 6:28: the knot's
+   players are 1,600 to 3,400 from their monks; Fable Analysis 28 rewrites the question). **A knot inside a big fight** (`r6-fights/fa28-read.md` 7): a knot is part of the big fight while within casting
    range of its own team's monks there, a fight of its own past that (his R-1094 used for fights). Recommended (a).
 3. **One v ohno corrected** (R-1095's example, from the flag objects): One had its flag at the stand 0:32-0:52 and did
    not cap; ohno's lay in ohno's base from before the clock to 4:10. (a) his reading holds: cap at 0:32-0:52, then
