@@ -45,7 +45,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
 3. Report lane, found by store-D (8 December, there before the store): export.py's default `--prices` stand-in never
    calls `cases.use_stand_in()`, so it stops unless run with `--prices model --series` (as export-reports.yml line 72
-   does); and with the stand-in forced, `example_build` stops at cases.py 195 on a None feature.
+   does); and with the stand-in forced, `example_build` stops at cases.py 195 on a None feature. export-reports.yml runs
+   export with no `--prices` (last run 2 December), so its next run stops. Plan: after the store merges, one Opus builder
+   makes the win model's price export's default with the series passed in, traces the None to its cause, one trial.
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
