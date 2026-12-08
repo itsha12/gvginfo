@@ -80,6 +80,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 ## Next
 1. The 3.14 new readings trial and merge (py314-switch); then his answers to items 1 to 4.
 2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
+   At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
+   strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
 3. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
