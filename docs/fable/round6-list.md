@@ -38,9 +38,8 @@ new threshold to answer a wrong row (R-465). Order is by dependence.
    difference when both flags are out, checked on Men v HC 9:49, Crew v hook 3:45 and hdm v Men's chain calls; the
    chain and the lead recorded at every link, judged by nothing until item 5. Added: where each team's flag is each
    second (at home, carried, in hand at the stand, on the ground) and whether the stand is capped, so that keeping
-   eight and "nobody caps first" can be told. Checks: One v ohno 1036f735, 0:52 to 5:08 (One's flag at the stand,
-   ohno's at home to 4:10: not zugzwang, R-1095); SKT v Team ca9fff05 (SKT's flag dropped at 0:11, 2,800 out of its
-   base, never picked up).
+   eight and "nobody caps first" can be told. Checks: One v ohno 1036f735, 0:52 to 5:08 (corrected 8 Dec: One's flag in hand at the stand from 0:32 to 0:52 with nothing capped, then put down and back at One's spawn at 0:53.6; ohno's flag lying in ohno's base, where it was put before the clock, until 4:10; R-1095); SKT v Team ca9fff05 (SKT's flag put
+   down at 0:11 about 2,800 short of the stand, back at its spawn at 0:23.5, never picked up again).
 5. **The first reading from the stored decisions**: a design put to Denning before anything is built (R-899, R-496).
    It covers: a flag run, a double run, the wait after a cap, a split and its answer, each beside what it usually buys
    on those terms; keeping eight in its three forms (R-1095); a split read as he read Crew v hook (what it did to the

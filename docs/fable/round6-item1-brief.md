@@ -184,8 +184,8 @@ with the same reading `decisions.py` takes at a window's start and end so the tw
 state in four words, at home, carried, in hand at the stand, on the ground, and whether the stand is capped and by
 whom; (c) at every capture, the link of the chain it is and the lead then (R-1081's chain, as `decisions.py` reads
 it). Checks, each with the seconds read out: Men v HC 9:49; Crew v hook fae27012 3:45; hdm v Men's chain calls; One
-v ohno 1036f735 0:52 to 5:08 (One's flag at the stand from 0:52, ohno's at home until 4:10); SKT v Team ca9fff05
-(SKT's flag dropped at 0:11 about 2,800 out of its base, never picked up). Where the walked distance is missing,
+v ohno 1036f735 0:52 to 5:08 (corrected 8 Dec: One's flag in hand at the stand from 0:32 to 0:52 with nothing capped, then put down and back at One's spawn at 0:53.6; ohno's flag lying in ohno's base, where it was put before the clock, until 4:10); SKT v Team ca9fff05
+(SKT's flag put down at 0:11 about 2,800 short of the stand, back at its spawn at 0:23.5, never picked up again). Where the walked distance is missing,
 say which reading of the distance was used. The plays must not differ (`compare.py`).
 
 **Checked for this brief, and not checked.** Checked: `r5-fights` merges into main without conflict; the code of

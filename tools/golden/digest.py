@@ -34,7 +34,7 @@ A play is hashed without its id (which ends in its place in the match), as `comp
 match with `compare.py` (the development set, or `moments.py all` on those ids alone). The digest of the last full run is kept on the engine branch as
 `data/model/plays_digest.json`: check against it, then make it again. It reads the files it is given and nothing else."""
 import collections, hashlib, json, re, sys
-import lean                                              # tools/golden/lean.py: the plays file as the gates read it
+import plays_store                                       # tools/golden/plays_store.py: the plays file through its store, else a plain load (lean.py retired)
 
 EXECUTION = ("attempts", "pressure", "deaths")           # the records of a match the third hash is made of, in the order the run writes them
 VALUED = ("dmg_v_usual", "strip_value", "strip_right", "hex_right")      # the measures that rest on eventlayer_values.json (notes 45, the trial of the switch)
@@ -66,15 +66,18 @@ def _by_key(recs):
 
 
 def digest(path, values=None):
-    D = lean.load(path)                                     # the two records no gate reads left out (lean.py)
-    h = lambda rows: hashlib.sha1(json.dumps(sorted(json.dumps(r, sort_keys=True) for r in rows)).encode()).hexdigest()[:16]
+    D = plays_store.load(path)                              # through the store beside the file, else a plain load (tools/golden/plays_store.py)
+    hs = lambda txt: hashlib.sha1(json.dumps(sorted(txt)).encode()).hexdigest()[:16]
+    h = lambda rows: hs([json.dumps(r, sort_keys=True) for r in rows])
     plays, recs = collections.defaultdict(list), collections.defaultdict(list)
     for p in D["plays"]: plays[p["id"].split("-")[0] if "rid" not in p else p["rid"]].append({k: v for k, v in p.items() if k != "id"})
-    for r in D["records"]: recs[r["rid"]].append(r)
+    # a moment record kept as the text it is hashed by, made as it is read (`dict` of a store's handle fetches every field; the same text as a plain
+    # load's record), so the records are never all held parsed
+    for r in D["records"]: recs[r["rid"]].append(json.dumps(r if isinstance(r, dict) else dict(r), sort_keys=True))
     out, keys = {}, collections.defaultdict(list)
     for rid in sorted(D["matches"]):
         P = plays.get(rid) or plays.get(rid[:8]) or []
-        out[rid] = {"plays": len(P), "plays_hash": h(P), "moments": len(recs.get(rid, [])), "moments_hash": h(recs.get(rid, []))}
+        out[rid] = {"plays": len(P), "plays_hash": h(P), "moments": len(recs.get(rid, [])), "moments_hash": hs(recs.get(rid, []))}
         X = (D.get("flag_cost") or {}).get(rid)             # what the run keeps beside the plays of the match: a match with none (no hall read) has no third hash
         if X is not None:
             out[rid].update(execution=sum(len(X.get(k) or ()) for k in EXECUTION), execution_hash=hashlib.sha1(json.dumps([X.get(k) for k in EXECUTION], sort_keys=True).encode()).hexdigest()[:16])

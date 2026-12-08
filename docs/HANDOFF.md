@@ -8,8 +8,18 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Nothing waits on him for a ruling.
+Seven questions of round 6 (put in the chat 8 December night, each in full; nothing waits on them to build behind switches):
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10); situation 6 is his account of 8 December.
+2. **A knot inside a big fight** (`r6-fights/fa28-read.md` 7): a knot is part of the big fight while within casting
+   range of its own team's monks there, a fight of its own past that (his R-1094 used for fights). Recommended (a).
+3. **One v ohno corrected** (R-1095's example, from the flag objects): One had its flag at the stand 0:32-0:52 and did
+   not cap; ohno's lay in ohno's base from before the clock to 4:10. (a) his reading holds: cap at 0:32-0:52, then
+   both keep eight. Recommended. And: is leaving the flag by the back door before the doors open usual?
+4. **"Gaining" across exchanges** (hdm v Men H18 3:53): also stored as the trend of holds (68, 66, 30 against 10, 13,
+   18 s). Recommended (a).
+5-8. **Item 5's design** (`docs/fable/round6-item5-design.md` 7): Q1 a decision told as a trade, no verdict; Q2 its
+   price as the same fight with those players back; Q3 a wait costs from the last second a run would still have got
+   there; Q4 the other team's choices listed. Recommended (a) for each; Q4 the lists as written.
 
 **Answered, kept for reference:** the plays file's memory (8 December night: build the store by match and part,
 moment records included, after 3.14 merges; plan `docs/opus/store-build-plan.md`; the co-ordinator runs it without him,
@@ -33,33 +43,29 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 - Fit of record: batch 18 (Train batch 47206431538); no Train batch until the price fit (R-1055); price under review.
 - Fable Analysis 28 (local_360d191d) leads round 6; Fable Analysis 27 handed over (NOTES/fa27-handover.md), keep for questions.
 - Co-ordinator from 8 December evening: local_697282a1 (was BACKUP co-ordinator 1). Working: export-fix (bk3-ob-5,
-  local_5ffb14e5), review key situation 6 (bk4-ob-1, local_c0246019); Fable Analysis 28 writing round 6 item 1's spec.
+  local_5ffb14e5); round 6 (spec docs/fable/round6-item1-brief.md, bc99f076): item 1 r6-fights (Fable, local_b009512d),
+  item 2b's walk count (Opus, local_af39f033, read only), item 3 r6-killrate (local_25c74f6c), item 4 r6-flags
+  (local_bd479783); Fable Analysis 28 writing item 5's design. Hand-ins in the co-ordinator's notes folder, r6-*/.
   BACKUP co-ordinator 2 (local_132540b2, bk4-*) stays spare. Spares fetch main before work.
 - Branches kept: r5-f1, r5-f2, r5-f3, r5-joined (the fit's build, off), r5-main-team (round 6 item 2), r5-fights
   (round 6 item 1), py314-switch, claude/opus-unpriced-1338c1, the data branches.
 
 ## Next
-1. Running: the export fix with the store's leftovers (`docs/opus/store-build-plan.md`; HANDOFF item 3 below); situation
-   6's answer into the review key. Then round 6 item 1 from Fable Analysis 28's spec.
-2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
+1. Running: the export fix with the store's leftovers (`docs/opus/store-build-plan.md`; item 3 below). Situation 6 is in
+   the review key (20c36fec). Item 1 handed in (r6-fights a221436b): mend (ii)'s second part stopped (needs a bound, R-465); switch on 14 Classic
+   fail; Fable Analysis 28 reading. f1-45cf-32's check to be written again to the new reading (his words already in).
+2. Round 6 by Reading builders on branches (above), Fable Analysis 28 reading each changed row; item 2 (Fable) after
+   item 1's hand-in is read, item 3b after items 3 and 1; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
    strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
-3. Report lane, found by store-D (8 December, there before the store): export.py's default `--prices` stand-in never
-   calls `cases.use_stand_in()`, so it stops unless run with `--prices model --series` (as export-reports.yml line 72
-   does); and with the stand-in forced, `example_build` stops at cases.py 195 on a None feature. export-reports.yml runs
-   export with no `--prices` (last run 2 December), so its next run stops. Plan: after the store merges, one Opus builder
-   makes the win model's price export's default with the series passed in, traces the None to its cause, one trial.
-   The same job settles the store's three leftovers (Denning, 8 December: nothing left open): the swap steps removed
-   if trial 1's peaks are under about 8 GB (else kept, with why); lean_report.py retired or kept by name as the local
-   fallback; the numpy pin tried on its trial and on round 6's first, kept only if the five reports then match exactly,
-   else dropped for good and the 1e-9 tolerance is the rule.
-   Also in that job (co-ordinator's call, R-899): the families job's three pieces side by side, if trial 1's peaks
-   put the three together under about 12 GB (else kept in turn, with why). The cards and rows rewrite goes behind a
-   switch, off in trials and run on demand (about 12 of a trial's 20 minutes; the exporter does not read it; the
-   marked-card count is 53 of 59 and tells little; the 323 review-key rows are still scored every trial; the Game
-   review page keeps the cards as last written).
-   Also the gates onto the store (8.5 GB on lean). The ledger by cause is untested until a series with parts exists
-   (the next Train batch's prepare writes one): check it then. The store-* branches are deleted (all in main).
+3. Export fix (bk3-ob-5, branch export-fix 8e782775; trial 48166805524 green, digest unchanged): export defaults to the
+   win model's price with the series; the five unread leads are legitimate (a wiped team at the end); swap removed
+   (peak 4.8 GB); gates on the store (2.2-4.8 GB); families pieces side by side (4 min 19 s); cards/rows behind a
+   switch, off in trials. Merging now, then Development check and one export-reports run. Decided by Claude (R-899),
+   his to overrule: the 1e-9 tolerance covers any report (the noise follows the machine: four more reports moved on
+   Intel Xeon 6975P-C); the numpy pin completed ("X86_V4 AVX512_ICL AVX512_SPR", Haswell) and judged on round 6's
+   trial, kept only if reports then match exactly across machines. The ledger by cause is checked at the next Train
+   batch. The store-* branches are deleted.
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions

@@ -5,7 +5,7 @@
 1. The store put back together: `plays_store.py write`, then `plays_store.py check` (every match record and moment record equal to a plain
    json.load of the file, in the same order).
 2. Every report of tools/golden/families.sh (its REPORTS list, read from that file so the two never part) run twice on the plays file:
-     before   GVG_STORE=off: as the reports ran until now (lean_report.py's lean load; the pressure report through cases.py, a whole load)
+     before   GVG_STORE=off: a plain json.load of the whole file (lean_report.py's lean load until export-fix retired it)
      store    GVG_STORE=require GVG_STORE_BUDGET=0 GVG_STORE_CHECK=1: through the store, keeping nothing (every part read again each time it is
               asked for) and stopping (exit 3) on any part or field a report changed in place
    and the two files compared byte for byte. coverage.py too when a series is given (--series). Each run's seconds and peak memory are said.
@@ -68,8 +68,7 @@ def main(plays, work, only=None, series=None, jobs=2):
     for name, cmd, file in todo:
         for side, env in sides.items():
             d = os.path.join(work, side); os.makedirs(d, exist_ok=True)
-            if name == "pressure": c = [PY, os.path.join(ENGINE, "cases.py"), cmd, plays, "--json", os.path.join(d, file + ".json"), "--jobs", str(jobs)]
-            else: c = [PY, os.path.join(HERE, "lean_report.py"), cmd, plays, "--json", os.path.join(d, file + ".json")]
+            c = [PY, os.path.join(ENGINE, "cases.py"), cmd, plays, "--json", os.path.join(d, file + ".json")] + (["--jobs", str(jobs)] if name == "pressure" else [])
             rc, s, gb = run(c, env, os.path.join(d, name + ".txt"))
             out["steps"].append({"name": name, "side": side, "ended": rc, "seconds": s, "gb": gb})
             print(f"{name} ({side}): ended {rc}, {s} s, {gb} GB", flush=True)

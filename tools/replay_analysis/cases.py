@@ -201,7 +201,7 @@ chance = lambda beta, x: 1.0 / (1.0 + math.exp(-float(np.dot(beta, np.array(x) /
 # after the held-out models and the calibration: an artifact, never in the repository). With `--prices model [--series <file>]` a decision's chance of
 # winning at its second, 60 s before it and at each second read after it is taken from that file, at the model's last reading at or before that second (as
 # the old kinds read it, usual.wp_change), in place of `chance(beta, position(...))`. The cases, their skips and the hard results are the same either way:
-# only the price differs. A match with no held-out win model (counted and not trained) keeps the stand-in, and each run says how many. The price of one
+# only the price differs (one exception: `exchange_cases` under the stand-in skips a play whose end position is not read, as every other family does). A match with no held-out win model (counted and not trained) keeps the stand-in, and each run says how many. The price of one
 # more death at a position (the base res, the match report's line) is a position that never happened: it stays the stand-in's. Without the flag every
 # figure is the stand-in's, as before.
 SERIES = None                                    # {report id: {team: [chance % every STEP s]}}: the win model's series, read by `use_model_prices` (the default since the switch, R-981)
@@ -1638,6 +1638,10 @@ def exchange_cases(D, M, B=None):
         x = [st["flag_lead"], st["boost_in"], st["main"][0], st["main"][1], af["90"]["morale"][0][0], af["90"]["morale"][1][0], gap, m["run_s"],
              st["res_in"], stp[0], stp[1], float(tr["monks"] > 0), tr["speed"], tms["snare"][1], tms["snare"][0], eta, None if beats is None else float(beats), _e_mean(D, p["rid"], p["id"], "their")]
         e = exchange_end(p)
+        # a case the stand-in prices needs its position read at every time of the record, as every other family skips (export-fix): so under the stand-in
+        # this family's case set lacks the plays whose end has no flag lead (a team wiped in the match's last seconds, its flag lying with nobody to walk to
+        # it: five on the development set), which the win model prices from its series and keeps
+        if B is not None and (SERIES is None or p["rid"] not in SERIES) and any(not af[H]["ended"] and position(st, af[H], gap, True) is None for H in TIMES): skipped["flag lead not read"] += 1; continue
         pz = None if B is None or not m["winner"] else priced(B[m["fold"]], p["rid"], p["team"], gap, float(m["winner"] == p["team"]), st, af, p.get("before"), list(TIMES))      # the price plugs in here (R-981): the chance at the call and its change at each time of the record
         if B is not None and pz is None: skipped["no winner recorded"] += 1; continue
         ended = e["read"] is not None and af[str(e["read"])]["ended"]
