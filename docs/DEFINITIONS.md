@@ -339,11 +339,11 @@ energy, degen, execution; the last section says where every ruling no other page
 ## Splits
 - A solo split is one player through the back or an unusual route at the enemy's pit or NPCs; three or four go for the
   NPCs by the back door; four is a 4-4 (R-110). A split from 0:00 is a split (R-357). A main team pushing into a base
-  held by a passive defence is a main team push, not a split (R-364). An even split fight is one record while the same
+  held by a passive defence is a main team push, not a split (R-364), where that group is the group with the flag job or the whole team (R-1093). An even split fight is one record while the same
   two groups stay engaged, wherever it drifts (R-365). An attempt ends when its players are back with their main team,
   dead, or 20 s on their own side of the stand (R-363), and when three or more of the rest of their team are standing
   with them on the enemy's ground: it is then a main team push (his marks on Men v Apes). It is so by whichever door
-  the rest come: in behind it (HC v Team 13:16) or by the other door, a pincer (Men v hold 10:58) (R-560). Players
+  the rest come: in behind it (HC v Team 13:16) or by the other door, a pincer (Men v hold 10:58) (R-560); the rest standing at the other door without coming to the fight have not merged (R-1093, R-1094). Players
   who stay at the enemy's door while the larger part of their team forms elsewhere are a split (R-561; Men v hold
   19:38, Men v Apes 7:10). *As built:* the rest of the
   team is who is not on the split at that second (R-439): a player who went home from it is of the rest (Men v hold
@@ -352,13 +352,25 @@ energy, degen, execution; the last section says where every ruling no other page
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the
   crossing.
-- Not a split: the last one or two of a main team that wiped, left behind (R-442). A group that went out to answer a split
-  and follows it home stays the answer while the group it chases is in front of it, until that group is dead or back with
-  its team; if it then stays on their ground and hits their NPCs or base, it is a split from that second (R-1092, refining
-  review key s1-20, s1-26; Crew v hook 3:00 to 5:08). A group is named by what it is doing, not by when it left.
+- A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
+  whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
+  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). The main team is the group with the
+  flag job (R-335), the other is the split, whichever is larger and whichever walked away. A split is a split while it
+  hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
+  the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
+  engine names the split by who left the largest group; round 6, items 1 and 2.
+- Not a split: the last one or two of a main team that wiped, left behind (R-442). A group that went out to answer a
+  split and follows it home stays the answer while the group it chases is in front of it, until that group is dead or
+  back with its team; if it then stays on their ground and hits their NPCs or base, it is a split from that second
+  (R-1092, refining review key s1-20, s1-26; Crew v hook 3:00 to 5:08, the game of 19 September). "Named by what it is
+  doing" decides answer against split only (R-1093).
+- A split's answer is who is fighting it, or giving ground in front of it while it follows them; a defender who walks
+  off to another fight has left; enemy players near it but not turned to it are in reach, its danger and not its
+  answer (R-1093, R-1092; Crew v hook 5:06 to 6:40: three against four). *Not built yet:* the answer is counted by
+  who stands within 1,250; round 6, items 1 and 2. The space of a split (how far each enemy player not in its fight
+  is, in walked seconds; its own seconds to safety) is stored in round 6, item 2b, and judged by nothing.
 - Two groups each going to the other's base at once are both splits, a base trade, and neither is the answer; each
-  team's defence is whoever it left at home (R-1091; NwAy v hook 0:04). *Not built yet:* the engine still names the
-  split by who left first; round 6 rebuilds it on these two rulings.
+  team's defence is whoever it left at home (R-1091; NwAy v hook 0:04). *Not built yet:* round 6, item 2.
 - It counts from when it can do something: at the enemy's footmen, base or pit, or met by a defender (R-440). Its decision
   moment is when it is committed (R-562): for most the crossing to the enemy's side (R-458).
 - It is told once while it is defended and nobody collapses on it, with each change of its numbers beside it, and cut
@@ -394,7 +406,7 @@ energy, degen, execution; the last section says where every ruling no other page
   more, or one more against a lone monk whose side is outnumbered there or who is low on energy; not expected
   otherwise; both sides at 1.5 read "a chance for both". These names are read from the edge, not the level (R-1090, amending R-1083 and R-1089): the engine stores the measured rate on the fight's terms (R-1089), and a kill is expected of a side only where on those terms it kills clearly more than it loses; terms where both sides kill alike read "even: kills both ways", however many kills there are (five damage on three monks at eight on eight: 0.55 a minute each way, edge nought); the level stays stored beside it, and his examples are shown beside the rates. *Not built:* the next round (R-1084). A weapon character
   carrying in where a hand-off or a drop was open is a decision of its own, with no execution fault for the kill not
-  made while he carries (R-1085). The stay: a team ahead on flags giving up flag advantage for time eight against seven, not one clean moment, and it may come twice (R-1087, his working view). A state held 10 s is too short to be a moment; the length is
+  made while he carries (R-1085). Keeping eight (R-1095, widening R-1087): a team that does not run when the other has capped, or does not cap first, gives up flag advantage and risks the boost to keep eight in the fight, usual in builds that need all eight to kill; the team ahead that stays (R-1087: not one clean moment, it may come twice) makes the same choice; where both keep eight there is no decision and the play is the fight. Zugzwang needs both teams to have a flag to cap with: a flag at the stand against a flag still at home is not zugzwang and the team at the stand should cap (One v ohno 0:52). *Not built:* round 6, items 4 and 5. A state held 10 s is too short to be a moment; the length is
   measured from his commentaries (R-1080).
 - Timing: an answer within about 15 s is on time; 60 s is late (R-116). After kills at their base, the NPC job needs
   the time to reach the pit before their base res; otherwise the job is to be out, or set for the fight, when they res
