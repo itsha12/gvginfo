@@ -22,6 +22,12 @@ returns what goes on the match's record (moments.match_records)."""
 import collections
 from common import monk_kind
 
+
+def _by_main_team():
+    """`facts._by_main_team`: the main team of R-335 is read in place of the largest group only with the fights switch."""
+    import facts
+    return facts._by_main_team()
+
 BASEK = ("pit", "base", "front door", "back door")     # "in our base or pit": the doors count as base (C29's choice 1, as jobs.pinned reads it)
 SIDEK = BASEK + ("front footies", "back footies")       # "their side" for a follow: doors, footmen, base or pit (c29.py)
 
@@ -429,7 +435,7 @@ def monk_move(M, deaths=None, C=None):
 
     def main_place(tm, u):
         if u < 0 or u > T: return None
-        g = list(M.main_alive(tm, u))                                     # the main team of R-335, its living players (item 14c; was the largest group)
+        g = list(M.main_alive(tm, u)) if _by_main_team() else [a for a in M.MAIN[tm][u] if AL[a][u]]      # the main team of R-335, its living players (item 14c), with the fights switch; else the largest group
         return M.where(g, u, tm)
 
     def kit_results(tm, t0):
@@ -459,7 +465,8 @@ def monk_move(M, deaths=None, C=None):
             if b == a or not st.alive(b, td) or not features._res_ready(M.sb, b, td): continue
             pb = M.P[b][min(ti, T)]
             ready.append({"role": m.roles[b], "dist": None if (pb is None or body is None) else round(X["d"](pb, body))})
-        g0 = [b for b in (M.main_alive(tm, ti - 1) if 0 < ti <= T + 1 else ()) if b != a]      # the main team of R-335 a second before, living (item 14c; was the largest group)
+        if _by_main_team(): g0 = [b for b in (M.main_alive(tm, ti - 1) if 0 < ti <= T + 1 else ()) if b != a]      # the main team of R-335 a second before, living (item 14c)
+        else: g0 = [b for b in (M.MAIN[tm][ti - 1] if 0 < ti <= T + 1 else ()) if b != a and AL[b][max(ti - 1, 0)]]      # the largest group, as before the fights switch
         p0 = M.where(g0, ti - 1, tm) if g0 and ti - 1 <= T else "nobody"
         own_o = sum(1 for b in st.players[tm] if b != a and st.alive(b, td))
         foe_m = [b for b in st.players[3 - tm] if bm[b]]
@@ -596,11 +603,12 @@ def home_moves(M, C=None):
     own_d = {tm: sorted(t for a in st.players[tm] for t in st.death_times.get(a, ()) if 0 <= t < over) for tm in st.teams}
     out = []
     for tm in st.teams:
-        pl = [M.where(list(M.main_alive(tm, u)), u, tm) for u in range(end + 1)]      # the main team of R-335, its living players (item 14c; was the largest group)
+        grp = (lambda u: list(M.main_alive(tm, u))) if _by_main_team() else (lambda u: [a for a in M.MAIN[tm][u] if AL[a][u]])      # the main team of R-335 (item 14c) with the fights switch; else the largest group
+        pl = [M.where(grp(u), u, tm) for u in range(end + 1)]
         for v in range(MOVE_FIELD_S, len(pl) - MOVE_HOLD_S):
             if not all(pl[v + k] in MOVE_BACK for k in range(MOVE_HOLD_S)): continue
             if not all(pl[v - k] not in MOVE_BACK and pl[v - k] != "nobody" for k in range(1, MOVE_FIELD_S + 1)): continue
-            g = list(M.main_alive(tm, v))
+            g = grp(v)
             nod = not any(v - MOVE_NO_DEATH_S <= t < v for t in own_d[tm])
             x = {"tm": tm, "team": m.tag[tm], "t": v, "from": pl[v - 1], "kind": _move_kind(pl[v - 1]), "to": pl[v], "group": [m.roles[a] for a in g],
                  "alive": [sum(1 for a in st.players[k] if AL[a][v]) for k in (tm, 3 - tm)],

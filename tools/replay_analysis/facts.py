@@ -306,6 +306,13 @@ def team_attempts(M, attempts):
     return out
 
 
+def _by_main_team():
+    """The readers of a team's main group read the main team of R-335 (`Moments.main_alive`, round 5 item 14c) only with the fights by who is fighting whom
+    (`common.FIGHT_BUILD`, round 6 item 2): off, they read the largest group as before, so the engine reads as main does."""
+    import common
+    return common.FIGHT_BUILD
+
+
 def level_seconds(M, EX):
     """Head 1a in a level fight (c21_ex.py's level rows, c21_h44.py's P2): every second with all sixteen alive and a main fight, and per team its damage
     dealers (R-1036) within range of a living enemy (a frontliner FREE_MELEE_R, others CAST_R), its main team's (R-335, living; item 14c) damage dealers by R-457 (not a backline
@@ -328,7 +335,7 @@ def level_seconds(M, EX):
         fs = [g for g in M.fights(t) if g["n"][1] and g["n"][2] and all(len(g["ids"][tm] & mains[tm]) * 2 >= len(mains[tm]) for tm in st.teams)]
         if not fs: continue
         secs.append(t)
-        mg = mains                                                                              # the main team of R-335, its living players (item 14c; was the largest group)
+        mg = mains if _by_main_team() else {tm: (M.MAIN[tm][t] if t < len(M.MAIN[tm]) and M.MAIN[tm][t] is not None else frozenset()) for tm in st.teams}      # the main team of R-335, its living players (item 14c), with the fights switch; else the largest group as before
         for tm in st.teams:
             r = rows[str(tm)]
             r["in_range"].append(sum(1 for a in st.players[tm] if dd[a] and in_range(a, t)))
@@ -763,8 +770,12 @@ def main_counts(M, tm, t, carrier_out=True, t_end=None):
     at second t (c18_ex.py's samples). A weapon character
     carrying a flag is out of the damage count (R-1064), by the second (R-1077): with t_end, out when he carries for the greater part of t to t_end;
     carrier_out=False gives the count before it (`main_damage_all`)."""
-    u = min(max(int(t), 0), M.T)
-    g = M.main_alive(tm, u)
+    if _by_main_team():
+        u = min(max(int(t), 0), M.T)
+        g = M.main_alive(tm, u)
+    else:                                                 # the largest group, as before the fights switch
+        u = min(max(int(t), 0), len(M.MAIN[tm]) - 1)
+        g = M.MAIN[tm][u] or frozenset()
     mk = sum(1 for a in g if monk_kind(M.m, a) == "backline")
     if not carrier_out: return [len(g) - mk, mk]
     return [len(g) - mk - (carriers_out_over(M.m, M.st, g, u, t_end) if t_end is not None else carriers_out(M.m, M.st, g, u)), mk]

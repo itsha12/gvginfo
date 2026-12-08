@@ -33,6 +33,12 @@ Round 4's carried list (piece 6, R-1067; fa25-parallel.md "Piece 6"; ENGINE_NOTE
 
 In code: add(M, recs, plays, attempts, deaths) runs every reading in place (moments.match_records)."""
 import collections
+
+
+def _by_main_team():
+    """`facts._by_main_team`: the main team of R-335 is read in place of the largest group only with the fights switch."""
+    import facts
+    return facts._by_main_team()
 from common import monk_kind
 
 W_SPLIT = 90                   # the split's results are read over 90 s from the fight's start (the kit, c3_split.py: the same window for every answer)
@@ -301,7 +307,8 @@ def res_facts(M, C=None):
                 nr = float(st.next_res(td)); up = _up(st, a, td, over)
                 ready = [b for b in st.players[tm] if b != a and st.alive(b, td) and features._res_ready(M.sb, b, td)]
                 cs = sorted((c for c in casts if c[2] == a and td < c[0] < min(nr, up + 1 if up else nr) + 1 and m.team(c[1]) == tm), key=lambda c: c[0])
-                main = M.main_alive(tm, int(td)) if int(td) <= M.T else set()      # the main team of R-335, its living players (item 14c; was the largest group)
+                if _by_main_team(): main = M.main_alive(tm, int(td)) if int(td) <= M.T else set()      # the main team of R-335, its living players (item 14c), with the fights switch
+                else: main = M.MAIN[tm][int(td)] if int(td) < len(M.MAIN[tm]) else set()      # the largest group, as before
                 first = cs[0][0] - td if cs else None
                 call = "resed within 20 s" if first is not None and first <= RES_NOW_S else "no res" if first is None else "first res after 20 s"
                 if up is not None and up - td < 3: call = "up within 3 s"
