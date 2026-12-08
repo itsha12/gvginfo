@@ -1,7 +1,8 @@
 name: Export match reports
 
 # The match report's exporter on a Train batch's plays (docs/OPUS.md "The match report"): downloads the batch's `families` artifact (its
-# plays file), runs `cases.py winchance` and `tools/report/export.py` with the engine at the batch's finish commit (the stand-in's prices, R-904),
+# plays file), runs `cases.py winchance` and `tools/report/export.py` with the engine at the batch's finish commit (the win model's prices, R-981: the
+# series the batch was priced with, from the branch `winmodel-series`; the stand-in's, R-904, only when asked for by the input `prices`),
 # and commits the report files to the `reports` branch. Opus's Background lane; it moves no play and writes nothing on main.
 # Started by hand ("Run workflow"): the defaults are round 1's checkpoint (Train batch 46674645824; engine 520e408, the batch's finish commit: d92859c's code with the batch's counted.json, which the exporter needs). First run: 46696913744.
 on:
@@ -13,6 +14,14 @@ on:
       engine:
         description: "The engine commit: the batch's finish commit (its code is the run's, with the batch's counted.json)"
         default: "520e408"
+      series:
+        description: "Optional: the win model's series, a file name on the branch winmodel-series (blank = the one the batch's families artifact names, else winmodel_series_run<run id>.json.gz)"
+        default: ""
+      prices:
+        description: "The price: model (the win model's, the engine's default, R-981) or stand-in (R-904, for comparison)"
+        type: choice
+        options: ["model", "stand-in"]
+        default: "model"
       only:
         description: "Optional: report ids (or their first characters), space-separated, to export only those; the other matches' files and index entries are kept"
         default: ""
@@ -27,9 +36,16 @@ concurrency:
 
 env:
   PYTHONDONTWRITEBYTECODE: "1"
+  # the numpy pin (export-fix, tried on its trial and on round 6's first; kept only if the five reports that differ by runner then match exactly, else
+  # dropped for good and the 1e-9 tolerance is the rule): x64 runners are AMD or Intel, with or without AVX-512, and numpy's last float digits followed the
+  # code path each picked. OpenBLAS's kernel and numpy's own SIMD are held to the AVX2 path every x64 runner has (on arm64 neither is set)
+  OPENBLAS_CORETYPE: "Haswell"
+  NPY_DISABLE_CPU_FEATURES: "X86_V4"
   RUN_ID: ${{ github.event.inputs.run_id || '46674645824' }}
   ENGINE: ${{ github.event.inputs.engine || '520e408' }}
   ONLY: ${{ github.event.inputs.only || '' }}
+  SERIES: ${{ github.event.inputs.series || '' }}
+  PRICES: ${{ github.event.inputs.prices || 'model' }}
   GVG_STORE: require      # the plays file through its store (tools/golden/plays_store.py); an engine older than the store loads it whole, as before
 
 jobs:
@@ -46,7 +62,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - name: The replays, the reports branch and the engine at the run's commit
         run: |
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
@@ -70,10 +86,25 @@ jobs:
           # the store beside it (neither the artifact nor the plays branch carries one), written by this workflow's commit's writer
           python3 tools/golden/plays_store.py write /tmp/fam/plays.json
           ls -la /tmp/fam
-      - name: The win chance (cases.py winchance)
-        run: cd /tmp/engine && python3 tools/replay_analysis/cases.py winchance /tmp/fam/plays.json --json /tmp/winchance.json
-      - name: The reports (export.py, the stand-in's prices)
-        run: python3 tools/report/export.py /tmp/engine /tmp/fam/plays.json /tmp/winchance.json /tmp/reports $ONLY
+      - name: The win model's series (where the Train batch keeps it, the branch winmodel-series)
+        if: ${{ env.PRICES == 'model' }}
+        # a Train batch's prepare job writes it (`cases.py winmodel-series`, the artifact `series`, a day) and its finish keeps it on winmodel-series as
+        # winmodel_series_run<run id>.json.gz; a trial fits nothing and reads the one LATEST named then, which its families artifact names in series.txt
+        run: |
+          git fetch --depth 1 origin +winmodel-series:refs/remotes/origin/winmodel-series
+          f=$SERIES
+          [ -z "$f" ] && [ -s /tmp/fam/series.txt ] && f=$(head -n 1 /tmp/fam/series.txt)
+          [ -z "$f" ] && f=winmodel_series_run$RUN_ID.json.gz
+          git show "origin/winmodel-series:$f" > /tmp/winmodel_series.json.gz || { echo "no series $f on the branch winmodel-series: give the input series (R-460)"; exit 1; }
+          echo "the series: $f ($(stat -c %s /tmp/winmodel_series.json.gz) bytes)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: The win chance (cases.py winchance, on the same price as the reports)
+        run: |
+          if [ "$PRICES" = model ]; then P="--prices model --series /tmp/winmodel_series.json.gz"; else P="--prices stand-in"; fi
+          cd /tmp/engine && python3 tools/replay_analysis/cases.py winchance /tmp/fam/plays.json --json /tmp/winchance.json $P
+      - name: The reports (export.py, the win model's prices unless the stand-in is asked for)
+        run: |
+          if [ "$PRICES" = model ]; then P="--series /tmp/winmodel_series.json.gz"; else P="--prices stand-in"; fi
+          python3 tools/report/export.py /tmp/engine /tmp/fam/plays.json /tmp/winchance.json /tmp/reports $ONLY $P
       - name: Commit to the reports branch
         run: |
           cd /tmp/reports
@@ -82,7 +113,7 @@ jobs:
           echo "files changed: $(git diff --cached --name-only | wc -l)"
           git diff --cached --stat | tail -3
           if git diff --cached --quiet; then echo "nothing moved"; exit 0; fi
-          git commit -q -m "Match report files at round 1's checkpoint (Train batch run $RUN_ID, engine $ENGINE): the batch's plays file, cases.py winchance on it, stand-in prices (R-904); exporter at $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD)"
+          git commit -q -m "Match report files (Train batch run $RUN_ID, engine $ENGINE): the batch's plays file, cases.py winchance on it, $([ "$PRICES" = model ] && echo "the win model's prices (R-981)" || echo "the stand-in's prices (R-904)"); exporter at $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD)"
           git push origin reports
       - run: gzip -c /tmp/winchance.json > /tmp/winchance.json.gz
       - uses: actions/upload-artifact@v7

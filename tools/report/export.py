@@ -4,15 +4,18 @@ Reads a full run's output and writes one compact file per counted match for the 
 plus an index. It changes nothing the engine reads, and it lives outside tools/replay_analysis/ on purpose: a file there
 is part of the measurement cache key.
 
-  python3 tools/report/export.py <engine worktree> <plays file> <winchance file> <out dir> [<report id prefix> ...] [--prices model --series <file>]
+  python3 tools/report/export.py <engine worktree> <plays file> <winchance file> <out dir> [<report id prefix> ...] [--series <file>] [--prices stand-in]
 
 <engine worktree>  a checkout of the engine at the commit the run was made at (its modules are imported, never changed); from round 1 it
                    must hold cases.accounts (the accounts of a split, a push on a flagger and the opening, told as cards on the page)
 <plays file>       the output of `moments.py all` at that commit (its flag_cost record holds each match's deaths)
 <winchance file>   the output of `cases.py winchance` at that commit (the win chance at 0:00 and after each death)
 <out dir>          the reports branch's working tree: <out dir>/<report id>.json and <out dir>/index.json
---prices model     price the flag moments as the cards of that run are priced (after the rebuild, when the run keeps the win model's prices,
-                   R-858): `cases.py --prices model --series <file>`, the same series file. Without it, the stand-in's prices, as the cards until then.
+--series <file>    the win model's held-out series the run was priced with (the default price, R-981, as the rest of the engine): a Train batch's
+                   artifact `series`, kept on the branch `winmodel-series` as winmodel_series_run<run id>.json.gz (LATEST names the newest). Without it,
+                   GVG_WINMODEL_SERIES or /tmp/winmodel_series.json.gz; none at hand stops the run (R-460).
+--prices stand-in  price by the stand-in instead (R-904, kept for comparison; `cases.use_stand_in()`). `--prices model` is the default, said aloud.
+                   An engine from before R-981 (no `cases.use_stand_in`) priced by the stand-in unless told otherwise, and still does.
 
 The text the engine writes (card sentences, death lines, situation readings) is kept word for word; numbers are kept
 as numbers. Every chance is given as the first team's (the first team of data/recent.json), so the page draws one line.
@@ -26,10 +29,11 @@ SITE = os.path.dirname(os.path.dirname(HERE))           # this checkout (main): 
 FORMAT = "gvginfo.report.v1"
 
 
-def main(engine, plays, wc_path, out, only=(), prices="stand-in", series=None):
+def main(engine, plays, wc_path, out, only=(), prices="model", series=None):
     sys.path[:0] = [os.path.join(engine, "tools", "replay_analysis"), os.path.join(engine, "tools", "golden")]
     import cases as CS, execution as EX, review as RV, replaylib as RL
-    if prices == "model": CS.use_model_prices(series)       # the cards' own prices (a missing series file stops the run, R-460)
+    if prices == "model": CS.use_model_prices(series)       # the win model's price, the engine's default (R-981; a missing series file stops the run, R-460)
+    elif hasattr(CS, "use_stand_in"): CS.use_stand_in()   # asked for by name; an engine from before R-981 has no switch and prices by the stand-in anyway
     global VERDICT
     VERDICT = CS.VERDICT_WORDS
     eng = subprocess.check_output(["git", "-C", engine, "rev-parse", "--short", "HEAD"], text=True).strip()
@@ -458,7 +462,7 @@ def flag_moment(f, A, B, m, deaths, centre, why_up):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) < 4: sys.exit(__doc__)
-    pr, se = "stand-in", None
+    pr, se = "model", None
     if "--series" in a: i = a.index("--series"); se = a[i + 1]; del a[i:i + 2]
     if "--prices" in a:
         i = a.index("--prices"); pr = a[i + 1] if len(a) > i + 1 else ""; del a[i:i + 2]

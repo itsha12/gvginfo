@@ -23,7 +23,7 @@ name: Train batch
 # Every report and gate step says its laps in the log (tools/golden/laps: where its seconds went), and so does the trial's last step.
 # A trial (input `trial` = yes or "new readings", with "Use workflow from" set to the branch to try): the families' jobs alone, from that branch; no replay
 # is fetched, no batch added, nothing committed to main. Its words, its files and the section as it will read are kept as the artifact "families" (with
-# the plays file), in the run's summary, and on the branch `trial-output` with the win chance and the site's cards and rows (tools/golden/trial_output.sh):
+# the plays file), in the run's summary, and on the branch `trial-output` with the win chance and the site's rows, the cards on demand (input `cards`; tools/golden/trial_output.sh):
 # a trial is the full run, and a chat reads it with git. "new readings" is the trial after an engine change that moves plays: the digest is compared,
 # the difference said, and the digest made again (tools/golden/families.sh, FAMILIES_NEW_DIGEST).
 # A run that takes a batch in (`add_batch` = yes and a stored replay not yet counted): the plays and moments of the matches read before must agree with the
@@ -63,6 +63,11 @@ on:
         type: choice
         options: ["no", "yes", "new readings"]
         default: "no"
+      cards:
+        description: "Trial only: write the Flag advice cards again (cases.py cards f1 --site, on the branch trial-output); off, the Game review page keeps them as last written"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
       runner:
         description: "Machine type (ubuntu-latest = the usual x64; ubuntu-24.04-arm = arm64, free for public repos)"
         type: choice
@@ -78,6 +83,11 @@ concurrency:
 
 env:
   PYTHONDONTWRITEBYTECODE: "1"
+  # the numpy pin (export-fix, tried on its trial and on round 6's first; kept only if the five reports that differ by runner then match exactly, else
+  # dropped for good and the 1e-9 tolerance is the rule): x64 runners are AMD or Intel, with or without AVX-512, and numpy's last float digits followed the
+  # code path each picked. OpenBLAS's kernel and numpy's own SIMD are held to the AVX2 path every x64 runner has (on arm64 neither is set)
+  OPENBLAS_CORETYPE: "${{ (github.event.inputs.runner || 'ubuntu-latest') == 'ubuntu-latest' && 'Haswell' || '' }}"
+  NPY_DISABLE_CPU_FEATURES: "${{ (github.event.inputs.runner || 'ubuntu-latest') == 'ubuntu-latest' && 'X86_V4' || '' }}"
 
 jobs:
   fetch:
@@ -95,7 +105,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries (same versions as the chat workspace)
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - name: Set up git
         run: |
           git config --global user.name "gvginfo-bot"
@@ -164,7 +174,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
@@ -198,14 +208,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
-      - name: More swap (the plays file is about 17 GB once read, on a 16 GB runner with 2 GB of swap)
-        continue-on-error: true
-        run: |
-          # every step that reads the plays file whole peaks at the machine's ceiling (15 GB, 3.13 and 3.14 alike); without it runners starved and lost contact
-          # (47990368511, 48062274266, 48080881612). A leaner loader, each report reading only its own fields, is the lasting fix (a later job)
-          f=/mnt/swapfile.extra; sudo fallocate -l 16G $f 2>/dev/null || { f=/swapfile.extra; sudo fallocate -l 12G $f; }
-          sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f; free -g; df -h / /mnt | tail -2
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
@@ -268,14 +271,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
-      - name: More swap (the plays file is about 17 GB once read, on a 16 GB runner with 2 GB of swap)
-        continue-on-error: true
-        run: |
-          # every step that reads the plays file whole peaks at the machine's ceiling (15 GB, 3.13 and 3.14 alike); without it runners starved and lost contact
-          # (47990368511, 48062274266, 48080881612). A leaner loader, each report reading only its own fields, is the lasting fix (a later job)
-          f=/mnt/swapfile.extra; sudo fallocate -l 16G $f 2>/dev/null || { f=/swapfile.extra; sudo fallocate -l 12G $f; }
-          sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f; free -g; df -h / /mnt | tail -2
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
@@ -340,14 +336,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
-      - name: More swap (the plays file is about 17 GB once read, on a 16 GB runner with 2 GB of swap)
-        continue-on-error: true
-        run: |
-          # every step that reads the plays file whole peaks at the machine's ceiling (15 GB, 3.13 and 3.14 alike); without it runners starved and lost contact
-          # (47990368511, 48062274266, 48080881612). A leaner loader, each report reading only its own fields, is the lasting fix (a later job)
-          f=/mnt/swapfile.extra; sudo fallocate -l 16G $f 2>/dev/null || { f=/swapfile.extra; sudo fallocate -l 12G $f; }
-          sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f; free -g; df -h / /mnt | tail -2
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
@@ -393,14 +382,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
-      - name: More swap (the plays file is about 17 GB once read, on a 16 GB runner with 2 GB of swap)
-        continue-on-error: true
-        run: |
-          # every step that reads the plays file whole peaks at the machine's ceiling (15 GB, 3.13 and 3.14 alike); without it runners starved and lost contact
-          # (47990368511, 48062274266, 48080881612). A leaner loader, each report reading only its own fields, is the lasting fix (a later job)
-          f=/mnt/swapfile.extra; sudo fallocate -l 16G $f 2>/dev/null || { f=/swapfile.extra; sudo fallocate -l 12G $f; }
-          sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f; free -g; df -h / /mnt | tail -2
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
@@ -459,14 +441,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
-      - name: More swap (the plays file is about 17 GB once read, on a 16 GB runner with 2 GB of swap)
-        continue-on-error: true
-        run: |
-          # every step that reads the plays file whole peaks at the machine's ceiling (15 GB, 3.13 and 3.14 alike); without it runners starved and lost contact
-          # (47990368511, 48062274266, 48080881612). A leaner loader, each report reading only its own fields, is the lasting fix (a later job)
-          f=/mnt/swapfile.extra; sudo fallocate -l 16G $f 2>/dev/null || { f=/swapfile.extra; sudo fallocate -l 12G $f; }
-          sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f; free -g; df -h / /mnt | tail -2
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
@@ -526,14 +501,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
-      - name: More swap (the plays file is about 17 GB once read, on a 16 GB runner with 2 GB of swap)
-        continue-on-error: true
-        run: |
-          # every step that reads the plays file whole peaks at the machine's ceiling (15 GB, 3.13 and 3.14 alike); without it runners starved and lost contact
-          # (47990368511, 48062274266, 48080881612). A leaner loader, each report reading only its own fields, is the lasting fix (a later job)
-          f=/mnt/swapfile.extra; sudo fallocate -l 16G $f 2>/dev/null || { f=/swapfile.extra; sudo fallocate -l 12G $f; }
-          sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f; free -g; df -h / /mnt | tail -2
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
@@ -572,12 +540,16 @@ jobs:
           git fetch --depth 1 origin +winmodel-series:refs/remotes/origin/winmodel-series
           f=$(git show origin/winmodel-series:LATEST 2>/dev/null | head -n 1); f=${f:-wide_set_mirrored_run46888539663.json.gz}
           mkdir -p /tmp/series && git show "origin/winmodel-series:$f" > /tmp/series/winmodel_series.json.gz
+          mkdir -p /tmp/fam && echo "$f" > /tmp/fam/series.txt      # which series the run's prices are, for the exporter (export-reports.yml)
       - uses: actions/download-artifact@v8
         if: ${{ !cancelled() && github.event.inputs.trial == 'no' }}
         continue-on-error: true
         with:
           name: series
           path: /tmp/series
+      - name: Which series (a Train batch's own, kept on winmodel-series by finish)
+        if: ${{ !cancelled() && github.event.inputs.trial == 'no' }}
+        run: mkdir -p /tmp/fam && echo "winmodel_series_run${{ github.run_id }}.json.gz" > /tmp/fam/series.txt
       # the checkpoint's count and first ledger (PLAN 12, R-919, R-958): the seconds in each kind of play and in none, the plays with an execution entry,
       # where the chance moved; kept beside the families' files (coverage.md, coverage.json) and in the run's summary. It cannot fail the run.
       - name: The plays file and its store, unpacked (for the coverage count and the rest of a full run)
@@ -593,7 +565,8 @@ jobs:
           GVG_STORE: require
         run: |
           mkdir -p /tmp/fam
-          python3 tools/golden/coverage.py /tmp/families/plays.json /tmp/series/winmodel_series.json.gz --json /tmp/fam/coverage.json --md /tmp/fam/coverage.md > /dev/null
+          # its most memory said in the log (the swap steps are gone since export-fix: every job that reads the plays file reads it through its store)
+          python3 -c 'import resource, subprocess, sys; rc = subprocess.call(sys.argv[1:], stdout=subprocess.DEVNULL); print(f"coverage.py: {resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1048576:.1f} GB at most"); sys.exit(rc)'             python3 tools/golden/coverage.py /tmp/families/plays.json /tmp/series/winmodel_series.json.gz --json /tmp/fam/coverage.json --md /tmp/fam/coverage.md
           cat /tmp/fam/coverage.md >> "$GITHUB_STEP_SUMMARY"
       - name: Pack the families' files
         if: ${{ !cancelled() }}
@@ -625,7 +598,7 @@ jobs:
         continue-on-error: true
         env:
           GVG_WINMODEL_SERIES: /tmp/series/winmodel_series.json.gz
-          TRIAL_OUTPUT_SERIAL: "1"      # one at a time: each of the three holds the plays file, 7.4 GB at the 1,009 matches of round 1's Train batch, and the machine has 16
+          TRIAL_OUTPUT_CARDS: ${{ github.event.inputs.cards == 'yes' && '1' || '0' }}      # the cards on demand (input `cards`); the win chance and the rows always
           GVG_STORE: require
         run: |
           # unpacked by the step before the coverage count; again here only if that step did not finish
@@ -665,7 +638,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         with:
           name: fetch
@@ -715,7 +688,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         with:
           name: fetch
@@ -762,7 +735,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries (same versions as the chat workspace)
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         with:
           name: fetch
@@ -852,7 +825,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         with:
           name: prep
@@ -900,7 +873,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         with:
           name: fetch
@@ -952,7 +925,7 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
-        run: nproc && pip install -r .github/workflows/train-requirements.txt
+        run: nproc && pip install -r .github/workflows/train-requirements.txt && { grep -m1 'model name' /proc/cpuinfo || true; } && python3 -c 'import numpy; numpy.show_runtime()'
       - uses: actions/download-artifact@v8
         with:
           name: prep
