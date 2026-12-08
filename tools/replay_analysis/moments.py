@@ -473,10 +473,19 @@ class Moments:
              an aggro bubble of it). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
              for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every enemy player of it and acting on none of
              them, and beyond FIGHT_HOLD of every team mate in it who is (a monk stepped back behind his line stays). Team mates alone hold nobody in a
-             fight: else a fight whose teams have drawn apart never ends. An enemy holds him only while that enemy is himself in a raw fight with the
-             fight's players (Fable Analysis 27, batch 4): two players in no raw fight do not hold each other in it from across the map.
+             fight: else a fight whose teams have drawn apart never ends, and a raw fight holds him in his fight only when it holds an enemy player of
+             that fight too. Quiet ends nobody's membership (round 6, item 1, mend i): the enemy players
+             who hold the fight's label hold him whether or not anyone is in a raw fight that second, so a stand-off does not end a fight.
              Left for another fight, he is in that one from the same second; a backline monk is held the same way, with no distance of his own.
-          4. A dead player holds no label. A raw fight holding nobody already in a fight starts a new one."""
+          1b. A fight that comes apart by standing (round 6, item 1, mend i; R-1093, "two different teams until they properly merge"): when the
+             players of one followed fight fall into parts, no player of one holding any player of another (the hold of 3, both ways: enemies
+             within FIGHT_HOLD, or acting on each other within FIGHT_ACT as the raw fights read an act; team mates within FIGHT_HOLD of one an enemy holds, or one raw fight holding both), and a
+             part other than the largest holds both teams, that part is a fight of its own once it has stood so for JOIN_S, dated from the second
+             it parted, breaks shorter than JOIN_S not counted (`held`). A pair that walked out of a fight together is so a fight of its own
+             though neither acts on the other (Book v Crew 16:12, Men v NwAy 13:09). A part of one team holds no label: each of its players
+             leaves by 3, which asks the same of him.
+          4. A dead player holds no label. A raw fight holding nobody already in a fight starts a new one. A fight ends when one of its teams has no
+             living player in it, or a division leaves it with one team: its players hold no label from that second."""
         if getattr(self, "_fol", None) is not None: return self._fol
         m, P, AL, T = self.m, self.P, self.AL, self.T
         two = lambda xs: len({m.team(x) for x in xs}) == 2
@@ -510,22 +519,46 @@ class Moments:
             if not AL[a][u]: return True
             live = [b for b in mates if b != a and AL[b][u]]
             if not live: return True
-            if together(u, [a], live): return False
-            if rof[u].get(a) is not None: return True          # in another raw fight
-            acts = acts_at(u)
-            def fighting(y):                                 # the enemy is himself in a raw fight with the fight's players (Fable Analysis 27, batch 4): two
-                # players in no raw fight no longer hold each other in a fight across the map (Book v Crew 16:12, Men v NwAy 13:09)
-                r = rof[u].get(y)
-                return r is not None and any(rof[u].get(z) == r for z in live if z != y)
-            def engaged(x):                                  # within FIGHT_HOLD of an enemy player of the fight who is fighting, or acting on one or acted on by one
-                return any(m.team(y) != m.team(x) and fighting(y) and (self._reach(P[x][u], P[y][u]) < FIGHT_HOLD or (x, y) in acts or (y, x) in acts) for y in live + [a] if y != x)
+            if together(u, [a], [y for y in live if m.team(y) != m.team(a)]): return False      # a raw fight holds him and an enemy player of the fight
+            if rof[u].get(a) is not None: return True          # in another raw fight (one holding none of this fight's enemy players: two who walk to another fight
+            # together do not hold each other in the one they left)
+            def engaged(x):                                  # an enemy player of the fight holds him. Whether anybody is in a raw fight that second is not
+                # asked (round 6, item 1, mend i): quiet ends nobody's membership
+                return any(m.team(y) != m.team(x) and holds(x, y, u) for y in live + [a] if y != x)
             if engaged(a): return False
             # or within FIGHT_HOLD of a team mate who is engaged (a monk stepped back behind his line): his team mates alone hold nobody in a fight once
             # the two teams have drawn apart, else such a fight never ends
             return not any(m.team(b) == m.team(a) and self._reach(P[a][u], P[b][u]) < FIGHT_HOLD and engaged(b) for b in live)
+        def holds(x, y, u):                                  # two living players of the two teams hold each other in a fight they are both in: within FIGHT_HOLD, or one
+            # acting on the other within FIGHT_ACT, then and now, as the raw fights read an act (`_acts_raw`, 1): a skill that lands from across the map holds nobody
+            r = self._reach(P[x][u], P[y][u])
+            return r < FIGHT_HOLD or (r < FIGHT_ACT and ((x, y) in acts_at(u) or (y, x) in acts_at(u)))
+        def stand_parts(u, xs):                              # the parts a fight's living players fall into at second u by who holds whom (1b)
+            live = [x for x in xs if AL[x][u]]
+            foe = {x: {y for y in live if m.team(y) != m.team(x) and holds(x, y, u)} for x in live}
+            link = {x: set(foe[x]) for x in live}
+            for i, x in enumerate(live):
+                for y in live[i + 1:]:
+                    if (m.team(x) == m.team(y) and (foe[x] or foe[y]) and self._reach(P[x][u], P[y][u]) < FIGHT_HOLD) or (rof[u].get(x) is not None and rof[u].get(x) == rof[u].get(y)):
+                        link[x].add(y); link[y].add(x)
+            seen, out = set(), []
+            for x in live:
+                if x in seen: continue
+                c, todo = set(), [x]
+                while todo:
+                    z = todo.pop()
+                    if z in seen: continue
+                    seen.add(z); c.add(z); todo += [y for y in link[z] if y not in seen]
+                out.append(c)
+            return out
+        sp_c = {}
+        def apart(u, f, xs, q):                              # at second u no player of q holds a player of the rest of the fight, nor is held by one
+            k = (u, f, frozenset(xs))
+            if k not in sp_c: sp_c[k] = stand_parts(u, xs)
+            return not any(c & q and c - q for c in sp_c[k])
         acts_c = {}
         def acts_at(u):
-            if u not in acts_c: acts_c[u] = {(x, y) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1) for x, y in self.acts.get(v, ())}
+            if u not in acts_c: acts_c[u] = {(x, y) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1) for x, y in self.acts.get(v, ()) if P[x][v] and P[y][v] and self._reach(P[x][v], P[y][v]) < FIGHT_ACT}
             return acts_c[u]
         lab, nxt, fol = {}, [0], []
         def new_id(): nxt[0] += 1; return nxt[0]
@@ -547,6 +580,21 @@ class Moments:
                         g = new_id()
                         for a in q: lab[a] = g
                         mem[f] -= q; mem[g] = set(q)
+            # 1b: a fight that comes apart by standing
+            for f, xs in list(mem.items()):
+                ps = [c for c in stand_parts(t, xs) if two(c)]
+                if len(ps) < 2: continue
+                main = max(ps, key=lambda q: (len(q), -min(q)))
+                for q in ps:
+                    if q is main: continue
+                    if held(t, lambda u, f=f, xs=frozenset(mem[f]), q=frozenset(q): apart(u, f, xs, q)):
+                        g = new_id()
+                        for a in q: lab[a] = g
+                        mem[f] -= q; mem[g] = set(q)
+            for f, xs in list(mem.items()):                  # a fight ends when one of its teams has no living player in it, or a division leaves it with one team
+                if xs and not two(xs):
+                    for a in xs: del lab[a]
+                    mem[f] = set()
             # 2: two fights that come together
             for i, g in enumerate(raw[t]):
                 fs = sorted({lab[a] for a in g if lab.get(a) is not None}, key=lambda f: (-len(mem[f]), f))
