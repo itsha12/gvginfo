@@ -232,6 +232,9 @@ jobs:
         run: |
           mkdir -p /tmp/plays /tmp/pack
           gzip -1 -c /tmp/families/plays.json > /tmp/plays/plays.json.gz
+          # the store (tools/golden/plays_store.py, written by families.sh's step `store`): an index into the plays file, carried beside it
+          [ -s /tmp/families/plays.json.store ] || { echo "STOPPED (R-460): families.sh wrote no store beside the plays file"; exit 1; }
+          cp /tmp/families/plays.json.store /tmp/plays/plays.json.store
           cd /tmp/families && for f in logs out truths.json steps.*.tsv failed.*.txt; do if [ -e "$f" ]; then cp -r --parents "$f" /tmp/pack/; fi; done
           ls -la /tmp/plays /tmp/pack
       - uses: actions/upload-artifact@v7
@@ -255,6 +258,8 @@ jobs:
     if: ${{ !cancelled() && needs.plays.result == 'success' }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
+    env:
+      GVG_STORE: require      # the plays file through its store (tools/golden/plays_store.py); a lost store stops the job, never a whole load
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -290,6 +295,7 @@ jobs:
           # the review key is written on main only: the branch's copy may be an older one
           git show origin/main:data/model/review_key.json > /tmp/review_key.json
           mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
+          cp /tmp/plays/plays.json.store /tmp/families/plays.json.store      # the store beside the plays file (GVG_STORE=require stops without it)
       - name: The gates
         env:
           FAMILIES_NEW_DIGEST: ${{ github.event.inputs.trial == 'new readings' && '1' || '0' }}
@@ -320,6 +326,8 @@ jobs:
     if: ${{ !cancelled() && needs.plays.result == 'success' }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
+    env:
+      GVG_STORE: require      # the plays file through its store (tools/golden/plays_store.py); a lost store stops the job, never a whole load
     strategy:
       fail-fast: true
       matrix:
@@ -356,6 +364,7 @@ jobs:
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
           [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
           mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
+          cp /tmp/plays/plays.json.store /tmp/families/plays.json.store      # the store beside the plays file (GVG_STORE=require stops without it)
       - name: This machine's share of the pressure report
         run: bash tools/golden/families.sh pressure-part /tmp/families ${{ matrix.k }} 4 "$(nproc)"
       - name: Pack its results and words
@@ -374,6 +383,8 @@ jobs:
     if: ${{ !cancelled() && needs.plays.result == 'success' }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
+    env:
+      GVG_STORE: require      # the plays file through its store (tools/golden/plays_store.py); a lost store stops the job, never a whole load
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -411,6 +422,7 @@ jobs:
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
           [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
           mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
+          cp /tmp/plays/plays.json.store /tmp/families/plays.json.store      # the store beside the plays file (GVG_STORE=require stops without it)
           ls -la /tmp/families /tmp/families/pressure || true
       # a part that did not finish leaves no results: the join stops (R-460), the row `pressure` fails, and so does "families"
       - name: The pressure report, joined from its parts
@@ -433,6 +445,8 @@ jobs:
     if: ${{ !cancelled() && needs.plays.result == 'success' && (github.event.inputs.trial != 'no' || needs.prepare.result == 'success') }}
     runs-on: ${{ github.event.inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 180
+    env:
+      GVG_STORE: require      # the plays file through its store (tools/golden/plays_store.py); a lost store stops the job, never a whole load
     strategy:
       fail-fast: false          # a report that stops is evidence too: the others still run, and "families" says which did not
       matrix:
@@ -481,6 +495,7 @@ jobs:
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
           [ -s /tmp/fetch/fetch.patch ] && git apply --binary /tmp/fetch/fetch.patch || true
           mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
+          cp /tmp/plays/plays.json.store /tmp/families/plays.json.store      # the store beside the plays file (GVG_STORE=require stops without it)
       - name: This group's reports
         env:
           GVG_WINMODEL_SERIES: /tmp/series/winmodel_series.json.gz
@@ -565,12 +580,20 @@ jobs:
           path: /tmp/series
       # the checkpoint's count and first ledger (PLAN 12, R-919, R-958): the seconds in each kind of play and in none, the plays with an execution entry,
       # where the chance moved; kept beside the families' files (coverage.md, coverage.json) and in the run's summary. It cannot fail the run.
-      - name: The coverage count and the first ledger
+      - name: The plays file and its store, unpacked (for the coverage count and the rest of a full run)
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: |
+          mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json.tmp && mv /tmp/families/plays.json.tmp /tmp/families/plays.json
+          cp /tmp/plays/plays.json.store /tmp/families/plays.json.store
+      - name: The coverage count and the first ledger
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GVG_STORE: require
+        run: |
           mkdir -p /tmp/fam
-          python3 tools/golden/coverage.py /tmp/plays/plays.json.gz /tmp/series/winmodel_series.json.gz --json /tmp/fam/coverage.json --md /tmp/fam/coverage.md > /dev/null
+          python3 tools/golden/coverage.py /tmp/families/plays.json /tmp/series/winmodel_series.json.gz --json /tmp/fam/coverage.json --md /tmp/fam/coverage.md > /dev/null
           cat /tmp/fam/coverage.md >> "$GITHUB_STEP_SUMMARY"
       - name: Pack the families' files
         if: ${{ !cancelled() }}
@@ -603,8 +626,12 @@ jobs:
         env:
           GVG_WINMODEL_SERIES: /tmp/series/winmodel_series.json.gz
           TRIAL_OUTPUT_SERIAL: "1"      # one at a time: each of the three holds the plays file, 7.4 GB at the 1,009 matches of round 1's Train batch, and the machine has 16
+          GVG_STORE: require
         run: |
-          gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json
+          # unpacked by the step before the coverage count; again here only if that step did not finish
+          if [ ! -s /tmp/families/plays.json ] || [ ! -s /tmp/families/plays.json.store ]; then
+            mkdir -p /tmp/families && gunzip -c /tmp/plays/plays.json.gz > /tmp/families/plays.json && cp /tmp/plays/plays.json.store /tmp/families/plays.json.store
+          fi
           bash tools/golden/trial_output.sh /tmp/families /tmp/trial || echo "trial_output.sh: a step failed (see above)"
           { echo; echo '```'; cat /tmp/trial/trial_output.txt 2>/dev/null || echo "trial_output.sh did not finish"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the trial's files on the branch trial-output (trial only)

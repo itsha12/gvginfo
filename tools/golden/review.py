@@ -637,13 +637,14 @@ def execution_rows(path, out, picks):
     Correct, Partly or Incorrect and says what the engine does not read at all. Written to main's data/model/execution_rows.json; his marks are saved by the page
     to execution_row_marks.json."""
     import datetime, subprocess
+    import plays_store                                       # tools/golden/plays_store.py, beside this file
     sys.path.insert(0, os.path.join(REPO, "tools", "replay_analysis"))
     import execution as EX
     import moments
     from replaylib import Match
     from state import GameState
     from scoreboard import Scoreboard
-    D = json.load(open(path)); games = []
+    D = plays_store.load(path); games = []                    # the store beside the plays file, else a plain load (tools/golden/plays_store.py)
     for pre in picks:
         rid = next((r for r in D["matches"] if r.startswith(pre)), None)
         if rid is None: sys.exit(f"execution: {pre} is not in {path}")
