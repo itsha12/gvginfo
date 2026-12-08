@@ -33,15 +33,18 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 - Fit of record: batch 18 (Train batch 47206431538); no Train batch until the price fit (R-1055); price under review.
 - Fable Analysis 28 (local_360d191d) leads round 6; Fable Analysis 27 handed over (NOTES/fa27-handover.md), keep for questions.
 - Co-ordinator from 8 December evening: local_697282a1 (was BACKUP co-ordinator 1). Working: export-fix (bk3-ob-5,
-  local_5ffb14e5), review key situation 6 (bk4-ob-1, local_c0246019); Fable Analysis 28 writing round 6 item 1's spec.
+  local_5ffb14e5); round 6 (spec docs/fable/round6-item1-brief.md, bc99f076): item 1 r6-fights (Fable, local_b009512d),
+  item 2b's walk count (Opus, local_af39f033, read only), item 3 r6-killrate (local_25c74f6c), item 4 r6-flags
+  (local_bd479783); Fable Analysis 28 writing item 5's design. Hand-ins in the co-ordinator's notes folder, r6-*/.
   BACKUP co-ordinator 2 (local_132540b2, bk4-*) stays spare. Spares fetch main before work.
 - Branches kept: r5-f1, r5-f2, r5-f3, r5-joined (the fit's build, off), r5-main-team (round 6 item 2), r5-fights
   (round 6 item 1), py314-switch, claude/opus-unpriced-1338c1, the data branches.
 
 ## Next
-1. Running: the export fix with the store's leftovers (`docs/opus/store-build-plan.md`; HANDOFF item 3 below); situation
-   6's answer into the review key. Then round 6 item 1 from Fable Analysis 28's spec.
-2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
+1. Running: the export fix with the store's leftovers (`docs/opus/store-build-plan.md`; item 3 below). Situation 6 is in
+   the review key (20c36fec). At item 1's hand-in: rows f1-45cf-32 and f1-572c-37 changed in the key in his words.
+2. Round 6 by Reading builders on branches (above), Fable Analysis 28 reading each changed row; item 2 (Fable) after
+   item 1's hand-in is read, item 3b after items 3 and 1; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
    strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
 3. Report lane, found by store-D (8 December, there before the store): export.py's default `--prices` stand-in never
