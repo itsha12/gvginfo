@@ -55,6 +55,9 @@ def clean(d):
     d = d.replace("; the model's baseline", "; the model's starting point, which every other input moves from")
     d = d.replace("(the 28:00 tiebreak; players can't see it)", "(the largest part of aggressiveness, which decides at 28:00; players can't see it)")
     d = d.replace("what decides 28:00)", "this is what decides at 28:00)")
+    d = d.replace("the guard of the Lord of the team ahead on Lord damage", "the guard of the leading team's own Lord (the team ahead on Lord damage)")
+    d = _re.sub(r"enemy build's measured Lord damage per second(?! if)", "enemy build's measured Lord damage per second if all its non-healers were at the Lord", d)
+    d = _re.sub(r"^(a block|spell immunity) up on him", lambda g: "spiked into " + g.group(1) + " up on him", d)
     d = _re.sub(r",?\s*\b[a-z_]+\.py\b( blend)?", "", d)                       # a file name is no game word
     d = _re.sub(r"\s*\(R-\d+[a-z]?\)|R-\d+[a-z]?:\s*|\s*R-\d+[a-z]?\b", "", d)  # nor a bare ruling number
     d = _re.sub(r"\(\s*;\s*", "(", d); d = _re.sub(r"\(\s*\)", "", d)
@@ -96,6 +99,14 @@ GLOSSARY = [
     ("boost clock", "seconds until the stand holder's next morale boost (every 2 minutes held): + when own boost is coming, - when the enemy's is, 0 when nobody holds"),
     ("time down", "enemy minus own seconds until all dead players are back: positive means the enemy has more time down than own team, so more is good for own team"),
     ("main", "the team's main group (players within 2,500 units of each other, not splitting or running), as the older readings read it; the round 5 records read the main team instead: the players who are not away (see that section)"),
+    ("the main fight", "where the two teams' main groups meet. The families, the win model and the known truths read it as the older readings do: "
+                       "the two main groups within 2,500 units of each other; the round 5 records read it as the fight holding most of each team's main team (see that section)"),
+    ("the counted matches", "the matches the engine learns from and is tested on: games from 6 September 2026 on, once a Train batch has taken them in, "
+                            "less games with a henchman and three games kept only as tests (about a thousand today). A part of this page may count a "
+                            "match or two fewer where a match gives it nothing to read, so the totals of its sections can differ by that much"),
+    ("the 10 fixed groups of matches", "every counted match belongs to one of 10 groups, set from its id, so it never changes group as matches are added. "
+                                       "A figure for a match is worked out without its own group (a model fitted on the other nine), and a check counts in how "
+                                       "many of the 10 groups a reading goes the way it should"),
     ("team strength gap", "the measured rating gap between the two guilds (fitted rating blended with the lineup who played); 400 points is about 10 to 1 odds"),
     ("a spike, a burst", "a spike is 400 damage or more on one player inside 3 s; a burst on a hurt player is damage inside 3 s that takes most of the health he had as it began"),
     ("distance", "game units: 1,000 is about the aggro bubble's radius; a spell's cast range is about 1,250; a flag run is 4,000 to 9,000"),
@@ -163,6 +174,7 @@ def family_lines():
         L += [f"### {title}", "", (f"{cases:,}" if isinstance(cases, int) else str(cases)) + " cases read in all" + LR.FAMILY_NOTES.get(fname, "") + ".", "",
               "| The situation and the second the result is read at | Advice | Matched | On the stand-in |" + (" On the win model's prices |" if both else ""), "|---|---|---|---|" + ("---|" if both else "")]
         for name, x in ta:
+            name = _re.sub(r"^(Up|Down) at the main fight", lambda g: g.group(1) + " in players at the main fight", name)
             adv = "; ".join(f"{call} {n:,}" for call, n in sorted((x.get("advice") or {}).items(), key=lambda kv: -kv[1])) or "none clear"
             y = tb.get(name)
             tally["the stand-in"][LR._verdict(x)] += 1
@@ -189,20 +201,23 @@ def execution_lines():
           "**passes** goes the way it should on matches drawn again: its 90% range lies wholly on the side it should, **and** it goes the right way "
           "in at least 9 of the 10 fixed groups of matches (the **Groups** column); a range on the right side with fewer groups right still **fails**, "
           "and a range wholly on the wrong side **reads backwards**. \"With\" and \"without\" count only the attempts where the kind could arise at "
-          "all (for \"a prot ready and not cast on him\": with, a prot ready and none cast; without, a prot cast on him in time), so the two need not add "
+          "all (for \"a prot ready and not cast on him\": with, a prot ready and none cast; without, a prot cast on him in time; for \"Deep Wound carried\": with, not on him in time, without, on him in time; for a block or spell "
+          "immunity: without, a spike of the same make with none up; for \"an interrupt ready and the skill went off\": with, an interrupt ready and the skill "
+          "not stopped, without, the skill interrupted and no ready interrupt let it go), so the two need not add "
           "to the section's count; one that **fails** is said on the match report's lines for a death only where Denning ruled it a fault, and "
           "waits otherwise (docs/REDESIGN.md, \"What waits\").", "",
           "In the rows, **him** is the player the attack was on, and **his** team the defending one. **Standing** says what kind of thing a row is: "
           "**a fault by his ruling**, a thing Denning has ruled a fault of the defending team (Deep Wound left on him with a removal ready; a stance of his own that makes him take more damage, such as a warrior's Frenzy, up as "
           "the attack lands); **a why of "
           "the attack's**, a reason the attack killed or failed that lies with the attackers and blames nobody (Deep Wound carried, meaning the "
-          "attacking team brings Deep Wound on its bars and did not land it on him in time); **context: the attack's good play**, a good play of the "
+          "attacking team brings Deep Wound on its bars and did not land it on him in time; and a spike thrown into a block or spell immunity up on him: the "
+          "block is his skill, but throwing the spike into it lies with the attackers); **context: the attack's good play**, a good play of the "
           "attackers set against every other attempt, kept as context: **Shadow Shroud** (an Assassin's elite hex: for 2 to 7 s he cannot be the "
           "target of enchantments, so no protection spell can be put on him) and **a monk of his stopped** (one of his team's backline monks in "
           "reach of him, at the spike itself: knocked down; dazed; his heals and prots disabled; or under a hex that stops his next spell); **the attack's good play**, a good play of the attackers Denning ruled is said as one, set against like attempts (pressure on his monks: a prot or heal of theirs "
           "for him interrupted, a monk knocked down); **the strip that matters**, a removal of his protection or heal by the attackers that came at the "
           "moment that counts; **damage like any other, no strip**, a damaging removal that took neither a prot nor a heal that matters, counted as "
-          "plain damage (Denning's ruling); **a fault (checked)**, a missed chance of the defenders told as a fault only while this check passes; "
+          "plain damage (Denning's ruling): its row checks only that such a spike, the strip's damage in its sum, kills more often than a spike with no strip at all; **a fault (checked)**, a missed chance of the defenders told as a fault only while this check passes; "
           "**not a fault**, a missed chance Denning ruled is not asked of them, kept as evidence: **an interrupt ready and the skill went off** is the "
           "defending team holding an interrupt ready while the attack's skill went off on a burst on a hurt player (a missed interrupt is a fault "
           "on a spike only, never on a burst).", ""]
@@ -296,9 +311,7 @@ def records_lines():
         "what a team does after its own cap) told by what it did to those numbers. The coverage report written at the end of every full run of the engine over all the counted matches (a trial "
         "or a Train batch) counts the match seconds each kind of play, and now each kind of decision, takes up, and the seconds in none.", "",
         "**Words used below.**", "",
-        "- **The counted matches** are the matches the engine learns from and is tested on: games from 6 September 2026 on, once a Train batch has "
-        "taken them in, less games with a henchman and three games kept only as tests (about a thousand today; a part of this page may count a match or two fewer "
-        "where a match gives it nothing to read).",
+        "- **The counted matches** are as in the glossary.",
         "- **A backline monk** is told by his bar, never by his party slot or name: a Monk whose elite is a healing or protection one (or, with no "
         "elite seen, more healing and protection skills than smiting ones). A smiting monk is damage. **A damage dealer** is every other player: "
         "warriors, rangers, assassins, dervishes, paragons, mesmers, necromancers, elementalists, smiting monks and damage ritualists alike, one "
@@ -369,7 +382,7 @@ def records_lines():
         "and the range holds the middle 90% of those figures, so one match cannot make a figure. A match is never read against figures that include itself: its seconds are read "
         "from figures built on the other matches only (held out by whole match, as everything on this page). The name comes from the edge "
         "(Denning's ruling that \"expected\" is said of the edge): **expected** where the range lies wholly above nought (the side clearly kills more "
-        "than it loses), **even: kills both ways** where the range takes in nought (this also covers seconds where neither side kills), **not expected** where it lies wholly below. In the table of every set, a set seen in fewer "
+        "than it loses), **even: kills both ways** where the range takes in nought (this also covers seconds where neither side kills), **not expected** where it lies wholly below. In the record's table, a set seen in fewer "
         "than 30 matches reads **too few**, never \"even\" (30 matches, which is not the families' rule of 30 cases on either side). When one second "
         "is read, it is matched on the most exact set that reaches 30 matches, leaving out first why the numbers are uneven, then the energy bands (the other side's band now, and both sides' at the state's "
         "start), "
@@ -425,7 +438,7 @@ def render():
          "- **better**, **worse**, **no clear difference**: where the advice was clear, the teams whose call matched it did better (the 90% range lies wholly "
          "above 0), worse (wholly below), or neither, on matches the advice never saw. **too few to call**: fewer than 30 cases on either side.", "",
          "- A reading is a reading, not advice, until its own situation's test reads better. A test that reads worse is looked into before anything is built on it.", "",
-         "- Every figure is from matches the model or the advice never saw (held out by whole match).", "",
+         "- Every test figure is from matches the model or the advice never saw (held out by whole match).", "",
          "## Glossary (the measured terms in game language)", ""]
     L += [f"- **{k}**: {v}" for k, v in GLOSSARY]
     L += ["", "## The families (the macro answer)", ""] + FAMILY_WORDS + family_lines()
