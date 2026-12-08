@@ -57,7 +57,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. Round 6 by Reading builders on branches (above), Fable Analysis 28 reading each changed row; item 2 (Fable) after
    item 1's hand-in is read, item 3b after items 3 and 1; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
-   strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
+   strength and death penalty apart, item 3: script ready, run `py -3.14 krtable7.py <trial record> <out>` from the
+   co-ordinator's notes folder r6-killrate/, his rows in denning.md), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
 3. Export fix (bk3-ob-5, branch export-fix 8e782775; trial 48166805524 green, digest unchanged): export defaults to the
    win model's price with the series; the five unread leads are legitimate (a wiped team at the end); swap removed
    (peak 4.8 GB); gates on the store (2.2-4.8 GB); families pieces side by side (4 min 19 s); cards/rows behind a
