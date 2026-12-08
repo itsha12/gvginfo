@@ -22,7 +22,7 @@ recently used go. A report that reads less never drops anything. Switches (envir
   GVG_STORE=off       a plain json.load always (the "whole load" side of a comparison)
   GVG_STORE=require   stop (R-460) if no store sits beside the file (the workflows: a lost artifact is never a silent 17 GB load)
   GVG_STORE_BUDGET=0  keep nothing: every access reads again and returns a new object
-  GVG_STORE_CHECK=1   keep every object handed out and compare it with its text when dropped and at exit: one changed in place stops the run (exit 3)
+  GVG_STORE_CHECK=1   keep every object handed out and compare each with its text at exit: one changed in place stops the run (exit 3)
 A handle cannot be pickled, dumped as JSON or deep-copied: it fails loudly (TypeError), never reads as empty. `dict(h)` fetches every part.
 Interface and reasons: the store build's notes (store-interface.md); ENGINE_NOTES 9.
 """

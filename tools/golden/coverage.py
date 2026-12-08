@@ -57,7 +57,12 @@ ITEM_S = 30                                           # the longest "not explain
 
 
 _LOADED = {}
-def _load(path):
+def _load(path, plays=False):
+    """A file read once. The plays file (`plays`) through its store when one sits beside it (tools/golden/plays_store.py: each match's record read
+    part by part as the count walks the matches, under the store's budget; GVG_STORE=require stops if there is none, GVG_STORE=off reads it whole)."""
+    if path not in _LOADED and plays and (os.environ.get("GVG_STORE") == "require" or (os.environ.get("GVG_STORE") != "off" and os.path.exists(path + ".store"))):
+        import plays_store
+        _LOADED[path] = plays_store.load(path)
     if path not in _LOADED:
         op = gzip.open if path.endswith(".gz") else open
         with op(path, "rt", encoding="utf-8") as fh: _LOADED[path] = json.load(fh)
@@ -89,7 +94,7 @@ def _entry(rec, rid, key):
 
 
 def run(plays_path, series_path, top=15):
-    D, S = _load(plays_path), _load(series_path)
+    D, S = _load(plays_path, plays=True), _load(series_path)
     step, series = S.get("step") or 5, S.get("matches") or {}
     if not series: raise SystemExit("coverage: the series holds no match (R-460)")
     plays = collections.defaultdict(list)
@@ -298,7 +303,7 @@ if __name__ == "__main__":
         if md: open(md, "w", encoding="utf-8").write(text)
         print(text)
         raise SystemExit(NOPARTS)
-    lg = ledger.report(ledger.run(_load(pos[0]), _load(pos[1]), cal))
+    lg = ledger.report(ledger.run(_load(pos[0], plays=True), _load(pos[1]), cal))
     o["ledger_by_cause"] = lg
     text = markdown(o) + "\n" + ledger.markdown(lg)
     if js: json.dump(o, open(js, "w", encoding="utf-8"), indent=1)
