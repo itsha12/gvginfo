@@ -70,6 +70,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
+- Review key (d5d26c85): f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file`
+  would bring its Classic grade back. Classic is now 322.
 - `moments.py all` hangs after 16 matches on Windows / Python 3.12; rerun in rounds with a timeout (it resumes).
 - Local tests run on Python 3.14 like GitHub: `py -3.14` (the pins of .github/workflows/train-requirements.txt are
   installed there since 8 December); the PC's default `python` is 3.12.
