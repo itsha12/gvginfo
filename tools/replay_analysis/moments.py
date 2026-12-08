@@ -1079,6 +1079,8 @@ class Moments:
             def flags(g, u):
                 i = sum(1 for s_, _ in lives if s_ <= u)
                 return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
+            import common
+            TGm = self._team_groups()[tm] if common.FIGHT_BUILD else None      # round 6, item 2: the name is carried by a followed group (`_carry_main`)
             out, prev, together, held = {}, frozenset(), True, frozenset()
             guide = (0, 0)                                    # for how many readings running a part at home has been the larger part with the main team away, and the main team the smaller part at home (see below)
             fallen, lost = set(), {}                          # main team players who died as main team and are still dead (R-392)
@@ -1181,8 +1183,51 @@ class Moments:
                     if hg is not None and len(away) >= 2 and sum(self.at_home(a, u, tm) for a in hg) >= 2: prev = frozenset(hg)
                     else: held = frozenset()
                 out[u] = prev
+            if TGm is not None: out = self._carry_main(tm, out)
             self._mt[tm] = out; self._lost[tm] = lost
         return self._mt[tm][t - t % SPLIT_STEP]
+
+    def _carry_main(self, tm, judged):
+        """The main team carried by a followed group (round 6, item 2, Fable Analysis 28): `main_team`'s judgement stays as it is (the flags, who
+        walks away, the lanes, the guide of the base, R-335, R-392, R-506 and his marks; `judged`, read every SPLIT_STEP on its own chain of
+        nearness as before: fed the followed groups instead, its tests of "together" and of the flags, built for groups of that size, named a lone
+        runner and then nobody, Crew v hook fae27012, hook from 4:01 to 5:58); but the name changes hands only at an event. A team in one group: that group. Two groups merge (R-1094): the merged group. The main team's group divides: the
+        judgement is asked once, of the two parts, over the whole stretch they stay apart (hindsight allowed: the part it names main at more of
+        that stretch's readings), and the answer holds for the whole stretch. Its group all dead (R-392): nobody, until the judgement names a
+        living group again. Returns {reading: the living players of the group that carries the name}."""
+        TGm, S = self._team_groups()[tm], SPLIT_STEP
+        times = sorted(judged)
+        idx = {u: i for i, u in enumerate(times)}
+        mem = lambda g, u: [a for a, l in TGm[u].items() if l == g]
+        def pick(u):
+            c = collections.Counter(TGm[u][a] for a in judged[u] if a in TGm[u])
+            return c.most_common(1)[0][0] if c else None
+        cur, was, out, self._main_gid = None, [], {}, getattr(self, "_main_gid", {})
+        gid_at = {}
+        for u in times:
+            labs = TGm[u]
+            gids = set(labs.values())
+            if cur is None or cur not in gids:                # merged into another group, or all dead
+                c = collections.Counter(labs[a] for a in was if a in labs)
+                cur = c.most_common(1)[0][0] if c else pick(u)
+            else:
+                for g in sorted({labs[a] for a in was if a in labs and labs[a] != cur}):      # a part has divided from it since the last reading
+                    A, B = mem(cur, u), mem(g, u)             # the two parts, followed by their players through whatever other groups they join
+                    def at(ps, w):
+                        c = collections.Counter(TGm[w][a] for a in ps if a in TGm[w])
+                        return c.most_common(1)[0][0] if c else None
+                    va = vb = 0
+                    for w in times[idx[u]:]:
+                        ga, gb = at(A, w), at(B, w)
+                        if ga is None or gb is None or ga == gb: break      # one part dead, or the two together again
+                        a_, b_ = sum(1 for x in judged[w] if TGm[w].get(x) == ga), sum(1 for x in judged[w] if TGm[w].get(x) == gb)
+                        va += a_ > b_; vb += b_ > a_
+                    if vb > va: cur = g
+            was = mem(cur, u) if cur is not None else []
+            gid_at[u] = cur
+            out[u] = frozenset(was)
+        self._main_gid[tm] = gid_at
+        return out
 
     def main_alive(self, tm, t):
         """The living players of the main team of R-335 (`main_team`) at second t: what the facts read as a team's main group, in place of the largest
@@ -1195,9 +1240,10 @@ class Moments:
     def _team_groups(self):
         """Each team's groups through the match (R-1093: a team in two groups is two teams until they properly merge; R-1094: merged from the second a
         monk of either group is in casting range of one of the other group's players, held JOIN_S). {team: [per second {player: group label}]}.
-        The groups of one second: a team's living players, two of them together when one is a monk (`_healers`) within CAST_R of the other, or when
-        they stand within an aggro bubble of each other (FIGHT_CLOSE: two players with no monk between them who stand together are one group;
-        Claude's reading, R-1094 speaks of monks only), chained. Followed as the fights are (`_followed`): two groups are one when the groups of the
+        The groups of one second: a team's living players, two of them together when one is a monk (`_healers`) within CAST_R of the other; and two
+        players neither of whom is in casting range of one of his own monks, when they stand within FIGHT_LINK of each other (four damage dealers
+        running to a base together; Fable Analysis 28, the reach the old groups use): a group with a monk in it takes a player in only by R-1094's
+        test. Chained. Followed as the fights are (`_followed`): two groups are one when the groups of the
         second hold most of each together for JOIN_S, dated from the second they met, and a part is a group of its own when they hold it apart for
         JOIN_S, dated from the second it parted, breaks shorter than JOIN_S not counted either way (R-579). A player back from the dead is with the
         group he stands in, or a group of his own."""
@@ -1209,10 +1255,11 @@ class Moments:
             for u in range(T + 1):
                 live = [a for a in pl if AL[a][u] and P[a][u]]
                 link = collections.defaultdict(set)
-                for i, a in enumerate(live):
-                    for b in live[i + 1:]:
-                        r = self._reach(P[a][u], P[b][u])
-                        if r < FIGHT_CLOSE or (r < CAST_R and (a in H or b in H)): link[a].add(b); link[b].add(a)
+                R_ = {(a, b): self._reach(P[a][u], P[b][u]) for i, a in enumerate(live) for b in live[i + 1:]}
+                rr = lambda a, b: R_[(a, b)] if (a, b) in R_ else R_[(b, a)]
+                loose = {a for a in live if a not in H and not any(b in H and b != a and rr(a, b) < CAST_R for b in live)}      # in casting range of none of his own monks
+                for (a, b), r in R_.items():
+                    if (r < CAST_R and (a in H or b in H)) or (r < FIGHT_LINK and a in loose and b in loose): link[a].add(b); link[b].add(a)
                 of, k = {}, 0
                 for a in live:
                     if a in of: continue
@@ -1340,6 +1387,46 @@ class Moments:
                     elif any(2 * len(ids & ans[k]) > len(ids) for k in their) or (tm, g) in answering: row["name"] = "answer"
                     rows.append(row)
             out[t] = rows
+        # A name changes only when the new name holds JOIN_S (R-579, as everything else is dated; Fable Analysis 28): read on each group's life away from
+        # the main team. And a split is dated from its parting (R-1093: the other group is the split, "whichever walked away"): a group that comes to stand
+        # on the enemy's ground in that life is a split from the second it parted, not from the second it arrived; one that never goes there stays apart
+        # (players walking back from the base res, a runner, a group at home). A group that is an answer first and a split after keeps R-1092's dating.
+        need = JOIN_S // S
+        life = collections.defaultdict(list)
+        for t in sorted(out):
+            for row in out[t]: life[(row["tm"], row["gid"])].append((t, row))
+        for key, seq in life.items():
+            i = 0
+            while i < len(seq):
+                if seq[i][1]["name"] == "main": i += 1; continue
+                j = i
+                while j + 1 < len(seq) and seq[j + 1][1]["name"] != "main" and seq[j + 1][0] - seq[j][0] == S: j += 1
+                run = [r for _, r in seq[i:j + 1]]
+                raw = [r["name"] for r in run]
+                def holds(k): return k + need <= len(raw) and all(x == raw[k] for x in raw[k:k + need])
+                first = next((raw[k] for k in range(len(raw)) if holds(k)), collections.Counter(raw).most_common(1)[0][0])
+                cur = first
+                for k, r in enumerate(run):
+                    if raw[k] != cur and holds(k): cur = raw[k]
+                    r["name"] = cur
+                names = [r["name"] for r in run]
+                if "split" in names:                          # dated from its parting
+                    k0 = names.index("split")
+                    k = k0
+                    while k > 0 and names[k - 1] == "apart": k -= 1
+                    for r in run[k:k0]: r["name"] = "split"
+                i = j + 1
+        for t, rows in out.items():                           # the answer and those in reach of a split as it is named now
+            sp = [r for r in rows if r["name"] == "split"]
+            fl = {}
+            for r in sp:
+                c = collections.Counter(F[t].get(a) for a in r["ids"] if F[t].get(a) is not None)
+                fl[id(r)] = c.most_common(1)[0][0] if c else None
+            for r in rows:
+                if r["name"] != "split": r["answer"], r["reach"], r["trade"] = frozenset(), frozenset(), False; continue
+                foe = foe_of(r["tm"])
+                if not r["answer"] and fl[id(r)] is not None: r["answer"] = frozenset(b for b in st.players[foe] if AL[b][t] and F[t].get(b) == fl[id(r)])
+                r["trade"] = any(q["tm"] == foe and (fl[id(q)] is None or fl[id(q)] != fl[id(r)]) for q in sp)
         self._nm = out
         return out
 
