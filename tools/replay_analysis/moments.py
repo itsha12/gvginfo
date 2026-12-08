@@ -469,8 +469,11 @@ class Moments:
           2. Two fights that come together: two followed fights are one only when the raw fights hold them together (one raw fight holding most of
              each: a player or two crossing over is a player joining, 3) for JOIN_S from the second they met, dated from then, apart for less than JOIN_S inside that being no break (R-579 both ways: Men v RACK 13:32, two
              breaks of 2 s); the larger keeps its label. A merge of three seconds is no merge (R-488).
-          3. A player joins once and leaves once. With no fight, he joins the one the raw reading puts him in, at once (he acts in it or stands within
-             an aggro bubble of it); and where the raw reading has him in none, the fight of the nearest player within an aggro bubble (FIGHT_CLOSE)
+          3. A player joins once and leaves once. With no fight, he joins the one the raw reading puts him in (he acts in it or stands within
+             an aggro bubble of it), from the second he arrived, if he stays in it for JOIN_S (round 6, item 1, step 2; R-350, R-579; `stays`,
+             dated as merges and divisions are: out for less than JOIN_S is no break). A visit that ends sooner was never a join, unless it ends
+             in his death or in the death of a player he was acting on (R-464): one second of the raw fights no longer puts five players into a
+             fight 5,000 across (Crew v hook fae27012 4:58). And where the raw reading has him in none, the fight of the nearest player within an aggro bubble (FIGHT_CLOSE)
              who is an enemy, or a team mate an enemy of that fight holds: a fight that has gone quiet is joined as one that has not (round 6, item 1,
              mend i; R-464). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
              for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every enemy player of it and acting on none of
@@ -531,6 +534,30 @@ class Moments:
         def engaged(x, u, live):                             # an enemy player of the fight holds him. Whether anybody is in a raw fight that second is not asked (round 6,
             # item 1, mend i): quiet ends nobody's membership
             return any(y != x and m.team(y) != m.team(x) and holds(x, y, u) for y in live)
+        stay_c = {}
+        def stays(a, t, mates):                              # a join holds from the second he arrived when he stays for JOIN_S (round 6, item 1, step 2; R-350, R-579:
+            # a player counts after JOIN_S, and away for less he never left), read as merges and divisions are dated (`held`: out for less than JOIN_S is no break).
+            # A visit that ends sooner was never a join, unless it ends in his death or in the death of a player he was acting on (R-464)
+            k = (a, t, frozenset(mates))
+            if k in stay_c: return stay_c[k]
+            ok = None
+            if out_of(a, t, mates): ok = False
+            else:
+                last, gap = t, 0
+                for u in range(t + 1, T + 1):
+                    if not AL[a][u]:
+                        if gap == 0: ok = True               # it ends in his death
+                        break
+                    if not out_of(a, u, mates): last, gap = u, 0
+                    else:
+                        gap += 1
+                        if gap >= JOIN_S: break
+                    if last - t >= JOIN_S - 1: ok = True; break
+                else: ok = True                              # the match ends inside it
+                if ok is None:                               # a short visit: kept when a player he was acting on died in it
+                    ok = any(x == a and AL[y][v] and any(not AL[y][w] for w in range(v, min(last + 1, T) + 1)) for v in range(t, last + 1) for x, y in self.acts.get(v, ()))
+            stay_c[k] = ok
+            return ok
         def holds(x, y, u):                                  # two living players of the two teams hold each other in a fight they are both in: within FIGHT_HOLD, or one
             # acting on the other within FIGHT_ACT, then and now, as the raw fights read an act (`_acts_raw`, 1): a skill that lands from across the map holds nobody
             r = self._reach(P[x][u], P[y][u])
@@ -608,14 +635,14 @@ class Moments:
             for i, g in enumerate(raw[t]):
                 fs = collections.Counter(lab[a] for a in g if lab.get(a) is not None)
                 home = fs.most_common(1)[0][0] if fs else None
+                free = {a for a in g if lab.get(a) is None}
                 for a in g:
                     f = lab.get(a)
                     if f == home and f is not None: continue
-                    if f is None:
-                        if home is None: home = new_id()
-                        lab[a] = home; mem[home].add(a); continue
-                    if all(out_of(a, u, mem[f]) for u in window(t)):      # he has left his fight, from this second
-                        mem[f].discard(a)
+                    if f is not None:
+                        if not all(out_of(a, u, mem[f]) for u in window(t)): continue
+                        mem[f].discard(a); del lab[a]                     # he has left his fight, from this second
+                    if stays(a, t, (mem[home] if home is not None else set()) | free):      # and has joined this one, if he stays
                         if home is None: home = new_id()
                         lab[a] = home; mem[home].add(a)
             for a in [a for a in lab if rof[t].get(a) is None]:
@@ -631,7 +658,7 @@ class Moments:
                     for b, f in lab.items():
                         r = self._reach(P[a][t], P[b][t])
                         if r < FIGHT_CLOSE and (near is None or r < near[0]) and (m.team(b) != m.team(a) or engaged(b, t, [x for x in mem[f] if AL[x][t]])): near = (r, f)
-                    if near: lab[a] = near[1]; mem[near[1]].add(a); grew = True
+                    if near and stays(a, t, mem[near[1]]): lab[a] = near[1]; mem[near[1]].add(a); grew = True
             fol.append(dict(lab))
         self._fol = fol
         return fol
