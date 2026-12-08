@@ -13,10 +13,8 @@ name: Development check
 # dev_set.json or any review file back, and holds no concurrency group: several may run at once, beside a Train batch too.
 # Its token can only read (permissions below). What it changes on its own machines (the dev set copied from main) is thrown away.
 #
-# Python and libraries. The workflow is built for Python 3.14 with .github/workflows/dev-requirements-314.txt (the newest releases
-# of 7 December 2026, every one with Linux and Windows wheels for 3.14). Until Denning says, the defaults stay today's setup:
-# Python 3.13 with train-requirements.txt, the same as the Train batch, so a check compares like with like. The switch to 3.14 is
-# its own step between round 5 and round 6 (the defaults below change then, with the Train batch's and cache.py's keys).
+# Python and libraries: Python 3.14 with .github/workflows/train-requirements.txt, the same as the Train batch, so a check compares
+# like with like (the switch from 3.13 was made on 7 December 2026, between round 5 and round 6, with Denning's yes).
 # Both readers install the requirements file of the commit the run was started from, so the comparison branch is read with the
 # same Python and the same libraries as the branch, unless base_python / base_requirements say otherwise (the switch step: the same
 # engine on 3.13 and on 3.14, so compare.py shows what the change of Python and libraries alone moves).
@@ -30,24 +28,24 @@ on:
         description: "Keys compare.py leaves out (its --skip; e.g. lead,lead_change,flag_lead,lead_band,followed)"
         default: ""
       python:
-        description: "Python version. Today's setup is 3.13; 3.14 waits on Denning's word"
+        description: "Python version (the Train batch's is 3.14)"
         type: choice
         options: ["3.13", "3.14"]
-        default: "3.13"
+        default: "3.14"
       requirements:
-        description: "Pinned libraries. train-requirements.txt is today's (3.13); dev-requirements-314.txt waits on Denning's word"
+        description: "Pinned libraries (train-requirements.txt, the Train batch's)"
         type: choice
-        options: [".github/workflows/train-requirements.txt", ".github/workflows/dev-requirements-314.txt"]
+        options: [".github/workflows/train-requirements.txt"]
         default: ".github/workflows/train-requirements.txt"
       base_python:
-        description: "Python for the comparison branch's reading (same = as above; for the switch step: the branch on 3.14, main on 3.13)"
+        description: "Python for the comparison branch's reading (same = as above; a later switch: the branch on the new Python, the base on the old)"
         type: choice
         options: ["same", "3.13", "3.14"]
         default: "same"
       base_requirements:
         description: "Libraries for the comparison branch's reading (same = as above)"
         type: choice
-        options: ["same", ".github/workflows/train-requirements.txt", ".github/workflows/dev-requirements-314.txt"]
+        options: ["same", ".github/workflows/train-requirements.txt"]
         default: "same"
       runner:
         description: "Machine type (ubuntu-latest = the usual x64; ubuntu-24.04-arm = arm64)"
@@ -61,7 +59,7 @@ permissions:
 env:
   PYTHONDONTWRITEBYTECODE: "1"
   # every input read with today's value as the fallback, so a run with no inputs is today's setup
-  PY: ${{ inputs.python || '3.13' }}
+  PY: ${{ inputs.python || '3.14' }}
   REQS: ${{ inputs.requirements || '.github/workflows/train-requirements.txt' }}
 
 jobs:
@@ -70,7 +68,7 @@ jobs:
     runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 90
     env:
-      SIDE_PY: ${{ matrix.side == 'base' && inputs.base_python != 'same' && inputs.base_python || inputs.python || '3.13' }}
+      SIDE_PY: ${{ matrix.side == 'base' && inputs.base_python != 'same' && inputs.base_python || inputs.python || '3.14' }}
       SIDE_REQS: ${{ matrix.side == 'base' && inputs.base_requirements != 'same' && inputs.base_requirements || inputs.requirements || '.github/workflows/train-requirements.txt' }}
     strategy:
       fail-fast: false

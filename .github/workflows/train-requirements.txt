@@ -1,5 +1,17 @@
-numpy==2.5.3
-pandas==3.0.5
+# The engine's libraries on GitHub, Python 3.14 (since 7 December 2026; before, Python 3.13 with numpy 2.5.3 and pandas 3.0.5).
+# Every workflow that runs the engine installs this file. The newest release of each on 7 December 2026 (PyPI), each with cp314
+# wheels for Linux x86_64, Linux aarch64 and Windows amd64 (interpret-core: one py3-none-any wheel, its compiled library inside).
+# cache.py puts Python's major.minor and these five libraries' versions into every cache key (common.runtime), so a change here
+# rebuilds the cache once.
+numpy==2.5.5
+pandas==3.1.2
 scikit-learn==1.9.1
 scipy==1.18.1
 interpret-core==0.7.8
+# what they pull in, pinned too so a run can be rebuilt exactly
+joblib==1.6.0
+cloudpickle==3.1.3
+threadpoolctl==3.8.0
+narwhals==2.30.0
+python-dateutil==4.0.0
+tzdata==2026.6
