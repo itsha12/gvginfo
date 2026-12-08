@@ -210,8 +210,21 @@ def _check_all():
     for obj, store, s, e, label in _HANDED: _fail_changed(obj, store, s, e, label)
 
 
+_STORES = []                                 # every store opened in this process (clear())
+
+
+def clear():
+    """Empty every store's cache and close its open file in this process: before a pool forks, so the workers start with nothing of the plays
+    file (cases.py's pressure report, as its `del FC` did with a whole load). Handles stay usable: a part asked for again is read again."""
+    for st in _STORES:
+        st.cache.clear(); st.held = 0
+        if st._fd is not None and st._pid == os.getpid(): os.close(st._fd)
+        st._fd, st._pid = None, None
+
+
 class _Store:
     def __init__(self, path, store_path):
+        _STORES.append(self)
         self.path = path
         with open(store_path) as f: self.idx = json.load(f)
         if self.idx.get("format") != FORMAT: raise SystemExit(f"plays_store: {store_path} is not a store of this format ({self.idx.get('format')}) (R-460)")
