@@ -324,6 +324,20 @@ index pointing here. Read the section for a reading before changing it, and keep
   hook 0:04; HC's Hammer, Ranger and Prot at HC v Team 12:38), so a base trade reads as single players; a split is named only once it stands on
   the enemy's ground (hook's four at Crew v hook 07b6b99a are apart from 0:00 and a split from 0:38, his call 0:15). On the development set 2,990
   split stretches, 2,107 of them of one player and 1,264 under 12 s: the names are read each reading and not yet steadied.
+  Steps 1 to 3 after Fable Analysis 28's read (5708bdf8). Players in casting range of none of their own monks are together within FIGHT_LINK,
+  among such players only; a name changes only when it holds JOIN_S; a split is dated from its parting when it comes to stand on the enemy's
+  ground in that life (Crew v hook 07b6b99a: hook's four a split from 0:00, his call 0:15). The main team's name is carried by a followed group
+  (`_carry_main`): `main_team`'s judgement is read every SPLIT_STEP as before, on its own chain, and at a divide of the carrying group the part it
+  names main at more readings of the whole stretch the two stay apart carries the name for that stretch (fed the followed groups instead, its
+  tests of "together" and of the flags named a lone runner and then nobody). Split stretches 2,990 to 2,433 (of one player 2,107 to 1,712;
+  under 12 s 1,264 to 698); main stretches 1,642 to 794 (under 12 s 650 to 93). **The carried main team is a stop:** it reads situation 6 (Crew's
+  main team its front group all through; hook's one group from 5:00) and HC v Team 13:08 to 13:26, but it names the three of Men at hold's door
+  the main team at Men v hold 19:38 (R-561 wants them the split) and part of the five at 10:40 (R-560 wants the three who come by the front), and
+  through `main_team` it moves the plays: his Classic rows go from 314 passing to 303 (19 fail, twelve of them new, Men v hold 10:40 among
+  them), and `jobs.selfcheck` reads 4. Hindsight over a whole stretch lets a part that is the main team later carry the name back to its parting.
+  Still single players: NwAy's four at NwAy v hook 0:04 are never within FIGHT_LINK of one another as four (the Dervish is 1,900 to 6,000 from
+  the others); HC's Hammer and Ranger are 3,300 apart until 12:48 at HC v Team. hold's Water Ele is 2,600 to 8,700 from hold's split of three
+  from 10:02 to 11:30 at hold v RACK: by where he stands he is never on it.
 - **The readers of the main team (round 5, item 14c, branch `r5-main-team`) are joined behind the fights switch** (`facts._by_main_team`): with it
   off, `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`, `facts3.home_moves` and `tested.res_facts` read the largest group as before,
   and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
