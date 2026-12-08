@@ -1198,7 +1198,7 @@ def _bench_match(rid):
 
 def build_bench():
     import subprocess
-    from multiprocessing import Pool
+    from common import pool as Pool
     ids = __import__("common").replay_ids()
     allv = collections.defaultdict(lambda: collections.defaultdict(list))
     with Pool(os.cpu_count() or 2) as p:

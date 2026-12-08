@@ -285,7 +285,7 @@ def _landing(win):
 
 
 def spike_bench():
-    from multiprocessing import Pool
+    from common import pool as Pool
     ids = __import__("common").replay_ids()
     res = {"killed": collections.defaultdict(list), "survived": collections.defaultdict(list)}
     with Pool(os.cpu_count() or 2) as p:

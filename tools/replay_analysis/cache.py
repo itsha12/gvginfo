@@ -21,7 +21,7 @@ Usage:  python3 cache.py warm [--jobs N]     build prepared data and the held-ou
 In code:  cache.prepared(kind, rid, build)   -> JSON value (build() called only on a miss)
           cache.heldout(kind, rid, ids, fit) -> fitted model (fit(training ids) called only on a miss)"""
 import gzip, hashlib, json, modulefinder, os, pickle, shutil, subprocess, sys, tarfile, time
-from common import REPO
+from common import REPO, runtime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("GVG_CACHE", os.path.expanduser("~/.cache/gvginfo"))
@@ -71,11 +71,14 @@ def _local_deps(entries):
 def layer_keys():
     """For `cache.py info`: the measurement layer's own hash and the files in it."""
     files = _measurement_files()
-    return {"measurement": _hash_files(files), "files": files, "report_layer": sorted(REPORT_LAYER)}
+    return {"measurement": _hash_files(files, with_runtime=False), "files": files, "report_layer": sorted(REPORT_LAYER)}
 
 
-def _hash_files(files):
+def _hash_files(files, with_runtime=True):
+    """A key from the files' names and contents, and (every cache key) the Python and libraries running (`common.runtime`), so an
+    entry built on one Python or one set of libraries is never read by another."""
     h = hashlib.sha1()
+    if with_runtime: h.update(runtime().encode())
     for f in files:
         p = f if os.path.isabs(f) else os.path.join(HERE if f.endswith(".py") else REPO, f)
         h.update(f.encode())
@@ -196,7 +199,7 @@ def _fit_one(args):
 
 
 def warm(jobs=None, kinds=("wp",)):
-    from multiprocessing import Pool
+    from common import pool as Pool
     ids = _ids(); jobs = jobs or os.cpu_count() or 2
     t = time.time()
     import fightstate
@@ -245,7 +248,7 @@ def shard(k, n, jobs=None):
     """The speed-up (Denning's order, step 3): the per-match prepared data (analysis, the deaths rows, event-layer records)
     split across n GitHub machines; this machine builds every n-th match from k. The prepare job then merges the shards'
     cache files and finds everything built."""
-    from multiprocessing import Pool
+    from common import pool as Pool
     allr = sorted(__import__("common").replay_ids())
     mine = [r for i, r in enumerate(allr) if i % n == k]
     t = time.time(); bad = 0
@@ -259,7 +262,7 @@ def shard_tables(k, jobs=None):
     """The speed-up's third round: the fight-state predictions for one group of trained matches (k = 0 to
     fightstate.FOLDS - 1) and those matches' win-model tables, which read them; k = "extra" builds the
     predictions for the stored replays outside the training set. prepare then finds them built."""
-    from multiprocessing import Pool
+    from common import pool as Pool
     import fightstate
     ids = _ids(); t = time.time()
     if k == "extra":
@@ -327,6 +330,7 @@ def sync(direction):
 
 
 def info():
+    print(f"runtime (in every key): {runtime()}")
     for kind in PREPARED_FROM:
         d = os.path.join(ROOT, "prepared", kind, code_key(kind))
         n = len(os.listdir(d)) if os.path.isdir(d) else 0

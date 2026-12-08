@@ -44,6 +44,8 @@ In code: WPModel.load_or_fit(); wp.explain(row) -> (win chance, [(term, points),
 import collections, itertools, json, math, os, subprocess, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
+if __import__("os").environ.get("GVG_SHOW_WARNINGS"):          # shown for a check run (the 3.14 trial): deprecations and future changes
+    warnings.filterwarnings("default", category=DeprecationWarning); warnings.filterwarnings("default", category=FutureWarning)
 from common import REPO
 from features import VARIABLES, CANDIDATES, PRICE_CANDIDATES, DESCRIPTIONS, SMOOTHED
 

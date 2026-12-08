@@ -216,7 +216,7 @@ def _one(rid):
 def _rows(jobs=2):
     import multiprocessing
     ids = sorted(common.replay_ids())
-    with multiprocessing.Pool(jobs) as pool: res = pool.map(_one, ids, chunksize=8)
+    with common.pool(jobs) as pool: res = pool.map(_one, ids, chunksize=8)
     bad = [(rid, e) for rid, r, e in res if e]
     if bad: raise RuntimeError(f"casting: {len(bad)} of {len(ids)} matches could not be read (R-460): {bad[:3]}")
     return {rid: r for rid, r, _ in res}
@@ -302,7 +302,7 @@ def cover(jobs=2):
     """The checks of the record (R-460): do gvg.report's casts and ours cover the same casts, is a block 36 in every row, and how the cancelled casts read."""
     import multiprocessing
     ids = sorted(common.replay_ids())
-    with multiprocessing.Pool(jobs) as pool: res = pool.map(_check, ids, chunksize=8)
+    with common.pool(jobs) as pool: res = pool.map(_check, ids, chunksize=8)
     t = collections.Counter()
     for c in res: t.update(c)
     print(f"{len(ids)} counted matches, {t['monks']} backline monk-games.")

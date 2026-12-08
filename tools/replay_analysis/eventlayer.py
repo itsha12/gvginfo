@@ -543,8 +543,8 @@ def _warm_one(rid):
 
 def warm(ids):
     """Build every match's records side by side (all cores); cached afterwards."""
-    import multiprocessing as mp
-    with mp.Pool(max(1, mp.cpu_count())) as p:
+    import multiprocessing as mp, common
+    with common.pool(max(1, mp.cpu_count())) as p:
         for _ in p.imap_unordered(_warm_one, ids): pass
 
 

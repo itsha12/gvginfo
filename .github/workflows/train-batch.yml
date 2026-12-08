@@ -78,6 +78,7 @@ concurrency:
 
 env:
   PYTHONDONTWRITEBYTECODE: "1"
+  GVG_SHOW_WARNINGS: "1"      # the 3.14 switch's one trial: DeprecationWarning and FutureWarning shown (model.py, nodes.py, fightstate.py, learning.py); taken out after it
 
 jobs:
   fetch:
@@ -91,7 +92,7 @@ jobs:
           node-version: 22
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries (same versions as the chat workspace)
@@ -160,7 +161,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -194,7 +195,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -252,7 +253,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -314,7 +315,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -357,7 +358,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -413,7 +414,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -472,7 +473,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -592,7 +593,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -642,7 +643,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -689,7 +690,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries (same versions as the chat workspace)
@@ -779,7 +780,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -827,7 +828,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
@@ -879,7 +880,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries

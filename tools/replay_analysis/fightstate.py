@@ -14,6 +14,8 @@ In code: build(ids); expected(rid, t) -> {tag: expected deaths} or None; diff(ri
 import json, os, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
+if __import__("os").environ.get("GVG_SHOW_WARNINGS"):          # shown for a check run (the 3.14 trial): deprecations and future changes
+    warnings.filterwarnings("default", category=DeprecationWarning); warnings.filterwarnings("default", category=FutureWarning)
 
 FOLDS = 6
 

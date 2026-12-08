@@ -652,7 +652,7 @@ if __name__ == "__main__":
     if a and a[0] == "cover":
         import multiprocessing, common
         ids = common.replay_ids()
-        with multiprocessing.Pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool: res = pool.map(_check, ids, chunksize=8)
+        with common.pool(int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2) as pool: res = pool.map(_check, ids, chunksize=8)
         bad = [r for r in res if "error" in r]; ok = [r for r in res if r.get("ok")]
         print(f"{len(ids)} counted matches: {len(ok)} with gvg.report's energy, {len(res) - len(ok) - len(bad)} without (blank, R-672), {len(bad)} that could not be read")
         rows = [x for r in ok for x in r["rows"]]
