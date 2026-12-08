@@ -404,7 +404,7 @@ def _move_band(s): return next((b for lim, b in MOVE_BANDS if s < lim), MOVE_BAN
 
 
 def monk_move(M, deaths=None, C=None):
-    """Head 4. Every death of a backline monk (R-698) before the match's end: the group that was with him (the main group a second before, less him,
+    """Head 4. Every death of a backline monk (R-698) before the match's end: the group that was with him (the main team of R-335 a second before, less him,
     each second only those of it alive and not dead since), where it stood a second before, the move home (`home_move`) with where it arrived and
     the band, own deaths between his death and the move, the base res clock at the death, a ready res within 1,250 of the body (in reach, out of
     reach, none), up again inside 60 s and how, the other team's main group at +15 and +30 s, "monk back fast", and the direct results C28 read at
@@ -429,7 +429,7 @@ def monk_move(M, deaths=None, C=None):
 
     def main_place(tm, u):
         if u < 0 or u > T: return None
-        g = [a for a in M.MAIN[tm][u] if AL[a][u]]
+        g = list(M.main_alive(tm, u))                                     # the main team of R-335, its living players (item 14c; was the largest group)
         return M.where(g, u, tm)
 
     def kit_results(tm, t0):
@@ -459,7 +459,7 @@ def monk_move(M, deaths=None, C=None):
             if b == a or not st.alive(b, td) or not features._res_ready(M.sb, b, td): continue
             pb = M.P[b][min(ti, T)]
             ready.append({"role": m.roles[b], "dist": None if (pb is None or body is None) else round(X["d"](pb, body))})
-        g0 = [b for b in (M.MAIN[tm][ti - 1] if 0 < ti <= T + 1 else ()) if b != a and AL[b][max(ti - 1, 0)]]
+        g0 = [b for b in (M.main_alive(tm, ti - 1) if 0 < ti <= T + 1 else ()) if b != a]      # the main team of R-335 a second before, living (item 14c; was the largest group)
         p0 = M.where(g0, ti - 1, tm) if g0 and ti - 1 <= T else "nobody"
         own_o = sum(1 for b in st.players[tm] if b != a and st.alive(b, td))
         foe_m = [b for b in st.players[3 - tm] if bm[b]]
@@ -585,8 +585,8 @@ def _move_kind(p): return "retreat" if p in MOVE_FAR else "short step" if p in M
 
 
 def home_moves(M, C=None):
-    """Head 6a. Every move home of each team's main group (c31_lv.py): a second v at which the place of its living main group (Moments.where of
-    Moments.MAIN, read every second to the match's end) begins MOVE_HOLD_S seconds running in its footmen, own base or own pit, having stood in the
+    """Head 6a. Every move home of each team's main group (c31_lv.py): a second v at which the place of its living main team (Moments.where of
+    Moments.main_alive, R-335, item 14c; read every second to the match's end) begins MOVE_HOLD_S seconds running in its footmen, own base or own pit, having stood in the
     field the MOVE_FIELD_S before. Its kind from the place the second before: a retreat from the stand or beyond, a short step from the own backside or
     own half, else other. C31's pool conditions are flags; the price band is not stored (joined on the second). Direct results at 60 and 180 s."""
     import tested
@@ -596,11 +596,11 @@ def home_moves(M, C=None):
     own_d = {tm: sorted(t for a in st.players[tm] for t in st.death_times.get(a, ()) if 0 <= t < over) for tm in st.teams}
     out = []
     for tm in st.teams:
-        pl = [M.where([a for a in M.MAIN[tm][u] if AL[a][u]], u, tm) for u in range(end + 1)]
+        pl = [M.where(list(M.main_alive(tm, u)), u, tm) for u in range(end + 1)]      # the main team of R-335, its living players (item 14c; was the largest group)
         for v in range(MOVE_FIELD_S, len(pl) - MOVE_HOLD_S):
             if not all(pl[v + k] in MOVE_BACK for k in range(MOVE_HOLD_S)): continue
             if not all(pl[v - k] not in MOVE_BACK and pl[v - k] != "nobody" for k in range(1, MOVE_FIELD_S + 1)): continue
-            g = [a for a in M.MAIN[tm][v] if AL[a][v]]
+            g = list(M.main_alive(tm, v))
             nod = not any(v - MOVE_NO_DEATH_S <= t < v for t in own_d[tm])
             x = {"tm": tm, "team": m.tag[tm], "t": v, "from": pl[v - 1], "kind": _move_kind(pl[v - 1]), "to": pl[v], "group": [m.roles[a] for a in g],
                  "alive": [sum(1 for a in st.players[k] if AL[a][v]) for k in (tm, 3 - tm)],

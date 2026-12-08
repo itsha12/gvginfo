@@ -1184,6 +1184,13 @@ class Moments:
             self._mt[tm] = out; self._lost[tm] = lost
         return self._mt[tm][t - t % SPLIT_STEP]
 
+    def main_alive(self, tm, t):
+        """The living players of the main team of R-335 (`main_team`) at second t: what the facts read as a team's main group, in place of the largest
+        group (`MAIN`), which is another group in about 7% of team-seconds (item 14c; c42b: Men v HC 9:29 put HC's dead 8 Monk "with" four players
+        9,000 away). `main_team` keeps its dead (R-392); this set does not, as `MAIN` did not."""
+        u = min(max(int(t), 0), self.T)
+        return frozenset(a for a in self.main_team(tm, u) if self.AL[a][u])
+
     def main_lost(self, tm, t):
         """How many of the main team's players are dead at second t, having died as main team (R-392)."""
         self.main_team(tm, t)

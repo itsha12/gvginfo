@@ -290,6 +290,18 @@ index pointing here. Read the section for a reading before changing it, and keep
   2026-11-17 is built there (`HOME_GUIDE`): a split is almost never in its own base, and a small group at home with
   its main team elsewhere is most likely a defence. It is a guide, not a ruling, and not to be applied strictly: it
   gives way to his marks, to an even divide (R-335) and to a held base (R-506), and it is never cited as a ruling.
+- Item 14c (branch `r5-main-team`, 7 December): `Moments.main_alive(tm, t)` (the main team's living players) is read
+  in place of the largest group (`Moments.MAIN`) by `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`
+  (with the other side's place at +15 and +30 s), `facts3.home_moves` and reading 3 (`tested.res_facts`), one commit
+  each. The legs (`away`, `_purpose`) were moved and reverted (fc2ba66a, then its revert): they wait on item 9. No
+  grouping changed; `MAIN` is still built, and read only by the legs. On the
+  development set: 323 Classic pass at every step; the facts readers move no play; the legs move 61 plays (pushes on a
+  flagger, through "going back"), and the flag lead (which reads "going back"). Hand checks, ten a reader, in the
+  notes folder (`r5-14c.md`): the swap is right where the largest group was a split far away, wrong where the main team
+  is a pair with the flag while the fight is elsewhere, where it chains a player 1,400 to 1,600 away (`main_team` makes
+  its own chain at FIGHT_LINK every 2 s, item 9's to cure), and where its label jumps from one group to another (read
+  as a move home). The numbers play's job pairs the two main teams wherever they stand; level seconds, which keep only
+  seconds where one fight holds both main teams, came out right.
 
 ### 12. A player counts in one fight only; numbers flickers
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one
