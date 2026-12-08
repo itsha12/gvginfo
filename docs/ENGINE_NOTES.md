@@ -2080,3 +2080,160 @@ index pointing here. Read the section for a reading before changing it, and keep
   their strips against net kills 90 s on, "reads backwards" to "fails"), downstream of the split plays that came and went.
   `main_fight_cases.json` and `split_cases.json` differ beyond the sixth digit only. The price used is the stand-in's (R-904); the win
   model's held-out test: 83% right, log loss 0.3813 against 0.494 from the strength gap alone.
+
+### 50. The kill to make as a measured rate: the record (round 5, item 11; R-1084, R-1086, R-1088, R-1089; `killrate.py`, branch `r5-ratio`)
+- What it is. A stored record only (`moments.R5_RECORDS["kill_terms"]`, stored as `kill_terms` beside round 4's records); no play, job, call or
+  result reads it (R-496). The reading's own module is `killrate.py`. For every second to `Moments.over`, every fight holding both teams
+  (`situation.groups_at`), each side: bodies, attackers (`attackers_n`), damage, monks and hybrids in halves, its lower backline monk's band,
+  who is away and why, its cause class and the other side's, the player difference for its own kill, the terms and R-1083's label as ruled.
+  Each fight-second also carries `traded`, `main` and `sound`. Stored as exact stretches (no flicker rule): a run of seconds with the same players
+  and every field the same.
+- Built on Builder C2's definitions (r5-C2, the co-ordinator's answer 1), not redefined: bodies leave out any player `away_at` calls running; the
+  Ritualist is told by T2b's rule (`rit_class`); a weapon character for R-1064 is `common.weapon_character` or a spear Ritualist; the terms read
+  their monks as backline monks and healing Ritualists plus half the hybrids (his words, R-1074), with the hybrids kept beside so R-1088's
+  small-fight reading can be made; C2's bins; C2's sound rule and main fight; the cause over both sides named as C2 named it, counted in players.
+- The main fight is read from who is away (Fable Analysis 27, digest 2, section 2: the "one group" test is not needed for the main team at
+  eight on eight): `main` is the group holding most of each team's main team (its living players `away_at` does not name), the same group
+  for both; `sound` is the main fight with nobody on a split or answering one. C2's own rule is kept as `c2_sound`. On the development set:
+  76,775 main fight-seconds; 33,969 sound against 20,768 by C2's rule. Small-fight rows wait for item 9's groups.
+- The state of a side (digest 2): the same players on both sides with the same attackers. `state_t0` is its first second; the terms carry the
+  seconds into it (10 or under, 11 to 20, 21 to 40, over 40, digest 2's bands) and both sides' lower monk bands at its start; the bands at
+  its end are stored beside and are never a term, since a term read at a second cannot know the state's end.
+- Kills ahead so far (Fable Analysis 27, digest 3, point 1): each side's `kills_ahead`, its team's kills less its deaths, both read from the
+  deaths before the second (never that second's), with `kills_ahead_band` (behind or level, 1 to 3 up, 4 or more up). A field and a cut of
+  every table, never a term of the lookup.
+- The name (R-1090): once the table exists, a side's name is read from the edge of its held-out cell: "expected" where the edge's 90% range
+  lies above nought, "even: kills both ways" where it holds nought, "not expected" where it lies below; `label_ruled` stays beside only to count
+  where the two disagree (one says "expected" and the other not). On the development set: five on three at eight on eight reads even from the
+  edge and expected by `label_ruled` on every second.
+- Dealers on a backline monk (item 14a's fields, digest 2, section 6): `kill_terms.on_monks`, for each backline monk each second, the enemy
+  dealers on him by attacks and damage (attack starts and damage rows) and by any act (also cast starts and skills landed): a living dealer
+  is on the living enemy player his last such act was aimed at, for 3 s; lengths not cut. Stored as runs by the monk, not in the fight's
+  stretches (inside them a match's record was 1.95 MB; beside them the runs are about 10 kB).
+- The table (made from the checkpoint's run, never in a chat): each cell stores our kills a minute, theirs on us in the same seconds and
+  the edge, each with its range by drawing whole matches again. Fall-back: the cause; then every band; then the seconds into the state;
+  then the difference; then the size. With nine terms the full cells are thin (on the development set most seconds read at "no band").
+- The size of the fight is a term (R-1089): the larger side's bodies, four or fewer, five or six, seven or eight.
+- Kills: a death at second t is credited to the other side of the fight the dead player was in at t - 1.
+- The rates (each side's usual kills a minute on its terms, the other side's, the edge) are not in the record: they need the table over the
+  counted matches, read for a match from the folds that do not hold it (`cache.fold_of`). The fall-back for a cell under 30 matches: drop the
+  cause, then the band, then the difference, then the size. No `label_rate` until he rules (R-1089).
+- Stand-in: R-1083's "low on energy" has no figure; the lowest band (12 or under) stands in (`LOW_BANDS`) until he gives one.
+- Known: `situation.away_at` marks a team's players "other" when its main team is a split group (Crew v hook 7:24: Crew's main team is the five
+  on the split, the three at the stand are "other"); the cause then reads "other". Not classed here (round 4's reading).
+- Checked (7 December, development set, 82 matches): the record off against on, 0 errors either way; `review.py score` with main's key, 323
+  Classic rows pass, the score the same line for line; `compare.py`, 6,935 plays the same, none changed, gone or new; every stored key the same
+  but `kill_terms`. The record: 1,463 kills credited, 256,032 side-seconds, about 0.53 MB a match as written (first form); a side's band not read on 11% of
+  side-seconds (a monk with no sample in the 15 s window); 1,400 side-seconds hold a Ritualist that T2b's rule tells no kind of. On the dev set
+  his examples read as C2's on the counted pool (five on three a player up 0.67 a minute against C2's 0.69; two damage on one monk three on two
+  0.37 against 0.32): a check that the record carries C2's cuts, not a result.
+- Checked again (7 December, after the state, bands, main and dealers): development set 0 errors; `review.py score` with main's key, 323
+  Classic rows pass, the same line for line; `compare.py`, 6,935 plays the same; every stored key the same but `kill_terms`; the record
+  about 0.78 MB a match as written (0.84 MB with kills ahead so far, checked the same way).
+- Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
+  taken up again where it stopped.
+
+### 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`, branch `r5-decisions`)
+- What it is. A stored record only (`moments.R5_RECORDS["decisions"]`, stored as `decisions` beside `kill_terms`); no play, job, call or result reads it
+  (R-496). The reading's own module is `decisions.py`, built on item 11's branch (`r5-ratio` 573a47b3). His words: "we just need to make sure the decisions
+  that create these situations (flags, splits, etc.) are shown"; so the unit is the decision, not the moment.
+- The kinds, each with its window (Fable Analysis 27's four answers, digest of the second batch, section 5):
+  - flag run: set-off (R-546; the pickup where none is read, `set_off_read`) to the last serious carrier back with his main team for R-350's 12 s, or dead;
+    a runner who sets off again first ends it there. The run again after our cap is this record with both clocks (`our_cap_before`, `wait_from_our_cap_s`).
+    The flag held in hand at the stand by the stand's holder is a field on it (`held_at_stand`: carrier, his kind, seconds), not a kind.
+  - double run (R-1078): the second runner's set-off to both back; `late` when he set off after the cap; told by the life's form or a set-off before our cap.
+  - after our cap: one decision a cap, with no class cut by a label (Fable Analysis 27, digest 3, section 4): from the cap to what ended the wait (our
+    set-off, the lead gone once it was ahead, a boost, a death on its side, our next cap, the match over); the wait to our set-off in seconds (negative for a
+    double run); `held_s`, the seconds in it meeting C1b of brief-r5-counts, kept as seconds; R-1014 at the cap (`could_not`, with why); each team's away at
+    the cap by why (R-557: a wait with the other team already down stays in, its cause beside). Readings choose their lengths and show the spread.
+  - flag on the ground: our flag lying after our cap, ahead, nobody of ours going for it; where it lies (`place_at` and position) and who dropped it, how.
+  - split and answer to a split: as round 4's split records give them (`Moments.attempts`, its `left`: on the old groups); the answer in halves (nobody, a monk,
+    a damage dealer, more). Where both teams have players out, the other team's splits are named with item 10's three tells (`both_out`) and nothing is called.
+  - flag in a fight (R-1085): a carrier whose flag is "carried" in a group holding enemy players, to the cap, the hand-off, the drop or his leaving. Branches
+    carried in, handed off, dropped (no fault, a trade each); the flag's fate after; seconds his team's terms read with him counted and without
+    (`carrier_counted_label_s`, `carrier_out_s`).
+- Every decision: `kills_ahead` at its start (their deaths less ours before it; behind or level, 1 to 3 up, 4 or more up: digest 3, section 1); `numbers`
+  and `before` (the 30 s before) from who is away in the stored state, final, with a runner away only once he has left his team (r5-runs' item 4: from the
+  first second of his errand at which he stands more than `common.FIGHT_RANGE`, 1,300, from every living team mate not on an errand, to the errand's end):
+  seconds at each body difference at the main teams,
+  seconds a body down and up, every death with its side, whether at the main team, the difference then and the seconds into that difference (`s_into`,
+  `s_into_cut` where it began before the window), the first death (its side, when, the seconds a body down and up before it) and the deaths each way
+  after it (an end rule that stops on a death biases what follows); `fights` and `fights_before`, item 11's terms by fight (main fight, a fight with its players, another),
+  each side's seconds by label and by terms cell and its kills, marked on the old groups; `elsewhere` (the tally, its parts and gaining, R-1081, at start
+  and end; NPCs taken and lost; boosts and caps); `band` (each side's lower backline monk in its main team at start and end, read as item 11 reads it, `killrate._band`); `could_run` (R-1014 at the start; at the cap
+  for "after our cap"); `prev`; `overlaps` (every other decision of the team whose window meets it: each carries its whole window, nothing shared out);
+  `no_kill` (the job-stretch records over the window; the link only, no cut-off for "well above").
+- The usual kills on those terms are not in the record: they need item 11's table over the counted matches, read by folds. The terms seconds are stored
+  so that pass can price them.
+- R-1014 is an engine function here (`decisions.could_run`), read with no hindsight: the runner is the player who has carried most so far; the pace is the
+  team's captured runs so far (his own first), over the walk from where he set off to the spawn and on to the stand; the time test reads the walk from where
+  the player stands now. With no captured run yet the time test is "not read", said.
+- Each terms cell of item 11 is stored once a match (`cells`); a fight's `terms_s` keys are its indices.
+- `bodies`, one block a match beside `decisions` and `cells`, for the flag-run page to read from a trial (r5-runs' field list, the co-ordinator's choice
+  (a)): whole seconds 0 to `over`, windows [t0, t1) by stored name: `team`, `kind` (backline monk first, then weapon character, then other), `dead`,
+  `deaths`, `split_s` (any player of either team on a split or answering one), `no_state_s`, `errands` ([start, the second he left his team by item 4 or
+  null, end]), `band` (each team's main-team monk band a character a second: 0 to 3 his bands, "-" not read, "x" none in the main team) and `damage`
+  (damage taken each second by the team's players not away by item 4, from gvg.report's damage events). About 16 KB a match. Each "after our cap" also
+  stores `held_t0`, the first second of its wait that meets C1b.
+- Decided by Claude (for him to overrule): "the lead gone" ends a wait only once the team was ahead in it. The fight classes (main fight, with its players, another). "Gaining" as the
+  team whose next run (its flag part plus the following runner's) is further along while it is not ahead.
+- Checked (7 December, development set, 82 matches, rebased on `r5-ratio` e239a50a, against that commit's own run): 0 errors; `compare.py`, 6,935 plays
+  the same, none changed, gone or new; every stored key the same but `decisions`; `review.py score` with main's key, 323 Classic rows pass, the score the
+  same line for line. About 0.65 MB a match as written (Men v HC).
+- What the development set holds: 5,571 decisions. Flag runs 1,273 (set-off read on 888; 855 after our cap; 230 with the flag held at the stand); double
+  runs 307; after our cap 1,017 (ended by our set-off 665, the lead gone 181, a death on its side 117, a boost 43, the match over 11; the wait to our
+  set-off: before the cap 231, under 10 s 241, 10 to 45 s 239, 45 s or more 227, no set-off 79, middle 9.7 s; 195 hold C1b seconds, 53 of them 40 s or
+  more, in 32 matches; R-1014 fails at the cap 4); flag on the ground 272; splits 498 (237 with the other team's split overlapping); answers 498 (28 with
+  no start); flag in a fight 1,706 (carried in 1,311, dropped 340, handed off 55). Kills ahead at the start: behind or level 3,845, 1 to 3 up 1,181, 4 or
+  more up 545.
+- Not read: their lower monk's band at the start on about a quarter of decisions (a monk with no pool sample, or a match with no energy); R-1014's time test
+  on 2% (no captured run yet).
+- Read against his commentary (the three games' first ten minutes): every one of his calls of a decision kind is held by a decision of that kind and team
+  but two, both round 4's split records (items 9 and 10): Crew v hook 0:15, Crew's answer to hook's opening split starts only at 0:54, its first
+  "defending" second; Men v HC 7:25, no Men split is stored there.
+- Known gaps (Fable Analysis 27, digest of batch 4, 1; none stops the trial, since nothing reads the record):
+  1. A sit that goes on past the team's own boost has no window after the boost (hdm v Men: Men's sit runs to 9:19, the window ends at 5:54 on the
+     boost). The wait to the set-off (311 s there) is stored, so it can be read; a later round gives it a window.
+  2. A double run and its flag run are two decisions with one window and the same figures: any count must take one of them.
+  3. Their lower monk's band is not read at the start on about a quarter of decisions.
+  4. Splits and answers rest on round 4's split records and today's groups (items 9 and 10).
+  5. Some "after our cap" entries of the hand-in printed "team 2 (team 2)". Checked at the join (r5-checkpoint): the record stores the team on every
+     decision as `tm` and the match's tags in `bodies.tags`; the hand-in script (`r5-12/step3/handin.py`) took the tag from the first player's name,
+     and a wait with no set-off has no players. The script's fault only; the record is left as it is.
+- The checkpoint's count (R-913) reads this record: `tools/golden/coverage.py`, "The decisions count", seconds each team spends in each kind (and
+  "after our cap" by what ended the wait, "flag in a fight" by branch) and in none; an answer with nobody sent adds no seconds.
+- Checked on `engine-round-5` (7 December, r5-checkpoint; items 11, 12 and 15 joined, development set, 82 matches): 0 errors; `review.py score`
+  with main's key, 323 Classic rows pass and the score is the same line for line as main's engine (r5-11b's run with the records off, whose engine
+  differs from main's only by `statemoments.NOT_READY`); `compare.py` against it, 6,935 plays the same, none changed, gone or new; every stored
+  record of every match and every moment the same but `kill_terms` and `decisions` (both in all 82). The count on it: team-seconds in flag runs
+  62.4%, splits 34.6%, answers 27.4%, double runs 16.8%, flag in a fight 13.4%, after our cap 11.8%, flag on the ground 11.0%; in no decision
+  14.4% of team-seconds, 6.1% of match seconds for both teams.
+- The checkpoint's machines (r5-checkpoint, 8 December). Round 5's plays file (3.3 GB, 373 MB packed; the two records are about a third of every
+  match's record) took 17.2 GB at its peak when loaded whole, on 15 GB machines: trial 47943394489's gates machine was shut down (exit code 143),
+  and trial 47953810332's pressure join stopped answering after 45 minutes. `tools/golden/lean.py` loads the file for the gates and the pressure
+  report with only the six parts of the record they read (`end_play`, `flag_hands`, `attempts`, `pressure`, `deaths`, `execution`; found by
+  tracking every read of every gate on the development set), and a gate that asks for another part stops by name (R-460). Peak 8.5 GB; on the
+  development set the score, the known truths and the digest are the same line for line, and on the full file the pressure report's tasks are
+  the same (1,007 matches, same hash).
+- A cache that passed from one match to the next (R-494, found by the digest of trial 47953810332). `tested.py`'s `monk_energy` (the tested call's
+  monk energy) and `_snare` kept their caches in a default dict keyed by `(id(m), player)` and never cleared them. In a worker that reads several
+  matches, a new match can take the memory, and so the id, of one already freed, and was then given the old match's casts: which matches share a
+  worker changes from run to run, so the plays did too. Round 4's trial and trial 47943394489 read 8ba7170e's numbers play `8ba7170e-numbers-1-92-4`
+  alike (its monk's energy read at 92 s, 50); trial 47953810332, on the same engine and the same replay, read it at 90 s, 47. Fixed at the root:
+  both keyed by the match's own id (`m.o["meta"]["id"]`, as `movepower.py` already did). The same fault, inside one match, in `moments.py`'s
+  split answer: each defender's last second on a split was kept on the match object keyed by `id(g)`, and a later split's group could take a freed
+  group's id; it is now a local of that split's reading.
+- The audit of every cache in `tools/replay_analysis/` that outlives one call. Keyed by the match's own id or by nothing a match changes, and safe:
+  `facts.resign_mark`, `facts._bk_rec`, `tested._slots`, `movepower._PP` and `_SB`, `model._TABLES`, `nodes._ROWS`, `fightstate._C`,
+  `strength._CACHE`, `lineup._C`, `context._W`, `facts._BK`, `integrity._USABLE`, `forensics._AFTER` (by skill name), `execution`'s `_WORTH`,
+  `_TAGS`, `_USUAL`, `_AREA`, `_CHECK`, `_LISTS`, `_WHEN`, `_FIGURES` (data files), `cache._KEYS` and `_FOLD`, the `lru_cache`s of `movepower` and
+  `pressure`, and the caches held on the match object (`situation._cache`, `Scoreboard._cache`, `Moments._bu`, whose run records `run_starts`
+  keeps for the match's life). The other `id()` uses compare objects that live through the one call that makes them (`cases.py` 1898, 4656,
+  5472, 5481; `execution.py` 172, 3965; `eventlayer.py` 303 to 319; `jobs.py` 703; `moments.py` 733 to 744 and 2045). Checked on GitHub
+  (development check, runs 47967383610 against 861c3bc8 and 47967400634 against itself): 0 errors, 323 Classic rows pass, 6,935 plays the same
+  in both (the fault did not strike on the development set in either run).
+- The trial at the fix (run 47969441591, d5bd342d, trial = yes; `trial-output` ff9b30f6): every job passed, the pressure join included.
+  Gates: 323 Classic rows pass, 15 approved truths hold, and the digest finds no difference from round 4's in any of the 1,010 matches (plays,
+  moments, execution records and measures, the valued measures). 8ba7170e's numbers play reads as round 4 and run 47943394489 had it, so the
+  one spoiled run was 47953810332, and round 4's stored digest needs no making again. The report files that differ from the branch's (made
+  5 December, before rounds 2 to 4) give the same figures as run 47943394489, made before the fix.

@@ -25,6 +25,14 @@ price's parts (job 1, kept with the series) and filed under the plays that conce
 parts and the calibration the series was written under (`--calibration`, by default data/model/calibration.json). With a series without parts the
 count and the first ledger are still written (--json, --md), and then it stops by name, saying the ledger by cause was not run (R-460).
 
+The decisions count (R-913 at round 5's checkpoint; the grid's count read on item 12's record): from each match's `decisions` record
+(`flag_cost[rid]["decisions"]["decisions"]`, `decisions.py`, stored behind `moments.R5_RECORDS["decisions"]`), the seconds each team spends in each
+kind of decision (the union of its decisions' windows, t0 to t1, inside the match), the same for the branches of "after our cap" (what ended the
+wait) and of "flag in a fight" (carried in, handed off, dropped), and the seconds in none: a team's seconds no decision of its covers, and the
+seconds no decision of either team covers. An answer to a split with nobody sent has no window of its own (`window` False): it is counted as a
+decision and adds no seconds. A match whose record holds no `decisions` is said by number; a run with the record in no match says the count was
+not run, by name, at the top of its section (R-460). Read on the old groups wherever the record reads groups (item 9 rebuilds them).
+
 What the first ledger is not: it does not say a moment's movement was caused by the moment, nor read faults (R-947's check does); a play's window is
 the play's own t0 to t1, and a step inside two windows is not shared out. A record whose shape this script does not know stops it (R-460), and so does
 a list of records under `flag_cost[rid]` named in neither EXEC_LISTS nor NOT_EXEC: a new list is placed in one of the two before the count runs (J7,
@@ -40,7 +48,9 @@ NOT_EXEC = {"deaths", "plays", "execution", "runs", "duty", "even", "casting", "
             "tested_after_cap", "tested_unplaced",                                                          # the tested calls (tested.add, ENGINE_NOTES 46): facts, read by nothing (R-496)
             "energy_pool", "resign", "easy_target_seconds", "attempts_by_team", "level_seconds", "level_windows", "flag_run_dp", "h1_spot",
             "stand_losses", "base_res_in_their_base", "build_kind",                                         # round 2's facts (energy.pool_record, facts.add; ENGINE_NOTES 47)
-            "facts3"}                                                                                       # round 3's facts (facts3.add; ENGINE_NOTES 48)
+            "facts3",                                                                                        # round 3's facts (facts3.add; ENGINE_NOTES 48)
+            "state", "job_stretch", "state_moments", "flag_holds", "flag_chain",                              # round 4's state, job stretches, state moments and flag chains (moments.round4, ENGINE_NOTES 49): stored, read by no play (R-496)
+            "kill_terms", "decisions"}                                                                      # round 5's stored records (killrate.py, decisions.py; ENGINE_NOTES 50, 51): read by the decisions count, not execution entries
 TIME_KEYS = ("t", "t0", "s", "at")
 LINK = "https://gvg.report/report/{}#map"
 ITEM_S = 30                                           # the longest "not explained" item: a stretch inside no window is cut into pieces this long
@@ -91,6 +101,8 @@ def run(plays_path, series_path, top=15):
     with_exec = collections.Counter(); with_their = collections.Counter(); n_plays = collections.Counter(); found_lists = collections.Counter()
     ledger = collections.Counter(); by_kind = collections.Counter(); by_pair = collections.Counter(); steps_n = collections.Counter()
     stretches = []
+    dc = {"kind": collections.defaultdict(float), "branch": collections.defaultdict(float), "n": collections.Counter(), "nb": collections.Counter(),
+          "none_team": 0.0, "none_both": 0.0, "team_secs": 0.0, "match_secs": 0.0, "matches": 0, "no_record": 0, "no_window": 0}
 
     for rid in sorted(D["matches"]):
         P = [p for p in plays.get(rid, []) if isinstance(p.get("t0"), (int, float)) and isinstance(p.get("t1"), (int, float))]
@@ -118,6 +130,7 @@ def run(plays_path, series_path, top=15):
             for kind in {p["play"] for p in mine}:
                 kind_secs[kind] += union([(p["t0"], p["t1"]) for p in mine if p["play"] == kind], 0, L)
         none_both += L - union([(p["t0"], p["t1"]) for p in P], 0, L)
+        _decisions_count(dc, ((D.get("flag_cost") or {}).get(rid) or {}).get("decisions"), L, rid)
         # execution entries other than a death inside each play's window
         X = (D.get("flag_cost") or {}).get(rid) or {}
         ents = []
@@ -170,8 +183,71 @@ def run(plays_path, series_path, top=15):
                       "more_than_one_by_kinds": {k: round(v, 1) for k, v in by_pair.most_common(20)},
                       "not_explained": [{"rid": s["rid"], "from": mmss(s["t0"]), "to": mmss(s["t1"]), "moved": round(s["moved"], 1),
                                          "net": f"{s['team']} {s['net']:+.1f}", "teams": s["teams"], "link": LINK.format(s["rid"])} for s in stretches[:top]]},
+           "decisions": _decisions_out(dc),
            "said": dict(said)}
     return out
+
+
+BRANCH_OF = {"after our cap": "ended_by", "flag in a fight": "branch"}      # the kinds whose branches are counted apart, and the field that names them
+
+
+def _decisions_count(dc, rec, L, rid):
+    """Add one match's decisions (item 12's record) to the count: seconds each team spends in each kind and branch, and in none."""
+    if rec is None: dc["no_record"] += 1; return
+    Ds = rec.get("decisions") if isinstance(rec, dict) else None
+    if not isinstance(Ds, list): raise SystemExit(f"coverage: {rid[:8]} `decisions`: no list of decisions in the record ({sorted(rec)[:8] if isinstance(rec, dict) else type(rec).__name__}): the record's shape is not known here (R-460)")
+    dc["matches"] += 1; dc["match_secs"] += L
+    win = []
+    for d in Ds:
+        if d.get("tm") not in (1, 2) or not isinstance(d.get("t0"), (int, float)) or not isinstance(d.get("t1"), (int, float)) or not d.get("kind"):
+            raise SystemExit(f"coverage: {rid[:8]} `decisions`: a decision with no team, window or kind ({sorted(d)[:12]}) (R-460)")
+        dc["n"][d["kind"]] += 1
+        f = BRANCH_OF.get(d["kind"])
+        if f: dc["nb"][(d["kind"], str(d.get(f)))] += 1
+        if d.get("window") is False: dc["no_window"] += 1; continue
+        win.append(d)
+    for tm in (1, 2):
+        mine = [d for d in win if d["tm"] == tm]
+        dc["team_secs"] += L
+        dc["none_team"] += L - union([(d["t0"], d["t1"]) for d in mine], 0, L)
+        for k in {d["kind"] for d in mine}:
+            dc["kind"][k] += union([(d["t0"], d["t1"]) for d in mine if d["kind"] == k], 0, L)
+        for k, f in BRANCH_OF.items():
+            for b in {str(d.get(f)) for d in mine if d["kind"] == k}:
+                dc["branch"][(k, b)] += union([(d["t0"], d["t1"]) for d in mine if d["kind"] == k and str(d.get(f)) == b], 0, L)
+    dc["none_both"] += L - union([(d["t0"], d["t1"]) for d in win], 0, L)
+
+
+def _decisions_out(dc):
+    if not dc["matches"]:
+        return {"not_run": f"the decisions count was not run: no match of this run stores a `decisions` record ({dc['no_record']} matches read; "
+                           "moments.R5_RECORDS['decisions'] off, or the engine before item 12) (R-460)"}
+    ts = dc["team_secs"] or 1
+    return {"matches": dc["matches"], "matches_with_no_record": dc["no_record"], "match_seconds": round(dc["match_secs"]), "team_seconds": round(dc["team_secs"]),
+            "none_team_seconds": round(dc["none_team"]), "none_both_seconds": round(dc["none_both"]), "answers_with_no_window": dc["no_window"],
+            "by_kind": {k: {"seconds": round(v), "share_of_team_seconds": round(v / ts, 4), "decisions": dc["n"][k]}
+                        for k, v in sorted(dc["kind"].items(), key=lambda z: -z[1])},
+            "kinds_with_no_seconds": {k: n for k, n in dc["n"].items() if k not in dc["kind"]},
+            "by_branch": {f"{k}: {b}": {"seconds": round(v), "share_of_team_seconds": round(v / ts, 4), "decisions": dc["nb"][(k, b)]}
+                          for (k, b), v in sorted(dc["branch"].items(), key=lambda z: (z[0][0], -z[1]))}}
+
+
+def decisions_markdown(c):
+    L = ["## The decisions count: the seconds each team spends in each kind of decision, and in none (R-913; item 12's record)", ""]
+    if "not_run" in c: return L + [f"**Not run.** {c['not_run']}", ""]
+    ts = c["team_seconds"] or 1
+    L += [f"{c['matches']:,} matches with the record ({c['matches_with_no_record']:,} without); {ts:,} team-seconds. A team can be in two decisions at once "
+          "(a run inside the wait after a cap, a split while a flag is out), so the kinds add to more than the whole. Read on the old groups.", "",
+          "| Kind of decision | Team-seconds | Share | Decisions |", "|---|---|---|---|"]
+    for k, v in c["by_kind"].items(): L.append(f"| {k} | {v['seconds']:,} | {100 * v['share_of_team_seconds']:.1f}% | {v['decisions']:,} |")
+    for k, n in c["kinds_with_no_seconds"].items(): L.append(f"| {k} | 0 | 0.0% | {n:,} |")
+    L += ["", "By branch (after our cap: what ended the wait; flag in a fight: what the carrier did):", "",
+          "| Kind, branch | Team-seconds | Share | Decisions |", "|---|---|---|---|"]
+    for k, v in c["by_branch"].items(): L.append(f"| {k} | {v['seconds']:,} | {100 * v['share_of_team_seconds']:.1f}% | {v['decisions']:,} |")
+    L += ["", f"- **In no decision, each team:** {c['none_team_seconds']:,} team-seconds ({100 * c['none_team_seconds'] / ts:.1f}%): seconds in which no decision of that team is read.",
+          f"- **In no decision, both teams:** {c['none_both_seconds']:,} of {c['match_seconds']:,} match seconds ({100 * c['none_both_seconds'] / (c['match_seconds'] or 1):.1f}%).",
+          f"- Answers to a split with nobody sent (no window of their own, no seconds): {c['answers_with_no_window']:,}.", ""]
+    return L
 
 
 def markdown(o):
@@ -186,6 +262,7 @@ def markdown(o):
     L += ["", f"- **In none, each team:** {c['none_team_seconds']:,} team-seconds ({100 * c['none_team_seconds'] / ts:.1f}%): seconds in which no play of that team is read.",
           f"- **In none, both teams:** {c['none_both_seconds']:,} of {c['match_seconds']:,} match seconds ({100 * c['none_both_seconds'] / (c['match_seconds'] or 1):.1f}%): seconds no part of a report speaks of.",
           f"- Execution records read: {', '.join(f'{k} ({n} matches)' for k, n in c['execution_lists_read'].items()) or 'none'}.", "",
+          ] + decisions_markdown(o.get("decisions") or {"not_run": "the decisions count was not run: this output holds none (R-460)"}) + [
           "## The first ledger: where the chance of winning moved (R-958), in win points", "",
           "Each 5 s step's move of the chance, counted once a match, put inside one moment's window, inside more than one, or inside none.", "",
           "| Where | Win points | Share | Steps |", "|---|---|---|---|"]

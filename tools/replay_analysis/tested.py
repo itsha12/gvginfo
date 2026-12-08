@@ -43,7 +43,7 @@ PIT = ("knight", "archer", "bodyguard")
 
 
 def _snare(m, a, _c={}):
-    k = (id(m), a)
+    k = (m.o["meta"]["id"], a)      # the match's own id: id(m) can be a freed match's in the same worker (R-494)
     if k not in _c:
         import buildfeat
         _c[k] = buildfeat.player_flags(m, a).get("snare", 0) > 0
@@ -594,7 +594,7 @@ def monk_energy(M, a, t0, _c={}):
     his own; (shown, R-1044's figure, sample second) or None where there is no such sample."""
     import bisect
     m = M.m; E = m.energy()
-    k = (id(m), a)
+    k = (m.o["meta"]["id"], a)      # the match's own id: id(m) can be a freed match's in the same worker, whose casts it gave (R-494)
     if k not in _c: _c[k] = _own_casts(m, a)
     ct = _c[k]
     i = int((t0 - E.start) // E.step)

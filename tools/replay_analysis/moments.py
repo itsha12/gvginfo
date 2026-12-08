@@ -936,6 +936,7 @@ class Moments:
         sizes = collections.Counter(sum(1 for a in members if on(a, t)) for t in R)
         # the answer
         link, first, arrivals = collections.Counter(), {}, []
+        last = {}                                             # defender -> his last second on this split (once keyed by id(g) on self: a later group could take a freed one's id, R-494)
         ndef = collections.Counter()
         for t in R:
             ms = [a for a in members if on(a, t)]
@@ -944,8 +945,8 @@ class Moments:
             ndef[len(ds)] += 1
             for b in ds:
                 if b not in first: first[b] = t
-                if link[b] == 0 or t - self._last.get((id(g), b), -99) > SPLIT_GAP_S: arrivals.append((t, b))
-                self._last[(id(g), b)] = t; link[b] += SPLIT_STEP
+                if link[b] == 0 or t - last.get(b, -99) > SPLIT_GAP_S: arrivals.append((t, b))
+                last[b] = t; link[b] += SPLIT_STEP
         died_on = {b for a in members for td in st.death_times.get(a, []) if any(s_ - 1 <= td <= e_ + 4 for s_, e_ in span[a])
                    for b in link if self.AL[b][cl(td - 1)] and self.P[a][cl(td - 1)] and d(self.P[b][cl(td - 1)], self.P[a][cl(td - 1)]) < FIGHT_LINK}
         traded = collections.Counter()                    # damage traded with the split: a defender even when he stood off it (a ranger 1v1)
@@ -3678,8 +3679,8 @@ R4_JOINED = {"state": True, "job_stretch": True, "state_moments": True, "flag_ch
 R4_CLOCK_S = 5          # the lead and the boost clocks are kept every 5 s (fa25-parallel.md piece 9)
 R4_LINK_S = 5           # a chain's link carries the state moments within this many seconds of it, by their index in `state_moments` (decided by Claude: one clock step)
 R4_AGENT_KEYS = {"ids", "carrier", "runner", "agent", "agents", "who", "by", "on", "target", "attackers", "by_build", "second", "res_ready_by",
-                 "carriers_out", "at_home", "carrying"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
-R4_AGENT_MAPS = {"away", "hindered"}                         # the fields keyed by agent
+                 "carriers_out", "at_home", "carrying", "rit_other"}      # the fields of pieces 1, 2, 4 and 5 that hold agent numbers
+R4_AGENT_MAPS = {"away", "hindered", "on_monks"}                       # the fields keyed by agent
 
 
 def _r4_name(m, a):
@@ -3800,7 +3801,20 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
                 k["state_moments"] = [i for i, x in enumerate(sm) if abs(x["t"] - k["t"]) <= R4_LINK_S                # the joiner attaches them (fa25-parallel.md piece 8),
                                       or (span is not None and span[0] <= x["t"] <= span[1])]                     # and over the span of a late next flag or a flag held in hand (Fable Analysis 26, mend 6)
         out["flag_chain"] = _r4_names(m, C)
+    if R5_RECORDS["kill_terms"]:                              # round 5, item 11 (R-1084; brief-r5-11): the kill to make as terms, each second each fight both sides; no play reads it
+        import killrate
+        K = killrate.record(M)
+        for x in K: x["kills"] = {tm: [[t_, _r4_name(m, a)] for t_, a in v] for tm, v in x["kills"].items()}
+        out["kill_terms"] = {"stretches": _r4_names(m, K), "on_monks": _r4_names(m, {"on_monks": killrate.on_monks(M)})["on_monks"],
+                             "note": killrate.NOTE}
+    if R5_RECORDS["decisions"]:                               # round 5, item 12 (R-1084; brief-r5-12): each decision read by what it did to the numbers; no play reads it
+        import decisions
+        Dc = decisions.record(M, rid, S, job_stretch=out.get("job_stretch"))
+        out["decisions"] = {"decisions": decisions.named(Dc["decisions"], lambda a: _r4_name(m, a) if a in m.PL else a), "cells": Dc["cells"], "bodies": Dc["bodies"], "note": decisions.NOTE}
     return out
+
+
+R5_RECORDS = {"kill_terms": True, "decisions": True}   # round 5's stored records, each behind its own switch (no play reads any of them, R-496)
 
 
 SERIES_STEP = 10 # the position series keeps the match's position this often (the match report's win chance line; `Moments.position_series`)
