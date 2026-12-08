@@ -27,19 +27,20 @@ Not blocking: one more commentary, a long eight on eight to a Lord push or 28:00
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-08, evening; rulings to R-1095, SO THE NEXT RULING IS R-1096)
-- Main 32aea2ba: round 5 merged (trial 47969441591; Development check 47985213950, 323 Classic, plays the same).
+## State (2026-12-08, night; rulings to R-1095, SO THE NEXT RULING IS R-1096)
+- Main fd624878: Python 3.14 (3b82fdaa, Development check 48141894737) and the plays-file store (trial 48154934632,
+  Development check 48161477371; reports peak 2.2-4.0 GB, was 15) merged. Round 5 merged before (32aea2ba).
 - Fit of record: batch 18 (Train batch 47206431538); no Train batch until the price fit (R-1055); price under review.
 - Fable Analysis 28 (local_360d191d) leads round 6; Fable Analysis 27 handed over (NOTES/fa27-handover.md), keep for questions.
-- Co-ordinator from 8 December evening: BACKUP co-ordinator 1 (local_697282a1, bk3-*; its Fable Analysis 1 is now
-  Fable Analysis 28). BACKUP co-ordinator 2 (local_132540b2, bk4-*) stays spare. Spares fetch main before work.
+- Co-ordinator from 8 December evening: local_697282a1 (was BACKUP co-ordinator 1). Working: export-fix (bk3-ob-5,
+  local_5ffb14e5), review key situation 6 (bk4-ob-1, local_c0246019); Fable Analysis 28 writing round 6 item 1's spec.
+  BACKUP co-ordinator 2 (local_132540b2, bk4-*) stays spare. Spares fetch main before work.
 - Branches kept: r5-f1, r5-f2, r5-f3, r5-joined (the fit's build, off), r5-main-team (round 6 item 2), r5-fights
   (round 6 item 1), py314-switch, claude/opus-unpriced-1338c1, the data branches.
 
 ## Next
-1. Python 3.14: the lean loader (`lean_report.py`, py314-switch) and one trial, then merge (builder local_9138f133).
-   Then the plays-file store (`docs/opus/store-build-plan.md`): interface, four pieces in parallel, two trials, merge.
-   Situation 6's answer (his account of 8 December, in his words) into the review key on main: a Reading builder.
+1. Running: the export fix with the store's leftovers (`docs/opus/store-build-plan.md`; HANDOFF item 3 below); situation
+   6's answer into the review key. Then round 6 item 1 from Fable Analysis 28's spec.
 2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
    strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
