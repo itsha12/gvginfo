@@ -636,6 +636,14 @@ class Moments:
         self._fol = fol
         return fol
 
+    def _healers(self):
+        """The players who are a monk for R-1094's merge: a backline monk (`common.monk_kind`, R-698) or a healing or protection Ritualist, as the kill
+        terms read him (`killrate.rit_kind`, "heal")."""
+        if getattr(self, "_heal_ids", None) is None:
+            import killrate
+            self._heal_ids = frozenset(a for a in self.m.PL if backline_monk(self.m, a) or killrate.rit_kind(self.m, a) == "heal")
+        return self._heal_ids
+
     def _acts_raw(self, t):
         """The groups read from who is fighting whom (round 5, item 9, R-1084; ENGINE_NOTES 12). A fight is players of the two teams acting on each
         other in one place; a player is in one fight at a time, and one walking between two is in neither (R-488).
@@ -653,6 +661,14 @@ class Moments:
              his casting range, CAST_R (a monk behind his line, out of the bubble; Fable Analysis 27, batch 2: not FIGHT_LINK, so a monk 1,581 off at
              his own base, Dz v Crew 13:02, is not in a field fight). A monk healing across from the main fight to a split is further than that
              (NwAy v Men 11:50, review key s1-21).
+          4b. One fight while the monks reach (round 6, item 1, step 1; R-1093, R-1094: two groups of a team are two teams "until they properly
+             merge", merged once "a monk of either group is in casting range of one of the other group's players"): two of these fights are one
+             when, for each team, a monk of that team in one of them stands within casting range (CAST_R) of a player of his team in the other. A monk
+             is a backline monk (`common.monk_kind`, R-698) or a healing or protection Ritualist, as `killrate.rit_kind` reads him (`_healers`). A
+             team with no monk alive in either joins nothing by this: the two stay as the steps above left them. So a Hammer on the other team's
+             backline with his monks in range behind him is in the eight against eight (HC v cope 1:20), and four who have run a monk down past
+             their own monks' reach are a fight of their own (Men v RACK 15:10). `_followed` reads these fights, so its merge (rule 2) is dated by
+             the same test.
           5. Everybody else is in no fight: each team's rest, near one another (FIGHT_LINK), as groups of one team. A player walking between two fights
              an aggro bubble or more from both is in neither (R-488).
         Teleporters join both ends as in `_reach` (R-575)."""
@@ -729,6 +745,19 @@ class Moments:
         for a in live:
             if a in of: gs[of[a]].append(a)
         out = [gs[i] for i in sorted(gs)]
+        mk = self._healers()
+        joined = True
+        while joined:                                        # 4b: one fight while the monks reach (R-1093, R-1094)
+            joined = False
+            for i, A in enumerate(out):
+                for j in range(i + 1, len(out)):
+                    B = out[j]
+                    def reach(tm):                           # a monk of the team in one knot stands within casting range of a player of his team in the other
+                        a_, b_ = [x for x in A if m.team(x) == tm], [x for x in B if m.team(x) == tm]
+                        return any(R(x, y) < CAST_R for xs, ys in ((a_, b_), (b_, a_)) for x in xs if x in mk for y in ys)
+                    if all(reach(tm) for tm in self.st.teams):
+                        out[i] = A + B; del out[j]; joined = True; break
+                if joined: break
         left = [a for a in live if a not in of]
         for tm in self.st.teams:                             # 5: the rest, by team
             xs = [a for a in left if m.team(a) == tm]
