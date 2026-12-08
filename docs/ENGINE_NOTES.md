@@ -2232,3 +2232,8 @@ index pointing here. Read the section for a reading before changing it, and keep
   5472, 5481; `execution.py` 172, 3965; `eventlayer.py` 303 to 319; `jobs.py` 703; `moments.py` 733 to 744 and 2045). Checked on GitHub
   (development check, runs 47967383610 against 861c3bc8 and 47967400634 against itself): 0 errors, 323 Classic rows pass, 6,935 plays the same
   in both (the fault did not strike on the development set in either run).
+- The trial at the fix (run 47969441591, d5bd342d, trial = yes; `trial-output` ff9b30f6): every job passed, the pressure join included.
+  Gates: 323 Classic rows pass, 15 approved truths hold, and the digest finds no difference from round 4's in any of the 1,010 matches (plays,
+  moments, execution records and measures, the valued measures). 8ba7170e's numbers play reads as round 4 and run 47943394489 had it, so the
+  one spoiled run was 47953810332, and round 4's stored digest needs no making again. The report files that differ from the branch's (made
+  5 December, before rounds 2 to 4) give the same figures as run 47943394489, made before the fix.
