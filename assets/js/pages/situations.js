@@ -6,6 +6,8 @@
 // the set's `ticks` (what his choice is expected to gain and to give up, R-1045), with "what if they do the other thing".
 // Set 3 (our own split) has two or three questions a situation and two more lines ("Split", "Their answer"), all as
 // plain lines. A set marked `placeholder: true` is a form waiting for its content: the page says so and saves nothing.
+// A situation with `settled` ({note, said, date}) is answered by his own account instead (set 3's situation 6, R-1095):
+// it is shown with that account and no form, and is not counted among the situations to mark.
 import { esc, readJson, writeJson, canSave, toast } from "../core.js";
 
 const DIR = "data/situations";
@@ -59,8 +61,9 @@ function draw(view, set) {
   const savedFlat = (s) => (two(s) ? flat(saved(s.n)) : saved(s.n));
   const markOf = (s) => ({ ...savedFlat(s), ...(draft[sid]?.[s.n] || {}) });
   const unsaved = () => Object.keys(draft[sid] || {}).length;
-  const done = (s) => { const m = markOf(s); return two(s) ? s.questions.every((_, i) => m[`q${i}`]) : !!m.choice; };
-  const answered = () => set.situations.filter(done).length;
+  const done = (s) => { if (s.settled) return true; const m = markOf(s); return two(s) ? s.questions.every((_, i) => m[`q${i}`]) : !!m.choice; };
+  const toMark = set.situations.filter((s) => !s.settled);
+  const answered = () => toMark.filter(done).length;
   const opt = (s, k) => s.options.find((o) => o.key === k);
   const qopt = (s, i, k) => s.questions[i].options.find((o) => o.key === k);
   const ticks = set.ticks || [];
@@ -96,7 +99,19 @@ function draw(view, set) {
       <label class="sit-f${dep ? " sit-f-on" : ""}">Depends on${dep ? "" : " (if it does)"}<textarea data-k="depends" rows="2" placeholder="what it depends on">${esc(m.depends || "")}</textarea></label>`;
   };
 
+  const nav = (s) => `<div class="sit-nav">${s.n > 1 ? `<a class="btn small ghost" href="#sit-${s.n - 1}" data-go="${s.n - 1}">← Situation ${s.n - 1}</a>` : "<span></span>"}${s.n < set.situations.length ? `<a class="btn small" href="#sit-${s.n + 1}" data-go="${s.n + 1}">Situation ${s.n + 1} →</a>` : ""}</div>`;
+
+  const settledCard = (s) => `<section class="sit" id="sit-${s.n}" data-n="${s.n}">
+      <h3 class="sit-h">Situation ${s.n} <span class="sit-done">answered in his own words</span></h3>
+      <ol class="sit-lines">${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
+      <p class="callout">${esc(s.settled.note)}</p>
+      <blockquote class="sit-said">${esc(s.settled.said)}</blockquote>
+      <p class="muted small">${esc(s.settled.date || "")}. The replay: <a href="${esc(s.replay.url)}" target="_blank" rel="noopener">open it at ${esc(s.replay.at)}</a> (gvg.report, in a new tab).</p>
+      ${nav(s)}
+    </section>`;
+
   const card = (s) => {
+    if (s.settled) return settledCard(s);
     const m = markOf(s);
     const tag = two(s) ? s.questions.map((_, i) => m[`q${i}`] ? `(${m[`q${i}`]})` : "–").join(" ") : `(${m.choice})`;
     return `<section class="sit" id="sit-${s.n}" data-n="${s.n}">
@@ -107,14 +122,14 @@ function draw(view, set) {
       <label class="sit-f">This situation leaves out…<textarea data-k="leaves_out" rows="2" placeholder="anything you would need to know that is not here">${esc(m.leaves_out || "")}</textarea></label>
       ${set.placeholder ? "" : `<div class="sit-replay"><button class="btn" data-show>Show what happened</button>
         <span class="sit-link" hidden>The replay shows what the team did: <a href="${esc(s.replay.url)}" target="_blank" rel="noopener">open it at ${esc(s.replay.at)}</a> (gvg.report, in a new tab).</span></div>`}
-      <div class="sit-nav">${s.n > 1 ? `<a class="btn small ghost" href="#sit-${s.n - 1}" data-go="${s.n - 1}">← Situation ${s.n - 1}</a>` : "<span></span>"}${s.n < set.situations.length ? `<a class="btn small" href="#sit-${s.n + 1}" data-go="${s.n + 1}">Situation ${s.n + 1} →</a>` : ""}</div>
+      ${nav(s)}
     </section>`;
   };
 
   const bar = () => {
     const u = unsaved();
     if (set.placeholder) return `<span><b>Form only: the situations are not in yet, and nothing here is saved.</b></span>`;
-    return `<span><b>${answered()} of ${set.situations.length} answered</b>${u ? `, <b class="sit-unsaved">${u} not saved yet</b>` : ""}</span>
+    return `<span><b>${answered()} of ${toMark.length} answered</b>${toMark.length < set.situations.length ? ` (${set.situations.length - toMark.length} answered in his own words, not to mark)` : ""}${u ? `, <b class="sit-unsaved">${u} not saved yet</b>` : ""}</span>
       <button class="btn primary" data-save${u ? "" : " disabled"}>Save</button>
       ${canSave() ? "" : `<span class="sit-warn">Add your GitHub key in Settings to save.</span>`}`;
   };
@@ -182,7 +197,7 @@ function draw(view, set) {
       const into = { ...(now.sets?.[sid] || {}) };
       const when = new Date().toISOString();
       for (const [n, d] of Object.entries(draft[sid] || {})) {
-        const s = set.situations.find((x) => x.n === +n); if (!s) continue;
+        const s = set.situations.find((x) => x.n === +n); if (!s || s.settled) continue;
         if (two(s)) {
           const m = { ...flat(into[n]), ...d };
           for (const k of TEXTS.concat(s.questions.map((_, i) => `q${i}_text`))) { if (typeof m[k] === "string") m[k] = m[k].trim(); if (!m[k]) delete m[k]; }
