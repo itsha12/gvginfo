@@ -8,19 +8,13 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Nothing waits on him for a ruling. Two things he asked about, answers owed:
-1. **Python 3.14 (he said take 3.14's values; not merged).** Branch py314-switch 71fa7dd2. The trials fail because
-   GitHub's 16 GB runners run out of memory: every report loads the whole plays record (about 17 GB) on 3.13 and 3.14
-   alike. The co-ordinator chose (R-899, his to overrule) the lean loader: each report skips the record parts nobody
-   reads yet (state, kill_terms, decisions), as `tools/golden/lean.py` did for the gates; then one trial, every report
-   identical. Larger runners (money, an account change) held in reserve. He asked (8 December): "Presumably all of the
-   data it drops will be needed at some point as we keep building, no? Do we have any other better solutions?"
-   Answered: yes, round 6 reads them; the lasting fix is a reader that goes one match at a time. The builder
-   (local_9138f133) costs that with the trial result; it goes to him then, and on round 6's list before the first
-   reading of state or decisions if reasonable.
-2. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10); situation 6 is his account of 8 December.
+Nothing waits on him for a ruling.
+1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10); situation 6 is his account of 8 December.
 
-**Answered, kept for reference:** Fable Analysis 28's batch 1 (8 December night: R-1093 two groups are two teams until
+**Answered, kept for reference:** the plays file's memory (8 December night: build the store by match and part,
+moment records included, after 3.14 merges; plan `docs/opus/store-build-plan.md`; the co-ordinator runs it without him,
+hands off builders and itself, and may use every spare, Fable spares switched to Opus if needed, one or two Fable kept).
+Fable Analysis 28's batch 1 (8 December night: R-1093 two groups are two teams until
 they properly merge, with the split's answer; R-1094 the merge; R-1095 keeping eight, One v ohno not zugzwang; situation 6
 into the review key in his words; what a build wants measured, with his corrections; round 6's list `docs/fable/round6-list.md`).
 Batch 6 (8 December: situation 6 a split of four; round 6's list agreed; the grid). Batch 5 (7 December night: round 5 merged; R-1091, R-1092; set 3 kept; he commentates
@@ -43,8 +37,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   (round 6 item 1), py314-switch, claude/opus-unpriced-1338c1, the data branches.
 
 ## Next
-1. The report jobs' memory (Open 1), then one trial and the merge; the one-match reader's cost to him.
-   Situation 6's answer (his account of 8 December, in his words) into the review key on main: a Reading builder, first job.
+1. Python 3.14: the lean loader (`lean_report.py`, py314-switch) and one trial, then merge (builder local_9138f133).
+   Then the plays-file store (`docs/opus/store-build-plan.md`): interface, four pieces in parallel, two trials, merge.
+   Situation 6's answer (his account of 8 December, in his words) into the review key on main: a Reading builder.
 2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
    strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
