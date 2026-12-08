@@ -51,7 +51,7 @@
 # the matches read before must agree with the digest as always; their execution records may differ (the usual rank of a prot moves with the matches
 # that count, R-906), which is said and fails nothing; and the digest is made again from this run's plays, the new matches in it.
 # The store (tools/golden/plays_store.py): `run` and `plays` write <work dir>/plays.json.store right after the plays file (step `store`), an index of
-# byte spans by which the reports and coverage.py read each match's record part by part instead of holding the 3.3 GB file (17 GB) whole. The
+# byte spans by which the reports, the gates and coverage.py read each match's record part by part instead of holding the 3.3 GB file (17 GB) whole. The
 # workflow carries it beside the plays file; with GVG_STORE=require the steps that read the plays file stop if it is missing (R-460).
 # FAMILIES_DEV=1 reads the development set only (a quick check of the script in a chat: most truths and tests are then too few to call).
 set -u
@@ -113,7 +113,7 @@ report() {           # report <name> <out dir> <workers>: one cases.py report on
     IFS=: read -r n cmd file <<< "$r"
     [ "$n" = "$name" ] || continue
     if [ "$name" = pressure ]; then step "$name" python3 "$E/cases.py" "$cmd" "$PLAYS" --json "$out/$file.json" --jobs "$jobs"      # read from the replays, match by match: every core
-    else step "$name" python3 "$G/lean_report.py" "$cmd" "$PLAYS" --json "$out/$file.json"; fi      # cases.py without the record parts no report reads (lean_report.py)
+    else step "$name" python3 "$E/cases.py" "$cmd" "$PLAYS" --json "$out/$file.json"; fi      # the plays file through its store (cases._plays; lean_report.py retired, ENGINE_NOTES 9)
     return $?
   done
   echo "no report is named $name"; return 2
@@ -249,6 +249,7 @@ elif [ "$MODE" = gates ]; then
   OUT=${3:?out dir}; KEY=${4:?review key}
   [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
   mkdir -p "$OUT"
+  need_store      # the gates read the plays file through its store too (lean.py retired, export-fix)
   STEPS="$W/steps.gates.tsv"; : > "$STEPS"
   gates_file "$OUT" "$KEY"
   printf '%s\n' "${FAILED[@]:-}" | awk 'NF' > "$W/failed.gates.txt"
