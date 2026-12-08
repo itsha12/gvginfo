@@ -77,11 +77,12 @@ def main(plays, work, only=None, series=None, jobs=2):
         compare(work, name, file + ".json", out)
     if series and (not only or "coverage" in only):
         for side, env in sides.items():
-            d = os.path.join(work, side)
+            d = os.path.join(work, side); os.makedirs(d, exist_ok=True)
             rc, s, gb = run([PY, os.path.join(HERE, "coverage.py"), plays, series, "--json", os.path.join(d, "coverage.json")], env, os.path.join(d, "coverage.txt"))
             out["steps"].append({"name": "coverage", "side": side, "ended": rc, "seconds": s, "gb": gb})
             print(f"coverage ({side}): ended {rc}, {s} s, {gb} GB", flush=True)
-            if rc: out["stopped"].append(f"coverage ({side}), exit {rc}")
+            if rc and "the ledger by cause was not run" not in open(os.path.join(d, "coverage.txt"), encoding="utf-8", errors="replace").read():
+                out["stopped"].append(f"coverage ({side}), exit {rc}")      # a series with no parts ends coverage.py with an error by design (its count and first ledger are written and compared)
         compare(work, "coverage", "coverage.json", out)
     return finish(work, out)
 
