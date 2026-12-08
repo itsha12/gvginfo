@@ -25,6 +25,8 @@ T0=$(date +%s); LAPDIR=$(mktemp -d)      # not in <out dir>: nothing more is kep
 lap() { echo "[lap] $(( $(date +%s) - T0 )) s: $1"; [ -s "$LAPDIR/$2.txt" ] && sed 's/^/   | /' "$LAPDIR/$2.txt" | cut -c1-300; return 0; }
 LAPS() { local name=$1; shift; GVG_LAPS="$LAPDIR/$name.txt" PYTHONPATH="$G/laps${PYTHONPATH:+:$PYTHONPATH}" "$@"; }
 [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (run families.sh run first)"; exit 1; }
+# the store beside the plays file (tools/golden/plays_store.py): with GVG_STORE=require (the workflow) a missing one stops here, never a whole load
+if [ "${GVG_STORE:-}" = require ] && [ ! -s "$PLAYS.store" ]; then echo "STOPPED (R-460): GVG_STORE=require and no store at $PLAYS.store"; exit 1; fi
 
 echo "== winchance (beside the cards and the rows: each holds the plays file, three fit a machine of 16 GB; TRIAL_OUTPUT_SERIAL=1, a chat, runs it first and alone)"
 ( LAPS winchance python3 "$E/cases.py" winchance "$PLAYS" --json "$O/winchance.json" > "$O/logs/winchance.txt" 2>&1 && gzip -9 -f "$O/winchance.json" ) & WIN_PID=$!
