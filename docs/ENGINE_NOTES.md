@@ -1573,6 +1573,15 @@ index pointing here. Read the section for a reading before changing it, and keep
   match, either team can take either seed, a dropped seed is no weapon. On Isle of Meditation `Moments.other_stand` ends a flag's life "back from
   the hall's other flag stand" on a put-down near the obelisk, which likely reads Fun v hook's three drops (0:58, 2:30, 3:45) as caps where he
   reads none (R-931): to be counted, with how many plays it moves, at step 0 of 3.8.
+- The walk's cover (round 6 item 2b's count, 8 December, read only, all 1,207 stored replays, 100 s a match, every pair of
+  living players): `hallmap.walk` gives a walked distance for 99.9999% of pairs; every hall has outline and labels;
+  teleporters never cause a miss. The 15 misses are on Nomad's Isle, a point snapping to a one-cell piece of outline
+  cut off from the rest: they read "not read" with the reason (R-460). Outline holes (a one-second run step of 150 to 500
+  that the outline walks as more than 700) are under 1 in 10,000 steps, at fixed places met by several matches: Imperial
+  Isle (3500 to 4000, 7000 to 8000), Meditation at two mirrored places ((-1500..-1000, 7000) and (-1500..-500,
+  -5000..-4000)), Nomad's (1500, -3500..-2500), Solitude (2500 to 3000, 3500 to 4000). Not mended this round. Walked over
+  straight line: median 1.06 to 1.13 by hall; detours over twice on pairs 1,000+ apart are real walls and water (Isle of
+  the Dead 6.3%, Meditation 4.1%, Burning 3.5%), so any distance put to him is walked, never straight-line.
 
 
 ### 42. A backline monk, told by his bar (R-698)

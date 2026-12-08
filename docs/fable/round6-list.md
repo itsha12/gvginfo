@@ -25,7 +25,8 @@ new threshold to answer a wrong row (R-465). Order is by dependence.
      outnumbered if they turned now (defenders enough to be one more than the split, R-441); its own seconds to its
      team's nearest group and out by the way it came; the margin; and once the enemy turns (R-508), the seconds from
      the turn to the split moving, to the defenders arriving, and to the split's help arriving. Check: fae27012, first
-     NPC hit 5:06 with about 2,300 to 2,700 straight-line to the nearest of hook; the turn at 6:40; hook on the four by
+     NPC hit 5:06 with three of Crew's four 2,560 to 3,000 straight (2,720 to 3,380 walked) from hook's nearest three
+     and Crew's Fire Ele ahead at 1,650 to 1,960 (1,660 to 2,110 walked; corrected 8 Dec from item 2b's count); the turn at 6:40; hook on the four by
      about 7:05; Crew's main team five to ten seconds behind.
 3. **The kill expected at the team's own state.** "Kills ahead" taken apart into the stronger team (its rating before
    the match) and death penalty on the monks; the ratio table made again with the two apart.
