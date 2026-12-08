@@ -372,6 +372,23 @@ index pointing here. Read the section for a reading before changing it, and keep
     players away is running and kills become the reason, a new stretch starts there and is not joined to the one before. That second is a death
     (HC v hdm 6:40, Men v Crew 24:00), or the second the players away are back and only the dead are missing (Men v hold 15:22, 34 s after the
     death of 14:48): the reading of the brief's "at the death" is Claude's, for him to overrule. It adds 129 numbers plays on the development set.
+  - *Round 6, item 2a (Fable Analysis 28's second read; no new constant; with the switch).* A join is dated from the raw second, and the raw
+    second looks FIGHT_HOLD_S either side for an act: so hook's Ritualist and Monk 5 are dated into the front-door fight at 4:58 while still about
+    4,300 from it (Crew v hook fae27012; the Ritualist's first act is 5:01). Rule 1 of `_followed` divides only parts the raw fights hold apart
+    (`apart_raw`: most of each part in a raw fight, and not the same one): before, a part most of which was in no raw fight counted as apart, so
+    at Dz v Team 4:34 seven of Dz were dated out of a fight when the one enemy they were all on, Team's Hammer, died while four enemies of the
+    fight still stood (they were beyond FIGHT_HOLD of those four for four to six seconds). Whether a fight whose part has gone quiet has come
+    apart is asked of where its players stand (1b). It makes fewer divisions everywhere: strict two fights in one group 664 to 976 s, groups over
+    4,000 across 8,830 to 10,070, membership changes a match-minute 47.2 to 44.0, the median seconds the numbers hold 8 to 10; Book v Crew 16:12
+    reads 7 v 7 at the stand, 3,700 across (Book's Monk 5 and Crew's Hammer, 2,163 apart and acting on nobody, are in it again), the pit 1 v 1
+    kept. Step 3's change of reason must hold JOIN_S (R-350, R-488; `from_kills`): the stretch keeps the reason it starts with, as its scenario
+    is told, and only the change to kills has to hold (built first with the start held too: a play worded "from kills" was then cut some seconds
+    in, and three Classic rows read not clear). Numbers plays, switch on: 1,315 before step 3, 1,409 with it, 1,395 with the hold.
+    The one-team reading of step 1 (`common.FIGHT_ONE_TEAM`, `GVG_FIGHT_ONE_TEAM=1`, off): two fights of a second are one when either team's
+    monks reach across. A candidate to show him, no decision. It joins the dived team's knots (HC v cope 0:46 and 1:30 one fight, 7 v 8 at 1:30
+    as he marked; hold v RACK 1:58), not HC v cope 1:20, and reads Men v RACK's chase its own fight from 15:12 (15:00 with both teams asked: at
+    15:00 to 15:10 one team's monks still reach). Counts with it: two fights in one group 1,514 s, groups over 4,000 across 11,648, membership
+    changes 41.9. His rows (322 Classic, main's key at 806e64f5): both teams asked 314 pass, 8 fail; one team 316 pass, 6 fail; off 322, 0.
   - *The count, development set (82 matches, 1,536 match-minutes, every second second; chain / the mends / step 1 / steps 2 and 3 / raw with
     step 1).* Strict two fights in one group 2,638 / 618 / 666 / 664 / 382 s; groups over 4,000 across by reach 14,252 / 8,588 / 9,192 / 8,830 /
     1,668; over 5,000 5,144 / 1,846 / 2,034 / 1,944 / 230; membership changes a match-minute 58.5 / 53.2 / 50.0 / 47.2 / 74.7; numbers changes
