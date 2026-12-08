@@ -43,7 +43,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
    strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
-3. Set 3's marks read by a Fable Analysis once he has marked.
+3. Report lane, found by store-D (8 December, there before the store): export.py's default `--prices` stand-in never
+   calls `cases.use_stand_in()`, so it stops unless run with `--prices model --series` (as export-reports.yml line 72
+   does); and with the stand-in forced, `example_build` stops at cases.py 195 on a None feature.
+4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
 - `moments.py all` hangs after 16 matches on Windows / Python 3.12; rerun in rounds with a timeout (it resumes).
