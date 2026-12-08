@@ -2208,3 +2208,27 @@ index pointing here. Read the section for a reading before changing it, and keep
   record of every match and every moment the same but `kill_terms` and `decisions` (both in all 82). The count on it: team-seconds in flag runs
   62.4%, splits 34.6%, answers 27.4%, double runs 16.8%, flag in a fight 13.4%, after our cap 11.8%, flag on the ground 11.0%; in no decision
   14.4% of team-seconds, 6.1% of match seconds for both teams.
+- The checkpoint's machines (r5-checkpoint, 8 December). Round 5's plays file (3.3 GB, 373 MB packed; the two records are about a third of every
+  match's record) took 17.2 GB at its peak when loaded whole, on 15 GB machines: trial 47943394489's gates machine was shut down (exit code 143),
+  and trial 47953810332's pressure join stopped answering after 45 minutes. `tools/golden/lean.py` loads the file for the gates and the pressure
+  report with only the six parts of the record they read (`end_play`, `flag_hands`, `attempts`, `pressure`, `deaths`, `execution`; found by
+  tracking every read of every gate on the development set), and a gate that asks for another part stops by name (R-460). Peak 8.5 GB; on the
+  development set the score, the known truths and the digest are the same line for line, and on the full file the pressure report's tasks are
+  the same (1,007 matches, same hash).
+- A cache that passed from one match to the next (R-494, found by the digest of trial 47953810332). `tested.py`'s `monk_energy` (the tested call's
+  monk energy) and `_snare` kept their caches in a default dict keyed by `(id(m), player)` and never cleared them. In a worker that reads several
+  matches, a new match can take the memory, and so the id, of one already freed, and was then given the old match's casts: which matches share a
+  worker changes from run to run, so the plays did too. Round 4's trial and trial 47943394489 read 8ba7170e's numbers play `8ba7170e-numbers-1-92-4`
+  alike (its monk's energy read at 92 s, 50); trial 47953810332, on the same engine and the same replay, read it at 90 s, 47. Fixed at the root:
+  both keyed by the match's own id (`m.o["meta"]["id"]`, as `movepower.py` already did). The same fault, inside one match, in `moments.py`'s
+  split answer: each defender's last second on a split was kept on the match object keyed by `id(g)`, and a later split's group could take a freed
+  group's id; it is now a local of that split's reading.
+- The audit of every cache in `tools/replay_analysis/` that outlives one call. Keyed by the match's own id or by nothing a match changes, and safe:
+  `facts.resign_mark`, `facts._bk_rec`, `tested._slots`, `movepower._PP` and `_SB`, `model._TABLES`, `nodes._ROWS`, `fightstate._C`,
+  `strength._CACHE`, `lineup._C`, `context._W`, `facts._BK`, `integrity._USABLE`, `forensics._AFTER` (by skill name), `execution`'s `_WORTH`,
+  `_TAGS`, `_USUAL`, `_AREA`, `_CHECK`, `_LISTS`, `_WHEN`, `_FIGURES` (data files), `cache._KEYS` and `_FOLD`, the `lru_cache`s of `movepower` and
+  `pressure`, and the caches held on the match object (`situation._cache`, `Scoreboard._cache`, `Moments._bu`, whose run records `run_starts`
+  keeps for the match's life). The other `id()` uses compare objects that live through the one call that makes them (`cases.py` 1898, 4656,
+  5472, 5481; `execution.py` 172, 3965; `eventlayer.py` 303 to 319; `jobs.py` 703; `moments.py` 733 to 744 and 2045). Checked on GitHub
+  (development check, runs 47967383610 against 861c3bc8 and 47967400634 against itself): 0 errors, 323 Classic rows pass, 6,935 plays the same
+  in both (the fault did not strike on the development set in either run).
