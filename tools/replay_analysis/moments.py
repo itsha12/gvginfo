@@ -470,7 +470,9 @@ class Moments:
              each: a player or two crossing over is a player joining, 3) for JOIN_S from the second they met, dated from then, apart for less than JOIN_S inside that being no break (R-579 both ways: Men v RACK 13:32, two
              breaks of 2 s); the larger keeps its label. A merge of three seconds is no merge (R-488).
           3. A player joins once and leaves once. With no fight, he joins the one the raw reading puts him in, at once (he acts in it or stands within
-             an aggro bubble of it). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
+             an aggro bubble of it); and where the raw reading has him in none, the fight of the nearest player within an aggro bubble (FIGHT_CLOSE)
+             who is an enemy, or a team mate an enemy of that fight holds: a fight that has gone quiet is joined as one that has not (round 6, item 1,
+             mend i; R-464). In a fight, he has left it when he has been out of it for JOIN_S from the second he walked away (R-464; R-579: away
              for less, he never left): out is in another raw fight, or in none, beyond FIGHT_HOLD of every enemy player of it and acting on none of
              them, and beyond FIGHT_HOLD of every team mate in it who is (a monk stepped back behind his line stays). Team mates alone hold nobody in a
              fight: else a fight whose teams have drawn apart never ends, and a raw fight holds him in his fight only when it holds an enemy player of
@@ -522,13 +524,13 @@ class Moments:
             if together(u, [a], [y for y in live if m.team(y) != m.team(a)]): return False      # a raw fight holds him and an enemy player of the fight
             if rof[u].get(a) is not None: return True          # in another raw fight (one holding none of this fight's enemy players: two who walk to another fight
             # together do not hold each other in the one they left)
-            def engaged(x):                                  # an enemy player of the fight holds him. Whether anybody is in a raw fight that second is not
-                # asked (round 6, item 1, mend i): quiet ends nobody's membership
-                return any(m.team(y) != m.team(x) and holds(x, y, u) for y in live + [a] if y != x)
-            if engaged(a): return False
+            if engaged(a, u, live): return False
             # or within FIGHT_HOLD of a team mate who is engaged (a monk stepped back behind his line): his team mates alone hold nobody in a fight once
             # the two teams have drawn apart, else such a fight never ends
-            return not any(m.team(b) == m.team(a) and self._reach(P[a][u], P[b][u]) < FIGHT_HOLD and engaged(b) for b in live)
+            return not any(m.team(b) == m.team(a) and self._reach(P[a][u], P[b][u]) < FIGHT_HOLD and engaged(b, u, live + [a]) for b in live)
+        def engaged(x, u, live):                             # an enemy player of the fight holds him. Whether anybody is in a raw fight that second is not asked (round 6,
+            # item 1, mend i): quiet ends nobody's membership
+            return any(y != x and m.team(y) != m.team(x) and holds(x, y, u) for y in live)
         def holds(x, y, u):                                  # two living players of the two teams hold each other in a fight they are both in: within FIGHT_HOLD, or one
             # acting on the other within FIGHT_ACT, then and now, as the raw fights read an act (`_acts_raw`, 1): a skill that lands from across the map holds nobody
             r = self._reach(P[x][u], P[y][u])
@@ -620,6 +622,16 @@ class Moments:
                 f = lab[a]
                 if all(out_of(a, u, mem[f]) for u in window(t)):
                     mem[f].discard(a); del lab[a]
+            grew = True
+            while grew:                                      # 3, in a quiet fight: a player with no fight who stands within an aggro bubble of a player of one joins it
+                grew = False
+                for a in m.PL:
+                    if not AL[a][t] or lab.get(a) is not None or rof[t].get(a) is not None: continue
+                    near = None
+                    for b, f in lab.items():
+                        r = self._reach(P[a][t], P[b][t])
+                        if r < FIGHT_CLOSE and (near is None or r < near[0]) and (m.team(b) != m.team(a) or engaged(b, t, [x for x in mem[f] if AL[x][t]])): near = (r, f)
+                    if near: lab[a] = near[1]; mem[near[1]].add(a); grew = True
             fol.append(dict(lab))
         self._fol = fol
         return fol
