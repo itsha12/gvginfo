@@ -8,7 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Fable Analysis 27's batch 6 (docs/fable/fa27-digest-batch6.md) and the Python switch. Five items, each to rule on here.
+Fable Analysis 27's batch 6 (docs/fable/fa27-digest-batch6.md) and the Python switch. Items 1 to 4 wait on him; item 5 is answered.
 1. **Set 3, situation 6 (Crew v hook, 4:25 to 5:10,
    https://gvg.report/report/fae27012-dd9a-5d52-a821-89a22a89d957#map).** At 5:08 Crew's Fire Ele, Air Ele, Ritualist
    and 8 Monk stand at hook's back door, having followed hook's five in from the field (fighting both ways at 4:29 to
@@ -48,7 +48,7 @@ Fable Analysis 27's batch 6 (docs/fable/fa27-digest-batch6.md) and the Python sw
 4. **Fable's three decisions, his to overrule:** situation 6 put as a question, not rewritten; question 3(2) shown
    without win-point figures while the price is under review; "their answer" keeps a defender who gave ground in front
    of the split (R-1092) in place of who stands within 1,250.
-5. **Python 3.14 (his yes of 7 December night).** Branch py314-switch 75701069, not merged. Development check
+5. **Python 3.14: answered 8 December, "take 3.14" (option a); builder py314-switch (local_9138f133) runs the new readings trial, then merges.** Branch py314-switch 75701069, not merged. Development check
    47988928311 passed (6,935 plays the same); trial 47990368511 failed its gate: 323 Classic and the truths pass, but
    a rounded number moved by one in 4 of 1,010 matches (e.g. a Lord damage 7097 to 7096), execution records by one in
    5, small damage changes in 21, and one spike that killed (61d1642d, about 23:34) no longer counts as a kill.
@@ -78,7 +78,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   (round 6 item 1), py314-switch, claude/opus-unpriced-1338c1, the data branches.
 
 ## Next
-1. His answers to items 1 to 5; item 5 first, since round 6 starts after the switch lands (or on 3.13 if he says so).
+1. The 3.14 new readings trial and merge (py314-switch); then his answers to items 1 to 4.
 2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
 3. Set 3's marks read by a Fable Analysis once he has marked.
 
