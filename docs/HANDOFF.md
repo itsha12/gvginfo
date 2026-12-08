@@ -57,18 +57,18 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. Round 6 by Reading builders on branches (above), Fable Analysis 28 reading each changed row; item 2 (Fable) after
    item 1's hand-in is read, item 3b after items 3 and 1; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
-   strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
-3. Export fix (bk3-ob-5, branch export-fix 8e782775; trial 48166805524 green, digest unchanged): export defaults to the
-   win model's price with the series; the five unread leads are legitimate (a wiped team at the end); swap removed
-   (peak 4.8 GB); gates on the store (2.2-4.8 GB); families pieces side by side (4 min 19 s); cards/rows behind a
-   switch, off in trials. Merging now, then Development check and one export-reports run. Decided by Claude (R-899),
-   his to overrule: the 1e-9 tolerance covers any report (the noise follows the machine: four more reports moved on
-   Intel Xeon 6975P-C); the numpy pin completed ("X86_V4 AVX512_ICL AVX512_SPR", Haswell) and judged on round 6's
-   trial, kept only if reports then match exactly across machines. The ledger by cause is checked at the next Train
-   batch. The store-* branches are deleted.
+   strength and death penalty apart, item 3: script ready, run `py -3.14 krtable7.py <trial record> <out>` from the
+   co-ordinator's notes folder r6-killrate/, his rows in denning.md), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
+3. Export fix done: merged 45417170, Development check 48172755627 and export-reports 48172761503 green, reports branch
+   64b41548 (site reports written again, first since 2 December). Decided by Claude (R-899), his to overrule: the 1e-9
+   tolerance covers any report (the noise follows the machine); the numpy pin completed ("X86_V4 AVX512_ICL
+   AVX512_SPR", Haswell) and judged on round 6's trial, kept only if reports then match exactly across machines. The
+   ledger by cause is checked at the next Train batch. The store-* branches are deleted.
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
+- Review key (d5d26c85): f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file`
+  would bring its Classic grade back. Classic is now 322.
 - `moments.py all` hangs after 16 matches on Windows / Python 3.12; rerun in rounds with a timeout (it resumes).
 - Local tests run on Python 3.14 like GitHub: `py -3.14` (the pins of .github/workflows/train-requirements.txt are
   installed there since 8 December); the PC's default `python` is 3.12.
