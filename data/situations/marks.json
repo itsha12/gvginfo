@@ -232,7 +232,38 @@
     "why": "cope has a decent amount of DP, 1 player dead and unresable (in hold's pit), most NPCs down, and no flag capped. hold is in theri base and has taken NPCs. cope can't fight this 7v8 and can't just run a flag into hold or it will die. cope needs to ignore the flag, giving up flag advantage,  and try their best to fight hold in cope's pit after the base res. If they can establish some pressure and make hold pull out, then they need to run the flag as soon as possible after that.",
     "saved": "2026-12-05T17:41:49.712Z"
    }
+  },
+  "set-3": {
+   "1": {
+    "answers": [
+     {
+      "question": "What should RACK's split do now?",
+      "choice": "a",
+      "choice_text": "keep killing their NPCs"
+     },
+     {
+      "question": "What should RACK's main team do now?",
+      "choice": "e",
+      "choice_text": "first one thing, then another:",
+      "text": "main team stays and fights whilst 1 from mainteam flags."
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "our flag in",
+      "their NPCs taken"
+     ]
+    },
+    "gives_up": {
+     "ticked": [
+      "more kills",
+      "death penalty on them"
+     ]
+    },
+    "other_choice": "I don't think they will keep killing maintean as hold can pull back. If hold pulls back, split of RACK will be in danger. RACK should press advantage on split to take more NPCs.",
+    "saved": "2026-12-08T01:26:35.907Z"
+   }
   }
  },
- "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
+ "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
 }
