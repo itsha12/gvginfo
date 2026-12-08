@@ -936,6 +936,7 @@ class Moments:
         sizes = collections.Counter(sum(1 for a in members if on(a, t)) for t in R)
         # the answer
         link, first, arrivals = collections.Counter(), {}, []
+        last = {}                                             # defender -> his last second on this split (once keyed by id(g) on self: a later group could take a freed one's id, R-494)
         ndef = collections.Counter()
         for t in R:
             ms = [a for a in members if on(a, t)]
@@ -944,8 +945,8 @@ class Moments:
             ndef[len(ds)] += 1
             for b in ds:
                 if b not in first: first[b] = t
-                if link[b] == 0 or t - self._last.get((id(g), b), -99) > SPLIT_GAP_S: arrivals.append((t, b))
-                self._last[(id(g), b)] = t; link[b] += SPLIT_STEP
+                if link[b] == 0 or t - last.get(b, -99) > SPLIT_GAP_S: arrivals.append((t, b))
+                last[b] = t; link[b] += SPLIT_STEP
         died_on = {b for a in members for td in st.death_times.get(a, []) if any(s_ - 1 <= td <= e_ + 4 for s_, e_ in span[a])
                    for b in link if self.AL[b][cl(td - 1)] and self.P[a][cl(td - 1)] and d(self.P[b][cl(td - 1)], self.P[a][cl(td - 1)]) < FIGHT_LINK}
         traded = collections.Counter()                    # damage traded with the split: a defender even when he stood off it (a ranger 1v1)
