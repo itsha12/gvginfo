@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-08 (Python 3.14 trial; batch 6; hand-off)
+- Python 3.14 switch on branch py314-switch 75701069: Development check 47988928311 passed; trial 47990368511 failed its digest gate (a rounded number by one in 4 of 1,010 matches, one spike no longer a kill; 3.14's more exact sums). Not merged; put to him.
+- Fable Analysis 27's batch 6 (docs/fable/fa27-digest-batch6.md): set 3 situation 6 put as a question, round 6's list, the grid's four questions. HANDOFF rewritten with them.
+- Back-ups for 8 December set up (bk3-*, bk4-*).
+
 ## 2026-12-07 (round 5 merged into main, engine-round-5 3659a8a8)
 - Round 5 (the kill to make and each decision stored beside the plays, nothing reads them, R-496) merged with his yes, no conflict.
 - Trial 47969441591 at d5bd342d: 323 Classic, 15 truths, plays the same as round 4's in all 1,010 matches; pressure join and trial-output ff9b30f6.

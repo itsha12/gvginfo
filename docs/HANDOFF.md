@@ -8,113 +8,81 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Answered 7 December night: Fable Analysis 27's batch 5, items 1 to 8.** 1: yes, round 5 merged into main (engine-round-5 3659a8a8; trial 47969441591: 323 Classic, 15 truths, plays the same as round 4's in all 1,010 matches); the r5-* branches merged into it deleted; r5-fights kept, and r5-f1, r5-f2, r5-f3, r5-joined (the fit's build, off) and r5-main-team (item 14c) kept, their work not being on main. 2 and 3: R-1091 (two groups each going to the other's base are both splits, a base trade) and R-1092 (a group that answers a split and follows it home stays the answer; a group is named by what it is doing), as recommended. 4: as recommended, set 3 kept and marked, no new set; the read-only builder redrawing the ten pages on round 5's engine is starting. 5: he will commentate HC v Men and Men v yM, his own choice, not hold v cope. 6: "Keep": the branch claude/opus-unpriced-1338c1 stays as it is. 7: as recommended, gaining on flags (R-1081) is built fourth in round 6. 8: "Nothing to overrule": Fable's batch 5 "Decided by Claude" list stands as written (a stand-off no longer ends a fight, R-464; the main team kept only for who is away; an even ratio cell named with its rate; the stay's edge by its length not reported).
-- **Answered 7 December: when is it one fight.** Both rows read as the new grouping does (Men v RACK 15:20 is 3 v 5 at the door; Men v hold 10:40 three defending): numbers are counted where players fight each other, (b). Filed in his words in the review key (main 34968366; open checks added, 323 Classic still pass). Round 6 builds it first.
-- **Sent 7 December: the cost of running a flag and what the stay buys** (fa27-digest-batch3.md section 1), a reading, not advice; no question.
-- **Answered 7 December: R-1090.** 'Expected' for a kill to make is said of the edge, as Fable recommended.
-- **Answered 7 December: R-1089.** "A kill to make" is stored as the measured rate, the names read from it for now; his examples shown beside the rates for him to rule whether a new rule is needed; his instinct that five on three at eight on eight is not "expected" (more intense fighting, no advantage) is tested.
-- **Answered 7 December, a fresh Fable read (docs/fable/fresh-read-2026-12-07.md): R-1086 to R-1088, his working view, to be tested.** A weapon carrier counts as a body for defence and is out for offence; the stay is giving up flag advantage for time eight against seven, maybe twice; the hybrid Ritualist is half a monk only in small fights. The read's changes to the next round go to Fable Analysis 27. Not blocking: one more commentary (a long eight on eight to a Lord push or 28:00); the line for a small fight, put to him with the cells when read.
-- **Round 4 merged into main, 7 December** (engine-round-4 c43cd227; trial 47874706915: 1,010 matches, 323 Classic, truths 15 of 15; ENGINE_NOTES 49). Fable Analysis 27 read seventy moments (docs/fable/fa27-digest-batch2.md, 4): the stored state agrees with the replay in every one. Three moment kinds are **not ready** (R-496, `statemoments.NOT_READY`): capped and nobody sent; their runner set off with none of ours out; free with the flag at home and no pickup. Nothing reads them, no count of state moments goes to him, and item 12's decisions replace them. The 14 plays whose job moved under piece 3 are not to be read as a job done (R-1085's pool).
-- **Answered 7 December, the day review's Part E: R-1083 to R-1085.** The levels of a kill to make (expected two more damage than monks; a chance 1.5 more, or one more on a lone monk outnumbered or low; both at 1.5 a chance for both); the next round in the order of R-1084, the joining of players into fights first; a weapon character carrying in where a hand-off or drop was open is a decision of its own (R-1085). Only set 3's marks wait on him.
-- **Answered 7 December, the day review: R-1072 to R-1082.** Axe and dagger Assassins are weapon characters (R-1072); a side with no damage never holds the job (R-1073); the Ritualist by his bar, in halves (R-1074); every monk's pool 62 (R-1075); the pressure line 55% (R-1076); R-1064 by the second, piece 3 "a big miss" as built (R-1077); the double run and the smite-monk defender as recommended (R-1078, R-1079); 10 s too short for a moment (R-1080); gaining on flags apart from ahead (R-1081, so "level" for a chain is redone on it); how the kill ratio and the flag game work, his words (R-1082). Piece 3's rows that still move after its mend are shown to him once (R-903).
-- **Answered 7 December, night: R-1070, R-1071.** Round 4 built by eight Opus builders at once and a joiner (fa25-parallel.md); the fifth round, the fit's build behind a switch that is off, three builders; the fit still waits (R-1055). Tests now: T6, T10, C42. The co-ordinator runs both rounds overnight.
-- **Answered 7 December: R-1067 to R-1069.** The fourth engine round's list as Fable Analysis 25 set it, with three new grid rows and the carrier's line (R-1067); the usual defender by build, the guild's habit beside it (R-1068); chains in a first form along the flag lead, no 3-minute limit (R-1069). C41 (his 79 calls as the round's test rows) started. Not blocking, still open: one more commentary, a long 8 v 8 with a spike or pressure team to a Lord push or 28:00.
-- **Answered 5 December, night: R-1055 to R-1060.** The one fit waits for set 3, the flag decisions and the Lord push;
-  yes to the next engine round; the runner after their cap not widened to 45 s (his view: within 10 s gives the better
-  flag advantage, Fable to test); tests complete when every major decision is accounted for; December read once as
-  unseen (his caution: a different flux); Fable Analysis 21's changes 1, 3, 5 taken.
-- **Answered 5 December, night: R-1061 to R-1063.** Pure spike's "hold" is holding the flag back; a full collapse is six
-  or more alive; "movement" is not built. His doubts on monk efficiency by gvg.report's overheal passed to C31.
-- **Answered 7 December: R-1065, R-1066.** The pressure line is 60% of his own maximum (built with the fit); "accounted for" is option 1 (32% on batch 18).
-- **Running, 7 December (from his answers):** on engine-round-4 (369bcc46) the joiner mends before the trial: every monk's pool 62, the dead field of fault B, no "next flag late" link for a team holding the stand through its boosts, moment lengths measured from his commentaries (not under 20 s), and his 79 calls with the scoring script saved (data/commentary/, tools/golden/); piece 3 (r4-3) mended to count the carrier by the second, its moved rows then shown to him once, then joined and the one trial. The fifth round at 55% (r5-f2) and joined with F1 on round 4 (r5-joined), run with the switch off and on. Ten moments of each kind are read against the replay after the joiner's mends. ENGINE_NOTES 49 filed at the trial's commit.
-- **Standing word of 7 December:** once the builders finish, if work is stuck waiting on his okay, a spare Fable Analysis writes the price model update and spare Opus builders build it, on a branch, if it is safe for a later merge and breaks nothing (R-1055: the fit's inputs built and tried on the side, the price of record untouched until the one fit).
-- **Asked 7 December, two to drop:** (1) a call against a tested line that pays off: his aim and his third example answer it (the data's right call given, the result told beside it); filed as his answer unless he objects; (2) the parked marking list (old engine and price), replaced by the commentary build list: drop rather than keep parked.
-- **Set 3 (our own split) is live to mark on the site** (set3-page merged, main c2cb2308): ten situations, two questions each (one has three). The tested results' answer is sealed by kind of situation (R-1060). A fresh Fable Analysis reads his marks.
-- **The test of final descriptions, his answer and Fable Analysis 24's reply (`fa24-reply-1.md`).** He: "getting there"; "free to choose" is not a focus; wording later. His clock question is right: the runner test (C34) counted from their cap, the report's flag rows count from their runner's set-off (R-546); C34 is the late end of that decision, to be redone as one ladder from the set-off (C39). "Right call by win rate": the play's own win-rate change waits on the fit (R-1055); a verdict from win rate alone is a data limit for small decisions; the route is direct results sized by the price. One question, not blocking: for a team holding the stand while their runner is out, bring the flag up to wait, time it to their cap, or send when theirs lands. He answered it (6 December): power running, run again as soon as you cap until about 1.5 flags up, then stay to kill 8 v 7 (R-546's decision B); C39 widened to test it, not started. He set out the report's purpose (DIRECTION, "What waits"). Still open: a call against the line that pays off (recommended: said as against the usual, and that it came off; his third example reads that way, not confirmed).
-- **His commentary on three games, read against the engine as built (Fable Analysis 24, `fa24-commentary-read.md`, second version; transcripts stay in that chat).** hdm v Men, Men v HC (2 November), Crew v hook (19 September), each to under ten minutes. Nearly every call he makes has a ruling, most a tested hypothesis and a stored fact. Gaps: flag advantage on H29 with his stop at about 1.5 flags; the ratio at a split in firm figures; the carrier's line beyond H1's spot; the usual responder carrying the flag; chains. Gate control and body blocks cannot be read. No question waits on him from it. Next: C40, the current engine's records laid beside his calls.
-- **His commentaries extracted whole (Fable Analysis 24, `fa24-commentary-extract.md`).** 79 calls in about 25 minutes of play over three games, each with its time and kind. What to build so the engine does what he did, in four layers: the state as he reads it (stored, not joined; the ratio on every side with a weapon carrier out, R-1064); moments found from changes of that state, including nothing done; twelve tests (T1 to T12), each an extension of a filed hypothesis; the result's why and the chain (a new kind of output, to him before it is built). Answered: a caster assassin is one whose bar has few or no dagger attacks (R-1064). Next, at his word: C40 and T1, T2 read-only; layers 1 and 2 to the next round's list.
-- **The batch of 6 December read (Fable Analysis 23, fa23-batch-read.md).** The runner after their cap: his view holds, both halves. Corrected to him: a script fault moved "a monk dead costs more against pressure than against pure spike" from holds to leans. Running: six read-only jobs (J1 the fault swept, first; J2 to J6). Reading builds the third engine round; its trial is read at Fable Analysis's next wake, then set 3.
-- **Engine rounds:** the second merged (R-1051; trial 47580328833), nothing reads its facts (R-496); the third has his yes
-  (R-1056), a fresh Reading chat builds it. **Price fit:** not good to go; it waits (R-1055), so no Train batch.
-- **Waiting for later, none needed now (Fable Analysis 12):** the Lord push's and the flag's eight questions. Lord 3
-  and 4 and Flag 3 and 4 become blind situations, Flag 2 a hypothesis; Lord 2 and Flag 1 wait for the report's final
-  form; Lord 1 (the price blind to a Lord about to die) stays owed, for the next fit of the price.
-- **Parked by him, 6 December: "I think all can be parked."** His marking list (round 1's five reports, R-938, built on
-  the old engine and price; the six moments of steps 4, 5, 12, 13a and 13b with Reading's two questions) and the last
-  minutes' view (R-975, R-977) and the team report's 13 points (R-982). Not reminded; the list with its links is HANDOFF at c57063be.
-- **Answered 5 December: R-1044 to R-1054** (search RULINGS). On the fit's list: `model.price_parts` needs a part for every pair.
+Fable Analysis 27's batch 6 (docs/fable/fa27-digest-batch6.md) and the Python switch. Five items, each to rule on here.
+1. **Set 3, situation 6 (Crew v hook, 4:25 to 5:10,
+   https://gvg.report/report/fae27012-dd9a-5d52-a821-89a22a89d957#map).** At 5:08 Crew's Fire Ele, Air Ele, Ritualist
+   and 8 Monk stand at hook's back door, having followed hook's five in from the field (fighting both ways at 4:29 to
+   4:34, nothing hit by the four from 4:33 to 5:08, Crew caps at 5:07); Crew's other three alive are at hook's front
+   door and front footmen. The page calls the four a split. What is Crew's four? (a) Not a split: Crew's main team has
+   pushed hook into its base and stands across both doors (recommended; situation 6 leaves set 3, which stays at nine,
+   and the moment becomes a round 6 test that a main team following the other home is not a split); (b) a split of
+   four with Crew's main team the three at the front, hook's five its answer (the page is rewritten by hand, then
+   marked); (c) something else. Either way it is not shown as it stands.
+   **Set 3 situations 1 to 5 and 7 to 10 can be marked now** on the site: all ten pages are the same on round 5.
+2. **Round 6's list (Reading only, no wording, nothing reads the win chance; one Development check a change, one trial,
+   no Train batch).** In order: (1) players joined into fights by who is fighting whom, switched on only after two mends
+   (a stand-off no longer ends a fight, R-464; a defender who gave ground in front of a split stays its answer, R-1092)
+   and his 323 marked rows scored, every changed row read against the replay and the right-looking ones shown to him;
+   (2) who is the split, by what a group is doing (R-1091, R-1092), a main team following the other home not a split,
+   and the facts still on "the largest group" moved to the main team; (3) the kill expected at a team's own state:
+   "kills ahead" taken apart into team strength and death penalty on the monks, the ratio table made again; (4) gaining
+   on flags by the second (R-1081), checked on Men v HC 9:49, Crew v hook 3:45 and hdm v Men's chain calls; (5) the
+   first reading that uses the stored decisions (a run, a double run, the wait after a cap, a split and its answer
+   beside what each usually buys), a new kind of play, so put to him as a design before it is built (R-496).
+   Recommended: yes. His commentaries of HC v Men and Men v yM are read as they come and do not hold the round.
+3. **The coverage grid's four questions (R-913, R-919).** (1) His calls the stored decisions miss, the split call at
+   Crew v hook 0:15 and Men v HC 7:25, fall under "Splits and their answer" and become item 2's tests: agree they need
+   no row of their own? (2) In round 5's trial no decision is stored for 7.7% of match seconds; three of the longest
+   such stretches, for him to say what happened: SKT v Team 0:35 to 1:05
+   (https://gvg.report/report/ca9fff05-75ee-5560-ac55-aaf38e196ff0#map), One v ohno 2:50 to 3:15
+   (https://gvg.report/report/1036f735-ead5-51d8-a1d5-51011f898559#map), cope v One 9:20 to 9:50
+   (https://gvg.report/report/f30bb176-a527-508c-acd5-f289b304ee79#map); Fable reads the opening as the least-read
+   part of a match. (3) Crew v hook 4:25 to 5:10 as the engine tells it ("Crew split four to hook's back door, arriving
+   4:48; hook sent no answer; hook's main group four, between base and front door; the split hit hook's Ritualist and
+   Warrior 1"): what did a player on either side do well or badly that this leaves out (hook backing in off the field,
+   Crew following rather than holding the stand, the cap at 5:07, Crew's Prot and 7 Monk going to the front)?
+   (4) The waiting rows, recommended: a flag in hand and the double run, round 6 item 5; chains, item 4 as a stored
+   fact; a team held in its base, item 2; a numbers advantage from kills and the morale boost as events, still no;
+   positioning to play defensively, still no (the fights must be right first); the split's escape path, still no; the
+   game plan, still no until item 5 exists; the errands of Warrior's, Frozen, Wurms and Burning Isle, wait for matches.
+4. **Fable's three decisions, his to overrule:** situation 6 put as a question, not rewritten; question 3(2) shown
+   without win-point figures while the price is under review; "their answer" keeps a defender who gave ground in front
+   of the split (R-1092) in place of who stands within 1,250.
+5. **Python 3.14 (his yes of 7 December night).** Branch py314-switch 75701069, not merged. Development check
+   47988928311 passed (6,935 plays the same); trial 47990368511 failed its gate: 323 Classic and the truths pass, but
+   a rounded number moved by one in 4 of 1,010 matches (e.g. a Lord damage 7097 to 7096), execution records by one in
+   5, small damage changes in 21, and one spike that killed (61d1642d, about 23:34) no longer counts as a kill.
+   Cause: Python 3.14 adds whole numbers and decimals together more exactly (7096.500000000001 on 3.13, 7096.5 on 3.14);
+   no engine logic changed. Options: (a) take 3.14's values: one "new readings" trial on the branch to remake the stored
+   plays, check the families job finishes (its runner lost contact after the gate), then merge (recommended: the more
+   exact sums); (b) stay on 3.13 and keep the branch; (c) make the engine's sums the same on any version, an engine
+   change for round 6. Round 6 starts after this lands.
+
+**Answered, kept for reference:** batch 5 (7 December night: round 5 merged; R-1091, R-1092; set 3 kept; he commentates
+HC v Men and Men v yM; claude/opus-unpriced-1338c1 kept as it is, left out of every branch clean-up; gaining on flags
+fourth in round 6; nothing overruled). Earlier answers: R-1055 to R-1090 (search RULINGS); the fuller list is HANDOFF
+at 32aea2ba. Parked by him (6 December): the old marking list, the last minutes' view, the team report's 13 points.
+Not blocking: one more commentary, a long eight on eight to a Lord push or 28:00.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-07; rulings to R-1092, SO THE NEXT RULING IS R-1093)
-- Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
-  taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
-  ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving
-  trial held (R-1031).
-- Next round (R-1016): the push on the Lord (held, R-1030; its questions wait for later); the even fight is off it (R-1034).
-  The flag decisions follow (R-1019). DIRECTION.md updated (Fable Analysis 11): the hypotheses route, R-1030's hold.
-- WORKFLOW.md now holds the audit's six changes (R-1025 to R-1029): his words whole; the brief; "Checked against",
-  count first, cold read; builds tested on sentences; the end-state page and one mock report; a wrong-turn list.
-- `round2-reading` 58b5bfdf and `round2-sentences` e47ce0ed: older lane branches (notes 44, 22); their open steps
-  (Reading 7, 8, 10 with 9, 6, 11; Sentences' account parts and the Lord push wording) are Fable Analysis's to order.
+## State (2026-12-08; rulings to R-1092, SO THE NEXT RULING IS R-1093)
+- Main 32aea2ba: round 5 merged (trial 47969441591; Development check 47985213950, 323 Classic, plays the same).
+- Fit of record: batch 18 (Train batch 47206431538); no Train batch until the price fit (R-1055); price under review.
+- Fable Analysis 27 (local_18f6d0d6, under bk1-coord local_64e6ec74) holds the engine's context; wake it once a batch.
+- Back-ups for 8 December: BACKUP co-ordinator 1 (local_697282a1, worktrees bk3-*) and 2 (local_132540b2, bk4-*),
+  each 2 Fable Analysis, 2 Fable Builders, 5 Opus Builders, all idle at main 499592f8 (fetch main before work).
+- Branches kept: r5-f1, r5-f2, r5-f3, r5-joined (the fit's build, off), r5-main-team (round 6 item 2), r5-fights
+  (round 6 item 1), py314-switch, claude/opus-unpriced-1338c1, the data branches.
 
 ## Next
-1. **Fable Analysis:** the hypotheses route (R-1038): his hypotheses tested on their direct results, each priced
-   (`docs/opus/hypotheses-1.md`, ea60b05a), new ones built from the blind situations he judges; Fable Analysis 9's
-   question on advice from five named conditions is overtaken. Next: R-1041's four changes (the usual-deaths yardstick first);
-   the mock report when it judges right (R-1029).
-2. **Opus:** the status-quo measurement (R-1035, read only, `docs/opus/status-quo-measurement.md`). Done: the call
-   test (R-1032, `docs/opus/call-test-67.md`, 662dc5c9): today's favoured call agrees with him on 27 of 55, no better than chance.
-3. **After his marks:** `data/model/report_marks.json` into the review key; cards and rows once, in round 3.
-4. **Reading** (the third round merged on its trial 47612590887, no Train batch: `facts3.py`, heads 1 to 5 from Fable Analysis 20's specification with Fable Analysis 22's amendments, R-1056; mendings 1 and 2 made; ENGINE_NOTES 48). Next: a fresh Reading session takes the next round from Fable's specification. With the price fit, in one pass: the deaths model cut at the result's second (R-1053), 'k' read only with a listed knockdown (`knocked_down_now`), the pressure line as a share of maximum health if he says so, with `target_dp` on pressure records, and the model page's ten undefined terms (ENGINE_NOTES 47, 48).
-
-## Decided by Claude this round (his to overrule)
-- Fable Analysis 27, the second batch (docs/fable/fa27-digest-batch2.md): the edge as the measure of a run; the stand as T6b's main hold; the tally as "behind" for splits; item 12's four answers and the one decision at our cap; 14a as fields, not a kind; the monk step narrowed; item 15's window test after item 12.
-- Fable Analysis 26, the new "free" moments (fa26-free.md; ten read, four hold, six wrong): fault A, a player stood up on an odd second read against the main team of the second before, is mended before the trial as a step fault (his place read at a second where he is alive as at t), then ten more read; fault B, the split record's "main team joined" against R-335's main team, waits for the next round's first item, with the split's end reason and the main-team test stored on "back from a split" so the trial counts it.
-- Round 4's mends (the joiner): a late next flag with no set-off or no walk keeps the first sizing (`sized_on` says which), a walk lost under 0 counts 0; the harness counts the next flags as agreeing with his words within a quarter of a flag.
-- Fable Analysis 26, T2c: a healing or protection Ritualist is stored both ways (as damage and as one of his side's backline monks) until he answers.
-- Fable Analysis 26, round 4's acceptance: four state mends before the trial, plays unchanged (away, split and defending judged against main_team, R-335, not the largest group; "going back" from the set-off; a split from the record's left; waiting_at_stand from the flag's own standing, the scoreboard's backup_flag kept beside it) and two on the chains (the late next flag sized on wait less 10 s plus the walk lost, with own_stand_s and boosts in its detail; link moments by span); the joiner's 5 s for a link's moments stands; the joining of players into fights, who splits, damage on a target and the missing kinds of moment go to the next round, the joining first.
-- Round 4's join: a flag chain's link carries the state moments within 5 s of it (`R4_LINK_S`); the holds of the stand stored beside the chains (`flag_holds`); Fable's `at_stand_dist` is piece 1's `stand_d` on each group.
-- Fable Analysis 26, the tests beside round 4: a Ritualist told by his bar in five classes (t2b_ex.py's rule) as common.rit_kind, next round; T6b and T10b run on round 4's trial before anything is built on T6 or T10; main_counts, level_seconds' counts, facts3.monk_move and tested.res_facts move from MAIN to main_team next round after C42b's count, the legs traced only; at_stand stores its distance; the listed pair aggr_diff with morale_certain_diff keeps its part until the fit.
-- r5-f1 (the fit's build, behind the switch): with the deaths model cut at the result, its rows end 10 s before the result so every label window ends by it; a fifth place that reads knocked down (fights.py, a monk's missed area-of-effect counts) follows C32's rule with the other four.
-- r5-f2 (the 60% pressure line, behind the switch): 60% of the player's maximum health at each sample (his weapon set, morale or death penalty, Deep Wound); target_dp is his morale at the record's start; a row naming the line says "60% of his maximum health". With it on: no play moves, 44 of 570 no-spike deaths change kind, 2 of his Execution rows touched (both marked incorrect for other reasons; shown, not re-marked, R-903).
-- The chain's reset (R-1069) is read on how long each team holds the stand: two holds in a row within 10 s of each other are level, the team whose cap stood the shorter time is behind (Fable Analysis 26, fa26-chains.md). The scoreboard's seconds and the tally by the second both failed his 5:28 trace on hdm v Men. Stored only; put to him to confirm.
-- r4-7's monk energy pool against his own single high: the own high is read only on 3 or more samples, otherwise 62; one sample out of step gave marks of 25 to 42 that no single high set holds (38 of 199 at one sample, about 5 of 946 at three or more).
-- r4-4's kind 5 (a player on the other team's ground with no split record): only the push plays (push flagger, flagger pushed) rule a moment out, not a main team's push record, so his H19b (Men's Ranger, Hammer A and 7 Monk in hdm's base, 3:55 to 4:24) comes back; each moment carries the push record it falls in. 0.29 a match-minute against 0.03 the other way, both under the stop line.
-- Fable Analysis 25, T1, T2 and C40: the caster assassin rule of r4-3 stands (two or more attack skills of any kind); "capped and nobody sent" stored at every cap with the tally before it, no line at 1.5 flags; the job to kill stored by R-457 and by two more than the monks until he answers; a player alone on the other team's ground with no split record a moment of its own, counted first; C40's seven engine faults traced at the join, mended next round; reading 8 and reading 5 stored on both clocks.
-- R-1064's caster assassin, as built (r4-3): an Assassin is a weapon character when his bar holds two or more attack skills of any kind (dagger, axe, sword, hammer, bow); on 173 whole Assassin bars the dagger-only rule would have called 20 A/W axe bars (Decapitate, Bull's Strike, Grapple) casters. Every Mark of Insecurity bar stays a caster.
-- Fable Analysis 25, the parallel build: a caster assassin has none or one lead, off-hand or dual attack; the state as stretches for what changes in steps and every 5 s for the lead and the boost clocks; the guild's habit for the usual defender joined at query; builders try on the three commentary games and ten of the small set; of the fit's build the pressure line moves danger's line only, death_start counted both ways.
-- Fable Analysis 25, the round's list: the state by the second as stretches, changes by ENGINE_NOTES 12's flicker rule; a caster assassin by his count of lead, off-hand and dual attacks, the line set after the count; the job to kill stored with the carrier in and out until T2; "nothing done" at his 10 s and 1.5 flags, 20 s elsewhere; the round tested on his 79 calls (C41's acceptance list).
-- Fable Analysis 23, set 3 and J8 to J10: three of the ten drawn again under five page rules; his situation 10 line read by who holds the stand; the main fight while a split is out counts only where the split play is tested; "free to choose" for a res as J8 read it.
-- Fable Analysis 23, jobs J1 to J7: "level" in the efficiency test is eight alive each side; a decision counts as tested only where the engine marks it; fight and kills while a split is out go under splits; set 3's full collapse must be a turn back; jobs J8 to J10.
-- Fable Analysis 24's test: moments are the first seeded draw in each cell with none swapped; no win-chance figure is shown while the fit waits (R-1055); his word of 5 December on sentences is read as lifted for this test only, nothing built.
-- The runner test is to be counted from their runner's set-off and on through their cap, as one ladder, with C34 kept as its late end (Fable Analysis 24).
-- J7, the coverage step: on a trial it writes the count and the first ledger, then fails loudly that the ledger by cause was not run (batch 18's stored series has no parts); winmodel-series is not changed until a series with parts exists (co-ordinator, C35's option b).
-- Fable Analysis 23, the third round's trial: the round merges with no Train batch; 'k' read only with a listed knockdown, at the fit; the target kept out of his own "near" (Reading's choice confirmed); the coverage step's failure a job for one Opus builder on main (J7); set 3 in seven kinds, ten situations.
-- "A split of theirs in our base" in his runner exception is the engine's split record; down at their cap is a spot kept apart, not a fourth exception; a move home is stored as a retreat from the stand or beyond apart from a short step from the own backside; deaths before the match clock are out of every dead state; the pool's mark is each monk's own single high where read (counted first); pinned stays its own row in the movement count and the fight with no decision is read by the step; H60 gets one last test, on energy; reading 8 moves to "inside 10 s" on the round after the third (Fable Analysis 23).
-- For rates by the second, enough is 3,000 main-fight seconds and 30 matches a side, events shown beside; the engine takes nothing on a denial landing on hidden energy (R-1050) and H59 is closed; the pressure line stays at 225 and death penalty on pressure is read by the minute; the track's 'k' and the share line are counted in the third round and changed in none; H61 at level reads "no own death in the 10 s before"; H53's choice and H50 within a kind are closed as too few; heals are not tied to casts now; the third round's head 4 takes two facts from C31 (the other team's place at +15 and +30 s; the monk back fast) (Fable Analysis 22).
-- A team with a bar not seen whole keeps its kind (the switch stays off; hiding as many skills changes 1% of kinds); the model page's ten owed terms are mended by Reading in one pass with the fit and do not hold the merge; December's matches are fetched at about a hundred (R-1033); "other" and Singust are left out of tables by kind, and firm teams are shown apart; H58's choice is closed as not testable; a split with a monk on it is not compared (Fable Analysis 20).
-- An interrupt hinders for 2 s; an attempt is not reweighted for Weakness; "a team pinned onto its monks" is withdrawn (not his concept); a flag made ready is stored with the seconds since its pickup (Fable Analysis 19).
-- A monk showing 0 on a lower set is carried from his last reading above 0 within 20 s, else a range; a damage dealer for H49 to H52 is any player who is not a backline monk (Fable Analysis 19). The chosen or driven cut of a fall back is dropped at his word.
-- The line-up decides a team's kind and what it did in one match is only a check; "balanced" is stored as "no signature found" until he has labelled the common line-ups; his own label overrides the rule; kill attempts are named spike, burst on a hurt player, pressure in every test (Fable Analysis 19).
-- Round 2, head 1a: level windows stored on eight alive each side at the main fight; their price band "not read" (built after the records), joined on the window's second (co-ordinator, C12's proposal).
-- In the second engine round, how each kill attempt's damage landed (hits inside 0.5 s, as counts) is built before the kind of build is in, since it carries no label; the pool reading of energy is stored beside `energy.py`'s scale, whose users move to it at the fit; death times read one way is held for the fit if it would move a price input (Fable Analysis 19).
-- The price's parts for pairs are given by a rule, not a fixed list (DIRECTION, "The next fit of the price"). A flag made ready is stored by place (by the stand, at home), so no ruling on a flag kept at home is needed. "Actually spikes" is kept as counts of attempts a team a match (Fable Analysis 19).
-- Facts are stored on the up-from-kills numbers event with no card or family; R-557 and R-957 unchanged (Fable Analysis 16).
-- R-989's sixth match stays in; the grid's four states as read (R-990). Steps 2 to 13b and Sentences' choices: each
-  step's "Decided by Claude" in notes 44 and 22; the price's choices in notes 45.
-- Reading 8 stores the fight state and R-1014's three tests as not read, with the reason (no function for them yet).
-- Round-first-readings' checkpoint closes on the trial's reports (run 47503576852), with no second Train batch: a refit
-  would change the price (R-1049; the Train batch 47532971396 stopped on a pair `price_parts` does not list).
-- H1's "8 monk" (R-1036): the slot-8 player only when he is a backline monk by his bar (`common.monk_kind`, R-698), Fable Analysis 11.
-
-## For Opus (Fable never edits `docs/OPUS.md`)
-- The "Price candidates" workflow: wanted, the gain over "as it is" in its table, and the run's tables kept in the artifact.
+1. His answers to items 1 to 5; item 5 first, since round 6 starts after the switch lands (or on 3.13 if he says so).
+2. Round 6 by Reading builders on branches, Fable Analysis 27 reading each changed row; one trial at the end.
+3. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
-- `moments.py all` (4 workers, max_tasks_per_child=4) hangs after 16 matches on Windows / Python 3.12; rerun in rounds
-  with a timeout (it resumes) until Reading fixes it (B5, 2026-12-04).
-- Never print or decode a sealed field. No engine change on main piecemeal (R-898); a chat changes only its lane's
-  files (R-900). Fetch before every push. Say how many plays a fault's fix would move.
+- `moments.py all` hangs after 16 matches on Windows / Python 3.12; rerun in rounds with a timeout (it resumes).
+- On Windows run review.py with PYTHONUTF8=1. Never print or decode a sealed field. No engine change on main
+  piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.
