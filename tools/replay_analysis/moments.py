@@ -1079,8 +1079,6 @@ class Moments:
             def flags(g, u):
                 i = sum(1 for s_, _ in lives if s_ <= u)
                 return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
-            import common
-            TGm = self._team_groups()[tm] if common.FIGHT_BUILD else None      # round 6, item 2: the name is carried by a followed group (`_carry_main`)
             out, prev, together, held = {}, frozenset(), True, frozenset()
             guide = (0, 0)                                    # for how many readings running a part at home has been the larger part with the main team away, and the main team the smaller part at home (see below)
             fallen, lost = set(), {}                          # main team players who died as main team and are still dead (R-392)
@@ -1183,50 +1181,35 @@ class Moments:
                     if hg is not None and len(away) >= 2 and sum(self.at_home(a, u, tm) for a in hg) >= 2: prev = frozenset(hg)
                     else: held = frozenset()
                 out[u] = prev
-            if TGm is not None: out = self._carry_main(tm, out)
             self._mt[tm] = out; self._lost[tm] = lost
         return self._mt[tm][t - t % SPLIT_STEP]
 
-    def _carry_main(self, tm, judged):
-        """The main team carried by a followed group (round 6, item 2, Fable Analysis 28): `main_team`'s judgement stays as it is (the flags, who
-        walks away, the lanes, the guide of the base, R-335, R-392, R-506 and his marks; `judged`, read every SPLIT_STEP on its own chain of
-        nearness as before: fed the followed groups instead, its tests of "together" and of the flags, built for groups of that size, named a lone
-        runner and then nobody, Crew v hook fae27012, hook from 4:01 to 5:58); but the name changes hands only at an event. A team in one group: that group. Two groups merge (R-1094): the merged group. The main team's group divides: the
-        judgement is asked once, of the two parts, over the whole stretch they stay apart (hindsight allowed: the part it names main at more of
-        that stretch's readings), and the answer holds for the whole stretch. Its group all dead (R-392): nobody, until the judgement names a
-        living group again. Returns {reading: the living players of the group that carries the name}."""
+    def _names_main(self, tm):
+        """The main team of the names (round 6, item 2; Fable Analysis 28's fourth read): for the stored names only, never for a play. At each
+        reading the judgement is `main_team`'s as it stands; the name is on the followed group (`_team_groups`) holding most of the players it
+        names, and moves to another group only when the judgement has named that other group for JOIN_S, dated from the second it began (R-579,
+        as every other change is dated). No hindsight over a stretch (tried: a vote over the whole time a team stays divided carried the name back
+        to a parting and went against R-561, where the name changes hands inside such a stretch). Where its group is gone, merged into another
+        or all dead, the name goes with its players, or to the judgement's group. {reading: group label or None}."""
+        K = self.__dict__.setdefault("_nmain", {})
+        if tm in K: return K[tm]
         TGm, S = self._team_groups()[tm], SPLIT_STEP
-        times = sorted(judged)
-        idx = {u: i for i, u in enumerate(times)}
-        mem = lambda g, u: [a for a, l in TGm[u].items() if l == g]
-        def pick(u):
-            c = collections.Counter(TGm[u][a] for a in judged[u] if a in TGm[u])
+        times = list(range(0, self.T + 1, S))
+        def judged(u):
+            c = collections.Counter(TGm[u][a] for a in self.main_alive(tm, u) if a in TGm[u])
             return c.most_common(1)[0][0] if c else None
-        cur, was, out, self._main_gid = None, [], {}, getattr(self, "_main_gid", {})
-        gid_at = {}
-        for u in times:
-            labs = TGm[u]
-            gids = set(labs.values())
-            if cur is None or cur not in gids:                # merged into another group, or all dead
-                c = collections.Counter(labs[a] for a in was if a in labs)
-                cur = c.most_common(1)[0][0] if c else pick(u)
-            else:
-                for g in sorted({labs[a] for a in was if a in labs and labs[a] != cur}):      # a part has divided from it since the last reading
-                    A, B = mem(cur, u), mem(g, u)             # the two parts, followed by their players through whatever other groups they join
-                    def at(ps, w):
-                        c = collections.Counter(TGm[w][a] for a in ps if a in TGm[w])
-                        return c.most_common(1)[0][0] if c else None
-                    va = vb = 0
-                    for w in times[idx[u]:]:
-                        ga, gb = at(A, w), at(B, w)
-                        if ga is None or gb is None or ga == gb: break      # one part dead, or the two together again
-                        a_, b_ = sum(1 for x in judged[w] if TGm[w].get(x) == ga), sum(1 for x in judged[w] if TGm[w].get(x) == gb)
-                        va += a_ > b_; vb += b_ > a_
-                    if vb > va: cur = g
-            was = mem(cur, u) if cur is not None else []
-            gid_at[u] = cur
-            out[u] = frozenset(was)
-        self._main_gid[tm] = gid_at
+        J = [judged(u) for u in times]
+        need = JOIN_S // S
+        cur, was, out = None, [], {}
+        for i, u in enumerate(times):
+            gids = set(TGm[u].values())
+            if cur is None or cur not in gids:
+                c = collections.Counter(TGm[u][a] for a in was if a in TGm[u])
+                cur = c.most_common(1)[0][0] if c else J[i]
+            elif J[i] is not None and J[i] != cur and i + need < len(J) and all(x == J[i] for x in J[i:i + need + 1]): cur = J[i]
+            was = [a for a, l in TGm[u].items() if l == cur] if cur is not None else []
+            out[u] = cur
+        K[tm] = out
         return out
 
     def main_alive(self, tm, t):
@@ -1328,7 +1311,8 @@ class Moments:
 
     def _named(self):
         """Which groups are which, every SPLIT_STEP (round 6, item 2). {second: [group]}, a group {"tm", "gid", "ids", "name", "answer", "reach", "trade"}:
-          main    the group holding most of the main team of R-335 (`main_alive`: the group with the flag job, never the largest for being the largest).
+          main    the group that carries the main team's name (`_names_main`: the group holding most of the main team of R-335, moved only when the
+                  judgement has named another group for JOIN_S). The names' own: the plays read `main_team` as it is.
           split   any other group most of whose players stand on the enemy's ground (R-1093: the other group is the split, whichever is larger and
                   whichever walked away; it is a split while it hits nothing); it stays a split on its way off that ground until it is back with
                   its team, dead, or on its own ground. `answer`: the enemy players in its fight (`_followed`: R-1093, the defenders fighting it),
@@ -1351,10 +1335,7 @@ class Moments:
             groups = {tm: collections.defaultdict(set) for tm in st.teams}
             for tm in st.teams:
                 for a, g in TG[tm][t].items(): groups[tm][g].add(a)
-            main_g = {}
-            for tm in st.teams:
-                c = collections.Counter(TG[tm][t][a] for a in self.main_alive(tm, t) if a in TG[tm][t])
-                main_g[tm] = c.most_common(1)[0][0] if c else None
+            main_g = {tm: self._names_main(tm)[t] for tm in st.teams}
             there = {(tm, g): on_ground(ids, t, st.side.get(foe_of(tm))) for tm in st.teams for g, ids in groups[tm].items() if st.side.get(foe_of(tm)) is not None}
             # a split: a group, not the main team, on the enemy's ground; and it stays a split on its way off it, until it is back with its team, dead, or home
             cand = {k for k in there if k[1] != main_g[k[0]] and (there[k] or (k in live_split and not on_ground(groups[k[0]][k[1]], t, st.side.get(k[0]))))}
@@ -3388,16 +3369,32 @@ class Moments:
         """Numbers differences in the fight a main team stands in (R-351: every fight, not only where the mains meet):
         each a stretch of NUMBERS_MIN_S or more with the same side up, read every 2 s from the fight records."""
         if getattr(self, "_nums", None) is not None: return self._nums
-        S, eps, cur, F, raw = SPLIT_STEP, [], None, {}, []
+        import common
+        S = SPLIT_STEP
         times = list(range(0, self.T + 1, S))
+        FA, FB = {}, {}
         for t in times:
-            f = None
+            per = []
             for tm in self.st.teams:
                 mt = [a for a in self.main_team(tm, t) if self.AL[a][t]]
-                if not mt: continue
-                fs = [g for g in self.fights(t) if g["n"][1] and g["n"][2] and len(g["ids"][tm] & set(mt)) * 2 >= len(mt)]
-                if fs: f = max(fs, key=lambda g: g["n"][1] + g["n"][2]); break
-            F[t] = f
+                fs = [g for g in self.fights(t) if g["n"][1] and g["n"][2] and len(g["ids"][tm] & set(mt)) * 2 >= len(mt)] if mt else []
+                per.append(max(fs, key=lambda g: g["n"][1] + g["n"][2]) if fs else None)
+            FA[t] = per[0] if per[0] is not None else per[1]      # as before: the fight of team 1's main team, failing that team 2's
+            # round 6, item 2, step 4 (R-351: "a numbers advantage is read in every fight on the map, not only where the main groups meet"; with the fights
+            # switch only): where the two main teams stand in two different fights, the other one is read too
+            FB[t] = per[1] if per[0] is not None and per[1] is not None and per[1] is not per[0] else None
+        eps = self._numbers_in(times, FA)
+        if common.FIGHT_BUILD and any(f is not None for f in FB.values()):
+            keep = (self._side, self._side_log, self._stayed, self._level)      # who is given to which fight is read once, on the first of the two
+            more = self._numbers_in(times, FB)
+            self._side, self._side_log, self._stayed, self._level = keep
+            eps = sorted(eps + more, key=lambda e: e["start"])
+        self._nums = eps
+        return eps
+
+    def _numbers_in(self, times, F):
+        """The stretches of a numbers difference in the fights `F` ({reading: a fight or None}); `_numbers` says which fights."""
+        S, eps, cur, raw = SPLIT_STEP, [], None, []
         # a player counts in the fight's numbers only if he stays JOIN_S, and then from when he arrived; one who goes sooner was never a player more
         # (R-350, R-459: Crew v hdm 7:22, six seconds of 8 v 7). One missed reading allowed; a death in it counts at once; so does the end of the match.
         counted = {}
@@ -3631,7 +3628,6 @@ class Moments:
                 e["at"].update(x["at"])
                 e["ns"] += [None] * ((x["start"] - e["last"]) // S - 1) + x["ns"]; e["last"] = x["last"]; e["all"] |= x["all"]
             eps.append(e)
-        self._nums = eps
         return eps
 
     def _split_candidates(self):
