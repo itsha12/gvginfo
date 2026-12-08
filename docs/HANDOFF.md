@@ -42,27 +42,20 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 
 ## Next
 1. Running: the export fix with the store's leftovers (`docs/opus/store-build-plan.md`; item 3 below). Situation 6 is in
-   the review key (20c36fec). At item 1's hand-in: rows f1-45cf-32 and f1-572c-37 changed in the key in his words.
+   the review key (20c36fec). Item 1 handed in (r6-fights a221436b): mend (ii)'s second part stopped (needs a bound, R-465); switch on 14 Classic
+   fail; Fable Analysis 28 reading. f1-45cf-32's check to be written again to the new reading (his words already in).
 2. Round 6 by Reading builders on branches (above), Fable Analysis 28 reading each changed row; item 2 (Fable) after
    item 1's hand-in is read, item 3b after items 3 and 1; one trial at the end.
    At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
    strength and death penalty apart, item 3), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
-3. Report lane, found by store-D (8 December, there before the store): export.py's default `--prices` stand-in never
-   calls `cases.use_stand_in()`, so it stops unless run with `--prices model --series` (as export-reports.yml line 72
-   does); and with the stand-in forced, `example_build` stops at cases.py 195 on a None feature. export-reports.yml runs
-   export with no `--prices` (last run 2 December), so its next run stops. Plan: after the store merges, one Opus builder
-   makes the win model's price export's default with the series passed in, traces the None to its cause, one trial.
-   The same job settles the store's three leftovers (Denning, 8 December: nothing left open): the swap steps removed
-   if trial 1's peaks are under about 8 GB (else kept, with why); lean_report.py retired or kept by name as the local
-   fallback; the numpy pin tried on its trial and on round 6's first, kept only if the five reports then match exactly,
-   else dropped for good and the 1e-9 tolerance is the rule.
-   Also in that job (co-ordinator's call, R-899): the families job's three pieces side by side, if trial 1's peaks
-   put the three together under about 12 GB (else kept in turn, with why). The cards and rows rewrite goes behind a
-   switch, off in trials and run on demand (about 12 of a trial's 20 minutes; the exporter does not read it; the
-   marked-card count is 53 of 59 and tells little; the 323 review-key rows are still scored every trial; the Game
-   review page keeps the cards as last written).
-   Also the gates onto the store (8.5 GB on lean). The ledger by cause is untested until a series with parts exists
-   (the next Train batch's prepare writes one): check it then. The store-* branches are deleted (all in main).
+3. Export fix (bk3-ob-5, branch export-fix 8e782775; trial 48166805524 green, digest unchanged): export defaults to the
+   win model's price with the series; the five unread leads are legitimate (a wiped team at the end); swap removed
+   (peak 4.8 GB); gates on the store (2.2-4.8 GB); families pieces side by side (4 min 19 s); cards/rows behind a
+   switch, off in trials. Merging now, then Development check and one export-reports run. Decided by Claude (R-899),
+   his to overrule: the 1e-9 tolerance covers any report (the noise follows the machine: four more reports moved on
+   Intel Xeon 6975P-C); the numpy pin completed ("X86_V4 AVX512_ICL AVX512_SPR", Haswell) and judged on round 6's
+   trial, kept only if reports then match exactly across machines. The ledger by cause is checked at the next Train
+   batch. The store-* branches are deleted.
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
