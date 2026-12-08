@@ -47,5 +47,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 
 ## Cautions
 - `moments.py all` hangs after 16 matches on Windows / Python 3.12; rerun in rounds with a timeout (it resumes).
+- Local tests run on Python 3.14 like GitHub: `py -3.14` (the pins of .github/workflows/train-requirements.txt are
+  installed there since 8 December); the PC's default `python` is 3.12.
 - On Windows run review.py with PYTHONUTF8=1. Never print or decode a sealed field. No engine change on main
   piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.
