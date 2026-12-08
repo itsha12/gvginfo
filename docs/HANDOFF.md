@@ -10,14 +10,16 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 Seven questions of round 6 (put in the chat 8 December night, each in full; nothing waits on them to build behind switches):
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10); situation 6 is his account of 8 December.
-2. **On hold, being rewritten** (step 1 built as worded does not join HC v cope 1:20 or Dz v Team 6:28: the knot's
-   players are 1,600 to 3,400 from their monks; Fable Analysis 28 rewrites the question). **A knot inside a big fight** (`r6-fights/fa28-read.md` 7): a knot is part of the big fight while within casting
-   range of its own team's monks there, a fight of its own past that (his R-1094 used for fights). Recommended (a).
+2. **When is a small group inside a fight a fight of its own** (rewritten, `docs/fable/fa28-read-2.md` 1; the first
+   recommendation withdrawn, WRONG-TURNS 49): HC v cope 1:20-1:30 and Dz v Team 6:28, one fight or two? (a) their own
+   fights; (b) one fight while the dived team is still one team (its monks reach across); (c) something else. No
+   recommendation; (b) follows from R-1093/R-1094 and is being counted behind a setting.
 3. **One v ohno corrected** (R-1095's example, from the flag objects): One had its flag at the stand 0:32-0:52 and did
    not cap; ohno's lay in ohno's base from before the clock to 4:10. (a) his reading holds: cap at 0:32-0:52, then
    both keep eight. Recommended. And: is leaving the flag by the back door before the doors open usual?
 4. **"Gaining" across exchanges** (hdm v Men H18 3:53): also stored as the trend of holds (68, 66, 30 against 10, 13,
    18 s). Recommended (a).
+9. **Men v Crew 24:00** (fa28-read-2.md 4): the 7 v 8 told from the Dervish's death at 24:00, not 24:26? (a) Recommended.
 5-8. **Item 5's design** (`docs/fable/round6-item5-design.md` 7): Q1 a decision told as a trade, no verdict; Q2 its
    price as the same fight with those players back; Q3 a wait costs from the last second a run would still have got
    there; Q4 the other team's choices listed. Recommended (a) for each; Q4 the lists as written.
