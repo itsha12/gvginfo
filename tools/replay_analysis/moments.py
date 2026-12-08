@@ -3266,16 +3266,27 @@ class Moments:
                         for q in gap: stay[times[q]].add(a)
                 last_in = ti
         self._stayed = stay
+        import common
+        by_kills = common.FIGHT_BUILD
         for ti, t in enumerate(times):
             f = F[t]
             n = {tm: sum(1 for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams} if f is not None else None
             adv = None if n is None or not n[1] or not n[2] or n[1] == n[2] else (1 if n[1] > n[2] else 2)
             if adv and stay[t] and len({n[tm] + sum(1 for a in stay[t] if self.m.team(a) == tm and a not in f["ids"][tm]) for tm in self.st.teams}) == 1: adv = None      # R-579: level with the players who have not left
             now = frozenset(a for tm in self.st.teams for a in f["ids"][tm] if counted[a][ti]) if f is not None else frozenset()
-            if adv and cur and cur["adv"] == adv and t - cur["last"] <= S: cur["last"] = t; cur["ns"].append((n[1], n[2])); cur["all"] |= set(f["ids"][1]) | set(f["ids"][2]); cur["at"][t] = now
+            # round 6, item 1, step 3 (R-552, R-555, R-557; with the fights by who is fighting whom only): a numbers advantage from kills is not the same thing as one
+            # from players away, and runs from the death that makes it. The reason the short side is short is read at every reading as the scenario reads it
+            # (`_short_why`); where a difference from players away is running and kills become the reason, the stretch from kills starts there, and is not a
+            # step of the play before
+            src = None
+            if adv and by_kills:
+                short = next(tm for tm in self.st.teams if tm != adv)
+                src = "kills" if self._short_why(short, frozenset(a for a in f["ids"][short] if counted[a][ti]), t)[1] in ("kills", "wipe") else "away"
+            turn = bool(cur) and src == "kills" and cur.get("src") == "away"
+            if adv and cur and cur["adv"] == adv and t - cur["last"] <= S and not turn: cur["last"] = t; cur["ns"].append((n[1], n[2])); cur["all"] |= set(f["ids"][1]) | set(f["ids"][2]); cur["at"][t] = now
             else:
                 if cur: raw.append(cur)
-                cur = {"adv": adv, "start": t, "last": t, "ns": [(n[1], n[2])], "place": (f["kind"], f["side"]), "ids": {tm: frozenset(a for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams}, "all": set(f["ids"][1]) | set(f["ids"][2]), "at": {t: now}} if adv else None      # ids: the players counted in it
+                cur = {"adv": adv, "start": t, "last": t, "ns": [(n[1], n[2])], "place": (f["kind"], f["side"]), "ids": {tm: frozenset(a for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams}, "all": set(f["ids"][1]) | set(f["ids"][2]), "at": {t: now}, "src": src} if adv else None      # ids: the players counted in it
         if cur: raw.append(cur)
         # a numbers difference is told once: stretches with the same side up and less than a moment's length (NUMBERS_MIN_S) between them are one situation (a player resurrected
         # and killed again; his marks, cope v Team 5:18 and 13:52: "same situation, a continuation"). It runs from the first to the last stretch that is a moment in its own right
@@ -3303,7 +3314,7 @@ class Moments:
         self._level = [e for e in raw if e["level"]]
         groups, good = [], lambda e: e["last"] - e["start"] >= NUMBERS_MIN_S and fought(e)
         for e in raw:
-            if groups and groups[-1][-1]["adv"] == e["adv"] and e["start"] - groups[-1][-1]["last"] <= NUMBERS_MIN_S: groups[-1].append(e)
+            if groups and groups[-1][-1]["adv"] == e["adv"] and e["start"] - groups[-1][-1]["last"] <= NUMBERS_MIN_S and not (e["src"] == "kills" and groups[-1][-1]["src"] == "away"): groups[-1].append(e)
             elif groups and groups[-1][-1]["adv"] != e["adv"] and not good(e) and e["last"] - groups[-1][-1]["last"] < NUMBERS_MIN_S: continue      # the other side up for less than a moment's length is no break either
             else: groups.append([e])
         for g in groups:
@@ -3386,6 +3397,20 @@ class Moments:
         k = {"pit": 4, "base": 3, "front door": 2, "back door": 2, "front footies": 1, "back footies": 1}.get(kind, 0)
         return k if side == own else -k
 
+    def _short_why(self, short, fight_ids, t):
+        """Why the side that is down on numbers in a fight is short at second t: its players not counted in the fight, by where they are (dead, running
+        a flag, on their way, split elsewhere), and the reason the difference is told with (the most of them, kills first). One reading for the
+        scenario of a numbers play and for where a stretch from kills starts (`_numbers`)."""
+        why = collections.Counter()
+        for a in self.st.players[short]:
+            if a in fight_ids: continue
+            if not self.AL[a][t]: why["kills"] += 1
+            elif self.carrying(a, t) or any(r["a"] == a and self._went_to_run(r) - 5 <= t <= r["pickup"] + 60 for r in self.run_starts()) or d(self.P[a][t], self.spawn[short]) < SPAWN_R: why["runner away"] += 1
+            elif self._deep(a, t - t % SPLIT_STEP) is None and self.moving(a, t): why["on the way"] += 1                 # R-488: in neither fight, changing position (walking back from the base res, crossing the map)
+            else: why["split elsewhere"] += 1
+        src = "wipe" if len(fight_ids) <= 2 and why["kills"] >= 5 else max(("kills", "runner away", "split elsewhere", "on the way"), key=lambda k: (why[k], k == "kills", k == "runner away", k == "split elsewhere"))
+        return why, src
+
     def scenario(self, x, s):
         fam, tm, t, foe = x["family"], x["tm"], x["t"], 3 - x["tm"]
         stand = {"own": "own team holds the stand", "enemy": "the enemy holds the stand", "nobody": "nobody holds the stand"}[s["stand"]]
@@ -3412,15 +3437,8 @@ class Moments:
                     "parts": {"size": n, "home": len(home), "split_has_monk": healer, "split": [self.m.roles[a] for a in ids], "way": g.get("way"), "grows": grow}}
         e, side = x["refs"][0], x["triggers"][0]
         short = tm if side == "down" else foe
-        why = collections.Counter()
         fight_ids = e["ids"][short]
-        for a in self.st.players[short]:
-            if a in fight_ids: continue
-            if not self.AL[a][t]: why["kills"] += 1
-            elif self.carrying(a, t) or any(r["a"] == a and self._went_to_run(r) - 5 <= t <= r["pickup"] + 60 for r in self.run_starts()) or d(self.P[a][t], self.spawn[short]) < SPAWN_R: why["runner away"] += 1
-            elif self._deep(a, t - t % SPLIT_STEP) is None and self.moving(a, t): why["on the way"] += 1                 # R-488: in neither fight, changing position (walking back from the base res, crossing the map)
-            else: why["split elsewhere"] += 1
-        src = "wipe" if len(fight_ids) <= 2 and why["kills"] >= 5 else max(("kills", "runner away", "split elsewhere", "on the way"), key=lambda k: (why[k], k == "kills", k == "runner away", k == "split elsewhere"))
+        why, src = self._short_why(short, fight_ids, t)
         runs = []                                        # the numbers it starts with (the first held two readings or more), and each change after that (R-446: numbers that change are told)
         for i_, c in enumerate(e["ns"]):
             if c is None: continue                       # a level reading inside the stretch (shorter than a moment)
