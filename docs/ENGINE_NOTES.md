@@ -2147,6 +2147,37 @@ index pointing here. Read the section for a reading before changing it, and keep
   `main_fight_cases.json` and `split_cases.json` differ beyond the sixth digit only. The price used is the stand-in's (R-904); the win
   model's held-out test: 83% right, log loss 0.3813 against 0.494 from the strength gap alone.
 
+- Round 6, item 4 (branch `r6-flags`; R-1081; brief `docs/fable/round6-item1-brief.md` section 6): `flagstate.py` gains three stored
+  readings, judged by nothing (R-496). `run_at(M, t)`: (a) each team's flag in the four words of `flag_at` and, while it is out (carried,
+  or in hand at the stand), the carrier's running seconds to the stand (`run_s`, his distance over CARRY_SPEED; 0 in hand at the stand),
+  the distance's source each second (`dist_how`: "walked", `hallmap.walk` to the stand, else "straight line: no walk from here") and
+  whether he is going towards it (nearer than TOWARDS_S = 3 s before; not read at a carry's first second); `diff_s`, team 1's less team
+  2's while both flags are out; `next_s`, each team's seconds to its next cap from wherever its flag is (out: `run_s`; at home or on the
+  ground: the nearest living player's walk to it at RUN_SPEED and the flag's walk on to the stand at CARRY_SPEED), `next_diff_s`; and
+  `gaining` (R-1081), the team nearer its next cap on `next_s` while it is not ahead on the tally, read only while a flag is out on one
+  side at least. `cap_links(M)`: (c) every capture with the capping team's lead just before and with the cap landed (sized as
+  `flagchain` sizes a cap link) and each chain whose story (its own links and those of the chains it continues) holds it, with its place
+  in that story; `not_a_link` says why where none does. `record(M, over, nm)`: (b) the per-second block stored as
+  `decisions.bodies["flags"]` (each flag's standing and carrier, the stand's owner, `run_s`, `towards`, `next_s`, `diff_s`,
+  `next_diff_s`, `gaining`, `caps`; about 15 to 30 kB a match).
+  - Decided by Claude (for him to overrule): `next_s` and gaining read a flag at home or on the ground too. Read on "both flags out"
+    alone, as the brief worded it, his own gaining call at Men v HC 9:49 is not held (HC's flag is at home: Men carry from 32.5 s at
+    9:40 to the cap at 10:03, HC's next cap 55 to 57 s away). Gaining needs a flag out on one side at least: with both at home (SKT v
+    Team 0:50 to 5:19) `next_s` alone read a team "gaining" with no run under way. TOWARDS_S = 3 s. The walk to a flag is at RUN_SPEED,
+    the carry at CARRY_SPEED.
+  - The development set (82 matches, 92,250 match seconds): flag-seconds at home 83,121, carried 45,950, at the stand in hand 14,715, on
+    the ground 40,714. Every carried second with a living carrier had a walked distance (45,869; the other 81 the carrier dead that
+    second): no straight line was used. `next_s` read on 183,177 of 184,500 team-seconds; not read: 1,109 a flag lying where its last
+    carrier's place is not known, 133 no living player with a place, 81 a dead carrier. Both flags out (`diff_s`) 14,387 s; `next_diff_s`
+    91,223 s; gaining 28,620 s. Captures 1,017: 888 a link of a chain, 119 moved the lead under PART_RUN_GAIN (a flag already in hand at
+    the stand counts a full flag, so its cap moves the lead little), 10 in no chain's span.
+  - The five checks of the brief, by the second, are in the hand-in (Men v HC 9:49 gaining Men; Crew v hook 3:45 gaining hook in both
+    games of that name, fae27012 and 07b6b99a; hdm v Men's chain calls, H18 3:53 reads Men gaining where he called hdm; One v ohno
+    0:52 to 5:08; SKT v Team). Two differ from the brief's words, and the reading was left as the replay shows it (R-465): One v ohno,
+    ohno's flag lies on the ground from before the match clock to 4:10 (put down at -0:33.9 about 2,000 from its spawn by its back door,
+    gvg.report's flag object agreeing), not at home; One's flag is in hand at the stand 0:32 to 0:53, put down there with no capture and
+    returned at 0:53.6. SKT v Team, SKT's flag is put down at 0:11 in the greater stand and returned at 0:23.5, at home after.
+
 ### 50. The kill to make as a measured rate: the record (round 5, item 11; R-1084, R-1086, R-1088, R-1089; `killrate.py`, branch `r5-ratio`)
 - What it is. A stored record only (`moments.R5_RECORDS["kill_terms"]`, stored as `kill_terms` beside round 4's records); no play, job, call or
   result reads it (R-496). The reading's own module is `killrate.py`. For every second to `Moments.over`, every fight holding both teams
@@ -2303,3 +2334,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   moments, execution records and measures, the valued measures). 8ba7170e's numbers play reads as round 4 and run 47943394489 had it, so the
   one spoiled run was 47953810332, and round 4's stored digest needs no making again. The report files that differ from the branch's (made
   5 December, before rounds 2 to 4) give the same figures as run 47943394489, made before the fix.
+- Round 6, item 4 (branch `r6-flags`, ENGINE_NOTES 49 for the readings): `elsewhere`'s `gaining` at a decision's start and end is now
+  `flagstate.run_at`, the same function as `bodies["flags"]` each second, so the two cannot disagree; the reading before it (flag part
+  plus the following runner's, while not ahead) is kept beside as `gaining_parts`, and `run` holds each team's `run_s`, `next_s`,
+  `diff_s`, `next_diff_s` and `nearer`. Each "after our cap" carries `chain_at_cap` (the capping team's lead before and after, the
+  chains whose story holds the cap and its place in each; `flagstate.cap_links`). `bodies["flags"]` is the per-second block of item 4.
+  No play reads any of it (R-496).
