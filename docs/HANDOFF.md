@@ -8,15 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Open, 7 December night: Fable Analysis 27's batch 5 (docs/fable/fa27-digest-batch5.md; round 5's trial 47969441591 passed: 323 Classic, 15 truths, plays the same as round 4's in all 1,010 matches).**
-  1. Merge round 5 (engine-round-5 3659a8a8) to main? It moved no play and gives no rows to mark; it stores the kill ratios and every decision. Recommended: yes; then delete the r5-* branches, keep r5-fights.
-  2. Two groups each going to the other's base (NwAy v hook from 0:04, https://gvg.report/report/dae60f33-00a0-5b98-ae10-69a8b5424269#map): (a) both splits, a base trade, each defence whoever stayed home; (b) one split, one answer; (c) else. Recommended (a).
-  3. A group that answered a split and follows it home (Crew v hook 3:00 to 5:08, https://gvg.report/report/07b6b99a-d32b-5ab2-a6a0-542a1045f980#map): (a) the answer while the group it chases is in front of it, a split only if it then stays and hits their NPCs or base; (b) a split once on their side; (c) once it first hits their NPCs. Recommended (a), his "Crew defends with five".
-  4. Set 3: keep and mark, no new set. Situations 1 to 5 and 7 to 10 can be marked now; situation 6 (Crew v hook 5:08) has three lines that do not agree and is checked first. Start one read-only builder to redraw the ten pages on round 5's engine and list any line that differs? Recommended: yes.
-  5. Commentary game: hold v cope, 25 September (https://gvg.report/report/3b9c897a-99fb-59ed-ad6f-1c2ae0348745#map), recommended; OG v Team second if he does two.
-  6. Branch claude/opus-unpriced-1338c1: merge its one document to main (documents only, a first line saying its figures are on the win model's price and not cited until the one fit), then delete the branch? Recommended: yes.
-  7. Gaining on flags (R-1081) cannot be read from what is stored: a read-only builder job (each runner's seconds to the stand by the second, read against his calls in three games). Now, or fourth in round 6 as Fable orders it?
-  8. Fable's "Decided by Claude" to overrule or keep: a stand-off no longer ends a fight (R-464); the main team kept only for who is away; an even ratio cell named with its rate; the stay's edge by its length not reported.
+- **Answered 7 December night: Fable Analysis 27's batch 5, items 1 to 8.** 1: yes, round 5 merged into main (engine-round-5 3659a8a8; trial 47969441591: 323 Classic, 15 truths, plays the same as round 4's in all 1,010 matches); the r5-* branches merged into it deleted; r5-fights kept, and r5-f1, r5-f2, r5-f3, r5-joined (the fit's build, off) and r5-main-team (item 14c) kept, their work not being on main. 2 and 3: R-1091 (two groups each going to the other's base are both splits, a base trade) and R-1092 (a group that answers a split and follows it home stays the answer; a group is named by what it is doing), as recommended. 4: as recommended, set 3 kept and marked, no new set; the read-only builder redrawing the ten pages on round 5's engine is starting. 5: he will commentate HC v Men and Men v yM, his own choice, not hold v cope. 6: "Keep": the branch claude/opus-unpriced-1338c1 stays as it is. 7: as recommended, gaining on flags (R-1081) is built fourth in round 6. 8: "Nothing to overrule": Fable's batch 5 "Decided by Claude" list stands as written (a stand-off no longer ends a fight, R-464; the main team kept only for who is away; an even ratio cell named with its rate; the stay's edge by its length not reported).
 - **Answered 7 December: when is it one fight.** Both rows read as the new grouping does (Men v RACK 15:20 is 3 v 5 at the door; Men v hold 10:40 three defending): numbers are counted where players fight each other, (b). Filed in his words in the review key (main 34968366; open checks added, 323 Classic still pass). Round 6 builds it first.
 - **Sent 7 December: the cost of running a flag and what the stay buys** (fa27-digest-batch3.md section 1), a reading, not advice; no question.
 - **Answered 7 December: R-1090.** 'Expected' for a kill to make is said of the edge, as Fable recommended.
@@ -56,7 +48,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-07; rulings to R-1090, SO THE NEXT RULING IS R-1091)
+## State (2026-12-07; rulings to R-1092, SO THE NEXT RULING IS R-1093)
 - Fit of record: round 2's Train batch 47206431538 (batch 18; held-out log loss 0.347). Counted 1,007; no new matches
   taken in (R-1006); every match to November is taken in, 24 of 1 to 3 December not fetched (R-1033). Price jobs 1 and 2 merged (1f9ec552: the price's parts with the series; the steady price and the
   ledger, `tools/golden/ledger.py`); the speed changes on main (a17e4eec, R-1011), not yet run on GitHub; the proving

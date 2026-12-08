@@ -352,8 +352,13 @@ energy, degen, execution; the last section says where every ruling no other page
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the
   crossing.
-- Not a split: the last one or two of a main team that wiped, left behind (R-442); defenders chasing an enemy split out
-  of their own base, who set off while it is still out and take no NPC (review key s1-20, s1-26).
+- Not a split: the last one or two of a main team that wiped, left behind (R-442). A group that went out to answer a split
+  and follows it home stays the answer while the group it chases is in front of it, until that group is dead or back with
+  its team; if it then stays on their ground and hits their NPCs or base, it is a split from that second (R-1092, refining
+  review key s1-20, s1-26; Crew v hook 3:00 to 5:08). A group is named by what it is doing, not by when it left.
+- Two groups each going to the other's base at once are both splits, a base trade, and neither is the answer; each
+  team's defence is whoever it left at home (R-1091; NwAy v hook 0:04). *Not built yet:* the engine still names the
+  split by who left first; round 6 rebuilds it on these two rulings.
 - It counts from when it can do something: at the enemy's footmen, base or pit, or met by a defender (R-440). Its decision
   moment is when it is committed (R-562): for most the crossing to the enemy's side (R-458).
 - It is told once while it is defended and nobody collapses on it, with each change of its numbers beside it, and cut

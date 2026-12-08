@@ -2,6 +2,16 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-07 (round 5 merged into main, engine-round-5 3659a8a8)
+- Round 5 (the kill to make and each decision stored beside the plays, nothing reads them, R-496) merged with his yes, no conflict.
+- Trial 47969441591 at d5bd342d: 323 Classic, 15 truths, plays the same as round 4's in all 1,010 matches; pressure join and trial-output ff9b30f6.
+- Gates on GitHub's runners: `tools/golden/lean.py` loads the plays without the records no gate reads (memory 17.2 to 8.5 GB); pressure join the same.
+- Cache fault fixed: `tested.py` keyed by the match's id, not `id(m)`; `moments.py`'s split answer kept per split (ENGINE_NOTES 51, with the audit).
+- Development check 47985213950 (engine-round-5 against main 499592f8): 82 matches, 0 errors, 323 Classic pass, 6,935 plays the same.
+- Readability test 7 passed; its eleven wording items in `modelpage.py`. His one-fight answer on two review key rows (open checks; 323 Classic).
+- R-1091 (a base trade: both splits) and R-1092 (an answer that follows a split home stays the answer); DEFINITIONS (splits). docs/fable/fa27-digest-batch5.md.
+- HANDOFF: batch 5's eight items answered (8: nothing to overrule); the r5-* branches merged into round 5 deleted; five with work not on main kept.
+
 ## 2026-12-07 (round 4 merged into main, engine-round-4 c43cd227)
 - Round 4 (the state each second, its stretches, the state moments, job stretches, flag chains; R-1064 by the second) merged, no conflict; trial 47874706915.
 - Three moment kinds not ready (R-496; Fable Analysis 27): capped and nobody sent, their runner set off with none of ours out, free with no pickup; `statemoments.NOT_READY` marks them, nothing reads them.
