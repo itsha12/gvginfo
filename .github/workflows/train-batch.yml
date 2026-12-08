@@ -477,6 +477,12 @@ jobs:
           cache-dependency-path: .github/workflows/train-requirements.txt
       - name: Install the model libraries
         run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - name: More swap (the coverage count reads the whole plays file, about 17 GB at its peak, on a 16 GB runner)
+        continue-on-error: true
+        run: |
+          # without it the runner starved and lost contact on both 3.14 trials (47990368511, 48062274266); on 3.13 it squeezed through
+          f=/mnt/swapfile.extra; sudo fallocate -l 16G $f 2>/dev/null || { f=/swapfile.extra; sudo fallocate -l 12G $f; }
+          sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f; free -g; df -h / /mnt | tail -2
       - uses: actions/download-artifact@v8
         if: ${{ github.event.inputs.trial == 'no' }}
         with:
