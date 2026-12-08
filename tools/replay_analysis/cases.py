@@ -5717,7 +5717,7 @@ def pressure_report(path, out_json=None, jobs=2):
     FC = common.counted(_plays(path))["flag_cost"]
     tasks = [(rid, [(r["tm"], r["target"], r["t"], r["s"], r["killed"]) for r in FC[rid]["attempts"]], [(d["id"], d["t"], d["spike"]) for d in FC[rid]["deaths"]]) for rid in sorted(FC)]
     rids = [x[0] for x in tasks]
-    del FC; import gc; gc.collect()                         # the file is let go before the workers start: none of them holds it
+    del FC; _store().clear(); import gc; gc.collect()       # the file is let go before the workers start (the store's cache emptied too): none of them holds it
     tot, nsd, na, nk = collections.defaultdict(lambda: [0, 0, 0, 0]), 0, 0, 0
     with common.pool(jobs) as pool:
         for res, a, b, c in pool.imap_unordered(_pressure_one, tasks, chunksize=2):
