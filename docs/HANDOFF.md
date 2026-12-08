@@ -48,6 +48,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    does); and with the stand-in forced, `example_build` stops at cases.py 195 on a None feature. export-reports.yml runs
    export with no `--prices` (last run 2 December), so its next run stops. Plan: after the store merges, one Opus builder
    makes the win model's price export's default with the series passed in, traces the None to its cause, one trial.
+   The same job settles the store's three leftovers (Denning, 8 December: nothing left open): the swap steps removed
+   if trial 1's peaks are under about 8 GB (else kept, with why); lean_report.py retired or kept by name as the local
+   fallback; the numpy pin tried on its trial and on round 6's first, kept only if the five reports then match exactly,
+   else dropped for good and the 1e-9 tolerance is the rule.
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
