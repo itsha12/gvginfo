@@ -2,6 +2,16 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-08 (the plays-file store merged into main, store 4942bd76; Denning's yes to build it)
+- `tools/golden/plays_store.py`: an index of byte spans beside the plays file (19.5 MB, written in 61 s); each match's record and each moment
+  record read part by part on demand, under a 512 MB budget (least recently used dropped). No copy of the data; the plays file stays the archive.
+- Read through it: cases.py's six loads and the price's records line (`_plays`, `fields`), lean_report.py, coverage.py, `review.py execution`,
+  the pressure report (its lean shim removed). The gates stay on lean.py. Workflows carry the store; `GVG_STORE=require` stops a job without it.
+- Tests: `store_test.py` on the development set (Python 3.14): the store equals a plain load; 19 files byte-identical at budget 0, nothing changed in place.
+- Trial 48154934632 green: 14 reports byte-identical to 48128919043, three within 1.5e-13, opening_cases by 8.6e-16 (runner noise: identical
+  to whole-load runs 48080881612 and 48062274266; now a sixth such report, ENGINE_NOTES 9); digest the same; coverage byte-identical.
+- Peaks: every report 2.2-4.0 GB (11.2 before), pressure parts and join 2.2-2.3 GB (8.5-8.6); execution 737 to 448 s. Swap steps kept for now.
+
 ## 2026-12-08 (Python 3.14 merged into main, py314-switch 561fbd35)
 - The engine runs on Python 3.14 with the newest pinned libraries (train-requirements.txt), Denning's yes; every workflow on 3.14.
 - `common.runtime()` in every cache key and in `moments._engine_key`; every pool made by `common.pool` (fork on Linux); pressure_split replaces it.

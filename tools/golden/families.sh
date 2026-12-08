@@ -50,6 +50,9 @@
 # FAMILIES_BATCH_ADDED=1 (a run that takes a batch in; the workflow sets it when `batch.py add` changed the counted list): the plays and the moments of
 # the matches read before must agree with the digest as always; their execution records may differ (the usual rank of a prot moves with the matches
 # that count, R-906), which is said and fails nothing; and the digest is made again from this run's plays, the new matches in it.
+# The store (tools/golden/plays_store.py): `run` and `plays` write <work dir>/plays.json.store right after the plays file (step `store`), an index of
+# byte spans by which the reports and coverage.py read each match's record part by part instead of holding the 3.3 GB file (17 GB) whole. The
+# workflow carries it beside the plays file; with GVG_STORE=require the steps that read the plays file stop if it is missing (R-460).
 # FAMILIES_DEV=1 reads the development set only (a quick check of the script in a chat: most truths and tests are then too few to call).
 set -u
 MODE=${1:?run, read, plays, gates, pressure-part, pressure-join, reports, finish or model}; W=${2:?work dir}
@@ -150,6 +153,14 @@ read_all() {         # read_all <workers>: the plays file, from the matches alre
   fi
 }
 
+write_store() {      # the store beside the plays file (plays_store.py): what the reports and coverage.py read the file through
+  step store python3 "$G/plays_store.py" write "$PLAYS" || { echo "STOPPED (R-460): the store of $PLAYS could not be written; see $LOGS/store.txt"; exit 1; }
+}
+
+need_store() {       # with GVG_STORE=require (the workflow), a plays file with no store beside it stops the step (R-460): never a silent load of the whole file
+  if [ "${GVG_STORE:-}" = require ] && [ ! -s "$PLAYS.store" ]; then echo "STOPPED (R-460): no store at $PLAYS.store and GVG_STORE=require (the step \`plays\` writes it; the workflow carries it)"; exit 1; fi
+}
+
 record() {           # record <out dir>: families_run.json from the steps table, the logs and the failures (the FAILED of this run and every failed*.txt left in <work dir>)
   local out=$1
   { printf '%s\n' "${FAILED[@]:-}"; cat "$W"/failed.*.txt 2>/dev/null; } | awk 'NF && !seen[$0]++' > "$W/failed.txt"
@@ -192,6 +203,7 @@ if [ "$MODE" = run ]; then
   OUT=${3:?out dir}; KEY=${4:?review key}; JOBS=${5:-2}
   mkdir -p "$OUT"
   read_all "$JOBS"
+  write_store
   gates "$OUT" "$KEY"
   EXEC_PID=""
   if [ "${FAMILIES_PARALLEL:-0}" = 1 ]; then
@@ -225,6 +237,7 @@ elif [ "$MODE" = plays ]; then
   fi
   STEPS="$W/steps.plays.tsv"
   read_all "$JOBS"
+  write_store
   grep -h "taken up where it stopped" "$LOGS/moments.txt" | cut -c1-300      # how many matches the shards delivered and how many were read here
   # the other three gates (2.4 min) run in the step `gates`, on a machine of their own beside the reports (speed change 5); FAMILIES_GATES_HERE=1
   # runs them here, as before
@@ -245,6 +258,7 @@ elif [ "$MODE" = pressure-part ]; then
   K=${3:?which part}; N=${4:?of how many}; JOBS=${5:-2}
   [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
   mkdir -p "$W/pressure"
+  need_store
   STEPS="$W/steps.pressure-$K.tsv"; : > "$STEPS"
   step "pressure-part-$K" python3 "$G/pressure_split.py" part "$PLAYS" "$K" "$N" "$W/pressure/part-$K.pkl" --jobs "$JOBS" || { echo "STOPPED (R-460): part $K of $N of the pressure report did not finish"; exit 1; }
   exit 0
@@ -252,6 +266,7 @@ elif [ "$MODE" = pressure-join ]; then
   OUT=${3:?out dir}; N=${4:?how many parts}
   [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
   mkdir -p "$OUT"
+  need_store
   STEPS="$W/steps.pressure.tsv"; : > "$STEPS"      # the row `pressure`, as when one machine ran the report (finish looks for it)
   PARTS=(); for k in $(seq 0 $((N - 1))); do PARTS+=("$W/pressure/part-$k.pkl"); done
   step pressure python3 "$G/pressure_split.py" join "$PLAYS" "$OUT/pressure_cases.json" "${PARTS[@]}" || FAILED+=("the report pressure stopped (pressure.txt)")
@@ -261,6 +276,7 @@ elif [ "$MODE" = reports ]; then
   NAMES=$(report_group "$GROUP") || { echo "no group of reports is named $GROUP (one of: $REPORT_GROUPS)"; exit 2; }
   [ -s "$PLAYS" ] || { echo "STOPPED (R-460): no plays file at $PLAYS (the step \`plays\` first)"; exit 1; }
   mkdir -p "$OUT"
+  need_store
   STEPS="$W/steps.$GROUP.tsv"; : > "$STEPS"
   for name in $NAMES; do report "$name" "$OUT" "$JOBS" || FAILED+=("the report $name stopped ($name.txt)"); done
   printf '%s\n' "${FAILED[@]:-}" | awk 'NF' > "$W/failed.$GROUP.txt"

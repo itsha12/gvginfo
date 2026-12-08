@@ -27,6 +27,7 @@ env:
   RUN_ID: ${{ github.event.inputs.run_id }}
   RUN_COMMIT: ${{ github.event.inputs.run_commit }}
   FINISH: ${{ github.event.inputs.finish_commit }}
+  GVG_STORE: require      # the plays file through its store (tools/golden/plays_store.py); an engine older than the store loads it whole, as before
 
 jobs:
   compare:
@@ -49,6 +50,8 @@ jobs:
         run: |
           git config --global user.name "gvginfo-bot"
           git config --global user.email "gvginfo-bot@users.noreply.github.com"
+          # the store's writer as this workflow's commit has it, kept before the checkout below (the run's commit may be older than the store)
+          cp tools/golden/plays_store.py /tmp/plays_store.py
           git checkout -q "$RUN_COMMIT"
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
           gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n prep -D /tmp/state
@@ -57,6 +60,7 @@ jobs:
           tar -xzf /tmp/state/prep.tgz -C /
           git add -A && git commit -qm "prepared state (local only)" --allow-empty
           mkdir -p /tmp/families && gunzip -c /tmp/fam/plays.json.gz > /tmp/families/plays.json
+          python3 /tmp/plays_store.py write /tmp/families/plays.json      # the store beside it (the artifact carries none)
           ls -la /tmp/families
       - name: The win model's held-out chance every 5 s
         working-directory: tools/replay_analysis

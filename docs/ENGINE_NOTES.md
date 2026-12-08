@@ -191,16 +191,50 @@ index pointing here. Read the section for a reading before changing it, and keep
   was made again on 3.14 (trial 48128919043, "new readings"; the same as trial 48062274266 made).
   Every job that reads the plays file whole (3.3 GB of JSON,
   about 17 GB once read) adds 16 GB of swap first: each peaked at the 16 GB runner's ceiling on 3.13 and 3.14 alike, and
-  runners starved and lost contact (trials 47990368511, 48062274266, 48080881612, 48098110475). The reports therefore run
-  through `tools/golden/lean_report.py` (cases.py unchanged): it drops the three largest record parts no report reads
-  (`state`, `kill_terms`, `decisions`) as the file is parsed, and a report that asks for one stops by name (R-460); 17.2 to
-  11.2 GiB a report, files byte-identical. coverage.py walks every part of a record, so it loads the file whole. The
-  lasting fix, a store by match and part read on demand, is a later tooling job; until then, a report that starts to
-  read one of the three parts names it in `lean_report.KEEP_TOO`. Byte-identical across two GitHub runs fails by chance
-  in five reports (flag_cases, flag_ladder, numbers_cases, attempts, positions): their fitted figures differ in the last
+  runners starved and lost contact (trials 47990368511, 48062274266, 48080881612, 48098110475). The reports, coverage.py and the pressure report read the plays file through a store
+  (`tools/golden/plays_store.py`, since 8 December 2026; before, `lean_report.py` dropped three record parts as the file was
+  parsed, 17.2 to 11.2 GiB a report). The store is one small index beside the plays file, `<plays file>.store` (19.5 MB for
+  1,010 matches), holding no copy of the data: the byte span of each top-level value, of each match's record
+  (`flag_cost[rid]`) and each of its parts, and of each moment record and each of its fields. A part is read by seeking to
+  its span and parsing exactly those bytes, so it is the value a whole load gives, by construction. `plays_store.py write
+  <plays file>` makes it in one pass (61 s for the 3.3 GB file; families.sh's `store` step, right after `moments.py all`); a
+  `.gz` file is refused (gunzip first). The index records the file's size and digests of its first and last MiB and of the
+  whole: a store that does not match its file stops the run (R-460), and `plays_store.py check <plays file>` checks the
+  whole digest and that the store put back together equals a plain load, in the same order. `plays_store.load(path)` gives
+  the usual `D`: `matches`, `plays`, `errors` read whole; `flag_cost` a mapping of light handles by match, each a mapping of
+  that match's parts, a part read only when asked for; `records` a sequence of moment-record handles, each field read when
+  asked for, and `plays_store.fields(records, names)` reads chosen fields of every moment record one record at a time (the
+  price's four, cases.py `price_rows`). Handles are mappings, not dicts: `dict(h)` and `.items()` fetch every part, while
+  `json.dumps`, `deepcopy` and pickling one stop with a TypeError, loud rather than wrong. Every part read is kept in one
+  cache per process, sized by its span's bytes; past the budget (`GVG_STORE_BUDGET`, MB of JSON text, default 512, about
+  2.5 GB in memory) the least recently used are dropped and read again when next asked for; `plays_store.clear()` empties
+  it before a pool forks (the pressure report). The switches: no store beside the file, or `GVG_STORE=off`, is a plain
+  `json.load` as before (chats, the development set, compare.py and old engines are untouched; `lean_report.py` keeps its
+  lean drop there); `GVG_STORE=require` (set by every workflow job that reads the plays file) stops if the store is
+  missing, so a lost artifact is never a silent whole load; `GVG_STORE_BUDGET=0 GVG_STORE_CHECK=1` reads every part again
+  on every use, keeps every object handed out and compares each with its text at exit, stopping (exit 3) if a report
+  changed one in place. The test: `tools/golden/store_test.py <plays file> <work dir>` (every report of families.sh and
+  coverage.py against a `GVG_STORE=off` run, byte for byte, with the budget at nought and the check on; on the
+  development set on Python 3.14, all 19 files byte-identical, 40 runs). Each load says on stderr which load it used. On
+  the full file (trial 48154934632) every report peaked at 2.2 to 4.0 GB (11.2 before), the pressure parts and join at 2.2
+  and 2.3 GB (8.5 and 8.6), most of them faster (execution 737 to 448 s); coverage.py byte-identical in 2 min. Who loads
+  through it: cases.py (its six loads, through `_plays`), `lean_report._load` (the plays file named on its command line),
+  coverage.py, `review.py execution` and the exporter (through cases.py; `tools/report/export.py` unchanged, its files on
+  the development set byte-identical with and without the store). The gates stay on `lean.py` (8.5 GB). The swap steps
+  stay until a later change removes them. Byte-identical across two GitHub runs fails by chance
+  in six reports (flag_cases, flag_ladder, numbers_cases, attempts, positions, and opening_cases, seen in the store's
+  trial 48154934632: its file is byte-identical to whole-load runs 48080881612 and 48062274266, and 48128919043's to
+  48098110475's, so it flips between two versions by runner whatever the load): their fitted figures differ in the last
   float digits, about one part in 10^12, by the runner's CPU. Whole-load trials 48080881612 and 48098110475 differ so in
   group a, and lean trial 48128919043's group a is byte-identical to 48080881612's; on one machine lean and whole load
-  give byte-identical files. Compare those five on one machine, or to a tolerance.
+  give byte-identical files. Compare those six on one machine, or to a tolerance.
+- cases.py imports one file from the tooling folder: `tools/golden/plays_store.py`, by file path (`cases._store`,
+  `importlib.util.spec_from_file_location`), so that tools/golden's `lineup.py` never shadows the engine's on `sys.path`. It
+  is in no cache key: cases.py is a report module (`cache.REPORT_LAYER`) and plays_store.py lies outside
+  `tools/replay_analysis/`, so a change to it rebuilds nothing. It changes how the plays file is read, never what is in
+  it: a change to plays_store.py is tested by `store_test.py` (byte-identical reports), not by a Development check. The
+  edit to cases.py moved `moments._engine_key` once (cases.py is in it), so a run stopped half way across the merge reads
+  its matches again.
 - Running it locally (moved here from the handoff, R-920). `git fetch --depth 1 --no-filter origin
   +replays:refs/remotes/origin/replays`; `pip install -r .github/workflows/train-requirements.txt` (Python 3.14, the
   GitHub runs' setup; the PC's own Python is Denning's call, and its cache keys differ by `common.runtime()`). On 2 cores the development set and
@@ -1336,6 +1370,8 @@ index pointing here. Read the section for a reading before changing it, and keep
 
 ### 37. Bundle 4 on its branch: story, records, line-up, gates, stage D, jobs
 - Archived (history; bundle 4 was merged into main on 2026-11-30, R-892): the body of this section is in `docs/engine_notes/archive.md`.
+- The plays-file store (8 December 2026): the reports read the plays file by match and part on demand, through
+  `tools/golden/plays_store.py`; how it is built and switched, section 9.
 
 ### 38. Before the next training run (R-398)
 - Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md

@@ -11,6 +11,9 @@ workers (its own note). Here the same function runs twice, each time with its po
       cases.py's pressure report once more, its pool handing back the saved results instead of reading the replays again: the summing, the table, the
       rule and the file are cases.py's own. Stops (R-460) unless the parts hold every match of the plays file once, and no other.
 
+The plays file is loaded by cases.py itself, through the store beside it (tools/golden/plays_store.py: each match's record read when the report
+asks for it), so it fits a 15 GB machine without the lean load this file used to put in cases.py's place.
+
 The test of the change: the joined file equals the one the report writes on one machine (`pressure_cases.json` of the run before).
 """
 import os, pickle, sys
@@ -19,19 +22,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "replay_analysis"))
 import cases  # noqa: E402  (the engine's own report; nothing of it is changed here)
 import common  # noqa: E402  (common.pool: the one place the engine makes its pools, the one replaced here)
-import json  # noqa: E402
-import lean  # noqa: E402  (tools/golden/lean.py: the plays file as the gates read it)
-
-
-class _LeanJson:
-    """cases.py's `json` while its pressure report runs here: the plays file is loaded with only the record parts the gates keep (lean.KEEP holds
-    `attempts` and `deaths`, all the report reads of it), so it fits a 15 GB machine: whole, round 5's file took 17 GB at its peak and the join's machine
-    stopped answering (run 47953810332). Every other use of json is json's own."""
-    def __getattr__(self, k): return getattr(json, k)
-    def load(self, f, **kw): return json.load(f, object_hook=lean._keep, **kw)
-
-
-cases.json = _LeanJson()
 
 _REAL_POOL = common.pool          # cases.pressure_report opens its pool with common.pool (the 3.14 switch: fork on Linux, said once)
 _USED = []                        # each replacement pool notes it was opened, so a report that bypasses it stops (R-460) instead of reading all

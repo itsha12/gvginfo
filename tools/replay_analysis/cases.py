@@ -83,7 +83,7 @@ Usage:  python3 cases.py test <plays file from `moments.py all`> [--json <out.js
         python3 cases.py <report> <plays file> ... [--series <file>]                     every report is priced by the win model's held-out series (the default, R-981; the file: --series, GVG_WINMODEL_SERIES)
         python3 cases.py <report> <plays file> ... --prices stand-in                     the same report on the stand-in's price, by name only (for comparison)
 A reading tool over the plays file: it writes no prepared data and is in no cache key (cache.REPORT_LAYER)."""
-import collections, json, math, os, re, sys
+import collections, itertools, json, math, os, re, sys
 import numpy as np
 from common import REPO, RES_EVERY
 
@@ -113,10 +113,24 @@ cl = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
 
 
 
+def _store():
+    """tools/golden/plays_store.py, imported by file path (tools/golden's lineup.py must not shadow the engine's); in no cache key."""
+    if "plays_store" not in sys.modules:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("plays_store", os.path.join(REPO, "tools", "golden", "plays_store.py"))
+        mod = importlib.util.module_from_spec(spec); sys.modules["plays_store"] = mod; spec.loader.exec_module(mod)
+    return sys.modules["plays_store"]
+
+
+def _plays(path):
+    """The plays file, through tools/golden/plays_store.py: the store beside it read on demand, else a plain load."""
+    return _store().load(path)
+
+
 # ---- the matches and the positions
 def load(path):
     import common, strength, cache
-    D, idx = common.counted(json.load(open(path))), common.replay_index()      # without the games kept as tests only (R-866)
+    D, idx = common.counted(_plays(path)), common.replay_index()      # without the games kept as tests only (R-866)
     usual = json.load(open(os.path.join(REPO, "data", "benchmarks", "flag_arrival.json")))["usual"]
     by = collections.defaultdict(list)
     for k, v in usual.items(): by[k.split("|")[0]].append(v)
@@ -157,7 +171,7 @@ def price_rows(D, M):
     """Every position the run holds, with whether its team won: each moment and each flag or boost play, at its
     start and, where the match is still going, 90 and 180 s on."""
     X, y, g = [], [], []
-    src = [(r["rid"], r["team"], r["state"], r["after"]) for r in D["records"]] + [(p["rid"], p["team"], p["state"], p["after"]) for p in D["plays"] if "state" in p]
+    src = itertools.chain(_store().fields(D["records"], ("rid", "team", "state", "after")), ((p["rid"], p["team"], p["state"], p["after"]) for p in D["plays"] if "state" in p))      # one record's fields at a time
     for rid, team, st, af in src:
         m = M[rid]
         if not m["winner"] or "npcs_lost" not in st: continue
@@ -4622,7 +4636,7 @@ def exec_say(path, pre, at=None, bench_file=None):
     """The execution sentence of every play of a match that has one (from the second given): `cases.py execution-say <plays file> <report id> [m:ss]`. The benchmark is
     the kept report's (`data/model/execution_cases.json`, from `cases.py execution --json`), so the plays file may be a development set run."""
     import execution as EX
-    D = json.load(open(path))
+    D = _plays(path)
     bench = json.load(open(bench_file or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "model", "execution_cases.json")))["bench"]
     rid = next((r for r in D["matches"] if r.startswith(pre)), None)
     if rid is None: sys.exit(f"execution-say: {pre} is not in {path}")
@@ -5053,7 +5067,7 @@ def excuse_report(path, out_json=None):
     dead player's fight were out of energy, where the energy of their minute before went, what the enemy took and with which skills, and how often the
     midline of a team that had the job to kill was out. It says what was so and never why a player died; nothing here is advice or a fix."""
     import energy, common
-    D = common.counted(json.load(open(path))); idx = common.replay_index()
+    D = common.counted(_plays(path)); idx = common.replay_index()
     lines, res = [], {}
     pr = lambda x="": (lines.append(x), print(x))
     X = {}
@@ -5607,7 +5621,7 @@ def attempts_report(path, out_json=None):
     """The kill attempts (stage X2, R-708, R-713): every spike of both teams read to its own outcome, how often it killed by how its package landed and by
     each kind of missed chance. A first look for stage X3, which tests each kind on unseen matches: nothing here is a finding, a fault or advice."""
     import common
-    D = common.counted(json.load(open(path)))
+    D = common.counted(_plays(path))
     A = [dict(r, rid=rid) for rid, fc in D["flag_cost"].items() for r in (fc.get("attempts") or [])]
     if not A: raise ValueError("the plays file carries no kill attempts: run moments.py all again on this engine (R-460)")
     lines, res = [], {"attempts": len(A), "matches": len({r["rid"] for r in A}), "tables": {}}
@@ -5700,10 +5714,10 @@ def pressure_report(path, out_json=None, jobs=2):
     the spikes and the deaths (`flag_cost[rid].attempts`, `.deaths`); the danger itself is read from the replays here, so the file's own cut-offs do not bear."""
     import multiprocessing
     import common
-    FC = common.counted(json.load(open(path)))["flag_cost"]
+    FC = common.counted(_plays(path))["flag_cost"]
     tasks = [(rid, [(r["tm"], r["target"], r["t"], r["s"], r["killed"]) for r in FC[rid]["attempts"]], [(d["id"], d["t"], d["spike"]) for d in FC[rid]["deaths"]]) for rid in sorted(FC)]
     rids = [x[0] for x in tasks]
-    del FC; import gc; gc.collect()                         # the file is let go before the workers start: none of them holds it
+    del FC; _store().clear(); import gc; gc.collect()       # the file is let go before the workers start (the store's cache emptied too): none of them holds it
     tot, nsd, na, nk = collections.defaultdict(lambda: [0, 0, 0, 0]), 0, 0, 0
     with common.pool(jobs) as pool:
         for res, a, b, c in pool.imap_unordered(_pressure_one, tasks, chunksize=2):
@@ -5762,7 +5776,7 @@ def positions_report(path, out_json=None):
     damage is set aside (R-807) and should have kited withdrawn (R-806): neither is read here."""
     import execution as EX, common
     from cache import fold_of, FOLDS
-    D = common.counted(json.load(open(path)))
+    D = common.counted(_plays(path))
     S = [dict(r, rid=rid) for rid, fc in D["flag_cost"].items() for r in (fc.get("attempts") or [])]
     P = [dict(r, rid=rid) for rid, fc in D["flag_cost"].items() for r in (fc.get("pressure") or []) if r.get("after_spike") is None]
     A = S + P
