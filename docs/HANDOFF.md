@@ -52,6 +52,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    if trial 1's peaks are under about 8 GB (else kept, with why); lean_report.py retired or kept by name as the local
    fallback; the numpy pin tried on its trial and on round 6's first, kept only if the five reports then match exactly,
    else dropped for good and the 1e-9 tolerance is the rule.
+   Also in that job (co-ordinator's call, R-899): the families job's three pieces side by side, if trial 1's peaks
+   put the three together under about 12 GB (else kept in turn, with why). The cards and rows rewrite stays: the
+   Game review page, the exporter and the marked-card notice read it.
 4. Set 3's marks read by a Fable Analysis once he has marked.
 
 ## Cautions
