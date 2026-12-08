@@ -1,5 +1,5 @@
 {
- "about": "The review key (R-450). Every row Denning was shown of the engine's plays: what the engine said then (shown), his mark and his words (said), and checks: Claude's reading of his mark as things the plays must hold or must not hold, which he corrects. Scored by tools/golden/review.py on the branch after every change. Marks: right, partly, wrong, bad example (set aside), not marked. Set 1 is the 35 rows of 2026-11-13, picked one or more to a kind of play, so it is a regression test and not an accuracy figure; whole-game sets (R-454) give the accuracy by kind of play. `answered` holds a later answer of his on a row (what was asked, his words, Claude's reading). Set w1p1 is part 1 of the whole-game review (R-455), marked by him on the site on 2026-11-13 against engine af952c6: one row a situation with his mark and words, its calls under `calls` with theirs, and one `missed` row a game for what the engine did not read; checks are written as each fault is fixed. Set w1p2 is hdm v hook, the first game of part 2, marked on 2026-11-14 against engine 67e87b8 as the first measure of the rebuilt reading; he then chose to build from it too, keeping Men v Crew unmarked as the hidden game. Set w2 is round 3 (R-473): hook v hold and cope v Team, marked on 2026-11-14 against engine b025445 (24 of 41 and 15 of 24 situations right); chic v 戦戦戦戦 was set aside unmarked (a henchman game). RJT v RACK (eea5ba87) is round 3's third game, marked on 2026-11-14 against engine b09a26a (33 of 45 situations right); its checks are written from his words and are open until the reading under them is rebuilt. Set p2 is twelve picked rows of 2026-11-18 (R-495: examples found by search for a fault seen once, put to him in the chat with their replay links): six of the two held flag shapes and three sudden deaths of a solo split player. They carry no grade, so none binds; their games are in the development set. Set c1 is the flag advice cards he corrected on Model > Game review > Flag advice (marked 2026-11-20, 61 cards of the twelve f1 games against engine cb7c78a: 58 told correctly, 2 partly, 1 incorrect; all 61 marks are in data/model/flag_card_marks.json): one row a corrected card, with his words and the check on the play the card is written from. They carry no grade, so none binds. Rows c1-4 to c1-6 are his notes on the flags of three games from the same page (decisions with no card), with Claude's reading of each. Set p3 is nine picked rows of 2026-11-21 (R-572: like moments found by search for the faults seen in one game, put to him in the chat with date, guilds, hall, length, time and link; his answers are R-579 to R-582). They carry no grade, so none binds. On 2026-11-22 his answer (a) on the rows R-579 left (R-583) and the builds of R-580 and R-581 were filed: the open checks they close are marked closed, the rows no longer told carry `later`, and the picked rows of R-581 got their checks. Later on 2026-11-22 his four answers (R-584 to R-587) were filed on the rows they were put to him with. Set p4 is the picked Lord push rows of Model > Game review > Lord push (R-633; eight rows of seven games, written against engine 50d656d with gvg.report's own Lord figures, his marks in data/model/lord_row_marks.json). Filed 2026-11-23: the four he had marked (three Classic and correct, one Visible and partly: when), each with his words and a check on the play the row is written from. The two rows of hdm v Men (rows 2 and 3) he cannot review (his observer platform) and they stay unmarked; rows 6 and 7 (BcS v hold 25:25, Apes v Crew 23:26) he will not mark and they are off the page (R-643). With the marks he described the play for 28:00 as one play of both teams and told it apart from a push earlier than 28:00 out of a situation (R-640 to R-642; rows 2, 3 and 5 are plays for 28:00, rows 1, 4 and 8 pushes before it, his 'Yes!'): the Classic checks here hold the rows as he saw them and are written again with that reading when it is built. Rows p4-9 to p4-16, filed 2026-11-23, are the eight rows of the draft reading of the play for 28:00 (R-647; ids `e:<report>-end` on the page): seven Classic (six correct; hold v Dz incorrect, numbers: 'hold sends 3 but they die before reaching base') and one Visible and correct (Apes v BcS, small). Their checks read the end record kept beside the plays (`flag_cost[rid].end_play`, a `record` check), not a play, until `jobs.lord_plays` is read from it. The 25:00 line is not ruled by them: all eight are consistent with it. Flag advice, marked 2026-11-23: the eleven cards that waited (six asked again, five new, engine e480706) are all told correctly and the reading makes sense to him on each; his own calls: wait 5, send 4, hold 2 (three of the six asked again moved to wait, the option offered from 2026-11-20). No card was corrected, so set c1 gains no row. On 2026-11-23, with his word (R-650 to R-654), the Lord play was rebuilt from the end record and the Lord rows' checks written again: the three Classic rows read as pushes before the play for 28:00 (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) check the Lord line on the held row, Men v Crew 27:03 and 27:20 check one play, and the three set 1 rows on the old attacker and defender plays are retired; the first checks are kept under `retired_checks`, what changed under `later`. On 2026-12-07 his answer on when it is one fight was filed on f1-45cf-32 (Men v RACK 15:20) and f1-572c-37 (Men v hold 10:40), in his words for each, 'the way you read new is correct': the grouping by who fights whom (3 v 5 at RACK's door; three defending) replaces his earlier 8 v 6 and five defending; the five-defending check is retired and the new readings' checks are open until that grouping is built. Set s3 is the blind situations of set 3 (our own split) answered in his words rather than marked on the Situations page: row s3-6 (Crew v hook 5:08) holds his account of 8 December as situation 6's answer (R-1093, R-1094; the plan decision under R-1095), the test for round 6's items 1 and 2; its checks are written when those are built.",
+ "about": "The review key (R-450). Every row Denning was shown of the engine's plays: what the engine said then (shown), his mark and his words (said), and checks: Claude's reading of his mark as things the plays must hold or must not hold, which he corrects. Scored by tools/golden/review.py on the branch after every change. Marks: right, partly, wrong, bad example (set aside), not marked. Set 1 is the 35 rows of 2026-11-13, picked one or more to a kind of play, so it is a regression test and not an accuracy figure; whole-game sets (R-454) give the accuracy by kind of play. `answered` holds a later answer of his on a row (what was asked, his words, Claude's reading). Set w1p1 is part 1 of the whole-game review (R-455), marked by him on the site on 2026-11-13 against engine af952c6: one row a situation with his mark and words, its calls under `calls` with theirs, and one `missed` row a game for what the engine did not read; checks are written as each fault is fixed. Set w1p2 is hdm v hook, the first game of part 2, marked on 2026-11-14 against engine 67e87b8 as the first measure of the rebuilt reading; he then chose to build from it too, keeping Men v Crew unmarked as the hidden game. Set w2 is round 3 (R-473): hook v hold and cope v Team, marked on 2026-11-14 against engine b025445 (24 of 41 and 15 of 24 situations right); chic v 戦戦戦戦 was set aside unmarked (a henchman game). RJT v RACK (eea5ba87) is round 3's third game, marked on 2026-11-14 against engine b09a26a (33 of 45 situations right); its checks are written from his words and are open until the reading under them is rebuilt. Set p2 is twelve picked rows of 2026-11-18 (R-495: examples found by search for a fault seen once, put to him in the chat with their replay links): six of the two held flag shapes and three sudden deaths of a solo split player. They carry no grade, so none binds; their games are in the development set. Set c1 is the flag advice cards he corrected on Model > Game review > Flag advice (marked 2026-11-20, 61 cards of the twelve f1 games against engine cb7c78a: 58 told correctly, 2 partly, 1 incorrect; all 61 marks are in data/model/flag_card_marks.json): one row a corrected card, with his words and the check on the play the card is written from. They carry no grade, so none binds. Rows c1-4 to c1-6 are his notes on the flags of three games from the same page (decisions with no card), with Claude's reading of each. Set p3 is nine picked rows of 2026-11-21 (R-572: like moments found by search for the faults seen in one game, put to him in the chat with date, guilds, hall, length, time and link; his answers are R-579 to R-582). They carry no grade, so none binds. On 2026-11-22 his answer (a) on the rows R-579 left (R-583) and the builds of R-580 and R-581 were filed: the open checks they close are marked closed, the rows no longer told carry `later`, and the picked rows of R-581 got their checks. Later on 2026-11-22 his four answers (R-584 to R-587) were filed on the rows they were put to him with. Set p4 is the picked Lord push rows of Model > Game review > Lord push (R-633; eight rows of seven games, written against engine 50d656d with gvg.report's own Lord figures, his marks in data/model/lord_row_marks.json). Filed 2026-11-23: the four he had marked (three Classic and correct, one Visible and partly: when), each with his words and a check on the play the row is written from. The two rows of hdm v Men (rows 2 and 3) he cannot review (his observer platform) and they stay unmarked; rows 6 and 7 (BcS v hold 25:25, Apes v Crew 23:26) he will not mark and they are off the page (R-643). With the marks he described the play for 28:00 as one play of both teams and told it apart from a push earlier than 28:00 out of a situation (R-640 to R-642; rows 2, 3 and 5 are plays for 28:00, rows 1, 4 and 8 pushes before it, his 'Yes!'): the Classic checks here hold the rows as he saw them and are written again with that reading when it is built. Rows p4-9 to p4-16, filed 2026-11-23, are the eight rows of the draft reading of the play for 28:00 (R-647; ids `e:<report>-end` on the page): seven Classic (six correct; hold v Dz incorrect, numbers: 'hold sends 3 but they die before reaching base') and one Visible and correct (Apes v BcS, small). Their checks read the end record kept beside the plays (`flag_cost[rid].end_play`, a `record` check), not a play, until `jobs.lord_plays` is read from it. The 25:00 line is not ruled by them: all eight are consistent with it. Flag advice, marked 2026-11-23: the eleven cards that waited (six asked again, five new, engine e480706) are all told correctly and the reading makes sense to him on each; his own calls: wait 5, send 4, hold 2 (three of the six asked again moved to wait, the option offered from 2026-11-20). No card was corrected, so set c1 gains no row. On 2026-11-23, with his word (R-650 to R-654), the Lord play was rebuilt from the end record and the Lord rows' checks written again: the three Classic rows read as pushes before the play for 28:00 (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) check the Lord line on the held row, Men v Crew 27:03 and 27:20 check one play, and the three set 1 rows on the old attacker and defender plays are retired; the first checks are kept under `retired_checks`, what changed under `later`. On 2026-12-07 his answer on when it is one fight was filed on f1-45cf-32 (Men v RACK 15:20) and f1-572c-37 (Men v hold 10:40), in his words for each, 'the way you read new is correct': the grouping by who fights whom (3 v 5 at RACK's door; three defending) replaces his earlier 8 v 6 and five defending; the five-defending check is retired and the new readings' checks are open until that grouping is built. Set s3 is the blind situations of set 3 (our own split) answered in his words rather than marked on the Situations page: row s3-6 (Crew v hook 5:08) holds his account of 8 December as situation 6's answer (R-1093, R-1094; the plan decision under R-1095), the test for round 6's items 1 and 2; its checks are written when those are built. On 2026-12-08 the checks of f1-45cf-32 (Men v RACK 15:20) were written again to the grouping by who fights whom (R-1093: Men up 8 v 6 from kills from between 15:20 and 15:36, none in the run-up from 15:00; open until that grouping is built; the checks for 8 v 6 at 15:20 retired), and f1-5317-13 (옷옷옷옷 v hdm 9:00), which he withdrew for the clock (R-527), was taken out of the Classic count: its grade is kept under `set_aside` and the row is scored as history.",
  "version": 1,
  "rows": [
   {
@@ -18322,6 +18322,50 @@
       "play": "numbers",
       "team": "Men",
       "start": [
+       920,
+       936
+      ]
+     },
+     "want": {
+      "side": "up",
+      "scenario~": [
+       "8 v 6",
+       "from kills"
+      ]
+     },
+     "open": true,
+     "why": "Men v RACK 15:20: 'Row 1: the way you read new it is correct'. From about 15:10 the Men players chasing RACK's 7 Monk are a fight of their own and the fight at RACK's front door reads Men down, 3 v 5, from players away; from about 15:28 Men are up 8 v 6 from kills, to about 16:04 (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): a numbers play has Men up 8 v 6 from kills starting between 15:20 and 15:36"
+    },
+    {
+     "none": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       900,
+       919
+      ],
+      "want": {
+       "side": "up",
+       "scenario~": "8 v 6"
+      }
+     },
+     "open": true,
+     "why": "Men v RACK 15:20: 'Row 1: the way you read new it is correct'. From about 15:10 the Men players chasing RACK's 7 Monk are a fight of their own and the fight at RACK's front door reads Men down, 3 v 5, from players away; from about 15:28 Men are up 8 v 6 from kills, to about 16:04 (https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): no play has Men up 8 v 6 before 15:20 (from 15:00: Men's earlier push, 8 v 6 from 13:46 to 14:04, is another situation)"
+    }
+   ],
+   "answered": {
+    "on": "2026-12-07",
+    "asked": "When is it one fight? At 15:20 he had marked \"Men up 8 v 6 from kills\" correct; the grouping by who fights whom reads 4 v 5, then 3 v 5 at RACK's front door from 15:10, Men's chase out of the fight being a fight of its own.",
+    "said": "the way you read new is correct",
+    "reading": "The new grouping's reading stands: at RACK's front door Men are 3 against RACK's 5 from 15:10, not 8 v 6; the chase is its own fight. The row's two checks (a numbers play for each team from 15:14 to 15:26) hold under either reading and stay; the new reading's check is open until the grouping by who fights whom is built."
+   },
+   "later": "2026-12-07: his answer on when it is one fight replaces the 8 v 6 he marked correct; the shown line is kept as he saw it. 2026-12-08: the checks written again to that reading (Fable Analysis 28): the 8 v 6 from kills begins between 15:20 and 15:36 and none is read in the run-up from 15:00; the two checks for a numbers play from 15:14 to 15:26 and the 3 v 5 check are retired, because the grouping by who fights whom (R-1093) starts the 8 v 6 after the chase. Both checks stay open until that grouping is built.",
+   "retired_checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "start": [
        914,
        926
       ]
@@ -18329,7 +18373,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "why": "Men v RACK 15:20 (Classic, correct): a numbers play for Men starting 15:14 to 15:26 (the 8 v 6 from kills at RACK's front door as he first marked it)",
+     "retired": "2026-12-08: his answer on when it is one fight ('the way you read new it is correct'): the 8 v 6 begins about 15:28, after the chase, under the grouping by who fights whom (R-1093)"
     },
     {
      "has": {
@@ -18343,7 +18389,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "why": "Men v RACK 15:20 (Classic, correct): a numbers play for RACK starting 15:14 to 15:26 (the 8 v 6 from kills at RACK's front door as he first marked it)",
+     "retired": "2026-12-08: his answer on when it is one fight ('the way you read new it is correct'): the 8 v 6 begins about 15:28, after the chase, under the grouping by who fights whom (R-1093)"
     },
     {
      "has": {
@@ -18357,17 +18405,11 @@
      "want": {
       "side": "down"
      },
-     "open": true,
-     "why": "Men v RACK 15:20: 'the way you read new is correct' (3 v 5 at RACK's front door from 15:10; the engine reads Men up 8 v 6 from kills)"
+     "why": "Men v RACK 15:20: 'the way you read new is correct' (3 v 5 at RACK's front door from 15:10; the engine reads Men up 8 v 6 from kills)",
+     "held": "2026-12-07",
+     "retired": "2026-12-08: written again to Fable Analysis 28's reading (Men up 8 v 6 from kills from about 15:28, none before 15:20)"
     }
-   ],
-   "answered": {
-    "on": "2026-12-07",
-    "asked": "When is it one fight? At 15:20 he had marked \"Men up 8 v 6 from kills\" correct; the grouping by who fights whom reads 4 v 5, then 3 v 5 at RACK's front door from 15:10, Men's chase out of the fight being a fight of its own.",
-    "said": "the way you read new is correct",
-    "reading": "The new grouping's reading stands: at RACK's front door Men are 3 against RACK's 5 from 15:10, not 8 v 6; the chase is its own fight. The row's two checks (a numbers play for each team from 15:14 to 15:26) hold under either reading and stay; the new reading's check is open until the grouping by who fights whom is built."
-   },
-   "later": "2026-12-07: his answer on when it is one fight replaces the 8 v 6 he marked correct; the shown line is kept as he saw it."
+   ]
   },
   {
    "id": "f1-45cf-33",
@@ -31561,7 +31603,11 @@
    "call": "",
    "shown": "옷옷옷옷 down on numbers in the main fight (6 v 8, hdm's back door; then 1 v 8 from 9:28; then 7 v 8 from 10:00), from kills; 옷옷옷옷: retreat down the ladder (fall back into the base) | hdm: push in",
    "band": "high",
-   "grade": "classic",
+   "set_aside": {
+    "at": "2026-12-08",
+    "grade": "classic",
+    "why": "his mark withdrawn for the clock (R-527): 'these are actually both just artifacts with the clock'. Out of the Classic count: the row's check holds the coarse reading he no longer disputes and would stop any change to it; it is kept and reported as history."
+   },
    "mark": "incorrect",
    "off": [
     "when"
