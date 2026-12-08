@@ -303,6 +303,31 @@ index pointing here. Read the section for a reading before changing it, and keep
   as a move home). The numbers play's job pairs the two main teams wherever they stand; level seconds, which keep only
   seconds where one fight holds both main teams, came out right.
 
+- **Which groups are which (round 6, item 2; R-335, R-1091 to R-1094; `Moments._team_groups`, `_named`, `named`, `group_names`; with the fights switch
+  only, a stored fact, no play reads it; a first build, not ready, R-496).** Each team's groups are followed as the fights are: two of a team's
+  living players are together when one is a monk (`_healers`) within CAST_R of the other, or when they stand within an aggro bubble (FIGHT_CLOSE;
+  Claude's reading for players with no monk between them); two groups are one from the second the groups of the second hold most of each together,
+  held JOIN_S (R-1094), and a part is its own group from the second they hold it apart, held JOIN_S. Names, every SPLIT_STEP: **main**, the group
+  holding most of the main team of R-335 (`main_alive`); **split**, any other group most of whose players stand on the enemy's ground, and on its
+  way off it until it is back with its team, dead or on its own ground (R-1093); its **answer**, the enemy players in its fight, and those who were
+  and are in no fight since while it goes off their ground in front of them (R-1092); **in reach**, while it stands on their ground, the enemy
+  players who are not its answer, are in no fight and stand on that ground (R-1093: its danger, not its answer; told without a distance, item 2b
+  stores the walked seconds); **trade**, the other team has a split out too and the two are not fighting each other (R-1091); **answer** as a
+  group's name, a group not the main team most of whose players are a split's answer, so too when it has followed it onto the enemy's ground
+  (R-1092); **apart**, any other. The record `group_names` holds one row a stretch a group keeps its name.
+  Tested against (Fable Analysis 28's list): Crew v hook fae27012, Crew's four a split from 4:48 (five with its Prot from 4:42), no answer and
+  hook's five, then three, in reach to 5:16, the answer three (Ritualist, Monk 5, Prot) from 5:18 with Stand Mes and Warrior 1 in reach to 5:26,
+  the answer two to four to 6:54, the two groups one at 7:10; Men v hold 10:40, a split of five with three its answer from 10:46 and the team one
+  group at 11:08; Men v hold 19:38, the three at hold's door a split from 19:38; HC v cope 4:28, HC's three a split with three its answer, two
+  from 5:04, one from 5:08, its Prot gone at 5:14. Not yet right: the main team's name moves between a team's groups wherever `main_team` does
+  (hook 5:00 to 5:28 in situation 6; Men v hold 10:56; HC v Team 13:18); players with no monk near travel as groups of one (NwAy's four at NwAy v
+  hook 0:04; HC's Hammer, Ranger and Prot at HC v Team 12:38), so a base trade reads as single players; a split is named only once it stands on
+  the enemy's ground (hook's four at Crew v hook 07b6b99a are apart from 0:00 and a split from 0:38, his call 0:15). On the development set 2,990
+  split stretches, 2,107 of them of one player and 1,264 under 12 s: the names are read each reading and not yet steadied.
+- **The readers of the main team (round 5, item 14c, branch `r5-main-team`) are joined behind the fights switch** (`facts._by_main_team`): with it
+  off, `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`, `facts3.home_moves` and `tested.res_facts` read the largest group as before,
+  and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
+
 ### 12. A player counts in one fight only; numbers flickers
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one
   another, `Moments._numbers` gives each player both readings count to one of them (by whom he trades with, then whom
