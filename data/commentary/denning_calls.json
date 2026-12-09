@@ -1,5 +1,5 @@
 {
- "about": "Job C41: Denning's 79 commentary calls (fa24-commentary-extract.md Part B) as the fourth engine round's acceptance list (fa25-round-list.md, Specification 1). One row a call; paraphrase only; a field is present only where his words give its value. t is match seconds (a range keeps both ends); also_at holds a second time he names inside the same call. not_a_state_moment marks calls of kind EXEC, CONTEXT or CHAIN only. should_act and expects are his call and his prediction, not state.",
+ "about": "Job C41: Denning's 79 commentary calls (fa24-commentary-extract.md Part B) as the fourth engine round's acceptance list (fa25-round-list.md, Specification 1). One row a call; paraphrase only; a field is present only where his words give its value. t is match seconds (a range keeps both ends); also_at holds a second time he names inside the same call. not_a_state_moment marks calls of kind EXEC, CONTEXT or CHAIN only. should_act and expects are his call and his prediction, not state. note says how a call is read, where a ruling settles it.",
  "games": {
   "0f1fd794-46cd-5fb1-a661-a7ec5f1cbadd": {
    "name": "hdm v Men",
@@ -523,6 +523,7 @@
     "CHAIN"
    ],
    "said": "Men's Monk stayed for that kill and gave up a little flag advantage; hdm still behind, gaining slowly.",
+   "note": "Read on the trend of the holds, across exchanges of caps (R-1098): Men's holds 68, 66, 30 s, hdm's 10, 13, 18 s.",
    "inputs": {
     "runner": {
      "Men": "Monk stayed for the kill"

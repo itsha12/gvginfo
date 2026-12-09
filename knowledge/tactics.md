@@ -357,6 +357,15 @@ against general principles rather than past games. Match-by-match evidence lives
   minutes without giving up a boost; if it caps and the other team runs, it has to run and gets no 8 v 8 time.
   [RJT v RACK]
 - `F40` **Denning:** When a team leaves to flag, the decision for the other team is: flag again, stay, or double run.
+  **Denning:** Flags and splits are different decisions with different answers. A team that decides to flag, or run
+  again, can also choose to split; a team that decides to split still has to choose, when it caps, whether to run a
+  flag. A turtle is just a full collapse that never leaves the base, not a choice of its own.
+- `F61` **Denning:** Flags are also run to avoid deaths, not only to make kills: still a numbers play, but "can we
+  avoid deaths" rather than "can we kill". A team that is very strong eight on eight may run lots of flags to avoid
+  fighting eight on eight, making the other team keep running (or give up the boost) so it is safer fighting seven on
+  seven, four damage against three monks on both sides. A team playing for 28 has Lord damage as its goal, so kills
+  matter slightly less to it: its goal is NPCs and stalling the game out, and it avoids deaths even at the cost of kill
+  chances.
 - `F3` **Denning:** A defender who can carry its flag partway while holding off a solo pusher (losing nothing: no
   death, no NPCs) shortens its team's Y, while the pusher accomplishes nothing.
 - `F4` **Claude:** Flag position is measured on the next capture exchange: how long the team not holding the stand
@@ -366,7 +375,12 @@ against general principles rather than past games. Match-by-match evidence lives
   away and HC's Mes/A was already walking back. [Men v HC C]
 - `F5` **Denning:** In the flag game, and when trying to get up on flags, the goal is to cap as soon as reasonably
   possible after the enemy. So when the enemy is running a flag, your team has to run too, or it falls behind on
-  flags; a team that has to run can't retreat to its pit. [Men v HC C]
+  flags; a team that has to run can't retreat to its pit. [Men v HC C] **Denning:** Once a team caps, waiting is not
+  free: it starts losing flag advantage, or potential flag advantage, as soon as it is not running, until it has a full back-up
+  (its flag capped and a flag in hand right next to the stand, or safe on the ground right next to the stand). A team
+  that caps the stand and waits is at 1.0 even if the other team does not run, and is costing the potential flag
+  advantage it could have. Holding more, with a double runner also waiting back at the spawn, is unrealistic: a waste
+  of a player.
 - `F6` **Denning:** A team up on flags doesn't have to cap at once. If its backside group is outnumbered, the runner
   can wait before capping and the team stays together; running with a 3v4 behind it is an unnecessary risk.
   [Men v HC C]
@@ -465,10 +479,11 @@ against general principles rather than past games. Match-by-match evidence lives
 
 ### Running costs
 - `F14` **Denning:** Running the flag costs pressure. A frontline runner puts out basically no damage with the flag in
-  hand.
+  hand. **Denning:** A flag carrier is generally unavailable to split or to defend splits, so a flag run costs options.
 - `F15` **Denning:** A midline runner can't use its 40/40 set, so it casts fewer skills, has less energy and is more
   likely to be interrupted; it can't be in its shield set, so it takes more damage; it is in range of the enemy
-  frontline and can't kite. Carrying slows the runner by 25%.
+  frontline and can't kite. Carrying slows the runner by 25%. **Denning:** Any carrier is without his weapon sets:
+  he always takes spikes off his shield set and has no 40/40 to cast, so more interrupts, less offensive output and more death risk.
 - `F16` **Denning:** Double running uses 2 players to run (half running: drop halfway to a teammate and run back for
   the next; full running: one waits back for the next flag). It gets a team up on flags faster but fights 2 players
   down.
