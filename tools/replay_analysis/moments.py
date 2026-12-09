@@ -976,117 +976,6 @@ class Moments:
                 self._ln[x] = row
         return self._ln[a][t - t % SPLIT_STEP]
 
-    def _parts(self, tm):
-        """A team's parts at each reading (the main-team rebuild, step 4a; Fable Analysis 28's design, section 3, with Fable Analysis 29's reads 10 to 12;
-        read only with `common.MAIN_BUILD`). {reading: [[players], ...]}, and `_part_ids[tm]` {reading: {player: part}}.
-          At one reading: players in the same told fight (`_followed`) stand together, and players in no told fight stand with the team mates they
-          are chained to at the reach `main_team` has always used for it (FIGHT_LINK, among those in no fight: casting range is his measure of a
-          fight, not of a team walking; Fable Analysis 29's read 13).
-          Errands (the design's step 2), told by `main_team`'s own test of a lone runner, asked at every reading: a player who stands alone, in no
-          fight, and within a minute stands in a part with others, counts with that part (R-1108: the runner, and a player walking back, counted
-          with the part he returns to), so that the lines do not count him as a part of the team gone elsewhere.
-          Coming apart (R-579): players of a part who stand apart from the rest of it so, in another told fight or out of the rest's, at every reading
-          for JOIN_S, are a part of their own from the reading they parted.
-          Coming together (R-1094, measured directly): two parts are one from the reading a monk of either (`_healers`) is within casting range of a
-          player of the other, held JOIN_S, breaks shorter than JOIN_S not counted. Sharing a told fight through the enemy joins nothing (situation 6,
-          6:48 to 7:10), and a team that has stayed in one told fight is one part, whatever its own chain."""
-        K = self.__dict__.setdefault("_parts_c", {})
-        if tm in K: return K[tm]
-        st, m, S, T, P, AL = self.st, self.m, SPLIT_STEP, self.T, self.P, self.AL
-        F, mk = self._followed(), self._healers()
-        times = list(range(0, T + 1, S)); need = JOIN_S // S
-        R = lambda a, b, u: self._reach(P[a][u], P[b][u])
-        team = list(st.players[tm])
-        two = collections.defaultdict(set)
-        for u in times:
-            for a, f in F[u].items(): two[(u, f)].add(m.team(a))
-        infight = lambda a, u: F[u].get(a) is not None and len(two[(u, F[u][a])]) == 2
-        key, runner = {}, {}
-        for u in times:
-            live = [a for a in team if AL[a][u] and P[a][u]]
-            k, rn, loose = {}, set(), []
-            for a in live:
-                if infight(a, u): k[a] = ("f", F[u][a])
-                else: loose.append(a)
-            seen = set()
-            for a in loose:
-                if a in seen: continue
-                c, todo = [], [a]
-                while todo:
-                    x = todo.pop()
-                    if x in seen: continue
-                    seen.add(x); c.append(x); todo += [y for y in loose if y not in seen and d(P[x][u], P[y][u]) < FIGHT_LINK]
-                for x in c: k[x] = ("s", min(c))
-            key[u], runner[u] = k, rn
-        def apart(S_, rest, v):
-            kv = key[v]
-            return not any(x in kv and y in kv and kv[x] == kv[y] for x in S_ for y in rest)
-        def monk(A, B, v):
-            return any(AL[x][v] and AL[y][v] and P[x][v] and P[y][v] and R(x, y, v) < CAST_R for xs, ys in ((A, B), (B, A)) for x in xs if x in mk for y in ys)
-        def held(i, A, B):
-            if not monk(A, B, times[i]): return False
-            last, gap = i, 0
-            for j in range(i + 1, len(times)):
-                if monk(A, B, times[j]): last, gap = j, 0
-                else:
-                    gap += 1
-                    if gap * S >= JOIN_S: return False
-                if (last - i) * S >= JOIN_S: return True
-            return True
-        pid, nxt, hist = {}, 0, {}
-        for i, u in enumerate(times):
-            k = key[u]
-            for a in [a for a in pid if a not in k]: del pid[a]                    # dead, or on an errand: in no part
-            new = collections.defaultdict(list)
-            for a in k:
-                if a in pid: continue
-                c = collections.Counter(pid[b] for b in k if b in pid and k[b] == k[a])
-                if c: pid[a] = c.most_common(1)[0][0]
-                else: new[k[a]].append(a)
-            for xs in new.values():
-                nxt += 1
-                for a in xs: pid[a] = nxt
-            mem = collections.defaultdict(set)
-            for a, q in pid.items(): mem[q].add(a)
-            for q, xs in list(mem.items()):                                        # coming apart
-                by = collections.defaultdict(set)
-                for a in xs: by[k[a]].add(a)
-                if len(by) < 2: continue
-                main = max(by.values(), key=lambda g: (len(g), -min(g)))
-                for g in by.values():
-                    if g is main: continue
-                    if all(apart(g, xs - g, v) for v in times[i:i + need + 1]):
-                        nxt += 1
-                        for a in g: pid[a] = nxt
-                        mem[q] = mem[q] - g; mem[nxt] = set(g); xs = mem[q]
-            joined = True
-            while joined:                                                          # coming together
-                joined = False
-                qs = sorted(mem, key=lambda q: (-len(mem[q]), q))
-                for x in range(len(qs)):
-                    for y in range(x + 1, len(qs)):
-                        A, B = mem[qs[x]], mem[qs[y]]
-                        if A and B and held(i, A, B):
-                            for a in B: pid[a] = qs[x]
-                            mem[qs[x]] = A | B; mem[qs[y]] = set(); joined = True; break
-                    if joined: break
-            hist[u] = dict(pid)
-        out, ids = {}, {}
-        for i, u in enumerate(times):
-            d_ = dict(hist[u]); size = collections.Counter(hist[u].values())
-            for a in [a for a, q in hist[u].items() if size[q] == 1 and key[u][a][0] == "s"]:      # alone and in no fight: with the part he stands in within a minute
-                for v in times[i + 2:i + 60 // S + 1:2]:
-                    if a not in hist[v]: break
-                    mates = [b for b, q in hist[v].items() if q == hist[v][a] and b != a and b in hist[u]]
-                    if mates:
-                        d_[a] = collections.Counter(hist[u][b] for b in mates).most_common(1)[0][0]; break
-            gs = collections.defaultdict(list)
-            for a, q in d_.items(): gs[q].append(a)
-            out[u] = sorted(gs.values(), key=lambda g: (-len(g), min(g))); ids[u] = d_
-        self.__dict__.setdefault("_part_ids", {})[tm] = ids
-        K[tm] = out
-        return out
-
     def main_team(self, tm, t):
         """The main team at second t (R-335, R-355): the group on the flag stand side, the one responsible for flags.
         While the team stands together (all but two of its living players in one group) it is that group. When the
@@ -1108,8 +997,7 @@ class Moments:
                 return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
             out, prev, together, held = {}, frozenset(), True, frozenset()
             import common
-            NEW, WHY = common.MAIN_BUILD, {}
-            PARTS = self._parts(tm) if NEW else None
+            HOLD, WHY = common.MAIN_BUILD, {}                 # the hold of the name (below), and the line that gave each reading's answer
             guide = (0, 0)                                    # for how many readings running a part at home has been the larger part with the main team away, and the main team the smaller part at home (see below)
             fallen, lost = set(), {}                          # main team players who died as main team and are still dead (R-392)
             for u in range(0, self.T + 1, SPLIT_STEP):
@@ -1117,8 +1005,8 @@ class Moments:
                 why = "kept: no line set it"
                 fallen = {a for a in fallen | set(prev) if not self.AL[a][u]}
                 lost[u] = len(fallen)
-                gs = [list(g) for g in PARTS[u]] if NEW else []      # the team's parts (`_parts`, GVG_MAIN_BUILD), else its own chain of nearness
-                for a in (() if NEW else live):
+                gs = []
+                for a in live:
                     hit = [g for g in gs if any(d(self.P[a][u], self.P[b][u]) < FIGHT_LINK for b in g)]
                     gs = [g for g in gs if g not in hit] + [[a] + [x for g in hit for x in g]]
                 gs.sort(key=len, reverse=True)
@@ -1132,9 +1020,8 @@ class Moments:
                 if len(gs[0]) >= max(len(live) - 2, 2) or len(gs) == 1: prev, together = frozenset(gs[0]), True; why = "together: all but two of the living in one part"
                 elif together:                                # the team divides here: judged 30 s on, once the parts have formed
                     v = min(u + 30, self.T)
-                    later = [[a for a in g if a in live] for g in PARTS[v - v % SPLIT_STEP]] if NEW else []
-                    later = [g for g in later if g]
-                    for a in (() if NEW else [a for a in live if self.AL[a][v]]):
+                    later = []
+                    for a in [a for a in live if self.AL[a][v]]:
                         hit = [g for g in later if any(d(self.P[a][v], self.P[b][v]) < FIGHT_LINK for b in g)]
                         later = [g for g in later if g not in hit] + [[a] + [x for g in hit for x in g]]
                     cand = [g for g in later if len(g) >= 2] or later or gs
@@ -1213,20 +1100,32 @@ class Moments:
                     if hg is not None and len(away) >= 2 and sum(self.at_home(a, u, tm) for a in hg) >= 2: prev = frozenset(hg); why = "R-506: still held, the part at home"
                     else: held = frozenset()
                 out[u] = prev; WHY[u] = why
-            if NEW:                                           # 4c: the name moves to another part only when the lines have given another part for JOIN_S, dated from when that began; every move keeps the line that made it
-                ids, told, cur, moves, times = self._part_ids[tm], {}, None, [], sorted(out)
-                def part_of(J, v):
-                    c = collections.Counter(ids[v][a] for a in J if a in ids[v])
-                    return c.most_common(1)[0][0] if c else None
-                need = JOIN_S // SPLIT_STEP
+            if HOLD:
+                # The hold of the name (the main-team rebuild, step 4; Fable Analysis 30's reads 1 to 3; R-579, R-1111; `common.MAIN_BUILD`). The answers above are
+                # untouched; only what is told changes. An answer is a move when it shares fewer than half of the larger of the two sets with the name as told
+                # (count 0d's test). An answer that is no move is told as it is. A move is the new name, and it holds when answers that are no move from it run from
+                # that reading to JOIN_S on or more, a run of moves from it shorter than JOIN_S not counted (as `held` in `_followed`): the name then moves at that
+                # reading. It also moves when every answer for JOIN_S is a move from the told name, though no one new name holds (A to B to C). Otherwise the told
+                # name stays, as its living players. An answer of nobody (R-392) is told as it is and is neutral in a wait. Every lasting move keeps its line.
+                told, ref, moves, times, need = {}, None, [], sorted(out), JOIN_S // SPLIT_STEP
+                def is_move(ans, r):
+                    if not ans: return None
+                    return 2 * len(ans & r) < max(len(ans), len(r))
                 for i, u in enumerate(times):
-                    kj = part_of(out[u], u)
-                    if cur is None or kj == cur or cur not in ids[u].values():
-                        if kj != cur and cur is not None: moves.append((u, WHY.get(u), "its part is gone"))
-                        cur, told[u] = kj, out[u]
-                    elif all(part_of(out[v], v) != cur for v in times[i:i + need + 1]):
-                        moves.append((u, WHY.get(u), "another part for JOIN_S")); cur, told[u] = kj, out[u]
-                    else: told[u] = frozenset(a for a, k in ids[u].items() if k == cur)
+                    ans = out[u]
+                    if not ans: told[u] = ans; continue
+                    if ref is None or not is_move(ans, ref): told[u] = ref = ans; continue
+                    last, holds = u, None
+                    for v in times[i + 1:]:
+                        mv = is_move(out[v], ans)
+                        if mv is None: continue
+                        if not mv: last = v
+                        elif v - last >= JOIN_S: holds = False; break
+                        if last - u >= JOIN_S: holds = True; break
+                    if holds is None: holds = True            # the match ends inside the wait, as `held` has it
+                    if holds: moves.append((u, WHY.get(u), "the new name holds JOIN_S")); told[u] = ref = ans; continue
+                    if all(is_move(out[v], ref) is not False for v in times[i:i + need + 1]): moves.append((u, WHY.get(u), "a move for JOIN_S, no one name")); told[u] = ref = ans
+                    else: told[u] = frozenset(a for a in ref if self.AL[a][u])
                 self.__dict__.setdefault("_mt_moves", {})[tm] = moves
                 out = told
             self.__dict__.setdefault("_mt_why", {})[tm] = WHY
@@ -4539,11 +4438,9 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
     if common.FIGHT_BUILD:                                    # round 6, item 2: which groups are which (main team, split, its answer, in reach, base trade); stored with the fights switch only; no play reads it
         out["group_names"] = M.group_names()
         out["fights_now"] = M.fights_now()                    # the main-team rebuild, step 2 (R-1110): the fights of each second by his rule, a stored fact; no play reads it
-    if common.MAIN_BUILD:                                     # the main-team rebuild, step 4: every move of the main team's name with the line that made it (4c), and the parts each split travels in (4d); stored facts, no play reads them
+    if common.MAIN_BUILD:                                     # the main-team rebuild, step 4: every lasting move of the main team's name with the line that made it (the hold of the name); a stored fact, no play reads it
         for tm_ in M.st.teams: M.main_team(tm_, 0)
         out["main_team_moves"] = [{"team": m.tag[tm_], "t": u, "line": w, "how": h, "to": sorted(m.roles[a] for a in M.main_team(tm_, u))} for tm_ in M.st.teams for u, w, h in M._mt_moves[tm_]]
-        out["split_parts"] = [{"team": m.tag[x["tm"]], "t_in": x["t_in"], "t1": x["t1"], "parts": [[u, n] for u, n in ((u, len({M._part_ids[x["tm"]][u][a] for a in x["ids"] if a in M._part_ids[x["tm"]][u]})) for u in range(int(x["t_in"]) // SPLIT_STEP * SPLIT_STEP, int(x["t1"]) + 1, SPLIT_STEP)) if n]}
-                              for x in M.attempts() if x["kind"] == "split"]
     if R5_RECORDS["kill_terms"]:                              # round 5, item 11 (R-1084; brief-r5-11): the kill to make as terms, each second each fight both sides; no play reads it
         import killrate
         K = killrate.record(M)

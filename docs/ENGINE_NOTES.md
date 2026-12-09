@@ -357,24 +357,33 @@ index pointing here. Read the section for a reading before changing it, and keep
   off, `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`, `facts3.home_moves` and `tested.res_facts` read the largest group as before,
   and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
 
-- **The main team on a team's parts (the main-team rebuild, step 4; `Moments._parts`, `main_team` with `common.MAIN_BUILD`, `GVG_MAIN_BUILD=1`; off, and
-  a first build that does not pass: not to be switched on).** Off, the plays are those of the fights switch alone, byte for byte. On: the judgement's lines
-  are asked as they stand of a team's parts in place of its own chain of nearness. A part (`_parts`): errands out first (a player carrying a flag; a
-  player on his way, R-488, while a team mate is in a told fight), a runner counted with the part he next joins (R-1108); players in the same told
-  fight together, players in none with the team mates linked through their own players at casting range; a part divides when players stand apart from
-  the rest so at every reading for JOIN_S, dated from the parting (R-579); two parts are one only by R-1094 measured directly (a monk of either within
-  CAST_R of a player of the other, held JOIN_S). The name moves to another part only when the lines have given another part for JOIN_S, and each move
-  keeps the line that made it (`_mt_moves`; stored as `main_team_moves`, with `split_parts`, the parts each split travels in).
-  Development set, both switches on, the key as it stands at the switch: **295 Classic pass, 27 fail** (21 of them split rows); the name moves 570 times
-  (972 before), 27 stretches under 12 s (279). Reads as asked: situation 6 for Crew (the four the split from 4:48, the front group the main team, one
-  part at 7:10); 옷옷옷옷 v RACK 9:52 (RACK's pit three); Men v hold 19:38 (the three at the door the split from 19:40); HC v cope 1:17 to 1:36 (one
-  part). Does not: Men v hold 10:30 to 11:08 (it names four of the five at the back door); Men v HC 7:14 (Hammer A alone); NwAy v hook 0:28 (the
-  Dervish alone); hook in situation 6, 5:00 to 5:28 (the three at the back door). Hand-in `rebuild-step4.md`. The errand "on a run" is read from
-  carrying alone: `run_starts` reads the split record, which reads the main team.
-  Second build (Fable Analysis 29's read 13; `rebuild-step4b.md`): outside a told fight the parts are chained at FIGHT_LINK among players in no fight
-  (casting range is his measure of a fight, not of a team walking), and a lone player in no fight who stands in a part with others within a minute
-  counts with that part (`main_team`'s own test of a lone runner, asked at every reading), in place of the errands by carrying and by moving. **293
-  Classic pass, 29 fail**: no better than the first build, so it stops there too. Men v hold 10:30 then names seven of Men as one part.
+- **The hold of the main team's name (the main-team rebuild, step 4 as it closed; `Moments.main_team` with `common.MAIN_BUILD`, `GVG_MAIN_BUILD=1`;
+  off by default, to be set once after Step 5, measured with the hold on: Fable Analysis 30's read 3).** Off, the plays are those of the fights switch
+  alone, byte for byte. On, the chain of nearness, the judgement's lines, their order and what they remember are untouched: only the name that is
+  told changes. An answer is *a move* when it shares fewer than half of the larger of the two sets with the name as told (the test of count 0d).
+  An answer that is no move is told as it is. A move is the new name, and it holds when answers that are no move from it run from that reading to
+  JOIN_S on or more, a run of moves from it shorter than JOIN_S not counted (R-579, as `held` in `_followed`): the name then moves at that reading.
+  It also moves when every answer for JOIN_S is a move from the told name though no one new name holds (A to B to C). Otherwise the told name stays,
+  as its living players. An answer of nobody (R-392) is told as it is and is neutral in a wait. Every lasting move keeps the line that made it
+  (`_mt_moves`; stored as `main_team_moves`, read by no play); the line that gave each reading's answer is kept with the switch off too (`_mt_why`).
+  Development set at the switch: **322 Classic pass, 0 fail**, self-check 0; the name moves 620 times (972 with it off), 66 stretches under 12 s (279);
+  68 plays gone and 74 new (split and numbers mostly), 1,091 changed (`rebuild-step4d.md`, with every gone and new play listed). Of eleven situations
+  read against the replay (read 3): four gains (hdm v Men 20:40 to 25:08 one held-in-base play, not three; Dz v Team 2:56 a lone Hammer no main
+  team; OG v cope 5:50; Men v HC 8:18), one small loss (NwAy v Men 10:34, a numbers play cut for ten seconds), three tellings neither better nor worse
+  (Apes v cope 6:28 to 9:54, ohno v Book 14:34 to 18:08, ohno v One 24:40), three not called. A stricter hold ("a move at every reading for twelve
+  seconds", read 1) failed one passing row, hold v Men 4:52 (f1-b870-14): Men's three at hold's front door, named for ten seconds, away two, back
+  four, were dropped and told as a split (`rebuild-step4c.md`). The rule kept from it: a twelve-second clause is copied from how R-579 is already
+  built, never worded afresh.
+- **A team's parts are not read from the told fights (two builds, withdrawn; in the branch's history at f4be9802 and 9d18a73b, out of the tip).**
+  The design's steps 1 and 2 ("players of a team in the same fight are one part"; "errands come out first") were built twice as `Moments._parts`
+  with `split_parts`: **295 pass, 27 fail**, then (parts outside a fight chained at FIGHT_LINK, a lone player counted with the part he returns to)
+  **293 pass, 29 fail**. Why, from four traces (Fable Analysis 30's read 1): a told fight by his rule links player to player through the enemy too, and
+  holds a split and the team it left while they are 2,000 to 3,000 apart (hold v RACK 2:16, his row f1-d492-5; Dz v Team 6:44, f1-15a2-17; HC v cope
+  1:48 to 2:04); and at Men v hold 10:00 the players walking back from the base res, whom step 2 takes out or gives away, are his main team (R-560).
+  Counted on the development set: in 14 of his 85 Classic split rows the split and its main team are in one told fight for half the play or more, and
+  one told fight holds two of a team's chain groups for 12 s or more 99 times, in 47 of 82 matches (`rebuild-step4c.md`). R-1094 is not used inside
+  the main team's reading; it is the merge of a split and its team (Step 5, `_over`). `run_starts` reads the split record, which reads the main team:
+  nothing inside `main_team` may ask for a run.
 
 ### 12. A player counts in one fight only; numbers flickers
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one
