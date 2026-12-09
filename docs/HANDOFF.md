@@ -8,27 +8,30 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Each was put to him in full in the chat on 8 December night; nothing waits on them to build behind switches.
-1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10); situation 6 is his account of 8 December.
-2. **When is a small group inside a fight a fight of its own** (`docs/fable/fa28-read-2.md` 1; the first
-   recommendation withdrawn, WRONG-TURNS 49): HC v cope 1:20-1:30 and Dz v Team 6:28, one fight or two? (a) their own
-   fights; (b) one fight while the dived team is still one team (its monks reach across: built as a setting,
-   GVG_FIGHT_ONE_TEAM, 6 Classic fail against 8); (c) something else. No recommendation.
-3. **One v ohno corrected** (`docs/fable/fa28-read-1-item4.md` 5; R-1095's example): One had its flag in hand within a
-   second or two of the stand 0:32-0:52 and did not cap; ohno's lay in ohno's base from before the clock to 4:10.
-   (a) his reading holds (cap then; from 0:54 both keep eight). Recommended. And: is leaving the flag by the back door
-   before the doors open usual (to read as a flag at home)?
-4. **"Gaining" across exchanges** (same file, 5): hdm v Men 3:53, the trend of holds (68, 66, 30 against 10, 13, 18 s)
-   stored beside this second's reading. Recommended (a).
-5. **Men v Crew 24:00** (`fa28-read-2.md` 4): the 7 v 8 told from the Dervish's death at 24:00, not 24:26. Recommended (a).
-6-9. **Item 5's design** (`docs/fable/round6-item5-design.md` 7): Q1 a decision told as a trade, no verdict; Q2 its
-   price as the same fight with those players back; Q3 a wait costs from the last second a run would still get there;
-   Q4 the other team's choices as listed. Recommended (a) for Q1-Q3, Q4 as written.
-10-11. **The main-team design** (`docs/fable/round6-main-team-design.md` 7): Q1 an uneven divide where the smaller part
-   has the flags: (a) size decides, the runner counted where he returns, the flag side only an even divide
-   (recommended); Q2 build it in round 6 or the next: (a) the next round, first item (recommended).
+Each was put to him in full in the chat on 8 December, late night (`docs/fable/fa29-read-1.md`, section e).
+1. **Win points: the order.** Each decision stored now as a trade in the game's own units (seconds on which numbers,
+   kills made, deaths taken, flags, NPCs); after the one fit of the price each side priced at that second and netted;
+   a decision called wrong where its net is clearly below zero and that holds on unseen games. (a) that order
+   (recommended); (b) price now on today's price and again after the fit; (c) else.
+2. **Small groups inside a fight** (the old "knot" question, rewritten in plain words, fa29-read-1.md c): HC v cope
+   1:20-1:30 and Dz v Team 6:28, one fight or two, and what makes the chase at Men v RACK 15:10 different. (a) two
+   fights; (b) one fight while the dived team is still together; (c) another reason. No recommendation. The fights
+   switch and the main-team rebuild wait on it.
+3. **When a split is priced, do its answerers go back too** (Crew v hook fae27012 5:18-6:40): (a) only the split's
+   four; (b) the split's four and hook's three answerers, against the plain fight (recommended; also both runners
+   for a run that draws theirs out); (c) else. The open part of R-1104.
+4. **Main-team design Q1:** an uneven divide where the smaller part has the flags: (a) size decides, the runner
+   counted where he returns, the flag side only an even divide (recommended); (b) the flag group always; (c) else.
+5. **Main-team design Q2:** rebuilt in round 6 or the next: (a) the next round, first item (recommended). Round 6's
+   close waits on this.
+6. **Men v Crew 24:00:** the 7 v 8 told from the Dervish's death at 24:00, not 24:26. Recommended (a).
+7. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10).
+8. **Sessions:** archive Fable Analysis 28 (local_360d191d) and the finished r6-fights builder (local_b009512d) from
+   the sidebar (the app does not let the co-ordinator archive). And whether to renew the standing authority he gave
+   for the store build (ended with it) for round 6's close.
 
-**Answered, kept for reference:** Fable Analysis 28's batch 1 (8 December night: R-1093, R-1094, R-1095; situation 6
+**Answered 8 December, late night:** One v ohno, "gaining", item 5's design Q1 to Q4 and his notes on what a run, a
+double run and a wait cost: R-1096 to R-1104 (6470f9f6). **Answered, kept for reference:** Fable Analysis 28's batch 1 (8 December night: R-1093, R-1094, R-1095; situation 6
 into the review key in his words; round 6's list). The plays file's store (built and merged, fd624878). Batches 5 and 6
 (7-8 December). Earlier answers: R-1055 to R-1090 (search RULINGS); the fuller list is HANDOFF at 32aea2ba. Parked by
 him (6 December): the old marking list, the last minutes' view, the team report's 13 points. Not blocking: one more

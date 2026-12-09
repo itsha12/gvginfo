@@ -1,10 +1,43 @@
 # Direction (Fable Analysis; replaced in place, read first by every Fable Analysis session)
 
-State: 7 December 2026. Round 4 is complete on `engine-round-4` (trial 47874706915 passed); it stores the state of
-the game by the second and moves no report line. Round 5 (R-1084) is under way: the joining of players into fights
-rebuilt (item 9), then the kill to make as a measured rate (item 11) and every decision read by what it did to the
-numbers in each fight (item 12). The paragraphs below this one are the state of 5 December and stand where this
-does not replace them.
+State: 8 December 2026, late night. Rounds 4 and 5 are on main: the state of the game by the second, each side's
+terms in every fight (`kill_terms`) and every decision with its own window (`decisions`), read by nothing yet. Round
+6 (`docs/fable/round6-list.md`) is built on four branches, all stored and switched off, and has moved no play: the
+fights by who is fighting whom (314 of his 322 Classic rows pass with the switch on, so it does not switch); the
+groups by R-1094 and their names; the kill expected at a team's own strength and its monks' death penalty; the flag
+each second, the chains and gaining; the space of a split. It closes with one trial once he has said whether the
+main team is rebuilt in this round or the next. The paragraphs below stand where this does not replace them.
+
+**What round 6 found, and what the next round starts from.** By the rule for merging (R-1094, a monk in casting
+range) a team in an ordinary eight against eight is several groups: its front line stands 1,600 to 3,400 from its
+own monks. R-1094 says when two groups that were apart are one again. It does not say when a team comes apart. A
+team comes apart by going to different fights or different places. So one question is the root of both the fights
+and the main team, and comes before anything is built on either: when a few players fight a little apart from the
+rest, is that the same fight or a second one (put to him in plain words, `fa29-read-1.md`, section c). The main
+team is then rebuilt from a design he has (`docs/fable/round6-main-team-design.md`), never by another short rule.
+
+**The reading every decision is heading for: a trade** (`docs/fable/round6-item5-design.md`, agreed by him in form,
+R-1104). What it paid, what it bought, what such trades usually come to, what this team got. From his answers of 8
+December:
+- A wait after a cap is never free: potential flag advantage is given up from the second a team stops running,
+  until a full back-up (R-1099). Measured on his tally (R-408).
+- A flag run pays more than the runner's seconds: the carrier cannot split or defend a split, and has no weapon
+  sets (R-1100).
+- Flags are also run to avoid deaths (R-1101): kills made and deaths taken are carried apart on every decision.
+- Flags and splits are separate decisions with separate answers; a turtle is a full collapse in the base (R-1102).
+  The answer to a split buys as well as pays (R-1103).
+- Gaining on flags is said this second and across exchanges of caps (R-1081, R-1098).
+
+**Win points come last, and they do come.** His question of 8 December: does the trade not flow to win points, and
+is a decision that costs more than it gains not wrong? Yes. The trade is stored in the game's own units, which do
+not change when the price is fitted again; after the one fit (R-1055) each side is priced at that second and
+netted. The fit is to be checked on the worth of part of a flag advantage, of an NPC in a game going to 28, and of
+a team made safer at seven on seven. No win-chance figure goes to him until then.
+
+**The pattern not to repeat (WRONG-TURNS 48 to 50, and the design's "a wait is free").** Four times in one day a
+rule was reasoned from his words and sent to be built or put to him, and the measurement or his answer showed it
+did not do what his examples do. A count or a trace comes first, then the rule; a recommendation that names
+examples is run on them; a line of his cited for a rule is read again beside the rule.
 
 State of 5 December 2026: The price is settled (`docs/fable/price-call-1.md`). The way to the better call has changed
 (R-1038): his hypotheses are tested on their direct results and then priced, and new hypotheses come from blind
