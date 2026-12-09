@@ -73,7 +73,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   078ea4fd, accepted as laid in by read 3; the cuts open, to Fable Analysis 35 local_4233c471); Fable Analysis 34 (local_e56cfad9) on Step 7
   (fa34-read-1.md: 7a, the second main-team fight by R-519, specified; Men v hold 10:40 traced, no mend; read 2: commit 7a and a
   keys-only mark of the second fight; both built,
-  0dbe2a5e); builder 5
+  0dbe2a5e; read 3: T7 to read the flag play's own record; handed over to Fable Analysis 36 local_4e30ee92); builder 5
   local_55b5c098 (from rebuild-handover-4.md); four spare Fable Analysis sessions A-D; builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
   rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
   to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
