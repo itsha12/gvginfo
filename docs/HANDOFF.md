@@ -53,7 +53,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
     `krtable7.py` in the old co-ordinator's notes folder r6-killrate/, his rows in denning.md).
   - r6-split-space 7900fb6b (item 2b, `facts3.split_space`, ENGINE_NOTES 52; off equals r6-fights but for that key;
     on 314/8, selfcheck 0). Its CLAUDE.md index line goes in with the round's merge: "- 52. The space of a split, in
-    walked seconds (round 6, item 2b; `facts3.split_space`, stored with the fights switch off and on)". With Fable 29.
+    walked seconds (round 6, item 2b; `facts3.split_space`, stored with the fights switch off and on)". Passed (fa29-read-2.md); its three additions, the "main team joined" count and the fae27012 trace being built.
 - Sessions: co-ordinator from 8 December late night: bk4-coord (local_132540b2). Fable Analysis 28 (local_360d191d)
   hands over (fa28-handover.md in the old co-ordinator's notes folder); the next Fable Analysis is a spare (bk3-fa-2,
   bk4-fa-1, bk4-fa-2). Opus spares with light context: bk4-ob-3, bk4-ob-4, bk4-ob-5. Fable builder spare: bk4-fb-2.
@@ -69,8 +69,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. Item 2b's storing hand-in, read by the Fable Analysis.
 3. Round 6's close, if he answers main-team Q2 (a): join r6-fights, r6-flags, r6-killrate, r6-split-space on one round
    branch; one trial (switch off, so no play moves; the numpy pin judged there: kept only if the reports match exactly
-   across machines); his three tables from the trial's record (the monk ratio table by `krtable7.py`, the 7 on 8 rates,
-   death penalty H2 and H12, beside the old figures); merge; his marking. The knot answer then switches the fights on
+   across machines); his two tables from the trial's record (the monk ratio table by `krtable7.py` with its "a player up"
+   rows and Fable 29's two marking lines, death penalty H2 and H12, beside the old figures; the 7 on 8 rates are item 3b,
+   not built: tell him so; seven on seven against eight on eight inside one match, fa29-read-2.md c); merge; his marking. The knot answer then switches the fights on
    at the next round's start, with the main-team rebuild.
 4. His answers go into RULINGS (from R-1096) and the review key in his words the same session; One v ohno confirmed or
    not on R-1095 (marked "example corrected, his confirmation asked").
