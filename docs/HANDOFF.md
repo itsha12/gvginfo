@@ -76,7 +76,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   keys-only mark of the second fight; both built,
   0dbe2a5e; read 3: T7 to read the flag play's own record; handed over to Fable Analysis 36 local_4e30ee92;
   its read 1: Step 7c accepted, Men v hold 10:40 is a test of the name's step (the name on Men's lone Ranger);
-  T7 corrected 92f9c7b8 (read 2); for a later round's list: the clock of the "from our cap" scenarios (fa36-read-2.md)); Fable Analysis 35's read 2: g2 fit to be laid in, not accepted, pending Fable Analysis 36 (fa35-read-2.md); builder 5
+  T7 corrected 92f9c7b8 (read 2); for a later round's list: the clock of the "from our cap" scenarios (fa36-read-2.md)); Fable Analysis 35's read 2: g2 fit to be laid in, not accepted, pending Fable Analysis 36 (fa35-read-2.md); Fable Analysis 36's read 3: g2 in first, the name's step specified on it, Men v hold 10:40 evidence for neither (fa36-read-3.md); builder 5
   local_55b5c098 (from rebuild-handover-4.md); four spare Fable Analysis sessions A-D; builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
   rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
   to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
