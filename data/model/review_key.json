@@ -27473,7 +27473,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 9, option a): hold's Water Ele was never on the split (7,100 to 8,500 from the three from 10:12 to 11:36), so his join at 10:54 and leave at 11:06 come out of the row"
     },
     {
      "has": {
@@ -27487,9 +27489,38 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 9, option a): hold's Water Ele was never on the split (7,100 to 8,500 from the three from 10:12 to 11:36), so his join at 10:54 and leave at 11:06 come out of the row"
+    },
+    {
+     "has": {
+      "play": "split",
+      "team": "hold",
+      "at": [
+       654,
+       666
+      ]
+     },
+     "want": {
+      "who~": [
+       "Fire Ele",
+       "Air Ele",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "why": "hold v RACK 10:54 to 11:06: 'For the water ele, go with your recommendation.' (Fable Analysis 29's read 9, option a, R-1110, https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map): hold's split is its Fire Ele, Air Ele and 8 Monk throughout, three players, no Water Ele"
     }
-   ]
+   ],
+   "answered": {
+    "on": "2026-12-08",
+    "asked": "hold v RACK 10:54 to 11:06: was hold's Water Ele ever on hold's split by RACK's back door? The old page had him join at 10:54 and leave at 11:06; traced from the replay he is 7,100 to 8,500 from the three (Fire Ele, Air Ele, 8 Monk) from 10:12 to 11:36. (a) he was never on that split: three players throughout, the two steps come out of the row; (b) he was part of it in some way not seen from positions (Fable Analysis 29's read 9, section c)?",
+    "said": "For the water ele, go with your recommendation.",
+    "reading": "Option (a), his reading of this row by R-1110: hold's split is three players (Fire Ele, Air Ele, 8 Monk) throughout; the Water Ele's join at 10:54 and leave at 11:06 come out of the row. His mark on the row stands. The two checks for those steps (a hold split play starting 10:48 to 11:00 and 11:00 to 11:12) retire at the fights switch; the new check is open and goes live then."
+   }
   },
   {
    "id": "f1-d492-28",
