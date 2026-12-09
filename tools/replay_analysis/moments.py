@@ -1408,6 +1408,11 @@ class Moments:
         otherwise a split. A player walking in to join a main team that is already over there is doing neither."""
         k = (tm, t)
         if k not in self._ov:
+            import common
+            HELD = common.MAIN_BUILD                          # Step 5a (below): a split a record holds ends at the merge. It needs each player's running spell, so the readings are read in order
+            if HELD:
+                done = self.__dict__.setdefault("_ov_to", {})
+                for u in range(done.get(tm, -SPLIT_STEP) + SPLIT_STEP, t - t % SPLIT_STEP, SPLIT_STEP): self._over(tm, u)
             live = [a for a in self.st.players[tm] if self.AL[a][t]]
             deep = [a for a in live if self._deep(a, t)]
             main = self.main_team(tm, t)
@@ -1431,14 +1436,59 @@ class Moments:
                     and not any(d(self.P[a][t], self.P[b][t]) < FIGHT_LINK for b in home)]
             deep = deep + back
             push = [a for a in deep if a in main]
-            if len(live) + self.main_lost(tm, t) - len(deep) < 3 and len(deep) > len(push): push = deep       # nobody left to be a main team (a main team that is dead still counts, R-392: its split stays a split)
+            if len(live) + self.main_lost(tm, t) - len(deep) < 3 and len(deep) > len(push):       # nobody left to be a main team (a main team that is dead still counts, R-392: its split stays a split)
+                # Step 5a (the main-team rebuild; Fable Analysis 31's read 1; R-1093, R-1094, R-560; with `common.MAIN_BUILD`): where a named player is on the enemy's
+                # ground, a player there who is not named and has been on the split for SPLIT_MIN_S or more in his running spell (as `attempts` counts a spell: a split
+                # a record holds) stays on it until the two groups merge (`_merged`). It keeps a split; it makes none. With no named player there the test is as it was
+                run = self.__dict__.setdefault("_spell", {})
+                keep = [a for a in deep if a not in push and run.get((tm, a), (0, -99, False))[2]] if HELD and push and not self._merged(tm, t) else []
+                push = [a for a in deep if a not in keep]
             split = [a for a in deep if a not in push]
             if push and split:
                 c0, v = self.centre(push, t), min(t + 6, self.T)
                 c1 = self.centre([a for a in push if self.AL[a][v]], v) or c0
                 split = [a for a in split if not (self.AL[a][v] and d(self.P[a][v], c1) < d(self.P[a][t], c0) - 600)]
+            if HELD and t % SPLIT_STEP == 0 and done.get(tm, -SPLIT_STEP) == t - SPLIT_STEP:      # each player's running spell on a split, as `attempts` joins it: readings up to SPLIT_GAP_S apart, not across his death
+                run = self.__dict__.setdefault("_spell", {})
+                for a in self.st.players[tm]:
+                    c, l, _ = run.get((tm, a), (0, -99, False))
+                    if a in split: c, l = (c + SPLIT_STEP if t - l <= SPLIT_GAP_S and all(self.AL[a][u] for u in range(l, t)) else SPLIT_STEP), t
+                    elif a in main: c, l = 0, -99                # named since his last reading on the split: he has gone back to his main team and left it (R-511)
+                    run[(tm, a)] = (c, l, c >= SPLIT_MIN_S and t + SPLIT_STEP - l <= SPLIT_GAP_S and self.AL[a][t])      # ... and whether, at the next reading, it is a spell a record holds
+                done[tm] = t
             self._ov[k] = (split, push, [a for a in live if a not in deep])
         return self._ov[k]
+
+    def _merged(self, tm, t):
+        """Whether a team's players on the enemy's ground who are not named, and its named players, are properly merged at reading t (R-1094, measured directly
+        as count 0e measured it; Step 5a): a monk (`_healers`) of either group within casting range (`_reach`, CAST_R) of a player of the other, held JOIN_S and
+        dated from when that began, apart for less than JOIN_S inside that being no break (R-579, as `held` in `_followed`); once merged they stay so until the
+        test has failed for JOIN_S running. With no player in one of the two groups there is nothing to merge."""
+        K = self.__dict__.setdefault("_mrg", {})
+        if tm not in K:
+            H, R = self._healers(), list(range(0, self.T + 1, SPLIT_STEP))
+            def test(u):
+                live = [a for a in self.st.players[tm] if self.AL[a][u] and self.P[a][u]]
+                main = [a for a in self.main_team(tm, u) if a in live]
+                off = [a for a in live if a not in main and self._deep(a, u)]
+                if not main or not off: return None
+                return any((a in H or b in H) and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for a in off for b in main)
+            vals = [test(u) for u in R]
+            def held(i):                                      # as `held` in `_followed`, on the readings
+                last = R[i]
+                for j in range(i + 1, len(R)):
+                    if vals[j]: last = R[j]
+                    elif R[j] - last >= JOIN_S: return False
+                    if last - R[i] >= JOIN_S: return True
+                return True                                   # the match ends inside it
+            out, state, need = {}, False, JOIN_S // SPLIT_STEP
+            for i, u in enumerate(R):
+                if vals[i] is None: state = False
+                elif vals[i] and not state: state = held(i)
+                elif not vals[i] and state and not any(vals[j] for j in range(i, min(i + need + 1, len(R)))): state = False
+                out[u] = state
+            K[tm] = out
+        return K[tm][t - t % SPLIT_STEP]
 
     def held_out(self, tm, a, t):
         """He is out of his own base while it is held in (R-506): on a split though he stands on his own side of the field."""

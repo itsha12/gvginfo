@@ -658,13 +658,59 @@ index pointing here. Read the section for a reading before changing it, and keep
     test). The rule kept: a list of changes is measured one item at a time before it is one build, and an item no named test needs is left out.
   - *Uses of a whole record still as they were, known and listed:* the NPCs and footmen a split is credited with (a member near, over his whole window);
     `moments.undefended`; the leave before a base res; the moment "split grows" (a member's first spell only); `situation`'s interval of a defender
-    (the whole record); `chased`, the went-home clause of a full collapse, `was_defending`, `_push_not_split` and `_split_on_carrier`.
-  - *5a' on it (6b), measured, not built* (`rebuild-step6b.md`): 322 and 0, self-check 0; the records are 5a''s exactly; OG v cope 2:58 holds (no
-    collapse; the Hammer and the 8 Monk leave at 2:24 and join again at 4:32; one play 0:32 to 22:56) and the guards hold. Not yet right there: NwAy v
-    hook 3:04 (the chase told as a split: `chased` asks the whole record, which now holds a footman killed at 4:19), OG v cope's five pushes on cope's
-    flagger untold (`_split_on_carrier` asks only that a record open then lists the pushers), and Crew v hdm 6:36, a full collapse told on hdm's lone
-    Ranger that nobody made (the went-home clause: seven of Crew falling back to their own front door before hdm's main team are filed as "went home
-    for it"; Fable Analysis 33's read 1). Each is measured apart before 6b is built.
+    (the whole record); `was_defending` and `_push_not_split`; and, until step 6b below, `chased`, the went-home clause of a full collapse and `_split_on_carrier`.
+- **Step 6b: a held split ends at the merge, with the chase, the push on a flagger and the went-home clause out (the main-team rebuild; with
+  `common.MAIN_BUILD`, off). LAID IN, NOT YET ACCEPTED: the gone and new plays are not read against the replay (Fable Analysis 33's read 2, section d).**
+  Fable Analysis 31's reads 1 to 3, Fable Analysis 33's reads 1 and 2; hand-ins `rebuild-step5b.md`, `rebuild-step6b.md`, `rebuild-step6c.md`,
+  `rebuild-step6d.md`. Four things, one commit, all behind the one switch; with it off every play and record is as before, byte for byte.
+  - *5a' (`Moments._over`, `_merged`; R-1093, R-1094, R-511, R-560).* Where a named player is on the enemy's ground, a player there who is not named and
+    has been on the split SPLIT_MIN_S or more in his running spell (readings joined across SPLIT_GAP_S, as `attempts` joins them, not across his death)
+    stays on it until the two groups properly merge: a monk of either within casting range (`_reach`, CAST_R) of a player of the other, held JOIN_S and
+    dated from when it began, breaks shorter than JOIN_S not counted (R-579, as `held` in `_followed`). His running spell ends at any reading at which he
+    is named (R-511: "a player who goes from a split back to his main team has left it"; the clause 5a lacked, HC v cope f1-3d0f-20). So a held split
+    ends at the merge or when the name takes its players, whichever is first. It keeps a split; it makes none (the guard: no split record of Men's three
+    at hold v Men 4:46 to 5:36). `_over` is read in order of time for it. Records 507 to 477 on the development set, none made, none lost; OG v cope's
+    split at cope's back door is one record 0:16 to 24:16 where it was four.
+  - *The chase (`split_plays`, `chase_to`; R-1092's second sentence).* Today's test of a chase (the whole record stood in the field and took no NPC; half
+    its players of the enemy split's answer) stays and decides first. Where a record in the field fails it only because it took an NPC, its players
+    were the answer (or gone home for) an enemy split out when they crossed, and no NPC was taken before that split's players were all dead, all named,
+    or merged with their team (R-1094, as above), nobody is on the split until that second, and the record is read from there as any other: "if it then
+    stays on their ground and hits their NPCs or their base, it is a split from that second". Named test: NwAy v hook 3:04 (history row s1-20), no split
+    of NwAy's from 3:04 to 3:54, a split from 4:00. It also moves hold v Dz 1:28 to 3:48 (Dz's Dervish answering hold's lone Ritualist in the field: a
+    split only from 3:58, when the Ritualist is dead and he goes on to hold's footmen); kept for his marking.
+  - *The push on a flagger (`_split_on_carrier`; R-430, R-439).* A push is a split's part-run only if, besides today's test (a record of that team open
+    at that second lists the pushers), one of the pushers is on that record at that second (`_on_rec`). Brings back the six pushes 5a' hid (OG v cope
+    2:44, 3:34, 4:30, 8:48, 10:00; NwAy v Men d6ef0b00 21:10) and tells ten that were hidden before any of this, each a lone player at the flag stand
+    1,700 to 12,600 from the split he is listed on (`rebuild-step6c/pushes_6c.md`).
+  - *The went-home clause is out (`split_plays`, `went_home`, read by `kind_of` and `full`).* "Five or more went home for it" told a full collapse by
+    itself. Set against where the players stand (read 2), of the 17 plays it alone told, in 13 the defending team did not go home for the split (pushed
+    home by the split's main team, or never home), in 2 it did, 2 not called; under 5a' it told one nobody made (Crew v hdm 6:36). With the switch it
+    reads false: a full collapse is told by the turn (R-508) and by the numbers. **It is out on his pending answer on hold v RACK 7:00 to 7:46
+    (f1-d492-19, marked Classic, correct, as "2 v 0, full collapse"): (a) confirms it, (b) brings the clause back as a named test.** The record keeps
+    `went_back`, `went_back_ids`, `went_back_t` and `went_back_at` as they are; the stored facts and the moment's own call (`moments.py`, "full collapse"
+    where five went back) are not touched. **BcS v hook 6:34 to 6:50 is the turn's named test**: hook's eight walk home from the stand for BcS's four at
+    hook's back door and do not reach them; with the clause out it reads "4 players against 0 defending", and the turn does not tell it. Nothing is
+    built for it.
+  - *What takes "whole team" from the clause, and what each does without it.* (1) `kind_of`, the kind of each phase, which cuts the told stretches: a
+    phase the clause called "whole team" is "defended" now (or "nobody" with no defender) and joins a neighbouring defended stretch (BcS v hook 11:40:
+    the stretch "3 v 2 defended" runs to 13:12, not 12:42; the play ends 13:16; its middle second moves, and there R-487's test of two even groups reads
+    "BcS's push team at the front door (its defence team at home)" where it read "BcS's split"). (2) `absorb`: a turn takes into itself the "whole team"
+    phases from JOIN_S before it is told; a phase that is "defended" now is told as its own short play before the turn (BcS v hook 0:52 to 1:14, QenK v
+    Fun 0:24 to 0:50). (3) `full`, per told stretch: the attacker's answer "met by a full collapse" and the words "the whole team turns on it", the
+    defender's call "full collapse", both jobs and their tests; it also bars "collapse" (`not full`). (4) Downstream of those, unchanged in code: the
+    stored `split.stretches` kinds (`split_holds`, R-696, opens on "defended", "collapse" or "whole team" alike; `cases.py`), and the answers
+    "collapsed on" and "met by a full collapse" read by `execution.py` (the escape, the collapse).
+  - *Measured* (development set, key at main 19956c91 turned for the switch): **322 Classic pass, 0 fail**, self-check 0, 12 history rows not holding
+    (the hold's twelve; s1-20 holds); switch off byte for byte. The clause out against 6b with it in: no play gone, 8 new (4 by `compare.py`'s key: the
+    two short plays above with their other sides, and Men's main-team side of NwAy v Men 506102ee 16:14), 37 changed, in six games; nine plays lose
+    "the whole team turns on it" (BcS v hook 6:34 and 9:58, Crew v hdm 6:36, NwAy v Men 506102ee 16:14 and 16:46, RACK v chic 8:22, push v True 1:20,
+    3:32 and 10:06). All of step 6b against the hold with 6a: 6,331 plays the same, 530 changed, 124 gone and 133 new by key
+    (`rebuild-step6d/gone_new_6b_hold.md`). His marked-correct Classic split rows beside the plays: 64 of 70 the same, 3 differ as before, and
+    f1-d492-19 reads 2 v 0 with no collapse.
+  - *Owed before it is accepted:* the gone and new plays against the hold read against positions (the ten longest of each, every play of OG v cope and
+    NwAy v hook, the games nobody has read); NwAy v Men d6ef0b00 22:16 and hold v BcS 14:12; hold v Dz 15:22 (6a). Uses of a whole record still as they
+    were: the NPCs and footmen credited to a split (`npc_ev`), `moments.undefended`, the leave before a base res, "split grows", `situation`'s defender
+    interval, `was_defending`, `_push_not_split`.
 
 ### 14. When a split starts
 - When a split starts (R-562, `split_plays` on the branch): when its players are committed, and the enemy can know they
