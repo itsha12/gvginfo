@@ -169,6 +169,9 @@ against general principles rather than past games. Match-by-match evidence lives
 - `S3` **Bounty:** A 4-4 split (e.g. two elementalists, a mesmer and a monk, the main team playing without its prot) is
   a very offensive split.
 - `S4` **Denning:** A match can move between 8v8, 7v7, the flag game and splits; all need to be understood.
+  **Denning:** A small group fighting apart from the rest is a fight of its own: a lone player who has gone onto two of
+  theirs is "a push team (of 1) vs 2". Players who have not arrived yet are not in the fight, nor is a player running
+  back from his base, or a dead one.
 - `S5` **Denning:** A **full team collapse** is the whole team turning on an enemy group; it is not a split answer.
 
 ### When to split, and the trade

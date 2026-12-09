@@ -12,7 +12,8 @@ energy, degen, execution; the last section says where every ruling no other page
   fight for less than 12 s has not left it (R-579: read to close a numbers
   difference, never to lengthen one). So a numbers difference that only a living player's coming or going makes, for
   12 s or less, is level and is not told (R-583, R-584); nor is any numbers difference of 12 s or less that
-  comes from players being elsewhere (R-585). A difference from a kill counts at once, as before (R-552).
+  comes from players being elsewhere (R-585). A difference from a kill counts at once, as before (R-552), from the death
+  that makes it (Men v Crew: from the death at 24:00, not from 24:26, R-1109).
   On Isle of Jade players walking through the portal during the main fight are part of it on either side (R-575).
   *As built:* on a hall whose teleporters work both ways (Jade, Nomad's) the two ends of one are a step apart for
   who is in which fight. Main teams standing off are not a fight (R-405), so numbers that lie wholly in a stand-off
@@ -25,6 +26,11 @@ energy, degen, execution; the last section says where every ruling no other page
 - A numbers difference is answered for as long as it lasts: a team that stands at first and falls back later has
   fallen back (his marks on HC v hdm 1:00 and Men v Crew 3:38). Its row ends when the numbers do; its job is judged
   a short tail longer (R-424).
+- A small group fighting apart from the rest is a fight of its own, with its own numbers; a lone player who has gone
+  onto two of theirs is a push team of one against two (HC v cope 1:20). Players who have not yet arrived are in no
+  fight, nor is a player running back from his base, or a dead one (Dz v Team 6:28: one fight, Team's six on Dz's
+  Mesmer, Monk 2 and Monk 3) (R-1105). What makes a group part of the one fight or a fight of its own is asked of him.
+  *Not built:* the fights switch, round 6, item 1.
 - A player counts in one fight only (R-488, R-519). Where the main fight and a split's fight stand within reach of one
   another he is in the one whose players he is hitting or casting on, or who are acting on him; if neither, the one he
   is moving to. *As built:* asked of every player the main fight's numbers and a split's reading both count for 12 s;
@@ -356,8 +362,10 @@ energy, degen, execution; the last section says where every ruling no other page
   crossing.
 - A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
-  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). The main team is the group with the
-  flag job (R-335), the other is the split, whichever is larger and whichever walked away. A split is a split while it
+  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). For measurement, size decides an uneven
+  divide (the larger group is the main team, the runner counted with the part he returns to) and the flag job
+  (R-335) decides only an even one (R-1108, amending R-1093); in his own speech, and in the report's final form, the
+  flag side is the main team. The other group is the split, whichever walked away. A split is a split while it
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
   engine names the split by who left the largest group; round 6, items 1 and 2.
