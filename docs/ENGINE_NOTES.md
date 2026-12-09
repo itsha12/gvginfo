@@ -290,6 +290,72 @@ index pointing here. Read the section for a reading before changing it, and keep
   2026-11-17 is built there (`HOME_GUIDE`): a split is almost never in its own base, and a small group at home with
   its main team elsewhere is most likely a defence. It is a guide, not a ruling, and not to be applied strictly: it
   gives way to his marks, to an even divide (R-335) and to a held base (R-506), and it is never cited as a ruling.
+- Item 14c (branch `r5-main-team`, 7 December): `Moments.main_alive(tm, t)` (the main team's living players) is read
+  in place of the largest group (`Moments.MAIN`) by `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`
+  (with the other side's place at +15 and +30 s), `facts3.home_moves` and reading 3 (`tested.res_facts`), one commit
+  each. The legs (`away`, `_purpose`) were moved and reverted (fc2ba66a, then its revert): they wait on item 9. No
+  grouping changed; `MAIN` is still built, and read only by the legs. On the
+  development set: 323 Classic pass at every step; the facts readers move no play; the legs move 61 plays (pushes on a
+  flagger, through "going back"), and the flag lead (which reads "going back"). Hand checks, ten a reader, in the
+  notes folder (`r5-14c.md`): the swap is right where the largest group was a split far away, wrong where the main team
+  is a pair with the flag while the fight is elsewhere, where it chains a player 1,400 to 1,600 away (`main_team` makes
+  its own chain at FIGHT_LINK every 2 s, item 9's to cure), and where its label jumps from one group to another (read
+  as a move home). The numbers play's job pairs the two main teams wherever they stand; level seconds, which keep only
+  seconds where one fight holds both main teams, came out right.
+
+- **Which groups are which (round 6, item 2; R-335, R-1091 to R-1094; `Moments._team_groups`, `_named`, `named`, `group_names`; with the fights switch
+  only, a stored fact, no play reads it; a first build, not ready, R-496).** Each team's groups are followed as the fights are: two of a team's
+  living players are together when one is a monk (`_healers`) within CAST_R of the other, or when they stand within an aggro bubble (FIGHT_CLOSE;
+  Claude's reading for players with no monk between them); two groups are one from the second the groups of the second hold most of each together,
+  held JOIN_S (R-1094), and a part is its own group from the second they hold it apart, held JOIN_S. Names, every SPLIT_STEP: **main**, the group
+  holding most of the main team of R-335 (`main_alive`); **split**, any other group most of whose players stand on the enemy's ground, and on its
+  way off it until it is back with its team, dead or on its own ground (R-1093); its **answer**, the enemy players in its fight, and those who were
+  and are in no fight since while it goes off their ground in front of them (R-1092); **in reach**, while it stands on their ground, the enemy
+  players who are not its answer, are in no fight and stand on that ground (R-1093: its danger, not its answer; told without a distance, item 2b
+  stores the walked seconds); **trade**, the other team has a split out too and the two are not fighting each other (R-1091); **answer** as a
+  group's name, a group not the main team most of whose players are a split's answer, so too when it has followed it onto the enemy's ground
+  (R-1092); **apart**, any other. The record `group_names` holds one row a stretch a group keeps its name.
+  Tested against (Fable Analysis 28's list): Crew v hook fae27012, Crew's four a split from 4:48 (five with its Prot from 4:42), no answer and
+  hook's five, then three, in reach to 5:16, the answer three (Ritualist, Monk 5, Prot) from 5:18 with Stand Mes and Warrior 1 in reach to 5:26,
+  the answer two to four to 6:54, the two groups one at 7:10; Men v hold 10:40, a split of five with three its answer from 10:46 and the team one
+  group at 11:08; Men v hold 19:38, the three at hold's door a split from 19:38; HC v cope 4:28, HC's three a split with three its answer, two
+  from 5:04, one from 5:08, its Prot gone at 5:14. Not yet right: the main team's name moves between a team's groups wherever `main_team` does
+  (hook 5:00 to 5:28 in situation 6; Men v hold 10:56; HC v Team 13:18); players with no monk near travel as groups of one (NwAy's four at NwAy v
+  hook 0:04; HC's Hammer, Ranger and Prot at HC v Team 12:38), so a base trade reads as single players; a split is named only once it stands on
+  the enemy's ground (hook's four at Crew v hook 07b6b99a are apart from 0:00 and a split from 0:38, his call 0:15). On the development set 2,990
+  split stretches, 2,107 of them of one player and 1,264 under 12 s: the names are read each reading and not yet steadied.
+  Steps 1 to 3 after Fable Analysis 28's read (5708bdf8). Players in casting range of none of their own monks are together within FIGHT_LINK,
+  among such players only; a name changes only when it holds JOIN_S; a split is dated from its parting when it comes to stand on the enemy's
+  ground in that life (Crew v hook 07b6b99a: hook's four a split from 0:00, his call 0:15). The main team's name is carried by a followed group
+  (`_carry_main`): `main_team`'s judgement is read every SPLIT_STEP as before, on its own chain, and at a divide of the carrying group the part it
+  names main at more readings of the whole stretch the two stay apart carries the name for that stretch (fed the followed groups instead, its
+  tests of "together" and of the flags named a lone runner and then nobody). Split stretches 2,990 to 2,433 (of one player 2,107 to 1,712;
+  under 12 s 1,264 to 698); main stretches 1,642 to 794 (under 12 s 650 to 93). **The carried main team is a stop:** it reads situation 6 (Crew's
+  main team its front group all through; hook's one group from 5:00) and HC v Team 13:08 to 13:26, but it names the three of Men at hold's door
+  the main team at Men v hold 19:38 (R-561 wants them the split) and part of the five at 10:40 (R-560 wants the three who come by the front), and
+  through `main_team` it moves the plays: his Classic rows go from 314 passing to 303 (19 fail, twelve of them new, Men v hold 10:40 among
+  them), and `jobs.selfcheck` reads 4. Hindsight over a whole stretch lets a part that is the main team later carry the name back to its parting.
+  Still single players: NwAy's four at NwAy v hook 0:04 are never within FIGHT_LINK of one another as four (the Dervish is 1,900 to 6,000 from
+  the others); HC's Hammer and Ranger are 3,300 apart until 12:48 at HC v Team. hold's Water Ele is 2,600 to 8,700 from hold's split of three
+  from 10:02 to 11:30 at hold v RACK: by where he stands he is never on it.
+  After Fable Analysis 28's fourth read (e17cb06e): **the plays read `main_team` as it was** (314 Classic pass, 8 fail, the same eight;
+  `jobs.selfcheck` 0), and the carried main team is taken out. The names keep a main team of their own (`_names_main`): the followed group
+  holding most of the players `main_team` names, moved only when the judgement has named another group for JOIN_S, dated from the second it
+  began; no hindsight. With it: situation 6, Crew's main team its front group from 4:42 and hook's the pit five from 4:38, the front five from
+  5:30; Men v hold 19:38, the three at hold's door the split from 19:38 (R-561); Men v hold 10:40, Men's main team the Ranger and the five in
+  two groups, a split of three and a split of two, the answer three from 10:46 (R-560 wants the three who come by the front the main team: the
+  judgement names the Ranger alone until 10:56); Men v HC 7:14 to 7:34, Men's Hammer A and Ranger named main and its five apart (not as his
+  call has it). On the development set: main stretches 877 (97 under 12 s), split 2,541 (1,747 of one player, 736 under 12 s), answer 1,448,
+  apart 4,069. The main team rebuilt on the followed groups, a split told from where it is going, and numbers in every fight a main team
+  stands in (step 4, withdrawn: section 12) wait for one design.
+  **The split record beside the names** (read only; `item2-d/split_record_beside_names.txt`): of the 960 split plays that name a defence, the
+  names have the same players on the split in 765, no split there in 86 (47 times they call them the main team), more players in 63, fewer in
+  46; the same answer in 510 of 874, fewer in 181, more in 152; the names' split starts more than 12 s earlier in 558 (the middle difference
+  26 s: it is dated from the parting) and ends more than 12 s later in 435. At his 86 plays on marked Classic split rows: the same players in
+  74, the same answer in 48 of 82.
+- **The readers of the main team (round 5, item 14c, branch `r5-main-team`) are joined behind the fights switch** (`facts._by_main_team`): with it
+  off, `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`, `facts3.home_moves` and `tested.res_facts` read the largest group as before,
+  and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
 
 ### 12. A player counts in one fight only; numbers flickers
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one
@@ -314,6 +380,103 @@ index pointing here. Read the section for a reading before changing it, and keep
   lead-in or tail of twelve situations, Men v RACK 18:04, Visible and correct, among them). A kill is as before (R-552).
   And any numbers difference of JOIN_S or less that comes from players being elsewhere is not told (R-585, his answer;
   `jobs.numbers_plays`: the sources "split elsewhere" and "on the way"; a runner away is the flag decision's, R-431).
+
+- **The fights by who is fighting whom (round 5, item 9, R-1084; round 6, item 1; `Moments._acts_raw`, `_followed`, `_groups_by_acts`).** Built beside
+  the chain of nearness (`_groups_by_chain`) and read only with `common.FIGHT_BUILD` on (`GVG_FIGHT_BUILD=1`); it is off, and with it off the engine reads
+  exactly as before (`compare.py` on the development set: 6,935 plays the same, none changed, gone or new). Nothing reads it downstream until he says the
+  kind is ready (R-496); the switch goes on, if it does, at a round's trial. Rulings it stands on: R-350, R-464, R-488, R-579, R-1092, R-1093; his two rows
+  (Men v RACK 15:20, Men v hold 10:40: "the way you read new is correct").
+  - *The fights of one second* (`_acts_raw`): two players of the two teams are in one fight when one acts on the other within FIGHT_HOLD_S, within
+    FIGHT_ACT then and now; a smaller core inside a larger one's reach joins it; a player acting on nobody stands in the fight of the nearest player within
+    an aggro bubble (FIGHT_CLOSE); a heal joins a healer to the players he heals within FIGHT_LINK, and a backline monk to his nearest team mate in a
+    fight within CAST_R. Nearness alone joins no two players of the two teams.
+  - *The fights followed through time* (`_followed`; R-464, R-350, R-579 applied to the groups): a fight has a label; a player joins once and leaves once
+    (out for JOIN_S, dated from the second he walked away); two fights merge, and one divides, when the raw fights hold them so for JOIN_S, breaks shorter
+    than JOIN_S not counted (`held`); a group is the players of one label and nothing is chained after, so a player is in one fight or none (the self-check
+    of R-488 reads 0 on the development set).
+  - *Round 6, item 1, the mends (no new constant).* (i) A stand-off does not end a fight: an enemy player who holds the fight's label holds a player in
+    it, within FIGHT_HOLD or acting on him within FIGHT_ACT, whether or not anybody is in a raw fight that second (batch 4's narrowing, "only while that
+    enemy is himself in a raw fight", is taken out: it ended every fight that went quiet for 12 s, 66,512 player-seconds on the development set, of which
+    58,316 are back). The far pair that narrowing was made for is answered by a second test, rule 1b: a part of a followed fight holding both teams, no
+    player of it holding or held by a player of the rest for JOIN_S (`held`), is a fight of its own, though neither acts on the other (Book v Crew
+    16:12: 6 v 6 at the stand 1,503 across and Crew's Dervish against Book's 8 Monk at Book's pit; Men v NwAy 12:44 to 13:32 the same). With it: a fight
+    with one team left ends at once; a raw fight holds a player in his fight only when it holds an enemy player of that fight (two who walk to another
+    fight together no longer hold each other in the one they left); and a player with no fight who stands within an aggro bubble of a player of a quiet
+    fight (an enemy, or a team mate an enemy holds) joins it, as he would one that is not quiet. (iii) A group apart that hits nobody is one group of one
+    team from `fights(t)`, the same players all through (situation 6, below): nothing was changed for it.
+  - *Not built: mend (ii)'s second part* (a defender beyond FIGHT_HOLD has not left while an enemy of the fight is making for him, or he for them, by
+    R-508's measure, TURN_CLOSE over TURN_S). Built as worded and taken out again: the measure has no reach, so every player moving the way of a player
+    who left holds him. On the development set groups over 4,000 across went from 8,588 s to 37,328 s (the chain of nearness: 14,252), over 7,000 from
+    168 s to 11,300 s; in situation 6 the field fight and the front-door fight were one 7 v 7 about 6,700 across from 4:38 to 5:16. Held only while
+    unbroken since the two stood in reach, it changes two seconds of situation 6 and nothing else there. It needs a bound, which is a new constant or a
+    new rule (R-465): with Fable Analysis 28.
+  - *Tested against.* Situation 6 (Crew v hook fae27012, review key s3-6; R-1093, R-1094): the field fight 5 v 6 to 4:38, 5 v 5 to 4:46 (Crew's Prot
+    stands with the four until then; the 7 Monk leaves at 4:38); from 4:48 to 6:54 Crew's four (Fire Ele, Air Ele, Ritualist, 8 Monk) are one group
+    at every second, in no fight to 5:16 (hook's five have given ground beyond FIGHT_HOLD, 2,400 to 4,500 off, and are in no fight with them), then
+    3 v 4 from 5:18 (hook's Ritualist, Monk 5, Prot), 2 v 4, 3 v 4 and 4 v 4 to 6:54; the two fights are one from 6:56. Open there: at 4:58 the raw
+    fights chain hook's five at their pit into the front-door fight for one second (the Ritualist acts on Crew's Dervish, the other four stand within
+    an aggro bubble of him), and a join is at once, so the front fight reads 7 v 2 about 4,600 to 5,100 across to 5:02 and three of them stay in it
+    to 5:04 and 5:06: the build of round 5, not a mend of round 6. Fable Analysis 27's test
+    seconds: Crew v hook 07b6b99a 7:41 to 7:56 two fights all through; hdm v Men 5:53 the Ranger against the 8 Monk at hdm's pit; hdm v Men 4:10 and
+    4:15 two fights. On Isle of Jade and Nomad's Isle a group's straight width means nothing (the teleporters; `_reach`, R-575).
+  - *Round 6, item 1, the three steps after the mends (Fable Analysis 28's reading of the hand-in; no new constant; all with the switch).*
+    Step 1, one fight while the monks reach (`_acts_raw`, 4b; R-1093, R-1094): two raw fights are one when, for each team, a monk of that team in one
+    stands within CAST_R of a player of his team in the other; a monk is a backline monk or a healing or protection Ritualist (`_healers`:
+    `common.monk_kind`, `killrate.rit_kind` "heal"); a team with no monk alive in either joins nothing by it. `_followed` reads these fights, so rule 2's
+    merge is dated by the same test. It keeps Men v RACK 15:10 (the chase its own fight: Men's Prot 1,449 from the nearest chaser, RACK's 7 Monk 2,943
+    from his team), Men v hold 10:40 (three defending), the far pairs and situation 6. It does **not** join the knots it was meant for: there the
+    monks do not reach (HC v cope 1:20, HC's Hammer 3,441 from his nearest monk, 1,970 at 1:30; Dz v Team 6:28, Dz's two smiters 3,256 from Dz's 8
+    Monk; hold v RACK 1:58, hold's Fire Ele 2,758 from hold's Prot; HC v hdm 6:40 and 6:46, 1,589 and 2,110 for HC, 2,567 and 1,863 for hdm). By
+    his rule a player who has dived that far past his monks is a fight of his own; whether that is how he reads a Hammer on a backline is the
+    question put to him.
+    Step 2, a join holds from the arrival only if he stays JOIN_S (`_followed`, `stays`; R-350, R-579, dated as merges and divisions are): a visit
+    that ends sooner was never a join, unless it ends in his death or in the death of a player he was acting on (R-464). The quiet join asks the
+    same. Situation 6 at 4:58 to 5:06: the front-door fight reads 4 v 2 (hook's Ritualist and Monk 5 walk to it and stay), and Warrior 1, Stand Mes
+    and Prot are three at their pit in no fight.
+    Step 3, a stretch from kills starts where kills become the reason (`_numbers`, `_short_why`; R-552, R-555, R-557): the reason the short side
+    is short is read at every reading as the scenario of a numbers play reads it (the same code, moved into `_short_why`); where a difference from
+    players away is running and kills become the reason, a new stretch starts there and is not joined to the one before. That second is a death
+    (HC v hdm 6:40, Men v Crew 24:00), or the second the players away are back and only the dead are missing (Men v hold 15:22, 34 s after the
+    death of 14:48): the reading of the brief's "at the death" is Claude's, for him to overrule. It adds 129 numbers plays on the development set.
+  - *Round 6, item 2a (Fable Analysis 28's second read; no new constant; with the switch).* A join is dated from the raw second, and the raw
+    second looks FIGHT_HOLD_S either side for an act: so hook's Ritualist and Monk 5 are dated into the front-door fight at 4:58 while still about
+    4,300 from it (Crew v hook fae27012; the Ritualist's first act is 5:01). Rule 1 of `_followed` divides only parts the raw fights hold apart
+    (`apart_raw`: most of each part in a raw fight, and not the same one): before, a part most of which was in no raw fight counted as apart, so
+    at Dz v Team 4:34 seven of Dz were dated out of a fight when the one enemy they were all on, Team's Hammer, died while four enemies of the
+    fight still stood (they were beyond FIGHT_HOLD of those four for four to six seconds). Whether a fight whose part has gone quiet has come
+    apart is asked of where its players stand (1b). It makes fewer divisions everywhere: strict two fights in one group 664 to 976 s, groups over
+    4,000 across 8,830 to 10,070, membership changes a match-minute 47.2 to 44.0, the median seconds the numbers hold 8 to 10; Book v Crew 16:12
+    reads 7 v 7 at the stand, 3,700 across (Book's Monk 5 and Crew's Hammer, 2,163 apart and acting on nobody, are in it again), the pit 1 v 1
+    kept. Step 3's change of reason must hold JOIN_S (R-350, R-488; `from_kills`): the stretch keeps the reason it starts with, as its scenario
+    is told, and only the change to kills has to hold (built first with the start held too: a play worded "from kills" was then cut some seconds
+    in, and three Classic rows read not clear). Numbers plays, switch on: 1,315 before step 3, 1,409 with it, 1,395 with the hold.
+    The one-team reading of step 1 (`common.FIGHT_ONE_TEAM`, `GVG_FIGHT_ONE_TEAM=1`, off): two fights of a second are one when either team's
+    monks reach across. A candidate to show him, no decision. It joins the dived team's knots (HC v cope 0:46 and 1:30 one fight, 7 v 8 at 1:30
+    as he marked; hold v RACK 1:58), not HC v cope 1:20, and reads Men v RACK's chase its own fight from 15:12 (15:00 with both teams asked: at
+    15:00 to 15:10 one team's monks still reach). Counts with it: two fights in one group 1,514 s, groups over 4,000 across 11,648, membership
+    changes 41.9. His rows (322 Classic, main's key at 806e64f5): both teams asked 314 pass, 8 fail; one team 316 pass, 6 fail; off 322, 0.
+  - *The count, development set (82 matches, 1,536 match-minutes, every second second; chain / the mends / step 1 / steps 2 and 3 / raw with
+    step 1).* Strict two fights in one group 2,638 / 618 / 666 / 664 / 382 s; groups over 4,000 across by reach 14,252 / 8,588 / 9,192 / 8,830 /
+    1,668; over 5,000 5,144 / 1,846 / 2,034 / 1,944 / 230; membership changes a match-minute 58.5 / 53.2 / 50.0 / 47.2 / 74.7; numbers changes
+    71.0 / 60.4 / 57.2 / 53.9 / 91.0; median seconds the numbers hold 6 / 8 / 8 / 8 / 4 (mean 11.9 / 13.4 / 14.2 / 15.0 / 8.4); backline monk in
+    no fight while his team is in one 34,064 / 38,038 / 38,036 / 39,512; casting or attacking on nobody in reach 53,700 / 59,020 / 58,936 /
+    60,476; in no fight, all 221,400 / 233,914 / 233,708 / 238,510; standing within an aggro bubble of a player in a fight and in none 0 / 2,640
+    / 2,630 / 4,896 (step 2: a visit under JOIN_S is no join); a player in two fights 0 in all; `jobs.selfcheck` 0 in all.
+  - *Numbers in every fight a main team stands in (round 6, item 2, step 4; R-351): built and withdrawn into the main team's design.* `_numbers`
+    reads the fight holding half of team 1's main team and, only failing that, team 2's, as before. Reading the other fight too, where the two
+    main teams stand in two different fights, by a second run of the same stretches added 32 numbers plays on the development set and broke no
+    Classic row, but `jobs.selfcheck` read 3 (Book v Crew 18:32, Crew's Dervish and Book's 8 Monk; Men v HC 8:30, HC's Paragon): the second run
+    did not ask which fight a player is given to (R-519), so a player was counted in two fights at once (R-488), which is a stop. Taken out
+    (`_numbers_in` stays as the body of `_numbers`); with it out the self-check reads 0 again.
+  - *A fight that ends by its teams drawing apart has ended* (step B, decided by Fable Analysis 28: no rule bridges the gap, R-464). After the
+    steps 518 followed fights end so, 488 of them with their players in a fight with each other again later (the middle gap 41 s).
+  - *His marked rows with the switch on* (`review.py score`, main's key at 806e64f5, where f1-45cf-32's check is written again and the withdrawn
+    f1-5317-13 has left the Classic count: 322 rows; off: 322 pass, 0 fail). The mends 14 of 323 failing on the key before; step 1: 311 pass, 11
+    fail; step 2: the same; step 3: **312 pass, 10 fail**, so it does not switch (R-494). Mended on the way: Men v hold 15:22 (f1-572c-48, step 1)
+    and HC v hdm 6:46 (f1-af83-6, step 3). Left: two splits for item 2 (hold v RACK 10:04, HC v cope 4:28); knots the monks do not reach (HC v
+    cope 1:30, Dz v Team 6:28, hold v RACK 0:16 with its 5 v 1 at 1:58, Men v RACK 16:50); starts and ends moved by seconds (Men v Crew 24:34 now
+    from kills at 24:02, the death at 24:00; hold v Men 5:42 at 5:50; Dz v Team 4:04 ending 4:34); and hold v RACK 16:18, where no play starts
+    (RACK's play is cut at 17:30). They are reported, not fixed (R-465).
 
 ### 13. When a split ends and what kills it
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
