@@ -49,7 +49,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of
   record batch 18; no Train batch until the price fit (R-1055). Standing authority renewed for round 7 (9 Dec).
 - Tables (his word, 9 Dec): no new table build every round; an Opus builder (local_3f099dfe, "tables talk") sends
-  him the most recent tables and talks through what helps him in a chart; built when he says (Step 8 waits on it).
+  him the most recent tables and talks through what helps him in a chart; done 9 Dec: four charts (8v8 and 7v7 baseline by monk death penalty; optional by monk energy; four true match-ups, edge only; spike kill share by target death penalty band), level strength, no win chance, figures only, "thin" under 30; a one-off kept as context, not a spec for every round (notes folder tables-talk.md; his long words stay out of the repository). Not built; Step 8 no longer waits on it.
 - His round 6 tables, parked by him (9 Dec: he reads them and Fable's note again after round 7): `docs/opus/round6-tables.md`; Fable's note for him `docs/fable/fa29-tables-for-him.md` (rows
   are one side's position, any numbers: renamed at Step 8, true mirror rows first).
 - Round 7 = the main-team rebuild, on r6-rebuild 9d18a73b: the fights by his rule (R-1110) under `_followed`, mends A
