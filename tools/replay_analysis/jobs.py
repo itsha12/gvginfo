@@ -788,7 +788,7 @@ def split_plays(M, K):
         v = min(to.values())
         while v + S_ <= T and any(a not in stopped for a in x["ids"]):
             v += S_
-            rest = [b for b in team_ if b not in frm or b in stopped]      # those who never were on it and those who have left it; a player still to come to it is coming with it
+            rest = [b for b in team_ if b not in frm or b in stopped or (_by_second() and v <= to[b] and not inspan(b, v))]      # those who never were on it and those who have left it; a player still to come to it is coming with it
             for a in [a for a in x["ids"] if a not in stopped and to[a] < v and end[a] == v - S_]:
                 if gap[a] > SPLIT_GAP_S or joined(a, v, rest): stopped.add(a); continue
                 end[a] = v
@@ -834,7 +834,8 @@ def split_plays(M, K):
                 if run_ * S_ >= JOIN_S: passed = min(passed, us_[i_ - run_ + 1]); break
             wait = (g0, passed, there_)
         waiting = lambda u: wait is not None and wait[0] <= u < wait[1] and len([a for a in wait[2](u) if a in dturn]) * 2 >= max(len(wait[2](u)), 1)
-        raw = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and (chase_to is None or u > chase_to) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates, u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
+        mates_at = lambda u, a=None: [p for p in team_ if p != a and not (p in frm and u <= ext[p] and inspan(p, u))] if _by_second() else mates
+        raw = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and (chase_to is None or u > chase_to) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates_at(u, a), u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
         def stays(flags, extra=(), to_end=False):         # a player counts once he has been there JOIN_S (R-350: less is support, or passing by), one missed reading allowed; a death in it counts at once; and, for a defender, being there when the game ends (R-459, Book v One 19:28)
             keep, i = [False] * len(flags), 0
             while i < len(flags):

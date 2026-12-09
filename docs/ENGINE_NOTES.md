@@ -729,9 +729,13 @@ index pointing here. Read the section for a reading before changing it, and keep
     reads false: a full collapse is told by the turn (R-508) and by the numbers. **It is out on his pending answer on hold v RACK 7:00 to 7:46
     (f1-d492-19, marked Classic, correct, as "2 v 0, full collapse"): (a) confirms it, (b) brings the clause back as a named test.** The record keeps
     `went_back`, `went_back_ids`, `went_back_t` and `went_back_at` as they are; the stored facts and the moment's own call (`moments.py`, "full collapse"
-    where five went back) are not touched. **BcS v hook 6:34 to 6:50 is the turn's named test**: hook's eight walk home from the stand for BcS's four at
-    hook's back door and do not reach them; with the clause out it reads "4 players against 0 defending", and the turn does not tell it. Nothing is
-    built for it.
+    where five went back) are not touched. **BcS v hook 25a90723 6:34 is not a failing test of the turn** (corrected, Fable Analysis 35's read 3, e; this entry first said "the
+    turn does not tell it"): hook's eight walk home from the stand for BcS's four at hook's back door and do not reach them, and the turn (R-508) is
+    told there from 6:24 to 7:16 with the clause in and out alike, "BcS's split by the back door: one player (Air Ele); hook turns on it from 6:20
+    with 8, and does not reach it", answer "met by a full collapse". What the clause's leaving changed is one line beside it, 6:34 to 6:50, "4 players
+    against 0 defending": "met by a full collapse" before, "undefended" now. It stands beside the turn's play because a stretch with nobody defending
+    is not taken into a turn. Two small faults are left, neither the turn's: the turn's play names one player where four are there from 6:40, and
+    sixteen seconds are told twice. Nothing is built for it.
   - *What takes "whole team" from the clause, and what each does without it.* (1) `kind_of`, the kind of each phase, which cuts the told stretches: a
     phase the clause called "whole team" is "defended" now (or "nobody" with no defender) and joins a neighbouring defended stretch (BcS v hook 11:40:
     the stretch "3 v 2 defended" runs to 13:12, not 12:42; the play ends 13:16; its middle second moves, and there R-487's test of two even groups reads
@@ -752,6 +756,51 @@ index pointing here. Read the section for a reading before changing it, and keep
     NwAy v hook, the games nobody has read); NwAy v Men d6ef0b00 22:16 and hold v BcS 14:12; hold v Dz 15:22 (6a). Uses of a whole record still as they
     were: the NPCs and footmen credited to a split (`npc_ev`), `moments.undefended`, the leave before a base res, "split grows", `situation`'s defender
     interval, `was_defending`, `_push_not_split`.
+- **Step 6e (`g2`): who is on a split is read against the rest of his team at that second (the main-team rebuild; R-439; `jobs.split_plays` with
+  `common.MAIN_BUILD`, off). LAID IN, NOT ACCEPTED: its acceptance is Fable Analysis 35's, from the moved plays.** Fable Analysis 35's reads 1 and 2,
+  Fable Analysis 36's read 3; hand-ins `rebuild-step6e.md`, `rebuild-step6f.md`. With the switch off every play and record is as before, byte for byte.
+  - *What it is.* Under 5a' one record runs on where the hold had two, and a member of it can be between two of his own spells, standing with his main
+    team. "The rest of his team" was read as those the record never lists (and, in the following past a record's end, those who have left it), so in a
+    long record with most of the team as members no three of the rest could be found, and a member back with his main team was counted on the split with
+    the enemy's main team as its defenders. Three edits, for who is on the split only: (1) in the loop that follows each player past his own end in the
+    record, `rest` also holds a member who at that second is not past his last spell and is outside every spell of his (`inspan`, the spells widened by
+    SPLIT_GAP_S: one still to come to it within that is coming with it, as before); (2) `mates_at(u, a)`, the team but for him and for those on the
+    record at that second; (3) `raw`'s "not while he stands with three of the rest" (`M.with_rest`) asks `mates_at`. Not in it (read 1's `g1`, dropped
+    on its measure): the same reading in `at_main` (an enemy at the main fight) and in `blocks` (a defender standing in the way).
+  - *Named tests.* 옷옷옷옷 v Team c8e26dc9: no "three players against 6 defending" at 16:52 (the play before it runs 16:40 to 17:02, three against
+    four); "two players (Air Ele, Fire Ele) against 2 defending (Ranger, 8 Monk)" from 17:00; the turn told at 18:04 is on "one player (Air Ele)" and
+    ends 18:36 (it read "5 players" to 18:58); "one player (Air Ele) against 1 defending (8 Monk)" from 18:14, the Dervish's join at 18:48. HC v cope
+    f1-3d0f-15 holds (the row that stopped the first 6a's "rest of his team by the second"). OG v cope 2:58 reads as before (one play 0:32 to 22:56).
+  - *Men v hold 10:40 is not a test of it.* With g2 it reads four defending (Water Ele, Mesmer, Prot, 7 Monk) where it read two, then one, through
+    R-519's twelve-second fold, tipped by one reading at the merge: g2 ends the split's silent reading one reading earlier (11:00 for Men's Mesmer and
+    7 Monk, not 11:02), so the stretch R-519 is asked over loses its last reading and the fold between two runs each under twelve seconds goes the
+    other way (Fable Analysis 36's read 3, a). It is a named test of the name's step, below.
+  - *Not counted for or against it:* g2's moved plays at seconds where the main team's name is on one or two players (the games listed in
+    `fa36-read-1/small_list.txt`; push v True 11:14 to 12:12 among them). They will move again with the name's step.
+  - *Measured* (development set, key at main 5b982f66 turned for the switch): **322 Classic pass, 0 fail**, self-check 0, the score report line for
+    line the one before it; switch off byte for byte. Against the plays before it, names put in one order: 46 plays gone, 51 new, 234 changed, in 19
+    games (20 more differ only in the order names are listed; `compare.py`'s own key: 38 gone, 41 new, 254 changed); 옷옷옷옷 v Team and push v True
+    carry over half. His marked-correct Classic split rows beside the plays: 64 of 70 the same, as before; three rows of hold v RACK keep size and
+    defenders and move 2 to 10 s (f1-d492-23, 24, 27).
+  - *The name's step's named tests at Men v hold 572c2f95, 10:40 to 11:04, as they stand on this base* (Fable Analysis 36's read 3, d): the split's
+    size (his line: five, with Men's AoB Derv; it reads four); the defenders (his answer: three, Water Ele, Prot, 7 Monk; it reads four; the open check
+    on f1-572c-37 stays open); **no numbers play "2 v 1 at hold's back door" at 10:48** (with g2 one is told: "Men up on numbers in the main fight
+    (2 v 1, hold's back door; then 8 v 5 from 11:08 ...), from kills", Men's Ranger and AoB Derv against hold's Earth Ele, nobody dead: the name on
+    the lone Ranger showing through); the split's end at 11:08 kept (R-560, his confirmed end).
+  - *Step 6b's cuts are accepted with g2 laid on them (Fable Analysis 35's read 3); g2 itself stays laid in, not accepted. Carried as named tests,
+    not mended:* **BcS v hook 25a90723 4:32** reads four against five (BcS's four in hook's pit with five of hook from 4:32 to 4:40; with g2 it reads
+    4 v 4 and the play "four collapse from the main fight" is gone: a loss of about ten seconds). **No numbers play at BcS v hook 9d84b1e6 20:40 (the other game of the two)
+    counts more of BcS than are alive** (with g2 a new play reads "BcS down 3 v 4, the greater stand area; then 7 v 8 from 20:56", 20:40 to 21:08. Read 3
+    has three of BcS dead there; builder 5's trace by the engine's own record of who is alive has all eight of each team alive 20:40 to 21:06, the last
+    base res at 20:00, so the count is not above the living by that record: open between the two. What g2 changes: before it the stretch is 3 v 4 from
+    20:40 to 20:52, twelve seconds, left untold as a brief difference (R-585); with it the reading counts 7 v 8 from 20:56, four of them the players
+    the split's play beside it tells at hook's back door to 21:10, and the stretch runs 26 s and is told. Why the count at 20:56 moves is not traced).
+    **The door**: Team v BcS 2c764dac 6:38 and 옷옷옷옷 v Team c8e26dc9 20:34 read "back door" (a play keeps the door its record came in by, and
+    under 5a' one record runs on; they read "front door" with the split at the back door and in the pit). **NwAy v hook 4:50** to 5:10: NwAy's Dervish
+    is answering hook's split, not on one of his own. **NwAy v Men d6ef0b00 2:26** to 2:50: Men's Hammer is defending NwAy's split, not on one. **The
+    lost collapse at xxx v ohno 29aad8d4 24:28** to 24:44: ohno's Prot, back with his main team since 22:24, comes as the fifth defender for 12 s; the
+    hold told "Prot collapse from the main fight" (R-429) and 6b does not, "who came" being read against the defenders of the stretch before, which
+    now runs from 18:08 and lists him.
 
 ### 14. When a split starts
 - When a split starts (R-562, `split_plays` on the branch): when its players are committed, and the enemy can know they
