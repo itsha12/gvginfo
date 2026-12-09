@@ -357,6 +357,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   off, `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`, `facts3.home_moves` and `tested.res_facts` read the largest group as before,
   and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
 
+- **The main team on a team's parts (the main-team rebuild, step 4; `Moments._parts`, `main_team` with `common.MAIN_BUILD`, `GVG_MAIN_BUILD=1`; off, and
+  a first build that does not pass: not to be switched on).** Off, the plays are those of the fights switch alone, byte for byte. On: the judgement's lines
+  are asked as they stand of a team's parts in place of its own chain of nearness. A part (`_parts`): errands out first (a player carrying a flag; a
+  player on his way, R-488, while a team mate is in a told fight), a runner counted with the part he next joins (R-1108); players in the same told
+  fight together, players in none with the team mates linked through their own players at casting range; a part divides when players stand apart from
+  the rest so at every reading for JOIN_S, dated from the parting (R-579); two parts are one only by R-1094 measured directly (a monk of either within
+  CAST_R of a player of the other, held JOIN_S). The name moves to another part only when the lines have given another part for JOIN_S, and each move
+  keeps the line that made it (`_mt_moves`; stored as `main_team_moves`, with `split_parts`, the parts each split travels in).
+  Development set, both switches on, the key as it stands at the switch: **295 Classic pass, 27 fail** (21 of them split rows); the name moves 570 times
+  (972 before), 27 stretches under 12 s (279). Reads as asked: situation 6 for Crew (the four the split from 4:48, the front group the main team, one
+  part at 7:10); 옷옷옷옷 v RACK 9:52 (RACK's pit three); Men v hold 19:38 (the three at the door the split from 19:40); HC v cope 1:17 to 1:36 (one
+  part). Does not: Men v hold 10:30 to 11:08 (it names four of the five at the back door); Men v HC 7:14 (Hammer A alone); NwAy v hook 0:28 (the
+  Dervish alone); hook in situation 6, 5:00 to 5:28 (the three at the back door). Hand-in `rebuild-step4.md`. The errand "on a run" is read from
+  carrying alone: `run_starts` reads the split record, which reads the main team.
+
 ### 12. A player counts in one fight only; numbers flickers
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one
   another, `Moments._numbers` gives each player both readings count to one of them (by whom he trades with, then whom
