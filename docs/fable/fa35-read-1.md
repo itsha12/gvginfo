@@ -205,3 +205,40 @@ Step 6b's cuts first read from `M._split_at`, which leaves out every stretch tol
 by tracing a changed play. Counted again with turn stretches in: nine runs. The rule: before a count of what
 a reading tells is trusted, say what the counted record leaves out, and trace the largest changed plays
 beside it."
+
+## Added at the co-ordinator's asking: known truth T3 with the switch on (builder 5's `rebuild-step7c.md`)
+
+T3 is "a main team pushing a flagger stops the flag more often than one player does". The truths tool reads
+it HOLDS with the switch off (main team 30% of 33, one player 14% of 90, difference +16%, range 1% to 32%)
+and NOT CLEAR with it on (29% of 34, 15% of 96, +15%, range -0% to 31%).
+
+**What moved it, counted by me** (`fa35-read-1/t3.py`, `t3_out.txt`; the builder's switch-off file, the hold
+with 6a and 6b, T3's own test of a push laid on each):
+- **Step 6b adds five one-player pushes and takes none away**: HC v cope 1:04, NwAy v hook 0:32, hdm v HC
+  4:56 and 7:38 (none stops the flag) and push v True 16:40 (stops it). All five are among the ten Fable
+  Analysis 33 traced in its read 1, section (d): each a lone player at the flag stand, 1,700 to 9,400 from
+  the split he was listed on, hidden before as "a split with a part-run". The other five of the ten are not
+  pushes of one player or of a main team, so T3 does not count them.
+- The hold alone (before 6b) moves four more: one main-team push gone (Men v NwAy 7:28), one new (ohno v
+  Book 16:02), one moved by two seconds (RACK v chic 13:06), one new one-player push (Team v BcS 1:28). None
+  stops the flag. I did not trace these four.
+- My totals are 35 main-team pushes and 90 one-player pushes with the switch off, where the tool has 33 and
+  90: it leaves out games mine does not. The entering pushes are the same kind either way.
+
+**Reading.** The truth did not turn. The gap is +15% where it was +16%, and the range's lower end moved from
+1% to just under nothing, on about 130 pushes. It was at the edge before; five more lone pushes, one of
+which worked, put it over. The five are right as pushes by position. This is a truth too thin to bear its
+own weight, not a fault in Step 6b.
+
+**What it needs before the switch goes on:**
+1. Builder 5 prints T3's own rows from both plays files with the truths tool's own filter (which pushes
+   enter and leave, each with its match, second, size and whether the flag stopped), so that the list above
+   is confirmed on the tool's counted games and not only on mine. Ten minutes; no engine file.
+2. The four pushes the hold moves are set against positions (mine, next read), since nobody has.
+3. ENGINE_NOTES 21 says under T3: NOT CLEAR with the switch on, by five lone pushes at the stand that the
+   old reading hid inside a split; the gap unchanged in size.
+4. It is shown as it is at the round's checkpoint. **It does not hold the switch**, and it is not a question
+   for Denning: nothing asks him to rule, and the statement he approved still points the same way.
+
+One thing I will not do is look for a reading of "a main team push" that brings the line back to HOLDS: that
+would be fitting a reading to a check (R-465).
