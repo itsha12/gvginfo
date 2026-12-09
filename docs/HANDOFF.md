@@ -9,6 +9,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10).
+2. **Apes v cope from 6:28** (https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map, 6:20 to 7:20, then
+   9:20 to 9:54; docs/fable/fa31-read-1.md section c): Apes's five go out by the back to cope's back door (five on
+   four for two minutes) while Apes's three stay home against cope's four. (a) the five are Apes's main team, the
+   three a defence, cope's return at 9:30 its main team coming home (R-487, R-1108; Fable recommends); or (b) the
+   five are a split and cope's return a full collapse on it (the engine today). Gates the mend of the name there.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
@@ -34,7 +39,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   and D, `fights_now` stored; GVG_FIGHT_BUILD on by default there (322/0 at the switch, scored with a scratch key copy
   with live_at made live and retires_at retired); review.py reads `fights_now` checks. Step 4 (the main team,
   GVG_MAIN_BUILD, off) stopped twice: 295/27, then 293/29 (rebuild-step4b.md); Fable Analysis 30's read 1
-  (docs/fable/fa30-read-1.md) withdraws the design's steps 1 and 2; builder 2 measures 4c alone on today's main_team. Not built: Step 1, read 6's
+  (docs/fable/fa30-read-1.md) withdraws the design's steps 1 and 2; the hold of the name built on r6-rebuild 27dfb63b
+  (GVG_MAIN_BUILD, off; 322/0 on); Step 5 (fa31-read-1.md, a held split ends at R-1094's merge) being measured. Not built: Step 1, read 6's
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
