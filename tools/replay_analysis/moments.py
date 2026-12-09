@@ -565,7 +565,7 @@ class Moments:
             stay_c[k] = ok
             return ok
         def holds(x, y, u):                                  # two living players of the two teams hold each other in a fight they are both in: within FIGHT_HOLD, or one
-            # acting on the other within FIGHT_ACT, then and now, as the raw fights read an act (`_acts_raw`, 1): a skill that lands from across the map holds nobody
+            # acting on the other within FIGHT_ACT, then and now, within FIGHT_HOLD_S before this second and never after it: a skill that lands from across the map holds nobody
             r = self._reach(P[x][u], P[y][u])
             return r < FIGHT_HOLD or (r < FIGHT_ACT and ((x, y) in acts_at(u) or (y, x) in acts_at(u)))
         def stand_parts(u, xs):                              # the parts a fight's living players fall into at second u by who holds whom (1b)
@@ -593,7 +593,7 @@ class Moments:
             return not any(c & q and c - q for c in sp_c[k])
         acts_c = {}
         def acts_at(u):
-            if u not in acts_c: acts_c[u] = {(x, y) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1) for x, y in self.acts.get(v, ()) if P[x][v] and P[y][v] and self._reach(P[x][v], P[y][v]) < FIGHT_ACT}
+            if u not in acts_c: acts_c[u] = {(x, y) for v in range(max(u - FIGHT_HOLD_S, 0), u + 1) for x, y in self.acts.get(v, ()) if P[x][v] and P[y][v] and self._reach(P[x][v], P[y][v]) < FIGHT_ACT}      # acts made, up to this second: an act to come holds nobody (the main-team rebuild, mend A: Dz v Team 6:27, five players held 2,200 off by a hit six seconds ahead)
             return acts_c[u]
         lab, nxt, fol = {}, [0], []
         def new_id(): nxt[0] += 1; return nxt[0]
