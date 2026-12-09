@@ -46,12 +46,14 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   review key 322 Classic (d5d26c85). Fit of record batch 18; no Train batch until the price fit (R-1055).
 - Round 6 (`docs/fable/round6-list.md`, `round6-item1-brief.md`; Fable's reads `docs/fable/fa28-read-*.md`), all on
   branches, nothing switched, no play moved:
-  - r6-fights f99d718b (items 1 and 2, behind GVG_FIGHT_BUILD, off; off equals main in plays and records): the fights
+  - r6-fights 83c34bf5 (items 1 and 2, step 4 out, behind GVG_FIGHT_BUILD, off; off equals main in plays and records): the fights
     by who fights whom (switch on: 314 pass, 8 fail: the knot question and a short list of starts); the groups by
     R-1094 and their names (stored, not ready, R-496); numbers in every fight (step 4) withdrawn into the main-team design. Done for this round.
   - r6-flags d0b1bb42 (item 4, ready to join), r6-killrate 7dae97a0 (item 3, ready; checkpoint table script
     `krtable7.py` in the old co-ordinator's notes folder r6-killrate/, his rows in denning.md).
-  - r6-split-space (item 2b's storing, Opus bk4-ob-2 local_af39f033, building from r6-fights).
+  - r6-split-space 7900fb6b (item 2b, `facts3.split_space`, ENGINE_NOTES 52; off equals r6-fights but for that key;
+    on 314/8, selfcheck 0). Its CLAUDE.md index line goes in with the round's merge: "- 52. The space of a split, in
+    walked seconds (round 6, item 2b; `facts3.split_space`, stored with the fights switch off and on)". With Fable 29.
 - Sessions: co-ordinator from 8 December late night: bk4-coord (local_132540b2). Fable Analysis 28 (local_360d191d)
   hands over (fa28-handover.md in the old co-ordinator's notes folder); the next Fable Analysis is a spare (bk3-fa-2,
   bk4-fa-1, bk4-fa-2). Opus spares with light context: bk4-ob-3, bk4-ob-4, bk4-ob-5. Fable builder spare: bk4-fb-2.
