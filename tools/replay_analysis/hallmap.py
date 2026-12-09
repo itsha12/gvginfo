@@ -292,6 +292,40 @@ class Hall:
         if k not in self._fields: self._fields[k] = self._field(point, self._fwd)
         return self._fields[k]
 
+    def _graph(self):
+        """The cells as a graph for scipy (round 6, item 2b): the 8-direction steps of `_field` and each teleporter hop of no length in its own
+        direction. Built once a hall."""
+        if getattr(self, "_g", None) is None:
+            import numpy as np
+            from scipy.sparse import csr_matrix
+            ix = {c: i for i, c in enumerate(sorted(self.cells))}
+            r, k, w = [], [], []
+            for c, i in ix.items():
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        if not dx and not dy: continue
+                        j = ix.get((c[0] + dx, c[1] + dy))
+                        if j is not None: r.append(i); k.append(j); w.append(CELL * (1.4142 if dx and dy else 1))
+            for a, b in self.hops: r.append(ix[a]); k.append(ix[b]); w.append(0.0)      # an explicit nought is an edge to scipy's csgraph
+            G = csr_matrix((np.array(w), (np.array(r), np.array(k))), shape=(len(ix), len(ix)))
+            self._g = (ix, G, G.T.tocsr())
+        return self._g
+
+    def _field_many(self, starts, back):
+        from scipy.sparse.csgraph import dijkstra
+        ix, G, GT = self._graph()
+        src = sorted({ix[self.snap(p)] for p in starts})
+        return _Field(ix, dijkstra(GT if back else G, directed=True, indices=src, min_only=True))
+
+    def to_any(self, points):
+        """Walked distance from every cell to the nearest of `points` (teleporters in their own direction): `walk(cell, q)` least over q, as a
+        field with `.get(cell)` (None where it cannot be walked). Not kept."""
+        return self._field_many(points, True)
+
+    def frm_any(self, points):
+        """Walked distance from the nearest of `points` to every cell: `walk(q, cell)` least over q. Not kept."""
+        return self._field_many(points, False)
+
     def walk(self, p, q):
         """Walked distance from p to q; None when q cannot be reached."""
         v = self.to(q).get(self.snap(p))          # fields are kept by their target: the anchors are few, the players many
@@ -388,6 +422,16 @@ class Hall:
 
 
 _REACH = None
+
+
+class _Field:
+    """A walked-distance field over a hall's cells (`Hall.to_any`, `Hall.frm_any`): `.get(cell)` as a dict's, None where it cannot be walked."""
+    def __init__(self, ix, dist): self.ix, self.dist = ix, dist
+    def get(self, c, default=None):
+        i = self.ix.get(c)
+        if i is None: return default
+        v = float(self.dist[i])
+        return default if v == float("inf") else v
 
 
 def _seg_dist(p, a, b):

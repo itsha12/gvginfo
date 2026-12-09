@@ -2504,3 +2504,40 @@ index pointing here. Read the section for a reading before changing it, and keep
   moments, execution records and measures, the valued measures). 8ba7170e's numbers play reads as round 4 and run 47943394489 had it, so the
   one spoiled run was 47953810332, and round 4's stored digest needs no making again. The report files that differ from the branch's (made
   5 December, before rounds 2 to 4) give the same figures as run 47943394489, made before the fix.
+
+### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
+- What it is. A stored fact only, read with the fights switch on (`GVG_FIGHT_BUILD`), because it stands on the names of round 6, item 2
+  (`Moments._named`, stored as `group_names`, not ready: R-496). Stored as `split_space` in the match's `facts3` record, through `facts3.add`;
+  switched off, `add` returns what it did before and nothing else moves. No play, job, call or result reads it. Spec: Fable Analysis 28,
+  `r6-walk-cover/fa28-read.md`, "When 2b's storing is built".
+- Which groups. Every reading of the names (`SPLIT_STEP`, 2 s) at which a group named "split" or "apart" stands on the enemy's ground: most of
+  its living players on the enemy's side by `place_at`. One record a stretch of such readings of one group (`tm`, `gid`, `t0`, `t1`); a group
+  that leaves the ground and comes back is a new record. A group named "main" or "answer" is never read, even when it is on their ground.
+- Each reading. `who` and `n` (its living players); `in_fight` (enemy players in its fight, `_followed`); `enemies`, every living enemy
+  player not in its fight with the walked distance from where he stands to the nearest of its players and the running seconds
+  (`[role, walked, s]`); `outnumbered_s`, if they turned now, the seconds until the enemy in its fight is one more than its living players
+  (R-441): those in its fight count at 0, the others by their running seconds, 0 when it already is; `own_nearest`, its own seconds to the
+  nearest other group of its team (walked from its players to that group's players, the group's name and who); `out`, its seconds out the way
+  it came: each player's walk back to where he last stood off the enemy's side before the stretch (or before he joined it), the slowest of them.
+- The turn (R-508). Read on the named split as `jobs` reads a full collapse on the split record: an enemy is making for it when he is
+  TURN_CLOSE nearer, over 4 s, to where its players stood 4 s before; the team has turned when five or more make for it, or all but one are on
+  it or making for it, held TURN_S, one missed reading inside no break. From the turn: `split_moving` (its slowest player's walk out TURN_CLOSE
+  shorter than 4 s before, the mirror of an enemy making for it, or the group off their ground alive at the next reading), `defenders` (the
+  enemy in its fight one more than its living players, R-441), `help` (a player of its team not in it at the turn in its fight).
+- Walked, never straight. `Hall.to_any` and `Hall.frm_any` give the walk to or from the nearest of several points: the same cells, steps and
+  teleporter hops as `Hall.walk` (R-316), run by scipy's shortest paths (the pure walk took 68 s a match; this takes about 4). Checked against
+  `Hall.walk`: 6,000 of 6,000 random cell pairs on five halls, teleporter halls included, within a unit, and the same 18 that cannot be walked.
+  Seconds are the walk at RUN_SPEED, as `flagchain` and `jobs` read a walk: a free run, unboosted.
+- Not read, and why (R-460). An enemy with no place at that second; a place that snaps to a piece of the outline cut off from the rest
+  (section 39); no other living group of its team; a player with no second off the enemy's side before. `outnumbered_s` is None when the
+  enemy alive cannot make one more than it, with the count. A turn's figure is None, with why, when it does not happen by the stretch's end.
+- Decided by Claude, for him or Fable Analysis 28 to overrule. "Per second" is per reading of the names (2 s), the names' own step. "The way it
+  came" is the walk back to where each player stood last off the enemy's side, not the route he walked in. "From the enemy's turn" is the turn
+  as it happened, read by R-508's built test; "if they turned now" is `outnumbered_s`. Dead enemies are not listed (their res is the base
+  res, already on the record).
+- Tested against. Crew v hook fae27012 (situation 6; https://gvg.report/report/fae27012-dd9a-5d52-a821-89a22a89d957#map): Crew's four (Fire Ele,
+  Air Ele, Ritualist, 8 Monk) are one record from 4:42 (with the Prot to 4:46) to 7:06. At 5:06 the walks from hook's nearest three to the
+  nearest of the four are those of the count (Stand Mes 1,656, Prot 1,938, Warrior 1 2,114 walked); outnumbered in 16.4 s if hook turned then;
+  out the way they came 21.8 s; Crew's main team 22.4 s away. At 6:40 hook's Mes/A, Monk 5 and Prot are on them (4 v 3); the next hook player is
+  20.2 s away, outnumbered in 20.5 s; out 20.1 s; Crew's main team 19.8 s. At 7:04 seven of hook are on them (outnumbered 0), Crew's main team
+  8.1 s away, out 15.9 s. hook's turn at 6:32: the four start out 12 s later (6:44); defenders one more than them and Crew's help both at 6:56.
