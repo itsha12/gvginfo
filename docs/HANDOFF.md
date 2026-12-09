@@ -9,13 +9,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10).
-2. **hold v RACK 10:54-11:06 (f1-d492-27, the last failing row; fa29-read-9.md c):** was hold's Water Ele ever on the
-   split? (a) never, three players throughout (recommended: 7,100 to 8,500 away); (b) yes, say how. The fights switch
-   goes on after his call.
-3. **His round 6 tables** (`docs/opus/round6-tables.md`, sent 9 December): to read; any row he would mark.
+2. **His round 6 tables** (`docs/opus/round6-tables.md`, sent 9 December): to read; any row he would mark.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
-closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d).
+closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
 **Answered 8 December, late night:** One v ohno, "gaining", item 5's design Q1 to Q4 and his notes on what a run, a
 double run and a wait cost: R-1096 to R-1104 (6470f9f6). **Answered, kept for reference:** Fable Analysis 28's batch 1 (8 December night: R-1093, R-1094, R-1095; situation 6
 into the review key in his words; round 6's list). The plays file's store (built and merged, fd624878). Batches 5 and 6
