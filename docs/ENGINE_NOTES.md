@@ -592,7 +592,13 @@ index pointing here. Read the section for a reading before changing it, and keep
     11:40; Apes v cope 6:58). Whether those seconds are two fights or one is the fights' question; Men v RACK 12:22 is kept for his marking, and the
     count of such pairs is made before Step 8. Measured on 7a's plays: no play gone or new, 44 numbers plays changed, in `fight` (31) and `other_fight` (24) alone: the 22 plays of
     the six situations, and the two of Dz v Team 7:16 (Dz up 7 v 1), beside which a second fight of one against two at the stand runs ten seconds
-    and is too short to be told. The one reader of a play's `moment` is `tools/golden/truths.py` (`_flag_answer`, flag plays only).
+    and is too short to be told. The one reader of a play's `moment` was `tools/golden/truths.py` (`_flag_answer`, flag plays only); it reads the
+    play's own record now (section 21), so nothing reads `moment`.
+  - *Two cautions for whoever reads `other_fight` (Fable Analysis 34's read 3, c).* (1) It can point at a stretch that is told as no play (Dz v
+    Team 7:16: ten seconds, R-585); its `from` and `to` say how long that stretch lasted, and no play need carry `fight: "second"` beside it.
+    (2) Its counts are those at this play's first second, not the other play's headline (Book v Apes 22:24: the first fight is told "5 v 2" and
+    stands in the second's `other_fight` as "6v2"). A count that adds the two fights must not add these keys: it adds the two stretches' own
+    counts second by second (`ns` of each).
   - *Not mended here:* Men v hold 10:40 (his answer: three defend; the branch reads two, then one). Traced to three things (read 1, section c): the
     twelve-second clause of R-519's reading is asked of the stretch since the question arose, not of the time the defender has been there; "one
     enemy walking up alone draws nobody off the defence" (in `_numbers_in` and in `blocks`, both written for his replaced mark of five); and hold's
@@ -870,6 +876,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   there; it is a reason to look, never proof. The truths are tests only and feed nothing in the engine. Only his
   truths and those he has approved can fail a run; Claude's proposals are reported apart. Compare calls on the fixed
   90 and 180 s record (`after` on a moment), never on a play's own end: a stay row ends at their cap, a run row at ours.
+- **T7 reads the flag play's own fixed record (2026-12-09; Fable Analysis 34's read 3; hand-in `rebuild-step7c.md`).** `_flag_answer` read each
+  flag play's figures through `moment`, the moment of its team nearest the play's start, of any kind: a numbers or split moment added beside a
+  flag play moved the truth's row (found when Step 7a's new numbers moment took BcS v hook 9d84b1e6 6:34). It now reads the play's own
+  `state.flag_lead` and `after.90.lead_change`, both counted from the play's `clock.anchor` (their runner's set-off, or our cap where the
+  decision is ours from it); a play without the keys stops the run (R-460); a blank figure is not read (3 plays). On the development set,
+  switch off and on alike: 506 plays taken, 492 read before and 503 after (the 11 that hung on no moment enter, none leaves); of the 492, 273
+  give another figure and 110 another start. T7 HOLDS both ways: difference +0.45 (90% range 0.34 to 0.56) before, +0.36 (0.22 to 0.47)
+  after; a run in answer +0.06 against a stay -0.30. **Known, not mended:** in 103 of the 503 plays `state.flag_lead` and `after.90.lead[0]`
+  are a flag apart, because the anchor is the second of a cap: `_state` reads the lead with the cap of its own second (`lead_value(cap=True)`)
+  and `consequence` without it, so the start is read after the cap and the change counts it (85 of them at our own cap, `from_cap`). Read
+  both from one or both from the other, T7 still holds (+0.40, +0.46 in the plain table).
 
 ### 22. The similar cases and the flag family (cards, ladder, advice test)
 - The similar cases (R-538), on the branch: `cases.py test <plays file from moments.py all>` at a checkpoint (about two
