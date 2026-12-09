@@ -18552,7 +18552,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 8, option a): by his rule it is 5 v 5 at RACK's pit with three of Men on one of RACK beside it from 16:50; Men are up 8 v 6 at the pit only from 17:04"
     },
     {
      "has": {
@@ -18566,9 +18568,53 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 8, option a): by his rule it is 5 v 5 at RACK's pit with three of Men on one of RACK beside it from 16:50; Men are up 8 v 6 at the pit only from 17:04"
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "start": [
+       1024,
+       1030
+      ]
+     },
+     "want": {
+      "side": "up",
+      "scenario~": [
+       "8 v 6",
+       "RACK's pit"
+      ]
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "why": "Men v RACK 17:04: 'Go with a).' (Fable Analysis 29's read 8, option a, R-1110, R-1111, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): a numbers play has Men up 8 v 6 at RACK's pit starting between 17:04 and 17:10"
+    },
+    {
+     "none": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       1004,
+       1023
+      ],
+      "want": {
+       "scenario~": "8 v 6"
+      }
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "why": "Men v RACK 16:44 to 17:03: 'Go with a).' (Fable Analysis 29's read 8, option a, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): no numbers play tells Men 8 v 6 there before 17:04 (5 v 5 at the pit, three of Men on one of RACK beside it)"
     }
-   ]
+   ],
+   "answered": {
+    "on": "2026-12-08",
+    "asked": "Men v RACK 16:46 to 17:04: the old page told it as Men up 8 v 6 at RACK's pit from 16:50. By his rule of who can cast on whom it is 5 v 5 at the pit (Men's 7 Monk, Prot, Hammer A, Ranger and Stand Mes against five of RACK) and, 1,300 to 1,900 away, Men's 8 Monk, Hammer B and Mes/A on RACK's Hammer (dead at 16:54), then on RACK's 8 Monk; from 17:04 the three are back and it is one fight, 8 v 6. (a) as his rule reads it: 5 v 5 at the pit and three of Men on one of RACK beside it, Men up 8 v 6 at the pit only from 17:04; (b) as the old page had it, 8 v 6 from 16:50; (c) something else (Fable Analysis 29's read 8, section c)?",
+    "said": "Go with a).",
+    "reading": "Option (a), by R-1110 and R-1111: from 16:50 it is 5 v 5 at RACK's pit with three of Men on one of RACK beside it (eighteen seconds, so told); Men are up 8 v 6 at the pit only from 17:04. His mark on the row stands. The new checks are open and go live with the fights switch; the two checks for a start between 16:44 and 16:56 retire then."
+   }
   },
   {
    "id": "f1-45cf-35",
@@ -30025,7 +30071,7 @@
    ],
    "fight_checks": [
     {
-     "fights": {
+     "fights_now": {
       "at": 80,
       "own_fight": {
        "HC": [
@@ -30035,24 +30081,32 @@
         "Mes/A"
        ]
       },
-      "joins": {
-       "cope": {
-        "8 Monk": "from when he is in casting range of a player in it (by 86, 1:26)"
-       }
-      }
+      "apart_from": "the rest"
      },
-     "open": true,
-     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110)",
-     "why": "HC v cope 1:20: 'no one in either fight at that moment can influence another. They are distinct fights. the 4 of cope isn't near any allies. It can cast on the 1 of HC, but no one else. The 1 of HC can attack people in his aggro bubble but no one else. The 8 monk of cope is very close (if not in range already) of casting on the 4 of cope. Those three players are the only ones at that moment that can influence the fight.' (R-1110, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): at 1:20 HC's Hammer and cope's Mes/A are a fight of their own, with cope's 8 Monk counted in it from when he is in casting range (by 1:26)"
+     "note": "held as a note: needs a scorer that reads fights_now (R-1111; review.py does not read it yet)",
+     "why": "HC v cope 1:20, his call of the second (R-1110, R-1111, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): HC's Hammer and cope's Mes/A in a fight apart from the rest"
     },
     {
      "fights": {
-      "at": 90,
-      "one_fight": "7 v 8"
+      "at": 80,
+      "one_fight": "through 1:20"
      },
      "open": true,
-     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110)",
-     "why": "HC v cope 1:30: one fight, 7 v 8, his mark on the row (R-1110, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map)"
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "why": "HC v cope, as told (R-1111, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): one fight through 1:20; the Hammer's ten seconds apart are not told"
+    },
+    {
+     "fights": {
+      "from": 90,
+      "numbers": {
+       "team": "HC",
+       "side": "down",
+       "count": "7 v 8"
+      }
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "why": "HC v cope, as told (R-1111, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): a numbers play with HC down 7 v 8 from about 1:30, his mark on the row"
     }
    ],
    "answered": {
@@ -30086,8 +30140,46 @@
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
      "why": "HC v cope 1:20: 'I see two different fights. the hammer's fight is a push team (of 1) vs 2. Main fight is as you say.' (R-1105, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): at 1:20 HC's Hammer, cope's Mes/A and cope's 8 Monk are a fight of their own, and the rest are 6 v 5",
      "retired": "2026-12-08: R-1110 (Fable Analysis 29's read 5): cope's 8 Monk joins the Hammer's fight only from when he is in casting range (by 1:26); 1:30 is one fight, 7 v 8"
+    },
+    {
+     "fights": {
+      "at": 80,
+      "own_fight": {
+       "HC": [
+        "Hammer"
+       ],
+       "cope": [
+        "Mes/A"
+       ]
+      },
+      "joins": {
+       "cope": {
+        "8 Monk": "from when he is in casting range of a player in it (by 86, 1:26)"
+       }
+      }
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110)",
+     "why": "HC v cope 1:20: 'no one in either fight at that moment can influence another. They are distinct fights. the 4 of cope isn't near any allies. It can cast on the 1 of HC, but no one else. The 1 of HC can attack people in his aggro bubble but no one else. The 8 monk of cope is very close (if not in range already) of casting on the 4 of cope. Those three players are the only ones at that moment that can influence the fight.' (R-1110, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): at 1:20 HC's Hammer and cope's Mes/A are a fight of their own, with cope's 8 Monk counted in it from when he is in casting range (by 1:26)",
+     "retired": "2026-12-08: R-1111 (Fable Analysis 29's read 8): put in two parts, the call of the second (fights_now) and the followed fights"
+    },
+    {
+     "fights": {
+      "at": 90,
+      "one_fight": "7 v 8"
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110)",
+     "why": "HC v cope 1:30: one fight, 7 v 8, his mark on the row (R-1110, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map)",
+     "retired": "2026-12-08: R-1111 (Fable Analysis 29's read 8): put in two parts, the call of the second (fights_now) and the followed fights"
     }
-   ]
+   ],
+   "answered3": {
+    "on": "2026-12-08",
+    "asked": "Were the calls at 1:20 calls of that second, or of what the report is to tell (Fable Analysis 29's read 6, section c)?",
+    "said": "I was just asked at those specific seconds so I answered but like 12s is way too little to do anything so we don't want the report cluttered with like 100 rows of 10s player advantages.",
+    "reading": "R-1111: his 1:20 sentence (R-1110, answered2) is a call of the second, read by fights_now: HC's Hammer and cope's 4 apart from the main fight from 1:17 to 1:27. As told (the followed fights): one fight, 7 v 7, then 7 v 8 from 1:30, his mark on the row."
+   }
   },
   {
    "id": "f1-3d0f-10",
@@ -33498,6 +33590,49 @@
    ],
    "fight_checks": [
     {
+     "fights_now": {
+      "at": 388,
+      "one_fight_with": {
+       "Team": "six players",
+       "Dz": [
+        "Mesmer",
+        "Monk 2",
+        "Monk 3"
+       ]
+      }
+     },
+     "note": "held as a note: needs a scorer that reads fights_now (R-1111; review.py does not read it yet)",
+     "why": "Dz v Team 6:28, his call of the second (R-1105, R-1110, R-1111, https://gvg.report/report/15a20f7a-0112-519a-a5f9-797a6822bf1b#map): one fight, Team's six and Dz's Mesmer, Monk 2 and Monk 3"
+    },
+    {
+     "fights": {
+      "during": [
+       384,
+       389
+      ],
+      "in_no_fight": {
+       "Dz": "the other five"
+      }
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
+     "why": "Dz v Team, as told (R-1111, https://gvg.report/report/15a20f7a-0112-519a-a5f9-797a6822bf1b#map): Dz's other five in no fight from 6:24 to 6:29; Team's Ritualist, in range that second and off again inside twelve, need not be counted"
+    }
+   ],
+   "answered": {
+    "on": "2026-12-08",
+    "asked": "Small groups inside a fight: at 6:28, how many fights are there and who is in each (Fable Analysis 29's read 1, section c)?",
+    "said": "at precisely 6:28, I see one fight, 6v3. 5 of Dz are not in the fight yet (I assume they just collapsed on and killed the 7 of team); The warrior 1 of team is running from his base (maybe he just based resed) and the 7 monk of team is dead way outside the fight.",
+    "reading": "R-1105: one fight, Team's six on Dz's Mesmer, Monk 2 and Monk 3; Dz's other five have not arrived and are in no fight; Team's Warrior 1 (the player the engine names Team's Hammer) is running from his base and Team's 7 Monk is dead, neither in the fight. His mark on the row stands. What makes the smiters' fight here part of the one fight is asked of him (R-1105)."
+   },
+   "answered2": {
+    "on": "2026-12-08",
+    "asked": "What makes the smiters' fight at 6:28 part of the one fight, where the Hammer's at HC v cope 1:20 is a fight of its own (Fable Analysis 29's read 3, question 2)?",
+    "said": "it is a joined fight. [...] The 5 of Team can cast on the 2 of Dz so is in the fight with him, who is in the fight with 3 of team, who is in the fight with 3 of Dz, who is in the fight with 6 of Team, who is in the fight with the 8, 4, and 2 of Team, who is in the fight with the 7 of Dz.",
+    "reading": "R-1110: at 6:28 it is a joined fight, linked player to player by who can cast on whom; every pair he names is within casting range (Fable Analysis 29's read 5). The open check is unchanged: one fight, Team's six and Dz's Mesmer, Monk 2 and Monk 3 (his 7, 2 and 3 of Dz); the other five of Dz in none."
+   },
+   "retired_checks": [
+    {
      "fights": {
       "at": 388,
       "one_fight_with": {
@@ -33514,21 +33649,10 @@
      },
      "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
-     "why": "Dz v Team 6:28: 'at precisely 6:28, I see one fight, 6v3. 5 of Dz are not in the fight yet (I assume they just collapsed on and killed the 7 of team); The warrior 1 of team is running from his base (maybe he just based resed) and the 7 monk of team is dead way outside the fight.' (R-1105): at 6:28 the fights hold one fight with both teams, Team's six and Dz's Mesmer, Monk 2 and Monk 3, and Dz's other five are in no fight"
+     "why": "Dz v Team 6:28: 'at precisely 6:28, I see one fight, 6v3. 5 of Dz are not in the fight yet (I assume they just collapsed on and killed the 7 of team); The warrior 1 of team is running from his base (maybe he just based resed) and the 7 monk of team is dead way outside the fight.' (R-1105): at 6:28 the fights hold one fight with both teams, Team's six and Dz's Mesmer, Monk 2 and Monk 3, and Dz's other five are in no fight",
+     "retired": "2026-12-08: R-1111 (Fable Analysis 29's read 8): put in two parts, the call of the second (fights_now) and the followed fights"
     }
-   ],
-   "answered": {
-    "on": "2026-12-08",
-    "asked": "Small groups inside a fight: at 6:28, how many fights are there and who is in each (Fable Analysis 29's read 1, section c)?",
-    "said": "at precisely 6:28, I see one fight, 6v3. 5 of Dz are not in the fight yet (I assume they just collapsed on and killed the 7 of team); The warrior 1 of team is running from his base (maybe he just based resed) and the 7 monk of team is dead way outside the fight.",
-    "reading": "R-1105: one fight, Team's six on Dz's Mesmer, Monk 2 and Monk 3; Dz's other five have not arrived and are in no fight; Team's Warrior 1 (the player the engine names Team's Hammer) is running from his base and Team's 7 Monk is dead, neither in the fight. His mark on the row stands. What makes the smiters' fight here part of the one fight is asked of him (R-1105)."
-   },
-   "answered2": {
-    "on": "2026-12-08",
-    "asked": "What makes the smiters' fight at 6:28 part of the one fight, where the Hammer's at HC v cope 1:20 is a fight of its own (Fable Analysis 29's read 3, question 2)?",
-    "said": "it is a joined fight. [...] The 5 of Team can cast on the 2 of Dz so is in the fight with him, who is in the fight with 3 of team, who is in the fight with 3 of Dz, who is in the fight with 6 of Team, who is in the fight with the 8, 4, and 2 of Team, who is in the fight with the 7 of Dz.",
-    "reading": "R-1110: at 6:28 it is a joined fight, linked player to player by who can cast on whom; every pair he names is within casting range (Fable Analysis 29's read 5). The open check is unchanged: one fight, Team's six and Dz's Mesmer, Monk 2 and Monk 3 (his 7, 2 and 3 of Dz); the other five of Dz in none."
-   }
+   ]
   },
   {
    "id": "f1-15a2-17",

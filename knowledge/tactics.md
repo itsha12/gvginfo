@@ -173,7 +173,9 @@ against general principles rather than past games. Match-by-match evidence lives
   theirs is "a push team (of 1) vs 2". Players who have not arrived yet are not in the fight, nor is a player running
   back from his base, or a dead one. Players are in the same fight when they can influence one another: "The 5 of Team
   can cast on the 2 of Dz so is in the fight with him, who is in the fight with 3 of team, who is in the fight with 3 of
-  Dz..."; two fights are distinct when "no one in either fight at that moment can influence another."
+  Dz..."; two fights are distinct when "no one in either fight at that moment can influence another." Those are the
+  fights of a second; what is worth telling lasts: "12s is way too little to do anything so we don't want the report
+  cluttered with like 100 rows of 10s player advantages."
 - `S5` **Denning:** A **full team collapse** is the whole team turning on an enemy group; it is not a split answer.
 
 ### When to split, and the trade
