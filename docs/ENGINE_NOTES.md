@@ -513,6 +513,17 @@ index pointing here. Read the section for a reading before changing it, and keep
     `tools/golden/review.py` reads `fights_now` for a row's `fight_checks` (his calls of a second: f1-3d0f-9 at 1:20, f1-15a2-16 at 6:28; both
     hold); with the switch off they are not read and the score says so.
 
+    Mend D (rule 3 of `_followed`): a player whom the fights of the second have in another followed fight, and who stays in that one for JOIN_S,
+    has left his old fight from that second (R-488, a player is in one fight at a time; before, he left only by being out for JOIN_S). Dz v
+    Team: Team's Warrior at the stand from 6:22, the fight on Team's 7 Monk ends at his death, the five of Dz in no fight from 6:23 to 6:29, and
+    the numbers play reads Dz up 7 v 6 from kills from 6:30 (f1-15a2-16 passes). Development set, with the key as it will stand at the switch
+    (main's at 9a5baaab): 321 Classic pass, 1 fail (f1-d492-27; before 320 and 2), no passing row fails, `jobs.selfcheck` 0, switch off unchanged;
+    the episodes of two followed fights within casting range of each other for 12 s or more fall from 62 to 7. The line (Fable Analysis 29's
+    read 11): the following is mended where it changes a told play (whether it is told, which side is up, its reason, its start by more than
+    6 s). Measured and not built: a player out of his fight when the fights of the second hold a fight with most of its living players and he is
+    not in it (mend C: 314 pass, 8 fail, six passing rows lost, the same rows the following from the bare reach lost in step 2c); the reason of
+    a numbers difference read like for like on both teams' missing players (untells about a hundred numbers plays, and does not mend the row).
+
 ### 13. When a split ends and what kills it
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
   the second, not from the record (R-439): a player who went home from it is of the rest when the main team comes to

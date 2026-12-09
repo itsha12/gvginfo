@@ -646,7 +646,10 @@ class Moments:
                     f = lab.get(a)
                     if f == home and f is not None: continue
                     if f is not None:
-                        if not all(out_of(a, u, mem[f]) for u in window(t)): continue
+                        # he has left his fight when he has been out of it for JOIN_S, or when the fights of the second have him in another followed fight and he stays in that
+                        # one for JOIN_S, dated from this second as a join is (the main-team rebuild, mend D; R-488, a player is in one fight at a time: Dz v Team 6:22, Team's
+                        # Warrior at the stand, out of the fight on Team's 7 Monk for eleven seconds and so never left it, and five of Dz told in a fight with him to 6:29)
+                        if not (all(out_of(a, u, mem[f]) for u in window(t)) or (home is not None and stays(a, t, mem[home] | free))): continue
                         mem[f].discard(a); del lab[a]                     # he has left his fight, from this second
                     if stays(a, t, (mem[home] if home is not None else set()) | free):      # and has joined this one, if he stays
                         if home is None: home = new_id()
