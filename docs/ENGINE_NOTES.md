@@ -2585,3 +2585,81 @@ index pointing here. Read the section for a reading before changing it, and keep
   reads comes from the stored state, so "in hand at the stand" there is now within capture reach (ENGINE_NOTES 49): `held_at_stand`
   on a flag run and the "flag in a fight" branches move with it. `bodies["flags"]` is the per-second block of item 4. No play reads any
   of it (R-496).
+
+### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
+- What it is. A stored fact only: the key `facts3.split_space` of the match's record, through `facts3.add`; the one key this work adds. No play, job, call or result reads it
+  (R-496). Spec: Fable Analysis 28, `r6-walk-cover/fa28-read.md`, "When 2b's storing is built", with its read 5: the split is the split record's,
+  its players and its seconds; the names of round 6, item 2 (`Moments._named`, not ready) give only the groups it travels in, because they date a
+  split about 26 s early.
+- Which splits, which seconds. Every split record of `Moments.attempts` (kind "split", not a lone "other", not left behind, as `situation` reads
+  it), at every reading (`SPLIT_STEP`, 2 s) from its crossing (`t_in`) to its end (`t1`) at which one of its members is inside his own span on it
+  (`from` to `to`: his spells on the enemy's ground) and alive. Those are its players at that second.
+- Past "main team joined" (Fable Analysis 29, read 2 (b); R-1093, R-1094: two groups are two teams until they properly merge). A record that ends
+  "main team joined" is read on past its end with the players it had at its last reading, until they are merged with their team by R-1094,
+  read directly (Fable Analysis 29, read 4 (b)): a monk of either group (`Moments._healers`) within CAST_R of a player of the other, held JOIN_S
+  (12 s) as `_followed` holds (breaks shorter than JOIN_S not counted), the other group being its team's main team at its last reading less its
+  own players; the second the hold begins is the record's `merged_at`. Read alike with the switch on or off. Or until they are dead,
+  or none of them stands on the enemy's ground; those readings carry `after_record_end`, and the record's `after_end` says why they stop. No play
+  moves: the split record still ends where it did (the mend at the root, `_over` asking R-1094's merge, is the main-team rebuild's).
+- Each reading. `who` and `n`; `in_fight` (enemy players in its fight: the followed fight of `_followed` holding most of its players, read alike
+  with the switch on or off); `enemies`, every living enemy player not in its fight, `[role, walked, s]` from where he stands to the nearest of
+  its players, and each one's walk to the place `out` walks to (`to_out_walked`, `to_out_s`: whether the defenders can cut it off); `dead`,
+  every dead enemy player with the seconds to his base res (`GameState.next_res`), apart from the living and not counted in `outnumbered_s`;
+  `own_monk`, its team's nearest monk not on it (a monk as R-1094 and `killrate` read him, `Moments._healers`), his walked seconds to come within
+  CAST_R of one of its players, 0 when he is; `outnumbered_s`, if they turned now, the seconds until the enemy in its fight is one more than its players (R-441): those in its
+  fight count at 0, the others by their running seconds, 0 when it already is; `own_nearest`, its own seconds to its team; `out`, its seconds out
+  the way it came: each player's walk back to where he last stood off the enemy's side before his span on it began, the slowest of them.
+- With the switch off and on. Stored both ways (`SPACE_SWITCH_OFF`). With the fights switch off, from the split record alone: `own_nearest` is the
+  nearest team mate not on it. With it on, two parts more from the names: `groups`, the named groups its players travel in, and `own_nearest` is
+  the nearest named group of its team holding none of its players. Every other figure is the same both ways (checked on fae27012: equal but for
+  those two parts).
+- The turn (R-508). Read on the split as `jobs` reads a full collapse on the split record: an enemy is making for it when he is TURN_CLOSE
+  nearer, over 4 s, to where its players stood 4 s before; the team has turned when five or more make for it, or all but one are on it or making
+  for it, held TURN_S, one missed reading inside no break. From the turn: `split_moving` (its slowest player's walk out TURN_CLOSE shorter than
+  4 s before, the mirror of an enemy making for it, or the record's end with a player of it alive), `defenders` (the enemy in its fight one more
+  than its players, R-441), `help` (a player of its team not on it at the turn in its fight: the first team mate in its fight), `monk_in_range`
+  (the first reading at which `own_monk` reads 0: its team's monk within casting range of it). Each with a `_why` when None.
+- Two things that move it (Fable Analysis 29). "The enemy in its fight" is `_followed`'s: if his answer on small groups changes `_followed`, it
+  moves with it. Seconds are an unboosted run: speed skills and snares are not read.
+- Walked, never straight. `Hall.to_any` and `Hall.frm_any` give the walk to or from the nearest of several points: the same cells, steps and
+  teleporter hops as `Hall.walk` (R-316), run by scipy's shortest paths (the pure walk took 68 s a match; this takes about 4). Checked against
+  `Hall.walk`: 6,000 of 6,000 random cell pairs on five halls, teleporter halls included, within a unit, and the same 18 that cannot be walked.
+  Seconds are the walk at RUN_SPEED, as `flagchain` and `jobs` read a walk: a free run, unboosted.
+- Not read, and why (R-460). An enemy with no place at that second; a place that snaps to a piece of the outline cut off from the rest
+  (section 39); no team mate or group off it alive; a player with no second off the enemy's side before his span. `outnumbered_s` is None when the
+  enemy alive cannot make one more than it, with the count. A turn's figure is None, with why, when it does not happen by the record's end.
+- Decided by Claude, for him or Fable Analysis 28 to overrule. "Per second" is per reading (2 s), the split record's own step. "The way it came" is
+  the walk back to where each player stood last off the enemy's side, not the route he walked in. "From the enemy's turn" is the turn as it
+  happened, read by R-508's built test; "if they turned now" is `outnumbered_s`. Its fight is `_followed`'s, not `Moments.fights`, so that the
+  switch off does not read the chain of nearness (at fae27012 5:06 the chain puts seven of hook in the four's fight, `_followed` none). Dead
+  enemies are listed apart with their seconds to the res (Fable Analysis 29). For the reading on past "main team joined": the other group of R-1094's
+  merge is the main team (`M.main_team`) at the record's last reading, kept fixed; a team mate who is not in it then is not looked for. Its way out, for each enemy's walk to it, is the
+  place the slowest of its players walks back to. A monk "within casting range" is within CAST_R in a straight line of one of its players.
+- Tested against. Crew v hook fae27012 (situation 6; https://gvg.report/report/fae27012-dd9a-5d52-a821-89a22a89d957#map). The split record has
+  Crew's four (Fire Ele, Air Ele, Ritualist, 8 Monk) leaving at 3:29, across at 4:58 and ending at 6:38 ("main team joined"). At 5:06: nobody of
+  hook in its fight; the walks from hook's nearest three to the nearest of the four are those of the count (Stand Mes 1,656, Prot 1,938, Warrior 1
+  2,114 walked: 6.1, 7.2, 7.8 s); outnumbered in 16.4 s if hook turned then; out the way they came 21.8 s; Crew's main team 22.4 s away (switch on;
+  off, Crew's Prot, the nearest team mate, the same 22.4 s); Crew's nearest monk (its Prot) 18.1 s from casting range; hook's Stand Mes and Prot
+  16.5 and 16.9 s from the four's way out; hook's Mes/A dead, 54 s to the res. The split record ends at 6:38 ("main team joined": from 6:40 `_over`
+  reads all eight of Crew as one main team push, R-364); read on past it: the four stay their own R-1094 group to 7:08 and are merged with Crew's
+  team at 7:10, where the readings stop. 6:40 (after the record's end): three of hook on them, outnumbered in 20.5 s, Crew's main team 19.8 s,
+  Crew's 7 Monk 14.3 s from casting range. 7:04: seven of hook on them (from 6:56), Crew's main team 8.1 s, its Prot 7.1 s from casting range;
+  7:06: 5.9 s and 4.8 s. hook's turn began 6:32: the four start out 12 s later (6:44); hook one more than them and Crew's help both at 6:56.
+- The count behind the reading on (superseded by the direct test below: it read the merge by the stored groups, which ran late, HC v Team
+  9b5cdf62 at 15:16 for 13:19; read only, development set, switch on; `r6-split-space/mtj_count.txt`): 151 split records end "main team
+  joined", in 54 matches; at the record's last second 150 are not merged by R-1094. Of those, 121 merge later (median 40 s; 15 within 6 s, 12 in
+  8 to 12, 27 in 14 to 30, 10 in 32 to 60, 57 after more than 60), 13 die first, 15 never merge; in 49 its players have all left the enemy's
+  ground before any merge. 17 of the records fall on 44 of his marked split rows (same match, the times overlapping), all 17 not merged at the end.
+- Checked (development set, Python 3.14, against `r6-fights` 83c34bf5, `tools/golden/compare.py` and `review.py score` with main's key at 38c41940).
+  Switch off: 6,935 plays the same, 0 changed, gone or new; in the records only `facts3.split_space` differs (82 of 82 matches); 322 Classic pass, 0
+  fail. Switch on: 7,049 plays the same, 0 changed, gone or new; only `facts3.split_space` differs; 314 Classic pass, 8 fail, the same eight as
+  `r6-fights`; `jobs.selfcheck` 0 both ways. Both ways: 474 split records, 30,238 readings (4,509 after a record's end), 172,428 enemy entries (none
+  not read, nor their walk to its way out), 5,766 dead entries; `outnumbered_s` not read at 140 readings, `own_monk` at 409, `own_nearest` at 71
+  off and 479 on (no named group of its team holding none of its players). Of the 145 records ending "main team joined" with readings, the readings
+  past the end stop at R-1094's merge 93 times, off the enemy's ground 34, the players' deaths 9, the match's end 9. Seconds from the record's end
+  to the merge: median 13 (quartiles 6 and 37); 24 within 6 s, 21 in 8 to 12, 22 in 14 to 30, 7 in 32 to 60, 19 after more than 60. The longest:
+  OG's Monk, Hammer and Ritualist in 84586253, three records (ending 5:36, 7:56, 11:58) read on to 20:30 (894 s), the three on the enemy's ground
+  and away from OG's main team throughout. Spot checks: Crew v hook fae27012 merged at 7:10 (the same as Step 0); HC v Team 9b5cdf62, 9:52 to
+  13:14, merged at 13:19 (Step 0: 13:19); Men v hold 572c2f95, 9:18 to 10:40, merged at 11:04 (Step 0: 11:07; Men's main team at 10:40 is its
+  Ranger alone, so the other group is that one player; reported, not tuned, R-465). 348 turns: `split_moving` read at 334, `defenders` at 261,
+  `help` at 182, `monk_in_range` at 133 (fae27012: not by its last reading, 7:08).

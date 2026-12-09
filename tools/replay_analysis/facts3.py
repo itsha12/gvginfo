@@ -757,4 +757,232 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     out["home_moves"] = home_moves(M, C)
     out["deaths_before_clock"] = before_clock(M)
     out["main_fight_states"] = main_fight_states(M, attempts)
+    import common
+    if common.FIGHT_BUILD or SPACE_SWITCH_OFF: out["split_space"] = split_space(M, names=common.FIGHT_BUILD)      # round 6, item 2b (ENGINE_NOTES 52): the names only with the fights switch
+    return out
+
+
+
+
+# ---- round 6, item 2b: the space of a split, in walked seconds (ENGINE_NOTES 52; Fable Analysis 28, r6-walk-cover/fa28-read.md, and its read 5). Stored, judged by nothing.
+SPACE_SWITCH_OFF = True        # stored with the fights switch off too, from the split record alone (the co-ordinator's choice, put to it 8 December)
+SPACE_NOTE = ("every reading (SPLIT_STEP) of every split record of Moments.attempts (not a lone 'other', not left behind) from its crossing to its end, "
+              "its players those inside their own span on it (on the enemy's ground); a record ending 'main team joined' read on until R-1094's merge (read directly), its players' "
+              "deaths or their leaving the enemy's ground (after_record_end). Speed skills and snares are not read. Walked over the hall's outline (hallmap, R-316), seconds at RUN_SPEED "
+              "(a free run, unboosted, as flagchain and jobs read a walk). Its fight is the followed fight of _followed, read alike with the switch on or off. The named groups (round 6, item 2, not ready, R-496) "
+              "only with the fights switch: then 'groups' and its team's nearest named group; without it its team's nearest team mate. Figures that cannot "
+              "be read carry why (R-460). No play reads any of it (R-496).")
+
+
+def split_space(M, names=False):
+    """The space of each split on the enemy's ground, every SPLIT_STEP (round 6, item 2b). The split, its players and its seconds are the split record's
+    (`Moments.attempts`, kind "split", not a lone "other", not left behind, as `situation` reads it; Fable Analysis 28, read 5: the names date a split
+    about 26 s early, so the record judges its start). One entry a record: {"tm", "team", "t0" (its first player left), "t_in", "t1", "end" (the record's
+    own), "who" (its members), "readings": [...], "turns": [...], and for a record that ends "main team joined", "after_end": why the readings past it
+    stop}. A reading, from t_in to t1, at every second at which one of its members is inside his own span on it (`from` to `to`, his spells on the
+    enemy's ground) and alive. A record that ends "main team joined" is read on past t1 (Fable Analysis 29, read 2 (b): R-1093, R-1094, the end is the
+    merge) with the players it had at its last reading, until they are merged with their team by R-1094 (read directly, as Fable Analysis 29's Step
+    0 measured it: a monk of either group, `Moments._healers`, within CAST_R of a player of the other, held JOIN_S as `_followed`'s `held` reads
+    R-579; the other group is its team's main team as read at its last reading; `merged_at` the second), are dead, or none of them stands on the
+    enemy's ground; those readings carry `after_record_end`.
+      t, who, n     its players
+      in_fight      the enemy players in its fight (`_followed`, the followed fight holding most of them; the same with the switch on or off), who and how many
+      enemies       each living enemy player not in its fight: {who, walked, s} to the nearest of its players (`Hall.to_any`), and {to_out_walked,
+                    to_out_s}: his walk to the place its `out` walks to; or {who, not_read}
+      dead          each dead enemy player: {who, res_in} (seconds to the base res, `GameState.next_res`); apart from the living, not counted below
+      outnumbered_s if they turned now: the seconds until the enemy in its fight is one more than its players (R-441), counting those in it at 0
+                    and the other living ones by their running seconds; 0 when it already is; None with `outnumbered_why` when those alive cannot
+      own_nearest   its own seconds to its team: with the names, the nearest named group of its team holding none of its players (`Hall.frm_any`
+                    from its players to that group's): {gid, name, who, walked, s}; without them, the nearest team mate not on it: {who, walked, s};
+                    or {"not_read": why}
+      own_monk      its team's nearest monk not on it (a monk as R-1094 and `killrate` read him, `Moments._healers`): his walked seconds to come within
+                    CAST_R of one of its players (`Hall.to_any` from the cells within CAST_R of them; 0 when he is): {who, walked, s}, or {"not_read": why}
+      groups        with the names only: the named groups its players travel in, [{gid, name, who}] (`Moments._named`, R-496)
+      out           its seconds out the way it came: each player's walk from where he stands to where he last stood off the enemy's side before
+                    his span on it began, the slowest of them: {walked, s, by}, or {"not_read": why}
+    Each turn (R-508, read as `jobs` reads a full collapse on the split record: an enemy making for it is TURN_CLOSE nearer, over 4 s, to where its
+    players stood 4 s before; the team has turned when five or more make for it, or all but one are on it or making for it, held TURN_S; one missed
+    reading inside no break): {"t0" (the turn began), "told" (t0 + TURN_S), "ids" (those who turned), and from t0, in seconds:
+      split_moving    the first reading at which its slowest player's walk out is TURN_CLOSE shorter than 4 s before (the mirror of an enemy
+                      making for it), or its readings ending with a player of it alive and off their ground (the record's end, or after it)
+      defenders       the first reading at which the enemy in its fight is one more than its players (R-441)
+      help            the first reading at which a player of its team not on it at the turn is in its fight
+      monk_in_range   the first reading at which `own_monk` reads 0 (a monk of its team not on it within CAST_R of one of its players)
+    each None with `<name>_why` when it does not happen by its last reading}."""
+    from common import SPLIT_STEP, RUN_SPEED, TURN_S, TURN_CLOSE, FIGHT_LINK, CAST_R, JOIN_S
+    from hallmap import CELL, mid
+    from state import d
+    h, st, m, S = M.hall, M.st, M.m, SPLIT_STEP
+    if h is None: return {"not_read": "no labelled hall for this map (hallmap.Hall.get gave None): no walked distance can be read (R-460)", "note": SPACE_NOTE}
+    AL, P, F, HEAL = M.AL, M.P, M._followed(), M._healers()
+    N = M._named() if names else None
+    secs = lambda w: round(w / RUN_SPEED, 1)
+    role = lambda a: m.roles[a]
+    def entry(a, t, side):                                    # where he last stood off the enemy's side before t (`place_at`), or None
+        for u in range(min(t, M.over) - 1, -1, -1):
+            if AL[a][u] and P[a][u] and M.place_at(a, u)[1] != side: return P[a][u]
+        return None
+    def in_cast(pts):                                         # the walkable cells within CAST_R of any of the points
+        r = int(CAST_R // CELL) + 1; out_ = set()
+        for p in pts:
+            cx, cy = int(p[0] // CELL), int(p[1] // CELL)
+            for ix in range(cx - r, cx + r + 1):
+                for iy in range(cy - r, cy + r + 1):
+                    if (ix, iy) in h.cells and (ix, iy) not in out_ and d(mid((ix, iy)), p) <= CAST_R: out_.add((ix, iy))
+        return out_
+    def near(pl, other, u):                                   # R-1094's test at second u: a monk of either group within CAST_R of a player of the other
+        ls = [a for a in pl if AL[a][u] and P[a][u]]; rest = [b for b in other if AL[b][u] and P[b][u]]
+        return any((a in HEAL or b in HEAL) and d(P[a][u], P[b][u]) <= CAST_R for a in ls for b in rest)
+    def merged(pl, other, t):                                 # R-1094 directly (Fable Analysis 29, read 4 (b), as its Step 0 measured it): from second t, held
+        if not near(pl, other, t): return False               # JOIN_S as `Moments._followed`'s `held` reads R-579: breaks shorter than JOIN_S not counted
+        last, gap = t, 0
+        for u in range(t + 1, M.over + 1):
+            if near(pl, other, u): last, gap = u, 0
+            else:
+                gap += 1
+                if gap >= JOIN_S: return False
+            if last - t >= JOIN_S - 1: return True
+        return True
+
+    def reading(t, pl, tm, foe, ins):
+        c = collections.Counter(F[t].get(a) for a in pl if F[t].get(a) is not None)
+        f = c.most_common(1)[0][0] if c else None                 # its fight: the followed fight holding most of its players (`_followed`, read the same with the switch on or off)
+        inf = [b for b in st.players[foe] if f is not None and AL[b][t] and F[t].get(b) == f]
+        outs, why = [], None
+        for a in pl:
+            e = ins.get(a)
+            if e is None: why = f"{role(a)} has no second off the enemy's side before his span on it"; break
+            w = h.walk(P[a][t], e)
+            if w is None: why = f"{role(a)}: no walk back to where he came in (a place cut off from the rest of the outline, ENGINE_NOTES 39)"; break
+            outs.append((w, a))
+        wout, way = (None, None) if why else (max(outs)[0], ins[max(outs)[1]])
+        to_g = h.to_any([P[a][t] for a in pl])
+        en, arr, dead = [], [], []
+        for b in st.players[foe]:
+            if not AL[b][t]: dead.append({"who": role(b), "res_in": round(st.next_res(t) - t, 1)}); continue
+            if b in inf: continue
+            if not P[b][t]: en.append({"who": role(b), "not_read": "alive with no place at this second"}); continue
+            w = to_g.get(h.snap(P[b][t]))
+            if w is None: en.append({"who": role(b), "not_read": "his place snaps to a piece of the outline cut off from the rest (ENGINE_NOTES 39)"}); continue
+            e_ = {"who": role(b), "walked": round(w), "s": secs(w)}
+            if way is None: e_["to_out_not_read"] = "its way out is not read (see out)"
+            else:
+                wo = h.walk(P[b][t], way)
+                if wo is None: e_["to_out_not_read"] = "no walk from his place to its way out (a place cut off from the rest of the outline, ENGINE_NOTES 39)"
+                else: e_["to_out_walked"], e_["to_out_s"] = wo, secs(wo)
+            en.append(e_); arr.append(w / RUN_SPEED)
+        r = {"t": t, "who": sorted(role(a) for a in pl), "n": len(pl), "in_fight": sorted(role(b) for b in inf), "in_fight_n": len(inf),
+             "enemies": sorted(en, key=lambda e: ("s" not in e, e.get("s") or 0)), "dead": sorted(dead, key=lambda e: (e["res_in"], e["who"]))}
+        need = len(pl) + 1 - len(inf)
+        if need <= 0: r["outnumbered_s"] = 0
+        elif len(arr) >= need: r["outnumbered_s"] = round(sorted(arr)[need - 1], 1)
+        else:
+            r["outnumbered_s"] = None
+            r["outnumbered_why"] = f"{len(inf)} of the enemy in its fight and {len(arr)} more alive and read: never {len(pl) + 1} against its {len(pl)} while they live"
+        if names:
+            mine = [g for g in N[t // S * S] if g["tm"] == tm]
+            r["groups"] = [{"gid": g["gid"], "name": g["name"], "who": sorted(role(a) for a in g["ids"] if a in pl)} for g in mine if any(a in g["ids"] for a in pl)]
+            others = [(g, [b for b in g["ids"] if AL[b][t] and P[b][t]]) for g in mine if not any(a in g["ids"] for a in pl)]
+            others = [(g, bs) for g, bs in others if bs]
+            if not others: r["own_nearest"] = {"not_read": "no living named group of its team holding none of its players"}
+            else:
+                fr = h.frm_any([P[a][t] for a in pl]); best = None
+                for g, bs in others:
+                    ws = [w for w in (fr.get(h.snap(P[b][t])) for b in bs) if w is not None]
+                    if ws and (best is None or min(ws) < best[0]): best = (min(ws), g, bs)
+                r["own_nearest"] = ({"gid": best[1]["gid"], "name": best[1]["name"], "who": sorted(role(b) for b in best[2]), "walked": round(best[0]), "s": secs(best[0])}
+                                    if best else {"not_read": "no walk from its players to any other group of its team (a place cut off from the rest of the outline, ENGINE_NOTES 39)"})
+        else:
+            mates = [b for b in st.players[tm] if b not in pl and AL[b][t] and P[b][t]]
+            if not mates: r["own_nearest"] = {"not_read": "no living team mate off it at this second"}
+            else:
+                fr = h.frm_any([P[a][t] for a in pl])
+                ws = [(w, b) for w, b in ((fr.get(h.snap(P[b][t])), b) for b in mates) if w is not None]
+                r["own_nearest"] = ({"who": role(min(ws)[1]), "walked": round(min(ws)[0]), "s": secs(min(ws)[0])} if ws
+                                    else {"not_read": "no walk from its players to a team mate (a place cut off from the rest of the outline, ENGINE_NOTES 39)"})
+        monks = [b for b in st.players[tm] if b in HEAL and b not in pl and AL[b][t] and P[b][t]]
+        if not monks: r["own_monk"] = {"not_read": "no living monk of its team off it at this second"}
+        else:
+            cz = in_cast([P[a][t] for a in pl])
+            fm = h.to_any([mid(c_) for c_ in cz]) if cz else None
+            ws = [(w, b) for w, b in (((fm.get(h.snap(P[b][t])) if fm else None), b) for b in monks) if w is not None]
+            r["own_monk"] = ({"who": role(min(ws)[1]), "walked": round(min(ws)[0]), "s": secs(min(ws)[0])} if ws
+                             else {"not_read": "no walk from its team's monks to within casting range of it (a place cut off from the rest of the outline, ENGINE_NOTES 39)"})
+        r["out"] = {"not_read": why} if why else {"walked": wout, "s": secs(wout), "by": role(max(outs)[1])}
+        return r, (t, pl, f, inf, wout, r["own_monk"].get("walked"))
+
+    out = []
+    for x in M.attempts():
+        if x["kind"] != "split" or x.get("solo") == "other" or x.get("left_behind"): continue
+        tm = x["tm"]; foe = next(k for k in st.teams if k != tm); side = st.side.get(foe)
+        if side is None: continue
+        span = {a: (mm["from"], mm["to"]) for a, mm in zip(x["ids"], x["members"])}
+        ins = {a: entry(a, int(span[a][0]), side) for a in x["ids"]}
+        rec = {"tm": tm, "team": m.tag[tm], "t0": x["t0"], "t_in": x["t_in"], "t1": x["t1"], "end": x.get("end"), "who": sorted(role(a) for a in x["ids"]), "readings": []}
+        raw = []
+        t_a = int(x["t_in"]) + (-int(x["t_in"])) % S
+        for t in range(t_a, min(int(x["t1"]), M.over) + 1, S):
+            pl = [a for a in x["ids"] if span[a][0] <= t <= span[a][1] and AL[a][t] and P[a][t]]
+            if not pl: continue
+            r, q = reading(t, pl, tm, foe, ins); rec["readings"].append(r); raw.append(q)
+        if not rec["readings"]: continue
+        stop = "off"                                          # how its readings end: off their ground (or the record's end), or as read past it
+        if x.get("end") == "main team joined":
+            pl0, t = list(raw[-1][1]), raw[-1][0]
+            other = [b for b in M.main_team(tm, t) if b not in pl0]      # the other group: its team's main team as read at its last reading (Step 0)
+            while True:
+                t += S
+                if t > M.over: stop = rec["after_end"] = "the match is over"; break
+                pl = [a for a in pl0 if AL[a][t] and P[a][t]]
+                if not pl: stop = rec["after_end"] = "its players are dead"; break
+                u_m = next((u for u in range(t - S + 1, t + 1) if merged(pl0, other, u)), None)
+                if u_m is not None: stop = rec["after_end"] = f"merged with its team by R-1094 at {m.f(u_m * 10)}"; rec["merged_at"] = u_m; break
+                if not any(M.place_at(a, t)[1] == side for a in pl): rec["after_end"] = f"off the enemy's ground at {m.f(t * 10)}"; break
+                r, q = reading(t, pl, tm, foe, ins); r["after_record_end"] = True
+                rec["readings"].append(r); raw.append(q)
+        rec["turns"] = _space_turns(M, rec, raw, foe, d, TURN_S, TURN_CLOSE, FIGHT_LINK, S, stop)
+        out.append(rec)
+    return {"splits": out, "note": SPACE_NOTE}
+
+
+def _space_turns(M, rec, raw, foe, d, TURN_S, TURN_CLOSE, FIGHT_LINK, S, stop="off"):
+    """The enemy's turns on one split record and what followed each (`split_space`)."""
+    st, m, AL, P, F = M.st, M.m, M.AL, M.P, M._followed()
+    heads = []
+    for t, pl, f, inf, _, _m in raw:
+        near, closing = [], []
+        if t >= 4:
+            was = [P[a][t - 4] for a in pl if AL[a][t - 4] and P[a][t - 4]]
+            for b in st.players[foe]:
+                if not (AL[b][t] and P[b][t]): continue
+                if b in inf or any(d(P[b][t], P[a][t]) < FIGHT_LINK for a in pl): near.append(b)
+                elif was and AL[b][t - 4] and P[b][t - 4] and min(d(P[b][t - 4], q) for q in was) - min(d(P[b][t], q) for q in was) >= TURN_CLOSE: closing.append(b)
+        alive = sum(1 for b in st.players[foe] if AL[b][t])
+        heads.append((near, closing, len(closing) >= 5 or (bool(closing) and len(near) + len(closing) >= max(6, alive - 1))))
+    times = [x[0] for x in raw]
+    out, i = [], 0
+    while i < len(raw):
+        if not heads[i][2]: i += 1; continue
+        j = i
+        while j + 1 < len(raw) and times[j + 1] - times[j] == S and (heads[j + 1][2] or (j + 2 < len(raw) and heads[j + 2][2])): j += 1
+        if times[j] - times[i] >= TURN_S:
+            t0, pl0 = times[i], set(raw[i][1])
+            x = {"t0": t0, "told": t0 + TURN_S, "ids": sorted({m.roles[b] for q in range(i, j + 1) if times[q] <= t0 + TURN_S for b in heads[q][0] + heads[q][1]})}
+            mv = df = hp = mk = None
+            for q in range(i, len(raw)):
+                t, pl, f, inf, wout, wm = raw[q]
+                if mk is None and wm == 0: mk = t - t0
+                if mv is None and q > i and wout is not None:
+                    prev = next((raw[p][4] for p in range(q - 1, i - 1, -1) if raw[p][0] <= t - 4 and raw[p][4] is not None), None)
+                    if prev is not None and prev - wout >= TURN_CLOSE: mv = t - t0
+                if df is None and len(inf) >= len(pl) + 1: df = t - t0
+                if hp is None and f is not None and any(F[t].get(b) == f for b in st.players[rec["tm"]] if b not in pl0 and AL[b][t]): hp = t - t0
+            t9 = raw[-1][0]
+            if mv is None and stop == "off" and t9 < M.over and any(AL[a][t9] for a in raw[-1][1]): mv = t9 - t0          # its readings ended with a player of it alive, off their ground: it left
+            end = f"not by its last reading ({m.f(t9 * 10)})"
+            x["split_moving"] = mv; x["defenders"] = df; x["help"] = hp; x["monk_in_range"] = mk
+            for k, v in (("split_moving", mv), ("defenders", df), ("help", hp), ("monk_in_range", mk)):
+                if v is None: x[k + "_why"] = end
+            out.append(x)
+        i = j + 1
     return out
