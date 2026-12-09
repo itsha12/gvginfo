@@ -2,6 +2,17 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-09 (round 6 merged into main: round-6 0ac5f4e3; trial 48212458658)
+- Joined: r6-fights 83c34bf5 (fights by who fights whom, behind GVG_FIGHT_BUILD, off), r6-flags d0b1bb42 (stored flag facts), r6-killrate
+  7dae97a0 (strength gap and monks' death penalty in kill_terms), r6-split-space c6d4bdd9 (`facts3.split_space`, ENGINE_NOTES 52). One conflict,
+  ENGINE_NOTES only (section 51's last bullet and section 52 both kept).
+- Development check 48210096484 (switch off): 6,935 plays the same as main, 322 Classic pass, selfcheck 0; the record differs from main only in
+  kill_terms, decisions, state, state_moments, job_stretch, flag_chain, facts3.split_space. Switch on (local): 314/8, selfcheck 0.
+- Trial 48212458658 green: 322 Classic, 15 truths, digest with no difference in any of 1,010 matches; 322 Classic again on main's key 7025f318.
+- The numpy pin: all x64 jobs on numpy's X86_V3 path; 15 of 18 reports byte-identical to 48166805524, group c's three within 4.7e-14 (pinned on
+  an EPYC 9V45 against unpinned Xeon 6975P-C runs, so not yet a test across pinned machines). Kept until the co-ordinator decides.
+- Denning's tables from the trial's record written outside the repository (round6-tables.md); the 7 on 8 rates (item 3b) are not built.
+
 ## 2026-12-08 (export-fix merged into main: the exporter's price, the store's leftovers; trial 48166805524)
 - export.py prices by the win model's series by default (R-981); `--prices stand-in` now calls `cases.use_stand_in()`. export-reports.yml takes
   the batch's series from the branch winmodel-series (the families artifact names it in series.txt); input `prices` for the stand-in.

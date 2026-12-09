@@ -32,6 +32,13 @@ Each side of a fight:
   kills_ahead  its team's kills so far less its deaths so far, both read from the deaths before this second (never this second's), with
                `kills_ahead_band` (behind or level, 1 to 3 up, 4 or more up): a field and a cut of every table, never a term of the lookup
                (Fable Analysis 27, digest 3, point 1)
+  strength_gap its team's strength gap before the match from its own side (`strength.strength_gap`'s blended gap, the time-ordered reading:
+               fitted on results before the match; read once a match, never refitted here): the same figure on every second of the match
+               (round 6, item 3); `strength_gap_not_read` says why where there is none
+  monks_dp     the death penalty of each of its backline monks in this fight at this second, {monk: %} (negative, as `features._dp_monks`: the
+               part of his morale below nought; a boost counts nought, R-966); {} with no backline monk in the fight. A monk who has died
+               before this second with no morale row from gvg.report at or before it is not read: `monks_dp_not_read` names him (R-460), and
+               his figure is left out (round 6, item 3)
   state_t0     the second the side's state began: the same players on both sides with the same attackers. The terms carry the seconds into it
                (`state_bin`: 10 or under, 11 to 20, 21 to 40, over 40) and both sides' lower monk bands at its start (`band_start`,
                `band_other_start`); the bands at its end (`band_end`, `band_other_end`) are stored beside, never a term (read after the fact)
@@ -43,6 +50,7 @@ each team's living players who are not running all in this one group).
 not cut), as runs beside the stretches (item 14a's fields, digest 2, section 6).
 The usual rates (its side's, the other side's, the edge) are not in this record: they need the table, and are added by the table pass, read for a
 match from the folds that do not hold it (R-1089; no `label_rate` until he rules).
+No play, term, label or table reads `strength_gap` or `monks_dp` (round 6, item 3: stored for the monk ratio table made again by them).
 Where a count cannot be read (a Ritualist's bar that tells no kind), the side carries `not_read` with the reason and no terms (R-460: said, listed,
 never a blank or a guess). Nothing is read past `Moments.over`."""
 import collections
@@ -171,6 +179,35 @@ def label_ruled(dk, mo, diff, band):
     return "not expected"
 
 
+# --- round 6, item 3: two stored fields, read by nothing
+def _gaps(M):
+    """{team: (gap, None) or (None, why)}: each team's strength gap before the match, from its own side, as `nodes.py` reads it
+    (`strength.strength_gap`'s blended gap: ladder, fitted, line-up and Elo gaps, each from results before the match)."""
+    import strength
+    m = M.m
+    meta = m.o["meta"]
+    rat = {x["tag"]: x.get("rating") for x in meta["teams"]}
+    lu = {m.tag[k]: [m.nm(a) for a in m.PL if m.team(a) == k] for k in (1, 2)}
+    out = {}
+    for tm in (1, 2):
+        g = strength.strength_gap(meta["id"], m.tag[tm], meta.get("started"), m.tag[3 - tm], rat, lu)[1]
+        out[tm] = (g, None) if g is not None else (None, "not read: no result before the match rates both guilds and no ladder rating for both")
+    return out
+
+
+def _monks_dp(M, ids, t, died, seen):
+    """({monk name: death penalty %}, [monks not read]) for the backline monks among ids at second t (see the module's text)."""
+    from moments import _r4_name
+    m, st = M.m, M.st
+    dp, nr = {}, []
+    for a in ids:
+        if monk_kind(m, a) != "backline": continue
+        if died.get(a) is not None and died[a] < t and not (seen.get(a) is not None and seen[a] <= t):
+            nr.append(_r4_name(m, a)); continue
+        dp[_r4_name(m, a)] = min(st.morale(a, t), 0)
+    return dp, nr
+
+
 # --- the record
 def _band(M, E, ids, t):
     mk = [a for a in ids if monk_kind(M.m, a) == "backline"]
@@ -238,6 +275,9 @@ def seconds(M):
         for td in ts:
             if 0 <= td <= M.over: deaths[int(td)].append(a)
     D = _acts(M)
+    GAP = _gaps(M)
+    died = {a: min(ts) for a, ts in st.death_times.items() if ts}             # a monk's first death and first morale row (`_monks_dp`)
+    seen = {a: v[0][0] for a, v in st.dp_ev.items() if v}
     import bisect
     lost = {tm: sorted(td for a in st.players[tm] for td in st.death_times.get(a, ()) if 0 <= td <= M.over) for tm in (1, 2)}
     ptr = {a: [0, 0] for a in D}
@@ -292,11 +332,14 @@ def seconds(M):
                     elif M.AL[a][t] and a in main[tm] and not is_main[tm]: away[a] = "main fight, from a side fight"
                     else: away[a] = "other"
                 ro = [a for a in own if rit_kind(m, a) in ("other",)]
+                mdp, mdp_nr = _monks_dp(M, own, t, died, seen)
 
                 side[tm] = {"bodies": len(own), "attackers_n": len(own) - len(out_c), "carriers_out": out_c,
                             "damage": sum(U[a][0] for a in own if a not in out_c), "monks": sum(U[a][1] for a in own),
                             "hybrids": sum(U[a][2] for a in own), "band": band, **({"band_not_read": band_nr} if band_nr else {}),
-                            "away": away, "cause": cause_class(away), **({"rit_other": ro} if ro else {})}
+                            "away": away, "cause": cause_class(away), **({"rit_other": ro} if ro else {}),
+                            "strength_gap": GAP[tm][0], **({"strength_gap_not_read": GAP[tm][1]} if GAP[tm][1] else {}),
+                            "monks_dp": mdp, **({"monks_dp_not_read": mdp_nr} if mdp_nr else {})}
             size = _size(side[1]["bodies"], side[2]["bodies"])
             bod = {tm: tuple(sorted(a for a in ids[tm] if a not in running)) for tm in (1, 2)}
             for tm in (1, 2):
@@ -356,7 +399,8 @@ def _skey(r):
     s = r["side"]
     k = lambda tm: (tuple(s[tm]["carriers_out"]), s[tm]["bodies"], s[tm]["damage"], s[tm]["monks"], s[tm]["hybrids"], s[tm]["band"],
                     s[tm].get("band_not_read"), s[tm]["cause"], tuple(sorted(s[tm]["away"].items())), tuple(s[tm].get("rit_other", ())),
-                    s[tm]["terms"], s[tm]["label_ruled"], s[tm]["state_t0"], s[tm]["band_end"], s[tm]["band_other_end"], s[tm]["kills_ahead"])
+                    s[tm]["terms"], s[tm]["label_ruled"], s[tm]["state_t0"], s[tm]["band_end"], s[tm]["band_other_end"], s[tm]["kills_ahead"],
+                    s[tm]["strength_gap"], tuple(sorted(s[tm]["monks_dp"].items())), tuple(s[tm].get("monks_dp_not_read", ())))
     return (tuple(r["ids"][1]), tuple(r["ids"][2]), r["traded"], r["main"], r["sound"], r["c2_sound"], k(1), k(2))
 
 
