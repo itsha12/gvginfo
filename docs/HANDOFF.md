@@ -15,6 +15,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    three a defence, cope's return at 9:30 its main team coming home (R-487, R-1108; Fable recommends); or (b) the
    five are a split and cope's return a full collapse on it (the engine today). Now decides whether the hold of
    the name is switched on (fa31-read-3.md).
+   **Second part, same rule** (fa31-read-4.md section c): **hdm v Men from 26:00**
+   (https://gvg.report/report/368cb5d2-f517-5137-ae27-0607789747a8#map, 26:00 to 27:10). hdm's Air Ele, Fire Ele and
+   two Ritualists have been at Men's back door as a split since 18:42; at 26:10 hdm's Mesmer joins, five there,
+   three home; the Air Ele dies about 26:54. (a) still hdm's split, now of five (Fable recommends); (b) from 26:10
+   the five are hdm's main team and Men is held in its base. (a) to both = "five round the back are the main team
+   when the main team went there; a split stays a split however many join it" (R-487, R-502).
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
@@ -42,12 +48,14 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   GVG_MAIN_BUILD, off) stopped twice: 295/27, then 293/29 (rebuild-step4b.md); Fable Analysis 30's read 1
   (docs/fable/fa30-read-1.md) withdraws the design's steps 1 and 2; the hold of the name built on r6-rebuild 27dfb63b
   (GVG_MAIN_BUILD, off; 322/0 on); Step 5 closed with the hold alone (fa31-read-3.md: 5a' passed 322/0 but told
-  false plays; 5a moves into Step 6). GVG_MAIN_BUILD off until his Apes v cope answer and read 4 (rest of gone_new). Not built: Step 1, read 6's
+  false plays; 5a moves into Step 6). GVG_MAIN_BUILD off until his two-part answer, then one measured step on the name
+  at that shape (fa31-read-4.md: elsewhere the hold is a gain). r6-rebuild 6349cf58 (ENGINE_NOTES 13, documents). Not built: Step 1, read 6's
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
 - Sessions (9 Dec): co-ordinator handed over from bk4-coord (local_132540b2, to archive) to local_557ccc2b (top level); Fable Analysis 30
-  (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md; Fable builder 2 (local_efc02837) from
+  (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md, then 31 (local_c35560c2), then 32 (local_a3f372a7,
+  from fa31-handover.md); builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
   rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
   to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
   nine spares each. Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (reads, hand-ins,
