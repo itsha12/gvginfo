@@ -9,8 +9,8 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 - Development check 48210096484 (switch off): 6,935 plays the same as main, 322 Classic pass, selfcheck 0; the record differs from main only in
   kill_terms, decisions, state, state_moments, job_stretch, flag_chain, facts3.split_space. Switch on (local): 314/8, selfcheck 0.
 - Trial 48212458658 green: 322 Classic, 15 truths, digest with no difference in any of 1,010 matches; 322 Classic again on main's key 7025f318.
-- The numpy pin: all x64 jobs on numpy's X86_V3 path; 15 of 18 reports byte-identical to 48166805524, group c's three within 4.7e-14 (pinned on
-  an EPYC 9V45 against unpinned Xeon 6975P-C runs, so not yet a test across pinned machines). Kept until the co-ordinator decides.
+- The numpy pin: all x64 jobs on X86_V3; 3 of 18 report files differ from 48166805524 (group c, at most 4.7e-14; pinned EPYC 9V45 against an
+  unpinned Xeon 6975P-C). Kept: the next trial judges it, group c pinned on two machines against 48212458658's files (ENGINE_NOTES 9).
 - Denning's tables from the trial's record written outside the repository (round6-tables.md); the 7 on 8 rates (item 3b) are not built.
 
 ## 2026-12-08 (export-fix merged into main: the exporter's price, the store's leftovers; trial 48166805524)

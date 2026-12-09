@@ -236,8 +236,13 @@ index pointing here. Read the section for a reading before changing it, and keep
   (`NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"`) are held to the AVX2 path every runner has, and each job's
   Install step says its CPU and `numpy.show_runtime()`. In 48166805524 OpenBLAS held (Haswell everywhere) but numpy's pin,
   then `X86_V4` alone, left its AVX512_ICL and AVX512_SPR paths on (machines: AMD EPYC 9V45, 9V74 and 7763, Intel Xeon
-  6975P-C). Round 6's first trial judges the completed pin: kept only if every report then matches exactly across
-  machines; otherwise dropped for good and the 1e-9 tolerance stays the rule.
+  6975P-C). Round 6's trial (48212458658, 9 December) held the completed pin in every x64 job (numpy on X86_V3,
+  AVX-512 off): 15 of the 18 report files byte-identical to 48166805524; 3 differ, all in group c (account_cases,
+  opening_cases, res_cases; at most 4.7e-14). Group c ran pinned on an AMD EPYC 9V45 there and unpinned (Intel Xeon
+  6975P-C, numpy's AVX-512 paths on) in 48166805524, so the trial could not tell the pin's own effect from a machine's:
+  every group ran on 4 cores in both. Kept (the co-ordinator, R-899): the next trial judges it, by comparing group c's
+  files with 48212458658's, group c pinned on two different machines; kept only if they then match exactly, otherwise
+  dropped for good and the 1e-9 tolerance stays the rule.
 - The rest of a full run (`tools/golden/trial_output.sh`, a trial's families job): the win chance (`cases.py winchance`, which
   the exporter needs) and main's Execution rows run side by side, each reading the plays file through its store (2.3 and
   2.2 GB, 84 and 17 s in 48166805524; one after the other before, 194 s with the cards). The Flag advice cards
