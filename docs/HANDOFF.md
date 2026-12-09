@@ -51,7 +51,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
     R-1094 and their names (stored, not ready, R-496); numbers in every fight (step 4) withdrawn into the main-team design. Done for this round.
   - r6-flags d0b1bb42 (item 4, ready to join), r6-killrate 7dae97a0 (item 3, ready; checkpoint table script
     `krtable7.py` in the old co-ordinator's notes folder r6-killrate/, his rows in denning.md).
-  - r6-split-space 7900fb6b (item 2b, `facts3.split_space`, ENGINE_NOTES 52; off equals r6-fights but for that key;
+  - r6-split-space f0732d37 (item 2b, second hand-in: own monk, way out, dead with res, read on past "main team joined" to the merge, `facts3.split_space`, ENGINE_NOTES 52; off equals r6-fights but for that key;
     on 314/8, selfcheck 0). Its CLAUDE.md index line goes in with the round's merge: "- 52. The space of a split, in
     walked seconds (round 6, item 2b; `facts3.split_space`, stored with the fights switch off and on)". Passed (fa29-read-2.md); its three additions, the "main team joined" count and the fae27012 trace being built.
 - Sessions: co-ordinator from 8 December late night: bk4-coord (local_132540b2). Fable Analysis 28 (local_360d191d)
