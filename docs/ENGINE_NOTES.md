@@ -371,6 +371,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   part). Does not: Men v hold 10:30 to 11:08 (it names four of the five at the back door); Men v HC 7:14 (Hammer A alone); NwAy v hook 0:28 (the
   Dervish alone); hook in situation 6, 5:00 to 5:28 (the three at the back door). Hand-in `rebuild-step4.md`. The errand "on a run" is read from
   carrying alone: `run_starts` reads the split record, which reads the main team.
+  Second build (Fable Analysis 29's read 13; `rebuild-step4b.md`): outside a told fight the parts are chained at FIGHT_LINK among players in no fight
+  (casting range is his measure of a fight, not of a team walking), and a lone player in no fight who stands in a part with others within a minute
+  counts with that part (`main_team`'s own test of a lone runner, asked at every reading), in place of the errands by carrying and by moving. **293
+  Classic pass, 29 fail**: no better than the first build, so it stops there too. Men v hold 10:30 then names seven of Men as one part.
 
 ### 12. A player counts in one fight only; numbers flickers
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one

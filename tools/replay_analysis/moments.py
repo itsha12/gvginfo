@@ -979,10 +979,12 @@ class Moments:
     def _parts(self, tm):
         """A team's parts at each reading (the main-team rebuild, step 4a; Fable Analysis 28's design, section 3, with Fable Analysis 29's reads 10 to 12;
         read only with `common.MAIN_BUILD`). {reading: [[players], ...]}, and `_part_ids[tm]` {reading: {player: part}}.
-          Errands come out first: a player carrying a flag, and a player on his way (R-488, R-1105: in no fight, off the enemy's
-          ground, starting no cast or attack) while a team mate is in a told fight, is in no part. A runner counts with the part he next joins (R-1108).
-          Of the rest, at one reading: players in the same told fight (`_followed`) stand together, and players in no told fight stand with the team
-          mates they are linked to through their own players at casting range (CAST_R).
+          At one reading: players in the same told fight (`_followed`) stand together, and players in no told fight stand with the team mates they
+          are chained to at the reach `main_team` has always used for it (FIGHT_LINK, among those in no fight: casting range is his measure of a
+          fight, not of a team walking; Fable Analysis 29's read 13).
+          Errands (the design's step 2), told by `main_team`'s own test of a lone runner, asked at every reading: a player who stands alone, in no
+          fight, and within a minute stands in a part with others, counts with that part (R-1108: the runner, and a player walking back, counted
+          with the part he returns to), so that the lines do not count him as a part of the team gone elsewhere.
           Coming apart (R-579): players of a part who stand apart from the rest of it so, in another told fight or out of the rest's, at every reading
           for JOIN_S, are a part of their own from the reading they parted.
           Coming together (R-1094, measured directly): two parts are one from the reading a monk of either (`_healers`) is within casting range of a
@@ -1002,12 +1004,9 @@ class Moments:
         key, runner = {}, {}
         for u in times:
             live = [a for a in team if AL[a][u] and P[a][u]]
-            any_fight = any(infight(a, u) for a in live)
             k, rn, loose = {}, set(), []
             for a in live:
-                if self.carrying(a, u): rn.add(a)      # (the runs of `run_starts` are read from the split record, which reads the main team: not asked here)
-                elif infight(a, u): k[a] = ("f", F[u][a])
-                elif any_fight and self._deep(a, u) is None and self.moving(a, u): pass      # on his way: in no part
+                if infight(a, u): k[a] = ("f", F[u][a])
                 else: loose.append(a)
             seen = set()
             for a in loose:
@@ -1016,7 +1015,7 @@ class Moments:
                 while todo:
                     x = todo.pop()
                     if x in seen: continue
-                    seen.add(x); c.append(x); todo += [y for y in loose if y not in seen and R(x, y, u) < CAST_R]
+                    seen.add(x); c.append(x); todo += [y for y in loose if y not in seen and d(P[x][u], P[y][u]) < FIGHT_LINK]
                 for x in c: k[x] = ("s", min(c))
             key[u], runner[u] = k, rn
         def apart(S_, rest, v):
@@ -1074,10 +1073,13 @@ class Moments:
             hist[u] = dict(pid)
         out, ids = {}, {}
         for i, u in enumerate(times):
-            d_ = dict(hist[u])
-            for a in runner[u]:                                                    # a runner counts with the part he next joins, if it is there now
-                q = next((hist[v][a] for v in times[i + 1:] if a in hist[v]), None)
-                if q is not None and q in hist[u].values(): d_[a] = q
+            d_ = dict(hist[u]); size = collections.Counter(hist[u].values())
+            for a in [a for a, q in hist[u].items() if size[q] == 1 and key[u][a][0] == "s"]:      # alone and in no fight: with the part he stands in within a minute
+                for v in times[i + 2:i + 60 // S + 1:2]:
+                    if a not in hist[v]: break
+                    mates = [b for b, q in hist[v].items() if q == hist[v][a] and b != a and b in hist[u]]
+                    if mates:
+                        d_[a] = collections.Counter(hist[u][b] for b in mates).most_common(1)[0][0]; break
             gs = collections.defaultdict(list)
             for a, q in d_.items(): gs[q].append(a)
             out[u] = sorted(gs.values(), key=lambda g: (-len(g), min(g))); ids[u] = d_
