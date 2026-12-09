@@ -21,6 +21,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    three home; the Air Ele dies about 26:54. (a) still hdm's split, now of five (Fable recommends); (b) from 26:10
    the five are hdm's main team and Men is held in its base. (a) to both = "five round the back are the main team
    when the main team went there; a split stays a split however many join it" (R-487, R-502).
+3. **hold v RACK 7:00 to 7:46** (not urgent; https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map,
+   7:00 to 7:50; fa32-read-1.md section e). hold's Air Ele and 8 Monk walk out on RACK's side, 2,100 to 3,600 from
+   RACK; seven of RACK fight hold's five at the stand throughout, none home until 9:24. He marked the row "full
+   collapse" Classic correct. (a) not a collapse, a split of two undefended (Fable recommends; the engine called it a
+   collapse because five of RACK went home some time in the next five minutes); (b) a full collapse as shown.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
@@ -49,7 +54,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   (docs/fable/fa30-read-1.md) withdraws the design's steps 1 and 2; the hold of the name built on r6-rebuild 27dfb63b
   (GVG_MAIN_BUILD, off; 322/0 on); Step 5 closed with the hold alone (fa31-read-3.md: 5a' passed 322/0 but told
   false plays; 5a moves into Step 6). GVG_MAIN_BUILD off until his two-part answer, then one measured step on the name
-  at that shape (fa31-read-4.md: elsewhere the hold is a gain). r6-rebuild 6349cf58 (ENGINE_NOTES 13, documents). Not built: Step 1, read 6's
+  at that shape (fa31-read-4.md: elsewhere the hold is a gain). r6-rebuild 6349cf58 (ENGINE_NOTES 13, documents).
+  Step 6 (fa32-read-1.md: the split record read by the second, then 5a') being measured by builder 3; Men v hold
+  10:40 moved to Step 7. Decided by Claude: builders report size and defenders at his marked split rows beside the
+  score; whether the key takes them as checks is left to the checkpoint. Not built: Step 1, read 6's
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
