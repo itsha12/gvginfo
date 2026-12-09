@@ -338,6 +338,20 @@ index pointing here. Read the section for a reading before changing it, and keep
   Still single players: NwAy's four at NwAy v hook 0:04 are never within FIGHT_LINK of one another as four (the Dervish is 1,900 to 6,000 from
   the others); HC's Hammer and Ranger are 3,300 apart until 12:48 at HC v Team. hold's Water Ele is 2,600 to 8,700 from hold's split of three
   from 10:02 to 11:30 at hold v RACK: by where he stands he is never on it.
+  After Fable Analysis 28's fourth read (e17cb06e): **the plays read `main_team` as it was** (314 Classic pass, 8 fail, the same eight;
+  `jobs.selfcheck` 0), and the carried main team is taken out. The names keep a main team of their own (`_names_main`): the followed group
+  holding most of the players `main_team` names, moved only when the judgement has named another group for JOIN_S, dated from the second it
+  began; no hindsight. With it: situation 6, Crew's main team its front group from 4:42 and hook's the pit five from 4:38, the front five from
+  5:30; Men v hold 19:38, the three at hold's door the split from 19:38 (R-561); Men v hold 10:40, Men's main team the Ranger and the five in
+  two groups, a split of three and a split of two, the answer three from 10:46 (R-560 wants the three who come by the front the main team: the
+  judgement names the Ranger alone until 10:56); Men v HC 7:14 to 7:34, Men's Hammer A and Ranger named main and its five apart (not as his
+  call has it). On the development set: main stretches 877 (97 under 12 s), split 2,541 (1,747 of one player, 736 under 12 s), answer 1,448,
+  apart 4,069. The main team rebuilt on the followed groups, and a split told from where it is going, wait for a design.
+  **The split record beside the names** (read only; `item2-d/split_record_beside_names.txt`): of the 960 split plays that name a defence, the
+  names have the same players on the split in 765, no split there in 86 (47 times they call them the main team), more players in 63, fewer in
+  46; the same answer in 510 of 874, fewer in 181, more in 152; the names' split starts more than 12 s earlier in 558 (the middle difference
+  26 s: it is dated from the parting) and ends more than 12 s later in 435. At his 86 plays on marked Classic split rows: the same players in
+  74, the same answer in 48 of 82.
 - **The readers of the main team (round 5, item 14c, branch `r5-main-team`) are joined behind the fights switch** (`facts._by_main_team`): with it
   off, `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`, `facts3.home_moves` and `tested.res_facts` read the largest group as before,
   and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
@@ -447,6 +461,13 @@ index pointing here. Read the section for a reading before changing it, and keep
     no fight while his team is in one 34,064 / 38,038 / 38,036 / 39,512; casting or attacking on nobody in reach 53,700 / 59,020 / 58,936 /
     60,476; in no fight, all 221,400 / 233,914 / 233,708 / 238,510; standing within an aggro bubble of a player in a fight and in none 0 / 2,640
     / 2,630 / 4,896 (step 2: a visit under JOIN_S is no join); a player in two fights 0 in all; `jobs.selfcheck` 0 in all.
+  - *Numbers are read in every fight a main team stands in* (round 6, item 2, step 4; R-351; `_numbers`, `_numbers_in`; with the switch only).
+    `_numbers` read the fight holding half of team 1's main team and, only failing that, team 2's. Where the two main teams stand in two
+    different fights the other is read too, as a second run of the same stretches; who is given to which fight (R-519) is read once, on the
+    first. It adds 32 numbers plays on the development set (16 situations, both teams' rows) and takes none away; his Classic rows are the
+    same (314 pass, 8 fail), but `jobs.selfcheck` reads 3 (Book v Crew 18:32, Crew's Dervish and Book's 8 Monk; Men v HC 8:30, HC's Paragon):
+    players counted in the second reading's numbers and on a split, since the second run does not ask R-519's question. hold v Men 4:52 holds.
+    hold v RACK 1:58 no longer has two fights to choose between: since the mend of rule 1 it reads one fight and one play from 0:24 to 6:28.
   - *A fight that ends by its teams drawing apart has ended* (step B, decided by Fable Analysis 28: no rule bridges the gap, R-464). After the
     steps 518 followed fights end so, 488 of them with their players in a fight with each other again later (the middle gap 41 s).
   - *His marked rows with the switch on* (`review.py score`, main's key at 806e64f5, where f1-45cf-32's check is written again and the withdrawn
