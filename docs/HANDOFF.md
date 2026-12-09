@@ -9,10 +9,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10).
-2. **His round 6 tables** (round6-tables.md, sent 9 December): to read; any row he would mark.
+2. **His round 6 tables** (`docs/opus/round6-tables.md`, sent 9 December): to read; any row he would mark.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
-closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"), R-1111 to file.
+closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d).
 **Answered 8 December, late night:** One v ohno, "gaining", item 5's design Q1 to Q4 and his notes on what a run, a
 double run and a wait cost: R-1096 to R-1104 (6470f9f6). **Answered, kept for reference:** Fable Analysis 28's batch 1 (8 December night: R-1093, R-1094, R-1095; situation 6
 into the review key in his words; round 6's list). The plays file's store (built and merged, fd624878). Batches 5 and 6
@@ -24,7 +24,7 @@ commentary, a long eight on eight to a Lord push or 28:00.
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-09, small hours; rulings to R-1110, SO THE NEXT RULING IS R-1111)
+## State (2026-12-09, small hours; rulings to R-1111, SO THE NEXT RULING IS R-1112)
 - Main ef228b61: round 6 merged (trial 48212458658 green; plays differ in 0 of 1,010 matches; 322 Classic): the fights
   by who fights whom behind GVG_FIGHT_BUILD (off), the stored flag facts, kill_terms' strength gap and monks' death
   penalty, `facts3.split_space` (read on to R-1094's direct merge). Review key 322 Classic (7025f318). Numpy pin kept,
@@ -46,7 +46,6 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 ## Next
 1. Fable Analysis 29's read 8 (the traces; R-1111 from his answer "12s is way too little to do anything", option a of
    read 6's question), then the first mend of `_followed` by the builder, 319/3 the floor.
-2. File R-1111 and its key line (an Opus spare); file reads 6 to 8 under docs/fable/.
 3. His round 6 tables to him (done 9 December); Fable reads them with the next batch.
 4. Set 3's marks read by a Fable Analysis once he has marked.
 5. Before the fights switch goes on: review.py taught to score the key's `fight_checks`; run it with PYTHONUTF8=1.
