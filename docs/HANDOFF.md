@@ -25,33 +25,34 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
 ## State (2026-12-09, small hours; rulings to R-1111, SO THE NEXT RULING IS R-1112)
-- Main ef228b61: round 6 merged (trial 48212458658 green; plays differ in 0 of 1,010 matches; 322 Classic): the fights
-  by who fights whom behind GVG_FIGHT_BUILD (off), the stored flag facts, kill_terms' strength gap and monks' death
-  penalty, `facts3.split_space` (read on to R-1094's direct merge). Review key 322 Classic (7025f318). Numpy pin kept,
-  judged at the next trial (group c pinned on two machines; 3 of 18 files differed by 4.7e-14). Fit of record batch 18;
-  no Train batch until the price fit (R-1055). Rulings R-1096 to R-1110 filed (8 December night).
-- His round 6 tables: side-session-notes/local_6bcc234e-.../round6-tables.md (monk ratio table with Fable 29's marks,
-  H2/H12, seven on seven against eight on eight inside one match); the 7 on 8 rates are item 3b, not built.
-- Round 7 = the main-team rebuild (`docs/fable/fa29-read-3.md` b, amended by reads 4 to 12), Fable builder
-  local_864b2982 on r6-rebuild 3ab681cc: his rule for the second (R-1110) under `_followed`, `fights_now` stored,
-  mends A and D; 321/1 at the switch on the key before e16f64e7, 322/0 expected now; the fights switch goes on there
-  at 322/0 (read 12 b). Not built: Step 1, read 6's principles, mends B and C (C kept as a patch; its shape goes to him
-  as moments after the main team). Left, in order (read 12 b): Step 4 the main team (GVG_MAIN_BUILD, off), Step 5,
-  Step 6 the answer, Step 7, the `_numbers` trace and the two piles of losses, Step 8 the figures again (kill table
-  rows renamed, both ways), the documents; then one trial and his marking. At round 7's merge the co-ordinator makes
-  the key's live_at checks live and retires the retires_at ones on main.
-- Sessions: co-ordinator bk4-coord (local_132540b2); Fable Analysis 29 (local_0522d159, reads fa29-read-*.md, filed
-  under docs/fable/ through read 5); Fable builder local_864b2982; Opus spares local_f7c95aca (did round 6's close),
-  local_af39f033 (did item 2b and R-1110); Fable spare bk3-fa-2 local_e020b784. Notes folder:
-  side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
-- Branches kept: r6-rebuild, round-6 and r6-* until round 7 merges, r5-*, py314-switch, the data branches.
+- Main: round 6 merged (ef228b61; trial 48212458658 green, no play moved, 322 Classic). Review key 322 Classic with his
+  answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
+  e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of
+  record batch 18; no Train batch until the price fit (R-1055). Standing authority renewed for round 7 (9 Dec).
+- His round 6 tables: `docs/opus/round6-tables.md`; Fable's note for him `docs/fable/fa29-tables-for-him.md` (rows
+  are one side's position, any numbers: renamed at Step 8, true mirror rows first).
+- Round 7 = the main-team rebuild, on r6-rebuild 9d18a73b: the fights by his rule (R-1110) under `_followed`, mends A
+  and D, `fights_now` stored; GVG_FIGHT_BUILD on by default there (322/0 at the switch, scored with a scratch key copy
+  with live_at made live and retires_at retired); review.py reads `fights_now` checks. Step 4 (the main team,
+  GVG_MAIN_BUILD, off) stopped twice: 295/27, then 293/29 (rebuild-step4b.md). Not built: Step 1, read 6's
+  principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
+  (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
+  documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
+- Sessions (9 Dec): co-ordinator handed over from bk4-coord (local_132540b2) to a fresh one; Fable Analysis 30
+  (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md; Fable builder 2 (local_efc02837) from
+  rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
+  to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
+  nine spares each. Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (reads, hand-ins,
+  handovers, `coord-handover.md`).
+- Branches: main, r6-rebuild, archive-old-engine, the price branches (reading-price, claude/opus-unpriced-1338c1), the
+  data branches. Merged and r5 branches deleted 9 Dec; old worktrees removed (stray files kept in
+  .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-1. Fable Analysis 29's read 8 (the traces; R-1111 from his answer "12s is way too little to do anything", option a of
-   read 6's question), then the first mend of `_followed` by the builder, 319/3 the floor.
-3. His round 6 tables to him (done 9 December); Fable reads them with the next batch.
-4. Set 3's marks read by a Fable Analysis once he has marked.
-5. Before the fights switch goes on: review.py taught to score the key's `fight_checks`; run it with PYTHONUTF8=1.
+1. Fable Analysis 30's read 1 (Step 4's 293/29), then the builder's next step; hand sessions over after about 8 to 10
+   reads or hand-ins.
+2. Set 3's marks read by a Fable Analysis once he has marked.
+3. Fable reads 6 to 13 are filed under docs/fable/; WRONG-TURNS to 54.
 
 ## Cautions
 - Review key: f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file` would bring
