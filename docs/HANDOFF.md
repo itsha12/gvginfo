@@ -48,6 +48,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
   e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of
   record batch 18; no Train batch until the price fit (R-1055). Standing authority renewed for round 7 (9 Dec).
+- Tables (his word, 9 Dec): no new table build every round; an Opus builder (local_3f099dfe, "tables talk") sends
+  him the most recent tables and talks through what helps him in a chart; built when he says (Step 8 waits on it).
 - His round 6 tables, parked by him (9 Dec: he reads them and Fable's note again after round 7): `docs/opus/round6-tables.md`; Fable's note for him `docs/fable/fa29-tables-for-him.md` (rows
   are one side's position, any numbers: renamed at Step 8, true mirror rows first).
 - Round 7 = the main-team rebuild, on r6-rebuild 9d18a73b: the fights by his rule (R-1110) under `_followed`, mends A
