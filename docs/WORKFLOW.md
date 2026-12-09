@@ -76,8 +76,10 @@ that keeps failing Fable's review goes back to a Fable builder.
 - **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). When one
   grows large, the coordinator moves to a fresh one, which reads the direction note.
 - **Talking with him (R-1027).** He answers Fable directly in any Fable chat; the coordinator may just say "answer
-  Fable in chat X". Otherwise it gives him Fable's own words in full (or the file), with at most a line or two of
-  framing, never a summary, and gives Fable his words whole, never a paraphrase.
+  Fable in chat X". Otherwise it gives him Fable's own words, never a summary, and gives Fable his words whole, never
+  a paraphrase. A read with nothing for him to answer or act on goes to him as a link to the file, with one line on
+  what it is; a read with a question or action for him goes in full (pasted or attached), its questions set out (his
+  word, 8 December: "just attach the full thing if there is something for me to answer or action").
 
 ## His words, kept and handed over whole (the plan audit's change 1; R-1025, R-1026)
 - The coordinator appends every message of his, verbatim, to the private file by date (`.claude/discussion/denning-words/`,
