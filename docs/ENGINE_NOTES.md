@@ -584,6 +584,15 @@ index pointing here. Read the section for a reading before changing it, and keep
     two a side, "the main fight" only because the name sits on one or two players there (2,788 of 84,672 seconds read with five or more of that
     team alive): the name's to mend, no size limit is put on a fight to hide them (R-465). Book v Apes 22:24 is told from Book's side only: Apes is
     held in its base then and a team held in gets no numbers play, as in the first fight at that second.
+  - *The two fights told apart on the play (`jobs.numbers_plays`, keys only, no word changed).* A numbers play of a second fight carries
+    `fight: "second"`; a numbers play whose seconds overlap, by more than one reading, a numbers stretch of the other fight carries `other_fight`:
+    that stretch's counts for the two teams at the play's first second, its place, its first and last second. In six of the sixteen situations
+    the same team is told up in one fight and down in the other over the same seconds; in four the two fights add up to level teams (Men v RACK
+    12:22 to 12:40, 4 v 3 and 3 v 4: a seven on seven at RACK's front door the told fights divide for eighteen seconds; Book v One 10:08; OG v cope
+    11:40; Apes v cope 6:58). Whether those seconds are two fights or one is the fights' question; Men v RACK 12:22 is kept for his marking, and the
+    count of such pairs is made before Step 8. Measured on 7a's plays: no play gone or new, 44 numbers plays changed, in `fight` (31) and `other_fight` (24) alone: the 22 plays of
+    the six situations, and the two of Dz v Team 7:16 (Dz up 7 v 1), beside which a second fight of one against two at the stand runs ten seconds
+    and is too short to be told. The one reader of a play's `moment` is `tools/golden/truths.py` (`_flag_answer`, flag plays only).
   - *Not mended here:* Men v hold 10:40 (his answer: three defend; the branch reads two, then one). Traced to three things (read 1, section c): the
     twelve-second clause of R-519's reading is asked of the stretch since the question arose, not of the time the defender has been there; "one
     enemy walking up alone draws nobody off the defence" (in `_numbers_in` and in `blocks`, both written for his replaced mark of five); and hold's

@@ -1400,6 +1400,17 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         kill_on = can_kill(dmg_own, monks_their)                          # R-457 in the main fight too (his marks, hdm v hook 4:12, 6:52: "2 damage v 2 monks again")
         kw = dict(source=src, numbers_side=side, call=c, numbers=x["scenario"]["parts"]["numbers"], numbers_end=int(e["last"]))
         kw.update(_numbers_at(M, tm, int(t), e))
+        if _by_second():                                                  # step 7a: two fights may be read at once (`Moments._numbers`). Keys only, no word changed: a play of the second
+            # fight says so, and a play whose seconds overlap a numbers stretch of the other fight by more than one reading carries that stretch beside it: its counts
+            # at the play's first second (this play's team first), its place, its first and last second (the longest overlap, where there are several)
+            if e.get("second"): kw["fight"] = "second"
+            over_ = lambda q: min(int(e["last"]), int(q["last"])) - max(int(t), int(q["start"]))
+            oth = [q for q in M._numbers() if bool(q.get("second")) != bool(e.get("second")) and over_(q) > SPLIT_STEP]
+            if oth:
+                q = max(oth, key=over_)
+                i_ = min(max((int(t) - int(q["start"])) // SPLIT_STEP, 0), len(q["ns"]) - 1)
+                n_ = next(v for v in (q["ns"][i_::-1] + q["ns"][i_:]) if v is not None)
+                kw["other_fight"] = {"numbers": f"{n_[tm - 1]}v{n_[foe - 1]}", "place": M.place_words(*q["place"]), "from": int(q["start"]), "to": int(q["last"])}
         if not x["scenario"]["parts"].get("clear", True): kw.update(clear=False, unclear="the numbers never held for 12 s")
         elif twice: kw.update(clear=False, unclear=f"{', '.join(twice)} also counted on a split in the same seconds")
         if src == "wipe" or (src == "kills" and side == "up" and x["scenario"]["parts"].get("step", 0) <= -2 and x["scenario"]["parts"]["short_because"].get("kills", 0) >= 3):
