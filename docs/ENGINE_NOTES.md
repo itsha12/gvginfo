@@ -524,6 +524,17 @@ index pointing here. Read the section for a reading before changing it, and keep
     not in it (mend C: 314 pass, 8 fail, six passing rows lost, the same rows the following from the bare reach lost in step 2c); the reason of
     a numbers difference read like for like on both teams' missing players (untells about a hundred numbers plays, and does not mend the row).
 
+    **The fights switch is on by default on `r6-rebuild`** (9 December 2026; `common.FIGHT_BUILD`, `GVG_FIGHT_BUILD=0` reads as main does). With
+    the key as it stands at the switch (main's at d339ec95, its `live_at` checks live and its `retires_at` checks retired): **322 Classic pass,
+    0 fail**, `jobs.selfcheck` 0, his two calls of a second hold on `fights_now`; switch off the plays file is main's byte for byte. On main the
+    switch stays off and the key's checks stay as filed until the round's merge. What the reading is now: the second by his rule (R-1110);
+    `_followed` on it with mend A (the hold reads acts made, never acts to come) and mend D (a player who has joined another followed fight and
+    stays there JOIN_S has left his old one). Measured and not built, each with its score at the time: acts to come left out of the reading by
+    acts (step 1: 311 pass, 11 fail); a following from R-350 and R-579 alone on the bare second (the five principles: 313 and 9); a fight of the
+    second most of whose players are in no fight as a new fight (mend B: 317 and 5); a player out when the fight goes on without him (mend C:
+    314 and 8 at the switch; kept as a patch, to come back as moments for him to call). Known and listed, not gating: a single player beyond
+    casting range of everybody in his fight for half a minute is still counted (hdm v One 11:02, Men v Crew 22:34, hold v RACK 13:52).
+
 ### 13. When a split ends and what kills it
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
   the second, not from the record (R-439): a player who went home from it is of the rest when the main team comes to
