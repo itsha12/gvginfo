@@ -26,6 +26,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    RACK; seven of RACK fight hold's five at the stand throughout, none home until 9:24. He marked the row "full
    collapse" Classic correct. (a) not a collapse, a split of two undefended (Fable recommends; the engine called it a
    collapse because five of RACK went home some time in the next five minutes); (b) a full collapse as shown.
+   Fable has since set all 17 plays told this way against positions: in 13 the defending team did not go home for
+   the split. With (a) the went-home clause is taken out (a full collapse told only by the turn or the numbers);
+   with (b) it stays (fa33-read-2.md).
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
