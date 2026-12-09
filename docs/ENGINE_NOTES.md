@@ -2456,6 +2456,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   about 0.78 MB a match as written (0.84 MB with kills ahead so far, checked the same way).
 - Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
   taken up again where it stopped.
+- Round 6, item 3 (branch `r6-killrate`; brief `docs/fable/round6-item1-brief.md`, section 6): two more stored fields on each side of each
+  fight, read by no play, term, label or table, and no win chance anywhere. `strength_gap`: the team's strength gap before the match from its own
+  side, `strength.strength_gap`'s blended gap read as `nodes.py` reads it (each gap from results before the match; read once a match, never
+  refitted here), the same on every second; `strength_gap_not_read` says why where there is none. `monks_dp`: {backline monk: death penalty %}
+  for the side's backline monks in the fight at that second (negative, the part of his morale below nought, as `features._dp_monks`; a boost
+  counts nought, R-966); {} with no backline monk in the fight; a monk who has died before the second with no morale row at or before it is not
+  read and is named in `monks_dp_not_read` (R-460). Monks are stored by name (`moments._r4_name`, read, not changed), since `monks_dp` is not
+  among `moments.R4_AGENT_MAPS`; both fields are in the stretch key, so a stretch ends where either changes.
+- Checked (8 December, development set, 82 matches, Python 3.14, against main f7a4cae6's own run): 0 errors; `compare.py`, 6,935 plays the same,
+  none changed, gone or new; every stored key the same but `kill_terms`, whose seconds are the same but for the two fields; `review.py score`
+  with main's key, 323 Classic rows pass, the score the same line for line. On 256,032 side-seconds: neither field unread anywhere; a monk
+  with some death penalty on 50,891; no backline monk in the fight on 40,157. The record 0.91 MB a match as written (0.84 before).
+- The monk ratio table made again from this record (a scratch script outside the repository, the co-ordinator's notes `r6-killrate/`): by
+  kills ahead, by the strength gap alone, by their monks' death penalty alone, and the two together, each cut cell with its seconds and
+  matches so thin cells are seen. Its cuts are the table's, not the engine's; on the development set it is no finding.
 
 ### 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`, branch `r5-decisions`)
 - What it is. A stored record only (`moments.R5_RECORDS["decisions"]`, stored as `decisions` beside `kill_terms`); no play, job, call or result reads it
