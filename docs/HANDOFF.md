@@ -32,11 +32,14 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   no Train batch until the price fit (R-1055). Rulings R-1096 to R-1110 filed (8 December night).
 - His round 6 tables: side-session-notes/local_6bcc234e-.../round6-tables.md (monk ratio table with Fable 29's marks,
   H2/H12, seven on seven against eight on eight inside one match); the 7 on 8 rates are item 3b, not built.
-- Round 7 = the main-team rebuild (`docs/fable/fa29-read-3.md` b, as amended by reads 4 to 7), Fable builder
-  local_864b2982: branch r6-rebuild c96d54eb (Step 2 built: the second read by his rule R-1110 under `_followed`,
-  `fights_now` stored; switch on 319/3, selfcheck 0); traces T1 to T4 with Fable Analysis 29 (read 8 coming). Step 1
-  and read 6's five principles withdrawn (reads 6, 7). Steps 4 to 8 follow (main team, split end by the direct merge,
-  the answer by R-1093, numbers in every fight, figures made again), then one trial and his marking.
+- Round 7 = the main-team rebuild (`docs/fable/fa29-read-3.md` b, amended by reads 4 to 12), Fable builder
+  local_864b2982 on r6-rebuild 3ab681cc: his rule for the second (R-1110) under `_followed`, `fights_now` stored,
+  mends A and D; 321/1 at the switch on the key before e16f64e7, 322/0 expected now; the fights switch goes on there
+  at 322/0 (read 12 b). Not built: Step 1, read 6's principles, mends B and C (C kept as a patch; its shape goes to him
+  as moments after the main team). Left, in order (read 12 b): Step 4 the main team (GVG_MAIN_BUILD, off), Step 5,
+  Step 6 the answer, Step 7, the `_numbers` trace and the two piles of losses, Step 8 the figures again (kill table
+  rows renamed, both ways), the documents; then one trial and his marking. At round 7's merge the co-ordinator makes
+  the key's live_at checks live and retires the retires_at ones on main.
 - Sessions: co-ordinator bk4-coord (local_132540b2); Fable Analysis 29 (local_0522d159, reads fa29-read-*.md, filed
   under docs/fable/ through read 5); Fable builder local_864b2982; Opus spares local_f7c95aca (did round 6's close),
   local_af39f033 (did item 2b and R-1110); Fable spare bk3-fa-2 local_e020b784. Notes folder:
