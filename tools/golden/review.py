@@ -55,7 +55,11 @@ mark as things the plays must hold or must not hold, which he corrects. A check 
 a window in seconds of match time (`at` = the play overlaps it, `start` = the play begins inside it, `end` = it ends inside it), and `want` gives the
 fields they must carry (`who~` = these roles among who, `who#` = how many, `scenario~` = these words in the scenario, `tests` = a test of the play by its words and whether it held; a
 list of values = any of them; a dotted name such as `clock.their_waited_back` reads inside a field). `has` passes when one play fits, `none` when no play fits. A check marked `open` is a
-fault known and not yet fixed: it is reported apart and does not fail the row. Engine faults go here as checks, never
+fault known and not yet fixed: it is reported apart and does not fail the row. A row's `fight_checks` hold his calls of a second (R-1110, R-1111): one with
+`fights_now` is read against the stored fights of that second (`flag_cost[rid]["fights_now"]`, written with the fights switch on): `{"at": second, "own_fight":
+{team: [roles]}, "apart_from": "the rest"}` passes when a fight of that second holds exactly those players and another fight stands beside it; `{"at": second,
+"one_fight_with": {team: [roles] or "six players"}}` when that second has one fight only, holding exactly those players (or that many of the team). It fails the row
+as a check does, unless marked `open`; in a run with no `fights_now` (the switch off) it is not read, and said so. The other `fight_checks` are notes. Engine faults go here as checks, never
 into RULINGS.md (R-452). An accuracy figure by kind of play comes from the rows of a whole-game review (R-454), where
 every call of a game is marked, not from rows picked to cover rare plays."""
 import collections, json, os, sys
@@ -114,6 +118,24 @@ def binding(r):
     return r.get("grade") == "classic"
 
 
+_NUM = {w: i for i, w in enumerate("no one two three four five six seven eight".split())}
+
+def fight_now_check(fn, c):
+    """One `fights_now` check of a row's `fight_checks` against a match's stored fights of the second (the docstring above)."""
+    q = c["fights_now"]; at = q["at"]
+    role = lambda x: x.replace(" (WoC)", "")
+    now = [{tm: {role(x) for x in who} for tm, who in f["who"].items()} for f in fn if f["t0"] <= at <= f["t1"]]
+    def fits(f, want):
+        for tm, v in want.items():
+            if isinstance(v, str):
+                if len(f.get(tm, ())) != _NUM.get(v.split()[0], -1): return False
+            elif f.get(tm, set()) != {role(x) for x in v}: return False
+        return True
+    if "own_fight" in q: return any(fits(f, q["own_fight"]) for f in now) and (len(now) > 1 or not q.get("apart_from"))
+    if "one_fight_with" in q: return len(now) == 1 and fits(now[0], q["one_fight_with"])
+    return True
+
+
 def score(path, key=KEY):
     K = json.load(open(key)); D = plays_store.load(path)   # through the store beside the file, else a plain load (tools/golden/plays_store.py)
     by = collections.defaultdict(list)
@@ -127,6 +149,14 @@ def score(path, key=KEY):
         X = D.get("flag_cost", {}).get(r["rid"])
         bad = [c for c in firm if not check(by[r["rid"]], c, X)]
         still = [c for c in opn if not check(by[r["rid"]], c, X)]
+        fnc = [c for c in r.get("fight_checks") or [] if "fights_now" in c]      # his calls of a second (R-1110, R-1111), read against the stored fights of the second
+        if fnc and (X is None or "fights_now" not in X): res["fights_now checks not read (no fights_now in this run: the fights switch is off)"] += len(fnc)
+        elif fnc:
+            fn = X["fights_now"]
+            bad += [c for c in fnc if not c.get("open") and not fight_now_check(fn, c)]
+            for c in fnc:
+                if c.get("open"): opn.append(c); still += [] if fight_now_check(fn, c) else [c]
+                elif fight_now_check(fn, c): print(f"holds, of the second: {r['id']} ({r['type']}): {c.get('why', '')}")
         opened[r.get("set")][0] += len(opn) - len(still); opened[r.get("set")][1] += len(opn)
         ok = not bad
         what = "classic" if binding(r) else (r.get("grade") or "history")

@@ -504,6 +504,15 @@ index pointing here. Read the section for a reading before changing it, and keep
     them carries its label (situation 6, 5:19: one fight 6,000 across to 5:26); two followed fights within casting range of each other for
     12 s or more (62 episodes).
 
+    Mend A (c9041439): the hold of rule 3 in `_followed` (`holds`, `acts_at`) reads acts made, up to the second, never acts to come; 319 and 3
+    still, switch off unchanged. It does not free the five at Dz v Team 6:23 to 6:29 (Team's Warrior is out of their fight for eleven seconds,
+    one short of leaving, and the fight lives on him): seven seconds, a fact of the second, read from `fights_now` and not mended (R-1111). The
+    line from here (Fable Analysis 29's read 9): `_followed` is changed again only for a fault of 12 s or more that moves what a report tells.
+    Measured and not built: a fight of the second most of whose players are in no fight as a new fight (mend B: 317 pass, 5 fail; where the
+    free players are all of one team it leaves them in no fight, Dz v Team 6:18).
+    `tools/golden/review.py` reads `fights_now` for a row's `fight_checks` (his calls of a second: f1-3d0f-9 at 1:20, f1-15a2-16 at 6:28; both
+    hold); with the switch off they are not read and the score says so.
+
 ### 13. When a split ends and what kills it
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
   the second, not from the record (R-439): a player who went home from it is of the rest when the main team comes to
