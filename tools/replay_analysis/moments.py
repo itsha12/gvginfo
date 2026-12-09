@@ -1206,7 +1206,7 @@ class Moments:
             if cur is None or cur not in gids:
                 c = collections.Counter(TGm[u][a] for a in was if a in TGm[u])
                 cur = c.most_common(1)[0][0] if c else J[i]
-            elif J[i] is not None and J[i] != cur and i + need < len(J) and all(x == J[i] for x in J[i:i + need + 1]): cur = J[i]
+            elif J[i] is not None and J[i] != cur and i + need < len(J) and all(x is not None and x != cur for x in J[i:i + need + 1]): cur = J[i]      # another group named for JOIN_S (its label may change as it takes players in)
             was = [a for a, l in TGm[u].items() if l == cur] if cur is not None else []
             out[u] = cur
         K[tm] = out
