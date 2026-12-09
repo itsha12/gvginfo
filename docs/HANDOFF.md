@@ -66,7 +66,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
-- Sessions (9 Dec, evening): live co-ordinator bk5-coord (local_a48aa5cd); Fable open: Analysis 36 (local_4e30ee92) and builder 5 (local_55b5c098, laying in g2, rebuild-step6f.md); Fable Analysis 33 to 35, builder 4 and every Fable spare archived (fa35-handover.md in the notes folder for the next). Earlier: co-ordinator handed over from bk4-coord to local_557ccc2b, then (9 Dec afternoon) to bk5-coord local_a48aa5cd
+- Sessions (9 Dec, evening): live co-ordinator bk5-coord (local_a48aa5cd); Fable open: Analysis 36 (local_4e30ee92) only; g2 laid in on r6-rebuild 5fa66e27 by builder 5 (rebuild-step6f.md; switch off byte for byte, on 322/0); Fable Analysis 33 to 35, builders 4 and 5 and every Fable spare archived (fa35-handover.md in the notes folder for the next). Earlier: co-ordinator handed over from bk4-coord to local_557ccc2b, then (9 Dec afternoon) to bk5-coord local_a48aa5cd
   (notes coord-handover-2.md); Fable Analysis 30
   (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md, then 31 (local_c35560c2), then 32 (local_a3f372a7,
   from fa31-handover.md), then 33 (local_61e853ed, from fa32-handover.md; read 1: 6a to build, 6b held on a false collapse, mends for the
@@ -90,7 +90,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 1. Fable Analysis 30's read 1 (Step 4's 293/29), then the builder's next step; hand sessions over after about 8 to 10
    reads or hand-ins.
 2. Set 3's marks read by a Fable Analysis once he has marked.
-3. Fable reads 6 to 13 are filed under docs/fable/; WRONG-TURNS to 54.
+3. Fable reads filed under docs/fable/ through fa36-read-3; WRONG-TURNS to 69.
+4. Opus, no Fable: ENGINE_NOTES 21's T7 entry on r6-rebuild describes the reader before 92f9c7b8; brought up to date by the T7 session (local_f99b5476) or an Opus spare. BcS v hook 9d84b1e6 20:40: the engine's record has all eight of BcS alive, fa35-read-3 said three dead; open (rebuild-step6f.md).
+5. Fable used up to 98% of the week on 9 Dec (resets Friday 11 Dec, 10:00 UTC): no Fable until then; the proposed workflow changes (Opus builds and traces, Fable once per batch) wait on his yes.
 
 ## Cautions
 - Review key: f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file` would bring
