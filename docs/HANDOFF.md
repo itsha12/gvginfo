@@ -55,7 +55,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   (GVG_MAIN_BUILD, off; 322/0 on); Step 5 closed with the hold alone (fa31-read-3.md: 5a' passed 322/0 but told
   false plays; 5a moves into Step 6). GVG_MAIN_BUILD off until his two-part answer, then one measured step on the name
   at that shape (fa31-read-4.md: elsewhere the hold is a gain). r6-rebuild 6349cf58 (ENGINE_NOTES 13, documents).
-  Step 6 (fa32-read-1.md: the split record read by the second, then 5a') being measured by builder 3; Men v hold
+  Step 6 (fa32-read-1.md; shrunk by fa32-read-2.md to the record's own spells, then 5a') being measured by builder 3; Men v hold
   10:40 moved to Step 7. Decided by Claude: builders report size and defenders at his marked split rows beside the
   score; whether the key takes them as checks is left to the checkpoint. Not built: Step 1, read 6's
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
@@ -63,7 +63,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
 - Sessions (9 Dec): co-ordinator handed over from bk4-coord (local_132540b2, to archive) to local_557ccc2b (top level); Fable Analysis 30
   (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md, then 31 (local_c35560c2), then 32 (local_a3f372a7,
-  from fa31-handover.md); builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
+  from fa31-handover.md), then 33 (local_61e853ed, from fa32-handover.md); builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
   rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
   to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
   nine spares each. Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (reads, hand-ins,
