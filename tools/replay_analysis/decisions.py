@@ -92,7 +92,7 @@ def could_run(M, tm, t, flag=None, away=None):
     """R-1014's three tests at second t for team tm (a choice only if all three hold; else "could not run", with why):
       runner  its runner (the player who has carried its flags most so far) is alive; or another player who has carried a flag so far is alive and
               not in the fight (away from the main team, not dead). Before anyone has carried, any player may: passes, said
-      flag    its flag is at home or in a living player's hands
+      flag    its flag is at home (or lies on the ground in its own base: `flagstate.home_for_run`) or in a living player's hands
       time    the run from where that player stands fits before their boost lands, at the usual pace (the team's captured runs so far, his own
               first). Their boost not coming: passes. No pace yet (no captured run so far): not read, said (R-460)
     `flag` (the team's flag record from the stored state) and `away` ({agent: {why}}) may be passed in; otherwise read here.
@@ -118,7 +118,9 @@ def could_run(M, tm, t, flag=None, away=None):
             else: r1 = {"passes": False, "who": runner, "how": "the runner is dead and nobody else who has carried is free"}; why.append("runner dead")
     sd = flag["standing"]
     c = flag.get("carrier")
-    r2 = {"passes": sd == "at home" or (c is not None and alive(c)), "standing": sd}
+    home = flagstate.home_for_run(M, tm, u, sd)              # a flag lying in its own base counts as at home here (Fable Analysis 28; round 6, item 4)
+    r2 = {"passes": home or (c is not None and alive(c)), "standing": sd}
+    if sd == "on the ground" and home: r2["how"] = "lying in its own base: counts as at home"
     if not r2["passes"]: why.append("no flag at home")
     foe = 3 - tm
     bi = _boost_in(M, foe, t)
@@ -156,7 +158,7 @@ def _per_second(S, over):
 def record(M, rid, S, job_stretch=None):
     """The decisions of one match from the stored state `S` (`moments.round4_state`'s stretches, agent numbers) and item 11's seconds
     (`killrate.seconds`). Agents are agent numbers; `moments.round4` names them at storage."""
-    import killrate
+    import killrate, flagstate
     m, st, over = M.m, M.st, int(M.over)
     teams = (1, 2)
     X = _per_second(S, over)
@@ -350,13 +352,19 @@ def record(M, rid, S, job_stretch=None):
                     k = max(teams, key=lambda x: run[x])
                     lk = L if k == tm else (-L if L is not None else None)
                     g = k if lk is not None and lk <= 0 else None
-            return {"lead": L, "parts": Pp, "gaining": g, "boost_in": {x: _boost_in(M, x, t) for x in teams}}
+            R = flagstate.run_at(M, min(max(int(t), 0), over))       # round 6, item 4: the one reading of gaining, the same as `bodies["flags"]` each second
+            return {"lead": L, "parts": Pp, "gaining": R["gaining"], "gaining_parts": g,
+                    "run": {"run_s": {x: R["teams"][x]["run_s"] for x in teams}, "next_s": {x: R["teams"][x]["next_s"] for x in teams},
+                            "diff_s": R["diff_s"], "next_diff_s": R["next_diff_s"], "nearer": R["nearer"]},
+                    "boost_in": {x: _boost_in(M, x, t) for x in teams}}
         return {"start": at(a), "end": at(b),
                 "npcs_taken": [[round(x, 1), k] for x, h, k in npcs if a <= x < b and h == foe],
                 "npcs_lost": [[round(x, 1), k] for x, h, k in npcs if a <= x < b and h == tm],
                 "boosts": [[round(x, 1), "own" if h == tm else "theirs"] for x, h in boosts if a <= x < b],
                 "caps": [[round(x, 1), "own" if h == tm else "theirs"] for x, h in caps if a <= x < b],
-                "gaining_note": "R-1081: the team further along its next run (flag part plus the following runner's) while it is not ahead on the tally"}
+                "gaining_note": ("R-1081 (round 6, item 4): `gaining` is `flagstate.run_at`, the team fewer seconds from its next cap (its carrier's "
+                                 "running seconds; a flag at home or on the ground, the nearest player's walk to it and on) while it is not ahead on the tally; `gaining_parts` the reading before it (flag part plus the "
+                                 "following runner's, while not ahead), kept beside")}
 
     D = []
 
@@ -419,7 +427,7 @@ def record(M, rid, S, job_stretch=None):
     # ---- B. after our cap: one decision a cap, the wait in seconds and what ended it (Fable Analysis 27, digest 3, section 4: no "stay" class cut by a
     # label; readings choose their lengths and show the spread), and the flag on the ground after our cap
     def held(tm, t):
-        """C1b at second t (kept as seconds, never a class): ahead on the tally, eight alive, the flag at home, nobody running, every living player at
+        """C1b at second t (kept as seconds, never a class): ahead on the tally, eight alive, the flag at home (or lying in its own base), nobody running, every living player at
         the main team, R-1014 passes."""
         A = away(t)
         if A is None: return False
@@ -427,9 +435,10 @@ def record(M, rid, S, job_stretch=None):
         if L is None or L <= 0: return False
         if any(a in A for a in st.players[tm]): return False
         f = flag(t, tm)
-        if not f or f["standing"] != "at home": return False
+        if not f or not flagstate.home_for_run(M, tm, t, f["standing"]): return False      # a flag lying in its own base counts as at home (round 6, item 4)
         return could_run(M, tm, t, flag=f, away=A)["passes"] is not False
 
+    CL = {(x["t"], x["tm"]): x for x in flagstate.cap_links(M)}
     for i, (ct, tm) in enumerate(caps):
         nxt_cap = next((c for c, h in caps[i + 1:] if h == tm), over)
         setoffs = [r for r in runs if r["tm"] == tm and not r["brought_up"] and r["cap_before"] is not None and abs(r["cap_before"] - ct) < 0.5]
@@ -442,7 +451,8 @@ def record(M, rid, S, job_stretch=None):
                 "wait_s": round(so["start"] - ct, 1) if so is not None else None, "run_set_off": round(so["start"], 1) if so is not None else None,
                 "set_off_read": so["set_off_read"] if so is not None else None, "lead_at_cap": lead(tm, t_cap),
                 "their_away_at_cap": dict(collections.Counter(v["why"] for a, v in A0.items() if team_of.get(a) == 3 - tm)),
-                "own_away_at_cap": dict(collections.Counter(v["why"] for a, v in A0.items() if team_of.get(a) == tm))}
+                "own_away_at_cap": dict(collections.Counter(v["why"] for a, v in A0.items() if team_of.get(a) == tm)),
+                "chain_at_cap": {k: v for k, v in CL.get((round(ct, 1), tm), {"not_a_link": "not read: the cap is not in flagstate.cap_links"}).items() if k not in ("t", "tm")}}
         if so is not None and so["start"] < ct:
             add("after our cap", tm, ct, ct, so["players"], ended_by="our set-off", held_s=0, held_t0=None, note="a double run: set off before the cap", **base); continue
         end_t, ended = None, None
@@ -619,7 +629,9 @@ def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
         if len(e) > 5 and e[1] == "dm" and e[3] in team_of:
             t = int(e[0] // 10)
             if 0 <= t <= over and not AW[e[3]][t] and isinstance(e[5], (int, float)): dmg[team_of[e[3]]][t] += e[5]
+    import flagstate
     return {"over": over, "tags": {"1": m.tag[1], "2": m.tag[2]}, "team": {nm(a): tm for a, tm in team_of.items()},
+            "flags": flagstate.record(M, over, nm),
             "kind": {nm(a): "backline monk" if monk_kind(m, a) == "backline" else "weapon character" if weapon_character(m, a) else "other" for a in team_of},
             "dead": {nm(a): _runs([not M.AL[a][min(t, M.T)] for t in secs]) for a in team_of},
             "deaths": sorted([round(dt, 1), nm(a)] for a in team_of for dt in deaths[a]),
