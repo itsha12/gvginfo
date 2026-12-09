@@ -346,7 +346,8 @@ index pointing here. Read the section for a reading before changing it, and keep
   two groups, a split of three and a split of two, the answer three from 10:46 (R-560 wants the three who come by the front the main team: the
   judgement names the Ranger alone until 10:56); Men v HC 7:14 to 7:34, Men's Hammer A and Ranger named main and its five apart (not as his
   call has it). On the development set: main stretches 877 (97 under 12 s), split 2,541 (1,747 of one player, 736 under 12 s), answer 1,448,
-  apart 4,069. The main team rebuilt on the followed groups, and a split told from where it is going, wait for a design.
+  apart 4,069. The main team rebuilt on the followed groups, a split told from where it is going, and numbers in every fight a main team
+  stands in (step 4, withdrawn: section 12) wait for one design.
   **The split record beside the names** (read only; `item2-d/split_record_beside_names.txt`): of the 960 split plays that name a defence, the
   names have the same players on the split in 765, no split there in 86 (47 times they call them the main team), more players in 63, fewer in
   46; the same answer in 510 of 874, fewer in 181, more in 152; the names' split starts more than 12 s earlier in 558 (the middle difference
@@ -461,13 +462,12 @@ index pointing here. Read the section for a reading before changing it, and keep
     no fight while his team is in one 34,064 / 38,038 / 38,036 / 39,512; casting or attacking on nobody in reach 53,700 / 59,020 / 58,936 /
     60,476; in no fight, all 221,400 / 233,914 / 233,708 / 238,510; standing within an aggro bubble of a player in a fight and in none 0 / 2,640
     / 2,630 / 4,896 (step 2: a visit under JOIN_S is no join); a player in two fights 0 in all; `jobs.selfcheck` 0 in all.
-  - *Numbers are read in every fight a main team stands in* (round 6, item 2, step 4; R-351; `_numbers`, `_numbers_in`; with the switch only).
-    `_numbers` read the fight holding half of team 1's main team and, only failing that, team 2's. Where the two main teams stand in two
-    different fights the other is read too, as a second run of the same stretches; who is given to which fight (R-519) is read once, on the
-    first. It adds 32 numbers plays on the development set (16 situations, both teams' rows) and takes none away; his Classic rows are the
-    same (314 pass, 8 fail), but `jobs.selfcheck` reads 3 (Book v Crew 18:32, Crew's Dervish and Book's 8 Monk; Men v HC 8:30, HC's Paragon):
-    players counted in the second reading's numbers and on a split, since the second run does not ask R-519's question. hold v Men 4:52 holds.
-    hold v RACK 1:58 no longer has two fights to choose between: since the mend of rule 1 it reads one fight and one play from 0:24 to 6:28.
+  - *Numbers in every fight a main team stands in (round 6, item 2, step 4; R-351): built and withdrawn into the main team's design.* `_numbers`
+    reads the fight holding half of team 1's main team and, only failing that, team 2's, as before. Reading the other fight too, where the two
+    main teams stand in two different fights, by a second run of the same stretches added 32 numbers plays on the development set and broke no
+    Classic row, but `jobs.selfcheck` read 3 (Book v Crew 18:32, Crew's Dervish and Book's 8 Monk; Men v HC 8:30, HC's Paragon): the second run
+    did not ask which fight a player is given to (R-519), so a player was counted in two fights at once (R-488), which is a stop. Taken out
+    (`_numbers_in` stays as the body of `_numbers`); with it out the self-check reads 0 again.
   - *A fight that ends by its teams drawing apart has ended* (step B, decided by Fable Analysis 28: no rule bridges the gap, R-464). After the
     steps 518 followed fights end so, 488 of them with their players in a fight with each other again later (the middle gap 41 s).
   - *His marked rows with the switch on* (`review.py score`, main's key at 806e64f5, where f1-45cf-32's check is written again and the withdrawn
