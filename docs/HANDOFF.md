@@ -92,7 +92,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 2. Set 3's marks read by a Fable Analysis once he has marked.
 3. Fable reads filed under docs/fable/ through fa36-read-3; WRONG-TURNS to 69.
 4. Opus, no Fable: ENGINE_NOTES 21's T7 entry on r6-rebuild describes the reader before 92f9c7b8; brought up to date by the T7 session (local_f99b5476) or an Opus spare. BcS v hook 9d84b1e6 20:40: the engine's record has all eight of BcS alive, fa35-read-3 said three dead; open (rebuild-step6f.md).
-5. Fable used up to 98% of the week on 9 Dec (resets Friday 11 Dec, 10:00 UTC): no Fable until then; the proposed workflow changes (Opus builds and traces, Fable once per batch) wait on his yes.
+5. Fable used up to 98% of the week on 9 Dec (resets Friday 11 Dec, 10:00 UTC): no Fable until then; WORKFLOW "Holding these rules" added (his yes); first Fable question Friday: R-1028, does Fable read Opus-produced output and run only small checks (his "let's ask Fable on Friday").
 
 ## Cautions
 - Review key: f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file` would bring

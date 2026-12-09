@@ -48,6 +48,16 @@ that keeps failing Fable's review goes back to a Fable builder.
   the results files together, and Fable gives one digest; (3) the coordinator sends Fable no status notes (sessions
   started, runs, commits filed): only his words, a finished batch, or a question Fable must answer; (4) Fable
   replies to the coordinator with its digest or answer alone, no status block. Every builder brief says so.
+- **Holding these rules (his yes, 9 December, after round 7 used a week's Fable in a day).** All four below were
+  standing rules and were broken through handover notes. (1) WORKFLOW wins over any handover note: at every start
+  the coordinator checks the note's loop against this file. (2) A Fable builder is started for one named step
+  only, its step and reason written in HANDOFF; the next step goes back to an Opus builder unless Fable Analysis
+  flags it again (round 7's whole rebuild ran on four Fable builders from one "for a Fable builder"). (3) Fable is
+  woken once per batch of steps, never per hand-in (the loop "hand-in, read, brief" ran per step). (4) Sessions
+  are handed over by size, not only by count: the coordinator reads each Fable session's size with each batch
+  (`get_usage`) and hands it over before about 200k tokens. The plan's usage meter is read with each batch and
+  given in the **Running** line. Open, for Fable on Friday 11 December: whether R-1028's "reads the real output
+  itself" means Fable reads output an Opus session produced and runs only small read-only checks of its own.
 - **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
   asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
 - **Hypotheses (R-1039).** One Opus builder leads: it drafts and runs each test of his hypotheses (R-1038) from the
