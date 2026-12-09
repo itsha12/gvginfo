@@ -420,6 +420,7 @@ index pointing here. Read the section for a reading before changing it, and keep
     seconds: Crew v hook 07b6b99a 7:41 to 7:56 two fights all through; hdm v Men 5:53 the Ranger against the 8 Monk at hdm's pit; hdm v Men 4:10 and
     4:15 two fights. On Isle of Jade and Nomad's Isle a group's straight width means nothing (the teleporters; `_reach`, R-575).
   - *Round 6, item 1, the three steps after the mends (Fable Analysis 28's reading of the hand-in; no new constant; all with the switch).*
+    (Step 1 below, 4b, and the one-team reading were taken out in step 2 of the main-team rebuild: see the last entry of this section.)
     Step 1, one fight while the monks reach (`_acts_raw`, 4b; R-1093, R-1094): two raw fights are one when, for each team, a monk of that team in one
     stands within CAST_R of a player of his team in the other; a monk is a backline monk or a healing or protection Ritualist (`_healers`:
     `common.monk_kind`, `killrate.rit_kind` "heal"); a team with no monk alive in either joins nothing by it. `_followed` reads these fights, so rule 2's
@@ -477,6 +478,31 @@ index pointing here. Read the section for a reading before changing it, and keep
     cope 1:30, Dz v Team 6:28, hold v RACK 0:16 with its 5 v 1 at 1:58, Men v RACK 16:50); starts and ends moved by seconds (Men v Crew 24:34 now
     from kills at 24:02, the death at 24:00; hold v Men 5:42 at 5:50; Dz v Team 4:04 ending 4:34); and hold v RACK 16:18, where no play starts
     (RACK's play is cut at 17:30). They are reported, not fixed (R-465).
+
+  - **The fights of a second by his rule (the main-team rebuild, step 2; R-1110; `Moments._acts_raw`, `Moments.fights_now`; with the switch).**
+    `_acts_raw` no longer reads a second from who has hit whom: every living player is linked to every living player of either team within casting
+    range of him (CAST_R, by `_reach`), the links are followed player to player, a linked set holding both teams is a fight and a linked set of one
+    team is a group in no fight. No act joins anybody, made or to come. Steps 1 to 4b above (the cores of acts, the aggro bubble, the heal, the
+    monks' reach) and `GVG_FIGHT_ONE_TEAM` are taken out: his rule does their work. `_followed` is unchanged and reads these. What it was for:
+    the reading by acts counted a player in a fight on an act up to FIGHT_HOLD_S ahead at up to FIGHT_ACT and chained his team mates in by a
+    team mate's aggro bubble (Dz v Team 6:27: five of Dz in the stand fight 2,200 to 2,500 from anybody), and cut one fight in two where two
+    knots of players hit different enemies (Dz v Team 6:17). Measured before it was built (hand-ins `rebuild-step0.md` to `rebuild-step2c.md` in
+    the co-ordinator's notes folder): the bare second gives his three calls of 8 December to the player (HC v cope 1:20, the Hammer's fight
+    apart, 1:17 to 1:27; Dz v Team 6:28, Team's six on Dz's Mesmer, Monk 2 and Monk 3 with the five in no fight; Men v RACK 15:10, 4 v 2 and
+    3 v 5) and is over 4,000 across in 2,312 s of the development set (today's 9,946; the old chain 14,158).
+    A new stored fact, **`fights_now`** (with the switch only, beside `group_names`; no play reads it): one row a stretch of seconds in which a
+    fight of the second holds the same players, {"t0", "t1", "who": {team: [roles]}}. His calls of a moment are calls of this reading, and the
+    faults of the following are traced against it.
+    Checks (development set): switch off, the plays file is the same as r6-fights 83c34bf5's byte for byte; switch on, **319 Classic pass, 3
+    fail** (f1-5168-31, f1-45cf-34, f1-d492-27; before: 314 and 8), no row that passed fails, `jobs.selfcheck` 0, `compare.py` against 83c34bf5
+    switch on: 1,777 plays the same, 4,725 changed, 524 gone, 487 new.
+    Tried in measurement and not built: leaving out only the acts to come (step 1: 311 pass, 11 fail; nearly every fight then begins 6 s later,
+    at its first hit); a following rebuilt from R-350 and R-579 alone on the bare second (step 2c: 313 pass, 9 fail; it lets go 113,000 to
+    160,000 player-seconds the following holds at 1,250 to 2,600); a hit landed at range as a link (fights 7,000 across again, 436 s against
+    58). Known faults of `_followed` on this reading, traced and not mended (`rebuild-step2.md`): a fight kept alive on an enemy who has gone
+    to another fight for under JOIN_S (Dz v Team 6:19 to 6:29); the players of a new fight of the second joining an old fight because one of
+    them carries its label (situation 6, 5:19: one fight 6,000 across to 5:26); two followed fights within casting range of each other for
+    12 s or more (62 episodes).
 
 ### 13. When a split ends and what kills it
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
