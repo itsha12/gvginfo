@@ -64,7 +64,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 - Sessions (9 Dec): co-ordinator handed over from bk4-coord (local_132540b2, to archive) to local_557ccc2b (top level); Fable Analysis 30
   (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md, then 31 (local_c35560c2), then 32 (local_a3f372a7,
   from fa31-handover.md), then 33 (local_61e853ed, from fa32-handover.md; read 1: 6a to build, 6b held on a false collapse, mends for the
-  chase and the flagger push measured next); builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
+  chase and the flagger push measured next; 6a built c77c8935); Fable Analysis 34 (local_e56cfad9) on Step 7
+  (fa34-read-1.md: 7a, the second main-team fight by R-519, specified; Men v hold 10:40 traced, no mend); builder 4
+  local_1c44d8f8 (from rebuild-handover-3.md); four spare Fable Analysis sessions A-D; builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
   rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
   to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
   nine spares each. Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (reads, hand-ins,
