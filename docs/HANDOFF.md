@@ -9,7 +9,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10).
-2. **His round 6 tables** (`docs/opus/round6-tables.md`, sent 9 December): to read; any row he would mark.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
@@ -29,16 +28,17 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
   e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of
   record batch 18; no Train batch until the price fit (R-1055). Standing authority renewed for round 7 (9 Dec).
-- His round 6 tables: `docs/opus/round6-tables.md`; Fable's note for him `docs/fable/fa29-tables-for-him.md` (rows
+- His round 6 tables, parked by him (9 Dec: he reads them and Fable's note again after round 7): `docs/opus/round6-tables.md`; Fable's note for him `docs/fable/fa29-tables-for-him.md` (rows
   are one side's position, any numbers: renamed at Step 8, true mirror rows first).
 - Round 7 = the main-team rebuild, on r6-rebuild 9d18a73b: the fights by his rule (R-1110) under `_followed`, mends A
   and D, `fights_now` stored; GVG_FIGHT_BUILD on by default there (322/0 at the switch, scored with a scratch key copy
   with live_at made live and retires_at retired); review.py reads `fights_now` checks. Step 4 (the main team,
-  GVG_MAIN_BUILD, off) stopped twice: 295/27, then 293/29 (rebuild-step4b.md). Not built: Step 1, read 6's
+  GVG_MAIN_BUILD, off) stopped twice: 295/27, then 293/29 (rebuild-step4b.md); Fable Analysis 30's read 1
+  (docs/fable/fa30-read-1.md) withdraws the design's steps 1 and 2; builder 2 measures 4c alone on today's main_team. Not built: Step 1, read 6's
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
-- Sessions (9 Dec): co-ordinator handed over from bk4-coord (local_132540b2) to a fresh one; Fable Analysis 30
+- Sessions (9 Dec): co-ordinator handed over from bk4-coord (local_132540b2, to archive) to local_557ccc2b (top level); Fable Analysis 30
   (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md; Fable builder 2 (local_efc02837) from
   rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
   to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
