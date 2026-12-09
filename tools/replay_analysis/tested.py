@@ -796,8 +796,9 @@ def _exceptions(M, A, c):
     full = [st.morale(a, c) for a in st.players[F] if M.AL[a][u]]
     inz = lambda a: st.alive(a, u) and M.zone(a, u) in moments.THEIRS
     sp = [x for x in M.attempts() if x["tm"] == F and x["kind"] == "split" and x.get("solo") != "other" and x["t0"] <= u <= x["t1"]]
+    on_ = lambda x, a: next((not q.get("spans") or u < q["spans"][0][0] or any(s_ <= u <= e_ for s_, e_ in q["spans"]) for b, q in zip(x["ids"], x["members"]) if b == a), True)      # inside one of his own spells where the record keeps them (step 6a)
     ex = {"their_morale_full": bool(full) and all(v >= FULL_MORALE for v in full), "held_in_base": _held_in_base(M, A, c),
-          "split_in_base": any(sum(1 for a in x["ids"] if inz(a)) >= 2 for x in sp)}
+          "split_in_base": any(sum(1 for a in x["ids"] if inz(a) and on_(x, a)) >= 2 for x in sp)}
     return ex, sp, inz
 
 

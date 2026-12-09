@@ -635,6 +635,36 @@ index pointing here. Read the section for a reading before changing it, and keep
     ground 1; ohno v Book 16:16, Book's Mesmer walks past a front door inside ohno's base and the count of five "round the back" is four); "his
     guide of the base: the larger part away" is taken back at the next reading 7 times of 38, each time by the front-lane line. Both wait on his
     answer on Apes v cope from 6:28 (five out by the back, three held at home by four: the main team, or a split).
+- **A split record read by each member's own spells (the main-team rebuild, step 6a; R-439; with `common.MAIN_BUILD`, off; Fable Analysis 32's reads 1
+  and 2, Fable Analysis 33's read 1; hand-ins `rebuild-step6a.md`, `rebuild-step6b.md`, `rebuild-step6c.md`).** His sentence: "who is on a split is who
+  is there at that moment, not everyone the split ever had". With the switch, `_attempt` keeps on the record each member's own spells (`spans`), each
+  defender's and each went-home player's spells on the answer (`spells`), each went-home player's own first second at home (`went_back_at`) and when
+  each NPC it took died (`npc_at`); nothing in how a record is made changes, and with the switch off the record and every play are as before, byte for
+  byte. Read through `jobs._spans` (his spells; without them his first second to his last) and `jobs._on_rec` (inside one of them). What reads them:
+  `split_plays`' `raw` (he is on it inside one of his spells, widened by SPLIT_GAP_S, and past his last one for as long as the following keeps him);
+  `_K.died_main` (a death on a split, or defending one, is inside a spell); the second runner of a double run in `_flag_rows`; the split's stored
+  `lord_damage`, and `own_split` on the bare spells (unchanged on every play of the development set; asked through the widened helper it turned 393
+  plays from no to yes); and the stored facts `flagstate._splits`, `statemoments` (`cover`), `situation` (each spell an interval, an earlier spell's end
+  filed "left"), `decisions` (`theirs`), `facts` (the stretches a split is out), `facts3` (members counted inside a spell) and `tested`
+  (`split_in_base`). Development set at the switch, with the hold: **322 Classic pass, 0 fail**, self-check 0; against the hold's plays 4 gone and 4 new
+  by `compare.py` (5 and 4 plays), 66 changed, in two games: push v True 11:46 (True's Hammer, off that split since 11:36 and at his own front door, no
+  longer "joins True's split"; the fight he is in is told as push down 1 v 5) and hold v Dz 15:22 to 15:44 (a 22 s play of three against four on the
+  half-way line goes, hold's 8 Monk between two spells; not called either way).
+  - *Measured in the first 6a and withdrawn, not to be built again as worded there* (`rebuild-step6a.md`: 320 pass, 2 fail, self-check 1, 320 plays
+    gone and 275 new). "The rest of his team by the second" dropped what the code's own comment states, that a player still to come to a split is
+    coming with it (HC v cope 2:08, f1-3d0f-15; alone it moved 275 and 259 lines). The chase read by its own stretch from R-1092's words, without today's
+    two conditions (in the field, no NPC taken), read Men's AoB Derv at hold's front door, killing three NPCs while the split he had answered was still
+    at his own back door, as chasing for two and a half minutes (Men v hold 4:08, f1-572c-20; 62 chases in 82 games, 36 of them no chase by today's
+    test). The rule kept: a list of changes is measured one item at a time before it is one build, and an item no named test needs is left out.
+  - *Uses of a whole record still as they were, known and listed:* the NPCs and footmen a split is credited with (a member near, over his whole window);
+    `moments.undefended`; the leave before a base res; the moment "split grows" (a member's first spell only); `situation`'s interval of a defender
+    (the whole record); `chased`, the went-home clause of a full collapse, `was_defending`, `_push_not_split` and `_split_on_carrier`.
+  - *5a' on it (6b), measured, not built* (`rebuild-step6b.md`): 322 and 0, self-check 0; the records are 5a''s exactly; OG v cope 2:58 holds (no
+    collapse; the Hammer and the 8 Monk leave at 2:24 and join again at 4:32; one play 0:32 to 22:56) and the guards hold. Not yet right there: NwAy v
+    hook 3:04 (the chase told as a split: `chased` asks the whole record, which now holds a footman killed at 4:19), OG v cope's five pushes on cope's
+    flagger untold (`_split_on_carrier` asks only that a record open then lists the pushers), and Crew v hdm 6:36, a full collapse told on hdm's lone
+    Ranger that nobody made (the went-home clause: seven of Crew falling back to their own front door before hdm's main team are filed as "went home
+    for it"; Fable Analysis 33's read 1). Each is measured apart before 6b is built.
 
 ### 14. When a split starts
 - When a split starts (R-562, `split_plays` on the branch): when its players are committed, and the enemy can know they

@@ -157,8 +157,10 @@ def _splits(M):
         for x in M.attempts():
             if x["kind"] != "split" or x.get("solo") == "other" or x.get("left_behind"): continue
             for a, mm in zip(x["ids"], x["members"]):
-                ends[(a, mm["to"])] = x.get("end")             # how his span ended: the attempt's own end reason ("main team joined" among them; fault B, stored only)
-                on[a].append((mm["left"] if mm.get("left") is not None else mm["from"], mm["to"]))   # from when he leaves (`left`), not when he arrives (Fable Analysis 26, mend 3)
+                zs = mm.get("spans") or [[mm["from"], mm["to"]]]   # his own spells where the record keeps them (step 6a): the first from his leaving, each earlier one ended by his leaving it
+                for i_, (s_, e_) in enumerate(zs):
+                    ends[(a, e_)] = x.get("end") if i_ == len(zs) - 1 else "left"             # how his span ended: the attempt's own end reason ("main team joined" among them; fault B, stored only)
+                    on[a].append((mm["left"] if i_ == 0 and mm.get("left") is not None else s_, e_))   # from when he leaves (`left`), not when he arrives (Fable Analysis 26, mend 3)
             for b in (x.get("answer") or {}).get("ids") or ():
                 dfd[b].append((x["t_in"], x["t1"]))
         import facts3

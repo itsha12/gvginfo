@@ -511,7 +511,8 @@ def record(M, rid, S, job_stretch=None):
         st0 = min([y["left"] for y, _ in mem if y.get("left") is not None] or [x["t0"]])
         t1 = min(x["t1"], over)
         halves = {"damage": float(sum(1 for a in ids if a not in backline)), "monks": float(sum(1 for a in ids if a in backline))}
-        theirs = any(M.zone(a, t) in THEIRS for a in ids for t in range(int(st0), int(t1) + 1, 2) if M.AL[a][min(t, M.T)])
+        inz = {a: y.get("spans") for y, a in mem if a is not None}      # his own spells where the record keeps them (step 6a): the first read from the leaving
+        theirs = any(M.zone(a, t) in THEIRS for a in ids for t in range(int(st0), int(t1) + 1, 2) if M.AL[a][min(t, M.T)] and (not inz[a] or t < inz[a][0][0] or any(s_ <= t <= e_ for s_, e_ in inz[a])))
         sp.append({"tm": tm, "t0": st0, "t1": t1, "ids": ids, "x": x, "halves": halves, "theirs": theirs, "not_read": [y["role"] for y, a in mem if a is None]})
     for s in sp:
         tm, x = s["tm"], s["x"]

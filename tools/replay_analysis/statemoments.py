@@ -284,7 +284,7 @@ def find(M, state, attempts, pressure, plays):
     cover = collections.defaultdict(list)                  # agent -> [(from, to)] on split records (a main team push record is no push play)
     for x in M.attempts():
         if x["kind"] != "split": continue
-        for a, mm in zip(x["ids"], x["members"]): cover[a].append((mm["from"], mm["to"]))
+        for a, mm in zip(x["ids"], x["members"]): cover[a] += [tuple(z) for z in (mm.get("spans") or [[mm["from"], mm["to"]]])]      # his own spells where the record keeps them (step 6a)
     pushes = [(p["tm"], p["t0"], p["t1"]) for p in plays if p.get("play") in PUSH_PLAYS]
     mpush = [x for x in M.attempts() if x["kind"] == "push"]   # main team push records: they rule nothing out, each moment names the one it falls in
     for tm in st.teams:

@@ -72,10 +72,10 @@ class _K:
         M = self.M
         sp = [x for x in M.attempts() if x["kind"] == "split" and x["tm"] == tm]
         theirs = [x for x in M.attempts() if x["kind"] == "split" and x["tm"] != tm]
-        on_split = lambda x_, td: any(x_ in s["ids"] and q["from"] - 2 <= td <= q["to"] + 8 for s in sp for a_, q in zip(s["ids"], s["members"]) if a_ == x_)
+        on_split = lambda x_, td: any(x_ in s["ids"] and any(s_ - 2 <= td <= e_ + 8 for s_, e_ in _spans(q)) for s in sp for a_, q in zip(s["ids"], s["members"]) if a_ == x_)      # inside one of his spells (step 6a, item 8)
         def defending(x_, td):                             # within reach of an enemy split player who is out on his split just before the death
             u = min(max(int(td) - 1, 0), self.T)
-            return bool(M.P[x_][u]) and any(q["from"] - 2 <= td <= q["to"] + 8 and M.AL[a_][u] and M.P[a_][u] and d(M.P[x_][u], M.P[a_][u]) < FIGHT_LINK
+            return bool(M.P[x_][u]) and any(any(s_ - 2 <= td <= e_ + 8 for s_, e_ in _spans(q)) and M.AL[a_][u] and M.P[a_][u] and d(M.P[x_][u], M.P[a_][u]) < FIGHT_LINK
                                              for s in theirs for a_, q in zip(s["ids"], s["members"]))
         return sum(1 for td, x in self.deaths[tm] if a < td <= b and not on_split(x, td) and not defending(x, td))
 
@@ -158,7 +158,7 @@ def _flag_rows(M):
             if r2 is None or r2["set_off"] is None or M.m.roles[r2["a"]] == f["capper"] or M.not_run(r2) or pin(f["tm"], r2["set_off"]) or pin(f["tm"], r2["pickup"]): continue
             went_at = r2["set_off"]
         # ... a second player who goes back to run the next flag (his account of hdm v hook 5:52 to 7:24: hook's Mesmer "already on the way"); a player who is home because he came back from a split is not one (R-472)
-        if r2 is not None and not any(x["tm"] == f["tm"] and a_ == r2["a"] and qm["from"] <= went_at and qm["to"] >= went_at - SPLIT_GAP_S for x in splits for a_, qm in zip(x["ids"], x["members"])):
+        if r2 is not None and not any(x["tm"] == f["tm"] and a_ == r2["a"] and any(s_ <= went_at and e_ >= went_at - SPLIT_GAP_S for s_, e_ in _spans(qm)) for x in splits for a_, qm in zip(x["ids"], x["members"])):
             # ... and at the opening, where the first flag is one decision from the gates to its cap (R-479), a second player who turns back for the next flag before that
             # cap makes it a double run (his mark, Men v RACK 0:00, Classic: "Men double ran with warrior waiting back": Hammer A turns back at 0:04 and waits at the spawn from 0:12, the first flag capped at 0:30)
             if went_at <= int(f["start"]) + SPLIT_STEP or (f["pregame"] and went_at <= int(f["end"]) + SPLIT_STEP): second.add((f["tm"], int(f["start"])))
@@ -609,6 +609,22 @@ def flag_plays(M, K, pinned_at):
     return out
 
 
+# ---- a split record read by the second (the main-team rebuild, step 6a; R-439: "who is on a split is who is there at that moment, not everyone the split ever had")
+def _by_second():
+    import common
+    return common.MAIN_BUILD
+
+
+def _spans(q):
+    """A member's own spells on his split record. The record keeps them with `common.MAIN_BUILD`; without, his first second to his last, as before."""
+    return q.get("spans") or [[q["from"], q["to"]]]
+
+
+def _on_rec(x, a, u, pad=SPLIT_GAP_S):
+    """He is on record x at second u: inside one of his own spells, widened by `pad` either side (step 6a; the spells are joined across SPLIT_GAP_S already)."""
+    return any(b == a and any(s - pad <= u <= e + pad for s, e in _spans(q)) for b, q in zip(x["ids"], x["members"]))
+
+
 # ---- pushing the flagger (R-427), and the flagger's side (gap 8)
 def _push_not_split(M, x, p):
     """Whether a split attempt x is the push p on a flagger and no split (his marks, Men v RACK 0:36 and 1:32, HC v Team 4:24,
@@ -708,6 +724,9 @@ def split_plays(M, K):
         own_d = st.side.get(foe)
         frm = {a: int(q["from"]) for a, q in zip(x["ids"], x["members"])}
         to = {a: int(q["to"]) for a, q in zip(x["ids"], x["members"])}
+        spans_ = {a: _spans(q) for a, q in zip(x["ids"], x["members"])}
+        # step 6a, item 1 (R-439): he is on it inside one of his own spells (widened by SPLIT_GAP_S), and past his last one for as long as the following below keeps him
+        inspan = lambda a, u: u > to[a] or any(s_ - SPLIT_GAP_S <= u <= e_ + SPLIT_GAP_S for s_, e_ in spans_[a])
         on_ground = lambda a, u: M.AL[a][u] and (M._deep(a, u - u % S_) is not None or M.held_out(tm, a, u - u % S_))      # on the enemy's ground, or out of his own base while it is held in (R-506)
         held = lambda a, u: any(on_ground(a, v) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1, S_))      # on the enemy's ground a few seconds either side
         # on the split: on the enemy's ground, or standing with a player of the split who is, or was a few seconds either side: its back line (a monk or a mesmer a
@@ -785,7 +804,7 @@ def split_plays(M, K):
                 if run_ * S_ >= JOIN_S: passed = min(passed, us_[i_ - run_ + 1]); break
             wait = (g0, passed, there_)
         waiting = lambda u: wait is not None and wait[0] <= u < wait[1] and len([a for a in wait[2](u) if a in dturn]) * 2 >= max(len(wait[2](u)), 1)
-        raw = lambda a, u: frm[a] <= u <= ext[a] and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates, u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
+        raw = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates, u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
         def stays(flags, extra=(), to_end=False):         # a player counts once he has been there JOIN_S (R-350: less is support, or passing by), one missed reading allowed; a death in it counts at once; and, for a defender, being there when the game ends (R-459, Book v One 19:28)
             keep, i = [False] * len(flags), 0
             while i < len(flags):
@@ -1038,9 +1057,9 @@ def split_plays(M, K):
                     "tm": tm,      # (`runner_out`, a flag run of each team under way when it is told, is added in `plays`: the flag rows must not be asked for here. This reading is
                     # entered while `run_starts` is still being built (the part-carries are read from the split's candidates), and `_flag_rows` would keep the half-built runs:
                     # tried 2026-11-21, 30 flag plays of the development set moved)
-                    "own_split": any(y is not x and y["tm"] == foe and y["t_in"] <= told0 <= y["t1"] for y in A),
+                    "own_split": any(y is not x and y["tm"] == foe and (any(_on_rec(y, a, told0, 0) for a in y["ids"]) if _by_second() else y["t_in"] <= told0 <= y["t1"]) for y in A),      # step 6a: a player of it inside one of his own spells at that second (the bare spells)
                     # ... and the damage its players did to the Guild Lord while it was out (his word: a split that clears the pit later in the game does more of it), by the second
-                    "lord_damage": [[int(u) - told0, round(v)] for u, a, v in M.lord_record().hits(foe) if a in frm and frm[a] <= u <= ext[a] + 4 and v],      # gvg.report's own (R-632)
+                    "lord_damage": [[int(u) - told0, round(v)] for u, a, v in M.lord_record().hits(foe) if a in frm and frm[a] <= u <= ext[a] + 4 and (u > to[a] or any(s_ <= u <= e_ + 4 for s_, e_ in spans_[a])) and v],      # gvg.report's own (R-632)
                     "split_deaths": [int(td) - told0 for td, _ in dA], "defender_deaths": [int(td) - told0 for td, _ in dD], "npcs": [[int(td) - told0, kind, bool(pit)] for td, kind, pit in sorted(npc_ev)]}
             def _at_told(k_, u=min(told0, T)):
                 o = {"state": M._state(k_, u), "after": M.consequence(k_, u, FLAG_AFTER_S), "followed": _followed(M, k_, u)}
