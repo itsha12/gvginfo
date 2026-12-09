@@ -45,8 +45,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   branches, nothing switched, no play moved:
   - r6-fights f99d718b (items 1 and 2, behind GVG_FIGHT_BUILD, off; off equals main in plays and records): the fights
     by who fights whom (switch on: 314 pass, 8 fail: the knot question and a short list of starts); the groups by
-    R-1094 and their names (stored, not ready, R-496); numbers in every fight a main team stands in (step 4: selfcheck
-    reads 3, Fable Analysis 28 to say if the condition comes out). Done for this round.
+    R-1094 and their names (stored, not ready, R-496); numbers in every fight (step 4) withdrawn into the main-team design. Done for this round.
   - r6-flags d0b1bb42 (item 4, ready to join), r6-killrate 7dae97a0 (item 3, ready; checkpoint table script
     `krtable7.py` in the old co-ordinator's notes folder r6-killrate/, his rows in denning.md).
   - r6-split-space (item 2b's storing, Opus bk4-ob-2 local_af39f033, building from r6-fights).
@@ -58,8 +57,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   claude/opus-unpriced-1338c1, the data branches.
 
 ## Next
-1. Fable Analysis 28's last turn: the selfcheck answer, step 5's count into the main-team design's section 3 (re-file
-   it on main), fa28-handover.md. Then wake the next Fable Analysis with the handover and Denning's answers as they come.
+1. Fable Analysis 28 handed over (`docs/fable/fa28-handover.md`; its last read `fa28-read-5.md`: step 4 withdrawn
+   into the design, selfcheck 3 a stop). The r6-fights builder is taking step 4 out (back to 314/8, selfcheck 0), then
+   is archived. Wake the next Fable Analysis with fa28-handover.md, and Denning's answers as they come. Owed to him
+   after his knot answer: the short list of rows differing only in a start, and hold's Water Ele at hold v RACK 10:04.
 2. Item 2b's storing hand-in, read by the Fable Analysis.
 3. Round 6's close, if he answers main-team Q2 (a): join r6-fights, r6-flags, r6-killrate, r6-split-space on one round
    branch; one trial (switch off, so no play moves; the numpy pin judged there: kept only if the reports match exactly
