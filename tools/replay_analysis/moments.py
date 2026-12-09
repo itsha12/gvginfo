@@ -3369,28 +3369,21 @@ class Moments:
         """Numbers differences in the fight a main team stands in (R-351: every fight, not only where the mains meet):
         each a stretch of NUMBERS_MIN_S or more with the same side up, read every 2 s from the fight records."""
         if getattr(self, "_nums", None) is not None: return self._nums
-        import common
         S = SPLIT_STEP
         times = list(range(0, self.T + 1, S))
-        FA, FB = {}, {}
+        F = {}
         for t in times:
-            per = []
+            f = None
             for tm in self.st.teams:
                 mt = [a for a in self.main_team(tm, t) if self.AL[a][t]]
-                fs = [g for g in self.fights(t) if g["n"][1] and g["n"][2] and len(g["ids"][tm] & set(mt)) * 2 >= len(mt)] if mt else []
-                per.append(max(fs, key=lambda g: g["n"][1] + g["n"][2]) if fs else None)
-            FA[t] = per[0] if per[0] is not None else per[1]      # as before: the fight of team 1's main team, failing that team 2's
-            # round 6, item 2, step 4 (R-351: "a numbers advantage is read in every fight on the map, not only where the main groups meet"; with the fights
-            # switch only): where the two main teams stand in two different fights, the other one is read too
-            FB[t] = per[1] if per[0] is not None and per[1] is not None and per[1] is not per[0] else None
-        eps = self._numbers_in(times, FA)
-        if common.FIGHT_BUILD and any(f is not None for f in FB.values()):
-            keep = (self._side, self._side_log, self._stayed, self._level)      # who is given to which fight is read once, on the first of the two
-            more = self._numbers_in(times, FB)
-            self._side, self._side_log, self._stayed, self._level = keep
-            eps = sorted(eps + more, key=lambda e: e["start"])
-        self._nums = eps
-        return eps
+                if not mt: continue
+                fs = [g for g in self.fights(t) if g["n"][1] and g["n"][2] and len(g["ids"][tm] & set(mt)) * 2 >= len(mt)]
+                if fs: f = max(fs, key=lambda g: g["n"][1] + g["n"][2]); break
+            F[t] = f
+        # (Round 6, item 2, step 4, reading the other fight too where the two main teams stand in two different fights (R-351), was built and withdrawn:
+        # its second run did not ask R-519's question, and three players were counted in two fights at once, R-488. It waits for the main team's design.)
+        self._nums = self._numbers_in(times, F)
+        return self._nums
 
     def _numbers_in(self, times, F):
         """The stretches of a numbers difference in the fights `F` ({reading: a fight or None}); `_numbers` says which fights."""
