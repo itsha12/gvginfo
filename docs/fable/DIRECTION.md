@@ -83,8 +83,8 @@ they are a check, not a test. A new commentary from him (a long eight on eight t
 held-out test, and the only place a stay would be called by him.
 
 **Not to be repeated** (WRONG-TURNS 24, 27, 33 to 35): a paraphrase built in place of his words; a reading fitted to
-the calls in front of it; a fault kept under a new name (groups made by a chain, in any form; a play read from one
-of its seconds); a large round that changes no report line.
+the calls in front of it; a fault kept under a new name (a group made by a chain at any reach but his, who can cast on whom, R-1110, and
+none built on a vote; a play read from one of its seconds); a large round that changes no report line.
 
 ## What the engine must do (his three needs, paraphrased)
 1. **Coverage:** the report gives a named play and cause to the chance's movement. No big swing, and no long stretch

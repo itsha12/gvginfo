@@ -26,10 +26,15 @@ energy, degen, execution; the last section says where every ruling no other page
 - A numbers difference is answered for as long as it lasts: a team that stands at first and falls back later has
   fallen back (his marks on HC v hdm 1:00 and Men v Crew 3:38). Its row ends when the numbers do; its job is judged
   a short tail longer (R-424).
-- A small group fighting apart from the rest is a fight of its own, with its own numbers; a lone player who has gone
-  onto two of theirs is a push team of one against two (HC v cope 1:20). Players who have not yet arrived are in no
-  fight, nor is a player running back from his base, or a dead one (Dz v Team 6:28: one fight, Team's six on Dz's
-  Mesmer, Monk 2 and Monk 3) (R-1105). What makes a group part of the one fight or a fight of its own is asked of him.
+- What a fight is: players are in the same fight when they can influence one another, linked player to player: a
+  player is in a fight with everyone he can cast on, ally or enemy, and with everyone they can cast on in turn; two
+  fights are separate when nobody in one can influence anybody in the other (R-1110; "can cast on" read as within
+  casting range, 1,250, for every profession alike; the reading of one second, with the 12-second rules for joining
+  and leaving on top of it). So a small group fighting apart from the rest is a fight of its own, with its own numbers;
+  a lone player who has gone onto two of theirs is a push team of one against two (HC v cope 1:20: HC's Hammer and
+  cope's Mes/A, with cope's 8 Monk from when he is in casting range; one fight, 7 v 8, at 1:30). Players who have not
+  yet arrived are in no fight, nor is a player running back from his base, or a dead one (Dz v Team 6:28: one fight,
+  Team's six on Dz's Mesmer, Monk 2 and Monk 3, linked through who can cast on whom) (R-1105, R-1110).
   *Not built:* the fights switch, round 6, item 1.
 - A player counts in one fight only (R-488, R-519). Where the main fight and a split's fight stand within reach of one
   another he is in the one whose players he is hitting or casting on, or who are acting on him; if neither, the one he

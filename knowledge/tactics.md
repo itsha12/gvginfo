@@ -171,7 +171,9 @@ against general principles rather than past games. Match-by-match evidence lives
 - `S4` **Denning:** A match can move between 8v8, 7v7, the flag game and splits; all need to be understood.
   **Denning:** A small group fighting apart from the rest is a fight of its own: a lone player who has gone onto two of
   theirs is "a push team (of 1) vs 2". Players who have not arrived yet are not in the fight, nor is a player running
-  back from his base, or a dead one.
+  back from his base, or a dead one. Players are in the same fight when they can influence one another: "The 5 of Team
+  can cast on the 2 of Dz so is in the fight with him, who is in the fight with 3 of team, who is in the fight with 3 of
+  Dz..."; two fights are distinct when "no one in either fight at that moment can influence another."
 - `S5` **Denning:** A **full team collapse** is the whole team turning on an enemy group; it is not a split answer.
 
 ### When to split, and the trade

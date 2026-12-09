@@ -30032,6 +30032,50 @@
         "Hammer"
        ],
        "cope": [
+        "Mes/A"
+       ]
+      },
+      "joins": {
+       "cope": {
+        "8 Monk": "from when he is in casting range of a player in it (by 86, 1:26)"
+       }
+      }
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110)",
+     "why": "HC v cope 1:20: 'no one in either fight at that moment can influence another. They are distinct fights. the 4 of cope isn't near any allies. It can cast on the 1 of HC, but no one else. The 1 of HC can attack people in his aggro bubble but no one else. The 8 monk of cope is very close (if not in range already) of casting on the 4 of cope. Those three players are the only ones at that moment that can influence the fight.' (R-1110, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): at 1:20 HC's Hammer and cope's Mes/A are a fight of their own, with cope's 8 Monk counted in it from when he is in casting range (by 1:26)"
+    },
+    {
+     "fights": {
+      "at": 90,
+      "one_fight": "7 v 8"
+     },
+     "open": true,
+     "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110)",
+     "why": "HC v cope 1:30: one fight, 7 v 8, his mark on the row (R-1110, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map)"
+    }
+   ],
+   "answered": {
+    "on": "2026-12-08",
+    "asked": "Small groups inside a fight: from 1:20 to 1:30, is HC's Hammer on cope's two a fight of its own (Fable Analysis 29's read 1, section c)?",
+    "said": "I see two different fights. the hammer's fight is a push team (of 1) vs 2. Main fight is as you say.",
+    "reading": "R-1105: two fights, the Hammer's (a push team of one against cope's Mes/A and 8 Monk) and the main fight, 6 v 5. His mark on the row stands. What makes the Hammer's fight one of its own, where the smiters' at Dz v Team are not, is asked of him (R-1105)."
+   },
+   "answered2": {
+    "on": "2026-12-08",
+    "asked": "What makes the Hammer's fight at 1:20 a fight of its own, where the smiters' at Dz v Team 6:28 are part of the one fight (Fable Analysis 29's read 3, question 2)?",
+    "said": "no one in either fight at that moment can influence another. They are distinct fights. the 4 of cope isn't near any allies. It can cast on the 1 of HC, but no one else. The 1 of HC can attack people in his aggro bubble but no one else. The 8 monk of cope is very close (if not in range already) of casting on the 4 of cope. Those three players are the only ones at that moment that can influence the fight.",
+    "reading": "R-1110: at 1:20 HC's Hammer and cope's Mes/A are a fight of their own; cope's 8 Monk is 1,468 from his Mes/A at 1:20, just outside casting range, and inside it by 1:26 (Fable Analysis 29's read 5). At 1:30 it is one fight, 7 v 8, his mark on the row. The open fight check is changed to that."
+   },
+   "retired_checks": [
+    {
+     "fights": {
+      "at": 80,
+      "own_fight": {
+       "HC": [
+        "Hammer"
+       ],
+       "cope": [
         "Mes/A",
         "8 Monk"
        ]
@@ -30040,15 +30084,10 @@
      },
      "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
-     "why": "HC v cope 1:20: 'I see two different fights. the hammer's fight is a push team (of 1) vs 2. Main fight is as you say.' (R-1105, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): at 1:20 HC's Hammer, cope's Mes/A and cope's 8 Monk are a fight of their own, and the rest are 6 v 5"
+     "why": "HC v cope 1:20: 'I see two different fights. the hammer's fight is a push team (of 1) vs 2. Main fight is as you say.' (R-1105, https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map): at 1:20 HC's Hammer, cope's Mes/A and cope's 8 Monk are a fight of their own, and the rest are 6 v 5",
+     "retired": "2026-12-08: R-1110 (Fable Analysis 29's read 5): cope's 8 Monk joins the Hammer's fight only from when he is in casting range (by 1:26); 1:30 is one fight, 7 v 8"
     }
-   ],
-   "answered": {
-    "on": "2026-12-08",
-    "asked": "Small groups inside a fight: from 1:20 to 1:30, is HC's Hammer on cope's two a fight of its own (Fable Analysis 29's read 1, section c)?",
-    "said": "I see two different fights. the hammer's fight is a push team (of 1) vs 2. Main fight is as you say.",
-    "reading": "R-1105: two fights, the Hammer's (a push team of one against cope's Mes/A and 8 Monk) and the main fight, 6 v 5. His mark on the row stands. What makes the Hammer's fight one of its own, where the smiters' at Dz v Team are not, is asked of him (R-1105)."
-   }
+   ]
   },
   {
    "id": "f1-3d0f-10",
@@ -33483,6 +33522,12 @@
     "asked": "Small groups inside a fight: at 6:28, how many fights are there and who is in each (Fable Analysis 29's read 1, section c)?",
     "said": "at precisely 6:28, I see one fight, 6v3. 5 of Dz are not in the fight yet (I assume they just collapsed on and killed the 7 of team); The warrior 1 of team is running from his base (maybe he just based resed) and the 7 monk of team is dead way outside the fight.",
     "reading": "R-1105: one fight, Team's six on Dz's Mesmer, Monk 2 and Monk 3; Dz's other five have not arrived and are in no fight; Team's Warrior 1 (the player the engine names Team's Hammer) is running from his base and Team's 7 Monk is dead, neither in the fight. His mark on the row stands. What makes the smiters' fight here part of the one fight is asked of him (R-1105)."
+   },
+   "answered2": {
+    "on": "2026-12-08",
+    "asked": "What makes the smiters' fight at 6:28 part of the one fight, where the Hammer's at HC v cope 1:20 is a fight of its own (Fable Analysis 29's read 3, question 2)?",
+    "said": "it is a joined fight. [...] The 5 of Team can cast on the 2 of Dz so is in the fight with him, who is in the fight with 3 of team, who is in the fight with 3 of Dz, who is in the fight with 6 of Team, who is in the fight with the 8, 4, and 2 of Team, who is in the fight with the 7 of Dz.",
+    "reading": "R-1110: at 6:28 it is a joined fight, linked player to player by who can cast on whom; every pair he names is within casting range (Fable Analysis 29's read 5). The open check is unchanged: one fight, Team's six and Dz's Mesmer, Monk 2 and Monk 3 (his 7, 2 and 3 of Dz); the other five of Dz in none."
    }
   },
   {
