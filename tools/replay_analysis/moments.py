@@ -3371,18 +3371,47 @@ class Moments:
         if getattr(self, "_nums", None) is not None: return self._nums
         S = SPLIT_STEP
         times = list(range(0, self.T + 1, S))
-        F = {}
+        import common
+        F, F2 = {}, {}
         for t in times:
-            f = None
+            f = f2 = None
             for tm in self.st.teams:
                 mt = [a for a in self.main_team(tm, t) if self.AL[a][t]]
                 if not mt: continue
                 fs = [g for g in self.fights(t) if g["n"][1] and g["n"][2] and len(g["ids"][tm] & set(mt)) * 2 >= len(mt)]
-                if fs: f = max(fs, key=lambda g: g["n"][1] + g["n"][2]); break
-            F[t] = f
-        # (Round 6, item 2, step 4, reading the other fight too where the two main teams stand in two different fights (R-351), was built and withdrawn:
-        # its second run did not ask R-519's question, and three players were counted in two fights at once, R-488. It waits for the main team's design.)
-        self._nums = self._numbers_in(times, F)
+                if not fs: continue
+                g = max(fs, key=lambda g: g["n"][1] + g["n"][2])
+                if f is None:
+                    f = g
+                    if not common.MAIN_BUILD: break
+                elif g is not f: f2 = g                  # the other main team's fight, chosen by the same line, where the two stand in two different fights
+            F[t], F2[t] = f, f2
+        if not common.MAIN_BUILD:
+            self._nums = self._numbers_in(times, F)
+            return self._nums
+        # Step 7a (the main-team rebuild; R-351: "a numbers advantage is read in every fight on the map, not only where the main groups meet"; with
+        # `common.MAIN_BUILD`). Where the two main teams stand in two different fights the second is read too, by the same reading run whole on it, R-519's
+        # question included (round 6's build of this read the second fight without it and counted three players in two fights at once, R-488; withdrawn).
+        # A player stands in one fight of a second, so the two readings' answers never meet and are joined: who is given to which fight, the log, the
+        # players who have not left (R-579), the level stretches. A reading of the second fight is left out where half or more of its players are counted
+        # by the split's own reading at that second, on the split or defending it: that fight is the split's and is told there (R-483, R-488; RJT v RACK
+        # 11:08, "you called this fight and period a split already"; half, as `numbers_plays` asks the same question). Each stretch of the second fight is
+        # marked `second`.
+        first = self._numbers_in(times, F)
+        side, log, stay, lev = dict(self._side), list(self._side_log), self._stayed, list(self._level)
+        told = self._cands or {}
+        for t in times:
+            g = F2[t]
+            if g is None: continue
+            ids = set(g["ids"][1]) | set(g["ids"][2])
+            if sum(1 for a in ids if (a, t) in told) * 2 >= len(ids): F2[t] = None
+        second = self._numbers_in(times, F2)
+        for k, v in side.items(): self._side.setdefault(k, v)
+        self._side_log = log + self._side_log
+        for t, v in stay.items(): self._stayed[t] |= v
+        self._level = lev + self._level
+        for e in second: e["second"] = True
+        self._nums = sorted(first + second, key=lambda e: e["start"])
         return self._nums
 
     def _numbers_in(self, times, F):

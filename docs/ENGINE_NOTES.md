@@ -347,7 +347,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   judgement names the Ranger alone until 10:56); Men v HC 7:14 to 7:34, Men's Hammer A and Ranger named main and its five apart (not as his
   call has it). On the development set: main stretches 877 (97 under 12 s), split 2,541 (1,747 of one player, 736 under 12 s), answer 1,448,
   apart 4,069. The main team rebuilt on the followed groups, a split told from where it is going, and numbers in every fight a main team
-  stands in (step 4, withdrawn: section 12) wait for one design.
+  stands in (step 4, withdrawn: section 12; built again as step 7a, section 12's last entry) wait for one design.
   **The split record beside the names** (read only; `item2-d/split_record_beside_names.txt`): of the 960 split plays that name a defence, the
   names have the same players on the split in 765, no split there in 86 (47 times they call them the main team), more players in 63, fewer in
   46; the same answer in 510 of 874, fewer in 181, more in 152; the names' split starts more than 12 s earlier in 558 (the middle difference
@@ -563,6 +563,32 @@ index pointing here. Read the section for a reading before changing it, and keep
     second most of whose players are in no fight as a new fight (mend B: 317 and 5); a player out when the fight goes on without him (mend C:
     314 and 8 at the switch; kept as a patch, to come back as moments for him to call). Known and listed, not gating: a single player beyond
     casting range of everybody in his fight for half a minute is still counted (hdm v One 11:02, Men v Crew 22:34, hold v RACK 13:52).
+- **Step 7a: the second main-team fight read too, R-519 asked of it (the main-team rebuild; R-351, R-519, R-488, R-483; `Moments._numbers` with
+  `common.MAIN_BUILD`, off; Fable Analysis 34's reads 1 and 2; hand-ins `rebuild-step7a.md`, `rebuild-step7b.md`). Nothing in it is ready (R-496)
+  until he has marked its sixteen situations.** His ruling: "a numbers advantage is read in every fight on the map, not only where the main groups
+  meet". `_numbers` reads one fight a reading: the told fight with players of both teams holding half or more of team 1's living main team, the
+  largest, and only failing that team 2's. Counted on the development set (read 1): the two main teams stand in the same fight for 82% of the
+  seconds, in two different fights for 4.7% (114 stretches of 12 s or longer, 40 games), and there the second was not read. With the switch,
+  `_numbers` keeps the other main team's fight beside the first, chosen by the same line, and runs `_numbers_in` whole on it, R-519's reading
+  included (round 6's build read it without and counted three players in two fights at once; withdrawn, above). A player stands in one fight of a
+  second, so the two answers never meet and are joined: who is given to which fight (`_side`), the log, the players who have not left (R-579), the
+  level stretches. A reading of the second fight is left out where half or more of its players are counted by the split's own silent reading at
+  that second (`_cands`, on the split or defending it): that fight is the split's and is told there (his mark at RJT v RACK 11:08, "you called this
+  fight and period a split already"; measured without this condition, hdm v Men 5:40 lost "collapse by Ritualist from the main fight" and three
+  split plays became one of ten minutes). Each stretch of the second fight is marked `second`. With the switch off the loop stops at the first main
+  team's fight and the reading is as before, byte for byte.
+  - *Measured on Step 6b's commit (078ea4fd), the switch on:* **322 Classic pass, 0 fail**, self-check 0; no play gone; **31 numbers plays new, 16
+    situations in 13 games** (`rebuild-step7a/sixteen.md`), the same sixteen as on 6a alone; 24 other plays change in the one key `moment` (each
+    now hangs on the new numbers moment beside it; what reads `moment` is owed before the switch goes on). Five of the sixteen have a smaller side
+    of three or more (Team v BcS 1:28, Book v One 10:08, Apes v cope 6:58, NwAy v Men 506102ee 4:32, Men v RACK 12:22); eleven are fights of one or
+    two a side, "the main fight" only because the name sits on one or two players there (2,788 of 84,672 seconds read with five or more of that
+    team alive): the name's to mend, no size limit is put on a fight to hide them (R-465). Book v Apes 22:24 is told from Book's side only: Apes is
+    held in its base then and a team held in gets no numbers play, as in the first fight at that second.
+  - *Not mended here:* Men v hold 10:40 (his answer: three defend; the branch reads two, then one). Traced to three things (read 1, section c): the
+    twelve-second clause of R-519's reading is asked of the stretch since the question arose, not of the time the defender has been there; "one
+    enemy walking up alone draws nobody off the defence" (in `_numbers_in` and in `blocks`, both written for his replaced mark of five); and hold's
+    Mesmer, who trades with nobody and stands nearer the other door, whom no ruling places. Four candidate mends measured, none gives three. The
+    check on f1-572c-37 stays open.
 
 ### 13. When a split ends and what kills it
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
