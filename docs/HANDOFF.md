@@ -9,7 +9,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10).
-2. **His round 6 tables** (`docs/opus/round6-tables.md`, sent 9 December): to read; any row he would mark.
+2. **hold v RACK 10:54-11:06 (f1-d492-27, the last failing row; fa29-read-9.md c):** was hold's Water Ele ever on the
+   split? (a) never, three players throughout (recommended: 7,100 to 8,500 away); (b) yes, say how. The fights switch
+   goes on after his call.
+3. **His round 6 tables** (`docs/opus/round6-tables.md`, sent 9 December): to read; any row he would mark.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d).
