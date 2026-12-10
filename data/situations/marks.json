@@ -245,7 +245,7 @@
       "question": "What should RACK's main team do now?",
       "choice": "e",
       "choice_text": "first one thing, then another:",
-      "text": "main team stays and fights whilst 1 from mainteam flags."
+      "text": "main team stays and fights whilst 1 from mainteam runs flag."
      }
     ],
     "gains": {
@@ -261,7 +261,126 @@
      ]
     },
     "other_choice": "I don't think they will keep killing maintean as hold can pull back. If hold pulls back, split of RACK will be in danger. RACK should press advantage on split to take more NPCs.",
-    "saved": "2026-12-08T01:26:35.907Z"
+    "saved": "2026-12-10T21:15:47.499Z"
+   },
+   "2": {
+    "answers": [
+     {
+      "question": "What should MBP's split do now?",
+      "choice": "a",
+      "choice_text": "keep killing their NPCs"
+     },
+     {
+      "question": "What should MBP's main team do now?",
+      "choice": "a",
+      "choice_text": "fight on where it is"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "more kills",
+      "their NPCs taken",
+      "our NPCs kept"
+     ]
+    },
+    "gives_up": {
+     "ticked": [
+      "fewer of our own deaths"
+     ]
+    },
+    "why": "So in this situation, MBP should merge the AoB and 8 monk with the 2 on split. MBP has control of backside so can open the gate (or presumably it is open and I think AoB probably went backdoor to run flag). There, MBP can establish a split of 4v3 vs 3 WoC, Prot, and 8 monk. Ranger and Hammer of MBP can probably take an NPC before the Prot and 8 can reach split in time. Why is this beneficial? Well MBP with derv on split will be able to take NPCs (knights) even through prot and 8 monk because of the AoE damage. One cannot run a flag out on the defense side because it will leave them 4v2 on defense. So One has to either send 1 player from mainteam (making it 4v4 mainteam, leaving MBP's mainteam safe) or concede the boost to try to kill (which would be unlikely because MBP is in frontdoor and could always fall back to pit if they start taking too much pressure being 5v4.",
+    "leaves_out": "I don't understand how boost can be in 120s, MBP has stand, and flag can be in derv's hand. It doesn't sound like MBP JUST boosted because they are still missing boost on some of their players so I don't know how boost can be exactly 120s away if MBP still has a flag in hand? I assume derv just capped and the engine is reading this wrong.",
+    "saved": "2026-12-10T21:15:47.499Z"
+   },
+   "3": {
+    "answers": [
+     {
+      "question": "What should DMG's split do now?"
+     },
+     {
+      "question": "What should DMG's main team do now?"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "more kills",
+      "our flag in",
+      "death penalty on them"
+     ]
+    },
+    "gives_up": {
+     "ticked": [
+      "their NPCs taken"
+     ]
+    },
+    "why": "DMG has assassin, mesmer, 8 monk pushing through backdoor. Air ele pushing through front door. \n\nAir ele running flag with prot and 7 monk and dervish near stand. DMG has flag capped. \n\nChic then has warrior para fire ele 7 monk at stand; prot in base, sin mesmer 8 monk defending split. Warrior running in a flag. \n\nFor this situation, it depends on timing but it sounds like best situation is for DMG's split to occupy the 4 of chic (3 on defense plus prot in pit); whilst DMG's mainteam merges with air ele flagger and air ele pushing front door. Right now, the air ele front door is BETWEEN chic's prot and it's mainteam. So DMG could create a situation where air ele turns back mainteam, air ele with flag runs to mainteam, and chic's 7 monk is now 5v4 vs 3 damage. That is definitely an opportunity to kill for DMG. Meanwhile, chic is also trying to run the flag in on warrior. It sounds like he is close to the stand, but still, he cannot lineback whilst holding the flag, adding even more pressure for chic's 7 monk. If DMG's air ele were to push in front door to try to join the split or solo split, now it's just a 4v4 (3 dmg 1 monk of DMG vs 2 damage 2 monk of chic) which isn't a favourable numbers situation compared with a 5v4 at mainteam.",
+    "leaves_out": "What is \"The main fight right now: even.\" I thought based on description it's 3v4 at the flag stand?",
+    "saved": "2026-12-10T21:15:47.499Z"
+   },
+   "4": {
+    "answers": [
+     {
+      "question": "What should Men's split do now?",
+      "choice": "a",
+      "choice_text": "keep killing their NPCs"
+     },
+     {
+      "question": "What should Men's main team do now?",
+      "choice": "b",
+      "choice_text": "fall back to our base"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "fewer of our own deaths",
+      "their NPCs taken",
+      "our NPCs kept"
+     ]
+    },
+    "gives_up": {
+     "ticked": [
+      "more kills",
+      "our flag in",
+      "death penalty on them"
+     ]
+    },
+    "why": "so Men has the flag capped, 69s to boost, and is 5v6 losing the mainteam fight. Meanwhile, Men has a 3 man split at cope's backdoor, cope has an 8 monk defending and probably going to be joined by a derv. cope still has a full pit. Men's opportunity here is to try to take NPCs or score a kill on split whilst having the numbers advantage. cope will probably lose NPCs or have to send additional damage back to defend. Meanwhile, cope cannot run a flag out until they send someone from mainteam back for it. So Men is in a position where they can fall back, play safe in their base (they don't have to run a flag yet), and try to win on split with the play advantage. If cope does send a damage to run flag and/or a damage to defend split, Men can then use that opportunity to pull the split back, and mainteam can kill 5v4 or use that time to play 4v4 and send 1 to run the next flag.",
+    "saved": "2026-12-10T21:15:47.499Z"
+   },
+   "5": {
+    "answers": [
+     {
+      "question": "What should hold's split do now?",
+      "choice": "b",
+      "choice_text": "leave and rejoin the main team"
+     },
+     {
+      "question": "What should hold's main team do now?",
+      "choice": "a",
+      "choice_text": "fight on where it is"
+     },
+     {
+      "question": "And the flag?",
+      "choice": "b",
+      "choice_text": "call a split player back to run it"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "more kills",
+      "fewer of our own deaths",
+      "our NPCs kept",
+      "death penalty on them"
+     ]
+    },
+    "gives_up": {
+     "ticked": [
+      "their flag or boost stopped",
+      "their NPCs taken"
+     ]
+    },
+    "depends": "So hold is 6 in their pit, Crew has 6 at frontdoor. Hold sent Hammer, Mes/A to split, and crew is defending with 7 monk, and probably sent ele to defend as well (now at Crew's front door). Crew has flag capped but no backup flag. \n\nhold's hammer and mes/a aren't going to be able to accomplish anything on split. They are likely characters with no self heal, Crew still has 2 archers up in pit, and are going to defend with a monk and a damage. hold's split will definitely die before they can do anything. Plus, just holding in that situation doesn't really accomplish anything because hold gives up 2 damage for 1 damage 1 monk, so it doesn't even create a favourable ratio at mainteam. hold has full NPCs up so can use them to their advantage if they have to mainteam. What they should really do is pull split back to fight Crew 8v8 (or even a bit of 8v7 time depending on how fast 7 monk can return from pit), and simultaneously run a flag out to prevent Crew's boost.",
+    "saved": "2026-12-10T21:15:47.499Z"
    }
   }
  },
