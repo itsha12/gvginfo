@@ -381,6 +381,29 @@
     },
     "depends": "So hold is 6 in their pit, Crew has 6 at frontdoor. Hold sent Hammer, Mes/A to split, and crew is defending with 7 monk, and probably sent ele to defend as well (now at Crew's front door). Crew has flag capped but no backup flag. \n\nhold's hammer and mes/a aren't going to be able to accomplish anything on split. They are likely characters with no self heal, Crew still has 2 archers up in pit, and are going to defend with a monk and a damage. hold's split will definitely die before they can do anything. Plus, just holding in that situation doesn't really accomplish anything because hold gives up 2 damage for 1 damage 1 monk, so it doesn't even create a favourable ratio at mainteam. hold has full NPCs up so can use them to their advantage if they have to mainteam. What they should really do is pull split back to fight Crew 8v8 (or even a bit of 8v7 time depending on how fast 7 monk can return from pit), and simultaneously run a flag out to prevent Crew's boost.",
     "saved": "2026-12-10T21:15:47.499Z"
+   },
+   "8": {
+    "answers": [
+     {
+      "question": "What should Men's split do now?",
+      "choice": "a",
+      "choice_text": "keep killing their NPCs"
+     },
+     {
+      "question": "What should Men's main team do now?",
+      "choice": "a",
+      "choice_text": "fight on where it is"
+     }
+    ],
+    "gains": {
+     "ticked": [
+      "more kills",
+      "our flag in",
+      "their NPCs taken"
+     ]
+    },
+    "why": "this one just seems like a classic even split, but Men has flag disadvantage. Dz has 3 ready to defend, 1 hammer running flag. Men has 5 at stand. Men can just push on split, try to take NPCs. They can likely run again after cap without too much fear of dying, as Dz is running on a weapon character. Not a huge advantage swing for Men for this, it just lets them split up the fight abit and threaten NPCs. It's essentially just valuing NPCs more than kills, and they are assuming based on skill and composition they will have better success with 2 fights, rather than 1 8v8.",
+    "saved": "2026-12-10T21:20:33.044Z"
    }
   }
  },
