@@ -67,7 +67,10 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    lists only (Fable Analysis 33 to 35's; Men v RACK 12:22; Book v One 10:08; 7a's sixteen situations; hold's Mesmer
    at Men v hold 10:40; fa36-handover.md), not five whole reports; readability test of knowledge/model.md by a
    fresh Opus session; the merge, the key's switch checks turned on main; then the commentary rows and counts 1 to 3.
-   Round 8's list opens with fa38-read-1 section 2's measurement (which small-name seconds moved off an unbroken group).
+   His word (11 Dec): the commentary should feed round 8. So, once the plays are frozen and beside his marking: an
+   Opus builder files the HC v Men rows and makes counts 1 to 3 (fa36-read-4-commentary.md (d)); a Fable Analysis
+   that has not read his rows reads the counts; what it finds goes on round 8's list, put to him with his marks.
+   Round 8's list also holds fa38-read-1 section 2's measurement (which small-name seconds moved off an unbroken group).
 2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
    out of the repository until the checkpoint's plays are frozen: no builder reads it). The test is four counts on his
    60 rows, after round 7's checkpoint. It is not the eight on eight DIRECTION asked for; that one stays parked.
