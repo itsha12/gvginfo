@@ -86,10 +86,14 @@ energy, degen, execution; the last section says where every ruling no other page
   and then spread out, the main team is one of its own parts, not the runner and the player with him; five or more
   of its players on the enemy's ground round the back, two more than the part on the front lane, are the main team
   there; and a split is over once two or more of the rest of its team stand with it in a group of five or more.
-- Players who leave a base that is held in are a decision for the enemy at once, whether they are called the split
-  or the main team (R-506, his to revisit). *As built:* with the enemy's main team (five or more) in the base, the part
-  at home is the main team and those who left are a split from the second they leave, when they are as many as those
-  who stay or more.
+- A split that grows is still the split; the main team is the part that was the main team (R-1113; hdm v Men 26:10:
+  a fifth player joins four at Men's back door, three at home, and it is still hdm's split, now of five).
+- Players who leave a base that is held in are a decision for the enemy at once (R-506), and they are the split,
+  even as the larger part (R-1112; Apes v cope 6:28: five out by the back, three left at home held in by four of
+  cope; cope's return onto the five is a full collapse). The line he has not given: whether any number holding the
+  base in makes it so. *Not built yet:* the name's step, round 7 (Fable Analysis 36). *As built:* with the
+  enemy's main team (five or more) in the base, the part at home is the main team and those who left are a split
+  from the second they leave, when they are as many as those who stay or more.
 - A player cannot be in two fights at once, and some are in neither: moving to position with no output (R-488).
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).
 - On a split: the players who came with it and stand with it, its back line included; brief support is not one more
@@ -371,7 +375,8 @@ energy, degen, execution; the last section says where every ruling no other page
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
   in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). For measurement, size decides an uneven
   divide (the larger group is the main team, the runner counted with the part he returns to) and the flag job
-  (R-335) decides only an even one (R-1108, amending R-1093); in his own speech, and in the report's final form, the
+  (R-335) decides only an even one (R-1108, amending R-1093), save where the part left at home is held in (R-1112) or
+  a split grows past the rest (R-1113); in his own speech, and in the report's final form, the
   flag side is the main team. The other group is the split, whichever walked away. A split is a split while it
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
@@ -473,7 +478,10 @@ energy, degen, execution; the last section says where every ruling no other page
   going to collapse, whether or not it reaches the split (R-508). *As built:* five or more making for the split
   (400 nearer in 4 s to where it stood), or all the team but one on it or making for it, for 4 s; told 4 s after the
   turn began; 12 s of making for it when the team does not reach it; the team arriving is the same collapse. A whole
-  team found on a split with no turn read before it is still a full collapse (six or more on it, five gone home).
+  team found on a split with no turn read before it is still a full collapse (six or more on it; on main also five
+  gone home). The went-home clause (five or more of the defending team gone home at some time after) does not make a
+  full collapse (R-1114; hold v RACK 7:00 to 7:46 is a split of two with nobody defending it); it is out under
+  `GVG_MAIN_BUILD` on r6-rebuild and comes out of main with round 7.
 - A collapse that kills within seconds is a collapse (his words on NwAy v ohno 5:24 and QenK v Fun 6:37: "both
   mainteam collapses and should be read as such"). *As built:* the seconds at the end of a split that had not been
   outnumbered, in which players come to it from their main team's fight and kill it, are told as a collapse however
@@ -958,7 +966,7 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   renumbered; this section is replaced in place. The standings are Claude's judgement (R-870), his to turn round.
   Counted 2026-11-29: 223 rulings of 780; the rulings of that day are on the pages they changed. R-1096 to R-1109
   (2026-12-08) are each cited on a line above (flags, splits, counting players, the decisions and their price), so
-  none is named here.
+  none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1002,8 +1010,9 @@ Every ruling in the register is either cited on a current page (this one, `docs/
     The engine's old pages on the Model tab: R-287 (the model page stays, R-873). Retired earlier by a later ruling:
     the blind test (R-284 by R-843), kiting in the model (R-283 by R-863). Not built and waiting: R-291 (healing on
     the pit NPCs by which NPC and what kind of heal: REDESIGN.md, "What waits").
-- **Process, carried by `CLAUDE.md` and the notes** (30): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
-  R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870. How Claude works (the
+- **Process, carried by `CLAUDE.md` and the notes** (31): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
+  R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870, R-1115 (round 7 builds
+  no Step 8). How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
   model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
   in the words of `CLAUDE.md` or of `docs/ENGINE_NOTES.md`, sections 1 to 7, 9 and 30 to 35.

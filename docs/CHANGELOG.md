@@ -2,6 +2,14 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-11 (R-1112 to R-1115 filed: his answers of 10 December; documents and data)
+- R-1112 Apes v cope 6:28 (b: the five a split, cope's return a full collapse); R-1113 hdm v Men 26:00 (a: a split that
+  grows stays the split); R-1114 hold v RACK 7:00 (a: an undefended split of two, the went-home clause out); R-1115 round 7
+  drops Step 8. R-506 and R-1108 marked where they stand.
+- DEFINITIONS: splits (the held-in base, the split that grows, size's exceptions), collapse (the went-home clause), the
+  standings section. Review key f1-d492-19: his answer under `answered`, no new check (written with round 7's build).
+- HANDOFF: Open for Denning says they are filed; next ruling R-1116. No engine change.
+
 ## 2026-12-09 (round 6 merged into main: round-6 0ac5f4e3; trial 48212458658)
 - Joined: r6-fights 83c34bf5 (fights by who fights whom, behind GVG_FIGHT_BUILD, off), r6-flags d0b1bb42 (stored flag facts), r6-killrate
   7dae97a0 (strength gap and monks' death penalty in kill_terms), r6-split-space c6d4bdd9 (`facts3.split_space`, ENGINE_NOTES 52). One conflict,

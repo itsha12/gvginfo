@@ -9,12 +9,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. **Set 3:** marked as far as he wants (10 Dec, 3eb04062); the rest he will not answer. Read by a Fable Analysis on Friday.
-**Answered 10 December, to file as rulings (next R-1112) on Friday by an Opus filer, in his words:** Apes v cope from
-6:28: "b)" (the five are a split, cope's return a full collapse on it; against Fable's recommendation). hdm v Men from
-26:00: "a)" (still hdm's split, now of five). hold v RACK 7:00: "a)" (an undefended split of two; the went-home clause
-stays out). So the one rule Fable proposed for both ("five round the back are the main team when the main team went
-there") does not hold: the name's step is specified again from these two answers (Fable Analysis 36, Friday). Round 7
-drops Step 8 (the kill table's figures again): "If that is the table, we don't need it this round."
+**Answered 10 December, filed as R-1112 to R-1115 (11 Dec):** Apes v cope from 6:28 "b)": the five are a split, cope's
+return a full collapse on it (R-1112, against Fable's recommendation); hdm v Men from 26:00 "a)": still hdm's split, now
+of five (R-1113); hold v RACK 7:00 "a)": an undefended split of two, the went-home clause stays out (R-1114; in the key
+on f1-d492-19); round 7 drops Step 8 (R-1115). Fable's one rule for both does not hold; Fable Analysis 36 specifies the
+name's step from R-1112 and R-1113. Not given by him: whether any number holding a base in makes those who leave a split.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
@@ -29,7 +28,7 @@ commentary, a long eight on eight to a Lord push or 28:00.
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-09, small hours; rulings to R-1111, SO THE NEXT RULING IS R-1112)
+## State (2026-12-09, small hours; rulings to R-1115, filed 11 Dec, SO THE NEXT RULING IS R-1116)
 - Main: round 6 merged (ef228b61; trial 48212458658 green, no play moved, 322 Classic). Review key 322 Classic with his
   answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
   e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of

@@ -27001,7 +27001,13 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "answered": {
+    "on": "2026-12-10",
+    "asked": "hold v RACK 7:00 to 7:46: hold's Air Ele and 8 Monk walk out on RACK's side of the field, 2,100 to 3,600 from RACK's team; seven of RACK are at the stand fighting hold's other five the whole time (the eighth is running flags) and none goes home until 9:24. The row said 'two players against 0 defending ... the whole team turns on it ... full collapse'. (a) Not a collapse: a split of two with nobody defending it, 7:00 to 7:46; the went-home clause is taken out; (b) it is a full collapse as shown (Fable Analysis 32's read 1, section e, with Fable Analysis 33's read 2's line: in 13 of the clause's 17 plays the defending team did not go home for the split)?",
+    "said": "2. a)",
+    "reading": "Option (a) (R-1114): hold's split of two (Air Ele, 8 Monk) by RACK's back door, 7:00 to 7:46, with nobody defending it; not a full collapse. His mark on the row stands for the split of two; its full collapse and the two calls' collapse jobs do not. The row's existing checks (a split play for each team starting 6:54 to 7:06) stand. No check of the new words is written here: the words come with round 7's build (the went-home clause out, under GVG_MAIN_BUILD on r6-rebuild), and a check is added then from what that build tells."
+   }
   },
   {
    "id": "f1-d492-20",
