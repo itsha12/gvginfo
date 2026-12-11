@@ -9,26 +9,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. **Set 3:** marked as far as he wants (10 Dec, 3eb04062); the rest he will not answer. Read by a Fable Analysis on Friday.
-2. **Apes v cope from 6:28** (https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map, 6:20 to 7:20, then
-   9:20 to 9:54; docs/fable/fa31-read-1.md section c): Apes's five go out by the back to cope's back door (five on
-   four for two minutes) while Apes's three stay home against cope's four. (a) the five are Apes's main team, the
-   three a defence, cope's return at 9:30 its main team coming home (R-487, R-1108; Fable recommends); or (b) the
-   five are a split and cope's return a full collapse on it (the engine today). Now decides whether the hold of
-   the name is switched on (fa31-read-3.md).
-   **Second part, same rule** (fa31-read-4.md section c): **hdm v Men from 26:00**
-   (https://gvg.report/report/368cb5d2-f517-5137-ae27-0607789747a8#map, 26:00 to 27:10). hdm's Air Ele, Fire Ele and
-   two Ritualists have been at Men's back door as a split since 18:42; at 26:10 hdm's Mesmer joins, five there,
-   three home; the Air Ele dies about 26:54. (a) still hdm's split, now of five (Fable recommends); (b) from 26:10
-   the five are hdm's main team and Men is held in its base. (a) to both = "five round the back are the main team
-   when the main team went there; a split stays a split however many join it" (R-487, R-502).
-3. **hold v RACK 7:00 to 7:46** (not urgent; https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map,
-   7:00 to 7:50; fa32-read-1.md section e). hold's Air Ele and 8 Monk walk out on RACK's side, 2,100 to 3,600 from
-   RACK; seven of RACK fight hold's five at the stand throughout, none home until 9:24. He marked the row "full
-   collapse" Classic correct. (a) not a collapse, a split of two undefended (Fable recommends; the engine called it a
-   collapse because five of RACK went home some time in the next five minutes); (b) a full collapse as shown.
-   Fable has since set all 17 plays told this way against positions: in 13 the defending team did not go home for
-   the split. With (a) the went-home clause is taken out (a full collapse told only by the turn or the numbers);
-   with (b) it stays (fa33-read-2.md).
+**Answered 10 December, to file as rulings (next R-1112) on Friday by an Opus filer, in his words:** Apes v cope from
+6:28: "b)" (the five are a split, cope's return a full collapse on it; against Fable's recommendation). hdm v Men from
+26:00: "a)" (still hdm's split, now of five). hold v RACK 7:00: "a)" (an undefended split of two; the went-home clause
+stays out). So the one rule Fable proposed for both ("five round the back are the main team when the main team went
+there") does not hold: the name's step is specified again from these two answers (Fable Analysis 36, Friday). Round 7
+drops Step 8 (the kill table's figures again): "If that is the table, we don't need it this round."
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
@@ -91,8 +77,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 0. Friday 11 Dec (Fable resets 10:00 UTC), one Fable wake, to Fable Analysis 36 (local_4e30ee92): the main-team step from his
    answers to Apes v cope and hdm v Men; R-1028 (does Fable read Opus-produced output, small checks only); Set 3's marks;
    the T7 session's two questions (t7-fix.md: the seven late "opening" plays; read 1's run-again view). Builders are Opus.
-   Opus, no Fable: his commentary of HC v Men (two transcripts, private, .claude/discussion/commentary/): find the match
-   from its times, paraphrase his calls into data/commentary/denning_calls.json (never the transcript).
+   His new commentary of HC v Men (two transcripts to 25:53, private, .claude/discussion/commentary/): the held-out test
+   (DIRECTION, round 5), read whole by a Fable session at his word; no builder reads it before Fable has.
 1. Fable Analysis 30's read 1 (Step 4's 293/29), then the builder's next step; hand sessions over after about 8 to 10
    reads or hand-ins.
 2. Set 3's marks read by a Fable Analysis once he has marked.
