@@ -1085,6 +1085,10 @@ class Moments:
                         hm_ = max((g for g in gs if all(a in at_h for a in g)), key=len, default=[])
                         g1 = bool(mine) and bool(hm_) and not any(a in at_h for a in mine) and len(at_h) > len(aw) and len(at_h) >= 3
                         g2 = bool(mine) and bool(aw) and all(a in at_h for a in mine) and len(aw) > len(at_h) and len(self.in_base_of(tm, u)) < MAIN_BIG and not held
+                        # ... and, with `common.MAIN_BUILD` (round 7, the name's step N2; Fable Analysis 36's read 4; R-1112, R-1113, R-506): the part away is not round
+                        # the back, as R-421's `big` asks of its part. Five who go round the back while three stay home are a split (Apes v cope 6:28 to 9:54; hdm v
+                        # Men 26:10, the Mesmer joining a split of four); the hold kept this clause's one-reading answer as a name that stays
+                        if common.MAIN_BUILD: g2 = g2 and vote(aw) >= 0
                         guide = (guide[0] + 1 if g1 else 0, guide[1] + 1 if g2 else 0)
                         if guide[0] * SPLIT_STEP >= JOIN_S: prev, guide = frozenset(hm_), (0, 0); why = "his guide of the base: the part at home"
                         elif guide[1] * SPLIT_STEP >= JOIN_S: prev, guide = frozenset(aw), (0, 0); why = "his guide of the base: the larger part away"

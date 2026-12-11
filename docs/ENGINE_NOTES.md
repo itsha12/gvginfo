@@ -375,6 +375,33 @@ index pointing here. Read the section for a reading before changing it, and keep
   seconds", read 1) failed one passing row, hold v Men 4:52 (f1-b870-14): Men's three at hold's front door, named for ten seconds, away two, back
   four, were dropped and told as a split (`rebuild-step4c.md`). The rule kept from it: a twelve-second clause is copied from how R-579 is already
   built, never worded afresh.
+- **The name's step N2: his guide's "larger part away" does not take the name for a part round the back (round 7; Fable Analysis 36's read 4,
+  section 1; R-1112, R-1113, R-506; `Moments.main_team`, the guide's second clause `g2`, with `common.MAIN_BUILD`, off). LAID IN, NOT ACCEPTED: its
+  acceptance waits for a Fable Analysis to read its moved plays against positions.** With the switch off the line is as it was, byte for byte.
+  - *What it is.* The guide of 17 November, read in two halves; its second half hands the name to a part away larger than everybody at home after
+    JOIN_S. With the switch on it also asks `vote(aw) >= 0`, the part away is not round the back, as R-421's `big` on the line above already asks of
+    its part (the clause copied, not worded). Why: with the switch off that half's answer lasted one reading and a split record, once made, never asks
+    the name again; the hold of the name turned it into a name that stays, and handed it to five who went round the back while three stayed home
+    (Apes v cope 6:46 to 8:30), to a split of four and then five (hdm v Men 26:24, 26:36), and to Book's split (ohno v Book 15:50 to 16:38). His
+    answers on the first two (R-1112, R-1113) call those a split, as R-506, R-560 and R-502 did on the same shape.
+  - *Named tests, all met.* Apes v cope ce7e957d from 6:20: "Apes's split by the back door: 5 players ... against 4 defending", 6:28 to 9:32, then
+    "4 players ...; cope turns on it from 9:06 with 8", 9:10 to 10:10; "cope is held in its own base by Apes's main team" (9:04) and "cope pushes
+    Apes's flagger with 4 players" (6:58) gone; Apes held in its base 6:04 to 7:28 (was to 7:00). hdm v Men 368cb5d2: one split 18:42 to 27:44,
+    "Mesmer joins hdm's split by the back door at 26:10: 4 v 4 becomes 5 v 3"; "Men is held in its base by hdm's main team" at 26:24 gone, one new
+    from 27:36 to 28:00; the split's pieces at 26:54, 27:14 and 27:44 no longer told. ohno v Book 9eb315c2: Book's split one play 14:34 to 18:08;
+    "ohno pushes Book's flagger with its main team" (16:02 to 17:22) gone. Guards as at the tip, play for play: HC v Team 12:32 to 13:22, 옷옷옷옷 v
+    RACK 9:52, hold v Men b870f84e 4:46 to 5:36 (no split of Men's three), Men v hold 572c2f95's split ending 11:08. It does not mend Men v hold
+    10:40 (Fable Analysis 36's read 4, d): that is the `_numbers` item's named test.
+  - *Measured* (development set, key at main 7a9f113b turned for the switch, 6 retired, 5 live): **322 Classic pass, 0 fail**, self-check 0, the
+    score report line for line the tip's; switch off byte for byte (e9e958f5…). Against the tip's plays (`compare.py`): 7,047 and 7,039 plays; 31
+    gone, 25 new, 188 changed; by play with names in one order, 40 gone, 30 new, 187 changed, in 10 games: Fable's nine (ohno v Book, hdm v Men,
+    Apes v cope, hdm v HC, push v True, ohno v One, NwAy v Men 506102ee, Men v NwAy, Men v hold 572c2f95) and hdm v 옷옷옷옷 c71fdca0, whose 14 plays
+    differ only in the stored records beside them (`after`, `followed`, `at_told`). His marked-correct Classic split rows beside the plays: as at
+    the tip (64 the same). Known truth T3 turns from NOT CLEAR back to HOLDS: the main team 30% (33 pushes, 24 matches), one player 15% (96, 38),
+    +16 points (90% range 0 to 32); the push that left is ohno v Book 16:02.
+  - *Moved and not read against positions* (Fable Analysis 36's read 4, c): push v True 9:22 to 9:58; hdm v HC 22:00; ohno v One 24:42 to 27:20;
+    NwAy v Men 506102ee 9:34 to 11:42; Men v NwAy 7:04; Men v hold 9:36; hdm v Men 27:36 and the split's last pieces; Apes v cope 7:10 and a
+    numbers play 9:30 to 11:20.
 - **A team's parts are not read from the told fights (two builds, withdrawn; in the branch's history at f4be9802 and 9d18a73b, out of the tip).**
   The design's steps 1 and 2 ("players of a team in the same fight are one part"; "errands come out first") were built twice as `Moments._parts`
   with `split_parts`: **295 pass, 27 fail**, then (parts outside a fight chained at FIGHT_LINK, a lone player counted with the part he returns to)
