@@ -443,6 +443,24 @@
     "choice_text": "two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight",
     "question": "Four of Team defending, or two?",
     "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "7": {
+    "choice": "b",
+    "choice_text": "four and one (two groups)",
+    "question": "One split of five, or four and one?",
+    "saved": "2026-12-11T23:52:29.256Z"
+   },
+   "8": {
+    "choice": "b",
+    "choice_text": "in the main fight (three defend)",
+    "question": "Is hold's Mesmer defending the split?",
+    "saved": "2026-12-11T23:52:29.256Z"
+   },
+   "9": {
+    "choice": "a",
+    "choice_text": "two fights: both plays right",
+    "question": "Two fights, or one?",
+    "saved": "2026-12-11T23:52:29.256Z"
    }
   }
  },
