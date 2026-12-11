@@ -59,15 +59,17 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-0. Round 7: N2 (226f463d) and g2's moved plays accepted by Fable Analysis 37 (fa37-read-1.md), tests carried. Now, in
-   parallel, Opus: (a) documents on r6-rebuild (ENGINE_NOTES 11, 13, 21; BcS v hook 9d84b1e6 20:40 closed, the play
-   right); (b) S2 measured again on 226f463d as a scratch switch, positions printed, and the count of seconds a team
-   of six or more alive has its name on one to three players (push v True 9:10 to 9:58 its first test). One Fable wake.
-1. Then the trial, with S2 in or left out as that read finds; his marking; the merge.
+0. Round 7: N2 (226f463d) and g2 accepted (fa37-read-1.md); documents on r6-rebuild 75af3f60. S2 left out of round 7
+   (fa38-read-1.md: fails f1-3d0f-15); the `_numbers` item closes as measured; Men v hold 10:40 stays open. The trial
+   now (fa38-read-1 section 3, an Opus builder): GVG_MAIN_BUILD on by default on r6-rebuild (both whole runs byte for
+   byte first), one "Train batch" trial run, scored with a turned copy of main's key (expected 322/0).
+1. After the trial: plays frozen; his marking (lists in fa36-handover.md); readability test of knowledge/model.md by a
+   fresh Opus session; the merge, the key's switch checks turned on main; then the commentary rows and counts 1 to 3.
+   Round 8's list opens with fa38-read-1 section 2's measurement (which small-name seconds moved off an unbroken group).
 2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
    out of the repository until the checkpoint's plays are frozen: no builder reads it). The test is four counts on his
    60 rows, after round 7's checkpoint. It is not the eight on eight DIRECTION asked for; that one stays parked.
-3. Fable reads filed under docs/fable/ through fa37-read-1 (fa36's commentary part held back); WRONG-TURNS to 72.
+3. Fable reads filed under docs/fable/ through fa38-read-1 (fa36's commentary part held back); WRONG-TURNS to 72.
 5. For a later round's list: the clock of the "from our cap" scenarios (fa36-read-2); the same cap fault on the
    situations page (fa36-read-4, 4). R-487's bracket and R-1108 are limited by R-1112 (fa36-read-4, 1 a).
 
