@@ -410,8 +410,9 @@
    "1": {
     "choice": "a",
     "choice_text": "right as told",
-    "question": "Is the chase told right (hold's Ritualist and Dz's Dervish, 1:02 to 4:58)?",
-    "saved": "2026-12-11T23:09:55.932Z"
+    "question": "Is the chase told right?",
+    "saved": "2026-12-11T23:18:29.295Z",
+    "why": "What is the chase? I confirm it's a 1v1 on hold's side."
    }
   }
  },
