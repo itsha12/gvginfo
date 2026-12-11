@@ -413,6 +413,36 @@
     "question": "Is the chase told right?",
     "saved": "2026-12-11T23:18:29.295Z",
     "why": "What is the chase? I confirm it's a 1v1 on hold's side."
+   },
+   "2": {
+    "choice": "a",
+    "why": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+    "choice_text": "a push on the flagger, in every game",
+    "question": "A push on the flagger, not part of the split?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "3": {
+    "why": "Can't watch this one.",
+    "question": "Is that right?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "4": {
+    "choice": "a",
+    "choice_text": "yes, a full collapse, as told",
+    "question": "Is it a full collapse by hook?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "5": {
+    "choice": "a",
+    "choice_text": "a split",
+    "question": "Are the four at the back door a split?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "6": {
+    "choice": "b",
+    "choice_text": "two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight",
+    "question": "Four of Team defending, or two?",
+    "saved": "2026-12-11T23:45:40.562Z"
    }
   }
  },
