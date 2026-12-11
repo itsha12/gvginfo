@@ -8,12 +8,13 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **Set 3:** marked as far as he wants (10 Dec, 3eb04062); the rest he will not answer. Read by a Fable Analysis on Friday.
-**Answered 10 December, filed as R-1112 to R-1115 (11 Dec):** Apes v cope from 6:28 "b)": the five are a split, cope's
-return a full collapse on it (R-1112, against Fable's recommendation); hdm v Men from 26:00 "a)": still hdm's split, now
-of five (R-1113); hold v RACK 7:00 "a)": an undefended split of two, the went-home clause stays out (R-1114; in the key
-on f1-d492-19); round 7 drops Step 8 (R-1115). Fable's one rule for both does not hold; Fable Analysis 36 specifies the
-name's step from R-1112 and R-1113. Not given by him: whether any number holding a base in makes those who leave a split.
+1. **R-1028, Fable's answer (fa36-read-4.md, section 3, given to him whole 11 Dec):** yes, Fable reads output an Opus
+session produced, with one sentence added: Fable may run a check itself when it is one game or one count, takes minutes,
+and the next thing it writes depends on it; anything over all development games goes to an Opus builder unless waiting
+would mean a second Fable wake. Recommendation: accept, and add the sentence to WORKFLOW "Holding these rules".
+**Answered 10 December, filed as R-1112 to R-1115 (11 Dec, 5806f487):** Apes v cope 6:28 b (R-1112); hdm v Men 26:00 a
+(R-1113); hold v RACK 7:00 a (R-1114, key f1-d492-19); round 7 drops Step 8 (R-1115). Set 3: six marked, read by Fable
+Analysis 36 (read 4, section 4); his note on situation 2 was right (the page read a cap on one side only); not scored.
 
 **Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
 closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
@@ -28,7 +29,7 @@ commentary, a long eight on eight to a Lord push or 28:00.
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-09, small hours; rulings to R-1115, filed 11 Dec, SO THE NEXT RULING IS R-1116)
+## State (2026-12-11; rulings to R-1115, filed 11 Dec, SO THE NEXT RULING IS R-1116)
 - Main: round 6 merged (ef228b61; trial 48212458658 green, no play moved, 322 Classic). Review key 322 Classic with his
   answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
   e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of
@@ -51,41 +52,28 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
-- Sessions (10 Dec): live co-ordinator bk5-coord (local_a48aa5cd), large: the next one starts fresh from coord-handover-3.md (notes folder); everything else archived
-  but Fable Analysis 36; bk6 back-ups archived. Earlier, 9 Dec evening: Fable open: Analysis 36 (local_4e30ee92) only; g2 laid in on r6-rebuild 5fa66e27 by builder 5 (rebuild-step6f.md; switch off byte for byte, on 322/0); Fable Analysis 33 to 35, builders 4 and 5 and every Fable spare archived (fa35-handover.md in the notes folder for the next). Earlier: co-ordinator handed over from bk4-coord to local_557ccc2b, then (9 Dec afternoon) to bk5-coord local_a48aa5cd
-  (notes coord-handover-2.md); Fable Analysis 30
-  (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md, then 31 (local_c35560c2), then 32 (local_a3f372a7,
-  from fa31-handover.md), then 33 (local_61e853ed, from fa32-handover.md; read 1: 6a to build, 6b held on a false collapse, mends for the
-  chase and the flagger push measured next; 6a built c77c8935; Step 6b with the went-home clause out built
-  078ea4fd, accepted as laid in by read 3; the cuts open, to Fable Analysis 35 local_4233c471); Fable Analysis 34 (local_e56cfad9) on Step 7
-  (fa34-read-1.md: 7a, the second main-team fight by R-519, specified; Men v hold 10:40 traced, no mend; read 2: commit 7a and a
-  keys-only mark of the second fight; both built,
-  0dbe2a5e; read 3: T7 to read the flag play's own record; handed over to Fable Analysis 36 local_4e30ee92;
-  its read 1: Step 7c accepted, Men v hold 10:40 is a test of the name's step (the name on Men's lone Ranger);
-  T7 corrected 92f9c7b8 (read 2); for a later round's list: the clock of the "from our cap" scenarios (fa36-read-2.md)); Fable Analysis 35's read 2: g2 fit to be laid in, not accepted, pending Fable Analysis 36 (fa35-read-2.md); Fable Analysis 36's read 3: g2 in first, the name's step specified on it, Men v hold 10:40 evidence for neither (fa36-read-3.md); Fable Analysis 35's read 3: Step 6b's cuts accepted with g2, named tests carried (fa35-read-3.md); builder 5
-  local_55b5c098 (from rebuild-handover-4.md); four spare Fable Analysis sessions A-D; builder 3 local_58e9f37d (from rebuild-handover-2.md); Fable builder 2 (local_efc02837) from
-  rebuild-handover.md; Opus filer local_af39f033. Old Fable Analysis 29 (local_0522d159) and builder (local_864b2982)
-  to archive once the new ones run. Backups for 10 Dec: bk5-coord (local_a48aa5cd) and bk6-coord (local_1cfa1165),
-  nine spares each. Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (reads, hand-ins,
-  handovers, `coord-handover.md`).
+- Sessions (11 Dec): live co-ordinator local_d4f793a9 (in bk5-coord's worktree); Fable Analysis 36 handed over
+  (fa36-handover.md), to archive; the name's-step builder (Opus) on r6-rebuild. Notes folder:
+  side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (reads, hand-ins, handovers, coord-handover-3.md).
 - Branches: main, r6-rebuild, archive-old-engine, the price branches (reading-price, claude/opus-unpriced-1338c1), the
   data branches. Merged and r5 branches deleted 9 Dec; old worktrees removed (stray files kept in
   .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-0. Friday 11 Dec (Fable resets 10:00 UTC), one Fable wake, to Fable Analysis 36 (local_4e30ee92): the main-team step from his
-   answers to Apes v cope and hdm v Men; R-1028 (does Fable read Opus-produced output, small checks only); Set 3's marks;
-   the T7 session's two questions (t7-fix.md: the seven late "opening" plays; read 1's run-again view). Builders are Opus.
-   His new commentary of HC v Men, Isle of Meditation, 5 November, HC won on the Lord at 28:00
-   (https://gvg.report/report/029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7#map; three transcripts, whole game, parts 2 and 3
-   overlap from about 22:37; private, .claude/discussion/commentary/): the held-out test
-   (DIRECTION, round 5), read whole by a Fable session at his word; no builder reads it before Fable has.
-1. Fable Analysis 30's read 1 (Step 4's 293/29), then the builder's next step; hand sessions over after about 8 to 10
-   reads or hand-ins.
-2. Set 3's marks read by a Fable Analysis once he has marked.
-3. Fable reads filed under docs/fable/ through fa36-read-3; WRONG-TURNS to 69.
-4. Opus, no Fable: ENGINE_NOTES 21's T7 entry on r6-rebuild describes the reader before 92f9c7b8; brought up to date by the T7 session (local_f99b5476) or an Opus spare. BcS v hook 9d84b1e6 20:40: the engine's record has all eight of BcS alive, fa35-read-3 said three dead; open (rebuild-step6f.md).
-5. Fable used up to 98% of the week on 9 Dec (resets Friday 11 Dec, 10:00 UTC): no Fable until then; WORKFLOW "Holding these rules" added (his yes); first Fable question Friday: R-1028, does Fable read Opus-produced output and run only small checks (his "let's ask Fable on Friday").
+0. Round 7, the name's step N2 (fa36-read-4.md, 1 c; for an Opus builder, no Fable builder): in `Moments.main_team`
+   the guide's second clause also asks the part away is not round the back, behind GVG_MAIN_BUILD. Expected: 9 of 82
+   games move; Apes v cope and hdm v Men told as R-1112, R-1113. Stop on a passing row failing or a guard moving.
+   Then a new Fable Analysis (from fa36-handover.md) reads its moved plays and g2's, one wake.
+1. Then the `_numbers` count and the two piles, with candidate S2 (measured, unread; Men v hold 10:40 its named test);
+   the documents; one trial, his marking, the merge.
+2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
+   out of the repository until the checkpoint's plays are frozen: no builder reads it). The test is four counts on his
+   60 rows, after round 7's checkpoint. It is not the eight on eight DIRECTION asked for; that one stays parked.
+3. Fable reads filed under docs/fable/ through fa36-read-4 (the commentary part held back); WRONG-TURNS to 71.
+4. Opus, no Fable: ENGINE_NOTES 21's T7 entry on r6-rebuild describes the reader before 92f9c7b8. BcS v hook 9d84b1e6
+   20:40: the engine's record has all eight of BcS alive, fa35-read-3 said three dead; open (rebuild-step6f.md).
+5. For a later round's list: the clock of the "from our cap" scenarios (fa36-read-2); the same cap fault on the
+   situations page (fa36-read-4, 4). R-487's bracket and R-1108 are limited by R-1112 (fa36-read-4, 1 a).
 
 ## Cautions
 - Review key: f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file` would bring
