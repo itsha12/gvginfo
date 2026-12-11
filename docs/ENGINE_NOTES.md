@@ -358,8 +358,8 @@ index pointing here. Read the section for a reading before changing it, and keep
   and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
 
 - **The hold of the main team's name (the main-team rebuild, step 4 as it closed; `Moments.main_team` with `common.MAIN_BUILD`, `GVG_MAIN_BUILD=1`;
-  off by default; Step 5 closed with the hold alone, section 13's last entry, and the switch is judged for the hold by itself once he has answered on
-  Apes v cope from 6:28 and the rest of step 4d's gone and new plays are read: Fable Analysis 31's read 3).** Off, the plays are those of the fights switch
+  off by default; Step 5 closed with the hold alone, section 13's last entry. He has answered on Apes v cope from 6:28 (R-1112) and hdm v Men 26:00
+  (R-1113); the name's step N2, below, was built from those answers and accepted by Fable Analysis 37's read 1).** Off, the plays are those of the fights switch
   alone, byte for byte. On, the chain of nearness, the judgement's lines, their order and what they remember are untouched: only the name that is
   told changes. An answer is *a move* when it shares fewer than half of the larger of the two sets with the name as told (the test of count 0d).
   An answer that is no move is told as it is. A move is the new name, and it holds when answers that are no move from it run from that reading to
