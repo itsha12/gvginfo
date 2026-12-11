@@ -8,10 +8,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **R-1028, Fable's answer (fa36-read-4.md, section 3, given to him whole 11 Dec):** yes, Fable reads output an Opus
-session produced, with one sentence added: Fable may run a check itself when it is one game or one count, takes minutes,
-and the next thing it writes depends on it; anything over all development games goes to an Opus builder unless waiting
-would mean a second Fable wake. Recommendation: accept, and add the sentence to WORKFLOW "Holding these rules".
+1. Nothing waits on him. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
+rules" (5); filed as R-1116 by an Opus spare).
 **Answered 10 December, filed as R-1112 to R-1115 (11 Dec, 5806f487):** Apes v cope 6:28 b (R-1112); hdm v Men 26:00 a
 (R-1113); hold v RACK 7:00 a (R-1114, key f1-d492-19); round 7 drops Step 8 (R-1115). Set 3: six marked, read by Fable
 Analysis 36 (read 4, section 4); his note on situation 2 was right (the page read a cap on one side only); not scored.
@@ -52,15 +50,16 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
-- Sessions (11 Dec): live co-ordinator local_d4f793a9 (in bk5-coord's worktree); Fable Analysis 36 handed over
-  (fa36-handover.md), to archive; the name's-step builder (Opus) on r6-rebuild. Notes folder:
-  side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (reads, hand-ins, handovers, coord-handover-3.md).
+- Sessions (11 Dec): live co-ordinator local_d4f793a9 (bk5-coord's worktree); Fable Analysis 37 (local_82bf02a8,
+  worktree fa37) reading N2 and g2 (fa37-brief.md). Spares, each in its own worktree, remote tools off: Opus
+  spare-ob-1 (local_af46d6d0), spare-ob-2 (local_04abb56f), spare-ob-3 (local_9e3d80ec); Fable spare-fa-1
+  (local_c9eb66dd), spare-fa-2 (local_33dbe69d). Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 - Branches: main, r6-rebuild, archive-old-engine, the price branches (reading-price, claude/opus-unpriced-1338c1), the
   data branches. Merged and r5 branches deleted 9 Dec; old worktrees removed (stray files kept in
   .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-0. Round 7, the name's step N2 (fa36-read-4.md, 1 c; for an Opus builder, no Fable builder): in `Moments.main_team`
+0. Round 7, the name's step N2, built on r6-rebuild 226f463d (rebuild-step-n2.md), laid in, not accepted (fa36-read-4.md, 1 c): in `Moments.main_team`
    the guide's second clause also asks the part away is not round the back, behind GVG_MAIN_BUILD. Expected: 9 of 82
    games move; Apes v cope and hdm v Men told as R-1112, R-1113. Stop on a passing row failing or a guard moving.
    Then a new Fable Analysis (from fa36-handover.md) reads its moved plays and g2's, one wake.

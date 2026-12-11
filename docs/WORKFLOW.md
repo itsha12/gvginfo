@@ -56,8 +56,11 @@ that keeps failing Fable's review goes back to a Fable builder.
   woken once per batch of steps, never per hand-in (the loop "hand-in, read, brief" ran per step). (4) Sessions
   are handed over by size, not only by count: the coordinator reads each Fable session's size with each batch
   (`get_usage`) and hands it over before about 200k tokens. The plan's usage meter is read with each batch and
-  given in the **Running** line. Open, for Fable on Friday 11 December: whether R-1028's "reads the real output
-  itself" means Fable reads output an Opus session produced and runs only small read-only checks of its own.
+  given in the **Running** line. (5) Fable reads output an Opus session produced (R-1028 as he accepted it, 11
+  December, from Fable Analysis 36's read 4): Fable may run a check itself when it is one game or one count, takes
+  minutes, and the next thing it writes depends on the answer; anything over all the development games that a builder
+  could run from a script Fable names goes to an Opus builder, unless waiting for it would mean a second Fable wake
+  for the same question.
 - **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
   asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
 - **Hypotheses (R-1039).** One Opus builder leads: it drafts and runs each test of his hypotheses (R-1038) from the
@@ -83,7 +86,9 @@ that keeps failing Fable's review goes back to a Fable builder.
   spares of its own: 2 Fable Analysis, 2 Fable Builders, 5 Opus Builders. None on the live coordinator (he starts a
   fresh one each day). Spares are named by kind, not lane, each in its own worktree with the remote tools off, and
   renamed for their job when briefed. A backup starts its own spares only on a line from him at the desktop.
-- **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). When one
+- **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). Spares
+  (his word, 11 December): a few Opus and Fable spares are kept open, each in its own worktree with a do-nothing
+  first turn, so the coordinator can brief them when he is away from the desktop. When one
   grows large, the coordinator moves to a fresh one, which reads the direction note.
 - **Talking with him (R-1027).** He answers Fable directly in any Fable chat; the coordinator may just say "answer
   Fable in chat X". Otherwise it gives him Fable's own words, never a summary, and gives Fable his words whole, never
