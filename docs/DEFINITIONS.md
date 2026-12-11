@@ -12,7 +12,8 @@ energy, degen, execution; the last section says where every ruling no other page
   fight for less than 12 s has not left it (R-579: read to close a numbers
   difference, never to lengthen one). So a numbers difference that only a living player's coming or going makes, for
   12 s or less, is level and is not told (R-583, R-584); nor is any numbers difference of 12 s or less that
-  comes from players being elsewhere (R-585). A difference from a kill counts at once, as before (R-552).
+  comes from players being elsewhere (R-585). A difference from a kill counts at once, as before (R-552), from the death
+  that makes it (Men v Crew: from the death at 24:00, not from 24:26, R-1109).
   On Isle of Jade players walking through the portal during the main fight are part of it on either side (R-575).
   *As built:* on a hall whose teleporters work both ways (Jade, Nomad's) the two ends of one are a step apart for
   who is in which fight. Main teams standing off are not a fight (R-405), so numbers that lie wholly in a stand-off
@@ -25,6 +26,18 @@ energy, degen, execution; the last section says where every ruling no other page
 - A numbers difference is answered for as long as it lasts: a team that stands at first and falls back later has
   fallen back (his marks on HC v hdm 1:00 and Men v Crew 3:38). Its row ends when the numbers do; its job is judged
   a short tail longer (R-424).
+- What a fight is, in two parts (R-1111). The second: players are in the same fight when they can influence one
+  another, linked player to player: a player is in a fight with everyone he can cast on, ally or enemy, and with everyone
+  they can cast on in turn; two fights are separate when nobody in one can influence anybody in the other (R-1110; "can
+  cast on" read as within casting range, 1,250, for every profession alike; stored as `fights_now`). His calls of a
+  moment are calls of this: HC v cope 1:20, HC's Hammer and cope's Mes/A a fight apart (a push team of one against two,
+  cope's 8 Monk from when he is in casting range); Dz v Team 6:28, one fight, Team's six on Dz's Mesmer, Monk 2 and
+  Monk 3; players who have not yet arrived, a player running back from his base and a dead one in none (R-1105, R-1110).
+  What is told: the fights followed through time, steadied by twelve seconds for joining and leaving (R-350, R-579,
+  R-488); a numbers difference that lasts under twelve seconds is not told, because nothing can be done with it
+  (R-1111). So HC v cope is told as one fight, 7 v 7, then 7 v 8 from 1:30; a small group fighting apart from the rest
+  for twelve seconds or more is a fight of its own, with its own numbers (R-1105).
+  *Not built:* the fights switch, round 6, item 1.
 - A player counts in one fight only (R-488, R-519). Where the main fight and a split's fight stand within reach of one
   another he is in the one whose players he is hitting or casting on, or who are acting on him; if neither, the one he
   is moving to. *As built:* asked of every player the main fight's numbers and a split's reading both count for 12 s;
@@ -73,10 +86,14 @@ energy, degen, execution; the last section says where every ruling no other page
   and then spread out, the main team is one of its own parts, not the runner and the player with him; five or more
   of its players on the enemy's ground round the back, two more than the part on the front lane, are the main team
   there; and a split is over once two or more of the rest of its team stand with it in a group of five or more.
-- Players who leave a base that is held in are a decision for the enemy at once, whether they are called the split
-  or the main team (R-506, his to revisit). *As built:* with the enemy's main team (five or more) in the base, the part
-  at home is the main team and those who left are a split from the second they leave, when they are as many as those
-  who stay or more.
+- A split that grows is still the split; the main team is the part that was the main team (R-1113; hdm v Men 26:10:
+  a fifth player joins four at Men's back door, three at home, and it is still hdm's split, now of five).
+- Players who leave a base that is held in are a decision for the enemy at once (R-506), and they are the split,
+  even as the larger part (R-1112; Apes v cope 6:28: five out by the back, three left at home held in by four of
+  cope; cope's return onto the five is a full collapse). The line he has not given: whether any number holding the
+  base in makes it so. *Not built yet:* the name's step, round 7 (Fable Analysis 36). *As built:* with the
+  enemy's main team (five or more) in the base, the part at home is the main team and those who left are a split
+  from the second they leave, when they are as many as those who stay or more.
 - A player cannot be in two fights at once, and some are in neither: moving to position with no output (R-488).
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).
 - On a split: the players who came with it and stand with it, its back line included; brief support is not one more
@@ -162,8 +179,10 @@ energy, degen, execution; the last section says where every ruling no other page
 - Flag lead is a tally in which the stand counts as one flag: about half a flag from 0.35, a flag from 0.8, a flag and
   a half from 1.3, two flags from 1.7 (R-408, in his units of R-375). Flag position is never judged from who holds the
   stand (R-045). A lead is something a team keeps or gives up for something else (R-412). The runner's cost is no fixed
-  figure; the data shows it (R-423). Ahead on flags is the tally; gaining on flags is apart from it: a team further
-  along its run than the other in theirs, the other's lead shrinking, though not ahead (R-1081; *not built*).
+  figure; the data shows it (R-423). Ahead on flags is the tally; gaining on flags is apart from it, and read two ways:
+  a team further along its run than the other in theirs this second, the other's lead shrinking, though not ahead
+  (R-1081); and an advantage built or lost over several runs, read on the trend of each team's holds from one exchange
+  to the next, which says nothing before two exchanges (R-1098; hdm v Men 3:53). *Not built.*
 - A flag advantage gained is 0.35 or more; going "less negative" counts (R-426). For a lone defender part-running, 0.15
   (R-430).
 - The flag grid, their run against ours (R-426):
@@ -354,8 +373,11 @@ energy, degen, execution; the last section says where every ruling no other page
   crossing.
 - A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
-  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). The main team is the group with the
-  flag job (R-335), the other is the split, whichever is larger and whichever walked away. A split is a split while it
+  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). For measurement, size decides an uneven
+  divide (the larger group is the main team, the runner counted with the part he returns to) and the flag job
+  (R-335) decides only an even one (R-1108, amending R-1093), save where the part left at home is held in (R-1112) or
+  a split grows past the rest (R-1113); in his own speech, and in the report's final form, the
+  flag side is the main team. The other group is the split, whichever walked away. A split is a split while it
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
   engine names the split by who left the largest group; round 6, items 1 and 2.
@@ -406,7 +428,7 @@ energy, degen, execution; the last section says where every ruling no other page
   more, or one more against a lone monk whose side is outnumbered there or who is low on energy; not expected
   otherwise; both sides at 1.5 read "a chance for both". These names are read from the edge, not the level (R-1090, amending R-1083 and R-1089): the engine stores the measured rate on the fight's terms (R-1089), and a kill is expected of a side only where on those terms it kills clearly more than it loses; terms where both sides kill alike read "even: kills both ways", however many kills there are (five damage on three monks at eight on eight: 0.55 a minute each way, edge nought); the level stays stored beside it, and his examples are shown beside the rates. *Not built:* the next round (R-1084). A weapon character
   carrying in where a hand-off or a drop was open is a decision of its own, with no execution fault for the kill not
-  made while he carries (R-1085). Keeping eight (R-1095, widening R-1087): a team that does not run when the other has capped, or does not cap first, gives up flag advantage and risks the boost to keep eight in the fight, usual in builds that need all eight to kill; the team ahead that stays (R-1087: not one clean moment, it may come twice) makes the same choice; where both keep eight there is no decision and the play is the fight. Zugzwang needs both teams to have a flag to cap with: a flag at the stand against a flag still at home is not zugzwang and the team at the stand should cap (One v ohno 0:52). *Not built:* round 6, items 4 and 5. A state held 10 s is too short to be a moment; the length is
+  made while he carries (R-1085). Keeping eight (R-1095, widening R-1087): a team that does not run when the other has capped, or does not cap first, gives up flag advantage and risks the boost to keep eight in the fight, usual in builds that need all eight to kill; the team ahead that stays (R-1087: not one clean moment, it may come twice) makes the same choice; where both keep eight there is no decision and the play is the fight. A wait after a cap is never free: a team not running gives up potential flag advantage from the second it stops until it has a full back-up (its flag capped and a flag in hand, or safe on the ground, right next to the stand), measured on R-408's tally as the tally it would hold had it kept running less the tally it holds (R-1099). Zugzwang needs both teams to have a flag to cap with: a flag at the stand against a flag still at home is not zugzwang and the team at the stand should cap (One v ohno 0:52, confirmed on the corrected facts, R-1096). A flag carried before the doors open and left in its own base is a flag at home, for whether a team can run and for keeping eight (R-1097). A flag run and a double run pay, beyond the runner's seconds and the fight's terms without him, two things: the carrier is not there to split or to defend a split, and he has no weapon sets while he carries (more interrupts, less output, more death risk); a double run pays the same and buys the tally and their runner drawn out (R-1100). Flags are also run to avoid deaths, not only to make a kill (a team strong eight on eight, or playing for 28), so every decision carries kills made and deaths taken apart (R-1101, adding to R-1082). Flags and splits are different decisions: a team that runs can also split, and a team that has split still chooses at its cap whether to run; a turtle is a full collapse that never leaves the base, not a choice of its own (R-1102). *Not built:* round 6, items 4 and 5. A state held 10 s is too short to be a moment; the length is
   measured from his commentaries (R-1080).
 - Timing: an answer within about 15 s is on time; 60 s is late (R-116). After kills at their base, the NPC job needs
   the time to reach the pit before their base res; otherwise the job is to be out, or set for the fight, when they res
@@ -456,7 +478,10 @@ energy, degen, execution; the last section says where every ruling no other page
   going to collapse, whether or not it reaches the split (R-508). *As built:* five or more making for the split
   (400 nearer in 4 s to where it stood), or all the team but one on it or making for it, for 4 s; told 4 s after the
   turn began; 12 s of making for it when the team does not reach it; the team arriving is the same collapse. A whole
-  team found on a split with no turn read before it is still a full collapse (six or more on it, five gone home).
+  team found on a split with no turn read before it is still a full collapse (six or more on it; on main also five
+  gone home). The went-home clause (five or more of the defending team gone home at some time after) does not make a
+  full collapse (R-1114; hold v RACK 7:00 to 7:46 is a split of two with nobody defending it); it is out under
+  `GVG_MAIN_BUILD` on r6-rebuild and comes out of main with round 7.
 - A collapse that kills within seconds is a collapse (his words on NwAy v ohno 5:24 and QenK v Fun 6:37: "both
   mainteam collapses and should be read as such"). *As built:* the seconds at the end of a split that had not been
   outnumbered, in which players come to it from their main team's fight and kill it, are told as a collapse however
@@ -624,6 +649,13 @@ energy, degen, execution; the last section says where every ruling no other page
   The route to the better call (R-1038, adding to R-1032): his hypotheses tested on their direct results (a kill,
   deaths, the flag in), each then priced; a hypothesis with too few cases to test is a result, not a failure; new
   hypotheses come from the blind situations he judges, not from rules he frames cold.
+  A decision is told as a trade, and what it did is read as the same fight with those players back (R-1104). The
+  direct results come first and the win chance is read from changes to them: each decision is stored as a trade in
+  the game's own units, each side priced at that second after the one fit of the price (R-1055) and netted, and a
+  decision is called wrong where its net is clearly below nought and that holds on matches not seen (R-1106). A split
+  is priced with the players who answered it back with it, against the plain fight that would have been there; the
+  same for a flag run that draws their runner out (R-1107, his working view, counted both ways before a play reads
+  it). The answer to a split may also buy the ratio in its own fight and at the front (R-1103).
   One Opus builder drafts and runs each test from the checklist (`docs/WORKFLOW.md`, "Hypotheses"); Fable Analysis
   frames an unclear reason as a hypothesis, reads each batch before he sees it and decides what becomes an engine
   reading (R-1039).
@@ -932,7 +964,10 @@ energy, degen, execution; the last section says where every ruling no other page
 Every ruling in the register is either cited on a current page (this one, `docs/EXECUTION.md`, `docs/ENGINE_NOTES.md`,
   `docs/REDESIGN.md`) or named here, once, with where it stands. The register keeps every line and is never
   renumbered; this section is replaced in place. The standings are Claude's judgement (R-870), his to turn round.
-  Counted 2026-11-29: 223 rulings of 780; the rulings of that day are on the pages they changed.
+  Counted 2026-11-29: 223 rulings of 780; the rulings of that day are on the pages they changed. R-1096 to R-1109
+  (2026-12-08) are each cited on a line above (flags, splits, counting players, the decisions and their price), so
+  none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below. R-1028 and R-1116
+  (2026-12-11, what Fable reads and runs itself) are process, below.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -976,8 +1011,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
     The engine's old pages on the Model tab: R-287 (the model page stays, R-873). Retired earlier by a later ruling:
     the blind test (R-284 by R-843), kiting in the model (R-283 by R-863). Not built and waiting: R-291 (healing on
     the pit NPCs by which NPC and what kind of heal: REDESIGN.md, "What waits").
-- **Process, carried by `CLAUDE.md` and the notes** (30): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
-  R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870. How Claude works (the
+- **Process, carried by `CLAUDE.md` and the notes** (33): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
+  R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870, R-1115 (round 7 builds
+  no Step 8), R-1028 as amended by R-1116 (Fable reads output an Opus session produced and runs only one-game
+  checks itself; in `docs/WORKFLOW.md`, "Holding these rules" (5)). How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
   model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
   in the words of `CLAUDE.md` or of `docs/ENGINE_NOTES.md`, sections 1 to 7, 9 and 30 to 35.

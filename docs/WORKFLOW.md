@@ -48,6 +48,19 @@ that keeps failing Fable's review goes back to a Fable builder.
   the results files together, and Fable gives one digest; (3) the coordinator sends Fable no status notes (sessions
   started, runs, commits filed): only his words, a finished batch, or a question Fable must answer; (4) Fable
   replies to the coordinator with its digest or answer alone, no status block. Every builder brief says so.
+- **Holding these rules (his yes, 9 December, after round 7 used a week's Fable in a day).** All four below were
+  standing rules and were broken through handover notes. (1) WORKFLOW wins over any handover note: at every start
+  the coordinator checks the note's loop against this file. (2) A Fable builder is started for one named step
+  only, its step and reason written in HANDOFF; the next step goes back to an Opus builder unless Fable Analysis
+  flags it again (round 7's whole rebuild ran on four Fable builders from one "for a Fable builder"). (3) Fable is
+  woken once per batch of steps, never per hand-in (the loop "hand-in, read, brief" ran per step). (4) Sessions
+  are handed over by size, not only by count: the coordinator reads each Fable session's size with each batch
+  (`get_usage`) and hands it over before about 200k tokens. The plan's usage meter is read with each batch and
+  given in the **Running** line. (5) Fable reads output an Opus session produced (R-1028 as he accepted it, 11
+  December, from Fable Analysis 36's read 4): Fable may run a check itself when it is one game or one count, takes
+  minutes, and the next thing it writes depends on the answer; anything over all the development games that a builder
+  could run from a script Fable names goes to an Opus builder, unless waiting for it would mean a second Fable wake
+  for the same question.
 - **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
   asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
 - **Hypotheses (R-1039).** One Opus builder leads: it drafts and runs each test of his hypotheses (R-1038) from the
@@ -73,11 +86,15 @@ that keeps failing Fable's review goes back to a Fable builder.
   spares of its own: 2 Fable Analysis, 2 Fable Builders, 5 Opus Builders. None on the live coordinator (he starts a
   fresh one each day). Spares are named by kind, not lane, each in its own worktree with the remote tools off, and
   renamed for their job when briefed. A backup starts its own spares only on a line from him at the desktop.
-- **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). When one
+- **Sessions.** A few are kept open at once (started at the desktop, switched to Fable before the brief). Spares
+  (his word, 11 December): a few Opus and Fable spares are kept open, each in its own worktree with a do-nothing
+  first turn, so the coordinator can brief them when he is away from the desktop. When one
   grows large, the coordinator moves to a fresh one, which reads the direction note.
 - **Talking with him (R-1027).** He answers Fable directly in any Fable chat; the coordinator may just say "answer
-  Fable in chat X". Otherwise it gives him Fable's own words in full (or the file), with at most a line or two of
-  framing, never a summary, and gives Fable his words whole, never a paraphrase.
+  Fable in chat X". Otherwise it gives him Fable's own words, never a summary, and gives Fable his words whole, never
+  a paraphrase. A read with nothing for him to answer or act on goes to him as a link to the file, with one line on
+  what it is; a read with a question or action for him goes in full (pasted or attached), its questions set out (his
+  word, 8 December: "just attach the full thing if there is something for me to answer or action").
 
 ## His words, kept and handed over whole (the plan audit's change 1; R-1025, R-1026)
 - The coordinator appends every message of his, verbatim, to the private file by date (`.claude/discussion/denning-words/`,

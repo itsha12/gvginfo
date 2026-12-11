@@ -236,8 +236,13 @@ index pointing here. Read the section for a reading before changing it, and keep
   (`NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"`) are held to the AVX2 path every runner has, and each job's
   Install step says its CPU and `numpy.show_runtime()`. In 48166805524 OpenBLAS held (Haswell everywhere) but numpy's pin,
   then `X86_V4` alone, left its AVX512_ICL and AVX512_SPR paths on (machines: AMD EPYC 9V45, 9V74 and 7763, Intel Xeon
-  6975P-C). Round 6's first trial judges the completed pin: kept only if every report then matches exactly across
-  machines; otherwise dropped for good and the 1e-9 tolerance stays the rule.
+  6975P-C). Round 6's trial (48212458658, 9 December) held the completed pin in every x64 job (numpy on X86_V3,
+  AVX-512 off): 15 of the 18 report files byte-identical to 48166805524; 3 differ, all in group c (account_cases,
+  opening_cases, res_cases; at most 4.7e-14). Group c ran pinned on an AMD EPYC 9V45 there and unpinned (Intel Xeon
+  6975P-C, numpy's AVX-512 paths on) in 48166805524, so the trial could not tell the pin's own effect from a machine's:
+  every group ran on 4 cores in both. Kept (the co-ordinator, R-899): the next trial judges it, by comparing group c's
+  files with 48212458658's, group c pinned on two different machines; kept only if they then match exactly, otherwise
+  dropped for good and the 1e-9 tolerance stays the rule.
 - The rest of a full run (`tools/golden/trial_output.sh`, a trial's families job): the win chance (`cases.py winchance`, which
   the exporter needs) and main's Execution rows run side by side, each reading the plays file through its store (2.3 and
   2.2 GB, 84 and 17 s in 48166805524; one after the other before, 194 s with the cards). The Flag advice cards
@@ -2733,6 +2738,63 @@ index pointing here. Read the section for a reading before changing it, and keep
   `main_fight_cases.json` and `split_cases.json` differ beyond the sixth digit only. The price used is the stand-in's (R-904); the win
   model's held-out test: 83% right, log loss 0.3813 against 0.494 from the strength gap alone.
 
+- Round 6, item 4 (branch `r6-flags`; R-1081, R-1095; brief `docs/fable/round6-item1-brief.md` section 6; mends from Fable Analysis 28's
+  read, 8 December): `flagstate.py` gains stored readings, judged by nothing (R-496).
+  - `run_at(M, t)`: each team's flag in the four words of `flag_at` and, while it is out (carried, or in hand at the stand), the carrier's
+    running seconds to the stand (`run_s`, his distance over CARRY_SPEED; 0 in hand at the stand), the distance's source each second
+    (`dist_how`: "walked", `hallmap.walk` to the stand, else "straight line: no walk from here") and `towards`; `diff_s`, team 1's less
+    team 2's while both flags are out; `next_s`, each team's seconds to its next cap from wherever its flag is (out: `run_s`; at home or on
+    the ground: the nearest living player's walk to it at RUN_SPEED and the flag's walk on to the stand at CARRY_SPEED), `next_diff_s`;
+    `lies_in` for a flag on the ground (own base, field, stand, enemy base); and `gaining` (R-1081), the team nearer its next cap on
+    `next_s` while it is not ahead on the tally, read only while a flag is out on one side at least. Speed skills are not read: every
+    carrier walks at CARRY_SPEED and every walk to a flag is at RUN_SPEED.
+  - "In hand at the stand" (the standing of `flag_at`, and so the stored state) reads the capture's own reach: the carrier stands within
+    CAP_REACH = 250 (straight line) of the stand (`hallmap.stand`), not in the labelled stand or greater stand areas as first built
+    (`IN_HAND_BY` = "area" keeps the old reading for counts; without a labelled hall there is no stand point and the area reading is used).
+    Measured: the capper's distance to the stand at the second of the capture (the nearer of the two whole seconds around it), at all
+    1,020 captures of the development set: median 69, 90% within 154, 99% within 237, 8 beyond 250 (six runners still moving, 255 to 316,
+    and two data faults of 6,461 and 9,085). The rest of the rule is unchanged (R-482: always for the stand's holder; for the other team,
+    kept there HOLD_S, or left without capping, or capped BOOST_LATE_S or less before the holder's boost). Under the area reading, 607 of
+    the 1,020 captures, and 87 of the 119 that moved the lead by less than PART_RUN_GAIN, had seconds "in hand at the stand" further out
+    than reach (11,464 of 12,566 such seconds on captured flags): the labelled areas reach far past where a capper stands. Flag-seconds in
+    hand at the stand on the development set: 14,715 under the areas, 623 within reach; the rest now read "carried", most of it a backup
+    waiting a second or two from the stand. `jobs.flag_plays` keeps its own reading (not this lane's file). One v ohno 0:41 to 0:52: One's
+    Mesmer stands 1.2 to 1.9 s from the stand and the standing turns between "in hand at the stand" and "carried" as he moves.
+  - `lying(M, tm, t)`: where a flag on the ground lies, from its last carrier's last position, or, for a flag put down before the match
+    clock (no positions then), from gvg.report's flag object recorded at the put-down (`Match.extras().flag_objects`, R-481). Checked
+    first (R-707): at 943 put-downs of the development set (captures left out, where the object reappears at a spawn), the flag object
+    within 1.5 s against the carrier's position: median 119 apart, 645 within 200, 824 within 300, 925 within 1,000 (the far ones match the
+    other team's flag object). Read so on 1,108 team-seconds; 1 put-down with two objects at once is not read, said. The place: own base,
+    field, stand (stand or greater stand area), enemy base, by `hallmap.place`. Flag-seconds on the ground: own base 31,840, stand 6,423,
+    field 1,955, enemy base 495. A flag lying in its own base reads "on the ground" (where it is) and counts as at home for whether a team
+    can run (`decisions.could_run`, R-1014) and for keeping eight (C1b in `decisions`), by `home_for_run` (Fable Analysis 28).
+  - `cap_links(M)`: every capture with the capping team's lead just before and with the cap landed (sized as `flagchain` sizes a cap link),
+    `held_s` (the seconds the stand had been held by the other team when it was taken, from `flagchain.holds`; None on a free stand: read on
+    933 of 1,017; stored for "gaining across exchanges", which is asked of him, and called nothing), and every chain whose span (reset to
+    `to`) holds it, with its place in that chain's story. Every capture in a chain's span is a link (Fable Analysis 28, mend 2): one that
+    moved the lead by less than PART_RUN_GAIN (a flag already in hand counts a full flag, R-408, unchanged) is marked `small` and has
+    `stored_in` None, because `flagchain`'s own stored links still leave it out (that file is not this lane's). 1,002 of 1,017 captures are
+    links (114 of the 119 small ones); 15 lie in no chain's span.
+  - `record(M, over, nm)`: the per-second block stored as `decisions.bodies["flags"]` (standing and carrier, the stand's owner, `run_s`,
+    `towards`, `dist_how`, `next_s`, `next_how`, `lies_in`, `diff_s`, `next_diff_s`, `gaining`, `caps`; about 15 to 50 kB a match).
+  - TOWARDS_S = 3 s (decided by Claude, accepted by Fable Analysis 28 as a smoothing that judges nothing): "towards" when the carrier is
+    nearer the stand than TOWARDS_S before (or than at the carry's first second, if it began since; not read at that second). On the
+    development set, of the carried seconds with a distance: at 2 s, towards 42,351, not 14,039, not read 3,571; at 3 s, 43,515, 12,880,
+    3,566; at 5 s, 44,731, 11,675, 3,555. The choice moves about 1,200 seconds each way in 60,000; nothing reads it.
+  - Decided by Claude (accepted by Fable Analysis 28): `next_s` and gaining read a flag at home or on the ground too (on "both flags out"
+    alone his Men v HC 9:49 gaining call is not held: HC's flag is at home); gaining needs a flag out on one side at least (with both at
+    home, SKT v Team 0:50 to 5:19, `next_s` alone read a team "gaining" with no run under way).
+  - The development set (82 matches, 92,250 match seconds), at the mends: flag-seconds at home 83,121, carried 60,042, in hand at the stand
+    623, on the ground 40,714; every carried second with a living carrier has a walked distance (no straight line used); `next_s` not read
+    on 215 team-seconds (133 no living player with a place, 81 a dead carrier, 1 two flag objects); gaining 30,496 s.
+  - The checks of the brief (in the hand-in): Men v HC 9:49 gaining Men; Crew v hook 3:45 gaining hook in both games of that name,
+    fae27012 and 07b6b99a; hdm v Men's chain calls (H18 3:53 reads Men gaining second by second, where he called hdm; his sense across
+    exchanges is the `held_s` trend: Men's holds 68, 66, 30 s, hdm's 10, 13, 18 s); One v ohno, ohno's flag lies in its own base from
+    before the clock to 4:10 (placed from the flag object, `next_s` read), One's flag in hand at the stand from 0:32 with nothing capped,
+    returned at 0:53.6, and ohno's first capture at 5:08 a small link; SKT v Team, SKT's flag carried to 0:11 (not in hand: 2,828 from the
+    stand), put down and returned at 0:23.5. The two facts first filed wrong in R-1095 were Fable Analysis 28's, corrected on main
+    aa3cb71b; the reading was left as the replay shows it.
+
 ### 50. The kill to make as a measured rate: the record (round 5, item 11; R-1084, R-1086, R-1088, R-1089; `killrate.py`, branch `r5-ratio`)
 - What it is. A stored record only (`moments.R5_RECORDS["kill_terms"]`, stored as `kill_terms` beside round 4's records); no play, job, call or
   result reads it (R-496). The reading's own module is `killrate.py`. For every second to `Moments.over`, every fight holding both teams
@@ -2784,6 +2846,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   about 0.78 MB a match as written (0.84 MB with kills ahead so far, checked the same way).
 - Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
   taken up again where it stopped.
+- Round 6, item 3 (branch `r6-killrate`; brief `docs/fable/round6-item1-brief.md`, section 6): two more stored fields on each side of each
+  fight, read by no play, term, label or table, and no win chance anywhere. `strength_gap`: the team's strength gap before the match from its own
+  side, `strength.strength_gap`'s blended gap read as `nodes.py` reads it (each gap from results before the match; read once a match, never
+  refitted here), the same on every second; `strength_gap_not_read` says why where there is none. `monks_dp`: {backline monk: death penalty %}
+  for the side's backline monks in the fight at that second (negative, the part of his morale below nought, as `features._dp_monks`; a boost
+  counts nought, R-966); {} with no backline monk in the fight; a monk who has died before the second with no morale row at or before it is not
+  read and is named in `monks_dp_not_read` (R-460). Monks are stored by name (`moments._r4_name`, read, not changed), since `monks_dp` is not
+  among `moments.R4_AGENT_MAPS`; both fields are in the stretch key, so a stretch ends where either changes.
+- Checked (8 December, development set, 82 matches, Python 3.14, against main f7a4cae6's own run): 0 errors; `compare.py`, 6,935 plays the same,
+  none changed, gone or new; every stored key the same but `kill_terms`, whose seconds are the same but for the two fields; `review.py score`
+  with main's key, 323 Classic rows pass, the score the same line for line. On 256,032 side-seconds: neither field unread anywhere; a monk
+  with some death penalty on 50,891; no backline monk in the fight on 40,157. The record 0.91 MB a match as written (0.84 before).
+- The monk ratio table made again from this record (a scratch script outside the repository, the co-ordinator's notes `r6-killrate/`): by
+  kills ahead, by the strength gap alone, by their monks' death penalty alone, and the two together, each cut cell with its seconds and
+  matches so thin cells are seen. Its cuts are the table's, not the engine's; on the development set it is no finding.
 
 ### 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`, branch `r5-decisions`)
 - What it is. A stored record only (`moments.R5_RECORDS["decisions"]`, stored as `decisions` beside `kill_terms`); no play, job, call or result reads it
@@ -2889,3 +2966,90 @@ index pointing here. Read the section for a reading before changing it, and keep
   moments, execution records and measures, the valued measures). 8ba7170e's numbers play reads as round 4 and run 47943394489 had it, so the
   one spoiled run was 47953810332, and round 4's stored digest needs no making again. The report files that differ from the branch's (made
   5 December, before rounds 2 to 4) give the same figures as run 47943394489, made before the fix.
+- Round 6, item 4 (branch `r6-flags`, ENGINE_NOTES 49 for the readings): `elsewhere`'s `gaining` at a decision's start and end is now
+  `flagstate.run_at`, the same function as `bodies["flags"]` each second, so the two cannot disagree; the reading before it (flag part
+  plus the following runner's, while not ahead) is kept beside as `gaining_parts`, and `run` holds each team's `run_s`, `next_s`,
+  `diff_s`, `next_diff_s` and `nearer`. Each "after our cap" carries `chain_at_cap` (`flagstate.cap_links`: the lead before and after,
+  `held_s`, the chains whose span holds the cap and its place in each, a small one marked). R-1014's flag test (`could_run`) and C1b
+  (`held`, keeping eight) count a flag lying in its own base as at home (`flagstate.home_for_run`). The flag's standing every decision
+  reads comes from the stored state, so "in hand at the stand" there is now within capture reach (ENGINE_NOTES 49): `held_at_stand`
+  on a flag run and the "flag in a fight" branches move with it. `bodies["flags"]` is the per-second block of item 4. No play reads any
+  of it (R-496).
+
+### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
+- What it is. A stored fact only: the key `facts3.split_space` of the match's record, through `facts3.add`; the one key this work adds. No play, job, call or result reads it
+  (R-496). Spec: Fable Analysis 28, `r6-walk-cover/fa28-read.md`, "When 2b's storing is built", with its read 5: the split is the split record's,
+  its players and its seconds; the names of round 6, item 2 (`Moments._named`, not ready) give only the groups it travels in, because they date a
+  split about 26 s early.
+- Which splits, which seconds. Every split record of `Moments.attempts` (kind "split", not a lone "other", not left behind, as `situation` reads
+  it), at every reading (`SPLIT_STEP`, 2 s) from its crossing (`t_in`) to its end (`t1`) at which one of its members is inside his own span on it
+  (`from` to `to`: his spells on the enemy's ground) and alive. Those are its players at that second.
+- Past "main team joined" (Fable Analysis 29, read 2 (b); R-1093, R-1094: two groups are two teams until they properly merge). A record that ends
+  "main team joined" is read on past its end with the players it had at its last reading, until they are merged with their team by R-1094,
+  read directly (Fable Analysis 29, read 4 (b)): a monk of either group (`Moments._healers`) within CAST_R of a player of the other, held JOIN_S
+  (12 s) as `_followed` holds (breaks shorter than JOIN_S not counted), the other group being its team's main team at its last reading less its
+  own players; the second the hold begins is the record's `merged_at`. Read alike with the switch on or off. Or until they are dead,
+  or none of them stands on the enemy's ground; those readings carry `after_record_end`, and the record's `after_end` says why they stop. No play
+  moves: the split record still ends where it did (the mend at the root, `_over` asking R-1094's merge, is the main-team rebuild's).
+- Each reading. `who` and `n`; `in_fight` (enemy players in its fight: the followed fight of `_followed` holding most of its players, read alike
+  with the switch on or off); `enemies`, every living enemy player not in its fight, `[role, walked, s]` from where he stands to the nearest of
+  its players, and each one's walk to the place `out` walks to (`to_out_walked`, `to_out_s`: whether the defenders can cut it off); `dead`,
+  every dead enemy player with the seconds to his base res (`GameState.next_res`), apart from the living and not counted in `outnumbered_s`;
+  `own_monk`, its team's nearest monk not on it (a monk as R-1094 and `killrate` read him, `Moments._healers`), his walked seconds to come within
+  CAST_R of one of its players, 0 when he is; `outnumbered_s`, if they turned now, the seconds until the enemy in its fight is one more than its players (R-441): those in its
+  fight count at 0, the others by their running seconds, 0 when it already is; `own_nearest`, its own seconds to its team; `out`, its seconds out
+  the way it came: each player's walk back to where he last stood off the enemy's side before his span on it began, the slowest of them.
+- With the switch off and on. Stored both ways (`SPACE_SWITCH_OFF`). With the fights switch off, from the split record alone: `own_nearest` is the
+  nearest team mate not on it. With it on, two parts more from the names: `groups`, the named groups its players travel in, and `own_nearest` is
+  the nearest named group of its team holding none of its players. Every other figure is the same both ways (checked on fae27012: equal but for
+  those two parts).
+- The turn (R-508). Read on the split as `jobs` reads a full collapse on the split record: an enemy is making for it when he is TURN_CLOSE
+  nearer, over 4 s, to where its players stood 4 s before; the team has turned when five or more make for it, or all but one are on it or making
+  for it, held TURN_S, one missed reading inside no break. From the turn: `split_moving` (its slowest player's walk out TURN_CLOSE shorter than
+  4 s before, the mirror of an enemy making for it, or the record's end with a player of it alive), `defenders` (the enemy in its fight one more
+  than its players, R-441), `help` (a player of its team not on it at the turn in its fight: the first team mate in its fight), `monk_in_range`
+  (the first reading at which `own_monk` reads 0: its team's monk within casting range of it). Each with a `_why` when None.
+- Two things that move it (Fable Analysis 29). "The enemy in its fight" is `_followed`'s: if his answer on small groups changes `_followed`, it
+  moves with it. Seconds are an unboosted run: speed skills and snares are not read.
+- Walked, never straight. `Hall.to_any` and `Hall.frm_any` give the walk to or from the nearest of several points: the same cells, steps and
+  teleporter hops as `Hall.walk` (R-316), run by scipy's shortest paths (the pure walk took 68 s a match; this takes about 4). Checked against
+  `Hall.walk`: 6,000 of 6,000 random cell pairs on five halls, teleporter halls included, within a unit, and the same 18 that cannot be walked.
+  Seconds are the walk at RUN_SPEED, as `flagchain` and `jobs` read a walk: a free run, unboosted.
+- Not read, and why (R-460). An enemy with no place at that second; a place that snaps to a piece of the outline cut off from the rest
+  (section 39); no team mate or group off it alive; a player with no second off the enemy's side before his span. `outnumbered_s` is None when the
+  enemy alive cannot make one more than it, with the count. A turn's figure is None, with why, when it does not happen by the record's end.
+- Decided by Claude, for him or Fable Analysis 28 to overrule. "Per second" is per reading (2 s), the split record's own step. "The way it came" is
+  the walk back to where each player stood last off the enemy's side, not the route he walked in. "From the enemy's turn" is the turn as it
+  happened, read by R-508's built test; "if they turned now" is `outnumbered_s`. Its fight is `_followed`'s, not `Moments.fights`, so that the
+  switch off does not read the chain of nearness (at fae27012 5:06 the chain puts seven of hook in the four's fight, `_followed` none). Dead
+  enemies are listed apart with their seconds to the res (Fable Analysis 29). For the reading on past "main team joined": the other group of R-1094's
+  merge is the main team (`M.main_team`) at the record's last reading, kept fixed; a team mate who is not in it then is not looked for. Its way out, for each enemy's walk to it, is the
+  place the slowest of its players walks back to. A monk "within casting range" is within CAST_R in a straight line of one of its players.
+- Tested against. Crew v hook fae27012 (situation 6; https://gvg.report/report/fae27012-dd9a-5d52-a821-89a22a89d957#map). The split record has
+  Crew's four (Fire Ele, Air Ele, Ritualist, 8 Monk) leaving at 3:29, across at 4:58 and ending at 6:38 ("main team joined"). At 5:06: nobody of
+  hook in its fight; the walks from hook's nearest three to the nearest of the four are those of the count (Stand Mes 1,656, Prot 1,938, Warrior 1
+  2,114 walked: 6.1, 7.2, 7.8 s); outnumbered in 16.4 s if hook turned then; out the way they came 21.8 s; Crew's main team 22.4 s away (switch on;
+  off, Crew's Prot, the nearest team mate, the same 22.4 s); Crew's nearest monk (its Prot) 18.1 s from casting range; hook's Stand Mes and Prot
+  16.5 and 16.9 s from the four's way out; hook's Mes/A dead, 54 s to the res. The split record ends at 6:38 ("main team joined": from 6:40 `_over`
+  reads all eight of Crew as one main team push, R-364); read on past it: the four stay their own R-1094 group to 7:08 and are merged with Crew's
+  team at 7:10, where the readings stop. 6:40 (after the record's end): three of hook on them, outnumbered in 20.5 s, Crew's main team 19.8 s,
+  Crew's 7 Monk 14.3 s from casting range. 7:04: seven of hook on them (from 6:56), Crew's main team 8.1 s, its Prot 7.1 s from casting range;
+  7:06: 5.9 s and 4.8 s. hook's turn began 6:32: the four start out 12 s later (6:44); hook one more than them and Crew's help both at 6:56.
+- The count behind the reading on (superseded by the direct test below: it read the merge by the stored groups, which ran late, HC v Team
+  9b5cdf62 at 15:16 for 13:19; read only, development set, switch on; `r6-split-space/mtj_count.txt`): 151 split records end "main team
+  joined", in 54 matches; at the record's last second 150 are not merged by R-1094. Of those, 121 merge later (median 40 s; 15 within 6 s, 12 in
+  8 to 12, 27 in 14 to 30, 10 in 32 to 60, 57 after more than 60), 13 die first, 15 never merge; in 49 its players have all left the enemy's
+  ground before any merge. 17 of the records fall on 44 of his marked split rows (same match, the times overlapping), all 17 not merged at the end.
+- Checked (development set, Python 3.14, against `r6-fights` 83c34bf5, `tools/golden/compare.py` and `review.py score` with main's key at 38c41940).
+  Switch off: 6,935 plays the same, 0 changed, gone or new; in the records only `facts3.split_space` differs (82 of 82 matches); 322 Classic pass, 0
+  fail. Switch on: 7,049 plays the same, 0 changed, gone or new; only `facts3.split_space` differs; 314 Classic pass, 8 fail, the same eight as
+  `r6-fights`; `jobs.selfcheck` 0 both ways. Both ways: 474 split records, 30,238 readings (4,509 after a record's end), 172,428 enemy entries (none
+  not read, nor their walk to its way out), 5,766 dead entries; `outnumbered_s` not read at 140 readings, `own_monk` at 409, `own_nearest` at 71
+  off and 479 on (no named group of its team holding none of its players). Of the 145 records ending "main team joined" with readings, the readings
+  past the end stop at R-1094's merge 93 times, off the enemy's ground 34, the players' deaths 9, the match's end 9. Seconds from the record's end
+  to the merge: median 13 (quartiles 6 and 37); 24 within 6 s, 21 in 8 to 12, 22 in 14 to 30, 7 in 32 to 60, 19 after more than 60. The longest:
+  OG's Monk, Hammer and Ritualist in 84586253, three records (ending 5:36, 7:56, 11:58) read on to 20:30 (894 s), the three on the enemy's ground
+  and away from OG's main team throughout. Spot checks: Crew v hook fae27012 merged at 7:10 (the same as Step 0); HC v Team 9b5cdf62, 9:52 to
+  13:14, merged at 13:19 (Step 0: 13:19); Men v hold 572c2f95, 9:18 to 10:40, merged at 11:04 (Step 0: 11:07; Men's main team at 10:40 is its
+  Ranger alone, so the other group is that one player; reported, not tuned, R-465). 348 turns: `split_moving` read at 334, `defenders` at 261,
+  `help` at 182, `monk_in_range` at 133 (fae27012: not by its last reading, 7:08).

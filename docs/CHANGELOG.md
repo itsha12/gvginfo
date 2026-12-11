@@ -2,6 +2,31 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-11 (R-1116 filed: R-1028 as he accepted it; documents only)
+- R-1116: Fable reads output an Opus session produced; it runs a check itself only for one game or one count, in
+  minutes, when its next line depends on it; runs over all the development games go to an Opus builder unless that
+  means a second Fable wake (his words "I accept Fable's answers on R-1028."; fa36-read-4 section 3). R-1028 marked
+  amended. DEFINITIONS: R-1028 and R-1116 under process. HANDOFF: next ruling R-1117. WORKFLOW unchanged (4712b4c1).
+
+## 2026-12-11 (R-1112 to R-1115 filed: his answers of 10 December; documents and data)
+- R-1112 Apes v cope 6:28 (b: the five a split, cope's return a full collapse); R-1113 hdm v Men 26:00 (a: a split that
+  grows stays the split); R-1114 hold v RACK 7:00 (a: an undefended split of two, the went-home clause out); R-1115 round 7
+  drops Step 8. R-506 and R-1108 marked where they stand.
+- DEFINITIONS: splits (the held-in base, the split that grows, size's exceptions), collapse (the went-home clause), the
+  standings section. Review key f1-d492-19: his answer under `answered`, no new check (written with round 7's build).
+- HANDOFF: Open for Denning says they are filed; next ruling R-1116. No engine change.
+
+## 2026-12-09 (round 6 merged into main: round-6 0ac5f4e3; trial 48212458658)
+- Joined: r6-fights 83c34bf5 (fights by who fights whom, behind GVG_FIGHT_BUILD, off), r6-flags d0b1bb42 (stored flag facts), r6-killrate
+  7dae97a0 (strength gap and monks' death penalty in kill_terms), r6-split-space c6d4bdd9 (`facts3.split_space`, ENGINE_NOTES 52). One conflict,
+  ENGINE_NOTES only (section 51's last bullet and section 52 both kept).
+- Development check 48210096484 (switch off): 6,935 plays the same as main, 322 Classic pass, selfcheck 0; the record differs from main only in
+  kill_terms, decisions, state, state_moments, job_stretch, flag_chain, facts3.split_space. Switch on (local): 314/8, selfcheck 0.
+- Trial 48212458658 green: 322 Classic, 15 truths, digest with no difference in any of 1,010 matches; 322 Classic again on main's key 7025f318.
+- The numpy pin: all x64 jobs on X86_V3; 3 of 18 report files differ from 48166805524 (group c, at most 4.7e-14; pinned EPYC 9V45 against an
+  unpinned Xeon 6975P-C). Kept: the next trial judges it, group c pinned on two machines against 48212458658's files (ENGINE_NOTES 9).
+- Denning's tables from the trial's record written outside the repository (round6-tables.md); the 7 on 8 rates (item 3b) are not built.
+
 ## 2026-12-08 (branch r6-rebuild: the fights of a second by his rule, R-1110; the main-team rebuild, step 2)
 - `Moments._acts_raw` reads a second by who can cast on whom, linked player to player (CAST_R by `_reach`); no act joins anybody. The cores of
   acts, the aggro bubble, the heal, step 4b's monk reach and `GVG_FIGHT_ONE_TEAM` are out. `_followed` unchanged. Behind `GVG_FIGHT_BUILD`.

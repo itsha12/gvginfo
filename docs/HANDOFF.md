@@ -8,69 +8,79 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Seven questions of round 6 (put in the chat 8 December night, each in full; nothing waits on them to build behind switches):
-1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10); situation 6 is his account of 8 December.
-2. **A knot inside a big fight** (`r6-fights/fa28-read.md` 7): a knot is part of the big fight while within casting
-   range of its own team's monks there, a fight of its own past that (his R-1094 used for fights). Recommended (a).
-3. **One v ohno corrected** (R-1095's example, from the flag objects): One had its flag at the stand 0:32-0:52 and did
-   not cap; ohno's lay in ohno's base from before the clock to 4:10. (a) his reading holds: cap at 0:32-0:52, then
-   both keep eight. Recommended. And: is leaving the flag by the back door before the doors open usual?
-4. **"Gaining" across exchanges** (hdm v Men H18 3:53): also stored as the trend of holds (68, 66, 30 against 10, 13,
-   18 s). Recommended (a).
-5-8. **Item 5's design** (`docs/fable/round6-item5-design.md` 7): Q1 a decision told as a trade, no verdict; Q2 its
-   price as the same fight with those players back; Q3 a wait costs from the last second a run would still have got
-   there; Q4 the other team's choices listed. Recommended (a) for each; Q4 the lists as written.
+1. Nothing waits on him. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
+rules" (5); filed as R-1116, 1bacbdca).
+**Answered 10 December, filed as R-1112 to R-1115 (11 Dec, 5806f487):** Apes v cope 6:28 b (R-1112); hdm v Men 26:00 a
+(R-1113); hold v RACK 7:00 a (R-1114, key f1-d492-19); round 7 drops Step 8 (R-1115). Set 3: six marked, read by Fable
+Analysis 36 (read 4, section 4); his note on situation 2 was right (the page read a cap on one side only); not scored.
 
-**Answered, kept for reference:** the plays file's memory (8 December night: build the store by match and part,
-moment records included, after 3.14 merges; plan `docs/opus/store-build-plan.md`; the co-ordinator runs it without him,
-hands off builders and itself, and may use every spare, Fable spares switched to Opus if needed, one or two Fable kept).
-Fable Analysis 28's batch 1 (8 December night: R-1093 two groups are two teams until
-they properly merge, with the split's answer; R-1094 the merge; R-1095 keeping eight, One v ohno not zugzwang; situation 6
-into the review key in his words; what a build wants measured, with his corrections; round 6's list `docs/fable/round6-list.md`).
-Batch 6 (8 December: situation 6 a split of four; round 6's list agreed; the grid). Batch 5 (7 December night: round 5 merged; R-1091, R-1092; set 3 kept; he commentates
-HC v Men and Men v yM; claude/opus-unpriced-1338c1 kept as it is, left out of every branch clean-up; gaining on flags
-fourth in round 6; nothing overruled). Earlier answers: R-1055 to R-1090 (search RULINGS); the fuller list is HANDOFF
-at 32aea2ba. Parked by him (6 December): the old marking list, the last minutes' view, the team report's 13 points.
-Not blocking: one more commentary, a long eight on eight to a Lord push or 28:00.
+**Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
+closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
+**Answered 8 December, late night:** One v ohno, "gaining", item 5's design Q1 to Q4 and his notes on what a run, a
+double run and a wait cost: R-1096 to R-1104 (6470f9f6). **Answered, kept for reference:** Fable Analysis 28's batch 1 (8 December night: R-1093, R-1094, R-1095; situation 6
+into the review key in his words; round 6's list). The plays file's store (built and merged, fd624878). Batches 5 and 6
+(7-8 December). Earlier answers: R-1055 to R-1090 (search RULINGS); the fuller list is HANDOFF at 32aea2ba. Parked by
+him (6 December): the old marking list, the last minutes' view, the team report's 13 points. Not blocking: one more
+commentary, a long eight on eight to a Lord push or 28:00.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-08, night; rulings to R-1095, SO THE NEXT RULING IS R-1096)
-- Main fd624878: Python 3.14 (3b82fdaa, Development check 48141894737) and the plays-file store (trial 48154934632,
-  Development check 48161477371; reports peak 2.2-4.0 GB, was 15) merged. Round 5 merged before (32aea2ba).
-- Fit of record: batch 18 (Train batch 47206431538); no Train batch until the price fit (R-1055); price under review.
-- Fable Analysis 28 (local_360d191d) leads round 6; Fable Analysis 27 handed over (NOTES/fa27-handover.md), keep for questions.
-- Co-ordinator from 8 December evening: local_697282a1 (was BACKUP co-ordinator 1). Working: export-fix (bk3-ob-5,
-  local_5ffb14e5); round 6 (spec docs/fable/round6-item1-brief.md, bc99f076): item 1 r6-fights (Fable, local_b009512d),
-  item 2b's walk count (Opus, local_af39f033, read only), item 3 r6-killrate (local_25c74f6c), item 4 r6-flags
-  (local_bd479783); Fable Analysis 28 writing item 5's design. Hand-ins in the co-ordinator's notes folder, r6-*/.
-  BACKUP co-ordinator 2 (local_132540b2, bk4-*) stays spare. Spares fetch main before work.
-- Branches kept: r5-f1, r5-f2, r5-f3, r5-joined (the fit's build, off), r5-main-team (round 6 item 2), r5-fights
-  (round 6 item 1), py314-switch, claude/opus-unpriced-1338c1, the data branches.
+## State (2026-12-11; rulings to R-1116, filed 11 Dec, SO THE NEXT RULING IS R-1117)
+- Main: round 6 merged (ef228b61; trial 48212458658 green, no play moved, 322 Classic). Review key 322 Classic with his
+  answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
+  e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of
+  record batch 18; no Train batch until the price fit (R-1055). Standing authority renewed for round 7 (9 Dec).
+- Tables (his word, 9 Dec): no new table build every round; an Opus builder (local_3f099dfe, "tables talk") sends
+  him the most recent tables and talks through what helps him in a chart; done 9 Dec: four charts (8v8 and 7v7 baseline by monk death penalty; optional by monk energy; four true match-ups, edge only; spike kill share by target death penalty band), level strength, no win chance, figures only, "thin" under 30; a one-off kept as context, not a spec for every round (notes folder tables-talk.md; his long words stay out of the repository). Built 9 Dec at his word ("build it now") from the round 6 trial's plays (run 48212458658), sent to him, nothing committed; limits on the page: the time-a-player-up clock restarts on any change, 3D v 2M thin (202 s), 7v7 on 12 kills each way. Step 8 no longer waits on it.
+- His round 6 tables, parked by him (9 Dec: he reads them and Fable's note again after round 7): `docs/opus/round6-tables.md`; Fable's note for him `docs/fable/fa29-tables-for-him.md` (rows
+  are one side's position, any numbers: renamed at Step 8, true mirror rows first).
+- Round 7 = the main-team rebuild, on r6-rebuild 9d18a73b: the fights by his rule (R-1110) under `_followed`, mends A
+  and D, `fights_now` stored; GVG_FIGHT_BUILD on by default there (322/0 at the switch, scored with a scratch key copy
+  with live_at made live and retires_at retired); review.py reads `fights_now` checks. Step 4 (the main team,
+  GVG_MAIN_BUILD, off) stopped twice: 295/27, then 293/29 (rebuild-step4b.md); Fable Analysis 30's read 1
+  (docs/fable/fa30-read-1.md) withdraws the design's steps 1 and 2; the hold of the name built on r6-rebuild 27dfb63b
+  (GVG_MAIN_BUILD, off; 322/0 on); Step 5 closed with the hold alone (fa31-read-3.md: 5a' passed 322/0 but told
+  false plays; 5a moves into Step 6). GVG_MAIN_BUILD off until his two-part answer, then one measured step on the name
+  at that shape (fa31-read-4.md: elsewhere the hold is a gain). r6-rebuild 6349cf58 (ENGINE_NOTES 13, documents).
+  Step 6 (fa32-read-1.md; shrunk by fa32-read-2.md to the record's own spells, then 5a') being measured by builder 3; Men v hold
+  10:40 moved to Step 7. Decided by Claude: builders report size and defenders at his marked split rows beside the
+  score; whether the key takes them as checks is left to the checkpoint. Not built: Step 1, read 6's
+  principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
+  (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
+  documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
+- Sessions (11 Dec): live co-ordinator local_d4f793a9 (bk5-coord's worktree); Fable Analysis 37 (local_82bf02a8,
+  worktree fa37) reading N2 and g2 (fa37-brief.md). Spares, each in its own worktree, remote tools off: Opus
+  spare-ob-1 (local_af46d6d0), spare-ob-2 (local_04abb56f), spare-ob-3 (local_9e3d80ec); Fable spare-fa-1
+  (local_c9eb66dd), spare-fa-2 (local_33dbe69d). Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
+- Branches: main, r6-rebuild, archive-old-engine, the price branches (reading-price, claude/opus-unpriced-1338c1), the
+  data branches. Merged and r5 branches deleted 9 Dec; old worktrees removed (stray files kept in
+  .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-1. Running: the export fix with the store's leftovers (`docs/opus/store-build-plan.md`; item 3 below). Situation 6 is in
-   the review key (20c36fec). Item 1 handed in (r6-fights a221436b): mend (ii)'s second part stopped (needs a bound, R-465); switch on 14 Classic
-   fail; Fable Analysis 28 reading. f1-45cf-32's check to be written again to the new reading (his words already in).
-2. Round 6 by Reading builders on branches (above), Fable Analysis 28 reading each changed row; item 2 (Fable) after
-   item 1's hand-in is read, item 3b after items 3 and 1; one trial at the end.
-   At its checkpoint, from the trial's record, his three tables again (asked 8 December): the monk ratio table (with
-   strength and death penalty apart, item 3: script ready, run `py -3.14 krtable7.py <trial record> <out>` from the
-   co-ordinator's notes folder r6-killrate/, his rows in denning.md), the 7 on 8 rates, and death penalty H2 and H12, beside the old figures.
-3. Export fix done: merged 45417170, Development check 48172755627 and export-reports 48172761503 green, reports branch
-   64b41548 (site reports written again, first since 2 December). Decided by Claude (R-899), his to overrule: the 1e-9
-   tolerance covers any report (the noise follows the machine); the numpy pin completed ("X86_V4 AVX512_ICL
-   AVX512_SPR", Haswell) and judged on round 6's trial, kept only if reports then match exactly across machines. The
-   ledger by cause is checked at the next Train batch. The store-* branches are deleted.
-4. Set 3's marks read by a Fable Analysis once he has marked.
+0. Round 7: first trial run 48808148065 from r6-rebuild 40630f47 (switch on ef4590c1, coverage mend 40630f47): gates
+   hold (322/0 on the turned key, 15 truths) but failed on main's key as filed; and r6-rebuild never held round 6's
+   other files (ef228b61 not its ancestor). Fable Analysis 38's read 2, section 4: the nine merge steps, an Opus
+   builder: join into `round-7`, dev set on the joined tree, push (his short marking may start), turn main's key then
+   the second trial at once (the round's last full pass; revert the key if it fails), readability test, his marking,
+   the merge, documents.
+1. His marking, short, at his word (11 Dec, "Short marking after trial"): the kept lists only (Fable Analysis 33 to
+   35's; Men v RACK 12:22; Book v One 10:08; 7a's sixteen situations; hold's Mesmer at Men v hold 10:40;
+   fa36-handover.md), after step 3. His word (11 Dec): the commentary feeds round 8: after the freeze an Opus builder
+   files the HC v Men rows and makes counts 1 to 3; a Fable Analysis that has not read his rows reads them; what it
+   finds goes on round 8's list with his marks and fa38-read-1 section 2's measurement.
+2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
+   out of the repository until the checkpoint's plays are frozen: no builder reads it). The test is four counts on his
+   60 rows, after round 7's checkpoint. It is not the eight on eight DIRECTION asked for; that one stays parked.
+3. Fable reads filed under docs/fable/ through fa38-read-2 (fa36's commentary part held back); WRONG-TURNS to 73.
+5. For a later round's list: the clock of the "from our cap" scenarios (fa36-read-2); the same cap fault on the
+   situations page (fa36-read-4, 4). R-487's bracket and R-1108 are limited by R-1112 (fa36-read-4, 1 a).
 
 ## Cautions
-- Review key (d5d26c85): f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file`
-  would bring its Classic grade back. Classic is now 322.
-- `moments.py all` hangs after 16 matches on Windows / Python 3.12; rerun in rounds with a timeout (it resumes).
-- Local tests run on Python 3.14 like GitHub: `py -3.14` (the pins of .github/workflows/train-requirements.txt are
-  installed there since 8 December); the PC's default `python` is 3.12.
-- On Windows run review.py with PYTHONUTF8=1. Never print or decode a sealed field. No engine change on main
-  piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.
+- Review key: f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file` would bring
+  its Classic grade back. f1-45cf-32's checks rewritten to the new reading.
+- Relay Fable's reads and designs to him whole, never a summary.
+- Local tests run on Python 3.14 (`py -3.14`, PYTHONUTF8=1); the PC's default `python` is 3.12. `moments.py all`
+  hangs after 16 matches on Windows; rerun in rounds with a timeout. Never print or decode a sealed field. No engine
+  change on main piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.
