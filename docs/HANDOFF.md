@@ -59,12 +59,12 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-0. Round 7: first trial run 48808148065 from r6-rebuild 40630f47 (switch on ef4590c1, coverage mend 40630f47): gates
-   hold (322/0 on the turned key, 15 truths) but failed on main's key as filed; and r6-rebuild never held round 6's
-   other files (ef228b61 not its ancestor). Fable Analysis 38's read 2, section 4: the nine merge steps, an Opus
-   builder: join into `round-7`, dev set on the joined tree, push (his short marking may start), turn main's key then
-   the second trial at once (the round's last full pass; revert the key if it fails), readability test, his marking,
-   the merge, documents.
+0. Round 7 (fa38-read-2 section 4; round7-trial.md, round7-merge.md): first trial 48808148065 (r6-rebuild) gates held on
+   the turned key. Joined tree `round-7` 2fb1547f (step 3; dev plays equal the first trial's; with both switches off
+   only `facts3.split_space`, a stored fact no play reads, differs in 71 of 82: counted met, decided by Claude, for
+   ENGINE_NOTES 52 at step 9). MAIN'S KEY IS TURNED (617a19b5) for the second trial, Train batch 48820757728 from
+   round-7: start no Development check or other run from main until it is read; revert 617a19b5 if it fails. Then
+   step 6 readability test, step 7 his marking, step 8 the merge, step 9 documents.
 1. His marking, short, at his word (11 Dec, "Short marking after trial"): the kept lists only (Fable Analysis 33 to
    35's; Men v RACK 12:22; Book v One 10:08; 7a's sixteen situations; hold's Mesmer at Men v hold 10:40;
    fa36-handover.md), after step 3. His word (11 Dec): the commentary feeds round 8: after the freeze an Opus builder
