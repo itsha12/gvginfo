@@ -1,0 +1,898 @@
+{
+ "id": "set-4",
+ "title": "Round 7's readings to mark (fourth set: the kept lists)",
+ "about": "Round 7's short marking: the moments the Fable reads of this round kept for you, as round 7's engine now tells them (its frozen development plays, the second trial, Train batch run 48820757728). These are the engine's readings, not blind situations. Cards 1 to 8 are the kept moments of Fable Analysis 33 to 36 (a chase, a player off the split pushing the flagger (seven games on one card), a lone split at the back door, a full collapse, a split or the main team round the back, who defends a split); cards 9 and 10 are a seven on seven told as two fights; cards 11 to 24 are a team up or down on numbers in a second fight while players are split elsewhere. Each card gives both guilds, the hall, the date and time (UTC and Eastern) and the match length, so the game can also be found on another observer site, then every play of either team over those seconds (splits, numbers, pushes on a flagger, a team held in its base), then your earlier marks on the same seconds. Known faults of this round, carried to round 8 and not asked here: push v True (597fe160) 9:22 to 9:58, a false split of three and a lone Air Ele collapsed on; hdm v Men (368cb5d2) 27:36, Men told held in its base by a team being wiped; Crew v cope (cd870ad3) 17:22, cope's three told as a split; Team v hook (90810e04) 25:58, a numbers play on a team just resed; BcS v hook (25a90723) 4:32 to 4:40, four against five; hold v BcS (480337e8) 13:44, a split play left running (card 5); BcS v hook (9d84b1e6) 20:56 to 21:14, a split play left running. Small losses: Apes v cope (ce7e957d) 9:30, Apes's call; Men v hold (572c2f95) 9:36, hold's boost play; ohno v Book (9eb315c2) 15:44, Monk 4 joining the defence; hold v RACK (d492aa6c) 9:42 to 9:58, six of hold on eight of RACK at RACK's back door; xxx v Men (b31ffe18) 0:56, xxx's Monk 4 on the split. Still open in the key: Men v hold (572c2f95) 10:40, three defending (card 8).",
+ "how": "Open the replay first: press \"Show what happened\", then the link, and look at the seconds the card names. Then pick a choice and say why in your own words: the reason is what goes into the review key. \"Depends on\" with what it depends on is a full answer. If the reading misses something, say what in the last box. A draft stays in this browser until you press Save; answer as many at a time as you like.",
+ "situations": [
+  {
+   "n": 1,
+   "lines": [
+    "hold (Bodyblock Brigade) v Dz (Les Mechants Arbres). Uncharted Isle. Played Sat 10 Oct 2026, 20:13 UTC (4:13 p.m. Eastern), AT-C; match length 28:14. gvg.report efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6. Look at 1:00 to 4:58.",
+    "What happened (from the replay): hold's Ritualist walks out alone at 1:02. Dz's Dervish answers him at 1:16, and the two fight alone on hold's side for about two and a half minutes until the Ritualist dies (about 3:50). The Dervish then goes on to hold's back footmen (kills one at 4:26, an archer at 4:57). Until round 7 this was told as a split from 1:28.",
+    "Told: 0:22 to 1:02: hold up on numbers in the main fight (7 v 6, the flag stand), from players split elsewhere; hold: stay (stay at the stand). Dz: stay (stay at the stand).",
+    "Told: 1:02 to 1:30: hold's split: one player (Ritualist) against 1 defending (Dervish); it crosses at 1:02 and reaches their base, their footmen or a defender at 1:10.",
+    "Told: 3:04 to 3:35: Dz pushes hold's flagger (AoB Derv, carrying) with its main team; hold sends help (Mes/A, Stand Mes, Prot, 7 Monk).",
+    "Told: 3:38 to 4:54: hold up on numbers in the main fight (7 v 6, the flag stand; then 7 v 5 from 4:00; then 8 v 6 from 4:30), from kills; hold: stay (stay at the stand). Dz: stay (stay at the stand) (Dz's side to 4:10).",
+    "Told: 3:58 to 4:58: Dz's split by the back door: one player (Dervish) against 0 defending; it crosses at 1:28 and reaches their base, their footmen or a defender at 4:12.",
+    "Told: 4:56 to 5:40: Dz's split by the back door: one player (Dervish) against 1 defending (Ritualist)."
+   ],
+   "question": "Is the chase told right (hold's Ritualist and Dz's Dervish, 1:02 to 4:58)?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6#map",
+    "at": "1:00"
+   }
+  },
+  {
+   "n": 2,
+   "lines": [
+    "One question for seven games: a player at the flag stand, off his team's split, pushes the other team's flagger. Round 7 tells each as a push on the flagger by that one player; before, each was told inside the team's split (with a part-run). The replay button opens game 1; each game's own link is on its line (copy it, or find the game by date).",
+    "Game 1: Apes (Animal Planet) v BcS (The Bouncers). Uncharted Isle. Played Tue 6 Oct 2026, 19:56 UTC (3:56 p.m. Eastern), AT-C; match length 27:07. gvg.report 617aa3df-f264-553b-afe2-b9f5cb7068c2. Look at 1:40 to 2:00. Replay: https://gvg.report/report/617aa3df-f264-553b-afe2-b9f5cb7068c2#map (go to 1:40).",
+    "What happened: Apes's Necromancer at the flag stand pushes BcS's flagger (Monk 4). He joins Apes's split only 442 s later, about 10,900 units away.",
+    "Told: 0:44 to 10:20: Apes's split by the back door: two players (Ritualist, Hammer) against 2 defending (Ritualist, 8 Monk); numbers along the way: 4 v 1 from 0:44, 4 v 2 from 1:06, 4 v 3 from 1:36, 3 v 2 from 2:20, 2 v 2 from 2:32 ….",
+    "Told: 1:36 to 2:22: BcS: Monk 5 (WoC) joins the defence against Apes's split by the back door at 1:36: 4 v 2 becomes 4 v 3.",
+    "Told: 1:46 to 1:55: Apes pushes BcS's flagger (Monk 4 (WoC), carrying) with one player (Necromancer); BcS flags through it.",
+    "Game 2: HC (The Very High Council) v cope (Radical Optimism). Nomad's Isle. Played Tue 3 Nov 2026, 20:31 UTC (3:31 p.m. Eastern), AT-C; match length 7:22. gvg.report 3d0f3fc5-d078-50f8-adfa-ba7becc95a8a. Look at 1:00 to 1:24. Replay: https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map (go to 1:00).",
+    "What happened: HC's Hammer pushes cope's flagger at the stand, 2,456 units from HC's Ranger on the split, a minute before he joins it.",
+    "Told: 0:32 to 1:02: cope's split by the front door: one player (Ranger) against 1 defending (Mes/A); it crosses at 0:32 and reaches their base, their footmen or a defender at 0:36; the lone defender carries his flag for 26 s.",
+    "Told: 0:46 to 1:00: HC's split by the front door: one player (Ranger) against 3 defending (Hammer A, Mes/A, 7 Monk); Hammer A, 7 Monk collapse from the main fight.",
+    "Told: 0:58 to 2:10: HC's split by the front door: one player (Ranger) against 0 defending.",
+    "Told: 1:04 to 1:21: HC pushes cope's flagger (Mes/A, carrying) with one player (Hammer); cope flags through it.",
+    "Game 3: NwAy (Twenty Five Wins) v Men (Handsome). Uncharted Isle. Played Sat 19 Sep 2026, 19:07 UTC (3:07 p.m. Eastern), MAT; match length 28:13. gvg.report d6ef0b00-a841-55ac-a976-4eca9f15c175. Look at 8:10 to 10:20. Replay: https://gvg.report/report/d6ef0b00-a841-55ac-a976-4eca9f15c175#map (go to 8:10).",
+    "What happened: NwAy's Dervish, on a split for 22 s at 3:22, pushes Men's flagger at the stand three times (8:14, 9:04, 10:08), 8,900 to 11,000 units from any split.",
+    "Told: 2:50 to 8:22: NwAy's split by the back door: three players (Air Ele, Fire Ele, 8 Monk) against 3 defending (Ranger, 8 Monk, Hammer).",
+    "Told: 8:14 to 8:33: NwAy pushes Men's flagger (Ritualist, carrying) with one player (Dervish); Men flags through it.",
+    "Told: 8:20 to 8:40: NwAy's split by the back door: two players (Air Ele, Fire Ele) against 0 defending.",
+    "Told: 8:38 to 11:36: NwAy's split by the back door: three players (Fire Ele, Air Ele, 8 Monk) against 3 defending (8 Monk, Ranger, Hammer); numbers along the way: 3 v 1 from 8:38, 3 v 3 from 9:06, 3 v 2 from 9:28, 3 v 3 from 9:52; Ranger carries his flag for 18 s while defending; Hammer carries his flag for 16 s while defending.",
+    "Told: 9:04 to 9:21: NwAy pushes Men's flagger (Ritualist, carrying) with one player (Dervish); Men flags through it.",
+    "Told: 9:28 to 9:54: Men: Hammer leaves the defence against NwAy's split by the back door at 9:28: 3 v 3 becomes 3 v 2.",
+    "Told: 9:52 to 10:37: Men pushes NwAy's flagger (Dervish, going back) with one player (Ritualist); NwAy flags through it.",
+    "Told: 9:52 to 11:36: Men: Hammer joins the defence against NwAy's split by the back door at 9:52: 3 v 2 becomes 3 v 3.",
+    "Told: 10:08 to 10:17: NwAy pushes Men's flagger (AoB Derv, carrying) with one player (Dervish); Men flags through it.",
+    "Game 4: NwAy (Twenty Five Wins) v hook (The Uppercut Providers). Corrupted Isle. Played Sat 19 Sep 2026, 17:41 UTC (1:41 p.m. Eastern), MAT; match length 9:49. gvg.report dae60f33-00a0-5b98-ae10-69a8b5424269. Look at 0:28 to 0:40. Replay: https://gvg.report/report/dae60f33-00a0-5b98-ae10-69a8b5424269#map (go to 0:28).",
+    "What happened: NwAy's Hammer pushes hook's flagger at the stand and joins NwAy's split 40 s later; at the push he is 1,740 units from the split's nearest player.",
+    "Told: 0:04 to 2:32: hook's split by the back door: 4 players (Ritualist, Air Ele, Fire Ele, 8 Monk) against 3 defending (8 Monk, Mes/A, Dervish); numbers along the way: 4 v 3 from 0:14, 3 v 3 from 1:10, 1 v 1 from 1:34 …; Dervish carries his flag for 20 s while defending.",
+    "Told: 0:16 to 1:56: NwAy's split by the front door: two players (AoB Derv, 7 Monk) against 2 defending (Prot, 7 Monk); numbers along the way: 2 v 3 from 0:24, 2 v 2 from 0:38, 4 v 4 from 1:08, 4 v 3 from 1:20; 1 damage against 2 monks.",
+    "Told: 0:32 to 0:38: NwAy pushes hook's flagger (Hammer, carrying) with one player (Hammer); hook flags through it.",
+    "Told: 0:38 to 1:10: hook: 7 Monk leaves the defence against NwAy's split by the front door at 0:38: 2 v 3 becomes 2 v 2.",
+    "Game 5: OG (Vive Le Serpiente) v cope (Radical Optimism). Uncharted Isle. Played Sat 17 Oct 2026, 19:57 UTC (3:57 p.m. Eastern), MAT; match length 27:40. gvg.report 84586253-61c8-5848-ad75-1bfda24302ba. Look at 13:38 to 13:54. Replay: https://gvg.report/report/84586253-61c8-5848-ad75-1bfda24302ba#map (go to 13:38).",
+    "What happened: OG's Ranger pushes cope's flagger at the stand, named in OG's main team; he joins OG's split 70 s later, 8,500 units away.",
+    "Told: 0:32 to 22:56: OG's split by the back door: three players (Ritualist, 8 Monk, Hammer) against 3 defending (8 Monk, Mes/A, Hammer); numbers along the way: … 3 v 3 from 13:06 ….",
+    "Told: 13:06 to 15:06: cope: Hammer joins the defence against OG's split by the back door at 13:06: 3 v 2 becomes 3 v 3.",
+    "Told: 13:42 to 13:52: OG pushes cope's flagger (AoB Derv, carrying) with one player (Ranger); cope flags through it.",
+    "Game 6: hdm (Bad Drauf) v HC (The Very High Council). Imperial Isle. Played Tue 3 Nov 2026, 19:56 UTC (2:56 p.m. Eastern), AT-C; match length 26:56. gvg.report 28447c4a-7cc6-5db5-ac7c-aa2bcc23c62c. Look at 4:54 to 7:40. Replay: https://gvg.report/report/28447c4a-7cc6-5db5-ac7c-aa2bcc23c62c#map (go to 4:54).",
+    "What happened: hdm's Hammer B pushes HC's flagger (Mes/A) at the stand at 4:56 and 7:38, having left hdm's split 48 s and 210 s before, 5,800 and 7,000 units away.",
+    "Told: 4:36 to 5:12: HC's split by the back door: one player (Ranger) against 0 defending; it crosses at 4:36 and reaches their base, their footmen or a defender at 5:02.",
+    "Told: 4:36 to 7:14: hdm's split by the back door: one player (Ranger) against 0 defending.",
+    "Told: 4:56 to 5:14: hdm pushes HC's flagger (Mes/A, carrying) with one player (Hammer B); HC flags through it.",
+    "Told: 5:10 to 5:40: HC's split by the back door: one player (Ranger) against 3 defending (Mes/A, Stand Mes, 7 Monk); Mes/A, Stand Mes, 7 Monk collapse from the main fight.",
+    "Told: 5:28 to 5:31: HC pushes hdm's flagger (Hammer A, carrying) with one player (Hammer); hdm flags through it.",
+    "Told: 7:12 to 11:22: hdm's split by the back door: one player (Ranger) against 1 defending (8 Monk).",
+    "Told: 7:38 to 9:15: hdm pushes HC's flagger (Mes/A, at the spawn) with one player (Hammer B); HC sends help (Prot).",
+    "Game 7: push (No Avatars) v True (One Time Too Many). Uncharted Isle. Played Tue 13 Oct 2026, 03:56 UTC (11:56 p.m. Mon 12 Oct Eastern), AT-A; match length 28:10. gvg.report 597fe160-569e-5180-ae19-0f1b1ce79e10. Look at 16:38 to 16:44. Replay: https://gvg.report/report/597fe160-569e-5180-ae19-0f1b1ce79e10#map (go to 16:38).",
+    "What happened: True's Monk 4 at the stand pushes push's flagger (Dervish); he joins True's split 94 s later, 9,400 units away.",
+    "Told: 15:56 to 19:04: True's split by the back door: 4 players (Fire Ele, Mesmer, 8 Monk, 7 Monk) against 4 defending (Air Ele, 8 Monk, Mesmer, Fire Ele); numbers along the way: 4 v 4 from 15:56, 5 v 4 from 16:34, 4 v 4 from 16:48, 5 v 2 from 17:04, 4 v 3 from 17:16 …; Mesmer carries his flag for 18 s while defending.",
+    "Told: 16:24 to 17:06: push's split by the front door: one player (Ritualist) against 1 defending (Air Ele); numbers along the way: 3 v 3 from 16:24, 1 v 1 from 16:36.",
+    "Told: 16:34 to 16:50: True: Air Ele joins True's split by the back door at 16:34: 4 v 4 becomes 5 v 4.",
+    "Told: 16:40 to 17:41: True pushes push's flagger (Dervish, carrying) with one player (Monk 4); push flags through it.",
+    "Marked before: HC v cope (game 2), your words of 8 Dec on 1:20: \"the hammer's fight is a push team (of 1) vs 2\". Your marks on HC's Ranger's split at 0:46 and 0:58 (correct) stand; this card does not rewrite them."
+   ],
+   "question": "A player off the split pushing the flagger at the stand: a push on the flagger, or part of the split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "a push on the flagger, in every game"
+    },
+    {
+     "key": "b",
+     "text": "part of the split, in every game"
+    },
+    {
+     "key": "c",
+     "text": "it differs by game (say which in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/617aa3df-f264-553b-afe2-b9f5cb7068c2#map",
+    "at": "1:40"
+   }
+  },
+  {
+   "n": 3,
+   "lines": [
+    "Crew (Savant) v hdm (Bad Drauf). Corrupted Isle. Played Mon 2 Nov 2026, 20:16 UTC (3:16 p.m. Eastern), AT-C; match length 9:47. gvg.report 26ba6a2d-768d-504d-ace8-19241884f21c. Look at 6:28 to 8:12.",
+    "What happened (from the replay): hdm's lone Ranger walks to Crew's back door (there from 6:52) while both teams' other seven fight at Crew's front door. Nobody of Crew comes within 3,000 units of him until Crew's 8 Monk at 8:12.",
+    "Told: 6:04 to 6:29: Crew pushes hdm's flagger (Mes/A, carrying) with 2 players (Air Ele 2, Assassin 1); hdm sends help (Hammer, Ranger, Stand Mes, Prot).",
+    "Told: 6:18 to 6:54: Crew up on numbers in the main fight (8 v 7, the greater stand area), from players split elsewhere; Crew: retreat down the ladder (fall back into the base). hdm: push up (push up to their front door).",
+    "Told: 6:36 to 8:12: hdm's split by the back door: one player (Ranger) against 0 defending; it crosses at 6:46 and reaches their base, their footmen or a defender at 7:00.",
+    "Told: 7:50 to 8:06: Crew up on numbers in the main fight (8 v 7, the greater stand area), from players split elsewhere; Crew: stay (stay at the stand). hdm: stay (stay at the stand).",
+    "Told: 8:10 to 8:54: hdm's split by the back door: one player (Ranger) against 1 defending (8 Monk).",
+    "Marked before: Crew v hdm 7:16 (numbers, partly right): \"Sort of a good call, but it's really 7v7 from 6:58-7:22 (when the air ele of Crew rejoins mainteam) and 7v7 again after 7:28 (when 8 monk goes to defend split).\""
+   ],
+   "question": "Did Crew go home for hdm's Ranger before 8:10, and is the split told right?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/26ba6a2d-768d-504d-ace8-19241884f21c#map",
+    "at": "6:28"
+   }
+  },
+  {
+   "n": 4,
+   "lines": [
+    "BcS (The Bouncers) v hook (The Uppercut Providers). Isle of Weeping Stone. Played Thu 10 Sep 2026, 21:11 UTC (5:11 p.m. Eastern), AT-C; match length 23:55. gvg.report 25a90723-16b6-533d-a15d-570d9901c8a7. Look at 6:20 to 7:16.",
+    "What happened (from the replay): hook's eight leave the stand at 6:36 and walk home (front door 6:40, pit 7:00) while BcS's four are at hook's back door, 4,000 units away, and BcS's other four stay at the stand.",
+    "Told: 6:10 to 6:36: BcS's split by the back door: one player (Air Ele) against 0 defending; it crosses at 6:20 and has not reached their base, their footmen or a defender by 6:32.",
+    "Told: 6:24 to 7:16: BcS's split by the back door: one player (Air Ele); hook turns on it from 6:20 with 8 (Mesmer, Monk 2 (WoC), Monk 4 (WoC), Monk 5 (WoC), Prot (WoC), 7 Monk (WoC), 8 Monk, Monk 3 (WoC)), and does not reach it; full collapse.",
+    "Told: 6:34 to 6:50: BcS's split by the back door: 4 players (Air Ele, Fire Ele, Ritualist, 8 Monk) against 0 defending."
+   ],
+   "question": "Is this a full collapse by hook, though nobody of hook reaches the split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "yes, a full collapse, as told"
+    },
+    {
+     "key": "b",
+     "text": "partly (say what)"
+    },
+    {
+     "key": "c",
+     "text": "no (say what it is)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map",
+    "at": "6:20"
+   }
+  },
+  {
+   "n": 5,
+   "lines": [
+    "hold (Bodyblock Brigade) v BcS (The Bouncers). Isle of Meditation. Played Tue 20 Oct 2026, 19:29 UTC (3:29 p.m. Eastern), AT-C; match length 28:13. gvg.report 480337e8-5e25-5320-a7ff-45522d1bb4b2. Look at 13:20 to 14:36.",
+    "What happened (from the replay): Four of hold round BcS's back door, three at the front (13:24 to 13:36 and 14:08 to 14:32); between, 13:48 to 14:04, all eight of hold together at the front door.",
+    "Told: 12:54 to 13:44: BcS up on numbers in the main fight (4 v 3, the greater stand area; then 5 v 3 from 13:06; then 6 v 3 from 13:26), from players split elsewhere; BcS: retreat down the ladder (fall back into the base); 2 damage against 2 monks. hold: push in.",
+    "Told: 13:26 to 13:46: hold's split by the back door: 4 players (Fire Ele, Ritualist, Air Ele, AoB Derv) against 0 defending; it crosses at 13:02 and has not reached their base, their footmen or a defender by 13:42.",
+    "Told: 13:44 to 13:56: hold pushes BcS's flagger (Ritualist, going back) with its main team; BcS flags through it.",
+    "Told: 13:44 to 14:14: hold's split by the back door: two players (Fire Ele, Air Ele) against 1 defending (Mesmer).",
+    "Told: 14:12 to 14:26: hold's split by the back door: three players (Fire Ele, Air Ele, 8 Monk) against 4 defending (Ranger, Mesmer, 8 Monk, Ritualist); Ranger, Ritualist collapse from the main fight.",
+    "Told: 14:24 to 15:00: BcS up on numbers in the main fight (5 v 3, the greater stand area), from players split elsewhere; BcS: retreat down the ladder (fall back into the base); 3 damage against 2 monks. hold: stay (stay at the stand).",
+    "Told: 14:24 to 15:02: hold's split by the back door: 4 players (Fire Ele, Air Ele, 8 Monk, Ritualist) against 3 defending (Ranger, Ritualist, 8 Monk); Ritualist carries his flag for 18 s while defending.",
+    "Known fault, not asked: at 13:44 a split play runs on while all eight of hold are at BcS's front door (carried to round 8)."
+   ],
+   "question": "The four of hold round BcS's back door: a split, or hold's main team going round the back?",
+   "options": [
+    {
+     "key": "a",
+     "text": "a split"
+    },
+    {
+     "key": "b",
+     "text": "the main team round the back"
+    },
+    {
+     "key": "c",
+     "text": "something else (say what)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/480337e8-5e25-5320-a7ff-45522d1bb4b2#map",
+    "at": "13:20"
+   }
+  },
+  {
+   "n": 6,
+   "lines": [
+    "옷옷옷옷 (The High Council 옷) v Team (Now And Always). Uncharted Isle. Played Sun 11 Oct 2026, 18:57 UTC (2:57 p.m. Eastern), AT-C; match length 25:49. gvg.report c8e26dc9-8cfb-5a36-aa1a-38f8c416753d. Look at 17:24 to 17:52.",
+    "What happened (from the replay): 옷옷옷옷's Fire Ele and Air Ele are on a split. From 17:36 Team's Hammer and 7 Monk are in a fight with four of 옷옷옷옷 out on the field.",
+    "Told: 17:00 to 17:30: 옷옷옷옷's split by the back door: two players (Air Ele, Fire Ele) against 2 defending (Ranger, 8 Monk).",
+    "Told: 17:26 to 17:53: 옷옷옷옷 pushes Team's flagger (Ritualist, carrying) with 2 players (Dervish, 7 Monk); Team flags through it.",
+    "Told: 17:28 to 17:52: 옷옷옷옷's split by the back door: two players (Fire Ele, Prot) against 4 defending (Hammer, 7 Monk, Ranger, 8 Monk).",
+    "Told: 17:36 to 17:52: Team up on numbers in the main fight (3 v 2, the greater stand area), from players split elsewhere; Team: stay (stay on their side). 옷옷옷옷: stay (stay at the stand).",
+    "Told: 17:50 to 18:16: 옷옷옷옷's split by the front door: 5 players (Air Ele, Mesmer, Prot, Fire Ele, 8 Monk) against 6 defending (AoB Derv, Hammer, 7 Monk, 8 Monk, Mesmer, Ranger); AoB Derv collapse from the main fight."
+   ],
+   "question": "How many of Team defend 옷옷옷옷's split from 17:28: the four told, or two (Ranger, 8 Monk)?",
+   "options": [
+    {
+     "key": "a",
+     "text": "four, as told"
+    },
+    {
+     "key": "b",
+     "text": "two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight"
+    },
+    {
+     "key": "c",
+     "text": "something else (say what)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/c8e26dc9-8cfb-5a36-aa1a-38f8c416753d#map",
+    "at": "17:24"
+   }
+  },
+  {
+   "n": 7,
+   "lines": [
+    "옷옷옷옷 (The High Council 옷) v Team (Now And Always). Uncharted Isle. Played Sun 11 Oct 2026, 18:57 UTC (2:57 p.m. Eastern), AT-C; match length 25:49. gvg.report c8e26dc9-8cfb-5a36-aa1a-38f8c416753d. Look at 17:50 to 19:00.",
+    "What happened (from the replay): Four of 옷옷옷옷 at Team's front door and its Air Ele alone at the back door; then Team's turn on the four; then the Air Ele alone in Team's pit.",
+    "Told: 17:26 to 17:53: 옷옷옷옷 pushes Team's flagger (Ritualist, carrying) with 2 players (Dervish, 7 Monk); Team flags through it.",
+    "Told: 17:28 to 17:52: 옷옷옷옷's split by the back door: two players (Fire Ele, Prot) against 4 defending (Hammer, 7 Monk, Ranger, 8 Monk).",
+    "Told: 17:36 to 17:52: Team up on numbers in the main fight (3 v 2, the greater stand area), from players split elsewhere; Team: stay (stay on their side). 옷옷옷옷: stay (stay at the stand).",
+    "Told: 17:50 to 18:16: 옷옷옷옷's split by the front door: 5 players (Air Ele, Mesmer, Prot, Fire Ele, 8 Monk) against 6 defending (AoB Derv, Hammer, 7 Monk, 8 Monk, Mesmer, Ranger); AoB Derv collapse from the main fight.",
+    "Told: 18:00 to 18:34: 옷옷옷옷 up on numbers in the main fight (3 v 2, the flag stand; then 5 v 4 from 18:14), from players split elsewhere; 옷옷옷옷: retreat down the ladder (fall to footmen). Team: retreat down the ladder (fall back into the base).",
+    "Told: 18:04 to 18:36: 옷옷옷옷's split by the front door: one player (Air Ele); Team turns on it from 18:00 with 8 (8 Monk, Ranger, Prot, AoB Derv, Hammer, Mesmer, 7 Monk, Ritualist); full collapse.",
+    "Told: 18:14 to 19:18: 옷옷옷옷's split by the front door: one player (Air Ele) against 1 defending (8 Monk); numbers along the way: 1 v 1 from 18:14, 2 v 2 from 18:48.",
+    "Told: 18:48 to 19:18: 옷옷옷옷: Dervish joins 옷옷옷옷's split by the front door at 18:48: 1 v 1 becomes 2 v 2, as Ritualist comes to defend it."
+   ],
+   "question": "At 17:50: one split of five, or four and one?",
+   "options": [
+    {
+     "key": "a",
+     "text": "one split of five, as told"
+    },
+    {
+     "key": "b",
+     "text": "four and one (two groups)"
+    },
+    {
+     "key": "c",
+     "text": "something else (say what)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/c8e26dc9-8cfb-5a36-aa1a-38f8c416753d#map",
+    "at": "17:50"
+   }
+  },
+  {
+   "n": 8,
+   "lines": [
+    "Men (Handsome) v hold (Bodyblock Brigade). Isle of Meditation. Played Sun 1 Nov 2026, 20:06 UTC (3:06 p.m. Eastern), AT-C; match length 21:13. gvg.report 572c2f95-b108-5dea-a98d-e7f39ae64514. Look at 10:36 to 11:08.",
+    "What happened (from the replay): Men's players at hold's back door (your words: \"a classic split pushing in backdoor\"). Round 7 tells four against four, with hold's Mesmer among the defenders.",
+    "Told: 10:40 to 11:08: Men's split by the back door: 4 players (Ritualist 1, Hammer, 7 Monk, Mesmer) against 4 defending (Water Ele, Mesmer, Prot, 7 Monk); 3 damage against 2 monks.",
+    "Told: 10:48 to 12:05: Men up on numbers in the main fight (2 v 1, hold's back door; then 8 v 5 from 11:08; then 8 v 4 from 11:48), from kills; Men: push up (push up to their base). hold: push up (hold's side to 12:00).",
+    "Told: 10:52 to 12:00: hold is held in its own base or pit by Men's main team (pit NPCs alive at 10:52: 0 of 2 knights, 2 of 2 pit archers, the Bodyguard dead; lost while held: a pit archer at 11:48; base res in 68 s).",
+    "Marked before: Men v hold 10:24: \"they are just running into backdoor, no split yet\".",
+    "Marked before: Men v hold 10:40 (partly right): \"5 players defending and it's a split through the backdoor not front\". Asked again on 7 Dec whether three defend (Water Ele, Prot, 7 Monk): \"the way you read new is correct\". That check (three defending) is still open."
+   ],
+   "question": "Is hold's Mesmer defending the split, or in the main fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "defending the split (four defend, as told)"
+    },
+    {
+     "key": "b",
+     "text": "in the main fight (three defend)"
+    },
+    {
+     "key": "c",
+     "text": "something else (say what)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map",
+    "at": "10:36"
+   }
+  },
+  {
+   "n": 9,
+   "lines": [
+    "Men (Handsome) v RACK (Sydney Sweeney). Nomad's Isle. Played Sun 1 Nov 2026, 19:33 UTC (2:33 p.m. Eastern), AT-C; match length 19:16. gvg.report 45cf6756-afc8-51fa-ade0-162d7450be1c. Look at 12:18 to 12:40.",
+    "What happened (from the replay): One fight of seven on seven at 12:20, and of five on five at 12:40. Round 7 tells it for 18 s as two fights: Men up 4 v 3 at RACK's front door and Men down 3 v 4 at RACK's pit.",
+    "Told: 12:12 to 12:28: RACK's split by the front door: one player (Ranger) against 0 defending.",
+    "Told: 12:22 to 12:40: Men up on numbers in the main fight (4 v 3, RACK's front door), from players split elsewhere; Men: stay (stay on the enemy's side); 2 damage against 2 monks. RACK: push up.",
+    "Told: 12:22 to 12:40: RACK up on numbers in the main fight (4 v 3, RACK's pit), from players split elsewhere; RACK: push up. Men: stay (stay on the enemy's side).",
+    "Told: 12:26 to 13:12: RACK's split by the front door: one player (Ranger) against 1 defending (Mes/A); numbers along the way: 1 v 1 from 12:26, 3 v 3 from 12:48.",
+    "Marked before: Men v RACK 12:06 (numbers, wrong): \"this is 7v7\". RACK's Ranger's split from 12:12 and 12:26, marked correct (\"same split as before\").",
+    "Your words of 8 Dec on such short numbers plays: \"12s is way too little to do anything so we don't want the report cluttered with like 100 rows of 10s player advantages\"."
+   ],
+   "question": "Seven on seven told as two fights for 18 s: two fights, or one?",
+   "options": [
+    {
+     "key": "a",
+     "text": "two fights: both plays right"
+    },
+    {
+     "key": "b",
+     "text": "one fight of seven on seven: tell it once"
+    },
+    {
+     "key": "c",
+     "text": "something else (say what)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map",
+    "at": "12:18"
+   }
+  },
+  {
+   "n": 10,
+   "lines": [
+    "Book (Let Me Write It Down In My Care) v One (One Minute To Midnight). Corrupted Isle. Played Sun 27 Sep 2026, 20:50 UTC (4:50 p.m. Eastern), AT-C; match length 19:43. gvg.report 7761aa5f-0ff1-5724-a537-f257af86b9a5. Look at 10:00 to 10:24.",
+    "What happened (from the replay): Seven on seven at 10:02 and 10:26. Round 7 tells it for 16 s as two fights: Book up 3 v 2 at One's front door and Book down 4 v 5 at Book's front door.",
+    "Told: 9:44 to 10:10: Book's split by the back door: one player (Ritualist) against 1 defending (Ritualist); the lone defender carries his flag for 8 s.",
+    "Told: 10:06 to 10:44: One pushes Book's flagger (Mes/A, carrying) with its main team; Book sends help (7 Monk, 8 Monk).",
+    "Told: 10:08 to 10:24: Book up on numbers in the main fight (3 v 2, One's front door), from players split elsewhere; Book: stay (stay at the stand). One: push their flagger.",
+    "Told: 10:08 to 10:24: One up on numbers in the main fight (5 v 4, Book's front door), from players split elsewhere; One: push their flagger; 3 damage against 2 monks. Book: stay (stay at the stand).",
+    "Told: 10:08 to 10:40: Book's split by the back door: one player (Ritualist) against 0 defending.",
+    "Your words of 8 Dec on such short numbers plays: \"12s is way too little to do anything so we don't want the report cluttered with like 100 rows of 10s player advantages\"."
+   ],
+   "question": "Seven on seven told as two fights for 16 s: two fights, or one?",
+   "options": [
+    {
+     "key": "a",
+     "text": "two fights: both plays right"
+    },
+    {
+     "key": "b",
+     "text": "one fight of seven on seven: tell it once"
+    },
+    {
+     "key": "c",
+     "text": "something else (say what)"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/7761aa5f-0ff1-5724-a537-f257af86b9a5#map",
+    "at": "10:00"
+   }
+  },
+  {
+   "n": 11,
+   "lines": [
+    "Apes (Animal Planet) v BcS (The Bouncers). Uncharted Isle. Played Tue 6 Oct 2026, 19:56 UTC (3:56 p.m. Eastern), AT-C; match length 27:07. gvg.report 617aa3df-f264-553b-afe2-b9f5cb7068c2. Look at 20:58 to 21:16.",
+    "Told: 14:04 to 23:36: Apes's split by the back door: three players (Warrior, Necromancer, Ritualist) against 1 defending (8 Monk); numbers along the way: … 3 v 1 from 21:48, 3 v 2 from 22:02 …; it crosses at 14:16 and reaches their base, their footmen or a defender at 14:22.",
+    "Told: 19:46 to 21:50: BcS: Ritualist joins the defence against Apes's split by the back door at 19:46: 3 v 1 becomes 3 v 2.",
+    "Told: 20:52 to 21:26: BcS's split by the front door: 4 players (7 Monk, Mesmer, Monk 5 (WoC), Prot) against 3 defending (Prot, 7 Monk, 8 Monk); 2 damage against 3 monks.",
+    "Told: 20:58 to 21:16: BcS up on numbers in the main fight (2 v 1, the greater stand area), from players split elsewhere; BcS: push in. Apes: stay (stay at the stand)."
+   ],
+   "question": "BcS up 2 v 1 at the greater stand area while players are split elsewhere: is this second fight's count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/617aa3df-f264-553b-afe2-b9f5cb7068c2#map",
+    "at": "20:58"
+   }
+  },
+  {
+   "n": 12,
+   "lines": [
+    "Apes (Animal Planet) v cope (Radical Optimism). Uncharted Isle. Played Thu 22 Oct 2026, 19:57 UTC (3:57 p.m. Eastern), AT-C; match length 19:44. gvg.report ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816. Look at 6:58 to 7:26.",
+    "Told: 6:04 to 7:28: Apes is held in its own base or pit by cope's main team (pit NPCs alive at 6:04: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; base res in 116 s).",
+    "Told: 6:24 to 7:26: cope up on numbers in the main fight (4 v 3, Apes's front door), from players split elsewhere; cope: push up (push up to their base); 3 damage against 2 monks.",
+    "Told: 6:28 to 9:32: Apes's split by the back door: 5 players (Warrior, Ritualist, 8 Monk, AoB Derv, Necromancer) against 4 defending (Hammer, Ranger, Prot, 8 Monk); numbers along the way: 5 v 4 from 6:42 ….",
+    "Told: 7:26 to 9:28: cope's push team at the front door (its defence team at home): 4 players (7 Monk, Mesmer, AoB Derv, Necromancer) against 3 defending (Mesmer, Prot, 7 Monk); numbers along the way: 4 v 3 from 7:26 …; 3 damage against 2 monks."
+   ],
+   "question": "cope up 4 v 3 at Apes's front door while Apes's five are on a split: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map",
+    "at": "6:58"
+   }
+  },
+  {
+   "n": 13,
+   "lines": [
+    "Apes (Animal Planet) v cope (Radical Optimism). Uncharted Isle. Played Thu 22 Oct 2026, 19:57 UTC (3:57 p.m. Eastern), AT-C; match length 19:44. gvg.report ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816. Look at 13:22 to 13:48.",
+    "Told: 12:42 to 13:22: cope up on numbers in the main fight (4 v 1, Apes's pit; then 5 v 2 from 13:08), from players split elsewhere; cope: fall out. Apes: retreat down the ladder (retreat to the pit).",
+    "Told: 13:22 to 13:44: Apes up on numbers in the main fight (4 v 3, cope's pit), from players split elsewhere; Apes: stay (stay on the enemy's side). cope: stay (stay on the enemy's side).",
+    "Told: 13:22 to 13:48: cope up on numbers in the main fight (3 v 1, Apes's pit), from players split elsewhere; cope: stay (stay on the enemy's side). Apes: stay (stay on the enemy's side).",
+    "Told: 13:48 to 14:06: cope's split by the back door: three players (AoB Derv, Mesmer, 7 Monk) against 0 defending."
+   ],
+   "question": "Two fights told at once (Apes up 4 v 3 at cope's pit, cope up 3 v 1 at Apes's pit): are the counts right, and are these two real fights?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map",
+    "at": "13:22"
+   }
+  },
+  {
+   "n": 14,
+   "lines": [
+    "BcS (The Bouncers) v hook (The Uppercut Providers). Isle of Meditation. Played Thu 8 Oct 2026, 19:21 UTC (3:21 p.m. Eastern), AT-C; match length 27:46. gvg.report 9d84b1e6-6aef-5d0c-a417-fb87875add27. Look at 6:30 to 6:52.",
+    "Told: 6:04 to 6:50: hook's split by the back door: 4 players (Ritualist, Ranger, 8 Monk, Hammer) against 4 defending (Warrior 2, Monk 3 (WoC), 8 Monk, Mesmer); numbers along the way: 4 v 6 from 6:04, 4 v 4 from 6:20.",
+    "Told: 6:30 to 6:52: hook up on numbers in the main fight (3 v 2, the greater stand area), from players split elsewhere; hook: push in; 1 damage against 1 monk. BcS: retreat down the ladder (fall back into the base).",
+    "Told: 6:48 to 7:08: hook's split by the back door: 4 players (Hammer, 8 Monk, Ranger, Ritualist) against 7 defending (Warrior 2, Monk 3 (WoC), Monk 4 (WoC), 7 Monk, 8 Monk, Mesmer, Prot); the whole team turns on it; full collapse."
+   ],
+   "question": "hook up 3 v 2 at the greater stand area while both teams' fours fight at BcS's back door: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/9d84b1e6-6aef-5d0c-a417-fb87875add27#map",
+    "at": "6:30"
+   }
+  },
+  {
+   "n": 15,
+   "lines": [
+    "Book (Let Me Write It Down In My Care) v Apes (Animal Planet). Druid's Isle. Played Wed 16 Sep 2026, 18:56 UTC (2:56 p.m. Eastern), AT-C; match length 23:22. gvg.report 27d03c34-b283-5a83-a5dd-70a02424523d. Look at 22:24 to 22:44.",
+    "Told: 22:00 to 22:32: Apes is held in its own base or pit by Book's main team (pit NPCs alive at 22:00: 1 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; lost while held: a pit archer at 22:04; base res in 120 s).",
+    "Told: 22:24 to 22:44: Book down on numbers in the main fight (1 v 3, Apes's front door), from players split elsewhere; Book: push up (push up to their base).",
+    "Told: 22:24 to 23:00: Book up on numbers in the main fight (5 v 2, Apes's pit; then 5 v 1 from 22:46), from players split elsewhere; Book: push up (push up to their base).",
+    "Told: 22:44 to 23:12: Apes is held in its own base or pit by Book's main team (pit NPCs alive at 22:44: 1 of 2 knights, 1 of 2 pit archers, the Bodyguard alive; lost while held: the Bodyguard at 22:55, a pit archer at 23:10, a knight at 23:10; base res in 76 s)."
+   ],
+   "question": "Book up 5 v 2 at Apes's pit and Book down 1 v 3 at Apes's front door, Apes held in its base: are the counts right, and is the second fight real?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/27d03c34-b283-5a83-a5dd-70a02424523d#map",
+    "at": "22:24"
+   }
+  },
+  {
+   "n": 16,
+   "lines": [
+    "NwAy (Twenty Five Wins) v Men (Handsome). Isle of Weeping Stone. Played Mon 7 Sep 2026, 23:50 UTC (7:50 p.m. Eastern), AT-C; match length 28:14. gvg.report 506102ee-ef94-5ecf-a485-c1c836193322. Look at 4:32 to 4:54.",
+    "Told: 1:44 to 5:26: Men's split by the back door: 4 players (Ranger, Prot, 8 Monk, Hammer) against 4 defending (Ritualist, Air Ele, 8 Monk, Fire Ele).",
+    "Told: 2:44 to 5:26: Men: Hammer joins Men's split by the back door at 2:44: 3 v 3 becomes 4 v 4, as Fire Ele comes to defend it.",
+    "Told: 4:32 to 4:54: Men up on numbers in the main fight (4 v 3, the flag stand), from players split elsewhere; Men: stay (stay on the enemy's side); 3 damage against 2 monks. NwAy: retreat down the ladder (fall back into the base)."
+   ],
+   "question": "Men up 4 v 3 at the flag stand while both teams' fours fight at NwAy's back door: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/506102ee-ef94-5ecf-a485-c1c836193322#map",
+    "at": "4:32"
+   }
+  },
+  {
+   "n": 17,
+   "lines": [
+    "OG (Vive Le Serpiente) v cope (Radical Optimism). Uncharted Isle. Played Sat 17 Oct 2026, 19:57 UTC (3:57 p.m. Eastern), MAT; match length 27:40. gvg.report 84586253-61c8-5848-ad75-1bfda24302ba. Look at 11:40 to 12:12.",
+    "Told: 0:32 to 22:56: OG's split by the back door: three players (Ritualist, 8 Monk, Hammer) against 3 defending (8 Monk, Mes/A, Hammer); numbers along the way: … 3 v 2 from 12:24, 3 v 3 from 13:06 ….",
+    "Told: 11:40 to 12:12: cope up on numbers in the main fight (3 v 1, the greater stand area; then 2 v 1 from 11:52), from players split elsewhere; cope: stay (stay at the stand). OG: push in.",
+    "Told: 11:40 to 12:30: OG up on numbers in the main fight (4 v 2, OG's front footies; then 4 v 3 from 11:56), from players split elsewhere; OG: push in; 1 damage against 1 monk. cope: retreat down the ladder (fall back into the base)."
+   ],
+   "question": "OG up 4 v 2 at OG's front footmen, and cope up 3 v 1 at the greater stand area: are the counts right, and are these two real fights?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/84586253-61c8-5848-ad75-1bfda24302ba#map",
+    "at": "11:40"
+   }
+  },
+  {
+   "n": 18,
+   "lines": [
+    "OG (Vive Le Serpiente) v cope (Radical Optimism). Uncharted Isle. Played Sat 17 Oct 2026, 19:57 UTC (3:57 p.m. Eastern), MAT; match length 27:40. gvg.report 84586253-61c8-5848-ad75-1bfda24302ba. Look at 26:00 to 26:16.",
+    "Told: 25:02 to 26:00: cope up on numbers in the main fight (8 v 7, cope's front door), from players split elsewhere; cope: push in. OG: retreat down the ladder (fall back into the base).",
+    "Told: 26:00 to 26:16: cope up on numbers in the main fight (4 v 2, OG's front door), from players split elsewhere; cope: push up (push up to their base). OG: retreat down the ladder (retreat to the pit).",
+    "Told: 26:16 to 27:12: cope up on numbers in the main fight (4 v 3, OG's pit; then 5 v 1 from 26:30; then 5 v 2 from 26:48), from players split elsewhere; cope: stay (stay on the enemy's side).",
+    "Told: 26:16 to 27:30: OG's split by the front door: 4 players (AoB Derv, Mesmer, Hammer, 8 Monk) against 3 defending (Ritualist, Mes/A, 8 Monk); numbers along the way: 4 v 3 from 26:16, 3 v 3 from 27:12.",
+    "Told: 26:16 to 27:32: OG is held in its own base or pit by cope's main team (pit NPCs alive at 26:16: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; lost while held: the Bodyguard at 26:44, a pit archer at 27:28, a knight at 27:28, a knight at 27:28; base res in 104 s).",
+    "Marked before: OG v cope, the Lord push from 26:10 (marked correct)."
+   ],
+   "question": "cope up 4 v 2 at OG's front door, just before the Lord push: is the count right, and is it a real fight of its own?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/84586253-61c8-5848-ad75-1bfda24302ba#map",
+    "at": "26:00"
+   }
+  },
+  {
+   "n": 19,
+   "lines": [
+    "RJT (Knights Of The Round Jaw Theory) v RACK (Sydney Sweeney). Nomad's Isle. Played Wed 4 Nov 2026, 03:30 UTC (10:30 p.m. Tue 3 Nov Eastern), AT-A; match length 13:56. gvg.report eea5ba87-ac20-5ba3-a6c9-965f11ca8a65. Look at 11:08 to 11:48.",
+    "Told: 10:22 to 11:44: RJT's split by the front door: 4 players (Ranger, Stand Mes, Hammer, 7 Monk) against 2 defending (Mes/A, 7 Monk); numbers along the way: 1 v 1 from 10:22, 4 v 2 from 11:06, 3 v 2 from 11:28; Mes/A carries his flag for 24 s while defending.",
+    "Told: 10:42 to 12:30: RACK's split by the front door: three players (Prot, Hammer, Ranger) against 2 defending (Mes/A, 8 Monk); numbers along the way: 3 v 2 from 10:42, 3 v 3 from 11:08, 3 v 2 from 11:26, 3 v 3 from 12:00.",
+    "Told: 11:02 to 11:30: RJT pushes RACK's flagger (AoB Derv, carrying) with one player (AoB Derv); RACK flags through it.",
+    "Told: 11:06 to 11:30: RACK: 7 Monk joins the defence against RJT's split by the front door at 11:06: 1 v 1 becomes 4 v 2, as Stand Mes, Hammer, 7 Monk join the split.",
+    "Told: 11:08 to 11:28: RJT: Prot joins the defence against RACK's split by the front door at 11:08: 3 v 2 becomes 3 v 3.",
+    "Told: 11:08 to 11:48: RACK up on numbers in the main fight (2 v 1, the flag stand; then 3 v 1 from 11:22; then 2 v 1 from 11:34), from players split elsewhere; RACK: stay (stay at the stand); 0 damage against 0 monks. RJT: retreat down the ladder (fall back into the base).",
+    "Told: 11:26 to 12:02: RJT: 8 Monk leaves the defence against RACK's split by the front door at 11:26: 3 v 3 becomes 3 v 2.",
+    "Told: 11:28 to 11:44: RJT: 7 Monk leaves RJT's split by the front door at 11:28: 4 v 2 becomes 3 v 2.",
+    "Told: 11:42 to 12:16: RJT's split by the front door: 4 players (Hammer, 7 Monk, Stand Mes, Ranger) against 5 defending (Stand Mes, 7 Monk, 8 Monk, Mes/A, AoB Derv); Stand Mes, 8 Monk, AoB Derv collapse from the main fight.",
+    "Marked before: RJT v RACK 11:08 (numbers, partly right): \"sort of true, but you called this fight and period a split already\"."
+   ],
+   "question": "RACK up 2 v 1, then 3 v 1, at the flag stand while both teams' splits fight at the front doors: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map",
+    "at": "11:08"
+   }
+  },
+  {
+   "n": 20,
+   "lines": [
+    "Team (Now And Always) v BcS (The Bouncers). Isle of Solitude. Played Sat 17 Oct 2026, 18:57 UTC (2:57 p.m. Eastern), MAT; match length 20:53. gvg.report 2c764dac-d2cb-50e3-a072-6b5b3bb9b633. Look at 1:28 to 1:48.",
+    "Told: 1:06 to 1:28: BcS up on numbers in the main fight (6 v 3, Team's front footies), from players split elsewhere; BcS: stay (stay on their side). Team: retreat down the ladder (fall to footmen).",
+    "Told: 1:28 to 1:48: BcS up on numbers in the main fight (7 v 4, the field on BcS's side), from players split elsewhere; BcS: push in. Team: stay (stay on their side).",
+    "Told: 1:30 to 2:10: Team's split by the front door: one player (Hammer) against 1 defending (Mesmer); the lone defender carries his flag for 10 s.",
+    "Told: 1:48 to 4:28: BcS up on numbers in the main fight (6 v 2, the field on Team's side; then 6 v 5 from 2:06; then 7 v 5 from 2:30; then 8 v 3 from 2:42; then 6 v 3 from 2:56; then 6 v 4 from 3:14; then 7 v 3 from 4:06), from players split elsewhere; BcS: push up (push up to their base). Team: retreat down the ladder (fall to footmen)."
+   ],
+   "question": "BcS up 7 v 4 on the field on BcS's side while Team's Hammer is split: is the count right?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/2c764dac-d2cb-50e3-a072-6b5b3bb9b633#map",
+    "at": "1:28"
+   }
+  },
+  {
+   "n": 21,
+   "lines": [
+    "ohno (Mischievous Minions) v Book (Let Me Write It Down In My Care). Corrupted Isle. Played Sun 13 Sep 2026, 21:19 UTC (5:19 p.m. Eastern), AT-C; match length 26:01. gvg.report 9eb315c2-bb0f-54aa-ae59-20db911cdbed. Look at 13:34 to 13:50.",
+    "Told: 12:20 to 13:42: Book's split by the back door: 4 players (Ritualist, Dervish, 8 Monk, Fire Ele) against 2 defending (Air Ele, 8 Monk); numbers along the way: … 4 v 3 from 13:04, 4 v 4 from 13:20; Air Ele carries his flag for 8 s while defending.",
+    "Told: 13:20 to 13:42: ohno: Hammer B joins the defence against Book's split by the back door at 13:20: 4 v 3 becomes 4 v 4.",
+    "Told: 13:34 to 13:50: ohno up on numbers in the main fight (4 v 2, the greater stand area), from players split elsewhere; ohno: retreat down the ladder (fall back into the base); 2 damage against 2 monks. Book: push in.",
+    "Told: 13:40 to 13:54: Book's split by the back door: two players (Ritualist, Fire Ele) against 4 defending (Hammer B, Air Ele, Monk 4 (WoC), 8 Monk); Hammer B collapse from the main fight."
+   ],
+   "question": "ohno up 4 v 2 at the greater stand area while Book's split fights at ohno's back door: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/9eb315c2-bb0f-54aa-ae59-20db911cdbed#map",
+    "at": "13:34"
+   }
+  },
+  {
+   "n": 22,
+   "lines": [
+    "ohno (Mischievous Minions) v NwAy (Twenty Five Wins). Isle of Weeping Stone. Played Sat 19 Sep 2026, 21:09 UTC (5:09 p.m. Eastern), MAT; match length 15:37. gvg.report a0d60daa-0700-5a31-a1f5-495c0db986df. Look at 1:26 to 1:50.",
+    "Told: 1:26 to 1:50: NwAy up on numbers in the main fight (4 v 2, the flag stand), from players split elsewhere; NwAy: stay (stay at the stand); 2 damage against 2 monks. ohno: split (split by the back door)."
+   ],
+   "question": "NwAy up 4 v 2 at the flag stand, players split elsewhere: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/a0d60daa-0700-5a31-a1f5-495c0db986df#map",
+    "at": "1:26"
+   }
+  },
+  {
+   "n": 23,
+   "lines": [
+    "xxx (Gamble Problems) v ohno (Mischievous Minions). Uncharted Isle. Played Sat 19 Sep 2026, 19:01 UTC (3:01 p.m. Eastern), MAT; match length 28:13. gvg.report 29aad8d4-e585-5b0a-af7d-93527a333d2b. Look at 16:00 to 16:28.",
+    "Told: 13:18 to 16:08: ohno's split by the back door: three players (Mesmer, Ritualist, Hammer) against 4 defending (8 Monk, Prot, Fire Ele, Air Ele); numbers along the way: … 4 v 4 from 15:32.",
+    "Told: 15:32 to 16:08: ohno: 8 Monk joins ohno's split by the back door at 15:32: 3 v 4 becomes 4 v 4, as Ritualist comes to defend it.",
+    "Told: 16:00 to 16:28: ohno up on numbers in the main fight (3 v 2, ohno's front door), from players split elsewhere; ohno: push up (push up to their front door); 0 damage against 1 monk. xxx: retreat down the ladder (fall back into the base).",
+    "Told: 16:06 to 16:24: ohno's split by the back door: 4 players (Mesmer, Ritualist, Hammer, 8 Monk) against 5 defending (Fire Ele, Air Ele, Ritualist, AoB Derv, 8 Monk).",
+    "Told: 16:22 to 16:48: ohno's split by the back door: 4 players (Mesmer, Ritualist, Hammer, 8 Monk) against 4 defending (Fire Ele, Air Ele, Ritualist, 8 Monk)."
+   ],
+   "question": "ohno up 3 v 2 at ohno's front door while ohno's split fights at xxx's back door: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/29aad8d4-e585-5b0a-af7d-93527a333d2b#map",
+    "at": "16:00"
+   }
+  },
+  {
+   "n": 24,
+   "lines": [
+    "xxx (Gamble Problems) v ohno (Mischievous Minions). Uncharted Isle. Played Sat 19 Sep 2026, 19:01 UTC (3:01 p.m. Eastern), MAT; match length 28:13. gvg.report 29aad8d4-e585-5b0a-af7d-93527a333d2b. Look at 16:42 to 17:04.",
+    "Told: 16:22 to 16:48: ohno's split by the back door: 4 players (Mesmer, Ritualist, Hammer, 8 Monk) against 4 defending (Fire Ele, Air Ele, Ritualist, 8 Monk).",
+    "Told: 16:42 to 17:04: ohno up on numbers in the main fight (3 v 2, xxx's front footies), from players split elsewhere; ohno: stay (stay at the stand); 1 damage against 2 monks. xxx: split (split by the back door).",
+    "Told: 16:46 to 17:06: ohno's split by the back door: 4 players (Mesmer, Ritualist, Hammer, 8 Monk) against 5 defending (Fire Ele, Air Ele, Ritualist, Mesmer, 8 Monk).",
+    "Told: 17:04 to 17:28: ohno's split by the back door: three players (Ritualist, Hammer, 8 Monk) against 5 defending (Fire Ele, Air Ele, Ritualist, Mesmer, 8 Monk)."
+   ],
+   "question": "ohno up 3 v 2 at xxx's front footmen while ohno's split fights at xxx's back door: is the count right, and is it a real second fight?",
+   "options": [
+    {
+     "key": "a",
+     "text": "right as told"
+    },
+    {
+     "key": "b",
+     "text": "partly right"
+    },
+    {
+     "key": "c",
+     "text": "wrong"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/29aad8d4-e585-5b0a-af7d-93527a333d2b#map",
+    "at": "16:42"
+   }
+  }
+ ]
+}
