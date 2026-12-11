@@ -9,7 +9,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 1. Nothing waits on him. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
-rules" (5); filed as R-1116 by an Opus spare).
+rules" (5); filed as R-1116, 1bacbdca).
 **Answered 10 December, filed as R-1112 to R-1115 (11 Dec, 5806f487):** Apes v cope 6:28 b (R-1112); hdm v Men 26:00 a
 (R-1113); hold v RACK 7:00 a (R-1114, key f1-d492-19); round 7 drops Step 8 (R-1115). Set 3: six marked, read by Fable
 Analysis 36 (read 4, section 4); his note on situation 2 was right (the page read a cap on one side only); not scored.
