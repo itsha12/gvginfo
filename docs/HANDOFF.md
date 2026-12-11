@@ -77,7 +77,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
 0. Friday 11 Dec (Fable resets 10:00 UTC), one Fable wake, to Fable Analysis 36 (local_4e30ee92): the main-team step from his
    answers to Apes v cope and hdm v Men; R-1028 (does Fable read Opus-produced output, small checks only); Set 3's marks;
    the T7 session's two questions (t7-fix.md: the seven late "opening" plays; read 1's run-again view). Builders are Opus.
-   His new commentary of HC v Men (two transcripts to 25:53, private, .claude/discussion/commentary/): the held-out test
+   His new commentary of HC v Men, Isle of Meditation, 5 November, HC won on the Lord at 28:00
+   (https://gvg.report/report/029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7#map; three transcripts, whole game, parts 2 and 3
+   overlap from about 22:37; private, .claude/discussion/commentary/): the held-out test
    (DIRECTION, round 5), read whole by a Fable session at his word; no builder reads it before Fable has.
 1. Fable Analysis 30's read 1 (Step 4's 293/29), then the builder's next step; hand sessions over after about 8 to 10
    reads or hand-ins.
