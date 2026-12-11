@@ -1,0 +1,14 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+The readings from positions (stage 5): 48,508 kill attempts in 1007 matches (31,667 spikes, 16,841 times a player kept in danger), 31.9% killed.
+   44,042 have a front line to stand past; 3,811 have no team mate but backline monks in the fight (no front line: not read); 655 are in no fight or without a position.
+
+Too deep and monk following are paused (R-834): read and kept on every record, shown in no report until he takes them up again.
+
+B. Each kind on the kill attempts, and on the spikes like with like (points of killed less expected, 90% range over whole matches; passes as in stage X3: the range clear and the right sign in every group of matches but 1).
+                                                 with it              without   spikes with it             like with like  groups  verdict
+   the attack's frontline snared      3429  21.4% killed  45079  32.7% killed             2040    -13.1 ( -14.6 to  -11.6)    10/10  passes
+   Too deep and monk following are told as faults only if they pass (R-713). Standing in area damage is set aside (R-807) and should have kited withdrawn (R-806): neither is read.
+
+C. The rows tied to no kill attempt, always listed on the play's row (R-745): 4,822 in 187 matches.
+   Flail lock: in Flail with nothing in melee reach (R-724): 4,822 rows in 187 matches, 27,484 s.
+written: /tmp/families/out/positions_cases.json

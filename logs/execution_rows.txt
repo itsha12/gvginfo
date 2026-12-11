@@ -1,0 +1,2 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Men v Crew: 15 deaths, 11 with a fault, under 8 situations; RACK v hdm: 10 deaths, 8 with a fault, under 6 situations; Men v NwAy: 19 deaths, 15 with a fault, under 13 situations

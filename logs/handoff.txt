@@ -1,0 +1,120 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+The hand-off and the flag returned (R-620), on 1007 matches: 11101 flag lives, 7450 times a flag was put down, 140 held flags; set aside, a put-down: no winner recorded, or the flag lead not read: 139; set aside, a flag life: no winner recorded, or the flag lead not read: 103
+A flag put down goes back only when an enemy player picks it up (R-622). In range = a living enemy player within an aggro bubble of the flag as it is put down (R-623).
+
+A. Every put-down, by what became of the flag. 305 are a carrier who died with it; the rest (7145) were put down by a living player.
+                                                     all  out of range  one in range  two or more
+     a team mate took it up                         4339          3305           463          571
+     its carrier took it up again                    968           791            87           90
+     returned                                       1374           667           181          526
+     left lying                                      464           372            33           59
+     returned, of the flags put down out of range: 13% of 5135
+     returned, of the flags put down one enemy player in range: 24% of 764
+     returned, of the flags put down two or more in range: 42% of 1246
+   The readings:
+   X1 a flag put down with an enemy player in range is returned more often than one put down out of range: in range 35% (2010); out of range 13% (5135); difference +22% (+20% to +24%)   HOLDS
+   X2 ... and more often with two or more in range than with one: two or more 42% (1246); one 24% (764); difference +19% (+15% to +22%)   HOLDS
+   X3 in range, a flag put down by a frontliner is returned more often than one put down by a midline player: a frontliner 36% (720); a midline player 36% (1043); difference +0% (-4% to +5%)   not clear
+
+B. A hand-off returned, against a flag that lay and was returned later (R-626: "contested v uncontested"). A hand-off = a living player puts the flag down with a team mate within an aggro bubble of it
+   (5111 of the 7145 put-downs; his reading of the word, R-630). Returned within 15 s = back at its spawn within 15 s of the put-down: the second of a return is gvg.report's
+   own flag object at the spawn (R-481), exact to the tenth; 829 such returns.
+   1. Every returned flag, by how long it lay before it was returned (flags = the change in the tally of R-408 from the put-down; the boost and the player sent back are in the tally):
+                                                  returns  started at  flags 60 s  flags 90 s  flags 180 s  win pts 180 s
+     a hand-off, returned within 15 s                 604         29%       -0.47       -0.31        -0.19           +0.0
+     no team mate by it, returned within 15 s         225         31%       -0.42       -0.30        -0.29           -1.4
+     it lay 15 s to 2 minutes first                   433         38%       -0.61       -0.62        -0.49           -3.1
+     it lay 2 minutes or longer first                 112         57%       -0.17       -0.16        -0.53           -2.7
+   2. What a returned hand-off costs in flags: the hand-offs returned within 15 s against the hand-offs a team mate took up, all of them and then only those with an enemy player in range,
+      where the two stand in the same danger (90% range over whole matches):
+     every hand-off, 60 s on: -0.59 of a flag (-0.65 to -0.54), 604 returned against 3526 taken up
+     every hand-off, 90 s on: -0.41 of a flag (-0.47 to -0.35), 604 returned against 3526 taken up
+     every hand-off, 180 s on: -0.27 of a flag (-0.34 to -0.20), 604 returned against 3526 taken up
+     ... and in the chance of winning three minutes on: -0.8 points (-2.0 to +0.6); started at 29% against 46%
+     hand-offs with an enemy player in range, 60 s on: -0.64 of a flag (-0.70 to -0.57), 474 returned against 1003 taken up
+     hand-offs with an enemy player in range, 90 s on: -0.48 of a flag (-0.56 to -0.40), 474 returned against 1003 taken up
+     hand-offs with an enemy player in range, 180 s on: -0.30 of a flag (-0.38 to -0.22), 474 returned against 1003 taken up
+     ... and in the chance of winning three minutes on: -2.3 points (-3.8 to -0.8); started at 27% against 45%
+   3. His truth (T13, R-629: "A hand-off with at least one enemy player in aggro bubble gets returned more often in the next 15s than a hand-off that is at least 1.5-2 aggro bubbles away from enemy"):
+   X4 a hand-off with an enemy player within an aggro bubble is returned within 15 s more often than one 1.5 bubbles or more from the enemy: in the bubble 26% (1809); 1.5 bubbles or more 3% (2631); difference +23% (+21% to +25%)   HOLDS
+   X5 ... and than one 2 bubbles or more from the enemy: in the bubble 26% (1809); 2 bubbles or more 3% (2085); difference +23% (+21% to +25%)   HOLDS
+     the hand-offs, by what became of them: a team mate took it up 3526, returned within 15 s 604, its carrier took it up again 469, returned later 309, left lying 203
+
+C. His first point (tactics F52): a flag run on a frontliner, by whether he runs it all the way to the stand or hands it to a midline player before the stand. Flags after the first, 2789 run by a frontliner
+   of 9106. Up on flags is read as his case of it: we hold the stand at the pickup, so the flag cannot be capped until they cap (they "can just hold the flag and you are a man down"). Read from the
+   pickup; capped in = seconds from the pickup to the cap (middle); on him = seconds the first carrier at the stand stood there with it (middle); handed there = it changed hands after it reached the stand.
+
+   we hold the stand at the pickup (1151)
+                                                          cases  started at  60 s before  capped  returned  capped in  on him  handed there  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     run to the stand on the frontliner                     701         55%         +0.7     93%        5%       43 s     7 s           20%            23%          26%     +0.08   -0.41        -0.2         -0.8
+     handed on before the stand                             276         58%         +0.0     91%        7%       66 s    11 s            4%            27%          20%     -0.04   -0.44        +1.4         +0.3
+     never stood at the stand                               174         50%         -0.0      6%       67%        0 s     0 s            0%            25%          42%     +0.05   -0.96        -1.8         -3.3
+
+   we do not hold the stand (1638)
+                                                          cases  started at  60 s before  capped  returned  capped in  on him  handed there  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     run to the stand on the frontliner                    1181         38%         -2.4     96%        3%       38 s     7 s            3%            19%          34%     -0.13   +0.64        +1.7         +2.0
+     handed on before the stand                             133         36%         -3.6     96%        3%       58 s     9 s            2%            29%          24%     -0.14   +0.71        +4.1         +5.5
+     never stood at the stand                               324         17%         -3.7      1%       80%       30 s     0 s            0%            10%          69%     -0.94   -0.15        -2.1         -2.3
+   The readings (we hold the stand, the flags that came to stand in hand at the stand):
+   C1 with the stand ours, a flag run to the stand on the frontliner is returned more often than one handed on before it: on the frontliner 5% (701); handed on 7% (276); difference -1% (-4% to +2%)   not clear
+   C2 ... the team loses a player in the 90 s more often: on the frontliner 26% (701); handed on 20% (276); difference +6% (+1% to +11%)   HOLDS
+   C3 ... is worse off in flags 90 s on: on the frontliner -0.41 flags (701); handed on -0.44 flags (276); difference +0.03 flags (-0.09 flags to +0.13 flags)   not clear
+   C4 ... and in the chance of winning three minutes on: on the frontliner -0.80 points (701); handed on 0.25 points (276); difference -1.05 points (-2.93 points to +0.80 points)   not clear
+   Where a frontliner hands a later flag on (or loses it trying): 1294 put-downs. Before the stand, out of range: returned 21% of 627; before the stand, in range: 52% of 396; at the stand, in range: 26% of 152.
+
+D. His second point (tactics F53): at the opening, a first flag that came up on a frontliner, kept on him or handed to a midline player. 835 first flags came up on a frontliner, of 1995.
+   Eight against seven = we have eight at the stand and they seven with their eighth back at home or waiting for the next flag, no split on either side. flags 5:00 = the tally at 5:00;
+   net kills 5:00 = theirs dead less ours by 5:00.
+   eight against seven (32)
+     kept on the frontliner                                  11  capped  64%  returned  36%  flags 5:00 -0.14  net kills 5:00 +0.45  win pts 180 s  -1.3   (under the floor)
+     handed to a midline player or a monk                    21  capped  86%  returned  14%  flags 5:00 -0.08  net kills 5:00 +2.57  win pts 180 s  +3.5   (under the floor)
+   every other opening (803)
+     kept on the frontliner                                 520  capped  88%  returned  11%  flags 5:00 +0.09  net kills 5:00 -0.58  win pts 180 s  -1.7
+     handed to a midline player or a monk                   283  capped  82%  returned  17%  flags 5:00 -0.00  net kills 5:00 +0.44  win pts 180 s  +0.1
+   A frontliner's put-downs of a first flag (395): out of range, returned 10% of 336; in range, returned 27% of 59.
+   The readings (first flags that came up on a frontliner):
+   D1 a first flag kept on the frontliner is returned more often than one handed on: kept 12% (531); handed on 16% (304); difference -5% (-9% to -1%)   AGAINST
+   D2 eight against seven, a first flag kept on the frontliner leaves the team worse off in flags at 5:00: too few (11 against 21)
+   D3 a frontliner's first flag put down in range is returned more often than one put down out of range: in range 27% (59); out of range 10% (336); difference +17% (+6% to +27%)   HOLDS
+
+E. His third point (tactics F54): who holds a held flag. 140 flags stood in hand at the stand 15 s or longer before they were capped, read from the second the hold began; the holder is the
+   player who capped it, named by build (R-624). next flag = seconds from the cap to the team's next pickup (middle); NPCs lost = the team's own, anywhere, in the three minutes from the hold;
+   holder runs next = the holder himself takes the next flag.
+                                                          cases  started at  60 s before  held s  next flag  NPCs lost  holder runs next  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     held on the stand mesmer                                 5         77%         +3.4      25       25 s       0.40                0%            20%           0%     +2.00   -0.62        +0.1         -0.2   (under the floor)
+     held on the Mes/A                                       23         48%         -1.4      21       40 s       0.61               43%            30%          22%     -0.09   +0.24        +1.3         +3.6   (under the floor)
+     held on another midline player                          81         56%         +0.6      22       42 s       0.65               54%            35%          25%     +0.22   -0.03        +0.7         -0.3
+     held on a frontliner                                    18         40%         -4.0      18       42 s       0.89               22%            17%          28%     -0.17   +0.57        +2.1         +4.0   (under the floor)
+     held on a monk                                          13         62%         -0.3      18       37 s       1.08               23%            31%          46%     +0.62   -0.09        -5.0         -3.4   (under the floor)
+   By the holder's build:
+     Mes/A                                                   23         48%         -1.4      21       40 s       0.61               43%            30%          22%     -0.09   +0.24        +1.3         +3.6   (under the floor)
+     Mesmer                                                  20         55%         +2.3      20       26 s       0.90               45%            25%          20%     +0.40   +0.04        -1.2         -2.4   (under the floor)
+     Ritualist                                               19         54%         -1.0      20       53 s       0.79               68%            26%          37%     +0.21   -0.09        -0.2         -6.4   (under the floor)
+     Monk 4 (WoC)                                            13         61%         -1.5      22       72 s       0.92               54%            38%          15%     +0.00   -0.27        -1.1         -0.9   (under the floor)
+     8 Monk                                                  10         56%         +1.2      20       57 s       1.40               30%            30%          60%     +0.70   -0.32        -8.7         -8.4   (under the floor)
+     Monk 5 (WoC)                                            10         42%         +1.4      26       44 s       0.20               80%            30%          20%     +0.30   -0.21        +6.2         +7.8   (under the floor)
+     Hammer                                                   7         47%         -8.1      17       27 s       0.29               43%            14%          14%     +0.43   +0.66        +3.1         +7.7   (under the floor)
+     Air Ele                                                  6         65%         +8.6      18       42 s       0.67               33%            50%          17%     +0.33   -0.15        -3.6         +2.5   (under the floor)
+     Stand Mes                                                5         77%         +3.4      25       25 s       0.40                0%            20%           0%     +2.00   -0.62        +0.1         -0.2   (under the floor)
+     Dervish                                                  4         17%         -0.8      18       66 s       0.75                0%             0%          50%     +0.00   +0.59        -1.2         -6.6   (under the floor)
+     Necromancer                                              4         62%         +0.7      33       17 s       0.50               50%            75%           0%     -0.25   +0.73        +9.3        +10.3   (under the floor)
+     AoB Derv                                                 4         47%         +1.1      15       43 s       1.00                0%            25%          25%     -0.50   +0.58        +3.3         +8.1   (under the floor)
+   The readings:
+   E1 a flag held on the Mes/A costs more NPCs in the three minutes from the hold than one held on the stand mesmer: too few (23 against 5)
+   E2 a flag held on a frontliner leaves the team worse off three minutes on than one held on a midline player: too few (18 against 109)
+
+F. To look at: flags a frontliner put down in range that were returned (the time is the put-down)
+     Apes v HC, Corrupted Isle, 2026-11-21, 14:10 long, Apes at 7:56: https://gvg.report/report/753564d5-e9ef-5401-a2ac-f7406390e73d#map   Hammer puts it down at Apes's pit, 5 in range
+     Men v Team, Nomad's Isle, 2026-11-21, 23:20 long, Team at 9:47: https://gvg.report/report/c846ea68-8a2c-54c4-a3d7-c653880ae5ea#map   Hammer A puts it down at Team's front door, 3 in range
+     Men v Team, Nomad's Isle, 2026-11-21, 23:20 long, Team at 10:15: https://gvg.report/report/c846ea68-8a2c-54c4-a3d7-c653880ae5ea#map   Hammer A puts it down at Team's front door, 5 in range
+     Apes v HC, Corrupted Isle, 2026-11-21, 14:10 long, Apes at 10:51: https://gvg.report/report/753564d5-e9ef-5401-a2ac-f7406390e73d#map   Hammer puts it down at Apes's front door, 2 in range
+     MBP v hdm, Imperial Isle, 2026-11-21, 28:13 long, MBP at 11:34: https://gvg.report/report/ba1bb77d-8b3e-5c60-a9c7-9768b54fa3d0#map   Hammer puts it down at the field on MBP's side, 1 in range
+     Apes v HC, Corrupted Isle, 2026-11-21, 14:10 long, Apes at 12:48: https://gvg.report/report/753564d5-e9ef-5401-a2ac-f7406390e73d#map   Hammer puts it down at Apes's front door, 7 in range
+     hook v Crew, Nomad's Isle, 2026-11-21, 25:56 long, Crew at 17:24: https://gvg.report/report/25d268c2-df1f-5bdb-a03f-408aa78096c2#map   Hammer puts it down at Crew's front door, 2 in range
+     hold v BcS, Corrupted Isle, 2026-11-21, 23:53 long, hold at 21:07: https://gvg.report/report/10470242-471b-532c-a54a-6d3b4e31d116#map   AoB Derv puts it down at hold's front door, 1 in range
+     MBP v GW크, Nomad's Isle, 2026-11-25, 21:20 long, GW크 at 7:43: https://gvg.report/report/301cf599-22b0-5cee-a098-9bedc7bdcff3#map   AoB Derv puts it down at the greater stand area, 2 in range
+     GW크 v True, Corrupted Isle, 2026-11-25, 22:13 long, GW크 at 10:05: https://gvg.report/report/38adce2c-3241-5afa-a692-ce34fc3e608e#map   AoB Derv puts it down at GW크's pit, 6 in range
+     GW크 v RJT, Nomad's Isle, 2026-11-26, 19:43 long, GW크 at 4:59: https://gvg.report/report/1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba#map   AoB Derv puts it down at GW크's front door, 5 in range
+     GW크 v RJT, Nomad's Isle, 2026-11-26, 19:43 long, GW크 at 12:55: https://gvg.report/report/1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba#map   AoB Derv puts it down at GW크's front door, 5 in range
+Priced by: the win model 18,691 of 18,691 positions.

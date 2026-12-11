@@ -1,0 +1,531 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+Energy at the decisions (R-689), on 1007 matches, 1007 with gvg.report's energy (0 without: their cases are left out, R-672).
+The fight's backline monks on the double high scale (R-668), at the second the decision arises and 60 s before. Bands are thirds of each decision's own
+cases (R-669: no line is set). Columns: energy = the reading's middle in that row; 60 s before = the same monks then; started at = own chance of winning;
+min before = what the minute before had done to it, in win points; flags = change in flag lead, net kills = their deaths less ours, win points = change in
+the chance of winning, all 180 s on. As it fell: who was already winning shows in 'started at' and 'min before'. No row is advice.
+
+1. The answer to their flag run (their monks only, R-688): 3425 cases, 3425 with energy
+   calls: no runner out yet 2666; a runner out 681; a double run started 78
+
+     their monks in the fight, average (3240 cases read; thirds at 54 and 63 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 54: no runner out yet                    856   47.0        53.3        61%       +1.1  -0.39     +1.04       -0.7
+       under 54: a runner out                         212   47.7        54.9        52%       +0.4  +0.01     +0.33       +1.2
+       under 54: a double run started                  11   48.5        53.9        51%       -3.0  -0.25     -0.55       +0.1   (under the floor)
+       54 to 63: no runner out yet                    829   58.2        58.1        53%       -0.1  -0.47     +0.32       -0.9
+       54 to 63: a runner out                         216   58.4        58.9        49%       -0.5  +0.10     +0.05       +0.4
+       54 to 63: a double run started                  29   58.2        57.3        65%       +1.5  +0.09     +1.28       +4.5   (under the floor)
+       63 or more: no runner out yet                  842   67.6        62.7        47%       -1.6  -0.40     -0.32       +0.1
+       63 or more: a runner out                       210   67.5        63.3        49%       -0.4  -0.13     -0.24       -0.9
+       63 or more: a double run started                35   68.1        64.0        56%       -1.0  +0.01     +0.11       +0.1
+       where it tells, every call together: the lowest third against the highest, -0.2 win points 180 s on; the minute before, +2.2
+
+     their monks in the fight, lowest monk (3240 cases read; thirds at 47 and 59 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 47: no runner out yet                    736   38.4        46.8        61%       +0.7  -0.40     +0.99       -1.2
+       under 47: a runner out                         185   39.4        48.2        50%       +0.1  +0.12     +0.16       +0.7
+       under 47: a double run started                  11   40.1        50.3        63%       +0.3  -0.28     +0.64       -0.5   (under the floor)
+       47 to 59: no runner out yet                    920   51.6        51.7        54%       -0.0  -0.45     +0.48       -0.1
+       47 to 59: a runner out                         243   51.7        52.6        53%       -0.2  +0.02     +0.30       +1.1
+       47 to 59: a double run started                  30   51.3        49.8        58%       -0.7  +0.02     +0.67       +3.8
+       59 or more: no runner out yet                  871   65.4        59.6        48%       -1.1  -0.40     -0.32       -0.3
+       59 or more: a runner out                       210   65.6        60.5        47%       -0.4  -0.14     -0.35       -1.0
+       59 or more: a double run started                34   66.6        61.3        58%       -0.2  +0.07     +0.24       +0.8
+       where it tells, every call together: the lowest third against the highest, -0.5 win points 180 s on; the minute before, +1.5
+
+     their monks in the fight, how many monks in the fight (3240 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: no runner out yet                    403   61.1        60.7        51%       +0.7  -0.48     -0.17       -0.9
+       one monk: a runner out                         112   60.5        62.0        52%       -0.9  -0.06     +0.18       +1.9
+       one monk: a double run started                   9   65.0        66.0        53%       +1.3  -0.31     -0.56       -4.9   (under the floor)
+       two monks: no runner out yet                   919   58.7        59.0        53%       -0.0  -0.47     +0.07       -1.1
+       two monks: a runner out                        228   59.1        59.9        50%       +0.4  -0.01     -0.08       +0.0
+       two monks: a double run started                 32   64.3        62.6        56%       -0.7  -0.09     +0.06       -2.0
+       three or more: no runner out yet              1205   55.5        56.1        56%       -0.6  -0.36     +0.74       +0.1
+       three or more: a runner out                    298   55.8        57.0        49%       -0.4  +0.02     +0.10       -0.1
+       three or more: a double run started             34   57.8        54.6        63%       -0.4  +0.17     +1.12       +7.1
+
+2. Our flag just in, their run still on its way: run again or not (from our cap; their monks only, R-693): 1369 cases, 1369 with energy
+   calls: no runner out yet 753; a runner out 317; a double run started 299
+
+     their monks in the fight, average (1277 cases read; thirds at 57 and 65 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 57: no runner out yet                    226   49.3        53.4        52%       -0.3  +0.39     +0.29       -0.3
+       under 57: a runner out                         113   50.2        55.5        45%       -0.7  +0.31     -0.33       -0.8
+       under 57: a double run started                  82   50.8        55.6        51%       -1.1  +0.54     +0.24       +4.8
+       57 to 65: no runner out yet                    244   61.3        59.8        49%       -0.6  +0.31     -0.15       -0.3
+       57 to 65: a runner out                          95   60.9        58.2        48%       -0.6  +0.53     -0.03       +1.0
+       57 to 65: a double run started                  85   61.2        58.9        52%       -2.0  +0.39     -0.02       +2.6
+       65 or more: no runner out yet                  233   68.8        63.1        45%       -1.2  +0.17     -0.37       +1.4
+       65 or more: a runner out                        88   68.4        63.3        43%       -0.1  +0.27     -0.75       +0.9
+       65 or more: a double run started               111   69.1        64.6        49%       -1.0  +0.43     -0.21       +1.4
+       where it tells, every call together: the lowest third against the highest, -0.8 win points 180 s on; the minute before, +0.3
+
+     their monks in the fight, lowest monk (1277 cases read; thirds at 50 and 63 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 50: no runner out yet                    238   42.2        47.1        49%       -0.6  +0.39     +0.02       -0.3
+       under 50: a runner out                         107   42.3        48.7        47%       -1.0  +0.38     -0.38       -0.8
+       under 50: a double run started                  75   43.5        48.8        52%       -1.4  +0.45     +0.09       +3.1
+       50 to 63: no runner out yet                    229   57.1        55.1        51%       -0.6  +0.30     +0.04       -0.7
+       50 to 63: a runner out                         103   55.6        52.5        46%       -0.4  +0.42     +0.02       +1.4
+       50 to 63: a double run started                  98   56.3        53.3        49%       -1.5  +0.45     +0.18       +3.7
+       63 or more: no runner out yet                  236   67.2        60.3        47%       -0.9  +0.20     -0.30       +1.8
+       63 or more: a runner out                        86   66.9        59.2        43%       +0.1  +0.28     -0.78       +0.2
+       63 or more: a double run started               105   68.0        62.8        50%       -1.1  +0.46     -0.29       +1.6
+       where it tells, every call together: the lowest third against the highest, -1.3 win points 180 s on; the minute before, -0.1
+
+     their monks in the fight, how many monks in the fight (1277 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: no runner out yet                    122   62.5        60.9        46%       +0.2  +0.34     +0.01       +2.1
+       one monk: a runner out                          40   62.7        62.8        45%       +2.0  +0.29     -0.78       -1.1
+       one monk: a double run started                  51   65.3        64.9        51%       -0.4  +0.47     +0.02       -1.6
+       two monks: no runner out yet                   272   61.9        59.7        48%       -0.8  +0.18     -0.49       -0.3
+       two monks: a runner out                        104   60.9        59.7        47%       -0.8  +0.35     -0.03       +3.4
+       two monks: a double run started                105   63.6        62.8        49%       -0.4  +0.38     -0.45       +2.6
+       three or more: no runner out yet               309   57.2        56.7        51%       -0.9  +0.38     +0.24       +0.1
+       three or more: a runner out                    152   56.8        56.8        44%       -1.0  +0.39     -0.47       -1.5
+       three or more: a double run started            122   57.7        55.7        51%       -2.5  +0.50     +0.34       +4.7
+
+4. Down a player or more at the main fight (not a family, R-557: context): 2665 cases, 2665 with energy
+   calls: stay and fight 1767; fall to footmen 574; retreat to the pit 290; trade with a split 34
+
+     our monks in the fight, average (2568 cases read; thirds at 50 and 61 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 50: stay and fight                       512   43.1        53.7        29%       -5.0  -0.10     -3.30       -4.1
+       under 50: fall to footmen                      213   41.3        53.7        25%       -9.7  -0.18     -3.78       -1.6
+       under 50: retreat to the pit                   124   42.2        50.6        11%       -6.7  +0.14     -4.70       -3.8
+       under 50: trade with a split                     6   43.1        55.1        22%       +0.8  -0.02     -3.50       +1.8   (under the floor)
+       50 to 61: stay and fight                       594   55.2        57.4        33%       -3.5  -0.12     -2.43       -2.5
+       50 to 61: fall to footmen                      168   54.9        57.9        36%       -4.6  -0.15     -2.39       -0.1
+       50 to 61: retreat to the pit                    78   55.1        56.5        12%       -5.8  -0.10     -4.10       -4.2
+       50 to 61: trade with a split                    14   55.2        56.6        46%       -2.3  -0.28     -1.79       -3.3   (under the floor)
+       61 or more: stay and fight                     620   66.9        61.4        42%       -2.4  -0.08     -1.49       -2.5
+       61 or more: fall to footmen                    154   66.3        60.5        40%       -3.2  -0.03     -1.88       -2.6
+       61 or more: retreat to the pit                  72   66.2        59.9        11%       -6.2  -0.03     -3.69       -1.4
+       61 or more: trade with a split                  13   67.3        58.8        64%       +0.6  +0.29     -0.15       -2.5   (under the floor)
+       where it tells, every call together: the lowest third against the highest, -0.9 win points 180 s on; the minute before, -3.4
+
+     our monks in the fight, lowest monk (2568 cases read; thirds at 44 and 56 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 44: stay and fight                       516   34.4        47.6        31%       -4.5  -0.10     -3.20       -3.9
+       under 44: fall to footmen                      215   33.3        48.0        28%       -8.1  -0.21     -3.60       -1.2
+       under 44: retreat to the pit                    99   32.5        43.2        12%       -6.1  +0.18     -4.81       -4.1
+       under 44: trade with a split                     9   34.0        46.8        28%       +2.5  -0.04     -2.78       -3.4   (under the floor)
+       44 to 56: stay and fight                       591   49.2        51.8        32%       -3.8  -0.11     -2.48       -2.9
+       44 to 56: fall to footmen                      159   48.8        51.4        34%       -6.5  -0.11     -2.34       -0.6
+       44 to 56: retreat to the pit                   101   48.8        52.0         9%       -6.8  -0.04     -4.17       -2.8
+       44 to 56: trade with a split                    11   50.1        49.5        45%       -4.8  -0.28     -1.64       +0.4   (under the floor)
+       56 or more: stay and fight                     619   64.3        57.2        41%       -2.6  -0.09     -1.51       -2.3
+       56 or more: fall to footmen                    161   63.6        58.0        38%       -3.4  -0.04     -2.17       -2.6
+       56 or more: retreat to the pit                  74   63.5        55.4        13%       -5.7  -0.07     -3.68       -2.8
+       56 or more: trade with a split                  13   64.6        54.8        66%       +0.9  +0.28     -0.38       -3.2   (under the floor)
+       where it tells, every call together: the lowest third against the highest, -0.9 win points 180 s on; the minute before, -2.5
+
+     our monks in the fight, how many monks in the fight (2568 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stay and fight                       135   57.9        59.6        32%       -6.0  -0.05     -2.30       -0.8
+       one monk: fall to footmen                       86   53.9        59.0        25%       -7.8  -0.16     -3.66       +1.3
+       one monk: retreat to the pit                    53   51.4        54.3        15%       -9.6  +0.03     -4.08       -5.5
+       one monk: trade with a split                     4   54.9        57.1        69%       +1.1  -0.16     -1.50       -1.1   (under the floor)
+       two monks: stay and fight                      587   55.7        57.8        33%       -4.0  -0.19     -2.72       -3.5
+       two monks: fall to footmen                     230   51.4        56.0        31%       -7.4  -0.15     -3.03       -1.2
+       two monks: retreat to the pit                  111   53.2        56.5        10%       -6.3  +0.05     -4.17       -1.9
+       two monks: trade with a split                   13   56.5        57.3        36%       -0.2  +0.17     -1.69       -1.4   (under the floor)
+       three or more: stay and fight                 1004   55.6        56.5        37%       -3.2  -0.05     -2.14       -3.0
+       three or more: fall to footmen                 219   53.8        56.8        38%       -4.6  -0.09     -2.21       -2.8
+       three or more: retreat to the pit              110   51.5        52.9        11%       -4.7  +0.01     -4.45       -3.6
+       three or more: trade with a split               16   59.5        57.1        54%       -1.5  -0.12     -1.25       -2.9   (under the floor)
+
+     their monks in the fight, average (2560 cases read; thirds at 53 and 63 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 53: stay and fight                       537   46.5        54.5        37%       -2.6  -0.02     -2.76       -5.3
+       under 53: fall to footmen                      211   45.8        54.0        35%       -5.1  -0.11     -3.23       -4.4
+       under 53: retreat to the pit                    87   46.8        53.9        13%       -4.5  +0.08     -4.41       -4.8
+       under 53: trade with a split                    10   47.5        57.8        36%       -3.8  +0.22     -2.00       -3.4   (under the floor)
+       53 to 63: stay and fight                       555   57.9        58.4        32%       -4.3  -0.14     -2.40       -2.8
+       53 to 63: fall to footmen                      191   58.0        59.5        29%       -6.6  -0.17     -2.86       +0.3
+       53 to 63: retreat to the pit                   100   58.8        57.4        11%       -6.9  +0.05     -4.26       -1.1
+       53 to 63: trade with a split                    11   56.8        61.1        56%       +1.0  -0.30     -1.27       -1.2   (under the floor)
+       63 or more: stay and fight                     615   68.2        63.5        35%       -4.9  -0.12     -2.06       -0.8
+       63 or more: fall to footmen                    150   68.1        63.3        31%       -8.6  -0.22     -2.45       -0.6
+       63 or more: retreat to the pit                  81   68.4        62.8        10%       -7.1  -0.08     -3.93       -2.1
+       63 or more: trade with a split                  12   68.6        64.3        46%       +0.2  +0.21     -1.42       -1.2   (under the floor)
+       where it tells, every call together: the lowest third against the highest, -4.1 win points 180 s on; the minute before, +2.3
+
+     their monks in the fight, lowest monk (2560 cases read; thirds at 47 and 58 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 47: stay and fight                       530   37.6        48.1        37%       -2.6  -0.04     -2.49       -5.1
+       under 47: fall to footmen                      207   37.9        48.0        36%       -4.6  -0.13     -3.33       -5.0
+       under 47: retreat to the pit                    85   38.9        47.3        13%       -5.1  +0.10     -4.69       -5.1
+       under 47: trade with a split                    10   38.0        52.5        51%       -3.6  +0.22     -1.30       +0.8   (under the floor)
+       47 to 58: stay and fight                       582   51.2        52.4        31%       -4.0  -0.10     -2.58       -3.0
+       47 to 58: fall to footmen                      195   51.3        52.3        28%       -7.3  -0.11     -2.54       +0.4
+       47 to 58: retreat to the pit                    84   51.6        52.4        11%       -6.1  -0.02     -4.01       -1.7
+       47 to 58: trade with a split                    13   51.0        54.3        35%       -0.4  -0.27     -2.77       -6.5   (under the floor)
+       58 or more: stay and fight                     595   66.2        60.0        35%       -5.4  -0.14     -2.12       -0.8
+       58 or more: fall to footmen                    150   65.8        61.1        30%       -8.5  -0.27     -2.74       -0.1
+       58 or more: retreat to the pit                  99   65.1        57.4        11%       -7.3  -0.01     -3.96       -1.2
+       58 or more: trade with a split                  10   66.4        60.5        55%       +1.8  +0.28     -0.20       +1.5   (under the floor)
+       where it tells, every call together: the lowest third against the highest, -4.3 win points 180 s on; the minute before, +2.8
+
+     their monks in the fight, how many monks in the fight (2560 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stay and fight                       171   63.2        62.2        36%       -5.2  -0.14     -2.05       +0.6
+       one monk: fall to footmen                       65   60.8        61.9        33%       -6.0  -0.17     -2.17       +0.6
+       one monk: retreat to the pit                    37   63.6        59.9        11%       -8.6  -0.10     -4.68       -2.2
+       one monk: trade with a split                     2   67.0        62.2        95%       +0.0  +0.90     +1.00       -0.8   (under the floor)
+       two monks: stay and fight                      492   60.1        60.3        33%       -3.3  -0.12     -2.92       -4.7
+       two monks: fall to footmen                     178   57.4        59.4        31%       -6.6  -0.21     -3.31       -3.4
+       two monks: retreat to the pit                  102   57.7        58.4        16%       -4.8  -0.05     -4.01       -3.5
+       two monks: trade with a split                    6   57.8        58.0        64%       -1.6  -0.49     -1.17      -12.1   (under the floor)
+       three or more: stay and fight                 1044   56.2        57.2        35%       -3.9  -0.08     -2.20       -2.6
+       three or more: fall to footmen                 309   54.3        56.9        32%       -6.6  -0.13     -2.80       -1.3
+       three or more: retreat to the pit              129   56.2        56.9         8%       -6.6  +0.11     -4.23       -2.0
+       three or more: trade with a split               25   57.7        61.7        38%       -0.7  +0.11     -1.84       +0.5   (under the floor)
+
+5. Up a player or more at the main fight (not a family, R-557: context): 2969 cases, 2969 with energy
+   calls: stay and kill 2034; push into their base for NPCs 496; push their flagger 20; run a flag for a backup 261; fall back and reset 158
+
+     our monks in the fight, average (2905 cases read; thirds at 53 and 63 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 53: stay and kill                        713   46.4        54.7        76%       +2.9  -0.01     +3.83       +5.1
+       under 53: push into their base for NPCs        140   47.1        55.7        84%       +4.6  -0.12     +4.15       +3.9
+       under 53: push their flagger                     7   46.7        57.4        93%       +5.4  +0.01     +4.29       +4.4   (under the floor)
+       under 53: run a flag for a backup               75   46.2        54.3        55%       +2.5  +0.45     +2.77       +7.4
+       under 53: fall back and reset                   33   46.3        53.4        71%       +3.7  -0.15     +1.15       +1.8
+       53 to 63: stay and kill                        643   57.9        59.2        77%       +3.8  +0.06     +3.38       +2.5
+       53 to 63: push into their base for NPCs        152   58.2        59.0        86%       +7.1  -0.08     +4.20       +1.6
+       53 to 63: push their flagger                     6   58.9        56.5        51%       +0.2  +0.43     +1.50       +2.8   (under the floor)
+       53 to 63: run a flag for a backup               93   57.8        58.2        64%       +3.7  +0.63     +1.92       +3.9
+       53 to 63: fall back and reset                   60   58.1        58.6        78%       +4.8  +0.01     +3.00       -0.4
+       63 or more: stay and kill                      649   67.9        63.5        71%       +4.5  +0.09     +2.88       +1.5
+       63 or more: push into their base for NPCs      176   67.8        62.4        85%       +6.5  +0.09     +3.54       +1.5
+       63 or more: push their flagger                   7   68.9        65.5        90%       +1.1  +0.34     +3.86       -4.8   (under the floor)
+       63 or more: run a flag for a backup             91   67.3        63.0        63%       +2.5  +0.62     +1.69       +1.1
+       63 or more: fall back and reset                 60   68.3        64.3        69%       +3.6  -0.15     +2.10       +0.8
+       where it tells, every call together: the lowest third against the highest, +3.7 win points 180 s on; the minute before, -1.5
+
+     our monks in the fight, lowest monk (2905 cases read; thirds at 47 and 58 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 47: stay and kill                        698   38.1        48.8        75%       +3.0  -0.00     +3.69       +5.0
+       under 47: push into their base for NPCs        131   38.5        48.5        84%       +4.6  -0.16     +4.50       +3.9
+       under 47: push their flagger                     6   34.8        48.4        93%       +6.4  +0.01     +4.17       +4.4   (under the floor)
+       under 47: run a flag for a backup               69   36.7        45.7        55%       +2.9  +0.52     +2.25       +7.1
+       under 47: fall back and reset                   39   38.8        47.7        76%       +4.1  -0.18     +2.08       -0.2
+       47 to 58: stay and kill                        649   50.8        52.6        77%       +3.5  +0.03     +3.46       +2.8
+       47 to 58: push into their base for NPCs        152   50.9        52.9        87%       +6.3  -0.04     +3.78       +0.8
+       47 to 58: push their flagger                     6   51.8        50.6        64%       -1.0  +0.11     +2.33       +2.8   (under the floor)
+       47 to 58: run a flag for a backup              106   51.1        53.2        64%       +3.0  +0.61     +2.13       +4.6
+       47 to 58: fall back and reset                   52   51.5        51.9        75%       +5.1  +0.03     +2.79       +0.6
+       58 or more: stay and kill                      658   65.4        59.7        72%       +4.7  +0.11     +2.98       +1.4
+       58 or more: push into their base for NPCs      185   65.1        58.8        84%       +7.1  +0.08     +3.68       +2.3
+       58 or more: push their flagger                   8   66.8        59.9        80%       +1.9  +0.57     +3.38       -3.7   (under the floor)
+       58 or more: run a flag for a backup             84   65.0        59.3        64%       +3.0  +0.58     +1.90       +0.5
+       58 or more: fall back and reset                 62   65.7        62.2        69%       +3.2  -0.13     +1.90       +1.0
+       where it tells, every call together: the lowest third against the highest, +3.3 win points 180 s on; the minute before, -1.6
+
+     our monks in the fight, how many monks in the fight (2905 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stay and kill                        150   60.8        62.2        70%       +6.5  +0.18     +2.99       +0.6
+       one monk: push into their base for NPCs         55   65.9        65.4        78%       +6.9  +0.16     +3.56       +2.3
+       one monk: push their flagger                     3   68.7        67.5        82%       -0.2  +0.51     +2.67      -14.9   (under the floor)
+       one monk: run a flag for a backup               24   56.4        62.8        75%       +1.2  +0.85     +4.17       +4.6   (under the floor)
+       one monk: fall back and reset                   15   60.9        63.2        72%       +0.8  +0.06     +0.87       -6.9   (under the floor)
+       two monks: stay and kill                       629   58.5        60.0        74%       +3.2  +0.06     +3.69       +3.7
+       two monks: push into their base for NPCs       167   59.2        59.3        81%       +7.0  -0.07     +3.86       +4.5
+       two monks: push their flagger                    7   54.8        61.5        68%       +7.4  +0.43     +2.86       +3.9   (under the floor)
+       two monks: run a flag for a backup              80   59.3        60.0        67%       +3.8  +0.51     +2.58       +3.4
+       two monks: fall back and reset                  56   62.0        61.5        75%       +4.4  -0.17     +2.84       +0.1
+       three or more: stay and kill                  1226   55.9        57.5        76%       +3.5  +0.02     +3.27       +3.1
+       three or more: push into their base for NPCs   246   56.3        57.9        89%       +5.3  -0.04     +4.07       +0.7
+       three or more: push their flagger               10   57.3        56.8        86%       -0.5  +0.02     +3.80       +3.2   (under the floor)
+       three or more: run a flag for a backup         155   57.2        56.8        57%       +2.8  +0.57     +1.52       +4.1
+       three or more: fall back and reset              82   57.6        57.2        72%       +4.5  -0.06     +2.10       +2.2
+
+     their monks in the fight, average (2861 cases read; thirds at 48 and 58 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 48: stay and kill                        661   41.6        52.0        82%       +4.7  -0.01     +4.60       +4.0
+       under 48: push into their base for NPCs        189   41.1        53.0        84%       +6.9  -0.07     +4.65       +3.3
+       under 48: push their flagger                     4   44.6        52.5        67%       -2.5  -0.31     +3.00       +6.7   (under the floor)
+       under 48: run a flag for a backup               62   39.9        51.9        61%       +6.5  +0.72     +2.74       +4.2
+       under 48: fall back and reset                   35   42.1        51.9        87%       +5.5  +0.10     +4.03       +0.0
+       48 to 58: stay and kill                        667   53.1        55.7        75%       +3.1  +0.06     +3.27       +3.1
+       48 to 58: push into their base for NPCs        133   53.3        56.5        88%       +4.2  -0.02     +3.77       +2.2
+       48 to 58: push their flagger                     7   51.3        58.0        84%       +7.1  +0.47     +4.57       +2.4   (under the floor)
+       48 to 58: run a flag for a backup               86   53.5        56.4        59%       +1.5  +0.62     +1.84       +5.0
+       48 to 58: fall back and reset                   60   53.9        55.6        80%       +5.3  -0.07     +2.23       +0.0
+       58 or more: stay and kill                      644   64.8        60.1        67%       +2.7  +0.07     +2.36       +2.8
+       58 or more: push into their base for NPCs      146   64.6        59.7        82%       +5.2  -0.07     +3.12       +0.9
+       58 or more: push their flagger                   7   63.5        55.8        76%       +1.1  +0.26     +1.29       -4.1   (under the floor)
+       58 or more: run a flag for a backup            100   64.8        59.5        61%       +1.6  +0.47     +1.65       +3.4
+       58 or more: fall back and reset                 60   65.7        61.1        58%       +1.9  -0.15     +1.27       +2.0
+       where it tells, every call together: the lowest third against the highest, +1.2 win points 180 s on; the minute before, +2.3
+
+     their monks in the fight, lowest monk (2861 cases read; thirds at 42 and 53 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 42: stay and kill                        653   32.3        45.2        81%       +4.5  +0.01     +4.43       +3.7
+       under 42: push into their base for NPCs        165   31.0        46.9        85%       +6.4  -0.06     +4.59       +4.4
+       under 42: push their flagger                     3   35.2        48.7        63%       -2.9  -0.44     +2.00       +3.6   (under the floor)
+       under 42: run a flag for a backup               68   30.6        44.2        59%       +5.2  +0.62     +1.96       +4.9
+       under 42: fall back and reset                   39   32.6        47.6        84%       +5.4  +0.06     +3.90       -0.8
+       42 to 53: stay and kill                        666   46.8        49.1        75%       +3.3  +0.03     +3.29       +2.8
+       42 to 53: push into their base for NPCs        152   46.6        50.1        86%       +5.1  -0.03     +4.07       +1.3
+       42 to 53: push their flagger                     7   45.7        47.5        83%       +0.8  +0.51     +4.57       +3.9   (under the floor)
+       42 to 53: run a flag for a backup               89   47.7        50.1        64%       +2.3  +0.66     +2.49       +4.3
+       42 to 53: fall back and reset                   53   47.2        49.7        79%       +4.0  -0.11     +2.60       +0.7
+       53 or more: stay and kill                      653   61.6        55.7        68%       +2.8  +0.08     +2.54       +3.4
+       53 or more: push into their base for NPCs      151   61.5        55.8        82%       +5.3  -0.07     +3.05       +0.9
+       53 or more: push their flagger                   8   59.4        56.0        77%       +7.1  +0.21     +1.88       -2.9   (under the floor)
+       53 or more: run a flag for a backup             91   62.2        55.2        58%       +1.6  +0.49     +1.52       +3.4
+       53 or more: fall back and reset                 63   62.5        56.1        61%       +3.5  -0.11     +0.97       +1.8
+       where it tells, every call together: the lowest third against the highest, +0.9 win points 180 s on; the minute before, +1.7
+
+     their monks in the fight, how many monks in the fight (2861 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stay and kill                        194   57.3        58.2        72%       +3.4  +0.07     +3.14       +4.4
+       one monk: push into their base for NPCs         80   53.1        57.7        83%       +7.3  -0.11     +4.16       +0.9
+       one monk: push their flagger                     5   59.2        52.9        90%       +8.7  +0.41     +3.60       +6.0   (under the floor)
+       one monk: run a flag for a backup               27   57.5        59.8        61%       +6.4  +0.60     +3.30       +2.3   (under the floor)
+       one monk: fall back and reset                   19   57.9        61.1        70%       +9.3  +0.02     +1.00       -0.2   (under the floor)
+       two monks: stay and kill                       666   53.0        56.4        77%       +4.3  +0.11     +3.78       +3.4
+       two monks: push into their base for NPCs       175   51.6        56.3        85%       +6.6  -0.05     +3.80       +1.8
+       two monks: push their flagger                    4   54.6        53.0        86%       -0.9  +0.22     +3.75      -10.2   (under the floor)
+       two monks: run a flag for a backup             102   53.3        54.8        63%       +2.2  +0.68     +2.38       +4.9
+       two monks: fall back and reset                  52   57.4        56.5        69%       +3.6  +0.00     +1.38       +4.0
+       three or more: stay and kill                  1112   52.4        54.7        74%       +3.1  -0.00     +3.25       +3.1
+       three or more: push into their base for NPCs   213   51.7        55.2        85%       +4.2  -0.04     +3.93       +3.1
+       three or more: push their flagger                9   52.0        58.2        66%       +0.6  +0.08     +2.22       +2.9   (under the floor)
+       three or more: run a flag for a backup         119   55.2        56.6        58%       +2.7  +0.50     +1.35       +3.9
+       three or more: fall back and reset              84   54.3        55.5        76%       +3.5  -0.13     +3.10       -1.0
+
+7. The answer to their split (our own monks only, R-688: every living backline monk of the team, since the defenders are the call): 3144 cases, 3144 with energy
+   calls: fewer defenders than the split, 20 s in 1644; as many as the split or more 1500
+
+     our team's monks, average (3136 cases read; thirds at 59 and 67 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 59: fewer defenders than the split, 20 s in   538   52.3        56.8        50%       -0.1  -0.09     +0.60       +1.4
+       under 59: as many as the split or more         502   52.3        55.9        44%       +0.5  +0.01     -0.02       +1.4
+       59 to 67: fewer defenders than the split, 20 s in   501   63.1        60.7        55%       +0.8  -0.04     +0.97       +0.5
+       59 to 67: as many as the split or more         496   63.0        61.2        50%       +0.8  +0.05     +0.16       -0.1
+       67 or more: fewer defenders than the split, 20 s in   602   70.0        64.1        60%       +0.5  +0.10     +1.36       +0.4
+       67 or more: as many as the split or more       497   69.9        64.0        57%       +1.0  +0.07     +0.95       +0.6
+       where it tells, every call together: the lowest third against the highest, +0.9 win points 180 s on; the minute before, -0.5
+
+     our team's monks, lowest monk (3136 cases read; thirds at 50 and 64 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 50: fewer defenders than the split, 20 s in   511   42.6        49.1        52%       -0.4  -0.06     +0.77       +1.3
+       under 50: as many as the split or more         490   42.9        48.4        44%       +0.2  -0.01     -0.09       +1.7
+       50 to 64: fewer defenders than the split, 20 s in   547   56.9        53.6        54%       +1.0  -0.08     +0.84       -0.1
+       50 to 64: as many as the split or more         500   56.3        54.1        49%       +1.0  +0.08     +0.25       -0.4
+       64 or more: fewer defenders than the split, 20 s in   583   68.4        59.8        59%       +0.5  +0.11     +1.33       +1.1
+       64 or more: as many as the split or more       505   68.2        59.4        56%       +1.1  +0.07     +0.91       +0.6
+       where it tells, every call together: the lowest third against the highest, +0.6 win points 180 s on; the minute before, -0.9
+
+     our team's monks, how many monks in the fight (3136 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: fewer defenders than the split, 20 s in    89   66.0        62.3        64%       -0.5  +0.19     +2.66       +2.7
+       one monk: as many as the split or more          68   62.9        60.8        55%       +0.1  +0.03     +2.01       +1.5
+       two monks: fewer defenders than the split, 20 s in   298   64.1        62.4        53%       +0.2  -0.10     +1.01       -0.3
+       two monks: as many as the split or more        195   64.8        63.3        50%       -0.2  +0.00     +0.81       +0.9
+       three or more: fewer defenders than the split, 20 s in  1254   61.4        59.3        55%       +0.5  +0.00     +0.87       +0.9
+       three or more: as many as the split or more   1232   61.2        59.1        50%       +0.9  +0.05     +0.20       +0.5
+
+8. Our split, once out: stay and kill or fall back when defenders come (the split's own monks only, R-695; read 20 s after they reach it, R-696): 3164 cases, 3164 with energy
+   calls: stayed 2366; fell back 716; died there 82
+
+     the split's monks, average (2439 cases read; thirds at 59 and 67 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 59: stayed                               607   49.7        55.8        55%       +1.4  +0.00     -0.05       +1.2   split deaths 0.40, NPCs taken 0.41 (90 s)
+       under 59: fell back                            169   49.5        56.8        41%       -1.8  +0.05     -0.87       -0.7   split deaths 0.40, NPCs taken 0.30 (90 s)
+       under 59: died there                            27   42.9        58.1        24%       -1.8  -0.13     -4.22       -4.0   split deaths 2.33, NPCs taken 0.07 (90 s)   (under the floor)
+       59 to 67: stayed                               532   63.1        60.4        56%       +0.7  +0.05     +0.11       +0.8   split deaths 0.38, NPCs taken 0.48 (90 s)
+       59 to 67: fell back                            149   62.8        60.4        43%       -0.3  +0.00     -0.61       +0.3   split deaths 0.38, NPCs taken 0.35 (90 s)
+       59 to 67: died there                             6   63.4        65.5        18%       -4.6  -0.24     -4.50       -8.3   split deaths 1.17, NPCs taken 0.00 (90 s)   (under the floor)
+       67 or more: stayed                             751   69.6        63.1        56%       +0.3  +0.06     +0.03       -0.9   split deaths 0.34, NPCs taken 0.67 (90 s)
+       67 or more: fell back                          195   69.6        63.1        52%       +0.0  +0.05     +0.41       -1.3   split deaths 0.22, NPCs taken 0.26 (90 s)
+       67 or more: died there                           3   70.3        59.0        37%       +1.6  -0.25     -2.00       -3.0   split deaths 1.00, NPCs taken 0.00 (90 s)   (under the floor)
+       where it tells, every call together: the lowest third against the highest, +1.6 win points 180 s on; the minute before, +0.4
+
+     the split's monks, lowest monk (2439 cases read; thirds at 58 and 67 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 58: stayed                               612   48.3        54.7        56%       +1.4  +0.01     -0.04       +1.5   split deaths 0.38, NPCs taken 0.39 (90 s)
+       under 58: fell back                            162   48.1        55.7        40%       -1.8  +0.01     -0.88       -0.6   split deaths 0.38, NPCs taken 0.28 (90 s)
+       under 58: died there                            26   42.3        57.5        25%       -1.7  -0.15     -4.23       -4.5   split deaths 2.35, NPCs taken 0.08 (90 s)   (under the floor)
+       58 to 67: stayed                               537   62.7        59.8        55%       +0.7  +0.03     +0.12       +0.5   split deaths 0.40, NPCs taken 0.49 (90 s)
+       58 to 67: fell back                            157   62.1        60.1        43%       -0.3  +0.04     -0.61       +0.1   split deaths 0.40, NPCs taken 0.37 (90 s)
+       58 to 67: died there                             7   62.6        66.4        16%       -4.5  -0.12     -4.43       -6.1   split deaths 1.29, NPCs taken 0.00 (90 s)   (under the floor)
+       67 or more: stayed                             741   69.6        63.0        56%       +0.2  +0.07     +0.03       -0.9   split deaths 0.34, NPCs taken 0.67 (90 s)
+       67 or more: fell back                          194   69.6        62.7        52%       -0.1  +0.05     +0.41       -1.2   split deaths 0.22, NPCs taken 0.26 (90 s)
+       67 or more: died there                           3   70.3        59.0        37%       +1.6  -0.25     -2.00       -3.0   split deaths 1.00, NPCs taken 0.00 (90 s)   (under the floor)
+       where it tells, every call together: the lowest third against the highest, +1.9 win points 180 s on; the minute before, +0.5
+
+     the split's monks, how many monks in the fight (2439 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stayed                              1658   61.6        59.6        55%       +0.8  +0.05     -0.01       +0.3   split deaths 0.38, NPCs taken 0.55 (90 s)
+       one monk: fell back                            456   60.8        60.1        46%       -0.8  +0.04     -0.36       -0.7   split deaths 0.33, NPCs taken 0.31 (90 s)
+       one monk: died there                            36   48.6        59.5        24%       -2.0  -0.16     -4.08       -4.6   split deaths 2.03, NPCs taken 0.06 (90 s)
+       two monks: stayed                              220   59.9        59.8        61%       +0.4  -0.02     +0.35       -0.2   split deaths 0.32, NPCs taken 0.38 (90 s)
+       two monks: fell back                            56   62.8        60.3        43%       +0.0  -0.04     +0.05       +0.3   split deaths 0.27, NPCs taken 0.23 (90 s)
+       three or more: stayed                           12   59.1        60.2        64%       +6.1  -0.16     +0.00       +2.6   split deaths 0.08, NPCs taken 0.17 (90 s)   (under the floor)
+       three or more: fell back                         1   48.7        53.5        97%       -0.3  -0.28     +1.00       +0.2   split deaths 0.00, NPCs taken 0.00 (90 s)   (under the floor)
+
+9. The base res in the danger zone (read 20 s before the res): 316 cases, 316 with energy
+   calls: stayed through the res 315; left before the res 1
+
+     our monks in the fight, average (315 cases read; thirds at 52 and 61 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 52: stayed through the res               103   46.0        53.9        91%       +1.9  -0.09     +4.14       +0.7
+       52 to 61: stayed through the res               105   56.5        59.3        92%       +1.3  -0.04     +4.77       +0.3
+       61 or more: stayed through the res             106   65.7        62.4        89%       +2.2  -0.15     +4.46       +1.5
+       61 or more: left before the res                  1   62.0        58.0        90%       +7.3  -1.66     +2.00       -1.5   (under the floor)
+       where it tells, every call together: the lowest third against the highest, -0.8 win points 180 s on; the minute before, -0.4
+
+     our monks in the fight, lowest monk (315 cases read; thirds at 45 and 55 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 45: stayed through the res                93   38.1        48.1        92%       +1.6  -0.13     +4.24       +1.0
+       45 to 55: stayed through the res               116   49.1        52.1        93%       +1.9  +0.01     +4.88       +1.2
+       55 or more: stayed through the res             105   62.6        58.6        88%       +1.8  -0.18     +4.19       +0.4
+       55 or more: left before the res                  1   62.0        58.0        90%       +7.3  -1.66     +2.00       -1.5   (under the floor)
+       where it tells, every call together: the lowest third against the highest, +0.6 win points 180 s on; the minute before, -0.2
+
+     our monks in the fight, how many monks in the fight (315 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stayed through the res                48   58.0        60.9        79%       -0.4  -0.21     +2.94       +0.3
+       one monk: left before the res                    1   62.0        58.0        90%       +7.3  -1.66     +2.00       -1.5   (under the floor)
+       two monks: stayed through the res              105   56.8        59.6        92%       +4.5  -0.05     +4.44       +0.0
+       three or more: stayed through the res          161   55.2        57.2        94%       +0.7  -0.09     +4.93       +1.6
+
+     their monks in the fight, average (302 cases read; thirds at 46 and 52 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 46: stayed through the res                98   39.6        48.7        91%       +1.6  -0.09     +4.47       -1.7
+       46 to 52: stayed through the res               103   48.7        51.7        91%       +1.8  -0.07     +4.79       +2.2
+       52 or more: stayed through the res             101   58.9        57.6        91%       +1.6  -0.14     +4.39       +2.3
+       where it tells, every call together: the lowest third against the highest, -4.0 win points 180 s on; the minute before, -0.1
+
+     their monks in the fight, lowest monk (302 cases read; thirds at 39 and 47 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 39: stayed through the res                96   29.5        41.4        91%       +0.9  -0.10     +4.17       -0.5
+       39 to 47: stayed through the res                80   42.2        46.6        92%       +2.1  -0.13     +5.19       +1.2
+       47 or more: stayed through the res             126   53.0        50.9        91%       +2.0  -0.09     +4.44       +1.9
+       where it tells, every call together: the lowest third against the highest, -2.4 win points 180 s on; the minute before, -1.1
+
+     their monks in the fight, how many monks in the fight (302 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stayed through the res                38   51.4        54.9        93%       +2.8  -0.09     +4.63       +0.9
+       two monks: stayed through the res              112   49.6        53.8        89%       +2.2  -0.07     +4.53       +2.4
+       three or more: stayed through the res          152   48.3        51.3        92%       +1.0  -0.13     +4.55       -0.1
+
+10. After a wipe: 219 cases, 219 with energy
+   calls: stay and kill 123; push into their base for NPCs 74; push their flagger 2; run a flag for a backup 9; fall back and reset 11
+
+     our monks in the fight, average (206 cases read; thirds at 60 and 68 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 60: stay and kill                         46   53.1        57.9        88%       +4.0  +0.18     +3.39       +5.0
+       under 60: push into their base for NPCs         13   55.0        57.9        93%       +4.1  -0.01     +3.62       -1.3   (under the floor)
+       under 60: run a flag for a backup                4   54.1        57.6        72%       +3.4  +0.83     +3.25       +2.6   (under the floor)
+       under 60: fall back and reset                    4   55.0        53.0        95%       +6.9  -0.28     +4.25       -0.1   (under the floor)
+       60 to 68: stay and kill                         37   64.5        61.9        87%       +5.7  -0.13     +2.73       +0.7
+       60 to 68: push into their base for NPCs         28   64.8        62.9        91%       +8.0  +0.17     +3.29       +4.9   (under the floor)
+       60 to 68: run a flag for a backup                3   65.5        59.2        93%       +0.9  -0.57     +1.67       +2.7   (under the floor)
+       60 to 68: fall back and reset                    2   63.0        58.0        87%      +18.2  -0.23     +0.50       -2.3   (under the floor)
+       68 or more: stay and kill                       33   71.1        64.9        91%       +7.8  -0.07     +3.33       -0.1
+       68 or more: push into their base for NPCs       30   70.9        60.8        86%       +9.1  -0.08     +2.97       -2.2
+       68 or more: push their flagger                   2   70.2        57.2        96%      +29.4  -0.35     +3.00       -4.5   (under the floor)
+       68 or more: run a flag for a backup              2   70.8        70.5        98%       +3.7  +0.40     +2.50       +1.1   (under the floor)
+       68 or more: fall back and reset                  2   71.2        62.0        95%       +1.7  -0.46     +8.50       +2.9   (under the floor)
+       where it tells, every call together: the lowest third against the highest, +4.3 win points 180 s on; the minute before, -4.5
+
+     our monks in the fight, lowest monk (206 cases read; thirds at 56 and 67 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 56: stay and kill                         44   45.7        53.6        91%       +3.5  +0.28     +3.20       +4.5
+       under 56: push into their base for NPCs         15   48.4        53.8        96%       +3.8  -0.01     +3.40       -0.4   (under the floor)
+       under 56: run a flag for a backup                4   47.5        50.4        72%       +3.4  +0.83     +3.25       +2.6   (under the floor)
+       under 56: fall back and reset                    5   50.1        48.6        96%       +5.6  -0.20     +3.40       +0.4   (under the floor)
+       56 to 67: stay and kill                         39   60.5        57.1        84%       +7.6  -0.27     +3.13       +1.7
+       56 to 67: push into their base for NPCs         24   61.7        57.3        92%       +8.4  +0.08     +3.42       +4.6   (under the floor)
+       56 to 67: run a flag for a backup                2   61.5        61.5        99%       +0.4  -0.30     +2.50       +0.1   (under the floor)
+       56 to 67: fall back and reset                    1   62.2        61.4        76%      +35.7  -0.58     +1.00       -6.8   (under the floor)
+       67 or more: stay and kill                       33   70.3        63.2        91%       +6.1  -0.02     +3.15       -0.3
+       67 or more: push into their base for NPCs       32   69.9        58.1        84%       +9.1  +0.02     +2.97       -1.6
+       67 or more: push their flagger                   2   69.0        56.5        96%      +29.4  -0.35     +3.00       -4.5   (under the floor)
+       67 or more: run a flag for a backup              3   69.0        63.7        93%       +3.1  -0.10     +1.67       +3.4   (under the floor)
+       67 or more: fall back and reset                  2   71.0        62.0        95%       +1.7  -0.46     +8.50       +2.9   (under the floor)
+       where it tells, every call together: the lowest third against the highest, +3.7 win points 180 s on; the minute before, -4.1
+
+     our monks in the fight, how many monks in the fight (206 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stay and kill                         40   63.2        62.7        85%       +6.6  -0.04     +2.92       +1.1
+       one monk: push into their base for NPCs         24   66.4        63.4        90%       +5.6  -0.38     +3.33       -1.7   (under the floor)
+       one monk: push their flagger                     1   69.0        54.0        94%      +51.6  -1.71     +2.00      -12.1   (under the floor)
+       one monk: run a flag for a backup                2   68.0        59.5        90%       +5.0  -0.93     -1.50       +4.6   (under the floor)
+       one monk: fall back and reset                    3   60.4        59.8        89%      +20.2  -0.79     +4.67       -1.0   (under the floor)
+       two monks: stay and kill                        46   60.7        60.3        88%       +4.1  -0.06     +2.96       +4.0
+       two monks: push into their base for NPCs        33   66.6        60.6        87%       +9.8  +0.31     +3.09       +3.2
+       two monks: push their flagger                    1   71.5        60.5        97%       +7.1  +1.01     +4.00       +3.1   (under the floor)
+       two monks: run a flag for a backup               5   58.9        60.5        79%       +0.5  +0.29     +3.80       +0.3   (under the floor)
+       two monks: fall back and reset                   2   65.0        57.0        91%       -2.9  -0.18     +3.50       +0.3   (under the floor)
+       three or more: stay and kill                    30   61.7        60.7        93%       +6.7  +0.09     +3.80       +0.8
+       three or more: push into their base for NPCs    14   61.8        58.1        94%       +6.6  +0.09     +3.29       -0.8   (under the floor)
+       three or more: run a flag for a backup           2   61.9        63.7        94%       +5.5  +1.41     +3.50       +4.9   (under the floor)
+       three or more: fall back and reset               3   59.0        53.0        99%       +4.1  +0.08     +4.67       +1.1   (under the floor)
+
+     their monks in the fight, average (189 cases read; thirds at 50 and 62 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 50: stay and kill                         41   40.9        50.4        90%       +1.1  +0.13     +3.29       +3.6
+       under 50: push into their base for NPCs         16   40.0        48.3        91%       +6.9  -0.05     +2.62       -2.9   (under the floor)
+       under 50: push their flagger                     1   29.0        40.0        97%       +7.1  +1.01     +4.00       +3.1   (under the floor)
+       under 50: run a flag for a backup                2   39.0        41.5        99%       +0.0  -0.22     +4.50       +0.6   (under the floor)
+       under 50: fall back and reset                    2   46.0        49.9        99%       +5.8  +0.06     +7.00       +0.5   (under the floor)
+       50 to 62: stay and kill                         40   55.8        53.5        92%       +6.9  -0.24     +3.27       +0.0
+       50 to 62: push into their base for NPCs         15   56.5        57.3        94%       +8.2  +0.14     +4.20       +0.3   (under the floor)
+       50 to 62: run a flag for a backup                4   57.3        57.8        92%       +3.3  +0.83     +4.50       +4.8   (under the floor)
+       50 to 62: fall back and reset                    4   52.3        58.5        93%      +15.1  -0.45     +3.00       -0.8   (under the floor)
+       62 or more: stay and kill                       30   67.2        64.1        81%       +7.4  +0.10     +2.63       +5.4
+       62 or more: push into their base for NPCs       29   67.5        63.9        85%       +7.0  +0.02     +3.10       -0.4   (under the floor)
+       62 or more: run a flag for a backup              1   63.1        50.0        97%       -0.8  +1.51     +3.00       +0.8   (under the floor)
+       62 or more: fall back and reset                  4   70.8        64.8        94%       +0.2  -0.22     +6.75       +3.6   (under the floor)
+       where it tells, every call together: the lowest third against the highest, -0.9 win points 180 s on; the minute before, -3.8
+
+     their monks in the fight, lowest monk (189 cases read; thirds at 47 and 59 on the double high scale)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       under 47: stay and kill                         39   34.8        45.4        91%       +2.8  +0.03     +3.21       +2.7
+       under 47: push into their base for NPCs         12   34.9        39.0        92%       +4.9  -0.28     +3.17       -1.4   (under the floor)
+       under 47: push their flagger                     1   29.0        33.0        97%       +7.1  +1.01     +4.00       +3.1   (under the floor)
+       under 47: run a flag for a backup                1   28.0        34.0        98%       -0.8  +1.55     +8.00       +1.0   (under the floor)
+       under 47: fall back and reset                    6   42.8        50.1        95%      +12.0  -0.25     +4.33       -0.4   (under the floor)
+       47 to 59: stay and kill                         42   51.7        48.6        91%       +5.2  -0.10     +3.43       +2.0
+       47 to 59: push into their base for NPCs         19   51.5        53.4        93%       +9.2  +0.12     +3.53       -1.4   (under the floor)
+       47 to 59: run a flag for a backup                4   51.2        50.9        96%       +3.1  +0.61     +4.75       +2.8   (under the floor)
+       59 or more: stay and kill                       30   66.1        62.4        81%       +7.1  +0.06     +2.53       +4.1
+       59 or more: push into their base for NPCs       29   66.2        60.4        85%       +7.0  +0.11     +3.10       -0.4   (under the floor)
+       59 or more: run a flag for a backup              2   59.5        50.0        90%       +0.5  +0.20     +1.50       +4.4   (under the floor)
+       59 or more: fall back and reset                  4   70.8        64.5        94%       +0.2  -0.22     +6.75       +3.6   (under the floor)
+       where it tells, every call together: the lowest third against the highest, -0.6 win points 180 s on; the minute before, -2.2
+
+     their monks in the fight, how many monks in the fight (189 cases with one or more)
+                                             cases energy 60 s before started at min before  flags net kills win points
+       one monk: stay and kill                         50   52.6        55.1        90%       +5.4  +0.05     +3.04       +3.0
+       one monk: push into their base for NPCs         26   56.0        57.2        91%       +7.9  +0.19     +2.19       -2.7   (under the floor)
+       one monk: push their flagger                     1   29.0        40.0        97%       +7.1  +1.01     +4.00       +3.1   (under the floor)
+       one monk: run a flag for a backup                2   41.0        43.5        93%       +5.1  +1.48     +5.50       +5.4   (under the floor)
+       one monk: fall back and reset                    3   62.8        59.2        97%       +4.9  -0.26     +8.67       +2.0   (under the floor)
+       two monks: stay and kill                        44   54.5        55.7        87%       +6.0  -0.07     +2.82       -0.2
+       two monks: push into their base for NPCs        24   57.7        58.3        85%       +5.7  +0.01     +3.88       +1.2   (under the floor)
+       two monks: run a flag for a backup               4   56.3        56.8        94%       +0.8  -0.02     +4.00       +2.4   (under the floor)
+       two monks: fall back and reset                   5   58.2        61.6        96%       +4.5  -0.15     +3.60       +2.3   (under the floor)
+       three or more: stay and kill                    17   52.7        54.1        89%       +0.4  -0.03     +4.06      +10.0   (under the floor)
+       three or more: push into their base for NPCs    10   60.4        59.5        94%       +9.3  -0.34     +4.50       -1.1   (under the floor)
+       three or more: run a flag for a backup           1   63.1        50.0        97%       -0.8  +1.51     +3.00       +0.8   (under the floor)
+       three or more: fall back and reset               2   52.3        53.6        87%      +17.7  -0.58     +4.50       -2.7   (under the floor)
+
+The danger zone read both ways (every base res with a monk among the players in their base, 1882; monks' average 20 s before the res, thirds at 56 and 65)
+                                                        cases stayed deaths after the res their deaths win points (stays)
+   in the zone (300 a player), monks under 56             147   100%                 0.17         3.14               +1.5
+   in the zone (300 a player), monks 56 to 65             111    99%                 0.08         3.36               -0.4
+   in the zone (300 a player), monks 65 or more            57   100%                 0.12         2.88               +1.6
+   outside it, monks under 56                             480    93%                 0.11         2.15               -0.4
+   outside it, monks 56 to 65                             487    93%                 0.07         1.97               +0.7
+   outside it, monks 65 or more                           600    92%                 0.06         1.92               -0.3
+Priced by: the win model 52,056 of 52,056 positions.

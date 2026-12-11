@@ -1,0 +1,4 @@
+Flag advice cards: not written (off; TRIAL_OUTPUT_CARDS=1, the workflow's input `cards`, writes them; the Game review page keeps the cards as last written).
+Execution rows: 44 deaths in 3 games, written at engine fb7fe9e.
+Win chance: winchance.json.gz
+Side by side, the most memory each held: winchance 2.3 GB, execution_rows 2.3 GB.

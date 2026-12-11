@@ -1,0 +1,425 @@
+{
+ "about": "tools/golden/coverage.py: the checkpoint's coverage count and first ledger (PLAN 12, R-919, R-958).",
+ "matches": 1010,
+ "series_matches": 1007,
+ "step": 5,
+ "count": {
+  "match_seconds": 830720,
+  "team_seconds": 1661440,
+  "none_team_seconds": 226407,
+  "none_both_seconds": 51402,
+  "by_kind": {
+   "split": {
+    "seconds": 809124,
+    "share_of_team_seconds": 0.487,
+    "plays": 25643,
+    "with_own_execution_entry": 25635,
+    "with_their_execution_entry": 25379
+   },
+   "flag": {
+    "seconds": 567269,
+    "share_of_team_seconds": 0.3414,
+    "plays": 8884,
+    "with_own_execution_entry": 8280,
+    "with_their_execution_entry": 8314
+   },
+   "numbers": {
+    "seconds": 565165,
+    "share_of_team_seconds": 0.3402,
+    "plays": 12223,
+    "with_own_execution_entry": 11245,
+    "with_their_execution_entry": 11220
+   },
+   "pinned": {
+    "seconds": 177332,
+    "share_of_team_seconds": 0.1067,
+    "plays": 2643,
+    "with_own_execution_entry": 2274,
+    "with_their_execution_entry": 2438
+   },
+   "opening": {
+    "seconds": 127668,
+    "share_of_team_seconds": 0.0768,
+    "plays": 2020,
+    "with_own_execution_entry": 1688,
+    "with_their_execution_entry": 1696
+   },
+   "boost": {
+    "seconds": 104862,
+    "share_of_team_seconds": 0.0631,
+    "plays": 2695,
+    "with_own_execution_entry": 2442,
+    "with_their_execution_entry": 2477
+   },
+   "base res": {
+    "seconds": 97708,
+    "share_of_team_seconds": 0.0588,
+    "plays": 2002,
+    "with_own_execution_entry": 1917,
+    "with_their_execution_entry": 1841
+   },
+   "flagger pushed": {
+    "seconds": 56430,
+    "share_of_team_seconds": 0.034,
+    "plays": 1598,
+    "with_own_execution_entry": 1590,
+    "with_their_execution_entry": 1409
+   },
+   "push flagger": {
+    "seconds": 56430,
+    "share_of_team_seconds": 0.034,
+    "plays": 1598,
+    "with_own_execution_entry": 1409,
+    "with_their_execution_entry": 1590
+   },
+   "lord": {
+    "seconds": 28846,
+    "share_of_team_seconds": 0.0174,
+    "plays": 222,
+    "with_own_execution_entry": 221,
+    "with_their_execution_entry": 221
+   }
+  },
+  "execution_lists_read": {
+   "flag_saves": 903,
+   "runner_pushed": 805,
+   "triggers": 830,
+   "balled": 944,
+   "attempts": 1009,
+   "pressure": 1010,
+   "thrown": 1007,
+   "fails": 1002,
+   "caught": 997,
+   "snares": 579,
+   "split_targets": 820,
+   "escapes": 429,
+   "positions": 187
+  }
+ },
+ "ledger": {
+  "win_points": {
+   "more than one": 260563.5,
+   "one": 37402.0,
+   "none": 17790.4
+  },
+  "share": {
+   "more than one": 0.8252,
+   "one": 0.1185,
+   "none": 0.0563
+  },
+  "steps": {
+   "more than one": 134219,
+   "one": 21087,
+   "none": 10276
+  },
+  "one_window_by_kind": {
+   "flag": 21696.3,
+   "pinned": 5917.3,
+   "boost": 4094.4,
+   "opening": 2798.3,
+   "base res": 1691.1,
+   "numbers": 1204.6
+  },
+  "more_than_one_by_kinds": {
+   "flag + split": 39820.7,
+   "flag + numbers + split": 22926.2,
+   "split": 18439.9,
+   "flag + numbers": 14024.0,
+   "flag": 12967.9,
+   "numbers + split": 12961.4,
+   "flag + opening": 9015.8,
+   "numbers": 8483.6,
+   "numbers + pinned + split": 8111.4,
+   "flag + flagger pushed + push flagger + split": 5858.6,
+   "pinned + split": 5708.5,
+   "boost + flag + split": 5545.1,
+   "boost + flag": 5319.7,
+   "numbers + pinned": 4733.2,
+   "flag + flagger pushed + push flagger": 4397.5,
+   "boost + split": 4000.2,
+   "flag + opening + split": 3838.9,
+   "boost + flag + numbers + split": 3532.1,
+   "flag + numbers + opening": 2966.3,
+   "boost + numbers + split": 2901.2
+  },
+  "not_explained": [
+   {
+    "rid": "ca9fff05-75ee-5560-ac55-aaf38e196ff0",
+    "from": "0:35",
+    "to": "1:05",
+    "moved": 79.1,
+    "net": "SKT -50.7",
+    "teams": [
+     "SKT",
+     "Team"
+    ],
+    "link": "https://gvg.report/report/ca9fff05-75ee-5560-ac55-aaf38e196ff0#map"
+   },
+   {
+    "rid": "1036f735-ead5-51d8-a1d5-51011f898559",
+    "from": "2:50",
+    "to": "3:15",
+    "moved": 77.6,
+    "net": "One -26.7",
+    "teams": [
+     "One",
+     "ohno"
+    ],
+    "link": "https://gvg.report/report/1036f735-ead5-51d8-a1d5-51011f898559#map"
+   },
+   {
+    "rid": "0fb75f74-f5e5-5f52-acb0-1d363b6cbcb1",
+    "from": "3:05",
+    "to": "3:15",
+    "moved": 61.6,
+    "net": "BcS +21.2",
+    "teams": [
+     "BcS",
+     "Team"
+    ],
+    "link": "https://gvg.report/report/0fb75f74-f5e5-5f52-acb0-1d363b6cbcb1#map"
+   },
+   {
+    "rid": "eaf05d44-9eb8-558c-a324-253f43a11041",
+    "from": "2:25",
+    "to": "2:50",
+    "moved": 61.0,
+    "net": "DUM -37.9",
+    "teams": [
+     "DUM",
+     "RV"
+    ],
+    "link": "https://gvg.report/report/eaf05d44-9eb8-558c-a324-253f43a11041#map"
+   },
+   {
+    "rid": "f30bb176-a527-508c-acd5-f289b304ee79",
+    "from": "9:20",
+    "to": "9:50",
+    "moved": 59.7,
+    "net": "cope -7.6",
+    "teams": [
+     "cope",
+     "One"
+    ],
+    "link": "https://gvg.report/report/f30bb176-a527-508c-acd5-f289b304ee79#map"
+   },
+   {
+    "rid": "875fcdcf-c9c2-5dc9-aca7-b50b27c17974",
+    "from": "2:10",
+    "to": "2:40",
+    "moved": 58.4,
+    "net": "chic +33.1",
+    "teams": [
+     "chic",
+     "Team"
+    ],
+    "link": "https://gvg.report/report/875fcdcf-c9c2-5dc9-aca7-b50b27c17974#map"
+   },
+   {
+    "rid": "5e048e82-5096-54d7-a22b-bba4f491614d",
+    "from": "5:15",
+    "to": "5:45",
+    "moved": 56.7,
+    "net": "Book +25.9",
+    "teams": [
+     "Book",
+     "hold"
+    ],
+    "link": "https://gvg.report/report/5e048e82-5096-54d7-a22b-bba4f491614d#map"
+   },
+   {
+    "rid": "0fb75f74-f5e5-5f52-acb0-1d363b6cbcb1",
+    "from": "5:30",
+    "to": "5:45",
+    "moved": 53.0,
+    "net": "BcS -46.8",
+    "teams": [
+     "BcS",
+     "Team"
+    ],
+    "link": "https://gvg.report/report/0fb75f74-f5e5-5f52-acb0-1d363b6cbcb1#map"
+   },
+   {
+    "rid": "39ef76be-daa4-5af8-a2cf-f22ede916ffd",
+    "from": "1:20",
+    "to": "1:50",
+    "moved": 52.6,
+    "net": "chic +30.0",
+    "teams": [
+     "chic",
+     "push"
+    ],
+    "link": "https://gvg.report/report/39ef76be-daa4-5af8-a2cf-f22ede916ffd#map"
+   },
+   {
+    "rid": "cfb210c6-5d21-583b-af16-60549f24c666",
+    "from": "3:50",
+    "to": "4:15",
+    "moved": 52.6,
+    "net": "chic +29.7",
+    "teams": [
+     "chic",
+     "MBP"
+    ],
+    "link": "https://gvg.report/report/cfb210c6-5d21-583b-af16-60549f24c666#map"
+   },
+   {
+    "rid": "36a65ac6-e25a-5d66-a8ed-2bf1032f243a",
+    "from": "15:50",
+    "to": "16:20",
+    "moved": 52.2,
+    "net": "\uc637\uc637\uc637\uc637 -22.8",
+    "teams": [
+     "\uc637\uc637\uc637\uc637",
+     "Men"
+    ],
+    "link": "https://gvg.report/report/36a65ac6-e25a-5d66-a8ed-2bf1032f243a#map"
+   },
+   {
+    "rid": "7705f6af-cdaf-58ca-a8e7-aae663f5168d",
+    "from": "7:45",
+    "to": "8:15",
+    "moved": 50.6,
+    "net": "Men +0.4",
+    "teams": [
+     "Men",
+     "HH"
+    ],
+    "link": "https://gvg.report/report/7705f6af-cdaf-58ca-a8e7-aae663f5168d#map"
+   },
+   {
+    "rid": "799ca1a5-3c22-51c7-a654-f3b25368173a",
+    "from": "0:40",
+    "to": "0:50",
+    "moved": 49.1,
+    "net": "Dz -49.1",
+    "teams": [
+     "Dz",
+     "DMG"
+    ],
+    "link": "https://gvg.report/report/799ca1a5-3c22-51c7-a654-f3b25368173a#map"
+   },
+   {
+    "rid": "7705f6af-cdaf-58ca-a8e7-aae663f5168d",
+    "from": "10:55",
+    "to": "11:25",
+    "moved": 47.6,
+    "net": "Men -12.7",
+    "teams": [
+     "Men",
+     "HH"
+    ],
+    "link": "https://gvg.report/report/7705f6af-cdaf-58ca-a8e7-aae663f5168d#map"
+   },
+   {
+    "rid": "99d9b260-fc3f-5305-af78-06ad28699323",
+    "from": "5:00",
+    "to": "5:20",
+    "moved": 46.2,
+    "net": "Fun -17.4",
+    "teams": [
+     "Fun",
+     "hold"
+    ],
+    "link": "https://gvg.report/report/99d9b260-fc3f-5305-af78-06ad28699323#map"
+   }
+  ]
+ },
+ "decisions": {
+  "matches": 1010,
+  "matches_with_no_record": 0,
+  "match_seconds": 830720,
+  "team_seconds": 1661440,
+  "none_team_seconds": 275877,
+  "none_both_seconds": 62843,
+  "answers_with_no_window": 268,
+  "by_kind": {
+   "flag run": {
+    "seconds": 1010824,
+    "share_of_team_seconds": 0.6084,
+    "decisions": 10966
+   },
+   "split": {
+    "seconds": 508409,
+    "share_of_team_seconds": 0.306,
+    "decisions": 3931
+   },
+   "answer to a split": {
+    "seconds": 398722,
+    "share_of_team_seconds": 0.24,
+    "decisions": 3931
+   },
+   "flag in a fight": {
+    "seconds": 310428,
+    "share_of_team_seconds": 0.1868,
+    "decisions": 12479
+   },
+   "double run": {
+    "seconds": 248158,
+    "share_of_team_seconds": 0.1494,
+    "decisions": 2360
+   },
+   "after our cap": {
+    "seconds": 214978,
+    "share_of_team_seconds": 0.1294,
+    "decisions": 8608
+   },
+   "flag on the ground": {
+    "seconds": 144753,
+    "share_of_team_seconds": 0.0871,
+    "decisions": 2223
+   }
+  },
+  "kinds_with_no_seconds": {},
+  "by_branch": {
+   "after our cap: our set-off": {
+    "seconds": 61141,
+    "share_of_team_seconds": 0.0368,
+    "decisions": 5181
+   },
+   "after our cap: a boost": {
+    "seconds": 60347,
+    "share_of_team_seconds": 0.0363,
+    "decisions": 506
+   },
+   "after our cap: the lead gone": {
+    "seconds": 54135,
+    "share_of_team_seconds": 0.0326,
+    "decisions": 1656
+   },
+   "after our cap: a death on its side": {
+    "seconds": 29396,
+    "share_of_team_seconds": 0.0177,
+    "decisions": 1088
+   },
+   "after our cap: the match over": {
+    "seconds": 9960,
+    "share_of_team_seconds": 0.006,
+    "decisions": 177
+   },
+   "flag in a fight: carried in": {
+    "seconds": 239813,
+    "share_of_team_seconds": 0.1443,
+    "decisions": 8804
+   },
+   "flag in a fight: dropped": {
+    "seconds": 61677,
+    "share_of_team_seconds": 0.0371,
+    "decisions": 3103
+   },
+   "flag in a fight: handed off": {
+    "seconds": 8938,
+    "share_of_team_seconds": 0.0054,
+    "decisions": 572
+   }
+  }
+ },
+ "said": {
+  "plays with no window (t0, t1)": 0,
+  "plays shorter than one step (5 s), which cover a step only where its middle falls inside them": 222,
+  "matches with no series (read to their last play's end; no ledger)": 3
+ },
+ "ledger_by_cause": {
+  "not_run": "coverage: the ledger by cause was not run: the series winmodel_series.json.gz holds no parts (write it with job 1's engine, cases.py winmodel-series on model.price_parts); the count and the first ledger were written (R-460)"
+ }
+}

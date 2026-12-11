@@ -1,0 +1,266 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+The opening (R-590, R-596, R-611), on 1007 matches: 2006 openings in 1003 matches, each team's read from its own side; set aside, no winner recorded, or the flag lead not read: 8
+
+A. The seven decisions, and what teams do
+   1. Who goes where from the gates (before a team has seen the other)
+      all eight to the stand                                    954   48%
+      a split from the gates                                    538   27%
+      a player back at the flag spawn for the next flag         184    9%
+      other (players kept at home, mostly against a split)      330   16%
+   2. Whether to bring the first flag up, and on whom (frontline = warriors, dervishes, melee assassins; midline = the rest but monks)
+      brings one 86%: on a frontline player 38%, on a midline player 45%, on a backline player 3%; none 14%
+   3. At the stand: cap or hold (a first flag brought up and no split from the gates, 858; hold = the flag in hand at the stand 15 s or more before it is capped)
+      all of them                                               858  holds  26%
+      8 v 8                                                     489  holds  28%
+      eight against seven (they have a player back)             118  holds  40%
+      seven against eight (we have a player back)               125  holds  13%
+      7 v 7 (each has a player back)                             68  holds  24%
+      eight at the stand, the flag on a frontline player        148  holds  23%
+      eight at the stand, the flag on a midline player          444  holds  33%
+      eight at the stand, the flag on a backline player          34  holds  12%
+   4. Hand the flag to another player (858)
+      all of them                                               858  hands it on  27%
+      eight at the stand, the flag on a frontline player        148  hands it on  51%
+      eight at the stand, the flag on a midline player          444  hands it on  19%
+      eight at the stand, the flag on a backline player          34  hands it on  38%
+   5. Send a player back for the next flag before anyone has capped (1012, no split from the gates)
+      all of them                                              1012  sends one back  11%
+      8 v 8                                                     620  sends one back  13%
+      eight against seven (they have a player back)             128  sends one back   6%
+      seven against eight (we have a player back)               128  sends one back   9%
+      7 v 7 (each has a player back)                             68  sends one back   9%
+   6. Split, or answer a split, in the first 3:00 (2006)
+      a team splits in the first 3:00 in 40% of openings and is split on in 40%. The answer to a split is the split family's (`cases.py splits`).
+      The usual split response (R-593, R-598: the player other than a monk most often sent from the main team, the runner left out), for the 10 guilds that have one: Ritualist 3, Mes/A 2, Ranger 2, Air Ele 2, Water Ele 1. A first flag came up on that player 14 times in 113.
+   7. They bring no flag and we bring one (115)
+      caps inside 15 s 73, holds 15 s or more, then caps 16, never caps it 26
+
+B. The readings: what any player knows of the opening, checked. Who caps first is no call (R-608: "Nobody capping is no one's decision"): N1 to N4 say only what follows it (636 openings where both capped, no split from the gates)
+   N1 the team that caps second is better off in flags at 3:00 than the team that caps first (F25): caps second 0.00 flags (321); caps first -0.00 flags (315); difference +0.01 flags (-0.14 flags to +0.15 flags)   not clear
+   N2 the same at 5:00: caps second -0.00 flags (294); caps first 0.00 flags (288); difference -0.01 flags (-0.18 flags to +0.14 flags)   not clear
+   N3 the team that caps second is ahead in kills at 5:00: caps second 0.92 kills (297); caps first -0.94 kills (291); difference +1.86 kills (+0.64 kills to +2.96 kills)   HOLDS
+   N3b ... counted as ahead or behind, so that a wipe is one game and not eight kills (ahead +1, level 0, behind -1): caps second 0.12 (share ahead less share behind) (297); caps first -0.12 (share ahead less share behind) (291); difference +0.24 (share ahead less share behind) (+0.07 (share ahead less share behind) to +0.40 (share ahead less share behind))   HOLDS
+   N4 the team that caps second takes more of the boosts of 2:00 and 4:00: caps second -0.03 boosts (297); caps first 0.03 boosts (291); difference -0.05 boosts (-0.19 boosts to +0.08 boosts)   not clear
+   N5 a team with all eight at the stand caps second more often against seven than against eight: 8 v 7 86% (128); 8 v 8 53% (620); difference +33% (+28% to +38%)   HOLDS
+   N5b ... and holds its flag more often: 8 v 7 40% (118); 8 v 8 28% (489); difference +12% (+3% to +20%)   HOLDS
+   N12 a team that leaves a player back against eight takes the boost of 2:00 more often than a team in an 8 v 8 (ours less theirs): 7 v 8 0.05 boosts (128); 8 v 8 0.00 boosts (620); difference +0.05 boosts (-0.01 boosts to +0.11 boosts)   not clear
+   N13 the same over the boosts of 2:00 and 4:00: 7 v 8 0.12 boosts (113); 8 v 8 0.00 boosts (556); difference +0.12 boosts (+0.01 boosts to +0.26 boosts)   HOLDS
+   N14 a team that leaves a player back against eight loses a player in the first five minutes more often than a team in an 8 v 8: 7 v 8 65% (113); 8 v 8 63% (556); difference +2% (-5% to +11%)   not clear
+   N6 a first flag on a frontliner with a player left back is capped first more often than other first flags: frontliner, one back 80% (141); other first flags 44% (717); difference +36% (+31% to +42%)   HOLDS
+   N7 all eight at the stand: a first flag on a midline player is held more often than one on a frontliner: on a midline 33% (444); on a frontliner 23% (148); difference +10% (+3% to +18%)   HOLDS
+   N8 all eight at the stand: a first flag on a frontliner is handed to another player more often than one on a midline: on a frontliner 51% (148); on a midline 19% (444); difference +32% (+25% to +40%)   HOLDS
+   N9 a first flag that came up on a frontliner is lost before it is capped more often than one on a midline: on a frontliner 14% (309); on a midline 25% (510); difference -11% (-15% to -7%)   AGAINST
+   N15 a team splits in the first 3:00 more often where their first flag came up on their usual split response: too few (14 against 99)
+   N16 a team whose first flag came up on its own usual split response hands it to another player more often: too few (14 against 99)
+
+C. As it fell, decision by decision: a description set against no like spot; the opening a team picks follows its build and its strength
+   started at = its chance of winning at the gates; flags = change in its flag lead from the gates; net kills = theirs dead less ours; net NPCs = theirs lost less ours; boosts = ours less
+   theirs; win pts = the change in its chance of winning by then, priced without its match; first kill = it takes the first kill of the game, where there is one by 5:00.
+
+D. Is it the right call? Each decision from the side of the team that makes it, every result set level on the strength gap (an opening has no minute before it to test a call against).
+   A difference is between the teams that make the call and the teams that do not, their own opponents among them, who lose what they gain: it overstates the call's own gain by the
+   share of the others who faced it. The ranges are over whole matches and stand. A reading, never advice; under the floor of 30 plays and 15 matches a side it is shown as it fell.
+
+   1. From the gates
+                                                                    cases  started at   holds  flags 3:00  flags 5:00  net kills 3:00  net kills 5:00  net NPCs 5:00  boosts 2:00, 4:00  win pts 5:00  win pts 8:00  first kill   wins
+     all eight to the stand                                           954         50%     23%       +0.02       +0.03           +0.27           +0.39          -0.32              +0.01          +0.5          +0.3         54%    49%
+     a split from the gates                                           538         51%     19%       -0.06       -0.05           -0.48           -0.65          +1.34              -0.08          -1.0          -0.6         43%    51%
+     a player back at the flag spawn for the next flag                184         55%     12%       +0.02       -0.08           +0.12           +0.05          +0.13              +0.15          +1.4          +0.9         50%    55%
+     other (players kept at home, mostly against a split)             330         48%     23%       +0.04       +0.03           -0.06           -0.04          -1.39              +0.02          -0.7          -0.3         49%    47%
+       8 v 8                                                          620         50%     22%       +0.00       +0.00           +0.00           +0.00          +0.00              +0.00          +0.0          -0.0         50%    50%
+       eight against seven (they have a player back)                  128         46%     37%       -0.02       +0.18           +0.13           +0.60          -0.22              -0.12          +0.1          +0.4         59%    48%
+       seven against eight (we have a player back)                    128         54%     12%       +0.02       -0.18           -0.13           -0.60          +0.22              +0.12          -0.1          -0.4         41%    52%
+       7 v 7 (each has a player back)                                  68         50%     24%       +0.00       +0.00           +0.00           +0.00          +0.00              +0.00          +0.0          -0.0         50%    50%
+   from the gates: a split: a split from the gates (538 in 497 matches) against all eight to the stand (954 in 644)
+      flags at 5:00                  -0.11 flags (-0.19 to -0.03)   worse
+      net kills by 5:00              -1.30 kills (-1.64 to -0.93)   worse
+      NPCs by 5:00                   +1.49 NPCs (+1.24 to +1.78)   better
+      the boosts of 2:00 and 4:00    -0.11 boosts (-0.17 to -0.04)   worse
+      chance of winning at 5:00      -1.5 points (-3.1 to -0.2)   worse
+      chance of winning at 8:00      -0.9 points (-2.8 to +1.0)   no clear difference
+   from the gates: a player back against eight: leaves a player back (128 in 128 matches) against brings eight (8 v 8) (620 in 310)
+      flags at 5:00                  -0.20 flags (-0.35 to -0.08)   worse
+      net kills by 5:00              -0.82 kills (-1.46 to -0.06)   worse
+      NPCs by 5:00                   +0.07 NPCs (-0.28 to +0.49)   no clear difference
+      the boosts of 2:00 and 4:00    +0.10 boosts (-0.00 to +0.23)   no clear difference
+      chance of winning at 5:00      -0.1 points (-2.8 to +2.5)   no clear difference
+      chance of winning at 8:00      -0.4 points (-3.8 to +2.9)   no clear difference
+
+   2. The first flag, and on whom (no split from the gates)
+                                                                    cases  started at   holds  flags 3:00  flags 5:00  net kills 3:00  net kills 5:00  net NPCs 5:00  boosts 2:00, 4:00  win pts 5:00  win pts 8:00  first kill   wins
+     brought up on a frontline player                                 309         55%     19%       +0.06       -0.02           -0.22           -0.09          +0.16              +0.11          -0.3          +0.6         45%    55%
+     brought up on a midline player                                   510         45%     31%       -0.02       +0.04           -0.02           -0.25          -0.26              -0.04          +0.7          +0.8         51%    47%
+     brought up on a backline player                                   39         58%     10%       -0.19       -0.29           +0.90           +1.61          +0.94              -0.12          -3.0          -7.9         62%    46%
+     no flag brought up                                               154         53%      0%       -0.01       -0.01           +0.29           +0.57          +0.27              -0.05          -0.9          -2.0         54%    51%
+   the first flag: on a frontliner: on a frontliner (309 in 261 matches) against on a midline player (510 in 376)
+      flags at 5:00                  -0.15 flags (-0.26 to -0.06)   worse
+      net kills by 5:00              -0.84 kills (-1.43 to -0.28)   worse
+      NPCs by 5:00                   -0.26 NPCs (-0.61 to +0.09)   no clear difference
+      the boosts of 2:00 and 4:00    +0.05 boosts (-0.04 to +0.14)   no clear difference
+      chance of winning at 5:00      -0.9 points (-3.9 to +1.9)   no clear difference
+      chance of winning at 8:00      -0.2 points (-3.7 to +2.8)   no clear difference
+   the first flag: bring none: brings no flag (154 in 107 matches) against brings one (858 in 459)
+      flags at 5:00                  -0.04 flags (-0.14 to +0.06)   no clear difference
+      net kills by 5:00              +0.37 kills (-0.17 to +0.93)   no clear difference
+      NPCs by 5:00                   +0.11 NPCs (-0.21 to +0.42)   no clear difference
+      the boosts of 2:00 and 4:00    -0.10 boosts (-0.18 to -0.01)   worse
+      chance of winning at 5:00      -1.0 points (-3.1 to +1.2)   no clear difference
+      chance of winning at 8:00      -2.4 points (-4.6 to +0.2)   no clear difference
+
+   3. At the stand: cap or hold
+                                                                    cases  started at   holds  flags 3:00  flags 5:00  net kills 3:00  net kills 5:00  net NPCs 5:00  boosts 2:00, 4:00  win pts 5:00  win pts 8:00  first kill   wins
+     holds 15 s or more                                               220         52%    100%       +0.08       +0.16           +0.87           +1.21          +0.26              +0.13          +4.0          +1.7         63%    55%
+     caps without holding                                             638         48%      0%       -0.02       -0.05           -0.37           -0.59          -0.17              -0.03          -1.2          -0.1         45%    48%
+       8 v 8: holds                                                   136         55%    100%       +0.11       +0.20           +1.10           +1.79          +0.55              +0.22          +4.7          +2.5         65%    60%
+       8 v 8: does not                                                353         47%      0%       -0.03       -0.07           -0.47           -0.84          -0.27              -0.06          -1.2          -0.0         44%    46%
+       eight against seven (they have a player back): holds            47         40%    100%       +0.01       +0.28           +0.60           +1.14          -0.61              -0.05          +5.1          +3.1         62%    36%
+       eight against seven (they have a player back): does not         71         48%      0%       -0.09       +0.05           -0.39           -0.12          -0.02              -0.22          -3.0          -0.4         54%    54%
+       seven against eight (we have a player back): holds              16         62%    100%       +0.03       -0.50           -0.50           -1.80          +0.00              +0.07          -1.6          -6.6         50%    62%   (under the floor)
+       seven against eight (we have a player back): does not          109         53%      0%       +0.02       -0.13           -0.11           -0.46          +0.20              +0.14          +0.1          +0.6         40%    51%
+       7 v 7 (each has a player back): holds                           16         51%    100%       +0.04       +0.06           -0.12           -1.06          +0.12              -0.06          -1.1          -2.5         53%    50%   (under the floor)
+       7 v 7 (each has a player back): does not                        52         50%      0%       -0.01       -0.02           +0.04           +0.35          -0.04              +0.02          +0.3          +0.8         49%    50%
+   at the stand: hold: holds 15 s or more (220 in 187 matches) against caps without holding (638 in 418)
+      flags at 5:00                  +0.18 flags (+0.06 to +0.28)   better
+      net kills by 5:00              +1.48 kills (+0.79 to +2.12)   better
+      NPCs by 5:00                   +0.20 NPCs (-0.12 to +0.50)   no clear difference
+      the boosts of 2:00 and 4:00    +0.13 boosts (+0.05 to +0.21)   better
+      chance of winning at 5:00      +5.2 points (+2.5 to +7.9)   better
+      chance of winning at 8:00      +1.8 points (-1.3 to +5.1)   no clear difference
+   8 v 8: hold: holds 15 s or more (136 in 116 matches) against caps without holding (353 in 238)
+      flags at 5:00                  +0.18 flags (+0.05 to +0.32)   better
+      net kills by 5:00              +1.86 kills (+0.82 to +2.89)   better
+      NPCs by 5:00                   +0.30 NPCs (-0.13 to +0.69)   no clear difference
+      the boosts of 2:00 and 4:00    +0.20 boosts (+0.10 to +0.30)   better
+      chance of winning at 5:00      +5.9 points (+2.5 to +9.1)   better
+      chance of winning at 8:00      +2.5 points (-1.7 to +6.4)   no clear difference
+   eight against seven (they have a player back): hold: holds 15 s or more (47 in 47 matches) against caps without holding (71 in 71)
+      flags at 5:00                  +0.35 flags (+0.09 to +0.65)   better
+      net kills by 5:00              +2.35 kills (+0.93 to +3.72)   better
+      NPCs by 5:00                   +0.16 NPCs (-0.69 to +0.96)   no clear difference
+      the boosts of 2:00 and 4:00    +0.28 boosts (+0.05 to +0.52)   better
+      chance of winning at 5:00      +8.2 points (+1.8 to +13.9)   better
+      chance of winning at 8:00      +3.5 points (-4.4 to +10.7)   no clear difference
+   seven against eight (we have a player back): hold: holds 15 s or more (16 in 16 matches) against caps without holding (109 in 109)   UNDER THE FLOOR of 30 plays and 15 matches a side: as it fell, no reading
+      flags at 5:00                  -0.45 flags (-0.76 to -0.09)   no reading
+      net kills by 5:00              -2.18 kills (-4.71 to -0.11)   no reading
+      NPCs by 5:00                   -0.78 NPCs (-1.86 to +0.14)   no reading
+      the boosts of 2:00 and 4:00    -0.16 boosts (-0.36 to +0.06)   no reading
+      chance of winning at 5:00      -1.7 points (-8.8 to +4.1)   no reading
+      chance of winning at 8:00      -7.1 points (-19.4 to +2.6)   no reading
+   eight at the stand, the flag on a midline player: hold: holds 15 s or more (148 in 135 matches) against caps without holding (296 in 243)
+      flags at 5:00                  +0.31 flags (+0.18 to +0.43)   better
+      net kills by 5:00              +2.02 kills (+1.01 to +3.00)   better
+      NPCs by 5:00                   +0.17 NPCs (-0.30 to +0.57)   no clear difference
+      the boosts of 2:00 and 4:00    +0.23 boosts (+0.11 to +0.34)   better
+      chance of winning at 5:00      +6.6 points (+3.4 to +9.8)   better
+      chance of winning at 8:00      +2.7 points (-1.7 to +6.4)   no clear difference
+   eight at the stand, the flag on a frontliner: hold: holds 15 s or more (34 in 30 matches) against caps without holding (114 in 111)
+      flags at 5:00                  -0.15 flags (-0.41 to +0.16)   no clear difference
+      net kills by 5:00              +2.61 kills (+1.13 to +4.14)   better
+      NPCs by 5:00                   +0.68 NPCs (-0.04 to +1.54)   no clear difference
+      the boosts of 2:00 and 4:00    +0.04 boosts (-0.12 to +0.22)   no clear difference
+      chance of winning at 5:00      +2.9 points (-2.7 to +9.2)   no clear difference
+      chance of winning at 8:00      +0.3 points (-7.7 to +7.8)   no clear difference
+   (Both teams hold in 66 openings of 33 matches: there the two make the same call and what one gains the other loses.)
+
+   4. Hand the flag to another player
+                                                                    cases  started at   holds  flags 3:00  flags 5:00  net kills 3:00  net kills 5:00  net NPCs 5:00  boosts 2:00, 4:00  win pts 5:00  win pts 8:00  first kill   wins
+     hands it on                                                      231         56%     32%       +0.11       +0.03           +0.34           +0.63          +0.33              +0.10          -0.2          -0.8         57%    55%
+     keeps it on the player who brought it                            627         47%     23%       -0.04       -0.01           -0.19           -0.39          -0.20              -0.02          +0.3          +0.8         47%    48%
+   hand the flag on: hands it to another player (231 in 194 matches) against keeps it (627 in 407)
+      flags at 5:00                  -0.05 flags (-0.14 to +0.05)   no clear difference
+      net kills by 5:00              +0.19 kills (-0.43 to +0.88)   no clear difference
+      NPCs by 5:00                   -0.05 NPCs (-0.34 to +0.28)   no clear difference
+      the boosts of 2:00 and 4:00    +0.03 boosts (-0.06 to +0.12)   no clear difference
+      chance of winning at 5:00      -0.5 points (-3.3 to +2.8)   no clear difference
+      chance of winning at 8:00      -1.6 points (-4.9 to +1.7)   no clear difference
+   eight at the stand, the flag on a frontliner: hand it on: hands it to another player (76 in 71 matches) against keeps it on him (72 in 69)
+      flags at 5:00                  -0.24 flags (-0.46 to -0.03)   worse
+      net kills by 5:00              +1.10 kills (-0.08 to +2.34)   no clear difference
+      NPCs by 5:00                   -0.30 NPCs (-1.11 to +0.50)   no clear difference
+      the boosts of 2:00 and 4:00    +0.12 boosts (-0.08 to +0.33)   no clear difference
+      chance of winning at 5:00      -4.4 points (-9.9 to +1.2)   no clear difference
+      chance of winning at 8:00      -4.7 points (-11.7 to +1.2)   no clear difference
+
+   5. Send a player back for the next flag before anyone has capped
+                                                                    cases  started at   holds  flags 3:00  flags 5:00  net kills 3:00  net kills 5:00  net NPCs 5:00  boosts 2:00, 4:00  win pts 5:00  win pts 8:00  first kill   wins
+     sends one back                                                   114         49%     15%       +0.02       +0.03           -0.12           -0.01          +0.14              +0.06          +0.5          -0.1         40%    49%
+     does not                                                         898         50%     23%       -0.00       -0.00           +0.02           +0.00          -0.02              -0.01          -0.1          +0.0         51%    50%
+   send a player back before a cap: sends a player back (114 in 97 matches) against does not (898 in 489)
+      flags at 5:00                  +0.04 flags (-0.07 to +0.15)   no clear difference
+      net kills by 5:00              -0.01 kills (-0.71 to +0.72)   no clear difference
+      NPCs by 5:00                   +0.16 NPCs (-0.24 to +0.55)   no clear difference
+      the boosts of 2:00 and 4:00    +0.06 boosts (-0.03 to +0.14)   no clear difference
+      chance of winning at 5:00      +0.5 points (-3.1 to +4.4)   no clear difference
+      chance of winning at 8:00      -0.1 points (-4.8 to +4.4)   no clear difference
+   eight against seven: send a player back too: sends a player back (8 in 8 matches) against does not (120 in 120)   UNDER THE FLOOR of 30 plays and 15 matches a side: as it fell, no reading
+      flags at 5:00                  -0.31 flags (-0.94 to +0.25)   no reading
+      net kills by 5:00              -0.46 kills (-2.05 to +1.57)   no reading
+      NPCs by 5:00                   +0.80 NPCs (-0.25 to +1.99)   no reading
+      the boosts of 2:00 and 4:00    +0.06 boosts (-0.07 to +0.20)   no reading
+      chance of winning at 5:00      -3.7 points (-11.9 to +6.0)   no reading
+      chance of winning at 8:00      +11.0 points (-1.6 to +23.6)   no reading
+
+   6. A split in the first 3:00
+                                                                    cases  started at   holds  flags 3:00  flags 5:00  net kills 3:00  net kills 5:00  net NPCs 5:00  boosts 2:00, 4:00  win pts 5:00  win pts 8:00  first kill   wins
+     we split in the first 3:00                                       805         50%     18%       -0.06       -0.05           -0.61           -0.78          +0.93              -0.06          -1.2          -0.4         42%    51%
+     they split on us                                                 805         50%     23%       +0.06       +0.05           +0.61           +0.78          -0.93              +0.06          +1.2          +0.4         58%    49%
+     nobody splits                                                    680         50%     23%       +0.00       +0.00           +0.00           +0.00          +0.00              +0.00          +0.0          -0.0         50%    50%
+     their flag on their usual split response                          14         43%     36%       -0.03       -0.03           +0.14           +1.25          -0.17              +0.25          +0.4          +0.7         71%    43%   (under the floor)
+       and we split                                                     1         38%    100%       +0.98       -0.11           -7.00           -8.00          -2.00              +0.00         -26.8         -25.9          0%     0%   (under the floor)
+   split in the first 3:00: splits (805 in 663 matches) against does not (1201 in 861)
+      flags at 5:00                  -0.11 flags (-0.18 to -0.04)   worse
+      net kills by 5:00              -1.54 kills (-1.88 to -1.20)   worse
+      NPCs by 5:00                   +1.42 NPCs (+1.16 to +1.68)   better
+      the boosts of 2:00 and 4:00    -0.13 boosts (-0.19 to -0.06)   worse
+      chance of winning at 5:00      -2.0 points (-3.4 to -0.5)   worse
+      chance of winning at 8:00      -0.7 points (-2.5 to +1.2)   no clear difference
+   their flag on their usual split response: split: splits in the first 3:00 (1 in 1 matches) against does not (13 in 13)   UNDER THE FLOOR of 30 plays and 15 matches a side: as it fell, no reading
+      flags at 5:00                  -0.04 flags (-0.53 to +0.43)   no reading
+      net kills by 5:00              -9.71 kills (-11.23 to -7.87)   no reading
+      NPCs by 5:00                   -1.73 NPCs (-2.56 to -0.99)   no reading
+      the boosts of 2:00 and 4:00    -0.23 boosts (-0.57 to +0.05)   no reading
+      chance of winning at 5:00      -29.2 points (-36.9 to -20.8)   no reading
+      chance of winning at 8:00      -28.7 points (-39.6 to -17.6)   no reading
+
+   7. They bring no flag and we bring one
+                                                                    cases  started at   holds  flags 3:00  flags 5:00  net kills 3:00  net kills 5:00  net NPCs 5:00  boosts 2:00, 4:00  win pts 5:00  win pts 8:00  first kill   wins
+     we cap ours inside 15 s of reaching the stand                     73         48%      0%       -0.02       -0.06           +0.33           +0.70          +0.17              +0.35          +5.5          +7.1         56%    55%
+     we hold ours 15 s or more, then cap                               16         30%    100%       -0.04       -0.39           -1.69           -1.67          +0.42              +0.33          +3.5          -0.6         50%    38%   (under the floor)
+     we never cap it                                                   26         38%      0%       -0.26       +0.01           -2.00           -3.80          -1.24              -0.32          -4.9          -3.6         23%    35%   (under the floor)
+   they bring no flag: cap ours at once: caps inside 15 s (73 in 73 matches) against holds, or never caps (42 in 42)
+      flags at 5:00                  -0.03 flags (-0.31 to +0.28)   no clear difference
+      net kills by 5:00              +3.04 kills (+1.55 to +4.74)   better
+      NPCs by 5:00                   +0.34 NPCs (-0.68 to +1.39)   no clear difference
+      the boosts of 2:00 and 4:00    +0.38 boosts (+0.11 to +0.64)   better
+      chance of winning at 5:00      +7.2 points (-0.5 to +14.0)   no clear difference
+      chance of winning at 8:00      +9.6 points (+0.8 to +17.3)   better
+
+E. Like spots and the test on matches the advice never saw, only where teams divide (the floor of 30 plays and 15 matches a call). Matched on: strength gap, the hall's flag run, seconds, our first flag on a frontliner, our first flag on a midline player, their first flag on a frontliner, their first flag on a midline player
+   The advice for each opening comes from the other groups of matches; teams that matched it are set against those that did not, in the chance of winning at 5:00 and 8:00 and in how the match ended.
+
+   3. at the stand with a flag, no split: hold it 15 s or more, or cap without holding (848: does not hold 632, holds 216); the 90 nearest cases of each call
+     at 5:00: "holds" against "does not hold" at the same spot +5.2 points (+0.1 to +10.2)   better
+     the test at 5:00: clear advice in 370 of 848 (holds 367, does not hold 3), matched 104: +6.0 (+1.3 to +10.5) better; in how the match ended +7.5 (+1.5 to +14.2)
+     at 8:00: "holds" against "does not hold" at the same spot +2.0 points (-3.7 to +7.8)   no clear difference
+     the test at 8:00: clear advice in 185 of 848 (holds 153, does not hold 32), matched 70: -7.0 (-13.4 to -1.4) worse; in how the match ended -0.5 (-9.0 to +9.1)
+
+   3. eight at the stand with a flag: hold, or cap without holding (618: does not hold 435, holds 183); the 45 nearest cases of each call
+     at 5:00: "holds" against "does not hold" at the same spot +5.7 points (-2.1 to +13.6)   no clear difference
+     the test at 5:00: clear advice in 155 of 618 (holds 154, does not hold 1), matched 51: +4.0 (-4.1 to +11.6) no clear difference; in how the match ended -1.1 (-12.9 to +10.4)
+     at 8:00: "holds" against "does not hold" at the same spot +2.1 points (-6.8 to +11.0)   no clear difference
+     the test at 8:00: clear advice in 100 of 618 (holds 64, does not hold 36), matched 51: +0.5 (-11.6 to +11.6) no clear difference; in how the match ended +6.7 (-8.7 to +19.8)
+
+   4. a first flag brought up, no split: hand it on or keep it (848: keeps it 618, hands it on 230); the 90 nearest cases of each call
+     at 5:00: "hands it on" against "keeps it" at the same spot -0.1 points (-5.7 to +5.6)   no clear difference
+     the test at 5:00: clear advice in 295 of 848 (hands it on 199, keeps it 96), matched 122: -1.8 (-6.6 to +3.3) no clear difference; in how the match ended +8.0 (-0.5 to +15.8)
+     at 8:00: "hands it on" against "keeps it" at the same spot -1.9 points (-8.2 to +4.4)   no clear difference
+     the test at 8:00: clear advice in 277 of 848 (keeps it 192, hands it on 85), matched 163: -0.8 (-7.5 to +6.5) no clear difference; in how the match ended -2.0 (-10.9 to +6.6)
+
+   1. from the gates: a split, or all eight to the stand (1476: eight to the stand 945, a split 531); the 120 nearest cases of each call
+     at 5:00: "a split" against "eight to the stand" at the same spot -1.3 points (-5.2 to +2.7)   no clear difference
+     the test at 5:00: clear advice in 167 of 1476 (eight to the stand 146, a split 21), matched 111: -2.7 (-8.8 to +4.7) no clear difference; in how the match ended -5.7 (-17.3 to +6.5)
+     at 8:00: "a split" against "eight to the stand" at the same spot -0.4 points (-5.1 to +4.4)   no clear difference
+     the test at 8:00: clear advice in 296 of 1476 (eight to the stand 172, a split 124), matched 133: -1.1 (-6.0 to +4.0) no clear difference; in how the match ended -0.2 (-8.2 to +7.1)
+Priced by: the win model 2,006 of 2,006 positions.

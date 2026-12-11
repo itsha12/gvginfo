@@ -1,0 +1,140 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+The timing ladder: do the run, stay and timing readings go with flag advantage? 5086 runs of theirs that we had to answer, in 816 matches; set aside, Shadow of Haste run (R-456): 1920; set aside, the opening (R-541): 1469; set aside, our flag already in hand: 339; set aside, nobody holds the stand: 38
+Counted from one second, their runner's set-off (the second he turned for home, R-498). A check of the readings: no prices, no advice, no verdict.
+
+A. The clocks. The reads of an answer, the windows and the position a case is matched on are counted from one second (R-546):
+   their runner's set-off in 3556 cases; our own cap in 1530, where our runner was already out when theirs set off (another decision: run again, or not; B2),
+   a middle 28 s after their set-off. The page tells a run by the hall's rule (R-461), later than its runner turned for home by 5 s or more in 830 (middle 12 s).
+   Check, the windows on that clock: the 90 s window of the plays and the raw record from the set-off differ in 0 of 3423 cases
+   Check, the stand: the engine says they hold the stand and 3 s on we hold it in 203 of the 1367 cases filed under "they hold the stand" (32 at our own cap); the other way round in 45.
+   Open: in 217 cases filed under "we hold the stand" their flag before goes in within 15 s of their runner turning for home (he sets off as it caps).
+
+B. The ladder: by how long after their runner ours set off (3556 cases; the 1530 where our runner was already out are in B2).
+   If the readings are right, each rung down should be worse in flags than the one above it.
+   tally = change in the engine's flag lead from their set-off (R-408; it counts a flag on its way). From the replay's own events: their flag holds = seconds of the next 180
+   in which this flag of theirs holds the stand (its cap to our next cap; 0 if it never got in); stand = seconds of the next 180 in which we hold the stand; boost = lands within 300 s.
+
+   We hold the stand: every case (2454)
+     our runner                  cases  their flag in    ours in  tally +60    +90   +180  their flag holds   stand  their boost  own boost
+     within 15 s of theirs         388     87%   58 s   77%  70 s      -0.46  -0.45  -0.50              40 s   110 s          16%        33%
+     15 to 30 s after              307     84%   51 s   76%  86 s      -0.71  -0.56  -0.54              41 s   108 s          16%        32%
+     30 to 45 s after              277     85%   50 s   79%  96 s      -0.86  -0.72  -0.55              50 s   103 s          16%        40%
+     45 to 90 s after              586     88%   57 s   84% 116 s      -1.00  -1.08  -0.59              58 s   103 s          18%        42%
+     later than 90 s, or never     896     52%   56 s   38% 194 s      -0.64  -0.83  -0.70              58 s   112 s          33%        62%
+     each rung against the next one down (+ = the sooner runner is better off, as it should be):
+       within 15 s of theirs  against 15 to 30 s after          : tally 90 s on +0.11 (+0.00 to +0.23)   HOLDS    ; their flag holds +0.7 (-4.5 to +5.9)    s fewer not clear
+       15 to 30 s after       against 30 to 45 s after          : tally 90 s on +0.15 (+0.04 to +0.27)   HOLDS    ; their flag holds +9.0 (+3.5 to +14.6)   s fewer HOLDS
+       30 to 45 s after       against 45 to 90 s after          : tally 90 s on +0.37 (+0.27 to +0.46)   HOLDS    ; their flag holds +7.7 (+3.0 to +12.3)   s fewer HOLDS
+       45 to 90 s after       against later than 90 s, or never : tally 90 s on -0.26 (-0.34 to -0.17)   AGAINST  ; their flag holds +0.5 (-4.3 to +5.3)    s fewer not clear
+       within 30 s            against later than 45 s, or never : tally 90 s on +0.44 (+0.37 to +0.51)   HOLDS    ; their flag holds +17.3 (+13.8 to +20.8) s fewer HOLDS
+
+   We hold the stand: where their flag got in (1813)
+     our runner                  cases  their flag in    ours in  tally +60    +90   +180  their flag holds   stand  their boost  own boost
+     within 15 s of theirs         339    100%   58 s   82%  69 s      -0.48  -0.49  -0.54              46 s   108 s          16%        30%
+     15 to 30 s after              258    100%   51 s   83%  86 s      -0.78  -0.62  -0.57              48 s   107 s          16%        27%
+     30 to 45 s after              235    100%   50 s   83%  96 s      -0.89  -0.79  -0.58              59 s   101 s          16%        38%
+     45 to 90 s after              517    100%   57 s   87% 115 s      -1.06  -1.15  -0.62              65 s   101 s          18%        40%
+     later than 90 s, or never     464    100%   56 s   48% 178 s      -1.06  -1.42  -1.08             106 s    73 s          53%        39%
+     each rung against the next one down (+ = the sooner runner is better off, as it should be):
+       within 15 s of theirs  against 15 to 30 s after          : tally 90 s on +0.13 (+0.01 to +0.24)   HOLDS    ; their flag holds +2.4 (-3.2 to +7.9)    s fewer not clear
+       15 to 30 s after       against 30 to 45 s after          : tally 90 s on +0.17 (+0.05 to +0.29)   HOLDS    ; their flag holds +10.2 (+4.5 to +16.0)  s fewer HOLDS
+       30 to 45 s after       against 45 to 90 s after          : tally 90 s on +0.36 (+0.25 to +0.46)   HOLDS    ; their flag holds +6.7 (+2.0 to +11.5)   s fewer HOLDS
+       45 to 90 s after       against later than 90 s, or never : tally 90 s on +0.27 (+0.19 to +0.34)   HOLDS    ; their flag holds +40.2 (+36.1 to +44.3) s fewer HOLDS
+       within 30 s            against later than 45 s, or never : tally 90 s on +0.72 (+0.65 to +0.79)   HOLDS    ; their flag holds +35.2 (+31.5 to +38.8) s fewer HOLDS
+
+   They hold the stand: every case (1102)
+     our runner                  cases  their flag in    ours in  tally +60    +90   +180  their flag holds   stand  their boost  own boost
+     within 15 s of theirs         391     76%   70 s   87%  66 s      +0.39  +0.34  +0.43              38 s    75 s          26%        15%
+     15 to 30 s after              181     71%   78 s   87%  83 s      +0.26  +0.38  +0.45              35 s    70 s          34%        16%
+     30 to 45 s after               88     59%   76 s   81%  89 s      +0.02  +0.25  +0.36              31 s    67 s          38%        21%
+     45 to 90 s after              194     72%   72 s   78% 116 s      -0.11  -0.18  +0.21              44 s    71 s          37%        13%
+     later than 90 s, or never     248     32%   75 s   38% 187 s      -0.04  -0.19  -0.01              32 s    57 s          67%        20%
+     each rung against the next one down (+ = the sooner runner is better off, as it should be):
+       within 15 s of theirs  against 15 to 30 s after          : tally 90 s on -0.04 (-0.17 to +0.09)   not clear; their flag holds -3.0 (-9.0 to +3.1)    s fewer not clear
+       15 to 30 s after       against 30 to 45 s after          : tally 90 s on +0.14 (-0.04 to +0.31)   not clear; their flag holds -3.7 (-11.7 to +4.4)   s fewer not clear
+       30 to 45 s after       against 45 to 90 s after          : tally 90 s on +0.43 (+0.27 to +0.60)   HOLDS    ; their flag holds +12.4 (+4.6 to +20.1)  s fewer HOLDS
+       45 to 90 s after       against later than 90 s, or never : tally 90 s on +0.01 (-0.11 to +0.12)   not clear; their flag holds -11.7 (-18.9 to -4.5)  s fewer AGAINST
+       within 30 s            against later than 45 s, or never : tally 90 s on +0.54 (+0.46 to +0.63)   HOLDS    ; their flag holds +0.6 (-4.1 to +5.3)    s fewer not clear
+
+   They hold the stand: where their flag got in (698)
+     our runner                  cases  their flag in    ours in  tally +60    +90   +180  their flag holds   stand  their boost  own boost
+     within 15 s of theirs         298    100%   70 s   93%  66 s      +0.40  +0.27  +0.42              49 s    80 s          20%        13%
+     15 to 30 s after              129    100%   78 s   94%  83 s      +0.28  +0.30  +0.47              49 s    73 s          27%        13%
+     30 to 45 s after               52    100%   76 s   94%  87 s      +0.09  +0.22  +0.36              52 s    84 s          26%        20%
+     45 to 90 s after              139    100%   72 s   81% 116 s      -0.04  -0.28  +0.05              60 s    82 s          27%        12%
+     later than 90 s, or never      80    100%   75 s   57% 175 s      +0.15  -0.38  -0.22              92 s    71 s          54%         7%
+     each rung against the next one down (+ = the sooner runner is better off, as it should be):
+       within 15 s of theirs  against 15 to 30 s after          : tally 90 s on -0.03 (-0.18 to +0.11)   not clear; their flag holds -0.3 (-7.0 to +6.4)    s fewer not clear
+       15 to 30 s after       against 30 to 45 s after          : tally 90 s on +0.08 (-0.13 to +0.30)   not clear; their flag holds +3.0 (-5.7 to +11.8)   s fewer not clear
+       30 to 45 s after       against 45 to 90 s after          : tally 90 s on +0.50 (+0.30 to +0.70)   HOLDS    ; their flag holds +8.0 (-0.1 to +16.1)   s fewer not clear
+       45 to 90 s after       against later than 90 s, or never : tally 90 s on +0.10 (-0.07 to +0.27)   not clear; their flag holds +32.4 (+24.0 to +40.8) s fewer HOLDS
+       within 30 s            against later than 45 s, or never : tally 90 s on +0.59 (+0.49 to +0.69)   HOLDS    ; their flag holds +22.0 (+16.7 to +27.2) s fewer HOLDS
+
+   B2. Our runner already out when theirs set off (1530): from our cap, with their flag still on its way, how soon our next runner set off. Counted from our cap (the windows of the plays).
+     our next runner             cases  their flag in  tally +60    +90   +180
+     within 15 s of our cap        684            94%      +0.39  +0.59  +0.44
+     15 to 30 s after              168            96%      +0.16  +0.30  +0.34
+     30 to 45 s after              147            94%      +0.03  +0.25  +0.39
+     45 to 90 s after              232            89%      -0.15  -0.14  +0.34
+     later than 90 s, or never     299            69%      +0.20  +0.01  +0.17
+
+C. The clocks against the caps. Where their flag got in and our next flag got in (the answers within 120 s):
+   we hold the stand (1241): each second later our runner sets off, our flag goes in 0.79 s later (0.74 to 0.84); 1.00 is a set-off that reads right
+     within 15 s of theirs   277: their flag in  57 s after their set-off, ours  69 s; ours after theirs by  +12 s (middle); our run took  62 s
+     15 to 30 s after        215: their flag in  51 s after their set-off, ours  86 s; ours after theirs by  +32 s (middle); our run took  63 s
+     30 to 45 s after        196: their flag in  50 s after their set-off, ours  96 s; ours after theirs by  +42 s (middle); our run took  56 s
+     45 to 90 s after        449: their flag in  57 s after their set-off, ours 115 s; ours after theirs by  +57 s (middle); our run took  50 s
+   they hold the stand (587): each second later our runner sets off, our flag goes in 0.94 s later (0.86 to 0.99); 1.00 is a set-off that reads right
+     within 15 s of theirs   278: their flag in  70 s after their set-off, ours  66 s; ours after theirs by   -3 s (middle); our run took  59 s
+     15 to 30 s after        121: their flag in  78 s after their set-off, ours  83 s; ours after theirs by   -2 s (middle); our run took  61 s
+     30 to 45 s after         49: their flag in  77 s after their set-off, ours  87 s; ours after theirs by  +19 s (middle); our run took  51 s
+     45 to 90 s after        113: their flag in  72 s after their set-off, ours 116 s; ours after theirs by  +45 s (middle); our run took  56 s
+   How long their flag should take, as the engine foretells it at their runner's set-off, against how long it took (single runs that got in, we hold the stand, 1621): foretold 43 s, took 53 s (middle);
+   took less foretold: middle +8 s; a quarter of them -3 s or under, a quarter +21 s or over; within 10 s in 42%.
+
+D. The grid: each read against each window. At a read their run is still under way and we had sent nobody by the read before; a runner sent by now, less none yet (+ = the runner is ahead).
+   `could be in`: the share of the runners sent whose flag had time to reach the stand inside the window (the hall's full run from the stand). Where it is low the cell is arithmetic, not play.
+   We hold the stand; windows counted from their set-off:
+     read at 15 s (379 sent, 2005 not):  |  60 s: tally +0.35 (+0.27 to +0.42) HOLDS, could be in 62%  |  90 s: tally +0.41 (+0.33 to +0.50) HOLDS, could be in 100%  | 180 s: tally +0.13 (+0.03 to +0.22) HOLDS, could be in 100%, their flag holds +14.0 (+10.1 to +17.9) s fewer
+     read at 30 s (249 sent, 1432 not):  |  60 s: tally +0.11 (+0.02 to +0.19) HOLDS, could be in 20%  |  90 s: tally +0.35 (+0.25 to +0.44) HOLDS, could be in 98%  | 180 s: tally +0.11 (+0.00 to +0.21) HOLDS, could be in 100%, their flag holds +16.6 (+11.9 to +21.2) s fewer
+     read at 45 s (166 sent, 853 not):  |  60 s: tally +0.02 (-0.09 to +0.12) not clear, could be in 0%  |  90 s: tally +0.29 (+0.18 to +0.40) HOLDS, could be in 65%  | 180 s: tally +0.11 (-0.01 to +0.24) not clear, could be in 100%, their flag holds +14.7 (+9.5 to +19.8) s fewer
+   We hold the stand; windows counted from the read:
+     read at 15 s (379 sent, 2005 not):  |  60 s: tally +0.43 (+0.35 to +0.50) HOLDS, could be in 98%  |  90 s: tally +0.37 (+0.29 to +0.45) HOLDS, could be in 100%  | 180 s: tally +0.15 (+0.05 to +0.24) HOLDS, could be in 100%
+     read at 30 s (249 sent, 1432 not):  |  60 s: tally +0.49 (+0.39 to +0.59) HOLDS, could be in 98%  |  90 s: tally +0.53 (+0.42 to +0.64) HOLDS, could be in 100%  | 180 s: tally +0.22 (+0.10 to +0.34) HOLDS, could be in 100%
+     read at 45 s (166 sent, 853 not):  |  60 s: tally +0.44 (+0.31 to +0.56) HOLDS, could be in 97%  |  90 s: tally +0.35 (+0.22 to +0.49) HOLDS, could be in 100%  | 180 s: tally +0.17 (+0.02 to +0.32) HOLDS, could be in 100%
+   They hold the stand; windows counted from their set-off:
+     read at 15 s (385 sent, 691 not):  |  60 s: tally +0.37 (+0.29 to +0.44) HOLDS, could be in 65%  |  90 s: tally +0.33 (+0.24 to +0.42) HOLDS, could be in 100%  | 180 s: tally +0.22 (+0.13 to +0.32) HOLDS, could be in 100%, their flag holds -1.7 (-6.1 to +2.7) s fewer
+     read at 30 s (164 sent, 468 not):  |  60 s: tally +0.33 (+0.21 to +0.44) HOLDS, could be in 27%  |  90 s: tally +0.50 (+0.37 to +0.63) HOLDS, could be in 98%  | 180 s: tally +0.35 (+0.20 to +0.50) HOLDS, could be in 100%, their flag holds +2.0 (-4.2 to +8.2) s fewer
+     read at 45 s (70 sent, 319 not):  |  60 s: tally +0.10 (-0.05 to +0.25) not clear, could be in 0%  |  90 s: tally +0.49 (+0.32 to +0.66) HOLDS, could be in 57%  | 180 s: tally +0.34 (+0.12 to +0.56) HOLDS, could be in 100%, their flag holds +6.2 (-2.0 to +14.5) s fewer
+   They hold the stand; windows counted from the read:
+     read at 15 s (385 sent, 691 not):  |  60 s: tally +0.48 (+0.38 to +0.57) HOLDS, could be in 98%  |  90 s: tally +0.39 (+0.29 to +0.50) HOLDS, could be in 100%  | 180 s: tally +0.28 (+0.17 to +0.39) HOLDS, could be in 100%
+     read at 30 s (164 sent, 468 not):  |  60 s: tally +0.57 (+0.44 to +0.71) HOLDS, could be in 98%  |  90 s: tally +0.57 (+0.44 to +0.71) HOLDS, could be in 100%  | 180 s: tally +0.49 (+0.31 to +0.67) HOLDS, could be in 100%
+     read at 45 s (70 sent, 319 not):  |  60 s: tally +0.60 (+0.39 to +0.81) HOLDS, could be in 97%  |  90 s: tally +0.34 (+0.14 to +0.54) HOLDS, could be in 100%  | 180 s: tally +0.52 (+0.27 to +0.76) HOLDS, could be in 100%
+
+E. Is the tally flag advantage? The engine's flag lead at their runner's set-off (every case), against whose morale boost lands next, inside 300 s:
+     a flag or more behind        204: ours   8%, theirs  50%, none  42%
+     about half a flag behind     913: ours  14%, theirs  34%, none  51%
+     level                       1232: ours  22%, theirs  25%, none  53%
+     about half a flag ahead      885: ours  41%, theirs  18%, none  40%
+     a flag or more ahead         828: ours  50%, theirs  14%, none  36%
+     a flag of lead is worth +0.48 boosts (ours less theirs) in the next 300 s (+0.43 to +0.53)   HOLDS
+
+F. Moments to look at (go to the second their runner sets off)
+   The ladder as it should read. A runner within 15 s, both flags in:
+     OG v cope, Isle of Jade, 2026-10-17, 9 min: OG single run (Air Ele 4); cope single run (Ritualist). Their runner sets off 5:20, ours 5:28; their flag in 6:27, ours 6:37; tally 90 s on -0.10; their flag holds the stand 10 of the next 180 s. https://gvg.report/report/29b7eca0-2660-5d04-adc2-06632123c2ec#map
+     hook v DMG, Druid's Isle, 2026-09-06, 23 min: DMG single run (Mesmer); hook single run (Mes/A). Their runner sets off 2:06, ours 2:14; their flag in 2:49, ours 3:01; tally 90 s on +1.06; their flag holds the stand 12 of the next 180 s. https://gvg.report/report/81e4e1cf-38d2-5900-a5a0-89cf00c71d12#map
+   ... and no runner for 90 s or at all, their flag in:
+     GW크 v RJT, Nomad's Isle, 2026-11-26, 19 min: GW크 single run (Monk 5 (WoC)); RJT stays. Their runner sets off 8:32, ours 10:30; their flag in 9:27, ours 11:21; tally 90 s on -1.51; their flag holds the stand 114 of the next 180 s. https://gvg.report/report/1fc088c1-cc7e-54f7-ad18-ef6d3e4b2fba#map
+     Book v Crew, Isle of Solitude, 2026-09-16, 27 min: Book single run (AoB Derv); Crew stays. Their runner sets off 23:59, ours none; their flag in 24:54, ours none; tally 90 s on -2.00; their flag holds the stand 125 of the next 180 s. https://gvg.report/report/4158d234-8598-59ec-a745-5f6a17686242#map
+   To check the set-off itself. A runner read as setting off within 15 s whose flag took longest to get in (is his set-off read too early?):
+     EDGE v Fun, Druid's Isle, 2026-09-19, 11 min: Fun single run (8 Monk, handing it to Monk 3 (WoC)); EDGE single run (Air Ele, handing it to Ritualist). Their runner sets off 6:56, ours 6:57; their flag in 8:03, ours 11:03; tally 90 s on -1.51; their flag holds the stand 113 of the next 180 s. Our run took 246 s. https://gvg.report/report/5eedf9cf-fb31-53ac-af54-fa87322c9b74#map
+     MBP v push, Nomad's Isle, 2026-11-04, 28 min: MBP single run (Mes/A); push single run (8 Monk, handing it to Dervish). Their runner sets off 22:22, ours 22:27; their flag in 23:17, ours 24:54; tally 90 s on -1.22; their flag holds the stand 97 of the next 180 s. Our run took 147 s. https://gvg.report/report/1babf0a8-5703-5e0b-a35b-21c0a612549c#map
+     Dz v BcS, Isle of Solitude, 2026-09-22, 21 min: Dz single run (AoB Derv); BcS single run (Monk 5 (WoC)). Their runner sets off 9:10, ours 9:15; their flag in 10:22, ours 11:38; tally 90 s on -1.89; their flag holds the stand 76 of the next 180 s. Our run took 143 s. https://gvg.report/report/a2e1879b-f421-5215-a2bc-43c228e30b63#map
+   The two clocks furthest apart by the hall's rule (the run told long after its runner turned for home):
+     Book v fM, Isle of Weeping Stone, 2026-09-10, 17 min: fM single run (Monk 4 (WoC)); Book single run (Dervish). Their runner sets off 13:06, ours 14:21; their flag in 14:51, ours 15:42; tally 90 s on +0.26; their flag holds the stand 51 of the next 180 s. Told as a run 48 s after he turned for home. https://gvg.report/report/6f5f7713-b39b-5642-ae11-2c597edf9cf6#map
+     MBP v Team, Corrupted Isle, 2026-09-19, 15 min: Team double run (first runner Hammer, capping the flag before; second runner Mes/A, back for this one); MBP double run (first runner Stand Mes, capping the flag before; second runner Ranger, handing it to Mes/A, back for this one). Their runner sets off 0:34, ours 0:46; their flag in 2:12, ours 1:38; tally 90 s on +0.61; their flag holds the stand 82 of the next 180 s. Told as a run 42 s after he turned for home. https://gvg.report/report/bf17b54e-b4e4-50e3-a763-0de82e844800#map
+     Book v One, Isle of Jade, 2026-10-04, 28 min: One single run (Hammer); Book stays. Their runner sets off 1:41, ours 3:55; their flag in 3:35, ours 5:04; tally 90 s on -0.26; their flag holds the stand 66 of the next 180 s. Told as a run 40 s after he turned for home. https://gvg.report/report/996e36a3-0191-516c-ae13-2fc9651534ae#map
+   The other decision (R-546): our runner already out when theirs set off; from our cap, run again or not:
+     One v DMG, Druid's Isle, 2026-09-16, 17 min: DMG single run (Ritualist); One stays. Their runner sets off 11:07, ours none; their flag in 12:08, ours none; tally 90 s on -0.86; their flag holds the stand 119 of the next 180 s. Our flag before went in at 11:45, 38 s after their runner set off. https://gvg.report/report/00331085-84e0-5a8b-ac23-4077dac58c02#map
+     hdm v One, Uncharted Isle, 2026-10-10, 15 min: hdm single run (Air Ele 2); One stays. Their runner sets off 4:13, ours 5:57; their flag in 5:04, ours none; tally 90 s on -1.08; their flag holds the stand 129 of the next 180 s. Our flag before went in at 4:34, 21 s after their runner set off. https://gvg.report/report/0121638f-833a-5966-a282-d3a89894da44#map
+     Team v Crew, Uncharted Isle, 2026-10-22, 28 min: Crew double run (first runner Necromancer, capping the flag before; second runner Ritualist, back for this one); Team single run (AoB Derv, handing it to Stand Mes). Their runner sets off 9:03, ours 9:35; their flag in 9:56, ours 10:21; tally 90 s on +1.55; their flag holds the stand 25 of the next 180 s. Our flag before went in at 9:28, 25 s after their runner set off. https://gvg.report/report/01e26c63-2272-5280-a8be-05f593d66652#map

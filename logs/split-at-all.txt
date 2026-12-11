@@ -1,0 +1,73 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+The decision to split at all, stage 1, on 1007 matches: 29868 times a team with six or more alive and no split of its own out is asked, every 30 s from 1:00,
+in 1003 matches; it sends a split in the 30 s that follow 1910 times (6.4%); set aside, the team is held in its base: 2660; set aside, no winner recorded, or the flag lead not read: 510
+
+A. What it sends
+   no split          27958 in 1002 matches
+   one player         1015 in 464 matches; with a backline monk on it 1%
+   two players         301 in 206 matches; with a backline monk on it 24%
+   three players       298 in 204 matches; with a backline monk on it 76%
+   four or more        296 in 202 matches; with a backline monk on it 89%
+
+B. When teams send one: the share of the times asked that a split leaves in the next 30 s, by where the team stands (who chooses it, never advice)
+   its chance of winning      behind (under 40%) 7.6% (11698; three or more 2.1%); about level (40 to 60%) 7.5% (2783; three or more 2.6%); ahead (over 60%) 5.3% (15387; three or more 1.8%)
+                              behind (under 40%) against ahead (over 60%): +2.3 points (+1.5 to +3.1)   clear
+   flags                      half a flag or more behind 7.4% (9673; three or more 2.2%); about level 6.8% (6715; three or more 2.0%); half a flag or more ahead 5.5% (13480; three or more 1.8%)
+                              half a flag or more behind against half a flag or more ahead: +2.0 points (+1.3 to +2.6)   clear
+   players alive              a player or more down 10.1% (2657; three or more 2.1%); level 6.9% (21830; three or more 2.2%); a player or more up 2.6% (5381; three or more 1.0%)
+                              a player or more down against a player or more up: +7.5 points (+6.4 to +8.6)   clear
+   morale (the eight summed)  30 or more under theirs 9.9% (7311; three or more 3.0%); within 30 6.7% (9589; three or more 1.7%); 30 or more over 4.1% (12968; three or more 1.6%)
+                              30 or more under theirs against 30 or more over: +5.8 points (+4.9 to +6.7)   clear
+   the clock                  1:00 to 4:00 5.0% (7878; three or more 1.2%); 4:00 to 12:00 6.1% (13222; three or more 1.7%); 12:00 to 20:00 7.4% (6258; three or more 2.4%); 20:00 on 9.6% (2510; three or more 4.5%)
+                              1:00 to 4:00 against 20:00 on: -4.5 points (-5.6 to -3.3)   clear
+   their pit NPCs             none lost 5.0% (15294; three or more 1.3%); one or more lost 7.9% (14574; three or more 2.7%)
+                              none lost against one or more lost: -2.9 points (-3.5 to -2.3)   clear
+   own pit NPCs               none lost 5.7% (14478; three or more 1.3%); one or more lost 7.0% (15390; three or more 2.7%)
+                              none lost against one or more lost: -1.3 points (-2.0 to -0.6)   clear
+   an enemy split out         yes 5.9% (11232; three or more 2.5%); no 6.7% (18636; three or more 1.7%)
+                              yes against no: -0.7 points (-1.3 to -0.1)   clear
+
+C. As it fell, 90 s on (flags and win points also 180 s on), by the chance of winning the team stood at: a description set against no like spot
+   started at = its chance of winning when asked; 60 s before = what the minute before had done to it; they lose one, we lose one = a death anywhere on the map;
+   net NPCs = theirs lost less ours. A team that sends a split is not the same team as one that does not: read each row with its 60 s before.
+
+   behind (under 40%) (11698)
+                                                          cases  started at  60 s before  flags 180  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     no split                                             10810         14%         -2.4      -0.08            22%          49%     -0.61   -0.05        +0.6         +0.7
+     one player                                             497         13%         -2.9      -0.16            11%          59%     -0.29   -0.07        +0.6         +0.6
+     two players                                            147         13%         -3.2      -0.14            16%          61%     -0.27   -0.11        -0.7         -1.0
+     three players                                          117         14%         -1.6      -0.05            15%          53%     -0.21   -0.08        -0.9         -1.1
+     four or more                                           127         13%         -0.6      +0.09            22%          44%     -0.17   +0.04        -0.4         +0.9
+
+   about level (40 to 60%) (2783)
+                                                          cases  started at  60 s before  flags 180  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     no split                                              2574         50%         +0.3      -0.03            34%          28%     -0.13   -0.02        +0.0         -0.1
+     one player                                             114         50%         -0.8      +0.07            17%          37%     +0.18   +0.03        -3.1         -4.1
+     two players                                             22         50%         -4.2      -0.07             5%          36%     +0.32   -0.18        -3.7         -0.4   (under the floor)
+     three players                                           33         50%         +3.8      +0.09            36%           9%     +0.03   +0.06        +2.5         -0.9
+     four or more                                            40         50%         +1.7      -0.12            32%          20%     +0.00   -0.16        -0.3         -2.0
+
+   ahead (over 60%) (15387)
+                                                          cases  started at  60 s before  flags 180  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     no split                                             14574         88%         +2.7      +0.03            62%          17%     +0.70   +0.02        -0.4         -0.5
+     one player                                             404         85%         +1.3      -0.08            34%          24%     +0.42   -0.13        -2.0         -1.6
+     two players                                            132         87%         +2.6      +0.14            45%          21%     +0.42   -0.02        -2.0         -1.5
+     three players                                          148         87%         +1.9      +0.12            36%          24%     +0.24   -0.10        -3.1         -2.2
+     four or more                                           129         86%         +3.0      -0.17            52%          16%     +0.28   -0.16        -1.9         -4.4
+
+D. A split against none where the team stood alike: the same band of its chance of winning, the difference in win points with its 90% range over whole matches,
+   and the same difference on the 60 s before (a difference there as large as what followed marks the situation: the split is sent by teams already on that way)
+   behind (under 40%)         any split             888 v 10810   90 s      -0.6 (-1.2 to +0.0)   180 s      -0.6 (-1.4 to +0.3)   60 s before      -0.0 (-0.5 to +0.5)
+   behind (under 40%)         one or two players    644 v 10810   90 s      -0.4 (-1.1 to +0.4)   180 s      -0.5 (-1.4 to +0.5)   60 s before      -0.5 (-1.1 to +0.1)
+   behind (under 40%)         three or more         244 v 10810   90 s      -1.3 (-2.4 to -0.3)   180 s      -0.8 (-2.4 to +0.9)   60 s before      +1.4 (+0.5 to +2.2)   marks the situation
+   about level (40 to 60%)    any split             209 v  2574   90 s      -1.8 (-4.2 to +0.6)   180 s      -2.7 (-6.0 to +0.5)   60 s before      -0.3 (-2.0 to +1.3)
+   about level (40 to 60%)    one or two players    136 v  2574   90 s      -3.2 (-6.1 to -0.5)   180 s      -3.4 (-7.5 to +0.0)   60 s before      -1.7 (-3.7 to +0.1)
+   about level (40 to 60%)    three or more          73 v  2574   90 s      +0.9 (-2.3 to +4.6)   180 s      -1.4 (-6.0 to +3.4)   60 s before      +2.3 (-0.0 to +5.1)
+   ahead (over 60%)           any split             813 v 14574   90 s      -1.7 (-2.6 to -1.1)   180 s      -1.6 (-2.7 to -0.7)   60 s before      -0.8 (-1.2 to -0.3)
+   ahead (over 60%)           one or two players    536 v 14574   90 s      -1.6 (-2.6 to -0.7)   180 s      -1.1 (-2.2 to +0.2)   60 s before      -1.1 (-1.7 to -0.5)   marks the situation
+   ahead (over 60%)           three or more         277 v 14574   90 s      -2.1 (-3.4 to -1.0)   180 s      -2.8 (-4.4 to -1.3)   60 s before      -0.3 (-1.1 to +0.6)
+
+   Not read yet (stages 2 to 4, R-558): like spots and the test on unseen matches; what the split's players can do (their NPC damage by kind of bar, R-433, is on every
+   split's record now); the build and the match-up, which is the other half of his question (a team that cannot win the main fight). Nothing here is advice.
+Priced by: the win model 29,868 of 29,868 positions.

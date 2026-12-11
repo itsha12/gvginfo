@@ -1,0 +1,7 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+The win chance over the match (the price of a result, fitted without the match's group; a reading, not advice): 1007 matches, 84,660 positions, 16,873 deaths priced.
+   The line is the win model's held-out chance in 1007 matches (`price`), the stand-in's in 0. A death's own price (`deaths`) is the stand-in's either way: a position that never happened; `deaths_model` is what the win model read from the death's second to 20 s on (R-985), everything that happened in them.
+   At 0:00, for the first team named: middle 60%, from 1% to 99% (the strength gap alone, with the flag lead the hall gives at the gates).
+   A death moves its team's chance by -1.6 points on average (middle -0.9; nine in ten between -4.8 and -0.0).
+written: /tmp/trial/winchance.json

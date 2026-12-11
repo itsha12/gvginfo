@@ -1,0 +1,2 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+digest of 1010 matches, 59,528 plays, 47,337 moments, 77,581 execution records, 59,217 plays' execution measures (47 measures; values file 69a922179648e746): /tmp/families/out/plays_digest.json

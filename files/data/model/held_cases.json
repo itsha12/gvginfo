@@ -1,0 +1,247 @@
+{
+ "cases": 2552,
+ "skipped": {
+  "no winner recorded, or the flag lead not read": 78
+ },
+ "counts": {
+  "it breaks out": {
+   "holds": 414,
+   "matches": 256
+  },
+  "held to the base res": {
+   "holds": 471,
+   "matches": 360
+  },
+  "the hold ends otherwise": {
+   "holds": 1667,
+   "matches": 763
+  }
+ },
+ "checks": {
+  "H1 held 60 s or longer, a pit NPC is lost more often than held under 30 s": {
+   "first": 0.6460875807609476,
+   "second": 0.37028301886792453,
+   "difference": 0.2758045618930231,
+   "range": [
+    0.23452966966979988,
+    0.3146186049505315
+   ],
+   "n": [
+    1393,
+    424
+   ],
+   "reads": "HOLDS"
+  },
+  "H2 held a player or more down, a pit NPC is lost more often than level or up": {
+   "first": 0.6044142614601019,
+   "second": 0.50509461426492,
+   "difference": 0.09931964719518194,
+   "range": [
+    0.06538438788268094,
+    0.1347737220348879
+   ],
+   "n": [
+    1178,
+    1374
+   ],
+   "reads": "HOLDS"
+  },
+  "H3 held two or more down, a player dies more often than level or up": {
+   "first": 0.613314447592068,
+   "second": 0.4585152838427948,
+   "difference": 0.15479916374927322,
+   "range": [
+    0.11470576400759161,
+    0.19202626271276457
+   ],
+   "n": [
+    706,
+    1374
+   ],
+   "reads": "HOLDS"
+  },
+  "H4 the base res near when the hold begins, the hold is shorter than with the res far": {
+   "first": 78.31630170316302,
+   "second": 95.92896509491733,
+   "difference": -17.61266339175431,
+   "range": [
+    -23.22821018836564,
+    -11.158850029408324
+   ],
+   "n": [
+    411,
+    1633
+   ],
+   "reads": "HOLDS"
+  },
+  "H5 the base res near, a pit NPC is lost less often than with the res far": {
+   "first": 0.45742092457420924,
+   "second": 0.5609308022045315,
+   "difference": -0.10350987763032227,
+   "range": [
+    -0.14879945086192115,
+    -0.05487692276228723
+   ],
+   "n": [
+    411,
+    1633
+   ],
+   "reads": "HOLDS"
+  }
+ },
+ "as_it_fell": {
+  "level or up in players": {
+   "it breaks out": {
+    "cases": 345,
+    "matches": 218,
+    "started at": 35.900202898550724,
+    "the 60 s before": 0.9894642857142857,
+    "they lose one": 34.20289855072463,
+    "we lose one": 42.028985507246375,
+    "net NPCs": -0.02318840579710145,
+    "flags": 0.1687905604719764,
+    "win points 90": 0.38515942028985506,
+    "win points 180": 1.7115942028985511,
+    "held s (mid)": 52.0,
+    "pit NPC lost": 37.68115942028986,
+    "a player dies": 28.985507246376812,
+    "job met": 54.20289855072464
+   },
+   "held to the base res": {
+    "cases": 157,
+    "matches": 140,
+    "started at": 23.8559872611465,
+    "the 60 s before": -1.5322929936305736,
+    "they lose one": 26.751592356687897,
+    "we lose one": 63.69426751592356,
+    "net NPCs": -0.89171974522293,
+    "flags": 0.11116883116883115,
+    "win points 90": -1.9241401273885352,
+    "win points 180": -2.29,
+    "held s (mid)": 76.0,
+    "pit NPC lost": 56.68789808917197,
+    "a player dies": 58.59872611464968,
+    "job met": 24.203821656050955
+   },
+   "the hold ends otherwise": {
+    "cases": 872,
+    "matches": 547,
+    "started at": 16.730756880733946,
+    "the 60 s before": -0.9045813953488373,
+    "they lose one": 22.93577981651376,
+    "we lose one": 59.977064220183486,
+    "net NPCs": -0.8600917431192661,
+    "flags": 0.11852631578947369,
+    "win points 90": -0.6829357798165134,
+    "win points 180": -1.2874426605504588,
+    "held s (mid)": 76.0,
+    "pit NPC lost": 54.47247706422018,
+    "a player dies": 50.22935779816514,
+    "job met": 32.45412844036697
+   }
+  },
+  "a player down": {
+   "it breaks out": {
+    "cases": 45,
+    "matches": 40,
+    "started at": 14.901333333333334,
+    "the 60 s before": -5.098222222222223,
+    "they lose one": 24.444444444444443,
+    "we lose one": 71.11111111111111,
+    "net NPCs": -1.2,
+    "flags": 0.04022727272727276,
+    "win points 90": 2.023999999999999,
+    "win points 180": 5.849555555555553,
+    "held s (mid)": 44.0,
+    "pit NPC lost": 42.22222222222222,
+    "a player dies": 40.0,
+    "job met": 44.44444444444444
+   },
+   "held to the base res": {
+    "cases": 79,
+    "matches": 74,
+    "started at": 14.6946835443038,
+    "the 60 s before": -3.6565822784810127,
+    "they lose one": 18.9873417721519,
+    "we lose one": 70.88607594936708,
+    "net NPCs": -1.2278481012658229,
+    "flags": 0.11480519480519483,
+    "win points 90": 1.500632911392405,
+    "win points 180": 0.3402531645569615,
+    "held s (mid)": 56.0,
+    "pit NPC lost": 58.22784810126582,
+    "a player dies": 60.75949367088608,
+    "job met": 22.78481012658228
+   },
+   "the hold ends otherwise": {
+    "cases": 348,
+    "matches": 283,
+    "started at": 12.340114942528736,
+    "the 60 s before": -2.627608069164266,
+    "they lose one": 17.24137931034483,
+    "we lose one": 76.14942528735632,
+    "net NPCs": -1.4252873563218391,
+    "flags": 0.03316568047337277,
+    "win points 90": -0.40632183908046005,
+    "win points 180": -3.2209482758620687,
+    "held s (mid)": 88.0,
+    "pit NPC lost": 51.724137931034484,
+    "a player dies": 58.90804597701149,
+    "job met": 23.850574712643677
+   }
+  },
+  "two or more down": {
+   "it breaks out": {
+    "cases": 24,
+    "matches": 23,
+    "started at": 14.677083333333332,
+    "the 60 s before": -10.027083333333332,
+    "they lose one": 29.166666666666668,
+    "we lose one": 45.83333333333333,
+    "net NPCs": -1.9583333333333333,
+    "flags": -0.08045454545454546,
+    "win points 90": 3.891666666666667,
+    "win points 180": 5.983750000000001,
+    "held s (mid)": 44.0,
+    "pit NPC lost": 58.333333333333336,
+    "a player dies": 33.33333333333333,
+    "job met": 29.166666666666668
+   },
+   "held to the base res": {
+    "cases": 235,
+    "matches": 207,
+    "started at": 11.953872340425532,
+    "the 60 s before": -10.471404255319149,
+    "they lose one": 12.76595744680851,
+    "we lose one": 66.38297872340425,
+    "net NPCs": -2.1872340425531913,
+    "flags": 0.07914798206278026,
+    "win points 90": 1.2139148936170212,
+    "win points 180": 0.9189361702127662,
+    "held s (mid)": 36.0,
+    "pit NPC lost": 63.829787234042556,
+    "a player dies": 53.191489361702125,
+    "job met": 19.574468085106382
+   },
+   "the hold ends otherwise": {
+    "cases": 447,
+    "matches": 388,
+    "started at": 7.908008948545861,
+    "the 60 s before": -6.969172259507831,
+    "they lose one": 11.6331096196868,
+    "we lose one": 84.3400447427293,
+    "net NPCs": -2.6375838926174495,
+    "flags": 0.003859223300970878,
+    "win points 90": -0.13324384787472043,
+    "win points 180": -0.5934899328859062,
+    "held s (mid)": 64.0,
+    "pit NPC lost": 67.78523489932886,
+    "a player dies": 67.11409395973155,
+    "job met": 13.19910514541387
+   }
+  }
+ },
+ "priced_by": {
+  "the win model": 2552
+ }
+}

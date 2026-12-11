@@ -1,0 +1,1295 @@
+{
+ "cases": 5086,
+ "skipped": {
+  "Shadow of Haste run (R-456)": 1920,
+  "the opening (R-541)": 1469,
+  "our flag already in hand": 339,
+  "nobody holds the stand": 38
+ },
+ "clocks": {
+  "from their set-off": 3556,
+  "from our own cap": 1530,
+  "told by the hall's rule 5 s or more after the set-off": 830,
+  "90 s window differs from the raw record": 0,
+  "filed under they hold the stand": 1367,
+  "read as theirs, ours 3 s on": 203,
+  "of them at our own cap": 32,
+  "read as ours, theirs 3 s on": 45,
+  "we hold the stand, their flag before in within 15 s": 217
+ },
+ "ladder": {
+  "We hold the stand: every case": {
+   "within 15 s of theirs": {
+    "cases": 388,
+    "their flag in": 87.37113402061856,
+    "their flag in, s": 58.0,
+    "our flag in": 76.80412371134021,
+    "our flag in, s": 70.0,
+    "tally": {
+     "60": -0.46005167958656334,
+     "90": -0.4475844155844156,
+     "180": -0.49863999999999997
+    },
+    "their flag holds, s": 40.17333333333333,
+    "stand_s": 110.32533333333333,
+    "their boost": 16.320474777448073,
+    "own boost": 32.640949554896146
+   },
+   "15 to 30 s after": {
+    "cases": 307,
+    "their flag in": 84.03908794788273,
+    "their flag in, s": 51.0,
+    "our flag in": 76.2214983713355,
+    "our flag in, s": 85.5,
+    "tally": {
+     "60": -0.7084313725490197,
+     "90": -0.5623102310231023,
+     "180": -0.5352430555555556
+    },
+    "their flag holds, s": 40.845360824742265,
+    "stand_s": 107.52233676975945,
+    "their boost": 15.708812260536398,
+    "own boost": 31.800766283524908
+   },
+   "30 to 45 s after": {
+    "cases": 277,
+    "their flag in": 84.83754512635379,
+    "their flag in, s": 50.0,
+    "our flag in": 79.42238267148014,
+    "our flag in, s": 96.0,
+    "tally": {
+     "60": -0.8592779783393503,
+     "90": -0.7160288808664259,
+     "180": -0.5534944237918216
+    },
+    "their flag holds, s": 49.8550185873606,
+    "stand_s": 103.11524163568774,
+    "their boost": 16.30901287553648,
+    "own boost": 39.91416309012876
+   },
+   "45 to 90 s after": {
+    "cases": 586,
+    "their flag in": 88.22525597269625,
+    "their flag in, s": 57.0,
+    "our flag in": 83.61774744027304,
+    "our flag in, s": 115.5,
+    "tally": {
+     "60": -1.004778156996587,
+     "90": -1.08217094017094,
+     "180": -0.5852724077328646
+    },
+    "their flag holds, s": 57.50615114235501,
+    "stand_s": 103.29173989455184,
+    "their boost": 17.901234567901234,
+    "own boost": 42.181069958847736
+   },
+   "later than 90 s, or never": {
+    "cases": 896,
+    "their flag in": 51.78571428571429,
+    "their flag in, s": 56.0,
+    "our flag in": 38.169642857142854,
+    "our flag in, s": 194.0,
+    "tally": {
+     "60": -0.641740166865316,
+     "90": -0.8265862944162435,
+     "180": -0.7031530139103555
+    },
+    "their flag holds, s": 58.029096477794795,
+    "stand_s": 112.29096477794793,
+    "their boost": 33.14176245210728,
+    "own boost": 62.45210727969349
+   },
+   "steps": {
+    "within 15 s of theirs against 15 to 30 s after": {
+     "tally 90 s": [
+      0.1147258154386867,
+      0.003857118763539863,
+      0.22559451211383355,
+      385,
+      303
+     ],
+     "their flag holds, s fewer": [
+      0.672027491408933,
+      -4.5428374608816595,
+      5.886892443699526,
+      291,
+      375
+     ]
+    },
+    "15 to 30 s after against 30 to 45 s after": {
+     "tally 90 s": [
+      0.15371864984332362,
+      0.03947526054453822,
+      0.26796203914210903,
+      303,
+      277
+     ],
+     "their flag holds, s fewer": [
+      9.009657762618332,
+      3.4655413576687613,
+      14.553774167567902,
+      269,
+      291
+     ]
+    },
+    "30 to 45 s after against 45 to 90 s after": {
+     "tally 90 s": [
+      0.36614205930451416,
+      0.26899627244292834,
+      0.46328784616609997,
+      277,
+      585
+     ],
+     "their flag holds, s fewer": [
+      7.651132554994412,
+      2.997037832950653,
+      12.30522727703817,
+      569,
+      269
+     ]
+    },
+    "45 to 90 s after against later than 90 s, or never": {
+     "tally 90 s": [
+      -0.2555846457546965,
+      -0.3367456371732991,
+      -0.17442365433609397,
+      585,
+      788
+     ],
+     "their flag holds, s fewer": [
+      0.5229453354397862,
+      -4.272235888506433,
+      5.318126559386005,
+      653,
+      569
+     ]
+    },
+    "within 30 s against later than 45 s, or never": {
+     "tally 90 s": [
+      0.43737387574315284,
+      0.36633712726171763,
+      0.508410624224588,
+      688,
+      1373
+     ],
+     "their flag holds, s fewer": [
+      17.3186304143751,
+      13.80907782122275,
+      20.82818300752745,
+      1222,
+      666
+     ]
+    }
+   }
+  },
+  "We hold the stand: where their flag got in": {
+   "within 15 s of theirs": {
+    "cases": 339,
+    "their flag in": 100.0,
+    "their flag in, s": 58.0,
+    "our flag in": 81.71091445427729,
+    "our flag in, s": 69.0,
+    "tally": {
+     "60": -0.4821597633136095,
+     "90": -0.4923442136498517,
+     "180": -0.5397256097560975
+    },
+    "their flag holds, s": 45.92987804878049,
+    "stand_s": 108.46036585365853,
+    "their boost": 16.387959866220736,
+    "own boost": 30.100334448160538
+   },
+   "15 to 30 s after": {
+    "cases": 258,
+    "their flag in": 100.0,
+    "their flag in, s": 51.0,
+    "our flag in": 83.33333333333334,
+    "our flag in, s": 86.0,
+    "tally": {
+     "60": -0.780817120622568,
+     "90": -0.6194094488188976,
+     "180": -0.5739344262295082
+    },
+    "their flag holds, s": 48.31707317073171,
+    "stand_s": 106.8089430894309,
+    "their boost": 15.765765765765765,
+    "own boost": 27.47747747747748
+   },
+   "30 to 45 s after": {
+    "cases": 235,
+    "their flag in": 100.0,
+    "their flag in, s": 50.0,
+    "our flag in": 83.40425531914893,
+    "our flag in, s": 96.0,
+    "tally": {
+     "60": -0.8940851063829788,
+     "90": -0.7934893617021277,
+     "180": -0.5814410480349343
+    },
+    "their flag holds, s": 58.56331877729258,
+    "stand_s": 101.30131004366812,
+    "their boost": 16.25615763546798,
+    "own boost": 37.93103448275862
+   },
+   "45 to 90 s after": {
+    "cases": 517,
+    "their flag in": 100.0,
+    "their flag in, s": 57.0,
+    "our flag in": 86.84719535783366,
+    "our flag in, s": 115.0,
+    "tally": {
+     "60": -1.0609477756286267,
+     "90": -1.1499224806201551,
+     "180": -0.6178043912175648
+    },
+    "their flag holds, s": 65.31137724550898,
+    "stand_s": 101.49101796407186,
+    "their boost": 17.94871794871795,
+    "own boost": 39.62703962703963
+   },
+   "later than 90 s, or never": {
+    "cases": 464,
+    "their flag in": 100.0,
+    "their flag in, s": 56.0,
+    "our flag in": 47.62931034482759,
+    "our flag in, s": 178.0,
+    "tally": {
+     "60": -1.059424778761062,
+     "90": -1.4154609929078015,
+     "180": -1.0760112359550562
+    },
+    "their flag holds, s": 105.55153203342618,
+    "stand_s": 72.88022284122563,
+    "their boost": 52.65017667844523,
+    "own boost": 39.2226148409894
+   },
+   "steps": {
+    "within 15 s of theirs against 15 to 30 s after": {
+     "tally 90 s": [
+      0.1270652351690459,
+      0.01159342533763541,
+      0.24253704500045636,
+      337,
+      254
+     ],
+     "their flag holds, s fewer": [
+      2.3871951219512226,
+      -3.1633634762941547,
+      7.9377537201966,
+      246,
+      328
+     ]
+    },
+    "15 to 30 s after against 30 to 45 s after": {
+     "tally 90 s": [
+      0.1740799128832301,
+      0.05382946197487125,
+      0.29433036379158894,
+      254,
+      235
+     ],
+     "their flag holds, s fewer": [
+      10.24624560656087,
+      4.488993698554564,
+      16.003497514567172,
+      229,
+      246
+     ]
+    },
+    "30 to 45 s after against 45 to 90 s after": {
+     "tally 90 s": [
+      0.3564331189180274,
+      0.2540121067509396,
+      0.45885413108511525,
+      235,
+      516
+     ],
+     "their flag holds, s fewer": [
+      6.748058468216399,
+      1.989959825112427,
+      11.506157111320372,
+      501,
+      229
+     ]
+    },
+    "45 to 90 s after against later than 90 s, or never": {
+     "tally 90 s": [
+      0.26553851228764636,
+      0.1894937866590588,
+      0.3415832379162339,
+      516,
+      423
+     ],
+     "their flag holds, s fewer": [
+      40.240154787917206,
+      36.13524614785923,
+      44.345063427975184,
+      359,
+      501
+     ]
+    },
+    "within 30 s against later than 45 s, or never": {
+     "tally 90 s": [
+      0.7225877513068769,
+      0.6511608373233726,
+      0.7940146652903812,
+      591,
+      939
+     ],
+     "their flag holds, s fewer": [
+      35.15634065310753,
+      31.467168433696823,
+      38.845512872518235,
+      860,
+      574
+     ]
+    }
+   }
+  },
+  "They hold the stand: every case": {
+   "within 15 s of theirs": {
+    "cases": 391,
+    "their flag in": 76.21483375959079,
+    "their flag in, s": 70.0,
+    "our flag in": 86.95652173913044,
+    "our flag in, s": 66.0,
+    "tally": {
+     "60": 0.38523076923076927,
+     "90": 0.34481958762886594,
+     "180": 0.4332283464566929
+    },
+    "their flag holds, s": 38.09660574412533,
+    "stand_s": 74.51436031331593,
+    "their boost": 25.65597667638484,
+    "own boost": 14.577259475218659
+   },
+   "15 to 30 s after": {
+    "cases": 181,
+    "their flag in": 71.27071823204419,
+    "their flag in, s": 78.0,
+    "our flag in": 86.74033149171271,
+    "our flag in, s": 83.0,
+    "tally": {
+     "60": 0.2613259668508287,
+     "90": 0.3834254143646409,
+     "180": 0.44536312849162013
+    },
+    "their flag holds, s": 35.144444444444446,
+    "stand_s": 69.7611111111111,
+    "their boost": 33.9622641509434,
+    "own boost": 15.723270440251572
+   },
+   "30 to 45 s after": {
+    "cases": 88,
+    "their flag in": 59.09090909090909,
+    "their flag in, s": 76.5,
+    "our flag in": 80.68181818181817,
+    "our flag in, s": 89.0,
+    "tally": {
+     "60": 0.01556818181818183,
+     "90": 0.2474712643678161,
+     "180": 0.3643023255813953
+    },
+    "their flag holds, s": 31.488372093023255,
+    "stand_s": 66.74418604651163,
+    "their boost": 38.2716049382716,
+    "own boost": 20.98765432098765
+   },
+   "45 to 90 s after": {
+    "cases": 194,
+    "their flag in": 71.64948453608247,
+    "their flag in, s": 72.0,
+    "our flag in": 77.83505154639175,
+    "our flag in, s": 116.0,
+    "tally": {
+     "60": -0.10809278350515464,
+     "90": -0.18469072164948452,
+     "180": 0.2123404255319149
+    },
+    "their flag holds, s": 43.86772486772487,
+    "stand_s": 70.84656084656085,
+    "their boost": 36.99421965317919,
+    "own boost": 12.716763005780345
+   },
+   "later than 90 s, or never": {
+    "cases": 248,
+    "their flag in": 32.25806451612903,
+    "their flag in, s": 75.0,
+    "our flag in": 38.306451612903224,
+    "our flag in, s": 187.0,
+    "tally": {
+     "60": -0.04136929460580912,
+     "90": -0.1897446808510638,
+     "180": -0.013543689320388358
+    },
+    "their flag holds, s": 32.17391304347826,
+    "stand_s": 57.04347826086956,
+    "their boost": 66.87116564417178,
+    "own boost": 19.631901840490798
+   },
+   "steps": {
+    "within 15 s of theirs against 15 to 30 s after": {
+     "tally 90 s": [
+      -0.03860582673577495,
+      -0.17075616374052588,
+      0.09354451026897598,
+      388,
+      181
+     ],
+     "their flag holds, s fewer": [
+      -2.9521612996808813,
+      -8.991371947071826,
+      3.087049347710063,
+      180,
+      383
+     ]
+    },
+    "15 to 30 s after against 30 to 45 s after": {
+     "tally 90 s": [
+      0.13595414999682479,
+      -0.043064707363023425,
+      0.314973007356673,
+      181,
+      87
+     ],
+     "their flag holds, s fewer": [
+      -3.656072351421191,
+      -11.69368222567625,
+      4.381537522833868,
+      86,
+      180
+     ]
+    },
+    "30 to 45 s after against 45 to 90 s after": {
+     "tally 90 s": [
+      0.4321619860173006,
+      0.2681915775133102,
+      0.5961323945212911,
+      87,
+      194
+     ],
+     "their flag holds, s fewer": [
+      12.379352774701612,
+      4.644649192287312,
+      20.114056357115913,
+      189,
+      86
+     ]
+    },
+    "45 to 90 s after against later than 90 s, or never": {
+     "tally 90 s": [
+      0.005053959201579278,
+      -0.1112519438921934,
+      0.12135986229535195,
+      194,
+      235
+     ],
+     "their flag holds, s fewer": [
+      -11.693811824246609,
+      -18.92544062653372,
+      -4.462183021959497,
+      207,
+      189
+     ]
+    },
+    "within 30 s against later than 45 s, or never": {
+     "tally 90 s": [
+      0.5445593832061318,
+      0.4610526891065654,
+      0.6280660773056983,
+      569,
+      429
+     ],
+     "their flag holds, s fewer": [
+      0.6022973967023688,
+      -4.075453596562707,
+      5.280048389967445,
+      396,
+      563
+     ]
+    }
+   }
+  },
+  "They hold the stand: where their flag got in": {
+   "within 15 s of theirs": {
+    "cases": 298,
+    "their flag in": 100.0,
+    "their flag in, s": 70.0,
+    "our flag in": 93.28859060402685,
+    "our flag in, s": 66.0,
+    "tally": {
+     "60": 0.4021476510067114,
+     "90": 0.26916107382550336,
+     "180": 0.41824324324324325
+    },
+    "their flag holds, s": 49.29391891891892,
+    "stand_s": 79.62162162162163,
+    "their boost": 19.92619926199262,
+    "own boost": 12.915129151291513
+   },
+   "15 to 30 s after": {
+    "cases": 129,
+    "their flag in": 100.0,
+    "their flag in, s": 78.0,
+    "our flag in": 93.7984496124031,
+    "our flag in, s": 83.0,
+    "tally": {
+     "60": 0.28457364341085273,
+     "90": 0.3034108527131783,
+     "180": 0.466171875
+    },
+    "their flag holds, s": 49.03875968992248,
+    "stand_s": 72.53488372093024,
+    "their boost": 26.956521739130434,
+    "own boost": 13.043478260869565
+   },
+   "30 to 45 s after": {
+    "cases": 52,
+    "their flag in": 100.0,
+    "their flag in, s": 76.5,
+    "our flag in": 94.23076923076923,
+    "our flag in, s": 87.0,
+    "tally": {
+     "60": 0.0853846153846154,
+     "90": 0.21865384615384614,
+     "180": 0.3557692307692308
+    },
+    "their flag holds, s": 52.07692307692308,
+    "stand_s": 84.38461538461539,
+    "their boost": 26.0,
+    "own boost": 20.0
+   },
+   "45 to 90 s after": {
+    "cases": 139,
+    "their flag in": 100.0,
+    "their flag in, s": 72.0,
+    "our flag in": 81.29496402877699,
+    "our flag in, s": 116.0,
+    "tally": {
+     "60": -0.038057553956834536,
+     "90": -0.27741007194244605,
+     "180": 0.04591240875912409
+    },
+    "their flag holds, s": 60.07971014492754,
+    "stand_s": 82.08695652173913,
+    "their boost": 27.34375,
+    "own boost": 11.71875
+   },
+   "later than 90 s, or never": {
+    "cases": 80,
+    "their flag in": 100.0,
+    "their flag in, s": 75.0,
+    "our flag in": 57.49999999999999,
+    "our flag in, s": 175.0,
+    "tally": {
+     "60": 0.14925,
+     "90": -0.3785897435897436,
+     "180": -0.22152777777777777
+    },
+    "their flag holds, s": 92.5,
+    "stand_s": 70.73611111111111,
+    "their boost": 53.57142857142857,
+    "own boost": 7.142857142857142
+   },
+   "steps": {
+    "within 15 s of theirs against 15 to 30 s after": {
+     "tally 90 s": [
+      -0.03424977888767494,
+      -0.18083474996716106,
+      0.11233519219181118,
+      298,
+      129
+     ],
+     "their flag holds, s fewer": [
+      -0.2551592289964404,
+      -6.959453399182127,
+      6.4491349411892465,
+      129,
+      296
+     ]
+    },
+    "15 to 30 s after against 30 to 45 s after": {
+     "tally 90 s": [
+      0.08475700655933216,
+      -0.13388208357555764,
+      0.30339609669422196,
+      129,
+      52
+     ],
+     "their flag holds, s fewer": [
+      3.0381633870006013,
+      -5.726382205345274,
+      11.802708979346477,
+      52,
+      129
+     ]
+    },
+    "30 to 45 s after against 45 to 90 s after": {
+     "tally 90 s": [
+      0.4960639180962922,
+      0.29513346658484474,
+      0.6969943696077396,
+      52,
+      139
+     ],
+     "their flag holds, s fewer": [
+      8.002787068004459,
+      -0.11942485908913092,
+      16.124998995098046,
+      138,
+      52
+     ]
+    },
+    "45 to 90 s after against later than 90 s, or never": {
+     "tally 90 s": [
+      0.10117967164729758,
+      -0.06542924363996658,
+      0.26778858693456176,
+      139,
+      78
+     ],
+     "their flag holds, s fewer": [
+      32.42028985507246,
+      24.015531686650753,
+      40.82504802349417,
+      72,
+      138
+     ]
+    },
+    "within 30 s against later than 45 s, or never": {
+     "tally 90 s": [
+      0.5932869985646294,
+      0.4927971615945814,
+      0.6937768355346774,
+      427,
+      217
+     ],
+     "their flag holds, s fewer": [
+      21.9787675070028,
+      16.742407143457807,
+      27.215127870547793,
+      210,
+      425
+     ]
+    }
+   }
+  }
+ },
+ "from our cap": {
+  "within 15 s of our cap": {
+   "cases": 684,
+   "their flag in": 93.71345029239765,
+   "tally": {
+    "60": 0.3890043923865301,
+    "90": 0.5865395894428153,
+    "180": 0.44473524962178523
+   }
+  },
+  "15 to 30 s after": {
+   "cases": 168,
+   "their flag in": 96.42857142857143,
+   "tally": {
+    "60": 0.15514970059880243,
+    "90": 0.29951807228915656,
+    "180": 0.3434161490683229
+   }
+  },
+  "30 to 45 s after": {
+   "cases": 147,
+   "their flag in": 93.87755102040816,
+   "tally": {
+    "60": 0.028027210884353747,
+    "90": 0.2531972789115646,
+    "180": 0.3912676056338028
+   }
+  },
+  "45 to 90 s after": {
+   "cases": 232,
+   "their flag in": 89.22413793103449,
+   "tally": {
+    "60": -0.15142241379310342,
+    "90": -0.1388793103448276,
+    "180": 0.3407142857142857
+   }
+  },
+  "later than 90 s, or never": {
+   "cases": 299,
+   "their flag in": 68.56187290969899,
+   "tally": {
+    "60": 0.19877966101694916,
+    "90": 0.006620209059233454,
+    "180": 0.17358649789029537
+   }
+  }
+ },
+ "caps": {
+  "we hold the stand": {
+   "cases": 1241,
+   "our cap from their set-off, s per s of delay": [
+    0.7910284249217142,
+    0.7430209005387024,
+    0.8417331867353346,
+    1241
+   ]
+  },
+  "they hold the stand": {
+   "cases": 587,
+   "our cap from their set-off, s per s of delay": [
+    0.9360156499644905,
+    0.8620403301574884,
+    0.9913282520516188,
+    587
+   ]
+  },
+  "their flag: took less foretold, s": [
+   -3.0,
+   8.0,
+   21.0
+  ],
+  "foretold within 10 s": 42.38124614435533
+ },
+ "grid": {
+  "We hold the stand; from their set-off; read 15; window 60": {
+   "sent": 379,
+   "not": 2005,
+   "tally": [
+    0.3463227513227514,
+    0.27439152666915545,
+    0.4182539759763474,
+    378,
+    1953
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 62.26912928759894
+  },
+  "We hold the stand; from their set-off; read 15; window 90": {
+   "sent": 379,
+   "not": 2005,
+   "tally": [
+    0.4135623770784909,
+    0.3298774921481306,
+    0.4972472620088512,
+    376,
+    1904
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "We hold the stand; from their set-off; read 15; window 180": {
+   "sent": 379,
+   "not": 2005,
+   "tally": [
+    0.12519201272420905,
+    0.03362065544425061,
+    0.21676337000416748,
+    366,
+    1735
+   ],
+   "their flag holds, s fewer": [
+    13.983656690229104,
+    10.097732479060685,
+    17.869580901397523,
+    1744,
+    366
+   ],
+   "could be in %": 100.0
+  },
+  "We hold the stand; from their set-off; read 30; window 60": {
+   "sent": 249,
+   "not": 1432,
+   "tally": [
+    0.10646420830547176,
+    0.018059800050476846,
+    0.19486861656046667,
+    248,
+    1399
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 19.67871485943775
+  },
+  "We hold the stand; from their set-off; read 30; window 90": {
+   "sent": 249,
+   "not": 1432,
+   "tally": [
+    0.3473572625531153,
+    0.2513089598336702,
+    0.44340556527256036,
+    245,
+    1364
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 97.99196787148594
+  },
+  "We hold the stand; from their set-off; read 30; window 180": {
+   "sent": 249,
+   "not": 1432,
+   "tally": [
+    0.10676053429518384,
+    0.0034470233984744553,
+    0.2100740451918932,
+    233,
+    1247
+   ],
+   "their flag holds, s fewer": [
+    16.55557596476011,
+    11.909437508269143,
+    21.201714421251076,
+    1251,
+    235
+   ],
+   "could be in %": 100.0
+  },
+  "We hold the stand; from their set-off; read 45; window 60": {
+   "sent": 166,
+   "not": 853,
+   "tally": [
+    0.01833414417766055,
+    -0.08801830127467147,
+    0.12468658962999257,
+    166,
+    842
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 0.0
+  },
+  "We hold the stand; from their set-off; read 45; window 90": {
+   "sent": 166,
+   "not": 853,
+   "tally": [
+    0.2883920127655215,
+    0.17674251577888409,
+    0.4000415097521589,
+    166,
+    823
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 65.06024096385542
+  },
+  "We hold the stand; from their set-off; read 45; window 180": {
+   "sent": 166,
+   "not": 853,
+   "tally": [
+    0.11466715399610128,
+    -0.013662678210142526,
+    0.24299698620234508,
+    162,
+    760
+   ],
+   "their flag holds, s fewer": [
+    14.66492146596859,
+    9.509011496902339,
+    19.82083143503484,
+    764,
+    162
+   ],
+   "could be in %": 100.0
+  },
+  "We hold the stand; from the read; read 15; window 60": {
+   "sent": 379,
+   "not": 2005,
+   "tally": [
+    0.42707430643919214,
+    0.3524012985436067,
+    0.5017473143347776,
+    377,
+    1922
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 97.62532981530343
+  },
+  "We hold the stand; from the read; read 15; window 90": {
+   "sent": 379,
+   "not": 2005,
+   "tally": [
+    0.3693532421405465,
+    0.28620935551354787,
+    0.4524971287675451,
+    373,
+    1878
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "We hold the stand; from the read; read 15; window 180": {
+   "sent": 379,
+   "not": 2005,
+   "tally": [
+    0.14772782950127578,
+    0.05423831321429956,
+    0.241217345788252,
+    363,
+    1707
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "We hold the stand; from the read; read 30; window 60": {
+   "sent": 249,
+   "not": 1432,
+   "tally": [
+    0.48921449518223714,
+    0.39070334186507455,
+    0.5877256484993998,
+    245,
+    1364
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 97.99196787148594
+  },
+  "We hold the stand; from the read; read 30; window 90": {
+   "sent": 249,
+   "not": 1432,
+   "tally": [
+    0.5305709355355602,
+    0.4223828996130293,
+    0.6387589714580911,
+    244,
+    1330
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "We hold the stand; from the read; read 30; window 180": {
+   "sent": 249,
+   "not": 1432,
+   "tally": [
+    0.21865537896099801,
+    0.10066660903452279,
+    0.33664414888747324,
+    227,
+    1201
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "We hold the stand; from the read; read 45; window 60": {
+   "sent": 166,
+   "not": 853,
+   "tally": [
+    0.43680412447335354,
+    0.31011604123613457,
+    0.5634922077105725,
+    166,
+    815
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 96.98795180722891
+  },
+  "We hold the stand; from the read; read 45; window 90": {
+   "sent": 166,
+   "not": 853,
+   "tally": [
+    0.35446628787878787,
+    0.21593012777711493,
+    0.4930024479804608,
+    165,
+    800
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "We hold the stand; from the read; read 45; window 180": {
+   "sent": 166,
+   "not": 853,
+   "tally": [
+    0.1724416873449131,
+    0.022338404794892686,
+    0.32254496989493353,
+    155,
+    715
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "They hold the stand; from their set-off; read 15; window 60": {
+   "sent": 385,
+   "not": 691,
+   "tally": [
+    0.3672218172983479,
+    0.2907399483658698,
+    0.443703686230826,
+    384,
+    686
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 64.93506493506493
+  },
+  "They hold the stand; from their set-off; read 15; window 90": {
+   "sent": 385,
+   "not": 691,
+   "tally": [
+    0.3301799353249153,
+    0.2416672455288817,
+    0.4186926251209489,
+    382,
+    680
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "They hold the stand; from their set-off; read 15; window 180": {
+   "sent": 385,
+   "not": 691,
+   "tally": [
+    0.22480795159327832,
+    0.12755875420828222,
+    0.3220571489782744,
+    376,
+    647
+   ],
+   "their flag holds, s fewer": [
+    -1.703342175066311,
+    -6.111632338092455,
+    2.704947987959833,
+    650,
+    377
+   ],
+   "could be in %": 100.0
+  },
+  "They hold the stand; from their set-off; read 30; window 60": {
+   "sent": 164,
+   "not": 468,
+   "tally": [
+    0.3261661258243484,
+    0.2127601648200182,
+    0.4395720868286786,
+    164,
+    466
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 27.439024390243905
+  },
+  "They hold the stand; from their set-off; read 30; window 90": {
+   "sent": 164,
+   "not": 468,
+   "tally": [
+    0.49983519390508435,
+    0.37201849064769377,
+    0.6276518971624749,
+    164,
+    461
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 98.17073170731707
+  },
+  "They hold the stand; from their set-off; read 30; window 180": {
+   "sent": 164,
+   "not": 468,
+   "tally": [
+    0.34993290391841114,
+    0.19790759089260054,
+    0.5019582169442217,
+    162,
+    437
+   ],
+   "their flag holds, s fewer": [
+    1.9736112278342688,
+    -4.228920723815555,
+    8.176143179484093,
+    438,
+    163
+   ],
+   "could be in %": 100.0
+  },
+  "They hold the stand; from their set-off; read 45; window 60": {
+   "sent": 70,
+   "not": 319,
+   "tally": [
+    0.09825606469002697,
+    -0.054609587250698546,
+    0.2511217166307525,
+    70,
+    318
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 0.0
+  },
+  "They hold the stand; from their set-off; read 45; window 90": {
+   "sent": 70,
+   "not": 319,
+   "tally": [
+    0.4883333333333333,
+    0.318543432753419,
+    0.6581232339132476,
+    70,
+    315
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 57.14285714285714
+  },
+  "They hold the stand; from their set-off; read 45; window 180": {
+   "sent": 70,
+   "not": 319,
+   "tally": [
+    0.3404773795534666,
+    0.12128489871393952,
+    0.5596698603929936,
+    69,
+    296
+   ],
+   "their flag holds, s fewer": [
+    6.2387644561557565,
+    -2.020957673619895,
+    14.498486585931408,
+    297,
+    69
+   ],
+   "could be in %": 100.0
+  },
+  "They hold the stand; from the read; read 15; window 60": {
+   "sent": 385,
+   "not": 691,
+   "tally": [
+    0.47650829096239294,
+    0.3846605329969616,
+    0.5683560489278243,
+    383,
+    684
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 97.92207792207792
+  },
+  "They hold the stand; from the read; read 15; window 90": {
+   "sent": 385,
+   "not": 691,
+   "tally": [
+    0.3947781860600758,
+    0.2926905423560874,
+    0.49686582976406424,
+    381,
+    675
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "They hold the stand; from the read; read 15; window 180": {
+   "sent": 385,
+   "not": 691,
+   "tally": [
+    0.2806007971346922,
+    0.16683886436288164,
+    0.3943627299065028,
+    373,
+    637
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "They hold the stand; from the read; read 30; window 60": {
+   "sent": 164,
+   "not": 468,
+   "tally": [
+    0.5742038781016877,
+    0.4433466272646057,
+    0.7050611289387697,
+    164,
+    461
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 98.17073170731707
+  },
+  "They hold the stand; from the read; read 30; window 90": {
+   "sent": 164,
+   "not": 468,
+   "tally": [
+    0.5741354287721954,
+    0.4412046486495046,
+    0.7070662088948861,
+    163,
+    454
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "They hold the stand; from the read; read 30; window 180": {
+   "sent": 164,
+   "not": 468,
+   "tally": [
+    0.48752111613876314,
+    0.3092525661894924,
+    0.6657896660880339,
+    156,
+    425
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "They hold the stand; from the read; read 45; window 60": {
+   "sent": 70,
+   "not": 319,
+   "tally": [
+    0.6018287545787546,
+    0.3915767815754984,
+    0.8120807275820108,
+    70,
+    312
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 97.14285714285714
+  },
+  "They hold the stand; from the read; read 45; window 90": {
+   "sent": 70,
+   "not": 319,
+   "tally": [
+    0.34095424836601307,
+    0.13916104434704196,
+    0.5427474523849842,
+    70,
+    306
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  },
+  "They hold the stand; from the read; read 45; window 180": {
+   "sent": 70,
+   "not": 319,
+   "tally": [
+    0.5150887936313533,
+    0.26881178024357866,
+    0.7613658070191279,
+    69,
+    284
+   ],
+   "their flag holds, s fewer": null,
+   "could be in %": 100.0
+  }
+ },
+ "tally": {
+  "a flag or more behind": {
+   "cases": 204,
+   "own next": 8.333333333333332,
+   "theirs next": 50.0,
+   "none": 41.66666666666667
+  },
+  "about half a flag behind": {
+   "cases": 913,
+   "own next": 14.129244249726177,
+   "theirs next": 34.392113910186204,
+   "none": 51.478641840087626
+  },
+  "level": {
+   "cases": 1232,
+   "own next": 21.67207792207792,
+   "theirs next": 24.91883116883117,
+   "none": 53.40909090909091
+  },
+  "about half a flag ahead": {
+   "cases": 885,
+   "own next": 41.35593220338983,
+   "theirs next": 18.192090395480225,
+   "none": 40.451977401129945
+  },
+  "a flag or more ahead": {
+   "cases": 828,
+   "own next": 49.63768115942029,
+   "theirs next": 14.009661835748794,
+   "none": 36.35265700483092
+  },
+  "boosts per flag of lead": [
+   0.476193911782854,
+   0.43136517396106266,
+   0.5276921630518089,
+   4062
+  ]
+ }
+}

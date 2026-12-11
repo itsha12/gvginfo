@@ -1,0 +1,4840 @@
+{
+ "prices": {
+  "footman_check": [
+   5.518586792266168,
+   -1.8569782136111797
+  ],
+  "rows": 197763,
+  "beta": [
+   0.3719414712997549,
+   0.31076846387934626,
+   0.1995817996717184,
+   0.42522460022657776,
+   0.22045249179962426,
+   -0.017725819633065392,
+   0.15162779376181182
+  ],
+  "spread": [
+   0.01330248677072653,
+   0.029510179992088784,
+   0.009452247503394422,
+   0.050853739914523216,
+   0.014351005195304373,
+   0.02671806524492327,
+   0.02313442292679903
+  ],
+  "logloss": 0.3808,
+  "logloss_strength_only": 0.4938,
+  "accuracy": 0.829,
+  "calibration": [
+   [
+    0.0,
+    44706,
+    0.035,
+    0.035
+   ],
+   [
+    0.1,
+    19968,
+    0.147,
+    0.159
+   ],
+   [
+    0.2,
+    13822,
+    0.249,
+    0.255
+   ],
+   [
+    0.3,
+    11930,
+    0.349,
+    0.338
+   ],
+   [
+    0.4,
+    11052,
+    0.45,
+    0.444
+   ],
+   [
+    0.5,
+    11072,
+    0.55,
+    0.552
+   ],
+   [
+    0.6,
+    11716,
+    0.65,
+    0.668
+   ],
+   [
+    0.7,
+    13301,
+    0.752,
+    0.749
+   ],
+   [
+    0.8,
+    19282,
+    0.853,
+    0.843
+   ],
+   [
+    0.9,
+    40914,
+    0.965,
+    0.964
+   ]
+  ]
+ },
+ "K": 120,
+ "k_error": {
+  "30": 276.4811402507083,
+  "45": 274.13309862005684,
+  "60": 271.7293081753585,
+  "90": 269.8578096758346,
+  "120": 269.2923674880031
+ },
+ "scenarios": {
+  "Their boost is 30 s away": {
+   "cases": 2509,
+   "calls": {
+    "run a flag": 1441,
+    "send no flag": 1068
+   },
+   "verdicts": {
+    "right": 674,
+    "no clear difference": 1365,
+    "an unusual spot: no like cases round it": 182,
+    "wrong": 288
+   },
+   "clear_advice": {
+    "run a flag": 786,
+    "send no flag": 176
+   }
+  },
+  "Their double run; they hold the stand; 15 s after their runner set off": {
+   "cases": 100,
+   "calls": {
+    "a runner sent by now": 41,
+    "no runner yet": 48,
+    "a double run started by now": 11
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.350849358974359,
+      0.09123487037167943,
+      0.6104638475770385,
+      52,
+      48
+     ],
+     "win points": [
+      -2.73147435897436,
+      -5.703385703579102,
+      0.24043698563038163,
+      52,
+      48
+     ]
+    },
+    "90": {
+     "flags": [
+      0.45855769230769217,
+      0.15723753119845574,
+      0.7598778534169286,
+      52,
+      48
+     ],
+     "win points": [
+      0.19169871794871812,
+      -3.7413543960492204,
+      4.124751831946656,
+      52,
+      48
+     ]
+    },
+    "180": {
+     "flags": [
+      0.25230769230769223,
+      -0.10541360075917233,
+      0.6100289853745569,
+      52,
+      48
+     ],
+     "win points": [
+      0.044150641025641646,
+      -5.683970575151742,
+      5.772271857203025,
+      52,
+      48
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     -6.479583333333338,
+     -17.591080213903737,
+     4.631922902494338,
+     48,
+     52
+    ],
+    "the 60 s before, plain": [
+     0.40054054054054045,
+     -2.856476964769651,
+     3.979031914893614,
+     48,
+     52
+    ],
+    "the 60 s before, same position": [
+     -1.8151376670559491,
+     -6.824325703522956,
+     2.6131973790442653,
+     48,
+     52
+    ],
+    "180 s on, plain": [
+     -0.044150641025641646,
+     -6.173980657640232,
+     5.178489326765188,
+     48,
+     52
+    ],
+    "180 s on, same position": [
+     -1.025512187333264,
+     -9.644552776670043,
+     8.379138304318865,
+     48,
+     52
+    ]
+   },
+   "verdicts": {
+    "an unusual spot: no like cases round it": 26,
+    "no clear difference": 65,
+    "too few cases of this call": 9
+   },
+   "clear_advice": {}
+  },
+  "Their double run; they hold the stand; 30 s after their runner set off, nobody sent by 15 s": {
+   "cases": 44,
+   "calls": {
+    "no runner yet": 34,
+    "a runner sent by now": 10
+   },
+   "a runner less none": {
+    "60": {
+     "flags": null,
+     "win points": null
+    },
+    "90": {
+     "flags": null,
+     "win points": null
+    },
+    "180": {
+     "flags": null,
+     "win points": null
+    }
+   },
+   "level check": {},
+   "verdicts": {
+    "too few cases": 44
+   },
+   "clear_advice": {}
+  },
+  "Their double run; we hold the stand; 15 s after their runner set off": {
+   "cases": 307,
+   "calls": {
+    "no runner yet": 199,
+    "a double run started by now": 18,
+    "a runner sent by now": 90
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.5779504001488928,
+      0.43482580705520857,
+      0.721074993242577,
+      108,
+      199
+     ],
+     "win points": [
+      -1.4265815187046358,
+      -3.0637518029579507,
+      0.2105887655486791,
+      108,
+      199
+     ]
+    },
+    "90": {
+     "flags": [
+      0.3542171717171716,
+      0.17560058794467312,
+      0.53283375548967,
+      108,
+      198
+     ],
+     "win points": [
+      -1.4392522799181093,
+      -3.4099519719956763,
+      0.5314474121594579,
+      108,
+      199
+     ]
+    },
+    "180": {
+     "flags": [
+      0.064257379206618,
+      -0.13153572125588991,
+      0.2600504796691259,
+      108,
+      197
+     ],
+     "win points": [
+      -1.3692411129722684,
+      -4.279475761152808,
+      1.5409935352082715,
+      108,
+      199
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     -7.059629629629626,
+     -13.563448220064707,
+     -1.239045331894232,
+     199,
+     108
+    ],
+    "the 60 s before, plain": [
+     -0.4903441474529006,
+     -2.5232627353266883,
+     1.6862539682539683,
+     199,
+     108
+    ],
+    "the 60 s before, same position": [
+     -1.6191498244660925,
+     -3.784775772653248,
+     0.431756120296927,
+     199,
+     108
+    ],
+    "180 s on, plain": [
+     1.3692411129722684,
+     -1.6071973443223437,
+     4.697841687777733,
+     199,
+     108
+    ],
+    "180 s on, same position": [
+     1.9474077164982575,
+     -0.9851852255738167,
+     5.538773300730418,
+     199,
+     108
+    ]
+   },
+   "verdicts": {
+    "wrong": 82,
+    "too few cases of this call": 15,
+    "right": 74,
+    "an unusual spot: no like cases round it": 64,
+    "no clear difference": 72
+   },
+   "clear_advice": {
+    "a runner sent by now": 66,
+    "no runner yet": 98
+   }
+  },
+  "Their double run; we hold the stand; 30 s after their runner set off, nobody sent by 15 s": {
+   "cases": 190,
+   "calls": {
+    "no runner yet": 131,
+    "a runner sent by now": 57,
+    "a double run started by now": 2
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.3317984215293053,
+      0.15485658157178414,
+      0.5087402614868264,
+      59,
+      131
+     ],
+     "win points": [
+      -2.071869582093413,
+      -4.521566219598552,
+      0.3778270554117258,
+      59,
+      131
+     ]
+    },
+    "90": {
+     "flags": [
+      0.3424706649282919,
+      0.12620230033267946,
+      0.5587390295239044,
+      59,
+      130
+     ],
+     "win points": [
+      -2.288545736835296,
+      -4.777366179586798,
+      0.20027470591620578,
+      59,
+      131
+     ]
+    },
+    "180": {
+     "flags": [
+      -0.08264222835369872,
+      -0.31869097186652906,
+      0.1534065151591316,
+      59,
+      129
+     ],
+     "win points": [
+      -1.1727662052011898,
+      -4.517951152986674,
+      2.172418742584294,
+      59,
+      131
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     -6.078957174278692,
+     -13.460304634051894,
+     1.946067516208359,
+     131,
+     59
+    ],
+    "the 60 s before, plain": [
+     -0.7013121783876498,
+     -3.8789772727272727,
+     2.231495726495726,
+     131,
+     59
+    ],
+    "the 60 s before, same position": [
+     -0.8450291375556078,
+     -3.47186117431983,
+     1.782145540812269,
+     131,
+     59
+    ],
+    "180 s on, plain": [
+     1.1727662052011898,
+     -2.0166918284208024,
+     4.578439504534395,
+     131,
+     59
+    ],
+    "180 s on, same position": [
+     0.9866269079813504,
+     -2.1217844962514794,
+     3.9525774877507365,
+     131,
+     59
+    ]
+   },
+   "verdicts": {
+    "right": 41,
+    "no clear difference": 76,
+    "an unusual spot: no like cases round it": 41,
+    "too few cases of this call": 2,
+    "wrong": 30
+   },
+   "clear_advice": {
+    "no runner yet": 49,
+    "a runner sent by now": 23
+   }
+  },
+  "Their single run; they hold the stand; 15 s after their runner set off": {
+   "cases": 969,
+   "calls": {
+    "no runner yet": 638,
+    "a runner sent by now": 290,
+    "a double run started by now": 41
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.3919269999715879,
+      0.3126094792161305,
+      0.4712445207270453,
+      331,
+      638
+     ],
+     "win points": [
+      0.5577840021214326,
+      -0.5668440845460274,
+      1.6824120887888927,
+      331,
+      638
+     ]
+    },
+    "90": {
+     "flags": [
+      0.3236541274817137,
+      0.23041743440879262,
+      0.4168908205546348,
+      330,
+      638
+     ],
+     "win points": [
+      0.8410570703387659,
+      -0.4486580196592298,
+      2.1307721603367615,
+      331,
+      638
+     ]
+    },
+    "180": {
+     "flags": [
+      0.23730726153606416,
+      0.13751620889120514,
+      0.3370983141809232,
+      327,
+      628
+     ],
+     "win points": [
+      1.518626324711854,
+      -0.2144403116534932,
+      3.251692961077201,
+      331,
+      638
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     -4.4329851120855395,
+     -8.810838059283533,
+     -0.22589016261849082,
+     638,
+     331
+    ],
+    "the 60 s before, plain": [
+     -1.2603211082961359,
+     -2.4977334026694407,
+     -0.24079073100812276,
+     638,
+     331
+    ],
+    "the 60 s before, same position": [
+     -0.9570574830620759,
+     -2.009299721666666,
+     0.025281909087290652,
+     638,
+     331
+    ],
+    "180 s on, plain": [
+     -1.518626324711854,
+     -3.1356418829574215,
+     0.06975536268381567,
+     638,
+     331
+    ],
+    "180 s on, same position": [
+     -2.0130881686918345,
+     -3.5461715319249936,
+     -0.3900315750669396,
+     638,
+     331
+    ]
+   },
+   "verdicts": {
+    "no clear difference": 395,
+    "an unusual spot: no like cases round it": 195,
+    "wrong": 342,
+    "right": 37
+   },
+   "clear_advice": {
+    "a double run started by now": 123,
+    "a runner sent by now": 74,
+    "no runner yet": 3
+   }
+  },
+  "Their single run; they hold the stand; 30 s after their runner set off, nobody sent by 15 s": {
+   "cases": 585,
+   "calls": {
+    "no runner yet": 432,
+    "a runner sent by now": 150,
+    "a double run started by now": 3
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.31065767973856206,
+      0.1936153161114153,
+      0.4277000433657088,
+      153,
+      432
+     ],
+     "win points": [
+      -1.0122494553376908,
+      -2.517626959356276,
+      0.4931280486808942,
+      153,
+      432
+     ]
+    },
+    "90": {
+     "flags": [
+      0.5140604575163399,
+      0.38107557386045465,
+      0.6470453411722251,
+      153,
+      432
+     ],
+     "win points": [
+      0.42794117647058827,
+      -1.4252959684381756,
+      2.281178321379352,
+      153,
+      432
+     ]
+    },
+    "180": {
+     "flags": [
+      0.3635189542483661,
+      0.21031104948334836,
+      0.5167268590133839,
+      153,
+      425
+     ],
+     "win points": [
+      1.090186546840958,
+      -0.9976907003369231,
+      3.178063794018839,
+      153,
+      432
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     -3.140882352941169,
+     -8.197329094490463,
+     2.1816282065643477,
+     432,
+     153
+    ],
+    "the 60 s before, plain": [
+     0.5637090351220784,
+     -0.7948926645091687,
+     2.2012446892210864,
+     432,
+     153
+    ],
+    "the 60 s before, same position": [
+     0.8326791623722833,
+     -0.43521915407816797,
+     2.3592260126936164,
+     432,
+     153
+    ],
+    "180 s on, plain": [
+     -1.090186546840958,
+     -3.273731362504649,
+     0.8260138426439768,
+     432,
+     153
+    ],
+    "180 s on, same position": [
+     -1.7899087398024045,
+     -3.9707583642594946,
+     0.4693250268662546,
+     432,
+     153
+    ]
+   },
+   "verdicts": {
+    "right": 105,
+    "no clear difference": 216,
+    "wrong": 187,
+    "an unusual spot: no like cases round it": 74,
+    "too few cases of this call": 3
+   },
+   "clear_advice": {
+    "no runner yet": 76,
+    "a runner sent by now": 218
+   }
+  },
+  "Their single run; we hold the stand; 15 s after their runner set off": {
+   "cases": 2049,
+   "calls": {
+    "no runner yet": 1781,
+    "a runner sent by now": 260,
+    "a double run started by now": 8
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.3498553122265735,
+      0.2658138041748688,
+      0.43389682027827825,
+      268,
+      1757
+     ],
+     "win points": [
+      0.9460050533408196,
+      -0.054986880292229645,
+      1.9469969869738688,
+      268,
+      1781
+     ]
+    },
+    "90": {
+     "flags": [
+      0.47287074803755585,
+      0.37787765888168223,
+      0.5678638371934295,
+      267,
+      1752
+     ],
+     "win points": [
+      0.71223710895271,
+      -0.5659855228357848,
+      1.9904597407412048,
+      268,
+      1781
+     ]
+    },
+    "180": {
+     "flags": [
+      0.17801791063023426,
+      0.07438655706248888,
+      0.28164926419797964,
+      266,
+      1722
+     ],
+     "win points": [
+      2.0854727764881376,
+      0.29461635699152033,
+      3.876329195984755,
+      268,
+      1781
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     1.576942519295713,
+     -2.694146160901468,
+     5.985762143038343,
+     1781,
+     268
+    ],
+    "the 60 s before, plain": [
+     -0.2331026627916109,
+     -1.3135865790341912,
+     0.8551429864253393,
+     1781,
+     268
+    ],
+    "the 60 s before, same position": [
+     0.09818076897329853,
+     -0.9896025878437187,
+     1.1455941896447688,
+     1781,
+     268
+    ],
+    "180 s on, plain": [
+     -2.0854727764881376,
+     -3.9348312400555208,
+     -0.25713317554546766,
+     1781,
+     268
+    ],
+    "180 s on, same position": [
+     -1.8242856973975743,
+     -3.683059436059813,
+     -0.011557661752759976,
+     1781,
+     268
+    ]
+   },
+   "verdicts": {
+    "wrong": 633,
+    "an unusual spot: no like cases round it": 357,
+    "right": 323,
+    "no clear difference": 730,
+    "too few cases of this call": 6
+   },
+   "clear_advice": {
+    "a runner sent by now": 694,
+    "no runner yet": 266
+   }
+  },
+  "Their single run; we hold the stand; 30 s after their runner set off, nobody sent by 15 s": {
+   "cases": 1471,
+   "calls": {
+    "no runner yet": 1284,
+    "a runner sent by now": 187
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.1190001223995375,
+      0.016487618689745104,
+      0.2215126261093299,
+      187,
+      1267
+     ],
+     "win points": [
+      -0.2263983290852448,
+      -1.560564129720082,
+      1.1077674715495927,
+      187,
+      1284
+     ]
+    },
+    "90": {
+     "flags": [
+      0.3751373282339403,
+      0.27146871804654804,
+      0.47880593842133257,
+      187,
+      1264
+     ],
+     "win points": [
+      -0.3991492161860498,
+      -1.8198126618255617,
+      1.0215142294534623,
+      187,
+      1284
+     ]
+    },
+    "180": {
+     "flags": [
+      0.22376240549230914,
+      0.10835810003480659,
+      0.33916671094981166,
+      185,
+      1244
+     ],
+     "win points": [
+      0.3612743432122217,
+      -1.5533519560598945,
+      2.2759006424843378,
+      187,
+      1284
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     -1.3237847551934863,
+     -6.18679438108834,
+     3.118563223331016,
+     1284,
+     187
+    ],
+    "the 60 s before, plain": [
+     -1.0023572509631264,
+     -2.253692860811505,
+     0.09045806787336652,
+     1284,
+     187
+    ],
+    "the 60 s before, same position": [
+     -1.040100316483833,
+     -2.15777634614747,
+     0.023643823076422876,
+     1284,
+     187
+    ],
+    "180 s on, plain": [
+     -0.3612743432122217,
+     -2.3492954871015024,
+     1.5744610613311605,
+     1284,
+     187
+    ],
+    "180 s on, same position": [
+     -0.29355345363563595,
+     -2.310180813869702,
+     1.5983062379063702,
+     1284,
+     187
+    ]
+   },
+   "verdicts": {
+    "no clear difference": 850,
+    "wrong": 212,
+    "right": 233,
+    "an unusual spot: no like cases round it": 176
+   },
+   "clear_advice": {
+    "a runner sent by now": 203,
+    "no runner yet": 242
+   }
+  },
+  "Our flag just in, their double run still on its way; 15 s after our cap": {
+   "cases": 422,
+   "calls": {
+    "a double run started by now": 143,
+    "a runner sent by now": 99,
+    "no runner yet": 180
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.16728191000918277,
+      0.0451137970316879,
+      0.28945002298667766,
+      242,
+      180
+     ],
+     "win points": [
+      0.8599678604224058,
+      -0.6073429608123141,
+      2.3272786816571256,
+      242,
+      180
+     ]
+    },
+    "90": {
+     "flags": [
+      0.4275573921028466,
+      0.2989197276322191,
+      0.5561950565734741,
+      242,
+      180
+     ],
+     "win points": [
+      2.0558686868686875,
+      0.3671120711968563,
+      3.744625302540519,
+      242,
+      180
+     ]
+    },
+    "180": {
+     "flags": [
+      -0.0029641391780060866,
+      -0.148816583182506,
+      0.14288830482649384,
+      241,
+      179
+     ],
+     "win points": [
+      3.119767676767676,
+      0.45798613863872717,
+      5.781549214896625,
+      242,
+      180
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     3.637202020202025,
+     -1.1801634699215242,
+     7.990635888317357,
+     180,
+     242
+    ],
+    "the 60 s before, plain": [
+     0.13693822991416904,
+     -1.3506799640891538,
+     1.5167843459222765,
+     180,
+     242
+    ],
+    "the 60 s before, same position": [
+     -1.2924078053357537,
+     -2.586075653230921,
+     0.029874564797581993,
+     180,
+     242
+    ],
+    "180 s on, plain": [
+     -3.119767676767676,
+     -5.641035571894578,
+     -0.013267195767194373,
+     180,
+     242
+    ],
+    "180 s on, same position": [
+     -2.6980662722452626,
+     -5.622878882498812,
+     0.792072479442184,
+     180,
+     242
+    ]
+   },
+   "verdicts": {
+    "no clear difference": 96,
+    "wrong": 168,
+    "right": 86,
+    "an unusual spot: no like cases round it": 72
+   },
+   "clear_advice": {
+    "a double run started by now": 167,
+    "a runner sent by now": 46,
+    "no runner yet": 11
+   }
+  },
+  "Our flag just in, their double run still on its way; 30 s after our cap, nobody sent by 15 s": {
+   "cases": 112,
+   "calls": {
+    "no runner yet": 86,
+    "a runner sent by now": 23,
+    "a double run started by now": 3
+   },
+   "a runner less none": {
+    "60": {
+     "flags": null,
+     "win points": null
+    },
+    "90": {
+     "flags": null,
+     "win points": null
+    },
+    "180": {
+     "flags": null,
+     "win points": null
+    }
+   },
+   "level check": {},
+   "verdicts": {
+    "too few cases": 112
+   },
+   "clear_advice": {}
+  },
+  "Our flag just in, their single run still on its way; 15 s after our cap": {
+   "cases": 947,
+   "calls": {
+    "no runner yet": 573,
+    "a runner sent by now": 218,
+    "a double run started by now": 156
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.37574073987125733,
+      0.2932924277147878,
+      0.45818905202772686,
+      373,
+      571
+     ],
+     "win points": [
+      1.3140330468217751,
+      0.20093716815126372,
+      2.4271289254922865,
+      374,
+      573
+     ]
+    },
+    "90": {
+     "flags": [
+      0.5706838104449651,
+      0.48268894053999084,
+      0.6586786803499394,
+      373,
+      571
+     ],
+     "win points": [
+      1.5035330981512072,
+      0.22582083361411476,
+      2.7812453626882996,
+      374,
+      573
+     ]
+    },
+    "180": {
+     "flags": [
+      0.18821394696089816,
+      0.08626188896865686,
+      0.2901660049531395,
+      369,
+      560
+     ],
+     "win points": [
+      0.6296273483215269,
+      -1.1248159711457273,
+      2.384070667788781,
+      374,
+      573
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     -1.6727090741103652,
+     -5.1758306266473895,
+     2.1201879475784793,
+     573,
+     374
+    ],
+    "the 60 s before, plain": [
+     -0.5275525656822608,
+     -1.5108530452598248,
+     0.5222811505584324,
+     573,
+     374
+    ],
+    "the 60 s before, same position": [
+     -1.1595697850082416,
+     -2.299349277953148,
+     -0.07310084075246226,
+     573,
+     374
+    ],
+    "180 s on, plain": [
+     -0.6296273483215269,
+     -2.3989742960984364,
+     1.0652814811665676,
+     573,
+     374
+    ],
+    "180 s on, same position": [
+     -0.07771943126680944,
+     -2.000509118665981,
+     1.913788413911571,
+     573,
+     374
+    ]
+   },
+   "verdicts": {
+    "right": 150,
+    "wrong": 317,
+    "no clear difference": 333,
+    "an unusual spot: no like cases round it": 147
+   },
+   "clear_advice": {
+    "no runner yet": 101,
+    "a runner sent by now": 123,
+    "a double run started by now": 162
+   }
+  },
+  "Our flag just in, their single run still on its way; 30 s after our cap, nobody sent by 15 s": {
+   "cases": 389,
+   "calls": {
+    "no runner yet": 326,
+    "a runner sent by now": 60,
+    "a double run started by now": 3
+   },
+   "a runner less none": {
+    "60": {
+     "flags": [
+      0.15049875930521092,
+      -0.018708442687239007,
+      0.3197059612976608,
+      62,
+      325
+     ],
+     "win points": [
+      -0.4737223682929202,
+      -2.8440311353792573,
+      1.896586398793417,
+      63,
+      326
+     ]
+    },
+    "90": {
+     "flags": [
+      0.32148535980148885,
+      0.13700962333007613,
+      0.5059610962729015,
+      62,
+      325
+     ],
+     "win points": [
+      0.2674393806602402,
+      -2.413301235504076,
+      2.9481799968245563,
+      63,
+      326
+     ]
+    },
+    "180": {
+     "flags": [
+      0.31530635245901645,
+      0.10686694274473549,
+      0.5237457621732974,
+      61,
+      320
+     ],
+     "win points": [
+      1.593063102541631,
+      -2.1473627889822797,
+      5.333488994065542,
+      63,
+      326
+     ]
+    }
+   },
+   "level check": {
+    "chance of winning at the start, plain": [
+     1.1737919953257432,
+     -5.860222537878791,
+     9.42962358220116,
+     326,
+     63
+    ],
+    "the 60 s before, plain": [
+     -1.030284945958525,
+     -3.72695966350302,
+     0.9817049180327867,
+     326,
+     63
+    ],
+    "the 60 s before, same position": [
+     -0.42455400173230784,
+     -2.735552036631622,
+     1.31359491118536,
+     326,
+     63
+    ],
+    "180 s on, plain": [
+     -1.593063102541631,
+     -5.78223314309871,
+     2.4356332912988643,
+     326,
+     63
+    ],
+    "180 s on, same position": [
+     -2.428534109815711,
+     -6.503244511392059,
+     1.4239487397752886,
+     326,
+     63
+    ]
+   },
+   "verdicts": {
+    "an unusual spot: no like cases round it": 67,
+    "wrong": 79,
+    "no clear difference": 205,
+    "right": 35,
+    "too few cases of this call": 3
+   },
+   "clear_advice": {
+    "a runner sent by now": 98,
+    "no runner yet": 16
+   }
+  },
+  "Their double run; our flag already in hand": {
+   "cases": 103,
+   "calls": {
+    "capped before theirs got in": 54,
+    "hold, not in position to overcap": 29,
+    "overcap at once": 19,
+    "put down before theirs got in": 1
+   },
+   "verdicts": {
+    "too few cases": 103
+   },
+   "clear_advice": {}
+  },
+  "Their single run; our flag already in hand": {
+   "cases": 178,
+   "calls": {
+    "put down before theirs got in": 10,
+    "overcap at once": 55,
+    "capped before theirs got in": 83,
+    "hold, not in position to overcap": 27,
+    "in position, hold": 3
+   },
+   "verdicts": {
+    "an unusual spot: no like cases round it": 43,
+    "no clear difference": 50,
+    "too few cases of this call": 31,
+    "wrong": 19,
+    "right": 35
+   },
+   "clear_advice": {
+    "overcap at once": 59,
+    "capped before theirs got in": 18
+   }
+  }
+ },
+ "skipped": {
+  "Shadow of Haste run (R-456)": 2062,
+  "the opening: a different decision (R-541)": 1469,
+  "a flag in hand and their flag never got in: nothing to answer": 55,
+  "flag lead not read": 68,
+  "no winner recorded": 23
+ },
+ "notes": {
+  "no strength gap": 2,
+  "halls with no measured flag run": [
+   "Isle of the Dead"
+  ],
+  "no winner": 2
+ },
+ "advice_test": {
+  "their boost 30 s away, every case, 90 s on": {
+   "tally": {
+    "cases": 2509,
+    "clear advice": 1047,
+    "no clear advice": 1462
+   },
+   "rows": 1047,
+   "matched": 723,
+   "advice": {
+    "run a flag": 882,
+    "send no flag": 165
+   },
+   "v": {
+    "effect": 3.0216591921386584,
+    "range": [
+     1.038222561390356,
+     4.907902877014821
+    ],
+    "matched_mean": 0.23106500691562906,
+    "unmatched_mean": -2.0304012345679014,
+    "verdict": "better"
+   },
+   "end": {
+    "effect": 6.183536950144408,
+    "range": [
+     1.8269039843866333,
+     10.536313583607667
+    ],
+    "matched_mean": -0.4414384508990318,
+    "unmatched_mean": -3.5120679012345675,
+    "verdict": "better"
+   },
+   "matches": 526
+  },
+  "their boost 30 s away, without the flag only held at home, 90 s on": {
+   "tally": {
+    "cases": 2184,
+    "clear advice": 929,
+    "no clear advice": 1255
+   },
+   "rows": 929,
+   "matched": 617,
+   "advice": {
+    "run a flag": 776,
+    "send no flag": 153
+   },
+   "v": {
+    "effect": 4.135645094930241,
+    "range": [
+     2.2675426455831635,
+     6.188843345284491
+    ],
+    "matched_mean": 0.7297244732576983,
+    "unmatched_mean": -2.1933653846153844,
+    "verdict": "better"
+   },
+   "end": {
+    "effect": 7.110475667634475,
+    "range": [
+     2.6748809359618044,
+     12.259833595364169
+    ],
+    "matched_mean": -0.5741004862236633,
+    "unmatched_mean": -3.4558012820512816,
+    "verdict": "better"
+   },
+   "matches": 490
+  },
+  "their boost 30 s away, every case, 180 s on": {
+   "tally": {
+    "cases": 2509,
+    "clear advice": 956,
+    "no clear advice": 1553
+   },
+   "rows": 956,
+   "matched": 688,
+   "advice": {
+    "run a flag": 791,
+    "send no flag": 165
+   },
+   "v": {
+    "effect": 4.856915124230209,
+    "range": [
+     2.427927145120882,
+     7.668829689091847
+    ],
+    "matched_mean": 0.038473837209302426,
+    "unmatched_mean": -4.478880597014925,
+    "verdict": "better"
+   },
+   "end": {
+    "effect": 3.3742517215345766,
+    "range": [
+     -1.627711605783408,
+     8.129059700183168
+    ],
+    "matched_mean": -1.9448255813953492,
+    "unmatched_mean": -4.306791044776118,
+    "verdict": "no clear difference"
+   },
+   "matches": 488
+  },
+  "their boost 30 s away, without the flag only held at home, 180 s on": {
+   "tally": {
+    "cases": 2184,
+    "clear advice": 852,
+    "no clear advice": 1332
+   },
+   "rows": 852,
+   "matched": 599,
+   "advice": {
+    "run a flag": 702,
+    "send no flag": 150
+   },
+   "v": {
+    "effect": 6.272632066702962,
+    "range": [
+     3.4432917626278297,
+     9.190909109802856
+    ],
+    "matched_mean": 0.4817028380634392,
+    "unmatched_mean": -4.764031620553359,
+    "verdict": "better"
+   },
+   "end": {
+    "effect": 4.279625006323485,
+    "range": [
+     -1.3115323455181425,
+     10.647892094957133
+    ],
+    "matched_mean": -2.0185976627712856,
+    "unmatched_mean": -4.344901185770751,
+    "verdict": "no clear difference"
+   },
+   "matches": 458
+  },
+  "their run, our answer read at 15 s, 60 s on": {
+   "tally": {
+    "cases": 3425,
+    "no clear advice": 2078,
+    "clear advice": 1347
+   },
+   "rows": 1347,
+   "matched": 459,
+   "advice": {
+    "no runner yet": 485,
+    "a runner sent by now": 581,
+    "a double run started by now": 281
+   },
+   "v": {
+    "effect": 0.8681884379038713,
+    "range": [
+     -0.32332124520867467,
+     1.9193047660403035
+    ],
+    "matched_mean": -0.5059477124183009,
+    "unmatched_mean": -1.3935135135135133,
+    "verdict": "no clear difference"
+   },
+   "end": {
+    "effect": -2.135299399084559,
+    "range": [
+     -6.252649718373476,
+     2.227412818215015
+    ],
+    "matched_mean": 1.9259694989106755,
+    "unmatched_mean": 0.23962837837837878,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": 0.11212385575109707,
+    "range": [
+     -0.9726255285937704,
+     1.2632043563909932
+    ],
+    "matched_mean": 0.7291990846681923,
+    "unmatched_mean": -0.18125146198830433,
+    "verdict": "no clear difference"
+   },
+   "matches": 473
+  },
+  "their run, our answer read at 15 s, 90 s on": {
+   "tally": {
+    "cases": 3425,
+    "no clear advice": 2200,
+    "clear advice": 1225
+   },
+   "rows": 1225,
+   "matched": 466,
+   "advice": {
+    "a runner sent by now": 643,
+    "no runner yet": 434,
+    "a double run started by now": 148
+   },
+   "v": {
+    "effect": 0.7747283956610005,
+    "range": [
+     -0.7794341350631058,
+     2.4196719246702116
+    ],
+    "matched_mean": 0.1277896995708153,
+    "unmatched_mean": -0.8066930171277998,
+    "verdict": "no clear difference"
+   },
+   "end": {
+    "effect": -2.9360870442678646,
+    "range": [
+     -7.506436985955361,
+     1.673365346413803
+    ],
+    "matched_mean": 1.4297854077253216,
+    "unmatched_mean": 1.1555731225296446,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": 0.6424153166463213,
+    "range": [
+     -0.5909466198319393,
+     1.908143970887636
+    ],
+    "matched_mean": -0.5528318584070798,
+    "unmatched_mean": 0.6267305061559505,
+    "verdict": "no clear difference"
+   },
+   "matches": 458
+  },
+  "their run, our answer read at 15 s, 180 s on": {
+   "tally": {
+    "cases": 3425,
+    "no clear advice": 2125,
+    "clear advice": 1300
+   },
+   "rows": 1300,
+   "matched": 430,
+   "advice": {
+    "a runner sent by now": 810,
+    "no runner yet": 371,
+    "a double run started by now": 119
+   },
+   "v": {
+    "effect": 2.60082684284599,
+    "range": [
+     0.681310062511443,
+     4.332213671938831
+    ],
+    "matched_mean": 0.39160465116279086,
+    "unmatched_mean": -1.0639655172413793,
+    "verdict": "better"
+   },
+   "end": {
+    "effect": 1.300076574857286,
+    "range": [
+     -2.982890545848477,
+     6.519117652150854
+    ],
+    "matched_mean": 1.0612558139534884,
+    "unmatched_mean": 0.7450459770114942,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": 0.8333101719717355,
+    "range": [
+     -0.4722094297496682,
+     2.115234223329466
+    ],
+    "matched_mean": 0.28669064748201456,
+    "unmatched_mean": 0.11841477949940397,
+    "verdict": "no clear difference"
+   },
+   "matches": 491
+  },
+  "their run, our answer read at 30 s, 60 s on": {
+   "tally": {
+    "cases": 2290,
+    "too few cases": 44,
+    "no clear advice": 1229,
+    "clear advice": 1017
+   },
+   "rows": 1017,
+   "matched": 546,
+   "advice": {
+    "no runner yet": 596,
+    "a runner sent by now": 421
+   },
+   "v": {
+    "effect": 0.40979923528735185,
+    "range": [
+     -0.9402615687682925,
+     1.9383007419139062
+    ],
+    "matched_mean": -0.22826007326007328,
+    "unmatched_mean": -0.628704883227176,
+    "verdict": "no clear difference"
+   },
+   "end": {
+    "effect": 3.5571053942226687,
+    "range": [
+     -1.6597169324255674,
+     7.88989535395973
+    ],
+    "matched_mean": 0.9121428571428571,
+    "unmatched_mean": -0.9131634819532909,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": 1.1774538675422264,
+    "range": [
+     -0.010929627089698357,
+     2.2742688268244535
+    ],
+    "matched_mean": 0.948975332068311,
+    "unmatched_mean": -2.5205010893246182,
+    "verdict": "no clear difference"
+   },
+   "matches": 468
+  },
+  "their run, our answer read at 30 s, 90 s on": {
+   "tally": {
+    "cases": 2290,
+    "too few cases": 44,
+    "clear advice": 928,
+    "no clear advice": 1318
+   },
+   "rows": 928,
+   "matched": 485,
+   "advice": {
+    "no runner yet": 497,
+    "a runner sent by now": 431
+   },
+   "v": {
+    "effect": -1.9126022928911048,
+    "range": [
+     -3.603867304285586,
+     -0.5691206811171945
+    ],
+    "matched_mean": -1.7897113402061853,
+    "unmatched_mean": 0.5660496613995484,
+    "verdict": "worse"
+   },
+   "end": {
+    "effect": 2.769048197178364,
+    "range": [
+     -3.0152816147424346,
+     7.787322076814032
+    ],
+    "matched_mean": 1.024618556701031,
+    "unmatched_mean": -1.575462753950339,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": 1.3702258428354241,
+    "range": [
+     0.06532708878756921,
+     2.79898874381621
+    ],
+    "matched_mean": 1.229025423728813,
+    "unmatched_mean": -2.147609195402299,
+    "verdict": "better"
+   },
+   "matches": 437
+  },
+  "their run, our answer read at 30 s, 180 s on": {
+   "tally": {
+    "cases": 2290,
+    "too few cases": 44,
+    "clear advice": 829,
+    "no clear advice": 1417
+   },
+   "rows": 829,
+   "matched": 377,
+   "advice": {
+    "no runner yet": 367,
+    "a runner sent by now": 462
+   },
+   "v": {
+    "effect": -1.8762227336374373,
+    "range": [
+     -4.114373003492275,
+     -0.06966566069855418
+    ],
+    "matched_mean": -1.1143236074270557,
+    "unmatched_mean": 1.2596238938053093,
+    "verdict": "worse"
+   },
+   "end": {
+    "effect": -0.9985006272986965,
+    "range": [
+     -5.547504327741876,
+     3.8617792039770045
+    ],
+    "matched_mean": -2.1576392572944294,
+    "unmatched_mean": -0.025973451327433398,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": -0.3167091660130339,
+    "range": [
+     -1.9018098261059748,
+     1.2030949292970234
+    ],
+    "matched_mean": -0.15248633879781429,
+    "unmatched_mean": -1.1774022988505748,
+    "verdict": "no clear difference"
+   },
+   "matches": 426
+  },
+  "our flag just in, theirs still coming: run again, read 15 s after our cap, 60 s on": {
+   "tally": {
+    "cases": 1369,
+    "no clear advice": 825,
+    "clear advice": 544
+   },
+   "rows": 544,
+   "matched": 177,
+   "advice": {
+    "no runner yet": 101,
+    "a runner sent by now": 207,
+    "a double run started by now": 236
+   },
+   "v": {
+    "effect": -2.7951022278825164,
+    "range": [
+     -5.119504933057755,
+     -0.37196419394503266
+    ],
+    "matched_mean": 0.35757062146892693,
+    "unmatched_mean": 1.8509536784741143,
+    "verdict": "worse"
+   },
+   "end": {
+    "effect": 2.608872865643491,
+    "range": [
+     -3.1651609234296245,
+     9.563401572337156
+    ],
+    "matched_mean": 4.039774011299435,
+    "unmatched_mean": -0.5049863760217986,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": -0.23550095836435503,
+    "range": [
+     -1.6827213010543005,
+     1.2097561715010556
+    ],
+    "matched_mean": -1.867705882352941,
+    "unmatched_mean": 0.005159420289855199,
+    "verdict": "no clear difference"
+   },
+   "matches": 256
+  },
+  "our flag just in, theirs still coming: run again, read 15 s after our cap, 90 s on": {
+   "tally": {
+    "cases": 1369,
+    "clear advice": 579,
+    "no clear advice": 790
+   },
+   "rows": 579,
+   "matched": 226,
+   "advice": {
+    "a runner sent by now": 155,
+    "no runner yet": 91,
+    "a double run started by now": 333
+   },
+   "v": {
+    "effect": -1.302649587556651,
+    "range": [
+     -4.031272125941257,
+     1.0210867064429952
+    ],
+    "matched_mean": 1.3650442477876108,
+    "unmatched_mean": 0.8025779036827191,
+    "verdict": "no clear difference"
+   },
+   "end": {
+    "effect": 5.3074853790267085,
+    "range": [
+     -1.1559624761313145,
+     12.767711473223216
+    ],
+    "matched_mean": 4.162876106194691,
+    "unmatched_mean": -1.3933994334277624,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": 2.1499415395733195,
+    "range": [
+     0.9019330300580748,
+     3.5647514423156323
+    ],
+    "matched_mean": -0.8388207547169814,
+    "unmatched_mean": -0.9010060975609752,
+    "verdict": "better"
+   },
+   "matches": 269
+  },
+  "our flag just in, theirs still coming: run again, read 15 s after our cap, 180 s on": {
+   "tally": {
+    "cases": 1369,
+    "no clear advice": 770,
+    "clear advice": 599
+   },
+   "rows": 599,
+   "matched": 228,
+   "advice": {
+    "a runner sent by now": 164,
+    "a double run started by now": 322,
+    "no runner yet": 113
+   },
+   "v": {
+    "effect": 0.054514723573198864,
+    "range": [
+     -2.4392350670672975,
+     2.7365247674788833
+    ],
+    "matched_mean": 1.2601315789473686,
+    "unmatched_mean": 0.28876010781671174,
+    "verdict": "no clear difference"
+   },
+   "end": {
+    "effect": 2.781766455524462,
+    "range": [
+     -2.8034306543715246,
+     9.414538066887175
+    ],
+    "matched_mean": 0.30820175438596514,
+    "unmatched_mean": -2.045983827493261,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": 0.5536177507121955,
+    "range": [
+     -0.9160908906592624,
+     1.7652115145234362
+    ],
+    "matched_mean": -0.8015094339622644,
+    "unmatched_mean": -0.9922766570605189,
+    "verdict": "no clear difference"
+   },
+   "matches": 263
+  },
+  "our flag just in, theirs still coming: run again, read 30 s after our cap, 60 s on": {
+   "tally": {
+    "cases": 501,
+    "too few cases": 112,
+    "no clear advice": 273,
+    "clear advice": 116
+   },
+   "rows": 116,
+   "matched": 79,
+   "advice": {
+    "a runner sent by now": 26,
+    "no runner yet": 90
+   },
+   "v": {
+    "effect": -11.408149947709404,
+    "range": [
+     -19.057983161662122,
+     -2.202167476825305
+    ],
+    "matched_mean": -3.223037974683544,
+    "unmatched_mean": 1.1521621621621627,
+    "verdict": "worse"
+   },
+   "end": {
+    "effect": -8.018820266934632,
+    "range": [
+     -24.36349923345648,
+     9.533989992644592
+    ],
+    "matched_mean": -5.832278481012659,
+    "unmatched_mean": -0.18513513513513394,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": -1.2096876420286407,
+    "range": [
+     -5.271459701855866,
+     3.3000402971793354
+    ],
+    "matched_mean": -1.1860256410256416,
+    "unmatched_mean": 2.9705555555555545,
+    "verdict": "no clear difference"
+   },
+   "matches": 94
+  },
+  "our flag just in, theirs still coming: run again, read 30 s after our cap, 90 s on": {
+   "tally": {
+    "cases": 501,
+    "too few cases": 112,
+    "no clear advice": 280,
+    "clear advice": 109
+   },
+   "rows": 109,
+   "matched": 46,
+   "advice": {
+    "a runner sent by now": 71,
+    "no runner yet": 38
+   },
+   "v": {
+    "effect": -9.414845242275755,
+    "range": [
+     -15.971250204871067,
+     -1.4992284628536627
+    ],
+    "matched_mean": -3.7941304347826095,
+    "unmatched_mean": 0.1444444444444438,
+    "verdict": "worse"
+   },
+   "end": {
+    "effect": -13.544717033643614,
+    "range": [
+     -34.93848390948243,
+     6.475116937959566
+    ],
+    "matched_mean": -3.760217391304347,
+    "unmatched_mean": -2.924761904761906,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": -1.0361730618614253,
+    "range": [
+     -5.846221270958358,
+     4.740059847669558
+    ],
+    "matched_mean": -1.4844444444444456,
+    "unmatched_mean": 1.988870967741936,
+    "verdict": "no clear difference"
+   },
+   "matches": 88
+  },
+  "our flag just in, theirs still coming: run again, read 30 s after our cap, 180 s on": {
+   "tally": {
+    "cases": 501,
+    "too few cases": 112,
+    "no clear advice": 282,
+    "clear advice": 107
+   },
+   "rows": 107,
+   "matched": 31,
+   "advice": {
+    "a runner sent by now": 91,
+    "no runner yet": 16
+   },
+   "v": {
+    "effect": -16.451816544346805,
+    "range": [
+     -26.81699202684881,
+     -4.529653291990348
+    ],
+    "matched_mean": -5.971290322580642,
+    "unmatched_mean": 3.571184210526315,
+    "verdict": "worse"
+   },
+   "end": {
+    "effect": -7.698434566114558,
+    "range": [
+     -24.839549552171007,
+     15.157057660707595
+    ],
+    "matched_mean": -10.527741935483869,
+    "unmatched_mean": -2.262105263157894,
+    "verdict": "no clear difference"
+   },
+   "pre": {
+    "effect": -2.295312955247413,
+    "range": [
+     -5.319235487307531,
+     1.053285990102249
+    ],
+    "matched_mean": -2.3016129032258066,
+    "unmatched_mean": 1.3794666666666666,
+    "verdict": "no clear difference"
+   },
+   "matches": 84
+  }
+ },
+ "given": {
+  "cases": 2985,
+  "flags 90 s": [
+   0.6523456638616175,
+   0.5915954693674522,
+   0.7130958583557828,
+   1104,
+   1860
+  ],
+  "we hold the stand, every such case": {
+   "cases": 463,
+   "win points 90 s": [
+    1.3950537034185408,
+    -0.023510393432156995,
+    2.8136178002692387,
+    191,
+    272
+   ],
+   "win points 180 s": [
+    3.1692400677548505,
+    0.7887698069005871,
+    5.549710328609114,
+    191,
+    272
+   ],
+   "flags 90 s": [
+    0.4499106867878043,
+    0.3115998804372695,
+    0.5882214931383392,
+    191,
+    272
+   ],
+   "own boosts 90 s": [
+    -0.184497228210656,
+    -0.23530410196893484,
+    -0.13369035445237717,
+    191,
+    272
+   ]
+  },
+  "we hold the stand, their flag should be in before our boost": {
+   "cases": 409,
+   "win points 90 s": [
+    1.8021568770699403,
+    0.3382545049038592,
+    3.2660592492360214,
+    177,
+    232
+   ],
+   "win points 180 s": [
+    3.590528930450029,
+    1.1686480190605892,
+    6.012409841839469,
+    177,
+    232
+   ],
+   "flags 90 s": [
+    0.5180062828755116,
+    0.37580649409240485,
+    0.6602060716586184,
+    177,
+    232
+   ],
+   "own boosts 90 s": [
+    -0.10805084745762712,
+    -0.14835688774724431,
+    -0.06774480716800993,
+    177,
+    232
+   ]
+  },
+  "we hold the stand, their flag cannot be in before our boost": {
+   "cases": 54,
+   "win points 90 s": null,
+   "win points 180 s": null,
+   "flags 90 s": null,
+   "own boosts 90 s": null
+  },
+  "we hold the stand, and no boost lands": {
+   "cases": 391,
+   "win points 90 s": [
+    2.014571481150429,
+    0.4795171420147437,
+    3.5496258202861144,
+    182,
+    209
+   ],
+   "flags 90 s": [
+    0.5279575687470425,
+    0.38680225398060747,
+    0.6691128835134774,
+    182,
+    209
+   ]
+  },
+  "they hold the stand, every such case": {
+   "cases": 298,
+   "win points 90 s": [
+    1.3275828460038976,
+    -0.16955075030681876,
+    2.824716442314614,
+    190,
+    108
+   ],
+   "win points 180 s": [
+    0.27296783625730886,
+    -2.2495883089275086,
+    2.795523981442126,
+    190,
+    108
+   ],
+   "flags 90 s": [
+    0.5120204678362573,
+    0.36146844180281784,
+    0.6625724938696969,
+    190,
+    108
+   ],
+   "own boosts 90 s": [
+    0.0,
+    0.0,
+    0.0,
+    190,
+    108
+   ]
+  },
+  "they hold the stand, a run of ours could be in before their boost": {
+   "cases": 279,
+   "win points 90 s": [
+    1.5128282828282815,
+    0.005132660146901724,
+    3.0205239055096613,
+    180,
+    99
+   ],
+   "win points 180 s": [
+    0.4980454545454534,
+    -2.166841329708089,
+    3.162932238798996,
+    180,
+    99
+   ],
+   "flags 90 s": [
+    0.4945909090909091,
+    0.3390358858976388,
+    0.6501459322841794,
+    180,
+    99
+   ],
+   "own boosts 90 s": [
+    0.0,
+    0.0,
+    0.0,
+    180,
+    99
+   ]
+  },
+  "they hold the stand, a run of ours could not be in before their boost": {
+   "cases": 19,
+   "win points 90 s": null,
+   "win points 180 s": null,
+   "flags 90 s": null,
+   "own boosts 90 s": null
+  },
+  "they hold the stand, and no boost lands": {
+   "cases": 280,
+   "win points 90 s": [
+    1.628388888888888,
+    0.04643267318052624,
+    3.2103451045972498,
+    180,
+    100
+   ],
+   "flags 90 s": [
+    0.466788888888889,
+    0.31268307615197966,
+    0.6208947016257983,
+    180,
+    100
+   ]
+  }
+ },
+ "advice_was": {
+  "Their single run; they hold the stand; 15 s after their runner set off": {
+   "hold off": {
+    "cases": 3,
+    "we are up on numbers at the main fight": null,
+    "we are down on numbers there": null,
+    "we stand on their side of the stand": null,
+    "we stand on our own side of it": null,
+    "they stand on their own side of it": null,
+    "their runner is a backline monk": null,
+    "the flag can beat the boost": null,
+    "the base res is under 40 s away": null,
+    "we are the stronger team (by 100 points or more)": null,
+    "we are the weaker team (by 100 or more)": null,
+    "flag lead, in flags": null,
+    "seconds to the boost": null,
+    "seconds their flag should take": null,
+    "own morale (the eight summed)": null,
+    "their morale": null,
+    "their team's snares": null,
+    "did as advised": {
+     "cases": 3,
+     "win points 180 s": null
+    },
+    "did otherwise": {
+     "cases": 0,
+     "win points 180 s": null
+    },
+    "look at": [
+     {
+      "rid": "996e36a3-0191-516c-ae13-2fc9651534ae",
+      "their_runner_sets_off": 772,
+      "said": "Book single run (8 Monk); One stays",
+      "call": "no runner yet"
+     },
+     {
+      "rid": "5f669829-a4ef-5231-a224-3ad1fdc73f99",
+      "their_runner_sets_off": 348,
+      "said": "Book single run (Paragon); Crew stays",
+      "call": "no runner yet"
+     },
+     {
+      "rid": "52b23cdc-e40e-576d-a1f1-5db87bf105e8",
+      "their_runner_sets_off": 724,
+      "said": "げえええ single run (Prot (WoC), handing it to Paragon); chic stays",
+      "call": "no runner yet"
+     }
+    ]
+   },
+   "send a runner": {
+    "cases": 185,
+    "we are up on numbers at the main fight": 0.4594594594594595,
+    "we are down on numbers there": 0.1891891891891892,
+    "we stand on their side of the stand": 0.09239130434782608,
+    "we stand on our own side of it": 0.17391304347826086,
+    "they stand on their own side of it": 0.16847826086956522,
+    "their runner is a backline monk": 0.07027027027027027,
+    "the flag can beat the boost": 0.8810810810810811,
+    "the base res is under 40 s away": 0.2972972972972973,
+    "we are the stronger team (by 100 points or more)": 0.2972972972972973,
+    "we are the weaker team (by 100 or more)": 0.4810810810810811,
+    "flag lead, in flags": -0.5625405405405405,
+    "seconds to the boost": 93.85945945945946,
+    "seconds their flag should take": 49.8054054054054,
+    "own morale (the eight summed)": -8.897297297297298,
+    "their morale": -5.475675675675675,
+    "their team's snares": 47.76864864864865,
+    "did as advised": {
+     "cases": 58,
+     "win points 180 s": [
+      -0.4650000000000011,
+      -4.536480172706844,
+      3.6064801727068416,
+      58
+     ]
+    },
+    "did otherwise": {
+     "cases": 127,
+     "win points 180 s": [
+      -2.318818897637795,
+      -5.067725088198815,
+      0.4300872929232247,
+      127
+     ]
+    },
+    "look at": [
+     {
+      "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+      "their_runner_sets_off": 321,
+      "said": "hold single run (Earth Ele); RACK stays",
+      "call": "no runner yet"
+     },
+     {
+      "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+      "their_runner_sets_off": 568,
+      "said": "hold single run (Earth Ele); RACK single run (Air Ele 2, handing it to Rit/Para)",
+      "call": "no runner yet"
+     },
+     {
+      "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+      "their_runner_sets_off": 397,
+      "said": "hold single run (Earth Ele); RACK single run (Air Ele 2, handing it to Rit/Para)",
+      "call": "a runner sent by now"
+     }
+    ]
+   },
+   "nothing clear": {
+    "cases": 781,
+    "we are up on numbers at the main fight": 0.3072983354673495,
+    "we are down on numbers there": 0.33674775928297057,
+    "we stand on their side of the stand": 0.05141388174807198,
+    "we stand on our own side of it": 0.2866323907455013,
+    "they stand on their own side of it": 0.14596670934699105,
+    "their runner is a backline monk": 0.1357234314980794,
+    "the flag can beat the boost": 0.9065300896286812,
+    "the base res is under 40 s away": 0.323943661971831,
+    "we are the stronger team (by 100 points or more)": 0.39436619718309857,
+    "we are the weaker team (by 100 or more)": 0.4519846350832266,
+    "flag lead, in flags": -0.5444174135723432,
+    "seconds to the boost": 94.06530089628681,
+    "seconds their flag should take": 52.74487179487179,
+    "own morale (the eight summed)": -21.389244558258643,
+    "their morale": 3.559539052496799,
+    "their team's snares": 43.56683738796414
+   }
+  },
+  "Their single run; we hold the stand; 15 s after their runner set off": {
+   "hold off": {
+    "cases": 266,
+    "we are up on numbers at the main fight": 0.30451127819548873,
+    "we are down on numbers there": 0.42105263157894735,
+    "we stand on their side of the stand": 0.23018867924528302,
+    "we stand on our own side of it": 0.24528301886792453,
+    "they stand on their own side of it": 0.5018867924528302,
+    "their runner is a backline monk": 0.3308270676691729,
+    "the flag can beat the boost": 0.9511278195488722,
+    "the base res is under 40 s away": 0.37593984962406013,
+    "we are the stronger team (by 100 points or more)": 0.5902255639097744,
+    "we are the weaker team (by 100 or more)": 0.21804511278195488,
+    "flag lead, in flags": 0.7083834586466166,
+    "seconds to the boost": 80.6203007518797,
+    "seconds their flag should take": 46.669172932330824,
+    "own morale (the eight summed)": -17.93609022556391,
+    "their morale": -7.7518796992481205,
+    "their team's snares": 44.409774436090224,
+    "did as advised": {
+     "cases": 232,
+     "win points 180 s": [
+      -0.6828879310344831,
+      -2.7618318866423177,
+      1.3960560245733513,
+      232
+     ]
+    },
+    "did otherwise": {
+     "cases": 34,
+     "win points 180 s": [
+      -1.5858823529411756,
+      -4.471810835003844,
+      1.300046129121493,
+      34
+     ]
+    },
+    "look at": [
+     {
+      "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+      "their_runner_sets_off": 374,
+      "said": "RACK single run (Prot, handing it to Mesmer); 옷옷옷옷 stays",
+      "call": "no runner yet"
+     },
+     {
+      "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+      "their_runner_sets_off": 101,
+      "said": "RACK single run (Hammer); 옷옷옷옷 single run (8 Monk)",
+      "call": "no runner yet"
+     },
+     {
+      "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+      "their_runner_sets_off": 153,
+      "said": "cope single run (Hammer A); HC stays",
+      "call": "no runner yet"
+     }
+    ]
+   },
+   "send a runner": {
+    "cases": 673,
+    "we are up on numbers at the main fight": 0.3833580980683507,
+    "we are down on numbers there": 0.27340267459138184,
+    "we stand on their side of the stand": 0.36661698956780925,
+    "we stand on our own side of it": 0.11922503725782414,
+    "they stand on their own side of it": 0.4903417533432392,
+    "their runner is a backline monk": 0.03268945022288262,
+    "the flag can beat the boost": 0.7815750371471025,
+    "the base res is under 40 s away": 0.25705794947994054,
+    "we are the stronger team (by 100 points or more)": 0.3640416047548291,
+    "we are the weaker team (by 100 or more)": 0.4472511144130758,
+    "flag lead, in flags": 0.8623625557206538,
+    "seconds to the boost": 83.34175334323923,
+    "seconds their flag should take": 42.43090638930163,
+    "own morale (the eight summed)": 15.117384843982169,
+    "their morale": -31.555720653789006,
+    "their team's snares": 41.428231797919764,
+    "did as advised": {
+     "cases": 88,
+     "win points 180 s": [
+      3.465568181818182,
+      -0.2542879426754179,
+      7.185424306311782,
+      88
+     ]
+    },
+    "did otherwise": {
+     "cases": 585,
+     "win points 180 s": [
+      -0.46617094017094024,
+      -1.654466526010402,
+      0.7221246456685215,
+      585
+     ]
+    },
+    "look at": [
+     {
+      "rid": "af831111-a724-5a33-ad1d-e01bebeaac6e",
+      "their_runner_sets_off": 481,
+      "said": "HC single run (Monk 4 (WoC)); hdm single run (Water Ele)",
+      "call": "a runner sent by now"
+     },
+     {
+      "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+      "their_runner_sets_off": 612,
+      "said": "hold single run (Earth Ele); Men single run (Ritualist 2)",
+      "call": "a runner sent by now"
+     },
+     {
+      "rid": "51683de9-4096-5833-ad4a-56a69c4759e4",
+      "their_runner_sets_off": 1436,
+      "said": "Men single run (Warrior); Crew stays",
+      "call": "no runner yet"
+     }
+    ]
+   },
+   "nothing clear": {
+    "cases": 1110,
+    "we are up on numbers at the main fight": 0.3900900900900901,
+    "we are down on numbers there": 0.31801801801801804,
+    "we stand on their side of the stand": 0.3013574660633484,
+    "we stand on our own side of it": 0.16561085972850678,
+    "they stand on their own side of it": 0.4526600541027953,
+    "their runner is a backline monk": 0.12522522522522522,
+    "the flag can beat the boost": 0.8882882882882883,
+    "the base res is under 40 s away": 0.2954954954954955,
+    "we are the stronger team (by 100 points or more)": 0.518918918918919,
+    "we are the weaker team (by 100 or more)": 0.32432432432432434,
+    "flag lead, in flags": 0.787018018018018,
+    "seconds to the boost": 85.8990990990991,
+    "seconds their flag should take": 45.46756756756757,
+    "own morale (the eight summed)": 1.444144144144144,
+    "their morale": -28.324324324324323,
+    "their team's snares": 43.700450450450454
+   }
+  }
+ },
+ "held_off": {
+  "Their single run; they hold the stand; 15 s after their runner set off": {
+   "a runner 15 to 30 s after theirs": {
+    "cases": 166,
+    "their flag got in": 0.7108433734939759,
+    "pushed their flagger": 0.2469879518072289,
+    "a kill in 60 s": 0.1686746987951807,
+    "win points 180 s": [
+     0.18409638554216795,
+     -1.515468885028251,
+     1.883661656112587,
+     166
+    ],
+    "flags 180 s": [
+     0.43427710843373496,
+     0.3085042242210122,
+     0.5600499926464577,
+     166
+    ]
+   },
+   "a runner later, their flag still out": {
+    "cases": 195,
+    "their flag got in": 0.7025641025641025,
+    "pushed their flagger": 0.19487179487179487,
+    "a kill in 60 s": 0.2,
+    "win points 180 s": [
+     -1.7241538461538457,
+     -3.3462518110914834,
+     -0.10205588121620801,
+     195
+    ],
+    "flags 180 s": [
+     0.20716494845360828,
+     0.09446520862537905,
+     0.3198646882818375,
+     194
+    ]
+   },
+   "a runner once their run had ended": {
+    "cases": 97,
+    "their flag got in": 0.6288659793814433,
+    "pushed their flagger": 0.061855670103092786,
+    "a kill in 60 s": 0.26804123711340205,
+    "win points 180 s": [
+     0.33793814432989683,
+     -2.70581143531202,
+     3.3816877239718135,
+     97
+    ],
+    "flags 180 s": [
+     0.22178947368421048,
+     0.050238693224744,
+     0.39334025414367696,
+     95
+    ]
+   },
+   "no runner in the next 90 s": {
+    "cases": 180,
+    "their flag got in": 0.2777777777777778,
+    "pushed their flagger": 0.10555555555555556,
+    "a kill in 60 s": 0.20555555555555555,
+    "win points 180 s": [
+     -0.953444444444444,
+     -2.5952879389882257,
+     0.6883990500993379,
+     180
+    ],
+    "flags 180 s": [
+     -0.04046242774566473,
+     -0.14577124091667118,
+     0.06484638542534171,
+     173
+    ]
+   },
+   "hold off advised, every such case": {
+    "held off": 3,
+    "sent": 0,
+    "held off less sent": null
+   },
+   "hold off advised, their flag got in": {
+    "held off": 0,
+    "sent": 0,
+    "held off less sent": null
+   },
+   "hold off advised, their flag did not get in": {
+    "held off": 3,
+    "sent": 0,
+    "held off less sent": null
+   }
+  },
+  "Their single run; we hold the stand; 15 s after their runner set off": {
+   "a runner 15 to 30 s after theirs": {
+    "cases": 234,
+    "their flag got in": 0.8931623931623932,
+    "pushed their flagger": 0.1623931623931624,
+    "a kill in 60 s": 0.2863247863247863,
+    "win points 180 s": [
+     0.004316239316240127,
+     -1.575681767562686,
+     1.5843142461951663,
+     234
+    ],
+    "flags 180 s": [
+     -0.4628138528138528,
+     -0.5631852538429831,
+     -0.3624424517847225,
+     231
+    ]
+   },
+   "a runner later, their flag still out": {
+    "cases": 353,
+    "their flag got in": 0.9206798866855525,
+    "pushed their flagger": 0.23796033994334279,
+    "a kill in 60 s": 0.1954674220963173,
+    "win points 180 s": [
+     -0.00912181303116155,
+     -1.2087774637379938,
+     1.190533837675671,
+     353
+    ],
+    "flags 180 s": [
+     -0.6561647727272727,
+     -0.7350508181203776,
+     -0.5772787273341677,
+     352
+    ]
+   },
+   "a runner once their run had ended": {
+    "cases": 474,
+    "their flag got in": 0.9113924050632911,
+    "pushed their flagger": 0.1729957805907173,
+    "a kill in 60 s": 0.34177215189873417,
+    "win points 180 s": [
+     -1.9302109704641353,
+     -3.0445406034428464,
+     -0.8158813374854241,
+     474
+    ],
+    "flags 180 s": [
+     -0.5387898089171974,
+     -0.606567129809538,
+     -0.47101248802485685,
+     471
+    ]
+   },
+   "no runner in the next 90 s": {
+    "cases": 720,
+    "their flag got in": 0.5166666666666667,
+    "pushed their flagger": 0.18888888888888888,
+    "a kill in 60 s": 0.4486111111111111,
+    "win points 180 s": [
+     0.1367916666666663,
+     -1.0062620892603493,
+     1.2798454225936822,
+     720
+    ],
+    "flags 180 s": [
+     -0.7541616766467065,
+     -0.8178820595019233,
+     -0.6904412937914898,
+     668
+    ]
+   },
+   "hold off advised, every such case": {
+    "held off": 232,
+    "sent": 34,
+    "held off less sent": [
+     0.9029944219066925,
+     -2.653772533368686,
+     4.459761377182072,
+     232,
+     34
+    ]
+   },
+   "hold off advised, their flag got in": {
+    "held off": 175,
+    "sent": 29,
+    "held off less sent": null
+   },
+   "hold off advised, their flag did not get in": {
+    "held off": 57,
+    "sent": 5,
+    "held off less sent": null
+   }
+  }
+ },
+ "run_in_answer": {
+  "runs": 1859,
+  "every run: every run in answer": {
+   "in": [
+    0.8033112582781456,
+    0.7850567227931423,
+    0.821565793763149,
+    1510
+   ],
+   "late": [
+    1.3642859531998297,
+    1.3188671636519191,
+    1.4097047427477403,
+    1213
+   ],
+   "net": [
+    -0.06024744486282948,
+    -0.09350955918461921,
+    -0.026985330541039743,
+    1859
+   ],
+   "v90": [
+    -0.8195158687466382,
+    -1.2278695177364012,
+    -0.4111622197568752,
+    1859
+   ],
+   "v180": [
+    -0.055615922538999454,
+    -0.6192831352970273,
+    0.5080512902190283,
+    1859
+   ],
+   "runs": 1859
+  },
+  "by our runner's line: a backline monk": {
+   "in": [
+    0.746031746031746,
+    0.6906354652602137,
+    0.8014280268032784,
+    189
+   ],
+   "late": [
+    1.2077991912348471,
+    1.1057083907444087,
+    1.3098899917252855,
+    141
+   ],
+   "net": [
+    -0.3855932203389831,
+    -0.5093902532295669,
+    -0.2617961874483993,
+    236
+   ],
+   "v90": [
+    1.2013135593220337,
+    0.05710479250559297,
+    2.3455223261384743,
+    236
+   ],
+   "v180": [
+    1.1340677966101698,
+    -0.9779904120186407,
+    3.24612600523898,
+    236
+   ],
+   "runs": 236
+  },
+  "by our runner's line: a midline player": {
+   "in": [
+    0.8168316831683168,
+    0.793609297145665,
+    0.8400540691909686,
+    808
+   ],
+   "late": [
+    1.4255532831781121,
+    1.3650955820048811,
+    1.4860109843513432,
+    660
+   ],
+   "net": [
+    -0.05301455301455302,
+    -0.104337916568369,
+    -0.0016911894607370415,
+    962
+   ],
+   "v90": [
+    -0.7212785862785867,
+    -1.2765682609601667,
+    -0.16598891159700657,
+    962
+   ],
+   "v180": [
+    0.07938669438669434,
+    -0.6652154138048748,
+    0.8239888025782635,
+    962
+   ],
+   "runs": 962
+  },
+  "by our runner's line: a frontline player": {
+   "in": [
+    0.8031189083820662,
+    0.7725496459652017,
+    0.8336881707989308,
+    513
+   ],
+   "late": [
+    1.31969419507215,
+    1.2591725857625309,
+    1.380215804381769,
+    412
+   ],
+   "net": [
+    0.0453857791225416,
+    -0.004502251625519718,
+    0.09527380987060292,
+    661
+   ],
+   "v90": [
+    -1.683993948562784,
+    -2.4209327297884853,
+    -0.9470551673370824,
+    661
+   ],
+   "v180": [
+    -0.6768532526475037,
+    -1.6663733212395844,
+    0.3126668159445769,
+    661
+   ],
+   "runs": 661
+  },
+  "by our runner: Mes/": {
+   "in": [
+    0.8488888888888889,
+    0.8039602047316929,
+    0.8938175730460849,
+    225
+   ],
+   "late": [
+    1.5735800347462567,
+    1.4671128055049414,
+    1.680047263987572,
+    191
+   ],
+   "net": [
+    -0.01486988847583643,
+    -0.08972055212087018,
+    0.05998077516919733,
+    269
+   ],
+   "v90": [
+    -0.8867657992565061,
+    -2.0516759053902205,
+    0.27814430687720826,
+    269
+   ],
+   "v180": [
+    0.23780669144981323,
+    -1.026759549173827,
+    1.5023729320734533,
+    269
+   ],
+   "runs": 269
+  },
+  "by our runner: Hammer": {
+   "in": [
+    0.7950310559006211,
+    0.7377716191895213,
+    0.8522904926117209,
+    161
+   ],
+   "late": [
+    1.2698141560031302,
+    1.1683050918536038,
+    1.3713232201526566,
+    128
+   ],
+   "net": [
+    0.078125,
+    0.0038636669134698154,
+    0.15238633308653018,
+    192
+   ],
+   "v90": [
+    -2.2319270833333333,
+    -3.5206973502024685,
+    -0.9431568164641981,
+    192
+   ],
+   "v180": [
+    -2.249114583333333,
+    -4.159310344729873,
+    -0.33891882193679246,
+    192
+   ],
+   "runs": 192
+  },
+  "by our runner: Ritualist": {
+   "in": [
+    0.7424242424242424,
+    0.6770306672247053,
+    0.8078178176237796,
+    132
+   ],
+   "late": [
+    1.343233275027514,
+    1.1985511828655437,
+    1.4879153671894843,
+    98
+   ],
+   "net": [
+    -0.09467455621301775,
+    -0.22795821183001885,
+    0.03860909940398337,
+    169
+   ],
+   "v90": [
+    0.4127218934911241,
+    -1.004303229976365,
+    1.8297470169586132,
+    169
+   ],
+   "v180": [
+    -0.2594082840236681,
+    -1.874263729142665,
+    1.355447161095329,
+    169
+   ],
+   "runs": 169
+  },
+  "by our runner: Dervish": {
+   "in": [
+    0.8145161290322581,
+    0.7574885485584069,
+    0.8715437095061094,
+    124
+   ],
+   "late": [
+    1.2769229366056727,
+    1.1742815494646757,
+    1.3795643237466697,
+    101
+   ],
+   "net": [
+    -0.023952095808383235,
+    -0.1622737410466676,
+    0.11436954942990116,
+    167
+   ],
+   "v90": [
+    -2.5855688622754496,
+    -4.1475569931338825,
+    -1.023580731417017,
+    167
+   ],
+   "v180": [
+    -0.8970059880239524,
+    -3.2560536943257135,
+    1.4620417182778085,
+    167
+   ],
+   "runs": 167
+  },
+  "by our runner: 8 Monk": {
+   "in": [
+    0.7481481481481481,
+    0.6842523127631164,
+    0.8120439835331799,
+    135
+   ],
+   "late": [
+    1.2711373993462955,
+    1.1476578620251177,
+    1.3946169366674734,
+    101
+   ],
+   "net": [
+    -0.5403726708074534,
+    -0.6948975812784777,
+    -0.38584776033642926,
+    161
+   ],
+   "v90": [
+    1.8309316770186335,
+    0.35754783747814267,
+    3.3043155165591243,
+    161
+   ],
+   "v180": [
+    2.634534161490683,
+    -0.14273823164055965,
+    5.411806554621926,
+    161
+   ],
+   "runs": 161
+  },
+  "by our runner: AoB Derv": {
+   "in": [
+    0.7478260869565218,
+    0.6798453584316945,
+    0.815806815481349,
+    115
+   ],
+   "late": [
+    1.3809458981726006,
+    1.2662636387698272,
+    1.495628157575374,
+    86
+   ],
+   "net": [
+    0.050314465408805034,
+    -0.008274967894483523,
+    0.10890389871209359,
+    159
+   ],
+   "v90": [
+    -1.2702515723270436,
+    -2.761178248681997,
+    0.2206751040279098,
+    159
+   ],
+   "v180": [
+    1.1199371069182393,
+    -0.6957106632250492,
+    2.935584877061528,
+    159
+   ],
+   "runs": 159
+  },
+  "by our runner: Mesmer": {
+   "in": [
+    0.801980198019802,
+    0.7320827009478242,
+    0.8718776950917798,
+    101
+   ],
+   "late": [
+    1.1463723379135549,
+    1.0138100954389906,
+    1.2789345803881191,
+    81
+   ],
+   "net": [
+    0.07142857142857142,
+    -0.012523442681116256,
+    0.15538058553825912,
+    112
+   ],
+   "v90": [
+    -0.4536607142857147,
+    -2.204627255865171,
+    1.2973058272937419,
+    112
+   ],
+   "v180": [
+    0.4045535714285707,
+    -2.159229726787609,
+    2.9683368696447503,
+    112
+   ],
+   "runs": 112
+  },
+  "by our runner: Air Ele": {
+   "in": [
+    0.7391304347826086,
+    0.6519306706655956,
+    0.8263301988996217,
+    69
+   ],
+   "late": [
+    1.4021097722708447,
+    1.2326372485318338,
+    1.5715822960098556,
+    51
+   ],
+   "net": [
+    -0.09876543209876543,
+    -0.329649049938782,
+    0.13211818574125117,
+    81
+   ],
+   "v90": [
+    -3.3377777777777786,
+    -5.017722877935953,
+    -1.6578326776196042,
+    81
+   ],
+   "v180": [
+    -0.48086419753086485,
+    -3.586501572913683,
+    2.624773177851953,
+    81
+   ],
+   "runs": 81
+  },
+  "by our runner: Warrior": {
+   "in": [
+    0.9285714285714286,
+    0.8713329359315752,
+    0.985809921211282,
+    56
+   ],
+   "late": [
+    1.2839017428697104,
+    1.1179984168757509,
+    1.4498050688636699,
+    52
+   ],
+   "net": [
+    0.14473684210526316,
+    0.0008383352001320177,
+    0.28863534901039434,
+    76
+   ],
+   "v90": [
+    0.5024999999999998,
+    -2.049716364033465,
+    3.0547163640334647,
+    76
+   ],
+   "v180": [
+    -0.7173684210526319,
+    -3.995162627563887,
+    2.5604257854586234,
+    76
+   ],
+   "runs": 76
+  },
+  "by our runner: Necromancer": {
+   "in": [
+    0.84,
+    0.7569158603087491,
+    0.9230841396912508,
+    50
+   ],
+   "late": [
+    1.446091368411142,
+    1.243101846435463,
+    1.649080890386821,
+    42
+   ],
+   "net": [
+    0.0625,
+    -0.1825205665539139,
+    0.3075205665539139,
+    64
+   ],
+   "v90": [
+    -0.3782812500000007,
+    -2.3302615031144343,
+    1.5736990031144327,
+    64
+   ],
+   "v180": [
+    1.5135937499999998,
+    -1.0867200984859264,
+    4.113907598485926,
+    64
+   ],
+   "runs": 64
+  },
+  "by our runner: Monk 4 (WoC)": {
+   "in": [
+    0.8979591836734694,
+    0.8264950406893238,
+    0.969423326657615,
+    49
+   ],
+   "late": [
+    1.275733269681684,
+    1.1078835127392133,
+    1.443583026624155,
+    44
+   ],
+   "net": [
+    -0.017241379310344827,
+    -0.22199288460468172,
+    0.18751012598399205,
+    58
+   ],
+   "v90": [
+    -0.028793103448275036,
+    -2.479505973796464,
+    2.4219197668999137,
+    58
+   ],
+   "v180": [
+    -1.2518965517241376,
+    -3.622273469606893,
+    1.1184803661586178,
+    58
+   ],
+   "runs": 58
+  },
+  "by our runner: Monk 5 (WoC)": {
+   "in": [
+    0.9038461538461539,
+    0.8475425735917604,
+    0.9601497341005473,
+    52
+   ],
+   "late": [
+    1.5673272890638261,
+    1.3903664551071244,
+    1.7442881230205278,
+    47
+   ],
+   "net": [
+    -0.3275862068965517,
+    -0.5047877492208543,
+    -0.15038466457224903,
+    58
+   ],
+   "v90": [
+    -0.9186206896551723,
+    -2.8604983613133417,
+    1.023256982002997,
+    58
+   ],
+   "v180": [
+    0.8413793103448293,
+    -1.394467936092446,
+    3.0772265567821044,
+    58
+   ],
+   "runs": 58
+  },
+  "by our runner: Water Ele": {
+   "in": [
+    0.8837209302325582,
+    0.8023192141790777,
+    0.9651226462860386,
+    43
+   ],
+   "late": [
+    1.5623873028137012,
+    1.2896531391264785,
+    1.835121466500924,
+    38
+   ],
+   "net": [
+    -0.16,
+    -0.5355343563761158,
+    0.21553435637611576,
+    50
+   ],
+   "v90": [
+    2.193800000000001,
+    -1.3065347591116092,
+    5.694134759111611,
+    50
+   ],
+   "v180": [
+    1.8188000000000009,
+    -3.6120775840419097,
+    7.249677584041912,
+    50
+   ],
+   "runs": 50
+  },
+  "by our runner: Ranger": {
+   "in": [
+    0.696969696969697,
+    0.5545060611843657,
+    0.8394333327550283,
+    33
+   ],
+   "late": null,
+   "net": [
+    0.0,
+    -0.2508366962499782,
+    0.2508366962499782,
+    41
+   ],
+   "v90": [
+    -2.3221951219512205,
+    -4.838210949202067,
+    0.19382070529962636,
+    41
+   ],
+   "v180": [
+    0.03975609756097563,
+    -3.155659943489939,
+    3.23517213861189,
+    41
+   ],
+   "runs": 41
+  },
+  "by our runner: Prot": {
+   "in": [
+    0.6666666666666666,
+    0.5153486749558835,
+    0.8179846583774497,
+    30
+   ],
+   "late": null,
+   "net": [
+    0.13157894736842105,
+    -0.17253066679032988,
+    0.43568856152717195,
+    38
+   ],
+   "v90": [
+    -1.8368421052631578,
+    -4.419477315093833,
+    0.7457931045675179,
+    38
+   ],
+   "v180": [
+    -4.255000000000001,
+    -8.548872951399302,
+    0.03887295139930025,
+    38
+   ],
+   "runs": 38
+  },
+  "by our runner: 7 Monk": {
+   "in": null,
+   "late": null,
+   "net": [
+    -0.26666666666666666,
+    -0.4804072844666788,
+    -0.0529260488666545,
+    30
+   ],
+   "v90": [
+    1.0780000000000007,
+    -1.8921416207124189,
+    4.04814162071242,
+    30
+   ],
+   "v180": [
+    0.37000000000000083,
+    -1.963387465491872,
+    2.7033874654918737,
+    30
+   ],
+   "runs": 30
+  },
+  "by our runner's speed skills: the slowest third": {
+   "in": [
+    0.8079545454545455,
+    0.784383328758819,
+    0.831525762150272,
+    880
+   ],
+   "late": [
+    1.3770285086619267,
+    1.3186553379773382,
+    1.4354016793465152,
+    711
+   ],
+   "net": [
+    -0.1295238095238095,
+    -0.17866213203262019,
+    -0.08038548701499884,
+    1050
+   ],
+   "v90": [
+    -0.3516380952380954,
+    -0.8554199005327227,
+    0.15214371005653182,
+    1050
+   ],
+   "v180": [
+    0.12293333333333294,
+    -0.6252703635759247,
+    0.8711370302425905,
+    1050
+   ],
+   "runs": 1050
+  },
+  "by our runner's speed skills: the middle third": {
+   "in": [
+    0.7821011673151751,
+    0.7396879588737442,
+    0.824514375756606,
+    257
+   ],
+   "late": [
+    1.358991642262446,
+    1.2792904214949605,
+    1.4386928630299314,
+    201
+   ],
+   "net": [
+    0.022792022792022793,
+    -0.0495572773818868,
+    0.09514132296593238,
+    351
+   ],
+   "v90": [
+    -1.8837606837606842,
+    -2.8362311276431496,
+    -0.9312902398782187,
+    351
+   ],
+   "v180": [
+    -0.07957264957264959,
+    -1.455131989433301,
+    1.2959866902880017,
+    351
+   ],
+   "runs": 351
+  },
+  "by our runner's speed skills: the fastest third": {
+   "in": [
+    0.806970509383378,
+    0.770153420493264,
+    0.843787598273492,
+    373
+   ],
+   "late": [
+    1.3377218321528626,
+    1.2580013337770715,
+    1.4174423305286536,
+    301
+   ],
+   "net": [
+    0.034934497816593885,
+    -0.048866403660550575,
+    0.11873539929373834,
+    458
+   ],
+   "v90": [
+    -1.0765502183406113,
+    -1.9472944226752522,
+    -0.20580601400597032,
+    458
+   ],
+   "v180": [
+    -0.4465938864628819,
+    -1.6915940683100361,
+    0.7984062953842722,
+    458
+   ],
+   "runs": 458
+  },
+  "by our runner's self-defence: none on his bar": {
+   "in": [
+    0.7955449482895783,
+    0.7752748932738538,
+    0.8158150033053029,
+    1257
+   ],
+   "late": [
+    1.3888593056248915,
+    1.3391896848472986,
+    1.4385289264024843,
+    1000
+   ],
+   "net": [
+    -0.034482758620689655,
+    -0.07001145311515829,
+    0.0010459358737789776,
+    1537
+   ],
+   "v90": [
+    -0.9157449577098247,
+    -1.3618309808191482,
+    -0.46965893460050107,
+    1537
+   ],
+   "v180": [
+    -0.21416395575797012,
+    -0.8360490999123816,
+    0.40772118839644145,
+    1537
+   ],
+   "runs": 1537
+  },
+  "by our runner's self-defence: some on his bar": {
+   "in": [
+    0.841897233201581,
+    0.8062427802424481,
+    0.877551686160714,
+    253
+   ],
+   "late": [
+    1.2489181014389745,
+    1.169232865541881,
+    1.328603337336068,
+    213
+   ],
+   "net": [
+    -0.18322981366459629,
+    -0.2813832072229416,
+    -0.085076420106251,
+    322
+   ],
+   "v90": [
+    -0.3601863354037266,
+    -1.3754762458092302,
+    0.6551035750017772,
+    322
+   ],
+   "v180": [
+    0.7011801242236029,
+    -0.6226158476890127,
+    2.0249760961362187,
+    322
+   ],
+   "runs": 322
+  },
+  "by their team's snares: the fewest third": {
+   "in": [
+    0.8183520599250936,
+    0.789959842988822,
+    0.8467442768613652,
+    534
+   ],
+   "late": [
+    1.254971476541865,
+    1.1951209920804828,
+    1.314821961003247,
+    437
+   ],
+   "net": [
+    -0.08166409861325115,
+    -0.14678914967542767,
+    -0.016539047551074645,
+    649
+   ],
+   "v90": [
+    -0.4050385208012329,
+    -1.1916997236955436,
+    0.3816226820930777,
+    649
+   ],
+   "v180": [
+    0.1535439137134055,
+    -0.8718369195760948,
+    1.1789247470029058,
+    649
+   ],
+   "runs": 649
+  },
+  "by their team's snares: the middle third": {
+   "in": [
+    0.8191268191268192,
+    0.7878827187550498,
+    0.8503709194985886,
+    481
+   ],
+   "late": [
+    1.398940110169371,
+    1.329970692030475,
+    1.467909528308267,
+    394
+   ],
+   "net": [
+    -0.08631921824104234,
+    -0.14534203180339095,
+    -0.027296404678693736,
+    614
+   ],
+   "v90": [
+    -1.2582899022801302,
+    -1.9166803051289074,
+    -0.5998994994313529,
+    614
+   ],
+   "v180": [
+    -0.2043973941368079,
+    -1.1723467479295002,
+    0.7635519596558843,
+    614
+   ],
+   "runs": 614
+  },
+  "by their team's snares: the most third": {
+   "in": [
+    0.7717171717171717,
+    0.7395824569489363,
+    0.8038518864854071,
+    495
+   ],
+   "late": [
+    1.4535966559577644,
+    1.3731525277497267,
+    1.5340407841658021,
+    382
+   ],
+   "net": [
+    -0.010067114093959731,
+    -0.07686472889621723,
+    0.05673050070829777,
+    596
+   ],
+   "v90": [
+    -0.818825503355705,
+    -1.5417842463173748,
+    -0.0958667603940353,
+    596
+   ],
+   "v180": [
+    -0.13010067114093976,
+    -1.161682017099105,
+    0.9014806748172253,
+    596
+   ],
+   "runs": 596
+  },
+  "by who holds the stand: we hold it": {
+   "in": [
+    0.7602339181286549,
+    0.7345239815180907,
+    0.7859438547392191,
+    855
+   ],
+   "late": [
+    1.3854373234878337,
+    1.3326916237474036,
+    1.4381830232282637,
+    650
+   ],
+   "net": [
+    -0.0878316559926807,
+    -0.13840772400264975,
+    -0.03725558798271164,
+    1093
+   ],
+   "v90": [
+    -1.3513815187557185,
+    -1.902261511982236,
+    -0.8005015255292011,
+    1093
+   ],
+   "v180": [
+    -0.13916742909423607,
+    -0.9018502896134654,
+    0.6235154314249932,
+    1093
+   ],
+   "runs": 1093
+  },
+  "by who holds the stand: they hold it": {
+   "in": [
+    0.8595419847328244,
+    0.8386949194111877,
+    0.8803890500544611,
+    655
+   ],
+   "late": [
+    1.339866076313146,
+    1.276587986911717,
+    1.4031441657145751,
+    563
+   ],
+   "net": [
+    -0.020887728459530026,
+    -0.06771991872577292,
+    0.025944461806712865,
+    766
+   ],
+   "v90": [
+    -0.06060052219321166,
+    -0.7498323076675212,
+    0.6286312632810979,
+    766
+   ],
+   "v180": [
+    0.06360313315926881,
+    -0.8454375301409608,
+    0.9726437964594984,
+    766
+   ],
+   "runs": 766
+  }
+ },
+ "as_it_fell": {
+  "Their single run; we hold the stand": {
+   "a runner within 15 s": {
+    "cases": 268,
+    "win chance at the start": 58.51552238805969,
+    "the 60 s before": 0.6755172413793101,
+    "their flag in": 90.67164179104478,
+    "flags": -0.45812030075187965,
+    "net kills": 0.30223880597014924,
+    "own boosts": 0.21641791044776118,
+    "their boosts": 0.05223880597014925,
+    "net pit NPCs": 0.33955223880597013,
+    "win points": 1.6258208955223878
+   },
+   "a runner 15 to 90 s on": {
+    "cases": 987,
+    "win chance at the start": 60.90457953394124,
+    "the 60 s before": 0.6328644763860368,
+    "their flag in": 91.08409321175279,
+    "flags": -0.5514984709480122,
+    "net kills": 0.5187436676798379,
+    "own boosts": 0.24012158054711247,
+    "their boosts": 0.06585612968591692,
+    "net pit NPCs": 0.17831813576494426,
+    "win points": -1.0809726443768994
+   },
+   "no runner for 90 s": {
+    "cases": 794,
+    "win chance at the start": 59.08294710327456,
+    "the 60 s before": 0.20520460358056283,
+    "their flag in": 55.2896725440806,
+    "flags": -0.7481916329284751,
+    "net kills": 0.947103274559194,
+    "own boosts": 0.6196473551637279,
+    "their boosts": 0.17002518891687657,
+    "net pit NPCs": 0.41435768261964734,
+    "win points": 0.312695214105793
+   },
+   "  no runner, their flag got in": {
+    "cases": 439,
+    "win chance at the start": 45.00831435079727,
+    "the 60 s before": -1.3141801385681293,
+    "their flag in": 100.0,
+    "flags": -1.1709722222222223,
+    "net kills": -0.7289293849658315,
+    "own boosts": 0.2733485193621868,
+    "their boosts": 0.3052391799544419,
+    "net pit NPCs": -0.5808656036446469,
+    "win points": -2.8310706150341685
+   },
+   "  no runner, their flag did not": {
+    "cases": 355,
+    "win chance at the start": 76.48791549295775,
+    "the 60 s before": 2.09028653295129,
+    "their flag in": 0.0,
+    "flags": -0.15711974110032362,
+    "net kills": 3.019718309859155,
+    "own boosts": 1.047887323943662,
+    "their boosts": 0.0028169014084507044,
+    "net pit NPCs": 1.6450704225352113,
+    "win points": 4.200338028169013
+   }
+  },
+  "Their single run; they hold the stand": {
+   "a runner within 15 s": {
+    "cases": 331,
+    "win chance at the start": 44.12939577039275,
+    "the 60 s before": -0.9419753086419749,
+    "their flag in": 78.54984894259819,
+    "flags": 0.43850152905198775,
+    "net kills": -0.1268882175226586,
+    "own boosts": 0.054380664652567974,
+    "their boosts": 0.1540785498489426,
+    "net pit NPCs": -0.1148036253776435,
+    "win points": 0.8219335347432023
+   },
+   "a runner 15 to 90 s on": {
+    "cases": 418,
+    "win chance at the start": 42.13602870813397,
+    "the 60 s before": -1.8451507537688445,
+    "their flag in": 70.33492822966507,
+    "flags": 0.31746987951807226,
+    "net kills": -0.423444976076555,
+    "own boosts": 0.023923444976076555,
+    "their boosts": 0.2607655502392344,
+    "net pit NPCs": -0.28708133971291866,
+    "win points": -0.3620095693779904
+   },
+   "no runner for 90 s": {
+    "cases": 220,
+    "win chance at the start": 35.061136363636365,
+    "the 60 s before": -2.86037037037037,
+    "their flag in": 32.72727272727273,
+    "flags": -0.025352112676056332,
+    "net kills": -0.9045454545454545,
+    "own boosts": 0.17272727272727273,
+    "their boosts": 0.5818181818181818,
+    "net pit NPCs": -0.7227272727272728,
+    "win points": -1.3325909090909085
+   },
+   "  no runner, their flag got in": {
+    "cases": 72,
+    "win chance at the start": 36.62569444444445,
+    "the 60 s before": -3.557571428571429,
+    "their flag in": 100.0,
+    "flags": -0.24597222222222223,
+    "net kills": -1.125,
+    "own boosts": 0.027777777777777776,
+    "their boosts": 0.20833333333333334,
+    "net pit NPCs": -0.6388888888888888,
+    "win points": -3.456249999999999
+   },
+   "  no runner, their flag did not": {
+    "cases": 148,
+    "win chance at the start": 34.3,
+    "the 60 s before": -2.5260958904109585,
+    "their flag in": 0.0,
+    "flags": 0.08730496453900707,
+    "net kills": -0.7972972972972973,
+    "own boosts": 0.24324324324324326,
+    "their boosts": 0.7635135135135135,
+    "net pit NPCs": -0.7635135135135135,
+    "win points": -0.2994594594594594
+   }
+  },
+  "Our flag just in, their single run still on its way: run again, or not (from our cap)": {
+   "a runner within 15 s": {
+    "cases": 374,
+    "win chance at the start": 49.25935828877005,
+    "the 60 s before": -0.09082872928176784,
+    "their flag in": 94.38502673796792,
+    "flags": 0.4361246612466125,
+    "net kills": -0.21390374331550802,
+    "own boosts": 0.045454545454545456,
+    "their boosts": 0.0962566844919786,
+    "net pit NPCs": -0.06684491978609626,
+    "win points": 1.0447058823529407
+   },
+   "a runner 15 to 90 s on": {
+    "cases": 370,
+    "win chance at the start": 49.65305405405406,
+    "the 60 s before": -0.6587811634349032,
+    "their flag in": 91.62162162162161,
+    "flags": 0.3534520547945205,
+    "net kills": 0.04054054054054054,
+    "own boosts": 0.04594594594594595,
+    "their boosts": 0.11351351351351352,
+    "net pit NPCs": -0.14324324324324325,
+    "win points": 1.5498378378378377
+   },
+   "no runner for 90 s": {
+    "cases": 203,
+    "win chance at the start": 43.82029556650246,
+    "the 60 s before": -0.5435897435897432,
+    "their flag in": 68.96551724137932,
+    "flags": 0.05035897435897436,
+    "net kills": -0.6059113300492611,
+    "own boosts": 0.270935960591133,
+    "their boosts": 0.28078817733990147,
+    "net pit NPCs": -0.10344827586206896,
+    "win points": -1.6532019704433498
+   },
+   "  no runner, their flag got in": {
+    "cases": 140,
+    "win chance at the start": 34.083000000000006,
+    "the 60 s before": -0.8017424242424237,
+    "their flag in": 100.0,
+    "flags": -0.2678832116788321,
+    "net kills": -2.1285714285714286,
+    "own boosts": 0.02142857142857143,
+    "their boosts": 0.40714285714285714,
+    "net pit NPCs": -0.9,
+    "win points": -4.1734285714285715
+   },
+   "  no runner, their flag did not": {
+    "cases": 63,
+    "win chance at the start": 65.45873015873016,
+    "the 60 s before": -0.0026984126984121405,
+    "their flag in": 0.0,
+    "flags": 0.8020689655172413,
+    "net kills": 2.7777777777777777,
+    "own boosts": 0.8253968253968254,
+    "their boosts": 0.0,
+    "net pit NPCs": 1.6666666666666667,
+    "win points": 3.9473015873015873
+   }
+  }
+ },
+ "factors": {
+  "Their single run; they hold the stand; 15 s after their runner set off": {
+   "Numbers at the main fight": {
+    "matters": null,
+    "gap": [
+     1.7032724023015402,
+     -2.115505400804985,
+     5.281779816004431
+    ],
+    "groups": {
+     "even": {
+      "held off": 224,
+      "sent": 119,
+      "worth": [
+       -2.5636578249738697,
+       -5.3606119351891435,
+       -0.15689805841543056
+      ]
+     },
+     "we are up": {
+      "held off": 220,
+      "sent": 105,
+      "worth": [
+       -2.2915188255062557,
+       -5.162833921833052,
+       1.157056563465387
+      ]
+     },
+     "we are down": {
+      "held off": 194,
+      "sent": 107,
+      "worth": [
+       -0.8603854226723295,
+       -3.8491874819168252,
+       2.030580627610864
+      ]
+     }
+    }
+   },
+   "Their morale": {
+    "matters": null,
+    "gap": [
+     0.7637000708763517,
+     -3.7070181845267074,
+     4.984413186056462
+    ],
+    "groups": {
+     "little or none": {
+      "held off": 536,
+      "sent": 269,
+      "worth": [
+       -1.871563141468173,
+       -3.5236678395468757,
+       -0.2939176245518651
+      ]
+     },
+     "two deaths' worth of penalty or more": {
+      "held off": 102,
+      "sent": 62,
+      "worth": [
+       -2.6352632123445248,
+       -6.49534909206004,
+       1.2715911049723472
+      ]
+     }
+    }
+   },
+   "Our morale": {
+    "matters": null,
+    "gap": [
+     2.3659189686394777,
+     -0.8427290448606485,
+     5.935540773618928
+    ],
+    "groups": {
+     "little or none": {
+      "held off": 417,
+      "sent": 238,
+      "worth": [
+       -2.73490118463469,
+       -4.698001213406492,
+       -0.9172506897920755
+      ]
+     },
+     "two deaths' worth of penalty or more": {
+      "held off": 221,
+      "sent": 93,
+      "worth": [
+       -0.3689822159952125,
+       -3.202017959133482,
+       2.9362173127882074
+      ]
+     }
+    }
+   },
+   "Their runner": {
+    "matters": "matters",
+    "gap": [
+     8.915715826129016,
+     2.1183797026232027,
+     14.271451610006698
+    ],
+    "groups": {
+     "a midline player": {
+      "held off": 353,
+      "sent": 182,
+      "worth": [
+       -2.566908948112604,
+       -4.4457381679588845,
+       -0.39567861916302566
+      ]
+     },
+     "a frontline player": {
+      "held off": 196,
+      "sent": 118,
+      "worth": [
+       -3.485459177614641,
+       -6.515997158659026,
+       -0.44910605800290776
+      ]
+     },
+     "a backline monk": {
+      "held off": 89,
+      "sent": 31,
+      "worth": [
+       5.430256648514375,
+       0.05586672247769034,
+       10.004487117189475
+      ]
+     }
+    }
+   },
+   "Where our main team stands": {
+    "matters": null,
+    "gap": [
+     1.1400655038813094,
+     -4.755647844648325,
+     7.589549736687423
+    ],
+    "groups": {
+     "at the stand": {
+      "held off": 418,
+      "sent": 233,
+      "worth": [
+       -1.5883359100914274,
+       -3.358964299759255,
+       0.14085854587554508
+      ]
+     },
+     "on our own side": {
+      "held off": 175,
+      "sent": 81,
+      "worth": [
+       -2.718163710495098,
+       -6.127868294954139,
+       0.8601526826480048
+      ]
+     },
+     "on their side of the stand": {
+      "held off": 41,
+      "sent": 17,
+      "worth": [
+       -2.728401413972737,
+       -9.209254928185116,
+       2.6899510018650474
+      ]
+     }
+    }
+   },
+   "Seconds to their boost": {
+    "matters": null,
+    "gap": [
+     0.6657359957156403,
+     -4.329626131938383,
+     5.87841400922564
+    ],
+    "groups": {
+     "60 s or more": {
+      "held off": 538,
+      "sent": 298,
+      "worth": [
+       -2.085147505515167,
+       -3.8528394949259326,
+       -0.24686998144030362
+      ]
+     },
+     "under 60 s": {
+      "held off": 100,
+      "sent": 33,
+      "worth": [
+       -1.4194115097995268,
+       -6.260958220853785,
+       3.0254421005773717
+      ]
+     }
+    }
+   },
+   "The flag can beat the boost": {
+    "matters": null,
+    "gap": [
+     1.2942488601944095,
+     -4.506846866300253,
+     6.245940771567044
+    ],
+    "groups": {
+     "yes": {
+      "held off": 569,
+      "sent": 305,
+      "worth": [
+       -2.1213191548608923,
+       -3.8604640484184225,
+       -0.37552128902035264
+      ]
+     },
+     "no": {
+      "held off": 69,
+      "sent": 26,
+      "worth": [
+       -0.8270702946664827,
+       -6.855466317304999,
+       3.8676215101121896
+      ]
+     }
+    }
+   },
+   "The base res": {
+    "matters": null,
+    "gap": [
+     0.3481144022493363,
+     -2.818396468717367,
+     4.271789261447176
+    ],
+    "groups": {
+     "later": {
+      "held off": 422,
+      "sent": 238,
+      "worth": [
+       -1.9196187149293409,
+       -3.855284006282625,
+       0.055936358327029
+      ]
+     },
+     "within 40 s": {
+      "held off": 216,
+      "sent": 93,
+      "worth": [
+       -2.267733117178677,
+       -4.9518623585919,
+       0.4445983782610124
+      ]
+     }
+    }
+   },
+   "Flag lead before their run": {
+    "matters": null,
+    "gap": [
+     0.8176342866726314,
+     -2.5583379850432717,
+     3.8869504374272723
+    ],
+    "groups": {
+     "we are behind (half a flag or more)": {
+      "held off": 350,
+      "sent": 200,
+      "worth": [
+       -1.5081180786827009,
+       -4.183674903203137,
+       0.7797215128398339
+      ]
+     },
+     "level": {
+      "held off": 277,
+      "sent": 129,
+      "worth": [
+       -2.3257523653553323,
+       -4.320001898068793,
+       -0.10507280482514303
+      ]
+     }
+    }
+   },
+   "Strength": {
+    "matters": null,
+    "gap": [
+     5.267031289375919,
+     -0.40063956120877026,
+     10.593894302297883
+    ],
+    "groups": {
+     "we are the weaker team": {
+      "held off": 306,
+      "sent": 136,
+      "worth": [
+       -0.7610182291279906,
+       -2.6664038566725585,
+       1.040432752048404
+      ]
+     },
+     "we are the stronger team": {
+      "held off": 231,
+      "sent": 134,
+      "worth": [
+       -1.2834005459558893,
+       -3.9368837763591475,
+       1.5805977796865167
+      ]
+     },
+     "close": {
+      "held off": 101,
+      "sent": 61,
+      "worth": [
+       -6.028049518503909,
+       -11.150947418006583,
+       -1.2881123002133108
+      ]
+     }
+    }
+   },
+   "Our snares, to slow their flag": {
+    "matters": "may matter",
+    "gap": [
+     3.9269260571427322,
+     0.17088274413407115,
+     7.4553845836398445
+    ],
+    "groups": {
+     "the middle third": {
+      "held off": 205,
+      "sent": 123,
+      "worth": [
+       -3.788101500018081,
+       -6.43467180262319,
+       -1.124497988515321
+      ]
+     },
+     "the fewest third": {
+      "held off": 217,
+      "sent": 108,
+      "worth": [
+       0.13882455712465136,
+       -2.2597622431965867,
+       2.8765383078306073
+      ]
+     },
+     "the most third": {
+      "held off": 216,
+      "sent": 100,
+      "worth": [
+       -2.269619173364893,
+       -5.483221770589057,
+       1.127974406078283
+      ]
+     }
+    }
+   },
+   "How long their flag should take": {
+    "matters": null,
+    "gap": [
+     2.1423346459063195,
+     -1.4348922019923889,
+     5.795596750045731
+    ],
+    "groups": {
+     "45 s or more": {
+      "held off": 449,
+      "sent": 209,
+      "worth": [
+       -1.240376496017617,
+       -3.1882324168365814,
+       0.6589680052756477
+      ]
+     },
+     "under 45 s": {
+      "held off": 189,
+      "sent": 121,
+      "worth": [
+       -3.382711141923936,
+       -6.43566795529458,
+       -0.1726509115998927
+      ]
+     }
+    }
+   }
+  },
+  "Their single run; we hold the stand; 15 s after their runner set off": {
+   "Numbers at the main fight": {
+    "matters": "may matter",
+    "gap": [
+     5.4283841541815026,
+     0.6703616486097844,
+     10.681314959311687
+    ],
+    "groups": {
+     "we are up": {
+      "held off": 673,
+      "sent": 99,
+      "worth": [
+       -1.904204152345844,
+       -4.873515321452402,
+       1.1804665981754985
+      ]
+     },
+     "we are down": {
+      "held off": 552,
+      "sent": 97,
+      "worth": [
+       0.47157188039394216,
+       -2.4923534347191865,
+       3.581325196396761
+      ]
+     },
+     "even": {
+      "held off": 556,
+      "sent": 72,
+      "worth": [
+       -4.956812273787561,
+       -9.23094487653927,
+       -1.0436939467778976
+      ]
+     }
+    }
+   },
+   "Their morale": {
+    "matters": null,
+    "gap": [
+     1.5829687091555398,
+     -1.9801974597563956,
+     5.72733861250606
+    ],
+    "groups": {
+     "little or none": {
+      "held off": 1062,
+      "sent": 192,
+      "worth": [
+       -2.2815347029621247,
+       -4.6558286681647525,
+       -0.06507501286181346
+      ]
+     },
+     "two deaths' worth of penalty or more": {
+      "held off": 719,
+      "sent": 76,
+      "worth": [
+       -0.698565993806585,
+       -3.680541308813701,
+       2.936201927174408
+      ]
+     }
+    }
+   },
+   "Our morale": {
+    "matters": null,
+    "gap": [
+     2.245450225710957,
+     -1.3179044794514245,
+     5.791558216997246
+    ],
+    "groups": {
+     "little or none": {
+      "held off": 1364,
+      "sent": 212,
+      "worth": [
+       -2.279568372618416,
+       -4.3836438692848185,
+       -0.06750028671498154
+      ]
+     },
+     "two deaths' worth of penalty or more": {
+      "held off": 417,
+      "sent": 56,
+      "worth": [
+       -0.034118146907458846,
+       -2.8844308171449113,
+       3.121792512207785
+      ]
+     }
+    }
+   },
+   "Their runner": {
+    "matters": "may matter",
+    "gap": [
+     5.3369430913381475,
+     0.32498265150992495,
+     10.337410917830603
+    ],
+    "groups": {
+     "a midline player": {
+      "held off": 845,
+      "sent": 139,
+      "worth": [
+       -3.447901198709169,
+       -5.816841367249418,
+       -0.6638596743122387
+      ]
+     },
+     "a frontline player": {
+      "held off": 711,
+      "sent": 105,
+      "worth": [
+       -0.5910480608895545,
+       -3.7835226564596507,
+       2.4882615580718332
+      ]
+     },
+     "a backline monk": {
+      "held off": 225,
+      "sent": 24,
+      "worth": [
+       1.8890418926289787,
+       -2.076714264349213,
+       6.820405333457699
+      ]
+     }
+    }
+   },
+   "Where our main team stands": {
+    "matters": "may matter",
+    "gap": [
+     5.27550811461634,
+     1.121195076943515,
+     9.486103761240695
+    ],
+    "groups": {
+     "at the stand": {
+      "held off": 897,
+      "sent": 176,
+      "worth": [
+       -3.1942601960067885,
+       -5.3583271628759706,
+       -0.8740244682442652
+      ]
+     },
+     "on their side of the stand": {
+      "held off": 604,
+      "sent": 36,
+      "worth": [
+       -1.4502116409689882,
+       -5.637125566479824,
+       2.85818731722929
+      ]
+     },
+     "on our own side": {
+      "held off": 272,
+      "sent": 56,
+      "worth": [
+       2.081247918609552,
+       -1.719979483851044,
+       6.195161227454785
+      ]
+     }
+    }
+   },
+   "Seconds to our boost": {
+    "matters": null,
+    "gap": [
+     0.9769264353628362,
+     -5.900700676626195,
+     6.8285015311489365
+    ],
+    "groups": {
+     "60 s or more": {
+      "held off": 1373,
+      "sent": 229,
+      "worth": [
+       -1.7219271728756507,
+       -3.7513954399145084,
+       0.25537015297910826
+      ]
+     },
+     "under 60 s": {
+      "held off": 408,
+      "sent": 39,
+      "worth": [
+       -2.698853608238487,
+       -7.812408785896201,
+       3.6108384795587396
+      ]
+     }
+    }
+   },
+   "The flag can beat the boost": {
+    "matters": null,
+    "gap": [
+     4.333737644824945,
+     -0.7473975385105973,
+     9.722375459545805
+    ],
+    "groups": {
+     "yes": {
+      "held off": 1523,
+      "sent": 242,
+      "worth": [
+       -1.3742012140391369,
+       -3.4314123412027393,
+       0.49652325777555123
+      ]
+     },
+     "no": {
+      "held off": 258,
+      "sent": 26,
+      "worth": [
+       -5.707938858864082,
+       -10.30955359188567,
+       -1.401109538345715
+      ]
+     }
+    }
+   },
+   "The base res": {
+    "matters": null,
+    "gap": [
+     0.12227103235774361,
+     -4.044673911715831,
+     4.035712313910432
+    ],
+    "groups": {
+     "later": {
+      "held off": 1267,
+      "sent": 181,
+      "worth": [
+       -1.7805148858066309,
+       -3.991220497196198,
+       0.7068606377792886
+      ]
+     },
+     "within 40 s": {
+      "held off": 514,
+      "sent": 87,
+      "worth": [
+       -1.9027859181643745,
+       -4.742728109220531,
+       1.2153922702456745
+      ]
+     }
+    }
+   },
+   "Flag lead before their run": {
+    "matters": "matters",
+    "gap": [
+     5.991025917698545,
+     1.6178522524125927,
+     9.944373512022418
+    ],
+    "groups": {
+     "we are ahead (half a flag or more)": {
+      "held off": 1550,
+      "sent": 231,
+      "worth": [
+       -2.6389296110152145,
+       -4.583171225058962,
+       -0.8374318111398091
+      ]
+     },
+     "level": {
+      "held off": 231,
+      "sent": 37,
+      "worth": [
+       3.352096306683331,
+       -0.6765664625607,
+       7.156293454154198
+      ]
+     }
+    }
+   },
+   "Strength": {
+    "matters": null,
+    "gap": [
+     4.65079659617466,
+     -1.05666812411071,
+     10.316756149528201
+    ],
+    "groups": {
+     "we are the stronger team": {
+      "held off": 849,
+      "sent": 129,
+      "worth": [
+       0.01603243664002485,
+       -1.858090750545247,
+       2.1566220164027587
+      ]
+     },
+     "we are the weaker team": {
+      "held off": 633,
+      "sent": 86,
+      "worth": [
+       -2.6607786162061196,
+       -6.2544167716535926,
+       0.8808488961203678
+      ]
+     },
+     "close": {
+      "held off": 299,
+      "sent": 53,
+      "worth": [
+       -4.634764159534635,
+       -9.681532943943491,
+       0.6986652860552199
+      ]
+     }
+    }
+   },
+   "Our snares, to slow their flag": {
+    "matters": "may matter",
+    "gap": [
+     4.0881106991296665,
+     0.25648739198238885,
+     7.956098056548324
+    ],
+    "groups": {
+     "the fewest third": {
+      "held off": 651,
+      "sent": 102,
+      "worth": [
+       -3.7202829836692954,
+       -5.747201425847917,
+       -1.4867268652836858
+      ]
+     },
+     "the most third": {
+      "held off": 592,
+      "sent": 83,
+      "worth": [
+       0.3678277154603715,
+       -3.1306332661064453,
+       3.7018696215602604
+      ]
+     },
+     "the middle third": {
+      "held off": 538,
+      "sent": 83,
+      "worth": [
+       -1.695864641503258,
+       -5.6203265787319125,
+       2.459784581947096
+      ]
+     }
+    }
+   },
+   "How long their flag should take": {
+    "matters": "may matter",
+    "gap": [
+     3.461090892863926,
+     0.6307418834464795,
+     6.745690102657939
+    ],
+    "groups": {
+     "under 45 s": {
+      "held off": 985,
+      "sent": 136,
+      "worth": [
+       -3.532482126545598,
+       -6.156000803064098,
+       -0.9382371201844878
+      ]
+     },
+     "45 s or more": {
+      "held off": 796,
+      "sent": 132,
+      "worth": [
+       -0.071391233681672,
+       -2.2517590002484495,
+       2.0712794446539884
+      ]
+     }
+    }
+   }
+  },
+  "Our flag just in, their single run still on its way; 15 s after our cap": {
+   "Numbers at the main fight": {
+    "matters": null,
+    "gap": [
+     4.2534037683962325,
+     -0.6119701161588145,
+     8.066772107740938
+    ],
+    "groups": {
+     "we are up": {
+      "held off": 224,
+      "sent": 163,
+      "worth": [
+       2.0929768567720513,
+       -1.135685968878877,
+       5.330894866684917
+      ]
+     },
+     "we are down": {
+      "held off": 201,
+      "sent": 105,
+      "worth": [
+       -2.1604269116241817,
+       -5.307535305992903,
+       1.3179737111337142
+      ]
+     },
+     "even": {
+      "held off": 148,
+      "sent": 106,
+      "worth": [
+       -0.05564154612093164,
+       -3.63815008911605,
+       3.6382687465036185
+      ]
+     }
+    }
+   },
+   "Their morale": {
+    "matters": null,
+    "gap": [
+     2.9699885936869985,
+     -1.5821383493216337,
+     7.804430587166825
+    ],
+    "groups": {
+     "little or none": {
+      "held off": 419,
+      "sent": 285,
+      "worth": [
+       -0.9564450502819429,
+       -3.552796247695068,
+       1.36709451315654
+      ]
+     },
+     "two deaths' worth of penalty or more": {
+      "held off": 154,
+      "sent": 89,
+      "worth": [
+       2.0135435434050555,
+       -1.9172647144099417,
+       6.087852757163126
+      ]
+     }
+    }
+   },
+   "Our morale": {
+    "matters": null,
+    "gap": [
+     0.09341267398022521,
+     -4.109066495893318,
+     4.73514770759144
+    ],
+    "groups": {
+     "little or none": {
+      "held off": 425,
+      "sent": 300,
+      "worth": [
+       -0.09332748480407344,
+       -2.492437009140875,
+       2.3580631951355895
+      ]
+     },
+     "two deaths' worth of penalty or more": {
+      "held off": 148,
+      "sent": 74,
+      "worth": [
+       8.518917615177313e-05,
+       -3.7930036453126768,
+       3.7852887579492385
+      ]
+     }
+    }
+   },
+   "Their runner": {
+    "matters": null,
+    "gap": [
+     3.433252621225702,
+     -5.1926481999992316,
+     12.222214177563718
+    ],
+    "groups": {
+     "a midline player": {
+      "held off": 311,
+      "sent": 179,
+      "worth": [
+       -0.4009609604356984,
+       -2.7125054538611613,
+       2.2683201378858677
+      ]
+     },
+     "a frontline player": {
+      "held off": 200,
+      "sent": 159,
+      "worth": [
+       1.3014722278066304,
+       -2.1881216270617925,
+       4.37027401163213
+      ]
+     },
+     "a backline monk": {
+      "held off": 62,
+      "sent": 36,
+      "worth": [
+       -2.1317803934190716,
+       -11.493222589269502,
+       5.492529141383874
+      ]
+     }
+    }
+   },
+   "Where our main team stands": {
+    "matters": "may matter",
+    "gap": [
+     4.813974217431112,
+     0.3726163838823397,
+     11.017273295823134
+    ],
+    "groups": {
+     "at the stand": {
+      "held off": 406,
+      "sent": 287,
+      "worth": [
+       1.134716966284244,
+       -0.9716276115544622,
+       3.6183877956905204
+      ]
+     },
+     "on our own side": {
+      "held off": 92,
+      "sent": 61,
+      "worth": [
+       -3.6792572511468684,
+       -8.883983383699944,
+       0.5024540901035006
+      ]
+     },
+     "on their side of the stand": {
+      "held off": 74,
+      "sent": 26,
+      "worth": [
+       -1.9558160556754232,
+       -7.327307132511754,
+       2.9208833669904095
+      ]
+     }
+    }
+   },
+   "The base res": {
+    "matters": null,
+    "gap": [
+     2.8844584018518526,
+     -0.7399597708668967,
+     6.727809058538397
+    ],
+    "groups": {
+     "later": {
+      "held off": 391,
+      "sent": 270,
+      "worth": [
+       -0.9150051239277474,
+       -3.277805075071551,
+       1.325816603394885
+      ]
+     },
+     "within 40 s": {
+      "held off": 182,
+      "sent": 104,
+      "worth": [
+       1.9694532779241052,
+       -1.2231677500355258,
+       5.0510683996438095
+      ]
+     }
+    }
+   },
+   "Flag lead before their run": {
+    "matters": null,
+    "gap": [
+     3.7502605847365063,
+     -0.7404196543372822,
+     8.662769250553755
+    ],
+    "groups": {
+     "we are ahead (half a flag or more)": {
+      "held off": 383,
+      "sent": 150,
+      "worth": [
+       -1.5100280416620988,
+       -4.0817627675573185,
+       0.957356552219288
+      ]
+     },
+     "level": {
+      "held off": 190,
+      "sent": 125,
+      "worth": [
+       2.2402325430744074,
+       -1.197554211744026,
+       5.977923235745172
+      ]
+     }
+    }
+   },
+   "Strength": {
+    "matters": null,
+    "gap": [
+     3.8005655740812787,
+     -1.8990060603773973,
+     8.59051903314037
+    ],
+    "groups": {
+     "we are the weaker team": {
+      "held off": 243,
+      "sent": 153,
+      "worth": [
+       0.26218797521302717,
+       -2.931674251872296,
+       3.395724270849356
+      ]
+     },
+     "we are the stronger team": {
+      "held off": 243,
+      "sent": 142,
+      "worth": [
+       0.4213727016078104,
+       -2.31886621261308,
+       2.897681321446604
+      ]
+     },
+     "close": {
+      "held off": 87,
+      "sent": 79,
+      "worth": [
+       -3.3791928724734683,
+       -7.684348609521284,
+       1.4837186249840153
+      ]
+     }
+    }
+   },
+   "Our snares, to slow their flag": {
+    "matters": null,
+    "gap": [
+     2.478670134399893,
+     -2.0928177039304217,
+     6.875412606660695
+    ],
+    "groups": {
+     "the fewest third": {
+      "held off": 196,
+      "sent": 144,
+      "worth": [
+       -1.1726024570420055,
+       -4.213771390725819,
+       2.3550779660215473
+      ]
+     },
+     "the most third": {
+      "held off": 205,
+      "sent": 107,
+      "worth": [
+       1.3060676773578876,
+       -2.216988581425585,
+       5.0578462551922705
+      ]
+     },
+     "the middle third": {
+      "held off": 172,
+      "sent": 123,
+      "worth": [
+       -0.23154567339090254,
+       -3.2119370768140025,
+       2.8449106450759714
+      ]
+     }
+    }
+   },
+   "How long their flag should take": {
+    "matters": "may matter",
+    "gap": [
+     5.1829531054935485,
+     1.63990489067559,
+     9.470137851010152
+    ],
+    "groups": {
+     "under 45 s": {
+      "held off": 441,
+      "sent": 291,
+      "worth": [
+       1.0969917069358088,
+       -1.0341021351356268,
+       3.428450334068998
+      ]
+     },
+     "45 s or more": {
+      "held off": 132,
+      "sent": 83,
+      "worth": [
+       -4.08596139855774,
+       -7.802190092834927,
+       -1.0153415919543027
+      ]
+     }
+    }
+   }
+  }
+ },
+ "priced_by": {
+  "the win model": 7862
+ }
+}

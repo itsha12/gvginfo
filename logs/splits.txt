@@ -1,0 +1,414 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+The answer to a split (R-558), stage 1, on 1007 matches: 3369 splits in 812 matches, each read from the side of the team it is sent against; set aside, a push team and a defence team (R-487), no split: 76; set aside, flag lead not read: 30; set aside, no winner recorded: 6
+
+A. The clock of a split, from the second it is told (R-562)
+   it can first do something (their footmen, base or pit, or a defender on it) 8 s after it is told (the middle half 0 to 18 s)
+   the first defender is on it 10 s after it is told (the middle half 0 to 22 s); no defender ever: 193 (6%)
+   it lasts 86 s (the middle half 48 to 148 s)
+   by the second after it is told: still on their ground, and of those with a defender on it
+       0 s:  1511 of 3369 on their ground (45%); a defender on it in 62% of those
+      15 s:  3041 of 3369 on their ground (90%); a defender on it in 66% of those
+      20 s:  3144 of 3369 on their ground (93%); a defender on it in 70% of those
+      30 s:  2944 of 3369 on their ground (87%); a defender on it in 78% of those
+      40 s:  2686 of 3369 on their ground (80%); a defender on it in 84% of those
+      45 s:  2522 of 3369 on their ground (75%); a defender on it in 86% of those
+      60 s:  2168 of 3369 on their ground (64%); a defender on it in 89% of those
+      90 s:  1538 of 3369 on their ground (46%); a defender on it in 90% of those
+   read 20 s in: 3144 splits on their ground (225 over by then or not yet there): one player 1512, two players 608, three players 574, four or more 450
+   read 40 s in: 2686 splits on their ground (683 over by then or not yet there): one player 1063, two players 544, three players 574, four or more 505
+
+B. The readings: what any player knows, asked of the answer read 20 s in (3144 splits). Each is two groups set side by side with a 90% range over whole matches.
+   S1 a split nobody defends takes more pit NPCs than a defended one (3 min): nobody on it 0.66 (924); defended 0.30 (2220); difference +0.36 (+0.29 to +0.43)   HOLDS
+   S2 undefended, two or more take more pit NPCs than one player (3 min): two or more 0.75 (231); one player 0.63 (693); difference +0.12 (-0.03 to +0.27)   not clear
+   S3 a defender there within 15 s, fewer pit NPCs than one there after 45 s or never (3 min): within 15 s 0.31 (1993); after 45 s or never 0.99 (336); difference -0.68 (-0.81 to -0.55)   HOLDS
+   S4 fewer defenders than the split, more pit NPCs than a mirror or more (3 min): fewer than the split 0.50 (720); mirror or more 0.19 (1422); difference +0.31 (+0.25 to +0.37)   HOLDS
+   S5 the whole team on it, a split player dies more often than against a mirror (90 s): the whole team 53% (78); mirror 15% (1012); difference +38% (+27 to +48)   HOLDS
+   S6 one or more extra defenders, a split player dies more often than against a mirror (90 s): extra defenders 21% (410); mirror 15% (1012); difference +6% (+3 to +10)   HOLDS
+   S7 fewer defenders than the split, a defender dies more often than in a mirror or more (90 s): fewer than the split 18% (720); mirror or more 8% (1422); difference +11% (+8 to +13)   HOLDS
+
+C. As it fell: what followed each answer, for the team the split is sent against (a description set against no like spot: who answers how follows the spot)
+   started at = that team's chance of winning when the split is told; 60 s before = what the minute before had done to it, in win points; pit NPCs, split and defender deaths are the split's own;
+   net kills (theirs minus ours), flags and win points are over the whole map, 90 and 180 s from the telling.
+
+   A split of one player, the answer read 20 s in (1512)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                337         55%         +1.5         0.73          0.93           154              11%                 3%      +0.68   +0.01        -0.5         -1.0
+     a defender on his way        356         59%         +0.7         0.25          0.35           113              22%                 7%      +0.85   -0.01        +1.4         +1.5
+     one defender, a monk         226         52%         +1.8         0.10          0.20           179              10%                 4%      +0.48   +0.05        +0.5         +1.2
+     one defender, not a monk     381         53%         +1.6         0.08          0.19            51              15%                 6%      +0.25   +0.06        +0.1         +0.9
+     add one                      109         42%         -0.6         0.15          0.19           145              18%                 8%      -0.25   +0.18        +0.9         +1.9
+     two or more extra             35         50%         +1.5         0.09          0.11           104              37%                 6%      +0.43   +0.24        +3.0         +1.4
+     a collapse                    44         51%         +3.0         0.02          0.02            42              25%                 2%      +0.55   +0.33        +1.9         -3.1
+     the whole team                24         68%         +3.5         0.12          0.29           278              62%                 0%      +1.42   +0.05        -0.8        -10.3   (under the floor)
+
+   A split of two players, the answer read 20 s in (608)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                 37         62%         +0.8         0.49          0.51           223              16%                11%      +0.65   +0.10        -1.3         -3.2
+     a defender on his way         94         61%         -0.3         0.32          0.54           415              20%                13%      +0.94   +0.12        +0.8         +0.5
+     one defender                 194         54%         +0.3         0.26          0.46           201              18%                12%      +0.47   -0.09        +1.4         +2.3
+     mirror                       145         53%         +1.2         0.18          0.27           271              20%                 8%      +0.21   +0.08        +1.3         +2.2
+     add one                       59         51%         -0.1         0.07          0.08            77              17%                12%      +0.08   -0.06        +0.1         -0.1
+     two or more extra             28         42%         -2.2         0.11          0.21           136              32%                 4%      +0.14   +0.12        -0.2         -1.4   (under the floor)
+     a collapse                    32         47%         +0.8         0.16          0.34           213              25%                 9%      +0.16   +0.14        +2.1         -0.3
+     the whole team                19         53%         -1.3         0.21          0.32           237              42%                 0%      +1.58   +0.10        -1.7         -2.1   (under the floor)
+
+   A split of three players, the answer read 20 s in (574)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                 19         62%         -0.1         0.68          0.84           140              16%                 5%      +1.32   +0.29        +0.9         +1.7   (under the floor)
+     a defender on his way         39         47%         -0.2         0.85          1.05           281              18%                15%      +0.44   -0.12        -1.8         -0.7
+     one defender                 110         52%         -0.9         0.25          0.41           365              21%                21%      +0.45   -0.02        +3.3         +1.9
+     two monks                     21         48%         -1.3         0.48          0.52           292               5%                 5%      +0.14   -0.03        +3.1         +3.7   (under the floor)
+     fewer than the split         138         53%         -0.3         0.20          0.39           187              21%                18%      +0.31   -0.02        +1.9         +1.5
+     mirror                       153         45%         -0.7         0.11          0.20            92              14%                12%      +0.12   +0.11        +1.0         -0.3
+     add one                       48         47%         -1.4         0.08          0.12             9              15%                15%      +0.08   +0.00        +2.6         +2.8
+     two or more extra              8         24%         +0.1         0.00          0.00             0               0%                 0%      -0.75   +0.41        -1.8         -3.3   (under the floor)
+     a collapse                    22         42%         +1.6         0.09          0.27            13              18%                 9%      -0.05   +0.13        -1.8         -0.9   (under the floor)
+     the whole team                16         62%         +2.1         0.19          0.19            69              62%                 6%      +1.00   +0.17        -2.5         -2.0   (under the floor)
+
+   A split of four or more, the answer read 20 s in (450)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                 16         61%         +6.0         1.12          1.19           489               6%                25%      +0.31   +0.08        -8.3         -6.9   (under the floor)
+     a defender on his way         26         62%         -3.7         0.54          1.08          1046              31%                12%      +0.12   -0.09        -3.3         -8.5   (under the floor)
+     one defender                  48         55%         -1.4         0.73          0.94           192              27%                29%      +0.21   -0.02        +0.2         +3.4
+     two monks                     15         31%         -1.5         0.93          1.07          1949               7%                20%      -0.93   -0.28        +3.6         -3.6   (under the floor)
+     fewer than the split         194         53%         -0.4         0.37          0.52           597              24%                22%      +0.14   -0.13        +2.1         +2.1
+     mirror                       107         51%         -1.2         0.13          0.19           129              20%                11%      +0.21   -0.03        +2.2         +2.4
+     add one                       13         42%         -3.0         0.00          0.23             0              31%                15%      +0.46   +0.19        +2.3         -3.4   (under the floor)
+     two or more extra              1          6%         +1.8         0.00          0.00             0               0%                 0%      +0.00   +1.21        -0.5         -0.9   (under the floor)
+     a collapse                    11         43%         -1.1         0.00          0.00            30               9%                 9%      -0.18   -0.20        +1.1         +2.8   (under the floor)
+     the whole team                19         51%         -1.1         0.21          0.68           901              42%                 5%      +0.79   +0.40        +2.0         -4.5   (under the floor)
+
+   A split of one player, the answer read 40 s in (1063)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                163         46%         +1.8         0.83          1.20           158               7%                 3%      +0.65   +0.03        +2.0         +1.3
+     a defender on his way        132         61%         +1.2         0.52          0.68           130              15%                 5%      +0.53   +0.00        -0.6         +0.0
+     one defender, a monk         221         58%         +0.9         0.16          0.27           183               8%                 3%      +0.85   +0.14        +1.2         +1.3
+     one defender, not a monk     326         60%         +1.6         0.14          0.21            65              17%                 4%      +0.55   +0.01        -0.1         +0.9
+     add one                       51         44%         -0.2         0.08          0.12           172              14%                10%      -0.24   -0.17        +0.7         +0.1
+     two or more extra              8         59%         +1.6         0.00          0.00             0              62%                 0%      +1.00   +0.08        +7.4         +6.4   (under the floor)
+     a collapse                   130         52%         +0.9         0.13          0.20            41              38%                 9%      +0.66   +0.04        -0.4         -0.7
+     the whole team                32         68%         +3.4         0.28          0.38           118              59%                 9%      +1.88   +0.38        +0.8         +0.0
+
+   A split of two players, the answer read 40 s in (544)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                 34         68%         -1.3         1.09          1.15           266               9%                12%      +0.79   +0.16        -4.2         -4.1
+     a defender on his way         38         61%         +1.7         0.61          0.79           258              21%                16%      +0.84   -0.11        -3.6         -5.3
+     one defender                 154         50%         +0.9         0.25          0.53           200              12%                14%      +0.45   -0.04        +1.1         +1.5
+     mirror                       206         54%         -0.5         0.16          0.31           243              18%                 8%      +0.38   +0.11        +1.0         +0.2
+     add one                       23         37%         -1.0         0.13          0.17            69              22%                13%      -0.09   +0.02        +1.9         -2.8   (under the floor)
+     two or more extra              6         47%         +1.6         0.00          0.00           278              33%                33%      +0.33   -0.23        -1.8         -3.1   (under the floor)
+     a collapse                    70         58%         -0.6         0.16          0.24           164              30%                 6%      +0.57   +0.35        +3.4         +4.6
+     the whole team                13         77%         +5.6         0.08          0.08           117              46%                 8%      +1.23   -0.12        +0.9         -1.4   (under the floor)
+
+   A split of three players, the answer read 40 s in (574)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                  5         33%         -4.1         1.00          1.00           173               0%                 0%      +1.40   +0.15        -2.0         +1.4   (under the floor)
+     a defender on his way         17         64%         -1.1         1.18          1.18           465              47%                 6%      +2.24   +0.30        +2.4         +3.3   (under the floor)
+     one defender                 102         51%         -0.5         0.51          0.70           518              22%                26%      +0.89   +0.01        +3.9         +6.1
+     two monks                     29         54%         -0.9         0.41          0.59           300               3%                10%      +0.24   -0.09        -0.0         +2.6   (under the floor)
+     fewer than the split         142         47%         -0.6         0.23          0.38           313              14%                19%      +0.08   +0.01        +1.8         +2.3
+     mirror                       183         48%         +0.3         0.13          0.28           113              16%                 9%      +0.05   +0.06        +0.1         +0.6
+     add one                       20         52%         -0.9         0.15          0.15            20              15%                10%      +0.80   +0.43        +1.9         +3.3   (under the floor)
+     two or more extra              3         36%         -0.5         0.00          0.33             0              33%                33%      -1.67   -0.73        -8.7        -10.5   (under the floor)
+     a collapse                    54         43%         +1.2         0.15          0.28            55              22%                13%      +0.31   +0.10        +3.6         +1.5
+     the whole team                19         54%         +5.7         0.16          0.21            36              47%                 5%      +0.89   -0.48        -1.8         -4.3   (under the floor)
+
+   A split of four or more, the answer read 40 s in (505)
+                                cases  started at  60 s before  pit NPCs 90  pit NPCs 180  Lord dmg 180  split loses one  defence loses one  net kills   flags  win pts 90  win pts 180
+     nobody coming                 13         27%         -0.8         1.08          1.38           928               0%                46%      -0.92   +0.04        -1.9         -3.7   (under the floor)
+     a defender on his way          5         54%         +6.4         0.80          0.80             0              20%                40%      +0.40   +0.35        +7.0         +2.8   (under the floor)
+     one defender                  36         49%         -0.7         1.14          1.64           919              17%                39%      -0.11   -0.02        +3.0         -4.1
+     two monks                     18         53%         +0.3         0.94          1.44          1986               6%                28%      -0.67   -0.20        +4.0         -4.1   (under the floor)
+     fewer than the split         227         50%         -0.8         0.41          0.69           632              21%                22%      +0.13   +0.02        +2.3         +0.8
+     mirror                       133         55%         -1.3         0.13          0.18           132              19%                13%      +0.24   -0.09        +0.3         +1.3
+     add one                        7         52%         -3.7         0.00          0.29             0              29%                14%      -0.29   -0.23        +0.6         +5.4   (under the floor)
+     two or more extra              3         69%         +0.4         0.33          0.67           784              67%                 0%      +1.00   +0.89        +3.9         -0.4   (under the floor)
+     a collapse                    22         38%         -3.0         0.14          0.18             2              18%                 9%      -0.18   -0.18        +6.0         +0.4   (under the floor)
+     the whole team                41         55%         -0.2         0.20          0.44           439              39%                10%      +0.54   -0.32        -0.5         -0.0
+
+D. From the answer 20 s in to the answer 40 s in (the commonest moves)
+     mirror                     -> mirror                       184
+     fewer than the split       -> fewer than the split         159
+     nobody coming              -> nobody coming                156
+     one defender, not a monk   -> one defender, not a monk     151
+     nobody coming              -> a defender on his way        129
+     a defender on his way      -> one defender, not a monk     126
+     nobody coming              -> over by then                 117
+     one defender               -> one defender                 110
+     one defender, not a monk   -> over by then                 109
+     a defender on his way      -> one defender                  98
+     one defender, a monk       -> one defender, a monk          98
+     fewer than the split       -> mirror                        89
+     a defender on his way      -> one defender, a monk          80
+     one defender               -> mirror                        68
+
+E. Like spots: the answer read 20 s in, set against the 120 nearest cases of each other answer from other matches, set level with the case read (the floor of 30 plays and 15 matches an answer)
+   matched on: flag lead, seconds to the boost, seconds to the base res, own morale, their morale, strength gap, own chance of winning at that second, own main team's place (steps toward own pit), their main team's place (steps toward their pit), own pit NPCs already lost, own dead, their dead, players on the split, monks on the split, self-defence skills on the split, the split's snares, the split's speed, the split's escapes, the split's damage a second on archers, the split's damage a second on knights, the split's damage a second on the Bodyguard, our team's monks' energy
+   E1. Each answer's worth at the same spot, 180 s on, in win points against the commonest answer (the mean over every case of that size, with the 90% range such a comparison has at one spot). A reading, not advice.
+
+   A split of one player (1512); against "one defender, not a monk" (381 cases)
+     a defender on his way       356 cases:  +1.8 (-1.4 to +5.1)   no clear difference
+     nobody coming               337 cases:  -1.2 (-4.4 to +2.0)   no clear difference
+     one defender, a monk        226 cases:  +0.5 (-2.7 to +3.6)   no clear difference
+     add one                     109 cases:  +2.2 (-0.9 to +5.3)   no clear difference
+     a collapse                   44 cases:  -3.2 (-6.9 to +0.5)   no clear difference
+     two or more extra            35 cases:  +1.4 (-4.4 to +7.1)   no clear difference
+     the whole team               24 cases: too few to set beside it
+
+   A split of two players (608); against "one defender" (194 cases)
+     mirror                      145 cases:  -1.0 (-3.9 to +2.0)   no clear difference
+     a defender on his way        94 cases:  -1.4 (-5.3 to +2.6)   no clear difference
+     add one                      59 cases:  -2.4 (-6.0 to +1.3)   no clear difference
+     nobody coming                37 cases:  -5.5 (-10.8 to -0.2)   worse
+     a collapse                   32 cases:  -2.6 (-7.2 to +2.0)   no clear difference
+     two or more extra            28 cases: too few to set beside it
+     the whole team               19 cases: too few to set beside it
+
+   A split of three players (574); against "mirror" (153 cases)
+     fewer than the split        138 cases:  +1.5 (-1.3 to +4.4)   no clear difference
+     one defender                110 cases:  +5.9 (+1.7 to +10.0)   better
+     add one                      48 cases:  +4.1 (+0.2 to +8.0)   better
+     a defender on his way        39 cases:  +0.7 (-3.5 to +4.9)   no clear difference
+     a collapse                   22 cases: too few to set beside it
+     two monks                    21 cases: too few to set beside it
+     nobody coming                19 cases: too few to set beside it
+     the whole team               16 cases: too few to set beside it
+     two or more extra             8 cases: too few to set beside it
+
+   A split of four or more (450); against "fewer than the split" (194 cases)
+     mirror                      107 cases:  -0.1 (-3.6 to +3.5)   no clear difference
+     one defender                 48 cases:  +1.4 (-4.8 to +7.5)   no clear difference
+     a defender on his way        26 cases: too few to set beside it
+     the whole team               19 cases: too few to set beside it
+     nobody coming                16 cases: too few to set beside it
+     two monks                    15 cases: too few to set beside it
+     add one                      13 cases: too few to set beside it
+     a collapse                   11 cases: too few to set beside it
+     two or more extra             1 cases: too few to set beside it
+
+   E2. The test on matches the advice never saw: where the advice is clear, teams whose answer 20 s in matched it against those whose answer did not, in win points; and the same test on the 60 s before, which no answer can change.
+   A split of one player, 60 s on: 1512 cases, clear advice in 380 (a defender on his way 155, add one 128, nobody coming 36, one defender, not a monk 32, one defender, a monk 26, a collapse 3), matched 60: +2.2 (-0.2 to +5.0) no clear difference; in how the match ended -8.9 (-19.2 to +0.6); in the 60 s before +0.3 (-2.1 to +2.6)
+   A split of one player, 90 s on: 1512 cases, clear advice in 363 (add one 152, a defender on his way 112, one defender, not a monk 54, nobody coming 38, one defender, a monk 5, a collapse 2), matched 57: +2.8 (-0.7 to +7.5) no clear difference; in how the match ended +1.4 (-7.4 to +10.3); in the 60 s before -0.7 (-2.6 to +1.7)
+   A split of one player, 180 s on: 1512 cases, clear advice in 530 (add one 319, a defender on his way 73, one defender, not a monk 69, nobody coming 52, one defender, a monk 17), matched 72: +1.1 (-1.8 to +4.6) no clear difference; in how the match ended -2.7 (-10.6 to +4.6); in the 60 s before +0.9 (-1.1 to +2.9)
+   A split of two players, 60 s on: 608 cases, clear advice in 176 (a defender on his way 88, one defender 65, mirror 20, a collapse 3), matched 36: -1.0 (-4.3 to +2.5) no clear difference; in how the match ended +6.0 (-3.4 to +13.7); in the 60 s before +2.2 (-1.0 to +6.0)
+   A split of two players, 90 s on: 608 cases, clear advice in 201 (one defender 76, a defender on his way 62, mirror 57, a collapse 4, add one 2), matched 53: +2.3 (-1.3 to +5.4) no clear difference; in how the match ended +7.4 (-1.2 to +16.2); in the 60 s before +0.0 (-3.3 to +3.3)
+   A split of two players, 180 s on: 608 cases, clear advice in 239 (one defender 91, mirror 73, a defender on his way 73, add one 2), matched 53: +3.8 (-0.8 to +7.7) no clear difference; in how the match ended +2.7 (-6.2 to +11.4); in the 60 s before +2.0 (-0.5 to +4.6)
+   A split of three players, 60 s on: 574 cases, clear advice in 252 (one defender 221, fewer than the split 22, mirror 9), matched 37: -1.2 (-4.7 to +3.0) no clear difference; in how the match ended +5.4 (-5.1 to +14.3)
+   A split of three players, 90 s on: 574 cases, clear advice in 202 (one defender 174, fewer than the split 15, mirror 9, add one 4), matched 40: -5.8 (-10.1 to -0.6) worse; in how the match ended +7.5 (-4.8 to +18.6); in the 60 s before -1.3 (-6.3 to +2.0)
+   A split of three players, 180 s on: 574 cases, clear advice in 195 (one defender 146, fewer than the split 39, mirror 7, add one 3), matched 38: -5.0 (-10.4 to +0.5) no clear difference; in how the match ended +2.2 (-11.4 to +11.5); in the 60 s before -2.1 (-5.7 to +0.9)
+   A split of four or more, 60 s on: 450 cases, clear advice in 184 (fewer than the split 98, mirror 80, one defender 6), matched 73: +1.3 (-2.7 to +5.4) no clear difference; in how the match ended -0.1 (-9.3 to +8.6); in the 60 s before -0.2 (-2.6 to +2.1)
+   A split of four or more, 90 s on: 450 cases, clear advice in 165 (fewer than the split 99, mirror 62, one defender 4), matched 62: +3.6 (-2.4 to +7.8) no clear difference; in how the match ended -3.9 (-16.0 to +6.7); in the 60 s before -0.6 (-3.6 to +2.0)
+   A split of four or more, 180 s on: 450 cases, clear advice in 117 (fewer than the split 65, mirror 43, one defender 9), matched 39: +10.8 (+2.7 to +19.2) better; in how the match ended +9.7 (-6.8 to +24.6); in the 60 s before -2.7 (-6.3 to +0.8)
+
+F. What else changes the answer: what meeting the split with as many defenders as it has players, or more, is worth against fewer, 20 s in; 180 s on, at the same position, by what the defending team can see
+   + = matching it is ahead; - = fewer is ahead. MATTERS: the worth differs between the groups beyond a 1 in 100 chance; MAY MATTER: beyond 1 in 20. Read as where to look: about one row in ten is clear by chance.
+
+   A split of one player (1512: 819 matched it or more, 693 fewer)
+     every case of this size:  +0.1 (-1.3 to +1.4)  not clear
+     The game clock   (no clear difference between its groups)
+       before 12:00                              567 matched, 481 fewer:  +0.4 (-1.3 to +2.1)  not clear
+       12:00 on                                  252 matched, 212 fewer:  -0.7 (-3.5 to +1.4)  not clear
+     The base res   (no clear difference between its groups)
+       80 s or more away                         335 matched, 289 fewer:  -0.6 (-2.7 to +1.1)  not clear
+       40 to 80 s away                           254 matched, 246 fewer:  +0.5 (-1.7 to +2.7)  not clear
+       within 40 s                               230 matched, 158 fewer:  +0.7 (-2.2 to +3.7)  not clear
+     Our players already at home   (no clear difference between its groups)
+       none                                      323 matched, 477 fewer:  -0.4 (-2.5 to +1.5)  not clear
+       one or two                                281 matched,  99 fewer:  +0.9 (-2.3 to +3.9)  not clear
+       three or more                             215 matched, 117 fewer:  +1.3 (-1.7 to +4.7)  not clear
+     A flag run of ours under way   (no clear difference between its groups)
+       yes                                       482 matched, 360 fewer:  +0.2 (-1.4 to +1.7)  not clear
+       no                                        337 matched, 333 fewer:  +0.0 (-2.5 to +2.2)  not clear
+     A split of our own out   MAY MATTER: 4.1 win points between its groups (+1.0 to +7.3)
+       no                                        668 matched, 603 fewer:  -0.5 (-2.1 to +1.2)  not clear
+       yes                                       151 matched,  90 fewer:  +3.6 (+0.6 to +6.4)  matching it ahead
+     Our pit NPCs left   MAY MATTER: 7.0 win points between its groups (+1.7 to +13.7)
+       all of them                               397 matched, 347 fewer:  -0.4 (-2.1 to +1.3)  not clear
+       two or more, not all                      343 matched, 286 fewer:  -0.6 (-3.3 to +1.8)  not clear
+       one or none                                79 matched,  60 fewer:  +6.4 (+1.8 to +11.9)  matching it ahead
+     Our pit archers   (no clear difference between its groups)
+       one or more left                          761 matched, 648 fewer:  +0.1 (-1.5 to +1.5)  not clear
+       none left                                  58 matched,  45 fewer:  +0.6 (-4.8 to +5.2)  not clear
+     Our knights   (no clear difference between its groups)
+       one or more left                          648 matched, 566 fewer:  -0.3 (-1.8 to +1.1)  not clear
+       none left                                 171 matched, 127 fewer:  +2.0 (-2.3 to +5.4)  not clear
+     Our dead   (no clear difference between its groups)
+       none                                      777 matched, 636 fewer:  +0.1 (-1.5 to +1.4)  not clear
+       one or more                                42 matched,  57 fewer:  +0.8 (-3.7 to +5.0)  not clear
+     Their dead   (no clear difference between its groups)
+       none                                      651 matched, 536 fewer:  +0.4 (-1.2 to +1.7)  not clear
+       one or more                               168 matched, 157 fewer:  -0.8 (-4.3 to +2.4)  not clear
+     Where our main team stands   MAY MATTER: 4.4 win points between its groups (+0.2 to +9.5)
+       at the stand                              442 matched, 362 fewer:  -0.0 (-1.7 to +1.5)  not clear
+       on their side of the stand                187 matched, 222 fewer:  -1.6 (-5.0 to +1.5)  not clear
+       on our own side                           189 matched, 108 fewer:  +2.8 (-0.3 to +6.5)  not clear
+     Flag lead   (no clear difference between its groups)
+       we are ahead (half a flag or more)        282 matched, 288 fewer:  -0.5 (-3.1 to +2.0)  not clear
+       we are behind (half a flag or more)       302 matched, 209 fewer:  +0.4 (-2.2 to +2.9)  not clear
+       level                                     235 matched, 196 fewer:  +0.4 (-1.7 to +2.7)  not clear
+     Strength   MAY MATTER: 5.5 win points between its groups (+0.8 to +10.6)
+       we are the stronger team                  321 matched, 319 fewer:  +1.9 (+0.1 to +3.6)  matching it ahead
+       we are the weaker team                    367 matched, 255 fewer:  -0.2 (-2.5 to +1.8)  not clear
+       close                                     131 matched, 119 fewer:  -3.6 (-9.2 to +0.7)  not clear
+     Self-defence on the split   (no clear difference between its groups)
+       none                                      644 matched, 576 fewer:  +0.9 (-0.4 to +2.2)  not clear
+       some                                      175 matched, 117 fewer:  -3.3 (-8.4 to +1.4)  not clear
+
+   A split of two players (608: 283 matched it or more, 325 fewer)
+     every case of this size:  +0.4 (-1.7 to +2.6)  not clear
+     The game clock   (no clear difference between its groups)
+       before 12:00                              189 matched, 225 fewer:  +0.9 (-1.4 to +3.1)  not clear
+       12:00 on                                   94 matched, 100 fewer:  -0.3 (-5.0 to +4.0)  not clear
+     The base res   (no clear difference between its groups)
+       80 s or more away                         137 matched, 154 fewer:  +2.0 (-1.2 to +5.1)  not clear
+       40 to 80 s away                            89 matched, 102 fewer:  -1.6 (-4.8 to +1.6)  not clear
+       within 40 s                                57 matched,  69 fewer:  +0.2 (-5.8 to +5.6)  not clear
+     Our players already at home   (no clear difference between its groups)
+       three or more                             132 matched,  95 fewer:  +0.3 (-2.5 to +3.3)  not clear
+       none                                       70 matched, 138 fewer:  -0.1 (-3.0 to +3.7)  not clear
+       one or two                                 81 matched,  92 fewer:  -0.4 (-5.3 to +3.8)  not clear
+     A flag run of ours under way   (no clear difference between its groups)
+       yes                                       176 matched, 153 fewer:  +1.0 (-2.0 to +4.2)  not clear
+       no                                        107 matched, 172 fewer:  -0.8 (-4.2 to +2.5)  not clear
+     A split of our own out   (no clear difference between its groups)
+       no                                        230 matched, 289 fewer:  +0.1 (-2.1 to +2.3)  not clear
+       yes                                        53 matched,  36 fewer:  +2.8 (-1.5 to +7.7)  not clear
+     Our pit NPCs left   MATTERS: 5.7 win points between its groups (+1.8 to +10.0)
+       two or more, not all                      145 matched, 136 fewer:  -2.0 (-5.0 to +1.0)  not clear
+       all of them                               112 matched, 153 fewer:  +3.7 (+1.0 to +6.6)  matching it ahead
+       one or none                                26 matched,  36 fewer:  -0.4 (-10.3 to +10.7)  not clear
+     Our pit archers   (no clear difference between its groups)
+       one or more left                          264 matched, 298 fewer:  +0.2 (-1.8 to +2.3)  not clear
+       none left                                  19 matched,  27 fewer:  +3.5 (-10.6 to +18.5)  not clear
+     Our knights   (no clear difference between its groups)
+       one or more left                          222 matched, 249 fewer:  +1.0 (-1.1 to +3.3)  not clear
+       none left                                  61 matched,  76 fewer:  -1.4 (-7.0 to +3.4)  not clear
+     Our dead   (no clear difference between its groups)
+       none                                      260 matched, 291 fewer:  +0.9 (-1.3 to +3.1)  not clear
+       one or more                                23 matched,  34 fewer:  -4.0 (-10.5 to +2.0)  not clear
+     Their dead   (no clear difference between its groups)
+       none                                      236 matched, 259 fewer:  +0.4 (-1.8 to +2.9)  not clear
+       one or more                                47 matched,  66 fewer:  +0.6 (-4.8 to +6.5)  not clear
+     Where our main team stands   (no clear difference between its groups)
+       at the stand                              111 matched, 127 fewer:  +1.0 (-2.0 to +4.0)  not clear
+       on our own side                           113 matched,  86 fewer:  +0.8 (-2.1 to +3.9)  not clear
+       on their side of the stand                 59 matched, 112 fewer:  -1.2 (-6.3 to +3.8)  not clear
+     Flag lead   (no clear difference between its groups)
+       we are ahead (half a flag or more)         83 matched, 131 fewer:  +0.2 (-2.9 to +3.3)  not clear
+       we are behind (half a flag or more)       106 matched,  97 fewer:  +0.8 (-3.8 to +4.7)  not clear
+       level                                      94 matched,  97 fewer:  +0.2 (-3.5 to +3.3)  not clear
+     Strength   (no clear difference between its groups)
+       we are the stronger team                  120 matched, 147 fewer:  +0.2 (-2.0 to +2.4)  not clear
+       we are the weaker team                    123 matched, 123 fewer:  -1.6 (-4.5 to +1.2)  not clear
+       close                                      40 matched,  55 fewer:  +5.6 (-3.0 to +12.5)  not clear
+     A monk on the split   MAY MATTER: 5.2 win points between its groups (+0.5 to +10.0)
+       no                                        199 matched, 279 fewer:  +1.5 (-1.1 to +3.8)  not clear
+       yes                                        84 matched,  46 fewer:  -3.7 (-8.0 to +0.2)  not clear
+     Self-defence on the split   (no clear difference between its groups)
+       none                                      201 matched, 238 fewer:  +1.6 (-0.7 to +3.9)  not clear
+       some                                       82 matched,  87 fewer:  -2.5 (-7.3 to +1.5)  not clear
+
+   A split of three players (574: 247 matched it or more, 327 fewer)
+     every case of this size:  -2.0 (-4.1 to -0.1)  fewer ahead
+     The game clock   (no clear difference between its groups)
+       before 12:00                              175 matched, 231 fewer:  -1.7 (-4.1 to +0.3)  not clear
+       12:00 on                                   72 matched,  96 fewer:  -2.4 (-8.2 to +2.9)  not clear
+     The base res   (no clear difference between its groups)
+       80 s or more away                         128 matched, 164 fewer:  -0.6 (-3.6 to +2.0)  not clear
+       40 to 80 s away                            60 matched,  93 fewer:  -0.9 (-5.3 to +3.2)  not clear
+       within 40 s                                59 matched,  70 fewer:  -5.3 (-10.5 to -0.2)  fewer ahead
+     Our players already at home   (no clear difference between its groups)
+       three or more                             141 matched, 107 fewer:  -0.5 (-3.1 to +1.9)  not clear
+       one or two                                 68 matched, 104 fewer:  -4.0 (-8.1 to -0.3)  fewer ahead
+       none                                       38 matched, 116 fewer:  -2.3 (-8.0 to +3.5)  not clear
+     A flag run of ours under way   (no clear difference between its groups)
+       yes                                       162 matched, 175 fewer:  -2.1 (-5.3 to +0.2)  not clear
+       no                                         85 matched, 152 fewer:  -2.0 (-5.9 to +1.7)  not clear
+     A split of our own out   (no clear difference between its groups)
+       no                                        182 matched, 294 fewer:  -1.1 (-3.5 to +1.0)  not clear
+       yes                                        65 matched,  33 fewer:  -6.3 (-13.2 to -0.0)  fewer ahead
+     Our pit NPCs left   (no clear difference between its groups)
+       all of them                               111 matched, 158 fewer:  -2.5 (-5.3 to +0.0)  not clear
+       two or more, not all                      123 matched, 138 fewer:  +0.3 (-3.5 to +3.6)  not clear
+       one or none                                13 matched,  31 fewer: -12.2 (-24.8 to +4.6)  not clear
+     Our pit archers   (no clear difference between its groups)
+       one or more left                          235 matched, 304 fewer:  -1.6 (-4.0 to +0.4)  not clear
+       none left                                  12 matched,  23 fewer:  -7.7 (-20.8 to +8.8)  not clear
+     Our knights   (no clear difference between its groups)
+       one or more left                          202 matched, 253 fewer:  -1.9 (-4.4 to +0.1)  not clear
+       none left                                  45 matched,  74 fewer:  -2.2 (-7.6 to +3.7)  not clear
+     Our dead   (no clear difference between its groups)
+       none                                      233 matched, 301 fewer:  -2.0 (-4.3 to -0.2)  fewer ahead
+       one or more                                14 matched,  26 fewer:  -2.1 (-10.8 to +4.7)  not clear
+     Their dead   (no clear difference between its groups)
+       none                                      223 matched, 269 fewer:  -2.1 (-4.5 to -0.1)  fewer ahead
+       one or more                                24 matched,  58 fewer:  -1.1 (-5.5 to +4.2)  not clear
+     Where our main team stands   (no clear difference between its groups)
+       at the stand                              105 matched, 123 fewer:  -4.4 (-8.3 to -0.9)  fewer ahead
+       on our own side                           110 matched,  92 fewer:  +0.2 (-2.8 to +2.9)  not clear
+       on their side of the stand                 32 matched, 112 fewer:  -1.6 (-5.9 to +3.6)  not clear
+     Flag lead   (no clear difference between its groups)
+       level                                      80 matched, 118 fewer:  -0.8 (-4.3 to +2.3)  not clear
+       we are behind (half a flag or more)        98 matched, 100 fewer:  -3.5 (-8.5 to +1.1)  not clear
+       we are ahead (half a flag or more)         69 matched, 109 fewer:  -1.7 (-5.5 to +1.9)  not clear
+     Strength   (no clear difference between its groups)
+       we are the weaker team                    110 matched, 147 fewer:  -1.7 (-5.3 to +1.6)  not clear
+       we are the stronger team                   82 matched, 129 fewer:  -0.9 (-3.3 to +1.7)  not clear
+       close                                      55 matched,  51 fewer:  -4.1 (-11.5 to +1.5)  not clear
+     A monk on the split   (no clear difference between its groups)
+       yes                                       199 matched, 218 fewer:  -1.2 (-3.9 to +1.1)  not clear
+       no                                         48 matched, 109 fewer:  -3.8 (-8.3 to +0.8)  not clear
+     Self-defence on the split   (no clear difference between its groups)
+       none                                      154 matched, 207 fewer:  -1.1 (-3.8 to +1.3)  not clear
+       some                                       93 matched, 120 fewer:  -3.7 (-8.4 to -0.1)  fewer ahead
+
+   A split of four or more (450: 151 matched it or more, 299 fewer)
+     every case of this size:  +0.6 (-3.2 to +3.8)  not clear
+     The game clock   (no clear difference between its groups)
+       before 12:00                              105 matched, 166 fewer:  +2.2 (-1.4 to +6.1)  not clear
+       12:00 on                                   46 matched, 133 fewer:  -2.3 (-9.6 to +3.8)  not clear
+     The base res   (no clear difference between its groups)
+       80 s or more away                          83 matched, 153 fewer:  -1.1 (-6.0 to +3.4)  not clear
+       40 to 80 s away                            39 matched,  79 fewer:  +2.2 (-3.6 to +7.8)  not clear
+       within 40 s                                29 matched,  67 fewer:  +4.0 (-3.0 to +11.2)  not clear
+     Our players already at home   (no clear difference between its groups)
+       three or more                              86 matched, 154 fewer:  +0.4 (-4.5 to +4.8)  not clear
+       one or two                                 44 matched,  72 fewer:  +0.7 (-5.2 to +6.3)  not clear
+       none                                       21 matched,  73 fewer:  +0.3 (-12.3 to +10.2)  not clear
+     A flag run of ours under way   (no clear difference between its groups)
+       yes                                       100 matched, 155 fewer:  -0.1 (-5.3 to +3.7)  not clear
+       no                                         51 matched, 144 fewer:  +1.8 (-4.5 to +7.5)  not clear
+     A split of our own out   (no clear difference between its groups)
+       no                                        121 matched, 228 fewer:  +1.3 (-3.1 to +5.2)  not clear
+       yes                                        30 matched,  71 fewer:  -2.7 (-10.3 to +3.9)  not clear
+     Our pit NPCs left   (no clear difference between its groups)
+       two or more, not all                       68 matched, 145 fewer:  -1.6 (-7.6 to +4.5)  not clear
+       all of them                                78 matched, 126 fewer:  +2.4 (-1.3 to +6.6)  not clear
+     Our knights   (no clear difference between its groups)
+       one or more left                          133 matched, 235 fewer:  +0.4 (-3.6 to +4.1)  not clear
+       none left                                  18 matched,  64 fewer:  +1.8 (-6.5 to +9.6)  not clear
+     Our dead   (no clear difference between its groups)
+       none                                      137 matched, 253 fewer:  +1.1 (-2.8 to +4.6)  not clear
+       one or more                                14 matched,  46 fewer:  -4.4 (-15.4 to +5.0)  not clear
+     Where our main team stands   (no clear difference between its groups)
+       on our own side                            64 matched, 123 fewer:  +2.1 (-2.7 to +6.1)  not clear
+       at the stand                               64 matched,  85 fewer:  +1.9 (-3.7 to +8.0)  not clear
+       on their side of the stand                 23 matched,  88 fewer:  -4.8 (-14.6 to +3.0)  not clear
+     Flag lead   (no clear difference between its groups)
+       we are ahead (half a flag or more)         55 matched, 120 fewer:  +1.6 (-4.7 to +7.2)  not clear
+       level                                      51 matched,  99 fewer:  +2.2 (-2.1 to +6.4)  not clear
+       we are behind (half a flag or more)        45 matched,  80 fewer:  -2.9 (-10.0 to +5.3)  not clear
+     Strength   (no clear difference between its groups)
+       we are the stronger team                   55 matched, 126 fewer:  +2.8 (-2.5 to +8.4)  not clear
+       we are the weaker team                     59 matched, 114 fewer:  +0.6 (-3.5 to +4.3)  not clear
+       close                                      37 matched,  59 fewer:  -1.9 (-10.2 to +5.3)  not clear
+     A monk on the split   (no clear difference between its groups)
+       yes                                       135 matched, 259 fewer:  -0.4 (-4.4 to +3.2)  not clear
+       no                                         16 matched,  40 fewer:  +4.3 (-6.8 to +13.4)  not clear
+     Self-defence on the split   (no clear difference between its groups)
+       none                                       78 matched, 172 fewer:  +1.4 (-3.7 to +5.7)  not clear
+       some                                       73 matched, 127 fewer:  -0.3 (-5.4 to +4.3)  not clear
+
+G. The other half of the family, not read here: the main fight while a split is out: 5695 numbers rows "from a split elsewhere" in 735 matches (his calls of R-551, with collapse and send more).
+Priced by: the win model 3,369 of 3,369 positions.

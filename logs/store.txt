@@ -1,0 +1,1 @@
+plays_store: written /tmp/families/plays.json.store: 1010 match records (60600 parts), 47337 moment records, top ['matches', 'records', 'plays', 'flag_cost', 'errors']; 3.61 GB read in 65 s, index 20.2 MB
