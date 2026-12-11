@@ -59,22 +59,21 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-0. Round 7: N2 (226f463d) and g2 accepted (fa37-read-1.md); documents on r6-rebuild 75af3f60. S2 left out of round 7
-   (fa38-read-1.md: fails f1-3d0f-15); the `_numbers` item closes as measured; Men v hold 10:40 stays open. The trial
-   now (fa38-read-1 section 3, an Opus builder): GVG_MAIN_BUILD on by default on r6-rebuild (both whole runs byte for
-   byte first), one "Train batch" trial run, scored with a turned copy of main's key (expected 322/0).
-1. After the trial: plays frozen; his marking, short, at his word (11 Dec, "Short marking after trial"): the kept
-   lists only (Fable Analysis 33 to 35's; Men v RACK 12:22; Book v One 10:08; 7a's sixteen situations; hold's Mesmer
-   at Men v hold 10:40; fa36-handover.md), not five whole reports; readability test of knowledge/model.md by a
-   fresh Opus session; the merge, the key's switch checks turned on main; then the commentary rows and counts 1 to 3.
-   His word (11 Dec): the commentary should feed round 8. So, once the plays are frozen and beside his marking: an
-   Opus builder files the HC v Men rows and makes counts 1 to 3 (fa36-read-4-commentary.md (d)); a Fable Analysis
-   that has not read his rows reads the counts; what it finds goes on round 8's list, put to him with his marks.
-   Round 8's list also holds fa38-read-1 section 2's measurement (which small-name seconds moved off an unbroken group).
+0. Round 7: first trial run 48808148065 from r6-rebuild 40630f47 (switch on ef4590c1, coverage mend 40630f47): gates
+   hold (322/0 on the turned key, 15 truths) but failed on main's key as filed; and r6-rebuild never held round 6's
+   other files (ef228b61 not its ancestor). Fable Analysis 38's read 2, section 4: the nine merge steps, an Opus
+   builder: join into `round-7`, dev set on the joined tree, push (his short marking may start), turn main's key then
+   the second trial at once (the round's last full pass; revert the key if it fails), readability test, his marking,
+   the merge, documents.
+1. His marking, short, at his word (11 Dec, "Short marking after trial"): the kept lists only (Fable Analysis 33 to
+   35's; Men v RACK 12:22; Book v One 10:08; 7a's sixteen situations; hold's Mesmer at Men v hold 10:40;
+   fa36-handover.md), after step 3. His word (11 Dec): the commentary feeds round 8: after the freeze an Opus builder
+   files the HC v Men rows and makes counts 1 to 3; a Fable Analysis that has not read his rows reads them; what it
+   finds goes on round 8's list with his marks and fa38-read-1 section 2's measurement.
 2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
    out of the repository until the checkpoint's plays are frozen: no builder reads it). The test is four counts on his
    60 rows, after round 7's checkpoint. It is not the eight on eight DIRECTION asked for; that one stays parked.
-3. Fable reads filed under docs/fable/ through fa38-read-1 (fa36's commentary part held back); WRONG-TURNS to 72.
+3. Fable reads filed under docs/fable/ through fa38-read-2 (fa36's commentary part held back); WRONG-TURNS to 73.
 5. For a later round's list: the clock of the "from our cap" scenarios (fa36-read-2); the same cap fault on the
    situations page (fa36-read-4, 4). R-487's bracket and R-1108 are limited by R-1112 (fa36-read-4, 1 a).
 
