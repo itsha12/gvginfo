@@ -27,7 +27,7 @@ commentary, a long eight on eight to a Lord push or 28:00.
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
 beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
 
-## State (2026-12-11; rulings to R-1115, filed 11 Dec, SO THE NEXT RULING IS R-1116)
+## State (2026-12-11; rulings to R-1116, filed 11 Dec, SO THE NEXT RULING IS R-1117)
 - Main: round 6 merged (ef228b61; trial 48212458658 green, no play moved, 322 Classic). Review key 322 Classic with his
   answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
   e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of

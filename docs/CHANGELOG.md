@@ -2,6 +2,12 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-11 (R-1116 filed: R-1028 as he accepted it; documents only)
+- R-1116: Fable reads output an Opus session produced; it runs a check itself only for one game or one count, in
+  minutes, when its next line depends on it; runs over all the development games go to an Opus builder unless that
+  means a second Fable wake (his words "I accept Fable's answers on R-1028."; fa36-read-4 section 3). R-1028 marked
+  amended. DEFINITIONS: R-1028 and R-1116 under process. HANDOFF: next ruling R-1117. WORKFLOW unchanged (4712b4c1).
+
 ## 2026-12-11 (R-1112 to R-1115 filed: his answers of 10 December; documents and data)
 - R-1112 Apes v cope 6:28 (b: the five a split, cope's return a full collapse); R-1113 hdm v Men 26:00 (a: a split that
   grows stays the split); R-1114 hold v RACK 7:00 (a: an undefended split of two, the went-home clause out); R-1115 round 7

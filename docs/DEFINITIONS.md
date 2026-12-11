@@ -966,7 +966,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   renumbered; this section is replaced in place. The standings are Claude's judgement (R-870), his to turn round.
   Counted 2026-11-29: 223 rulings of 780; the rulings of that day are on the pages they changed. R-1096 to R-1109
   (2026-12-08) are each cited on a line above (flags, splits, counting players, the decisions and their price), so
-  none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below.
+  none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below. R-1028 and R-1116
+  (2026-12-11, what Fable reads and runs itself) are process, below.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1010,9 +1011,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
     The engine's old pages on the Model tab: R-287 (the model page stays, R-873). Retired earlier by a later ruling:
     the blind test (R-284 by R-843), kiting in the model (R-283 by R-863). Not built and waiting: R-291 (healing on
     the pit NPCs by which NPC and what kind of heal: REDESIGN.md, "What waits").
-- **Process, carried by `CLAUDE.md` and the notes** (31): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
+- **Process, carried by `CLAUDE.md` and the notes** (33): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
   R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870, R-1115 (round 7 builds
-  no Step 8). How Claude works (the
+  no Step 8), R-1028 as amended by R-1116 (Fable reads output an Opus session produced and runs only one-game
+  checks itself; in `docs/WORKFLOW.md`, "Holding these rules" (5)). How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
   model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
   in the words of `CLAUDE.md` or of `docs/ENGINE_NOTES.md`, sections 1 to 7, 9 and 30 to 35.
