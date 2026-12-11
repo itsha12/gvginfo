@@ -52,7 +52,7 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
-- Sessions (10 Dec): live co-ordinator bk5-coord (local_a48aa5cd), large: restart it fresh on Friday; everything else archived
+- Sessions (10 Dec): live co-ordinator bk5-coord (local_a48aa5cd), large: the next one starts fresh from coord-handover-3.md (notes folder); everything else archived
   but Fable Analysis 36; bk6 back-ups archived. Earlier, 9 Dec evening: Fable open: Analysis 36 (local_4e30ee92) only; g2 laid in on r6-rebuild 5fa66e27 by builder 5 (rebuild-step6f.md; switch off byte for byte, on 322/0); Fable Analysis 33 to 35, builders 4 and 5 and every Fable spare archived (fa35-handover.md in the notes folder for the next). Earlier: co-ordinator handed over from bk4-coord to local_557ccc2b, then (9 Dec afternoon) to bk5-coord local_a48aa5cd
   (notes coord-handover-2.md); Fable Analysis 30
   (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md, then 31 (local_c35560c2), then 32 (local_a3f372a7,
