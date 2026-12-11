@@ -14542,38 +14542,6 @@
       "play": "numbers",
       "team": "Men",
       "start": [
-       1462,
-       1480
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
-     "retire_why": "his answer of 2026-12-08 (R-1109): the 7 v 8 from kills is told from the death at 24:00, not from 24:26"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "Crew",
-      "start": [
-       1462,
-       1480
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
-     "retire_why": "his answer of 2026-12-08 (R-1109): the 7 v 8 from kills is told from the death at 24:00, not from 24:26"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "Men",
-      "start": [
        1440,
        1452
       ]
@@ -14585,7 +14553,6 @@
        "from kills"
       ]
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
      "why": "Men v Crew 24:00: 'Yes, it should be as recommended' (R-1109: told from the death at 24:00, https://gvg.report/report/51683de9-4096-5833-ad4a-56a69c4759e4#map): a numbers play has Men down 7 v 8 from kills starting between 24:00 and 24:12"
     }
@@ -18545,38 +18512,6 @@
       "play": "numbers",
       "team": "Men",
       "start": [
-       1004,
-       1016
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 8, option a): by his rule it is 5 v 5 at RACK's pit with three of Men on one of RACK beside it from 16:50; Men are up 8 v 6 at the pit only from 17:04"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "RACK",
-      "start": [
-       1004,
-       1016
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 8, option a): by his rule it is 5 v 5 at RACK's pit with three of Men on one of RACK beside it from 16:50; Men are up 8 v 6 at the pit only from 17:04"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "Men",
-      "start": [
        1024,
        1030
       ]
@@ -18588,7 +18523,6 @@
        " v 6"
       ]
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
      "why": "Men v RACK 17:04: 'Go with a).' (Fable Analysis 29's read 8, option a, R-1110, R-1111, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): a numbers play has Men up from kills, at 8 v 6 or 7 v 6, starting between 17:04 and 17:10, no place asked. Wording corrected 2026-12-09 (Fable Analysis 29's read 10, a.2; a correction of the check, not of his answer): the count told is 7 v 6 because Men's Mes/A is in the fight for seven seconds only, and the play names the place RACK's front door (the fight reaches both)"
     },
@@ -18604,7 +18538,6 @@
        "scenario~": "8 v 6"
       }
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
      "why": "Men v RACK 16:44 to 17:03: 'Go with a).' (Fable Analysis 29's read 8, option a, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): no numbers play tells Men 8 v 6 there before 17:04 (5 v 5 at the pit, three of Men on one of RACK beside it)"
     }
@@ -27471,38 +27404,6 @@
      "has": {
       "play": "split",
       "team": "hold",
-      "start": [
-       648,
-       660
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 9, option a): hold's Water Ele was never on the split (7,100 to 8,500 from the three from 10:12 to 11:36), so his join at 10:54 and leave at 11:06 come out of the row"
-    },
-    {
-     "has": {
-      "play": "split",
-      "team": "hold",
-      "start": [
-       660,
-       672
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 9, option a): hold's Water Ele was never on the split (7,100 to 8,500 from the three from 10:12 to 11:36), so his join at 10:54 and leave at 11:06 come out of the row"
-    },
-    {
-     "has": {
-      "play": "split",
-      "team": "hold",
       "at": [
        654,
        666
@@ -27516,7 +27417,6 @@
       ],
       "who#": 3
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
      "why": "hold v RACK 10:54 to 11:06: 'For the water ele, go with your recommendation.' (Fable Analysis 29's read 9, option a, R-1110, https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map): hold's split is its Fire Ele, Air Ele and 8 Monk throughout, three players, no Water Ele"
     }
@@ -33620,7 +33520,6 @@
       "side": "up",
       "scenario~": "from kills"
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
      "why": "Dz v Team 6:28: 'at precisely 6:28, I see one fight, 6v3. 5 of Dz are not in the fight yet (I assume they just collapsed on and killed the 7 of team); The warrior 1 of team is running from his base (maybe he just based resed) and the 7 monk of team is dead way outside the fight.' (R-1105, https://gvg.report/report/15a20f7a-0112-519a-a5f9-797a6822bf1b#map): a numbers play has Dz up from kills starting between 6:28 and 6:40 (his mark on the row stands)"
     }
