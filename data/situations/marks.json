@@ -461,6 +461,27 @@
     "choice_text": "two fights: both plays right",
     "question": "Two fights, or one?",
     "saved": "2026-12-11T23:52:29.256Z"
+   },
+   "10": {
+    "choice": "a",
+    "depends": "Yes, from 10:08 (tolkano time) it's 2 fights.",
+    "choice_text": "two fights: both plays right",
+    "question": "Two fights, or one?",
+    "saved": "2026-12-11T23:59:19.157Z"
+   },
+   "11": {
+    "choice": "b",
+    "why": "partly correct. The four of BcS at Ape's frontdoor are mainteam I think.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-11T23:59:19.157Z"
+   },
+   "12": {
+    "choice": "b",
+    "why": "the four of cope are actually fighting in Ape's pit.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-11T23:59:19.157Z"
    }
   }
  },
