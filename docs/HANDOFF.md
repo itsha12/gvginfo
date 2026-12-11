@@ -59,18 +59,15 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
-0. Round 7, the name's step N2, built on r6-rebuild 226f463d (rebuild-step-n2.md), laid in, not accepted (fa36-read-4.md, 1 c): in `Moments.main_team`
-   the guide's second clause also asks the part away is not round the back, behind GVG_MAIN_BUILD. Expected: 9 of 82
-   games move; Apes v cope and hdm v Men told as R-1112, R-1113. Stop on a passing row failing or a guard moving.
-   Then a new Fable Analysis (from fa36-handover.md) reads its moved plays and g2's, one wake.
-1. Then the `_numbers` count and the two piles, with candidate S2 (measured, unread; Men v hold 10:40 its named test);
-   the documents; one trial, his marking, the merge.
+0. Round 7: N2 (226f463d) and g2's moved plays accepted by Fable Analysis 37 (fa37-read-1.md), tests carried. Now, in
+   parallel, Opus: (a) documents on r6-rebuild (ENGINE_NOTES 11, 13, 21; BcS v hook 9d84b1e6 20:40 closed, the play
+   right); (b) S2 measured again on 226f463d as a scratch switch, positions printed, and the count of seconds a team
+   of six or more alive has its name on one to three players (push v True 9:10 to 9:58 its first test). One Fable wake.
+1. Then the trial, with S2 in or left out as that read finds; his marking; the merge.
 2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
    out of the repository until the checkpoint's plays are frozen: no builder reads it). The test is four counts on his
    60 rows, after round 7's checkpoint. It is not the eight on eight DIRECTION asked for; that one stays parked.
-3. Fable reads filed under docs/fable/ through fa36-read-4 (the commentary part held back); WRONG-TURNS to 71.
-4. Opus, no Fable: ENGINE_NOTES 21's T7 entry on r6-rebuild describes the reader before 92f9c7b8. BcS v hook 9d84b1e6
-   20:40: the engine's record has all eight of BcS alive, fa35-read-3 said three dead; open (rebuild-step6f.md).
+3. Fable reads filed under docs/fable/ through fa37-read-1 (fa36's commentary part held back); WRONG-TURNS to 72.
 5. For a later round's list: the clock of the "from our cap" scenarios (fa36-read-2); the same cap fault on the
    situations page (fa36-read-4, 4). R-487's bracket and R-1108 are limited by R-1112 (fa36-read-4, 1 a).
 
