@@ -8,7 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **Set 3:** nine situations to mark on the site (1 to 5 and 7 to 10).
+1. **Set 3:** marked as far as he wants (10 Dec, 3eb04062); the rest he will not answer. Read by a Fable Analysis on Friday.
 2. **Apes v cope from 6:28** (https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map, 6:20 to 7:20, then
    9:20 to 9:54; docs/fable/fa31-read-1.md section c): Apes's five go out by the back to cope's back door (five on
    four for two minutes) while Apes's three stay home against cope's four. (a) the five are Apes's main team, the
@@ -66,7 +66,8 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
   (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
   documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
-- Sessions (9 Dec, evening): live co-ordinator bk5-coord (local_a48aa5cd); Fable open: Analysis 36 (local_4e30ee92) only; g2 laid in on r6-rebuild 5fa66e27 by builder 5 (rebuild-step6f.md; switch off byte for byte, on 322/0); Fable Analysis 33 to 35, builders 4 and 5 and every Fable spare archived (fa35-handover.md in the notes folder for the next). Earlier: co-ordinator handed over from bk4-coord to local_557ccc2b, then (9 Dec afternoon) to bk5-coord local_a48aa5cd
+- Sessions (10 Dec): live co-ordinator bk5-coord (local_a48aa5cd), large: restart it fresh on Friday; everything else archived
+  but Fable Analysis 36; bk6 back-ups archived. Earlier, 9 Dec evening: Fable open: Analysis 36 (local_4e30ee92) only; g2 laid in on r6-rebuild 5fa66e27 by builder 5 (rebuild-step6f.md; switch off byte for byte, on 322/0); Fable Analysis 33 to 35, builders 4 and 5 and every Fable spare archived (fa35-handover.md in the notes folder for the next). Earlier: co-ordinator handed over from bk4-coord to local_557ccc2b, then (9 Dec afternoon) to bk5-coord local_a48aa5cd
   (notes coord-handover-2.md); Fable Analysis 30
   (local_6769e72f, reads fa30-read-*.md) from fa29-handover.md, then 31 (local_c35560c2), then 32 (local_a3f372a7,
   from fa31-handover.md), then 33 (local_61e853ed, from fa32-handover.md; read 1: 6a to build, 6b held on a false collapse, mends for the
@@ -87,6 +88,11 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
   .claude/discussion/cleanup-2026-12-09/).
 
 ## Next
+0. Friday 11 Dec (Fable resets 10:00 UTC), one Fable wake, to Fable Analysis 36 (local_4e30ee92): the main-team step from his
+   answers to Apes v cope and hdm v Men; R-1028 (does Fable read Opus-produced output, small checks only); Set 3's marks;
+   the T7 session's two questions (t7-fix.md: the seven late "opening" plays; read 1's run-again view). Builders are Opus.
+   Opus, no Fable: his commentary of HC v Men (two transcripts, private, .claude/discussion/commentary/): find the match
+   from its times, paraphrase his calls into data/commentary/denning_calls.json (never the transcript).
 1. Fable Analysis 30's read 1 (Step 4's 293/29), then the builder's next step; hand sessions over after about 8 to 10
    reads or hand-ins.
 2. Set 3's marks read by a Fable Analysis once he has marked.
