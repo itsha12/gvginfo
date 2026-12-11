@@ -1,0 +1,1542 @@
+{
+ "about": "Denning's 60 calls on HC v Men (his commentary of 11 December 2026, read whole by Fable Analysis 36, read 4, part 2, section (b)), kept as the held-out test of round 7's checkpoint plays (its section (d): counts 1 to 3 made, count 4 waits until a verdict is advice). Paraphrase only, never his wording; the transcripts stay out of the repository. The match is in no development set and no review key row, now or later. Same fields as denning_calls.json; kinds: DECISION (a decision he judges), STATE (the state as he counts it: players and damage against monks at each side), EXEC (a death or a save and his why), FLAG (a flag fact). inputs.judged is his verdict word (good, wrong, his call: run, ...); inputs.why on a death is his why. Places: 'Men base' and 'HC base' are the two sides (his 'back' and 'front' are a team's own base side and its push side). t is match seconds, corrected where the transcript misprints (note); 'about' times are his, to a few seconds.",
+ "games": {
+  "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7": {
+   "name": "HC v Men",
+   "team1": "HC",
+   "team2": "Men",
+   "map": "Isle of Meditation",
+   "date": "2026-11-05",
+   "length": "28:13",
+   "result": "HC won on the Lord at 28:00"
+  }
+ },
+ "counts": {
+  "rows": 60,
+  "by_kind": {
+   "STATE": 16,
+   "DECISION": 33,
+   "FLAG": 9,
+   "EXEC": 11
+  },
+  "not_a_state_moment": 10
+ },
+ "rows": [
+  {
+   "call": "HM1",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "0:02",
+   "t": 2,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "Balanced against balanced. Men bring eight up with the flag on the Dervish; HC bring seven, the Mes/A left back for the second flag.",
+   "inputs": {
+    "build": {
+     "HC": "balanced",
+     "Men": "balanced"
+    },
+    "players_at": {
+     "stand": {
+      "Men": 8,
+      "HC": 7
+     }
+    },
+    "carrier": {
+     "Men": "Dervish"
+    },
+    "away": [
+     {
+      "team": "HC",
+      "who": "Mes/A",
+      "why": "waiting back for the second flag"
+     }
+    ]
+   }
+  },
+  {
+   "call": "HM2",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "0:13",
+   "t": 13,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "The Dervish hands the flag to the Mesmer: a weapon player carrying is a player down, the Mesmer can hold it with all eight fighting, and it lets HC cap first.",
+   "inputs": {
+    "hand_off": {
+     "Men": {
+      "from": "Dervish",
+      "to": "Mesmer"
+     }
+    },
+    "judged": "good"
+   }
+  },
+  {
+   "call": "HM3",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "0:15",
+   "t": 15,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men send Monk 4 back for a second flag: it gains flag timing, though nobody waited back.",
+   "inputs": {
+    "back_for_next_flag": {
+     "Men": "Monk 4"
+    },
+    "judged": "very good"
+   }
+  },
+  {
+   "call": "HM4",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "0:20, 0:29",
+   "t": 20,
+   "also_at": [
+    29
+   ],
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "FLAG"
+   ],
+   "said": "HC cap first (they could not hand off, players too close). Men's slow cap at 0:29 cost nothing: its monk was not yet back at the spawn.",
+   "inputs": {
+    "cap": {
+     "HC": "caps first",
+     "Men": "caps second, at 0:29"
+    }
+   }
+  },
+  {
+   "call": "HM5",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "0:52",
+   "t": 52,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "HC push Men's flag (on Monk 4) with Hammer, Ranger and Prot. Men's front: Hammer on the Mes/A, with Mesmer and 7 Monk; HC defend with Dervish, Mes/A, Stand Mes and 8 Monk.",
+   "inputs": {
+    "carrier": {
+     "Men": "Monk 4"
+    },
+    "push": [
+     {
+      "by": "HC",
+      "who": [
+       "Hammer",
+       "Ranger",
+       "Prot"
+      ],
+      "on": "Men flagger"
+     }
+    ],
+    "players_at": {
+     "Men base": {
+      "HC": [
+       "Hammer",
+       "Ranger",
+       "Prot"
+      ]
+     },
+     "HC base": {
+      "Men": [
+       "Hammer",
+       "Mesmer",
+       "7 Monk"
+      ],
+      "HC": [
+       "Dervish",
+       "Mes/A",
+       "Stand Mes",
+       "8 Monk"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "call": "HM6",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "1:08",
+   "t": 68,
+   "team": "HC",
+   "kinds": [
+    "FLAG"
+   ],
+   "said": "The push has slowed Men's flag (a knockdown, a cripple); HC's runner has gained distance on Men's.",
+   "inputs": {
+    "runner": {
+     "HC": "ahead of Men's",
+     "Men": "slowed by the push"
+    }
+   }
+  },
+  {
+   "call": "HM7",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "1:12",
+   "t": 72,
+   "team": "Men",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "Men's 8 Monk is hit by Concussion Shot on a quarter-second cast, dazed, and dies. Not a kill to expect (three damage and the 8 Monk against two damage and two monks): an unlucky interrupt, made harder by running the flag.",
+   "inputs": {
+    "death": {
+     "Men": "8 Monk"
+    },
+    "why": "interrupted (Concussion Shot) on a short cast, dazed",
+    "damage_on": [
+     {
+      "by": "HC",
+      "damage": 3,
+      "target": "Men 8 Monk"
+     }
+    ]
+   }
+  },
+  {
+   "call": "HM8",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "1:26-1:38",
+   "t": [
+    86,
+    98
+   ],
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "The push team pulls back to res him at once rather than wait for the base res, to keep the flag position. The res lands at 1:38 (the Dervish cancels once to dodge an interrupt).",
+   "inputs": {
+    "res": {
+     "Men": "res at once, lands 1:38"
+    },
+    "judged": "right"
+   }
+  },
+  {
+   "call": "HM9",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "1:38",
+   "t": 98,
+   "team": "HC",
+   "kinds": [
+    "STATE"
+   ],
+   "said": "HC is gaining on flags: it leaves again right after each cap; Men had nobody back.",
+   "inputs": {
+    "flag_lead": {
+     "HC": "gaining"
+    },
+    "back": {
+     "Men": "nobody"
+    }
+   }
+  },
+  {
+   "call": "HM10",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "1:58, 2:16",
+   "t": 118,
+   "also_at": [
+    136
+   ],
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men run on the Dervish, a frontliner: a safe flag, a damage dealer less. Both teams push the other's runner.",
+   "inputs": {
+    "runner": {
+     "Men": "Dervish"
+    },
+    "push": [
+     {
+      "by": "HC",
+      "on": "Men flagger"
+     },
+     {
+      "by": "Men",
+      "on": "HC flagger"
+     }
+    ],
+    "judged": "noted"
+   }
+  },
+  {
+   "call": "HM11",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "2:38",
+   "t": 158,
+   "team": "HC",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "HC cap and seem to send the Dervish back and push with the Mes/A; he does not see why. HC's Ranger starts on a knight; Men's Monk 4 is free to defend him because the Dervish ran.",
+   "inputs": {
+    "runner": {
+     "HC": "Dervish sent back"
+    },
+    "split": {
+     "HC": {
+      "who": [
+       "Ranger"
+      ],
+      "aim": "a knight"
+     }
+    },
+    "defender": {
+     "Men": "Monk 4"
+    },
+    "judged": "puzzled"
+   }
+  },
+  {
+   "call": "HM12",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "2:47",
+   "t": 167,
+   "team": "Men",
+   "kinds": [
+    "STATE"
+   ],
+   "said": "At HC's push: three damage against one monk, and three against four.",
+   "inputs": {
+    "damage_on_monks": [
+     {
+      "place": "HC's push",
+      "by": "HC",
+      "damage": 3,
+      "monks": 1
+     }
+    ],
+    "judged": "danger"
+   }
+  },
+  {
+   "call": "HM13",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:00",
+   "t": 180,
+   "team": "Men",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "The Prot rotates back in time.",
+   "inputs": {
+    "monk_position": {
+     "Men": "Prot back in time"
+    },
+    "judged": "good"
+   }
+  },
+  {
+   "call": "HM14",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:09",
+   "t": 189,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "FLAG"
+   ],
+   "said": "He corrects himself: neither team has run; Men's flag is capped, one flag up.",
+   "inputs": {
+    "stand": "Men capped",
+    "flag_lead": {
+     "Men": "one flag up"
+    }
+   },
+   "note": "printed 2:09 in the transcript; read as 3:09"
+  },
+  {
+   "call": "HM15",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:05",
+   "t": 185,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "Men's 7 Monk dies in a three on three (a misplay: the 8 Monk had gone back to defend a knight against one damage dealer) and HC's Dervish dies; both resed by 3:10: an even trade of death penalty.",
+   "inputs": {
+    "death": {
+     "Men": "7 Monk",
+     "HC": "Dervish"
+    },
+    "why": {
+     "Men 7 Monk": "the other monk (8 Monk) away defending a knight"
+    },
+    "res": {
+     "HC": "by 3:10",
+     "Men": "by 3:10"
+    }
+   },
+   "note": "his time is about 3:05"
+  },
+  {
+   "call": "HM16",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:15",
+   "t": 195,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "He would run on Monk 4 now: a full flag up by the time he is back. The cost: the back side is three against two (two damage on one monk), a kill threat on the 8 Monk. He would take it.",
+   "inputs": {
+    "should_act": {
+     "Men": "run on Monk 4 now"
+    },
+    "damage_on_monks": [
+     {
+      "place": "Men base",
+      "by": "HC",
+      "damage": 2,
+      "monks": 1,
+      "target": "Men 8 Monk"
+     }
+    ],
+    "judged": "his call: run"
+   },
+   "note": "his time is about 3:15"
+  },
+  {
+   "call": "HM17",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:30",
+   "t": 210,
+   "team": "Men",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "Men's Ranger takes an NPC of HC's.",
+   "inputs": {
+    "split": {
+     "Men": {
+      "who": [
+       "Ranger"
+      ],
+      "result": "an NPC of HC's"
+     }
+    },
+    "judged": "good"
+   },
+   "note": "his time is about 3:30"
+  },
+  {
+   "call": "HM18",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:40",
+   "t": 220,
+   "team": "HC",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "HC's Dervish runs the flag over the top, the long way, so as not to push through Men's players.",
+   "inputs": {
+    "runner": {
+     "HC": "Dervish, over the top"
+    },
+    "judged": "interesting"
+   }
+  },
+  {
+   "call": "HM19",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:45",
+   "t": 225,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men is not running, for safety at the back or a kill at the front. He counts the front: two monks against three damage, no real threat. So Men gives up flags for a little safety; better to move all three with the flag.",
+   "inputs": {
+    "damage_on_monks": [
+     {
+      "place": "HC base",
+      "by": "Men",
+      "damage": 3,
+      "monks": 2
+     }
+    ],
+    "should_act": {
+     "Men": "run, moving all three with the flag"
+    },
+    "judged": "wrong"
+   },
+   "note": "his time is about 3:45"
+  },
+  {
+   "call": "HM20",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "3:58",
+   "t": 238,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Hammer onto HC's runner and the Ranger back: with no kill at the front, an extra player back gets the flag in or kills at the back.",
+   "inputs": {
+    "push": [
+     {
+      "by": "Men",
+      "who": [
+       "Hammer"
+      ],
+      "on": "HC flagger"
+     }
+    ],
+    "back": {
+     "Men": "Ranger"
+    },
+    "judged": "good"
+   }
+  },
+  {
+   "call": "HM21",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "4:09",
+   "t": 249,
+   "team": "Men",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "Men's Dervish dies: Men's Prot was walking home, out of casting range, where only two damage stood; it should have been three damage on two monks. An enchantment was shattered. Not a decision kill. HC's flag gets through and stops Men's boost.",
+   "inputs": {
+    "death": {
+     "Men": "Dervish"
+    },
+    "why": "Prot walking home, out of casting range; an enchantment shattered",
+    "kill": {
+     "HC": "execution, not decision"
+    }
+   }
+  },
+  {
+   "call": "HM22",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "4:20",
+   "t": 260,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Nobody good to run (a Mesmer with no speed, a Ranger who is an attacker): better the Ranger kept at the front and the Dervish brought back to run. Men gave up flags and a kill.",
+   "inputs": {
+    "runner": {
+     "Men": "nobody good to run"
+    },
+    "should_act": {
+     "Men": "Ranger to the front, Dervish back to run"
+    },
+    "judged": "wrong"
+   },
+   "note": "his time is about 4:20"
+  },
+  {
+   "call": "HM23",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "4:41",
+   "t": 281,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "Men fall back whole; the Dervish must take the base res: a player down for about 1:20, and HC far ahead on flags.",
+   "inputs": {
+    "numbers": {
+     "Men": "a player down for about 1:20"
+    },
+    "flag_lead": {
+     "HC": "far ahead"
+    },
+    "collapse": {
+     "Men": "falls back whole"
+    }
+   }
+  },
+  {
+   "call": "HM24",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "5:04",
+   "t": 304,
+   "team": "HC",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "A back-up flag run part-way on the Mes/A and left at the front door: about a flag and a half up, a player up, pushing into Men's base.",
+   "inputs": {
+    "backup_flag": {
+     "HC": "Mes/A, left at the front door"
+    },
+    "flag_lead": {
+     "HC": "about a flag and a half up"
+    },
+    "numbers": {
+     "HC": "a player up"
+    },
+    "judged": "very good"
+   }
+  },
+  {
+   "call": "HM25",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "5:26",
+   "t": 326,
+   "team": "Men",
+   "kinds": [
+    "DECISION",
+    "STATE"
+   ],
+   "said": "Men run a flag over the top on Monk 4: six against eight at Men's front door.",
+   "inputs": {
+    "runner": {
+     "Men": "Monk 4, over the top"
+    },
+    "players_at": {
+     "Men front door": {
+      "Men": 6,
+      "HC": 8
+     }
+    },
+    "judged": "danger"
+   }
+  },
+  {
+   "call": "HM26",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "6:14",
+   "t": 374,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "HC's push: Ranger, Hammer, Stand Mes, Prot. Men defend with 8 Monk, Dervish, Mesmer, Prot. Men cap. HC's flag was returned (by Men's Hammer, about 6:26); its Mes/A goes back.",
+   "inputs": {
+    "players_at": {
+     "Men base": {
+      "HC": [
+       "Ranger",
+       "Hammer",
+       "Stand Mes",
+       "Prot"
+      ],
+      "Men": [
+       "8 Monk",
+       "Dervish",
+       "Mesmer",
+       "Prot"
+      ]
+     }
+    },
+    "cap": {
+     "Men": "caps"
+    },
+    "back": {
+     "HC": "Mes/A"
+    }
+   }
+  },
+  {
+   "call": "HM27",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "6:45",
+   "t": 405,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men pick up no flag; they send a push at HC's runner instead.",
+   "inputs": {
+    "push": [
+     {
+      "by": "Men",
+      "on": "HC flagger"
+     }
+    ],
+    "runner": {
+     "Men": "none"
+    }
+   },
+   "note": "his time is about 6:45"
+  },
+  {
+   "call": "HM28",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "7:17",
+   "t": 437,
+   "team": "HC",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "The Mes/A hands the flag to the Dervish so that he can defend against Men's Ranger, who has turned from the flag to the pit NPCs (a solo split).",
+   "inputs": {
+    "hand_off": {
+     "HC": {
+      "from": "Mes/A",
+      "to": "Dervish"
+     }
+    },
+    "split": {
+     "Men": {
+      "who": [
+       "Ranger"
+      ],
+      "aim": "pit NPCs"
+     }
+    },
+    "defender": {
+     "HC": "Mes/A"
+    },
+    "judged": "interesting"
+   }
+  },
+  {
+   "call": "HM29",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "7:34",
+   "t": 454,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "HC's flag is in; Men did not run, keeping Monk 4 on the push, where he did nothing (HC's 7 Monk followed him). He would have run on Monk 4.",
+   "inputs": {
+    "should_act": {
+     "Men": "run on Monk 4"
+    },
+    "runner": {
+     "Men": "none"
+    },
+    "judged": "his call: run"
+   }
+  },
+  {
+   "call": "HM30",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "7:52",
+   "t": 472,
+   "team": "Men",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "Men's Ranger dies one on one to a Mesmer in HC's base, the 7 Monk out of range; he should have won it.",
+   "inputs": {
+    "death": {
+     "Men": "Ranger"
+    },
+    "why": "one on one against a Mesmer; 7 Monk out of range"
+   }
+  },
+  {
+   "call": "HM31",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "8:27",
+   "t": 507,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "Men's flag on the Ranger; the back is four of HC on three, a hard flag to get in. The front is four on four, with HC's back-up flag on the Mes/A.",
+   "inputs": {
+    "carrier": {
+     "Men": "Ranger"
+    },
+    "players_at": {
+     "Men base": {
+      "HC": 4,
+      "Men": 3
+     },
+     "HC base": {
+      "Men": 4,
+      "HC": 4
+     }
+    },
+    "backup_flag": {
+     "HC": "Mes/A"
+    }
+   }
+  },
+  {
+   "call": "HM32",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "9:11",
+   "t": 551,
+   "team": "Men",
+   "kinds": [
+    "STATE",
+    "DECISION"
+   ],
+   "said": "Five on five at Men's push, three on three at HC's. HC are running a flag in; Men have not picked one up, keeping Monk 4 in front for a kill. Three damage on two monks is no kill: he would send the monk back. Men's back has only weapon players (Ranger, Dervish): nobody to run safely, nobody to face the Ranger alone.",
+   "inputs": {
+    "players_at": {
+     "HC base": {
+      "Men": 5,
+      "HC": 5
+     },
+     "Men base": {
+      "HC": 3,
+      "Men": 3
+     }
+    },
+    "damage_on_monks": [
+     {
+      "place": "HC base",
+      "by": "Men",
+      "damage": 3,
+      "monks": 2
+     }
+    ],
+    "should_act": {
+     "Men": "send Monk 4 back to run"
+    },
+    "judged": "his call: run"
+   }
+  },
+  {
+   "call": "HM33",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "9:50",
+   "t": 590,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "DECISION",
+    "EXEC"
+   ],
+   "said": "HC send the Mes/A back again. Men's Dervish dies at the back because the 8 Monk ran to heal a knight. Better: Monk 4 running flags and the Ranger moved to the push.",
+   "inputs": {
+    "back": {
+     "HC": "Mes/A"
+    },
+    "death": {
+     "Men": "Dervish"
+    },
+    "why": "8 Monk drawn away to heal a knight",
+    "should_act": {
+     "Men": "Monk 4 runs flags, Ranger to the push"
+    }
+   }
+  },
+  {
+   "call": "HM34",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "9:58",
+   "t": 598,
+   "team": "HC",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "HC's Ranger dies to NPC damage and one damage dealer: avoidable.",
+   "inputs": {
+    "death": {
+     "HC": "Ranger"
+    },
+    "why": "NPC damage and one damage dealer; avoidable"
+   }
+  },
+  {
+   "call": "HM35",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "10:10",
+   "t": 610,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men's push should fall back: a player down at that side, and a flag to run. The 8 Monk hands the flag to the Dervish.",
+   "inputs": {
+    "should_act": {
+     "Men": "push falls back"
+    },
+    "hand_off": {
+     "Men": {
+      "from": "8 Monk",
+      "to": "Dervish"
+     }
+    }
+   },
+   "note": "his time is about 10:10"
+  },
+  {
+   "call": "HM36",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "10:40",
+   "t": 640,
+   "team": "HC",
+   "kinds": [
+    "FLAG"
+   ],
+   "said": "HC's back-up flag is at the stand on a Mesmer: a full flag up, able to cap over.",
+   "inputs": {
+    "backup_flag": {
+     "HC": "Mesmer, at the stand"
+    },
+    "flag_lead": {
+     "HC": "a full flag up"
+    }
+   }
+  },
+  {
+   "call": "HM37",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "10:55",
+   "t": 655,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men cap, send the Ranger to split, and Monk 4 runs again at once.",
+   "inputs": {
+    "cap": {
+     "Men": "caps"
+    },
+    "split": {
+     "Men": {
+      "who": [
+       "Ranger"
+      ]
+     }
+    },
+    "runner": {
+     "Men": "Monk 4, at once"
+    },
+    "judged": "good"
+   },
+   "note": "his time is about 10:55"
+  },
+  {
+   "call": "HM38",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "11:16",
+   "t": 676,
+   "team": "HC",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "HC's runner is also its defender against the Ranger: it must choose, sends nobody at once, and Men goes a flag up.",
+   "inputs": {
+    "runner": {
+     "HC": "none at once"
+    },
+    "defender": {
+     "HC": "the runner"
+    }
+   }
+  },
+  {
+   "call": "HM39",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "12:08",
+   "t": 728,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "Four at Men's back so Monk 4 can run. HC's push, three damage and a monk, against two damage and two monks; Men's push, two damage and two monks, against three damage and a monk. Both sides safe, and Men can run more.",
+   "inputs": {
+    "players_at": {
+     "Men base": {
+      "Men": 4,
+      "HC": 4
+     },
+     "HC base": {
+      "Men": 4,
+      "HC": 4
+     }
+    },
+    "damage_on_monks": [
+     {
+      "place": "Men base",
+      "by": "HC",
+      "damage": 3,
+      "monks": 2
+     },
+     {
+      "place": "Men base",
+      "by": "Men",
+      "damage": 2,
+      "monks": 1
+     },
+     {
+      "place": "HC base",
+      "by": "Men",
+      "damage": 2,
+      "monks": 1
+     },
+     {
+      "place": "HC base",
+      "by": "HC",
+      "damage": 3,
+      "monks": 2
+     }
+    ],
+    "judged": "better for Men"
+   }
+  },
+  {
+   "call": "HM40",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "12:37",
+   "t": 757,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men's monk picks up only now, with HC's flag already at the stand. The push delayed HC's flag but the back did not run soon enough: someone runs at once or the delay buys nothing.",
+   "inputs": {
+    "runner": {
+     "Men": "late"
+    },
+    "should_act": {
+     "Men": "run at once"
+    },
+    "judged": "late"
+   }
+  },
+  {
+   "call": "HM41",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "13:00",
+   "t": 780,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "FLAG"
+   ],
+   "said": "Men was up; by not running, HC is now about a flag up from the same four on fours.",
+   "inputs": {
+    "flag_lead": {
+     "HC": "about a flag up"
+    }
+   }
+  },
+  {
+   "call": "HM42",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "14:00",
+   "t": 840,
+   "team": "HC",
+   "kinds": [
+    "DECISION",
+    "STATE"
+   ],
+   "said": "HC send the Stand Mes into Men's base; Men's monks are late following: about fifteen seconds of three damage on one monk. Men's Dervish runs the flag by the back door and the middle.",
+   "inputs": {
+    "push": [
+     {
+      "by": "HC",
+      "who": [
+       "Stand Mes"
+      ],
+      "on": "Men base"
+     }
+    ],
+    "damage_on_monks": [
+     {
+      "place": "Men base",
+      "by": "HC",
+      "damage": 3,
+      "monks": 1
+     }
+    ],
+    "runner": {
+     "Men": "Dervish, by the back door"
+    },
+    "judged": "good"
+   },
+   "note": "his time is about 14:00"
+  },
+  {
+   "call": "HM43",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "14:25",
+   "t": 865,
+   "team": "HC",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "Men's two damage kill HC's Dervish: HC's 8 Monk was late, standing still at the gate. An execution mistake on a good play; it costs HC flag timing.",
+   "inputs": {
+    "death": {
+     "HC": "Dervish"
+    },
+    "why": "8 Monk late, standing still at the gate",
+    "damage_on": [
+     {
+      "by": "Men",
+      "damage": 2,
+      "target": "HC Dervish"
+     }
+    ]
+   },
+   "note": "his time is about 14:25"
+  },
+  {
+   "call": "HM44",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "15:48",
+   "t": 948,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men again do not run at once (dealing with the push). A mistake: HC can do more with its players while it threatens the boost. The Dervish then runs over the top, out of the fight for about forty seconds, HC four on three meanwhile.",
+   "inputs": {
+    "runner": {
+     "Men": "late, then Dervish over the top"
+    },
+    "should_act": {
+     "Men": "run at once"
+    },
+    "judged": "wrong"
+   }
+  },
+  {
+   "call": "HM45",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "16:30",
+   "t": 990,
+   "team": "HC",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "HC run in on the Stand Mes so the Mes/A can defend against the Ranger.",
+   "inputs": {
+    "runner": {
+     "HC": "Stand Mes"
+    },
+    "defender": {
+     "HC": "Mes/A"
+    }
+   },
+   "note": "his time is about 16:30"
+  },
+  {
+   "call": "HM46",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "17:00",
+   "t": 1020,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "FLAG",
+    "DECISION"
+   ],
+   "said": "Men hold the stand, a flag up, but again have nobody placed to run; HC has already sent its Mes/A. Men keep losing advantage by not running when they can, and have taken nothing for the player time.",
+   "inputs": {
+    "stand": "Men",
+    "flag_lead": {
+     "Men": "a flag up"
+    },
+    "runner": {
+     "Men": "nobody placed",
+     "HC": "Mes/A"
+    },
+    "should_act": {
+     "Men": "run when it can"
+    },
+    "judged": "wrong"
+   }
+  },
+  {
+   "call": "HM47",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "17:53",
+   "t": 1073,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "The Dervish runs by the back door and the middle again: HC's push blocks the short way.",
+   "inputs": {
+    "runner": {
+     "Men": "Dervish, by the back door"
+    },
+    "judged": "good"
+   }
+  },
+  {
+   "call": "HM48",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "18:13",
+   "t": 1093,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "HC's push of three (Ranger, Dervish, Prot) on Men's three (Monk 4, Mesmer, 8 Monk). Men's push four on four: two damage on one monk; HC's three damage on two monks. Safe both ways.",
+   "inputs": {
+    "players_at": {
+     "Men base": {
+      "HC": [
+       "Ranger",
+       "Dervish",
+       "Prot"
+      ],
+      "Men": [
+       "Monk 4",
+       "Mesmer",
+       "8 Monk"
+      ]
+     },
+     "HC base": {
+      "Men": 4,
+      "HC": 4
+     }
+    },
+    "damage_on_monks": [
+     {
+      "place": "HC base",
+      "by": "Men",
+      "damage": 2,
+      "monks": 1
+     },
+     {
+      "place": "HC base",
+      "by": "HC",
+      "damage": 3,
+      "monks": 2
+     }
+    ]
+   }
+  },
+  {
+   "call": "HM49",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "18:43",
+   "t": 1123,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "FLAG",
+    "DECISION"
+   ],
+   "said": "HC cap over at once. Men are behind again, trying to kill in a four on four against two monks: flag time wasted.",
+   "inputs": {
+    "cap": {
+     "HC": "caps over at once"
+    },
+    "should_act": {
+     "Men": "run, not try to kill against two monks"
+    },
+    "judged": "wrong"
+   }
+  },
+  {
+   "call": "HM50",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "19:30",
+   "t": 1170,
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "Four on four stalemates: without an execution error nobody dies, and HC runs sooner. NPCs: HC has taken two, Men one.",
+   "inputs": {
+    "npcs_taken": {
+     "HC": 2,
+     "Men": 1
+    }
+   },
+   "note": "his time is about 19:30"
+  },
+  {
+   "call": "HM51",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "20:00",
+   "t": 1200,
+   "team": "HC",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "HC push Men's flag with no monk along, to slow it and keep the boost; all of Men collapse on them, giving up the Ranger's push and its NPCs to stop a boost 24 s away. HC's flag beside the stand caps over: still a flag up.",
+   "inputs": {
+    "push": [
+     {
+      "by": "HC",
+      "on": "Men flagger",
+      "monks": 0
+     }
+    ],
+    "collapse": {
+     "Men": "all on HC's push"
+    },
+    "boost": {
+     "HC": "24 s away"
+    }
+   }
+  },
+  {
+   "call": "HM52",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "20:25",
+   "t": 1225,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "After the cap HC's Mes/A runs again at once; Men send nobody, the Dervish pushes. A little better this time: Men's push is four on three, but the extra player is a monk, so it is two damage on the 8 Monk, a slight window. He expects no kill: flags given up for nothing.",
+   "inputs": {
+    "runner": {
+     "HC": "Mes/A at once",
+     "Men": "none"
+    },
+    "damage_on_monks": [
+     {
+      "place": "HC base",
+      "by": "Men",
+      "damage": 2,
+      "monks": 1,
+      "target": "HC 8 Monk"
+     }
+    ],
+    "expects": {
+     "Men": "no kill"
+    },
+    "judged": "doubtful"
+   },
+   "note": "his time is about 20:25"
+  },
+  {
+   "call": "HM53",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "21:06-21:30",
+   "t": [
+    1266,
+    1290
+   ],
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "FLAG",
+    "STATE"
+   ],
+   "said": "HC's back-up flag is at the front door; HC hand it to the Stand Mes so the Mes/A can defend. Men stop looking for a kill and push for NPCs. Men have one knight left; HC two archers and a knight.",
+   "inputs": {
+    "hand_off": {
+     "HC": {
+      "from": "Mes/A",
+      "to": "Stand Mes"
+     }
+    },
+    "npcs_left": {
+     "Men": "one knight",
+     "HC": "two archers and a knight"
+    }
+   }
+  },
+  {
+   "call": "HM54",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "22:11",
+   "t": 1331,
+   "team": "Men",
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "Men give up the flags. The boost is worth a little less than NPCs this late, but Men give it away free while taking no NPCs.",
+   "inputs": {
+    "runner": {
+     "Men": "gives up the flags"
+    },
+    "judged": "wrong"
+   }
+  },
+  {
+   "call": "HM55",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "22:18",
+   "t": 1338,
+   "team": "HC",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "HC's 8 Monk dies to two damage, too far out with no flag to protect: he could have stood in the pit. An execution or a decision mistake. HC's front pulls out to let the res land.",
+   "inputs": {
+    "death": {
+     "HC": "8 Monk"
+    },
+    "why": "too far out with nothing to protect",
+    "damage_on": [
+     {
+      "by": "Men",
+      "damage": 2,
+      "target": "HC 8 Monk"
+     }
+    ]
+   }
+  },
+  {
+   "call": "HM56",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "22:37-23:30",
+   "t": [
+    1357,
+    1410
+   ],
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "STATE"
+   ],
+   "said": "Both teams play for 28:00, so NPCs matter most. HC's Dervish balls a knight on an archer and takes the knight. Men have more death penalty; HC a clear NPC lead, so HC breaks the Lord's guard with three and Men need many more.",
+   "inputs": {
+    "lord": {
+     "HC": "plays for 28:00",
+     "Men": "plays for 28:00"
+    },
+    "death_penalty": {
+     "Men": "more"
+    }
+   },
+   "note": "the transcript misprints 'thirty-three minutes' for about 23:30"
+  },
+  {
+   "call": "HM57",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "24:19-24:57",
+   "t": [
+    1459,
+    1497
+   ],
+   "team": "Men",
+   "kinds": [
+    "DECISION",
+    "STATE"
+   ],
+   "said": "Men put the Dervish and the Ranger on the Lord for Lord damage. Deep in a pit with more NPCs alive, its monks run low and fall out at about 24:57. HC does the same more safely.",
+   "inputs": {
+    "lord": {
+     "Men": "Dervish and Ranger on the Lord"
+    },
+    "energy": {
+     "Men": "monks run low"
+    },
+    "judged": "danger"
+   },
+   "note": "the transcript prints 14:57 for 24:57"
+  },
+  {
+   "call": "HM58",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "25:24, 25:53",
+   "t": 1524,
+   "also_at": [
+    1553
+   ],
+   "team": [
+    "HC",
+    "Men"
+   ],
+   "kinds": [
+    "DECISION"
+   ],
+   "said": "HC step out of the pit (a kill attempt, or to shed pit damage). Men fall out of HC's base at the critical time for Lord damage; HC stays deep.",
+   "inputs": {
+    "lord": {
+     "Men": "falls out of HC's base",
+     "HC": "stays deep"
+    }
+   }
+  },
+  {
+   "call": "HM59",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "26:32",
+   "t": 1592,
+   "team": "HC",
+   "kinds": [
+    "DECISION",
+    "FLAG"
+   ],
+   "said": "HC farm Lord damage with the knight balled on the Lord. HC had to enchant its own Lord, so the Lord damage may be closer than it looks.",
+   "inputs": {
+    "lord": {
+     "HC": "farms Lord damage"
+    }
+   }
+  },
+  {
+   "call": "HM60",
+   "game": "029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7",
+   "time": "27:27",
+   "t": 1647,
+   "team": "Men",
+   "kinds": [
+    "EXEC"
+   ],
+   "not_a_state_moment": true,
+   "said": "Men's Dervish is too far in; the 7 Monk infuses and is killed at once by HC's Hammer; no res. Both teams risk deaths for Lord damage to the end. HC win at 28:00.",
+   "inputs": {
+    "death": {
+     "Men": "7 Monk"
+    },
+    "why": "drawn in to infuse the Dervish, who was too far in",
+    "result": "HC win at 28:00"
+   }
+  }
+ ]
+}
