@@ -405,6 +405,14 @@
     "why": "this one just seems like a classic even split, but Men has flag disadvantage. Dz has 3 ready to defend, 1 hammer running flag. Men has 5 at stand. Men can just push on split, try to take NPCs. They can likely run again after cap without too much fear of dying, as Dz is running on a weapon character. Not a huge advantage swing for Men for this, it just lets them split up the fight abit and threaten NPCs. It's essentially just valuing NPCs more than kills, and they are assuming based on skill and composition they will have better success with 2 fights, rather than 1 8v8.",
     "saved": "2026-12-10T21:20:33.044Z"
    }
+  },
+  "set-4": {
+   "1": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is the chase told right (hold's Ritualist and Dz's Dervish, 1:02 to 4:58)?",
+    "saved": "2026-12-11T23:09:55.932Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
