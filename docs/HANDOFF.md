@@ -63,7 +63,9 @@ beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/
    (fa38-read-1.md: fails f1-3d0f-15); the `_numbers` item closes as measured; Men v hold 10:40 stays open. The trial
    now (fa38-read-1 section 3, an Opus builder): GVG_MAIN_BUILD on by default on r6-rebuild (both whole runs byte for
    byte first), one "Train batch" trial run, scored with a turned copy of main's key (expected 322/0).
-1. After the trial: plays frozen; his marking (lists in fa36-handover.md); readability test of knowledge/model.md by a
+1. After the trial: plays frozen; his marking, short, at his word (11 Dec, "Short marking after trial"): the kept
+   lists only (Fable Analysis 33 to 35's; Men v RACK 12:22; Book v One 10:08; 7a's sixteen situations; hold's Mesmer
+   at Men v hold 10:40; fa36-handover.md), not five whole reports; readability test of knowledge/model.md by a
    fresh Opus session; the merge, the key's switch checks turned on main; then the commentary rows and counts 1 to 3.
    Round 8's list opens with fa38-read-1 section 2's measurement (which small-name seconds moved off an unbroken group).
 2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
