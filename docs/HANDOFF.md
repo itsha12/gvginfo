@@ -8,18 +8,17 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **Set-4, card 15** (Book v Apes 22:24, Tolkano https://tolkano.com/match/1789592781369528 at 22:13): he marked it
-"partly right" with no words. The card: with Apes held in its base, five of Book fight two of Apes at Apes's pit and one
-of Book is against three of Apes at Apes's front door. What is wrong in it? (Set-4 filed as key set p5, 17fbb0af.)
-2. **Set-4, card 17** (OG v cope 11:40, Tolkano https://tolkano.com/match/1792268603691382 at 11:29): "not really a fight":
-(a) both second fights not worth telling, or only the one against three at the stand; (b) why: nobody really attacking,
-too short or moving, or nothing at stake. Sets what round 8's count of small second fights looks for (fa39-read-1 q2).
-3. **Set-4, card 1** (hold v Dz 1:30 to 3:50, Tolkano https://tolkano.com/match/1791663966877101 at 1:19): a long one
-on one away from both teams: (a) told as nothing, as now; (b) a fight of its own, told once with how it ended
-(Fable recommends); (c) Dz's split of one with the Ritualist defending. A new kind of play (fa39-read-1 q3).
-4. **Round 8's list** (fa39-read-1 section 4, eleven items): his go-ahead for round 8 (standing authority was for
-round 7). Round 7 merges meanwhile (Fable Analysis 39: nothing in his marks holds it).
-5. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
+1. **Within spell range but a long walk apart: one fight or two?** (fa39-read-2 q1) Men v hold, Meditation, Tolkano
+https://tolkano.com/match/1793564937212998 at 10:41 (one fight of 6 v 5; on foot 1 v 2 and 5 v 3) and at 6:41 and 6:53
+(8 v 7 then 7 v 7; on foot 3 v 3 and 5 v 4). (a) one fight if anybody casts or shoots across, else two (recommended);
+(b) always two when the walk is long; (c) always one inside casting range.
+2. **A death with no monk in range: is where the monk was a fault?** (fa39-read-2 q3) 505 such deaths in 82 games:
+nearest monk moving and casting nothing 204, on a team mate in another fight 147, on an NPC 70, near the victim or
+himself 69, standing still 15. (a) say the fact, judge nothing (recommended now); (b) a fault when on an NPC or
+standing while a player in his fight dies; (c) a fault only by a rule he gives per case.
+3. Comes after the next Fable read, with its rows: players away in two places, one split or two (card 7 v twelve
+older rows he marked correct). His answers of 11 Dec (cards 15, 17, 1 "c", round 8 "Yes") are filed after the merge.
+4. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
 rules" (5); filed as R-1116, 1bacbdca).
 **Answered 10 December, filed as R-1112 to R-1115 (11 Dec, 5806f487):** Apes v cope 6:28 b (R-1112); hdm v Men 26:00 a
 (R-1113); hold v RACK 7:00 a (R-1114, key f1-d492-19); round 7 drops Step 8 (R-1115). Set 3: six marked, read by Fable
