@@ -38056,7 +38056,7 @@
        236
       ]
      },
-     "why": "hold v Dz 1:30 to 3:56 (card 1, right as told; 'I confirm it's a 1v1 on hold's side'): nothing told as a split for the chase on hold's side."
+     "why": "hold v Dz 1:30 to 3:56 (card 1, right as told). Claude's reading of 'right as told', not his words: he wrote 'What is the chase? I confirm it's a 1v1 on hold's side', which confirms the fact and does not say that two and a half minutes of a one on one should be told as nothing. Kept as Claude's reading until he answers whether a long one on one should be told (Fable Analysis 39, question 3)."
     },
     {
      "has": {
@@ -38504,7 +38504,7 @@
      "why": "옷옷옷옷 v Team 17:36 (card 6): Team's Hammer and 7 Monk are in the field fight, not in the defence. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
     }
    ],
-   "note": "His choice is Fable's reading over the engine's: wrong as told."
+   "note": "His choice is Fable's reading over the engine's: wrong as told. Main (before round 7) told it as he chose: two of Team defending (Ranger, 8 Monk) from 17:26 to 17:52; round 7 tells four. It is round 7's own loss, the one moment he marked that round 7 tells worse than main (Fable Analysis 39), and round 8's first test of who defends a split."
   },
   {
    "id": "p5-7",
@@ -38700,7 +38700,8 @@
      }
     }
    ],
-   "note": "His 'from 10:08 (tolkano time)' is 10:19 on our clock (Tolkano runs 11 s behind ours): the engine's two fights start at 10:08 ours, 11 s before his start. Marked right; not filed as a fault."
+   "note": "His 'from 10:08 (tolkano time)' is 10:19 on our clock (Tolkano runs 11 s behind ours): the engine's two fights start at 10:08 ours, 11 s before his start. Marked right; not filed as a fault.",
+   "named_test": "Round 8: when a second fight starts. Book v One 10:08 to 10:19 (our clock): the engine's two fights start at 10:08; his 'from 10:08 (tolkano time)' is 10:19 ours. Not a fault on this row (marked right); the test of where the start belongs."
   },
   {
    "id": "p5-11",
@@ -38858,11 +38859,12 @@
        "Warrior 2",
        "Monk 3 (WoC)",
        "Mesmer",
+       "Prot",
        "8 Monk"
       ]
      },
      "open": true,
-     "why": "BcS v hook 6:30 (card 14, partly; 'BcS has 5 defending the split. (#3, 2, 5, 6, 8)'): five of BcS defend hook's split, by party slot 2 (Warrior 2), 3 (Monk 3), 5 (Mesmer), 6 (a Monk/Assassin, the engine's name for him not yet checked: likely the Prot) and 8 (8 Monk); the engine has four, and two of BcS in the stand fight. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+     "why": "BcS v hook 6:30 (card 14, partly; 'BcS has 5 defending the split. (#3, 2, 5, 6, 8)'): five of BcS defend hook's split. By party slot (data/matches/, and the replay's slot to role): 2 Warrior 2 (W/A), 3 Monk 3 (WoC; Mo/A), 5 Mesmer (Me/Rt), 6 Prot (Mo/A, a protection bar: Guardian, Aegis, Shielding Hands, Spirit Bond), 8 8 Monk (Mo/A). The engine has four (no Prot) and two of BcS in the stand fight. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
     }
    ]
   },
@@ -39171,15 +39173,17 @@
       "at": [
        86,
        110
-      ]
+      ],
+      "team": "ohno"
      },
      "want": {
       "who#": 5
      },
      "open": true,
-     "why": "ohno v NwAy 1:26 (card 22, right as told; what the card leaves out: '5v4 split backdoor'): a split of five against four at a back door beside the stand fight, not told by round 7 (which team's, to be read from the replay). open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+     "why": "ohno v NwAy 1:26 to 1:50 (card 22, right as told; what the card leaves out: '5v4 split backdoor'): ohno's split of five against NwAy's four at NwAy's back door, beside the stand fight, not told by round 7. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
     }
-   ]
+   ],
+   "reading": "From positions (replaylib and hallmap, 1:26 to 1:50): the split is ohno's, at NwAy's back door. ohno's Ranger, Ritualist, Mesmer and 8 Monk stand 1,000 to 2,500 units from NwAy's Air Ele, Fire Ele, Ritualist and 8 Monk throughout, on NwAy's side of the field; NwAy's four are at their own back door from 1:36 to 1:40. ohno's fifth is likely the Warrior: he comes to 1,640 units of NwAy's four at 1:34 and is back at the stand by 1:42. At the stand ohno's Prot and 7 Monk face NwAy's Dervish, Mesmer, Prot and 7 Monk (the told 4 v 2); ohno's AoB Derv is at his own front door. Five against four is his count; the reading has four close and a fifth between."
   },
   {
    "id": "p5-23",
