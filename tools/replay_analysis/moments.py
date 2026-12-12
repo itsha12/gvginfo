@@ -722,6 +722,36 @@ class Moments:
         rows += list(open_.values())
         return sorted(rows, key=lambda r: (r["t0"], r["t1"], str(r["who"])))
 
+    def fight_monks(self):
+        """The monks on every fight of a divided team (round 8, step 1; Fable Analysis 42's read 1, sections 2 and 4; R-1127, R-698): a stored fact, read
+        by nothing. A team is divided at a second when it has five or more alive and its largest part (`fights`, the groups the plays read) holds fewer
+        than all but two of them. Every part of a divided team at that second is a row, with whoever of the other team is in it: one row a stretch of
+        seconds in which it holds the same players and the same monks, {"t0", "t1", "divided": [teams divided], "who": {team: [roles]}, "monks": {team:
+        [backline monks]}}, none (an empty list) where none. A backline monk is told by his bar (`common.backline_monk`, R-698) and named by his party slot
+        (6 the Prot, the 7 Monk, the 8 Monk; another slot by his role name)."""
+        m, rows, open_ = self.m, [], {}
+        def name(a): return {6: "Prot", 7: "7 Monk", 8: "8 Monk"}.get(m.A[a].get("slot"), m.roles[a])
+        for t in range(self.T + 1):
+            now = {}
+            gs = self.fights(t) if any(self.AL[a][t] for a in m.PL) else []
+            for tm in self.st.teams:
+                alive = sum(1 for a in m.PL if m.team(a) == tm and self.AL[a][t])
+                parts = [g for g in gs if g["n"][tm]]
+                if alive < 5 or not parts or max(g["n"][tm] for g in parts) >= alive - 2: continue
+                for g in parts:
+                    k = g["ids"][1] | g["ids"][2]
+                    if k not in now: now[k] = (g, set())
+                    now[k][1].add(m.tag[tm])
+            for k in [k for k in open_ if k not in now]: rows.append(open_.pop(k))
+            for k, (g, dv) in now.items():
+                mk = {m.tag[tm]: sorted(name(a) for a in g["ids"][tm] if backline_monk(m, a)) for tm in self.st.teams}
+                r = open_.get(k)
+                if r is not None and r["monks"] == mk and r["divided"] == sorted(dv) and r["t1"] == t - 1: r["t1"] = t; continue
+                if r is not None: rows.append(open_.pop(k))
+                open_[k] = {"t0": t, "t1": t, "divided": sorted(dv), "who": {m.tag[tm]: sorted(m.roles[a] for a in g["ids"][tm]) for tm in self.st.teams}, "monks": mk}
+        rows += list(open_.values())
+        return sorted(rows, key=lambda r: (r["t0"], r["t1"], str(r["who"])))
+
     def engaged(self, t):
         """{side: are that side's footmen in a fight now} (R-307: fell to footmen means the footmen are engaged)."""
         if t not in self._eng:
@@ -4523,6 +4553,7 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
     if common.FIGHT_BUILD:                                    # round 6, item 2: which groups are which (main team, split, its answer, in reach, base trade); stored with the fights switch only; no play reads it
         out["group_names"] = M.group_names()
         out["fights_now"] = M.fights_now()                    # the main-team rebuild, step 2 (R-1110): the fights of each second by his rule, a stored fact; no play reads it
+        out["fight_monks"] = M.fight_monks()                  # round 8, step 1 (R-1127, R-698): the backline monks each side has in every part of a divided team, each second; a stored fact, no play reads it
     if common.MAIN_BUILD:                                     # the main-team rebuild, step 4: every lasting move of the main team's name with the line that made it (the hold of the name); a stored fact, no play reads it
         for tm_ in M.st.teams: M.main_team(tm_, 0)
         out["main_team_moves"] = [{"team": m.tag[tm_], "t": u, "line": w, "how": h, "to": sorted(m.roles[a] for a in M.main_team(tm_, u))} for tm_ in M.st.teams for u, w, h in M._mt_moves[tm_]]

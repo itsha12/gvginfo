@@ -3109,3 +3109,25 @@ index pointing here. Read the section for a reading before changing it, and keep
   `_followed` (mend D), neither behind the fights switch (it chooses only `_groups_by_acts` or `_groups_by_chain`). So its docstring's "the same with the switch on
   or off" holds for which fight is read, not for the reading of it. A stored fact no play reads (R-496); the co-ordinator counted the check
   as met (11 December). With both switches on, as main runs, `split_space` is new beside every play and the plays are unchanged.
+
+### 53. The monks on every fight of a divided team (round 8, step 1; R-1127, R-698; `Moments.fight_monks`, branch `r8-monks`)
+- What it is. A stored fact only: the key `fight_monks` of the match's record, beside `fights_now`, stored with the fights switch. No play, job,
+  call or result reads it (R-496). Spec: Fable Analysis 42's read 1, sections 2 and 4 (step 1): for each fight of a divided team, each second,
+  which backline monks each side has in it, none where none. It is his guide of R-1127 (the 7 Monk with the main team or flag pushes, the 8 Monk
+  with splits and defences, the Prot following damage) laid on the fights as a fact, for the name's later tests and for the report's "with the 8
+  Monk"; it tells no fight and names no part.
+- Which seconds. Every second of the match. A team is divided at a second when it has five or more alive and its largest part holds fewer than
+  all but two of them (Fable Analysis 42's count; the line of "together" in `main_team`). The parts are `fights(t)`, the groups the plays read
+  (with the fights switch, `_groups_by_acts`: the followed fights, then each team's rest near one another).
+- Which rows. Every part of a divided team at that second, with whoever of the other team is in it (a part with nobody of the other team is a row
+  too: its other side is empty). One row a stretch of seconds in which the part holds the same players and the same monks: {"t0", "t1",
+  "divided": [the teams divided then], "who": {team: [roles]}, "monks": {team: [backline monks]}}.
+- Who is a monk. A backline monk by his bar (`common.backline_monk`, R-698; a smite monk is not one), named by his party slot: 6 the Prot, the
+  7 Monk, the 8 Monk; a backline monk in another slot by his role name. Dead players are in no part, so a dead monk is in none.
+- Tested against. NwAy v hook 3:04 to 3:54 (s1-20): NwAy's four at hook's back door carry the 8 Monk and the Prot, hook's three there none; at
+  3:49 the main fight carries NwAy's 7 Monk and hook's 7 Monk, 8 Monk and Prot. The development set: below.
+- The development set (82 games, py 3.14, 0 errors; Sp8-ob-3, 12 December). `review.py score` with main's key (fbb3d4ed): 322 Classic pass, 0 fail.
+  `compare.py` against `r8-join` 94969d5e: 7,040 plays the same, none changed, gone or new. Every other key of the records is the same: `fight_monks` is
+  the one new key. 11,591 rows in 78 games (four games have no second with a team divided by this line). Of 190,776 seconds of a divided team's
+  parts, 58,330 (31%) have no backline monk of that team in them. The 8 Monk is in a part for 64,078 of those seconds, the 7 Monk for 63,397, the
+  Prot for 61,159, and a backline monk in slot 4 for 787.
