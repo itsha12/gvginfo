@@ -8,7 +8,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. Nothing waits on him. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
+1. **Set-4, card 15** (Book v Apes 22:24, Tolkano https://tolkano.com/match/1789592781369528 at 22:13): he marked it
+"partly right" with no words. The card: with Apes held in its base, five of Book fight two of Apes at Apes's pit and one
+of Book is against three of Apes at Apes's front door. What is wrong in it? (Set-4 filed as key set p5, 17fbb0af.)
+2. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
 rules" (5); filed as R-1116, 1bacbdca).
 **Answered 10 December, filed as R-1112 to R-1115 (11 Dec, 5806f487):** Apes v cope 6:28 b (R-1112); hdm v Men 26:00 a
 (R-1113); hold v RACK 7:00 a (R-1114, key f1-d492-19); round 7 drops Step 8 (R-1115). Set 3: six marked, read by Fable
