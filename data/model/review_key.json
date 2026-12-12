@@ -611,7 +611,7 @@
    "said": "Incorrect, this is not met. Correct identification of the situation but hook's number 1 dies at 3:50. Was this picked up?",
    "checks": [
     {
-     "none": {
+     "has": {
       "play": "split",
       "side": "attacker",
       "team": "NwAy",
@@ -619,7 +619,14 @@
        184,
        234
       ]
-     }
+     },
+     "want": {
+      "scenario~": "Air Ele",
+      "tests": {
+       "a defender killed": true
+      }
+     },
+     "why": "NwAy v hook 3:04 to 3:54: NwAy's split by the back door is told in the window (his words: 'correct identification of the situation'), and hook's Air Ele's death at about 3:50 is in it (his words: 'hook's number 1 dies at 3:50'). Fable Analysis 41, read 1, section 3"
     },
     {
      "has": {
@@ -636,7 +643,7 @@
      }
     }
    ],
-   "note": "Claude's reading of his mark, for him to correct: the split is hook's, chased out by NwAy's defenders, and hook's Air Ele dies at 3:48, so hook's job is not met."
+   "note": "Fable Analysis 41, read 1, section 3: the check filed first ('no split of NwAy's there; the split is hook's, chased out') was Claude's misreading of his mark and is taken out. He called NwAy's split correct; the fault he named is the missed death of hook's Air Ele at about 3:50. On r8-push-place (80ae67ed) the play told from 3:04 carries it (kills: Air Ele, at 3:48). The second check (hook's split there, not met) is Claude's reading too and is left as filed. The 40 s before about 3:44, when hook's three are still walking home, are not mended: the play goes on his marking list at round 8's checkpoint with both times (3:04 and 3:50)."
   },
   {
    "id": "s1-21",
