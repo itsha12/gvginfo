@@ -8,9 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **His yes for round 8 step 4** (a split's plays cut by where each part stands and when parts merge, the name a
-   label put on last): he asked what it means and whether Fable thinks it a good idea; explained in the chat 12 Dec.
-   Step 5 (who defends, from his marks on set-5): "sounds good". Answers to fa42's five: R-1129 to R-1133.
+1. Nothing on a ruling: step 4 answered yes (R-1134); his marks on set-5 (who defends) when it is on the site.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
