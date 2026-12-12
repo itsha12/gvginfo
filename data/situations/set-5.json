@@ -1,0 +1,879 @@
+{
+ "id": "set-5",
+ "title": "Who defends a split (fifth set)",
+ "about": "Sixteen splits from the development games, across six shapes the last prints found hard: a player at home who stands off from the split (1, 2); a player of the main fight within reach of the split (3 to 5); a healer across from another fight (6, 7); a defender who arrives late (8, 9); four rows the engine's defence gets wrong today (10 to 13); a split at a door and in the pit of one base at once (14 to 16). Cards 3 and 6 are your set 4 answers (cards 8 and 14), shown for their shape and not asked again. Every player's place, distance and later place is kept with each card in the data. Your marks are read to design who defends a split; nothing in the engine changes until then.",
+ "how": "For each card: open the Tolkano link at the time given and say who of the defending team defends the split, starting from those within casting range of it in the 30 s (the card's last line names them, and those never within it). Name players by the card's role names in your reason. \"Depends on\" with what it depends on is a full answer. A draft stays in this browser until you press Save.",
+ "situations": [
+  {
+   "n": 1,
+   "lines": [
+    "hold v RACK, Imperial Isle. Tolkano: https://tolkano.com/match/1793560979593057 at 24:43 to 25:05 (our 24:54 to 25:16).",
+    "hold's split at 24:54: Fire Ele, Air Ele, Mesmer at the field on RACK's side (on the split from 24:54).",
+    "The rest of hold at 24:54: Earth Ele, Prot, 7 Monk, 8 Monk dead; Water Ele at the flag stand.",
+    "RACK within casting range of the split in the 30 s: nobody; never within it: Rit/Para, Air Ele 1, Air Ele 2, Air Ele 3, Mesmer, Prot (backline monk), 7 Monk (backline monk), Water Ele."
+   ],
+   "question": "Who of RACK defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map",
+    "at": "24:54"
+   },
+   "tolkano": "https://tolkano.com/match/1793560979593057",
+   "detail": [
+    "hold v RACK: Bodyblock Brigade v Sydney Sweeney. Imperial Isle. Played Sun 01 Nov 2026, 18:56 UTC (1:56 p.m. Eastern), AT-C; match length 25:16. gvg.report d492aa6c-a12b-5bce-a5ec-9ada965676f0. Look at 24:54 to 25:16. Tolkano: https://tolkano.com/match/1793560979593057",
+    "Why it is in the set: a player at home who stands off from the split (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 24:54 to 25:08: hold's split by the back door: three players (Fire Ele, Air Ele, Mesmer) against 2 defending (Prot, Water Ele)",
+    "Your earlier mark (f1-d492-64): correct on \"hold's split by the back door: three players (Fire Ele, Air Ele, Mesmer) against 2 defending (Prot, Water Ele)\"",
+    "Every player of RACK at 24:54: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Rit/Para: hold's pit, 11,700 from the split; 12 s later hold's pit; never within casting range of the split in the 30 s.",
+    "Air Ele 1: hold's pit, 11,700 from the split; 12 s later hold's pit; never within casting range of the split in the 30 s.",
+    "Air Ele 2: hold's pit, 11,600 from the split; 12 s later hold's pit; never within casting range of the split in the 30 s.",
+    "Air Ele 3: hold's pit, 11,200 from the split; 12 s later hold's pit; never within casting range of the split in the 30 s.",
+    "Mesmer: hold's pit, 11,800 from the split; 12 s later hold's pit; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): RACK's front footmen, 3,600 from the split; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): hold's pit, 11,500 from the split; 12 s later hold's pit; never within casting range of the split in the 30 s.",
+    "Water Ele: RACK's front footmen, 3,500 from the split; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "RACK's backline monks at home at 24:54: none."
+   ]
+  },
+  {
+   "n": 2,
+   "lines": [
+    "RACK v hdm, Isle of Meditation. Tolkano: https://tolkano.com/match/1792265112232799 at 0:45 to 1:15 (our 0:56 to 1:26).",
+    "RACK's split at 0:56: Dervish at hdm's back door; Ritualist at the field on hdm's side (on the split from 0:22).",
+    "The rest of RACK at 0:56: Hammer, Mesmer, Prot, 7 Monk at RACK's pit; AoB Derv, 8 Monk at the field on hdm's side.",
+    "hdm within casting range of the split in the 30 s: Monk 4 (WoC), Prot (backline monk), 8 Monk (backline monk); never within it: Warrior, Paragon 1, Paragon 2, Mesmer, 7 Monk (backline monk)."
+   ],
+   "question": "Who of hdm defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/d06ef3c7-521d-5de4-a453-5fdb82c7c467#map",
+    "at": "0:56"
+   },
+   "tolkano": "https://tolkano.com/match/1792265112232799",
+   "detail": [
+    "RACK v hdm: Sydney Sweeney v Bad Drauf. Isle of Meditation. Played Sat 17 Oct 2026, 19:23 UTC (3:23 p.m. Eastern), MAT; match length 8:17. gvg.report d06ef3c7-521d-5de4-a453-5fdb82c7c467. Look at 0:56 to 1:26. Tolkano: https://tolkano.com/match/1792265112232799",
+    "Why it is in the set: a player at home who stands off from the split (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 0:22 to 8:08: RACK's split by the back door: two players (Dervish, Ritualist) against 2 defending (8 Monk, Prot); numbers along the way: 4 v 2 from 0:38, 4 v 3 from 1:12, 4 v 2 from 3:14, 1 v 1 from 3:42, 3 v 1 from 3:54, 2 v 2 from 4:16; 2 damage against 2 monks",
+    "Your earlier mark (f1-d06e-2): correct on \"RACK's split by the back door: two players (Dervish, Ritualist) against 2 defending (8 Monk, Prot); numbers along the way: 4 v 2 from 0:38, 4 v 3 from 1:12, 4 v 2 from 3:14, 1 v 1 from 3:42, 3 v 1 from 3:54, 2 v 2 from 4:16; 2 damage against 2 monks. Who came and went, each a decision of its own: Prot (hdm) joins the defence at 1:12; Monk 4 (WoC) (hdm) leaves the defence at 3:14; AoB Derv, 8 Monk, Ritualist (RACK) leave the split at 3:42; Prot (hdm) leaves the defence at 3:42; Ritualist, AoB Derv (RACK) join the split at 3:54; AoB Derv (RACK) leaves the split at 4:16; Prot (hdm) joins the defence at 4:16\"",
+    "Every player of hdm at 0:56: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Warrior: RACK's front door, 9,200 from the split and within casting range of 4 of RACK's others; 12 s later RACK's pit; never within casting range of the split in the 30 s.",
+    "Paragon 1: RACK's front door, 9,000 from the split and within casting range of 4 of RACK's others; 12 s later RACK's pit; never within casting range of the split in the 30 s.",
+    "Paragon 2: RACK's front door, 9,300 from the split and within casting range of 4 of RACK's others; 12 s later RACK's pit; never within casting range of the split in the 30 s.",
+    "Monk 4 (WoC): hdm's back footmen, 1,600 from the split; 12 s later hdm's back footmen; within casting range of the split from 0:57 (19 s of the 30).",
+    "Mesmer: RACK's front door, 8,000 from the split and within casting range of 4 of RACK's others; 12 s later RACK's pit; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): the greater stand, 3,500 from the split; 12 s later the field on hdm's side; within casting range of the split from 1:13 (13 s of the 30).",
+    "7 Monk (backline monk): RACK's front door, 8,900 from the split and within casting range of 3 of RACK's others; 12 s later RACK's pit; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): hdm's back door, 1,900 from the split; 12 s later hdm's back footmen; within casting range of the split from 1:08 (16 s of the 30).",
+    "hdm's backline monks at home at 0:56: 8 Monk."
+   ]
+  },
+  {
+   "n": 3,
+   "lines": [
+    "Men v hold, Isle of Meditation. Tolkano: https://tolkano.com/match/1793564937212998 at 10:29 to 10:59 (our 10:40 to 11:10).",
+    "Men's split at 10:40: Hammer at hold's back door; Ritualist 1, Mesmer, 7 Monk at the field on hold's side (on the split from 10:40).",
+    "The rest of Men at 10:40: AoB Derv at hold's back door; Ranger, Ritualist 2 at the greater stand; Prot at the field on Men's side.",
+    "hold within casting range of the split in the 30 s: Water Ele, Earth Ele, Mesmer, Prot (backline monk), 7 Monk (backline monk); never within it: nobody; dead: Air Ele, Fire Ele, 8 Monk (backline monk)."
+   ],
+   "question": "Who of hold defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map",
+    "at": "10:40"
+   },
+   "tolkano": "https://tolkano.com/match/1793564937212998",
+   "detail": [
+    "Men v hold: Handsome v Bodyblock Brigade. Isle of Meditation. Played Sun 01 Nov 2026, 20:06 UTC (3:06 p.m. Eastern), AT-C; match length 21:13. gvg.report 572c2f95-b108-5dea-a98d-e7f39ae64514. Look at 10:40 to 11:10. Tolkano: https://tolkano.com/match/1793564937212998",
+    "Why it is in the set: a player of the main fight within reach of the split (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 10:40 to 11:08: Men's split by the back door: 4 players (Ritualist 1, Hammer, 7 Monk, Mesmer) against 4 defending (Water Ele, Mesmer, Prot, 7 Monk); 3 damage against 2 monks",
+    "Your earlier mark (p5-8): wrong on \"Confirm: hold's Mesmer is one of the four defending Men's split at hold's back door (with the Water Ele, Prot and 7 Monk), as the engine says from 10:40, and is not in the main fight.\"; choice text: \"in the main fight (three defend)\"",
+    "Every player of hold at 10:40: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Air Ele: dead.",
+    "Fire Ele: dead.",
+    "Water Ele: hold's back door, 1,700 from the split; 12 s later hold's pit; within casting range of the split from 10:48 (23 s of the 30).",
+    "Earth Ele: hold's front door, 3,800 from the split; 12 s later hold's pit; within casting range of the split from 10:59 (12 s of the 30).",
+    "Mesmer: hold's front door, 3,700 from the split; 12 s later hold's pit; within casting range of the split from 10:56 (15 s of the 30).",
+    "Prot (backline monk): hold's back door, 2,700 from the split; 12 s later hold's pit; within casting range of the split from 11:02 (9 s of the 30).",
+    "7 Monk (backline monk): hold's back door, 1,600 from the split; 12 s later hold's pit; within casting range of the split from 10:47 (11 s of the 30).",
+    "8 Monk (backline monk): dead.",
+    "hold's backline monks at home at 10:40: Prot, 7 Monk."
+   ],
+   "settled": {
+    "note": "Answered on set 4 (card 8): you chose that hold's Mesmer is in the main fight and three defend (the Water Ele, Prot and 7 Monk). Shown here for the shape, not to mark again.",
+    "said": "in the main fight (three defend)",
+    "date": "Set 4, round 7"
+   }
+  },
+  {
+   "n": 4,
+   "lines": [
+    "Men v NwAy, Corrupted Isle. Tolkano: https://tolkano.com/match/1789851043710915 at 14:05 to 14:35 (our 14:16 to 14:46).",
+    "NwAy's split at 14:16: Dervish at Men's base (on the split from 14:16).",
+    "The rest of NwAy at 14:16: AoB Derv, Stand Mes at NwAy's back footmen; Hammer at Men's front door; Mes/A, Prot, 7 Monk, 8 Monk at NwAy's pit.",
+    "Men within casting range of the split in the 30 s: Mes/A, 8 Monk (backline monk); never within it: Hammer, AoB Derv, Stand Mes 1, Stand Mes 2, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of Men defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/c19f13e3-7c93-5ea8-ae4c-16f2d75104da#map",
+    "at": "14:16"
+   },
+   "tolkano": "https://tolkano.com/match/1789851043710915",
+   "detail": [
+    "Men v NwAy: Handsome v Twenty Five Wins. Corrupted Isle. Played Sat 19 Sep 2026, 20:37 UTC (4:37 p.m. Eastern), MAT; match length 15:59. gvg.report c19f13e3-7c93-5ea8-ae4c-16f2d75104da. Look at 14:16 to 14:46. Tolkano: https://tolkano.com/match/1789851043710915",
+    "Why it is in the set: a player of the main fight within reach of the split (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 14:16 to 15:50: NwAy's split by the back door: one player (Dervish) against 2 defending (Mes/A, 8 Monk); numbers along the way: 2 v 2 from 14:16, 1 v 2 from 14:58",
+    "Your earlier mark (f1-c19f-36): correct on \"NwAy's split by the back door: one player (Dervish) against 2 defending (Mes/A, 8 Monk); numbers along the way: 2 v 2 from 14:16, 1 v 2 from 14:58; 2 (Mes/A, 8 Monk) against one player; numbers along the way: 2 v 2 from 14:16, 1 v 2 from 14:58: 8 Monk carries his flag for 22 s while defending. Who came and went, each a decision of its own: Hammer (NwAy) leaves the split at 14:58\"",
+    "Every player of Men at 14:16: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Hammer: NwAy's pit, 14,000 from the split and within casting range of 4 of NwAy's others; 12 s later NwAy's pit; never within casting range of the split in the 30 s.",
+    "AoB Derv: NwAy's pit, 14,000 from the split and within casting range of 4 of NwAy's others; 12 s later NwAy's pit; never within casting range of the split in the 30 s.",
+    "Stand Mes 1: NwAy's pit, 13,400 from the split and within casting range of 4 of NwAy's others; 12 s later NwAy's pit; never within casting range of the split in the 30 s.",
+    "Mes/A: Men's pit, 800 from the split; 12 s later Men's pit; within casting range of the split from 14:16 (30 s of the 30).",
+    "Stand Mes 2: NwAy's pit, 12,900 from the split and within casting range of 4 of NwAy's others; 12 s later NwAy's pit; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): NwAy's pit, 11,700 from the split; 12 s later NwAy's front door; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): NwAy's pit, 12,500 from the split and within casting range of 2 of NwAy's others; 12 s later NwAy's pit; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): Men's pit, 400 from the split; 12 s later Men's pit; within casting range of the split from 14:16 (23 s of the 30).",
+    "Men's backline monks at home at 14:16: 8 Monk."
+   ]
+  },
+  {
+   "n": 5,
+   "lines": [
+    "HC v cope, Nomad's Isle. Tolkano: https://tolkano.com/match/1793739866203515 at 1:47 to 2:17 (our 1:58 to 2:28).",
+    "cope's split at 1:58: Hammer B at the greater stand; Ranger, Prot at HC's front door (on the split from 1:58).",
+    "The rest of cope at 1:58: Hammer A, Mes/A, 8 Monk at cope's front door; Stand Mes, 7 Monk at the greater stand.",
+    "HC within casting range of the split in the 30 s: AoB Derv, Mes/A, Stand Mes, 8 Monk (backline monk); never within it: Hammer, Ranger, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of HC defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map",
+    "at": "1:58"
+   },
+   "tolkano": "https://tolkano.com/match/1793739866203515",
+   "detail": [
+    "HC v cope: The Very High Council v Radical Optimism. Nomad's Isle. Played Tue 03 Nov 2026, 20:31 UTC (3:31 p.m. Eastern), AT-C; match length 7:22. gvg.report 3d0f3fc5-d078-50f8-adfa-ba7becc95a8a. Look at 1:58 to 2:28. Tolkano: https://tolkano.com/match/1793739866203515",
+    "Why it is in the set: a player of the main fight within reach of the split (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 1:58 to 3:32: cope's split by the front door: three players (Ranger, Hammer B, Prot) against 3 defending (Mes/A, 8 Monk, AoB Derv); numbers along the way: 3 v 3 from 1:58, 2 v 2 from 3:08",
+    "Your earlier mark (f1-3d0f-13): correct on \"cope's split by the front door: three players (Hammer B, Ranger, Prot) against 3 defending (Mes/A, 8 Monk, AoB Derv); numbers along the way: 3 v 3 from 1:58, 2 v 2 from 3:08. Who came and went, each a decision of its own: Prot (cope) leaves the split at 3:08\"",
+    "Every player of HC at 1:58: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Hammer: cope's front door, 4,300 from the split and within casting range of 3 of cope's others; 12 s later cope's front door; never within casting range of the split in the 30 s.",
+    "AoB Derv: cope's front door, 4,200 from the split and within casting range of 3 of cope's others; 12 s later cope's front door; within casting range of the split from 2:27 (2 s of the 30).",
+    "Ranger: cope's pit, 6,300 from the split; 12 s later cope's pit; never within casting range of the split in the 30 s.",
+    "Mes/A: HC's front door, 400 from the split; 12 s later HC's front door; within casting range of the split from 1:58 (25 s of the 30).",
+    "Stand Mes: the flag stand, 800 from the split and within casting range of 1 of cope's others; 12 s later the greater stand; within casting range of the split from 1:58 (13 s of the 30).",
+    "Prot (backline monk): cope's front door, 4,200 from the split and within casting range of 3 of cope's others; 12 s later cope's front door; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): the flag stand, 1,700 from the split and within casting range of 2 of cope's others; 12 s later cope's front door; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): the greater stand, 100 from the split; 12 s later HC's front door; within casting range of the split from 1:58 (31 s of the 30).",
+    "HC's backline monks at home at 1:58: none."
+   ]
+  },
+  {
+   "n": 6,
+   "lines": [
+    "BcS v hook, Isle of Meditation. Tolkano: https://tolkano.com/match/1791495963268476 at 6:19 to 6:49 (our 6:30 to 7:00).",
+    "hook's split at 6:30: Hammer, Ranger, Ritualist, 8 Monk at BcS's back door (on the split from 6:04).",
+    "The rest of hook at 6:30: AoB Derv at hook's pit; Mesmer at the flag stand; Prot, 7 Monk at the greater stand.",
+    "BcS within casting range of the split in the 30 s: Warrior 2, Monk 3 (WoC), Monk 4 (WoC), Mesmer, Prot (backline monk), 7 Monk (backline monk), 8 Monk (backline monk); never within it: Warrior 1."
+   ],
+   "question": "Who of BcS defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/9d84b1e6-6aef-5d0c-a417-fb87875add27#map",
+    "at": "6:30"
+   },
+   "tolkano": "https://tolkano.com/match/1791495963268476",
+   "detail": [
+    "BcS v hook: The Bouncers v The Uppercut Providers. Isle of Meditation. Played Thu 08 Oct 2026, 19:21 UTC (3:21 p.m. Eastern), AT-C; match length 27:46. gvg.report 9d84b1e6-6aef-5d0c-a417-fb87875add27. Look at 6:30 to 7:00. Tolkano: https://tolkano.com/match/1791495963268476",
+    "Why it is in the set: a healer across from another fight (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 6:04 to 6:50: hook's split by the back door: 4 players (Ritualist, Ranger, 8 Monk, Hammer) against 4 defending (Warrior 2, Monk 3 (WoC), 8 Monk, Mesmer); numbers along the way: 4 v 6 from 6:04, 4 v 4 from 6:20",
+    "Your earlier mark (p5-14): partly on \"Confirm: while four of hook fight four of BcS at BcS's back door, three of hook fight two of BcS at the greater stand area (hook up 3 v 2), as the engine says from 6:30 to 6:52.\"; depends: \"BcS has 5 defending the split. (#3, 2, 5, 6, 8)\"; choice text: \"partly right\"",
+    "Every player of BcS at 6:30: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Warrior 1: the field on BcS's side, 1,700 from the split; 12 s later BcS's front door; never within casting range of the split in the 30 s.",
+    "Warrior 2: the field on BcS's side, 1,300 from the split; 12 s later BcS's back door; within casting range of the split from 6:37 (24 s of the 30).",
+    "Monk 3 (WoC): BcS's back door, 1,300 from the split; 12 s later BcS's back door; within casting range of the split from 6:32 (29 s of the 30).",
+    "Monk 4 (WoC): the greater stand, 2,900 from the split and within casting range of 1 of hook's others; 12 s later the greater stand; within casting range of the split from 6:51 (8 s of the 30).",
+    "Mesmer: BcS's base, 1,300 from the split; 12 s later BcS's base; within casting range of the split from 6:32 (26 s of the 30).",
+    "Prot (backline monk): BcS's front door, 2,500 from the split; 12 s later BcS's base; within casting range of the split from 6:37 (21 s of the 30).",
+    "7 Monk (backline monk): the greater stand, 3,000 from the split; 12 s later the greater stand; within casting range of the split from 6:51 (9 s of the 30).",
+    "8 Monk (backline monk): BcS's back door, 1,600 from the split; 12 s later BcS's back door; within casting range of the split from 6:35 (26 s of the 30).",
+    "BcS's backline monks at home at 6:30: 8 Monk."
+   ],
+   "settled": {
+    "note": "Answered on set 4 (card 14): five of BcS defend hook's split, by party slot 2, 3, 5, 6 and 8 (Warrior 2, Monk 3, Mesmer, Prot, 8 Monk). Shown here for the shape, not to mark again.",
+    "said": "BcS has 5 defending the split. (#3, 2, 5, 6, 8)",
+    "date": "Set 4, round 7"
+   }
+  },
+  {
+   "n": 7,
+   "lines": [
+    "NwAy v Men, Corrupted Isle. Tolkano: https://tolkano.com/match/1789804082744405 at 11:39 to 12:09 (our 11:50 to 12:20).",
+    "Men's split at 11:50: Hammer, Ranger, 8 Monk at NwAy's front door (on the split from 11:24).",
+    "The rest of Men at 11:50: AoB Derv, Mesmer, 7 Monk at the greater stand; Ritualist at the flag stand; Prot at NwAy's front door.",
+    "NwAy within casting range of the split in the 30 s: Hammer, Monk 3 (WoC), Monk 4 (WoC), 8 Monk (backline monk); never within it: AoB Derv, Mesmer, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of NwAy defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/862d6629-38f3-5359-a885-0285354ce534#map",
+    "at": "11:50"
+   },
+   "tolkano": "https://tolkano.com/match/1789804082744405",
+   "detail": [
+    "NwAy v Men: Twenty Five Wins v Handsome. Corrupted Isle. Played Fri 18 Sep 2026, 21:39 UTC (5:39 p.m. Eastern), AT-C; match length 27:46. gvg.report 862d6629-38f3-5359-a885-0285354ce534. Look at 11:50 to 12:20. Tolkano: https://tolkano.com/match/1789804082744405",
+    "Why it is in the set: a healer across from another fight (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 11:24 to 15:48: Men's split by the back door: three players (Hammer, Ranger, 8 Monk) against 3 defending (Monk 4 (WoC), 8 Monk, Hammer); numbers along the way: 3 v 3 from 11:24, 4 v 4 from 11:48, 3 v 3 from 12:38",
+    "Your earlier mark (s1-21): wrong on \"Men's three by the front door; NwAy's Monk 3 collapses for 44 s | Met: nobody on the split died in those 44 s, and the flag lead gained. Two died later in the same split\"; said: \"Incorrect identification. This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.\"",
+    "Every player of NwAy at 11:50: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "AoB Derv: the greater stand, 3,800 from the split and within casting range of 4 of Men's others; 12 s later NwAy's front door; never within casting range of the split in the 30 s.",
+    "Hammer: NwAy's front door, 100 from the split; 12 s later NwAy's front door; within casting range of the split from 11:50 (31 s of the 30).",
+    "Monk 3 (WoC): NwAy's front door, 400 from the split; 12 s later NwAy's front door; within casting range of the split from 11:50 (31 s of the 30).",
+    "Monk 4 (WoC): NwAy's base, 800 from the split; 12 s later NwAy's front door; within casting range of the split from 11:50 (31 s of the 30).",
+    "Mesmer: the greater stand, 3,800 from the split and within casting range of 3 of Men's others; 12 s later NwAy's front door; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): the field on NwAy's side, 3,200 from the split and within casting range of 3 of Men's others; 12 s later NwAy's front door; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): the greater stand, 3,600 from the split and within casting range of 3 of Men's others; 12 s later NwAy's front door; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): NwAy's base, 1,200 from the split; 12 s later NwAy's base; within casting range of the split from 11:50 (20 s of the 30).",
+    "NwAy's backline monks at home at 11:50: 8 Monk."
+   ]
+  },
+  {
+   "n": 8,
+   "lines": [
+    "Dz v Team, Druid's Isle. Tolkano: https://tolkano.com/match/1788982635129939 at 7:39 to 8:09 (our 7:50 to 8:20).",
+    "Team's split at 7:50: Warrior at the field on Dz's side (on the split from 7:50).",
+    "The rest of Team at 7:50: Hammer, Stand Mes, Prot, 7 Monk dead; Mes/A, 8 Monk at Team's front door; Ritualist at the field on Team's side.",
+    "Dz within casting range of the split in the 30 s: Monk 1 (WoC), Prot (WoC), Mesmer, 8 Monk (backline monk); never within it: Monk 2 (WoC), Monk 3 (WoC), Monk 4 (WoC), Monk 5 (WoC)."
+   ],
+   "question": "Who of Dz defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/15a20f7a-0112-519a-a5f9-797a6822bf1b#map",
+    "at": "7:50"
+   },
+   "tolkano": "https://tolkano.com/match/1788982635129939",
+   "detail": [
+    "Dz v Team: Les Mechants Arbres v Now And Always. Druid's Isle. Played Wed 09 Sep 2026, 18:59 UTC (2:59 p.m. Eastern), AT-C; match length 9:01. gvg.report 15a20f7a-0112-519a-a5f9-797a6822bf1b. Look at 7:50 to 8:20. Tolkano: https://tolkano.com/match/1788982635129939",
+    "Why it is in the set: a defender who arrives late (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 7:50 to 8:04: Team's split by the back door: one player (Warrior) against 6 defending (Monk 1 (WoC), Prot (WoC), Mesmer, 8 Monk, Monk 2 (WoC), Monk 5 (WoC)); Monk 1 (WoC), Prot (WoC), 8 Monk, Monk 2 (WoC), Monk 5 (WoC) collapse from the main fight",
+    "Your earlier mark (f1-15a2-24): correct on \"Team's split by the back door: one player (Warrior) against 6 defending (Monk 1 (WoC), Prot (WoC), Mesmer, 8 Monk, Monk 2 (WoC), Monk 5 (WoC)); Monk 1 (WoC), Prot (WoC), 8 Monk, Monk 2 (WoC), Monk 5 (WoC) collapse from the main fight; 6 (Monk 1 (WoC), Prot (WoC), Mesmer, 8 Monk, Monk 2 (WoC), Monk 5 (WoC)) against one player: collapse by Monk 1 (WoC), Prot (WoC), 8 Monk, Monk 2 (WoC), Monk 5 (WoC) from the main fight\"",
+    "Every player of Dz at 7:50: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Monk 1 (WoC): Dz's back door, 2,800 from the split; 12 s later the field on Dz's side; within casting range of the split from 7:58 (3 s of the 30).",
+    "Monk 2 (WoC): the field on Dz's side, 3,300 from the split; 12 s later Dz's back door; never within casting range of the split in the 30 s.",
+    "Monk 3 (WoC): Dz's back door, 3,100 from the split; 12 s later the field on Dz's side; never within casting range of the split in the 30 s.",
+    "Monk 4 (WoC): the flag stand, 2,800 from the split; 12 s later the greater stand; never within casting range of the split in the 30 s.",
+    "Monk 5 (WoC): the field on Dz's side, 3,200 from the split; 12 s later the field on Dz's side; never within casting range of the split in the 30 s.",
+    "Prot (WoC): Dz's back door, 2,700 from the split; 12 s later Dz's front door; within casting range of the split from 7:58 (3 s of the 30).",
+    "Mesmer: Dz's front door, 2,600 from the split; 12 s later the field on Dz's side; within casting range of the split from 7:54 (7 s of the 30).",
+    "8 Monk (backline monk): Dz's front door, 1,700 from the split; 12 s later Dz's front door; within casting range of the split from 7:51 (10 s of the 30).",
+    "Dz's backline monks at home at 7:50: none."
+   ]
+  },
+  {
+   "n": 9,
+   "lines": [
+    "Men v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793648539626584 at 3:31 to 4:01 (our 3:42 to 4:12).",
+    "RACK's split at 3:42: Ranger at Men's back door (on the split from 3:42).",
+    "The rest of RACK at 3:42: Hammer, Prot, 7 Monk at the greater stand; AoB Derv, Mes/A, Stand Mes, 8 Monk at RACK's front door.",
+    "Men within casting range of the split in the 30 s: Hammer B, Mes/A, 8 Monk (backline monk); never within it: Hammer A, Ranger, Stand Mes, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of Men defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map",
+    "at": "3:42"
+   },
+   "tolkano": "https://tolkano.com/match/1793648539626584",
+   "detail": [
+    "Men v RACK: Handsome v Sydney Sweeney. Nomad's Isle. Played Sun 01 Nov 2026, 19:33 UTC (2:33 p.m. Eastern), AT-C; match length 19:16. gvg.report 45cf6756-afc8-51fa-ade0-162d7450be1c. Look at 3:42 to 4:12. Tolkano: https://tolkano.com/match/1793648539626584",
+    "Why it is in the set: a defender who arrives late (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 3:42 to 4:10: RACK's split by the front door: one player (Ranger) against 2 defending (Hammer B, Mes/A); Hammer B collapse from the main fight",
+    "Your earlier mark (f1-45cf-11): correct on \"RACK's split by the front door: one player (Ranger) against 2 defending (Hammer B, Mes/A); Hammer B collapse from the main fight; 2 (Hammer B, Mes/A) against one player: collapse by Hammer B from the main fight\"",
+    "Every player of Men at 3:42: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Hammer A: RACK's front door, 6,500 from the split and within casting range of 5 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "Hammer B: the greater stand, 2,800 from the split and within casting range of 2 of RACK's others; 12 s later Men's back door; within casting range of the split from 3:52 (14 s of the 30).",
+    "Ranger: RACK's front door, 6,400 from the split and within casting range of 5 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "Mes/A: Men's front door, 1,700 from the split; 12 s later Men's front door; within casting range of the split from 4:04 (3 s of the 30).",
+    "Stand Mes: the greater stand, 4,900 from the split and within casting range of 2 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): RACK's front door, 5,800 from the split and within casting range of 4 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): RACK's front door, 5,900 from the split and within casting range of 5 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): Men's front door, 2,100 from the split and within casting range of 2 of RACK's others; 12 s later Men's front door; within casting range of the split from 3:57 (1 s of the 30).",
+    "Men's backline monks at home at 3:42: none."
+   ]
+  },
+  {
+   "n": 10,
+   "lines": [
+    "HC v cope, Nomad's Isle. Tolkano: https://tolkano.com/match/1793739866203515 at 0:35 to 1:05 (our 0:46 to 1:16).",
+    "HC's split at 0:46: Ranger at cope's front door (on the split from 0:46).",
+    "The rest of HC at 0:46: Hammer, AoB Derv, Stand Mes, Prot, 7 Monk, 8 Monk at the flag stand; Mes/A at HC's front door.",
+    "cope within casting range of the split in the 30 s: Hammer A, Mes/A, 7 Monk (backline monk); never within it: Hammer B, Ranger, Stand Mes, Prot (backline monk), 8 Monk (backline monk)."
+   ],
+   "question": "Who of cope defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map",
+    "at": "0:46"
+   },
+   "tolkano": "https://tolkano.com/match/1793739866203515",
+   "detail": [
+    "HC v cope: The Very High Council v Radical Optimism. Nomad's Isle. Played Tue 03 Nov 2026, 20:31 UTC (3:31 p.m. Eastern), AT-C; match length 7:22. gvg.report 3d0f3fc5-d078-50f8-adfa-ba7becc95a8a. Look at 0:46 to 1:16. Tolkano: https://tolkano.com/match/1793739866203515",
+    "Why it is in the set: one of the four rows the engine's defence gets wrong today (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 0:46 to 1:00: HC's split by the front door: one player (Ranger) against 3 defending (Hammer A, Mes/A, 7 Monk); Hammer A, 7 Monk collapse from the main fight",
+    "Your earlier mark (f1-3d0f-7): correct on \"HC's split by the front door: one player (Ranger) against 2 defending (Hammer A, 7 Monk); Hammer A, 7 Monk collapse from the main fight; 2 (Hammer A, 7 Monk) against one player: collapse by Hammer A, 7 Monk from the main fight\"",
+    "Every player of cope at 0:46: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Hammer A: the flag stand, 2,200 from the split and within casting range of 3 of HC's others; 12 s later cope's front door; within casting range of the split from 0:49 (15 s of the 30).",
+    "Hammer B: the flag stand, 3,000 from the split and within casting range of 6 of HC's others; 12 s later HC's front door; never within casting range of the split in the 30 s.",
+    "Ranger: HC's front door, 6,300 from the split and within casting range of 1 of HC's others; 12 s later HC's front door; never within casting range of the split in the 30 s.",
+    "Mes/A: cope's front door, 200 from the split; 12 s later the greater stand; within casting range of the split from 0:46 (10 s of the 30).",
+    "Stand Mes: the flag stand, 2,700 from the split and within casting range of 6 of HC's others; 12 s later the greater stand; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): the flag stand, 3,000 from the split and within casting range of 6 of HC's others; 12 s later HC's front door; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): the flag stand, 2,300 from the split and within casting range of 6 of HC's others; 12 s later the flag stand; within casting range of the split from 0:50 (3 s of the 30).",
+    "8 Monk (backline monk): the flag stand, 2,400 from the split and within casting range of 6 of HC's others; 12 s later the greater stand; never within casting range of the split in the 30 s.",
+    "cope's backline monks at home at 0:46: none."
+   ]
+  },
+  {
+   "n": 11,
+   "lines": [
+    "Men v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793648539626584 at 18:03 to 18:33 (our 18:14 to 18:44).",
+    "RACK's split at 18:14: Hammer at Men's front door; Ranger at RACK's front door; Mes/A, 8 Monk at Men's back door (on the split from 18:14).",
+    "The rest of RACK at 18:14: AoB Derv, Stand Mes, Prot, 7 Monk at RACK's front door.",
+    "Men within casting range of the split in the 30 s: Hammer B, Mes/A, 8 Monk (backline monk); never within it: Hammer A, Ranger, Stand Mes, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of Men defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map",
+    "at": "18:14"
+   },
+   "tolkano": "https://tolkano.com/match/1793648539626584",
+   "detail": [
+    "Men v RACK: Handsome v Sydney Sweeney. Nomad's Isle. Played Sun 01 Nov 2026, 19:33 UTC (2:33 p.m. Eastern), AT-C; match length 19:16. gvg.report 45cf6756-afc8-51fa-ade0-162d7450be1c. Look at 18:14 to 18:44. Tolkano: https://tolkano.com/match/1793648539626584",
+    "Why it is in the set: one of the four rows the engine's defence gets wrong today (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 18:14 to 18:50: RACK's split by the back door: 4 players (Mes/A, Hammer, 8 Monk, Ranger) against 3 defending (Mes/A, 8 Monk, Hammer B); numbers along the way: 3 v 2 from 18:14, 4 v 3 from 18:28",
+    "Your earlier mark (f1-45cf-37): correct on \"RACK's split by the back door: three players (Mes/A, 8 Monk, Hammer) against 2 defending (Mes/A, 8 Monk); numbers along the way: 3 v 2 from 18:06, 4 v 3 from 18:28\"",
+    "Every player of Men at 18:14: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Hammer A: RACK's front door, 1,500 from the split and within casting range of 4 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "Hammer B: the greater stand, 1,700 from the split; 12 s later Men's front door; within casting range of the split from 18:20 (16 s of the 30).",
+    "Ranger: RACK's front door, 1,400 from the split and within casting range of 3 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "Mes/A: Men's front door, 400 from the split; 12 s later Men's pit; within casting range of the split from 18:14 (31 s of the 30).",
+    "Stand Mes: RACK's front door, 1,500 from the split and within casting range of 4 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): RACK's front door, 1,300 from the split and within casting range of 3 of RACK's others; 12 s later the greater stand; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): RACK's back door, 1,300 from the split and within casting range of 1 of RACK's others; 12 s later RACK's front door; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): Men's front door, 300 from the split; 12 s later Men's pit; within casting range of the split from 18:14 (19 s of the 30).",
+    "Men's backline monks at home at 18:14: 8 Monk."
+   ]
+  },
+  {
+   "n": 12,
+   "lines": [
+    "Men v hold, Isle of Meditation. Tolkano: https://tolkano.com/match/1793564937212998 at 4:47 to 5:17 (our 4:58 to 5:28).",
+    "hold's split at 4:58: Air Ele, Fire Ele, 8 Monk at Men's back door (on the split from 3:02).",
+    "The rest of hold at 4:58: Water Ele, Earth Ele, Mesmer, Prot, 7 Monk at hold's front door.",
+    "Men within casting range of the split in the 30 s: Hammer, Ranger, Ritualist 2; never within it: AoB Derv, Ritualist 1, Mesmer, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of Men defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map",
+    "at": "4:58"
+   },
+   "tolkano": "https://tolkano.com/match/1793564937212998",
+   "detail": [
+    "Men v hold: Handsome v Bodyblock Brigade. Isle of Meditation. Played Sun 01 Nov 2026, 20:06 UTC (3:06 p.m. Eastern), AT-C; match length 21:13. gvg.report 572c2f95-b108-5dea-a98d-e7f39ae64514. Look at 4:58 to 5:28. Tolkano: https://tolkano.com/match/1793564937212998",
+    "Why it is in the set: one of the four rows the engine's defence gets wrong today (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 3:02 to 7:02: hold's split by the back door: three players (Fire Ele, Air Ele, 8 Monk) against 2 defending (Ranger, Ritualist 2); numbers along the way: 3 v 2 from 3:02, 3 v 3 from 5:24, 3 v 2 from 5:38, 3 v 3 from 6:22",
+    "Your earlier mark (f1-572c-23): correct on \"hold's split by the front door: three players (Fire Ele, Air Ele, 8 Monk) against 2 defending (Ranger, Hammer); numbers along the way: 3 v 2 from 4:58, 3 v 3 from 6:22\"",
+    "Every player of Men at 4:58: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "AoB Derv: hold's front door, 7,200 from the split and within casting range of 5 of hold's others; 12 s later hold's front door; never within casting range of the split in the 30 s.",
+    "Hammer: the greater stand, 6,500 from the split and within casting range of 3 of hold's others; 12 s later the greater stand; within casting range of the split from 5:28 (1 s of the 30).",
+    "Ranger: Men's pit, 2,000 from the split; 12 s later Men's pit; within casting range of the split from 5:03 (15 s of the 30).",
+    "Ritualist 1: the greater stand, 5,800 from the split; 12 s later hold's front door; never within casting range of the split in the 30 s.",
+    "Mesmer: hold's front door, 7,100 from the split and within casting range of 5 of hold's others; 12 s later hold's front door; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): hold's front door, 7,200 from the split and within casting range of 5 of hold's others; 12 s later hold's front door; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): hold's front door, 7,200 from the split and within casting range of 5 of hold's others; 12 s later hold's front door; never within casting range of the split in the 30 s.",
+    "Ritualist 2: Men's pit, 2,200 from the split; 12 s later Men's pit; within casting range of the split from 5:04 (8 s of the 30).",
+    "Men's backline monks at home at 4:58: none."
+   ]
+  },
+  {
+   "n": 13,
+   "lines": [
+    "옷옷옷옷 v RACK, Isle of Solitude. Tolkano: https://tolkano.com/match/1792262302849712 at 5:49 to 6:19 (our 6:00 to 6:30).",
+    "RACK's split at 6:00: Hammer, AoB Derv, Dervish, Ritualist, 8 Monk at 옷옷옷옷's back door (on the split from 5:40).",
+    "The rest of RACK at 6:00: Mesmer at RACK's front door; Prot, 7 Monk at RACK's pit.",
+    "옷옷옷옷 within casting range of the split in the 30 s: Mesmer, Monk 2 (WoC), Prot (WoC), 7 Monk (WoC), 8 Monk (backline monk); never within it: Monk 3 (WoC), Monk 4 (WoC), Monk 5 (WoC)."
+   ],
+   "question": "Who of 옷옷옷옷 defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/a8ba43a8-7703-5131-a6ce-9e274fbd3ac4#map",
+    "at": "6:00"
+   },
+   "tolkano": "https://tolkano.com/match/1792262302849712",
+   "detail": [
+    "옷옷옷옷 v RACK: The High Council 옷 v Sydney Sweeney. Isle of Solitude. Played Sat 17 Oct 2026, 18:14 UTC (2:14 p.m. Eastern), MAT; match length 17:44. gvg.report a8ba43a8-7703-5131-a6ce-9e274fbd3ac4. Look at 6:00 to 6:30. Tolkano: https://tolkano.com/match/1792262302849712",
+    "Why it is in the set: one of the four rows the engine's defence gets wrong today (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 5:40 to 6:30: RACK's split by the back door: 5 players (Ritualist, AoB Derv, 8 Monk, Dervish, Hammer) against 2 defending (7 Monk (WoC), 8 Monk)",
+    "Your earlier mark (f1-a8ba-15): correct on \"RACK's split by the back door: 5 players (Ritualist, AoB Derv, 8 Monk, Hammer, Dervish) against 2 defending (7 Monk (WoC), 8 Monk)\"",
+    "Every player of 옷옷옷옷 at 6:00: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Mesmer: RACK's pit, 9,300 from the split and within casting range of 2 of RACK's others; 12 s later the field on 옷옷옷옷's side; within casting range of the split from 6:26 (5 s of the 30).",
+    "Monk 2 (WoC): RACK's pit, 9,300 from the split and within casting range of 2 of RACK's others; 12 s later the field on 옷옷옷옷's side; within casting range of the split from 6:28 (3 s of the 30).",
+    "Monk 3 (WoC): RACK's pit, 9,500 from the split and within casting range of 2 of RACK's others; 12 s later the field on RACK's side; never within casting range of the split in the 30 s.",
+    "Monk 4 (WoC): RACK's pit, 9,100 from the split and within casting range of 2 of RACK's others; 12 s later the field on 옷옷옷옷's side; never within casting range of the split in the 30 s.",
+    "Monk 5 (WoC): RACK's pit, 9,300 from the split and within casting range of 2 of RACK's others; 12 s later the field on 옷옷옷옷's side; never within casting range of the split in the 30 s.",
+    "Prot (WoC): RACK's pit, 9,300 from the split and within casting range of 2 of RACK's others; 12 s later the field on 옷옷옷옷's side; within casting range of the split from 6:30 (1 s of the 30).",
+    "7 Monk (WoC): 옷옷옷옷's pit, 1,200 from the split; 12 s later 옷옷옷옷's pit; within casting range of the split from 6:00 (31 s of the 30).",
+    "8 Monk (backline monk): 옷옷옷옷's pit, 2,000 from the split; 12 s later 옷옷옷옷's pit; within casting range of the split from 6:03 (28 s of the 30).",
+    "옷옷옷옷's backline monks at home at 6:00: 8 Monk."
+   ]
+  },
+  {
+   "n": 14,
+   "lines": [
+    "Crew v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792005815733364 at 15:07 to 15:37 (our 15:18 to 15:48).",
+    "Crew's split at 15:18: Hammer, Mes/A, 8 Monk at cope's pit; Ranger at cope's back door (on the split from 13:10).",
+    "The rest of Crew at 15:18: AoB Derv at Crew's front door; Stand Mes, Prot, 7 Monk at Crew's pit.",
+    "cope within casting range of the split in the 30 s: Dervish, Mes/A, 8 Monk (backline monk); never within it: AoB Derv, Hammer, Stand Mes, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of cope defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/cd870ad3-52e8-5de9-a73a-897015fab0dc#map",
+    "at": "15:18"
+   },
+   "tolkano": "https://tolkano.com/match/1792005815733364",
+   "detail": [
+    "Crew v cope: Savant v Radical Optimism. Uncharted Isle. Played Wed 14 Oct 2026, 18:56 UTC (2:56 p.m. Eastern), AT-C; match length 25:38. gvg.report cd870ad3-52e8-5de9-a73a-897015fab0dc. Look at 15:18 to 15:48. Tolkano: https://tolkano.com/match/1792005815733364",
+    "Why it is in the set: a split at a door and in the pit of one base (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 13:10 to 17:08: Crew's split by the back door: 4 players (Ranger, Hammer, Mes/A, 8 Monk) against 3 defending (Dervish, 8 Monk, Mes/A); numbers along the way: 2 v 2 from 13:22, 4 v 3 from 13:42, 5 v 3 from 15:40, 5 v 4 from 16:24, 4 v 4 from 16:48",
+    "Every player of cope at 15:18: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "AoB Derv: Crew's pit, 10,300 from the split; 12 s later Crew's pit; never within casting range of the split in the 30 s.",
+    "Hammer: Crew's pit, 10,400 from the split; 12 s later Crew's front door; never within casting range of the split in the 30 s.",
+    "Dervish: cope's pit, 300 from the split; 12 s later cope's pit; within casting range of the split from 15:18 (30 s of the 30).",
+    "Mes/A: cope's pit, 100 from the split; 12 s later cope's back door; within casting range of the split from 15:18 (23 s of the 30).",
+    "Stand Mes: Crew's pit, 11,200 from the split and within casting range of 3 of Crew's others; 12 s later Crew's front door; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): Crew's front door, 9,300 from the split and within casting range of 1 of Crew's others; 12 s later the field on Crew's side; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): Crew's pit, 10,700 from the split and within casting range of 1 of Crew's others; 12 s later Crew's front door; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): cope's pit, 500 from the split; 12 s later cope's pit; within casting range of the split from 15:18 (8 s of the 30).",
+    "cope's backline monks at home at 15:18: 8 Monk."
+   ]
+  },
+  {
+   "n": 15,
+   "lines": [
+    "Men v hook, Nomad's Isle. Tolkano: https://tolkano.com/match/1794001032415895 at 5:13 to 5:43 (our 5:24 to 5:54).",
+    "Men's split at 5:24: Air Ele 1 at hook's back door; Fire Ele at hook's pit (on the split from 4:46).",
+    "The rest of Men at 5:24: Earth Ele, Water Ele, Prot, 7 Monk, 8 Monk at Men's front door; Air Ele 2 at the flag stand.",
+    "hook within casting range of the split in the 30 s: 8 Monk (backline monk); never within it: Air Ele, Necromancer 1, Necromancer 2, Mes/A, Stand Mes, Prot (backline monk), 7 Monk (backline monk)."
+   ],
+   "question": "Who of hook defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/ad75813a-2393-56f4-aee1-975ff4c85196#map",
+    "at": "5:24"
+   },
+   "tolkano": "https://tolkano.com/match/1794001032415895",
+   "detail": [
+    "Men v hook: Handsome v The Uppercut Providers. Nomad's Isle. Played Fri 06 Nov 2026, 21:26 UTC (4:26 p.m. Eastern), AT-C; match length 9:49. gvg.report ad75813a-2393-56f4-aee1-975ff4c85196. Look at 5:24 to 5:54. Tolkano: https://tolkano.com/match/1794001032415895",
+    "Why it is in the set: a split at a door and in the pit of one base (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 4:46 to 7:12: Men's split by the front door: two players (Fire Ele, Air Ele 1) against 1 defending (8 Monk); numbers along the way: 2 v 1 from 4:46, 2 v 2 from 6:54",
+    "Every player of hook at 5:24: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Air Ele: the greater stand, 2,900 from the split; 12 s later the flag stand; never within casting range of the split in the 30 s.",
+    "Necromancer 1: Men's front door, 8,000 from the split and within casting range of 3 of Men's others; 12 s later the greater stand; never within casting range of the split in the 30 s.",
+    "Necromancer 2: Men's front door, 7,900 from the split and within casting range of 3 of Men's others; 12 s later Men's front door; never within casting range of the split in the 30 s.",
+    "Mes/A: Men's front door, 7,300 from the split and within casting range of 4 of Men's others; 12 s later Men's front door; never within casting range of the split in the 30 s.",
+    "Stand Mes: Men's front door, 7,000 from the split and within casting range of 4 of Men's others; 12 s later the greater stand; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): the greater stand, 5,700 from the split and within casting range of 2 of Men's others; 12 s later the flag stand; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): Men's front door, 7,500 from the split and within casting range of 4 of Men's others; 12 s later Men's front door; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): hook's front door, 300 from the split; 12 s later hook's pit; within casting range of the split from 5:24 (31 s of the 30).",
+    "hook's backline monks at home at 5:24: 8 Monk."
+   ]
+  },
+  {
+   "n": 16,
+   "lines": [
+    "NwAy v Men, Uncharted Isle. Tolkano: https://tolkano.com/match/1790011069779555 at 8:49 to 9:19 (our 9:00 to 9:30).",
+    "NwAy's split at 9:00: Air Ele, Fire Ele at Men's pit; 8 Monk at Men's back door (on the split from 8:38).",
+    "The rest of NwAy at 9:00: Dervish at the flag stand; Ritualist, Mesmer, Prot, 7 Monk at NwAy's front footmen.",
+    "Men within casting range of the split in the 30 s: AoB Derv, Ranger; never within it: Hammer, Mesmer, Ritualist, Prot (backline monk), 7 Monk (backline monk), 8 Monk (backline monk)."
+   ],
+   "question": "Who of Men defends this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "exactly those within casting range of it in the 30 s"
+    },
+    {
+     "key": "b",
+     "text": "fewer: some within casting range are not defending it (name who in your reason)"
+    },
+    {
+     "key": "c",
+     "text": "more: some never within casting range defend it too (name who in your reason)"
+    },
+    {
+     "key": "d",
+     "text": "some within casting range out and some never within it in (name who in your reason)"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/d6ef0b00-a841-55ac-a976-4eca9f15c175#map",
+    "at": "9:00"
+   },
+   "tolkano": "https://tolkano.com/match/1790011069779555",
+   "detail": [
+    "NwAy v Men: Twenty Five Wins v Handsome. Uncharted Isle. Played Sat 19 Sep 2026, 19:07 UTC (3:07 p.m. Eastern), MAT; match length 28:13. gvg.report d6ef0b00-a841-55ac-a976-4eca9f15c175. Look at 9:00 to 9:30. Tolkano: https://tolkano.com/match/1790011069779555",
+    "Why it is in the set: a split at a door and in the pit of one base (Fable Analysis 41, read 2, section 2).",
+    "Told today (r8-join 94969d5e): 8:38 to 11:36: NwAy's split by the back door: three players (Fire Ele, Air Ele, 8 Monk) against 3 defending (8 Monk, Ranger, Hammer); numbers along the way: 3 v 1 from 8:38, 3 v 3 from 9:06, 3 v 2 from 9:28, 3 v 3 from 9:52",
+    "Every player of Men at 9:00: where he stands, how far from the nearest split player, where he is 12 s later, and when in the next 30 s he is first within casting range of a split player:",
+    "Hammer: Men's front footmen, 5,300 from the split; 12 s later Men's front door; never within casting range of the split in the 30 s.",
+    "AoB Derv: the field on Men's side, 1,100 from the split; 12 s later the field on NwAy's side; within casting range of the split from 9:00 (2 s of the 30).",
+    "Ranger: Men's front door, 3,200 from the split; 12 s later Men's pit; within casting range of the split from 9:28 (3 s of the 30).",
+    "Mesmer: Men's front footmen, 5,300 from the split; 12 s later Men's front door; never within casting range of the split in the 30 s.",
+    "Ritualist: the greater stand, 7,300 from the split; 12 s later the greater stand; never within casting range of the split in the 30 s.",
+    "Prot (backline monk): Men's front footmen, 5,500 from the split; 12 s later Men's front footmen; never within casting range of the split in the 30 s.",
+    "7 Monk (backline monk): Men's front footmen, 6,200 from the split; 12 s later Men's front footmen; never within casting range of the split in the 30 s.",
+    "8 Monk (backline monk): Men's pit, 1,800 from the split; 12 s later Men's pit; never within casting range of the split in the 30 s.",
+    "Men's backline monks at home at 9:00: 8 Monk."
+   ]
+  }
+ ]
+}
