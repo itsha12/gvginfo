@@ -557,6 +557,15 @@
     "question": "Is that right?",
     "saved": "2026-12-12T00:43:12.516Z"
    }
+  },
+  "set-5": {
+   "1": {
+    "choice": "a",
+    "why": "8 and 6 were going back to defend but the split never engaged, and the defenders never did anything. If defenders eventually got into pit and prevented hold's, I would have said 6 and 8 defending. They were going back to defend but I don't think they ever counted as \"defending\".",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of RACK defends this split?",
+    "saved": "2026-12-12T19:18:48.802Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
