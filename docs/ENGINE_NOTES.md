@@ -436,6 +436,23 @@ index pointing here. Read the section for a reading before changing it, and keep
   one told fight holds two of a team's chain groups for 12 s or more 99 times, in 47 of 82 matches (`rebuild-step4c.md`). R-1094 is not used inside
   the main team's reading; it is the merge of a split and its team (Step 5, `_over`). `run_starts` reads the split record, which reads the main team:
   nothing inside `main_team` may ask for a run.
+- **Round 8's name (branch `r8-name`; Fable Analysis 41's read 1, section 1).** `main_team`'s divided-team judgement is replaced by
+  variant D of Fable Analysis 40 with three changes, in the order: together (R-502); a base held in (R-506, R-1112; held in = the enemies in
+  the base are at least half of their living team and at least as many as the part at home); round the back (R-1123: a part mostly on the
+  other team's ground with its last door the back, which was not the together team when it came there, neither takes nor keeps the name;
+  in the first minute the part nearer the stand 30 s on); who the group was (R-1113, R-579); at home (R-513); size, a lone runner and the
+  dead counted with their part (R-1108, R-392); the flags, then the monks (R-335). Round 7's front lane, R-487's five round the back, R-421's
+  five and the home guide (`HOME_GUIDE`) no longer act in it. One mend beyond the three changes: when every part of two or more is round the
+  back, the parts left are the other players one by one (Apes v cope 9:22, the three at home scattering, not dying). A divide from a team
+  that stood together is still judged on the parts 30 s on, as in D.
+  - *Checks* (82 games, py -3.14, main's key b58273cc): **307 Classic pass, 15 fail**; set p5 8 of 13. Every failing row is traced to the
+    reader of the name that moves it (`_over` for most; `_numbers` for f1-572c-44 and f1-c19f-11; `_main_step` for f1-c19f-5) and to the
+    seconds whose name does it, with a trace engine that gives each reader the old or new name (hand-in `r8-name.md`). Not 322 and 0: it
+    goes back to a Fable read. Five rows fail because the held-in reading gives the name to the part at home while the enemy's split of four
+    is in the base and the team's five fight at the enemy's front door (Men v NwAy 0:26 and 4:20, RACK v hdm 1:54): R-1112's shape, by the
+    front. Two readings were measured and not kept: the 30 s look-ahead kept to the first minute (308 and 14; four rows gained, three of hold
+    v RACK lost), and round the back read only at the back door, back footies, base and pit (305 and 17; push v True 9:44 met, Men v hold
+    9:12 and 10:40 lost).
 
 ### 12. A player counts in one fight only; numbers flickers
 - **Both switches are on by default on main** (round 7's merge, 11 December 2026): the fights switch (`common.FIGHT_BUILD`) and the main-team switch

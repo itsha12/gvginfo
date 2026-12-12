@@ -977,15 +977,14 @@ class Moments:
         return self._ln[a][t - t % SPLIT_STEP]
 
     def main_team(self, tm, t):
-        """The main team at second t (R-335, R-355): the group on the flag stand side, the one responsible for flags.
-        While the team stands together (all but two of its living players in one group) it is that group. When the
-        team divides, the main team is the part that has been carrying the flag (carries by its players over the
-        team's last three flags and next two), helped by which part stays while the other walks away over the next
-        minute (in the first minute of the match, by which part is nearer the stand 30 s on). It then stays that group, following its players, until
-        the team is together again; and whenever one part stands on the front lane (the stand and the front doors) while
-        the others have gone round the back, that part is the main team (see lane). Monks only break a tie. A split
-        stays a split while its main team is dead (R-392): the main team is then its survivors, or nobody, until its
-        dead are back or the groups rejoin."""
+        """The main team at second t (R-335, R-355): the group on the flag stand side, the one responsible for flags. Round 8's name (Fable
+        Analysis 41's read 1, section 1; ENGINE_NOTES 11): while the team stands together (all but two of its living players in one part) it is
+        that part, wherever it goes (R-502). When the team divides, in this order: a base held in, the part at home (R-506, R-1112); a part
+        round the back that was not the together team when it came there is a split, and in the first minute the part nearer the stand 30 s
+        on is the main team (R-1123); the part holding more than half of the named group (R-1113, R-579); the larger part at home (R-513);
+        the larger part, a lone runner counted with the part he comes back to and the dead with the part they were in (R-1108, R-392); in an
+        even divide the flags, then the monks (R-335). A split stays a split while its main team is dead (R-392): the main team is then its
+        survivors, or nobody, until its dead are back or the groups rejoin. The name told is held as R-579 has it (below)."""
         if self._mt.get(tm) is None:
             st, hall = self.st, self.hall
             to_stand = hall.to(hall.stand) if hall is not None else {}
@@ -996,6 +995,8 @@ class Moments:
                 i = sum(1 for s_, _ in lives if s_ <= u)
                 return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
             out, prev, together, held = {}, frozenset(), True, frozenset()
+            anchor, came_back, last_grp = frozenset(), frozenset(), {}   # the name as it last settled; the together team round the back; each player's last part
+            back_at = lambda g, t_: 2 * sum(1 for a in g if self.AL[a][t_] and self._deep(a, t_) and self.lane(a, t_) == "back") > len(g)   # mostly on the other team's ground, round the back
             import common
             HOLD, WHY = common.MAIN_BUILD, {}                 # the hold of the name (below), and the line that gave each reading's answer
             guide = (0, 0)                                    # for how many readings running a part at home has been the larger part with the main team away, and the main team the smaller part at home (see below)
@@ -1017,82 +1018,88 @@ class Moments:
                     ov = max(gs, key=lambda g: (len(prev & set(g)), len(g)))
                     if prev & set(ov): prev = frozenset(ov)
                     out[u] = prev if any(self.AL[a][u] for a in prev) else frozenset(); WHY[u] = "R-392: its dead main team stays the main team (survivors, or nobody)"; continue
-                if len(gs[0]) >= max(len(live) - 2, 2) or len(gs) == 1: prev, together = frozenset(gs[0]), True; why = "together: all but two of the living in one part"
-                elif together:                                # the team divides here: judged 30 s on, once the parts have formed
-                    v = min(u + 30, self.T)
-                    later = []
-                    for a in [a for a in live if self.AL[a][v]]:
-                        hit = [g for g in later if any(d(self.P[a][v], self.P[b][v]) < FIGHT_LINK for b in g)]
-                        later = [g for g in later if g not in hit] + [[a] + [x for g in hit for x in g]]
-                    cand = [g for g in later if len(g) >= 2] or later or gs
-                    # the main team that stood together divides: it is one of the parts it divides into. Players who were away from it all along (a runner and the
-                    # player with him at the stand) do not become the main team because the others spread out (his marks on HC v Team 13:20 to 14:06: six of HC stand
-                    # together at Team's back door at 13:24, and when two of them step back the two at the stand were read as HC's main team, by their flags)
-                    # ("away all along" is one or two players: three at home, resurrected there or left there, are a part of the team: xxx v Men 2:36, his "Men have FOUR on split")
-                    of_it = [g for g in cand if 2 * len(prev & set(g)) >= len(g)]
-                    if of_it and len(prev) >= max(len(live) - 2, 2) and sum(len(g) for g in cand if g not in of_it) <= 2: cand = of_it
-                    if u < 60: key = {id(g): far(g, v) for g in cand}
-                    else:                                     # who walks away is read a minute on: a split takes time to get going
-                        w = min(u + 60, self.T)
-                        key = {id(g): d(self.centre(g, u), self.centre([a for a in g if self.AL[a][w]] or g, w if any(self.AL[a][w] for a in g) else v)) for g in cand}
-                    ks = sorted(key.values())
-                    stays = lambda g: 2 if len(ks) > 1 and key[id(g)] == ks[0] and ks[1] - ks[0] > 2000 else 0
-                    own = {id(g): list(g) for g in cand}      # a lone runner counts for the part he comes back to
+                for g in gs:
+                    for a in g: last_grp[a] = frozenset(g)  # the part each player was last in, alive: the dead count with it until resed (below)
+                if len(gs[0]) >= max(len(live) - 2, 2) or len(gs) == 1:
+                    prev, together, anchor = frozenset(gs[0]), True, frozenset(gs[0]); why = "together: all but two of the living in one part"
+                    came_back = frozenset(gs[0]) if back_at(gs[0], u) else frozenset()     # the together test at arrival (step 2, R-502)
+                else:
+                    # THE NAME (round 8; Fable Analysis 41's read 1, section 1: variant D of Fable Analysis 40 with three changes). At every reading of a
+                    # divided team, in this order:
+                    #  0. together (all but two of the living in one part): that part, wherever it goes (R-502), above;
+                    #  1. a base held in (R-506, R-1112): the part at home; those who left are the split;
+                    #  2. round the back (R-1123): a part mostly on the other team's ground by its back door or in its base, which was not the together team
+                    #     when it came there, is a split: it neither takes nor keeps the name. In the first minute (round 7's rule, R-1123 at the opening),
+                    #     the part nearer the stand 30 s on is the main team;
+                    #  3. who the group was (R-1113, R-579, R-392): the part holding more than half of the named group's living players, the name as it
+                    #     last settled (never the reading before), keeps the name;
+                    #  4. at home (R-513): the larger part at home;
+                    #  5. size, among the parts on the flag path, a lone runner counted with the part he comes back to (R-1108);
+                    #  6. an even divide only: the flags, then the monks (R-335).
+                    # The dead count with their part until they are resed (R-392): the name moves when players walk, not when they die.
+                    if came_back and not any(back_at(g, u) and 2 * len(came_back & set(g)) > len(g) for g in gs): came_back = frozenset()   # the together team has left the other team's ground: a part that goes there again arrives anew
+                    if together:                              # a divide: judged 30 s on, once the parts have formed
+                        v = min(u + 30, self.T)
+                        later = []
+                        for a in [a for a in live if self.AL[a][v]]:
+                            hit = [g for g in later if any(d(self.P[a][v], self.P[b][v]) < FIGHT_LINK for b in g)]
+                            later = [g for g in later if g not in hit] + [[a] + [x for g in hit for x in g]]
+                        cand = [g for g in later if len(g) >= 2] or later or gs
+                        of_it = [g for g in cand if 2 * len(prev & set(g)) >= len(g)]
+                        if of_it and len(prev) >= max(len(live) - 2, 2) and sum(len(g) for g in cand if g not in of_it) <= 2: cand = of_it
+                    else:
+                        v = u
+                        cand = [g for g in gs if len(g) >= 2] or gs
+                    own = {id(g): list(g) for g in cand}      # a lone runner counts for the part he comes back to (R-1108)
                     for a in [a for a in live if self.AL[a][v] and not any(a in g for g in cand)]:
                         for w in range(v, min(v + 60, self.T) + 1, 4):
                             hit = next((g for g in cand if self.AL[a][w] and any(self.AL[b][w] and d(self.P[a][w], self.P[b][w]) < FIGHT_LINK for b in g)), None)
                             if hit is not None: own[id(hit)].append(a); break
-                    best = set(max(cand, key=lambda g: (flags(own[id(g)], u) + stays(g), monks(g), len(g))))
-                    pick = max(gs, key=lambda g: (len(best & set(g)), len(g)))
-                    prev, together = frozenset(pick), False; why = "the divide judged: flags run, which part stays (30 and 60 s on), monks, size"
-                else:                                         # divided: the main team is the group its players are in
-                    ov = sorted(((len(prev & set(g)), flags(g, u), len(g), g) for g in gs), key=lambda x: (-x[0], -x[1], -x[2]))
-                    if ov[0][0] >= 1: prev = frozenset(ov[0][3]); why = "divided: the part most of its players are in"
-                    else: prev = frozenset(); why = "divided: none of its players in any part"
-                if not together:                              # one part on the front lane and the others round the back: that part
-                    cand = [g for g in gs if len(g) >= 2]
-                    vote = lambda g: sum((self.lane(a, u) == "front") - (self.lane(a, u) == "back") for a in g)
-                    fr = [g for g in cand if vote(g) > 0]
-                    if len(fr) == 1 and len(cand) > 1 and all(vote(g) < 0 for g in cand if g is not fr[0]):
-                        # ... unless the main team itself is what went round the back: five or more of its players are there, two more than the part on the front lane
-                        # (R-487; his marks on HC v Team 13:20 to 14:20, "this is mainteam pushing backdoor": six of HC stood together at Team's back door, and the
-                        # two or three at the stand, the runner among them, were read as its main team). A split of four with a fifth player near it has not been
-                        # the main team and stays a split (hdm v hook 7:12 to 10:30)
-                        was = out.get(u - SPLIT_STEP, frozenset())
-                        rear = [a for a in live if a in was and a not in fr[0] and self.lane(a, u) == "back" and self._deep(a, u)]      # on the enemy's ground: a monk trailing at his own back footies is not there (xxx v Men 2:36)
-                        prev = frozenset(rear) if len(rear) >= MAIN_BIG and len(rear) >= len(fr[0]) + 2 else frozenset(fr[0]); why = "R-487: five or more of it round the back" if len(rear) >= MAIN_BIG and len(rear) >= len(fr[0]) + 2 else "the front lane: one part on it, the others round the back"
-                        # ... and unless a larger part of the team is at home: R-335's stand side decides an even divide only, and the main team is usually the larger
-                        # group (R-487). A team standing in its own pit has not gone round the back (R-513; his words on Men v hold 18:20, where four and then five of
-                        # hold stood in their pit against Men's main team at their doors and two, then three, went out by the front: "Hold very clearly has a 5 man
-                        # mainteam defending it's base", the engine having read the two at Men's front door as hold's main team)
-                        hm = [g for g in cand if g is not fr[0] and len(g) > len(fr[0]) and all(self.at_home(a, u, tm) for a in g)]
-                        if hm: prev = frozenset(max(hm, key=len)); why = "R-513: a larger part at home"
-                    big = [g for g in cand if len(g) >= MAIN_BIG and all(len(g) >= len(h) + 2 for h in gs if h is not g) and vote(g) >= 0]
-                    if big: prev = frozenset(big[0]); why = "R-421: the part of five or more, two bigger than any other"          # an uneven divide: the part of five or more, two bigger than any other and not round the back, is the main team (R-421: NwAy v SKT 14:50, SKT's five pushing NwAy's front door; his marks on Men v Apes 3:10 to 7:00; R-335 and R-355 keep the even 4 v 4). "Not round the back" was taken out on 2026-11-15 and put back: without it hdm's four-player split of hdm v hook 7:12 to 10:30, with a fifth player near it, was read as hdm's main team
-                    # Where the parts stand against their own base (Denning, 2026-11-17: a guide to the reading, not a ruling, and not to be applied strictly). "Splits are
-                    # almost never going to be in their own base. Mainteams can end up basically anywhere on the map. A small group of players in their own base when
-                    # their mainteam is elsewhere is most likely going to be a defense. A split will basically never be in their own base except when they are leaving
-                    # or returning." So a part at home is the main team or a defence, never the split. Read as: where more of the team stand at home than in any part
-                    # away from home, and the engine's main team is a part away, the part at home is the main team (R-513, read until now only against a part on the front
-                    # lane; R-487); and where the engine's main team is a part at home and a part away is bigger than all the players at home together, that part is the
-                    # main team and those at home are defending. Either must have stood for JOIN_S (a player a step outside his base, or a step apart from his group, for
-                    # a few seconds turns nothing over: RJT v RACK 6:16, the push team and the defence team of R-487). Not strict: an even divide is left to the flags and
-                    # the stand side (R-335), and a base that is held in to R-506 below (five who leave a held base are a split to deal with at once)
-                    if HOME_GUIDE:
-                        mine = [a for a in prev if a in live]
-                        at_h = [a for a in live if self.at_home(a, u, tm)]
-                        aw = max((g for g in cand if not any(a in at_h for a in g)), key=len, default=[])
-                        hm_ = max((g for g in gs if all(a in at_h for a in g)), key=len, default=[])
-                        g1 = bool(mine) and bool(hm_) and not any(a in at_h for a in mine) and len(at_h) > len(aw) and len(at_h) >= 3
-                        g2 = bool(mine) and bool(aw) and all(a in at_h for a in mine) and len(aw) > len(at_h) and len(self.in_base_of(tm, u)) < MAIN_BIG and not held
-                        # ... and, with `common.MAIN_BUILD` (round 7, the name's step N2; Fable Analysis 36's read 4; R-1112, R-1113, R-506): the part away is not round
-                        # the back, as R-421's `big` asks of its part. Five who go round the back while three stay home are a split (Apes v cope 6:28 to 9:54; hdm v
-                        # Men 26:10, the Mesmer joining a split of four); the hold kept this clause's one-reading answer as a name that stays
-                        if common.MAIN_BUILD: g2 = g2 and vote(aw) >= 0
-                        guide = (guide[0] + 1 if g1 else 0, guide[1] + 1 if g2 else 0)
-                        if guide[0] * SPLIT_STEP >= JOIN_S: prev, guide = frozenset(hm_), (0, 0); why = "his guide of the base: the part at home"
-                        elif guide[1] * SPLIT_STEP >= JOIN_S: prev, guide = frozenset(aw), (0, 0); why = "his guide of the base: the larger part away"
-                else: guide = (0, 0)
+                    for x in st.players[tm]:                  # ... and a dead player for the part he was in, until he is resed (R-392)
+                        if self.AL[x][v] or x not in last_grp: continue
+                        g_ = max(cand, key=lambda g: len(last_grp[x] & set(own[id(g)])))
+                        if last_grp[x] & set(own[id(g_)]): own[id(g_)].append(x)
+                    size = lambda g: len(own[id(g)])
+                    home_ = lambda g: all(self.at_home(a, v, tm) for a in g)
+                    split_ = lambda g, t_: back_at(g, t_) and not (came_back and 2 * len(came_back & set(g)) > len(g))
+                    left = [g for g in cand if not split_(g, v)]                 # step 2: a part round the back is the split
+                    if not left:                              # ... every part of two or more is round the back: the parts left are the players elsewhere, one by one (Apes v cope 9:22, the three at home scattering)
+                        left = [[a] for a in live if self.AL[a][v] and not any(a in g for g in cand) and not split_([a], v)]
+                        for g in left: own[id(g)] = list(g)
+                    left = left or cand
+                    backs = len(left) < len(cand)
+                    homes = [g for g in left if home_(g)]; aways = [g for g in left if not home_(g)]
+                    best = None
+                    inb = len(self.in_base_of(tm, v)); foes = sum(1 for b_ in self.st.players[3 - tm] if self.AL[b_][v])
+                    held_ = [h for h in homes if 2 * inb >= foes and inb >= size(h)]
+                    if held_: best, why = max(held_, key=size), "N1: a base held in, the part at home (R-506, R-1112)"   # those who left are the split, though the larger part
+                    if best is None and together and u < 60 and len(left) > 1:   # step 2 at the opening: the part nearer the stand 30 s on (round 7's first-minute rule)
+                        key_ = {id(g): far(g, v) for g in left}; ks = sorted(key_.values())
+                        if ks[1] - ks[0] > 2000: best, why = next(g for g in left if key_[id(g)] == ks[0]), "N2: the opening, the part nearer the stand 30 s on (R-1123)"
+                    keep = None
+                    if best is None:                          # step 3: who the group was
+                        aa = {a for a in anchor if self.AL[a][u]}
+                        if aa and (not together or came_back):
+                            pool = [g for g in gs if not split_(g, u)] or gs
+                            g_ = max(pool, key=lambda g: len(aa & set(g)))
+                            if 2 * len(aa & set(g_)) > len(aa): keep = g_
+                    if keep is not None:
+                        prev = frozenset(keep); why = "N3: the named group is still one group" + (", the part round the back left as the split (N2)" if backs else "")
+                        if aa <= set(keep) and len(keep) > len(anchor): anchor = frozenset(keep)
+                    else:
+                        if best is None and homes:            # step 4 (R-513): the larger part at home is the main team; a part at home is never the split
+                            h_ = max(homes, key=size)
+                            if all(size(h_) > size(g) for g in aways): best, why = h_, "N4: the larger part at home"
+                        if best is None:
+                            path = aways or left
+                            top = max(size(g) for g in path)
+                            tied = [g for g in path if size(g) == top]
+                            if len(tied) == 1: best, why = tied[0], "N5: the larger part (R-1108)"
+                            else: best, why = max(tied, key=lambda g: (flags(own[id(g)], u), monks(g))), "N6: an even divide, the flags (R-335)"
+                        if backs and not why.startswith("N2"): why += ", the part round the back left as the split (N2)"
+                        pick = max(gs, key=lambda g: (len(set(best) & set(g)), len(g)))
+                        prev = anchor = frozenset(pick)
+                    together = False
                 # R-506 (asked whether or not the engine reads the team as divided: five of seven leaving are most of the team, 옷옷옷옷 v RACK 8:11): players who go out round the back while three or more of their team stay at home are a split, whatever their number, and the part at home is the main team (옷옷옷옷 v RACK 4:30, 8:11, 9:52: five of RACK out of the back door, three in the pit: "clear split of 5")
                 # (the base is held in: the enemy's main team, five or more of them, stands in it; three of theirs there are a split of theirs that is being defended. Which way they left is not asked: on Isle of Solitude they go out by the teleporter)
                 homes = [g for g in gs if len(g) >= 2 and all(self.at_home(a, u, tm) for a in g)]
@@ -1102,7 +1109,8 @@ class Moments:
                     hg = max((g for g in gs if held & set(g)), key=lambda g: len(held & set(g)), default=None)
                     away = [a for a in live if a not in held and not self.at_home(a, u, tm)]
                     if hg is not None and len(away) >= 2 and sum(self.at_home(a, u, tm) for a in hg) >= 2: prev = frozenset(hg); why = "R-506: still held, the part at home"
-                    else: held = frozenset()
+                    else: held = anchor = frozenset()      # the held base's answer ends: the name is judged again
+                if why.startswith("R-506"): anchor = prev
                 out[u] = prev; WHY[u] = why
             if HOLD:
                 # The hold of the name (the main-team rebuild, step 4; Fable Analysis 30's reads 1 to 3; R-579, R-1111; `common.MAIN_BUILD`). The answers above are
