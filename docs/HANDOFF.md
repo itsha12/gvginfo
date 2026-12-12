@@ -8,11 +8,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. Two a/b questions from Fable Analysis 42 read 2 (docs/fable/fa42-read-2.md, section 5), put to him 12 Dec:
-   Q1 Men v RACK 12:32-12:56, RACK's 7 Monk and Hammer join their Ranger at Men's base: a) main team (R-1131 with no
-   exception; his November mark reworded) or b) a rare split with the 7 Monk; recommended a. Q2 HC v cope 1:48-2:04,
-   three of HC at cope's front door, four (both monks) at the stand: a) the three are on the Ranger's split, main team
-   at the stand, or b) the three are the main team; recommended a. Plus his marks on set-5 (who defends), on the site.
+1. His marks on set-5 (who defends a split), on the site. Fable Analysis 42's two questions of read 2 (Men v RACK
+   12:32-12:56; HC v cope 1:48-2:04) were withdrawn by read 3: on r8-cut they change only the word on the play, so both
+   go on the checkpoint's marking list with their replay links.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
