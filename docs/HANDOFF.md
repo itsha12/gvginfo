@@ -8,89 +8,60 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **Within spell range but a long walk apart: one fight or two?** (fa39-read-2 q1) Men v hold, Meditation, Tolkano
-https://tolkano.com/match/1793564937212998 at 10:41 (one fight of 6 v 5; on foot 1 v 2 and 5 v 3) and at 6:41 and 6:53
-(8 v 7 then 7 v 7; on foot 3 v 3 and 5 v 4). (a) one fight if anybody casts or shoots across, else two (recommended);
-(b) always two when the walk is long; (c) always one inside casting range.
-2. **A death with no monk in range: is where the monk was a fault?** (fa39-read-2 q3) 505 such deaths in 82 games:
-nearest monk moving and casting nothing 204, on a team mate in another fight 147, on an NPC 70, near the victim or
-himself 69, standing still 15. (a) say the fact, judge nothing (recommended now); (b) a fault when on an NPC or
-standing while a player in his fight dies; (c) a fault only by a rule he gives per case.
-3. Comes after the next Fable read, with its rows: players away in two places, one split or two (card 7 v twelve
-older rows he marked correct). His answers of 11 Dec (cards 15, 17, 1 "c", round 8 "Yes") are filed after the merge.
-4. **R-1028 accepted 11 Dec** (Fable's answer with its added sentence; in WORKFLOW "Holding these
-rules" (5); filed as R-1116, 1bacbdca).
-**Answered 10 December, filed as R-1112 to R-1115 (11 Dec, 5806f487):** Apes v cope 6:28 b (R-1112); hdm v Men 26:00 a
-(R-1113); hold v RACK 7:00 a (R-1114, key f1-d492-19); round 7 drops Step 8 (R-1115). Set 3: six marked, read by Fable
-Analysis 36 (read 4, section 4); his note on situation 2 was right (the page read a cap on one side only); not scored.
-
-**Answered 8-9 December, late night:** read 1's and read 3's questions: R-1105 to R-1110 (2139f5f9, 7025f318; round 6
-closed, the rebuild is round 7); read 6's question, option a ("12s is way too little to do anything"): R-1111; read 8's Men v RACK 16:50, option a, in the key (f1-45cf-34) (e468748d); read 9's hold v RACK 10:54 Water Ele, option a, in the key (f1-d492-27) (e16f64e7). He asked Fable for the tables' highlights against what he thought, and what the five on three row's 0.72 / 0.46 means (fa29-tables-for-him.md, coming).
-**Answered 8 December, late night:** One v ohno, "gaining", item 5's design Q1 to Q4 and his notes on what a run, a
-double run and a wait cost: R-1096 to R-1104 (6470f9f6). **Answered, kept for reference:** Fable Analysis 28's batch 1 (8 December night: R-1093, R-1094, R-1095; situation 6
-into the review key in his words; round 6's list). The plays file's store (built and merged, fd624878). Batches 5 and 6
-(7-8 December). Earlier answers: R-1055 to R-1090 (search RULINGS); the fuller list is HANDOFF at 32aea2ba. Parked by
-him (6 December): the old marking list, the last minutes' view, the team report's 13 points. Not blocking: one more
-commentary, a long eight on eight to a Lord push or 28:00.
+1. Comes after Fable Analysis 40's read, with its rows: (a) players away in two places, one split or two (card 7 against
+   twelve older rows he marked correct); (b) walked distance: at his rows walls cut a fight in two 53 times, 32 with a
+   hit across, 9 with only a heal across (Men v hold 6:52 and 10:52: hold's Prot heals into the other part), 12 with
+   nothing: does a heal across make it one fight? His word (12 Dec) on q1 was "I think a) ... might be c)".
+2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
+   builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
+**Answered 11-12 Dec (to be filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
+reading that I can make" (no check); card 17 "No one attacking and it's short"; card 1 "c)" (Dz's split of one, hold's
+Ritualist defending: round 7's own loss, like card 6); round 8 "Yes"; walked distance "a), maybe c)"; deaths with no
+monk in range: "maybe we just measure for now" with his rule of thumb (monk's fault when the team should play offensive,
+8 Monk on a flag push, or running the flag; the player's when even or defensive and he pushes out of range).
+**Earlier answers:** R-1112 to R-1116 (11 Dec); R-1093 to R-1111 (8-9 Dec); R-1055 to R-1090 (search RULINGS). Parked
+by him: the old marking list, the last minutes' view, the team report's 13 points, his round 6 tables
+(docs/opus/round6-tables.md, docs/fable/fa29-tables-for-him.md) to read again after round 7.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` and only the notes named
-beside your item; plan `docs/PLAN.md`, `docs/fable/DIRECTION.md`; rulings `docs/RULINGS.md` (search it).
+beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it). Notes folder (private, local):
+side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (coord-pending.md lists what waits).
 
-## State (2026-12-11; rulings to R-1116, filed 11 Dec, SO THE NEXT RULING IS R-1117)
-- Main: round 6 merged (ef228b61; trial 48212458658 green, no play moved, 322 Classic). Review key 322 Classic with his
-  answers to Men v RACK 16:50 (f1-45cf-34, wording corrected 9a5baaab) and hold v RACK 10:54 Water Ele (f1-d492-27,
-  e16f64e7), checks open with `live_at`/`retires_at` the fights switch. Numpy pin judged at the next trial. Fit of
-  record batch 18; no Train batch until the price fit (R-1055). Standing authority renewed for round 7 (9 Dec).
-- Tables (his word, 9 Dec): no new table build every round; an Opus builder (local_3f099dfe, "tables talk") sends
-  him the most recent tables and talks through what helps him in a chart; done 9 Dec: four charts (8v8 and 7v7 baseline by monk death penalty; optional by monk energy; four true match-ups, edge only; spike kill share by target death penalty band), level strength, no win chance, figures only, "thin" under 30; a one-off kept as context, not a spec for every round (notes folder tables-talk.md; his long words stay out of the repository). Built 9 Dec at his word ("build it now") from the round 6 trial's plays (run 48212458658), sent to him, nothing committed; limits on the page: the time-a-player-up clock restarts on any change, 3D v 2M thin (202 s), 7v7 on 12 kills each way. Step 8 no longer waits on it.
-- His round 6 tables, parked by him (9 Dec: he reads them and Fable's note again after round 7): `docs/opus/round6-tables.md`; Fable's note for him `docs/fable/fa29-tables-for-him.md` (rows
-  are one side's position, any numbers: renamed at Step 8, true mirror rows first).
-- Round 7 = the main-team rebuild, on r6-rebuild 9d18a73b: the fights by his rule (R-1110) under `_followed`, mends A
-  and D, `fights_now` stored; GVG_FIGHT_BUILD on by default there (322/0 at the switch, scored with a scratch key copy
-  with live_at made live and retires_at retired); review.py reads `fights_now` checks. Step 4 (the main team,
-  GVG_MAIN_BUILD, off) stopped twice: 295/27, then 293/29 (rebuild-step4b.md); Fable Analysis 30's read 1
-  (docs/fable/fa30-read-1.md) withdraws the design's steps 1 and 2; the hold of the name built on r6-rebuild 27dfb63b
-  (GVG_MAIN_BUILD, off; 322/0 on); Step 5 closed with the hold alone (fa31-read-3.md: 5a' passed 322/0 but told
-  false plays; 5a moves into Step 6). GVG_MAIN_BUILD off until his two-part answer, then one measured step on the name
-  at that shape (fa31-read-4.md: elsewhere the hold is a gain). r6-rebuild 6349cf58 (ENGINE_NOTES 13, documents).
-  Step 6 (fa32-read-1.md; shrunk by fa32-read-2.md to the record's own spells, then 5a') being measured by builder 3; Men v hold
-  10:40 moved to Step 7. Decided by Claude: builders report size and defenders at his marked split rows beside the
-  score; whether the key takes them as checks is left to the checkpoint. Not built: Step 1, read 6's
-  principles, mends B and C (patches kept). Left, in order (fa29-read-12 b, fa29-handover.md): Step 4, Step 5, Step 6
-  (the answer, first test Men v hold 10:40), Step 7, the `_numbers` count and the piles, Step 8 the figures, the
-  documents; then one trial, his marking, and at the merge the key's switch checks turned on main.
-- Sessions (11 Dec): live co-ordinator local_d4f793a9 (bk5-coord's worktree); Fable Analysis 37 (local_82bf02a8,
-  worktree fa37) reading N2 and g2 (fa37-brief.md). Spares, each in its own worktree, remote tools off: Opus
-  spare-ob-1 (local_af46d6d0), spare-ob-2 (local_04abb56f), spare-ob-3 (local_9e3d80ec); Fable spare-fa-1
-  (local_c9eb66dd), spare-fa-2 (local_33dbe69d). Notes folder: side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
-- Branches: main, r6-rebuild, archive-old-engine, the price branches (reading-price, claude/opus-unpriced-1338c1), the
-  data branches. Merged and r5 branches deleted 9 Dec; old worktrees removed (stray files kept in
-  .claude/discussion/cleanup-2026-12-09/).
+## State (2026-12-12; rulings to R-1116, SO THE NEXT RULING IS R-1117)
+- **Round 7 is on main** (427da29f, round-7 40485f9b in one piece; step 9's documents bcf6f877): the main-team rebuild,
+  both switches (GVG_FIGHT_BUILD, GVG_MAIN_BUILD) on by default. Trials 48808148065 and 48820757728 (green: 322/0, 15
+  truths, 0 errors, plays frozen). Development check on main: run 48925201573. r6-rebuild and round-7 kept until round 8
+  is marked. Review key 322 Classic plus set p5 (his set-4 marks, 24 cards with Tolkano links; 12 open checks for
+  round 8: cards 6, 7, 8, 11, 12, 14, 17, 20, 22). Two losses round 7's own: cards 6 and 1 (open checks).
+- **Round 8 (his "Yes", 11 Dec; standing authority renewed for round 8; Fable Analysis 39, docs/fable/fa39-read-1.md and
+  fa39-read-2.md):** measurement first. Built on branches, one trial at the checkpoint:
+  - r8-push-place (builder 1): the push that ends before it starts; a lone player on a flagger going back (a push
+    still on when he crosses, whenever it began); the place a fight is named at (its first 20 s).
+  - r8-death-facts (builder 2): NPC damage over the death's 20 s (485 deaths move past a tenth); a monk out of range
+    at the first hit (774 deaths); the facts beside each small second fight (no cut-off; ten put to him at the
+    checkpoint).
+  - Read next by Fable Analysis 40: the main team's name (the door the larger part takes, hypothesis); who defends a
+    split and two groups told as one (one Fable builder step after its design); round 7's chase reading (it removed
+    card 1's split); walked distance; the 505 deaths with no monk in range by team state and who moved.
+  - Left for a round of their own: the flag family's plays and clock (a team's own run told in its own play only one
+    time in three).
+- Fit of record batch 18; no Train batch until the price fit (R-1055).
+- Sessions (12 Dec): co-ordinator local_d4f793a9 (bk5-coord). Builders (Opus): local_f21afdb5 (builder 1, spare-fa-4),
+  local_98ddf613 (builder 2, spare-fa-5), local_41dc3104 (traces, then the key filing and commentary list; spare-ob-6),
+  local_5441a25c (round 7 merge, spare-fa-3). Fable: Fable Analysis 40 local_ed233854 (spare-fa-6, waits for its
+  brief); Fable Analysis 39 local_33dbe69d (full; fa39-handover.md).
 
 ## Next
-0. Round 7 (fa38-read-2 section 4; round7-trial.md, round7-merge.md): first trial 48808148065 (r6-rebuild) gates held on
-   the turned key. Joined tree `round-7` 2fb1547f (step 3; dev plays equal the first trial's; with both switches off
-   only `facts3.split_space`, a stored fact no play reads, differs in 71 of 82: counted met, decided by Claude, for
-   ENGINE_NOTES 52 at step 9). MAIN'S KEY IS TURNED (617a19b5) for the second trial, Train batch 48820757728 from
-   round-7: start no Development check or other run from main until it is read; revert 617a19b5 if it fails. Then
-   step 6 readability test, step 7 his marking, step 8 the merge, step 9 documents.
-1. His marking, short, at his word (11 Dec, "Short marking after trial"): the kept lists only (Fable Analysis 33 to
-   35's; Men v RACK 12:22; Book v One 10:08; 7a's sixteen situations; hold's Mesmer at Men v hold 10:40;
-   fa36-handover.md), after step 3. His word (11 Dec): the commentary feeds round 8: after the freeze an Opus builder
-   files the HC v Men rows and makes counts 1 to 3; a Fable Analysis that has not read his rows reads them; what it
-   finds goes on round 8's list with his marks and fa38-read-1 section 2's measurement.
-2. His HC v Men commentary: read whole by Fable Analysis 36 (fa36-read-4-commentary.md, kept in the notes folder,
-   out of the repository until the checkpoint's plays are frozen: no builder reads it). The test is four counts on his
-   60 rows, after round 7's checkpoint. It is not the eight on eight DIRECTION asked for; that one stays parked.
-3. Fable reads filed under docs/fable/ through fa38-read-2 (fa36's commentary part held back); WRONG-TURNS to 73.
-5. For a later round's list: the clock of the "from our cap" scenarios (fa36-read-2); the same cap fault on the
-   situations page (fa36-read-4, 4). R-487's bracket and R-1108 are limited by R-1112 (fa36-read-4, 1 a).
+1. Development check 48925201573 green, read from GitHub. Then builder 4 files his answers (R-1117 on, p5 rows).
+2. The traces (r8-traces.md) in, then Fable Analysis 40's brief: fa39-handover.md, item1_draws.md, the twelve
+   two-group rows, the traces; it gives the designs of the name and the split and the wording of question 1.
+3. Builders 1 and 2 hand in; their branches join for round 8's checkpoint (fa39-read-2 section 4): one trial from the
+   joined tree, 322/0, p5's open checks met, the model page before and after row by row (WRONG-TURNS 74).
+4. Fable reads filed through fa39-read-2; WRONG-TURNS to 74.
 
 ## Cautions
-- Review key: f1-5317-13 is set aside under `set_aside` (R-527); re-filing set f1 with `review.py file` would bring
-  its Classic grade back. f1-45cf-32's checks rewritten to the new reading.
-- Relay Fable's reads and designs to him whole, never a summary.
-- Local tests run on Python 3.14 (`py -3.14`, PYTHONUTF8=1); the PC's default `python` is 3.12. `moments.py all`
-  hangs after 16 matches on Windows; rerun in rounds with a timeout. Never print or decode a sealed field. No engine
-  change on main piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.
+- Local runs on Python 3.14 only (`py -3.14`, PYTHONUTF8=1): the PC's default 3.12 has no scipy and every game fails,
+  which looks like the pool hang (12 Dec: three runs lost to it). The pool-hang launcher must be run under 3.14.
+- Review key: f1-5317-13 set aside (R-527). Relay Fable's reads to him whole. Never print or decode a sealed field.
+  No engine change on main piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.
