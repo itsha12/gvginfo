@@ -1028,6 +1028,18 @@ class Moments:
             out, prev, together, held = {}, frozenset(), True, frozenset()
             import common
             HOLD, WHY = common.MAIN_BUILD, {}                 # the hold of the name (below), and the line that gave each reading's answer
+            # His order of 12 December 2026 (`common.NAME_BUILD` "Y2"; R-1129 to R-1133; Fable Analysis 42's reads 1 and 2; measured as order Y2 in `r8-name-monks`): a divided
+            # team is judged afresh at each reading: together; round the back (R-1123, R-1130: a part most of which stands on the other team's ground and last went through
+            # a back door is the split, unless it is the team that stood together when it came round the back); the 7 Monk's part, the Prot's where there is no 7 Monk or
+            # he is dead (R-1131; a part of two or more); the flags; size last (R-1133). No rule of a base held in (R-1132). R-392 and the hold of the told name as before.
+            # The two mends of read 2: "together" is all but two of the team, the dead counted as apart (옷옷옷옷 v RACK 8:11: five of seven living out of their base are not
+            # the team together); and when every part of two or more is round the back, the players who are not hold the name, scattered or not (Men v hold 10:40)
+            ORDER = common.NAME_BUILD == "Y2"
+            role_ = lambda a: self.m.role(a).split(" ", 1)[1]
+            bl = [a for a in st.players[tm] if common.backline_monk(self.m, a)]
+            m7 = next((a for a in bl if role_(a) == "7 Monk"), None); m6 = next((a for a in bl if role_(a) == "Prot"), None)
+            back_at = lambda g, t_: 2 * sum(1 for a in g if self.AL[a][t_] and self._deep(a, t_) and self.lane(a, t_) == "back") > len(g)
+            came_back = frozenset()
             guide = (0, 0)                                    # for how many readings running a part at home has been the larger part with the main team away, and the main team the smaller part at home (see below)
             fallen, lost = set(), {}                          # main team players who died as main team and are still dead (R-392)
             for u in range(0, self.T + 1, SPLIT_STEP):
@@ -1047,7 +1059,30 @@ class Moments:
                     ov = max(gs, key=lambda g: (len(prev & set(g)), len(g)))
                     if prev & set(ov): prev = frozenset(ov)
                     out[u] = prev if any(self.AL[a][u] for a in prev) else frozenset(); WHY[u] = "R-392: its dead main team stays the main team (survivors, or nobody)"; continue
-                if len(gs[0]) >= max(len(live) - 2, 2) or len(gs) == 1: prev, together = frozenset(gs[0]), True; why = "together: all but two of the living in one part"
+                if len(gs[0]) >= max((len(st.players[tm]) if ORDER else len(live)) - 2, 2) or len(gs) == 1:
+                    prev, together = frozenset(gs[0]), True; why = "together: all but two of the team in one part" if ORDER else "together: all but two of the living in one part"
+                    came_back = frozenset(gs[0]) if ORDER and back_at(gs[0], u) else frozenset()
+                elif ORDER:
+                    cand = [g for g in gs if len(g) >= 2] or gs
+                    if came_back and not any(back_at(g, u) and 2 * len(came_back & set(g)) > len(g) for g in gs): came_back = frozenset()
+                    split_ = lambda g: back_at(g, u) and not (came_back and 2 * len(came_back & set(g)) > len(g))
+                    gm = m7 if m7 is not None and self.AL[m7][u] else (m6 if m6 is not None and self.AL[m6][u] else None)
+                    gname = "the 7 Monk" if gm is not None and gm == m7 else "the Prot"
+                    mp = next((g for g in cand if gm is not None and gm in g), None)
+                    left = [g for g in cand if not split_(g)]
+                    best = None
+                    if not left and any(len(g) >= 2 for g in gs):      # every part of two or more is round the back: the players who are not hold the name, scattered or not
+                        rest_ = [a for g in gs if not split_(g) for a in g]
+                        if rest_: best, why = rest_, "round the back: every part of two or more is there, the players who are not hold the name"
+                    if best is not None: pass
+                    elif len(left) == 1: best, why = left[0], "round the back, the other part"
+                    elif mp is not None and mp in (left or cand): best, why = mp, f"the part with {gname}"
+                    if best is None:
+                        pool = left or cand
+                        best = max(pool, key=lambda g: (flags(g, u), len(g)))
+                        fs = sorted((flags(g, u) for g in pool), reverse=True)
+                        why = "the flags" if len(fs) > 1 and fs[0] > fs[1] else "size"
+                    prev, together = frozenset(best), False
                 elif together:                                # the team divides here: judged 30 s on, once the parts have formed
                     v = min(u + 30, self.T)
                     later = []
@@ -1079,7 +1114,7 @@ class Moments:
                     ov = sorted(((len(prev & set(g)), flags(g, u), len(g), g) for g in gs), key=lambda x: (-x[0], -x[1], -x[2]))
                     if ov[0][0] >= 1: prev = frozenset(ov[0][3]); why = "divided: the part most of its players are in"
                     else: prev = frozenset(); why = "divided: none of its players in any part"
-                if not together:                              # one part on the front lane and the others round the back: that part
+                if not together and not ORDER:                # one part on the front lane and the others round the back: that part
                     cand = [g for g in gs if len(g) >= 2]
                     vote = lambda g: sum((self.lane(a, u) == "front") - (self.lane(a, u) == "back") for a in g)
                     fr = [g for g in cand if vote(g) > 0]
@@ -1127,7 +1162,8 @@ class Moments:
                 # (the base is held in: the enemy's main team, five or more of them, stands in it; three of theirs there are a split of theirs that is being defended. Which way they left is not asked: on Isle of Solitude they go out by the teleporter)
                 homes = [g for g in gs if len(g) >= 2 and all(self.at_home(a, u, tm) for a in g)]
                 rest_ = [g for g in gs if len(g) >= 2 and g not in homes]
-                if len(homes) == 1 and rest_ and len(self.in_base_of(tm, u)) >= MAIN_BIG and all(not any(self.at_home(a, u, tm) for a in g) for g in rest_): prev = held = frozenset(homes[0]); why = "R-506: a held base, the part at home"
+                if ORDER: pass                                # R-1132: no rule of a base held in
+                elif len(homes) == 1 and rest_ and len(self.in_base_of(tm, u)) >= MAIN_BIG and all(not any(self.at_home(a, u, tm) for a in g) for g in rest_): prev = held = frozenset(homes[0]); why = "R-506: a held base, the part at home"
                 elif held:                                # ... and they stay a split when the enemy leaves the base to go after them: until they are home again, or the part at home is gone
                     hg = max((g for g in gs if held & set(g)), key=lambda g: len(held & set(g)), default=None)
                     away = [a for a in live if a not in held and not self.at_home(a, u, tm)]
@@ -1440,9 +1476,10 @@ class Moments:
         """(players of tm on a split, players of its main team pushing, the rest alive) at second t. On the enemy's
         ground and not standing with team mates who are not: with the main team it is a main team push (R-364),
         otherwise a split. A player walking in to join a main team that is already over there is doing neither."""
+        import common
+        if common.CUT_BUILD: return self._over_cut(tm, t)
         k = (tm, t)
         if k not in self._ov:
-            import common
             HELD = common.MAIN_BUILD                          # Step 5a (below): a split a record holds ends at the merge. It needs each player's running spell, so the readings are read in order
             if HELD:
                 done = self.__dict__.setdefault("_ov_to", {})
@@ -1526,12 +1563,176 @@ class Moments:
 
     def held_out(self, tm, a, t):
         """He is out of his own base while it is held in (R-506): on a split though he stands on his own side of the field."""
+        import common
+        if common.CUT_BUILD: return a in self._cut(tm)[t - t % SPLIT_STEP]["out"]
         self._over(tm, t)
         return a in self._heldout.get((tm, t), ())
 
     def _held_out(self, tm, t):
         """The split out of a held base is still out: it was read a moment ago, and the enemy has left the base to go after it."""
         return any(self._heldout.get((tm, t - k)) for k in (SPLIT_STEP, 2 * SPLIT_STEP))
+
+    # ---- the cut by place and merge (round 8, step 4; R-1134; Fable Analysis 42's read 2, section 3; ENGINE_NOTES 54; `common.CUT_BUILD`)
+    def _cut(self, tm):
+        """Who of a team is away at each reading, with no call to the main team's name. {reading: {"away": players, "parts": [(players, whole)], "out": players,
+        "body": players}}.
+          away   on the other team's ground (`_deep`), and not standing linked (FIGHT_LINK) with a living team mate who is not there: he is the front of a fight that
+                 straddles the line. Out in the field counts only well away (MEET_R) from the centre of the team mates who are not on that ground. A player just short
+                 of the line (FIGHT_CLOSE) behind players who are there is their back line and is away with them, unless he stands linked with team mates further back
+                 (his marks, RJT v RACK 3:10, 5:00, 8:00).
+          out    leaving a base the enemy is in (R-506's half that is a fact of place): while five or more of the enemy stand in the team's base and two or more team
+                 mates are at home, the players who are not at home are away from when they leave, when they are as many as those who stay or more; and they stay so
+                 while that was read a moment ago (the enemy has left the base to go after them).
+          body   the whole team merged (R-1094, `_team_groups`): one group holding all but two of the team, the dead counted as apart. Where most of it is not away, none
+                 of it is: its players over the line are the front of the team.
+          parts  the away players in parts: two are in one part when they are merged (R-1094) or last went by the same lane (R-1124: strung out at one door or on
+                 one lane is one attack; two doors are two).
+          whole  the whole team on that ground (R-364): it begins when a part holds all but two of the team, or most of the merged body, and that lasts JOIN_S
+                 (R-579, dated from when it began); it goes on while a part holds all but two of the living (a death divides nothing), and ends when no part
+                 has for JOIN_S, dated from when that began: the team has divided or gone. The part that is whole at a reading is marked."""
+        K = self.__dict__.setdefault("_cutc", {})
+        if tm in K: return K[tm]
+        st, P, AL, S = self.st, self.P, self.AL, SPLIT_STEP
+        pl = st.players[tm]
+        need, TG = max(len(pl) - 2, 2), self._team_groups()[tm]
+        near = lambda a, b, u, r: d(P[a][u], P[b][u]) < r
+        out, was_out = {}, [False, False]
+        for u in range(0, self.T + 1, S):
+            live = [a for a in pl if AL[a][u] and P[a][u]]
+            there = [a for a in live if self._deep(a, u)]
+            short = [b for b in live if b not in there and any(near(b, a, u, FIGHT_CLOSE) for a in there)]
+            home = [b for b in live if b not in there and b not in short]
+            while True:                                       # a player just short of the line who stands linked with team mates further back is with them
+                mv = [b for b in short if any(near(b, c, u, FIGHT_LINK) for c in home)]
+                if not mv: break
+                short = [b for b in short if b not in mv]; home += mv
+            away = [a for a in there if not any(near(a, b, u, FIGHT_LINK) for b in home)]
+            hc = self.centre(home, u)
+            away = [a for a in away if self._deep(a, u) != "field" or hc is None or d(P[a][u], hc) >= MEET_R]
+            back = [b for b in short if any(near(b, a, u, FIGHT_CLOSE) for a in away)]
+            c = collections.Counter(TG[u][a] for a in live if a in TG[u])
+            body = frozenset()
+            if c:
+                lab, n = c.most_common(1)[0]
+                if n >= need: body = frozenset(a for a in live if TG[u].get(a) == lab)
+            if body and 2 * len(body & (set(away) | set(back))) <= len(body):
+                away = [a for a in away if a not in body]
+                back = [b for b in back if b not in body and any(near(b, a, u, FIGHT_CLOSE) for a in away)]
+            at_h, out_ = [a for a in live if self.at_home(a, u, tm)], []
+            if len(at_h) >= 2 and (len(self.in_base_of(tm, u)) >= MAIN_BIG or any(was_out)):
+                cand = [a for a in live if a not in away and a not in back and a not in at_h]
+                if len(cand) >= len(at_h): out_ = cand
+            was_out = [was_out[1], bool(out_)]
+            key = {a: ("lane", self.lane(a, u)) for a in away}
+            for b in back: key[b] = key[min(away, key=lambda a: d(P[a][u], P[b][u]))]
+            for a in out_: key[a] = ("out", None)
+            ids, par = away + back + out_, {}
+            def find(x):
+                while par.get(x, x) != x: x = par[x]
+                return x
+            for i, a in enumerate(ids):
+                for b in ids[i + 1:]:
+                    merged = a in TG[u] and TG[u].get(a) == TG[u].get(b)
+                    lane = key[a] == key[b] and key[a][1] is not None or key[a] == key[b] == ("out", None)
+                    if merged or lane: par[find(a)] = find(b)
+            ps = collections.defaultdict(set)
+            for a in ids: ps[find(a)].add(a)
+            parts = sorted((frozenset(p) for p in ps.values()), key=lambda p: (-len(p), min(p)))
+            wp = next((p for p in parts if len(p) >= need or (body and 2 * len(p & body) > len(body))), None)
+            kp = wp or next((p for p in parts if len(p) >= max(len(live) - 2, 2)), None)
+            out[u] = {"away": frozenset(ids), "parts": parts, "out": frozenset(out_), "body": body, "_wp": wp, "_kp": kp}
+        R, on = sorted(out), False
+        def held(i):                                      # as `held` in `_followed`, on the readings
+            last = R[i]
+            for j in range(i + 1, len(R)):
+                if out[R[j]]["_kp"] is not None: last = R[j]
+                elif R[j] - last >= JOIN_S: return False
+                if last - R[i] >= JOIN_S: return True
+            return True
+        for i, u in enumerate(R):
+            c = out[u]
+            if not on: on = c["_wp"] is not None and held(i)
+            elif c["_kp"] is None and not any(out[v]["_kp"] is not None for v in R[i:i + JOIN_S // S + 1]): on = False
+            wp = c.pop("_kp") if on else None; c.pop("_wp", None); c.pop("_kp", None)
+            c["on"], c["whole"], c["parts"] = on, wp or frozenset(), [(p, p is wp) for p in c["parts"]]
+        K[tm] = out
+        return out
+
+    def _over_cut(self, tm, t):
+        """`_over` with the cut switch on: the same three lists, read from the cut and the name put on last. A part of the away players is a push where more than
+        half of it are in the name at that reading, and a split otherwise. The name cuts nothing here: it only says which list a part is in."""
+        u = min(t - t % SPLIT_STEP, self.T - self.T % SPLIT_STEP)
+        c, name = self._cut(tm)[u], self.main_team(tm, u)
+        split, push = [], []
+        for p, _ in c["parts"]: (push if 2 * sum(1 for a in p if a in name) > len(p) else split).extend(sorted(p))
+        return split, push, [a for a in self.st.players[tm] if self.AL[a][t] and a not in c["away"]]
+
+    def _big_part(self, tm, t, without=()):
+        """The largest merged part (R-1094, `_team_groups`) of a team's living players at second t, leaving `without` out: "the rest of the team" with no name."""
+        G = self._team_groups()[tm][min(max(int(t), 0), self.T)]
+        c = collections.Counter(g for a, g in G.items() if a not in without and self.AL[a][t])
+        if not c: return frozenset()
+        lab = c.most_common(1)[0][0]
+        return frozenset(a for a, g in G.items() if g == lab and a not in without and self.AL[a][t])
+
+    def _attempts_cut(self):
+        """`attempts` with the cut switch on (R-1134): one record an attack, cut by place and merge. The parts of `_cut` are followed forward: a part goes on the
+        open record its players are on (the oldest, where they are on two), or starts one. A player's spell on a record is as before (readings up to SPLIT_GAP_S
+        apart, not across his death, counted from SPLIT_MIN_S), and a newcomer is a member from when he arrives (R-1124). A part that is the whole team there
+        (`_cut`'s whole) goes on a whole record, the open one or a new one; any other record most of whose players are in it ends there, merged. When the whole team is no longer there the whole record ends
+        ("divided" where players of it are still away) and the parts still there start records of their own. Two records that come to one part become one:
+        the later ends "joined the other". The name is put on last: `label_spans` ([from, to, "main team" or "split"], by whether more than half of its players on the ground are in the
+        name) and `kind` ("push" where it is the main team for most of its seconds, else "split"). A change of name inside a record cuts nothing."""
+        st, T, S, out = self.st, self.T, SPLIT_STEP, []
+        for tm in st.teams:
+            if self.hall is None or tm not in st.side: continue
+            C, recs, open_, onrec, last = self._cut(tm), [], [], {}, {}
+            for u in range(0, T + 1, S):
+                for a in [a for a in onrec if u - last[a] > SPLIT_GAP_S or any(not self.AL[a][v] for v in range(last[a], u + 1))]: del onrec[a]
+                if not C[u]["on"]:                            # the whole team is no longer there: its record ends here, and the parts still there start their own
+                    for a in [a for a, q in onrec.items() if q["whole"] is not None]:
+                        onrec[a]["divided"] = onrec[a].get("divided") or a in C[u]["away"]; del onrec[a]
+                for p, whole in C[u]["parts"]:
+                    ov = sorted({id(onrec[a]): onrec[a] for a in p if a in onrec}.values(), key=lambda r: r["n"])
+                    on = {id(r): {a for a, q in onrec.items() if q is r} for r in ov}
+                    tg = None
+                    if whole: tg = next((r for r in ov if r["whole"] is not None), None)
+                    elif ov: tg = ov[0]
+                    if tg is None:
+                        tg = {"n": len(recs), "sp": {}, "whole": None, "joined": None}
+                        recs.append(tg)
+                    if whole and tg["whole"] is None: tg["whole"] = u
+                    for r in ov:
+                        if r is not tg and 2 * len(on[id(r)] & p) > len(on[id(r)]): r["joined"], r["merged"] = u, whole
+                    for a in sorted(p):
+                        z = tg["sp"].setdefault(a, [])
+                        if z and onrec.get(a) is tg: z[-1][1] = u; z[-1][2] += S
+                        else: z.append([u, u, S])
+                        onrec[a], last[a] = tg, u
+            for r in recs:
+                iv = sorted((s, e, a) for a, zs in r["sp"].items() for s, e, n in zs if n >= SPLIT_MIN_S)
+                groups = []
+                for s, e, a in iv:
+                    if groups and s <= groups[-1]["t1"]: groups[-1]["iv"].append((s, e, a)); groups[-1]["t1"] = max(groups[-1]["t1"], e)
+                    else: groups.append({"t_in": s, "t1": e, "iv": [(s, e, a)]})
+                for i, g in enumerate(groups):
+                    g["whole"] = r["whole"] if r["whole"] is not None and r["whole"] <= g["t1"] else None
+                    g["joined"] = i == len(groups) - 1 and r["joined"] is not None and g["t1"] <= r["joined"]
+                    g["divided"] = i == len(groups) - 1 and bool(r.get("divided"))
+                    g["merged"] = g["joined"] and bool(r.get("merged"))
+                    labs = []
+                    for u in range(g["t_in"], g["t1"] + 1, S):
+                        onp = [a for s, e, a in g["iv"] if s <= u <= e and a in C[u]["away"]]
+                        if not onp: continue
+                        lab = "main team" if 2 * sum(1 for a in onp if a in self.main_team(tm, u)) > len(onp) else "split"
+                        if labs and labs[-1][2] == lab: labs[-1][1] = u
+                        else: labs.append([u, u, lab])
+                    n_main = sum(z[1] - z[0] + S for z in labs if z[2] == "main team"); n_all = sum(z[1] - z[0] + S for z in labs)
+                    x = self._attempt(tm, 3 - tm, "push" if 2 * n_main > n_all else "split", g)
+                    x["label_spans"] = labs
+                    if g["whole"] is not None: x["whole_from"] = max(g["whole"], g["t_in"])
+                    out.append(x)
+        return sorted(out, key=lambda x: (x["t_in"], x["tm"], x["ids"]))
 
     def _cluster(self, ids, t):
         gs = []
@@ -1551,6 +1752,8 @@ class Moments:
         its defenders; and, for a main team push, whether it walked its fight onto the enemy's flag (onto_flag, R-401:
         an enemy carrier within PUSHFLAG_R of the pushing players for PUSHFLAG_S or longer)."""
         if self._att is not None: return self._att
+        import common
+        if common.CUT_BUILD: self._att = self._attempts_cut(); return self._att
         st, m, T, out = self.st, self.m, self.T, []
         R = range(0, T + 1, SPLIT_STEP)
         for tm in st.teams:
@@ -1587,6 +1790,7 @@ class Moments:
     def _attempt(self, tm, foe, kind, g):
         import common
         st, m, T = self.st, self.m, self.T
+        CUT = common.CUT_BUILD                            # the cut switch: the record reads no name (the rest of a team is its largest merged part, `_big_part`), and every part of it is read whatever its kind, so that the name moves `kind` and `label_spans` alone
         cl = lambda x: max(min(int(x), T), 0)
         t_in, t1 = g["t_in"], g["t1"]
         span = {}
@@ -1597,8 +1801,8 @@ class Moments:
         # the leaving: back to the last second the first player stood with his team or at home
         def left_at(a):                                   # each member's own leaving, read the same way: who set out together and who came later
             s0 = span[a][0][0]; t_ = s0
-            for u in (range(s0, max(s0 - 90, -1), -1) if kind == "split" else ()):
-                near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[a][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
+            for u in (range(s0, max(s0 - 90, -1), -1) if kind == "split" or CUT else ()):
+                near = sum(1 for b in st.players[tm] if b != a and (b not in span or (CUT and span[b][0][0] > s0 + JOIN_S)) and self.AL[b][u] and self.P[a][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)      # (the cut switch: a member who came to it later was of the team he left)
                 t_ = u
                 if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)): break
             return t_
@@ -1642,9 +1846,17 @@ class Moments:
             if not self.AL[b][u]: return False
             k_, sd = self.place_at(b, u)
             return sd == st.side.get(foe) and k_ in homeg
-        fm = self.main_team(foe, t_in)
         covered, away = [], []
-        if kind == "split":
+        if CUT:                                           # with no name: he is apart from the rest of his team when he is not in its largest merged part; and what took them home is this attack unless more of the attacking team stand away outside it than in it
+            Cc = self._cut(tm)
+            apart_ = lambda b, t: b not in self._big_part(foe, t)
+            more_ = lambda t: sum(1 for a in Cc[t]["away"] if a not in span) > sum(1 for a in members if on(a, t))
+            for b in st.players[foe]:
+                if b in defenders or home(b, max(t0 - 2, 0)): continue
+                hs = [t for t in R if home(b, t) and (apart_(b, t) or not more_(t))]
+                if len(hs) * SPLIT_STEP >= JOIN_S: covered.append((hs[0], b))
+                if sum(1 for t in hs if apart_(b, t)) * SPLIT_STEP >= JOIN_S: away.append(b)
+        elif kind == "split":
             for b in st.players[foe]:
                 if b in defenders or home(b, max(t0 - 2, 0)): continue
                 hs = [t for t in R if home(b, t) and (b not in self.main_team(foe, t) or not self._over(tm, t)[1])]      # his whole main team going home counts too, unless the split's main team pushed it there
@@ -1654,10 +1866,10 @@ class Moments:
         covered_at = [t for t, _ in sorted(covered)]         # each one's own first second at home (step 6a, item 5), beside `went_back_ids`
         covered = [b for _, b in sorted(covered)]
         swaps = []                                        # a swap in the answer (R-374): one player covering the split goes and another comes within SWAP_S, on it or standing off it at home
-        if kind == "split":
+        if kind == "split" or CUT:
             spells = {}
             for b in set(defenders) | set(covered):
-                on_it = [t for t in R if self.AL[b][t] and (any(on(a, t) and d(self.P[b][t], self.P[a][t]) < FIGHT_LINK for a in members) or (home(b, t) and b not in self.main_team(foe, t)))]
+                on_it = [t for t in R if self.AL[b][t] and (any(on(a, t) and d(self.P[b][t], self.P[a][t]) < FIGHT_LINK for a in members) or (home(b, t) and (apart_(b, t) if CUT else b not in self.main_team(foe, t))))]
                 cur = None
                 for t in on_it:
                     if cur is not None and t - cur[1] <= SPLIT_GAP_S: cur[1] = t
@@ -1682,9 +1894,9 @@ class Moments:
         usual = max((n for n in ndef if n), key=lambda n: ndef[n], default=0)
         # the main team meanwhile (a split only): numbers where the rest of the team fought
         diffs, contact = collections.Counter(), 0
-        if kind == "split":
+        if kind == "split" or CUT:
             for t in R:
-                rest = [a for a in self.main_team(tm, t) if self.AL[a][t] and a not in span]
+                rest = [a for a in (self._big_part(tm, t, span) if CUT else self.main_team(tm, t)) if self.AL[a][t] and a not in span]
                 en = [b for b in st.players[foe] if self.AL[b][t] and b not in defenders and any(d(self.P[b][t], self.P[a][t]) < FIGHT_LINK for a in rest)]
                 if rest and en: diffs["up" if len(rest) > len(en) else "down" if len(rest) < len(en) else "even"] += SPLIT_STEP; contact += 1
         # deaths, kills, NPCs
@@ -1712,7 +1924,10 @@ class Moments:
         u = min(t1 + SPLIT_STEP * 3, T)
         if t1 >= T - 4: end = "match ended"
         elif not alive_end: end = "killed"
-        elif kind == "split" and any(a in self._over(tm, u)[1] for a in alive_end): end = "main team joined"
+        elif CUT and g.get("whole") is None and (g.get("merged") or any(a in Cc[u - u % SPLIT_STEP]["body"] or a in Cc[u - u % SPLIT_STEP]["whole"] for a in alive_end)): end = "merged"      # R-1094: with the rest of the team, which is then all of it but two
+        elif CUT and g.get("joined"): end = "joined the other"
+        elif CUT and g.get("divided"): end = "divided"                          # the whole team was there and no longer is, with players of it still on that ground
+        elif not CUT and kind == "split" and any(a in self._over(tm, u)[1] for a in alive_end): end = "main team joined"
         elif late: end = "routed"
         else: end = "left"
         after = went = None
@@ -1740,7 +1955,7 @@ class Moments:
             if near: forced.append({"defender": m.roles[near[0][1]], "arrived": near[0][0], "left": to})
         ahead = None
         back = defenders + away                           # who has to come back from it: a main team that went home together is already together
-        if kind == "split" and after == "rejoined the main team" and back:
+        if (kind == "split" or CUT) and after == "rejoined the main team" and back:
             tj = next((u for u in range(t1, min(t1 + AHEAD_LOOK_S, T) + 1) if any(self.AL[a][u] and sum(1 for b in st.players[tm] if b not in span and self.AL[b][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK) >= 3 for a in alive_end)), None)
             others = [b for b in st.players[foe] if b not in back]
             td_ = next((u for u in range(max(t1 - 20, 0), min(t1 + AHEAD_LOOK_S + 30, T) + 1) if any(self.AL[b][u] and sum(1 for c in others if self.AL[c][u] and d(self.P[b][u], self.P[c][u]) < FIGHT_LINK) >= 3 for b in back)), None)
@@ -1752,7 +1967,7 @@ class Moments:
                          "kills_against": sum(1 for b in st.players[tm] for x in st.death_times.get(b, []) if win[0] <= x <= win[1])}
         mk = lambda ids: sum(1 for a in ids if backline_monk(m, a))   # backline monks, not a smiter (by his bar, R-698)
         onto = None                                       # R-401: a main team push that walks its fight onto the enemy's flag, held by a player standing in his team
-        if kind == "push":
+        if kind == "push" or CUT:
             secs, first_t = collections.Counter(), {}
             for t in R:
                 ms = [a for a in members if on(a, t)]
@@ -1762,11 +1977,11 @@ class Moments:
                 b = max(secs, key=secs.get)
                 onto = {"role": m.roles[b], "id": b, "t": first_t[b], "s": secs[b], "place": self.place_words(*self.place_at(b, first_t[b]))}
         solo = None                                       # R-381: a lone player is splitting only when he hits NPCs or trades damage with a defender
-        if kind == "split" and max(sizes) == 1:
+        if (kind == "split" or CUT) and max(sizes) == 1:
             busy = bool(npcs) or sum(traded.values()) >= 2 or any(t_in <= x <= t1 + 4 for a in members for x in self.npc_hits.get(a, ()))
             solo = "split" if busy else "other"
         n_in = None                                       # the numbers as the push goes in, read as the fight lines read them: the usual numbers over its fight's first JOIN_S (R-350), not the push's usual size against the usual defenders over the whole push (golden game 1, 3:32: 6 v 3)
-        if kind == "push":
+        if kind == "push" or CUT:
             seen, f0 = collections.Counter(), None
             for t in range(t_in - t_in % SPLIT_STEP, min(t_in + 3 * JOIN_S, T) + 1, SPLIT_STEP):
                 if f0 is not None and t > f0 + JOIN_S: break
@@ -1783,7 +1998,7 @@ class Moments:
                 "way": max(ways, key=ways.get) if ways else None, "where": max(places, key=places.get) if places else None,
                 "answer": {"defenders": [m.roles[b] for b in defenders], "ids": defenders, "n": usual, "max": max(ndef) if ndef else 0, "monks": mk(defenders),
                            "behind_s": (t_met - t_in) if t_met is not None else None, "met": met, "arrivals": [(first[b], m.roles[b]) for b in defenders], "went_back": [m.roles[b] for b in covered], "went_back_ids": covered,
-                           "went_back_t": covered_t, "swaps": swaps, **({"went_back_at": covered_at, "spells": [[b, [list(z) for z in zs]] for b, zs in sorted(spells.items())]} if common.MAIN_BUILD and kind == "split" else {})},
+                           "went_back_t": covered_t, "swaps": swaps, **({"went_back_at": covered_at, "spells": [[b, [list(z) for z in zs]] for b, zs in sorted(spells.items())]} if common.MAIN_BUILD and (kind == "split" or CUT) else {})},
                 "main": {"contact_s": contact * SPLIT_STEP, "up_s": diffs["up"], "even_s": diffs["even"], "down_s": diffs["down"]},
                 "end": end, "after": after, "went": went, "lost": [m.roles[a] for _, a in sorted(lost)], "kills": [m.roles[b] for _, b in sorted(kills)],
                 "npcs": [k for _, k in sorted(npcs)], "forced_out": forced, "ahead": ahead, "onto_flag": onto, **({"npc_at": [td for td, _ in sorted(npcs)]} if common.MAIN_BUILD else {})}

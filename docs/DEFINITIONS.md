@@ -381,6 +381,12 @@ energy, degen, execution; the last section says where every ruling no other page
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
   engine names the split by who left the largest group; round 6, items 1 and 2.
+- *On the branch `r8-cut`, behind a switch and not accepted (R-1134):* a part of a team on the other team's ground while the
+  rest is elsewhere is an attack on that base from the second it arrives (R-1124) until it merges with the rest (R-1094),
+  the whole team comes there, or it goes home; the main team's name is a label on it (`label_spans`, `kind`) and cuts
+  nothing. The name in his order of 12 December: together (all but two of the team, the dead counted as apart); round
+  the back (R-1123, R-1130); the part with the 7 Monk, the Prot's where there is none or he is dead (R-1131); the
+  flags; size last (R-1133); no rule of a base held in (R-1132). ENGINE_NOTES 54.
 - Not a split: the last one or two of a main team that wiped, left behind (R-442). A group that went out to answer a
   split and follows it home stays the answer while the group it chases is in front of it, until that group is dead or
   back with its team; if it then stays on their ground and hits their NPCs or base, it is a split from that second

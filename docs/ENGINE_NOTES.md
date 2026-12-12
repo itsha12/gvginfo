@@ -2295,6 +2295,45 @@ index pointing here. Read the section for a reading before changing it, and keep
   living players) and `flags` (each team's carrier, the stand's holder). Development set: 581 deaths (86 with no monk alive); 406
   never in range in the 10 s, 89 in range (monk 57, victim 21, both 8, neither 3); all 495 the trace read agree on both readings.
 
+### 54. The cut by place and merge, the name put on last (round 8, step 4; R-1134; Fable Analysis 42's read 2, section 3; branch `r8-cut`)
+
+Behind two switches in `common.py`, both off by default: `CUT_BUILD` (`GVG_CUT_BUILD=1`) and `NAME_BUILD` (`GVG_NAME_BUILD=Y2`). Off, the branch is
+r8-monks 4aa25dca play for play (82 games: 7,040 plays the same, 322 Classic pass, 0 fail). Coverage-grid row: "Splits and their answer".
+
+- **Who is away (`Moments._cut`), every 2 s, with no call to the name.** On the other team's ground (`_deep`) and not standing linked (FIGHT_LINK) with a
+  living team mate who is not there; out in the field only when MEET_R or more from the centre of the team mates not on that ground. A player just short
+  of the line (FIGHT_CLOSE) behind players who are there is their back line and is away with them, unless he stands linked with team mates further back
+  (then he and the players in front of him are the front of a fight that straddles the line). Leaving a base the enemy is in (R-506's half that is a fact
+  of place): five or more of the enemy in the base, two or more team mates at home, and those not at home as many as those at home or more.
+- **Parts.** Two away players are in one part when they are merged (R-1094, `_team_groups`) or last went by the same lane (`lane`: front or back; R-1124).
+  A lane of None (a teleporter) joins nobody.
+- **The whole team there (R-364).** It begins when a part holds all but two of the team (the dead counted as apart), or most of the merged body, and that
+  lasts JOIN_S; it goes on while a part holds all but two of the living, and ends when none has for JOIN_S, dated from when that began. A merged body most
+  of which is not away is not away at all.
+- **Records (`_attempts_cut`).** The parts are followed forward: a part goes on the open record its players are on (the oldest of two), or starts one.
+  Spells as before (15 s to count, 20 s apart or a death ends one). When the whole team comes there, every record most of whose players are in it ends
+  "merged" and a whole record starts; when the whole team is no longer there, the whole record ends ("divided" where its players are still away) and the
+  parts start their own. Two records that come to one part: the later ends "joined the other". "main team joined" is no longer an end.
+- **The name last.** `label_spans` ([from, to, "main team" or "split"]: more than half of the record's players on the ground in the name) and `kind`
+  ("push" where it is the main team for most of its seconds). `_over` with the switch on is a view of the same: the away parts, each in the push list or
+  the split list by the name at that reading. The record reads no name: the rest of a team is its largest merged part (`_big_part`), and every field is
+  read whatever the kind. Run 1 against run 2: 1,103 records each, the same but for `kind` (50) and `label_spans` (195).
+- **The name `Y2`** (in `main_team`): together; round the back (R-1130); the 7 Monk's part, the Prot's where there is none or he is dead (R-1131); the
+  flags; size (R-1133); no rule of a base held in (R-1132); on the chained parts `main_team` already reads (as measured in `r8-name-monks`, not on the
+  parts of `fight_monks`). Two mends: "together" is all but two of the team, the dead counted as apart; when every part of two or more is round the back,
+  the players who are not hold the name.
+- **Tested (82-game development set, main's key 36d7c6c4).** Run 1 (new cut, r8-join's name): 308 Classic pass, 14 fail; 7,280 plays, against r8-monks
+  3,875 the same, 1,972 changed, 984 gone, 1,174 new. Run 2 (new cut, Y2): 308 pass, 14 fail; 7,041 plays. Set p5: 6 and 7 of 13. No mend was made after
+  the first print: the failing rows have several roots (below), none of them one line.
+- **Known faults, not mended (R-460: said, not hidden).**
+  - The play readers (`jobs.split_plays`, `push_plays`) still choose a record by its `kind`, so a play comes or goes where the name moves the kind; and
+    they read `_over`'s lists by the second, which carry the name. Only the record is free of the name.
+  - A record takes in everyone who comes by its lane. A lone player in the field for a minute and five who then come round the back are one record, whose
+    commonest place is the field, and `split_plays` reads it as a chase and tells nothing (Men v hold 10:40, f1-572c-37; p5-8 is met only because the play
+    is gone). A lone split player on the lane his team then pushes by is folded into the team's record (Men v hold 4:16, f1-572c-20).
+  - A split's start moves by up to twelve seconds either way against his marked rows (HC v cope 0:20, Men v NwAy 0:38, hold v RACK 7:00).
+  - `_named`, `group_names` and facts3's `split_space` read-on are not ported; the eight readers that need no name still read it.
+
 ## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. What follows is how they worked, kept for the record.

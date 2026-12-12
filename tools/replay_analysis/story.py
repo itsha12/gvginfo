@@ -178,7 +178,8 @@ def _attempt_events(M):
             mn = x["main"]
             res = [f"takes {', '.join(x['npcs'])}" if x["npcs"] else "takes no NPC", f"kills {', '.join(x['kills'])}" if x["kills"] else "no kills",
                    f"loses {', '.join(x['lost'])}" if x["lost"] else "no deaths"]
-            end = {"left": "it leaves", "routed": "it is routed", "killed": "it is killed", "main team joined": "its main team joins it", "match ended": "the match ends"}[x["end"]]
+            end = {"left": "it leaves", "routed": "it is routed", "killed": "it is killed", "main team joined": "its main team joins it", "match ended": "the match ends",
+                   "merged": "it merges with the rest of its team", "joined the other": "it joins another attack of its team", "divided": "its team divides"}[x["end"]]      # the last three with the cut switch (`common.CUT_BUILD`)
             if x["end"] == "left" and x.get("went"): end = f"it falls back to {x['went']}"
             for w in an.get("swaps", ()): out.append((w["t"], f"{foe} swaps {w['in']} in for {w['out']} against {tag}'s split"))
             tail = f" ({x['after']})" if x["after"] and x["after"] != "elsewhere" else ""
