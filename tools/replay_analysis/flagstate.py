@@ -511,7 +511,7 @@ def _splits(M):
         S = collections.defaultdict(list)
         for r in M.attempts():
             if r["kind"] != "split": continue
-            for a, mem in zip(r["ids"], r["members"]): S[a].append((mem["from"], mem["to"]))
+            for a, mem in zip(r["ids"], r["members"]): S[a] += [tuple(z) for z in (mem.get("spans") or [[mem["from"], mem["to"]]])]      # his own spells where the record keeps them (step 6a)
         M.__dict__["_flagsplit"] = S
     return S
 

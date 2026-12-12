@@ -352,7 +352,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   judgement names the Ranger alone until 10:56); Men v HC 7:14 to 7:34, Men's Hammer A and Ranger named main and its five apart (not as his
   call has it). On the development set: main stretches 877 (97 under 12 s), split 2,541 (1,747 of one player, 736 under 12 s), answer 1,448,
   apart 4,069. The main team rebuilt on the followed groups, a split told from where it is going, and numbers in every fight a main team
-  stands in (step 4, withdrawn: section 12) wait for one design.
+  stands in (step 4, withdrawn: section 12; built again as step 7a, section 12's last entry) wait for one design.
   **The split record beside the names** (read only; `item2-d/split_record_beside_names.txt`): of the 960 split plays that name a defence, the
   names have the same players on the split in 765, no split there in 86 (47 times they call them the main team), more players in 63, fewer in
   46; the same answer in 510 of 874, fewer in 181, more in 152; the names' split starts more than 12 s earlier in 558 (the middle difference
@@ -361,6 +361,77 @@ index pointing here. Read the section for a reading before changing it, and keep
 - **The readers of the main team (round 5, item 14c, branch `r5-main-team`) are joined behind the fights switch** (`facts._by_main_team`): with it
   off, `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`, `facts3.home_moves` and `tested.res_facts` read the largest group as before,
   and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
+
+- **The hold of the main team's name (the main-team rebuild, step 4 as it closed; `Moments.main_team` with `common.MAIN_BUILD`, `GVG_MAIN_BUILD=1`;
+  off by default; Step 5 closed with the hold alone, section 13's last entry. He has answered on Apes v cope from 6:28 (R-1112) and hdm v Men 26:00
+  (R-1113); the name's step N2, below, was built from those answers and accepted by Fable Analysis 37's read 1).** Off, the plays are those of the fights switch
+  alone, byte for byte. On, the chain of nearness, the judgement's lines, their order and what they remember are untouched: only the name that is
+  told changes. An answer is *a move* when it shares fewer than half of the larger of the two sets with the name as told (the test of count 0d).
+  An answer that is no move is told as it is. A move is the new name, and it holds when answers that are no move from it run from that reading to
+  JOIN_S on or more, a run of moves from it shorter than JOIN_S not counted (R-579, as `held` in `_followed`): the name then moves at that reading.
+  It also moves when every answer for JOIN_S is a move from the told name though no one new name holds (A to B to C). Otherwise the told name stays,
+  as its living players. An answer of nobody (R-392) is told as it is and is neutral in a wait. Every lasting move keeps the line that made it
+  (`_mt_moves`; stored as `main_team_moves`, read by no play); the line that gave each reading's answer is kept with the switch off too (`_mt_why`).
+  Development set at the switch: **322 Classic pass, 0 fail**, self-check 0; the name moves 620 times (972 with it off), 66 stretches under 12 s (279);
+  68 plays gone and 74 new (split and numbers mostly), 1,091 changed (`rebuild-step4d.md`, with every gone and new play listed). Of eleven situations
+  read against the replay (read 3): four gains (hdm v Men 20:40 to 25:08 one held-in-base play, not three; Dz v Team 2:56 a lone Hammer no main
+  team; OG v cope 5:50; Men v HC 8:18), one small loss (NwAy v Men 10:34, a numbers play cut for ten seconds), three tellings neither better nor worse
+  (Apes v cope 6:28 to 9:54, ohno v Book 14:34 to 18:08, ohno v One 24:40), three not called. A stricter hold ("a move at every reading for twelve
+  seconds", read 1) failed one passing row, hold v Men 4:52 (f1-b870-14): Men's three at hold's front door, named for ten seconds, away two, back
+  four, were dropped and told as a split (`rebuild-step4c.md`). The rule kept from it: a twelve-second clause is copied from how R-579 is already
+  built, never worded afresh.
+- **The name's step N2: his guide's "larger part away" does not take the name for a part round the back (round 7; Fable Analysis 36's read 4,
+  section 1; R-1112, R-1113, R-506; `Moments.main_team`, the guide's second clause `g2`, with `common.MAIN_BUILD`, off; r6-rebuild 226f463d). ACCEPTED by
+  Fable Analysis 37's read 1, from its moved plays read against positions; its tests carried, none mended.** With the switch off the line is as it
+  was, byte for byte.
+  - *What it is.* The guide of 17 November, read in two halves; its second half hands the name to a part away larger than everybody at home after
+    JOIN_S. With the switch on it also asks `vote(aw) >= 0`, the part away is not round the back, as R-421's `big` on the line above already asks of
+    its part (the clause copied, not worded). Why: with the switch off that half's answer lasted one reading and a split record, once made, never asks
+    the name again; the hold of the name turned it into a name that stays, and handed it to five who went round the back while three stayed home
+    (Apes v cope 6:46 to 8:30), to a split of four and then five (hdm v Men 26:24, 26:36), and to Book's split (ohno v Book 15:50 to 16:38). His
+    answers on the first two (R-1112, R-1113) call those a split, as R-506, R-560 and R-502 did on the same shape.
+  - *Named tests, all met.* Apes v cope ce7e957d from 6:20: "Apes's split by the back door: 5 players ... against 4 defending", 6:28 to 9:32, then
+    "4 players ...; cope turns on it from 9:06 with 8", 9:10 to 10:10; "cope is held in its own base by Apes's main team" (9:04) and "cope pushes
+    Apes's flagger with 4 players" (6:58) gone; Apes held in its base 6:04 to 7:28 (was to 7:00). hdm v Men 368cb5d2: one split 18:42 to 27:44,
+    "Mesmer joins hdm's split by the back door at 26:10: 4 v 4 becomes 5 v 3"; "Men is held in its base by hdm's main team" at 26:24 gone, one new
+    from 27:36 to 28:00; the split's pieces at 26:54, 27:14 and 27:44 no longer told. ohno v Book 9eb315c2: Book's split one play 14:34 to 18:08;
+    "ohno pushes Book's flagger with its main team" (16:02 to 17:22) gone. Guards as at the tip, play for play: HC v Team 12:32 to 13:22, 옷옷옷옷 v
+    RACK 9:52, hold v Men b870f84e 4:46 to 5:36 (no split of Men's three), Men v hold 572c2f95's split ending 11:08. It does not mend Men v hold
+    10:40 (Fable Analysis 36's read 4, d): that is the `_numbers` item's named test.
+  - *Measured* (development set, key at main 7a9f113b turned for the switch, 6 retired, 5 live): **322 Classic pass, 0 fail**, self-check 0, the
+    score report line for line the tip's; switch off byte for byte (e9e958f5…). Against the tip's plays (`compare.py`): 7,047 and 7,039 plays; 31
+    gone, 25 new, 188 changed; by play with names in one order, 40 gone, 30 new, 187 changed, in 10 games: Fable's nine (ohno v Book, hdm v Men,
+    Apes v cope, hdm v HC, push v True, ohno v One, NwAy v Men 506102ee, Men v NwAy, Men v hold 572c2f95) and hdm v 옷옷옷옷 c71fdca0, whose 14 plays
+    differ only in the stored records beside them (`after`, `followed`, `at_told`). His marked-correct Classic split rows beside the plays: as at
+    the tip (64 the same). Known truth T3 turns from NOT CLEAR back to HOLDS: the main team 30% (33 pushes, 24 matches), one player 15% (96, 38),
+    +16 points (90% range 0 to 32); the push that left is ohno v Book 16:02.
+  - *Its moved plays read against positions* (Fable Analysis 37's read 1, section 1; `snap.py` for who stands with whom, `nm.py` for the name and
+    the line that gave it). Right, and his shape where he answered: Apes v cope ce7e957d 6:20 (his b), 6:04 to 7:28 and Apes's call at 5:44 ("retreat
+    to the pit"); hdm v Men 368cb5d2 12:08 and 26:00 (his a; the Mesmer's join told from when he sets off, 28 s before he is there); ohno v Book
+    9eb315c2 14:30 (lost: ohno's Monk 4 joining the defence at 15:44, 16 s); hdm v HC 28447c4a 21:52 (five round the back, three at home); ohno v One
+    c553716d 24:40 (one play, the tip cut it at 27:02); NwAy v Men 506102ee 9:34 (one play, the tip cut it in two at 10:34); Men v NwAy b5760ac4
+    6:50 to 7:40 (NwAy held in its pit). Not called: Apes's call "push in" at Apes v cope 9:30 to 11:20 (the counts right; the name on Apes's
+    Warrior alone from 10:08); hold's boost play at Men v hold 572c2f95 9:36 (hold's name on two, then three players). Wrong and not N2's: hdm v
+    Men 27:36 to 28:00, 24 s, "Men is held in its own base or pit by hdm's main team" while hdm's last five die in Men's pit (the line "together:
+    all but two of the living in one part"; the same play is in N1). False, and the older fault under N2: push v True 597fe160 9:10 to 9:58, five of
+    push who stepped out of their back door after True's split and were back inside forty seconds are refused the name, which goes to two players,
+    to the Ritualist alone at 9:34 and to three at 9:48; it tells a split of three where five went and one stayed, then "one player (Air Ele)
+    against 5 defending; Mesmer, Fire Ele, 7 Monk collapse", where three of push stand at True's front door. Every play not called and the false
+    one sit at seconds where a team is scattered and its main team's name is on one to three players: the `_numbers` item's ground, counted before
+    any mend (R-465).
+  - *Tests carried, none mended* (Fable Analysis 37's read 1, with section 13's list for Step 6e): push v True 597fe160 9:22 to 9:58 (no split of
+    three, no lone Air Ele collapsed on); hdm v Men 368cb5d2 27:36 (Men is not held in its base by a team that is being wiped); Apes v cope
+    ce7e957d 9:30, Apes's call; Men v hold 572c2f95 9:36, hold's boost play; ohno v Book 9eb315c2 15:44, the Monk 4's join.
+- **A team's parts are not read from the told fights (two builds, withdrawn; in the branch's history at f4be9802 and 9d18a73b, out of the tip).**
+  The design's steps 1 and 2 ("players of a team in the same fight are one part"; "errands come out first") were built twice as `Moments._parts`
+  with `split_parts`: **295 pass, 27 fail**, then (parts outside a fight chained at FIGHT_LINK, a lone player counted with the part he returns to)
+  **293 pass, 29 fail**. Why, from four traces (Fable Analysis 30's read 1): a told fight by his rule links player to player through the enemy too, and
+  holds a split and the team it left while they are 2,000 to 3,000 apart (hold v RACK 2:16, his row f1-d492-5; Dz v Team 6:44, f1-15a2-17; HC v cope
+  1:48 to 2:04); and at Men v hold 10:00 the players walking back from the base res, whom step 2 takes out or gives away, are his main team (R-560).
+  Counted on the development set: in 14 of his 85 Classic split rows the split and its main team are in one told fight for half the play or more, and
+  one told fight holds two of a team's chain groups for 12 s or more 99 times, in 47 of 82 matches (`rebuild-step4c.md`). R-1094 is not used inside
+  the main team's reading; it is the merge of a split and its team (Step 5, `_over`). `run_starts` reads the split record, which reads the main team:
+  nothing inside `main_team` may ask for a run.
 
 ### 12. A player counts in one fight only; numbers flickers
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one
@@ -425,6 +496,7 @@ index pointing here. Read the section for a reading before changing it, and keep
     seconds: Crew v hook 07b6b99a 7:41 to 7:56 two fights all through; hdm v Men 5:53 the Ranger against the 8 Monk at hdm's pit; hdm v Men 4:10 and
     4:15 two fights. On Isle of Jade and Nomad's Isle a group's straight width means nothing (the teleporters; `_reach`, R-575).
   - *Round 6, item 1, the three steps after the mends (Fable Analysis 28's reading of the hand-in; no new constant; all with the switch).*
+    (Step 1 below, 4b, and the one-team reading were taken out in step 2 of the main-team rebuild: see the last entry of this section.)
     Step 1, one fight while the monks reach (`_acts_raw`, 4b; R-1093, R-1094): two raw fights are one when, for each team, a monk of that team in one
     stands within CAST_R of a player of his team in the other; a monk is a backline monk or a healing or protection Ritualist (`_healers`:
     `common.monk_kind`, `killrate.rit_kind` "heal"); a team with no monk alive in either joins nothing by it. `_followed` reads these fights, so rule 2's
@@ -483,6 +555,103 @@ index pointing here. Read the section for a reading before changing it, and keep
     from kills at 24:02, the death at 24:00; hold v Men 5:42 at 5:50; Dz v Team 4:04 ending 4:34); and hold v RACK 16:18, where no play starts
     (RACK's play is cut at 17:30). They are reported, not fixed (R-465).
 
+  - **The fights of a second by his rule (the main-team rebuild, step 2; R-1110; `Moments._acts_raw`, `Moments.fights_now`; with the switch).**
+    `_acts_raw` no longer reads a second from who has hit whom: every living player is linked to every living player of either team within casting
+    range of him (CAST_R, by `_reach`), the links are followed player to player, a linked set holding both teams is a fight and a linked set of one
+    team is a group in no fight. No act joins anybody, made or to come. Steps 1 to 4b above (the cores of acts, the aggro bubble, the heal, the
+    monks' reach) and `GVG_FIGHT_ONE_TEAM` are taken out: his rule does their work. `_followed` is unchanged and reads these. What it was for:
+    the reading by acts counted a player in a fight on an act up to FIGHT_HOLD_S ahead at up to FIGHT_ACT and chained his team mates in by a
+    team mate's aggro bubble (Dz v Team 6:27: five of Dz in the stand fight 2,200 to 2,500 from anybody), and cut one fight in two where two
+    knots of players hit different enemies (Dz v Team 6:17). Measured before it was built (hand-ins `rebuild-step0.md` to `rebuild-step2c.md` in
+    the co-ordinator's notes folder): the bare second gives his three calls of 8 December to the player (HC v cope 1:20, the Hammer's fight
+    apart, 1:17 to 1:27; Dz v Team 6:28, Team's six on Dz's Mesmer, Monk 2 and Monk 3 with the five in no fight; Men v RACK 15:10, 4 v 2 and
+    3 v 5) and is over 4,000 across in 2,312 s of the development set (today's 9,946; the old chain 14,158).
+    A new stored fact, **`fights_now`** (with the switch only, beside `group_names`; no play reads it): one row a stretch of seconds in which a
+    fight of the second holds the same players, {"t0", "t1", "who": {team: [roles]}}. His calls of a moment are calls of this reading, and the
+    faults of the following are traced against it.
+    Checks (development set): switch off, the plays file is the same as r6-fights 83c34bf5's byte for byte; switch on, **319 Classic pass, 3
+    fail** (f1-5168-31, f1-45cf-34, f1-d492-27; before: 314 and 8), no row that passed fails, `jobs.selfcheck` 0, `compare.py` against 83c34bf5
+    switch on: 1,777 plays the same, 4,725 changed, 524 gone, 487 new.
+    Tried in measurement and not built: leaving out only the acts to come (step 1: 311 pass, 11 fail; nearly every fight then begins 6 s later,
+    at its first hit); a following rebuilt from R-350 and R-579 alone on the bare second (step 2c: 313 pass, 9 fail; it lets go 113,000 to
+    160,000 player-seconds the following holds at 1,250 to 2,600); a hit landed at range as a link (fights 7,000 across again, 436 s against
+    58). Known faults of `_followed` on this reading, traced and not mended (`rebuild-step2.md`): a fight kept alive on an enemy who has gone
+    to another fight for under JOIN_S (Dz v Team 6:19 to 6:29); the players of a new fight of the second joining an old fight because one of
+    them carries its label (situation 6, 5:19: one fight 6,000 across to 5:26); two followed fights within casting range of each other for
+    12 s or more (62 episodes).
+
+    Mend A (c9041439): the hold of rule 3 in `_followed` (`holds`, `acts_at`) reads acts made, up to the second, never acts to come; 319 and 3
+    still, switch off unchanged. It does not free the five at Dz v Team 6:23 to 6:29 (Team's Warrior is out of their fight for eleven seconds,
+    one short of leaving, and the fight lives on him): seven seconds, a fact of the second, read from `fights_now` and not mended (R-1111). The
+    line from here (Fable Analysis 29's read 9): `_followed` is changed again only for a fault of 12 s or more that moves what a report tells.
+    Measured and not built: a fight of the second most of whose players are in no fight as a new fight (mend B: 317 pass, 5 fail; where the
+    free players are all of one team it leaves them in no fight, Dz v Team 6:18).
+    `tools/golden/review.py` reads `fights_now` for a row's `fight_checks` (his calls of a second: f1-3d0f-9 at 1:20, f1-15a2-16 at 6:28; both
+    hold); with the switch off they are not read and the score says so.
+
+    Mend D (rule 3 of `_followed`): a player whom the fights of the second have in another followed fight, and who stays in that one for JOIN_S,
+    has left his old fight from that second (R-488, a player is in one fight at a time; before, he left only by being out for JOIN_S). Dz v
+    Team: Team's Warrior at the stand from 6:22, the fight on Team's 7 Monk ends at his death, the five of Dz in no fight from 6:23 to 6:29, and
+    the numbers play reads Dz up 7 v 6 from kills from 6:30 (f1-15a2-16 passes). Development set, with the key as it will stand at the switch
+    (main's at 9a5baaab): 321 Classic pass, 1 fail (f1-d492-27; before 320 and 2), no passing row fails, `jobs.selfcheck` 0, switch off unchanged;
+    the episodes of two followed fights within casting range of each other for 12 s or more fall from 62 to 7. The line (Fable Analysis 29's
+    read 11): the following is mended where it changes a told play (whether it is told, which side is up, its reason, its start by more than
+    6 s). Measured and not built: a player out of his fight when the fights of the second hold a fight with most of its living players and he is
+    not in it (mend C: 314 pass, 8 fail, six passing rows lost, the same rows the following from the bare reach lost in step 2c); the reason of
+    a numbers difference read like for like on both teams' missing players (untells about a hundred numbers plays, and does not mend the row).
+
+    **The fights switch is on by default on `r6-rebuild`** (9 December 2026; `common.FIGHT_BUILD`, `GVG_FIGHT_BUILD=0` reads as main does). With
+    the key as it stands at the switch (main's at d339ec95, its `live_at` checks live and its `retires_at` checks retired): **322 Classic pass,
+    0 fail**, `jobs.selfcheck` 0, his two calls of a second hold on `fights_now`; switch off the plays file is main's byte for byte. On main the
+    switch stays off and the key's checks stay as filed until the round's merge. What the reading is now: the second by his rule (R-1110);
+    `_followed` on it with mend A (the hold reads acts made, never acts to come) and mend D (a player who has joined another followed fight and
+    stays there JOIN_S has left his old one). Measured and not built, each with its score at the time: acts to come left out of the reading by
+    acts (step 1: 311 pass, 11 fail); a following from R-350 and R-579 alone on the bare second (the five principles: 313 and 9); a fight of the
+    second most of whose players are in no fight as a new fight (mend B: 317 and 5); a player out when the fight goes on without him (mend C:
+    314 and 8 at the switch; kept as a patch, to come back as moments for him to call). Known and listed, not gating: a single player beyond
+    casting range of everybody in his fight for half a minute is still counted (hdm v One 11:02, Men v Crew 22:34, hold v RACK 13:52).
+- **Step 7a: the second main-team fight read too, R-519 asked of it (the main-team rebuild; R-351, R-519, R-488, R-483; `Moments._numbers` with
+  `common.MAIN_BUILD`, off; Fable Analysis 34's reads 1 and 2; hand-ins `rebuild-step7a.md`, `rebuild-step7b.md`). Nothing in it is ready (R-496)
+  until he has marked its sixteen situations.** His ruling: "a numbers advantage is read in every fight on the map, not only where the main groups
+  meet". `_numbers` reads one fight a reading: the told fight with players of both teams holding half or more of team 1's living main team, the
+  largest, and only failing that team 2's. Counted on the development set (read 1): the two main teams stand in the same fight for 82% of the
+  seconds, in two different fights for 4.7% (114 stretches of 12 s or longer, 40 games), and there the second was not read. With the switch,
+  `_numbers` keeps the other main team's fight beside the first, chosen by the same line, and runs `_numbers_in` whole on it, R-519's reading
+  included (round 6's build read it without and counted three players in two fights at once; withdrawn, above). A player stands in one fight of a
+  second, so the two answers never meet and are joined: who is given to which fight (`_side`), the log, the players who have not left (R-579), the
+  level stretches. A reading of the second fight is left out where half or more of its players are counted by the split's own silent reading at
+  that second (`_cands`, on the split or defending it): that fight is the split's and is told there (his mark at RJT v RACK 11:08, "you called this
+  fight and period a split already"; measured without this condition, hdm v Men 5:40 lost "collapse by Ritualist from the main fight" and three
+  split plays became one of ten minutes). Each stretch of the second fight is marked `second`. With the switch off the loop stops at the first main
+  team's fight and the reading is as before, byte for byte.
+  - *Measured on Step 6b's commit (078ea4fd), the switch on:* **322 Classic pass, 0 fail**, self-check 0; no play gone; **31 numbers plays new, 16
+    situations in 13 games** (`rebuild-step7a/sixteen.md`), the same sixteen as on 6a alone; 24 other plays change in the one key `moment` (each
+    now hangs on the new numbers moment beside it; what reads `moment` is owed before the switch goes on). Five of the sixteen have a smaller side
+    of three or more (Team v BcS 1:28, Book v One 10:08, Apes v cope 6:58, NwAy v Men 506102ee 4:32, Men v RACK 12:22); eleven are fights of one or
+    two a side, "the main fight" only because the name sits on one or two players there (2,788 of 84,672 seconds read with five or more of that
+    team alive): the name's to mend, no size limit is put on a fight to hide them (R-465). Book v Apes 22:24 is told from Book's side only: Apes is
+    held in its base then and a team held in gets no numbers play, as in the first fight at that second.
+  - *The two fights told apart on the play (`jobs.numbers_plays`, keys only, no word changed).* A numbers play of a second fight carries
+    `fight: "second"`; a numbers play whose seconds overlap, by more than one reading, a numbers stretch of the other fight carries `other_fight`:
+    that stretch's counts for the two teams at the play's first second, its place, its first and last second. In six of the sixteen situations
+    the same team is told up in one fight and down in the other over the same seconds; in four the two fights add up to level teams (Men v RACK
+    12:22 to 12:40, 4 v 3 and 3 v 4: a seven on seven at RACK's front door the told fights divide for eighteen seconds; Book v One 10:08; OG v cope
+    11:40; Apes v cope 6:58). Whether those seconds are two fights or one is the fights' question; Men v RACK 12:22 is kept for his marking, and the
+    count of such pairs is made before Step 8. Measured on 7a's plays: no play gone or new, 44 numbers plays changed, in `fight` (31) and `other_fight` (24) alone: the 22 plays of
+    the six situations, and the two of Dz v Team 7:16 (Dz up 7 v 1), beside which a second fight of one against two at the stand runs ten seconds
+    and is too short to be told. The one reader of a play's `moment` was `tools/golden/truths.py` (`_flag_answer`, flag plays only); it reads the
+    play's own record now (section 21), so nothing reads `moment`.
+  - *Two cautions for whoever reads `other_fight` (Fable Analysis 34's read 3, c).* (1) It can point at a stretch that is told as no play (Dz v
+    Team 7:16: ten seconds, R-585); its `from` and `to` say how long that stretch lasted, and no play need carry `fight: "second"` beside it.
+    (2) Its counts are those at this play's first second, not the other play's headline (Book v Apes 22:24: the first fight is told "5 v 2" and
+    stands in the second's `other_fight` as "6v2"). A count that adds the two fights must not add these keys: it adds the two stretches' own
+    counts second by second (`ns` of each).
+  - *Not mended here:* Men v hold 10:40 (his answer: three defend; the branch reads two, then one). Traced to three things (read 1, section c): the
+    twelve-second clause of R-519's reading is asked of the stretch since the question arose, not of the time the defender has been there; "one
+    enemy walking up alone draws nobody off the defence" (in `_numbers_in` and in `blocks`, both written for his replaced mark of five); and hold's
+    Mesmer, who trades with nobody and stands nearer the other door, whom no ruling places. Four candidate mends measured, none gives three. The
+    check on f1-572c-37 stays open.
+
 ### 13. When a split ends and what kills it
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
   the second, not from the record (R-439): a player who went home from it is of the rest when the main team comes to
@@ -496,6 +665,205 @@ index pointing here. Read the section for a reading before changing it, and keep
   hold 10:40, Classic); players who stay where their main team's push stood (Men v Apes 7:10 reads against it); a
   split ended when all the team but two stand in one group with it (340 rows moved on the development set for one
   fault, TFS v DMG 22:44, where the self-check still counts twelve).
+- **A split record ends early at the nobody-left test, and the mend is not built (the main-team rebuild, Step 5; measured on the development set, 82
+  games; R-1093, R-1094, R-560, R-511; hand-ins `rebuild-step0.md` 0e, `rebuild-step5a.md`, `rebuild-step5b.md`, Fable Analysis 31's reads 1 to 3).**
+  Step 5 closed with the hold of the name alone (section 11): `_over`, `attempts` and `split_plays` are as they were, and 5a is taken with Step 6.
+  - *What was found (count 0e, on the fights reading; again with the hold on).* A made record's telling never asks the name again: `split_plays`
+    follows its players past the record's end. The record itself ends "main team joined" 151 times in 54 games (153 with the hold), and at 105 of
+    them (79 with the hold: 60 with none of the split named, 19 with some) by one line of `_over`: when fewer than three of the living team are off
+    the enemy's ground, everybody over there is read as the push ("nobody left to be a main team"). So a split at the back door stops being a split
+    the second its main team steps up to the front door, against R-1093 ("4 at the backdoor and 3 at the front, that really is 2 different teams
+    until they properly merge"). R-1094's merge measured directly (a monk, `_healers`, of either group within CAST_R by `_reach` of a player of the
+    other, held JOIN_S as `held` in `_followed`) falls a middle of 23.5 s after the record's end, over 60 s after at 44 of the 126 that merge. OG v
+    cope: OG's three at cope's back door and its four at the front, one split by R-1093 for the whole match, is four records cut wherever OG's
+    Ranger is also over the line.
+  - *How a record is made is sound and was not changed.* hold v Men 4:50 to 5:22: Men's three left at hold's front door are on a split for 14 s,
+    under SPLIT_MIN_S, and no record is made; his numbers row there (f1-b870-14) stands on it. **It is a guard on every later change: no split
+    record of Men's three.** 42% of records are made by players off the name for under 12 s (17 of the 42 records at his Classic split rows): that is
+    how a real split begins (R-506, "from the second they leave"), not a fault, and no twelve-second clause is put on the making.
+  - *5a, measured, not built* (`rebuild-step5a/step5a_measured.patch`, against 27dfb63b, with `GVG_MAIN_BUILD`): at the nobody-left test, where a
+    named player is on the enemy's ground, a player there who is not named and whose running spell on the split is SPLIT_MIN_S or more (as
+    `attempts` joins a spell, read at the reading before; `_over` reads a team's readings in order) stays on the split until the two groups merge
+    (`_merged`: R-1094 as above; the un-named players on the enemy's ground and the named living players; once merged, so until the test has failed
+    JOIN_S running). It keeps a split a record holds and makes none. **321 pass, 1 fail** at the switch: f1-3d0f-20, HC v cope 4:28 to 5:44. HC's
+    Prot leaves the split at 5:08 and is named with his main team from 5:18 to 5:32; the name slips off him for six seconds at 5:34 and his spell,
+    joined across SPLIT_GAP_S whatever he did meanwhile, put him back on the split he had left (the step told at 5:16, a second at 5:28).
+  - *5a', measured, not built* (`rebuild-step5b/step5a_prime_measured.patch`): 5a with one clause, a player's running spell ends at any reading at
+    which he is named (R-511: "a player who goes from a split back to his main team has left it"). **322 pass, 0 fail**, `jobs.selfcheck` 0, the
+    switch off byte for byte, HC v cope's plays the hold's again key for key; history rows not holding 13 (the hold's twelve and s1-20, NwAy v hook
+    3:04). Figures, the hold alone / 5a / 5a': split records 507 / 471 / 477, none made and none lost; and for 5a / 5a': unchanged 396 / 409; ending later 72 (middle
+    34 s) / 64 (middle 25 s); inside the record before 36 / 30; games with a changed record 40 / 36; for all three again, records ending "main team joined" 153 / 94 /
+    102, of them by the nobody-left test with the split not all named 79 / 3 / 6, by the nobody-left test with the name on the split's players 25 /
+    41 / 43; the middle from the record's end to R-1094's merge 23.5 / 17.5 / 16.5 s. Plays against the hold alone, 5a': 6,351 the same, 491
+    changed, 159 gone and 148 new (split 113 and 115), of which 100 and 93 have a twin starting within 12 s. Named moments, 5a and 5a' alike: Crew v
+    hook fae27012, Crew's records 0:20 to 4:08 and 4:58 to 7:06 (his merge about 7:10; the hold 0:20 to 1:12, 2:42 to 4:08, 4:58 to 6:38); OG v cope
+    one record 0:16 to 24:16; Men v hold 9:18 to 10:54 (the hold 10:40; his 11:08); 옷옷옷옷 v RACK 9:28 to 10:52, routed; hold v RACK 7:00 to 12:18;
+    HC v Team 9:52 to 13:14, Apes v cope and ohno v Book unchanged; no record at hold v Men. A held split then ends at the merge or when the name
+    takes its players, whichever is first, and the second is the commoner.
+  - *Why it is not built though it passes (Fable Analysis 31's read 3, the gone and new plays of two games read against the replay).* The record 5a'
+    makes is the right one; what fails is everything in `split_plays` that asks something of a whole record, written when records were short.
+    OG v cope 2:24 to 3:30: OG's Hammer and 8 Monk leave the back door and stand, named, with their main team at the stand; the one long record
+    lists five players over 24 minutes, "the rest of his team" (the players the record never lists) are then three, the test "he stands with three
+    of the rest" no longer sees the Hammer with his main team, and the plays tell "two players (Ritualist, Hammer) against 6 defending" and **"cope
+    turns on it from 2:58 with 8: full collapse", which did not happen**. NwAy v hook 3:04 (history row s1-20, his mark: wrong; his words beside
+    the `chased` test, "the split is hook's, chased out"): the chase test asks of the whole record that it stayed in the field and took no NPC; the
+    record now runs to 4:28, not 3:46, and **NwAy's four chasing hook's split out are told as a split again**. Five pairs of pushes on cope's
+    flagger at OG v cope go untold because their player is listed on a record open at that second (`_split_on_carrier`). A scratch test of the
+    cause (a record keeps each member's own spells and a play counts a player only inside one): with the hold alone 7 of 3,192 split plays differ,
+    in one game; with 5a' the false collapse at OG v cope is gone. Evidence for Step 6, not a specification.
+  - *Where 5a goes.* Into Step 6 (the answer to a split by R-1093, in `split_plays`), behind a by-the-second reading of a record's members: a
+    record keeps each member's own spells and a play asks who is on it at this second (R-439); every test that asks something of a whole record
+    (the chase; the push on a flagger, `_push_not_split` and `_split_on_carrier`; every other use of a record's `members`, `where`, `npcs`, `t_in`
+    and `t1` in `jobs.py`) is asked of the stretch it is about; then 5a' as measured on top, with three named tests beside his rows: NwAy v hook
+    3:04 (no split of NwAy's), OG v cope 2:58 (no collapse; one play to 22:56) and the five flagger pushes. The rule kept (WRONG-TURNS): before a
+    change to a record is specified, every use of that record in the plays is read; 322 and 0 is the floor, and the gone and new plays are read
+    before anything is built.
+  - *Counted beside it, not mended (5b; `rebuild-step5a.md`, section 6).* The name leaves five or more whom the R-487 line named at the reading
+    before, while they still stand in one chain, 6 times in 82 games (a death among them 3, one player's last door turned 2, a step off the enemy's
+    ground 1; ohno v Book 16:16, Book's Mesmer walks past a front door inside ohno's base and the count of five "round the back" is four); "his
+    guide of the base: the larger part away" is taken back at the next reading 7 times of 38, each time by the front-lane line. Both wait on his
+    answer on Apes v cope from 6:28 (five out by the back, three held at home by four: the main team, or a split).
+- **A split record read by each member's own spells (the main-team rebuild, step 6a; R-439; with `common.MAIN_BUILD`, off; Fable Analysis 32's reads 1
+  and 2, Fable Analysis 33's read 1; hand-ins `rebuild-step6a.md`, `rebuild-step6b.md`, `rebuild-step6c.md`).** His sentence: "who is on a split is who
+  is there at that moment, not everyone the split ever had". With the switch, `_attempt` keeps on the record each member's own spells (`spans`), each
+  defender's and each went-home player's spells on the answer (`spells`), each went-home player's own first second at home (`went_back_at`) and when
+  each NPC it took died (`npc_at`); nothing in how a record is made changes, and with the switch off the record and every play are as before, byte for
+  byte. Read through `jobs._spans` (his spells; without them his first second to his last) and `jobs._on_rec` (inside one of them). What reads them:
+  `split_plays`' `raw` (he is on it inside one of his spells, widened by SPLIT_GAP_S, and past his last one for as long as the following keeps him);
+  `_K.died_main` (a death on a split, or defending one, is inside a spell); the second runner of a double run in `_flag_rows`; the split's stored
+  `lord_damage`, and `own_split` on the bare spells (unchanged on every play of the development set; asked through the widened helper it turned 393
+  plays from no to yes); and the stored facts `flagstate._splits`, `statemoments` (`cover`), `situation` (each spell an interval, an earlier spell's end
+  filed "left"), `decisions` (`theirs`), `facts` (the stretches a split is out), `facts3` (members counted inside a spell) and `tested`
+  (`split_in_base`). Development set at the switch, with the hold: **322 Classic pass, 0 fail**, self-check 0; against the hold's plays 4 gone and 4 new
+  by `compare.py` (5 and 4 plays), 66 changed, in two games: push v True 11:46 (True's Hammer, off that split since 11:36 and at his own front door, no
+  longer "joins True's split"; the fight he is in is told as push down 1 v 5) and hold v Dz 15:22 to 15:44 (a 22 s play of three against four on the
+  half-way line goes, hold's 8 Monk between two spells; not called either way).
+  - *Measured in the first 6a and withdrawn, not to be built again as worded there* (`rebuild-step6a.md`: 320 pass, 2 fail, self-check 1, 320 plays
+    gone and 275 new). "The rest of his team by the second" dropped what the code's own comment states, that a player still to come to a split is
+    coming with it (HC v cope 2:08, f1-3d0f-15; alone it moved 275 and 259 lines). The chase read by its own stretch from R-1092's words, without today's
+    two conditions (in the field, no NPC taken), read Men's AoB Derv at hold's front door, killing three NPCs while the split he had answered was still
+    at his own back door, as chasing for two and a half minutes (Men v hold 4:08, f1-572c-20; 62 chases in 82 games, 36 of them no chase by today's
+    test). The rule kept: a list of changes is measured one item at a time before it is one build, and an item no named test needs is left out.
+  - *Uses of a whole record still as they were, known and listed:* the NPCs and footmen a split is credited with (a member near, over his whole window);
+    `moments.undefended`; the leave before a base res; the moment "split grows" (a member's first spell only); `situation`'s interval of a defender
+    (the whole record); `was_defending` and `_push_not_split`; and, until step 6b below, `chased`, the went-home clause of a full collapse and `_split_on_carrier`.
+- **Step 6b: a held split ends at the merge, with the chase, the push on a flagger and the went-home clause out (the main-team rebuild; with
+  `common.MAIN_BUILD`, off). LAID IN, NOT YET ACCEPTED: the gone and new plays are not read against the replay (Fable Analysis 33's read 2, section d).**
+  Fable Analysis 31's reads 1 to 3, Fable Analysis 33's reads 1 and 2; hand-ins `rebuild-step5b.md`, `rebuild-step6b.md`, `rebuild-step6c.md`,
+  `rebuild-step6d.md`. Four things, one commit, all behind the one switch; with it off every play and record is as before, byte for byte.
+  - *5a' (`Moments._over`, `_merged`; R-1093, R-1094, R-511, R-560).* Where a named player is on the enemy's ground, a player there who is not named and
+    has been on the split SPLIT_MIN_S or more in his running spell (readings joined across SPLIT_GAP_S, as `attempts` joins them, not across his death)
+    stays on it until the two groups properly merge: a monk of either within casting range (`_reach`, CAST_R) of a player of the other, held JOIN_S and
+    dated from when it began, breaks shorter than JOIN_S not counted (R-579, as `held` in `_followed`). His running spell ends at any reading at which he
+    is named (R-511: "a player who goes from a split back to his main team has left it"; the clause 5a lacked, HC v cope f1-3d0f-20). So a held split
+    ends at the merge or when the name takes its players, whichever is first. It keeps a split; it makes none (the guard: no split record of Men's three
+    at hold v Men 4:46 to 5:36). `_over` is read in order of time for it. Records 507 to 477 on the development set, none made, none lost; OG v cope's
+    split at cope's back door is one record 0:16 to 24:16 where it was four.
+  - *The chase (`split_plays`, `chase_to`; R-1092's second sentence).* Today's test of a chase (the whole record stood in the field and took no NPC; half
+    its players of the enemy split's answer) stays and decides first. Where a record in the field fails it only because it took an NPC, its players
+    were the answer (or gone home for) an enemy split out when they crossed, and no NPC was taken before that split's players were all dead, all named,
+    or merged with their team (R-1094, as above), nobody is on the split until that second, and the record is read from there as any other: "if it then
+    stays on their ground and hits their NPCs or their base, it is a split from that second". Named test: NwAy v hook 3:04 (history row s1-20), no split
+    of NwAy's from 3:04 to 3:54, a split from 4:00. It also moves hold v Dz 1:28 to 3:48 (Dz's Dervish answering hold's lone Ritualist in the field: a
+    split only from 3:58, when the Ritualist is dead and he goes on to hold's footmen); kept for his marking.
+  - *The push on a flagger (`_split_on_carrier`; R-430, R-439).* A push is a split's part-run only if, besides today's test (a record of that team open
+    at that second lists the pushers), one of the pushers is on that record at that second (`_on_rec`). Brings back the six pushes 5a' hid (OG v cope
+    2:44, 3:34, 4:30, 8:48, 10:00; NwAy v Men d6ef0b00 21:10) and tells ten that were hidden before any of this, each a lone player at the flag stand
+    1,700 to 12,600 from the split he is listed on (`rebuild-step6c/pushes_6c.md`).
+  - *The went-home clause is out (`split_plays`, `went_home`, read by `kind_of` and `full`).* "Five or more went home for it" told a full collapse by
+    itself. Set against where the players stand (read 2), of the 17 plays it alone told, in 13 the defending team did not go home for the split (pushed
+    home by the split's main team, or never home), in 2 it did, 2 not called; under 5a' it told one nobody made (Crew v hdm 6:36). With the switch it
+    reads false: a full collapse is told by the turn (R-508) and by the numbers. **It is out on his pending answer on hold v RACK 7:00 to 7:46
+    (f1-d492-19, marked Classic, correct, as "2 v 0, full collapse"): (a) confirms it, (b) brings the clause back as a named test.** The record keeps
+    `went_back`, `went_back_ids`, `went_back_t` and `went_back_at` as they are; the stored facts and the moment's own call (`moments.py`, "full collapse"
+    where five went back) are not touched. **BcS v hook 25a90723 6:34 is not a failing test of the turn** (corrected, Fable Analysis 35's read 3, e; this entry first said "the
+    turn does not tell it"): hook's eight walk home from the stand for BcS's four at hook's back door and do not reach them, and the turn (R-508) is
+    told there from 6:24 to 7:16 with the clause in and out alike, "BcS's split by the back door: one player (Air Ele); hook turns on it from 6:20
+    with 8, and does not reach it", answer "met by a full collapse". What the clause's leaving changed is one line beside it, 6:34 to 6:50, "4 players
+    against 0 defending": "met by a full collapse" before, "undefended" now. It stands beside the turn's play because a stretch with nobody defending
+    is not taken into a turn. Two small faults are left, neither the turn's: the turn's play names one player where four are there from 6:40, and
+    sixteen seconds are told twice. Nothing is built for it.
+  - *What takes "whole team" from the clause, and what each does without it.* (1) `kind_of`, the kind of each phase, which cuts the told stretches: a
+    phase the clause called "whole team" is "defended" now (or "nobody" with no defender) and joins a neighbouring defended stretch (BcS v hook 11:40:
+    the stretch "3 v 2 defended" runs to 13:12, not 12:42; the play ends 13:16; its middle second moves, and there R-487's test of two even groups reads
+    "BcS's push team at the front door (its defence team at home)" where it read "BcS's split"). (2) `absorb`: a turn takes into itself the "whole team"
+    phases from JOIN_S before it is told; a phase that is "defended" now is told as its own short play before the turn (BcS v hook 0:52 to 1:14, QenK v
+    Fun 0:24 to 0:50). (3) `full`, per told stretch: the attacker's answer "met by a full collapse" and the words "the whole team turns on it", the
+    defender's call "full collapse", both jobs and their tests; it also bars "collapse" (`not full`). (4) Downstream of those, unchanged in code: the
+    stored `split.stretches` kinds (`split_holds`, R-696, opens on "defended", "collapse" or "whole team" alike; `cases.py`), and the answers
+    "collapsed on" and "met by a full collapse" read by `execution.py` (the escape, the collapse).
+  - *Measured* (development set, key at main 19956c91 turned for the switch): **322 Classic pass, 0 fail**, self-check 0, 12 history rows not holding
+    (the hold's twelve; s1-20 holds); switch off byte for byte. The clause out against 6b with it in: no play gone, 8 new (4 by `compare.py`'s key: the
+    two short plays above with their other sides, and Men's main-team side of NwAy v Men 506102ee 16:14), 37 changed, in six games; nine plays lose
+    "the whole team turns on it" (BcS v hook 6:34 and 9:58, Crew v hdm 6:36, NwAy v Men 506102ee 16:14 and 16:46, RACK v chic 8:22, push v True 1:20,
+    3:32 and 10:06). All of step 6b against the hold with 6a: 6,331 plays the same, 530 changed, 124 gone and 133 new by key
+    (`rebuild-step6d/gone_new_6b_hold.md`). His marked-correct Classic split rows beside the plays: 64 of 70 the same, 3 differ as before, and
+    f1-d492-19 reads 2 v 0 with no collapse.
+  - *Owed before it is accepted:* the gone and new plays against the hold read against positions (the ten longest of each, every play of OG v cope and
+    NwAy v hook, the games nobody has read); NwAy v Men d6ef0b00 22:16 and hold v BcS 14:12; hold v Dz 15:22 (6a). Uses of a whole record still as they
+    were: the NPCs and footmen credited to a split (`npc_ev`), `moments.undefended`, the leave before a base res, "split grows", `situation`'s defender
+    interval, `was_defending`, `_push_not_split`.
+- **Step 6e (`g2`): who is on a split is read against the rest of his team at that second (the main-team rebuild; R-439; `jobs.split_plays` with
+  `common.MAIN_BUILD`, off; r6-rebuild 5fa66e27). ACCEPTED by Fable Analysis 37's read 1, from its moved plays in the 17 games not read before,
+  against positions; its tests carried, none mended.** Fable Analysis 35's reads 1 and 2, Fable Analysis 36's read 3, Fable Analysis 37's read 1; hand-ins `rebuild-step6e.md`, `rebuild-step6f.md`. With the switch off every play and record is as before, byte for byte.
+  - *What it is.* Under 5a' one record runs on where the hold had two, and a member of it can be between two of his own spells, standing with his main
+    team. "The rest of his team" was read as those the record never lists (and, in the following past a record's end, those who have left it), so in a
+    long record with most of the team as members no three of the rest could be found, and a member back with his main team was counted on the split with
+    the enemy's main team as its defenders. Three edits, for who is on the split only: (1) in the loop that follows each player past his own end in the
+    record, `rest` also holds a member who at that second is not past his last spell and is outside every spell of his (`inspan`, the spells widened by
+    SPLIT_GAP_S: one still to come to it within that is coming with it, as before); (2) `mates_at(u, a)`, the team but for him and for those on the
+    record at that second; (3) `raw`'s "not while he stands with three of the rest" (`M.with_rest`) asks `mates_at`. Not in it (read 1's `g1`, dropped
+    on its measure): the same reading in `at_main` (an enemy at the main fight) and in `blocks` (a defender standing in the way).
+  - *Named tests.* 옷옷옷옷 v Team c8e26dc9: no "three players against 6 defending" at 16:52 (the play before it runs 16:40 to 17:02, three against
+    four); "two players (Air Ele, Fire Ele) against 2 defending (Ranger, 8 Monk)" from 17:00; the turn told at 18:04 is on "one player (Air Ele)" and
+    ends 18:36 (it read "5 players" to 18:58); "one player (Air Ele) against 1 defending (8 Monk)" from 18:14, the Dervish's join at 18:48. HC v cope
+    f1-3d0f-15 holds (the row that stopped the first 6a's "rest of his team by the second"). OG v cope 2:58 reads as before (one play 0:32 to 22:56).
+  - *Men v hold 10:40 is not a test of it.* With g2 it reads four defending (Water Ele, Mesmer, Prot, 7 Monk) where it read two, then one, through
+    R-519's twelve-second fold, tipped by one reading at the merge: g2 ends the split's silent reading one reading earlier (11:00 for Men's Mesmer and
+    7 Monk, not 11:02), so the stretch R-519 is asked over loses its last reading and the fold between two runs each under twelve seconds goes the
+    other way (Fable Analysis 36's read 3, a). It is a named test of the name's step, below.
+  - *Not counted for or against it:* g2's moved plays at seconds where the main team's name is on one or two players (the games listed in
+    `fa36-read-1/small_list.txt`; push v True 11:14 to 12:12 among them). They will move again with the name's step.
+  - *Its moved plays in the 17 games read against positions* (Fable Analysis 37's read 1, section 2). Gains: Men v hold febccb6c 5:36 ("then 7 v 6
+    from 5:54", was 6 v 3); ohno v Book 9eb315c2 20:44 (a false split and a four-second collapse gone, "Air Ele joins the defence at 20:52: 4 v 4", the
+    join 4 s early); Crew v cope cd870ad3 17:16's numbers play; the first eight seconds of hold v RACK d492aa6c 9:34; the numbers play at BcS v hook
+    9d84b1e6 20:40 (below). Small faults, 10 to 20 s: Crew v cope cd870ad3 17:22 to 17:42, a split of cope's three, the ones named its main team
+    (20 s); hold v RACK d492aa6c 9:34 to 10:08, the three's play runs 14 s into a six on eight at RACK's back door and the next counts four where
+    eight stand (his three rows there hold); xxx v Men b31ffe18 0:56, xxx's Monk 4 lost (10 s); Team v hook 90810e04 25:58 to 26:10, "Team up 4 v 2
+    from a runner away" on a team that has just resed whole (12 s). No matter either way: hold v BcS 480337e8 13:26, QenK v Fun 7ff01864 9:40, HC v
+    cope 3d0f3fc5 5:40. Held back: Men v hold 572c2f95 10:40 to 12:05 (the names on two or three players; the `_numbers` item's named test). Not
+    g2's, the same with and without it: hold v BcS 480337e8 13:44 to 14:14 told "two players against 1 defending" while all eight of hold stand at
+    BcS's front door, and BcS v hook 9d84b1e6's split play "5 players against 4 defending" running to 21:14, twenty seconds after those players are
+    back at the stand.
+  - *Measured* (development set, key at main 5b982f66 turned for the switch): **322 Classic pass, 0 fail**, self-check 0, the score report line for
+    line the one before it; switch off byte for byte. Against the plays before it, names put in one order: 46 plays gone, 51 new, 234 changed, in 19
+    games (20 more differ only in the order names are listed; `compare.py`'s own key: 38 gone, 41 new, 254 changed); 옷옷옷옷 v Team and push v True
+    carry over half. His marked-correct Classic split rows beside the plays: 64 of 70 the same, as before; three rows of hold v RACK keep size and
+    defenders and move 2 to 10 s (f1-d492-23, 24, 27).
+  - *The name's step's named tests at Men v hold 572c2f95, 10:40 to 11:04, as they stand on this base* (Fable Analysis 36's read 3, d): the split's
+    size (his line: five, with Men's AoB Derv; it reads four); the defenders (his answer: three, Water Ele, Prot, 7 Monk; it reads four; the open check
+    on f1-572c-37 stays open); **no numbers play "2 v 1 at hold's back door" at 10:48** (with g2 one is told: "Men up on numbers in the main fight
+    (2 v 1, hold's back door; then 8 v 5 from 11:08 ...), from kills", Men's Ranger and AoB Derv against hold's Earth Ele, nobody dead: the name on
+    the lone Ranger showing through); the split's end at 11:08 kept (R-560, his confirmed end).
+  - *Step 6b's cuts are accepted with g2 laid on them (Fable Analysis 35's read 3), and g2 with them (Fable Analysis 37's read 1). Carried as named
+    tests, not mended: Fable Analysis 35's list, less the one withdrawn, and Fable Analysis 37's for g2.* **BcS v hook 25a90723 4:32** reads four
+    against five (BcS's four in hook's pit with five of hook from 4:32 to 4:40; with g2 it reads 4 v 4 and the play "four collapse from the main
+    fight" is gone: a loss of about ten seconds). **Crew v cope cd870ad3 17:22**: no split of cope's three. **Team v hook 90810e04 25:58**: no numbers
+    play on a team just resed. **hold v RACK d492aa6c 9:42 to 9:58**: six of hold on eight of RACK at RACK's back door. **xxx v Men b31ffe18 0:56**:
+    xxx's Monk 4 on the split. **The stale split plays** at hold v BcS 480337e8 13:44 and BcS v hook 9d84b1e6 20:56 (not g2's).
+    **Closed: the numbers play at BcS v hook 9d84b1e6 20:40 is right** (Fable Analysis 37's read 1; with g2, "BcS down 3 v 4, the greater stand
+    area; then 7 v 8 from 20:56", 20:40 to 21:08): nobody is dead on either side, three of BcS stand on four of hook at the stand to 20:48 and seven
+    on eight there from 20:52, BcS's Mesmer away. The finding against it ("three of BcS dead throughout", Fable Analysis 35's read 3) was read from
+    positions printed for the other game of the same name, BcS v hook 25a90723, not from 9d84b1e6, where the play is; builder 5's trace by the
+    engine's record of who is alive (all sixteen alive 20:40 to 21:06) was right. The named test "no numbers play counts more of BcS than are alive"
+    is withdrawn. What g2 changes there: before it the stretch is 3 v 4 from 20:40 to 20:52, twelve seconds, left untold as a brief difference
+    (R-585); with it the reading counts 7 v 8 from 20:56 and the stretch runs 26 s and is told.
+    **The door**: Team v BcS 2c764dac 6:38 and 옷옷옷옷 v Team c8e26dc9 20:34 read "back door" (a play keeps the door its record came in by, and
+    under 5a' one record runs on; they read "front door" with the split at the back door and in the pit). **NwAy v hook 4:50** to 5:10: NwAy's Dervish
+    is answering hook's split, not on one of his own. **NwAy v Men d6ef0b00 2:26** to 2:50: Men's Hammer is defending NwAy's split, not on one. **The
+    lost collapse at xxx v ohno 29aad8d4 24:28** to 24:44: ohno's Prot, back with his main team since 22:24, comes as the fifth defender for 12 s; the
+    hold told "Prot collapse from the main fight" (R-429) and 6b does not, "who came" being read against the defenders of the stretch before, which
+    now runs from 18:08 and lists him.
 
 ### 14. When a split starts
 - When a split starts (R-562, `split_plays` on the branch): when its players are committed, and the enemy can know they
@@ -620,6 +988,23 @@ index pointing here. Read the section for a reading before changing it, and keep
   there; it is a reason to look, never proof. The truths are tests only and feed nothing in the engine. Only his
   truths and those he has approved can fail a run; Claude's proposals are reported apart. Compare calls on the fixed
   90 and 180 s record (`after` on a moment), never on a play's own end: a stay row ends at their cap, a run row at ours.
+- **T7 reads the flag play's own fixed record, its start and its change from one reading of the lead, the opening's flag plays left out**
+  (r6-rebuild 92f9c7b8, `tools/golden/truths.py` only; Fable Analysis 34's read 3, Fable Analysis 36's reads 1 and 2; hand-ins `rebuild-step7c.md`,
+  `t7-fix.md`). `_flag_answer` once read each flag play's figures through `moment`, the moment of its team nearest the play's start, of any kind: a
+  numbers or split moment added beside a flag play moved the truth's row (found when Step 7a's new numbers moment took BcS v hook 9d84b1e6 6:34).
+  It reads the play's own record, counted from the play's `clock.anchor` (their runner's set-off, or our cap where the decision is ours from it):
+  the start is `state.flag_lead` and the change `after["90"]["lead"][1] - state.flag_lead`, both from the state's reading of the lead, which holds
+  the cap of its own second (his check on Men v RACK 0:51). `after.90.lead_change` is not read: it counts from before that cap, so in 103 plays
+  (86 of them ours from our own cap, `from_cap`) it counted our own cap, made before the decision, as a gain of it. The opening's flag plays are
+  left out (`p.get("opening")`: R-500 and R-541, the flag plays before the first cap, the same 43 `cases.py` leaves out by the same key; 36 told
+  from 0:00 to 0:07, seven later, up to 6:37, where nobody had capped). A play without `after.90.lead` stops the run (R-460); a blank start or a
+  blank `lead[1]` is not read. On the development set, switch off and on alike: 503 plays read before, 460 after (43 opening plays leave, none
+  enter; no start moves). T7 HOLDS: +0.46 (90% range 0.32 to 0.58), a single run in answer -0.04 (232 plays in 55 matches) against a stay -0.50
+  (228 in 66); +0.36 before (one reading alone +0.46, the opening out alone +0.39). The thin cell is "a stay, behind", 19 rows. **Known, not
+  mended, outside T7:** a play's `state` reads the lead with the cap of its own second and `consequence` without it, so where the anchor is a cap's
+  second the cap is in the start and again in the 90 s change: 165 of 245 flag plays ours from our own cap, every other kind 0 to 5%. In the "Our
+  flag just in" scenarios every arm carries it but the double run's, which is anchored before our cap (Fable Analysis 36's read 2, b: a fault of
+  the flag family's clock, for a round's list; reading `consequence`'s first lead as `_state` does would be the wrong mend).
 
 ### 22. The similar cases and the flag family (cards, ladder, advice test)
 - The similar cases (R-538), on the branch: `cases.py test <plays file from moments.py all>` at a checkpoint (about two

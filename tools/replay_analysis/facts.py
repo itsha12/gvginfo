@@ -998,7 +998,11 @@ def _bk_beh(M, attempts, tm):
         hs = [h for h in (hp(a, t)[0] for a in st.players[en] if st.alive(a, t)) if h is not None]
         if len(hs) >= 6: low3.append(1 if sum(1 for h in hs if h < 75) >= 3 else 0)
     spl = [r for r in M.attempts() if r.get("kind") == "split" and int(r.get("tm")) == tm]
-    iv = sorted((float(r["t0"]), min(float(r["t1"]), over)) for r in spl if (r.get("size") or 0) >= 2 and r.get("t1") is not None)
+    def _ivs(r):                                             # the stretches a record has a player on it (his own spells where the record keeps them, step 6a; the first from its leaving)
+        zs = sorted(tuple(z) for q in r["members"] for z in (q.get("spans") or ())) if all(q.get("spans") for q in r["members"]) else []
+        if not zs: return [(float(r["t0"]), min(float(r["t1"]), over))]
+        return [(float(r["t0"]) if i_ == 0 else float(s_), min(float(e_), over)) for i_, (s_, e_) in enumerate(zs) if (float(r["t0"]) if i_ == 0 else s_) <= over]
+    iv = sorted(z for r in spl if (r.get("size") or 0) >= 2 and r.get("t1") is not None for z in _ivs(r))
     out_s, cur = 0.0, None
     for a, b in iv:
         if cur and a <= cur[1]: cur[1] = max(cur[1], b)

@@ -91,14 +91,24 @@ def _pinned(D):
 def _flag_answer(D):
     """Their single run, answered by a single run or a stay: the change in flag lead at the fixed 90 s record (never at the
     play's own end: a stay row ends when their flag is in, a run row when ours is), within the same start: behind, level
-    or ahead on flags. The three starts are three strata; the difference is their plain mean."""
-    R = {r["id"]: r for r in D["records"]}
+    or ahead on flags. The three starts are three strata; the difference is their plain mean. The record is the flag play's
+    own (`state`, `after`, both counted from its `clock.anchor`), never the moment the play hangs on: `moment` is the nearest
+    moment of its team of any kind, and 83 of the 513 plays this takes hung on a split or numbers moment with another figure
+    (Fable Analysis 34's read 3). The start and the change are one reading of the lead: the change is `after.90.lead[1]` less
+    `state.flag_lead`, because the state holds the cap of the anchor's own second and `after.90.lead[0]` does not, so
+    `lead_change` counts a cap at the anchor (ours, where the decision is ours from our own cap) as a gain of the decision
+    (Fable Analysis 36's read 1, a: 103 of 503 plays). The opening's flag play is left out, as in T12: it is told from 0:00,
+    nobody holds the stand, and its start is no start. A play without the keys stops the run (R-460); a figure the record
+    leaves blank is not read."""
     for p in D["plays"]:
-        if p["play"] != "flag" or p.get("soh") or p.get("their") != "single run" or p.get("ours") not in ("single run", "stay"): continue
-        r = R.get(p.get("moment"))
-        if not r or r["state"].get("flag_lead") is None or not r["after"].get("90") or r["after"]["90"].get("lead_change") is None: continue
-        L = r["state"]["flag_lead"]; band = "behind" if L < -0.35 else "ahead" if L >= 0.35 else "level"
-        yield ("a single run in answer" if p["ours"] == "single run" else "a stay"), p["rid"], r["after"]["90"]["lead_change"], 1, band
+        if p["play"] != "flag" or p.get("soh") or p.get("opening") or p.get("their") != "single run" or p.get("ours") not in ("single run", "stay"): continue
+        if "flag_lead" not in p.get("state", ()) or "90" not in p.get("after", ()) or "lead" not in (p["after"]["90"] or {}):
+            raise SystemExit(f"truths: T7: the flag play {p.get('id')} carries no fixed 90 s record of its own (state.flag_lead, after.90.lead): R-460")
+        L, a = p["state"]["flag_lead"], p["after"]["90"]["lead"]
+        if L is None or a is None or a[1] is None: continue
+        c = a[1] - L
+        band = "behind" if L < -0.35 else "ahead" if L >= 0.35 else "level"
+        yield ("a single run in answer" if p["ours"] == "single run" else "a stay"), p["rid"], c, 1, band
 
 
 def _runner_by_30(D):

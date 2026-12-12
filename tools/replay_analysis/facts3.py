@@ -308,6 +308,9 @@ def split_answer(M, C=None):
         if x["kind"] != "split" or x.get("solo") == "other" or x.get("left_behind"): continue
         ts, our = x["tm"], 3 - x["tm"]
         mem = list(x["ids"])
+        _zs = {a: q.get("spans") for a, q in zip(x["ids"], x["members"])}      # his own spells where the record keeps them (step 6a): a member counts inside one, with the 10 s either side the record's window has
+        _g0 = X["ground"]
+        ground = lambda a, t, tm_, *r_: _g0(a, t, tm_, *r_) and (tm_ != our or a not in _zs or not _zs[a] or any(s_ - 10 <= t <= e_ + 10 for s_, e_ in _zs[a]))
         t_arr = None
         for t in range(max(int(x["t_in"]) - 10, 0), min(int(x["t1"]) + 10, T) + 1):
             if sum(1 for a in mem if ground(a, t, our)) >= 2: t_arr = t; break

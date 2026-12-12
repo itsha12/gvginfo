@@ -27,6 +27,14 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
   unpinned Xeon 6975P-C). Kept: the next trial judges it, group c pinned on two machines against 48212458658's files (ENGINE_NOTES 9).
 - Denning's tables from the trial's record written outside the repository (round6-tables.md); the 7 on 8 rates (item 3b) are not built.
 
+## 2026-12-08 (branch r6-rebuild: the fights of a second by his rule, R-1110; the main-team rebuild, step 2)
+- `Moments._acts_raw` reads a second by who can cast on whom, linked player to player (CAST_R by `_reach`); no act joins anybody. The cores of
+  acts, the aggro bubble, the heal, step 4b's monk reach and `GVG_FIGHT_ONE_TEAM` are out. `_followed` unchanged. Behind `GVG_FIGHT_BUILD`.
+- New stored fact `fights_now` (with the switch; no play reads it): the fights of each second with nothing laid on them.
+- Development set: switch off the same as 83c34bf5 byte for byte; switch on 319 Classic pass, 3 fail (was 314 and 8), `jobs.selfcheck` 0.
+- Measured and not built: step 1 (acts to come left out), step 2c (a following from R-350 and R-579 alone), a hit at range as a link.
+  ENGINE_NOTES 12.
+
 ## 2026-12-08 (export-fix merged into main: the exporter's price, the store's leftovers; trial 48166805524)
 - export.py prices by the win model's series by default (R-981); `--prices stand-in` now calls `cases.use_stand_in()`. export-reports.yml takes
   the batch's series from the branch winmodel-series (the families artifact names it in series.txt); input `prices` for the stand-in.

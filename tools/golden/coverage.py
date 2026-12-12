@@ -50,7 +50,8 @@ NOT_EXEC = {"deaths", "plays", "execution", "runs", "duty", "even", "casting", "
             "stand_losses", "base_res_in_their_base", "build_kind",                                         # round 2's facts (energy.pool_record, facts.add; ENGINE_NOTES 47)
             "facts3",                                                                                        # round 3's facts (facts3.add; ENGINE_NOTES 48)
             "state", "job_stretch", "state_moments", "flag_holds", "flag_chain",                              # round 4's state, job stretches, state moments and flag chains (moments.round4, ENGINE_NOTES 49): stored, read by no play (R-496)
-            "kill_terms", "decisions"}                                                                      # round 5's stored records (killrate.py, decisions.py; ENGINE_NOTES 50, 51): read by the decisions count, not execution entries
+            "kill_terms", "decisions",                                                                      # round 5's stored records (killrate.py, decisions.py; ENGINE_NOTES 50, 51): read by the decisions count, not execution entries
+            "group_names", "fights_now", "main_team_moves"}                                                 # the rebuild's stored facts, no play reads them (moments.py: group_names and fights_now with GVG_FIGHT_BUILD, round 6 item 2 and the main-team rebuild step 2; main_team_moves with GVG_MAIN_BUILD, step 4): not execution entries
 TIME_KEYS = ("t", "t0", "s", "at")
 LINK = "https://gvg.report/report/{}#map"
 ITEM_S = 30                                           # the longest "not explained" item: a stretch inside no window is cut into pieces this long
