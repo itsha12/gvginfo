@@ -748,34 +748,9 @@ def split_plays(M, K):
         chased = next((y for y in A if y["tm"] == foe and y["t_in"] <= x["t_in"] <= y["t1"] + 4 and x["where"] == "field" and not x["npcs"]
                        and len(set(x["ids"]) & (set(y["answer"]["ids"]) | set(y["answer"].get("went_back_ids") or []))) * 2 >= len(x["ids"])), None)
         if chased is not None: continue
-        chase_to = None
-        if _by_second() and x["where"] == "field" and x["npcs"]:
-            y = next((y for y in A if y["tm"] == foe and y["t_in"] <= x["t_in"] <= y["t1"] + 4
-                      and len(set(x["ids"]) & (set(y["answer"]["ids"]) | set(y["answer"].get("went_back_ids") or []))) * 2 >= len(x["ids"])), None)
-            if y is not None:
-                from common import CAST_R
-                H_, them = M._healers(), [a for a in y["ids"] if _on_rec(y, a, x["t_in"])] or list(y["ids"])
-                u0 = int(x["t_in"]) - int(x["t_in"]) % S_
-                Rr = list(range(max(u0 - 2 * JOIN_S, 0) // S_ * S_, T + 1, S_))
-                up = lambda c, u: bool(M.AL[c][u] and M.P[c][u])
-                vals = [any((c in H_ or b in H_) and up(c, u) and up(b, u) and M._reach(M.P[c][u], M.P[b][u]) < CAST_R for c in them for b in st.players[foe] if b not in them) for u in Rr]
-                def held_(i):
-                    last = Rr[i]
-                    for j_ in range(i + 1, len(Rr)):
-                        if vals[j_]: last = Rr[j_]
-                        elif Rr[j_] - last >= JOIN_S: return False
-                        if last - Rr[i] >= JOIN_S: return True
-                    return True
-                state, merged_at = False, None
-                for i, u in enumerate(Rr):
-                    if vals[i] and not state: state = held_(i)
-                    elif not vals[i] and state and not any(vals[i:i + JOIN_S // S_ + 1]): state = False
-                    if state and u >= u0: merged_at = u; break
-                first = lambda f_: next((u for u in Rr if u >= u0 and f_(u)), None)
-                cand = {"merged": merged_at, "named": first(lambda u: any(up(c, u) for c in them) and all(c in M.main_team(foe, u) for c in them if up(c, u))),
-                        "dead": first(lambda u: not any(up(c, u) for c in them))}
-                end_ = min([v for v in cand.values() if v is not None], default=T - T % S_)
-                if all(td > end_ for td in x.get("npc_at") or [0]): chase_to = end_
+        # round 7, step 6b (the chase: a group which went out to answer a split and follows it home stays the answer until the group it chases is dead or
+        # back with its team) is taken out (round 8, Fable Analysis 40, read 1, section 3): it told hold's Ritualist defending his base alone at hold v Dz 1:28
+        # to 3:48 as a chase, against his card 1. The older chase line above still reads his example of R-1092 (Crew v hook 3:00 to 5:08)
         # follow its players for as long as they stay on the enemy's ground, past the record's own end (the label can change under them: a split that becomes the only players left, or is renamed a push)
         # ... but not once its main team has come to it: then it is a main team push, and the split is over (his marks on Men v Apes: "not a split" from 3:10 to 7:00 and from 8:28 to 11:16, where the record itself had ended "main team joined")
         # three or more of the rest of his team are with him; or two of them are, and with them he stands in a group of five or more of his team: the larger part of
@@ -842,7 +817,7 @@ def split_plays(M, K):
             wait = (g0, passed, there_)
         waiting = lambda u: wait is not None and wait[0] <= u < wait[1] and len([a for a in wait[2](u) if a in dturn]) * 2 >= max(len(wait[2](u)), 1)
         mates_at = lambda u, a=None: [p for p in team_ if p != a and not (p in frm and u <= ext[p] and inspan(p, u))] if _by_second() else mates
-        raw = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and (chase_to is None or u > chase_to) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates_at(u, a), u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
+        raw = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates_at(u, a), u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
         def stays(flags, extra=(), to_end=False):         # a player counts once he has been there JOIN_S (R-350: less is support, or passing by), one missed reading allowed; a death in it counts at once; and, for a defender, being there when the game ends (R-459, Book v One 19:28)
             keep, i = [False] * len(flags), 0
             while i < len(flags):

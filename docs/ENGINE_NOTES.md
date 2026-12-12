@@ -778,6 +778,12 @@ index pointing here. Read the section for a reading before changing it, and keep
     stays on their ground and hits their NPCs or their base, it is a split from that second". Named test: NwAy v hook 3:04 (history row s1-20), no split
     of NwAy's from 3:04 to 3:54, a split from 4:00. It also moves hold v Dz 1:28 to 3:48 (Dz's Dervish answering hold's lone Ritualist in the field: a
     split only from 3:58, when the Ritualist is dead and he goes on to hold's footmen); kept for his marking.
+    **Taken out in round 8** (branch `r8-push-place`; Fable Analysis 40's read 1, section 3): on card 1 he chose hold v Dz 1:28 as Dz's split of one
+    with hold's Ritualist defending (p5-1, met with it out). The older chase line above stays. Against the run before, the 82 games move exactly
+    as r8-traces' `b3_moved.md` (7 plays back, 4 gone, 10 changed; hold v Dz and NwAy v hook only); 322 Classic pass; s1-20 (history, marked
+    wrong) no longer holds. Read against positions, NwAy v hook 3:04 to 3:44 is hook's three walking home from NwAy's back door with NwAy's four
+    behind them, at their own back footies only from 3:44 to 3:52: NwAy's split of four from 3:04 is a chase for its first forty seconds, so that
+    row goes back to a Fable read.
   - *The push on a flagger (`_split_on_carrier`; R-430, R-439).* A push is a split's part-run only if, besides today's test (a record of that team open
     at that second lists the pushers), one of the pushers is on that record at that second (`_on_rec`). Brings back the six pushes 5a' hid (OG v cope
     2:44, 3:34, 4:30, 8:48, 10:00; NwAy v Men d6ef0b00 21:10) and tells ten that were hidden before any of this, each a lone player at the flag stand
