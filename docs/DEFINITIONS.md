@@ -373,10 +373,14 @@ energy, degen, execution; the last section says where every ruling no other page
   crossing.
 - A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
-  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). For measurement, size decides an uneven
+  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). Two doors, or two bases, are two splits;
+  strung out at one door, or on the way in by one lane, is one split, though its players are out of casting range of
+  each other; a player is on a split from when he arrives (R-1124, confirming R-1093, R-421 and set 4 card 7). For measurement, size decides an uneven
   divide (the larger group is the main team, the runner counted with the part he returns to) and the flag job
-  (R-335) decides only an even one (R-1108, amending R-1093), save where the part left at home is held in (R-1112) or
-  a split grows past the rest (R-1113); in his own speech, and in the report's final form, the
+  (R-335) decides only an even one (R-1108, amending R-1093), save where the part left at home is held in (R-1112),
+  a split grows past the rest (R-1113), or the larger part goes round the back into the other team's base while the
+  smaller part stays on the flag: the part round the back is the split, whatever its size (R-1123; hdm v hook 0:08 to
+  2:20, ohno v NwAy 1:10 to 1:42); in his own speech, and in the report's final form, the
   flag side is the main team. The other group is the split, whichever walked away. A split is a split while it
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
@@ -968,7 +972,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   (2026-12-08) are each cited on a line above (flags, splits, counting players, the decisions and their price), so
   none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below. R-1028 and R-1116
   (2026-12-11, what Fable reads and runs itself) are process, below. R-1117 to R-1122 (2026-12-11 and 12, his answers to Fable Analysis 39) are each named
-  once below, under "Round 8's answers".
+  once below, under "Round 8's answers". R-1123 (amending R-1108) and R-1124 (2026-12-12) are cited under
+  splits, above.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
