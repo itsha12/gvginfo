@@ -520,6 +520,19 @@
     "choice_text": "right as told",
     "question": "Is that right?",
     "saved": "2026-12-12T00:36:15.240Z"
+   },
+   "19": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:38:49.422Z"
+   },
+   "20": {
+    "choice": "b",
+    "why": "7v4 is correct, Team's hammer is flag pushing BcS's mesmer I think.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:38:49.422Z"
    }
   }
  },
