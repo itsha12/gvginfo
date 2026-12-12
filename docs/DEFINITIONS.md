@@ -1030,8 +1030,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   words. R-1119 (card 17, "No one attacking and it's short"): no cut-off is built (R-465); the facts beside a second fight
   are stored in round 8 and ten quiet ones go to him at its checkpoint; p5-17's open check stays. R-1120 (round 8 "Yes"):
   process (the round's plan is Fable Analysis 39's read 2). R-1121 (within spell range, a long walk apart: "I think a) ... I think it actually
-  might be c). But not sure."): open; the straight line between players stands, and the question left to him is whether a heal across
-  makes it one fight. R-1122 (a death with no monk in range: "maybe we just measure for now", with his rule of thumb):
+  might be c). But not sure."): read as (c) by Fable Analysis 40, confirming R-1110 (within casting range
+  is one fight, wall or no wall); nothing goes in, and the straight line between players stands. R-1122 (a death with no monk in range: "maybe we just measure for now", with his rule of thumb):
   measured, not judged; the report states the facts at the death, and his rule of thumb is a measure, not a reading.
 - **Definitions of the new engine not yet under their topic** (20): R-326, R-328, R-332, R-333, R-336, R-337, R-343,
   R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413, R-415, R-659. Footmen reach and the halls, the play
