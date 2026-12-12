@@ -405,6 +405,158 @@
     "why": "this one just seems like a classic even split, but Men has flag disadvantage. Dz has 3 ready to defend, 1 hammer running flag. Men has 5 at stand. Men can just push on split, try to take NPCs. They can likely run again after cap without too much fear of dying, as Dz is running on a weapon character. Not a huge advantage swing for Men for this, it just lets them split up the fight abit and threaten NPCs. It's essentially just valuing NPCs more than kills, and they are assuming based on skill and composition they will have better success with 2 fights, rather than 1 8v8.",
     "saved": "2026-12-10T21:20:33.044Z"
    }
+  },
+  "set-4": {
+   "1": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is the chase told right?",
+    "saved": "2026-12-11T23:18:29.295Z",
+    "why": "What is the chase? I confirm it's a 1v1 on hold's side."
+   },
+   "2": {
+    "choice": "a",
+    "why": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+    "choice_text": "a push on the flagger, in every game",
+    "question": "A push on the flagger, not part of the split?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "3": {
+    "why": "Can't watch this one.",
+    "question": "Is that right?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "4": {
+    "choice": "a",
+    "choice_text": "yes, a full collapse, as told",
+    "question": "Is it a full collapse by hook?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "5": {
+    "choice": "a",
+    "choice_text": "a split",
+    "question": "Are the four at the back door a split?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "6": {
+    "choice": "b",
+    "choice_text": "two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight",
+    "question": "Four of Team defending, or two?",
+    "saved": "2026-12-11T23:45:40.562Z"
+   },
+   "7": {
+    "choice": "b",
+    "choice_text": "four and one (two groups)",
+    "question": "One split of five, or four and one?",
+    "saved": "2026-12-11T23:52:29.256Z"
+   },
+   "8": {
+    "choice": "b",
+    "choice_text": "in the main fight (three defend)",
+    "question": "Is hold's Mesmer defending the split?",
+    "saved": "2026-12-11T23:52:29.256Z"
+   },
+   "9": {
+    "choice": "a",
+    "choice_text": "two fights: both plays right",
+    "question": "Two fights, or one?",
+    "saved": "2026-12-11T23:52:29.256Z"
+   },
+   "10": {
+    "choice": "a",
+    "depends": "Yes, from 10:08 (tolkano time) it's 2 fights.",
+    "choice_text": "two fights: both plays right",
+    "question": "Two fights, or one?",
+    "saved": "2026-12-11T23:59:19.157Z"
+   },
+   "11": {
+    "choice": "b",
+    "why": "partly correct. The four of BcS at Ape's frontdoor are mainteam I think.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-11T23:59:19.157Z"
+   },
+   "12": {
+    "choice": "b",
+    "why": "the four of cope are actually fighting in Ape's pit.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-11T23:59:19.157Z"
+   },
+   "13": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:05:17.329Z"
+   },
+   "14": {
+    "choice": "b",
+    "depends": "BcS has 5 defending the split. (#3, 2, 5, 6, 8)",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:05:17.329Z"
+   },
+   "15": {
+    "choice": "b",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:31:42.924Z"
+   },
+   "16": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:32:57.522Z"
+   },
+   "17": {
+    "choice": "b",
+    "why": "Just too messy, not really a fight or important moment.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:36:15.240Z"
+   },
+   "18": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:36:15.240Z"
+   },
+   "19": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:38:49.422Z"
+   },
+   "20": {
+    "choice": "b",
+    "why": "7v4 is correct, Team's hammer is flag pushing BcS's mesmer I think.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:38:49.422Z"
+   },
+   "21": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:40:54.810Z"
+   },
+   "22": {
+    "choice": "a",
+    "leaves_out": "5v4 split backdoor",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:42:44.700Z"
+   },
+   "23": {
+    "why": "I can't watch this one.",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:43:12.516Z"
+   },
+   "24": {
+    "why": "I can't watch this one.",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:43:12.516Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."

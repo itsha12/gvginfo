@@ -10,6 +10,14 @@
 // it is shown with that account and no form, and is not counted among the situations to mark.
 import { esc, readJson, writeJson, canSave, toast } from "../core.js";
 
+// A card line as HTML: escaped as before, with any https:// address made a link that opens in a new tab
+// (a trailing full stop, comma, semicolon or closing bracket stays text).
+const lineHtml = (l) => String(l).split(/(https:\/\/[^\s<>"]+)/).map((part, i) => {
+  if (i % 2 === 0) return esc(part);
+  const m = part.match(/^(.*?)([.,;)]*)$/);
+  return `<a href="${esc(m[1])}" target="_blank" rel="noopener">${esc(m[1])}</a>${esc(m[2])}`;
+}).join("");
+
 const DIR = "data/situations";
 const FILE = `${DIR}/marks.json`;
 const DRAFT = "gvginfo.situations.draft";
@@ -103,7 +111,7 @@ function draw(view, set) {
 
   const settledCard = (s) => `<section class="sit" id="sit-${s.n}" data-n="${s.n}">
       <h3 class="sit-h">Situation ${s.n} <span class="sit-done">answered in his own words</span></h3>
-      <ol class="sit-lines">${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
+      <ol class="sit-lines">${s.lines.map((l) => `<li>${lineHtml(l)}</li>`).join("")}</ol>
       <p class="callout">${esc(s.settled.note)}</p>
       <blockquote class="sit-said">${esc(s.settled.said)}</blockquote>
       <p class="muted small">${esc(s.settled.date || "")}. The replay: <a href="${esc(s.replay.url)}" target="_blank" rel="noopener">open it at ${esc(s.replay.at)}</a> (gvg.report, in a new tab).</p>
@@ -116,7 +124,7 @@ function draw(view, set) {
     const tag = two(s) ? s.questions.map((_, i) => m[`q${i}`] ? `(${m[`q${i}`]})` : "–").join(" ") : `(${m.choice})`;
     return `<section class="sit" id="sit-${s.n}" data-n="${s.n}">
       <h3 class="sit-h">Situation ${s.n}${done(s) ? ` <span class="sit-done">answered: ${esc(tag)}</span>` : ""}${draft[sid]?.[s.n] ? ` <span class="sit-unsaved">not saved yet</span>` : ""}</h3>
-      <ol class="sit-lines">${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
+      <ol class="sit-lines">${s.lines.map((l) => `<li>${lineHtml(l)}</li>`).join("")}</ol>
       ${two(s) ? body2(s, m) : body1(s, m)}
       <label class="sit-f">Why? Your reason${two(s) ? (s.questions.length > 2 ? " (for all three)" : " (for both)") : ""}<textarea data-k="why" rows="3" placeholder="your reason: the part that matters most">${esc(m.why || "")}</textarea></label>
       <label class="sit-f">This situation leaves out…<textarea data-k="leaves_out" rows="2" placeholder="anything you would need to know that is not here">${esc(m.leaves_out || "")}</textarea></label>

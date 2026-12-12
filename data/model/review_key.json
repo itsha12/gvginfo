@@ -1,5 +1,5 @@
 {
- "about": "The review key (R-450). Every row Denning was shown of the engine's plays: what the engine said then (shown), his mark and his words (said), and checks: Claude's reading of his mark as things the plays must hold or must not hold, which he corrects. Scored by tools/golden/review.py on the branch after every change. Marks: right, partly, wrong, bad example (set aside), not marked. Set 1 is the 35 rows of 2026-11-13, picked one or more to a kind of play, so it is a regression test and not an accuracy figure; whole-game sets (R-454) give the accuracy by kind of play. `answered` holds a later answer of his on a row (what was asked, his words, Claude's reading). Set w1p1 is part 1 of the whole-game review (R-455), marked by him on the site on 2026-11-13 against engine af952c6: one row a situation with his mark and words, its calls under `calls` with theirs, and one `missed` row a game for what the engine did not read; checks are written as each fault is fixed. Set w1p2 is hdm v hook, the first game of part 2, marked on 2026-11-14 against engine 67e87b8 as the first measure of the rebuilt reading; he then chose to build from it too, keeping Men v Crew unmarked as the hidden game. Set w2 is round 3 (R-473): hook v hold and cope v Team, marked on 2026-11-14 against engine b025445 (24 of 41 and 15 of 24 situations right); chic v 戦戦戦戦 was set aside unmarked (a henchman game). RJT v RACK (eea5ba87) is round 3's third game, marked on 2026-11-14 against engine b09a26a (33 of 45 situations right); its checks are written from his words and are open until the reading under them is rebuilt. Set p2 is twelve picked rows of 2026-11-18 (R-495: examples found by search for a fault seen once, put to him in the chat with their replay links): six of the two held flag shapes and three sudden deaths of a solo split player. They carry no grade, so none binds; their games are in the development set. Set c1 is the flag advice cards he corrected on Model > Game review > Flag advice (marked 2026-11-20, 61 cards of the twelve f1 games against engine cb7c78a: 58 told correctly, 2 partly, 1 incorrect; all 61 marks are in data/model/flag_card_marks.json): one row a corrected card, with his words and the check on the play the card is written from. They carry no grade, so none binds. Rows c1-4 to c1-6 are his notes on the flags of three games from the same page (decisions with no card), with Claude's reading of each. Set p3 is nine picked rows of 2026-11-21 (R-572: like moments found by search for the faults seen in one game, put to him in the chat with date, guilds, hall, length, time and link; his answers are R-579 to R-582). They carry no grade, so none binds. On 2026-11-22 his answer (a) on the rows R-579 left (R-583) and the builds of R-580 and R-581 were filed: the open checks they close are marked closed, the rows no longer told carry `later`, and the picked rows of R-581 got their checks. Later on 2026-11-22 his four answers (R-584 to R-587) were filed on the rows they were put to him with. Set p4 is the picked Lord push rows of Model > Game review > Lord push (R-633; eight rows of seven games, written against engine 50d656d with gvg.report's own Lord figures, his marks in data/model/lord_row_marks.json). Filed 2026-11-23: the four he had marked (three Classic and correct, one Visible and partly: when), each with his words and a check on the play the row is written from. The two rows of hdm v Men (rows 2 and 3) he cannot review (his observer platform) and they stay unmarked; rows 6 and 7 (BcS v hold 25:25, Apes v Crew 23:26) he will not mark and they are off the page (R-643). With the marks he described the play for 28:00 as one play of both teams and told it apart from a push earlier than 28:00 out of a situation (R-640 to R-642; rows 2, 3 and 5 are plays for 28:00, rows 1, 4 and 8 pushes before it, his 'Yes!'): the Classic checks here hold the rows as he saw them and are written again with that reading when it is built. Rows p4-9 to p4-16, filed 2026-11-23, are the eight rows of the draft reading of the play for 28:00 (R-647; ids `e:<report>-end` on the page): seven Classic (six correct; hold v Dz incorrect, numbers: 'hold sends 3 but they die before reaching base') and one Visible and correct (Apes v BcS, small). Their checks read the end record kept beside the plays (`flag_cost[rid].end_play`, a `record` check), not a play, until `jobs.lord_plays` is read from it. The 25:00 line is not ruled by them: all eight are consistent with it. Flag advice, marked 2026-11-23: the eleven cards that waited (six asked again, five new, engine e480706) are all told correctly and the reading makes sense to him on each; his own calls: wait 5, send 4, hold 2 (three of the six asked again moved to wait, the option offered from 2026-11-20). No card was corrected, so set c1 gains no row. On 2026-11-23, with his word (R-650 to R-654), the Lord play was rebuilt from the end record and the Lord rows' checks written again: the three Classic rows read as pushes before the play for 28:00 (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) check the Lord line on the held row, Men v Crew 27:03 and 27:20 check one play, and the three set 1 rows on the old attacker and defender plays are retired; the first checks are kept under `retired_checks`, what changed under `later`. On 2026-12-07 his answer on when it is one fight was filed on f1-45cf-32 (Men v RACK 15:20) and f1-572c-37 (Men v hold 10:40), in his words for each, 'the way you read new is correct': the grouping by who fights whom (3 v 5 at RACK's door; three defending) replaces his earlier 8 v 6 and five defending; the five-defending check is retired and the new readings' checks are open until that grouping is built. Set s3 is the blind situations of set 3 (our own split) answered in his words rather than marked on the Situations page: row s3-6 (Crew v hook 5:08) holds his account of 8 December as situation 6's answer (R-1093, R-1094; the plan decision under R-1095), the test for round 6's items 1 and 2; its checks are written when those are built. On 2026-12-08 the checks of f1-45cf-32 (Men v RACK 15:20) were written again to the grouping by who fights whom (R-1093: Men up 8 v 6 from kills from between 15:20 and 15:36, none in the run-up from 15:00; open until that grouping is built; the checks for 8 v 6 at 15:20 retired), and f1-5317-13 (옷옷옷옷 v hdm 9:00), which he withdrew for the clock (R-527), was taken out of the Classic count: its grade is kept under `set_aside` and the row is scored as history. On 2026-12-08 his answers on small groups inside a fight and on Men v Crew 24:00 (R-1105, R-1109) were filed on f1-5168-31, f1-15a2-16, f1-3d0f-9 and f1-45cf-32 in his words: their new checks are open, with `live_at` naming the fights switch, and are made live when it goes on; a check with `retires_at` is retired then. `fight_checks` holds checks of the fights themselves (who is in which fight), which review.py cannot score yet: kept apart from `checks`, open, to be made live with the switch.",
+ "about": "The review key (R-450). Every row Denning was shown of the engine's plays: what the engine said then (shown), his mark and his words (said), and checks: Claude's reading of his mark as things the plays must hold or must not hold, which he corrects. Scored by tools/golden/review.py on the branch after every change. Marks: right, partly, wrong, bad example (set aside), not marked. Set 1 is the 35 rows of 2026-11-13, picked one or more to a kind of play, so it is a regression test and not an accuracy figure; whole-game sets (R-454) give the accuracy by kind of play. `answered` holds a later answer of his on a row (what was asked, his words, Claude's reading). Set w1p1 is part 1 of the whole-game review (R-455), marked by him on the site on 2026-11-13 against engine af952c6: one row a situation with his mark and words, its calls under `calls` with theirs, and one `missed` row a game for what the engine did not read; checks are written as each fault is fixed. Set w1p2 is hdm v hook, the first game of part 2, marked on 2026-11-14 against engine 67e87b8 as the first measure of the rebuilt reading; he then chose to build from it too, keeping Men v Crew unmarked as the hidden game. Set w2 is round 3 (R-473): hook v hold and cope v Team, marked on 2026-11-14 against engine b025445 (24 of 41 and 15 of 24 situations right); chic v 戦戦戦戦 was set aside unmarked (a henchman game). RJT v RACK (eea5ba87) is round 3's third game, marked on 2026-11-14 against engine b09a26a (33 of 45 situations right); its checks are written from his words and are open until the reading under them is rebuilt. Set p2 is twelve picked rows of 2026-11-18 (R-495: examples found by search for a fault seen once, put to him in the chat with their replay links): six of the two held flag shapes and three sudden deaths of a solo split player. They carry no grade, so none binds; their games are in the development set. Set c1 is the flag advice cards he corrected on Model > Game review > Flag advice (marked 2026-11-20, 61 cards of the twelve f1 games against engine cb7c78a: 58 told correctly, 2 partly, 1 incorrect; all 61 marks are in data/model/flag_card_marks.json): one row a corrected card, with his words and the check on the play the card is written from. They carry no grade, so none binds. Rows c1-4 to c1-6 are his notes on the flags of three games from the same page (decisions with no card), with Claude's reading of each. Set p3 is nine picked rows of 2026-11-21 (R-572: like moments found by search for the faults seen in one game, put to him in the chat with date, guilds, hall, length, time and link; his answers are R-579 to R-582). They carry no grade, so none binds. On 2026-11-22 his answer (a) on the rows R-579 left (R-583) and the builds of R-580 and R-581 were filed: the open checks they close are marked closed, the rows no longer told carry `later`, and the picked rows of R-581 got their checks. Later on 2026-11-22 his four answers (R-584 to R-587) were filed on the rows they were put to him with. Set p4 is the picked Lord push rows of Model > Game review > Lord push (R-633; eight rows of seven games, written against engine 50d656d with gvg.report's own Lord figures, his marks in data/model/lord_row_marks.json). Filed 2026-11-23: the four he had marked (three Classic and correct, one Visible and partly: when), each with his words and a check on the play the row is written from. The two rows of hdm v Men (rows 2 and 3) he cannot review (his observer platform) and they stay unmarked; rows 6 and 7 (BcS v hold 25:25, Apes v Crew 23:26) he will not mark and they are off the page (R-643). With the marks he described the play for 28:00 as one play of both teams and told it apart from a push earlier than 28:00 out of a situation (R-640 to R-642; rows 2, 3 and 5 are plays for 28:00, rows 1, 4 and 8 pushes before it, his 'Yes!'): the Classic checks here hold the rows as he saw them and are written again with that reading when it is built. Rows p4-9 to p4-16, filed 2026-11-23, are the eight rows of the draft reading of the play for 28:00 (R-647; ids `e:<report>-end` on the page): seven Classic (six correct; hold v Dz incorrect, numbers: 'hold sends 3 but they die before reaching base') and one Visible and correct (Apes v BcS, small). Their checks read the end record kept beside the plays (`flag_cost[rid].end_play`, a `record` check), not a play, until `jobs.lord_plays` is read from it. The 25:00 line is not ruled by them: all eight are consistent with it. Flag advice, marked 2026-11-23: the eleven cards that waited (six asked again, five new, engine e480706) are all told correctly and the reading makes sense to him on each; his own calls: wait 5, send 4, hold 2 (three of the six asked again moved to wait, the option offered from 2026-11-20). No card was corrected, so set c1 gains no row. On 2026-11-23, with his word (R-650 to R-654), the Lord play was rebuilt from the end record and the Lord rows' checks written again: the three Classic rows read as pushes before the play for 28:00 (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) check the Lord line on the held row, Men v Crew 27:03 and 27:20 check one play, and the three set 1 rows on the old attacker and defender plays are retired; the first checks are kept under `retired_checks`, what changed under `later`. On 2026-12-07 his answer on when it is one fight was filed on f1-45cf-32 (Men v RACK 15:20) and f1-572c-37 (Men v hold 10:40), in his words for each, 'the way you read new is correct': the grouping by who fights whom (3 v 5 at RACK's door; three defending) replaces his earlier 8 v 6 and five defending; the five-defending check is retired and the new readings' checks are open until that grouping is built. Set s3 is the blind situations of set 3 (our own split) answered in his words rather than marked on the Situations page: row s3-6 (Crew v hook 5:08) holds his account of 8 December as situation 6's answer (R-1093, R-1094; the plan decision under R-1095), the test for round 6's items 1 and 2; its checks are written when those are built. On 2026-12-08 the checks of f1-45cf-32 (Men v RACK 15:20) were written again to the grouping by who fights whom (R-1093: Men up 8 v 6 from kills from between 15:20 and 15:36, none in the run-up from 15:00; open until that grouping is built; the checks for 8 v 6 at 15:20 retired), and f1-5317-13 (옷옷옷옷 v hdm 9:00), which he withdrew for the clock (R-527), was taken out of the Classic count: its grade is kept under `set_aside` and the row is scored as history. On 2026-12-08 his answers on small groups inside a fight and on Men v Crew 24:00 (R-1105, R-1109) were filed on f1-5168-31, f1-15a2-16, f1-3d0f-9 and f1-45cf-32 in his words: their new checks are open, with `live_at` naming the fights switch, and are made live when it goes on; a check with `retires_at` is retired then. `fight_checks` holds checks of the fights themselves (who is in which fight), which review.py cannot score yet: kept apart from `checks`, open, to be made live with the switch. Set p5 is round 7's short marking (set 4 of the Situations page, R-898): 24 cards of the moments kept from round 7's frozen development plays (Train batch 48820757728), marked by him on 2026-12-11 (his file data/situations/marks.json, 'set-4'), one row a card (card 2, seven games, one row a game), with his words; they carry no grade, so none binds; each fault he confirms is an open check for round 8, not mended; cards 3, 23 and 24 (and card 2's NwAy v Men) he could not watch and are not marked; where a card sits on a row he marked before, `earlier` names that row and nothing is written over it.",
  "version": 1,
  "rows": [
   {
@@ -14542,38 +14542,6 @@
       "play": "numbers",
       "team": "Men",
       "start": [
-       1462,
-       1480
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
-     "retire_why": "his answer of 2026-12-08 (R-1109): the 7 v 8 from kills is told from the death at 24:00, not from 24:26"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "Crew",
-      "start": [
-       1462,
-       1480
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
-     "retire_why": "his answer of 2026-12-08 (R-1109): the 7 v 8 from kills is told from the death at 24:00, not from 24:26"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "Men",
-      "start": [
        1440,
        1452
       ]
@@ -14585,7 +14553,6 @@
        "from kills"
       ]
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
      "why": "Men v Crew 24:00: 'Yes, it should be as recommended' (R-1109: told from the death at 24:00, https://gvg.report/report/51683de9-4096-5833-ad4a-56a69c4759e4#map): a numbers play has Men down 7 v 8 from kills starting between 24:00 and 24:12"
     }
@@ -18545,38 +18512,6 @@
       "play": "numbers",
       "team": "Men",
       "start": [
-       1004,
-       1016
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 8, option a): by his rule it is 5 v 5 at RACK's pit with three of Men on one of RACK beside it from 16:50; Men are up 8 v 6 at the pit only from 17:04"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "RACK",
-      "start": [
-       1004,
-       1016
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 8, option a): by his rule it is 5 v 5 at RACK's pit with three of Men on one of RACK beside it from 16:50; Men are up 8 v 6 at the pit only from 17:04"
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "Men",
-      "start": [
        1024,
        1030
       ]
@@ -18588,7 +18523,6 @@
        " v 6"
       ]
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
      "why": "Men v RACK 17:04: 'Go with a).' (Fable Analysis 29's read 8, option a, R-1110, R-1111, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): a numbers play has Men up from kills, at 8 v 6 or 7 v 6, starting between 17:04 and 17:10, no place asked. Wording corrected 2026-12-09 (Fable Analysis 29's read 10, a.2; a correction of the check, not of his answer): the count told is 7 v 6 because Men's Mes/A is in the fight for seven seconds only, and the play names the place RACK's front door (the fight reaches both)"
     },
@@ -18604,7 +18538,6 @@
        "scenario~": "8 v 6"
       }
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
      "why": "Men v RACK 16:44 to 17:03: 'Go with a).' (Fable Analysis 29's read 8, option a, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map): no numbers play tells Men 8 v 6 there before 17:04 (5 v 5 at the pit, three of Men on one of RACK beside it)"
     }
@@ -27471,38 +27404,6 @@
      "has": {
       "play": "split",
       "team": "hold",
-      "start": [
-       648,
-       660
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 9, option a): hold's Water Ele was never on the split (7,100 to 8,500 from the three from 10:12 to 11:36), so his join at 10:54 and leave at 11:06 come out of the row"
-    },
-    {
-     "has": {
-      "play": "split",
-      "team": "hold",
-      "start": [
-       660,
-       672
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true,
-     "retires_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
-     "retire_why": "his answer of 2026-12-08 (Fable Analysis 29's read 9, option a): hold's Water Ele was never on the split (7,100 to 8,500 from the three from 10:12 to 11:36), so his join at 10:54 and leave at 11:06 come out of the row"
-    },
-    {
-     "has": {
-      "play": "split",
-      "team": "hold",
       "at": [
        654,
        666
@@ -27516,7 +27417,6 @@
       ],
       "who#": 3
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105, R-1110, R-1111)",
      "why": "hold v RACK 10:54 to 11:06: 'For the water ele, go with your recommendation.' (Fable Analysis 29's read 9, option a, R-1110, https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map): hold's split is its Fire Ele, Air Ele and 8 Monk throughout, three players, no Water Ele"
     }
@@ -33620,7 +33520,6 @@
       "side": "up",
       "scenario~": "from kills"
      },
-     "open": true,
      "live_at": "the fights switch (round 6, item 1: the grouping by who fights whom, R-1093, R-1105)",
      "why": "Dz v Team 6:28: 'at precisely 6:28, I see one fight, 6v3. 5 of Dz are not in the fight yet (I assume they just collapsed on and killed the 7 of team); The warrior 1 of team is running from his base (maybe he just based resed) and the 7 monk of team is dead way outside the fight.' (R-1105, https://gvg.report/report/15a20f7a-0112-519a-a5f9-797a6822bf1b#map): a numbers play has Dz up from kills starting between 6:28 and 6:40 (his mark on the row stands)"
     }
@@ -38111,6 +38010,1220 @@
    "test_for": "round 6 (docs/fable/round6-list.md), items 1 (fights by who is fighting whom) and 2 (which groups are which): Crew's four the split from 4:40, hitting nobody 4:34 to 5:06 to make space; Crew's two monks sent back to the main team; hook's answer three against four from about 5:15 to 6:40; the merge at about 7:10",
    "note": "Situation 6 of set 3 (Crew's own split, shown at 5:08). Not written again and not put to him to mark: his account of 8 December is its answer, in his words (Fable Analysis 28 batch 1, question C: 'Agreed'; R-1095's plan decisions). The kill on hook's 8 Monk at 6:15 was the main team's at the front, not the split's (his word: 'I think I just missed that, good catch'). No checks yet: they are written when items 1 and 2 are built.",
    "checks": []
+  },
+  {
+   "id": "p5-1",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 1",
+   "question": "Is the chase told right?",
+   "row": 1,
+   "rid": "efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6",
+   "match": "hold v Dz, Uncharted",
+   "window": [
+    60,
+    298
+   ],
+   "type": "split",
+   "shown": "Confirm: hold's Ritualist walks out at 1:02 and fights Dz's Dervish one on one on hold's side until the Ritualist dies at about 3:50; the engine calls it hold's split of one only from 1:02 to 1:30, nothing for the chase after that, then Dz's split of one (the Dervish) at hold's back door from 3:58.",
+   "mark": "right",
+   "said": "What is the chase? I confirm it's a 1v1 on hold's side.",
+   "choice_text": "right as told",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "start": [
+       60,
+       64
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ritualist"
+      ],
+      "who#": 1
+     },
+     "why": "hold v Dz 1:02 (set 4 card 1, right as told): hold's Ritualist told as a split of one from 1:02 to 1:30."
+    },
+    {
+     "none": {
+      "play": "split",
+      "at": [
+       92,
+       236
+      ]
+     },
+     "why": "hold v Dz 1:30 to 3:56 (card 1, right as told). Claude's reading of 'right as told', not his words: he wrote 'What is the chase? I confirm it's a 1v1 on hold's side', which confirms the fact and does not say that two and a half minutes of a one on one should be told as nothing. Kept as Claude's reading until he answers whether a long one on one should be told (Fable Analysis 39, question 3)."
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Dz",
+      "start": [
+       236,
+       240
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ],
+      "scenario~": "by the back door"
+     },
+     "why": "hold v Dz 3:58 (card 1, right as told): Dz's Dervish told as a split of one at hold's back door."
+    }
+   ]
+  },
+  {
+   "id": "p5-2-1",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 2",
+   "question": "A push on the flagger, not part of the split?",
+   "row": 2,
+   "game": 1,
+   "rid": "617aa3df-f264-553b-afe2-b9f5cb7068c2",
+   "match": "Apes v BcS, Uncharted",
+   "window": [
+    100,
+    120
+   ],
+   "type": "push flagger",
+   "shown": "Apes v BcS: Tolkano https://tolkano.com/match/1791318307634595 at 1:35 (our 1:46) | Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split.",
+   "mark": "right",
+   "said": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+   "choice_text": "a push on the flagger, in every game",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "Apes",
+      "at": [
+       106,
+       115
+      ]
+     },
+     "want": {
+      "who~": [
+       "Necromancer"
+      ],
+      "who#": 1
+     },
+     "why": "Apes v BcS (set 4 card 2, game 1; 'every other game is indeed a push on a flagger'): Apes's Necromancer told as a push on the flagger by one player, not inside the split."
+    }
+   ]
+  },
+  {
+   "id": "p5-2-2",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 2",
+   "question": "A push on the flagger, not part of the split?",
+   "row": 2,
+   "game": 2,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Corrupted",
+   "window": [
+    60,
+    84
+   ],
+   "type": "push flagger",
+   "shown": "HC v cope: Tolkano https://tolkano.com/match/1793739866203515 at 0:53 (our 1:04) | Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split.",
+   "mark": "right",
+   "said": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+   "choice_text": "a push on the flagger, in every game",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "HC",
+      "at": [
+       64,
+       81
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer"
+      ],
+      "who#": 1
+     },
+     "why": "HC v cope (set 4 card 2, game 2; 'every other game is indeed a push on a flagger'): HC's Hammer told as a push on the flagger by one player, not inside the split."
+    }
+   ],
+   "earlier": "f1-3d0f-7, f1-3d0f-8 (HC's Ranger's split at 0:46 and 0:58, correct) and f1-3d0f-9 (his answer of 8 Dec on 1:20: 'the hammer's fight is a push team (of 1) vs 2', R-1105): this row agrees and writes over none of them."
+  },
+  {
+   "id": "p5-2-3",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 2",
+   "question": "A push on the flagger, not part of the split?",
+   "row": 2,
+   "game": 3,
+   "rid": "d6ef0b00-a841-55ac-a976-4eca9f15c175",
+   "match": "NwAy v Men, Weeping Stone",
+   "window": [
+    490,
+    620
+   ],
+   "type": "push flagger",
+   "shown": "NwAy v Men: Tolkano https://tolkano.com/match/1790011069779555 at 8:03, 8:53, 9:57 (our 8:14, 9:04, 10:08) | Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split.",
+   "mark": "not marked",
+   "said": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+   "choice_text": "a push on the flagger, in every game",
+   "checks": [],
+   "note": "He could not watch this game ('remove/discount that one'): discounted, no check."
+  },
+  {
+   "id": "p5-2-4",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 2",
+   "question": "A push on the flagger, not part of the split?",
+   "row": 2,
+   "game": 4,
+   "rid": "dae60f33-00a0-5b98-ae10-69a8b5424269",
+   "match": "NwAy v hook, Weeping Stone",
+   "window": [
+    28,
+    40
+   ],
+   "type": "push flagger",
+   "shown": "NwAy v hook: Tolkano https://tolkano.com/match/1789839560627151 at 0:21 (our 0:32) | Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split.",
+   "mark": "right",
+   "said": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+   "choice_text": "a push on the flagger, in every game",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "NwAy",
+      "at": [
+       32,
+       38
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer"
+      ],
+      "who#": 1
+     },
+     "why": "NwAy v hook (set 4 card 2, game 4; 'every other game is indeed a push on a flagger'): NwAy's Hammer told as a push on the flagger by one player, not inside the split."
+    }
+   ]
+  },
+  {
+   "id": "p5-2-5",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 2",
+   "question": "A push on the flagger, not part of the split?",
+   "row": 2,
+   "game": 5,
+   "rid": "84586253-61c8-5848-ad75-1bfda24302ba",
+   "match": "OG v cope, Uncharted",
+   "window": [
+    818,
+    834
+   ],
+   "type": "push flagger",
+   "shown": "OG v cope: Tolkano https://tolkano.com/match/1792268603691382 at 13:31 (our 13:42) | Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split.",
+   "mark": "right",
+   "said": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+   "choice_text": "a push on the flagger, in every game",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "OG",
+      "at": [
+       822,
+       832
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ],
+      "who#": 1
+     },
+     "why": "OG v cope (set 4 card 2, game 5; 'every other game is indeed a push on a flagger'): OG's Ranger told as a push on the flagger by one player, not inside the split."
+    }
+   ]
+  },
+  {
+   "id": "p5-2-6",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 2",
+   "question": "A push on the flagger, not part of the split?",
+   "row": 2,
+   "game": 6,
+   "rid": "28447c4a-7cc6-5db5-ac7c-aa2bcc23c62c",
+   "match": "hdm v HC, Corrupted",
+   "window": [
+    294,
+    460
+   ],
+   "type": "push flagger",
+   "shown": "hdm v HC: Tolkano https://tolkano.com/match/1793741033246603 at 4:45, 7:27 (our 4:56, 7:38) | Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split.",
+   "mark": "right",
+   "said": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+   "choice_text": "a push on the flagger, in every game",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hdm",
+      "at": [
+       296,
+       314
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer B"
+      ],
+      "who#": 1
+     },
+     "why": "hdm v HC (set 4 card 2, game 6; 'every other game is indeed a push on a flagger'): hdm's Hammer B told as a push on the flagger by one player, not inside the split."
+    },
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hdm",
+      "at": [
+       458,
+       555
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer B"
+      ],
+      "who#": 1
+     },
+     "why": "hdm v HC (set 4 card 2, game 6; 'every other game is indeed a push on a flagger'): hdm's Hammer B told as a push on the flagger by one player, not inside the split."
+    }
+   ]
+  },
+  {
+   "id": "p5-2-7",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 2",
+   "question": "A push on the flagger, not part of the split?",
+   "row": 2,
+   "game": 7,
+   "rid": "597fe160-569e-5180-ae19-0f1b1ce79e10",
+   "match": "push v True, Meditation",
+   "window": [
+    998,
+    1004
+   ],
+   "type": "push flagger",
+   "shown": "push v True: Tolkano https://tolkano.com/match/1791877090887527 at 16:29 (our 16:40) | Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split.",
+   "mark": "right",
+   "said": "Great calls. I couldn't watch NwAy v Men so remove/discount that one, but every other game is indeed a push on a flagger.",
+   "choice_text": "a push on the flagger, in every game",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "True",
+      "at": [
+       1000,
+       1061
+      ]
+     },
+     "want": {
+      "who~": [
+       "Monk 4"
+      ],
+      "who#": 1
+     },
+     "why": "push v True (set 4 card 2, game 7; 'every other game is indeed a push on a flagger'): True's Monk 4 told as a push on the flagger by one player, not inside the split."
+    }
+   ]
+  },
+  {
+   "id": "p5-3",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 3",
+   "question": "Is that right?",
+   "row": 3,
+   "rid": "26ba6a2d-768d-504d-ace8-19241884f21c",
+   "match": "Crew v hdm, Corrupted",
+   "window": [
+    388,
+    492
+   ],
+   "type": "split",
+   "shown": "Confirm: hdm's Ranger goes alone to Crew's back door (there from about 6:52) while the other seven of each team fight at Crew's front door, and nobody of Crew goes to him until Crew's 8 Monk at 8:10; the engine calls it hdm's split of one with nobody defending from 6:36, then the 8 Monk defending from 8:10.",
+   "mark": "not marked",
+   "said": "Can't watch this one.",
+   "checks": [],
+   "note": "He cannot watch this game (no observer view he can open): not marked, no check.",
+   "earlier": "s1-31 (Crew v hdm 7:16, numbers, partly): kept as it stands."
+  },
+  {
+   "id": "p5-4",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 4",
+   "question": "Is it a full collapse by hook?",
+   "row": 4,
+   "rid": "25a90723-16b6-533d-a15d-570d9901c8a7",
+   "match": "BcS v hook, Weeping Stone",
+   "window": [
+    380,
+    436
+   ],
+   "type": "split",
+   "shown": "Confirm: all eight of hook leave the stand at about 6:36 and walk home while BcS's four are at hook's back door and never meet them; the engine calls it a full collapse by hook on BcS's split.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "yes, a full collapse, as told",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hook",
+      "at": [
+       384,
+       436
+      ]
+     },
+     "want": {
+      "scenario~": "full collapse"
+     },
+     "why": "BcS v hook 6:24 (card 4, a full collapse as told)."
+    }
+   ]
+  },
+  {
+   "id": "p5-5",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 5",
+   "question": "Are the four at the back door a split?",
+   "row": 5,
+   "rid": "480337e8-5e25-5320-a7ff-45522d1bb4b2",
+   "match": "hold v BcS, Meditation",
+   "window": [
+    800,
+    876
+   ],
+   "type": "split",
+   "shown": "Confirm: four of hold (Fire Ele, Air Ele, Ritualist, AoB Derv) go round BcS's back door while three stay at the front; the engine calls the four a split by the back door (from 13:26), not hold's main team going round.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "a split",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "start": [
+       804,
+       808
+      ]
+     },
+     "want": {
+      "who#": 4,
+      "scenario~": "by the back door"
+     },
+     "why": "hold v BcS 13:26 (card 5, 'a split'): the four at BcS's back door told as hold's split, not its main team going round."
+    }
+   ]
+  },
+  {
+   "id": "p5-6",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 6",
+   "question": "Four of Team defending, or two?",
+   "row": 6,
+   "rid": "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d",
+   "match": "옷옷옷옷 v Team, Uncharted",
+   "window": [
+    1044,
+    1072
+   ],
+   "type": "split",
+   "shown": "Confirm: from 17:28 the engine has four of Team defending 옷옷옷옷's split at Team's back door (Hammer, 7 Monk, Ranger, 8 Monk); Fable reads only the Ranger and 8 Monk defending, with Team's Hammer and 7 Monk fighting four of 옷옷옷옷 out on the field from 17:36.",
+   "mark": "wrong",
+   "said": "",
+   "choice_text": "two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Team",
+      "at": [
+       1056,
+       1072
+      ]
+     },
+     "want": {
+      "who#": 2,
+      "who~": [
+       "Ranger",
+       "8 Monk"
+      ]
+     },
+     "open": true,
+     "why": "옷옷옷옷 v Team 17:28 to 17:52 (card 6, wrong as told; his choice: 'two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight'): two of Team defend the split, not four. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "Team",
+      "at": [
+       1056,
+       1072
+      ],
+      "want": {
+       "who~": [
+        "Hammer"
+       ]
+      }
+     },
+     "open": true,
+     "why": "옷옷옷옷 v Team 17:36 (card 6): Team's Hammer and 7 Monk are in the field fight, not in the defence. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ],
+   "note": "His choice is Fable's reading over the engine's: wrong as told. Main (before round 7) told it as he chose: two of Team defending (Ranger, 8 Monk) from 17:26 to 17:52; round 7 tells four. It is round 7's own loss, the one moment he marked that round 7 tells worse than main (Fable Analysis 39), and round 8's first test of who defends a split."
+  },
+  {
+   "id": "p5-7",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 7",
+   "question": "One split of five, or four and one?",
+   "row": 7,
+   "rid": "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d",
+   "match": "옷옷옷옷 v Team, Uncharted",
+   "window": [
+    1070,
+    1140
+   ],
+   "type": "split",
+   "shown": "Confirm: at 17:50 the engine calls five of 옷옷옷옷 (Air Ele, Mesmer, Prot, Fire Ele, 8 Monk) one split by Team's front door; in the replay four are at the front door and the Air Ele is alone at the back door.",
+   "mark": "wrong",
+   "said": "",
+   "choice_text": "four and one (two groups)",
+   "checks": [
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "옷옷옷옷",
+      "at": [
+       1070,
+       1084
+      ],
+      "want": {
+       "who#": 5
+      }
+     },
+     "open": true,
+     "why": "옷옷옷옷 v Team 17:50 (card 7, wrong as told; his choice: 'four and one (two groups)'): not one split of five. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "옷옷옷옷",
+      "at": [
+       1070,
+       1084
+      ]
+     },
+     "want": {
+      "who#": 1,
+      "who~": [
+       "Air Ele"
+      ],
+      "scenario~": "by the back door"
+     },
+     "open": true,
+     "why": "옷옷옷옷 v Team 17:50 (card 7): the Air Ele alone at Team's back door, apart from the four at the front door. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ],
+   "note": "His choice is Fable's reading over the engine's: wrong as told."
+  },
+  {
+   "id": "p5-8",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 8",
+   "question": "Is hold's Mesmer defending the split?",
+   "row": 8,
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "window": [
+    636,
+    668
+   ],
+   "type": "split",
+   "shown": "Confirm: hold's Mesmer is one of the four defending Men's split at hold's back door (with the Water Ele, Prot and 7 Monk), as the engine says from 10:40, and is not in the main fight.",
+   "mark": "wrong",
+   "said": "",
+   "choice_text": "in the main fight (three defend)",
+   "checks": [
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "hold",
+      "at": [
+       640,
+       668
+      ],
+      "want": {
+       "who~": [
+        "Mesmer"
+       ]
+      }
+     },
+     "open": true,
+     "why": "Men v hold 10:40 (card 8, wrong as told; his choice: 'in the main fight (three defend)'): hold's Mesmer is in the main fight, not defending Men's split; three defend (Water Ele, Prot, 7 Monk), as on f1-572c-37's open check. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ],
+   "note": "His choice is Fable's reading over the engine's: wrong as told.",
+   "earlier": "f1-572c-36 (10:24, 'they are just running into backdoor, no split yet') and f1-572c-37 (10:40, partly; 'the way you read new is correct', three defending, its check open): this row agrees with them and writes over neither."
+  },
+  {
+   "id": "p5-9",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 9",
+   "question": "Two fights, or one?",
+   "row": 9,
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "window": [
+    738,
+    760
+   ],
+   "type": "numbers",
+   "shown": "Confirm: from 12:22 to 12:40 the engine tells two fights (four of Men against three of RACK at RACK's front door, and four of RACK against three of Men at RACK's pit); Fable reads it as one fight of seven on seven.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "two fights: both plays right",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       742,
+       760
+      ]
+     },
+     "want": {
+      "scenario~": "RACK's front door"
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       742,
+       760
+      ]
+     },
+     "want": {
+      "scenario~": "RACK's pit"
+     }
+    }
+   ],
+   "earlier": "f1-45cf-23 (12:06, numbers, incorrect: 'this is 7v7', its check: no numbers play starting 12:00 to 12:12) and f1-45cf-24 (RACK's Ranger's split from 12:12, correct): this row is from 12:22, marks two fights there, and writes over neither."
+  },
+  {
+   "id": "p5-10",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 10",
+   "question": "Two fights, or one?",
+   "row": 10,
+   "rid": "7761aa5f-0ff1-5724-a537-f257af86b9a5",
+   "match": "Book v One, Corrupted",
+   "window": [
+    600,
+    624
+   ],
+   "type": "numbers",
+   "shown": "Confirm: from 10:08 to 10:24 the engine tells two fights (three of Book against two of One at One's front door, and five of One against four of Book at Book's front door); Fable reads it as one fight of seven on seven.",
+   "mark": "right",
+   "said": "",
+   "depends": "Yes, from 10:08 (tolkano time) it's 2 fights.",
+   "choice_text": "two fights: both plays right",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Book",
+      "at": [
+       608,
+       624
+      ]
+     },
+     "want": {
+      "scenario~": "One's front door"
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Book",
+      "at": [
+       608,
+       624
+      ]
+     },
+     "want": {
+      "scenario~": "Book's front door"
+     }
+    }
+   ],
+   "note": "His 'from 10:08 (tolkano time)' is 10:19 on our clock (Tolkano runs 11 s behind ours): the engine's two fights start at 10:08 ours, 11 s before his start. Marked right; not filed as a fault.",
+   "named_test": "Round 8: when a second fight starts. Book v One 10:08 to 10:19 (our clock): the engine's two fights start at 10:08; his 'from 10:08 (tolkano time)' is 10:19 ours. Not a fault on this row (marked right); the test of where the start belongs."
+  },
+  {
+   "id": "p5-11",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 11",
+   "question": "Is that right?",
+   "row": 11,
+   "rid": "617aa3df-f264-553b-afe2-b9f5cb7068c2",
+   "match": "Apes v BcS, Uncharted",
+   "window": [
+    1258,
+    1276
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while four of BcS are on a split at Apes's front door and three of Apes are on a split at BcS's back door, two of BcS fight one of Apes at the greater stand area (BcS up 2 v 1), as the engine says from 20:58 to 21:16.",
+   "mark": "partly",
+   "said": "partly correct. The four of BcS at Ape's frontdoor are mainteam I think.",
+   "choice_text": "partly right",
+   "checks": [
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "BcS",
+      "at": [
+       1258,
+       1276
+      ],
+      "want": {
+       "scenario~": "by the front door"
+      }
+     },
+     "open": true,
+     "why": "Apes v BcS 20:58 (card 11, partly; 'The four of BcS at Ape's frontdoor are mainteam I think'): BcS's four at Apes's front door are its main team, not a split. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ]
+  },
+  {
+   "id": "p5-12",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 12",
+   "question": "Is that right?",
+   "row": 12,
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted",
+   "window": [
+    418,
+    446
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while five of Apes are on a split at cope's back door, four of cope fight three of Apes at Apes's front door (cope up 4 v 3), as the engine says from 6:24 to 7:26.",
+   "mark": "partly",
+   "said": "the four of cope are actually fighting in Ape's pit.",
+   "choice_text": "partly right",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "cope",
+      "at": [
+       418,
+       446
+      ]
+     },
+     "want": {
+      "scenario~": "Apes's pit"
+     },
+     "open": true,
+     "why": "Apes v cope 6:58 (card 12, partly; 'the four of cope are actually fighting in Ape's pit'): cope's four v Apes's three is at Apes's pit, not Apes's front door. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ]
+  },
+  {
+   "id": "p5-13",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 13",
+   "question": "Is that right?",
+   "row": 13,
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted",
+   "window": [
+    802,
+    828
+   ],
+   "type": "numbers",
+   "shown": "Confirm: two fights at once: four of Apes against three of cope at cope's pit, and three of cope against one of Apes at Apes's pit, as the engine says from 13:22 to 13:44.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "right as told",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Apes",
+      "at": [
+       802,
+       824
+      ]
+     },
+     "want": {
+      "scenario~": "cope's pit"
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "cope",
+      "at": [
+       802,
+       828
+      ]
+     },
+     "want": {
+      "scenario~": "Apes's pit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5-14",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 14",
+   "question": "Is that right?",
+   "row": 14,
+   "rid": "9d84b1e6-6aef-5d0c-a417-fb87875add27",
+   "match": "BcS v hook, Meditation",
+   "window": [
+    390,
+    412
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while four of hook fight four of BcS at BcS's back door, three of hook fight two of BcS at the greater stand area (hook up 3 v 2), as the engine says from 6:30 to 6:52.",
+   "mark": "partly",
+   "said": "",
+   "depends": "BcS has 5 defending the split. (#3, 2, 5, 6, 8)",
+   "choice_text": "partly right",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "BcS",
+      "at": [
+       390,
+       412
+      ]
+     },
+     "want": {
+      "who#": 5,
+      "who~": [
+       "Warrior 2",
+       "Monk 3 (WoC)",
+       "Mesmer",
+       "Prot",
+       "8 Monk"
+      ]
+     },
+     "open": true,
+     "why": "BcS v hook 6:30 (card 14, partly; 'BcS has 5 defending the split. (#3, 2, 5, 6, 8)'): five of BcS defend hook's split. By party slot (data/matches/, and the replay's slot to role): 2 Warrior 2 (W/A), 3 Monk 3 (WoC; Mo/A), 5 Mesmer (Me/Rt), 6 Prot (Mo/A, a protection bar: Guardian, Aegis, Shielding Hands, Spirit Bond), 8 8 Monk (Mo/A). The engine has four (no Prot) and two of BcS in the stand fight. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ]
+  },
+  {
+   "id": "p5-15",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 15",
+   "question": "Is that right?",
+   "row": 15,
+   "rid": "27d03c34-b283-5a83-a5dd-70a02424523d",
+   "match": "Book v Apes, Druid's",
+   "window": [
+    1344,
+    1364
+   ],
+   "type": "numbers",
+   "shown": "Confirm: with Apes held in its base, five of Book fight two of Apes at Apes's pit and one of Book is against three of Apes at Apes's front door, as the engine says from 22:24 to 22:44.",
+   "mark": "partly",
+   "said": "",
+   "choice_text": "partly right",
+   "checks": [],
+   "note": "Partly, with no words: what is wrong is not known, so no check is written; asked of him."
+  },
+  {
+   "id": "p5-16",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 16",
+   "question": "Is that right?",
+   "row": 16,
+   "rid": "506102ee-ef94-5ecf-a485-c1c836193322",
+   "match": "NwAy v Men, Weeping Stone",
+   "window": [
+    272,
+    294
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while four of Men fight four of NwAy at NwAy's back door, four of Men fight three of NwAy at the flag stand (Men up 4 v 3), as the engine says from 4:32 to 4:54.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "right as told",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       272,
+       294
+      ]
+     },
+     "want": {
+      "scenario~": "4 v 3, the flag stand"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5-17",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 17",
+   "question": "Is that right?",
+   "row": 17,
+   "rid": "84586253-61c8-5848-ad75-1bfda24302ba",
+   "match": "OG v cope, Uncharted",
+   "window": [
+    700,
+    732
+   ],
+   "type": "numbers",
+   "shown": "Confirm: two fights at once besides OG's split at cope's back door: four of OG against two (three from 11:56) of cope at OG's front footmen, and three (two from 11:52) of cope against one of OG at the greater stand area, as the engine says from 11:40.",
+   "mark": "partly",
+   "said": "Just too messy, not really a fight or important moment.",
+   "choice_text": "partly right",
+   "checks": [
+    {
+     "none": {
+      "play": "numbers",
+      "team": "OG",
+      "at": [
+       700,
+       732
+      ],
+      "want": {
+       "scenario~": "the greater stand area"
+      }
+     },
+     "open": true,
+     "why": "OG v cope 11:40 (card 17, partly; 'Just too messy, not really a fight or important moment'): Claude's reading: the stand-area fight (OG's one against cope's three, then two) is not told as a fight of its own. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ]
+  },
+  {
+   "id": "p5-18",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 18",
+   "question": "Is that right?",
+   "row": 18,
+   "rid": "84586253-61c8-5848-ad75-1bfda24302ba",
+   "match": "OG v cope, Uncharted",
+   "window": [
+    1560,
+    1576
+   ],
+   "type": "numbers",
+   "shown": "Confirm: just before the Lord push, four of cope fight two of OG at OG's front door (cope up 4 v 2), as the engine says from 26:00 to 26:16.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "right as told",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "cope",
+      "at": [
+       1560,
+       1576
+      ]
+     },
+     "want": {
+      "scenario~": "4 v 2, OG's front door"
+     }
+    }
+   ],
+   "earlier": "p4-16 (OG v cope, the play for 28:00 from 26:10, Classic, correct): this row is the numbers just before it and writes over nothing."
+  },
+  {
+   "id": "p5-19",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 19",
+   "question": "Is that right?",
+   "row": 19,
+   "rid": "eea5ba87-ac20-5ba3-a6c9-965f11ca8a65",
+   "match": "RJT v RACK, Nomad's",
+   "window": [
+    668,
+    708
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while both teams' splits fight at the front doors, two of RACK (three from 11:22 to 11:34) fight one of RJT at the flag stand, as the engine says from 11:08 to 11:48.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "right as told",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "RACK",
+      "at": [
+       668,
+       708
+      ]
+     },
+     "want": {
+      "scenario~": "the flag stand"
+     }
+    }
+   ],
+   "earlier": "w2-eea5-48 (11:08, numbers, partly: 'sort of true, but you called this fight and period a split already'; its check: no numbers play at RJT's front door from 11:02 to 11:14): that was the fight at the front door; this row is the stand fight beside the splits and writes over nothing."
+  },
+  {
+   "id": "p5-20",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 20",
+   "question": "Is that right?",
+   "row": 20,
+   "rid": "2c764dac-d2cb-50e3-a072-6b5b3bb9b633",
+   "match": "Team v BcS, Solitude",
+   "window": [
+    88,
+    108
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while Team's Hammer is alone at BcS's front door against BcS's Mesmer, seven of BcS fight four of Team on the field on BcS's side (BcS up 7 v 4), as the engine says from 1:28 to 1:48.",
+   "mark": "partly",
+   "said": "7v4 is correct, Team's hammer is flag pushing BcS's mesmer I think.",
+   "choice_text": "partly right",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "BcS",
+      "at": [
+       88,
+       108
+      ]
+     },
+     "want": {
+      "scenario~": "7 v 4"
+     }
+    },
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "Team",
+      "at": [
+       88,
+       130
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer"
+      ]
+     },
+     "open": true,
+     "why": "Team v BcS 1:30 (card 20, partly; '7v4 is correct, Team's hammer is flag pushing BcS's mesmer I think'): Team's Hammer at BcS's front door is a push on BcS's flagger (the Mesmer), not a split. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "at": [
+       88,
+       130
+      ],
+      "want": {
+       "who~": [
+        "Hammer"
+       ],
+       "who#": 1
+      }
+     },
+     "open": true,
+     "why": "Team v BcS 1:30 (card 20): the Hammer not told as a split of one. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ]
+  },
+  {
+   "id": "p5-21",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 21",
+   "question": "Is that right?",
+   "row": 21,
+   "rid": "9eb315c2-bb0f-54aa-ae59-20db911cdbed",
+   "match": "ohno v Book, Corrupted",
+   "window": [
+    814,
+    830
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while Book's split fights ohno's defenders at ohno's back door, four of ohno fight two of Book at the greater stand area (ohno up 4 v 2), as the engine says from 13:34 to 13:50.",
+   "mark": "right",
+   "said": "",
+   "choice_text": "right as told",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "ohno",
+      "at": [
+       814,
+       830
+      ]
+     },
+     "want": {
+      "scenario~": "4 v 2, the greater stand area"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5-22",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 22",
+   "question": "Is that right?",
+   "row": 22,
+   "rid": "a0d60daa-0700-5a31-a1f5-495c0db986df",
+   "match": "ohno v NwAy, Weeping Stone",
+   "window": [
+    86,
+    110
+   ],
+   "type": "numbers",
+   "shown": "Confirm: four of NwAy fight two of ohno at the flag stand (NwAy up 4 v 2) while the rest are split elsewhere, as the engine says from 1:26 to 1:50.",
+   "mark": "right",
+   "said": "",
+   "leaves_out": "5v4 split backdoor",
+   "choice_text": "right as told",
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "NwAy",
+      "at": [
+       86,
+       110
+      ]
+     },
+     "want": {
+      "scenario~": "4 v 2, the flag stand"
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "at": [
+       86,
+       110
+      ],
+      "team": "ohno"
+     },
+     "want": {
+      "who#": 5
+     },
+     "open": true,
+     "why": "ohno v NwAy 1:26 to 1:50 (card 22, right as told; what the card leaves out: '5v4 split backdoor'): ohno's split of five against NwAy's four at NwAy's back door, beside the stand fight, not told by round 7. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+    }
+   ],
+   "reading": "From positions (replaylib and hallmap, 1:26 to 1:50): the split is ohno's, at NwAy's back door. ohno's Ranger, Ritualist, Mesmer and 8 Monk stand 1,000 to 2,500 units from NwAy's Air Ele, Fire Ele, Ritualist and 8 Monk throughout, on NwAy's side of the field; NwAy's four are at their own back door from 1:36 to 1:40. ohno's fifth is likely the Warrior: he comes to 1,640 units of NwAy's four at 1:34 and is back at the stand by 1:42. At the stand ohno's Prot and 7 Monk face NwAy's Dervish, Mesmer, Prot and 7 Monk (the told 4 v 2); ohno's AoB Derv is at his own front door. Five against four is his count; the reading has four close and a fifth between."
+  },
+  {
+   "id": "p5-23",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 23",
+   "question": "Is that right?",
+   "row": 23,
+   "rid": "29aad8d4-e585-5b0a-af7d-93527a333d2b",
+   "match": "xxx v ohno, Uncharted",
+   "window": [
+    960,
+    988
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while ohno's split of four fights xxx's defenders at xxx's back door, three of ohno fight two of xxx at ohno's front door (ohno up 3 v 2), as the engine says from 16:00 to 16:28.",
+   "mark": "not marked",
+   "said": "I can't watch this one.",
+   "checks": [],
+   "note": "He cannot watch this game (no observer view he can open): not marked, no check."
+  },
+  {
+   "id": "p5-24",
+   "set": "p5",
+   "call": "",
+   "card": "set-4 card 24",
+   "question": "Is that right?",
+   "row": 24,
+   "rid": "29aad8d4-e585-5b0a-af7d-93527a333d2b",
+   "match": "xxx v ohno, Uncharted",
+   "window": [
+    1002,
+    1024
+   ],
+   "type": "numbers",
+   "shown": "Confirm: while ohno's split of four fights xxx's defenders at xxx's back door, three of ohno fight two of xxx at xxx's front footmen (ohno up 3 v 2), as the engine says from 16:42 to 17:04.",
+   "mark": "not marked",
+   "said": "I can't watch this one.",
+   "checks": [],
+   "note": "He cannot watch this game (no observer view he can open): not marked, no check."
   }
  ],
  "about_tiers": "R-490: a row with \"tier\": \"borderline\" is reported by `review.py score` and never blocks a change; every other row with a check is clear and must pass. A row he marks No clear decision is borderline when it is filed. \"tier_proposed\" is Claude's proposal, not yet his."
