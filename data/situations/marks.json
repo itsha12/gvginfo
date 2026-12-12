@@ -507,6 +507,19 @@
     "choice_text": "right as told",
     "question": "Is that right?",
     "saved": "2026-12-12T00:32:57.522Z"
+   },
+   "17": {
+    "choice": "b",
+    "why": "Just too messy, not really a fight or important moment.",
+    "choice_text": "partly right",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:36:15.240Z"
+   },
+   "18": {
+    "choice": "a",
+    "choice_text": "right as told",
+    "question": "Is that right?",
+    "saved": "2026-12-12T00:36:15.240Z"
    }
   }
  },
