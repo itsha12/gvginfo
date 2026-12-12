@@ -8,9 +8,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. His marks on set-5 (who defends a split), on the site. Fable Analysis 42's two questions of read 2 (Men v RACK
-   12:32-12:56; HC v cope 1:48-2:04) were withdrawn by read 3: on r8-cut they change only the word on the play, so both
-   go on the checkpoint's marking list with their replay links.
+1. How round 8 closes (Fable Analysis 42 read 4, docs/fable/fa42-read-4.md section 6; put 12 Dec): step 4 (the cut by
+   place) stopped by its stop rule (r8-cut 044d6e02: 305/17, kept for round 9). a) close round 8 on r8-monks plus one
+   label step (his order of the name stored beside the plays, read by nothing), one trial, his marking; steps 4, 5, 6 to
+   round 9; or b) keep round 8 open for step 5 (who defends) on today's records. Recommended a. Said plainly: his
+   rulings R-1129 to R-1134 are in no play at this checkpoint, only in the label. Also his set-5 marks, on the site.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
