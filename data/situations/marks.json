@@ -577,6 +577,13 @@
     "choice_text": "exactly those within casting range of it in the 30 s",
     "question": "Who of Men defends this split?",
     "saved": "2026-12-12T19:20:34.299Z"
+   },
+   "5": {
+    "choice": "b",
+    "why": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
+    "choice_text": "fewer: some within casting range are not defending it (name who in your reason)",
+    "question": "Who of HC defends this split?",
+    "saved": "2026-12-12T19:31:14.950Z"
    }
   }
  },
