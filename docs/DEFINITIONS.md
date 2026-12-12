@@ -967,7 +967,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   Counted 2026-11-29: 223 rulings of 780; the rulings of that day are on the pages they changed. R-1096 to R-1109
   (2026-12-08) are each cited on a line above (flags, splits, counting players, the decisions and their price), so
   none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below. R-1028 and R-1116
-  (2026-12-11, what Fable reads and runs itself) are process, below.
+  (2026-12-11, what Fable reads and runs itself) are process, below. R-1117 to R-1122 (2026-12-11 and 12, his answers to Fable Analysis 39) are each named
+  once below, under "Round 8's answers".
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1022,6 +1023,16 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   R-525, R-529, R-531, R-582. Answers on one match or one round of marking whose rows have since been rebuilt and
   marked again, questions dropped, and the golden moments' own rules (the page is gone, R-454). Nothing is carried;
   his marks themselves are in the review key.
+- **Round 8's answers** (6), each standing as follows (Claude's judgement, his to turn round, R-870). R-1117 (hold v Dz
+  1:28 to 3:50 is Dz's split of one, hold's Ritualist defending: his "c)"): a test of the split reading, carried as review key
+  p5-1's open check for round 8 (round 7's own loss, its chase reading); not yet a definition under splits, as round 8 reads
+  the chase first. R-1118 (card 15, "Just not a clear reading that I can make"): closed, no fault named; p5-15 carries his
+  words. R-1119 (card 17, "No one attacking and it's short"): no cut-off is built (R-465); the facts beside a second fight
+  are stored in round 8 and ten quiet ones go to him at its checkpoint; p5-17's open check stays. R-1120 (round 8 "Yes"):
+  process (the round's plan is Fable Analysis 39's read 2). R-1121 (within spell range, a long walk apart: "I think a) ... I think it actually
+  might be c). But not sure."): open; the straight line between players stands, and the question left to him is whether a heal across
+  makes it one fight. R-1122 (a death with no monk in range: "maybe we just measure for now", with his rule of thumb):
+  measured, not judged; the report states the facts at the death, and his rule of thumb is a measure, not a reading.
 - **Definitions of the new engine not yet under their topic** (20): R-326, R-328, R-332, R-333, R-336, R-337, R-343,
   R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413, R-415, R-659. Footmen reach and the halls, the play
   for 28:00 or the Lord, what a boost is worth, the flag read from where each carrier is, a pinned team, a double run
