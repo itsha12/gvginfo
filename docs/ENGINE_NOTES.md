@@ -3131,3 +3131,19 @@ index pointing here. Read the section for a reading before changing it, and keep
   the one new key. 11,591 rows in 78 games (four games have no second with a team divided by this line). Of 190,776 seconds of a divided team's
   parts, 58,330 (31%) have no backline monk of that team in them. The 8 Monk is in a part for 64,078 of those seconds, the 7 Monk for 63,397, the
   Prot for 61,159, and a backline monk in slot 4 for 787.
+- The label: his order of the name, stored beside the plays (round 8, the label step; R-1129 to R-1133; Fable Analysis 42's read 4, section 1;
+  `Moments.name_label` and `name_labels`, the record's key `name_label`; branch `r8-label`). The code is `main_team` as `r8-cut` 044d6e02 has it with
+  his order on (`common.NAME_BUILD` "Y2" there), copied beside `main_team` with the order always on and its own store; `main_team` is untouched and
+  the plays still read round 7's name. His order at each reading: together (all but two of the team, the dead counted as apart); round the back
+  (R-1123, R-1130: a part most of which stands on the other team's ground by the back lane is the split, unless the whole team came round the back
+  together); the part with the 7 Monk, the Prot's where there is no 7 Monk or he is dead (R-1131, a part of two or more); the flags; size last
+  (R-1133); no rule of a base held in (R-1132); when every part of two or more is round the back, the players who are not hold the name. R-392 and
+  the hold of the told name as in `main_team`. Stored: for each team, stretches with one told name and one test, {"team", "t0", "t1", "who" (the
+  living players' roles), "test"}, the test "the hold: the name as told is kept" where the hold kept a name the reading's answer had left. Read by
+  nothing (R-496). Coverage-grid row: "The main fight while a split is out".
+- The label on the development set (82 games, py 3.14, 0 errors; Sp8-ob-3, 12 December). `review.py score` with main's key (d2015568): 322 Classic
+  pass, 0 fail. `compare.py` against `r8-monks` 4aa25dca: 7,040 plays the same, none changed, gone or new; `name_label` is the one new key of the
+  records. 13,226 rows in 82 games. The 7 Monk check on the label (r8-cut's: of the divided seconds with the 7 Monk alive, he is in the name for
+  63,294 of 67,604, 93%; stretches of 12 s or more outside it) gives 93 stretches in 36 games, 3,138 s, as `r8-cut`'s run 2 gave. Of 71,236
+  divided team-seconds the label and round 7's name differ in 10,574 (14%), in 656 stretches, 256 of them 12 s or more; the longest are the part
+  with the 7 Monk against a larger part round 7 named (hdm v Men, Men 12:38 to 18:04; NwAy v SKT, SKT 14:50 to 18:20 and 9:02 to 11:36).
