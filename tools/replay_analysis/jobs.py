@@ -633,7 +633,9 @@ def _push_not_split(M, x, p):
     push ending: they were there for the flag. Players who stay on after the flag has gone, or who die there, are a split whose defender carries his flag (R-430;
     HC v cope 0:20 and 0:32, Classic: "the lone defender carries his flag"; TFS v 옷옷옷옷 6:20)."""
     if x["tm"] != p["tm"] or not set(x["ids"]) <= set(p["ids"]) or x.get("end") != "left": return False      # every player who went is on the flagger (a player who travels with them without crossing is of the push too, R-573)
-    if not (x["t_in"] - JOIN_S <= p["t"] <= x["t_in"] + SPLIT_GAP_S and x["t1"] <= p["t1"] + SPLIT_GAP_S): return False      # on him within SPLIT_GAP_S of crossing, gone within SPLIT_GAP_S of the push ending
+    # on him when he crosses, or from within SPLIT_GAP_S after: a push still on at the crossing counts whenever it began (round 8, list A 2: a push begun
+    # further out that follows the flagger in, Team v BcS 1:28 to 1:46); gone within SPLIT_GAP_S of the push ending
+    if not (p["t"] <= x["t_in"] + SPLIT_GAP_S and p["t1"] >= x["t_in"] and x["t1"] <= p["t1"] + SPLIT_GAP_S): return False
     b, u = p["flagger"], int(p["t"]) - int(p["t"]) % SPLIT_STEP
     near = lambda v: bool(M.AL[b][v]) and any(M.AL[a][v] and M.P[a][v] and d(M.P[a][v], M.P[b][v]) < FIGHT_LINK for a in p["ids"])
     while u - SPLIT_STEP >= 0 and near(u - SPLIT_STEP): u -= SPLIT_STEP
@@ -656,7 +658,12 @@ def push_plays(M, K):
         tm, foe = p["tm"], 3 - p["tm"]
         # a split player on a defender who carries his flag is a split with a part-run (R-430), not a push on a flagger (his mark, TFS v 옷옷옷옷 6:20)
         if _split_on_carrier(M, p, splits): continue
-        f = next((f for f in FR if f["tm"] == foe and p["flagger"] in f["ids"] and f["s0"] - 60 <= p["t"] <= f["e"] + 2), None)
+        # the flag he is pushed on: carrying, the one in his hands; going back or at the spawn, the one he goes for (his next pickup). A flagger who has
+        # just capped and turned back for the next flag was matched to the flag he had capped, and the push ended before it began (round 8, list A 1:
+        # Team v BcS 1:28, RACK v chic 9:36)
+        cand = [f for f in FR if f["tm"] == foe and p["flagger"] in f["ids"] and f["s0"] - 60 <= p["t"] <= f["e"] + 2]
+        mine = [f for f in cand if (f["pick"] <= p["t"] if p["doing"] == "carrying" else f["pick"] >= p["t"])]      # at the spawn he may pick it up the second the push begins (RACK v chic 21:44)
+        f = (mine or cand or [None])[0]
         key = (foe, f["pick"]) if f else (foe, p["t"])
         if key in done:                                                   # a second push on the same flag: one play, everyone who pushed
             q = done[key]
@@ -2012,6 +2019,8 @@ def plays(M, recs=None):
             if p["play"] == "opening":
                 p["open"]["later"] = {h: {k: v[k] for k in OPEN_LATER_KEYS} for h, v in M.consequence(p["tm"], 0, OPEN_LATER_S).items()}
     out.sort(key=lambda p: (p["t0"], p["tm"], p["play"]))
+    back = [p for p in out if p["t1"] < p["t0"]]                         # a play that ends before it starts is a fault of its reading: the match stops, said aloud (R-460)
+    if back: raise ValueError("SELF-CHECK: a play ends before it starts: " + "; ".join(f"{p['play']} ({p['side']}) {p['team']} {clock(p['t0'])} to {clock(p['t1'])}" for p in back[:4]))
     rid = M.m.o["meta"]["id"]
     for i, p in enumerate(out): p["rid"], p["id"] = rid, f"{rid[:8]}-{p['play'].replace(' ', '_')}-{p['tm']}-{p['t0']}-{i}"
     allocation(recs, out, pinned_at)

@@ -924,6 +924,13 @@ index pointing here. Read the section for a reading before changing it, and keep
   from when its player goes out past his doors (`out_at`). The first is R-528; the other two are from his marks.
   A split record whose players all came for a flagger already on his run and left when the flag had gone is the push
   on the flagger and no split (R-530): one test, `jobs._push_not_split`, asked by `push_plays` and by `split_plays`.
+  Round 8, list A 1 and 2 (branch `r8-push-place`): the flag a push is on is the one in the flagger's hands when he
+  carries, else the one he goes for (picked up at or after the push begins); a flagger who had just capped and turned
+  back was matched to the flag he had capped, and the play ended before it began (Team v BcS 1:28, RACK v chic 9:36).
+  `jobs.plays` now stops the match on any play that ends before it starts (R-460). `_push_not_split` asks that the
+  push is on him when he crosses (or begins within SPLIT_GAP_S after), whenever it began: the old window wanted it begun
+  at most JOIN_S before the crossing, and card 20's Hammer (on him from 1:28, crossing 1:46) was told as a split of one.
+  Development set: 14 plays moved, all named in the hand-in; 322 Classic pass; p5-20's two checks pass.
 
 ### 17. A part-run
 - A part-run is not a flag run (R-535, R-536): a player back at home for a split who carries his flag some of the
