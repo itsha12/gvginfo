@@ -746,6 +746,67 @@ def main_fight_states(M, attempts=None):
     return {"range": [1, L0], "rule": "c23_ex.py's main fight, read the second before; C33's mended dead state", "teams": out}
 
 
+def second_fight(M, plays, attempts, pressure=None):
+    """Round 8, item A6 (fa39-read-2, section 3; card 17): the facts beside a second fight, set on each numbers play of the second fight
+    (`fight` "second", `Moments._numbers`) as `facts3["second_fight"]`. No play is moved and no play reads them (R-496). The players are those the engine
+    counts in that fight's numbers stretch at each reading (its `at`), read from the play's first second to its last. Each pair is [this play's team, the
+    other]: damage = the replay's damage from a counted player of one side onto a counted player of the other (NPC damage left out); skills and attacks =
+    casts and attacks started by one side's counted players on the other's; kill attempts = the execution reading's spikes and pressure attempts on a
+    counted player; deaths = counted players who died. The smaller side is the side with fewer in the play's own numbers (the first count held); a damage dealer is a
+    counted player who is not a backline monk (`common.backline_monk`, R-698). A stretch that cannot be found stops the run (R-460)."""
+    import bisect
+    from common import backline_monk
+    m = M.m
+    ev = m.o["ev"]
+    S = [e for e in M._numbers() if e.get("second")]
+    atts = list(attempts or ()) + list(pressure or ())
+    for p in plays:
+        if p.get("play") != "numbers" or p.get("fight") != "second": continue
+        tm, t0 = p["tm"], int(p["t0"])
+        t1 = int(p["t1"] if p.get("t1") is not None else p.get("numbers_end", M.T))
+        cand = [e for e in S if int(e["start"]) == t0]
+        if not cand: raise RuntimeError(f"second_fight: no numbers stretch of the second fight starts at {t0} for the play {p.get('id')} (R-460)")
+        e = min(cand, key=lambda e: abs(int(e["last"]) - int(p.get("numbers_end", e["last"]))))
+        ks = sorted(e["at"])
+        def mem(u):
+            i = bisect.bisect_right(ks, u) - 1
+            return e["at"][ks[i]] if i >= 0 else frozenset()
+        side = lambda a: 0 if m.team(a) == tm else 1
+        dmg, skills, atk, died, who = [0.0, 0.0], [0, 0], [0, 0], [0, 0], [set(), set()]
+        for u in ks:
+            if t0 <= u <= t1:
+                for a in e["at"][u]: who[side(a)].add(a)
+        for x in ev:
+            if x[0] is None: continue
+            ts = x[0] / 10
+            if ts < t0 or ts >= t1 + 1: continue
+            ids = mem(int(ts))
+            if not ids: continue
+            c = x[1]
+            if c == "dt":
+                if x[2] in ids: died[side(x[2])] += 1
+                continue
+            if c not in ("dm", "cs", "at"): continue
+            a_, b_ = x[2], x[3]
+            if a_ in ids and b_ in ids and m.team(a_) != m.team(b_):
+                if c == "dm": dmg[side(a_)] += x[5] or 0
+                elif c == "cs": skills[side(a_)] += 1
+                else: atk[side(a_)] += 1
+        kills = {"spike": [0, 0], "pressure": [0, 0]}
+        for r in atts:
+            if not (t0 <= r["t"] < t1 + 1) or r.get("id") not in mem(int(r["t"])): continue
+            kills["spike" if r.get("kind") == "spike" else "pressure"][0 if r["tm"] == tm else 1] += 1
+        try: n0 = tuple(int(v) for v in p["numbers"].split("v"))          # the play's own numbers (the first count held, this play's team first)
+        except Exception: raise RuntimeError(f"second_fight: the play {p.get('id')} carries no numbers (R-460)")
+        dealers = [sum(1 for a in who[i] if not backline_monk(m, a)) for i in (0, 1)]
+        small = None if n0[0] == n0[1] else (0 if n0[0] < n0[1] else 1)
+        p.setdefault("facts3", {})["second_fight"] = {
+            "from": t0, "to": t1, "numbers": f"{n0[0]}v{n0[1]}", "damage": [round(v) for v in dmg], "skills": skills, "attacks": atk,
+            "players": [len(who[0]), len(who[1])], "damage_dealers": dealers, "smaller": small,
+            "smaller_has_dealer": None if small is None else dealers[small] > 0,
+            "kill_attempts": kills, "a_kill_attempt": bool(sum(kills["spike"]) + sum(kills["pressure"])), "deaths": died, "a_death": bool(sum(died))}
+
+
 def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     """Every head of the round built so far, in place; returns what goes on the match's record."""
     import tested
@@ -760,6 +821,7 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     out["home_moves"] = home_moves(M, C)
     out["deaths_before_clock"] = before_clock(M)
     out["main_fight_states"] = main_fight_states(M, attempts)
+    if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
     import common
     if common.FIGHT_BUILD or SPACE_SWITCH_OFF: out["split_space"] = split_space(M, names=common.FIGHT_BUILD)      # round 6, item 2b (ENGINE_NOTES 52): the names only with the fights switch
     return out
