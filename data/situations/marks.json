@@ -565,6 +565,12 @@
     "choice_text": "exactly those within casting range of it in the 30 s",
     "question": "Who of RACK defends this split?",
     "saved": "2026-12-12T19:18:48.802Z"
+   },
+   "2": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of hdm defends this split?",
+    "saved": "2026-12-12T19:19:45.549Z"
    }
   }
  },
