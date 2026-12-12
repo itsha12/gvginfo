@@ -2333,6 +2333,15 @@ r8-monks 4aa25dca play for play (82 games: 7,040 plays the same, 322 Classic pas
     is gone). A lone split player on the lane his team then pushes by is folded into the team's record (Men v hold 4:16, f1-572c-20).
   - A split's start moves by up to twelve seconds either way against his marked rows (HC v cope 0:20, Men v NwAy 0:38, hold v RACK 7:00).
   - `_named`, `group_names` and facts3's `split_space` read-on are not ported; the eight readers that need no name still read it.
+- **Step 4b (Fable Analysis 42's read 3, section 2: C1 to C3), built and not good enough: the stop of its section 3 applies.** C1: a linked part
+  (chained within FIGHT_LINK) is on the other team's ground when more than half of it is, and then all of it is away; the field test is on the part.
+  C2: where the newcomers to a part outnumber those of it on a record, the record is theirs from their arrival; a member in another part than most of
+  his record for JOIN_S leaves it (`divided_from`). C3: the whole team's record lasts while every living player of it is on that ground, and ends when
+  one has left for JOIN_S. Switch off is still r8-monks (7,040 the same, 322 and 0). Run 1: 305 Classic pass, 17 fail (308 and 14 before); run 2: 307 and
+  15. Of the six rows it was to bring back, three pass (Men v hold 4:16 and 10:40, Men v NwAy 4:32) and three do not (Men v hold 0:48, Men v RACK 3:42,
+  Men v NwAy 4:22); eight rows that passed now fail (RACK v hdm 0:22; hold v RACK 8:42, 13:52; HC v cope 1:58, 2:08; Dz v Team 5:08, 6:44; Men v NwAy
+  14:16). p5-8 is open again though the play is told (five by the back door, against five defending where he counts three). Records whose members are
+  not all merged for more than 12 s: 426 of 1,103 before, 441 of 1,220 after: a part still joins players on one lane who are not merged.
 
 ## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 ### 40. The TQs

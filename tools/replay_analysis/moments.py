@@ -1576,10 +1576,11 @@ class Moments:
     def _cut(self, tm):
         """Who of a team is away at each reading, with no call to the main team's name. {reading: {"away": players, "parts": [(players, whole)], "out": players,
         "body": players}}.
-          away   on the other team's ground (`_deep`), and not standing linked (FIGHT_LINK) with a living team mate who is not there: he is the front of a fight that
-                 straddles the line. Out in the field counts only well away (MEET_R) from the centre of the team mates who are not on that ground. A player just short
-                 of the line (FIGHT_CLOSE) behind players who are there is their back line and is away with them, unless he stands linked with team mates further back
-                 (his marks, RJT v RACK 3:10, 5:00, 8:00).
+          away   a linked part of the team (its living players chained within FIGHT_LINK) is on the other team's ground when more than half of it stand there
+                 (`_deep`), and then all of it is away, the back line a step short of the line with it (his marks, RJT v RACK 3:10, 5:00, 8:00); when half or
+                 fewer do, none of it is: those over the line are the front of a fight that straddles it (C1 of Fable Analysis 42's read 3: one trailing player
+                 no longer takes a part off that ground; Men v hold 0:48, Men v RACK 3:42). A part most of whose players there are out in the field counts
+                 only well away (MEET_R) from the centre of the team mates who are not away.
           out    leaving a base the enemy is in (R-506's half that is a fact of place): while five or more of the enemy stand in the team's base and two or more team
                  mates are at home, the players who are not at home are away from when they leave, when they are as many as those who stay or more; and they stay so
                  while that was read a moment ago (the enemy has left the base to go after them).
@@ -1599,17 +1600,18 @@ class Moments:
         out, was_out = {}, [False, False]
         for u in range(0, self.T + 1, S):
             live = [a for a in pl if AL[a][u] and P[a][u]]
-            there = [a for a in live if self._deep(a, u)]
-            short = [b for b in live if b not in there and any(near(b, a, u, FIGHT_CLOSE) for a in there)]
-            home = [b for b in live if b not in there and b not in short]
-            while True:                                       # a player just short of the line who stands linked with team mates further back is with them
-                mv = [b for b in short if any(near(b, c, u, FIGHT_LINK) for c in home)]
-                if not mv: break
-                short = [b for b in short if b not in mv]; home += mv
-            away = [a for a in there if not any(near(a, b, u, FIGHT_LINK) for b in home)]
-            hc = self.centre(home, u)
-            away = [a for a in away if self._deep(a, u) != "field" or hc is None or d(P[a][u], hc) >= MEET_R]
-            back = [b for b in short if any(near(b, a, u, FIGHT_CLOSE) for a in away)]
+            gs = []
+            for a in live:
+                hit = [g for g in gs if any(near(a, b, u, FIGHT_LINK) for b in g)]
+                gs = [g for g in gs if g not in hit] + [[a] + [x for g in hit for x in g]]
+            over = [g for g in gs if 2 * sum(1 for a in g if self._deep(a, u)) > len(g)]
+            hc = self.centre([a for a in live if not any(a in g for g in over)], u)
+            def afield(g):                                # most of its players on that ground are out in the field, and the part is not well away from the rest
+                th = [a for a in g if self._deep(a, u)]
+                return 2 * sum(1 for a in th if self._deep(a, u) == "field") > len(th) and hc is not None and d(self.centre(g, u), hc) < MEET_R
+            over = [g for g in over if not afield(g)]
+            away = [a for g in over for a in g if self._deep(a, u)]
+            back = [a for g in over for a in g if not self._deep(a, u)]
             c = collections.Counter(TG[u][a] for a in live if a in TG[u])
             body = frozenset()
             if c:
@@ -1679,42 +1681,73 @@ class Moments:
         """`attempts` with the cut switch on (R-1134): one record an attack, cut by place and merge. The parts of `_cut` are followed forward: a part goes on the
         open record its players are on (the oldest, where they are on two), or starts one. A player's spell on a record is as before (readings up to SPLIT_GAP_S
         apart, not across his death, counted from SPLIT_MIN_S), and a newcomer is a member from when he arrives (R-1124). A part that is the whole team there
-        (`_cut`'s whole) goes on a whole record, the open one or a new one; any other record most of whose players are in it ends there, merged. When the whole team is no longer there the whole record ends
-        ("divided" where players of it are still away) and the parts still there start records of their own. Two records that come to one part become one:
-        the later ends "joined the other". The name is put on last: `label_spans` ([from, to, "main team" or "split"], by whether more than half of its players on the ground are in the
+        (`_cut`'s whole) starts the whole team's record; any other record most of whose players are in it ends there, merged. The whole team's record lasts
+        while every living player of it is on that ground, at one door or two; when one of them has left it for JOIN_S it ends ("divided" where players of it
+        are still away) and those still there are a record from that second (C3 of Fable Analysis 42's read 3). A record is one group (C2): where the
+        newcomers to a part outnumber those of it already on a record, the record is the newcomers', from their arrival; a member in another part than most
+        of his record for JOIN_S leaves it and is a record of his own (`divided_from`: when the record he left began). Two records that come to one part
+        become one: the one fewer of them are on ends "joined the other". The name is put on last: `label_spans` ([from, to, "main team" or "split"], by whether more than half of its players on the ground are in the
         name) and `kind` ("push" where it is the main team for most of its seconds, else "split"). A change of name inside a record cuts nothing."""
         st, T, S, out = self.st, self.T, SPLIT_STEP, []
         for tm in st.teams:
             if self.hall is None or tm not in st.side: continue
-            C, recs, open_, onrec, last = self._cut(tm), [], [], {}, {}
+            C, recs, onrec, last, pend, W = self._cut(tm), [], {}, {}, {}, None
+            def new(**kw):
+                recs.append(dict({"n": len(recs), "sp": {}, "whole": None, "joined": None}, **kw))
+                return recs[-1]
+            def put(r, a, u):
+                z = r["sp"].setdefault(a, [])
+                if z and onrec.get(a) is r: z[-1][1] = u; z[-1][2] += S
+                else: z.append([u, u, S])
+                onrec[a], last[a] = r, u
             for u in range(0, T + 1, S):
-                for a in [a for a in onrec if u - last[a] > SPLIT_GAP_S or any(not self.AL[a][v] for v in range(last[a], u + 1))]: del onrec[a]
-                if not C[u]["on"]:                            # the whole team is no longer there: its record ends here, and the parts still there start their own
-                    for a in [a for a, q in onrec.items() if q["whole"] is not None]:
-                        onrec[a]["divided"] = onrec[a].get("divided") or a in C[u]["away"]; del onrec[a]
-                for p, whole in C[u]["parts"]:
-                    ov = sorted({id(onrec[a]): onrec[a] for a in p if a in onrec}.values(), key=lambda r: r["n"])
-                    on = {id(r): {a for a, q in onrec.items() if q is r} for r in ov}
-                    tg = None
-                    if whole: tg = next((r for r in ov if r["whole"] is not None), None)
-                    elif ov: tg = ov[0]
-                    if tg is None:
-                        tg = {"n": len(recs), "sp": {}, "whole": None, "joined": None}
-                        recs.append(tg)
-                    if whole and tg["whole"] is None: tg["whole"] = u
-                    for r in ov:
-                        if r is not tg and 2 * len(on[id(r)] & p) > len(on[id(r)]): r["joined"], r["merged"] = u, whole
+                for a in [a for a in onrec if u - last[a] > SPLIT_GAP_S or any(not self.AL[a][v] for v in range(last[a], u + 1))]: del onrec[a]; pend.pop(a, None)
+                if W is not None:                             # C3: the whole team's record lasts while every living player of it is on that ground, at one door or two
+                    mem = [a for a, q in onrec.items() if q is W]
+                    if any(a not in C[u]["away"] and not any(a in C[v]["away"] for v in range(u, min(u + JOIN_S, T - T % S) + 1, S)) for a in mem):      # one of them has left it (for JOIN_S, dated from when that began)
+                        W["divided"] = any(a in C[u]["away"] for a in mem)
+                        for a in mem: del onrec[a]
+                    if not any(q is W for q in onrec.values()): W = None
+                for p, flag in C[u]["parts"]:
+                    ons = {a: onrec[a] for a in p if a in onrec}
+                    byrec = collections.defaultdict(set)
+                    for a, q in ons.items(): byrec[q["n"]].add(a)
+                    if W is not None and W["n"] in byrec: tg = W
+                    elif W is None and flag: tg = W = new(whole=u)
+                    elif not byrec or len(p) - len(ons) > len(ons): tg = new()      # C2: nobody of it on a record, or the newcomers outnumber those there: the record is the newcomers', from their arrival, and those who were there join it
+                    else: tg = recs[max(byrec, key=lambda n: (len(byrec[n]), -n))]      # the record most of them are on (the older, where even)
+                    for n, xs in byrec.items():
+                        if recs[n] is not tg and 2 * len(xs) > sum(1 for q in onrec.values() if q is recs[n]): recs[n]["joined"], recs[n]["merged"] = u, tg is W
                     for a in sorted(p):
-                        z = tg["sp"].setdefault(a, [])
-                        if z and onrec.get(a) is tg: z[-1][1] = u; z[-1][2] += S
-                        else: z.append([u, u, S])
-                        onrec[a], last[a] = tg, u
+                        if onrec.get(a) is not tg: pend.pop(a, None)
+                        put(tg, a, u)
+                # C2: a record is one group (R-421: a split that divides is a new decision). A member in another part than most of his record (not merged with them and
+                # at another door or place) for JOIN_S leaves it, dated from when that began; still away, he and those with him are a record of their own
+                part_of = {a: i for i, (p, _) in enumerate(C[u]["parts"]) for a in p}
+                for r in [r for r in recs if r is not W]:
+                    mem = [a for a, q in onrec.items() if q is r and a in part_of]
+                    if not mem: continue
+                    cnt = collections.Counter(part_of[a] for a in mem)
+                    main = max(cnt, key=lambda i: (cnt[i], -min(r["sp"][a][0][0] for a in mem if part_of[a] == i), -i))
+                    for a in mem:
+                        if part_of[a] == main: pend.pop(a, None)
+                        else: pend.setdefault(a, [u, 0])[1] += 1
+                    for i in sorted({part_of[a] for a in mem if part_of[a] != main and u - pend[a][0] >= JOIN_S}):
+                        r2 = new(divided_from=r["n"])
+                        for a in [a for a in mem if part_of[a] == i]:
+                            u0, k = pend.pop(a)
+                            z = r["sp"][a][-1]
+                            z[1], z[2] = u0 - S, z[2] - k * S
+                            if z[2] <= 0: r["sp"][a].pop()
+                            r2["sp"][a] = [[u0, u, k * S]]; onrec[a] = r2
+            first_in = {}
             for r in recs:
                 iv = sorted((s, e, a) for a, zs in r["sp"].items() for s, e, n in zs if n >= SPLIT_MIN_S)
                 groups = []
                 for s, e, a in iv:
                     if groups and s <= groups[-1]["t1"]: groups[-1]["iv"].append((s, e, a)); groups[-1]["t1"] = max(groups[-1]["t1"], e)
                     else: groups.append({"t_in": s, "t1": e, "iv": [(s, e, a)]})
+                if groups: first_in[r["n"]] = groups[0]["t_in"]
                 for i, g in enumerate(groups):
                     g["whole"] = r["whole"] if r["whole"] is not None and r["whole"] <= g["t1"] else None
                     g["joined"] = i == len(groups) - 1 and r["joined"] is not None and g["t1"] <= r["joined"]
@@ -1731,6 +1764,7 @@ class Moments:
                     x = self._attempt(tm, 3 - tm, "push" if 2 * n_main > n_all else "split", g)
                     x["label_spans"] = labs
                     if g["whole"] is not None: x["whole_from"] = max(g["whole"], g["t_in"])
+                    if i == 0 and r.get("divided_from") in first_in: x["divided_from"] = first_in[r["divided_from"]]      # it divided from the record that began then
                     out.append(x)
         return sorted(out, key=lambda x: (x["t_in"], x["tm"], x["ids"]))
 
