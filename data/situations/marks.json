@@ -584,6 +584,13 @@
     "choice_text": "fewer: some within casting range are not defending it (name who in your reason)",
     "question": "Who of HC defends this split?",
     "saved": "2026-12-12T19:31:14.950Z"
+   },
+   "7": {
+    "choice": "a",
+    "leaves_out": "Men's 6 joins the split at around 12:02 and leave around 12:23.",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of NwAy defends this split?",
+    "saved": "2026-12-12T19:33:18.379Z"
    }
   }
  },
