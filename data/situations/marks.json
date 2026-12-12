@@ -591,6 +591,13 @@
     "choice_text": "exactly those within casting range of it in the 30 s",
     "question": "Who of NwAy defends this split?",
     "saved": "2026-12-12T19:33:18.379Z"
+   },
+   "8": {
+    "choice": "a",
+    "leaves_out": "Full team was collapsing. Never got in range to defend because split died too fast, but if he lived longer, should identify full team collapse.",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of Dz defends this split?",
+    "saved": "2026-12-12T19:36:55.894Z"
    }
   }
  },
