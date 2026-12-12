@@ -21412,7 +21412,7 @@
    "shown": "Men down on numbers in the main fight (5 v 7, hold's back door; then 6 v 7 from 13:24; then 6 v 8 from 13:46), from players split elsewhere; Men: stay (stay on the enemy's side) | hold: retreat down the ladder (retreat to the pit)",
    "band": "low",
    "grade": "classic",
-   "mark": "correct",
+   "mark": "wrong",
    "calls": [
     {
      "play": "572c2f95-numbers-1-788-77",
@@ -21428,33 +21428,24 @@
    "checks": [
     {
      "has": {
-      "play": "numbers",
+      "play": "split",
+      "side": "attacker",
       "team": "Men",
-      "start": [
+      "at": [
        782,
-       794
+       816
       ]
      },
      "want": {
-      "clear": null
+      "size": 3,
+      "defenders": 5
      },
-     "auto": true
-    },
-    {
-     "has": {
-      "play": "numbers",
-      "team": "hold",
-      "start": [
-       782,
-       794
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true
+     "open": true,
+     "why": "Men v hold 13:08 to 13:36 (R-1125, his word: 'a)'): Men's three at hold's back door (7 Monk, AoB Derv, Ritualist 2) against five of hold are Men's split, three against five defending; the three in the field (Hammer, Prot, Ranger) are Men's main team. On r8-join (94969d5e) the engine tells it as Men's main fight, 3 v 5 at hold's back door, and no split of Men's: open (R-452)"
     }
-   ]
+   ],
+   "said": "a)",
+   "note": "R-1125 (2026-12-12, Fable Analysis 41's read 2, question 1, his word 'a)') replaces his earlier correct mark on this row (Men down 3 v 5 at hold's back door told as Men's main fight): the three at the back door are a split, the field three the main team, by R-1123. The two automatic checks of the old reading (Men's and hold's numbers plays told from 13:08) are taken out; the open check holds the ruling until the engine tells the split."
   },
   {
    "id": "f1-572c-45",
@@ -23463,7 +23454,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "R-1126 (2026-12-12, Fable Analysis 41's read 2, question 2, his word 'b)') keeps his correct mark: Men's three at hold's front door (7 Monk, Mesmer, Prot) against four of hold are Men's main team; the players at home are its defence. No change of check."
   },
   {
    "id": "f1-b870-15",
