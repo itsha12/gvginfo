@@ -8,8 +8,13 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. Nothing waits on a ruling. Fable Analysis 42 is reading his 12 Dec words (R-1125 to R-1128): fights before the
-   name, the monks as a guide, a/b on any earlier ruling it thinks wrong.
+1. **Fable Analysis 42's five a/b questions** (docs/fable/fa42-read-1.md section 3, set out to him in full in the chat):
+   q1 Men v hold 13:08 asked again (R-1125 was put on a wrong description: all eight of Men at hold's back door at
+   12:52; rec. b, main team coming apart; key row f1-572c-44 reverts if b); q2 hdm v hook 0:08 (7 Monk and Prot round
+   the back: rec. b, the monks outrank the place); q3 R-513 larger part at home (rec. a, the part with the 7 Monk);
+   q4 R-506/R-1112 held in (rec. a, the 7 Monk decides); q5 R-487/R-1108 size (rec. a, last tie-break only).
+   **Also his yes for round 8 steps 4 and 5** (fa42-read-1 section 4): a split's record cut by place and merge with
+   the name put on last (changes how a play is cut); who defends a split from his marks on set-5.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
