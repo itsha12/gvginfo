@@ -2804,6 +2804,107 @@ def reach_at_hit(E, a, monks, first, td):
     return out
 
 
+NO_MONK_LOOK_S = 10         # round 8, Job 4 (fa40-read-1 section 5, R-1122): how far before the first big hit a monk's having been in range is looked for, and
+                            # the nearest monk's doing read (from this far before the first big hit to the death): the 10 s of measurement B's item 9 and the trace
+MOVED_NONE = 100            # the trace's own reading of who moved (r8-traces section 4, the count R-1122 cites; Claude's, his to overrule): the gap's growth along the
+MOVED_SHARE = 2 / 3         # line between them under 100 is "neither"; the monk's or the victim's part two thirds or more of it is his, else "both"
+STILL_PATH = 300            # measurement B's item 9 (Claude's, his to overrule): a monk who walked less than this in the window and cast nothing "stood still"
+
+
+def no_monk_facts(E, a, h, tm, first, td):
+    """Round 8, Job 4 (fa40-read-1 section 5; R-1122: measured and stated, never judged): the facts at a death with no backline monk in range.
+    Stated: "where" (the victim's place against his team at the first big hit: in the main team, or the away reason of `situation.away_at`, R-335; the
+    group he stands in, `situation.groups_at`, with its numbers [his side, theirs] and place); "monk" (the nearest backline monk h, alive at the first big
+    hit: his distance then and what he was doing from NO_MONK_LOOK_S before it to the death, measurement B's item 9: on a flag, on an NPC, keeping a team
+    mate alive in another fight, casting in the victim's fight (on him, a team mate near him or an enemy), casting only on himself, moving and casting nothing, standing still); "before" (whether h was in range of the victim at
+    any tenth of the NO_MONK_LOOK_S before the first big hit, and if so from when and who moved out: each one's step along the line between them, the
+    trace's reading). Stored, read by no play: "alive" (each team's living players over the map, [his, theirs]) and "flags" (each team's flag carried, by whom,
+    and who holds the stand). Rounded to the reading second of the first big hit where a second is needed."""
+    import math, situation as SI
+    from common import CAST_R
+    F, m, M = E.F, E.m, E.M
+    s, foe = int(first), 3 - tm
+    aw = SI.away_at(M, s).get(a)
+    g = next((g for g in SI.groups_at(M, s) if a in g["ids"][tm]), None)
+    where = {"why": "main team" if aw is None else aw["why"], "phase": (aw or {}).get("phase"),
+             "group": None if g is None else [len(g["ids"][tm]), len(g["ids"][foe])], "place": None if g is None else g["place"]}
+    if g is not None and not isinstance(where["place"], str): where["place"] = M.place_words(*g["place"]) if isinstance(g["place"], (list, tuple)) else str(g["place"])
+    alive = [sum(1 for b in M.st.players[k] if M.AL[b][s]) for k in (tm, foe)]
+    car = set(M.st.carrier(s))
+    own, since = M.st.stand_owner(s)
+    flags = {"own_carried_by": next((m.roles[b] for b in car if m.team(b) == tm), None), "their_carried_by": next((m.roles[b] for b in car if m.team(b) == foe), None),
+             "stand": None if own is None else m.tag[own]}
+    out = {"where": where, "alive": alive, "flags": flags, "monk": None, "before": None}
+    if h is None: return out
+    pos = lambda z, u: (lambda q: None if not q else (q["x"], q["y"]))(m.snap(z, u))
+    T1, Ts = int(round(first * 10)), int(round(td * 10))
+    T0 = T1 - NO_MONK_LOOK_S * 10
+    # what he was doing, from NO_MONK_LOOK_S before the first big hit to the death (item 9's reading)
+    kinds = collections.Counter()
+    for e in F.ev:
+        if e[0] is None or e[0] < T0 or e[0] > Ts or e[2] != h or e[1] not in ("cs", "hl"): continue
+        b = e[3]
+        if b is None or b == h: k = "self"
+        elif b == a: k = "victim"
+        elif b in m.PL:
+            dv = m.dist(b, a, e[0])
+            k = "enemy" if m.team(b) != tm else ("mate here" if dv is not None and dv <= CAST_R else "mate elsewhere")
+        else: k = "npc"
+        kinds[(e[1], k)] += 1
+    path, prev = 0.0, None
+    for u in range(T0, Ts + 1, 10):
+        q = pos(h, u)
+        if q and prev: path += math.dist(q, prev)
+        if q: prev = q
+    casts = sum(v for (c, _), v in kinds.items() if c == "cs")
+    carrying = any(c["a"] == h and c["s"] <= td and c["e"] >= first - NO_MONK_LOOK_S for c in M.st.carries)      # seconds (`GameState.carries`)
+    doing = ("on an NPC" if kinds[("cs", "npc")] or kinds[("hl", "npc")] else "keeping a team mate alive in another fight" if kinds[("cs", "mate elsewhere")]
+             else "carrying a flag" if carrying else "standing still, casting nothing" if not casts and path < STILL_PATH else "moving, casting nothing" if not casts
+             else "casting only on himself" if not any(v for (c, k), v in kinds.items() if c == "cs" and k != "self") else "casting in the victim's fight")
+    d0 = _far(F.dist(h, a, first))
+    out["monk"] = {"who": m.roles[h], "at_hit": None if d0 >= 1e9 else int(round(d0, -1)), "doing": doing, "walked": round(path),
+                   "casts": {f"{c} {k}": v for (c, k), v in sorted(kinds.items())}}
+    last = None
+    for u in range(T0, T1 + 1):
+        p_, q_ = pos(h, u), pos(a, u)
+        if p_ and q_ and math.dist(p_, q_) <= CAST_R: last = u
+    if last is None: out["before"] = {"in_range": False}; return out
+    P0h, P0a, P1h, P1a = pos(h, last), pos(a, last), pos(h, T1), pos(a, T1)
+    if None in (P0h, P0a, P1h, P1a): out["before"] = {"in_range": True, "s_before": round((T1 - last) / 10, 1), "moved": None, "not_read": "a position is missing"}; return out
+    d_0 = math.dist(P0h, P0a)
+    ux, uy = (P0h[0] - P0a[0]) / max(d_0, 1), (P0h[1] - P0a[1]) / max(d_0, 1)
+    ma = max((P1h[0] - P0h[0]) * ux + (P1h[1] - P0h[1]) * uy, 0)
+    va = max(-((P1a[0] - P0a[0]) * ux + (P1a[1] - P0a[1]) * uy), 0)
+    sm = ma + va
+    moved = "neither" if sm < MOVED_NONE else "the monk" if ma >= MOVED_SHARE * sm else "the victim" if va >= MOVED_SHARE * sm else "both"
+    out["before"] = {"in_range": True, "s_before": round((T1 - last) / 10, 1), "moved": moved, "monk_away": round(ma), "victim_away": round(va)}
+    return out
+
+
+NO_MONK_WHERE = {"main team": "with his team's main group", "split": "on a split", "defending": "defending", "back": "coming back", "other": "away from his team's main group", "dead": "counted dead already at that second (the away list's reading of the second)"}
+
+
+def no_monk_lines(x, start="the first big hit"):
+    """Round 8, Job 4 (R-1122): the three facts of a death with no monk in range, in his order, with no fault word: where he was and with whom, the nearest
+    monk and what he was doing, whether a monk had been in range in the NO_MONK_LOOK_S before and who moved out. [] for a record written without them."""
+    if not x: return []
+    w = x["where"]
+    wh = ("running the flag" if w["phase"] == "carrying" else "going back for the flag") if w["why"] == "running" else NO_MONK_WHERE.get(w["why"], w["why"])
+    grp = (f", in a group of {w['group'][0]} against {w['group'][1]}" if w["group"][1] else f", in a group of {w['group'][0]} with no enemy in it") if w.get("group") else ""
+    L = [f"Where he was: {wh}{grp}" + (f" at {w['place']}" if w.get("place") else "") + f" at {start}."]
+    mk = x.get("monk")
+    if mk:
+        L.append(f"Nearest monk: {mk['who']}, " + (f"{mk['at_hit']:,} away at {start}" if mk["at_hit"] is not None else f"with no position at {start}")
+                 + f"; from {NO_MONK_LOOK_S} s before it to the death he was {mk['doing']}.")
+    b = x.get("before")
+    if b:
+        if not b["in_range"]: L.append(f"Monk in range before: {mk['who']} was not in range of him in the {NO_MONK_LOOK_S} s before {start}.")
+        elif b.get("moved") is None: L.append(f"Monk in range before: {mk['who']} was in range of him {b['s_before']} s before {start}; who moved out is not read ({b.get('not_read')}).")
+        else: L.append(f"Monk in range before: {mk['who']} was in range of him {b['s_before']} s before {start}; "
+                       + ("neither moved away: it was a step at the edge of range." if b["moved"] == "neither" else f"{'both moved' if b['moved'] == 'both' else b['moved'] + ' moved'} out of range."))
+    return L
+
+
 def death_rulings(E, d, a, tm, td, r):
     """His rulings of 2026-11-27 (night) on a death's account, R-811 to R-819, read on the record `deaths` has built:
     a missed prot is listed only where it would have saved him, a missed heal on a spike the same (a burst and a death with no spike keep theirs), each
@@ -2841,6 +2942,8 @@ def death_rulings(E, d, a, tm, td, r):
     near = min(((_far(F.dist(h, a, d["first"])), m.roles[h]) for h in mk), default=None)
     d["nearest"] = None if near is None or near[0] >= 1e9 else [near[1], int(round(near[0], -1))]
     d["reach_at_hit"] = reach_at_hit(E, a, [h for h in mk if m.roles[h] in d["in_reach"]], d["first"], td)
+    if not d["in_reach"]:                                  # round 8, Job 4 (R-1122): no monk in range, measured and stated, no fault
+        d["no_monk"] = no_monk_facts(E, a, None if near is None or near[0] >= 1e9 else next(h for h in mk if m.roles[h] == near[1]), tm, d["first"], td)
     d["npc_20"] = npc_over_death(E, a, td)
     nt = [x for x in d["no_chance"] if x.get("no_time")]
     d["too_fast"] = bool(d["spike"] and nt and all(x["no_time"]["why"] == "fast" for x in nt) and len(nt) == len(d["no_chance"])
@@ -3291,6 +3394,7 @@ def death_lines(d, trig=None):
     for x in d.get("reach_at_hit") or ():                # round 8, item A5: a monk in reach who was out of range at the first big hit, and when he came in range
         L.append(f"In range: {mine(x['who'])} "
                  + (f"was {x['at_hit']:,} away at {start}" if x["at_hit"] is not None else f"had no position at {start}") + f", in range {x['in_from_s']} s after it.")
+    L += no_monk_lines(d.get("no_monk"), start)          # round 8, Job 4 (R-1122): the facts of a death with no monk in range, stated, never a fault
     # what was no fault, and why (R-815): no monk in range before all else, then too fast, then each monk's own reason
     if not d.get("in_reach") and "in_reach" in d and not any(x.get("self") for x in d["faults"]) and not d["no_chance"]:
         L.append("No fault: no monk in range" + (f" (the nearest, {d['nearest'][0]}, at {d['nearest'][1]:,})." if d.get("nearest") else "."))

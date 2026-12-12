@@ -2260,6 +2260,15 @@ index pointing here. Read the section for a reading before changing it, and keep
   the faults and "heal ready and not cast" are unchanged. Development set: 1,458 deaths carry both keys and nothing else in a death moved; 47 deaths' NPC
   share crosses a tenth over the 20 s (16 fall below); 129 had a monk in reach out of range at the hit (71 every one), back in a median 1.6 s. HC v Men
   4:12 (Prot 1,380, +2.0 s), 7:50 (7 Monk 2,160, +3.1 s), 9:56 (211 of 472 from NPCs over 20 s, 10 in the sum).
+- Round 8, Job 4 (fa40-read-1 section 5; R-1122: measured and stated, no fault). A death with no backline monk in range (`in_reach` empty)
+  carries `no_monk` (`no_monk_facts`), said by `no_monk_lines` in his order with no fault word: "Where he was:" (in the main team or the
+  away reason of `situation.away_at` at the first big hit's second, with his group's numbers and place from `situation.groups_at`);
+  "Nearest monk:" (the death's `nearest`, his distance at the first big hit and what he was doing from 10 s before it to the death:
+  measurement B item 9's reading, a walk under 300 with no cast "standing still"); "Monk in range before:" (that monk within 1,250
+  at any tenth of the 10 s before, and who moved out, each one's step along the line between them: under 100 neither, two thirds or
+  more one of them, else both; the trace's reading in r8-traces section 4, the count R-1122 cites). Stored only: `alive` (each team's
+  living players) and `flags` (each team's carrier, the stand's holder). Development set: 581 deaths (86 with no monk alive); 406
+  never in range in the 10 s, 89 in range (monk 57, victim 21, both 8, neither 3); all 495 the trace read agree on both readings.
 
 ## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 ### 40. The TQs
