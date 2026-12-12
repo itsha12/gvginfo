@@ -98,9 +98,11 @@ GLOSSARY = [
     ("stand", "who holds the flag stand: 1 own team, 0 nobody, -1 the enemy"),
     ("boost clock", "seconds until the stand holder's next morale boost (every 2 minutes held): + when own boost is coming, - when the enemy's is, 0 when nobody holds"),
     ("time down", "enemy minus own seconds until all dead players are back: positive means the enemy has more time down than own team, so more is good for own team"),
-    ("main", "the team's main group (players within 2,500 units of each other, not splitting or running), as the older readings read it; the round 5 records read the main team instead: the players who are not away (see that section)"),
-    ("the main fight", "where the two teams' main groups meet. The families, the win model and the known truths read it as the older readings do: "
-                       "the two main groups within 2,500 units of each other; the round 5 records read it as the fight holding most of each team's main team (see that section)"),
+    ("main", "the team's main team: the part of the team that is not away on a split, a run or a defence (R-335), its name moving only to another part that holds it 12 s (round 7). "
+             "The plays, the stored facts and the round 5 records read it. The win model alone still reads the older main group: the largest group of living players, each within 1,300 units of another"),
+    ("the main fight", "the fight holding most of each team's main team, told from who is fighting whom each second (round 7: a player is in a fight when he acts on an enemy in it, R-1110). "
+                       "The numbers, split and push plays read it, and so do the families and the known truths, which are counted from those plays. "
+                       "The win model alone still reads the older main fight: the two teams' main groups within 2,500 units of each other"),
     ("the counted matches", "the matches the engine learns from and is tested on: games from 6 September 2026 on, once a Train batch has taken them in, "
                             "less games with a henchman and three games kept only as tests (about a thousand today). A part of this page may count a "
                             "match or two fewer where a match gives it nothing to read, so the totals of its sections can differ by that much"),

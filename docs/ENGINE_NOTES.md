@@ -291,6 +291,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   situation with no clear decision as context, with no call (R-488).
 
 ### 11. Which part of a divided team is the main team
+- **Both switches are on by default on main** (round 7's merge, 11 December 2026): the fights switch (`common.FIGHT_BUILD`) and the main-team switch
+  (`common.MAIN_BUILD`); `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` reads as before them. Tested by round 7's second trial, Train batch run 48820757728
+  from `round-7` 2fb1547f (322 Classic pass, 0 fail; 15 truths hold; 0 errors in 1,010 games; its plays the first trial's, run 48808148065, play for
+  play); the switch-off build differs from main's plays before the merge in `facts3.split_space` only (section 52).
 - Which part of a divided team is its main team is read in one place, `Moments.main_team` on the branch. His guide of
   2026-11-17 is built there (`HOME_GUIDE`): a split is almost never in its own base, and a small group at home with
   its main team elsewhere is most likely a defence. It is a guide, not a ruling, and not to be applied strictly: it
@@ -363,7 +367,7 @@ index pointing here. Read the section for a reading before changing it, and keep
   and every stored record equals main's (checked part by part on the development set); with it on they read `Moments.main_alive`.
 
 - **The hold of the main team's name (the main-team rebuild, step 4 as it closed; `Moments.main_team` with `common.MAIN_BUILD`, `GVG_MAIN_BUILD=1`;
-  off by default; Step 5 closed with the hold alone, section 13's last entry. He has answered on Apes v cope from 6:28 (R-1112) and hdm v Men 26:00
+  on by default since round 7 (on main since its merge); Step 5 closed with the hold alone, section 13's last entry. He has answered on Apes v cope from 6:28 (R-1112) and hdm v Men 26:00
   (R-1113); the name's step N2, below, was built from those answers and accepted by Fable Analysis 37's read 1).** Off, the plays are those of the fights switch
   alone, byte for byte. On, the chain of nearness, the judgement's lines, their order and what they remember are untouched: only the name that is
   told changes. An answer is *a move* when it shares fewer than half of the larger of the two sets with the name as told (the test of count 0d).
@@ -434,6 +438,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   nothing inside `main_team` may ask for a run.
 
 ### 12. A player counts in one fight only; numbers flickers
+- **Both switches are on by default on main** (round 7's merge, 11 December 2026): the fights switch (`common.FIGHT_BUILD`) and the main-team switch
+  (`common.MAIN_BUILD`); `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` reads as before them. Tested by round 7's second trial, Train batch run 48820757728
+  from `round-7` 2fb1547f (322 Classic pass, 0 fail; 15 truths hold; 0 errors in 1,010 games; its plays the first trial's, run 48808148065, play for
+  play); the switch-off build differs from main's plays before the merge in `facts3.split_space` only (section 52).
 - A player counts in one fight only (R-519): where the main fight and a split's fight stand within reach of one
   another, `Moments._numbers` gives each player both readings count to one of them (by whom he trades with, then whom
   he heals, then whom he stands with, then where he is moving), and `split_plays` asks through `fight_side`. Change it
@@ -602,8 +610,8 @@ index pointing here. Read the section for a reading before changing it, and keep
 
     **The fights switch is on by default on `r6-rebuild`** (9 December 2026; `common.FIGHT_BUILD`, `GVG_FIGHT_BUILD=0` reads as main does). With
     the key as it stands at the switch (main's at d339ec95, its `live_at` checks live and its `retires_at` checks retired): **322 Classic pass,
-    0 fail**, `jobs.selfcheck` 0, his two calls of a second hold on `fights_now`; switch off the plays file is main's byte for byte. On main the
-    switch stays off and the key's checks stay as filed until the round's merge. What the reading is now: the second by his rule (R-1110);
+    0 fail**, `jobs.selfcheck` 0, his two calls of a second hold on `fights_now`; switch off the plays file is main's byte for byte. On main it is
+    on by default since round 7's merge (11 December 2026, the key's `live_at` checks live and its `retires_at` checks retired). What the reading is now: the second by his rule (R-1110);
     `_followed` on it with mend A (the hold reads acts made, never acts to come) and mend D (a player who has joined another followed fight and
     stays there JOIN_S has left his old one). Measured and not built, each with its score at the time: acts to come left out of the reading by
     acts (step 1: 311 pass, 11 fail); a following from R-350 and R-579 alone on the bare second (the five principles: 313 and 9); a fight of the
@@ -653,6 +661,10 @@ index pointing here. Read the section for a reading before changing it, and keep
     check on f1-572c-37 stays open.
 
 ### 13. When a split ends and what kills it
+- **Both switches are on by default on main** (round 7's merge, 11 December 2026): the fights switch (`common.FIGHT_BUILD`) and the main-team switch
+  (`common.MAIN_BUILD`); `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` reads as before them. Tested by round 7's second trial, Train batch run 48820757728
+  from `round-7` 2fb1547f (322 Classic pass, 0 fail; 15 truths hold; 0 errors in 1,010 games; its plays the first trial's, run 48808148065, play for
+  play); the switch-off build differs from main's plays before the merge in `facts3.split_space` only (section 52).
 - When a split ends and what kills it (2026-11-20, `split_plays` on the branch). The rest of a split's team is read at
   the second, not from the record (R-439): a player who went home from it is of the rest when the main team comes to
   the split (R-487). A player left on the enemy's ground by the others of his split who neither hits NPCs nor trades
@@ -723,7 +735,7 @@ index pointing here. Read the section for a reading before changing it, and keep
     ground 1; ohno v Book 16:16, Book's Mesmer walks past a front door inside ohno's base and the count of five "round the back" is four); "his
     guide of the base: the larger part away" is taken back at the next reading 7 times of 38, each time by the front-lane line. Both wait on his
     answer on Apes v cope from 6:28 (five out by the back, three held at home by four: the main team, or a split).
-- **A split record read by each member's own spells (the main-team rebuild, step 6a; R-439; with `common.MAIN_BUILD`, off; Fable Analysis 32's reads 1
+- **A split record read by each member's own spells (the main-team rebuild, step 6a; R-439; with `common.MAIN_BUILD`, on by default since round 7; Fable Analysis 32's reads 1
   and 2, Fable Analysis 33's read 1; hand-ins `rebuild-step6a.md`, `rebuild-step6b.md`, `rebuild-step6c.md`).** His sentence: "who is on a split is who
   is there at that moment, not everyone the split ever had". With the switch, `_attempt` keeps on the record each member's own spells (`spans`), each
   defender's and each went-home player's spells on the answer (`spells`), each went-home player's own first second at home (`went_back_at`) and when
@@ -3053,3 +3065,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   13:14, merged at 13:19 (Step 0: 13:19); Men v hold 572c2f95, 9:18 to 10:40, merged at 11:04 (Step 0: 11:07; Men's main team at 10:40 is its
   Ranger alone, so the other group is that one player; reported, not tuned, R-465). 348 turns: `split_moving` read at 334, `defenders` at 261,
   `help` at 182, `monk_in_range` at 133 (fae27012: not by its last reading, 7:08).
+- With both switches off, after round 7's join (11 December 2026, the merge builder's step 2). The joined tree's plays file with
+  `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` is not main's of before the merge byte for byte: it differs in `facts3.split_space` alone, in 71 of the 82
+  development games (its per-second `readings`, `in_fight`, `in_fight_n`, `enemies`, `outnumbered_s`, and some `turns`); every play, record and
+  error is the same. Why: `split_space` reads `M._followed()`, and round 7 rebuilt `_acts_raw` (the fights of a second by his rule, R-1110) and
+  `_followed` (mend D), neither behind the fights switch (it chooses only `_groups_by_acts` or `_groups_by_chain`). So its docstring's "the same with the switch on
+  or off" holds for which fight is read, not for the reading of it. A stored fact no play reads (R-496); the co-ordinator counted the check
+  as met (11 December). With both switches on, as main runs, `split_space` is new beside every play and the plays are unchanged.

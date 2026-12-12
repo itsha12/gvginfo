@@ -2,6 +2,16 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-11 (round 7 merged into main: round-7 40485f9b, main 427da29f; trials 48808148065 and 48820757728)
+- round-7 = r6-rebuild 40630f47 + main (twice more: set p5 and the documents; no conflict after the first). Both switches on by default
+  on main: the fights switch (`common.FIGHT_BUILD`) and the main-team switch (`common.MAIN_BUILD`); `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` reads as before.
+- Second trial 48820757728 (round-7 2fb1547f): 322 Classic pass, 0 fail; 15 truths; 0 errors in 1,010 games; plays equal to the first trial's.
+- Development set on round-7 40485f9b, main's key 843daa27: 0 errors, self-check 0, 322 pass, 0 fail; set p5: its 12 open checks not met
+  (round 8), its 24 other checks met. Development check on main: run 48925201573.
+- ENGINE_NOTES 11 to 13: both switches on, the trial named; 52: with both off, `facts3.split_space` differs from main's in 71 of 82 games.
+- Model page: the glossary's "main" and "the main fight" say which readers take round 7's (the plays, facts, families, truths) and that the
+  win model alone reads the older main group; `knowledge/model.md` made again from the second trial's files.
+
 ## 2026-12-11 (R-1116 filed: R-1028 as he accepted it; documents only)
 - R-1116: Fable reads output an Opus session produced; it runs a check itself only for one game or one count, in
   minutes, when its next line depends on it; runs over all the development games go to an Opus builder unless that
