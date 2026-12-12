@@ -2252,6 +2252,14 @@ index pointing here. Read the section for a reading before changing it, and keep
   - `docs/engine_notes/44-marks-actioned.md`: His marks actioned: Men v Crew, RACK v hdm and Men v NwAy, R-839 to R-842, balling, Shadow Shroud, the sum, his two reading changes (R-811 to R-862).
   - `docs/engine_notes/44-round-2.md`: Round 2 on `round2-reading`: running the engine on his computer, the checks of the data, the lists file, saving a flag run, the obelisk's check (R-908 to R-937).
   - `docs/engine_notes/44-readability-tests-and-usual-rank.md`: The words of the readability tests of 2026-11-29, the Execution view's rows, and the usual rank with the digest, round 1 (R-860 to R-906).
+- Round 8, items A4 and A5 (fa39-read-2 section 3; branch `r8-death-facts`). Each death of `deaths` now also carries `npc_20`: what the enemy landed on him over the
+  death's own 20 s (R-985, `DEATH_Y_S`), by their players and by their NPCs (`Forensics.taken`, degen apart as in the ledger), beside the ledger's window, which runs from
+  the start of the damage (a median of 3.7 s); and `reach_at_hit`: each monk in reach who was out of range at the first big hit, his distance then and the
+  seconds after it at which he was first in range (a monk in reach never found in range stops the run, R-460). The death's lines say both: "NPC damage: ...
+  in the 20 s before his death ...; N of it in the sum" and "In range: X was D away at the first big hit, in range S s after it". The ledger, the sum,
+  the faults and "heal ready and not cast" are unchanged. Development set: 1,458 deaths carry both keys and nothing else in a death moved; 47 deaths' NPC
+  share crosses a tenth over the 20 s (16 fall below); 129 had a monk in reach out of range at the hit (71 every one), back in a median 1.6 s. HC v Men
+  4:12 (Prot 1,380, +2.0 s), 7:50 (7 Monk 2,160, +3.1 s), 9:56 (211 of 472 from NPCs over 20 s, 10 in the sum).
 
 ## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 ### 40. The TQs
@@ -2613,6 +2621,13 @@ index pointing here. Read the section for a reading before changing it, and keep
   amendment 4 counted with C32's patch (only `Forensics.danger`'s line).
 - For the fit's list (R-1055): amendment 3's `knocked_down_now` in the deaths model (3,569 unlisted 'k' reads), amendment 4's share
   line (it moves death rows he marked), and 47's end-death cut.
+- Round 8, item A6 (fa39-read-2 section 3; card 17; branch `r8-death-facts`): `second_fight(M, plays, attempts, pressure)` sets `facts3["second_fight"]` on every
+  numbers play of the second fight (`fight` "second"): over the play's seconds, with the players the engine counts in that stretch at each reading, each pair
+  [this play's team, the other]: damage, skills and attacks started on a counted player of the other side, players, damage dealers (not a backline monk,
+  R-698), the smaller side by the play's own numbers and whether it has a damage dealer, kill attempts (spike, pressure) on a counted player and deaths.
+  No play reads it and none moved (R-496); a stretch not found stops the run (R-460). Development set: 29 plays, `facts3` alone changed (`compare.py`);
+  9 with no damage dealer on the smaller side, 13 with a kill attempt, 2 with a death. Its figures equal r8-measure-B item 3's at HC v Men 17:26.
+
 ### 49. Round 4 joined: the state each second, its stretches, the moments found from it, and R-1064 in the kill ratios (R-1070 to R-1085; branch `engine-round-4`)
 - What is joined (branch `engine-round-4`, from c8fb1857). Each piece was joined from its own branch and checked before the next:
 

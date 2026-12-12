@@ -2775,6 +2775,35 @@ def hurt_before(E, a, first):
     return [{"skill": o["skill"], "on": o["on"], "n": o["n"], "amount": round(o["amount"]), "from": max(o["at"]), "to": min(o["at"])} for o in out.values()]
 
 
+DEATH_Y_S = 20              # R-985: Time Y of a death, the death's own 20 s; NPC damage at a death is also read over it (round 8, item A4)
+
+
+def npc_over_death(E, a, td):
+    """Round 8, item A4 (R-985): what the enemy landed on a over the death's own DEATH_Y_S up to his death, by their players and by their NPCs (`Forensics.taken`,
+    the reading the sum's ledger uses, degen left apart as the ledger keeps it). Kept beside the ledger, whose window runs from the start of the damage: the
+    death says both. {"from", "npc", "players"}."""
+    tk, _ = E.F.taken(a, td - DEATH_Y_S, td)
+    return {"from": round(max(0.0, td - DEATH_Y_S), 1), "npc": round(tk["npc"]), "players": round(tk["hit"])}
+
+
+def reach_at_hit(E, a, monks, first, td):
+    """Round 8, item A5: of the monks in reach (`Forensics.in_reach`: within CAST_R at any tenth from the first big hit to the death), those who were out of
+    range at the first big hit, each with his distance then (None where he has no position) and the seconds after the hit at which he was first in range.
+    A monk in reach who is never found in range here is a fault of the reading and stops the run (R-460). [{"who", "at_hit", "in_from_s"}]."""
+    from common import CAST_R
+    F, m, out = E.F, E.m, []
+    for h in monks:
+        d0 = _far(F.dist(h, a, first))
+        if F.alive(h, first) and d0 <= CAST_R: continue
+        u, back = first, None
+        while u <= td + 1e-6:
+            if F.alive(h, u) and _far(F.dist(h, a, u)) <= CAST_R: back = round(u - first, 1); break
+            u += .1
+        if back is None: raise RuntimeError(f"reach_at_hit: {m.roles[h]} is in reach of {m.roles[a]} ({first} to {td}) but never in range (R-460)")
+        out.append({"who": m.roles[h], "at_hit": None if d0 >= 1e9 else int(round(d0, -1)), "in_from_s": back})
+    return out
+
+
 def death_rulings(E, d, a, tm, td, r):
     """His rulings of 2026-11-27 (night) on a death's account, R-811 to R-819, read on the record `deaths` has built:
     a missed prot is listed only where it would have saved him, a missed heal on a spike the same (a burst and a death with no spike keep theirs), each
@@ -2811,6 +2840,8 @@ def death_rulings(E, d, a, tm, td, r):
     d["in_reach"] = [m.roles[h] for h in mk if F.in_reach(h, a, d["first"], td)]
     near = min(((_far(F.dist(h, a, d["first"])), m.roles[h]) for h in mk), default=None)
     d["nearest"] = None if near is None or near[0] >= 1e9 else [near[1], int(round(near[0], -1))]
+    d["reach_at_hit"] = reach_at_hit(E, a, [h for h in mk if m.roles[h] in d["in_reach"]], d["first"], td)
+    d["npc_20"] = npc_over_death(E, a, td)
     nt = [x for x in d["no_chance"] if x.get("no_time")]
     d["too_fast"] = bool(d["spike"] and nt and all(x["no_time"]["why"] == "fast" for x in nt) and len(nt) == len(d["no_chance"])
                          and not any(x["kind"] in ("prot", "heal") for x in d["faults"]) and not d.get("landed") and not d.get("begun"))
@@ -3085,6 +3116,11 @@ def death_lines(d, trig=None):
     elif d.get("kept"): L = [head + f"with no spike on him, kept at or under {DANGER_HP} health from {clk(d['first'])}: {d['dmg']} landed in those {sp['s']} s.{tail}"]
     else: L = [head + f"with no spike on him: {d['dmg']} landed between {clk(d['first'])} and his death.{tail}"]
     if d.get("ledger"): L.append(say_sum(d["ledger"]))
+    n20 = d.get("npc_20")                                # round 8, item A4: NPC damage over the death's own 20 s (R-985) beside the sum's, where either has any
+    if n20 and (n20["npc"] or (d.get("ledger") or {}).get("npc")):
+        tot = n20["npc"] + n20["players"]
+        L.append(f"NPC damage: {n20['npc']:,} of the {tot:,} the enemy landed on him in the {DEATH_Y_S} s before his death came from their NPCs ({round(100 * n20['npc'] / tot) if tot else 0}%)"
+                 + (f"; {(d.get('ledger') or {}).get('npc') or 0} of it in the sum." if d.get("ledger") else "."))
     if d.get("took"): L.append(f"His death took the {' and the '.join(d['took'])} with it (a pact kill).")
     if d.get("nothing_landed"): return _head_faults(L + ["No fault: the record does not show what killed him."])
     for hb in d.get("hurt_before") or ():
@@ -3252,6 +3288,9 @@ def death_lines(d, trig=None):
         art = lambda n_: f"{'an' if nm(n_)[:1] in 'AEIOU' else 'a'} {nm(n_)}"
         if B_: L.append("Attempted, failed: " + "; ".join((f"{self_(mine(b[4]))} began {art(b[1])} {ba(b[2])} {start}" if len(b) > 4 and b[4] else f"{art(b[1])} begun {ba(b[2])} {start}")
                                                           + f" ({how(b[1], b[2], b[3])})" for b in B_) + ".")
+    for x in d.get("reach_at_hit") or ():                # round 8, item A5: a monk in reach who was out of range at the first big hit, and when he came in range
+        L.append(f"In range: {mine(x['who'])} "
+                 + (f"was {x['at_hit']:,} away at {start}" if x["at_hit"] is not None else f"had no position at {start}") + f", in range {x['in_from_s']} s after it.")
     # what was no fault, and why (R-815): no monk in range before all else, then too fast, then each monk's own reason
     if not d.get("in_reach") and "in_reach" in d and not any(x.get("self") for x in d["faults"]) and not d["no_chance"]:
         L.append("No fault: no monk in range" + (f" (the nearest, {d['nearest'][0]}, at {d['nearest'][1]:,})." if d.get("nearest") else "."))
