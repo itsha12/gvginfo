@@ -8,14 +8,19 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **The larger part round the back, the smaller on the flag: which is the main team?** (fa40-read-1 q1) hdm v hook
-   0:08-2:20 (hdm's five at hook's back door, three at the stand) and ohno v NwAy 1:10-1:42 (card 22). (a) the part round
-   the back is the split whatever its size (recommended; how he called Crew v hook 4:40, Apes v cope 6:28, hdm v Men
-   26:10); (b) size decides (R-1108). **Q2, a confirmation:** two doors or bases are two splits; strung out at one door
-   or one lane is one split; a player is on the split from when he arrives (R-1093, R-421, card 7).
+1. **Men v hold 13:08-13:36: which three are Men's main team?** (fa41-read-2 q1) Men's 7 Monk, AoB Derv, Ritualist 2
+   fight five of hold at hold's back door; Hammer, Prot, Ranger in the field. His old correct row: Men's main fight.
+   (a) the three at the back door are a split, the field three the main team (recommended: R-1123 and the flag-side
+   rule); (b) the back-door three are the main team, as the row has it.
+   https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map at 13:08.
+   **Q2. hold v Men 4:50-5:22: Men's main team at home or at hold's front door?** 7 Monk, Mesmer, Prot at hold's front
+   door v four; AoB Derv, Ritualist 1, Ranger at Men's back door, Hammer (flags) at home. (a) the four at home are the
+   main team, the three out a split (recommended, less sure; his Men v hold 18:20 ruling); (b) the three at the front
+   door are the main team. Positions being printed by builder sp8-ob-1.
+   https://gvg.report/report/b870f84e-b838-5f2a-ae83-b1e25499d9ee#map at 4:52.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
-**Answered 11-12 Dec (to be filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
+**Answered 12 Dec: R-1123 (a), R-1124 (agree). Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
 reading that I can make" (no check); card 17 "No one attacking and it's short"; card 1 "c)" (Dz's split of one, hold's
 Ritualist defending: round 7's own loss, like card 6); round 8 "Yes"; walked distance "a), maybe c)"; deaths with no
 monk in range: "maybe we just measure for now" with his rule of thumb (monk's fault when the team should play offensive,
