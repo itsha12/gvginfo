@@ -8,10 +8,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. Comes after Fable Analysis 40's read, with its rows: (a) players away in two places, one split or two (card 7 against
-   twelve older rows he marked correct); (b) walked distance: at his rows walls cut a fight in two 53 times, 32 with a
-   hit across, 9 with only a heal across (Men v hold 6:52 and 10:52: hold's Prot heals into the other part), 12 with
-   nothing: does a heal across make it one fight? His word (12 Dec) on q1 was "I think a) ... might be c)".
+1. **The larger part round the back, the smaller on the flag: which is the main team?** (fa40-read-1 q1) hdm v hook
+   0:08-2:20 (hdm's five at hook's back door, three at the stand) and ohno v NwAy 1:10-1:42 (card 22). (a) the part round
+   the back is the split whatever its size (recommended; how he called Crew v hook 4:40, Apes v cope 6:28, hdm v Men
+   26:10); (b) size decides (R-1108). **Q2, a confirmation:** two doors or bases are two splits; strung out at one door
+   or one lane is one split; a player is on the split from when he arrives (R-1093, R-421, card 7).
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 11-12 Dec (to be filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
