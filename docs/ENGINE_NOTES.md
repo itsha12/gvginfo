@@ -18,7 +18,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 10. The fresh start of 2026-11-15 and his grades
 - 11. Which part of a divided team is the main team
 - 12. A player counts in one fight only; numbers flickers
-- 13. When a split ends and what kills it
+- 13. When a split ends and what kills it (11 to 13: build log `docs/engine_notes/11-13-log.md`)
 - 14. When a split starts
 - 15. How flags are told on the page
 - 16. A push on a flagger
@@ -357,18 +357,8 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   2026-11-17 is built there (`HOME_GUIDE`): a split is almost never in its own base, and a small group at home with
   its main team elsewhere is most likely a defence. It is a guide, not a ruling, and not to be applied strictly: it
   gives way to his marks, to an even divide (R-335) and to a held base (R-506), and it is never cited as a ruling.
-- Item 14c (branch `r5-main-team`, 7 December): `Moments.main_alive(tm, t)` (the main team's living players) is read
-  in place of the largest group (`Moments.MAIN`) by `facts.main_counts`, `facts.level_seconds`, `facts3.monk_move`
-  (with the other side's place at +15 and +30 s), `facts3.home_moves` and reading 3 (`tested.res_facts`), one commit
-  each. The legs (`away`, `_purpose`) were moved and reverted (fc2ba66a, then its revert): they wait on item 9. No
-  grouping changed; `MAIN` is still built, and read only by the legs. On the
-  development set: 323 Classic pass at every step; the facts readers move no play; the legs move 61 plays (pushes on a
-  flagger, through "going back"), and the flag lead (which reads "going back"). Hand checks, ten a reader, in the
-  notes folder (`r5-14c.md`): the swap is right where the largest group was a split far away, wrong where the main team
-  is a pair with the flag while the fight is elsewhere, where it chains a player 1,400 to 1,600 away (`main_team` makes
-  its own chain at FIGHT_LINK every 2 s, item 9's to cure), and where its label jumps from one group to another (read
-  as a move home). The numbers play's job pairs the two main teams wherever they stand; level seconds, which keep only
-  seconds where one fight holds both main teams, came out right.
+- Item 14c (branch `r5-main-team`, 7 December), its build and hand checks: moved word for word to `docs/engine_notes/11-13-log.md`
+  (R-1146); its readers as joined are the entry "The readers of the main team", below.
 
 - **Which groups are which (round 6, item 2; R-335, R-1091 to R-1094; `Moments._team_groups`, `_named`, `named`, `group_names`; with the fights switch
   only, a stored fact, no play reads it; a first build, not ready, R-496).** Each team's groups are followed as the fights are: two of a team's
@@ -598,13 +588,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     as he marked; hold v RACK 1:58), not HC v cope 1:20, and reads Men v RACK's chase its own fight from 15:12 (15:00 with both teams asked: at
     15:00 to 15:10 one team's monks still reach). Counts with it: two fights in one group 1,514 s, groups over 4,000 across 11,648, membership
     changes 41.9. His rows (322 Classic, main's key at 806e64f5): both teams asked 314 pass, 8 fail; one team 316 pass, 6 fail; off 322, 0.
-  - *The count, development set (82 matches, 1,536 match-minutes, every second second; chain / the mends / step 1 / steps 2 and 3 / raw with
-    step 1).* Strict two fights in one group 2,638 / 618 / 666 / 664 / 382 s; groups over 4,000 across by reach 14,252 / 8,588 / 9,192 / 8,830 /
-    1,668; over 5,000 5,144 / 1,846 / 2,034 / 1,944 / 230; membership changes a match-minute 58.5 / 53.2 / 50.0 / 47.2 / 74.7; numbers changes
-    71.0 / 60.4 / 57.2 / 53.9 / 91.0; median seconds the numbers hold 6 / 8 / 8 / 8 / 4 (mean 11.9 / 13.4 / 14.2 / 15.0 / 8.4); backline monk in
-    no fight while his team is in one 34,064 / 38,038 / 38,036 / 39,512; casting or attacking on nobody in reach 53,700 / 59,020 / 58,936 /
-    60,476; in no fight, all 221,400 / 233,914 / 233,708 / 238,510; standing within an aggro bubble of a player in a fight and in none 0 / 2,640
-    / 2,630 / 4,896 (step 2: a visit under JOIN_S is no join); a player in two fights 0 in all; `jobs.selfcheck` 0 in all.
+  - *The count across the builds of round 6* (chain, the mends, steps 1 to 3): moved word for word to `docs/engine_notes/11-13-log.md` (R-1146).
   - *Numbers in every fight a main team stands in (round 6, item 2, step 4; R-351): built and withdrawn into the main team's design.* `_numbers`
     reads the fight holding half of team 1's main team and, only failing that, team 2's, as before. Reading the other fight too, where the two
     main teams stand in two different fights, by a second run of the same stretches added 32 numbers plays on the development set and broke no
@@ -758,18 +742,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     JOIN_S running). It keeps a split a record holds and makes none. **321 pass, 1 fail** at the switch: f1-3d0f-20, HC v cope 4:28 to 5:44. HC's
     Prot leaves the split at 5:08 and is named with his main team from 5:18 to 5:32; the name slips off him for six seconds at 5:34 and his spell,
     joined across SPLIT_GAP_S whatever he did meanwhile, put him back on the split he had left (the step told at 5:16, a second at 5:28).
-  - *5a', measured, not built* (`rebuild-step5b/step5a_prime_measured.patch`): 5a with one clause, a player's running spell ends at any reading at
-    which he is named (R-511: "a player who goes from a split back to his main team has left it"). **322 pass, 0 fail**, `jobs.selfcheck` 0, the
-    switch off byte for byte, HC v cope's plays the hold's again key for key; history rows not holding 13 (the hold's twelve and s1-20, NwAy v hook
-    3:04). Figures, the hold alone / 5a / 5a': split records 507 / 471 / 477, none made and none lost; and for 5a / 5a': unchanged 396 / 409; ending later 72 (middle
-    34 s) / 64 (middle 25 s); inside the record before 36 / 30; games with a changed record 40 / 36; for all three again, records ending "main team joined" 153 / 94 /
-    102, of them by the nobody-left test with the split not all named 79 / 3 / 6, by the nobody-left test with the name on the split's players 25 /
-    41 / 43; the middle from the record's end to R-1094's merge 23.5 / 17.5 / 16.5 s. Plays against the hold alone, 5a': 6,351 the same, 491
-    changed, 159 gone and 148 new (split 113 and 115), of which 100 and 93 have a twin starting within 12 s. Named moments, 5a and 5a' alike: Crew v
-    hook fae27012, Crew's records 0:20 to 4:08 and 4:58 to 7:06 (his merge about 7:10; the hold 0:20 to 1:12, 2:42 to 4:08, 4:58 to 6:38); OG v cope
-    one record 0:16 to 24:16; Men v hold 9:18 to 10:54 (the hold 10:40; his 11:08); 옷옷옷옷 v RACK 9:28 to 10:52, routed; hold v RACK 7:00 to 12:18;
-    HC v Team 9:52 to 13:14, Apes v cope and ohno v Book unchanged; no record at hold v Men. A held split then ends at the merge or when the name
-    takes its players, whichever is first, and the second is the commoner.
+  - *5a', measured, not built:* moved word for word to `docs/engine_notes/11-13-log.md` (R-1146); built as part of step 6b, below.
   - *Why it is not built though it passes (Fable Analysis 31's read 3, the gone and new plays of two games read against the replay).* The record 5a'
     makes is the right one; what fails is everything in `split_plays` that asks something of a whole record, written when records were short.
     OG v cope 2:24 to 3:30: OG's Hammer and 8 Monk leave the back door and stand, named, with their main team at the stand; the one long record
