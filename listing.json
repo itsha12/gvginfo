@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T14:53:29.165Z",
+ "updated": "2026-12-13T01:17:06.517Z",
  "matches": [
   {
-   "id": "2d9bd55b-c6dc-567e-ab63-5efcaafc4ec4",
-   "date": "2026-12-05",
+   "id": "ef34c584-550e-58bb-a691-9da140a3bf5e",
+   "date": "2026-12-12",
    "map": "Warrior's Isle",
    "teams": [
-    "DUM",
-    "meow"
+    "BcS",
+    "Work"
    ],
    "winner": 1,
    "occasion": "automated",
@@ -47,6 +47,930 @@
     "tournament_occasion",
     "observed_match_clock"
    ]
+  },
+  {
+   "id": "08e555ad-41bc-5154-a2f6-fef3460ead5e",
+   "date": "2026-12-12",
+   "map": "Warrior's Isle",
+   "teams": [
+    "hold",
+    "MBP"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "86133dde-83fe-555d-a408-f2fbaadc95c8",
+   "date": "2026-12-12",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Apes",
+    "mddl"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "4dce1cfa-d76c-578a-a2fd-60c21146ad15",
+   "date": "2026-12-12",
+   "map": "Druid's Isle",
+   "teams": [
+    "MBP",
+    "mddl"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "0bf7e444-3cda-594a-a08f-e9d11802a8d2",
+   "date": "2026-12-12",
+   "map": "Druid's Isle",
+   "teams": [
+    "BcS",
+    "hold"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "0cf7bfbc-cdad-5409-aed9-ddbda8e075d4",
+   "date": "2026-12-12",
+   "map": "Burning Isle",
+   "teams": [
+    "mddl",
+    "hold"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "56f8e14b-6a78-5640-a1b3-aa1e4ed8c037",
+   "date": "2026-12-12",
+   "map": "Burning Isle",
+   "teams": [
+    "MBP",
+    "Work"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "04b37d4e-5bf5-5113-ac0c-98d68980635e",
+   "date": "2026-12-12",
+   "map": "Burning Isle",
+   "teams": [
+    "BcS",
+    "Apes"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "d8fd54bb-31c9-55b3-a88e-40d24ca11d01",
+   "date": "2026-12-12",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Work",
+    "meow"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "51cef949-e43e-51ed-a52a-4b4d3eb8606a",
+   "date": "2026-12-12",
+   "map": "Burning Isle",
+   "teams": [
+    "True",
+    "RV"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "566403d9-856f-54c9-a26b-6c2e5854db69",
+   "date": "2026-12-11",
+   "map": "Warrior's Isle",
+   "teams": [
+    "cope",
+    "Apes"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "249b7e15-85c3-5813-a2f1-0f35b5c6b251",
+   "date": "2026-12-11",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Men",
+    "Work"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "2efed55d-985e-5a86-a682-241265f3b241",
+   "date": "2026-12-11",
+   "map": "Druid's Isle",
+   "teams": [
+    "Work",
+    "Team"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "20f2705c-92cd-5265-aa30-332f5df081da",
+   "date": "2026-12-11",
+   "map": "Druid's Isle",
+   "teams": [
+    "cope",
+    "Men"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "92aae43d-3a9a-5dae-ae20-4bd7dfb41d15",
+   "date": "2026-12-11",
+   "map": "Burning Isle",
+   "teams": [
+    "Team",
+    "cope"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "31a76a5e-85de-5145-a577-cd75705acf8f",
+   "date": "2026-12-11",
+   "map": "Burning Isle",
+   "teams": [
+    "Apes",
+    "Men"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "68da2ca4-df4d-5a8b-a915-46b593e89cf0",
+   "date": "2026-12-10",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Apes",
+    "Team"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "f753e97a-3682-5872-acf3-9d13c7122e0d",
+   "date": "2026-12-10",
+   "map": "Warrior's Isle",
+   "teams": [
+    "HC",
+    "cope"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "553bee6b-3c11-5e71-a5f9-12996ad837c0",
+   "date": "2026-12-10",
+   "map": "Warrior's Isle",
+   "teams": [
+    "BcS",
+    "mddl"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "008565a1-95fe-5e2f-a4a4-87ea56fa4cfe",
+   "date": "2026-12-10",
+   "map": "Druid's Isle",
+   "teams": [
+    "cope",
+    "BcS"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "0ce73a4f-b5d6-5e89-a2e8-a6e1cd807e89",
+   "date": "2026-12-10",
+   "map": "Druid's Isle",
+   "teams": [
+    "mddl",
+    "Team"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "6f47c0ed-627e-57c8-ac2b-ab3f720e540b",
+   "date": "2026-12-10",
+   "map": "Druid's Isle",
+   "teams": [
+    "HC",
+    "Apes"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "aac742ef-0cc3-5417-a03a-8a206f095f08",
+   "date": "2026-12-10",
+   "map": "Burning Isle",
+   "teams": [
+    "mddl",
+    "Apes"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "846806a3-a27d-5b1e-ae62-6bd8a08b4b95",
+   "date": "2026-12-10",
+   "map": "Burning Isle",
+   "teams": [
+    "BcS",
+    "HC"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "5264a253-c216-5418-a010-7d2762371472",
+   "date": "2026-12-10",
+   "map": "Burning Isle",
+   "teams": [
+    "cope",
+    "Team"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "f50f7cd6-a09b-59ef-a60a-8a6f8b29530a",
+   "date": "2026-12-10",
+   "map": "Warrior's Isle",
+   "teams": [
+    "EDGE",
+    "MaRy"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "094d20ff-80da-5b0e-a032-a47dfb99578e",
+   "date": "2026-12-10",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "chic"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "3f19683b-75aa-5e88-a85c-4ad968995c60",
+   "date": "2026-12-10",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RACK",
+    "EDGE"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "3e55dfca-2396-5b55-a07b-33b1ee290a80",
+   "date": "2026-12-10",
+   "map": "Druid's Isle",
+   "teams": [
+    "RACK",
+    "EDGE"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "cbcb782e-bdfc-5cdb-aafa-ad25e5f60dff",
+   "date": "2026-12-10",
+   "map": "Druid's Isle",
+   "teams": [
+    "OG",
+    "DUM"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "5d1a18d7-46c0-521c-a533-78394a88752e",
+   "date": "2026-12-10",
+   "map": "Burning Isle",
+   "teams": [
+    "RACK",
+    "OG"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "7325da13-f449-5229-ad33-ed82383c458d",
+   "date": "2026-12-10",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "EDGE"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "ce068d25-ae0b-53f6-a5cf-d36297071554",
+   "date": "2026-12-10",
+   "map": "Burning Isle",
+   "teams": [
+    "chic",
+    "RV"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "72e64a1a-33d4-579d-a74f-d76c7e5901d0",
+   "date": "2026-12-09",
+   "map": "Warrior's Isle",
+   "teams": [
+    "chic",
+    "MBP"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "e9f8933f-3951-5b02-ae57-8f738f712ab6",
+   "date": "2026-12-09",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "DUM"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "5df371cd-4b43-5440-a68f-394050521c0e",
+   "date": "2026-12-09",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RJT",
+    "RACK"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "84d55c7a-4fc1-5a1a-ada7-60c81d6476ff",
+   "date": "2026-12-09",
+   "map": "Druid's Isle",
+   "teams": [
+    "RJT",
+    "OG"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "7c7dc9fc-0a54-5936-a79f-d05fb9e7f8c1",
+   "date": "2026-12-09",
+   "map": "Druid's Isle",
+   "teams": [
+    "RACK",
+    "chic"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "dcfc9eaa-955a-5138-a5c7-59302f5a7868",
+   "date": "2026-12-09",
+   "map": "Druid's Isle",
+   "teams": [
+    "DUM",
+    "MBP"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "e683cefe-2994-56d3-a6ec-c2c4b4c4bdd9",
+   "date": "2026-12-09",
+   "map": "Burning Isle",
+   "teams": [
+    "MBP",
+    "OG"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "c8a087df-771e-5bc6-aac8-dd7990700c5a",
+   "date": "2026-12-09",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "chic"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "3a2a00f5-3922-5c9a-ab6e-ddeb13d1f84b",
+   "date": "2026-12-08",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Team",
+    "mddl"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "08312301-3e0f-5e99-ad06-022018466ec8",
+   "date": "2026-12-08",
+   "map": "Warrior's Isle",
+   "teams": [
+    "hold",
+    "HC"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "ab79595f-c7d3-5f54-ae9f-af374dff84e8",
+   "date": "2026-12-08",
+   "map": "Warrior's Isle",
+   "teams": [
+    "hook",
+    "Book"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "92b3e71f-43e6-5748-a85e-95f3708a03f6",
+   "date": "2026-12-08",
+   "map": "Druid's Isle",
+   "teams": [
+    "mddl",
+    "hook"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "74cdc5b3-cbff-5697-a913-224fb2f045d7",
+   "date": "2026-12-08",
+   "map": "Druid's Isle",
+   "teams": [
+    "hold",
+    "Book"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "2f6f5097-3593-572a-a265-81641c324ad7",
+   "date": "2026-12-08",
+   "map": "Druid's Isle",
+   "teams": [
+    "HC",
+    "Team"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "47cea253-4b4c-5eae-a1ae-367d401c3344",
+   "date": "2026-12-08",
+   "map": "Burning Isle",
+   "teams": [
+    "Book",
+    "Team"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "98bd0984-93e1-5872-a38e-d5bc62b930a7",
+   "date": "2026-12-08",
+   "map": "Burning Isle",
+   "teams": [
+    "hold",
+    "hook"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "17f62385-1a6e-5f75-ab4b-3ca188aa4252",
+   "date": "2026-12-08",
+   "map": "Burning Isle",
+   "teams": [
+    "HC",
+    "mddl"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "1ec5907e-a57c-56c1-af27-ac83f68e3100",
+   "date": "2026-12-08",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Free",
+    "EDGE"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "de3bbfe7-8e6b-5f59-a012-1f2597464502",
+   "date": "2026-12-08",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RACK",
+    "chic"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "5a69e6dc-73d5-504d-a5b2-048a4b49350d",
+   "date": "2026-12-08",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "戦戦戦戦"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "1bb08011-a44f-5fb8-a98b-322e1d8ab20b",
+   "date": "2026-12-08",
+   "map": "Druid's Isle",
+   "teams": [
+    "OG",
+    "RACK"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "56702d6a-7486-549c-a581-5378fd406f7b",
+   "date": "2026-12-08",
+   "map": "Druid's Isle",
+   "teams": [
+    "chic",
+    "DUM"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "072c7b53-a035-58c9-a1c4-67f1e58e9add",
+   "date": "2026-12-08",
+   "map": "Burning Isle",
+   "teams": [
+    "戦戦戦戦",
+    "RACK"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "bae3083f-f57b-50a0-a35e-c3da368466dc",
+   "date": "2026-12-08",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "OG"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "317676cc-29fb-5dcb-a531-c5d8475ac2a7",
+   "date": "2026-12-08",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Book",
+    "Men"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "ae79917f-20ed-5422-addf-bcfdf811c6be",
+   "date": "2026-12-07",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Book",
+    "Men"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "d1667157-9775-5dd6-af14-84d7948c11b8",
+   "date": "2026-12-07",
+   "map": "Druid's Isle",
+   "teams": [
+    "hold",
+    "hook"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "a81d3d42-849a-5b0d-a1d3-398235f6da46",
+   "date": "2026-12-07",
+   "map": "Druid's Isle",
+   "teams": [
+    "Men",
+    "HC"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "63fb7efb-a0f2-536e-ac55-cfc92e2e7fed",
+   "date": "2026-12-07",
+   "map": "Burning Isle",
+   "teams": [
+    "Book",
+    "HC"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "29cb675b-4589-5d9b-a042-3e85a99e8aa3",
+   "date": "2026-12-07",
+   "map": "Burning Isle",
+   "teams": [
+    "hold",
+    "hook"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "2b92f38a-6e44-5456-a890-8f04b5e36790",
+   "date": "2026-12-06",
+   "map": "Warrior's Isle",
+   "teams": [
+    "cope",
+    "Team"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "a772d304-2b5e-5f6e-a4bb-0ee47530d674",
+   "date": "2026-12-06",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RJT",
+    "EDGE"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "934dc8f4-882c-5cb3-a7f4-f63881f139a6",
+   "date": "2026-12-06",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RACK",
+    "Apes"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "f6331f07-b386-5855-a522-d2669be101b0",
+   "date": "2026-12-06",
+   "map": "Druid's Isle",
+   "teams": [
+    "RJT",
+    "cope"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "3e5ed2f4-e416-56a5-a348-8e770827f882",
+   "date": "2026-12-06",
+   "map": "Druid's Isle",
+   "teams": [
+    "Apes",
+    "EDGE"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "0e208062-4c1b-5fe8-a546-6e679f9a4bea",
+   "date": "2026-12-06",
+   "map": "Druid's Isle",
+   "teams": [
+    "Team",
+    "RACK"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "72c46a60-d214-529a-aec3-0b319147d260",
+   "date": "2026-12-06",
+   "map": "Burning Isle",
+   "teams": [
+    "RACK",
+    "cope"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "d48125a4-b346-589d-af23-01245246a67c",
+   "date": "2026-12-06",
+   "map": "Burning Isle",
+   "teams": [
+    "Apes",
+    "Team"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "98f0de73-745b-5ccf-a687-84d4e9146a8d",
+   "date": "2026-12-06",
+   "map": "Burning Isle",
+   "teams": [
+    "EDGE",
+    "RJT"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "fc4778f4-e5dc-535a-afd5-979ac3bdcd7a",
+   "date": "2026-12-06",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "chic"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "8d578cbc-94dd-5152-a426-f037b6666c79",
+   "date": "2026-12-06",
+   "map": "Druid's Isle",
+   "teams": [
+    "DUM",
+    "OG"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "b709ae06-18a1-50f1-adee-3545242fceb9",
+   "date": "2026-12-06",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "RV"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "af37884c-1212-563a-a8e0-19cb7bbced71",
+   "date": "2026-12-05",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Men",
+    "RACK"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "1e93893e-63db-5822-a573-512caa2468ba",
+   "date": "2026-12-05",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RJT",
+    "Apes"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "1265a49a-0616-5f70-a4de-0ab2f7013679",
+   "date": "2026-12-05",
+   "map": "Warrior's Isle",
+   "teams": [
+    "HC",
+    "hook"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "3e8f46ce-6a0f-5971-a207-0694ef3c5ee6",
+   "date": "2026-12-05",
+   "map": "Druid's Isle",
+   "teams": [
+    "RACK",
+    "hook"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "4c751674-62d2-5c51-a5b0-44259e1cb474",
+   "date": "2026-12-05",
+   "map": "Druid's Isle",
+   "teams": [
+    "MBP",
+    "Apes"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "7dcf4e9b-9b22-5e73-a1df-f3fb19f51d28",
+   "date": "2026-12-05",
+   "map": "Druid's Isle",
+   "teams": [
+    "RJT",
+    "Men"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "995e1eb8-bee4-59f8-a05e-27ee1361c215",
+   "date": "2026-12-05",
+   "map": "Burning Isle",
+   "teams": [
+    "Apes",
+    "Men"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "82292cb6-37d5-5e93-a866-bf5b6280d9f4",
+   "date": "2026-12-05",
+   "map": "Burning Isle",
+   "teams": [
+    "RACK",
+    "HC"
+   ],
+   "winner": 1,
+   "occasion": "automated"
+  },
+  {
+   "id": "fc92f832-7af8-572a-a11c-6edc9c495018",
+   "date": "2026-12-05",
+   "map": "Burning Isle",
+   "teams": [
+    "MBP",
+    "RJT"
+   ],
+   "winner": 2,
+   "occasion": "automated"
+  },
+  {
+   "id": "2d9bd55b-c6dc-567e-ab63-5efcaafc4ec4",
+   "date": "2026-12-05",
+   "map": "Warrior's Isle",
+   "teams": [
+    "DUM",
+    "meow"
+   ],
+   "winner": 1,
+   "occasion": "automated"
   },
   {
    "id": "bcb93b5f-e69a-56ac-a621-c4bf27eb951e",
@@ -3511,930 +4435,6 @@
     "hook"
    ],
    "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "3a2d3d65-d3d3-51c6-a041-b3dcee70fb13",
-   "date": "2026-11-01",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Fun",
-    "Apes"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "0f5da5fc-c47d-5249-a5b9-f9a9fd6c92ca",
-   "date": "2026-11-01",
-   "map": "Isle of Meditation",
-   "teams": [
-    "RACK",
-    "push"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "45cf6756-afc8-51fa-ade0-162d7450be1c",
-   "date": "2026-11-01",
-   "map": "Nomad's Isle",
-   "teams": [
-    "Men",
-    "RACK"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "4629b08c-60ca-5b1b-a349-b241e5d2305a",
-   "date": "2026-11-01",
-   "map": "Nomad's Isle",
-   "teams": [
-    "hook",
-    "hold"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "0c9fcbe2-944d-5543-ab77-d5e49e872802",
-   "date": "2026-11-01",
-   "map": "Nomad's Isle",
-   "teams": [
-    "Fun",
-    "mddl"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "14f5ca6a-038b-5e08-a491-503cafe21d35",
-   "date": "2026-11-01",
-   "map": "Nomad's Isle",
-   "teams": [
-    "Apes",
-    "cope"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "61d1642d-42cb-5339-a598-b6001d30c17e",
-   "date": "2026-11-01",
-   "map": "Imperial Isle",
-   "teams": [
-    "cope",
-    "Men"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
-   "date": "2026-11-01",
-   "map": "Imperial Isle",
-   "teams": [
-    "hold",
-    "RACK"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "94d74d87-fbd0-5de2-af5b-180902fee866",
-   "date": "2026-11-01",
-   "map": "Imperial Isle",
-   "teams": [
-    "Fun",
-    "push"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "a7e0b9b4-589f-5e6b-a61c-f61194f61886",
-   "date": "2026-11-01",
-   "map": "Corrupted Isle",
-   "teams": [
-    "Fun",
-    "RACK"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "0845f45f-454b-5685-a878-f4afd90e9c27",
-   "date": "2026-11-01",
-   "map": "Corrupted Isle",
-   "teams": [
-    "mddl",
-    "cope"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "11d086b2-5d01-57cb-a116-6c8a54cb9191",
-   "date": "2026-11-01",
-   "map": "Corrupted Isle",
-   "teams": [
-    "EST",
-    "hold"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "7e5b94be-f867-54ee-aa63-e702d6416cfc",
-   "date": "2026-11-01",
-   "map": "Corrupted Isle",
-   "teams": [
-    "Apes",
-    "Men"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "1b957e91-ddfc-5963-ab35-58fe0b0a9f6d",
-   "date": "2026-10-31",
-   "map": "Isle of Jade",
-   "teams": [
-    "Team",
-    "Men"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "60a2c478-d888-59e9-a4a7-e426e75a330f",
-   "date": "2026-10-31",
-   "map": "Isle of Jade",
-   "teams": [
-    "hold",
-    "DRKN"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "a9241601-d45e-5924-a4e5-67d5f81bb054",
-   "date": "2026-10-31",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Team",
-    "Apes"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
-   "date": "2026-10-31",
-   "map": "Uncharted Isle",
-   "teams": [
-    "hold",
-    "Men"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "2cacd546-3d3a-5edc-afe9-19e612b161b5",
-   "date": "2026-10-31",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Men",
-    "Apes"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "b1993988-5842-573e-aea7-28b553056c21",
-   "date": "2026-10-31",
-   "map": "Isle of Meditation",
-   "teams": [
-    "hold",
-    "DRKN"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "06acd6d9-af4f-5039-a106-ab545218e441",
-   "date": "2026-10-29",
-   "map": "Isle of Jade",
-   "teams": [
-    "Team",
-    "BcS"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "4c95e41e-356f-52ad-a296-4c9ca4f92f8b",
-   "date": "2026-10-29",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Team",
-    "mddl"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "5b64767d-74c1-5c11-a89f-381f5dffb5c3",
-   "date": "2026-10-29",
-   "map": "Uncharted Isle",
-   "teams": [
-    "BcS",
-    "Apes"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "314e7d2b-299f-5290-aed0-8f4fc426446e",
-   "date": "2026-10-29",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Team",
-    "Apes"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "fcee27d7-d206-52f5-a27f-da601086cabb",
-   "date": "2026-10-28",
-   "map": "Isle of Jade",
-   "teams": [
-    "mddl",
-    "Book"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "2d633115-62ff-5fa3-aeb4-85f82809a648",
-   "date": "2026-10-28",
-   "map": "Isle of Jade",
-   "teams": [
-    "hook",
-    "cope"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "c80a8da8-02f5-5ef2-a906-7fff922d7aae",
-   "date": "2026-10-28",
-   "map": "Uncharted Isle",
-   "teams": [
-    "cope",
-    "Book"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "19f38ea6-59d3-5264-a5a1-8ae0fea2e640",
-   "date": "2026-10-28",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Book",
-    "hook"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "620722cf-c11c-5899-ae10-cd8af9f086d3",
-   "date": "2026-10-28",
-   "map": "Isle of Jade",
-   "teams": [
-    "MBP",
-    "RACK"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "ec0dbd5d-e27a-5fe4-a88e-3e4116b27052",
-   "date": "2026-10-28",
-   "map": "Isle of Jade",
-   "teams": [
-    "chic",
-    "DUM"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "cff1862d-6e5e-5397-a048-934098febf6e",
-   "date": "2026-10-28",
-   "map": "Uncharted Isle",
-   "teams": [
-    "MBP",
-    "chic"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "5ce4560b-fd34-54eb-a89c-097dcf31df32",
-   "date": "2026-10-28",
-   "map": "Uncharted Isle",
-   "teams": [
-    "RACK",
-    "戦戦戦戦"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "4ff1ddfa-b03e-50f8-a919-c69f065eb20c",
-   "date": "2026-10-28",
-   "map": "Isle of Meditation",
-   "teams": [
-    "RACK",
-    "push"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "5a4db343-62b2-50be-af42-4f98516fa6f6",
-   "date": "2026-10-27",
-   "map": "Isle of Jade",
-   "teams": [
-    "Team",
-    "Apes"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "dca58d4b-d092-5123-a0cf-939c9922f0ba",
-   "date": "2026-10-27",
-   "map": "Isle of Jade",
-   "teams": [
-    "Book",
-    "BcS"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "9eb1f93e-56a4-5026-ab72-71bb887c4e31",
-   "date": "2026-10-27",
-   "map": "Uncharted Isle",
-   "teams": [
-    "True",
-    "BcS"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "81d780f4-dc31-596a-af9d-ca7d23b6425b",
-   "date": "2026-10-27",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Book",
-    "Crew"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "6bb0b648-8ff6-59ad-afee-e4348e3df0b1",
-   "date": "2026-10-27",
-   "map": "Uncharted Isle",
-   "teams": [
-    "HC",
-    "Team"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "42e5914e-060c-561c-acae-3e51c34b003a",
-   "date": "2026-10-27",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Crew",
-    "Team"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "0e1f8299-992b-5ee2-a24b-ddbf13461a6d",
-   "date": "2026-10-27",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Book",
-    "True"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "c9ab854e-c382-5b89-a19a-e36bebaca4ae",
-   "date": "2026-10-26",
-   "map": "Isle of Jade",
-   "teams": [
-    "HC",
-    "Men"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "52f25405-ae9d-51f4-a4a2-972bb6787800",
-   "date": "2026-10-26",
-   "map": "Isle of Jade",
-   "teams": [
-    "EDGE",
-    "hdm"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "2e48accb-75bd-5e3a-abee-0defa780e893",
-   "date": "2026-10-26",
-   "map": "Uncharted Isle",
-   "teams": [
-    "HC",
-    "hdm"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "884311d5-c914-5f72-a228-a16c01aa9a15",
-   "date": "2026-10-26",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Men",
-    "Crew"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "74be0781-1d41-564b-ab60-83c0b8210d4c",
-   "date": "2026-10-26",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Crew",
-    "hdm"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "af831111-a724-5a33-ad1d-e01bebeaac6e",
-   "date": "2026-10-25",
-   "map": "Isle of Jade",
-   "teams": [
-    "HC",
-    "hdm"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "431c870b-6fac-5f61-afeb-cadddff50854",
-   "date": "2026-10-25",
-   "map": "Isle of Jade",
-   "teams": [
-    "chic",
-    "hold"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "d05a7439-cca4-5d5e-a7f7-7227aa4f0e0c",
-   "date": "2026-10-25",
-   "map": "Isle of Jade",
-   "teams": [
-    "Team",
-    "Apes"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "578068e3-b9f4-57f2-a24e-c3e1bbc6278b",
-   "date": "2026-10-25",
-   "map": "Uncharted Isle",
-   "teams": [
-    "hold",
-    "HC"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "2fd50937-6cfd-5fa4-a26c-6ef038b5824a",
-   "date": "2026-10-25",
-   "map": "Uncharted Isle",
-   "teams": [
-    "chic",
-    "hdm"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "8172d6a1-0f08-54ad-abea-ca11665021b2",
-   "date": "2026-10-25",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Team",
-    "EDGE"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "307c2309-b2dd-57de-ad63-1959bd573da1",
-   "date": "2026-10-25",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Team",
-    "HC"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "6416d1ca-de72-58b7-a53f-cb5a6e8c456e",
-   "date": "2026-10-25",
-   "map": "Isle of Meditation",
-   "teams": [
-    "chic",
-    "EDGE"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "61c6de3f-aff0-5152-ae9d-280364926d08",
-   "date": "2026-10-25",
-   "map": "Isle of Meditation",
-   "teams": [
-    "hold",
-    "Apes"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "2e35b684-d42f-52e0-a00e-d033b39800bd",
-   "date": "2026-10-25",
-   "map": "Isle of Meditation",
-   "teams": [
-    "hdm",
-    "mddl"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "e865554f-b071-5bdb-a49f-4208891c3649",
-   "date": "2026-10-24",
-   "map": "Isle of Jade",
-   "teams": [
-    "mddl",
-    "MBP"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "95cbff6a-1440-50cd-afb0-30ba9c87aab5",
-   "date": "2026-10-24",
-   "map": "Isle of Jade",
-   "teams": [
-    "Fun",
-    "DRKN"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "76820baf-def9-5c75-aa8b-f315b45717a0",
-   "date": "2026-10-24",
-   "map": "Isle of Jade",
-   "teams": [
-    "hdm",
-    "Crew"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "336d3897-3c0b-5213-a44b-4a84419cc9e1",
-   "date": "2026-10-24",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Crew",
-    "MBP"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "736d10c5-a66b-59c7-a6d6-450714d38e57",
-   "date": "2026-10-24",
-   "map": "Uncharted Isle",
-   "teams": [
-    "hdm",
-    "Fun"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "37d79f7a-ea68-59d3-a948-37f84aa0c955",
-   "date": "2026-10-24",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Fun",
-    "mddl"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "d0e664e9-6f10-54ff-ae5d-dc826fc6e8d4",
-   "date": "2026-10-24",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Crew",
-    "DRKN"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "e698e80a-b589-5343-ab87-a4b0439372dc",
-   "date": "2026-10-24",
-   "map": "Isle of Meditation",
-   "teams": [
-    "MBP",
-    "hdm"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "bad498e0-bdb7-5eab-a3c5-5fe2d79a00bb",
-   "date": "2026-10-24",
-   "map": "Isle of Jade",
-   "teams": [
-    "chic",
-    "aloo"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "cf2968cd-662e-558d-ac5a-bcb180b85521",
-   "date": "2026-10-24",
-   "map": "Uncharted Isle",
-   "teams": [
-    "DUM",
-    "chic"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "86e36000-4abb-5503-a50c-6c1a5414f97d",
-   "date": "2026-10-24",
-   "map": "Isle of Meditation",
-   "teams": [
-    "push",
-    "chic"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "1729daac-175f-50db-a0ee-ea543f3a22e0",
-   "date": "2026-10-22",
-   "map": "Isle of Solitude",
-   "teams": [
-    "Dz",
-    "Crew"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "e8402a4d-e02f-59a4-a50e-8d839f72768a",
-   "date": "2026-10-22",
-   "map": "Isle of Solitude",
-   "teams": [
-    "Men",
-    "Team"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "b438482d-9613-545f-a7f2-d81accff0eb7",
-   "date": "2026-10-22",
-   "map": "Isle of Solitude",
-   "teams": [
-    "cope",
-    "BcS"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "d9d75e55-cafe-5408-a092-7c4073de9f1a",
-   "date": "2026-10-22",
-   "map": "Isle of Jade",
-   "teams": [
-    "Apes",
-    "Fun"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "427c825b-7e7f-54f4-aba9-7de41c9fcbaf",
-   "date": "2026-10-22",
-   "map": "Isle of Jade",
-   "teams": [
-    "cope",
-    "Team"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "12cf048e-1198-5eb6-ac28-59d5057ab8d3",
-   "date": "2026-10-22",
-   "map": "Isle of Jade",
-   "teams": [
-    "Men",
-    "Crew"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "3906684c-5a5c-5bb0-a207-3e7726e6b86b",
-   "date": "2026-10-22",
-   "map": "Isle of Jade",
-   "teams": [
-    "Dz",
-    "BcS"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "01e26c63-2272-5280-a8be-05f593d66652",
-   "date": "2026-10-22",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Team",
-    "Crew"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
-   "date": "2026-10-22",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Apes",
-    "cope"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "65f274b6-a46b-5dcf-aae4-0a4d09448f2d",
-   "date": "2026-10-22",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Men",
-    "Dz"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "5cb6a1d7-e86e-55c5-a7c5-7536d91f58aa",
-   "date": "2026-10-22",
-   "map": "Isle of Meditation",
-   "teams": [
-    "BcS",
-    "Apes"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "cff40b01-5f8d-56c5-a5be-9e888b36fcfc",
-   "date": "2026-10-22",
-   "map": "Isle of Meditation",
-   "teams": [
-    "Fun",
-    "Dz"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "d38e7b3b-60f7-5989-a532-c122d25e304a",
-   "date": "2026-10-22",
-   "map": "Isle of Meditation",
-   "teams": [
-    "hook",
-    "Men"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "31517add-2684-5095-a648-e3fec3e51b1c",
-   "date": "2026-10-22",
-   "map": "Isle of Meditation",
-   "teams": [
-    "cope",
-    "Crew"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "5e048e82-5096-54d7-a22b-bba4f491614d",
-   "date": "2026-10-21",
-   "map": "Isle of Jade",
-   "teams": [
-    "Book",
-    "hold"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "31a56cfb-c75a-591f-a7f5-befe157174dd",
-   "date": "2026-10-21",
-   "map": "Isle of Jade",
-   "teams": [
-    "Team",
-    "cope"
-   ],
-   "winner": 2,
-   "occasion": "automated"
-  },
-  {
-   "id": "bd26f29a-f97b-5cf1-a4a6-41e33ad58d3b",
-   "date": "2026-10-21",
-   "map": "Isle of Jade",
-   "teams": [
-    "Crew",
-    "mddl"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "681495c7-8b87-5c28-a778-602ebbde4136",
-   "date": "2026-10-21",
-   "map": "Uncharted Isle",
-   "teams": [
-    "cope",
-    "Crew"
-   ],
-   "winner": 1,
-   "occasion": "automated"
-  },
-  {
-   "id": "feed4411-9c81-54af-ab77-10efe031659c",
-   "date": "2026-10-21",
-   "map": "Uncharted Isle",
-   "teams": [
-    "Book",
-    "Team"
-   ],
-   "winner": 2,
    "occasion": "automated"
   }
  ]

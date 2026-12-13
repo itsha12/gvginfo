@@ -1,6 +1,6 @@
 {
  "format": "gvginfo.replay.v1",
- "updated": "2026-12-05T14:53:36.763Z",
+ "updated": "2026-12-13T01:34:23.870Z",
  "matches": {
   "eea5ba87-ac20-5ba3-a6c9-965f11ca8a65": {
    "file": "2026-11/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65.json.gz",
@@ -19315,6 +19315,1782 @@
    "trim": 3,
    "x": 2,
    "x_kb": 23
+  },
+  "a117c927-1c83-5e27-a416-55ac44d6a3a6": {
+   "file": "2026-11/a117c927-1c83-5e27-a416-55ac44d6a3a6.json.gz",
+   "date": "2026-11-29T02:54:15.890Z",
+   "map": "Imperial Isle",
+   "teams": [
+    "RV",
+    "True"
+   ],
+   "winner": "True",
+   "length_s": 779,
+   "kb": 174,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 22
+  },
+  "e0552e2c-f52a-53cc-ab68-347cf9780136": {
+   "file": "2026-11/e0552e2c-f52a-53cc-ab68-347cf9780136.json.gz",
+   "date": "2026-11-19T03:21:35.196Z",
+   "map": "Corrupted Isle",
+   "teams": [
+    "chic",
+    "OG"
+   ],
+   "winner": "OG",
+   "length_s": 1424,
+   "kb": 379,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 36
+  },
+  "ef34c584-550e-58bb-a691-9da140a3bf5e": {
+   "file": "2026-12/ef34c584-550e-58bb-a691-9da140a3bf5e.json.gz",
+   "date": "2026-12-12T20:31:43.739Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "BcS",
+    "Work"
+   ],
+   "winner": "BcS",
+   "length_s": 1694,
+   "kb": 459,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 40
+  },
+  "08e555ad-41bc-5154-a2f6-fef3460ead5e": {
+   "file": "2026-12/08e555ad-41bc-5154-a2f6-fef3460ead5e.json.gz",
+   "date": "2026-12-12T20:31:35.503Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "hold",
+    "MBP"
+   ],
+   "winner": "hold",
+   "length_s": 1657,
+   "kb": 371,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 37
+  },
+  "86133dde-83fe-555d-a408-f2fbaadc95c8": {
+   "file": "2026-12/86133dde-83fe-555d-a408-f2fbaadc95c8.json.gz",
+   "date": "2026-12-12T20:20:32.746Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Apes",
+    "mddl"
+   ],
+   "winner": "mddl",
+   "length_s": 244,
+   "kb": 65,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 9
+  },
+  "4dce1cfa-d76c-578a-a2fd-60c21146ad15": {
+   "file": "2026-12/4dce1cfa-d76c-578a-a2fd-60c21146ad15.json.gz",
+   "date": "2026-12-12T19:49:13.743Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "MBP",
+    "mddl"
+   ],
+   "winner": "MBP",
+   "length_s": 433,
+   "kb": 114,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "0bf7e444-3cda-594a-a08f-e9d11802a8d2": {
+   "file": "2026-12/0bf7e444-3cda-594a-a08f-e9d11802a8d2.json.gz",
+   "date": "2026-12-12T19:48:35.775Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "BcS",
+    "hold"
+   ],
+   "winner": "hold",
+   "length_s": 443,
+   "kb": 122,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "0cf7bfbc-cdad-5409-aed9-ddbda8e075d4": {
+   "file": "2026-12/0cf7bfbc-cdad-5409-aed9-ddbda8e075d4.json.gz",
+   "date": "2026-12-12T19:21:35.310Z",
+   "map": "Burning Isle",
+   "teams": [
+    "mddl",
+    "hold"
+   ],
+   "winner": "hold",
+   "length_s": 1000,
+   "kb": 208,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 30
+  },
+  "56f8e14b-6a78-5640-a1b3-aa1e4ed8c037": {
+   "file": "2026-12/56f8e14b-6a78-5640-a1b3-aa1e4ed8c037.json.gz",
+   "date": "2026-12-12T19:14:30.373Z",
+   "map": "Burning Isle",
+   "teams": [
+    "MBP",
+    "Work"
+   ],
+   "winner": "MBP",
+   "length_s": 453,
+   "kb": 111,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 21
+  },
+  "04b37d4e-5bf5-5113-ac0c-98d68980635e": {
+   "file": "2026-12/04b37d4e-5bf5-5113-ac0c-98d68980635e.json.gz",
+   "date": "2026-12-12T19:14:18.174Z",
+   "map": "Burning Isle",
+   "teams": [
+    "BcS",
+    "Apes"
+   ],
+   "winner": "BcS",
+   "length_s": 482,
+   "kb": 101,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "d8fd54bb-31c9-55b3-a88e-40d24ca11d01": {
+   "file": "2026-12/d8fd54bb-31c9-55b3-a88e-40d24ca11d01.json.gz",
+   "date": "2026-12-12T04:30:24.376Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Work",
+    "meow"
+   ],
+   "winner": "meow",
+   "length_s": 800,
+   "kb": 186,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 29
+  },
+  "51cef949-e43e-51ed-a52a-4b4d3eb8606a": {
+   "file": "2026-12/51cef949-e43e-51ed-a52a-4b4d3eb8606a.json.gz",
+   "date": "2026-12-12T03:12:18.004Z",
+   "map": "Burning Isle",
+   "teams": [
+    "True",
+    "RV"
+   ],
+   "winner": "True",
+   "length_s": 352,
+   "kb": 79,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "566403d9-856f-54c9-a26b-6c2e5854db69": {
+   "file": "2026-12/566403d9-856f-54c9-a26b-6c2e5854db69.json.gz",
+   "date": "2026-12-11T21:25:16.185Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "cope",
+    "Apes"
+   ],
+   "winner": "cope",
+   "length_s": 491,
+   "kb": 111,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "249b7e15-85c3-5813-a2f1-0f35b5c6b251": {
+   "file": "2026-12/249b7e15-85c3-5813-a2f1-0f35b5c6b251.json.gz",
+   "date": "2026-12-11T21:19:29.612Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Men",
+    "Work"
+   ],
+   "winner": "Men",
+   "length_s": 188,
+   "kb": 57,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 11
+  },
+  "2efed55d-985e-5a86-a682-241265f3b241": {
+   "file": "2026-12/2efed55d-985e-5a86-a682-241265f3b241.json.gz",
+   "date": "2026-12-11T20:47:14.007Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "Work",
+    "Team"
+   ],
+   "winner": "Team",
+   "length_s": 322,
+   "kb": 86,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "20f2705c-92cd-5265-aa30-332f5df081da": {
+   "file": "2026-12/20f2705c-92cd-5265-aa30-332f5df081da.json.gz",
+   "date": "2026-12-11T20:45:22.940Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "cope",
+    "Men"
+   ],
+   "winner": "Men",
+   "length_s": 245,
+   "kb": 59,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 11
+  },
+  "92aae43d-3a9a-5dae-ae20-4bd7dfb41d15": {
+   "file": "2026-12/92aae43d-3a9a-5dae-ae20-4bd7dfb41d15.json.gz",
+   "date": "2026-12-11T20:20:09.183Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Team",
+    "cope"
+   ],
+   "winner": "cope",
+   "length_s": 811,
+   "kb": 223,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 27
+  },
+  "31a76a5e-85de-5145-a577-cd75705acf8f": {
+   "file": "2026-12/31a76a5e-85de-5145-a577-cd75705acf8f.json.gz",
+   "date": "2026-12-11T20:11:57.528Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Apes",
+    "Men"
+   ],
+   "winner": "Men",
+   "length_s": 308,
+   "kb": 85,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "68da2ca4-df4d-5a8b-a915-46b593e89cf0": {
+   "file": "2026-12/68da2ca4-df4d-5a8b-a915-46b593e89cf0.json.gz",
+   "date": "2026-12-10T20:31:22.901Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Apes",
+    "Team"
+   ],
+   "winner": "Team",
+   "length_s": 1207,
+   "kb": 360,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 34
+  },
+  "f753e97a-3682-5872-acf3-9d13c7122e0d": {
+   "file": "2026-12/f753e97a-3682-5872-acf3-9d13c7122e0d.json.gz",
+   "date": "2026-12-10T20:24:21.967Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "HC",
+    "cope"
+   ],
+   "winner": "HC",
+   "length_s": 466,
+   "kb": 105,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "553bee6b-3c11-5e71-a5f9-12996ad837c0": {
+   "file": "2026-12/553bee6b-3c11-5e71-a5f9-12996ad837c0.json.gz",
+   "date": "2026-12-10T20:24:11.983Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "BcS",
+    "mddl"
+   ],
+   "winner": "BcS",
+   "length_s": 442,
+   "kb": 118,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "008565a1-95fe-5e2f-a4a4-87ea56fa4cfe": {
+   "file": "2026-12/008565a1-95fe-5e2f-a4a4-87ea56fa4cfe.json.gz",
+   "date": "2026-12-10T19:47:26.974Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "cope",
+    "BcS"
+   ],
+   "winner": "cope",
+   "length_s": 350,
+   "kb": 99,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "0ce73a4f-b5d6-5e89-a2e8-a6e1cd807e89": {
+   "file": "2026-12/0ce73a4f-b5d6-5e89-a2e8-a6e1cd807e89.json.gz",
+   "date": "2026-12-10T19:46:23.793Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "mddl",
+    "Team"
+   ],
+   "winner": "Team",
+   "length_s": 251,
+   "kb": 68,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "6f47c0ed-627e-57c8-ac2b-ab3f720e540b": {
+   "file": "2026-12/6f47c0ed-627e-57c8-ac2b-ab3f720e540b.json.gz",
+   "date": "2026-12-10T19:45:20.557Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "HC",
+    "Apes"
+   ],
+   "winner": "HC",
+   "length_s": 235,
+   "kb": 67,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "aac742ef-0cc3-5417-a03a-8a206f095f08": {
+   "file": "2026-12/aac742ef-0cc3-5417-a03a-8a206f095f08.json.gz",
+   "date": "2026-12-10T19:28:08.456Z",
+   "map": "Burning Isle",
+   "teams": [
+    "mddl",
+    "Apes"
+   ],
+   "winner": "Apes",
+   "length_s": 1186,
+   "kb": 321,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 31
+  },
+  "846806a3-a27d-5b1e-ae62-6bd8a08b4b95": {
+   "file": "2026-12/846806a3-a27d-5b1e-ae62-6bd8a08b4b95.json.gz",
+   "date": "2026-12-10T19:21:18.868Z",
+   "map": "Burning Isle",
+   "teams": [
+    "BcS",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 1156,
+   "kb": 234,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 30
+  },
+  "5264a253-c216-5418-a010-7d2762371472": {
+   "file": "2026-12/5264a253-c216-5418-a010-7d2762371472.json.gz",
+   "date": "2026-12-10T19:16:09.750Z",
+   "map": "Burning Isle",
+   "teams": [
+    "cope",
+    "Team"
+   ],
+   "winner": "cope",
+   "length_s": 571,
+   "kb": 138,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "f50f7cd6-a09b-59ef-a60a-8a6f8b29530a": {
+   "file": "2026-12/f50f7cd6-a09b-59ef-a60a-8a6f8b29530a.json.gz",
+   "date": "2026-12-10T13:31:06.711Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "EDGE",
+    "MaRy"
+   ],
+   "winner": "MaRy",
+   "length_s": 1693,
+   "kb": 386,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 37
+  },
+  "094d20ff-80da-5b0e-a032-a47dfb99578e": {
+   "file": "2026-12/094d20ff-80da-5b0e-a032-a47dfb99578e.json.gz",
+   "date": "2026-12-10T04:28:58.757Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "chic"
+   ],
+   "winner": "OG",
+   "length_s": 701,
+   "kb": 202,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 25
+  },
+  "3f19683b-75aa-5e88-a85c-4ad968995c60": {
+   "file": "2026-12/3f19683b-75aa-5e88-a85c-4ad968995c60.json.gz",
+   "date": "2026-12-10T04:20:29.049Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RACK",
+    "EDGE"
+   ],
+   "winner": "RACK",
+   "length_s": 229,
+   "kb": 60,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 11
+  },
+  "3e55dfca-2396-5b55-a07b-33b1ee290a80": {
+   "file": "2026-12/3e55dfca-2396-5b55-a07b-33b1ee290a80.json.gz",
+   "date": "2026-12-10T03:51:17.285Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "RACK",
+    "EDGE"
+   ],
+   "winner": "RACK",
+   "length_s": 577,
+   "kb": 92,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "cbcb782e-bdfc-5cdb-aafa-ad25e5f60dff": {
+   "file": "2026-12/cbcb782e-bdfc-5cdb-aafa-ad25e5f60dff.json.gz",
+   "date": "2026-12-10T03:49:14.247Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "OG",
+    "DUM"
+   ],
+   "winner": "OG",
+   "length_s": 476,
+   "kb": 125,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "5d1a18d7-46c0-521c-a533-78394a88752e": {
+   "file": "2026-12/5d1a18d7-46c0-521c-a533-78394a88752e.json.gz",
+   "date": "2026-12-10T03:21:20.265Z",
+   "map": "Burning Isle",
+   "teams": [
+    "RACK",
+    "OG"
+   ],
+   "winner": "OG",
+   "length_s": 938,
+   "kb": 214,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 25
+  },
+  "7325da13-f449-5229-ad33-ed82383c458d": {
+   "file": "2026-12/7325da13-f449-5229-ad33-ed82383c458d.json.gz",
+   "date": "2026-12-10T03:21:06.565Z",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "EDGE"
+   ],
+   "winner": "DUM",
+   "length_s": 1324,
+   "kb": 275,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 25
+  },
+  "ce068d25-ae0b-53f6-a5cf-d36297071554": {
+   "file": "2026-12/ce068d25-ae0b-53f6-a5cf-d36297071554.json.gz",
+   "date": "2026-12-10T03:12:04.915Z",
+   "map": "Burning Isle",
+   "teams": [
+    "chic",
+    "RV"
+   ],
+   "winner": "chic",
+   "length_s": 343,
+   "kb": 85,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "72e64a1a-33d4-579d-a74f-d76c7e5901d0": {
+   "file": "2026-12/72e64a1a-33d4-579d-a74f-d76c7e5901d0.json.gz",
+   "date": "2026-12-09T03:29:00.502Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "chic",
+    "MBP"
+   ],
+   "winner": "MBP",
+   "length_s": 421,
+   "kb": 99,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "e9f8933f-3951-5b02-ae57-8f738f712ab6": {
+   "file": "2026-12/e9f8933f-3951-5b02-ae57-8f738f712ab6.json.gz",
+   "date": "2026-12-09T03:23:40.149Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "DUM"
+   ],
+   "winner": "OG",
+   "length_s": 412,
+   "kb": 99,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "5df371cd-4b43-5440-a68f-394050521c0e": {
+   "file": "2026-12/5df371cd-4b43-5440-a68f-394050521c0e.json.gz",
+   "date": "2026-12-09T03:22:27.365Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RJT",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 328,
+   "kb": 86,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "84d55c7a-4fc1-5a1a-ada7-60c81d6476ff": {
+   "file": "2026-12/84d55c7a-4fc1-5a1a-ada7-60c81d6476ff.json.gz",
+   "date": "2026-12-09T02:55:25.624Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "RJT",
+    "OG"
+   ],
+   "winner": "RJT",
+   "length_s": 820,
+   "kb": 148,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 23
+  },
+  "7c7dc9fc-0a54-5936-a79f-d05fb9e7f8c1": {
+   "file": "2026-12/7c7dc9fc-0a54-5936-a79f-d05fb9e7f8c1.json.gz",
+   "date": "2026-12-09T02:48:03.572Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "RACK",
+    "chic"
+   ],
+   "winner": "RACK",
+   "length_s": 365,
+   "kb": 71,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "dcfc9eaa-955a-5138-a5c7-59302f5a7868": {
+   "file": "2026-12/dcfc9eaa-955a-5138-a5c7-59302f5a7868.json.gz",
+   "date": "2026-12-09T02:45:19.838Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "DUM",
+    "MBP"
+   ],
+   "winner": "MBP",
+   "length_s": 242,
+   "kb": 66,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "e683cefe-2994-56d3-a6ec-c2c4b4c4bdd9": {
+   "file": "2026-12/e683cefe-2994-56d3-a6ec-c2c4b4c4bdd9.json.gz",
+   "date": "2026-12-09T02:16:06.664Z",
+   "map": "Burning Isle",
+   "teams": [
+    "MBP",
+    "OG"
+   ],
+   "winner": "OG",
+   "length_s": 562,
+   "kb": 148,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 20
+  },
+  "c8a087df-771e-5bc6-aac8-dd7990700c5a": {
+   "file": "2026-12/c8a087df-771e-5bc6-aac8-dd7990700c5a.json.gz",
+   "date": "2026-12-09T02:10:31.745Z",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "chic"
+   ],
+   "winner": "chic",
+   "length_s": 239,
+   "kb": 56,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 12
+  },
+  "3a2a00f5-3922-5c9a-ab6e-ddeb13d1f84b": {
+   "file": "2026-12/3a2a00f5-3922-5c9a-ab6e-ddeb13d1f84b.json.gz",
+   "date": "2026-12-08T20:25:49.043Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Team",
+    "mddl"
+   ],
+   "winner": "Team",
+   "length_s": 331,
+   "kb": 84,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 12
+  },
+  "08312301-3e0f-5e99-ad06-022018466ec8": {
+   "file": "2026-12/08312301-3e0f-5e99-ad06-022018466ec8.json.gz",
+   "date": "2026-12-08T20:20:56.871Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "hold",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 238,
+   "kb": 58,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "ab79595f-c7d3-5f54-ae9f-af374dff84e8": {
+   "file": "2026-12/ab79595f-c7d3-5f54-ae9f-af374dff84e8.json.gz",
+   "date": "2026-12-08T20:20:47.323Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "hook",
+    "Book"
+   ],
+   "winner": "Book",
+   "length_s": 223,
+   "kb": 60,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 11
+  },
+  "92b3e71f-43e6-5748-a85e-95f3708a03f6": {
+   "file": "2026-12/92b3e71f-43e6-5748-a85e-95f3708a03f6.json.gz",
+   "date": "2026-12-08T20:06:38.567Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "mddl",
+    "hook"
+   ],
+   "winner": "mddl",
+   "length_s": 785,
+   "kb": 139,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "74cdc5b3-cbff-5697-a913-224fb2f045d7": {
+   "file": "2026-12/74cdc5b3-cbff-5697-a913-224fb2f045d7.json.gz",
+   "date": "2026-12-08T19:57:16.092Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "hold",
+    "Book"
+   ],
+   "winner": "hold",
+   "length_s": 1612,
+   "kb": 335,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 39
+  },
+  "2f6f5097-3593-572a-a265-81641c324ad7": {
+   "file": "2026-12/2f6f5097-3593-572a-a265-81641c324ad7.json.gz",
+   "date": "2026-12-08T19:53:23.774Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "HC",
+    "Team"
+   ],
+   "winner": "HC",
+   "length_s": 730,
+   "kb": 194,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 27
+  },
+  "47cea253-4b4c-5eae-a1ae-367d401c3344": {
+   "file": "2026-12/47cea253-4b4c-5eae-a1ae-367d401c3344.json.gz",
+   "date": "2026-12-08T19:21:35.514Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Book",
+    "Team"
+   ],
+   "winner": "Team",
+   "length_s": 1693,
+   "kb": 414,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 44
+  },
+  "98bd0984-93e1-5872-a38e-d5bc62b930a7": {
+   "file": "2026-12/98bd0984-93e1-5872-a38e-d5bc62b930a7.json.gz",
+   "date": "2026-12-08T19:20:09.729Z",
+   "map": "Burning Isle",
+   "teams": [
+    "hold",
+    "hook"
+   ],
+   "winner": "hold",
+   "length_s": 812,
+   "kb": 185,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 29
+  },
+  "17f62385-1a6e-5f75-ab4b-3ca188aa4252": {
+   "file": "2026-12/17f62385-1a6e-5f75-ab4b-3ca188aa4252.json.gz",
+   "date": "2026-12-08T19:12:14.544Z",
+   "map": "Burning Isle",
+   "teams": [
+    "HC",
+    "mddl"
+   ],
+   "winner": "HC",
+   "length_s": 334,
+   "kb": 80,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "1ec5907e-a57c-56c1-af27-ac83f68e3100": {
+   "file": "2026-12/1ec5907e-a57c-56c1-af27-ac83f68e3100.json.gz",
+   "date": "2026-12-08T13:22:19.834Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Free",
+    "EDGE"
+   ],
+   "winner": "Free",
+   "length_s": 352,
+   "kb": 90,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "de3bbfe7-8e6b-5f59-a012-1f2597464502": {
+   "file": "2026-12/de3bbfe7-8e6b-5f59-a012-1f2597464502.json.gz",
+   "date": "2026-12-08T04:31:19.077Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RACK",
+    "chic"
+   ],
+   "winner": "RACK",
+   "length_s": 1417,
+   "kb": 327,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 34
+  },
+  "5a69e6dc-73d5-504d-a5b2-048a4b49350d": {
+   "file": "2026-12/5a69e6dc-73d5-504d-a5b2-048a4b49350d.json.gz",
+   "date": "2026-12-08T04:21:55.425Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "戦戦戦戦"
+   ],
+   "winner": "OG",
+   "length_s": 331,
+   "kb": 76,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "1bb08011-a44f-5fb8-a98b-322e1d8ab20b": {
+   "file": "2026-12/1bb08011-a44f-5fb8-a98b-322e1d8ab20b.json.gz",
+   "date": "2026-12-08T03:56:24.887Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "OG",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 1205,
+   "kb": 226,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 30
+  },
+  "56702d6a-7486-549c-a581-5378fd406f7b": {
+   "file": "2026-12/56702d6a-7486-549c-a581-5378fd406f7b.json.gz",
+   "date": "2026-12-08T03:46:08.384Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "chic",
+    "DUM"
+   ],
+   "winner": "chic",
+   "length_s": 268,
+   "kb": 68,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 12
+  },
+  "072c7b53-a035-58c9-a1c4-67f1e58e9add": {
+   "file": "2026-12/072c7b53-a035-58c9-a1c4-67f1e58e9add.json.gz",
+   "date": "2026-12-08T03:13:48.909Z",
+   "map": "Burning Isle",
+   "teams": [
+    "戦戦戦戦",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 436,
+   "kb": 89,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "bae3083f-f57b-50a0-a35e-c3da368466dc": {
+   "file": "2026-12/bae3083f-f57b-50a0-a35e-c3da368466dc.json.gz",
+   "date": "2026-12-08T03:12:33.588Z",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "OG"
+   ],
+   "winner": "OG",
+   "length_s": 364,
+   "kb": 86,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "317676cc-29fb-5dcb-a531-c5d8475ac2a7": {
+   "file": "2026-12/317676cc-29fb-5dcb-a531-c5d8475ac2a7.json.gz",
+   "date": "2026-12-08T00:03:02.884Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Book",
+    "Men"
+   ],
+   "winner": "Men",
+   "length_s": 418,
+   "kb": 113,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "ae79917f-20ed-5422-addf-bcfdf811c6be": {
+   "file": "2026-12/ae79917f-20ed-5422-addf-bcfdf811c6be.json.gz",
+   "date": "2026-12-07T21:23:40.278Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Book",
+    "Men"
+   ],
+   "winner": "Men",
+   "length_s": 418,
+   "kb": 113,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "d1667157-9775-5dd6-af14-84d7948c11b8": {
+   "file": "2026-12/d1667157-9775-5dd6-af14-84d7948c11b8.json.gz",
+   "date": "2026-12-07T20:57:12.694Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "hold",
+    "hook"
+   ],
+   "winner": "hold",
+   "length_s": 1570,
+   "kb": 450,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 42
+  },
+  "a81d3d42-849a-5b0d-a1d3-398235f6da46": {
+   "file": "2026-12/a81d3d42-849a-5b0d-a1d3-398235f6da46.json.gz",
+   "date": "2026-12-07T20:49:30.651Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "Men",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 484,
+   "kb": 102,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "63fb7efb-a0f2-536e-ac55-cfc92e2e7fed": {
+   "file": "2026-12/63fb7efb-a0f2-536e-ac55-cfc92e2e7fed.json.gz",
+   "date": "2026-12-07T20:21:49.955Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Book",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 1264,
+   "kb": 282,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 33
+  },
+  "29cb675b-4589-5d9b-a042-3e85a99e8aa3": {
+   "file": "2026-12/29cb675b-4589-5d9b-a042-3e85a99e8aa3.json.gz",
+   "date": "2026-12-07T20:19:30.353Z",
+   "map": "Burning Isle",
+   "teams": [
+    "hold",
+    "hook"
+   ],
+   "winner": "hold",
+   "length_s": 775,
+   "kb": 184,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 26
+  },
+  "2b92f38a-6e44-5456-a890-8f04b5e36790": {
+   "file": "2026-12/2b92f38a-6e44-5456-a890-8f04b5e36790.json.gz",
+   "date": "2026-12-06T19:28:31.571Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "cope",
+    "Team"
+   ],
+   "winner": "Team",
+   "length_s": 728,
+   "kb": 127,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "a772d304-2b5e-5f6e-a4bb-0ee47530d674": {
+   "file": "2026-12/a772d304-2b5e-5f6e-a4bb-0ee47530d674.json.gz",
+   "date": "2026-12-06T19:26:06.869Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RJT",
+    "EDGE"
+   ],
+   "winner": "RJT",
+   "length_s": 574,
+   "kb": 155,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "934dc8f4-882c-5cb3-a7f4-f63881f139a6": {
+   "file": "2026-12/934dc8f4-882c-5cb3-a7f4-f63881f139a6.json.gz",
+   "date": "2026-12-06T19:23:53.713Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RACK",
+    "Apes"
+   ],
+   "winner": "RACK",
+   "length_s": 461,
+   "kb": 117,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "f6331f07-b386-5855-a522-d2669be101b0": {
+   "file": "2026-12/f6331f07-b386-5855-a522-d2669be101b0.json.gz",
+   "date": "2026-12-06T18:51:20.046Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "RJT",
+    "cope"
+   ],
+   "winner": "cope",
+   "length_s": 599,
+   "kb": 169,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "3e5ed2f4-e416-56a5-a348-8e770827f882": {
+   "file": "2026-12/3e5ed2f4-e416-56a5-a348-8e770827f882.json.gz",
+   "date": "2026-12-06T18:47:57.111Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "Apes",
+    "EDGE"
+   ],
+   "winner": "Apes",
+   "length_s": 382,
+   "kb": 100,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "0e208062-4c1b-5fe8-a546-6e679f9a4bea": {
+   "file": "2026-12/0e208062-4c1b-5fe8-a546-6e679f9a4bea.json.gz",
+   "date": "2026-12-06T18:47:03.734Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "Team",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 337,
+   "kb": 72,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "72c46a60-d214-529a-aec3-0b319147d260": {
+   "file": "2026-12/72c46a60-d214-529a-aec3-0b319147d260.json.gz",
+   "date": "2026-12-06T18:28:30.588Z",
+   "map": "Burning Isle",
+   "teams": [
+    "RACK",
+    "cope"
+   ],
+   "winner": "RACK",
+   "length_s": 628,
+   "kb": 160,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 20
+  },
+  "d48125a4-b346-589d-af23-01245246a67c": {
+   "file": "2026-12/d48125a4-b346-589d-af23-01245246a67c.json.gz",
+   "date": "2026-12-06T18:16:55.528Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Apes",
+    "Team"
+   ],
+   "winner": "Team",
+   "length_s": 583,
+   "kb": 136,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 22
+  },
+  "98f0de73-745b-5ccf-a687-84d4e9146a8d": {
+   "file": "2026-12/98f0de73-745b-5ccf-a687-84d4e9146a8d.json.gz",
+   "date": "2026-12-06T18:10:19.522Z",
+   "map": "Burning Isle",
+   "teams": [
+    "EDGE",
+    "RJT"
+   ],
+   "winner": "RJT",
+   "length_s": 229,
+   "kb": 64,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "fc4778f4-e5dc-535a-afd5-979ac3bdcd7a": {
+   "file": "2026-12/fc4778f4-e5dc-535a-afd5-979ac3bdcd7a.json.gz",
+   "date": "2026-12-06T03:31:31.818Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "OG",
+    "chic"
+   ],
+   "winner": "OG",
+   "length_s": 1693,
+   "kb": 460,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 50
+  },
+  "8d578cbc-94dd-5152-a426-f037b6666c79": {
+   "file": "2026-12/8d578cbc-94dd-5152-a426-f037b6666c79.json.gz",
+   "date": "2026-12-06T02:52:26.098Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "DUM",
+    "OG"
+   ],
+   "winner": "OG",
+   "length_s": 616,
+   "kb": 156,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 22
+  },
+  "b709ae06-18a1-50f1-adee-3545242fceb9": {
+   "file": "2026-12/b709ae06-18a1-50f1-adee-3545242fceb9.json.gz",
+   "date": "2026-12-06T02:17:14.228Z",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "RV"
+   ],
+   "winner": "DUM",
+   "length_s": 652,
+   "kb": 180,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 22
+  },
+  "af37884c-1212-563a-a8e0-19cb7bbced71": {
+   "file": "2026-12/af37884c-1212-563a-a8e0-19cb7bbced71.json.gz",
+   "date": "2026-12-05T20:27:41.324Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Men",
+    "RACK"
+   ],
+   "winner": "Men",
+   "length_s": 676,
+   "kb": 144,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "1e93893e-63db-5822-a573-512caa2468ba": {
+   "file": "2026-12/1e93893e-63db-5822-a573-512caa2468ba.json.gz",
+   "date": "2026-12-05T20:26:30.263Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RJT",
+    "Apes"
+   ],
+   "winner": "RJT",
+   "length_s": 601,
+   "kb": 131,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "1265a49a-0616-5f70-a4de-0ab2f7013679": {
+   "file": "2026-12/1265a49a-0616-5f70-a4de-0ab2f7013679.json.gz",
+   "date": "2026-12-05T20:22:09.000Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "HC",
+    "hook"
+   ],
+   "winner": "HC",
+   "length_s": 335,
+   "kb": 96,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "3e8f46ce-6a0f-5971-a207-0694ef3c5ee6": {
+   "file": "2026-12/3e8f46ce-6a0f-5971-a207-0694ef3c5ee6.json.gz",
+   "date": "2026-12-05T19:56:32.478Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "RACK",
+    "hook"
+   ],
+   "winner": "RACK",
+   "length_s": 1399,
+   "kb": 355,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 34
+  },
+  "4c751674-62d2-5c51-a5b0-44259e1cb474": {
+   "file": "2026-12/4c751674-62d2-5c51-a5b0-44259e1cb474.json.gz",
+   "date": "2026-12-05T19:53:05.441Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "MBP",
+    "Apes"
+   ],
+   "winner": "Apes",
+   "length_s": 713,
+   "kb": 167,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 20
+  },
+  "7dcf4e9b-9b22-5e73-a1df-f3fb19f51d28": {
+   "file": "2026-12/7dcf4e9b-9b22-5e73-a1df-f3fb19f51d28.json.gz",
+   "date": "2026-12-05T19:45:48.216Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "RJT",
+    "Men"
+   ],
+   "winner": "Men",
+   "length_s": 250,
+   "kb": 71,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "995e1eb8-bee4-59f8-a05e-27ee1361c215": {
+   "file": "2026-12/995e1eb8-bee4-59f8-a05e-27ee1361c215.json.gz",
+   "date": "2026-12-05T19:21:45.047Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Apes",
+    "Men"
+   ],
+   "winner": "Men",
+   "length_s": 949,
+   "kb": 210,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 29
+  },
+  "82292cb6-37d5-5e93-a866-bf5b6280d9f4": {
+   "file": "2026-12/82292cb6-37d5-5e93-a866-bf5b6280d9f4.json.gz",
+   "date": "2026-12-05T19:21:39.117Z",
+   "map": "Burning Isle",
+   "teams": [
+    "RACK",
+    "HC"
+   ],
+   "winner": "RACK",
+   "length_s": 1321,
+   "kb": 286,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 29
+  },
+  "fc92f832-7af8-572a-a11c-6edc9c495018": {
+   "file": "2026-12/fc92f832-7af8-572a-a11c-6edc9c495018.json.gz",
+   "date": "2026-12-05T19:16:28.050Z",
+   "map": "Burning Isle",
+   "teams": [
+    "MBP",
+    "RJT"
+   ],
+   "winner": "RJT",
+   "length_s": 602,
+   "kb": 143,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "2d9bd55b-c6dc-567e-ab63-5efcaafc4ec4": {
+   "file": "2026-12/2d9bd55b-c6dc-567e-ab63-5efcaafc4ec4.json.gz",
+   "date": "2026-12-05T04:32:52.382Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "DUM",
+    "meow"
+   ],
+   "winner": "DUM",
+   "length_s": 970,
+   "kb": 202,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 26
+  },
+  "bcb93b5f-e69a-56ac-a621-c4bf27eb951e": {
+   "file": "2026-12/bcb93b5f-e69a-56ac-a621-c4bf27eb951e.json.gz",
+   "date": "2026-12-03T20:24:13.547Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "HC",
+    "Team"
+   ],
+   "winner": "HC",
+   "length_s": 461,
+   "kb": 89,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "303a0cd0-3688-5ecf-aff0-d37e6a182655": {
+   "file": "2026-12/303a0cd0-3688-5ecf-aff0-d37e6a182655.json.gz",
+   "date": "2026-12-03T19:54:44.372Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "Team",
+    "cope"
+   ],
+   "winner": "Team",
+   "length_s": 461,
+   "kb": 101,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "d6480dde-7c74-5601-adb1-1a2f638185f0": {
+   "file": "2026-12/d6480dde-7c74-5601-adb1-1a2f638185f0.json.gz",
+   "date": "2026-12-03T19:45:03.176Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "mddl",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 226,
+   "kb": 54,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 11
+  },
+  "e9bc343d-4735-5575-a7d0-a3bb18a6c487": {
+   "file": "2026-12/e9bc343d-4735-5575-a7d0-a3bb18a6c487.json.gz",
+   "date": "2026-12-03T19:21:19.963Z",
+   "map": "Burning Isle",
+   "teams": [
+    "cope",
+    "HC"
+   ],
+   "winner": "HC",
+   "length_s": 1211,
+   "kb": 294,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 34
+  },
+  "14d6fa55-88a4-5b66-a84e-c0d1e03cbd9a": {
+   "file": "2026-12/14d6fa55-88a4-5b66-a84e-c0d1e03cbd9a.json.gz",
+   "date": "2026-12-03T04:26:32.649Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "meow",
+    "DUM"
+   ],
+   "winner": "meow",
+   "length_s": 601,
+   "kb": 121,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 20
+  },
+  "086a3a5a-3f96-5270-a4a9-0dacf4ba5cab": {
+   "file": "2026-12/086a3a5a-3f96-5270-a4a9-0dacf4ba5cab.json.gz",
+   "date": "2026-12-03T04:20:28.228Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "chic",
+    "RV"
+   ],
+   "winner": "chic",
+   "length_s": 241,
+   "kb": 64,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "aefbac4c-667c-58f1-a2b1-c9297034e5c7": {
+   "file": "2026-12/aefbac4c-667c-58f1-a2b1-c9297034e5c7.json.gz",
+   "date": "2026-12-03T03:47:50.139Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "EDGE",
+    "RV"
+   ],
+   "winner": "RV",
+   "length_s": 379,
+   "kb": 91,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 15
+  },
+  "1d39c144-371a-51b9-a888-90cdc499a056": {
+   "file": "2026-12/1d39c144-371a-51b9-a888-90cdc499a056.json.gz",
+   "date": "2026-12-03T03:45:50.253Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "chic",
+    "DUM"
+   ],
+   "winner": "chic",
+   "length_s": 245,
+   "kb": 63,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 13
+  },
+  "381d4994-557f-5a5d-a8dd-8766c426b28b": {
+   "file": "2026-12/381d4994-557f-5a5d-a8dd-8766c426b28b.json.gz",
+   "date": "2026-12-03T03:10:13.040Z",
+   "map": "Burning Isle",
+   "teams": [
+    "chic",
+    "meow"
+   ],
+   "winner": "chic",
+   "length_s": 221,
+   "kb": 57,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "7d05a44d-7ef0-5720-a059-b9e5621a9ea6": {
+   "file": "2026-12/7d05a44d-7ef0-5720-a059-b9e5621a9ea6.json.gz",
+   "date": "2026-12-02T03:31:45.760Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RACK",
+    "OG"
+   ],
+   "winner": "RACK",
+   "length_s": 1085,
+   "kb": 223,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 27
+  },
+  "cb05c240-e204-5be5-a667-55bafbc5733c": {
+   "file": "2026-12/cb05c240-e204-5be5-a667-55bafbc5733c.json.gz",
+   "date": "2026-12-02T03:31:14.597Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "RV",
+    "GW크"
+   ],
+   "winner": "RV",
+   "length_s": 1642,
+   "kb": 413,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 37
+  },
+  "5cc878bc-3d09-52cb-ac24-aa6c09bdf875": {
+   "file": "2026-12/5cc878bc-3d09-52cb-ac24-aa6c09bdf875.json.gz",
+   "date": "2026-12-02T03:23:26.265Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "DUM",
+    "MBP"
+   ],
+   "winner": "MBP",
+   "length_s": 433,
+   "kb": 110,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 17
+  },
+  "0fcc801c-38b4-5c61-af72-976dcb863e3a": {
+   "file": "2026-12/0fcc801c-38b4-5c61-af72-976dcb863e3a.json.gz",
+   "date": "2026-12-02T03:20:22.634Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "chic",
+    "RJT"
+   ],
+   "winner": "chic",
+   "length_s": 226,
+   "kb": 68,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "6dcbfce0-06c6-5433-af8f-652800d90fe6": {
+   "file": "2026-12/6dcbfce0-06c6-5433-af8f-652800d90fe6.json.gz",
+   "date": "2026-12-02T02:56:34.028Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "OG",
+    "MBP"
+   ],
+   "winner": "OG",
+   "length_s": 917,
+   "kb": 184,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 26
+  },
+  "f3b76deb-0ad3-5fbc-aeb5-1c25b4e1ced2": {
+   "file": "2026-12/f3b76deb-0ad3-5fbc-aeb5-1c25b4e1ced2.json.gz",
+   "date": "2026-12-02T02:53:21.530Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "GW크",
+    "RJT"
+   ],
+   "winner": "RJT",
+   "length_s": 715,
+   "kb": 203,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 23
+  },
+  "1567a494-e955-5652-a9f3-4da2ac7e0b9e": {
+   "file": "2026-12/1567a494-e955-5652-a9f3-4da2ac7e0b9e.json.gz",
+   "date": "2026-12-02T02:47:29.904Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "chic",
+    "RV"
+   ],
+   "winner": "chic",
+   "length_s": 377,
+   "kb": 84,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 16
+  },
+  "157d211b-adcb-54a5-affd-712f70a4020e": {
+   "file": "2026-12/157d211b-adcb-54a5-affd-712f70a4020e.json.gz",
+   "date": "2026-12-02T02:47:06.395Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "RACK",
+    "DUM"
+   ],
+   "winner": "RACK",
+   "length_s": 347,
+   "kb": 85,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "f71e2d86-522e-5e51-a4ac-b0df6ade2607": {
+   "file": "2026-12/f71e2d86-522e-5e51-a4ac-b0df6ade2607.json.gz",
+   "date": "2026-12-02T02:21:59.606Z",
+   "map": "Burning Isle",
+   "teams": [
+    "DUM",
+    "GW크"
+   ],
+   "winner": "DUM",
+   "length_s": 1184,
+   "kb": 330,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 31
+  },
+  "4e216226-a2e2-5a0f-a709-2701d65e6303": {
+   "file": "2026-12/4e216226-a2e2-5a0f-a709-2701d65e6303.json.gz",
+   "date": "2026-12-02T02:16:25.186Z",
+   "map": "Burning Isle",
+   "teams": [
+    "chic",
+    "RACK"
+   ],
+   "winner": "RACK",
+   "length_s": 613,
+   "kb": 163,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "1afc0718-f2ba-5292-a53b-ad4e2560a087": {
+   "file": "2026-12/1afc0718-f2ba-5292-a53b-ad4e2560a087.json.gz",
+   "date": "2026-12-02T02:15:25.533Z",
+   "map": "Burning Isle",
+   "teams": [
+    "OG",
+    "RJT"
+   ],
+   "winner": "OG",
+   "length_s": 539,
+   "kb": 127,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "0505deae-a064-54e9-ad29-ce4d88dacc35": {
+   "file": "2026-12/0505deae-a064-54e9-ad29-ce4d88dacc35.json.gz",
+   "date": "2026-12-02T02:11:54.616Z",
+   "map": "Burning Isle",
+   "teams": [
+    "MBP",
+    "RV"
+   ],
+   "winner": "MBP",
+   "length_s": 331,
+   "kb": 89,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "a7eec1ed-d3c1-56dc-a8de-d729449d92b7": {
+   "file": "2026-12/a7eec1ed-d3c1-56dc-a8de-d729449d92b7.json.gz",
+   "date": "2026-12-01T19:45:16.983Z",
+   "map": "Druid's Isle",
+   "teams": [
+    "Men",
+    "Team"
+   ],
+   "winner": "Men",
+   "length_s": 232,
+   "kb": 59,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 11
+  },
+  "095f281e-03f1-5e88-abba-37d5a3434bf2": {
+   "file": "2026-12/095f281e-03f1-5e88-abba-37d5a3434bf2.json.gz",
+   "date": "2026-12-01T19:39:04.122Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Men",
+    "hold"
+   ],
+   "winner": "Men",
+   "length_s": 248,
+   "kb": 73,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 14
+  },
+  "ffb6e061-b9fe-53a1-aa0c-96dd74e89e08": {
+   "file": "2026-12/ffb6e061-b9fe-53a1-aa0c-96dd74e89e08.json.gz",
+   "date": "2026-12-01T19:34:40.872Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "EDGE",
+    "mddl"
+   ],
+   "winner": "EDGE",
+   "length_s": 985,
+   "kb": 179,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 25
   }
  }
 }
