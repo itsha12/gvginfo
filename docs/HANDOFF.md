@@ -8,7 +8,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. Nothing on a ruling: round 8 stays open (R-1135); his set-5 marks are all in (12 Dec), the test for step 5.
+1. His marks on set-6 (which part is the main team, ten cards; Fable Analysis 42 read 7 section 2), on the site at
+   #/situations/set-6. Round 8 stays open (R-1135); his set-5 marks are all in.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
