@@ -1381,6 +1381,29 @@
    "henchmen": [
     "Blenkeh [Motivation Henchman]"
    ]
+  },
+  "9a5b7c99-225d-50fd-a924-030cd518b18d": {
+   "teams": [
+    "True",
+    "Fun"
+   ],
+   "map": "Warrior's Isle",
+   "date": "2026-12-13",
+   "henchmen": [
+    "Redemptor Frohs [Healer Henchman]"
+   ]
+  },
+  "23c50dff-0fb4-5e2e-ab84-fb40a3aeb1cb": {
+   "teams": [
+    "Book",
+    "Fun"
+   ],
+   "map": "Burning Isle",
+   "date": "2026-12-13",
+   "henchmen": [
+    "Bellicus [Corruptor Henchman]",
+    "Vincent Evan [Air Henchman]"
+   ]
   }
  },
  "read": [
@@ -1590,6 +1613,7 @@
   "23023afa-dbc9-5983-ac83-4b5027670934",
   "2313f7aa-e4e4-5c39-a8c6-202f3d30d31b",
   "231f0dd3-f5cc-56a6-a187-a3bf9c99cc9e",
+  "23c50dff-0fb4-5e2e-ab84-fb40a3aeb1cb",
   "24173655-4544-50ae-a0b2-cad93ab50403",
   "249b7e15-85c3-5813-a2f1-0f35b5c6b251",
   "2519df05-a74e-5fbb-a189-9ef06545b42b",
@@ -2130,6 +2154,7 @@
   "885d6a9e-8df5-5a7a-a5ca-1cdb0de0c1ca",
   "88707370-3519-53eb-ac4d-9eccf5a8eda1",
   "892d580f-2720-5766-a93d-ec462f126bad",
+  "89585d66-9c17-5d8c-a950-1d826edaf3ee",
   "899b9032-99e6-553c-abab-795628b2251b",
   "89af510d-2491-5b36-ad59-d3b9c6764815",
   "89be584a-157f-52b6-a42c-0c8a6633f245",
@@ -2216,6 +2241,7 @@
   "9a1e7105-3f77-51fe-a869-3a895947cd17",
   "9a344301-a63f-53b7-a4bb-554f665ba18b",
   "9a5b157b-e324-5810-a57b-6f713ea64fd4",
+  "9a5b7c99-225d-50fd-a924-030cd518b18d",
   "9a5c0133-32bc-5e8e-a8b2-013f7cf9bec1",
   "9af59008-5583-596c-a784-34aaa3a67494",
   "9b0816e2-c0eb-5797-a1b1-9962c8415307",
@@ -2265,6 +2291,7 @@
   "a44589cc-6a77-54f1-a3fc-4df044769e09",
   "a491d469-6397-5630-ae5f-c781f6a04caa",
   "a5b3d37c-3804-5d4f-a241-9f7463ba9a19",
+  "a5c7d005-1f8e-59ca-a3d1-2f5a7b49d903",
   "a69674df-e7e1-56fd-afb9-60e800f716ed",
   "a69f8a0b-7826-5d31-a801-392ce171fae3",
   "a6d52f60-03a9-58c4-a687-3bcf77eca500",
@@ -2506,6 +2533,7 @@
   "d69e1144-d993-59c4-a956-0a396fec91bd",
   "d6ef0b00-a841-55ac-a976-4eca9f15c175",
   "d70f3684-8f70-5513-a327-83e1a45013f1",
+  "d70fb055-fe39-5822-a613-36a848fdd1ed",
   "d73e6f3a-034b-55b3-ac71-08c86c6b9bea",
   "d743cea3-7d2a-5335-a809-8a68fdff8cef",
   "d78c2083-d49a-5bf9-a26e-4ab1d83f8e08",
