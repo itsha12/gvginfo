@@ -27,6 +27,9 @@ async function renderTab(view, [docId], tabName) {
     const g = d.group || "Other";
     (groups.find((x) => x.name === g) || groups[groups.push({ name: g, docs: [] }) - 1]).docs.push(d);
   }
+  // A page is a file in knowledge/ ("file") or any file in the repository ("path", e.g. docs/fable/RESULTS.md, read
+  // where it lives so the page updates when the file does).
+  const src = (d) => d && (d.path || (d.file && `knowledge/${d.file}`));
   const s = { owner: "itsha12", repo: "gvginfo", branch: "main", ...settings() };
   view.innerHTML = `
     <h2>${esc(tab.title)}</h2>
@@ -35,12 +38,12 @@ async function renderTab(view, [docId], tabName) {
       <nav class="kb-nav" aria-label="Topics">${groups.map((g) => `<h4>${esc(g.name)}</h4>${g.docs.map((d) =>
         `<a href="#/${tab.route}/${esc(d.id)}"${d.id === doc?.id ? ' aria-current="page"' : ""}>${esc(d.title)}</a>`).join("")}`).join("")}</nav>
       <div><article class="doc" id="doc"><p class="muted">Loading…</p></article>
-        ${doc && doc.file ? `<div class="doc-tools"><a class="btn small" href="https://github.com/${esc(s.owner)}/${esc(s.repo)}/edit/${esc(s.branch)}/knowledge/${esc(doc.file)}" target="_blank" rel="noopener">Edit this page on GitHub</a></div>` : ""}</div>
+        ${src(doc) ? `<div class="doc-tools"><a class="btn small" href="https://github.com/${esc(s.owner)}/${esc(s.repo)}/edit/${esc(s.branch)}/${esc(src(doc))}" target="_blank" rel="noopener">Edit this page on GitHub</a></div>` : ""}</div>
     </div>`;
   const out = view.querySelector("#doc");
   if (!doc) { out.innerHTML = `<div class="empty-state">No pages found.</div>`; return; }
   if (doc.custom) { await doc.custom(out); scrollTo({ top: 0 }); return; }
-  const md = await fetch(`knowledge/${doc.file}`, { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  const md = await fetch(src(doc), { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
   out.classList.toggle("wrap", !!doc.wrap);   // a page whose tables wrap their cells (index.json "wrap": the advice list)
   out.innerHTML = md && window.marked ? window.marked.parse(md) : `<pre>${esc(md || "This page is missing.")}</pre>`;
   // tables scroll sideways on narrow screens instead of squashing cells onto several lines

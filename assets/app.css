@@ -240,6 +240,8 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
   .top nav { gap: .9rem; flex-wrap: nowrap; overflow-x: auto; width: 100%; }
   main { padding: 1.8rem 16px 3rem; }
   .layout-2, .layout-lineups, .meta-grid, .kb { grid-template-columns: 1fr; gap: 1.6rem; }
+  .kb { grid-template-columns: minmax(0, 1fr); }   /* a wide table scrolls in its box instead of widening the page */
+  .doc.wrap td:first-child { min-width: 11rem; }   /* the wrapped tables (advice, tested results) on a phone */
   .kb-nav { position: static; max-height: none; }
   .slot { width: 2.6rem; height: 2.6rem; }
   .tip { width: min(23rem, calc(100vw - 24px)); }

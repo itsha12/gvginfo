@@ -13,5 +13,13 @@
   "group": "Structure",
   "tab": "model",
   "wrap": true
+ },
+ {
+  "id": "results",
+  "title": "Tested results",
+  "path": "docs/fable/RESULTS.md",
+  "group": "Structure",
+  "tab": "model",
+  "wrap": true
  }
 ]
