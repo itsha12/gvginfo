@@ -32,6 +32,13 @@ The kinds (Fable Analysis 27's four answers, section 5):
   flag in a fight      R-1085: a carrier whose flag is "carried" in a group that holds enemy players, to the cap, the hand-off, the drop, or his leaving.
                        Three branches, each a trade, none a fault: carried in, handed off, dropped; with the carrier's kind and the ratio the carry made.
                        A put-down taken up by a team mate as the same run (`Moments.handed_on`) is handed off, however short the lie (step L mend 3)
+  push on their runner, res in the field, collapse
+                       round 9, R9-3c: taken as they are from the "push flagger" play, H33's res facts on the deaths and the defender's split play
+                       called a collapse (`_joined`); ids after the other kinds', so no earlier id moves
+
+What teams usually got (round 9, R9-3b), `usual`, stored and read by no play (R-496, R-1046): on every "after our cap", TA's sizes in its cell (their
+flag on its way at our cap, by H29's spot `tested.flag_runs`, or not), with TA's choice and whether the cap is outside TA's pool; on every answer to a
+split of two or three past the opening, TB's size for the answer with its verdict. Both quoted from docs/fable/RESULTS.md, never recomputed.
 
 Every decision: id, team, kind, t0, t1, players, link; `kills_ahead` at its start (digest 3: behind or level, 1 to 3 up, 4 or more up); `numbers`
 (who is away: final; a runner counts away once he has left his team, r5-runs' item 4; with the first death and the deaths each way after it) and `before` (the same over the 30 s before); `fights` (the fight
@@ -45,9 +52,43 @@ from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_R
 from energy import pool_band
 
 JOIN = 12            # R-350: a player counts in a fight after 12 s in it; a runner is back once with his main team that long
+TA_LEFT_S = 240      # TA's pool: 240 s or more of the match left at the cap (docs/opus/hypotheses-14.md section 2; the size is marked, never recomputed)
+TB_OPENING_S = 40    # TB's sizes of record are without the splits that arrive before 0:40 (docs/fable/RESULTS.md, batch 4)
+TB_LEFT_S = 90       # TB's pool reads the 90 s after the answer: under 90 s left is outside it (the kit's `left_s` test, hyp-r4 tb4.py)
 BEFORE_S = 30        # the 30 s before the start (brief-r5-12, record 3)
 OLD_GROUPS = "on the old groups (Moments.fights; item 9 rebuilds them)"
 LINK = "https://gvg.report/report/{rid}#map"
+RESULTS = "docs/fable/RESULTS.md"
+TA_SOURCE = RESULTS + ", batches 2 and 3, TA (13 December; Fable Analysis 51's read 1, section 1)"
+TA_CELLS = {      # R9-3b: TA's sizes for running again against staying, in its two cells, as filed (quoted, never recomputed). Staying against running again.
+    "their flag on its way": {
+        "verdict": "run again: holds",
+        "size": {"kills in the minute": 0.24, "own deaths in the minute": 0.48, "their boosts": "a fifth of a boost more"},
+        "held": "fight state held on half; numbers, minute, kills ahead and the lead at the cap held",
+        "count": "1,223 runs or double runs against 374 stays",
+        "quote": "Their flag on its way at our cap (H29's spot; 1,223 runs or double runs against 374 stays). Staying buys about a quarter of a kill "
+                 "in the minute (0.24, fight state held on half) and costs about half a player (0.48), and they get a fifth of a boost more. Run again: "
+                 "holds, more strongly than filed."},
+    "their flag not on its way": {
+        "verdict": "a trade",
+        "size": {"kills in the minute": 0.34, "own deaths in the minute": 0.23, "our caps at two minutes": -0.18,
+                 "flag lead at two minutes, s": -20, "flag lead at four minutes, s": -8},
+        "held": "numbers, minute, kills ahead and the lead at the cap held",
+        "count": "2,037 against 1,679",
+        "quote": "Their flag not on its way (2,037 against 1,679). Staying buys about a third of a kill (0.34) and costs about a quarter of a player "
+                 "(0.23): roughly level in bodies. What it costs is flags: 0.18 of a cap and 20 s of flag lead at two minutes, 8 s at four. So here \"no "
+                 "rush to run again\" is not contradicted on kills and deaths; the price is flag advantage, most of it gone by four minutes."}}
+TB_SOURCE = RESULTS + ", batch 4, who answers a split of two or three, without opening splits (13 December; Fable Analysis 53's read 1, section 1)"
+TB_ANSWERS = {    # R9-3b: pit NPCs lost in 90 s against sending as many or more, as filed (quoted, never recomputed)
+    "nobody": {"size": 0.52, "verdict": "holds", "stands": "numbers held; fight state held (+0.38, on half); inside one match (+0.58)",
+               "quote": "| nobody (152) | +0.52 | numbers held; fight state held (+0.38, on half); inside one match (+0.58) | **holds** |"},
+    "fewer than came, two or more": {"size": 0.25, "verdict": "leans", "stands": "numbers held; fight state held (+0.23, on half); inside one match +0.27, under shuffled labels",
+               "quote": "| fewer than came, two or more (134) | +0.25 | numbers held; fight state held (+0.23, on half); inside one match +0.27, under shuffled labels | **leans** (batch 2 said holds) |"},
+    "the 8 Monk alone": {"size": 0.32, "verdict": "leans", "stands": "numbers held only",
+               "quote": "| the 8 Monk alone (93) | +0.32 | numbers held only | **leans** |"},
+    "one other player alone": {"size": 0.29, "verdict": "leans", "stands": "numbers held only",
+               "quote": "| one other player alone (91) | +0.29 | numbers held only | **leans** |"}}
+USUAL_NOTE = "what teams usually got, as filed: stored beside the decision, read by no play and shown in no line (R-496, R-1046); a reading, not advice"
 NOTE = ("each decision carries its whole window (overlaps named, nothing shared out); `numbers` reads who is away from the stored state (final); "
         "`fights` reads item 11's fight terms on the old groups; the usual kills on those terms need item 11's table and are not stored here")
 
@@ -656,9 +697,43 @@ def record(M, rid, S, job_stretch=None):
                 add("flag in a fight", tm, t0, over, [c], carrier=c, carrier_kind="weapon character" if weapon_character(m, c) else monk_kind(m, c) or "other",
                     branch="carried in", how="match over", flag_fate=None, groups=OLD_GROUPS)
 
-    # ---- the common fields of every decision
+    # ---- R9-3b: what teams usually got, stored beside the decisions the record already finds (quoted from RESULTS.md, never recomputed)
+    import tested
+    TR = tested.flag_runs(M)                                  # H29's spot, the reading TA's two cells were cut on: a run of theirs whose carrier has left his base
+    for d in D:
+        if d["kind"] == "after our cap":
+            ct, tm = d["cap"], d["tm"]
+            on_way = any(q["tm"] == 3 - tm and q["leave"] < ct and (q["end"] is None or q["end"] > ct) for q in TR)
+            w = d["wait_s"]
+            choice = ("double run" if w is not None and w < 0 else "run again (0 to 10 s)" if w is not None and w <= 10
+                      else "10 to 45 s (shown apart)" if w is not None and w < 45 else "stay (no set-off inside 45 s)")
+            outside = (["R-1014 says they could not run at the cap"] if d["could_not"] else []) + ([f"under {TA_LEFT_S} s of the match left"] if over - ct < TA_LEFT_S else [])
+            cell = "their flag on its way" if on_way else "their flag not on its way"
+            d["usual"] = dict({"test": "TA", "cell": cell, "choice": choice, "outside_pool": outside, "against": "staying against running again",
+                               "source": TA_SOURCE, "note": USUAL_NOTE}, **TA_CELLS[cell])
+        elif d["kind"] == "answer to a split":
+            n_split, came = len(d["split_players"]), len(d["players"])
+            arrived = next((x.get("arrived") for x in D if x["kind"] == "split" and x["tm"] == 3 - d["tm"] and x["t0"] == d["split_t0"] and x["players"] == d["split_players"]), None)
+            when = arrived if arrived is not None else d["split_t0"]
+            if n_split not in (2, 3) or when < TB_OPENING_S: continue
+            ans = ("nobody" if came == 0 else "the 8 Monk alone" if came == 1 and "8 Monk" in m.roles[d["players"][0]] else "one other player alone" if came == 1
+                   else "fewer than came, two or more" if came < n_split else "as many or more")
+            u = {"test": "TB", "split_of": n_split, "came": came, "answer": ans, "arrived": round(when, 1),
+                 "outside_pool": [f"under {TB_LEFT_S} s of the match left"] if over - d["t0"] < TB_LEFT_S else [],
+                 "unit": "pit NPCs lost in 90 s, against sending as many or more", "source": TB_SOURCE, "note": USUAL_NOTE}
+            u.update(TB_ANSWERS[ans] if ans in TB_ANSWERS else {"size": None, "verdict": None, "base": "the answer TB compares the others against"})
+            d["usual"] = u
+
+    # ---- R9-3c: the three kinds of play the engine reads and the record did not carry, taken from the play or the stored reading as it is (no new reading,
+    # no new constant). Their ids follow the others', so every id the record held before is the same
     D.sort(key=lambda d: (d["t0"], d["tm"], d["kind"]))
     for i, d in enumerate(D): d["id"] = f"d{i}"
+    N = _joined(M, D)
+    N.sort(key=lambda d: (d["t0"], d["tm"], d["kind"]))
+    for i, d in enumerate(N): d["id"] = f"d{len(D) + i}"
+    D += N
+
+    # ---- the common fields of every decision
     for d in D:
         tm, a, b = d["tm"], d["t0"], d["t1"]
         d["link"] = LINK.format(rid=rid)
@@ -679,6 +754,56 @@ def record(M, rid, S, job_stretch=None):
         d["no_kill"] = {"job_stretch": [j for j, x in enumerate(job_stretch or []) if x.get("team") == tm and x["t0"] <= b and x["t1"] >= a],
                         "kills_made": d["numbers"]["their_deaths"], "usual": "not stored: item 11's table over the counted matches prices the terms seconds"}
     return {"decisions": D, "cells": [list(k) for k, _ in sorted(cells.items(), key=lambda x: x[1])], "bodies": bodies(M, over, team_of, deaths, away, band, AW, LEFT)}
+
+
+def _joined(M, D):
+    """R9-3c (Fable Analysis 57's read 1, section 8): the three kinds of play the engine already reads that the record did not carry, each taken as
+    it is from the play or the stored reading it comes from, put on the record with the fields every decision has:
+      push on their runner   each "push flagger" play (`jobs.push_plays`, R-371, R-573): who went, whether a backline monk went (`common.monk_kind`,
+                             R-698), the runner pushed and the push records the play holds; whether it was the pushing team's main team
+      res in the field       each death whose stored res facts (`tested.res_facts`, H33's reading, on `execution.deaths`) have him up again before the
+                             base res: who was resed, who resed him (finished res casts), when, and the seconds from his standing to the base res
+      collapse               each defender's split play called "collapse" or "full collapse" (`jobs.split_plays`, R-441, R-511): who came
+    The plays and deaths are the match's own (`tested.add` hands them on); a match read without them stops (R-460)."""
+    m, st, over = M.m, M.st, int(M.over)
+    I = getattr(M, "_decision_inputs", None)
+    if I is None or I.get("plays") is None or I.get("deaths") is None:
+        raise ValueError("decisions R9-3c: the match's plays and deaths are not handed on (tested.add runs before the record of decisions)")
+    agent = lambda tm, r: next((a for a in st.players[tm] if m.roles[a] == r), None)
+    def ids(tm, roles): return [a for a in (agent(tm, r) for r in roles) if a is not None]
+    out = []
+    def put(kind, tm, t0, t1, players, **kw):
+        out.append(dict({"kind": kind, "tm": tm, "t0": round(float(t0), 1), "t1": round(float(max(t1, t0)), 1), "players": list(players)}, **kw))
+    for p in I["plays"]:
+        if p["play"] == "push flagger":
+            tm, foe = p["tm"], 3 - p["tm"]
+            who = ids(tm, p["who"])
+            monks = [a for a in who if monk_kind(m, a) == "backline"]
+            pushes = [{"runner": agent(foe, r), "t": round(float(t), 1), "t1": round(float(t1), 1)} for r, t, t1 in p.get("pushes") or ()]
+            put("push on their runner", tm, p["t0"], p["t1"], who, runner=pushes[0]["runner"] if pushes else None, monk_went=bool(monks), monks_went=monks,
+                main_team=bool(p.get("main")), pushers_n=p.get("pushers"), pushes=pushes, flag=p["beside"].get("flag"), helped=ids(foe, p["beside"].get("helped") or ()),
+                from_play="push flagger", play_met=p["met"], roles_not_read=[r for r in p["who"] if agent(tm, r) is None])
+        elif p["play"] == "split" and p["side"] == "defender" and p.get("call") in ("collapse", "full collapse"):
+            tm = p["tm"]
+            sp = p.get("split") if isinstance(p.get("split"), dict) else {}
+            put("collapse", tm, p["t0"], p["t1"], ids(tm, p["who"]), call=p["call"], split_size=p.get("size"), defenders=p.get("defenders"),
+                change=bool(p.get("change")), of=p.get("of"), split_id=sp.get("id"), from_play="split, defender", play_met=p["met"],
+                roles_not_read=[r for r in p["who"] if agent(tm, r) is None])
+    for x in I["deaths"]:
+        f = x.get("tested_call")
+        if not isinstance(f, dict) or f.get("reading") != "a death at the main fight and the res" or not f.get("back_before_res"): continue
+        a, td = x["id"], float(x["t"])
+        if td >= over: continue
+        tm = m.team(a)
+        done = [c for c in f["res_casts"] if c["finished"]]
+        by = list(dict.fromkeys(a_ for a_ in (agent(tm, c["by"]) for c in done) if a_ is not None))
+        first = done[0]["t"] if done else f["res_casts"][0]["t"] if f["res_casts"] else None
+        base = round(td + f["res_in"], 1)
+        up = f["up"]
+        put("res in the field", tm, first if first is not None else up, up, [a] + [b for b in by if b != a], who=a, resed_by=by, died=round(td, 1),
+            res_cast=first, up=up, base_res=base, s_to_base_res=round(base - up, 1), res_in_at_death=f["res_in"], call=f["call"], in_main=f["in_main"],
+            from_reading="tested.res_facts (H33), on execution.deaths")
+    return out
 
 
 def _runs(flags):
@@ -718,7 +843,8 @@ def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
             "damage": {str(tm): [int(round(v)) for v in dmg[tm]] for tm in (1, 2)}}
 
 
-AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who"}
+AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who",
+              "monks_went", "helped", "resed_by"}
 
 
 def named(D, nm):
