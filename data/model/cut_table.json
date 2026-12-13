@@ -1,5 +1,5 @@
 {
- "about": "The test table of round 8, step 4-i (Fable Analysis 42's read 5, section 3): each line is one thing Denning marked about who is away at a second, read against a run's split and push records (Moments.attempts) and the told name; it changes nothing in the engine. Checker: tools/golden/cut_table.py. Lines come only from his words: the Classic rows of split plays in the development games (and the numbers rows among the 17 that failed on r8-cut first), set 4's cards, R-1124, R-1129 and set 5's cards 7, 14 and 15; each cites its source. Kinds: split (these players, or this many, are one split of the team at some second of t), no split, two splits, joins, leaves, name (the team's name at some second of t is these players, or includes them). The stop of 4-i: on r8-label c4f54856's records every line drawn from a Classic row is met (every such row passes there, or fails only on who defends, step 5's); a line that was not is mended (`mended`: what of it was left out) or moved to `left_out`, named, with what the records hold. Drawn from main's review key at 75261d1e (his set-5 words in its six rows). Set 6's lines (key set p7, his marks of 2026-12-13 on which part is the main team, filed on main 8a97e892) are added as name lines read over the card's stretch (`how` every: the name at every reading of t includes the part he chose; where he named no clear main team, it holds none of the split's players and only those he would name), with the splits and the flag run his words name on cards 5 and 10. They are his newer marks on the name and are not required to be met on r8-label: they test the label.",
+ "about": "The test table of round 8, step 4-i (Fable Analysis 42's read 5, section 3): each line is one thing Denning marked about who is away at a second, read against a run's split and push records (Moments.attempts) and the told name; it changes nothing in the engine. Checker: tools/golden/cut_table.py. Lines come only from his words: the Classic rows of split plays in the development games (and the numbers rows among the 17 that failed on r8-cut first), set 4's cards, R-1124, R-1129 and set 5's cards 7, 14 and 15; each cites its source. Kinds: split (these players, or this many, are one split of the team at some second of t), no split, two splits, joins, leaves, name (the team's name at some second of t is these players, or includes them). The stop of 4-i: on r8-label c4f54856's records every line drawn from a Classic row is met (every such row passes there, or fails only on who defends, step 5's); a line that was not is mended (`mended`: what of it was left out) or moved to `left_out`, named, with what the records hold. Drawn from main's review key at 75261d1e (his set-5 words in its six rows). Set 6's lines (key set p7, his marks of 2026-12-13 on which part is the main team, filed on main 8a97e892) are added as name lines read over the card's stretch (`how` every: the name at every reading of t includes the part he chose; where he named no clear main team, it holds none of the split's players and only those he would name), with the splits and the flag run his words name on cards 5 and 10. They are his newer marks on the name and are not required to be met on r8-label: they test the label. His answers to read 8 (R-1138 to R-1140, main f2a6a3e9) are in: hdm v hook 0:08 to 2:20 (R-1140, reversing R-1130), Men v RACK 12:32 (R-1139) and HC v cope 1:48 (R-1138) as lines citing the ruling; set 6 card 4 (L255) now names slots 7, 6, 5, 3 at 3:25 exactly, card 9 (L261) is confirmed by slot. No line rested on R-1130 before.",
  "version": 1,
  "lines": [
   {
@@ -6044,22 +6044,23 @@
    "kind": "name",
    "how": "every",
    "t": [
-    202,
-    228
-   ],
-   "includes": [
-    "7 Monk",
-    "Prot",
-    "Mes/A"
+    204,
+    206
    ],
    "source": {
     "row": "p7-4",
     "set": "p7",
     "card": "set-6 card 4",
     "mark": "a",
-    "words": "'the four or five at Team's back door with the 7 Monk': cope's main team over the stretch is the part at Team's back door: the 7 Monk, Prot and Mes/A with one or both Stand Mes (Stand Mes 2 until about 3:36, Stand Mes 1 from 3:32).",
-    "basis": "his choice"
-   }
+    "words": "his correction by party slot (R-1140): 'cope v Team at 3:25 (tolkano time) cope's mainteam is 7, 6, 5, 3.': slots 7, 6, 5, 3 are the 7 Monk, Prot, Stand Mes 2 and Mes/A",
+    "basis": "his correction (R-1140)"
+   },
+   "players": [
+    "7 Monk",
+    "Prot",
+    "Stand Mes 2",
+    "Mes/A"
+   ]
   },
   {
    "id": "L256",
@@ -6212,7 +6213,7 @@
     "set": "p7",
     "card": "set-6 card 9",
     "mark": "c",
-    "words": "'the three in chic's pit with the 7 Monk': RACK's main team over the stretch is 7 Monk, Hammer A, Ranger.",
+    "words": "'the three in chic's pit with the 7 Monk': RACK's main team over the stretch is 7 Monk, Hammer A, Ranger. Confirmed by him by party slot (R-1140): 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.' (slots 7, 3, 1: 7 Monk, Ranger, Hammer A)",
     "basis": "his choice"
    }
   },
@@ -6312,6 +6313,178 @@
     "mark": "not marked",
     "words": "BcS's Air Ele is on a flag run, not a split.",
     "basis": "his words"
+   }
+  },
+  {
+   "id": "L266",
+   "rid": "8bf4ffae-780e-535e-aa7b-44027b0fa6cc",
+   "match": "hdm v hook, Uncharted",
+   "team": "hdm",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    8,
+    140
+   ],
+   "includes": [
+    "7 Monk"
+   ],
+   "excludes": [
+    "8 Monk",
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "source": {
+    "ruling": "R-1140",
+    "basis": "his ruling",
+    "words": "hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam. (reverses R-1130) hdm's main team is the five with the 7 Monk at hook's back door, never the three at the stand"
+   }
+  },
+  {
+   "id": "L267",
+   "rid": "8bf4ffae-780e-535e-aa7b-44027b0fa6cc",
+   "match": "hdm v hook, Uncharted",
+   "team": "hdm",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    8,
+    140
+   ],
+   "players": [
+    "8 Monk",
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "ruling": "R-1140",
+    "basis": "his ruling",
+    "words": "hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam. (reverses R-1130) hdm's 8 Monk, Air Ele and Fire Ele at the flag stand are the split"
+   }
+  },
+  {
+   "id": "L268",
+   "rid": "8bf4ffae-780e-535e-aa7b-44027b0fa6cc",
+   "match": "hdm v hook, Uncharted",
+   "team": "hdm",
+   "kind": "no split",
+   "t": [
+    8,
+    140
+   ],
+   "players": [
+    "7 Monk",
+    "Prot"
+   ],
+   "source": {
+    "ruling": "R-1140",
+    "basis": "his ruling",
+    "words": "hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam. (reverses R-1130) the five with the 7 Monk and Prot are no split"
+   }
+  },
+  {
+   "id": "L269",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    752,
+    776
+   ],
+   "includes": [
+    "Prot",
+    "8 Monk"
+   ],
+   "excludes": [
+    "7 Monk",
+    "Ranger"
+   ],
+   "source": {
+    "ruling": "R-1139",
+    "basis": "his ruling",
+    "words": "Men v RACK is a.: RACK's 7 Monk and Hammer who join their Ranger at Men's front door are a split; the five at home with the Prot and 8 Monk are RACK's main team, as he marked it in November"
+   }
+  },
+  {
+   "id": "L270",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    108,
+    124
+   ],
+   "includes": [
+    "7 Monk",
+    "8 Monk"
+   ],
+   "excludes": [
+    "AoB Derv",
+    "Hammer",
+    "Prot",
+    "Ranger"
+   ],
+   "source": {
+    "ruling": "R-1138",
+    "basis": "his ruling",
+    "words": "HC v cope is a.: HC's four at the flag stand with the 7 Monk and 8 Monk are HC's main team"
+   }
+  },
+  {
+   "id": "L271",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    108,
+    124
+   ],
+   "players": [
+    "AoB Derv",
+    "Hammer",
+    "Prot"
+   ],
+   "source": {
+    "ruling": "R-1138",
+    "basis": "his ruling",
+    "words": "HC v cope is a.: the AoB Derv, Hammer and Prot at cope's front door are a split"
+   }
+  },
+  {
+   "id": "L272",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "two splits",
+   "t": [
+    108,
+    124
+   ],
+   "groups": [
+    {
+     "players": [
+      "Ranger"
+     ]
+    },
+    {
+     "players": [
+      "AoB Derv",
+      "Hammer",
+      "Prot"
+     ]
+    }
+   ],
+   "source": {
+    "ruling": "R-1138",
+    "basis": "his ruling",
+    "words": "HC v cope is a.: the three at cope's front door are a second split, beside the Ranger in cope's pit"
    }
   }
  ],
