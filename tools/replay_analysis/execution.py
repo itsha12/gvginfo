@@ -2468,10 +2468,12 @@ def deaths(E, atts, prs=None, trig=None):
     names = sorted((F.name(a) for a in pl), key=len, reverse=True)
     who_what = lambda s_: next(([n, s_[len(n) + 1:]] for n in names if s_.startswith(n + " ")), [s_, ""])      # "tag role skill" as [player, skill]: the attempt record keeps one string
     for e in F.ev:
-        if e[1] != "dt" or e[0] is None or e[2] not in pl: continue
-        a, td = e[2], e[0] / 10
-        tm = m.team(a)
-        if tm not in (1, 2) or td >= E.M.over: continue           # the losing team recorded dying all at once as the match ends is no death to account for (Moments.over)
+        if e[1] != "dt" or e[2] not in pl: continue                # not a death, or an NPC's: no player's death to account for
+        a = e[2]
+        if e[0] is None: raise ValueError(f"deaths: {m.roles.get(a, a)} has a death with no time in the replay; it would vanish from deaths, execution and facts (R-460)")
+        td, tm = e[0] / 10, m.team(a)
+        if tm not in (1, 2): raise ValueError(f"deaths: {m.roles.get(a, a)} dies at {td:.1f} s on team {tm!r}, neither of the two; the death would vanish (R-460)")
+        if td >= E.M.over: continue                                # the losing team recorded dying all at once as the match ends is no death to account for (Moments.over)
         r = max((r for r in atts if r["killed"] and r["tm"] == 3 - tm and r["target"] == m.roles[a] and abs(r["t"] + r["s"] - td) <= 0.3), key=lambda r: r["t"], default=None)
         d = {"t": round(td, 1), "id": a, "tm": tm, "team": m.tag[tm], "who": m.roles[a], "by": m.tag[3 - tm], "spike": r is not None}
         faults, taken, begun, q = [], [], [], None
