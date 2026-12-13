@@ -86,13 +86,24 @@ All four moved no play and added only their own keys. All four can join the roun
 - **Card 9 is not a label fault yet.** The card's own list has Men's 8 Monk within casting range in 3:42 to 4:12; the label has him 1,870 to 1,970 away throughout. Two measures of one distance disagree. The builder prints both for that player before anything is mended (R-707's spirit).
 - One Fable builder step on `r8-defend`, `jobs.py` only, plays the same, the fifteen cards printed again.
 
-**Job A, setups (`r8-setups` ff6743d0): ready to join. The five things:**
-1. *Chest Thumper.* The `missed` test needs no effect, so the record missing Cracked Armor (34 of 191) cannot make a false miss. Stands.
+**Job A, setups (`r8-setups` ff6743d0): one mend (R-1141, added after hand-in), then ready to join. The five things:**
+1. *Chest Thumper (R-1141; his words: "That is Sundering Weapon... the cracked armor hits at the same time as the deep wound").* The 34 are not the record missing Cracked Armor, as I first wrote. The setup is met when Sundering Weapon is on the attacker at the hit (R-918: a setup on the caster), or Cracked Armor is already on the target. The mend is below.
 2. *Mind skills.* `missed` only where the model has the caster at or under the target (`energy.want`). Where the model has him above and the bonus still did not come, it is "not told": the model or a stance is the cause, not the player. One line of code, at the join.
 3. *Spell Breaker.* What is stored is "spells begun into spell immunity", and is named that. Read 6's measure stays "not read" on the grid.
 4. *Interrupt chances.* A count of chances, never a fault. Named so in the notes.
 5. *The table in `execution.py`.* Stays there this round.
 - I read the ten facts against the skills' text (`data/skills.json`); each setup is the skill's own condition.
+
+**The mend for R-1141: one Fable builder step on `r8-setups`, `execution.py` only, before the trebuchet (same file, same builder).**
+- **The table gets a column: what gives the setup with the hit.** A skill's setup is `up` when its condition is on the target before the landing, or when the giver is on the attacker (or the target, for a hex) at the landing. `where` says which (R-918).
+- **Chest Thumper: Sundering Weapon on the attacker.** It lasts three attacks; the builder reads it as on from the effects record and says how the record shows a charge spent.
+- **The same shape, checked across the table against the skills' text.** Only two other setups can be given with the hit:
+  - *Fierce Blow (Weakness):* Anthem of Weariness or Withering Aura on the attacker. The skill's text says "was suffering from Weakness", and the table has 0 Deep Wounds of 18 with Weakness off. So the builder prints every Fierce Blow with one of the two on the attacker: if none gave a Deep Wound, they are stored "not told", not met.
+  - *Glowing Gaze (Burning, group 6):* Mark of Rodgort on the target, since Glowing Gaze is fire damage. Printed the same way before it is counted as met.
+  - Not this shape: Steam and Teinai's Wind (cold damage; Mark of Rodgort does not light them), Gash (no sword skill or weapon spell gives Bleeding with the hit), Crushing Blow (a knockdown comes before the hit), Golden Fang Strike and Wearying Strike (already read on the caster), the Mind skills (energy).
+- **Must hold:** plays the same as `r8-label`; the only key that differs is `setups` (and `figures.setups`). Chest Thumper's 34 "off, effect" become "on, by Sundering Weapon", or each one left is printed with what was on the attacker.
+- **Handed in:** the table of setup against outcome again; Chest Thumper's `missed` before and after (51 on failed spikes); every Chest Thumper with Sundering Weapon on and no Deep Wound, with why (blocked, missed, a Deep Wound already on him); the 96 "not told" again.
+- **What to expect:** `missed` should hardly move, because it already needs no Deep Wound, and with Sundering Weapon on a hit gives one. What changes is `up` and a play's "setups met" figure. If `missed` moves by more than a handful, that comes back named.
 
 **Job B, flag drops (`r8-flagdrop` 9f3e8b3c): ready to join.**
 - R-630's "handed on" at home: nothing changes. The record already holds `handed` (the same run, R-580) and `lay_s`. A flag put down among team mates and left 193 s is "handed on" by R-630 and not the same run by R-580. He sees one of those at the checkpoint and marks it.
@@ -103,7 +114,7 @@ All four moved no play and added only their own keys. All four can join the roun
 - Which benchmark the plays read: the rebuilt one, after the mend, at the checkpoint. It moves only the `npc` figure beside 4,187 plays; the checkpoint's compare names that key.
 
 **The checkpoint's marking list from these** (ten each is too many; five each):
-- Setups: five missed setups on a spike that did not kill (facts 1 to 5).
+- Setups: five missed setups on a spike that did not kill (facts 2 to 5 and one more; fact 1 is a Chest Thumper and is printed again after R-1141's mend before it is shown).
 - Flag drops: facts 1, 5, 6, 9 and one long "handed on" at home (cope v hold 0:12).
 - NPC kills: five after the mend, a fast and a slow one among them.
 - The defence: nothing new; his fifteen cards are the test.
@@ -134,7 +145,7 @@ Read 8 said nothing could be built until counted games are stored. The two print
 |---|---|---|---|
 | Fable builder 1 | the name step with J (section 1) | `moments.py` | `r8-name3` |
 | Fable builder 2 | the defence label's two mends (section 3) | `jobs.py` | `r8-defend` |
-| Fable builder 3 | the trebuchet; the Mind skills' one line | `execution.py` | `r8-setups` |
+| Fable builder 3 | R-1141's mend (setups given with the hit) and the Mind skills' one line; then the trebuchet | `execution.py` | `r8-setups` |
 | Opus builder 1 | the NPC group mend, then the sentinels | `npcpower.py` | `r8-npcpower` |
 | Opus builder 2 | the four trimmed checks on main's key; set 6 card 5's corrected card; the unwatchable games looked at | data on main | main |
 
@@ -150,6 +161,7 @@ Read 8 said nothing could be built until counted games are stored. The two print
 - **R-1130:** reversed by R-1140. Nothing reads the place before the monks for a part round the back. The label's "round the back, the other part" line goes with it wherever a monk decides.
 - **R-1138:** agrees with R-1131; set 5 card 5 (the AoB Derv not defending) fits it.
 - **R-1134:** as read 8 left it: not met as worded, said to him.
+- **R-1141 (restating R-911, R-921, R-918):** the setups table read a setup only on the target; mended in section 3.
 - **R-630:** holds; the long stay at home goes to his eye at the checkpoint, not as a ruling.
 - **R-901:** the halls' readers are built by print only; no run reads the fetched games.
 - **R-1137:** followed; the 300 cut of the print is dropped.
