@@ -10,8 +10,11 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 1. **Restart the app** (Python 3.14 is now the PC's default; sessions pick it up only after a restart). Not yet:
    wait until step A (the join of round 8, its trial run 49060653224, then the readability test) hands in.
-2. **The hypotheses** (his question, 12 Dec 23:30): Fable Analysis 46 is answering (`fa46-read-2.md`); given to him
-   whole, with any question in it set out.
+2. **The hypotheses** (`docs/fable/fa46-read-2.md`): 61 tested 3-6 Dec (37 hold, 11 never tested); stopped by drift
+   on 7 Dec, not by a decision. Fable recommends testing restart now beside the build, one Opus lead (R-1039): mends
+   first (five stored results worded against the filed result), then the tests that pair with decisions the record
+   holds. (a) yes, start now; (b) wait. Recommended a. Q1, where new hypotheses come from: (a) a second commentary,
+   (b) a new blind set to mark, (c) the queue first (about twenty waiting), then a. Recommended c then a.
 3. Later: a second commentary match. Recommended RACK v MBP (Meditation, 4 Nov), split-heavy, not Men or HC; after
    step B's print of his HC v Men calls is read (step 6 of fa46-read-1's road).
 4. Answered 12 Dec: Fable Analysis 44's two questions ("I have no idea what is best approach ... keep building some
