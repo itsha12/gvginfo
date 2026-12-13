@@ -373,14 +373,13 @@ def flag_plays(M, K, pinned_at):
         # before it, and the play ended before it began: One v Crew 6:37 to 1:14)
         gates = lambda x_: x_["pregame"] and x_["s0"] <= OPEN_BY_S
         first = lambda g_: not (gates(g_) and gates(f)) and (go(g_), g_["s0"], g_["tm"]) < (fo, f["s0"], f["tm"])
-        live = lambda g_: g_["e"] > w0 + 5                               # a run of ours already over (capped or lost) before theirs is told is no answer to it, on either branch (R-546)
-        earlier = next((g for g in mine if first(g) and live(g)), None)      # our flag already set off for when theirs sets off
+        earlier = next((g for g in mine if first(g) and g["e"] > w0 + 5), None)      # our flag already set off for when theirs sets off
         # a run of ours set off for while theirs is out: it is the answer to theirs when its runner turned for home before their flag went in, though the hall's rule
         # (R-461) reads the run itself a few seconds later (R-498: his mark on HC v Team 5:58, Classic: HC caps at 6:36, Team's Monk 5 sets off at 6:34 and leaves the
         # stand area at 6:40, "Team response with single run classic at 6:33")
         # ... and within this play's own clock: a flag of theirs that is held for minutes is answered by what we do in the FLAG_JOB_MAX_S the play runs, not by a run of
         # ours five minutes on (his mark on Men v Crew 5:52, Classic: Men's AoB Derv holds the flag until 11:36 and Crew's Water Ele sets off at 11:32: "crew does not run a flag")
-        new = next((g for g in mine if not first(g) and live(g) and go(g) <= min(w1, w0 + FLAG_JOB_MAX_S)), None)
+        new = next((g for g in mine if not first(g) and g["e"] > w0 and go(g) <= min(w1, w0 + FLAG_JOB_MAX_S)), None)      # a run of ours already over (capped or lost) before theirs is told is no answer to it (R-546; fa52 section 2, the strict test)
         inhand = our_cap = capped = None; told = []
         if earlier:
             # in hand means close to the flag stand (his mark, TFS v 옷옷옷옷 1:40), and waiting there. A team that holds the stand cannot cap its flag until the other team
