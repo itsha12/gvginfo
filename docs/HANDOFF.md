@@ -58,6 +58,8 @@ side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (coord-pending.md
 4. Fable reads filed through fa39-read-2; WRONG-TURNS to 74.
 
 ## Cautions
+- Reminder (his word, 12 Dec): Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train
+  batch then brings back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
 - Local runs on Python 3.14 only (`py -3.14`, PYTHONUTF8=1): the PC's default 3.12 has no scipy and every game fails,
   which looks like the pool hang (12 Dec: three runs lost to it). The pool-hang launcher must be run under 3.14.
 - Review key: f1-5317-13 set aside (R-527). Relay Fable's reads to him whole. Never print or decode a sealed field.
