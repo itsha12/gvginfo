@@ -5,6 +5,16 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-13 (Opus, the documents clean-up applied, R-1146)
+- R-1146 (the clean-up) and R-1147 (round 8 lands with HC v cope 1:58 owed) filed; DEFINITIONS' last section names both.
+- CLAUDE.md cut from 29k to 14k characters, every rule kept with Fable Analysis 48's corrections; `docs/DATA.md` new.
+- ENGINE_NOTES: index on top; 4, 5, 36, 40, 41 archived with stubs; 38 kept as the Train batch's notes.
+- RULINGS: 220 status marks at rulings' starts, no wording changed. CHANGELOG before December to `docs/archive/`.
+- DIRECTION trimmed; results to the live `docs/fable/RESULTS.md`, history to DIRECTION-archive. WRONG-TURNS as nine
+  patterns, rows in WRONG-TURNS-rows. WORKFLOW merged, hypothesis checklist to TEST-QUEUE. OPUS.md rewritten.
+- REDESIGN Steps, PLAN 8 and 9, EXECUTION's order of work archived; 58 uncited notes to `docs/{fable,opus}/archive/`.
+- Left until round 8 lands: ENGINE_NOTES' now/log splits; DEFINITIONS line by line.
+
 ## 2026-12-13 (H31 stores no better call; the five mended words in documents; gvg.report to Tolkano ids)
 - `r9-hyp-mend` d3a0fab1: H31 stores its three bands as facts and no better call (R-1014, R-1017); R-1057 beside it names the call.
   Merges into round-8 94209039 with no conflict; dev set against the join: only the mended keys differ; 317 and 5 the same.

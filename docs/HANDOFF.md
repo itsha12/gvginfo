@@ -46,44 +46,31 @@ by him: the old marking list, the last minutes' view, the team report's 13 point
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
-the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it). Notes folder (private,
-local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (coord-pending.md lists what waits).
+the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
+says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1145, SO THE NEXT RULING IS R-1146)
-- **Round 7 is on main** (427da29f): the main-team rebuild, both switches on by default. Review key: 322 Classic plus
-  sets p5, p6 (his set-5 marks, who defends a split) and p7 (his set-6 marks, which part is the main team); on r8-label
-  c4f54856, 317 Classic pass and 5 fail, the five that wait on the cut and the defence.
-- **Round 8 is open** (R-1135; standing authority renewed for round 8). Design: Fable Analysis 43 (local_339dc623,
-  sp8-fa-6); its read 1 (`docs/fable/fa43-read-1.md`) section 5 is the order. Fable Analysis 42 handed over after eight
-  reads. Today's rulings: R-1135 to R-1143 (two backline monks; the trebuchet from the recaps; read 8's answers, R-1130
-  reversed by R-1140; Chest Thumper's setup; set 6 card 5; what killing the Burning Isle sentinels is for).
-- **Five steps at once** (brief fa43-steps-brief.md; hand-ins r8-s1-name3.md to r8-s5-key.md):
-  1. The name with R-1139's join: local_53dd694b (sp8-fa-5), branch `r8-name3`, `moments.py`. Running.
-  2. The defence label's two mends: local_388a118e (sp8-fa-4), `r8-defend`, `jobs.py`. Running.
-  3. The setups (R-1141 first, then the Mind skills' line and the trebuchet): local_ec5748d8 (sp8-fa-3),
-     `r8-setups`, `execution.py`. Running.
-  4. The NPC group mend, then the sentinels (R-1143): local_a1093d45 (sp8-ob-8), `r8-npcpower`, `npcpower.py`. Running.
-  5. The key: done on main 2ea4cc14 (four checks trimmed to what he watched; R-1142 filed on p7-5).
-- **Replays:** the 111 November and December matches are fetched (8b84204f), not trained (R-901); 12 new henchman
-  games (9d1db564). No run reads them until the Train batch.
-- **Branches kept, joining nothing:** r8-cut 044d6e02, r8-name 6a47defc, r8-name2 ee539182 (prints of the cut's 17
-  failing rows and lessons 2 and 3 in the notes folder, r8-cut-prints.md). r8-flagdrop 9f3e8b3c joins at step 4 below.
-- **Fit:** record batch 18; no Train batch until the price fit (R-1055) or his word at the checkpoint.
-- **Sessions:** co-ordinator local_39b8af5e (worktree coord-0909-655dd1). Spares idle: sp8-ob-4 to 7 (Opus), sp8-fa-2
-  (Fable). A new Fable needs its model set before its first turn.
+## State (2026-12-13; rulings to R-1147, SO THE NEXT RULING IS R-1148)
+- **Round 7 is on main** (427da29f). Main's and round 8's development runs: 321 Classic rows pass, 1 fails (HC v cope
+  1:58, f1-3d0f-13), which he let round 8 land with (R-1147).
+- **Round 8** is on the branch `round-8` (94209039), with `r9-jobs-mend`, `r9-jobs-mend-h2`, `r9-npc`, `r9-gate`,
+  `r9-hyp-mend` and `r9-decisions` beside it. Fable Analysis 52's read 1 (`docs/fable/fa52-read-1.md`): H's 46 moved
+  plays hold; H2 joins with one named second change; all five branches merge into `round-8` with no conflict; no game
+  is taken in at round 8; step K cut to two readings; round 9's opening list.
+- **The documents clean-up is applied** (R-1146, 13 Dec): CLAUDE.md cut (data reference in `docs/DATA.md`, the
+  ENGINE_NOTES index at the top of that file), ruling marks, the November changelog in `docs/archive/`, DIRECTION's
+  results in the live `docs/fable/RESULTS.md`, WRONG-TURNS as patterns, OPUS.md rewritten, 58 uncited notes archived.
+  Left for after round 8 lands: ENGINE_NOTES 11 to 13 (and 8, 9, 24, 46 to 52) split into now and log, and DEFINITIONS
+  line by line (hand-in `docs-apply.md` in the notes folder).
+- **Hypotheses:** one Opus lead, beside the build (R-1144, R-1145); its checklist is at the head of
+  `docs/fable/TEST-QUEUE.md`, filed results in RESULTS.
+- **Replays:** the 111 November and December matches are fetched, not trained (R-901). **Fit:** record batch 18; no
+  Train batch until the price fit (R-1055) or his word at the checkpoint.
 
-## Next (fa43-read-1 section 5)
-1. Steps 1 to 4 hand in; then one wake for Fable Analysis 43 (one per batch).
-2. The name joins `r8-label` when its step holds (run A with the join).
-3. The defence into a split's phases (`defence_label` becomes the play's defence), on the joined name. Test: his
-   fifteen cards and the five failing Classic rows.
-4. Step 6; then the join of everything on the round's branch (r8-flagdrop and the branches above), the readability
-   test, one trial.
-5. The Train batch, at his word, takes in the November and December games; only then do Burning Isle and Warrior's
-   Isle games reach a run.
-6. He marks: five reports and the short lists of fa43-read-1 section 3.
-- The standing check of earlier rulings (R-1128, PLAN 12) for this round is in fa43-read-1 section 5: R-1131 and
-  R-1136 stand with R-1139's exception widened; R-1130 reversed; R-1124 (1) still not built on.
+## Next
+1. Step I: the join of round 8's branches with H2's second change, the readability test, one trial; round 8 lands.
+2. Round 9 opens with fa52-read-1's list; the defence on splits first (R-1147).
+3. After round 8 lands: the ENGINE_NOTES splits and the DEFINITIONS trim of the clean-up, Fable checking 11 to 13 and
+   the counting and splits sections.
 
 ## Cautions
 - Reminder (his word, 12 Dec): Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train
