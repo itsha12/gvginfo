@@ -8,26 +8,35 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13 Dec: R-1151 to R-1157 (the stay; the advice list folded in and its page dropped; the Lord push choices in
-round 10; no Train batch at round 9's checkpoint; a runner at home for his flag with one enemy on him is pushed; the
-results list's sort, applied on main 55c7fedf). The coverage grid's four ("1. a)", his reading of the four stretches,
-"fine for now", "As recommended"), being filed from R-1158 with his four split marks in the review key. The swap
-among defenders needs no ruling (R-511; fa58 s9). Commentary: "Not yet". Standing authority for round 9 until 8 p.m.
-Eastern 13 Dec.
-1. **ohno v One, 11:26 to 13:16** (https://tolkano.com/match/1789837325566566 at 11:59): ohno's Ranger and Ritualist
-   stay in One's pit and by its back door for 110 s after ohno's push is driven out; the engine drops them as left
-   behind (R-439). A split, or two players getting out?
-2. **The flag design** (fa58 s4, F1 and F2): put to him after Fable Analysis 59's cold read; no build before his answers.
+Answered 13 Dec (filed R-1151 to R-1157): the stay (R-1149 refined); the advice list folded into the results list
+and its page dropped; the Lord push choices in round 10; no Train batch at round 9's checkpoint, one trial; a runner
+waiting at home for his flag with one enemy on him is a push on a flagger ("We can go with b) if a) breaks things");
+the results list's sort "sure you can apply all". Standing authority for round 9 until 8 p.m. Eastern 13 Dec.
+Second commentary or blind set: "Nothing yet, I'm talking to fable and it may change direction."
+1. **A swap among a split's defenders, numbers unchanged: is it a wording question?** HC v cope, HC's Stand Mes leaves
+   for cope's front door and the AoB Derv comes home, three v three (https://tolkano.com/match/1793739866203515 about
+   2:13-2:21 Tolkano). Not only wording: a) the record holds a leave and a join, each a decision that can later be
+   asked "why" and priced (recommended); b) the right names, the swap in no record (nothing to ask about it later).
+2. **The coverage grid's four questions** (fa57 s3, R-913): (1) your HC v Men calls the record missed fall under rows
+   the grid has (a push on their runner, a res in the field, a collapse, the Lord push choices): a) no new row
+   (recommended), b) a new row for the Lord push choices. (2) Four stretches with a team in parts and no split read,
+   your eye (a missed split, a main team with a rear part, a team held home, or nothing): Team v BcS 11:55-14:11
+   (https://tolkano.com/match/1792261725927552 at 11:56), NwAy in Men v NwAy 9:41-11:40
+   (https://tolkano.com/match/1788820552239359 at 9:42), SKT v NwAy 12:32-14:06
+   (https://tolkano.com/match/1789675588805767 at 12:38), Men v hold 13:52-14:51
+   (https://tolkano.com/match/1793564937212998 at 13:52). (3) HC v cope 1:58-3:32: what did a player do well or badly
+   that the engine does not hold? (4) the "waits" rows: "as recommended" (fa57 s3 table) or the rows to move.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1157, SO THE NEXT RULING IS R-1158)
+## State (2026-12-13; rulings to R-1161, SO THE NEXT RULING IS R-1162)
 - **Round 8 is on main** (123c0c94: `round-8` a6add43f in one piece, R-898, on his word, R-1147; the page 160d518d).
   Trial 49121425377 (trial-output 75f8eb61): 0 of 1,010 matches stopped; the key gate passes with one owed row.
-  On main's key: 321 Classic pass, 1 fail, f1-3d0f-13 (HC v cope 1:58), owed (`data/model/owed_rows.json`).
+  On main's key: 321 Classic pass, 5 fail, all owed (`data/model/owed_rows.json`): f1-3d0f-13 (HC v cope 1:58) and set
+  g2's four missed splits (R-1159, grid question 2), owed by the next split build. The grid's four answered: R-1158 to R-1161.
   Development check on main: run 49125228242. Readability test passed with two gaps (Next, item 1 g).
 - **The documents clean-up is done** (R-1146): 11 to 13's log in `docs/engine_notes/11-13-log.md`; DEFINITIONS' 6 safe sections.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1-5 in RESULTS; batch 6 filed (hypotheses-17), read owed.

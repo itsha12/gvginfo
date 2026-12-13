@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-13 (Opus, R-1158 to R-1161 filed: the coverage grid's four answers)
+- R-1158 no new grid row (HC v Men calls widen rows); R-1159 four stretches are missed splits; R-1160 question 3 fine for now; R-1161 the waiting rows as recommended (PLAN 12 replaced in place).
+- Review key set g2: four missed Classic split rows (players named from the replay), all owed; main's key 321 Classic pass, 5 fail, all owed; next R-1162.
+
 ## 2026-12-13 (Opus, R-1151 to R-1157 filed from the Fable talk and his evening answers)
 - R-1151 the stay (refines R-1149, marked amended), R-1152 the advice list folded into the results list, R-1153 its page dropped.
 - DEFINITIONS Flags line is now the stay; RESULTS batch 6 notes its "not testable" was of the first leg only.
