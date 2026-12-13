@@ -1256,6 +1256,14 @@ def split_plays(M, K):
                 o["before"] = None if b_ < 0 else {"state": M._state(k_, b_), "after": M.consequence(k_, b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}
                 return o
             at_told = {}
+        def _who_parts(parts):
+            o = []
+            for v_, a_, b_ in parts:
+                ix = [i for i, u in enumerate(times) if a_ <= u <= b_]
+                if not ix: o.append((v_, a_, b_)); continue
+                for _, sa, sb in _runs([frozenset([("s", a) for a in Ss[i]] + [("d", b) for b in Ds[i]]) for i in ix], [times[i] for i in ix], JOIN_S):
+                    o.append((v_, sa, sb))
+            return o
         first_pi = None
         for pi, ((k, n), p0, p1) in enumerate(phases):
             last = pi == len(phases) - 1
@@ -1263,6 +1271,13 @@ def split_plays(M, K):
             idx = [i for i, u in enumerate(times) if p0 <= u <= p1]
             cs, cd = collections.Counter(a for i in idx for a in Ss[i]), collections.Counter(b for i in idx for b in Ds[i])
             Sp, Dp = [a for a, _ in cs.most_common(k)], [b for b, _ in cd.most_common(n)]
+            f_ = next(((a_, b_) for v_, a_, b_ in _who_parts(parts_of[p0]) if v_ == (k, n)), None)
+            if f_ is not None:
+                i1 = [i for i, u in enumerate(times) if f_[0] <= u <= f_[1]]
+                if i1:
+                    s1_ = {a for a, _ in collections.Counter(a for i in i1 for a in Ss[i]).most_common(k)}
+                    d1_ = {b for b, _ in collections.Counter(b for i in i1 for b in Ds[i]).most_common(n)}
+                    Sp = [a for a, _ in cs.most_common() if a in s1_]; Dp = [b for b, _ in cd.most_common() if b in d1_]
             tn = turn_of.get(p0) if (k, n) == parts_of[p0][0][0] and p1 == parts_of[p0][0][2] else None
             if tn is not None:                             # a collapse from the turn (R-508): those on the split and those making for it
                 Dp = Dp + [b for b in tn["ids"] if b not in Dp]; n = len(Dp)
@@ -1343,8 +1358,8 @@ def split_plays(M, K):
             # hammer)"; "The players are correctly identified in the split, but the collapse and join itself are decision points for the respective teams"; "he
             # leaves defence at 1:09 to rejoin mainteam (giving them player advantage)"). One row a side at each change of the numbers inside a fight that is told
             # once (R-365): defenders who come are a collapse when they make the defence one more than the split was (R-441), else a join; a player who dies has not left
-            if tn is None and len(parts_of[p0]) > 1:
-                parts = parts_of[p0]
+            if tn is None and len(_who_parts(parts_of[p0])) > 1:
+                parts = _who_parts(parts_of[p0])
                 who_in = lambda L, lo, hi, n_: [z for z, _ in collections.Counter(z for i, u in enumerate(times) if lo <= u <= hi for z in L[i]).most_common(n_)]
                 for q in range(1, len(parts)):
                     (k0, n0), a0, b0 = parts[q - 1]; (k1, n1), a1, b1 = parts[q]
