@@ -84,7 +84,8 @@ GLOSSARY = [
     ("win points", "points of the chance of winning the match (0 to 100): a call is priced by the change in that chance from the decision to the second "
                    "the result is read at"),
     ("the stand-in", "the price of a position in use (Denning chose one price for now): a small model of a position from seven quantities, own minus enemy (strength gap, flag tally, death penalty, "
-                     "morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). The cards and reports use it" + ". Its seven weights are fitted on every position the run holds (each moment and play, at its start and 90 and 180 s on) "
+                     "morale boost, pit NPCs lost, Lord health, the lead in aggressiveness). Lord health is the own Lord's health less the enemy Lord's, each as a share of his maximum, by gvg.report's own estimate (R-635; the win model's \"Lord's health as a share, gvg.report's estimate\", not its rebuilt one); "
+                     "a positive weight would mean a healthier own Lord goes with winning, and a weight inside its spread of nought means the stand-in finds no worth in it. The cards and reports use it" + ". Its seven weights are fitted on every position the run holds (each moment and play, at its start and 90 and 180 s on) "
                     "against whether that team won the match, by logistic regression read from both teams' sides; a case is priced by weights fitted "
                     "without its own group of matches"),
     ("the win model's prices", "the other way of pricing a position: the win model's own chance of winning, read every 5 s (the model is fitted on one row per team every 15 s), from a model that never saw the match. "
@@ -98,9 +99,9 @@ GLOSSARY = [
     ("stand", "who holds the flag stand: 1 own team, 0 nobody, -1 the enemy"),
     ("boost clock", "seconds until the stand holder's next morale boost (every 2 minutes held): + when own boost is coming, - when the enemy's is, 0 when nobody holds"),
     ("time down", "enemy minus own seconds until all dead players are back: positive means the enemy has more time down than own team, so more is good for own team"),
-    ("main", "the team's main team: the part of the team that is not away on a split, a run or a defence (R-335), its name moving only to another part that holds it 12 s (round 7). "
-             "The plays, the stored facts and the round 5 records read it. The win model alone still reads the older main group: the largest group of living players, each within 1,300 units of another"),
-    ("the main fight", "the fight holding most of each team's main team, told from who is fighting whom each second (round 7: a player is in a fight when he acts on an enemy in it, R-1110). "
+    ("main", "the team's main team: the part of the team that is not away on a split, a run or a defence (R-335), the name moving to another part of the team only once the reading has named that part the main team for 12 s on end (shorter breaks are not counted, R-579). "
+             "The plays, the stored facts and the two stored records at the end of this page read it. The win model alone still reads the older main group: the largest group of living players, each within 1,300 units of another"),
+    ("the main fight", "the fight holding most of each team's main team, told from who can reach whom each second (Denning's rule, R-1110): every living player is linked to every living player of either team within casting range of him (about 1,250 units; a teleporter joins its two ends), the links are followed player to player, and a linked set that holds both teams is a fight, followed from second to second. No act is needed: standing in casting range is enough, and a hit from further away joins nobody. "
                        "The numbers, split and push plays read it, and so do the families and the known truths, which are counted from those plays. "
                        "The win model alone still reads the older main fight: the two teams' main groups within 2,500 units of each other"),
     ("the counted matches", "the matches the engine learns from and is tested on: games from 6 September 2026 on, once a Train batch has taken them in, "
@@ -146,7 +147,7 @@ FAMILY_WORDS = [
     "while their flag is still coming.",
     "- **Down on numbers from a runner away or players on the way**: fewer players where the two main teams meet, because a runner is away or "
     "players are walking back (resurrected or returning from a split).",
-    "- **The answers to a split**, read a set number of seconds after the split is told, by how many of the split stand on the defenders' "
+    "- **The answers to a split**, read 20 s after the split is told (the second the defending team could first have answered it; the result is then read 60, 90 or 180 s after the split is told), by how many of the split stand on the defenders' "
     "ground and how many defenders are on it: **nobody coming**; **a defender on his way** (nobody there yet, but one arrives within 20 s); "
     "**one defender, a monk** or **one defender, not a monk** (one against a split of one); **one defender** (one against a larger split); "
     "**two monks** (two backline monks against a larger split); **fewer than the split** (any other number below the split's); **mirror** "
@@ -244,7 +245,9 @@ def execution_lines():
           "the attack lands); **a why of "
           "the attack's**, a reason the attack killed or failed that lies with the attackers and blames nobody (Deep Wound carried, meaning the "
           "attacking team brings Deep Wound on its bars and did not land it on him in time; and a spike thrown into a block or spell immunity up on him: the "
-          "block is his skill, but throwing the spike into it lies with the attackers); **context: the attack's good play**, a good play of the "
+          "block is his skill, but throwing the spike into it lies with the attackers. The block row counts only spikes in which attacks are more than a third "
+          "of what was aimed at him and landed, attacks and spells together, R-831: \"over a third of the spike attacks\"; the spell immunity row only spikes "
+          "with a spell in them, \"the spike with spells in it\"); **context: the attack's good play**, a good play of the "
           "attackers set against every other attempt, kept as context: **Shadow Shroud** (an Assassin's elite hex: for 2 to 7 s he cannot be the "
           "target of enchantments, so no protection spell can be put on him) and **a monk of his stopped** (one of his team's backline monks in "
           "reach of him, at the spike itself: knocked down; dazed; his heals and prots disabled; or under a hex that stops his next spell); **the attack's good play**, a good play of the attackers Denning ruled is said as one, set against like attempts (pressure on his monks: a prot or heal of theirs "
@@ -290,7 +293,10 @@ def deaths_lines():
         cv = [c for c in t.get("curve") or [] if c.get("from") is not None]
         rd = f"{cv[0]['points']:+g} points at {cv[0]['from']:g}..{cv[0]['to']:g}; {cv[-1]['points']:+g} at {cv[-1]['from']:g}..{cv[-1]['to']:g}{shape(cv)}" if len(cv) >= 2 else ""
         L.append(f"| {clean(t.get('description')) or t['term']} | {kind} | {rd} |")
-    L += ["", "Reading: the curve in points of the chance of dying for an otherwise even case, at the input's low end and at its high end.", ""]
+    L += ["", "Reading: the curve in points of the chance of dying for an otherwise even case, at the input's low end and at its high end. "
+          "An input read from **context (fixed for the match)** is a count of skills on the bars, so its curve says which builds die more or less, "
+          "not what those skills do in a fight: a curve that peaks or dips in the middle (one enemy interrupt skill, say) marks a kind of build, and no "
+          "GvG reason is claimed for its shape.", ""]
     return L
 
 
@@ -311,7 +317,9 @@ def win_model_lines():
          "it says how much the variable moves the reading, not which way. Direction = the sign of its curve from low to high value "
          "(+ means more of it goes with a higher win chance for own team). A direction is what goes with winning, not what wins: a line marked "
          "\"a reaction\" (where one is) reads backwards if taken as a cause. A pairing's effect depends on both its variables at once, so it has no single "
-         "direction and that column is blank.", "",
+         "direction and that column is blank. Pairings are not chosen by hand: the model keeps a pair where the data shows the two together "
+         "move the chance more than each does alone, so no GvG reason is claimed for which variables are paired (the coming boost's morale with the "
+         "Lord's figures, say, both weigh most late in a match).", "",
          "| Variable | Kind | Importance | Direction |", "|---|---|---|---|"]
     import features as F
     desc = dict(getattr(F, "DESCRIPTIONS", {}))
@@ -350,14 +358,12 @@ def records_lines():
         "warriors, rangers, assassins, dervishes, paragons, mesmers, necromancers, elementalists, smiting monks and damage ritualists alike, one "
         "each. A healing or protection ritualist is on the monk side, not a damage dealer (the ritualists by their bars, below); the energy bands "
         "and \"the lower backline monk\" read backline monks only, never a ritualist.",
-        "- **A group** is players standing close together: a player is in a group when he is within 1,300 game units of any of its members (a little "
-        "more than a spell's casting range, about 1,250). **A fight** is a group that holds players of both teams. **The main team** of a team, in "
-        "both records, is its players who are not away (below), wherever they stand: Denning's main team, the group responsible for the flags. It is "
-        "not the glossary's **main** (the older readings' main group, players within 2,500 of each other), which these records do not use. **The "
-        "main fight** is the fight holding most of each team's main team; every other fight is a side fight (a split and its answer, a fight "
-        "over a flag carrier, a chase). These groups are today's: they join players by distance alone, and they sometimes cut what Denning reads as "
-        "one fight in two (a chase out of the fight, a base defended from two doors). A later round rebuilds them once he has said when it is one "
-        "fight; until then, figures from seconds with a split out are not put to him.",
+        "- **A fight** is as in the glossary's **the main fight**: players linked to one another within casting range (about 1,250 units), allies and "
+        "enemies alike, a linked set holding both teams, followed from second to second (Denning's rule, R-1110). The players of a team in no fight "
+        "are put in **groups** of their own team, each player within 1,600 units of another. **The main team** of a team, in both records, is the "
+        "glossary's **main**: its players who are not away (below), wherever they stand, the group responsible for the flags. **The main fight** is "
+        "the fight holding most of each team's main team; every other fight is a side fight (a split and its answer, a fight over a flag carrier, a chase). "
+        "The win model's older main group and main fight (by distance alone) are not used here.",
         "- **Away**: a player who is not in his team's main team, with the reason: running a flag, on a split, answering the other team's split, "
         "gone back to base, or dead. In the kill-to-make record a fight is read from where the players stand: a side's **bodies** in a fight are its "
         "living players standing in that fight, less a runner passing through it; every other player of its team is listed as away from that fight "
@@ -416,7 +422,7 @@ def records_lines():
         "from figures built on the other matches only (held out by whole match, as everything on this page). The name comes from the edge "
         "(Denning's ruling that \"expected\" is said of the edge): **expected** where the range lies wholly above nought (the side clearly kills more "
         "than it loses), **even: kills both ways** where the range takes in nought (this also covers seconds where neither side kills), **not expected** where it lies wholly below. In the record's table, a set seen in fewer "
-        "than 30 matches reads **too few**, never \"even\" (30 matches, which is not the families' rule of 30 cases on either side). When one second "
+        "than 30 matches reads **too few**, never \"even\" (30 matches; the families' rules differ: a call counts from 30 cases in 15 matches, and a test needs 30 cases on each side). When one second "
         "is read, it is matched on the most exact set that reaches 30 matches, leaving out first why the numbers are uneven, then the energy bands (the other side's band now, and both sides' at the state's "
         "start), "
         "then the seconds held, then the player difference, then the size; it reads too few only when even the fewest conditions do not reach 30. \"Low on energy\" "
@@ -465,11 +471,13 @@ def render():
          "word on the game, not a figure from the data.", "",
          "## How to read this page", "",
          "- **Clear advice**: at a case, each call the team could have made is priced on its nearest cases (at least 30 cases from 15 matches "
-         "for a call to count), and the advice is clear where the best call's worth beats the next best by more than its 90% range (1.645 "
-         "standard errors) and the case is not an unusual spot (its own chance of winning lies inside the middle 90% of its nearest cases'). "
+         "for a call to count), and the advice is clear where the best call's worth beats the next best's by more than the 90% range of that difference (1.645 "
+         "standard errors of the difference: the difference's whole 90% range lies above nought) and the case is not an unusual spot (its own chance of winning lies inside the middle 90% of its nearest cases'). "
          "**The second the result is read at** (60, 90 or 180 s on) is how long after the decision the change in the chance of winning is taken.", "",
          "- **better**, **worse**, **no clear difference**: where the advice was clear, the teams whose call matched it did better (the 90% range lies wholly "
          "above 0), worse (wholly below), or neither, on matches the advice never saw. **too few to call**: fewer than 30 cases on either side.", "",
+         "- Each row is priced and its advice found on its own: the same situation read at another second (60, 90 or 180 s on) can favour another call, "
+         "and the counts of a row are its own cases. **Matched** counts the cases where the team's call was the advice, of the cases where the advice was clear.", "",
          "- A reading is a reading, not advice, until its own situation's test reads better. A test that reads worse is looked into before anything is built on it.", "",
          "- Every test figure is from matches the model or the advice never saw (held out by whole match).", "",
          "## Glossary (the measured terms in game language)", ""]
@@ -478,7 +486,7 @@ def render():
     L += ["## Execution (the micro answer)", ""] + execution_lines()
     L += ["## The deaths model: does this player die in the next 10 s?", ""] + deaths_lines()
     L += ["## The win model", ""] + win_model_lines()
-    L += ["## Stored for the next readings: the kill to make and each decision (round 5)", ""] + records_lines()
+    L += ["## Stored for the next readings: the kill to make and each decision", ""] + records_lines()
     L += ["## What waits", "",
           "Readings held until more matches are trained (the flag cards for a flag in hand and for a double run from the sender's side, the kinds of missed "
           "chance that fail their check, the decision to split at all, discovery of new variables on the families) are listed with the line each waits for "
