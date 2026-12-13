@@ -12,6 +12,7 @@ the same way (`docs/archive/changelog-YYYY-MM.md`).
 - On main's key: 321 Classic pass, 1 fail, f1-3d0f-13 (HC v cope 1:58), owed (R-1147); development check run 49125228242.
 - `knowledge/model.md` made again from the trial's files (160d518d); the readability test passed with two gaps, on round 9's list.
 - HANDOFF State and Next: round 9's list from fa52 s4, fa51 s2 items 1-3, fa53 s2 items 4-5 and the Reading checks.
+- Clean-up's last two (R-1146): 11 to 13's three dated entries to `docs/engine_notes/11-13-log.md`; DEFINITIONS' 6 safe sections (5 clauses).
 
 ## 2026-12-13 (Opus, the documents clean-up applied, R-1146)
 - R-1146 (the clean-up) and R-1147 (round 8 lands with HC v cope 1:58 owed) filed; DEFINITIONS' last section names both.

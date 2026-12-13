@@ -49,10 +49,9 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   Trial 49121425377 (trial-output 75f8eb61): 0 of 1,010 matches stopped; the key gate passes with one owed row.
   On main's key: 321 Classic pass, 1 fail, f1-3d0f-13 (HC v cope 1:58), owed (`data/model/owed_rows.json`).
   Development check on main: run 49125228242. Readability test passed with two gaps (Next, item 1 g).
-- **The documents clean-up** (R-1146): its last two items (ENGINE_NOTES 11 to 13 now/log; DEFINITIONS' trim) follow.
+- **The documents clean-up is done** (R-1146): 11 to 13's log in `docs/engine_notes/11-13-log.md`; DEFINITIONS' 6 safe sections.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1-5 in RESULTS; batch 6 filed (hypotheses-17), read owed.
-- **Replays:** the 111 November and December matches are fetched, not trained (R-901). **Fit:** record batch 18; no
-  Train batch until the price fit (R-1055) or his word at the checkpoint.
+- **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 
 ## Next: round 9 (its list goes to him once, with the coverage grid's four questions, R-913)
 1. From `docs/fable/fa52-read-1.md` section 4, "Round 9 starts with":
@@ -74,6 +73,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
    picked up later: the carrier not read at the play's opening second; `flagstate` names a carrier with no carry,
    GW크 v DUM 2:11; a flag put down at the stand with its carrier 6,600 away, hdm v Dz 3:54).
 3. `round-8` and its five branches stay until he has marked round 9's first report.
+4. For Fable (fa48 s3, s4): check 11 to 13's now text; DEFINITIONS' Counting players, Splits and Similar cases.
 
 ## Cautions
 - Reminder (his word, 12 Dec): Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train
