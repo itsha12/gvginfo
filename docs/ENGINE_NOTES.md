@@ -2340,7 +2340,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   A's out, for A, pinned teams (R-434) kept and marked; seconds to A's next run on the leave clock (the kit's, banded within 15 s,
   15 to 45 s, over 45 s, none), the pickup and the off clock (R-498; not read where the flag record tells no run for that flag life:
   585 of 5,678, said in `off_not_read`); results in 45, 60, 90 and 180 s; the state at the cap (alive each side, down, an attempt
-  on A in 10 s, a death of A's in 20 s, A's players at home); no better call in the opening, under 90 s left or with A down.
+  on A in 10 s, a death of A's in 20 s, A's players at home). H31 stores its three bands as facts and no better call (13 December,
+  below); his line R-1057 (inside 10 s, on flag lead) is stored beside it and is the one that names a call, never in the opening
+  or under 90 s left.
   6 help for a pushed runner, on the flagger-pushed play (`c4_h32.py`; H32). 7 a numbers edge with their monks' energy, on the
   numbers play of the team up (`c7_h6r.py`; H6): their backline monks in the fight, each one's R-1044 figure only from the last
   sample in the 15 s before that lies within 3 s after his own cast (C7's rule), denial in the 20 s before beside it.
@@ -2370,6 +2372,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   6,936 plays on each side, none gone or new; 1,624 differ, in the key `tested_call` alone. Every other part of the output
   (records, kill attempts, deaths, the match's record) differs in nothing but the new keys: `tested_call` on 79 records and 1,511
   deaths, `tested_dp` on 2,978 attempts and 1,511 deaths, `tested_after_cap` and `tested_unplaced` on all 82 matches.
+- Mended (13 December, Fable Analysis 46's read 2 section 2 and 49's read 1 section 2; branch `r9-hyp-mend` 518bdeb0 and
+  d3a0fab1, joining with round 8): five stored results whose words disagreed with the filed verdict. Only verdict, words and
+  source change; every size stays. H46 (`facts.py`, the res and fakes): an Aegis on the player resing at the cast's start, about 26
+  points fewer interrupted (holds); a real cast after fakes is interrupted about 8 points more often (his prediction not shown);
+  a fake that took the interrupter's last interrupt, too few. H42 (`facts.py`, the res on the Aegis monk): no difference per cast
+  (41 against 43%); on no record. H41 (`facts.py`, the ratio at a split): holds at our split (+0.22 kills a minute) and defending
+  (+0.39), not leans. H12 (reading 4, dying again on death penalty): holds at -1 to -15% only, +0.15 (+0.06 to +0.23); -16 to
+  -30% +0.06 on 67 against, too few. H31 (reading 8): a runner out within 15 s and one at 15 to 45 s show the same (our flag in
+  before their boost 93 and 92%); the cost sits with teams that had nobody out by 45 s, and whether those could run is not read,
+  so H31 stores no better call (R-1014, R-1017: 'could have' is not 'should have'); `better` and `matched` are gone from it.
+  Before H31 names a call again: of the caps with nobody out by 45 s, how many pass R-1014's three tests (someone to run, a flag
+  to run, time), and H31 cut again on those. Checked on the development set (82 games) against round 8's join (94209039): the
+  plays differ only in `facts.ratio.hyp` (3,806 of 7,040, none gone or new); outside the plays only H46's, H12's and H31's words
+  and H31's two fields (496); `review.py score` on main's key the same line for line, 317 Classic pass and 5 fail (the five split
+  rows owed by the defence).
 - Found in the kit: `c7_h6r.py`'s denial variant divides `energy.denial`'s seconds by 10 a second time, so its "monks under denial
   left out" figures rest on the wrong seconds; the main figure is unaffected. The engine reads the seconds as they are.
 

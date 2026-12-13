@@ -15,7 +15,7 @@
     overall.
   - Sending gets our flag in 52 points more often. Their flag gets in 34 points more often too.
   - Keeping him home gains kills: +0.35 in 90 s.
-- **H31, they have just capped (send within 15 s, or later): holds for sending within 15 s.**
+- **H31, they have just capped (send within 15 s, or later): holds for sending within 15 s. (13 Dec: within 15 s and 15 to 45 s show the same; no better call stored, fa49-read-1 section 2).**
   - Waiting costs own deaths: -0.25 in 90 s for sending (-0.32 to -0.17; nothing-there ±0.07). It holds with the same two moments
     held alike as in H29.
   - The gain claimed for waiting (kills) is not shown over 90 s (+0.01). In 45 s, waiting gains 0.06 kills.
@@ -169,6 +169,11 @@ again at once gets our next flag in before their boost.
 **The test:** what the wait bought.
 
 **Verdict: holds for sending within 15 s.** Waiting costs own deaths. The gain claimed for waiting (kills) is not shown over 90 s.
+
+**Since (13 December, Fable Analysis 49's read 1, section 2).** The bands table shows a runner out within 15 s and one out at 15
+to 45 s the same (93 and 92% our flag in before their boost). The cost sits with teams that had nobody out by 45 s, and whether
+those could run is not read, so the engine stores no better call for H31 (R-1014, R-1017). His line R-1057 (inside 10 s, on flag
+lead) is the one that names a call.
 
 **Count.**
 - **The spot:** a capture of theirs, with no run of ours out at that second. There are 5,678 in 918 matches.
@@ -345,7 +350,7 @@ wipe at the stand seldom reaches their NPCs in the 30 s before their res).
 |---|---|---|
 | H29 run again at once after our cap | holds for running at once | staying: own deaths +0.27; kills not shown |
 | H30 their split on our NPCs as their runner leaves | no difference on our NPCs; a trade of flags | NPCs lost: sending -0.26, not more |
-| H31 they just capped: send within 15 s | holds for sending | waiting: own deaths +0.25 in 90 s; kills not shown |
+| H31 they just capped: send within 15 s | holds for sending; no better call stored since 13 Dec (15 to 45 s the same) | waiting: own deaths +0.25 in 90 s; kills not shown |
 | H32 our runner pushed: help | holds for one or two helpers | runner dead -7, flag in +8, helpers dead +0.06 |
 | H33 raise now or wait for the base res | holds on kills, narrowly: not a backline monk, base res over 60 s off | kills +0.21 there; team deaths no difference anywhere |
 | H34 up from kills at the stand: push in | holds on their NPCs from 30 s before their res up, paid with our flag; D5a holds | NPCs before their res +0.74 at 30 to 60 s, +1.39 over 60 s; under 30 s off +0.14, not told apart |

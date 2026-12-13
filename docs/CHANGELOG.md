@@ -2,6 +2,13 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-13 (H31 stores no better call; the five mended words in documents; gvg.report to Tolkano ids)
+- `r9-hyp-mend` d3a0fab1: H31 stores its three bands as facts and no better call (R-1014, R-1017); R-1057 beside it names the call.
+  Merges into round-8 94209039 with no conflict; dev set against the join: only the mended keys differ; 317 and 5 the same.
+- ENGINE_NOTES 46 (the five mended wordings), TEST-QUEUE's row (H12 +0.15, not about +0.06), hypotheses-4 and coverage-1 (H31).
+- `data/tolkano_ids.json` (`tools/tolkano/tolkano_ids.py`): every stored replay's Tolkano game, from Tolkano's match list by map,
+  date, both guild tags, winner and length: 1,210 confirmed, 67 unconfirmed (lengths disagree, or one Tolkano game for two replays), 41 none.
+
 ## 2026-12-12 (documents: HANDOFF State to round 8's five steps)
 - HANDOFF State, Next and Cautions rewritten from fa43-read-1 section 5 and the coordinator's handover: rulings to R-1143 (next R-1144),
   steps 1 to 4 running on r8-name3, r8-defend, r8-setups, r8-npcpower, step 5 done on main 2ea4cc14; 111 replays fetched, not trained.
