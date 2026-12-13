@@ -8,17 +8,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13 Dec: R-1151 to R-1161 (the stay; the advice list folded in and its page dropped; the Lord push choices in
-round 10; no Train batch at round 9's checkpoint; a runner at home for his flag with one enemy on him is pushed; the
-results list's sort, applied on main 55c7fedf; the coverage grid's four, with his four missed splits in the key as
-set g2, owed). The swap among defenders needs no ruling (R-511; fa58 s9). Commentary: "Not yet". Standing authority
-for round 9 until 8 p.m. Eastern 13 Dec.
-1. **ohno v One, 11:26 to 13:16** (https://tolkano.com/match/1789837325566566 at 11:59): ohno's Ranger and Ritualist
-   stay in One's pit and by its back door for 110 s after ohno's push is driven out; the engine drops them as left
-   behind (R-439). A split, or two players getting out?
-2. **The flag design** (fa58 s4, F1 and F2): put to him after Fable Analysis 59's cold read; no build before his answers.
-3. **The stay's two questions** (with the Fable talk session: one player out to push their runner; the fight on their
-   half of the field); they decide only which stays are counted.
+Answered 13 Dec: R-1151 to R-1163 (the stay, and "Still a stay" on their half; the advice list folded in and its page
+dropped; the Lord push choices in round 10; no Train batch at round 9's checkpoint; a runner at home for his flag with
+one enemy on him is pushed; the results list's sort; the coverage grid's four with his four missed splits, set g2;
+ohno v One a split). The swap among defenders needs no ruling (R-511). Commentary: "Not yet". The stay's question on
+one player out to push their runner moves 3 stays and needs no answer. Hypothesis tests in four Opus lanes at his
+word (fable-talk-tests-to-start.md); the win model waits for their readings. Standing authority for round 9,
+landing included, until 11 p.m. Eastern 13 Dec.
+1. **The flag design** (fa58 s4, F1 and F2, with the stay stored as R-1151 and R-1162 define it): put to him after
+   Fable Analysis 59's cold read; no build before his answers.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
