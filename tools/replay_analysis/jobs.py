@@ -740,6 +740,9 @@ def _split_killers(M, foe, Ss, times, ids):
     return killers, ends_dead
 
 
+DEF_COMING = ("set out", "stood at home")      # the label's kinds of a player still coming to a split: not yet one of its defenders (round 9, step F)
+
+
 def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
     """Who defends a split, as a stored label (round 8, step 5b; Fable Analysis 42's read 5, section 2, amended by read 7, section 1; from his set-5 marks).
     Read by nothing (R-496): `split_plays` still tells a split's defenders, phases, job, answer and call by its own reading, and stores this beside them on the
@@ -769,7 +772,7 @@ def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
     in the JOIN_S before he set out): who, from, to, how, where from, whether from his main team's fight, and why it ended (the split died first, the split
     left first, he turned back).
 
-    Returns {"on": {player: [a flag a reading]}, "label": [{"who", "stretches": [[from, to, kind]]}] for the players with a stay,
+    Returns {"on": {player: [a flag a reading]}, "kinds": {player: [the reading's kind, or None]}, "label": [{"who", "stretches": [[from, to, kind]]}] for the players with a stay,
              "came": {"ready": False, "players": [...], "collapse": [roles], "full": bool}}."""
     st, m, T, S_, tm = M.st, M.m, M.T, SPLIT_STEP, 3 - foe
     own_d, role, n = st.side.get(foe), m.roles, len(times)
@@ -841,7 +844,7 @@ def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
     span4 = max(1, 4 // S_)
     setout = {b: [free(b, times[i]) and any(mk[b][q] for q in range(i, min(i + span4, n - 1) + 1)) for i in range(n)] for b in D}      # a reading inside 4 s over which he made for it
     stood = {b: [blocks(b, i) for i in range(n)] for b in D}
-    on, label = {}, []
+    on, label, kinds = {}, [], {}
     for b in D:
         kind = [(why[b][i] or "stay") if f else None for i, f in enumerate(stay[b])]      # "stay": a bridged reading inside his stay
         for i in range(n):
@@ -850,6 +853,7 @@ def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
                 while q >= 0 and kind[q] is None and (setout[b][q] or stood[b][q]):
                     kind[q] = "set out" if setout[b][q] else "stood at home"; q -= 1
         on[b] = [k is not None for k in kind]
+        kinds[b] = kind
         runs = []
         for i, k in enumerate(kind):
             if k is None: continue
@@ -880,7 +884,7 @@ def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
                              "from_main": bool(from_main(b, a_)), "why": ("the split died first" if ends_dead else "the split left first") if b_ + FIGHT_HOLD_S >= over else "turned back"})
             i = j + 1
     full = any(live[i] and all(on[b][i] or coming[b][i] for b in D if M.AL[b][times[i]]) and any(coming[b][i] for b in D) for i in range(n))
-    return {"on": on, "label": label,
+    return {"on": on, "label": label, "kinds": kinds,
             "came": {"ready": False, "players": sorted(came, key=lambda c: (c["from"], c["who"])), "collapse": sorted({c["who"] for c in came if c["from_main"]}), "full": full}}
 
 
@@ -1043,7 +1047,10 @@ def split_plays(M, K):
             reach = [bool(M.AL[b][u]) and bool(M.P[b][u]) and (((any(M.AL[a][u] and on(a, u) for a in s) or blocks(u, s)) and not at_main(b, u)) or killing(b, u)) and M.fight_side(b, u) != "main" for u, s in zip(times, Ss)]
             return M.visits(times, reach, reach, list(st.death_times.get(b, [])) + split_deaths, to_end=at_end0)      # a defender kites and heals at range: being on the split is enough
         at_end0 = times[-1] >= T - S_ - 1
-        d_on = {b: defends(b) for b in st.players[foe]}
+        # round 9, step F (Fable Analysis 45's read 1, section 4): a split's defenders at each reading are the label's (`defence`), in place of `defends` above
+        # (kept, read by nothing); a reading in which he has set out for it or stood at home before his stay is "coming", not defending, as the card test reads it
+        dl_ = defence(M, foe, Ss, times, ids=x["ids"], others=mates, to_end=at_end0)
+        d_on = {b: [k is not None and k not in DEF_COMING for k in dl_["kinds"][b]] for b in st.players[foe]}
         Ds = [[b for b in st.players[foe] if d_on[b][i]] for i in range(len(times))]
         # its numbers change only when a player's stay on it starts or ends (each stay is JOIN_S or longer, R-350), and a change is told only if it lasts JOIN_S
         # (R-488: "if a 4v4 turns into a 3v4 for 3s and then a 4v4 again, it doesn't really matter"): no smoothing of the counts over that
@@ -1242,9 +1249,8 @@ def split_plays(M, K):
                     # ... and the damage its players did to the Guild Lord while it was out (his word: a split that clears the pit later in the game does more of it), by the second
                     "lord_damage": [[int(u) - told0, round(v)] for u, a, v in M.lord_record().hits(foe) if a in frm and frm[a] <= u <= ext[a] + 4 and (u > to[a] or any(s_ <= u <= e_ + 4 for s_, e_ in spans_[a])) and v],      # gvg.report's own (R-632)
                     "split_deaths": [int(td) - told0 for td, _ in dA], "defender_deaths": [int(td) - told0 for td, _ in dD], "npcs": [[int(td) - told0, kind, bool(pit)] for td, kind, pit in sorted(npc_ev)]}
-            # round 8, step 5b: who defends it by the new reading (`defence`), called once for the record, fed its players over its whole life; a stored label,
-            # read by nothing (R-496): the phases, the numbers, the job, the answer and the call above and below are told by `defends` as they were
-            dl_ = defence(M, foe, Ss, times, ids=x["ids"], others=mates, to_end=at_end0)
+            # round 8, step 5b: who defends it by the new reading (`defence`), called once for the record, fed its players over its whole life; stored as it
+            # was. Since round 9, step F, the phases, the numbers, the job, the answer and the call are told by it too (`d_on` above)
             srec["defence_label"], srec["came"] = dl_["label"], dl_["came"]
             def _at_told(k_, u=min(told0, T)):
                 o = {"state": M._state(k_, u), "after": M.consequence(k_, u, FLAG_AFTER_S), "followed": _followed(M, k_, u)}
