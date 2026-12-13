@@ -112,3 +112,11 @@ The order, as amended by set 6:
 - The 108 restarts' and the 49 grown records' prints were not read one by one; I read the builder's tables and the two named cases.
 - Why the label does not read cope's four at Team's back door as "round the back" (it names them by the 7 Monk's test, which is his answer): the builder of the name step finds it in the code.
 - I ran no engine build. Run A and run B's scores are the builder's to show.
+
+## 7. Added after `r8-p7-key.md` (set 6 in the key as p7; the table on r8-table 1c5f3cc0)
+
+The baseline it gives: on r8-label the label meets 2 of the 10 name lines (cards 4 and 7), round 7's name 1 (card 6); the label is close on card 1 (33 of 35 readings) and card 5 (12 of 18). This changes how section 2's "must hold" for set 6 is to be judged, not the design:
+- **A name line is scored by readings, not all or nothing.** The players of a part change inside a card's window (card 2: the Prot leaves the three and the Mesmer comes). The builder hands in, for each card and each run, the readings met of the readings in the window, beside the line's pass or fail.
+- **Set 6's bar for the name step:** in both runs, cards 4 and 7 stay met; cards 1, 2, 5, 6 and 10 each meet more readings than on r8-label, and card 6 is met (N1); card 9 is met in run A. A card that meets fewer readings than on r8-label comes back named, as a table line lost.
+- **Card 10's Air Ele** has a record of his own from 16:42 while he runs a flag alone. N3 leaves him out of the name either way (on a split record, or carrying alone), so nothing changes; the builder says which of the two took him out.
+- **Card 5's twelve of eighteen** is the label naming the three singles in most readings already; N3 is what should bring the rest.
