@@ -28,6 +28,22 @@ The coordinator runs down this list at every start and with every batch. Each li
     hand-in shows each example holding on the built reading, with game, time and the engine's output, before the step
     counts as done; one that fails is the step's stop, not a later mend. (Chest Thumper with Sundering Weapon was his
     example in R-911 and R-921 on 30 November; the reading built did not meet it, and he had to give it again as R-1141.)
+13. **Engine runs on GitHub, never his PC (his word, 14 December: "Why are the 82 game runs running on my computer?").**
+    The development set is read by the Development check (`gh workflow run dev-check.yml --ref <branch> -f
+    compare=<base>`, ENGINE_NOTES s9; files by `gh run download <id> -n dev-check`); lanes and prints count on its
+    artifact or trial-output's files. Locally only one-match traces and scripts over downloaded files. Round 10's
+    briefs said "the 82 development games" and seven sessions ran them on his PC at once.
+14. **Every brief opens with "Read WORKFLOW's build checklist first"; a hand-in names only a checklist line it could
+    not meet** (one line each, with why; silence means met), so a miss shows the same day at no cost when nothing is
+    missed. Briefs point to the checklist rather than copying it.
+15. **His asks ledger (his word, 14 December: "make sure we don't keep forgetting things as the project
+    progresses").** Every ask, ruling or preference of his goes as one line into
+    `.claude/discussion/asks-ledger.md` the same turn (date, his words or their gist, where it lives now: a ruling,
+    this list, CLAUDE.md, a brief, or "OPEN"). Each batch the coordinator reads only the OPEN lines (`grep OPEN`); nothing leaves "OPEN"
+    until it sits in a lasting place (a ruling, this list, CLAUDE.md, a document) or is done.
+16. **A cold audit at each round's checkpoint (once a round, one cheap Opus session, no engine run):** it reads the round's words files and the ledger alone,
+    checks each ask against the repository and the briefs, and lists what was dropped. Its list goes to the next
+    round's start, before the round's contents go to him.
 
 ## The goal, and the test every job passes
 - The match report is the output (R-897). A job names the part of a report it adds to or corrects, and the row of

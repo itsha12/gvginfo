@@ -150,6 +150,8 @@ matches page).
 ## Claude Code sessions (detail: `docs/WORKFLOW.md`)
 - One coordinator starts the lane sessions, sends them his words and tracks what waits on him; each lane session
   works in its own worktree. The repository is already checked out: skip "attach my repo ... clone it".
+- Engine runs of the development set go on GitHub's Development check (`dev-check.yml`), never his PC; every brief says
+  so in words, and is checked against WORKFLOW's build checklist before it is sent.
 - Saved means on GitHub: push, and confirm with `git ls-remote origin <branch>`, before a commit or branch is named in
   HANDOFF, OPUS.md or to him.
 - A workflow's result (a Train batch, a trial) is read from GitHub, never assumed; a failed run is said as failed.
