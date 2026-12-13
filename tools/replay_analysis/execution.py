@@ -4277,7 +4277,8 @@ def _split_defended(E, a, t0, t1, rs):
     one pusher both crossed before the run began and stayed SPLIT_GAP_S after the flag had gone, or died there; None where the span has no carry of his
     to read it on (the span stays a push, and its rows say so: `r530` None).
       the run          the runner's carry under the span's first push record when he was carrying, else his next pickup (going back, at his spawn);
-                       it began at his set-off for it (`Moments.run_starts`) where one is read, else at the pickup;
+                       a carrier who took the flag over from a team mate (`Moments.handed_on`) is on the run begun by the first of those hands; it
+                       began at that first runner's set-off (`Moments.run_starts`, the flag life's first run) where one is read, else at his pickup;
       crossed          the first second of the pusher's unbroken stretch on the runner's own ground (`HOME_GROUND`, his side) that holds the pusher's
                        first second there inside the span; a pusher never on that ground in the span crossed for nobody (no test);
       the flag gone    the first second of the carry at which the runner, alive, stands off his own ground; else the carry's end;
@@ -4295,8 +4296,14 @@ def _split_defended(E, a, t0, t1, rs):
     else: c = next((c for c in cs if c[0] >= r0["t"] - 1), None)
     if c is None: return None
     pk, ce = c[0], end(c[1], c[2])
-    so = next((x["set_off"] for x in M.run_starts() if x["a"] == a and abs(x["pickup"] - pk) <= 1 and x["set_off"] is not None), None)
-    began = so if so is not None else pk
+    # the run he is on: a carrier who took the flag over from a team mate (`Moments.handed_on`, the one reading of it) is on the run that began with the
+    # first of those hands (HC v Men 21:34: the Stand Mes takes up the Mes/A's flag); a flag taken up again after it was left is a run from there
+    cl = [tuple(x[:3]) for x in c[2]["carries"]]
+    i = next(j for j, x in enumerate(cl) if x[0] == a and abs(x[1] - pk) < 1e-6)
+    while i > 0 and M.handed_on(cl[i - 1], cl[i]): i -= 1
+    rs0 = next((x for x in M.run_starts() if x["tm"] == tm and x["carries"] and tuple(x["carries"][0]) == cl[0]), None) if i == 0 else None
+    so = rs0["set_off"] if rs0 is not None else None
+    began = so if so is not None else cl[i][1]
     on = lambda b, u: 0 <= u <= T and M.AL[b][u] and M.P[b][u] is not None and (lambda k, s: s == own and k in HOME_GROUND)(*M.place_at(b, u))
     home = lambda u: 0 <= u <= T and M.AL[a][u] and M.P[a][u] is not None and (lambda k, s: s == own and k in HOME_GROUND)(*M.place_at(a, u))
     gone = next((u for u in range(max(int(-(-pk // 1)), 0), min(int(ce), T) + 1) if M.AL[a][u] and M.P[a][u] is not None and not home(u)), int(ce))
