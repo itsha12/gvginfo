@@ -185,15 +185,19 @@ jobs:
               L.append(f"- **{name}**: {m.group(1)} matches, {m.group(2)} moments, **{m.group(3)} errors**{m.group(4)[:300]}. {commit}")
               if m.group(3) != "0" and side == "head": bad.append(f"{m.group(3)} matches stopped with an error on {name}")
           L.append("")
-          L.append("## The review key (main's): Classic rows are binding (R-494)")
+          L.append("## The review key (main's): Classic rows are binding (R-494), but for the owed list")
           for side, name in (("head", ref), ("base", compare)):
               t = rd(f"review-{side}.txt")
               if not t: continue
               line = next((l for l in reversed(t.splitlines()) if l.startswith("The review key:")), "no summary line (see review-%s.txt)" % side)
               cls = next((l for l in reversed(t.splitlines()) if l.startswith("Classic rows by kind")), "")
-              fails = [l for l in t.splitlines() if l.startswith("FAIL classic")]
-              L.append(f"- **{name}**: {line}" + (f"  \n  {cls}" if cls else ""))
+              fails = [l for l in t.splitlines() if l.startswith("FAIL classic")]      # a failing Classic row not on the owed list (an owed one prints "OWED classic")
+              owed = [l.strip() for l in t.splitlines() if l.startswith(("  owed ", "OWED ROW NOW PASSES", "OWED ROW NOT READ"))]
+              gate = next((l for l in reversed(t.splitlines()) if l.startswith("The gate:")), "")
+              L.append(f"- **{name}**: {line}" + (f"  \n  {cls}" if cls else "") + (f"  \n  {gate}" if gate else ""))
               for f in fails: L.append(f"  - {f}")
+              if owed: L.append(f"  - the owed list (data/model/owed_rows.json, of the branch):")
+              for o in owed: L.append(f"    - {o}")
               if side == "head" and (fails or rd("review-head.rc").strip() not in ("0", "")): bad.append(f"{len(fails) or 'a'} Classic row(s) fail on {name}")
           L.append("")
           c = rd("compare.txt")

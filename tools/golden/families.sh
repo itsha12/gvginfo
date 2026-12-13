@@ -6,7 +6,8 @@
 #       The whole of it on one machine (a chat): every counted match read (`moments.py all`, the plays file in <work dir>/plays.json), then the gates,
 #       then every `cases.py` report on the stand-in prices, their files to <out dir> (data/model) under the names they have always had, and
 #       <out dir>/families_run.json (what ran, the gates, the seconds each step took). Each step's own words go to <work dir>/logs/<step>.txt.
-#       The gates (R-460: a reading which fails must fail loudly): no match stops with an error; no Classic row of the review key fails (R-494); no
+#       The gates (R-460: a reading which fails must fail loudly): no match stops with an error; no Classic row of the review key fails (R-494) unless it is
+#       on the owed list (data/model/owed_rows.json: the row, the step that owes it, the date; printed in every run, Fable Analysis 47 section 2); no
 #       approved truth fails (R-533); the plays agree with the digest of the last full run (data/model/plays_digest.json: the same engine reads the
 #       same plays). A gate that fails does not stop the reports (they are the evidence to look at); the script then ends with an error, so the job
 #       fails and nothing downstream is committed.
@@ -129,7 +130,7 @@ gate_moments() {     # the first gate, read off the join's own words: no match s
 
 gates_file() {       # gates_file <out dir> <review key>: the other three (the review key, the known truths, the digest), each on the plays file
   local out=$1 key=$2
-  step key python3 "$G/review.py" score "$PLAYS" --key "$key" || FAILED+=("the review key: a Classic row fails (key.txt)")
+  step key python3 "$G/review.py" score "$PLAYS" --key "$key" || FAILED+=("the review key: a Classic row not on the owed list fails (key.txt; the list is data/model/owed_rows.json)")
   step truths python3 "$G/truths.py" "$PLAYS" --json "$W/truths.json" || FAILED+=("a known truth fails (truths.txt)")
   if [ "${FAMILIES_NEW_DIGEST:-0}" = 1 ]; then      # after a change to the readings: the plays are meant to differ, so the digest is compared, said, and made again
     step digest python3 "$G/digest.py" check "$PLAYS" "$REPO/data/model/plays_digest.json" --values "$VALUES" || true
@@ -188,7 +189,11 @@ out = {"about": "The families job (tools/golden/families.sh): every counted matc
        # the plays of every match read: the made digest's count where the digest was made again (the check's own count is of the matches it compared, so
        # of the matches read before alone when a batch is taken in)
        "plays": int(x.group(1).replace(",", "")) if (x := re.search(r"^digest of \d+ matches, ([\d,]+) plays", log("digest-make"), re.M) or re.search(r"\(([\d,]+) plays\)", log("digest"))) else None,
-       "key": {"line": key_line, "classic_pass": k("classic, pass"), "classic_fail": k("FAIL")},
+       # the owed list (data/model/owed_rows.json, read by review.py score): the failing Classic rows the gate lets by, each with the step that owes it
+       "key": {"line": key_line, "classic_pass": k("classic, pass"), "classic_fail": k("FAIL"),
+               "gate": last(log("key"), "The gate:"), "owed": [l.strip()[5:] for l in log("key").splitlines() if l.startswith("  owed ")],
+               "owed_now_passing": [l.split()[4] for l in log("key").splitlines() if l.startswith("OWED ROW NOW PASSES:")],
+               "failing_not_owed": [l.split()[2] for l in log("key").splitlines() if l.startswith("FAIL classic ")]},
        "truths": {"hold": tv("HOLDS"), "fail": tv("FAILS"), "not_clear": tv("NOT CLEAR"), "too_few": tv("TOO FEW"), "failing": [t["id"] for t in truths if t["approved"] and t["verdict"] == "FAILS"]},
        "digest": {"lines": dig[-2:], "agrees": any(s[0] == "digest" and s[1] == "0" for s in steps), "made_again": any(s[0] == "digest-make" and s[1] == "0" for s in steps),
                   "records_moved": any("this run takes a batch in" in l for l in dig)},      # a batch taken in moved the execution records of the matches read before (R-906): said, failing nothing
