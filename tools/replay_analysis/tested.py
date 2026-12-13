@@ -746,10 +746,10 @@ def dp_reach(M, attempts, deaths=None, C=None):
 # ---- 8. after their cap with no run of ours out (H31; grid "Flag runs", a fact beside the flag record; Fable Analysis 17's spec)
 
 SEND_S, LATER_S = 15, 45       # sends within 15 s / 15 to 45 s / over 45 s of their cap, on the leave clock (c4_h31.py)
-H31 = {"id": "H31", "verdict": "holds for a runner out by 45 s against nobody out by 45 s; within 15 s and 15 to 45 s the same",
+H31 = {"id": "H31", "verdict": "facts by band, no better call stored (R-1014, R-1017): within 15 s and 15 to 45 s the same; the cost sits with nobody out by 45 s",
        "words": "after their cap with no run of ours out, a runner out within 15 s and one out at 15 to 45 s show the same (our flag in before their boost "
        "93 and 92%, own deaths in 90 s 0.51 and 0.56); the cost sits with teams that had nobody out by 45 s (54%, 1.03 deaths), and whether those "
-       "could run is not read. This measure cannot see flag lead: his line R-1057 (inside 10 s, on flag lead) is the one that holds, stored beside it",
+       "could run is not read, so no call is stored as better ('could have' is not 'should have', R-1014, R-1017). This measure cannot see flag lead: his line R-1057 (inside 10 s, on flag lead) is the one that names a call, stored beside it",
        "size": {"our flag in before their boost, %": {"within 15 s": 93, "15 to 45 s": 92, "over 45 s": 54},
                 "their boosts in 180 s": {"within 15 s": 0.10, "15 to 45 s": 0.09, "over 45 s": 0.44},
                 "own deaths in 90 s": {"within 15 s": 0.51, "15 to 45 s": 0.56, "over 45 s": 1.03}},
@@ -870,10 +870,7 @@ def after_cap(M, attempts=None, C=None):
         rec.update(_recut(M, C, A, c, gap, own_next, attempts))
         hyp = []
         if not rec["opening"] and not rec["under_90_left"]:
-            h = dict(H31, case=band)
-            if not rec["state"]["down"]:
-                h.update(better="out by 45 s", matched=band in ("within 15 s", "15 to 45 s"))   # within 15 s and 15 to 45 s the same; the cost is nobody out by 45 s (DIRECTION). No better call where A was down at c (the one condition the test did not show it)
-            hyp.append(h)
+            hyp.append(dict(H31, case=band))      # the three bands as facts, no better call (R-1014, R-1017: whether a team with nobody out by 45 s could run is not read); R-1057 below names the call
             h = dict(R1057, case=rec.get("band_10"))                                # C34b's reading of his view (R-1057): a reading, not advice
             if rec["clean"] and not rec["down_at_cap"]:
                 h.update(better="inside 10 s", matched=rec["band_10"] == "inside 10 s")
