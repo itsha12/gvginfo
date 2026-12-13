@@ -5,6 +5,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-13 (Opus, round 9 on main)
+- Trial 49157416305 read against round 8's trial play by play (all 1,010): plays differ in 659 matches, all by round 9: H29's words on 1,295 flag plays; 1,416 split plays re-read for their defenders (507 part-run sentences only) and 376 change rows new, 30 gone; nothing else moved. The digest's "1,010 differ" was main's digest of 561fbd35 (rounds 6 to 8).
+- Records: deaths' `no_monk.nearest_did` (892 matches), the stay and its flickers (all 1,010), decisions' `usual` and three joined kinds; moment records only in their play allocations. Score 322 Classic pass, 5 fail, all owed.
+- Round 9 into main in one piece (b1c8aec1); model page, plays digest and coverage.py (`fight_monks`, `name_label`) 7540495f; the checkpoint's seconds count run locally from the trial's plays (6.2% of match seconds in no play).
+- ENGINE_NOTES 31, 35, 44, 46, 51, 55 (round 9 parts) and 56 (the stay); SPEC's split row; DEFINITIONS: the defenders and the stay as built, R-1122 as built, R-1147 spent. HANDOFF State.
+
 ## 2026-12-13 (Opus, R-1162 and R-1163 filed)
 - R-1162 the fight on their half of the field is still the stay (amends R-1151; table of record "as built"); R-1163 ohno v One 11:26 to 13:16, two left behind after a push are a split (DEFINITIONS both lines).
 - Review key g2-c553-missed-1 (ohno's Ranger and Ritualist, named from the replay), owed; main's key 321 Classic pass, 6 fail, all owed; next R-1164.

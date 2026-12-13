@@ -115,10 +115,13 @@ energy, degen, execution; the last section says where every ruling no other page
 - Defending a split is keeping it from what it came for (R-512), and a defender is a player who engages it (his set-5
   marks, 12 December: card 1, two who walk back and never come within casting range defend nothing). A split that holds
   defenders without dying is doing its job. Positions are read against the enemy's positions and aims, not alone
-  (R-512). *In the plays (`split_plays`, `defends`), unchanged:* within reach (1,600), or on his own ground, the split
+  (R-512). *In the plays (`split_plays`, `defends`):* within reach (1,600), or on his own ground, the split
   on his side of the hall, his walk to his own Lord no longer than the nearest split player's, and nearer to the split
-  than to any group of two or more of the attackers' other players. *Stored beside them on the branch `r8-defend`, read
-  by nothing until the cut is built (the split record's `defence_label`, `jobs.defence`; ENGINE_NOTES 55):* engaged is
+  than to any group of two or more of the attackers' other players. *As built (round 9, ENGINE_NOTES 55):* a play's stretch
+  is cut again where its players change though its numbers do not; the play is named by the players of its first part
+  with the play's numbers, who met the split; a swap among defenders is a leave and a join, each a row (R-511, R-1110,
+  R-1138); a part-run names its carrier alone (R-536). *Stored beside them, read by nothing (the split record's
+  `defence_label`, `jobs.defence`; R-496):* engaged is
   within casting range of a living split player; or, inside the one-fight exclusion, his own hit or cast on a split
   player; or landing a heal or a prot on a team mate who is engaged; or standing within casting range of an engaged
   team mate and of none of the attackers' other players; a stay of 12 s from his first reading within casting range or
@@ -156,7 +159,11 @@ energy, degen, execution; the last section says where every ruling no other page
   stand, alike. It ends when the team sends any player home for a flag, or when it is no longer a solid 8v8 or 8v7 at
   the stand (a split by either team, a Lord push, another play); a kill does not end it; it counts when the other team
   also stays after capping (R-1149, R-1151). A fight that moves onto their half of the field, the spare flag lying at
-  the stand and nobody in their base, is still the stay (R-1162).
+  the stand and nobody in their base, is still the stay (R-1162). *As built (round 9, `decisions.stays`, stored beside the
+  record of decisions and read by no play, R-496; ENGINE_NOTES 56):* those ends, with a split stored by who sent it and a
+  push by either team; one player out to push their runner does not end it; no limit on their flag at the start; one
+  ended by an end already under way (inside its own clock) or held under 12 s (R-350) is a flicker, kept apart, not a
+  stay; an "after our cap" decision whose cap is the cap over inside a stay carries the stay's id (R-546).
 - A flag picked up is not a run to answer until its carrier commits to flagging (R-488; built: it leaves the base).
 - A flag brought up with the team is not a run (R-505): a team already in its base, with no fight on, walks a flag part
   of the way to its front door, sends nobody back for it, makes no serious attempt to cap and drops it at any
@@ -1072,9 +1079,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   might be c). But not sure."): read as (c) by Fable Analysis 40, confirming R-1110 (within casting range
   is one fight, wall or no wall); nothing goes in, and the straight line between players stands. R-1122 (a death with no monk in range: "maybe we just measure for now", with his rule of thumb):
   measured, not judged; the report states the facts at the death, and his rule of thumb is a measure, not a reading.
+  *As built (round 9, R9-2; ENGINE_NOTES 44):* `no_monk.nearest_did` stores what the nearest backline monk was doing,
+  the gap and whose move made it, his energy, and the rule of thumb's parts each as its own field, with no fault word.
   R-1147 (round 8 lands with HC v cope 1:58, f1-3d0f-13, still read wrong): an exception under R-494 for this row and
-  this landing only, amending nothing; the row stays owed in the review key and the defence is the first work on
-  splits next round.
+  this landing only, amending nothing; spent: round 9's defence reads the row right and it has left the owed list.
 - **Definitions of the new engine not yet under their topic** (20): R-326, R-328, R-332, R-333, R-336, R-337, R-343,
   R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413, R-415, R-659. Footmen reach and the halls, the play
   for 28:00 or the Lord, what a boost is worth, the flag read from where each carrier is, a pinned team, a double run

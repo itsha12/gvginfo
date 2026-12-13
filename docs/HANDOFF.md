@@ -33,15 +33,19 @@ the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md`
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
 ## State (2026-12-13; rulings to R-1163, SO THE NEXT RULING IS R-1164)
-- **Round 8 is on main** (123c0c94: `round-8` a6add43f in one piece, R-898, on his word, R-1147; the page 160d518d).
-  Trial 49121425377 (trial-output 75f8eb61): 0 of 1,010 matches stopped; the key gate passes with one owed row.
-  On main's key: 321 Classic pass, 6 fail, all owed (`data/model/owed_rows.json`): f1-3d0f-13 (HC v cope 1:58) and set
-  g2's five missed splits (R-1159, grid question 2; R-1163, ohno v One 11:26), owed by the next split build. The grid's
-  four answered: R-1158 to R-1161. The stay on their half of the field: R-1162 (table of record "as built").
-  Development check on main: run 49125228242. Readability test passed with two gaps (Next, item 1 g).
-- **The documents clean-up is done** (R-1146): 11 to 13's log in `docs/engine_notes/11-13-log.md`; DEFINITIONS' 6 safe sections.
+- **Round 9 is on main** (b1c8aec1: `round-9` 7f9dd71c in one piece, R-898, under his standing authority; the page,
+  the plays digest and the coverage tool 7540495f). Joined: who defends a split in the plays (R9-1), what the nearest
+  monk was doing on a death with no monk in reach and two silent skips made loud (R9-2), H29's words, TA's and TB's
+  sizes and three kinds on the record of decisions (R9-3), the model page's two gaps (R9-5), the stay stored (R9-8).
+  Trial 49157416305 (trial-output 97a61648): 0 of 1,010 stopped; 322 Classic pass, 5 fail, all owed (set g2's missed
+  splits, R-1159, R-1163); f1-3d0f-13 passes and left the owed list. Against round 8's trial, plays differ in 659
+  matches, each by a round 9 change (the read: notes folder `r9-trial-land.md`). No Train batch (R-1155).
+- **The checkpoint's count** (PLAN 12, from the trial's plays): no play of either team in 6.2% of match seconds, no
+  decision of either team in 2.0%; split 48.8% of team-seconds, flag 34.2%, numbers 34.0%.
+- **Round 8 is on main** (123c0c94). The documents clean-up is done (R-1146).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1-5 in RESULTS; batch 6 filed (hypotheses-17), read owed.
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
+- "Next" below is round 9's list as it stood; most of it is now on main. Round 10's list is in Open for Denning.
 
 ## Next: round 9 (its list goes to him once, with the coverage grid's four questions, R-913)
 1. From `docs/fable/fa52-read-1.md` section 4, "Round 9 starts with":
@@ -71,7 +75,6 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - Local runs on Python 3.14 only (`py -3.14`, PYTHONUTF8=1): the PC's default 3.12 has no scipy and every game fails,
   which looks like the pool hang (12 Dec: three runs lost to it). The pool-hang launcher must be run under 3.14.
 - Tolkano's clock is ours, to within a second (60022b64 corrected the 11 s shift).
-- Main's `data/model/plays_digest.json` is still the 3.14 switch's (561fbd35); a Train batch taking games in holds the
-  plays to it (`digest.py --batch`): land round 8's trial digest (trial-output 75f8eb61) before that batch.
+- Main's `data/model/plays_digest.json` is round 9's trial's (7540495f): a Train batch taking games in holds the plays to it.
 - Review key: f1-5317-13 set aside (R-527). Relay Fable's reads to him whole. Never print or decode a sealed field.
   No engine change on main piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.

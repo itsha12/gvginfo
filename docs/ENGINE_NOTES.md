@@ -59,7 +59,8 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`; five known gaps)
 - 52. The space of a split, in walked seconds (round 6, item 2b; `facts3.split_space`, stored with the fights switch off and on)
 - 53. The monks on every fight of a divided team (round 8, step 1; R-1127; `Moments.fight_monks`, a stored fact), and the label: his order of the name (R-1129 to R-1133; `Moments.name_label`, a stored fact)
-- 55. Who defends a split (round 8, steps 5 and 5b; R-512, R-519, R-1110; `jobs.defence`): stored as a label, read by nothing
+- 55. Who defends a split (round 8, steps 5 and 5b; R-512, R-519, R-1110; `jobs.defence`): stored as a label, read by nothing; round 9 (R9-1): the defenders named in the plays
+- 56. The stay, stored (round 9, R9-8; R-1151, R-1162, R-546; `decisions.stays`): beside the record of decisions, read by no play
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -1924,6 +1925,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
 - A reading which fails must fail loudly, never be turned into a blank (R-460). A blank that means "not in the replay"
   (unobserved Lord damage) stays a blank; a blank from a fault stops the run or is counted in the output, so that a
   field blank on every row is seen the same day.
+- Round 9 (R9-2b): the two silent skips in `execution.deaths` (a player's death with no time, or on no team) raise.
 
 ### 32. His marks go into the review key
 - His marks go into the review key the same session, with his words kept as he wrote them. An engine fault he points
@@ -2016,6 +2018,10 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
 - After a pass of words only (the plays byte for byte), the test reads what Fable wrote to main, the rows and the cards, and no chat runs the engine
   for it: the report's file is read again only where the exporter itself changed (its death lines are the rows word for word, its cards main's cards).
   The night test of 2026-11-29 cost Opus a read of all 524 matches for a file whose words were already on main (his question, the same night).
+- Round 9 (R9-5, the readability test's two gaps of round 8): the page prints the stand-in's seven weights in win
+  points with their spreads, what "one unit ahead" means for the death penalty and a pit NPC, and the stand-in's own
+  held-out test (`stand_in_weights`, from `flag_cases.json` `prices`); the Classic line names each failing row, owed
+  or not (`classic_fails`, from `families_run.json` `key`), and says so if a run file does not name them (R-460).
 
 ### 36. The decision tier rebuild (REDESIGN.md)
 - Retired: it named files that are gone (`usual.py`, `advice.py`, `tq.py`). The text is in `docs/engine_notes/archive.md`;
@@ -2327,6 +2333,24 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   more one of them, else both; the trace's reading in r8-traces section 4, the count R-1122 cites). Stored only: `alive` (each team's
   living players) and `flags` (each team's carrier, the stand's holder). Development set: 581 deaths (86 with no monk alive); 406
   never in range in the 10 s, 89 in range (monk 57, victim 21, both 8, neither 3); all 495 the trace read agree on both readings.
+- Round 9, R9-2 (Fable Analysis 57's read 1, section 8; step M's reading; R-1122: measured, no fault word).
+  `nearest_did` stores, on every death with nobody in `in_reach` and a nearest backline monk stored,
+  `no_monk.nearest_did`: `who`; `label`, one of M's in M's order (dead in the window; carrying a flag; knocked down 2 s
+  or more; snared, crippled 2 s or more or a slowing hex in the 18 s before; casting on an NPC of his team; on a team
+  mate elsewhere; near the victim or on himself; on an enemy or with no target; moving with no cast, 300 or more;
+  standing with no cast); `gap` at -10 s and at the death, its `change` (by 300) and `whose` (each one's step along
+  the line between them, two thirds his); `energy` band at -10 s and at the death; the facts the label is read from;
+  and `rule`, his rule of thumb's parts each as its own field (team up, even or down at the first big hit; the victim's
+  own fight; own flag carried and by whom; monk carrying; a push on their flagger running; the 8 Monk in that push).
+  `nearest_push` fills the two push fields at the head of `execution.record` (`deaths()` alone, as `ask.py` calls it,
+  leaves them None). Constants, M's: NEAREST_LOOK_S 10, NEAREST_GAP 300, NEAREST_HELD_S 2, NEAREST_CRIP_CAP_S 10,
+  NEAREST_HEX_S 18. Development set: 581 deaths with no monk in reach, 495 read; labels the same as M's on all 489 both
+  read (moving with no cast 191, on a team mate elsewhere 125, on an NPC 54); team and fight differ on 3 and own flag
+  on 4, read at the hit's own second rather than at the round-4 stretch's first; the 8 Monk in his team's push on their
+  flagger: 1. No play moved; the one new path in the run file is `deaths[].no_monk.nearest_did`.
+- Round 9, R9-2b (fa58 section 9; R-460): in `deaths()` a player's death with no time, or on a team neither 1 nor 2,
+  raises `ValueError` naming the player; they were silent skips. An NPC's death and a death at or after the match's end
+  stay skips by rule. r9-4b counted both at 0 in 1,007 replays; trial 49157416305 read all 1,010 with none stopped.
 
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. How they worked is in `docs/engine_notes/archive.md`.
@@ -2421,6 +2445,8 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   rows owed by the defence).
 - Found in the kit: `c7_h6r.py`'s denial variant divides `energy.denial`'s seconds by 10 a second time, so its "monks under denial
   left out" figures rest on the wrong seconds; the main figure is unaffected. The engine reads the seconds as they are.
+- Round 9 (R9-3): H29's stored words mended to RESULTS' TA ("staying buys about a quarter of a kill in the minute and
+  costs about half a player"); on the full pool 1,295 flag plays in 551 matches change in `tested_call.caps` only.
 
 ### 47. The second round's facts: from the tested hypotheses (Fable Analysis 19's specification, R-1049 to R-1051; `facts.py`, `energy.py`)
 - What it is. Facts only, read on every match from the hypotheses that held, each stored beside a record the engine already keeps; no
@@ -3063,6 +3089,28 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   right); 434 of 469 splits have fewer on them at some second than `players`. HC v Men against his 33 calls: 12, 12, 9 →
   20, 7, 6. Left as built (Fable Analysis 52, section 3): a runner who caps and then stands alone at the stand to the
   match's end is still on his run (hold's Air Ele, 0ab1d6cd 23:05 to 23:41; one run in 1,273).
+- Round 9, R9-3 (Fable Analysis 57's read 1, section 8; branch `r9-decisions-2`). Stored, read by no play:
+  - H29's stored words (`tested.py`): "staying buys about a quarter of a kill in the minute and costs about half a
+    player" (RESULTS, TA); the verdict, size, unit and source unchanged.
+  - `usual` on every "after our cap": TA's sizes in its cell (their flag on its way by H29's spot, `tested.flag_runs`,
+    or not), with TA's choice and pool. On every answer to a split of two or three past 0:40: TB's size by the answer,
+    with its verdict. Sizes quoted from RESULTS.md, never recomputed (`usual.quote`).
+  - At the join, TB's class is taken from the tested reading on the same split attempt (`split.left` = the attempt's
+    t0), by TB's own rule (came 0 nobody; came 1 with the slot-8 backline monk by bar the 8 Monk alone; came 1
+    otherwise one other alone; fewer than sent fewer; else as many or more), stored with `class_from` and
+    `tested_sent`. The record's own answerers had differed on 64 of 144 (often the main team arriving later). Where the
+    tested reading holds no answer on the split (14) there is no class, the reason in `outside_pool`; a split of one by
+    the tested reading (34) keeps its class, flagged there. Classes on the development set: as many or more 45, nobody
+    42, one other alone 22, the 8 Monk alone 18, fewer 17, none 14.
+  - Three kinds joined to the record as they are (`_joined`): "push on their runner" from the push flagger play (who
+    went, `monk_went` by `monk_kind`, `main_team`); "res in the field" from H33's res facts (who, by whom, when,
+    `s_to_base_res`); "collapse" from the defender's split play called collapse or full collapse. Ids after the old
+    kinds'; the plays and deaths handed on by `tested.add` (`M._decision_inputs`).
+  - Development set: 0 errors; plays the same but H29's words; on the join 252 collapses (5 more from R9-1's split
+    plays), 210 pushes, 440 res in the field. HC v Men against his 33 calls: 20, 7, 6 → 22, 8, 3. Men v RACK 12:48 (his
+    "very clear and important collapse", f1-45cf-missed-2) is not read: the split reading, not the record.
+- Round 9, R9-8: the stay, stored beside the record (section 56); "after our cap" decisions inside a stay carry its id
+  (R-546).
 
 ### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
 - What it is. A stored fact only: the key `facts3.split_space` of the match's record, through `facts3.add`; the one key this work adds. No play, job, call or result reads it
@@ -3189,6 +3237,31 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
 
 ### 55. Who defends a split (round 8, steps 5 and 5b; Fable Analysis 42's read 5, section 2, and read 7, section 1; R-512, R-519, R-1110; `jobs.defence`, branch `r8-defend`): stored as a label, read by nothing
 
+**Round 9 (R9-1, R9-1b, R9-1c; Fable Analysis 57's read 1, section 1, and 58; R-511, R-512, R-536, R-1110, R-1138; on
+main with round 9): who defends a split, put into the plays.** The label below (step 5b) stays stored and read by
+nothing (R-496); the plays now name the defenders by these edits in `split_plays` (`jobs.py` only), no new constant:
+1. A told play's stretch of constant numbers is cut again where its players change (the same readings `Ss`, `Ds`, the
+   same joining under `JOIN_S`, R-488). Only the parts are cut: no play's start, end, kind or numbers move.
+2. A play is named by the players of the first part that has the play's numbers: who met the split when the fight was
+   set up (in their order by seconds over the play), with Fable Analysis 58's edits (R9-1b).
+3. R-511's rows are made at every part boundary, not only where the numbers change: a swap among defenders is a leave
+   and a join, each its own row (R-511; no ruling needed).
+4. A part-run's sentence names the carrier alone (R9-1c, R-536): with a lone defender "1 (Monk 4 (WoC)) against one
+   player: the lone defender carries his flag for 6 s"; with several, the count without names, then the carrier ("3
+   against three players ...: Mes/A carries his flag for N s while defending"). The figures are still read from main's
+   list (`Dp`).
+- **Test, the development set:** 0 errors, 5,507 moments, self-check 0. Main's key 322 pass, 5 fail, all owed (set g2's
+  five missed splits); f1-3d0f-13 (HC v cope 1:58, R-1110) passes and leaves the owed list; p2-10 (Men v HC 0:25,
+  R-536) passes. Against main: 334 plays changed (115 sentences only, 149 H29's words, the rest the defenders re-read),
+  4 change rows gone and 47 new. His cards: 10 of 15.
+- **The full pool** (trial 49157416305 against round 8's trial 49121425377): 1,416 split plays changed in 371 matches (507 of
+  them part-run sentences only), 30 change rows gone and 376 new (joins 316, collapses 53, leaves 7); no play of another kind
+  moved but H29's words on flag plays; no play's start moved outside the change rows.
+- **Not mended (for the next read):** `Dp` holds a player who is not defending (HC's AoB Derv at HC v cope 1:58 to
+  2:20, at cope's front door until about 2:22 to 2:28 by his words), so a part-run's figures are still read from that
+  list; 19 plays whose named players hold a different number of backline monks than the play's figure
+  (`defending_monks`); 9 phases with no standing group of the play's size keep main's names.
+
 **Step 5b (12 December): the defence stored as a label. This is the state of the branch; step 5, below it, is kept as what was tried.**
 
 - **Report part / grid row:** "Splits and their answer". No play reads the label (R-496): it becomes the play's defence when the cut is built,
@@ -3267,3 +3340,50 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   numbers plays (612 changed) move with the phases, since a split's phases are cut by its defenders.
 - **The stop of read 5, section 2 applies. Nothing was mended.** `came`: 2,034 entries on 2,086 plays (1,909 set out, 125 stood; 1,561 turned
   back, 435 the split left first, 38 the split died first; 1,477 from the main fight); `full` on 279 plays.
+
+### 56. The stay, stored (round 9, R9-8; Fable Analysis 60's batch read 1, section 1.4; R-1149, R-1151, R-1162, R-350, R-546; `decisions.stays`): stored beside the record of decisions, read by no play
+
+- **Report part / grid row:** "The stay" (the flag family's third answer, R-1151): one decision over two or three caps
+  where a team keeps all eight at the stand to kill. Stored only; no play reads it (R-496).
+- **Built (`decisions.py`, one line in `moments.round4`, one constant in `common.py`):** `decisions.stays(M, plays,
+  deaths)`, the count's `stay2.py` as built, read from the engine's own functions (`flagstate.flag_at` and `lying`, the
+  scoreboard's flag lead, `st.caps`, `Moments._boosts`, `main_alive` (R-335), `place_at`, `flag_pushes` (R-371), the
+  deaths record's `after.back`, the defender's first play of each split). Stored at
+  `flag_cost[rid].decisions.stays`, ids `s0`, `s1` ..., its own, so no decision's id moves.
+- **The start, as decided at his word** (left to Fable, 13 Dec): no limit on their flag (`STAY_THEIR_FLAG_S = None`);
+  a flicker is not a stay: one ended by a clocked end inside that clock's own seconds (already under way), or held under
+  `JOIN_S` (R-350, `STAY_HOLD_S`). Flickers are kept apart under `decisions.stay_flickers` with no id, for the checks
+  only. Each stay stores `ends_at_start`, the ends already true at its first second but for their clocks.
+- **The ends** (R-1151): any player sent home for a flag (also after a res at home); a split by either team (stored
+  plainly by who sent it: the count's "split A" is a split by B); a push by either team, with a Lord-or-pit mark; back
+  on its own ground; players away (A or B); the match over; 600 s read. A kill does not end it; one player out to push
+  their runner does not; a fight on their half with the spare at the stand is still the stay (R-1162).
+- **What each stay stores:** `ended` (`how`, `by`); `caps` and `boosts` of each side inside it; `flag_lead` and
+  `tally` at start and end; `spare_by_second` in runs (in hand, on the ground, its carrier, none; no attacker counted,
+  R-1086; no weapon sets, R-1100); `terms.pairs` (seconds on each pairing of attackers, kills and own deaths in the
+  main fight apart, R-1101) and `terms.deaths_anywhere`; `kill_terms.cells` (the main fight's seconds by killrate's
+  cell, with A's kills and deaths there; the usual kills on those terms are not stored, they need the table over the
+  counted games, R-1084, R-1089, as `decisions.NOTE` says); `B_stayed` (R-1151) with B's pickups at home; `at_end`
+  (who holds the stand, each team's seconds to its boost, A's spare at the stand, seconds since each team's last
+  cap); the two choice points `at_cap_over` (at each A cap, the seconds to the first player leaving for home or what
+  ended the stay first, with the linked decision) and `at_their_cap` (at each B cap, the spare at the stand and the
+  seconds to A's cap over, H26); `at_caps`; `soh` (R-456: before 22 October, either flag carried by a player with
+  Shadow of Haste on his bar).
+- **Where it meets R-546:** an "after our cap" decision whose cap is A's cap over inside a stay carries `stay` (the
+  stay's id) and `counted` ("in the stay: its choice at the cap over"); the stay's `at_cap_over` names it. Outside a
+  stay nothing changes.
+- **Test, the development set** (on `round-9` after the join): 0 errors, self-check 0; plays 7,094 the same, 0 changed;
+  the record of decisions 6,181 compared, 36 changed, only in `stay` and `counted`; main's key 322 pass, 5 fail, all
+  owed. The engine's stays against the count's, stay for stay: 31 of 31 on the as-counted start; on the decided start
+  57 of 58 on the 82 games (the one apart is upstream: hold v Dz 3:23, a split read from 1:28 today against 3:58 in
+  round 7's plays) and 42 of 42 on 15 games read for the named cases; flickers 21 of 21 and 102 of 102. His examples
+  all hold: R-1151's push v chic (chic 14:20 to 15:01, 16:30 to 17:34, 19:13 to 20:31; push 20:38 to 22:18), R-1162's
+  hold v chic 9:26 to 10:31, hdm v HC 14:02 to 16:26 ("a kill does not end it"), Team v Crew 17:09 to 18:02 (sent
+  home), RACK v chic 6:21 to 7:28 (RACK's own split), Apes v MBP 6:14 to 8:07 (held until nearly boosted).
+- **On the full pool (trial 49157416305, round 9's checkpoint):** 0 of 1,010 stopped; the stay moves no play (on the 82
+  games the trial's plays equal the join's run without it, play for play); stays and flickers are stored in all 1,010.
+- **Count 6 again from the stored fields** (97 games): 56 stays end with a runner sent home, the spare spent in 53; where
+  B holds the stand when he leaves, B's boost is 91 to 120 s away in all 16; kills in the main fight 14 made against
+  37.9 usual. The stays called off are those where the kills are not coming (his "both", R-1151's answer 3).
+- **Not built:** the usual kills on the stay's terms (the table pass prices them); R-1161's cut of "a flag already in
+  hand" by the stand theirs (needs the stand by the second: the flag design).

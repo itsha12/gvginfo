@@ -152,7 +152,7 @@ cost elsewhere is kept beside it, never in its test (R-427).
 |---|---|
 | flag | their run (single or double) against ours (stay, single run, double run, a flag already in hand), R-426 |
 | push flagger | stop their flagger, or make him 30% later than the hall's usual; from his side, get him through (R-427, R-434) |
-| split | the attacker's job set by the answer it met (a split that ties up more defenders than its number does its job by losing nobody, as does one collapsed on, R-517, R-523); the defender's by what it sent; a collapse and a full collapse are their own calls (R-429); a part-run (R-536) |
+| split | the attacker's job set by the answer it met (a split that ties up more defenders than its number does its job by losing nobody, as does one collapsed on, R-517, R-523); the defender's by what it sent; a collapse and a full collapse are their own calls (R-429); a part-run (R-536), naming its carrier alone; the defenders are named by who met the split, and a swap among them is a leave and a join, each a row (R-511, R-1110) |
 | numbers | a numbers difference in the main fight from kills, players split elsewhere or a wipe |
 | boost | deny their boost, or concede it for kills |
 | pinned | held in the own base: hold the NPCs and lose nobody until the base res, or break out (R-434, R-478); what it does there is read as execution, not a family (R-621) |
