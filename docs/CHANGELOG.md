@@ -94,7 +94,7 @@ the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-08 (Python 3.14 trial; batch 6; hand-off)
 - Python 3.14 switch on branch py314-switch 75701069: Development check 47988928311 passed; trial 47990368511 failed its digest gate (a rounded number by one in 4 of 1,010 matches, one spike no longer a kill; 3.14's more exact sums). Not merged; put to him.
-- Fable Analysis 27's batch 6 (docs/fable/fa27-digest-batch6.md): set 3 situation 6 put as a question, round 6's list, the grid's four questions. HANDOFF rewritten with them.
+- Fable Analysis 27's batch 6 (docs/fable/archive/fa27-digest-batch6.md): set 3 situation 6 put as a question, round 6's list, the grid's four questions. HANDOFF rewritten with them.
 - Back-ups for 8 December set up (bk3-*, bk4-*).
 
 ## 2026-12-07 (round 5 merged into main, engine-round-5 3659a8a8)
@@ -104,7 +104,7 @@ the same way (`docs/archive/changelog-YYYY-MM.md`).
 - Cache fault fixed: `tested.py` keyed by the match's id, not `id(m)`; `moments.py`'s split answer kept per split (ENGINE_NOTES 51, with the audit).
 - Development check 47985213950 (engine-round-5 against main 499592f8): 82 matches, 0 errors, 323 Classic pass, 6,935 plays the same.
 - Readability test 7 passed; its eleven wording items in `modelpage.py`. His one-fight answer on two review key rows (open checks; 323 Classic).
-- R-1091 (a base trade: both splits) and R-1092 (an answer that follows a split home stays the answer); DEFINITIONS (splits). docs/fable/fa27-digest-batch5.md.
+- R-1091 (a base trade: both splits) and R-1092 (an answer that follows a split home stays the answer); DEFINITIONS (splits). docs/fable/archive/fa27-digest-batch5.md.
 - HANDOFF: batch 5's eight items answered (8: nothing to overrule); the r5-* branches merged into round 5 deleted; five with work not on main kept.
 
 ## 2026-12-07 (round 4 merged into main, engine-round-4 c43cd227)
