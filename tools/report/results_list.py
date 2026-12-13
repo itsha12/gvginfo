@@ -24,7 +24,8 @@ INTRO = {
     "nodiff": "No difference shown on what the claim says it changes.",
     "wrong": "The data showed the opposite of the claim.",
     "toofew": "Too few cases on one side to tell.",
-    "untested": "From the test queue (`docs/fable/TEST-QUEUE.md`), and every hypothesis a read closed as not testable, with why.",
+    "untested": "From the test queue (`docs/fable/TEST-QUEUE.md`), every hypothesis a read closed as not testable, with why, and the "
+                "advice list's situations Fable turned into hypotheses (A1 to A8, 13 December).",
 }
 
 
@@ -53,7 +54,10 @@ def main():
         "",
         "Every hypothesis tested so far, by its latest verdict, and the ones not tested yet. "
         f"In all: {counts} ({tested} tested, {trades} of them a trade). "
-        "The log by batch behind it, with every figure and check: [Tested results: the log by batch](#/model/results-log).",
+        "The log by batch behind it, with every figure and check: [Tested results: the log by batch](#/model/results-log). "
+        "The advice list was folded in on 13 December, at Denning's word: Fable turned its situations into hypotheses (A1 to A8, "
+        "under Not tested yet), the rest are named under the rows already here that test them, and the advice page left this tab "
+        "(the families' held-out tests stay on the model page).",
         "",
         "## How to read it",
         "",
@@ -81,7 +85,7 @@ def main():
             continue
         if g == "untested":
             out += ["| Hypothesis | Where it came from | Why not yet | Where |", "|---|---|---|---|"]
-            out += [f"| {cell(r['claim'])} | {cell(r['origin'])} | {cell(r['why'])} | {cell(r['queue'])} |" for r in by[g]]
+            out += [f"| **{cell(r['id'])}.** {cell(r['claim'])} | {cell(r['origin'])} | {cell(r['why'])} | {cell(r['queue'])} |" for r in by[g]]
         else:
             out += ["| Hypothesis | Where it came from | What was tested | What the result showed | Games / cases | Last run | "
                     "In the log |", "|---|---|---|---|---|---|---|"]
