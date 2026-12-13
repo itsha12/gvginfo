@@ -1,6 +1,6 @@
 {
  "format": "gvginfo.replay.v1",
- "updated": "2026-12-13T01:34:23.870Z",
+ "updated": "2026-12-13T21:54:44.180Z",
  "matches": {
   "eea5ba87-ac20-5ba3-a6c9-965f11ca8a65": {
    "file": "2026-11/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65.json.gz",
@@ -21091,6 +21091,86 @@
    "trim": 3,
    "x": 2,
    "x_kb": 25
+  },
+  "9a5b7c99-225d-50fd-a924-030cd518b18d": {
+   "file": "2026-12/9a5b7c99-225d-50fd-a924-030cd518b18d.json.gz",
+   "date": "2026-12-13T19:30:18.689Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "True",
+    "Fun"
+   ],
+   "winner": "Fun",
+   "length_s": 829,
+   "kb": 108,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 18
+  },
+  "89585d66-9c17-5d8c-a950-1d826edaf3ee": {
+   "file": "2026-12/89585d66-9c17-5d8c-a950-1d826edaf3ee.json.gz",
+   "date": "2026-12-13T19:29:57.591Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "Apes",
+    "Book"
+   ],
+   "winner": "Apes",
+   "length_s": 806,
+   "kb": 195,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 24
+  },
+  "a5c7d005-1f8e-59ca-a3d1-2f5a7b49d903": {
+   "file": "2026-12/a5c7d005-1f8e-59ca-a3d1-2f5a7b49d903.json.gz",
+   "date": "2026-12-13T03:24:22.935Z",
+   "map": "Warrior's Isle",
+   "teams": [
+    "meow",
+    "RV"
+   ],
+   "winner": "meow",
+   "length_s": 470,
+   "kb": 95,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
+  },
+  "d70fb055-fe39-5822-a613-36a848fdd1ed": {
+   "file": "2026-12/d70fb055-fe39-5822-a613-36a848fdd1ed.json.gz",
+   "date": "2026-12-13T18:21:17.833Z",
+   "map": "Burning Isle",
+   "teams": [
+    "True",
+    "Apes"
+   ],
+   "winner": "True",
+   "length_s": 1694,
+   "kb": 407,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 45
+  },
+  "23c50dff-0fb4-5e2e-ab84-fb40a3aeb1cb": {
+   "file": "2026-12/23c50dff-0fb4-5e2e-ab84-fb40a3aeb1cb.json.gz",
+   "date": "2026-12-13T18:14:50.640Z",
+   "map": "Burning Isle",
+   "teams": [
+    "Book",
+    "Fun"
+   ],
+   "winner": "Book",
+   "length_s": 494,
+   "kb": 116,
+   "summary": true,
+   "trim": 3,
+   "x": 2,
+   "x_kb": 19
   }
  }
 }
