@@ -428,9 +428,12 @@ filed, as readings of the first leg.
   the fight alike before the choice that 38 cases can bear (the kills a minute against usual in the stay so far is
   the natural one, but it is the cut that already splits the two sides: it would test "teams stay when the kills
   come", not staying). Neither is run now.
-- **The question to him** (put in the chat and under HANDOFF's "Open for Denning"): when a team calls the stay off and
-  sends the runner, is that usually because the kills are not coming (their monks are holding), or is it called on
-  the flags (the lead is gone, their boost is near) whatever the fight is doing?
+- **His answer** (13 December, to the Fable talk session, on why a stay is called off): "It can be both. Usually
+  because kills aren't coming but like "line" of where teams assess "are kills coming/will they come" is usually
+  because of flags (e.g. teams will read at some point when the enemy boost is getting near "alright, we're not
+  killing and their boost is 60s away, we need to run a flag"). Does that make sense?" It confirms that the kills
+  stay "leans": the choice to stay or run is made on the fight (the kills not coming), with the flags setting when
+  it is judged, so the two sides are different fights before the choice and this design cannot make the kills hold.
 
 ## Filed 5 to 7 December
 
