@@ -14,9 +14,11 @@ one enemy on him is pushed; the results list's sort; the coverage grid's four wi
 ohno v One a split). The swap among defenders needs no ruling (R-511). Commentary: "Not yet". The stay's question on
 one player out to push their runner moves 3 stays and needs no answer. Hypothesis tests in four Opus lanes at his
 word (fable-talk-tests-to-start.md); the win model waits for their readings. Standing authority for round 9,
-landing included, until 11 p.m. Eastern 13 Dec.
-1. **The flag design** (fa58 s4, F1 and F2, with the stay stored as R-1151 and R-1162 define it): put to him after
-   Fable Analysis 59's cold read; no build before his answers.
+landing included, until 11 p.m. Eastern 13 Dec. "Round 9 waits" for the stay stored (R9-8).
+1. **When a stay may start, as far as their flag goes** (batch-read-1.md section 3, in the notes folder): a) until
+   their runner leaves his own ground (491 stays); b) 15 s after their pickup, as counted (405); c) no limit (1,037;
+   recommended: the ten long added stays read are his shape); d) c but not when their flag is about to land. Round 9
+   waits for the stay (his word); the build runs on b and his answer changes one constant.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
