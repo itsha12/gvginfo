@@ -8,6 +8,23 @@ result is filed (the page named) or it gets a permanent answer agreed with Denni
 the builders. Results already filed are in `docs/fable/RESULTS.md` and `docs/opus/hypotheses-*.md` (set 2's, H49 to H61, in
 `hypotheses-12.md`).
 
+**The checklist every hypothesis test carries** (moved here from `docs/WORKFLOW.md`, "Hypotheses (R-1039)", on 13 December
+2026, R-1146; the hypotheses lead's page, R-1144):
+- Count first: can each part be read (name the reading), how many cases a side, in how many matches.
+- Stop and ask on any word of his that the engine has no reading for ("damage", "8 monk", "answered the split").
+- The direct result first (a kill, deaths, the flag in, the runner dying). Win chance second.
+- The fair comparison is the other choice in the same spot, not the average run or the average fight.
+- Hold the fight alike (the deaths model's fight state in thirds, players alive each side, the minute); say what
+  the gap was before and after.
+- Inside one match where the data allows: the same team making both choices.
+- No-information run: the label shuffled inside the held cells.
+- Windows counted from the same moment on both sides; one event counted once; cases with under 90 s of the match
+  left kept apart.
+- Definitions fixed before the data is looked at; no cut-off tried until one passes.
+- Ten random cases a side with link and time, and every case where there are few. Read them.
+- Four verdicts only: holds, leans, no difference, too few.
+- Say plainly where selection limits it: teams chose what they did.
+
 **Rules of the queue.**
 - Every test measures all the direct results it can see in its window, not one: kills, own deaths, our flag in, their flag or boost stopped,
   their NPCs, our NPCs kept, death penalty on them (R-1045). No win points until the price is fitted (R-1055): direct results only.

@@ -60,7 +60,8 @@ that keeps failing Fable's review goes back to a Fable builder.
   job's definitions, the matches and moments to test on, the result expected on each, what would count as wrong.
   (2) Measures or reads a result (a measurement, a trial, a Train batch) and tells him what went wrong and how to
   improve. (3) Frames and diagnoses: what a part is for, why the data does or doesn't show something. It keeps one
-  direction note (`docs/fable/DIRECTION.md`: the plan, the reasons, what is ruled out) that each session reads first.
+  direction note (`docs/fable/DIRECTION.md`: the plan, the reasons, what is ruled out) that each session reads first;
+  filed results are in `docs/fable/RESULTS.md`.
 - **What it does not do.** Routing, git, HANDOFF and CHANGELOG rewrites, waiting on runs, building by default. The
   coordinator commits what it writes. It reads freely, reads the engine's real output itself before it proposes
   (R-1028), and may run read-only scripts outside the repository.
@@ -80,8 +81,7 @@ that keeps failing Fable's review goes back to a Fable builder.
   only, its step and reason written in HANDOFF; the next step goes back to an Opus builder unless Fable Analysis
   flags it again (round 7's whole rebuild ran on four Fable builders from one "for a Fable builder"). (3) Fable is
   woken once per batch of steps, never per hand-in (the loop "hand-in, read, brief" ran per step). (4) Sessions
-  are handed over by size, not only by count: the coordinator reads each Fable session's size with each batch
-  (`get_usage`) and hands it over before about 200k tokens. The plan's usage meter is read with each batch and
+  are handed over by size, not only by count (checklist 1). The plan's usage meter is read with each batch and
   given in the **Running** line. (5) Fable reads output an Opus session produced (R-1028 as he accepted it, 11
   December, from Fable Analysis 36's read 4): Fable may run a check itself when it is one game or one count, takes
   minutes, and the next thing it writes depends on the answer; anything over all the development games that a builder
@@ -90,23 +90,10 @@ that keeps failing Fable's review goes back to a Fable builder.
 - **Builders ask, never guess.** A builder that meets a judgement call the specification does not settle stops and
   asks; the coordinator takes it to Fable Analysis (or to him, if it is a GvG question for him).
 - **Hypotheses (R-1039).** One Opus builder leads: it drafts and runs each test of his hypotheses (R-1038) from the
-  checklist below. Fable Analysis turns an unclear reason of his into a hypothesis, reads each batch of results (about
-  every five, always before he sees them), and decides what becomes an engine reading; nothing changes the engine
-  without that read. Situations are marked on the site (R-1040). The checklist every hypothesis test carries:
-  - Count first: can each part be read (name the reading), how many cases a side, in how many matches.
-  - Stop and ask on any word of his that the engine has no reading for ("damage", "8 monk", "answered the split").
-  - The direct result first (a kill, deaths, the flag in, the runner dying). Win chance second.
-  - The fair comparison is the other choice in the same spot, not the average run or the average fight.
-  - Hold the fight alike (the deaths model's fight state in thirds, players alive each side, the minute); say what
-    the gap was before and after.
-  - Inside one match where the data allows: the same team making both choices.
-  - No-information run: the label shuffled inside the held cells.
-  - Windows counted from the same moment on both sides; one event counted once; cases with under 90 s of the match
-    left kept apart.
-  - Definitions fixed before the data is looked at; no cut-off tried until one passes.
-  - Ten random cases a side with link and time, and every case where there are few. Read them.
-  - Four verdicts only: holds, leans, no difference, too few.
-  - Say plainly where selection limits it: teams chose what they did.
+  checklist at the head of `docs/fable/TEST-QUEUE.md`. Fable Analysis turns an unclear reason of his into a
+  hypothesis, reads each batch of results (about every five, always before he sees them), and decides what becomes an
+  engine reading; nothing changes the engine without that read. Situations are marked on the site (R-1040). Filed
+  results: `docs/fable/RESULTS.md`.
 - **The review gate gets results, not summaries:** the output on the test moments and on a sample of fresh ones.
 - **The daily back-ups (his word, 3 December).** When he asks for them: two backup co-ordinators, each with nested
   spares of its own: 2 Fable Analysis, 2 Fable Builders, 5 Opus Builders. None on the live coordinator (he starts a
@@ -150,13 +137,11 @@ that keeps failing Fable's review goes back to a Fable builder.
 ## A build is tested against the need (change 5)
 - **Suspended by his word of 5 December** ("make sure this isn't just building sentences or words in the report ...
   that needs to wait until we have build the engine better"): no specification carries or builds report sentences
-  until he lifts it; an engine round is tested row by row against the builders' pools. When lifted, the rule below
-  applies again.
-- Every specification carries, written by Fable beforehand, the report's sentence it will produce on named moments,
-  his own where he has given any. The builder returns those sentences as built, and the same on ten moments drawn at
-  random, with links and times; Fable reads the sentences, not a summary.
-- His examples on a subject are its standing test list (the flag examples are the flag work's acceptance list).
-- A pass mark is never a figure alone (coverage, log loss): the figure and the sentences.
+  until he lifts it; an engine round is tested row by row against the builders' pools. When he lifts it, the test
+  returns: every specification carries, written by Fable beforehand, the report's sentence it will produce on named
+  moments (his own where he gave any); the builder returns those sentences as built and on ten random moments with
+  links and times, and Fable reads the sentences; his examples on a subject are its standing test list; a pass mark
+  is never a figure alone. (The full text: `docs/archive/workflow-cut-2026-12.md`.)
 
 ## What he sees, and when (change 6)
 - Once: the end-state page, each part of the finished report with one real example line, and what it will not say.
@@ -169,8 +154,8 @@ that keeps failing Fable's review goes back to a Fable builder.
   start; a check that keeps missing is changed.
 
 ## What runs at once
-- Fable builders, more than one at once when that is more efficient (his word, 12 December), each on a step Fable
-  Analysis flagged as needing Fable; Opus builds everything else, beside any number of sessions on other files. Sentences runs
+- Fable builders as checklist 2 says, each on a step Fable Analysis flagged as needing Fable; Opus builds everything
+  else, beside any number of sessions on other files. Sentences runs
   beside Reading only when its list holds work of its own.
 - Each lane session has its own worktree and branch (PLAN 3); documents-only commits go to main after a fetch.
 - One item, one session: the coordinator gives each item on the list to one lane (the pressure fix was built twice
@@ -225,7 +210,8 @@ that keeps failing Fable's review goes back to a Fable builder.
   whole. The coordinator measures them and puts the trims to him with the saving in tokens. Limits (his yes, 1
   December): HANDOFF.md about 1,500 tokens (6,000 characters) as well as under 80 lines, not counting
   the "Start a new chat" block at its top, which every rewrite keeps and keeps current (his word, 1 December); OPUS.md keeps only its
-  newest run report (older ones and the log are in `docs/opus/archive.md`); CLAUDE.md is left as it is.
+  newest run report (older ones and the log are in `docs/opus/archive.md`); CLAUDE.md was cut on 13 December (R-1146,
+  lifting "left as it is" of 1 December), its detail in `docs/DATA.md` and the index at the top of ENGINE_NOTES.
 
 ## Keeping him oriented
 - Every coordinator reply ends with the same four lines: **On GitHub** (what is saved), **Running** (sessions and
