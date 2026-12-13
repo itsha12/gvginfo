@@ -4863,7 +4863,7 @@ def figures(E, A, B, t0, t1):
     players whose setup the record tells. `immune`: their spells begun at an enemy player (spells), those begun at one already under spell immunity (into,
     and into_finished of them), and those that stopped as it landed on him (cancelled: the defence's good play). `interrupts`: the casts by the players B
     of a skill worth interrupting (casts), those A had a chance at (chances: an interrupt ready as it finished, one thrown at it, or it was stopped), those
-    A threw at (tried) and those A stopped (landed). Read by nothing (R-496)."""
+    A threw at (tried: gvg.report's attempts, R-639, and every one stopped, since the interrupts record holds some its attempts do not) and those A stopped (landed). Read by nothing (R-496)."""
     A, B = set(A), set(B)
     S = {}
     for r in setup_casts(E):
@@ -4876,7 +4876,7 @@ def figures(E, A, B, t0, t1):
     return {"setups": S, "wanted": sum(x["n"] - x["untold"] for x in S.values()), "met": sum(x["up"] for x in S.values()),
             "immune": {"spells": len(im), "into": sum(1 for x in im if x[3]), "into_finished": sum(1 for x in im if x[3] and x[4]), "cancelled": sum(1 for x in im if x[5])},
             "interrupts": {"casts": len(ic), "chances": sum(1 for x in ic if x[4] in A or A & set(x[3]) or A & set(x[2])),
-                           "tried": sum(1 for x in ic if A & set(x[3])), "landed": sum(1 for x in ic if x[4] in A)}}
+                           "tried": sum(1 for x in ic if x[4] in A or A & set(x[3])), "landed": sum(1 for x in ic if x[4] in A)}}
 
 
 def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None, ESC=None, TGT=None, SNR=None):
