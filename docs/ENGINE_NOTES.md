@@ -3165,7 +3165,10 @@ index pointing here. Read the section for a reading before changing it, and keep
   in the seconds before it died there, `_split_killers`); `healed` (a heal or prot on a team mate engaged or hitting then or in the last 6 s);
   `with` (within `CAST_R` of a team mate engaged or hitting at that reading and of none of the attackers' other players, himself outside the
   exclusion: the defenders' group); `stay` (a bridged reading inside his stay); and before the stay, with no gap, `set out` and `stood at
-  home` (as in step 5). The stay is `Moments.visits` as it was.
+  home` (as in step 5). **A stay begins with an `engaged` or `hit` reading** (2427ac66, Fable Analysis 43's read 1, section 3; his cards 8 and
+  10: "exactly those within casting range"): `healed` and `with` carry a stay on and start none. Readings `FIGHT_HOLD_S` apart are one run; it
+  is a stay if it lasts `JOIN_S` from its first `engaged` or `hit` reading, or at once if he or a split player dies in it, or the game ends in
+  it. (Before 2427ac66 the stay was `Moments.visits` over all four kinds.)
 - **`came`, not ready:** the runs of `TURN_S` or more of a player with no stay who stood at home (R-512's reading), or set out having left a
   fight with the attackers' other players (linked with one of them, `Moments.linked`, in the `JOIN_S` before the run). 1,312 entries on 307 of
   416 records (2,034 in step 5): 1,212 set out, 100 stood; 1,030 turned back, 257 the split left first, 25 the split died first.
@@ -3173,7 +3176,12 @@ index pointing here. Read the section for a reading before changing it, and keep
   0 gone, 0 new** with `--skip defence_label,came`; without the skip the only keys that differ are `split.defence_label` and `split.came`, on
   the 3,158 plays that carry a split record. **Classic 317 pass, 5 fail** with main's key at 5affb913, the same five as r8-label
   (f1-45cf-11, f1-572c-23, f1-d492-64, f1-3d0f-13, f1-15a2-24: his set-5 words, which only the cut can pass).
-- **His fifteen cards read from the label over each card's window: 11 met** (1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15), **4 not** (8, 9, 10, 11).
+- **After the mend (2427ac66): 12 of 15 met** (1, 2, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15), **3 not** (3, 9, 10); plays as `r8-label` (0
+  changed, gone or new but the two keys), Classic 317 pass, 5 fail with main's key 2ea4cc14. Card 3: hold's Prot is within casting range of
+  Men's split from 11:02 for 9 s, but the split's record ends 11:04, so no stay of 12 s; card 9: the 8 Monk is in range one odd second (3:57);
+  card 10: cope's 7 Monk is in range at 0:50 and 0:52 among three of HC's others (Fable Analysis 45's read 1, section 2). What follows is the
+  count before the mend.
+- **His fifteen cards read from the label over each card's window, before the mend: 11 met** (1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15), **4 not** (8, 9, 10, 11).
   Card 8 (Dz v Team 7:50): Monk 1 is in, by the killer clause from 7:52 and by range from 7:58, but Monks 3 and 5 are counted `with` him from
   7:52 (within casting range of him, about 2,000 to 3,500 from the Warrior), the stay granted at once by the Warrior's death. Card 9 (Men v
   RACK 3:42): the 8 Monk has one of RACK's other players within casting range until 3:50 (the nearest at 477 to 1,053), and from 3:52 the

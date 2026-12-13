@@ -121,7 +121,9 @@ energy, degen, execution; the last section says where every ruling no other page
   by nothing until the cut is built (the split record's `defence_label`, `jobs.defence`; ENGINE_NOTES 55):* engaged is
   within casting range of a living split player; or, inside the one-fight exclusion, his own hit or cast on a split
   player; or landing a heal or a prot on a team mate who is engaged; or standing within casting range of an engaged
-  team mate and of none of the attackers' other players; a stay of 12 s, or a death in it; counted from the stay and,
+  team mate and of none of the attackers' other players; a stay of 12 s from his first reading within casting range or
+  hit or cast on the split (a heal or standing with a defender carries a stay on and starts none), or a death in it;
+  counted from the stay and,
   before it, from setting out for the split or from standing at home between the split and his Lord (R-512's reading,
   now only for a player who goes on to engage). One who stood at home so, or left a fight with the attackers' other
   players and set out, and never engaged is stored as having come (`came`, not ready).
