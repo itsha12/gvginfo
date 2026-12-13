@@ -662,7 +662,8 @@ def attempts(E):
                         # the match report's readings (R-810): the set he held at the first big hit, Shadow Shroud on him, what stopped his monks at the spike itself, what landed for him
                         "good": monks_stopped(E, mine, prot_cast + heal_cast, first),      # R-836: his monks' prots and heals for him that the attack stopped
                         "set": target_set(E, tgt, first), "shroud": shroud_on(E, tgt, first, min(end, first + CHANCE_S)), "shroud_by": shroud_by(E, tgt, first, min(end, first + CHANCE_S)), "monks": monks_at(E, monks, tgt, first, end),
-                        "landed": landed_casts(E, prot_cast + heal_cast, tgt, first, end, bool(died and end < t + ATT_AFTER_S))})
+                        "landed": landed_casts(E, prot_cast + heal_cast, tgt, first, end, bool(died and end < t + ATT_AFTER_S)),
+                        "setups": attempt_setups(E, tm, tgt, first, end)})      # round 8, job A, step 1: each setup the spike wanted and whether it was up (R-911, R-918); read by nothing
     return sorted(out, key=lambda r: r["t"])
 
 
@@ -4540,6 +4541,262 @@ def say_checks(rows):
     if t["effects record, a condition on an NPC"]: faults.append(f"the effects record holds {t['effects record, a condition on an NPC']} conditions on NPCs")
     if t["Pin Down Cripple, by another NPC"]: faults.append(f"{t['Pin Down Cripple, by another NPC']} Cripples from Pin Down are by an NPC that is no archer")
     return L, faults
+
+
+# ---- round 8, job A: the spike's setups and a play's figures (R-911, R-915, R-918, R-994; the specification is docs/opus/execution-round2-draft.md 3.5 with
+# docs/opus/groundwork-round2.md B and C). Stored beside the plays and read by nothing (R-496): a kill attempt's `setups`, a play's `figures`.
+SETUP_LAND_S = 0.6          # a skill's effect (a new condition, a knockdown, an interrupt, its hex) is its own where it starts inside this long after the landing ...
+SETUP_BEFORE_S = 0.2        # ... or this long before it (the record's tenths, written either side of the landing)
+SETUP_DOWN_S = 3            # the target was knocked down where the knockdown record has one on him in this long before the landing (the groundwork's B1)
+SETUP_ATTACKING_S = 2.0     # the target was attacking where he began an attack in this long before the landing (the slowest swing, a hammer's 1.75 s, with room; Claude's)
+SETUP_COND = {"deep_wound": "Deep Wound", "bleeding": "Bleeding", "burning": "Burning", "weakness": "Weakness", "cracked_armor": "Cracked Armor", "blind": "Blind",
+              "crippled": "Crippled"}        # a condition as the effects record names it, and as the skill data's `causes` does
+SETUP_UNTOLD = "weakness_or_cracked_armor"   # the record's name for the two where it does not tell them apart (359 conditions in 60 matches): no setup is read off or on from it
+SETUPS = {                  # skill: (group, the setup its effect hangs on, the effect, the figure of its extra damage in the skill data or None). Group 5: R-921's list
+    # for tier 1, as he left it; group 6: figures only (tier 3). Wounding Strike is a figure by R-994; Teinai's Wind's effect is an interrupt (its text; the groundwork's B3)
+    "Crushing Blow": (5, ("down",), ("cond", "deep_wound"), None), "Pulverizing Smash": (5, ("down",), ("cond", "deep_wound"), None),
+    "Gash": (5, ("cond", "bleeding"), ("cond", "deep_wound"), "+ Damage"), "Chest Thumper": (5, ("cond", "cracked_armor"), ("cond", "deep_wound"), None),
+    "Fierce Blow": (5, ("cond", "weakness"), ("cond", "deep_wound"), None), "Teinai's Wind": (5, ("cond", "burning"), ("interrupt",), "+ Cold damage"),
+    "Agonizing Chop": (5, ("cond", "deep_wound"), ("interrupt",), None), "Steam": (5, ("cond", "burning"), ("cond", "blind"), "Fire damage"),
+    "Axe Rake": (5, ("cond", "deep_wound"), ("cond", "crippled"), "+ Damage"), "Accumulated Pain": (5, ("hexes", 2), ("cond", "deep_wound"), None),
+    "Merciless Spear": (5, ("health under", 50), ("cond", "deep_wound"), None), "Cruel Spear": (5, ("still",), ("cond", "deep_wound"), None),
+    "Mind Burn": (5, ("energy",), ("cond", "burning"), "+ Fire damage"), "Mind Shock": (5, ("energy",), ("kd",), "+ Lightning damage"),
+    "Mind Freeze": (5, ("energy",), ("hex",), "+ Cold damage"),
+    "Wearying Strike": (5, ("own enchantment", "Dervish"), ("cond", "deep_wound"), None), "Golden Fang Strike": (5, ("own enchantment", None), ("cond", "deep_wound"), None),
+    "Body Blow": (6, ("cond", "cracked_armor"), ("cond", "deep_wound"), None), "Stoning": (6, ("cond", "weakness"), ("kd",), None),
+    "Augury of Death": (6, ("health under", 50), None, None), "Wounding Strike": (6, ("own enchantment", "Dervish"), ("cond", "deep_wound"), None),
+    "Castigation Signet": (6, ("attacking",), None, None), "Glowing Gaze": (6, ("cond", "burning"), None, None), "Shock Arrow": (6, ("cond", "cracked_armor"), None, None),
+    "Glowstone": (6, ("cond", "weakness"), None, None), "Glowing Ice": (6, ("hex of", "Water Magic"), None, None),
+    "Aura Slicer": (6, ("own enchantment", None), ("cond", "cracked_armor"), None), "Freezing Gust": (6, ("no hex of", "Water Magic"), ("hex",), None),
+    "Angorodon's Gaze": (6, ("own condition",), None, None), "Melandru's Shot": (6, ("moving or down",), ("cond", "crippled"), "+ Damage"),
+    "Mystic Twister": (6, ("own enchantment", None), None, "Additional cold damage"), "Bull's Strike": (6, ("moving",), ("kd",), "+ Damage"),
+    "\"Coward!\"": (6, ("moving",), ("kd",), None), "Enraged Smash": (6, ("moving",), ("kd",), "+ Damage (on moving foe)")}
+MIND = ("Mind Burn", "Mind Shock", "Mind Freeze")       # R-915: their caster is held to a double high set
+
+
+def setup_words(s):
+    """A setup or an effect of SETUPS in words."""
+    if s is None: return None
+    k, v = s[0], (s[1] if len(s) > 1 else None)
+    return {"down": "the target knocked down", "cond": f"{SETUP_COND.get(v)} on the target", "hexes": f"{v} hexes or more on the target", "health under": f"the target under {v}% health",
+            "still": "the target not moving", "moving": "the target moving", "moving or down": "the target moving or knocked down", "energy": "more energy than the target",
+            "own enchantment": f"{'a ' + str(v) if v else 'an'} enchantment on the caster", "own condition": "a condition on the caster", "attacking": "the target attacking",
+            "hex of": f"a {v} hex on the target", "no hex of": f"no {v} hex on the target", "kd": "a knockdown", "interrupt": "an interrupt", "hex": "its hex"}[k]
+
+
+def effect_words(s):
+    if s is None: return None
+    return {"cond": SETUP_COND.get(s[1] if len(s) > 1 else None), "kd": "a knockdown", "interrupt": "an interrupt", "hex": "its hex"}[s[0]]
+
+
+def _conds(E):
+    """Every condition by the agent it is on, [(from, to, name)]: on a player from the effects record, on an NPC from the condition rows alone, since the effects
+    record holds no condition on an NPC (the specification's section 2). One with no end is read no longer than 30 s."""
+    if getattr(E, "_cnd", None) is None:
+        m, out, pl = E.m, collections.defaultdict(list), set(E.m.PL)
+        for e in m.o.get("effects") or []:
+            if e[2] == "c" and e[0] is not None and e[7] and e[5] in pl: out[e[5]].append((e[0] / 10, e[1] / 10 if e[1] is not None else e[0] / 10 + 30, e[7]))
+        open_ = {}
+        for e in m.o["ev"]:
+            if e[0] is None or e[1] not in ("co", "cr") or not isinstance(e[2], int) or e[2] in pl or not e[3]: continue
+            k = (e[2], e[3])
+            if e[1] == "co": open_.setdefault(k, e[0] / 10)
+            elif k in open_: out[e[2]].append((open_.pop(k), e[0] / 10, e[3]))
+        for (a, n_), t in open_.items(): out[a].append((t, t + 30, n_))
+        E._cnd = out
+    return E._cnd
+
+
+def _team_gives(E, tm):
+    """What the bars of a team can give (R-539: a setup no bar of the team gives is the build, not execution): the conditions and knockdown its skills cause
+    (the skill data's `causes`), by the skills that cause them; whether any bar holds a hex."""
+    if getattr(E, "_gives", None) is None: E._gives = {}
+    if tm not in E._gives:
+        F, m, g = E.F, E.m, collections.defaultdict(set)
+        for a in F.players(tm):
+            for sid in m.A[a].get("bar") or []:
+                if not sid: continue
+                sd = F.sdata(sid)
+                for c in sd.get("causes") or []: g[c].add(tname(F, sid))
+                if "Hex" in (sd.get("type") or ""): g["hex"].add(tname(F, sid))
+                if "Enchantment" in (sd.get("type") or ""): g["enchantment"].add(tname(F, sid))
+        E._gives[tm] = g
+    return E._gives[tm]
+
+
+def _mind(E, c, tgt, t):
+    """R-915's comparison for a Mind skill that landed at t: gvg.report's energy for its caster and for its target, whoever he is (its model's least and most,
+    read from the file for this comparison alone), and what a double high set would have added to the set its caster held (the engine's scale, `Energy._adds`:
+    30 off a wand and focus, 32 off a staff, 42 off a shield set, 10 off a single high). None where the model has no figure for one of them."""
+    En, m = E.m.energy(), E.m
+    if not En.ok: return None
+    a, b = En.shown(c, t), En.shown(tgt, t)
+    if a is None or b is None: return None
+    ts, cs = En._cap.get(c, ((), ()))
+    j = bisect.bisect_right(ts, t) - 1
+    cap = cs[max(j, 0)] if cs else None
+    s = m.snap(c, round(t * 10))
+    add, known = En._adds(c, t, s, cap) if cap is not None and s is not None else (None, False)
+    mine, his = round((a[0] + a[1]) / 2, 1), round((b[0] + b[1]) / 2, 1)
+    return {"caster": mine, "target": his, "adds": None if add is None else round(add, 1), "set_known": bool(known),
+            "showed_high": any("Double High" in (x or "") for x in En._sets.get(c) or ()),      # R-915: where he showed none in the match, that is said with the fault
+            "want": mine <= his,                                                                  # "for want of energy": the model has the caster at or under the target
+            "would": None if add is None else mine + add > his}                                   # the fault: on a double high set he would have had more
+
+
+def setup_casts(E):
+    """Every finished use of a skill of SETUPS by a player, with its setup read as it landed and its own outcome (the specification's 3.5 and section 2: a
+    why needs both, the setup off by the record and no effect). The landing is the cast's end where the record closes it; an attack skill the replay opens
+    and never closes (a spear or bow attack) lands at its caster's first hit on that target (`aimed`); a use with no landing is not read. A row:
+    t (the landing), began, tm, by, on (the target; None where the skill has none), npc (a target that is no player: its conditions are the condition rows',
+    a figure only), skill, group, setup, effect (in words), up (the setup was on: True, False, or None where the record does not tell it), untold (Weakness
+    and Cracked Armor not told apart), came (the effect followed: True, False, or None where it cannot be read: energy, or an interrupt on a target who was
+    not acting), already (the effect was on him before the landing), gives (some bar of the caster's team gives the setup, R-539; None where nothing gives
+    it: health, movement, energy), damage (the extra damage the setup gives at the caster's rank, from the skill's own figures), energy (a Mind skill: `_mind`)."""
+    if getattr(E, "_setups", None) is not None: return E._setups
+    from forensics import SPELL_FLY_S
+    F, m = E.F, E.m
+    F.casts()
+    for n_ in SETUPS:
+        if n_ not in tags(): raise KeyError(f"SETUPS: {n_!r} is not in the tag file")      # R-460
+    pl, fx, cn = set(m.PL), _fx(E), _conds(E)
+    kds = collections.defaultdict(list)                   # target -> [(second, by, skill id)]
+    for k in m.o.get("knockdowns") or []:
+        if k[0] is not None: kds[k[2]].append((k[0] / 10, k[1], k[3]))
+    irs = collections.defaultdict(list)                   # (by, on) -> the seconds he interrupted him
+    for i in m.o.get("interrupts") or []:
+        if i[0] is not None: irs[(i[1], i[3])].append(i[0] / 10)
+    uses = []                                             # (caster, skill id, began, landed, target or None)
+    for tgt, L in aimed(E).items():
+        for c, sid, t0, t1, how in L:
+            if c in pl and how == "finished" and t1 is not None and tname(F, sid) in SETUPS: uses.append((c, sid, t0, t1, tgt))
+    for c in F._casts:                                    # a skill aimed at nobody (Mystic Twister strikes the foes near its caster)
+        if c[0] in pl and c[5] == c[0] and c[4] == "finished" and c[3] is not None and tname(F, c[1]) in SETUPS: uses.append((c[0], c[1], c[2], c[3], None))
+    cast_at = {(u[0], u[1], round(u[2], 1)) for u in uses}
+    for e in F.ev:                                        # an instant ("Coward!", a shout): the record gives its use and no target; the target is told only by its knockdown
+        if e[1] == "ca" and e[2] in pl and e[4] is not None and tname(F, e[4]) in SETUPS and (e[2], e[4], round(e[0] / 10, 1)) not in cast_at:
+            t = e[0] / 10
+            hit = next((b for b, L in kds.items() for u, by, sk in L if by == e[2] and sk == e[4] and abs(u - t) <= SETUP_LAND_S), None)
+            uses.append((e[2], e[4], t, t, hit))
+    out = []
+    for c, sid, t0, t, tgt in uses:
+        if tgt is not None and (tgt >= len(m.A) or (tgt in pl and m.team(tgt) == m.team(c)) or (tgt not in pl and m.A[tgt].get("team") in (None, m.team(c)))): continue
+        name, sd, tm = tname(F, sid), F.sdata(sid), m.team(c)
+        grp, setup, effect, dmg_key = SETUPS[name]
+        npc = tgt is not None and tgt not in pl
+        win = SPELL_FLY_S if "projectile" in (sd.get("desc") or "") or "Send out" in (sd.get("desc") or "") else SETUP_LAND_S
+        lo, hi = t - SETUP_BEFORE_S, t + win
+        on = lambda a, nm: any(s_ <= t + .05 and e_ >= t - .1 and n_ == nm for s_, e_, n_ in cn.get(a, ()))
+        down = lambda a: any(t - SETUP_DOWN_S <= u <= t + .05 for u, _by, _sk in kds.get(a, ()))
+        hexes = lambda a: [q for q in fx.get(a, ()) if q[4] == "h" and q[0] <= t + .05 and q[1] >= t - .1]
+        st = None if tgt is None or npc else _states(m, tgt, t)
+        k, v = setup[0], (setup[1] if len(setup) > 1 else None)
+        up, untold, gives, mind = None, False, None, None
+        G = _team_gives(E, tm)
+        if k == "cond":
+            gives = bool(G.get(SETUP_COND[v], set()) - {name})
+            if tgt is not None:
+                up = on(tgt, v)
+                if not up and v in ("weakness", "cracked_armor") and on(tgt, SETUP_UNTOLD): up, untold = None, True
+        elif k == "down":
+            gives = bool(G.get("Knockdown"))
+            if tgt is not None: up = down(tgt)
+        elif k == "hexes":
+            gives = bool(G.get("hex"))
+            if tgt is not None and not npc: up = len(hexes(tgt)) >= v
+        elif k == "health under":
+            s_ = None if tgt is None or npc else m.snap(tgt, round(t * 10))
+            up = None if s_ is None or s_.get("hp") is None else s_["hp"] < v
+        elif k in ("still", "moving", "moving or down"):
+            if tgt is not None and st is not None:             # his state at the position sample before the landing (the one after it is the knockdown's own)
+                up = (st[0] != "m") if k == "still" else (st[0] == "m" or (k == "moving or down" and down(tgt)))
+            if tgt is not None and st is None and k == "moving or down" and down(tgt): up = True
+        elif k == "energy":
+            mind = None if tgt is None or npc else _mind(E, c, tgt, t)
+            up = None if mind is None else not mind["want"]
+        elif k == "own enchantment":
+            mine = [q for q in fx.get(c, ()) if q[4] == "e" and q[0] <= t + .05 and q[1] >= t - SETUP_BEFORE_S and (v is None or F.sdata(q[6]).get("prof") == v)]
+            up = bool(mine)
+            gives = any(v is None or (F.sdata(s_).get("prof") == v) for a in ([c] if v else F.players(tm)) for s_ in (m.A[a].get("bar") or [])
+                        if s_ and "Enchantment" in (F.sdata(s_).get("type") or ""))
+        elif k == "own condition": up = any(s_ <= t + .05 and e_ >= t - .1 for s_, e_, _n in cn.get(c, ()))
+        elif k == "attacking":
+            if tgt is not None and not npc: up = any(t - SETUP_ATTACKING_S <= u <= t + .05 for u in E.att.get(tgt, ()))
+        elif k in ("hex of", "no hex of"):
+            if tgt is not None and not npc:
+                has = any(F.sdata(q[6]).get("attr") == v for q in hexes(tgt) if not (q[6] == sid and q[3] == c and q[0] >= lo))
+                up = has if k == "hex of" else not has
+        came, already = None, False
+        if effect is not None and tgt is not None:
+            if effect[0] == "cond":
+                came = any(lo <= s_ <= hi and n_ == effect[1] for s_, e_, n_ in cn.get(tgt, ()))
+                already = not came and any(s_ < lo and e_ >= lo and n_ == effect[1] for s_, e_, n_ in cn.get(tgt, ()))
+            elif effect[0] == "kd":
+                came = any(lo <= u <= hi and (by == c or sk == sid) for u, by, sk in kds.get(tgt, ()))
+                already = not came and any(t - KD_S <= u < lo for u, _by, _sk in kds.get(tgt, ()))
+            elif effect[0] == "interrupt":
+                came = True if any(lo <= u <= hi for u in irs.get((c, tgt), ())) else (False if not npc and F.casting_at(tgt, t - .05) else None)
+            elif effect[0] == "hex" and not npc:
+                came = any(q[6] == sid and q[3] == c and lo <= q[0] <= hi for q in fx.get(tgt, ()))
+        if came and k in ("moving", "moving or down", "still"): up = True      # positions come about once a second: where the effect followed, the setup it hangs on was there
+        dmg = None
+        if dmg_key is not None:
+            rank, _usual = _rank_of(E, c, sd)
+            if rank is not None: dmg = round(_rule_val(sd, dmg_key, rank))
+        out.append({"t": round(t, 1), "began": round(t0, 1), "tm": tm, "by": c, "on": tgt, "npc": npc, "skill": name, "group": grp, "setup": setup_words(setup),
+                    "effect": effect_words(effect), "up": up, "untold": untold, "came": came, "already": already, "gives": gives, "damage": dmg,
+                    **({"energy": mind} if k == "energy" else {})})
+    E._setups = sorted(out, key=lambda r: r["t"])
+    return E._setups
+
+
+def setup_missed(r):
+    """Tier 1's test on one row of `setup_casts` (R-911, R-918; the specification's 3.5): a skill of group 5 that landed on a player with its setup off by the
+    record and no effect of its own; never where the effect was on him already, where Weakness and Cracked Armor are not told apart, or where no bar of the
+    team gives the setup (R-539). A Mind skill (R-915): the bonus did not come and he was not burning or down already, whatever the model says of the two
+    players' energy (whether it came is the record's; the model gives the reason, `energy`). It is a why only on a spike that did not kill: the row says
+    what happened, the attempt whether he died."""
+    if r["group"] != 5 or r["npc"] or r["on"] is None or r["came"] is not False or r["already"] or r["untold"]: return False
+    if r["skill"] in MIND: return True
+    return r["up"] is False and r["gives"] is not False
+
+
+def attempt_setups(E, tm, tgt, first, end):
+    """Step 1 (the grid's row "Kill attempts: the setups of the spike's skills", tier 1): on one kill attempt, each setup its spike wanted, on the target or
+    on the caster himself (R-918), and whether it was up as the spike's skill landed: the rows of `setup_casts` of the attacking team on the target from
+    ATT_BEFORE_S before the first big hit to the attempt's end, `at` in s against the first big hit, `where` the setup lies ("target" or "caster"), and
+    `missed` (`setup_missed`). Kept on every attempt, killed or not; read by nothing (R-496)."""
+    m, out = E.m, []
+    for r in setup_casts(E):
+        if r["tm"] != tm or r["on"] != tgt or not (first - ATT_BEFORE_S <= r["t"] <= end): continue
+        out.append({"skill": r["skill"], "by": m.roles[r["by"]], "at": round(r["t"] - first, 1), "group": r["group"], "setup": r["setup"],
+                    "where": "caster" if r["setup"].endswith("on the caster") or r["skill"] in MIND else "target", "up": r["up"], "untold": r["untold"],
+                    "effect": r["effect"], "came": r["came"], "already": r["already"], "gives": r["gives"], "damage": r["damage"],
+                    **({"energy": r["energy"]} if "energy" in r else {}), "missed": setup_missed(r)})
+    return out
+
+
+def say_setup(r):
+    """One setup of a kill attempt in a line (for the prints; the report's words are the Sentences lane's)."""
+    up = "not told by the record" if r["up"] is None else "up" if r["up"] else "not up"
+    came = "" if r["effect"] is None else f"; {r['effect']} " + ("cannot be read" if r["came"] is None else "came" if r["came"] else "was on him already" if r["already"] else "did not come")
+    en = r.get("energy")
+    es = "" if not en else f" (energy by the model: caster {en['caster']}, target {en['target']}; a double high set adds {en['adds']}" + ("" if en["showed_high"] else ", none shown in the match") + ")"
+    return f"{r['by']} {r['skill']} at {r['at']:+.1f} s: {r['setup']} {up}{came}{es}" + (" [setup missed]" if r["missed"] else "") + ("" if r["gives"] is not False else " [no bar of the team gives it]")
+
+
+def setup_table(rows):
+    """Each skill's table of setup against outcome over rows of `setup_casts` on players (the check tier 1 rests on, the specification's 3.5): {skill: [setup on
+    and the effect came, on and none, off and it came, off and none, the effect on him already, the setup not told, the effect not readable]}."""
+    T = collections.defaultdict(lambda: [0] * 7)
+    for r in rows:
+        if r["npc"] or r["on"] is None: continue
+        x = T[r["skill"]]
+        if r["up"] is None: x[5] += 1
+        elif r["effect"] is None or r["came"] is None: x[6] += 1
+        elif r["already"]: x[4] += 1
+        else: x[(0 if r["up"] else 2) + (0 if r["came"] else 1)] += 1
+    return dict(T)
 
 
 def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None, ESC=None, TGT=None, SNR=None):
