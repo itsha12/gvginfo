@@ -1449,10 +1449,14 @@ def split_plays(M, K):
                                  "Kill at the main fight: " + ("they have no monk there" if no_monk[1] else "its damage can kill against their monks there, and theirs cannot"), {"more of theirs die away from the split than of ours": away_a > away_d}, beside=besD, call="the main fight can kill", **kw))
             if n >= 1 and not collapse:                                    # a defender part-running his flag: the lone defender of R-430, and one of several (R-535: meow v One 7:03, the 8 Monk, one of three; the job is R-430's, Claude's reading for more than one defender, his to confirm)
                 lone = k == 1 and n == 1
+                def scen_p(b):                                             # R9-1c (the co-ordinator, R-899): a part-run's sentence names the carrier alone (p2-10, R-536; f1-3d0f-13); its figures are read from main's list as before
+                    who_ = f"{n} ({role[b]})" if lone else f"{n}"
+                    if tn is not None: return f"{m.tag[foe]} against {base}: {who_} turn for it from {clock(tn['t0'])} against {size}" + ("" if tn["reached"] else "; they do not reach it")
+                    return f"{m.tag[foe]} against {base}: {who_} against {size}" + along(p0) + way_in
                 for b in Dp:
                     carried = sum(S_ for u in range(max(p0 - JOIN_S, 0), p1 + 1, S_) if (M.carrying(b, u) if lone else M.part_run_at(b, u)))      # from when he got there: he counts as the defender only JOIN_S later (review key s1-28); one of several defenders, only a part-run carry (`part_run_at`)
                     if carried >= 6:
-                        out.append(_play(M, "split", "defender", foe, p0, e1, [role[b]], scen_d + (f": the lone defender carries his flag for {carried} s" if lone else f": {role[b]} carries his flag for {carried} s while defending"), "Gain a slight flag advantage while losing no pit NPC and not dying",
+                        out.append(_play(M, "split", "defender", foe, p0, e1, [role[b]], scen_p(b) + (f": the lone defender carries his flag for {carried} s" if lone else f": {role[b]} carries his flag for {carried} s while defending"), "Gain a slight flag advantage while losing no pit NPC and not dying",
                                          dict(pit_ok, **{f"flag lead better by {PART_RUN_GAIN} or more": gd is not None and gd >= PART_RUN_GAIN, "the defender does not die": n_kill == 0}), beside=dict(besD, carried_s=carried), ruled=lone, call="part-run", **kw))
             if tn is None: prevD = set(Dp)
             if len(out) > mark and first_pi is None: first_pi = pi
