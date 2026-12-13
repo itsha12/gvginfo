@@ -16,7 +16,15 @@
  },
  {
   "id": "results",
-  "title": "Tested results",
+  "title": "The tested results",
+  "file": "results.md",
+  "group": "Structure",
+  "tab": "model",
+  "wrap": true
+ },
+ {
+  "id": "results-log",
+  "title": "Tested results: the log by batch",
   "path": "docs/fable/RESULTS.md",
   "group": "Structure",
   "tab": "model",

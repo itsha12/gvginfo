@@ -209,6 +209,9 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
 .doc.wrap td:first-child { min-width: 18rem; }
 .doc.wrap td { min-width: 6rem; }
 .doc.wrap td:nth-child(3) { min-width: 11rem; }
+/* the tested results list: its fourth column (what the result showed) is the one to read */
+.doc.wrap[data-page="results"] td:first-child { min-width: 14rem; }
+.doc.wrap[data-page="results"] td:nth-child(4) { min-width: 20rem; }
 .doc code { font-family: var(--mono); font-size: .86em; background: var(--bg-2); padding: .05rem .3rem; }
 .doc pre { background: var(--bg-2); padding: 1rem; overflow-x: auto; border: 1px solid var(--line); }
 .doc .tested { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: .35rem .7rem; }
@@ -242,6 +245,8 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
   .layout-2, .layout-lineups, .meta-grid, .kb { grid-template-columns: 1fr; gap: 1.6rem; }
   .kb { grid-template-columns: minmax(0, 1fr); }   /* a wide table scrolls in its box instead of widening the page */
   .doc.wrap td:first-child { min-width: 11rem; }   /* the wrapped tables (advice, tested results) on a phone */
+  .doc.wrap[data-page="results"] td:first-child { min-width: 11rem; }
+  .doc.wrap[data-page="results"] td:nth-child(4) { min-width: 16rem; }
   .kb-nav { position: static; max-height: none; }
   .slot { width: 2.6rem; height: 2.6rem; }
   .tip { width: min(23rem, calc(100vw - 24px)); }
