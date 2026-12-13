@@ -623,7 +623,7 @@ def record(M, rid, S, job_stretch=None):
         tm = x["tm"]
         mem = [(y, next((a for a in st.players[tm] if m.roles[a] == y["role"]), None)) for y in x["members"]]
         ids = [a for _, a in mem if a is not None]
-        st0 = min([y["left"] for y, _ in mem if y.get("left") is not None] or [x["t0"]])
+        st0 = x["t0"]                                       # round 10, item 2b: the start of the players on it at its told second; a later joiner never moves it
         t1 = min(x["t1"], over)
         halves = {"damage": float(sum(1 for a in ids if a not in backline)), "monks": float(sum(1 for a in ids if a in backline))}
         inz = {a: y.get("spans") for y, a in mem if a is not None}      # his own spells where the record keeps them (step 6a): the first read from the leaving

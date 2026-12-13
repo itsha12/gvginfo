@@ -1762,6 +1762,7 @@ class Moments:
         if self._att is not None: return self._att
         st, m, T, out = self.st, self.m, self.T, []
         R = range(0, T + 1, SPLIT_STEP)
+        todo = []                                             # round 10, item 2b: every record's group first, so a split's walk back can meet the earlier records of its team
         for tm in st.teams:
             if self.hall is None or tm not in st.side: continue
             foe = 3 - tm
@@ -1785,7 +1786,10 @@ class Moments:
                     else: groups.append({"t_in": s, "t1": e, "iv": [(s, e, a)]})
                 for g in groups:
                     if kind == "push" and len({a for _, _, a in g["iv"]}) < 3: continue
-                    out.append(self._attempt(tm, foe, kind, g))
+                    todo.append((tm, foe, kind, g))
+        for tm, foe, kind, g in todo:
+            earlier = [(k2, g2) for t2, f2, k2, g2 in todo if t2 == tm and g2["t_in"] < g["t_in"]]
+            out.append(self._attempt(tm, foe, kind, g, earlier))
         for x in out:                                         # left behind: the last one or two of a main team push that was routed or killed are not a split (Denning, 옷옷옷옷 v Men 5:10: "he just got left behind as the rest of his team wiped")
             if x["kind"] == "split" and x["max"] <= 2 and any(y["kind"] == "push" and y["tm"] == x["tm"] and y["end"] in ("routed", "killed") and y["t1"] - 4 <= x["t_in"] <= y["t1"] + SPLIT_GAP_S
                                                                and set(x["ids"]) <= set(y["ids"]) for y in out):
@@ -1793,7 +1797,7 @@ class Moments:
         self._att = sorted(out, key=lambda x: (x["t_in"], x["tm"]))
         return self._att
 
-    def _attempt(self, tm, foe, kind, g):
+    def _attempt(self, tm, foe, kind, g, earlier=()):
         import common
         st, m, T = self.st, self.m, self.T
         cl = lambda x: max(min(int(x), T), 0)
@@ -1803,16 +1807,46 @@ class Moments:
         members = sorted(span, key=lambda a: span[a][0][0])
         on = lambda a, t: any(s <= t <= e for s, e in span[a]) and self.AL[a][t]
         R = range(t_in, t1 + 1, SPLIT_STEP)
-        # the leaving: back to the last second the first player stood with his team or at home
-        def left_at(a):                                   # each member's own leaving, read the same way: who set out together and who came later
-            s0 = span[a][0][0]; t_ = s0
-            for u in (range(s0, max(s0 - 90, -1), -1) if kind == "split" else ()):
-                near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[a][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
-                t_ = u
-                if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)): break
-            return t_
+        # the leaving (round 10, item 2b; r10-item2-rule.md, R-1174): each member walked back from his first second on it, with no limit, to the first of
+        # a) the end of an earlier split or push of his team that held him (a left-behind one too): his leaving is that record's end, so two records of
+        #    one team that hold the same player never overlap (BcS v hook: BcS's push 17:18 to 20:28, then the split told 20:30 from 20:28);
+        # b) the last second he stood with his main team (three team mates from outside this split near him);
+        # c) his res: dead, he went from the shrine to the split (the first second he stands again);
+        # d) the last second he was at home, except where he stood with another of the split's first players on their own ground, apart from the main
+        #    team (not in its group), while the main team was in a fight: a split forming at home (R-1174, Men v NwAy 10:43) walks on to the second
+        #    that part parted from the main team.
+        # A walk that runs to 0:00 gives 0:00 (a split from the gates); one that loses his position stops the match (R-460). Before, the walk stopped at
+        # 89 s (76 of 469 starts sat there) and a member who joined later could drag the start back by minutes (hdm v HC: 6:13 for a split told 14:22).
+        # The split's start is the earliest leaving of the players on it at its told second; a later joiner keeps his own leaving (R-511) and never moves it.
+        founders = [a for a in members if span[a][0][0] <= t_in]
+        held = [(s2, e2, a2, g2["t1"]) for k2, g2 in earlier for s2, e2, a2 in g2["iv"]]
+        self._walk_why = getattr(self, "_walk_why", {})
+        def apart_at_home(a, u):                          # R-1174: a part of the split's first players standing apart at home while the main team fights
+            v = u - u % SPLIT_STEP
+            main = set(self.main_team(tm, v))
+            if a in main or not main: return False
+            fs = self.fights(v)
+            ga = next((f["ids"][tm] for f in fs if a in f["ids"][tm]), frozenset())
+            if ga & main or not any(b in ga for b in founders if b != a): return False
+            return any(f["ids"][tm] & main and f["n"][foe] for f in fs)
+        def left_at(a):
+            s0 = span[a][0][0]
+            if kind != "split": return s0
+            for u in range(s0, -1, -1):
+                hit = [(e2, t2) for s2, e2, a2, t2 in held if a2 == a and s2 <= u <= e2]
+                if hit:
+                    e2, t2 = max(hit); self._walk_why[(tm, a, s0)] = "a) earlier record"; return min(t2, s0)
+                if not self.AL[a][u]:
+                    self._walk_why[(tm, a, s0)] = "c) res"; return min(u + 1, s0)
+                if not self.P[a][u]: raise ValueError(f"moments: {m.roles[a]} of {m.tag[tm]} has no position at {u} on the walk back from his split at {s0} (R-460)")
+                near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[b][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
+                if near >= 3: self._walk_why[(tm, a, s0)] = "b) main team"; return u
+                if self.at_home(a, u, tm) and not self._deep(a, u):
+                    if apart_at_home(a, u): continue
+                    self._walk_why[(tm, a, s0)] = "d) at home" + (" (R-1174 part apart before)" if u < s0 and apart_at_home(a, min(u + SPLIT_STEP, s0)) else ""); return u
+            self._walk_why[(tm, a, s0)] = "0:00"; return 0
         left = {a: left_at(a) for a in members}
-        a0, t0 = members[0], left[members[0]]
+        a0, t0 = members[0], min(left[a] for a in founders)
         # the door a split goes by is the enemy's door it comes to: where the players who set out on it first stand at a door of the enemy's, or at the footmen in
         # front of it, however long the walk there (his marks, Men v hold 0:48 and 10:40, Classic: "split is by backdoor", "a split through the backdoor not front":
         # hold's three stood in the field for 40 s before they came to Men's back footmen, and the door was read from a fourth player who joined them six minutes
