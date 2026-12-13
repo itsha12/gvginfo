@@ -75,10 +75,13 @@ storage. Nothing is read past `Moments.over` (R-460): a second after it stops th
       caps       (c) at every capture: the capping team, its lead just before and with the cap landed (as `flagchain` sizes a cap link), and
                  every chain whose story holds it as a link (`flagchain.chains`: the chain's own links and those of the chains it continues),
                  with the link's place in that story; `not_a_link` says why where none does.
+      drops      (round 8, job B) every flag put down and not capped, put down by `over`: `drops(M)` with players by stored name.
+  drops(M)           a flag dropped, handed on or left lying: who, why, where, how long it lay, who took it up, what was lost (see its words).
 
 Usage:  python3 flagstate.py <report id> <m:ss> [<m:ss> ...]   both readings at those seconds
         python3 flagstate.py run <report id> <m:ss> [<m:ss> ...]  the gaining reading at those seconds
         python3 flagstate.py caps <report id>                     the captures with their chain links
+        python3 flagstate.py drops <report id>                    every flag put down and not capped
         python3 flagstate.py count <report id> [...]             the counts of the hand-in: the defender's build source, seconds by state, standings"""
 import bisect, collections, json, math, sys
 from common import BOOST_EVERY, HOLD_S, BOOST_LATE_S, CARRY_SPEED, RUN_SPEED, line, monk_kind
@@ -468,8 +471,91 @@ def record(M, over, nm):
             "next_diff_s": [R[t]["next_diff_s"] for t in secs],
             "gaining": [[a, b, tag.get(v)] for a, b, v in _windows([R[t]["gaining"] for t in secs]) if v is not None],
             "caps": [dict(x, tm=tag[x["tm"]]) for x in cap_links(M)],
+            "drops": [dict(x, tm=tag[x["tm"]], by=nm_(x["by"]), taken_by=nm_(x["taken_by"])) for x in drops(M) if x["t"] <= over],
             "note": ("round 6, item 4 (R-1081): stored facts, judged by nothing; run_s = distance to the stand over CARRY_SPEED, walked where the hall "
                      "gives a walk, else the straight line (dist_how says which each second); diff_s = team 1 less team 2 while both flags are out")}
+
+
+# ---- round 8, job B (Fable Analysis 42's read 6, section 2): a flag dropped, handed on or left lying
+
+def drops(M):
+    """Every time a flag was put down and not capped (every carry of `Moments.flag_lives` that ends on the ground), in time order. Stored facts, judged
+    by nothing and read by nothing (R-496). Each: {"tm", "t", "by", "why", "before_clock", "spot", "spot_from", "place", "enemy_near", "mates_near",
+    "then", "taken_by", "handed", "lay_s", "lay_to_over", "lost", "foe_caps", "returned_s", "other_stand"}.
+      tm, t, by     whose flag, the second it was put down (the observer's clock, to the tenth) and who put it down.
+      why           "died" (dead that second or the next, as `jobs.flag_hands` reads `dead`); "handed on" (alive, with a team mate within an aggro
+                    bubble of it, FIGHT_CLOSE: a hand-off tried, whatever came of it, R-630, read before the result); "dropped" (alive, no team mate
+                    that near). The label "dropped to answer a split" is not read here: it needs the cut (read 6).
+      before_clock  put down before the match clock (held before the gates and put down as they opened, R-586); its spot is the flag object.
+      spot          where it lay: gvg.report's flag object recorded at the put-down (R-481; within 1.5 s and 2 x RETURN_R of the carrier's last
+                    position, as `Moments.flag_lives` matches it), else the carrier's last position; spot_from says which; place: "own base",
+                    "field", "stand" or "enemy base" (`lying`'s words), None without a labelled hall.
+      enemy_near, mates_near  living players of the other team and of his own within FIGHT_CLOSE of the spot at the put-down.
+      then          "a team mate took it up", "its carrier took it up again", "returned" or "left lying" (to the match's end); taken_by the player
+                    who took it up (a team mate or the carrier) or, for a return, the living enemy nearest it (`Moments.flag_lives`' `returned`,
+                    None where nobody stood within RETURN_R); handed: the take-up is the same run going on (`Moments.handed_on`, R-580).
+      lay_s         seconds it lay: to the take-up, to the return (gvg.report's flag object at the spawn, R-481), or to `Moments.over` for a flag
+                    left lying (lay_to_over True).
+      lost          what the team lost in those seconds: "returned" (the flag went back to its spawn) and/or "the other team capped" (a capture
+                    of the other team inside the lie, `GameState.caps`); [] where neither; foe_caps the seconds of those captures.
+      returned_s    for a return, seconds from the put-down to the flag object at the spawn; other_stand: put on the hall's other flag stand (it goes
+                    back at once, `Moments.flag_lives`)."""
+    K = M.__dict__.get("_flagdrops")
+    if K is not None: return K
+    from common import FIGHT_CLOSE, RETURN_R
+    st, T, over = M.st, M.T, M.over
+    sec = lambda t: min(max(int(t), 0), T)
+    try: fo = M.m.extras().flag_objects
+    except Exception as e: raise ValueError(f"flagstate.drops: gvg.report's flag objects cannot be read ({e!r:.80}): fetch the replays branch again (R-460)")
+    caps = sorted((float(c), h) for c, h in st.caps if h in st.teams)
+    out = []
+    for L in M.flag_lives():
+        tm, cs = L["team"], L["carries"]
+        foe = 3 - tm
+        for i, c in enumerate(cs):
+            a, t1 = c[0], c[2]
+            if t1 is None: continue                                      # still in his hands at the end
+            if L["how"] == "captured" and i == len(cs) - 1: continue      # capped, not put down
+            t1 = float(t1); u = sec(t1)
+            pos = M.P[a][u] if t1 >= 0 else None
+            if t1 >= 0 and not pos:                                       # no position this second: his last one in this carry
+                v = u
+                while v >= sec(c[1]) and not M.P[a][v]: v -= 1
+                pos = M.P[a][v] if v >= 0 and M.P[a][v] else None
+            obj = [q for tq, _i, _k, q in fo if t1 - 1.5 <= tq <= t1 + 1.5 and (pos is None or math.dist(q[:2], pos[:2]) < 2 * RETURN_R)]
+            if t1 < 0: obj = [q for tq, _i, _k, q in fo if abs(tq - t1) <= 0.5]
+            spot, frm = ((obj[-1], "gvg.report's flag object at the put-down") if obj else (pos, "the carrier's last position") if pos else
+                         (None, "not read: no flag object at the put-down and no position for the carrier"))
+            place = None
+            if spot is not None and M.hall is not None:
+                k, sd = M.hall.place(spot)
+                place = "stand" if k in ("stand", "greater stand") else "field" if k == "field" or sd is None else "own base" if sd == st.side.get(tm) else "enemy base"
+            near = lambda team, skip=None: (None if spot is None else
+                                            sum(1 for b in st.players[team] if b != skip and M.AL[b][u] and M.P[b][u] and math.dist(M.P[b][u][:2], spot[:2]) <= FIGHT_CLOSE))
+            dead = t1 >= 0 and not (M.AL[a][u] and M.AL[a][min(u + 1, T)])
+            mates = near(tm, a)
+            why = "died" if dead else "handed on" if mates else "dropped"
+            rec = {"tm": tm, "t": round(t1, 1), "by": a, "why": why, "before_clock": t1 < 0, "spot": None if spot is None else [round(spot[0]), round(spot[1])],
+                   "spot_from": frm, "place": place, "enemy_near": near(foe), "mates_near": mates, "then": None, "taken_by": None, "handed": False,
+                   "lay_s": None, "lay_to_over": False, "lost": [], "foe_caps": [], "returned_s": None, "other_stand": False}
+            if i + 1 < len(cs):
+                c2 = cs[i + 1]
+                end = float(c2[1])
+                rec.update(then="its carrier took it up again" if c2[0] == a else "a team mate took it up", taken_by=c2[0],
+                           handed=c2[0] != a and bool(M.handed_on(c, c2)))
+            elif L["how"] == "returned":
+                end = float(L["end"]); ret = L.get("returned")
+                rec.update(then="returned", taken_by=ret[1] if ret else None, returned_s=round(max(end - t1, 0), 1), other_stand=bool(L.get("other_stand")))
+                rec["lost"].append("returned")
+            else:
+                end = float(over); rec.update(then="left lying", lay_to_over=True)
+            rec["lay_s"] = round(max(end - max(t1, 0.0), 0.0), 1)
+            rec["foe_caps"] = [round(tc, 1) for tc, h in caps if h == foe and max(t1, 0.0) < tc <= end]
+            if rec["foe_caps"]: rec["lost"].append("the other team capped")
+            out.append(rec)
+    out.sort(key=lambda x: (x["t"], x["tm"]))
+    M.__dict__["_flagdrops"] = out
+    return out
 
 
 # ---- the usual defender (R-1068)
@@ -605,6 +691,13 @@ if __name__ == "__main__":
     if a[0] == "caps":
         M = _load(a[1]); m = M.m
         for x in cap_links(M): print(f"{int(x['t']) // 60}:{int(x['t']) % 60:02d}", m.tag[x["tm"]], json.dumps({k: v for k, v in x.items() if k not in ("t", "tm")}))
+        sys.exit(0)
+    if a[0] == "drops":
+        M = _load(a[1]); m = M.m
+        role = lambda x: None if x is None else f"{m.tag[m.team(x)]} {m.roles[x]}"
+        for x in drops(M):
+            t = max(int(x["t"]), 0)
+            print(f"{t // 60}:{t % 60:02d}", m.tag[x["tm"]], json.dumps(dict({k: v for k, v in x.items() if k not in ("t", "tm")}, by=role(x["by"]), taken_by=role(x["taken_by"]))))
         sys.exit(0)
     M = _load(a[0])
     for s in a[1:]: _show(M, _clock(s))
