@@ -1375,9 +1375,9 @@ def split_plays(M, K):
                 #   away      a joiner who is not on the split's ground is not named: a split player not on the enemy's ground nor standing (FIGHT_CLOSE)
                 #             with a team mate of the split who is; a defender not on his own side's ground nor within reach of a split player (hook v hold
                 #             19:18, hold's Prot at hook's front door; Apes v hold 1:42, Apes' two on their own back footmen)
-                def fell_rose(z, a1_):                    # resurrected where he fell, rising in the SPLIT_GAP_S before a1_
+                def fell_rose(z, a1_):                    # resurrected where he fell, rising in the SPLIT_GAP_S before a1_; his death may be long before (hold v OG 7:50: OG's Ritualist dead from 6:18, resed where he lay at 7:46)
                     for td in st.death_times.get(z, []):
-                        if not (a1_ - SPLIT_GAP_S - 60 <= td <= a1_): continue
+                        if not td <= a1_: continue
                         u0 = max(int(td) - 1, 0)
                         r = next((u for u in range(int(td) + 1, min(int(a1_), T) + 1) if M.AL[z][u] and M.P[z][u]), None)
                         if r is not None and a1_ - SPLIT_GAP_S <= r and M.P[z][u0] and d(M.P[z][u0], M.P[z][r]) < FIGHT_LINK: return True
