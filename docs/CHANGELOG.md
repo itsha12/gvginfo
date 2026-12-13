@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-13 (Opus, rulings R-1164 to R-1173)
+- Filed his words: why a stay is called off and its start (R-1164, R-1165, into DEFINITIONS' stay line); "add" = the stay, no Train batch; round 9 waits; the win model after the readings (R-1166 to R-1168); round 10's five answers (R-1169 to R-1173).
+- PLAN 12: new row "Giving ground: the main team falls back by choice"; the six waiting rows placed (R-1171). Review key g2-572c: his Men v hold account, three open checks. HANDOFF: next ruling R-1174.
+
 ## 2026-12-13 (Opus, round 9 on main)
 - Trial 49157416305 read against round 8's trial play by play (all 1,010): plays differ in 659 matches, all by round 9: H29's words on 1,295 flag plays; 1,416 split plays re-read for their defenders (507 part-run sentences only) and 376 change rows new, 30 gone; nothing else moved. The digest's "1,010 differ" was main's digest of 561fbd35 (rounds 6 to 8).
 - Records: deaths' `no_monk.nearest_did` (892 matches), the stay and its flickers (all 1,010), decisions' `usual` and three joined kinds; moment records only in their play allocations. Score 322 Classic pass, 5 fail, all owed.

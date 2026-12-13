@@ -152,17 +152,21 @@ energy, degen, execution; the last section says where every ruling no other page
   with it is a timing choice: get in position to overcap or keep the player in the fight; in position, cap at once
   or hold and play on with eight without giving up a boost (R-486). The stay: one play over two or three caps,
   where a team turns from "do we run again" to keeping all eight at the stand to kill. It starts at a flag advantage
-  the team recognises, not at a cap: the stand held, a back-up flag in hand or near the stand, theirs not yet picked
-  up or just picked up (his "1.5 flags up"; its figure on R-408's tally is to be measured, not taken as 1.5). The
+  the team recognises, not at a cap: the stand held, a back-up flag in hand or near the stand, and their flag wherever
+  it is, at home, on its way or about to land at the stand (R-1165, Fable's choice at his word; his "1.5 flags up";
+  its figure on R-408's tally is to be measured, not taken as 1.5); a stretch where the eight never held the shape
+  is a flicker, not a stay: an end already under way when it formed, or the shape held under 12 s (R-1165). The
   other team picks up, caps and goes back for more while the eight stay and try to kill, giving up the flag lead (often
   the lead itself) for kill threat; overcap at once or near their boost, spare flag in hand or on the ground near the
   stand, alike. It ends when the team sends any player home for a flag, or when it is no longer a solid 8v8 or 8v7 at
   the stand (a split by either team, a Lord push, another play); a kill does not end it; it counts when the other team
-  also stays after capping (R-1149, R-1151). A fight that moves onto their half of the field, the spare flag lying at
+  also stays after capping (R-1149, R-1151). It is called off usually because the kills are not coming, and when a team asks whether they
+  will come is usually set by the flags: their boost near, or the lead (R-1164; its end is to store who holds the stand,
+  the seconds to their boost and its kills against usual). A fight that moves onto their half of the field, the spare flag lying at
   the stand and nobody in their base, is still the stay (R-1162). *As built (round 9, `decisions.stays`, stored beside the
   record of decisions and read by no play, R-496; ENGINE_NOTES 56):* those ends, with a split stored by who sent it and a
   push by either team; one player out to push their runner does not end it; no limit on their flag at the start; one
-  ended by an end already under way (inside its own clock) or held under 12 s (R-350) is a flicker, kept apart, not a
+  ended by an end already under way (inside its own clock) or held under 12 s (R-350, R-1165) is a flicker, kept apart, not a
   stay; an "after our cap" decision whose cap is the cap over inside a stay carries the stay's id (R-546).
 - A flag picked up is not a run to answer until its carrier commits to flagging (R-488; built: it leaves the base).
 - A flag brought up with the team is not a run (R-505): a team already in its base, with no fight on, walks a flag part
@@ -1011,7 +1015,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   owed) is named once below, under "Round 8's answers". R-1148, R-1149 (amended by R-1151), R-1151 and R-1156 (2026-12-13) are cited under flags, above;
   R-1150 (the tested results as a page on the Model tab), R-1152 and R-1153 (the advice list folded in, its page
   dropped), R-1154 (the Lord push choices on round 10's list), R-1155 (no Train batch at round 9's checkpoint) and
-  R-1157 (the results list's sort) are process, below.
+  R-1157 (the results list's sort) are process, below. R-1164 and R-1165 (the stay's end and start) are cited under
+  flags, above. R-1166 to R-1168 (the stay into the engine with no Train batch, round 9 waits, the fit after the readings),
+  R-1169 and R-1171 (the grid's new row and the rows to join, in PLAN 12), R-1170 (Men v hold, review key g2-572c),
+  R-1172 (a split's start at the parting, round 10's item 2) and R-1173 (falling back, round 10's item 6) are process.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
