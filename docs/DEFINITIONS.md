@@ -974,7 +974,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below. R-1028 and R-1116
   (2026-12-11, what Fable reads and runs itself) are process, below. R-1117 to R-1122 (2026-12-11 and 12, his answers to Fable Analysis 39) are each named
   once below, under "Round 8's answers". R-1123 (amending R-1108) and R-1124 (2026-12-12) are cited under
-  splits, above.
+  splits, above. R-1146 (2026-12-13, the documents clean-up) is process, below; R-1147 (round 8 lands with one row
+  owed) is named once below, under "Round 8's answers".
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1018,9 +1019,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
     The engine's old pages on the Model tab: R-287 (the model page stays, R-873). Retired earlier by a later ruling:
     the blind test (R-284 by R-843), kiting in the model (R-283 by R-863). Not built and waiting: R-291 (healing on
     the pit NPCs by which NPC and what kind of heal: REDESIGN.md, "What waits").
-- **Process, carried by `CLAUDE.md` and the notes** (33): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
+- **Process, carried by `CLAUDE.md` and the notes** (34): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
   R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870, R-1115 (round 7 builds
-  no Step 8), R-1028 as amended by R-1116 (Fable reads output an Opus session produced and runs only one-game
+  no Step 8), R-1146 (the documents clean-up of 13 December: pages trimmed, nothing deleted, every ruling and section
+  number kept; `CLAUDE.md` cut, lifting WORKFLOW's "left as it is"), R-1028 as amended by R-1116 (Fable reads output an Opus session produced and runs only one-game
   checks itself; in `docs/WORKFLOW.md`, "Holding these rules" (5)). How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
   model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
@@ -1029,7 +1031,7 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   R-525, R-529, R-531, R-582. Answers on one match or one round of marking whose rows have since been rebuilt and
   marked again, questions dropped, and the golden moments' own rules (the page is gone, R-454). Nothing is carried;
   his marks themselves are in the review key.
-- **Round 8's answers** (6), each standing as follows (Claude's judgement, his to turn round, R-870). R-1117 (hold v Dz
+- **Round 8's answers** (7), each standing as follows (Claude's judgement, his to turn round, R-870). R-1117 (hold v Dz
   1:28 to 3:50 is Dz's split of one, hold's Ritualist defending: his "c)"): a test of the split reading, carried as review key
   p5-1's open check for round 8 (round 7's own loss, its chase reading); not yet a definition under splits, as round 8 reads
   the chase first. R-1118 (card 15, "Just not a clear reading that I can make"): closed, no fault named; p5-15 carries his
@@ -1039,6 +1041,9 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   might be c). But not sure."): read as (c) by Fable Analysis 40, confirming R-1110 (within casting range
   is one fight, wall or no wall); nothing goes in, and the straight line between players stands. R-1122 (a death with no monk in range: "maybe we just measure for now", with his rule of thumb):
   measured, not judged; the report states the facts at the death, and his rule of thumb is a measure, not a reading.
+  R-1147 (round 8 lands with HC v cope 1:58, f1-3d0f-13, still read wrong): an exception under R-494 for this row and
+  this landing only, amending nothing; the row stays owed in the review key and the defence is the first work on
+  splits next round.
 - **Definitions of the new engine not yet under their topic** (20): R-326, R-328, R-332, R-333, R-336, R-337, R-343,
   R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413, R-415, R-659. Footmen reach and the halls, the play
   for 28:00 or the Lord, what a boost is worth, the flag read from where each carrier is, a pinned team, a double run
