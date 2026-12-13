@@ -722,6 +722,36 @@ class Moments:
         rows += list(open_.values())
         return sorted(rows, key=lambda r: (r["t0"], r["t1"], str(r["who"])))
 
+    def fight_monks(self):
+        """The monks on every fight of a divided team (round 8, step 1; Fable Analysis 42's read 1, sections 2 and 4; R-1127, R-698): a stored fact, read
+        by nothing. A team is divided at a second when it has five or more alive and its largest part (`fights`, the groups the plays read) holds fewer
+        than all but two of them. Every part of a divided team at that second is a row, with whoever of the other team is in it: one row a stretch of
+        seconds in which it holds the same players and the same monks, {"t0", "t1", "divided": [teams divided], "who": {team: [roles]}, "monks": {team:
+        [backline monks]}}, none (an empty list) where none. A backline monk is told by his bar (`common.backline_monk`, R-698) and named by his party slot
+        (6 the Prot, the 7 Monk, the 8 Monk; another slot by his role name)."""
+        m, rows, open_ = self.m, [], {}
+        def name(a): return {6: "Prot", 7: "7 Monk", 8: "8 Monk"}.get(m.A[a].get("slot"), m.roles[a])
+        for t in range(self.T + 1):
+            now = {}
+            gs = self.fights(t) if any(self.AL[a][t] for a in m.PL) else []
+            for tm in self.st.teams:
+                alive = sum(1 for a in m.PL if m.team(a) == tm and self.AL[a][t])
+                parts = [g for g in gs if g["n"][tm]]
+                if alive < 5 or not parts or max(g["n"][tm] for g in parts) >= alive - 2: continue
+                for g in parts:
+                    k = g["ids"][1] | g["ids"][2]
+                    if k not in now: now[k] = (g, set())
+                    now[k][1].add(m.tag[tm])
+            for k in [k for k in open_ if k not in now]: rows.append(open_.pop(k))
+            for k, (g, dv) in now.items():
+                mk = {m.tag[tm]: sorted(name(a) for a in g["ids"][tm] if backline_monk(m, a)) for tm in self.st.teams}
+                r = open_.get(k)
+                if r is not None and r["monks"] == mk and r["divided"] == sorted(dv) and r["t1"] == t - 1: r["t1"] = t; continue
+                if r is not None: rows.append(open_.pop(k))
+                open_[k] = {"t0": t, "t1": t, "divided": sorted(dv), "who": {m.tag[tm]: sorted(m.roles[a] for a in g["ids"][tm]) for tm in self.st.teams}, "monks": mk}
+        rows += list(open_.values())
+        return sorted(rows, key=lambda r: (r["t0"], r["t1"], str(r["who"])))
+
     def engaged(self, t):
         """{side: are that side's footmen in a fight now} (R-307: fell to footmen means the footmen are engaged)."""
         if t not in self._eng:
@@ -1135,6 +1165,215 @@ class Moments:
             self.__dict__.setdefault("_mt_why", {})[tm] = WHY
             self._mt[tm] = out; self._lost[tm] = lost
         return self._mt[tm][t - t % SPLIT_STEP]
+
+    def name_label(self, tm):
+        """His order of the main team's name as a label (round 8, the label step; R-1129 to R-1133; Fable Analysis 42's read 4, section 1; ENGINE_NOTES 53).
+        A copy of `main_team` as `r8-cut` 044d6e02 has it with his order on (`common.NAME_BUILD` "Y2" there): together, the dead counted as apart; round the
+        back (R-1123, R-1130); the 7 Monk's part, the Prot's where there is no 7 Monk or he is dead (R-1131); the flags; size last (R-1133); no rule of a base
+        held in (R-1132); the players not round the back hold the name when no part of two or more is left; R-392 and the hold of the told name as in
+        `main_team`. Read by nothing but `name_labels`, the stored fact: no play, no split record and no other name reads it (R-496). {reading: (the name as
+        told, the reading's answer, the line that gave the answer)}."""
+        if tm not in self.__dict__.setdefault("_lbl", {}):
+            st, hall = self.st, self.hall
+            to_stand = hall.to(hall.stand) if hall is not None else {}
+            far = lambda ids, u: statistics.fmean(to_stand.get(hall.snap(self.P[a][u]), 1e5) for a in ids)
+            monks = lambda ids: sum(1 for a in ids if self.m.A[a].get("p") == "Monk")
+            lives = [(L["start"], set(L["serious"])) for L in self.flag_lives() if L["team"] == tm]
+            def flags(g, u):
+                i = sum(1 for s_, _ in lives if s_ <= u)
+                return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
+            out, prev, together, held = {}, frozenset(), True, frozenset()
+            import common
+            HOLD, WHY = common.MAIN_BUILD, {}                 # the hold of the name (below), and the line that gave each reading's answer
+            # His order of 12 December 2026 (`common.NAME_BUILD` "Y2"; R-1129 to R-1133; Fable Analysis 42's reads 1 and 2; measured as order Y2 in `r8-name-monks`): a divided
+            # team is judged afresh at each reading: together; round the back (R-1123, R-1130: a part most of which stands on the other team's ground and last went through
+            # a back door is the split, unless it is the team that stood together when it came round the back); the 7 Monk's part, the Prot's where there is no 7 Monk or
+            # he is dead (R-1131; a part of two or more); the flags; size last (R-1133). No rule of a base held in (R-1132). R-392 and the hold of the told name as before.
+            # The two mends of read 2: "together" is all but two of the team, the dead counted as apart (옷옷옷옷 v RACK 8:11: five of seven living out of their base are not
+            # the team together); and when every part of two or more is round the back, the players who are not hold the name, scattered or not (Men v hold 10:40)
+            ORDER = True                                      # his order, always: this function is the label and nothing else
+            role_ = lambda a: self.m.role(a).split(" ", 1)[1]
+            bl = [a for a in st.players[tm] if common.backline_monk(self.m, a)]
+            m7 = next((a for a in bl if role_(a) == "7 Monk"), None); m6 = next((a for a in bl if role_(a) == "Prot"), None)
+            back_at = lambda g, t_: 2 * sum(1 for a in g if self.AL[a][t_] and self._deep(a, t_) and self.lane(a, t_) == "back") > len(g)
+            came_back = frozenset()
+            guide = (0, 0)                                    # for how many readings running a part at home has been the larger part with the main team away, and the main team the smaller part at home (see below)
+            fallen, lost = set(), {}                          # main team players who died as main team and are still dead (R-392)
+            for u in range(0, self.T + 1, SPLIT_STEP):
+                live = [a for a in st.players[tm] if self.AL[a][u]]
+                why = "kept: no line set it"
+                fallen = {a for a in fallen | set(prev) if not self.AL[a][u]}
+                lost[u] = len(fallen)
+                gs = []
+                for a in live:
+                    hit = [g for g in gs if any(d(self.P[a][u], self.P[b][u]) < FIGHT_LINK for b in g)]
+                    gs = [g for g in gs if g not in hit] + [[a] + [x for g in hit for x in g]]
+                gs.sort(key=len, reverse=True)
+                if not gs: out[u] = prev; WHY[u] = "nobody in a part: kept"; continue
+                if fallen and not (prev & set(gs[0])) and len(gs[0]) < max(len(live) + len(fallen) - 2, 2):
+                    # R-392: the others are the bigger part of the living team only because the main team's players died.
+                    # They do not become the main team: it stays its survivors, or nobody, until its dead are back or the groups rejoin
+                    ov = max(gs, key=lambda g: (len(prev & set(g)), len(g)))
+                    if prev & set(ov): prev = frozenset(ov)
+                    out[u] = prev if any(self.AL[a][u] for a in prev) else frozenset(); WHY[u] = "R-392: its dead main team stays the main team (survivors, or nobody)"; continue
+                if len(gs[0]) >= max((len(st.players[tm]) if ORDER else len(live)) - 2, 2) or len(gs) == 1:
+                    prev, together = frozenset(gs[0]), True; why = "together: all but two of the team in one part" if ORDER else "together: all but two of the living in one part"
+                    came_back = frozenset(gs[0]) if ORDER and back_at(gs[0], u) else frozenset()
+                elif ORDER:
+                    cand = [g for g in gs if len(g) >= 2] or gs
+                    if came_back and not any(back_at(g, u) and 2 * len(came_back & set(g)) > len(g) for g in gs): came_back = frozenset()
+                    split_ = lambda g: back_at(g, u) and not (came_back and 2 * len(came_back & set(g)) > len(g))
+                    gm = m7 if m7 is not None and self.AL[m7][u] else (m6 if m6 is not None and self.AL[m6][u] else None)
+                    gname = "the 7 Monk" if gm is not None and gm == m7 else "the Prot"
+                    mp = next((g for g in cand if gm is not None and gm in g), None)
+                    left = [g for g in cand if not split_(g)]
+                    best = None
+                    if not left and any(len(g) >= 2 for g in gs):      # every part of two or more is round the back: the players who are not hold the name, scattered or not
+                        rest_ = [a for g in gs if not split_(g) for a in g]
+                        if rest_: best, why = rest_, "round the back: every part of two or more is there, the players who are not hold the name"
+                    if best is not None: pass
+                    elif len(left) == 1: best, why = left[0], "round the back, the other part"
+                    elif mp is not None and mp in (left or cand): best, why = mp, f"the part with {gname}"
+                    if best is None:
+                        pool = left or cand
+                        best = max(pool, key=lambda g: (flags(g, u), len(g)))
+                        fs = sorted((flags(g, u) for g in pool), reverse=True)
+                        why = "the flags" if len(fs) > 1 and fs[0] > fs[1] else "size"
+                    prev, together = frozenset(best), False
+                elif together:                                # the team divides here: judged 30 s on, once the parts have formed
+                    v = min(u + 30, self.T)
+                    later = []
+                    for a in [a for a in live if self.AL[a][v]]:
+                        hit = [g for g in later if any(d(self.P[a][v], self.P[b][v]) < FIGHT_LINK for b in g)]
+                        later = [g for g in later if g not in hit] + [[a] + [x for g in hit for x in g]]
+                    cand = [g for g in later if len(g) >= 2] or later or gs
+                    # the main team that stood together divides: it is one of the parts it divides into. Players who were away from it all along (a runner and the
+                    # player with him at the stand) do not become the main team because the others spread out (his marks on HC v Team 13:20 to 14:06: six of HC stand
+                    # together at Team's back door at 13:24, and when two of them step back the two at the stand were read as HC's main team, by their flags)
+                    # ("away all along" is one or two players: three at home, resurrected there or left there, are a part of the team: xxx v Men 2:36, his "Men have FOUR on split")
+                    of_it = [g for g in cand if 2 * len(prev & set(g)) >= len(g)]
+                    if of_it and len(prev) >= max(len(live) - 2, 2) and sum(len(g) for g in cand if g not in of_it) <= 2: cand = of_it
+                    if u < 60: key = {id(g): far(g, v) for g in cand}
+                    else:                                     # who walks away is read a minute on: a split takes time to get going
+                        w = min(u + 60, self.T)
+                        key = {id(g): d(self.centre(g, u), self.centre([a for a in g if self.AL[a][w]] or g, w if any(self.AL[a][w] for a in g) else v)) for g in cand}
+                    ks = sorted(key.values())
+                    stays = lambda g: 2 if len(ks) > 1 and key[id(g)] == ks[0] and ks[1] - ks[0] > 2000 else 0
+                    own = {id(g): list(g) for g in cand}      # a lone runner counts for the part he comes back to
+                    for a in [a for a in live if self.AL[a][v] and not any(a in g for g in cand)]:
+                        for w in range(v, min(v + 60, self.T) + 1, 4):
+                            hit = next((g for g in cand if self.AL[a][w] and any(self.AL[b][w] and d(self.P[a][w], self.P[b][w]) < FIGHT_LINK for b in g)), None)
+                            if hit is not None: own[id(hit)].append(a); break
+                    best = set(max(cand, key=lambda g: (flags(own[id(g)], u) + stays(g), monks(g), len(g))))
+                    pick = max(gs, key=lambda g: (len(best & set(g)), len(g)))
+                    prev, together = frozenset(pick), False; why = "the divide judged: flags run, which part stays (30 and 60 s on), monks, size"
+                else:                                         # divided: the main team is the group its players are in
+                    ov = sorted(((len(prev & set(g)), flags(g, u), len(g), g) for g in gs), key=lambda x: (-x[0], -x[1], -x[2]))
+                    if ov[0][0] >= 1: prev = frozenset(ov[0][3]); why = "divided: the part most of its players are in"
+                    else: prev = frozenset(); why = "divided: none of its players in any part"
+                if not together and not ORDER:                # one part on the front lane and the others round the back: that part
+                    cand = [g for g in gs if len(g) >= 2]
+                    vote = lambda g: sum((self.lane(a, u) == "front") - (self.lane(a, u) == "back") for a in g)
+                    fr = [g for g in cand if vote(g) > 0]
+                    if len(fr) == 1 and len(cand) > 1 and all(vote(g) < 0 for g in cand if g is not fr[0]):
+                        # ... unless the main team itself is what went round the back: five or more of its players are there, two more than the part on the front lane
+                        # (R-487; his marks on HC v Team 13:20 to 14:20, "this is mainteam pushing backdoor": six of HC stood together at Team's back door, and the
+                        # two or three at the stand, the runner among them, were read as its main team). A split of four with a fifth player near it has not been
+                        # the main team and stays a split (hdm v hook 7:12 to 10:30)
+                        was = out.get(u - SPLIT_STEP, frozenset())
+                        rear = [a for a in live if a in was and a not in fr[0] and self.lane(a, u) == "back" and self._deep(a, u)]      # on the enemy's ground: a monk trailing at his own back footies is not there (xxx v Men 2:36)
+                        prev = frozenset(rear) if len(rear) >= MAIN_BIG and len(rear) >= len(fr[0]) + 2 else frozenset(fr[0]); why = "R-487: five or more of it round the back" if len(rear) >= MAIN_BIG and len(rear) >= len(fr[0]) + 2 else "the front lane: one part on it, the others round the back"
+                        # ... and unless a larger part of the team is at home: R-335's stand side decides an even divide only, and the main team is usually the larger
+                        # group (R-487). A team standing in its own pit has not gone round the back (R-513; his words on Men v hold 18:20, where four and then five of
+                        # hold stood in their pit against Men's main team at their doors and two, then three, went out by the front: "Hold very clearly has a 5 man
+                        # mainteam defending it's base", the engine having read the two at Men's front door as hold's main team)
+                        hm = [g for g in cand if g is not fr[0] and len(g) > len(fr[0]) and all(self.at_home(a, u, tm) for a in g)]
+                        if hm: prev = frozenset(max(hm, key=len)); why = "R-513: a larger part at home"
+                    big = [g for g in cand if len(g) >= MAIN_BIG and all(len(g) >= len(h) + 2 for h in gs if h is not g) and vote(g) >= 0]
+                    if big: prev = frozenset(big[0]); why = "R-421: the part of five or more, two bigger than any other"          # an uneven divide: the part of five or more, two bigger than any other and not round the back, is the main team (R-421: NwAy v SKT 14:50, SKT's five pushing NwAy's front door; his marks on Men v Apes 3:10 to 7:00; R-335 and R-355 keep the even 4 v 4). "Not round the back" was taken out on 2026-11-15 and put back: without it hdm's four-player split of hdm v hook 7:12 to 10:30, with a fifth player near it, was read as hdm's main team
+                    # Where the parts stand against their own base (Denning, 2026-11-17: a guide to the reading, not a ruling, and not to be applied strictly). "Splits are
+                    # almost never going to be in their own base. Mainteams can end up basically anywhere on the map. A small group of players in their own base when
+                    # their mainteam is elsewhere is most likely going to be a defense. A split will basically never be in their own base except when they are leaving
+                    # or returning." So a part at home is the main team or a defence, never the split. Read as: where more of the team stand at home than in any part
+                    # away from home, and the engine's main team is a part away, the part at home is the main team (R-513, read until now only against a part on the front
+                    # lane; R-487); and where the engine's main team is a part at home and a part away is bigger than all the players at home together, that part is the
+                    # main team and those at home are defending. Either must have stood for JOIN_S (a player a step outside his base, or a step apart from his group, for
+                    # a few seconds turns nothing over: RJT v RACK 6:16, the push team and the defence team of R-487). Not strict: an even divide is left to the flags and
+                    # the stand side (R-335), and a base that is held in to R-506 below (five who leave a held base are a split to deal with at once)
+                    if HOME_GUIDE:
+                        mine = [a for a in prev if a in live]
+                        at_h = [a for a in live if self.at_home(a, u, tm)]
+                        aw = max((g for g in cand if not any(a in at_h for a in g)), key=len, default=[])
+                        hm_ = max((g for g in gs if all(a in at_h for a in g)), key=len, default=[])
+                        g1 = bool(mine) and bool(hm_) and not any(a in at_h for a in mine) and len(at_h) > len(aw) and len(at_h) >= 3
+                        g2 = bool(mine) and bool(aw) and all(a in at_h for a in mine) and len(aw) > len(at_h) and len(self.in_base_of(tm, u)) < MAIN_BIG and not held
+                        # ... and, with `common.MAIN_BUILD` (round 7, the name's step N2; Fable Analysis 36's read 4; R-1112, R-1113, R-506): the part away is not round
+                        # the back, as R-421's `big` asks of its part. Five who go round the back while three stay home are a split (Apes v cope 6:28 to 9:54; hdm v
+                        # Men 26:10, the Mesmer joining a split of four); the hold kept this clause's one-reading answer as a name that stays
+                        if common.MAIN_BUILD: g2 = g2 and vote(aw) >= 0
+                        guide = (guide[0] + 1 if g1 else 0, guide[1] + 1 if g2 else 0)
+                        if guide[0] * SPLIT_STEP >= JOIN_S: prev, guide = frozenset(hm_), (0, 0); why = "his guide of the base: the part at home"
+                        elif guide[1] * SPLIT_STEP >= JOIN_S: prev, guide = frozenset(aw), (0, 0); why = "his guide of the base: the larger part away"
+                else: guide = (0, 0)
+                # R-506 (asked whether or not the engine reads the team as divided: five of seven leaving are most of the team, 옷옷옷옷 v RACK 8:11): players who go out round the back while three or more of their team stay at home are a split, whatever their number, and the part at home is the main team (옷옷옷옷 v RACK 4:30, 8:11, 9:52: five of RACK out of the back door, three in the pit: "clear split of 5")
+                # (the base is held in: the enemy's main team, five or more of them, stands in it; three of theirs there are a split of theirs that is being defended. Which way they left is not asked: on Isle of Solitude they go out by the teleporter)
+                homes = [g for g in gs if len(g) >= 2 and all(self.at_home(a, u, tm) for a in g)]
+                rest_ = [g for g in gs if len(g) >= 2 and g not in homes]
+                if ORDER: pass                                # R-1132: no rule of a base held in
+                elif len(homes) == 1 and rest_ and len(self.in_base_of(tm, u)) >= MAIN_BIG and all(not any(self.at_home(a, u, tm) for a in g) for g in rest_): prev = held = frozenset(homes[0]); why = "R-506: a held base, the part at home"
+                elif held:                                # ... and they stay a split when the enemy leaves the base to go after them: until they are home again, or the part at home is gone
+                    hg = max((g for g in gs if held & set(g)), key=lambda g: len(held & set(g)), default=None)
+                    away = [a for a in live if a not in held and not self.at_home(a, u, tm)]
+                    if hg is not None and len(away) >= 2 and sum(self.at_home(a, u, tm) for a in hg) >= 2: prev = frozenset(hg); why = "R-506: still held, the part at home"
+                    else: held = frozenset()
+                out[u] = prev; WHY[u] = why
+            answer = out                                      # each reading's answer, before the hold tells it
+            if HOLD:
+                # The hold of the name (the main-team rebuild, step 4; Fable Analysis 30's reads 1 to 3; R-579, R-1111; `common.MAIN_BUILD`). The answers above are
+                # untouched; only what is told changes. An answer is a move when it shares fewer than half of the larger of the two sets with the name as told
+                # (count 0d's test). An answer that is no move is told as it is. A move is the new name, and it holds when answers that are no move from it run from
+                # that reading to JOIN_S on or more, a run of moves from it shorter than JOIN_S not counted (as `held` in `_followed`): the name then moves at that
+                # reading. It also moves when every answer for JOIN_S is a move from the told name, though no one new name holds (A to B to C). Otherwise the told
+                # name stays, as its living players. An answer of nobody (R-392) is told as it is and is neutral in a wait. Every lasting move keeps its line.
+                told, ref, moves, times, need = {}, None, [], sorted(out), JOIN_S // SPLIT_STEP
+                def is_move(ans, r):
+                    if not ans: return None
+                    return 2 * len(ans & r) < max(len(ans), len(r))
+                for i, u in enumerate(times):
+                    ans = out[u]
+                    if not ans: told[u] = ans; continue
+                    if ref is None or not is_move(ans, ref): told[u] = ref = ans; continue
+                    last, holds = u, None
+                    for v in times[i + 1:]:
+                        mv = is_move(out[v], ans)
+                        if mv is None: continue
+                        if not mv: last = v
+                        elif v - last >= JOIN_S: holds = False; break
+                        if last - u >= JOIN_S: holds = True; break
+                    if holds is None: holds = True            # the match ends inside the wait, as `held` has it
+                    if holds: moves.append((u, WHY.get(u), "the new name holds JOIN_S")); told[u] = ref = ans; continue
+                    if all(is_move(out[v], ref) is not False for v in times[i:i + need + 1]): moves.append((u, WHY.get(u), "a move for JOIN_S, no one name")); told[u] = ref = ans
+                    else: told[u] = frozenset(a for a in ref if self.AL[a][u])
+                self.__dict__.setdefault("_lbl_moves", {})[tm] = moves
+                out = told
+            pass
+            self._lbl[tm] = (out, answer, WHY)
+        return self._lbl[tm]
+
+    def name_labels(self):
+        """The stored fact of the label (`name_label`): for each team, stretches of the readings with one name and one test, [{"team", "t0", "t1", "who", "test"}].
+        "who" is the name as told (its living players' roles); "test" is the line of his order that named it, or "the hold: the name as told is kept" where the
+        hold kept a name the reading's answer had left. Read by nothing (R-496)."""
+        m, rows = self.m, []
+        for tm in self.st.teams:
+            told, answer, WHY = self.name_label(tm)
+            cur = None
+            for u in sorted(told):
+                who = sorted(m.roles[a] for a in told[u] if self.AL[a][u])
+                test = WHY.get(u, "") if told[u] == answer.get(u) else "the hold: the name as told is kept"
+                if cur is not None and cur["who"] == who and cur["test"] == test and cur["t1"] == u - SPLIT_STEP: cur["t1"] = u; continue
+                cur = {"team": m.tag[tm], "t0": u, "t1": u, "who": who, "test": test}; rows.append(cur)
+        return rows
 
     def _names_main(self, tm):
         """The main team of the names (round 6, item 2; Fable Analysis 28's fourth read): for the stored names only, never for a play. At each
@@ -2250,14 +2489,22 @@ class Moments:
         """Backline monks among these players (a smiter is not one)."""
         return sum(1 for a in ids if backline_monk(self.m, a))
 
-    def _flagger(self, b, tm, t):
+    def _flagger(self, b, tm, t, pushed=False):
         """Is this player his team's flagger at second t: "carrying" its flag, or "going back" for it or "at the spawn"
-        within PUSHFLAG_AHEAD_S of picking it up. None otherwise."""
+        within PUSHFLAG_AHEAD_S of picking it up. None otherwise. `pushed`: asked by the push on a flagger (R-577), where he is
+        going back only for a flag that lies at his own flag spawn."""
         if not self.AL[b][t] or not self.P[b][t]: return None
         if self.carrying(b, t): return "carrying"
         if any(t < p <= t + PUSHFLAG_AHEAD_S for p in self.pick.get(b, ())):
             if self.spawn.get(tm) and d(self.P[b][t], self.spawn[tm]) < 2 * SPAWN_R: return "at the spawn"
-            if self.on_leg(b, t, ("run",)): return "going back"
+            # going back: on his way home for the flag (R-577), for the push on a flagger (`pushed`): the flag he picks up next lies at his own flag spawn. A runner
+            # who has just capped and next takes up a flag lying elsewhere (put down, or handed on to him) is not on his way home, and he is no flagger being pushed
+            # as he leaves the stand (HC v Team 5:24 to 5:48; Crew v hook 8:46, hook's Dervish two seconds after his cap, next takes a flag up off the ground at 9:30)
+            if self.on_leg(b, t, ("run",)):
+                if not pushed: return "going back"                 # (the flag lead and the counts of players away for the flag read the leg alone)
+                nxt = min(p for p in self.pick[b] if t < p <= t + PUSHFLAG_AHEAD_S)
+                u = min(max(int(nxt), 0), self.T)
+                if nxt < 2 or (self.spawn.get(tm) and self.P[b][u] and d(self.P[b][u], self.spawn[tm]) < SPAWN_R): return "going back"
         return None
 
     def flag_pushes(self):
@@ -2294,7 +2541,7 @@ class Moments:
             for b in st.players[foe]:
                 runs, cur, stood = [], None, 0
                 for t in range(0, T + 1, S):
-                    state = self._flagger(b, foe, t)
+                    state = self._flagger(b, foe, t, pushed=True)
                     on, onto = [], []
                     stood = stood + S if state == "carrying" and self.place_at(b, t)[0] == "stand" else 0
                     if stood >= HOLD_S: state = None                     # arrived: it has stood in hand at the stand for HOLD_S, a held flag in the fight there (R-377, R-486, R-573)
@@ -2329,7 +2576,7 @@ class Moments:
                     # R-418: he reaches his team with them still on him (the stretch ends only because he is no longer on his own): a hit or
                     # skill that lands as he arrives counts, and the push needs only PUSHFLAG_SHORT_S on his own
                     v = min(t1 + S, T)
-                    reached = self.AL[b][v] and bool(self._flagger(b, foe, v)) and any(self.AL[a][v] and d(self.P[a][v], self.P[b][v]) < PUSHFLAG_R for a in r["secs"])
+                    reached = self.AL[b][v] and bool(self._flagger(b, foe, v, pushed=True)) and any(self.AL[a][v] and d(self.P[a][v], self.P[b][v]) < PUSHFLAG_R for a in r["secs"])
                     acted, other = collections.Counter(), collections.Counter()
                     for u in range(t0 - 1, min(t1 + (PUSHFLAG_LATE_S if reached else 2), T) + 1):
                         for x, y in self.acts.get(u, ()):
@@ -4387,6 +4634,7 @@ def match_records(rid):
     import facts3                                            # the third round's facts (Fable Analysis 20, R-1056): `facts3` on each attempt, pressure record, backline monk's death and numbers play covering a fall to four; the match's own beside (ENGINE_NOTES 48)
     EXTRA[rid]["facts3"] = facts3.add(M, EX_, ATT_, DTH_, P, PRS_)
     EXTRA[rid].update(round4(M, rid, P, EX_, ATT_, PRS_))  # engine round 4 (R-1067, R-1070): the state as he reads it, its moments and job stretches; no play reads them
+    import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
     return recs
 
 
@@ -4523,6 +4771,8 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
     if common.FIGHT_BUILD:                                    # round 6, item 2: which groups are which (main team, split, its answer, in reach, base trade); stored with the fights switch only; no play reads it
         out["group_names"] = M.group_names()
         out["fights_now"] = M.fights_now()                    # the main-team rebuild, step 2 (R-1110): the fights of each second by his rule, a stored fact; no play reads it
+        out["fight_monks"] = M.fight_monks()                  # round 8, step 1 (R-1127, R-698): the backline monks each side has in every part of a divided team, each second; a stored fact, no play reads it
+        out["name_label"] = M.name_labels()                  # round 8, the label (R-1129 to R-1133): his order of the main team's name, stretches of one name and one test per team; a stored fact, nothing reads it (R-496)
     if common.MAIN_BUILD:                                     # the main-team rebuild, step 4: every lasting move of the main team's name with the line that made it (the hold of the name); a stored fact, no play reads it
         for tm_ in M.st.teams: M.main_team(tm_, 0)
         out["main_team_moves"] = [{"team": m.tag[tm_], "t": u, "line": w, "how": h, "to": sorted(m.roles[a] for a in M.main_team(tm_, u))} for tm_ in M.st.teams for u, w, h in M._mt_moves[tm_]]

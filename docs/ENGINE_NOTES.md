@@ -58,6 +58,8 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 50. The kill to make as a measured rate: the record (round 5, item 11; R-1084, R-1086, R-1088, R-1089; `killrate.py`)
 - 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`; five known gaps)
 - 52. The space of a split, in walked seconds (round 6, item 2b; `facts3.split_space`, stored with the fights switch off and on)
+- 53. The monks on every fight of a divided team (round 8, step 1; R-1127; `Moments.fight_monks`, a stored fact), and the label: his order of the name (R-1129 to R-1133; `Moments.name_label`, a stored fact)
+- 55. Who defends a split (round 8, steps 5 and 5b; R-512, R-519, R-1110; `jobs.defence`): stored as a label, read by nothing
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -834,6 +836,12 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     stays on their ground and hits their NPCs or their base, it is a split from that second". Named test: NwAy v hook 3:04 (history row s1-20), no split
     of NwAy's from 3:04 to 3:54, a split from 4:00. It also moves hold v Dz 1:28 to 3:48 (Dz's Dervish answering hold's lone Ritualist in the field: a
     split only from 3:58, when the Ritualist is dead and he goes on to hold's footmen); kept for his marking.
+    **Taken out in round 8** (branch `r8-push-place`; Fable Analysis 40's read 1, section 3): on card 1 he chose hold v Dz 1:28 as Dz's split of one
+    with hold's Ritualist defending (p5-1, met with it out). The older chase line above stays. Against the run before, the 82 games move exactly
+    as r8-traces' `b3_moved.md` (7 plays back, 4 gone, 10 changed; hold v Dz and NwAy v hook only); 322 Classic pass; s1-20 (history, marked
+    wrong) no longer holds. Read against positions, NwAy v hook 3:04 to 3:44 is hook's three walking home from NwAy's back door with NwAy's four
+    behind them, at their own back footies only from 3:44 to 3:52: NwAy's split of four from 3:04 is a chase for its first forty seconds, so that
+    row goes back to a Fable read.
   - *The push on a flagger (`_split_on_carrier`; R-430, R-439).* A push is a split's part-run only if, besides today's test (a record of that team open
     at that second lists the pushers), one of the pushers is on that record at that second (`_on_rec`). Brings back the six pushes 5a' hid (OG v cope
     2:44, 3:34, 4:30, 8:48, 10:00; NwAy v Men d6ef0b00 21:10) and tells ten that were hidden before any of this, each a lone player at the flag stand
@@ -980,6 +988,29 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   from when its player goes out past his doors (`out_at`). The first is R-528; the other two are from his marks.
   A split record whose players all came for a flagger already on his run and left when the flag had gone is the push
   on the flagger and no split (R-530): one test, `jobs._push_not_split`, asked by `push_plays` and by `split_plays`.
+  Round 8, list A 1 and 2 (branch `r8-push-place`): the flag a push is on is the one in the flagger's hands when he
+  carries, else the one he goes for (picked up at or after the push begins); a flagger who had just capped and turned
+  back was matched to the flag he had capped, and the play ended before it began (Team v BcS 1:28, RACK v chic 9:36).
+  Round 9, step H (branch `r9-jobs-mend`): for the push on a flagger, a player is "going back" only for a flag that lies at
+  his own flag spawn (`Moments._flagger(..., pushed=True)`, R-577: on his way home for the flag); a runner who has just capped
+  and next takes up a flag lying elsewhere is no flagger (Crew v hook 8:46). The flag lead and the away counts read the leg as
+  before. Each push play holds its own push records (`pushes`: flagger, from, to), and `execution._push_spans` reads those,
+  never a time window (HC v Men 20:06: one play on the 20:37 flag holds the Mes/A's push and the Stand Mes's).
+  `jobs.plays` now stops the match on any play that ends before it starts (R-460). `_push_not_split` asks that the
+  push is on him when he crosses (or begins within SPLIT_GAP_S after), whenever it began: the old window wanted it begun
+  at most JOIN_S before the crossing, and card 20's Hammer (on him from 1:28, crossing 1:46) was told as a split of one.
+  Development set: 14 plays moved, all named in the hand-in; 322 Classic pass; p5-20's two checks pass.
+  Round 9, steps H2 and I (branch `r9-jobs-mend-h2`; Fable Analysis 52's read 1, section 2): in `jobs.flag_plays` the `new`
+  branch takes no run of ours that ended (capped or lost) before theirs is told (`g["e"] > w0`, the strict test); the
+  `earlier` branch keeps its `g["e"] > w0 + 5`. The nine opening flag plays that ended before they began (Dz v Men 1:30,
+  Team v Crew 4:16, mddl v EDGE 0:41, Free v Book 0:22, Book v mddl 0:24, One v DUM 0:46, One v Chew 0:21, Team v BcS
+  0:33, げえええ v OG 0:42) now tell our first flag in the opening row only, then a stay or our next run from their run's moment.
+  Known gaps, for the flag decisions' design (round 9): the nine are counted from their run, not from our cap (R-546), so
+  the wait is undercounted by 1 to 16 s; a flag made ready and capped within 5 s after their run is told still reads as a
+  run in answer (NwAy v Men 4:27, the same shape as Dz v Men 1:25 one second the other side of the line); a runner who
+  waits to be handed the flag is no flagger until he has it (xxx v ohno 14:28, put to him); "at his own flag spawn" is
+  read as within 800 of it (push v True 14:30: his next flag lay in his pit, 900 off); a push play can be of no length
+  (TFS v 옷옷옷옷 9:10 to 9:10).
 
 ### 17. A part-run
 - A part-run is not a flag run (R-535, R-536): a player back at home for a split who carries his flag some of the
@@ -2306,6 +2337,23 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   - `docs/engine_notes/44-marks-actioned.md`: His marks actioned: Men v Crew, RACK v hdm and Men v NwAy, R-839 to R-842, balling, Shadow Shroud, the sum, his two reading changes (R-811 to R-862).
   - `docs/engine_notes/44-round-2.md`: Round 2 on `round2-reading`: running the engine on his computer, the checks of the data, the lists file, saving a flag run, the obelisk's check (R-908 to R-937).
   - `docs/engine_notes/44-readability-tests-and-usual-rank.md`: The words of the readability tests of 2026-11-29, the Execution view's rows, and the usual rank with the digest, round 1 (R-860 to R-906).
+- Round 8, items A4 and A5 (fa39-read-2 section 3; branch `r8-death-facts`). Each death of `deaths` now also carries `npc_20`: what the enemy landed on him over the
+  death's own 20 s (R-985, `DEATH_Y_S`), by their players and by their NPCs (`Forensics.taken`, degen apart as in the ledger), beside the ledger's window, which runs from
+  the start of the damage (a median of 3.7 s); and `reach_at_hit`: each monk in reach who was out of range at the first big hit, his distance then and the
+  seconds after it at which he was first in range (a monk in reach never found in range stops the run, R-460). The death's lines say both: "NPC damage: ...
+  in the 20 s before his death ...; N of it in the sum" and "In range: X was D away at the first big hit, in range S s after it". The ledger, the sum,
+  the faults and "heal ready and not cast" are unchanged. Development set: 1,458 deaths carry both keys and nothing else in a death moved; 47 deaths' NPC
+  share crosses a tenth over the 20 s (16 fall below); 129 had a monk in reach out of range at the hit (71 every one), back in a median 1.6 s. HC v Men
+  4:12 (Prot 1,380, +2.0 s), 7:50 (7 Monk 2,160, +3.1 s), 9:56 (211 of 472 from NPCs over 20 s, 10 in the sum).
+- Round 8, Job 4 (fa40-read-1 section 5; R-1122: measured and stated, no fault). A death with no backline monk in range (`in_reach` empty)
+  carries `no_monk` (`no_monk_facts`), said by `no_monk_lines` in his order with no fault word: "Where he was:" (in the main team or the
+  away reason of `situation.away_at` at the first big hit's second, with his group's numbers and place from `situation.groups_at`);
+  "Nearest monk:" (the death's `nearest`, his distance at the first big hit and what he was doing from 10 s before it to the death:
+  measurement B item 9's reading, a walk under 300 with no cast "standing still"); "Monk in range before:" (that monk within 1,250
+  at any tenth of the 10 s before, and who moved out, each one's step along the line between them: under 100 neither, two thirds or
+  more one of them, else both; the trace's reading in r8-traces section 4, the count R-1122 cites). Stored only: `alive` (each team's
+  living players) and `flags` (each team's carrier, the stand's holder). Development set: 581 deaths (86 with no monk alive); 406
+  never in range in the 10 s, 89 in range (monk 57, victim 21, both 8, neither 3); all 495 the trace read agree on both readings.
 
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. How they worked is in `docs/engine_notes/archive.md`.
@@ -2653,6 +2701,13 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   amendment 4 counted with C32's patch (only `Forensics.danger`'s line).
 - For the fit's list (R-1055): amendment 3's `knocked_down_now` in the deaths model (3,569 unlisted 'k' reads), amendment 4's share
   line (it moves death rows he marked), and 47's end-death cut.
+- Round 8, item A6 (fa39-read-2 section 3; card 17; branch `r8-death-facts`): `second_fight(M, plays, attempts, pressure)` sets `facts3["second_fight"]` on every
+  numbers play of the second fight (`fight` "second"): over the play's seconds, with the players the engine counts in that stretch at each reading, each pair
+  [this play's team, the other]: damage, skills and attacks started on a counted player of the other side, players, damage dealers (not a backline monk,
+  R-698), the smaller side by the play's own numbers and whether it has a damage dealer, kill attempts (spike, pressure) on a counted player and deaths.
+  No play reads it and none moved (R-496); a stretch not found stops the run (R-460). Development set: 29 plays, `facts3` alone changed (`compare.py`);
+  9 with no damage dealer on the smaller side, 13 with a kill attempt, 2 with a death. Its figures equal r8-measure-B item 3's at HC v Men 17:26.
+
 ### 49. Round 4 joined: the state each second, its stretches, the moments found from it, and R-1064 in the kill ratios (R-1070 to R-1085; branch `engine-round-4`)
 - What is joined (branch `engine-round-4`, from c8fb1857). Each piece was joined from its own branch and checked before the next:
 
@@ -3016,6 +3071,25 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   reads comes from the stored state, so "in hand at the stand" there is now within capture reach (ENGINE_NOTES 49): `held_at_stand`
   on a flag run and the "flag in a fight" branches move with it. `bodies["flags"]` is the per-second block of item 4. No play reads any
   of it (R-496).
+- Round 9, step L (Fable Analysis 47's read 1, section 4; branch `r9-decisions` a12b2701). Five mends, the plays the same:
+  1. "after our cap" runs from the cap to the team's next set-off (else its next cap, else the match's end): R-1099, the
+     wait runs until the next run. The lead passing zero, its own deaths and boosts are stored in `inside` and end
+     nothing. This closes known gap 1.
+  2. The pickup is stored beside the set-off: `set_off_to_pickup_s` and `pickup_from_our_cap_s` on a flag run, `pickup`
+     on a double run, `run_pickup` and `wait_to_pickup_s` on "after our cap". R-546's clock is not moved.
+  3. A flag in a fight put down and taken up by a team mate as the same run (`Moments.handed_on`) is "handed off",
+     however short the lie.
+  4. A run ends when the runner is back with his main team, or on a split or defending (the stored state), for R-350's
+     12 s, or dead (a death up to a second before the carry's recorded end counts). A carry with no end in the flag's
+     record ends at the carrier's death in the life, else at the life's end.
+  5. A split's `stretches`: who was on it when, from the groups, with `parts_players` by group; `players` stays everyone
+     ever on it.
+
+  Development set: 0 errors; 7,040 plays the same; 317 and 5 on main's key, line for line. Counts before and after:
+  waits closed before the set-off 273 → 0; drops 405 → 247 (158 hand-ons); runs open to the end 40 → 17 (16 of them
+  right); 434 of 469 splits have fewer on them at some second than `players`. HC v Men against his 33 calls: 12, 12, 9 →
+  20, 7, 6. Left as built (Fable Analysis 52, section 3): a runner who caps and then stands alone at the stand to the
+  match's end is still on his run (hold's Air Ele, 0ab1d6cd 23:05 to 23:41; one run in 1,273).
 
 ### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
 - What it is. A stored fact only: the key `facts3.split_space` of the match's record, through `facts3.add`; the one key this work adds. No play, job, call or result reads it
@@ -3101,3 +3175,122 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   `_followed` (mend D), neither behind the fights switch (it chooses only `_groups_by_acts` or `_groups_by_chain`). So its docstring's "the same with the switch on
   or off" holds for which fight is read, not for the reading of it. A stored fact no play reads (R-496); the co-ordinator counted the check
   as met (11 December). With both switches on, as main runs, `split_space` is new beside every play and the plays are unchanged.
+
+### 53. The monks on every fight of a divided team (round 8, step 1; R-1127, R-698; `Moments.fight_monks`, branch `r8-monks`)
+- What it is. A stored fact only: the key `fight_monks` of the match's record, beside `fights_now`, stored with the fights switch. No play, job,
+  call or result reads it (R-496). Spec: Fable Analysis 42's read 1, sections 2 and 4 (step 1): for each fight of a divided team, each second,
+  which backline monks each side has in it, none where none. It is his guide of R-1127 (the 7 Monk with the main team or flag pushes, the 8 Monk
+  with splits and defences, the Prot following damage) laid on the fights as a fact, for the name's later tests and for the report's "with the 8
+  Monk"; it tells no fight and names no part.
+- Which seconds. Every second of the match. A team is divided at a second when it has five or more alive and its largest part holds fewer than
+  all but two of them (Fable Analysis 42's count; the line of "together" in `main_team`). The parts are `fights(t)`, the groups the plays read
+  (with the fights switch, `_groups_by_acts`: the followed fights, then each team's rest near one another).
+- Which rows. Every part of a divided team at that second, with whoever of the other team is in it (a part with nobody of the other team is a row
+  too: its other side is empty). One row a stretch of seconds in which the part holds the same players and the same monks: {"t0", "t1",
+  "divided": [the teams divided then], "who": {team: [roles]}, "monks": {team: [backline monks]}}.
+- Who is a monk. A backline monk by his bar (`common.backline_monk`, R-698; a smite monk is not one), named by his party slot: 6 the Prot, the
+  7 Monk, the 8 Monk; a backline monk in another slot by his role name. Dead players are in no part, so a dead monk is in none.
+- Tested against. NwAy v hook 3:04 to 3:54 (s1-20): NwAy's four at hook's back door carry the 8 Monk and the Prot, hook's three there none; at
+  3:49 the main fight carries NwAy's 7 Monk and hook's 7 Monk, 8 Monk and Prot. The development set: below.
+- The development set (82 games, py 3.14, 0 errors; Sp8-ob-3, 12 December). `review.py score` with main's key (fbb3d4ed): 322 Classic pass, 0 fail.
+  `compare.py` against `r8-join` 94969d5e: 7,040 plays the same, none changed, gone or new. Every other key of the records is the same: `fight_monks` is
+  the one new key. 11,591 rows in 78 games (four games have no second with a team divided by this line). Of 190,776 seconds of a divided team's
+  parts, 58,330 (31%) have no backline monk of that team in them. The 8 Monk is in a part for 64,078 of those seconds, the 7 Monk for 63,397, the
+  Prot for 61,159, and a backline monk in slot 4 for 787.
+- The label: his order of the name, stored beside the plays (round 8, the label step; R-1129 to R-1133; Fable Analysis 42's read 4, section 1;
+  `Moments.name_label` and `name_labels`, the record's key `name_label`; branch `r8-label`). The code is `main_team` as `r8-cut` 044d6e02 has it with
+  his order on (`common.NAME_BUILD` "Y2" there), copied beside `main_team` with the order always on and its own store; `main_team` is untouched and
+  the plays still read round 7's name. His order at each reading: together (all but two of the team, the dead counted as apart); round the back
+  (R-1123, R-1130: a part most of which stands on the other team's ground by the back lane is the split, unless the whole team came round the back
+  together); the part with the 7 Monk, the Prot's where there is no 7 Monk or he is dead (R-1131, a part of two or more); the flags; size last
+  (R-1133); no rule of a base held in (R-1132); when every part of two or more is round the back, the players who are not hold the name. R-392 and
+  the hold of the told name as in `main_team`. Stored: for each team, stretches with one told name and one test, {"team", "t0", "t1", "who" (the
+  living players' roles), "test"}, the test "the hold: the name as told is kept" where the hold kept a name the reading's answer had left. Read by
+  nothing (R-496). Coverage-grid row: "The main fight while a split is out".
+- The label on the development set (82 games, py 3.14, 0 errors; Sp8-ob-3, 12 December). `review.py score` with main's key (d2015568): 322 Classic
+  pass, 0 fail. `compare.py` against `r8-monks` 4aa25dca: 7,040 plays the same, none changed, gone or new; `name_label` is the one new key of the
+  records. 13,226 rows in 82 games. The 7 Monk check on the label (r8-cut's: of the divided seconds with the 7 Monk alive, he is in the name for
+  63,294 of 67,604, 93%; stretches of 12 s or more outside it) gives 93 stretches in 36 games, 3,138 s, as `r8-cut`'s run 2 gave. Of 71,236
+  divided team-seconds the label and round 7's name differ in 10,574 (14%), in 656 stretches, 256 of them 12 s or more; the longest are the part
+  with the 7 Monk against a larger part round 7 named (hdm v Men, Men 12:38 to 18:04; NwAy v SKT, SKT 14:50 to 18:20 and 9:02 to 11:36).
+
+### 55. Who defends a split (round 8, steps 5 and 5b; Fable Analysis 42's read 5, section 2, and read 7, section 1; R-512, R-519, R-1110; `jobs.defence`, branch `r8-defend`): stored as a label, read by nothing
+
+**Step 5b (12 December): the defence stored as a label. This is the state of the branch; step 5, below it, is kept as what was tried.**
+
+- **Report part / grid row:** "Splits and their answer". No play reads the label (R-496): it becomes the play's defence when the cut is built,
+  because a split's phases are cut by its defenders (step 5 moved 2,453 plays for that reason).
+- **Built (`jobs.py` only):** `split_plays` is r8-label's text again: `defends`, every phase, `t1`, job, answer, call and head as there. After a
+  split's record is built, `defence(M, team, Ss, times, ids, others)` is called once, fed the record's players by the 2 s reading over the
+  record's whole life, and two keys are put on the record (`split` on every play of it): `defence_label`, a list of `{who, stretches: [[from,
+  to, kind]]}` for each player with a stay; and `came` (`ready: false`).
+- **The kinds of a reading:** `engaged` (within `CAST_R` of a living split player, outside the one-fight exclusion); `hit` (inside the
+  exclusion, among three or more of the attackers' other players or given to the main fight by the R-519 sorting, his own hit or cast,
+  `Moments.acts`, lands on a split player in the reading's two seconds; and, as before, the player from his main fight who hit a split player
+  in the seconds before it died there, `_split_killers`); `healed` (a heal or prot on a team mate engaged or hitting then or in the last 6 s);
+  `with` (within `CAST_R` of a team mate engaged or hitting at that reading and of none of the attackers' other players, himself outside the
+  exclusion: the defenders' group); `stay` (a bridged reading inside his stay); and before the stay, with no gap, `set out` and `stood at
+  home` (as in step 5). **A stay begins with an `engaged` or `hit` reading** (2427ac66, Fable Analysis 43's read 1, section 3; his cards 8 and
+  10: "exactly those within casting range"): `healed` and `with` carry a stay on and start none. Readings `FIGHT_HOLD_S` apart are one run; it
+  is a stay if it lasts `JOIN_S` from its first `engaged` or `hit` reading, or at once if he or a split player dies in it, or the game ends in
+  it. (Before 2427ac66 the stay was `Moments.visits` over all four kinds.)
+- **`came`, not ready:** the runs of `TURN_S` or more of a player with no stay who stood at home (R-512's reading), or set out having left a
+  fight with the attackers' other players (linked with one of them, `Moments.linked`, in the `JOIN_S` before the run). 1,312 entries on 307 of
+  416 records (2,034 in step 5): 1,212 set out, 100 stood; 1,030 turned back, 257 the split left first, 25 the split died first.
+- **Test, the development set** (82 games, 0 errors, the self-check 0; against the previous builder's r8-label run): 7,040 plays, **0 changed,
+  0 gone, 0 new** with `--skip defence_label,came`; without the skip the only keys that differ are `split.defence_label` and `split.came`, on
+  the 3,158 plays that carry a split record. **Classic 317 pass, 5 fail** with main's key at 5affb913, the same five as r8-label
+  (f1-45cf-11, f1-572c-23, f1-d492-64, f1-3d0f-13, f1-15a2-24: his set-5 words, which only the cut can pass).
+- **After the mend (2427ac66): 12 of 15 met** (1, 2, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15), **3 not** (3, 9, 10); plays as `r8-label` (0
+  changed, gone or new but the two keys), Classic 317 pass, 5 fail with main's key 2ea4cc14. Card 3: hold's Prot is within casting range of
+  Men's split from 11:02 for 9 s, but the split's record ends 11:04, so no stay of 12 s; card 9: the 8 Monk is in range one odd second (3:57);
+  card 10: cope's 7 Monk is in range at 0:50 and 0:52 among three of HC's others (Fable Analysis 45's read 1, section 2). What follows is the
+  count before the mend.
+- **His fifteen cards read from the label over each card's window, before the mend: 11 met** (1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15), **4 not** (8, 9, 10, 11).
+  Card 8 (Dz v Team 7:50): Monk 1 is in, by the killer clause from 7:52 and by range from 7:58, but Monks 3 and 5 are counted `with` him from
+  7:52 (within casting range of him, about 2,000 to 3,500 from the Warrior), the stay granted at once by the Warrior's death. Card 9 (Men v
+  RACK 3:42): the 8 Monk has one of RACK's other players within casting range until 3:50 (the nearest at 477 to 1,053), and from 3:52 the
+  engaged Hammer B is 1,219 to 1,482 from him: no `with` reading but 3:58. Card 10 (HC v cope 0:46): Hammer A and the Mes/A are met; the 7
+  Monk stands among three of HC's others throughout and casts nothing on the Ranger; the 8 Monk is counted (`with`, `healed`, 0:50 to 1:02)
+  because the record (0:20 to 3:22) holds five of HC, so those at the stand are not "the attackers' other players" to it. Card 11 (Men v RACK
+  18:14): Hammer A and the Ranger are counted from 18:36 and 18:34, when they set out, and are first within range at 18:52, after the window.
+  Card 12 is met, but its Hammer is counted from 5:02 (set out), against his "not before 5:20". Nothing mended (R-465).
+- **Over the set:** 416 split records; 51 with nobody on the label. Readings by kind: engaged 35,453, set out 8,456, with 4,357, stood at home
+  4,326, healed 2,032, stay 2,030, hit 111.
+
+**Step 5 (12 December, bc5817d9): the defence put into the plays; the stop met, not accepted, taken out again by step 5b.**
+
+
+- **Report part / grid row:** "Splits and their answer" (who answers a split, and with how many). `came` is stored and read by nothing (R-496).
+- **Built (`jobs.py` only):** `defence(M, team, Ss, times, ids, others)`, fed the players on the split by the 2 s reading; it asks neither the name
+  nor the record. A player of the defending team is *engaged* when he is alive and within casting range (`CAST_R`, 1,250) of a living split player,
+  or lands a heal or a prot (`Moments.aid`, in that reading's two seconds) on a team mate who is so engaged then or was in the last 6 s. The
+  exclusions are as they were: never among three or more of the attackers' other players (`with_rest`), never where the R-519 sorting gave him to
+  the main fight (`fight_side`); the player who came from his main fight and hit a split player in the seconds before it died there still counts
+  (`_split_killers`, the old code moved, still asking `main_team`). A *stay* is `Moments.visits` as before (12 s, gaps of 6 s bridged, or at once at
+  his death or a split player's, or at the game's end). He is counted from his stay, and before it, reading back without a gap, from the readings
+  in which he had *set out* (no other player of the attackers within casting range, and inside 4 s over which he came `TURN_CLOSE` nearer to where
+  the split stood, R-508's reading of a turn) or *stood* at home between the split and his Lord (R-512's reading as it was). A player with no stay
+  is no defender; his runs of set-out or stood readings of `TURN_S` or more are kept in the play's new key `came` (`players`: who, from, to, how,
+  where, from_main, why: "the split died first", "the split left first", "turned back"; `collapse`: those from the main fight; `full`: every
+  living player on the defence or coming at one reading of the phase).
+- **The head** of a phase names everyone counted in it, later comers with " from m:ss"; `who` on the defenders' play is all of them. The numbers
+  and the arithmetic (monks, damage, the job) stay on the n there most.
+- **Test 1, his fifteen cards, the function fed the card's own split players over the card's window: 9 met, 6 not** (3, 8, 9, 10, 12, 14). With 18 s
+  fed either side so that a stay cut by the window's edge can be read: 8 met (12 and 14 met; 5, 6 and 11 lost to players fed as a split before
+  they were one). What the data say of the failing cards: card 8, Dz's Monk 1 is within casting range from 7:58 to 8:00 but the R-519 sorting gives
+  him to the main fight; card 9, Men's 8 Monk lands no heal in the window and is in range one odd second; card 10, cope's Hammer A and Mes/A stand
+  among three or more of HC's other players (the stand is beside the door) for part of their time in range and reach 10 s and 6 s, the 7 Monk for
+  all of it; card 12, the Hammer is in range from 5:28, the window's last second (in the plays he is counted from 5:02, setting out); card 14,
+  cope's 8 Monk is in range 8 s of the window (in the plays, from 13:26); card 3, hold's Mesmer has a stay (10:56 to 11:06) and the 7 Monk's is
+  cut by the window (in the plays only the Water Ele is told).
+- **Test 2, the development set** (82 games, 0 errors; main's key 75261d1e): **297 Classic pass, 25 fail** (r8-label, my run: 317 and 5). Of the
+  six rows: f1-45cf-11 and f1-a8ba-15 pass; f1-d492-64 (nobody defends, as marked, but the play now starts at 24:40), f1-3d0f-13 (the AoB Derv is
+  named "from 2:30" in a play that begins 1:58), f1-572c-23 (five named over 3:02 to 7:02) and f1-15a2-24 (three, and the turn's eight) fail.
+  Twenty-one rows outside the six fail, most by a play's start moved or by "n v n from" words. Split rows 64 of 87, collapse 4 of 6. The self-check
+  (R-488) counts 4 players in two fights at once (0 before). p5 6 of 13, p6 4 of 8.
+- **Test 3, `compare.py` against r8-label (my run, 7,040 plays):** 6,838 plays; 3,131 the same, 2,453 changed, 1,218 gone, 1,084 new. The keys
+  that moved are not only the defence keys and `came`: `t1`, `job`, `met`, `answer`, `call`, `size`, `track.splits`, `facts.ratio.*` and
+  numbers plays (612 changed) move with the phases, since a split's phases are cut by its defenders.
+- **The stop of read 5, section 2 applies. Nothing was mended.** `came`: 2,034 entries on 2,086 plays (1,909 set out, 125 stood; 1,561 turned
+  back, 435 the split left first, 38 the split died first; 1,477 from the main fight); `full` on 279 plays.

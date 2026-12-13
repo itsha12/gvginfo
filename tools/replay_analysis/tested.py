@@ -684,8 +684,11 @@ HEAVY = {"0 or above": 0, "-1 to -15": 1, "-16 to -30": 2, "below -30": 3}   # "
 H2 = {"id": "H2", "verdict": "holds", "words": "a spike on a player on heavier death penalty kills more often",
       "size": {"-1 to -15": {"kill share, points": 7.1}, "-16 to -30": {"kill share, points": 11.3}, "below -30": {"kill share, points": 18.6}},
       "unit": "kill share against a target at 0, the fight held", "source": "docs/opus/hypotheses-1.md H2"}
-H12 = {"id": "H12", "verdict": "holds", "words": "a player killed at -15% death penalty or worse dies again more often (heavier: too few)",
-       "size": {"-1 to -15": {"his deaths in 3 min": 0.15}}, "unit": "against 0 or boosted, his deaths so far held", "source": "docs/opus/hypotheses-2.md H12"}
+H12 = {"id": "H12", "verdict": "holds for -1 to -15 only; heavier too few",
+       "words": "a player killed at -1% to -15% death penalty dies again more often (heavier: too few, -16 to -30 +0.06 on 67 against)",
+       "size": {"-1 to -15": {"his deaths in 3 min": 0.15}}, "unit": "against 0 or boosted, his deaths so far held",
+       "source": "docs/opus/hypotheses-2.md H12 (held on his deaths so far: -1 to -15 +0.15, +0.06 to +0.23; -16 to -30 +0.06, -0.09 to +0.26, 307 v 67); "
+       "the same in C36's by-month table (+0.153) and J1's sweep (+0.151)"}
 
 
 def _band(v): return "boosted" if v > 0 else "0" if v == 0 else "-1 to -15" if v >= -15 else "-16 to -30" if v >= -30 else "below -30"
@@ -743,11 +746,14 @@ def dp_reach(M, attempts, deaths=None, C=None):
 # ---- 8. after their cap with no run of ours out (H31; grid "Flag runs", a fact beside the flag record; Fable Analysis 17's spec)
 
 SEND_S, LATER_S = 15, 45       # sends within 15 s / 15 to 45 s / over 45 s of their cap, on the leave clock (c4_h31.py)
-H31 = {"id": "H31", "verdict": "holds", "words": "after their cap with no run of ours out, send our runner within 15 s: our flag gets in before their boost far more often",
+H31 = {"id": "H31", "verdict": "facts by band, no better call stored (R-1014, R-1017): within 15 s and 15 to 45 s the same; the cost sits with nobody out by 45 s",
+       "words": "after their cap with no run of ours out, a runner out within 15 s and one out at 15 to 45 s show the same (our flag in before their boost "
+       "93 and 92%, own deaths in 90 s 0.51 and 0.56); the cost sits with teams that had nobody out by 45 s (54%, 1.03 deaths), and whether those "
+       "could run is not read, so no call is stored as better ('could have' is not 'should have', R-1014, R-1017). This measure cannot see flag lead: his line R-1057 (inside 10 s, on flag lead) is the one that names a call, stored beside it",
        "size": {"our flag in before their boost, %": {"within 15 s": 93, "15 to 45 s": 92, "over 45 s": 54},
                 "their boosts in 180 s": {"within 15 s": 0.10, "15 to 45 s": 0.09, "over 45 s": 0.44},
                 "own deaths in 90 s": {"within 15 s": 0.51, "15 to 45 s": 0.56, "over 45 s": 1.03}},
-       "unit": "by band, from their cap", "source": "docs/opus/hypotheses-4.md H31"}
+       "unit": "by band, from their cap", "source": "docs/opus/hypotheses-4.md H31 (the bands table); docs/fable/DIRECTION.md 'How the better call is found'"}
 
 
 SET_OFF_SOON, SET_OFF_LATE, SET_OFF_NONE = 10, 45, "none by 45 s"     # reading 8 on the set-off clock (Fable Analysis 25's T1 read: before their cap; within 10 s after; 10 to 45 s after; none by 45 s)
@@ -864,10 +870,7 @@ def after_cap(M, attempts=None, C=None):
         rec.update(_recut(M, C, A, c, gap, own_next, attempts))
         hyp = []
         if not rec["opening"] and not rec["under_90_left"]:
-            h = dict(H31, case=band)
-            if not rec["state"]["down"]:
-                h.update(better="within 15 s", matched=band == "within 15 s")     # no better call where A was down at c (the one condition the test did not show it)
-            hyp.append(h)
+            hyp.append(dict(H31, case=band))      # the three bands as facts, no better call (R-1014, R-1017: whether a team with nobody out by 45 s could run is not read); R-1057 below names the call
             h = dict(R1057, case=rec.get("band_10"))                                # C34b's reading of his view (R-1057): a reading, not advice
             if rec["clean"] and not rec["down_at_cap"]:
                 h.update(better="inside 10 s", matched=rec["band_10"] == "inside 10 s")

@@ -94,6 +94,11 @@ energy, degen, execution; the last section says where every ruling no other page
   base in makes it so. *Not built yet:* the name's step, round 7 (Fable Analysis 36). *As built:* with the
   enemy's main team (five or more) in the base, the part at home is the main team and those who left are a split
   from the second they leave, when they are as many as those who stay or more.
+- His order of the main team's name (R-1129 to R-1133): together (all but two of the team, the dead counted as apart);
+  a part round the back is the split, unless the whole team came round the back together (R-1130); the part with the 7
+  Monk, the Prot's where there is no 7 Monk or he is dead (R-1131); the flags; size only last (R-1133); no rule of a base
+  held in (R-1132, amending R-506). *As built:* a label stored beside the plays (`Moments.name_label`, the record's
+  `name_label`, branch `r8-label`), read by nothing; the plays still use the name of the lines above (R-1134 waits).
 - A player cannot be in two fights at once, and some are in neither: moving to position with no output (R-488).
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).
 - On a split: the players who came with it and stand with it, its back line included; brief support is not one more
@@ -107,11 +112,21 @@ energy, degen, execution; the last section says where every ruling no other page
   hitting or casting on the other (a heal does not link them). A player counts from when he first stands 1,000 from
   someone in the fight, acts in it or stands still in reach, to when he last does; a gap of 6 s does not end it. A
   split's defenders are read the same way, without the hold.
-- Defending a split is keeping it from what it came for (R-512): a player within reach of it, or one who stands in his
-  pit or between the split and his pit NPCs without fighting. A split that holds defenders without dying is doing its
-  job. *As built (`split_plays`, `defends`):* on his own ground, the split on his side of the hall, his walk to his own
-  Lord no longer than the nearest split player's, and nearer to the split than to any group of two or more of the
-  attackers' other players. Positions are read against the enemy's positions and aims, not alone (R-512).
+- Defending a split is keeping it from what it came for (R-512), and a defender is a player who engages it (his set-5
+  marks, 12 December: card 1, two who walk back and never come within casting range defend nothing). A split that holds
+  defenders without dying is doing its job. Positions are read against the enemy's positions and aims, not alone
+  (R-512). *In the plays (`split_plays`, `defends`), unchanged:* within reach (1,600), or on his own ground, the split
+  on his side of the hall, his walk to his own Lord no longer than the nearest split player's, and nearer to the split
+  than to any group of two or more of the attackers' other players. *Stored beside them on the branch `r8-defend`, read
+  by nothing until the cut is built (the split record's `defence_label`, `jobs.defence`; ENGINE_NOTES 55):* engaged is
+  within casting range of a living split player; or, inside the one-fight exclusion, his own hit or cast on a split
+  player; or landing a heal or a prot on a team mate who is engaged; or standing within casting range of an engaged
+  team mate and of none of the attackers' other players; a stay of 12 s from his first reading within casting range or
+  hit or cast on the split (a heal or standing with a defender carries a stay on and starts none), or a death in it;
+  counted from the stay and,
+  before it, from setting out for the split or from standing at home between the split and his Lord (R-512's reading,
+  now only for a player who goes on to engage). One who stood at home so, or left a fight with the attackers' other
+  players and set out, and never engaged is stored as having come (`came`, not ready).
 - A monk, when monks and damage are counted, is a backline monk only; a smiter counts as damage (R-457, R-699). A
   Ritualist is told by his bar: a spear Ritualist is one damage, a healing or protection Ritualist one monk of his
   own side and no damage, the common hybrid (Spirit Light Weapon, Bloodsong) half a damage and half a monk, so
