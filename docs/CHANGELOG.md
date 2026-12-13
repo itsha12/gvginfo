@@ -2,6 +2,11 @@
 
 Dated session log of the GvG Info analysis engine and portal, newest first. Entries were moved here from docs/HANDOFF.md and tools/replay_analysis/METHODS.md, which now hold current state only. Future sessions add at most ten lines each at the top. Decisions in these entries that are still in force are numbered in docs/RULINGS.md.
 
+## 2026-12-12 (documents: HANDOFF State to round 8's five steps)
+- HANDOFF State, Next and Cautions rewritten from fa43-read-1 section 5 and the coordinator's handover: rulings to R-1143 (next R-1144),
+  steps 1 to 4 running on r8-name3, r8-defend, r8-setups, r8-npcpower, step 5 done on main 2ea4cc14; 111 replays fetched, not trained.
+- ENGINE_NOTES 44's run line: `py -3.14` with `PYTHONUTF8=1` (it named the 3.12 pool); PLAN 12's check of earlier rulings (R-1128) already on main (9964703b).
+
 ## 2026-12-11 (round 7 merged into main: round-7 40485f9b, main 427da29f; trials 48808148065 and 48820757728)
 - round-7 = r6-rebuild 40630f47 + main (twice more: set p5 and the documents; no conflict after the first). Both switches on by default
   on main: the fights switch (`common.FIGHT_BUILD`) and the main-team switch (`common.MAIN_BUILD`); `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` reads as before.

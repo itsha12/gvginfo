@@ -2856,8 +2856,9 @@ index pointing here. Read the section for a reading before changing it, and keep
 - Checked again (7 December, after the state, bands, main and dealers): development set 0 errors; `review.py score` with main's key, 323
   Classic rows pass, the same line for line; `compare.py`, 6,935 plays the same; every stored key the same but `kill_terms`; the record
   about 0.78 MB a match as written (0.84 MB with kills ahead so far, checked the same way).
-- Runs on this machine: `moments.py all` stops after each worker's fourth match (Python 3.12's pool with `max_tasks_per_child`); the run is
-  taken up again where it stopped.
+- Runs on this machine: run them with `py -3.14` and `PYTHONUTF8=1` (the default 3.12 has no scipy, and every game fails as if the pool hung).
+  `moments.py all` stops after each worker's fourth match (the pool's `max_tasks_per_child` on Windows); the run is taken up again where it
+  stopped (`docs/engine_notes/44-round-2.md`).
 - Round 6, item 3 (branch `r6-killrate`; brief `docs/fable/round6-item1-brief.md`, section 6): two more stored fields on each side of each
   fight, read by no play, term, label or table, and no win chance anywhere. `strength_gap`: the team's strength gap before the match from its own
   side, `strength.strength_gap`'s blended gap read as `nodes.py` reads it (each gap from results before the match; read once a match, never
