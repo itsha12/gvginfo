@@ -14,17 +14,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    and trial.
 2. HC v cope 1:58 stays owed: the plays keep one defender list for 1:58 to 3:32, so the AoB Derv / Stand Mes swap at
    about 2:20 to 2:28 is lost (round 8's label has it right); the defence is the first work on splits next round.
-3. **Is a player waiting to be handed the flag a flagger being pushed?** (`docs/fable/fa52-read-1.md` section 5.)
-   xxx v ohno 14:28 to 14:38 (https://tolkano.com/match/1790011070529198): xxx's AoB Derv waits at his own front
-   footmen for the flag his Mesmer brings; ohno's AoB Derv is on him; he takes it at 14:45, caps 15:03. a) not a
-   flagger until he has the flag, so no flag push (what lands with round 8; recommended); b) a flagger from when he
-   stands waiting, as a runner at his spawn is (built with the flag decisions in round 9). Nothing waits on it.
-4. **The hypotheses, two questions (`docs/fable/fa51-read-1.md` section 5).** (Q1) When a team is "1.5 flags up",
-   what is on the field? a) the stand ours and a second flag of ours already at the stand (in hand or lying), theirs at
-   home or leaving; staying = the runner stays at the fight with the spare flag (recommended); b) our next flag about
-   halfway, theirs not out; c) two caps of ours since their last; d) his words. (Q2) The tested results as a page on
-   the site's Model tab, showing `docs/fable/RESULTS.md`? a) yes (recommended), b) the file is enough for now.
-   Batch 4 (Opus lead) started on fa51's order; item 1 starts with the count and takes his Q1 answer when given.
+3. **Answered 13 Dec** (fa52 Q1): "1. a is correct." A player waiting to be handed the flag is no flagger (R-1148).
+4. **Answered 13 Dec** (fa51 Q1, Q2): "1.5 flags up" is the stand ours, a back-up flag in hand close to the stand,
+   theirs not yet or just picked up; the figure to be measured (R-1149). The RESULTS page on the Model tab: "Yes, a
+   page would be helpful." (R-1150, Report lane).
 3. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
    the build, one Opus lead (batch 1: reruns of five held results, the mends, H49-H61's pages, first tests); the queue
    first, then a second commentary and/or a new blind set.
@@ -49,7 +42,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1147, SO THE NEXT RULING IS R-1148)
+## State (2026-12-13; rulings to R-1150, SO THE NEXT RULING IS R-1151)
 - **Round 7 is on main** (427da29f). Main's and round 8's development runs: 321 Classic rows pass, 1 fails (HC v cope
   1:58, f1-3d0f-13), which he let round 8 land with (R-1147).
 - **Round 8** is on the branch `round-8` (94209039), with `r9-jobs-mend`, `r9-jobs-mend-h2`, `r9-npc`, `r9-gate`,
