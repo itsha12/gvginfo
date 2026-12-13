@@ -14,6 +14,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    a; or R-1131's main team, b; recommended a); Q3 HC v cope 1:48 (the four at the stand with the 7 Monk, a; or the
    three at cope's front door, b; recommended a). Said to him plainly: R-1134's cut by place is not built; his
    rulings on the name reach the plays another way (read 8 section 2), his to overrule.
+   He will answer these three later (12 Dec). Tolkano links (Tolkano's clock is ours, not 11 s behind): Q1 hdm v hook
+   https://tolkano.com/match/1791318826736662, cope v Team 1792702041667874, RACK v chic 1794025541817445; Q2
+   1793648539626584; Q3 1793739866203515.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
