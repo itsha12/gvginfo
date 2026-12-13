@@ -10,11 +10,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 1. **Restart the app** (Python 3.14 is now the PC's default; sessions pick it up only after a restart). Not yet:
    the round 8 trial (run 49060653224) failed; wait until its fix is in hand (no local run then).
-2. **May round 8 go onto main while five of his marked rows on who defends a split are still read wrong?**
-   (`docs/fable/fa47-read-1.md` section 5; R-494.) The five: hold v RACK 24:54, HC v cope 1:58, Dz v Team 7:50,
-   Men v RACK 3:42, Men v hold 4:58. Round 8 makes none worse; the one build of his set-5 marks broke 21 other rows
-   and was stopped. (a) land now, the five named as owed, the defence first on splits; (b) wait until they pass.
-   Recommended a. The trial runs either way; only the landing waits.
+2. **May round 8 go onto main while two of his marked rows on who defends a split are still read wrong?**
+   (`docs/fable/fa50-read-1.md` section 4; R-494.) His 13 Dec answers settle three of the five (hold v RACK, Dz v
+   Team, Men v hold: checks rewritten in his words). Still wrong: HC v cope 1:58 (counts the AoB Derv, not the Stand
+   Mes) and Men v RACK 3:42 (drops the 8 Monk). Main reads both the same way; round 8 changes neither. (a) land now,
+   the two named as owed, the defence first on splits; (b) wait until both pass. Recommended a. He said (13 Dec):
+   wait for Fable Analysis 50 before choosing; its read is in.
 3. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
    the build, one Opus lead (batch 1: reruns of five held results, the mends, H49-H61's pages, first tests); the queue
    first, then a second commentary and/or a new blind set.
