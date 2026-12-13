@@ -8,8 +8,9 @@ The coordinator runs down this list at every start and with every batch. Each li
 1. **Hand over by size.** Read `get_usage` for every working session with each batch; past about 200k tokens a
    session finishes its current step, writes a handover section in its hand-in, and takes nothing more. Spares are
    kept ready (a few Opus, a few Fable already switched to Fable) so a handover never waits.
-2. **One Fable builder at a time** (Fable Analysis sessions do not count); other steps go to Opus unless Fable
-   Analysis flags one, with its reason written in HANDOFF.
+2. **Opus builds by default; Fable only for steps that need it** (a deep GvG call, flagged by Fable Analysis with
+   its reason written in HANDOFF). Several Fable builders may run at once when that is more efficient (his word,
+   12 December); each is for its one named step.
 3. **One Fable wake per batch**, with every hand-in of the batch together; no status notes to Fable.
 4. **Parallel where files allow:** every step that needs no earlier result starts now, one session a file; a
    session that starts a run ends its turn.
@@ -162,7 +163,8 @@ that keeps failing Fable's review goes back to a Fable builder.
   start; a check that keeps missing is changed.
 
 ## What runs at once
-- At most one Fable builder at a time (Fable Analysis sessions do not count), beside any number of Opus sessions on other files. Sentences runs
+- Fable builders, more than one at once when that is more efficient (his word, 12 December), each on a step Fable
+  Analysis flagged as needing Fable; Opus builds everything else, beside any number of sessions on other files. Sentences runs
   beside Reading only when its list holds work of its own.
 - Each lane session has its own worktree and branch (PLAN 3); documents-only commits go to main after a fetch.
 - One item, one session: the coordinator gives each item on the list to one lane (the pressure fix was built twice
