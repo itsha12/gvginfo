@@ -15,10 +15,17 @@ ohno v One a split). The swap among defenders needs no ruling (R-511). Commentar
 one player out to push their runner moves 3 stays and needs no answer. Hypothesis tests in four Opus lanes at his
 word (fable-talk-tests-to-start.md); the win model waits for their readings. Standing authority for round 9,
 landing included, until 11 p.m. Eastern 13 Dec. "Round 9 waits" for the stay stored (R9-8).
-1. **When a stay may start, as far as their flag goes** (batch-read-1.md section 3, in the notes folder): a) until
-   their runner leaves his own ground (491 stays); b) 15 s after their pickup, as counted (405); c) no limit (1,037;
-   recommended: the ten long added stays read are his shape); d) c but not when their flag is about to land. Round 9
-   waits for the stay (his word); the build runs on b and his answer changes one constant.
+The stay's start: he left it to Fable (no limit on their flag; flickers out by an end already under way or held
+under 12 s, R-350); to be filed with his "both" on why a stay is called off.
+Round 10's list (r10-list.md in the notes folder, section 2 worded for him):
+1. **Grid q1:** a new row "Giving ground: the main team falls back by choice" (rec a, yes).
+2. **Grid q3:** Men v hold 13:52 to 14:51 (https://tolkano.com/match/1793564937212998 at 14:13): what Men's or
+   hold's players did that the play would not hold; and the places check (engine: Men's three at hold's back door,
+   five in the field; his words: three in hold's base, five at the back door area).
+3. **Grid q4:** the "waits" rows: "as recommended" (Lord push choices by a proposal first, R-1030), or rows to move.
+4. **D1:** Men v NwAy 11:00 (https://tolkano.com/match/1788820552239359 at 11:00): NwAy's four on their own ground,
+   a split from 11:00 (a), the same split getting under way with its start at 11:00 (b, rec), or no split yet (c).
+5. **D2:** "falling back" in his words (Fable's reading to confirm or correct).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
