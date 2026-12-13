@@ -4,9 +4,11 @@ Build notes of round 2's Phase B, on the branch `round2-reading` (not on main un
 `docs/opus/execution-round2-draft.md`; its section 6 is the order. One part a step, in the order built.
 
 ## Running the engine on his computer (2026-12-01)
-- Python 3.12.10 for his account (winget, his yes), the Train batch's packages in `.venv` of the Reading worktree (`.github/workflows/train-requirements.txt`).
-  Set `PYTHONUTF8=1` and `PYTHONDONTWRITEBYTECODE=1`. The development set reads in two minutes on its twelve cores.
-- `moments.py all` stops for ever on Windows once every worker has read four matches (the pool's `max_tasks_per_child=4` does not start new workers
+- **Run every local command with `py -3.14` and `PYTHONUTF8=1`** (and `PYTHONDONTWRITEBYTECODE=1`), the pool launcher below included. The PC's default
+  Python, 3.12, has no scipy: under it every game fails, and the run looks exactly like the pool hang (12 Dec: three runs lost to it). Check with
+  `py -3.14 -c "import scipy"` before blaming the pool. (Python 3.12.10, installed for his account on 1 December, is not
+  the one to run; the packages are `.github/workflows/train-requirements.txt`.) The development set reads in two minutes on its twelve cores.
+- The pool hang: `moments.py all` stops for ever on Windows once every worker has read four matches (the pool's `max_tasks_per_child=4` does not start new workers
   there): give `--jobs` a quarter of the matches or more (`--jobs 21` for the development set's 82), or kill it and run the same command again (it takes
   up where it stopped). `tools/golden/families.sh` does not run there (`resource`). Not changed: the workflow's machines are Linux.
 

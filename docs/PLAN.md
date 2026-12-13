@@ -313,3 +313,15 @@ that is not in it? (4) the rows marked "not for now" or "waits": for each, a rou
 checkpoint a count printed with the run's report: the seconds each team spends in each kind of play and in none (a
 stand-off, a stretch nothing was called in: seconds no part of a report speaks of), and how many plays of each kind
 carry an execution entry other than a death.
+
+**The check of earlier rulings** (R-1128, standing: part of every round's start, beside the four questions; the
+practice is Fable Analysis 42's read 1, section 5). At each round's start Fable checks whether any earlier ruling is
+holding the work back: (1) it lists the rulings the round's readings rest on, by number; (2) it sets each against what
+he has said since (his latest marks and guide), and where a ruling names a play, against a print of who stands where
+at that play; (3) a ruling goes to him as a or b, before anything is built on it, when a later mark of his reads the
+same shape the other way, when a build that follows it has failed his rows twice, or when the print shows the play was
+not as the ruling's question described it, each with the play, its replay link and time, what changes in a report,
+and a recommendation; (4) every question that describes positions is checked against a print before it reaches him.
+A ruling stands until he answers, and an answer is not re-asked in the same round unless the question itself was
+wrong. A builder's row that fails because an earlier ruling and a later one disagree is not mended: it comes back
+named, for an a or b.
