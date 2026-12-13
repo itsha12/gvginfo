@@ -3148,7 +3148,44 @@ index pointing here. Read the section for a reading before changing it, and keep
   divided team-seconds the label and round 7's name differ in 10,574 (14%), in 656 stretches, 256 of them 12 s or more; the longest are the part
   with the 7 Monk against a larger part round 7 named (hdm v Men, Men 12:38 to 18:04; NwAy v SKT, SKT 14:50 to 18:20 and 9:02 to 11:36).
 
-### 55. Who defends a split (round 8, step 5; Fable Analysis 42's read 5, section 2; R-512, R-519, R-1110; `jobs.defence`, branch `r8-defend`): built, the stop met, not accepted
+### 55. Who defends a split (round 8, steps 5 and 5b; Fable Analysis 42's read 5, section 2, and read 7, section 1; R-512, R-519, R-1110; `jobs.defence`, branch `r8-defend`): stored as a label, read by nothing
+
+**Step 5b (12 December): the defence stored as a label. This is the state of the branch; step 5, below it, is kept as what was tried.**
+
+- **Report part / grid row:** "Splits and their answer". No play reads the label (R-496): it becomes the play's defence when the cut is built,
+  because a split's phases are cut by its defenders (step 5 moved 2,453 plays for that reason).
+- **Built (`jobs.py` only):** `split_plays` is r8-label's text again: `defends`, every phase, `t1`, job, answer, call and head as there. After a
+  split's record is built, `defence(M, team, Ss, times, ids, others)` is called once, fed the record's players by the 2 s reading over the
+  record's whole life, and two keys are put on the record (`split` on every play of it): `defence_label`, a list of `{who, stretches: [[from,
+  to, kind]]}` for each player with a stay; and `came` (`ready: false`).
+- **The kinds of a reading:** `engaged` (within `CAST_R` of a living split player, outside the one-fight exclusion); `hit` (inside the
+  exclusion, among three or more of the attackers' other players or given to the main fight by the R-519 sorting, his own hit or cast,
+  `Moments.acts`, lands on a split player in the reading's two seconds; and, as before, the player from his main fight who hit a split player
+  in the seconds before it died there, `_split_killers`); `healed` (a heal or prot on a team mate engaged or hitting then or in the last 6 s);
+  `with` (within `CAST_R` of a team mate engaged or hitting at that reading and of none of the attackers' other players, himself outside the
+  exclusion: the defenders' group); `stay` (a bridged reading inside his stay); and before the stay, with no gap, `set out` and `stood at
+  home` (as in step 5). The stay is `Moments.visits` as it was.
+- **`came`, not ready:** the runs of `TURN_S` or more of a player with no stay who stood at home (R-512's reading), or set out having left a
+  fight with the attackers' other players (linked with one of them, `Moments.linked`, in the `JOIN_S` before the run). 1,312 entries on 307 of
+  416 records (2,034 in step 5): 1,212 set out, 100 stood; 1,030 turned back, 257 the split left first, 25 the split died first.
+- **Test, the development set** (82 games, 0 errors, the self-check 0; against the previous builder's r8-label run): 7,040 plays, **0 changed,
+  0 gone, 0 new** with `--skip defence_label,came`; without the skip the only keys that differ are `split.defence_label` and `split.came`, on
+  the 3,158 plays that carry a split record. **Classic 317 pass, 5 fail** with main's key at 5affb913, the same five as r8-label
+  (f1-45cf-11, f1-572c-23, f1-d492-64, f1-3d0f-13, f1-15a2-24: his set-5 words, which only the cut can pass).
+- **His fifteen cards read from the label over each card's window: 11 met** (1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15), **4 not** (8, 9, 10, 11).
+  Card 8 (Dz v Team 7:50): Monk 1 is in, by the killer clause from 7:52 and by range from 7:58, but Monks 3 and 5 are counted `with` him from
+  7:52 (within casting range of him, about 2,000 to 3,500 from the Warrior), the stay granted at once by the Warrior's death. Card 9 (Men v
+  RACK 3:42): the 8 Monk has one of RACK's other players within casting range until 3:50 (the nearest at 477 to 1,053), and from 3:52 the
+  engaged Hammer B is 1,219 to 1,482 from him: no `with` reading but 3:58. Card 10 (HC v cope 0:46): Hammer A and the Mes/A are met; the 7
+  Monk stands among three of HC's others throughout and casts nothing on the Ranger; the 8 Monk is counted (`with`, `healed`, 0:50 to 1:02)
+  because the record (0:20 to 3:22) holds five of HC, so those at the stand are not "the attackers' other players" to it. Card 11 (Men v RACK
+  18:14): Hammer A and the Ranger are counted from 18:36 and 18:34, when they set out, and are first within range at 18:52, after the window.
+  Card 12 is met, but its Hammer is counted from 5:02 (set out), against his "not before 5:20". Nothing mended (R-465).
+- **Over the set:** 416 split records; 51 with nobody on the label. Readings by kind: engaged 35,453, set out 8,456, with 4,357, stood at home
+  4,326, healed 2,032, stay 2,030, hit 111.
+
+**Step 5 (12 December, bc5817d9): the defence put into the plays; the stop met, not accepted, taken out again by step 5b.**
+
 
 - **Report part / grid row:** "Splits and their answer" (who answers a split, and with how many). `came` is stored and read by nothing (R-496).
 - **Built (`jobs.py` only):** `defence(M, team, Ss, times, ids, others)`, fed the players on the split by the 2 s reading; it asks neither the name
@@ -3183,4 +3220,3 @@ index pointing here. Read the section for a reading before changing it, and keep
   numbers plays (612 changed) move with the phases, since a split's phases are cut by its defenders.
 - **The stop of read 5, section 2 applies. Nothing was mended.** `came`: 2,034 entries on 2,086 plays (1,909 set out, 125 stood; 1,561 turned
   back, 435 the split left first, 38 the split died first; 1,477 from the main fight); `full` on 279 plays.
-
