@@ -147,10 +147,15 @@ energy, degen, execution; the last section says where every ruling no other page
 - A team cannot capture its flag while it holds the stand: it waits for the other team to cap. A flag at the stand
   of the team that holds the stand is in hand, and that team is about a flag and a half ahead (R-482). What it does
   with it is a timing choice: get in position to overcap or keep the player in the fight; in position, cap at once
-  or hold and play on with eight without giving up a boost (R-486). His "1.5 flags up", where a team turns from
-  running again at each cap to staying and playing eight against seven, is that shape: the stand held, a back-up
-  flag in hand close to the stand, theirs not yet picked up or just picked up; the runner stays at the fight with the
-  spare flag. The shape is the ruling; its figure on R-408's tally is to be measured, not taken as 1.5 (R-1149).
+  or hold and play on with eight without giving up a boost (R-486). The stay: one play over two or three caps,
+  where a team turns from "do we run again" to keeping all eight at the stand to kill. It starts at a flag advantage
+  the team recognises, not at a cap: the stand held, a back-up flag in hand or near the stand, theirs not yet picked
+  up or just picked up (his "1.5 flags up"; its figure on R-408's tally is to be measured, not taken as 1.5). The
+  other team picks up, caps and goes back for more while the eight stay and try to kill, giving up the flag lead (often
+  the lead itself) for kill threat; overcap at once or near their boost, spare flag in hand or on the ground near the
+  stand, alike. It ends when the team sends any player home for a flag, or when it is no longer a solid 8v8 or 8v7 at
+  the stand (a split by either team, a Lord push, another play); a kill does not end it; it counts when the other team
+  also stays after capping (R-1149, R-1151).
 - A flag picked up is not a run to answer until its carrier commits to flagging (R-488; built: it leaves the base).
 - A flag brought up with the team is not a run (R-505): a team already in its base, with no fight on, walks a flag part
   of the way to its front door, sends nobody back for it, makes no serious attempt to cap and drops it at any
@@ -993,8 +998,9 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   (2026-12-11, what Fable reads and runs itself) are process, below. R-1117 to R-1122 (2026-12-11 and 12, his answers to Fable Analysis 39) are each named
   once below, under "Round 8's answers". R-1123 (amending R-1108) and R-1124 (2026-12-12) are cited under
   splits, above. R-1146 (2026-12-13, the documents clean-up) is process, below; R-1147 (round 8 lands with one row
-  owed) is named once below, under "Round 8's answers". R-1148 and R-1149 (2026-12-13) are cited under flags, above;
-  R-1150 (the tested results as a page on the Model tab) is process, below.
+  owed) is named once below, under "Round 8's answers". R-1148, R-1149 (amended by R-1151) and R-1151 (2026-12-13) are cited under flags, above;
+  R-1150 (the tested results as a page on the Model tab), R-1152 and R-1153 (the advice list folded in, its page
+  dropped) are process, below.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1043,7 +1049,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   no Step 8), R-1146 (the documents clean-up of 13 December: pages trimmed, nothing deleted, every ruling and section
   number kept; `CLAUDE.md` cut, lifting WORKFLOW's "left as it is"), R-1028 as amended by R-1116 (Fable reads output an Opus session produced and runs only one-game
   checks itself; in `docs/WORKFLOW.md`, "Holding these rules" (5)), R-1150 (the tested results shown on the Model tab
-  as `docs/fable/RESULTS.md` stands, results only, no report wording; Report lane). How Claude works (the
+  as `docs/fable/RESULTS.md` stands, results only, no report wording; Report lane), R-1152 (the advice list folded into the results list as hypotheses Fable writes), R-1153 (the advice
+  page dropped from the Model tab; Report lane). How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
   model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
   in the words of `CLAUDE.md` or of `docs/ENGINE_NOTES.md`, sections 1 to 7, 9 and 30 to 35.

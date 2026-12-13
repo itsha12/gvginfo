@@ -327,6 +327,7 @@ proper" is both teams at eight alive with no split out.
 
 **His turn, stay and play eight against seven in the shape (R-1149): the eight against seven is there and is brief;
 the kills from it are not shown. Leans. Not testable as a choice on this record.**
+- (R-1151, 13 December) "Not testable as a choice" was said of the first leg only (our back-up arriving to their cap); the stay, his longer play over two or three caps, is under test.
 - The count, in the flag game proper (117 of the 274 shapes): they pick up a middle 2 s after our back-up arrives and
   their run lasts a middle 31 s. Our attack is the larger one in 40 to 42% of the seconds of their run (35% before
   they pick up), wherever their runner walks; a full eight against seven or fewer in 10 to 14%. A stretch of ours

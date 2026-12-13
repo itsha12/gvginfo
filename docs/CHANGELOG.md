@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-13 (Opus, R-1151 to R-1153 filed from the Fable talk)
+- R-1151 the stay (refines R-1149, marked amended), R-1152 the advice list folded into the results list, R-1153 its page dropped.
+- DEFINITIONS Flags line is now the stay; RESULTS batch 6 notes its "not testable" was of the first leg only; next ruling R-1154.
+
 ## 2026-12-13 (round 8 merged into main: round-8 a6add43f, main 123c0c94; trial 49121425377; R-1147)
 - round-8 = 94209039 + r9-jobs-mend-h2 (H's push mends, the strict flag test), r9-npc, r9-gate (the owed list), r9-hyp-mend,
   r9-decisions (step I); main's six documents-only commits since 68e7e391 merged in with no conflict.
