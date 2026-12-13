@@ -15,6 +15,7 @@ The coordinator runs down this list at every start and with every batch. Each li
 4. **Parallel where files allow:** every step that needs no earlier result starts now, one session a file; a
    session that starts a run ends its turn.
 5. **Python 3.14 only** for local runs (`py -3.14`, `PYTHONUTF8=1`); 3.12 has no scipy and looks like the pool hang.
+   Since 12 December 3.14 is also the PC's default (`python` and `py`, user PATH and `PY_PYTHON`); 3.12 stays as `py -3.12`.
 6. **Score on main's key** (`review.py score --key <main>/data/model/review_key.json`) and name the main commit.
 7. **Saved means on GitHub:** every push confirmed with `git ls-remote` before it is named to him or in a note.
 8. **No docs on engine branches**; build notes go in the hand-in, then ENGINE_NOTES on main.
@@ -22,6 +23,11 @@ The coordinator runs down this list at every start and with every batch. Each li
    kept current.
 10. **His words verbatim** to the private file and whole into Fable's brief; nothing interim; no report wording.
 11. **Every match moment** put to him carries its Tolkano link and time (Tolkano's clock is ours).
+12. **His examples are tests (his yes, 12 December).** Every builder's brief lists the rulings on its reading, found by
+    subject in RULINGS and DEFINITIONS, and every example he gave in them (a skill, a game and a time, a shape). The
+    hand-in shows each example holding on the built reading, with game, time and the engine's output, before the step
+    counts as done; one that fails is the step's stop, not a later mend. (Chest Thumper with Sundering Weapon was his
+    example in R-911 and R-921 on 30 November; the reading built did not meet it, and he had to give it again as R-1141.)
 
 ## The goal, and the test every job passes
 - The match report is the output (R-897). A job names the part of a report it adds to or corrects, and the row of
