@@ -3147,3 +3147,40 @@ index pointing here. Read the section for a reading before changing it, and keep
   63,294 of 67,604, 93%; stretches of 12 s or more outside it) gives 93 stretches in 36 games, 3,138 s, as `r8-cut`'s run 2 gave. Of 71,236
   divided team-seconds the label and round 7's name differ in 10,574 (14%), in 656 stretches, 256 of them 12 s or more; the longest are the part
   with the 7 Monk against a larger part round 7 named (hdm v Men, Men 12:38 to 18:04; NwAy v SKT, SKT 14:50 to 18:20 and 9:02 to 11:36).
+
+### 55. Who defends a split (round 8, step 5; Fable Analysis 42's read 5, section 2; R-512, R-519, R-1110; `jobs.defence`, branch `r8-defend`): built, the stop met, not accepted
+
+- **Report part / grid row:** "Splits and their answer" (who answers a split, and with how many). `came` is stored and read by nothing (R-496).
+- **Built (`jobs.py` only):** `defence(M, team, Ss, times, ids, others)`, fed the players on the split by the 2 s reading; it asks neither the name
+  nor the record. A player of the defending team is *engaged* when he is alive and within casting range (`CAST_R`, 1,250) of a living split player,
+  or lands a heal or a prot (`Moments.aid`, in that reading's two seconds) on a team mate who is so engaged then or was in the last 6 s. The
+  exclusions are as they were: never among three or more of the attackers' other players (`with_rest`), never where the R-519 sorting gave him to
+  the main fight (`fight_side`); the player who came from his main fight and hit a split player in the seconds before it died there still counts
+  (`_split_killers`, the old code moved, still asking `main_team`). A *stay* is `Moments.visits` as before (12 s, gaps of 6 s bridged, or at once at
+  his death or a split player's, or at the game's end). He is counted from his stay, and before it, reading back without a gap, from the readings
+  in which he had *set out* (no other player of the attackers within casting range, and inside 4 s over which he came `TURN_CLOSE` nearer to where
+  the split stood, R-508's reading of a turn) or *stood* at home between the split and his Lord (R-512's reading as it was). A player with no stay
+  is no defender; his runs of set-out or stood readings of `TURN_S` or more are kept in the play's new key `came` (`players`: who, from, to, how,
+  where, from_main, why: "the split died first", "the split left first", "turned back"; `collapse`: those from the main fight; `full`: every
+  living player on the defence or coming at one reading of the phase).
+- **The head** of a phase names everyone counted in it, later comers with " from m:ss"; `who` on the defenders' play is all of them. The numbers
+  and the arithmetic (monks, damage, the job) stay on the n there most.
+- **Test 1, his fifteen cards, the function fed the card's own split players over the card's window: 9 met, 6 not** (3, 8, 9, 10, 12, 14). With 18 s
+  fed either side so that a stay cut by the window's edge can be read: 8 met (12 and 14 met; 5, 6 and 11 lost to players fed as a split before
+  they were one). What the data say of the failing cards: card 8, Dz's Monk 1 is within casting range from 7:58 to 8:00 but the R-519 sorting gives
+  him to the main fight; card 9, Men's 8 Monk lands no heal in the window and is in range one odd second; card 10, cope's Hammer A and Mes/A stand
+  among three or more of HC's other players (the stand is beside the door) for part of their time in range and reach 10 s and 6 s, the 7 Monk for
+  all of it; card 12, the Hammer is in range from 5:28, the window's last second (in the plays he is counted from 5:02, setting out); card 14,
+  cope's 8 Monk is in range 8 s of the window (in the plays, from 13:26); card 3, hold's Mesmer has a stay (10:56 to 11:06) and the 7 Monk's is
+  cut by the window (in the plays only the Water Ele is told).
+- **Test 2, the development set** (82 games, 0 errors; main's key 75261d1e): **297 Classic pass, 25 fail** (r8-label, my run: 317 and 5). Of the
+  six rows: f1-45cf-11 and f1-a8ba-15 pass; f1-d492-64 (nobody defends, as marked, but the play now starts at 24:40), f1-3d0f-13 (the AoB Derv is
+  named "from 2:30" in a play that begins 1:58), f1-572c-23 (five named over 3:02 to 7:02) and f1-15a2-24 (three, and the turn's eight) fail.
+  Twenty-one rows outside the six fail, most by a play's start moved or by "n v n from" words. Split rows 64 of 87, collapse 4 of 6. The self-check
+  (R-488) counts 4 players in two fights at once (0 before). p5 6 of 13, p6 4 of 8.
+- **Test 3, `compare.py` against r8-label (my run, 7,040 plays):** 6,838 plays; 3,131 the same, 2,453 changed, 1,218 gone, 1,084 new. The keys
+  that moved are not only the defence keys and `came`: `t1`, `job`, `met`, `answer`, `call`, `size`, `track.splits`, `facts.ratio.*` and
+  numbers plays (612 changed) move with the phases, since a split's phases are cut by its defenders.
+- **The stop of read 5, section 2 applies. Nothing was mended.** `came`: 2,034 entries on 2,086 plays (1,909 set out, 125 stood; 1,561 turned
+  back, 435 the split left first, 38 the split died first; 1,477 from the main fight); `full` on 279 plays.
+
