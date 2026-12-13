@@ -33,7 +33,7 @@ Usage:  python3 jobs.py <report id>                     the plays of one match
 In code: plays(M, recs) -> list of plays; allocation(recs, plays) adds each moment's plays to it."""
 import collections, json, os, statistics, sys
 from common import (CONSEQ_S, MEET_R, OPEN_FROM_S, OPEN_BY_S, OPEN_S, STAND_R, MERGE_S, FIGHT_ACT, FIGHT_CLOSE, FIGHT_HOLD_S, HOLD_S, HANDOFF_GAP_S, REPO, READ_TO, SPLIT_STEP, SPLIT_GAP_S, FIGHT_LINK, JOIN_S, JOIN_LOOK_S, NPC_NEAR, can_kill, SOH_REMOVED, RUN_SPEED, GROUND_JUMP, RES_EVERY, BOOST_EVERY, BOOST_WARN_S, BOOST_LATE_S, LEAD_HALF, LEAD_ONE, CARRY_SPEED, PIT_R,
-                    FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE)
+                    FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, CAST_R, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE)
 from state import d
 from common import line as _line, RETURN_R, backline_monk, carriers_out_over
 
@@ -720,6 +720,170 @@ def _runs(vals, times, min_s, keep_last=False):
     return [tuple(r) for r in runs]
 
 
+def _split_killers(M, foe, Ss, times, ids):
+    """Who killed a split that ends dead (R-519, as `split_plays` reads it; the same reading, for `defence`): the players of the defending team who hit one of
+    its last players in the seconds before he died there, having come from their main team's fight. Returns (killers {player: seconds of the deaths}, ends_dead)."""
+    st, T, S_, own_d = M.st, M.T, SPLIT_STEP, M.st.side.get(foe)
+    def with_main(b, td):                             # he stood with his main team, away from home, in the 45 s before (as a collapser is told from a defender, R-429), and has not died since
+        lo = max((int(x_) for x_ in st.death_times.get(b, []) if x_ <= td), default=-1)
+        return any(u > lo and M.AL[b][u] and b in M.main_team(foe, u) and len(M.main_team(foe, u)) >= 3 and not (M.place_at(b, u)[1] == own_d and M.place_at(b, u)[0] in HOMEG)
+                   for u in range(max(int(td) - 45, 0) // S_ * S_, max(int(td) - JOIN_S, 0) + 1, S_))
+    foes_all, killers = set(st.players[foe]), {}
+    last_on = next((s_ for s_ in reversed(Ss) if s_), [])
+    ends_dead = times[-1] < T - S_ - 1 and bool(last_on) and all(any(times[-1] - 2 <= td <= times[-1] + 4 for td in st.death_times.get(a, [])) for a in last_on)
+    for a in (last_on if ends_dead else ()):
+        for td in st.death_times.get(a, []):
+            if times[-1] - 2 <= td <= times[-1] + 4:
+                for u_ in range(max(int(td) - FIGHT_HOLD_S, 0), int(td) + 1):
+                    for x_, y_ in M.hits.get(u_, ()):
+                        if y_ == a and x_ in foes_all and with_main(x_, td): killers.setdefault(x_, set()).add(int(td))
+    return killers, ends_dead
+
+
+def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
+    """Who defends a split, as a stored label (round 8, step 5b; Fable Analysis 42's read 5, section 2, amended by read 7, section 1; from his set-5 marks).
+    Read by nothing (R-496): `split_plays` still tells a split's defenders, phases, job, answer and call by its own reading, and stores this beside them on the
+    split's record (`defence_label`, `came`). It becomes the play's defence when the cut is built, because a split's phases are cut by its defenders.
+
+    One function, fed the split's players by the reading (`Ss[i]` = the players on the split at `times[i]`, 2 s apart) over the record's whole life. It never
+    asks the name of the split or its record: a new cut changes what is passed in, not this. `ids` are all the split's players (default: everyone in `Ss`) and
+    `others` the rest of the attacking team.
+
+    A defender is a player who engages the split (his card 1, hold v RACK 24:54: two who walk back and never come within range defend nothing). By the reading:
+      engaged   alive and within casting range (CAST_R, R-1110) of a living split player, but never while he stands among three or more of the attackers' other
+                players, nor where the R-519 sorting gave him to the main fight (the one-fight exclusion, kept);
+      hit       inside that exclusion, his own hit or cast lands on a split player in the reading's two seconds: a player who hits the split is on the split,
+                whoever else is near (his card 10, HC v cope 0:46: cope's Hammer A walks over to HC's Ranger at the door beside the flag stand, where both teams
+                stand); and, as it was, the player who came from his main fight and hit a split player in the seconds before it died there (R-519);
+      healed    he lands a heal or a prot on a team mate who is engaged or hitting then, or was in the last FIGHT_HOLD_S (BcS v hook 6:30, his card 6);
+      with      he is within casting range of a team mate who is engaged or hitting at that reading, and of none of the attackers' other players: the
+                defenders' group, a monk standing with them, ready (his card 9, Men v RACK 3:42: the 8 Monk at Men's front door beside the Mes/A, no heal needed);
+      a stay    a run of such readings, gaps of FIGHT_HOLD_S bridged, from its first `engaged` or `hit` reading (`healed` and `with` carry a stay on and start none:
+                his cards 8 and 10), if JOIN_S long from there, or at once if he or a split player dies in it, or the game ends in it
+                (`Moments.visits`, today's rule: a split walking past a player is not defended by him, HC v cope 2:28, his card 5);
+      counted   from his stay, and before it, reading back with no gap, from the readings in which he had set out for the split (no other player of the
+                attackers within casting range of him, and he is making for it: TURN_CLOSE nearer over 4 s to where it stood, as a turn is read, R-508) or
+                stood at home between the split and his Lord (R-512, now only for a player who goes on to engage). Never before the split's first reading.
+    A player with no stay is not a defender. `came` keeps, NOT READY (too wide when first built: a runner going home was in it), the runs of TURN_S or more
+    of a player with no stay who stood at home so, or set out having left a fight with the attackers' other players (linked with one of them, `Moments.linked`,
+    in the JOIN_S before he set out): who, from, to, how, where from, whether from his main team's fight, and why it ended (the split died first, the split
+    left first, he turned back).
+
+    Returns {"on": {player: [a flag a reading]}, "label": [{"who", "stretches": [[from, to, kind]]}] for the players with a stay,
+             "came": {"ready": False, "players": [...], "collapse": [roles], "full": bool}}."""
+    st, m, T, S_, tm = M.st, M.m, M.T, SPLIT_STEP, 3 - foe
+    own_d, role, n = st.side.get(foe), m.roles, len(times)
+    ids = sorted({a for s in Ss for a in s}) if ids is None else list(ids)
+    mates = [a for a in st.players[tm] if a not in ids] if others is None else list(others)
+    up = lambda a, u: bool(M.AL[a][u]) and bool(M.P[a][u])
+    at_main = lambda b, u: M.with_rest(b, mates, u)   # standing among three or more of the attackers' other players
+    excl = lambda b, u: at_main(b, u) or M.fight_side(b, u) == "main"      # the one-fight exclusion (never in two fights at once; the R-519 sorting)
+    pit_way = M.hall.to(M.hall.lord[own_d]) if M.hall is not None and own_d in M.hall.lord else {}
+    to_pit = lambda p: pit_way.get(M.hall.snap(p), 1e9)
+    killers, ends_dead = _split_killers(M, foe, Ss, times, ids)
+    killing = lambda b, u: any(td - FIGHT_HOLD_S - S_ < u <= td + S_ for td in killers.get(b, ()))
+    split_deaths = [td for a in ids for td in st.death_times.get(a, [])]
+    D = list(st.players[foe])
+    live = [[a for a in s if up(a, u)] for u, s in zip(times, Ss)]
+    near = lambda b, i: min((d(M.P[b][times[i]], M.P[a][times[i]]) for a in live[i]), default=1e9)
+    acts_on = lambda b, i: any(x_ == b and y_ in live[i] for v in (times[i], times[i] + 1) for x_, y_ in M.acts.get(v, ()))      # his own hit or cast on a split player in this reading
+    rng = {b: [up(b, u) and near(b, i) < CAST_R and not excl(b, u) for i, u in enumerate(times)] for b in D}
+    hit = {b: [up(b, u) and not rng[b][i] and ((excl(b, u) and acts_on(b, i)) or (killing(b, u) and M.fight_side(b, u) != "main")) for i, u in enumerate(times)] for b in D}
+    eng0 = {b: [rng[b][i] or hit[b][i] for i in range(n)] for b in D}
+    back = max(1, FIGHT_HOLD_S // S_)
+    def aid(b, i):                                    # he lands a heal or a prot on a team mate engaged then or in the last FIGHT_HOLD_S
+        u = times[i]
+        if not up(b, u) or excl(b, u): return False
+        return any(x_ == b and z in eng0 and any(eng0[z][q] for q in range(max(i - back, 0), i + 1)) for v in (u, u + 1) for x_, z in M.aid.get(v, ()))
+    def group(b, i):                                  # with the defenders: within casting range of an engaged team mate and of none of the attackers' other players
+        u = times[i]
+        if not up(b, u) or excl(b, u) or any(up(q, u) and d(M.P[b][u], M.P[q][u]) < CAST_R for q in mates): return False
+        return any(z != b and eng0[z][i] and d(M.P[b][u], M.P[z][u]) < CAST_R for z in D)
+    why = {b: ["engaged" if rng[b][i] else "hit" if hit[b][i] else "healed" if aid(b, i) else "with" if group(b, i) else None for i in range(n)] for b in D}
+    eng = {b: [k is not None for k in why[b]] for b in D}
+    # a stay begins with a reading in which he is himself on the split (`engaged` or `hit`): standing with a defender, or healing one, carries a stay on and
+    # starts none (round 8, Fable Analysis 43's read 1, section 3; his cards 8 and 10: "exactly those within casting range"). Otherwise as `Moments.visits`:
+    # readings FIGHT_HOLD_S apart are one run; it is a stay if JOIN_S long from that first reading, or he or a split player dies in it, or the game ends in it
+    core = {b: [k in ("engaged", "hit") for k in why[b]] for b in D}
+    def stays(b):
+        fl, deaths, keep, i, gap = eng[b], list(st.death_times.get(b, [])) + split_deaths, [False] * n, 0, max(1, FIGHT_HOLD_S // S_)
+        while i < n:
+            if not fl[i]: i += 1; continue
+            j = i
+            while True:
+                nxt = next((q for q in range(j + 1, min(j + gap + 1, n - 1) + 1) if fl[q]), None)
+                if nxt is None: break
+                j = nxt
+            a_ = next((q for q in range(i, j + 1) if core[b][q]), None)
+            if a_ is not None and ((j - a_ + 1) * S_ >= JOIN_S or any(times[i] - 2 <= td <= times[j] + 4 for td in deaths) or (to_end and j == n - 1)):
+                for q in range(a_, j + 1): keep[q] = True
+            i = j + 1
+        return keep
+    stay = {b: stays(b) for b in D}
+    # R-512, as it was read: on his own ground, the split on his side of the hall, his walk to his own Lord no longer than the nearest split player's, and no
+    # group of the attackers' other players nearer to him than the split is
+    def blocks(b, i):
+        u = times[i]
+        if not up(b, u) or excl(b, u): return False
+        if not (M.place_at(b, u)[1] == own_d and M.place_at(b, u)[0] in HOMEG): return False
+        there = [a for a in live[i] if M.place_at(a, u)[1] == own_d]
+        if not there or to_pit(M.P[b][u]) > min(to_pit(M.P[a][u]) for a in there): return False
+        up_ = [q for q in mates if up(q, u)]
+        front = [q for q in up_ if any(o is not q and d(M.P[q][u], M.P[o][u]) < FIGHT_LINK for o in up_)]
+        return min(d(M.P[b][u], M.P[a][u]) for a in there) <= min((d(M.P[b][u], M.P[q][u]) for q in front), default=1e9)
+    def making(b, i):                                 # over the 4 s to this reading he came TURN_CLOSE nearer to where the split stood 4 s before (his own move, R-508)
+        u = times[i]
+        if u < 4 or not up(b, u) or not up(b, u - 4): return False
+        was = [M.P[a][u - 4] for a in live[i] if up(a, u - 4)]
+        return bool(was) and min(d(M.P[b][u - 4], q) for q in was) - min(d(M.P[b][u], q) for q in was) >= TURN_CLOSE
+    mk = {b: [making(b, i) for i in range(n)] for b in D}
+    free = lambda b, u: up(b, u) and not any(up(q, u) and d(M.P[b][u], M.P[q][u]) < CAST_R for q in mates)      # he has left his fight: no other player of the attackers within casting range
+    span4 = max(1, 4 // S_)
+    setout = {b: [free(b, times[i]) and any(mk[b][q] for q in range(i, min(i + span4, n - 1) + 1)) for i in range(n)] for b in D}      # a reading inside 4 s over which he made for it
+    stood = {b: [blocks(b, i) for i in range(n)] for b in D}
+    on, label = {}, []
+    for b in D:
+        kind = [(why[b][i] or "stay") if f else None for i, f in enumerate(stay[b])]      # "stay": a bridged reading inside his stay
+        for i in range(n):
+            if stay[b][i] and (i == 0 or not stay[b][i - 1]):
+                q = i - 1
+                while q >= 0 and kind[q] is None and (setout[b][q] or stood[b][q]):
+                    kind[q] = "set out" if setout[b][q] else "stood at home"; q -= 1
+        on[b] = [k is not None for k in kind]
+        runs = []
+        for i, k in enumerate(kind):
+            if k is None: continue
+            if runs and runs[-1][2] == k and runs[-1][1] == times[i] - S_: runs[-1][1] = int(times[i])
+            else: runs.append([int(times[i]), int(times[i]), k])
+        if runs: label.append({"who": role[b], "stretches": runs})
+    # those who came and never had a stay (not ready)
+    over = max((u for u, s in zip(times, live) if s), default=times[0])      # the split's last reading with a living player on it
+    def from_main(b, t):
+        for u in range(max(t - 45, 0) // S_ * S_, max(t - JOIN_S, 0) + 1, S_):
+            if M.AL[b][u] and b in M.main_team(foe, u) and len(M.main_team(foe, u)) >= 3 and not (M.place_at(b, u)[1] == own_d and M.place_at(b, u)[0] in HOMEG): return True
+        return False
+    left_fight = lambda b, t: any(up(b, u) and any(up(q, u) and M.linked(b, q, u) for q in mates) for u in range(max(t - JOIN_S, 0) // S_ * S_, t + 1, S_))
+    came, coming = [], {b: [False] * n for b in D}
+    for b in D:
+        if any(stay[b]): continue
+        fl, i = [(setout[b][i] or stood[b][i]) and bool(live[i]) for i in range(n)], 0
+        while i < n:
+            if not fl[i]: i += 1; continue
+            j = i
+            while j + 1 < n and (fl[j + 1] or (j + 2 < n and fl[j + 2])): j += 1
+            a_, b_ = int(times[i]), int(times[j])
+            how = "set out" if sum(setout[b][i:j + 1]) * 2 >= sum(fl[i:j + 1]) else "stood"
+            if (j - i + 1) * S_ >= TURN_S and (how == "stood" or left_fight(b, a_)):
+                for q in range(i, j + 1): coming[b][q] = True
+                kd, sd = M.place_at(b, a_)
+                came.append({"who": role[b], "from": a_, "to": b_, "how": how, "where": kd + ("" if sd is None or kd in ("stand", "greater stand", "field") else " (own)" if sd == own_d else " (theirs)"),
+                             "from_main": bool(from_main(b, a_)), "why": ("the split died first" if ends_dead else "the split left first") if b_ + FIGHT_HOLD_S >= over else "turned back"})
+            i = j + 1
+    full = any(live[i] and all(on[b][i] or coming[b][i] for b in D if M.AL[b][times[i]]) and any(coming[b][i] for b in D) for i in range(n))
+    return {"on": on, "label": label,
+            "came": {"ready": False, "players": sorted(came, key=lambda c: (c["from"], c["who"])), "collapse": sorted({c["who"] for c in came if c["from_main"]}), "full": full}}
+
+
 def split_plays(M, K):
     st, m, T, out, tl, S_ = M.st, M.m, M.T, [], M._tl(), SPLIT_STEP
     M._split_at = []                                                     # who each told phase counts, second by second (the self-check, R-488)
@@ -1078,6 +1242,10 @@ def split_plays(M, K):
                     # ... and the damage its players did to the Guild Lord while it was out (his word: a split that clears the pit later in the game does more of it), by the second
                     "lord_damage": [[int(u) - told0, round(v)] for u, a, v in M.lord_record().hits(foe) if a in frm and frm[a] <= u <= ext[a] + 4 and (u > to[a] or any(s_ <= u <= e_ + 4 for s_, e_ in spans_[a])) and v],      # gvg.report's own (R-632)
                     "split_deaths": [int(td) - told0 for td, _ in dA], "defender_deaths": [int(td) - told0 for td, _ in dD], "npcs": [[int(td) - told0, kind, bool(pit)] for td, kind, pit in sorted(npc_ev)]}
+            # round 8, step 5b: who defends it by the new reading (`defence`), called once for the record, fed its players over its whole life; a stored label,
+            # read by nothing (R-496): the phases, the numbers, the job, the answer and the call above and below are told by `defends` as they were
+            dl_ = defence(M, foe, Ss, times, ids=x["ids"], others=mates, to_end=at_end0)
+            srec["defence_label"], srec["came"] = dl_["label"], dl_["came"]
             def _at_told(k_, u=min(told0, T)):
                 o = {"state": M._state(k_, u), "after": M.consequence(k_, u, FLAG_AFTER_S), "followed": _followed(M, k_, u)}
                 b_ = u - FLAG_BEFORE_S
