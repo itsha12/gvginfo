@@ -2880,7 +2880,132 @@ def no_monk_facts(E, a, h, tm, first, td):
     return out
 
 
-NO_MONK_WHERE = {"main team": "with his team's main group", "split": "on a split", "defending": "defending", "back": "coming back", "other": "away from his team's main group", "dead": "counted dead already at that second (the away list's reading of the second)"}
+NEAREST_LOOK_S = 10         # round 9, R9-2 (step M's third print, fa57-read-1 section 8): the nearest monk is read over the ten seconds before the death
+NEAREST_GAP = 300           # step M's (measurement B's 300): the gap from -10 s to the death closing or opening by more than this, else steady; and
+                            # the change shared out by each one's step along the line between them (MOVED_SHARE of it his), under this "steady"
+NEAREST_HELD_S = 2          # step M's: knocked down, or crippled, for this many seconds of the window or more
+NEAREST_CRIP_CAP_S = 10     # step M's: a cripple runs to its logged removal or this long after it (the replay logs no removal on a refresh or a death)
+NEAREST_HEX_S = 18          # step M's: a movement-slowing hex landed on him in this many seconds before the death
+NEAREST_LABELS = ("dead in the window", "carrying a flag", "knocked down", "snared", "casting on an NPC of his team", "casting on a team mate elsewhere",
+                  "casting near the victim or on himself", "casting on an enemy or with no target", "moving with no cast", "standing with no cast")
+_SLOWING = None
+
+
+def _slowing_hexes():
+    """Step M's slowing hexes: every hex whose wiki text slows movement ("slower" and "mov" in its description), by name with "(PvP)" taken off."""
+    global _SLOWING
+    if _SLOWING is None:
+        import json, forensics
+        o = json.load(open(forensics.SKILLS, encoding="utf8")); L = o if isinstance(o, list) else o.get("skills", o)
+        _SLOWING = {s["name"].replace(" (PvP)", "") for s in L if "Hex" in (s.get("type") or "") and "slower" in (s.get("desc") or "").lower()
+                    and "mov" in (s.get("desc") or "").lower()}
+    return _SLOWING
+
+
+def nearest_did(E, a, h, tm, first, td, facts):
+    """Round 9, R9-2 (fa57-read-1 section 8; step M's third print, its table unchanged; R-1122: measured, never judged; R-815: range and speed first): on a
+    death with no backline monk in reach, what the nearest backline monk h was doing over the NEAREST_LOOK_S before the death. Stored, no fault word:
+    `label`, one of NEAREST_LABELS in that fixed order (dead at any second; carrying a flag; knocked down NEAREST_HELD_S or more; snared: crippled
+    NEAREST_HELD_S or more or a slowing hex landed in the NEAREST_HEX_S before the death; then by his casts started, by their target: an NPC of his team,
+    a team mate further than CAST_R from the victim, the victim or a team mate near him or himself, an enemy or no target; else moving (walked
+    NEAREST_GAP or more) or standing, with no cast); `gap` (the distance at -10 s and at the death, `change` closing, opening or steady by NEAREST_GAP,
+    `whose` the change shared out by each one's step along the line between them, MOVED_SHARE of it his, under NEAREST_GAP steady; the steps and his
+    walk); `energy` his band (POOL_BANDS) at -10 s and at the death on C7's reading, "not read" or "hidden"; the facts the label is read from; and
+    `rule`, the parts of his rule of thumb (R-1122) each apart and never combined: the team's living players against theirs at the first big hit (`alive`)
+    and the victim's own fight (`where.group`), each up, even or down (the fight "alone" with no enemy in it); his team's own flag carried and by whom;
+    the monk carrying. Whether his team is pushing their flagger, and whether the 8 Monk is in that push, are set by `nearest_push` where the plays are
+    read (`record`); None until then. Rounded to the replay's tenth; seconds are match seconds."""
+    import math
+    from common import CAST_R
+    F, m, M = E.F, E.m, E.M
+    if getattr(E, "_near_ev", None) is None:
+        by = collections.defaultdict(list)
+        for e in m.o.get("ev") or []:
+            if e[0] is not None and e[1] in ("cs", "hl", "sa", "co", "cr", "ir"): by[e[1]].append(e)
+        E._near_ev = by
+    by = E._near_ev
+    pos = lambda z, u: (lambda q: None if not q else (q["x"], q["y"]))(m.snap(z, u))
+    dist = lambda u: (lambda p, q: None if p is None or q is None else round(math.dist(p, q)))(pos(h, u), pos(a, u))
+    T1 = int(round(td * 10)); T0 = T1 - NEAREST_LOOK_S * 10
+    gap = {"at_-10": dist(T0), "at_death": dist(T1), "change": None, "whose": None, "monk_step_away": None, "victim_step_away": None, "monk_walked": None}
+    P0h, P0a, P1h, P1a = pos(h, T0), pos(a, T0), pos(h, T1), pos(a, T1)
+    if None not in (P0h, P0a, P1h, P1a):
+        d0, d1 = math.dist(P0h, P0a), math.dist(P1h, P1a)
+        ux, uy = (P0h[0] - P0a[0]) / max(d0, 1), (P0h[1] - P0a[1]) / max(d0, 1)
+        mon = (P1h[0] - P0h[0]) * ux + (P1h[1] - P0h[1]) * uy
+        vic = -((P1a[0] - P0a[0]) * ux + (P1a[1] - P0a[1]) * uy)
+        g = mon + vic
+        if abs(g) < NEAREST_GAP: whose = "steady"
+        else:
+            s_, m_, v_ = (1, mon, vic) if g > 0 else (-1, -mon, -vic)
+            whose = ("opened" if s_ > 0 else "closed") + (", mostly the monk" if m_ >= MOVED_SHARE * abs(g) else ", mostly the victim" if v_ >= MOVED_SHARE * abs(g) else ", both")
+        walked = round(sum(math.dist(pos(h, u), pos(h, u + 10)) for u in range(T0, T1, 10) if pos(h, u) and pos(h, u + 10)))
+        gap.update(change="closing" if d1 < d0 - NEAREST_GAP else "opening" if d1 > d0 + NEAREST_GAP else "steady", whose=whose,
+                   monk_step_away=round(mon), victim_step_away=round(vic), monk_walked=walked)
+    st = collections.Counter()
+    for u in range(T0, T1 + 1, 10):
+        s = m.snap(h, u)
+        if s: st[{"k": "knocked down", "d": "dead", "c": "casting", "m": "moving", "a": "attacking", "i": "idle"}.get(s["st"], "unknown")] += 1
+
+    def kind(b):
+        if b is None: return "no target"
+        if b == h: return "himself"
+        if b == a: return "the victim"
+        if b in m.PL:
+            if m.team(b) != m.team(a): return "an enemy"
+            dv = (lambda p, q: None if p is None or q is None else math.dist(p, q))(pos(b, T1), pos(a, T1))
+            return "a team mate near the victim" if dv is not None and dv <= CAST_R else "a team mate elsewhere"
+        return "an NPC of his team" if m.team(b) == m.team(a) else "an enemy NPC" if m.team(b) else "an NPC"
+    cb = collections.Counter(kind(e[3]) for e in by["cs"] if e[2] == h and T0 <= e[0] <= T1)
+    intr = sum(1 for e in by["ir"] if e[2] == h and T0 <= e[0] <= T1)
+    cos = sorted(e[0] for e in by["co"] if e[2] == h and e[3] == "crippled"); crs = sorted(e[0] for e in by["cr"] if e[2] == h and e[3] == "crippled")
+    cov = set()
+    for c in cos:
+        j = bisect.bisect_left(crs, c)
+        cov.update(range(max(c, T0), min(min(crs[j] if j < len(crs) else 10 ** 9, c + NEAREST_CRIP_CAP_S * 10), T1)))
+    crip_s = len(cov) / 10
+    sl, cl = _slowing_hexes(), lambda n: (n or "").replace(" (PvP)", "").replace(" PvP", "")
+    hexes = sorted({cl(m.sk(e[4])) for e in by["sa"] if e[3] == h and T1 - NEAREST_HEX_S * 10 <= e[0] <= T1 and cl(m.sk(e[4])) in sl})
+    carrying = h in m.carrier_at(T1) or any(h in m.carrier_at(u) for u in range(T0, T1, 20))
+    En = m.energy()
+
+    def band(t):
+        try: r = En.pool_at(h, t)
+        except Exception as ex: return f"not read ({type(ex).__name__})"
+        return "not read" if r is None else "hidden" if r["pool"] is None else r["band"]
+    if st.get("dead", 0) >= 1: label = NEAREST_LABELS[0]
+    elif carrying: label = NEAREST_LABELS[1]
+    elif st.get("knocked down", 0) >= NEAREST_HELD_S: label = NEAREST_LABELS[2]
+    elif crip_s >= NEAREST_HELD_S or hexes: label = NEAREST_LABELS[3]
+    elif cb.get("an NPC of his team"): label = NEAREST_LABELS[4]
+    elif cb.get("a team mate elsewhere"): label = NEAREST_LABELS[5]
+    elif cb.get("the victim") or cb.get("a team mate near the victim") or cb.get("himself"): label = NEAREST_LABELS[6]
+    elif cb: label = NEAREST_LABELS[7]
+    else: label = NEAREST_LABELS[8] if (gap["monk_walked"] or 0) >= NEAREST_GAP else NEAREST_LABELS[9]
+    ud = lambda x, y: "up" if x > y else "even" if x == y else "down"
+    grp = (facts.get("where") or {}).get("group")
+    rule = {"team": ud(*facts["alive"]) if facts.get("alive") else None,
+            "fight": None if not grp else "alone" if grp[1] == 0 else ud(grp[0], grp[1]),
+            "own_flag_carried": bool((facts.get("flags") or {}).get("own_carried_by")), "own_carried_by": (facts.get("flags") or {}).get("own_carried_by"),
+            "monk_carrying": carrying, "pushing_flagger": None, "eight_monk_in_push": None}
+    return {"who": m.roles[h], "label": label, "gap": gap, "in_range_s": sum(1 for u in range(T0, T1 + 1, 10) if (dist(u) or 1e9) <= CAST_R),
+            "energy": {"at_-10": band(td - NEAREST_LOOK_S), "at_death": band(td)}, "states": dict(st), "casts": dict(cb), "interrupted": intr,
+            "crippled_s": crip_s, "slowing_hexes": hexes, "carrying": carrying, "rule": rule}
+
+
+def nearest_push(D, plays):
+    """Round 9, R9-2: on each death with `no_monk.nearest_did`, his rule's flag-push parts from the plays (step M's reading): `pushing_flagger`, a
+    "push flagger" play of his team running at the first big hit; `eight_monk_in_push`, the nearest monk is the 8 Monk and among that push's players."""
+    for d in D:
+        x = (d.get("no_monk") or {}).get("nearest_did")
+        if not x: continue
+        u = d.get("first") if d.get("first") is not None else d["t"]
+        ps = [p for p in plays if p.get("play") == "push flagger" and p.get("tm") == d["tm"] and p["t0"] <= u <= p["t1"]]
+        x["rule"]["pushing_flagger"] = bool(ps)
+        x["rule"]["eight_monk_in_push"] = x["who"] == "8 Monk" and any("8 Monk" in (p.get("who") or ()) for p in ps)
+
+
+NO_MONK_WHERE = {"main team":"with his team's main group", "split": "on a split", "defending": "defending", "back": "coming back", "other": "away from his team's main group", "dead": "counted dead already at that second (the away list's reading of the second)"}
 
 
 def no_monk_lines(x, start="the first big hit"):
@@ -2942,7 +3067,9 @@ def death_rulings(E, d, a, tm, td, r):
     d["nearest"] = None if near is None or near[0] >= 1e9 else [near[1], int(round(near[0], -1))]
     d["reach_at_hit"] = reach_at_hit(E, a, [h for h in mk if m.roles[h] in d["in_reach"]], d["first"], td)
     if not d["in_reach"]:                                  # round 8, Job 4 (R-1122): no monk in range, measured and stated, no fault
-        d["no_monk"] = no_monk_facts(E, a, None if near is None or near[0] >= 1e9 else next(h for h in mk if m.roles[h] == near[1]), tm, d["first"], td)
+        h_ = None if near is None or near[0] >= 1e9 else next(h for h in mk if m.roles[h] == near[1])
+        d["no_monk"] = no_monk_facts(E, a, h_, tm, d["first"], td)
+        if h_ is not None: d["no_monk"]["nearest_did"] = nearest_did(E, a, h_, tm, d["first"], td, d["no_monk"])     # round 9, R9-2 (R-1122)
     d["npc_20"] = npc_over_death(E, a, td)
     nt = [x for x in d["no_chance"] if x.get("no_time")]
     d["too_fast"] = bool(d["spike"] and nt and all(x["no_time"]["why"] == "fast" for x in nt) and len(nt) == len(d["no_chance"])
@@ -4967,6 +5094,7 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
     attempts its own players made on the enemy it met and those made on them, over the whole play, so that question 3 is read attempt by attempt (R-732).
     With the spikes thrown (`thrown`, R-837), `thrown` the same way (R-841: said on the play's row)."""
     E, out = E or Exec(M, rid), {}
+    if D is not None: nearest_push(D, plays)              # round 9, R9-2: the flag-push parts of his rule on the deaths with no monk in reach
     for p in plays:
         r = E.play(p)
         if r is None: continue
