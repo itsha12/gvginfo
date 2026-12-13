@@ -1,0 +1,6122 @@
+{
+ "about": "The test table of round 8, step 4-i (Fable Analysis 42's read 5, section 3): each line is one thing Denning marked about who is away at a second, read against a run's split and push records (Moments.attempts) and the told name; it changes nothing in the engine. Checker: tools/golden/cut_table.py. Lines come only from his words: the Classic rows of split plays in the development games (and the numbers rows among the 17 that failed on r8-cut first), set 4's cards, R-1124, R-1129 and set 5's cards 7, 14 and 15; each cites its source. Kinds: split (these players, or this many, are one split of the team at some second of t), no split, two splits, joins, leaves, name (the team's name at some second of t is these players, or includes them). The stop of 4-i: on r8-label c4f54856's records every line drawn from a Classic row is met (every such row passes there, or fails only on who defends, step 5's); a line that was not is mended (`mended`: what of it was left out) or moved to `left_out`, named, with what the records hold. Drawn from main's review key at 75261d1e (his set-5 words in its six rows).",
+ "version": 1,
+ "lines": [
+  {
+   "id": "L001",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "first17": true,
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    302,
+    314
+   ],
+   "players": [
+    "Warrior"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-15a2-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the front door: two players (Warrior, 7 Monk) against 1 defending (8 Monk)"
+   }
+  },
+  {
+   "id": "L002",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "first17": true,
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    302,
+    314
+   ],
+   "source": {
+    "row": "f1-15a2-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L003",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "first17": true,
+   "team": "Team",
+   "kind": "joins",
+   "player": "7 Monk",
+   "t": [
+    314,
+    338
+   ],
+   "source": {
+    "row": "f1-15a2-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "7 Monk (Team) joins the split at 5:26",
+    "also": [
+     {
+      "ruling": "R-1124",
+      "words": "(3) a player is on the split from when he arrives: Dz v Team 5:08, the 7 Monk joins at 5:26",
+      "basis": "his ruling"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L004",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    320,
+    332
+   ],
+   "source": {
+    "row": "f1-15a2-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "L005",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "first17": true,
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    398,
+    410
+   ],
+   "players": [
+    "Hammer",
+    "Ritualist"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-15a2-17",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the back door: two players (Hammer, Ritualist)"
+   }
+  },
+  {
+   "id": "L006",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "first17": true,
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    398,
+    410
+   ],
+   "source": {
+    "row": "f1-15a2-17",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L007",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    112,
+    124
+   ],
+   "players": [
+    "Hammer B",
+    "Ranger",
+    "Prot"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-3d0f-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "cope's split by the front door: three players (Hammer B, Ranger, Prot) against 3 defending (Mes/A, 8 Monk, AoB Derv)"
+   }
+  },
+  {
+   "id": "L008",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    112,
+    124
+   ],
+   "source": {
+    "row": "f1-3d0f-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L009",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    118,
+    148
+   ],
+   "source": {
+    "row": "f1-3d0f-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "HC v cope 1:58 to 2:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 5, 'fewer: some within casting range are not defending it'): HC's Mes/A, Stand Mes and 8 Monk defend cope's split; his words: 'AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.'",
+    "checks": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "L010",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    182,
+    194
+   ],
+   "source": {
+    "row": "f1-3d0f-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "L011",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    122,
+    134
+   ],
+   "players": [
+    "Ranger",
+    "Hammer"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-3d0f-15",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "HC's split by the front door: two players (Ranger, Hammer) against 0 defending"
+   }
+  },
+  {
+   "id": "L012",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    122,
+    134
+   ],
+   "source": {
+    "row": "f1-3d0f-15",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L013",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    14,
+    26
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-3d0f-3",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "HC's split by the front door: one player (Ranger) against 1 defending (Mes/A)"
+   }
+  },
+  {
+   "id": "L014",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    14,
+    26
+   ],
+   "source": {
+    "row": "f1-3d0f-3",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L015",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "first17": true,
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    216,
+    228
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-45cf-11",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the front door: one player (Ranger) against 2 defending (Hammer B, Mes/A)"
+   }
+  },
+  {
+   "id": "L016",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "first17": true,
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    216,
+    228
+   ],
+   "source": {
+    "row": "f1-45cf-11",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L017",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "first17": true,
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    222,
+    252
+   ],
+   "source": {
+    "row": "f1-45cf-11",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "Men v RACK 3:42 to 4:12 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 9, 'exactly those within casting range of it in the 30 s'): Men's Hammer B, Mes/A and 8 Monk defend RACK's split.",
+    "checks": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L018",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    48,
+    160
+   ],
+   "door": "back door",
+   "source": {
+    "row": "f1-572c-5",
+    "set": "f1",
+    "mark": "incorrect",
+    "basis": "a check of the row",
+    "words": "Men v hold 0:48 (Classic, incorrect, where): 'split is by backdoor'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L019",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    48,
+    168
+   ],
+   "source": {
+    "row": "f1-572c-5",
+    "set": "f1",
+    "mark": "incorrect",
+    "basis": "a check of the row",
+    "words": "Men v hold 0:48: 'starts with 3 defending' (R-512: Men's Hammer, Ranger and Ritualist 2 stand between the split and their pit); held from 2026-11-17",
+    "checks": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "L020",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "first17": true,
+   "team": "Men",
+   "kind": "name",
+   "how": "at",
+   "t": [
+    292,
+    300
+   ],
+   "includes": [
+    "7 Monk",
+    "Mesmer",
+    "Prot"
+   ],
+   "source": {
+    "row": "f1-b870-14",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold up on numbers in the main fight (4 v 3, hold's front door), from players split elsewhere; R-1126 keeps his mark: Men's three at hold's front door (7 Monk, Mesmer, Prot) are Men's main team"
+   }
+  },
+  {
+   "id": "L021",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "first17": true,
+   "team": "Men",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    292,
+    300
+   ],
+   "players": [
+    "7 Monk"
+   ],
+   "source": {
+    "row": "f1-b870-14",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "R-1126: Men's three at hold's front door (7 Monk, Mesmer, Prot) are Men's main team, not a split"
+   }
+  },
+  {
+   "id": "L022",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "first17": true,
+   "team": "hold",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    342,
+    350
+   ],
+   "source": {
+    "row": "f1-b870-17",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold down on numbers in the main fight (5 v 8, Men's pit), from kills: no player of hold away"
+   }
+  },
+  {
+   "id": "L023",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "first17": true,
+   "team": "Men",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    342,
+    350
+   ],
+   "source": {
+    "row": "f1-b870-17",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold down on numbers in the main fight (5 v 8, Men's pit), from kills: all eight of Men in the main fight"
+   }
+  },
+  {
+   "id": "L024",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    256,
+    268
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 4,
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "NwAy's split by the front door: one player (Dervish) against 1 defending (8 Monk)"
+   }
+  },
+  {
+   "id": "L025",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    256,
+    268
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L026",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "Mes/A",
+   "t": [
+    282,
+    306
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Mes/A (NwAy) leave the split at 4:54"
+   }
+  },
+  {
+   "id": "L027",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "Hammer",
+   "t": [
+    282,
+    306
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Hammer (NwAy) leave the split at 4:54"
+   }
+  },
+  {
+   "id": "L028",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "8 Monk",
+   "t": [
+    282,
+    306
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "8 Monk (NwAy) leave the split at 4:54"
+   }
+  },
+  {
+   "id": "L029",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    288,
+    300
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3,
+     4
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L030",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "joins",
+   "player": "Hammer",
+   "t": [
+    338,
+    362
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Hammer (NwAy) joins the split at 5:50"
+   }
+  },
+  {
+   "id": "L031",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    344,
+    356
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "L032",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "joins",
+   "player": "8 Monk",
+   "t": [
+    358,
+    382
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "8 Monk (NwAy) join the split at 6:10"
+   }
+  },
+  {
+   "id": "L033",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    364,
+    376
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "id": "L034",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    400,
+    412
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     8
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L035",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "Hammer",
+   "t": [
+    468,
+    492
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Hammer (NwAy) leave the split at 8:00"
+   }
+  },
+  {
+   "id": "L036",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "Mes/A",
+   "t": [
+    468,
+    492
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Mes/A (NwAy) leave the split at 8:00"
+   }
+  },
+  {
+   "id": "L037",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "8 Monk",
+   "t": [
+    468,
+    492
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "8 Monk (NwAy) leave the split at 8:00"
+   }
+  },
+  {
+   "id": "L038",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    474,
+    486
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "id": "L039",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "joins",
+   "player": "Hammer",
+   "t": [
+    522,
+    546
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Hammer (NwAy) joins the split at 8:54"
+   }
+  },
+  {
+   "id": "L040",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    528,
+    540
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     11
+    ]
+   }
+  },
+  {
+   "id": "L041",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    568,
+    580
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     12
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L042",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    850,
+    862
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-c19f-36",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "NwAy's split by the back door: one player (Dervish) against 2 defending (Mes/A, 8 Monk)"
+   }
+  },
+  {
+   "id": "L043",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    850,
+    862
+   ],
+   "source": {
+    "row": "f1-c19f-36",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "L044",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "Hammer",
+   "t": [
+    886,
+    910
+   ],
+   "source": {
+    "row": "f1-c19f-36",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Hammer (NwAy) leaves the split at 14:58"
+   }
+  },
+  {
+   "id": "L045",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    892,
+    904
+   ],
+   "source": {
+    "row": "f1-c19f-36",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "L046",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    16,
+    28
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the back door: two players (Dervish, Ritualist) against 2 defending (8 Monk, Prot)"
+   }
+  },
+  {
+   "id": "L047",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    16,
+    28
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     9
+    ]
+   }
+  },
+  {
+   "id": "L048",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    66,
+    78
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L049",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    188,
+    200
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L050",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "leaves",
+   "player": "AoB Derv",
+   "t": [
+    210,
+    234
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "AoB Derv (RACK) leave the split at 3:42"
+   }
+  },
+  {
+   "id": "L051",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "leaves",
+   "player": "8 Monk",
+   "t": [
+    210,
+    234
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "8 Monk (RACK) leave the split at 3:42"
+   }
+  },
+  {
+   "id": "L052",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    216,
+    228
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "L053",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "joins",
+   "player": "AoB Derv",
+   "t": [
+    222,
+    246
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "AoB Derv (RACK) join the split at 3:54"
+   }
+  },
+  {
+   "id": "L054",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    228,
+    240
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "L055",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "leaves",
+   "player": "AoB Derv",
+   "t": [
+    244,
+    268
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "AoB Derv (RACK) leaves the split at 4:16"
+   }
+  },
+  {
+   "id": "L056",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    250,
+    262
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     7,
+     8
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L057",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    414,
+    426
+   ],
+   "players": [
+    "Air Ele",
+    "8 Monk"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-d492-19",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Air Ele, 8 Monk) against 0 defending"
+   }
+  },
+  {
+   "id": "L058",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    414,
+    426
+   ],
+   "source": {
+    "row": "f1-d492-19",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L059",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    516,
+    528
+   ],
+   "players": [
+    "Air Ele",
+    "8 Monk",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-23",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Air Ele, 8 Monk, Fire Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L060",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    516,
+    528
+   ],
+   "source": {
+    "row": "f1-d492-23",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L061",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    772,
+    784
+   ],
+   "players": [
+    "Air Ele"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-d492-35",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Air Ele, Fire Ele) against 1 defending (Water Ele)"
+   }
+  },
+  {
+   "id": "L062",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    772,
+    784
+   ],
+   "source": {
+    "row": "f1-d492-35",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L063",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "joins",
+   "player": "Fire Ele",
+   "t": [
+    782,
+    806
+   ],
+   "source": {
+    "row": "f1-d492-35",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Fire Ele (hold) joins the split at 13:14",
+    "also": [
+     {
+      "ruling": "R-1124",
+      "words": "(3) a player is on the split from when he arrives: hold v RACK 12:58, the Fire Ele joins at 13:14",
+      "basis": "his ruling"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L064",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    788,
+    800
+   ],
+   "source": {
+    "row": "f1-d492-35",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "L065",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    826,
+    838
+   ],
+   "players": [
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-d492-37",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Air Ele, Fire Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L066",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    826,
+    838
+   ],
+   "source": {
+    "row": "f1-d492-37",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L067",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1474,
+    1486
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele",
+    "Mesmer"
+   ],
+   "source": {
+    "row": "f1-d492-61",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Fire Ele, Air Ele, Mesmer) against 0 defending"
+   },
+   "mended": "the count of the row's text left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L068",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "first17": true,
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1474,
+    1486
+   ],
+   "source": {
+    "row": "f1-d492-61",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L069",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    276,
+    288
+   ],
+   "players": [
+    "Mes/A",
+    "Warrior"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-15a2-11",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the front door: two players (Mes/A, Warrior) against 1 defending (Mesmer)"
+   }
+  },
+  {
+   "id": "L070",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    276,
+    288
+   ],
+   "source": {
+    "row": "f1-15a2-11",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L071",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    290,
+    302
+   ],
+   "players": [
+    "Mes/A",
+    "Warrior"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-15a2-12",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the front door: two players (Mes/A, Warrior) against 4 defending (Monk 1 (WoC), Prot (WoC), Monk 4 (WoC), Monk 3 (WoC))"
+   }
+  },
+  {
+   "id": "L072",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    290,
+    302
+   ],
+   "source": {
+    "row": "f1-15a2-12",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L073",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    408,
+    420
+   ],
+   "players": [
+    "Hammer",
+    "Ritualist",
+    "Stand Mes",
+    "Warrior"
+   ],
+   "n": 4,
+   "source": {
+    "row": "f1-15a2-18",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the back door: 4 players (Hammer, Ritualist, Stand Mes, Warrior) against 5 defending (Monk 1 (WoC), Prot (WoC), Monk 4 (WoC), Monk 5 (WoC), Monk 3 (WoC))"
+   }
+  },
+  {
+   "id": "L074",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    408,
+    420
+   ],
+   "source": {
+    "row": "f1-15a2-18",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L075",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    456,
+    468
+   ],
+   "players": [
+    "Warrior"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-15a2-23",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the back door: one player (Warrior)"
+   }
+  },
+  {
+   "id": "L076",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    456,
+    468
+   ],
+   "source": {
+    "row": "f1-15a2-23",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L077",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    464,
+    476
+   ],
+   "players": [
+    "Warrior"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-15a2-24",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the back door: one player (Warrior) against 6 defending (Monk 1 (WoC), Prot (WoC), Mesmer, 8 Monk, Monk 2 (WoC), Monk 5 (WoC))"
+   }
+  },
+  {
+   "id": "L078",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    464,
+    476
+   ],
+   "source": {
+    "row": "f1-15a2-24",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L079",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    470,
+    484
+   ],
+   "source": {
+    "row": "f1-15a2-24",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "Dz v Team 7:50 to 8:04 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 8, 'exactly those within casting range of it in the 30 s'): four of Dz defend Team's split (Monk 1, Prot, Mesmer, 8 Monk), not six; what the card leaves out, his words: 'Full team was collapsing. Never got in range to defend because split died too fast, but if he lived longer, should identify full team collapse.' The others who set out are to be stored as having come (`came`, 'the split died first'), counted nowhere.",
+    "checks": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L080",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    194,
+    206
+   ],
+   "players": [
+    "Hammer",
+    "Ritualist"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-15a2-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the back door: two players (Hammer, Ritualist) against 5 defending (Prot (WoC), Monk 5 (WoC), Monk 3 (WoC), Monk 1 (WoC), Monk 4 (WoC))"
+   }
+  },
+  {
+   "id": "L081",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    194,
+    206
+   ],
+   "source": {
+    "row": "f1-15a2-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L082",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    224,
+    236
+   ],
+   "source": {
+    "row": "f1-15a2-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L083",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    232,
+    244
+   ],
+   "players": [
+    "Hammer",
+    "Ritualist"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-15a2-6",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the back door: two players (Hammer, Ritualist)"
+   }
+  },
+  {
+   "id": "L084",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    232,
+    244
+   ],
+   "source": {
+    "row": "f1-15a2-6",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L085",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    246,
+    258
+   ],
+   "players": [
+    "Mes/A",
+    "Warrior"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-15a2-9",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Team's split by the back door: two players (Mes/A, Warrior) against 0 defending"
+   }
+  },
+  {
+   "id": "L086",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    246,
+    258
+   ],
+   "source": {
+    "row": "f1-15a2-9",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L087",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    94,
+    106
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-3d0f-11",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "cope's split by the front door: one player (Ranger) against 0 defending"
+   }
+  },
+  {
+   "id": "L088",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    94,
+    106
+   ],
+   "source": {
+    "row": "f1-3d0f-11",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L089",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    262,
+    274
+   ],
+   "players": [
+    "Ranger",
+    "Hammer",
+    "Prot"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-3d0f-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "HC's split by the front door: three players (Ranger, Hammer, Prot) against 3 defending (Mes/A, Hammer A, 8 Monk)"
+   }
+  },
+  {
+   "id": "L090",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    262,
+    274
+   ],
+   "source": {
+    "row": "f1-3d0f-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L091",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "leaves",
+   "player": "Prot",
+   "t": [
+    296,
+    320
+   ],
+   "source": {
+    "row": "f1-3d0f-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Prot (HC) leaves the split at 5:08"
+   }
+  },
+  {
+   "id": "L092",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    302,
+    314
+   ],
+   "source": {
+    "row": "f1-3d0f-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L093",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    378,
+    390
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-3d0f-25",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "cope's split by the back door: one player (Ranger) against 1 defending (Mes/A)"
+   }
+  },
+  {
+   "id": "L094",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    378,
+    390
+   ],
+   "source": {
+    "row": "f1-3d0f-25",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L095",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    26,
+    38
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-3d0f-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "cope's split by the front door: one player (Ranger) against 1 defending (Mes/A)"
+   }
+  },
+  {
+   "id": "L096",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "cope",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    26,
+    38
+   ],
+   "source": {
+    "row": "f1-3d0f-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L097",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    40,
+    52
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-3d0f-7",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "HC's split by the front door: one player (Ranger) against 2 defending (Hammer A, 7 Monk)"
+   }
+  },
+  {
+   "id": "L098",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    40,
+    52
+   ],
+   "source": {
+    "row": "f1-3d0f-7",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L099",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    52,
+    64
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-3d0f-8",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "HC's split by the front door: one player (Ranger) against 0 defending"
+   }
+  },
+  {
+   "id": "L100",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    52,
+    64
+   ],
+   "source": {
+    "row": "f1-3d0f-8",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L101",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    708,
+    720
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-45cf-22",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the front door: one player (Ranger) against 1 defending (Mes/A)"
+   }
+  },
+  {
+   "id": "L102",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    714,
+    730
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-45cf-22",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L103",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    714,
+    730
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-45cf-22",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+    "checks": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "L104",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    726,
+    738
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-45cf-24",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the front door: one player (Ranger) against 0 defending"
+   }
+  },
+  {
+   "id": "L105",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    726,
+    738
+   ],
+   "source": {
+    "row": "f1-45cf-24",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct; 'same split as before'",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L106",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    740,
+    752
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-45cf-25",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the front door: one player (Ranger) against 1 defending (Mes/A)"
+   }
+  },
+  {
+   "id": "L107",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    740,
+    752
+   ],
+   "source": {
+    "row": "f1-45cf-25",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L108",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    822,
+    842
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-45cf-30",
+    "set": "f1",
+    "mark": "partly",
+    "basis": "a check of the row",
+    "words": "Men v RACK 14:38 (Classic, partly, when): 'split starts at 13:52, that's when Men would see and have to respond'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L109",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1080,
+    1092
+   ],
+   "players": [
+    "Mes/A",
+    "8 Monk",
+    "Hammer"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-45cf-37",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the back door: three players (Mes/A, 8 Monk, Hammer) against 2 defending (Mes/A, 8 Monk)"
+   }
+  },
+  {
+   "id": "L110",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1096,
+    1130
+   ],
+   "source": {
+    "row": "f1-45cf-37",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw. He saw 3 v 2 from 18:06; it is told from 18:14 now, the first eight seconds being the end of the row before (RACK's Mes/A alone against Men's Mes/A and 8 Monk, who stand between him and the pit).",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L111",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    629,
+    654
+   ],
+   "n": 1,
+   "door": "front door",
+   "source": {
+    "row": "f1-45cf-missed-1",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v RACK 10:44 (Classic, missed): 'ranger solo split frontdoor; very classic easy to identify example'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L112",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    753,
+    778
+   ],
+   "source": {
+    "row": "f1-45cf-missed-2",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v RACK 12:48 (Classic, missed): 'very clear and important collapse (8 monk hammer) on RACK's split'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L113",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    753,
+    778
+   ],
+   "players": [
+    "7 Monk",
+    "Hammer"
+   ],
+   "source": {
+    "row": "f1-45cf-missed-2",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v RACK 12:48: 'and rack's simultaneous split join (7 monk, hammer)'",
+    "checks": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "L114",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    996,
+    1021
+   ],
+   "players": [
+    "Mes/A"
+   ],
+   "n": 1,
+   "door": "back door",
+   "source": {
+    "row": "f1-45cf-missed-3",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v RACK 16:51 (Classic, missed): 'mes/a of RACK solosplit through backdoor'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L115",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1090,
+    1115
+   ],
+   "source": {
+    "row": "f1-45cf-missed-4",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v RACK 18:25 (Classic, missed): 'missed important collapse by Men's hammer and prot'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L116",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1090,
+    1115
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "source": {
+    "row": "f1-45cf-missed-4",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v RACK 18:25: 'and important join by Ranger ... the collapse and join itself are decision points for the respective teams'",
+    "checks": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "L117",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    170,
+    200
+   ],
+   "source": {
+    "row": "f1-572c-11",
+    "set": "f1",
+    "mark": "incorrect",
+    "basis": "a check of the row",
+    "words": "Men v hold 2:46 (Classic, incorrect): 'ranger and 8 monk defending': they stand in their pit, up to 3,400 from the split at the back door. Put to him 2026-11-17",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L118",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    230,
+    242
+   ],
+   "players": [
+    "Fire Ele",
+    "8 Monk",
+    "Air Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-572c-18",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the front door: three players (Fire Ele, 8 Monk, Air Ele) against 2 defending (Ranger, Ritualist 2)"
+   }
+  },
+  {
+   "id": "L119",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    236,
+    262
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-572c-18",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L120",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "Men",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    250,
+    262
+   ],
+   "players": [
+    "AoB Derv"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-572c-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Men's split by the back door: one player (AoB Derv) against 0 defending"
+   }
+  },
+  {
+   "id": "L121",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "Men",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    256,
+    286
+   ],
+   "players": [
+    "AoB Derv"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-572c-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L122",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "Men",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    256,
+    286
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-572c-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+    "checks": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "L123",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    292,
+    304
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele",
+    "8 Monk"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-572c-23",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the front door: three players (Fire Ele, Air Ele, 8 Monk) against 2 defending (Ranger, Hammer)"
+   }
+  },
+  {
+   "id": "L124",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    298,
+    400
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-572c-23",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw. The words '3 v 3 from 6:22' were taken out on 2026-12-12 (set 5 card 12; the full check is under retired_checks).",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L125",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    298,
+    328
+   ],
+   "source": {
+    "row": "f1-572c-23",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "Men v hold 4:58 to 5:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 12, 'exactly those within casting range of it in the 30 s'): Men's Ranger, Ritualist 2 and Hammer defend hold's split, the Hammer only at the end (not before about 5:20); his words: 'TIming is close, warrior only defends for the last part.'",
+    "checks": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L126",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    546,
+    558
+   ],
+   "players": [
+    "8 Monk",
+    "Fire Ele",
+    "Air Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-572c-29",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Fire Ele, Air Ele) against 2 defending (Mesmer, 7 Monk)"
+   }
+  },
+  {
+   "id": "L127",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    546,
+    558
+   ],
+   "source": {
+    "row": "f1-572c-29",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L128",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    580,
+    592
+   ],
+   "players": [
+    "8 Monk",
+    "Fire Ele",
+    "Air Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-572c-32",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Fire Ele, Air Ele) against 4 defending (AoB Derv, Ritualist 1, Mesmer, 7 Monk)"
+   }
+  },
+  {
+   "id": "L129",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    580,
+    592
+   ],
+   "source": {
+    "row": "f1-572c-32",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L130",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "Men",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    640,
+    672
+   ],
+   "door": "back door",
+   "source": {
+    "row": "f1-572c-37",
+    "set": "f1",
+    "mark": "partly",
+    "basis": "a check of the row",
+    "words": "Men v hold 10:40 (Classic, partly): 'it's a split through the backdoor not front' (built 2026-11-18)",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L131",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1100,
+    1138
+   ],
+   "players": [
+    "Earth Ele"
+   ],
+   "source": {
+    "row": "f1-572c-59",
+    "set": "f1",
+    "mark": "incorrect",
+    "basis": "a check of the row",
+    "words": "Men v hold 18:20 (Classic, incorrect, numbers and who): 'earth ele is part of split'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L132",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1136,
+    1180
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-572c-60",
+    "set": "f1",
+    "mark": "incorrect",
+    "basis": "a check of the row",
+    "words": "Men v hold 18:56 (Classic, incorrect): '3 man split (earth ele, fire ele, 8 monk) defended by ranger, prot, rit, with eventual collapse by derv': the engine reads the three as a push by hold's main team, and one player on the split",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L133",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1214,
+    1226
+   ],
+   "players": [
+    "Fire Ele",
+    "Earth Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-572c-66",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Fire Ele, Earth Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L134",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1214,
+    1226
+   ],
+   "source": {
+    "row": "f1-572c-66",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L135",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1242,
+    1254
+   ],
+   "players": [
+    "Fire Ele",
+    "Earth Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-572c-67",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Fire Ele, Earth Ele) against 2 defending (Ranger, Ritualist 2)"
+   }
+  },
+  {
+   "id": "L136",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1242,
+    1254
+   ],
+   "source": {
+    "row": "f1-572c-67",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L137",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    54,
+    79
+   ],
+   "source": {
+    "row": "f1-572c-missed-1",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v hold 1:09 (Classic, missed): 'he leaves defence at 1:09 to rejoin mainteam (giving them player advantage) and then leaves mainteam to collapse/rejoin split at 1:59': the Hammer is not read as a defender while he stands off the split, so his leaving is not read. Put to him 2026-11-17",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L138",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    303,
+    330
+   ],
+   "source": {
+    "row": "f1-572c-missed-2",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v hold 5:18 (Classic, missed): 'missed important collapse by warrior on split through mid/collapse path'",
+    "checks": [
+     0
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L139",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    356,
+    386
+   ],
+   "source": {
+    "row": "f1-572c-missed-3",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v hold 6:11 (Classic, missed): 'missed important collapse by derv on split through frontdoor'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L140",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1064,
+    1089
+   ],
+   "players": [
+    "Earth Ele"
+   ],
+   "source": {
+    "row": "f1-572c-missed-4",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v hold 17:59 (Classic, missed): 'earth ele splits frontdoor after capping flag'",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L141",
+   "rid": "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96",
+   "match": "HC v Team, Imperial",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    266,
+    278
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-9b5c-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "HC's split by the back door: one player (Ranger) against 1 defending (8 Monk)"
+   }
+  },
+  {
+   "id": "L142",
+   "rid": "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96",
+   "match": "HC v Team, Imperial",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    266,
+    278
+   ],
+   "source": {
+    "row": "f1-9b5c-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L143",
+   "rid": "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96",
+   "match": "HC v Team, Imperial",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    126,
+    138
+   ],
+   "players": [
+    "Ranger"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-9b5c-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "HC's split by the back door: one player (Ranger) against 1 defending (8 Monk)"
+   }
+  },
+  {
+   "id": "L144",
+   "rid": "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96",
+   "match": "HC v Team, Imperial",
+   "team": "HC",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    132,
+    252
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-9b5c-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; since R-510 the same split is told from when it sets out (10 s earlier), so the check now asks for the split and its numbers over the same stretch.",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L145",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    354,
+    366
+   ],
+   "players": [
+    "Ritualist",
+    "AoB Derv",
+    "8 Monk",
+    "Hammer",
+    "Dervish"
+   ],
+   "n": 5,
+   "source": {
+    "row": "f1-a8ba-15",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the back door: 5 players (Ritualist, AoB Derv, 8 Monk, Hammer, Dervish) against 2 defending (7 Monk (WoC), 8 Monk)"
+   }
+  },
+  {
+   "id": "L146",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    354,
+    366
+   ],
+   "source": {
+    "row": "f1-a8ba-15",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L147",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    360,
+    420
+   ],
+   "source": {
+    "row": "f1-a8ba-15",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 6:00 to 7:00 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 13, 'more: some never within casting range defend it too'): all eight of 옷옷옷옷 defend RACK's split; his words: 'High Council full collapsed, all 8 players end up killing the split.'",
+    "checks": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "L148",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    88,
+    100
+   ],
+   "players": [
+    "Ritualist",
+    "AoB Derv",
+    "8 Monk",
+    "Dervish"
+   ],
+   "n": 4,
+   "source": {
+    "row": "f1-a8ba-3",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the back door: 4 players (Ritualist, AoB Derv, 8 Monk, Dervish) against 2 defending (7 Monk (WoC), 8 Monk)"
+   }
+  },
+  {
+   "id": "L149",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    94,
+    128
+   ],
+   "n": 4,
+   "source": {
+    "row": "f1-a8ba-3",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L150",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    882,
+    894
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-a8ba-34",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "RACK's split by the front door: one player (Dervish) against 1 defending (7 Monk (WoC))"
+   }
+  },
+  {
+   "id": "L151",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    888,
+    972
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-a8ba-34",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; since R-510 the same split is told from when it sets out (10 s earlier), so the check now asks for the split and its numbers over the same stretch.",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L152",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    96,
+    121
+   ],
+   "source": {
+    "row": "f1-a8ba-missed-1",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 1:51 (Classic, missed): 옷옷옷옷 full team collapses through front door on RACK's split and kills rit and derv.",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L153",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    255,
+    280
+   ],
+   "n": 5,
+   "source": {
+    "row": "f1-a8ba-missed-2",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 4:30 (Classic, missed): clear split of 5 out backdoor for RACK",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L154",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    264,
+    289
+   ],
+   "source": {
+    "row": "f1-a8ba-missed-3",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 4:39 (Classic, missed): clear fullteam collapse out of frontdoor to backdoor to try to catch RACK split",
+    "checks": [
+     0
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L155",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    346,
+    371
+   ],
+   "source": {
+    "row": "f1-a8ba-missed-4",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 6:01 (Classic, missed): clear fullteam collapse out of portal to try to catch RACK split",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L156",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    476,
+    501
+   ],
+   "n": 5,
+   "source": {
+    "row": "f1-a8ba-missed-5",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 8:11 (Classic, missed): 5 man split for RACK out backdoor",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L157",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    481,
+    506
+   ],
+   "source": {
+    "row": "f1-a8ba-missed-6",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 8:16 (Classic, missed): full team collapse by 옷옷옷옷 through portal on RACK split",
+    "checks": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "L158",
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Solitude",
+   "team": "RACK",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    577,
+    602
+   ],
+   "n": 5,
+   "source": {
+    "row": "f1-a8ba-missed-7",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "옷옷옷옷 v RACK 9:52 (Classic, missed): 5 man split out backdoor by RACK",
+    "checks": [
+     0
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L159",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    318,
+    330
+   ],
+   "players": [
+    "Ranger",
+    "Ritualist"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-b870-16",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Ranger, Ritualist) against 4 defending (Hammer, Ranger, Ritualist 2, Ritualist 1)"
+   }
+  },
+  {
+   "id": "L160",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    318,
+    330
+   ],
+   "source": {
+    "row": "f1-b870-16",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L161",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    384,
+    396
+   ],
+   "players": [
+    "AoB Derv",
+    "Ritualist"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-b870-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (AoB Derv, Ritualist, Ranger) against 2 defending (Ritualist 2, Prot)"
+   }
+  },
+  {
+   "id": "L162",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    384,
+    396
+   ],
+   "source": {
+    "row": "f1-b870-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L163",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "hold",
+   "kind": "joins",
+   "player": "Ranger",
+   "t": [
+    410,
+    434
+   ],
+   "source": {
+    "row": "f1-b870-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Ranger (hold) joins the split at 7:02",
+    "also": [
+     {
+      "ruling": "R-1124",
+      "words": "(3) a player is on the split from when he arrives: hold v Men 6:30, the Ranger joins at 7:02",
+      "basis": "his ruling"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L164",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    416,
+    428
+   ],
+   "source": {
+    "row": "f1-b870-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L165",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    440,
+    452
+   ],
+   "source": {
+    "row": "f1-b870-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "L166",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "hold",
+   "kind": "leaves",
+   "player": "Ranger",
+   "t": [
+    480,
+    504
+   ],
+   "source": {
+    "row": "f1-b870-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Ranger (hold) leaves the split at 8:12"
+   }
+  },
+  {
+   "id": "L167",
+   "rid": "b870f84e-b838-5f2a-ae83-b1e25499d9ee",
+   "match": "hold v Men, Uncharted",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    486,
+    498
+   ],
+   "source": {
+    "row": "f1-b870-20",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "L168",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    430,
+    442
+   ],
+   "players": [
+    "Hammer",
+    "Mes/A",
+    "Dervish",
+    "8 Monk"
+   ],
+   "n": 4,
+   "source": {
+    "row": "f1-c19f-15",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "NwAy's push team at the front door (its defence team at home): 4 players (Hammer, Mes/A, Dervish, 8 Monk)"
+   }
+  },
+  {
+   "id": "L169",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    430,
+    442
+   ],
+   "source": {
+    "row": "f1-c19f-15",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L170",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    0,
+    12
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-c19f-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "NwAy's split by the back door: one player (Dervish) against 0 defending"
+   }
+  },
+  {
+   "id": "L171",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    0,
+    12
+   ],
+   "source": {
+    "row": "f1-c19f-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L172",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    758,
+    770
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-c19f-30",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "NwAy's split by the back door: one player (Dervish) against 1 defending (8 Monk)"
+   }
+  },
+  {
+   "id": "L173",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    758,
+    770
+   ],
+   "source": {
+    "row": "f1-c19f-30",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L174",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "joins",
+   "player": "AoB Derv",
+   "t": [
+    796,
+    820
+   ],
+   "source": {
+    "row": "f1-c19f-30",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "AoB Derv (NwAy) join the split at 13:28"
+   }
+  },
+  {
+   "id": "L175",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "joins",
+   "player": "Stand Mes",
+   "t": [
+    796,
+    820
+   ],
+   "source": {
+    "row": "f1-c19f-30",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Stand Mes (NwAy) join the split at 13:28"
+   }
+  },
+  {
+   "id": "L176",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    802,
+    814
+   ],
+   "source": {
+    "row": "f1-c19f-30",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "L177",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    822,
+    834
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-c19f-34",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "NwAy's split by the back door: one player (Dervish) against 2 defending (Mes/A, 8 Monk)"
+   }
+  },
+  {
+   "id": "L178",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    822,
+    834
+   ],
+   "source": {
+    "row": "f1-c19f-34",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L179",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    32,
+    44
+   ],
+   "players": [
+    "Mes/A",
+    "Dervish",
+    "8 Monk",
+    "Hammer"
+   ],
+   "n": 4,
+   "source": {
+    "row": "f1-c19f-4",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "NwAy's split by the back door: 4 players (Mes/A, Dervish, 8 Monk, Hammer) against 3 defending (Mes/A, 8 Monk, Prot)"
+   }
+  },
+  {
+   "id": "L180",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    32,
+    44
+   ],
+   "source": {
+    "row": "f1-c19f-4",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L181",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    50,
+    62
+   ],
+   "source": {
+    "row": "f1-c19f-4",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "L182",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "leaves",
+   "player": "Hammer",
+   "t": [
+    118,
+    142
+   ],
+   "source": {
+    "row": "f1-c19f-4",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Hammer (NwAy) leaves the split at 2:10"
+   }
+  },
+  {
+   "id": "L183",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    124,
+    136
+   ],
+   "source": {
+    "row": "f1-c19f-4",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "L184",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    198,
+    210
+   ],
+   "players": [
+    "8 Monk",
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Air Ele, Fire Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L185",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    198,
+    210
+   ],
+   "source": {
+    "row": "f1-d492-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L186",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    264,
+    276
+   ],
+   "players": [
+    "8 Monk",
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-12",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Air Ele, Fire Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L187",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    264,
+    276
+   ],
+   "source": {
+    "row": "f1-d492-12",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L188",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    326,
+    338
+   ],
+   "players": [
+    "8 Monk",
+    "Fire Ele",
+    "Air Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-14",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Fire Ele, Air Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L189",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    326,
+    338
+   ],
+   "source": {
+    "row": "f1-d492-14",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L190",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    474,
+    486
+   ],
+   "players": [
+    "8 Monk",
+    "Air Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-d492-21",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (8 Monk, Air Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L191",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    474,
+    486
+   ],
+   "source": {
+    "row": "f1-d492-21",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L192",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    526,
+    538
+   ],
+   "players": [
+    "Air Ele",
+    "8 Monk",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-24",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Air Ele, 8 Monk, Fire Ele)"
+   }
+  },
+  {
+   "id": "L193",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    526,
+    538
+   ],
+   "source": {
+    "row": "f1-d492-24",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L194",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    598,
+    610
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele",
+    "8 Monk"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-27",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Fire Ele, Air Ele, 8 Monk) against 2 defending (Water Ele, Prot)"
+   }
+  },
+  {
+   "id": "L195",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    598,
+    610
+   ],
+   "source": {
+    "row": "f1-d492-27",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L196",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    618,
+    630
+   ],
+   "source": {
+    "row": "f1-d492-27",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L197",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "joins",
+   "player": "Water Ele",
+   "t": [
+    642,
+    666
+   ],
+   "source": {
+    "row": "f1-d492-27",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Water Ele (hold) joins the split at 10:54"
+   }
+  },
+  {
+   "id": "L198",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    654,
+    666
+   ],
+   "source": {
+    "row": "f1-d492-27",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "hold v RACK 10:54 to 11:06: 'For the water ele, go with your recommendation.' (Fable Analysis 29's read 9, option a, R-1110, https://gvg.report/report/d492aa6c-a12b-5bce-a5ec-9ada965676f0#map): hold's split is its Fire Ele, Air Ele and 8 Monk throughout, three players, no Water Ele",
+    "checks": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "L199",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    40,
+    52
+   ],
+   "players": [
+    "8 Monk",
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-3",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Air Ele, Fire Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L200",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    40,
+    52
+   ],
+   "source": {
+    "row": "f1-d492-3",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L201",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    716,
+    728
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele",
+    "8 Monk"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-30",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Fire Ele, Air Ele, 8 Monk)"
+   }
+  },
+  {
+   "id": "L202",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    716,
+    728
+   ],
+   "source": {
+    "row": "f1-d492-30",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L203",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    754,
+    766
+   ],
+   "players": [
+    "Air Ele"
+   ],
+   "n": 1,
+   "source": {
+    "row": "f1-d492-33",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: one player (Air Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L204",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    754,
+    766
+   ],
+   "source": {
+    "row": "f1-d492-33",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L205",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1120,
+    1132
+   ],
+   "players": [
+    "8 Monk",
+    "Fire Ele",
+    "Air Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-45",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Fire Ele, Air Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L206",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1120,
+    1132
+   ],
+   "source": {
+    "row": "f1-d492-45",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L207",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1182,
+    1194
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele",
+    "8 Monk"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-47",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Fire Ele, Air Ele, 8 Monk) against 0 defending"
+   }
+  },
+  {
+   "id": "L208",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1182,
+    1194
+   ],
+   "source": {
+    "row": "f1-d492-47",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L209",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    130,
+    142
+   ],
+   "players": [
+    "8 Monk",
+    "Fire Ele",
+    "Air Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Fire Ele, Air Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L210",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    130,
+    142
+   ],
+   "source": {
+    "row": "f1-d492-5",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L211",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1212,
+    1224
+   ],
+   "players": [
+    "Air Ele",
+    "8 Monk",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-50",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Air Ele, 8 Monk, Fire Ele) against 2 defending (Water Ele, Prot)"
+   }
+  },
+  {
+   "id": "L212",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1212,
+    1224
+   ],
+   "source": {
+    "row": "f1-d492-50",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L213",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "either",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1224,
+    1236
+   ],
+   "source": {
+    "row": "f1-d492-50",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     2
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L214",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1240,
+    1252
+   ],
+   "players": [
+    "8 Monk",
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-51",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (8 Monk, Air Ele, Fire Ele)"
+   }
+  },
+  {
+   "id": "L215",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1240,
+    1252
+   ],
+   "source": {
+    "row": "f1-d492-51",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L216",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1346,
+    1358
+   ],
+   "players": [
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-d492-54",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Air Ele, Fire Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L217",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1346,
+    1358
+   ],
+   "source": {
+    "row": "f1-d492-54",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L218",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1376,
+    1388
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-d492-55",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Fire Ele, Air Ele) against 1 defending (Water Ele)"
+   }
+  },
+  {
+   "id": "L219",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1376,
+    1388
+   ],
+   "source": {
+    "row": "f1-d492-55",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "L220",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1380,
+    1392
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "f1-d492-56",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: two players (Fire Ele, Air Ele)"
+   }
+  },
+  {
+   "id": "L221",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1380,
+    1392
+   ],
+   "source": {
+    "row": "f1-d492-56",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L222",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1458,
+    1470
+   ],
+   "players": [
+    "Air Ele",
+    "Mesmer",
+    "Fire Ele",
+    "Water Ele"
+   ],
+   "n": 4,
+   "source": {
+    "row": "f1-d492-60",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: 4 players (Air Ele, Mesmer, Fire Ele, Water Ele) against 0 defending"
+   }
+  },
+  {
+   "id": "L223",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "begins": true,
+   "t": [
+    1458,
+    1470
+   ],
+   "source": {
+    "row": "f1-d492-60",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "L224",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1488,
+    1500
+   ],
+   "players": [
+    "Fire Ele",
+    "Air Ele",
+    "Mesmer"
+   ],
+   "n": 3,
+   "source": {
+    "row": "f1-d492-64",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "hold's split by the back door: three players (Fire Ele, Air Ele, Mesmer) against 2 defending (Prot, Water Ele)"
+   }
+  },
+  {
+   "id": "L225",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1488,
+    1500
+   ],
+   "source": {
+    "row": "f1-d492-64",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "a check of the row",
+    "words": "his mark: correct",
+    "checks": [
+     0,
+     1,
+     2
+    ]
+   },
+   "mended": "the start (the line read as on in the window, not beginning in it) left out: on r8-label's records the line was not met (none), and the row passes there"
+  },
+  {
+   "id": "L226",
+   "rid": "efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6",
+   "match": "hold v Dz, Uncharted",
+   "team": "hold",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    60,
+    64
+   ],
+   "players": [
+    "Ritualist"
+   ],
+   "n": 1,
+   "source": {
+    "row": "p5-1",
+    "set": "p5",
+    "card": "set-4 card 1",
+    "words": "right as told: hold's split of one (the Ritualist) from 1:02 to 1:30",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L227",
+   "rid": "efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6",
+   "match": "hold v Dz, Uncharted",
+   "team": "Dz",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    236,
+    240
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 1,
+   "door": "back door",
+   "source": {
+    "row": "p5-1",
+    "set": "p5",
+    "card": "set-4 card 1",
+    "words": "right as told: Dz's split of one (the Dervish) at hold's back door from 3:58",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L228",
+   "rid": "617aa3df-f264-553b-afe2-b9f5cb7068c2",
+   "match": "Apes v BcS, Uncharted",
+   "team": "BcS",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    1258,
+    1276
+   ],
+   "door": "front door",
+   "n": 4,
+   "source": {
+    "row": "p5-11",
+    "set": "p5",
+    "card": "set-4 card 11",
+    "words": "partly correct. The four of BcS at Ape's frontdoor are mainteam I think.",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L229",
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted",
+   "team": "Apes",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    418,
+    446
+   ],
+   "n": 5,
+   "door": "back door",
+   "source": {
+    "row": "p5-12",
+    "set": "p5",
+    "card": "set-4 card 12",
+    "words": "partly right: five of Apes on a split at cope's back door (his correction is of where cope's four fight, Apes's pit)",
+    "basis": "the card's split, which his words leave standing"
+   }
+  },
+  {
+   "id": "L230",
+   "rid": "9d84b1e6-6aef-5d0c-a417-fb87875add27",
+   "match": "BcS v hook, Meditation",
+   "team": "hook",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    390,
+    412
+   ],
+   "n": 4,
+   "door": "back door",
+   "source": {
+    "row": "p5-14",
+    "set": "p5",
+    "card": "set-4 card 14",
+    "words": "partly right: four of hook at BcS's back door, against five of BcS ('BcS has 5 defending the split')",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L231",
+   "rid": "84586253-61c8-5848-ad75-1bfda24302ba",
+   "match": "OG v cope, Uncharted",
+   "team": "OG",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    700,
+    732
+   ],
+   "door": "back door",
+   "source": {
+    "row": "p5-17",
+    "set": "p5",
+    "card": "set-4 card 17",
+    "words": "partly right ('Just too messy, not really a fight or important moment'): OG's split at cope's back door, which his words leave standing",
+    "basis": "the card's split, which his words leave standing"
+   }
+  },
+  {
+   "id": "L232",
+   "rid": "2c764dac-d2cb-50e3-a072-6b5b3bb9b633",
+   "match": "Team v BcS, Solitude",
+   "team": "Team",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    88,
+    108
+   ],
+   "players": [
+    "Hammer"
+   ],
+   "source": {
+    "row": "p5-20",
+    "set": "p5",
+    "card": "set-4 card 20",
+    "words": "7v4 is correct, Team's hammer is flag pushing BcS's mesmer I think.",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L233",
+   "rid": "2c764dac-d2cb-50e3-a072-6b5b3bb9b633",
+   "match": "Team v BcS, Solitude",
+   "team": "BcS",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    88,
+    108
+   ],
+   "source": {
+    "row": "p5-20",
+    "set": "p5",
+    "card": "set-4 card 20",
+    "words": "7v4 is correct: seven of BcS in one fight against four of Team",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L234",
+   "rid": "a0d60daa-0700-5a31-a1f5-495c0db986df",
+   "match": "ohno v NwAy, Weeping Stone",
+   "team": "ohno",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    86,
+    110
+   ],
+   "n": 5,
+   "door": "back door",
+   "source": {
+    "row": "p5-22",
+    "set": "p5",
+    "card": "set-4 card 22",
+    "words": "right as told; what the card leaves out: '5v4 split backdoor'",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L235",
+   "rid": "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d",
+   "match": "옷옷옷옷 v Team, Uncharted",
+   "team": "Team",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    1056,
+    1072
+   ],
+   "players": [
+    "Hammer"
+   ],
+   "source": {
+    "row": "p5-6",
+    "set": "p5",
+    "card": "set-4 card 6",
+    "words": "two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L236",
+   "rid": "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d",
+   "match": "옷옷옷옷 v Team, Uncharted",
+   "team": "Team",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    1056,
+    1072
+   ],
+   "players": [
+    "7 Monk"
+   ],
+   "source": {
+    "row": "p5-6",
+    "set": "p5",
+    "card": "set-4 card 6",
+    "words": "two (Ranger, 8 Monk); Hammer and 7 Monk are in the field fight",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L237",
+   "rid": "c8e26dc9-8cfb-5a36-aa1a-38f8c416753d",
+   "match": "옷옷옷옷 v Team, Uncharted",
+   "team": "옷옷옷옷",
+   "kind": "two splits",
+   "how": "at",
+   "t": [
+    1070,
+    1084
+   ],
+   "groups": [
+    {
+     "players": [
+      "Air Ele"
+     ],
+     "n": 1,
+     "door": "back door"
+    },
+    {
+     "players": [
+      "Mesmer",
+      "Prot",
+      "Fire Ele",
+      "8 Monk"
+     ],
+     "n": 4,
+     "door": "front door"
+    }
+   ],
+   "also": [
+    {
+     "ruling": "R-1124",
+     "words": "(1) two doors, or two bases, are two splits",
+     "basis": "his ruling"
+    }
+   ],
+   "source": {
+    "row": "p5-7",
+    "set": "p5",
+    "card": "set-4 card 7",
+    "words": "four and one (two groups): four at Team's front door (Mesmer, Prot, Fire Ele, 8 Monk), the Air Ele alone at the back door",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L238",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "name",
+   "how": "at",
+   "t": [
+    640,
+    668
+   ],
+   "includes": [
+    "Mesmer"
+   ],
+   "source": {
+    "row": "p5-8",
+    "set": "p5",
+    "card": "set-4 card 8",
+    "words": "in the main fight (three defend): hold's Mesmer is in the main fight, not defending Men's split",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L239",
+   "rid": "cd870ad3-52e8-5de9-a73a-897015fab0dc",
+   "match": "Crew v cope, Uncharted Isle",
+   "team": "Crew",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    916,
+    920
+   ],
+   "players": [
+    "Hammer",
+    "Mes/A",
+    "8 Monk",
+    "Ranger"
+   ],
+   "n": 4,
+   "source": {
+    "row": "p6-14",
+    "set": "p6",
+    "card": "set-5 card 14",
+    "words": "exactly those within casting range of it in the 30 s: one defence for Crew's Hammer, Mes/A and 8 Monk at cope's pit and the Ranger at cope's back door (read 5, section 1, 7)",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L240",
+   "rid": "ad75813a-2393-56f4-aee1-975ff4c85196",
+   "match": "Men v hook, Nomad's Isle",
+   "team": "Men",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    322,
+    326
+   ],
+   "players": [
+    "Air Ele 1",
+    "Fire Ele"
+   ],
+   "n": 2,
+   "source": {
+    "row": "p6-15",
+    "set": "p6",
+    "card": "set-5 card 15",
+    "words": "exactly those within casting range of it in the 30 s: one defence for Men's Air Ele 1 at hook's back door and Fire Ele at hook's pit (read 5, section 1, 7)",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L241",
+   "rid": "862d6629-38f3-5359-a885-0285354ce534",
+   "match": "NwAy v Men, Corrupted Isle",
+   "team": "Men",
+   "kind": "joins",
+   "how": "at",
+   "t": [
+    716,
+    728
+   ],
+   "player": "Prot",
+   "source": {
+    "row": "p6-7",
+    "set": "p6",
+    "card": "set-5 card 7",
+    "words": "Men's 6 joins the split at around 12:02 and leave around 12:23 (party slot 6: the Prot)",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L242",
+   "rid": "862d6629-38f3-5359-a885-0285354ce534",
+   "match": "NwAy v Men, Corrupted Isle",
+   "team": "Men",
+   "kind": "leaves",
+   "how": "at",
+   "t": [
+    737,
+    749
+   ],
+   "player": "Prot",
+   "source": {
+    "row": "p6-7",
+    "set": "p6",
+    "card": "set-5 card 7",
+    "words": "Men's 6 joins the split at around 12:02 and leave around 12:23 (party slot 6: the Prot)",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L243",
+   "rid": "efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6",
+   "match": "hold v Dz, Uncharted",
+   "team": "Dz",
+   "kind": "split",
+   "how": "every",
+   "t": [
+    88,
+    228
+   ],
+   "players": [
+    "Dervish"
+   ],
+   "n": 1,
+   "source": {
+    "ruling": "R-1117",
+    "words": "hold v Dz from about 1:28 to 3:50 is Dz's split of one: the Dervish, from the moment he is on hold's side, with hold's Ritualist defending",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L244",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "team": "RACK",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    22,
+    60
+   ],
+   "players": [
+    "Dervish",
+    "Ritualist"
+   ],
+   "door": "back door",
+   "source": {
+    "ruling": "R-1124",
+    "words": "(3) a player is on the split from when he arrives: RACK v hdm 0:32, the Dervish and Ritualist come in apart (f1-d06e-2: RACK's split by the back door, the Dervish and Ritualist, marked correct)",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L245",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "team": "cope",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    136,
+    140
+   ],
+   "players": [
+    "Ranger",
+    "Hammer",
+    "Prot"
+   ],
+   "n": 3,
+   "source": {
+    "ruling": "R-1124",
+    "words": "(2) strung out at one door, or on the way in by one lane, is one split: HC v cope 2:18, cope's Ranger apart from the Hammer and Prot at HC's front door",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L246",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    402,
+    406
+   ],
+   "players": [
+    "Hammer",
+    "Ritualist"
+   ],
+   "n": 2,
+   "source": {
+    "ruling": "R-1124",
+    "words": "(2) strung out at one door, or on the way in by one lane, is one split: Dz v Team 6:44, Team's Hammer and Ritualist apart at Dz's back door",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L247",
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's",
+   "team": "Team",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    412,
+    416
+   ],
+   "players": [
+    "Hammer",
+    "Ritualist",
+    "Stand Mes",
+    "Warrior"
+   ],
+   "n": 4,
+   "source": {
+    "ruling": "R-1124",
+    "words": "(2) strung out at one door, or on the way in by one lane, is one split: Dz v Team 6:54, Team's Hammer ahead of the Ritualist, Stand Mes and Warrior at Dz's back door",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L248",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "team": "NwAy",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    434,
+    438
+   ],
+   "players": [
+    "Hammer",
+    "8 Monk",
+    "Mes/A",
+    "Dervish"
+   ],
+   "n": 4,
+   "source": {
+    "ruling": "R-1124",
+    "words": "(2) strung out at one door, or on the way in by one lane, is one split: Men v NwAy 7:16, NwAy's Hammer at Men's front door with the 8 Monk, Mes/A and Dervish in the base",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L249",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    556,
+    560
+   ],
+   "players": [
+    "8 Monk",
+    "Air Ele",
+    "Fire Ele"
+   ],
+   "n": 3,
+   "source": {
+    "ruling": "R-1124",
+    "words": "(2) strung out at one door, or on the way in by one lane, is one split: Men v hold 9:18, hold's 8 Monk and Air Ele in the field with the Fire Ele ahead at Men's back door",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L250",
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's",
+   "team": "RACK",
+   "kind": "two splits",
+   "how": "at",
+   "t": [
+    1090,
+    1098
+   ],
+   "groups": [
+    {
+     "players": [
+      "Ranger"
+     ],
+     "n": 1
+    },
+    {
+     "n": 3
+    }
+   ],
+   "source": {
+    "ruling": "R-1124",
+    "words": "(1) two doors, or two bases, are two splits: Men v RACK 18:14, three of RACK at one base's front door and the Ranger at the other's",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L251",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "Men",
+   "kind": "name",
+   "how": "at",
+   "t": [
+    788,
+    800
+   ],
+   "includes": [
+    "7 Monk",
+    "Ritualist 2",
+    "AoB Derv"
+   ],
+   "source": {
+    "ruling": "R-1129",
+    "words": "the 7 Monk, Ritualist 2 and AoB Derv who stay at the door are Men's main team, outnumbered (5 v 7, then 6 v 7 from 13:24), with the rest strung out behind on the same lane",
+    "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L252",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "Men",
+   "kind": "no split",
+   "how": "at",
+   "t": [
+    788,
+    800
+   ],
+   "players": [
+    "7 Monk"
+   ],
+   "source": {
+    "ruling": "R-1129",
+    "words": "the 7 Monk, Ritualist 2 and AoB Derv who stay at hold's back door are Men's main team, not a split (f1-572c-44 as he first marked it)",
+    "basis": "his ruling"
+   }
+  }
+ ],
+ "left_out": [
+  {
+   "id": "X01",
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Meditation",
+   "team": "hold",
+   "kind": "split",
+   "how": "record",
+   "t": [
+    1006,
+    1031
+   ],
+   "players": [
+    "Fire Ele"
+   ],
+   "source": {
+    "row": "f1-572c-missed-5",
+    "set": "f1",
+    "mark": "missed",
+    "basis": "a check of the row",
+    "words": "Men v hold 17:01 (Classic, missed): 'fire ele splits front door' (built 2026-11-18: a split out of a base its team is held in is told from 4 s after its player goes out past his doors, 17:02 here). Confirmed by him on 2026-11-18: 'Yes, that timing looks about right for the fire ele split.' It binds",
+    "checks": [
+     0
+    ]
+   },
+   "left_out": "not met on r8-label's records (none), and the row passes review.py there: the play is told otherwise than its record"
+  },
+  {
+   "id": "X02",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "leaves",
+   "player": "Ritualist",
+   "t": [
+    210,
+    234
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Ritualist (RACK) leave the split at 3:42"
+   },
+   "left_out": "not met on r8-label's records (on from 0:46 to 8:04), and the row passes review.py there: the play is told otherwise than its record"
+  },
+  {
+   "id": "X03",
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Meditation",
+   "first17": true,
+   "team": "RACK",
+   "kind": "joins",
+   "player": "Ritualist",
+   "t": [
+    222,
+    246
+   ],
+   "source": {
+    "row": "f1-d06e-2",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Ritualist (RACK) join the split at 3:54"
+   },
+   "left_out": "not met on r8-label's records (on from 0:46 to 8:04), and the row passes review.py there: the play is told otherwise than its record"
+  },
+  {
+   "id": "X04",
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial",
+   "team": "hold",
+   "kind": "leaves",
+   "player": "Water Ele",
+   "t": [
+    654,
+    678
+   ],
+   "source": {
+    "row": "f1-d492-27",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Water Ele (hold) leaves the split at 11:06"
+   },
+   "left_out": "not met on r8-label's records (on from 10:54 to 11:24; on from 12:24 to 12:54; on from 24:24 to 24:46), and the row passes review.py there: the play is told otherwise than its record"
+  },
+  {
+   "id": "X05",
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's",
+   "first17": true,
+   "team": "cope",
+   "kind": "leaves",
+   "player": "Prot",
+   "t": [
+    176,
+    200
+   ],
+   "source": {
+    "row": "f1-3d0f-13",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Prot (cope) leaves the split at 3:08"
+   },
+   "left_out": "not met on r8-label's records (on from 1:58 to 3:24), and the row passes review.py there: the play is told otherwise than its record"
+  },
+  {
+   "id": "X06",
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted",
+   "first17": true,
+   "team": "NwAy",
+   "kind": "joins",
+   "player": "Mes/A",
+   "t": [
+    358,
+    382
+   ],
+   "source": {
+    "row": "f1-c19f-10",
+    "set": "f1",
+    "mark": "correct",
+    "basis": "the row as shown, marked correct",
+    "words": "Mes/A (NwAy) join the split at 6:10"
+   },
+   "left_out": "not met on r8-label's records (on from 0:38 to 2:50; on from 2:56 to 4:20; on from 4:22 to 4:44; on from 11:02 to 12:06), and the row passes review.py there: the play is told otherwise than its record"
+  }
+ ]
+}
