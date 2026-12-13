@@ -5,7 +5,7 @@ hypotheses lead, R-1039), with Fable Analysis reading each batch before he sees 
 from a second commentary of his and/or a new blind set for him to mark (R-1145, amending R-1038). The queue had not been touched since 7
 December (`docs/fable/fa46-read-2.md`, section 1). Every test owed or next, with where it came from. A test leaves this page only when its
 result is filed (the page named) or it gets a permanent answer agreed with Denning. Fable Analysis keeps the order; the co-ordinator starts
-the builders. Results already filed are in `docs/fable/DIRECTION.md` and `docs/opus/hypotheses-*.md` (set 2's, H49 to H61, in
+the builders. Results already filed are in `docs/fable/RESULTS.md` and `docs/opus/hypotheses-*.md` (set 2's, H49 to H61, in
 `hypotheses-12.md`).
 
 **Rules of the queue.**
