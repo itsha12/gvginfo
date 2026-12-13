@@ -8,11 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. Two questions from Fable Analysis 43 read 1 (docs/fable/fa43-read-1.md section 6), put 12 Dec: Q1 set 6 card 5 again
-   (Apes v cope, Tolkano 1792700243996287 at 4:23-4:34): does cope's Necromancer join the five at Apes's back door, a, or
-   not, b (no recommendation); Q2 Burning Isle, what killing the sentinels is for: store the kill and its cost and let
-   the data say, a, or his line on what a team gains, b (recommended b). Said to him: R-1139 read also on Dz v Team 3:34
-   and 5:26 and Men v RACK 3:30, which he marked splits.
+1. Nothing on a ruling: Fable Analysis 43's two questions answered (R-1142, R-1143, 12 Dec).
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
