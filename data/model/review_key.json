@@ -29539,48 +29539,6 @@
    ],
    "checks": [
     {
-     "has": {
-      "play": "split",
-      "team": "hold",
-      "start": [
-       1488,
-       1500
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true
-    },
-    {
-     "has": {
-      "play": "split",
-      "team": "RACK",
-      "start": [
-       1488,
-       1500
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true
-    },
-    {
-     "has": {
-      "play": "split",
-      "team": "RACK",
-      "start": [
-       1488,
-       1500
-      ]
-     },
-     "want": {
-      "clear": null
-     },
-     "auto": true
-    },
-    {
      "none": {
       "play": "split",
       "side": "defender",
@@ -29600,7 +29558,54 @@
     "said": "8 and 6 were going back to defend but the split never engaged, and the defenders never did anything. If defenders eventually got into pit and prevented hold's, I would have said 6 and 8 defending. They were going back to defend but I don't think they ever counted as \"defending\".",
     "choice_text": "exactly those within casting range of it in the 30 s"
    },
-   "note": "His set-5 card 1 changes this row's defenders: nobody of RACK defends (was Prot and Water Ele). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then."
+   "note": "His set-5 card 1 changes this row's defenders: nobody of RACK defends (was Prot and Water Ele). Written 2026-12-12 before step 5 is built. From Fable Analysis 42's read 7, section 1, the row checks his set-5 words only (set 5 card 1, row p6-1): the three automatic checks of the play's start are under retired_checks. It cannot pass on a branch that still tells the old defence; it is one of the five rows that wait for the cut.",
+   "retired_checks": [
+    {
+     "has": {
+      "play": "split",
+      "team": "hold",
+      "start": [
+       1488,
+       1500
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-12: Fable Analysis 42's read 7, section 1 (for the co-ordinator): the row checks only his set-5 words (card 1: nobody of RACK defends); this automatic check of the play's start, from his earlier correct mark on the old reading, comes out"
+    },
+    {
+     "has": {
+      "play": "split",
+      "team": "RACK",
+      "start": [
+       1488,
+       1500
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-12: Fable Analysis 42's read 7, section 1 (for the co-ordinator): the row checks only his set-5 words (card 1: nobody of RACK defends); this automatic check of the play's start, from his earlier correct mark on the old reading, comes out"
+    },
+    {
+     "has": {
+      "play": "split",
+      "team": "RACK",
+      "start": [
+       1488,
+       1500
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-12: Fable Analysis 42's read 7, section 1 (for the co-ordinator): the row checks only his set-5 words (card 1: nobody of RACK defends); this automatic check of the play's start, from his earlier correct mark on the old reading, comes out"
+    }
+   ]
   },
   {
    "id": "f1-d492-notes",
