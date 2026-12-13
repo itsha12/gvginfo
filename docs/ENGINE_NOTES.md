@@ -61,6 +61,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 53. The monks on every fight of a divided team (round 8, step 1; R-1127; `Moments.fight_monks`, a stored fact), and the label: his order of the name (R-1129 to R-1133; `Moments.name_label`, a stored fact)
 - 55. Who defends a split (round 8, steps 5 and 5b; R-512, R-519, R-1110; `jobs.defence`): stored as a label, read by nothing; round 9 (R9-1): the defenders named in the plays
 - 56. The stay, stored (round 9, R9-8; R-1151, R-1162, R-546; `decisions.stays`): beside the record of decisions, read by no play
+- 57. Each fight's own state (round 10, item 7; `fightstate.py`): the fight state over each fight's own players, beside the whole team's, read by nothing
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3387,3 +3388,41 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   37.9 usual. The stays called off are those where the kills are not coming (his "both", R-1151's answer 3).
 - **Not built:** the usual kills on the stay's terms (the table pass prices them); R-1161's cut of "a flag already in
   hand" by the stand theirs (needs the stand by the second: the flag design).
+
+### 57. Each fight's own state (round 10, item 7; Fable Analysis 61's read, section 1, items 6 and 7; R-496, R-460; `fightstate.py`, branch `r10-d`): stored beside the whole team's figure, read by nothing
+
+- **Report part / grid row:** "The main fight while a split is out" and "Splits and their answer" (who is winning each
+  fight). The whole-team figure (the win model's `fight_state`) sums every player, so a team whose split stands in the
+  enemy's pit reads as losing its main fight (P3: with its own split out the whole team reads in the lowest third in 43%
+  of readings against 33% for the main fight).
+- **Built (`fightstate.py` only):** the same held-out predictions as before, kept per player as well as summed.
+  `_save` writes the team sums exactly as before (`<rid>.json`, the old figure: unchanged, so the win model's tables are
+  unchanged) and beside it `<rid>.players.json`: each player's risk of dying in the next 10 s every 5 s, by his role name
+  within his team (unique in a match; two rows of one player at one second stop the build, R-460). `fight_states(rid, M)`
+  writes `<rid>.fights.json`: every 5 s, every group `Moments.fights` names (as the engine reads them, with the fights
+  switch as it stands), with its numbers, players, place, and for each team in it the other side's expected deaths less
+  its own over that group's players only; `main` names the team(s) whose main fight it is (the group holding most of
+  that team's living main team, `Moments.main_team`; none while it has none alive). A fight's player with no prediction
+  is named under `unread`, never counted as nought silently. `fight_diff(rid, t, tag, ids, m)` gives the figure for any
+  set of players. No cut for "losing" is drawn (P3: the asked cut .02 sits near the 67th percentile; the cut is the
+  fight state's own matter).
+- **When it is written:** `players.json` with the predictions (`build`, `build_group`, `build_extra`: the Train batch's
+  prepare job, `learning.fightstate_extra`). `fights.json` needs each match's `Moments` (about 6 s a match): it is a
+  separate step, `fightstate.py fights [--jobs N]` or `build_fights(ids)`, or on first asking (`fight_states`). Its
+  folder is the predictions' (`_dir`, keyed by the measurement layer and the training set), so a stale record is never
+  read. Which job runs the step is for the co-ordinator (a trial builds no predictions).
+- **The cost in prepared data** (115 games): the team sums 9.2 KiB a match (1.4 gzipped); the per-player figure 31.4
+  KiB (6.3 gzipped); the fights record 114 KiB (4.8 gzipped). At 1,106 trained matches about 35 MB and 125 MB on disk,
+  7 MB and 5 MB in the `cache` branch's gzipped tar.
+- **Tested** on a scratch training set (P3's: the 82 development games and the named games, six groups, a scratch
+  cache): the per-player figures equal P3's scratch fit at all 414,111 readings; the team sums equal the per-player sums
+  to rounding (largest gap 0.0008 over 53,636 readings); 0 fight players unread. Team v TFS 7:10 to 7:50 for Team: whole
+  +0.08 (4v4 at TFS's front door +0.03, the main fight; 3v4 at TFS's pit +0.05), 7:20 -0.01 (3v4 at the pit -0.04, 3v3
+  on the field +0.02), 7:30 +0.07, 7:40 +0.14 (5v4 at the flag stand +0.13), 7:50 +0.54 (5v3 at the flag stand +0.52):
+  the turn is the flag-stand fight, as P3 had it. Book v hold 17:38: whole -0.67, 2v7 at Book's pit -0.65 (17:28: -0.31,
+  3v7 -0.30). Lane 2's forty printed (`r10-build-d.md`). On the 82, whole against main fight every 5 s from 0:40:
+  178,360 team-seconds, thirds differ 25,920 s, one losing and the other winning 1,855 s, correlation 0.903 (P3 23,625,
+  1,775, 0.928: P3 added their main team's group when the main fight held none of them; the stored record keeps the
+  engine's groups as they are).
+- **Plays:** none move (`compare.py`, the development set against main d2fb1327): nothing in the moments layer reads
+  the fight state.
