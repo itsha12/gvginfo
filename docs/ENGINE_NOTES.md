@@ -3410,7 +3410,9 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   prepare job, `learning.fightstate_extra`). `fights.json` needs each match's `Moments` (about 6 s a match): it is a
   separate step, `fightstate.py fights [--jobs N]` or `build_fights(ids)`, or on first asking (`fight_states`). Its
   folder is the predictions' (`_dir`, keyed by the measurement layer and the training set), so a stale record is never
-  read. Which job runs the step is for the co-ordinator (a trial builds no predictions).
+  read. Decided by the co-ordinator (13 Dec): it is built on first asking (`fight_states`, by the hypothesis lanes), not
+  in the Train batch's prepare job; no play reads it yet (R-496), so the checkpoint needs nothing from it and the
+  workflows are unchanged.
 - **The cost in prepared data** (115 games): the team sums 9.2 KiB a match (1.4 gzipped); the per-player figure 31.4
   KiB (6.3 gzipped); the fights record 114 KiB (4.8 gzipped). At 1,106 trained matches about 35 MB and 125 MB on disk,
   7 MB and 5 MB in the `cache` branch's gzipped tar.
