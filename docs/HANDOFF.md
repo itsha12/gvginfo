@@ -11,14 +11,13 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Answered 13 Dec: R-1151 to R-1178 (the stay and its start; round 9 landed at his authority; round 10's five, Men v
 NwAy's start at about 10:43, a returned first flag starts R-546's clock; doors stay their whole area, Meditation's
 front door is the flag run side, its collapse routes retyped). Round 10 building at his word (builders A to G).
-1. **Lord push, Q1** (lord-proposal-cold-2.md s4): his ruling of 23 Nov stands, six things inside a push stored
-   on one record (a, rec), or the push before the play for 28:00 a play of its own (b).
-2. **Lord push, Q2:** HC v Men (https://tolkano.com/match/1793918450769290 at 22:01): keep the engine's 23:32 and
-   store "Men stopped running at 22:01" (a, rec), the play begins when the team without the stand stops running
-   (b), or what told him (c).
-3. **Lord push, Q3:** same match 24:46 and 25:13: a reason a team comes off a Lord these two do not show.
-4. **The runner's half** (r10-p8.md): where a runner should stand between runs, and whether a death answering a
-   split or in their pit is ever his positioning; round 11's build waits on it.
+Answered 14 Dec, to be filed as R-1179 on (a filer starts when a session slot frees): Lord push Q1 a) (the push before
+the play for 28:00 is a play of its own; the earlier play ends where it begins; amends R-644/R-650; built in round 11);
+Q2, what told him (players stop trying to kill and go for Lord damage and the NPCs); Q3, why a team comes off a Lord
+(to limit pressure and let monk energy recover, not base res; sometimes to kill instead). The runner's half: he did
+mean RACK's Mes/A should have been in range of Men's Stand Mesmer (Men v RACK 3:37), parked for later.
+**Nothing waits on his ruling now.** Waiting on a free session slot: lanes N5, N6, N7, the filer, a fresh builder A
+(after Fable 66's 2b read). Landing round 10 needs his yes; his standing authority ends 04:00 UTC 14 Dec.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
