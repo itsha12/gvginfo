@@ -699,7 +699,14 @@ def record(M, rid, S, job_stretch=None):
 
     # ---- R9-3b: what teams usually got, stored beside the decisions the record already finds (quoted from RESULTS.md, never recomputed)
     import tested
-    TR = tested.flag_runs(M)                                  # H29's spot, the reading TA's two cells were cut on: a run of theirs whose carrier has left his base
+    I_ = getattr(M, "_decision_inputs", None)
+    if I_ is None or I_.get("plays") is None:
+        raise ValueError("decisions R9-3b: the match's plays are not handed on (tested.add runs before the record of decisions); TB's class is read from them")
+    TBA = {(p["split"]["tm"], p["split"]["left"]): p["tested_call"] for p in I_["plays"]       # the tested reading's answer on each split (tested.split_answers), by the split attempt it reads
+           if p["play"] == "split" and p["side"] == "defender" and isinstance(p.get("split"), dict) and isinstance(p.get("tested_call"), dict)
+           and p["tested_call"].get("reading") == "the answer to a split"}
+    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["t0"]) for s in sp}   # the record's split, to the attempt it was read from
+    TR = tested.flag_runs(M)                                 # H29's spot, the reading TA's two cells were cut on: a run of theirs whose carrier has left his base
     for d in D:
         if d["kind"] == "after our cap":
             ct, tm = d["cap"], d["tm"]
@@ -716,12 +723,22 @@ def record(M, rid, S, job_stretch=None):
             arrived = next((x.get("arrived") for x in D if x["kind"] == "split" and x["tm"] == 3 - d["tm"] and x["t0"] == d["split_t0"] and x["players"] == d["split_players"]), None)
             when = arrived if arrived is not None else d["split_t0"]
             if n_split not in (2, 3) or when < TB_OPENING_S: continue
-            ans = ("nobody" if came == 0 else "the 8 Monk alone" if came == 1 and "8 Monk" in m.roles[d["players"][0]] else "one other player alone" if came == 1
-                   else "fewer than came, two or more" if came < n_split else "as many or more")
-            u = {"test": "TB", "split_of": n_split, "came": came, "answer": ans, "arrived": round(when, 1),
-                 "outside_pool": [f"under {TB_LEFT_S} s of the match left"] if over - d["t0"] < TB_LEFT_S else [],
-                 "unit": "pit NPCs lost in 90 s, against sending as many or more", "source": TB_SOURCE, "note": USUAL_NOTE}
-            u.update(TB_ANSWERS[ans] if ans in TB_ANSWERS else {"size": None, "verdict": None, "base": "the answer TB compares the others against"})
+            # the class is the tested reading's, by TB's own rule (hyp-r4 tb4.py): at the join the record's own answer gave another class on 64 of the 144
+            # answers the tested reading also holds (fa58 s2: more than a handful, so the class is taken from the tested reading)
+            v = TBA.get((3 - d["tm"], SPL.get((d["tm"], d["split_t0"], tuple(d["split_players"])))))
+            outside = [f"under {TB_LEFT_S} s of the match left"] if over - d["t0"] < TB_LEFT_S else []
+            if v is None:
+                ans, sent, came = None, None, None
+                outside.append("the tested reading holds no answer on this split (TB's pool is cut from it), so no class")
+            else:
+                sent, came, who_ = v["sent"], v["came"] or 0, v["who"] or []
+                ans = ("nobody" if came == 0 else "the 8 Monk alone" if came == 1 and v.get("monk8") and len(who_) == 1 else "one other player alone" if came == 1
+                       else "fewer than came, two or more" if came < sent else "as many or more")
+                if sent not in (2, 3): outside.append(f"the tested reading reads a split of {sent}")
+            u = {"test": "TB", "split_of": n_split, "came": came, "answer": ans, "arrived": round(when, 1), "tested_sent": sent,
+                 "class_from": "the tested reading's answer on the same split (tested.split_answers), by TB's rule",
+                 "outside_pool": outside, "unit": "pit NPCs lost in 90 s, against sending as many or more", "source": TB_SOURCE, "note": USUAL_NOTE}
+            u.update(TB_ANSWERS[ans] if ans in TB_ANSWERS else {"size": None, "verdict": None, "base": "the answer TB compares the others against" if ans else None})
             d["usual"] = u
 
     # ---- R9-3c: the three kinds of play the engine reads and the record did not carry, taken from the play or the stored reading as it is (no new reading,
