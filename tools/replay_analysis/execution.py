@@ -2582,6 +2582,10 @@ def deaths(E, atts, prs=None, trig=None):
         if d.get("pact"):
             c = next((x for x in out if x["id"] == d["pact"]["id"] and abs(x["t"] - d["t"]) <= .2), None)
             if c is not None: c.setdefault("took", []).append(d["who"])
+    for h in trebuchet_hits(E):                           # R-1137: a death whose recap holds a hit of the trebuchet carries it (read by nothing, R-496)
+        if h["kind"] != "death": continue
+        d = min((x for x in out if x["id"] == h["id"] and abs(x["t"] - h["t"]) <= 2), key=lambda x: abs(x["t"] - h["t"]), default=None)
+        if d is not None: d["trebuchet"] = h
     return sorted(out, key=lambda d: d["t"])
 
 
@@ -4566,6 +4570,8 @@ SETUPS = {                  # skill: (group, the setup its effect hangs on, the 
     "Mystic Twister": (6, ("own enchantment", None), None, "Additional cold damage"), "Bull's Strike": (6, ("moving",), ("kd",), "+ Damage"),
     "\"Coward!\"": (6, ("moving",), ("kd",), None), "Enraged Smash": (6, ("moving",), ("kd",), "+ Damage (on moving foe)")}
 MIND = ("Mind Burn", "Mind Shock", "Mind Freeze")       # R-915: their caster is held to a double high set
+SETUP_OWN_WEAPON = {"Chest Thumper": ("cracked_armor", "Sundering Weapon")}      # R-1141: a weapon spell on the attacker whose hit gives the condition on the same hit
+                            # as the skill's effect ("the cracked armor hits at the same time as the deep wound"): the setup is met with it on him as the attack lands
 
 
 def setup_words(s):
@@ -4646,7 +4652,8 @@ def setup_casts(E):
     a figure only), skill, group, setup, effect (in words), up (the setup was on: True, False, or None where the record does not tell it), untold (Weakness
     and Cracked Armor not told apart), came (the effect followed: True, False, or None where it cannot be read: energy, or an interrupt on a target who was
     not acting), already (the effect was on him before the landing), gives (some bar of the caster's team gives the setup, R-539; None where nothing gives
-    it: health, movement, energy), damage (the extra damage the setup gives at the caster's rank, from the skill's own figures), energy (a Mind skill: `_mind`)."""
+    it: health, movement, energy), damage (the extra damage the setup gives at the caster's rank, from the skill's own figures), energy (a Mind skill: `_mind`), via (the setup was met by a weapon spell
+    on the attacker, R-1141: Chest Thumper with Sundering Weapon on him)."""
     if getattr(E, "_setups", None) is not None: return E._setups
     from forensics import SPELL_FLY_S
     F, m = E.F, E.m
@@ -4687,10 +4694,14 @@ def setup_casts(E):
         k, v = setup[0], (setup[1] if len(setup) > 1 else None)
         up, untold, gives, mind = None, False, None, None
         G = _team_gives(E, tm)
+        via = None
         if k == "cond":
             gives = bool(G.get(SETUP_COND[v], set()) - {name})
             if tgt is not None:
                 up = on(tgt, v)
+                own = SETUP_OWN_WEAPON.get(name)
+                if own is not None and own[0] == v and any(q[2] == own[1] and q[4] == "w" and q[0] <= t0 + .05 and q[1] >= t0 - .1 for q in fx.get(c, ())):
+                    up, via = True, own[1]                 # on him as the attack began: its end in the record is the hit that spends it
                 if not up and v in ("weakness", "cracked_armor") and on(tgt, SETUP_UNTOLD): up, untold = None, True
         elif k == "down":
             gives = bool(G.get("Knockdown"))
@@ -4739,7 +4750,7 @@ def setup_casts(E):
             if rank is not None: dmg = round(_rule_val(sd, dmg_key, rank))
         out.append({"t": round(t, 1), "began": round(t0, 1), "tm": tm, "by": c, "on": tgt, "npc": npc, "skill": name, "group": grp, "setup": setup_words(setup),
                     "effect": effect_words(effect), "up": up, "untold": untold, "came": came, "already": already, "gives": gives, "damage": dmg,
-                    **({"energy": mind} if k == "energy" else {})})
+                    **({"energy": mind} if k == "energy" else {}), **({"via": via} if via else {})})
     E._setups = sorted(out, key=lambda r: r["t"])
     return E._setups
 
@@ -4747,11 +4758,11 @@ def setup_casts(E):
 def setup_missed(r):
     """Tier 1's test on one row of `setup_casts` (R-911, R-918; the specification's 3.5): a skill of group 5 that landed on a player with its setup off by the
     record and no effect of its own; never where the effect was on him already, where Weakness and Cracked Armor are not told apart, or where no bar of the
-    team gives the setup (R-539). A Mind skill (R-915): the bonus did not come and he was not burning or down already, whatever the model says of the two
-    players' energy (whether it came is the record's; the model gives the reason, `energy`). It is a why only on a spike that did not kill: the row says
-    what happened, the attempt whether he died."""
+    team gives the setup (R-539). A Mind skill (R-915): the bonus did not come, he was not burning or down already, and the model has the caster at or under
+    the target (`energy.want`). Where the model has him above and the bonus still did not come it is not told: the model or a stance is the cause, not the
+    player (Fable Analysis 43's read 1, section 3). It is a why only on a spike that did not kill: the row says what happened, the attempt whether he died."""
     if r["group"] != 5 or r["npc"] or r["on"] is None or r["came"] is not False or r["already"] or r["untold"]: return False
-    if r["skill"] in MIND: return True
+    if r["skill"] in MIND: return bool(r.get("energy") and r["energy"]["want"])
     return r["up"] is False and r["gives"] is not False
 
 
@@ -4764,9 +4775,9 @@ def attempt_setups(E, tm, tgt, first, end):
     for r in setup_casts(E):
         if r["tm"] != tm or r["on"] != tgt or not (first - ATT_BEFORE_S <= r["t"] <= end): continue
         out.append({"skill": r["skill"], "by": m.roles[r["by"]], "at": round(r["t"] - first, 1), "group": r["group"], "setup": r["setup"],
-                    "where": "caster" if r["setup"].endswith("on the caster") or r["skill"] in MIND else "target", "up": r["up"], "untold": r["untold"],
+                    "where": "caster" if r["setup"].endswith("on the caster") or r["skill"] in MIND or "via" in r else "target", "up": r["up"], "untold": r["untold"],
                     "effect": r["effect"], "came": r["came"], "already": r["already"], "gives": r["gives"], "damage": r["damage"],
-                    **({"energy": r["energy"]} if "energy" in r else {}), "missed": setup_missed(r)})
+                    **({"energy": r["energy"]} if "energy" in r else {}), **({"via": r["via"]} if "via" in r else {}), "missed": setup_missed(r)})
     return out
 
 
@@ -4776,6 +4787,7 @@ def say_setup(r):
     came = "" if r["effect"] is None else f"; {r['effect']} " + ("cannot be read" if r["came"] is None else "came" if r["came"] else "was on him already" if r["already"] else "did not come")
     en = r.get("energy")
     es = "" if not en else f" (energy by the model: caster {en['caster']}, target {en['target']}; a double high set adds {en['adds']}" + ("" if en["showed_high"] else ", none shown in the match") + ")"
+    if r.get("via"): up = f"met by {r['via']} on the attacker"
     return f"{r['by']} {r['skill']} at {r['at']:+.1f} s: {r['setup']} {up}{came}{es}" + (" [setup missed]" if r["missed"] else "") + ("" if r["gives"] is not False else " [no bar of the team gives it]")
 
 
@@ -4791,6 +4803,68 @@ def setup_table(rows):
         elif r["already"]: x[4] += 1
         else: x[(0 if r["up"] else 2) + (0 if r["came"] else 1)] += 1
     return dict(T)
+
+
+TREB_KEY = "map:trebuchet"  # gvg.report's agent for the Warrior's Isle trebuchet; its hit is skill 501, Siege Attack (R-1137)
+TREB_SKILL = 501
+TREB_SHOT_S = (1.0, 2.5)    # a trebuchet's hit lands this long after its lever row (9 of 10 timed hits 1.1 to 2.0 s after one in Work v meow, the print r8-trebuchet): a death
+                            # this long after a shot row had the shot as its last hit (a reading from the lever row: the recap gives its hits no time)
+TREB_ROW_S = 6              # the lever row of a hit is looked for this long before the recap's second (the one save in the print lands 3.9 s after its row)
+
+
+def trebuchet_hits(E):
+    """R-1137: when a shot of the trebuchet kills or helps kill. Its hits are in no damage row; they are read from gvg.report's recaps of deaths and survived
+    spikes (R-636), every recap that holds a hit of the trebuchet's agent. A row: t (the recap's second: the death, or the survived spike), tm, team, id, who,
+    kind ("death" or "save"), damage (the trebuchet's, gvg.report's estimate) and hits, share (of all the damage in the recap: no cut-off, R-465), alone (no
+    other source in the recap), health (his health as the recap begins), enough (its damage alone is that health or more), after_shot (s from the last lever
+    row with no actor, read as the shot, to the recap's second; None where there is none inside TREB_ROW_S), last (a death TREB_SHOT_S after a shot row: the
+    shot was the last hit; False where the row is there and the death is not in that time; None where there is no row), helped (the other team from the
+    one hit; `own` True where the team hit is the one that last repaired it, by the record's inferred actor), at (where he stood, by his position sample at
+    the recap's second) with place (in the hall's words) and trebuchet (which of the hall's two labelled trebuchets he stood nearer, by its side, and how
+    far: a fact of where he stood, not of which one fired). Not read, and never a nought (R-460): who fired, and the trebuchet's hits that are in no recap
+    (4 of 14 in Work v meow)."""
+    if getattr(E, "_treb", None) is not None: return E._treb
+    m, F, out = E.m, E.F, []
+    tb = {i for i, a in enumerate(m.A) if str(a.get("k") or "").endswith(TREB_KEY)}
+    rows = [f for f in (m.o.get("flags") or []) if f[0] is not None and str(f[1]).startswith("catapult")]
+    shots = sorted(f[0] / 10 for f in rows if f[1] == "catapult_loaded" and f[2] is None)
+    repairs = sorted((f[0] / 10, m.team(f[2])) for f in rows if f[1] == "catapult_repaired" and f[2] in m.PL)
+    hall = getattr(E.M, "hall", None)
+    labs = [tuple(l["pts"][0]) for l in (hall.labels if hall is not None else ()) if l["kind"] == "point" and l["type"] == "Trebuchet"]
+    sides = {v: k for k, v in (E.M.st.side or {}).items()}      # side -> team
+    for r in E.recaps:
+        hit = [x for x in r.get("dmg") or [] if x[0] in tb or (x[1] == TREB_SKILL and x[0] not in m.PL)]
+        if not hit: continue
+        a, t = r["who"], r["t"] / 10
+        dmg, alld = sum(x[3] or 0 for x in hit), sum(x[3] or 0 for x in r.get("dmg") or [])
+        hp = (r.get("hp") or [None])[0]
+        row = next((u for u in reversed(shots) if u <= t + .05), None)
+        after = None if row is None or t - row > TREB_ROW_S else round(t - row, 1)
+        rp = next((tm_ for u, tm_ in reversed(repairs) if u <= t), None)
+        s_ = m.snap(a, round(t * 10))
+        pos = None if s_ is None else (s_["x"], s_["y"])
+        near = min(((round(((pos[0] - q[0]) ** 2 + (pos[1] - q[1]) ** 2) ** .5), q) for q in labs), default=None) if pos is not None else None
+        tm = m.team(a)
+        out.append({"t": round(t, 1), "tm": tm, "team": m.tag[tm], "id": a, "who": m.roles[a], "kind": r.get("kind"), "damage": round(dmg), "hits": sum(x[4] or 0 for x in hit),
+                    "share": round(dmg / alld, 2) if alld else None, "alone": len(r.get("dmg") or []) == len(hit), "health": None if hp is None else round(hp),
+                    "enough": None if hp is None else dmg >= hp, "after_shot": after,
+                    "last": None if after is None or r.get("kind") != "death" else TREB_SHOT_S[0] <= after <= TREB_SHOT_S[1],
+                    "helped": m.tag[3 - tm], "own": None if rp is None else rp == tm, "at": None if pos is None else [round(pos[0]), round(pos[1])],
+                    "place": None if pos is None or hall is None else list(hall.place(pos)),
+                    "trebuchet": None if near is None else {"side": hall.side(near[1]), "team": m.tag.get(sides.get(hall.side(near[1]))), "far": near[0]}})
+    E._treb = sorted(out, key=lambda x: x["t"])
+    return E._treb
+
+
+def say_trebuchet(r):
+    """One hit of the trebuchet in a line (for the prints)."""
+    c = lambda t: f"{int(t // 60)}:{t % 60:04.1f}"
+    what = ("dies" if r["kind"] == "death" else "survives") + f" at {c(r['t'])}"
+    part = "the trebuchet alone" if r["alone"] else f"the trebuchet {r['damage']} of the recap's damage ({round(100 * r['share'])}%)" if r["share"] is not None else f"the trebuchet {r['damage']}"
+    last = "" if r["last"] is None else "; the last hit, by the lever row" if r["last"] else "; not the last hit, by the lever row"
+    shot = "no lever row before it" if r["after_shot"] is None else f"{r['after_shot']} s after a shot row"
+    tr = "" if r["trebuchet"] is None else f"; stood {r['trebuchet']['far']} from the trebuchet on {r['trebuchet']['team'] or r['trebuchet']['side']}'s side" + ("" if r["place"] is None else f" ({r['place'][0]}" + (f", side {r['place'][1]}" if r["place"][1] else "") + ")")
+    return f"{r['team']} {r['who']} {what}: {part}, {r['damage']} damage on {r['health']} health{last}; {shot}{tr}" + ("; his own team repaired it" if r["own"] else "")
 
 
 def intr_ready(E, c, side, En):
@@ -4934,6 +5008,8 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
             r["targets"] = next((i for i, x in enumerate(TGT) if x["play"] == p["id"]), None)
         X, Y, t0, t1 = E.players(p)                        # round 8, job A, step 2: the play's figures for each side (tier 3, R-911): setups met of wanted, spells into spell immunity, interrupts landed of tried; read by nothing
         r["figures"] = {"own": figures(E, X, Y, t0, t1), "their": figures(E, Y, X, t0, t1)}
+        TH = [h for h in trebuchet_hits(E) if t0 <= h["t"] <= t1]      # R-1137: the trebuchet's hits inside the play, deaths and survived spikes, by whose player was hit; only where there is one
+        if TH: r["trebuchet"] = {"own": [h for h in TH if h["id"] in set(X)], "their": [h for h in TH if h["id"] in set(Y)], "others": [h for h in TH if h["id"] not in set(X) | set(Y)]}
         out[p["id"]] = r
     return out
 
