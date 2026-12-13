@@ -1,5 +1,5 @@
 {
- "about": "The review key (R-450). Every row Denning was shown of the engine's plays: what the engine said then (shown), his mark and his words (said), and checks: Claude's reading of his mark as things the plays must hold or must not hold, which he corrects. Scored by tools/golden/review.py on the branch after every change. Marks: right, partly, wrong, bad example (set aside), not marked. Set 1 is the 35 rows of 2026-11-13, picked one or more to a kind of play, so it is a regression test and not an accuracy figure; whole-game sets (R-454) give the accuracy by kind of play. `answered` holds a later answer of his on a row (what was asked, his words, Claude's reading). Set w1p1 is part 1 of the whole-game review (R-455), marked by him on the site on 2026-11-13 against engine af952c6: one row a situation with his mark and words, its calls under `calls` with theirs, and one `missed` row a game for what the engine did not read; checks are written as each fault is fixed. Set w1p2 is hdm v hook, the first game of part 2, marked on 2026-11-14 against engine 67e87b8 as the first measure of the rebuilt reading; he then chose to build from it too, keeping Men v Crew unmarked as the hidden game. Set w2 is round 3 (R-473): hook v hold and cope v Team, marked on 2026-11-14 against engine b025445 (24 of 41 and 15 of 24 situations right); chic v 戦戦戦戦 was set aside unmarked (a henchman game). RJT v RACK (eea5ba87) is round 3's third game, marked on 2026-11-14 against engine b09a26a (33 of 45 situations right); its checks are written from his words and are open until the reading under them is rebuilt. Set p2 is twelve picked rows of 2026-11-18 (R-495: examples found by search for a fault seen once, put to him in the chat with their replay links): six of the two held flag shapes and three sudden deaths of a solo split player. They carry no grade, so none binds; their games are in the development set. Set c1 is the flag advice cards he corrected on Model > Game review > Flag advice (marked 2026-11-20, 61 cards of the twelve f1 games against engine cb7c78a: 58 told correctly, 2 partly, 1 incorrect; all 61 marks are in data/model/flag_card_marks.json): one row a corrected card, with his words and the check on the play the card is written from. They carry no grade, so none binds. Rows c1-4 to c1-6 are his notes on the flags of three games from the same page (decisions with no card), with Claude's reading of each. Set p3 is nine picked rows of 2026-11-21 (R-572: like moments found by search for the faults seen in one game, put to him in the chat with date, guilds, hall, length, time and link; his answers are R-579 to R-582). They carry no grade, so none binds. On 2026-11-22 his answer (a) on the rows R-579 left (R-583) and the builds of R-580 and R-581 were filed: the open checks they close are marked closed, the rows no longer told carry `later`, and the picked rows of R-581 got their checks. Later on 2026-11-22 his four answers (R-584 to R-587) were filed on the rows they were put to him with. Set p4 is the picked Lord push rows of Model > Game review > Lord push (R-633; eight rows of seven games, written against engine 50d656d with gvg.report's own Lord figures, his marks in data/model/lord_row_marks.json). Filed 2026-11-23: the four he had marked (three Classic and correct, one Visible and partly: when), each with his words and a check on the play the row is written from. The two rows of hdm v Men (rows 2 and 3) he cannot review (his observer platform) and they stay unmarked; rows 6 and 7 (BcS v hold 25:25, Apes v Crew 23:26) he will not mark and they are off the page (R-643). With the marks he described the play for 28:00 as one play of both teams and told it apart from a push earlier than 28:00 out of a situation (R-640 to R-642; rows 2, 3 and 5 are plays for 28:00, rows 1, 4 and 8 pushes before it, his 'Yes!'): the Classic checks here hold the rows as he saw them and are written again with that reading when it is built. Rows p4-9 to p4-16, filed 2026-11-23, are the eight rows of the draft reading of the play for 28:00 (R-647; ids `e:<report>-end` on the page): seven Classic (six correct; hold v Dz incorrect, numbers: 'hold sends 3 but they die before reaching base') and one Visible and correct (Apes v BcS, small). Their checks read the end record kept beside the plays (`flag_cost[rid].end_play`, a `record` check), not a play, until `jobs.lord_plays` is read from it. The 25:00 line is not ruled by them: all eight are consistent with it. Flag advice, marked 2026-11-23: the eleven cards that waited (six asked again, five new, engine e480706) are all told correctly and the reading makes sense to him on each; his own calls: wait 5, send 4, hold 2 (three of the six asked again moved to wait, the option offered from 2026-11-20). No card was corrected, so set c1 gains no row. On 2026-11-23, with his word (R-650 to R-654), the Lord play was rebuilt from the end record and the Lord rows' checks written again: the three Classic rows read as pushes before the play for 28:00 (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) check the Lord line on the held row, Men v Crew 27:03 and 27:20 check one play, and the three set 1 rows on the old attacker and defender plays are retired; the first checks are kept under `retired_checks`, what changed under `later`. On 2026-12-07 his answer on when it is one fight was filed on f1-45cf-32 (Men v RACK 15:20) and f1-572c-37 (Men v hold 10:40), in his words for each, 'the way you read new is correct': the grouping by who fights whom (3 v 5 at RACK's door; three defending) replaces his earlier 8 v 6 and five defending; the five-defending check is retired and the new readings' checks are open until that grouping is built. Set s3 is the blind situations of set 3 (our own split) answered in his words rather than marked on the Situations page: row s3-6 (Crew v hook 5:08) holds his account of 8 December as situation 6's answer (R-1093, R-1094; the plan decision under R-1095), the test for round 6's items 1 and 2; its checks are written when those are built. On 2026-12-08 the checks of f1-45cf-32 (Men v RACK 15:20) were written again to the grouping by who fights whom (R-1093: Men up 8 v 6 from kills from between 15:20 and 15:36, none in the run-up from 15:00; open until that grouping is built; the checks for 8 v 6 at 15:20 retired), and f1-5317-13 (옷옷옷옷 v hdm 9:00), which he withdrew for the clock (R-527), was taken out of the Classic count: its grade is kept under `set_aside` and the row is scored as history. On 2026-12-08 his answers on small groups inside a fight and on Men v Crew 24:00 (R-1105, R-1109) were filed on f1-5168-31, f1-15a2-16, f1-3d0f-9 and f1-45cf-32 in his words: their new checks are open, with `live_at` naming the fights switch, and are made live when it goes on; a check with `retires_at` is retired then. `fight_checks` holds checks of the fights themselves (who is in which fight), which review.py cannot score yet: kept apart from `checks`, open, to be made live with the switch. Set p5 is round 7's short marking (set 4 of the Situations page, R-898): 24 cards of the moments kept from round 7's frozen development plays (Train batch 48820757728), marked by him on 2026-12-11 (his file data/situations/marks.json, 'set-4'), one row a card (card 2, seven games, one row a game), with his words; they carry no grade, so none binds; each fault he confirms is an open check for round 8, not mended; cards 3, 23 and 24 (and card 2's NwAy v Men) he could not watch and are not marked; where a card sits on a row he marked before, `earlier` names that row and nothing is written over it.",
+ "about": "The review key (R-450). Every row Denning was shown of the engine's plays: what the engine said then (shown), his mark and his words (said), and checks: Claude's reading of his mark as things the plays must hold or must not hold, which he corrects. Scored by tools/golden/review.py on the branch after every change. Marks: right, partly, wrong, bad example (set aside), not marked. Set 1 is the 35 rows of 2026-11-13, picked one or more to a kind of play, so it is a regression test and not an accuracy figure; whole-game sets (R-454) give the accuracy by kind of play. `answered` holds a later answer of his on a row (what was asked, his words, Claude's reading). Set w1p1 is part 1 of the whole-game review (R-455), marked by him on the site on 2026-11-13 against engine af952c6: one row a situation with his mark and words, its calls under `calls` with theirs, and one `missed` row a game for what the engine did not read; checks are written as each fault is fixed. Set w1p2 is hdm v hook, the first game of part 2, marked on 2026-11-14 against engine 67e87b8 as the first measure of the rebuilt reading; he then chose to build from it too, keeping Men v Crew unmarked as the hidden game. Set w2 is round 3 (R-473): hook v hold and cope v Team, marked on 2026-11-14 against engine b025445 (24 of 41 and 15 of 24 situations right); chic v 戦戦戦戦 was set aside unmarked (a henchman game). RJT v RACK (eea5ba87) is round 3's third game, marked on 2026-11-14 against engine b09a26a (33 of 45 situations right); its checks are written from his words and are open until the reading under them is rebuilt. Set p2 is twelve picked rows of 2026-11-18 (R-495: examples found by search for a fault seen once, put to him in the chat with their replay links): six of the two held flag shapes and three sudden deaths of a solo split player. They carry no grade, so none binds; their games are in the development set. Set c1 is the flag advice cards he corrected on Model > Game review > Flag advice (marked 2026-11-20, 61 cards of the twelve f1 games against engine cb7c78a: 58 told correctly, 2 partly, 1 incorrect; all 61 marks are in data/model/flag_card_marks.json): one row a corrected card, with his words and the check on the play the card is written from. They carry no grade, so none binds. Rows c1-4 to c1-6 are his notes on the flags of three games from the same page (decisions with no card), with Claude's reading of each. Set p3 is nine picked rows of 2026-11-21 (R-572: like moments found by search for the faults seen in one game, put to him in the chat with date, guilds, hall, length, time and link; his answers are R-579 to R-582). They carry no grade, so none binds. On 2026-11-22 his answer (a) on the rows R-579 left (R-583) and the builds of R-580 and R-581 were filed: the open checks they close are marked closed, the rows no longer told carry `later`, and the picked rows of R-581 got their checks. Later on 2026-11-22 his four answers (R-584 to R-587) were filed on the rows they were put to him with. Set p4 is the picked Lord push rows of Model > Game review > Lord push (R-633; eight rows of seven games, written against engine 50d656d with gvg.report's own Lord figures, his marks in data/model/lord_row_marks.json). Filed 2026-11-23: the four he had marked (three Classic and correct, one Visible and partly: when), each with his words and a check on the play the row is written from. The two rows of hdm v Men (rows 2 and 3) he cannot review (his observer platform) and they stay unmarked; rows 6 and 7 (BcS v hold 25:25, Apes v Crew 23:26) he will not mark and they are off the page (R-643). With the marks he described the play for 28:00 as one play of both teams and told it apart from a push earlier than 28:00 out of a situation (R-640 to R-642; rows 2, 3 and 5 are plays for 28:00, rows 1, 4 and 8 pushes before it, his 'Yes!'): the Classic checks here hold the rows as he saw them and are written again with that reading when it is built. Rows p4-9 to p4-16, filed 2026-11-23, are the eight rows of the draft reading of the play for 28:00 (R-647; ids `e:<report>-end` on the page): seven Classic (six correct; hold v Dz incorrect, numbers: 'hold sends 3 but they die before reaching base') and one Visible and correct (Apes v BcS, small). Their checks read the end record kept beside the plays (`flag_cost[rid].end_play`, a `record` check), not a play, until `jobs.lord_plays` is read from it. The 25:00 line is not ruled by them: all eight are consistent with it. Flag advice, marked 2026-11-23: the eleven cards that waited (six asked again, five new, engine e480706) are all told correctly and the reading makes sense to him on each; his own calls: wait 5, send 4, hold 2 (three of the six asked again moved to wait, the option offered from 2026-11-20). No card was corrected, so set c1 gains no row. On 2026-11-23, with his word (R-650 to R-654), the Lord play was rebuilt from the end record and the Lord rows' checks written again: the three Classic rows read as pushes before the play for 28:00 (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) check the Lord line on the held row, Men v Crew 27:03 and 27:20 check one play, and the three set 1 rows on the old attacker and defender plays are retired; the first checks are kept under `retired_checks`, what changed under `later`. On 2026-12-07 his answer on when it is one fight was filed on f1-45cf-32 (Men v RACK 15:20) and f1-572c-37 (Men v hold 10:40), in his words for each, 'the way you read new is correct': the grouping by who fights whom (3 v 5 at RACK's door; three defending) replaces his earlier 8 v 6 and five defending; the five-defending check is retired and the new readings' checks are open until that grouping is built. Set s3 is the blind situations of set 3 (our own split) answered in his words rather than marked on the Situations page: row s3-6 (Crew v hook 5:08) holds his account of 8 December as situation 6's answer (R-1093, R-1094; the plan decision under R-1095), the test for round 6's items 1 and 2; its checks are written when those are built. On 2026-12-08 the checks of f1-45cf-32 (Men v RACK 15:20) were written again to the grouping by who fights whom (R-1093: Men up 8 v 6 from kills from between 15:20 and 15:36, none in the run-up from 15:00; open until that grouping is built; the checks for 8 v 6 at 15:20 retired), and f1-5317-13 (옷옷옷옷 v hdm 9:00), which he withdrew for the clock (R-527), was taken out of the Classic count: its grade is kept under `set_aside` and the row is scored as history. On 2026-12-08 his answers on small groups inside a fight and on Men v Crew 24:00 (R-1105, R-1109) were filed on f1-5168-31, f1-15a2-16, f1-3d0f-9 and f1-45cf-32 in his words: their new checks are open, with `live_at` naming the fights switch, and are made live when it goes on; a check with `retires_at` is retired then. `fight_checks` holds checks of the fights themselves (who is in which fight), which review.py cannot score yet: kept apart from `checks`, open, to be made live with the switch. Set p5 is round 7's short marking (set 4 of the Situations page, R-898): 24 cards of the moments kept from round 7's frozen development plays (Train batch 48820757728), marked by him on 2026-12-11 (his file data/situations/marks.json, 'set-4'), one row a card (card 2, seven games, one row a game), with his words; they carry no grade, so none binds; each fault he confirms is an open check for round 8, not mended; cards 3, 23 and 24 (and card 2's NwAy v Men) he could not watch and are not marked; where a card sits on a row he marked before, `earlier` names that row and nothing is written over it. On 2026-12-11 his answers on set p5 were filed: card 1 'c)' (R-1117), whose middle check is replaced by its opposite (Dz's split of one from about 1:28, hold's Ritualist defending: open, round 7's own loss); card 15 'Just not a clear reading that I can make' (R-1118, no check); card 17 'No one attacking and it's short' (R-1119, the open check kept); p5-22's open check names ohno's five at NwAy's back door against NwAy's four; and his 'Yes' to round 8 (R-1120), whose checkpoint is to meet set p5's open checks. Set p6 is set 5 of the Situations page, 'Who defends a split' (fifth set), marked by him on 2026-12-12 (his file data/situations/marks.json, 'set-5'): 16 splits drawn from r8-join 94969d5e, one row a card, each asking who of the defending team defends the split, with the players of that team within casting range of the split in the 30 s from the card's time as the reading put to him; his answer is written as an open check on that team's defence of the split in the window (`who~` and `who#`: exactly the players he marked), to be met in round 8 (step 5); they carry no grade, so none binds. Cards 3 and 6 are set 4's cards 8 and 14 (p5-8, p5-14), shown settled and not filed again. Card 1 (nobody of RACK within range, 'they never counted as defending') is a none check; card 5 is those within range less HC's AoB Derv; card 13 is all eight of 옷옷옷옷; card 7 adds an open check for what it leaves out (Men's Prot, slot 6, on the split from about 12:02 to 12:23); card 8's note on a full collapse is kept in his words with no check; card 16 he could not watch (no check). Where a card sits on a row he marked before, `earlier` names that row and nothing is written over it. On 2026-12-12 his set-5 words were also written into the six Classic rows they change (Fable Analysis 42, read 5, section 2): f1-d492-64 (card 1: nobody), f1-3d0f-13 (card 5), f1-45cf-11 (card 9), f1-572c-23 (card 12; its '3 v 3 from 6:22' retired), f1-15a2-24 (card 8: four, not six) and f1-a8ba-15 (card 13: all eight, a full collapse); each such check carries `set5` and the row its `set5` words. They fail until round 8's step 5 is built. The p6 rows of those cards keep their words, and their checks are under `moved_checks`, not filed twice. Set p7 is set 6 of the Situations page, 'Which part is the main team' (sixth set), marked by him on 2026-12-13 (his file data/situations/marks.json, 'set-6'): ten cards drawn from the twelve stretches where r8-label's label (his order of the name) and round 7's name differ (Fable Analysis 42, read 7, section 2), one row a card, each asking which part is the team's main team. His answer is written as `name_checks` (open): the players the team's main team includes over the card's stretch (`main_includes`), or, where he named no clear main team, the players it does not include (`main_excludes`) and those it is if one is named (`if_named_includes`); review.py cannot score a name, so they are kept apart from `checks`, like `fight_checks`, and read by tools/golden/cut_table.py's name lines on the branch. Where his words name a split (cards 5 and 10) or a flag run (card 10) it is also an open check on the plays. They carry no grade, so none binds. Cards 3 and 8 he could not watch (no check). On 2026-12-12 his answers to Fable Analysis 42's read 8 (R-1138 to R-1140) were filed: hdm v hook 0:08 to 2:20 reversed (R-1140, reversing R-1130: the five with the 7 Monk are hdm's main team, the three at the stand the split) on w1p2-8bf4-1, 2, 5 and 6 under `answered` and `later`, with open checks on w1p2-8bf4-1; set 6 cards 4 and 9 corrected by him by party slot (p7-4 now names slots 7, 6, 5, 3 at 3:25 as `main_is`; p7-9 confirmed, slots 7, 3, 1), each under `corrected`; Men v RACK 12:32 (R-1139: his November mark stands, a split) on f1-45cf-missed-2; HC v cope 1:48 to 2:04 (R-1138: the four at the stand the main team, the AoB Derv, Hammer and Prot a second split) on f1-3d0f-15 with open checks. A name check's `main_is` is the name exactly. On 2026-12-13 four checks were trimmed to what he watched (Fable Analysis 43's read 1, section 2: Tolkano's clock is ours, so he saw each card of sets 4 to 6 11 s early and missed its last 11 s): p7-2 to 15:27, p7-5's name check to 4:23 (his answer on the last seconds, R-1142, is filed on the row: the Necromancer a split of one at Apes's front door, with its own open checks; the five's split check kept to 4:34), p5-16 to 4:43, p5-21 to 13:39; each check carries `trimmed`. Decided by Claude, his to overrule.",
  "version": 1,
  "rows": [
   {
@@ -611,7 +611,7 @@
    "said": "Incorrect, this is not met. Correct identification of the situation but hook's number 1 dies at 3:50. Was this picked up?",
    "checks": [
     {
-     "none": {
+     "has": {
       "play": "split",
       "side": "attacker",
       "team": "NwAy",
@@ -619,24 +619,17 @@
        184,
        234
       ]
-     }
-    },
-    {
-     "has": {
-      "play": "split",
-      "side": "attacker",
-      "team": "hook",
-      "at": [
-       186,
-       232
-      ]
      },
      "want": {
-      "met": false
-     }
+      "scenario~": "Air Ele",
+      "tests": {
+       "a defender killed": true
+      }
+     },
+     "why": "NwAy v hook 3:04 to 3:54: NwAy's split by the back door is told in the window (his words: 'correct identification of the situation'), and hook's Air Ele's death at about 3:50 is in it (his words: 'hook's number 1 dies at 3:50'). Fable Analysis 41, read 1, section 3"
     }
    ],
-   "note": "Claude's reading of his mark, for him to correct: the split is hook's, chased out by NwAy's defenders, and hook's Air Ele dies at 3:48, so hook's job is not met."
+   "note": "Fable Analysis 41, reads 1 and 2, section 3. His words: 'Incorrect, this is not met. Correct identification of the situation but hook's number 1 dies at 3:50. Was this picked up?' Both checks filed first were Claude's reading of his mark, not his words, and are taken out: 'no split of NwAy's there; the split is hook's, chased out', and 'hook's split there, not met'; his words say nothing of a split of hook's. He called NwAy's split correct; the fault he named is the missed death of hook's Air Ele at about 3:50. On r8-push-place (80ae67ed) the play told from 3:04 carries it (kills: Air Ele, at 3:48). The engine tells hook's Air Ele's death twice: once as NwAy's split's kill, and once as the loss of hook's own split of 3:04 to 3:28, though he dies at home at 3:48. That, with the 3:04 start (the 40 s before about 3:44, when hook's three are still walking home), goes on his marking list at round 8's checkpoint, not in a check."
   },
   {
    "id": "s1-21",
@@ -4334,7 +4327,75 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "team": "hdm",
+      "at": [
+       8,
+       140
+      ]
+     },
+     "want": {
+      "who~": [
+       "8 Monk",
+       "Air Ele",
+       "Fire Ele"
+      ]
+     },
+     "open": true,
+     "why": "hdm v hook 0:08 to 2:20 (R-1140, 'hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam.', reversing R-1130; https://gvg.report/report/8bf4ffae-780e-535e-aa7b-44027b0fa6cc#map): hdm's 8 Monk, Air Ele and Fire Ele at the flag stand are the split. open for round 8 (the cut)"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hdm",
+      "at": [
+       8,
+       140
+      ],
+      "want": {
+       "who~": [
+        "7 Monk",
+        "Prot"
+       ]
+      }
+     },
+     "open": true,
+     "why": "hdm v hook 0:08 to 2:20 (R-1140, as above): hdm's five with the 7 Monk and Prot at hook's back door are hdm's main team, not a split. open for round 8 (the cut)"
+    }
+   ],
+   "answered": [
+    {
+     "ruling": "R-1140",
+     "asked": "Fable Analysis 42's read 8, question 1: hdm v hook 0:08 to 2:20, which part is hdm's main team",
+     "said": "hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam.",
+     "reading": "Reverses R-1130 for 0:08 to 2:20: hdm's five with the 7 Monk at hook's back door are hdm's main team; the 8 Monk, Air Ele and Fire Ele at the flag stand are the split. His November mark 'right' on the split shown (the five with the 7 Monk) stands as history and is not his reading now."
+    }
+   ],
+   "later": "2026-12-12, R-1140: his mark on this row is reversed for 0:08 to 2:20 (see `answered`); the open checks of R-1140 are on w1p2-8bf4-1.",
+   "name_checks": [
+    {
+     "team": "hdm",
+     "at": [
+      8,
+      140
+     ],
+     "main_includes": [
+      "7 Monk"
+     ],
+     "main_excludes": [
+      "8 Monk",
+      "Air Ele",
+      "Fire Ele"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "hdm v hook 0:08 to 2:20 (R-1140, as above): hdm's main team over the stretch is the part with the 7 Monk at hook's back door (7 Monk, Prot, Mesmer, Ritualist, AoB Derv), never the three at the stand."
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-2",
@@ -4362,7 +4423,16 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [],
+   "answered": [
+    {
+     "ruling": "R-1140",
+     "asked": "Fable Analysis 42's read 8, question 1: hdm v hook 0:08 to 2:20, which part is hdm's main team",
+     "said": "hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam.",
+     "reading": "Reverses R-1130 for 0:08 to 2:20: hdm's five with the 7 Monk at hook's back door are hdm's main team; the 8 Monk, Air Ele and Fire Ele at the flag stand are the split. His November mark 'right' on the split shown (the five with the 7 Monk) stands as history and is not his reading now."
+    }
+   ],
+   "later": "2026-12-12, R-1140: his mark on this row is reversed for 0:08 to 2:20 (see `answered`); the open checks of R-1140 are on w1p2-8bf4-1."
   },
   {
    "id": "w1p2-8bf4-3",
@@ -4446,7 +4516,16 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [],
+   "answered": [
+    {
+     "ruling": "R-1140",
+     "asked": "Fable Analysis 42's read 8, question 1: hdm v hook 0:08 to 2:20, which part is hdm's main team",
+     "said": "hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam.",
+     "reading": "Reverses R-1130 for 0:08 to 2:20: hdm's five with the 7 Monk at hook's back door are hdm's main team; the 8 Monk, Air Ele and Fire Ele at the flag stand are the split. His November mark 'right' on the main fight shown (hdm's three at the greater stand, 3 v 5) stands as history and is not his reading now."
+    }
+   ],
+   "later": "2026-12-12, R-1140: his mark on this row is reversed for 0:08 to 2:20 (see `answered`); the open checks of R-1140 are on w1p2-8bf4-1."
   },
   {
    "id": "w1p2-8bf4-6",
@@ -4474,7 +4553,16 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [],
+   "answered": [
+    {
+     "ruling": "R-1140",
+     "asked": "Fable Analysis 42's read 8, question 1: hdm v hook 0:08 to 2:20, which part is hdm's main team",
+     "said": "hdm v hook I marked this wrong. the 3 are the split; the 5 are mainteam.",
+     "reading": "Reverses R-1130 for 0:08 to 2:20: hdm's five with the 7 Monk at hook's back door are hdm's main team; the 8 Monk, Air Ele and Fire Ele at the flag stand are the split. His November mark 'right' on the split shown (four with the 7 Monk), up to 2:20 stands as history and is not his reading now."
+    }
+   ],
+   "later": "2026-12-12, R-1140: his mark on this row is reversed for 0:08 to 2:20 (see `answered`); the open checks of R-1140 are on w1p2-8bf4-1."
   },
   {
    "id": "w1p2-8bf4-7",
@@ -15727,8 +15815,47 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "옷옷옷옷",
+      "at": [
+       360,
+       420
+      ]
+     },
+     "want": {
+      "who#": 8
+     },
+     "why": "옷옷옷옷 v RACK 6:00 to 7:00 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 13, 'more: some never within casting range defend it too'): all eight of 옷옷옷옷 defend RACK's split; his words: 'High Council full collapsed, all 8 players end up killing the split.'",
+     "set5": "2026-12-12"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "옷옷옷옷",
+      "at": [
+       360,
+       420
+      ]
+     },
+     "want": {
+      "call": "full collapse"
+     },
+     "why": "옷옷옷옷 v RACK 6:00 to 7:00 (set 5 card 13, his words as above): told as a full collapse.",
+     "set5": "2026-12-12"
     }
-   ]
+   ],
+   "set5": {
+    "card": 13,
+    "row": "p6-13",
+    "said": "High Council full collapsed, all 8 players end up killing the split.",
+    "choice_text": "more: some never within casting range defend it too (name who in your reason)"
+   },
+   "note": "His set-5 card 13 changes this row's defenders: all eight of 옷옷옷옷 as a full collapse (was 7 Monk, 8 Monk). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then."
   },
   {
    "id": "f1-a8ba-16",
@@ -17286,8 +17413,36 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer B",
+       "Mes/A",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "why": "Men v RACK 3:42 to 4:12 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 9, 'exactly those within casting range of it in the 30 s'): Men's Hammer B, Mes/A and 8 Monk defend RACK's split.",
+     "set5": "2026-12-12"
     }
-   ]
+   ],
+   "set5": {
+    "card": 9,
+    "row": "p6-9",
+    "said": "",
+    "choice_text": "exactly those within casting range of it in the 30 s"
+   },
+   "note": "His set-5 card 9 adds Men's 8 Monk to this row's defenders (was Hammer B, Mes/A). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then."
   },
   {
    "id": "f1-45cf-12",
@@ -18963,6 +19118,35 @@
      },
      "was": "Men v RACK 12:48: 'and rack's simultaneous split join (7 monk, hammer)'"
     }
+   ],
+   "answered": [
+    {
+     "ruling": "R-1139",
+     "asked": "Fable Analysis 42's read 8, question 2: Men v RACK 12:32 to 12:56, is RACK's 7 Monk and Hammer joining their Ranger a split",
+     "said": "Men v RACK is a.",
+     "reading": "His November mark stands: RACK's 7 Monk and Hammer who join their Ranger at Men's front door are a split; the five at home with the Prot and 8 Monk are RACK's main team. The row's second check (RACK's split joined by the 7 Monk and Hammer) already says so."
+    }
+   ],
+   "name_checks": [
+    {
+     "team": "RACK",
+     "at": [
+      752,
+      776
+     ],
+     "main_includes": [
+      "Prot",
+      "8 Monk"
+     ],
+     "main_excludes": [
+      "7 Monk",
+      "Hammer",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "Men v RACK 12:32 to 12:56 (R-1139, 'Men v RACK is a.'): RACK's main team is the five at home with the Prot and 8 Monk; the 7 Monk and Hammer who join the Ranger at Men's front door are a split."
+    }
    ]
   },
   {
@@ -20308,10 +20492,9 @@
       ]
      },
      "want": {
-      "size": 3,
-      "scenario~": "3 v 3 from 6:22"
+      "size": 3
      },
-     "was": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw."
+     "was": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw. The words '3 v 3 from 6:22' were taken out on 2026-12-12 (set 5 card 12; the full check is under retired_checks)."
     },
     {
      "has": {
@@ -20324,10 +20507,30 @@
       ]
      },
      "want": {
-      "size": 3,
-      "scenario~": "3 v 3 from 6:22"
+      "size": 3
      },
-     "was": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw."
+     "was": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw. The words '3 v 3 from 6:22' were taken out on 2026-12-12 (set 5 card 12; the full check is under retired_checks)."
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       298,
+       328
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger",
+       "Ritualist 2",
+       "Hammer"
+      ],
+      "who#": 3
+     },
+     "why": "Men v hold 4:58 to 5:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 12, 'exactly those within casting range of it in the 30 s'): Men's Ranger, Ritualist 2 and Hammer defend hold's split, the Hammer only at the end (not before about 5:20); his words: 'TIming is close, warrior only defends for the last part.'",
+     "set5": "2026-12-12"
     }
    ],
    "retired_checks": [
@@ -20358,8 +20561,49 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "at": [
+       298,
+       400
+      ]
+     },
+     "want": {
+      "size": 3,
+      "scenario~": "3 v 3 from 6:22"
+     },
+     "was": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+     "retired": "2026-12-12: his set-5 card 12 puts Men's Hammer on the defence at about 5:20 to 5:28 ('warrior only defends for the last part' of 4:58 to 5:28), so 3 v 3 comes then, not at 6:22; the size check stays"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       298,
+       400
+      ]
+     },
+     "want": {
+      "size": 3,
+      "scenario~": "3 v 3 from 6:22"
+     },
+     "was": "His mark: correct. The check asked for a row starting within 6 s of the one he saw; the same split is now told in one row from when it sets out or is first defended (R-510, R-512), so the check asks for the split and its numbers in the window he saw.",
+     "retired": "2026-12-12: his set-5 card 12 puts Men's Hammer on the defence at about 5:20 to 5:28 ('warrior only defends for the last part' of 4:58 to 5:28), so 3 v 3 comes then, not at 6:22; the size check stays"
     }
-   ]
+   ],
+   "set5": {
+    "card": 12,
+    "row": "p6-12",
+    "said": "TIming is close, warrior only defends for the last part.",
+    "choice_text": "exactly those within casting range of it in the 30 s"
+   },
+   "note": "His set-5 card 12 changes this row's defenders: Ranger, Ritualist 2, then the Hammer from about 5:20 to 5:28 (was Ranger, Hammer; 3 v 3 from 6:22). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then."
   },
   {
    "id": "f1-572c-24",
@@ -21461,7 +21705,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "R-1125 (2026-12-12, his 'a)') was put to him on a wrong description: Fable Analysis 41's read 2 said Men was already divided when the three went round the back, but all eight of Men stood together at hold's back door at 12:52. Asked again with the positions (Fable Analysis 42's read 1, question 1), he answered 'b)': R-1129, amending R-1125. The 7 Monk, Ritualist 2 and AoB Derv who stay at the door are Men's main team, outnumbered (5 v 7, then 6 v 7 from 13:24) and coming apart, with the rest strung out behind on the same lane. The row is as he first marked it, with its two automatic checks back as they were before 79cecf8f."
   },
   {
    "id": "f1-572c-45",
@@ -23470,7 +23715,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "R-1126 (2026-12-12, Fable Analysis 41's read 2, question 2, his word 'b)') keeps his correct mark: Men's three at hold's front door (7 Monk, Mesmer, Prot) against four of hold are Men's main team; the players at home are its defence. No change of check."
   },
   {
    "id": "f1-b870-15",
@@ -29417,6 +29663,28 @@
    ],
    "checks": [
     {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       1494,
+       1516
+      ]
+     },
+     "why": "hold v RACK 24:54 to 25:16 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 1, 'exactly those within casting range': nobody): nobody of RACK defends hold's split; his words: '8 and 6 were going back to defend but the split never engaged, and the defenders never did anything ... They were going back to defend but I don't think they ever counted as \"defending\".' The row was shown with Prot and Water Ele defending; they are to be stored as having come (`came`), counted nowhere.",
+     "set5": "2026-12-12"
+    }
+   ],
+   "set5": {
+    "card": 1,
+    "row": "p6-1",
+    "said": "8 and 6 were going back to defend but the split never engaged, and the defenders never did anything. If defenders eventually got into pit and prevented hold's, I would have said 6 and 8 defending. They were going back to defend but I don't think they ever counted as \"defending\".",
+    "choice_text": "exactly those within casting range of it in the 30 s"
+   },
+   "note": "His set-5 card 1 changes this row's defenders: nobody of RACK defends (was Prot and Water Ele). Written 2026-12-12 before step 5 is built. From Fable Analysis 42's read 7, section 1, the row checks his set-5 words only (set 5 card 1, row p6-1): the three automatic checks of the play's start are under retired_checks. It cannot pass on a branch that still tells the old defence; it is one of the five rows that wait for the cut.",
+   "retired_checks": [
+    {
      "has": {
       "play": "split",
       "team": "hold",
@@ -29428,7 +29696,8 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-12: Fable Analysis 42's read 7, section 1 (for the co-ordinator): the row checks only his set-5 words (card 1: nobody of RACK defends); this automatic check of the play's start, from his earlier correct mark on the old reading, comes out"
     },
     {
      "has": {
@@ -29442,7 +29711,8 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-12: Fable Analysis 42's read 7, section 1 (for the co-ordinator): the row checks only his set-5 words (card 1: nobody of RACK defends); this automatic check of the play's start, from his earlier correct mark on the old reading, comes out"
     },
     {
      "has": {
@@ -29456,7 +29726,8 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-12: Fable Analysis 42's read 7, section 1 (for the co-ordinator): the row checks only his set-5 words (card 1: nobody of RACK defends); this automatic check of the play's start, from his earlier correct mark on the old reading, comes out"
     }
    ]
   },
@@ -30448,8 +30719,54 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "HC",
+      "at": [
+       118,
+       148
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A",
+       "Stand Mes",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "why": "HC v cope 1:58 to 2:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 5, 'fewer: some within casting range are not defending it'): HC's Mes/A, Stand Mes and 8 Monk defend cope's split; his words: 'AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.'",
+     "set5": "2026-12-12"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "HC",
+      "at": [
+       118,
+       140
+      ],
+      "want": {
+       "who~": [
+        "AoB Derv"
+       ]
+      }
+     },
+     "why": "HC v cope 1:58 to 2:20 (set 5 card 5, his words as above): HC's AoB Derv is not on the defence before he leaves cope's front door at about 2:22.",
+     "set5": "2026-12-12"
     }
-   ]
+   ],
+   "set5": {
+    "card": 5,
+    "row": "p6-5",
+    "said": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
+    "choice_text": "fewer: some within casting range are not defending it (name who in your reason)"
+   },
+   "note": "His set-5 card 5 changes this row's defenders: Mes/A, Stand Mes, 8 Monk, not the AoB Derv (was Mes/A, 8 Monk, AoB Derv). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then."
   },
   {
    "id": "f1-3d0f-14",
@@ -30528,6 +30845,58 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       108,
+       124
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv",
+       "Hammer",
+       "Prot"
+      ]
+     },
+     "open": true,
+     "why": "HC v cope 1:48 to 2:04 (R-1138, 'HC v cope is a.'): HC's AoB Derv, Hammer and Prot at cope's front door are a split, a second one beside the Ranger's in cope's pit. open for round 8 (the cut)"
+    }
+   ],
+   "answered": [
+    {
+     "ruling": "R-1138",
+     "asked": "Fable Analysis 42's read 8, question 3: HC v cope 1:48 to 2:04, which part is HC's main team",
+     "said": "HC v cope is a.",
+     "reading": "HC's four at the flag stand with the 7 Monk and 8 Monk are HC's main team; the AoB Derv, Hammer and Prot at cope's front door are a second split, beside the Ranger's in cope's pit."
+    }
+   ],
+   "name_checks": [
+    {
+     "team": "HC",
+     "at": [
+      108,
+      124
+     ],
+     "main_includes": [
+      "7 Monk",
+      "8 Monk",
+      "Mes/A",
+      "Stand Mes"
+     ],
+     "main_excludes": [
+      "AoB Derv",
+      "Hammer",
+      "Prot",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "HC v cope 1:48 to 2:04 (R-1138, as above): HC's main team is the four at the flag stand with the 7 Monk and 8 Monk."
     }
    ]
   },
@@ -33993,8 +34362,38 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Dz",
+      "at": [
+       470,
+       484
+      ]
+     },
+     "want": {
+      "who~": [
+       "Monk 1",
+       "Prot",
+       "Mesmer",
+       "8 Monk"
+      ],
+      "who#": 4
+     },
+     "why": "Dz v Team 7:50 to 8:04 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 8, 'exactly those within casting range of it in the 30 s'): four of Dz defend Team's split (Monk 1, Prot, Mesmer, 8 Monk), not six; what the card leaves out, his words: 'Full team was collapsing. Never got in range to defend because split died too fast, but if he lived longer, should identify full team collapse.' The others who set out are to be stored as having come (`came`, 'the split died first'), counted nowhere.",
+     "set5": "2026-12-12"
     }
-   ]
+   ],
+   "set5": {
+    "card": 8,
+    "row": "p6-8",
+    "said": "",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "leaves_out": "Full team was collapsing. Never got in range to defend because split died too fast, but if he lived longer, should identify full team collapse."
+   },
+   "note": "His set-5 card 8 changes this row's defenders: four, not six (Monk 2 and Monk 5 came but the split died first). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then."
   },
   {
    "id": "f1-15a2-25",
@@ -38049,14 +38448,24 @@
      "why": "hold v Dz 1:02 (set 4 card 1, right as told): hold's Ritualist told as a split of one from 1:02 to 1:30."
     },
     {
-     "none": {
+     "has": {
       "play": "split",
-      "at": [
-       92,
-       236
+      "side": "attacker",
+      "team": "Dz",
+      "start": [
+       84,
+       92
       ]
      },
-     "why": "hold v Dz 1:30 to 3:56 (card 1, right as told). Claude's reading of 'right as told', not his words: he wrote 'What is the chase? I confirm it's a 1v1 on hold's side', which confirms the fact and does not say that two and a half minutes of a one on one should be told as nothing. Kept as Claude's reading until he answers whether a long one on one should be told (Fable Analysis 39, question 3)."
+     "want": {
+      "who~": [
+       "Dervish"
+      ],
+      "who#": 1,
+      "scenario~": "1 defending (Ritualist)"
+     },
+     "open": true,
+     "why": "hold v Dz from about 1:28 (card 1; his answer 'c)', R-1117): Dz's split of one, the Dervish, from when he is on hold's side, with hold's Ritualist defending, to the Ritualist's death at about 3:50. Main told it so from 1:28 to 3:48; round 7 tells nothing there (its chase reading, step 6b: r8-traces B3), so it is round 7's own loss, like card 6. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
     },
     {
      "has": {
@@ -38076,7 +38485,27 @@
      },
      "why": "hold v Dz 3:58 (card 1, right as told): Dz's Dervish told as a split of one at hold's back door."
     }
-   ]
+   ],
+   "retired_checks": [
+    {
+     "none": {
+      "play": "split",
+      "at": [
+       92,
+       236
+      ]
+     },
+     "why": "hold v Dz 1:30 to 3:56 (card 1, right as told). Claude's reading of 'right as told', not his words: he wrote 'What is the chase? I confirm it's a 1v1 on hold's side', which confirms the fact and does not say that two and a half minutes of a one on one should be told as nothing. Kept as Claude's reading until he answers whether a long one on one should be told (Fable Analysis 39, question 3).",
+     "retired": "2026-12-11: replaced by its opposite on his answer 'c)' (R-1117)"
+    }
+   ],
+   "answered": {
+    "on": "2026-12-11",
+    "asked": "Set 4, card 1: should a long one on one be told, and as what? (a) nothing, as now; (b) a fight of its own, one on one, told once with how it ended; (c) Dz's split of one from the moment the Dervish is on hold's side, with the Ritualist defending (Fable Analysis 39, read 1, question 3)",
+    "said": "c)",
+    "reading": "R-1117: the middle check is now its opposite, open; round 7's own loss (main told it)."
+   },
+   "note": "His answer 'c)' (R-1117) replaced the middle check, which had been Claude's reading of 'right as told', by its opposite: Dz's split of one from about 1:28, hold's Ritualist defending. Main told it so; round 7 does not, so this is round 7's own loss (like card 6)."
   },
   {
    "id": "p5-2-1",
@@ -38602,7 +39031,7 @@
      "why": "Men v hold 10:40 (card 8, wrong as told; his choice: 'in the main fight (three defend)'): hold's Mesmer is in the main fight, not defending Men's split; three defend (Water Ele, Prot, 7 Monk), as on f1-572c-37's open check. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
     }
    ],
-   "note": "His choice is Fable's reading over the engine's: wrong as told.",
+   "note": "His choice is Fable's reading over the engine's: wrong as told. The reason is who the Mesmer fights, not the walk (Fable Analysis 40, read 1, section 4; R-1121): at 10:40 the walked distance changes nothing; it is read by who defends a split (a player of the other team in that split's fight and not fighting somewhere else more than there, R-1110, R-1093), built in round 8.",
    "earlier": "f1-572c-36 (10:24, 'they are just running into backdoor, no split yet') and f1-572c-37 (10:40, partly; 'the way you read new is correct', three defending, its check open): this row agrees with them and writes over neither."
   },
   {
@@ -38887,7 +39316,13 @@
    "said": "",
    "choice_text": "partly right",
    "checks": [],
-   "note": "Partly, with no words: what is wrong is not known, so no check is written; asked of him."
+   "note": "Partly, with no words at first; asked, he said: 'Just not a clear reading that I can make' (R-1118). No fault is named, so no check is written.",
+   "answered": {
+    "on": "2026-12-11",
+    "asked": "Set 4, card 15: what is partly wrong? (a) the one of Book against three at the front door is not a fight; (b) the count at the pit is wrong; (c) Apes is not held in its base then; (d) something else (Fable Analysis 39, read 1, question 1)",
+    "said": "Just not a clear reading that I can make",
+    "reading": "R-1118: no fault named; no check written, nothing built from it."
+   }
   },
   {
    "id": "p5-16",
@@ -38914,12 +39349,13 @@
       "team": "Men",
       "at": [
        272,
-       294
+       283
       ]
      },
      "want": {
       "scenario~": "4 v 3, the flag stand"
-     }
+     },
+     "trimmed": "2026-12-13: to 4:43, what he watched (Fable Analysis 43's read 1, section 2: the Tolkano fix; he saw each card 11 s early, so its last 11 s unseen): Men's 7 Monk goes to NwAy's back door at 4:42 and the Ritualist at 4:51, and the two fights he confirmed become one. Was 4:32 to 4:54. Decided by Claude, his to overrule."
     }
    ]
   },
@@ -38957,7 +39393,13 @@
      "open": true,
      "why": "OG v cope 11:40 (card 17, partly; 'Just too messy, not really a fight or important moment'): Claude's reading: the stand-area fight (OG's one against cope's three, then two) is not told as a fight of its own. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
     }
-   ]
+   ],
+   "answered": {
+    "on": "2026-12-11",
+    "asked": "Set 4, card 17: what makes it 'not really a fight'? (a) both fights are not worth telling, or only the one against three at the stand; (b) and why: nobody is really attacking; or it is too short or moves too much to be one fight; or nothing is at stake there (Fable Analysis 39, read 1, question 2)",
+    "said": "No one attacking and it's short",
+    "reading": "R-1119: no cut-off for a quiet fight is built (R-465); the facts beside each second fight are stored in round 8 (list A, 6) and ten quiet ones are put to him at its checkpoint. The open check stays."
+   }
   },
   {
    "id": "p5-18",
@@ -39124,12 +39566,13 @@
       "team": "ohno",
       "at": [
        814,
-       830
+       819
       ]
      },
      "want": {
       "scenario~": "4 v 2, the greater stand area"
-     }
+     },
+     "trimmed": "2026-12-13: to 13:39, what he watched (Fable Analysis 43's read 1, section 2: the Tolkano fix; he saw each card 11 s early, so its last 11 s unseen): Book's Prot and 7 Monk leave the stand for ohno's base. Was 13:34 to 13:50. Decided by Claude, his to overrule."
     }
    ]
   },
@@ -39177,10 +39620,14 @@
       "team": "ohno"
      },
      "want": {
-      "who#": 5
+      "who#": 5,
+      "scenario~": [
+       "by the back door",
+       "against 4 defending"
+      ]
      },
      "open": true,
-     "why": "ohno v NwAy 1:26 to 1:50 (card 22, right as told; what the card leaves out: '5v4 split backdoor'): ohno's split of five against NwAy's four at NwAy's back door, beside the stand fight, not told by round 7. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
+     "why": "ohno v NwAy 1:26 to 1:50 (card 22, right as told; what the card leaves out: '5v4 split backdoor'): ohno's split of five at NwAy's back door against NwAy's four (Air Ele, Fire Ele, Ritualist, 8 Monk), beside the stand fight; round 7 names ohno's five its main team there (measurement A, card 22), so it tells no split. open for round 8 (round 7's plays do not meet it; not mended, R-898)"
     }
    ],
    "reading": "From positions (replaylib and hallmap, 1:26 to 1:50): the split is ohno's, at NwAy's back door. ohno's Ranger, Ritualist, Mesmer and 8 Monk stand 1,000 to 2,500 units from NwAy's Air Ele, Fire Ele, Ritualist and 8 Monk throughout, on NwAy's side of the field; NwAy's four are at their own back door from 1:36 to 1:40. ohno's fifth is likely the Warrior: he comes to 1,640 units of NwAy's four at 1:34 and is back at the stand by 1:42. At the stand ohno's Prot and 7 Monk face NwAy's Dervish, Mesmer, Prot and 7 Monk (the told 4 v 2); ohno's AoB Derv is at his own front door. Five against four is his count; the reading has four close and a fifth between."
@@ -39224,6 +39671,1089 @@
    "said": "I can't watch this one.",
    "checks": [],
    "note": "He cannot watch this game (no observer view he can open): not marked, no check."
+  },
+  {
+   "id": "p6-1",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 1",
+   "question": "Who of RACK defends this split?",
+   "row": 1,
+   "rid": "d492aa6c-a12b-5bce-a5ec-9ada965676f0",
+   "match": "hold v RACK, Imperial Isle",
+   "window": [
+    1494,
+    1508
+   ],
+   "type": "split",
+   "shown": "hold v RACK, Imperial Isle. Tolkano: https://tolkano.com/match/1793560979593057 at 24:43 to 25:05 (our 24:54 to 25:16). | hold's split at 24:54: Fire Ele, Air Ele, Mesmer at the field on RACK's side (on the split from 24:54). | The rest of hold at 24:54: Earth Ele, Prot, 7 Monk, 8 Monk dead; Water Ele at the flag stand. | RACK within casting range of the split in the 30 s: nobody; never within it: Rit/Para, Air Ele 1, Air Ele 2, Air Ele 3, Mesmer, Prot (backline monk), 7 Monk (backline monk), Water Ele.",
+   "mark": "a",
+   "said": "8 and 6 were going back to defend but the split never engaged, and the defenders never did anything. If defenders eventually got into pit and prevented hold's, I would have said 6 and 8 defending. They were going back to defend but I don't think they ever counted as \"defending\".",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "earlier": "f1-d492-64 (in the key): the moment this card was drawn from; nothing written over it.",
+   "moved_checks": [
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       1494,
+       1508
+      ]
+     },
+     "open": true,
+     "why": "hold v RACK, Imperial Isle 24:54 (set 5 card 1, 'exactly those within casting range': nobody of RACK within casting range of hold's split; his words: '8 and 6 were going back to defend but the split never engaged, and the defenders never did anything. If defenders eventually got into pit and prevented hold's, I would have said 6 and 8 defending. They were going back to defend but I don't think they ever counted as \"defending\".'): no defence of RACK told against hold's split in the window. open for round 8 (who defends a split, step 5)"
+    }
+   ],
+   "checks": [],
+   "note": "Its check is on Classic row f1-d492-64 (his set-5 words written there, 2026-12-12), not filed twice; kept here under moved_checks."
+  },
+  {
+   "id": "p6-2",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 2",
+   "question": "Who of hdm defends this split?",
+   "row": 2,
+   "rid": "d06ef3c7-521d-5de4-a453-5fdb82c7c467",
+   "match": "RACK v hdm, Isle of Meditation",
+   "window": [
+    56,
+    86
+   ],
+   "type": "split",
+   "shown": "RACK v hdm, Isle of Meditation. Tolkano: https://tolkano.com/match/1792265112232799 at 0:45 to 1:15 (our 0:56 to 1:26). | RACK's split at 0:56: Dervish at hdm's back door; Ritualist at the field on hdm's side (on the split from 0:22). | The rest of RACK at 0:56: Hammer, Mesmer, Prot, 7 Monk at RACK's pit; AoB Derv, 8 Monk at the field on hdm's side. | hdm within casting range of the split in the 30 s: Monk 4 (WoC), Prot (backline monk), 8 Monk (backline monk); never within it: Warrior, Paragon 1, Paragon 2, Mesmer, 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "earlier": "f1-d06e-2 (in the key): the moment this card was drawn from; nothing written over it.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hdm",
+      "at": [
+       56,
+       86
+      ]
+     },
+     "want": {
+      "who~": [
+       "Monk 4",
+       "Prot",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "RACK v hdm, Isle of Meditation 0:56 to 1:26 (set 5 card 2, exactly those of hdm within casting range of the split in the 30 s): 3 of hdm defend RACK's split (Monk 4, Prot, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ]
+  },
+  {
+   "id": "p6-4",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 4",
+   "question": "Who of Men defends this split?",
+   "row": 4,
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted Isle",
+   "window": [
+    856,
+    886
+   ],
+   "type": "split",
+   "shown": "Men v NwAy, Corrupted Isle. Tolkano: https://tolkano.com/match/1789851043710915 at 14:05 to 14:35 (our 14:16 to 14:46). | NwAy's split at 14:16: Dervish at Men's base (on the split from 14:16). | The rest of NwAy at 14:16: AoB Derv, Stand Mes at NwAy's back footmen; Hammer at Men's front door; Mes/A, Prot, 7 Monk, 8 Monk at NwAy's pit. | Men within casting range of the split in the 30 s: Mes/A, 8 Monk (backline monk); never within it: Hammer, AoB Derv, Stand Mes 1, Stand Mes 2, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "earlier": "f1-c19f-36 (in the key): the moment this card was drawn from; nothing written over it.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       856,
+       886
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A",
+       "8 Monk"
+      ],
+      "who#": 2
+     },
+     "open": true,
+     "why": "Men v NwAy, Corrupted Isle 14:16 to 14:46 (set 5 card 4, exactly those of Men within casting range of the split in the 30 s): 2 of Men defend NwAy's split (Mes/A, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ]
+  },
+  {
+   "id": "p6-5",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 5",
+   "question": "Who of HC defends this split?",
+   "row": 5,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's Isle",
+   "window": [
+    118,
+    148
+   ],
+   "type": "split",
+   "shown": "HC v cope, Nomad's Isle. Tolkano: https://tolkano.com/match/1793739866203515 at 1:47 to 2:17 (our 1:58 to 2:28). | cope's split at 1:58: Hammer B at the greater stand; Ranger, Prot at HC's front door (on the split from 1:58). | The rest of cope at 1:58: Hammer A, Mes/A, 8 Monk at cope's front door; Stand Mes, 7 Monk at the greater stand. | HC within casting range of the split in the 30 s: AoB Derv, Mes/A, Stand Mes, 8 Monk (backline monk); never within it: Hammer, Ranger, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "b",
+   "said": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
+   "choice_text": "fewer: some within casting range are not defending it (name who in your reason)",
+   "earlier": "f1-3d0f-13 (in the key): the moment this card was drawn from; nothing written over it.",
+   "moved_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "HC",
+      "at": [
+       118,
+       148
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A",
+       "Stand Mes",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "HC v cope, Nomad's Isle 1:58 to 2:28 (set 5 card 5, fewer: within casting range, less HC's AoB Derv ('AoB not defending, does not influence split at all')): 3 of HC defend cope's split (Mes/A, Stand Mes, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ],
+   "checks": [],
+   "note": "Its check is on Classic row f1-3d0f-13 (his set-5 words written there, 2026-12-12), not filed twice; kept here under moved_checks."
+  },
+  {
+   "id": "p6-7",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 7",
+   "question": "Who of NwAy defends this split?",
+   "row": 7,
+   "rid": "862d6629-38f3-5359-a885-0285354ce534",
+   "match": "NwAy v Men, Corrupted Isle",
+   "window": [
+    710,
+    740
+   ],
+   "type": "split",
+   "shown": "NwAy v Men, Corrupted Isle. Tolkano: https://tolkano.com/match/1789804082744405 at 11:39 to 12:09 (our 11:50 to 12:20). | Men's split at 11:50: Hammer, Ranger, 8 Monk at NwAy's front door (on the split from 11:24). | The rest of Men at 11:50: AoB Derv, Mesmer, 7 Monk at the greater stand; Ritualist at the flag stand; Prot at NwAy's front door. | NwAy within casting range of the split in the 30 s: Hammer, Monk 3 (WoC), Monk 4 (WoC), 8 Monk (backline monk); never within it: AoB Derv, Mesmer, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "leaves_out": "Men's 6 joins the split at around 12:02 and leave around 12:23.",
+   "earlier": "s1-21 (in the key): the moment this card was drawn from; nothing written over it.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "NwAy",
+      "at": [
+       710,
+       740
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer",
+       "Monk 3",
+       "Monk 4",
+       "8 Monk"
+      ],
+      "who#": 4
+     },
+     "open": true,
+     "why": "NwAy v Men, Corrupted Isle 11:50 to 12:20 (set 5 card 7, exactly those of NwAy within casting range of the split in the 30 s): 4 of NwAy defend Men's split (Hammer, Monk 3, Monk 4, 8 Monk). open for round 8 (who defends a split, step 5)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "start": [
+       716,
+       728
+      ],
+      "end": [
+       737,
+       749
+      ]
+     },
+     "want": {
+      "who~": [
+       "Prot"
+      ]
+     },
+     "open": true,
+     "why": "NwAy v Men 12:02 to 12:23 (set 5 card 7, what the card leaves out: 'Men's 6 joins the split at around 12:02 and leave around 12:23'): Men's party slot 6 is the Prot (Mo/W; Aegis, Guardian, Shielding Hands, Spirit Bond), told joining Men's split at about 12:02 and leaving at about 12:23; the engine has him from 11:48 to 12:40. open for round 8"
+    }
+   ]
+  },
+  {
+   "id": "p6-8",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 8",
+   "question": "Who of Dz defends this split?",
+   "row": 8,
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's Isle",
+   "window": [
+    470,
+    500
+   ],
+   "type": "split",
+   "shown": "Dz v Team, Druid's Isle. Tolkano: https://tolkano.com/match/1788982635129939 at 7:39 to 8:09 (our 7:50 to 8:20). | Team's split at 7:50: Warrior at the field on Dz's side (on the split from 7:50). | The rest of Team at 7:50: Hammer, Stand Mes, Prot, 7 Monk dead; Mes/A, 8 Monk at Team's front door; Ritualist at the field on Team's side. | Dz within casting range of the split in the 30 s: Monk 1 (WoC), Prot (WoC), Mesmer, 8 Monk (backline monk); never within it: Monk 2 (WoC), Monk 3 (WoC), Monk 4 (WoC), Monk 5 (WoC).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "leaves_out": "Full team was collapsing. Never got in range to defend because split died too fast, but if he lived longer, should identify full team collapse.",
+   "earlier": "f1-15a2-24 (in the key): the moment this card was drawn from; nothing written over it.",
+   "note": "What the card leaves out ('Full team was collapsing ... should identify full team collapse') is written as no check: he says the split died before Dz could get in range, so a full collapse is what should be told had the split lived longer, which these plays cannot show. Kept here in his words for the collapse reading. Its check is on Classic row f1-15a2-24 (his set-5 words written there, 2026-12-12), not filed twice; kept here under moved_checks.",
+   "moved_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Dz",
+      "at": [
+       470,
+       500
+      ]
+     },
+     "want": {
+      "who~": [
+       "Monk 1",
+       "Prot",
+       "Mesmer",
+       "8 Monk"
+      ],
+      "who#": 4
+     },
+     "open": true,
+     "why": "Dz v Team, Druid's Isle 7:50 to 8:20 (set 5 card 8, exactly those of Dz within casting range of the split in the 30 s): 4 of Dz defend Team's split (Monk 1, Prot, Mesmer, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ],
+   "checks": []
+  },
+  {
+   "id": "p6-9",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 9",
+   "question": "Who of Men defends this split?",
+   "row": 9,
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's Isle",
+   "window": [
+    222,
+    252
+   ],
+   "type": "split",
+   "shown": "Men v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793648539626584 at 3:31 to 4:01 (our 3:42 to 4:12). | RACK's split at 3:42: Ranger at Men's back door (on the split from 3:42). | The rest of RACK at 3:42: Hammer, Prot, 7 Monk at the greater stand; AoB Derv, Mes/A, Stand Mes, 8 Monk at RACK's front door. | Men within casting range of the split in the 30 s: Hammer B, Mes/A, 8 Monk (backline monk); never within it: Hammer A, Ranger, Stand Mes, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "earlier": "f1-45cf-11 (in the key): the moment this card was drawn from; nothing written over it.",
+   "moved_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer B",
+       "Mes/A",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "Men v RACK, Nomad's Isle 3:42 to 4:12 (set 5 card 9, exactly those of Men within casting range of the split in the 30 s): 3 of Men defend RACK's split (Hammer B, Mes/A, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ],
+   "checks": [],
+   "note": "Its check is on Classic row f1-45cf-11 (his set-5 words written there, 2026-12-12), not filed twice; kept here under moved_checks."
+  },
+  {
+   "id": "p6-10",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 10",
+   "question": "Who of cope defends this split?",
+   "row": 10,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's Isle",
+   "window": [
+    46,
+    76
+   ],
+   "type": "split",
+   "shown": "HC v cope, Nomad's Isle. Tolkano: https://tolkano.com/match/1793739866203515 at 0:35 to 1:05 (our 0:46 to 1:16). | HC's split at 0:46: Ranger at cope's front door (on the split from 0:46). | The rest of HC at 0:46: Hammer, AoB Derv, Stand Mes, Prot, 7 Monk, 8 Monk at the flag stand; Mes/A at HC's front door. | cope within casting range of the split in the 30 s: Hammer A, Mes/A, 7 Monk (backline monk); never within it: Hammer B, Ranger, Stand Mes, Prot (backline monk), 8 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "earlier": "f1-3d0f-7 (in the key): the moment this card was drawn from; nothing written over it.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "cope",
+      "at": [
+       46,
+       76
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer A",
+       "Mes/A",
+       "7 Monk"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "HC v cope, Nomad's Isle 0:46 to 1:16 (set 5 card 10, exactly those of cope within casting range of the split in the 30 s): 3 of cope defend HC's split (Hammer A, Mes/A, 7 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ]
+  },
+  {
+   "id": "p6-11",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 11",
+   "question": "Who of Men defends this split?",
+   "row": 11,
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's Isle",
+   "window": [
+    1094,
+    1124
+   ],
+   "type": "split",
+   "shown": "Men v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793648539626584 at 18:03 to 18:33 (our 18:14 to 18:44). | RACK's split at 18:14: Hammer at Men's front door; Ranger at RACK's front door; Mes/A, 8 Monk at Men's back door (on the split from 18:14). | The rest of RACK at 18:14: AoB Derv, Stand Mes, Prot, 7 Monk at RACK's front door. | Men within casting range of the split in the 30 s: Hammer B, Mes/A, 8 Monk (backline monk); never within it: Hammer A, Ranger, Stand Mes, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "earlier": "f1-45cf-37 (in the key): the moment this card was drawn from; nothing written over it.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       1094,
+       1124
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer B",
+       "Mes/A",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "Men v RACK, Nomad's Isle 18:14 to 18:44 (set 5 card 11, exactly those of Men within casting range of the split in the 30 s): 3 of Men defend RACK's split (Hammer B, Mes/A, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ]
+  },
+  {
+   "id": "p6-12",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 12",
+   "question": "Who of Men defends this split?",
+   "row": 12,
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Isle of Meditation",
+   "window": [
+    298,
+    328
+   ],
+   "type": "split",
+   "shown": "Men v hold, Isle of Meditation. Tolkano: https://tolkano.com/match/1793564937212998 at 4:47 to 5:17 (our 4:58 to 5:28). | hold's split at 4:58: Air Ele, Fire Ele, 8 Monk at Men's back door (on the split from 3:02). | The rest of hold at 4:58: Water Ele, Earth Ele, Mesmer, Prot, 7 Monk at hold's front door. | Men within casting range of the split in the 30 s: Hammer, Ranger, Ritualist 2; never within it: AoB Derv, Ritualist 1, Mesmer, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "TIming is close, warrior only defends for the last part.",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "earlier": "f1-572c-23 (in the key): the moment this card was drawn from; nothing written over it.",
+   "moved_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       298,
+       328
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer",
+       "Ranger",
+       "Ritualist 2"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "Men v hold, Isle of Meditation 4:58 to 5:28 (set 5 card 12, exactly those of Men within casting range of the split in the 30 s): 3 of Men defend hold's split (Hammer, Ranger, Ritualist 2); his words: 'TIming is close, warrior only defends for the last part.'. open for round 8 (who defends a split, step 5)"
+    }
+   ],
+   "checks": [],
+   "note": "Its check is on Classic row f1-572c-23 (his set-5 words written there, 2026-12-12), not filed twice; kept here under moved_checks."
+  },
+  {
+   "id": "p6-13",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 13",
+   "question": "Who of 옷옷옷옷 defends this split?",
+   "row": 13,
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Isle of Solitude",
+   "window": [
+    360,
+    390
+   ],
+   "type": "split",
+   "shown": "옷옷옷옷 v RACK, Isle of Solitude. Tolkano: https://tolkano.com/match/1792262302849712 at 5:49 to 6:19 (our 6:00 to 6:30). | RACK's split at 6:00: Hammer, AoB Derv, Dervish, Ritualist, 8 Monk at 옷옷옷옷's back door (on the split from 5:40). | The rest of RACK at 6:00: Mesmer at RACK's front door; Prot, 7 Monk at RACK's pit. | 옷옷옷옷 within casting range of the split in the 30 s: Mesmer, Monk 2 (WoC), Prot (WoC), 7 Monk (WoC), 8 Monk (backline monk); never within it: Monk 3 (WoC), Monk 4 (WoC), Monk 5 (WoC).",
+   "mark": "c",
+   "said": "High Council full collapsed, all 8 players end up killing the split.",
+   "choice_text": "more: some never within casting range defend it too (name who in your reason)",
+   "earlier": "f1-a8ba-15 (in the key): the moment this card was drawn from; nothing written over it.",
+   "moved_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "옷옷옷옷",
+      "at": [
+       360,
+       390
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mesmer",
+       "Monk 2",
+       "Monk 3",
+       "Monk 4",
+       "Monk 5",
+       "Prot",
+       "7 Monk",
+       "8 Monk"
+      ],
+      "who#": 8
+     },
+     "open": true,
+     "why": "옷옷옷옷 v RACK, Isle of Solitude 6:00 to 6:30 (set 5 card 13, more: all eight of 옷옷옷옷 ('High Council full collapsed, all 8 players end up killing the split')): 8 of 옷옷옷옷 defend RACK's split (Mesmer, Monk 2, Monk 3, Monk 4, Monk 5, Prot, 7 Monk, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ],
+   "checks": [],
+   "note": "Its check is on Classic row f1-a8ba-15 (his set-5 words written there, 2026-12-12), not filed twice; kept here under moved_checks."
+  },
+  {
+   "id": "p6-14",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 14",
+   "question": "Who of cope defends this split?",
+   "row": 14,
+   "rid": "cd870ad3-52e8-5de9-a73a-897015fab0dc",
+   "match": "Crew v cope, Uncharted Isle",
+   "window": [
+    918,
+    948
+   ],
+   "type": "split",
+   "shown": "Crew v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792005815733364 at 15:07 to 15:37 (our 15:18 to 15:48). | Crew's split at 15:18: Hammer, Mes/A, 8 Monk at cope's pit; Ranger at cope's back door (on the split from 13:10). | The rest of Crew at 15:18: AoB Derv at Crew's front door; Stand Mes, Prot, 7 Monk at Crew's pit. | cope within casting range of the split in the 30 s: Dervish, Mes/A, 8 Monk (backline monk); never within it: AoB Derv, Hammer, Stand Mes, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "cope",
+      "at": [
+       918,
+       948
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish",
+       "Mes/A",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "Crew v cope, Uncharted Isle 15:18 to 15:48 (set 5 card 14, exactly those of cope within casting range of the split in the 30 s): 3 of cope defend Crew's split (Dervish, Mes/A, 8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ]
+  },
+  {
+   "id": "p6-15",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 15",
+   "question": "Who of hook defends this split?",
+   "row": 15,
+   "rid": "ad75813a-2393-56f4-aee1-975ff4c85196",
+   "match": "Men v hook, Nomad's Isle",
+   "window": [
+    324,
+    354
+   ],
+   "type": "split",
+   "shown": "Men v hook, Nomad's Isle. Tolkano: https://tolkano.com/match/1794001032415895 at 5:13 to 5:43 (our 5:24 to 5:54). | Men's split at 5:24: Air Ele 1 at hook's back door; Fire Ele at hook's pit (on the split from 4:46). | The rest of Men at 5:24: Earth Ele, Water Ele, Prot, 7 Monk, 8 Monk at Men's front door; Air Ele 2 at the flag stand. | hook within casting range of the split in the 30 s: 8 Monk (backline monk); never within it: Air Ele, Necromancer 1, Necromancer 2, Mes/A, Stand Mes, Prot (backline monk), 7 Monk (backline monk).",
+   "mark": "a",
+   "said": "",
+   "choice_text": "exactly those within casting range of it in the 30 s",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hook",
+      "at": [
+       324,
+       354
+      ]
+     },
+     "want": {
+      "who~": [
+       "8 Monk"
+      ],
+      "who#": 1
+     },
+     "open": true,
+     "why": "Men v hook, Nomad's Isle 5:24 to 5:54 (set 5 card 15, exactly those of hook within casting range of the split in the 30 s): 1 of hook defend Men's split (8 Monk). open for round 8 (who defends a split, step 5)"
+    }
+   ]
+  },
+  {
+   "id": "p6-16",
+   "set": "p6",
+   "call": "",
+   "card": "set-5 card 16",
+   "question": "Who of Men defends this split?",
+   "row": 16,
+   "rid": "d6ef0b00-a841-55ac-a976-4eca9f15c175",
+   "match": "NwAy v Men, Uncharted Isle",
+   "window": [
+    540,
+    570
+   ],
+   "type": "split",
+   "shown": "NwAy v Men, Uncharted Isle. Tolkano: https://tolkano.com/match/1790011069779555 at 8:49 to 9:19 (our 9:00 to 9:30). | NwAy's split at 9:00: Air Ele, Fire Ele at Men's pit; 8 Monk at Men's back door (on the split from 8:38). | The rest of NwAy at 9:00: Dervish at the flag stand; Ritualist, Mesmer, Prot, 7 Monk at NwAy's front footmen. | Men within casting range of the split in the 30 s: AoB Derv, Ranger; never within it: Hammer, Mesmer, Ritualist, Prot (backline monk), 7 Monk (backline monk), 8 Monk (backline monk).",
+   "mark": "not marked",
+   "said": "Can't watch this one.",
+   "choice_text": "",
+   "note": "He could not watch this one ('Can't watch this one'): no check.",
+   "checks": []
+  },
+  {
+   "id": "p7-1",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 1",
+   "question": "Which part is Men's main team?",
+   "row": 1,
+   "rid": "368cb5d2-f517-5137-ae27-0607789747a8",
+   "match": "hdm v Men, Uncharted Isle",
+   "window": [
+    298,
+    366
+   ],
+   "type": "main team",
+   "shown": "hdm v Men, Uncharted Isle. Tolkano https://tolkano.com/match/1792268622438647 at 4:47 to 5:55 (our 4:58 to 6:06). Replay https://gvg.report/report/368cb5d2-f517-5137-ae27-0607789747a8#map | Men's Hammer, Ranger, Prot and 8 Monk are at home in Men's pit against four of hdm at Men's back door. The 7 Monk, AoB Derv and Mesmer are at the flag stand against four of hdm. The Ritualist is between. | Which part is Men's main team? a) the three at the stand with the 7 Monk; b) the four at home; c) neither, or depends on",
+   "mark": "a",
+   "said": "",
+   "choice_text": "the three at the stand with the 7 Monk",
+   "name_checks": [
+    {
+     "team": "Men",
+     "at": [
+      298,
+      366
+     ],
+     "main_includes": [
+      "7 Monk",
+      "AoB Derv",
+      "Mesmer"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "hdm v Men, Uncharted Isle 4:58 to 6:06 (set 6 card 1, 'the three at the stand with the 7 Monk'): Men's main team over the stretch is 7 Monk, AoB Derv, Mesmer."
+    }
+   ]
+  },
+  {
+   "id": "p7-2",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 2",
+   "question": "Which part is ohno's main team?",
+   "row": 2,
+   "rid": "9eb315c2-bb0f-54aa-ae59-20db911cdbed",
+   "match": "ohno v Book, Corrupted Isle",
+   "window": [
+    878,
+    938
+   ],
+   "type": "main team",
+   "shown": "ohno v Book, Corrupted Isle. Tolkano https://tolkano.com/match/1789331959569411 at 14:27 to 15:27 (our 14:38 to 15:38). Replay https://gvg.report/report/9eb315c2-bb0f-54aa-ae59-20db911cdbed#map | ohno's 7 Monk, Hammer A and Prot are at Book's front door. The 8 Monk, Air Ele, Hammer B and Monk 4 are at home at ohno's back door and pit, where Book's Dervish and 8 Monk come. | Which part is ohno's main team? a) the three at Book's front door with the 7 Monk; b) the four at home; c) neither, or depends on",
+   "mark": "a",
+   "said": "",
+   "choice_text": "the three at Book's front door with the 7 Monk",
+   "name_checks": [
+    {
+     "team": "ohno",
+     "at": [
+      878,
+      927
+     ],
+     "main_includes": [
+      "7 Monk",
+      "Hammer A",
+      "Prot"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "ohno v Book, Corrupted Isle 14:38 to 15:38 (set 6 card 2, 'the three at Book's front door with the 7 Monk'): ohno's main team over the stretch is 7 Monk, Hammer A, Prot.",
+     "trimmed": "2026-12-13: to 15:27, what he watched (Fable Analysis 43's read 1, section 2: the Tolkano fix; he saw each card 11 s early, so its last 11 s unseen): ohno's Prot goes home at 15:27 to 15:38, in the seconds he did not see. Was 14:38 to 15:38. Decided by Claude, his to overrule."
+    }
+   ]
+  },
+  {
+   "id": "p7-3",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 3",
+   "question": "Which part is Men's main team?",
+   "row": 3,
+   "rid": "faec428a-5b92-54d1-a28c-b79c7f27cfcf",
+   "match": "Men v HC, Corrupted Isle",
+   "window": [
+    1134,
+    1166
+   ],
+   "type": "main team",
+   "shown": "Men v HC, Corrupted Isle. Tolkano https://tolkano.com/match/1793648539626586 at 18:43 to 19:15 (our 18:54 to 19:26; Tolkano's clock may be a few seconds off here). Replay https://gvg.report/report/faec428a-5b92-54d1-a28c-b79c7f27cfcf#map | Men's 7 Monk, Hammer A and Ranger are at HC's front door against three of HC. The 8 Monk, Prot, Hammer B, Mesmer and Monk 4 are at the greater stand against five of HC. | Which part is Men's main team? a) the three at HC's front door with the 7 Monk; b) the five at the stand; c) neither, or depends on",
+   "mark": "not marked",
+   "said": "Cannot watch this match.",
+   "note": "He could not watch this match ('Cannot watch this match.'): no check."
+  },
+  {
+   "id": "p7-4",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 4",
+   "question": "Which part is cope's main team?",
+   "row": 4,
+   "rid": "427c825b-7e7f-54f4-aba9-7de41c9fcbaf",
+   "match": "cope v Team, Isle of Jade",
+   "window": [
+    202,
+    228
+   ],
+   "type": "main team",
+   "shown": "cope v Team, Isle of Jade. Tolkano https://tolkano.com/match/1792702041667874 at 3:11 to 3:37 (our 3:22 to 3:48). Replay https://gvg.report/report/427c825b-7e7f-54f4-aba9-7de41c9fcbaf#map | cope's 7 Monk, Prot, Mes/A and Stand Mes 2 (Stand Mes 1 from 3:32) are round the back at Team's back door; Team has two dead. The 8 Monk and Hammer are at the greater stand. The AoB Derv is at home. | Which part is cope's main team? a) the four or five at Team's back door with the 7 Monk; b) the 8 Monk and Hammer at the stand; c) neither, or depends on",
+   "mark": "a",
+   "said": "",
+   "choice_text": "the four or five at Team's back door with the 7 Monk",
+   "name_checks": [
+    {
+     "team": "cope",
+     "at": [
+      204,
+      206
+     ],
+     "over": "at 3:25",
+     "open": true,
+     "why": "cope v Team, Isle of Jade at 3:25 (set 6 card 4, corrected by him by party slot, R-1140: 'cope v Team at 3:25 (tolkano time) cope's mainteam is 7, 6, 5, 3.'): cope's main team at 3:25 is slots 7, 6, 5 and 3 (data/matches pos): the 7 Monk, Prot, Stand Mes 2 and Mes/A. Replaces the earlier reading of 'the four or five' (main 94b7b39b).",
+     "main_is": [
+      "7 Monk",
+      "Prot",
+      "Stand Mes 2",
+      "Mes/A"
+     ]
+    }
+   ],
+   "corrected": {
+    "ruling": "R-1140",
+    "said": "cope v Team at 3:25 (tolkano time) cope's mainteam is 7, 6, 5, 3.",
+    "slots": {
+     "7": "7 Monk",
+     "6": "Prot",
+     "5": "Stand Mes 2",
+     "3": "Mes/A"
+    }
+   }
+  },
+  {
+   "id": "p7-5",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 5",
+   "question": "Which part is cope's main team?",
+   "row": 5,
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted Isle",
+   "window": [
+    240,
+    274
+   ],
+   "type": "main team",
+   "shown": "Apes v cope, Uncharted Isle. Tolkano https://tolkano.com/match/1792700243996287 at 3:49 to 4:23 (our 4:00 to 4:34). Replay https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map | cope's 8 Monk, Hammer, Ranger, Prot and Mesmer are round the back at Apes's back door. The 7 Monk (field, cope's side), the AoB Derv (cope's back door) and the Necromancer (greater stand) each stand alone. | Which part is cope's main team? a) the five round the back; b) the three who are not, though apart from each other; c) neither, or depends on",
+   "mark": "c",
+   "said": "8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split. cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB.",
+   "choice_text": "neither, or depends on",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "cope",
+      "at": [
+       240,
+       274
+      ]
+     },
+     "want": {
+      "who~": [
+       "8 Monk",
+       "Hammer",
+       "Ranger",
+       "Prot",
+       "Mesmer"
+      ],
+      "who#": 5
+     },
+     "open": true,
+     "why": "Apes v cope, Uncharted Isle 4:00 to 4:34 (set 6 card 5, his words: '8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split'): cope's split of five round the back at Apes's back door. open for round 8 (the cut)",
+     "note": "Kept to 4:34: R-1142 ('he's apart. He is solo splitting front door.') says the Necromancer does not join the five, so the five stand as the split over the whole card."
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "cope",
+      "at": [
+       264,
+       274
+      ]
+     },
+     "want": {
+      "who~": [
+       "Necromancer"
+      ],
+      "who#": 1
+     },
+     "open": true,
+     "why": "Apes v cope 4:24 to 4:34 (R-1142, 'he's apart. He is solo splitting front door.'): cope's Necromancer is a split of one at Apes's front door. open for round 8 (the cut)"
+    }
+   ],
+   "name_checks": [
+    {
+     "team": "cope",
+     "at": [
+      240,
+      263
+     ],
+     "main_excludes": [
+      "8 Monk",
+      "Hammer",
+      "Ranger",
+      "Prot",
+      "Mesmer"
+     ],
+     "if_named_includes": [
+      "7 Monk",
+      "Necromancer",
+      "AoB Derv"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "Apes v cope, Uncharted Isle 4:00 to 4:34 (set 6 card 5, 'neither, or depends on': 'cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB'): no player of the split in cope's main team; if one is named, it is the 7 Monk, Necromancer and AoB Derv.",
+     "trimmed": "2026-12-13: to 4:23, what he watched (Fable Analysis 43's read 1, section 2). From about 4:24 the Necromancer, whom he named in the main team 'if you had to name one', is a split of one at Apes's front door (R-1142); who is named in the last seconds he did not say. Was 4:00 to 4:34. Decided by Claude, his to overrule."
+    },
+    {
+     "team": "cope",
+     "at": [
+      264,
+      274
+     ],
+     "main_excludes": [
+      "8 Monk",
+      "Hammer",
+      "Ranger",
+      "Prot",
+      "Mesmer",
+      "Necromancer"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "Apes v cope 4:24 to 4:34 (R-1142, 'he's apart. He is solo splitting front door.'): neither split (the five round the back, the Necromancer at the front door) is in cope's main team."
+    }
+   ],
+   "answered": [
+    {
+     "ruling": "R-1142",
+     "asked": "Fable Analysis 43's read 1, question 1: Apes v cope 4:23 to 4:34, does cope's Necromancer join the five at Apes's back door",
+     "said": "he's apart. He is solo splitting front door.",
+     "reading": "cope's Necromancer does not join the five; from about 4:24 he is a split of one at Apes's front door. His card 5 mark stands."
+    }
+   ]
+  },
+  {
+   "id": "p7-6",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 6",
+   "question": "Which part is SKT's main team?",
+   "row": 6,
+   "rid": "457b3a21-b67f-5164-a70d-adfd73423fcf",
+   "match": "NwAy v SKT, Isle of Solitude",
+   "window": [
+    750,
+    846
+   ],
+   "type": "main team",
+   "shown": "NwAy v SKT, Isle of Solitude. Tolkano https://tolkano.com/match/1789675588805767 at 12:19 to 13:55 (our 12:30 to 14:06; Tolkano's clock may be a few seconds off here). Replay https://gvg.report/report/457b3a21-b67f-5164-a70d-adfd73423fcf#map | SKT's AoB Derv, Ranger, Mesmer, Prot and Ritualist are at NwAy's front door against five of NwAy. The 7 Monk, Hammer and Necromancer are in the field against NwAy's Hammer, Mes/A and 8 Monk. | Which part is SKT's main team? a) the three in the field with the 7 Monk; b) the five at NwAy's front door; c) neither, or depends on",
+   "mark": "b",
+   "said": "This one is different only becaus they only have 2 monks (and 1 8 rit). In 2 monk comps, the rule of 7 monk sometimes doesn't work.",
+   "choice_text": "the five at NwAy's front door",
+   "name_checks": [
+    {
+     "team": "SKT",
+     "at": [
+      750,
+      846
+     ],
+     "main_includes": [
+      "AoB Derv",
+      "Ranger",
+      "Mesmer",
+      "Prot",
+      "Ritualist"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "NwAy v SKT, Isle of Solitude 12:30 to 14:06 (set 6 card 6, 'the five at NwAy's front door': \"This one is different only becaus they only have 2 monks (and 1 8 rit). In 2 monk comps, the rule of 7 monk sometimes doesn't work.\"): SKT's main team over the stretch is AoB Derv, Ranger, Mesmer, Prot, Ritualist."
+    }
+   ],
+   "note": "His reason, a two-monk build (two monks and one 8 Ritualist), is an exception he gives to R-1131's 7 Monk rule; it is filed here in his words, not as a ruling."
+  },
+  {
+   "id": "p7-7",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 7",
+   "question": "Which part is 옷옷옷옷's main team?",
+   "row": 7,
+   "rid": "26fe2851-0355-5e98-a698-eed9daf582a9",
+   "match": "옷옷옷옷 v Men, Isle of Jade",
+   "window": [
+    194,
+    214
+   ],
+   "type": "main team",
+   "shown": "옷옷옷옷 v Men, Isle of Jade. Tolkano https://tolkano.com/match/1792097437119687 at 3:03 to 3:23 (our 3:14 to 3:34). Replay https://gvg.report/report/26fe2851-0355-5e98-a698-eed9daf582a9#map | 옷옷옷옷 (Mes/A dead) goes into Men's base in two parts: the 8 Monk, AoB Derv and Dervish by the front door with the Stand Mes; the 7 Monk and Prot by the back door, where all of Men stand. The Hammer is behind at the greater stand. | Which part is 옷옷옷옷's main team? a) the 7 Monk and Prot; b) the 8 Monk's part; c) neither, or depends on",
+   "mark": "a",
+   "said": "",
+   "choice_text": "the 7 Monk and Prot",
+   "name_checks": [
+    {
+     "team": "옷옷옷옷",
+     "at": [
+      194,
+      214
+     ],
+     "main_includes": [
+      "7 Monk",
+      "Prot"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "옷옷옷옷 v Men, Isle of Jade 3:14 to 3:34 (set 6 card 7, 'the 7 Monk and Prot'): 옷옷옷옷's main team over the stretch is 7 Monk, Prot."
+    }
+   ]
+  },
+  {
+   "id": "p7-8",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 8",
+   "question": "Which part is Men's main team?",
+   "row": 8,
+   "rid": "d6ef0b00-a841-55ac-a976-4eca9f15c175",
+   "match": "NwAy v Men, Uncharted Isle",
+   "window": [
+    764,
+    776
+   ],
+   "type": "main team",
+   "shown": "NwAy v Men, Uncharted Isle. Tolkano https://tolkano.com/match/1790011069779555 at 12:33 to 12:45 (our 12:44 to 12:56). Replay https://gvg.report/report/d6ef0b00-a841-55ac-a976-4eca9f15c175#map | Men's Hammer, AoB Derv, Ranger, Mesmer and 8 Monk are together in the field. The 7 Monk and Prot are a pair apart from them, the 7 Monk falling back to Men's front footmen. | Which part is Men's main team? a) the five with the 8 Monk; b) the 7 Monk and Prot; c) neither, or depends on",
+   "mark": "not marked",
+   "said": "Cannot watch this one.",
+   "note": "He could not watch this match ('Cannot watch this one.'): no check."
+  },
+  {
+   "id": "p7-9",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 9",
+   "question": "Which part is RACK's main team?",
+   "row": 9,
+   "rid": "bb669b6f-5c52-589e-a4ed-1c621556c9a4",
+   "match": "RACK v chic, Imperial Isle",
+   "window": [
+    1608,
+    1638
+   ],
+   "type": "main team",
+   "shown": "RACK v chic, Imperial Isle. Tolkano https://tolkano.com/match/1794025541817445 at 26:37 to 27:07 (our 26:48 to 27:18). Replay https://gvg.report/report/bb669b6f-5c52-589e-a4ed-1c621556c9a4#map | RACK's 7 Monk, Hammer A and Ranger are in chic's pit. The 8 Monk and Mes/A are at home in RACK's pit against three of chic. The Hammer B and Stand Mes are at the flag stand. | Which part is RACK's main team? a) the 8 Monk and Mes/A at home; b) the Hammer B and Stand Mes at the stand; c) the three in chic's pit with the 7 Monk; d) neither, or depends on",
+   "mark": "c",
+   "said": "",
+   "choice_text": "the three in chic's pit with the 7 Monk",
+   "name_checks": [
+    {
+     "team": "RACK",
+     "at": [
+      1608,
+      1638
+     ],
+     "main_includes": [
+      "7 Monk",
+      "Hammer A",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "RACK v chic, Imperial Isle 26:48 to 27:18 (set 6 card 9, 'the three in chic's pit with the 7 Monk', confirmed by him by party slot, R-1140: 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.'): RACK's main team over the stretch is slots 7, 3 and 1 (data/matches pos): the 7 Monk, Ranger and Hammer A."
+    }
+   ],
+   "corrected": {
+    "ruling": "R-1140",
+    "said": "RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.",
+    "slots": {
+     "7": "7 Monk",
+     "3": "Ranger",
+     "1": "Hammer A"
+    }
+   }
+  },
+  {
+   "id": "p7-10",
+   "set": "p7",
+   "call": "",
+   "card": "set-6 card 10",
+   "question": "Which part is BcS's main team?",
+   "row": 10,
+   "rid": "25a90723-16b6-533d-a15d-570d9901c8a7",
+   "match": "BcS v hook, Isle of Weeping Stone",
+   "window": [
+    996,
+    1016
+   ],
+   "type": "main team",
+   "shown": "BcS v hook, Isle of Weeping Stone. Tolkano https://tolkano.com/match/1789076134458009 at 16:25 to 16:45 (our 16:36 to 16:56). Replay https://gvg.report/report/25a90723-16b6-533d-a15d-570d9901c8a7#map | BcS (Ritualist dead): the Dervish, Mesmer and Prot are in hook's pit. The 8 Monk and Air Ele are at BcS's front door, then the stand. The 7 Monk is alone at home. The Fire Ele is alone at hook's back door. | Which part is BcS's main team? a) the three in hook's pit; b) the 8 Monk and Air Ele; c) the 7 Monk at home; d) neither, or depends on",
+   "mark": "not marked",
+   "said": "Dervish, Mesmer and Prot are a split. Air ele is solo running flag. Mainteam (if there is one) is 7 monk and 8 monk).",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "BcS",
+      "at": [
+       996,
+       1016
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish",
+       "Mesmer",
+       "Prot"
+      ],
+      "who#": 3
+     },
+     "open": true,
+     "why": "BcS v hook, Isle of Weeping Stone 16:36 to 16:56 (set 6 card 10, his words: 'Dervish, Mesmer and Prot are a split'): BcS's split of three in hook's pit. open for round 8 (the cut)"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "BcS",
+      "at": [
+       996,
+       1016
+      ],
+      "want": {
+       "who~": [
+        "Air Ele"
+       ]
+      }
+     },
+     "open": true,
+     "why": "BcS v hook, Isle of Weeping Stone 16:36 to 16:56 (set 6 card 10, his words: 'Air ele is solo running flag'): BcS's Air Ele is on a flag run, not a split. open for round 8 (the cut)"
+    }
+   ],
+   "name_checks": [
+    {
+     "team": "BcS",
+     "at": [
+      996,
+      1016
+     ],
+     "main_excludes": [
+      "Dervish",
+      "Mesmer",
+      "Prot",
+      "Air Ele"
+     ],
+     "if_named_includes": [
+      "7 Monk",
+      "8 Monk"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "BcS v hook, Isle of Weeping Stone 16:36 to 16:56 (set 6 card 10, his words: 'Mainteam (if there is one) is 7 monk and 8 monk'): none of the split or the flag runner in BcS's main team; if one is named, it is the 7 Monk and 8 Monk."
+    }
+   ]
   }
  ],
  "about_tiers": "R-490: a row with \"tier\": \"borderline\" is reported by `review.py score` and never blocks a change; every other row with a check is clear and must pass. A row he marks No clear decision is borderline when it is filed. \"tier_proposed\" is Claude's proposal, not yet his."

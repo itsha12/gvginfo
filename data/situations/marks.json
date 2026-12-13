@@ -557,6 +557,158 @@
     "question": "Is that right?",
     "saved": "2026-12-12T00:43:12.516Z"
    }
+  },
+  "set-5": {
+   "1": {
+    "choice": "a",
+    "why": "8 and 6 were going back to defend but the split never engaged, and the defenders never did anything. If defenders eventually got into pit and prevented hold's, I would have said 6 and 8 defending. They were going back to defend but I don't think they ever counted as \"defending\".",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of RACK defends this split?",
+    "saved": "2026-12-12T19:18:48.802Z"
+   },
+   "2": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of hdm defends this split?",
+    "saved": "2026-12-12T19:19:45.549Z"
+   },
+   "4": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of Men defends this split?",
+    "saved": "2026-12-12T19:20:34.299Z"
+   },
+   "5": {
+    "choice": "b",
+    "why": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
+    "choice_text": "fewer: some within casting range are not defending it (name who in your reason)",
+    "question": "Who of HC defends this split?",
+    "saved": "2026-12-12T19:31:14.950Z"
+   },
+   "7": {
+    "choice": "a",
+    "leaves_out": "Men's 6 joins the split at around 12:02 and leave around 12:23.",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of NwAy defends this split?",
+    "saved": "2026-12-12T19:33:18.379Z"
+   },
+   "8": {
+    "choice": "a",
+    "leaves_out": "Full team was collapsing. Never got in range to defend because split died too fast, but if he lived longer, should identify full team collapse.",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of Dz defends this split?",
+    "saved": "2026-12-12T19:36:55.894Z"
+   },
+   "9": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of Men defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   },
+   "10": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of cope defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   },
+   "11": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of Men defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   },
+   "12": {
+    "choice": "a",
+    "why": "TIming is close, warrior only defends for the last part.",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of Men defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   },
+   "13": {
+    "choice": "c",
+    "why": "High Council full collapsed, all 8 players end up killing the split.",
+    "choice_text": "more: some never within casting range defend it too (name who in your reason)",
+    "question": "Who of 옷옷옷옷 defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   },
+   "14": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of cope defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   },
+   "15": {
+    "choice": "a",
+    "choice_text": "exactly those within casting range of it in the 30 s",
+    "question": "Who of hook defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   },
+   "16": {
+    "why": "Can't watch this one.",
+    "question": "Who of Men defends this split?",
+    "saved": "2026-12-13T00:31:53.022Z"
+   }
+  },
+  "set-6": {
+   "1": {
+    "choice": "a",
+    "choice_text": "the three at the stand with the 7 Monk",
+    "question": "Which part is Men's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "2": {
+    "choice": "a",
+    "choice_text": "the three at Book's front door with the 7 Monk",
+    "question": "Which part is ohno's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "3": {
+    "why": "Cannot watch this match.",
+    "question": "Which part is Men's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "4": {
+    "choice": "a",
+    "choice_text": "the four or five at Team's back door with the 7 Monk",
+    "question": "Which part is cope's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "5": {
+    "choice": "c",
+    "why": "8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split. cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB.",
+    "choice_text": "neither, or depends on",
+    "question": "Which part is cope's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "6": {
+    "choice": "b",
+    "why": "This one is different only becaus they only have 2 monks (and 1 8 rit). In 2 monk comps, the rule of 7 monk sometimes doesn't work.",
+    "choice_text": "the five at NwAy's front door",
+    "question": "Which part is SKT's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "7": {
+    "choice": "a",
+    "choice_text": "the 7 Monk and Prot",
+    "question": "Which part is 옷옷옷옷's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "8": {
+    "why": "Cannot watch this one.",
+    "question": "Which part is Men's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "9": {
+    "choice": "c",
+    "choice_text": "the three in chic's pit with the 7 Monk",
+    "question": "Which part is RACK's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "10": {
+    "why": "Dervish, Mesmer and Prot are a split. Air ele is solo running flag. Mainteam (if there is one) is 7 monk and 8 monk).",
+    "question": "Which part is BcS's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."

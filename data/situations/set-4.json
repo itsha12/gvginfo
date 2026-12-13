@@ -7,7 +7,7 @@
   {
    "n": 1,
    "lines": [
-    "hold v Dz, Uncharted Isle. Tolkano: https://tolkano.com/match/1791663966877101 at 0:49 to 4:47 (our 1:00 to 4:58)",
+    "hold v Dz, Uncharted Isle. Tolkano: https://tolkano.com/match/1791663966877101 at 1:01 to 4:59 (our 1:00 to 4:58; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: hold's Ritualist walks out at 1:02 and fights Dz's Dervish one on one on hold's side until the Ritualist dies at about 3:50; the engine calls it hold's split of one only from 1:02 to 1:30, nothing for the chase after that, then Dz's split of one (the Dervish) at hold's back door from 3:58."
    ],
    "question": "Is the chase told right?",
@@ -49,13 +49,13 @@
   {
    "n": 2,
    "lines": [
-    "Apes v BcS: Tolkano https://tolkano.com/match/1791318307634595 at 1:35 (our 1:46)",
-    "HC v cope: Tolkano https://tolkano.com/match/1793739866203515 at 0:53 (our 1:04)",
-    "NwAy v Men: Tolkano https://tolkano.com/match/1790011069779555 at 8:03, 8:53, 9:57 (our 8:14, 9:04, 10:08)",
-    "NwAy v hook: Tolkano https://tolkano.com/match/1789839560627151 at 0:21 (our 0:32)",
-    "OG v cope: Tolkano https://tolkano.com/match/1792268603691382 at 13:31 (our 13:42)",
-    "hdm v HC: Tolkano https://tolkano.com/match/1793741033246603 at 4:45, 7:27 (our 4:56, 7:38)",
-    "push v True: Tolkano https://tolkano.com/match/1791877090887527 at 16:29 (our 16:40)",
+    "Apes v BcS: Tolkano https://tolkano.com/match/1791318307634595 at 1:47 (our 1:46; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
+    "HC v cope: Tolkano https://tolkano.com/match/1793739866203515 at 1:03 (our 1:04; Tolkano's clock 1 s behind ours, checked by the deaths)",
+    "NwAy v Men: Tolkano https://tolkano.com/match/1790011069779555 at 8:14, 9:04, 10:08 (our 8:14, 9:04, 10:08; Tolkano's clock taken as ours (not checked: Tolkano has no stats for this match))",
+    "NwAy v hook: Tolkano https://tolkano.com/match/1789839560627151 at 0:33 (our 0:32; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
+    "OG v cope: Tolkano https://tolkano.com/match/1792268603691382 at 13:43 (our 13:42; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
+    "hdm v HC: Tolkano https://tolkano.com/match/1793741033246603 at 4:56, 7:38 (our 4:56, 7:38)",
+    "push v True: Tolkano https://tolkano.com/match/1791877090887527 at 16:41 (our 16:40; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm, in each game: one player at the flag stand, away from his team's split, pushes the other team's flagger (Apes's Necromancer; HC's Hammer; NwAy's Dervish, three times; NwAy's Hammer; OG's Ranger; hdm's Hammer B, twice; True's Monk 4), and the engine calls each a push on the flagger by that one player, not part of the split."
    ],
    "question": "A push on the flagger, not part of the split?",
@@ -148,7 +148,7 @@
   {
    "n": 3,
    "lines": [
-    "Crew v hdm, Corrupted Isle. Tolkano: https://tolkano.com/match/1793648539626585 at 6:17 to 8:01 (our 6:28 to 8:12)",
+    "Crew v hdm, Corrupted Isle. Tolkano: https://tolkano.com/match/1793648539626585 at 6:28 to 8:12 (our 6:28 to 8:12; Tolkano's clock taken as ours (not checked: Tolkano has no stats for this match))",
     "Confirm: hdm's Ranger goes alone to Crew's back door (there from about 6:52) while the other seven of each team fight at Crew's front door, and nobody of Crew goes to him until Crew's 8 Monk at 8:10; the engine calls it hdm's split of one with nobody defending from 6:36, then the 8 Monk defending from 8:10."
    ],
    "question": "Is that right?",
@@ -190,7 +190,7 @@
   {
    "n": 4,
    "lines": [
-    "BcS v hook, Isle of Weeping Stone. Tolkano: https://tolkano.com/match/1789076134458009 at 6:09 to 7:05 (our 6:20 to 7:16)",
+    "BcS v hook, Isle of Weeping Stone. Tolkano: https://tolkano.com/match/1789076134458009 at 6:21 to 7:17 (our 6:20 to 7:16; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: all eight of hook leave the stand at about 6:36 and walk home while BcS's four are at hook's back door and never meet them; the engine calls it a full collapse by hook on BcS's split."
    ],
    "question": "Is it a full collapse by hook?",
@@ -229,7 +229,7 @@
   {
    "n": 5,
    "lines": [
-    "hold v BcS, Isle of Meditation. Tolkano: https://tolkano.com/match/1792529290970243 at 13:09 to 14:25 (our 13:20 to 14:36)",
+    "hold v BcS, Isle of Meditation. Tolkano: https://tolkano.com/match/1792529290970243 at 13:21 to 14:37 (our 13:20 to 14:36; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: four of hold (Fire Ele, Air Ele, Ritualist, AoB Derv) go round BcS's back door while three stay at the front; the engine calls the four a split by the back door (from 13:26), not hold's main team going round."
    ],
    "question": "Are the four at the back door a split?",
@@ -273,7 +273,7 @@
   {
    "n": 6,
    "lines": [
-    "옷옷옷옷 v Team, Uncharted Isle. Tolkano: https://tolkano.com/match/1791747068135705 at 17:13 to 17:41 (our 17:24 to 17:52)",
+    "옷옷옷옷 v Team, Uncharted Isle. Tolkano: https://tolkano.com/match/1791747068135705 at 17:24 to 17:52 (our 17:24 to 17:52)",
     "Confirm: from 17:28 the engine has four of Team defending 옷옷옷옷's split at Team's back door (Hammer, 7 Monk, Ranger, 8 Monk); Fable reads only the Ranger and 8 Monk defending, with Team's Hammer and 7 Monk fighting four of 옷옷옷옷 out on the field from 17:36."
    ],
    "question": "Four of Team defending, or two?",
@@ -314,7 +314,7 @@
   {
    "n": 7,
    "lines": [
-    "옷옷옷옷 v Team, Uncharted Isle. Tolkano: https://tolkano.com/match/1791747068135705 at 17:39 to 18:49 (our 17:50 to 19:00)",
+    "옷옷옷옷 v Team, Uncharted Isle. Tolkano: https://tolkano.com/match/1791747068135705 at 17:50 to 19:00 (our 17:50 to 19:00)",
     "Confirm: at 17:50 the engine calls five of 옷옷옷옷 (Air Ele, Mesmer, Prot, Fire Ele, 8 Monk) one split by Team's front door; in the replay four are at the front door and the Air Ele is alone at the back door."
    ],
    "question": "One split of five, or four and one?",
@@ -358,7 +358,7 @@
   {
    "n": 8,
    "lines": [
-    "Men v hold, Isle of Meditation. Tolkano: https://tolkano.com/match/1793564937212998 at 10:25 to 10:57 (our 10:36 to 11:08)",
+    "Men v hold, Isle of Meditation. Tolkano: https://tolkano.com/match/1793564937212998 at 10:36 to 11:08 (our 10:36 to 11:08)",
     "Confirm: hold's Mesmer is one of the four defending Men's split at hold's back door (with the Water Ele, Prot and 7 Monk), as the engine says from 10:40, and is not in the main fight."
    ],
    "question": "Is hold's Mesmer defending the split?",
@@ -399,7 +399,7 @@
   {
    "n": 9,
    "lines": [
-    "Men v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793648539626584 at 12:07 to 12:29 (our 12:18 to 12:40)",
+    "Men v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793648539626584 at 12:19 to 12:41 (our 12:18 to 12:40; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: from 12:22 to 12:40 the engine tells two fights (four of Men against three of RACK at RACK's front door, and four of RACK against three of Men at RACK's pit); Fable reads it as one fight of seven on seven."
    ],
    "question": "Two fights, or one?",
@@ -441,7 +441,7 @@
   {
    "n": 10,
    "lines": [
-    "Book v One, Corrupted Isle. Tolkano: https://tolkano.com/match/1790539004946075 at 9:49 to 10:13 (our 10:00 to 10:24)",
+    "Book v One, Corrupted Isle. Tolkano: https://tolkano.com/match/1790539004946075 at 10:01 to 10:25 (our 10:00 to 10:24; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: from 10:08 to 10:24 the engine tells two fights (three of Book against two of One at One's front door, and five of One against four of Book at Book's front door); Fable reads it as one fight of seven on seven."
    ],
    "question": "Two fights, or one?",
@@ -483,7 +483,7 @@
   {
    "n": 11,
    "lines": [
-    "Apes v BcS, Uncharted Isle. Tolkano: https://tolkano.com/match/1791318307634595 at 20:47 to 21:05 (our 20:58 to 21:16)",
+    "Apes v BcS, Uncharted Isle. Tolkano: https://tolkano.com/match/1791318307634595 at 20:59 to 21:17 (our 20:58 to 21:16; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: while four of BcS are on a split at Apes's front door and three of Apes are on a split at BcS's back door, two of BcS fight one of Apes at the greater stand area (BcS up 2 v 1), as the engine says from 20:58 to 21:16."
    ],
    "question": "Is that right?",
@@ -522,7 +522,7 @@
   {
    "n": 12,
    "lines": [
-    "Apes v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792700243996287 at 6:47 to 7:15 (our 6:58 to 7:26)",
+    "Apes v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792700243996287 at 6:58 to 7:26 (our 6:58 to 7:26)",
     "Confirm: while five of Apes are on a split at cope's back door, four of cope fight three of Apes at Apes's front door (cope up 4 v 3), as the engine says from 6:24 to 7:26."
    ],
    "question": "Is that right?",
@@ -561,7 +561,7 @@
   {
    "n": 13,
    "lines": [
-    "Apes v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792700243996287 at 13:11 to 13:37 (our 13:22 to 13:48)",
+    "Apes v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792700243996287 at 13:22 to 13:48 (our 13:22 to 13:48)",
     "Confirm: two fights at once: four of Apes against three of cope at cope's pit, and three of cope against one of Apes at Apes's pit, as the engine says from 13:22 to 13:44."
    ],
    "question": "Is that right?",
@@ -600,7 +600,7 @@
   {
    "n": 14,
    "lines": [
-    "BcS v hook, Isle of Meditation. Tolkano: https://tolkano.com/match/1791495963268476 at 6:19 to 6:41 (our 6:30 to 6:52)",
+    "BcS v hook, Isle of Meditation. Tolkano: https://tolkano.com/match/1791495963268476 at 6:31 to 6:53 (our 6:30 to 6:52; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: while four of hook fight four of BcS at BcS's back door, three of hook fight two of BcS at the greater stand area (hook up 3 v 2), as the engine says from 6:30 to 6:52."
    ],
    "question": "Is that right?",
@@ -638,7 +638,7 @@
   {
    "n": 15,
    "lines": [
-    "Book v Apes, Druid's Isle. Tolkano: https://tolkano.com/match/1789592781369528 at 22:13 to 22:33 (our 22:24 to 22:44)",
+    "Book v Apes, Druid's Isle. Tolkano: https://tolkano.com/match/1789592781369528 at 22:26 to 22:46 (our 22:24 to 22:44; Tolkano's clock 2 s ahead of ours, checked by the deaths)",
     "Confirm: with Apes held in its base, five of Book fight two of Apes at Apes's pit and one of Book is against three of Apes at Apes's front door, as the engine says from 22:24 to 22:44."
    ],
    "question": "Is that right?",
@@ -677,7 +677,7 @@
   {
    "n": 16,
    "lines": [
-    "NwAy v Men, Isle of Weeping Stone. Tolkano: https://tolkano.com/match/1788820552239359 at 4:21 to 4:43 (our 4:32 to 4:54)",
+    "NwAy v Men, Isle of Weeping Stone. Tolkano: https://tolkano.com/match/1788820552239359 at 4:33 to 4:55 (our 4:32 to 4:54; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: while four of Men fight four of NwAy at NwAy's back door, four of Men fight three of NwAy at the flag stand (Men up 4 v 3), as the engine says from 4:32 to 4:54."
    ],
    "question": "Is that right?",
@@ -715,7 +715,7 @@
   {
    "n": 17,
    "lines": [
-    "OG v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792268603691382 at 11:29 to 12:01 (our 11:40 to 12:12)",
+    "OG v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792268603691382 at 11:41 to 12:13 (our 11:40 to 12:12; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: two fights at once besides OG's split at cope's back door: four of OG against two (three from 11:56) of cope at OG's front footmen, and three (two from 11:52) of cope against one of OG at the greater stand area, as the engine says from 11:40."
    ],
    "question": "Is that right?",
@@ -753,7 +753,7 @@
   {
    "n": 18,
    "lines": [
-    "OG v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792268603691382 at 25:49 to 26:05 (our 26:00 to 26:16)",
+    "OG v cope, Uncharted Isle. Tolkano: https://tolkano.com/match/1792268603691382 at 26:01 to 26:17 (our 26:00 to 26:16; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: just before the Lord push, four of cope fight two of OG at OG's front door (cope up 4 v 2), as the engine says from 26:00 to 26:16."
    ],
    "question": "Is that right?",
@@ -794,7 +794,7 @@
   {
    "n": 19,
    "lines": [
-    "RJT v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793779842649488 at 10:57 to 11:37 (our 11:08 to 11:48)",
+    "RJT v RACK, Nomad's Isle. Tolkano: https://tolkano.com/match/1793779842649488 at 11:08 to 11:48 (our 11:08 to 11:48)",
     "Confirm: while both teams' splits fight at the front doors, two of RACK (three from 11:22 to 11:34) fight one of RJT at the flag stand, as the engine says from 11:08 to 11:48."
    ],
    "question": "Is that right?",
@@ -839,7 +839,7 @@
   {
    "n": 20,
    "lines": [
-    "Team v BcS, Isle of Solitude. Tolkano: https://tolkano.com/match/1792261725927552 at 1:17 to 1:37 (our 1:28 to 1:48)",
+    "Team v BcS, Isle of Solitude. Tolkano: https://tolkano.com/match/1792261725927552 at 1:29 to 1:49 (our 1:28 to 1:48; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: while Team's Hammer is alone at BcS's front door against BcS's Mesmer, seven of BcS fight four of Team on the field on BcS's side (BcS up 7 v 4), as the engine says from 1:28 to 1:48."
    ],
    "question": "Is that right?",
@@ -878,7 +878,7 @@
   {
    "n": 21,
    "lines": [
-    "ohno v Book, Corrupted Isle. Tolkano: https://tolkano.com/match/1789331959569411 at 13:23 to 13:39 (our 13:34 to 13:50)",
+    "ohno v Book, Corrupted Isle. Tolkano: https://tolkano.com/match/1789331959569411 at 13:35 to 13:51 (our 13:34 to 13:50; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: while Book's split fights ohno's defenders at ohno's back door, four of ohno fight two of Book at the greater stand area (ohno up 4 v 2), as the engine says from 13:34 to 13:50."
    ],
    "question": "Is that right?",
@@ -917,7 +917,7 @@
   {
    "n": 22,
    "lines": [
-    "ohno v NwAy, Isle of Weeping Stone. Tolkano: https://tolkano.com/match/1789842923582120 at 1:15 to 1:39 (our 1:26 to 1:50)",
+    "ohno v NwAy, Isle of Weeping Stone. Tolkano: https://tolkano.com/match/1789842923582120 at 1:27 to 1:51 (our 1:26 to 1:50; Tolkano's clock 1 s ahead of ours, checked by the deaths)",
     "Confirm: four of NwAy fight two of ohno at the flag stand (NwAy up 4 v 2) while the rest are split elsewhere, as the engine says from 1:26 to 1:50."
    ],
    "question": "Is that right?",
@@ -953,7 +953,7 @@
   {
    "n": 23,
    "lines": [
-    "xxx v ohno, Uncharted Isle. Tolkano: https://tolkano.com/match/1790011070529198 at 15:49 to 16:17 (our 16:00 to 16:28)",
+    "xxx v ohno, Uncharted Isle. Tolkano: https://tolkano.com/match/1790011070529198 at 16:00 to 16:28 (our 16:00 to 16:28; Tolkano's clock taken as ours (not checked: Tolkano has no stats for this match))",
     "Confirm: while ohno's split of four fights xxx's defenders at xxx's back door, three of ohno fight two of xxx at ohno's front door (ohno up 3 v 2), as the engine says from 16:00 to 16:28."
    ],
    "question": "Is that right?",
@@ -993,7 +993,7 @@
   {
    "n": 24,
    "lines": [
-    "xxx v ohno, Uncharted Isle. Tolkano: https://tolkano.com/match/1790011070529198 at 16:31 to 16:53 (our 16:42 to 17:04)",
+    "xxx v ohno, Uncharted Isle. Tolkano: https://tolkano.com/match/1790011070529198 at 16:42 to 17:04 (our 16:42 to 17:04; Tolkano's clock taken as ours (not checked: Tolkano has no stats for this match))",
     "Confirm: while ohno's split of four fights xxx's defenders at xxx's back door, three of ohno fight two of xxx at xxx's front footmen (ohno up 3 v 2), as the engine says from 16:42 to 17:04."
    ],
    "question": "Is that right?",

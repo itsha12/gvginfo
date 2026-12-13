@@ -378,10 +378,14 @@ energy, degen, execution; the last section says where every ruling no other page
   crossing.
 - A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
-  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). For measurement, size decides an uneven
+  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). Two doors, or two bases, are two splits;
+  strung out at one door, or on the way in by one lane, is one split, though its players are out of casting range of
+  each other; a player is on a split from when he arrives (R-1124, confirming R-1093, R-421 and set 4 card 7). For measurement, size decides an uneven
   divide (the larger group is the main team, the runner counted with the part he returns to) and the flag job
-  (R-335) decides only an even one (R-1108, amending R-1093), save where the part left at home is held in (R-1112) or
-  a split grows past the rest (R-1113); in his own speech, and in the report's final form, the
+  (R-335) decides only an even one (R-1108, amending R-1093), save where the part left at home is held in (R-1112),
+  a split grows past the rest (R-1113), or the larger part goes round the back into the other team's base while the
+  smaller part stays on the flag: the part round the back is the split, whatever its size (R-1123; hdm v hook 0:08 to
+  2:20, ohno v NwAy 1:10 to 1:42); in his own speech, and in the report's final form, the
   flag side is the main team. The other group is the split, whichever walked away. A split is a split while it
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
@@ -972,7 +976,9 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   Counted 2026-11-29: 223 rulings of 780; the rulings of that day are on the pages they changed. R-1096 to R-1109
   (2026-12-08) are each cited on a line above (flags, splits, counting players, the decisions and their price), so
   none is named here. R-1112 to R-1114 (2026-12-10) are cited under splits and collapse; R-1115 is process, below. R-1028 and R-1116
-  (2026-12-11, what Fable reads and runs itself) are process, below.
+  (2026-12-11, what Fable reads and runs itself) are process, below. R-1117 to R-1122 (2026-12-11 and 12, his answers to Fable Analysis 39) are each named
+  once below, under "Round 8's answers". R-1123 (amending R-1108) and R-1124 (2026-12-12) are cited under
+  splits, above.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1027,6 +1033,16 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   R-525, R-529, R-531, R-582. Answers on one match or one round of marking whose rows have since been rebuilt and
   marked again, questions dropped, and the golden moments' own rules (the page is gone, R-454). Nothing is carried;
   his marks themselves are in the review key.
+- **Round 8's answers** (6), each standing as follows (Claude's judgement, his to turn round, R-870). R-1117 (hold v Dz
+  1:28 to 3:50 is Dz's split of one, hold's Ritualist defending: his "c)"): a test of the split reading, carried as review key
+  p5-1's open check for round 8 (round 7's own loss, its chase reading); not yet a definition under splits, as round 8 reads
+  the chase first. R-1118 (card 15, "Just not a clear reading that I can make"): closed, no fault named; p5-15 carries his
+  words. R-1119 (card 17, "No one attacking and it's short"): no cut-off is built (R-465); the facts beside a second fight
+  are stored in round 8 and ten quiet ones go to him at its checkpoint; p5-17's open check stays. R-1120 (round 8 "Yes"):
+  process (the round's plan is Fable Analysis 39's read 2). R-1121 (within spell range, a long walk apart: "I think a) ... I think it actually
+  might be c). But not sure."): read as (c) by Fable Analysis 40, confirming R-1110 (within casting range
+  is one fight, wall or no wall); nothing goes in, and the straight line between players stands. R-1122 (a death with no monk in range: "maybe we just measure for now", with his rule of thumb):
+  measured, not judged; the report states the facts at the death, and his rule of thumb is a measure, not a reading.
 - **Definitions of the new engine not yet under their topic** (20): R-326, R-328, R-332, R-333, R-336, R-337, R-343,
   R-344, R-346 to R-349, R-352, R-353, R-361, R-366, R-367, R-413, R-415, R-659. Footmen reach and the halls, the play
   for 28:00 or the Lord, what a boost is worth, the flag read from where each carrier is, a pinned team, a double run

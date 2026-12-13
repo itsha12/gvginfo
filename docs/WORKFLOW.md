@@ -3,6 +3,26 @@
 Replaced in place, not appended. Read by the coordinator at every start and by a lane session when it is unsure
 whose a job is. The plan itself is `docs/PLAN.md`; the state is `docs/HANDOFF.md`; Opus's notes are `docs/OPUS.md`.
 
+## The build checklist (his word, 12 December: "We have forgotten some things recently")
+The coordinator runs down this list at every start and with every batch. Each line was missed at least once.
+1. **Hand over by size.** Read `get_usage` for every working session with each batch; past about 200k tokens a
+   session finishes its current step, writes a handover section in its hand-in, and takes nothing more. Spares are
+   kept ready (a few Opus, a few Fable already switched to Fable) so a handover never waits.
+2. **Opus builds by default; Fable only for steps that need it** (a deep GvG call, flagged by Fable Analysis with
+   its reason written in HANDOFF). Several Fable builders may run at once when that is more efficient (his word,
+   12 December); each is for its one named step.
+3. **One Fable wake per batch**, with every hand-in of the batch together; no status notes to Fable.
+4. **Parallel where files allow:** every step that needs no earlier result starts now, one session a file; a
+   session that starts a run ends its turn.
+5. **Python 3.14 only** for local runs (`py -3.14`, `PYTHONUTF8=1`); 3.12 has no scipy and looks like the pool hang.
+6. **Score on main's key** (`review.py score --key <main>/data/model/review_key.json`) and name the main commit.
+7. **Saved means on GitHub:** every push confirmed with `git ls-remote` before it is named to him or in a note.
+8. **No docs on engine branches**; build notes go in the hand-in, then ENGINE_NOTES on main.
+9. **HANDOFF State rewritten** whenever rulings are filed (the next R number in it is right); "Open for Denning"
+   kept current.
+10. **His words verbatim** to the private file and whole into Fable's brief; nothing interim; no report wording.
+11. **Every match moment** put to him carries its Tolkano link and time (Tolkano's clock is ours).
+
 ## The goal, and the test every job passes
 - The match report is the output (R-897). A job names the part of a report it adds to or corrects, and the row of
   the coverage grid (`docs/PLAN.md` 12) it fills; a job that names neither is not started (PLAN 1, R-899).
@@ -143,7 +163,8 @@ that keeps failing Fable's review goes back to a Fable builder.
   start; a check that keeps missing is changed.
 
 ## What runs at once
-- At most one Fable builder at a time (Fable Analysis sessions do not count), beside any number of Opus sessions on other files. Sentences runs
+- Fable builders, more than one at once when that is more efficient (his word, 12 December), each on a step Fable
+  Analysis flagged as needing Fable; Opus builds everything else, beside any number of sessions on other files. Sentences runs
   beside Reading only when its list holds work of its own.
 - Each lane session has its own worktree and branch (PLAN 3); documents-only commits go to main after a fetch.
 - One item, one session: the coordinator gives each item on the list to one lane (the pressure fix was built twice

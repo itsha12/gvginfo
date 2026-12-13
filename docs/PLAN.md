@@ -258,7 +258,8 @@ its usual result printable, which waits on the gate (R-956). **Faults:** its fau
 | Start: builds, line-up, chance | n/a | n/a | n/a | win points | in the report | n/a | n/a | n/a | n/a |
 | The opening | read; account (round 1) | deaths only; its first flag as any run | read for each team | win points, flags | in the report | not set | no | no | no |
 | The opening: the halls' first-minute errands (R-878): Druid's Isle's vine seed, Isle of Meditation's top obelisk (R-880) | not read | n/a | the same errand | flags, NPCs | round 2, step 9, on Opus's 3.8 (R-924); the obelisk's caps 2 to 3 s early (R-970); no vine seed in the win model (R-971) | n/a | no | no | no |
-| The opening: the errands of Warrior's Isle, Frozen Isle, Isle of Wurms and Burning Isle (R-878, R-879) | not read | n/a | the same errand | flags, NPCs | waits for each hall's matches: none stored since 6 September (What waits 6; R-924) | n/a | n/a | n/a | n/a |
+| The opening: the errands of Warrior's Isle and Burning Isle (R-878, R-879) | not read | n/a | the same errand | flags, NPCs | their matches can be pulled now (his word, 12 Dec): none stored since 6 September (What waits 6; R-924) |
+| The opening: the errands of Frozen Isle and Isle of Wurms (R-878, R-879) | not read | n/a | the same errand | flags, NPCs | put off: not played until February or March 2027 (his word, 12 Dec). **Reminder: a Train batch run in February or March 2027 brings this row back** (What waits 6; R-924) | n/a | n/a | n/a | n/a |
 | Flag runs: their run, run again | read; cards | deaths; saving a run (step 1) | the answer is their decision | flag seconds, flags | in the report; read at the end of its exchange (R-986) | his | yes | waits gate | built; waits R-947 |
 | Flag runs: in hand, double run | read; held (R-554) | as above | as above | flags | What waits 1 (asked 2026-11-30 and given no round, R-924) | his (overcap 90 s) | no | no | no |
 | Saving a flag run: a snare, a knockdown or a spell at the runner interrupted, by a team mate or by the runner himself (a player's Pin Down among them); snare or Cripple removed, and which condition the removal took; knockdown prevented | n/a | read (step 1) | the snare or knockdown landed: their good play | flag seconds | round 2, built | not set | n/a | n/a | n/a |
@@ -313,3 +314,15 @@ that is not in it? (4) the rows marked "not for now" or "waits": for each, a rou
 checkpoint a count printed with the run's report: the seconds each team spends in each kind of play and in none (a
 stand-off, a stretch nothing was called in: seconds no part of a report speaks of), and how many plays of each kind
 carry an execution entry other than a death.
+
+**The check of earlier rulings** (R-1128, standing: part of every round's start, beside the four questions; the
+practice is Fable Analysis 42's read 1, section 5). At each round's start Fable checks whether any earlier ruling is
+holding the work back: (1) it lists the rulings the round's readings rest on, by number; (2) it sets each against what
+he has said since (his latest marks and guide), and where a ruling names a play, against a print of who stands where
+at that play; (3) a ruling goes to him as a or b, before anything is built on it, when a later mark of his reads the
+same shape the other way, when a build that follows it has failed his rows twice, or when the print shows the play was
+not as the ruling's question described it, each with the play, its replay link and time, what changes in a report,
+and a recommendation; (4) every question that describes positions is checked against a print before it reaches him.
+A ruling stands until he answers, and an answer is not re-asked in the same round unless the question itself was
+wrong. A builder's row that fails because an earlier ruling and a later one disagree is not mended: it comes back
+named, for an a or b.
