@@ -186,7 +186,7 @@ energy, degen, execution; the last section says where every ruling no other page
   living player putting the flag down with a team mate within an aggro bubble of it (R-630). A returned hand-off
   costs about a third of a flag for a minute and is made up within three: the cost of one run (R-631). Returned in
   the next 15 s (R-629) is back at its spawn within 15 s of the put-down. When a flag went back is gvg.report's own
-  flag object at the spawn (R-481; *as built* on `bundle-4`, `Moments.flag_backs`): a pickup is the next flag only
+  flag object at the spawn (R-481; *as built*: `Moments.flag_backs`): a pickup is the next flag only
   when the flag had gone back, and any other pickup takes the same flag up from where it lay, however near the
   spawn; who returned it is the living enemy player nearest where it lay that second. A flag put on the hall's
   other flag stand (the Obelisk flag stand) goes back at once. A flag brought up with the team, put down and taken
@@ -364,7 +364,7 @@ energy, degen, execution; the last section says where every ruling no other page
   built).
   *As built:* held in is the main team on its own ground no further out than its doors with the enemy's main team on
   that ground; a break-out is half the living players, four at least, out past the doors where being held in ends.
-- Which games count: from 1 September 2026, and never a game in which a team fields a henchman (R-476, R-477); a team
+- Which games count: from 6 September 2026 (R-864), and never a game in which a team fields a henchman (R-476, R-477); a team
   of seven with no henchman counts. Nor the five matches whose clock cannot be trusted (R-989: the recorded length far
   short of the Lord's death, the base res drifting; `data/model/clock_games.json`). A draft number moves only on a fresh game's evidence and a GvG reason (R-480).
 - A flag run's job counts only deaths at the main fight: deaths out on a split, and deaths defending an enemy
@@ -497,15 +497,13 @@ energy, degen, execution; the last section says where every ruling no other page
   (R-441). A player who comes and stays is "add one"; come and go is a collapse (R-429). *As built:* a visit of 45 s or
   less (`COLLAPSE_VISIT_S`, draft).
 - A full collapse is the whole team turning on the split. The split's job: survive and gain elsewhere. The defence's
-  job: kill it or drive it out, at the cost of flags (R-428, R-429; this amends R-111, which did not count it as an
-  answer to a split). It counts from the turn, a few seconds on, when a player in the game could tell the team is
+  job: kill it or drive it out, at the cost of flags (R-428, R-429, amending R-111). It counts from the turn, a few seconds on, when a player in the game could tell the team is
   going to collapse, whether or not it reaches the split (R-508). *As built:* five or more making for the split
   (400 nearer in 4 s to where it stood), or all the team but one on it or making for it, for 4 s; told 4 s after the
   turn began; 12 s of making for it when the team does not reach it; the team arriving is the same collapse. A whole
-  team found on a split with no turn read before it is still a full collapse (six or more on it; on main also five
-  gone home). The went-home clause (five or more of the defending team gone home at some time after) does not make a
-  full collapse (R-1114; hold v RACK 7:00 to 7:46 is a split of two with nobody defending it); it is out under
-  `GVG_MAIN_BUILD` on r6-rebuild and comes out of main with round 7.
+  team found on a split with no turn read before it is still a full collapse (six or more on it). The went-home clause (five or more of the defending team gone home at some time after) does not make a
+  full collapse (R-1114; hold v RACK 7:00 to 7:46 is a split of two with nobody defending it); it is out (with
+  `GVG_MAIN_BUILD`, on by default).
 - A collapse that kills within seconds is a collapse (his words on NwAy v ohno 5:24 and QenK v Fun 6:37: "both
   mainteam collapses and should be read as such"). *As built:* the seconds at the end of a split that had not been
   outnumbered, in which players come to it from their main team's fight and kill it, are told as a collapse however
