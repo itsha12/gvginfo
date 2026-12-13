@@ -1283,3 +1283,9 @@ f71e2d86-522e-5e51-a4ac-b0df6ade2607
 a7eec1ed-d3c1-56dc-a8de-d729449d92b7
 095f281e-03f1-5e88-abba-37d5a3434bf2
 ffb6e061-b9fe-53a1-aa0c-96dd74e89e08
+# 2026-12-13: the five Warrior's Isle and Burning Isle matches of 13 December gvg.report holds with no stored replay (R-901: fetched, not trained)
+9a5b7c99-225d-50fd-a924-030cd518b18d
+89585d66-9c17-5d8c-a950-1d826edaf3ee
+a5c7d005-1f8e-59ca-a3d1-2f5a7b49d903
+d70fb055-fe39-5822-a613-36a848fdd1ed
+23c50dff-0fb4-5e2e-ab84-fb40a3aeb1cb
