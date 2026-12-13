@@ -327,6 +327,8 @@ proper" is both teams at eight alive with no split out.
 
 **His turn, stay and play eight against seven in the shape (R-1149): the eight against seven is there and is brief;
 the kills from it are not shown. Leans. Not testable as a choice on this record.**
+- (R-1151, 13 December) "Not testable as a choice" was said of the first leg only (our back-up arriving to their cap); the stay, his longer play over two or three caps, is under test.
+- (The stay, 13 December) Replaced by the stay's entry below (R-1151-kills leans, R-1151-price holds); this entry stands as the reading of the first leg.
 - The count, in the flag game proper (117 of the 274 shapes): they pick up a middle 2 s after our back-up arrives and
   their run lasts a middle 31 s. Our attack is the larger one in 40 to 42% of the seconds of their run (35% before
   they pick up), wherever their runner walks; a full eight against seven or fewer in 10 to 14%. A stretch of ours
@@ -366,6 +368,72 @@ R-1086: a weapon character carrying is out for offence); own deaths no differenc
 The flag is in inside 30 s 16 points more often, three ways; 7 of 10 weapon cases read are a planned hand-on on the
 last leg, so that is where the hand-on happens and not a gain shown for the choice. **His call (taking the flag up
 inside a fight) is not isolated by place: 3 of 10 cases. T3 leaves the queue.**
+
+## The stay (13 December; run on today's engine; source the Fable talk session's read of the trade, and the lead's hand-ins in `docs/opus/hypotheses-18.md`, which it corrects)
+
+The stay is his play of R-1151 (refined by R-1162): from the shape of R-1149, Team A keeps all eight at the stand
+through Team B's cap and next runs, giving up flag lead for kill time; it ends when A sends anyone home for a flag or
+the eight against eight breaks up (a split, a push, a fall-back), and a fight moved onto their half of the field with
+the spare back at the stand is still the stay (R-1162: the table of record is "as built", 405 stays in 206 games).
+The comparison is at A's cap over: nobody of A home inside 45 s (38) against a player home inside 45 s (77); 36
+ended otherwise are kept apart. Where the hand-in and the read differ, the read's verdict is the one here.
+
+**The price holds. The kills lean. Not filed as a trade** (R-1045 needs both to hold). What is shown, and it is the
+result of this test: a stay kept past the cap over is eight-player kill time at the usual rate for its terms, not
+above it, paid for in flag lead. That is the trade in the game's own units; what it is worth waits on the price fit
+(R-1055). **No more tests of the turn on this record: the stay leaves the queue until the fetched games are trained or
+a commentary of his calls one.**
+
+**R-1151-kills. A team that keeps eight after its cap over, against one that sends a player home inside 45 s: leans.**
++0.85 kills in 120 s from the cap over across games (38 against 77; +0.36 to +1.48, shuffled labels 0.52); +0.67 from
+45 to 165 s, at the edge (0.62). Not tested with the fight state or inside one match (too few: 18 against 30 on half;
+7 team-games hold both labels). Teams that ran were making half their usual kills before they ran (0.26 against 0.62
+a minute), so part or all of it is which fights are stayed in. Cases: kept eight, his play in 6 of 10 and partly in 4;
+sent home, 10 of 10 plain runs.
+- Why leans, not holds: the two checks that undid batch 6's kill figure could not be run, and a kill figure that
+  stands across games only is "leans" by batch 2's and batch 6's grading. The label holds its own result twice:
+  "stayed" is a stay nothing broke for 45 s (the 36 that were broken do worst: 0.89 own deaths, -31 s of flag lead),
+  and +0.51 of the +0.85 is made in the 45 s that decide the label. The stays kept past 45 s made the usual rate
+  (0.72 against 0.69 a minute); the ones that ended in a trip home made 0.26 against 0.62 while all eight were still at
+  the stand, before the runner left: the two sides were different fights before the choice.
+
+**R-1151-price. What the stay gives up: holds.** Flag lead -19 s in 120 s (-30 to -11); our caps -0.37; their caps
+fall too, -0.28 (with nobody capping over, they have no cap to make: not a gain shown for the choice). Their boost:
+never, 0 of 405 stays. Own deaths: no difference. After the label is settled the flag lead shows no more difference:
+it is given up in the first 45 s. Over the whole stay, the 38 kept past 45 s give up 36 s of flag lead and 0.70 of
+the tally at the middle.
+
+**R-1151-ledger. Counts, no verdict.** 405 stays, 18,967 s. In the main fight A makes 0.53 kills a minute against
+0.65 usual on the same terms (R-1084's cells) and loses 0.39 against 0.48.
+- Before any cap of B's (217 stays): 0.80 against 0.68, and no flag lead given up. Kill time with the spare while
+  they have not capped is free. (It holds the stays that end in A's push, which are stays that killed: a description.)
+- Holding a cap of B's (188): 0.42 against 0.64, -20 s of flag lead, -0.54 of the tally.
+- Kept eight 45 s past the cap over (38): 0.72 against 0.69; own deaths 21 against 33.2 usual.
+- The spare in hand at the start 0.54 against 0.65 (323); on the ground 0.40 against 0.65 (82): too few kills (12)
+  to say anything of the two.
+- By how it ended is not a comparison (a stay that kills is a stay that pushes): listed only.
+
+**H26, the cap over held back: too few** (31 held of any length; 5 past 45 s). One clean case, Apes v MBP 6:44 to
+7:39 (https://tolkano.com/match/1794687473764300).
+
+**The rows these replace:** R-1149-turn (leans; "not testable as a choice" withdrawn for the play as R-1151 has it);
+the -14 s and -0.39 of the first count (on the 30 s floor) are not of record. R-1149-cap and backup-carrier stand as
+filed, as readings of the first leg.
+
+- **Method, said plainly:** the usual rates leave out the stay's own match rather than the ten folds of
+  `cache.FOLDS`. "Free to choose" is eight alive each side and no death in the 10 s before, not the engine's kill
+  attempts (31 against 70: kills +0.94 in 120 s, flag lead -21 s). No 20 s line was drawn (R-465): "ran again" is a
+  player home inside 45 s, with the ladder inside it (inside 10 s 19, 10 to 20 s 29, 20 to 45 s 29) each too few.
+- **What would move "leans":** more stays (the 111 fetched games, when trained, add about a tenth); or a way to tell
+  the fight alike before the choice that 38 cases can bear (the kills a minute against usual in the stay so far is
+  the natural one, but it is the cut that already splits the two sides: it would test "teams stay when the kills
+  come", not staying). Neither is run now.
+- **His answer** (13 December, to the Fable talk session, on why a stay is called off): "It can be both. Usually
+  because kills aren't coming but like "line" of where teams assess "are kills coming/will they come" is usually
+  because of flags (e.g. teams will read at some point when the enemy boost is getting near "alright, we're not
+  killing and their boost is 60s away, we need to run a flag"). Does that make sense?" It confirms that the kills
+  stay "leans": the choice to stay or run is made on the fight (the kills not coming), with the flags setting when
+  it is judged, so the two sides are different fights before the choice and this design cannot make the kills hold.
 
 ## Filed 5 to 7 December
 

@@ -7,14 +7,6 @@
   "tab": "model"
  },
  {
-  "id": "advice",
-  "title": "The advice list",
-  "file": "advice.md",
-  "group": "Structure",
-  "tab": "model",
-  "wrap": true
- },
- {
   "id": "results",
   "title": "The tested results",
   "file": "results.md",

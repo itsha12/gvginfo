@@ -233,10 +233,8 @@ def render():
           "| Situation | Result read | Engine name |", "|---|---|---|"] + [f"| {r['q']} | {r['when']} | {r['name']} |" for r in rows] + [""]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f: f.write("\n".join(L) + "\n")
-    idx = _load(INDEX) or []
-    if not any(x.get("id") == "advice" for x in idx):
-        idx.append({"id": "advice", "title": "The advice list", "file": "advice.md", "group": "Structure", "tab": "model", "wrap": True})
-        with open(INDEX, "w", encoding="utf-8", newline="\n") as f: json.dump(idx, f, indent=1, ensure_ascii=False)
+    # the page is no longer on the Model tab (13 Dec, at Denning's word: the advice list was folded into the results list);
+    # it is still written here, unlinked, and is not put back in knowledge/index.json
     return count, rows
 
 
