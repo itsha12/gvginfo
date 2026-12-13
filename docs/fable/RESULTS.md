@@ -267,6 +267,59 @@ The split's arrival second is confirmed in 3 of 20 cases read.
 
 **Not reached:** H10 once more.
 
+## Batch 5 (13 December; run on today's engine; source Fable Analysis 54's read 1, and the lead's hand-in `docs/opus/hypotheses-16.md`, which it corrects)
+
+Where the hand-in and the read differ, the read's verdict is the one here. The fight state is held on 554 of the counted
+games only ("on half").
+
+**His turn, stay and play eight against seven in the shape (R-1149): not yet tested fairly. The counts.** The shape
+(the stand ours, our back-up flag at the stand, their flag at home or out 15 s or less) is found 274 times in 184
+matches. In 99 a player is already dead, and many of the rest are splits: the flag game proper is a part of it.
+- Thirty seconds after our back-up arrives, their flag is still at home in 136 of 274. With theirs at home at the
+  arrival (178) they pick up a middle 21 s later (a quarter by 8 s, three quarters by 52 s; 40 not inside three
+  minutes). Their cap comes inside 60 s in 96 of 274 and inside 120 s in 145.
+- Our main team against theirs ten seconds after the arrival, both teams eight alive at the arrival (175): with their
+  runner out and away from their main team, ours is larger in 30 of 46; with their flag at home, in 17 of 76; with
+  their runner walking inside their main team, in 7 of 49. **The eight against seven is there while their runner is
+  out alone, about two times in three, and not before.** A carrier inside their team is counted here as their eighth,
+  though he is no attacker (R-1086).
+- The back-up's carrier is with our main team in 201 of 274 at ten seconds (150 having put the flag down at the
+  stand, 51 holding it); 27 ahead of it on the push side, 27 on the way home, 18 at the stand away from it.
+
+**The back-up's carrier in our main team against alive and out of it, ten seconds after the arrival (201 against
+72): no difference on kills and own deaths in the minute; leans on flags.** The scoreboard's flag lead two minutes on
+is 8 to 14 s lower with the carrier in the main team (leans in cells and inside one match, the latter on 18 team-games;
+holds with the fight state held, on half). The seconds from their cap to our next: no difference. The "out" side is
+three different things and none is 30 cases.
+
+**A minute in the shape against the same team's seconds just before it: not filed.** The seconds before are a run
+under way, often in the second minute; it is not the other choice in the same spot.
+
+**A count for the next test, no case read, not a verdict:** every second with the stand ours and their flag carried.
+With our flag at the stand as a back-up (15,202 s) against a run of ours still under way (84,420 s), held on the alive
+each side and the minute: +0.08 kills a minute (+0.11 with eight alive each), across games; +0.03 and +0.06 inside one
+match, under shuffled labels.
+
+**T3 narrowed, a weapon character takes the flag up with a fight in reach, against a caster or a monk (1,533 against
+2,714 carries in 790 matches): holds on plain runs near a fight, as batch 4.** His team makes 0.06 of a kill fewer in
+20 s and 0.09 in 40 s, three ways; the flag is in inside 30 s 13 points more often, three ways; own deaths in 40 s
+lean up (+0.05). The same with the flag handed on or taken from the ground (1,031 against 1,578). A pickup inside a
+fight is in view in 2 of 10 weapon cases read. **His call (a weapon character taking the flag up inside a fight) is
+still not tested; not filed as a trade.**
+
+**T12, a player just base-resed or home from a split takes the next flag (676 against 809): stays leans.**
+- The gain his line names, the main fight kept at strength: **no difference.** Our main team is the same size during
+  his run as during another player's, three ways; against their main team the three ways disagree.
+- The seconds: a just-back runner hands the flag on in 48% of captured runs against 32%, and a handed-on run takes
+  about 65 s to the cap against about 40 s. With the hand-on and the runner's kind held, +14 s (holds across games, at
+  the edge inside one match). With no hand-on: +7 s across games, -10 s inside one match: no difference. The runner's
+  kind explains none of it.
+
+**H10, two of their damage dealers dead, stay about 45 s then run on a damage dealer, on the narrowed spot (two or
+three of theirs dead, a backline monk of theirs alive, our team not in their base): too few** (45 cases of his line,
+16 with the fight state; 87 ran at once, 275 sent nobody inside 75 s). Of ten cases of his line read, three fit his
+picture loosely. Our monks' energy and their res ready are not cut. Closed as too few on this data.
+
 ## Filed 5 to 7 December
 
 ### Where every result that held, leaned or was a trade lives
