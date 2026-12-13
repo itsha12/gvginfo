@@ -648,6 +648,67 @@
     "question": "Who of Men defends this split?",
     "saved": "2026-12-13T00:31:53.022Z"
    }
+  },
+  "set-6": {
+   "1": {
+    "choice": "a",
+    "choice_text": "the three at the stand with the 7 Monk",
+    "question": "Which part is Men's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "2": {
+    "choice": "a",
+    "choice_text": "the three at Book's front door with the 7 Monk",
+    "question": "Which part is ohno's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "3": {
+    "why": "Cannot watch this match.",
+    "question": "Which part is Men's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "4": {
+    "choice": "a",
+    "choice_text": "the four or five at Team's back door with the 7 Monk",
+    "question": "Which part is cope's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "5": {
+    "choice": "c",
+    "why": "8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split. cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB.",
+    "choice_text": "neither, or depends on",
+    "question": "Which part is cope's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "6": {
+    "choice": "b",
+    "why": "This one is different only becaus they only have 2 monks (and 1 8 rit). In 2 monk comps, the rule of 7 monk sometimes doesn't work.",
+    "choice_text": "the five at NwAy's front door",
+    "question": "Which part is SKT's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "7": {
+    "choice": "a",
+    "choice_text": "the 7 Monk and Prot",
+    "question": "Which part is 옷옷옷옷's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "8": {
+    "why": "Cannot watch this one.",
+    "question": "Which part is Men's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "9": {
+    "choice": "c",
+    "choice_text": "the three in chic's pit with the 7 Monk",
+    "question": "Which part is RACK's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   },
+   "10": {
+    "why": "Dervish, Mesmer and Prot are a split. Air ele is solo running flag. Mainteam (if there is one) is 7 monk and 8 monk).",
+    "question": "Which part is BcS's main team?",
+    "saved": "2026-12-13T01:33:02.292Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
