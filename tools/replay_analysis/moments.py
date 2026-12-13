@@ -71,6 +71,19 @@ REST_CALL = {"stand": "stay at the stand", "footmen": "fall to footmen", "own pi
              "own base": "fall back into the base"}
 
 
+import os
+NAME_RUN = os.environ.get("GVG_NAME_RUN", "A").upper()      # round 8, the name step (Fable Analysis 42's read 8, section 2, and Fable Analysis 43's read 1, section 1; R-1131, R-1136, R-1138 to
+                                    # R-1140; his set 6): his order of the main team's name, as amended by set 6 (N1 to N4 and J in `Moments.name_label`), is the name the plays read:
+                                    # `Moments.main_team` returns the label's reading. "A": the 7 Monk's part is read before the place, always (R-1140, reversing R-1130). "0" reads as
+                                    # r8-label does (round 7's name under the plays, the label as it was), byte for byte
+if NAME_RUN not in ("A", "0"): raise ValueError(f"GVG_NAME_RUN is {NAME_RUN!r}: A or 0 (R-460)")
+NAME_RUN = None if NAME_RUN == "0" else NAME_RUN
+NAME_JOIN = os.environ.get("GVG_NAME_JOIN", "on").lower()      # J, the join (R-1139), the rule: on by default. "off" reads the name step without it and with its first reading of N3, as `r8-name2`
+                                    # ee539182's run A did, kept only to show that reading beside this one
+if NAME_JOIN not in ("on", "off"): raise ValueError(f"GVG_NAME_JOIN is {NAME_JOIN!r}: on or off (R-460)")
+NAME_JOIN = NAME_JOIN == "on"
+
+
 FLAG_UP_CAP_S = 15              # a flag capped within this long is a cap about to land (the 15 s of R-547's "caps N s later" on a card), not a flag kept up the field
 
 
@@ -1016,6 +1029,13 @@ class Moments:
         the others have gone round the back, that part is the main team (see lane). Monks only break a tie. A split
         stays a split while its main team is dead (R-392): the main team is then its survivors, or nobody, until its
         dead are back or the groups rejoin."""
+        if self._mt.get(tm) is None and NAME_RUN:
+            # Round 8, the name step (Fable Analysis 42's read 8, section 2): his order of the name, as `name_label` reads it (the label as amended by set 6, N1 to N4),
+            # is the name every play, split record and other name reads. The body below is round 7's name, read only with GVG_NAME_RUN=0
+            told, _answer, WHY = self.name_label(tm)
+            self.__dict__.setdefault("_mt_moves", {})[tm] = self.__dict__.get("_lbl_moves", {}).get(tm, [])
+            self.__dict__.setdefault("_mt_why", {})[tm] = WHY
+            self._mt[tm] = told; self._lost[tm] = self._lbl_lost[tm]
         if self._mt.get(tm) is None:
             st, hall = self.st, self.hall
             to_stand = hall.to(hall.stand) if hall is not None else {}
@@ -1197,6 +1217,34 @@ class Moments:
             m7 = next((a for a in bl if role_(a) == "7 Monk"), None); m6 = next((a for a in bl if role_(a) == "Prot"), None)
             back_at = lambda g, t_: 2 * sum(1 for a in g if self.AL[a][t_] and self._deep(a, t_) and self.lane(a, t_) == "back") > len(g)
             came_back = frozenset()
+            # The name step (round 8; Fable Analysis 42's read 8, section 2; `NAME_RUN`): the order as amended by his set 6, read only with the switch on.
+            #   N1 (R-1131, R-1136, card 6): the 7 Monk's part, the Prot's where there is no 7 Monk or he is dead. On a team of two backline monks (`common.monk_kind`,
+            #      R-698) only when both living monks are in the part; when they stand in different parts the monks do not decide, and the flags and then size do.
+            #   N2 (R-1140, reversing R-1130): the 7 Monk's part is read before the place, always (hdm v hook 0:08 to 2:20: the five with the 7 Monk at hook's back
+            #      door are the main team; set 6 cards 4 and 9).
+            #   J, the join (R-1139; his Classic marks on Dz v Team 3:34 and 5:26 and Men v RACK 3:30; Fable Analysis 43's read 1, section 1; `NAME_JOIN`): the
+            #      7 Monk's part, of any size, is not named when the Prot and the 8 Monk are alive and stand together in another part, and the 7 Monk's part is on
+            #      the other team's ground (most of it at its doors, in its pit or in its base) or holds a player who is on a running split record (N4's test):
+            #      the 7 Monk has joined the split, and the part with the Prot and the 8 Monk keeps the name.
+            #   N3 (cards 5 and 10): a lone 7 Monk holds the name with every part of his team that is not on a split (round the back by the label's test, or most
+            #      of it in the other team's pit or base, wherever he stands; or most of it on a running split record) and is not one player carrying a flag alone;
+            #      the reading's line begins "not clear". It replaces the label's "the players not round the back hold the name", which stays only where no
+            #      monk decides.
+            #   N4 (R-1133: a split stays the split; hdm v hook 8:26): a part most of whose players are on a running split record does not take the name by the
+            #      flags or by size. A running split record is told here as `_over` and `attempts` tell it, on this function's own answers (the record itself is
+            #      built from the name, so it cannot be asked): a living player on the other team's ground (`_deep`) who is not in the reading's answer, for
+            #      SPLIT_MIN_S or more in a spell whose readings are no more than SPLIT_GAP_S apart and not across his death; named again, he has left it.
+            RUN = NAME_RUN
+            m8 = next((a for a in bl if role_(a) == "8 Monk"), None)
+            theirs = lambda g, u, kinds: 2 * sum(1 for a in g if self._deep(a, u) in kinds) > len(g)      # most of a part stands at such places of the other team's
+            spell, rec = {}, {}                               # N4: each player's running spell off the name on the other team's ground (seconds, last reading), and whether a record holds it at this reading
+            def spells(u, name):                              # ... kept at every reading, on the reading's answer
+                for a in st.players[tm]:
+                    c, l = spell.get(a, (0, -99))
+                    if self.AL[a][u] and a not in name and self._deep(a, u): c, l = (c + SPLIT_STEP if u - l <= SPLIT_GAP_S and all(self.AL[a][v] for v in range(l, u)) else SPLIT_STEP), u
+                    elif a in name: c, l = 0, -99
+                    spell[a] = (c, l); rec[a] = c >= SPLIT_MIN_S and u + SPLIT_STEP - l <= SPLIT_GAP_S and self.AL[a][u]
+            on_rec = lambda g: 2 * sum(1 for a in g if rec.get(a)) > len(g)
             guide = (0, 0)                                    # for how many readings running a part at home has been the larger part with the main team away, and the main team the smaller part at home (see below)
             fallen, lost = set(), {}                          # main team players who died as main team and are still dead (R-392)
             for u in range(0, self.T + 1, SPLIT_STEP):
@@ -1209,16 +1257,59 @@ class Moments:
                     hit = [g for g in gs if any(d(self.P[a][u], self.P[b][u]) < FIGHT_LINK for b in g)]
                     gs = [g for g in gs if g not in hit] + [[a] + [x for g in hit for x in g]]
                 gs.sort(key=len, reverse=True)
-                if not gs: out[u] = prev; WHY[u] = "nobody in a part: kept"; continue
+                if not gs:
+                    out[u] = prev; WHY[u] = "nobody in a part: kept"
+                    if RUN: spells(u, out[u])
+                    continue
                 if fallen and not (prev & set(gs[0])) and len(gs[0]) < max(len(live) + len(fallen) - 2, 2):
                     # R-392: the others are the bigger part of the living team only because the main team's players died.
                     # They do not become the main team: it stays its survivors, or nobody, until its dead are back or the groups rejoin
                     ov = max(gs, key=lambda g: (len(prev & set(g)), len(g)))
                     if prev & set(ov): prev = frozenset(ov)
-                    out[u] = prev if any(self.AL[a][u] for a in prev) else frozenset(); WHY[u] = "R-392: its dead main team stays the main team (survivors, or nobody)"; continue
+                    out[u] = prev if any(self.AL[a][u] for a in prev) else frozenset(); WHY[u] = "R-392: its dead main team stays the main team (survivors, or nobody)"
+                    if RUN: spells(u, out[u])
+                    continue
                 if len(gs[0]) >= max((len(st.players[tm]) if ORDER else len(live)) - 2, 2) or len(gs) == 1:
                     prev, together = frozenset(gs[0]), True; why = "together: all but two of the team in one part" if ORDER else "together: all but two of the living in one part"
                     came_back = frozenset(gs[0]) if ORDER and back_at(gs[0], u) else frozenset()
+                elif ORDER and RUN:                           # the name step: his order as amended by set 6 (N1 to N4, above)
+                    cand = [g for g in gs if len(g) >= 2] or gs
+                    if came_back and not any(back_at(g, u) and 2 * len(came_back & set(g)) > len(g) for g in gs): came_back = frozenset()
+                    split_ = lambda g: back_at(g, u) and not (came_back and 2 * len(came_back & set(g)) > len(g))
+                    gm = m7 if m7 is not None and self.AL[m7][u] else (m6 if m6 is not None and self.AL[m6][u] else None)
+                    gname = "the 7 Monk" if gm is not None and gm == m7 else "the Prot"
+                    own = next((g for g in gs if gm is not None and gm in g), None)      # his part, whatever its size
+                    bl_live = [a for a in bl if self.AL[a][u]]
+                    apart = own is not None and len(bl) == 2 and len(bl_live) == 2 and not all(a in own for a in bl_live)      # N1: two backline monks in different parts: the monks do not decide
+                    decides = gm is not None and not apart
+                    mp = own if decides and len(own) >= 2 else None
+                    best, pool = None, None
+                    stay = next((g for g in gs if g is not own and m6 in g and m8 in g), None) if NAME_JOIN and decides and gm == m7 and m6 is not None and m8 is not None else None      # J: the Prot and the 8 Monk alive and together in another part
+                    if stay is not None and (theirs(own, u, ("front door", "back door", "pit", "base")) or any(rec.get(a) for a in own)):
+                        best, why = stay, "the join (R-1139): the 7 Monk has joined a split, the part with the Prot and the 8 Monk keeps the name"
+                    elif mp is not None: best, why = mp, f"the part with {gname}"      # N1, N2
+                    elif decides and NAME_JOIN:               # N3: he stands alone
+                        mine = [g for g in gs if g is not own and not on_rec(g) and not split_(g) and not theirs(g, u, ("pit", "base")) and not (len(g) == 1 and self.carrying(g[0], u))]
+                        best, why = list(own) + [a for g in mine for a in g], f"not clear: {gname} alone, with every team mate not on a split and not carrying a flag alone"
+                    elif decides:                             # N3 as `r8-name2` read it (GVG_NAME_JOIN=off)
+                        deep_ = lambda g: 2 * sum(1 for a in g if self._deep(a, u)) > len(g)
+                        mine = [g for g in gs if g is not own and not on_rec(g) and not (deep_(g) and not self._deep(gm, u)) and not (len(g) == 1 and self.carrying(g[0], u))]
+                        best, why = list(own) + [a for g in mine for a in g], f"not clear: {gname} alone, with every team mate not on a split and not carrying a flag alone"
+                    else:                                     # no monk decides: round the back as the label has it
+                        left = [g for g in cand if not split_(g)]
+                        if not left and any(len(g) >= 2 for g in gs):
+                            rest_ = [a for g in gs if not split_(g) for a in g]
+                            if rest_: best, why = rest_, "round the back: every part of two or more is there, the players who are not hold the name"
+                        if best is None and len(left) == 1: best, why = left[0], "round the back, the other part"
+                        if best is None: pool = left or cand
+                    if best is None:                          # the flags, then size (R-1133), with N4
+                        free = [g for g in pool if not on_rec(g)]
+                        if free:
+                            best = max(free, key=lambda g: (flags(g, u), len(g)))
+                            fs = sorted((flags(g, u) for g in free), reverse=True)
+                            why = "the flags" if len(fs) > 1 and fs[0] > fs[1] else "size"
+                        else: best, why = [a for a in prev if a in live], "kept: every part left is on a split record (R-1133)"
+                    prev, together = frozenset(best), False
                 elif ORDER:
                     cand = [g for g in gs if len(g) >= 2] or gs
                     if came_back and not any(back_at(g, u) and 2 * len(came_back & set(g)) > len(g) for g in gs): came_back = frozenset()
@@ -1327,6 +1418,8 @@ class Moments:
                     if hg is not None and len(away) >= 2 and sum(self.at_home(a, u, tm) for a in hg) >= 2: prev = frozenset(hg); why = "R-506: still held, the part at home"
                     else: held = frozenset()
                 out[u] = prev; WHY[u] = why
+                if RUN: spells(u, prev)
+            self.__dict__.setdefault("_lbl_lost", {})[tm] = lost
             answer = out                                      # each reading's answer, before the hold tells it
             if HOLD:
                 # The hold of the name (the main-team rebuild, step 4; Fable Analysis 30's reads 1 to 3; R-579, R-1111; `common.MAIN_BUILD`). The answers above are
