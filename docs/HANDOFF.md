@@ -8,8 +8,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. His marks on set-6 (which part is the main team, ten cards; Fable Analysis 42 read 7 section 2), on the site at
-   #/situations/set-6. Round 8 stays open (R-1135); his set-5 marks are all in.
+1. Three a/b questions from Fable Analysis 42 read 8 (docs/fable/fa42-read-8.md section 4), put 12 Dec: Q1 R-1130
+   against set-6 cards 4 and 9 (the 7 Monk's part round the back is the split only while the rest fight at the stand,
+   a; or no rule, hdm v hook 0:08 a known miss, b; recommended a); Q2 Men v RACK 12:32 (his November mark, a split,
+   a; or R-1131's main team, b; recommended a); Q3 HC v cope 1:48 (the four at the stand with the 7 Monk, a; or the
+   three at cope's front door, b; recommended a). Said to him plainly: R-1134's cut by place is not built; his
+   rulings on the name reach the plays another way (read 8 section 2), his to overrule.
 2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
