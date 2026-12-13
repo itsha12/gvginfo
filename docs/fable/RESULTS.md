@@ -1,12 +1,210 @@
-# Results (Fable Analysis and the hypotheses lead; live, added to as tests are read)
+# Results (Fable Analysis and the hypotheses lead; live, one entry a test)
 
-Every filed result of a hypothesis test, a check or a read, with the page it rests on. Moved word for word from
-`docs/fable/DIRECTION.md` on 13 December 2026 (R-1146; `docs/fable/fa48-read-1.md`, section 1), where they were filed
-from 5 to 7 December; `docs/fable/TEST-QUEUE.md` points here. A new result is added under its heading with its date,
-its source page and the matches it rests on. The full pages of each test stay in `docs/opus/hypotheses-*.md` and the
-notes they name.
+Every tested result, in his GvG terms, one entry a test. Read by anyone who needs a result; the result pages under
+`docs/opus/` (`hypotheses-*.md` and the notes they name) are the working papers behind it. It answers his words of 5
+December: "make sure all the good results ... are accounted for somewhere". Head and entries for batches 1 to 3 as
+Fable Analysis 51 set them out (`docs/fable/fa51-read-1.md`, section 4), 13 December 2026.
 
-## Where every result that held, leaned or was a trade lives
+- **The four verdicts:** holds; leans; no difference; too few. **A trade** is its own word: a choice that gains what it
+  claims and pays what it costs, both sizes given (R-1045).
+- **Every result is what teams usually got.** It is a reading, not advice for one team in one game, until a held-out
+  test shows a gain.
+- **Sizes are direct results** (kills, deaths, flags, NPCs). No win points until the price is fitted (R-1055).
+- **Games:** the 1,010 counted games; the 111 fetched games are not read yet, and November's results are read again
+  when those are taken in.
+- **For each entry:** the date last run, and whether it has been run on today's engine (rebuilt 11 December).
+- Where a lead's hand-in (`hypotheses-13.md`, `-14.md`) and a Fable read differ, the read's verdict is the one here.
+
+The older results, filed from 5 to 7 December, follow the batches, moved word for word from `docs/fable/DIRECTION.md`
+on 13 December 2026 (R-1146; `docs/fable/fa48-read-1.md`, section 1). A new result is added under its batch with its
+date, its source page and the matches it rests on.
+
+## Batch 1 (13 December; run on today's engine; source `docs/fable/fa49-read-1.md`, section 1)
+
+The five reruns stand; the filed sizes stay the sizes of record. TA as read in fa49-read-1 is withdrawn there and
+replaced by batch 2's TA below.
+
+**Do the old results stand? Yes, all five.**
+
+| Result | Before the rebuild | Today | Stands? |
+|---|---|---|---|
+| A runner out inside 10 s of their cap, against 10 to 20 s (R-1057) | flag lead +7.3 s at two minutes, +10.3 s at four; no cost in own deaths | the same | Yes |
+| After our cap with their flag on its way, run again at once (H29) | 0.44 fewer own deaths in the minute; our flag in before their boost 34 points more often | the same | Yes |
+| One or two helpers for a pushed runner (H32) | the runner dies 11 points less often; his flag gets in 13 points more often | 11 and 13 | Yes |
+| A res in the fight with the base res over 60 s off (H33) | +0.29 kills in the minute; 0.25 fewer own deaths | +0.29 and 0.24 | Yes |
+| A spike on a player on death penalty (H2) | killed 11, 17 and 29 points more often at -1 to -15%, -16 to -30% and below -30% | the same | Yes |
+
+**Was each rerun fair? Fair for the question asked, with three limits.**
+
+- **What it is.** The lead did not run the old test kits again. It read the engine's own stored record of each result from two full runs, one before the rebuild and one after, over the same 1,010 counted games. That answers "did the rebuild change what the engine stores for these results". It did not.
+- **Limit 1: the sizes are not the filed sizes.** The lead held fewer things alike than the old tests did. So its figures are larger than the filed ones (H33 +0.29 against +0.21; H29 0.44 against 0.27; H2 17 and 29 against 11 and 19). The direction holds. **The filed sizes stay the ones of record.**
+- **Limit 2: one line of the hand-in must not be passed on.** It says that on H29 "the kills staying is meant to buy show" (staying, 0.22 more kills in the minute). The old test held the team's state alike and found they do not show. The rerun did not hold the fight alike, and a team stays when it is winning the fight. The filed line stands until a cut with the fight held says otherwise (batch 2, with TA).
+- **Limit 3: the sample was the five least exposed.** These five read flag runs, a res and a spike. None reads which fight a player is in. The result that does is the damage-to-monk ratio (H41 and T2), and the record of decisions is built on it. It should be run again on today's fights. Added to batch 2.
+- **Three hits or more helpers for a pushed runner:** "three or more helpers lose more helpers" is +0.15, at the edge of what shuffled labels give (0.18). Read as leans on this cut. The filed line is unchanged.
+- **Cases:** none read for the reruns. Agreed: the filed pages carry them, and no pool changed.
+
+## Batches 2 and 3 (13 December; run on today's engine; source `docs/fable/fa51-read-1.md`, section 1, and lead's hand-ins `docs/opus/hypotheses-13.md` and `-14.md`, which it corrects)
+
+| Test | Count first | Fair comparison | Fight held alike | Inside one match | Shuffled labels | Cases read | Four verdicts | Selection said |
+|---|---|---|---|---|---|---|---|---|
+| TB, who answers a split | yes | yes | numbers and minute on all; fight state on half | yes | yes | 50 | one graded too high | yes |
+| H10, stay 45 s then run | yes | **no** (below) | numbers and minute; fight state on 78 cases | no | yes | 30 | yes | partly |
+| H16 (a), a snare carried | yes | **no** (a build, not a choice) | numbers and minute | cannot be | yes | 20 | one graded too high | yes |
+| H16 (b), a snare used at a push | yes | yes | numbers and minute; fight state on half | yes | yes | 20 | yes | yes |
+| TA, the wait after our cap | yes | yes | all four, fight state on half | yes | yes | 30 | yes | yes |
+| The ratio on round 7's record | yes | yes | numbers, minute, side, both teams' monks; no fight state | yes | yes | **none** | yes | yes |
+| H31's "could run" count | yes | **no** (below) | numbers, minute, opening | no | yes | **none** (20 listed) | yes | yes |
+
+The fight state is held on 554 of the 1,010 counted games only, because that is all this PC has stored. Every line below
+that leans on it says "on half".
+
+#### TA: the wait after our cap against running again. Means what it seems.
+
+**What was compared.** 7,034 of our caps in 815 games. Run: a runner sets off 0 to 10 s after the cap (1,747). Stay: no
+set-off inside 45 s (2,053). Double runs (1,513) and set-offs at 10 to 45 s (1,721) are shown apart. Nothing is dropped
+for what happened after the cap, which was batch 1's fault.
+
+**Results, run against stay** (numbers, minute, kills ahead and the lead at the cap held; the same with the fight state
+held on half, and inside one match):
+- our caps less theirs at two minutes: **+0.15** (holds all three ways); at four minutes +0.03, no difference;
+- the scoreboard's flag lead: **+15 s** at two minutes (holds all three ways); +5 s at four minutes, gone inside one match;
+- own deaths in the minute: **-0.26** (holds all three ways);
+- kills in the minute: **-0.32** (holds all three ways);
+- their boosts in three minutes: -0.07 (holds).
+
+A double run reads the same as a run. A set-off at 10 to 45 s reads like a run on flags, with a little more killing.
+
+**My check.** "Stay" is told by 45 s of what a team did, and "run" by 10 s. A team that loses a player three seconds
+after its cap may not run because of that death, and would then be counted as a stay that cost a death. So I counted the
+deaths only after the label is fixed, from 45 to 105 s after the cap: staying still shows **+0.15 own deaths and +0.25
+kills** against running, both clear of shuffled labels. Deaths in the first 10 s are rare on both sides (6.5% of stays,
+4.1% of runs). And with no later event in the label at all (out within 10 s against everybody else), running still
+shows -0.16 own deaths, -0.24 kills and +8 s of flag lead at two minutes. **The result is not made by the labels.**
+
+**It is a trade, and it has two halves:**
+- **Their flag on its way at our cap (H29's spot; 1,223 runs or double runs against 374 stays).** Staying buys about a
+  quarter of a kill in the minute (0.24, fight state held on half) and costs about half a player (0.48), and they get a
+  fifth of a boost more. **Run again: holds, more strongly than filed.** The filed line said the kills staying is meant
+  to buy "do not show". They show, and they cost twice what they buy.
+- **Their flag not on its way (2,037 against 1,679).** Staying buys about a third of a kill (0.34) and costs about a
+  quarter of a player (0.23): roughly level in bodies. What it costs is flags: 0.18 of a cap and 20 s of flag lead at two
+  minutes, 8 s at four. So here "no rush to run again" is not contradicted on kills and deaths; the price is flag
+  advantage, most of it gone by four minutes. This is the half his set 1 mark (situation 8) is about, and it agrees with
+  his line that a wait after a cap is never free (R-1099).
+
+**Limits.** His flag tally by the second is not stored, so the scoreboard's flag lead stands in for it. One of the 30
+cases read is a "stay" by a team held in its own base (Book against hook at 3:47); R-1014's test at the cap does not see
+that. Seven of 30 caps read are in the first 1:30.
+
+**His 1.5-flag turn: still not placed, and now I think the test looks in the wrong place.** By his own units (R-408) a
+flag and a half starts at 1.3 on the tally, not 1.5. At a cap, a team stands there in 142 of 7,034 caps, and only 3 of
+those stayed (84 were double runs: the next flag was already on its way). Teams that far ahead at a cap almost never
+stop. So the stay he describes is probably not a choice made at a cap. The stand is ours after the cap, so a second flag
+cannot be capped; a team "a flag and a half up" with a runner back at the stand is holding a spare flag there. The
+record of decisions stores that (a flag held in hand at the stand). Question 1 to him, section 5.
+
+#### TB: who answers a split of two or three. Means what it seems for "nobody"; the rest leans.
+
+1,122 first answers in 506 games, 90 s from the split's arrival, each smaller answer against sending as many or more.
+
+| Answer | Pit NPCs lost in 90 s | Stands how | My verdict |
+|---|---|---|---|
+| nobody (188) | +0.70 | numbers held; fight state held (+0.68, on half); inside one match (+0.55) | **holds** |
+| fewer than came, two or more (177) | +0.26 | numbers held; fight state held (+0.25, on half); inside one match +0.27 at the edge | **holds** |
+| the 8 Monk alone (114) | +0.36 | numbers held only; gone with the fight state held and inside one match | **leans** (the lead wrote holds) |
+| one other player alone (104) | +0.30 | numbers held only; -0.02 with the fight state held | **leans** (the lead wrote holds) |
+
+- **Kills at the main fight.** Keeping players at the main fight shows +0.28 kills for nobody and +0.52 for the 8 Monk
+  alone with numbers held. Neither survives inside one match, and "nobody" does not survive the fight state. **Leans, not
+  holds:** part of it is which teams choose to send few, the ones winning their main fight.
+- **The 8 Monk alone against one other player alone** (H25's question): about half a kill more at the main fight for the
+  8 Monk (+0.53, shuffled labels give 0.47) and a third of an NPC more lost. **Leans, as filed. H25 stays "a trade".**
+- **"Nobody, inside one match, +0.47 main-fight deaths" is not a result.** Across matches it is -0.05. Inside one match
+  it says the times a team let a split go were times its main fight was already losing players. Three of the ten
+  "nobody" cases read are that (ohno against DMG at 2:20: three of ohno's main team died). It is the reason for the
+  choice, not its cost.
+- **Cases:** 50 read, the record matches the replay in all. Nine of 50 are in the opening (0:06 to 0:32), where the
+  engine's "arrival" of a split comes before the split has left its own side. **Owed before filing sizes:** the same
+  table without splits that arrive in the first 40 s.
+
+#### The ratio on round 7's record. The filed result stands; one new thing, not yet a result.
+
+11,830 numbers plays (a main fight with one side up: 8 against 7, 7 against 6 and so on) in 1,002 games. Our ratio met
+is R-457's line: our damage dealers at the main fight against their backline monks there, the flag carrier out (R-1064).
+
+- **Met against not met: +0.21 to +0.25 kills in the minute** with numbers, minute, side, their ratio and both teams'
+  monks held (holds). The jump is at two more damage dealers than their monks: 0.44 kills a minute at one more, 0.89 at
+  two more, 1.54 at three, 2.04 at four. That is T2's two levels again, on the rebuilt main team. **Check passed.**
+- **The side up on numbers:** +0.71 kills in the minute; +0.47 with our monks, their monks and their damage dealers all
+  held (my recount); no cost in own deaths. Clean.
+- **The side down on numbers:** a met ratio buys almost nothing (+0.02 to +0.12 kills) and goes with **+0.88 own
+  deaths** in the minute. The lead read this as "a team down whose ratio is met has often lost a monk". I held our own
+  monks alike: still +0.68. With their monks and their damage dealers held too: +0.61. Inside one match: +0.63. **So the
+  dead monk does not explain it.** What is left: with the numbers and both backlines the same, a met ratio means more of
+  the down team's damage dealers are standing in the main fight. A team a player down that keeps its damage in the fight
+  loses more players than one that has pulled some out. Whether it chose to is not read. **Not a result: cases not read,
+  fight state not held.** It is the queue's own open item ("down one: stay or fall back") and goes into batch 4 as a
+  test.
+- **Inside one match** the kill gain cannot be read (+0.02, range -0.36 to +0.43): one team's ratio in one game at the
+  same numbers hardly changes.
+- **Small fault, no effect on the differences:** the 60 s window opens on the play's first second, and in about 4% of
+  plays the death that opened the play is counted in it, on both sides of the comparison alike.
+- This is T2's figure on numbers plays, not T2's sample of every fight every 2 s. That needs a full run.
+
+#### H10: two of their damage dealers dead, stay about 45 s, then run on a damage dealer. Does not mean what it seems.
+
+- **As run:** A = a damage dealer picks the flag up inside 30 s (105); B = nobody for 30 s, then a damage dealer at 30 to
+  75 s, his line (53); C = nobody inside 75 s (404). B against A: no difference in kills or own deaths; a quarter of a cap
+  behind at 2.5 minutes (leans).
+- **What the cases show.** "Staying" was the whole team going into their base in 7 of 10 C cases and 4 of 10 B cases.
+  In 6 of 30 cases more than two of theirs were dead at the spot, monks among them; in two, six were dead. So the test
+  mostly sets a base push after a wipe beside a flag run. That is a different decision from his line, which is about a
+  team two damage dealers up choosing when to send its runner.
+- **Why the comparison is not fair:** the choice is read from when the flag was picked up, and a team that has just
+  wiped them picks up late because it is in their base. The spot does not tell those teams apart from his.
+- **Verdict: no difference on kills (53 cases, the thinnest side), leans against on flags, and the spot is too wide.**
+  Not filed as a verdict on his line. It can be run once more with the spot narrowed to his picture (exactly two or
+  three of theirs dead, at least one of their backline monks alive, our team not inside their base at the spot), and
+  with his two cuts (our monks' energy, their res ready). If B stays near 50 cases after that, it is "too few for now".
+
+#### H16: a snare on our side stops their flags. Not shown, and one of its two readings is not a test.
+
+- **(a) A snare carried.** 4,225 of 4,468 teams carry one. The comparison is 9,827 of their runs against 365 runs facing
+  the few builds with none. In the 20 cases read no snare landed on a runner, and in 12 of 14 runs after the opening
+  nobody of ours came near him. Six of 20 are opening runs picked up before 0:00 with no opponent near. **This compares
+  builds, not snares on runners.** The queue already closed the same cut for H9 ("nearly every group has one"). The
+  "-14.5 points when we are a flag up" rests on 62 runs against no snare and is **not filed as holds**; it is not a
+  reading of his "with a snare it matters less to be up". **Closed as not testable this way.**
+- **(b) A snare used at a push on their runner** (943 used against 184 ready and unused): their flag returned +3.8
+  points, **no difference**; their runner dies +6 points with numbers held, gone with the fight state held and inside
+  one match, **leans**.
+- **What (b) does not measure:** a snare slows a runner. The test counted only "flag returned". A flag that gets in 20 s
+  later is a snare working, and that is flag advantage. **Owed:** the same pushes on the seconds from the push to their
+  cap, and on the flag lead two minutes on. Until then (b) is "not shown on flags stopped", no more.
+- **A fault for the Reading lane:** in 3 of 20 pushes read, the pushed player held no flag over the push (BcS's monk at
+  7:00 in `8240a0a7`, hook's Ritualist at 18:20 in `fae27012`, chic's 8 Monk at 13:26 in `c778418a`). The push on a
+  flagger names a player who had already capped or dropped. A check in the reading itself, not a new cut-off (R-465).
+- "Ready and unused" is six times in ten one skill, a Ranger's Pin Down. So "unused" is partly "a Ranger with other
+  work".
+
+#### H31: the runner after their cap, and "could they run". Still names no call.
+
+- **As run:** of the caps with nobody of ours out by 45 s, 86% pass the lead's reading of R-1014's three tests (someone
+  to run, a flag to run, time), and the cost is the same on those: 15 s of flag lead at two minutes, nearly half a
+  player more lost in 90 s, a third of a boost more for them.
+- **My recount.** The lead's reading could not see "the runner is in the fight", which is part of R-1014's first test.
+  So I counted the first 15 s after their cap, before any runner could matter. Teams with nobody out by 45 s lost a
+  player in those 15 s in 11.3% of caps, against 4.2% for teams that ran within 15 s, and made more kills as well. Only
+  77% had eight alive at their cap, against 93%. **They were in a hot fight when the cap landed.** The deaths are in
+  large part the reason nobody ran, not what not running cost.
+- **The band that is a choice:** a runner at 15 to 45 s against within 15 s shows 8 s less flag lead at two and at four
+  minutes and no cost in deaths. That agrees with his R-1057 (inside 10 s, on flag lead).
+- **Decided: H31 names no better call, for good.** Its three bands stay stored as facts. R-1057 is the line that names
+  the call. No further count is owed. Its 20 listed cases need not be read.
+
+## Filed 5 to 7 December
+
+### Where every result that held, leaned or was a trade lives
 
 (Its "the two bullets above" are DIRECTION's "For the next engine round, from the tests read on 5 December", still
 in DIRECTION's "What waits", and "Named by him for the next engine round", now in `docs/fable/DIRECTION-archive.md`.)
@@ -45,7 +243,7 @@ in DIRECTION's "What waits", and "Named by him for the next engine round", now i
     (H45, H47, H48: a property of the stored counts); and what held the other way or went with the build (H44 P1, H45
     P3 to P5b, H46 P2, out of reach as a habit).
 
-## Read so far (from DIRECTION, "How the better call is found")
+### Read so far (from DIRECTION, "How the better call is found")
 
 - **Read so far.** `docs/opus/hypotheses-1.md`: a spike on a player at -16 to -30% kills 11 points more often
   than on one at 0 in a like fight, below -30% 19 points, and a boost gives no protection (holds). With a kill attempt told by the damage itself the death penalty effect is larger (10, 14
@@ -107,7 +305,7 @@ in DIRECTION's "What waits", and "Named by him for the next engine round", now i
 - **Jobs J1 to J7 read, 6 December (Fable Analysis 23; fa23-jbatch-read.md).** The dead-before-the-clock fault swept: no filed verdict moves. The runner after their cap: inside 10 s against 10 to 20 s the flag lead is 6 to 7 s better at +120 s (holds) and 6 to 8 s at +240 s, our boosts +0.05, kills and deaths the same; with a split of theirs in our base on the engine's record, holding the runner 30 to 45 s goes with 0.47 kills in 40 s against 0.09 (leans); their main team in our base too few. H60 closed: overheal by habit holds on energy (lower monk at 28 or under 16.9% against 21.8% of the eight-a-side main fight, 5% less energy a minute) and shows no difference in deaths. November's fades are not the build mix (kinds held, and no pressure teams); open until December's unseen read. Movement on batch 18, working figures: flags 16.6%, splits 22.2%, numbers 23.4%, the Lord 1.4%, pinned 2.8%, the fight with no decision 15.8% (not a third: 9.0% is fight and kills while a split is out, 5.1% flag and morale with no flag play); 18.3% lies under a play the engine marks with a tested reading, 59.9% under a kind with any filed test; 87% of the fight with no decision has a death, attempt, energy band, heavy death penalty in reach or a return on the losing side. The stored readings checked against his words (J6): none measures flag lead; "waits" is often "could not" (readings 1, 3, 5). The coverage step mended on main (9cfe4f21, 0fb2542d).
 - **J8 to J10 and set 3's draw read, 6 December (Fable Analysis 23; fa23-set3-read.md).** H33 with "free to choose" read (a ready res holder within spell range of the body in the 20 s after the death): 367 of 1,230 waits could not res; on the 863 free waits resing now is +0.21 kills in 60 s (+0.14 to +0.25) and -0.35 own pit NPCs lost; H33's own case unchanged (+0.19); a backline monk +0.27, base res 40 to 60 s +0.24 and 20 to 40 s +0.12 lean. His line on set 1, situation 10 (up a player, their monks at 39 or over), read by who holds the stand: stand theirs or nobody's, a runner inside 20 s holds on flag lead at +120 s (+14 to +20) and on their boosts in 240 s (-0.9), staying gains no clear kills, nothing at +240 s; stand ours, a trade; their monks low too few (8). Reading 3's "resed within 20 s" is a res begun: 944 such deaths came back by the base res. Movement, working figures: the fight with no decision 15.6%, 9.4% of it with nothing held on the losing side in the 15 s before; option 1 gives 29.4%. Set 3: ten drawn (seed 20261206), seven kept, three drawn again under five page rules.
 
-## What his sentence needs, part by part, with its figures
+### What his sentence needs, part by part, with its figures
 
 - **What his sentence needs, part by part (R-1041 to R-1043, R-1046).** What happened and what the deaths cost are
   read. The call comes from the hypotheses. "The execution was lacking" is the team's deaths set against what any
@@ -145,7 +343,7 @@ in DIRECTION's "What waits", and "Named by him for the next engine round", now i
   pointer; H43). Confirmed by him: a single spike death with a quick res does not doom a fight; games are lost when deaths add up or when the monks are too low to keep players alive with no spike. That attackers choose what they can see they can kill limits the size of H40's figures, not their direction; its other side (his) is that a team should not offer easy targets, which is counted on the defending team at every second (H47). A call is judged also when the game is already
   tilted (R-1042).
 
-## From his marks on sets 1 and 2: the hypotheses
+### From his marks on sets 1 and 2: the hypotheses
 
 - **From his marks on set 1:** how long an advantage lasts decides whether to press it or run; monk energy on both
   sides is in four of his ten reasons and no reading uses it for a call; he names an order of acts, not one act; his
@@ -170,7 +368,7 @@ in DIRECTION's "What waits", and "Named by him for the next engine round", now i
   H33 and not tested again: no res with the base res 22 s off, a res with it 66 s off. Carried to set 3: the
     main team plays safe while its four are away.
 
-## Read from "What waits"
+### Read from "What waits"
 
 - **The runner test's clock (Fable Analysis 24):** C34 is on their cap; the flag rows of a report are on their set-off (R-546). C39 redoes it as one ladder.
 - **T1, T2 and C40 read, 7 December (Fable Analysis 25; fa25-read-t1-t2-c40.md).** T2 (1,004 matches, every fight by Moments.fights, carrier out): R-1064 holds (met only by counting the carrier 0.08 kills a minute against 0.11 not met and 0.64 met without him); the ratio met less not met +0.46 a minute held at the main fight, holds at every numbers count, at our split (+0.22; was a lean) and defending (+0.39), in every kind (pure spike +0.82), every month (November about 30% fewer) and every third of their monks' energy (met 0.87 low, 0.36 high); kills come in two levels, damage two more than the monks (0.38 to 0.52) and one more (0.12 to 0.18), with 2 on 1 on the lower: put to him as R-457's line; their monks drawn does not add (−0.10; corrects C18's "about the same"); a smiter whole, a Ritualist about half raw (T2b); footmen in reach no brake. T1 (decision B on the set-off clock, 4,278 caps): run again within 10 s less stays +0.30 flags at two minutes (holds), +0.09 at four (does not show), their boosts −0.23 (holds), own deaths −0.41 (holds), kills −0.21 (leans); the turn at 0.6 to 0.9 flags before the cap (staying +0.6 to +1.0 kills, about +0.3 own boosts); 1.3 or more too few; the double run no better than a single run at once (to be cut again by who runs); decision A: the flag waiting at the stand at their cap −40 s to our cap and +0.36 flags at two and four minutes (holds); answering at their set-off no lasting flag gain and −0.57 kills. The kit's "leaves his base" is a middle 26 s after the engine's set-off: 427 of C34's 457 inside-10 s runners had set off before their cap, so R-1057's result is restated. C40: 56 same, 25 differ, 5 absent.
