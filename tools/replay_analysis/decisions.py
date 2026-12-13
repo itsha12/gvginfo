@@ -201,7 +201,7 @@ def record(M, rid, S, job_stretch=None):
         straight on to defend or split after his carry has stopped running there (the Hammer's flag of HC v Men 21:41, read open to 28:01 before)."""
         run, first = 0, None
         for t in range(int(t0), over + 1):
-            if any(t0 <= dt <= t for dt in deaths[a]): return t, "dead"
+            if any(t0 - 1 <= dt <= t for dt in deaths[a]): return t, "dead"         # a death up to a second before the carry's recorded end (bdaa145f)
             w = "back" if in_main(t, a) else other_errand(t, a)
             run = run + 1 if w is not None else 0
             if run == 1: first = w                                   # what he was doing at the first second of the 12
