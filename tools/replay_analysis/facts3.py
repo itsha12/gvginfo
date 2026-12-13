@@ -1070,7 +1070,8 @@ GIVE_NOTE = ("one record per move of `Moments.ground` that is a main team's (gro
              "The stay is read from `home_at` (t1 where it is not on its own ground then) while more than half of its living main team (R-335, `main_alive`) stands on its own ground, through gaps of "
              "GIVE_GAP_S; `stay_s` 0 when it is not there at t1. Deaths and kill attempts from GIVE_LOOK_S before t0 to t1. 'In casting range' is a living "
              "player of their main team within CAST_R of one of its own (`_reach`). Their split: a split record of `attempts` (not a lone 'other', not left "
-             "behind) on its own ground at t1; its own split: one under way at t0. Its runner away: a flag run of `tested.flag_runs` under way at t0 "
+             "behind) on its own ground at t1; `on_their_split_s`, the seconds from t0 to the stay's end in which a player of the walk stands within FIGHT_LINK "
+             "of a player of their split on its own ground (a collapse lands on the split; a move home stays on its own ground); its own split: one under way at t0. Its runner away: a flag run of `tested.flag_runs` under way at t0 "
              "whose runner is not of the walk. No label of chosen or driven; nothing reads these (R-496).")
 
 
@@ -1144,10 +1145,15 @@ def giving_ground(M, attempts=None):
             if len(went) >= 2 and len(dead) >= max(len(went) - 1, 1): how = "wiped"
             elif after in ("mid", "enemy"): how = "comes out"
             elif after is None: how = "main team down to one or none"
-            else: how = f"leaves its own ground ({after})"
+            elif after == "own": how = "a break of more than GIVE_GAP_S, then its own ground again"
+            else: how = "leaves its own ground (mixed)"
         theirs_on = [x for x in splits if x["tm"] == 3 - tm and x["t_in"] <= t1 <= x["t1"]]
         their_split_ids = {a for x in theirs_on for a in x["ids"] if on_own(a, t1, tm)}
         with_split = sorted({role(a) for a in ids for e in their_split_ids if pl(a, t1) and P[e][t1] and M._reach(P[a][t1], P[e][t1]) < FIGHT_LINK})
+        def on_split(u):                                     # a player of the walk within FIGHT_LINK of a player of their split standing on its own ground
+            sp = {a for x_ in splits if x_["tm"] == 3 - tm and x_["t_in"] <= u <= x_["t1"] for a in x_["ids"] if on_own(a, u, tm)}
+            return any(pl(a, u) and P[e][u] and M._reach(P[a][u], P[e][u]) < FIGHT_LINK for a in ids for e in sp)
+        on_split_s = [u for u in range(t0, (stay_end if stay_end is not None else t1) + 1) if on_split(u)]
         x = {"t": g["t"], "t0": t0, "t1": t1, "tm": tm, "team": m.tag[tm], "from": g["from"], "to": g["to"], "dist": g["dist"],
              "n": g["n"], "who": [role(a) for a in ids], "pressed": g["pressed"], "followed": g["followed"],
              "to_own_ground": to_own, "home_at": home, "stay_s": stay_s, "stay_end": stay_end, "deepest": max(deep, key=GIVE_ORDER.index) if deep else None,
@@ -1157,6 +1163,7 @@ def giving_ground(M, attempts=None):
              "their_main_in_range_s": len(rng), "their_main_in_range_longest_s": best,
              "their_split_in_base": [[x_["t_in"], x_["t1"], len(x_["ids"])] for x_ in theirs_on],
              "their_players_in_base": len(M.in_base_of(tm, t1)), "with_their_split_at_arrival": with_split,
+             "on_their_split_s": len(on_split_s), "on_their_split_from": on_split_s[0] if on_split_s else None,
              "own_split_out": [[x_["t0"], x_["t_in"], x_["t1"], len(x_["ids"])] for x_ in splits if x_["tm"] == tm and x_["t0"] <= t0 <= x_["t1"]],
              "to_base_res_s": round(st.next_res(t0) - t0),
              "runner_away": [role(r["runner"]) for r in runs if r["tm"] == tm and r["leave"] <= t0 <= (r["end"] if r["end"] is not None else over) and r["runner"] not in ids],
