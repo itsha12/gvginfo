@@ -10,13 +10,14 @@ Usage:
 Run report.py for the standard review tables. Terms follow knowledge/tactics.md (base, backside, push side, pit, ...).
 """
 import bisect, collections, gzip, json, math, os, statistics, subprocess
-from common import PROT_SKILLS, RUN_SKILLS, FIGHT_RANGE, STAND_R, BASE_R
+from common import PROT_SKILLS, RUN_SKILLS, FIGHT_RANGE, STAND_R, BASE_R, RETURN_R
 
 
 class Match:
-    def __init__(self, o):
+    def __init__(self, o, src=None):
         from integrity import repair
         self.o = o
+        self._src, self._x = src, None                        # where the replay was read from, for the file beside it (extras.py); set first: the carries read it
         if "integrity" not in o: repair(o)      # length, unobserved Lord damage (integrity.py)
         self.A = o["agents"]
         self.TR = o["tracks"]
@@ -32,15 +33,12 @@ class Match:
             if tab: self.stand = (float(tab[0]), float(tab[1]))
         self.roles = self._role_names()
         self._res = None                                      # the base res against the stored clock (R-907; `res_clock`)
-        self._src, self._x = None, None                       # where the replay was read from, for the file beside it (extras.py)
 
     @classmethod
     def load(cls, path):
         op = gzip.open if path.endswith(".gz") else open
         with op(path, "rt") as fh:
-            m = cls(json.load(fh))
-        m._src = ("path", path)
-        return m
+            return cls(json.load(fh), ("path", path))
 
     def extras(self):
         """What the trim leaves out (extras.py), read once. A match with no file beside it stops here (R-460)."""
@@ -69,9 +67,7 @@ class Match:
         repo = repo or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         idx = json.loads(subprocess.check_output(["git", "-C", repo, "show", "origin/replays:index.json"]))
         raw = subprocess.check_output(["git", "-C", repo, "show", "origin/replays:" + idx["matches"][report_id]["file"]])
-        m = cls(json.loads(gzip.decompress(raw)))
-        m._src = ("branch", report_id, repo, idx["matches"][report_id])
-        return m
+        return cls(json.loads(gzip.decompress(raw)), ("branch", report_id, repo, idx["matches"][report_id]))
 
     # ---- the base res against the stored clock (R-907, round 2's step 12)
     def res_clock(self):
@@ -141,14 +137,54 @@ class Match:
         return (statistics.median(c["x"] for c in caps), statistics.median(c["y"] for c in caps)) if caps else (0, 0)
 
     def _carries(self):
-        out, op, lastp = [], {}, {}
-        for t, typ, a in self.o.get("flags", []):
+        """Every carry of a flag: {s, e, a, how} (tenths of a second), from gvg.report's flag events, with the holes of that record mended (round 10,
+        item 9; ENGINE_NOTES 8). Each player's pickups and closes are joined as the record has them:
+          how "flag_dropped", "flagstand_captured"  the observer's own close of the carry.
+        A second pickup on a player with no close between, he alive throughout and nobody of his team taking it up between, is the same carry
+        (he put it down and took it again, or the observer said it twice). A pickup the record never closes (none of his own before the match
+        ends, or a later pickup of his with a team mate's pickup or his death between) is closed by the next thing the replay shows:
+          how "unseen put-down"   the first of gvg.report's flag objects after the pickup lying where he stood (within RETURN_R): the put-down
+                                  the observer did not record as an event;
+          how "unseen death"      else the second he is seen dead (a carried flag falls with its carrier);
+          how "unseen hand-on"    else the next event of his team's flag by a team mate (a pickup, put-down or capture: it had left his hands);
+          how "in hand at the end" else the match's last second.
+        A put-down or capture with no open pickup of his is a pickup the observer missed: that carry stays missing (nothing is guessed,
+        R-460) and the event is counted in `flag_holes`. Flag objects are read for a match read from a stored replay (`load`,
+        `from_branch`), whose file beside it must be there (R-460); for one built from its record alone they cannot be, and `flag_holes`
+        says so."""
+        out, holes, op, lastp = [], [], {}, {}
+        objs = [(o[0] * 10, o[3]) for o in self.extras().flag_objects] if self._src is not None else None
+        if objs is None: holes.append(dict(t=None, a=None, kind="flag objects not read (no stored replay): an open carry is closed by his death, a team mate's event or the end"))
+        ev = [(t, typ, a) for t, typ, a in self.o.get("flags", []) if typ in ("flag_picked_up", "flag_dropped", "flagstand_captured")]
+        end = max([int(t) for t, _, _ in ev] + [int(self.TR[str(a)]["t"][-1]) for a in self.PL if (self.TR.get(str(a)) or {}).get("t")], default=0)
+
+        def died(a, s, e):
+            """The first whole second after s and before e at which he is seen dead."""
+            return next((u for u in range(int(s) + 10, int(e), 10) if (q := self.snap(a, u)) is not None and not self.alive(q)), None)
+
+        def unseen(a, s, upto):
+            """Close an open carry of a, picked up at s, that none of his events closes, by second `upto` at the latest."""
+            nxt = next((t for t, typ, b in ev if s < t <= upto and b != a and self.team(b) == self.team(a)), None)      # a team mate's next event of the flag
+            bound = nxt if nxt is not None else upto
+            for t, pos in objs or ():
+                if s < t < bound and (q := self.snap(a, t)) is not None and math.dist((q["x"], q["y"]), pos) < RETURN_R:
+                    return dict(s=s, e=t, a=a, how="unseen put-down")
+            if (u := died(a, s, bound)) is not None: return dict(s=s, e=u, a=a, how="unseen death")
+            if nxt is not None: return dict(s=s, e=nxt, a=a, how="unseen hand-on")
+            return dict(s=s, e=upto, a=a, how="in hand at the end")
+
+        for t, typ, a in ev:
             if typ == "flag_picked_up":
-                # a second pickup on a player with no drop between, he alive throughout, is the same carry (he put it down and took it again, or the observer said it twice)
-                if a in op and lastp.get(self.team(a)) == a and all(self.alive(self.snap(a, u)) for u in range(int(op[a]), int(t) + 1, 10)): continue      # (nobody of his team took it in between)
+                if a in op:
+                    if lastp.get(self.team(a)) == a and all(self.alive(self.snap(a, u)) for u in range(int(op[a]), int(t) + 1, 10)): continue      # the same carry
+                    out.append(unseen(a, op[a], t))            # his earlier pickup, never closed: a team mate took it up between, or he died
                 op[a] = t; lastp[self.team(a)] = a
-            elif typ in ("flag_dropped", "flagstand_captured") and a in op:
+            elif a in op:
                 out.append(dict(s=op.pop(a), e=t, a=a, how=typ))
+            else:
+                holes.append(dict(t=t, a=a, kind="missed pickup: a " + ("capture" if typ == "flagstand_captured" else "put-down") + " with no open pickup of his"))
+        for a, s in op.items(): out.append(unseen(a, s, end))
+        self.flag_holes = holes
         return out
 
     def carrier_at(self, t): return [c["a"] for c in self.carries if c["s"] <= t <= c["e"]]
