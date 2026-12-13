@@ -8,14 +8,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **Restart the app** (Python 3.14 is now the PC's default; sessions pick it up only after a restart). Not yet:
-   the round 8 trial (run 49060653224) failed; wait until its fix is in hand (no local run then).
-2. **May round 8 go onto main while one of his marked rows on who defends a split is still read wrong?**
-   (`docs/fable/fa50-read-1.md` section 4; R-494.) His 13 Dec answers settle four of the five (key on main 5bbfffc2;
-   Men v RACK 3:42 accepts the 8 Monk dropped, his "may be acceptable"). Still wrong: HC v cope 1:58 (the plays keep
-   one defender list for 1:58 to 3:32, so the AoB Derv / Stand Mes swap at about 2:20 to 2:28 is lost; round 8's label
-   already has it right). (a) land now, the row named as owed, the defence first on splits; (b) wait until it passes.
-   Recommended a.
+1. **Answered 13 Dec:** "Round 8 can go." (lands with HC v cope 1:58 owed; filed as R-1147 by the clean-up),
+   "Document clean up can start." (applying now, R-1146), "Standing authority confirmed until round 8 is on main."
+   The app was restarted (Python 3.14 in every new session). Round 8 lands after H2, one Fable read, step I's join
+   and trial.
+2. HC v cope 1:58 stays owed: the plays keep one defender list for 1:58 to 3:32, so the AoB Derv / Stand Mes swap at
+   about 2:20 to 2:28 is lost (round 8's label has it right); the defence is the first work on splits next round.
 3. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
    the build, one Opus lead (batch 1: reruns of five held results, the mends, H49-H61's pages, first tests); the queue
    first, then a second commentary and/or a new blind set.
