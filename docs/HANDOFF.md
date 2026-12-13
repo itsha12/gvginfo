@@ -45,27 +45,35 @@ the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md`
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
 ## State (2026-12-13; rulings to R-1150, SO THE NEXT RULING IS R-1151)
-- **Round 7 is on main** (427da29f). Main's and round 8's development runs: 321 Classic rows pass, 1 fails (HC v cope
-  1:58, f1-3d0f-13), which he let round 8 land with (R-1147).
-- **Round 8** is on the branch `round-8` (94209039), with `r9-jobs-mend`, `r9-jobs-mend-h2`, `r9-npc`, `r9-gate`,
-  `r9-hyp-mend` and `r9-decisions` beside it. Fable Analysis 52's read 1 (`docs/fable/fa52-read-1.md`): H's 46 moved
-  plays hold; H2 joins with one named second change; all five branches merge into `round-8` with no conflict; no game
-  is taken in at round 8; step K cut to two readings; round 9's opening list.
-- **The documents clean-up is applied** (R-1146, 13 Dec): CLAUDE.md cut (data reference in `docs/DATA.md`, the
-  ENGINE_NOTES index at the top of that file), ruling marks, the November changelog in `docs/archive/`, DIRECTION's
-  results in the live `docs/fable/RESULTS.md`, WRONG-TURNS as patterns, OPUS.md rewritten, 58 uncited notes archived.
-  Left for after round 8 lands: ENGINE_NOTES 11 to 13 (and 8, 9, 24, 46 to 52) split into now and log, and DEFINITIONS
-  line by line (hand-in `docs-apply.md` in the notes folder).
-- **Hypotheses:** one Opus lead, beside the build (R-1144, R-1145); its checklist is at the head of
-  `docs/fable/TEST-QUEUE.md`, filed results in RESULTS.
+- **Round 8 is on main** (123c0c94: `round-8` a6add43f in one piece, R-898, on his word, R-1147; the page 160d518d).
+  Trial 49121425377 (trial-output 75f8eb61): 0 of 1,010 matches stopped; the key gate passes with one owed row.
+  On main's key: 321 Classic pass, 1 fail, f1-3d0f-13 (HC v cope 1:58), owed (`data/model/owed_rows.json`).
+  Development check on main: run 49125228242. Readability test passed with two gaps (Next, item 1 g).
+- **The documents clean-up** (R-1146): its last two items (ENGINE_NOTES 11 to 13 now/log; DEFINITIONS' trim) follow.
+- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1-5 in RESULTS; batch 6 filed (hypotheses-17), read owed.
 - **Replays:** the 111 November and December matches are fetched, not trained (R-901). **Fit:** record batch 18; no
   Train batch until the price fit (R-1055) or his word at the checkpoint.
 
-## Next
-1. Step I: the join of round 8's branches with H2's second change, the readability test, one trial; round 8 lands.
-2. Round 9 opens with fa52-read-1's list; the defence on splits first (R-1147).
-3. After round 8 lands: the ENGINE_NOTES splits and the DEFINITIONS trim of the clean-up, Fable checking 11 to 13 and
-   the counting and splits sections.
+## Next: round 9 (its list goes to him once, with the coverage grid's four questions, R-913)
+1. From `docs/fable/fa52-read-1.md` section 4, "Round 9 starts with":
+   a. The defence on splits first (R-494, R-1147): step K's print (HC v cope: names from the stored label, a play cut
+      where the defenders change though the count does not), one Fable read, one build; done when f1-3d0f-13 passes,
+      the owed list is empty and the key reads 322 and 0.
+   b. The flag made ready, one design: option 3, the nine plays' clock, the short answers, the runner waiting for a
+      hand-on (R-1148), the 800, the play of no length.
+   c. The kinds the decision record lacks, put to him once before any is built (fa47 section 4).
+   d. The execution step, from M's third print.  e. Taking the fetched games in (the price's question).
+   f. From fa51 section 2: H29's stored words mended (`tested.py`); the wait after our cap carries TA's sizes (a stored
+      fact, R-496, R-1046); the push on a flagger checked for a pushed player holding no flag. From fa53 section 2:
+      TB's size on the answer to a split (a stored fact); a count of the split's arrival second, not a build.
+   g. The readability test's two gaps (`modelpage.py`, Report lane): the stand-in's seven weights named but not
+      printed; the Classic line not naming its failing row.
+2. Reading-lane checks (R-452, faults he did not rule on): fa53 (the push on a flagger names a player not carrying,
+   seven cases; `flagstate` reads a flag in hand at the stand with no carrier: Apes v Book 12:53, Men v Team 5:07) and
+   fa54 (`facts.h1_spot` counts a Monk or Prot with Word of Censure as a damage dealer; a flag run names a runner who
+   picked up later: the carrier not read at the play's opening second; `flagstate` names a carrier with no carry,
+   GW크 v DUM 2:11; a flag put down at the stand with its carrier 6,600 away, hdm v Dz 3:54).
+3. `round-8` and its five branches stay until he has marked round 9's first report.
 
 ## Cautions
 - Reminder (his word, 12 Dec): Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train
@@ -73,5 +81,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - Local runs on Python 3.14 only (`py -3.14`, PYTHONUTF8=1): the PC's default 3.12 has no scipy and every game fails,
   which looks like the pool hang (12 Dec: three runs lost to it). The pool-hang launcher must be run under 3.14.
 - Tolkano's clock is ours, to within a second (60022b64 corrected the 11 s shift).
+- Main's `data/model/plays_digest.json` is still the 3.14 switch's (561fbd35); a Train batch taking games in holds the
+  plays to it (`digest.py --batch`): land round 8's trial digest (trial-output 75f8eb61) before that batch.
 - Review key: f1-5317-13 set aside (R-527). Relay Fable's reads to him whole. Never print or decode a sealed field.
   No engine change on main piecemeal (R-898); a chat changes only its lane's files (R-900). Fetch before every push.

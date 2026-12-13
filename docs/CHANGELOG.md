@@ -5,6 +5,14 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-13 (round 8 merged into main: round-8 a6add43f, main 123c0c94; trial 49121425377; R-1147)
+- round-8 = 94209039 + r9-jobs-mend-h2 (H's push mends, the strict flag test), r9-npc, r9-gate (the owed list), r9-hyp-mend,
+  r9-decisions (step I); main's six documents-only commits since 68e7e391 merged in with no conflict.
+- Trial 49121425377 (new readings, trial-output 75f8eb61): 0 of 1,010 matches stopped, 59,472 plays; the key gate passes.
+- On main's key: 321 Classic pass, 1 fail, f1-3d0f-13 (HC v cope 1:58), owed (R-1147); development check run 49125228242.
+- `knowledge/model.md` made again from the trial's files (160d518d); the readability test passed with two gaps, on round 9's list.
+- HANDOFF State and Next: round 9's list from fa52 s4, fa51 s2 items 1-3, fa53 s2 items 4-5 and the Reading checks.
+
 ## 2026-12-13 (Opus, the documents clean-up applied, R-1146)
 - R-1146 (the clean-up) and R-1147 (round 8 lands with HC v cope 1:58 owed) filed; DEFINITIONS' last section names both.
 - CLAUDE.md cut from 29k to 14k characters, every rule kept with Fable Analysis 48's corrections; `docs/DATA.md` new.
