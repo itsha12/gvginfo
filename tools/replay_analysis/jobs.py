@@ -758,7 +758,8 @@ def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
       healed    he lands a heal or a prot on a team mate who is engaged or hitting then, or was in the last FIGHT_HOLD_S (BcS v hook 6:30, his card 6);
       with      he is within casting range of a team mate who is engaged or hitting at that reading, and of none of the attackers' other players: the
                 defenders' group, a monk standing with them, ready (his card 9, Men v RACK 3:42: the 8 Monk at Men's front door beside the Mes/A, no heal needed);
-      a stay    a run of such readings of JOIN_S, gaps of FIGHT_HOLD_S bridged, or at once if he or a split player dies in it, or the game ends in it
+      a stay    a run of such readings, gaps of FIGHT_HOLD_S bridged, from its first `engaged` or `hit` reading (`healed` and `with` carry a stay on and start none:
+                his cards 8 and 10), if JOIN_S long from there, or at once if he or a split player dies in it, or the game ends in it
                 (`Moments.visits`, today's rule: a split walking past a player is not defended by him, HC v cope 2:28, his card 5);
       counted   from his stay, and before it, reading back with no gap, from the readings in which he had set out for the split (no other player of the
                 attackers within casting range of him, and he is making for it: TURN_CLOSE nearer over 4 s to where it stood, as a turn is read, R-508) or
@@ -800,7 +801,25 @@ def defence(M, foe, Ss, times, ids=None, others=None, to_end=False):
         return any(z != b and eng0[z][i] and d(M.P[b][u], M.P[z][u]) < CAST_R for z in D)
     why = {b: ["engaged" if rng[b][i] else "hit" if hit[b][i] else "healed" if aid(b, i) else "with" if group(b, i) else None for i in range(n)] for b in D}
     eng = {b: [k is not None for k in why[b]] for b in D}
-    stay = {b: M.visits(times, eng[b], eng[b], list(st.death_times.get(b, [])) + split_deaths, to_end=to_end) for b in D}
+    # a stay begins with a reading in which he is himself on the split (`engaged` or `hit`): standing with a defender, or healing one, carries a stay on and
+    # starts none (round 8, Fable Analysis 43's read 1, section 3; his cards 8 and 10: "exactly those within casting range"). Otherwise as `Moments.visits`:
+    # readings FIGHT_HOLD_S apart are one run; it is a stay if JOIN_S long from that first reading, or he or a split player dies in it, or the game ends in it
+    core = {b: [k in ("engaged", "hit") for k in why[b]] for b in D}
+    def stays(b):
+        fl, deaths, keep, i, gap = eng[b], list(st.death_times.get(b, [])) + split_deaths, [False] * n, 0, max(1, FIGHT_HOLD_S // S_)
+        while i < n:
+            if not fl[i]: i += 1; continue
+            j = i
+            while True:
+                nxt = next((q for q in range(j + 1, min(j + gap + 1, n - 1) + 1) if fl[q]), None)
+                if nxt is None: break
+                j = nxt
+            a_ = next((q for q in range(i, j + 1) if core[b][q]), None)
+            if a_ is not None and ((j - a_ + 1) * S_ >= JOIN_S or any(times[i] - 2 <= td <= times[j] + 4 for td in deaths) or (to_end and j == n - 1)):
+                for q in range(a_, j + 1): keep[q] = True
+            i = j + 1
+        return keep
+    stay = {b: stays(b) for b in D}
     # R-512, as it was read: on his own ground, the split on his side of the hall, his walk to his own Lord no longer than the nearest split player's, and no
     # group of the attackers' other players nearer to him than the split is
     def blocks(b, i):
