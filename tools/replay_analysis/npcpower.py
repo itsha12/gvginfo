@@ -296,10 +296,11 @@ def show(path=None):
     for c, e in B["classes"].items():
         print(f"{c:28} {e['players']:7}  " + "  ".join(f"{(str(e[k]['dps']) + ('*' if e[k].get('pooled') else '')):>12}" for k in KINDS))
     print(f"{'all classes pooled':28} {'':7}  " + "  ".join(f"{str(B['pooled'][k]):>12}" for k in KINDS))
-    print(f"\nWhile killing one (npcpower.deaths reads these): damage a second added by one player of a class to the group that kills it.")
-    for c, e in B["kills"]["classes"].items():
-        print(f"{c:28} {'':7}  " + "  ".join(f"{(str(e[k]['dps']) + ('*' if e[k].get('pooled') else '')):>12}" for k in KINDS))
-    print(f"{'all classes pooled':28} {'':7}  " + "  ".join(f"{str(B['kills']['pooled'][k]):>12}" for k in KINDS))
+    if "kills" in B:                                   # the old benchmark (PATH) has no kill rates
+        print(f"\nWhile killing one (npcpower.deaths reads these): damage a second added by one player of a class to the group that kills it.")
+        for c, e in B["kills"]["classes"].items():
+            print(f"{c:28} {'':7}  " + "  ".join(f"{(str(e[k]['dps']) + ('*' if e[k].get('pooled') else '')):>12}" for k in KINDS))
+        print(f"{'all classes pooled':28} {'':7}  " + "  ".join(f"{str(B['kills']['pooled'][k]):>12}" for k in KINDS))
     print(f"{'damage to kill one (middle)':28} {'':7}  " + "  ".join(f"{(str(B['to_kill'][k]['damage']) + ' (' + str(B['to_kill'][k]['n']) + ')') if k in B['to_kill'] else '':>12}" for k in KINDS))
 
 
