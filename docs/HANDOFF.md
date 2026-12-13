@@ -8,37 +8,24 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13 Dec: hand-over, spares, the results list first ("building it should be priority"; on the site, main
-3e310b0f); "Yes, go ahead" (Fable Analysis 57's round 9 list); standing authority for round 9 until 8 p.m. Eastern
-13 Dec (01:00 UTC 14 Dec): "archiving when necessary, handoff when necessary; start spares when necessary, proceed".
-Wave 1 (R9-1 to R9-5) started under it. Earlier answers: R-1144 to R-1150 (search RULINGS).
-1. **A second commentary, a blind set, or both?** (fa55 s5; R-1145.) The tests the record can settle are run; his 1.5
-   turn cannot be (teams in the shape already stay, 201 of 274). a) commentate push v chic, 28:01
-   (https://tolkano.com/match/1790172825541883; the shape at 14:32, 19:20, 20:38; both at eight, no split;
-   recommended); b) RACK v MBP 28:14; c) the blind set of eight (fa54 s3); d) a commentary and the blind set; e) neither yet.
-2. **A swap among a split's defenders, numbers unchanged: tell it?** (fa57 Q1.) HC v cope, Stand Mes leaves for cope's
-   front door, AoB Derv comes home, three v three (https://tolkano.com/match/1793739866203515 about 2:13-2:21 Tolkano,
-   our 2:24-2:32). a) tell a leave and a join, each a decision (recommended; R9-1 builds it); b) right names, no swap.
-3. **The choices inside a Lord push** (fa57 Q2; HC v Men 22:11, 24:19, 25:24, 26:32,
-   https://gvg.report/report/029c0e7c-f732-5f44-ab2d-b41a6cd0b2d7#map): a) round 10, after the flag design
-   (recommended; R-1030's proposal written for round 10); b) a Fable proposal now, beside round 9.
-4. **No games trained at round 9's checkpoint?** (fa57 Q3; R-1055: the price is fitted once, after our split, the flag
-   decisions and the Lord push are read.) a) confirm: one trial, no Train batch (recommended); b) train the 111 anyway.
-5. **A runner waiting at his own base for his flag, one enemy on him: a push on a flagger?** (fa57 Q4; HC v Men 20:00
-   to 20:37, same link; HC's Mes/A home, Men's Ranger on him 20:06-20:16, flag taken at his spawn 20:37; R-577 v
-   R-1148.) a) yes, he is home for the flag (recommended, as built); b) no, a flagger only once he has it.
-6. **The coverage grid's four questions** (fa57 s3, R-913): (1) your HC v Men calls the record missed fall under rows
-   the grid has: a) no new row (recommended), b) a new row for the Lord push choices. (2) Four stretches with a team
-   in parts and no split read, your eye: Team v BcS 11:55-14:11 (https://tolkano.com/match/1792261725927552 at 11:56),
-   NwAy in Men v NwAy 9:41-11:40 (https://tolkano.com/match/1788820552239359 at 9:42), SKT v NwAy 12:32-14:06
+Answered 13 Dec (filed R-1151 to R-1157): the stay (R-1149 refined); the advice list folded into the results list
+and its page dropped; the Lord push choices in round 10; no Train batch at round 9's checkpoint, one trial; a runner
+waiting at home for his flag with one enemy on him is a push on a flagger ("We can go with b) if a) breaks things");
+the results list's sort "sure you can apply all". Standing authority for round 9 until 8 p.m. Eastern 13 Dec.
+Second commentary or blind set: "Nothing yet, I'm talking to fable and it may change direction."
+1. **A swap among a split's defenders, numbers unchanged: is it a wording question?** HC v cope, HC's Stand Mes leaves
+   for cope's front door and the AoB Derv comes home, three v three (https://tolkano.com/match/1793739866203515 about
+   2:13-2:21 Tolkano). Not only wording: a) the record holds a leave and a join, each a decision that can later be
+   asked "why" and priced (recommended); b) the right names, the swap in no record (nothing to ask about it later).
+2. **The coverage grid's four questions** (fa57 s3, R-913): (1) your HC v Men calls the record missed fall under rows
+   the grid has (a push on their runner, a res in the field, a collapse, the Lord push choices): a) no new row
+   (recommended), b) a new row for the Lord push choices. (2) Four stretches with a team in parts and no split read,
+   your eye (a missed split, a main team with a rear part, a team held home, or nothing): Team v BcS 11:55-14:11
+   (https://tolkano.com/match/1792261725927552 at 11:56), NwAy in Men v NwAy 9:41-11:40
+   (https://tolkano.com/match/1788820552239359 at 9:42), SKT v NwAy 12:32-14:06
    (https://tolkano.com/match/1789675588805767 at 12:38), Men v hold 13:52-14:51
-   (https://tolkano.com/match/1793564937212998 at 13:52): a missed split, a main team with a rear part, a team held
-   home, or nothing? (3) HC v cope 1:58-3:32: what did a player do well or badly that the engine does not hold?
-   (4) the "waits" rows: "as recommended" (fa57 s3 table) or the rows to move.
-7. **The tested-results list's sort** (Fable Analysis 56): 63 of 75 rows stand; move H59 to not tested (not testable
-   this way), T12 to didn't hold; split H21, H43b, H47 (the out-of-reach habit runs the other way: wrong), add H45's
-   other parts (didn't hold), drop three doubles; H7's claim is written backwards; six origins say Fable Analysis 13
-   for 12; one line on each group that a held result is not advice yet. Apply all? (recommended).
+   (https://tolkano.com/match/1793564937212998 at 13:52). (3) HC v cope 1:58-3:32: what did a player do well or badly
+   that the engine does not hold? (4) the "waits" rows: "as recommended" (fa57 s3 table) or the rows to move.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
