@@ -6,6 +6,7 @@ Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-13 (Opus, rulings R-1164 to R-1173)
+- R-1174 (Men v NwAy's split starts at about 10:43, closes R-1172) and R-1175 (R-546's clock from a returned first flag); review key g2-572c: his "number 3 ele (water ele)", the "three Eles" print note dropped; next ruling R-1176.
 - Filed his words: why a stay is called off and its start (R-1164, R-1165, into DEFINITIONS' stay line); "add" = the stay, no Train batch; round 9 waits; the win model after the readings (R-1166 to R-1168); round 10's five answers (R-1169 to R-1173).
 - PLAN 12: new row "Giving ground: the main team falls back by choice"; the six waiting rows placed (R-1171). Review key g2-572c: his Men v hold account, three open checks. HANDOFF: next ruling R-1174.
 
