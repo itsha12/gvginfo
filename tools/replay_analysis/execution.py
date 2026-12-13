@@ -575,10 +575,7 @@ def attempts(E):
                 if (sd_c.get("name") or "").replace(" (PvP)", "") not in worth("defensive"): continue
                 if c[4] in ("finished", "interrupted"): went[F.sname(c[1])] += 1
                 took, u = (c[3] - c[2] if c[3] is not None else None), c[2] + REACT_S
-                ready = [f"{F.name(f)} {F.sname(sid)}" for f in theirs for sid, sd in _role_skills(F, f, is_intr)
-                         if can_stop(sd, sd_c) and took is not None and took + 1e-6 >= REACT_S + intr_time(sd)
-                         and _far(F.dist(f, c[0], u)) <= intr_range(F, f, sd, u) and _ready(F, f, sid, sd, u) and not F.in_aftercast(f, u)
-                         and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]      # out of energy by gvg.report's model: no chance (the match report: "sufficient energy")
+                ready = [f"{F.name(f)} {F.sname(sid)}" for f, sid in intr_ready(E, c, theirs, En)]      # the chance test, one reading (`intr_ready`); out of energy by gvg.report's model: no chance (the match report: "sufficient energy")
                 tried = [r for r in E.ia if r[2] == c[0] and r[1] in theirs and c[2] - 0.5 <= r[0] <= (c[3] or c[2] + 1)]
                 at = round(c[2] - first, 1)          # when the spike skill's cast started, from the first big hit (X3 compares taken and missed over the same seconds)
                 if c[4] == "interrupted":
@@ -615,10 +612,7 @@ def attempts(E):
                 sd_c = F.sdata(c[1])
                 if (sd_c.get("name") or "").replace(" (PvP)", "") not in worth("offensive") or outcome(c, died_at) != "finished" or c[2] - first > CHANCE_S: continue
                 took, u = (c[3] - c[2] if c[3] is not None else None), c[2] + REACT_S
-                ready = [f"{F.name(a)} {F.sname(sid)}" for a in mine for sid, sd in _role_skills(F, a, is_intr)
-                         if can_stop(sd, sd_c) and took is not None and took + 1e-6 >= REACT_S + intr_time(sd)
-                         and _far(F.dist(a, c[0], u)) <= intr_range(F, a, sd, u) and _ready(F, a, sid, sd, u) and not F.in_aftercast(a, u)
-                         and not (En.ok and (En.at(a, u) or {}).get("out") == "yes")]
+                ready = [f"{F.name(a)} {F.sname(sid)}" for a, sid in intr_ready(E, c, mine, En)]
                 tried = [r for r in E.ia if r[2] == c[0] and r[1] in mine and c[2] - 0.5 <= r[0] <= (c[3] or c[2] + 1)]
                 row = {"kind": "let through", "side": "attack", "skill": F.sname(c[1]), "monk": m.roles[c[0]], "caster": c[0], "at": round(c[2] - first, 1), "prot": bool(is_prot(sd_c)), "chance": True}
                 if tried: missed.append(dict(row, by=[F.name(r[1]) + " " + F.sname(r[5]) for r in tried][:3], tried=[r[4] for r in tried]))      # thrown and missed: a chance not taken all the same
@@ -4799,6 +4793,92 @@ def setup_table(rows):
     return dict(T)
 
 
+def intr_ready(E, c, side, En):
+    """The interrupt chance of stage 1, asked of one cast (a row of `Forensics.casts`) and one team (R-716, R-727, R-742, R-750): the players of `side` with an
+    interrupt that can stop that kind of skill, where the cast took at least the time to react and the interrupt's own time to land, the interrupter in reach
+    of the caster once he had seen it, the skill off recharge, his hands free, his own aftercast over and he not out of energy by gvg.report's model.
+    [(player, skill id)], in the order of the team and of each bar. One reading for the kill attempts (`attempts`) and for a play's figures (`figures`)."""
+    F = E.F
+    sd_c = F.sdata(c[1])
+    took, u = (c[3] - c[2] if c[3] is not None else None), c[2] + REACT_S
+    if took is None: return []
+    is_intr = lambda sd: intr_kind(sd) is not None
+    return [(f, sid) for f in side for sid, sd in _role_skills(F, f, is_intr)
+            if can_stop(sd, sd_c) and took + 1e-6 >= REACT_S + intr_time(sd)
+            and _far(F.dist(f, c[0], u)) <= intr_range(F, f, sd, u) and _ready(F, f, sid, sd, u) and not F.in_aftercast(f, u)
+            and not (En.ok and (En.at(f, u) or {}).get("out") == "yes")]
+
+
+def intr_casts(E):
+    """Every cast by a player of a skill worth interrupting (R-727: either side of the list), with the other team's chance at it (the chance test of stage 1
+    asked of every such cast, not of a spike's skills alone; the specification's 3.5): [(began, caster, the players with an interrupt ready (a cast that
+    finished), those who threw one at it (gvg.report's attempts, R-639), who stopped it or None)]."""
+    if getattr(E, "_intrc", None) is not None: return E._intrc
+    F, m = E.F, E.m
+    F.casts()
+    En, pl = m.energy(), set(m.PL)
+    listed = worth("defensive") | worth("offensive")
+    side = {1: F.players(1), 2: F.players(2)}
+    out = []
+    for c in F._casts:
+        if c[0] not in pl or c[1] is None or tname(F, c[1]) not in listed or c[4] not in ("finished", "interrupted"): continue
+        theirs = side[3 - m.team(c[0])]
+        tried = sorted({r[1] for r in E.ia if r[2] == c[0] and r[1] in theirs and c[2] - 0.5 <= r[0] <= (c[3] or c[2] + 1)})
+        by = None
+        if c[4] == "interrupted":
+            w = F._stop.get((c[0], c[2]))
+            by = w[0] if w is not None and w[0] in theirs else None
+        ready = sorted({f for f, _sid in intr_ready(E, c, theirs, En)}) if c[4] == "finished" else []
+        out.append((c[2], c[0], ready, tried, by))
+    E._intrc = out
+    return out
+
+
+def immune_casts(E):
+    """Every spell a player began at an enemy player, against spell immunity on that player (the specification's 3.5; the groundwork's B4: his "casted into
+    SB" is read as an effect whose text bars hostile spells, of any name, since Spell Breaker is on no bar and the immunity played is Aegis; such an effect
+    is read no longer than AEGIS_MAX_S, as `thrown` reads it): [(began, caster, target, begun at a target already under it, it finished, the effect
+    landed on him while the spell was being cast and the cast stopped)]."""
+    if getattr(E, "_immc", None) is not None: return E._immc
+    import re
+    F, m = E.F, E.m
+    F.casts()
+    pl, fx = set(m.PL), _fx(E)
+    immune = re.compile(r"cannot be the target of (enemy|hostile) spells", re.I)
+    up = {a: [(q[0], min(q[1], q[0] + AEGIS_MAX_S)) for q in L if q[4] != "h" and immune.search(F.sdata(q[6]).get("desc") or "")] for a, L in fx.items()}
+    out = []
+    for c in F._casts:
+        if c[0] not in pl or c[5] not in pl or c[1] is None or m.team(c[5]) == m.team(c[0]) or "Spell" not in (F.sdata(c[1]).get("type") or ""): continue
+        end = c[3] if c[3] is not None else c[2] + 1
+        into = any(s_ <= c[2] <= e_ for s_, e_ in up.get(c[5], ()))
+        out.append((c[2], c[0], c[5], into, c[4] == "finished", (not into) and c[4] == "cancelled" and any(c[2] < s_ <= end + .1 for s_, e_ in up.get(c[5], ()))))
+    E._immc = out
+    return out
+
+
+def figures(E, A, B, t0, t1):
+    """Step 2 (the grid's row "A play's figures: setups, Spell Breaker, interrupts", tier 3): what the players A did over t0 to t1, as figures and no verdict
+    (R-911). `setups`: for each skill of SETUPS they landed, on players {n, up (with its setup), untold (the record does not tell it), came (its effect
+    followed, where it can be read)} and on NPCs {npc_n, npc_up, npc_untold} (from the condition rows: a figure only), with `wanted` and `met` over the skills on
+    players whose setup the record tells. `immune`: their spells begun at an enemy player (spells), those begun at one already under spell immunity (into,
+    and into_finished of them), and those that stopped as it landed on him (cancelled: the defence's good play). `interrupts`: the casts by the players B
+    of a skill worth interrupting (casts), those A had a chance at (chances: an interrupt ready as it finished, one thrown at it, or it was stopped), those
+    A threw at (tried) and those A stopped (landed). Read by nothing (R-496)."""
+    A, B = set(A), set(B)
+    S = {}
+    for r in setup_casts(E):
+        if r["by"] not in A or not (t0 <= r["t"] <= t1): continue
+        x = S.setdefault(r["skill"], {"n": 0, "up": 0, "untold": 0, "came": 0, "npc_n": 0, "npc_up": 0, "npc_untold": 0})
+        if r["npc"]: x["npc_n"] += 1; x["npc_up"] += bool(r["up"]); x["npc_untold"] += r["up"] is None
+        else: x["n"] += 1; x["up"] += bool(r["up"]); x["untold"] += r["up"] is None; x["came"] += bool(r["came"])
+    im = [x for x in immune_casts(E) if x[1] in A and t0 <= x[0] <= t1]
+    ic = [x for x in intr_casts(E) if x[1] in B and t0 <= x[0] <= t1]
+    return {"setups": S, "wanted": sum(x["n"] - x["untold"] for x in S.values()), "met": sum(x["up"] for x in S.values()),
+            "immune": {"spells": len(im), "into": sum(1 for x in im if x[3]), "into_finished": sum(1 for x in im if x[3] and x[4]), "cancelled": sum(1 for x in im if x[5])},
+            "interrupts": {"casts": len(ic), "chances": sum(1 for x in ic if x[4] in A or A & set(x[3]) or A & set(x[2])),
+                           "tried": sum(1 for x in ic if A & set(x[3])), "landed": sum(1 for x in ic if x[4] in A)}}
+
+
 def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, TRG=None, BAL=None, POS=None, THR=None, SAV=None, PSH=None, ESC=None, TGT=None, SNR=None):
     """{play id: its execution record} for the plays of one match (kept beside the plays; no play reads it). With the match's deaths (`deaths`), each record
     carries `deaths`: for the play's own players and for the enemy players it met, which deaths fell inside the play (their places in the deaths record), so
@@ -4852,6 +4932,8 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
             r["snares"] = {"own": [i for i, x in enumerate(SNR) if x["id"] in Xs and t0 <= x["t"] <= t1], "their": [i for i, x in enumerate(SNR) if x["id"] in Ys and t0 <= x["t"] <= t1]}
         if TGT is not None:                                # round 2 (3.4): the play's own row of `split_targets`, as its place in `split_targets` (None where it has none)
             r["targets"] = next((i for i, x in enumerate(TGT) if x["play"] == p["id"]), None)
+        X, Y, t0, t1 = E.players(p)                        # round 8, job A, step 2: the play's figures for each side (tier 3, R-911): setups met of wanted, spells into spell immunity, interrupts landed of tried; read by nothing
+        r["figures"] = {"own": figures(E, X, Y, t0, t1), "their": figures(E, Y, X, t0, t1)}
         out[p["id"]] = r
     return out
 
