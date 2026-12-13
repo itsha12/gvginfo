@@ -14,6 +14,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    and trial.
 2. HC v cope 1:58 stays owed: the plays keep one defender list for 1:58 to 3:32, so the AoB Derv / Stand Mes swap at
    about 2:20 to 2:28 is lost (round 8's label has it right); the defence is the first work on splits next round.
+3. **The hypotheses, two questions (`docs/fable/fa51-read-1.md` section 5).** (Q1) When a team is "1.5 flags up",
+   what is on the field? a) the stand ours and a second flag of ours already at the stand (in hand or lying), theirs at
+   home or leaving; staying = the runner stays at the fight with the spare flag (recommended); b) our next flag about
+   halfway, theirs not out; c) two caps of ours since their last; d) his words. (Q2) The tested results as a page on
+   the site's Model tab, showing `docs/fable/RESULTS.md`? a) yes (recommended), b) the file is enough for now.
+   Batch 4 (Opus lead) started on fa51's order; item 1 starts with the count and takes his Q1 answer when given.
 3. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
    the build, one Opus lead (batch 1: reruns of five held results, the mends, H49-H61's pages, first tests); the queue
    first, then a second commentary and/or a new blind set.
