@@ -494,9 +494,18 @@ UP_NEAR_S = 1.0                # a cancel within 1 s of his standing up is "stop
 DREW = (-0.3, 1.0)             # a fake drew an interrupt: one of theirs thrown at him from 0.3 s before its start to 1 s after its end (c20.intr_at)
 WAIT_READY_S = 5               # "did not wait": a living Aegis carrier had it within 5 s of ready (c20.py)
 EIGHT_AFTER = (30, 60)         # the team back to eight alive at 30 and 60 s after a fast-spike kill (c24_h43b.py)
-H46 = {"id": "H46", "verdict": "holds", "words": "a res cast with an Aegis on the player resing is interrupted less; a fake that draws their interrupt lets the real cast through",
-       "source": "docs/opus/hypotheses-7.md H46"}
-H42 = {"id": "H42", "verdict": "holds", "words": "the res as execution: their ready interrupts in reach stop the res", "source": "docs/opus/hypotheses-6.md H42"}
+H46 = {"id": "H46", "verdict": "holds for the Aegis; for the fake his prediction is not shown",
+       "words": "a real res cast with an Aegis on the player resing at the cast's start is interrupted about 26 points less, cancelled casts out (holds); "
+       "a real cast after fakes is interrupted about 8 points more often and their ready interrupts in reach do not drop (his prediction, that the fake "
+       "lets the real cast through, not shown); where a fake took the interrupter's last interrupt that can stop a res, the next cast was interrupted 32% "
+       "against 74% (too few: 62 and 38)",
+       "source": "docs/opus/hypotheses-7.md H46 (verdicts table P1 and P2; sections 2, 3 and 9.1 to 9.3); docs/fable/DIRECTION.md"}
+H42 = {"id": "H42", "verdict": "no difference per cast on the Aegis monk, leans per death; holds on a backline monk against another player",
+       "words": "a res on the Aegis monk against the other backline monk: no difference per cast (41.1% against 43.0% finished; held -1.6, -4.6 to +2.3), "
+       "leans per death (47% against 52% resed with a res ready); a res on either backline monk finishes 4 to 6 points less often than on another "
+       "player (holds); an Aegis already on the player resing +26.8 points finished (holds where it applies, about one res cast in ten); their ready "
+       "interrupts in reach are a count beside it (finished 55, 39, 26% at 0, 1, 2 ready on the Aegis monk), not a verdict",
+       "source": "docs/opus/hypotheses-6.md H42 (its verdict, the claims table and 'The three together')"}
 
 
 def res_casts(M, EX, deaths, attempts=None):
@@ -747,9 +756,12 @@ def stand_losses(M):
 
 
 # ---- head 7: the ratio (common.can_kill, R-457 with R-462; hypotheses-6.md H41, c18_ex.py, c18m.py)
-H41 = {"id": "H41", "verdict": "holds at the main fight, leans at a split, holds with their monks drawn to our split",
-       "words": "the damage dealers on one side against the backline monks on the other decide which group gets the kill; a team whose main fight has the "
-       "better ratio, because the other team's monks are drawn to its split, kills", "source": "docs/opus/hypotheses-6.md H41"}
+H41 = {"id": "H41", "verdict": "holds at the main fight, at our split, defending a split, and with their monks drawn to our split",
+       "words": "the damage dealers on one side against the backline monks on the other decide which group gets the kill: at our split the ratio met "
+       "kills +0.22 a minute (held; was a lean), defending a split +0.39; a team whose main fight has the better ratio, because the other team's monks "
+       "are drawn to its split, kills (C18's holds stands: T2's -0.10 was withdrawn by T2b, -0.006 with our main fight's size held)",
+       "source": "docs/opus/hypotheses-6.md H41; T2 (docs/fable/DIRECTION.md 'T1, T2 and C40 read', notes fa25-read-t1-t2-c40.md and t2-ratio-kills.md); "
+       "T2b (docs/fable/DIRECTION.md 'T2b, T6, T10, C42 read')"}
 JOBS = ("ours", "both meet", "neither meets", "theirs")
 
 
