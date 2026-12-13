@@ -406,8 +406,8 @@ def push_in(M, recs, C=None):
 
 AGAIN_S, STAYS_S = 15, 45      # runs again at once: our next runner leaves within 15 s of our cap; stays: none within 45 s (c4_h29.py)
 OPENING_S = 120                # caps before 2:00 are the opening's and kept apart (c4_h29.py)
-H29 = {"id": "H29", "verdict": "holds", "words": "after our cap with their flag on its way, run again at once: staying loses about a quarter of a player more "
-       "in the minute and the kills it is meant to buy do not show", "size": {"own deaths in 60 s": -0.27, "kills in 60 s": -0.16, "their boosts in 180 s": -0.20},
+H29 = {"id": "H29", "verdict": "holds", "words": "after our cap with their flag on its way, run again at once: staying buys about a quarter of a kill in the "
+       "minute and costs about half a player", "size": {"own deaths in 60 s": -0.27, "kills in 60 s": -0.16, "their boosts in 180 s": -0.20},
        "unit": "runs again at once less stays, from our cap", "source": "docs/opus/hypotheses-4.md H29"}
 
 
@@ -886,6 +886,7 @@ def add(M, recs, plays, attempts=None, deaths=None):
     """Every reading of the round, in place, on the records the engine already keeps. Returns what goes on the match's record: the spots no
     play tells (`tested_unplaced`: said, never dropped, R-460) and reading 8's rows (`tested_after_cap`)."""
     C = _Ctx(M)
+    M._decision_inputs = {"plays": plays, "deaths": deaths}   # the record of decisions (round 9, R9-3c) takes three kinds from these as they are: no play reads it
     split_answers(M, plays, C)
     if deaths is not None: res_chances(M, deaths, C)
     if attempts is not None: dp_reach(M, attempts, deaths, C)

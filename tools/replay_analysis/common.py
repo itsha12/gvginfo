@@ -175,6 +175,7 @@ RUN_SPEED = 270          # units per second, straight line, moving freely
 CARRY_SPEED = 205        # units per second, straight line, carrying (25% slower plus pathing)
 RES_EVERY = 120          # base res every 2 minutes of match clock
 BOOST_EVERY = 120        # a morale boost every 2 minutes of holding the stand
+STAY_THEIR_FLAG_S = None # the stay (R-1151, R-1162): it may start while their flag is at home or carried this long or less since its pickup (reading b of R9-7's count 5); None: no limit (the start decided at his word, Fable Analysis 60's batch read 1, section 6)
 
 # ---- spikes and support (Denning's anchors)
 SPIKE_BURST = (450, 2.0)        # damage within seconds on a healthy target: a spike, judged on prot timing
@@ -338,6 +339,7 @@ FOOT_ENGAGED_S = 10             # footmen are engaged when they dealt or took da
 PRESSURE_MIN = 3                # falling back under pressure is said of a group of at least this many
 GREATER_STAND_WALK = 3500       # the greater stand area until Denning's drawn areas exist (R-334, R-342): this far from the stand, walked
 JOIN_S = 12                     # a player counts in a fight after this long in it; shorter is support, not a player more (R-350)
+STAY_HOLD_S = JOIN_S             # the stay: one held under this long is a flicker and is not stored (the start decided at his word, Fable Analysis 60's batch read 1, section 6; R-350's 12 s); None: every stay kept (as counted)
 ON_TIME_S = round(1.5 * CAST_R / RUN_SPEED)   # "on time": the answer arrives within the time to run 1 to 1.5 cast ranges unboosted, about 5 to 7 s (R-348)
 LATE_S = 30                     # an answer this far behind is late (R-348); between the two the seconds are stated
 PRESSURE_HP = 85                # low team health: under 85% (R-352; about the lowest fifth of team health in fights of 3+ a side), to adjust if needed

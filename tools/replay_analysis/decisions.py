@@ -32,6 +32,13 @@ The kinds (Fable Analysis 27's four answers, section 5):
   flag in a fight      R-1085: a carrier whose flag is "carried" in a group that holds enemy players, to the cap, the hand-off, the drop, or his leaving.
                        Three branches, each a trade, none a fault: carried in, handed off, dropped; with the carrier's kind and the ratio the carry made.
                        A put-down taken up by a team mate as the same run (`Moments.handed_on`) is handed off, however short the lie (step L mend 3)
+  push on their runner, res in the field, collapse
+                       round 9, R9-3c: taken as they are from the "push flagger" play, H33's res facts on the deaths and the defender's split play
+                       called a collapse (`_joined`); ids after the other kinds', so no earlier id moves
+
+What teams usually got (round 9, R9-3b), `usual`, stored and read by no play (R-496, R-1046): on every "after our cap", TA's sizes in its cell (their
+flag on its way at our cap, by H29's spot `tested.flag_runs`, or not), with TA's choice and whether the cap is outside TA's pool; on every answer to a
+split of two or three past the opening, TB's size for the answer with its verdict. Both quoted from docs/fable/RESULTS.md, never recomputed.
 
 Every decision: id, team, kind, t0, t1, players, link; `kills_ahead` at its start (digest 3: behind or level, 1 to 3 up, 4 or more up); `numbers`
 (who is away: final; a runner counts away once he has left his team, r5-runs' item 4; with the first death and the deaths each way after it) and `before` (the same over the 30 s before); `fights` (the fight
@@ -45,9 +52,43 @@ from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_R
 from energy import pool_band
 
 JOIN = 12            # R-350: a player counts in a fight after 12 s in it; a runner is back once with his main team that long
+TA_LEFT_S = 240      # TA's pool: 240 s or more of the match left at the cap (docs/opus/hypotheses-14.md section 2; the size is marked, never recomputed)
+TB_OPENING_S = 40    # TB's sizes of record are without the splits that arrive before 0:40 (docs/fable/RESULTS.md, batch 4)
+TB_LEFT_S = 90       # TB's pool reads the 90 s after the answer: under 90 s left is outside it (the kit's `left_s` test, hyp-r4 tb4.py)
 BEFORE_S = 30        # the 30 s before the start (brief-r5-12, record 3)
 OLD_GROUPS = "on the old groups (Moments.fights; item 9 rebuilds them)"
 LINK = "https://gvg.report/report/{rid}#map"
+RESULTS = "docs/fable/RESULTS.md"
+TA_SOURCE = RESULTS + ", batches 2 and 3, TA (13 December; Fable Analysis 51's read 1, section 1)"
+TA_CELLS = {      # R9-3b: TA's sizes for running again against staying, in its two cells, as filed (quoted, never recomputed). Staying against running again.
+    "their flag on its way": {
+        "verdict": "run again: holds",
+        "size": {"kills in the minute": 0.24, "own deaths in the minute": 0.48, "their boosts": "a fifth of a boost more"},
+        "held": "fight state held on half; numbers, minute, kills ahead and the lead at the cap held",
+        "count": "1,223 runs or double runs against 374 stays",
+        "quote": "Their flag on its way at our cap (H29's spot; 1,223 runs or double runs against 374 stays). Staying buys about a quarter of a kill "
+                 "in the minute (0.24, fight state held on half) and costs about half a player (0.48), and they get a fifth of a boost more. Run again: "
+                 "holds, more strongly than filed."},
+    "their flag not on its way": {
+        "verdict": "a trade",
+        "size": {"kills in the minute": 0.34, "own deaths in the minute": 0.23, "our caps at two minutes": -0.18,
+                 "flag lead at two minutes, s": -20, "flag lead at four minutes, s": -8},
+        "held": "numbers, minute, kills ahead and the lead at the cap held",
+        "count": "2,037 against 1,679",
+        "quote": "Their flag not on its way (2,037 against 1,679). Staying buys about a third of a kill (0.34) and costs about a quarter of a player "
+                 "(0.23): roughly level in bodies. What it costs is flags: 0.18 of a cap and 20 s of flag lead at two minutes, 8 s at four. So here \"no "
+                 "rush to run again\" is not contradicted on kills and deaths; the price is flag advantage, most of it gone by four minutes."}}
+TB_SOURCE = RESULTS + ", batch 4, who answers a split of two or three, without opening splits (13 December; Fable Analysis 53's read 1, section 1)"
+TB_ANSWERS = {    # R9-3b: pit NPCs lost in 90 s against sending as many or more, as filed (quoted, never recomputed)
+    "nobody": {"size": 0.52, "verdict": "holds", "stands": "numbers held; fight state held (+0.38, on half); inside one match (+0.58)",
+               "quote": "| nobody (152) | +0.52 | numbers held; fight state held (+0.38, on half); inside one match (+0.58) | **holds** |"},
+    "fewer than came, two or more": {"size": 0.25, "verdict": "leans", "stands": "numbers held; fight state held (+0.23, on half); inside one match +0.27, under shuffled labels",
+               "quote": "| fewer than came, two or more (134) | +0.25 | numbers held; fight state held (+0.23, on half); inside one match +0.27, under shuffled labels | **leans** (batch 2 said holds) |"},
+    "the 8 Monk alone": {"size": 0.32, "verdict": "leans", "stands": "numbers held only",
+               "quote": "| the 8 Monk alone (93) | +0.32 | numbers held only | **leans** |"},
+    "one other player alone": {"size": 0.29, "verdict": "leans", "stands": "numbers held only",
+               "quote": "| one other player alone (91) | +0.29 | numbers held only | **leans** |"}}
+USUAL_NOTE = "what teams usually got, as filed: stored beside the decision, read by no play and shown in no line (R-496, R-1046); a reading, not advice"
 NOTE = ("each decision carries its whole window (overlaps named, nothing shared out); `numbers` reads who is away from the stored state (final); "
         "`fights` reads item 11's fight terms on the old groups; the usual kills on those terms need item 11's table and are not stored here")
 
@@ -656,9 +697,60 @@ def record(M, rid, S, job_stretch=None):
                 add("flag in a fight", tm, t0, over, [c], carrier=c, carrier_kind="weapon character" if weapon_character(m, c) else monk_kind(m, c) or "other",
                     branch="carried in", how="match over", flag_fate=None, groups=OLD_GROUPS)
 
-    # ---- the common fields of every decision
+    # ---- R9-3b: what teams usually got, stored beside the decisions the record already finds (quoted from RESULTS.md, never recomputed)
+    import tested
+    I_ = getattr(M, "_decision_inputs", None)
+    if I_ is None or I_.get("plays") is None:
+        raise ValueError("decisions R9-3b: the match's plays are not handed on (tested.add runs before the record of decisions); TB's class is read from them")
+    TBA = {(p["split"]["tm"], p["split"]["left"]): p["tested_call"] for p in I_["plays"]       # the tested reading's answer on each split (tested.split_answers), by the split attempt it reads
+           if p["play"] == "split" and p["side"] == "defender" and isinstance(p.get("split"), dict) and isinstance(p.get("tested_call"), dict)
+           and p["tested_call"].get("reading") == "the answer to a split"}
+    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["t0"]) for s in sp}   # the record's split, to the attempt it was read from
+    TR = tested.flag_runs(M)                                 # H29's spot, the reading TA's two cells were cut on: a run of theirs whose carrier has left his base
+    for d in D:
+        if d["kind"] == "after our cap":
+            ct, tm = d["cap"], d["tm"]
+            on_way = any(q["tm"] == 3 - tm and q["leave"] < ct and (q["end"] is None or q["end"] > ct) for q in TR)
+            w = d["wait_s"]
+            choice = ("double run" if w is not None and w < 0 else "run again (0 to 10 s)" if w is not None and w <= 10
+                      else "10 to 45 s (shown apart)" if w is not None and w < 45 else "stay (no set-off inside 45 s)")
+            outside = (["R-1014 says they could not run at the cap"] if d["could_not"] else []) + ([f"under {TA_LEFT_S} s of the match left"] if over - ct < TA_LEFT_S else [])
+            cell = "their flag on its way" if on_way else "their flag not on its way"
+            d["usual"] = dict({"test": "TA", "cell": cell, "choice": choice, "outside_pool": outside, "against": "staying against running again",
+                               "source": TA_SOURCE, "note": USUAL_NOTE}, **TA_CELLS[cell])
+        elif d["kind"] == "answer to a split":
+            n_split, came = len(d["split_players"]), len(d["players"])
+            arrived = next((x.get("arrived") for x in D if x["kind"] == "split" and x["tm"] == 3 - d["tm"] and x["t0"] == d["split_t0"] and x["players"] == d["split_players"]), None)
+            when = arrived if arrived is not None else d["split_t0"]
+            if n_split not in (2, 3) or when < TB_OPENING_S: continue
+            # the class is the tested reading's, by TB's own rule (hyp-r4 tb4.py): at the join the record's own answer gave another class on 64 of the 144
+            # answers the tested reading also holds (fa58 s2: more than a handful, so the class is taken from the tested reading)
+            v = TBA.get((3 - d["tm"], SPL.get((d["tm"], d["split_t0"], tuple(d["split_players"])))))
+            outside = [f"under {TB_LEFT_S} s of the match left"] if over - d["t0"] < TB_LEFT_S else []
+            if v is None:
+                ans, sent, came = None, None, None
+                outside.append("the tested reading holds no answer on this split (TB's pool is cut from it), so no class")
+            else:
+                sent, came, who_ = v["sent"], v["came"] or 0, v["who"] or []
+                ans = ("nobody" if came == 0 else "the 8 Monk alone" if came == 1 and v.get("monk8") and len(who_) == 1 else "one other player alone" if came == 1
+                       else "fewer than came, two or more" if came < sent else "as many or more")
+                if sent not in (2, 3): outside.append(f"the tested reading reads a split of {sent}")
+            u = {"test": "TB", "split_of": n_split, "came": came, "answer": ans, "arrived": round(when, 1), "tested_sent": sent,
+                 "class_from": "the tested reading's answer on the same split (tested.split_answers), by TB's rule",
+                 "outside_pool": outside, "unit": "pit NPCs lost in 90 s, against sending as many or more", "source": TB_SOURCE, "note": USUAL_NOTE}
+            u.update(TB_ANSWERS[ans] if ans in TB_ANSWERS else {"size": None, "verdict": None, "base": "the answer TB compares the others against" if ans else None})
+            d["usual"] = u
+
+    # ---- R9-3c: the three kinds of play the engine reads and the record did not carry, taken from the play or the stored reading as it is (no new reading,
+    # no new constant). Their ids follow the others', so every id the record held before is the same
     D.sort(key=lambda d: (d["t0"], d["tm"], d["kind"]))
     for i, d in enumerate(D): d["id"] = f"d{i}"
+    N = _joined(M, D)
+    N.sort(key=lambda d: (d["t0"], d["tm"], d["kind"]))
+    for i, d in enumerate(N): d["id"] = f"d{len(D) + i}"
+    D += N
+
+    # ---- the common fields of every decision
     for d in D:
         tm, a, b = d["tm"], d["t0"], d["t1"]
         d["link"] = LINK.format(rid=rid)
@@ -679,6 +771,351 @@ def record(M, rid, S, job_stretch=None):
         d["no_kill"] = {"job_stretch": [j for j, x in enumerate(job_stretch or []) if x.get("team") == tm and x["t0"] <= b and x["t1"] >= a],
                         "kills_made": d["numbers"]["their_deaths"], "usual": "not stored: item 11's table over the counted matches prices the terms seconds"}
     return {"decisions": D, "cells": [list(k) for k, _ in sorted(cells.items(), key=lambda x: x[1])], "bodies": bodies(M, over, team_of, deaths, away, band, AW, LEFT)}
+
+
+def _joined(M, D):
+    """R9-3c (Fable Analysis 57's read 1, section 8): the three kinds of play the engine already reads that the record did not carry, each taken as
+    it is from the play or the stored reading it comes from, put on the record with the fields every decision has:
+      push on their runner   each "push flagger" play (`jobs.push_plays`, R-371, R-573): who went, whether a backline monk went (`common.monk_kind`,
+                             R-698), the runner pushed and the push records the play holds; whether it was the pushing team's main team
+      res in the field       each death whose stored res facts (`tested.res_facts`, H33's reading, on `execution.deaths`) have him up again before the
+                             base res: who was resed, who resed him (finished res casts), when, and the seconds from his standing to the base res
+      collapse               each defender's split play called "collapse" or "full collapse" (`jobs.split_plays`, R-441, R-511): who came
+    The plays and deaths are the match's own (`tested.add` hands them on); a match read without them stops (R-460)."""
+    m, st, over = M.m, M.st, int(M.over)
+    I = getattr(M, "_decision_inputs", None)
+    if I is None or I.get("plays") is None or I.get("deaths") is None:
+        raise ValueError("decisions R9-3c: the match's plays and deaths are not handed on (tested.add runs before the record of decisions)")
+    agent = lambda tm, r: next((a for a in st.players[tm] if m.roles[a] == r), None)
+    def ids(tm, roles): return [a for a in (agent(tm, r) for r in roles) if a is not None]
+    out = []
+    def put(kind, tm, t0, t1, players, **kw):
+        out.append(dict({"kind": kind, "tm": tm, "t0": round(float(t0), 1), "t1": round(float(max(t1, t0)), 1), "players": list(players)}, **kw))
+    for p in I["plays"]:
+        if p["play"] == "push flagger":
+            tm, foe = p["tm"], 3 - p["tm"]
+            who = ids(tm, p["who"])
+            monks = [a for a in who if monk_kind(m, a) == "backline"]
+            pushes = [{"runner": agent(foe, r), "t": round(float(t), 1), "t1": round(float(t1), 1)} for r, t, t1 in p.get("pushes") or ()]
+            put("push on their runner", tm, p["t0"], p["t1"], who, runner=pushes[0]["runner"] if pushes else None, monk_went=bool(monks), monks_went=monks,
+                main_team=bool(p.get("main")), pushers_n=p.get("pushers"), pushes=pushes, flag=p["beside"].get("flag"), helped=ids(foe, p["beside"].get("helped") or ()),
+                from_play="push flagger", play_met=p["met"], roles_not_read=[r for r in p["who"] if agent(tm, r) is None])
+        elif p["play"] == "split" and p["side"] == "defender" and p.get("call") in ("collapse", "full collapse"):
+            tm = p["tm"]
+            sp = p.get("split") if isinstance(p.get("split"), dict) else {}
+            put("collapse", tm, p["t0"], p["t1"], ids(tm, p["who"]), call=p["call"], split_size=p.get("size"), defenders=p.get("defenders"),
+                change=bool(p.get("change")), of=p.get("of"), split_id=sp.get("id"), from_play="split, defender", play_met=p["met"],
+                roles_not_read=[r for r in p["who"] if agent(tm, r) is None])
+    for x in I["deaths"]:
+        f = x.get("tested_call")
+        if not isinstance(f, dict) or f.get("reading") != "a death at the main fight and the res" or not f.get("back_before_res"): continue
+        a, td = x["id"], float(x["t"])
+        if td >= over: continue
+        tm = m.team(a)
+        done = [c for c in f["res_casts"] if c["finished"]]
+        by = list(dict.fromkeys(a_ for a_ in (agent(tm, c["by"]) for c in done) if a_ is not None))
+        first = done[0]["t"] if done else f["res_casts"][0]["t"] if f["res_casts"] else None
+        base = round(td + f["res_in"], 1)
+        up = f["up"]
+        put("res in the field", tm, first if first is not None else up, up, [a] + [b for b in by if b != a], who=a, resed_by=by, died=round(td, 1),
+            res_cast=first, up=up, base_res=base, s_to_base_res=round(base - up, 1), res_in_at_death=f["res_in"], call=f["call"], in_main=f["in_main"],
+            from_reading="tested.res_facts (H33), on execution.deaths")
+    return out
+
+
+# ---- the stay (R-1151, R-1162; round 9, R9-8): eight kept with the flag lead, a spare at the stand. A stored record only: no play, card, sentence or
+# call reads it (R-496, R-1046). The definitions are the stay count's as built (stay-count.md "Definitions" with stay-count-2.md's mend 3), read here
+# from the engine's own functions; R9-8 step 1 checks them stay for stay against that count.
+STAY_FROM = 40           # a stay starts from 0:40 ...
+STAY_LEFT = 130          # ... with this many seconds or more left
+STAY_WINDOW = 600        # read at most this long
+STAY_MAIN_MIN = 6        # A's main team (R-335) at least this many at the start
+STAY_PUSH_S = 10         # a main team on the other base's ground this long: a push (dated from its first second)
+STAY_DWELL_S = 15        # A's main team on its own ground, or players away, this long
+STAY_WALK_S = 60         # a player walking back within this long of his res is not away
+STAY_SENT_S = 45         # a player away who takes A's flag up at home within this long was sent home for it (stay-count-2.md, mend 3)
+STAY_CODE = {"at home": "H", "carried": "C", "at the stand in hand": "S", "on the ground": "G"}
+
+
+def _stay_seconds(M, plays, deaths_rec):
+    """The per-second readings the stay is read from: the stand's owner, each flag (standing code, carrier, where it lies), the tally and the
+    scoreboard's flag lead; the alive count from the deaths record (dead from the death to `after.back`); the split plays (the defender's first
+    play of each split, as `tested.split_answers` reads it)."""
+    import flagstate
+    m, st, sb = M.m, M.st, M.sb
+    over = int(M.over)
+    S = []
+    for u in range(0, over + 1):
+        f = flagstate.flag_at(M, u)
+        b = sb.at(u)
+        fl = []
+        for x in f["flags"]:
+            s = STAY_CODE.get(x["standing"], "?"); pl = None
+            if s == "G":
+                l = flagstate.lying(M, x["tm"], u); pl = l.get("place") if l else None
+            fl.append((s, x.get("carrier"), bool(x.get("waiting_at_stand")), pl))
+        S.append((f["stand"][0], f["lead"].get(1) if 1 in f["lead"] else None, fl, b[m.tag[1]]["flag_lead"], b[m.tag[2]]["flag_lead"]))
+    D = [(d["t"], d["tm"], d["id"], (d.get("after") or {}).get("back")) for d in (deaths_rec or ())]
+    import tested
+    spl, seen = [], set()
+    for p in sorted((p for p in plays or () if p.get("play") == "split" and isinstance(p.get("split"), dict) and p.get("side") == "defender"
+                     and not p.get("change") and p.get("call") in tested.MAIN_CALLS), key=lambda p: p["t0"]):
+        k = (p["split"]["id"], p["split"]["tm"])
+        if k in seen: continue
+        seen.add(k)
+        spl.append((_play_tm(M, p), p["t0"], p.get("t1") if p.get("t1") is not None else p["t0"]))
+    return S, D, spl
+
+
+def _play_tm(M, p):
+    """The team of a play (the defender's team for a split's defender play)."""
+    t = p.get("tm")
+    if t in (1, 2): return t
+    return next(tm for tm in M.st.teams if M.m.tag[tm] == p.get("team"))
+
+
+def stays(M, plays, deaths_rec):
+    """Every stay of both teams (R-1151, R-1162), as the stay count built it. Team A at second u: the stand A's; A's flag a spare at the stand (in hand
+    within cap reach, on the ground at the stand, or carried by a player at the stand or greater stand); their flag at home or carried
+    `common.STAY_THEIR_FLAG_S` or less since its pickup; both teams eight alive; no split out; A's main team (R-335) six or more, every living A player
+    in it or at the stand or in the field, and at the stand or in the field by most; B's main team off A's ground; from 0:40 with 130 s left.
+    It ends at the first of: sent home (A takes its flag up at home, dated to when that player left A's main team; resed at home, at the pickup); a
+    split play of either team; a main team on the other base's ground 10 s (push); A's main team on its own ground 15 s (back); a living A player,
+    not walking back from his res and not the spare's carrier, on a base's ground out of A's main team 15 s (away A; one who then takes A's flag up
+    at home inside 45 s was sent home); two such B players (away B); the match over; 600 s. A kill or a death ends nothing."""
+    from common import STAY_THEIR_FLAG_S, STAY_HOLD_S
+    m, st = M.m, M.st
+    over = int(M.over)
+    S, DTH, SPL = _stay_seconds(M, plays, deaths_rec)
+    N = len(S)
+    side = dict(st.side)
+    players = {tm: list(st.players[tm]) for tm in st.teams}
+
+    def alive(tm, t): return 8 - sum(1 for td, dtm, _a, back in DTH if dtm == tm and td is not None and td <= t and (back is None or t < back))
+    def split_out(u): return any(a is not None and a <= u <= (b if b is not None else a) for _tm, a, b in SPL)
+    def walker(tm, a, u): return any(dtm == tm and w == a and back is not None and 0 <= u - back <= STAY_WALK_S for _td, dtm, w, back in DTH)
+    def maj(mset, pc):
+        c = collections.Counter(pc.get(a) for a in mset if pc.get(a)); return c.most_common(1)[0][0] if c else None
+
+    sec = {}
+    def at(u):
+        """(A's main team, B's, each living player's place class) at u: 's' stand or greater stand, 'f' the field on his own half, 'g' the field
+        on theirs, 'o' his own ground, 'e' the other team's ground, 'p' the other team's pit."""
+        if u in sec: return sec[u]
+        if u > M.T: sec[u] = None; return None
+        mains = {tm: M.main_alive(tm, u) for tm in (1, 2)}
+        pc = {}
+        for tm in (1, 2):
+            for a in players[tm]:
+                if not (M.AL[a][u] and M.P[a][u]): continue
+                k, s = M.place_at(a, u)
+                if k in ("stand", "greater stand"): c = "s"
+                elif k == "field": c = "f" if s == side.get(tm) else "g"
+                elif s == side.get(tm): c = "o"
+                else: c = "p" if k == "pit" else "e"
+                pc[a] = c
+        sec[u] = (mains[1], mains[2], pc)
+        return sec[u]
+
+    FP = [p for p in M.flag_pushes()]
+    def kind(tm, a, v, pc):
+        if any(p["tm"] == tm and a in p["ids"] and p["t"] - 2 <= v <= p["t1"] + 2 for p in FP): return "out to push their runner"
+        return "gone home (a defender)" if pc[a] == "o" else "on their ground (a split not recorded)"
+
+    def spare(tm, u):
+        f = S[u][2][tm - 1]; x = at(u)
+        if f[0] == "S": return "in hand"
+        if f[0] == "G" and f[3] == "stand": return "on the ground"
+        if f[0] == "C" and f[1] is not None and x is not None and x[2].get(f[1]) == "s": return "in hand"
+        return None
+
+    # their flag's carry age, and the candidate starts
+    age = {1: [None] * N, 2: [None] * N}
+    for tm in (1, 2):
+        a = None
+        for u in range(N):
+            if S[u][2][tm - 1][0] == "C": a = (a if a is not None and S[u - 1][2][tm - 1][0] == "C" else u)
+            else: a = None
+            age[tm][u] = None if a is None else u - a
+    cand = []
+    for tm in (1, 2):
+        i = tm - 1
+        for u in range(STAY_FROM, N):
+            if over - u < STAY_LEFT: break
+            own, _ld, fl = S[u][0], S[u][1], S[u][2]
+            if own != tm: continue
+            f, g = fl[i], fl[1 - i]
+            if not (f[0] == "S" or (f[0] == "G" and f[3] == "stand") or f[0] == "C"): continue
+            if not (g[0] == "H" or (STAY_THEIR_FLAG_S is None or (g[0] == "C" and age[3 - tm][u] is not None and age[3 - tm][u] <= STAY_THEIR_FLAG_S))): continue
+            if alive(1, u) != 8 or alive(2, u) != 8 or split_out(u): continue
+            cand.append((tm, u))
+    if not cand: return []
+    hi = min(max(u for _, u in cand) + STAY_WINDOW, M.T)
+
+    def back_from(c, v, u, i):
+        """The second player c left A's main team for the flag (walking back from v), and whether he was dead before he left (resed at home)."""
+        d = v
+        while d - 1 > u and d - 1 <= hi and at(d - 1) is not None and c not in at(d - 1)[i] and c in at(d - 1)[2]: d -= 1
+        resed = d - 1 > u and d - 1 <= hi and at(d - 1) is not None and c not in at(d - 1)[2]
+        return d, resed
+
+    out = []
+    for tm in (1, 2):
+        i = tm - 1; busy = -1
+        for _tm, u in cand:
+            if _tm != tm or u <= busy or u > hi or at(u) is None: continue
+            sp = spare(tm, u)
+            if not sp: continue
+            mA, mB, pc = at(u)[i], at(u)[1 - i], at(u)[2]
+            carA = S[u][2][i][1]
+            awayA = [a for a in players[tm] if a in pc and a not in mA and a != carA and pc[a] not in ("s", "f", "g")]
+            if len(mA) < STAY_MAIN_MIN or awayA: continue
+            if maj(mA, pc) not in ("s", "f", "g") or maj(mB, pc) in ("e", "p"): continue
+            s_ = {"tm": tm, "t0": u, "spare": sp}
+            # which ends were already so at the start second, but for their clocks (R9-8 step 2's print): two of theirs away, a player of ours away
+            s_["ends_at_start"] = [k for k, on in (("away A", any(pc[a] in ("o", "e", "p") and not walker(tm, a, u) for a in players[tm] if a in pc and a not in mA and a != carA)),
+                                                   ("away B", sum(1 for a in players[3 - tm] if a in pc and a not in mB and a != (S[u][2][1 - i][1] if S[u][2][1 - i][0] in ("C", "S") else None)
+                                                                  and pc[a] in ("o", "e", "p") and not walker(3 - tm, a, u)) >= 2)) if on]
+            end, why = None, None
+            cnt = {k: 0 for k in ("pushA", "pushB", "backA", "awayA", "awayB")}; lastaway = {}; first = {}
+            for v in range(u + 1, min(u + STAY_WINDOW + 1, over + 1)):
+                if v > hi or at(v) is None: end, why = v, "window (extract)"; break
+                f = S[v][2][i]; g = S[v][2][1 - i]
+                if f[0] == "C" and S[v - 1][2][i][0] == "H":
+                    c = f[1]; d, resed = back_from(c, v, u, i)
+                    end, why = (v, "sent home: resed at home, takes it") if resed else (d, "sent home")
+                    s_["runner"] = c; s_["pickup"] = v; break
+                hit = [(t2, a) for t2, a, b in SPL if a is not None and u < a <= v]
+                if hit:
+                    end, why = int(hit[0][1]), "split A" if hit[0][0] == tm else "split B"; break
+                mA, mB, pc = at(v)
+                mA, mB = (mA, mB) if tm == 1 else (mB, mA)
+                carA, carB = f[1] if f[0] in ("C", "S") else None, g[1] if g[0] in ("C", "S") else None
+                kA, kB = maj(mA, pc), maj(mB, pc)
+                awA = {a: kind(tm, a, v, pc) for a in players[tm] if a in pc and a not in mA and a != carA and pc[a] in ("o", "e", "p") and not walker(tm, a, v)}
+                if awA: lastaway = awA
+                flags = {"pushA": kA in ("e", "p"), "pushB": kB in ("e", "p"), "backA": kA == "o", "awayA": len(awA) >= 1,
+                         "awayB": sum(1 for a in players[3 - tm] if a in pc and a not in mB and a != carB and pc[a] in ("o", "e", "p") and not walker(3 - tm, a, v)) >= 2}
+                done = False
+                for k, on in flags.items():
+                    if on:
+                        if cnt[k] == 0: first[k] = v
+                        cnt[k] += 1
+                        if cnt[k] >= (STAY_PUSH_S if k.startswith("push") else STAY_DWELL_S):
+                            end = first[k]; why = {"pushA": "push A", "pushB": "push B", "backA": "back A", "awayA": "away A", "awayB": "away B"}[k]
+                            if k == "awayA":
+                                s_["away_kind"] = sorted(collections.Counter(lastaway.values()).items(), key=lambda z: -z[1])[0][0]
+                                for w in range(v + 1, min(v + STAY_SENT_S + 1, N)):
+                                    fw = S[w][2][i]
+                                    if fw[0] == "C" and S[w - 1][2][i][0] == "H" and fw[1] in lastaway:
+                                        c = fw[1]; d, resed = back_from(c, v, u, i)
+                                        end, why = (w, "sent home: resed at home, takes it") if resed else (d, "sent home")
+                                        s_["runner"] = c; s_["pickup"] = w; s_.pop("away_kind"); break
+                            if k.startswith("push") and any(pc.get(a) == "p" for a in (mA if k == "pushA" else mB)): why += " (Lord/pit)"
+                            done = True; break
+                    else: cnt[k] = 0
+                if done: break
+            else:
+                end, why = min(u + STAY_WINDOW, over), "over" if u + STAY_WINDOW >= over else "window"
+            s_.update(t1=end, why=why, s=end - u)
+            # a flicker (the stay's start, decided at his word: Fable Analysis 60's batch read 1, section 6): the shape was there but the eight never
+            # held it. Ended by a clocked end inside that clock's own seconds (it was already under way), or held under R-350's 12 s. Not stored as a
+            # stay; a later second that meets the start begins one as before.
+            dw = {"push A": STAY_PUSH_S, "push B": STAY_PUSH_S, "back A": STAY_DWELL_S, "away A": STAY_DWELL_S, "away B": STAY_DWELL_S}.get(why.split(" (")[0])
+            tells = ([] if STAY_HOLD_S is None else (["already under way"] if dw is not None and s_["s"] < dw else []) + (["held under 12 s"] if s_["s"] < STAY_HOLD_S else []))
+            if tells: s_["flicker"] = tells
+            out.append(s_); busy = end
+    # ---- step 4: what each stay stores (R9-8; batch-read-1.md 1.3 and 1.4). Flickers keep only what the checks read.
+    import killrate, json
+    from common import SOH_REMOVED
+    K = collections.defaultdict(list)
+    for r in killrate.seconds(M): K[r["t"]].append(r)
+    caps = sorted((round(c, 1), h) for c, h in st.caps if h in (1, 2) and c <= over)
+    boosts = [(round(b, 1), h) for b, h in M._boosts() if b <= over]
+    soh_bar = {a for tm in (1, 2) for a in players[tm] if any(m.sk(b) == "Shadow of Haste" for b in m.A[a].get("bar", []) if b)}
+    soh_day = M.day < SOH_REMOVED
+
+    def last_cap(tm, t): return max((c for c, h in caps if h == tm and c <= t), default=None)
+    def since(tm, t):
+        c = last_cap(tm, t); return None if c is None else round(t - c, 1)
+    def holder(t):
+        own, _s = st.stand_owner(t); return "A" if own == A_ else "B" if own == 3 - A_ else None
+    def at_point(t):
+        u = min(max(int(t), 0), over)
+        return {"spare_at_stand": spare(A_, u), "s_since_last_cap": {"A": since(A_, t), "B": since(3 - A_, t)}}
+
+    ENDED = {"sent home": ("sent home", "A"), "sent home: resed at home, takes it": ("sent home, resed at home", "A"),
+             "split A": ("split", "B"), "split B": ("split", "A"), "push A": ("push", "A"), "push B": ("push", "B"),
+             "back A": ("back on its own ground", "A"), "away A": ("players away", "A"), "away B": ("players away", "B"),
+             "over": ("the match over", None), "window": ("600 s read", None), "window (extract)": ("the replay's end", None)}
+    for s_ in out:
+        if "flicker" in s_: continue
+        A_, u, e = s_["tm"], s_["t0"], s_["t1"]
+        i = A_ - 1
+        how, by = ENDED[s_["why"].split(" (")[0]]
+        s_["ended"] = {"how": how, "by": by, "lord_or_pit": "(Lord/pit)" in s_["why"]}
+        cA = [c for c, h in caps if u < c <= e and h == A_]; cB = [c for c, h in caps if u < c <= e and h != A_]
+        s_["caps"] = {"A": cA, "B": cB}
+        s_["boosts"] = {"A": [b for b, h in boosts if u < b <= e and h == A_], "B": [b for b, h in boosts if u < b <= e and h != A_]}
+        lead = lambda v: S[min(v, N - 1)][3] if A_ == 1 else S[min(v, N - 1)][4]
+        tal = lambda v: (lambda z: None if z is None else (z if A_ == 1 else -z))(S[min(v, N - 1)][1])
+        s_["flag_lead"] = {"start": lead(u), "end": lead(e)}; s_["tally"] = {"start": tal(u), "end": tal(e)}
+        # the spare by the second, in runs: from, to (exclusive), "in hand", "on the ground" or None (no spare at the stand), its carrier
+        runs, cur = [], None
+        for v in range(u, e + 1):
+            sp = spare(A_, v) if v <= hi and at(v) is not None else None
+            f = S[min(v, N - 1)][2][i]
+            k = (sp, f[1] if sp == "in hand" else None)
+            if cur is None or (cur["spare"], cur["carrier"]) != k: cur = {"from": v, "to": v + 1, "spare": k[0], "carrier": k[1]}; runs.append(cur)
+            else: cur["to"] = v + 1
+        s_["spare_by_second"] = runs
+        # the terms (R-1086: a carrier is no attacker; R-1101: kills and own deaths apart), and the main fight's kill terms cells (R-1084)
+        pairs = {}
+        cells = {}
+        for v in range(u, e):
+            if v > hi or at(v) is None: continue
+            mA, mB = at(v)[i], at(v)[1 - i]
+            f, g = S[v][2][i], S[v][2][1 - i]
+            carA, carB = f[1] if f[0] in ("C", "S") else None, g[1] if g[0] in ("C", "S") else None
+            a_, b_ = min(len(mA - {carA}), 8), min(len(mB - {carB}), 8)
+            key = f"{a_}v{b_}"
+            p = pairs.setdefault(key, {"s": 0, "kills": 0, "own_deaths": 0})
+            p["s"] += 1
+            for r in K.get(v, ()):
+                if not r["main"]: continue
+                p["kills"] += len(r["kills"][A_]); p["own_deaths"] += len(r["kills"][3 - A_])
+                so, st_ = r["side"][A_], r["side"][3 - A_]
+                if "terms" not in so: continue
+                ck = json.dumps([list(so["terms"][:6]), list(st_["terms"][:6]) if "terms" in st_ else None])
+                c = cells.setdefault(ck, {"s": 0, "kills": 0, "own_deaths": 0})
+                c["s"] += 1; c["kills"] += len(r["kills"][A_]); c["own_deaths"] += len(r["kills"][3 - A_])
+        dd = lambda T_: sorted(round(td, 1) for a_ in players[T_] for td in st.death_times.get(a_, ()) if u <= td < e)
+        s_["terms"] = {"pairs": pairs, "deaths_anywhere": {"A": dd(A_), "B": dd(3 - A_)},
+                       "note": "attackers against attackers by the second (a carrier is no attacker, R-1086); kills and own deaths in the main fight apart (R-1101); every death of either side in the stay, wherever, beside"}
+        s_["kill_terms"] = {"cells": [[json.loads(k), v] for k, v in cells.items()],
+                            "note": "the main fight's seconds by killrate's terms, A's cell and B's (terms[:6]), with A's kills and deaths there; the usual kills on those terms need the table over the counted matches (R-1084, R-1089) and are not stored here"}
+        pkB = [v for v in range(u + 1, min(e, N - 1) + 1) if S[v][2][1 - i][0] == "C" and S[v - 1][2][1 - i][0] == "H"]
+        s_["B_stayed"] = [c for c in cB if e - c >= 60 and not any(c < p <= c + 60 for p in pkB)]
+        s_["B_pickups_at_home"] = pkB
+        # at the end (section 10 of the talk)
+        s_["at_end"] = dict(at_point(e), stand=holder(e), boost_in={"A": _boost_in(M, A_, e), "B": _boost_in(M, 3 - A_, e)})
+        # the two choice points, each at its own second; at each cap: the spare left or spent, the seconds since each team's last cap
+        s_["at_caps"] = [dict(at_point(c + 1), t=c, by="A" if h == A_ else "B", boost_in={"A": _boost_in(M, A_, c + 1), "B": _boost_in(M, 3 - A_, c + 1)}) for c, h in caps if u < c <= e]
+        leave = s_["t1"] if how.startswith("sent home") else None
+        s_["at_cap_over"] = [{"t": c, "s_to_leave_for_home": round(leave - c, 1) if leave is not None else None,
+                              "else_ended_by": None if leave is not None else how, "s_to_end": round(e - c, 1)} for c in cA]
+        s_["at_their_cap"] = []
+        for c in cB:
+            v = min(int(c) + 1, N - 1)
+            sp = spare(A_, v) if v <= hi and at(v) is not None else None
+            nxt = next((x for x in cA if x > c), None)
+            s_["at_their_cap"].append({"t": c, "spare_at_stand": sp, "s_to_our_cap_over": round(nxt - c, 1) if nxt is not None and sp else None,
+                                       "no_cap_over_before_end": bool(sp) and nxt is None})
+        # Shadow of Haste (R-456): before 22 October and either flag carried by a player with the skill on his bar, from 30 s before the start to the end
+        s_["soh"] = bool(soh_day and any(S[v][2][k][0] in ("C", "S") and S[v][2][k][1] in soh_bar for v in range(max(u - 30, 0), min(e, N - 1) + 1) for k in (0, 1)))
+    out.sort(key=lambda s_: (s_["t0"], s_["tm"]))
+    for j, s_ in enumerate(x for x in out if "flicker" not in x): s_["id"] = f"s{j}"
+    return out
 
 
 def _runs(flags):
@@ -718,7 +1155,8 @@ def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
             "damage": {str(tm): [int(round(v)) for v in dmg[tm]] for tm in (1, 2)}}
 
 
-AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who"}
+AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who",
+              "monks_went", "helped", "resed_by"}
 
 
 def named(D, nm):

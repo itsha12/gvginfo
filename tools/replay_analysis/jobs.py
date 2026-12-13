@@ -1256,6 +1256,15 @@ def split_plays(M, K):
                 o["before"] = None if b_ < 0 else {"state": M._state(k_, b_), "after": M.consequence(k_, b_, (FLAG_BEFORE_S,))[str(FLAG_BEFORE_S)]}
                 return o
             at_told = {}
+        def _who_parts(parts):
+            o = []
+            for v_, a_, b_ in parts:
+                ix = [i for i, u in enumerate(times) if a_ <= u <= b_]
+                if not ix: o.append((v_, a_, b_)); continue
+                for fs_, sa, sb in _runs([frozenset([("s", a) for a in Ss[i]] + [("d", b) for b in Ds[i]]) for i in ix], [times[i] for i in ix], JOIN_S):
+                    o.append((v_, sa, sb)); _sets[(sa, sb)] = fs_
+            return o
+        _sets = {}
         first_pi = None
         for pi, ((k, n), p0, p1) in enumerate(phases):
             last = pi == len(phases) - 1
@@ -1263,9 +1272,16 @@ def split_plays(M, K):
             idx = [i for i, u in enumerate(times) if p0 <= u <= p1]
             cs, cd = collections.Counter(a for i in idx for a in Ss[i]), collections.Counter(b for i in idx for b in Ds[i])
             Sp, Dp = [a for a, _ in cs.most_common(k)], [b for b, _ in cd.most_common(n)]
+            Sn, Dn = Sp, Dp
+            for v_, a_, b_ in _who_parts(parts_of[p0]):
+                fs_ = _sets.get((a_, b_))
+                if fs_ is None: continue
+                s1_, d1_ = {z for q_, z in fs_ if q_ == "s"}, {z for q_, z in fs_ if q_ == "d"}
+                if len(s1_) == k and len(d1_) == n:
+                    Sn = [a for a, _ in cs.most_common() if a in s1_]; Dn = [b for b, _ in cd.most_common() if b in d1_]; break
             tn = turn_of.get(p0) if (k, n) == parts_of[p0][0][0] and p1 == parts_of[p0][0][2] else None
             if tn is not None:                             # a collapse from the turn (R-508): those on the split and those making for it
-                Dp = Dp + [b for b in tn["ids"] if b not in Dp]; n = len(Dp)
+                Dp = Dp + [b for b in tn["ids"] if b not in Dp]; n = len(Dp); Dn = Dn + [b for b in Dp if b not in Dn]
             # R-381 asked of the moment (R-439): a lone player is splitting only when he hits NPCs or trades damage with a defender. A player left on the enemy's
             # ground by the others of his split, who then does neither while he is alone, is not splitting on (his mark, Men v hold 9:56: "he is running away from a
             # previous split to join mainteam; he is not splitting": the Hammer at hold's back door from 9:56, the Ranger gone home, 44 s without a hit until five of
@@ -1310,7 +1326,7 @@ def split_plays(M, K):
             full = (n >= max(6, alive_d - 1) and k < n) or went_home(p0, p1)
             full = full or tn is not None
             collapse = bool(came) and n >= k + 1 and short and pi > 0 and not full
-            whoA, whoD = [role[a] for a in Sp], [role[b] for b in Dp]
+            whoA, whoD = [role[a] for a in Sn], [role[b] for b in Dn]
             size = {1: "one player", 2: "two players", 3: "three players"}.get(k, f"{k} players")
             if tn is None: M._split_at.append({"tm": tm, "name": f"{m.tag[tm]}'s split from {clock(p0)}", "at": {times[i]: (frozenset(Ss[i]), frozenset(Ds[i])) for i in idx}})
             # R-487: a team in two even groups, both along the main flag path (this one forward at the enemy's front door, the other at home), is a push team and a
@@ -1343,8 +1359,8 @@ def split_plays(M, K):
             # hammer)"; "The players are correctly identified in the split, but the collapse and join itself are decision points for the respective teams"; "he
             # leaves defence at 1:09 to rejoin mainteam (giving them player advantage)"). One row a side at each change of the numbers inside a fight that is told
             # once (R-365): defenders who come are a collapse when they make the defence one more than the split was (R-441), else a join; a player who dies has not left
-            if tn is None and len(parts_of[p0]) > 1:
-                parts = parts_of[p0]
+            if tn is None and len(_who_parts(parts_of[p0])) > 1:
+                parts = _who_parts(parts_of[p0])
                 who_in = lambda L, lo, hi, n_: [z for z, _ in collections.Counter(z for i, u in enumerate(times) if lo <= u <= hi for z in L[i]).most_common(n_)]
                 for q in range(1, len(parts)):
                     (k0, n0), a0, b0 = parts[q - 1]; (k1, n1), a1, b1 = parts[q]
@@ -1433,10 +1449,14 @@ def split_plays(M, K):
                                  "Kill at the main fight: " + ("they have no monk there" if no_monk[1] else "its damage can kill against their monks there, and theirs cannot"), {"more of theirs die away from the split than of ours": away_a > away_d}, beside=besD, call="the main fight can kill", **kw))
             if n >= 1 and not collapse:                                    # a defender part-running his flag: the lone defender of R-430, and one of several (R-535: meow v One 7:03, the 8 Monk, one of three; the job is R-430's, Claude's reading for more than one defender, his to confirm)
                 lone = k == 1 and n == 1
+                def scen_p(b):                                             # R9-1c (the co-ordinator, R-899): a part-run's sentence names the carrier alone (p2-10, R-536; f1-3d0f-13); its figures are read from main's list as before
+                    who_ = f"{n} ({role[b]})" if lone else f"{n}"
+                    if tn is not None: return f"{m.tag[foe]} against {base}: {who_} turn for it from {clock(tn['t0'])} against {size}" + ("" if tn["reached"] else "; they do not reach it")
+                    return f"{m.tag[foe]} against {base}: {who_} against {size}" + along(p0) + way_in
                 for b in Dp:
                     carried = sum(S_ for u in range(max(p0 - JOIN_S, 0), p1 + 1, S_) if (M.carrying(b, u) if lone else M.part_run_at(b, u)))      # from when he got there: he counts as the defender only JOIN_S later (review key s1-28); one of several defenders, only a part-run carry (`part_run_at`)
                     if carried >= 6:
-                        out.append(_play(M, "split", "defender", foe, p0, e1, [role[b]], scen_d + (f": the lone defender carries his flag for {carried} s" if lone else f": {role[b]} carries his flag for {carried} s while defending"), "Gain a slight flag advantage while losing no pit NPC and not dying",
+                        out.append(_play(M, "split", "defender", foe, p0, e1, [role[b]], scen_p(b) + (f": the lone defender carries his flag for {carried} s" if lone else f": {role[b]} carries his flag for {carried} s while defending"), "Gain a slight flag advantage while losing no pit NPC and not dying",
                                          dict(pit_ok, **{f"flag lead better by {PART_RUN_GAIN} or more": gd is not None and gd >= PART_RUN_GAIN, "the defender does not die": n_kill == 0}), beside=dict(besD, carried_s=carried), ruled=lone, call="part-run", **kw))
             if tn is None: prevD = set(Dp)
             if len(out) > mark and first_pi is None: first_pi = pi
