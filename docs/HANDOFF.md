@@ -8,8 +8,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. Nothing on a ruling: Fable Analysis 43's two questions answered (R-1142, R-1143, 12 Dec).
-2. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
+1. **Fable Analysis 44's two questions** (`docs/fable/fa44-read-1.md` section 5, 12 Dec). Said to him: the work on
+   which part is "the main team" stops; the plays keep round 8's base (317 of 322 rows), his order kept as a stored word.
+   Q1, how round 8 ends: (a) one more build, who defends a split put into the plays, then join, trial, his marking;
+   (b) close now; (c) keep adding. Recommended a. Q2, round 9: (a) the decision record scored against his commentary,
+   the Lord push's decisions, a dividing team by parts and places, the usual result on each decision; (b) the cut by
+   place, then the name. Recommended a (cold read of the round 9 list before it is built).
+2. Answered: Fable Analysis 43's two questions answered (R-1142, R-1143, 12 Dec).
+3. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
    builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
 reading that I can make" (no check); card 17 "No one attacking and it's short"; card 1 "c)" (Dz's split of one, hold's
