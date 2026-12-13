@@ -933,6 +933,11 @@ index pointing here. Read the section for a reading before changing it, and keep
   Round 8, list A 1 and 2 (branch `r8-push-place`): the flag a push is on is the one in the flagger's hands when he
   carries, else the one he goes for (picked up at or after the push begins); a flagger who had just capped and turned
   back was matched to the flag he had capped, and the play ended before it began (Team v BcS 1:28, RACK v chic 9:36).
+  Round 9, step H (branch `r9-jobs-mend`): for the push on a flagger, a player is "going back" only for a flag that lies at
+  his own flag spawn (`Moments._flagger(..., pushed=True)`, R-577: on his way home for the flag); a runner who has just capped
+  and next takes up a flag lying elsewhere is no flagger (Crew v hook 8:46). The flag lead and the away counts read the leg as
+  before. Each push play holds its own push records (`pushes`: flagger, from, to), and `execution._push_spans` reads those,
+  never a time window (HC v Men 20:06: one play on the 20:37 flag holds the Mes/A's push and the Stand Mes's).
   `jobs.plays` now stops the match on any play that ends before it starts (R-460). `_push_not_split` asks that the
   push is on him when he crosses (or begins within SPLIT_GAP_S after), whenever it began: the old window wanted it begun
   at most JOIN_S before the crossing, and card 20's Hammer (on him from 1:28, crossing 1:46) was told as a split of one.

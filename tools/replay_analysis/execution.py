@@ -4103,11 +4103,18 @@ def _push_spans(E, P):
     spans, taken = [], set()
     for q in P or ():
         if q.get("play") != "flagger pushed": continue
-        a = next((b for b in pushes if m.team(b) == q["tm"] and m.roles[b] == q["who"][0]), None)
-        rs = [r for r in pushes.get(a, ()) if id(r) not in taken and q["t0"] - 1 <= r["t"] <= q["t1"] + 2]
-        if not rs: raise ValueError(f"runner_pushed: the play of {q['who'][0]} pushed at {q['t0']} s holds no push record (R-460)")
-        taken |= {id(r) for r in rs}
-        spans.append((a, min(q["t0"], rs[0]["t"]), max(q["t1"], max(r["t1"] for r in rs)), rs))
+        # the records the play tells (`pushes`: flagger, from, to; `jobs.push_plays`), by flagger: a play on one flag may hold pushes on two of its carriers
+        # (HC v Men: the Mes/A going back for it at 20:06, the Stand Mes carrying it at 21:34)
+        by = collections.defaultdict(list)
+        for role, t, t1 in q.get("pushes") or ():
+            a = next((b for b in pushes if m.team(b) == q["tm"] and m.roles[b] == role), None)
+            r = next((r for r in pushes.get(a, ()) if r["t"] == t and r["t1"] == t1), None)
+            if r is None or id(r) in taken: raise ValueError(f"runner_pushed: the play of {q['who'][0]} pushed at {q['t0']} s names a push record of {role} at {t} s that is {'missing' if r is None else 'told twice'} (R-460)")
+            by[a].append(r); taken.add(id(r))
+        if not by: raise ValueError(f"runner_pushed: the play of {q['who'][0]} pushed at {q['t0']} s holds no push record (R-460)")
+        for a, rs in by.items():                                  # the play's flagger from the play's start; a later carrier from his own first push
+            t0 = min(q["t0"], rs[0]["t"]) if m.roles[a] == q["who"][0] else min(r["t"] for r in rs)
+            spans.append((a, t0, max(q["t1"], max(r["t1"] for r in rs)), rs))
     spans += [(a, r["t"], r["t1"], [r]) for a, rows in pushes.items() for r in rows if id(r) not in taken]
     return sorted(spans, key=lambda x: (x[1], x[0]))
 
