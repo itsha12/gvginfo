@@ -322,3 +322,82 @@
   for this work); `families` 2 min (the rest of a full run 87 s). What a run waits for now is the pressure report, then execution: if a round wants a
   shorter trial, the pressure report is read match by match from the replays and could be cut into shards as the reading is.
   Still to be run for the first time, by round 1's Train batch: `finish` without the second price's files, `fetch` writing `counted.json` with a batch.
+
+# Engine notes archive: section 4. No engine change between chunks (retired as written; rounds are R-898; moved word for word on 2026-12-13, R-1146)
+
+- No engine change between chunks. Proposals (new variables, decisions, corrections) go on the waiting list in
+  `data/model/causal_map.json` and in HANDOFF.md; one bundled engine change per run of chunks, then one rebuild,
+  compared against the reading just before it. A text-only change to a report section is not an engine change and
+  must not invalidate prepared data (cache keys by layer).
+
+# Engine notes archive: section 5. Discovery (retired, R-894; moved word for word on 2026-12-13, R-1146)
+
+- Discovery offers Denning only decision and execution variables, and only after a candidate passes in two runs.
+  State and build variables are never offered (they are already adjustment).
+- The old Discovery (`catalogue.py`, `discover.py`, the Discovery workflow) tested every variable against the old node
+  models and was retired with them (R-894). It is built again on the families once new training batches are in, under
+  the two rules above: REDESIGN.md, "What waits", item 8. The design is put to him before anything is built.
+
+# Engine notes archive: section 36. The decision tier rebuild (REDESIGN.md) (retired; its files are gone; moved word for word on 2026-12-13, R-1146)
+
+- The decision tier is being rebuilt: `docs/REDESIGN.md` is the plan (families, scenarios, calls, the decision card,
+  the steps and their gates). Read it before touching `decisions.py`, `usual.py`, `advice.py`, `ask.py` or `tq.py`.
+  Its rulings are R-292 to R-309. Blind rounds are paused meanwhile (Train batch input `blind` stays on no).
+
+# Engine notes archive: section 40. The TQs (retired, R-843 to R-845, R-894; moved word for word on 2026-12-13, R-1146)
+
+- Retired (R-843 to R-845, R-894): `tq.py` is gone. What follows is how they worked, kept for the record.
+- The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")
+  are a demonstration of the model after a batch, not part of it; they run every other chunk unless asked. Each is
+  answered with data at the depth of METHODS.md "Answer exemplars", in two parts kept apart: macro (was the decision
+  the right call: the usual play's choice effects at the decision before) and micro (given the call, what went wrong
+  in execution: the execution inputs against the role's benchmark), with what the enemy did described beside them,
+  and a confidence level:
+  1. Flags: one instance in a batched match where a team got behind on flags, and why; then how a different play could
+     have increased its win chances.
+  2. Monk death: one instance where a monk died, and why; then how it could have been prevented.
+  3. Power play: one instance where a team couldn't kill on a power play, and why; then how it could have been
+     converted into kills.
+  4. NPCs: one instance where a team lost NPCs, and why; then how it could have been prevented.
+
+# Engine notes archive: section 41. The causal map and the old node models (retired, R-893, R-894; moved word for word on 2026-12-13, R-1146)
+
+- Retired (R-893, R-894): the map, its chains, the learned nodes, the usual play, values, Discovery and the old goal
+  test are gone; of the node models the deaths model alone stays (`nodes.py`, read by `fightstate.py` for the win
+  model). What follows is how they worked, kept for the record.
+- Explaining why comes from the causal map (`data/model/causal_map.json`, METHODS.md "The causal model"): Denning's
+  and Claude's reasoning about what causes what, as links whose strength the data measures. Add his answers as links
+  (with reason, source and tactics ids) and log every change; keep `knowledge/causal-map.md` rendered. Built so far:
+  `phases.py` (phases, plans, jobs, capacities), `buildfeat.py` (build and matchup features), `nodes.py` (node models: deaths,
+  kill conversion, flag answers, Lord damage; `explain` for a player's risk second by second; pit NPC loss is the learned
+  node `pit_npc_loss` in `learnednodes.py`), `usual.py` (the usual play and each choice's
+  effect in win chance, between similar builds), `values.py` (results and causes priced in win points;
+  `knowledge/values.md`). Per-player skill flags: `buildfeat.player_flags` (one skill can change the right play).
+  Snare and speed power per player (how strong, not just whether): `movepower.py` (Return is an escape, not a snare).
+  Pressure beyond damage per player (kiting, degen, baited interrupts, offensive knockdowns, disables, cast
+  prevention): `pressure.py` (METHODS.md "After chunk 4").
+  Chains from the node models with fixes carried forward to the result: `causalchain.py` (step 4). Discovery: the
+  variable catalogue (`catalogue.py`, play variables generated from the replay schema) against every learned node on
+  unseen matches, offered after passing twice: `discover.py` and the "Discovery" workflow (step 3). The goal test:
+  `advice.py` (does matching the advice do better on unseen matches; the sealed blind test). The query tool: `ask.py`
+  (a match and a moment in; state, macro, micro and the enemy's response out). The generated structure page:
+  `modelpage.py` -> `knowledge/model.md`.
+
+# Engine notes archive: section 38. Before the next training run (R-398): the R-398 list and "Decided by Claude in round 1" (history; the rest of 38 stays; moved word for word on 2026-12-13, R-1146)
+
+- Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
+  "Before the next training run"): plan and spec, rulings, old files, the Templates and Meta tabs, skills from the
+  wiki, the model pages, anything outstanding.
+- Gone through with him on 2026-11-29 (R-863 to R-870). Items 4, 5 and 9 were done on 2026-11-24; item 6 (the wiki) by his button that day, nothing in it
+  for the engine; item 10 (the held flag cards) put to him, held (R-867). Item 2 is done as far as it can be before the rebuild: the standing of every ruling
+  no other page cites is in `docs/DEFINITIONS.md`, last section (Opus's four groups kept as five standings: his GvG knowledge stays on the tactics page and
+  is not copied; the old engine's rules are split into kept and retired only at (c); twenty definitions of the new engine are still to be written under
+  their topics). Items 1, 3 and 7 are the close's own work (Opus's drafts in `docs/opus/`, the archive branch of R-865, the model page at (c)). Item 8:
+  everything outstanding was ruled or given its step ("What waits, and when each is taken up", REDESIGN.md).
+- **Decided by Claude in round 1 and in round 2's Phase A (moved here from the handoff; his to overrule).** The gate: on a batch run the
+  execution records' move is said, not failed, whatever its cause; a call `digest.py` cannot read ends with an error; benchmarks are not
+  rebuilt at the batch. Filing his answers: Chest Thumper is the one exception to "mostly used without its setup is a figure only", and is no
+  fault where no bar of the team gives Cracked Armor (R-539); an archer's Pin Down is no interrupt chance; a spell at the runner is a chance only
+  if it is on the lists of skills worth interrupting; "none" of the team's help on a pushed runner stays the catalogue's "No peel" fault; the
+  lists are one data file. The fixes of `round1-fix`: an NPC's team from the players it fought, nine tenths with one team or the match stops,
+  one that fought nobody left as it was; Hammer C onward by party slot; "no healing" is no heal row of his in the replay.
