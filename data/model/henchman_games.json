@@ -1,5 +1,5 @@
 {
- "about": "Stored replays in which a team fields a henchman (R-476, R-477): left out of every replay pool and of training; their results still count for ratings. Written by tools/replay_analysis/integrity.py henchmen; `read` is every replay id that was looked at.",
+ "about": "Stored replays in which a team fields a henchman (R-476, R-477), and those that are not whole matches (`not_whole`: the replay holds no end; round 10, item 13): left out of every replay pool and of training; their results still count for ratings. Written by tools/replay_analysis/integrity.py henchmen; `read` is every replay id that was looked at.",
  "games": {
   "13ffa247-e591-5d14-adc3-eb7a3828f04b": {
    "teams": [
@@ -55,6 +55,16 @@
    "henchmen": [
     "Redemptor Frohs [Healer Henchman]"
    ]
+  },
+  "a7d72fe7-ced2-553a-a439-3068b9002bb1": {
+   "teams": [
+    "Men",
+    "hook"
+   ],
+   "map": "Corrupted Isle",
+   "date": "2026-09-07",
+   "henchmen": [],
+   "not_whole": "the replay holds no end (no result, no Lord death); the observer's window 0:00 - 4:43, its players tracked to 5:26"
   },
   "79281720-08a2-550c-aa5f-df0e2a668260": {
    "teams": [
