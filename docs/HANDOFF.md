@@ -10,14 +10,19 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 1. **Restart the app** (Python 3.14 is now the PC's default; sessions pick it up only after a restart). Not yet:
    the round 8 trial (run 49060653224) failed; wait until its fix is in hand (no local run then).
-2. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
+2. **May round 8 go onto main while five of his marked rows on who defends a split are still read wrong?**
+   (`docs/fable/fa47-read-1.md` section 5; R-494.) The five: hold v RACK 24:54, HC v cope 1:58, Dz v Team 7:50,
+   Men v RACK 3:42, Men v hold 4:58. Round 8 makes none worse; the one build of his set-5 marks broke 21 other rows
+   and was stopped. (a) land now, the five named as owed, the defence first on splits; (b) wait until they pass.
+   Recommended a. The trial runs either way; only the landing waits.
+3. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
    the build, one Opus lead (batch 1: reruns of five held results, the mends, H49-H61's pages, first tests); the queue
    first, then a second commentary and/or a new blind set.
-3. Answered 13 Dec: the documents clean-up, "Yes you can trim everything according to your proposal" (CLAUDE.md
+4. Answered 13 Dec: the documents clean-up, "Yes you can trim everything according to your proposal" (CLAUDE.md
    included); applied in one piece after round 8 lands, Fable's pages checked first.
-4. Later: a second commentary match. Recommended RACK v MBP (Meditation, 4 Nov), split-heavy, not Men or HC; after
+5. Later: a second commentary match. Recommended RACK v MBP (Meditation, 4 Nov), split-heavy, not Men or HC; after
    step B's print of his HC v Men calls is read (step 6 of fa46-read-1's road).
-5. Answered 12 Dec: Fable Analysis 44's two questions ("I have no idea what is best approach ... keep building some
+6. Answered 12 Dec: Fable Analysis 44's two questions ("I have no idea what is best approach ... keep building some
    more steps": fa45-read-1, join now, steps A to G); his questions on the name step, his marks and wasted work
    (fa46-read-1, the eleven steps to a ready engine); Fable Analysis 43's two questions (R-1142, R-1143).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
