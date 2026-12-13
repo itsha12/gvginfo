@@ -236,7 +236,7 @@ energy, degen, execution; the last section says where every ruling no other page
   whole team's push. A runner who has just capped and is hit as he leaves the stand is not yet the flagger: he is
   from when he is on his way home for the flag (R-577). A player waiting at his own footmen to be handed the flag is
   not a flagger until he has it, and one enemy on him there is no flag push; before he has the flag a player is the
-  flagger only on his way home for a flag at his own spawn (R-1148; xxx v ohno 14:28). *As built:* a carrier whose flag has stood in hand at the stand for 15 s has arrived and is not
+  flagger only on his way home for a flag at his own spawn (R-1148; xxx v ohno 14:28). A runner waiting at his own base for his flag, with one enemy on him, is a flagger being pushed: he is home for the flag (R-1156; HC v Men 20:00 to 20:37; b, a flagger only once he has it, if a breaks things). *As built:* a carrier whose flag has stood in hand at the stand for 15 s has arrived and is not
   pushed; on him means inside an aggro bubble of him for 6 s, or having left his own main team for him, or from
   range landing more on him than on the rest of his team (the caster at range is the push when nobody is nearer); a
   push begun on him on his own goes on while their main team stands on him on his own ground. It counts from 4 s
@@ -998,9 +998,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   (2026-12-11, what Fable reads and runs itself) are process, below. R-1117 to R-1122 (2026-12-11 and 12, his answers to Fable Analysis 39) are each named
   once below, under "Round 8's answers". R-1123 (amending R-1108) and R-1124 (2026-12-12) are cited under
   splits, above. R-1146 (2026-12-13, the documents clean-up) is process, below; R-1147 (round 8 lands with one row
-  owed) is named once below, under "Round 8's answers". R-1148, R-1149 (amended by R-1151) and R-1151 (2026-12-13) are cited under flags, above;
+  owed) is named once below, under "Round 8's answers". R-1148, R-1149 (amended by R-1151), R-1151 and R-1156 (2026-12-13) are cited under flags, above;
   R-1150 (the tested results as a page on the Model tab), R-1152 and R-1153 (the advice list folded in, its page
-  dropped) are process, below.
+  dropped), R-1154 (the Lord push choices on round 10's list), R-1155 (no Train batch at round 9's checkpoint) and
+  R-1157 (the results list's sort) are process, below.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1050,7 +1051,7 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   number kept; `CLAUDE.md` cut, lifting WORKFLOW's "left as it is"), R-1028 as amended by R-1116 (Fable reads output an Opus session produced and runs only one-game
   checks itself; in `docs/WORKFLOW.md`, "Holding these rules" (5)), R-1150 (the tested results shown on the Model tab
   as `docs/fable/RESULTS.md` stands, results only, no report wording; Report lane), R-1152 (the advice list folded into the results list as hypotheses Fable writes), R-1153 (the advice
-  page dropped from the Model tab; Report lane). How Claude works (the
+  page dropped from the Model tab; Report lane), R-1154 (the choices inside a Lord push: R-1030's proposal for round 10), R-1155 (round 9's checkpoint one trial, no Train batch, R-1055), R-1157 (Fable Analysis 56's sort of the results list applied). How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
   model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
   in the words of `CLAUDE.md` or of `docs/ENGINE_NOTES.md`, sections 1 to 7, 9 and 30 to 35.

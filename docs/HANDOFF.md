@@ -32,7 +32,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1153, SO THE NEXT RULING IS R-1154)
+## State (2026-12-13; rulings to R-1157, SO THE NEXT RULING IS R-1158)
 - **Round 8 is on main** (123c0c94: `round-8` a6add43f in one piece, R-898, on his word, R-1147; the page 160d518d).
   Trial 49121425377 (trial-output 75f8eb61): 0 of 1,010 matches stopped; the key gate passes with one owed row.
   On main's key: 321 Classic pass, 1 fail, f1-3d0f-13 (HC v cope 1:58), owed (`data/model/owed_rows.json`).

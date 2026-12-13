@@ -5,9 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
-## 2026-12-13 (Opus, R-1151 to R-1153 filed from the Fable talk)
+## 2026-12-13 (Opus, R-1151 to R-1157 filed from the Fable talk and his evening answers)
 - R-1151 the stay (refines R-1149, marked amended), R-1152 the advice list folded into the results list, R-1153 its page dropped.
-- DEFINITIONS Flags line is now the stay; RESULTS batch 6 notes its "not testable" was of the first leg only; next ruling R-1154.
+- DEFINITIONS Flags line is now the stay; RESULTS batch 6 notes its "not testable" was of the first leg only.
+- R-1154 Lord push choices to round 10, R-1155 no Train batch at round 9, R-1156 runner home for his flag pushed, R-1157 the sort; next R-1158.
 
 ## 2026-12-13 (round 8 merged into main: round-8 a6add43f, main 123c0c94; trial 49121425377; R-1147)
 - round-8 = 94209039 + r9-jobs-mend-h2 (H's push mends, the strict flag test), r9-npc, r9-gate (the owed list), r9-hyp-mend,
