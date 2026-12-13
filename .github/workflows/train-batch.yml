@@ -533,6 +533,10 @@ jobs:
         run: |
           python3 tools/replay_analysis/learning.py families > /tmp/families/section.md || true
           cat /tmp/families/section.md >> "$GITHUB_STEP_SUMMARY"
+          # the owed list, every run (Fable Analysis 47 section 2): the failing Classic rows the key gate lets by, from the gate's own words
+          { echo; echo '### The review key gate and the owed list (data/model/owed_rows.json)'; echo '```'
+            grep -E '^(The review key:|The owed list|  owed |OWED ROW NOW PASSES|OWED ROW NOT READ|FAIL classic |The gate:)' /tmp/families/logs/key.txt 2>/dev/null || echo "the key gate's words (logs/key.txt) are not here: the gate did not run"
+            echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           { echo; echo '```'; cat /tmp/families/steps.tsv; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: The series kept on the branch winmodel-series (trial only; the one LATEST names)
         if: ${{ !cancelled() && github.event.inputs.trial != 'no' }}

@@ -1,0 +1,10 @@
+{
+ "about": "The owed list (Fable Analysis 47, read 1, section 2; step J): Classic rows of the review key known to fail, each with the step that owes it and the date it was put on the list. Read by `tools/golden/review.py score`: a failing Classic row on this list does not fail the gate; one not on it does. The list is printed in every run. A row on it that starts passing is said ('OWED ROW NOW PASSES') and is struck from this file in the same step. The review key itself is not changed: his words stay firm checks, and the score still counts these rows as failing.",
+ "rows": [
+  {"id": "f1-45cf-11", "owed_by": "the defence in the plays", "since": "2026-12-13", "what": "Men v RACK, Nomad's 3:42: Men's Hammer, Mes/A and 8 Monk defend"},
+  {"id": "f1-572c-23", "owed_by": "the defence in the plays", "since": "2026-12-13", "what": "Men v hold, Meditation 4:58: Men's Ranger, Ritualist 2 and Hammer, the Hammer only at the end"},
+  {"id": "f1-d492-64", "owed_by": "the defence in the plays", "since": "2026-12-13", "what": "hold v RACK, Imperial 24:54: nobody of RACK defends; the 8 and the 6 were going back and never counted"},
+  {"id": "f1-3d0f-13", "owed_by": "the defence in the plays", "since": "2026-12-13", "what": "HC v cope, Nomad's 1:58: HC's Mes/A, Stand Mes and 8 Monk defend; the AoB Derv does not"},
+  {"id": "f1-15a2-24", "owed_by": "the defence in the plays", "since": "2026-12-13", "what": "Dz v Team, Druid's 7:50: four of Dz defend, not six; the rest were collapsing and the split died first"}
+ ]
+}

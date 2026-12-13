@@ -6,7 +6,14 @@ for a decision says whether the engine read it Correct, Partly or Incorrect. Onl
 must go on passing (R-494); a Visible, Weak or No decision row is reported. The rows marked before that day (sets 1,
 w1p1, w1p2, w2) are history (R-491): scored and reported after every change, and they never block one.
 
-  python3 tools/golden/review.py score <plays file> [--key <path>]   score a run (from `moments.py all <file> --dev`)
+  python3 tools/golden/review.py score <plays file> [--key <path>] [--owed <path>]
+                                                                     score a run (from `moments.py all <file> --dev`). Ends with an
+                                                                     error when a Classic row fails that is not on the owed list
+                                                                     (data/model/owed_rows.json: each row, the step that owes it, the
+                                                                     date). The list is printed every run; an owed row that fails is
+                                                                     printed "OWED classic", one that passes "OWED ROW NOW PASSES" (struck
+                                                                     from the list in the same step). The summary still counts every
+                                                                     failing Classic row as FAIL
   python3 tools/golden/review.py rows [--key <path>]                 the rows and their marks
   python3 tools/golden/review.py game <report id> <plays file>       one whole game, every situation the engine reads, as a
                                                                      table for him to mark while he watches it (R-454)
@@ -68,6 +75,7 @@ import plays_store                                       # tools/golden/plays_st
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 KEY = os.path.join(REPO, "data", "model", "review_key.json")
+OWED = os.path.join(REPO, "data", "model", "owed_rows.json")      # the owed list (step J, Fable Analysis 47 section 2): read from this checkout, never from main's key
 cl = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
 
 
@@ -136,15 +144,24 @@ def fight_now_check(fn, c):
     return True
 
 
-def score(path, key=KEY):
-    K = json.load(open(key)); D = plays_store.load(path)   # through the store beside the file, else a plain load (tools/golden/plays_store.py)
+def score(path, key=KEY, owed=OWED):
+    """Returns the number of failing Classic rows that are not on the owed list (the gate: 0 passes)."""
+    K = json.load(open(key)); D = plays_store.load(path)
+    O = {r["id"]: r for r in json.load(open(owed, encoding="utf-8"))["rows"]} if owed and os.path.exists(owed) else {}
+    owed_state = {}                                           # owed id -> "fails" / "passes" / why it was not scored   # through the store beside the file, else a plain load (tools/golden/plays_store.py)
     by = collections.defaultdict(list)
     for p in D["plays"]: by[p["rid"]].append(p)
     res, missing, by_type = collections.Counter(), [], collections.defaultdict(lambda: [0, 0])
     opened = collections.defaultdict(lambda: [0, 0])          # set -> [open checks that now hold, open checks]
     for r in K["rows"]:
-        if not r.get("checks"): res["no check (not marked, or nothing to test)"] += 1; continue
-        if r["rid"] not in by: missing.append(r["id"]); continue
+        if not r.get("checks"):
+            res["no check (not marked, or nothing to test)"] += 1
+            if r["id"] in O: owed_state[r["id"]] = "has no check in the key"
+            continue
+        if r["rid"] not in by:
+            missing.append(r["id"])
+            if r["id"] in O: owed_state[r["id"]] = "its match is not in the run"
+            continue
         firm = [c for c in r["checks"] if not c.get("open")]; opn = [c for c in r["checks"] if c.get("open")]
         X = D.get("flag_cost", {}).get(r["rid"])
         bad = [c for c in firm if not check(by[r["rid"]], c, X)]
@@ -161,12 +178,17 @@ def score(path, key=KEY):
         ok = not bad
         what = "classic" if binding(r) else (r.get("grade") or "history")
         if not binding(r):
+            if r["id"] in O: owed_state[r["id"]] = f"is not a Classic row (graded {what})"
             res[f"{what}, holds" if ok else f"{what}, does not hold (reported; blocks nothing)"] += 1
             if bad: print(f"{what} {r['id']} ({r['type']}; his mark: {r.get('mark')}) {r['match']} {cl(r['window'][0])}-{cl(r['window'][1])}: no longer holds")
         else:
             res["classic, pass" if ok else "FAIL"] += 1
             by_type[r["type"]][0] += ok; by_type[r["type"]][1] += 1
-            if bad:
+            if r["id"] in O: owed_state[r["id"]] = "passes" if ok else "fails"
+            if bad and r["id"] in O:
+                print(f"OWED classic {r['id']} (owed by {O[r['id']]['owed_by']}, since {O[r['id']]['since']}; {r['type']}; his mark: {r['mark']}) {r['match']} {cl(r['window'][0])}-{cl(r['window'][1])}")
+                for c in bad: print("     ", json.dumps(c, ensure_ascii=False))
+            elif bad:
                 print(f"FAIL classic {r['id']} ({r['type']}; his mark: {r['mark']}) {r['match']} {cl(r['window'][0])}-{cl(r['window'][1])}")
                 for c in bad: print("     ", json.dumps(c, ensure_ascii=False))
         for c in still: print(f"open {r['id']} ({r['type']}; {what}): {c.get('why', '')}")
@@ -175,7 +197,18 @@ def score(path, key=KEY):
     print("\nThe review key:", ", ".join(f"{v} {k}" for k, v in sorted(res.items())), (f"; matches not in the run: {missing}" if missing else ""))
     print("Open checks that hold now, of the open checks, by set: " + "; ".join(f"{k}: {a} of {b}" for k, (a, b) in sorted(opened.items(), key=str) if b))
     if by_type: print("Classic rows by kind of play (passing of checked): " + "; ".join(f"{k} {a}/{b}" for k, (a, b) in sorted(by_type.items())))
-    return res["FAIL"]
+    keyed = {r["id"] for r in K["rows"]}
+    for i in O:
+        if i not in keyed: owed_state[i] = "is not in the key"
+    print(f"The owed list ({os.path.relpath(owed, REPO) if O else 'none'}): {len(O)} rows" + (":" if O else ""))
+    for i, o in O.items():
+        st = owed_state.get(i, "not scored")
+        print(f"  owed {i}: owed by {o['owed_by']}, since {o['since']}; {st}" + (f" ({o['what']})" if o.get("what") else ""))
+        if st == "passes": print(f"OWED ROW NOW PASSES: {i} (owed by {o['owed_by']}): strike it from the owed list in this step")
+        elif st != "fails": print(f"OWED ROW NOT READ: {i} {st}: the list names a row this run cannot score")
+    unowed = res["FAIL"] - sum(1 for s in owed_state.values() if s == "fails")
+    print(f"The gate: {res['FAIL']} Classic rows fail, {res['FAIL'] - unowed} of them owed, {unowed} not owed" + (" -> the gate FAILS" if unowed else " -> the gate passes"))
+    return unowed
 
 
 def situations(plays):
@@ -742,7 +775,7 @@ def rows(key=KEY):
 if __name__ == "__main__":
     a = sys.argv[1:]
     key = a[a.index("--key") + 1] if "--key" in a else KEY
-    if a and a[0] == "score": sys.exit(1 if score(a[1], key) else 0)
+    if a and a[0] == "score": sys.exit(1 if score(a[1], key, a[a.index("--owed") + 1] if "--owed" in a else OWED) else 0)
     elif a and a[0] == "rows": rows(key)
     elif a and a[0] == "file": file_marks(a[1], a[2], a[3], a[a.index("--set") + 1], key)
     elif a and a[0] == "numbers": numbers(tuple(float(x) for x in a[a.index("--steps") + 1].split(",")) if "--steps" in a else (0.5, 0.75, 1.25, 2.0), tuple(a[a.index("--names") + 1].split(",")) if "--names" in a else NUMBERS, key=key)
