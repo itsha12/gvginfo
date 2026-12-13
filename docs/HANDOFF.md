@@ -14,7 +14,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    and trial.
 2. HC v cope 1:58 stays owed: the plays keep one defender list for 1:58 to 3:32, so the AoB Derv / Stand Mes swap at
    about 2:20 to 2:28 is lost (round 8's label has it right); the defence is the first work on splits next round.
-3. **The hypotheses, two questions (`docs/fable/fa51-read-1.md` section 5).** (Q1) When a team is "1.5 flags up",
+3. **Is a player waiting to be handed the flag a flagger being pushed?** (`docs/fable/fa52-read-1.md` section 5.)
+   xxx v ohno 14:28 to 14:38 (https://tolkano.com/match/1790011070529198): xxx's AoB Derv waits at his own front
+   footmen for the flag his Mesmer brings; ohno's AoB Derv is on him; he takes it at 14:45, caps 15:03. a) not a
+   flagger until he has the flag, so no flag push (what lands with round 8; recommended); b) a flagger from when he
+   stands waiting, as a runner at his spawn is (built with the flag decisions in round 9). Nothing waits on it.
+4. **The hypotheses, two questions (`docs/fable/fa51-read-1.md` section 5).** (Q1) When a team is "1.5 flags up",
    what is on the field? a) the stand ours and a second flag of ours already at the stand (in hand or lying), theirs at
    home or leaving; staying = the runner stays at the fight with the spare flag (recommended); b) our next flag about
    halfway, theirs not out; c) two caps of ours since their last; d) his words. (Q2) The tested results as a page on
