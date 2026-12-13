@@ -1261,9 +1261,10 @@ def split_plays(M, K):
             for v_, a_, b_ in parts:
                 ix = [i for i, u in enumerate(times) if a_ <= u <= b_]
                 if not ix: o.append((v_, a_, b_)); continue
-                for _, sa, sb in _runs([frozenset([("s", a) for a in Ss[i]] + [("d", b) for b in Ds[i]]) for i in ix], [times[i] for i in ix], JOIN_S):
-                    o.append((v_, sa, sb))
+                for fs_, sa, sb in _runs([frozenset([("s", a) for a in Ss[i]] + [("d", b) for b in Ds[i]]) for i in ix], [times[i] for i in ix], JOIN_S):
+                    o.append((v_, sa, sb)); _sets[(sa, sb)] = fs_
             return o
+        _sets = {}
         first_pi = None
         for pi, ((k, n), p0, p1) in enumerate(phases):
             last = pi == len(phases) - 1
@@ -1271,16 +1272,16 @@ def split_plays(M, K):
             idx = [i for i, u in enumerate(times) if p0 <= u <= p1]
             cs, cd = collections.Counter(a for i in idx for a in Ss[i]), collections.Counter(b for i in idx for b in Ds[i])
             Sp, Dp = [a for a, _ in cs.most_common(k)], [b for b, _ in cd.most_common(n)]
-            f_ = next(((a_, b_) for v_, a_, b_ in _who_parts(parts_of[p0]) if v_ == (k, n)), None)
-            if f_ is not None:
-                i1 = [i for i, u in enumerate(times) if f_[0] <= u <= f_[1]]
-                if i1:
-                    s1_ = {a for a, _ in collections.Counter(a for i in i1 for a in Ss[i]).most_common(k)}
-                    d1_ = {b for b, _ in collections.Counter(b for i in i1 for b in Ds[i]).most_common(n)}
-                    Sp = [a for a, _ in cs.most_common() if a in s1_]; Dp = [b for b, _ in cd.most_common() if b in d1_]
+            Sn, Dn = Sp, Dp
+            for v_, a_, b_ in _who_parts(parts_of[p0]):
+                fs_ = _sets.get((a_, b_))
+                if fs_ is None: continue
+                s1_, d1_ = {z for q_, z in fs_ if q_ == "s"}, {z for q_, z in fs_ if q_ == "d"}
+                if len(s1_) == k and len(d1_) == n:
+                    Sn = [a for a, _ in cs.most_common() if a in s1_]; Dn = [b for b, _ in cd.most_common() if b in d1_]; break
             tn = turn_of.get(p0) if (k, n) == parts_of[p0][0][0] and p1 == parts_of[p0][0][2] else None
             if tn is not None:                             # a collapse from the turn (R-508): those on the split and those making for it
-                Dp = Dp + [b for b in tn["ids"] if b not in Dp]; n = len(Dp)
+                Dp = Dp + [b for b in tn["ids"] if b not in Dp]; n = len(Dp); Dn = Dn + [b for b in Dp if b not in Dn]
             # R-381 asked of the moment (R-439): a lone player is splitting only when he hits NPCs or trades damage with a defender. A player left on the enemy's
             # ground by the others of his split, who then does neither while he is alone, is not splitting on (his mark, Men v hold 9:56: "he is running away from a
             # previous split to join mainteam; he is not splitting": the Hammer at hold's back door from 9:56, the Ranger gone home, 44 s without a hit until five of
@@ -1325,7 +1326,7 @@ def split_plays(M, K):
             full = (n >= max(6, alive_d - 1) and k < n) or went_home(p0, p1)
             full = full or tn is not None
             collapse = bool(came) and n >= k + 1 and short and pi > 0 and not full
-            whoA, whoD = [role[a] for a in Sp], [role[b] for b in Dp]
+            whoA, whoD = [role[a] for a in Sn], [role[b] for b in Dn]
             size = {1: "one player", 2: "two players", 3: "three players"}.get(k, f"{k} players")
             if tn is None: M._split_at.append({"tm": tm, "name": f"{m.tag[tm]}'s split from {clock(p0)}", "at": {times[i]: (frozenset(Ss[i]), frozenset(Ds[i])) for i in idx}})
             # R-487: a team in two even groups, both along the main flag path (this one forward at the enemy's front door, the other at home), is a push team and a
