@@ -154,6 +154,37 @@ FAMILY_WORDS = [
     "**a collapse** (more defenders than split players who come and go again); **the whole team**.", ""]
 
 
+def classic_fails(k):
+    """The Classic line's count of failing rows, each named (the readability test, round 9 item 8): a row on the owed list with the step that owes it
+    and what it is, any other by its id. The families job writes the names (tools/golden/families.sh `record`: key.owed, key.failing_not_owed); a run
+    file older than that carries the count alone, and the page says the names are not in it rather than leaving them out silently (R-460)."""
+    n = k.get("classic_fail") or 0
+    if not n: return "0 fail"
+    if "owed" not in k and "failing_not_owed" not in k: return f"{n} fail; this run's file does not name them"
+    owed = []
+    for o in k.get("owed") or []:                         # "<id>: owed by <step>, since <date>; <state>[ (<what>)]"
+        m = _re.match(r"(\S+): owed by (.+?), since (\S+); (\S+)(?: \((.*)\))?$", o)
+        if not m: owed.append(o); continue
+        rid, by, since, state, what = m.groups()
+        if state == "fails": owed.append(f"{rid}" + (f" ({what})" if what else "") + f", owed by {by} since {since}")
+    names = owed + [f"{rid}, not owed" for rid in k.get("failing_not_owed") or []]
+    if len(names) != n: names.append(f"the run counts {n}, its file names {len(names)}")
+    return f"{n} fail: " + "; ".join(names)
+
+
+def stand_in_weights():
+    """The stand-in's seven weights as the last run fitted them (cases.prices, stored in data/model/flag_cases.json under "prices"), in win points from an
+    even position, each with its spread across the ten groups of matches, and its own held-out test; said as missing when the file is not here."""
+    P = (_load(os.path.join(MODEL_DIR, "flag_cases.json")) or {}).get("prices")
+    if not P or len(P.get("beta") or []) != 7: return " The weights are not here (data/model/flag_cases.json holds no \"prices\" of seven)"
+    import cases as CS
+    parts = "; ".join(f"{name} {25 * b:+.1f} (spread {25 * sp:.1f})" for name, b, sp in zip(CS.PRICE, P["beta"], P["spread"]))
+    return (f". The last run's weights, in win points from an even position (fitted on {P['rows']:,} positions; the spread is across the ten groups "
+            f"of matches; each is the worth of being one unit ahead of the other team, so for the death penalty one death's worth less of it on the team, and for a pit NPC "
+            f"one more of theirs lost than of ours): {parts}. On matches the weights never saw they name the winner {100 * P['accuracy']:.0f}% of the time (log loss "
+            f"{P['logloss']}, against {P['logloss_strength_only']} from the strength gap alone)")
+
+
 def family_lines():
     import learning as LR
     both = os.path.isdir(os.path.join(MODEL_DIR, "prices_model"))
@@ -162,7 +193,7 @@ def family_lines():
     if run:
         k, t = run["key"], run["truths"]
         L += [f"Last read: {(run.get('matches') or 0) - (run.get('tests_only') or 0)} counted matches, {run.get('plays') or 0:,} plays, {run.get('errors')} stopped with an error; "
-              f"{k['classic_pass']} of the moments Denning graded Classic (the ones the engine must read as he did) read as he read them ({k['classic_fail']} fail); "
+              f"{k['classic_pass']} of the moments Denning graded Classic (the ones the engine must read as he did) read as he read them ({classic_fails(k)}); "
               f"{t['hold']} known truths (statements about the game he approved, which the plays must bear out) hold ({t['fail']} fail, {t['not_clear']} not clear, {t['too_few']} too few to call).", ""]
     L += ["One row a test. **Advice** = the call the nearest cases favoured, by how often it was each call, counted over the cases where the advice was clear. **Matched** = cases where the team's own call was "
           "that call, of the cases where the advice was clear. " + ("The two last columns say" if both else "The last column says") + " how the teams that matched the advice fared against those that did "
@@ -442,7 +473,7 @@ def render():
          "- A reading is a reading, not advice, until its own situation's test reads better. A test that reads worse is looked into before anything is built on it.", "",
          "- Every test figure is from matches the model or the advice never saw (held out by whole match).", "",
          "## Glossary (the measured terms in game language)", ""]
-    L += [f"- **{k}**: {v}" for k, v in GLOSSARY]
+    L += [f"- **{k}**: {v}" + (stand_in_weights() if k == "the stand-in" else "") for k, v in GLOSSARY]
     L += ["", "## The families (the macro answer)", ""] + FAMILY_WORDS + family_lines()
     L += ["## Execution (the micro answer)", ""] + execution_lines()
     L += ["## The deaths model: does this player die in the next 10 s?", ""] + deaths_lines()
