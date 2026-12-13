@@ -639,7 +639,7 @@ def _push_not_split(M, x, p):
     b, u = p["flagger"], int(p["t"]) - int(p["t"]) % SPLIT_STEP
     near = lambda v: bool(M.AL[b][v]) and any(M.AL[a][v] and M.P[a][v] and d(M.P[a][v], M.P[b][v]) < FIGHT_LINK for a in p["ids"])
     while u - SPLIT_STEP >= 0 and near(u - SPLIT_STEP): u -= SPLIT_STEP
-    return bool(M._flagger(b, 3 - p["tm"], u))
+    return bool(M._flagger(b, 3 - p["tm"], u, pushed=True))
 
 
 def _split_on_carrier(M, p, splits):
@@ -665,10 +665,13 @@ def push_plays(M, K):
         mine = [f for f in cand if (f["pick"] <= p["t"] if p["doing"] == "carrying" else f["pick"] >= p["t"])]      # at the spawn he may pick it up the second the push begins (RACK v chic 21:44)
         f = (mine or cand or [None])[0]
         key = (foe, f["pick"]) if f else (foe, p["t"])
+        rec = [p["role"], p["t"], p["t1"]]                                # the push record itself (the flagger, from, to): the play holds the records it tells, so that
+                                                                          # what reads a play's pushes takes these, never the records a time window happens to hold (HC v Men 20:06)
         if key in done:                                                   # a second push on the same flag: one play, everyone who pushed
-            q = done[key]
+            q, q2 = done[key]
             for r in p["roles"]:
                 if r not in q["who"]: q["who"].append(r)
+            q["pushes"].append(rec); q2["pushes"].append(rec)
             continue
         usual = _usual_arrival(M, foe)
         arrive = ((f["e"] - f["held_s"]) - max(f["pick"], f["s0"]) + (p["delay_s"] or 0)) if f and f["how"] == "captured" else None      # from when the flag is taken out: a flag kept at home before its run was not made late by the push (his mark, hook v hold 5:40: "a very very fast cap")
@@ -683,7 +686,7 @@ def push_plays(M, K):
         soh = bool(f and f["soh"])                                        # a Shadow of Haste run cannot be held against the usual run: set aside in the counts
         q = _play(M, "push flagger", "own", tm, p["t"], t1, p["roles"], scen, "Stop their flag, or make it 30% late", {},
                   any_of={"their flag is stopped": bool(stopped), "it arrives 30% or more later than usual": bool(late)}, beside=bes, pushers=n, main=bool(p["main"]), soh=soh)
-        done[key] = q; out.append(q)
+        q["pushes"] = [rec]; out.append(q)
         helped = bool(p["helped"])                                        # the flagger's side: send help, or flag through it
         on_time = f is not None and f["how"] == "captured" and not late
         tests = {"the flag gets in, less than 30% late": on_time}
@@ -691,6 +694,7 @@ def push_plays(M, K):
         out.append(_play(M, "flagger pushed", "own", foe, p["t"], t1, [p["role"]] + list(p["helped"]),
                          f"{M.m.tag[foe]}'s flagger ({p['role']}) is pushed by {n}; {M.m.tag[foe]} " + ("sends help (" + ", ".join(p["helped"]) + ")" if helped else "flags through it"),
                          "Get the flag in on time" + (", without losing a player for the help sent" if helped else ""), tests, beside=bes, helped=helped, soh=soh))
+        out[-1]["pushes"] = [rec]; done[key] = (q, out[-1])
     return out
 
 

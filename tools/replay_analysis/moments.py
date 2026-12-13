@@ -2489,14 +2489,22 @@ class Moments:
         """Backline monks among these players (a smiter is not one)."""
         return sum(1 for a in ids if backline_monk(self.m, a))
 
-    def _flagger(self, b, tm, t):
+    def _flagger(self, b, tm, t, pushed=False):
         """Is this player his team's flagger at second t: "carrying" its flag, or "going back" for it or "at the spawn"
-        within PUSHFLAG_AHEAD_S of picking it up. None otherwise."""
+        within PUSHFLAG_AHEAD_S of picking it up. None otherwise. `pushed`: asked by the push on a flagger (R-577), where he is
+        going back only for a flag that lies at his own flag spawn."""
         if not self.AL[b][t] or not self.P[b][t]: return None
         if self.carrying(b, t): return "carrying"
         if any(t < p <= t + PUSHFLAG_AHEAD_S for p in self.pick.get(b, ())):
             if self.spawn.get(tm) and d(self.P[b][t], self.spawn[tm]) < 2 * SPAWN_R: return "at the spawn"
-            if self.on_leg(b, t, ("run",)): return "going back"
+            # going back: on his way home for the flag (R-577), for the push on a flagger (`pushed`): the flag he picks up next lies at his own flag spawn. A runner
+            # who has just capped and next takes up a flag lying elsewhere (put down, or handed on to him) is not on his way home, and he is no flagger being pushed
+            # as he leaves the stand (HC v Team 5:24 to 5:48; Crew v hook 8:46, hook's Dervish two seconds after his cap, next takes a flag up off the ground at 9:30)
+            if self.on_leg(b, t, ("run",)):
+                if not pushed: return "going back"                 # (the flag lead and the counts of players away for the flag read the leg alone)
+                nxt = min(p for p in self.pick[b] if t < p <= t + PUSHFLAG_AHEAD_S)
+                u = min(max(int(nxt), 0), self.T)
+                if nxt < 2 or (self.spawn.get(tm) and self.P[b][u] and d(self.P[b][u], self.spawn[tm]) < SPAWN_R): return "going back"
         return None
 
     def flag_pushes(self):
@@ -2533,7 +2541,7 @@ class Moments:
             for b in st.players[foe]:
                 runs, cur, stood = [], None, 0
                 for t in range(0, T + 1, S):
-                    state = self._flagger(b, foe, t)
+                    state = self._flagger(b, foe, t, pushed=True)
                     on, onto = [], []
                     stood = stood + S if state == "carrying" and self.place_at(b, t)[0] == "stand" else 0
                     if stood >= HOLD_S: state = None                     # arrived: it has stood in hand at the stand for HOLD_S, a held flag in the fight there (R-377, R-486, R-573)
@@ -2568,7 +2576,7 @@ class Moments:
                     # R-418: he reaches his team with them still on him (the stretch ends only because he is no longer on his own): a hit or
                     # skill that lands as he arrives counts, and the push needs only PUSHFLAG_SHORT_S on his own
                     v = min(t1 + S, T)
-                    reached = self.AL[b][v] and bool(self._flagger(b, foe, v)) and any(self.AL[a][v] and d(self.P[a][v], self.P[b][v]) < PUSHFLAG_R for a in r["secs"])
+                    reached = self.AL[b][v] and bool(self._flagger(b, foe, v, pushed=True)) and any(self.AL[a][v] and d(self.P[a][v], self.P[b][v]) < PUSHFLAG_R for a in r["secs"])
                     acted, other = collections.Counter(), collections.Counter()
                     for u in range(t0 - 1, min(t1 + (PUSHFLAG_LATE_S if reached else 2), T) + 1):
                         for x, y in self.acts.get(u, ()):
