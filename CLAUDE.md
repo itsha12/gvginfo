@@ -154,5 +154,5 @@ matches page).
   HANDOFF, OPUS.md or to him.
 - A workflow's result (a Train batch, a trial) is read from GitHub, never assumed; a failed run is said as failed.
 - A queued item belongs to one session only; the coordinator gives the go-ahead.
-- Opus sessions follow `docs/OPUS.md`. Fable: at the start of a session read only the "For Fable" section of
-  `docs/OPUS.md`; never edit that file.
+- Opus sessions follow `docs/OPUS.md`. Fable Analysis reads `docs/fable/DIRECTION.md` first, then its brief;
+  `docs/OPUS.md` is Opus's page and Fable never edits it.
