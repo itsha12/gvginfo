@@ -280,9 +280,8 @@ matches. In 99 a player is already dead, and many of the rest are splits: the fl
   minutes). Their cap comes inside 60 s in 96 of 274 and inside 120 s in 145.
 - Our main team against theirs ten seconds after the arrival, both teams eight alive at the arrival (175): with their
   runner out and away from their main team, ours is larger in 30 of 46; with their flag at home, in 17 of 76; with
-  their runner walking inside their main team, in 7 of 49. **The eight against seven is there while their runner is
-  out alone, about two times in three, and not before.** A carrier inside their team is counted here as their eighth,
-  though he is no attacker (R-1086).
+  their runner walking inside their main team, in 7 of 49. Counted by the second in batch 6, with their carrier out of their
+  attack, where their runner walks makes little difference: see batch 6, which replaces this bullet's "two times in three".
 - The back-up's carrier is with our main team in 201 of 274 at ten seconds (150 having put the flag down at the
   stand, 51 holding it); 27 ahead of it on the push side, 27 on the way home, 18 at the stand away from it.
 
@@ -319,6 +318,54 @@ still not tested; not filed as a trade.**
 three of theirs dead, a backline monk of theirs alive, our team not in their base): too few** (45 cases of his line,
 16 with the fight state; 87 ran at once, 275 sent nobody inside 75 s). Of ten cases of his line read, three fit his
 picture loosely. Our monks' energy and their res ready are not cut. Closed as too few on this data.
+
+## Batch 6 (13 December; run on today's engine; source Fable Analysis 55's read 1, and the lead's hand-in `docs/opus/hypotheses-17.md`, which it corrects)
+
+Where the hand-in and the read differ, the read's verdict is the one here. The fight state is held on 554 of the counted
+games only ("on half"). "Attack" is a team's main team less any player holding a flag (R-1086, R-1100). "The flag game
+proper" is both teams at eight alive with no split out.
+
+**His turn, stay and play eight against seven in the shape (R-1149): the eight against seven is there and is brief;
+the kills from it are not shown. Leans. Not testable as a choice on this record.**
+- The count, in the flag game proper (117 of the 274 shapes): they pick up a middle 2 s after our back-up arrives and
+  their run lasts a middle 31 s. Our attack is the larger one in 40 to 42% of the seconds of their run (35% before
+  they pick up), wherever their runner walks; a full eight against seven or fewer in 10 to 14%. A stretch of ours
+  larger comes in 72 of 102 runs, starts at their pickup and lasts 11 s at the middle (a quarter 5 s or less, a
+  quarter 23 s or more).
+- Where the 175 stretches of all shapes end: a player joining or leaving a main team 76; their flag dropped or
+  returned 51; their cap 30; our back-up taken up 11; the window 4; a death 3.
+- Every second with the stand ours and their flag carried, flag game proper: with our back-up at the stand (8,558 s)
+  our attack is all eight in 39% of seconds and the larger one in 65%; with our own run under way (49,273 s) it is
+  never eight (the carrier is no attacker) and the larger one in 25%.
+- **Kills, back-up at the stand against our run under way: leans.** Per second in the flag game proper +0.13 kills a
+  minute held on the alive and the minute, +0.10 with the fight state (on half), +0.03 inside one match. Per pickup
+  of theirs (70 against 422) +0.29 kills in 60 s, +0.05 with the fight state, +0.08 inside one match. Own deaths: no
+  difference in the flag game proper.
+- A count, no case read, not a verdict: in the flag game proper with the stand ours and their flag carried, kills a
+  minute by our attack less theirs: level 0.08 (28,459 s); one more 0.34 (12,298 s); two or more 0.64 (5,361 s); one
+  fewer 0.09 with 0.51 own deaths a minute (7,366 s). Exactly eight against seven: 2,457 s in all the counted games
+  and 5 kills: too few.
+- In the shape teams already stay: the back-up's carrier is with the main team in 201 of 274 and on his way home in
+  27 (batch 5). The other choice has no cases. The turn is run again only if a commentary of his calls a stay, or
+  when the fetched matches are trained.
+
+**Their cap after their pickup, our back-up at the stand against our run under way: leans; a fact about the position,
+not a call.** Their cap inside 120 s: 30% against 81% in the flag game proper (-0.50 held on the alive and the
+minute; -0.41 with the fight state; -0.26 inside one match). Their first carry is 10 s or less in 22 of 70 pickups
+against 43 of 422, the flag then lying in their own base. With the longer carries only (48 against 379): -0.42,
+-0.36, and -0.09 inside one match. The two sides are different points in the flag game (a flag and a half up against
+about level).
+
+**The flag lead two minutes on: not filed.** The scoreboard's flag lead counts a back-up at the stand, so the two
+sides start from different levels.
+
+**T3 by place, a weapon character takes the flag up in his main team with both main teams in one fight, against a
+caster or a monk (972 against 1,394 carries in 676 matches; handed on or from the ground): holds on plain runs and
+hand-ons near a fight; closed.** His team makes 0.04 of a kill fewer in 20 s and 0.07 in 40 s, three ways (as
+R-1086: a weapon character carrying is out for offence); own deaths no difference (as R-1086: not likelier to die).
+The flag is in inside 30 s 16 points more often, three ways; 7 of 10 weapon cases read are a planned hand-on on the
+last leg, so that is where the hand-on happens and not a gain shown for the choice. **His call (taking the flag up
+inside a fight) is not isolated by place: 3 of 10 cases. T3 leaves the queue.**
 
 ## Filed 5 to 7 December
 
