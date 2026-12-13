@@ -34,7 +34,7 @@ Usage:  python3 npcpower.py bench            rebuild the benchmark over every ma
         python3 npcpower.py show [old]       print the rebuilt one (or the one the plays read)
         python3 npcpower.py deaths <id>      every NPC the players killed: seconds taken against the usual for its group of bars
         python3 npcpower.py <report id>      each player's class and his team's NPC damage as a group"""
-import collections, json, os, statistics, sys
+import collections, json, math, os, statistics, sys
 from common import REPO, SPLIT_STEP
 
 KINDS = ("footman", "archer", "knight", "bodyguard", "guild_lord")
@@ -286,13 +286,50 @@ SENTINELS_END = 480         # 8:00: every sentinel still standing dies then of i
 FINISH_S, FINISH_DMG = 25, 20   # a sentinel dying in the last FINISH_S before 8:00 with under FINISH_DMG of player damage was about to die anyway: listed, not counted (the print's rule, Claude's, his to overrule)
 
 
+def _stretches(v):
+    """The killing team's hits on one sentinel, [(second, player, amount)] sorted, cut into stretches by the rule the other NPC kills use (`kills`): hits
+    no more than ON_GAP_S apart. [[first hit, last hit, [(second, player, amount)]]]."""
+    out = []
+    for h in v:
+        if out and h[0] - out[-1][1] <= ON_GAP_S: out[-1][1] = h[0]; out[-1][2].append(h)
+        else: out.append([h[0], h[0], [h]])
+    return out
+
+
+def sentinel_points(M):
+    """The two fighting sentinels' places and whose back path each guards (round 9, step D, mend 2; Fable Analysis 45's read 1, section 2): his hall labels'
+    "Flame sentinel" points (`data/maps/labels/167.json`), each given the side whose drawn back-door route passes nearest it (`HallMap.door_routes`).
+    [{"pt": (x, y), "side": "A" or "B", "route_d": distance to that route}], or None without a labelled hall or points (said by the caller, R-460)."""
+    hall = M.hall
+    if hall is None: return None
+    from hallmap import _seg_dist
+    pts = [tuple(l["pts"][0]) for l in hall.labels if l["kind"] == "point" and l["type"] == "Flame sentinel" and l.get("pts")]
+    if not pts: return None
+    out = []
+    for p in pts:
+        near = sorted((min(_seg_dist(p, u, v) for u, v in zip(r, r[1:])), s) for s in "AB" for r in hall.door_routes[s]["back"] if len(r) > 1)
+        out.append({"pt": p, "side": near[0][1] if near else None, "route_d": round(near[0][0]) if near else None})
+    return out
+
+
 def sentinels(M):
     """The flame sentinels killed on Burning Isle (round 8, step 4; Fable Analysis 43's read 1, section 4; R-878). A sentinel is an unnamed agent (no NPC
     kind, no player) that casts Mantra of Recovery and is hit by players. Only two a game are ever hit in the opening (the print's keys 32 and 34);
     those two fight back (attacks and Phoenix on the players, in the raw record); the others only cast the Mantra. A sentinel that dies before 8:00
     after player damage is a kill, credited to the team that dealt it the most damage; a finish just before 8:00 is listed with `finish` and not
-    counted. Each row as `deaths`' rows, kind "sentinel", with no usual and no ratio: there is no benchmark for them yet. The sentinels have no track
-    in the replay (no place, no health): the group is read from its players' places alone."""
+    counted (its own test, on all player damage: FINISH_S, FINISH_DMG). Each row as `deaths`' rows, kind "sentinel", with no usual and no ratio: there
+    is no benchmark for them yet. The sentinels have no track in the replay (no place, no health): the group is read from its players' places alone.
+
+    Round 9, step D (Fable Analysis 45's read 1, section 2):
+      mend 1  the killing team's hits are read in stretches, by the rule the other NPC kills use (`_stretches`: hits no more than ON_GAP_S apart).
+              `t0` is the start of the last stretch, the kill, as in `kills`; `first_hit` (that team's first hit on it in the match) is kept beside it.
+              `stretches`: [{t0, t1 (its last hit, or the death for the last), who (its hitters), main_team, main_team_s}]. What it cost the main team
+              (R-1143: "looses a bit of time from mainteam") is `main_team_s`: each stretch's seconds times its group's players in the main team at its
+              start, summed; `main_team` the players in the main team in any stretch. `with` and `classes` are the kill's group (the last stretch's).
+      mend 2  `point`: the label point of the sentinel (`sentinel_points`), from where the kill's hitters stood at their hits (the middle of their
+              places): a game's kills are given the points together, the pairing with the least summed distance (two kills, two points); `point_d`
+              the distance; `guards`: the tag of the team whose back path it stands on (the side of the nearest back-door route). None with
+              `point_why` where not read (a finish is not placed)."""
     m, out = M.m, []
     cast = {r[2] for r in m.o["ev"] if r[1] in ("ca", "cs") and isinstance(r[2], int) and r[2] < len(m.A) and len(r) > 4 and r[4] == MANTRA}
     sent = {a for a in cast if not m.A[a].get("player") and not m.A[a].get("npc")}
@@ -307,6 +344,8 @@ def sentinels(M):
             for u, n, src, _ in v:
                 if src in pl: hits[tg].append((u, src, n))
     name = lambda a: f"{m.tag[m.team(a)]} {m.roles[a]}"
+    PTS = sentinel_points(M)
+    side_tag = {M.st.side.get(tm): m.tag[tm] for tm in M.st.teams}
     for x, td in sorted(died.items(), key=lambda z: z[1]):
         v = sorted(h for h in hits.get(x, ()) if h[0] <= td)
         if td >= SENTINELS_END or not v: continue
@@ -316,19 +355,52 @@ def sentinels(M):
         dmg = collections.Counter()
         for t, a, n in v:
             if m.team(a) == tm: dmg[a] += n
-        t0 = min(t for t, a, _ in v if m.team(a) == tm)
-        grp = _group(M, tm, {a for a in dmg if dmg[a] > 0}, (t0 + td) / 2)
+        S_ = _stretches([h for h in v if m.team(h[1]) == tm])
+        S_[-1][1] = td                                          # the kill runs to the death
+        t0 = S_[-1][0]
+        kw = {a for _, a, n in S_[-1][2] if n > 0}
+        grp = _group(M, tm, kw or {a for a in dmg if dmg[a] > 0}, (t0 + td) / 2)
         row = {"kind": "sentinel", "owner": None, "by": m.tag.get(tm), "t": round(td, 1), "t0": round(t0, 1), "seconds": round(td - t0, 1),
-               "first_hit": round(v[0][0], 1), "damage": round(sum(dmg.values())),
+               "first_hit": round(min(t for t, a, _ in v if m.team(a) == tm), 1), "damage": round(sum(dmg.values())),
                "who": [[name(a), round(n)] for a, n in dmg.most_common() if n > 0],
-               "with": sorted(name(a) for a in grp if dmg[a] <= 0), "classes": sorted(bar_class(m, a) for a in grp),
+               "with": sorted(name(a) for a in grp if a not in kw), "classes": sorted(bar_class(m, a) for a in grp),
                "rate": None, "usual": None, "usual_whole": None, "ratio": None, "agent": m.A[x].get("k")}
         if len(by) > 1: row["other_team_damage"] = {m.tag.get(t_): round(n) for t_, n in by.items() if t_ != tm}
         if td >= SENTINELS_END - FINISH_S and sum(by.values()) < FINISH_DMG: row["finish"] = True
-        u = min(int(t0) - int(t0) % SPLIT_STEP, M.T)            # what it cost the main team (R-1143: "looses a bit of time from mainteam"): its players in the group, and their seconds on it
-        main = [a for a in grp if a in M.main_team(tm, u)]
-        row["main_team"] = sorted(name(a) for a in main); row["main_team_s"] = round(len(main) * (td - t0), 1)
+        # mend 1: what it cost the main team, stretch by stretch (R-1143)
+        st_rows, main_all, cost = [], set(), 0.0
+        for s0, s1, hs in S_:
+            who = {a for _, a, n in hs if n > 0}
+            g = _group(M, tm, who, (s0 + s1) / 2) if who else set()
+            u = min(int(s0) - int(s0) % SPLIT_STEP, M.T)
+            main = [a for a in g if a in M.main_team(tm, u)]
+            secs = max(s1 - s0, 0.0)
+            main_all.update(main); cost += len(main) * secs
+            st_rows.append({"t0": round(s0, 1), "t1": round(s1, 1), "who": sorted(name(a) for a in who), "main_team": sorted(name(a) for a in main),
+                            "main_team_s": round(len(main) * secs, 1)})
+        row["stretches"] = st_rows
+        row["main_team"] = sorted(name(a) for a in main_all); row["main_team_s"] = round(cost, 1)
+        # mend 2: where the kill's hitters stood (the middle of their places at their hits); the point is given below, over the game's kills together
+        ps = [M.P[a][min(max(int(t), 0), M.T)] for t, a, n in S_[-1][2] if n > 0 and M.P[a][min(max(int(t), 0), M.T)]]
+        row["_c"] = (sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps)) if ps else None
         out.append(row)
+    # mend 2: each kill its label point. The hitters stand at casting or bow range, so the nearest point alone can give one point to both kills of a
+    # game (RACK v OG); the game's two sentinels are two points, so its kills are given the points together, the pairing with the least summed distance
+    # to where their hitters stood (decided by Claude: no threshold). A finish is not placed.
+    import itertools
+    for r in out:
+        r.update(point=None, point_d=None, guards=None, point_why=None)
+        if not PTS: r["point_why"] = "no Flame sentinel points in the hall's labels (or no labelled hall)"
+        elif r.get("finish"): r["point_why"] = "a finish, not counted: not placed"
+        elif r["_c"] is None: r["point_why"] = "no place for any hitter of the kill"
+    K = [r for r in out if r["point_why"] is None]
+    if K:
+        if len(K) <= len(PTS):
+            pick = min(itertools.permutations(range(len(PTS)), len(K)), key=lambda pm: sum(math.dist(PTS[j]["pt"], r["_c"]) for r, j in zip(K, pm)))
+        else: pick = [min(range(len(PTS)), key=lambda j: math.dist(PTS[j]["pt"], r["_c"])) for r in K]
+        for r, j in zip(K, pick):
+            r.update(point=list(PTS[j]["pt"]), point_d=round(math.dist(PTS[j]["pt"], r["_c"])), guards=side_tag.get(PTS[j]["side"]))
+    for r in out: r.pop("_c", None)
     return out
 
 
@@ -338,15 +410,37 @@ PATH_SENTINELS = 2          # the sentinels on the back path: only two a game ar
 def sentinel_splits(M, S):
     """Each split out by the back door before 8:00 on Burning Isle, and the sentinels dead or alive then (R-1143, his words: the sentinels "make it
     more difficult to run through the back path until they are dead, limiting split options"). A split is the engine's split attempt (`attempts`,
-    kind "split") whose way out is the back door, starting before 8:00. Each row: {team, t0 (the split's start), who, sentinels_dead (the kills before
-    it: which sentinel, by whom, when; a finish is no kill), sentinels_alive (of the PATH_SENTINELS)}. Nothing reads it (R-496)."""
+    kind "split") whose way in is the enemy's back door (the door it comes to), starting before 8:00. Each row: {team, t0 (the split's start), who,
+    sentinels_dead (the kills before it: which sentinel, by whom, when; a finish is no kill), sentinels_alive (of the PATH_SENTINELS)}.
+    Round 9, step D (Fable Analysis 45's read 1, section 2):
+      mend 2  `path`: the sentinel on this split's own path, the one guarding the back path of the team it splits on (`guards`, from `sentinels`):
+              {agent, state, by, t}. state "alive" (not killed by the split's start, nor on the way); "cleared before" (killed before the split
+              started, by another group or earlier); "killed on the way out" (mend 3); None with `path_why` where no kill or label says which.
+      mend 3  "killed on the way out": the split's own players killed it inside the split, its death in the split's span [t0, t1] by its team with
+              one or more of the kill's hitters among the split's players (RACK v OG 0:27: the four who split by the back door are the four who
+              kill sentinel 34). Nothing reads it (R-496)."""
     m, out = M.m, []
     dead = [r for r in S if not r.get("finish")]
     for x in M.attempts():
         if x.get("kind") != "split" or x.get("way") != "back door" or x["t0"] >= SENTINELS_END: continue
+        tm = x.get("tm"); team = x.get("team") or m.tag.get(tm)
+        who = sorted(f"{m.tag[m.team(a)]} {m.roles[a]}" for a in x.get("ids") or ())
         d = [{"agent": r["agent"], "by": r["by"], "t": r["t"]} for r in dead if r["t"] <= x["t0"]]
-        out.append({"team": x.get("team") or m.tag.get(x.get("tm")), "t0": x["t0"], "who": sorted(f"{m.tag[m.team(a)]} {m.roles[a]}" for a in x.get("ids") or ()),
-                    "sentinels_dead": d, "sentinels_alive": max(PATH_SENTINELS - len({z["agent"] for z in d}), 0)})
+        row = {"team": team, "t0": x["t0"], "who": who, "sentinels_dead": d, "sentinels_alive": max(PATH_SENTINELS - len({z["agent"] for z in d}), 0)}
+        foe_tag = m.tag.get(3 - tm) if tm in (1, 2) else None
+        mine = [r for r in dead if r.get("guards") is not None and r["guards"] == foe_tag]
+        unread = [r for r in dead if r.get("guards") is None and r["t"] <= x.get("t1", x["t0"])]
+        if foe_tag is None: row.update(path=None, path_why="the split's team is not read")
+        elif not mine and unread: row.update(path=None, path_why="a sentinel killed by then is not placed (" + (unread[0].get("point_why") or "no point") + ")")
+        elif not mine: row.update(path={"agent": None, "state": "alive", "by": None, "t": None}, path_why=None)
+        else:
+            r = min(mine, key=lambda r: r["t"])
+            kill_hitters = set((r.get("stretches") or [{}])[-1].get("who") or ())
+            if r["t"] < x["t0"]: state = "cleared before"
+            elif r["t"] <= x.get("t1", x["t0"]) and r["by"] == team and kill_hitters & set(who): state = "killed on the way out"
+            else: state = "alive"
+            row.update(path={"agent": r["agent"], "state": state, "by": r["by"], "t": r["t"]}, path_why=None)
+        out.append(row)
     return out
 
 
