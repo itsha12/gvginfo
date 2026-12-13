@@ -1025,6 +1025,94 @@ def stays(M, plays, deaths_rec):
             tells = ([] if STAY_HOLD_S is None else (["already under way"] if dw is not None and s_["s"] < dw else []) + (["held under 12 s"] if s_["s"] < STAY_HOLD_S else []))
             if tells: s_["flicker"] = tells
             out.append(s_); busy = end
+    # ---- step 4: what each stay stores (R9-8; batch-read-1.md 1.3 and 1.4). Flickers keep only what the checks read.
+    import killrate, json
+    from common import SOH_REMOVED
+    K = collections.defaultdict(list)
+    for r in killrate.seconds(M): K[r["t"]].append(r)
+    caps = sorted((round(c, 1), h) for c, h in st.caps if h in (1, 2) and c <= over)
+    boosts = [(round(b, 1), h) for b, h in M._boosts() if b <= over]
+    soh_bar = {a for tm in (1, 2) for a in players[tm] if any(m.sk(b) == "Shadow of Haste" for b in m.A[a].get("bar", []) if b)}
+    soh_day = M.day < SOH_REMOVED
+
+    def last_cap(tm, t): return max((c for c, h in caps if h == tm and c <= t), default=None)
+    def since(tm, t):
+        c = last_cap(tm, t); return None if c is None else round(t - c, 1)
+    def holder(t):
+        own, _s = st.stand_owner(t); return "A" if own == A_ else "B" if own == 3 - A_ else None
+    def at_point(t):
+        u = min(max(int(t), 0), over)
+        return {"spare_at_stand": spare(A_, u), "s_since_last_cap": {"A": since(A_, t), "B": since(3 - A_, t)}}
+
+    ENDED = {"sent home": ("sent home", "A"), "sent home: resed at home, takes it": ("sent home, resed at home", "A"),
+             "split A": ("split", "B"), "split B": ("split", "A"), "push A": ("push", "A"), "push B": ("push", "B"),
+             "back A": ("back on its own ground", "A"), "away A": ("players away", "A"), "away B": ("players away", "B"),
+             "over": ("the match over", None), "window": ("600 s read", None), "window (extract)": ("the replay's end", None)}
+    for s_ in out:
+        if "flicker" in s_: continue
+        A_, u, e = s_["tm"], s_["t0"], s_["t1"]
+        i = A_ - 1
+        how, by = ENDED[s_["why"].split(" (")[0]]
+        s_["ended"] = {"how": how, "by": by, "lord_or_pit": "(Lord/pit)" in s_["why"]}
+        cA = [c for c, h in caps if u < c <= e and h == A_]; cB = [c for c, h in caps if u < c <= e and h != A_]
+        s_["caps"] = {"A": cA, "B": cB}
+        s_["boosts"] = {"A": [b for b, h in boosts if u < b <= e and h == A_], "B": [b for b, h in boosts if u < b <= e and h != A_]}
+        lead = lambda v: S[min(v, N - 1)][3] if A_ == 1 else S[min(v, N - 1)][4]
+        tal = lambda v: (lambda z: None if z is None else (z if A_ == 1 else -z))(S[min(v, N - 1)][1])
+        s_["flag_lead"] = {"start": lead(u), "end": lead(e)}; s_["tally"] = {"start": tal(u), "end": tal(e)}
+        # the spare by the second, in runs: from, to (exclusive), "in hand", "on the ground" or None (no spare at the stand), its carrier
+        runs, cur = [], None
+        for v in range(u, e + 1):
+            sp = spare(A_, v) if v <= hi and at(v) is not None else None
+            f = S[min(v, N - 1)][2][i]
+            k = (sp, f[1] if sp == "in hand" else None)
+            if cur is None or (cur["spare"], cur["carrier"]) != k: cur = {"from": v, "to": v + 1, "spare": k[0], "carrier": k[1]}; runs.append(cur)
+            else: cur["to"] = v + 1
+        s_["spare_by_second"] = runs
+        # the terms (R-1086: a carrier is no attacker; R-1101: kills and own deaths apart), and the main fight's kill terms cells (R-1084)
+        pairs = {}
+        cells = {}
+        for v in range(u, e):
+            if v > hi or at(v) is None: continue
+            mA, mB = at(v)[i], at(v)[1 - i]
+            f, g = S[v][2][i], S[v][2][1 - i]
+            carA, carB = f[1] if f[0] in ("C", "S") else None, g[1] if g[0] in ("C", "S") else None
+            a_, b_ = min(len(mA - {carA}), 8), min(len(mB - {carB}), 8)
+            key = f"{a_}v{b_}"
+            p = pairs.setdefault(key, {"s": 0, "kills": 0, "own_deaths": 0})
+            p["s"] += 1
+            for r in K.get(v, ()):
+                if not r["main"]: continue
+                p["kills"] += len(r["kills"][A_]); p["own_deaths"] += len(r["kills"][3 - A_])
+                so, st_ = r["side"][A_], r["side"][3 - A_]
+                if "terms" not in so: continue
+                ck = json.dumps([list(so["terms"][:6]), list(st_["terms"][:6]) if "terms" in st_ else None])
+                c = cells.setdefault(ck, {"s": 0, "kills": 0, "own_deaths": 0})
+                c["s"] += 1; c["kills"] += len(r["kills"][A_]); c["own_deaths"] += len(r["kills"][3 - A_])
+        dd = lambda T_: sorted(round(td, 1) for a_ in players[T_] for td in st.death_times.get(a_, ()) if u <= td < e)
+        s_["terms"] = {"pairs": pairs, "deaths_anywhere": {"A": dd(A_), "B": dd(3 - A_)},
+                       "note": "attackers against attackers by the second (a carrier is no attacker, R-1086); kills and own deaths in the main fight apart (R-1101); every death of either side in the stay, wherever, beside"}
+        s_["kill_terms"] = {"cells": [[json.loads(k), v] for k, v in cells.items()],
+                            "note": "the main fight's seconds by killrate's terms, A's cell and B's (terms[:6]), with A's kills and deaths there; the usual kills on those terms need the table over the counted matches (R-1084, R-1089) and are not stored here"}
+        pkB = [v for v in range(u + 1, min(e, N - 1) + 1) if S[v][2][1 - i][0] == "C" and S[v - 1][2][1 - i][0] == "H"]
+        s_["B_stayed"] = [c for c in cB if e - c >= 60 and not any(c < p <= c + 60 for p in pkB)]
+        s_["B_pickups_at_home"] = pkB
+        # at the end (section 10 of the talk)
+        s_["at_end"] = dict(at_point(e), stand=holder(e), boost_in={"A": _boost_in(M, A_, e), "B": _boost_in(M, 3 - A_, e)})
+        # the two choice points, each at its own second; at each cap: the spare left or spent, the seconds since each team's last cap
+        s_["at_caps"] = [dict(at_point(c + 1), t=c, by="A" if h == A_ else "B", boost_in={"A": _boost_in(M, A_, c + 1), "B": _boost_in(M, 3 - A_, c + 1)}) for c, h in caps if u < c <= e]
+        leave = s_["t1"] if how.startswith("sent home") else None
+        s_["at_cap_over"] = [{"t": c, "s_to_leave_for_home": round(leave - c, 1) if leave is not None else None,
+                              "else_ended_by": None if leave is not None else how, "s_to_end": round(e - c, 1)} for c in cA]
+        s_["at_their_cap"] = []
+        for c in cB:
+            v = min(int(c) + 1, N - 1)
+            sp = spare(A_, v) if v <= hi and at(v) is not None else None
+            nxt = next((x for x in cA if x > c), None)
+            s_["at_their_cap"].append({"t": c, "spare_at_stand": sp, "s_to_our_cap_over": round(nxt - c, 1) if nxt is not None and sp else None,
+                                       "no_cap_over_before_end": bool(sp) and nxt is None})
+        # Shadow of Haste (R-456): before 22 October and either flag carried by a player with the skill on his bar, from 30 s before the start to the end
+        s_["soh"] = bool(soh_day and any(S[v][2][k][0] in ("C", "S") and S[v][2][k][1] in soh_bar for v in range(max(u - 30, 0), min(e, N - 1) + 1) for k in (0, 1)))
     out.sort(key=lambda s_: (s_["t0"], s_["tm"]))
     for j, s_ in enumerate(x for x in out if "flicker" not in x): s_["id"] = f"s{j}"
     return out

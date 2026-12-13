@@ -4789,6 +4789,11 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
         Sy = decisions.stays(M, P, ex.get("deaths"))                                                       # the stay (R-1151, R-1162; R9-8): a stored record, no play reads it (R-496)
         out["decisions"]["stays"] = decisions.named([x for x in Sy if "flicker" not in x], lambda a: _r4_name(m, a) if a in m.PL else a)
         out["decisions"]["stay_flickers"] = [[x["tm"], x["t0"], x["t1"], x["why"], x["flicker"], x["ends_at_start"]] for x in Sy if "flicker" in x]   # the flickers, not stays: kept for the checks only
+        for y in out["decisions"]["stays"]:                   # R-546 met (R9-8 step 5): an "after our cap" decision inside a stay is that stay's choice at A's cap over, carried by its id, no decision of its own
+            for c in y["at_cap_over"]:
+                d = next((d for d in out["decisions"]["decisions"] if d["kind"] == "after our cap" and d["tm"] == y["tm"] and abs(d["cap"] - c["t"]) < 0.05), None)
+                c["decision"] = d["id"] if d is not None else None
+                if d is not None: d["stay"] = y["id"]; d["counted"] = "in the stay: its choice at the cap over (R-546 met, R-1151)"
     return out
 
 
