@@ -155,7 +155,8 @@ energy, degen, execution; the last section says where every ruling no other page
   the lead itself) for kill threat; overcap at once or near their boost, spare flag in hand or on the ground near the
   stand, alike. It ends when the team sends any player home for a flag, or when it is no longer a solid 8v8 or 8v7 at
   the stand (a split by either team, a Lord push, another play); a kill does not end it; it counts when the other team
-  also stays after capping (R-1149, R-1151).
+  also stays after capping (R-1149, R-1151). A fight that moves onto their half of the field, the spare flag lying at
+  the stand and nobody in their base, is still the stay (R-1162).
 - A flag picked up is not a run to answer until its carrier commits to flagging (R-488; built: it leaves the base).
 - A flag brought up with the team is not a run (R-505): a team already in its base, with no fight on, walks a flag part
   of the way to its front door, sends nobody back for it, makes no serious attempt to cap and drops it at any
@@ -410,7 +411,9 @@ energy, degen, execution; the last section says where every ruling no other page
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
   engine names the split by who left the largest group; round 6, items 1 and 2.
-- Not a split: the last one or two of a main team that wiped, left behind (R-442). A group that went out to answer a
+- Not a split: the last one or two of a main team that wiped, left behind (R-442; R-439). But two players who stay on the
+  enemy's side after their push is driven out are a split (R-1163: ohno v One 11:26 to 13:16, its Ranger and Ritualist in One's pit and by
+  its back door). A group that went out to answer a
   split and follows it home stays the answer while the group it chases is in front of it, until that group is dead or
   back with its team; if it then stays on their ground and hits their NPCs or base, it is a split from that second
   (R-1092, refining review key s1-20, s1-26; Crew v hook 3:00 to 5:08, the game of 19 September). "Named by what it is

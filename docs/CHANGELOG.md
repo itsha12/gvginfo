@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-13 (Opus, R-1162 and R-1163 filed)
+- R-1162 the fight on their half of the field is still the stay (amends R-1151; table of record "as built"); R-1163 ohno v One 11:26 to 13:16, two left behind after a push are a split (DEFINITIONS both lines).
+- Review key g2-c553-missed-1 (ohno's Ranger and Ritualist, named from the replay), owed; main's key 321 Classic pass, 6 fail, all owed; next R-1164.
+
 ## 2026-12-13 (Opus, R-1158 to R-1161 filed: the coverage grid's four answers)
 - R-1158 no new grid row (HC v Men calls widen rows); R-1159 four stretches are missed splits; R-1160 question 3 fine for now; R-1161 the waiting rows as recommended (PLAN 12 replaced in place).
 - Review key set g2: four missed Classic split rows (players named from the replay), all owed; main's key 321 Classic pass, 5 fail, all owed; next R-1162.

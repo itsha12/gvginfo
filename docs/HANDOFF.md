@@ -25,11 +25,12 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1161, SO THE NEXT RULING IS R-1162)
+## State (2026-12-13; rulings to R-1163, SO THE NEXT RULING IS R-1164)
 - **Round 8 is on main** (123c0c94: `round-8` a6add43f in one piece, R-898, on his word, R-1147; the page 160d518d).
   Trial 49121425377 (trial-output 75f8eb61): 0 of 1,010 matches stopped; the key gate passes with one owed row.
-  On main's key: 321 Classic pass, 5 fail, all owed (`data/model/owed_rows.json`): f1-3d0f-13 (HC v cope 1:58) and set
-  g2's four missed splits (R-1159, grid question 2), owed by the next split build. The grid's four answered: R-1158 to R-1161.
+  On main's key: 321 Classic pass, 6 fail, all owed (`data/model/owed_rows.json`): f1-3d0f-13 (HC v cope 1:58) and set
+  g2's five missed splits (R-1159, grid question 2; R-1163, ohno v One 11:26), owed by the next split build. The grid's
+  four answered: R-1158 to R-1161. The stay on their half of the field: R-1162 (table of record "as built").
   Development check on main: run 49125228242. Readability test passed with two gaps (Next, item 1 g).
 - **The documents clean-up is done** (R-1146): 11 to 13's log in `docs/engine_notes/11-13-log.md`; DEFINITIONS' 6 safe sections.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1-5 in RESULTS; batch 6 filed (hypotheses-17), read owed.
