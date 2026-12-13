@@ -132,7 +132,10 @@ energy, degen, execution; the last section says where every ruling no other page
 - A team cannot capture its flag while it holds the stand: it waits for the other team to cap. A flag at the stand
   of the team that holds the stand is in hand, and that team is about a flag and a half ahead (R-482). What it does
   with it is a timing choice: get in position to overcap or keep the player in the fight; in position, cap at once
-  or hold and play on with eight without giving up a boost (R-486).
+  or hold and play on with eight without giving up a boost (R-486). His "1.5 flags up", where a team turns from
+  running again at each cap to staying and playing eight against seven, is that shape: the stand held, a back-up
+  flag in hand close to the stand, theirs not yet picked up or just picked up; the runner stays at the fight with the
+  spare flag. The shape is the ruling; its figure on R-408's tally is to be measured, not taken as 1.5 (R-1149).
 - A flag picked up is not a run to answer until its carrier commits to flagging (R-488; built: it leaves the base).
 - A flag brought up with the team is not a run (R-505): a team already in its base, with no fight on, walks a flag part
   of the way to its front door, sends nobody back for it, makes no serious attempt to cap and drops it at any
@@ -211,7 +214,9 @@ energy, degen, execution; the last section says where every ruling no other page
   player who travels with those players, such as the monk healing them; not a player who is only nearby because a
   fight with the flagger's helpers is happening there; and when the main team itself moves onto the flagger it is the
   whole team's push. A runner who has just capped and is hit as he leaves the stand is not yet the flagger: he is
-  from when he is on his way home for the flag (R-577). *As built:* a carrier whose flag has stood in hand at the stand for 15 s has arrived and is not
+  from when he is on his way home for the flag (R-577). A player waiting at his own footmen to be handed the flag is
+  not a flagger until he has it, and one enemy on him there is no flag push; before he has the flag a player is the
+  flagger only on his way home for a flag at his own spawn (R-1148; xxx v ohno 14:28). *As built:* a carrier whose flag has stood in hand at the stand for 15 s has arrived and is not
   pushed; on him means inside an aggro bubble of him for 6 s, or having left his own main team for him, or from
   range landing more on him than on the rest of his team (the caster at range is the push when nobody is nearer); a
   push begun on him on his own goes on while their main team stands on him on his own ground. It counts from 4 s
@@ -975,7 +980,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   (2026-12-11, what Fable reads and runs itself) are process, below. R-1117 to R-1122 (2026-12-11 and 12, his answers to Fable Analysis 39) are each named
   once below, under "Round 8's answers". R-1123 (amending R-1108) and R-1124 (2026-12-12) are cited under
   splits, above. R-1146 (2026-12-13, the documents clean-up) is process, below; R-1147 (round 8 lands with one row
-  owed) is named once below, under "Round 8's answers".
+  owed) is named once below, under "Round 8's answers". R-1148 and R-1149 (2026-12-13) are cited under flags, above;
+  R-1150 (the tested results as a page on the Model tab) is process, below.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
@@ -1019,11 +1025,12 @@ Every ruling in the register is either cited on a current page (this one, `docs/
     The engine's old pages on the Model tab: R-287 (the model page stays, R-873). Retired earlier by a later ruling:
     the blind test (R-284 by R-843), kiting in the model (R-283 by R-863). Not built and waiting: R-291 (healing on
     the pit NPCs by which NPC and what kind of heal: REDESIGN.md, "What waits").
-- **Process, carried by `CLAUDE.md` and the notes** (34): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
+- **Process, carried by `CLAUDE.md` and the notes** (35): R-006, R-190 to R-193, R-218 to R-230, R-233 to R-239,
   R-266 to R-269, R-275, R-277, R-470, R-490, R-647, R-648, R-660, R-663, R-859, R-865, R-870, R-1115 (round 7 builds
   no Step 8), R-1146 (the documents clean-up of 13 December: pages trimmed, nothing deleted, every ruling and section
   number kept; `CLAUDE.md` cut, lifting WORKFLOW's "left as it is"), R-1028 as amended by R-1116 (Fable reads output an Opus session produced and runs only one-game
-  checks itself; in `docs/WORKFLOW.md`, "Holding these rules" (5)). How Claude works (the
+  checks itself; in `docs/WORKFLOW.md`, "Holding these rules" (5)), R-1150 (the tested results shown on the Model tab
+  as `docs/fable/RESULTS.md` stands, results only, no report wording; Report lane). How Claude works (the
   goal, no guessed weights, white box, every why from data, the report after a batch, terms, one bundled change, the
   model page, the readability test, how his marks are used) and his decisions on the order of work. Each is in force
   in the words of `CLAUDE.md` or of `docs/ENGINE_NOTES.md`, sections 1 to 7, 9 and 30 to 35.
