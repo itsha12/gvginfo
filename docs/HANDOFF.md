@@ -32,7 +32,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1175, SO THE NEXT RULING IS R-1176)
+## State (2026-12-13; rulings to R-1178, SO THE NEXT RULING IS R-1179)
 - **Round 9 is on main** (b1c8aec1: `round-9` 7f9dd71c in one piece, R-898, under his standing authority; the page,
   the plays digest and the coverage tool 7540495f). Joined: who defends a split in the plays (R9-1), what the nearest
   monk was doing on a death with no monk in reach and two silent skips made loud (R9-2), H29's words, TA's and TB's

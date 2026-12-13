@@ -1442,7 +1442,7 @@
    "kinds": [
     "STATE"
    ],
-   "said": "Both teams play for 28:00, so NPCs matter most. HC's Dervish balls a knight on an archer and takes the knight. Men have more death penalty; HC a clear NPC lead, so HC breaks the Lord's guard with three and Men need many more.",
+   "said": "Both teams play for 28:00, so NPCs matter most. Men's Dervish balls HC's knight on an archer and takes the knight (23:28). Men have more death penalty; HC a clear NPC lead, so HC breaks the Lord's guard with three and Men need many more.",
    "inputs": {
     "lord": {
      "HC": "plays for 28:00",
@@ -1452,7 +1452,7 @@
      "Men": "more"
     }
    },
-   "note": "the transcript misprints 'thirty-three minutes' for about 23:30"
+   "note": "the transcript misprints 'thirty-three minutes' for about 23:30; corrected 2026-12-13: the note first had HC's Dervish taking the knight, but the record has Men's Dervish hitting HC's knight and an archer together from 23:00 and HC's knight dying at 23:28, while HC's Dervish hits Men's knight, which lives to 28:02 (lord-proposal-cold-2, mend 1)"
   },
   {
    "call": "HM57",
