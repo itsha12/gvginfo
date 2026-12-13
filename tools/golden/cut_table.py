@@ -27,7 +27,8 @@ of `players` at some time, with `n` players in all or `n` on it at a second of t
   two splits  two records of the team are on at one such second, one for each of `groups` ({players, n, door} as for split).
   joins       `player` comes onto a record of the team, which was on before him, at a second of t.
   leaves      `player` goes off a record of the team, which goes on after him, at a second of t.
-  name        the team's name holds all of `includes` at such a second, or is exactly `players` if given. The name read is his order
+  name        the team's name holds all of `includes` at such a second, or is exactly `players` if given; it holds none of `excludes`
+              and only players of `within` (a name of nobody counts); with how "every", at every reading of t (over the stretch). The name read is his order
               (`name_label`, R-1129 to R-1133) where the run has it, else `main_team` as told (`--name auto`, the default); `--name name` or
               `--name label` reads one of them.
 A game not in the dump is reported, never counted as met or failed (R-460)."""
@@ -149,11 +150,20 @@ def met(L, G, name="auto"):
         src = name if name != "auto" else ("label" if (G.get("label") or {}).get(L["team"]) else "name")
         N = (G.get(src) or {}).get(L["team"])
         if not N: return False, f"no {src} in the dump"
-        for u in _grid(t):
-            if u // 2 >= len(N): break
-            who = N[u // 2]
-            if L.get("players") is not None and sorted(who) == sorted(L["players"]): return True, f"at {cl(u)}"
-            if L.get("includes") and all(has(who, p) for p in L["includes"]): return True, f"at {cl(u)}"
+        def ok_at(who):
+            if L.get("players") is not None and sorted(who) != sorted(L["players"]): return False
+            if L.get("includes") and not all(has(who, p) for p in L["includes"]): return False
+            if L.get("excludes") and any(has(who, p) for p in L["excludes"]): return False
+            if L.get("within") is not None and not all(any(p in w for p in L["within"]) for w in who): return False
+            return True
+        us = [u for u in _grid(t) if u // 2 < len(N)]
+        if L.get("how", "at") == "every":                     # over the stretch: every reading of t
+            bad = [u for u in us if not ok_at(N[u // 2])]
+            if us and not bad: return True, f"{len(us)} of {len(us)} readings"
+            u = bad[0] if bad else _grid(t)[0]
+            return False, f"{len(us) - len(bad)} of {len(us)} readings; first not at {cl(u)}: {', '.join(N[u // 2]) if u // 2 < len(N) else '?'}"
+        for u in us:
+            if ok_at(N[u // 2]): return True, f"at {cl(u)}"
         u = _grid(t)[0]
         return False, f"{cl(u)}: {', '.join(N[u // 2]) if u // 2 < len(N) else '?'}"
     raise ValueError(f"cut_table: unknown kind {k!r} on {L['id']}")

@@ -1,5 +1,5 @@
 {
- "about": "The test table of round 8, step 4-i (Fable Analysis 42's read 5, section 3): each line is one thing Denning marked about who is away at a second, read against a run's split and push records (Moments.attempts) and the told name; it changes nothing in the engine. Checker: tools/golden/cut_table.py. Lines come only from his words: the Classic rows of split plays in the development games (and the numbers rows among the 17 that failed on r8-cut first), set 4's cards, R-1124, R-1129 and set 5's cards 7, 14 and 15; each cites its source. Kinds: split (these players, or this many, are one split of the team at some second of t), no split, two splits, joins, leaves, name (the team's name at some second of t is these players, or includes them). The stop of 4-i: on r8-label c4f54856's records every line drawn from a Classic row is met (every such row passes there, or fails only on who defends, step 5's); a line that was not is mended (`mended`: what of it was left out) or moved to `left_out`, named, with what the records hold. Drawn from main's review key at 75261d1e (his set-5 words in its six rows).",
+ "about": "The test table of round 8, step 4-i (Fable Analysis 42's read 5, section 3): each line is one thing Denning marked about who is away at a second, read against a run's split and push records (Moments.attempts) and the told name; it changes nothing in the engine. Checker: tools/golden/cut_table.py. Lines come only from his words: the Classic rows of split plays in the development games (and the numbers rows among the 17 that failed on r8-cut first), set 4's cards, R-1124, R-1129 and set 5's cards 7, 14 and 15; each cites its source. Kinds: split (these players, or this many, are one split of the team at some second of t), no split, two splits, joins, leaves, name (the team's name at some second of t is these players, or includes them). The stop of 4-i: on r8-label c4f54856's records every line drawn from a Classic row is met (every such row passes there, or fails only on who defends, step 5's); a line that was not is mended (`mended`: what of it was left out) or moved to `left_out`, named, with what the records hold. Drawn from main's review key at 75261d1e (his set-5 words in its six rows). Set 6's lines (key set p7, his marks of 2026-12-13 on which part is the main team, filed on main 8a97e892) are added as name lines read over the card's stretch (`how` every: the name at every reading of t includes the part he chose; where he named no clear main team, it holds none of the split's players and only those he would name), with the splits and the flag run his words name on cards 5 and 10. They are his newer marks on the name and are not required to be met on r8-label: they test the label.",
  "version": 1,
  "lines": [
   {
@@ -5984,6 +5984,334 @@
     "ruling": "R-1129",
     "words": "the 7 Monk, Ritualist 2 and AoB Derv who stay at hold's back door are Men's main team, not a split (f1-572c-44 as he first marked it)",
     "basis": "his ruling"
+   }
+  },
+  {
+   "id": "L253",
+   "rid": "368cb5d2-f517-5137-ae27-0607789747a8",
+   "match": "hdm v Men, Uncharted Isle",
+   "team": "Men",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    298,
+    366
+   ],
+   "includes": [
+    "7 Monk",
+    "AoB Derv",
+    "Mesmer"
+   ],
+   "source": {
+    "row": "p7-1",
+    "set": "p7",
+    "card": "set-6 card 1",
+    "mark": "a",
+    "words": "'the three at the stand with the 7 Monk': Men's main team over the stretch is 7 Monk, AoB Derv, Mesmer.",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L254",
+   "rid": "9eb315c2-bb0f-54aa-ae59-20db911cdbed",
+   "match": "ohno v Book, Corrupted Isle",
+   "team": "ohno",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    878,
+    938
+   ],
+   "includes": [
+    "7 Monk",
+    "Hammer A",
+    "Prot"
+   ],
+   "source": {
+    "row": "p7-2",
+    "set": "p7",
+    "card": "set-6 card 2",
+    "mark": "a",
+    "words": "'the three at Book's front door with the 7 Monk': ohno's main team over the stretch is 7 Monk, Hammer A, Prot.",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L255",
+   "rid": "427c825b-7e7f-54f4-aba9-7de41c9fcbaf",
+   "match": "cope v Team, Isle of Jade",
+   "team": "cope",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    202,
+    228
+   ],
+   "includes": [
+    "7 Monk",
+    "Prot",
+    "Mes/A"
+   ],
+   "source": {
+    "row": "p7-4",
+    "set": "p7",
+    "card": "set-6 card 4",
+    "mark": "a",
+    "words": "'the four or five at Team's back door with the 7 Monk': cope's main team over the stretch is the part at Team's back door: the 7 Monk, Prot and Mes/A with one or both Stand Mes (Stand Mes 2 until about 3:36, Stand Mes 1 from 3:32).",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L256",
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted Isle",
+   "team": "cope",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    240,
+    274
+   ],
+   "excludes": [
+    "8 Monk",
+    "Hammer",
+    "Ranger",
+    "Prot",
+    "Mesmer"
+   ],
+   "source": {
+    "row": "p7-5",
+    "set": "p7",
+    "card": "set-6 card 5",
+    "mark": "c",
+    "words": "his words '8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split. cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB.': no player of the split in the main team",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L257",
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted Isle",
+   "team": "cope",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    240,
+    274
+   ],
+   "within": [
+    "7 Monk",
+    "Necromancer",
+    "AoB Derv"
+   ],
+   "source": {
+    "row": "p7-5",
+    "set": "p7",
+    "card": "set-6 card 5",
+    "mark": "c",
+    "words": "his words '8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split. cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB.': the main team, if one is named, is 7 Monk, Necromancer, AoB Derv",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L258",
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted Isle",
+   "team": "cope",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    240,
+    274
+   ],
+   "players": [
+    "8 Monk",
+    "Hammer",
+    "Ranger",
+    "Prot",
+    "Mesmer"
+   ],
+   "source": {
+    "row": "p7-5",
+    "set": "p7",
+    "card": "set-6 card 5",
+    "mark": "c",
+    "words": "cope's split of five round the back at Apes's back door.",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L259",
+   "rid": "457b3a21-b67f-5164-a70d-adfd73423fcf",
+   "match": "NwAy v SKT, Isle of Solitude",
+   "team": "SKT",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    750,
+    846
+   ],
+   "includes": [
+    "AoB Derv",
+    "Ranger",
+    "Mesmer",
+    "Prot",
+    "Ritualist"
+   ],
+   "source": {
+    "row": "p7-6",
+    "set": "p7",
+    "card": "set-6 card 6",
+    "mark": "b",
+    "words": "'the five at NwAy's front door' (This one is different only becaus they only have 2 monks (and 1 8 rit). In 2 monk comps, the rule of 7 monk sometimes doesn't work.): SKT's main team over the stretch is AoB Derv, Ranger, Mesmer, Prot, Ritualist.",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L260",
+   "rid": "26fe2851-0355-5e98-a698-eed9daf582a9",
+   "match": "옷옷옷옷 v Men, Isle of Jade",
+   "team": "옷옷옷옷",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    194,
+    214
+   ],
+   "includes": [
+    "7 Monk",
+    "Prot"
+   ],
+   "source": {
+    "row": "p7-7",
+    "set": "p7",
+    "card": "set-6 card 7",
+    "mark": "a",
+    "words": "'the 7 Monk and Prot': 옷옷옷옷's main team over the stretch is 7 Monk, Prot.",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L261",
+   "rid": "bb669b6f-5c52-589e-a4ed-1c621556c9a4",
+   "match": "RACK v chic, Imperial Isle",
+   "team": "RACK",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    1608,
+    1638
+   ],
+   "includes": [
+    "7 Monk",
+    "Hammer A",
+    "Ranger"
+   ],
+   "source": {
+    "row": "p7-9",
+    "set": "p7",
+    "card": "set-6 card 9",
+    "mark": "c",
+    "words": "'the three in chic's pit with the 7 Monk': RACK's main team over the stretch is 7 Monk, Hammer A, Ranger.",
+    "basis": "his choice"
+   }
+  },
+  {
+   "id": "L262",
+   "rid": "25a90723-16b6-533d-a15d-570d9901c8a7",
+   "match": "BcS v hook, Isle of Weeping Stone",
+   "team": "BcS",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    996,
+    1016
+   ],
+   "excludes": [
+    "Dervish",
+    "Mesmer",
+    "Prot",
+    "Air Ele"
+   ],
+   "source": {
+    "row": "p7-10",
+    "set": "p7",
+    "card": "set-6 card 10",
+    "mark": "not marked",
+    "words": "his words 'Dervish, Mesmer and Prot are a split. Air ele is solo running flag. Mainteam (if there is one) is 7 monk and 8 monk).': no player of the split in the main team",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L263",
+   "rid": "25a90723-16b6-533d-a15d-570d9901c8a7",
+   "match": "BcS v hook, Isle of Weeping Stone",
+   "team": "BcS",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    996,
+    1016
+   ],
+   "within": [
+    "7 Monk",
+    "8 Monk"
+   ],
+   "source": {
+    "row": "p7-10",
+    "set": "p7",
+    "card": "set-6 card 10",
+    "mark": "not marked",
+    "words": "his words 'Dervish, Mesmer and Prot are a split. Air ele is solo running flag. Mainteam (if there is one) is 7 monk and 8 monk).': the main team, if one is named, is 7 Monk, 8 Monk",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L264",
+   "rid": "25a90723-16b6-533d-a15d-570d9901c8a7",
+   "match": "BcS v hook, Isle of Weeping Stone",
+   "team": "BcS",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    996,
+    1016
+   ],
+   "players": [
+    "Dervish",
+    "Mesmer",
+    "Prot"
+   ],
+   "source": {
+    "row": "p7-10",
+    "set": "p7",
+    "card": "set-6 card 10",
+    "mark": "not marked",
+    "words": "BcS's split of three in hook's pit.",
+    "basis": "his words"
+   }
+  },
+  {
+   "id": "L265",
+   "rid": "25a90723-16b6-533d-a15d-570d9901c8a7",
+   "match": "BcS v hook, Isle of Weeping Stone",
+   "team": "BcS",
+   "kind": "no split",
+   "t": [
+    996,
+    1016
+   ],
+   "players": [
+    "Air Ele"
+   ],
+   "n": 1,
+   "source": {
+    "row": "p7-10",
+    "set": "p7",
+    "card": "set-6 card 10",
+    "mark": "not marked",
+    "words": "BcS's Air Ele is on a flag run, not a split.",
+    "basis": "his words"
    }
   }
  ],
