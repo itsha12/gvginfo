@@ -8,15 +8,16 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-1. **Fable Analysis 44's two questions** (`docs/fable/fa44-read-1.md` section 5, 12 Dec). Said to him: the work on
-   which part is "the main team" stops; the plays keep round 8's base (317 of 322 rows), his order kept as a stored word.
-   Q1, how round 8 ends: (a) one more build, who defends a split put into the plays, then join, trial, his marking;
-   (b) close now; (c) keep adding. Recommended a. Q2, round 9: (a) the decision record scored against his commentary,
-   the Lord push's decisions, a dividing team by parts and places, the usual result on each decision; (b) the cut by
-   place, then the name. Recommended a (cold read of the round 9 list before it is built).
-2. Answered: Fable Analysis 43's two questions answered (R-1142, R-1143, 12 Dec).
-3. Later: a second commentary (yes, later, a different match; read by nobody until round 8's plays are frozen; an Opus
-   builder lists three candidates: Solitude or Meditation, split-heavy, not Men or HC, on Tolkano).
+1. **Restart the app** (Python 3.14 is now the PC's default; sessions pick it up only after a restart). Not yet:
+   wait until step A (the join of round 8, its trial run 49060653224, then the readability test) hands in.
+2. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
+   the build, one Opus lead (batch 1: reruns of five held results, the mends, H49-H61's pages, first tests); the queue
+   first, then a second commentary and/or a new blind set.
+3. Later: a second commentary match. Recommended RACK v MBP (Meditation, 4 Nov), split-heavy, not Men or HC; after
+   step B's print of his HC v Men calls is read (step 6 of fa46-read-1's road).
+4. Answered 12 Dec: Fable Analysis 44's two questions ("I have no idea what is best approach ... keep building some
+   more steps": fa45-read-1, join now, steps A to G); his questions on the name step, his marks and wasted work
+   (fa46-read-1, the eleven steps to a ready engine); Fable Analysis 43's two questions (R-1142, R-1143).
 **Answered 12 Dec: R-1123 (a), R-1124 (agree), R-1125 (a), R-1126 (b), R-1127, R-1128. Answered 11-12 Dec (filed as R-1117 on, with the key's p5 rows, by builder 4):** card 15 "Just not a clear
 reading that I can make" (no check); card 17 "No one attacking and it's short"; card 1 "c)" (Dz's split of one, hold's
 Ritualist defending: round 7's own loss, like card 6); round 8 "Yes"; walked distance "a), maybe c)"; deaths with no
@@ -31,7 +32,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it). Notes folder (private,
 local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (coord-pending.md lists what waits).
 
-## State (2026-12-12, late; rulings to R-1143, SO THE NEXT RULING IS R-1144)
+## State (2026-12-13; rulings to R-1145, SO THE NEXT RULING IS R-1146)
 - **Round 7 is on main** (427da29f): the main-team rebuild, both switches on by default. Review key: 322 Classic plus
   sets p5, p6 (his set-5 marks, who defends a split) and p7 (his set-6 marks, which part is the main team); on r8-label
   c4f54856, 317 Classic pass and 5 fail, the five that wait on the cut and the defence.
