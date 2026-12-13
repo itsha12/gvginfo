@@ -1,0 +1,1266 @@
+{
+ "about": "NPC damage by kind of bar (R-433; npcpower.py): damage a second added by one player of a class to a group that is on a kind of NPC (he is with it whether he hits or not), and the damage it takes to kill one. A class under the floor on a kind takes the pooled rate.",
+ "matches": 1007,
+ "floor": 30,
+ "to_kill": {
+  "guild_lord": {
+   "damage": 2648,
+   "n": 864
+  },
+  "archer": {
+   "damage": 526,
+   "n": 4517
+  },
+  "bodyguard": {
+   "damage": 550,
+   "n": 1079
+  },
+  "knight": {
+   "damage": 648,
+   "n": 2427
+  },
+  "footman": {
+   "damage": 510,
+   "n": 2716
+  }
+ },
+ "pooled": {
+  "footman": 8.8,
+  "archer": 11.6,
+  "knight": 11.4,
+  "bodyguard": 16.9,
+  "guild_lord": 17.4
+ },
+ "classes": {
+  "Backline (heals and prots)": {
+   "players": 5672,
+   "footman": {
+    "dps": 0.5,
+    "dps_hitting": 7.1,
+    "hitting": 0.07,
+    "seconds": 81463,
+    "stretches": 5850,
+    "matches": 682
+   },
+   "archer": {
+    "dps": 0.9,
+    "dps_hitting": 10.2,
+    "hitting": 0.09,
+    "seconds": 71313,
+    "stretches": 6509,
+    "matches": 867
+   },
+   "knight": {
+    "dps": 0.7,
+    "dps_hitting": 8.9,
+    "hitting": 0.08,
+    "seconds": 58960,
+    "stretches": 3831,
+    "matches": 727
+   },
+   "bodyguard": {
+    "dps": 3.3,
+    "dps_hitting": 12.5,
+    "hitting": 0.27,
+    "seconds": 9745,
+    "stretches": 971,
+    "matches": 418
+   },
+   "guild_lord": {
+    "dps": 4.1,
+    "dps_hitting": 10.8,
+    "hitting": 0.38,
+    "seconds": 54103,
+    "stretches": 2142,
+    "matches": 805
+   }
+  },
+  "Mesmer": {
+   "players": 2660,
+   "footman": {
+    "dps": 4.0,
+    "dps_hitting": 25.4,
+    "hitting": 0.16,
+    "seconds": 42675,
+    "stretches": 3064,
+    "matches": 657
+   },
+   "archer": {
+    "dps": 5.4,
+    "dps_hitting": 25.0,
+    "hitting": 0.22,
+    "seconds": 40391,
+    "stretches": 3765,
+    "matches": 823
+   },
+   "knight": {
+    "dps": 5.0,
+    "dps_hitting": 27.3,
+    "hitting": 0.18,
+    "seconds": 41457,
+    "stretches": 2623,
+    "matches": 767
+   },
+   "bodyguard": {
+    "dps": 6.9,
+    "dps_hitting": 22.4,
+    "hitting": 0.31,
+    "seconds": 6998,
+    "stretches": 777,
+    "matches": 461
+   },
+   "guild_lord": {
+    "dps": 7.9,
+    "dps_hitting": 18.4,
+    "hitting": 0.43,
+    "seconds": 38106,
+    "stretches": 1502,
+    "matches": 762
+   }
+  },
+  "Dervish": {
+   "players": 1298,
+   "footman": {
+    "dps": 23.5,
+    "dps_hitting": 36.0,
+    "hitting": 0.65,
+    "seconds": 30877,
+    "stretches": 2140,
+    "matches": 506
+   },
+   "archer": {
+    "dps": 16.5,
+    "dps_hitting": 30.2,
+    "hitting": 0.55,
+    "seconds": 30013,
+    "stretches": 2377,
+    "matches": 578
+   },
+   "knight": {
+    "dps": 27.7,
+    "dps_hitting": 37.5,
+    "hitting": 0.74,
+    "seconds": 32073,
+    "stretches": 1929,
+    "matches": 577
+   },
+   "bodyguard": {
+    "dps": 23.5,
+    "dps_hitting": 35.1,
+    "hitting": 0.67,
+    "seconds": 7363,
+    "stretches": 748,
+    "matches": 406
+   },
+   "guild_lord": {
+    "dps": 25.4,
+    "dps_hitting": 34.7,
+    "hitting": 0.73,
+    "seconds": 27857,
+    "stretches": 1245,
+    "matches": 532
+   }
+  },
+  "Hammer warrior": {
+   "players": 1120,
+   "footman": {
+    "dps": 7.1,
+    "dps_hitting": 17.1,
+    "hitting": 0.41,
+    "seconds": 22912,
+    "stretches": 1687,
+    "matches": 443
+   },
+   "archer": {
+    "dps": 10.5,
+    "dps_hitting": 25.1,
+    "hitting": 0.42,
+    "seconds": 23573,
+    "stretches": 2112,
+    "matches": 572
+   },
+   "knight": {
+    "dps": 8.2,
+    "dps_hitting": 17.8,
+    "hitting": 0.46,
+    "seconds": 24605,
+    "stretches": 1648,
+    "matches": 501
+   },
+   "bodyguard": {
+    "dps": 22.6,
+    "dps_hitting": 38.4,
+    "hitting": 0.59,
+    "seconds": 5692,
+    "stretches": 650,
+    "matches": 395
+   },
+   "guild_lord": {
+    "dps": 25.7,
+    "dps_hitting": 36.0,
+    "hitting": 0.71,
+    "seconds": 23265,
+    "stretches": 957,
+    "matches": 509
+   }
+  },
+  "Smiting monk": {
+   "players": 910,
+   "footman": {
+    "dps": 13.4,
+    "dps_hitting": 41.4,
+    "hitting": 0.32,
+    "seconds": 11482,
+    "stretches": 1034,
+    "matches": 206
+   },
+   "archer": {
+    "dps": 19.2,
+    "dps_hitting": 42.2,
+    "hitting": 0.46,
+    "seconds": 15107,
+    "stretches": 1898,
+    "matches": 300
+   },
+   "knight": {
+    "dps": 17.3,
+    "dps_hitting": 42.2,
+    "hitting": 0.41,
+    "seconds": 14752,
+    "stretches": 1238,
+    "matches": 278
+   },
+   "bodyguard": {
+    "dps": 20.2,
+    "dps_hitting": 40.5,
+    "hitting": 0.5,
+    "seconds": 2931,
+    "stretches": 310,
+    "matches": 154
+   },
+   "guild_lord": {
+    "dps": 24.4,
+    "dps_hitting": 36.9,
+    "hitting": 0.66,
+    "seconds": 13233,
+    "stretches": 661,
+    "matches": 208
+   }
+  },
+  "Air elementalist": {
+   "players": 780,
+   "footman": {
+    "dps": 15.6,
+    "dps_hitting": 32.9,
+    "hitting": 0.47,
+    "seconds": 11415,
+    "stretches": 964,
+    "matches": 238
+   },
+   "archer": {
+    "dps": 19.8,
+    "dps_hitting": 36.8,
+    "hitting": 0.54,
+    "seconds": 20922,
+    "stretches": 2243,
+    "matches": 325
+   },
+   "knight": {
+    "dps": 17.6,
+    "dps_hitting": 33.7,
+    "hitting": 0.52,
+    "seconds": 12982,
+    "stretches": 1139,
+    "matches": 266
+   },
+   "bodyguard": {
+    "dps": 20.7,
+    "dps_hitting": 36.8,
+    "hitting": 0.56,
+    "seconds": 4548,
+    "stretches": 525,
+    "matches": 181
+   },
+   "guild_lord": {
+    "dps": 23.7,
+    "dps_hitting": 37.2,
+    "hitting": 0.64,
+    "seconds": 13282,
+    "stretches": 745,
+    "matches": 209
+   }
+  },
+  "Ritualist": {
+   "players": 651,
+   "footman": {
+    "dps": 14.9,
+    "dps_hitting": 26.1,
+    "hitting": 0.57,
+    "seconds": 17806,
+    "stretches": 1111,
+    "matches": 310
+   },
+   "archer": {
+    "dps": 16.7,
+    "dps_hitting": 24.0,
+    "hitting": 0.7,
+    "seconds": 25844,
+    "stretches": 1891,
+    "matches": 387
+   },
+   "knight": {
+    "dps": 15.5,
+    "dps_hitting": 25.8,
+    "hitting": 0.6,
+    "seconds": 18126,
+    "stretches": 1082,
+    "matches": 311
+   },
+   "bodyguard": {
+    "dps": 16.4,
+    "dps_hitting": 21.7,
+    "hitting": 0.76,
+    "seconds": 5539,
+    "stretches": 471,
+    "matches": 185
+   },
+   "guild_lord": {
+    "dps": 14.4,
+    "dps_hitting": 23.8,
+    "hitting": 0.6,
+    "seconds": 13749,
+    "stretches": 605,
+    "matches": 227
+   }
+  },
+  "Ranger": {
+   "players": 581,
+   "footman": {
+    "dps": 12.7,
+    "dps_hitting": 33.3,
+    "hitting": 0.38,
+    "seconds": 12981,
+    "stretches": 1053,
+    "matches": 286
+   },
+   "archer": {
+    "dps": 24.6,
+    "dps_hitting": 39.2,
+    "hitting": 0.63,
+    "seconds": 19602,
+    "stretches": 1937,
+    "matches": 364
+   },
+   "knight": {
+    "dps": 14.1,
+    "dps_hitting": 33.1,
+    "hitting": 0.43,
+    "seconds": 17209,
+    "stretches": 1230,
+    "matches": 319
+   },
+   "bodyguard": {
+    "dps": 26.7,
+    "dps_hitting": 45.5,
+    "hitting": 0.59,
+    "seconds": 4009,
+    "stretches": 479,
+    "matches": 237
+   },
+   "guild_lord": {
+    "dps": 24.8,
+    "dps_hitting": 36.9,
+    "hitting": 0.67,
+    "seconds": 14104,
+    "stretches": 669,
+    "matches": 268
+   }
+  },
+  "Necromancer": {
+   "players": 523,
+   "footman": {
+    "dps": 11.9,
+    "dps_hitting": 29.1,
+    "hitting": 0.41,
+    "seconds": 5744,
+    "stretches": 361,
+    "matches": 136
+   },
+   "archer": {
+    "dps": 11.1,
+    "dps_hitting": 27.5,
+    "hitting": 0.4,
+    "seconds": 10458,
+    "stretches": 937,
+    "matches": 185
+   },
+   "knight": {
+    "dps": 11.9,
+    "dps_hitting": 27.9,
+    "hitting": 0.43,
+    "seconds": 9024,
+    "stretches": 539,
+    "matches": 164
+   },
+   "bodyguard": {
+    "dps": 15.0,
+    "dps_hitting": 30.7,
+    "hitting": 0.49,
+    "seconds": 1619,
+    "stretches": 176,
+    "matches": 97
+   },
+   "guild_lord": {
+    "dps": 20.7,
+    "dps_hitting": 35.8,
+    "hitting": 0.58,
+    "seconds": 10084,
+    "stretches": 351,
+    "matches": 146
+   }
+  },
+  "Paragon": {
+   "players": 461,
+   "footman": {
+    "dps": 10.5,
+    "dps_hitting": 18.8,
+    "hitting": 0.56,
+    "seconds": 6822,
+    "stretches": 597,
+    "matches": 131
+   },
+   "archer": {
+    "dps": 14.7,
+    "dps_hitting": 26.2,
+    "hitting": 0.56,
+    "seconds": 9668,
+    "stretches": 1057,
+    "matches": 203
+   },
+   "knight": {
+    "dps": 12.7,
+    "dps_hitting": 20.5,
+    "hitting": 0.62,
+    "seconds": 11886,
+    "stretches": 886,
+    "matches": 198
+   },
+   "bodyguard": {
+    "dps": 21.4,
+    "dps_hitting": 32.3,
+    "hitting": 0.66,
+    "seconds": 2543,
+    "stretches": 306,
+    "matches": 153
+   },
+   "guild_lord": {
+    "dps": 21.9,
+    "dps_hitting": 29.5,
+    "hitting": 0.74,
+    "seconds": 9968,
+    "stretches": 438,
+    "matches": 170
+   }
+  },
+  "Axe warrior": {
+   "players": 396,
+   "footman": {
+    "dps": 9.2,
+    "dps_hitting": 16.5,
+    "hitting": 0.56,
+    "seconds": 6664,
+    "stretches": 508,
+    "matches": 134
+   },
+   "archer": {
+    "dps": 11.9,
+    "dps_hitting": 24.7,
+    "hitting": 0.48,
+    "seconds": 6021,
+    "stretches": 600,
+    "matches": 180
+   },
+   "knight": {
+    "dps": 10.8,
+    "dps_hitting": 18.9,
+    "hitting": 0.57,
+    "seconds": 7620,
+    "stretches": 547,
+    "matches": 175
+   },
+   "bodyguard": {
+    "dps": 21.3,
+    "dps_hitting": 34.6,
+    "hitting": 0.62,
+    "seconds": 1297,
+    "stretches": 156,
+    "matches": 107
+   },
+   "guild_lord": {
+    "dps": 26.5,
+    "dps_hitting": 35.9,
+    "hitting": 0.74,
+    "seconds": 5802,
+    "stretches": 253,
+    "matches": 148
+   }
+  },
+  "Fire elementalist": {
+   "players": 367,
+   "footman": {
+    "dps": 21.3,
+    "dps_hitting": 40.3,
+    "hitting": 0.53,
+    "seconds": 6876,
+    "stretches": 535,
+    "matches": 184
+   },
+   "archer": {
+    "dps": 22.8,
+    "dps_hitting": 42.6,
+    "hitting": 0.54,
+    "seconds": 11341,
+    "stretches": 1123,
+    "matches": 242
+   },
+   "knight": {
+    "dps": 24.6,
+    "dps_hitting": 44.7,
+    "hitting": 0.55,
+    "seconds": 7774,
+    "stretches": 669,
+    "matches": 199
+   },
+   "bodyguard": {
+    "dps": 23.6,
+    "dps_hitting": 40.2,
+    "hitting": 0.59,
+    "seconds": 2818,
+    "stretches": 334,
+    "matches": 152
+   },
+   "guild_lord": {
+    "dps": 33.0,
+    "dps_hitting": 49.5,
+    "hitting": 0.67,
+    "seconds": 8670,
+    "stretches": 515,
+    "matches": 159
+   }
+  },
+  "Sword warrior": {
+   "players": 255,
+   "footman": {
+    "dps": 16.2,
+    "dps_hitting": 26.7,
+    "hitting": 0.61,
+    "seconds": 4516,
+    "stretches": 304,
+    "matches": 116
+   },
+   "archer": {
+    "dps": 15.9,
+    "dps_hitting": 33.1,
+    "hitting": 0.48,
+    "seconds": 3639,
+    "stretches": 361,
+    "matches": 139
+   },
+   "knight": {
+    "dps": 15.7,
+    "dps_hitting": 25.3,
+    "hitting": 0.62,
+    "seconds": 5312,
+    "stretches": 338,
+    "matches": 130
+   },
+   "bodyguard": {
+    "dps": 28.4,
+    "dps_hitting": 44.8,
+    "hitting": 0.63,
+    "seconds": 1062,
+    "stretches": 114,
+    "matches": 86
+   },
+   "guild_lord": {
+    "dps": 32.1,
+    "dps_hitting": 45.0,
+    "hitting": 0.71,
+    "seconds": 5864,
+    "stretches": 222,
+    "matches": 114
+   }
+  },
+  "Water elementalist": {
+   "players": 187,
+   "footman": {
+    "dps": 12.0,
+    "dps_hitting": 30.4,
+    "hitting": 0.39,
+    "seconds": 2059,
+    "stretches": 176,
+    "matches": 70
+   },
+   "archer": {
+    "dps": 15.4,
+    "dps_hitting": 37.9,
+    "hitting": 0.41,
+    "seconds": 3290,
+    "stretches": 319,
+    "matches": 102
+   },
+   "knight": {
+    "dps": 14.4,
+    "dps_hitting": 33.7,
+    "hitting": 0.43,
+    "seconds": 1883,
+    "stretches": 164,
+    "matches": 74
+   },
+   "bodyguard": {
+    "dps": 17.2,
+    "dps_hitting": 40.7,
+    "hitting": 0.42,
+    "seconds": 587,
+    "stretches": 59,
+    "matches": 42
+   },
+   "guild_lord": {
+    "dps": 21.5,
+    "dps_hitting": 35.4,
+    "hitting": 0.61,
+    "seconds": 2229,
+    "stretches": 107,
+    "matches": 58
+   }
+  },
+  "Assassin": {
+   "players": 185,
+   "footman": {
+    "dps": 13.7,
+    "dps_hitting": 33.1,
+    "hitting": 0.41,
+    "seconds": 2663,
+    "stretches": 225,
+    "matches": 81
+   },
+   "archer": {
+    "dps": 18.5,
+    "dps_hitting": 42.1,
+    "hitting": 0.44,
+    "seconds": 3088,
+    "stretches": 319,
+    "matches": 89
+   },
+   "knight": {
+    "dps": 16.3,
+    "dps_hitting": 34.1,
+    "hitting": 0.48,
+    "seconds": 3156,
+    "stretches": 213,
+    "matches": 76
+   },
+   "bodyguard": {
+    "dps": 31.2,
+    "dps_hitting": 45.3,
+    "hitting": 0.69,
+    "seconds": 816,
+    "stretches": 87,
+    "matches": 49
+   },
+   "guild_lord": {
+    "dps": 35.5,
+    "dps_hitting": 49.2,
+    "hitting": 0.72,
+    "seconds": 3020,
+    "stretches": 133,
+    "matches": 59
+   }
+  },
+  "Warrior": {
+   "players": 33,
+   "footman": {
+    "dps": 8.8,
+    "pooled": true,
+    "stretches": 8
+   },
+   "archer": {
+    "dps": 11.2,
+    "dps_hitting": 27.5,
+    "hitting": 0.41,
+    "seconds": 402,
+    "stretches": 37,
+    "matches": 12
+   },
+   "knight": {
+    "dps": 11.4,
+    "pooled": true,
+    "stretches": 28
+   },
+   "bodyguard": {
+    "dps": 16.9,
+    "pooled": true,
+    "stretches": 9
+   },
+   "guild_lord": {
+    "dps": 17.4,
+    "pooled": true,
+    "stretches": 16
+   }
+  },
+  "Elementalist": {
+   "players": 16,
+   "footman": {
+    "dps": 8.8,
+    "pooled": true,
+    "stretches": 10
+   },
+   "archer": {
+    "dps": 11.6,
+    "pooled": true,
+    "stretches": 19
+   },
+   "knight": {
+    "dps": 11.4,
+    "pooled": true,
+    "stretches": 4
+   },
+   "bodyguard": {
+    "dps": 16.9,
+    "pooled": true,
+    "stretches": 2
+   },
+   "guild_lord": {
+    "dps": 17.4,
+    "pooled": true,
+    "stretches": 4
+   }
+  },
+  "Earth elementalist": {
+   "players": 14,
+   "footman": {
+    "dps": 8.8,
+    "pooled": true,
+    "stretches": 15
+   },
+   "archer": {
+    "dps": 11.6,
+    "pooled": true,
+    "stretches": 18
+   },
+   "knight": {
+    "dps": 11.4,
+    "pooled": true,
+    "stretches": 9
+   },
+   "bodyguard": {
+    "dps": 16.9,
+    "pooled": true,
+    "stretches": 1
+   },
+   "guild_lord": {
+    "dps": 17.4,
+    "pooled": true,
+    "stretches": 1
+   }
+  }
+ },
+ "kills": {
+  "about": "Damage a second one player of a class adds to a group while it kills one NPC of a kind, each kill weighing the same: the last stretch of hits before the death, the group as above (npcpower.kills). Read by npcpower.deaths.",
+  "pooled": {
+   "footman": 13.2,
+   "archer": 16.5,
+   "knight": 14.3,
+   "bodyguard": 15.7,
+   "guild_lord": 18.5
+  },
+  "classes": {
+   "Backline (heals and prots)": {
+    "footman": {
+     "dps": 0.7,
+     "kills": 3171,
+     "seconds": 37610
+    },
+    "archer": {
+     "dps": 0.8,
+     "kills": 4618,
+     "seconds": 44118
+    },
+    "knight": {
+     "dps": 0.7,
+     "kills": 3322,
+     "seconds": 38985
+    },
+    "bodyguard": {
+     "dps": 1.5,
+     "kills": 1600,
+     "seconds": 12669
+    },
+    "guild_lord": {
+     "dps": 4.3,
+     "kills": 1667,
+     "seconds": 37504
+    }
+   },
+   "Mesmer": {
+    "footman": {
+     "dps": 5.8,
+     "kills": 1604,
+     "seconds": 18875
+    },
+    "archer": {
+     "dps": 7.0,
+     "kills": 2418,
+     "seconds": 22840
+    },
+    "knight": {
+     "dps": 6.3,
+     "kills": 1807,
+     "seconds": 20701
+    },
+    "bodyguard": {
+     "dps": 5.7,
+     "kills": 922,
+     "seconds": 7165
+    },
+    "guild_lord": {
+     "dps": 9.2,
+     "kills": 975,
+     "seconds": 22054
+    }
+   },
+   "Dervish": {
+    "footman": {
+     "dps": 25.0,
+     "kills": 1019,
+     "seconds": 13777
+    },
+    "archer": {
+     "dps": 19.9,
+     "kills": 1257,
+     "seconds": 14398
+    },
+    "knight": {
+     "dps": 28.1,
+     "kills": 1011,
+     "seconds": 13912
+    },
+    "bodyguard": {
+     "dps": 24.8,
+     "kills": 500,
+     "seconds": 4503
+    },
+    "guild_lord": {
+     "dps": 31.5,
+     "kills": 511,
+     "seconds": 11352
+    }
+   },
+   "Hammer warrior": {
+    "footman": {
+     "dps": 11.4,
+     "kills": 758,
+     "seconds": 9633
+    },
+    "archer": {
+     "dps": 15.4,
+     "kills": 1077,
+     "seconds": 11748
+    },
+    "knight": {
+     "dps": 10.1,
+     "kills": 789,
+     "seconds": 10256
+    },
+    "bodyguard": {
+     "dps": 29.3,
+     "kills": 469,
+     "seconds": 3693
+    },
+    "guild_lord": {
+     "dps": 32.8,
+     "kills": 467,
+     "seconds": 10319
+    }
+   },
+   "Smiting monk": {
+    "footman": {
+     "dps": 32.4,
+     "kills": 695,
+     "seconds": 4950
+    },
+    "archer": {
+     "dps": 40.6,
+     "kills": 1261,
+     "seconds": 7598
+    },
+    "knight": {
+     "dps": 41.7,
+     "kills": 755,
+     "seconds": 5416
+    },
+    "bodyguard": {
+     "dps": 27.0,
+     "kills": 294,
+     "seconds": 2034
+    },
+    "guild_lord": {
+     "dps": 21.8,
+     "kills": 250,
+     "seconds": 5642
+    }
+   },
+   "Air elementalist": {
+    "footman": {
+     "dps": 23.6,
+     "kills": 805,
+     "seconds": 6022
+    },
+    "archer": {
+     "dps": 32.0,
+     "kills": 1508,
+     "seconds": 9671
+    },
+    "knight": {
+     "dps": 28.3,
+     "kills": 743,
+     "seconds": 6103
+    },
+    "bodyguard": {
+     "dps": 31.5,
+     "kills": 322,
+     "seconds": 2035
+    },
+    "guild_lord": {
+     "dps": 30.8,
+     "kills": 284,
+     "seconds": 6042
+    }
+   },
+   "Ritualist": {
+    "footman": {
+     "dps": 20.3,
+     "kills": 536,
+     "seconds": 6932
+    },
+    "archer": {
+     "dps": 19.5,
+     "kills": 692,
+     "seconds": 8521
+    },
+    "knight": {
+     "dps": 15.1,
+     "kills": 411,
+     "seconds": 5849
+    },
+    "bodyguard": {
+     "dps": 15.5,
+     "kills": 183,
+     "seconds": 2025
+    },
+    "guild_lord": {
+     "dps": 17.1,
+     "kills": 172,
+     "seconds": 4304
+    }
+   },
+   "Ranger": {
+    "footman": {
+     "dps": 18.3,
+     "kills": 465,
+     "seconds": 5116
+    },
+    "archer": {
+     "dps": 33.7,
+     "kills": 879,
+     "seconds": 8919
+    },
+    "knight": {
+     "dps": 21.1,
+     "kills": 564,
+     "seconds": 7084
+    },
+    "bodyguard": {
+     "dps": 25.6,
+     "kills": 259,
+     "seconds": 2231
+    },
+    "guild_lord": {
+     "dps": 24.6,
+     "kills": 235,
+     "seconds": 5127
+    }
+   },
+   "Necromancer": {
+    "footman": {
+     "dps": 14.8,
+     "kills": 313,
+     "seconds": 3750
+    },
+    "archer": {
+     "dps": 12.2,
+     "kills": 637,
+     "seconds": 6384
+    },
+    "knight": {
+     "dps": 13.1,
+     "kills": 430,
+     "seconds": 4900
+    },
+    "bodyguard": {
+     "dps": 13.8,
+     "kills": 213,
+     "seconds": 1548
+    },
+    "guild_lord": {
+     "dps": 27.1,
+     "kills": 195,
+     "seconds": 5337
+    }
+   },
+   "Paragon": {
+    "footman": {
+     "dps": 16.7,
+     "kills": 323,
+     "seconds": 2886
+    },
+    "archer": {
+     "dps": 22.6,
+     "kills": 643,
+     "seconds": 4884
+    },
+    "knight": {
+     "dps": 20.7,
+     "kills": 517,
+     "seconds": 4658
+    },
+    "bodyguard": {
+     "dps": 27.3,
+     "kills": 228,
+     "seconds": 1568
+    },
+    "guild_lord": {
+     "dps": 30.0,
+     "kills": 211,
+     "seconds": 5152
+    }
+   },
+   "Axe warrior": {
+    "footman": {
+     "dps": 17.6,
+     "kills": 232,
+     "seconds": 2401
+    },
+    "archer": {
+     "dps": 14.7,
+     "kills": 400,
+     "seconds": 3621
+    },
+    "knight": {
+     "dps": 17.9,
+     "kills": 311,
+     "seconds": 3207
+    },
+    "bodyguard": {
+     "dps": 21.4,
+     "kills": 152,
+     "seconds": 1190
+    },
+    "guild_lord": {
+     "dps": 34.9,
+     "kills": 132,
+     "seconds": 3172
+    }
+   },
+   "Fire elementalist": {
+    "footman": {
+     "dps": 30.8,
+     "kills": 414,
+     "seconds": 3465
+    },
+    "archer": {
+     "dps": 35.3,
+     "kills": 711,
+     "seconds": 5179
+    },
+    "knight": {
+     "dps": 33.5,
+     "kills": 352,
+     "seconds": 3296
+    },
+    "bodyguard": {
+     "dps": 32.4,
+     "kills": 162,
+     "seconds": 1173
+    },
+    "guild_lord": {
+     "dps": 44.0,
+     "kills": 137,
+     "seconds": 2905
+    }
+   },
+   "Sword warrior": {
+    "footman": {
+     "dps": 19.5,
+     "kills": 164,
+     "seconds": 2023
+    },
+    "archer": {
+     "dps": 26.4,
+     "kills": 221,
+     "seconds": 1925
+    },
+    "knight": {
+     "dps": 21.0,
+     "kills": 195,
+     "seconds": 2316
+    },
+    "bodyguard": {
+     "dps": 41.7,
+     "kills": 96,
+     "seconds": 697
+    },
+    "guild_lord": {
+     "dps": 43.2,
+     "kills": 104,
+     "seconds": 2506
+    }
+   },
+   "Water elementalist": {
+    "footman": {
+     "dps": 16.7,
+     "kills": 114,
+     "seconds": 978
+    },
+    "archer": {
+     "dps": 24.8,
+     "kills": 221,
+     "seconds": 1682
+    },
+    "knight": {
+     "dps": 18.2,
+     "kills": 125,
+     "seconds": 1037
+    },
+    "bodyguard": {
+     "dps": 19.9,
+     "kills": 52,
+     "seconds": 336
+    },
+    "guild_lord": {
+     "dps": 24.7,
+     "kills": 42,
+     "seconds": 809
+    }
+   },
+   "Assassin": {
+    "footman": {
+     "dps": 23.1,
+     "kills": 163,
+     "seconds": 1451
+    },
+    "archer": {
+     "dps": 28.4,
+     "kills": 226,
+     "seconds": 1672
+    },
+    "knight": {
+     "dps": 21.6,
+     "kills": 158,
+     "seconds": 1594
+    },
+    "bodyguard": {
+     "dps": 37.0,
+     "kills": 70,
+     "seconds": 464
+    },
+    "guild_lord": {
+     "dps": 37.5,
+     "kills": 62,
+     "seconds": 1517
+    }
+   },
+   "Warrior": {
+    "footman": {
+     "dps": 13.2,
+     "pooled": true,
+     "kills": 11
+    },
+    "archer": {
+     "dps": 16.5,
+     "pooled": true,
+     "kills": 25
+    },
+    "knight": {
+     "dps": 14.3,
+     "pooled": true,
+     "kills": 22
+    },
+    "bodyguard": {
+     "dps": 15.7,
+     "pooled": true,
+     "kills": 11
+    },
+    "guild_lord": {
+     "dps": 18.5,
+     "pooled": true,
+     "kills": 11
+    }
+   },
+   "Elementalist": {
+    "footman": {
+     "dps": 13.2,
+     "pooled": true,
+     "kills": 16
+    },
+    "archer": {
+     "dps": 16.5,
+     "pooled": true,
+     "kills": 16
+    },
+    "knight": {
+     "dps": 14.3,
+     "pooled": true,
+     "kills": 4
+    },
+    "bodyguard": {
+     "dps": 15.7,
+     "pooled": true,
+     "kills": 2
+    },
+    "guild_lord": {
+     "dps": 18.5,
+     "pooled": true,
+     "kills": 2
+    }
+   },
+   "Earth elementalist": {
+    "footman": {
+     "dps": 13.2,
+     "pooled": true,
+     "kills": 6
+    },
+    "archer": {
+     "dps": 16.5,
+     "pooled": true,
+     "kills": 6
+    },
+    "knight": {
+     "dps": 14.3,
+     "pooled": true,
+     "kills": 4
+    },
+    "bodyguard": {
+     "dps": 15.7,
+     "pooled": true,
+     "kills": 1
+    },
+    "guild_lord": {
+     "dps": 18.5,
+     "pooled": true,
+     "kills": 1
+    }
+   }
+  }
+ }
+}

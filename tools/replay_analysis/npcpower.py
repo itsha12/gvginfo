@@ -22,12 +22,15 @@ gvg.report's degen on each NPC, which it credits to the player who put it there 
 `degen.py` lays over the stretches he or his team was hitting that NPC. The stretches themselves, when a group is on
 a kind of NPC and who is hitting, stay read from the hits (R-655).
 
-The benchmark is `data/benchmarks/npc_damage.json` (`python3 npcpower.py bench`). `group(m, ids)` reads it: the rate
+The benchmark the plays read is `data/benchmarks/npc_damage.json`, built on 24 November. `python3 npcpower.py bench` writes the rebuilt one beside
+it, `npc_damage_rebuilt.json` (round 8, job C: today's monk kinds, R-698, and every match that counts, with the kill rates `deaths` reads); which of
+the two the plays read is decided at the checkpoint, so no play moves before it. `group(m, ids)` reads the first: the rate
 of a group against each kind and the seconds to kill one. A class with fewer than MIN_STRETCHES stretches on a kind
 takes the rate of all classes pooled (said in the file as `pooled`): a blank would read as "does no damage".
 
-Usage:  python3 npcpower.py bench            rebuild the benchmark over every match that counts
-        python3 npcpower.py show             print it
+Usage:  python3 npcpower.py bench            rebuild the benchmark over every match that counts (into npc_damage_rebuilt.json)
+        python3 npcpower.py show [old]       print the rebuilt one (or the one the plays read)
+        python3 npcpower.py deaths <id>      every NPC the players killed: seconds taken against the usual for its group of bars
         python3 npcpower.py <report id>      each player's class and his team's NPC damage as a group"""
 import collections, json, os, statistics, sys
 from common import REPO
@@ -38,7 +41,8 @@ ON_GAP_S = 5                # hits on a kind of NPC no further apart than this a
 ON_PAD_S = 2                # a stretch runs this long past its last hit (an attack or cast takes about this long to come round)
 WITH_R = 1500               # a team mate this close to a player hitting the NPCs is with the group that is on them (about a cast range and a half; Claude's draft)
 MIN_STRETCHES = 30          # a class needs this many stretches on a kind for a rate of its own (the floor of plays, R-538)
-PATH = os.path.join(REPO, "data", "benchmarks", "npc_damage.json")
+PATH = os.path.join(REPO, "data", "benchmarks", "npc_damage.json")            # the benchmark the plays read through `group` (built 24 Nov, before R-698's monk kinds; kept so no play moves before the checkpoint)
+REBUILT = os.path.join(REPO, "data", "benchmarks", "npc_damage_rebuilt.json")  # round 8, job C: the benchmark rebuilt on today's kinds and matches, with the kill rates; read by `deaths` alone until the checkpoint
 WEAPONS = {"Hammer Mastery": "Hammer warrior", "Axe Mastery": "Axe warrior", "Swordsmanship": "Sword warrior"}
 
 
@@ -121,7 +125,10 @@ def match_rows(rid):
                 secs += last - s0 + ON_PAD_S
             row[k] = [round(g[0]), round(g[1], 1), g[2], round(secs, 1)]
         players.append(row)
-    return {"rid": rid, "players": players, "killed": [[m.A[x]["npc"], round(taken[x])] for x in sorted(died) if taken[x] > 0]}
+    kl = []                                              # the kills (`kills`): per member of the killing group, his class, the kind, his damage and the kill's seconds
+    for x, td, tm, t0, dmg, grp, _ in kills(m)[0]:
+        for b in grp: kl.append([bar_class(m, b), m.A[x]["npc"], round(dmg[b]), round(max(td - t0, 1), 1)])
+    return {"rid": rid, "players": players, "killed": [[m.A[x]["npc"], round(taken[x])] for x in sorted(died) if taken[x] > 0], "kills": kl}
 
 
 def _job(rid):
@@ -157,17 +164,35 @@ def bench(jobs=2):
             g = agg.get((c, k))
             if g and g[2] >= MIN_STRETCHES: e[k] = {"dps": round(g[0] / g[1], 1), "dps_hitting": round(g[0] / g[4], 1) if g[4] else None, "hitting": round(g[4] / g[1], 2), "seconds": round(g[1]), "stretches": g[2], "matches": len(g[3])}
             else: e[k] = {"dps": out["pooled"][k], "pooled": True, "stretches": g[2] if g else 0}
-    json.dump(out, open(PATH, "w"), indent=1)
+    # The kill rates (round 8, job C): the same per player of a class, over the stretches that ended in a kill alone (`kills`), read by `deaths` for the
+    # seconds a group usually takes. Every stretch on NPCs (above) takes in pokes and NPCs left half dead, so it reads every kill as fast.
+    # Each kill weighs the same (his damage over the kill's seconds, averaged over the kills he was in): weighed by the second, the slow kills would
+    # count for more and the middle kill would read as fast (0.75 to 1.0 on the development set, against 1).
+    kd = collections.defaultdict(lambda: [0.0, 0.0, 0])                      # (class, kind) -> summed damage a second over his kills, seconds, kills he was in
+    for r in rows:
+        for c, k, n, s in r["kills"]: g = kd[(c, k)]; g[0] += n / s; g[1] += s; g[2] += 1
+    K = out["kills"] = {"about": "Damage a second one player of a class adds to a group while it kills one NPC of a kind, each kill weighing the same: the last stretch of hits before the death, "
+                                 "the group as above (npcpower.kills). Read by npcpower.deaths.", "pooled": {}, "classes": {}}
+    for k in KINDS:
+        d = sum(g[0] for (c, kk), g in kd.items() if kk == k); s = sum(g[2] for (c, kk), g in kd.items() if kk == k)
+        K["pooled"][k] = round(d / s, 1) if s else None
+    for c in out["classes"]:
+        e = K["classes"][c] = {}
+        for k in KINDS:
+            g = kd.get((c, k))
+            e[k] = {"dps": round(g[0] / g[2], 1), "kills": g[2], "seconds": round(g[1])} if g and g[2] >= MIN_STRETCHES else {"dps": K["pooled"][k], "pooled": True, "kills": g[2] if g else 0}
+    json.dump(out, open(REBUILT, "w"), indent=1)
     return out
 
 
-_B = None
-def load():
-    global _B
-    if _B is None:
-        if not os.path.exists(PATH): raise FileNotFoundError(f"{PATH} is not built: run `python3 npcpower.py bench` (R-460)")
-        _B = json.load(open(PATH))
-    return _B
+_B = {}
+def load(path=None):
+    """A benchmark: the one the plays read (PATH) unless another is named (REBUILT, for `deaths`)."""
+    path = path or PATH
+    if path not in _B:
+        if not os.path.exists(path): raise FileNotFoundError(f"{path} is not built: run `python3 npcpower.py bench` (R-460)")
+        _B[path] = json.load(open(path))
+    return _B[path]
 
 
 def group(m, ids):
@@ -181,13 +206,100 @@ def group(m, ids):
     return out
 
 
-def show():
-    B = load()
+def kills(m):
+    """Every pit NPC the players killed, as agent numbers (read by `deaths` and by the benchmark's kill rates): [(NPC, its death in s, the killing team,
+    the kill's first hit, {player: damage}, the group)] and how many NPC deaths no player killed.
+
+    The kill is the last stretch of the killing team's hits on that NPC before it died, hits no further apart than ON_GAP_S, as the benchmark's
+    stretches are cut (an NPC left and come back to is a new stretch: it has healed in between). Its damage is the recorded hits plus gvg.report's degen
+    laid over them (R-649, R-661), credited to whoever put it there. Its group is the benchmark's: every player of the killing team who hit it in the
+    stretch, and every living team mate within WITH_R of one of them at the stretch's middle, whether he hits or not (a monk on a split). An NPC no
+    player of the other team hit in the ON_GAP_S before it died is no kill (the replay kills the losing team's NPCs at once when the match is decided)."""
+    pl, died, out, missed = set(m.PL), {}, [], 0
+    hits = collections.defaultdict(list)                 # NPC -> [(second, player, amount)] by players of the other team
+    for r in m.o["ev"]:
+        if r[0] is None or not isinstance(r[2], int) or r[2] >= len(m.A): continue
+        if r[1] == "dt" and m.A[r[2]].get("npc") in KINDS: died.setdefault(r[2], r[0] / 10); continue
+        if r[1] != "dm" or not isinstance(r[3], int) or r[3] >= len(m.A): continue
+        k, n = m.A[r[3]].get("npc"), (r[5] if len(r) > 5 and isinstance(r[5], (int, float)) else 0)
+        if k not in KINDS or n <= 0: continue
+        if r[2] in pl and m.A[r[3]].get("team") not in (None, m.team(r[2])): hits[r[3]].append((r[0] / 10, r[2], n))
+    dg = collections.defaultdict(list)                   # NPC -> [(second, player, amount)], degen as damage
+    for tg, v in m.degen().rows.items():
+        if tg >= len(m.A) or m.A[tg].get("npc") not in KINDS: continue
+        for u, n, src, _ in v:
+            if src in pl and m.A[tg].get("team") not in (None, m.team(src)): dg[tg].append((u, src, n))
+    for x, td in sorted(died.items(), key=lambda z: z[1]):
+        v = sorted(h for h in hits.get(x, ()) if h[0] <= td + ON_PAD_S)
+        if not v or td - v[-1][0] > ON_GAP_S: missed += 1; continue
+        t0 = v[-1][0]
+        for t, _, _ in reversed(v[:-1]):
+            if t0 - t > ON_GAP_S: break
+            t0 = t
+        tm = m.team(v[-1][1])
+        dmg = collections.Counter()
+        for t, a, n in v + dg.get(x, []):
+            if t0 <= t <= td + ON_PAD_S and m.team(a) == tm: dmg[a] += n
+        who = {a for t, a, _ in v if t >= t0 and m.team(a) == tm}
+        mid = round((t0 + td) / 2 * 10)
+        grp = set(who)
+        for b in m.PL:
+            if b in grp or m.team(b) != tm or not m.alive(m.snap(b, mid)): continue
+            if any(m.alive(m.snap(h, mid)) and (m.dist(b, h, mid) or WITH_R) < WITH_R for h in who): grp.add(b)
+        out.append((x, td, tm, t0, dmg, grp, v[0][0]))
+    return out, missed
+
+
+def kill_rate(cls, k, B=None):
+    """Damage a second one player of a class adds to a group while it kills one NPC of a kind (the benchmark's `kills`; pooled under the floor)."""
+    B = B or load(REBUILT)
+    return ((B["kills"]["classes"].get(cls) or {}).get(k) or {}).get("dps") or B["kills"]["pooled"][k] or 0
+
+
+def deaths(m):
+    """Every pit NPC killed by players (round 8, job C; Fable Analysis 42's read 6, section 2): how fast it fell against what the same bars usually
+    take. Stored by NPC death, not by play, so it waits on nobody's reading of who is on a split; no play reads it (R-496). The kill and its group
+    are `kills`.
+
+    The usual is measured on kills alone (the benchmark's `kills`: the rate a class adds to a group over the stretches that ended in a kill), not on
+    every stretch spent on NPCs: those take in pokes and NPCs left half dead, and read every kill as fast (a middle ratio near 0.6 on the development
+    set). The usual seconds are this kill's damage over the group's summed kill rate, so an NPC already hurt, or healed while it is hit, does not
+    read as fast or slow: only the pace does. `usual_whole` is the benchmark's damage to kill one over the same rate. The ratio is the seconds taken
+    over the usual: above 1 slow, below 1 fast; a kill under a second is read as one second.
+
+    Each row: {kind, owner (the NPC's team), by (the killing team), t (its death, s), t0 (the kill's first hit), seconds, first_hit (that team's first
+    hit on it in the match), damage, who ([[player, damage]], by damage), with (the group's players who did no damage), classes (the group's bar
+    classes), rate (the group's kill rate together), usual, usual_whole, ratio}."""
+    B, out = load(REBUILT), []
+    name = lambda a: f"{m.tag[m.team(a)]} {m.roles[a]}"
+    K, missed = kills(m)
+    for x, td, tm, t0, dmg, grp, first in K:
+        k, cl = m.A[x]["npc"], sorted(bar_class(m, a) for a in grp)
+        rate, dam, secs = sum(kill_rate(c, k, B) for c in cl), sum(dmg.values()), round(td - t0, 1)
+        need = (B["to_kill"].get(k) or {}).get("damage")
+        usual = round(dam / rate, 1) if rate else None
+        out.append({"kind": k, "owner": m.tag.get(m.A[x].get("team")), "by": m.tag.get(tm), "t": round(td, 1), "t0": round(t0, 1), "seconds": secs,
+                    "first_hit": round(first, 1), "damage": round(dam),
+                    "who": [[name(a), round(n)] for a, n in dmg.most_common() if n > 0],
+                    "with": sorted(name(a) for a in grp if dmg[a] <= 0), "classes": cl, "rate": round(rate, 1), "usual": usual,
+                    "usual_whole": round(need / rate, 1) if need and rate else None,
+                    "ratio": round(max(secs, 1) / usual, 2) if usual else None})
+    return {"deaths": out, "not_by_players": missed,
+            "note": "NPCs killed fast or slow (npcpower.deaths): seconds from the kill's first hit to the death against the seconds the same group of bars "
+                    "usually takes to put that damage on that kind of NPC (the benchmark's kill rates); ratio above 1 slow. No play reads it (R-496)."}
+
+
+def show(path=None):
+    B = load(path or REBUILT)
     print(f"NPC damage by kind of bar, {B['matches']} matches. Damage a second added by one player of a class to a group that is on that kind of NPC; * = the pooled rate (under {B['floor']} stretches).")
     print(f"{'':28} {'players':>7}  " + "  ".join(f"{k.replace('_', ' '):>12}" for k in KINDS))
     for c, e in B["classes"].items():
         print(f"{c:28} {e['players']:7}  " + "  ".join(f"{(str(e[k]['dps']) + ('*' if e[k].get('pooled') else '')):>12}" for k in KINDS))
     print(f"{'all classes pooled':28} {'':7}  " + "  ".join(f"{str(B['pooled'][k]):>12}" for k in KINDS))
+    print(f"\nWhile killing one (npcpower.deaths reads these): damage a second added by one player of a class to the group that kills it.")
+    for c, e in B["kills"]["classes"].items():
+        print(f"{c:28} {'':7}  " + "  ".join(f"{(str(e[k]['dps']) + ('*' if e[k].get('pooled') else '')):>12}" for k in KINDS))
+    print(f"{'all classes pooled':28} {'':7}  " + "  ".join(f"{str(B['kills']['pooled'][k]):>12}" for k in KINDS))
     print(f"{'damage to kill one (middle)':28} {'':7}  " + "  ".join(f"{(str(B['to_kill'][k]['damage']) + ' (' + str(B['to_kill'][k]['n']) + ')') if k in B['to_kill'] else '':>12}" for k in KINDS))
 
 
@@ -195,7 +307,14 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a: print(__doc__)
     elif a[0] == "bench": bench(); show()
-    elif a[0] == "show": show()
+    elif a[0] == "show": show(PATH if a[1:] == ["old"] else None)
+    elif a[0] == "deaths":
+        from replaylib import Match
+        D = deaths(Match.from_branch(a[1]))
+        for x in D["deaths"]:
+            print(f"{int(x['t'] // 60)}:{int(x['t'] % 60):02d} {x['by']} kill {x['owner']}'s {x['kind']} in {x['seconds']} s, usual {x['usual']} s, ratio {x['ratio']}; ",
+                  ", ".join(f"{p} {n}" for p, n in x["who"]), ("| with " + ", ".join(x["with"])) if x["with"] else "")
+        print("not killed by players:", D["not_by_players"])
     else:
         from replaylib import Match
         m = Match.from_branch(a[0])
