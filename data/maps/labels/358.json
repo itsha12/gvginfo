@@ -1077,7 +1077,7 @@
   {
    "id": "toyig2",
    "kind": "route",
-   "type": "Other",
+   "type": "Collapse route",
    "name": "Collapse route option",
    "note": "",
    "pts": [
@@ -1106,7 +1106,7 @@
   {
    "id": "vzqe9r",
    "kind": "route",
-   "type": "Other",
+   "type": "Collapse route",
    "name": "Collapse route option",
    "note": "",
    "pts": [
