@@ -114,6 +114,8 @@ record of decisions stores that (a flag held in hand at the stand). Question 1 t
 | the 8 Monk alone (114) | +0.36 | numbers held only; gone with the fight state held and inside one match | **leans** (the lead wrote holds) |
 | one other player alone (104) | +0.30 | numbers held only; -0.02 with the fight state held | **leans** (the lead wrote holds) |
 
+Sizes without opening splits: see batch 4, which replaces these.
+
 - **Kills at the main fight.** Keeping players at the main fight shows +0.28 kills for nobody and +0.52 for the 8 Monk
   alone with numbers held. Neither survives inside one match, and "nobody" does not survive the fight state. **Leans, not
   holds:** part of it is which teams choose to send few, the ones winning their main fight.
@@ -201,6 +203,69 @@ is R-457's line: our damage dealers at the main fight against their backline mon
   minutes and no cost in deaths. That agrees with his R-1057 (inside 10 s, on flag lead).
 - **Decided: H31 names no better call, for good.** Its three bands stay stored as facts. R-1057 is the line that names
   the call. No further count is owed. Its 20 listed cases need not be read.
+
+## Batch 4 (13 December; run on today's engine; source `docs/fable/fa53-read-1.md`, section 1, and the lead's hand-in `docs/opus/hypotheses-15.md`, which it corrects)
+
+Where the hand-in and the read differ, the read's verdict is the one here. The fight state is held on 554 of the counted
+games only ("on half").
+
+**"1.5 flags up", his turn from running again to staying (R-1149): the number.** With the stand ours and our back-up
+flag at the stand, the tally (R-408) reads about 1.8 to 1.9 while their flag is still at home (178 arrivals: a quarter at
+1.66 or less, the middle 1.84, a quarter at 1.92 or more). With their flag out 15 s or less it reads about 1.3 (96
+arrivals: 1.17, 1.32, 1.43). With their flag out longer it is a plain flag up (about 1.05). So his shape is the tally at
+1.3 or over with our back-up at the stand: R-408's "a flag and a half from 1.3" is its lower edge and his 1.5 its
+middle. The tally is built to count a run nearly done, so the figure follows from the shape. In the shape with theirs at
+home, ten seconds on, the back-up lies at the stand in 117 of 178, is carried on in 51 and is held in hand there in 3.
+**A fact, not a verdict. His turn itself (stay and play eight against seven) is not yet tested.**
+
+**The back-up held in hand against put down at the stand: no difference** (kills, own deaths, flags, the cap-back; 146
+against 183). Not a decision: both are a full back-up by R-1099. A weak test: 10 of 20 cases read match their label.
+
+**Down a player at the main fight, damage dealers kept in against pulled out: no difference** (369 pulled out against
+2,148 kept in; openings and a damage dealer leaving to run the flag kept apart). Pulling out shows +0.72 own deaths in
+the minute only with the fight state held, on half the games; not filed. Teams pull damage out when they are losing
+badly. The ratio's down side (batches 2 and 3: a met ratio on the side down goes with more own deaths) is a fact about
+those fights and names no call.
+
+**Who answers a split of two or three, without opening splits (902 answers in 416 games; pit NPCs lost in 90 s against
+sending as many or more). These are the sizes of record; they replace batch 2's.**
+
+| Answer | Pit NPCs lost in 90 s | Stands how | Verdict |
+|---|---|---|---|
+| nobody (152) | +0.52 | numbers held; fight state held (+0.38, on half); inside one match (+0.58) | **holds** |
+| fewer than came, two or more (134) | +0.25 | numbers held; fight state held (+0.23, on half); inside one match +0.27, under shuffled labels | **leans** (batch 2 said holds) |
+| the 8 Monk alone (93) | +0.32 | numbers held only | **leans** |
+| one other player alone (91) | +0.29 | numbers held only | **leans** |
+
+Main-fight kills for nobody (+0.31) and for the 8 Monk alone (+0.52) lean: gone with the fight state held and inside one
+match. The 8 Monk alone against one other alone: +0.55 main-fight kills, leans; H25 stays a trade.
+
+**A snare at a push on their runner (H16 (b) and queue row 15; 726 pushes with their flag out, 632 with a snare used).**
+- Used against ready and unused: **no difference** on the seconds to their cap, their caps inside 30 and 60 s, or their
+  flag lead two minutes on. H16 (b) is closed.
+- A snare that landed (282) against one used that did not (350): their cap inside 30 s 12 points less often; against
+  unused, about 7 s longer to their cap. No difference at 60 s or on the flag lead. **Leans: a landed snare delays their
+  cap by seconds and stops no flag.** Not a choice (landing is execution), and the runner's distance from the stand at the
+  push is not held.
+
+**T3, the flag carried in by a weapon character against a caster or a monk (2,568 against 4,821): holds on plain runs.**
+The carrier's team makes 0.13 of a kill fewer in 40 s, three ways (as R-1086: a carrier is not an attacker); the flag is
+in inside 30 s 11 to 14 points more often; own deaths no difference. A fight was in view in half the cases read and the
+weapon carriers were set runners. **His call (a weapon character taking the flag up inside a fight) is not tested;
+not filed as a trade.**
+
+**T4, the usual defender carrying the flag when a split comes (151 against 1,471): no difference.** A weak test: the
+label is mixed with flag timing.
+
+**T12, a player just base-resed or home from a split takes the next flag (676 against 809): leans.** His flag takes 14 to
+21 s longer from pickup to cap, three ways; flags two minutes on, no difference; captured and own deaths do not hold
+inside one match. The cause of the seconds is not counted (a hand-on or the runner's kind; both runs start at the
+spawn). The gain his line names, the main fight kept at strength, is not measured.
+
+**Queue row 6, a split answered within 15 s against about 60 s: too few** (47 late answers; 24 with the fight state).
+The split's arrival second is confirmed in 3 of 20 cases read.
+
+**Not reached:** H10 once more.
 
 ## Filed 5 to 7 December
 
