@@ -17427,13 +17427,117 @@
      "want": {
       "who~": [
        "Hammer B",
-       "Mes/A",
-       "8 Monk"
+       "Mes/A"
       ],
-      "who#": 3
+      "defenders": [
+       2,
+       3
+      ]
      },
-     "why": "Men v RACK 3:42 to 4:12 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 9, 'exactly those within casting range of it in the 30 s'): Men's Hammer B, Mes/A and 8 Monk defend RACK's split.",
-     "set5": "2026-12-12"
+     "why": "Men v RACK 3:42 to 4:12: Men's Hammer B and Mes/A defend RACK's split, two or three defending (the third the 8 Monk). His set-5 words (card 9, 'exactly those within casting range of it in the 30 s'): Hammer B, Mes/A and 8 Monk. His words of 13 Dec: 'Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.' His second words of 13 Dec: 'Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable.' He called dropping the 8 Monk 'may be acceptable', so this check accepts both and is to be tightened if he later says otherwise.",
+     "set5": "2026-12-12",
+     "on": "2026-12-13"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ],
+      "want": {
+       "defenders": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     },
+     "why": "Men v RACK 3:42 to 4:12: no defender play of Men with a count other than two or three. His set-5 words (card 9, 'exactly those within casting range of it in the 30 s'): Hammer B, Mes/A and 8 Monk. His words of 13 Dec: 'Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.' His second words of 13 Dec: 'Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable.' He called dropping the 8 Monk 'may be acceptable', so this check accepts both and is to be tightened if he later says otherwise.",
+     "set5": "2026-12-12",
+     "on": "2026-12-13"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ],
+      "want": {
+       "who~": [
+        "Hammer A"
+       ]
+      }
+     },
+     "why": "Men v RACK 3:42 to 4:12: Men's Hammer A is not on the defence (no defender but Hammer B, Mes/A and the 8 Monk). Men's Ranger cannot be checked by name here: RACK's split player is a Ranger and the words of the play name him. His set-5 words (card 9, 'exactly those within casting range of it in the 30 s'): Hammer B, Mes/A and 8 Monk. His words of 13 Dec: 'Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.' His second words of 13 Dec: 'Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable.' He called dropping the 8 Monk 'may be acceptable', so this check accepts both and is to be tightened if he later says otherwise.",
+     "set5": "2026-12-12",
+     "on": "2026-12-13"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ],
+      "want": {
+       "who~": [
+        "Stand Mes"
+       ]
+      }
+     },
+     "why": "Men v RACK 3:42 to 4:12: Men's Stand Mes is not on the defence (no defender but Hammer B, Mes/A and the 8 Monk). Men's Ranger cannot be checked by name here: RACK's split player is a Ranger and the words of the play name him. His set-5 words (card 9, 'exactly those within casting range of it in the 30 s'): Hammer B, Mes/A and 8 Monk. His words of 13 Dec: 'Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.' His second words of 13 Dec: 'Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable.' He called dropping the 8 Monk 'may be acceptable', so this check accepts both and is to be tightened if he later says otherwise.",
+     "set5": "2026-12-12",
+     "on": "2026-12-13"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ],
+      "want": {
+       "who~": [
+        "Prot"
+       ]
+      }
+     },
+     "why": "Men v RACK 3:42 to 4:12: Men's Prot is not on the defence (no defender but Hammer B, Mes/A and the 8 Monk). Men's Ranger cannot be checked by name here: RACK's split player is a Ranger and the words of the play name him. His set-5 words (card 9, 'exactly those within casting range of it in the 30 s'): Hammer B, Mes/A and 8 Monk. His words of 13 Dec: 'Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.' His second words of 13 Dec: 'Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable.' He called dropping the 8 Monk 'may be acceptable', so this check accepts both and is to be tightened if he later says otherwise.",
+     "set5": "2026-12-12",
+     "on": "2026-12-13"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ],
+      "want": {
+       "who~": [
+        "7 Monk"
+       ]
+      }
+     },
+     "why": "Men v RACK 3:42 to 4:12: Men's 7 Monk is not on the defence (no defender but Hammer B, Mes/A and the 8 Monk). Men's Ranger cannot be checked by name here: RACK's split player is a Ranger and the words of the play name him. His set-5 words (card 9, 'exactly those within casting range of it in the 30 s'): Hammer B, Mes/A and 8 Monk. His words of 13 Dec: 'Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.' His second words of 13 Dec: 'Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable.' He called dropping the 8 Monk 'may be acceptable', so this check accepts both and is to be tightened if he later says otherwise.",
+     "set5": "2026-12-12",
+     "on": "2026-12-13"
     }
    ],
    "set5": {
@@ -17442,14 +17546,39 @@
     "said": "",
     "choice_text": "exactly those within casting range of it in the 30 s"
    },
-   "note": "His set-5 card 9 adds Men's 8 Monk to this row's defenders (was Hammer B, Mes/A). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then. His words of 13 Dec confirm the mark ('Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.'); the check stays and still fails: owed (Fable Analysis 50, read 1).",
+   "note": "His set-5 card 9 adds Men's 8 Monk to this row's defenders (Hammer B, Mes/A, 8 Monk), confirmed on 13 Dec; later on 13 Dec he wrote that the engine dropping the 8 Monk at 3:42 'may be acceptable'. The check accepts Hammer B and Mes/A with or without the 8 Monk and no other defender, and passes on main's and round 8's plays. Off the owed list 2026-12-13 (step key50b); tighten if he says otherwise.",
    "answered": {
     "on": "2026-12-13",
     "asked": "Fable Analysis 47 (12 Dec) put to him five set-5 rows on who defends a split as still read wrong; this row was one.",
     "said": "Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend.",
     "said_whole": "hold v RACK: who does it say defends? if it says 6 & 8 that is fine / HC v cope at 1:58: the AoB derv does NOT defend / Dz v Team: it was a collapse so if it says 6, that is fine / Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend. / Men v hold at 4:58: yes, Men's Ranger, Ritualist 2 and Hammer, the Hammer only at the end.",
-    "reading": "Fable Analysis 50, read 1, section 2: his words confirm his set-5 mark; the check stays and still fails (the engine drops the 8 Monk when the play is cut at 3:42). Stays on the owed list."
-   }
+    "reading": "His second answer of 13 Dec: the engine dropping the 8 Monk at 3:42 'may be acceptable'. The check accepts Hammer B and Mes/A with or without the 8 Monk, and no other defender; it passes on main's and round 8's plays. Off the owed list 2026-12-13 (step key50b). Tighten it again if he later says otherwise.",
+    "said_second": "Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable."
+   },
+   "retired_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       222,
+       252
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer B",
+       "Mes/A",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "why": "Men v RACK 3:42 to 4:12 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 9, 'exactly those within casting range of it in the 30 s'): Men's Hammer B, Mes/A and 8 Monk defend RACK's split.",
+     "set5": "2026-12-12",
+     "retired": "2026-12-13: his second words of 13 Dec, \"Men v RACK 8 monk is hovering but if he is dropped as a defender in that particular situation, I think that may be acceptable.\" (step key50b): the 8 Monk dropped at 3:42 may be acceptable; the check now accepts Hammer B and Mes/A with or without him"
+    }
+   ]
   },
   {
    "id": "f1-45cf-12",
@@ -30846,7 +30975,7 @@
       ],
       "who#": 3
      },
-     "why": "HC v cope 1:58 to 2:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 5, 'fewer: some within casting range are not defending it'): HC's Mes/A, Stand Mes and 8 Monk defend cope's split; his words: 'AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.'",
+     "why": "HC v cope 1:58 to 2:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 5, 'fewer: some within casting range are not defending it'): HC's Mes/A, Stand Mes and 8 Monk defend cope's split; his words: 'AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.' His words of 13 Dec: 'HC v cope at 1:58: the AoB derv does NOT defend' His second words of 13 Dec: 'HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'",
      "set5": "2026-12-12"
     },
     {
@@ -30864,7 +30993,7 @@
        ]
       }
      },
-     "why": "HC v cope 1:58 to 2:20 (set 5 card 5, his words as above): HC's AoB Derv is not on the defence before he leaves cope's front door at about 2:22.",
+     "why": "HC v cope 1:58 to 2:20 (set 5 card 5, his words as above): HC's AoB Derv is not on the defence before he leaves cope's front door at about 2:22. His words of 13 Dec: 'HC v cope at 1:58: the AoB derv does NOT defend' His second words of 13 Dec: 'HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'",
      "set5": "2026-12-12"
     }
    ],
@@ -30874,13 +31003,14 @@
     "said": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
     "choice_text": "fewer: some within casting range are not defending it (name who in your reason)"
    },
-   "note": "His set-5 card 5 changes this row's defenders: Mes/A, Stand Mes, 8 Monk, not the AoB Derv (was Mes/A, 8 Monk, AoB Derv). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then. His words of 13 Dec confirm the mark ('HC v cope at 1:58: the AoB derv does NOT defend'); the checks stay and still fail: owed (Fable Analysis 50, read 1).",
+   "note": "His set-5 card 5 changes this row's defenders: Mes/A, Stand Mes, 8 Monk, not the AoB Derv (was Mes/A, 8 Monk, AoB Derv). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then. His words of 13 Dec confirm the mark ('HC v cope at 1:58: the AoB derv does NOT defend'); the checks stay and still fail: owed (Fable Analysis 50, read 1). His second words of 13 Dec ask whether it is a timing issue ('HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'); the checks stay and still fail: owed.",
    "answered": {
     "on": "2026-12-13",
     "asked": "Fable Analysis 47 (12 Dec) put to him five set-5 rows on who defends a split as still read wrong; this row was one.",
     "said": "HC v cope at 1:58: the AoB derv does NOT defend",
     "said_whole": "hold v RACK: who does it say defends? if it says 6 & 8 that is fine / HC v cope at 1:58: the AoB derv does NOT defend / Dz v Team: it was a collapse so if it says 6, that is fine / Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend. / Men v hold at 4:58: yes, Men's Ranger, Ritualist 2 and Hammer, the Hammer only at the end.",
-    "reading": "Fable Analysis 50, read 1, section 2: his words confirm his set-5 mark; the checks stay and still fail (the engine counts the AoB Derv and leaves out the Stand Mes). Stays on the owed list."
+    "reading": "Fable Analysis 50, read 1, section 2: his words confirm his set-5 mark; the checks stay and still fail (the engine counts the AoB Derv and leaves out the Stand Mes). Stays on the owed list.",
+    "said_second": "HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?"
    }
   },
   {
