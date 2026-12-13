@@ -435,6 +435,92 @@ filed, as readings of the first leg.
   stay "leans": the choice to stay or run is made on the fight (the kills not coming), with the flags setting when
   it is judged, so the two sides are different fights before the choice and this design cannot make the kills hold.
 
+## Lane 3 (13 December; run on round 7's record of decisions; source Fable Analysis 60's batch read 2, section 1, and the lane's hand-ins in `docs/opus/hypotheses-19.md`, which it corrects)
+
+Where the hand-in and the read differ, the read's verdict is the one here. Every result is a reading of what teams
+usually got, not advice (R-904): none has a held-out test. No win points (R-1055). All of it was run on round 7's
+record of decisions (stored 12 December, the 1,007 counted games) and is run again after the flag design's part 1
+and after round 9 is on main. The fight state is held on 554 of the 1,007 games (round 7's cache). Shadow of Haste
+runs before 22 October (R-456), openings and the last 130 s are kept apart in every table.
+
+**q10. An early double run (a second player sets off for the next flag before our cap) against a single run (the
+capper goes back himself): a trade.**
+**What it gains, holds:** our next cap comes 42 s sooner (-47 to -35); the flag lead is +25 s up 60 s after our cap
+(+23 to +28) and +15 s up at 120 s (+13 to +18). The same inside one match, but for the tally at 120 s (no
+difference there). Part of this is what a double run is: at our cap its next flag is already on its way.
+**What it gives up, holds, small:** about a tenth of a kill fewer in the minute after our cap (-0.11, -0.16 to
+-0.06; inside one match -0.08; with the fight held alike -0.07, leans). Own deaths: no difference inside one match.
+**Not measured:** the seconds before our cap, when the double has two players away and the single one.
+1,009 early doubles against 2,117 singles; Shadow of Haste runs before 22 October, openings and the last 130 s
+apart; 140 doubles whose runner came from a split or the enemy's base set apart (R-1078). Ten read: 8 his double
+run (two of them naming the wrong capper), 2 doubtful. Round 7's record of decisions; run again after the flag
+design's part 1 and round 9.
+- **The lane's "one fewer body there" is not what the figures show.** After our cap both sides have one player away:
+  the double's second runner, or the single's capper going back. The tenth of a kill is the price of *which* player
+  is away, or of something before the cap. That is why the owed cut matters.
+- **Owed, in order:** (a) kills and own deaths from the second runner's set-off to our cap, against the same
+  seconds before a single's cap (two away against one); (b) the list's own owed cut, by who the second runner is
+  (a monk, a damage dealer, the usual runner; T1b); (c) kills at the main fight only (they are counted anywhere on
+  the map now).
+- **"Another runner" (1,686) is not a side of this test.** It is a slower flag with more fighting round it, and 60%
+  of those runners were already home. It is the base line, described and not filed.
+
+**q10-late. A late double run (the second player sets off after our cap, before the capper could be back): the
+flag gain holds, no cost seen.** Next cap 33 s sooner; flag lead +19 s at 60 s. Kills and own deaths: no
+difference. 97 cases with the set-off read (47 with the fight held alike: thin); 200 more are clocked from the
+pickup and are not in it.
+
+**q9. The usual flagger on -16% or worse: he runs himself against another player runs: no difference shown.**
+**Teams do not change who runs:** another player runs 60% of the time when the usual one is on -16% or worse
+(187 of 312), and 59% with no death penalty (2,429 of 4,146).
+**The flag:** in as often either way (69% against 66%; held alike +0.9 points). Returned: no difference.
+**The runner's death:** 17.6% against 8.6% as counted; held alike +7.7 points, the range touching nought (-0.1 to
++15.1) and under what shuffled labels give (8.5); no difference inside one match or with the fight held alike. It
+points the way H5 already holds, and is no result of its own.
+**Below -30%: too few** (29 runs by the usual flagger).
+125 against 187. "The usual flagger" is the team's most frequent runner so far in the match, which is a loose
+role in these games.
+- Not filed "leans" for the runner's death: by the lane's own words a lean has its range clear of nought or stands
+  near the line; this does neither inside one match or with the fight held alike.
+- The cut on -16% to -30% alone that "runs against the swap" inside one match is on few cases: not filed.
+
+**H5's loose end (a boosted runner's flag gets in less often): seen again, not filed.** Inside one match a team's
+boosted runs get in 7.7 points less often than its runs at no boost; across games no difference. The likely reason
+is the stay: a boosted team holds the stand, and its flag is kept at the stand as the spare and never "in". **Owed
+to the stay's lead once R9-8's stays are stored: the same cut with runs inside a stay apart.** Until then H5's row
+keeps its note.
+
+**q27-count. More deaths fall in the 15 s before a base res than in the 15 s after: holds, as a count.**
+At a base res a team loses 0.024 more players before it than after (+0.017 to +0.030); at the odd minute, with no
+res, the same pair runs the other way (-0.026: fights build). Against that check the res is worth about 0.05 of
+a death a team at each res.
+**Where a player was already down 15 s before:** +0.057 at the res against -0.028 at the odd minute: holds.
+**With both teams at eight:** -0.003 at the res against -0.025 at the odd minute: leans.
+10,180 team-moments in 926 games, 130 s or more left. It says when deaths fall. It does not say a team timed a
+kill, held one back, or died before time on purpose: none of those is read.
+- The lane wrote that with both teams at eight "the res changes nothing". Set against the check it changes the pair
+  by about +0.02, some two widths of what shuffled labels give. That is a lean.
+- Its reading ("the res stops a fight's cascade") is one of three the count cannot tell apart: the losing side made
+  whole again; the winning side backing out before the res; players let go before the res because they come
+  straight back. Not written into the row.
+- **q27's other parts stay "not tested":** why some teams caught at their base res die and others do not (needs
+  where the res comes up and who waits there), and dying before time on purpose (needs the energy reading on the
+  player who dies). Both are for the Reading lane's list, low.
+
+**H6-cut. A numbers edge with one of their monks at 28 energy or under, against none of them: holds.** +0.38
+kills in the 60 s (+0.26 to +0.51); the same inside one match (+0.40); own deaths no different. 446 edges against
+2,772.
+**All of their monks at 28 or under: too few** (23 edges; +0.73 kills). **All of them at 12 or under: never** at
+the second an edge is told (81 of 9,545 monk readings are that low at all).
+On his four bands of monk energy (5 December). On batch 18's edges, as H6 was filed; lane 4 runs H6 itself again.
+- So on his own unit, "the lower monk's energy band", H6 is a result about **one** low monk. "Their monks pressed"
+  as all of them low is not a thing the data holds at the second an edge appears.
+- **Owed:** the second cut that was asked for is only half answered. "The edge with their monks not pressed" needs
+  its own figure: kills on an edge with none of their monks low, against what its terms usually give (R-1084), so it
+  can be said whether such an edge is worth pressing at all. The +0.38 is one edge against another.
+- **Not checked:** that the figure H6 was filed on is the same pool reading his bands were given for. And the
+  energy reading is weakest on a pressed monk ("Monk energy against the raw record", below).
+
 ## Filed 5 to 7 December
 
 ### Where every result that held, leaned or was a trade lives
