@@ -934,13 +934,22 @@ def split_plays(M, K):
         # row, "correct identification"), where the five were read as a split for 80 s more
         team_ = [b for b in st.players[tm]]
         joined = lambda a, u, rest: M.with_rest(a, rest, u) or (M.with_rest(a, rest, u, need=2) and M.with_rest(a, [b for b in team_ if b != a], u, need=MAIN_BIG - 1))
-        end, gap, stopped = dict(to), dict.fromkeys(x["ids"], 0), set()      # each player followed past his own end in the record, all of them second by second together
+        # Round 10, item 3 (R-560, R-487; one reading with the record, which ends "main team joined" at the same second): a split that has become its team's
+        # main team is over. The main team's name (`main_team`, his order of which part is the main team) holds him and none of the rest of his team: the
+        # part he is in is now the main team, pushing, and the part left is the other one (hdm v Men 16:22: Men's four at hdm's front door, named Men's main
+        # team from 18:06 with hdm's five on them, were told a split to 24:58; r9-6's count). A split whose main team is dead stays a split (R-392, inside
+        # `main_team`). Not the name's own groups apart: merged with the rest is `joined`, above (R-1093, R-1094)
+        def became_main(a, u, rest):
+            mt = set(M.main_team(tm, u) or ())
+            return a in mt and not any(b in mt for b in rest)
+        end, gap, stopped, why_end = dict(to), dict.fromkeys(x["ids"], 0), set(), {}      # each player followed past his own end in the record, all of them second by second together
         v = min(to.values())
         while v + S_ <= T and any(a not in stopped for a in x["ids"]):
             v += S_
             rest = [b for b in team_ if b not in frm or b in stopped or (_by_second() and v <= to[b] and not inspan(b, v))]      # those who never were on it and those who have left it; a player still to come to it is coming with it
             for a in [a for a in x["ids"] if a not in stopped and to[a] < v and end[a] == v - S_]:
-                if gap[a] > SPLIT_GAP_S or joined(a, v, rest): stopped.add(a); continue
+                if gap[a] > SPLIT_GAP_S or joined(a, v, rest): stopped.add(a); why_end[a] = "left" if gap[a] > SPLIT_GAP_S else "joined"; continue
+                if became_main(a, v, rest): stopped.add(a); why_end[a] = "main team"; continue
                 end[a] = v
                 gap[a] = 0 if deep(a, v) else gap[a] + S_
             stopped |= {a for a in x["ids"] if a not in stopped and to[a] < v and end[a] < v}
@@ -999,6 +1008,11 @@ def split_plays(M, K):
         s_on = {a: stays([raw(a, u) for u in times], st.death_times.get(a, [])) for a in x["ids"]}
         on = lambda a, u: s_on[a][(u - t0) // S_] if t0 <= u <= t9 else False
         Ss = [[a for a in x["ids"] if s_on[a][i]] for i in range(len(times))]
+        # item 3: the split's end and its stretches, read once here, for the record of decisions to close at (`decisions.py`); by the second, each change of who is on it
+        a9 = max(x["ids"], key=lambda a: ext[a])
+        by9 = "next record" if t9 == nxt - S_ and t9 < max(ext.values()) else "match over" if t9 == T and max(ext.values()) >= T else why_end.get(a9, "record end")
+        M._split_end = getattr(M, "_split_end", {})
+        M._split_end[(tm, int(x["t_in"]))] = {"end": int(t9), "by": by9, "stretches": [[int(u), [role[a] for a in s_]] for i, (u, s_) in enumerate(zip(times, Ss)) if i == 0 or s_ != Ss[i - 1]]}
         split_deaths = [td for a in x["ids"] for td in st.death_times.get(a, [])]
         at_main = lambda b, u: M.with_rest(b, mates, u)   # an enemy standing among three or more of the attackers' other players is at the main fight, not on the split's defence
         pit_way = M.hall.to(M.hall.lord[own_d]) if M.hall is not None and own_d in M.hall.lord else {}
