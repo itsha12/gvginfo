@@ -10,11 +10,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 1. **Restart the app** (Python 3.14 is now the PC's default; sessions pick it up only after a restart). Not yet:
    wait until step A (the join of round 8, its trial run 49060653224, then the readability test) hands in.
-2. **The hypotheses** (`docs/fable/fa46-read-2.md`): 61 tested 3-6 Dec (37 hold, 11 never tested); stopped by drift
-   on 7 Dec, not by a decision. Fable recommends testing restart now beside the build, one Opus lead (R-1039): mends
-   first (five stored results worded against the filed result), then the tests that pair with decisions the record
-   holds. (a) yes, start now; (b) wait. Recommended a. Q1, where new hypotheses come from: (a) a second commentary,
-   (b) a new blind set to mark, (c) the queue first (about twenty waiting), then a. Recommended c then a.
+2. **The hypotheses: answered 13 Dec** ("1. a", "2. c then a and/or b."; R-1144, R-1145). Testing restarted beside
+   the build, one Opus lead (batch 1: reruns of five held results, the mends, H49-H61's pages, first tests); the queue
+   first, then a second commentary and/or a new blind set.
 3. Later: a second commentary match. Recommended RACK v MBP (Meditation, 4 Nov), split-heavy, not Men or HC; after
    step B's print of his HC v Men calls is read (step 6 of fa46-read-1's road).
 4. Answered 12 Dec: Fable Analysis 44's two questions ("I have no idea what is best approach ... keep building some
@@ -34,7 +32,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it). Notes folder (private,
 local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/ (coord-pending.md lists what waits).
 
-## State (2026-12-12, late; rulings to R-1143, SO THE NEXT RULING IS R-1144)
+## State (2026-12-13; rulings to R-1145, SO THE NEXT RULING IS R-1146)
 - **Round 7 is on main** (427da29f): the main-team rebuild, both switches on by default. Review key: 322 Classic plus
   sets p5, p6 (his set-5 marks, who defends a split) and p7 (his set-6 marks, which part is the main team); on r8-label
   c4f54856, 317 Classic pass and 5 fail, the five that wait on the cut and the defence.

@@ -652,7 +652,8 @@ energy, degen, execution; the last section says where every ruling no other page
   "could not run", with the reason; a snared or pressed runner is judged by the same tests (R-1014).
   The route to the better call (R-1038, adding to R-1032): his hypotheses tested on their direct results (a kill,
   deaths, the flag in), each then priced; a hypothesis with too few cases to test is a result, not a failure; new
-  hypotheses come from the blind situations he judges, not from rules he frames cold.
+  hypotheses come first from the queue of tests waiting, then from a commentary of his and/or the blind situations he
+  judges, not from rules he frames cold (R-1145, amending R-1038).
   A decision is told as a trade, and what it did is read as the same fight with those players back (R-1104). The
   direct results come first and the win chance is read from changes to them: each decision is stored as a trade in
   the game's own units, each side priced at that second after the one fit of the price (R-1055) and netted, and a
@@ -662,7 +663,7 @@ energy, degen, execution; the last section says where every ruling no other page
   it). The answer to a split may also buy the ratio in its own fight and at the front (R-1103).
   One Opus builder drafts and runs each test from the checklist (`docs/WORKFLOW.md`, "Hypotheses"); Fable Analysis
   frames an unclear reason as a hypothesis, reads each batch before he sees it and decides what becomes an engine
-  reading (R-1039).
+  reading (R-1039). Testing restarted on 13 December beside the build, not after it (R-1144).
   The blind situations go to him on a page of the portal, where he marks his choice and his reason and the marks are
   saved to the repository; never in chat, and never with their sealed answers (R-1040).
   After each batch, the share of a stored report's decisions spoken to by a hypothesis that holds is counted; the
