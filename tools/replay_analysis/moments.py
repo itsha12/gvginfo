@@ -4786,6 +4786,9 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
         import decisions
         Dc = decisions.record(M, rid, S, job_stretch=out.get("job_stretch"))
         out["decisions"] = {"decisions": decisions.named(Dc["decisions"], lambda a: _r4_name(m, a) if a in m.PL else a), "cells": Dc["cells"], "bodies": Dc["bodies"], "note": decisions.NOTE}
+        Sy = decisions.stays(M, P, ex.get("deaths"))                                                       # the stay (R-1151, R-1162; R9-8): a stored record, no play reads it (R-496)
+        out["decisions"]["stays"] = decisions.named([x for x in Sy if "flicker" not in x], lambda a: _r4_name(m, a) if a in m.PL else a)
+        out["decisions"]["stay_flickers"] = [[x["tm"], x["t0"], x["t1"], x["why"], x["flicker"]] for x in Sy if "flicker" in x]   # the flickers, not stays: kept for the checks only
     return out
 
 

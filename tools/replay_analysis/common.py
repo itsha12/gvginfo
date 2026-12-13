@@ -175,6 +175,8 @@ RUN_SPEED = 270          # units per second, straight line, moving freely
 CARRY_SPEED = 205        # units per second, straight line, carrying (25% slower plus pathing)
 RES_EVERY = 120          # base res every 2 minutes of match clock
 BOOST_EVERY = 120        # a morale boost every 2 minutes of holding the stand
+STAY_THEIR_FLAG_S = 15   # the stay (R-1151, R-1162): it may start while their flag is at home or carried this long or less since its pickup (reading b of R9-7's count 5); None: no limit (the start decided at his word, Fable Analysis 60's batch read 1, section 6)
+STAY_HOLD_S = None       # a stay held under this long is a flicker and is not stored (that decision: JOIN_S, R-350); None: every stay kept (as counted)
 
 # ---- spikes and support (Denning's anchors)
 SPIKE_BURST = (450, 2.0)        # damage within seconds on a healthy target: a spike, judged on prot timing
