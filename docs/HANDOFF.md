@@ -23,10 +23,12 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
    first, then a second commentary and/or a new blind set.
 4. Answered 13 Dec: the documents clean-up, "Yes you can trim everything according to your proposal" (CLAUDE.md
    included); applied in one piece after round 8 lands, Fable's pages checked first.
-5. **A second commentary now, a new blind set, or both?** (`docs/fable/fa53-read-1.md` section 5; R-1145.) The
-   hypotheses queue has one batch left (batch 5, running). a) a second commentary of one long 8 v 8 game that reaches
-   a Lord push or 28:00: RACK v MBP, Isle of Meditation, 4 Nov, 28:14 (https://tolkano.com/match/1793781305544561),
-   split-heavy, not Men or HC (recommended); b) a new blind set to mark on the site; c) both; d) neither yet.
+5. **A second commentary now, a new blind set, or both?** (`docs/fable/fa55-read-1.md` section 5; R-1145.) The
+   queue's tests the record can find are all run; his 1.5 turn cannot be settled from the games (teams in the shape
+   already stay, 201 of 274). a) commentate push v chic, 28:01 (https://tolkano.com/match/1790172825541883), which
+   holds his 1.5 position three times (14:32, 19:20, 20:38), both teams at eight, no split (recommended); b)
+   commentate RACK v MBP, 28:14, as first named (holds none); c) the blind set of eight (fa54 section 3); d) a
+   commentary and the blind set; e) neither yet.
 6. Answered 12 Dec: Fable Analysis 44's two questions ("I have no idea what is best approach ... keep building some
    more steps": fa45-read-1, join now, steps A to G); his questions on the name step, his marks and wasted work
    (fa46-read-1, the eleven steps to a ready engine); Fable Analysis 43's two questions (R-1142, R-1143).
