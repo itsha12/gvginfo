@@ -100,7 +100,7 @@ teams' plays: the push, and the flagger pushed.
 | H6, a numbers edge with their monks pressed (holds) | 1.72 | 4.3% | 3.9% |
 | H33, raise now or wait for the base res (holds on kills) | 1.23 | 3.1% | 3.0% |
 | H30, their split on our NPCs as their runner leaves (trade) | 1.46 | 3.7% | 2.7% |
-| H31, they have just capped: send within 15 s (holds) | 1.74 | 4.4% | 2.4% |
+| H31, they have just capped: send within 15 s (holds; since 13 Dec no better call stored, 15 to 45 s the same) | 1.74 | 4.4% | 2.4% |
 | H34, up from kills at the stand: push in for NPCs (holds) | 0.81 | 2.1% | 2.4% |
 | H29, our cap landed: run again at once (holds) | 1.52 | 3.8% | 1.8% |
 | H6b, up from their runner away: keep everyone (leans) | 0.70 | 1.8% | 1.3% |

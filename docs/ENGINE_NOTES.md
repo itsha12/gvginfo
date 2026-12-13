@@ -1,8 +1,68 @@
 # Engine notes: how each reading is built, and what it was tested against
 
-Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task needs it,
-not at the start of every session. Nothing here was reworded or removed. CLAUDE.md keeps the rules every session needs and an
-index pointing here. Read the section for a reading before changing it, and keep this file up to date as CLAUDE.md asked before.
+Read the section for a reading before changing it, and keep it up to date the same session. The index below is the
+only part read at a session's start (moved here from CLAUDE.md on 2026-12-13, R-1146). Sections no longer in force
+keep a stub heading here and their text in `docs/engine_notes/archive.md`; no section number changes.
+
+## Index (read the section before changing that reading)
+
+- 1. One model family in tiers
+- 2. Five kinds of input
+- 3. Inputs capped by the data
+- 4. No engine change between chunks (archived: `docs/engine_notes/archive.md`)
+- 5. Discovery (retired, R-894; its two rules stay)
+- 6. Macro and micro answers
+- 7. Questions for Denning
+- 8. The engine on the new trim: energy, degen, flag returns (stage E, step 2)
+- 9. Checking the reading after every change
+- 10. The fresh start of 2026-11-15 and his grades
+- 11. Which part of a divided team is the main team
+- 12. A player counts in one fight only; numbers flickers
+- 13. When a split ends and what kills it
+- 14. When a split starts
+- 15. How flags are told on the page
+- 16. A push on a flagger
+- 17. A part-run
+- 18. A flag handed on; a flag left lying
+- 19. A flag held at home
+- 20. When the match is over
+- 21. The known truths
+- 22. The similar cases and the flag family (cards, ladder, advice test)
+- 23. The split family and the main fight while a split is out
+- 24. The kinds that follow: pushes, holds, base res, opening, hand-offs
+- 25. The Lord push and Lord damage
+- 26. What each prot did, degen and interrupt attempts (summary data)
+- 27. The measurements of R-572: execution, NPC damage, pair rule, split at all, stake
+- 28. A numbers advantage from kills is not a family
+- 29. The numbers record
+- 30. No new rule to answer a wrong row
+- 31. Fail loudly
+- 32. His marks go into the review key
+- 33. Game reviews by whole games
+- 34. Documents
+- 35. The readability test
+- 36. The decision tier rebuild (REDESIGN.md) (archived: `docs/engine_notes/archive.md`)
+- 37. Bundle 4 on its branch: story, records, line-up, gates, stage D, jobs (archived)
+- 38. The Train batch: the read check, memory, henchman games (R-398's list archived)
+- 39. Guild hall maps
+- 40. The TQs (retired, R-894)
+- 41. The causal map and the old node models (retired, R-894; the deaths model stays)
+- 42. A backline monk, told by his bar (R-698)
+- 43. Monk casting efficiency (R-689, piece 4)
+- 44. Execution, the build (R-701 to R-856; the catalogue is `docs/EXECUTION.md`)
+- 45. The price review (R-946, R-962 to R-968; notes `docs/engine_notes/45-price-review.md`)
+- 46. The tested calls: the first readings from his hypotheses (Fable Analysis 16's round, `tested.py`)
+- 47. The second round's facts: from the tested hypotheses (Fable Analysis 19's round, `facts.py`, `energy.py` pool)
+- 48. The third round's facts: from the tested hypotheses (Fable Analysis 20's round, `facts3.py`; mendings in `execution.py` and `story.py`)
+- 49. Round 4 joined: the state each second, its stretches, the moments found from it, and R-1064 in the kill ratios (`statemoments.py`; three moment kinds not ready, R-496)
+- 50. The kill to make as a measured rate: the record (round 5, item 11; R-1084, R-1086, R-1088, R-1089; `killrate.py`)
+- 51. Each decision read by what it did to the numbers: the record (round 5, item 12; R-1084, R-1014, R-1078, R-1081, R-1085 to R-1087; `decisions.py`; five known gaps)
+- 52. The space of a split, in walked seconds (round 6, item 2b; `facts3.split_space`, stored with the fights switch off and on)
+- 53. The monks on every fight of a divided team (round 8, step 1; R-1127; `Moments.fight_monks`, a stored fact), and the label: his order of the name (R-1129 to R-1133; `Moments.name_label`, a stored fact)
+- 55. Who defends a split (round 8, steps 5 and 5b; R-512, R-519, R-1110; `jobs.defence`): stored as a label, read by nothing
+
+Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
+needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
 
 ## Working rules for the analysis engine (Denning, November 2026 review; RULINGS.md "2026-11 review")
 
@@ -21,17 +81,15 @@ index pointing here. Read the section for a reading before changing it, and keep
   decision and execution input carries the selection check ("marks the situation"); such inputs are never fixes.
 
 ### 4. No engine change between chunks
-- No engine change between chunks. Proposals (new variables, decisions, corrections) go on the waiting list in
-  `data/model/causal_map.json` and in HANDOFF.md; one bundled engine change per run of chunks, then one rebuild,
-  compared against the reading just before it. A text-only change to a report section is not an engine change and
-  must not invalidate prepared data (cache keys by layer).
+- Retired as written (chunks and the causal map's waiting list are gone; work goes in rounds, R-898): the section is
+  in `docs/engine_notes/archive.md`. Its last sentence stands: a text-only change to a report section is not an engine
+  change and must not invalidate prepared data (cache keys by layer).
 
 ### 5. Discovery
 - Discovery offers Denning only decision and execution variables, and only after a candidate passes in two runs.
   State and build variables are never offered (they are already adjustment).
-- The old Discovery (`catalogue.py`, `discover.py`, the Discovery workflow) tested every variable against the old node
-  models and was retired with them (R-894). It is built again on the families once new training batches are in, under
-  the two rules above: REDESIGN.md, "What waits", item 8. The design is put to him before anything is built.
+- The old Discovery is retired (R-894); the rest of this section is in `docs/engine_notes/archive.md`. It is built
+  again on the families once new training batches are in, under the two rules above (REDESIGN.md, "What waits").
 
 ### 6. Macro and micro answers
 - Answers are macro ("was it the right call": the decision tier) and micro ("what went wrong in carrying it out":
@@ -942,6 +1000,17 @@ index pointing here. Read the section for a reading before changing it, and keep
   push is on him when he crosses (or begins within SPLIT_GAP_S after), whenever it began: the old window wanted it begun
   at most JOIN_S before the crossing, and card 20's Hammer (on him from 1:28, crossing 1:46) was told as a split of one.
   Development set: 14 plays moved, all named in the hand-in; 322 Classic pass; p5-20's two checks pass.
+  Round 9, steps H2 and I (branch `r9-jobs-mend-h2`; Fable Analysis 52's read 1, section 2): in `jobs.flag_plays` the `new`
+  branch takes no run of ours that ended (capped or lost) before theirs is told (`g["e"] > w0`, the strict test); the
+  `earlier` branch keeps its `g["e"] > w0 + 5`. The nine opening flag plays that ended before they began (Dz v Men 1:30,
+  Team v Crew 4:16, mddl v EDGE 0:41, Free v Book 0:22, Book v mddl 0:24, One v DUM 0:46, One v Chew 0:21, Team v BcS
+  0:33, げえええ v OG 0:42) now tell our first flag in the opening row only, then a stay or our next run from their run's moment.
+  Known gaps, for the flag decisions' design (round 9): the nine are counted from their run, not from our cap (R-546), so
+  the wait is undercounted by 1 to 16 s; a flag made ready and capped within 5 s after their run is told still reads as a
+  run in answer (NwAy v Men 4:27, the same shape as Dz v Men 1:25 one second the other side of the line); a runner who
+  waits to be handed the flag is no flagger until he has it (xxx v ohno 14:28, put to him); "at his own flag spawn" is
+  read as within 800 of it (push v True 14:30: his next flag lay in his pit, 900 off); a push play can be of no length
+  (TFS v 옷옷옷옷 9:10 to 9:10).
 
 ### 17. A part-run
 - A part-run is not a flag run (R-535, R-536): a player back at home for a split who carries his flag some of the
@@ -1976,25 +2045,19 @@ index pointing here. Read the section for a reading before changing it, and keep
   The night test of 2026-11-29 cost Opus a read of all 524 matches for a file whose words were already on main (his question, the same night).
 
 ### 36. The decision tier rebuild (REDESIGN.md)
-- The decision tier is being rebuilt: `docs/REDESIGN.md` is the plan (families, scenarios, calls, the decision card,
-  the steps and their gates). Read it before touching `decisions.py`, `usual.py`, `advice.py`, `ask.py` or `tq.py`.
-  Its rulings are R-292 to R-309. Blind rounds are paused meanwhile (Train batch input `blind` stays on no).
+- Retired: it named files that are gone (`usual.py`, `advice.py`, `tq.py`). The text is in `docs/engine_notes/archive.md`;
+  the decision tier's design is `docs/REDESIGN.md`.
 
 ### 37. Bundle 4 on its branch: story, records, line-up, gates, stage D, jobs
 - Archived (history; bundle 4 was merged into main on 2026-11-30, R-892): the body of this section is in `docs/engine_notes/archive.md`.
 - The plays-file store (8 December 2026): the reports read the plays file by match and part on demand, through
   `tools/golden/plays_store.py`; how it is built and switched, section 9.
 
-### 38. Before the next training run (R-398)
-- Before the first training run after the engine is built, go through Denning's list with him (R-398; REDESIGN.md
-  "Before the next training run"): plan and spec, rulings, old files, the Templates and Meta tabs, skills from the
-  wiki, the model pages, anything outstanding.
-- Gone through with him on 2026-11-29 (R-863 to R-870). Items 4, 5 and 9 were done on 2026-11-24; item 6 (the wiki) by his button that day, nothing in it
-  for the engine; item 10 (the held flag cards) put to him, held (R-867). Item 2 is done as far as it can be before the rebuild: the standing of every ruling
-  no other page cites is in `docs/DEFINITIONS.md`, last section (Opus's four groups kept as five standings: his GvG knowledge stays on the tactics page and
-  is not copied; the old engine's rules are split into kept and retired only at (c); twenty definitions of the new engine are still to be written under
-  their topics). Items 1, 3 and 7 are the close's own work (Opus's drafts in `docs/opus/`, the archive branch of R-865, the model page at (c)). Item 8:
-  everything outstanding was ruled or given its step ("What waits, and when each is taken up", REDESIGN.md).
+### 38. The Train batch: the read check, memory, henchman games (was "Before the next training run (R-398)")
+- R-398's list (gone through with him on 2026-11-29) and "Decided by Claude in round 1" are in
+  `docs/engine_notes/archive.md`. What follows is how a Train batch is run safely: the counting line, the read of
+  the fetched matches for errors, the memory stops and their fixes, henchman games.
+
 - **The counting line at 6 September, with three games kept as tests only** (R-864, R-866; `bundle-4` 0ed4b7f, 2026-11-29). `common.TRAIN_FROM`
   2026-09-06 and `PICK_FROM` 2026-09-07: every pool that asks which matches count follows (`replay_ids`, `replay_index`, `counts`; the old engine's
   `model.batches()` drops a trained match that no longer counts). 43 of the 564 go, 521 count; of the trained 475 are left (31 go, no batch is emptied).
@@ -2057,14 +2120,6 @@ index pointing here. Read the section for a reading before changing it, and keep
   Development set: 15 such runs in 13 matches, named by 18 flag plays. The fix moves that play's start, so the row's auto check on a start in
   [45, 57] is retired with it. (ii) `_state` reads the stand with the cap of its own second and the flag lead without it (notes 22): "flags
   level" on a card that announces a cap; 224 of the set's 2,628 plays with a position (216 flag plays, 179 at a team's own cap).
-- **Decided by Claude in round 1 and in round 2's Phase A (moved here from the handoff; his to overrule).** The gate: on a batch run the
-  execution records' move is said, not failed, whatever its cause; a call `digest.py` cannot read ends with an error; benchmarks are not
-  rebuilt at the batch. Filing his answers: Chest Thumper is the one exception to "mostly used without its setup is a figure only", and is no
-  fault where no bar of the team gives Cracked Armor (R-539); an archer's Pin Down is no interrupt chance; a spell at the runner is a chance only
-  if it is on the lists of skills worth interrupting; "none" of the team's help on a pushed runner stays the catalogue's "No peel" fault; the
-  lists are one data file. The fixes of `round1-fix`: an NPC's team from the players it fought, nine tenths with one team or the match stops,
-  one that fought nobody left as it was; Hammer C onward by party slot; "no healing" is no heal row of his in the replay.
-
 - **Round 1's second Train batch (46577496690, 2026-12-01; failed in `prepare`, nothing committed; the fix on `batch-prepare-memory`, not
   merged, not run).** Every job that reads a match passed on 1,015 matches (no match stopped; plays and moments of the 524 old matches the same;
   323 Classic rows; 15 truths; every report). `prepare`'s step "Held-out models and fight-state predictions" (`cache.py warm`) ran 58 minutes,
@@ -2300,43 +2355,12 @@ index pointing here. Read the section for a reading before changing it, and keep
   living players) and `flags` (each team's carrier, the stand's holder). Development set: 581 deaths (86 with no monk alive); 406
   never in range in the 10 s, 89 in range (monk 57, victim 21, both 8, neither 3); all 495 the trace read agree on both readings.
 
-## The old engine (retired 2026-11-30, R-323, R-894; its files are on the branch `archive-old-engine`): the TQs and the causal map
 ### 40. The TQs
-- Retired (R-843 to R-845, R-894): `tq.py` is gone. What follows is how they worked, kept for the record.
-- The TQs (Denning's four question categories; the learning report's section "The TQs", `tq.py`, METHODS.md "The TQs")
-  are a demonstration of the model after a batch, not part of it; they run every other chunk unless asked. Each is
-  answered with data at the depth of METHODS.md "Answer exemplars", in two parts kept apart: macro (was the decision
-  the right call: the usual play's choice effects at the decision before) and micro (given the call, what went wrong
-  in execution: the execution inputs against the role's benchmark), with what the enemy did described beside them,
-  and a confidence level:
-  1. Flags: one instance in a batched match where a team got behind on flags, and why; then how a different play could
-     have increased its win chances.
-  2. Monk death: one instance where a monk died, and why; then how it could have been prevented.
-  3. Power play: one instance where a team couldn't kill on a power play, and why; then how it could have been
-     converted into kills.
-  4. NPCs: one instance where a team lost NPCs, and why; then how it could have been prevented.
+- Retired (R-843 to R-845, R-894): `tq.py` is gone. How they worked is in `docs/engine_notes/archive.md`.
 
 ### 41. The causal map and the old node models
-- Retired (R-893, R-894): the map, its chains, the learned nodes, the usual play, values, Discovery and the old goal
-  test are gone; of the node models the deaths model alone stays (`nodes.py`, read by `fightstate.py` for the win
-  model). What follows is how they worked, kept for the record.
-- Explaining why comes from the causal map (`data/model/causal_map.json`, METHODS.md "The causal model"): Denning's
-  and Claude's reasoning about what causes what, as links whose strength the data measures. Add his answers as links
-  (with reason, source and tactics ids) and log every change; keep `knowledge/causal-map.md` rendered. Built so far:
-  `phases.py` (phases, plans, jobs, capacities), `buildfeat.py` (build and matchup features), `nodes.py` (node models: deaths,
-  kill conversion, flag answers, Lord damage; `explain` for a player's risk second by second; pit NPC loss is the learned
-  node `pit_npc_loss` in `learnednodes.py`), `usual.py` (the usual play and each choice's
-  effect in win chance, between similar builds), `values.py` (results and causes priced in win points;
-  `knowledge/values.md`). Per-player skill flags: `buildfeat.player_flags` (one skill can change the right play).
-  Snare and speed power per player (how strong, not just whether): `movepower.py` (Return is an escape, not a snare).
-  Pressure beyond damage per player (kiting, degen, baited interrupts, offensive knockdowns, disables, cast
-  prevention): `pressure.py` (METHODS.md "After chunk 4").
-  Chains from the node models with fixes carried forward to the result: `causalchain.py` (step 4). Discovery: the
-  variable catalogue (`catalogue.py`, play variables generated from the replay schema) against every learned node on
-  unseen matches, offered after passing twice: `discover.py` and the "Discovery" workflow (step 3). The goal test:
-  `advice.py` (does matching the advice do better on unseen matches; the sealed blind test). The query tool: `ask.py`
-  (a match and a moment in; state, macro, micro and the enemy's response out). The generated structure page:
-  `modelpage.py` -> `knowledge/model.md`.
+- Retired (R-893, R-894): how they worked is in `docs/engine_notes/archive.md`. Of the node models the deaths model
+  alone stays (`nodes.py`, read by `fightstate.py` for the win model).
 
 ### 45. The price review (R-946, R-963, R-964)
 - In `docs/engine_notes/45-price-review.md`: the logic pass on the price, the two walks (Men v HC, hdm v Men), the checks of the win model across all matches and what follows for the price.
@@ -2375,7 +2399,9 @@ index pointing here. Read the section for a reading before changing it, and keep
   A's out, for A, pinned teams (R-434) kept and marked; seconds to A's next run on the leave clock (the kit's, banded within 15 s,
   15 to 45 s, over 45 s, none), the pickup and the off clock (R-498; not read where the flag record tells no run for that flag life:
   585 of 5,678, said in `off_not_read`); results in 45, 60, 90 and 180 s; the state at the cap (alive each side, down, an attempt
-  on A in 10 s, a death of A's in 20 s, A's players at home); no better call in the opening, under 90 s left or with A down.
+  on A in 10 s, a death of A's in 20 s, A's players at home). H31 stores its three bands as facts and no better call (13 December,
+  below); his line R-1057 (inside 10 s, on flag lead) is stored beside it and is the one that names a call, never in the opening
+  or under 90 s left.
   6 help for a pushed runner, on the flagger-pushed play (`c4_h32.py`; H32). 7 a numbers edge with their monks' energy, on the
   numbers play of the team up (`c7_h6r.py`; H6): their backline monks in the fight, each one's R-1044 figure only from the last
   sample in the 15 s before that lies within 3 s after his own cast (C7's rule), denial in the 20 s before beside it.
@@ -2405,6 +2431,21 @@ index pointing here. Read the section for a reading before changing it, and keep
   6,936 plays on each side, none gone or new; 1,624 differ, in the key `tested_call` alone. Every other part of the output
   (records, kill attempts, deaths, the match's record) differs in nothing but the new keys: `tested_call` on 79 records and 1,511
   deaths, `tested_dp` on 2,978 attempts and 1,511 deaths, `tested_after_cap` and `tested_unplaced` on all 82 matches.
+- Mended (13 December, Fable Analysis 46's read 2 section 2 and 49's read 1 section 2; branch `r9-hyp-mend` 518bdeb0 and
+  d3a0fab1, joining with round 8): five stored results whose words disagreed with the filed verdict. Only verdict, words and
+  source change; every size stays. H46 (`facts.py`, the res and fakes): an Aegis on the player resing at the cast's start, about 26
+  points fewer interrupted (holds); a real cast after fakes is interrupted about 8 points more often (his prediction not shown);
+  a fake that took the interrupter's last interrupt, too few. H42 (`facts.py`, the res on the Aegis monk): no difference per cast
+  (41 against 43%); on no record. H41 (`facts.py`, the ratio at a split): holds at our split (+0.22 kills a minute) and defending
+  (+0.39), not leans. H12 (reading 4, dying again on death penalty): holds at -1 to -15% only, +0.15 (+0.06 to +0.23); -16 to
+  -30% +0.06 on 67 against, too few. H31 (reading 8): a runner out within 15 s and one at 15 to 45 s show the same (our flag in
+  before their boost 93 and 92%); the cost sits with teams that had nobody out by 45 s, and whether those could run is not read,
+  so H31 stores no better call (R-1014, R-1017: 'could have' is not 'should have'); `better` and `matched` are gone from it.
+  Before H31 names a call again: of the caps with nobody out by 45 s, how many pass R-1014's three tests (someone to run, a flag
+  to run, time), and H31 cut again on those. Checked on the development set (82 games) against round 8's join (94209039): the
+  plays differ only in `facts.ratio.hyp` (3,806 of 7,040, none gone or new); outside the plays only H46's, H12's and H31's words
+  and H31's two fields (496); `review.py score` on main's key the same line for line, 317 Classic pass and 5 fail (the five split
+  rows owed by the defence).
 - Found in the kit: `c7_h6r.py`'s denial variant divides `energy.denial`'s seconds by 10 a second time, so its "monks under denial
   left out" figures rest on the wrong seconds; the main figure is unaffected. The engine reads the seconds as they are.
 
@@ -3030,6 +3071,25 @@ index pointing here. Read the section for a reading before changing it, and keep
   reads comes from the stored state, so "in hand at the stand" there is now within capture reach (ENGINE_NOTES 49): `held_at_stand`
   on a flag run and the "flag in a fight" branches move with it. `bodies["flags"]` is the per-second block of item 4. No play reads any
   of it (R-496).
+- Round 9, step L (Fable Analysis 47's read 1, section 4; branch `r9-decisions` a12b2701). Five mends, the plays the same:
+  1. "after our cap" runs from the cap to the team's next set-off (else its next cap, else the match's end): R-1099, the
+     wait runs until the next run. The lead passing zero, its own deaths and boosts are stored in `inside` and end
+     nothing. This closes known gap 1.
+  2. The pickup is stored beside the set-off: `set_off_to_pickup_s` and `pickup_from_our_cap_s` on a flag run, `pickup`
+     on a double run, `run_pickup` and `wait_to_pickup_s` on "after our cap". R-546's clock is not moved.
+  3. A flag in a fight put down and taken up by a team mate as the same run (`Moments.handed_on`) is "handed off",
+     however short the lie.
+  4. A run ends when the runner is back with his main team, or on a split or defending (the stored state), for R-350's
+     12 s, or dead (a death up to a second before the carry's recorded end counts). A carry with no end in the flag's
+     record ends at the carrier's death in the life, else at the life's end.
+  5. A split's `stretches`: who was on it when, from the groups, with `parts_players` by group; `players` stays everyone
+     ever on it.
+
+  Development set: 0 errors; 7,040 plays the same; 317 and 5 on main's key, line for line. Counts before and after:
+  waits closed before the set-off 273 → 0; drops 405 → 247 (158 hand-ons); runs open to the end 40 → 17 (16 of them
+  right); 434 of 469 splits have fewer on them at some second than `players`. HC v Men against his 33 calls: 12, 12, 9 →
+  20, 7, 6. Left as built (Fable Analysis 52, section 3): a runner who caps and then stands alone at the stand to the
+  match's end is still on his run (hold's Air Ele, 0ab1d6cd 23:05 to 23:41; one run in 1,273).
 
 ### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
 - What it is. A stored fact only: the key `facts3.split_space` of the match's record, through `facts3.add`; the one key this work adds. No play, job, call or result reads it
