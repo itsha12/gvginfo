@@ -972,6 +972,10 @@ def stays(M, plays, deaths_rec):
             if len(mA) < STAY_MAIN_MIN or awayA: continue
             if maj(mA, pc) not in ("s", "f", "g") or maj(mB, pc) in ("e", "p"): continue
             s_ = {"tm": tm, "t0": u, "spare": sp}
+            # which ends were already so at the start second, but for their clocks (R9-8 step 2's print): two of theirs away, a player of ours away
+            s_["ends_at_start"] = [k for k, on in (("away A", any(pc[a] in ("o", "e", "p") and not walker(tm, a, u) for a in players[tm] if a in pc and a not in mA and a != carA)),
+                                                   ("away B", sum(1 for a in players[3 - tm] if a in pc and a not in mB and a != (S[u][2][1 - i][1] if S[u][2][1 - i][0] in ("C", "S") else None)
+                                                                  and pc[a] in ("o", "e", "p") and not walker(3 - tm, a, u)) >= 2)) if on]
             end, why = None, None
             cnt = {k: 0 for k in ("pushA", "pushB", "backA", "awayA", "awayB")}; lastaway = {}; first = {}
             for v in range(u + 1, min(u + STAY_WINDOW + 1, over + 1)):
