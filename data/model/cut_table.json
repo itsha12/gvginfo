@@ -1,5 +1,5 @@
 {
- "about": "The test table of round 8, step 4-i (Fable Analysis 42's read 5, section 3): each line is one thing Denning marked about who is away at a second, read against a run's split and push records (Moments.attempts) and the told name; it changes nothing in the engine. Checker: tools/golden/cut_table.py. Lines come only from his words: the Classic rows of split plays in the development games (and the numbers rows among the 17 that failed on r8-cut first), set 4's cards, R-1124, R-1129 and set 5's cards 7, 14 and 15; each cites its source. Kinds: split (these players, or this many, are one split of the team at some second of t), no split, two splits, joins, leaves, name (the team's name at some second of t is these players, or includes them). The stop of 4-i: on r8-label c4f54856's records every line drawn from a Classic row is met (every such row passes there, or fails only on who defends, step 5's); a line that was not is mended (`mended`: what of it was left out) or moved to `left_out`, named, with what the records hold. Drawn from main's review key at 75261d1e (his set-5 words in its six rows). Set 6's lines (key set p7, his marks of 2026-12-13 on which part is the main team, filed on main 8a97e892) are added as name lines read over the card's stretch (`how` every: the name at every reading of t includes the part he chose; where he named no clear main team, it holds none of the split's players and only those he would name), with the splits and the flag run his words name on cards 5 and 10. They are his newer marks on the name and are not required to be met on r8-label: they test the label. His answers to read 8 (R-1138 to R-1140, main f2a6a3e9) are in: hdm v hook 0:08 to 2:20 (R-1140, reversing R-1130), Men v RACK 12:32 (R-1139) and HC v cope 1:48 (R-1138) as lines citing the ruling; set 6 card 4 (L255) now names slots 7, 6, 5, 3 at 3:25 exactly, card 9 (L261) is confirmed by slot. No line rested on R-1130 before.",
+ "about": "The test table of round 8, step 4-i (Fable Analysis 42's read 5, section 3): each line is one thing Denning marked about who is away at a second, read against a run's split and push records (Moments.attempts) and the told name; it changes nothing in the engine. Checker: tools/golden/cut_table.py. Lines come only from his words: the Classic rows of split plays in the development games (and the numbers rows among the 17 that failed on r8-cut first), set 4's cards, R-1124, R-1129 and set 5's cards 7, 14 and 15; each cites its source. Kinds: split (these players, or this many, are one split of the team at some second of t), no split, two splits, joins, leaves, name (the team's name at some second of t is these players, or includes them). The stop of 4-i: on r8-label c4f54856's records every line drawn from a Classic row is met (every such row passes there, or fails only on who defends, step 5's); a line that was not is mended (`mended`: what of it was left out) or moved to `left_out`, named, with what the records hold. Drawn from main's review key at 75261d1e (his set-5 words in its six rows). Set 6's lines (key set p7, his marks of 2026-12-13 on which part is the main team, filed on main 8a97e892) are added as name lines read over the card's stretch (`how` every: the name at every reading of t includes the part he chose; where he named no clear main team, it holds none of the split's players and only those he would name), with the splits and the flag run his words name on cards 5 and 10. They are his newer marks on the name and are not required to be met on r8-label: they test the label. His answers to read 8 (R-1138 to R-1140, main f2a6a3e9) are in: hdm v hook 0:08 to 2:20 (R-1140, reversing R-1130), Men v RACK 12:32 (R-1139) and HC v cope 1:48 (R-1138) as lines citing the ruling; set 6 card 4 (L255) now names slots 7, 6, 5, 3 at 3:25 exactly, card 9 (L261) is confirmed by slot. No line rested on R-1130 before. R-1142 (set 6 card 5, main f9b56967) is in: the Necromancer a split of one at Apes's front door from about 4:24 (two splits with the five), and card 5's name lines trimmed to 4:23, as on the key's p7-5 (main 2ea4cc14).",
  "version": 1,
  "lines": [
   {
@@ -6071,7 +6071,7 @@
    "how": "every",
    "t": [
     240,
-    274
+    263
    ],
    "excludes": [
     "8 Monk",
@@ -6087,7 +6087,8 @@
     "mark": "c",
     "words": "his words '8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split. cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB.': no player of the split in the main team",
     "basis": "his words"
-   }
+   },
+   "trimmed": "to 4:23, what he watched (Fable Analysis 43's read 1, section 2; key p7-5, main 2ea4cc14): from about 4:24 the Necromancer is a split of one (R-1142). Was 4:00 to 4:34."
   },
   {
    "id": "L257",
@@ -6098,7 +6099,7 @@
    "how": "every",
    "t": [
     240,
-    274
+    263
    ],
    "within": [
     "7 Monk",
@@ -6112,7 +6113,8 @@
     "mark": "c",
     "words": "his words '8 Monk, Hammer, Ranger, Prot and Mesmer are definitely a split. cope doesn't really have a mainteam right now (at least not a clear on) but if you had to name one it would be the 7 monk + necro + AoB.': the main team, if one is named, is 7 Monk, Necromancer, AoB Derv",
     "basis": "his words"
-   }
+   },
+   "trimmed": "to 4:23, what he watched (Fable Analysis 43's read 1, section 2; key p7-5, main 2ea4cc14): from about 4:24 the Necromancer is a split of one (R-1142). Was 4:00 to 4:34."
   },
   {
    "id": "L258",
@@ -6485,6 +6487,94 @@
     "ruling": "R-1138",
     "basis": "his ruling",
     "words": "HC v cope is a.: the three at cope's front door are a second split, beside the Ranger in cope's pit"
+   }
+  },
+  {
+   "id": "L273",
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted Isle",
+   "team": "cope",
+   "kind": "split",
+   "how": "at",
+   "t": [
+    264,
+    274
+   ],
+   "players": [
+    "Necromancer"
+   ],
+   "n": 1,
+   "source": {
+    "ruling": "R-1142",
+    "row": "p7-5",
+    "set": "p7",
+    "card": "set-6 card 5",
+    "basis": "his ruling",
+    "words": "he's apart. He is solo splitting front door. cope's Necromancer is a split of one at Apes's front door; his card 5 mark stands"
+   }
+  },
+  {
+   "id": "L274",
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted Isle",
+   "team": "cope",
+   "kind": "two splits",
+   "t": [
+    264,
+    274
+   ],
+   "groups": [
+    {
+     "players": [
+      "8 Monk",
+      "Hammer",
+      "Ranger",
+      "Prot",
+      "Mesmer"
+     ]
+    },
+    {
+     "players": [
+      "Necromancer"
+     ],
+     "n": 1
+    }
+   ],
+   "source": {
+    "ruling": "R-1142",
+    "row": "p7-5",
+    "set": "p7",
+    "card": "set-6 card 5",
+    "basis": "his ruling",
+    "words": "he's apart. He is solo splitting front door. he does not join the five at Apes's back door: two splits"
+   }
+  },
+  {
+   "id": "L275",
+   "rid": "ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816",
+   "match": "Apes v cope, Uncharted Isle",
+   "team": "cope",
+   "kind": "name",
+   "how": "every",
+   "t": [
+    264,
+    274
+   ],
+   "excludes": [
+    "8 Monk",
+    "Hammer",
+    "Ranger",
+    "Prot",
+    "Mesmer",
+    "Necromancer"
+   ],
+   "source": {
+    "ruling": "R-1142",
+    "row": "p7-5",
+    "set": "p7",
+    "card": "set-6 card 5",
+    "basis": "his ruling",
+    "words": "he's apart. He is solo splitting front door. neither split is in cope's main team"
    }
   }
  ],
