@@ -618,6 +618,171 @@ taken out, a team's boosted runs inside one match still get in 8 points less oft
 
 **q12. After a clean cap: push on to their door, or reset: too few** (7 pushes on at a clean cap over).
 
+## Batch 8 (14 December; run on round 9's engine; source Fable Analysis 67's batch read 5, and the lanes' hand-ins `lane-n1-compare.md`, `lane-n5.md`, `lane-n6.md`, `lane-n6c.md`, `lane-n7.md`, `hyp-lane4b.md`, which it corrects)
+
+Where the hand-ins and the read differ, the read's verdict is the one here. Every result is a reading of what teams
+usually got, not advice (R-904): none has a held-out test. No win points (R-1055). Run on round 9's engine (main's
+`tools/replay_analysis/` as at 7f9dd71c), the 1,007 counted games. The N-lanes' ranges are 95%; lane 4b's re-runs keep
+the 90% ranges of the rows they re-run. Lanes N2, N3 and N7's items 1, 2, 4 and 5 are counts with their comparisons
+still to run, and N5d's comparison is still to run: nothing of them is filed here except what the read says is a count.
+Five of the held rows below are stored as facts beside their decisions in round 10 (R-1183).
+
+### The numbers advantage (lane N1; round 9's trial plays, run 49157416305; 1,361 edges in 617 games)
+The pool is lane N1's 1,436 counted edges, less the 75 where the numbers play and the fight record disagree (a level
+fight), set apart by name. Verdict words fixed before the run: too few under 30 a side; holds when the shuffle passes
+and the 95% range drawn by whole games excludes 0; leans when one does; a kill figure across games only is "leans"
+unless the inside-one-match check holds too. Split stretches on either side are set apart (round 10's).
+
+**H6-cuts. An edge on fresh monks (their lower backline monk at 29 or over): holds, as an edge just won.** A team that
+has just killed and stands a body up, against monks with energy, kills about three quarters of a player more in the
+next minute than a level fight on the same damage-to-monk terms: **+0.76 kills in 60 s** (+0.64 to +0.86; 1.33
+against 0.57; 774 edges in 456 games), and **+0.63 inside one match** (435 games). The same at both fresh bands (+0.76
+at 29 to 38, +0.75 at 39 and over). It is the momentum of a team already winning and the body together; the data
+cannot part them (R-557). **A body up because their runner is away: no more kills (+0.09, -0.17 to +0.40), too few to
+grade alone (59 edges).**
+- **Own deaths: -0.57 in the next minute (0.10 against 0.67), holds, inside one match -0.81.** Checked before filing
+  (batch read 5, section 6), because a near-zero rate is what the table would show if an edge were told only once no
+  trade had followed the kill: the told second falls a median 1.5 s after the kill (mean 12 s; 513 of 813 inside 2 s);
+  41 own deaths in 29 edges fall between the kill and the told second; of 500 kills in a sound main fight against fresh monks,
+  those that made no edge were answered by a death of the killers within 38 s (the delay's 90th percentile) 5% of the
+  time, against 10% of those that made one.
+  **Counted from the kill's second instead, own deaths read 0.11 against 0.67, -0.56 (-0.63 to -0.51; inside one
+  match -0.81): the gap does not shrink, so the figure is not made by how an edge is told.** Kills counted from the
+  kill's second read +0.58 (+0.47 to +0.68; inside one match +0.45), holds.
+
+**H6-lasts. How long an advantage lasts: no difference at the same size (thin).** This is the answer owed him on his
+set-1 words ("how long an advantage lasts decides whether to press it or run"). Foreseen long (from a kill, their base
+res over 60 s off, no res ready in their fight) against foreseen short (base res under 20 s off):
+- **At the same size and minute, an edge their base res cannot close for over a minute kills no more in the first 20 s
+  than one it is about to close: +0.11 (-0.14 to +0.39), no difference** (90 against 163 edges; only 15 games hold
+  both, so no inside-one-match check). At 60 s +0.36, no difference.
+- Unheld, long edges kill more (+0.26 in 20 s, leans; +0.55 in 60 s, leans), because they are bigger: nobody of theirs
+  is coming back (2 or more up in 43 of 90 long, 44 of 163 short). The size is fixed at the told second, so holding it
+  is fair.
+- An edge's kill rate is highest in its first 10 s and falls slowly (0.31, 0.30, 0.29, 0.28, 0.27, 0.25 kills in each
+  10 s over all kill edges): it does not need time to turn into a kill.
+- Beside T6b, it gives no reason to send the runner later on a long edge than on a short one. Thin: none seen at this
+  size, not none.
+
+**5v3 (queue row 42). A five against three that fails: of his five reasons, only being shut down shows, and it
+explains little; the ratio itself is held in the cell.** Edges with damage two or more over their monks, 1,056 in 505
+games; failed (no kill in 60 s) 373, the rest 683.
+- **Shut down: holds, small.** The failed edges' damage dealers are hindered 10.1% of their seconds against 8.8% (+1.4
+  points, +0.1 to +2.7); by his four kinds (knocked down, Blind, Weakness, interrupted) 4.1% against 3.2%. A second
+  with half or more of them hindered goes with about 0.7 fewer kills a minute (1.2 against 1.9), but such seconds are
+  under 3% of an edge. The "hindered" measure is H48's filed reading.
+- **Bursts not together: the other way, with the build held.** The failed edges' attempts that did not kill are more
+  often two or more big hits together, not less: one big hit in 0.67 against 0.73 (-0.06, -0.12 to -0.00). Checked
+  before filing with the attacking team's kind of build held (`build_kind`, round 9's trial file), since spike builds
+  put hits together by design: **-0.08 inside the kinds (-0.13 to -0.03; shuffle inside the kind p 0.008; 255 failed
+  against 468), holds.** His reason is not borne out: the failed edges' attempts are more often together, not less;
+  it points at the defence (prots, the ratio), not the bursts.
+- **The three kite into their pit: no difference** (at a pit 11.0% against 10.7%), as predicted.
+- **Nobody commits: a count.** Seconds with two or more of their dealers in reach and no attempt begun in 5 s: 74% of
+  a failed edge's seconds against 56%. The reach test is loose (two in reach holds about 90% of the time), so it counts
+  mostly "no attempt in 5 s", which is partly the result.
+- Low damage against healing is the ratio itself, held in the cell.
+
+### The flag game outside the stay (lane N5; round 9's engine)
+**N5a. Against their boost: run, or fight: stops, a count.** Against their boost, a team with no run out almost never
+sends a runner in the next 20 s. Where it could run, its runner was already out when the boost landed (728), or
+nobody went in the minute (811). The 46 "sent" cases fit only 5 of 10 read (four were a flag lifted in base and put
+down). The choice is made before the boost, not at it; it is read in N5d's whole two minutes, with no row of its own.
+
+**N5b. Two or more of ours dead, not held in base: run or not: stops, a count.** Runner sent inside 20 s: 22 cases. Six
+of the ten read were the base res, not a run while down. The fair comparison H4 lacked cannot be made outside a held
+base on these 1,007 games. **H4 stays as filed, with that line added.**
+
+**F26. Losing the stand just before a boost: borne out as a count; "just before a boost" adds nothing beyond "late in a
+hold".** Two caps in three in the holder's last 15 s before its boost come from a team behind on flags, against under
+half of other caps (377 caps in 278 games, against 7,222). But caps 15 to 60 s before the boost are the same (62%).
+What goes with being behind is how long the stand was held, not the boost being near. Much of this is how the tally is
+made: every second the holder keeps the stand counts a flag to it.
+
+### After a wipe, at the base res, breaking out (lane N6; round 9's engine)
+**q29 (N6a). After a wipe: too few, a count.** 20 wipes with 130 s or more left in 1,007 games (182 in all; 162 in a
+game's last fight). The wipes are mostly teams that died one by one over about a minute (median 67 s from first death
+to last), and the label at +20 s falls after the res in 14 of them. His line 1, as a count, points his way on very few
+cases: from a wipe at the stand, a pit NPC was taken before the res in 3 of 7 (under 30 s to the res), against 7 of 10
+at their own base. His line 3, as a count: a winner was within casting range of the shrine as the res landed in 8 of
+20, but 18 of the 20 winners were already standing in the losers' base, so this is where they stood, not a rush in. A
+wipe stays "all eight dead"; a wider one waits on his word on what a wipe is in D5.
+
+**q27 (N6b). Who waits at the shrine: a count; too few to cut.** Of 3,187 base res moments (941 games), another team's
+player was within casting range of the shrine as it landed in 540 (17%, 395 games); 161 of them are one player, often
+at the edge of range. q27's untested part has 22 res moments in which the waiting team lost a player at the shrine:
+they are read one by one, with link and time (who waited, how many, what killed them), with no cut and no comparison.
+
+**Breaking out of a held base (N6c, queue row 41): a count; the comparison waits for round 10's team in parts.** On
+the mended reading (R-478: losses counted from the hold's start; "out" is past the team's own doors at +15 s), from
+GitHub's Lane pass (run 49184410329, all 1,007 games, 0 errors): 1,684 crossings in 604 games. Four or five out with
+nothing lost first: 138, but most are a split already at the enemy's base plus one player stepping out of the door
+(109 of the 138 have two or more on the enemy's side; the ten read fit 3 of 10). Clean of round 10's limits (no split
+out on either side, a main team over three): **9, too few**, each printed with its link and time (`lane-n6c.md`,
+section 4). His two examples read as he marked them: TFS v 옷옷옷옷 0:36, 4 out at 1:03 with the Warrior and an archer
+lost first, broke out, not met; cope v Team 9:56, 7 out at 11:44 with a knight lost first, not met. No third "out" is
+built now: telling a held team from a split that was away is round 10's "team in parts" work.
+
+### The execution marks (lane N7; round 9's engine)
+**R-1141. Chest Thumper with Sundering Weapon: his setup lands as he gave it; too few to compare.** Teams running Chest
+Thumper with Sundering Weapon have Sundering on at the Deep Wound's hit in 219 of 235 spikes. With it on, Cracked
+Armor lands within 0.5 s of the Deep Wound in 169 of 219 hits, and in 3 of 16 without. The 16 without are too few to
+compare.
+
+### The held rows on round 9 (lane 4b; main at 7540495f, the filed scripts unchanged)
+The fight state that holds cases alike is still batch 18's, and the price of record stays batch 18's (R-1055). Ranges
+are 90%, as the filed rows'.
+
+**Stand, today's sizes:**
+- **H6:** +0.33 kills in 60 s (0.21 to 0.43), 1,714 against 1,727 edges; monks under denial left out +0.32, 1,570
+  against 1,611.
+- **H6 cut:** one monk at 28 or under against none +0.37 (0.26 to 0.51), 523 against 3,131 edges in 878 matches; inside
+  one match +0.35; own deaths no difference. All at 28 or under: 28 edges, too few.
+- **H9:** their flag in -23.9 points (-37.8 to -10.9), 74 against 93; returned +21.6.
+- **H19:** staying: kills +0.55 (0.26 to 0.79), own NPCs lost -0.55, own deaths -0.72; 158 against 149.
+- **H21-cost:** identical (42 in the last 10 s, 186 a minute early).
+- **H30:** sending: our flag in +52, theirs +33, kills -0.34, our NPCs lost -0.28; 814 against 572.
+- **H47-second:** deaths 3.11 times out of reach; 3.10 on -16% or worse in reach; 4.28 with the lower monk at 12 or under.
+- **H47-habit:** on death penalty in reach +0.197 deaths a minute (+0.096 to +0.315); monks low +0.048 (leans); 376
+  team-matches.
+- **H47-reach:** still wrong: -0.079 (-0.148 to -0.023).
+- **H45:** spike builds 15.4% of attempts against 1.7% (+13.3, +10.0 to +16.9), 707 against 841 in 260 matches. H44's
+  tables were run and are not yet read.
+- **T6b:** flag lead at 2 minutes +0.35 (0.18 to 0.48); kills -0.65; their pit NPCs -0.45; 254 against 796; 4 minutes no
+  difference.
+- **T10:** a split sent behind loses +0.32 players against one sent ahead (406 held), +0.22 against level (541); 3,480
+  splits.
+- **H56:** NPCs lost in 3 minutes -0.49 (-0.82 to -0.20), 128 against 263; without a monk 19, too few.
+- **H57:** through them: runner dead +5.2 points, flag in -9.5 (192 against 9,314); a run after they pull out +21.6
+  points over chance (294).
+- **H58:** identical (671 stands).
+
+**H34. Changed: up from kills at the stand, pushing in gains NPCs before their base res when it is far, and none with
+it under 30 s; under 30 s it leans to kills.** The spots grew from 795 to 1,085 (601 matches) with round 7's rebuilt
+fights. Before filing, the ten random spots a side the re-run printed were read against the replay (batch read 5,
+section 7), each team's living players placed at the spot and 10 to 60 s on: **every "pushes in" moved into their base
+(the median player's distance to their base fell from 3,950 to 9,200 at the spot to 500 to 4,500 by 40 to 60 s), and no
+"holds the stand" did (none nearer their base than 4,900).** Seven of the ten holds stayed on the stand area
+throughout; three (hook 5:18, ohno 13:16, TFS 3:44) chased 3,000 to 3,600 off it and came back, short of their base.
+- Pushing in against holding, held alike with the seconds to the base res: NPCs before the res +0.63 at 30 to 60 s
+  (64 against 92), +1.32 over 60 s (98 against 140), +0.07 under 30 s (-0.00 to +0.16; 59 against 98).
+- **Under 30 s, the push leans to kills before the res: +0.52 (+0.19 to +0.84).** A kill figure across games, so
+  "leans".
+- Both flags come in less over 90 s: own -29 points, theirs -41 (245 against 337).
+- His D5a line ("not with their base res near") stands for NPCs; what the push buys there is kills.
+
+**The counts owed at the re-run:**
+- **H1:** 1,197 moments held (nobody carrying, in cells shared with a damage dealer; raw 1,265 against 194); the 8
+  Monk cut 57 runs against 145 on a damage dealer, 52 compared.
+- **H2:** the 0 band 5,500 attempts in 813 matches; against it, -1 to -15 1,958 held, -16 to -30 638, below -30 230.
+  Identical to filed.
+- **H32:** one or two helpers against none, 367 against 731 held (raw 383 against 967; 1,552 pushes in 569 matches).
+  Stands.
+- **H34:** as above.
+- **H45:** 707 against 841 compared (729 spike-build attempts against 886 others, 260 matches).
+H43, H44, H35-order and H60's J3 are finished in lane 4c on the Lane pass; the rows marked "fades in November" and
+the rows that do not read the fight follow there.
+
 ## Filed 5 to 7 December
 
 ### Where every result that held, leaned or was a trade lives

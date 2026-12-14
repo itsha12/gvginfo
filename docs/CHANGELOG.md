@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, ruling R-1183 and batch 8)
+- R-1183: five held results (H9, H32, H30, H56, T10) stored as facts beside their decisions in round 10, his "Round 10"; PLAN 12 gains the row, with the six that need a new reading for a later round.
+- RESULTS "Batch 8" (Fable Analysis 67's batch read 5): N1 (H6-cuts holds as an edge just won; H6-lasts no difference at the same size; row 42), N5 (N5a, N5b, F26 counts; H4's line), N6 (q29, q27, the break-out as counts), N7 item 3 (R-1141), lane 4b's rows on round 9 and the owed counts; results list rows and `knowledge/results.md` regenerated.
+- Checks before filing, scripts over downloaded files and 20 replays: N1a's own deaths counted from the kill's second (-0.56, unchanged); N1c's bursts held inside the build kind (-0.08, holds); H34's ten spots a side read against the replay (all fit). HANDOFF: next ruling R-1184.
+
 ## 2026-12-14 (Opus, rulings R-1179 to R-1182)
 - His Lord push answers: the push before the play for 28:00 a play of its own, the earlier play ending where it begins (R-1179; R-644, R-650 amended, R-1030 closed; round 11); his tell for 28:00 (R-1180); coming off a Lord to limit pressure, not base res (R-1181). DEFINITIONS "The Lord push", PLAN 12's row.
 - The runner's half parked (R-1182, amends R-1171): his own range to Men's Stand Mesmer at Men v RACK 3:37; P8's print dropped; PLAN 12 and DEFINITIONS execution corrected.
