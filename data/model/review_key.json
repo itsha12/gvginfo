@@ -41495,18 +41495,6 @@
      "why": "Men v hold, Meditation 13:52 to 15:20 (R-1170, Classic, missed; his account of 13 Dec, the engine's clock): 'Hold had three defending the split': hold's Earth Ele, Mesmer and 7 Monk defend it from 13:52"
     },
     {
-     "none": {
-      "play": "push flagger",
-      "team": "Men",
-      "at": [
-       866,
-       904
-      ]
-     },
-     "open": true,
-     "why": "Men v hold, Meditation 13:52 to 15:20 (R-1170, Classic, missed; his account of 13 Dec, the engine's clock): Men's three are a split in hold's base, not 'Men pushes hold's flagger (Earth Ele, at the spawn) with 3 players' (14:26 to 15:04 on main's engine)"
-    },
-    {
      "has": {
       "play": "split",
       "side": "defender",
@@ -41564,7 +41552,22 @@
      "said": "I meant the number 3 ele (water ele).",
      "reading": "A check, not a ruling (R-452): the Ele hold sends back to the split's defence is its party slot 3, the Water Ele, which the engine's fights have joining the three's fight at 14:19. The engine's fights hold it; no 'three Eles' print is owed. It is a check on hold's defence of the split, open only because no Men split is told there yet (item 4)."
     }
-   }
+   },
+   "retired_checks": [
+    {
+     "none": {
+      "play": "push flagger",
+      "team": "Men",
+      "at": [
+       866,
+       904
+      ]
+     },
+     "open": true,
+     "why": "Men v hold, Meditation 13:52 to 15:20 (R-1170, Classic, missed; his account of 13 Dec, the engine's clock): Men's three are a split in hold's base, not 'Men pushes hold's flagger (Earth Ele, at the spawn) with 3 players' (14:26 to 15:04 on main's engine)",
+     "retired": "2026-12-15: retired (Fable Analysis 77's batch read 15, section 5): it was Fable's check (Fable Analysis 61, from R-1170), not his; his own mark on f1-572c-46 ('Men pushes hold's flagger (Earth Ele, at the spawn) with 2 players') is 'correct', and both can be true (hold's Earth Ele is the flagger and one of the three hold players on Men's three in the base). Open checks are not scored, so no count moves."
+    }
+   ]
   },
   {
    "id": "g2-c553-missed-1",

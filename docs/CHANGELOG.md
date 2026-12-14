@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, batch read 15 filed)
+- HANDOFF: batch read 15's Decided lines (step 4b with 4c and 4d round 11's first piece, a print first; batch read 14's no-numbers rule withdrawn; B9's calls stand; Apes v cope listed, counted by B10); State and the landing text; batch read 14 and B9 moved to the archive. Review key: g2-572c-missed-1's open "no push on the flagger" check retired (his f1-572c-46 mark is correct). WRONG-TURNS row 82 (D).
+
 ## 2026-12-14 (Opus, batch read 14 and builder B9 filed)
 - HANDOFF: batch read 14's Decided lines (step 4b part 2 not kept; step 4b's build asks no name, a count first, outside round 10's landing) and B9's (a split's numbers stop when its players have left; res-where-fell join pending Fable Analysis); State: item 5 done on `r10-b4` ad729830, part 2 kept on `r10-a-4b2-wip`; batch read 13 and B7 moved to the archive; WRONG-TURNS rows 80 (A) and 81 (D) (documents only).
 

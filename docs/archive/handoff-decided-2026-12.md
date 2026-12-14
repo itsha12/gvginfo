@@ -83,3 +83,17 @@ Book v hook 15:10 came back, run 49294214374). One count is each part's membersh
 not counted in the part before (f1-c19f-30's "1 v 1 from 12:44"); equal-number change rows are swaps and stay. Root B:
 arrivals only (a leave of a collapse player inside the window stays, Men v NwAy 11:02 Prot); the window is the collapse
 play's own stretch.
+Batch read 14 (FA76): step 4b part 2's switch is not kept. No further rule that reads one second is built for a team in
+parts on the enemy's ground; the old name, the label and a stand-side rule have each failed his rows on Men v hold.
+Step 4b's build asks no name: while a whole team is on the enemy's ground in two groups or more, each group of two or
+more apart is one record of the same kind, from its parting to its merge; no "main fight" numbers play is written for
+those seconds. A count first; a Fable builder builds it; outside round 10's landing. At Men v hold 13:20 to 13:50 the
+old name is right by R-1129; the fault was part 2's rule (a). The split record follows the readings; `attempts` is not
+changed. `split_plays` counts a member for 20 s after his spell (`inspan`); left as it is until the next build. "0 v 0
+from 18:38" (push v True) is a fault of B7's step D and is mended. The header against the numbers along the way (180
+rows on the base) is not mended: it waits for the report's final form (R-1046). Book v hook's header naming one player
+is the told second and stands. NwAy v hook 3:04 follows s1-20's row.
+Builder B9 (item 5; co-ordinator 13's calls): a split's numbers stop when all its players have left (item 3's rule; push
+v True's last now "4 v 1 from 17:58"). A player resed where he fell and walking in gains no join row (Book v hook 15:10,
+Book's Prot; hold v OG 7:50, OG's Ritualist): not built, pending Fable Analysis. B9's point 4 not done: the 16 R-381
+skips ("solo other") and the 1 chase are right skips.
