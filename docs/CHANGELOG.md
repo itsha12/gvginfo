@@ -5,6 +5,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, batch read 9 filed; WORKFLOW trim)
+- HANDOFF, from Fable Analysis 71's batch read 9 (builder A's stops on items 2b, 1 and 4): D-1 (Dz v Team 3:28, Team's 7 Monk at Dz's back door: a split, recommended a) and D-2 (Men v NwAy 3:50 to 4:22, when the four at the back door become a split, recommended a) under Open for Denning; neither stops the build.
+- HANDOFF State: round 10's branches (`r10-a` bf679561, `r10-b4` 90ce87bf on `r10-b4-base` e2d2ee8e, WIP `r10-a-4-wip` 2ca1daf3); item 4 re-cut into 4a (a Fable builder, its reason written) and 4b, 4c, 4d (Opus); batch read 9's nine "Decided by Claude" lines.
+- HANDOFF kept under 80 lines: round 9's stale "Next" cut to its three open items (fa53 and fa54 checks, fa48 s3-s4, the `round-8` branches); older Decided lines packed; Cautions lines held in CLAUDE.md and WORKFLOW dropped.
+- WORKFLOW trimmed on Fable spare 3's recommendation (6f7929c1, 37390999): repeats held once, checklist numbers unchanged, history to `docs/archive/workflow-cut-2026-12.md`.
+
 ## 2026-12-14 (Opus, RESULTS batch read 8)
 - RESULTS "Batch 11" (Fable Analysis 70's batch read 8, sections 1 to 3): N6c filed as a count on his TFS count (the whole living team past its own doors); batch read 7's base-stander rule withdrawn; his cell 9, too few; waits on round 10's split and main-team items. N6b's 22 read: mostly deaths of a base fight already on; a waiter in range died in 16 of 540. W7 too few (85 back-door runs against 268 front; raw lean only).
 - RESULTS "Batch 10", H34: ten a side read (section 4), the kills line holds and is filed (one more kill in two pushes, nearly all in their base, up again within 30 s); the window fault named, the figure not re-cut.
