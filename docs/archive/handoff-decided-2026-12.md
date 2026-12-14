@@ -28,3 +28,22 @@ Team's three at the stand with the 7 Monk are its main team. Item 4 is built as 
 arrival 17:41" is withdrawn. The seven answers at the crossing stand; 16 is the count before their told second. P2's rows
 8 and 9 were forecasts, not tests; "Men v hold 13:08 to 13:36 (R-1125)" is read as R-1129; "Men's split from 13:52" is
 not his word (14:13 is). a3-stop-read section 6 waits for item 4 whole.
+
+Moved on 14 Dec (batch read 12's filing):
+Batch read 10 (FA72): the main team's name is R-1131 with R-1139 as filed (the 7 Monk's part on the enemy's ground, the
+Prot and more than half the living team at home: the home part) and R-560 (a split the 7 Monk joins stays one). A 7 Monk
+alone names no main team; flags and size then name no part without him. A team's players on its own ground are one part
+though out of casting range. On the enemy's field a lane is the nearest door's by the walk, not the last door passed
+(after its print). Name checks p7-1 and p7-9 trimmed to what he watched (5:55, 27:07), as cards 2 and 5. cope v Team 3:25
+stays an owed name check; nothing built on it alone. B4's ground half and told second kept (its hdm v Men 24:08 gone: reversed by batch read 11); meow v One's test withdrawn.
+The left_by test is "his own time on the earlier record ends at his crossing"; the three overlaps go to step 4d.
+Batch read 11 (FA73): a split player who comes in by the split's own door has joined from his arrival, though an enemy
+meets him before the first fight, and the defender who meets him defends that split (R-1124 (2), (3), R-1093, his mark
+f1-c19f-30): Book v Crew 13:50 and hdm v Men 24:08 told as on the base (batch read 10's 24:08 reversed). One at the other
+door, in the field or on his own side is read as B4 reads him (R-1124 (1); batch read 11b). A defender is judged
+against the split on the fight at his turn second, that change's leavers included (Book v hook 15:38 a join). One count
+of a split fight: the membership, in change rows and numbers along the way. 옷옷옷옷 v RACK f1-a8ba-34: RACK's Ritualist
+never joined at 15:04; the sentence loses "2 v 1 from 15:04, 1 v 1 from 15:20", checks stand, said at the checkpoint.
+Item 5's mend: Opus, two steps, the first a print read by Fable Analysis. Round 11: p4-10, -11, -12 the play for 28:00,
+seconds kept as tests; the three Lord-line rows' checks replaced from R-1187 and his 14 Dec words; who is sent counted
+from setting out. R-1180's "from the second the later one turns" not built as worded; three candidates printed first.
