@@ -13,9 +13,16 @@ STANDISH = {"stand", "greater stand"}
 def fmt(t):
     t = int(round(t)); sg = "-" if t < 0 else ""; t = abs(t); return f"{sg}{t // 60}:{t % 60:02d}"
 
+HOME = {"pit", "base", "front door", "back door", "front footies", "back footies"}
+
 def kind(c):
+    """cap; killed (dropped, runner dead 1 to 3 s after); put down (alive, outside his own base: field, stand, greater stand, their
+    ground); lift (alive, inside his own base, doors and footies included: a back-up flag or a flag moved about at home)."""
     if c["how"] == "flagstand_captured": return "cap"
-    return "killed" if c["died"] else "lift"
+    if c["died"]: return "killed"
+    last = c["path"][-1] if c["path"] else None
+    if last and not (last[1] in HOME and last[2] == last[3]): return "put down"
+    return "lift"
 
 def label(c, var="main", approach=False):
     rows = [r for r in c["path"] if r[COL[var]] is not None and not (approach and r[1] in STANDISH)]
