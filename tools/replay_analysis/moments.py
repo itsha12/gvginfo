@@ -1826,7 +1826,8 @@ class Moments:
         # d) the last second he was at home, except where he stands at home in a group of two or more of his team while the rest of his team stands in another
         #    group (the team in two parts): then the walk goes on to a), b) or c), the second that part formed or the end of the fight it was in (R-1174).
         # "The main team's group" is read from the engine's groups, never from the `main_team` label, which jumps between two parts at home (item 4): of his
-        # team's groups (`fights`) at that reading, the one holding most of his living team mates who are not on this split (the label breaks a tie).
+        # team's groups (`fights`) at that reading, the one holding most of his living team mates who are not on this split; two parts of one size have none
+        # (Men v hold 19:36 to 19:56: hold's 8 Monk and Prot with the two Eles, the 7 Monk and Water Ele apart; the label would make the first the main team).
         # A walk that runs to 0:00 gives 0:00 (a split from the gates); one that loses his position stops the match (R-460). Before, the walk stopped at 89 s
         # (76 of 469 starts sat there) and a member who joined later could drag the start back by minutes (hdm v HC: 6:13 for a split told 14:22).
         # The split's start is the earliest leaving of the players on it at its told second; a later joiner keeps his own leaving (R-511) and never moves it.
@@ -1837,12 +1838,11 @@ class Moments:
         def parts(v):                                     # his team's groups at reading v and which of them is the main team's
             gs = [f["ids"][tm] for f in self.fights(v) if f["ids"][tm]]
             if not gs: return gs, frozenset(), {}
-            lab = set(self.main_team(tm, v))
-            key = lambda g_: (sum(1 for b in g_ if b not in span), len(g_ & lab))
+            key = lambda g_: sum(1 for b in g_ if b not in span)
             best = max(key(g_) for g_ in gs)
             tops = [g_ for g_ in gs if key(g_) == best]
             foes = {g_: next(f["ids"][foe] for f in self.fights(v) if f["ids"][tm] == g_) for g_ in gs}
-            return gs, (tops[0] if len(tops) == 1 and best[0] > 0 else frozenset()), foes
+            return gs, (tops[0] if len(tops) == 1 and best > 0 else frozenset()), foes      # two parts of one size: no main team's group at that reading
         def left_at(a):
             s0 = span[a][0][0]
             if kind != "split": return s0
