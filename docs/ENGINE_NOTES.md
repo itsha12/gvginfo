@@ -61,7 +61,6 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 53. The monks on every fight of a divided team (round 8, step 1; R-1127; `Moments.fight_monks`, a stored fact), and the label: his order of the name (R-1129 to R-1133; `Moments.name_label`, a stored fact)
 - 55. Who defends a split (round 8, steps 5 and 5b; R-512, R-519, R-1110; `jobs.defence`): stored as a label, read by nothing; round 9 (R9-1): the defenders named in the plays
 - 56. The stay, stored (round 9, R9-8; R-1151, R-1162, R-546; `decisions.stays`): beside the record of decisions, read by no play
-- 57. Giving ground: the main team goes home (round 10, item 6; R-1169; `facts3.giving_ground`): stored on the engine's own ground-back move, no label, read by nothing
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3388,44 +3387,3 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   37.9 usual. The stays called off are those where the kills are not coming (his "both", R-1151's answer 3).
 - **Not built:** the usual kills on the stay's terms (the table pass prices them); R-1161's cut of "a flag already in
   hand" by the stand theirs (needs the stand by the second: the flag design).
-
-### 57. Giving ground: the main team goes home (round 10, item 6; R-1169, R-496, R-384, R-1176; Fable Analysis 61's read, items 6 and 7 and section 6.5; print P3; `facts3.giving_ground`, branch `r10-e`)
-
-- **Report part / grid row:** R-1169's new row "Giving ground: the main team goes home" (decision: stored as fields, no
-  call; execution: n/a; the other team's side: whether it follows; costs in ground, NPCs, flag seconds, deaths). His
-  answer on falling back (R-1169 and section 6.5): the description stands and it is not a huge decision usually, so no
-  label of chosen or driven is drawn. Nothing reads these records (R-496).
-- **Built on the engine's own move, not beside it** (the read: the engine already held a ground-back move at 401 of
-  P3's 523 moves home). `Moments.ground()` is read as it stands (no change to `moments.py`, builder A's file). One
-  record per main-group move with `way` "back" that ends on its own ground (footmen, a door, the pit, the base:
-  `to_own_ground`), or whose main team (R-335, `main_alive`) is more than half on its own ground within 20 s of the
-  move's end (`home_at`; P3's own window: ground() ends a move where the walk slows, and the team walks on in). A door
-  is its whole area (R-384, R-1176): the kinds are `place_at`'s.
-- **Fields** (P3's, as `GIVE_NOTE` says): t0 and t1 of the walk, from, to, distance, who and how many; `pressed` and
-  `followed` (ground()'s own); the stay on own ground from `home_at` (gaps of 3 s, P3) with its length, how deep in the
-  first 30 s, and how it ends (comes out, wiped, main team down to one or none, the match's end, a break then home
-  again, mixed); own and their deaths and the kill attempts on the team from 20 s before t0 to t1 (each attempt with
-  whether its target was of the walk); the other main team within casting range (`_reach` < CAST_R) at the start and
-  arrival, its seconds in range over the stay and the longest run; their split records on its ground at the arrival,
-  their players in its base, the players of the walk standing with their split at the arrival, and `on_their_split_s`
-  (seconds from t0 to the stay's end a player of the walk is within FIGHT_LINK of one of their split on its ground);
-  its own split under way at t0; seconds to its base res; its runner away (a flag run under way whose runner is not of
-  the walk). Kill attempts not given: stored as not read with the reason (R-460).
-- **Test (Development check 49181097584 on 8643a4a1, against main):** 82 matches, 0 errors; plays 7,094, 0 changed;
-  main's key 322 Classic pass, 5 fail, all five owed (as main); every part of every match's record the same as main's
-  but the new `facts3.giving_ground` (read locally, the run before the last field). 666 records in 82 games.
-- **Against print P3:** all 401 of P3's moves home that the engine held are held; the 122 it did not hold are the same
-  122, each with the reason read from ground() (42 walked less than GROUND_MOVE; 24 held by a record outside P3's
-  window; 24 a long walk ground() does not read as one move of the same players within GROUND_S; 16 the depth jumps,
-  the main team changing or a res; 9 a back move ending short of its own ground with no arrival within 20 s; 7 under
-  three in the main team). The 523 seconds and the 122 with their links: the hand-in's folder (`r10-build-E/the122.txt`).
-  P3's ten: nine held; Men v Crew 4:15 is one of the 122 (walked 1,875).
-- **The full collapses told apart** (R-508; the 93 told on the 82 games): every one is still told as before (no play
-  moved). 58 have a record of this reading within 15 s; of the 74 records beside them 46 stand on the split
-  (`on_their_split_s` > 0) and 28 never do (another part of the team went). Of the 595 records at no collapse, 444 never
-  stand on a split of theirs: the move home as Fable described it, a stay on its own ground. The 151 that do are answers
-  to a split at home that are not a whole-team collapse. The field tells landing on the split from staying home; no
-  label is drawn from it.
-- **Not built:** a chosen or driven label (section 6.5: none in round 10); the fight state at the move (item 7,
-  `fightstate.py`, builder D). To re-run after builder A's items 2 and 4 join: ground() reads the main team and the
-  split records this reading uses.
