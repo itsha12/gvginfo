@@ -1662,7 +1662,7 @@ class Moments:
         def flags(g, u):
             i = sum(1 for s_, _ in lives if s_ <= u)
             return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
-        N, out, why, prev, home7 = len(st.players[tm]), {}, {}, frozenset(), frozenset()
+        N, out, why, prev, home7, own, pend = len(st.players[tm]), {}, {}, frozenset(), frozenset(), st.side.get(tm), None
         for u in range(0, self.T + 1, SPLIT_STEP):
             g = collections.defaultdict(set)
             for a, k in TG[u].items():
@@ -1693,7 +1693,10 @@ class Moments:
             for k, p in g.items(): unit.setdefault(key[k], set()).update(p)
             parts = sorted(unit.values(), key=lambda p: (-len(p), min(p)))
             live = {a for p in parts for a in p}
-            if m7 is not None and m7 in live and self.at_home(m7, u, tm): home7 = frozenset(a for a in live if self.at_home(a, u, tm))      # who stood at home with the 7 Monk, the last time he did
+            # "home" in R-1139 is the team's own ground out to its doors and footmen (`HOME_GROUND`), not its base alone: RACK's five "at home with the Prot and
+            # 8 Monk" stand at RACK's pit and front door (Men v RACK 12:32 to 12:56), and at 3:24 at its front door (R-1139's shape: the 7 Monk and the Hammer to the Ranger)
+            homes = {a for a in live if self.P[a][u] and (self.at_home(a, u, tm) or (lambda k_, s_: s_ == own and k_ in HOME_GROUND)(*self.place_at(a, u)))}
+            if m7 is not None and m7 in homes: home7 = frozenset(homes)      # who stood at home with the 7 Monk, the last time he did
             if not parts: out[u], why[u] = frozenset(), "nobody in a part"; continue
             if prev and not (prev & live) and len(parts[0]) < max(N - 2, 2): out[u], why[u] = frozenset(), "R-392: its main team all dead"; continue
             part_of = {a: i for i, p in enumerate(parts) for a in p}
@@ -1704,14 +1707,25 @@ class Moments:
                 mp = parts[part_of[gm]] if gm is not None else None
                 if mp is not None and len(mp) >= 2:
                     best, why[u] = mp, ("R-1131: the 7 Monk's part" if gm == m7 else "R-1131: the Prot's part")
-                    at_h = {a for a in live if self.at_home(a, u, tm)}
+                    at_h = homes
                     if gm == m7 and m7 not in at_h and m6 is not None and m6 in at_h and 2 * len(at_h) > len(live) and m7 in home7 and len(mp & home7) <= 2:
                         best, why[u] = at_h, "R-1139: the 7 Monk and one other left, the Prot and most at home"
             if best is None:
                 pool = [p for p in parts if len(p) >= 2] or parts
                 best = max(pool, key=lambda p: (flags(p, u), len(p), -min(p)))
                 why[u] = "the flags, size last (R-1133)"
-            out[u] = prev = frozenset(best)
+            # rule 6 (R-1094's hold, JOIN_S): the name goes to a part other than the one holding most of the main team as it was (a team parting, or the name moving
+            # between parts) only once that part has been chosen for JOIN_S; until then the part holding most of the main team's players stays it (RACK's Prot stepping onto the stand's edge at Men v RACK 13:04 does not hand the name to the 7 Monk's split)
+            best = frozenset(best)
+            alive_prev = frozenset(a for a in prev if a in live)
+            heir = max(parts, key=lambda p: (len(p & alive_prev), len(p))) if alive_prev else None
+            if alive_prev and len(best & alive_prev) < len(heir & alive_prev):      # the name goes to a part other than the one holding most of the main team as it was
+                if pend is None or not (pend[1] & best): pend = (u, best)
+                if u - pend[0] < JOIN_S:
+                    best, why[u] = frozenset(heir), why[u] + f" (held: the main team as before until {(pend[0] + JOIN_S) // 60}:{(pend[0] + JOIN_S) % 60:02d}, R-1094)"
+                else: pend = None
+            else: pend = None
+            out[u] = prev = best
         K[tm] = out
         self.__dict__.setdefault("_pm_why", {})[tm] = why
         return out
