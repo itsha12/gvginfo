@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, Lane pass fix)
+- Lane pass: a one-shard run joined nothing and still passed (lane N6). Each shard's files now sit under `shard-<k>/`, found by name; the run fails if a shard, a worker or a game is missing or `merged/` is empty (R-460). Tested on GitHub: one shard 3 of 3 joined, four shards 12 of 12, a script writing nothing failed. ENGINE_NOTES s9.
+
 ## 2026-12-14 (Opus, RESULTS batches 10 and 11)
 - RESULTS "Batch 10" (Fable Analysis 69's batch read 7, section 1; lanes 4b, 4c, 4d): the held rows run again on round 9's engine, the filed scripts unchanged; every row stands (24 within the filed range, 11 identical, H47-reach still wrong) but H34, changed (pool 795 to 1,085; new: kills before a res under 30 s off +0.52, not said to him until ten a side are read). T2c stands too (-0.193 kills a minute held; filed later the same day).
 - RESULTS "Batch 11" (sections 3 to 5; lanes N2b, N5d, N6, N6c, W7): H3b's choice held, small (+1.3 points); H21-cost's added line (+9.5 points of their boost stopped per 10 s of slack into their hold); N6c's ten a side failed (3 of 10), its rule mended to his meaning and run again; N6b's 22 owed as a print; W7 read by the door taken, the casting-range label dropped, one comparison named.

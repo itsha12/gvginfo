@@ -339,6 +339,10 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   that ref), split over up to 20 machines, one worker a core; `gh run download <run id> -n lane-pass` gives `merged/` (each
   `.json` or `.pkl` joined across workers), `parts/`, `logs/` and `summary.md`. The run fails if a worker stops or a game of
   the set is missing (R-460). It reads only; the script is read from the branch, the engine from `engine`.
+  A one-shard run once joined nothing and passed (lane N6, 14 December: download-artifact puts a single artifact flat, so
+  the join found no shard); each shard now writes under `shard-<k>/` and the join finds it by name, and the run also fails
+  if a planned shard, a worker or a game of the set is missing, or nothing is joined into `merged/` (R-460; tested with one
+  shard, four shards, and a script that writes nothing).
 - Running it locally (moved here from the handoff, R-920). `git fetch --depth 1 --no-filter origin
   +replays:refs/remotes/origin/replays`; `pip install -r .github/workflows/train-requirements.txt` (Python 3.14, the
   GitHub runs' setup; the PC's own Python is Denning's call, and its cache keys differ by `common.runtime()`). On 2 cores the development set and
