@@ -222,6 +222,35 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   `tools/golden/compare.py <before> <after> [--skip key,key]` compares the plays of two runs (what "compare the plays
   with the run before" means everywhere in this file). A full run needs the machine to itself: a second run beside
   it gets a worker killed for memory and the run then hangs without a word.
+- **The holes in the flag record, mended in `Match._carries` (round 10, item 9; branch `r10-f`; fa58's part 6, R-460, R-707).**
+  Checked first on the raw record of all 82 development games (every pickup, put-down and capture of every player against the
+  carries): 2,069 pickups closed by the player's own put-down or capture and carried; 115 second pickups on a player still
+  holding it; and the holes: 18 pickups no event of his ever closes (R9-4's 26, its "open carry"); 8 his own put-down closes after
+  a team mate's pickup between, where the old joining kept only his second pickup (R9-4's 5 and its 9 "not traced": the same
+  cause); 1 lost the same way to his death between; and 77 put-downs or captures with no open pickup of his (73 once a repeat by
+  the same player inside a second is taken out; R9-4's 13 "missed pickup" stretches are among them). **The mend:** each
+  player's pickups and closes are joined as the record has them; a pickup none of his events closes is closed by the next thing
+  the replay shows: gvg.report's flag object lying where he stood (within `RETURN_R`; the observer lists one whenever a flag
+  falls, so this is the put-down it did not record as an event), else the second he is seen dead, else his team mate's next
+  event of the flag, else the match's end (`how` says which: "unseen put-down", "unseen death", "unseen hand-on", "in hand at
+  the end"). A close with no pickup is a pickup the observer missed: it stays missing and is counted in `Match.flag_holes`
+  (R-460). The flag objects are read at construction, so `load` and `from_branch` hand the replay's source to `Match()`; a match
+  built from its record alone says in `flag_holes` that they were not read. **On the 82:** no carry of main is lost or moved, 31
+  are added (19 unseen put-downs, 10 hand-ons, 2 in hand at the end), no role name changes; the flag runs with no carry at their
+  stored pickup go from 17 to 2, and both are a hand-on at the stand with the capper's pickup missing (옷옷옷옷 v hdm 12:07, TFS
+  v 옷옷옷옷 7:58). Plays: 169 changed (the seconds a flag was away and the flag's state in the plays' windows, read through
+  `GameState.carries`), 9 new (four pushes on a flagger, each with its "flagger pushed" pair, on carries that were missing, and
+  cope v Team's flag at 11:31), none gone; Classic rows 322 pass and 5 fail, as on main (all five owed). Checked by place: hold's
+  Earth Ele in Men v hold 17:15 to 17:53 carries to within 359 of the stand while the Prot named as capper stands about 6,000
+  away at home, so the new push on him is real; the capture is the observer's misnaming (a hole of another kind, not mended
+  here). Named cases: ohno v Fun 25:50, the Water Ele's put-down, is a counted missed pickup; hold v OG 24:41 is no hole in the
+  raw record (OG's 8 Monk picks up at 24:40.8 and puts down at 24:42.3, a carry on main too): P4b's "no pickup before it" is
+  `flag_lives`' reading, not the carries'. **Not yet in the state by the second:** R9-4's measure (seconds in which
+  `flagstate` names a carrier with no carry) goes from 1,826 s in 47 stretches to 1,308 s in 35, and 899 s of what is left come
+  after one of the mended closes, because `Moments.flag_lives` builds its own carries from the raw events and keeps a carry open
+  until the life ends (cope's Warrior 8:40 to 18:42); 227 s are missed pickups. `flag_lives` taking the same close is the
+  next step (moments.py). Not checked: whether any of the 31 added carries is on a Shadow of Haste run (fa59:
+  such a return is no hole and is not to be mended as one).
 
 ### 9. Checking the reading after every change
 - Check the reading after every change (R-453), on the branch: `moments.py all <file> --dev` (the development
@@ -2152,6 +2181,18 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   it: `rows` and the new step `table` (the win model's table, which the `tables` jobs build for every listed game) for a henchman game, every
   step and `table` for the others. Checked on main's engine with the read as it was (46672357028, the 99 henchman games by id): the analysis
   stops on 9deed29a alone; `rows` passes on all 99 (five others stop in the plays' read, which no run does on them).
+
+- **A match that is not whole (round 10, item 13; branch `r10-f`; `integrity.whole`).** A match is whole when its replay holds its end:
+  gvg.report's result (the match_results objective), else a Lord's death. Read on every stored replay (1,323 on 13 December): 1,321 hold a
+  result, and the two that do not are the two of fa58's read. **Fun v Dz 45dce220 is whole:** observed 0:00 to 18:01, both Lords die 0.4 s
+  apart at 17:47 (Fun's at 17:47.3, Dz's at 17:47.7, each team on the other's Lord from 17:37), the hall cleared at 17:49; who won is not in
+  the record, so it stays in the pool with no winner (nothing is guessed). **Men v hook a7d72fe7 is not:** the observer's window is 0:00 to
+  4:43, its players are tracked to 5:26, no Lord dies, and four stray events at 13:05 had stretched its length (integrity's length repair
+  read 785 s from them). It leaves the counted pool as a henchman game does (R-476): `EXCLUDE_IF` gives "not a whole match", and
+  `integrity.py henchmen` lists it in `henchman_games.json` with `not_whole` (so `common.replay_index`, the read check's steps and the
+  event-layer values treat it as they treat a henchman game; the file keeps its name, no other module changed). Checked: none of the 82
+  development games changes (both are outside it); the 6 replays whose observed window ends early all hold a result with their players
+  tracked to it, so the window alone is not the test.
 
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
