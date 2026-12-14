@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, batch read 16 filed)
+- HANDOFF: batch read 16's Decided lines (item 8a as worded withdrawn, the record follows the part-run and held-at-home readings; 8b a print first; the set-off fault a print first; 8c stands; a defender counted from the second he is in the split's fight, a trial); State: 8c on `r10-a-8`, item 6 re-run on `r10-e2`, A11, B11, P-setoff running; batch read 15 moved to the archive (documents only).
+
 ## 2026-12-15 (Opus, batch read 15 filed)
 - HANDOFF: batch read 15's Decided lines (step 4b with 4c and 4d round 11's first piece, a print first; batch read 14's no-numbers rule withdrawn; B9's calls stand; Apes v cope listed, counted by B10); State and the landing text; batch read 14 and B9 moved to the archive. Review key: g2-572c-missed-1's open "no push on the flagger" check retired (his f1-572c-46 mark is correct). WRONG-TURNS row 82 (D).
 

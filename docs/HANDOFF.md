@@ -44,15 +44,17 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452; `docs/fable/`); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.
-- **Round 10 building** (on GitHub): `r10-a` ba952774 (items 2b, 1; item 1's arrival mend building); WIP `r10-a-4-wip`
-  de58fa11. Item 4: 4a's parts label is a stored fact only, frozen, no play reads it (R-496, R-1134; batch read 13).
-  Step 4b part 2 stopped (batch read 14), kept unmerged on `r10-a-4b2-wip` a0cc04c6 as the record; `r10-a` not moved.
-  Steps 4b, 4c and 4d are round 11's first piece: a print on all 82 games first (batch read 15 section 4), runnable once
-  round 10's join exists; round 10 lands with the six owed at his word. Item 5 done: `r10-b4` ad729830 (builder B9;
-  Development check run 49327453689: 82 games, 0 errors, Classic 321 pass, 6 owed). Apes v cope 3:28 "4 v 8" listed, a
-  wrong count (counted by builder B10, print only). Item 3's play half is B2's step 2, on `r10-b4` (B8's print read).
-  Item 10's play half may start. 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes, checks
-  stand): said to him at the checkpoint with https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
+- **Round 10 building** (on GitHub): `r10-a` ba952774 (items 2b, 1; 1's arrival mend building); WIP `r10-a-4-wip`
+  de58fa11. Step 4b part 2 stopped (batch read 14), kept unmerged on `r10-a-4b2-wip` a0cc04c6 as the record; `r10-a` not
+  moved. Steps 4b, 4c and 4d are round 11's first piece: a print on all 82 games first (batch read 15 s4), runnable once
+  round 10's join exists; round 10 lands with the six owed at his word. Item 5 done: `r10-b4` ad729830 (builder B9; run
+  49327453689: 82 games, 0 errors, Classic 321 pass, 6 owed). Apes v cope 3:28 "4 v 8", a wrong count (counted by B10;
+  B11's trial mends it). Item 3's play half is B2's step 2, on `r10-b4`. Item 8c on `r10-a-8` edf1727d. Item 6 re-run on
+  `r10-e2` d4a1eb9b, nothing moved; owed again with item 4 in round 11. Running (batch read 16): builder A11 (item 8a's
+  record rule, step 1, `r10-a-8`), builder B11 (`split_plays`' second run traced, then the defender count by fight,
+  trial `r10-b4-count`), print P-setoff (all 82, nothing built); `r10-b10-print` and `r10-a-8-setoff` deleted (figures
+  in the notes). Item 10's play half may start. 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes,
+  checks stand): said to him at the checkpoint with https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
 - **Said when round 10's landing is asked (`batch-read-15.md` "For him", in full):** when a team is on the enemy's side
   in two groups the engine tells the bigger fight, not the other group (his Men v hold: the 5 v 4 told from 14:20, the
   three in hold's base missed). The six owed rows: SKT v NwAy 12:54 (tolkano 1789675588805767), Men v hold 14:13
@@ -62,18 +64,21 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   (recommended) or hold the landing for round 11's first piece.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 14 (FA68 to FA76), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
-Batch read 15 (FA77): step 4b, with 4c and 4d, is round 11's first piece. No builder starts on it in round 10. It
-opens with a print on all 82 games; who builds it is said after that print (in place of batch read 14's "a Fable
-builder builds it"). Batch read 14's "no main-fight numbers play while the team is in two groups" is withdrawn:
-numbers plays stay as they are through a parting (f1-c19f-27, f1-572c-44; R-1170's "killed in a 5v4"). The whole-team
-stretch is not the frame of that build. The unit is R-1134's: a part on the enemy's ground while the rest is
-elsewhere, from arrival to merge or going home, its members by the second. A group's record is of the split kind, so
-the key's owed checks stand as written. B9: a split's numbers stop when all its players have left. A player resed
-where he fell is no join, whenever he died; he is on the split from the second he rises. The 17 untold decisions are
-right skips. Apes v cope 3:28 "4 v 8" is a wrong count (the split by its fight, the defence by its ground); counted by
-B10 before any mend. g2-572c-missed-1's open check "no push on the flagger 14:26 to 15:04" is retired: his mark on
-f1-572c-46 is "correct".
+Batch reads 6 to 15 (FA68 to FA77), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
+Batch read 16 (FA78): item 8a as worded (a flag that never leaves home ground opens no run) is withdrawn: it deletes
+runs he named (HC v cope 2:53, R-576; Men v RACK 0:57, R-960; 옷옷옷옷 v RACK 4:58; Men v hold 0:53). A10's narrower rule
+(no run without a set-off) is not taken: it keeps R-535's HC v cope 2:20 as a run and fails Men v NwAy 13:51. In its
+place: the record of decisions opens no flag run where every serious carry is read as a part-run (R-535) or a flag
+held at home (R-576), the readings the plays already use; the entry is kept under its reason. Item 8b as worded is not
+trialled; a print of the record's runner against the plays' comes first. The set-off fault (Book v hook 18:38, 4:06)
+is real; A10's trial rule is dead; a print on all 82 comes before any mend. R-1078's "before the capper could have got
+back" is measured from the hall's walk and the team's own pace. 8c stands: the capper is not misnamed on today's
+engine; Team v Crew 3:59 and item 10's play half are `jobs.py`'s. A defender is counted in a split's numbers from the
+second he is in its fight (R-1110); one who has turned and is not there yet belongs to the collapse (R-508); built as
+a trial in round 10, it leaves the round if it stops. The record's split list loses the lone players who hit nothing
+(R-381) and the chases, each kept under its reason. Item 3's record half waits on the join, not on builder B;
+`split_plays` giving different members on a second run is traced first. `r10-b10-print` and `r10-a-8-setoff` are
+deleted.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings

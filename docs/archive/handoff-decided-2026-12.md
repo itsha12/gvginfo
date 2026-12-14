@@ -97,3 +97,14 @@ Builder B9 (item 5; co-ordinator 13's calls): a split's numbers stop when all it
 v True's last now "4 v 1 from 17:58"). A player resed where he fell and walking in gains no join row (Book v hook 15:10,
 Book's Prot; hold v OG 7:50, OG's Ritualist): not built, pending Fable Analysis. B9's point 4 not done: the 16 R-381
 skips ("solo other") and the 1 chase are right skips.
+Batch read 15 (FA77): step 4b, with 4c and 4d, is round 11's first piece. No builder starts on it in round 10. It
+opens with a print on all 82 games; who builds it is said after that print (in place of batch read 14's "a Fable
+builder builds it"). Batch read 14's "no main-fight numbers play while the team is in two groups" is withdrawn:
+numbers plays stay as they are through a parting (f1-c19f-27, f1-572c-44; R-1170's "killed in a 5v4"). The whole-team
+stretch is not the frame of that build. The unit is R-1134's: a part on the enemy's ground while the rest is
+elsewhere, from arrival to merge or going home, its members by the second. A group's record is of the split kind, so
+the key's owed checks stand as written. B9: a split's numbers stop when all its players have left. A player resed
+where he fell is no join, whenever he died; he is on the split from the second he rises. The 17 untold decisions are
+right skips. Apes v cope 3:28 "4 v 8" is a wrong count (the split by its fight, the defence by its ground); counted by
+B10 before any mend. g2-572c-missed-1's open check "no push on the flagger 14:26 to 15:04" is retired: his mark on
+f1-572c-46 is "correct".
