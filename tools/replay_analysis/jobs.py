@@ -1215,7 +1215,11 @@ def split_plays(M, K):
             if seen < phases[0][1]:
                 parts_of[seen] = parts_of.pop(phases[0][1])      # its parts keep their own times: the numbers it had are told from when it had them
                 phases[0] = (phases[0][0], seen, phases[0][2])
-        along = lambda p0: ("; numbers along the way: " + ", ".join(f"{k_} v {n_} from {int(a_) // 60}:{int(a_) % 60:02d}" for (k_, n_), a_, b_ in parts_of[p0])) if len(parts_of[p0]) > 1 else ""
+        def along_txt(L):                                 # the numbers a fight had along the way, (k, n, from) each, a part whose numbers do not differ from the one before not told apart
+            L = [L[i] for i in range(len(L)) if i == 0 or L[i][:2] != L[i - 1][:2]]
+            return ("; numbers along the way: " + ", ".join(f"{k_} v {n_} from {int(a_) // 60}:{int(a_) % 60:02d}" for k_, n_, a_ in L)) if len(L) > 1 else ""
+        along_m = {}                                      # step 2 D (batch read 11b): a fight whose changes are read tells the membership's numbers, one count with its change rows
+        along = lambda p0: along_m[p0] if p0 in along_m else along_txt([(k_, n_, a_) for (k_, n_), a_, b_ in parts_of[p0]])
         prevD, way = set(), x["way"]
         DOOR_OF = {"front door": "front door", "front footies": "front door", "back door": "back door", "back footies": "back door"}
         # The split family, stage 1 (R-558): what the answer to a split is read from and judged by, kept on every play of the split (`split`) and changing none of
@@ -1279,6 +1283,13 @@ def split_plays(M, K):
                     o.append((v_, sa, sb)); _sets[(sa, sb)] = fs_
             return o
         _sets = {}
+        # step 2 B (batch read 11b; R-508, "the team arriving is told with it, not again"): who a full collapse names, by its turn, as its own row names them
+        # (those most on it over its stretch and those who turned for it); a defender it names who comes to the split at or after its turn, inside it, has no row of his own
+        fc_names = []
+        for t_, tn_ in turn_of.items():
+            (_, n_), a_, b_ = parts_of[t_][0]
+            cd_ = collections.Counter(b for i, u in enumerate(times) if a_ <= u <= b_ for b in Ds[i])
+            fc_names.append((tn_["t0"], tn_["end"], {b for b, _ in cd_.most_common(n_)} | set(tn_["ids"])))
         first_pi = None
         for pi, ((k, n), p0, p1) in enumerate(phases):
             last = pi == len(phases) - 1
@@ -1357,10 +1368,7 @@ def split_plays(M, K):
             rest = [a for a in st.players[tm] if a not in Sp and M.AL[a][mid] and M.P[a][mid]]
             push_team = k >= 3 and k == len(rest) and way == "front door" and sum(1 for a in rest if M.place_at(a, mid)[1] == st.side.get(tm) and M.place_at(a, mid)[0] in HOMEG) * 2 > len(rest)
             base = f"{m.tag[tm]}'s push team at the front door (its defence team at home)" if push_team else base0
-            scen_a = f"{base}: {size} ({', '.join(whoA)}) against {n} defending" + (f" ({', '.join(whoD)})" if n else "") + along(p0)
-            way_in = "" if tn is not None or pi > 0 or (reach0 is not None and reach0 <= x["t_in"] + S_) else (f"; it crosses at {clock(x['t_in'])} and reaches their base, their footmen or a defender at {clock(reach0)}" if reach0 is not None and reach0 <= p1 else f"; it crosses at {clock(x['t_in'])} and has not reached their base, their footmen or a defender by {clock(p1)}")
-            scen_a += way_in
-            if tn is not None: scen_a = f"{base}: {size} ({', '.join(whoA)}); {m.tag[foe]} turns on it from {clock(tn['t0'])} with {n} ({', '.join(whoD)})" + ("" if tn["reached"] else ", and does not reach it")
+            way_in ="" if tn is not None or pi > 0 or (reach0 is not None and reach0 <= x["t_in"] + S_) else (f"; it crosses at {clock(x['t_in'])} and reaches their base, their footmen or a defender at {clock(reach0)}" if reach0 is not None and reach0 <= p1 else f"; it crosses at {clock(x['t_in'])} and has not reached their base, their footmen or a defender by {clock(p1)}")
             besA = {"npcs_taken": [kind for kind, _ in npcs], "kills": [role[b] for b in killp], "lost": [role[a] for a in lostp], "flag_lead": [K.lead(tm, p0), K.lead(tm, e1)], "deaths_away_from_the_split": [away_a, away_d],
                     "split": [dmg_s, ms], "defence": [dmg_d, md], "main": main, "main_can_kill": main_can, "reached": reach, "phase": [pi + 1, len(phases)], "chased_until": end_chase if last and end_chase > t9 else None}
             besD = {"pit_npcs_lost": [kind for kind, pit in npcs if pit], "other_npcs_lost": [kind for kind, pit in npcs if not pit], "lost": [role[b] for b in killp], "split_killed": [role[a] for a in lostp],
@@ -1506,7 +1514,17 @@ def split_plays(M, K):
                         # step 2 C (batch read 11b; R-441, R-511 "the split as it then stands"): the split as it stood at his turn second counts the split
                         # players who leave in this change but were still on the fight then (Book v hook 15:38: hook's Ritualist turned for two, a join)
                         last_on = lambda z: max((times[j] for j in range(len(times)) if times[j] <= c["a1"] and z in Ss[j]), default=None)
-                        c["k_judge"] += sum(1 for z in c["left_s"] if last_on(z) is not None and last_on(z) >= td)
+                        # a defender already read on the fight had turned by then: his turn second is no later than the first reading of his unbroken stay on
+                        # it up to the change (Book v hook 15:38: hook's Ritualist on the fight from 15:36 with Book's four, his turn read at 15:38)
+                        def on_from(z):
+                            u_ = None
+                            for j in range(len(times) - 1, -1, -1):
+                                if times[j] > c["a1"]: continue
+                                if z in Ds[j] and times[j] >= c["a1"] - JOIN_S: u_ = times[j]
+                                else: break
+                            return u_
+                        t_at = min([td] + [v for z in c["came_d"] for v in [on_from(z)] if v is not None])
+                        c["k_judge"] += sum(1 for z in c["left_s"] if last_on(z) is not None and last_on(z) >= t_at)
                     if c["came_s"]:
                         ts = c["ts"] if c["ts"] is not None else c["a1"]
                         for o in ch:
@@ -1523,6 +1541,9 @@ def split_plays(M, K):
                                                                        "came_s": [role[z] for z in c["came_s"]], "came_d": [role[z] for z in c["came_d"]], "left_s": [role[z] for z in c["left_s"]], "left_d": [role[z] for z in c["left_d"]],
                                                                        "why": {("split " if sd == 0 else "defence ") + role[z]: r_ for (sd, z), r_ in c["why"].items()},
                                                                        "turn_s": c["ts"], "turn_d": c["td"], "turns": {role[z]: t_ for z, t_ in c["pt"].items()}, "first": c["first"], "judged": [c["k_judge"], c["n_judge"]]} for c in ch]
+                # the fight row's numbers along the way, by the same count as its change rows: each part as the next change found it (with a player who
+                # stepped off and came back, or rose where he fell, counted in it), the last as the last change left it
+                along_m[p0] = along_txt([(c["k0"], c["n0"], parts[c["q"] - 1][1]) for c in ch] + [(ch[-1]["k1"], ch[-1]["n1"], parts[-1][1])] if ch else [])
                 for c in ch:
                     q, a1, b1 = c["q"], c["a1"], c["b1"]
                     k0, n0, k1, n1 = c["k0"], c["n0"], c["k1"], c["n1"]
@@ -1538,6 +1559,7 @@ def split_plays(M, K):
                     order = c["first"] is not None
                     tt = lambda o, f: o[f] if o[f] is not None else o["a1"]          # a turn not read is taken at the arrival
                     other = lambda f, g: min((tt(o, f) for o in ch if o[g] and abs(o["a1"] - a1) <= JOIN_S), default=None)
+                    came_d = [z for z in came_d if not any(f0 <= a1 <= f9 and z in nm for f0, f9, nm in fc_names)]      # step 2 B: told with the full collapse, not again
                     if came_d:
                         kj, nj = c["k_judge"], c["n_judge"]
                         col = nj >= kj + 1                  # one more than the split as it stood when they turned (R-441, NwAy v Men 11:50: a defender who comes as a split player joins, 3 v 3 to 4 v 4, has joined)
@@ -1568,6 +1590,10 @@ def split_plays(M, K):
                                          "Gain at the main fight with the player back", {},
                                          any_of={"more of theirs die away from the split than of ours": K.died(foe, a1, c1) - kill_c > K.died(tm, a1, c1) - lost_c, f"flag lead better by {FLAG_GAIN} or more": (K.gain(tm, a1, c1) or 0) >= FLAG_GAIN},
                                          beside={"flag_lead": [K.lead(tm, a1), K.lead(tm, c1)]}, ruled=False, answer="leave", **kwc))
+            # the fight row is written after its changes are read: its numbers along the way are the membership's (step 2 D, below)
+            scen_a = f"{base}: {size} ({', '.join(whoA)}) against {n} defending" + (f" ({', '.join(whoD)})" if n else "") + along(p0)
+            scen_a += way_in
+            if tn is not None: scen_a = f"{base}: {size} ({', '.join(whoA)}); {m.tag[foe]} turns on it from {clock(tn['t0'])} with {n} ({', '.join(whoD)})" + ("" if tn["reached"] else ", and does not reach it")
             # the attacker's job, set by the answer it meets (R-428)
             if full or collapse:
                 ans = "met by a full collapse" if full else "collapsed on"
