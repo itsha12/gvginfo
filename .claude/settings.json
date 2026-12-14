@@ -6,6 +6,22 @@
       "mcp__ccd_session_mgmt__list_sessions",
       "mcp__ccd_session_mgmt__get_session",
       "mcp__Claude_Browser__get_page_text"
+    ],
+    "deny": [
+      "mcp__canlii",
+      "mcp__claude-artifacts",
+      "mcp__scheduled-tasks",
+      "mcp__claude-in-chrome",
+      "mcp__computer-use",
+      "mcp__mcp-registry"
     ]
+  },
+  "skillOverrides": {
+    "legal-drafting:legal-drafting": "off",
+    "canadian-legal-research:canadian-legal-research": "off",
+    "woodworking-planning:woodworking-planning": "off",
+    "legal-drafting": "off",
+    "canadian-legal-research": "off",
+    "woodworking-planning": "off"
   }
 }
