@@ -6,6 +6,7 @@ Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-14 (Opus, Development check fix)
+- `dev-check.yml`: one reading alone (the comparison's checkout or read failed) is put back under its side instead of stopping "Score and compare" at its `cp`; the summary says "a reading is missing: <side>" and the run fails (R-460).
 - `dev-check.yml` "Score and compare": a failing gate (`review.py score` exits 1) no longer stops the step under `bash -e` before the comparison's score, `compare.py` and `summary.md` (run 49216157576 had none); the rc files still carry it, so the gate still fails.
 
 ## 2026-12-14 (Opus, batch read 11 filed)

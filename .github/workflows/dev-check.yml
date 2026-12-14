@@ -149,6 +149,12 @@ jobs:
           # the review key is written on main only: the branch's copy may be an older one
           git show origin/main:data/model/review_key.json > /tmp/review_key.json
           git show origin/main:data/model/dev_set.json > data/model/dev_set.json
+          # one artifact alone is unpacked flat into /tmp/reads, not into read-<side>: put it back under its side (its commit.txt says which)
+          mkdir -p /tmp/reads
+          if [ -f /tmp/reads/commit.txt ]; then
+            side=$(sed -n 's/^side \([a-z]*\):.*/\1/p' /tmp/reads/commit.txt); mkdir -p /tmp/reads/read-$side
+            find /tmp/reads -maxdepth 1 -type f -exec mv {} /tmp/reads/read-$side/ \;
+          fi
           for s in head base; do [ -s /tmp/reads/read-$s/plays.json.gz ] && gunzip -c /tmp/reads/read-$s/plays.json.gz > /tmp/reads/$s.json; done
           ls -la /tmp/reads
       - name: Score and compare
@@ -157,7 +163,7 @@ jobs:
           COMPARE: ${{ github.event_name != 'workflow_dispatch' && 'main' || inputs.compare }}
         run: |
           R=/tmp/result; mkdir -p $R
-          cp -r /tmp/reads/read-* $R/ 2>/dev/null
+          cp -r /tmp/reads/read-* $R/ 2>/dev/null || true      # a side with no reading is said in the summary (a reading is missing), never passed
           rm -f $R/read-*/plays.json.gz
           for s in head base; do
             [ -s /tmp/reads/$s.json ] || continue
@@ -181,6 +187,8 @@ jobs:
               m = re.search(r"^(\d+) matches, (\d+) moments, (\d+) errors(.*)$", rd(f"read-{side}/moments.txt"), re.M)
               commit = rd(f"read-{side}/commit.txt").strip()
               if not m:
+                  if not os.path.isdir(os.path.join(R, f"read-{side}")):
+                      bad.append(f"a reading is missing: {side} ({name})"); L.append(f"- **{name}**: a reading is missing: {side} (no read-{side} artifact; see the read ({side}) job). {commit}"); continue
                   bad.append(f"the reading of {name} did not finish"); L.append(f"- **{name}**: the reading did not finish (read-{side}/moments.txt). {commit}"); continue
               L.append(f"- **{name}**: {m.group(1)} matches, {m.group(2)} moments, **{m.group(3)} errors**{m.group(4)[:300]}. {commit}")
               if m.group(3) != "0" and side == "head": bad.append(f"{m.group(3)} matches stopped with an error on {name}")
