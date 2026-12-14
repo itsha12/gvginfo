@@ -1406,19 +1406,27 @@ def split_plays(M, K):
                            for u in range(int(t_off), int(t_back) + 1, S_)): return "back"
                     return None
                 # Round 10, item 5 re-read on item 1 (r10-b-four.md section 3): who came is who is in the split's fight. A joiner whom the engine's own
-                # groups (`fights`, at the even second, as item 1 reads the defenders in the split's fight) hold in another fight, a group with a player of
-                # the other team and none of this fight's players as it stood before the change, is not in this one at that reading, wherever he stands
-                # (NwAy v Men 3:30: NwAy's Dervish at Men's front footmen and Men's 7 Monk on him, a one against one 8,000 from the split at the back door,
-                # were counted in by the ground they stood on). The ground stays: a player who comes onto their ground for the split and fights nobody else
-                # has joined it, near the fight or not (his mark, Classic and correct, Men v NwAy 13:28: NwAy's AoB Derv and Stand Mes join the split at
-                # Men's back door while its Dervish is in Men's pit, f1-c19f-30)
-                def in_other_fight(z, j, u):
-                    fight = set(memb[j - 1][0]) | set(memb[j - 1][1])
-                    return any(z in f["ids"][m.team(z)] and f["ids"][3 - m.team(z)] and not ((f["ids"][1] | f["ids"][2]) & fight) for f in M.fights(u))
-                def away(z, sd, j, u0):                   # a joiner not on the split's ground, or in another fight, at every reading of his first JOIN_S on it
+                # groups (`fights`, at the even second, as item 1 reads the defenders in the split's fight) hold in another fight at the start of his stay
+                # (a group with a player of the other team and none of this fight's players as it stood before the change), and who in all this part of
+                # the fight never comes into a group with them or within reach of them (FIGHT_LINK), has not joined it, wherever he stands (NwAy v Men 3:30:
+                # NwAy's Dervish at Men's front footmen and Men's 7 Monk on him, a one against one 8,000 from the split at the back door, were counted in
+                # by the ground they stood on). Two who fight each other on the way and reach it have come to it (his mark on Men v RACK 12:48, Classic: a
+                # collapse and a join whose players trade blows on the walk in). The ground stays: a player who comes onto their ground for the split and
+                # fights nobody else has joined it, near the fight or not (his mark, Classic and correct, Men v NwAy 13:28: NwAy's AoB Derv and Stand Mes
+                # join the split at Men's back door while its Dervish is in Men's pit, f1-c19f-30)
+                def other_fight(z, j, u0, u9):
+                    fight = (set(memb[j - 1][0]) | set(memb[j - 1][1])) - {z}
+                    up_ = lambda a, u: bool(M.AL[a][u]) and bool(M.P[a][u])
+                    def in_(u):
+                        if not up_(z, u): return True
+                        return any(z in g and g & fight for g in (f["ids"][1] | f["ids"][2] for f in M.fights(u))) or any(up_(o, u) and d(M.P[z][u], M.P[o][u]) < FIGHT_LINK for o in fight)
+                    u0 = min(int(u0), T) - min(int(u0), T) % S_
+                    held = any(z in f["ids"][m.team(z)] and f["ids"][3 - m.team(z)] and not ((f["ids"][1] | f["ids"][2]) & fight)
+                               for u in range(u0, min(u0 + JOIN_S, T) + 1, S_) for f in M.fights(u))
+                    return held and not any(in_(u) for u in range(u0, min(int(u9), T) + 1, S_))
+                def away(z, sd, j, u0):                   # a joiner not on the split's ground at any reading of his first JOIN_S on it
                     def there(u):
                         if not (M.AL[z][u] and M.P[z][u]): return True
-                        if in_other_fight(z, j, u): return False
                         if sd == 0:
                             return M._deep(z, u) is not None or any(b != z and M.AL[b][u] and M.P[b][u] and M._deep(b, u) is not None and d(M.P[z][u], M.P[b][u]) < FIGHT_LINK for b in memb[j][0])
                         return M.place_at(z, u)[1] == own_d or any(M.AL[a][u] and M.P[a][u] and d(M.P[z][u], M.P[a][u]) < FIGHT_LINK for a in memb[j][0])
@@ -1450,7 +1458,7 @@ def split_plays(M, K):
                     why = {}
                     for sd, (L0, L1) in enumerate(((S0, S1), (D0, D1))):
                         for z in [z for z in L1 if z not in L0]:
-                            r_ = back_from(z, sd, q) or ("res" if fell_rose(z, a1) else None) or ("away" if away(z, sd, q, a1) else None)
+                            r_ = back_from(z, sd, q) or ("res" if fell_rose(z, a1) else None) or ("away" if away(z, sd, q, a1) or other_fight(z, q, a1, b1) else None)
                             if r_ is None: continue
                             why[(sd, z)] = r_
                             if r_ == "away": L1.remove(z); memb[q][sd].remove(z)      # not of this part of the fight either: the next change does not see him leave it
