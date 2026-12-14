@@ -181,3 +181,11 @@ CLAUDE.md was cut on 13 December (R-1146,
   for Denning".
 - Only GvG questions go to him, in plain words, numbered, each with a recommendation, and a proposal only with its
   "Checked against" block and cold read; technical choices are Claude's (R-899), listed under "Decided by Claude this round".
+
+---
+
+11. **Every match moment** put to him carries its Tolkano link and time (Tolkano's clock is ours).
+
+## Names
+- In the repository he is Denning only: no other name in any file, note, commit message or branch. Commits from
+  the local clone are made as "Claude <noreply@anthropic.com>".

@@ -26,7 +26,7 @@ The coordinator runs down this list at every start and with every batch. Each li
    kept current.
 10. **His words verbatim** to the private file and whole into Fable's brief; nothing interim; no report wording
     (below, "His words").
-11. **Every match moment** put to him carries its Tolkano link and time (Tolkano's clock is ours).
+11. **Every match moment** put to him carries its Tolkano link and time (CLAUDE.md).
 12. **His examples are tests (his yes, 12 December).** Every builder's brief lists the rulings on its reading, found by
     subject in RULINGS and DEFINITIONS, and every example he gave in them (a skill, a game and a time, a shape). The
     hand-in shows each example holding on the built reading, with game, time and the engine's output, before the step
@@ -218,7 +218,3 @@ that keeps failing Fable's review goes back to a Fable builder.
   knows which session to talk to; the one it replaces is archived once its state is on GitHub.
 - At the start of every coordinator session, its first reply reminds him of everything under HANDOFF's "Open for
   Denning" that he has put off (his word, 1 December: "remind me when I start new chats"), not only what is new.
-
-## Names
-- In the repository he is Denning only: no other name in any file, note, commit message or branch. Commits from
-  the local clone are made as "Claude <noreply@anthropic.com>".
