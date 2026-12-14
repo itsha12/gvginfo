@@ -65,3 +65,21 @@ Book 15:18, ohno v One 11:50; RACK v chic's 26:48 check retired). Root B is buil
 root D waits for the Mes/A at 6:10 on f1-c19f-10, mended in `split_plays` on builder B's line. Co-ordinator 13: root B
 of item 5 goes ahead: a row counts as marked only by its own mark, not by lying in a marked row's window (TFS v 옷옷옷옷
 1:12, Men v NwAy 11:02); those rows shown before and after.
+Batch read 13 (FA75): step 4b part 1's switch withdrawn: no play reads the parts' label. The label stays a stored fact
+(R-496), frozen, its four faults in section 2; no further step of round 10 is spent on the name. Step 4b part 2:
+`main_team` stays the old name. Where a whole team is on the enemy's ground, a part of two or more that is not the part
+most of the named players stand in is a split; a held split player who has walked to that part has left the split; a
+named part of one player changes nothing. R-1189's line in the label is wider than his answer (three out, three at
+home); five out with the 7 Monk: R-1132's main team of five: noted on the label, not built. R-1124 (2) joins the players
+of one split; it does not make a split and the team coming in behind it one part (Dz v Team 6:44); batch read 12's table
+line on it withdrawn. Book v hook 14:22 to 17:28 is one split of Book's four outside their held base (R-506, R-1132);
+batch read 12's "two splits" withdrawn; Book v hook leaves item 3's tests. Item 3's play half is B2's step 2 as built,
+shown by a print. `held_out` (R-506 as built) reads every player of a held-in team who is outside the base, not only
+those who walked out of it; Book v hook is the case (two visits inside one split, 14:38 to 15:06 and from 15:38).
+Builder B7 (item 5 step 2; batch read 13: they stand): a defender's turn for the leaver count is no later than the first
+reading of his unbroken stay on the fight (no new number). "The split's own door" is the record's door or the door its
+players stand by, and the joiner reaches it while a team mate of the split stands by it (without the team-mate clause
+Book v hook 15:10 came back, run 49294214374). One count is each part's membership as it stood; a riser or returner is
+not counted in the part before (f1-c19f-30's "1 v 1 from 12:44"); equal-number change rows are swaps and stay. Root B:
+arrivals only (a leave of a collapse player inside the window stays, Men v NwAy 11:02 Prot); the window is the collapse
+play's own stretch.

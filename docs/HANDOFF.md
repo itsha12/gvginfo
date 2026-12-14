@@ -46,12 +46,12 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   `round-8` and its five branches kept until he has marked round 9's first report.
 - **Round 10 building** (on GitHub): `r10-a` ba952774 (items 2b, 1; item 1's arrival mend building); WIP `r10-a-4-wip`
   de58fa11. Item 4: 4a's parts label is a stored fact only, frozen, no play reads it (R-496, R-1134; batch read 13).
-  Step 4b part 1's switch is withdrawn; part 2 building (`r10-a-4b2-wip`, not yet on GitHub); 4c (left behind) and 4d
-  (R-1188, the three left_by overlaps; trace hold v Dz's push first) wait for part 2's read. Item 5: step 2 done
-  (`r10-b4` 37c338b0, on `r10-b4-base` e2d2ee8e; Development check run 49306295237: Classic 321 pass, 6 owed). Item 3's
-  play half is B2's step 2, already on `r10-b4`; a print checks it; Book v hook leaves item 3's tests. 옷옷옷옷 v RACK
-  f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes, checks stand): said to him at the checkpoint with
-  https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
+  Step 4b part 2 stopped (batch read 14), kept unmerged on `r10-a-4b2-wip` a0cc04c6 as the record; `r10-a` not moved.
+  The count is in (run 49326040685); item 4's next step waits on Fable Analysis 77's read. 4b, 4c (left behind) and 4d
+  (R-1188) leave round 10's landing; its six owed rows stay owed. Item 5 done: `r10-b4` ad729830 (builder B9; Development
+  check run 49327453689: 82 games, 0 errors, Classic 321 pass, 6 owed). Item 3's play half is B2's step 2, on `r10-b4`
+  (B8's print read, batch read 14). 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes, checks
+  stand): said to him at the checkpoint with https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
 - **Said at the checkpoint, not asked (R-452; batch reads 12, 13):** the five trimmed name checks; TFS v 옷옷옷옷 7:04
   read as a join (https://tolkano.com/match/1791578304290344 at 6:59); the two rows root B takes out inside windows he
   marked (Men v NwAy 11:02, https://tolkano.com/match/1789851043710915, our 11:02; TFS v 옷옷옷옷 1:12,
@@ -60,25 +60,21 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   https://tolkano.com/match/1793213287633406 at 15:05 and 15:33.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 12 (FA68 to FA74) and the 14 Dec marks: word for word in `docs/archive/handoff-decided-2026-12.md`.
-Batch read 13 (FA75): step 4b part 1's switch withdrawn: no play reads the parts' label. The label stays a stored fact
-(R-496), frozen, its four faults in section 2; no further step of round 10 is spent on the name. Step 4b part 2:
-`main_team` stays the old name. Where a whole team is on the enemy's ground, a part of two or more that is not the part
-most of the named players stand in is a split; a held split player who has walked to that part has left the split; a
-named part of one player changes nothing. R-1189's line in the label is wider than his answer (three out, three at
-home); five out with the 7 Monk: R-1132's main team of five: noted on the label, not built. R-1124 (2) joins the players
-of one split; it does not make a split and the team coming in behind it one part (Dz v Team 6:44); batch read 12's table
-line on it withdrawn. Book v hook 14:22 to 17:28 is one split of Book's four outside their held base (R-506, R-1132);
-batch read 12's "two splits" withdrawn; Book v hook leaves item 3's tests. Item 3's play half is B2's step 2 as built,
-shown by a print. `held_out` (R-506 as built) reads every player of a held-in team who is outside the base, not only
-those who walked out of it; Book v hook is the case (two visits inside one split, 14:38 to 15:06 and from 15:38).
-Builder B7 (item 5 step 2; batch read 13: they stand): a defender's turn for the leaver count is no later than the first
-reading of his unbroken stay on the fight (no new number). "The split's own door" is the record's door or the door its
-players stand by, and the joiner reaches it while a team mate of the split stands by it (without the team-mate clause
-Book v hook 15:10 came back, run 49294214374). One count is each part's membership as it stood; a riser or returner is
-not counted in the part before (f1-c19f-30's "1 v 1 from 12:44"); equal-number change rows are swaps and stay. Root B:
-arrivals only (a leave of a collapse player inside the window stays, Men v NwAy 11:02 Prot); the window is the collapse
-play's own stretch.
+Batch reads 6 to 13 (FA68 to FA75), the 14 Dec marks and builder B7: word for word in `docs/archive/handoff-decided-2026-12.md`.
+Batch read 14 (FA76): step 4b part 2's switch is not kept. No further rule that reads one second is built for a team in
+parts on the enemy's ground; the old name, the label and a stand-side rule have each failed his rows on Men v hold.
+Step 4b's build asks no name: while a whole team is on the enemy's ground in two groups or more, each group of two or
+more apart is one record of the same kind, from its parting to its merge; no "main fight" numbers play is written for
+those seconds. A count first; a Fable builder builds it; outside round 10's landing. At Men v hold 13:20 to 13:50 the
+old name is right by R-1129; the fault was part 2's rule (a). The split record follows the readings; `attempts` is not
+changed. `split_plays` counts a member for 20 s after his spell (`inspan`); left as it is until the next build. "0 v 0
+from 18:38" (push v True) is a fault of B7's step D and is mended. The header against the numbers along the way (180
+rows on the base) is not mended: it waits for the report's final form (R-1046). Book v hook's header naming one player
+is the told second and stands. NwAy v hook 3:04 follows s1-20's row.
+Builder B9 (item 5; co-ordinator 13's calls): a split's numbers stop when all its players have left (item 3's rule; push
+v True's last now "4 v 1 from 17:58"). A player resed where he fell and walking in gains no join row (Book v hook 15:10,
+Book's Prot; hold v OG 7:50, OG's Ritualist): not built, pending Fable Analysis. B9's point 4 not done: the 16 R-381
+skips ("solo other") and the 1 chase are right skips.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings

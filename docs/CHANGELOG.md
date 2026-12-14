@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, batch read 14 and builder B9 filed)
+- HANDOFF: batch read 14's Decided lines (step 4b part 2 not kept; step 4b's build asks no name, a count first, outside round 10's landing) and B9's (a split's numbers stop when its players have left; res-where-fell join pending Fable Analysis); State: item 5 done on `r10-b4` ad729830, part 2 kept on `r10-a-4b2-wip`; batch read 13 and B7 moved to the archive; WRONG-TURNS rows 80 (A) and 81 (D) (documents only).
+
 ## 2026-12-14 (Opus, Development check fix)
 - `dev-check.yml`: one reading alone (the comparison's checkout or read failed) is put back under its side instead of stopping "Score and compare" at its `cp`; the summary says "a reading is missing: <side>" and the run fails (R-460).
 - `dev-check.yml` "Score and compare": a failing gate (`review.py score` exits 1) no longer stops the step under `bash -e` before the comparison's score, `compare.py` and `summary.md` (run 49216157576 had none); the rc files still carry it, so the gate still fails.
