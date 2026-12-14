@@ -11,11 +11,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Answered 13 Dec: R-1151 to R-1178 (the stay and its start; round 9 landed at his authority; round 10's five, Men v
 NwAy's start at about 10:43, a returned first flag starts R-546's clock; doors stay their whole area, Meditation's
 front door is the flag run side, its collapse routes retyped). Round 10 building at his word (builders A to G).
-Answered 14 Dec, to be filed as R-1179 on (a filer starts when a session slot frees): Lord push Q1 a) (the push before
-the play for 28:00 is a play of its own; the earlier play ends where it begins; amends R-644/R-650; built in round 11);
-Q2, what told him (players stop trying to kill and go for Lord damage and the NPCs); Q3, why a team comes off a Lord
-(to limit pressure and let monk energy recover, not base res; sometimes to kill instead). The runner's half: he did
-mean RACK's Mes/A should have been in range of Men's Stand Mesmer (Men v RACK 3:37), parked for later.
 **Nothing waits on his ruling now.** Waiting on a free session slot: lanes N5, N6, N7, the filer, a fresh builder A
 (after Fable 66's 2b read). Landing round 10 needs his yes; his standing authority ends 04:00 UTC 14 Dec.
 
@@ -24,7 +19,11 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1178, SO THE NEXT RULING IS R-1179)
+## State (2026-12-14; rulings to R-1182, SO THE NEXT RULING IS R-1183)
+- **Filed 14 Dec:** the push on the Lord before the play for 28:00 is a play of its own, the play it grew out of
+  ending where it begins (R-1179, amends R-644 and R-650; built in round 11); his tell for the play for 28:00
+  (R-1180) and why a team comes off a Lord (R-1181); the runner's half parked, P8's print dropped (R-1182, amends
+  R-1171). Lane W's hypotheses mended and queued (TEST-QUEUE 2d).
 - **Round 9 is on main** (b1c8aec1: `round-9` 7f9dd71c in one piece, R-898, under his standing authority; the page,
   the plays digest and the coverage tool 7540495f). Joined: who defends a split in the plays (R9-1), what the nearest
   monk was doing on a death with no monk in reach and two silent skips made loud (R9-2), H29's words, TA's and TB's

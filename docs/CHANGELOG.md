@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, rulings R-1179 to R-1182)
+- His Lord push answers: the push before the play for 28:00 a play of its own, the earlier play ending where it begins (R-1179; R-644, R-650 amended, R-1030 closed; round 11); his tell for 28:00 (R-1180); coming off a Lord to limit pressure, not base res (R-1181). DEFINITIONS "The Lord push", PLAN 12's row.
+- The runner's half parked (R-1182, amends R-1171): his own range to Men's Stand Mesmer at Men v RACK 3:37; P8's print dropped; PLAN 12 and DEFINITIONS execution corrected.
+- Lane W mended as batch read 3 set out and queued in TEST-QUEUE 2d (rows 8 and 40 written). HANDOFF: next ruling R-1183.
+
 ## 2026-12-13 (Opus, rulings R-1176 to R-1178)
 - His answers to P10 (Meditation's places): a door is the whole area, R-384 stands (R-1176); Meditation's front door is the flag run side, no swap (R-1177); its collapse routes typed "Collapse route", builder F (R-1178). Commentary HM56 corrected: Men's Dervish takes HC's knight at 23:28. Next ruling R-1179.
 

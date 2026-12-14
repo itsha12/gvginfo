@@ -543,19 +543,33 @@ energy, degen, execution; the last section says where every ruling no other page
   (to protect its Lord and hold Lord damage down), by the Lord damage it already has, its DP and the pit NPCs alive
   in each pit; where the other team makes its own play in answer, the two are one play, told once (R-640). And a
   push on the Lord before it, by a team already in a situation, which the other team often answers by waiting to
-  kill the pushers and not by a push of its own (R-641); it is told with the situation it grew out of (the push
-  into the base, the stay after a wipe, the split), with the Lord figures beside it, never as a row of its own
-  (R-644). Its three signs, read together (R-646): it is early (25:00 is his "maybe" for the cut, not a line he
-  has set), one team is already in the enemy's base, and the other team makes no push of its own in return.
-  R-1010, which would build this push as a play of its own, is held (R-1030): Fable Analysis reads the Lord notes,
-  these rulings and his marked Lord rows and puts one proposal; until he rules on it, R-644 stands as written here.
+  kill the pushers and not by a push of its own (R-641). It is a play of its own, of the pushing team, with the
+  defenders' answer in it as the other team's side, told once for both (R-1179, amending R-644): it begins when the
+  team's players in the enemy's base are on the Lord and ends when they leave the base, die, kill him, or the play
+  for 28:00 is set. The play it grew out of (the push into the base, the stay after a wipe, the split, the fight
+  won) ends at the second it begins, so each second is in one play. Inside it are stored: the team without the
+  stand stops running; who goes and what each hits; coming off the Lord and going back; who comes home, from where,
+  with his seconds to spare; what the defenders do, each enchantment on their own Lord with its cost; attackers
+  against pit NPCs alive. Its three signs, read together (R-646): it is early (25:00 is his "maybe" for the cut,
+  not a line he has set), one team is already in the enemy's base, and the other team makes no push of its own in
+  return. *Not built:* round 11 (R-1179); until then the engine tells it as R-644 did (below, "As built").
+- Coming off a Lord (R-1181): a team comes off to limit pressure, backing off to let its monks' energy recover when
+  the pit NPCs still up make it take a lot of damage; sometimes to try to kill the defenders instead. Not because of
+  the defenders' base res: its clock is stored and explains no stop. Each stop stores the pit NPCs alive, the lower
+  monk's energy band coming off and going back on, the damage taken just before, a kill attempt begun on a defender
+  (never told from where the hits land), and a pushing player's death.
 - "28" is the end of the match, not the clock at 28:00 (R-642): a replay may run to 28:14, and a play for 28:00
   may end in a Lord kill before it, so neither the length of the match nor how it ended tells the play. It is set
   when the match allows, often before the 26:00 base res; about 24:30 is his estimate of the earliest, not a line.
+  His tell (R-1180): the players stop trying to kill the enemy and go for Lord damage and the NPCs, read as most of
+  the hits of a team's players in the other's base going on the pit NPCs and the Lord with no kill attempt begun on
+  a defender; both teams are playing for 28:00 from the second the later one turns (HC v Men 22:36, his 22:37). Not
+  yet the engine's start: printed first on the other plays for 28:00 and his marked Lord rows (round 11).
 - As built (2026-11-23): the end of the match is read from where the players stand, never from hits on a Lord.
-  The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push before it is a Lord line on the
-  row of the situation it grew out of: the held team's row, the killers' split, or the fight they won before they
-  walked in (R-644, R-650). An earlier visit to a Lord is not told as a Lord row (R-652), and a Lord kill before
+  The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push before it is still a Lord line on
+  the row of the situation it grew out of: the held team's row, the killers' split, or the fight they won before
+  they walked in (R-644, R-650, both amended by R-1179 and so to be replaced in round 11, when R-650's three rows
+  become plays again). An earlier visit to a Lord is not told as a Lord row (R-652), and a Lord kill before
   21:00 is left told nowhere as a Lord row (R-656). The line between the
   two is 25:00: a Lord kill by a team that sent its players before 25:00 is a push before it (R-653). The result
   is the match: the Lord killed first, or more aggressiveness at the end (R-142, R-632).
@@ -856,7 +870,9 @@ energy, degen, execution; the last section says where every ruling no other page
   than 50% slower than the usual wait from the first chance to the removal landing (2.1 s, so 3.15 s), and the
   record says how much slower in per cent (R-941); a monk who cast something else first is no excuse (R-961); where the record shows the removal took another condition, the
   monk is not at fault; a monk out of range is not at fault for the cast (whether he could have stood in range is
-  positioning, round 3: R-923). The runner's defence on a pusher is a chance each time it is ready over the push.
+  positioning, round 3: R-923; for any player it is his own casting range of the enemy his defensive skills were
+  needed on, as RACK's Mes/A out of range of Men's Stand Mesmer at Men v RACK 3:37: R-1182, parked, a stored fact when
+  built, not a fault). The runner's defence on a pusher is a chance each time it is ready over the push.
   Good play is said for the team that made it: the runner's hex on the pusher, a team mate attacking the pusher,
   Energy Surge on pushers balled together, a quick removal, a prot ahead of a burst.
 - The skills these readings go by are six groups, each a rule over the skill tags with named exceptions (R-921;
@@ -1019,6 +1035,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   flags, above. R-1166 to R-1168 (the stay into the engine with no Train batch, round 9 waits, the fit after the readings),
   R-1169 and R-1171 (the grid's new row and the rows to join, in PLAN 12), R-1170 (Men v hold, review key g2-572c),
   R-1172 (a split's start at the parting, round 10's item 2) and R-1173 (falling back, round 10's item 6) are process.
+  R-1179 to R-1181 (the push on the Lord a play of its own, his tell for the play for 28:00, why a team comes off a
+  Lord) are cited under the Lord push, above; R-1182 (the runner's half, parked) under execution, above.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
