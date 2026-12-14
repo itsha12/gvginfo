@@ -26,7 +26,10 @@ The kinds (Fable Analysis 27's four answers, section 5):
   flag on the ground   our flag lying on the ground after our cap, ahead, nobody of ours going for it (answer 4): where it lies and who dropped it
   split                its first member's `left` to the split record's end (`Moments.attempts`); `players` everyone ever on it, `stretches` who was on
                        it when, from the groups (step L mend 5)
-  answer to a split    the first answerer's first "defending" second, or the split's arrival with nobody sent; stored in halves: nobody, a monk, a
+  answer to a split    the first answerer's first second defending this split (the record's answer from its told second, `facts3.split_answer`'s
+                       from its arrival; another split's defence is not read, round 10 item 2a), or the split's arrival with nobody sent; one that starts
+                       before the told second keeps it and says so (`stood_on_their_ground_before_told`); answerers never read defending this split
+                       are "not read" with that reason; stored in halves: nobody, a monk, a
                        damage dealer, more. Who is "the split" where both teams have players out is not settled (item 10): the other team's overlapping
                        splits are named with item 10's three tells, and nothing is called
   flag in a fight      R-1085: a carrier whose flag is "carried" in a group that holds enemy players, to the cap, the hand-off, the drop, or his leaving.
@@ -620,31 +623,48 @@ def record(M, rid, S, job_stretch=None):
         tm = x["tm"]
         mem = [(y, next((a for a in st.players[tm] if m.roles[a] == y["role"]), None)) for y in x["members"]]
         ids = [a for _, a in mem if a is not None]
-        st0 = min([y["left"] for y, _ in mem if y.get("left") is not None] or [x["t0"]])
+        st0 = x["start"]                                    # round 10, item 2b: the split's start (R-1174), the start of the players on it at its told second; a later joiner never moves it
         t1 = min(x["t1"], over)
         halves = {"damage": float(sum(1 for a in ids if a not in backline)), "monks": float(sum(1 for a in ids if a in backline))}
         inz = {a: y.get("spans") for y, a in mem if a is not None}      # his own spells where the record keeps them (step 6a): the first read from the leaving
         theirs = any(M.zone(a, t) in THEIRS for a in ids for t in range(int(st0), int(t1) + 1, 2) if M.AL[a][min(t, M.T)] and (not inz[a] or t < inz[a][0][0] or any(s_ <= t <= e_ for s_, e_ in inz[a])))
         sp.append({"tm": tm, "t0": st0, "t1": t1, "ids": ids, "x": x, "halves": halves, "theirs": theirs, "not_read": [y["role"] for y, a in mem if a is None]})
+    # round 10, item 2a (step 0's trace, r10-item2-rule.md): an answer is read from the defence of its own split only. `situation`'s "defending" pools
+    # every split of the other team, so 55 of the 72 answers that started before their told second started on the defence of an earlier split that had
+    # ended before this one was told (Men v hold: Men's Ranger from 18:51 on hold's split of 17:38 to 19:14, for hold's split told 20:20). His own
+    # defence of this split is this record's answer from its told second and `facts3.split_answer`'s answerers from its arrival for this split
+    import facts3
+    FA = {(r["tm"], r["split"]["t_in"], r["split"]["t_end"], tuple(r["split"]["members"])): (r["arrived"], {a for a in st.players[r["tm"]] if m.roles[a] in r["answerers"]})
+          for r in facts3.split_answer(M)}
     for s in sp:
         tm, x = s["tm"], s["x"]
-        both = [o for o in sp if o["tm"] != tm and o["t0"] <= s["t1"] and o["t1"] >= s["t0"]]
+        both =[o for o in sp if o["tm"] != tm and o["t0"] <= s["t1"] and o["t1"] >= s["t0"]]
         tells = [{"other_split_t0": round(o["t0"], 1), "other_players": o["ids"], "left_first": "this" if s["t0"] < o["t0"] else "other" if o["t0"] < s["t0"] else "same second",
                   "headed_for_their_base": {"this": s["theirs"], "other": o["theirs"]},
                   "already_out_as_an_answer": {"this": any((away(s["t0"]) or {}).get(a, {}).get("why") == "defending" for a in s["ids"]),
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
         add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
             groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
-            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`")
+            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"])
         foe = 3 - tm
         dfn = list(x["answer"].get("ids") or [])
-        first = next((t for t in range(int(s["t0"]), int(s["t1"]) + 1) if any((away(t) or {}).get(a, {}).get("why") == "defending" for a in dfn)), None)
+        arr, fa_ids = FA.get((foe, x["t_in"], x["t1"], tuple(m.roles[a] for a in x["ids"])), (None, set()))
+        def own(a, t):                                      # his defence of this split at t: the record's answer from the told second, facts3's from its arrival
+            return (x["t_in"] <= t <= x["t1"]) or (a in fa_ids and arr is not None and arr <= t <= x["t1"])
+        defending = lambda t, a: (away(t) or {}).get(a, {}).get("why") == "defending"
+        first = next((t for t in range(int(s["t0"]), int(s["t1"]) + 1) if any(defending(t, a) and own(a, t) for a in dfn)), None)
         nm = sum(1 for a in dfn if a in backline); nd = len(dfn) - nm
         cls = "nobody sent" if not dfn else "a monk sent" if (nm, nd) == (1, 0) else "a damage dealer sent" if (nm, nd) == (0, 1) else "more"
         a0 = first if first is not None else (x["t_in"] if not dfn else None)
-        kw = dict(sent=cls, halves_sent={"damage": float(nd), "monks": float(nm)}, split_t0=round(s["t0"], 1), split_players=s["ids"], groups=OLD_GROUPS)
+        kw = dict(sent=cls, halves_sent={"damage": float(nd), "monks": float(nm)}, split_t0=round(s["t0"], 1), split_players=s["ids"], groups=OLD_GROUPS,
+                  split_arrival=x["arrival"])                # round 10, item 1: when the split truly arrived on their ground and how big, beside its told second (`arrived`)
+        if a0 is not None and a0 < x["t_in"]:               # the split stood on their ground before it was told (facts3's arrival up to 10 s before): no clamp
+            kw["stood_on_their_ground_before_told"] = {"s": round(x["t_in"] - a0, 1), "arrived": round(arr, 1) if arr is not None else None,
+                                                       "note": "the split stood on their ground before it was told"}
         if a0 is None:
-            kw["not_read"] = "answerers named, but no 'defending' second of theirs in the state: no start"
+            other = any(defending(t, a) for t in range(int(s["t0"]), int(s["t1"]) + 1) for a in dfn)
+            kw["not_read"] = ("answerers named, none read defending this split" if other else
+                              "answerers named, but no 'defending' second of theirs in the state: no start")
             add("answer to a split", foe, s["t0"], s["t1"], dfn, window=False, **kw)
         else: add("answer to a split", foe, a0, s["t1"], dfn, **kw)
 
@@ -705,7 +725,7 @@ def record(M, rid, S, job_stretch=None):
     TBA = {(p["split"]["tm"], p["split"]["left"]): p["tested_call"] for p in I_["plays"]       # the tested reading's answer on each split (tested.split_answers), by the split attempt it reads
            if p["play"] == "split" and p["side"] == "defender" and isinstance(p.get("split"), dict) and isinstance(p.get("tested_call"), dict)
            and p["tested_call"].get("reading") == "the answer to a split"}
-    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["t0"]) for s in sp}   # the record's split, to the attempt it was read from
+    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["start"]) for s in sp}   # the record's split, to the attempt it was read from (by `split.left`, the start, R-1174)
     TR = tested.flag_runs(M)                                 # H29's spot, the reading TA's two cells were cut on: a run of theirs whose carrier has left his base
     for d in D:
         if d["kind"] == "after our cap":
