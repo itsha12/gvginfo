@@ -132,7 +132,7 @@ HELD = {          # R-1183 (round 10, item 12): five held results, sizes as file
          "count": "3,480 splits (406 held against ahead, 541 against level)",
          "quote": "a split sent while behind on flags lost about a third of a player more than one sent while ahead (3,480 splits)",
          "filed": "T10: a split sent behind loses +0.32 players against one sent ahead (406 held), +0.22 against level (541); 3,480 splits."}]}
-USUAL_NOTE = "what teams usually got, as filed:stored beside the decision, read by no play and shown in no line (R-496, R-1046); a reading, not advice"
+USUAL_NOTE = "what teams usually got, as filed: stored beside the decision, read by no play and shown in no line (R-496, R-1046); a reading, not advice"
 NOTE = ("each decision carries its whole window (overlaps named, nothing shared out); `numbers` reads who is away from the stored state (final); "
         "`fights` reads item 11's fight terms on the old groups; the usual kills on those terms need item 11's table and are not stored here")
 
