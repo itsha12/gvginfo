@@ -930,6 +930,16 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   come to the same fight by whichever door (R-560); players left at the enemy's door when the larger part forms
   elsewhere are a split (R-561): both are what was already built, and the first two readings "tried and taken out"
   above stay out.
+- Round 10, item 2b (R-1174, R-496; Fable Analysis 69's ruling): a split record carries three seconds. `t0` is round 9's
+  leaving of its first member (main's walk, at most 89 s back), and each member's `left` is his leaving read the same
+  way: every reader that asks "was the split out yet", "who was home before it" or "did it set out in the opening" reads
+  these, as on main. `start` is the split's start (the earliest leaving of the players on it at its told second, by the
+  walk back with no limit: a) an earlier record or a defence apart, b) with his main team held JOIN_S, c) his res,
+  d) at home unless the team is in two parts), each member's own under `start` and why the walk stopped under
+  `left_by`. Only the play's `split.left` (and from it the split ticks, the case sentence "Leaves at" and decisions'
+  tested-answer key) and decisions' split record read `start`; no play's time moves on it. `set_out` is the told rule's
+  straight-across leaving (R-510, builder B3's line), equal to main's on all 469 splits. The readers are switched to
+  `start` one by one after item 4 (the main team by the 7 Monk's part), when the start is ready.
 
 ### 15. How flags are told on the page
 - How flags are told on the page (R-520, R-521): the opening is one row, `jobs.opening` (who went where from the
