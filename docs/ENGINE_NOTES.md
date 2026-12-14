@@ -328,6 +328,17 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   it: a change to plays_store.py is tested by `store_test.py` (byte-identical reports), not by a Development check. The
   edit to cases.py moved `moments._engine_key` once (cases.py is in it), so a run stopped half way across the merge reads
   its matches again.
+- A lane's own pass over many games (the Lane pass, `.github/workflows/lane-pass.yml`, 14 December 2026; his word: no run
+  over many games on his PC). For engine output the Development check and the trial's files do not hold (a player's place
+  each second, the main team, `jobs.pinned` at a wipe or a base res, over every counted game), the lane writes a short
+  script under `tools/lane_scripts/<lane>/` (never `tools/replay_analysis/`, the cache key; contract in its README:
+  `<script> <ids file> <out dir>`, one dict by game id, a failed game kept as `{"error": ...}`), pushes it on a branch and
+  runs `gh workflow run lane-pass.yml --ref <branch> -f script=<path> -f games=counted` (or `read`, `dev`, `list` with
+  `-f ids=`; `-f inputs=<paths in the branch>` or `-f inputs_run=<run id> -f inputs_artifact=<name>` for its input files;
+  `-f engine=<ref>`, default main; `-f limit=` for a test). The games are chosen by the engine's `common` (counted.json at
+  that ref), split over up to 20 machines, one worker a core; `gh run download <run id> -n lane-pass` gives `merged/` (each
+  `.json` or `.pkl` joined across workers), `parts/`, `logs/` and `summary.md`. The run fails if a worker stops or a game of
+  the set is missing (R-460). It reads only; the script is read from the branch, the engine from `engine`.
 - Running it locally (moved here from the handoff, R-920). `git fetch --depth 1 --no-filter origin
   +replays:refs/remotes/origin/replays`; `pip install -r .github/workflows/train-requirements.txt` (Python 3.14, the
   GitHub runs' setup; the PC's own Python is Denning's call, and its cache keys differ by `common.runtime()`). On 2 cores the development set and
