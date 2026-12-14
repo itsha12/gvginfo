@@ -475,6 +475,34 @@ def record(M, rid, S, job_stretch=None):
         else:
             why = "the match ended with it"
         return {"why": why, "at": at, "in_hand": held, "last_carry_end": round(e, 1)}
+
+    def home_reading(L):
+        """Round 10 item 8a, step 1 (batch read 16, section 1; a field, nothing removed): the engine's own reading of each serious carry of this life on
+        the seconds `_part_carries` and `_held_carries` read (every SPLIT_STEP s its carrier is alive and seen): a part-run (R-535, `M.part_run_at`), a
+        flag held at home (R-576, `M.held_at`), or neither. `not_run` names the reason when every serious carry is so read on all its seconds (R-505's
+        flag brought up stays `brought_up`); `part_carries` lists, for a life where only its first serious carries are so read, who and their seconds."""
+        T, S = M.T, SPLIT_STEP
+        ser = sorted((c for c in L["carries"] if c[0] in L["serious"]), key=lambda c: c[1])
+        read = []
+        for c in ser:
+            b = c[0]
+            e0 = c[2] if c[2] is not None else T
+            us = [u for u in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S) if M.AL[b][u] and M.P[b][u]]
+            pr = sum(1 for u in us if M.part_run_at(b, u)); hd = sum(1 for u in us if M.held_at(b, u))
+            either = sum(1 for u in us if M.part_run_at(b, u) or M.held_at(b, u))
+            why = None
+            if us and pr == len(us): why = "part-run (R-535)"
+            elif us and hd == len(us): why = "held at home (R-576)"
+            elif us and either == len(us): why = "part-run and held at home (R-535, R-576)"
+            read.append({"carrier": b, "from": round(c[1], 1), "to": round(e0, 1), "why": why, "part_run": pr, "held": hd, "of": len(us)})
+        if read and all(x["why"] for x in read):
+            whys = list(dict.fromkeys(x["why"] for x in read))
+            return (whys[0] if len(whys) == 1 else "part-run and held at home (R-535, R-576)"), None
+        lead = []
+        for x in read:
+            if not x["why"]: break
+            lead.append(x)
+        return None, (lead or None)
     for tm in teams:
         Ls = [L for L in lives if L["team"] == tm]
         prev_cap = None
@@ -511,7 +539,7 @@ def record(M, rid, S, job_stretch=None):
             held_list = [{"carrier": a, "s": s, "kind": "weapon character" if weapon_character(m, a) else monk_kind(m, a) or "other"} for a, s in held.items()]
             runs.append({"tm": tm, "start": start, "end": end, "players": players, "runner": runner, "life": L, "brought_up": bool(fl and fl.get("brought_up")),
                          "set_off_read": off is not None, "no_set_off": no_set_off(L, runner, so) if off is None else None,
-                         "no_end": no_end(L) if L["how"] is None else None, "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
+                         "no_end": no_end(L) if L["how"] is None else None, "home": home_reading(L), "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
                          "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list})
             prev_cap = (L["end"], L.get("capper")) if L["how"] == "captured" else prev_cap
     for r in runs:
@@ -523,7 +551,7 @@ def record(M, rid, S, job_stretch=None):
         add("flag run", r["tm"], r["start"], r["end"], r["players"], runner=r["runner"],
             runner_kind="weapon character" if weapon_character(m, r["runner"]) else monk_kind(m, r["runner"]) or "other",
             set_off_read=r["set_off_read"], no_set_off=r["no_set_off"], pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1),
-            how=L["how"], no_end=r["no_end"], life_end=round(L["end"], 1) if L["end"] is not None else None,
+            how=L["how"], no_end=r["no_end"], not_run=r["home"][0], part_carries=r["home"][1], life_end=round(L["end"], 1) if L["end"] is not None else None,
             our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"],
             wait_from_our_cap_s=round(r["start"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             pickup_from_our_cap_s=round(r["pickup"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
