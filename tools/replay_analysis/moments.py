@@ -1016,19 +1016,8 @@ class Moments:
         the others have gone round the back, that part is the main team (see lane). Monks only break a tie. A split
         stays a split while its main team is dead (R-392): the main team is then its survivors, or nobody, until its
         dead are back or the groups rejoin.
-        With `common.PARTS_NAME` (round 10, item 4, step 4b): the label of the parts (`_part_main`) in place of all of the above, and the dead counted
-        on it (`main_lost`: players who died in the named part and are still dead, R-392); the moves stored are the label's changes."""
-        import common
-        if common.PARTS_NAME and self._mt.get(tm) is None:
-            PM, out, lost, fallen, prev, moves = self._part_main(tm), {}, {}, set(), frozenset(), []
-            W = self._pm_why[tm]
-            for u in range(0, self.T + 1, SPLIT_STEP):
-                fallen = {a for a in fallen | set(prev) if not self.AL[a][u]}
-                lost[u], out[u] = len(fallen), PM[u]
-                if PM[u] and PM[u] != prev and not PM[u] <= prev: moves.append((u, W.get(u), "the label of the parts"))
-                prev = PM[u]
-            self.__dict__.setdefault("_mt_moves", {})[tm] = moves
-            self._mt[tm] = out; self._lost[tm] = lost
+        The parts' label (`_part_main`, step 4a) is stored and read by no play: on or off `common.PARTS_NAME` this name answers as before
+        (round 10, item 4, step 4b part 2; R-1134, R-1189: the name is a label and cuts no play)."""
         if self._mt.get(tm) is None:
             st, hall = self.st, self.hall
             to_stand = hall.to(hall.stand) if hall is not None else {}
@@ -1945,9 +1934,14 @@ class Moments:
                 # a record holds) stays on it until the two groups merge (`_merged`). It keeps a split; it makes none. With no named player there the test is as it was
                 run = self.__dict__.setdefault("_spell", {})
                 keep = [a for a in deep if a not in push and run.get((tm, a), (0, -99, False))[2]] if HELD and push and not self._merged(tm, t) else []
-                if common.PARTS_NAME and main:                # step 4b (batch read 12, section 2; item 4's rule 1; R-1093, R-1188, R-1159): a part of two or more that is not the named part is a split, though the whole team is on the enemy's ground; a player alone as before (item 4's rule 4)
+                if common.PARTS_NAME and main:                # step 4b part 2 (batch read 13, section 3; item 4's rules 1 and 4; R-1093, R-1094, R-1159, R-1188): the parts cut here only, the name as before.
+                    # The named part is the part holding most of the named main team's living players (the larger part on a tie); with fewer than two players it
+                    # changes nothing (rule 4). (a) a player there not named, whose part has two or more and is not the named part, is a split; (b) a held split
+                    # player whose part is now the named part has walked over to his main team: by the parts' measure he has merged (R-1094) and is not held
                     pt = {a: p for p in self._parts(tm)[t - t % SPLIT_STEP] for a in p}
-                    keep = keep + [a for a in deep if a not in push and a not in keep and a in pt and len(pt[a]) >= 2 and pt[a] != main]
+                    mp = max(set(pt.values()), key=lambda p: (len(p & set(main)), len(p), sorted(p))) if pt else None
+                    if mp is not None and len(mp) >= 2:
+                        keep = [a for a in keep if pt.get(a) != mp] + [a for a in deep if a not in main and a not in keep and a in pt and len(pt[a]) >= 2 and pt[a] != mp]
                 push = [a for a in deep if a not in keep]
             split = [a for a in deep if a not in push]
             if push and split:
