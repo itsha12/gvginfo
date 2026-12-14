@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, Development check fix)
+- `dev-check.yml` "Score and compare": a failing gate (`review.py score` exits 1) no longer stops the step under `bash -e` before the comparison's score, `compare.py` and `summary.md` (run 49216157576 had none); the rc files still carry it, so the gate still fails.
+
 ## 2026-12-14 (Opus, D-1 filed: R-1189)
 - RULINGS R-1189 (his D-1 answer, option c, his words): Dz v Team 3:24 to 3:46 and RACK v chic 25:20 to 26:54 are both splits joined by the 7 Monk, the main team the players at home; R-1140 marked amended in part (his card 9 correction replaced); restates R-1134 and R-1093: the name is a label, item 4's work goes to the parts. DEFINITIONS main-team line carries it.
 - Review key p7-9: name check turned (RACK's 7 Monk, Hammer A, Ranger the split; Prot, 8 Monk, Mes/A at home the main team), the old under `retired_checks`. HANDOFF: D-1 answered, 4a re-scoped to the parts, 4b to take out any play the name cuts; next ruling R-1190.

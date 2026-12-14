@@ -161,10 +161,10 @@ jobs:
           rm -f $R/read-*/plays.json.gz
           for s in head base; do
             [ -s /tmp/reads/$s.json ] || continue
-            python3 tools/golden/review.py score /tmp/reads/$s.json --key /tmp/review_key.json > $R/review-$s.txt 2>&1; echo $? > $R/review-$s.rc
+            python3 tools/golden/review.py score /tmp/reads/$s.json --key /tmp/review_key.json > $R/review-$s.txt 2>&1 && rc=0 || rc=$?; echo $rc > $R/review-$s.rc   # a failing gate exits 1: keep going (bash -e), the rc file carries it
           done
           if [ -s /tmp/reads/head.json ] && [ -s /tmp/reads/base.json ]; then
-            python3 tools/golden/compare.py /tmp/reads/base.json /tmp/reads/head.json --show 20 ${SKIP:+--skip "$SKIP"} > $R/compare.txt 2>&1; echo $? > $R/compare.rc
+            python3 tools/golden/compare.py /tmp/reads/base.json /tmp/reads/head.json --show 20 ${SKIP:+--skip "$SKIP"} > $R/compare.txt 2>&1 && rc=0 || rc=$?; echo $rc > $R/compare.rc
           fi
           python3 - "$R" "$COMPARE" "$SKIP" <<'PY'
           import os, re, sys
