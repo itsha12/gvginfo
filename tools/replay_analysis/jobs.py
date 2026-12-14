@@ -1553,7 +1553,12 @@ def split_plays(M, K):
                                                                        "turn_s": c["ts"], "turn_d": c["td"], "turns": {role[z]: t_ for z, t_ in c["pt"].items()}, "first": c["first"], "judged": [c["k_judge"], c["n_judge"]]} for c in ch]
                 # the fight row's numbers along the way, by the same count as its change rows: each part's membership as it stood (a player who rose
                 # where he fell after it is not counted in it: Men v NwAy 13:28, f1-c19f-30, "1 v 1 from 12:44"), the last as the last change left it
-                along_m[p0] = along_txt([(c["mk0"], c["mn0"], parts[c["q"] - 1][1]) for c in ch] + [(ch[-1]["k1"], ch[-1]["n1"], parts[-1][1])] if ch else [])
+                # ... and they stop when all its players have left: a change after which nobody of the split is on it ends its numbers (item 3's rule, a split
+                # ends when its players leave; builder B9, co-ordinator's call on batch read 14 s4: push v True 15:56, True's four walk home at 18:38 and the
+                # part after is another fight, True's Monk 4 alone at push's front door, so "4 v 1 from 17:58" is the last, not "0 v 0 from 18:38")
+                stop = next((i for i, c in enumerate(ch) if not c["k1"]), None)
+                along_m[p0] = along_txt([(c["mk0"], c["mn0"], parts[c["q"] - 1][1]) for c in ch[:stop + 1]] if stop is not None else
+                                        [(c["mk0"], c["mn0"], parts[c["q"] - 1][1]) for c in ch] + [(ch[-1]["k1"], ch[-1]["n1"], parts[-1][1])] if ch else [])
                 for c in ch:
                     q, a1, b1 = c["q"], c["a1"], c["b1"]
                     k0, n0, k1, n1 = c["k0"], c["n0"], c["k1"], c["n1"]
