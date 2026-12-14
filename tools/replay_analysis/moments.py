@@ -47,7 +47,7 @@ Usage:  python3 moments.py <report id> [family]      the match's moments in orde
         python3 jobs.py summary <out.json>            the plays and how often each job was met (jobs.py)
 In code: Moments(st, sb).records() -> list of dicts."""
 import collections, itertools, json, math, statistics, sys
-from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles, CAST_R, TURN_CLOSE
+from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles, CAST_R
 from common import (FLAG_LEFT_S, STAND_R, FOUGHT, DOUBLE_NEXT_S, FLAG_MOMENT_GREATER, FLAG_MOMENT_STAND, HANDOFF_GAP_S, FIGHT_HOLD, FIGHT_HOLD_S, FIGHT_ACT, FIGHT_CLOSE, READ_FROM, READ_TO, CONSEQ_S, ON_TIME_S, LATE_S, PIT_S, AREA_SHARE, PURPOSE_S, LEAVE_MIN_S, HOME_WAIT_S, SPAWN_R, GROUP_LEAVE_S, MEET_R,
                     NUMBERS_MIN_S, MERGE_S, BOOST_WARN_S, FLAGGER_R, SPLIT_FAR, BOOST_EVERY, SERIOUS_CARRY_S, FIGHT_LINK, GROUND_MOVE, GROUND_S, GROUND_BACK, GROUND_JUMP, GROUND_SPLIT_MOVE, SIDE_FIGHT_MAX, SIDE_FIGHT_S, UNDEFENDED_S,
                     RETURN_R, RETURN_CAP_S, FOOT_ENGAGED_S, SPLIT_STEP, SPLIT_MIN_S, SPLIT_GAP_S, FORCED_OUT_S, AHEAD_LOOK_S, CAUGHT_S, NPC_NEAR,
@@ -128,7 +128,6 @@ class Moments:
         foot_hit = collections.defaultdict(list)             # footman -> [(second, the player who hit him)]: which group he stood in is read from where they stood
         self.hits = collections.defaultdict(list)            # second -> [(actor, target)] damage between players
         self.npc_hits = collections.defaultdict(list)        # player -> seconds he damaged an enemy NPC
-        self.npc_r443 = collections.defaultdict(list)        # player -> seconds he damaged an enemy pit NPC, archer or footman (R-443's NPCs; round 10, item 4's left-behind test)
         self.acts = collections.defaultdict(list)            # second -> [(actor, target)] damage dealt or a skill landed, between players of the two teams
         self.aid = collections.defaultdict(list)             # second -> [(actor, target)] a heal or a skill landed on a team mate
         self.casts = collections.defaultdict(list)           # second -> [player] a cast or an attack started
@@ -156,7 +155,6 @@ class Moments:
                 if m.A[x].get("npc") in ("knight", "bodyguard", "guild_lord") and y in self.P and m.A[x].get("team") not in (None, m.team(y)):
                     self.pit_act[m.A[x].get("team")][int(r[0] / 10)].add(y); self.pit_kind[m.A[x].get("team")][int(r[0] / 10)].add(m.A[x].get("npc"))
             if r[2] in self.P and r[3] not in self.P and m.A[r[3]].get("npc") and m.A[r[3]].get("team") not in (None, m.team(r[2])): self.npc_hits[r[2]].append(r[0] / 10)
-            if r[2] in self.P and r[3] not in self.P and m.A[r[3]].get("npc") in ("knight", "bodyguard", "archer", "footman") and m.A[r[3]].get("team") not in (None, m.team(r[2])): self.npc_r443[r[2]].append(int(r[0] / 10))
         self.foot_gone = collections.defaultdict(lambda: collections.defaultdict(list))      # team -> "front" or "back" -> times a footman of that group died (the replays carry no footman positions)
         if self.hall is not None:
             for r in m.o["ev"]:
@@ -1642,19 +1640,117 @@ class Moments:
         for k in list(open_): close(k)
         return sorted(rows, key=lambda r: (r["t0"], r["tm"], r["gid"]))
 
+    def _door_lane(self):
+        """The door each player is at or last came by, for the parts (`_parts`; R-1124): "front" (the stand, the greater stand area, a front door or front
+        footies), "back" (a back door or back footies), None from his base, or from a death, until he passes one. As `lane`, but a second door is his only
+        once he has stood at it for JOIN_S, dated from the second he came to it (R-1124 (1) with R-350 and R-1094: two doors are two once held 12 s; a
+        player who steps to the other door for a few seconds and comes back has not changed door), seconds between that door's places not counted against
+        him while they are shorter than JOIN_S and he stands at no place of the door he had (R-579); seconds in the pit or base he went on into count as
+        at it (he came in by that door). {player: {reading: door}}."""
+        if getattr(self, "_dl", None) is not None: return self._dl
+        FRONT, BACK = ("stand", "greater stand", "front door", "front footies"), ("back door", "back footies")
+        out, us = {}, range(0, self.T + 1, SPLIT_STEP)
+        for x in self.m.PL:
+            raw, inside = {}, {}
+            for u in us:
+                k = self.place_at(x, u)[0] if self.AL[x][u] and self.hall is not None and self.P[x][u] else None
+                raw[u] = "front" if k in FRONT else "back" if k in BACK else None
+                inside[u] = k in ("pit", "base")              # gone on in from the door he came to: he came by it
+            cur, row = None, {}
+            for u in us:
+                if not self.AL[x][u]: cur = None
+                elif raw[u] is not None and raw[u] != cur:
+                    if cur is None: cur = raw[u]
+                    else:
+                        last = u
+                        for v in range(u + SPLIT_STEP, self.T + 1, SPLIT_STEP):
+                            if not self.AL[x][v] or raw[v] == cur or v - last >= JOIN_S or last - u >= JOIN_S: break
+                            if raw[v] == raw[u] or inside[v]: last = v
+                        if last - u >= JOIN_S: cur = raw[u]
+                row[u] = cur
+            out[x] = row
+        self._dl = out
+        return out
+
+    def _parts(self, tm):
+        """The parts of a team at each reading (round 10, item 4, step 4a; R-1093, R-1094, R-1124): the engine's own groups of its living players
+        (`_team_groups`: joined by a monk's casting range, held JOIN_S), wherever the team stands, with R-1124 (2): two groups most of whose players stand
+        on the enemy's ground, at one door or come in by one lane (`_door_lane`), are one part though they are out of casting range of each other (Dz v
+        Team 6:44, Men v hold 9:18 and 13:18: strung out at one door, or on the way in by one lane). Two doors are two parts (R-1124 (1), R-1093), and so
+        are a group on the enemy's ground and one that is not. The joining and the parting of two such groups each count once held JOIN_S, dated from the second
+        they began; less is no join and no break (R-350, R-579, R-1094: as the groups themselves are followed). {reading: [frozenset of players], the largest first}."""
+        K = self.__dict__.setdefault("_pt", {})
+        if tm in K: return K[tm]
+        TG, DL, pl, us = self._team_groups()[tm], self._door_lane(), self.st.players[tm], range(0, self.T + 1, SPLIT_STEP)
+        raw = {}
+        for u in us:
+            g = collections.defaultdict(set)
+            for a, k in TG[u].items():
+                if self.AL[a][u]: g[k].add(a)
+            at = {}
+            for k, p in g.items():
+                c = collections.Counter(DL[a][u] for a in p if DL[a][u] is not None).most_common(2)
+                door = c[0][0] if c and (len(c) == 1 or c[0][1] > c[1][1]) else None
+                at[k] = door if 2 * sum(1 for a in p if self._deep(a, u)) > len(p) else None
+            key = {k: k for k in g}
+            for k in g:
+                for k2 in g:
+                    if k < k2 and at[k] is not None and at[k] == at[k2]:
+                        old_, new_ = key[k2], key[k]
+                        for k3 in key:
+                            if key[k3] == old_: key[k3] = new_
+            raw[u] = {a: key[k] for k, p in g.items() for a in p}
+        grp = {u: {a: k for a, k in TG[u].items() if self.AL[a][u]} for u in us}
+        one = {}                                              # pair of players -> the readings the two are in one part
+        for i, a in enumerate(pl):
+            for b in pl[i + 1:]:
+                # "g" in one group of the engine's, "l" joined by the door or lane alone, None apart or one of them dead
+                S = {u: None if a not in raw[u] or b not in raw[u] else "g" if grp[u][a] == grp[u][b] else "l" if raw[u][a] == raw[u][b] else None for u in us}
+                last = None
+                for u in us:                                  # apart for less than JOIN_S between two readings joined, one of them by the lane, is no break (R-579)
+                    if a not in raw[u] or b not in raw[u]: last = None; continue
+                    if S[u] is None: continue
+                    if last is not None and SPLIT_STEP < u - last <= JOIN_S and "l" in (S[u], S[last]):
+                        for v in range(last + SPLIT_STEP, u, SPLIT_STEP): S[v] = "l"
+                    last = u
+                s, run = set(), []
+                for u in list(us) + [None]:                   # joined by the lane alone for less than JOIN_S is no join (R-350, R-1094), unless a death ends it
+                    if u is not None and S[u] is not None: run.append(u); continue
+                    if run and ("g" in {S[v] for v in run} or run[-1] - run[0] >= JOIN_S or (u is not None and (a not in raw[u] or b not in raw[u]))): s.update(run)
+                    run = []
+                one[(a, b)] = s
+        out = {}
+        for u in us:
+            live = sorted(raw[u])
+            of = {a: a for a in live}
+            for i, a in enumerate(live):
+                for b in live[i + 1:]:
+                    if u in one[(a, b)] and of[a] != of[b]:
+                        old_, new_ = of[b], of[a]
+                        for c in of:
+                            if of[c] == old_: of[c] = new_
+            ps = collections.defaultdict(set)
+            for a, k in of.items(): ps[k].add(a)
+            out[u] = sorted((frozenset(p) for p in ps.values()), key=lambda p: (-len(p), min(p)))
+        K[tm] = out
+        return out
+
     def _part_main(self, tm):
-        """The main team as the split and push reading (`_over`) reads it (round 10, item 4; R-1093, R-1094, R-1131, R-1133, R-1136, R-1139, R-1140, R-392):
-        one of the engine's own groups (`_team_groups`, joined by a monk's casting range, held JOIN_S), wherever the team stands, never `main_team`'s FIGHT_LINK
-        chain, which made a whole team on the enemy's ground in two parts one main team, so one push (79 of the 116 such stretches of P2). His order, at each
-        reading: together (a group of all but two of the team, the dead counted as apart); the 7 Monk's part, the Prot's where there is no 7 Monk or he is
-        dead, a part of two or more (R-1131), at home or away, round the back or not (R-1140); with two backline monks (`common.backline_monk`, R-698) in
-        two parts the monks do not decide (R-1136); R-1139's exception: the 7 Monk and at most one other of those who stood at home with him the last time he
-        did have left, the Prot is at home and more than half of the living team is at home: the players at home are the main team; then the flags (as
-        `name_label`), size last (R-1133). R-392: a main team all dead is nobody until one of it is back. {reading: frozenset of players}."""
+        """Which part of a team is its main team, at each reading (round 10, item 4, step 4a): always one of its parts (`_parts`), or nobody (R-392). Stored and
+        printed (`part_names`); read by no play until he says it is ready (R-496). His order, judged afresh at each reading, no hold on the name:
+          together   a part of all but two of the team, the dead counted as apart, or the only part;
+          R-392      a main team all dead is nobody until one of it is back or the team is together;
+          the monks  on a team with three backline monks (`common.backline_monk`, R-698: the 7 Monk, the 8 Monk, the Prot) the part with two of them is the
+                     main team; all three apart (a dead monk is apart), the 7 Monk's part, the Prot's where the 7 Monk is dead, a part of two or more
+                     (R-1131 and R-1139 read as one line, Fable Analysis 71, batch read 9, section 1: Men v RACK 12:32, Dz v Team 3:28, RACK v chic 26:48;
+                     at home or away, round the back or not, R-1140). On a team with two backline monks their part is the main team only when both are in
+                     it; in different parts, or one dead, the monks do not decide (R-1136);
+          the flags  the part holding most of the players who carried the team's flags lately (as `name_label`), size last (R-1133).
+        {reading: frozenset of players}; the line that gave each answer in `_pm_why`."""
         K = self.__dict__.setdefault("_pm", {})
         if tm in K: return K[tm]
         import common
-        st, m, TG, F = self.st, self.m, self._team_groups()[tm], self._followed()
+        st, m, PT = self.st, self.m, self._parts(tm)
         bl = [a for a in st.players[tm] if common.backline_monk(m, a)]
         m7 = next((a for a in bl if m.roles[a] == "7 Monk"), None)
         m6 = next((a for a in bl if m.roles[a] == "Prot"), None)
@@ -1662,73 +1758,59 @@ class Moments:
         def flags(g, u):
             i = sum(1 for s_, _ in lives if s_ <= u)
             return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
-        N, out, why, prev, home7, own, pend = len(st.players[tm]), {}, {}, frozenset(), frozenset(), st.side.get(tm), None
+        N, out, why, prev = len(st.players[tm]), {}, {}, frozenset()
         for u in range(0, self.T + 1, SPLIT_STEP):
-            g = collections.defaultdict(set)
-            for a, k in TG[u].items():
-                if self.AL[a][u]: g[k].add(a)
-            # parts in one fight of the engine's (`_followed`) are one for the name: the rest of the team has come to the same fight (R-560), and a part making
-            # for the other part's fight is that push arriving (rule 3: Men v hold 14:04, Ritualist 1 and the Mesmer joining the Hammer, Ranger and Prot)
-            # (only parts on the enemy's ground: a defence between a part at home and a part away links them in one fight, and they are still two teams, R-1093)
-            deep_ = {k: 2 * sum(1 for a in p if self._deep(a, u)) > len(p) for k, p in g.items()}
-            fl = {}
-            for k, p in g.items():
-                c = collections.Counter(F[u].get(a) for a in p if F[u].get(a) is not None)
-                fl[k] = c.most_common(1)[0][0] if c and deep_[k] else None
-            # ... and a part making for another part is one with it (rule 3; the turn's reading of the collapse, R-508, `jobs.py`: most of its players TURN_CLOSE
-            # nearer, over 4 s, to where the other part stood 4 s before): a push arriving in pieces (P2's ten, 8 and 9: ohno v One 24:28, Apes v cope 6:08)
-            key = {k: (("f", fl[k]) if fl[k] is not None else ("g", k)) for k in g}
-            if u >= 4 and len(g) > 1:
-                for k, p in g.items():
-                    if not deep_[k]: continue                 # both parts on the enemy's ground: walking home to a part at home is no push
-                    mv = [a for a in p if self.AL[a][u - 4] and self.P[a][u - 4] and self.P[a][u]]
-                    for k2, q in g.items():
-                        was = [self.P[b][u - 4] for b in q if self.AL[b][u - 4] and self.P[b][u - 4]]
-                        if k2 == k or not deep_[k2] or not was or not mv: continue
-                        if 2 * sum(1 for a in mv if min(d(self.P[a][u - 4], w) for w in was) - min(d(self.P[a][u], w) for w in was) >= TURN_CLOSE) > len(p):
-                            old_, new_ = key[k], key[k2]
-                            for k3 in key:
-                                if key[k3] == old_: key[k3] = new_
-            unit = {}
-            for k, p in g.items(): unit.setdefault(key[k], set()).update(p)
-            parts = sorted(unit.values(), key=lambda p: (-len(p), min(p)))
+            parts = PT[u]
             live = {a for p in parts for a in p}
-            # "home" in R-1139 is the team's own ground out to its doors and footmen (`HOME_GROUND`), not its base alone: RACK's five "at home with the Prot and
-            # 8 Monk" stand at RACK's pit and front door (Men v RACK 12:32 to 12:56), and at 3:24 at its front door (R-1139's shape: the 7 Monk and the Hammer to the Ranger)
-            homes = {a for a in live if self.P[a][u] and (self.at_home(a, u, tm) or (lambda k_, s_: s_ == own and k_ in HOME_GROUND)(*self.place_at(a, u)))}
-            if m7 is not None and m7 in homes: home7 = frozenset(homes)      # who stood at home with the 7 Monk, the last time he did
-            if not parts: out[u], why[u] = frozenset(), "nobody in a part"; continue
-            if prev and not (prev & live) and len(parts[0]) < max(N - 2, 2): out[u], why[u] = frozenset(), "R-392: its main team all dead"; continue
-            part_of = {a: i for i, p in enumerate(parts) for a in p}
+            if not parts: out[u], why[u] = frozenset(), "nobody alive"; continue
+            part_of = {a: p for p in parts for a in p}
             best = None
             if len(parts[0]) >= max(N - 2, 2) or len(parts) == 1: best, why[u] = parts[0], "together"
-            elif not (len(bl) == 2 and all(a in live for a in bl) and part_of[bl[0]] != part_of[bl[1]]):
-                gm = m7 if m7 is not None and m7 in live else m6 if m6 is not None and m6 in live else None
-                mp = parts[part_of[gm]] if gm is not None else None
-                if mp is not None and len(mp) >= 2:
-                    best, why[u] = mp, ("R-1131: the 7 Monk's part" if gm == m7 else "R-1131: the Prot's part")
-                    at_h = homes
-                    if gm == m7 and m7 not in at_h and m6 is not None and m6 in at_h and 2 * len(at_h) > len(live) and m7 in home7 and len(mp & home7) <= 2:
-                        best, why[u] = at_h, "R-1139: the 7 Monk and one other left, the Prot and most at home"
+            elif prev and not (prev & live): out[u], why[u] = frozenset(), "R-392: its main team all dead"; continue
+            elif len(bl) == 2:
+                if all(a in live for a in bl) and part_of[bl[0]] == part_of[bl[1]]: best, why[u] = part_of[bl[0]], "the monks: both backline monks in it (R-1136)"
+            else:
+                two = [p for p in parts if sum(1 for a in bl if a in p) >= 2] if len(bl) >= 3 else []
+                gm = m7 if m7 is not None and m7 in live else m6 if m6 is not None and m6 in live and (m7 is None or len(bl) >= 3) else None
+                if two: best, why[u] = two[0], "the monks: two of the three backline monks in it (R-1131, R-1139)"
+                elif gm is not None and len(part_of[gm]) >= 2:
+                    best, why[u] = part_of[gm], ("the monks: all apart, the 7 Monk's part (R-1131)" if gm == m7 else "the monks: the 7 Monk dead, the Prot's part (R-1131)")
             if best is None:
                 pool = [p for p in parts if len(p) >= 2] or parts
                 best = max(pool, key=lambda p: (flags(p, u), len(p), -min(p)))
-                why[u] = "the flags, size last (R-1133)"
-            # rule 6 (R-1094's hold, JOIN_S): the name goes to a part other than the one holding most of the main team as it was (a team parting, or the name moving
-            # between parts) only once that part has been chosen for JOIN_S; until then the part holding most of the main team's players stays it (RACK's Prot stepping onto the stand's edge at Men v RACK 13:04 does not hand the name to the 7 Monk's split)
-            best = frozenset(best)
-            alive_prev = frozenset(a for a in prev if a in live)
-            heir = max(parts, key=lambda p: (len(p & alive_prev), len(p))) if alive_prev else None
-            if alive_prev and len(best & alive_prev) < len(heir & alive_prev):      # the name goes to a part other than the one holding most of the main team as it was
-                if pend is None or not (pend[1] & best): pend = (u, best)
-                if u - pend[0] < JOIN_S:
-                    best, why[u] = frozenset(heir), why[u] + f" (held: the main team as before until {(pend[0] + JOIN_S) // 60}:{(pend[0] + JOIN_S) % 60:02d}, R-1094)"
-                else: pend = None
-            else: pend = None
-            out[u] = prev = best
+                why[u] = "the flags, size last (R-1133)" + ("; the monks do not decide (R-1136)" if len(bl) == 2 else "")
+            out[u] = prev = frozenset(best)
         K[tm] = out
         self.__dict__.setdefault("_pm_why", {})[tm] = why
         return out
+
+    def part_names(self):
+        """The stored fact of step 4a (`part_names`): for each team, stretches of the readings with the same parts, the same main team and the same line,
+        [{"team", "t0", "t1", "parts": [{"who", "at", "door", "main", "since"}], "test"}]. "who" is a part's players by role, "at" where most of them stand,
+        "door" the door most of them are at or came by (`_door_lane`), "main" whether it is the main team, "since" the second it parted from the main
+        team's part (the first reading, going back, from which most of its players have not been in one part with most of the main team's; None for the
+        main team's own part and where there is no main team). Read by nothing (R-496)."""
+        m, rows, DL = self.m, [], self._door_lane()
+        for tm in self.st.teams:
+            PT, PM = self._parts(tm), self._part_main(tm)
+            W, cur, since = self._pm_why[tm], None, {}
+            for u in sorted(PT):
+                main = PM[u]
+                nxt = {}
+                for a in (b for p in PT[u] for b in p):
+                    p = next(q for q in PT[u] if a in q)
+                    nxt[a] = None if not main or p == main else since.get(a) if since.get(a) is not None else u
+                since = nxt
+                ps = []
+                for p in PT[u]:
+                    at = collections.Counter(self.place_words(*self.place_at(a, u)) for a in p if self.P[a][u] and self.hall is not None).most_common(1)
+                    dr = collections.Counter(DL[a][u] for a in p if DL[a][u] is not None).most_common(1)
+                    ss = sorted(collections.Counter(since[a] for a in p if since[a] is not None).items(), key=lambda kv: (-kv[1], kv[0]))
+                    ps.append({"who": sorted(m.roles[a] for a in p), "at": at[0][0] if at else None, "door": dr[0][0] if dr else None, "main": p == main, "since": ss[0][0] if ss else None})
+                test = W.get(u, "")
+                if cur is not None and cur["t1"] == u - SPLIT_STEP and cur["test"] == test and cur["parts"] == ps: cur["t1"] = u; continue
+                cur = {"team": m.tag[tm], "t0": u, "t1": u, "parts": ps, "test": test}; rows.append(cur)
+        return rows
 
     def main_lost(self, tm, t):
         """How many of the main team's players are dead at second t, having died as main team (R-392)."""
@@ -1748,14 +1830,7 @@ class Moments:
                 for u in range(done.get(tm, -SPLIT_STEP) + SPLIT_STEP, t - t % SPLIT_STEP, SPLIT_STEP): self._over(tm, u)
             live = [a for a in self.st.players[tm] if self.AL[a][t]]
             deep = [a for a in live if self._deep(a, t)]
-            # Round 10, item 4: the main team is a group of the engine's own, by his order (`_part_main`), wherever the team stands; every other part of two or more
-            # on the enemy's ground is a split from the second it parted (the groups date it). A single player apart (a carrier behind his team, a straggler) is
-            # not made a split by this: he keeps `main_team`'s reading (rule 4)
-            chain = self.main_team(tm, t)
-            TGt = self._team_groups()[tm][t]
-            size = collections.Counter(TGt[a] for a in live if a in TGt)
-            single = {a for a in live if a not in TGt or size[TGt[a]] == 1}
-            main = self._part_main(tm)[t - t % SPLIT_STEP] | frozenset(a for a in single if a in chain)
+            main = self.main_team(tm, t)
             # a player on the enemy's ground who stands with main team players who are not there is with them, not there. The split's own back line does not
             # take him off it: a monk or a mesmer of the split standing just short of the enemy's ground, behind the players he came with (his marks, RJT v RACK
             # 3:10, 5:00, 8:00: "a 3 person split", "RACK has 4 on split (ranger, warrior, 2 monks)"), is on the split with them
@@ -1782,8 +1857,7 @@ class Moments:
                 # a record holds) stays on it until the two groups merge (`_merged`). It keeps a split; it makes none. With no named player there the test is as it was
                 run = self.__dict__.setdefault("_spell", {})
                 keep = [a for a in deep if a not in push and run.get((tm, a), (0, -99, False))[2]] if HELD and push and not self._merged(tm, t) else []
-                # item 4: a part of two or more that is not the main team is not made the main team's push here: it is a split (rule 2); singles as before (rule 4)
-                push = [a for a in deep if a not in keep and (a in push or a in single)]
+                push = [a for a in deep if a not in keep]
             split = [a for a in deep if a not in push]
             if push and split:
                 c0, v = self.centre(push, t), min(t + 6, self.T)
@@ -1889,15 +1963,9 @@ class Moments:
             earlier = [(k2, g2) for t2, f2, k2, g2 in todo if t2 == tm and g2["t_in"] < g["t_in"]]
             theirs = [(s2, e2, a2) for t2, f2, k2, g2 in todo if t2 == foe for s2, e2, a2 in g2["iv"]]      # the other team's splits and pushes: what a defence is against
             out.append(self._attempt(tm, foe, kind, g, earlier, theirs))
-        for x in out:                                         # left behind: the last one or two of a main team push that was routed or killed are not a split (Denning, 옷옷옷옷 v Men 5:10: "he just got left behind as the rest of his team wiped"); since item 4 the one or two may part from the push before it is driven out (their own group, rule 2), and still be on that ground after it (Book v hook 13:12)
-            if x["kind"] == "split" and x["max"] <= 2 and any(y["kind"] == "push" and y["tm"] == x["tm"] and y["end"] in ("routed", "killed") and (y["t1"] - 4 <= x["t_in"] <= y["t1"] + SPLIT_GAP_S or y["t_in"] < x["t_in"] <= y["t1"] < x["t1"])
+        for x in out:                                         # left behind: the last one or two of a main team push that was routed or killed are not a split (Denning, 옷옷옷옷 v Men 5:10: "he just got left behind as the rest of his team wiped")
+            if x["kind"] == "split" and x["max"] <= 2 and any(y["kind"] == "push" and y["tm"] == x["tm"] and y["end"] in ("routed", "killed") and y["t1"] - 4 <= x["t_in"] <= y["t1"] + SPLIT_GAP_S
                                                                and set(x["ids"]) <= set(y["ids"]) for y in out):
-                # ... unless they hit a pit NPC, an archer or a footman (R-443's NPCs) while no main team of theirs is on that ground: then they are a split
-                # (round 10, item 4, rule 5; R-1163: ohno v One 11:26 to 13:16, ohno's Ranger and Ritualist on One's archers for 116 s after the push was driven out)
-                pm = self._part_main(x["tm"])
-                if any(x["t_in"] <= u <= x["t1"] and not any(self.AL[b][u] and self._deep(b, u) for b in pm[u - u % SPLIT_STEP])
-                       for a in x["ids"] for u in self.npc_r443.get(a, ())):
-                    x["npc_left"] = True; continue
                 x["solo"] = "other"; x["left_behind"] = True
         self._att = sorted(out, key=lambda x: (x["t_in"], x["tm"]))
         return self._att
@@ -5046,6 +5114,7 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
         out["fights_now"] = M.fights_now()                    # the main-team rebuild, step 2 (R-1110): the fights of each second by his rule, a stored fact; no play reads it
         out["fight_monks"] = M.fight_monks()                  # round 8, step 1 (R-1127, R-698): the backline monks each side has in every part of a divided team, each second; a stored fact, no play reads it
         out["name_label"] = M.name_labels()                  # round 8, the label (R-1129 to R-1133): his order of the main team's name, stretches of one name and one test per team; a stored fact, nothing reads it (R-496)
+        out["part_names"] = M.part_names()                  # round 10, item 4, step 4a (R-1093, R-1124, R-1131, R-1136, R-1139): a team's parts and which is the main team, with the line that named it; a stored fact, no play reads it (R-496)
     if common.MAIN_BUILD:                                     # the main-team rebuild, step 4: every lasting move of the main team's name with the line that made it (the hold of the name); a stored fact, no play reads it
         for tm_ in M.st.teams: M.main_team(tm_, 0)
         out["main_team_moves"] = [{"team": m.tag[tm_], "t": u, "line": w, "how": h, "to": sorted(m.roles[a] for a in M.main_team(tm_, u))} for tm_ in M.st.teams for u, w, h in M._mt_moves[tm_]]
