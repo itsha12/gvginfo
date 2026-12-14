@@ -1931,6 +1931,7 @@ class Moments:
         ways = collections.Counter(door_of[self._deep(a, t)] for a in founders for t in range(at_door, min(at_door + JOIN_S, t1) + 1, SPLIT_STEP) if self._deep(a, t) in door_of) if at_door is not None else collections.Counter()      # the door it comes to first (its first JOIN_S there): a lone player who then moves round to the other door still split by the first (Men v RACK 11:00: "ranger solo split frontdoor")
         places = collections.Counter(self._deep(a, t) for t in R for a in members if on(a, t) and self._deep(a, t))
         sizes = collections.Counter(sum(1 for a in members if on(a, t)) for t in R)
+        arrival = self._arrival(tm, foe, members, min(left.values()), t_in, t1) if kind == "split" else None
         # the answer
         link, first, arrivals = collections.Counter(), {}, []
         last = {}                                             # defender -> his last second on this split (once keyed by id(g) on self: a later group could take a freed one's id, R-494)
@@ -2103,7 +2104,67 @@ class Moments:
                            "went_back_t": covered_t, "swaps": swaps, **({"went_back_at": covered_at, "spells": [[b, [list(z) for z in zs]] for b, zs in sorted(spells.items())]} if common.MAIN_BUILD and kind == "split" else {})},
                 "main": {"contact_s": contact * SPLIT_STEP, "up_s": diffs["up"], "even_s": diffs["even"], "down_s": diffs["down"]},
                 "end": end, "after": after, "went": went, "lost": [m.roles[a] for _, a in sorted(lost)], "kills": [m.roles[b] for _, b in sorted(kills)],
-                "npcs": [k for _, k in sorted(npcs)], "forced_out": forced, "ahead": ahead, "onto_flag": onto, **({"npc_at": [td for td, _ in sorted(npcs)]} if common.MAIN_BUILD else {})}
+                "npcs": [k for _, k in sorted(npcs)], "forced_out": forced, "ahead": ahead, "onto_flag": onto, **({"npc_at": [td for td, _ in sorted(npcs)]} if common.MAIN_BUILD else {}),
+                **({"arrival": arrival} if kind == "split" else {})}
+
+    ARRIVAL_AT = (0, 30, 60)                              # the defenders are read at the arrival and this long after it (round 10, item 1)
+    ARRIVAL_MOST_S = 30                                   # the most of the split there is read over this long from its arrival
+
+    def _arrival(self, tm, foe, members, lo, t_in, t1):
+        """When a split truly arrives, and how big (round 10, item 1; r10-read.md "Item 1", from lane 1's print P1). The told second (`t_in`, R-458,
+        R-510) and the told size do not move: this is stored beside them. The defender's ground is their doors, footmen, pit and base (R-440: where a
+        split can do something), never the field, the stand or the greater stand. At the told second no split player stands there in 302 of 469
+        splits: the told second is mostly the crossing, and the first foot on their ground comes a few seconds later (middle 7 s).
+        - `t`: the arrival, the presence on their ground that holds the told second, walked back through gaps under SPLIT_GAP_S (R-363's 20 s) and
+          never before the members' first leaving (`lo`, round 9's, as P1 read it); if nobody is there at the told second, the first second after it
+          up to the split's end (P1's "B"). P1's "A" (the first second from the leaving) is not used: from a start at the old 89 s limit it finds the
+          players' earlier time over there (Men v hold: 18:51, the two Eles' earlier split, for a split told 20:20 that arrives 20:49).
+          `how`: "there at the told second", "after the told second", or "never stood there" (a stored outcome: `t` None, the counts 0).
+        - `there` / `there_roles`: the split's players on their ground at `t`; `most`, `most_t`: the most of them there at one second in the
+          ARRIVAL_MOST_S after it (the first such second).
+        - `defenders`: at `t`, 30 s and 60 s on (None once the match is over), the defending team's living players on their own ground (`home`)
+          and, of those, the ones in the split's fight by the engine's own groups (`fights`, read at the even second: the group that holds a split
+          player standing on their ground), not a stand-in distance.
+        - `stood_s`, `longest_s`: the seconds from `t` to the split's end with one of its players on their ground, in all and in its longest
+          unbroken stretch. Whether a split that never stands 12 s there (R-350) stops being a split is not decided here (r10-read item 1)."""
+        st, T = self.st, self.T
+        fs = st.side.get(foe)
+        def on_g(a, u):
+            if not (0 <= u <= T) or not self.AL[a][u] or not self.P[a][u]: return False
+            k, sd = self.place_at(a, u)
+            return sd == fs and k not in ("field", "stand", "greater stand", None)
+        lo, t_in, t1 = int(lo), int(t_in), int(t1)
+        there = {u: [a for a in members if on_g(a, u)] for u in range(lo, t1 + 1)}
+        if there.get(t_in):
+            t = u = t_in
+            while u > lo:
+                u -= 1
+                if there[u]: t = u
+                elif t - u >= SPLIT_GAP_S: break
+            how = "there at the told second"
+        else:
+            t = next((u for u in range(t_in, t1 + 1) if there[u]), None)
+            how = "never stood there" if t is None else "after the told second"
+        roles = lambda ids: [self.m.roles[a] for a in ids]
+        if t is None:
+            return {"t": None, "how": how, "there": 0, "there_roles": [], "most": 0, "most_t": None,
+                    "defenders": {str(h): None for h in self.ARRIVAL_AT}, "stood_s": 0, "longest_s": 0}
+        at = lambda u: there[u] if u in there else [a for a in members if on_g(a, u)]
+        most_t = max(range(t, min(t + self.ARRIVAL_MOST_S, T) + 1), key=lambda u: (len(at(u)), -u))
+        def defenders(u):
+            if u > T: return None
+            home = [b for b in st.players[foe] if on_g(b, u)]
+            v = u - u % SPLIT_STEP
+            sp = {a for a in members if on_g(a, v)}
+            fought = {b for f in self.fights(v) if f["ids"][tm] & sp for b in f["ids"][foe]}
+            return {"home": roles(home), "in_fight": roles(b for b in home if b in fought)}
+        secs = [u for u in range(t, t1 + 1) if there[u]]
+        longest, run, prev = 0, 0, None
+        for u in secs:
+            run = run + 1 if prev == u - 1 else 1
+            longest, prev = max(longest, run), u
+        return {"t": t, "how": how, "there": len(there[t]), "there_roles": roles(there[t]), "most": len(at(most_t)), "most_t": most_t,
+                "defenders": {str(h): defenders(t + h) for h in self.ARRIVAL_AT}, "stood_s": len(secs), "longest_s": longest}
 
     def way_out(self):
         """A team going out of its base by a door (his commentary: "sends six out the back door"), one record each
