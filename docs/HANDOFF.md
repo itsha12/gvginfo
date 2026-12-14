@@ -8,13 +8,16 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13 Dec: R-1151 to R-1178 (the stay and its start; round 9 landed at his authority; round 10's five, Men v
-NwAy's start at about 10:43, a returned first flag starts R-546's clock; doors stay their whole area, Meditation's
-front door is the flag run side, its collapse routes retyped). Round 10 building at his word (builders A to G).
-**Answered 14 Dec:** R-1183, Fable Analysis 67's item: five held results stored as facts in round 10 ("Round 10"). Landing round 10 needs his yes.
-Nothing new from RESULTS batches 9 to 11 (Fable Analysis 68's to 70's batch reads 6 to 8). One question waits on
-a cold read, not on him: "a team on your Lord before 21:00: told as the new play?" (batch read 8, section 5, the count
-filled in); the coordinator adds it here once cold-read.
+Answered 13-14 Dec: R-1151 to R-1183 (round 10's five and its build, R-1183's five facts). Landing round 10 needs his yes.
+**Asked 14 Dec: a team on the enemy Lord before 21:00: told as a push on the Lord (R-1179's play)?** R-656 left Lord
+kills before 21:00 as they are, R-652 earlier visits; R-1179 is read as covering both from 21:00 on. Count (1,007 games;
+a push = 10+ hits on the Lord in 30 s, Claude's cut-off): 677 kills, at the push's first second 377 with defenders able
+to answer (4+ alive or a base res due first), 300 with the team dead; 496 visits, 472 answerable, 235 a split of 3 or
+fewer; base races (29 kills, 64 visits) apart. Cases: Fun v hold 11:21 (team dead; tolkano 1792258899531919); BcS v
+Men 14:56 (pinned at home, 7 alive; 1793997542530899); chic v DUM 17:40 (8 alive, 4 at chic's door; 1794971825434860);
+Book v hook 8:01 (a split of one, no kill; 1789072250586381). a) every push; b) only where they can answer, read at
+its first second; c) neither. And if a) or b): a split of 3 or fewer on the Lord 1) stays the split (R-652, R-1113)
+or 2) ends there. Recommended b) with 1). Full text: lord-q-count.md and the chat of 14 Dec.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -35,7 +38,6 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   matches, each by a round 9 change (the read: notes folder `r9-trial-land.md`). No Train batch (R-1155).
 - **The checkpoint's count** (PLAN 12, from the trial's plays): no play of either team in 6.2% of match seconds, no
   decision of either team in 2.0%; split 48.8% of team-seconds, flag 34.2%, numbers 34.0%.
-- **Round 8 is on main** (123c0c94). The documents clean-up is done (R-1146).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS. Batch 10: the held rows run again on
   round 9, all stand but H34 (changed); T2c stands. Batch 11: H3b's choice held, small; H21-cost's added line (slack,
   into their hold). R-652 amended in part by R-1179. **Batch read 8 filed** (Fable Analysis 70): N6c a count, waits on
@@ -65,12 +67,10 @@ From Fable Analysis 70's batch read 8:
 - A death "at a base res" is a waiter's only if he stood in casting range when the res landed (16 of 540, not 22).
 - H34's new kills line is filed with its ten a side read; its kills window opens the second after the spot when the
   reading is built; the filed figure is not re-cut.
-- The Lord question's collected case is Fun v hold 11:21, not RACK v chic 1:14. If he answers b), "can still
-  answer" is read from facts stored on every push and tested on ten a side before any play moves.
+- The Lord question, mended after its cold read: b) read at the push's first second; base races apart; cases checked.
 
 ## Next: round 9 (its list goes to him once, with the coverage grid's four questions, R-913)
-1. `docs/fable/fa52-read-1.md` section 4, items a to g: what joined with round 9 is under State; taking the fetched
-   games in waits (R-901, R-1155).
+1. `docs/fable/fa52-read-1.md` s4, items a to g: joined with round 9 (State); taking games in waits (R-901, R-1155).
 2. Reading-lane checks (R-452): fa53 (the push on a flagger names a player not carrying; `flagstate` reads a flag in
    hand at the stand with no carrier: Apes v Book 12:53, Men v Team 5:07); fa54 (`facts.h1_spot` counts a Monk or Prot
    with Word of Censure as a damage dealer; a run names a later picker; GW크 v DUM 2:11; hdm v Dz 3:54).
