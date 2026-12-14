@@ -1502,7 +1502,8 @@ def split_plays(M, K):
                     left_s = [z for z in S0 if z not in S1 and not died(z) and not gone_back(z, 0)]
                     left_d = [z for z in D0 if z not in D1 and not died(z) and not gone_back(z, 1)]
                     pt = {z: turn_of_add(z, a1, S0 or S1) for z in came_s + came_d}
-                    ch.append(dict(q=q, a1=a1, b1=b1, pt=pt, k0=len(S0), n0=len(D0), k1=len(S1), n1=len(D1), came_s=came_s, came_d=came_d, left_s=left_s, left_d=left_d, why=why,
+                    ch.append(dict(q=q, a1=a1, b1=b1, pt=pt, k0=len(S0), n0=len(D0), k1=len(S1), n1=len(D1), mk0=len(memb[q - 1][0]), mn0=len(memb[q - 1][1]),      # mk0, mn0: the part before as its membership stood (no one counted in it who rose or came back after it)
+                                    came_s=came_s, came_d=came_d, left_s=left_s, left_d=left_d, why=why,
                                    ts=min((pt[z] for z in came_s if pt[z] is not None), default=None) if came_s else None,
                                    td=min((pt[z] for z in came_d if pt[z] is not None), default=None) if came_d else None))
                 # Who turned first (Fable Analysis 61's rule for item 5; his mark on Men v RACK 12:48, f1-45cf-missed-2: "very clear and important collapse (8 monk
@@ -1550,9 +1551,9 @@ def split_plays(M, K):
                                                                        "came_s": [role[z] for z in c["came_s"]], "came_d": [role[z] for z in c["came_d"]], "left_s": [role[z] for z in c["left_s"]], "left_d": [role[z] for z in c["left_d"]],
                                                                        "why": {("split " if sd == 0 else "defence ") + role[z]: r_ for (sd, z), r_ in c["why"].items()},
                                                                        "turn_s": c["ts"], "turn_d": c["td"], "turns": {role[z]: t_ for z, t_ in c["pt"].items()}, "first": c["first"], "judged": [c["k_judge"], c["n_judge"]]} for c in ch]
-                # the fight row's numbers along the way, by the same count as its change rows: each part as the next change found it (with a player who
-                # stepped off and came back, or rose where he fell, counted in it), the last as the last change left it
-                along_m[p0] = along_txt([(c["k0"], c["n0"], parts[c["q"] - 1][1]) for c in ch] + [(ch[-1]["k1"], ch[-1]["n1"], parts[-1][1])] if ch else [])
+                # the fight row's numbers along the way, by the same count as its change rows: each part's membership as it stood (a player who rose
+                # where he fell after it is not counted in it: Men v NwAy 13:28, f1-c19f-30, "1 v 1 from 12:44"), the last as the last change left it
+                along_m[p0] = along_txt([(c["mk0"], c["mn0"], parts[c["q"] - 1][1]) for c in ch] + [(ch[-1]["k1"], ch[-1]["n1"], parts[-1][1])] if ch else [])
                 for c in ch:
                     q, a1, b1 = c["q"], c["a1"], c["b1"]
                     k0, n0, k1, n1 = c["k0"], c["n0"], c["k1"], c["n1"]
@@ -1562,7 +1563,7 @@ def split_plays(M, K):
                     lost_c, kill_c = sum(1 for td, _ in dA if a1 <= td <= c1), sum(1 for td, _ in dD if a1 <= td <= c1)
                     pit_c = sum(1 for td, _, pit in npc_ev if pit and a1 <= td <= c1)
                     npc_c = sum(1 for td, _, _ in npc_ev if a1 <= td <= c1)
-                    nums = f"{k0} v {n0} becomes {k1} v {n1}"      # step 2 D (batch read 11b): one count, the membership, not the numbers as read
+                    nums = f"{c['mk0']} v {c['mn0']} becomes {k1} v {n1}"      # step 2 D (batch read 11b): one count, the membership, not the numbers as read
                     names = lambda L: ", ".join(role[z] for z in L)
                     kwc = dict(size=k1, defenders=n1, group="split", change=True, of=[tm, int(p0)], at=int(a1))      # of: the split it belongs to (its team, and the start of the fight as told): each change is a decision of its own in the data (R-514), shown in the split's row
                     order = c["first"] is not None
