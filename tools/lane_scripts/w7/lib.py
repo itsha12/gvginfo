@@ -11,7 +11,7 @@ COL = {"main": 4, "big": 5, "any2": 6, "one": 7}
 STANDISH = {"stand", "greater stand"}
 
 def fmt(t):
-    t = int(round(t)); return f"{t // 60}:{t % 60:02d}"
+    t = int(round(t)); sg = "-" if t < 0 else ""; t = abs(t); return f"{sg}{t // 60}:{t % 60:02d}"
 
 def kind(c):
     if c["how"] == "flagstand_captured": return "cap"
