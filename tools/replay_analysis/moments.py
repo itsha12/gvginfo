@@ -47,7 +47,7 @@ Usage:  python3 moments.py <report id> [family]      the match's moments in orde
         python3 jobs.py summary <out.json>            the plays and how often each job was met (jobs.py)
 In code: Moments(st, sb).records() -> list of dicts."""
 import collections, itertools, json, math, statistics, sys
-from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles, CAST_R
+from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles, CAST_R, TURN_CLOSE
 from common import (FLAG_LEFT_S, STAND_R, FOUGHT, DOUBLE_NEXT_S, FLAG_MOMENT_GREATER, FLAG_MOMENT_STAND, HANDOFF_GAP_S, FIGHT_HOLD, FIGHT_HOLD_S, FIGHT_ACT, FIGHT_CLOSE, READ_FROM, READ_TO, CONSEQ_S, ON_TIME_S, LATE_S, PIT_S, AREA_SHARE, PURPOSE_S, LEAVE_MIN_S, HOME_WAIT_S, SPAWN_R, GROUP_LEAVE_S, MEET_R,
                     NUMBERS_MIN_S, MERGE_S, BOOST_WARN_S, FLAGGER_R, SPLIT_FAR, BOOST_EVERY, SERIOUS_CARRY_S, FIGHT_LINK, GROUND_MOVE, GROUND_S, GROUND_BACK, GROUND_JUMP, GROUND_SPLIT_MOVE, SIDE_FIGHT_MAX, SIDE_FIGHT_S, UNDEFENDED_S,
                     RETURN_R, RETURN_CAP_S, FOOT_ENGAGED_S, SPLIT_STEP, SPLIT_MIN_S, SPLIT_GAP_S, FORCED_OUT_S, AHEAD_LOOK_S, CAUGHT_S, NPC_NEAR,
@@ -1673,10 +1673,23 @@ class Moments:
             for k, p in g.items():
                 c = collections.Counter(F[u].get(a) for a in p if F[u].get(a) is not None)
                 fl[k] = c.most_common(1)[0][0] if c else None
+            # ... and a part making for another part is one with it (rule 3; the turn's reading of the collapse, R-508, `jobs.py`: most of its players TURN_CLOSE
+            # nearer, over 4 s, to where the other part stood 4 s before): a push arriving in pieces (P2's ten, 8 and 9: ohno v One 24:28, Apes v cope 6:08)
+            key = {k: (("f", fl[k]) if fl[k] is not None else ("g", k)) for k in g}
+            deep_ = {k: 2 * sum(1 for a in p if self._deep(a, u)) > len(p) for k, p in g.items()}      # both parts on the enemy's ground: walking home to a part at home is no push
+            if u >= 4 and len(g) > 1:
+                for k, p in g.items():
+                    if not deep_[k]: continue
+                    mv = [a for a in p if self.AL[a][u - 4] and self.P[a][u - 4] and self.P[a][u]]
+                    for k2, q in g.items():
+                        was = [self.P[b][u - 4] for b in q if self.AL[b][u - 4] and self.P[b][u - 4]]
+                        if k2 == k or not deep_[k2] or not was or not mv: continue
+                        if 2 * sum(1 for a in mv if min(d(self.P[a][u - 4], w) for w in was) - min(d(self.P[a][u], w) for w in was) >= TURN_CLOSE) > len(p):
+                            old_, new_ = key[k], key[k2]
+                            for k3 in key:
+                                if key[k3] == old_: key[k3] = new_
             unit = {}
-            for k, p in g.items():
-                key = ("f", fl[k]) if fl[k] is not None else ("g", k)
-                unit.setdefault(key, set()).update(p)
+            for k, p in g.items(): unit.setdefault(key[k], set()).update(p)
             parts = sorted(unit.values(), key=lambda p: (-len(p), min(p)))
             live = {a for p in parts for a in p}
             if m7 is not None and m7 in live and self.at_home(m7, u, tm): home7 = frozenset(a for a in live if self.at_home(a, u, tm))      # who stood at home with the 7 Monk, the last time he did
