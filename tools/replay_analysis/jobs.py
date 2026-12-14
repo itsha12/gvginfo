@@ -1437,16 +1437,16 @@ def split_plays(M, K):
                 # in the part he arrives in, stands at the split's own door or its footmen, or in the enemy's pit or base having last passed that door, is not
                 # "held in another fight" (Book v Crew 13:50, hdm v Men 24:08, hold v OG 20:50, NwAy v Men 21:22), and when a defender is tested he counts among
                 # this fight's players. An exemption inside B4's test only: a split player at the other door, in the field or on his own side is read as B4 reads him
-                def by_door(z, u0, u9):
-                    if not way: return False
-                    for u in range(min(int(u0), T) - min(int(u0), T) % S_, min(int(u9), T) + 1, S_):
-                        if not (M.AL[z][u] and M.P[z][u]): continue
-                        dp = M._deep(z, u)
-                        if not dp or dp == "field": continue
-                        door = DOOR_OF.get(dp)
-                        if dp in ("pit", "base") and M.lane(z, u): door = M.lane(z, u) + " door"
-                        if door == way: return True
-                    return False
+                def door_at(z, u):                         # the enemy's door a player stands by: at it or its footmen, or in the pit or base by its lane
+                    if not (M.AL[z][u] and M.P[z][u]): return None
+                    dp = M._deep(z, u)
+                    if not dp or dp == "field": return None
+                    if dp in ("pit", "base") and M.lane(z, u): return M.lane(z, u) + " door"
+                    return DOOR_OF.get(dp)
+                def by_door(z, u0, u9, doors=None):
+                    doors = {way} if doors is None else doors
+                    if not any(doors): return False
+                    return any(door_at(z, u) in doors for u in range(min(int(u0), T) - min(int(u0), T) % S_, min(int(u9), T) + 1, S_))
                 def away(z, sd, j, u0):                   # a joiner not on the split's ground at any reading of his first JOIN_S on it
                     def there(u):
                         if not (M.AL[z][u] and M.P[z][u]): return True
@@ -1480,9 +1480,16 @@ def split_plays(M, K):
                     died = lambda z, a1=a1: any(a1 - JOIN_S <= td <= a1 + S_ for td in st.death_times.get(z, []))
                     why = {}
                     byd = {z for z in S1 if z not in S0 and by_door(z, a1, b1)}
+                    # batch read 12, section 5 (R-1124 (3), "a player is on the split from when he arrives"; his mark f1-c19f-10, "8 Monk, Mes/A (NwAy) join the
+                    # split at 6:10", correct): a split joiner told at a change who reaches the split's own door inside that part, the record's door or the
+                    # door its players stand by in the part before, is of the split from the told second: the ground test (`away`) is not applied to him
+                    # (Men v NwAy 6:10: NwAy's Mes/A at home at 6:10, at Men's back door from 6:30, where the Hammer and Dervish stand)
+                    own_doors = {way} | {door_at(a, u) for a in S0 for u in range(min(int(a0), T) - min(int(a0), T) % S_, min(int(b0), T) + 1, S_)}
+                    own_doors.discard(None)
+                    byg = {z for z in S1 if z not in S0 and by_door(z, a1, b1, own_doors)}
                     for sd, (L0, L1) in enumerate(((S0, S1), (D0, D1))):
                         for z in [z for z in L1 if z not in L0]:
-                            r_ = back_from(z, sd, q) or ("res" if fell_rose(z, a1) else None) or ("away" if away(z, sd, q, a1) or (not (sd == 0 and z in byd) and other_fight(z, q, a1, b1, byd if sd == 1 else ())) else None)
+                            r_ = back_from(z, sd, q) or ("res" if fell_rose(z, a1) else None) or ("away" if (away(z, sd, q, a1) and not (sd == 0 and z in byg)) or (not (sd == 0 and z in byd) and other_fight(z, q, a1, b1, byd if sd == 1 else ())) else None)
                             if r_ is None: continue
                             why[(sd, z)] = r_
                             if r_ == "away": L1.remove(z); memb[q][sd].remove(z)      # not of this part of the fight either: the next change does not see him leave it
