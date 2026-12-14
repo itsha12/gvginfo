@@ -1871,12 +1871,12 @@ class Moments:
                         r = near >= 3 or any(b in H and b != a and b not in out and self.AL[b][w] and self.P[b][w] and self._reach(self.P[a][w], self.P[b][w]) < CAST_R for b in grp(w)[1])
                     _wm[w] = r
                 return _wm[w]
-            def one_part(w):                              # d) at second w: not his team in two parts at home (his part of two or more, another of two or more)
+            def two_parts(w):                             # d) at second w: his team in two parts at home (his part of two or more, another of two or more)
                 if w not in _tp:
                     gs, mine = grp(w)[0], None
                     if self.AL[a][w] and self.P[a][w] and self.at_home(a, w, tm) and not self._deep(a, w):
                         mine = next((g_ for g_ in gs if a in g_), frozenset())
-                    _tp[w] = not (mine is not None and len(mine) >= 2 and any(len(g_) >= 2 for g_ in gs if g_ != mine))
+                    _tp[w] = mine is not None and len(mine) >= 2 and any(len(g_) >= 2 for g_ in gs if g_ != mine)
                 return _tp[w]
             clear = False                                 # a defence he is still in as he crosses has not ended for him: it is the split's own way out
             for u in range(s0, -1, -1):
@@ -1896,7 +1896,8 @@ class Moments:
                 if u < s0 and mine and mine != main and n_held and n_held * 2 >= len(f_):      # a fight against an enemy split or push: half or more of its enemies on one (R-562)
                     if clear: self._walk_why[(tm, a, s0)] = "a) defence apart"; return u
                 elif u < s0: clear = True
-                if self.at_home(a, u, tm) and not self._deep(a, u) and held_back(u, one_part):      # the team in two parts at home through a one-part reading under JOIN_S
+                if self.at_home(a, u, tm) and not self._deep(a, u):
+                    if any(two_parts(w) for w in range(max(u - JOIN_S + 1, 0), u + 1)): continue      # the team in two parts at home: his part has not left yet, through a one-part reading under JOIN_S (R-350)
                     self._walk_why[(tm, a, s0)] = "d) at home"; return u
             self._walk_why[(tm, a, s0)] = "0:00"; return 0
         def set_out_at(a):                                # the told rule's straight-across leaving (R-510), not the split's start (R-1174): main's walk, read
