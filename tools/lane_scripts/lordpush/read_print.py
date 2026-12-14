@@ -26,6 +26,27 @@ p = L.append
 p(f"games {len(D)}; read {len(games)}; errors {len(errs)}; no hall {len(nohall)}")
 for r, e in list(errs.items())[:20]: p(f"  error {r}: {e}")
 
+# R-650: in a match ended by a push before the play for 28:00, the last Lord-line row of the losing team is read on to the kill (`jobs.lord_plays`):
+# its seconds after the row's own end are Lord line too. The pass stored each row's own span; the read-on is put back here.
+EXT = 0
+for r, g in games.items():
+    e = g["end_play"]
+    if e.get("kind") != "push before it" or not e.get("lord_killed"): continue
+    rows = [q for q in g["plays"] if q["lord"] and q["team"] == e["lord_killed"]]
+    if not rows: continue
+    last = max(rows, key=lambda q: q["t0"])
+    a, b = last["t1"] + 1, int(e["end"])
+    for s in g["stretches"]:
+        if s["foe"] != e["lord_killed"]: continue
+        new = []
+        for run in s["runs"]:
+            if run["c"] in ("play for 28:00", "Lord line") or run["t1"] < a or run["t0"] > b: new.append(run); continue
+            for x, y, c in ((run["t0"], a - 1, run["c"]), (max(run["t0"], a), min(run["t1"], b), "Lord line"), (b + 1, run["t1"], run["c"])):
+                if x <= y:
+                    new.append(dict(run, c=c, t0=x, t1=y, labels=run["labels"] + (["Lord line read on to the kill"] if c == "Lord line" else [])))
+                    if c == "Lord line": EXT += y - x + 1; s["cover"][run["c"]] -= y - x + 1; s["cover"]["Lord line"] = s["cover"].get("Lord line", 0) + y - x + 1
+        s["runs"] = new
+        s["cover"] = {k: v for k, v in s["cover"].items() if v}
 S = [(r, g, s) for r, g in games.items() for s in g["stretches"]]
 F = [x for x in S if x[2]["peak30"] >= FLOOR]
 for name, X in (("every stretch", S), (f"stretches at the floor ({FLOOR} hits in 30 s)", F)):
@@ -44,13 +65,37 @@ for name, X in (("every stretch", S), (f"stretches at the floor ({FLOOR} hits in
               else "some seconds under another play only"] += 1
     for k, n in kinds.most_common(): p(f"    {k:40s} {n}")
 
+p(f"\n(seconds put back as Lord line, read on to the kill under R-650: {EXT})")
+
+
+def kind_of(g, s):
+    e = g["end_play"]
+    st28 = e.get("set") if e.get("kind") == "play for 28:00" else None
+    if s["killed"] and s["t0"] < 1260: return "A. a Lord kill begun before 21:00 (R-656)"
+    if s["t0"] < 1260: return "B. before 21:00, no kill" + (" (an earlier visit, R-652)" if st28 else "")
+    if s["killed"] and e.get("kind") == "push before it": return "C. 21:00 on, ends in the kill of a push before the play for 28:00"
+    if st28 is not None and s["t0"] >= st28: return "E. 21:00 on, begins once the play for 28:00 is set"
+    if st28 is not None: return "D. 21:00 on, begins before the play for 28:00 is set (R-652 if it ends before)"
+    return "F. 21:00 on, no kill, in a match with no play for 28:00"
+
+
+tab = collections.defaultdict(collections.Counter); nst = collections.Counter()
+for r, g, s in F:
+    k = kind_of(g, s); nst[k] += 1; tab[k].update(s["cover"])
+p("\nfloor stretches by kind, with their seconds by what lies over them")
+p(f"  {'kind':78s} {'n':>5s} {'28:00':>7s} {'Lord ln':>7s} {'own':>7s} {'def only':>8s} {'none':>6s}")
+for k in sorted(tab):
+    c = tab[k]
+    p(f"  {k:78s} {nst[k]:5d} {c['play for 28:00']:7d} {c['Lord line']:7d} {c['own play']:7d} {c["defenders' play only"]:8d} {c['none']:6d}")
+
 # what the "own play" and "defenders' play only" seconds are under (floor stretches)
 lab = collections.Counter()
-for _, _, s in F:
+for _, g, s in F:
+    if kind_of(g, s)[0] not in "CDF": continue
     for run in s["runs"]:
         if run["c"] in ("own play", "defenders' play only"):
             for l in run["labels"]: lab[(run["c"], l)] += run["t1"] - run["t0"] + 1
-p("\nfloor stretches: seconds under another play only, by the plays over them (a second may be under several)")
+p("\nfloor stretches of kinds C, D and F (21:00 on, outside the play for 28:00): seconds under another play only, by the plays over them (a second may be under several)")
 for (c, l), n in lab.most_common(30): p(f"  {c:22s} {l:50s} {n}")
 
 # by clock
