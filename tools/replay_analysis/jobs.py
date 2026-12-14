@@ -1289,7 +1289,7 @@ def split_plays(M, K):
         for t_, tn_ in turn_of.items():
             (_, n_), a_, b_ = parts_of[t_][0]
             cd_ = collections.Counter(b for i, u in enumerate(times) if a_ <= u <= b_ for b in Ds[i])
-            fc_names.append((tn_["t0"], tn_["end"], {b for b, _ in cd_.most_common(n_)} | set(tn_["ids"])))
+            fc_names.append((tn_["t0"], min(tn_["end"] + 4, T), {b for b, _ in cd_.most_common(n_)} | set(tn_["ids"])))      # its stretch as its play tells it (to e1, 4 s past its last reading)
         first_pi = None
         for pi, ((k, n), p0, p1) in enumerate(phases):
             last = pi == len(phases) - 1
