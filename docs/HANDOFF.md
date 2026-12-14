@@ -69,13 +69,16 @@ The left_by test is "his own time on the earlier record ends at his crossing"; t
 Batch read 11 (FA73): a split player who comes in by the split's own door has joined from his arrival, though an enemy
 meets him before the first fight, and the defender who meets him defends that split (R-1124 (2), (3), R-1093, his mark
 f1-c19f-30): Book v Crew 13:50 and hdm v Men 24:08 told as on the base (batch read 10's 24:08 reversed). One at the other
-door, in the field or on his own side has not joined (R-1124 (1)); B4's ten other gone stay gone. A defender is judged
+door, in the field or on his own side is read as B4 reads him (R-1124 (1); batch read 11b). A defender is judged
 against the split on the fight at his turn second, that change's leavers included (Book v hook 15:38 a join). One count
 of a split fight: the membership, in change rows and numbers along the way. 옷옷옷옷 v RACK f1-a8ba-34: RACK's Ritualist
 never joined at 15:04; the sentence loses "2 v 1 from 15:04, 1 v 1 from 15:20", checks stand, said at the checkpoint.
 Item 5's mend: Opus, two steps, the first a print read by Fable Analysis. Round 11: p4-10, -11, -12 the play for 28:00,
 seconds kept as tests; the three Lord-line rows' checks replaced from R-1187 and his 14 Dec words; who is sent counted
 from setting out. R-1180's "from the second the later one turns" not built as worded; three candidates printed first.
+Batch read 11b: the door is an exemption inside B4's test, not a replacement; "in the field has not joined" (batch read
+11, 1c) withdrawn as against R-1124 (2) and his mark f1-d492-27. hold v OG 20:50, NwAy v Men 21:22 joins as the base told;
+RACK v chic 20:02 and 옷옷옷옷 v Team 12:46 stay gone. Root B is built only if none of its 14 base rows is on a row he marked.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
