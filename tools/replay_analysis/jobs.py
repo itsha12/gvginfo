@@ -31,7 +31,7 @@ Usage:  python3 jobs.py <report id>                     the plays of one match
         python3 jobs.py summary <file from moments.py all>   how often each job was met, by play and scenario
         python3 jobs.py bench <file from moments.py all>     rebuild data/benchmarks/flag_arrival.json
 In code: plays(M, recs) -> list of plays; allocation(recs, plays) adds each moment's plays to it."""
-import collections, json, os, statistics, sys
+import collections, json, math, os, statistics, sys
 from common import (CONSEQ_S, MEET_R, OPEN_FROM_S, OPEN_BY_S, OPEN_S, STAND_R, MERGE_S, FIGHT_ACT, FIGHT_CLOSE, FIGHT_HOLD_S, HOLD_S, HANDOFF_GAP_S, REPO, READ_TO, SPLIT_STEP, SPLIT_GAP_S, FIGHT_LINK, JOIN_S, JOIN_LOOK_S, NPC_NEAR, can_kill, SOH_REMOVED, RUN_SPEED, GROUND_JUMP, RES_EVERY, BOOST_EVERY, BOOST_WARN_S, BOOST_LATE_S, LEAD_HALF, LEAD_ONE, CARRY_SPEED, PIT_R,
                     FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, CAST_R, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE)
 from state import d
@@ -626,6 +626,56 @@ def _on_rec(x, a, u, pad=SPLIT_GAP_S):
 
 
 # ---- pushing the flagger (R-427), and the flagger's side (gap 8)
+OWN_GROUND = ("pit", "base", "front door", "back door", "front footies", "back footies")      # a team's own ground, out to its doors and footmen (moments.HOME_GROUND)
+
+def _split_defended(M, p):
+    """R-530 as written: a push record p is a split whose defender carries his flag, and no push on a flagger, when one of its players crossed onto the
+    runner's own ground before the runner's run began (he did not cross for him: the run begins when he is the flagger, on his way home for the flag
+    or at his spawn for it, R-577 as built in `Moments._flagger`, else at his pickup) and stays on it
+    SPLIT_GAP_S or more after the flag has gone (the runner off his own ground with it, else the end of his carry), or dies there (his words: "If it was
+    a true split, they would likely stay and try to take NPCs once the flagger leaves"). Book v True 14:48 (True's Dervish 1 and Ritualist on Book's
+    ground from 7:28 and 7:39, 477 s on), RACK v chic 9:38 (RACK's Ranger from 6:21, chic's 8 Monk's pickup 10:02), MBP v chic 13:26 (chic's
+    Necromancer, MBP's Hammer and Ranger there before his pickup at 13:14, the Hammer dying there, the Ranger 50 s on). R-530's four pushes stay
+    pushes: the pushers came for him, or left with the flag (Men v RACK 0:36 and 1:32, HC v Team 4:24, HC v cope 3:24). The runner's carry is the one
+    under the push, else his next within 30 s after it, else one he put down within 15 s before it; with none there is nothing to test."""
+    key = (p["tm"], p["flagger"], p["t"], p["t1"])
+    memo = getattr(M, "_split_def", None)
+    if memo is None: memo = M._split_def = {}
+    if key in memo: return memo[key]
+    memo[key] = out = _split_defended_read(M, p)
+    return out
+
+
+def _split_defended_read(M, p):
+    # read on the carries and the flagger's run as `flag_pushes` reads them (`Moments.carry`, `_flagger`), not on the flag record: the part-run
+    # reading asks this while the flag record is being built
+    b, foe, T = p["flagger"], 3 - p["tm"], M.T
+    own = M.st.side.get(foe)
+    if own is None: return False
+    mine = sorted((s, min(int(e), T)) for s, e in M.carry.get(b, ()))
+    c = next((c for c in mine if c[0] - 1 <= p["t"] <= c[1] + 1), None) or next((c for c in mine if p["t"] < c[0] <= p["t1"] + 30), None) \
+        or next((c for c in reversed(mine) if p["t"] - 15 <= c[1] < p["t"]), None)
+    if c is None: return False
+    pick, ce = c[0], c[1]
+    u0 = min(max(int(math.ceil(pick)), 0), T)
+    began = u0                                                           # his run began: the first second of the unbroken stretch, to his pickup, in which he goes back for it or waits at his spawn for it (R-530's "already on his run")
+    while began - 1 >= 0 and M._flagger(b, foe, began - 1, pushed=True) in ("going back", "at the spawn"): began -= 1
+    ground = lambda a, u: bool(M.AL[a][u]) and bool(M.P[a][u]) and (lambda k, s: s == own and k in OWN_GROUND)(*M.place_at(a, u))
+    gone = next((u for u in range(u0, ce + 1) if M.AL[b][u] and M.P[b][u] and not ground(b, u)), ce)
+    for a in p["ids"]:
+        at = next((u for u in range(max(int(p["t"]), 0), min(int(p["t1"]), T) + 1) if ground(a, u)), None)
+        if at is None: continue
+        crossed = at
+        while crossed - 1 >= 0 and ground(a, crossed - 1): crossed -= 1
+        if crossed >= began: continue                                    # he crossed once the runner was on his run: he came for him
+        u = next((v for v in range(gone, min(gone + 6, T) + 1) if ground(a, v)), None)
+        if u is None: continue
+        s = 0
+        while u + 1 <= T and ground(a, u + 1): u += 1; s += 1
+        if s >= SPLIT_GAP_S or (u + 1 < T and not M.AL[a][u + 1]): return True      # stays on, or dies there
+    return False
+
+
 def _push_not_split(M, x, p):
     """Whether a split attempt x is the push p on a flagger and no split (his marks, Men v RACK 0:36 and 1:32, HC v Team 4:24,
     HC v cope 3:24: "this is a flag push rather than a split"): its players came to a flagger already on his run (going back,
@@ -633,6 +683,7 @@ def _push_not_split(M, x, p):
     push ending: they were there for the flag. Players who stay on after the flag has gone, or who die there, are a split whose defender carries his flag (R-430;
     HC v cope 0:20 and 0:32, Classic: "the lone defender carries his flag"; TFS v 옷옷옷옷 6:20)."""
     if x["tm"] != p["tm"] or not set(x["ids"]) <= set(p["ids"]) or x.get("end") != "left": return False      # every player who went is on the flagger (a player who travels with them without crossing is of the push too, R-573)
+    if _split_defended(M, p): return False                               # they were there before his run and stayed on: the split (R-530)
     # on him when he crosses, or from within SPLIT_GAP_S after: a push still on at the crossing counts whenever it began (round 8, list A 2: a push begun
     # further out that follows the flagger in, Team v BcS 1:28 to 1:46); gone within SPLIT_GAP_S of the push ending
     if not (p["t"] <= x["t_in"] + SPLIT_GAP_S and p["t1"] >= x["t_in"] and x["t1"] <= p["t1"] + SPLIT_GAP_S): return False
@@ -646,6 +697,7 @@ def _split_on_carrier(M, p, splits):
     """A split player on a defender who carries his flag is a split with a part-run (R-430), not a push on a flagger (his mark, TFS v 옷옷옷옷 6:20),
     unless its players came for the flagger and left when the flag had gone (R-530)."""
     tm = p["tm"]
+    if _split_defended(M, p): return True                                # R-530: players on his ground before his run who stay on after the flag has gone are a split, told there
     if _by_second():      # today's test, and one of the pushers is a split player at that second (R-430: "a split player on a defender who carries his flag")
         return any(x["tm"] == tm and x["t_in"] <= p["t"] <= x["t1"] + 4 and set(p["roles"]) <= {q["role"] for q in x["members"]} and any(q["role"] in p["roles"] and _on_rec(x, a, p["t"]) for a, q in zip(x["ids"], x["members"])) for x in splits) and not any(_push_not_split(M, x, p) for x in splits)
     return any(x["tm"] == tm and x["t_in"] <= p["t"] <= x["t1"] + 4 and set(p["roles"]) <= {q["role"] for q in x["members"]} for x in splits) and not any(_push_not_split(M, x, p) for x in splits)
