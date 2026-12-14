@@ -1015,7 +1015,20 @@ class Moments:
         the team is together again; and whenever one part stands on the front lane (the stand and the front doors) while
         the others have gone round the back, that part is the main team (see lane). Monks only break a tie. A split
         stays a split while its main team is dead (R-392): the main team is then its survivors, or nobody, until its
-        dead are back or the groups rejoin."""
+        dead are back or the groups rejoin.
+        With `common.PARTS_NAME` (round 10, item 4, step 4b): the label of the parts (`_part_main`) in place of all of the above, and the dead counted
+        on it (`main_lost`: players who died in the named part and are still dead, R-392); the moves stored are the label's changes."""
+        import common
+        if common.PARTS_NAME and self._mt.get(tm) is None:
+            PM, out, lost, fallen, prev, moves = self._part_main(tm), {}, {}, set(), frozenset(), []
+            W = self._pm_why[tm]
+            for u in range(0, self.T + 1, SPLIT_STEP):
+                fallen = {a for a in fallen | set(prev) if not self.AL[a][u]}
+                lost[u], out[u] = len(fallen), PM[u]
+                if PM[u] and PM[u] != prev and not PM[u] <= prev: moves.append((u, W.get(u), "the label of the parts"))
+                prev = PM[u]
+            self.__dict__.setdefault("_mt_moves", {})[tm] = moves
+            self._mt[tm] = out; self._lost[tm] = lost
         if self._mt.get(tm) is None:
             st, hall = self.st, self.hall
             to_stand = hall.to(hall.stand) if hall is not None else {}
@@ -1699,7 +1712,10 @@ class Moments:
         its living players (`_team_groups`: joined by a monk's casting range, held JOIN_S), mended where his main team is not one casting-range group:
           one lane   two groups most of whose players stand on the enemy's ground, at one door or making for one door (`_door_lane`), are one part though
                      out of casting range of each other (R-1124 (2): Dz v Team 6:44, Men v hold 9:18 and 13:18). Two doors are two parts (R-1124 (1),
-                     R-1093: SKT v NwAy 12:54), and so are a group on the enemy's ground and one that is not;
+                     R-1093: SKT v NwAy 12:54), and so are a group on the enemy's ground and one that is not. The lane does not join two groups
+                     that each stand in a fight with enemies in it, the two fights different (the engine's own `fights`; R-1093, "each group is its
+                     own fight"; batch read 12, section 1: Men v hold 14:13, the three at hold's door and the five outside); a group in no fight
+                     (walking in, standing off) joins as before (R-1124 (2): Dz v Team 6:44, HC v cope 2:06);
           alone      a player standing alone (a group of one) on his team's own ground (`_own_ground`), or at the flag stand or the greater stand
                      area, is of his team's body there, when one group of two or more stands there (Men v RACK 12:36, the Prot alone at RACK's front
                      door is one of "the five at home"; ohno v One 11:50, the 8 Monk at ohno's footmen beside the four; hdm v Men 4:58, the AoB Derv
@@ -1724,12 +1740,18 @@ class Moments:
                 elif 2 * sum(1 for a in p if self._own_ground(a, u)) > len(p): at[k] = "home"
                 else: at[k] = "stand" if 2 * sum(1 for a in p if self.P[a][u] and self.hall is not None and self.place_at(a, u)[0] in ("stand", "greater stand")) > len(p) else None
             body = {w: [k for k in g if at[k] == w and len(g[k]) >= 2] for w in ("home", "stand")}
+            FT = None                                         # the engine's own fights with both teams in them, read only where two groups share a lane
+            def two_fights(p, q):                             # each group stands in a fight with enemies in it, and the two fights are different (R-1093)
+                nonlocal FT
+                if FT is None: FT = [f["ids"][1] | f["ids"][2] for f in self.fights(u) if all(f["n"][x] for x in self.st.teams)]
+                a, b = {n for n, f in enumerate(FT) if f & p}, {n for n, f in enumerate(FT) if f & q}
+                return bool(a) and bool(b) and not (a & b)
             key = {k: k for k in g}
             for k in g:
                 for k2 in g:
                     if k == k2 or at[k] is None or at[k] != at[k2]: continue
                     # one door or one lane on the enemy's ground: any two groups; at home or at the stand: a player alone and the team's one body there
-                    if (k < k2 and at[k] in ("front", "back")) or (at[k] in body and len(g[k2]) == 1 and body[at[k]] == [k]):
+                    if (k < k2 and at[k] in ("front", "back") and not two_fights(g[k], g[k2])) or (at[k] in body and len(g[k2]) == 1 and body[at[k]] == [k]):
                         old_, new_ = key[k2], key[k]
                         for k3 in key:
                             if key[k3] == old_: key[k3] = new_
@@ -1923,6 +1945,9 @@ class Moments:
                 # a record holds) stays on it until the two groups merge (`_merged`). It keeps a split; it makes none. With no named player there the test is as it was
                 run = self.__dict__.setdefault("_spell", {})
                 keep = [a for a in deep if a not in push and run.get((tm, a), (0, -99, False))[2]] if HELD and push and not self._merged(tm, t) else []
+                if common.PARTS_NAME and main:                # step 4b (batch read 12, section 2; item 4's rule 1; R-1093, R-1188, R-1159): a part of two or more that is not the named part is a split, though the whole team is on the enemy's ground; a player alone as before (item 4's rule 4)
+                    pt = {a: p for p in self._parts(tm)[t - t % SPLIT_STEP] for a in p}
+                    keep = keep + [a for a in deep if a not in push and a not in keep and a in pt and len(pt[a]) >= 2 and pt[a] != main]
                 push = [a for a in deep if a not in keep]
             split = [a for a in deep if a not in push]
             if push and split:
