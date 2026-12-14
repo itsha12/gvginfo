@@ -11,8 +11,17 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 Answered 13 Dec: R-1151 to R-1178 (the stay and its start; round 9 landed at his authority; round 10's five, Men v
 NwAy's start at about 10:43, a returned first flag starts R-546's clock; doors stay their whole area, Meditation's
 front door is the flag run side, its collapse routes retyped). Round 10 building at his word (builders A to G).
-**Nothing waits on his ruling now.** Waiting on a free session slot: lanes N5, N6, N7, the filer, a fresh builder A
-(after Fable 66's 2b read). Landing round 10 needs his yes; his standing authority ends 04:00 UTC 14 Dec.
+**One item waits on him (Fable Analysis 67, batch-read-5.md s8):** five of his held results stored now, as facts
+only, beside the decisions they describe (no wording, no verdict, no win chance; nothing reads them until he says the
+kind is ready): (1) holding the stand while up as their runner sets off: going out to meet him stopped his flag about
+24 points more often, no cost seen (74 v 93); (2) our runner pushed by theirs: one or two helpers, 7 points fewer
+deaths and 8 more flags in, three or more lost a helper for nothing (367 v 731); (3) their split on our NPCs as their
+runner sets off: sending ours anyway brought our flag in 52 points more often and theirs 33 more, keeping him home a
+third of a kill and no NPCs saved (814 v 572); (4) their split with no monk: meeting it with as many or more and a monk
+lost about half an NPC less in three minutes (128 v 263); (5) a split sent while behind on flags lost about a third of
+a player more than one sent ahead (3,480; a cost). Options: round 10 (its trial has not run), round 11, or not at all.
+Recommended: round 10 (sizes only, no new reading); each addition is one more thing the trial must show unchanged.
+Six more need a new reading first and go on the grid for a later round. Landing round 10 needs his yes.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
