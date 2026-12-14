@@ -1414,8 +1414,8 @@ def split_plays(M, K):
                 # collapse and a join whose players trade blows on the walk in). The ground stays: a player who comes onto their ground for the split and
                 # fights nobody else has joined it, near the fight or not (his mark, Classic and correct, Men v NwAy 13:28: NwAy's AoB Derv and Stand Mes
                 # join the split at Men's back door while its Dervish is in Men's pit, f1-c19f-30)
-                def other_fight(z, j, u0, u9):
-                    fight = (set(memb[j - 1][0]) | set(memb[j - 1][1])) - {z}
+                def other_fight(z, j, u0, u9, extra=()):
+                    fight = (set(memb[j - 1][0]) | set(memb[j - 1][1]) | set(extra)) - {z}
                     up_ = lambda a, u: bool(M.AL[a][u]) and bool(M.P[a][u])
                     def in_(u):
                         if not up_(z, u): return True
@@ -1424,6 +1424,21 @@ def split_plays(M, K):
                     held = any(z in f["ids"][m.team(z)] and f["ids"][3 - m.team(z)] and not ((f["ids"][1] | f["ids"][2]) & fight)
                                for u in range(u0, min(u0 + JOIN_S, T) + 1, S_) for f in M.fights(u))
                     return held and not any(in_(u) for u in range(u0, min(int(u9), T) + 1, S_))
+                # Round 10, item 5's mend, step 2 A (Fable Analysis 73's batch read 11b; R-1124 (2) and (3): "strung out at one door ... is one split, though its
+                # players are out of casting range of each other", "a player is on the split from when he arrives"; his mark f1-c19f-30): a split-side joiner who,
+                # in the part he arrives in, stands at the split's own door or its footmen, or in the enemy's pit or base having last passed that door, is not
+                # "held in another fight" (Book v Crew 13:50, hdm v Men 24:08, hold v OG 20:50, NwAy v Men 21:22), and when a defender is tested he counts among
+                # this fight's players. An exemption inside B4's test only: a split player at the other door, in the field or on his own side is read as B4 reads him
+                def by_door(z, u0, u9):
+                    if not way: return False
+                    for u in range(min(int(u0), T) - min(int(u0), T) % S_, min(int(u9), T) + 1, S_):
+                        if not (M.AL[z][u] and M.P[z][u]): continue
+                        dp = M._deep(z, u)
+                        if not dp or dp == "field": continue
+                        door = DOOR_OF.get(dp)
+                        if dp in ("pit", "base") and M.lane(z, u): door = M.lane(z, u) + " door"
+                        if door == way: return True
+                    return False
                 def away(z, sd, j, u0):                   # a joiner not on the split's ground at any reading of his first JOIN_S on it
                     def there(u):
                         if not (M.AL[z][u] and M.P[z][u]): return True
@@ -1456,9 +1471,10 @@ def split_plays(M, K):
                     S1, D1 = list(memb[q][0]), list(memb[q][1])
                     died = lambda z, a1=a1: any(a1 - JOIN_S <= td <= a1 + S_ for td in st.death_times.get(z, []))
                     why = {}
+                    byd = {z for z in S1 if z not in S0 and by_door(z, a1, b1)}
                     for sd, (L0, L1) in enumerate(((S0, S1), (D0, D1))):
                         for z in [z for z in L1 if z not in L0]:
-                            r_ = back_from(z, sd, q) or ("res" if fell_rose(z, a1) else None) or ("away" if away(z, sd, q, a1) or other_fight(z, q, a1, b1) else None)
+                            r_ = back_from(z, sd, q) or ("res" if fell_rose(z, a1) else None) or ("away" if away(z, sd, q, a1) or (not (sd == 0 and z in byd) and other_fight(z, q, a1, b1, byd if sd == 1 else ())) else None)
                             if r_ is None: continue
                             why[(sd, z)] = r_
                             if r_ == "away": L1.remove(z); memb[q][sd].remove(z)      # not of this part of the fight either: the next change does not see him leave it
@@ -1487,6 +1503,10 @@ def split_plays(M, K):
                             elif o["q"] > c["q"] and ts < td: c["k_judge"] += len(o["came_s"]); c["first"] = "split"
                             elif o["q"] <= c["q"]: c["first"] = "split"
                         c["n_judge"] = c["n1"]
+                        # step 2 C (batch read 11b; R-441, R-511 "the split as it then stands"): the split as it stood at his turn second counts the split
+                        # players who leave in this change but were still on the fight then (Book v hook 15:38: hook's Ritualist turned for two, a join)
+                        last_on = lambda z: max((times[j] for j in range(len(times)) if times[j] <= c["a1"] and z in Ss[j]), default=None)
+                        c["k_judge"] += sum(1 for z in c["left_s"] if last_on(z) is not None and last_on(z) >= td)
                     if c["came_s"]:
                         ts = c["ts"] if c["ts"] is not None else c["a1"]
                         for o in ch:
@@ -1512,9 +1532,9 @@ def split_plays(M, K):
                     lost_c, kill_c = sum(1 for td, _ in dA if a1 <= td <= c1), sum(1 for td, _ in dD if a1 <= td <= c1)
                     pit_c = sum(1 for td, _, pit in npc_ev if pit and a1 <= td <= c1)
                     npc_c = sum(1 for td, _, _ in npc_ev if a1 <= td <= c1)
-                    nums = f"{rk0} v {rn0} becomes {rk1} v {rn1}"
+                    nums = f"{k0} v {n0} becomes {k1} v {n1}"      # step 2 D (batch read 11b): one count, the membership, not the numbers as read
                     names = lambda L: ", ".join(role[z] for z in L)
-                    kwc = dict(size=rk1, defenders=rn1, group="split", change=True, of=[tm, int(p0)], at=int(a1))      # of: the split it belongs to (its team, and the start of the fight as told): each change is a decision of its own in the data (R-514), shown in the split's row
+                    kwc = dict(size=k1, defenders=n1, group="split", change=True, of=[tm, int(p0)], at=int(a1))      # of: the split it belongs to (its team, and the start of the fight as told): each change is a decision of its own in the data (R-514), shown in the split's row
                     order = c["first"] is not None
                     tt = lambda o, f: o[f] if o[f] is not None else o["a1"]          # a turn not read is taken at the arrival
                     other = lambda f, g: min((tt(o, f) for o in ch if o[g] and abs(o["a1"] - a1) <= JOIN_S), default=None)
