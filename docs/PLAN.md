@@ -149,7 +149,63 @@ the reading of the game plan (round 4, R-955), and advice on game plans (round 5
 turtle is rare and reads "too few to call" today). Its hall decisions and the rest of "Family 4: what it is to hold"
 stand as written.
 
-After the report holds every part: the query tool (`ask.py`) is rewired to the engine (R-845).
+**The plan from round 10 on (R-1190 to R-1192; his order of 14 December 2026, agreed in the Fable talk on next
+steps).** The rounds are an order, not walls: anything that can run in parallel does, and each item lands when it
+passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
+
+*Round 11, the foundation (four items and the flag records, landed separately).*
+1. **The flag set-off:** the second a player leaves the fight to go home for a flag. A player drifting with his team
+   is read as already gone, so a single run is told as an early double (Book v hook 18:38,
+   https://tolkano.com/match/1790011054270814; 4:06, https://tolkano.com/match/1794607892584574). Built by reading the
+   act (the pace of a walk home against a drift), no "main group" asked. Test: his 63 flag rows keep their seconds;
+   the count on all 82 first.
+2. **Two groups:** a team on the enemy's side in two groups, the bigger fight told and the other group missed (Men v
+   hold 14:13, https://tolkano.com/match/1793564937212998); with it, who counts as on a split or defending it when he
+   arrives late from home or the base res (the rows that failed the most builds, `stopped-builds-count.md`). Built by
+   adding the missed group as its own split record, the rows already told left untouched (R-1134's unit). Test: the
+   six owed rows (R-1190); no row he marked correct moves; a row it cannot meet goes to him as a GvG question.
+3. **Doors and ways:** where a team is going, identified only (comparisons are hypotheses): a run's door out and
+   back; a split's route to the enemy base (through mid, the collapse route, a teleporter); the way a collapse comes.
+   Three builds. May need routes drawn by him (collapse routes on four halls; Imperial Isle's doors): confirmed first.
+4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them, read from one swing landing on two
+   or three NPCs. A count, then a small execution build.
+5. **Flag records:** a flag dropped to answer a split (whose drop, how long it lay, whether it was lost); double runs
+   and a flag held in hand, stored as decisions. After the set-off mend, which names a double.
+
+*Round 12, what decides games.*
+6. **Fights:** the errors read at a spike today, expanded and read across whole fights, so the even fights with no
+   decision attached are explained. He gives input at its design. The runner's half of positioning goes inside it or
+   is left out.
+7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view.
+8. **The price fit's preparation**, so round 13 is the fit itself.
+
+*Round 13, the price.*
+9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.
+10. **Held results stored beside their decisions** (R-1183).
+11. **The win-rate coverage map:** where the win chance moves in an average match, by kind of spot; for each, whether
+    a play names it, a tested hypothesis speaks to it, execution explains it. Not built before the fit.
+
+*Round 14, what is missing.*
+12. **What a build wants** (a split build, an eight on eight build), measured from the line-up, with his corrections.
+13. **Review of the coverage map and new hypotheses,** from the map's largest uncovered rows and from a new commentary
+    or blind set of his (the held-out test).
+14. **The opening on Warrior's Isle and Burning Isle.**
+15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost
+    (the runner's usual run time), H57 ("held in base" on a run), the H6 cut (the monks' energy band on a numbers
+    play), H34 ("push in from the stand" as a decision).
+
+*Round 15, the report.* 16. **Report wording.** 17. **The graphs** (flag advantage and death penalty over the win-rate
+graph) and the filter for the most impactful decisions.
+
+*Round 16, the close.* 18. Fetch of remaining matches; final training if necessary. 19. Clean-up of GitHub and Claude
+files; clean-up of the site. 20. The engine to a private repository, the site to a public one (GitHub's free run
+minutes for a private repository checked first).
+
+**Put off, parked, dropped, replaced (R-1192; the list is not complete by his word, a sweep is owed).** Put off: the
+fall back (giving ground) and with it H19; who waits at the res shrine; the openings on Frozen Isle and Isle of Wurms.
+Parked: the query tool (`ask.py`, R-845). Dropped: how a team comes out after a base res; the morale boost as its own
+execution event. Replaced: the last minutes' view, by the final Lord play. Maybe left out: the runner's half of
+positioning. **Owed to this section:** section 12's rows still carry the rounds given before R-1191 and R-1192.
 
 ## 9. His answers (2026-11-30; R-903, R-904)
 Standing: **the plan as a whole**, yes; **Family 4 in three parts** (section 8), yes, amending R-889; **no marking

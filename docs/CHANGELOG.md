@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Fable, the talk on next steps filed)
+- R-1190 (round 10 may land with the six two-group rows owed; they are round 11's two-groups tests), R-1191 (the plan after round 10, rounds 11 to 16, in his order) and R-1192 (put off, parked, dropped, replaced). PLAN section 8 carries the plan and the list; HANDOFF's Open for Denning and next ruling (R-1193). Owed: PLAN 12's rows still carry their old rounds; a sweep for more put-off items, put to him. Documents only.
+
 ## 2026-12-15 (Opus, batch read 16 filed)
 - HANDOFF: batch read 16's Decided lines (item 8a as worded withdrawn, the record follows the part-run and held-at-home readings; 8b a print first; the set-off fault a print first; 8c stands; a defender counted from the second he is in the split's fight, a trial); State: 8c on `r10-a-8`, item 6 re-run on `r10-e2`, A11, B11, P-setoff running; batch read 15 moved to the archive (documents only).
 
