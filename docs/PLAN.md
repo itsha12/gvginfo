@@ -158,26 +158,36 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    is read as already gone, so a single run is told as an early double (Book v hook 18:38,
    https://tolkano.com/match/1790011054270814; 4:06, https://tolkano.com/match/1794607892584574). Built by reading the
    act (the pace of a walk home against a drift), no "main group" asked. Test: his 63 flag rows keep their seconds;
-   the count on all 82 first.
+   the count on all 82 first. With it (R-1193): the last second anybody could still set off for a run (R-1018's
+   replacement for the 30 s question).
 2. **Two groups:** a team on the enemy's side in two groups, the bigger fight told and the other group missed (Men v
    hold 14:13, https://tolkano.com/match/1793564937212998); with it, who counts as on a split or defending it when he
    arrives late from home or the base res (the rows that failed the most builds, `stopped-builds-count.md`). Built by
    adding the missed group as its own split record, the rows already told left untouched (R-1134's unit). Test: the
-   six owed rows (R-1190); no row he marked correct moves; a row it cannot meet goes to him as a GvG question.
+   six owed rows (R-1190); no row he marked correct moves; a row it cannot meet goes to him as a GvG question. With
+   it (R-1193): when a split left (the seconds from the defenders turning for it until it pulls out; defenders who
+   keep chasing a split that has gone).
 3. **Doors and ways:** where a team is going, identified only (comparisons are hypotheses): a run's door out and
    back; a split's route to the enemy base (through mid, the collapse route, a teleporter); the way a collapse comes.
-   Three builds. May need routes drawn by him (collapse routes on four halls; Imperial Isle's doors): confirmed first.
+   Three builds, with Isle of Solitude's teleporter (R-877) and Isle of Weeping Stone's gate (R-312, R-315). May need
+   routes drawn by him (collapse routes on four halls; Imperial Isle's doors): confirmed first.
 4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them, read from one swing landing on two
    or three NPCs. A count, then a small execution build.
 5. **Flag records:** a flag dropped to answer a split (whose drop, how long it lay, whether it was lost); double runs
-   and a flag held in hand, stored as decisions. After the set-off mend, which names a double.
+   and a flag held in hand, stored as decisions; the flag brought into a fight (R-1085) and the two unread forms of
+   keeping eight (the team behind does not run; nobody caps first; R-1095); snares and knockdowns on a runner by
+   where they land (R-288, R-1193). After the set-off mend, which names a double.
 
 *Round 12, what decides games.*
 6. **Fights:** the errors read at a spike today, expanded and read across whole fights, so the even fights with no
    decision attached are explained. He gives input at its design. The runner's half of positioning goes inside it or
-   is left out.
-7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view.
-8. **The price fit's preparation**, so round 13 is the fit itself.
+   is left out. Inside it too (the sweep, R-1193): setups, Spell Breaker and interrupts as figures; spikes saved;
+   energy over a fight; the prot by name and Infuse Health on each kill attempt; the res cast in detail (finished,
+   interrupted or cancelled, the Aegis on it, their interrupts in reach: his "make sure that's in the engine").
+7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view. With it: L-1 and
+   L-2 (HANDOFF) and the three pit figures measured again (R-873).
+8. **The price fit's preparation**, so round 13 is the fit itself: DIRECTION's "for the next fit" lists (the faults,
+   the inputs to try, the price's parts by rule), each row's Usual and Faults joining after the fit (R-1171).
 
 *Round 13, the price.*
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.
@@ -186,10 +196,13 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
     a play names it, a tested hypothesis speaks to it, execution explains it. Not built before the fit.
 
 *Round 14, what is missing.*
-12. **What a build wants** (a split build, an eight on eight build), measured from the line-up, with his corrections.
+12. **What a build wants** (a split build, an eight on eight build), measured from the line-up, with his corrections;
+    with it the decision to split at all, advice on game plans and answering a turtle (Family 4).
 13. **Review of the coverage map and new hypotheses,** from the map's largest uncovered rows and from a new commentary
-    or blind set of his (the held-out test).
-14. **The opening on Warrior's Isle and Burning Isle.**
+    or blind set of his (the held-out test); the fifteen old figures dropped from the tactics page (R-896) as
+    hypotheses; the three blind situations left of the flag proposals (when to send the first runner, no flag sent
+    while their boosts land, a held team's flag) in the blind set.
+14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
 15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost
     (the runner's usual run time), H57 ("held in base" on a run), the H6 cut (the monks' energy band on a numbers
     play), H34 ("push in from the stand" as a decision).
@@ -201,10 +214,12 @@ graph) and the filter for the most impactful decisions.
 files; clean-up of the site. 20. The engine to a private repository, the site to a public one (GitHub's free run
 minutes for a private repository checked first).
 
-**Put off, parked, dropped, replaced (R-1192; the list is not complete by his word, a sweep is owed).** Put off: the
-fall back (giving ground) and with it H19; who waits at the res shrine; the openings on Frozen Isle and Isle of Wurms.
-Parked: the query tool (`ask.py`, R-845). Dropped: how a team comes out after a base res; the morale boost as its own
-execution event. Replaced: the last minutes' view, by the final Lord play. Maybe left out: the runner's half of
+**Put off, parked, dropped, replaced (R-1192; the sweep's nine, R-1193).** Put off: the fall back (giving ground) and
+with it H19; who waits at the res shrine; the openings on Frozen Isle and Isle of Wurms; breaking out of a team held
+in its base (looked at again once the fetched matches are trained); footmen as a target; healing on pit NPCs by which
+NPC; half-running back on a split. Parked: the query tool (`ask.py`, R-845). Dropped: how a team comes out after a
+base res; the morale boost as its own execution event; chains along the flag lead (a hypothesis if he wants it).
+A permanent limit: a runner killed before he picks up his flag cannot be read. Replaced: the last minutes' view, by the final Lord play. Maybe left out: the runner's half of
 positioning. **Owed to this section:** section 12's rows still carry the rounds given before R-1191 and R-1192.
 
 ## 9. His answers (2026-11-30; R-903, R-904)
