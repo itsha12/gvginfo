@@ -892,6 +892,152 @@ spikes a 7 Monk in reach with energy starts Infuse Health on the target in 36% (
 - To the grid, for a later round (not round 10): item 2 (Aura up before the hammer) and item 4 (Bull's Strike into a
   kill attempt) are facts beside an execution row.
 
+## Batch 10 (13 and 14 December; the held rows run again on round 9's engine; source Fable Analysis 69's batch read 7, section 1, and the hand-ins `hyp-lane4b.md`, `hyp-lane4c.md`, `hyp-lane4d.md`, which it corrects)
+
+The filed scripts, unchanged, on round 9's engine (main's `tools/replay_analysis/` as at 7540495f, the same as
+335ec07 and cb0aa72) and the same 1,007 counted games; the tables needing a whole-game pass were made on GitHub's
+Lane pass (runs 49185298500 and, for T2b's split by bar, 49192628985). The fight state that holds cases alike, the
+steady price and J3's win-model series stay batch 18's (R-1055): no win points are read. No ruling's example applies
+to a rerun. Ranges are as each filed row's. **Round 9's sizes are now the sizes quoted; the filed ones stand beside
+them.** Batch 8's section "The held rows on round 9" holds lane 4b's part in full; this batch gives every row its
+line.
+
+**Changed:**
+- **H34.** The spots grew from 795 to 1,085 (601 matches), because round 7 rebuilt the fights behind "up from kills at
+  the stand". His line holds for NPCs: with their base res under 30 s off a push into their base gains none (+0.07,
+  59 against 98; filed +0.14, 36 against 86); 30 to 60 s +0.63 (64 against 92; filed +0.74); over 60 s +1.32 (98
+  against 140; filed +1.39). The flag cost is larger over 90 s: own flag in -29 points, theirs -41 (245 against 337;
+  filed -25 and -34). **New: with the res under 30 s off, the push gains kills before the res, +0.52 (+0.19 to
+  +0.84); filed +0.31, not clear.** It is a new figure on a pool that grew by a third: **it is not said to him until
+  ten a side are read** on the under-30 s pushes (an Opus builder, from lane 4b's case file, each with link and time).
+
+**Stand, with today's figures inside the filed range (today; filed):**
+- **H6:** +0.33 kills in 60 s, 1,714 against 1,727 edges; filed +0.31, 1,520 against 1,505. **H6 cut:** one monk at
+  28 or under against none +0.37, 523 against 3,131 (inside one match +0.35); filed +0.38, 446 against 2,772 (+0.40).
+- **H9:** their flag in -23.9 points, 74 against 93; filed -23.5, 74 against 92.
+- **H19:** staying, kills +0.55, own NPCs lost -0.55, 158 against 149; filed +0.53, -0.54, 159 against 145.
+- **H30:** sending, our flag in +52, theirs +33, 814 against 572; filed +52, +34, 809 against 566.
+- **H32:** one or two helpers against none 367 against 731 held (1,552 pushes in 569 matches); stands as filed.
+- **H43:** the share of 60 s with an own death by the lower monk's band 46.0, 34.9, 27.7, 21.8%; 12 or under against
+  39 and over +14.8 points, 578 against 14,088; filed 45.3 / 34.9 / 27.8 / 21.8%, +14.2, 579 against 14,159. Parts B
+  to D read attempt pools made while two of their tables were still batch 18's.
+- **H43b-eight:** back to eight at 30 s, resed within 10 s against down over 30 s +63.6 points, 508 against 393;
+  filed +63.6, 511 against 397.
+- **H44-H45:** the ratio met +0.244 attempts, 2,739 against 2,659 (filed +0.249, 2,773 against 2,685); five or more
+  in range against two or fewer +0.477 (filed +0.488); 149 of 165 H44 verdicts unchanged (Dazed now too few; own
+  lower monk 29 to 38 now no difference). H45: spike builds 15.4% of attempts against 1.7%, 707 against 841; filed
+  15.3%, 708 against 849; all 35 verdicts unchanged.
+- **H35-order:** a missed interrupt +7.9 points of kill share (1,652 against 13,122), a prot not landed by 2 s +10.1
+  (7,772 against 7,189), a heal +5.1 (3,584 against 6,831); identical to filed, and **the count owed is now given**.
+  Prot first, not his order.
+- **H25:** with a snare the attacker dead 30% against 11%, 307 against 94 (filed 30% against 10%, 302 against 97);
+  without a snare 193 against 357 (filed 218 against 364); 1,589 lone attackers in 613 matches (filed 1,620 in 614).
+- **H47-second:** deaths 3.11 times out of reach, 3.10 on -16% in reach, 4.28 with the lower monk at 12 or under;
+  filed 2.99, 3.2, 4.25.
+- **H47-habit:** on death penalty in reach +0.197 deaths a minute, 376 team-matches; filed +0.191, 382. The row's
+  +0.23 and +0.08 are its Test 6, which was not run again.
+- **H47b:** cut off from a monk with two or more of their damage dealers in reach, deaths 6.31 times in front and
+  6.72 behind or beside; filed 6.22 and 6.65. As a team's habit no cell costs deaths: closed, as filed.
+- **H48-second:** a hindered damage dealer lands 0.59 times the big hits, 6,113 minutes against 52,944; filed 0.59,
+  6,181 against 53,481.
+- **H49:** two or more damage dealers down, kills kept 0.11 to 0.16 of the rate at none (pure spike 0.12); 3,264 s in
+  66 matches; filed 0.11 to 0.16 (0.13), 3,186 s in 65.
+- **H56:** NPCs lost in 3 minutes -0.49, 128 against 263; filed -0.45, 141 against 277.
+- **H57:** through them, runner dead +5.2 points, flag in -9.5, 192 runs; a run after they pull out +21.6 points over
+  chance (294); filed 193, +20.5 (292).
+- **H61:** a team falling back takes +0.56 deaths in the next 60 s (+0.33 to +0.80), from bursts and pressure, 585
+  falls against 417 stays (545 matches); filed +0.64, 635 against 430. Still holds, a little smaller.
+- **H60 (J3, the count owed):** 1,993 team-matches with a habit in 43 guilds; overheal by habit holds on energy, the
+  monks at 28 or under 16.9% of the time against 21.9% (filed 21.8%). **Efficiency by habit still saves no deaths;
+  the cells that moved go against his claim: the efficient guilds die slightly more (+0.028 burst deaths a minute,
+  strength held).**
+- **T6b:** flag lead at 2 minutes +0.35, kills -0.65, their pit NPCs -0.45, 254 against 796; filed +0.35, -0.69,
+  -0.45, 251 against 795.
+- **T10:** a split sent behind loses +0.32 players against ahead (406 held), +0.22 against level (541), 3,480
+  splits; filed +0.29 (421), +0.19 (564), 3,609.
+- **T1-A:** identical figures (40 s sooner to our cap, +0.36 flags at two and four minutes, 4,278 caps); only the
+  shuffled ranges moved, and 14 of 816 border verdicts with them.
+- **T2b, first half:** a Ritualist alone over the line kills 0.35 a minute, +0.186 over not met (held); filed 0.34,
+  +0.177. **By bar:** the hybrid is 0.41 of a damage dealer (95,355 rows), held +0.169; filed 0.39 (100,176), +0.161.
+
+**Stand, identical to filed:** H1, H2, H5, H12, H21-cost, H42, H46, H52a, H58, F2, H35-Aegis.
+
+**Still wrong:** H47-reach, -0.079 (filed -0.078).
+
+**Not run again yet:** T2c (its script was still running when lane 4d handed in); a line for the next batch.
+
+**Decided for the reruns (his to overrule, R-899):** a rerun owes no month split for the eight rows that fade in
+November, and no ten a side, except H34, whose pool grew by a third.
+
+## Batch 11 (14 December; source Fable Analysis 69's batch read 7, sections 3 to 5, and the hand-ins `lane-n2b-n5d.md`, `lane-n6.md`, `lane-n6c.md`, `lane-w7.md`, which it corrects)
+
+Round 9's engine (main's `tools/replay_analysis/` as at cb0aa72, the same as 335ec07), the 1,007 counted games; the
+per-second reads on GitHub's Lane pass (runs 49190345957 for N2b, 49184410329 for N6c, 49191542726 for W7); N5d is a
+script over lane N5's extract. Every result is a reading of what teams usually got, not advice (R-904). No win points
+(R-1055). Ranges 95%, drawn by whole games.
+
+**H3b. A snare left on when it could be taken off: the choice held, small; his no-spike death too few.** A snare from
+them that a team mate could take off inside 3 s (the engine's chance reading, R-703): still on at +3 s goes with **+1.3
+points of his death in the next 9 s** against taken off (+0.1 to +2.6; the same player in the same match, his monks'
+reach held; 1,082 against 1,785). About one death in 75 snares. Across games +1.9 (leans).
+- **His words ("snares not cleaned" leading to a death with no spike): too few.** 9 such deaths inside one match (2
+  against 7). Across games +0.7 points (leans).
+- Out of his monks' reach it leans across games (+5.9); inside one match 17 a side, too few.
+- 2,024 snares could not be taken off, mostly with every right removal out of reach (737) or not ready (328).
+- Teams chose whom to clean; the hold removes the player and the game, not the moment. Return and Flail are left out
+  (R-128); monks by bar (R-698); his three named snares are counted.
+- H3b moves from "a rate held; the choice untested" to "the choice held, small; his no-spike death too few". To the
+  grid's execution row: a snare left on with a removal ready is a why of a death, not a decision.
+
+**H21-cost: an added line, on N5d's runs (the slack check).** On our first run into their hold with none of ours out,
+**less slack goes with their boost landing more often: each 10 s more slack stops their boost 9.5 points more often**
+in the 90 s window (+4.2 to +14.9; 174 runs; the fight at the set-off held; +9.7 with the run's own time left out of
+the runner's usual time). The last 10 s that fit stop 57%, against 87% with 30 to 50 s to spare. Over the whole two
+minutes +2.6 (leans).
+- **The two lines rest on different runs.** The filed line (a run in the last 10 s that fits stops their boost as
+  often as one a minute early; 42 against 186) is every run. The added line is our first run into their hold, where
+  they stand at the stand waiting. So: **"it fits" is enough when the stand is not held against us; into their hold
+  it is not, and each 10 s of slack is worth about ten points of their boost.** Both are readings, not advice.
+- Kept with it as a test: BcS v cope 9:36, slack 1 s, their boost landed (https://tolkano.com/match/1791748259345577
+  at 9:36).
+
+**H21-kills (N5d): by the clock, no difference (unchanged); by slack, holds** (+9.5 points per 10 s on the 90 s
+window, the line above).
+
+**N6c. Breaking out of a held base: a count on the mended reading; ten a side failed (3 of 10); the rule is changed and
+run again.** On batch 8's reading, his two examples read as he marked them (TFS v 옷옷옷옷 0:36, four out, lost first;
+cope v Team 9:56, a break-out, not met), but in his cell (four or five out, nothing lost) only 3 of the 10 drawn fit a
+held team breaking out: counting the whole living team also counts a split that stood at the enemy's base through the
+hold (109 of the 138 have two or more on the enemy's side). Clean of round 10's limits: 9.
+- **The rule now (his meaning, from his own examples, not a new question to him):** out = a player who stood inside
+  his own base at some second of the held stretch and is past its doors at +15 s. It adds no cut-off.
+- **Next:** one Lane pass; his two examples first (TFS must read four or five out, lost first; cope v Team a break-out,
+  not met); then ten a side again. If TFS reads two out, the pass stops and TFS's eight are printed by place every 2 s
+  from 0:30 to 1:05; no gap is added to pick them up (R-465).
+- If his cell stays near 9, N6c is filed as a count and waits for round 10's split and main-team items.
+
+**N6b. Who waits at a base res: the 22 were counted, not read.** Of 540 base res moments with one of theirs in casting
+range of the shrine, the waiting team lost a player at the shrine in 22. Nothing to judge yet: they are printed one by
+one (link and time, how many waited and who, who died and how soon after the res, what killed him, how many came back
+at that res), with the 161 one-player cases marked, for the next batch. 22 is too few to cut.
+
+**W7. The route of a run: the casting-range label does not hold; the door taken does.** W7's label (the runner's path
+from pickup to cap comes within casting range of their main team, or never does) reads all five of his "round" runs
+(HM18, HM25, HM42, HM44, HM47) as "through"; its "round" side is their team being elsewhere, not a route. **It is
+dropped.** The door the run leaves its own base by reads all five as his back door, and HM24 as the front. **That is
+the reading.** Back door: 299 of 9,643 counted runs (3%, 170 games), read on three halls only (Isle of Jade, Isle of
+Meditation, Druid's Isle).
+- **The comparison is named, not run:** runs picked up with their push in our base, on those three halls, the back
+  door (91 runs in 72 games) against the front; runner killed, capped, seconds from pickup to cap, their boost
+  stopped; held: the hall, players alive each side at the pickup, which door their push stands at. A runner takes the
+  back door when the front is blocked, so the sides differ in the spot, not only the choice. Under 30 a side in a cell
+  is too few. His calls are the ten a side's first rows.
+- **Waits:** HM44's cost (the fight the runner left, "HC four on three") needs each fight's own players (round 10,
+  item 7); every other hall needs the route field (item 9) or its doors drawn. For the Reading lane's list (a check):
+  Imperial Isle reads 1,186 of 1,214 pickups as outside the base; the flag spawn is likely outside the drawn base.
+
+**Not a result:** the Lord push print (round 11's print; its question waits on one count).
+
 ## Filed 5 to 7 December
 
 ### Where every result that held, leaned or was a trade lives

@@ -5,6 +5,13 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, RESULTS batches 10 and 11)
+- RESULTS "Batch 10" (Fable Analysis 69's batch read 7, section 1; lanes 4b, 4c, 4d): the held rows run again on round 9's engine, the filed scripts unchanged; every row stands (24 within the filed range, 11 identical, H47-reach still wrong) but H34, changed (pool 795 to 1,085; new: kills before a res under 30 s off +0.52, not said to him until ten a side are read). T2c not in: owed.
+- RESULTS "Batch 11" (sections 3 to 5; lanes N2b, N5d, N6, N6c, W7): H3b's choice held, small (+1.3 points); H21-cost's added line (+9.5 points of their boost stopped per 10 s of slack into their hold); N6c's ten a side failed (3 of 10), its rule mended to his meaning and run again; N6b's 22 owed as a print; W7 read by the door taken, the casting-range label dropped, one comparison named.
+- Results list: the rerun rows carry round 9's sizes with the filed beside them; H34 rewritten with both; H3b, H21-cost, H21-kills, breakout, q27 changed; W7 added. knowledge/results.md regenerated.
+- R-652 marked amended in part by R-1179 (a Lord visit from 21:00 on that ends before the play for 28:00 is set); DEFINITIONS "The Lord push" gains the line. PLAN 12: the route of a run, a break-out, who waits at a base res, the Lord push print's figures.
+- HANDOFF: round 10's "Decided by Claude" lines from batch read 7; the Lord question before 21:00 waits on one count, not on him.
+
 ## 2026-12-14 (Opus, RESULTS batch 9)
 - RESULTS "Batch 9" (Fable Analysis 68's batch read 6; lanes N2, N3a, N5d, N7 on round 9's engine): N2c holds (+0.19 kills a spike on the player at -16% or worse); H13 held in part (+0.39 further kills, pit or base); H3b a rate held (about five times), the choice waits on the removal-cast read; H11 no difference for the res itself; H21-kills no difference on the named window, H21-cost unchanged until the slack check; N7 items 1, 2, 4 held, item 5 a count with no benchmark mark.
 - Results list: four rows changed (H13, H3b, H11, H21-kills), five added (N2c, N7-1, N7-2, N7-4, N7-5); knowledge/results.md regenerated.

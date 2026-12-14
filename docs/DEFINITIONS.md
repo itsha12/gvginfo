@@ -546,7 +546,9 @@ energy, degen, execution; the last section says where every ruling no other page
   kill the pushers and not by a push of its own (R-641). It is a play of its own, of the pushing team, with the
   defenders' answer in it as the other team's side, told once for both (R-1179, amending R-644): it begins when the
   team's players in the enemy's base are on the Lord and ends when they leave the base, die, kill him, or the play
-  for 28:00 is set. The play it grew out of (the push into the base, the stay after a wipe, the split, the fight
+  for 28:00 is set. A visit to the Lord from 21:00 on that ends before the play for 28:00 is set is this play
+  (R-1179, amending R-652 to that extent); before 21:00 R-652 and R-656 stand until his word, a question that waits
+  on one count. The play it grew out of (the push into the base, the stay after a wipe, the split, the fight
   won) ends at the second it begins, so each second is in one play. Inside it are stored: the team without the
   stand stops running; who goes and what each hits; coming off the Lord and going back; who comes home, from where,
   with his seconds to spare; what the defenders do, each enchantment on their own Lord with its cost; attackers

@@ -12,8 +12,9 @@ Answered 13 Dec: R-1151 to R-1178 (the stay and its start; round 9 landed at his
 NwAy's start at about 10:43, a returned first flag starts R-546's clock; doors stay their whole area, Meditation's
 front door is the flag run side, its collapse routes retyped). Round 10 building at his word (builders A to G).
 **Answered 14 Dec:** R-1183, Fable Analysis 67's item: five held results stored as facts in round 10 ("Round 10"). Landing round 10 needs his yes.
-Nothing new from RESULTS batch 9 (Fable Analysis 68's batch read 6): builder A2's four stops are settled by his own
-rulings (R-1174, R-1094, R-350, R-510, R-563).
+Nothing new from RESULTS batches 9 to 11 (Fable Analysis 68's and 69's batch reads 6 and 7). One question waits on
+a count, not on him: "a team on your Lord before 21:00: told as the new play?" (batch read 7, section 6); it is put
+only with the count filled in (pushes before 21:00 with four or more defenders alive, or someone coming home).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -35,8 +36,10 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **The checkpoint's count** (PLAN 12, from the trial's plays): no play of either team in 6.2% of match seconds, no
   decision of either team in 2.0%; split 48.8% of team-seconds, flag 34.2%, numbers 34.0%.
 - **Round 8 is on main** (123c0c94). The documents clean-up is done (R-1146).
-- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 9 in RESULTS (batch 9, 14 Dec: lanes N2, N3a, N5d, N7;
-  N2b's removal-cast read to build on the Lane pass; N5d's slack check before H21-cost is touched).
+- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS. Batch 10: the held rows run again on
+  round 9, all stand but H34 (changed; its new kills line waits on ten a side); **T2c owed** (not in yet). Batch 11:
+  H3b's choice held, small; H21-cost's added line (slack, into their hold); N6c run again on the mended rule; W7 read
+  by the door taken. R-652 marked amended in part by R-1179. Owed: N6b's 22 printed; W7's comparison.
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - "Next" below is round 9's list as it stood; most of it is now on main. Round 10's list is in Open for Denning.
 
@@ -47,28 +50,26 @@ From Fable Analysis 68's batch read 6 (builder A2's step 2b; ENGINE_NOTES 14 get
 - A later joiner of a split is a team mate until he joins.
 - Dz v Team's split told 3:20 starts 2:41; hdm v HC's told 14:22 starts 14:12; Men v hold's told 20:20 starts 19:14.
 - The main team's group on the walk is the largest by players not on the split, until item 4 lands.
-- N2b's removal read is built, on the Lane pass. N5d changes nothing in H21-cost until its slack check is in.
 - No monk is marked against the Infuse benchmark; a ready interrupt unused on the three energy skills is no mark.
+From Fable Analysis 69's batch read 7:
+- Held rows rerun on round 9 quote round 9's sizes, the filed beside; no month split, no ten a side, but H34's.
+- H34's new line (kills before a res under 30 s off) is not said to him until its ten a side are read.
+- H21-cost reads on two pools: "it fits" is enough when the stand is not held against us; into their hold slack counts.
+- A break-out counts players who stood in their own base during the hold and are past its doors 15 s on.
+- The route of a run is read by the door taken; the casting-range label is dropped.
+- R-1179 covers a Lord visit from 21:00 on that ends before the play for 28:00; only before 21:00 is asked, once.
+- H19 is read from round 10's items 6 and 7; H34's push in is built with round 11's Lord push.
 
 ## Next: round 9 (its list goes to him once, with the coverage grid's four questions, R-913)
-1. From `docs/fable/fa52-read-1.md` section 4, "Round 9 starts with":
-   a. The defence on splits first (R-494, R-1147): step K's print (HC v cope: names from the stored label, a play cut
-      where the defenders change though the count does not), one Fable read, one build; done when f1-3d0f-13 passes,
-      the owed list is empty and the key reads 322 and 0.
-   b. The flag made ready, one design: option 3, the nine plays' clock, the short answers, the runner waiting for a
-      hand-on (R-1148), the 800, the play of no length.
-   c. The kinds the decision record lacks, put to him once before any is built (fa47 section 4).
-   d. The execution step, from M's third print.  e. Taking the fetched games in (the price's question).
-   f. From fa51 section 2: H29's stored words mended (`tested.py`); the wait after our cap carries TA's sizes (a stored
-      fact, R-496, R-1046); the push on a flagger checked for a pushed player holding no flag. From fa53 section 2:
-      TB's size on the answer to a split (a stored fact); a count of the split's arrival second, not a build.
-   g. The readability test's two gaps (`modelpage.py`, Report lane): the stand-in's seven weights named but not
-      printed; the Classic line not naming its failing row.
-2. Reading-lane checks (R-452, faults he did not rule on): fa53 (the push on a flagger names a player not carrying,
-   seven cases; `flagstate` reads a flag in hand at the stand with no carrier: Apes v Book 12:53, Men v Team 5:07) and
-   fa54 (`facts.h1_spot` counts a Monk or Prot with Word of Censure as a damage dealer; a flag run names a runner who
-   picked up later: the carrier not read at the play's opening second; `flagstate` names a carrier with no carry,
-   GW크 v DUM 2:11; a flag put down at the stand with its carrier 6,600 away, hdm v Dz 3:54).
+1. From `docs/fable/fa52-read-1.md` section 4: a. the defence on splits (R-494, R-1147: step K's print, one read, one
+   build; done when f1-3d0f-13 passes and the key reads 322 and 0). b. The flag made ready, one design (option 3, the
+   nine plays' clock, the short answers, the hand-on wait R-1148, the 800, the play of no length). c. The kinds the
+   record lacks, put to him once (fa47 s4). d. The execution step (M's third print). e. Taking the fetched games in.
+   f. H29's stored words (`tested.py`); TA's and TB's sizes as stored facts (R-496, R-1046); the push on a flagger
+   with no flag held; a count of the split's arrival second (fa51 s2, fa53 s2). g. `modelpage.py`'s two gaps.
+2. Reading-lane checks (R-452): fa53 (the push on a flagger names a player not carrying; `flagstate` reads a flag in
+   hand at the stand with no carrier: Apes v Book 12:53, Men v Team 5:07); fa54 (`facts.h1_spot` counts a Monk or Prot
+   with Word of Censure as a damage dealer; a run names a later picker; GW크 v DUM 2:11; hdm v Dz 3:54).
 3. `round-8` and its five branches stay until he has marked round 9's first report.
 4. For Fable (fa48 s3, s4): check 11 to 13's now text; DEFINITIONS' Counting players, Splits and Similar cases.
 
