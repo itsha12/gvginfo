@@ -60,18 +60,18 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   https://tolkano.com/match/1793213287633406 at 15:05 and 15:33.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 12 (FA68 to FA74) and the marks of 14 Dec: their lines, word for word, in
-`docs/archive/handoff-decided-2026-12.md`.
-Batch read 13 (FA75): step 4b part 1's switch is withdrawn: no play reads the parts' label. The label stays a stored
-fact (R-496), frozen, its four faults listed in batch read 13 section 2; no further step of round 10 is spent on the
-name. Step 4b part 2: `main_team` stays the old name. Where a whole team is on the enemy's ground, a part of two or more
-that is not the part most of the named players stand in is a split; a held split player who has walked to that part has
-left the split; a named part of one player changes nothing. R-1189's line in the label is wider than his answer (three
-out, three at home); five out with the 7 Monk is R-1132's main team of five: noted on the label, not built. R-1124 (2)
-joins the players of one split; it does not make a split and the team coming in behind it one part (Dz v Team 6:44);
-batch read 12's table line on it is withdrawn. Book v hook 14:22 to 17:28 is one split of Book's four outside their held
-base (R-506, R-1132); batch read 12's "two splits" is withdrawn and Book v hook leaves item 3's tests. Item 3's play
-half is B2's step 2 as built, shown by a print.
+Batch reads 6 to 12 (FA68 to FA74) and the 14 Dec marks: word for word in `docs/archive/handoff-decided-2026-12.md`.
+Batch read 13 (FA75): step 4b part 1's switch withdrawn: no play reads the parts' label. The label stays a stored fact
+(R-496), frozen, its four faults in section 2; no further step of round 10 is spent on the name. Step 4b part 2:
+`main_team` stays the old name. Where a whole team is on the enemy's ground, a part of two or more that is not the part
+most of the named players stand in is a split; a held split player who has walked to that part has left the split; a
+named part of one player changes nothing. R-1189's line in the label is wider than his answer (three out, three at
+home); five out with the 7 Monk: R-1132's main team of five: noted on the label, not built. R-1124 (2) joins the players
+of one split; it does not make a split and the team coming in behind it one part (Dz v Team 6:44); batch read 12's table
+line on it withdrawn. Book v hook 14:22 to 17:28 is one split of Book's four outside their held base (R-506, R-1132);
+batch read 12's "two splits" withdrawn; Book v hook leaves item 3's tests. Item 3's play half is B2's step 2 as built,
+shown by a print. `held_out` (R-506 as built) reads every player of a held-in team who is outside the base, not only
+those who walked out of it; Book v hook is the case (two visits inside one split, 14:38 to 15:06 and from 15:38).
 Builder B7 (item 5 step 2; batch read 13: they stand): a defender's turn for the leaver count is no later than the first
 reading of his unbroken stay on the fight (no new number). "The split's own door" is the record's door or the door its
 players stand by, and the joiner reaches it while a team mate of the split stands by it (without the team-mate clause
