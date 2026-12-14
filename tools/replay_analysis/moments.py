@@ -1781,9 +1781,10 @@ class Moments:
                        R-1139  the Prot and more than half the living team are at home (`_own_ground`) in one part while the 7 Monk's part stands on
                                the enemy's ground, or is he and one other ("when the 7 Monk and one other leave and the Prot and most of the team
                                stay home"): the part at home is the main team and his a split (Men v RACK 12:36: five of eight at home);
-                       R-560   the 7 Monk walks alone to a split already on the enemy's ground: it stays a split and the part he left keeps the name,
+                       R-560   the 7 Monk walks alone onto the enemy's ground to a split already there: it stays a split and the part he left keeps the name,
                                until most of those he left are in one part with him, or he leaves that ground or that split ("a split joined by the 7
-                               monk. When the other players go in, it turns into a mainteam push": HC v Team 12:32, Dz v Team 5:26, HC v cope 2:04);
+                               monk. When the other players go in, it turns into a mainteam push": HC v Team 12:32, Dz v Team 5:26, HC v cope 2:04; not a 7
+                               Monk already on that ground who leaves a part round the back for the front: Crew v hook 4:40, R-1093);
                        alone   a 7 Monk standing alone names nobody ("cope doesn't really have a mainteam right now", Apes v cope 4:00; "Mainteam (if
                                there is one)", BcS v hook 16:36): the flags and size do not then hand the name to a part without him.
                      The 7 Monk dead, the Prot's part of two or more. On a team with two backline monks their part is the main team only when both
@@ -1806,7 +1807,7 @@ class Moments:
             return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
         most = lambda p, f, u: 2 * sum(1 for a in p if f(a, u)) > len(p)
         N, out, why, prev = len(st.players[tm]), {}, {}, frozenset()
-        p7_was, joined = None, None                           # the 7 Monk's part at the reading before; R-560's state: {"left": those he left, "split": those he came to}
+        p7_was, joined, body_away = None, None, False                           # the 7 Monk's part at the reading before; R-560's state: {"left": those he left, "split": those he came to}
         for u in range(0, self.T + 1, SPLIT_STEP):
             parts = PT[u]
             live = {a for p in parts for a in p}
@@ -1820,9 +1821,10 @@ class Moments:
                     if not away or not (joined["split"] & p7) or (left and 2 * len(left & p7) > len(left)): joined = None
                 if joined is None and p7_was is not None and away and prev:
                     new, came = p7 - p7_was, (p7 & p7_was) - {m7}
-                    if new and not came and most(new, self._deep, u - SPLIT_STEP) and set(prev) - p7:
+                    if new and not came and not body_away and most(new, self._deep, u - SPLIT_STEP) and set(prev) - p7:
                         joined = {"left": set(prev) - p7, "split": set(new)}
             p7_was = p7
+            if p7 is not None and len(p7) >= 2: body_away = away      # where the last part of two or more he stood in was: he walks onto the enemy's ground from a part that was not on it
             if not parts: out[u], why[u] = frozenset(), "nobody alive"; continue
             best = None
             if len(parts[0]) >= max(N - 2, 2) or len(parts) == 1: best, why[u] = parts[0], "together"
