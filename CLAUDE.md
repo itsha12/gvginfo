@@ -2,48 +2,23 @@
 
 This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only.
 
-## Answering questions
-- Skill facts: `data/skills.json` (PvP-legal skills only; split skills use their "(PvP)" version). Query it with a
-  short Python script, never read whole. Its fields, the gvg.report data files, the replays and their extras, the
-  schedule's sources and the rune table: `docs/DATA.md` (read the part a task needs).
-- Denning's tested notes `data/skill_notes.json` override the wiki. Mechanics: `knowledge/mechanics.md` (a heading per
-  topic; `knowledge/README.md` says where old pages went), with `gvg-rules.md`, `guild-lord.md`, `guild-halls.md`.
-  Lines starting **Tested (date):** are his in-game results and override everything; Misc holds tested findings that
-  fit no other heading.
-- Damage/DPS math: `tools/gw_calc.py`, showing assumptions (ranks, armor, weapon, crit chance, modifiers). Template
-  codes: `tools/gwtemplate.py`. His saved bars: `data/templates.json`.
-- Match data from gvg.report (an in-game observer's estimates; AT/mAT): `data/matches/`, the summaries in `data/`
-  (recent, builds, guilds, players, skill_stats, meta, player_combat) and the replays on the `replays` branch, all
-  described in `docs/DATA.md`. Read replays and extras with a short script, never whole. Per-minute rates use full
-  match length; character names are not accounts (people: `data/aliases.json`, edited on the Players page).
-- gvg.report sometimes records split skills by their original id; translate with `template_id_map.json` as
-  `aggregate.mjs` does before querying raw match files.
-- Bar order everywhere: elite first, then the family's skills most to least common (then attribute, name)
-  (`orderBar` in `tools/gvgreport/aggregate.mjs`). Runes are derived from bonus ranks; runes or insignias he gives go
-  in `data/build_gear.json` and replace derived ones. Build themes: core = on 70%+ of a family's bars, optional = 5%+.
-- Guild usual lineup: a lineup the guild actually played, the one sharing the most builds with its other games (per
-  map too), plus its most played full lineups.
-- Tournament schedule, rotation and flux: `assets/js/schedule.js`, from the Guild Wars Wiki only
-  (Automated_tournament, Flux; never gvg.report). Times stored in UTC, shown in Eastern only. No AT-B. A start
-  between midnight and 6 a.m. is on the previous day's row. Next MAT: third Saturday, 16:00 UTC (R-810).
-- Site home is Schedule (`#/`); Recent matches is `#/matches`.
+## Answering questions (the data reference is `docs/DATA.md`: read the part a task needs)
+- Skill facts: `data/skills.json` (PvP-legal only; split skills in their "(PvP)" version), queried with a short
+  script, never read whole. His tested notes `data/skill_notes.json` override the wiki. Mechanics:
+  `knowledge/mechanics.md`; lines starting **Tested (date):** are his in-game results and override everything.
+- Damage and DPS: `tools/gw_calc.py`, showing assumptions. Template codes: `tools/gwtemplate.py`. His bars:
+  `data/templates.json`.
+- Match data is gvg.report's (an observer's estimates); replays and extras are read with a short script, never
+  whole. Character names are not accounts (people: `data/aliases.json`). Fields, files, bar order, runes, build
+  themes, the guild usual lineup, the schedule's rules and the split-skill id translation: `docs/DATA.md`.
+- Schedule, rotation and flux come from the Guild Wars Wiki only, never gvg.report; shown in Eastern time only.
 
-## Match analysis
-- Replay toolkit: `tools/replay_analysis/` (`replaylib.py`, `report.py`). Start every match review from `report.py`;
-  deep reviews from `analyze.py <id>`, then `fights.py`, `scoreboard.py`, `episodes.py`. Improve these tools rather
-  than writing one-off scripts. Judge flag position by the scoreboard's flag lead, never by who holds the stand.
-  Thresholds live in `common.py`; tactics line ids (`F1`, `S18`) stay stable.
-- `knowledge/tactics.md` is the model of how GvG is won; **Denning:** lines override everything. Use it, with a
-  confidence level, for "what should they have done". After each review: an entry in `knowledge/match-reviews.md`;
-  its lessons as general **Claude:** lines on tactics with match tags as evidence; a contradicted line revised, not
-  doubled; his answers as **Denning:** lines (no dates). Tactics stays a model, not a log.
-- Every "why" is answered with data: `forensics.py` (a death's questions, against every stored match), `events.py`
-  (the smaller events), `execution.py` (every kill attempt and death, `docs/EXECUTION.md`). If the data cannot answer,
-  say so and add the measurement to forensics.py. METHODS.md "Answer exemplars" shows the depth expected.
-- Commentary and comms: paraphrased claims only (never transcripts) in `data/commentary/<source>.json`, lined up by
-  `timeline.py`, measured by `comms_vars.py`; the new variables matter most (Denning).
-- Insights are about decisions and consequences, not correlations; each analysis ends with specific questions for
-  Denning.
+## Match analysis (in full: `docs/DATA.md`, "Match analysis, in full")
+- Start every match review from `report.py`, a deep one from `analyze.py <id>`; improve these tools rather than
+  writing one-off scripts. Judge flag position by the scoreboard's flag lead, never by who holds the stand.
+- `knowledge/tactics.md` is the model of how GvG is won; **Denning:** lines override everything.
+- Every "why" is answered with data; if the data cannot answer, say so and add the measurement. Paraphrased claims
+  only, never transcripts. Insights are about decisions and consequences; each analysis ends with questions for him.
 
 ## The engine: goal, data, documents
 - The goal is plays better than experts can see, from data: values come from measurement, never guessed weights. The
@@ -60,21 +35,23 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   trains the model); `lord.py`, `fightstate.py` (from the deaths model of `nodes.py`); directory and Elo sync and
   player groupings as in `docs/DATA.md`. The old decision kinds, node models and causal map are retired (R-894; one
   copy on the branch `archive-old-engine`); the deaths model stays.
-- Speed: `cache.py sync pull` then `cache.py warm` at a session's start, `cache.py sync push` after building. Never
+- Speed: a session that runs the engine locally (one-match traces; full runs are on GitHub, WORKFLOW checklist 13)
+  first runs `cache.py sync pull` then `cache.py warm`, and `cache.py sync push` after building. Never
   refit a held-out model directly (`WPModel.heldout`, `nodes.heldout_node`, `cache.FOLDS`). Cache keys are by layer
   (`cache.py info`): an edit to a measurement module invalidates prepared data, an edit to a report module (learning,
-  modelpage, ask, cases, story) nothing. Train batches run on GitHub ("Train batch" workflow), never in a chat.
+  modelpage, ask, cases, story) nothing. Train batches run on GitHub ("Train batch" workflow), never in a chat, and
+  never two queued.
 - Tracking: `data/model/match_status.json` (`status.py sync` after each batch, `status.py mark` after walking him
   through an event).
 - Documents (read `docs/HANDOFF.md` at the start of a chat; open the others when the task needs them):
-  HANDOFF (starter block, "Open for Denning", state; under 80 lines) · WORKFLOW (how the work is run) · PLAN (the plan,
+  HANDOFF (starter block, "Open for Denning", state) · WORKFLOW (how the work is run) · PLAN (the plan,
   rounds, lanes; section 12 the coverage grid; read it before proposing what to build next) · SPEC (the engine now) ·
   ENGINE_NOTES (how each reading is built and tested; its index is the first 70 lines, read the section before
   changing a reading) · DEFINITIONS (current definitions with their rulings; read instead of the register) · RULINGS
   (R-nnn, never renumbered, new ones appended with the next number; searched, never read whole; a ruling overrides
   Claude's reasoning: cite, don't re-litigate) · EXECUTION (the execution catalogue; read it before any execution
-  work) · REDESIGN (the decision tier; "Family 4" and "What waits" stand) · CHANGELOG (newest first, ≤10 lines a
-  session, never read whole) · `knowledge/model.md` (generated by `modelpage.py`) · METHODS.md (how each concept is
+  work) · REDESIGN (the decision tier; "Family 4" and "What waits" stand) · CHANGELOG (newest first, never read
+  whole) · `knowledge/model.md` (generated by `modelpage.py`) · METHODS.md (how each concept is
   measured) · `docs/DATA.md` (the data reference).
 
 ## Writing to Denning
@@ -82,7 +59,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   with their GvG meaning. Anything needing his ruling is set out in the chat itself (what it is in GvG terms, what the
   data says, the options, the recommendation), never "see the document"; the same items go under HANDOFF "Open for
   Denning" that session.
-- Every match moment put to him carries its replay link and the time to look at.
+- Every match moment put to him carries its Tolkano link and the time to look at (Tolkano's clock is ours).
 - A verdict is a reading, not advice, until the held-out test shows a gain for its scenario: say so whenever one is
   shown. Settle technical choices yourself; bring him GvG questions only.
 - Every turn ends with what is now on GitHub, what is still running, and every question that waits on him, in full.
@@ -103,7 +80,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   contents, a new kind of play, a change to a ruled definition, anything irreversible or costly goes to him first,
   once. Marks and wording only at a checkpoint; the old Flag advice cards and Execution rows are not put to him again
   (R-903).
-- Check the reading after every change (R-453): development set, then `review.py score --key
+- Check the reading after every change (R-453): the development set, by the Development check on GitHub (checklist
+  13), then `review.py score --key
   <main>/data/model/review_key.json`. A failing Classic row is fixed first (R-494). Full runs only at a checkpoint, on
   GitHub (R-899). After a change to a record compare plays with `tools/golden/compare.py`: only the named keys differ.
 - No new rule or threshold to answer a wrong row (R-465): rebuild the reading at its root, with his marked rows as the
@@ -119,8 +97,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
 - Documents: SPEC and METHODS replaced in place; CHANGELOG ≤10 lines a session; HANDOFF under 80 lines below its
   starter block, which every rewrite keeps at the top; when a ruling changes a definition, its DEFINITIONS line is
   replaced and the amended ruling marked where it stands (R-452); no session narrative anywhere else. Build notes go
-  in the reading's ENGINE_NOTES section the same session (a new reading: next section number and a line in its
-  index), never in this file, and in HANDOFF only as state.
+  in the builder's hand-in, and into the reading's ENGINE_NOTES section on main when the build lands (a new reading:
+  next section number and a line in its index); never in this file, and in HANDOFF only as state.
 - Before an engine change ships, a fresh session reads `knowledge/model.md` alone and must explain each node in GvG
   terms (the readability test).
 - Never add a `.py` file to `tools/replay_analysis/` for site or tooling work (it is in the cache key); scratch
@@ -128,7 +106,7 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
 - The review key, `dev_set.json`, `game_reviews.json`, `lord_rows.json` and `execution_rows.json` are written on main
   only (`--key <main>/...`, copy a changed file to the branch). Files the site saves whole are his: after changing
   one he reloads first; changed `data/maps/labels/*.json` are copied to the branch before a hall is read. Party slots
-  are in `data/matches/`, not the replays. Never queue two Train batch runs.
+  are in `data/matches/`, not the replays.
 - A backline monk is told by his bar (`common.monk_kind`, R-698), never slot or role name.
 - A reading built on a gvg.report field is first checked against the raw record on a sample (R-707).
 
@@ -139,7 +117,8 @@ This repo is Denning's Guild Wars 1 GvG portal and data store. He plays GvG only
   to change a page, edit only that page.
 - Never abbreviate Master of Damage. Don't use "My" in page names or text. Victory or Death is no longer in the game;
   ignore wiki text that describes it.
-- In the repository he is Denning only.
+- In the repository he is Denning only: no other name in any file, note, commit message or branch. Commits from the
+  local clone are made as `Claude <noreply@anthropic.com>`.
 
 ## Layout
 `index.html`, `assets/` the portal (static, GitHub Pages, no build step) · `data/` · `docs/` · `knowledge/`
@@ -150,8 +129,9 @@ matches page).
 ## Claude Code sessions (detail: `docs/WORKFLOW.md`)
 - One coordinator starts the lane sessions, sends them his words and tracks what waits on him; each lane session
   works in its own worktree. The repository is already checked out: skip "attach my repo ... clone it".
-- Engine runs of the development set go on GitHub's Development check (`dev-check.yml`), never his PC; every brief says
-  so in words, and is checked against WORKFLOW's build checklist before it is sent.
+- Engine runs of the development set go on GitHub's Development check (`dev-check.yml`), never his PC (how: WORKFLOW
+  checklist 13).
+- A builder reads WORKFLOW's build checklist before its brief; the rest of WORKFLOW is the co-ordinator's.
 - Saved means on GitHub: push, and confirm with `git ls-remote origin <branch>`, before a commit or branch is named in
   HANDOFF, OPUS.md or to him.
 - A workflow's result (a Train batch, a trial) is read from GitHub, never assumed; a failed run is said as failed.

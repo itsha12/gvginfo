@@ -10,6 +10,7 @@ What `CLAUDE.md` names and does not hold: read the part a task needs. Moved word
   sacrifice, upkeep, overcast, activation, recharge, desc (ranges written a..b = rank 0..15), prog (values at ranks 0-21),
   causes, removes, prevents, requires, target, range, aoe, flags, notes (wiki bug/anomaly notes), icon.
 - Denning's own tested notes live in `data/skill_notes.json` ({skill id: [notes]}). They override the wiki.
+- Site home page is Schedule (`#/`); Recent matches is `#/matches`.
 - Mechanics and formulas: `knowledge/mechanics.md` (one document, a heading per topic; `knowledge/README.md` says where
   each old page went), with `gvg-rules.md`, `guild-lord.md` and `guild-halls.md` beside it. Lines starting
   **Tested (date):** are Denning's own in-game results and override everything else; the Misc heading holds tested
@@ -99,7 +100,10 @@ What `CLAUDE.md` names and does not hold: read the part a task needs. Moved word
 - Replay analysis toolkit: `tools/replay_analysis/` (`replaylib.py` = Match class: positions, groups, sides, carries,
   build-based role names; `report.py <report id> [builds phases stand npcs lord deaths totals]` = the standard review
   tables). Start every match review from `report.py`, then dig into specific moments with `replaylib`. Improve these
-  tools rather than writing one-off scripts, so later reviews reuse what was learned.
+  tools rather than writing one-off scripts, so later reviews reuse what was learned. Deep reviews start from
+  `analyze.py <id>` (scoreboard, fights, findings), then `fights.py <id> fights`, `scoreboard.py`, `report.py` and
+  `episodes.py`. Judge flag position with the scoreboard's flag lead, never from who holds the stand. Thresholds live
+  in `common.py`; findings and situation cards cite tactics line ids (`F1`, `S18`...), kept stable.
 - Match analysis: `knowledge/tactics.md` is the general model of how GvG is won, organized by situation (win
   conditions and edges, macro vs micro, builds, splits, main team and pit, flag game, kills and timing, late game,
   spikes, monk play, interrupts, positioning, situation cards, open questions). **Denning:** lines override everything. Use it to judge
