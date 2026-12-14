@@ -8,6 +8,10 @@ the same way (`docs/archive/changelog-YYYY-MM.md`).
 ## 2026-12-14 (Opus, Development check fix)
 - `dev-check.yml` "Score and compare": a failing gate (`review.py score` exits 1) no longer stops the step under `bash -e` before the comparison's score, `compare.py` and `summary.md` (run 49216157576 had none); the rc files still carry it, so the gate still fails.
 
+## 2026-12-14 (Opus, batch read 11 filed)
+- HANDOFF, from Fable Analysis 73's batch read 11: eight Decided lines (a split player in by the split's own door has joined; Book v Crew 13:50 and hdm v Men 24:08 back, batch read 10's 24:08 reversed and marked; one count of a split fight); item 5: `r10-b4` does not join, Opus builder B5 in two steps (a print, then `split_plays` only); f1-a8ba-34 said to him at the checkpoint.
+- Round 11's Lord line: p4-10 to p4-12 to the play for 28:00 (seconds kept), the three Lord-line rows' new checks, R-1180's three candidates printed first, L-1 and L-2 held. Batch read 9's Decided lines moved word for word to the archive. No RULINGS or key change (documents only).
+
 ## 2026-12-14 (Opus, round 11's Lord build asks filed)
 - HANDOFF State and PLAN 12's Lord row: the Fable Lord talk's asks of the round 11 build (Lord damage and a kill's last seconds credited to the play, the final play's start tested on HC v Men 22:37 and his eight end rows, R-650's rows listed first; end rows in hand with Opus spare 16). HANDOFF: his word of 14 Dec, keep building round 10, a spare Fable may serve as an Opus builder (documents only).
 

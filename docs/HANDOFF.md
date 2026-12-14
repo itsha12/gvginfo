@@ -34,8 +34,12 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   whose players hit the Lord; a kill's last seconds to the play that won it (the print's 2,183 s under no play, e.g. Fun
   v hold 11:33 to 11:37, https://tolkano.com/match/1792258899531919); the final play's start tested on his seconds (HC
   v Men 22:37, https://tolkano.com/match/1793918450769290, with DEFINITIONS' three) and his eight marked end rows, any
-  start earlier than 22:37 shown to him; his rows resting on R-650's Lord lines listed before anything is built. The
-  end rows: in hand (Opus spare 16, `end-rows-check.md`); no review key change.
+  start earlier than 22:37 shown to him. End rows read (batch read 11 s2, 4 hold, 4 move; when round 11 builds, the key
+  not changed now): Claude rewrites p4-10, p4-11, p4-12 to the play for 28:00, their seconds kept as tests of the start;
+  the three Lord-line rows (f1-d492-63, p4-4, p4-8) get new checks from R-1187 and his 14 Dec words; who is sent counted
+  from setting out. R-1180's "from the second the later one turns" is not built as worded: a print of three candidate
+  starts first (s2c). Held for round 11's list, nothing waits on him now: L-1 Dz v Crew 21:52, final play or Crew's
+  split (`batch-read-11.md`, "For him"); L-2 what starts the final play when one team keeps all home (same place).
 - **His word 14 Dec:** keep building round 10 as long as we can; a spare Fable may serve as an Opus builder.
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452; `docs/fable/`); fa48 s3, s4's checks (Fable);
@@ -45,21 +49,14 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   from `r10-a-4a-wip` d90e48a2** (not A8's de58fa11; batch read 10 s6), **re-scoped by R-1189: the parts, with the name a
   label only (R-1134, R-1093 "whatever it is called")**, stored, no play moved; each failing line judges which of his
   rulings governs on the parts; then Opus: 4b (take out any play the name cuts; D-1 answered), 4c (left behind), 4d (R-1188, with the
-  three left_by overlaps; trace hold v Dz's push first). **B4's departure accepted** (batch read 10 s5); three checks owed
-  (Opus, from check 49209398713's files) before `r10-b4` joins: the ten gone pairs by eye, the four changed calls against
-  R-511 and R-514, any mark of his on the 30 gone or 22 changed plays.
+  three left_by overlaps; trace hold v Dz's push first). Item 5: **`r10-b4` does not join as it stands** (batch read 11
+  s1: B4's group test overrules place, R-1124). Its mend is Opus builder B5 in two steps: step 1 a print (building),
+  read by Fable Analysis; step 2 changes `split_plays` only, after that read. 옷옷옷옷 v RACK f1-a8ba-34 settled from the
+  record ("2 v 1 from 15:04" goes, checks stand): said to him at the checkpoint with
+  https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 8 (FA68 to FA70): their lines, word for word, in `docs/archive/handoff-decided-2026-12.md`.
-Batch read 9 (FA71): ~~on a three-monk team the part with two of the backline monks is the main team~~ (withdrawn by batch
-read 10: three of his marks are against it); R-1136 unchanged for two-monk teams. R-1124 goes into item 4's rule 1:
-groups at one door or on one lane are one part; two doors or places are two once held 12 s. A7's 12 s hold on the
-main-team name is withdrawn; rule 6 is tested on the table, not built as a hold. 옷옷옷옷 v Team 0:38 to 4:10 is R-1131:
-Team's three at the stand with the 7 Monk are its main team. Item 4 is built as steps 4a (Fable builder), 4b, 4c, 4d
-(Opus). The arrival counts a member only from his own joining, never before the split's start; the test "RACK v chic
-arrival 17:41" is withdrawn. The seven answers at the crossing stand; 16 is the count before their told second. P2's rows
-8 and 9 were forecasts, not tests; "Men v hold 13:08 to 13:36 (R-1125)" is read as R-1129; "Men's split from 13:52" is
-not his word (14:13 is). a3-stop-read section 6 waits for item 4 whole.
+Batch reads 6 to 9 (FA68 to FA71): their lines, word for word, in `docs/archive/handoff-decided-2026-12.md`.
 Marks of 14 Dec (no new rule): R-1010 and R-1030 (R-1179, which released them, withdrawn by R-1187; no longer a
 play, R-1185); R-647's 25:00 line replaced by R-1184; R-1180 built with R-1184 to R-1187, not R-1179; H34's line reworded.
 Batch read 10 (FA72): the main team's name is R-1131 with R-1139 as filed (the 7 Monk's part on the enemy's ground, the
@@ -67,8 +64,18 @@ Prot and more than half the living team at home: the home part) and R-560 (a spl
 alone names no main team; flags and size then name no part without him. A team's players on its own ground are one part
 though out of casting range. On the enemy's field a lane is the nearest door's by the walk, not the last door passed
 (after its print). Name checks p7-1 and p7-9 trimmed to what he watched (5:55, 27:07), as cards 2 and 5. cope v Team 3:25
-stays an owed name check; nothing built on it alone. B4's ground half and told second kept; meow v One's test withdrawn.
+stays an owed name check; nothing built on it alone. B4's ground half and told second kept (its hdm v Men 24:08 gone: reversed by batch read 11); meow v One's test withdrawn.
 The left_by test is "his own time on the earlier record ends at his crossing"; the three overlaps go to step 4d.
+Batch read 11 (FA73): a split player who comes in by the split's own door has joined from his arrival, though an enemy
+meets him before the first fight, and the defender who meets him defends that split (R-1124 (2), (3), R-1093, his mark
+f1-c19f-30): Book v Crew 13:50 and hdm v Men 24:08 told as on the base (batch read 10's 24:08 reversed). One at the other
+door, in the field or on his own side has not joined (R-1124 (1)); B4's ten other gone stay gone. A defender is judged
+against the split on the fight at his turn second, that change's leavers included (Book v hook 15:38 a join). One count
+of a split fight: the membership, in change rows and numbers along the way. 옷옷옷옷 v RACK f1-a8ba-34: RACK's Ritualist
+never joined at 15:04; the sentence loses "2 v 1 from 15:04, 1 v 1 from 15:20", checks stand, said at the checkpoint.
+Item 5's mend: Opus, two steps, the first a print read by Fable Analysis. Round 11: p4-10, -11, -12 the play for 28:00,
+seconds kept as tests; the three Lord-line rows' checks replaced from R-1187 and his 14 Dec words; who is sent counted
+from setting out. R-1180's "from the second the later one turns" not built as worded; three candidates printed first.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
