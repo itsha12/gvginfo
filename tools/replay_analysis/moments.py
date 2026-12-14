@@ -1819,7 +1819,7 @@ class Moments:
                 near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[a][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
                 if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)):
                     return u if u < s0 else None
-            return None
+            return 0 if 0 < s0 <= SPLIT_GAP_S else None   # a split from the gates walked to 0:00 unstopped: main's walk leaves at 0:00 (told 0:04)
         a0, t0 = members[0], left[members[0]]
         set_out = set_out_at(members[0])
         # the door a split goes by is the enemy's door it comes to: where the players who set out on it first stand at a door of the enemy's, or at the footmen in
