@@ -1812,7 +1812,16 @@ class Moments:
                 if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)): break
             return t_
         left = {a: left_at(a) for a in members}
+        def set_out_at(a):                                # the told rule's straight-across leaving (R-510), not the split's start (R-1174): main's walk, read
+            s0 = span[a][0][0]                            # over at most SPLIT_GAP_S before the crossing, by its b) and d); None where he does not go straight across
+            if kind != "split": return None
+            for u in range(s0, max(s0 - SPLIT_GAP_S - 1, -1), -1):
+                near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[a][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
+                if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)):
+                    return u if u < s0 else None
+            return None
         a0, t0 = members[0], left[members[0]]
+        set_out = set_out_at(members[0])
         # the door a split goes by is the enemy's door it comes to: where the players who set out on it first stand at a door of the enemy's, or at the footmen in
         # front of it, however long the walk there (his marks, Men v hold 0:48 and 10:40, Classic: "split is by backdoor", "a split through the backdoor not front":
         # hold's three stood in the field for 40 s before they came to Men's back footmen, and the door was read from a fourth player who joined them six minutes
@@ -1984,7 +1993,7 @@ class Moments:
                     f = max(fs, key=lambda f: len(f["ids"][tm] & set(members)))
                     f0 = t if f0 is None else f0; seen[(f["n"][tm], f["n"][foe])] += 1
             if seen: n_in = max(seen, key=lambda k: (seen[k], k))
-        return {"kind": kind, "tm": tm, "solo": solo, "team": m.tag[tm], "t0": t0, "t_in": t_in, "t1": t1, "opening": t_in <= 75, "n_in": n_in,
+        return {"kind": kind, "tm": tm, "solo": solo, "team": m.tag[tm], "t0": t0, "set_out": set_out, "t_in": t_in, "t1": t1, "opening": t_in <= 75, "n_in": n_in,
                 "members": [{"role": m.roles[a], "prof": m.A[a].get("p"), "from": span[a][0][0], "to": span[a][-1][1], "left": left[a], **({"spans": [list(z) for z in span[a]]} if common.MAIN_BUILD else {})} for a in members],      # step 6a (with `common.MAIN_BUILD`): each member's own spells on it (R-439), read by the second through `jobs._spans`
                 "ids": members, "size": max(sizes, key=lambda n: (sizes[n], n)), "max": max(sizes), "monks": mk(members),
                 "flag_player": self.flag_player(tm, t_in) in members,

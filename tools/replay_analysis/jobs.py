@@ -1198,7 +1198,7 @@ def split_plays(M, K):
         # of leaving their team, from TURN_S after they left, as a collapse is told from its turn (R-508): "that's when Men would see and have to respond" (Men v
         # RACK: the Ranger leaves at 10:42 and 13:45 and crosses at 11:00 and 14:00, the Mes/A leaves at 16:41 and crosses at 16:56; he times them 10:44, 13:52, 16:51)
         if phases and phases[0][1] not in turn_of and phases[0][1] - times[0] <= SPLIT_GAP_S and not (wait is not None and wait[0] <= times[0] + S_):      # a defence turned split is told from the turn-off alone
-            seen = int(x["t_in"]) if not (0 < x["t_in"] - x["t0"] <= SPLIT_GAP_S) else int(x["t0"]) + TURN_S
+            seen = int(x["t_in"]) if x["set_out"] is None else int(x["set_out"]) + TURN_S      # the straight-across leaving (R-510; moments' set_out), not the split's start (round 10, item 2b; R-1174)
             # A team held in its base (`pinned`): a player who goes out of the base and on to the split has left for it when he goes out, however long he is in
             # crossing, for his team is in the base and he can be going nowhere else (his mark, Men v hold 17:01, Classic, missed: "fire ele splits front door": he
             # is out past hold's back door at 16:58, walks round by its front door and crosses at 17:38, where the row began; his guide: a split is in its own
