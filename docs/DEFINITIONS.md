@@ -97,7 +97,9 @@ energy, degen, execution; the last section says where every ruling no other page
 - His order of the main team's name (R-1129 to R-1133): together (all but two of the team, the dead counted as apart);
   a part round the back is the split, unless the whole team came round the back together (R-1130); the part with the 7
   Monk, the Prot's where there is no 7 Monk or he is dead (R-1131); the flags; size only last (R-1133); no rule of a base
-  held in (R-1132, amending R-506). *As built:* a label stored beside the plays (`Moments.name_label`, the record's
+  held in (R-1132, amending R-506). But a split the 7 Monk joins stays a split while the Prot and most of the team are
+  at home: the home part is the main team (R-1189, R-1139, R-560; Dz v Team 3:24 to 3:46, RACK v chic 25:20 to 26:54,
+  "Both are a split"). The name is a label on the parts and cuts no play (R-1134, R-1189). *As built:* a label stored beside the plays (`Moments.name_label`, the record's
   `name_label`, branch `r8-label`), read by nothing; the plays still use the name of the lines above (R-1134 waits).
 - A player cannot be in two fights at once, and some are in neither: moving to position with no output (R-488).
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).

@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, D-1 filed: R-1189)
+- RULINGS R-1189 (his D-1 answer, option c, his words): Dz v Team 3:24 to 3:46 and RACK v chic 25:20 to 26:54 are both splits joined by the 7 Monk, the main team the players at home; R-1140 marked amended in part (his card 9 correction replaced); restates R-1134 and R-1093: the name is a label, item 4's work goes to the parts. DEFINITIONS main-team line carries it.
+- Review key p7-9: name check turned (RACK's 7 Monk, Hammer A, Ranger the split; Prot, 8 Monk, Mes/A at home the main team), the old under `retired_checks`. HANDOFF: D-1 answered, 4a re-scoped to the parts, 4b to take out any play the name cuts; next ruling R-1190.
+
 ## 2026-12-14 (Opus, batch read 10 filed)
 - HANDOFF, from Fable Analysis 72's batch read 10: D-1 re-asked reworded (Dz v Team 3:28 against RACK v chic 26:48, options a, b, c, recommended a); batch read 9's "two of the three backline monks" withdrawn; item 4a again as a Fable builder from `r10-a-4a-wip` d90e48a2, 4b waits on D-1; B4's departure accepted, three checks owed; nine Decided lines. Batch reads 6 to 8's Decided lines moved word for word to `docs/archive/handoff-decided-2026-12.md`.
 - Review key: name checks p7-1 trimmed to 5:55 and p7-9 to 27:07, what he watched (as cards 2 and 5), each with "trimmed". No RULINGS change; next ruling R-1189.

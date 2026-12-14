@@ -40991,14 +40991,33 @@
       1627
      ],
      "main_includes": [
+      "8 Monk",
+      "Mes/A"
+     ],
+     "main_excludes": [
       "7 Monk",
       "Hammer A",
       "Ranger"
      ],
      "over": "the stretch",
      "open": true,
-     "why": "RACK v chic, Imperial Isle 26:48 to 27:18 (set 6 card 9, 'the three in chic's pit with the 7 Monk', confirmed by him by party slot, R-1140: 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.'): RACK's main team over the stretch is slots 7, 3 and 1 (data/matches pos): the 7 Monk, Ranger and Hammer A.",
+     "why": "RACK v chic, Imperial Isle 26:48 to 27:07 (set 6 card 9; R-1189, 2026-12-14, his D-1 answer: \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\"): RACK's 7 Monk, Hammer A and Ranger in chic's pit are a split joined by the 7 Monk (R-560, R-1139); RACK's main team is the players at home, the Prot, 8 Monk and Mes/A. Tolkano https://tolkano.com/match/1794025541817445 at 25:20 to 26:54.",
      "trimmed": "2026-12-14: to 27:07, what he watched (Fable Analysis 43's read 1, section 2: he saw each card 11 s early, so its last 11 s unseen; Fable Analysis 72's batch read 10, section 2): the check fails only from 27:14, when more of RACK reach home, in the seconds he did not see. Was 26:48 to 27:18. Decided by Claude, his to overrule."
+    },
+    {
+     "team": "RACK",
+     "at": [
+      1614,
+      1627
+     ],
+     "main_includes": [
+      "Prot",
+      "8 Monk",
+      "Mes/A"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "RACK v chic 26:54 to 27:07 (R-1189): from 26:54 the Prot is at home with the 8 Monk and Mes/A (Fable Analysis 72's batch read 10 trace); the three at home are RACK's main team."
     }
    ],
    "corrected": {
@@ -41008,8 +41027,29 @@
      "7": "7 Monk",
      "3": "Ranger",
      "1": "Hammer A"
+    },
+    "amended": "2026-12-14, R-1189: replaced; the 7 Monk, Ranger and Hammer A (slots 7, 3, 1) are RACK's split joined by the 7 Monk, and the Prot, 8 Monk and Mes/A at home are RACK's main team. His words: \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\""
+   },
+   "retired_checks": [
+    {
+     "team": "RACK",
+     "at": [
+      1608,
+      1627
+     ],
+     "main_includes": [
+      "7 Monk",
+      "Hammer A",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "RACK v chic, Imperial Isle 26:48 to 27:18 (set 6 card 9, 'the three in chic's pit with the 7 Monk', confirmed by him by party slot, R-1140: 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.'): RACK's main team over the stretch is slots 7, 3 and 1 (data/matches pos): the 7 Monk, Ranger and Hammer A.",
+     "trimmed": "2026-12-14: to 27:07, what he watched (Fable Analysis 43's read 1, section 2: he saw each card 11 s early, so its last 11 s unseen; Fable Analysis 72's batch read 10, section 2): the check fails only from 27:14, when more of RACK reach home, in the seconds he did not see. Was 26:48 to 27:18. Decided by Claude, his to overrule.",
+     "retired": "2026-12-14, R-1189: his D-1 answer, \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\" RACK's three in chic's pit with the 7 Monk are a split joined by the 7 Monk; the main team is the players at home. Replaces his set 6 card 9 correction quoted in R-1140."
     }
-   }
+   ],
+   "later": "2026-12-14, R-1189, his D-1 answer: \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\" RACK's three in chic's pit are a split joined by the 7 Monk; the main team is the Prot, 8 Monk and Mes/A at home."
   },
   {
    "id": "p7-10",
