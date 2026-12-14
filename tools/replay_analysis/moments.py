@@ -1662,7 +1662,7 @@ class Moments:
         def flags(g, u):
             i = sum(1 for s_, _ in lives if s_ <= u)
             return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
-        N, out, why, prev, home7, own, pend = len(st.players[tm]), {}, {}, frozenset(), frozenset(), st.side.get(tm), None
+        N, out, why, prev, home7, own, pend, r560, chose0 = len(st.players[tm]), {}, {}, frozenset(), frozenset(), st.side.get(tm), None, False, frozenset()
         for u in range(0, self.T + 1, SPLIT_STEP):
             g = collections.defaultdict(set)
             for a, k in TG[u].items():
@@ -1700,16 +1700,16 @@ class Moments:
             if not parts: out[u], why[u] = frozenset(), "nobody in a part"; continue
             if prev and not (prev & live) and len(parts[0]) < max(N - 2, 2): out[u], why[u] = frozenset(), "R-392: its main team all dead"; continue
             part_of = {a: i for i, p in enumerate(parts) for a in p}
-            best = None
+            best, basis = None, None
             if len(parts[0]) >= max(N - 2, 2) or len(parts) == 1: best, why[u] = parts[0], "together"
             elif not (len(bl) == 2 and all(a in live for a in bl) and part_of[bl[0]] != part_of[bl[1]]):
                 gm = m7 if m7 is not None and m7 in live else m6 if m6 is not None and m6 in live else None
                 mp = parts[part_of[gm]] if gm is not None else None
                 if mp is not None and len(mp) >= 2:
-                    best, why[u] = mp, ("R-1131: the 7 Monk's part" if gm == m7 else "R-1131: the Prot's part")
+                    best, basis, why[u] = mp, gm, ("R-1131: the 7 Monk's part" if gm == m7 else "R-1131: the Prot's part")
                     at_h = homes
                     if gm == m7 and m7 not in at_h and m6 is not None and m6 in at_h and 2 * len(at_h) > len(live) and m7 in home7 and len(mp & home7) <= 2:
-                        best, why[u] = at_h, "R-1139: the 7 Monk and one other left, the Prot and most at home"
+                        best, basis, why[u] = at_h, "R-1139", "R-1139: the 7 Monk and one other left, the Prot and most at home"
             if best is None:
                 pool = [p for p in parts if len(p) >= 2] or parts
                 best = max(pool, key=lambda p: (flags(p, u), len(p), -min(p)))
@@ -1719,13 +1719,34 @@ class Moments:
             best = frozenset(best)
             alive_prev = frozenset(a for a in prev if a in live)
             heir = max(parts, key=lambda p: (len(p & alive_prev), len(p))) if alive_prev else None
-            if alive_prev and len(best & alive_prev) < len(heir & alive_prev):      # the name goes to a part other than the one holding most of the main team as it was
+            # ... but where the part holds the 7 Monk (or the Prot where there is none, R-1131) and he has gone to join others (more of the players with him now were not of the
+            # main team the last time it was read without a hold than were: he has come to them, not left with one, R-1139), his own group is already held JOIN_S (`_team_groups`, R-1094), so
+            # the name is not held again. Off the enemy's ground it goes with him at once (HC v cope 4:28: the 7 Monk walks back to the rest; held, it stayed on the Hammer
+            # and Prot, and the split of 3:34 and the one of 4:28 his marks tell apart ran as one). On the enemy's ground he has joined a split, and "a split joined by the
+            # 7 monk" stays a split until the rest of the team comes (R-560; R-1138, HC v cope 2:04; Dz v Team 5:26, the 7 Monk to the Warrior): the name stays with the
+            # rest until he is off that ground or they are one part with him
+            deep_b, held_ = 2 * sum(1 for a in best if self._deep(a, u)) > len(best), False
+            anc = m7 if m7 is not None and m7 in live else m6 if m6 is not None and m6 in live else None      # the 7 Monk, else the Prot, whichever rule named the part (R-1136's flags too: HC v cope 2:02)
+            gmb = anc if anc is not None and anc in best and basis != "R-1139" else None
+            others = best - {gmb}
+            joined = gmb is not None and bool(chose0) and len(others - chose0) > len(others & chose0)
+            # (until the rest of the team comes, whatever the count: HC v cope 2:06, five of eight at cope's front door, the other three at home against cope's split)
+            stay = gmb is not None and deep_b and alive_prev and heir is not None and not (heir <= best)
+            was560, r560 = r560, stay and (r560 or joined)
+            # (off it, only to a part bigger than the one he left: the rest of the team; walking out to one player is leaving with one, R-1139: RACK's 7 Monk to its Hammer at 3:26)
+            moved = (joined and not deep_b and heir is not None and len(best) > len(heir)) or (was560 and not r560)      # ... and once the rest has come, or he has left that ground, at once
+            if r560:
+                best, why[u], pend = frozenset(heir), why[u] + " (R-560: a split joined by him; the rest keep the name until they come)", None
+                held_ = True
+            elif alive_prev and not moved and len(best & alive_prev) < len(heir & alive_prev):      # the name goes to a part other than the one holding most of the main team as it was
                 if pend is None or not (pend[1] & best): pend = (u, best)
                 if u - pend[0] < JOIN_S:
                     best, why[u] = frozenset(heir), why[u] + f" (held: the main team as before until {(pend[0] + JOIN_S) // 60}:{(pend[0] + JOIN_S) % 60:02d}, R-1094)"
+                    held_ = True
                 else: pend = None
             else: pend = None
             out[u] = prev = best
+            if not held_: chose0 = best                       # the main team as last read without a hold (the test of "joined" above)
         K[tm] = out
         self.__dict__.setdefault("_pm_why", {})[tm] = why
         return out
