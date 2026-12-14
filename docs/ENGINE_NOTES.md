@@ -930,6 +930,16 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   come to the same fight by whichever door (R-560); players left at the enemy's door when the larger part forms
   elsewhere are a split (R-561): both are what was already built, and the first two readings "tried and taken out"
   above stay out.
+- Round 10, item 2b (R-1174, R-496; Fable Analysis 69's ruling): a split record carries three seconds. `t0` is round 9's
+  leaving of its first member (main's walk, at most 89 s back), and each member's `left` is his leaving read the same
+  way: every reader that asks "was the split out yet", "who was home before it" or "did it set out in the opening" reads
+  these, as on main. `start` is the split's start (the earliest leaving of the players on it at its told second, by the
+  walk back with no limit: a) an earlier record or a defence apart, b) with his main team held JOIN_S, c) his res,
+  d) at home unless the team is in two parts), each member's own under `start` and why the walk stopped under
+  `left_by`. Only the play's `split.left` (and from it the split ticks, the case sentence "Leaves at" and decisions'
+  tested-answer key) and decisions' split record read `start`; no play's time moves on it. `set_out` is the told rule's
+  straight-across leaving (R-510, builder B3's line), equal to main's on all 469 splits. The readers are switched to
+  `start` one by one after item 4 (the main team by the 7 Monk's part), when the start is ready.
 
 ### 15. How flags are told on the page
 - How flags are told on the page (R-520, R-521): the opening is one row, `jobs.opening` (who went where from the
@@ -2973,6 +2983,14 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   - flag on the ground: our flag lying after our cap, ahead, nobody of ours going for it; where it lies (`place_at` and position) and who dropped it, how.
   - split and answer to a split: as round 4's split records give them (`Moments.attempts`, its `left`: on the old groups); the answer in halves (nobody, a monk,
     a damage dealer, more). Where both teams have players out, the other team's splits are named with item 10's three tells (`both_out`) and nothing is called.
+    Round 10, item 2a: the answer's start is the first second a named answerer is defending **this** split (this record's answer from its told second,
+    `facts3.split_answer`'s answerers from its arrival for this split); `situation`'s "defending" pools every split of the other team, and 55 of the 72
+    answers that started before their told second (builder A's step 0 trace) started on an earlier split's defence that had ended before this one was told
+    (Men v hold: Men's Ranger from 18:51 on hold's split of 17:38 to 19:14, for hold's split told 20:20; now 20:20). Tested on the 82: of the 72, 30 start
+    at the told second, 18 after it, 1 not read, 23 before it by 1 to 10 s, each with `stood_on_their_ground_before_told` (seconds, `facts3`'s arrival;
+    no clamp: the split stood there, and `facts3`'s window reads from 10 s before the told second, so ten sit on its edge: item 1's arrival is to replace
+    it, in `facts3.py`). Answerers never read defending this split are `not_read` "answerers named, none read defending this split" (Dz v Team 6:38, the
+    one, a test of item 3). No other answer and no play moves; the other kinds differ only in `overlaps`, and the ids and `cells` indices renumber.
   - flag in a fight (R-1085): a carrier whose flag is "carried" in a group holding enemy players, to the cap, the hand-off, the drop or his leaving. Branches
     carried in, handed off, dropped (no fault, a trade each); the flag's fate after; seconds his team's terms read with him counted and without
     (`carrier_counted_label_s`, `carrier_out_s`).
