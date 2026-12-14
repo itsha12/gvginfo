@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, RESULTS batch 9)
+- RESULTS "Batch 9" (Fable Analysis 68's batch read 6; lanes N2, N3a, N5d, N7 on round 9's engine): N2c holds (+0.19 kills a spike on the player at -16% or worse); H13 held in part (+0.39 further kills, pit or base); H3b a rate held (about five times), the choice waits on the removal-cast read; H11 no difference for the res itself; H21-kills no difference on the named window, H21-cost unchanged until the slack check; N7 items 1, 2, 4 held, item 5 a count with no benchmark mark.
+- Results list: four rows changed (H13, H3b, H11, H21-kills), five added (N2c, N7-1, N7-2, N7-4, N7-5); knowledge/results.md regenerated.
+- HANDOFF: round 10's "Decided by Claude" lines from builder A2's step 2b read; nothing new waits on him. ENGINE_NOTES 14 waits for item 2.
+
 ## 2026-12-14 (Opus, ruling R-1183 and batch 8)
 - R-1183: five held results (H9, H32, H30, H56, T10) stored as facts beside their decisions in round 10, his "Round 10"; PLAN 12 gains the row, with the six that need a new reading for a later round.
 - RESULTS "Batch 8" (Fable Analysis 67's batch read 5): N1 (H6-cuts holds as an edge just won; H6-lasts no difference at the same size; row 42), N5 (N5a, N5b, F26 counts; H4's line), N6 (q29, q27, the break-out as counts), N7 item 3 (R-1141), lane 4b's rows on round 9 and the owed counts; results list rows and `knowledge/results.md` regenerated.

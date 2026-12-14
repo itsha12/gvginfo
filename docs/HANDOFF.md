@@ -12,6 +12,8 @@ Answered 13 Dec: R-1151 to R-1178 (the stay and its start; round 9 landed at his
 NwAy's start at about 10:43, a returned first flag starts R-546's clock; doors stay their whole area, Meditation's
 front door is the flag run side, its collapse routes retyped). Round 10 building at his word (builders A to G).
 **Answered 14 Dec:** R-1183, Fable Analysis 67's item: five held results stored as facts in round 10 ("Round 10"). Landing round 10 needs his yes.
+Nothing new from RESULTS batch 9 (Fable Analysis 68's batch read 6): builder A2's four stops are settled by his own
+rulings (R-1174, R-1094, R-350, R-510, R-563).
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -33,9 +35,20 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **The checkpoint's count** (PLAN 12, from the trial's plays): no play of either team in 6.2% of match seconds, no
   decision of either team in 2.0%; split 48.8% of team-seconds, flag 34.2%, numbers 34.0%.
 - **Round 8 is on main** (123c0c94). The documents clean-up is done (R-1146).
-- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1-5 in RESULTS; batch 6 filed (hypotheses-17), read owed.
+- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 9 in RESULTS (batch 9, 14 Dec: lanes N2, N3a, N5d, N7;
+  N2b's removal-cast read to build on the Lane pass; N5d's slack check before H21-cost is touched).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - "Next" below is round 9's list as it stood; most of it is now on main. Round 10's list is in Open for Denning.
+
+## Round 10: decided by Claude this round (his to overrule, R-899)
+From Fable Analysis 68's batch read 6 (builder A2's step 2b; ENGINE_NOTES 14 gets them when item 2 lands):
+- A defence apart needs half or more of the enemies in the player's group on an enemy split or push record.
+- On the walk back, "with his main team" and "one group at home" count only when held 12 s (R-1094, R-350).
+- A later joiner of a split is a team mate until he joins.
+- Dz v Team's split told 3:20 starts 2:41; hdm v HC's told 14:22 starts 14:12; Men v hold's told 20:20 starts 19:14.
+- The main team's group on the walk is the largest by players not on the split, until item 4 lands.
+- N2b's removal read is built, on the Lane pass. N5d changes nothing in H21-cost until its slack check is in.
+- No monk is marked against the Infuse benchmark; a ready interrupt unused on the three energy skills is no mark.
 
 ## Next: round 9 (its list goes to him once, with the coverage grid's four questions, R-913)
 1. From `docs/fable/fa52-read-1.md` section 4, "Round 9 starts with":

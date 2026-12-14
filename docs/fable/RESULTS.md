@@ -783,6 +783,115 @@ throughout; three (hook 5:18, ohno 13:16, TFS 3:44) chased 3,000 to 3,600 off it
 H43, H44, H35-order and H60's J3 are finished in lane 4c on the Lane pass; the rows marked "fades in November" and
 the rows that do not read the fight follow there.
 
+## Batch 9 (14 December; run on round 9's engine; source Fable Analysis 68's batch read 6 and the hand-ins `lane-n2-compare.md`, `lane-n3-compare.md`, `lane-n5-compare.md`, `lane-n7-compare.md`, which it corrects)
+
+Where the hand-ins and the read differ, the read's verdict is the one here. Every result is a reading of what teams
+usually got, not advice (R-904): none has a held-out test. No win points (R-1055). Run on round 9's engine (main's
+`tools/replay_analysis/` as at 7f9dd71c), the 1,007 counted games: scripts over round 9's trial plays (run
+49157416305) and the lanes' stored extracts, and the per-second reads on GitHub's Lane pass (runs 49185771461 for N2b,
+49186129753 for N7). Ranges are 95%, drawn by whole games, throughout. Verdict words fixed before each run: too few
+under 30 a side; holds when the shuffle passes and the range excludes 0; leans when one does; a kill or death figure
+across games only is "leans" unless the inside-one-match check holds too.
+
+### Whom to hit (lane N2)
+**N2c. A spike on the player at -16% or worse rather than one at 0 or boosted: holds.** A fast spike on a player at
+-16% or worse killed 47% of the time. One that passed him over for a target at 0 or boosted killed 28%: **+0.19**
+(+0.13 to +0.24; 670 against 811 spikes), **+0.20 inside one match** (172 games), the target's job (a backline monk or
+not) held; +0.15 with split-out spikes left out. Against a target at -1 to -15 the gain is +0.085 and only **leans**.
+- Not read: why he was passed over (a prot on him, or out of most spikers' line).
+- It is H2 seen as a choice between two targets on offer.
+- To the grid, for a later round (not round 10): "whom to hit" has no stored reading; N2c's two fields (the target's
+  death penalty, and a player at -16% or worse in reach and passed over) go beside a spike as facts.
+
+**H13. The monk as the target when their backline is dry and they are deep in our ground: held in part.** Their
+backline dry, the monk standing in our pit or base: he is killed no more often than anyone else (17% against 16%, 78
+against 180 events, **no difference**). Their team loses **0.39 more players in the next 30 s** (0.58 against 0.19;
++0.12 to +0.69; **holds**; +0.24 inside one match, 29 games). Own deaths: no difference. At the front door and in the
+field: no difference (the whole pool of 706 events, further kills +0.12, p 0.053; with all of their players on our
+ground, further kills leans, +0.15).
+- The data cannot part "the monk was hit" from "their push had already gone wrong". Teams chose whom to hit.
+- The headline pool (pit or base) was named before the result; the three other pools carry no verdict of their own
+  beyond the hand-in's.
+
+**H3b. A snared player at low health under heavy hexes dies with no spike: a rate, held; the choice untested.** A
+second with their snare on him is about five times as deadly as a free second for the same player in the same game:
+**+0.29 deaths a minute in his monks' reach** (0.37 against 0.06), **+1.06 out of it** (1.40 against 0.22), both
+hold. Deaths with no spike: +0.04 and +0.24, both hold. Split seconds and NPC snares apart.
+- A rate, not the choice: a snare goes on the player they are killing.
+- His words are "snares not cleaned". The removal-cast read is built next, one Lane pass script beside `snaresec.py`
+  (no engine file touched), with its design fixed now: his death inside 12 s of the snare landing (R-555's window),
+  and a death with no spike beside it; the same player in the same match, his monks' reach held, split seconds apart,
+  NPC snares apart; only episodes where a team mate in reach had the right removal ready count, the rest a count of
+  "could not take it off"; batch read 4's verdict words, a kill figure across games only "leans".
+
+### The res by where the body lies (lane N3a)
+**H11. A res in the fight under their damage dealers: no difference for the res itself.** A res made in the fight
+(begun inside 15 s of the death), under more of their damage dealers within spell range of the body (a slope, 0 to 6
+or more; the skill, their ready interrupts in reach and an Aegis on the caster held), finishes no less often (55 to
+69% all along; -0.4 points a damage dealer, **no difference**) and its caster dies no more often (3,422 casts, 723
+games).
+- The resed player dying again inside 12 s points his way (+2 points a damage dealer) but has 21 cases at the clear
+  end: **too few**.
+- Own deaths in the next minute rise by 0.12 a damage dealer, across games only (**leans**). That is the fight around
+  the body, not the res (R-557).
+- The label as named ("0 or 1 in reach" against more) is mostly a res made long after the fight moved off; it is
+  printed as a count only.
+- **N3b, a count:** a res that lands and dies again inside 12 s is 13% of landed res (555 of 4,214), not R-555's 28%
+  (which was teams down on players). A hard res brings him up under half health (82 of its 126 deaths inside 12 s were
+  under 50%); Resurrection Signet at full health (0 of its 48).
+- **N3c, a count:** at 1,634 deaths no living teammate had a res left, against 4,712 with one or more. A state, not a
+  choice; a comparison would have to hold the seconds to their base res.
+- **By skill, to the findings page (R-1013), not a call:** in the fight, Death Pact Signet finishes 52% of the time,
+  Resurrection Signet 68%, a hard res 61%. 684 pact deaths are in the record. A player carries one res, so this is a
+  fact about builds.
+
+### The runner kept in for kills (lane N5d)
+**H21-kills. Keep the runner in for kills before sending him at the last second: no difference on the named window.**
+On the named 90 s window (174 runs, 136 games): **no difference**. It has no range: 133 of 174 runs leave 75 to 90 s
+before the mark.
+- Beside it, on the whole two minutes (715 runs, 353 games), graded no higher than **leans**: a later set-off goes
+  with more kills (0.14 per 10 s, across games only) and with their boost landing more often (3.6 points per 10 s,
+  inside one match too). Own deaths no different.
+- **H21-cost's filed line is not changed.** The two measure different things (H21-cost compares runs by their slack;
+  N5d's slope is by the clock before the mark), the slope is one band and not "later is worse" (stopped: 85% at their
+  cap, 83% at 90 to 105 s, 68% at 75 to 90 s, 78% for the latest 36), and the fight at the set-off is not held. One
+  check comes before anything about H21-cost is written: the same slope with the runner's slack as x, and the fight
+  at the set-off held. If the boost still lands more with less slack, H21-cost gets an added line; if not, its line
+  stands and this one says "by the clock only".
+- N5a's "at their cap" answer is the 105 to 120 s row. No row of its own.
+
+### The backline monk's execution (lane N7, items 1, 2, 4 and 5)
+**N7 item 1. A ready interrupt in reach on their Shatter Enchantment, Energy Surge or Energy Burn on our backline
+monk: the stop rate holds; no energy saved.** A ready interrupt in reach stops about 5 more of every 100 of these
+casts (6.2% against 0.7%; +5.2 points inside one match, +4.6 to +5.8; **holds**). The monk has no more energy 10 s on
+(-0.5; **no difference** as an energy mark). 10,614 casts with an interrupt ready against 6,621 without, no split out.
+- He dies half as often with an interrupter in reach (10.6% against 20.0% in 15 s), and just as much less when the
+  cast finished (10.5% against 20.5%). That is his team standing with him, not the interrupt: the figure belongs with
+  the monk's position, which forensics already reads.
+- So a ready interrupt not used on these three skills is not worth an execution mark for the energy it saves.
+- A small follow-up, with the next Lane pass and not before: the "none" side split by its reason.
+
+**N7 item 2. Aura of Stability up before the hammer starts, against not yet up: holds on knockdowns; the death
+leans.** 0.38 fewer knockdowns on the monk in 20 s (0.23 against 0.67 a case; **holds**). His death: 2 points less,
+**leans** (holds inside one match pooled; no difference on level ground alone). On the "not yet" side Aura lands
+within 5 s in 37% of cases, so this compares an Aura up in time with a late one. It bears out his mark in R-251 (Aura
+not kept on the 7).
+
+**N7 item 4. A Bull's Strike knockdown followed by a kill attempt: holds, as a size.** A Bull's Strike knockdown is
+followed by a kill attempt on that player inside 3 s about twice as often as another knockdown (on backline monks
+18.6% against 9.5%; on everyone else 23.8% against 11.4%; 3,102 Bull's Strike knockdowns against 51,255 others).
+Bull's Strike lands only on a moving player, so he may already have been chased. The rates a player-minute are a
+count.
+
+**N7 item 5. Infuse Health on a fast spike: a count; the benchmark does not hold as a mark.** On the engine's fast
+spikes a 7 Monk in reach with energy starts Infuse Health on the target in 36% (40% on level ground; 3,782 cases,
+541 games).
+- The top fifth of monks meet half, but a monk's share does not repeat between halves of his games (+0.07 over 35
+  monks). The benchmark marks luck at these numbers.
+- No monk is marked against that benchmark in the execution reading. The rate itself is a count.
+- To the grid, for a later round (not round 10): item 2 (Aura up before the hammer) and item 4 (Bull's Strike into a
+  kill attempt) are facts beside an execution row.
+
 ## Filed 5 to 7 December
 
 ### Where every result that held, leaned or was a trade lives
